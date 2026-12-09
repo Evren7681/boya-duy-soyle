@@ -4,7 +4,7 @@
   "version": "0.9.0",
   "description": "3–7 yaş için boyama, çizim ve oyunlarla İngilizce",
   "scripts": {
-    "test": "node tests/smoke.cjs",
+    "test": "node tests/smoke.cjs && node tests/offline.cjs",
     "serve": "python3 -m http.server 8080"
   }
 }

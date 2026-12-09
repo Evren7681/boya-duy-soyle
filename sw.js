@@ -1,35 +1,39 @@
 // Boya Duy Söyle - çevrimdışı destek, otomatik güncelleme
-// Kendi dosyalarımız: önce ağ (her yüklemede en yeni sürüm gelir), internet yoksa son kaydedilen sürüm.
-// Google Fonts: önce önbellek.
+// Kurulumda uygulamanın tüm dosyaları önbelleğe alınır: ilk açılıştan sonra internetsiz çalışır.
+// Kendi dosyalarımız: önce ağ (her yüklemede en yeni sürüm gelir), internet yoksa önbellek.
+// Ses kayıtları (audio/*.mp3): önce önbellek, çünkü içerikleri değişmez.
 // Bu dosyada sürüm değiştirmeye gerek yok.
 const CACHE = 'bds';
+const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'data.js', 'data2.js', 'data3.js', 'data4.js',
+  'audio/index.js', 'fonts/fredoka-latin.woff2', 'fonts/fredoka-latin-ext.woff2',
+  'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
-self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).catch(() => {}).then(() => self.skipWaiting()));
+});
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
 
-  if (url.origin === location.origin) {
-    const key = req.mode === 'navigate' ? 'index.html' : req;
-    e.respondWith(
-      fetch(req, { cache: 'no-store' })
-        .then(r => {
-          if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(key, c)); }
-          return r;
-        })
-        .catch(() => caches.match(key).then(hit => hit || caches.match('index.html')))
-    );
+  if (/\/audio\/.+\.mp3$/.test(url.pathname)) {
+    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
+      if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); }
+      return r;
+    })));
     return;
   }
 
-  if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
-    e.respondWith(
-      caches.match(req).then(hit => hit || fetch(req).then(r => {
-        const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); return r;
-      }))
-    );
-  }
+  const key = req.mode === 'navigate' ? 'index.html' : req;
+  e.respondWith(
+    fetch(req, { cache: 'no-store' })
+      .then(r => {
+        if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(key, c)); }
+        return r;
+      })
+      .catch(() => caches.match(key, { ignoreSearch: true }).then(hit => hit || caches.match('index.html')))
+  );
 });
