@@ -17,7 +17,7 @@ const SCROLLERS='.groups,.subtabs,.tabs,.chips,.tcats,.pal,.dpal,.npal,.stamps,.
     p.on('console',m=>{if(m.type()==='error'&&!/fonts\.g/.test(m.text()))add('konsol: '+m.text().slice(0,200))});
     p.on('response',r=>{if(r.status()>=400&&r.url().startsWith(URL))add(`HTTP ${r.status()} ${r.url()}`)});
     // test için iç fonksiyonlara erişim (yalnızca bu testte)
-    await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,'window.__t={show,svgOf};}');r.fulfill({response:res,body:t})});
+    await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,svgOf};}');r.fulfill({response:res,body:t})});
     await p.goto(URL);await p.waitForTimeout(400);
     await p.click('#wGuest');await p.fill('#suName','Ela');await (await p.$$('#suAges button'))[2].click();await p.click('#suOk');await p.waitForTimeout(400);
     if(await p.isVisible('#awGo'))await p.click('#awGo');

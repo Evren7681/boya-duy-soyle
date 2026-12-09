@@ -5,6 +5,19 @@
   "description": "3–7 yaş için boyama, çizim ve oyunlarla İngilizce",
   "scripts": {
     "test": "node tests/smoke.cjs && node tests/offline.cjs",
-    "serve": "python3 -m http.server 8080"
+    "serve": "python3 -m http.server 8080",
+    "build": "node tools/build.mjs",
+    "test:dist": "node tests/smoke.cjs dist",
+    "cap:sync": "npm run build && npx cap sync"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.11",
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "^6.1.0",
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/ios": "^7.6.11"
   }
 }

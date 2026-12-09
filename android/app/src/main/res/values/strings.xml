@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Boya Duy Söyle</string>
+    <string name="title_activity_main">Boya Duy Söyle</string>
+    <string name="package_name">com.boyaduysoyle.app</string>
+    <string name="custom_url_scheme">com.boyaduysoyle.app</string>
+</resources>

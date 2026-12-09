@@ -66,7 +66,13 @@ try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 let curAudio=null;const noFiles=/claude/.test(location.hostname)||location.protocol==='file:';
 const RF=()=>VS.rate==='slow'?.82:1;
 // kayıtlı ses: audio/index.js içindeki AUDIO_FILES listesinde olan dosya çalınır, yoksa telefonun sesi
-const stopSpeech=()=>{try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.onended=curAudio.onerror=null;curAudio.pause();curAudio=null}};
+// Mağaza sürümü (Capacitor): Android'in uygulama içi tarayıcısında speechSynthesis yoktur;
+// orada @capacitor-community/text-to-speech eklentisi telefonun okuma motorunu kullanır.
+const NTTS=(()=>{try{return !('speechSynthesis' in window)&&window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.TextToSpeech||null}catch(e){return null}})();
+let nttsTok=0;
+const nativeSay=(t,lang,rate,pitch,o)=>{const tok=++nttsTok;const done=()=>{if(tok===nttsTok&&o.end)o.end()};
+  NTTS.stop().catch(()=>{}).then(()=>NTTS.speak({text:t,lang,rate,pitch,volume:1,category:'playback'})).then(done,done);return true};
+const stopSpeech=()=>{nttsTok++;if(NTTS)NTTS.stop().catch(()=>{});try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.onended=curAudio.onerror=null;curAudio.pause();curAudio=null}};
 const AUDIO=new Set(window.AUDIO_FILES||[]);
 const normT=t=>String(t).replace(/\s+/g,' ').trim();
 const hashT=t=>{let h=0x811c9dc5;for(const ch of normT(t)){h^=ch.codePointAt(0);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
@@ -74,8 +80,8 @@ const SPOKEN=new Map();const logSpoken=(lang,t)=>{if(!t)return;const k=lang+'-'+
 const playFile=(key,o={})=>{if(noFiles||!AUDIO.has(key))return false;try{if(!o.keep)speechSynthesis.cancel()}catch(e){}if(curAudio)curAudio.pause();
   const a=new Audio('audio/'+key+'.mp3');a.playbackRate=RF();curAudio=a;let fin=false;const end=()=>{if(fin)return;fin=true;if(curAudio===a)curAudio=null;if(o.end)o.end()};
   a.onended=end;a.onerror=()=>{AUDIO.delete(key);if(o.fallback)o.fallback();else end()};a.play().catch(()=>{AUDIO.delete(key);if(o.fallback)o.fallback();else end()});return true};
-const ttsEn=(t,o={})=>{try{if(curAudio){curAudio.pause();curAudio=null}if(!o.keep)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=(o.rate||(age()<=4?.72:.82))*RF();u.pitch=o.pitch||1.15;if(voice)u.voice=voice;if(o.end){u.onend=o.end;u.onerror=o.end}speechSynthesis.speak(u);return true}catch(e){if(o.end)setTimeout(o.end,300);return false}};
-const ttsTr=(t,o={})=>{try{if(curAudio){curAudio.pause();curAudio=null}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=.95*RF();u.pitch=1.05;if(trVoice)u.voice=trVoice;if(o.end){u.onend=o.end;u.onerror=o.end}speechSynthesis.speak(u);return true}catch(e){if(o.end)setTimeout(o.end,300);return false}};
+const ttsEn=(t,o={})=>{if(NTTS){if(curAudio){curAudio.pause();curAudio=null}return nativeSay(t,'en-US',(o.rate||(age()<=4?.72:.82))*RF(),o.pitch||1.15,o)}try{if(curAudio){curAudio.pause();curAudio=null}if(!o.keep)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=(o.rate||(age()<=4?.72:.82))*RF();u.pitch=o.pitch||1.15;if(voice)u.voice=voice;if(o.end){u.onend=o.end;u.onerror=o.end}speechSynthesis.speak(u);return true}catch(e){if(o.end)setTimeout(o.end,300);return false}};
+const ttsTr=(t,o={})=>{if(NTTS){if(curAudio){curAudio.pause();curAudio=null}return nativeSay(t,'tr-TR',.95*RF(),1.05,o)}try{if(curAudio){curAudio.pause();curAudio=null}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=.95*RF();u.pitch=1.05;if(trVoice)u.voice=trVoice;if(o.end){u.onend=o.end;u.onerror=o.end}speechSynthesis.speak(u);return true}catch(e){if(o.end)setTimeout(o.end,300);return false}};
 const say=(t,o={})=>{logSpoken('en',t);if(playFile('en-'+hashT(t),Object.assign({},o,{fallback:()=>ttsEn(t,o)})))return true;return ttsEn(t,o)};
 const sayTr=(t,o={})=>{logSpoken('tr',t);if(playFile('tr-'+hashT(t),Object.assign({},o,{fallback:()=>ttsTr(t,o)})))return true;return ttsTr(t,o)};
 // yönlendirme: ayara göre Türkçe, İngilizce ya da ikisi; hedef İngilizce kelime/cümle her zaman İngilizce
@@ -310,7 +316,6 @@ $('gift').onclick=()=>{const g=$('gift');g.classList.remove('shake');void g.offs
 let raf=0,timers=[],last='',fsay='';
 function stopGame(){cancelAnimationFrame(raf);raf=0;timers.forEach(clearInterval);timers=[]}
 const GAMES={balloons:balloonGame,stars:starGame,find:findGame,memory:memoryGame,shapes:shapesGame,letter:letterGame,trace:traceGame,spell:spellGame,read:readGame,speak:speakGame};
-window.bdsPlay=(k,a)=>{if(a)prof().age=a;show('fun');GAMES[k]()};
 function surprise(){const k=shuf(cfg().g.filter(x=>x!==last))[0];last=k;show('fun');GAMES[k]()}
 function setQ(title,en,tr,spoken){$('fTitle').textContent=title;$('fQ').innerHTML=`${en}<span>${tr}</span>`;fsay={en:spoken===undefined?en.replace(/<[^>]+>/g,''):spoken,tr:String(tr).replace(/<[^>]+>/g,'')};if(fsay.en||fsay.tr)setTimeout(()=>guide(fsay.en,fsay.tr),300)}
 $('fSay').onclick=()=>{if(fsay)guide(fsay.en,fsay.tr)};
@@ -1522,7 +1527,6 @@ function phFinish(){if(PH.done)return;PH.done=true;const cv=phSnap(false),t=docu
   celebrate(()=>{toast('Galerine kaydedildi! ⭐');say('Beautiful!');PH.done=false})}
 $('phPrint').onclick=()=>{const cv=phSnap(true);const url=cv.toDataURL('image/png');const a=document.createElement('a');a.href=url;a.download='boyama-sayfasi.png';document.body.appendChild(a);a.click();a.remove();toast('Boyama sayfası indirildi; yazdırıp kağıtta da boyayabilirsiniz')};
 
-window.bdsDbg={show:x=>show(x),openTale:x=>openTale(x),paint:m=>{P.paintMode=m;save()}};window.bdsAll=()=>PICS;window.bdsSetTheme=t=>{P.theme=t;pic=PICS.find(p=>p.th===t)};window.bdsFill=p=>defaultFill(p);window.bdsPH=()=>({n:PH.nComp,sz:PH.pix.map((p,c)=>[p.length,PH.compCl[c]]),W:PH.W,H:PH.H,labels:PH.labels.map(l=>[l.x,l.y,PH.compCl[l.c]])});
 // =============== başlangıç ===============
 const acc0=S.get('account',null);
 if((!profiles||!profiles.length)&&(!acc0||!ACCOUNTS))show('welcome');

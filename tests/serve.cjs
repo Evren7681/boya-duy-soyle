@@ -1,6 +1,7 @@
 // Testler için küçük yerel sunucu: start() adresi döndürür, stop() kapatır.
 const http=require('http'),fs=require('fs'),path=require('path');
-const ROOT=path.join(__dirname,'..');
+// İsteğe bağlı: node tests/smoke.cjs dist  → yayın paketini test eder
+const ROOT=path.join(__dirname,'..',process.argv[2]==='dist'?'dist':'');
 const TYPES={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.woff2':'font/woff2','.webmanifest':'application/manifest+json','.mp3':'audio/mpeg','.json':'application/json'};
 let server;
 exports.start=()=>new Promise(r=>{server=http.createServer((req,res)=>{let p=decodeURIComponent(req.url.split('?')[0]);if(p==='/')p='/index.html';
