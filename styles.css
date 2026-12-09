@@ -892,3 +892,4 @@ html[data-motion=r] *,html[data-motion=r] *::before,html[data-motion=r] *::after
 .hwcard i{font-style:normal;font-size:14px;opacity:.85}
 .hwcard em{font-style:normal;background:var(--acc);color:#fff;border-radius:999px;padding:3px 10px;font-weight:700;font-size:13px}
 .hwcard.done em{background:var(--ok)}
+#tlSkip{background:transparent;box-shadow:none;color:var(--ink);opacity:.8;font-size:15px;text-decoration:underline;text-underline-offset:3px}

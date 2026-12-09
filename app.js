@@ -1454,18 +1454,23 @@ function taleScene(){
   const gs=t.ser&&i===0&&boSt().guess[t.id];
   $('tlNarr').innerHTML=`<span class="nbadge" id="tlBadge" hidden>🎙 Anne/baba sesiyle</span>${gs?`<span class="guess">Dünkü tahminin: “${esc(gs)}”. Bakalım!</span>`:''}<p>${esc(sc.n)}</p><div class="en"><span class="kws" lang="en">${sc.en.split(' ').map(w=>`<span class="kw">${esc(w)}</span>`).join(' ')}</span><button id="tlEn" aria-label="İngilizcesini dinle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/></svg></button><button class="btn sm" id="tlYou">Sen oku</button></div><span class="w">Yeni kelime: <b>${esc(w)}</b>${wt?' = '+esc(wt):''}${PRON[w]?' · okunuşu: '+esc(PRON[w]):''}</span>`;
   $('tlEn').onclick=()=>{stopRec();readAlong(sc)};
-  $('tlQ').hidden=true;$('tlQ').innerHTML='';$('tlNext').hidden=true;$('tlPal').hidden=false;$('tlHint').textContent='Şimdi resmi boya! Boyayınca masal devam edecek.';
+  $('tlQ').hidden=true;$('tlQ').innerHTML='';$('tlNext').hidden=true;$('tlPal').hidden=false;$('tlHint').textContent='Şimdi resmi boya! Boyayınca masal devam edecek.';$('tlSkip').hidden=false;
   if(!$('tlPal').querySelector('.sel')){const b=$('tlPal').querySelector(`[data-i="${PAL.indexOf(cur)}"]`)||$('tlPal').firstChild;b.classList.add('sel')}
   const host=$('tlMain');
   if(paintMode()==='tap'){host.innerHTML=svgOf(pp);paintWith(host,{});host.onclick=e=>{const r=e.target.closest('.r');if(!r||tl.colored)return;r.setAttribute('fill',cur.c);P.fills[pp.id][r.dataset.k]=cur.c;SFX.paint();const svg=host.querySelector('svg');const [x,y]=svgPt(svg,e);sparkle(svg,x,y,cur.c);if(keysOf(pp).every(k=>P.fills[pp.id][k]))sceneColored()}}
   else{host.onclick=null;setupFinger(host,pp,sceneColored)}
   setTimeout(()=>{if(scr==='tale'&&tl.list[tl.i]===it)narrateScene(sc,it.k)},350);
 }
+const skipFree=()=>P.skipPaint==='free';
+$('tlSkip').onclick=()=>{if(tl.colored)return;SFX.tap();const it=tl.list[tl.i],go=()=>{if(tl.list[tl.i]===it)sceneColored(true)};
+  if(skipFree())go();else{stopRec();openGate(go,'Çocuk bu resmi boyamadan masala devam etmek istiyor. Onaylıyorsanız soruyu yanıtlayın. (Ayarlar → Oyun bölümünden çocuğun serbestçe geçmesine izin verebilirsiniz.)')}};
 $('tlReplay').onclick=()=>{const it=tl.list[tl.i];if(it)narrateScene(it.s,it.k)};
-function sceneColored(){
-  if(tl.colored)return;tl.colored=true;const sc=tl.list[tl.i].s;$('tlMain').classList.add('ok');setTimeout(()=>{const m=$('tlMain');if(m)m.classList.remove('ok')},1200);
+function sceneColored(skip){
+  if(tl.colored)return;tl.colored=true;$('tlSkip').hidden=true;const sc=tl.list[tl.i].s;if(skip===true){$('tlPal').hidden=true;$('tlHint').textContent='';sceneGo(sc);return}$('tlMain').classList.add('ok');setTimeout(()=>{const m=$('tlMain');if(m)m.classList.remove('ok')},1200);
   SFX.ok();$('tlPal').hidden=true;$('tlHint').textContent='';const id=(PICS.find(p=>p.en===sc.w)||{}).id;if(id)learn(id);
   setTimeout(()=>{if(!playing)guide('Great coloring!','Harika boyadın!',sc.w)},300);
+  sceneGo(sc)}
+function sceneGo(sc){
   if(sc.q){const q=sc.q,order=shuf(q.a.map((a,j)=>j));$('tlQ').hidden=false;
     $('tlQ').innerHTML=`<b>${esc(q.t)}</b>${order.map(j=>`<button class="opt" data-j="${j}">${esc(q.a[j])}</button>`).join('')}<p id="tlFb"></p>`;
     setTimeout(()=>{if(!playing)sayTr(q.t+' '+order.map((j,k)=>(k?' ya da ':'')+q.a[j]).join(''))},2600);
@@ -1474,7 +1479,7 @@ function sceneColored(){
       else{b.classList.add('bad');$('tlFb').textContent=q.n;tone(330,0,.25,'sine',.1);sayTr(q.n)}}}
   else $('tlNext').hidden=false;
 }
-function chooseEnd(){const t=tl.t;$('tlPal').hidden=true;$('tlHint').textContent='';$('tlNext').hidden=true;
+function chooseEnd(){const t=tl.t;$('tlPal').hidden=true;$('tlSkip').hidden=true;$('tlHint').textContent='';$('tlNext').hidden=true;
   $('tlStage').innerHTML=t.ends.map((e,j)=>`<div class="side endc" data-j="${j}">${svgOf(tpic(e.scenes[0].p))}</div>`).join('');
   $('tlStage').querySelectorAll('.endc').forEach(d=>paintWith(d,tFill(tpic(t.ends[+d.dataset.j].scenes[0].p))));
   $('tlNarr').innerHTML='<p><b>Masalın sonunu sen seç!</b></p><div class="en">How does the story end? You choose!</div>';
@@ -1792,7 +1797,7 @@ $('boboStrip').addEventListener('click',e=>{const b=e.target.closest('[data-bo]'
 // bölüm sonu: yarına merak (tahmin sorusu + yarının gölge resmi)
 function boboEnd(t){const b=boSt(),first=!b.done.includes(t.id);if(first){b.done.push(t.id);b.last=dn()}day().lis++;questDo('art');save();
   const nx=BOBO[BOBO.indexOf(t)+1],c=t.cliff;
-  $('tlPal').hidden=true;$('tlHint').textContent='';$('tlNext').hidden=true;
+  $('tlPal').hidden=true;$('tlSkip').hidden=true;$('tlHint').textContent='';$('tlNext').hidden=true;
   $('tlStage').innerHTML=c.next?`<div class="main cliffpic">${silHtml(c.next)}</div>`:`<div class="main" id="tlMain">${svgOf(tpic('trex'))}</div>`;
   if(!c.next)paintWith($('tlStage'),tFill(tpic('trex')));
   $('tlNarr').innerHTML=`<p>${esc(c.n)}</p><div class="en">${esc(c.en)}</div>${nx?`<span class="w">Devamı yarın: <b>${nx.no}. bölüm · ${esc(nx.title)}</b></span>`:''}`;
@@ -1815,13 +1820,15 @@ function renderSettings(){
   segHtml('sMotion',[['auto','Normal'],['r','Azaltılmış']],UI.motion,'mo');
   $('sVib').innerHTML=`<span style="min-width:7.5em">Titreşim</span><button data-vb="1"${UI.vib?' class="sel"':''}>Açık</button><button data-vb="0"${UI.vib?'':' class="sel"'}>Kapalı</button>`;
   $('sGift').innerHTML=`<span style="min-width:7.5em">Sürpriz hediye</span><button data-gf="1"${P.noGift?'':' class="sel"'}>Açık</button><button data-gf="0"${P.noGift?' class="sel"':''}>Kapalı</button>`;
+  segHtml('sSkip',[['gate','Ebeveyne sorsun'],['free','Çocuk serbestçe geçsin']],skipFree()?'free':'gate','sk');
+  $('sSkipD').textContent=skipFree()?'Çocuk masallarda ve Bobo bölümlerinde resmi boyamadan "Boyamadan geç" ile devam edebilir.':'Çocuk "Boyamadan geç"e bastığında ebeveyn kapısı açılır; masal ancak siz onaylarsanız boyamadan devam eder.';
   $('sBuddy').innerHTML=`<span style="min-width:7.5em">Oyun arkadaşı kartı</span><button data-bd="1"${P.noBuddy?'':' class="sel"'}>Açık</button><button data-bd="0"${P.noBuddy?' class="sel"':''}>Kapalı</button>`;
 }
 $('settings').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;let hit=true;
   if(d.rs!==undefined){P.rest=+d.rs;restAcc=0;save()}
   else if(d.th){UI.theme=d.th;saveUI()}else if(d.fs){UI.font=d.fs;saveUI()}else if(d.mo){UI.motion=d.mo;saveUI()}
   else if(d.vb!==undefined){UI.vib=d.vb==='1';saveUI();if(UI.vib)vib('ok')}
-  else if(d.gf!==undefined){P.noGift=d.gf==='0';save()}else if(d.bd!==undefined){P.noBuddy=d.bd==='0';save()}
+  else if(d.sk){P.skipPaint=d.sk;save()}else if(d.gf!==undefined){P.noGift=d.gf==='0';save()}else if(d.bd!==undefined){P.noBuddy=d.bd==='0';save()}
   else if(d.sg){const t=$('sg-'+d.sg);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});hit=false}
   else hit=false;
   if(hit){SFX.tap();renderSettings()}});
