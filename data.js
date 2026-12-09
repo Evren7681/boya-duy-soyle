@@ -7,11 +7,11 @@ const NUMTR=['bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz','o
 const THEMES=[{id:'animals',tr:'Hayvanlar',en:'Animals'},{id:'food',tr:'Meyveler',en:'Food'},{id:'world',tr:'Dünyam',en:'My world'},{id:'shapes',tr:'Şekiller',en:'Shapes'}];
 // o=seçenek sayısı, need=balon hedefi, cnt=sayma hedefi, pairs=hafıza çifti, sp=hız
 const AGE={
- 3:{label:'3 yaş',desc:'Renkler, şekiller ve ilk kelimeler',o:2,need:3,cnt:5,pairs:2,sp:.7,g:['balloons','stars','find','memory','shapes']},
- 4:{label:'4 yaş',desc:'Renkler, 1–5 sayılar, şekiller, konuşma',o:3,need:4,cnt:5,pairs:2,sp:.85,g:['balloons','stars','find','memory','shapes','speak']},
- 5:{label:'5 yaş',desc:'1–10 sayılar, ilk harfler, konuşma',o:3,need:4,cnt:10,pairs:3,sp:1,g:['balloons','stars','find','memory','shapes','letter','speak']},
- 6:{label:'6 yaş',desc:'Harf çizme ve kelime yapma (ipuçlu)',o:4,need:5,cnt:10,pairs:3,sp:1.1,g:['balloons','stars','memory','letter','trace','spell','speak']},
- 7:{label:'7 yaş · 1. sınıf',desc:'Kelime yazma ve okuma',o:4,need:5,cnt:10,pairs:4,sp:1.2,g:['balloons','memory','letter','trace','spell','read','speak']}
+ 3:{label:'3 yaş',desc:'Renkler, şekiller ve ilk kelimeler',o:2,need:3,cnt:5,pairs:2,sp:.7,g:['bpop','feed','paint','count','balloons','stars','find','memory','shapes']},
+ 4:{label:'4 yaş',desc:'Renkler, 1–5 sayılar, şekiller, konuşma',o:3,need:4,cnt:5,pairs:2,sp:.85,g:['bpop','feed','paint','count','odd','balloons','stars','find','memory','shapes','speak']},
+ 5:{label:'5 yaş',desc:'1–10 sayılar, ilk harfler, konuşma',o:3,need:4,cnt:10,pairs:3,sp:1,g:['bpop','feed','paint','count','odd','bubble','balloons','stars','find','memory','shapes','letter','speak']},
+ 6:{label:'6 yaş',desc:'Harf çizme ve kelime yapma (ipuçlu)',o:4,need:5,cnt:10,pairs:3,sp:1.1,g:['bpop','feed','paint','count','odd','bubble','where','balloons','stars','memory','letter','trace','spell','speak']},
+ 7:{label:'7 yaş · 1. sınıf',desc:'Kelime yazma ve okuma',o:4,need:5,cnt:10,pairs:4,sp:1.2,g:['bpop','feed','paint','count','odd','bubble','where','balloons','memory','letter','trace','spell','read','speak']}
 };
 const GNAME={balloons:'Balon patlat',stars:'Yıldız say',find:'Bul bakalım',memory:'Hafıza kartları',shapes:'Şekil bul',letter:'İlk harf',trace:'Harf çiz',spell:'Kelime yap',read:'Oku ve bul',speak:'Konuş bakalım'};
 
