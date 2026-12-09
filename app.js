@@ -31,7 +31,7 @@ const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clea
 const copyText=t=>{try{navigator.clipboard.writeText(t).then(()=>toast('Kopyalandı')).catch(()=>toast('Kopyalanamadı, bu önizlemede izin yok'))}catch(e){toast('Kopyalanamadı')}};
 const shake=el=>{el.classList.remove('no');void el.offsetWidth;el.classList.add('no')};
 const MSC=id=>MASCOTS.find(m=>m.id===id);
-const setAv=(el,id)=>{const M=MSC(id);if(M){el.innerHTML=`<svg viewBox="0 0 300 300" role="img" aria-label="${M.name}">${mascotSvg(M)}</svg>`;return}const A=AVATARS.find(a=>a.id===id);if(A){el.innerHTML=`<svg viewBox="0 0 300 300" role="img" aria-label="${A.tr}">${A.svg}</svg>`;return}const p=byId(id)||PICS[0];el.innerHTML=svgOf(p);paintWith(el,defaultFill(p))};
+const setAv=(el,id)=>{if(id==='monster'){let g='';try{g=prof().g}catch(e){}id=g==='k'?'princess':'prince'}const M=MSC(id);if(M){el.innerHTML=`<svg viewBox="0 0 300 300" role="img" aria-label="${M.name}">${mascotSvg(M)}</svg>`;return}const A=AVATARS.find(a=>a.id===id);if(A){el.innerHTML=`<svg viewBox="0 0 300 300" role="img" aria-label="${A.tr}">${A.svg}</svg>`;return}const p=byId(id)||PICS[0];el.innerHTML=svgOf(p);paintWith(el,defaultFill(p))};
 const avHtml=id=>{const d=document.createElement('div');setAv(d,id);return d.innerHTML};
 
 // =============== profiller ve veri ===============
@@ -544,7 +544,7 @@ function listenLock(host,speak,txt){const t=++lkTok;if(!host)return;host.classLi
 const glv=g=>((P&&P.glv)||{})[g]||1;
 const GDEF={
  bpop:{tr:'Kelime balonları',en:'Word balloons',ic:'balloon',lv:1,nw:1,d:'Dinle, doğru resmin balonunu patlat'},
- feed:{tr:'Aç canavar',en:'Feed the monster',ic:'banana',lv:1,nw:1,d:'Canavar ne istiyor? Dinle ve ver'},
+ feed:{get tr(){return ROY().tr+' acıktı'},get en(){return 'Feed the '+ROY().en},ic:'banana',lv:1,nw:1,get d(){return ROY().tr+' ne istiyor? Dinle ve ver'}},
  paint:{tr:'Boya bakalım',en:'Colour it',ic:'crayons',lv:1,nw:1,d:'Rengi dinle, resmi o renge boya'},
  count:{tr:'Kaç tane?',en:'How many?',ic:'apple',lv:1,nw:1,d:'Dokunarak say, sayıyı bul'},
  odd:{tr:'Hangisi farklı?',en:'Odd one out',ic:'frog',lv:1,nw:1,d:'Gruba uymayanı bul'},
@@ -593,16 +593,19 @@ function bpopGame(){const lv=glv('bpop'),pool=gPool(),k=[2,3,4][lv-1],need=[3,4,
     else{if(!wrong){wrong=true;missed(t.id)}shake(it.el);SFX.no();sayWord(it.o.p)}});
   $('arena').classList.add('big-fly');$('sc').textContent=`0 / ${need}`}
 
-// 2) Aç canavar: canavarın istediği yiyeceği ver
-const MONSTER=c=>`<svg viewBox="0 0 200 170" class="mon"><g class="mon-b"><path d="M30 150Q20 60 60 40Q100 10 140 40Q180 60 170 150Z" fill="${c}" stroke="#1d2a6b" stroke-width="5"/><path d="M58 44L50 12 76 36ZM142 44L150 12 124 36Z" fill="${c}" stroke="#1d2a6b" stroke-width="4" stroke-linejoin="round"/><circle cx="76" cy="70" r="17" fill="#fff" stroke="#1d2a6b" stroke-width="4"/><circle cx="124" cy="70" r="17" fill="#fff" stroke="#1d2a6b" stroke-width="4"/><circle class="mon-p" cx="80" cy="74" r="7" fill="#1d2a6b"/><circle class="mon-p" cx="128" cy="74" r="7" fill="#1d2a6b"/><circle cx="60" cy="98" r="8" fill="#ff8a80" opacity=".6"/><circle cx="140" cy="98" r="8" fill="#ff8a80" opacity=".6"/></g><g class="mon-m"><path d="M62 106Q100 154 138 106Z" fill="#7b1f2b" stroke="#1d2a6b" stroke-width="5" stroke-linejoin="round"/><path d="M76 108l7 11 7-11M110 108l7 11 7-11" fill="#fff"/></g></svg>`;
+// 2) Prenses / Prens acıktı: istediği yiyeceği ver (kız → prenses, erkek → prens)
+const ROY=()=>((prof()||{}).g==='e')?{id:'prince',tr:'Prens',en:'prince'}:{id:'princess',tr:'Prenses',en:'princess'};
+const MONSTER=()=>{const r=ROY(),A=AVATARS.find(x=>x.id===r.id),y=r.id==='prince'?178:182;
+  const body=A.svg.replace(/<circle cx="125" cy="\d+" r="10"[\s\S]*?stroke-linecap="round"\/>/,'');
+  return `<svg viewBox="0 0 300 300" class="mon roy"><g class="mon-b">${body}<circle cx="125" cy="${y}" r="10" fill="#1d2a6b" class="mon-p"/><circle cx="175" cy="${y}" r="10" fill="#1d2a6b" class="mon-p"/><circle cx="128" cy="${y-3}" r="3" fill="#fff"/><circle cx="178" cy="${y-3}" r="3" fill="#fff"/></g><g class="mon-m" style="transform-origin:150px ${y+28}px"><path d="M124 ${y+24}Q150 ${y+62} 176 ${y+24}Z" fill="#c62828" stroke="#1d2a6b" stroke-width="6" stroke-linejoin="round"/><path d="M134 ${y+26}h32v6h-32z" fill="#fff"/></g></svg>`};
 function feedGame(){const lv=glv('feed'),o=[2,3,4][lv-1],reqN=[1,2,3][lv-1];
   const foods=agePics().filter(p=>{const g=grpOf(p);return g&&g.id==='g_food'}),up=gPool().filter(p=>foods.includes(p)),F=up.length>=o?up:foods;
   const A=arena('plain feed');const col=shuf(['#7cb342','#ab47bc','#29b6f6','#ff7043'])[0];let r=0,cur=null,wrong=false;
-  A.innerHTML=`<div class="mon-w">${MONSTER(col)}<div class="mon-say" id="monSay"></div></div><div class="foods" id="foods"></div><div class="score" id="sc"></div>`;
+  A.innerHTML=`<div class="mon-w">${MONSTER()}<div class="mon-say" id="monSay"></div></div><div class="foods" id="foods"></div><div class="score" id="sc"></div>`;
   const ask=()=>{if(scr!=='fun')return;const opts=shuf(F).slice(0,o);cur=opts[0];wrong=false;
     $('foods').innerHTML=shuf(opts).map(p=>`<button class="cd up food" data-id="${p.id}" aria-label="${p.en}">${svgOf(p)}</button>`).join('');$('foods').querySelectorAll('.food').forEach(b=>paintC(b,byId(b.dataset.id)));
     $('monSay').textContent=`I want ${art(cur.en)} ${cur.en}!`;$('sc').textContent=`${r} / ${reqN}`;
-    setQ('Aç canavar',`I want ${art(cur.en)} ${cur.en}!`,`Canavar ${cur.tr} istiyor!`)};
+    setQ(ROY().tr+' acıktı',`I want ${art(cur.en)} ${cur.en}!`,`${ROY().tr} ${cur.tr} istiyor!`)};
   A.onclick=e=>{const b=e.target.closest('.food');if(!b||!cur||b.classList.contains('eaten'))return;const p=byId(b.dataset.id),m=A.querySelector('.mon');
     if(p===cur){cur=null;b.classList.add('eaten');SFX.ok();m.classList.add('chomp');[.3,.48,.66].forEach(t=>tone(170,t,.1,'square',.12,80));if(!wrong)learn(p.id);
       setTimeout(()=>{if(!m.isConnected)return;m.classList.remove('chomp');r++;$('sc').textContent=`${r} / ${reqN}`;

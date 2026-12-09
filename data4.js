@@ -71,10 +71,10 @@ const MASCOTS=[
  {id:'m5e1',age:5,g:'e',name:'Tilo',base:'fox',a:[['cap',150,86,.95,0,'#1e88e5']]},
  {id:'m5e2',age:5,g:'e',name:'Dino',base:'dino',a:[['bowtie',150,258,.95,0,'#1e88e5']]},
  // 6 yaş · Okula hazırlık
- {id:'m6k1',age:6,g:'k',name:'Robiş',base:'robot',a:[['bow',208,92,1,20,'#ec407a']]},
+ {id:'m6k1',age:6,g:'k',name:'Prenses Nil',base:'princess',a:[]},
  {id:'m6k2',age:6,g:'k',name:'Lale',base:'bunny',a:[['glasses',150,172,1,0,'#8e24aa'],['bow',150,92,.85,0,'#f06292']]},
  {id:'m6e1',age:6,g:'e',name:'Robi',base:'robot',a:[['bowtie',150,264,.95,0,'#fb8c00']]},
- {id:'m6e2',age:6,g:'e',name:'Gıdık',base:'monster',a:[['cap',150,58,1.05,-8,'#43a047']]},
+ {id:'m6e2',age:6,g:'e',name:'Prens Ege',base:'prince',a:[]},
  // 7 yaş · 1. sınıf
  {id:'m7k1',age:7,g:'k',name:'Ayla',base:'astro',a:[['bow',208,70,1.05,20,'#f06292']]},
  {id:'m7k2',age:7,g:'k',name:'Işıl',base:'unicorn',a:[['glasses',150,160,1,0,'#ec407a']]},
