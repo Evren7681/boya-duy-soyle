@@ -211,3 +211,44 @@ const UNITS=[
  {id:'u9',no:9,term:2,en:'Fruit',tr:'Meyveler',words:['apple','banana','cherry','pear','strawberry','grapes','watermelon','orange','lemon','peach'],chat:'like'},
  {id:'u10',no:10,term:2,en:'Animals',tr:'Hayvanlar',words:['lion','elephant','giraffe','monkey','zebra','bear','cow','horse','sheep','duck'],chat:'what'}
 ];
+
+// ---- Hareketli şarkılar (söyle ve hareket et): sözler bu uygulama için yazıldı. mv: maskotun ve çocuğun hareketi ----
+const MOVES={wave:'El salla!',jump:'Zıpla!',clap:'Alkışla!',spin:'Dön!',stomp:'Ayaklarını vur!',fly:'Kollarını aç, uç!',swim:'Yüz!',touch:'Dokun!',shake:'Sallan!',stretch:'Uzan, gerin!',sleep:'Uyu!',hop:'Tek ayakla zıpla!'};
+const ACT_SONGS=[
+ {id:'a_hello',unit:'u2',title:'Hello, Hello!',tr:'Merhaba şarkısı',pic:'boy',lines:[
+  {t:'Hello, hello, wave your hand!',tr:'Merhaba, merhaba, el salla!',pic:'hand',mv:'wave'},
+  {t:'Hello, hello, jump up high!',tr:'Merhaba, merhaba, yükseğe zıpla!',pic:'boy',mv:'jump'},
+  {t:'Hello, hello, clap, clap, clap!',tr:'Merhaba, merhaba, alkış, alkış!',pic:'girl',mv:'clap'},
+  {t:'Hello, hello, turn around!',tr:'Merhaba, merhaba, dön bakalım!',pic:'star',mv:'spin'},
+  {t:'Hello, my friend! Nice to meet you!',tr:'Merhaba arkadaşım! Tanıştığıma sevindim!',pic:'heart',mv:'wave'}]},
+ {id:'a_body',unit:'u7',title:'Touch Your Nose',tr:'Burnuna dokun',pic:'nose',lines:[
+  {t:'Touch your nose, one, two, three!',tr:'Burnuna dokun, bir, iki, üç!',pic:'nose',mv:'touch'},
+  {t:'Touch your ears, one, two, three!',tr:'Kulaklarına dokun, bir, iki, üç!',pic:'ear',mv:'touch'},
+  {t:'Shake your hands, shake, shake, shake!',tr:'Ellerini salla, salla, salla!',pic:'hand',mv:'shake'},
+  {t:'Stomp your feet, stomp, stomp, stomp!',tr:'Ayaklarını vur, güm, güm, güm!',pic:'foot',mv:'stomp'},
+  {t:'Close your eyes and say goodnight!',tr:'Gözlerini kapat ve iyi geceler de!',pic:'eye',mv:'sleep'}]},
+ {id:'a_animals',unit:'u10',title:'Move Like Animals',tr:'Hayvanlar gibi hareket et',pic:'frog',lines:[
+  {t:'Jump like a frog! Jump, jump, jump!',tr:'Kurbağa gibi zıpla!',pic:'frog',mv:'jump'},
+  {t:'Stomp like an elephant! Stomp, stomp!',tr:'Fil gibi ayaklarını vur!',pic:'elephant',mv:'stomp'},
+  {t:'Fly like a bird! Fly, fly, fly!',tr:'Kuş gibi uç!',pic:'bird',mv:'fly'},
+  {t:'Swim like a fish! Swim, swim, swim!',tr:'Balık gibi yüz!',pic:'fish',mv:'swim'},
+  {t:'Hop like a rabbit! Hop, hop, hop!',tr:'Tavşan gibi sek!',pic:'hare',mv:'hop'},
+  {t:'Sleep like a bear. Shhh!',tr:'Ayı gibi uyu. Şşş!',pic:'bear',mv:'sleep'}]},
+ {id:'a_count',unit:'u4',title:'Clap and Count',tr:'Alkışla ve say',pic:'num5',lines:[
+  {t:'One! Clap your hands one time!',tr:'Bir! Bir kere alkışla!',pic:'num1',mv:'clap'},
+  {t:'Two! Jump two times! Jump, jump!',tr:'İki! İki kere zıpla!',pic:'num2',mv:'jump'},
+  {t:'Three! Turn around three times!',tr:'Üç! Üç kere dön!',pic:'num3',mv:'spin'},
+  {t:'Four! Stomp four times!',tr:'Dört! Dört kere ayağını vur!',pic:'num4',mv:'stomp'},
+  {t:'Five! Wave five times! Bye bye!',tr:'Beş! Beş kere el salla!',pic:'num5',mv:'wave'}]},
+ {id:'a_colors',unit:'u5',title:'Colour Hunt',tr:'Renk avı',pic:'balloon',lines:[
+  {t:'Red, red! Touch something red!',tr:'Kırmızı! Kırmızı bir şeye dokun!',pic:'apple',fill:'#e53935',mv:'touch'},
+  {t:'Blue, blue! Touch something blue!',tr:'Mavi! Mavi bir şeye dokun!',pic:'ball',fill:'#1e88e5',mv:'touch'},
+  {t:'Yellow, yellow! Jump like the sun!',tr:'Sarı! Güneş gibi zıpla!',pic:'sun',fill:'#fdd835',mv:'jump'},
+  {t:'Green, green! Stretch like a tree!',tr:'Yeşil! Ağaç gibi uzan!',pic:'tree',mv:'stretch'},
+  {t:'All the colours! Clap, clap, clap!',tr:'Bütün renkler! Alkış, alkış!',pic:'rainbow',mv:'clap'}]},
+ {id:'a_fruit',unit:'u9',title:'Fruit Shake',tr:'Meyve dansı',pic:'banana',lines:[
+  {t:'Shake, shake, shake the apple tree!',tr:'Elma ağacını salla!',pic:'apple',mv:'shake'},
+  {t:'Peel, peel, peel a banana!',tr:'Muzu soy!',pic:'banana',mv:'stretch'},
+  {t:'Squeeze, squeeze, squeeze an orange!',tr:'Portakalı sık!',pic:'orange',mv:'clap'},
+  {t:'Yum, yum, yummy! I love fruit!',tr:'Mmm, çok lezzetli! Meyveyi severim!',pic:'strawberry',mv:'spin'}]}
+];

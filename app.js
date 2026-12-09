@@ -138,7 +138,7 @@ let scr='',pending=false,gateNext='parent',rec=null,songTok=0;
 const TABS=['home','atelier','tales','values','listen','album'];
 const KIDS=['home','path','unit','tales','tale','color','fun','atelier','draw','mix','lines','gallery','listen','song','story','album','hunt','duel','num','pix','dots','values','value','feel','calm','photo'];
 const SUB=['draw','mix','lines','gallery','song','story','num','pix','dots'];
-const RENDER={path:()=>renderPath(),unit:()=>{if(!LS)show('path')},settings:()=>{renderParent();renderSettings()},tales:()=>renderTales(),photo:()=>renderPhoto(),values:()=>renderValues(),feel:()=>renderFeel(),calm:()=>renderCalm(),narrate:()=>{narT=null;renderNarrate()},welcome:()=>renderWelcome(),stop:()=>renderStop(),talk:()=>renderTalk(),voice:()=>renderVoice(),home:()=>renderHome(),parent:()=>renderParent(),album:()=>renderAlbum(),atelier:()=>renderAtelier(),listen:()=>renderListen(),gallery:()=>renderGallery(),mix:()=>renderMix(),who:()=>renderWho()};
+const RENDER={settings:()=>{renderParent();renderSettings();renderRem()},path:()=>renderPath(),unit:()=>{if(!LS)show('path')},tales:()=>renderTales(),photo:()=>renderPhoto(),values:()=>renderValues(),feel:()=>renderFeel(),calm:()=>renderCalm(),narrate:()=>{narT=null;renderNarrate()},welcome:()=>renderWelcome(),stop:()=>renderStop(),talk:()=>renderTalk(),voice:()=>renderVoice(),home:()=>renderHome(),parent:()=>renderParent(),album:()=>renderAlbum(),atelier:()=>renderAtelier(),listen:()=>renderListen(),gallery:()=>renderGallery(),mix:()=>renderMix(),who:()=>renderWho()};
 let navStack=[];const NOPUSH=['gate','welcome','register','login','setup','wiz','who','stop','night'];
 // çizim tuvalinin kenar uzunluğu: yatayda sol sütunu doldurur (styles.css .split kuralıyla aynı), dikeyde sütun genişliği
 const SPLIT_MQ=matchMedia('(orientation:landscape) and (min-width:640px)');
@@ -269,7 +269,7 @@ function renderHome(){
   $('ageTag').textContent=cfg().label+' · Boya, dinle, söyle!';
   $('starN').textContent=P.stars;
   renderQuest();
-  applyAgeLook();fixTheme();renderAgeWorld();renderBuddy();renderBoboBanner();renderPathCard();buddyHello();
+  applyAgeLook();fixTheme();renderAgeWorld();hwTake();renderBuddy();renderBoboBanner();renderHwCard();renderPathCard();buddyHello();
   ['talk','voice','hunt','duel'].forEach(k=>{const el=$('to'+k[0].toUpperCase()+k.slice(1));if(el)el.hidden=!AP().fam.includes(k)});
   const th=THEMES.find(t=>t.id===P.theme),grp=GROUPS.find(g=>g.id===th.g);
   $('groups').innerHTML=GROUPS.filter(g=>ageSubs(g).length).map(g=>{const ids=g.subs.map(s=>s.id),n=PICS.filter(x=>ids.includes(x.th)&&ageOK(x)),d=n.filter(x=>P.done.includes(x.id)).length;return `<button data-gr="${g.id}"${g===grp?' class="sel"':''}><span class="gi" data-ic="${g.icon}">${svgOf(byId(g.icon)||PICS[0])}</span><b>${g.tr}</b><small>${d}/${n.length}</small></button>`}).join('');
@@ -750,28 +750,33 @@ $('galView').addEventListener('click',e=>{const b=e.target.closest('[data-gi]');
 
 // =============== dinle: şarkılar ve hikâyeler ===============
 function renderListen(){
+  $('actMenu').innerHTML=ACT_SONGS.map(s=>`<button data-song="${s.id}"><div class="ic" style="background:#fff">${svgOf(byId(s.pic))}</div><b>${s.title}</b><span>${s.tr} · hareketli</span></button>`).join('');
+  $('actMenu').querySelectorAll('button').forEach(b=>paintC(b,byId(ACT_SONGS.find(s=>s.id===b.dataset.song).pic)));
   $('songMenu').innerHTML=SONGS.map(s=>`<button data-song="${s.id}"><div class="ic" style="background:#fff">${svgOf(byId(s.pic))}</div><b>${s.title}</b><span>${s.tr}</span></button>`).join('');
   $('storyMenu').innerHTML=STORIES.map(s=>`<button data-story="${s.id}"><div class="ic" style="background:#fff">${svgOf(byId(s.cover))}</div><b>${s.title}</b><span>${s.tr} · ${s.pages.length} sayfa</span></button>`).join('');
   $('songMenu').querySelectorAll('button').forEach(b=>paintC(b,byId(SONGS.find(s=>s.id===b.dataset.song).pic)));
   $('storyMenu').querySelectorAll('button').forEach(b=>paintC(b,byId(STORIES.find(s=>s.id===b.dataset.story).cover)));
 }
 $('songMenu').addEventListener('click',e=>{const b=e.target.closest('button');if(b){SFX.tap();openSong(b.dataset.song)}});
+$('actMenu').addEventListener('click',e=>{const b=e.target.closest('button');if(b){SFX.tap();openSong(b.dataset.song)}});
 $('storyMenu').addEventListener('click',e=>{const b=e.target.closest('button');if(b){SFX.tap();openStory(b.dataset.story)}});
 let song=null;
 const linePic=(l)=>{const p=byId(l.pic),f=Object.assign({},colorOf(p));if(l.fill)f[p.main]=l.fill;return{p,f}};
 function openSong(id){
-  song=SONGS.find(s=>s.id===id);show('song');$('sgTitle').innerHTML=`${song.title}<small>${song.tr}</small>`;
+  song=SONGS.concat(ACT_SONGS).find(s=>s.id===id);show('song');$('sgTitle').innerHTML=`${song.title}<small>${song.tr}</small>`;
   $('sgLines').innerHTML=song.lines.map((l,i)=>`<li data-i="${i}">${l.t}<small>${l.tr}</small></li>`).join('');
   showLine(0,false);$('sgPlay').textContent='Çal ▸';
 }
-function showLine(i,bounce){const {p,f}=linePic(song.lines[i]);$('sgStage').innerHTML=svgOf(p);paintWith($('sgStage'),f);if(bounce)$('sgStage').querySelector('svg').classList.add('bounce');
+function showLine(i,bounce){const l=song.lines[i],{p,f}=linePic(l);
+  if(l.mv){$('sgStage').innerHTML=`<div class="act"><div class="act-m${bounce?' mv-'+l.mv:''}" id="actM"></div><div class="act-p">${svgOf(p)}</div><b class="act-l" id="actL">${bounce?'Sen de: ':''}${MOVES[l.mv]}</b></div>`;budAv($('actM'));paintWith($('sgStage').querySelector('.act-p'),f)}
+  else{$('sgStage').innerHTML=svgOf(p);paintWith($('sgStage'),f);if(bounce)$('sgStage').querySelector('svg').classList.add('bounce')}
   $('sgLines').querySelectorAll('li').forEach(li=>li.classList.toggle('on',+li.dataset.i===i&&bounce))}
 function playSong(){
   const tok=++songTok;let i=0;$('sgPlay').textContent='Durdur ■';
   const next=()=>{if(tok!==songTok)return;
     if(i>=song.lines.length){$('sgPlay').textContent='Tekrar çal ▸';showLine(song.lines.length-1,false);giveStar();day().lis++;questDo('art');save();celebrate(()=>toast('Şarkı bitti! +1 yıldız'));return}
     const l=song.lines[i];showLine(i,true);playMotif(i);
-    setTimeout(()=>{if(tok!==songTok)return;let fired=false;const go=()=>{if(fired||tok!==songTok)return;fired=true;i++;setTimeout(next,350)};
+    setTimeout(()=>{if(tok!==songTok)return;let fired=false;const go=()=>{if(fired||tok!==songTok)return;fired=true;if(l.mv){const L=$('actL');if(L)L.classList.add('now');[0,.55,1.1,1.65].forEach((t,k)=>tone(k%2?523:784,t,.15,'square',.07));setTimeout(()=>{i++;next()},2500)}else{i++;setTimeout(next,350)}};
       say(l.t,{rate:.85,pitch:1.35,end:go});setTimeout(go,1500+l.t.split(' ').length*520)},700)};
   next();
 }
@@ -845,7 +850,7 @@ function renderParent(){
   const recL=AGE_LIMIT[p.age];$('seg').innerHTML=[15,20,30,40,50,60].map(m=>`<button data-m="${m}"${m===P.limit?' class="sel"':''}>${m} dk${m===recL?' ✓':''}</button>`).join('')+`<span class="small" style="margin:0">✓ = yaşına önerilen</span>`;
   $('pSfx').innerHTML=`<span style="min-width:7.5em">Oyun efektleri</span><button data-s="1"${sfxOn?' class="sel"':''}>Açık</button><button data-s="0"${sfxOn?'':' class="sel"'}>Kapalı</button>`;
   $('pMic').innerHTML=`<span style="min-width:7.5em">Mikrofon</span><button data-mc="1"${micOn?' class="sel"':''}>Açık</button><button data-mc="0"${micOn?'':' class="sel"'}>Kapalı</button>`;
-  $('tTheme').innerHTML=THEMES.map(t=>`<option value="${t.id}">${GROUPS.find(g=>g.id===t.g).tr} › ${t.tr} (${PICS.filter(x=>x.th===t.id).length} resim)</option>`).join('');
+  renderHwMaker();$('tTheme').innerHTML=THEMES.map(t=>`<option value="${t.id}">${GROUPS.find(g=>g.id===t.g).tr} › ${t.tr} (${PICS.filter(x=>x.th===t.id).length} resim)</option>`).join('');
   $('prSel').innerHTML=THEMES.map(t=>`<optgroup label="${t.tr}">${PICS.filter(x=>x.th===t.id).map(x=>`<option value="${x.id}">${x.tr} · ${x.en}</option>`).join('')}</optgroup>`).join('');
 }
 $('pProfs').addEventListener('click',e=>{const b=e.target.closest('.pr');if(!b||b.dataset.pid===pid)return;load(b.dataset.pid);SFX.ok();toast(`${prof().name||'Profil'} seçildi`);renderParent()});
@@ -1905,16 +1910,17 @@ function unRender(){if(!LS)return;const st=unStep(),u=LS.u;
     paintVis(B);setTimeout(()=>{if(scr==='unit')findSay(id)},300)}
   else if(st==='chat')chatStart();
   else{const N=LS.ws.length,ok=Math.max(0,N-LS.miss),stars=LS.miss===0?3:LS.miss<=2?2:1;
-    if(!LS.paid){LS.paid=true;giveStar(stars);day().wins++;questDo('win');if(LS.u&&LS.u.words.every(w=>srs()[w]))uSt()[LS.u.id]=dn();save()}
+    if(!LS.paid){LS.paid=true;giveStar(stars);hwDone(ok,N,stars);day().wins++;questDo('win');if(LS.u&&LS.u.words.every(w=>srs()[w]))uSt()[LS.u.id]=dn();save()}
     const u=LS.u,full=u&&uSt()[u.id],nx=u&&UNITS[UNITS.indexOf(u)+1],pk=u&&u.words.find(w=>!w.startsWith('c:'));
     B.innerHTML=`<div class="un-done"><div class="sp-av" id="unAv"></div><div class="un-stars">${'★'.repeat(stars)}<span>${'★'.repeat(3-stars)}</span></div><h2>${LS.rev?'Tekrar bitti!':full?'Ünite tamam!':'Ders bitti!'}</h2><p>${ok} / ${N} kelimeyi ilk denemede buldun. +${stars} yıldız</p>${u?`<p class="small">Bu ünitede ${uProg(u)} / ${u.words.length} kelimeyle tanıştın${uMast(u)?`, ${uMast(u)} tanesi artık kalıcı`:''}. ${full?'Kelimeler birkaç gün sonraki kısa tekrarlarla kalıcı olacak.':'Bir ders daha yaparsan ünite tamamlanır.'}</p>`:''}
-      <div class="tools">${pk?`<button class="btn" data-un="paint">Bir resim boya</button>`:''}<button class="btn" data-un="path">Okul yolu</button>${u&&!full?'<button class="btn big" data-un="again">Bir ders daha</button>':nx&&uOpen(nx)?`<button class="btn big" data-un="nextu">Ünite ${nx.no} ▸</button>`:''}</div></div>`;
+      <div class="tools">${pk?`<button class="btn" data-un="paint">Bir resim boya</button>`:''}${u&&ACT_SONGS.find(a=>a.unit===u.id)?`<button class="btn" data-un="song">Şarkısını söyle</button>`:''}<button class="btn" data-un="path">Okul yolu</button>${u&&!full?'<button class="btn big" data-un="again">Bir ders daha</button>':nx&&uOpen(nx)?`<button class="btn big" data-un="nextu">Ünite ${nx.no} ▸</button>`:''}</div></div>`;
     budAv($('unAv'));SFX.win();setTimeout(()=>guide('Great job!',full?'Harika! Bu üniteyi bitirdin!':'Harika! Ders bitti!'),300)}}
 function findSay(id){if(id.startsWith('c:'))guide(`Find ${wEn(id)}!`,`${wTr(id)} rengini bul!`);else guide(`Where is the ${wEn(id)}?`,'Hangisi?')}
 $('unBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!LS)return;const a=b.dataset.un,st=unStep();
   if(a==='hear'){SFX.tap();if(st==='learn')wSay(LS.ws[LS.i]);else if(st==='find')findSay(LS.ws[LS.i]);return}
   if(a==='next'){SFX.tap();LS.i++;if(LS.i>=LS.ws.length)unNext();else unRender();return}
   if(a==='path'){SFX.tap();show('path');return}
+  if(a==='song'){SFX.tap();openSong(ACT_SONGS.find(x=>x.unit===LS.u.id).id);return}
   if(a==='again'){SFX.tap();openUnit(LS.u);return}
   if(a==='nextu'){SFX.tap();openUnit(UNITS[UNITS.indexOf(LS.u)+1]);return}
   if(a==='paint'){SFX.tap();openPic(shuf(LS.u.words.filter(w=>!w.startsWith('c:')))[0]);return}
@@ -1976,6 +1982,47 @@ function youRead(){const ws=[...document.querySelectorAll('#tlNarr .kw')],t=++ra
   const step=()=>{if(t!==raTok)return;ws.forEach((w,j)=>w.classList.toggle('you',j===i));if(i<ws.length){i++;setTimeout(step,900+90*ws[i-1].textContent.length)}else{SFX.ok();toast('Harika okudun!');say('Great reading!')}};step()}})}
 $('tlNarr').addEventListener('click',e=>{const k=e.target.closest('.kw');if(k){raTok++;document.querySelectorAll('#tlNarr .kw').forEach(w=>w.classList.remove('on','you'));k.classList.add('on');say(k.textContent.replace(/[^A-Za-z'-]/g,''));return}
   if(e.target.closest('#tlYou')){SFX.tap();youRead()}});
+
+// =============== öğretmen ödevi: sunucusuz bağlantı (öğretmen → veli → çocuk → veli → öğretmen) ===============
+const WEB_URL=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://billowing-art-1395.evren-zak.workers.dev/';
+const b64e=s=>{const b=new TextEncoder().encode(s);let t='';b.forEach(x=>t+=String.fromCharCode(x));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const b64d=s=>{const t=atob(s.replace(/-/g,'+').replace(/_/g,'/'));return new TextDecoder().decode(Uint8Array.from(t,c=>c.charCodeAt(0)))};
+const clean=(v,n)=>String(v||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,n);
+function hwParse(code){try{const j=JSON.parse(b64d(code));const u=UNITS.find(x=>x.id===j.u);if(!u)return null;return{u:u.id,from:clean(j.f,40),due:/^\d{4}-\d{2}-\d{2}$/.test(j.d||'')?j.d:'',id:clean(j.i,12)||String(Date.now())}}catch(e){return null}}
+// açılışta adresteki #odev=… okunur, profil yüklenince o profile verilir
+(function(){const m=/^#odev=([A-Za-z0-9_-]{4,400})$/.exec(location.hash||'');if(!m)return;const hw=hwParse(m[1]);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(hw)S.set('hwPend',hw)})();
+function hwTake(){const hw=S.get('hwPend',null);if(!hw||!P)return;S.set('hwPend',null);if(P.hw&&P.hw.id===hw.id)return;P.hw=Object.assign(hw,{got:dk(),done:null,sent:false});save();
+  const u=UNITS.find(x=>x.id===hw.u);setTimeout(()=>{toast(`Öğretmenin ödevi geldi: Ünite ${u.no}`);sayTr('Öğretmeninden bir ödev geldi!')},800)}
+const fmtDue=d=>{if(!d)return'';const [y,m,g]=d.split('-').map(Number);return `${g} ${['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'][m-1]}`};
+function renderHwCard(){const el=$('hwCard');if(!el)return;const hw=P&&P.hw;if(!hw||hw.sent){el.hidden=true;return}el.hidden=false;const u=UNITS.find(x=>x.id===hw.u);
+  el.className='hwcard'+(hw.done?' done':'');
+  el.innerHTML=`<span class="pc-i">${wVis(uIcon(u))}</span><span class="pc-t"><small>${hw.done?'Ödev tamam!':'Öğretmenin ödevi'}${hw.from?' · '+esc(hw.from):''}</small><b>Ünite ${u.no}: <span lang="en">${esc(u.en)}</span></b><i>${hw.done?'Öğretmene bildirmek için dokun (ebeveyn)':hw.due?'Son gün: '+fmtDue(hw.due):'Hadi başlayalım!'}</i></span><em>${hw.done?'Bildir':'Ödev'}</em>`;paintVis(el)}
+$('hwCard').addEventListener('click',()=>{const hw=P.hw;if(!hw)return;SFX.tap();const u=UNITS.find(x=>x.id===hw.u);
+  if(!hw.done){openUnit(u);LS.hw=true;return}
+  openGate(()=>{const r=hw.done,t=`${prof().name||'Öğrenciniz'} · ${hw.from?hw.from+' ':''}ödevi tamamlandı ✓\nÜnite ${u.no}: ${u.en} (${u.tr})\nİlk denemede ${r.first}/${r.n} kelime, ${r.stars} yıldız · ${r.d}\n— Boya Duy Söyle`;
+    const fin=()=>{hw.sent=true;save();show('home')};
+    if(navigator.share)navigator.share({text:t}).then(fin).catch(()=>{copyText(t);fin()});else{copyText(t);fin()}},'Ödev sonucunu öğretmene göndermek için ebeveyn onayı gerekir.')});
+function hwDone(first,n,stars){const hw=P.hw;if(!hw||hw.done||!LS||!LS.u||LS.u.id!==hw.u)return;hw.done={first,n,stars,d:dk()};save()}
+function renderHwMaker(){$('hwUnit').innerHTML=UNITS.map(u=>`<option value="${u.id}">Ünite ${u.no}: ${u.en} (${u.tr})</option>`).join('')}
+$('hwMake').onclick=()=>{const from=clean($('hwFrom').value,40),due=$('hwDue').value||'';const code=b64e(JSON.stringify({u:$('hwUnit').value,f:from,d:due,i:Date.now().toString(36)}));
+  const url=WEB_URL+'#odev='+code,u=UNITS.find(x=>x.id===$('hwUnit').value);
+  const msg=`Sevgili veliler, bu haftanın İngilizce ödevi: Ünite ${u.no} ${u.en} (${u.tr}).${due?' Son gün: '+fmtDue(due)+'.':''} Bağlantıyı çocuğunuzun telefonunda/tabletinde açın, ödev ana sayfada görünecek. Bitince "Bildir"e dokunup sonucu bana gönderebilirsiniz.\n${url}`;
+  $('hwOut').innerHTML=`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(url.slice(0,60))}…</a>`;
+  if(navigator.share)navigator.share({text:msg}).catch(()=>copyText(msg));else copyText(msg);SFX.ok()};
+
+// =============== ebeveyn hatırlatması: mağaza sürümünde yerel bildirim, web'de takvime ekle ===============
+const LN=(()=>{try{return window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications||null}catch(e){return null}})();
+const REM_TXT='Bugün ne öğrendi? Ebeveyn panelinde bu akşamın sorusu sizi bekliyor.';
+async function remApply(){if(!LN)return false;try{await LN.cancel({notifications:[{id:7}]})}catch(e){}if(!UI.rem)return true;
+  try{const p=await LN.requestPermissions();if(p&&p.display&&p.display!=='granted'){toast('Bildirim izni verilmedi');return false}
+    const [h,m]=UI.rem.split(':').map(Number);await LN.schedule({notifications:[{id:7,title:'Boya Duy Söyle',body:REM_TXT,schedule:{on:{hour:h,minute:m},allowWhileIdle:true}}]});return true}catch(e){return false}}
+function renderRem(){segHtml('sRem',[['','Kapalı'],['17:30','17:30'],['18:30','18:30'],['19:30','19:30']],UI.rem||'','rm');
+  $('sRemD').textContent=LN?'Telefonunuza her gün seçtiğiniz saatte tek bir nazik bildirim gelir; çocuğa değil, size. Ödül ya da baskı içermez.':'Web sürümü kapalıyken bildirim gönderemez. "Takvime ekle" ile telefonunuzun takviminde her gün aynı saatte bir hatırlatıcı oluşturabilirsiniz.';
+  $('sIcs').hidden=!!LN||!UI.rem}
+$('sRem').addEventListener('click',async e=>{const b=e.target.closest('[data-rm]');if(!b)return;e.stopPropagation();UI.rem=b.dataset.rm;saveUI();SFX.tap();renderRem();if(LN&&await remApply()&&UI.rem)toast(`Her gün ${UI.rem}'da hatırlatılacak`)});
+$('sIcs').onclick=()=>{const [h,m]=(UI.rem||'18:30').split(':'),d=new Date(),p=n=>String(n).padStart(2,'0'),st=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${h}${m}00`,now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Boya Duy Soyle//TR','BEGIN:VEVENT','UID:hatirlatma-'+Date.now()+'@boyaduysoyle','DTSTAMP:'+now,'DTSTART:'+st,'DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:Boya Duy Söyle: bu akşamın sorusu','DESCRIPTION:'+REM_TXT,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+REM_TXT,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='boya-duy-soyle-hatirlatma.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Takvim dosyası indirildi; açıp kaydedin')};
 
 // =============== başlangıç ===============
 $('rNote').textContent=API?'Hesabınız güvenli sunucumuzda tutulur; başka telefondan giriş yapabilir, şifrenizi e-postayla sıfırlayabilirsiniz. Çocuk ses kayıtları, çizimler ve fotoğraflar telefondan çıkmaz.':'Bu sürümde hesabınız yalnızca bu telefonda saklanır.';
