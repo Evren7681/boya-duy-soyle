@@ -106,3 +106,93 @@ function gardenSvg(n){
   else if(n===1)h+='<path d="M50 78V60" stroke="#43a047" stroke-width="5"/><path d="M50 64q-14-10-18 2 12 4 18-2zM50 60q12-12 18 0-10 6-18 0z" fill="#66bb6a"/>';
   else{const k=Math.min(n,7),xs=[50,30,70,18,82,40,60];for(let i=0;i<k;i++)h+=f(xs[i],(i===0?34:44)+(i>2?6:0),C[i%7],i===0?1:.8)}
   return `<svg viewBox="0 0 100 100" aria-hidden="true">${h}</svg>`}
+
+// ---- Bobo dizisi: "Bobo'nun Büyük Yolculuğu" — her gün bir yeni bölüm, her bölüm merakla biter ----
+// Bölüm: sahneler (boyanır, anlatılır) + cliff (yarına merak: tahmin sorusu ve yarının gölge resmi).
+const BOBO=[
+ {id:'b1',title:'Gizemli Mektup',en:'The Secret Letter',cover:'bird',scenes:[
+  {p:'bear',n:'Ormanın kenarında, küçük bir evde Bobo adında sevimli bir ayıcık yaşarmış.',en:'Hello! I am Bobo.',w:'bear'},
+  {p:'house',n:'Bir sabah Bobo kahvaltı yaparken kapı tık tık çalmış.',en:'Knock, knock!',w:'house'},
+  {p:'bird',n:'Kapıda minik bir kuş varmış. Gagasında bir mektup tutuyormuş.',en:'A letter for you, Bobo!',w:'bird',q:{t:'Kuş mektubu verince Bobo ne demeli?',a:['Teşekkür ederim!','Hiçbir şey demez'],ok:0,y:'Aferin! Bobo "Thank you!" dedi.',n:'Biri bize bir şey verince teşekkür ederiz. Bobo "Thank you!" dedi.'}},
+  {p:'star',n:'Bobo mektubu açmış. İçinde bir harita varmış! Haritanın en ucunda kocaman parlak bir yıldız çizilmiş.',en:'A map! A big star!',w:'star'}],
+  cliff:{n:'Haritanın altında da bir not yazıyormuş: "Yıldıza gel, sana bir sürprizimiz var!" Kim yazmış olabilir?',en:'Who wrote it? See you tomorrow!',t:'Sence mektubu kim yazmış?',a:['Bir arkadaşı','Bir sihirbaz','Ay dede'],next:'backpack'}},
+ {id:'b2',title:'Yola Hazırlık',en:'Ready to Go',cover:'backpack',scenes:[
+  {p:'backpack',n:'Bobo yolculuğa çıkmaya karar vermiş. Hemen sırt çantasını almış.',en:'My backpack!',w:'backpack'},
+  {p:'apple',side:['water'],n:'Çantasına iki elma ve bir şişe su koymuş.',en:'Two apples and water.',w:'apple',q:{t:'Uzun bir yolculukta yanımıza ne alırız?',a:['Su ve yiyecek','Sadece şeker'],ok:0,y:'Doğru! Su ve yiyecek bize güç verir.',n:'Şeker tek başına bize güç vermez. Bobo su ve elma aldı.'}},
+  {p:'hare',n:'Kapıdan çıkınca en iyi arkadaşı tavşan Pıt\'ı görmüş. "Ben de geleyim mi?" diye sormuş Pıt.',en:'Can I come too?',w:'rabbit'},
+  {p:'flower',n:'"Elbette!" demiş Bobo. İki arkadaş el ele, çiçeklerin arasından yola çıkmışlar.',en:'Yes! Let\'s go!',w:'flower'}],
+  cliff:{n:'Birden uzaktan kocaman bir ses gelmiş: "Çuf çuf, vuuuu!" Bu ses ne olabilir?',en:'What is that sound? See you tomorrow!',t:'Sence bu ses ne?',a:['Bir tren','Bir aslan','Bir rüzgâr'],next:'train'}},
+ {id:'b3',title:'Neşeli Tren',en:'The Happy Train',cover:'train',scenes:[
+  {p:'train',n:'Ses bir trenmiş! Kırmızı bir tren istasyona girmiş.',en:'Choo choo! A train!',w:'train'},
+  {p:'cow',n:'Bobo ile Pıt trene binmişler. Pencereden bakınca çayırda otlayan inekleri görmüşler.',en:'Look! A cow! Moo!',w:'cow'},
+  {p:'sheep',n:'Biraz sonra pamuk gibi koyunlar el sallamış. Bobo ve Pıt da onlara el sallamış.',en:'Hello, sheep! Baa!',w:'sheep',q:{t:'Biri bize el sallayınca ne yaparız?',a:['Biz de el sallarız','Görmezden geliriz'],ok:0,y:'Evet! Selam vermek çok güzel.',n:'Selam veren birine biz de selam veririz. Bobo el salladı.'}},
+  {p:'tree',n:'Tren ağaçların arasından geçip giderken iki arkadaş şarkı söylemiş.',en:'We are happy!',w:'tree'}],
+  cliff:{n:'Ama tren birden durmuş. Önlerinde kocaman, mavi bir nehir varmış. Köprü yokmuş! Nasıl geçecekler?',en:'How can we go? See you tomorrow!',t:'Sence nehri nasıl geçerler?',a:['Bir tekneyle','Uçarak','Yüzerek'],next:'boat'}},
+ {id:'b4',title:'Nehirdeki Tekne',en:'The Little Boat',cover:'boat',scenes:[
+  {p:'boat',n:'Nehrin kıyısında küçük bir tekne duruyormuş. Ama küreği yokmuş!',en:'A boat! But no paddle.',w:'boat'},
+  {p:'duck',n:'O sırada bir ördek yüzerek gelmiş. "Ben size yardım ederim!" demiş ve tekneyi itmeye başlamış.',en:'I can help you!',w:'duck'},
+  {p:'fish',n:'Suyun içinden renkli balıklar zıplamış. Bobo onları saymış: bir, iki, üç!',en:'One, two, three fish!',w:'fish'},
+  {p:'duck',n:'Karşı kıyıya varınca Bobo ile Pıt ördeğe sarılmış.',en:'Thank you, Duck!',w:'duck',q:{t:'Ördek yardım etti. Ona ne diyelim?',a:['Teşekkür ederiz!','Hadi git'],ok:0,y:'Çok güzel! Yardım edene teşekkür ederiz.',n:'Yardım edene teşekkür ederiz. Bobo "Thank you, Duck!" dedi.'}}],
+  cliff:{n:'Kıyıda yürürken yerde kocaman, yuvarlak ayak izleri görmüşler. Bu izler çok ama çok büyükmüş! Kimin olabilir?',en:'Big, big footprints! See you tomorrow!',t:'Sence bu ayak izleri kimin?',a:['Bir filin','Bir devin','Bir dinozorun'],next:'elephant'}},
+ {id:'b5',title:'Ağlayan Fil',en:'The Sad Elephant',cover:'elephant',scenes:[
+  {p:'elephant',n:'İzler Fıstık adında bir yavru file aitmiş. Ama Fıstık ağlıyormuş.',en:'The elephant is sad.',w:'elephant'},
+  {p:'balloon',n:'"Kırmızı balonum uçtu gitti!" demiş Fıstık, burnunu çekerek.',en:'My balloon! It flew away!',w:'balloon',q:{t:'Arkadaşımız üzgünse ne yaparız?',a:['Ona yardım ederiz','Ona güleriz'],ok:0,y:'Evet! Üzgün arkadaşımıza yardım ederiz.',n:'Üzgün birine gülmeyiz, yardım ederiz. Bobo yardım etmeye karar verdi.'}},
+  {p:'tree',n:'Bobo yukarı bakmış. Balon kocaman bir ağacın en tepesine takılmış!',en:'Look! Up in the tree!',w:'tree'},
+  {p:'bear',n:'Bobo zıplamış, Pıt zıplamış, Fıstık zıplamış. Ama balona yetişememişler.',en:'Jump, jump! Too high!',w:'bear'}],
+  cliff:{n:'Tam o sırada ağaçların arasından uzun, çok uzun bir boyun uzanmış! Bu kim olabilir?',en:'A long, long neck! See you tomorrow!',t:'Sence uzun boyunlu bu hayvan kim?',a:['Zürafa','Yılan','Kuş'],next:'giraffe'}},
+ {id:'b6',title:'Uzun Boylu Arkadaş',en:'A Tall Friend',cover:'giraffe',scenes:[
+  {p:'giraffe',n:'Gelen, zürafa Zıpzıp\'mış! "Merhaba! Neden üzgünsünüz?" diye sormuş.',en:'Hello! I am tall!',w:'giraffe'},
+  {p:'balloon',n:'Zıpzıp uzun boynunu uzatmış ve balonu nazikçe ağaçtan almış.',en:'Here is your balloon!',w:'balloon'},
+  {p:'elephant',n:'Fıstık sevinçten hortumunu havaya kaldırmış. "Teşekkür ederim!" demiş.',en:'Thank you! I am happy!',w:'elephant',q:{t:'Fıstık neden mutlu oldu?',a:['Balonunu geri aldı','Karnı acıktı'],ok:0,y:'Doğru! Arkadaşları ona yardım etti.',n:'Fıstık balonunu geri aldığı için mutlu oldu.'}},
+  {p:'heart',n:'Beş arkadaş kocaman sarılmış. Bobo, "Birlikte daha güçlüyüz!" demiş.',en:'Friends help friends!',w:'heart'}],
+  cliff:{n:'Ama gökyüzü birden kararmış. Kocaman bulutlar gelmiş ve gök gürlemiş: Gürüm güm! Ne olacak şimdi?',en:'Oh no! Clouds! See you tomorrow!',t:'Sence ne olacak?',a:['Yağmur yağacak','Kar yağacak','Güneş açacak'],next:'umbrella'}},
+ {id:'b7',title:'Yağmur ve Gökkuşağı',en:'Rain and Rainbow',cover:'umbrella',scenes:[
+  {p:'rain',n:'Şıp şıp, şıpır şıpır yağmur yağmaya başlamış.',en:'Drip, drop! Rain!',w:'rain'},
+  {p:'umbrella',n:'Pıt çantasından küçük bir şemsiye çıkarmış. Ama şemsiye herkese yetmiyormuş.',en:'An umbrella!',w:'umbrella'},
+  {p:'mushroom',side:['snail'],n:'Bir salyangoz seslenmiş: "Buraya gelin! Bu kocaman mantarın altı kuru!" Hepsi mantarın altına sığınmışlar.',en:'Come under the mushroom!',w:'mushroom',q:{t:'Mantarın altında yer azsa ne yaparız?',a:['Sıkışır, yer açarız','Kimseyi almayız'],ok:0,y:'Harika! Yer açınca herkes sığar.',n:'Birbirimize yer açarız. Salyangoz da onlara yer açtı.'}},
+  {p:'rainbow',n:'Yağmur durunca gökyüzünde rengârenk bir gökkuşağı belirmiş!',en:'Wow! A rainbow!',w:'rainbow'}],
+  cliff:{n:'Gökkuşağının ucu kumsala değiyormuş. Kumların arasında bir şey pırıl pırıl parlıyormuş! Ne olabilir?',en:'Something is shining! See you tomorrow!',t:'Sence parlayan şey ne?',a:['Bir deniz kabuğu','Bir altın','Bir yıldız'],next:'shell'}},
+ {id:'b8',title:'Huysuz Yengeç',en:'The Grumpy Crab',cover:'crab',scenes:[
+  {p:'shell',n:'Parlayan şey sedef gibi bir deniz kabuğuymuş. Bobo onu kulağına tutmuş: "Şşşş!" Deniz sesi geliyormuş.',en:'A shell! Shhh!',w:'shell'},
+  {p:'crab',n:'Birden bir yengeç kıskacını şaklatmış: "O benim kabuğum! Çabuk geri verin!"',en:'Snap, snap! That is mine!',w:'crab'},
+  {p:'bear',n:'Bobo biraz korkmuş, biraz da kızmış. Ama derin bir nefes almış: bir, iki, üç.',en:'Breathe in. Breathe out.',w:'bear',q:{t:'Biri bize bağırınca ne yaparız?',a:['Derin nefes alıp sakin konuşuruz','Biz de bağırırız'],ok:0,y:'Aferin! Sakin kalınca sorunlar çözülür.',n:'Bağırmak sorunu büyütür. Bobo derin nefes alıp sakin konuştu.'}},
+  {p:'starfish',n:'"Özür dilerim, senin olduğunu bilmiyordum" demiş Bobo. Yengeç yumuşamış: "Yıldızı mı arıyorsunuz? O, dağın tepesinde!"',en:'The star is on the mountain!',w:'starfish'}],
+  cliff:{n:'Dağ çok ama çok yüksekmiş. Yürüyerek günlerce sürermiş! Oraya nasıl çıkacaklar?',en:'So high! How? See you tomorrow!',t:'Sence dağa nasıl çıkarlar?',a:['Uçan balonla','Merdivenle','Zıplayarak'],next:'hotair'}},
+ {id:'b9',title:'Uçan Balon',en:'Up, Up and Away',cover:'hotair',scenes:[
+  {p:'hotair',n:'Kumsalda rengârenk bir uçan balon duruyormuş. Sahibi yaşlı kaplumbağa Tosbi\'ymiş. "Atlayın, sizi götüreyim!" demiş.',en:'Jump in! Let\'s fly!',w:'hot air balloon'},
+  {p:'cloud',n:'Balon yükseldikçe yükselmiş. Bulutların arasından geçmişler. Bulutlar pamuk şeker gibiymiş!',en:'Soft white clouds!',w:'cloud'},
+  {p:'eagle',n:'Yanlarından kocaman kanatlı bir kartal geçmiş. "Merhaba gezginler!" diye seslenmiş.',en:'Hello, Eagle!',w:'eagle',q:{t:'Yükseklerde korkarsak ne yaparız?',a:['Bir büyüğümüzün elini tutarız','Balondan atlarız'],ok:0,y:'Doğru! Güvendiğimiz birinin elini tutarız.',n:'Asla atlamayız! Pıt korkunca Bobo\'nun elini tuttu.'}},
+  {p:'sun',n:'Güneş ışıl ışıl parlıyormuş. Aşağıda nehir, orman ve tren minicik görünüyormuş.',en:'Everything is so small!',w:'sun'}],
+  cliff:{n:'Ama birden çok güçlü bir rüzgâr esmiş. Vuuuş! Balon sallanmış ve başka bir yöne savrulmuş! Nereye gidiyorlar?',en:'Whoosh! The wind! See you tomorrow!',t:'Sence balon nereye iner?',a:['Bir çiftliğe','Denize','Aya'],next:'wind2'}},
+ {id:'b10',title:'Rüzgârlı Gün',en:'A Windy Day',cover:'kite',scenes:[
+  {p:'wind2',n:'Rüzgâr balonu yumuşacık bir çayıra indirmiş. Hepsi "Oh be!" demiş.',en:'It is windy!',w:'windy day'},
+  {p:'kite',n:'Çayırda bir uçurtma uçuyormuş. Pıt uçurtmanın ipini tutmuş, koşmuş, gülmüş.',en:'Look at my kite!',w:'kite'},
+  {p:'hen',n:'Yakındaki çiftlikten bir tavuk telaşla koşarak gelmiş: "Gıdak gıdak! Yavrumu gördünüz mü?"',en:'Where is my baby?',w:'hen',q:{t:'Tavuk neden telaşlı?',a:['Yavrusunu kaybetti','Oyun oynamak istiyor'],ok:0,y:'Evet. Hadi yavrusunu bulmasına yardım edelim!',n:'Tavuk yavrusunu kaybettiği için telaşlıydı.'}},
+  {p:'egg',n:'Bobo, Pıt ve Tosbi hemen aramaya başlamışlar. Samanların arasında sadece boş bir yumurta kabuğu bulmuşlar.',en:'Only an egg shell.',w:'egg'}],
+  cliff:{n:'Birden çalıların arkasından minicik bir ses gelmiş: "Cik cik!" Acaba kim?',en:'Cheep, cheep! See you tomorrow!',t:'Sence "cik cik" diyen kim?',a:['Kayıp civciv','Bir fare','Bir kuş'],next:'chick'}},
+ {id:'b11',title:'Kayıp Civciv',en:'The Lost Chick',cover:'chick',scenes:[
+  {p:'chick',n:'Çalının arkasında sarı, minik bir civciv titriyormuş. "Annemi kaybettim" demiş.',en:'I am lost.',w:'chick'},
+  {p:'bear',n:'Bobo civcivi avuçlarına almış. "Korkma, seni annene götüreceğiz" demiş.',en:'Don\'t worry!',w:'bear',q:{t:'Kaybolursak ne yaparız?',a:['Olduğumuz yerde durup bir büyüğe söyleriz','Tek başımıza uzaklara gideriz'],ok:0,y:'Aferin! Durur ve güvendiğimiz bir büyükten yardım isteriz.',n:'Uzaklaşmayız; durur ve bir büyükten yardım isteriz.'}},
+  {p:'hen',side:['chick'],n:'Tavuk yavrusunu görünce kanatlarını açmış ve ona sarılmış. Herkes çok mutlu olmuş.',en:'My baby! Thank you!',w:'hen'},
+  {p:'moon',n:'Akşam olmuş. Tavuk onlara yatacak sıcak bir yer vermiş. Gökyüzünde ay gülümsüyormuş.',en:'Good night, Moon.',w:'moon'}],
+  cliff:{n:'Gece yarısı Bobo pencereden bakmış. Dağın tepesinde o büyük yıldız ışıl ışıl yanıp sönüyormuş! Sanki onları çağırıyormuş.',en:'The star is calling! See you tomorrow!',t:'Sence yıldıza kim yol gösterir?',a:['Bir baykuş','Bir köpek','Bir balık'],next:'owl'}},
+ {id:'b12',title:'Gece Yolculuğu',en:'The Night Walk',cover:'owl',scenes:[
+  {p:'owl',n:'Ağaçtaki bilge baykuş "Hu hu! Ben yolu bilirim, beni izleyin!" demiş.',en:'Hoo, hoo! Follow me!',w:'owl'},
+  {p:'pinetree',n:'Çam ağaçlarının arasından, ay ışığında yavaş yavaş yürümüşler.',en:'Slowly, slowly.',w:'pine tree'},
+  {p:'star',n:'Tepeye vardıklarında yıldızın aslında kocaman bir fener olduğunu görmüşler!',en:'It is a big lamp!',w:'star',q:{t:'Gece yürürken ne yaparız?',a:['Bir büyüğümüzle birlikte yürürüz','Tek başımıza koşarız'],ok:0,y:'Doğru! Gece hep bir büyüğümüzle oluruz.',n:'Gece tek başımıza gitmeyiz. Bobo ve arkadaşları baykuşla gitti.'}},
+  {p:'house',n:'Fenerin arkasında küçük, şirin bir ev varmış. Evin kapısı süslü süslü boyanmış.',en:'A little house!',w:'house'}],
+  cliff:{n:'Kapının üstünde "Bobo için" yazıyormuş. Bobo kapının koluna uzanmış... Kapının arkasında ne var acaba?',en:'What is behind the door? See you tomorrow!',t:'Sence kapının arkasında ne var?',a:['Bir sürpriz parti','Bir hazine','Bir dev'],next:'gift'}},
+ {id:'b13',title:'Kapının Arkası',en:'Behind the Door',cover:'gift',scenes:[
+  {p:'confetti',n:'Bobo kapıyı açınca "SÜRPRİZ!" diye bağırmışlar. Rengârenk konfetiler uçuşmuş!',en:'Surprise!',w:'confetti'},
+  {p:'cake',side:['candles'],n:'İçeride bütün arkadaşları varmış: Fıstık, Zıpzıp, ördek, yengeç, hatta tavuk ve civciv! Masada mumlu kocaman bir pasta duruyormuş.',en:'Happy birthday, Bobo!',w:'cake'},
+  {p:'bird',n:'O minik kuş gülümsemiş: "Mektubu ben getirdim. Hepimiz senin için hazırladık!"',en:'We love you, Bobo!',w:'bird',q:{t:'Bobo nasıl hissetti dersin?',a:['Çok mutlu','Çok kızgın'],ok:0,y:'Evet! Arkadaşları onu çok mutlu etti.',n:'Bobo kızmadı, sevinçten havalara uçtu!'}},
+  {p:'gift',n:'Bobo mumları üflemiş ve dilek tutmuş. Sonra masada bir hediye kutusu daha görmüş.',en:'One more gift!',w:'gift'}],
+  cliff:{n:'Kutu kendi kendine kıpırdıyormuş! İçinden "tık tık" diye sesler geliyormuş. Kutunun içinde ne var?',en:'Tap, tap! It is moving! See you tomorrow!',t:'Sence kutunun içinde ne var?',a:['Bir yumurta','Bir kedi','Bir oyuncak'],next:'dinoegg'}},
+ {id:'b14',title:'Yeni Arkadaş',en:'A New Friend',cover:'trex',scenes:[
+  {p:'dinoegg',n:'Bobo kutuyu açmış. İçinde benekli, kocaman bir yumurta varmış. Yumurta çatlıyormuş: çıt, çıt!',en:'Crack, crack!',w:'dino egg'},
+  {p:'trex',n:'Yumurtadan minicik, yeşil bir dinozor çıkmış ve "Merhaba!" diye gülümsemiş.',en:'Hello! I am Dino!',w:'dinosaur'},
+  {p:'bear',n:'Bobo ona sarılmış: "Hoş geldin Dino! Artık sen de bizim arkadaşımızsın."',en:'Welcome, Dino!',w:'bear',q:{t:'Yeni bir arkadaş gelince ne yaparız?',a:['Onu oyunumuza katarız','Onu yalnız bırakırız'],ok:0,y:'Harika! Yeni arkadaşları aramıza alırız.',n:'Yeni arkadaşı yalnız bırakmayız. Bobo onu hemen oyuna kattı.'}},
+  {p:'heart',n:'O gece herkes birlikte şarkı söylemiş, dans etmiş. Bobo\'nun en güzel yolculuğu buymuş.',en:'The best trip ever!',w:'heart'}],
+  cliff:{n:'Bobo\'nun Büyük Yolculuğu burada bitti. Ama Bobo ve Dino\'nun yeni maceraları yakında başlayacak!',en:'The end! Bye bye!',t:'',a:[],next:''}}
+];
+BOBO.forEach((t,i)=>{t.no=i+1;t.age=3;t.cat='dizi';t.src='Bu uygulama için yazıldı';t.moral=t.cliff.n;t.lesson='Bobo dizisi';t.ser=true});

@@ -741,3 +741,49 @@ html[data-age="6"] .pic span,html[data-age="7"] .pic span{font-size:12px}
 .eve-q b[lang]{display:block;font-size:19px;margin:2px 0}
 .eve-q span{font-size:14px}
 @media (prefers-reduced-motion:reduce){.bd-av,.wave.sleepy,.wave.sleepy::after,.sp-av,.sp-gift{animation:none}}
+/* Bobo dizisi */
+.bobo-new{display:flex;align-items:center;gap:10px;width:100%;background:var(--card);border-radius:22px;padding:10px 12px;box-shadow:0 5px 0 var(--line);margin-bottom:12px;text-align:left;color:inherit;font:inherit;border:0;position:relative}
+.bobo-new[hidden]{display:none}
+.bobo-new.on{outline:3px solid var(--acc)}
+.bn-i{width:64px;height:64px;flex:none;background:#fff;border-radius:14px;display:block}
+.bn-i svg,.bobo-new .sil svg{width:100%;height:100%}
+.bobo-new .sil{width:64px;height:64px}
+.bobo-new .sil i{font-size:30px}
+.bn-t{display:flex;flex-direction:column;min-width:0;flex:1}
+.bn-t small{font-weight:600;opacity:.75;font-size:13px}
+.bn-t b{font-size:18px;line-height:1.2}
+.bn-t i{font-style:normal;font-size:14px;opacity:.85}
+.bobo-new em{font-style:normal;background:var(--acc);color:#fff;border-radius:999px;padding:3px 10px;font-weight:700;font-size:13px}
+.bobo-strip{background:var(--card);border-radius:22px;padding:10px 12px;box-shadow:0 5px 0 var(--line);margin-bottom:12px}
+.bs-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bs-h small{opacity:.75;font-weight:600}
+.bs-l{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 4px;scroll-snap-type:x mandatory}
+.bs-l button{flex:none;width:70px;background:var(--soft);border:0;border-radius:14px;padding:4px;position:relative;scroll-snap-align:center;color:inherit;font:inherit}
+.bs-l .bs-i{display:block;width:62px;height:62px;background:#fff;border-radius:10px}
+.bs-l .bs-i svg{width:100%;height:100%}
+.bs-l .sil{width:62px;height:62px}
+.bs-l .sil i{font-size:26px}
+.bs-l b{display:block;font-size:13px}
+.bs-l em{position:absolute;top:-4px;right:-4px;font-style:normal;background:var(--ok);color:#fff;border-radius:999px;font-size:11px;padding:1px 6px;font-weight:700}
+.bs-l em.nw{background:var(--acc)}
+.bs-l .now{outline:3px solid var(--acc)}
+.cliffpic{display:grid;place-items:center}
+.cliffpic .sil{width:min(60vw,240px);height:min(60vw,240px)}
+.cliffpic .sil i{font-size:80px}
+.tlnarr .guess,.narr .guess{display:block;font-weight:700;color:var(--acc);margin-bottom:4px}
+.bo-tom{margin:8px 0 0;font-weight:700;color:var(--acc)}
+/* ayarlar */
+.sg-nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;margin:0 0 6px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}
+.sg-nav button{flex:none;white-space:nowrap;padding:8px 14px;font-size:15px;line-height:1.1;border-radius:999px;min-height:0;width:auto;height:auto}
+.sg-h{font-size:22px;margin:18px 4px 2px;scroll-margin-top:60px}
+.sg-d{margin:0 4px 8px;font-size:14px;opacity:.8}
+.top .tr{gap:8px}
+#settings .hdr .btn.sm{margin-left:auto}
+#parent .hdr #toSet2{margin-left:auto}
+/* görünüm ayarları */
+html[data-font=l] :is(p,label){font-size:1.12em}
+html[data-font=l] li{font-size:1.06em}
+html[data-motion=r] *,html[data-motion=r] *::before,html[data-motion=r] *::after{animation:none!important;transition:none!important}
+#seg,#pAge,#sRest{flex-wrap:wrap}
+#seg button,#pAge button,#sRest button{white-space:nowrap;flex:0 0 auto;min-width:3.2em}
+#seg>span{flex-basis:100%}

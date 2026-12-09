@@ -26,10 +26,10 @@ const guess = t => (TR_CHARS.test(t) || TR_WORDS.test(t)) ? 'tr' : 'en';
 // 1) İçerik dosyaları: uygulamadaki gibi hepsini aynı bağlamda çalıştır, sonra yapıları gez
 const ctx = { window: {}, document: {}, navigator: {}, console };
 vm.createContext(ctx);
-const names = 'PICS TALES SONGS STORIES TALK MISSIONS VALUES PAL NUMEN NUMTR LINES HUNT_THINGS SENT_TR THEMES AGEP TIPS'.split(' ');
+const names = 'PICS TALES BOBO SONGS STORIES TALK MISSIONS VALUES PAL NUMEN NUMTR LINES HUNT_THINGS SENT_TR THEMES AGEP TIPS'.split(' ');
 vm.runInContext(['data.js', 'data2.js', 'data3.js', 'data4.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n;\n') +
   `\n;this.__o={${names.map(n => `${n}:typeof ${n}!=='undefined'?${n}:null`).join(',')}};`, ctx);
-const SKIP = new Set(['svg', 'd', 'id', 'c', 'color', 'fill', 'icon', 'pic', 'pics', 'p', 'cover', 'th', 'main', 'src', 'pr', 'g', 'side', 'vals', 'mascot', 'months', 'world', 'subs', 'pal', 'at', 'fam', 'word', 'changes', 'when']);
+const SKIP = new Set(['svg', 'd', 'id', 'c', 'color', 'fill', 'icon', 'pic', 'pics', 'p', 'cover', 'th', 'main', 'src', 'pr', 'g', 'side', 'vals', 'mascot', 'months', 'world', 'subs', 'pal', 'at', 'fam', 'word', 'changes', 'when', 'next', 'cat', 'ser']);
 const EN = new Set(['en', 'w', 'sound', 'phrase_en']);
 const TR = new Set(['tr', 'n', 'y', 'a', 'moral', 'lesson', 'desc', 'label', 'hello', 'focus']);
 (function walk(v, key) {

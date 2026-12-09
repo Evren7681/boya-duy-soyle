@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-09.10">
+<meta name="bds-build" content="2026-12-09.11">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -108,12 +108,14 @@
     <div class="me"><div class="av" id="meAv"></div><div class="logo"><span id="meName">Merhaba!</span><small id="ageTag">5 yaş</small></div></div>
     <div class="tr">
       <span class="stars" aria-label="toplanan yıldız"><i>★</i> <span id="starN">0</span></span>
+      <button class="lock" id="toSet" aria-label="Ayarlar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       <button class="lock" id="toParent" aria-label="Ebeveyn paneli"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></button>
     </div>
   </div>
   <div class="agebar" id="ageBar"></div>
   <button class="ageworld" id="ageWorld" aria-label="Yaş dünyası"></button>
   <div class="buddy" id="buddy" aria-live="polite"></div>
+  <button class="bobo-new" id="boboNew" hidden></button>
   <div class="quest" id="quest"></div>
   <div class="fam">
     <button id="toTalk"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h26a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H18l-8 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#fff" stroke="#1d2a6b" stroke-width="3"/><path d="M26 22h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-2v6l-7-6h-5a4 4 0 0 1-4-4z" fill="#ff5a4e" stroke="#1d2a6b" stroke-width="3"/></svg><span><b>Birlikte konuşun</b><small id="talkSub">Bugünün 3 kelimesi</small></span></button>
@@ -263,6 +265,7 @@
 <section class="scr" id="tales">
   <div class="hdr"><h2>Masallar</h2></div>
   <p class="intro">Masal anlatılır, sen sahneyi boyarsın, masal devam eder. Yaşına uygun masallar en üstte.</p>
+  <div class="bobo-strip" id="boboStrip"></div>
   <div class="chips tcats" id="taleCats"></div>
   <div class="tlist" id="taleList"></div>
   <p class="small" style="text-align:center">Halk masalları ve Ezop masalları telifsizdir; çizimler ve anlatımlar bu uygulamaya özeldir.</p>
@@ -460,15 +463,11 @@
   <div class="hdr">
     <button class="round" data-go="home" aria-label="Çocuk moduna dön"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2>Ebeveyn paneli</h2>
+    <button class="round" id="toSet2" aria-label="Ayarlar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
   <div class="card" id="accCard"></div>
   <div class="card ageprog" id="ageProg"></div>
   <p class="small" style="text-align:center"><a href="privacy.html" target="_blank" rel="noopener">Gizlilik politikası</a> · <a href="privacy.html#iletisim" target="_blank" rel="noopener">Destek ve iletişim</a></p>
-  <div class="card">
-    <h3>Çocuk profilleri</h3>
-    <div class="profs" id="pProfs"></div>
-    <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="pAdd">+ Yeni profil</button><button class="btn sm" id="pEdit">Bu profili düzenle</button><button class="btn sm" id="pDel">Bu profili sil</button></div>
-  </div>
   <div class="card eve" id="pEve"></div>
   <div class="card">
     <h3 id="wkTitle">Bu hafta</h3>
@@ -488,10 +487,40 @@
     <p class="small">Raporu kopyalayıp WhatsApp'tan eşinize ya da öğretmene gönderebilirsiniz.</p>
   </div>
   <div class="card">
+    <h3>Aile köşesi</h3>
+    <div class="tools" style="justify-content:flex-start;margin-top:0"><button class="btn sm" data-go="talk">Birlikte konuşun kartı</button><button class="btn sm" data-go="voice">Sesli karne</button><button class="btn sm" data-go="narrate">Masalları kendi sesinle oku</button></div>
+  </div>
+  <div class="card">
+    <h3>Anaokulu ve öğretmen modu</h3>
+    <p style="margin:0 0 8px;font-size:15px">Seçtiğiniz temadan sınıfa dağıtılacak çalışma kağıdı yazdırın: boyanacak resim, üzerinden yazılacak kelime ve Türkçesi.</p>
+    <div class="seg"><select id="tTheme" aria-label="Tema seç"></select><button class="btn" id="tPrint">Çalışma kağıdı yazdır</button></div>
+    <div class="seg" style="margin-top:8px"><select id="prSel" aria-label="Resim seç"></select><button class="btn" id="prBtn">Tek sayfa yazdır</button></div>
+    <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="tCopy">Kelime listesini kopyala</button></div>
+    <p class="small" id="prNote" hidden>Bu önizlemede yazdırma kapalı; telefona yüklenen uygulamada çalışır.</p>
+  </div>
+</section>
+
+<section class="scr pan" id="settings">
+  <div class="hdr">
+    <button class="round" data-go="home" aria-label="Çocuk moduna dön"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2>Ayarlar</h2>
+    <button class="btn sm" id="toReport">Rapor</button>
+  </div>
+  <nav class="chips sg-nav" id="sgNav" aria-label="Ayar bölümleri"><button data-sg="child">Çocuk</button><button data-sg="time">Ekran süresi</button><button data-sg="sound">Ses ve dil</button><button data-sg="look">Görünüm</button><button data-sg="play">Oyun</button><button data-sg="data">Veri ve gizlilik</button><button data-sg="about">Hakkında</button></nav>
+  <h2 class="sg-h" id="sg-child">Çocuk</h2>
+  <p class="sg-d">Profil, yaş ve oyun arkadaşı (maskot).</p>
+  <div class="card">
+    <h3>Çocuk profilleri</h3>
+    <div class="profs" id="pProfs"></div>
+    <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="pAdd">+ Yeni profil</button><button class="btn sm" id="pEdit">Bu profili düzenle</button><button class="btn sm" id="pDel">Bu profili sil</button></div>
+  </div>
+  <div class="card">
     <h3>Yaş ve seviye</h3>
     <div class="seg" id="pAge"></div>
     <p class="small" id="pGames"></p>
   </div>
+  <h2 class="sg-h" id="sg-time">Ekran süresi</h2>
+  <p class="sg-d">Sağlıklı kullanım için sınırlar. Süre dolunca uygulama kavgasız bir kapanış ekranı gösterir.</p>
   <div class="card">
     <h3>Günlük süre sınırı</h3>
     <div class="seg" id="seg"></div>
@@ -504,20 +533,12 @@
     <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="pBedSkip" hidden>Bu akşam 30 dk daha aç</button></div>
   </div>
   <div class="card">
-    <h3>Aile köşesi</h3>
-    <div class="tools" style="justify-content:flex-start;margin-top:0"><button class="btn sm" data-go="talk">Birlikte konuşun kartı</button><button class="btn sm" data-go="voice">Sesli karne</button><button class="btn sm" data-go="narrate">Masalları kendi sesinle oku</button></div>
+    <h3>Göz molası</h3>
+    <div class="seg" id="sRest"></div>
+    <p class="small">Seçilen sürede bir, maskot çocuğa kısa bir mola verdirir: uzağa bakmak, gerinmek, zıplamak. Göz doktorlarının önerdiği 20-20-20 kuralına dayanır.</p>
   </div>
-  <div class="card">
-    <h3>Boyama şekli</h3>
-    <div class="seg" id="pPaint"></div>
-    <p class="small" id="pPaintD"></p>
-  </div>
-  <div class="card">
-    <h3>Uygulama</h3>
-    <p style="margin:0;font-size:15px" id="appInfo"></p>
-    <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="appInst">Telefona yükle</button><button class="btn sm" id="appChk">Güncellemeleri kontrol et</button><button class="btn sm" id="appReload">Yeniden yükle</button></div>
-    <p class="small" id="appHint">iPhone'da: Safari'de Paylaş düğmesi → "Ana Ekrana Ekle". Android'de: Chrome menüsü → "Ana ekrana ekle" ya da "Uygulamayı yükle".</p>
-  </div>
+  <h2 class="sg-h" id="sg-sound">Ses ve dil</h2>
+  <p class="sg-d">Yönlendirme dili, sesler ve mikrofon.</p>
   <div class="card">
     <h3>Konuşan ses</h3>
     <label class="f" style="margin-top:0">Yönlendirmeler hangi dilde olsun?</label>
@@ -536,15 +557,41 @@
     <h3>Ses ve mikrofon</h3>
     <div class="seg" id="pSfx"></div>
     <div class="seg" id="pMic" style="margin-top:8px"></div>
+    <div class="seg" id="sVib" style="margin-top:8px"></div>
     <p class="small">"Konuş bakalım" oyunu mikrofonla çocuğun kelimeyi doğru söyleyip söylemediğini dinler. Telefonun konuşma tanıma servisi sesi işlemek için üreticinin (çoğunlukla Google veya Apple) sunucularına gönderebilir. Kapalıyken oyun mikrofonsuz çalışır: çocuk söyler, siz onaylarsınız.</p>
   </div>
+  <h2 class="sg-h" id="sg-look">Görünüm</h2>
+  <p class="sg-d">Ekranın rengi, yazı boyutu ve hareketler.</p>
   <div class="card">
-    <h3>Anaokulu ve öğretmen modu</h3>
-    <p style="margin:0 0 8px;font-size:15px">Seçtiğiniz temadan sınıfa dağıtılacak çalışma kağıdı yazdırın: boyanacak resim, üzerinden yazılacak kelime ve Türkçesi.</p>
-    <div class="seg"><select id="tTheme" aria-label="Tema seç"></select><button class="btn" id="tPrint">Çalışma kağıdı yazdır</button></div>
-    <div class="seg" style="margin-top:8px"><select id="prSel" aria-label="Resim seç"></select><button class="btn" id="prBtn">Tek sayfa yazdır</button></div>
-    <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="tCopy">Kelime listesini kopyala</button></div>
-    <p class="small" id="prNote" hidden>Bu önizlemede yazdırma kapalı; telefona yüklenen uygulamada çalışır.</p>
+    <h3>Tema</h3>
+    <div class="seg" id="sTheme"></div>
+    <p class="small">Otomatik: telefonun açık/koyu ayarına uyar. Akşamları koyu tema gözü daha az yorar.</p>
+    <h3 style="margin-top:12px">Yazı boyutu</h3>
+    <div class="seg" id="sFont"></div>
+    <h3 style="margin-top:12px">Hareketler</h3>
+    <div class="seg" id="sMotion"></div>
+    <p class="small">Azaltılmış: sallanan, zıplayan ve konfeti animasyonları kapanır. Hareketten çabuk etkilenen çocuklar için.</p>
+  </div>
+  <h2 class="sg-h" id="sg-play">Oyun</h2>
+  <p class="sg-d">Boyama şekli ve ödüller.</p>
+  <div class="card">
+    <h3>Boyama şekli</h3>
+    <div class="seg" id="pPaint"></div>
+    <p class="small" id="pPaintD"></p>
+  </div>
+  <div class="card">
+    <h3>Sürprizler ve merak</h3>
+    <div class="seg" id="sGift"></div>
+    <p class="small">Açıkken oyun arkadaşı ara sıra, haber vermeden küçük bir hediye çıkartma getirir (günde en fazla bir kez). Ödüller önceden vaat edilmez, kaçırılınca hiçbir şey kaybedilmez.</p>
+    <div class="seg" id="sBuddy" style="margin-top:8px"></div>
+    <p class="small">Ana sayfadaki oyun arkadaşı kartı: dünü hatırlatma sorusu, günün gizemli resmi ve yarının kutusu.</p>
+  </div>
+  <h2 class="sg-h" id="sg-data">Veri ve gizlilik</h2>
+  <p class="sg-d">Bilgiler bu cihazda kalır. Telefon değiştirirken yedeği kullanın.</p>
+  <div class="card">
+    <h3>Yedekle ve geri yükle</h3>
+    <p style="margin:0 0 8px;font-size:15px">Bütün profiller, ilerleme, çıkartmalar ve ayarlar tek bir dosyaya kaydedilir. Ses kayıtları ve fotoğraflar dosyaya girmez.</p>
+    <div class="tools" style="justify-content:flex-start;margin-top:0"><button class="btn sm" id="sBak">Yedek dosyası indir</button><button class="btn sm" id="sRes">Yedekten geri yükle</button><input type="file" id="sResF" accept="application/json,.json" hidden></div>
   </div>
   <div class="card">
     <h3>Gizlilik</h3>
@@ -554,6 +601,19 @@
   <div class="card">
     <h3>İlerlemeyi sıfırla</h3>
     <button class="btn" id="reset">Bu profilin tüm ilerlemesini sil</button>
+  </div>
+  <h2 class="sg-h" id="sg-about">Hakkında</h2>
+  <p class="sg-d">Sürüm, güncelleme ve destek.</p>
+  <div class="card">
+    <h3>Uygulama</h3>
+    <p style="margin:0;font-size:15px" id="appInfo"></p>
+    <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="appInst">Telefona yükle</button><button class="btn sm" id="appChk">Güncellemeleri kontrol et</button><button class="btn sm" id="appReload">Yeniden yükle</button></div>
+    <p class="small" id="appHint">iPhone'da: Safari'de Paylaş düğmesi → "Ana Ekrana Ekle". Android'de: Chrome menüsü → "Ana ekrana ekle" ya da "Uygulamayı yükle".</p>
+  </div>
+  <div class="card">
+    <h3>Destek</h3>
+    <p style="margin:0 0 8px;font-size:15px">Soru, öneri ya da hata bildirimi için bize yazın.</p>
+    <div class="tools" style="justify-content:flex-start;margin-top:0"><a class="btn sm" href="privacy.html#iletisim" target="_blank" rel="noopener">İletişim</a><a class="btn sm" href="privacy.html" target="_blank" rel="noopener">Gizlilik politikası</a></div>
   </div>
 </section>
 
@@ -590,6 +650,13 @@
   <canvas id="confetti"></canvas>
 </div>
 <div class="upd" id="upd"><span><b>Yeni sürüm hazır</b><small id="updV"></small></span><button class="btn big" id="updGo">Güncelle</button></div>
+<div class="win rest" id="rest" role="dialog" aria-label="Göz molası"><div class="box">
+  <div class="sp-av" id="rsAv"></div>
+  <h2>Mola zamanı!</h2>
+  <p id="rsTxt"></p>
+  <p class="small" lang="en" id="rsEn"></p>
+  <div class="tools"><button class="btn big" id="rsOk" disabled>20 saniye</button></div>
+</div></div>
 <div class="warn" id="warn"><div class="wav" id="warnAv"></div><div><b>2 dakika kaldı!</b><span>Son resmini bitir, sonra vedalaşacağız.</span></div></div>
 <div class="modal" id="legal"><div class="box" style="text-align:left">
   <h2>Gizlilik ve veriler</h2>
