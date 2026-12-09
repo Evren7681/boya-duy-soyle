@@ -561,12 +561,16 @@ function renderAlbum(){
   const gs=P.gifts||[];rdTok++;
   $('aCnt').textContent=`${Object.keys(P.stickers).length+gs.length} / ${PICS.length+GIFTS.length}`;
   $('aInfo').textContent=`Öğrendiğin her kelime ve kazandığın her oyun yeni bir çıkartma getirir. Sayfanı doldur, ${budName()} sana okusun!`;
-  $('alb').innerHTML=`<h3>Sürprizler <small>${gs.length}/${GIFTS.length}</small></h3>`+GIFTS.map(g=>gs.includes(g.id)?`<button data-gf="${g.id}">${giftSvg(g)}${g.en}</button>`:`<button class="lk" aria-label="kilitli">${giftSvg(g)}?</button>`).join('')+
-   GROUPS.map(g=>{const L=PICS.filter(p=>g.subs.some(s=>s.id===p.th)),hv=L.filter(p=>P.stickers[p.id]).length;
+  const cnt=g=>{const L=PICS.filter(p=>g.subs.some(s=>s.id===p.th));return [L.filter(p=>P.stickers[p.id]).length,L.length]};
+  let pg=P.albPg;if(!pg||(pg!=='gifts'&&!GROUPS.some(g=>g.id===pg)))pg=(GROUPS.find(g=>cnt(g)[0])||{}).id||'gifts';
+  $('albTabs').innerHTML=`<button data-pg="gifts"${pg==='gifts'?' class="sel"':''}>Sürprizler<small>${gs.length}/${GIFTS.length}</small></button>`+GROUPS.map(g=>{const [h,n]=cnt(g);return `<button data-pg="${g.id}"${pg===g.id?' class="sel"':''}>${esc(g.tr)}<small>${h}/${n}</small></button>`}).join('');
+  $('alb').innerHTML=(pg!=='gifts'?'':`<h3>Sürprizler <small>${gs.length}/${GIFTS.length}</small></h3>`+GIFTS.map(g=>gs.includes(g.id)?`<button data-gf="${g.id}">${giftSvg(g)}${g.en}</button>`:`<button class="lk" aria-label="kilitli">${giftSvg(g)}?</button>`).join(''))+
+   GROUPS.filter(g=>g.id===pg).map(g=>{const L=PICS.filter(p=>g.subs.some(s=>s.id===p.th)),hv=L.filter(p=>P.stickers[p.id]).length;
     return `<h3>${g.tr} <small>${hv}/${L.length}${hv===L.length?' ★':''}</small>${hv?`<button class="rd" data-rd="${g.id}">${esc(budName())} okusun</button>`:''}</h3>`+L.map(p=>P.stickers[p.id]?`<button data-sid="${p.id}">${svgOf(p)}${p.en}</button>`:`<button class="lk" aria-label="kilitli">${svgOf(p)}?</button>`).join('')}).join('');
   $('alb').querySelectorAll('[data-sid]').forEach(b=>paintWith(b,P.stickers[b.dataset.sid]));
 }
 let rdTok=0;
+$('albTabs').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b)return;SFX.tap();P.albPg=b.dataset.pg;save();renderAlbum()});
 function readAlbumPage(gid){const t=++rdTok,bs=[...$('alb').querySelectorAll('[data-sid]')].filter(b=>grpOf(byId(b.dataset.sid)).id===gid).slice(0,24);
   const step=i=>{if(t!==rdTok)return;bs.forEach(x=>x.classList.remove('rd-on'));if(i>=bs.length){say('The end! Well done!');return}const b=bs[i];b.classList.add('rd-on');try{b.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}say(byId(b.dataset.sid).en,{end:()=>setTimeout(()=>step(i+1),350)})};
   sayTr(`${budName()} okuyor!`,{end:()=>step(0)})}
@@ -767,8 +771,19 @@ function openSong(id){
   $('sgLines').innerHTML=song.lines.map((l,i)=>`<li data-i="${i}">${l.t}<small>${l.tr}</small></li>`).join('');
   showLine(0,false);$('sgPlay').textContent='Çal ▸';
 }
+function kidSvg(){const g=(prof()||{}).g==='k';const sk='#f3c39b',ln='#1d2a6b',hair='#6b3e1f',top=g?'#ec5f9b':'#2f80ed',bot=g?'#ec5f9b':'#27466e';
+  const arm=(c,x,hx)=>`<g class="k-arm ${c}"><path d="M${x} 106 L${hx} 152" stroke="${top}" stroke-width="15" stroke-linecap="round"/><path d="M${(x+hx)/2+(hx-x)*.1} 131 L${hx} 152" stroke="${sk}" stroke-width="11" stroke-linecap="round"/><circle cx="${hx}" cy="154" r="8" fill="${sk}" stroke="${ln}" stroke-width="2.5"/></g>`;
+  const leg=(c,x,fx)=>`<g class="k-leg ${c}"><path d="M${x} 166 L${fx} 210" stroke="${sk}" stroke-width="12" stroke-linecap="round"/>${g?'':`<path d="M${x} 162 L${x+(fx-x)*.45} 184" stroke="${bot}" stroke-width="16" stroke-linecap="round"/>`}<ellipse cx="${fx+(fx<100?-5:5)}" cy="214" rx="13" ry="7" fill="${ln}"/></g>`;
+  const body=g?`<path d="M80 100 Q100 94 120 100 L136 178 Q100 186 64 178 Z" fill="${top}" stroke="${ln}" stroke-width="3" stroke-linejoin="round"/><path d="M72 150 Q100 156 128 150" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>`
+    :`<rect x="76" y="98" width="48" height="66" rx="16" fill="${top}" stroke="${ln}" stroke-width="3"/><rect x="77" y="150" width="46" height="18" rx="6" fill="${bot}" stroke="${ln}" stroke-width="3"/>`;
+  const hairB=g?`<path d="M64 58 Q60 104 74 112 L80 70Z M136 58 Q140 104 126 112 L120 70Z" fill="${hair}" stroke="${ln}" stroke-width="2.5"/>`:'';
+  const hairT=g?`<path d="M66 60 Q68 24 100 24 Q132 24 134 60 Q120 40 100 44 Q80 40 66 60Z" fill="${hair}" stroke="${ln}" stroke-width="2.5"/><path d="M122 30 l14 -8 l-2 16 Z M122 30 l-6 -12 l14 4Z" fill="#ff5a4e" stroke="${ln}" stroke-width="2"/>`
+    :`<path d="M66 58 Q64 26 100 24 Q134 24 134 56 Q124 40 110 42 Q104 34 96 42 Q78 38 66 58Z" fill="${hair}" stroke="${ln}" stroke-width="2.5"/>`;
+  return `<svg class="kid" viewBox="28 8 144 222" aria-hidden="true"><g class="k-all"><g class="k-z"><text x="140" y="40" font-size="22" font-weight="700" fill="${ln}">z</text><text x="156" y="22" font-size="16" font-weight="700" fill="${ln}">z</text></g>
+  ${leg('k-legL',90,84)}${leg('k-legR',110,116)}${hairB}${body}${arm('k-armL',80,60)}${arm('k-armR',120,140)}
+  <g class="k-head"><circle cx="100" cy="62" r="34" fill="${sk}" stroke="${ln}" stroke-width="3"/>${hairT}<g class="k-eyes"><circle cx="88" cy="64" r="4.5" fill="${ln}"/><circle cx="112" cy="64" r="4.5" fill="${ln}"/></g><g class="k-eyesc" stroke="${ln}" stroke-width="3" fill="none" stroke-linecap="round"><path d="M83 65 q5 4 10 0 M107 65 q5 4 10 0"/></g><circle cx="80" cy="74" r="5" fill="#ff8a80" opacity=".6"/><circle cx="120" cy="74" r="5" fill="#ff8a80" opacity=".6"/><path d="M90 78 q10 9 20 0" stroke="${ln}" stroke-width="3" fill="none" stroke-linecap="round"/></g></g></svg>`}
 function showLine(i,bounce){const l=song.lines[i],{p,f}=linePic(l);
-  if(l.mv){$('sgStage').innerHTML=`<div class="act"><div class="act-m${bounce?' mv-'+l.mv:''}" id="actM"></div><div class="act-p">${svgOf(p)}</div><b class="act-l" id="actL">${bounce?'Sen de: ':''}${MOVES[l.mv]}</b></div>`;budAv($('actM'));paintWith($('sgStage').querySelector('.act-p'),f)}
+  if(l.mv){$('sgStage').innerHTML=`<div class="act"><div class="act-m kidbox${bounce?' mv-'+l.mv:''}" id="actM">${kidSvg()}</div><div class="act-p">${svgOf(p)}</div><b class="act-l" id="actL">${bounce?'Sen de: ':''}${MOVES[l.mv]}</b></div>`;paintWith($('sgStage').querySelector('.act-p'),f)}
   else{$('sgStage').innerHTML=svgOf(p);paintWith($('sgStage'),f);if(bounce)$('sgStage').querySelector('svg').classList.add('bounce')}
   $('sgLines').querySelectorAll('li').forEach(li=>li.classList.toggle('on',+li.dataset.i===i&&bounce))}
 function playSong(){
@@ -776,7 +791,7 @@ function playSong(){
   const next=()=>{if(tok!==songTok)return;
     if(i>=song.lines.length){$('sgPlay').textContent='Tekrar çal ▸';showLine(song.lines.length-1,false);giveStar();day().lis++;questDo('art');save();celebrate(()=>toast('Şarkı bitti! +1 yıldız'));return}
     const l=song.lines[i];showLine(i,true);playMotif(i);
-    setTimeout(()=>{if(tok!==songTok)return;let fired=false;const go=()=>{if(fired||tok!==songTok)return;fired=true;if(l.mv){const L=$('actL');if(L)L.classList.add('now');[0,.55,1.1,1.65].forEach((t,k)=>tone(k%2?523:784,t,.15,'square',.07));setTimeout(()=>{i++;next()},2500)}else{i++;setTimeout(next,350)}};
+    setTimeout(()=>{if(tok!==songTok)return;let fired=false;const go=()=>{if(fired||tok!==songTok)return;fired=true;if(l.mv){const L=$('actL'),m=/^num(\d)$/.exec(l.pic),n=m?+m[1]:4;if(L)L.classList.add('now');for(let k=0;k<n;k++){tone(k%2?523:784,k*.6,.15,'square',.07);if(m)setTimeout(()=>{if(tok===songTok&&$('actL'))$('actL').textContent=Array.from({length:k+1},(_,j)=>j+1).join(' · ')},k*600)}setTimeout(()=>{i++;next()},Math.max(2500,n*600+900))}else{i++;setTimeout(next,350)}};
       say(l.t,{rate:.85,pitch:1.35,end:go});setTimeout(go,1500+l.t.split(' ').length*520)},700)};
   next();
 }
@@ -839,7 +854,7 @@ function renderParent(){
   $('wkTitle').textContent=`${p.name||'Çocuğunuz'} · son 7 gün`;
   const words=[...new Set(w.flatMap(d=>d.v.words))];
   $('pWords').textContent=words.length;$('pWins').textContent=w.reduce((s,d)=>s+d.v.wins,0);$('pDone').textContent=w.reduce((s,d)=>s+d.v.col,0);
-  $('pStreak').textContent=P.garden||0;$('pUnits').innerHTML=UNITS.map(u=>`<li class="${uSt()[u.id]?'ok':''}"><b>${u.no}. ${esc(u.en)}</b> · ${esc(u.tr)} <span>${uProg(u)}/${u.words.length} tanıştı · ${uMast(u)} kalıcı${uSt()[u.id]?' ✓':''}</span></li>`).join('');$('pEve').innerHTML=eveningCard();
+  $('pStreak').textContent=P.garden||0;$('pUnits').innerHTML=UNITS.map(u=>`<li class="${uSt()[u.id]?'ok':''}"><b>${u.no}. ${esc(u.en)} <small>${esc(u.tr)}</small></b><span class="bar"><i style="width:${uProg(u)/u.words.length*100}%"></i></span><span>${uProg(u)}/${u.words.length} kelime gördü · ${uMast(u)} kelimeyi öğrendi${uSt()[u.id]?' · ünite bitti ✓':''}</span></li>`).join('');$('pEve').innerHTML=eveningCard();
   const mx=Math.max(P.limit*60,...w.map(d=>d.v.sec));
   $('pWeek').innerHTML=w.map(d=>`<div><span>${d.lab}</span><i style="width:${Math.max(1,d.v.sec/mx*100)}%"></i><span>${Math.round(d.v.sec/60)} dk</span></div>`).join('');
   $('pList').innerHTML=words.length?words.map(id=>{const x=byId(id);return x?`<li><b>${x.en}</b> · ${x.tr}</li>`:''}).join(''):'<li>Bu hafta henüz yeni kelime yok.</li>';
@@ -1886,7 +1901,7 @@ const uIcon=u=>u.icon||u.words[0];
 const uNow=()=>UNITS.find(u=>uOpen(u)&&!uSt()[u.id])||UNITS[UNITS.length-1];
 // ana sayfa kartı
 function renderPathCard(){const el=$('pathCard');if(!el||!P)return;const u=uNow(),due=srsDue().length;
-  el.innerHTML=`<span class="pc-i">${wVis(uIcon(u))}</span><span class="pc-t"><small>Okul yolum · Ünite ${u.no}</small><b lang="en">${u.en}</b><span class="bar"><i style="width:${uProg(u)/u.words.length*100}%"></i></span></span>${due?`<em>Tekrar: ${due}</em>`:''}`;paintVis(el)}
+  el.innerHTML=`<span class="pc-i">${wVis(uIcon(u))}</span><span class="pc-t"><small>${age()<7?'Kelime yolum':'Okul yolum'} · ${u.no}. adım</small><b lang="en">${u.en}</b><i>${esc(u.tr)}</i><span class="bar"><i style="width:${uProg(u)/u.words.length*100}%"></i></span></span>${due?`<em>Tekrar: ${due}</em>`:''}`;paintVis(el)}
 $('pathCard').addEventListener('click',()=>{SFX.tap();show('path')});
 function renderPath(){const due=srsDue();
   $('ptRev').innerHTML=due.length?`<button class="btn big" id="ptRevB">Tekrar zamanı! ${due.length} kelime</button><p class="small">Unutmaya başladığın kelimeler. Kısa bir tekrar, kalıcı olmalarını sağlar.</p>`:'<p class="small" style="margin:0">Bugün tekrar edilecek kelime yok. Yeni bir ünite seç!</p>';

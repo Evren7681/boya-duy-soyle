@@ -29,7 +29,7 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   await p.evaluate(()=>document.querySelector('[data-tab="listen"]').click());await p.waitForTimeout(300);
   if((await p.$$('#actMenu button')).length!==6)fail('hareketli şarkılar eksik');
   await p.click('#actMenu button');await p.waitForTimeout(200);await p.click('#sgPlay');await p.waitForTimeout(1200);
-  if(!await p.$('#actM[class*="mv-"]'))fail('maskot hareket etmiyor');await snap('t3-sarki');
+  if(!await p.$('#actM[class*="mv-"] svg.kid'))fail('çocuk figürü hareket etmiyor');await snap('t3-sarki');
   await p.click('#sgPlay');
   // hatırlatma
   await p.goto(U);await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');

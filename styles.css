@@ -893,3 +893,75 @@ html[data-motion=r] *,html[data-motion=r] *::before,html[data-motion=r] *::after
 .hwcard em{font-style:normal;background:var(--acc);color:#fff;border-radius:999px;padding:3px 10px;font-weight:700;font-size:13px}
 .hwcard.done em{background:var(--ok)}
 #tlSkip{background:transparent;box-shadow:none;color:var(--ink);opacity:.8;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+/* ana ekran sadeleştirme */
+#home .agebar,#home .ageworld{display:none}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.duo>button{margin:0;flex-direction:column;align-items:flex-start;gap:6px;min-height:100%;position:relative;padding:10px 12px 12px}
+.duo .bn-i,.duo .pc-i{width:52px;height:52px}
+.duo .bn-t small,.duo .pc-t small{font-size:12px;line-height:1.2}
+.duo .bn-t b,.duo .pc-t b{font-size:17px}
+.duo .bn-t i,.duo .pc-t i{font-style:normal;font-size:13px;opacity:.8;line-height:1.25}
+.duo .bobo-new em,.duo .pathcard em{position:absolute;top:10px;right:10px;font-size:12px;padding:2px 8px}
+.duo .pc-t{width:100%}
+.bd-mys .pic{width:96px}
+.fam{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px}
+.fam button{flex-direction:column;justify-content:flex-start;text-align:center;padding:8px 4px;gap:4px}
+.fam svg{width:34px;height:34px}
+.fam b{font-size:13px;line-height:1.15}
+.fam small{display:none}
+.quest{padding:10px 12px}
+.quest li{font-size:13px}
+/* hareketli şarkı: çocuk figürü hareketi kendisi yapar */
+.kidbox{max-width:230px;perspective:600px}
+.kidbox[class*="mv-"]{animation:none}
+.kid{overflow:visible}
+.kid .k-armL{transform-origin:80px 106px}.kid .k-armR{transform-origin:120px 106px}
+.kid .k-legL{transform-origin:90px 166px}.kid .k-legR{transform-origin:110px 166px}
+.kid .k-head{transform-origin:100px 96px}.kid .k-all{transform-origin:100px 220px}
+.kid .k-arm,.kid .k-leg,.kid .k-head,.kid .k-all{transition:transform .3s}
+.kid .k-eyesc,.kid .k-z{display:none}
+.mv-wave .k-armR{animation:kWave .45s ease-in-out infinite alternate}
+@keyframes kWave{from{transform:rotate(-95deg)}to{transform:rotate(-135deg)}}
+.mv-clap .k-armL{animation:kClapL .3s ease-in-out infinite alternate}.mv-clap .k-armR{animation:kClapR .3s ease-in-out infinite alternate}
+@keyframes kClapL{from{transform:rotate(-15deg)}to{transform:rotate(-58deg)}}@keyframes kClapR{from{transform:rotate(15deg)}to{transform:rotate(58deg)}}
+.mv-jump .k-all{animation:kJump .6s ease-in-out infinite}.mv-jump .k-armL{transform:rotate(140deg)}.mv-jump .k-armR{transform:rotate(-140deg)}
+@keyframes kJump{0%,100%{transform:translateY(0) scaleY(.94)}45%{transform:translateY(-34px) scaleY(1.03)}}
+.mv-hop .k-all{animation:kJump .5s ease-in-out infinite}.mv-hop .k-legR{transform:rotate(-55deg) translateY(-6px)}.mv-hop .k-armL{transform:rotate(60deg)}.mv-hop .k-armR{transform:rotate(-60deg)}
+.mv-spin .kid{animation:kSpin 1.2s linear infinite}
+@keyframes kSpin{to{transform:rotateY(360deg)}}
+.mv-stomp .k-legL{animation:kStomp .5s ease-in infinite}.mv-stomp .k-legR{animation:kStomp .5s ease-in infinite .25s}.mv-stomp .k-all{animation:kBob .25s ease-in infinite alternate}
+.mv-stomp .k-armL{transform:rotate(-20deg)}.mv-stomp .k-armR{transform:rotate(20deg)}
+@keyframes kStomp{0%,100%{transform:translateY(0)}40%{transform:translateY(-22px)}}
+@keyframes kBob{to{transform:translateY(3px)}}
+.mv-fly .k-armL{animation:kFlyL .5s ease-in-out infinite alternate}.mv-fly .k-armR{animation:kFlyR .5s ease-in-out infinite alternate}.mv-fly .k-all{animation:kFloat 1s ease-in-out infinite alternate}
+@keyframes kFlyL{from{transform:rotate(55deg)}to{transform:rotate(115deg)}}@keyframes kFlyR{from{transform:rotate(-55deg)}to{transform:rotate(-115deg)}}
+@keyframes kFloat{to{transform:translateY(-14px)}}
+.mv-swim .k-armL{animation:kSwim 1s linear infinite}.mv-swim .k-armR{animation:kSwim 1s linear infinite -.5s}.mv-swim .k-all{animation:kBob .5s ease-in-out infinite alternate}
+@keyframes kSwim{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+.mv-touch .k-armR{animation:kTouch .5s ease-in-out infinite alternate}
+@keyframes kTouch{from{transform:rotate(150deg)}to{transform:rotate(166deg)}}
+.mv-shake .k-armL{animation:kShakeL .18s linear infinite alternate}.mv-shake .k-armR{animation:kShakeR .18s linear infinite alternate}.mv-shake .k-all{animation:kWig .18s linear infinite alternate}
+@keyframes kShakeL{from{transform:rotate(-35deg)}to{transform:rotate(-55deg)}}@keyframes kShakeR{from{transform:rotate(35deg)}to{transform:rotate(55deg)}}
+@keyframes kWig{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.mv-stretch .k-armL{transform:rotate(165deg)}.mv-stretch .k-armR{transform:rotate(-165deg)}.mv-stretch .k-all{animation:kStr 1.2s ease-in-out infinite alternate}
+@keyframes kStr{from{transform:scaleY(.96)}to{transform:scaleY(1.07)}}
+.mv-sleep .k-eyes{display:none}.mv-sleep .k-eyesc,.mv-sleep .k-z{display:inline}.mv-sleep .k-head{transform:rotate(14deg)}.mv-sleep .k-all{animation:kBreath 2.4s ease-in-out infinite}
+.mv-sleep .k-armL{transform:rotate(-40deg)}.mv-sleep .k-armR{transform:rotate(-150deg)}
+.mv-sleep .k-z{animation:kZ 2s ease-in-out infinite}
+@keyframes kBreath{50%{transform:scale(1.02)}}@keyframes kZ{0%{opacity:0;transform:translateY(8px)}50%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.kid *{animation-duration:2s!important}}
+.act-m.kidbox{max-width:none;aspect-ratio:auto;height:min(58vw,250px);width:100%}
+.kidbox .kid{width:100%;height:100%}
+.mv-sleep .k-z text{font-size:26px}
+#buddy{display:grid;justify-content:stretch;flex-wrap:nowrap}#buddy:empty{display:none}
+#buddy .bd-av{width:56px;height:56px}
+.units-r li{display:grid;gap:2px;padding:6px 10px}
+.units-r li b small{font-weight:600;opacity:.7}
+.units-r li>span:last-child{font-size:12.5px;opacity:.85}
+.units-r .bar{margin-top:2px;height:6px}
+#hwFrom,#hwDue{font-size:16px;text-align:left;padding:10px 14px}
+.albtabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:4px;-webkit-overflow-scrolling:touch}
+.albtabs::-webkit-scrollbar{display:none}
+.albtabs button{flex:none;background:var(--card);border-radius:16px;padding:6px 12px;box-shadow:0 3px 0 var(--line);font-weight:700;font-size:14px;display:grid;justify-items:center;line-height:1.15}
+.albtabs button small{font-size:11px;opacity:.7;font-weight:600}
+.albtabs button.sel{background:var(--acc);color:#fff}

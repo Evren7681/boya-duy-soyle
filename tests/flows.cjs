@@ -14,9 +14,10 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   // 2) yaş çubuğu → kapı → doğru yanıt → yaş değişir
   await p.click('#nav button[data-tab=home]').catch(()=>{});await p.evaluate(()=>history.back());await p.waitForTimeout(300);
   if(await on()!=='home'){await p.click('[data-go=home]').catch(()=>{});await p.waitForTimeout(300)}
-  await p.click('#ageBar button[data-age="7"]');if(await on()!=='gate')fail('yaş değişikliği kapıya gitmedi');
-  await answer();await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');
-  const sel=await p.$eval('#ageBar button.sel',e=>e.dataset.age).catch(()=>null);if(sel!=='7')fail('yaş değişmedi: '+sel);
+  await p.click('#toSet');if(await on()!=='gate')fail('yaş ayarı kapıya gitmedi');
+  await answer();await p.waitForTimeout(400);await p.click('#pAge button[data-a="7"]');await p.waitForTimeout(200);
+  const sel=await p.$eval('#pAge button.sel',e=>e.dataset.a).catch(()=>null);if(sel!=='7')fail('yaş değişmedi: '+sel);
+  await p.evaluate(()=>document.querySelector('#settings [data-go="home"]').click());await p.waitForTimeout(300);if(await p.isVisible('#awGo'))await p.click('#awGo');
   // 3) üç yanlış yanıt → kilit
   await p.click('#toParent');for(let i=0;i<3;i++){await p.click('#gPad button[data-n="1"]');await p.click('#gOk')}
   if(!(await p.isDisabled('#gOk')))fail('3 yanlıştan sonra kilitlenmedi');
