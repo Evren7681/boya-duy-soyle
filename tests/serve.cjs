@@ -1,0 +1,10 @@
+// Testler için küçük yerel sunucu: start() adresi döndürür, stop() kapatır.
+const http=require('http'),fs=require('fs'),path=require('path');
+const ROOT=path.join(__dirname,'..');
+const TYPES={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.woff2':'font/woff2','.webmanifest':'application/manifest+json','.mp3':'audio/mpeg','.json':'application/json'};
+let server;
+exports.start=()=>new Promise(r=>{server=http.createServer((req,res)=>{let p=decodeURIComponent(req.url.split('?')[0]);if(p==='/')p='/index.html';
+  const f=path.join(ROOT,p);if(!f.startsWith(ROOT)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);return res.end()}
+  res.writeHead(200,{'Content-Type':TYPES[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res)});
+  server.listen(0,()=>r(`http://localhost:${server.address().port}/`))});
+exports.stop=()=>server&&server.close();

@@ -29,7 +29,7 @@
     <li><b>İngilizce bilmeseniz de birlikte</b><span>Her gün Türkçe okunuşlu 3 kelime ve 1 soru.</span></li>
   </ul>
   <div class="tools col"><button class="btn big" id="wReg">Ücretsiz kayıt ol</button><button class="btn" id="wLogin">Giriş yap</button><button class="link" id="wGuest">Kayıt olmadan dene</button></div>
-  <p class="small" style="text-align:center">Reklam yok · Çocuk verisi telefonda kalır</p>
+  <p class="small" style="text-align:center">Reklam yok · Çocuk verisi telefonda kalır · <button class="link" data-legal>Gizlilik</button></p>
 </section>
 
 <section class="scr" id="register">
@@ -517,6 +517,11 @@
     <p class="small" id="prNote" hidden>Bu önizlemede yazdırma kapalı; telefona yüklenen uygulamada çalışır.</p>
   </div>
   <div class="card">
+    <h3>Gizlilik</h3>
+    <p style="margin:0 0 8px;font-size:15px">Çocuğunuzun bilgileri yalnızca bu cihazda saklanır. Reklam ve takip yoktur.</p>
+    <div class="tools" style="justify-content:flex-start;margin-top:0"><button class="btn sm" data-legal>Gizlilik ve veriler</button></div>
+  </div>
+  <div class="card">
     <h3>İlerlemeyi sıfırla</h3>
     <button class="btn" id="reset">Bu profilin tüm ilerlemesini sil</button>
   </div>
@@ -551,13 +556,15 @@
 <div class="upd" id="upd"><span><b>Yeni sürüm hazır</b><small id="updV"></small></span><button class="btn big" id="updGo">Güncelle</button></div>
 <div class="warn" id="warn"><div class="wav" id="warnAv"></div><div><b>2 dakika kaldı!</b><span>Son resmini bitir, sonra vedalaşacağız.</span></div></div>
 <div class="modal" id="legal"><div class="box" style="text-align:left">
-  <h2>Aydınlatma metni (taslak)</h2>
+  <h2>Gizlilik ve veriler</h2>
   <div class="legal-t">
+  <p><b>Kısaca:</b> Reklam yok, takip yok. Çocuğunuzun bilgileri, çizimleri ve ses kayıtları yalnızca bu cihazda saklanır.</p>
   <p><b>Veri sorumlusu:</b> [Şirket / şahıs adı, adres] (yayından önce doldurulacak).</p>
-  <p><b>İşlenen veriler:</b> Ebeveynin adı soyadı, e-posta adresi, telefon numarası ve şifrenin geri çevrilemez özeti (hash).</p>
-  <p><b>Amaç:</b> Hesabın oluşturulması ve yönetimi, giriş, hizmetle ilgili bilgilendirme. İsteğe bağlı onay verilirse kampanya ve yeni içerik iletileri.</p>
-  <p><b>Çocuğa ait bilgiler:</b> Çocuğun adı, yaşı, ilerlemesi, çizimleri ve ses kayıtları yalnızca bu cihazda saklanır, sunucuya gönderilmez. Konuşma oyununda mikrofon açılırsa telefonun konuşma tanıma servisi sesi üreticinin sunucusunda işleyebilir; bu özellik varsayılan olarak kapalıdır.</p>
-  <p><b>Haklarınız:</b> 6698 sayılı KVKK'nın 11. maddesindeki haklarınızı (bilgi talep etme, düzeltme, silme vb.) [iletişim adresi] üzerinden kullanabilirsiniz. Hesabınızı ebeveyn panelinden silebilirsiniz.</p>
+  <p><b>Ebeveyn hesabı:</b> Bu sürümde hesap açılmaz; adınız, e-postanız ya da telefonunuz istenmez ve toplanmaz.</p>
+  <p><b>Çocuğa ait bilgiler:</b> Çocuğun adı, yaşı, ilerlemesi, çizimleri, fotoğraftan boyama için seçilen fotoğraflar ve ses kayıtları yalnızca bu cihazda saklanır; hiçbir sunucuya gönderilmez. Uygulamayı silmek ya da ebeveyn panelinden ilerlemeyi sıfırlamak bu bilgileri siler.</p>
+  <p><b>Mikrofon:</b> "Konuş bakalım" oyununda mikrofon izni açılırsa telefonun konuşma tanıma servisi sesi üreticinin (çoğunlukla Google veya Apple) sunucusunda işleyebilir. Bu özellik varsayılan olarak kapalıdır ve ebeveyn panelinden yönetilir. Sesli karne ve masal kayıtları cihazda kalır.</p>
+  <p><b>Üçüncü taraflar:</b> Uygulamada reklam, analiz ya da takip aracı yoktur.</p>
+  <p><b>Haklarınız:</b> 6698 sayılı KVKK'nın 11. maddesindeki haklarınızı [iletişim adresi] üzerinden kullanabilirsiniz.</p>
   <p class="small">Bu metin bir taslaktır; yayına almadan önce bir hukukçuya kontrol ettirilmelidir.</p>
   </div>
   <div class="tools"><button class="btn big" id="legalOk">Tamam</button></div>

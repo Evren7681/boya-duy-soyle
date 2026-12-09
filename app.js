@@ -842,9 +842,13 @@ const normTel=t=>{let d=String(t).replace(/\D/g,'');if(d.startsWith('90')&&d.len
 const fmtTel=d=>d?`${d.slice(0,4)} ${d.slice(4,7)} ${d.slice(7,9)} ${d.slice(9)}`:'';
 const okMail=m=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m);
 async function hashPw(pw,salt){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+'|'+pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const ch of salt+'|'+pw)h=((h<<5)+h+ch.charCodeAt(0))|0;return 'f'+(h>>>0).toString(16)}}
+// Hesap özelliği sunucu bağlanınca açılacak. Kapalıyken uygulama doğrudan çocuk profiliyle başlar,
+// kayıt/giriş ekranları gösterilmez; daha önce bu telefonda açılmış hesap kaydı panelden silinebilir.
+const ACCOUNTS=false;
+if(!ACCOUNTS){$('wReg').hidden=true;$('wLogin').hidden=true;const g=$('wGuest');g.className='btn big';g.textContent='Başlayalım';}
 $('wReg').onclick=()=>{SFX.tap();show('register')};$('wLogin').onclick=()=>{SFX.tap();show('login')};
 $('wGuest').onclick=()=>{SFX.tap();S.set('session',false);if(profiles&&profiles.length){profiles.length>1?show('who'):(load(profiles[0].id),show('home'))}else openSetup('new')};
-$('rLegal').onclick=()=>$('legal').classList.add('on');$('legalOk').onclick=()=>$('legal').classList.remove('on');
+$('rLegal').onclick=()=>$('legal').classList.add('on');document.querySelectorAll('[data-legal]').forEach(b=>b.onclick=()=>$('legal').classList.add('on'));$('legalOk').onclick=()=>$('legal').classList.remove('on');
 $('regForm').addEventListener('submit',async e=>{e.preventDefault();const err=$('rErr');
   const name=$('rName').value.trim(),mail=$('rMail').value.trim().toLowerCase(),tel=normTel($('rTel').value),pw=$('rPw').value;
   if(name.length<2)return err.textContent='Lütfen adınızı yazın.';
@@ -866,7 +870,10 @@ $('logForm').addEventListener('submit',async e=>{e.preventDefault();const a=S.ge
 });
 let accArm=false;
 function renderAccount(){
-  const a=S.get('account',null);
+  const a=S.get('account',null);$('accCard').hidden=!ACCOUNTS&&!a;
+  if(!ACCOUNTS){if(a){$('accCard').innerHTML=`<h3>Ebeveyn hesabı</h3><p style="margin:0;font-size:15px">Bu telefonda daha önce oluşturulmuş bir hesap kaydı var (${esc(a.mail)}). Hesaplar, çoklu cihaz desteğiyle birlikte yenilenecek; çocuk profilleri bundan etkilenmez.</p><div class="tools" style="justify-content:flex-start"><button class="btn sm" id="accDel">Hesap kaydını sil</button></div>`;
+    $('accDel').onclick=()=>{if(!accArm){accArm=true;$('accDel').textContent='Emin misiniz? Tekrar dokunun';setTimeout(()=>{accArm=false;const b=$('accDel');if(b)b.textContent='Hesap kaydını sil'},4000);return}
+      try{localStorage.removeItem('bds_account');localStorage.removeItem('bds_session')}catch(e){}accArm=false;toast('Hesap kaydı silindi; çocuk profilleri duruyor');renderAccount()}}return}
   if(!a){$('accCard').innerHTML=`<h3>Ebeveyn hesabı</h3><p style="margin:0;font-size:15px">Şu an misafir olarak kullanıyorsunuz. Hesap oluşturursanız ilerleme kaybolmaz; ileride başka cihazdan da giriş yapabileceksiniz.</p><div class="tools" style="justify-content:flex-start"><button class="btn sm" data-go="register">Hesap oluştur</button></div>`;return}
   $('accCard').innerHTML=`<h3>Ebeveyn hesabı</h3><div class="acc"><span class="av">${esc(a.name[0]||'?').toUpperCase()}</span><div><b>${esc(a.name)}</b><br>${esc(a.mail)}<br>${esc(fmtTel(a.tel))}</div></div><p class="small">Kampanya iletisi: ${a.mkt?'izin verildi':'izin yok'} · Hesap bu telefonda saklanıyor.</p><div class="tools" style="justify-content:flex-start"><button class="btn sm" id="accMkt">${a.mkt?'İleti iznini geri al':'İleti izni ver'}</button><button class="btn sm" id="accOut">Çıkış yap</button><button class="btn sm" id="accDel">Hesabı sil</button></div>`;
   $('accMkt').onclick=()=>{a.mkt=!a.mkt;S.set('account',a);renderAccount()};
@@ -1505,8 +1512,8 @@ $('phPrint').onclick=()=>{const cv=phSnap(true);const url=cv.toDataURL('image/pn
 window.bdsDbg={show:x=>show(x),openTale:x=>openTale(x),paint:m=>{P.paintMode=m;save()}};window.bdsAll=()=>PICS;window.bdsSetTheme=t=>{P.theme=t;pic=PICS.find(p=>p.th===t)};window.bdsFill=p=>defaultFill(p);window.bdsPH=()=>({n:PH.nComp,sz:PH.pix.map((p,c)=>[p.length,PH.compCl[c]]),W:PH.W,H:PH.H,labels:PH.labels.map(l=>[l.x,l.y,PH.compCl[l.c]])});
 // =============== başlangıç ===============
 const acc0=S.get('account',null);
-if((!profiles||!profiles.length)&&!acc0)show('welcome');
-else if(acc0&&!S.get('session',false))show('welcome');
+if((!profiles||!profiles.length)&&(!acc0||!ACCOUNTS))show('welcome');
+else if(ACCOUNTS&&acc0&&!S.get('session',false))show('welcome');
 else if(!profiles||!profiles.length)openSetup('new');
 else if(profiles.length>1)show('who');
 else{load(profiles[0].id);show('home')}
