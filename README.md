@@ -33,6 +33,23 @@ Her yayında `index.html` içindeki `bds-build` sürümünü artırın; telefona
 
 `npm run build` → `dist/` klasörünün içeriğini Cloudflare Pages'e yükleyin. `_headers` dosyası önbellek ve güvenlik başlıklarını ayarlar.
 
+## Gerçek sesler
+
+Kayıt olmayan her cümle telefonun kendi sesiyle okunur. Daha doğal bir ses için cümleler bir yapay zekâ ses servisiyle bir kez seslendirilip uygulamaya konur.
+
+```bash
+node tools/ses-listesi.mjs             # seslendirilecek cümleler → audio/ses-listesi.json
+node tools/ses-uret.mjs --deneme       # kaç karakter, hangi serviste tahmini kaç dolar
+SES_SAGLAYICI=openai OPENAI_API_KEY=... node tools/ses-uret.mjs --sinir 20   # önce 20 cümleyle sesi dinleyin
+SES_SAGLAYICI=openai OPENAI_API_KEY=... node tools/ses-uret.mjs              # hepsi
+```
+
+- Desteklenen servisler: `openai`, `elevenlabs`, `azure`, `google`. Ses seçimi `SES_EN` ve `SES_TR` ile yapılır; ayrıntılar `tools/ses-uret.mjs` dosyasının başında.
+- Bugünkü içerik yaklaşık 46 bin karakter. ElevenLabs dışındaki servislerde bu birkaç dolar eder.
+- İş yarıda kalırsa komutu tekrar çalıştırın; parası ödenmiş sesler yeniden istenmez.
+- Gerçek kullanımda kaydı olmayan cümleler ebeveyn panelindeki "Eksik cümleleri indir" düğmesiyle indirilir. `node tools/ses-listesi.mjs eksik-sesler.json` listeye ekler; ardından `ses-uret` yalnızca yenileri üretir.
+- Sonra `bds-build` sürümünü artırıp `npm run build` çalıştırın.
+
 ## Hesap sunucusu (isteğe bağlı)
 
 Uygulama hesap olmadan tam çalışır; ilerleme telefonda kalır. Ebeveynlerin ilerlemeyi birden çok cihazda görmesi için hesap sunucusu `server/` klasöründedir.

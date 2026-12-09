@@ -1,1 +1,8 @@
-Ses paketleri buraya gelir (tools/ses-uret.mjs ile üretilir).
+Kayıtlı sesler bu klasördedir.
+
+index.json   hangi cümlenin hangi kayıtta olduğunu söyler: "dil|cümle": ["p-xxxx.bin", başlangıç, uzunluk]
+             (ya da tek dosya için "dil|cümle": "dosya.mp3"). Listede olmayan cümleler telefonun sesiyle okunur.
+p-*.bin      ses paketleri: art arda eklenmiş MP3'ler. Uygulama yalnızca gereken parçayı indirir.
+ses-listesi.json   seslendirilecek bütün cümleler (tools/ses-listesi.mjs üretir)
+
+Üretmek için: README.md → "Gerçek sesler".
