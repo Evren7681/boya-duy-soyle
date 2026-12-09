@@ -1701,34 +1701,61 @@ const WTR={hello:'merhaba',red:'kırmızı','candy house':'şeker ev',rabbit:'ta
 const wordTr=w=>WTR[w]||((TPICS.concat(PICS)).find(p=>p.en===w)||{}).tr||'';
 const tFill=p=>Object.assign(defaultFill(p),NAT[p.id]||{});
 let tl=null;
-function taleCard(t,later){const done=(P.talesDone||[]).includes(t.id),n=t.scenes.length+(t.ends?t.ends[0].scenes.length:0);
-  const vals=(t.vals||[]).map(v=>{const x=VALUES.find(y=>y.id===v);return x?`<i class="vt" style="--vc:${x.color}">${esc(x.tr)}</i>`:''}).join('');
-  return `<button data-tale="${t.id}" class="tcard${later?' later':''}${done?' done':''}"><span class="tc-i">${svgOf(tpic(t.cover))}${done?'<em class="ok">✓</em>':''}</span><span class="tc-t"><b>${esc(t.title)}</b><i>${esc(t.en)}</i><span class="tc-m"><em>${t.age}+ yaş</em><em>${n} sahne · ~${Math.max(2,Math.round(n*1.2))} dk</em>${t.ends?'<em class="br">Sonunu sen seç</em>':''}</span><span class="tc-v">${vals}</span></span></button>`}
+const TCOL=['#ff8a65','#4fc3f7','#81c784','#ba68c8','#ffb74d','#f06292','#4db6ac','#9575cd'];
+const tCol=t=>{const v=VALUES.find(y=>y.id===(t.vals||[])[0]);return v?v.color:TCOL[[...t.id].reduce((s,c)=>s+c.charCodeAt(0),0)%TCOL.length]};
+const tLen=t=>t.scenes.length+(t.ends?t.ends[0].scenes.length:0),tMin=t=>Math.max(2,Math.round(tLen(t)*1.2));
+const PLAY_I='<svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>',BRUSH_I='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-8.5 8.5a3 3 0 0 1-2.1.9H5v-4.4a3 3 0 0 1 .9-2.1z"/><path d="M12.5 5.5l6 6"/></svg>';
+function taleCard(t,later){const done=(P.talesDone||[]).includes(t.id);
+  return `<button data-tale="${t.id}" class="tp${later?' later':''}${done?' done':''}" style="--tc:${tCol(t)}"><span class="tp-c">${svgOf(tpic(t.cover))}${done?'<em class="tp-ok" aria-label="okundu">✓</em>':''}${t.ends?'<em class="tp-b">Sonu sende</em>':''}${later?`<em class="tp-b">${t.age}+ yaş</em>`:''}</span><b>${esc(t.title)}</b><small>${tMin(t)} dk · ${t.age}+ yaş</small></button>`}
+function taleHero(t){const vals=(t.vals||[]).map(v=>{const x=VALUES.find(y=>y.id===v);return x?`<i>${esc(x.tr)}</i>`:''}).join('');
+  return `<div class="thero" style="--tc:${tCol(t)}"><span class="th-c" data-tale="${t.id}">${svgOf(tpic(t.cover))}</span><div class="th-t"><small>Bugünün masalı</small><b>${esc(t.title)}</b><span class="th-en" lang="en">${esc(t.en)}</span><span class="th-m">${vals}<i>${tMin(t)} dk</i></span><div class="th-b"><button class="btn big" data-tale-go="${t.id}" data-tm="listen">${PLAY_I} Dinle</button><button class="btn" data-tale-go="${t.id}" data-tm="paint">${BRUSH_I} Boyayarak oku</button></div></div></div>`}
 function renderTales(){P.talesDone=P.talesDone||[];renderBoboStrip();const c=P.tcat||'all',a=age();
   $('taleCats').innerHTML=TCAT.map(x=>{const n=TALES.filter(t=>x.id==='all'||t.cat===x.id).length;return `<button data-tc="${x.id}"${x.id===c?' class="sel"':''}>${x.tr}<small>${n}</small></button>`}).join('');
-  const L=TALES.filter(t=>c==='all'||t.cat===c),mine=L.filter(t=>t.age<=a).sort((x,y)=>((P.talesDone.includes(x.id)?1:0)-(P.talesDone.includes(y.id)?1:0))||(y.age-x.age)),later=L.filter(t=>t.age>a);
-  const nd=mine.filter(t=>!P.talesDone.includes(t.id)).length;
-  $('taleList').innerHTML=(mine.length?`<h3 class="sec">${AP().world} için <small>${nd?nd+' yeni masal':'hepsini okudun! ⭐'}</small></h3>`+mine.map(t=>taleCard(t,false)).join(''):'')
-   +(later.length?`<h3 class="sec">Biraz büyüyünce <small>daha uzun masallar</small></h3>`+later.map(t=>taleCard(t,true)).join(''):'');
-  $('taleList').querySelectorAll('[data-tale]').forEach(b=>paintWith(b.querySelector('.tc-i'),tFill(tpic(TALES.find(t=>t.id===b.dataset.tale).cover))));
+  const L=TALES.filter(t=>c==='all'||t.cat===c),ord=(x,y)=>((P.talesDone.includes(x.id)?1:0)-(P.talesDone.includes(y.id)?1:0))||(y.age-x.age),mine=L.filter(t=>t.age<=a).sort(ord),later=L.filter(t=>t.age>a);
+  const hero=c==='all'?nextTale(null):null,nd=mine.filter(t=>!P.talesDone.includes(t.id)).length;
+  let h=hero?taleHero(hero):'';
+  if(c==='all'){h+=TCAT.filter(x=>x.id!=='all').map(x=>{const S=mine.filter(t=>t.cat===x.id);return S.length?`<h3 class="tsh">${x.tr}<small>${S.length} masal</small></h3><div class="tshelf">${S.map(t=>taleCard(t,false)).join('')}</div>`:''}).join('')}
+  else h+=`<h3 class="tsh">${TCAT.find(x=>x.id===c).tr}<small>${nd?nd+' yeni':'hepsini okudun'}</small></h3><div class="tgrid">${mine.map(t=>taleCard(t,false)).join('')}</div>`;
+  if(later.length)h+=`<h3 class="tsh">Biraz büyüyünce<small>daha uzun masallar</small></h3><div class="tshelf">${later.map(t=>taleCard(t,true)).join('')}</div>`;
+  $('taleList').innerHTML=h;
+  $('taleList').querySelectorAll('[data-tale]').forEach(b=>paintWith(b.classList.contains('th-c')?b:b.querySelector('.tp-c'),tFill(tpic(TALES.find(t=>t.id===b.dataset.tale).cover))));
 }
 $('taleCats').addEventListener('click',e=>{const b=e.target.closest('[data-tc]');if(!b)return;SFX.tap();P.tcat=b.dataset.tc;save();renderTales()});
-function nextTale(cur){const a=age(),pool=TALES.filter(t=>t.age<=a&&t!==cur);return pool.find(t=>!(P.talesDone||[]).includes(t.id))||pool[0]}
-$('taleList').addEventListener('click',e=>{const b=e.target.closest('[data-tale]');if(!b)return;SFX.tap();const t=TALES.find(x=>x.id===b.dataset.tale);if(t.age>age())toast(`Bu masal ${t.age}+ yaş için; birlikte dinleyebilirsiniz`);openTale(t.id)});
+function nextTale(cur){const a=age(),pool=TALES.filter(t=>t.age<=a&&t!==cur).sort((x,y)=>y.age-x.age);return pool.find(t=>!(P.talesDone||[]).includes(t.id))||pool[0]}
+$('taleList').addEventListener('click',e=>{const g=e.target.closest('[data-tale-go]');if(g){SFX.tap();openTale(g.dataset.taleGo,g.dataset.tm);return}const b=e.target.closest('[data-tale]');if(!b)return;SFX.tap();const t=TALES.find(x=>x.id===b.dataset.tale);if(t.age>age())toast(`Bu masal ${t.age}+ yaş için; birlikte dinleyebilirsiniz`);openTale(t.id)});
 $('tlPal').innerHTML=PAL.map((c,i)=>`<button style="background:${c.c}" data-i="${i}" aria-label="${c.en}"></button>`).join('');
 $('tlPal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=PAL[+b.dataset.i];$('tlPal').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));sayColor(cur)});
-function openTale(id){const t=TALL().find(x=>x.id===id);tl={t,i:0,ended:false,list:t.scenes.map((s,i)=>({s,k:String(i)}))};show('tale');$('tlTitle').innerHTML=`${t.title}<small>${t.en}</small>`;taleScene()}
+function openTale(id,mode){const t=TALL().find(x=>x.id===id);tl={t,i:0,ended:false,mode:mode||(t.ser?'paint':''),auto:true,list:t.scenes.map((s,i)=>({s,k:String(i)}))};show('tale');$('tlTitle').innerHTML=`${t.title}<small>${t.en}</small>`;
+  $('tale').classList.remove('covered');if(tl.mode){$('tlCover').hidden=true;taleScene();return}
+  const vals=(t.vals||[]).map(v=>{const x=VALUES.find(y=>y.id===v);return x?`<i style="--vc:${x.color}">${esc(x.tr)}</i>`:''}).join('');
+  $('tlCover').hidden=false;$('tale').classList.add('covered');
+  $('tlCover').innerHTML=`<div class="tcv" style="--tc:${tCol(t)}"><span class="tcv-c">${svgOf(tpic(t.cover))}</span><b>${esc(t.title)}</b><span class="tcv-en" lang="en">${esc(t.en)}</span><span class="tcv-m">${vals}<i>${tMin(t)} dk · ${tLen(t)} sahne</i>${t.ends?'<i>Sonunu sen seç</i>':''}</span>${t.lesson?`<p>${esc(t.lesson)}</p>`:''}<div class="tcv-b"><button class="btn big" data-tm="listen">${PLAY_I} Dinle</button><button class="btn" data-tm="paint">${BRUSH_I} Boyayarak oku</button></div><small>Dinle: resimler renkli, masal kendiliğinden ilerler. Boyayarak oku: her sahneyi sen boyarsın.</small></div>`;
+  paintWith($('tlCover').querySelector('.tcv-c'),tFill(tpic(t.cover)));setTimeout(()=>{if(scr==='tale'&&!tl.mode)sayTr(t.title)},300)}
+$('tlCover').addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(!b||!tl)return;SFX.tap();tl.mode=b.dataset.tm;$('tlCover').hidden=true;$('tale').classList.remove('covered');taleScene()});
+const SEA_P=['fish','whale','dolphin','octopus','crab','starfish','jellyfish','seahorse','ship','boat','sailboat','submarine','shell','sandcastle','captain','diver','canoe','bucket','palm'],NIGHT_P=['moon','star','planet','rocket','comet','ufo','earth','astronaut','fireworks','owl','bed'],SNOW_P=['snowflake','snowman','penguin','cocoa','coat','scarf','gloves','pinetree'],HOME_P=['house','pot','soap','blocks','baby','mom','dad','grandma','grandpa','table','chair','bathtub','teddy','cake','candles','gift','apple','bread','soup','hoca','pinocchio','shoe','girl','boy','doll','book'];
+const sceneBg=id=>SEA_P.includes(id)?'sea':NIGHT_P.includes(id)?'night':SNOW_P.includes(id)?'snow':HOME_P.includes(id)?'home':'meadow';
+function bgSvg(k){const cl=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".92"><ellipse cx="0" cy="0" rx="34" ry="16"/><ellipse cx="22" cy="-10" rx="22" ry="18"/><ellipse cx="-16" cy="-6" rx="18" ry="14"/></g>`;
+  const B={meadow:`<rect width="400" height="300" fill="url(#gsk)"/><circle cx="340" cy="56" r="30" fill="#ffe082"/><circle cx="340" cy="56" r="44" fill="#ffe082" opacity=".3"/>${cl(80,60,1)}${cl(230,40,.8)}<path d="M0 220Q90 170 200 210T400 200V300H0Z" fill="#a5d6a7"/><path d="M0 250Q120 215 240 245T400 235V300H0Z" fill="#81c784"/>`,
+   sea:`<rect width="400" height="300" fill="url(#gsk)"/><circle cx="60" cy="56" r="28" fill="#ffe082"/>${cl(260,50,.9)}<path d="M0 200Q50 188 100 200T200 200T300 200T400 200V300H0Z" fill="#4fc3f7"/><path d="M0 230Q50 218 100 230T200 230T300 230T400 230V300H0Z" fill="#29b6f6"/><path d="M0 262Q60 252 120 262T240 262T400 260V300H0Z" fill="#ffe0b2"/>`,
+   night:`<rect width="400" height="300" fill="url(#gnt)"/><circle cx="320" cy="60" r="26" fill="#fff9c4"/><circle cx="332" cy="52" r="24" fill="#283593"/>${[[40,40],[110,80],[180,30],[250,90],[380,120],[70,130],[220,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#fff"/>`).join('')}<path d="M0 230Q100 190 220 225T400 215V300H0Z" fill="#3949ab"/><path d="M0 260Q120 230 260 255T400 250V300H0Z" fill="#303f9f"/>`,
+   snow:`<rect width="400" height="300" fill="url(#gsn)"/>${cl(90,60,.9)}${cl(300,46,.8)}${[[30,90],[120,140],[200,100],[280,150],[360,90],[60,170],[330,180]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.4" fill="#fff"/>`).join('')}<path d="M0 220Q100 180 210 215T400 205V300H0Z" fill="#fff"/><path d="M0 255Q130 225 250 250T400 245V300H0Z" fill="#e3f2fd"/>`,
+   home:`<rect width="400" height="300" fill="#ffe8cc"/><rect x="0" y="0" width="400" height="230" fill="#fff1dc"/><g fill="#ffd9a8">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i*52+10}" y="0" width="20" height="230" opacity=".35"/>`).join('')}</g><rect x="270" y="40" width="90" height="80" rx="8" fill="#b3e5fc" stroke="#c58b4e" stroke-width="8"/><path d="M315 40v80M270 80h90" stroke="#c58b4e" stroke-width="5"/><rect y="230" width="400" height="70" fill="#d7a26a"/><path d="M0 230h400" stroke="#b9803f" stroke-width="5"/>`};
+  return `<svg class="tbg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="gsk" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#e6f7ff"/></linearGradient><linearGradient id="gnt" x2="0" y2="1"><stop offset="0" stop-color="#1a237e"/><stop offset="1" stop-color="#5c6bc0"/></linearGradient><linearGradient id="gsn" x2="0" y2="1"><stop offset="0" stop-color="#b3d4f5"/><stop offset="1" stop-color="#eef6ff"/></linearGradient></defs>${B[k]||B.meadow}</svg>`}
 const narKey=(tid,k)=>`nar|${tid}|${k}`;
 async function narrateScene(sc,k){const tok=++tl.tok;let r=null;try{r=await DB.get(narKey(tl.t.id,k))}catch(e){}
   if(tok!==tl.tok||scr!=='tale')return;
   $('tlBadge').hidden=!r;
-  if(r){stopSpeech();await playBlob(r);if(tok===tl.tok&&scr==='tale'&&VS.mode!=='tr')setTimeout(()=>readAlong(sc),250)}
-  else if(VS.mode==='en')readAlong(sc);else sayTr(sc.n,{end:()=>{if(tok===tl.tok&&scr==='tale')readAlong(sc)}})}
+  const it=tl.list[tl.i],done=()=>{if(tok!==tl.tok||scr!=='tale'||tl.mode!=='listen'||!tl.auto||tl.list[tl.i]!==it)return;setTimeout(()=>{if(tok===tl.tok&&scr==='tale'&&tl.auto&&tl.list[tl.i]===it&&!$('tlNext').hidden&&$('tlQ').hidden)$('tlNext').click()},1800)};
+  if(r){stopSpeech();await playBlob(r);if(tok===tl.tok&&scr==='tale'&&VS.mode!=='tr')setTimeout(()=>readAlong(sc,{end:done}),250);else done()}
+  else if(VS.mode==='en')readAlong(sc,{end:done});else sayTr(sc.n,{end:()=>{if(tok===tl.tok&&scr==='tale')readAlong(sc,{end:done})}})}
+$('tlPrev').onclick=()=>{if(!tl||tl.i<1)return;SFX.tap();tl.tok++;stopRec();tl.i--;taleScene();window.scrollTo(0,0)};
+$('tlAuto').onclick=()=>{if(!tl)return;tl.auto=!tl.auto;SFX.tap();$('tlAuto').classList.toggle('off',!tl.auto);$('tlAuto').setAttribute('aria-pressed',tl.auto);toast(tl.auto?'Masal kendiliğinden ilerleyecek':'Sayfayı sen çevireceksin')};
 function taleScene(){
   const {t,i}=tl,it=tl.list[i],sc=it.s,p=tpic(sc.p),pp=Object.assign({},p,{id:'tl_'+t.id+'_'+it.k});P.fills[pp.id]={};tl.pp=pp;tl.colored=false;tl.tok=(tl.tok||0);
   const total=tl.list.length+(t.ends&&!tl.ended?t.ends[0].scenes.length:0);
   $('tlDots').innerHTML=Array.from({length:total},(_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('');
-  $('tlStage').innerHTML=(sc.side||[]).map(id=>`<div class="side" data-s="${id}">${svgOf(tpic(id))}</div>`).join('')+`<div class="main" id="tlMain"></div>`;
+  const listen=tl.mode==='listen';$('tlStage').className='vis tstage scene bg-'+sceneBg(sc.p)+(listen?' live':'');
+  const sd=sc.side||[];$('tlStage').innerHTML=bgSvg(sceneBg(sc.p))+sd.slice(0,1).map(id=>`<div class="side sl" data-s="${id}">${svgOf(tpic(id))}</div>`).join('')+`<div class="main" id="tlMain"></div>`+sd.slice(1,2).map(id=>`<div class="side sr" data-s="${id}">${svgOf(tpic(id))}</div>`).join('');
   $('tlStage').querySelectorAll('.side').forEach(d=>paintWith(d,tFill(tpic(d.dataset.s))));
   const w=sc.w,wt=wordTr(w);
   const gs=t.ser&&i===0&&boSt().guess[t.id];
@@ -1736,8 +1763,9 @@ function taleScene(){
   $('tlEn').onclick=()=>{stopRec();readAlong(sc)};
   $('tlQ').hidden=true;$('tlQ').innerHTML='';$('tlNext').hidden=true;$('tlPal').hidden=false;$('tlHint').textContent='Şimdi resmi boya! Boyayınca masal devam edecek.';$('tlSkip').hidden=false;
   if(!$('tlPal').querySelector('.sel')){const b=$('tlPal').querySelector(`[data-i="${PAL.indexOf(cur)}"]`)||$('tlPal').firstChild;b.classList.add('sel')}
-  const host=$('tlMain');
-  if(paintMode()==='tap'){host.innerHTML=svgOf(pp);paintWith(host,{});host.onclick=e=>{const r=e.target.closest('.r');if(!r||tl.colored)return;r.setAttribute('fill',cur.c);P.fills[pp.id][r.dataset.k]=cur.c;SFX.paint();const svg=host.querySelector('svg');const [x,y]=svgPt(svg,e);sparkle(svg,x,y,cur.c);if(keysOf(pp).every(k=>P.fills[pp.id][k]))sceneColored()}}
+  const host=$('tlMain');$('tlPrev').hidden=!(listen&&i>0);$('tlAuto').hidden=!listen;$('tlAuto').classList.toggle('off',!tl.auto);
+  if(listen){$('tlPal').hidden=true;$('tlSkip').hidden=true;$('tlHint').textContent='';host.innerHTML=svgOf(p);paintWith(host,tFill(p));tl.colored=true;host.onclick=null;const id=(PICS.find(x=>x.en===sc.w)||{}).id;if(id)learn(id);sceneGo(sc)}
+  else if(paintMode()==='tap'){host.innerHTML=svgOf(pp);paintWith(host,{});host.onclick=e=>{const r=e.target.closest('.r');if(!r||tl.colored)return;r.setAttribute('fill',cur.c);P.fills[pp.id][r.dataset.k]=cur.c;SFX.paint();const svg=host.querySelector('svg');const [x,y]=svgPt(svg,e);sparkle(svg,x,y,cur.c);if(keysOf(pp).every(k=>P.fills[pp.id][k]))sceneColored()}}
   else{host.onclick=null;setupFinger(host,pp,sceneColored)}
   setTimeout(()=>{if(scr==='tale'&&tl.list[tl.i]===it)narrateScene(sc,it.k)},350);
 }
@@ -1759,7 +1787,7 @@ function sceneGo(sc){
       else{b.classList.add('bad');$('tlFb').textContent=q.n;tone(330,0,.25,'sine',.1);sayTr(q.n)}}}
   else $('tlNext').hidden=false;
 }
-function chooseEnd(){const t=tl.t;$('tlPal').hidden=true;$('tlSkip').hidden=true;$('tlHint').textContent='';$('tlNext').hidden=true;
+function chooseEnd(){const t=tl.t;$('tlStage').className='vis tstage';$('tlPrev').hidden=true;$('tlPal').hidden=true;$('tlSkip').hidden=true;$('tlHint').textContent='';$('tlNext').hidden=true;
   $('tlStage').innerHTML=t.ends.map((e,j)=>`<div class="side endc" data-j="${j}">${svgOf(tpic(e.scenes[0].p))}</div>`).join('');
   $('tlStage').querySelectorAll('.endc').forEach(d=>paintWith(d,tFill(tpic(t.ends[+d.dataset.j].scenes[0].p))));
   $('tlNarr').innerHTML='<p><b>Masalın sonunu sen seç!</b></p><div class="en">How does the story end? You choose!</div>';
@@ -1770,7 +1798,7 @@ function chooseEnd(){const t=tl.t;$('tlPal').hidden=true;$('tlSkip').hidden=true
 }
 $('tlStage').addEventListener('click',e=>{const d=e.target.closest('.endc');if(d){const b=$('tlQ').querySelector(`[data-end="${d.dataset.j}"]`);if(b)b.click()}});
 $('tlNext').onclick=()=>{SFX.tap();tl.tok++;stopRec();tl.i++;if(tl.i<tl.list.length){taleScene();window.scrollTo(0,0);return}if(tl.t.ends&&!tl.ended){chooseEnd();return}finishTale()};
-function finishTale(){const t=tl.t;if(t.ser)return boboEnd(t);P.talesDone=P.talesDone||[];if(!P.talesDone.includes(t.id))P.talesDone.push(t.id);day().lis++;questDo('art');save();
+function finishTale(){const t=tl.t;$('tlStage').className='vis tstage';$('tlPrev').hidden=true;$('tlAuto').hidden=true;if(t.ser)return boboEnd(t);P.talesDone=P.talesDone||[];if(!P.talesDone.includes(t.id))P.talesDone.push(t.id);day().lis++;questDo('art');save();
   $('tlQ').hidden=false;$('tlQ').innerHTML=`<b>Masal bitti!</b><div class="moral">Masalın dersi: ${esc(t.moral)}</div>${(t.vals||[]).length?`<div class="vtags">${t.vals.map(v=>{const x=VALUES.find(y=>y.id===v);return x?`<button class="vtag" data-val="${x.id}" style="--vc:${x.color}">${esc(x.tr)}</button>`:''}).join('')}</div>`:''}`;$('tlNext').hidden=true;
   {const nt=nextTale(t);$('tlQ').insertAdjacentHTML('beforeend',`<div class="tools"><button class="btn" data-tl-act="list">Masal listesi</button>${nt?`<button class="btn big" data-tl-next="${nt.id}">Sıradaki masal ▸<small style="display:block;font-size:12px">${esc(nt.title)}</small></button>`:''}</div>`)}
   $('tlQ').onclick=e=>{const b=e.target.closest('[data-val]');if(b){SFX.tap();openValue(b.dataset.val);return}const n=e.target.closest('[data-tl-next]');if(n){SFX.tap();tl.skipWin=true;openTale(n.dataset.tlNext);return}if(e.target.closest('[data-tl-act]')){SFX.tap();tl.skipWin=true;show('tales')}};
@@ -1810,15 +1838,23 @@ $('nrScenes').addEventListener('click',async e=>{const b=e.target.closest('[data
 const valOf=id=>VALUES.find(v=>v.id===id);
 const weekVal=()=>{const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,1))/864e5/7);return VALUES[n%VALUES.length]};
 function vstate(){P.vl=P.vl||{};P.vf=P.vf||{};P.vfd=P.vfd||{};P.feel=P.feel||{};return P}
-function treeSVG(leaves,fruits){const r=seeded('tree'),pts=[];for(let i=0;i<60;i++){const a=r()*Math.PI*2,d=Math.sqrt(r())*78;pts.push([150+Math.cos(a)*d*1.25,112+Math.sin(a)*d*.85])}
-  const lv=pts.slice(0,Math.min(leaves,40)).map(([x,y],i)=>`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="9" ry="5.5" transform="rotate(${(i*47)%180} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${['#43a047','#66bb6a','#2e7d32','#81c784'][i%4]}" stroke="#1b5e20" stroke-width="1"/>`).join('');
-  const fr=pts.slice(40).concat(pts.slice(0,40).reverse()).slice(0,Math.min(fruits,20)).map(([x,y])=>`<circle cx="${(x+4).toFixed(1)}" cy="${(y+6).toFixed(1)}" r="7" fill="#e53935" stroke="#8e0000" stroke-width="1.5"/><path d="M${(x+4).toFixed(1)} ${(y-1).toFixed(1)}v-4" stroke="#5d4037" stroke-width="2"/>`).join('');
-  return `<svg viewBox="0 0 300 300" class="vtree"><ellipse cx="150" cy="285" rx="110" ry="10" fill="#a5d6a7"/><path d="M135 285c6-40 4-90 2-130h26c-2 40-4 90 2 130z" fill="#8d6e63" stroke="#4e342e" stroke-width="3"/><path d="M150 170l-40-40M150 160l38-44M150 190l-22-30" stroke="#6d4c41" stroke-width="7" stroke-linecap="round"/><ellipse cx="150" cy="112" rx="112" ry="82" fill="${leaves?'#c8e6c9':'#eeeeee'}" stroke="#81c784" stroke-width="3" stroke-dasharray="6 6"/>${lv}${fr}</svg>`}
-function renderValues(){vstate();const L=Object.keys(P.vl).length,F=Object.values(P.vf).reduce((a,b)=>a+b,0),wv=weekVal();
-  $('vTree').innerHTML=treeSVG(L,F)+`<p class="small" style="text-align:center;margin:4px 0 0">🍃 ${L} yaprak · 🍎 ${F} meyve<br>"Ne yapardın?" sorularıyla yaprak, evde yaptığınız iyiliklerle meyve kazanılır.</p>`;
-  $('vWeekV').innerHTML=`<button class="vweek" data-val="${wv.id}" style="--vc:${wv.color}"><span class="vi">${svgOf(tpic(wv.icon))}</span><span><small>Haftanın değeri</small><b>${esc(wv.tr)}</b><i>${esc(wv.en)}</i></span></button>`;
-  $('vWeekV').querySelectorAll('.vi').forEach(d=>paintWith(d,tFill(tpic(wv.icon))));
-  $('vGroups').innerHTML=VGROUPS.map(g=>`<h3 class="sec">${esc(g.tr)}</h3><p class="small" style="margin:-4px 0 6px">${esc(g.d)}</p><div class="vgrid">${VALUES.filter(v=>v.g===g.id).map(v=>{const n=v.scen.filter((_,i)=>P.vl[v.id+'_'+i]).length;return `<button class="vcard" data-val="${v.id}" style="--vc:${v.color}"><span class="vi" data-ic="${v.icon}">${svgOf(tpic(v.icon))}</span><b>${esc(v.tr)}</b><i>${esc(v.en)}</i><small>${'🍃'.repeat(n)}${P.vf[v.id]?' 🍎'+P.vf[v.id]:''}</small></button>`}).join('')}</div>`).join('');
+const LEAF_I='<svg class="ico" width="18" height="18" viewBox="0 0 24 24"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z" fill="#43a047"/><path d="M5 19L14 10" stroke="#1b5e20" stroke-width="2" stroke-linecap="round"/></svg>',APPLE_I='<svg class="ico" width="18" height="18" viewBox="0 0 24 24"><path d="M12 7c-3-2-8-1-8 5 0 5 3 9 5 9 1 0 2-.6 3-.6s2 .6 3 .6c2 0 5-4 5-9 0-6-5-7-8-5z" fill="#e53935"/><path d="M12 7c0-2 1-4 3-5" stroke="#5d4037" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 5c2-1 4 0 4 0s-1 2-4 1" fill="#43a047"/></svg>';
+function treeSVG(leaves,fruits){const st=leaves+fruits*2,g=Math.min(1,.55+st*.03),th0=90*g,cy=282-th0-48-20*g,r=seeded('tree2'),pts=[];for(let i=0;i<70;i++){const a=r()*Math.PI*2,d=Math.sqrt(r())*.9;pts.push([150+Math.cos(a)*d*100*g,cy+Math.sin(a)*d*66*g])}
+  const blob=(x,y,rr,c)=>`<circle cx="${x}" cy="${y}" r="${rr}" fill="${c}"/>`;
+  const canopy=[[150,cy-30*g,58],[100,cy+4*g,50],[200,cy+4*g,50],[125,cy-44*g,40],[178,cy-40*g,44],[150,cy+20*g,54]].map(([x,y,rr])=>[150+(x-150)*g,y,rr*g]);
+  const dark=canopy.map(([x,y,rr])=>blob(x.toFixed(1),(y+6).toFixed(1),rr.toFixed(1),'#2e7d32')).join(''),light=canopy.map(([x,y,rr])=>blob(x.toFixed(1),y.toFixed(1),rr.toFixed(1),'#66bb6a')).join(''),hi=canopy.slice(0,3).map(([x,y,rr])=>blob((x-rr*.3).toFixed(1),(y-rr*.35).toFixed(1),(rr*.42).toFixed(1),'#a5d6a7')).join('');
+  const lv=pts.slice(0,Math.min(leaves,40)).map(([x,y],i)=>`<path d="M${x.toFixed(1)} ${y.toFixed(1)}c5-7 13-7 16-5-3 7-11 9-16 5z" fill="${['#c5e1a5','#8bc34a','#aed581','#dcedc8'][i%4]}" stroke="#33691e" stroke-width="1.2"/>`).join('');
+  const fr=pts.slice(40).concat(pts.slice(0,40).reverse()).slice(0,Math.min(fruits,20)).map(([x,y])=>`<g transform="translate(${(x+2).toFixed(1)} ${(y+4).toFixed(1)})"><circle r="8" fill="#e53935" stroke="#8e0000" stroke-width="1.6"/><circle cx="-3" cy="-3" r="2.4" fill="#fff" opacity=".6"/><path d="M0-8v-4" stroke="#5d4037" stroke-width="2"/></g>`).join('');
+  const th=(90*g).toFixed(1);
+  return `<svg viewBox="0 0 300 300" class="vtree"><defs><radialGradient id="vtg" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#e8f5e9"/><stop offset="1" stop-color="#c8e6c9" stop-opacity="0"/></radialGradient></defs><circle cx="150" cy="140" r="140" fill="url(#vtg)"/><ellipse cx="150" cy="282" rx="120" ry="13" fill="#a5d6a7"/><ellipse cx="150" cy="280" rx="70" ry="8" fill="#81c784"/>
+  <path d="M138 282c5-30 4-${th} 2-${(+th+48).toFixed(1)}h22c-2 ${(+th*.5).toFixed(1)}-3 ${(+th+10).toFixed(1)} 2 ${(+th+48).toFixed(1)}z" fill="#8d6e63" stroke="#4e342e" stroke-width="3" stroke-linejoin="round"/><path d="M150 ${(232-th*.6).toFixed(1)}l-30-24M151 ${(246-th*.5).toFixed(1)}l28-22" stroke="#6d4c41" stroke-width="7" stroke-linecap="round"/>
+  ${dark}${light}${hi}${lv}${fr}${st?'':'<text x="150" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#1b5e20">İlk yaprağını kazan!</text>'}</svg>`}
+function renderValues(){vstate();const L=Object.keys(P.vl).length,F=Object.values(P.vf).reduce((a,b)=>a+b,0),wv=weekVal(),wn=wv.scen.filter((_,i)=>P.vl[wv.id+'_'+i]).length;
+  $('vTree').innerHTML=treeSVG(L,F)+`<div class="vt-s"><span>${LEAF_I}<b>${L}</b> yaprak</span><span>${APPLE_I}<b>${F}</b> meyve</span></div><p class="small vt-h">"Ne yapardın?" sorularıyla yaprak, evde yaptığınız iyiliklerle meyve kazanılır.</p>`;
+  $('vWeekV').innerHTML=`<div class="vhero" style="--vc:${wv.color}"><span class="vh-i">${svgOf(tpic(wv.icon))}</span><div class="vh-t"><small>Haftanın değeri</small><b>${esc(wv.tr)}</b><span lang="en">“${esc(wv.phrase.en)}”</span><span class="vh-p">${wv.scen.map((_,i)=>`<i class="${P.vl[wv.id+'_'+i]?'on':''}"></i>`).join('')}<em>${wn}/${wv.scen.length} görev</em></span><button class="btn big" data-val="${wv.id}">Başla ▸</button></div></div>`;
+  $('vWeekV').querySelectorAll('.vh-i').forEach(d=>paintWith(d,tFill(tpic(wv.icon))));
+  const fc=document.querySelector('#values .vcorner');if(fc&&!fc.dataset.v2){fc.dataset.v2=1;fc.innerHTML=`<button class="vcbtn vc-f" data-go="feel"><span class="vc-i">${faceSVG(FEELS[0])}</span><b>Duygular köşesi</b><i lang="en">How do you feel?</i></button><button class="vcbtn vc-c" id="fCalmLink" data-go="calm"><span class="vc-i">${svgOf(byId('balloon')||PICS[0])}</span><b>Balon nefesi</b><i lang="en">Calm down</i></button>`;paintC(fc.querySelector('.vc-c .vc-i'),byId('balloon')||PICS[0])}
+  $('vGroups').innerHTML=VGROUPS.map(g=>`<h3 class="vgh">${esc(g.tr)}<small>${esc(g.d)}</small></h3><div class="vgrid">${VALUES.filter(v=>v.g===g.id).map(v=>{const n=v.scen.filter((_,i)=>P.vl[v.id+'_'+i]).length;return `<button class="vcard${n===v.scen.length?' full':''}" data-val="${v.id}" style="--vc:${v.color}"><span class="vi" data-ic="${v.icon}">${svgOf(tpic(v.icon))}</span><b>${esc(v.tr)}</b><i lang="en">${esc(v.en)}</i><span class="vc-p">${v.scen.map((_,i)=>`<em class="${P.vl[v.id+'_'+i]?'on':''}"></em>`).join('')}${P.vf[v.id]?`<u>${APPLE_I}${P.vf[v.id]}</u>`:''}</span></button>`}).join('')}</div>`).join('');
   $('vGroups').querySelectorAll('.vi').forEach(d=>paintWith(d,tFill(tpic(d.dataset.ic))));
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-val]');if(b&&!b.closest('#tlQ')){SFX.tap();openValue(b.dataset.val)}});
@@ -1827,23 +1863,25 @@ function openValue(id){curVal=valOf(id);if(!curVal)return;show('value');renderVa
 function renderValue(){const v=curVal;vstate();
   $('vlTitle').innerHTML=`${esc(v.tr)}<small>${esc(v.en)}</small>`;
   const tales=TALES.filter(t=>(t.vals||[]).includes(v.id));
-  const done=!!P.vfd[dk()+'|'+v.id];
-  $('vlBody').innerHTML=`<div class="vhead" style="--vc:${v.color}"><span class="vi big">${svgOf(tpic(v.icon))}</span><p>${esc(v.desc)}</p></div>
-  <div class="card vphrase"><small>İngilizce söyleyelim</small><b>${esc(v.phrase.en)}</b><span>${esc(v.phrase.tr)}</span><button class="round" id="vlSay" aria-label="Dinle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/></svg></button></div>
-  <h3 class="sec">Ne yapardın?</h3>${v.scen.map((s,i)=>{const ok=P.vl[v.id+'_'+i];const ord=seeded(v.id+i)()<.5?[0,1]:[1,0];return `<div class="card vsc" data-si="${i}"><div class="vsrow"><span class="vi sm" data-ic="${s.pic}">${svgOf(tpic(s.pic))}</span><p>${esc(s.t)}</p></div>${ord.map(j=>`<button class="opt${ok&&j===s.ok?' good':''}" data-j="${j}">${esc(s.a[j])}</button>`).join('')}<p class="fb">${ok?'🍃 '+esc(s.y):''}</p></div>`}).join('')}
-  ${tales.length?`<h3 class="sec">Bu değerin masalları</h3><div class="tools" style="justify-content:flex-start">${tales.map(t=>`<button class="btn sm" data-tale-open="${t.id}">📖 ${esc(t.title)}</button>`).join('')}</div>`:''}
-  <h3 class="sec">Evde yapalım</h3><div class="card vtask"><p>${esc(v.task.t)}</p><p class="small">${esc(v.task.en)}</p><button class="btn big" id="vlDone" ${done?'disabled':''}>${done?'Bugün yaptık ✓ 🍎':'Yaptık ✓'}</button></div>
+  const done=!!P.vfd[dk()+'|'+v.id],M=prof()||{};
+  $('vlBody').innerHTML=`<div class="vhero vh2" style="--vc:${v.color}"><span class="vh-i">${svgOf(tpic(v.icon))}</span><div class="vh-t"><p>${esc(v.desc)}</p><div class="vh-say"><span><small>İngilizce söyleyelim</small><b lang="en">${esc(v.phrase.en)}</b><i>${esc(v.phrase.tr)}</i></span><button class="round" id="vlSay" aria-label="Dinle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8"/></svg></button></div></div></div>
+  <h3 class="vstep"><em>1</em>Ne yapardın?</h3>${v.scen.map((s,i)=>{const ok=P.vl[v.id+'_'+i];const ord=seeded(v.id+i)()<.5?[0,1]:[1,0];return `<div class="card vsc${ok?' solved':''}" data-si="${i}"><div class="vsrow"><span class="vi sm" data-ic="${s.pic}">${svgOf(tpic(s.pic))}</span><p>${esc(s.t)}</p></div><div class="vopts">${ord.map((j,k)=>`<button class="opt${ok&&j===s.ok?' good':''}" data-j="${j}"><em>${'AB'[k]}</em><span>${esc(s.a[j])}</span></button>`).join('')}</div><div class="fb">${ok?`<span class="fb-av" data-av="1"></span><p>${LEAF_I} ${esc(s.y)}</p>`:''}</div></div>`}).join('')}
+  ${tales.length?`<h3 class="vstep"><em>2</em>Masalını dinle</h3><div class="tshelf vtales">${tales.map(t=>taleCard(t,t.age>age())).join('')}</div>`:''}
+  <h3 class="vstep"><em>${tales.length?3:2}</em>Evde yapalım</h3><div class="card vtask${done?' done':''}" style="--vc:${v.color}"><span class="vt-st">${done?APPLE_I:'<svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.3l7.1-.7z" fill="#ffca28" stroke="#f57f17" stroke-width="1.2" stroke-linejoin="round"/></svg>'}</span><div><small>Bugünün görevi</small><p>${esc(v.task.t)}</p><p class="small" lang="en">${esc(v.task.en)}</p></div><button class="btn big" id="vlDone" ${done?'disabled':''}>${done?'Bugün yaptık ✓':'Yaptık ✓'}</button></div>
   <details class="card vpar"><summary>Ebeveyne not</summary><p>${esc(v.parent)}</p></details>`;
   $('vlBody').querySelectorAll('.vi').forEach(d=>paintWith(d,tFill(tpic(d.dataset.ic||v.icon))));
+  $('vlBody').querySelectorAll('.vh-i').forEach(d=>paintWith(d,tFill(tpic(v.icon))));
+  $('vlBody').querySelectorAll('.vtales [data-tale]').forEach(b=>paintWith(b.querySelector('.tp-c'),tFill(tpic(TALES.find(t=>t.id===b.dataset.tale).cover))));
+  $('vlBody').querySelectorAll('.fb-av').forEach(el=>setAv(el,M.m||M.av));
   $('vlSay').onclick=()=>say(v.phrase.en);
-  $('vlDone').onclick=()=>{if(P.vfd[dk()+'|'+v.id])return;P.vfd[dk()+'|'+v.id]=1;P.vf[v.id]=(P.vf[v.id]||0)+1;giveStar();questDo('art');save();SFX.win();toast('İyilik ağacına bir meyve eklendi! 🍎 +1 yıldız');renderValue()};
+  $('vlDone').onclick=()=>{if(P.vfd[dk()+'|'+v.id])return;P.vfd[dk()+'|'+v.id]=1;P.vf[v.id]=(P.vf[v.id]||0)+1;giveStar();questDo('art');save();SFX.win();toast('İyilik ağacına bir meyve eklendi! +1 yıldız');renderValue()};
   setTimeout(()=>{if(scr==='value')guide(v.phrase.en,v.tr+'. '+v.desc,'')},300);
 }
-$('vlBody').addEventListener('click',e=>{const to=e.target.closest('[data-tale-open]');if(to){SFX.tap();openTale(to.dataset.taleOpen);return}
+$('vlBody').addEventListener('click',e=>{const to=e.target.closest('[data-tale-open],.vtales [data-tale]');if(to){SFX.tap();openTale(to.dataset.taleOpen||to.dataset.tale);return}
   const b=e.target.closest('.vsc .opt');if(!b)return;const card=b.closest('.vsc'),i=+card.dataset.si,s=curVal.scen[i],j=+b.dataset.j,fb=card.querySelector('.fb');
   if(card.querySelector('.good'))return;
-  if(j===s.ok){b.classList.add('good');fb.textContent='🍃 '+s.y;SFX.ok();sayTr(s.y);const k=curVal.id+'_'+i;if(!P.vl[k]){P.vl[k]=1;giveStar();save();toast('İyilik ağacına bir yaprak eklendi! 🍃')}}
-  else{b.classList.add('bad');fb.textContent=s.n;tone(330,0,.25,'sine',.1);sayTr(s.n);setTimeout(()=>b.classList.remove('bad'),1500)}});
+  if(j===s.ok){b.classList.add('good');card.classList.add('solved');fb.innerHTML=`<span class="fb-av"></span><p>${LEAF_I} ${esc(s.y)}</p>`;{const M=prof()||{};setAv(fb.querySelector('.fb-av'),M.m||M.av)}SFX.ok();sayTr(s.y);const k=curVal.id+'_'+i;if(!P.vl[k]){P.vl[k]=1;giveStar();save();toast('İyilik ağacına bir yaprak eklendi!')}}
+  else{b.classList.add('bad');fb.innerHTML=`<p class="no">${esc(s.n)}</p>`;tone(330,0,.25,'sine',.1);sayTr(s.n);setTimeout(()=>b.classList.remove('bad'),1500)}});
 // duygular köşesi
 const FEELS=[{id:'happy',tr:'mutlu',c:'#fdd835',m:'M110 185q40 40 80 0',b:''},{id:'sad',tr:'üzgün',c:'#64b5f6',m:'M110 205q40-35 80 0',b:'<path d="M105 120l30 8M195 120l-30 8" stroke="#333" stroke-width="6" stroke-linecap="round"/><path d="M118 165q-6 14 0 20q6-6 0-20" fill="#1e88e5"/>'},{id:'angry',tr:'kızgın',c:'#ef5350',m:'M115 200h70',b:'<path d="M100 115l38 15M200 115l-38 15" stroke="#333" stroke-width="8" stroke-linecap="round"/>'},{id:'scared',tr:'korkmuş',c:'#ce93d8',m:'M120 195q15-15 30 0t30 0',b:'<path d="M105 112l30-8M195 112l-30-8" stroke="#333" stroke-width="6" stroke-linecap="round"/>'},{id:'surprised',tr:'şaşkın',c:'#ffb74d',m:'',b:'<ellipse cx="150" cy="195" rx="14" ry="20" fill="#5d2b2b"/>'},{id:'sleepy',tr:'uykulu',c:'#90a4ae',m:'M130 195q20 10 40 0',b:'<text x="205" y="95" font-size="34" font-weight="700" fill="#455a64">z</text><text x="228" y="70" font-size="24" font-weight="700" fill="#455a64">z</text>'}];
 const faceSVG=f=>{const eyes=f.id==='sleepy'?'<path d="M110 145q15 10 30 0M160 145q15 10 30 0" stroke="#333" stroke-width="6" fill="none" stroke-linecap="round"/>':f.id==='surprised'||f.id==='scared'?'<circle cx="125" cy="145" r="14" fill="#fff" stroke="#333" stroke-width="4"/><circle cx="175" cy="145" r="14" fill="#fff" stroke="#333" stroke-width="4"/><circle cx="125" cy="147" r="6" fill="#333"/><circle cx="175" cy="147" r="6" fill="#333"/>':'<circle cx="125" cy="145" r="9" fill="#333"/><circle cx="175" cy="145" r="9" fill="#333"/>';

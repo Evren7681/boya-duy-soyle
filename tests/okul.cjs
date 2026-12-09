@@ -41,7 +41,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const SH
   if(!/name/.test(await p.textContent('#unBody').catch(()=>''))&&!/Hello/.test(await p.textContent('#unBody')))fail('merhaba sohbeti yok');
   // masalda sesli okuma
   await p.evaluate(()=>document.querySelector('[data-tab="tales"]').click());await p.waitForTimeout(300);
-  await p.click('#taleList [data-tale]');await p.waitForTimeout(400);
+  await p.click('#taleList .tp[data-tale]');await p.waitForTimeout(400);if(!await p.isVisible('#tlCover [data-tm]'))fail('masal kapağı yok');await p.click('#tlCover [data-tm="paint"]');await p.waitForTimeout(300);
   if(!(await p.$$('#tlNarr .kw')).length)fail('masalda kelime kelime okuma yok');if(!await p.isVisible('#tlYou'))fail('Sen oku düğmesi yok');
   await snap('o7-masal');
   await b.close();srv.stop();
