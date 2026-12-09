@@ -714,12 +714,18 @@ $('syNext').onclick=()=>{if(spage<story.pages.length-1){spage++;SFX.flip();rende
 
 // =============== ebeveyn kilidi ===============
 let ga=0;
-function openGate(next){gateNext=next;const a=6+Math.floor(Math.random()*4),b=6+Math.floor(Math.random()*4);ga=a*b;$('gQ').textContent=`${a} × ${b} = ?`;$('gA').value='';$('gErr').textContent='';show('gate');setTimeout(()=>$('gA').focus(),50)}
+// ebeveyn kapısı: soru yazıyla sorulur (rakam yok), yanlışta yeni soru, 3 yanlışta 30 sn bekleme
+const GW=['','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz'];let gateBad=0,gateLock=0;
+function newGateQ(){const a=6+Math.floor(Math.random()*4),b=6+Math.floor(Math.random()*4);ga=a*b;$('gQ').textContent=`${cap(GW[a])} çarpı ${GW[b]} kaç eder?`;$('gA').value=''}
+function gateLockMsg(){const left=Math.ceil((gateLock-Date.now())/1000);if(left>0){$('gErr').textContent=`Çok fazla yanlış yanıt. ${left} saniye sonra tekrar deneyin.`;$('gOk').disabled=true;$('gA').disabled=true;setTimeout(()=>{if(scr==='gate')gateLockMsg()},1000);return true}
+  $('gOk').disabled=false;$('gA').disabled=false;$('gErr').textContent='';return false}
+function openGate(next){gateNext=next;newGateQ();$('gErr').textContent='';show('gate');if(!gateLockMsg())setTimeout(()=>$('gA').focus(),50)}
 $('toParent').onclick=()=>openGate('parent');
 $('stopParent').onclick=()=>openGate('parent');
 $('nightParent').onclick=()=>openGate('parent');
 $('gBack').onclick=()=>show('home');
-const gateOk=()=>{if(+$('gA').value===ga)show(gateNext);else{$('gErr').textContent='Yanıt doğru değil.';$('gA').value=''}};
+const gateOk=()=>{if(gateLockMsg())return;const v=$('gA').value.trim();if(!v)return;if(+v===ga){gateBad=0;if(typeof gateNext==='function'){const f=gateNext;gateNext='parent';f()}else show(gateNext);return}
+  gateBad++;newGateQ();if(gateBad>=3){gateBad=0;gateLock=Date.now()+30000;gateLockMsg();return}$('gErr').textContent='Yanıt doğru değil. Yeni soruyu deneyin.'};
 $('gOk').onclick=gateOk;$('gA').addEventListener('keydown',e=>{if(e.key==='Enter')gateOk()});
 
 // =============== ebeveyn paneli ===============
@@ -810,7 +816,9 @@ function applyAgeLimit(){if(P&&!P.limitCustom){P.limit=AGE_LIMIT[age()]||50;save
 function renderAgeBar(){
   $('ageBar').innerHTML=`<span>Yaş</span><div>${Object.keys(AGE).map(k=>`<button data-age="${k}"${+k===age()?' class="sel"':''}>${k}${+k===7?'<small>1. sınıf</small>':'<small>yaş</small>'}</button>`).join('')}</div>`;
 }
-$('ageBar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=+b.dataset.age;if(a===age())return;prof().age=a;S.set('profiles',profiles);applyAgeLimit();SFX.ok();renderHome();showAgeWelcome()});
+$('ageBar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=+b.dataset.age;if(a===age())return;
+  // yaş değişince süre sınırı da değişir: ebeveyn onayı gerekir
+  openGate(()=>{prof().age=a;S.set('profiles',profiles);applyAgeLimit();SFX.ok();show('home');renderHome();showAgeWelcome()})});
 
 // =============== kavgasız kapanış ===============
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
@@ -964,7 +972,9 @@ async function playWeek(w){const ids=weekWords(w),list=[];for(const id of ids){c
   for(const r of list){if(scr!=='voice')return;await new Promise(res=>say(r.word,{rate:.8,end:res}));await new Promise(res=>setTimeout(res,200));await playBlob(r);await new Promise(res=>setTimeout(res,350))}}
 $('vPlayAll').onclick=()=>playWeek(wk());
 $('vPast').addEventListener('click',e=>{const b=e.target.closest('[data-wk]');if(b)playWeek(b.dataset.wk)});
-$('vShare').onclick=async()=>{const w=wk(),files=[];for(const id of weekWords(w)){const r=await DB.get(`${pid}|${w}|${id}`).catch(()=>null);if(r){const ext=(r.blob.type||'').includes('mp4')?'m4a':'webm';files.push(new File([r.blob],`${prof().name||'cocuk'}-${r.word}-${w}.${ext}`,{type:r.blob.type||'audio/webm'}))}}
+// paylaşım uygulama dışına çıkar: önce ebeveyn kapısı
+$('vShare').onclick=()=>openGate(()=>{show('voice');shareVoice()});
+const shareVoice=async()=>{const w=wk(),files=[];for(const id of weekWords(w)){const r=await DB.get(`${pid}|${w}|${id}`).catch(()=>null);if(r){const ext=(r.blob.type||'').includes('mp4')?'m4a':'webm';files.push(new File([r.blob],`${prof().name||'cocuk'}-${r.word}-${w}.${ext}`,{type:r.blob.type||'audio/webm'}))}}
   if(!files.length){toast('Paylaşmak için önce kayıt yapın');return}
   try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,title:'Sesli karne',text:`${prof().name||'Çocuğumun'} bu haftaki İngilizce kelimeleri 🎧`});return}}catch(e){if(e&&e.name==='AbortError')return}
   toast('Bu cihazda dosya paylaşımı desteklenmiyor')};
