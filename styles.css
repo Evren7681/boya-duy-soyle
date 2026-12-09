@@ -641,15 +641,24 @@ html[data-age="6"] .pic span,html[data-age="7"] .pic span{font-size:12px}
 .tcats{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px}.tcats::-webkit-scrollbar{display:none}
 .tcats button{white-space:nowrap;flex:none}
 
-/* yatay ekran ve tablet yatay: boyama sayfası solda, araçlar sağda (kaydırmadan boyanır) */
+/* yatay ekran ve tablet yatay: resim/tuval solda, araçlar sağda (kaydırmadan boyanır).
+   .split olan ekranlarda .vis sınıflı öğe sol sütuna yerleşir. Tuval boyutu app.js canvasSide() ile aynı hesaptır. */
 @media (orientation:landscape) and (min-width:640px){
-  .app:has(#color.on){max-width:1180px}
-  #color.on{display:grid;grid-template-columns:auto minmax(280px,1fr);column-gap:20px;align-items:start;align-content:start}
-  #color.on>*{grid-column:2;min-width:0}
-  #color.on>.hdr{grid-column:1/-1}
-  #color.on>.page{grid-column:1;grid-row:2/span 30;width:min(calc(100dvh - 112px),62vw);align-self:start}
-  #color.on>.picnav{margin-top:0}
-  #color.on>.pal{margin-top:10px}
+  .app:has(.scr.split.on){max-width:1180px}
+  .scr.split.on{display:grid;grid-template-columns:auto minmax(280px,1fr);column-gap:20px;align-items:start;align-content:start}
+  .scr.split.on>*{grid-column:2;min-width:0}
+  .scr.split.on>.hdr{grid-column:1/-1}
+  .scr.split.on>.vis{grid-column:1;grid-row:2/span 30;width:min(calc(100dvh - 112px),62vw);margin:0;align-self:start}
+  .scr.split.on>.vis.canvasw{width:auto}
+  .scr.split.on>.vis.stage,.scr.split.on>.vis.arena{height:min(calc(100dvh - 112px),62vw);min-height:0}
+  .scr.split.on>.picnav,.scr.split.on>.chips{margin-top:0}
+}
+/* tablet dikey: daha geniş sütun, daha çok resim yan yana */
+@media (min-width:768px){
+  .app{max-width:760px}
+  .grid,html[data-age="6"] .grid,html[data-age="7"] .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .menu{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .alb{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
 /* "kendi rengini yap" düğmesi tek başına alt satıra düşmesin */
 @media (min-width:430px){.pal:has(.mcadd){grid-template-columns:repeat(9,minmax(0,1fr))}}

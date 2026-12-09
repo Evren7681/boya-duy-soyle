@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Çocuklar için boyama, çizim ve oyunlarla İngilizce öğreten mobil uygulaması, 3–7 yaş ve 1. sınıfa göre ayarlanır. Otuz sekiz resim boyanır; balon, yıldız sayma, hafıza, şekil, ilk harf, harf çizme, kelime yapma, okuma ve konuşma oyunları, özgün şarkılar, kısa hikâyeler ve çıkartma albümü vardır. Atölye sekmesinde adım adım çizim, ayna modlu serbest çizim, renk karıştırma ve çizgi çalışması bulunur. Ebeveyn panelinde çocuk profilleri, haftalık rapor, süre sınırı ve öğretmen için çalışma kağıdı yazdırma yer alır.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-09.5">
+<meta name="bds-build" content="2026-12-09.6">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -106,13 +106,13 @@
   <p class="note"><span id="ver"></span></p>
 </section>
 
-<section class="scr" id="color">
+<section class="scr split" id="color">
   <div class="hdr">
     <button class="round" data-go="home" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2 id="cTitle">apple</h2>
     <button class="round" id="sayWord" aria-label="Kelimeyi dinle"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 8a5 5 0 0 1 0 8M19.5 5.5a8.5 8.5 0 0 1 0 13"/></svg></button>
   </div>
-  <div class="page" id="page"></div>
+  <div class="vis page" id="page"></div>
   <div class="picnav"><button class="round" id="pPrev" aria-label="Önceki resim">◂</button><span id="pPos"></span><button class="round" id="pNext" aria-label="Sıradaki resim">▸</button></div>
   <div class="wstrip" id="wStrip"></div>
   <div class="pal" id="pal"></div>
@@ -170,7 +170,7 @@
   </div>
 </section>
 
-<section class="scr" id="draw">
+<section class="scr split" id="draw">
   <div class="hdr">
     <button class="round" data-go="atelier" aria-label="Atölyeye dön"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2 id="dwTitle">Serbest çiz</h2>
@@ -179,7 +179,7 @@
   <p class="stepinfo" id="stInfo" hidden></p>
   <div class="dots" id="stDots" hidden></div>
   <div class="chips" id="stPick" hidden></div>
-  <div class="canvasw" id="dwWrap"><div class="guide" id="dwGuide"></div><canvas id="dwC"></canvas><i class="mline v"></i><i class="mline h"></i></div>
+  <div class="vis canvasw" id="dwWrap"><div class="guide" id="dwGuide"></div><canvas id="dwC"></canvas><i class="mline v"></i><i class="mline h"></i></div>
   <div class="tools" id="stNav" hidden><button class="btn" id="stPrev">◂ Geri</button><button class="btn" id="stHide">İzi gizle</button><button class="btn big" id="stNext">İleri ▸</button></div>
   <div class="dpal" id="dwPal"></div>
   <div class="dtools">
@@ -207,14 +207,14 @@
   <p class="small" style="text-align:center" id="mixFound"></p>
 </section>
 
-<section class="scr" id="lines">
+<section class="scr split" id="lines">
   <div class="hdr">
     <button class="round" data-go="atelier" aria-label="Atölyeye dön"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2>Çizgi çalışması</h2>
   </div>
   <div class="chips" id="lnPick"></div>
   <div class="q"><b id="lnQ"></b><button class="round" id="lnSay" aria-label="Tekrar dinle"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 8a5 5 0 0 1 0 8M19.5 5.5a8.5 8.5 0 0 1 0 13"/></svg></button></div>
-  <div class="arena plain" id="lnArena"></div>
+  <div class="vis arena plain" id="lnArena"></div>
 </section>
 
 <section class="scr" id="gallery">
@@ -243,10 +243,10 @@
   <p class="small" style="text-align:center">Halk masalları ve Ezop masalları telifsizdir; çizimler ve anlatımlar bu uygulamaya özeldir.</p>
 </section>
 
-<section class="scr" id="tale">
+<section class="scr split" id="tale">
   <div class="hdr"><button class="round" data-go="tales" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="tlTitle">Masal</h2></div>
   <div class="dots" id="tlDots"></div>
-  <div class="tstage" id="tlStage"></div>
+  <div class="vis tstage" id="tlStage"></div>
   <div class="narr" id="tlNarr"></div>
   <div class="pal" id="tlPal"></div>
   <p class="small" id="tlHint" style="text-align:center;margin:4px 0 0"></p>
@@ -295,23 +295,23 @@
   <div id="nrScenes"></div>
 </section>
 
-<section class="scr" id="song">
+<section class="scr split" id="song">
   <div class="hdr">
     <button class="round" data-go="listen" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2 id="sgTitle">Song</h2>
   </div>
-  <div class="stage one" id="sgStage"></div>
+  <div class="vis stage one" id="sgStage"></div>
   <ol class="lyrics" id="sgLines"></ol>
   <div class="tools"><button class="btn big" id="sgPlay">Çal ▸</button></div>
 </section>
 
-<section class="scr" id="story">
+<section class="scr split" id="story">
   <div class="hdr">
     <button class="round" data-go="listen" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2 id="syTitle">Story</h2>
     <button class="round" id="syRead" aria-label="Sesli oku"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 8a5 5 0 0 1 0 8M19.5 5.5a8.5 8.5 0 0 1 0 13"/></svg></button>
   </div>
-  <div class="stage" id="syStage"></div>
+  <div class="vis stage" id="syStage"></div>
   <div class="sent" id="sySent"></div>
   <p class="sent-tr" id="syTr"></p>
   <div class="pager"><button class="btn" id="syPrev">◂ Geri</button><span class="dots" id="syDots"></span><button class="btn big" id="syNext">İleri ▸</button></div>
@@ -344,27 +344,27 @@
 </section>
 
 <!-- sayıyla boya -->
-<section class="scr" id="num">
+<section class="scr split" id="num">
   <div class="hdr"><button class="round" data-go="atelier" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Sayıyla boya</h2><span class="cnt" id="nmPct">0%</span></div>
   <div class="chips" id="nmPick"></div>
-  <div class="page sat" id="nmPage"></div>
+  <div class="vis page sat" id="nmPage"></div>
   <div class="npal" id="nmPal"></div>
 </section>
 
 <!-- piksel boya -->
-<section class="scr" id="pix">
+<section class="scr split" id="pix">
   <div class="hdr"><button class="round" data-go="atelier" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Piksel boya</h2><span class="cnt" id="pxPct">0%</span></div>
   <div class="chips" id="pxPick"></div>
-  <div class="canvasw sat" id="pxWrap"><canvas id="pxC"></canvas></div>
+  <div class="vis canvasw sat" id="pxWrap"><canvas id="pxC"></canvas></div>
   <div class="npal" id="pxPal"></div>
   <p class="small" style="text-align:center">Bir numara seç, parmağını karelerin üstünde gezdir.</p>
 </section>
 
 <!-- nokta birleştir -->
-<section class="scr" id="dots">
+<section class="scr split" id="dots">
   <div class="hdr"><button class="round" data-go="atelier" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Nokta birleştir</h2><span class="cnt" id="dtCnt">1</span></div>
   <div class="chips" id="dtPick"></div>
-  <div class="page sat" id="dtPage"></div>
+  <div class="vis page sat" id="dtPage"></div>
   <p class="stepinfo" id="dtInfo">1'den başla, sırayla dokun!</p>
 </section>
 

@@ -100,6 +100,9 @@ const KIDS=['home','tales','tale','color','fun','atelier','draw','mix','lines','
 const SUB=['draw','mix','lines','gallery','song','story','num','pix','dots'];
 const RENDER={tales:()=>renderTales(),photo:()=>renderPhoto(),values:()=>renderValues(),feel:()=>renderFeel(),calm:()=>renderCalm(),narrate:()=>{narT=null;renderNarrate()},welcome:()=>renderWelcome(),stop:()=>renderStop(),talk:()=>renderTalk(),voice:()=>renderVoice(),home:()=>renderHome(),parent:()=>renderParent(),album:()=>renderAlbum(),atelier:()=>renderAtelier(),listen:()=>renderListen(),gallery:()=>renderGallery(),mix:()=>renderMix(),who:()=>renderWho()};
 let navStack=[];const NOPUSH=['gate','welcome','register','login','setup','who','stop','night'];
+// çizim tuvalinin kenar uzunluğu: yatayda sol sütunu doldurur (styles.css .split kuralıyla aynı), dikeyde sütun genişliği
+const SPLIT_MQ=matchMedia('(orientation:landscape) and (min-width:640px)');
+const canvasSide=()=>SPLIT_MQ.matches?Math.round(Math.max(220,Math.min(innerHeight-112,innerWidth*.62,760))):Math.min(document.querySelector('.app').clientWidth-32,720);
 function show(id,o={}){
   if(P&&KIDS.includes(id)){if(isNight())id='night';else if(overLimit())id='stop'}
   const prev=scr;
@@ -525,8 +528,8 @@ function stampImg(id){
 function openDraw(mode){
   dw.mode=mode;dw.tool='pen';dw.undo=[];dw.mirror=0;
   show('draw');
-  const W=Math.min(document.querySelector('.app').clientWidth-32,520);
-  const wrap=$('dwWrap');wrap.style.width=W+'px';wrap.style.height=W+'px';wrap.className='canvasw';
+  const W=canvasSide();
+  const wrap=$('dwWrap');wrap.style.width=W+'px';wrap.style.height=W+'px';wrap.className='vis canvasw';
   const c=$('dwC');dw.dpr=Math.min(2,window.devicePixelRatio||1);dw.Pp=Math.round(W*dw.dpr);dw.W=W;c.width=c.height=dw.Pp;
   dw.ctx=c.getContext('2d');dw.ctx.lineCap='round';dw.ctx.lineJoin='round';
   const steps=mode==='steps';
@@ -555,7 +558,7 @@ $('dwStampBtn').onclick=()=>{const on=!$('dwStamps').classList.contains('on');$(
   if(on){$('dwStamps').innerHTML=PICS.filter(p=>p.th!=='shapes').concat(PICS.filter(p=>p.th==='shapes')).map(p=>`<button data-st="${p.id}"${dw.stamp===p.id?' class="sel"':''} aria-label="${p.en}">${svgOf(p)}</button>`).join('');$('dwStamps').querySelectorAll('button').forEach(b=>paintWith(b,colorOf(byId(b.dataset.st))));if(!dw.stamp)dw.stamp='star';dw.tool='stamp';stampImg(dw.stamp)}
   else if(dw.tool==='stamp')dw.tool='pen';SFX.tap();renderDTools()};
 $('dwStamps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dw.stamp=b.dataset.st;dw.tool='stamp';stampImg(dw.stamp);$('dwStamps').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));sayWord(byId(dw.stamp));renderDTools()});
-$('dwMirror').onclick=()=>{dw.mirror=(dw.mirror+1)%3;$('dwWrap').className='canvasw'+(dw.mirror?' m'+dw.mirror:'');SFX.tap();toast(['Ayna kapalı','Ayna: iki taraf','Ayna: dört taraf'][dw.mirror]);if(dw.mirror)say('Mirror magic!');renderDTools()};
+$('dwMirror').onclick=()=>{dw.mirror=(dw.mirror+1)%3;$('dwWrap').className='vis canvasw'+(dw.mirror?' m'+dw.mirror:'');SFX.tap();toast(['Ayna kapalı','Ayna: iki taraf','Ayna: dört taraf'][dw.mirror]);if(dw.mirror)say('Mirror magic!');renderDTools()};
 const pushUndo=()=>{try{dw.undo.push(dw.ctx.getImageData(0,0,dw.Pp,dw.Pp));if(dw.undo.length>8)dw.undo.shift()}catch(e){}};
 $('dwUndo').onclick=()=>{const u=dw.undo.pop();if(u){dw.ctx.putImageData(u,0,0);SFX.tap()}else SFX.no()};
 $('dwClear').onclick=()=>{pushUndo();dw.ctx.clearRect(0,0,dw.Pp,dw.Pp);SFX.tap()};
@@ -696,7 +699,7 @@ let story=null,spage=0;
 function openStory(id){story=STORIES.find(s=>s.id===id);spage=0;show('story');$('syTitle').innerHTML=`${story.title}<small>${story.tr}</small>`;renderPage(age()<7)}
 function renderPage(read){
   const pg=story.pages[spage];
-  $('syStage').className='stage'+(pg.pics.length===1?' one':'');
+  $('syStage').className='vis stage'+(pg.pics.length===1?' one':'');
   $('syStage').innerHTML=pg.pics.map(id=>svgOf(byId(id))).join('');
   $('syStage').querySelectorAll('svg').forEach((s,i)=>paintWith(s,colorOf(byId(pg.pics[i]))));
   $('sySent').innerHTML=pg.t.split(' ').map(w=>`<button data-w="${esc(w.replace(/[^A-Za-z']/g,''))}">${esc(w)}</button>`).join('');
@@ -1105,7 +1108,7 @@ function pixGrid(p,n){const key=p.id+n;if(pxCache[key])return Promise.resolve(px
     img.onerror=()=>{URL.revokeObjectURL(u);res(null)};img.src=u})}
 async function openPix(id){show('pix');id=id||nextPic('pixDone');const p=byId(id);pickChips($('pxPick'),id,openPix,x=>x.th!=='shapes'||['heart','star','triangle'].includes(x.id));
   const n=age()<=4?16:age()<=6?20:24;const g=await pixGrid(p,n);if(!g||scr!=='pix')return;
-  const W=Math.min(document.querySelector('.app').clientWidth-32,520),dpr=Math.min(2,window.devicePixelRatio||1);
+  const W=canvasSide(),dpr=Math.min(2,window.devicePixelRatio||1);
   const wrap=$('pxWrap');wrap.style.width=wrap.style.height=W+'px';const c=$('pxC');c.width=c.height=Math.round(W*dpr);
   px={p,g,W,dpr,c,x:c.getContext('2d'),fill:g.cells.map(()=>false),sel:1,total:g.cells.filter(Boolean).length,done:0};
   renderPixPal();drawPix();$('pxPct').textContent='0%';guide('Pixel time!','Numarayı seç, parmağını karelerde gezdir!');
