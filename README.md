@@ -12,7 +12,7 @@
 | `fonts/` | Fredoka yazı tipi (SIL OFL 1.1), uygulamanın içinde |
 | `sw.js` | Çevrimdışı çalışma ve otomatik güncelleme |
 | `tests/` | Otomatik testler |
-| `tools/build.mjs` | Yayın paketi (`dist/`) |
+| `tools/` | `build.mjs` yayın paketi (`dist/`), `ses-listesi.mjs` + `ses-uret.mjs` gerçek sesler, `magaza-gorselleri.mjs` ekran görüntüleri |
 | `server/` | Hesap ve bulut yedekleme sunucusu (Cloudflare Workers + D1). İsteğe bağlı: `config.js` boşken uygulama hesapsız çalışır |
 | `android/` | Google Play için Android projesi (Capacitor) |
 
@@ -25,6 +25,7 @@ npm run build        # dist/ klasörünü üretir (web ve mağaza sürümü bura
 npm run test:dist    # dist/ paketini test eder
 npm run cap:sync     # dist/ klasörünü Android projesine kopyalar
 npm run test:server  # hesap sunucusunu yerelde çalıştırıp uygulamayla birlikte dener
+npm run magaza:gorsel # mağaza ekran görüntülerini (shots/) uygulamanın güncel hâlinden yeniden üretir
 ```
 
 Her yayında `index.html` içindeki `bds-build` sürümünü artırın; telefona yüklü uygulama "Yeni sürüm hazır" uyarısını buna göre gösterir.

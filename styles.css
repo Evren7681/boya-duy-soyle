@@ -29,8 +29,8 @@ svg .d{pointer-events:none}
 .card h3{margin:0 0 8px;font-size:19px}
 .small{font-size:13px;opacity:.75;margin:8px 0 0}
 .hdr{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.hdr h2{flex:1;font-size:30px}
-.hdr h2 small{font-size:16px;font-weight:500;opacity:.7;margin-left:6px}
+.hdr h2{flex:1;min-width:0;font-size:30px;line-height:1.1;overflow:hidden}
+.hdr h2 small{display:inline-block;font-size:16px;font-weight:500;opacity:.7;margin-left:6px}
 .round{width:52px;height:52px;border-radius:50%;background:var(--card);box-shadow:0 4px 0 var(--line);display:grid;place-items:center;flex:none}
 .round.on{background:var(--acc);color:#fff}
 .mini{width:100%;aspect-ratio:1;display:block;background:#fff;border-radius:14px}

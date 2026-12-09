@@ -130,6 +130,8 @@ let navStack=[];const NOPUSH=['gate','welcome','register','login','setup','who',
 // çizim tuvalinin kenar uzunluğu: yatayda sol sütunu doldurur (styles.css .split kuralıyla aynı), dikeyde sütun genişliği
 const SPLIT_MQ=matchMedia('(orientation:landscape) and (min-width:640px)');
 const canvasSide=()=>SPLIT_MQ.matches?Math.round(Math.max(220,Math.min(innerHeight-112,innerWidth*.62,760))):Math.min(document.querySelector('.app').clientWidth-32,720);
+// uzun kelimeler (firefighter) dar ekranda düğmelerin altına girmesin: sığana kadar küçült
+const fitTitle=el=>{el.style.fontSize='';requestAnimationFrame(()=>{let f=30;while(f>16&&el.scrollWidth>el.clientWidth+1){f-=2;el.style.fontSize=f+'px'}})};
 function show(id,o={}){
   if(P&&KIDS.includes(id)){if(isNight())id='night';else if(overLimit())id='stop'}
   const prev=scr;
@@ -265,7 +267,7 @@ function seqPics(){const L=[];GROUPS.forEach(g=>g.subs.forEach(s=>PICS.forEach(p
 function stepPic(dir){const L=seqPics();if(!L.length)return;let i=L.indexOf(pic);if(i<0)i=0;
   let n=null;if(dir>0){for(let k=1;k<=L.length;k++){const c=L[(i+k)%L.length];if(!P.done.includes(c.id)){n=c;break}}if(!n)n=L[(i+1)%L.length]}else n=L[(i-1+L.length)%L.length];
   if(n.th!==P.theme){P.theme=n.th;save()}SFX.flip();openPic(n.id)}
-function picPos(){const L=PICS.filter(p=>p.th===pic.th&&ageOK(p)),t=THEMES.find(t=>t.id===pic.th);$('pPos').textContent=`${t?t.tr:''} · ${Math.max(1,L.indexOf(pic)+1)} / ${L.length}`}
+function picPos(){const L=PICS.filter(p=>p.th===pic.th&&ageOK(p)),t=THEMES.find(t=>t.id===pic.th);const i=L.indexOf(pic);$('pPos').textContent=i<0?(t?t.tr:''):`${t?t.tr:''} · ${i+1} / ${L.length}`}
 $('pPrev').onclick=()=>stepPic(-1);$('pNext').onclick=()=>stepPic(1);$('dNext').onclick=()=>stepPic(1);$('dHome').onclick=()=>{SFX.tap();show('home')};
 // yaş dünyası karşılama
 function showAgeWelcome(){const A=AP(),m=byId(A.mascot)||PICS[0];
@@ -281,7 +283,7 @@ function updTimer(){const used=day().sec,left=Math.max(0,P.limit*60-used);$('tLe
 let cur=PAL[0],pic=PICS[0];
 function openPic(id){
   pic=byId(id);P.fills[pic.id]=P.fills[pic.id]||{};
-  $('cTitle').innerHTML=`${pic.en}<small>${pic.tr}</small>`;
+  $('cTitle').innerHTML=`${pic.en}<small>${pic.tr}</small>`;fitTitle($('cTitle'));
   $('done').classList.remove('on');$('page').classList.remove('yay');$('cname').textContent='';
   show('color');renderPal();$('mcPanel').hidden=true;renderWordStrip(pic);picPos();
   if(paintMode()==='tap'){$('page').innerHTML=svgOf(pic);paint($('page'),pic);$('paintHint').textContent='Bir renk seç, boyamak istediğin yere dokun.'}
