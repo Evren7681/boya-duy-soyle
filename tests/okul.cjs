@@ -12,9 +12,9 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const SH
   const pr=await p.evaluate(()=>JSON.parse(localStorage.bds_profiles)[0]);if(pr.lv!==0)fail('seviye kaydedilmedi: '+pr.lv);
   await p.click('#pathCard');await p.waitForTimeout(300);if(await on()!=='path')fail('okul yolu açılmadı');
   if(await p.$$eval('#ptList .unit',x=>x.length)!==10)fail('10 ünite yok');
-  if(!await p.$('#ptList [data-unit="u2"].lk'))fail('seviye 0 iken 2. ünite açık');
+  if(!await p.$('#ptList [data-unit="p2"].lk'))fail('seviye 0 iken 2. ünite açık');
   await snap('o1-yol');
-  const lesson=async(tag)=>{await p.click('#ptList [data-unit="u2"]').catch(()=>{});
+  const lesson=async(tag)=>{await p.click('#ptList [data-unit="p2"]').catch(()=>{});
     // tanış
     let g=0;while(await p.isVisible('#unBody [data-un="next"]')&&g++<12){if(tag&&g===1)await snap('o2-tanis');await p.click('#unBody [data-un="next"]');await p.waitForTimeout(80)}
     // dinle ve bul
@@ -23,19 +23,19 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const SH
     g=0;while(await p.isVisible('#unBody .chat')&&g++<8){if(tag&&g===1)await snap('o4-sohbet');const os=await p.$$('#unBody [data-ch]');for(const o of os){await o.click();await p.waitForTimeout(150);if(await p.isVisible('#unBody [data-un="said"]'))break}
       if(tag&&g===1)await snap('o5-soyle');await p.click('#unBody [data-un="said"]');await p.waitForTimeout(1400)}
     if(!await p.isVisible('.un-done'))fail('ders bitiş ekranı yok');};
-  await p.click('#ptList [data-unit="u1"]');await p.waitForTimeout(300);if(await on()!=='unit')fail('ünite açılmadı');
+  await p.click('#ptList [data-unit="p1"]');await p.waitForTimeout(300);if(await on()!=='unit')fail('ünite açılmadı');
   await lesson(true);await snap('o6-bitti');
   let x=await P();if(Object.keys(x.srs||{}).length<6)fail('kelimeler tekrar listesine girmedi');
   if(await p.isVisible('#unBody [data-un="again"]')){await p.click('#unBody [data-un="again"]');await p.waitForTimeout(300);await lesson(false)}
-  x=await P();if(!x.units||!x.units.u1)fail('ünite 1 tamamlanmadı');
-  await p.click('#unBody [data-un="path"]');await p.waitForTimeout(300);if(await p.$('#ptList [data-unit="u2"].lk'))fail('ünite 2 açılmadı');
+  x=await P();if(!x.units||!x.units.p1)fail('ünite 1 tamamlanmadı');
+  await p.click('#unBody [data-un="path"]');await p.waitForTimeout(300);if(await p.$('#ptList [data-unit="p2"].lk'))fail('ünite 2 açılmadı');
   // tekrar zamanı
   await edit("Object.values(P.srs).forEach(s=>s.d=0)");await p.reload();await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');
   if(!/Tekrar/.test(await p.textContent('#pathCard')))fail('ana sayfada tekrar sayısı yok');
   await p.click('#pathCard');await p.waitForTimeout(300);if(!await p.isVisible('#ptRevB'))fail('tekrar düğmesi yok');else{await p.click('#ptRevB');await p.waitForTimeout(300);if(!await p.isVisible('#unBody [data-pick]'))fail('tekrar dersi açılmadı')}
   // ünite 2 (sohbet: merhaba, adın ne)
   await p.evaluate(()=>document.querySelector('#unit [data-go="path"]').click());await p.waitForTimeout(300);
-  await p.click('#ptList [data-unit="u2"]');await p.waitForTimeout(300);
+  await p.click('#ptList [data-unit="p2"]');await p.waitForTimeout(300);
   let g=0;while(await p.isVisible('#unBody [data-un="next"]')&&g++<12){await p.click('#unBody [data-un="next"]');await p.waitForTimeout(60)}
   g=0;while(await p.isVisible('#unBody [data-pick]')&&g++<12){const os=await p.$$('#unBody [data-pick]:not([disabled])');for(const o of os){await o.click();await p.waitForTimeout(120);if(await p.$('#unBody [data-pick].ok'))break}await p.waitForTimeout(1500)}
   if(!/name/.test(await p.textContent('#unBody').catch(()=>''))&&!/Hello/.test(await p.textContent('#unBody')))fail('merhaba sohbeti yok');

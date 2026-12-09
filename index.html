@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-09.16">
+<meta name="bds-build" content="2026-12-09.17">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -114,6 +114,7 @@
       <button class="lock" id="toParent" aria-label="Ebeveyn paneli"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></button>
     </div>
   </div>
+  <div class="kidsw" id="kidSw" hidden></div>
   <div class="agebar" id="ageBar"></div>
   <button class="ageworld" id="ageWorld" aria-label="Yaş dünyası"></button>
   <div class="buddy" id="buddy" aria-live="polite"></div>
@@ -278,7 +279,7 @@
 <!-- masal modu -->
 <section class="scr" id="path">
   <div class="hdr"><button class="round" data-go="home" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Okul yolum</h2></div>
-  <p class="intro">Okuldaki İngilizce dersinin ünite sırası (MEB 2. sınıf). Her ders: kelimelerle tanış, dinle ve bul, oyun arkadaşınla konuş.</p>
+  <p class="intro" id="ptIntro">Okuldaki İngilizce dersinin ünite sırası (MEB 2. sınıf). Her ders: kelimelerle tanış, dinle ve bul, oyun arkadaşınla konuş.</p>
   <div class="card ptrev" id="ptRev"></div>
   <div class="units" id="ptList"></div>
 </section>
@@ -496,6 +497,7 @@
   <div class="card" id="accCard"></div>
   <div class="card ageprog" id="ageProg"></div>
   <p class="small" style="text-align:center"><a href="privacy.html" target="_blank" rel="noopener">Gizlilik politikası</a> · <a href="privacy.html#iletisim" target="_blank" rel="noopener">Destek ve iletişim</a></p>
+  <div class="card wk" id="pWk"></div>
   <div class="card eve" id="pEve"></div>
   <div class="card">
     <h3 id="wkTitle">Bu hafta</h3>
@@ -509,7 +511,7 @@
     <div class="week" id="pWeek"></div>
     <h3 style="margin-top:14px;font-size:16px">Bu hafta öğrendikleri</h3>
     <ul class="words" id="pList"></ul>
-    <h3 style="margin-top:14px;font-size:16px">Kelime / okul yolu <small style="font-weight:600;opacity:.7">(MEB 2. sınıf İngilizce üniteleri)</small></h3><p class="small" style="margin:0 0 6px">"Gördü": derste karşılaştı. "Öğrendi": farklı günlerde tekrar edip doğru bildi.</p>
+    <h3 style="margin-top:14px;font-size:16px" id="pUnitsH">Okul yolu</h3><p class="small" style="margin:0 0 6px">"Gördü": derste karşılaştı. "Öğrendi": farklı günlerde tekrar edip doğru bildi.</p>
     <ul class="units-r" id="pUnits"></ul>
     <h3 style="margin-top:14px;font-size:16px">Tekrar etmekte fayda var</h3>
     <ul class="words miss" id="pMiss"></ul>
@@ -580,6 +582,8 @@
     <div class="seg" id="sRem"></div>
     <p class="small" id="sRemD"></p>
     <div class="tools" style="justify-content:flex-start;margin-top:0"><button class="btn sm" id="sIcs" hidden>Takvime ekle</button></div>
+    <div class="seg" id="sWk" style="margin-top:10px"></div>
+    <p class="small" id="sWkD"></p>
   </div>
   <h2 class="sg-h" id="sg-sound">Ses ve dil</h2>
   <p class="sg-d">Yönlendirme dili, sesler ve mikrofon.</p>

@@ -193,9 +193,52 @@ const BOBO=[
   {p:'trex',n:'Yumurtadan minicik, yeşil bir dinozor çıkmış ve "Merhaba!" diye gülümsemiş.',en:'Hello! I am Dino!',w:'dinosaur'},
   {p:'bear',n:'Bobo ona sarılmış: "Hoş geldin Dino! Artık sen de bizim arkadaşımızsın."',en:'Welcome, Dino!',w:'bear',q:{t:'Yeni bir arkadaş gelince ne yaparız?',a:['Onu oyunumuza katarız','Onu yalnız bırakırız'],ok:0,y:'Harika! Yeni arkadaşları aramıza alırız.',n:'Yeni arkadaşı yalnız bırakmayız. Bobo onu hemen oyuna kattı.'}},
   {p:'heart',n:'O gece herkes birlikte şarkı söylemiş, dans etmiş. Bobo\'nun en güzel yolculuğu buymuş.',en:'The best trip ever!',w:'heart'}],
-  cliff:{n:'Bobo\'nun Büyük Yolculuğu burada bitti. Ama Bobo ve Dino\'nun yeni maceraları yakında başlayacak!',en:'The end! Bye bye!',t:'',a:[],next:''}}
+  cliff:{n:'Bobo\'nun Büyük Yolculuğu burada bitti. Ama ertesi sabah pencereden bakınca bir sürprizle karşılaşmışlar...',en:'What is the surprise? See you tomorrow!',t:'Sence pencerede ne var?',a:['Kar yağıyor','Yağmur yağıyor','Bir kuş'],next:'snowflake'}},
+ // 2. sezon: Bobo ve Dino · Dört Mevsim
+ {id:'b15',title:'Karlı Sabah',en:'A Snowy Morning',cover:'snowflake',scenes:[
+  {p:'snowflake',n:'Bobo uyanınca pencereden bakmış: her yer bembeyazmış! Gökten kar taneleri düşüyormuş.',en:'Look! Snow!',w:'snowflake'},
+  {p:'coat',side:['scarf'],n:'Bobo kalın montunu ve atkısını giymiş. Dino da minik bir atkı takmış.',en:'My coat and my scarf.',w:'coat',q:{t:'Karda dışarı çıkarken ne giyeriz?',a:['Mont ve atkı','Mayo'],ok:0,y:'Doğru! Mont ve atkı bizi sıcak tutar.',n:'Mayo karda üşütür. Bobo montunu giydi.'}},
+  {p:'snowman',n:'Bobo, Dino ve Pıt bahçede kocaman bir kardan adam yapmışlar. Burnuna da bir havuç takmışlar.',en:'A big snowman!',w:'snowman'},
+  {p:'cocoa',n:'Üşüyünce eve girip sıcacık kakao içmişler. Mmm!',en:'Hot cocoa, yum!',w:'hot cocoa'}],
+  cliff:{n:'Tam o sırada kardan adamın yanında küçük, tuhaf ayak izleri görmüşler. Kimin ayak izleri olabilir?',en:'Whose footprints? See you tomorrow!',t:'Sence bu ayak izleri kimin?',a:['Bir penguen','Bir kedi','Bir dinozor'],next:'penguin'}},
+ {id:'b16',title:'Buzdaki Dost',en:'A Friend on the Ice',cover:'penguin',scenes:[
+  {p:'penguin',n:'Ayak izleri onları donmuş göletin kenarına götürmüş. Orada minik bir penguen titriyormuş.',en:'Hello, little penguin!',w:'penguin'},
+  {p:'gloves',n:'Penguen yolunu kaybetmiş, elleri buz gibiymiş. Bobo ona eldivenlerini vermiş.',en:'Here are my gloves.',w:'gloves',q:{t:'Üşüyen bir arkadaşa ne yaparız?',a:['Ona yardım ederiz','Gülüp geçeriz'],ok:0,y:'Aferin! Bobo eldivenlerini paylaştı.',n:'Gülüp geçmeyiz, yardım ederiz. Bobo eldivenlerini verdi.'}},
+  {p:'fish',n:'Penguen çok acıkmış. Pıt buzun altında parlak bir balık göstermiş.',en:'A fish for you!',w:'fish'},
+  {p:'star',n:'Gece olunca gökyüzünde parlak bir yıldız yanmış. Penguen "Evim o tarafta!" demiş.',en:'My home is that way!',w:'star'}],
+  cliff:{n:'Ama penguenin evine gitmek için koca bir denizi geçmeleri gerekiyormuş. Nasıl geçecekler?',en:'How can we cross the sea? See you tomorrow!',t:'Sence denizi nasıl geçecekler?',a:['Bir gemiyle','Yüzerek','Uçarak'],next:'ship'}},
+ {id:'b17',title:'Büyük Gemi',en:'The Big Ship',cover:'ship',scenes:[
+  {p:'ship',n:'Limanda kocaman bir gemi bekliyormuş. Düdüğü öttürmüş: düüüt!',en:'All aboard!',w:'ship'},
+  {p:'captain',n:'Kaptan onları gülümseyerek karşılamış ve "Önce can yeleklerinizi giyin!" demiş.',en:'Safety first!',w:'captain',q:{t:'Gemiye binince ne yaparız?',a:['Can yeleği giyeriz','Kenara tırmanırız'],ok:0,y:'Doğru! Can yeleği bizi korur.',n:'Kenara tırmanmak tehlikeli. Herkes can yeleğini giydi.'}},
+  {p:'dolphin',n:'Yolda yunuslar gemiyle yarışmış, zıplayıp oynamışlar.',en:'Jump, dolphins, jump!',w:'dolphin'},
+  {p:'whale',n:'Sonra kocaman bir balina su fışkırtmış: fışşşş! Herkes ıslanmış ve kahkahalarla gülmüş.',en:'A big whale!',w:'whale'}],
+  cliff:{n:'Ufukta bembeyaz, buzdan bir ada görünmüş. Adada bir sürü küçük siyah-beyaz nokta kıpırdıyormuş...',en:'What is on the island? See you tomorrow!',t:'Sence adada ne var?',a:['Penguenler','Ayılar','Kediler'],next:'penguin'}},
+ {id:'b18',title:'Penguenin Evi',en:'Home Again',cover:'moon',scenes:[
+  {p:'penguin',n:'Ada penguenlerle doluymuş! Minik penguenin annesi koşarak gelmiş.',en:'Mom! I am home!',w:'penguin'},
+  {p:'heart',n:'Anne penguen yavrusuna sımsıkı sarılmış ve herkese teşekkür etmiş.',en:'Thank you, friends!',w:'heart',q:{t:'Birine yardım edince nasıl hissederiz?',a:['Mutlu','Kızgın'],ok:0,y:'Evet! Yardım etmek bizi mutlu eder.',n:'Yardım etmek genellikle insanı mutlu eder. Bobo çok mutlu oldu.'}},
+  {p:'apple',n:'Penguenler balık ziyafeti vermiş. Bobo balık sevmediği için kibarca elma istemiş.',en:'An apple, please!',w:'apple'},
+  {p:'moon',n:'Gece buzun üstünde hep birlikte dans etmişler. Ay da onlara gülümsemiş.',en:'Good night, moon!',w:'moon'}],
+  cliff:{n:'Eve dönme zamanı gelmiş. Ama gemi çoktan gitmiş! Peki nasıl dönecekler?',en:'How do we go home? See you tomorrow!',t:'Sence eve nasıl dönecekler?',a:['Sıcak hava balonuyla','Yürüyerek','Kızakla'],next:'hotair'}},
+ {id:'b19',title:'Gökyüzünde',en:'Up in the Sky',cover:'hotair',scenes:[
+  {p:'hotair',n:'Kaptan onlara rengârenk bir sıcak hava balonu getirmiş: "Bununla eve uçabilirsiniz!"',en:'Up, up, up!',w:'hot air balloon'},
+  {p:'cloud',n:'Balon bulutların arasından süzülmüş. Bulutlar pamuk gibi yumuşacıkmış.',en:'Soft white clouds!',w:'cloud',q:{t:'Balondayken ne yaparız?',a:['Sıkıca tutunuruz','Sepetin kenarına çıkarız'],ok:0,y:'Aferin! Yüksekte sıkıca tutunuruz.',n:'Kenara çıkmak tehlikeli. Dino sıkıca tutundu.'}},
+  {p:'sun',n:'Kış bitmiş, güneş açmış. Aşağıda karlar eriyormuş.',en:'Hello, sun!',w:'sun'},
+  {p:'rainbow',n:'Birden hafif bir yağmur başlamış ve hemen ardından kocaman bir gökkuşağı çıkmış.',en:'A rainbow!',w:'rainbow'}],
+  cliff:{n:'Balon yavaşça bir bahçeye inmiş. Ama bahçede bir şey vızıldıyormuş: vızzzz!',en:'Bzzz! What is it? See you tomorrow!',t:'Sence vızıldayan ne?',a:['Bir arı','Bir uçak','Bir sinek'],next:'bee'}},
+ {id:'b20',title:'Bahar Bahçesi',en:'The Spring Garden',cover:'tulip',scenes:[
+  {p:'bee',n:'Vızıldayan küçük bir arıymış. "Korkmayın, ben bal yapıyorum!" demiş.',en:'Bzzz! I make honey.',w:'bee'},
+  {p:'tulip',n:'Bahçe lalelerle, rengârenk çiçeklerle doluymuş.',en:'Red and yellow tulips!',w:'tulip',q:{t:'Bahçedeki çiçeklere nasıl davranırız?',a:['Koklarız, koparmayız','Hepsini koparırız'],ok:0,y:'Harika! Çiçekleri koklarız, koparmayız.',n:'Koparırsak solarlar. Bobo sadece kokladı.'}},
+  {p:'butterfly',n:'Pıt bir kelebeğin peşinden koşmuş. Kelebek de gelip onun burnuna konmuş!',en:'A butterfly on my nose!',w:'butterfly'},
+  {p:'umbrella',n:'Yağmur başlayınca hepsi Bobo\'nun şemsiyesinin altına sığmış.',en:'Under the umbrella!',w:'umbrella'}],
+  cliff:{n:'Yağmur dinince Dino burnunu havaya kaldırmış: "Deniz kokusu alıyorum!" Nereye gidiyorlar acaba?',en:'I can smell the sea! See you tomorrow!',t:'Sence yarın nereye gidecekler?',a:['Kumsala','Ormana','Okula'],next:'sandcastle'}},
+ {id:'b21',title:'Yaz Şenliği',en:'The Summer Party',cover:'sandcastle',scenes:[
+  {p:'sandcastle',n:'Bir de bakmışlar, kumsaldalar! Hep birlikte kocaman bir kumdan kale yapmışlar.',en:'A big sandcastle!',w:'sandcastle'},
+  {p:'crab',n:'Kalenin yanından küçük bir yengeç yan yan yürüyerek geçmiş.',en:'Hello, little crab!',w:'crab',q:{t:'Güneşte uzun süre oynarken ne yaparız?',a:['Şapka takar, su içeriz','Hiçbir şey yapmayız'],ok:0,y:'Doğru! Şapka ve su bizi korur.',n:'Güneşte şapka takar ve su içeriz. Bobo da öyle yaptı.'}},
+  {p:'icecream',n:'Sıcaktan bunalınca herkes birer dondurma almış. Dino\'nunki çilekliymiş.',en:'Ice cream, yum!',w:'ice cream'},
+  {p:'fireworks',n:'Akşam bütün arkadaşlar toplanmış: penguen, arı, yengeç, Pıt... Gökyüzünde havai fişekler patlamış!',en:'Thank you, friends!',w:'fireworks'}],
+  cliff:{n:'Bobo ve Dino\'nun Dört Mevsim yolculuğu burada bitti. Yeni maceralarda görüşmek üzere!',en:'The end! Bye bye!',t:'',a:[],next:''}}
 ];
-BOBO.forEach((t,i)=>{t.no=i+1;t.age=3;t.cat='dizi';t.src='Bu uygulama için yazıldı';t.moral=t.cliff.n;t.lesson='Bobo dizisi';t.ser=true});
+BOBO.forEach((t,i)=>{t.sez=i<14?'Bobo\'nun Büyük Yolculuğu':'Bobo ve Dino · Dört Mevsim';t.no=i+1;t.age=3;t.cat='dizi';t.src='Bu uygulama için yazıldı';t.moral=t.cliff.n;t.lesson='Bobo dizisi';t.ser=true});
 
 // ---- Okul yolu: MEB 2. sınıf İngilizce üniteleriyle aynı sıra (Türkiye Yüzyılı Maarif Modeli) ----
 // words: resim kimlikleri; renk ünitesinde 'c:<renk>'. chat: maskotla sohbetin türü.
@@ -213,8 +256,46 @@ const UNITS=[
 ];
 
 // ---- Hareketli şarkılar (söyle ve hareket et): sözler bu uygulama için yazıldı. mv: maskotun ve çocuğun hareketi ----
+
+// okul öncesi (3-6 yaş) kelime yolu: kısa, somut, resimli üniteler
+const PRE_UNITS=[
+ {id:'p1',no:1,term:1,pre:1,en:'Colours',tr:'Renkler',words:['c:red','c:blue','c:yellow','c:green','c:orange','c:pink'],chat:'colour'},
+ {id:'p2',no:2,term:1,pre:1,en:'My Family',tr:'Ailem',words:['mom','dad','baby','grandma','grandpa','boy','girl'],chat:'hello'},
+ {id:'p3',no:3,term:1,pre:1,en:'Farm Animals',tr:'Çiftlik hayvanları',words:['cat','dog','duck','cow','horse','sheep','pig','hen'],chat:'what'},
+ {id:'p4',no:4,term:1,pre:1,en:'My Toys',tr:'Oyuncaklarım',words:['ball','teddy','blocks','kite','doll','robot','drum','car'],chat:'like'},
+ {id:'p5',no:5,term:1,pre:1,en:'Yummy Food',tr:'Lezzetli yiyecekler',words:['apple','banana','cake','milk','bread','egg','juice','cookie'],chat:'like'},
+ {id:'p6',no:6,term:2,pre:1,en:'My Body',tr:'Vücudum',words:['eye','ear','nose','mouth','hand','foot'],chat:'touch'},
+ {id:'p7',no:7,term:2,pre:1,en:'Weather',tr:'Hava durumu',words:['sun','cloud','rain','snowflake','snowman','rainbow'],chat:'what'},
+ {id:'p8',no:8,term:2,pre:1,en:'Clothes',tr:'Giysiler',words:['hat','shoe','socks','coat','scarf','gloves','dress','tshirt'],chat:'what'},
+ {id:'p9',no:9,term:2,pre:1,en:'Numbers 1 to 5',tr:'1-5 sayılar',words:['num1','num2','num3','num4','num5'],chat:'count'},
+ {id:'p10',no:10,term:2,pre:1,en:'Shapes',tr:'Şekiller',words:['circle','square','triangle','rectangle','heart','star'],chat:'what'}];
+const PRE_SONG={a_snow:'p7',a_toys:'p4',a_colors:'p1',a_hello:'p2',a_animals:'p3',a_fruit:'p5',a_body:'p6',a_count:'p9'};
 const MOVES={wave:'El salla!',jump:'Zıpla!',clap:'Alkışla!',spin:'Dön!',stomp:'Ayaklarını vur!',fly:'Kollarını aç, uç!',swim:'Yüz!',touch:'Dokun!',shake:'Sallan!',stretch:'Uzan, gerin!',sleep:'Uyu!',hop:'Tek ayakla zıpla!'};
 const ACT_SONGS=[
+ {id:'a_snow',unit:'',title:'Snowy Day',tr:'Karlı gün',pic:'snowman',lines:[
+  {t:'Snow is falling! Turn around!',tr:'Kar yağıyor! Dön bakalım!',pic:'snowflake',mv:'spin'},
+  {t:'Brrr! Shake, shake, I am cold!',tr:'Brrr! Titre titre, üşüdüm!',pic:'coat',mv:'shake'},
+  {t:'Stomp, stomp in the snow!',tr:'Karda güm güm yürü!',pic:'snowman',mv:'stomp'},
+  {t:'Clap for the snowman!',tr:'Kardan adama alkış!',pic:'snowman',mv:'clap'},
+  {t:'Warm and cosy. Goodnight!',tr:'Sıcacık yatağında. İyi geceler!',pic:'bed',mv:'sleep'}]},
+ {id:'a_sea',unit:'',title:'Under the Sea',tr:'Deniz altı',pic:'dolphin',lines:[
+  {t:'Swim like a fish! Swim, swim!',tr:'Balık gibi yüz!',pic:'fish',mv:'swim'},
+  {t:'Jump like a dolphin! Jump, jump!',tr:'Yunus gibi zıpla!',pic:'dolphin',mv:'jump'},
+  {t:'Wave like an octopus!',tr:'Ahtapot gibi el salla!',pic:'octopus',mv:'wave'},
+  {t:'Walk like a crab! Stomp, stomp!',tr:'Yengeç gibi yürü!',pic:'crab',mv:'stomp'},
+  {t:'Stretch like a starfish!',tr:'Deniz yıldızı gibi gerin!',pic:'starfish',mv:'stretch'}]},
+ {id:'a_weather',unit:'',title:'Sun and Rain',tr:'Güneş ve yağmur',pic:'sun',lines:[
+  {t:'The sun is up! Stretch up high!',tr:'Güneş doğdu! Yukarı uzan!',pic:'sun',mv:'stretch'},
+  {t:'The wind is blowing! Shake, shake!',tr:'Rüzgâr esiyor! Sallan sallan!',pic:'wind2',mv:'shake'},
+  {t:'Rain is falling! Jump, jump!',tr:'Yağmur yağıyor! Zıpla zıpla!',pic:'rain',mv:'jump'},
+  {t:'Clap for the rainbow!',tr:'Gökkuşağına alkış!',pic:'rainbow',mv:'clap'},
+  {t:'Fly like a kite!',tr:'Uçurtma gibi uç!',pic:'kite',mv:'fly'}]},
+ {id:'a_toys',unit:'',title:'Toy Parade',tr:'Oyuncak geçidi',pic:'teddy',lines:[
+  {t:'Bounce like a ball! Jump, jump!',tr:'Top gibi zıpla!',pic:'ball',mv:'jump'},
+  {t:'Spin like a top!',tr:'Topaç gibi dön!',pic:'top',mv:'spin'},
+  {t:'March like a robot! Stomp, stomp!',tr:'Robot gibi yürü!',pic:'robot',mv:'stomp'},
+  {t:'Bang the drum! Clap, clap!',tr:'Davula vur! Alkış alkış!',pic:'drum',mv:'clap'},
+  {t:'Hug your teddy and sleep.',tr:'Ayıcığına sarıl ve uyu.',pic:'teddy',mv:'sleep'}]},
  {id:'a_hello',unit:'u2',title:'Hello, Hello!',tr:'Merhaba şarkısı',pic:'boy',lines:[
   {t:'Hello, hello, wave your hand!',tr:'Merhaba, merhaba, el salla!',pic:'hand',mv:'wave'},
   {t:'Hello, hello, jump up high!',tr:'Merhaba, merhaba, yükseğe zıpla!',pic:'boy',mv:'jump'},

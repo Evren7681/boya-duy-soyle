@@ -25,6 +25,6 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const SH
   if(!await p.isVisible('#boboNew.on'))fail('ertesi gün yeni bölüm açılmadı');
   if(!/tahminin/.test(await p.textContent('#boboNew')))fail('dünkü tahmin gösterilmedi');
   await p.evaluate(()=>document.querySelector('[data-tab="tales"]').click());await p.waitForTimeout(300);
-  if(await on()!=='tales')fail('masallar açılmadı');else{const n=await p.$$eval('#boboStrip button',x=>x.length);if(n!==14)fail('bölüm şeridi eksik: '+n);await snap('b4-serit')}
+  if(await on()!=='tales')fail('masallar açılmadı');else{const n=await p.$$eval('#boboStrip button',x=>x.length);if(n!==21)fail('bölüm şeridi eksik: '+n);await snap('b4-serit')}
   await b.close();srv.stop();
   if(errs.length){console.log('SORUNLAR:\n'+errs.join('\n'));process.exit(1)}console.log('Tamam: Bobo dizisi (yeni bölüm, boyayarak izleme, tahmin, ertesi gün açılma) çalışıyor.')})();
