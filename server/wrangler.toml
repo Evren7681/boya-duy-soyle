@@ -13,4 +13,4 @@ MAIL_FROM = "Boya Duy Söyle <onboarding@resend.dev>"
 binding = "DB"
 database_name = "boya-duy-soyle"
 # `npx wrangler d1 create boya-duy-soyle` komutunun (ya da tools/canliya-al.mjs) verdiği kimliği buraya yazın
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "c110318c-9fb4-44fa-88a4-7e4f93298ceb"

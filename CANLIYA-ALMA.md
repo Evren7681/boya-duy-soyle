@@ -5,10 +5,10 @@ Gerçek yayın yalnızca `--onay` ile olur. Adımlar birbirinden bağımsızdır
 
 | # | Adım | Komut | Durum |
 |---|---|---|---|
-| 1 | Hesap sunucusu | `node tools/canliya-al.mjs sunucu --onay` | Hazır, kuru deneme geçti. Onay bekliyor |
-| 2 | Web uygulaması (hesaplar kapalı) | `node tools/canliya-al.mjs web --onay` | Hazır, kuru deneme geçti. Onay bekliyor |
+| 1 | Hesap sunucusu | `node tools/canliya-al.mjs sunucu --onay` | ✅ Canlıda (9 Aralık 2026): `https://boya-duy-soyle-api.evren-zak.workers.dev`, canlı deneme geçti |
+| 2 | Web uygulaması (hesaplar kapalı) | `node tools/canliya-al.mjs web --onay` | ✅ Canlıda (9 Aralık 2026): sürüm 2026-12-09.9 |
 | 3 | Hesapları açmak | `node tools/canliya-al.mjs web --onay --hesap-acik` | 1. adımdan sonra. Şifre sıfırlama e-postası için 5. adım önerilir |
-| 4 | Gerçek sesler | `node tools/canliya-al.mjs ses`, ardından README → Gerçek sesler | Servis seçimi ve anahtar bekliyor |
+| 4 | Gerçek sesler | `node tools/canliya-al.mjs ses`, ardından README → Gerçek sesler | Servis seçimi sonraya bırakıldı |
 | 5 | Alan adı ve e-posta | Cloudflare panelinden alan adı + Resend | Alan adı alınınca |
 | 6 | Mağazalar | README → Google Play / App Store | Geliştirici hesapları açılınca |
 

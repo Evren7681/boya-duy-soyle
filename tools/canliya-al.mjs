@@ -89,7 +89,7 @@ function web() {
   say(`Yayındaki sürüm: ${cur || '?'} → yeni sürüm: ${ver}`);
   say(`Hesaplar: ${acik ? 'AÇIK (config.js → ' + API_URL + ')' : 'kapalı (uygulama hesapsız çalışır)'}`);
   const cfgPath = path.join(ROOT, 'config.js'), cfg0 = fs.readFileSync(cfgPath, 'utf8');
-  const cfg = cfg0.replace(/window\.BDS_API\s*=\s*'[^']*'/, `window.BDS_API = '${acik ? API_URL : ''}'`);
+  const cfg = cfg0.replace(/^window\.BDS_API\s*=\s*'[^']*'/m, `window.BDS_API = '${acik ? API_URL : ''}'`);
   fs.writeFileSync(cfgPath, cfg);
   try {
     execFileSync('node', ['tools/build.mjs'], { cwd: ROOT, stdio: 'inherit' });
