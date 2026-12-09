@@ -70,7 +70,7 @@ if (args.includes('--gez')) {
   const require = createRequire(import.meta.url);
   const { chromium } = require('playwright'); const srv = require(path.join(ROOT, 'tests', 'serve.cjs'));
   const U = await srv.start(); const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 390, height: 844 } });
-  await p.goto(U + '?harvest=1'); await p.click('#wGuest'); await p.click('#wzBody [data-g="k"]'); await p.click('#wzBody [data-age="5"]'); await p.fill('#wzName', 'Ela'); await p.click('#wzNext'); await p.click('#wzBody [data-m]'); await p.click('#wzOk'); await p.waitForTimeout(400);
+  await p.goto(U + '?harvest=1'); await p.click('#wGuest'); await p.click('#wzBody [data-g="k"]'); await p.click('#wzBody [data-age="5"]'); await p.click('#wzBody [data-lv="1"]'); await p.fill('#wzName', 'Ela'); await p.click('#wzNext'); await p.click('#wzBody [data-m]'); await p.click('#wzOk'); await p.waitForTimeout(400);
   const ids = await p.$$eval('section.scr', s => s.map(x => x.id));
   for (const id of ids) { try { await p.evaluate(i => window.bdsDbg.show(i), id); await p.waitForTimeout(250);
     for (const btn of (await p.$$(`#${id} .vis [data-k], #${id} .chips button, #${id} .tools button.round`)).slice(0, 6)) await btn.click({ timeout: 300 }).catch(() => {});

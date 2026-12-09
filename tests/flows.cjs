@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
 const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,dokuz:9};
 (async()=>{const U=await srv.start();const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});
   const errs=[];p.on('pageerror',e=>errs.push(e.message));const fail=m=>{errs.push(m)};
-  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');await p.fill('#wzName','Ela');await p.click('#wzNext');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(300);
+  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(300);
   if(await p.isVisible('#awGo'))await p.click('#awGo');
   const answer=async()=>{const q=(await p.textContent('#gQ')).toLowerCase().split(/\s+/);const n=String(W[q[0]]*W[q[2]]);for(const d of n)await p.click(`#gPad button[data-n="${d}"]`);await p.click('#gOk');await p.waitForTimeout(250)};
   const on=()=>p.$eval('section.scr.on',e=>e.id);

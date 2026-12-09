@@ -52,7 +52,7 @@ const gate=async p=>{const q=(await p.textContent('#gQ')).toLowerCase().split(/\
     await p.click('#wReg');await p.fill('#rName','Mehmet Yılmaz');await p.fill('#rMail','mehmet@ornek.com');await p.fill('#rTel','05329998877');await p.fill('#rPw','parola123');await p.check('#rKvkk');
     await p.click('#regForm button[type=submit]');await p.waitForTimeout(1500);
     ok(await p.evaluate(()=>!!localStorage.getItem('bds_token')),'uygulamadan kayıt olunamadı: '+await p.textContent('#rErr'));
-    if(await p.isVisible('#wzBody')){await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');await p.fill('#wzName','Ela');await p.click('#wzNext');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(500)}
+    if(await p.isVisible('#wzBody')){await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(500)}
     if(await p.isVisible('#awGo'))await p.click('#awGo');
     await p.click('#toParent');await gate(p);
     ok(await p.isVisible('#accSync'),'hesap kartında "Şimdi eşitle" yok');

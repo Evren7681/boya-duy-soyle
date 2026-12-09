@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-09.11">
+<meta name="bds-build" content="2026-12-09.12">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -79,6 +79,8 @@
     <p id="suText">Çocuğunuz için bir profil oluşturalım. Oyunlar yaşına göre ayarlanır.</p>
     <label class="f" for="suName">Adı</label>
     <input class="name" id="suName" maxlength="14" autocomplete="off" placeholder="Örneğin Ela">
+    <label class="f">İngilizcesi ne durumda?</label>
+    <div class="seg" id="suLv"></div>
     <label class="f">Kız mı, erkek mi?</label>
     <div class="seg" id="suGs"></div>
     <label class="f">Yaşı</label>
@@ -116,6 +118,7 @@
   <button class="ageworld" id="ageWorld" aria-label="Yaş dünyası"></button>
   <div class="buddy" id="buddy" aria-live="polite"></div>
   <button class="bobo-new" id="boboNew" hidden></button>
+  <button class="pathcard" id="pathCard" aria-label="Okul yolum"></button>
   <div class="quest" id="quest"></div>
   <div class="fam">
     <button id="toTalk"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h26a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H18l-8 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#fff" stroke="#1d2a6b" stroke-width="3"/><path d="M26 22h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-2v6l-7-6h-5a4 4 0 0 1-4-4z" fill="#ff5a4e" stroke="#1d2a6b" stroke-width="3"/></svg><span><b>Birlikte konuşun</b><small id="talkSub">Bugünün 3 kelimesi</small></span></button>
@@ -262,6 +265,19 @@
 </section>
 
 <!-- masal modu -->
+<section class="scr" id="path">
+  <div class="hdr"><button class="round" data-go="home" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Okul yolum</h2></div>
+  <p class="intro">Okuldaki İngilizce dersinin ünite sırası (MEB 2. sınıf). Her ders: kelimelerle tanış, dinle ve bul, oyun arkadaşınla konuş.</p>
+  <div class="card ptrev" id="ptRev"></div>
+  <div class="units" id="ptList"></div>
+</section>
+
+<section class="scr" id="unit">
+  <div class="hdr"><button class="round" data-go="path" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="unTitle">Ünite</h2></div>
+  <div class="un-dots" id="unDots"></div>
+  <div id="unBody"></div>
+</section>
+
 <section class="scr" id="tales">
   <div class="hdr"><h2>Masallar</h2></div>
   <p class="intro">Masal anlatılır, sen sahneyi boyarsın, masal devam eder. Yaşına uygun masallar en üstte.</p>
@@ -481,6 +497,8 @@
     <div class="week" id="pWeek"></div>
     <h3 style="margin-top:14px;font-size:16px">Bu hafta öğrendikleri</h3>
     <ul class="words" id="pList"></ul>
+    <h3 style="margin-top:14px;font-size:16px">Okul yolu (MEB 2. sınıf üniteleri)</h3>
+    <ul class="units-r" id="pUnits"></ul>
     <h3 style="margin-top:14px;font-size:16px">Tekrar etmekte fayda var</h3>
     <ul class="words miss" id="pMiss"></ul>
     <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="pCopy">Raporu kopyala</button></div>
@@ -664,7 +682,7 @@
   <p><b>Kısaca:</b> Reklam yok, takip yok. Çocuğunuzun bilgileri, çizimleri ve ses kayıtları yalnızca bu cihazda saklanır.</p>
   <p><b>Veri sorumlusu:</b> [Şirket / şahıs adı, adres] (yayından önce doldurulacak).</p>
   <p><b>Ebeveyn hesabı (isteğe bağlı):</b> Uygulama hesap açmadan kullanılabilir. Hesap açarsanız adınız soyadınız, e-posta adresiniz, telefon numaranız ve şifrenizin geri çevrilemez özeti (hash) hesabın yönetimi, giriş ve şifre sıfırlama için işlenir. İsteğe bağlı onay verirseniz kampanya ve yeni içerik iletileri gönderilir.</p>
-  <p><b>Çocuğa ait bilgiler:</b> Çocuğun ses kayıtları, çizimleri ve fotoğrafları yalnızca bu cihazda saklanır, hiçbir sunucuya gönderilmez. Hesap açmazsanız çocuğun takma adı, yaşı, kız/erkek seçimi (yalnızca maskot önerisi için) ve ilerlemesi de yalnızca cihazda kalır; hesap açarsanız bunlar cihazlar arası eşitleme için sunucumuzda yedeklenir.</p>
+  <p><b>Çocuğa ait bilgiler:</b> Çocuğun ses kayıtları, çizimleri ve fotoğrafları yalnızca bu cihazda saklanır, hiçbir sunucuya gönderilmez. Hesap açmazsanız çocuğun takma adı, yaşı, kız/erkek seçimi (yalnızca maskot önerisi için), İngilizce seviyesi (yalnızca zorluk ayarı için) ve ilerlemesi de yalnızca cihazda kalır; hesap açarsanız bunlar cihazlar arası eşitleme için sunucumuzda yedeklenir.</p>
   <p><b>Mikrofon:</b> "Konuş bakalım" oyununda mikrofon izni açılırsa telefonun konuşma tanıma servisi sesi üreticinin (çoğunlukla Google veya Apple) sunucusunda işleyebilir. Bu özellik varsayılan olarak kapalıdır ve ebeveyn panelinden yönetilir. Sesli karne ve masal kayıtları cihazda kalır.</p>
   <p><b>Üçüncü taraflar:</b> Uygulamada reklam, analiz ya da takip aracı yoktur.</p>
   <p><b>Haklarınız:</b> 6698 sayılı KVKK'nın 11. maddesindeki haklarınızı (bilgi talep etme, düzeltme, silme vb.) [iletişim adresi] üzerinden kullanabilirsiniz. Hesabınızı ebeveyn panelinden silebilirsiniz.</p>

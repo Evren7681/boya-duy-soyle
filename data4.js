@@ -196,3 +196,18 @@ const BOBO=[
   cliff:{n:'Bobo\'nun Büyük Yolculuğu burada bitti. Ama Bobo ve Dino\'nun yeni maceraları yakında başlayacak!',en:'The end! Bye bye!',t:'',a:[],next:''}}
 ];
 BOBO.forEach((t,i)=>{t.no=i+1;t.age=3;t.cat='dizi';t.src='Bu uygulama için yazıldı';t.moral=t.cliff.n;t.lesson='Bobo dizisi';t.ser=true});
+
+// ---- Okul yolu: MEB 2. sınıf İngilizce üniteleriyle aynı sıra (Türkiye Yüzyılı Maarif Modeli) ----
+// words: resim kimlikleri; renk ünitesinde 'c:<renk>'. chat: maskotla sohbetin türü.
+const UNITS=[
+ {id:'u1',no:1,term:1,en:'Words',tr:'Kelimeler',words:['pizza','sandwich','robot','bus','camera','guitar','piano','rocket','donut','juice'],chat:'what'},
+ {id:'u2',no:2,term:1,en:'Friends',tr:'Arkadaşlar',words:['boy','girl','baby','mom','dad','grandma','grandpa','teacher'],chat:'hello'},
+ {id:'u3',no:3,term:1,en:'In the Classroom',tr:'Sınıfta',words:['pencil','book','backpack','scissors','crayons','ruler','globe','chair','table','clock'],chat:'what'},
+ {id:'u4',no:4,term:1,en:'Numbers',tr:'Sayılar',words:['num1','num2','num3','num4','num5','num6','num7','num8','num9','num10'],icon:'balloon',chat:'count'},
+ {id:'u5',no:5,term:1,en:'Colours',tr:'Renkler',words:['c:red','c:orange','c:yellow','c:green','c:blue','c:purple','c:pink','c:brown'],chat:'colour'},
+ {id:'u6',no:6,term:2,en:'At the Playground',tr:'Oyun parkında',words:['ball','kite','bicycle','scooter','skates','soccer','basketball','sandcastle','bucket','tree'],chat:'what'},
+ {id:'u7',no:7,term:2,en:'Body Parts',tr:'Vücudumuz',words:['eye','ear','nose','mouth','hand','foot','tooth'],chat:'touch'},
+ {id:'u8',no:8,term:2,en:'Pets',tr:'Evcil hayvanlar',words:['cat','dog','fish','bird','hare','turtle','mouse','parrot'],chat:'what'},
+ {id:'u9',no:9,term:2,en:'Fruit',tr:'Meyveler',words:['apple','banana','cherry','pear','strawberry','grapes','watermelon','orange','lemon','peach'],chat:'like'},
+ {id:'u10',no:10,term:2,en:'Animals',tr:'Hayvanlar',words:['lion','elephant','giraffe','monkey','zebra','bear','cow','horse','sheep','duck'],chat:'what'}
+];

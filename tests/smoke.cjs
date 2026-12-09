@@ -19,7 +19,7 @@ const SCROLLERS='.bs-l,.sg-nav,.groups,.subtabs,.tabs,.chips,.tcats,.pal,.dpal,.
     // test için iç fonksiyonlara erişim (yalnızca bu testte)
     await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,svgOf};}');r.fulfill({response:res,body:t})});
     await p.goto(URL);await p.waitForTimeout(400);
-    await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');await p.fill('#wzName','Ela');await p.click('#wzNext');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(400);
+    await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(400);
     if(await p.isVisible('#awGo'))await p.click('#awGo');
     if(name==='telefon'){
       // çizimler hatalıysa tarayıcı konsola 'attribute d' hatası yazar; yukarıdaki dinleyici yakalar
