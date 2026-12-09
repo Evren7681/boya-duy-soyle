@@ -426,7 +426,7 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .dt.next circle.v{animation:pulseD 1s infinite}
 @keyframes pulseD{50%{r:15}}
 
-/* telefona yükle ve güncelleme (test aşaması) */
+/* telefona yükle ve güncelleme */
 .inst{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:16px;padding:6px 10px;margin-bottom:12px;box-shadow:0 4px 0 var(--line);font-weight:600;font-size:15px}
 .inst span{flex:1}
 .upd{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,200%);z-index:46;background:var(--card);border-radius:20px;box-shadow:0 5px 0 var(--line);padding:8px 8px 8px 16px;display:flex;align-items:center;gap:12px;width:min(92vw,420px);transition:transform .4s;visibility:hidden}
@@ -637,3 +637,16 @@ html[data-age="6"] .pic span,html[data-age="7"] .pic span{font-size:12px}
 .atage{text-align:center;margin:-4px 0 8px;font-weight:600}
 .tcats{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px}.tcats::-webkit-scrollbar{display:none}
 .tcats button{white-space:nowrap;flex:none}
+
+/* yatay ekran ve tablet yatay: boyama sayfası solda, araçlar sağda (kaydırmadan boyanır) */
+@media (orientation:landscape) and (min-width:640px){
+  .app:has(#color.on){max-width:1180px}
+  #color.on{display:grid;grid-template-columns:auto minmax(280px,1fr);column-gap:20px;align-items:start;align-content:start}
+  #color.on>*{grid-column:2;min-width:0}
+  #color.on>.hdr{grid-column:1/-1}
+  #color.on>.page{grid-column:1;grid-row:2/span 30;width:min(calc(100dvh - 112px),62vw);align-self:start}
+  #color.on>.picnav{margin-top:0}
+  #color.on>.pal{margin-top:10px}
+}
+/* "kendi rengini yap" düğmesi tek başına alt satıra düşmesin */
+@media (min-width:430px){.pal:has(.mcadd){grid-template-columns:repeat(9,minmax(0,1fr))}}

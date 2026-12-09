@@ -1,0 +1,10 @@
+{
+  "name": "boya-duy-soyle",
+  "private": true,
+  "version": "0.9.0",
+  "description": "3–7 yaş için boyama, çizim ve oyunlarla İngilizce",
+  "scripts": {
+    "test": "node tests/smoke.cjs",
+    "serve": "python3 -m http.server 8080"
+  }
+}

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Boya Duy Söyle</title>
-<meta name="claude:search" content="Çocuklar için boyama, çizim ve oyunlarla İngilizce öğreten mobil uygulama prototipi, 3–7 yaş ve 1. sınıfa göre ayarlanır. Otuz sekiz resim boyanır; balon, yıldız sayma, hafıza, şekil, ilk harf, harf çizme, kelime yapma, okuma ve konuşma oyunları, özgün şarkılar, kısa hikâyeler ve çıkartma albümü vardır. Atölye sekmesinde adım adım çizim, ayna modlu serbest çizim, renk karıştırma ve çizgi çalışması bulunur. Ebeveyn panelinde çocuk profilleri, haftalık rapor, süre sınırı ve öğretmen için çalışma kağıdı yazdırma yer alır.">
+<meta name="claude:search" content="Çocuklar için boyama, çizim ve oyunlarla İngilizce öğreten mobil uygulaması, 3–7 yaş ve 1. sınıfa göre ayarlanır. Otuz sekiz resim boyanır; balon, yıldız sayma, hafıza, şekil, ilk harf, harf çizme, kelime yapma, okuma ve konuşma oyunları, özgün şarkılar, kısa hikâyeler ve çıkartma albümü vardır. Atölye sekmesinde adım adım çizim, ayna modlu serbest çizim, renk karıştırma ve çizgi çalışması bulunur. Ebeveyn panelinde çocuk profilleri, haftalık rapor, süre sınırı ve öğretmen için çalışma kağıdı yazdırma yer alır.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-09.3">
+<meta name="bds-build" content="2026-12-09.4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,7 +104,7 @@
   <div class="tabs subtabs" id="tabs"></div>
   <p class="small" id="picNone" hidden style="text-align:center">Bu isimde bir resim yok. Başka bir kelime deneyin.</p>
   <div class="grid" id="grid"></div>
-  <p class="note">Prototip · <span id="ver"></span></p>
+  <p class="note"><span id="ver"></span></p>
 </section>
 
 <section class="scr" id="color">
@@ -484,7 +484,7 @@
     <p class="small" id="pPaintD"></p>
   </div>
   <div class="card">
-    <h3>Uygulama (test aşaması)</h3>
+    <h3>Uygulama</h3>
     <p style="margin:0;font-size:15px" id="appInfo"></p>
     <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="appInst">Telefona yükle</button><button class="btn sm" id="appChk">Güncellemeleri kontrol et</button><button class="btn sm" id="appReload">Yeniden yükle</button></div>
     <p class="small" id="appHint">iPhone'da: Safari'de Paylaş düğmesi → "Ana Ekrana Ekle". Android'de: Chrome menüsü → "Ana ekrana ekle" ya da "Uygulamayı yükle".</p>
@@ -514,7 +514,7 @@
     <div class="seg"><select id="tTheme" aria-label="Tema seç"></select><button class="btn" id="tPrint">Çalışma kağıdı yazdır</button></div>
     <div class="seg" style="margin-top:8px"><select id="prSel" aria-label="Resim seç"></select><button class="btn" id="prBtn">Tek sayfa yazdır</button></div>
     <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="tCopy">Kelime listesini kopyala</button></div>
-    <p class="small" id="prNote">Yazdırma, uygulama Cloudflare adresinden açıldığında çalışır.</p>
+    <p class="small" id="prNote" hidden>Bu önizlemede yazdırma kapalı; telefona yüklenen uygulamada çalışır.</p>
   </div>
   <div class="card">
     <h3>İlerlemeyi sıfırla</h3>
@@ -563,6 +563,7 @@
   <div class="tools"><button class="btn big" id="legalOk">Tamam</button></div>
 </div></div>
 
+<script src="audio/index.js"></script>
 <script src="data.js"></script>
 <script src="data2.js"></script>
 <script src="data3.js"></script>
