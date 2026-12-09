@@ -1,5 +1,5 @@
 -- Boya Duy Söyle hesap sunucusu — D1 şeması
--- Kurulum: npx wrangler d1 execute bds --remote --file=server/schema.sql
+-- Kurulum: npx wrangler d1 execute boya-duy-soyle --remote --file=server/schema.sql
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL,
@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS users (
   phone TEXT NOT NULL UNIQUE,
   salt TEXT NOT NULL,
   pw_hash TEXT NOT NULL,
+  iter INTEGER NOT NULL DEFAULT 100000,  -- PBKDF2 tur sayısı (kullanıcı başına)
   mkt INTEGER NOT NULL DEFAULT 0,   -- ticari ileti izni (İYS)
   kvkk_at INTEGER NOT NULL,         -- aydınlatma metni onay zamanı
   mkt_at INTEGER,                   -- ileti izninin son değiştiği zaman

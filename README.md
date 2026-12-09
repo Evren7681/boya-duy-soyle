@@ -57,8 +57,8 @@ Uygulama hesap olmadan tam çalışır; ilerleme telefonda kalır. Ebeveynlerin 
 Sunucuya yalnızca ebeveynin adı, e-postası, telefonu, şifrenin özeti ve profil ilerlemesi gider. Çocuğun ses kayıtları, çizimleri ve fotoğrafları gitmez.
 
 1. Cloudflare hesabıyla giriş: `npx wrangler login`
-2. Veritabanı: `npx wrangler d1 create bds`. Verilen `database_id` değerini `server/wrangler.toml` dosyasına yazın.
-3. Tablolar: `cd server && npx wrangler d1 execute bds --remote --file=schema.sql`
+2. Veritabanı: `npx wrangler d1 create boya-duy-soyle`. Verilen `database_id` değerini `server/wrangler.toml` dosyasına yazın.
+3. Tablolar: `cd server && npx wrangler d1 execute boya-duy-soyle --remote --file=schema.sql`
 4. `server/wrangler.toml` içinde `ALLOWED_ORIGINS` değerine sitenin adresini yazın.
 5. Şifre sıfırlama e-postası için [Resend](https://resend.com) anahtarı: `npx wrangler secret put RESEND_API_KEY`. Alan adınızı Resend'de doğrulayıp `MAIL_FROM` değerini ona göre değiştirin.
 6. Yayın: `cd server && npx wrangler deploy`. Çıkan adresi (ör. `https://boya-duy-soyle-api.<hesap>.workers.dev`) kök dizindeki `config.js` içine `window.BDS_API='...'` olarak yazın.

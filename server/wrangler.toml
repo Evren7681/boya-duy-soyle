@@ -6,11 +6,11 @@ compatibility_date = "2026-11-01"
 
 [vars]
 # Uygulamanın yayınlandığı web adresleri (virgülle). Mağaza uygulaması her zaman izinlidir.
-ALLOWED_ORIGINS = "https://boya-duy-soyle.pages.dev"
+ALLOWED_ORIGINS = "https://billowing-art-1395.evren-zak.workers.dev"
 MAIL_FROM = "Boya Duy Söyle <onboarding@resend.dev>"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "bds"
-# `npx wrangler d1 create bds` komutunun verdiği kimliği buraya yazın
+database_name = "boya-duy-soyle"
+# `npx wrangler d1 create boya-duy-soyle` komutunun (ya da tools/canliya-al.mjs) verdiği kimliği buraya yazın
 database_id = "00000000-0000-0000-0000-000000000000"

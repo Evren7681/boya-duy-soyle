@@ -23,7 +23,10 @@
 //                    Tanımlı değilse kod e-postayla gönderilemez; geliştirme için DEV_SHOW_CODE=1 ile yanıtta döner.
 
 const SESSION_DAYS = 60;
-const PBKDF2_ITER = 100000;            // Workers'ın izin verdiği üst sınır
+const PBKDF2_MAX = 100000;             // Workers'ın izin verdiği üst sınır
+// Ücretsiz planda istek başına işlemci süresi kısıtlıdır; gerekirse PBKDF2_ITER ile düşürülür.
+// Her kullanıcının tur sayısı kendi satırında saklanır, değer sonradan değişse de eski şifreler çalışır.
+const iterOf = env => Math.min(PBKDF2_MAX, Math.max(10000, +env.PBKDF2_ITER || PBKDF2_MAX));
 const MAX_ITEMS = 60;                  // bir eşitlemede en çok kayıt
 const MAX_VALUE = 256 * 1024;          // bir kaydın en büyük boyutu (bayt)
 const MAX_TOTAL = 4 * 1024 * 1024;     // bir hesabın toplam eşitleme verisi
@@ -37,10 +40,10 @@ const randHex = n => hex(crypto.getRandomValues(new Uint8Array(n)));
 const sha256 = async s => hex(await crypto.subtle.digest('SHA-256', enc.encode(s)));
 const now = () => Date.now();
 
-async function hashPassword(pw, saltHex) {
+async function hashPassword(pw, saltHex, iterations) {
   const key = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
   const salt = new Uint8Array(saltHex.match(/../g).map(h => parseInt(h, 16)));
-  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: PBKDF2_ITER }, key, 256);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations }, key, 256);
   return hex(bits);
 }
 // sabit süreli karşılaştırma
@@ -120,9 +123,9 @@ const routes = {
     if (b.kvkk !== true) fail(400, 'Devam etmek için aydınlatma metnini onaylayın.');
     const exists = await env.DB.prepare('SELECT id FROM users WHERE email = ? OR phone = ?').bind(email, phone).first();
     if (exists) fail(409, 'Bu e-posta ya da telefonla zaten bir hesap var. Giriş yapmayı deneyin.');
-    const salt = randHex(16), t = now();
-    const r = await env.DB.prepare('INSERT INTO users (name, email, phone, salt, pw_hash, mkt, kvkk_at, mkt_at, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
-      .bind(name, email, phone, salt, await hashPassword(pw, salt), b.mkt ? 1 : 0, t, b.mkt ? t : null, t).run();
+    const salt = randHex(16), t = now(), it = iterOf(env);
+    const r = await env.DB.prepare('INSERT INTO users (name, email, phone, salt, pw_hash, iter, mkt, kvkk_at, mkt_at, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .bind(name, email, phone, salt, await hashPassword(pw, salt, it), it, b.mkt ? 1 : 0, t, b.mkt ? t : null, t).run();
     const user = { name, email, phone, mkt: !!b.mkt, created: t };
     return json({ token: await newSession(env, r.meta.last_row_id), user }, 201);
   },
@@ -135,7 +138,7 @@ const routes = {
     const tel = normTel(id);
     const u = await env.DB.prepare('SELECT * FROM users WHERE email = ? OR (? != \'\' AND phone = ?)').bind(id, tel, tel).first();
     // hesap yoksa da aynı sürede yanıt ver (hangi e-postaların kayıtlı olduğu anlaşılmasın)
-    const h = await hashPassword(pw, u ? u.salt : '00'.repeat(16));
+    const h = await hashPassword(pw, u ? u.salt : '00'.repeat(16), u ? u.iter : iterOf(env));
     if (!u || !same(h, u.pw_hash)) fail(401, 'E-posta/telefon ya da şifre hatalı.');
     return json({ token: await newSession(env, u.id), user: pubUser(u) });
   },
@@ -198,7 +201,7 @@ const routes = {
     const { user } = await auth(req, env);
     await limit(env, 'del:' + user.id, 5, 3600e3);
     const b = await body(req);
-    if (!same(await hashPassword(String(b.password || ''), user.salt), user.pw_hash)) fail(401, 'Şifre hatalı.');
+    if (!same(await hashPassword(String(b.password || ''), user.salt, user.iter), user.pw_hash)) fail(401, 'Şifre hatalı.');
     await env.DB.batch([
       env.DB.prepare('DELETE FROM sync WHERE user_id = ?').bind(user.id),
       env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(user.id),
@@ -209,6 +212,8 @@ const routes = {
   },
 
   async 'POST /api/reset/request'(req, env, ip) {
+    // e-posta servisi kurulmadıysa kod gönderilemez: gönderilmiş gibi yapmak yerine açıkça söyle
+    if (!env.RESEND_API_KEY && env.DEV_SHOW_CODE !== '1') fail(503, 'Şifre sıfırlama şu an kullanılamıyor. Lütfen destek adresimize yazın.');
     await limit(env, 'rreq:' + ip, 10, 3600e3);
     const b = await body(req);
     const email = normMail(b.email);
@@ -238,9 +243,9 @@ const routes = {
       await env.DB.prepare('UPDATE resets SET tries = tries + 1 WHERE user_id = ?').bind(row.user_id).run();
       fail(400, 'Kod hatalı.');
     }
-    const salt = randHex(16);
+    const salt = randHex(16), it = iterOf(env);
     await env.DB.batch([
-      env.DB.prepare('UPDATE users SET salt = ?, pw_hash = ? WHERE id = ?').bind(salt, await hashPassword(pw, salt), row.user_id),
+      env.DB.prepare('UPDATE users SET salt = ?, pw_hash = ?, iter = ? WHERE id = ?').bind(salt, await hashPassword(pw, salt, it), it, row.user_id),
       env.DB.prepare('DELETE FROM resets WHERE user_id = ?').bind(row.user_id),
       env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(row.user_id)   // diğer cihazlardaki oturumlar kapanır
     ]);

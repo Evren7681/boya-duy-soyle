@@ -11,7 +11,7 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
 const gate=async p=>{const q=(await p.textContent('#gQ')).toLowerCase().split(/\s+/);for(const d of String(W[q[0]]*W[q[2]]))await p.click(`#gPad button[data-n="${d}"]`);await p.click('#gOk');await p.waitForTimeout(400)};
 (async()=>{
   const U=await srv.start();const ORIGIN=U.replace(/\/$/,'');
-  execFileSync('npx',['wrangler','d1','execute','bds','--local','--persist-to',PERSIST,'--file','schema.sql'],{cwd:DIR,stdio:'ignore'});
+  execFileSync('npx',['wrangler','d1','execute','boya-duy-soyle','--local','--persist-to',PERSIST,'--file','schema.sql'],{cwd:DIR,stdio:'ignore'});
   const w=spawn('npx',['wrangler','dev','--local','--persist-to',PERSIST,'--port',String(PORT),'--ip','127.0.0.1','--var','DEV_SHOW_CODE:1','--var','ALLOWED_ORIGINS:'+ORIGIN],{cwd:DIR,stdio:['ignore','pipe','pipe']});
   let log='';w.stdout.on('data',d=>log+=d);w.stderr.on('data',d=>log+=d);
   const A=`http://127.0.0.1:${PORT}`;

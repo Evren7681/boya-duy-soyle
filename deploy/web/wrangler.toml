@@ -1,0 +1,8 @@
+# Web uygulaması: dist/ klasörü Cloudflare Workers'ta statik site olarak yayınlanır.
+# Ad, şu an yayında olan adresle aynıdır: https://billowing-art-1395.evren-zak.workers.dev
+# Alan adı alınınca Cloudflare panelinden bu worker'a "Custom domain" eklenir.
+name = "billowing-art-1395"
+compatibility_date = "2026-12-09"
+
+[assets]
+directory = "../../dist"
