@@ -994,7 +994,7 @@ function renderVoiceSet(){
   $('vsNote').textContent=`Bu telefonda ${en.length} İngilizce, ${tr.length} Türkçe ses var. Daha doğal sesler için telefonun ayarlarında "Metin okuma" bölümünden Google ya da Apple'ın gelişmiş seslerini indirebilirsiniz.`;
 }
 $('vsMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;VS.mode=b.dataset.vm;saveVS();renderVoiceSet();guide('Pop the red balloons!','Kırmızı balonları patlat!')});
-$('vsRate').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;VS.rate=b.dataset.vr;saveVS();renderVoiceSet();say('Hello! Let us color!')});
+$('vsRate').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;VS.rate=b.dataset.vr;saveVS();renderVoiceSet();say('Hello! Let\'s color!')});
 $('vsEn').onchange=()=>{VS.en=$('vsEn').value;saveVS();say('Hello! I am your English voice.')};
 $('vsTr').onchange=()=>{VS.tr=$('vsTr').value;saveVS();sayTr('Merhaba! Ben Türkçe sesim.')};
 $('vsEnT').onclick=()=>say('Hello! A red apple!');$('vsTrT').onclick=()=>sayTr('Merhaba! Hadi birlikte boyayalım.');

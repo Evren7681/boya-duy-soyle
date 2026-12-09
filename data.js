@@ -69,7 +69,7 @@ const PICS=[
  {id:'rectangle',th:'shapes',en:'rectangle',tr:'dikdörtgen',main:'shape',sides:4,svg:`<rect class="r" data-k="shape" x="28" y="84" width="244" height="140" rx="6"/>`+face(140,26)},
  {id:'heart',th:'shapes',en:'heart',tr:'kalp',main:'shape',svg:R('shape','M150 258C60 192 28 140 50 100 70 58 126 54 150 100 174 54 230 58 250 100 272 140 240 192 150 258Z')+face(140)},
  {id:'oval',th:'shapes',en:'oval',tr:'oval',main:'shape',sides:'round',svg:`<ellipse class="r" data-k="shape" cx="150" cy="150" rx="124" ry="82"/>`+face(138)},
- {id:'diamond',th:'shapes',en:'diamond',tr:'baklava',main:'shape',sides:4,svg:R('shape','M150 28L262 150 150 272 38 150Z')+face(140)},
+ {id:'diamond',th:'shapes',en:'diamond',tr:'baklava dilimi',main:'shape',sides:4,svg:R('shape','M150 28L262 150 150 272 38 150Z')+face(140)},
  {id:'hexagon',th:'shapes',en:'hexagon',tr:'altıgen',main:'shape',sides:6,svg:R('shape',polyP(150,150,118,6))+face(140)}
 ];
 
@@ -89,7 +89,7 @@ const SONGS=[
   {t:'One, two, three, count with me!',tr:'Bir, iki, üç, benimle say!',pic:'star',fill:'#fdd835'},
   {t:'Four, five, six, jump and kick!',tr:'Dört, beş, altı, zıpla ve tekmele!',pic:'ball',fill:'#fb8c00'},
   {t:'Seven, eight, nine, all in line!',tr:'Yedi, sekiz, dokuz, sıraya gir!',pic:'duck',fill:'#fdd835'},
-  {t:'Ten! Ten! Let us count again!',tr:'On! Hadi yine sayalım!',pic:'balloon',fill:'#f06292'}]},
+  {t:'Ten! Ten! Let\'s count again!',tr:'On! Hadi yine sayalım!',pic:'balloon',fill:'#f06292'}]},
  {id:'animals',title:'Animal Friends',tr:'Hayvan dostlar',pic:'cat',lines:[
   {t:'The cat says meow, meow, meow!',tr:'Kedi miyav der!',pic:'cat',fill:'#fb8c00'},
   {t:'The dog says woof, woof, woof!',tr:'Köpek hav hav der!',pic:'dog',fill:'#8d5a3b'},
@@ -244,7 +244,7 @@ SONGS.push({id:'family',title:'My Family',tr:'Ailem şarkısı',pic:'grandma',li
  {t:'This is my mom. I love my mom!',tr:'Bu benim annem. Annemi seviyorum!',pic:'mom'},
  {t:'This is my dad. I love my dad!',tr:'Bu benim babam. Babamı seviyorum!',pic:'dad'},
  {t:'Grandma, grandma, give me a hug!',tr:'Büyükanne, bana sarıl!',pic:'grandma'},
- {t:'Grandpa, grandpa, let us play!',tr:'Dede, hadi oynayalım!',pic:'grandpa'},
+ {t:'Grandpa, grandpa, let\'s play!',tr:'Dede, hadi oynayalım!',pic:'grandpa'},
  {t:'And the baby says: goo goo!',tr:'Bebek de agu agu diyor!',pic:'baby'}]});
 STORIES.push(
  {id:'bayram',title:'A Special Day',tr:'Bayram günü',cover:'grandma',pages:[
@@ -283,7 +283,7 @@ const TPICS=[
  {id:'keloglan',en:'Keloglan',tr:'Keloğlan',main:'vest',svg:R('shirt','M66 298C66 236 234 236 234 298Z')+R('vest','M96 246L118 298H90L76 262C84 252 90 248 96 246ZM204 246L182 298H210L224 262C216 252 210 248 204 246Z')+`<circle class="r" data-k="earL" cx="90" cy="146" r="15"/><circle class="r" data-k="earR" cx="210" cy="146" r="15"/><circle class="r" data-k="head" cx="150" cy="140" r="64"/>`+L('M146 76q-6-14 4-20M154 76q8-12 18-10',4)+K(eye(128,140,6)+eye(172,140,6))+L('M128 168q22 20 44 0',5)},
  {id:'ant',en:'ant',tr:'karınca',main:'body',svg:L('M110 200l-30 50M150 206v52M196 200l30 50M110 180l-40-10M196 180l40-10M90 112q-20-40-40-44M112 104q0-44 16-58',5)+`<circle class="r" data-k="head" cx="100" cy="140" r="38"/><ellipse class="r" data-k="mid" cx="152" cy="178" rx="30" ry="26"/><ellipse class="r" data-k="body" cx="218" cy="190" rx="52" ry="40"/>`+K(eye(90,134,6))+L('M84 156q10 8 20 0',4)},
  {id:'grasshopper',en:'grasshopper',tr:'ağustos böceği',main:'body',svg:L('M84 120q-26-50-60-60M100 112q-6-54 10-80M120 220l-26 50M160 224l-6 48',5)+R('leg','M180 196L262 120 270 136 210 230Z')+`<ellipse class="r" data-k="body" cx="172" cy="196" rx="84" ry="36"/><ellipse class="r" data-k="wing" cx="190" cy="180" rx="60" ry="18"/><circle class="r" data-k="head" cx="92" cy="168" r="36"/>`+K(eye(84,160,7))+L('M76 184q10 8 20 0',4)},
- {id:'bear',en:'bear',tr:'ayıcık',main:'body',svg:`<circle class="r" data-k="earL" cx="98" cy="64" r="24"/><circle class="r" data-k="earR" cx="202" cy="64" r="24"/><ellipse class="r" data-k="body" cx="150" cy="226" rx="84" ry="66"/><ellipse class="r" data-k="belly" cx="150" cy="236" rx="46" ry="40"/><circle class="r" data-k="head" cx="150" cy="116" r="62"/><ellipse class="r" data-k="snout" cx="150" cy="138" rx="26" ry="20"/>`+K(eye(128,108,6)+eye(172,108,6)+'<ellipse cx="150" cy="130" rx="10" ry="7"/>')+L('M140 148q10 8 20 0',4)}
+ {id:'bear',en:'bear',tr:'ayı',main:'body',svg:`<circle class="r" data-k="earL" cx="98" cy="64" r="24"/><circle class="r" data-k="earR" cx="202" cy="64" r="24"/><ellipse class="r" data-k="body" cx="150" cy="226" rx="84" ry="66"/><ellipse class="r" data-k="belly" cx="150" cy="236" rx="46" ry="40"/><circle class="r" data-k="head" cx="150" cy="116" r="62"/><ellipse class="r" data-k="snout" cx="150" cy="138" rx="26" ry="20"/>`+K(eye(128,108,6)+eye(172,108,6)+'<ellipse cx="150" cy="130" rx="10" ry="7"/>')+L('M140 148q10 8 20 0',4)}
 ];
 Object.assign(NAT,{
  redhood:{hood:R_,dress:B_,face:SKIN,hair:'#5d4037',basket:N_},wolf:{head:'#90a4ae',earL:'#78909c',earR:'#78909c',snout:'#eceff1'},
