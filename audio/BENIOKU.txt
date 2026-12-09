@@ -1,0 +1,1 @@
+Ses paketleri buraya gelir (tools/ses-uret.mjs ile üretilir).
