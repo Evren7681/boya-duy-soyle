@@ -7,7 +7,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const SH
   const edit=f=>p.evaluate(f=>{const k='bds_p_'+JSON.parse(localStorage.bds_pid),P=JSON.parse(localStorage[k]);new Function('P',f)(P);localStorage[k]=JSON.stringify(P)},f);
   await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="6"]');
   if(!await p.isVisible('#wzBody [data-lv]'))fail('sihirbazda seviye sorusu yok');await snap('o0-seviye');
-  await p.click('#wzBody [data-lv="0"]');await p.fill('#wzName','Ela');await p.click('#wzNext');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(300);
+  await p.click('#wzBody [data-lv="0"]');await p.fill('#wzName','Ela');await p.click('#wzNext');for(let k=0;k<5&&!(await p.$('#wzBody [data-m]'));k++)await p.click('#wzBody .wz-go');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(300);
   if(await p.isVisible('#awGo'))await p.click('#awGo');
   const pr=await p.evaluate(()=>JSON.parse(localStorage.bds_profiles)[0]);if(pr.lv!==0)fail('seviye kaydedilmedi: '+pr.lv);
   await p.click('#pathCard');await p.waitForTimeout(300);if(await on()!=='path')fail('okul yolu açılmadı');

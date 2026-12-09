@@ -5,7 +5,7 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   const errs=[];p.on('pageerror',e=>errs.push(e.message+' @ '+(e.stack||'').split('\n')[1]));const fail=m=>errs.push(m);const snap=async n=>{if(SHOT)await p.screenshot({path:`${SHOT}/${n}.png`})};
   const on=()=>p.$eval('section.scr.on',e=>e.id);
   const gate=async()=>{const q=(await p.textContent('#gQ')).toLowerCase().split(/\s+/);for(const d of String(W[q[0]]*W[q[2]]))await p.click(`#gPad button[data-n="${d}"]`);await p.click('#gOk');await p.waitForTimeout(300)};
-  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="e"]');await p.click('#wzBody [data-age="7"]');await p.click('#wzBody [data-lv="2"]');await p.fill('#wzName','Can');await p.click('#wzNext');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(300);
+  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="e"]');await p.click('#wzBody [data-age="7"]');await p.click('#wzBody [data-lv="2"]');await p.fill('#wzName','Can');await p.click('#wzNext');for(let k=0;k<5&&!(await p.$('#wzBody [data-m]'));k++)await p.click('#wzBody .wz-go');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(300);
   if(await p.isVisible('#awGo'))await p.click('#awGo');
   if(await p.isVisible('#hwCard'))fail('ödev yokken ödev kartı görünüyor');
   // öğretmen: bağlantı oluştur
@@ -27,7 +27,7 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   if(await p.isVisible('#hwCard'))fail('bildirdikten sonra kart hâlâ görünüyor');
   // hareketli şarkı
   await p.evaluate(()=>document.querySelector('[data-tab="listen"]').click());await p.waitForTimeout(300);
-  if((await p.$$('#actMenu button')).length!==10)fail('hareketli şarkılar eksik');
+  if((await p.$$('#actMenu button')).length!==12)fail('hareketli şarkılar eksik');
   await p.click('#actMenu button');await p.waitForTimeout(200);await p.click('#sgPlay');await p.waitForTimeout(1200);
   if(!await p.$('#actM[class*="mv-"] svg.kid'))fail('çocuk figürü hareket etmiyor');await snap('t3-sarki');
   await p.click('#sgPlay');

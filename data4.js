@@ -272,6 +272,18 @@ const PRE_UNITS=[
 const PRE_SONG={a_snow:'p7',a_toys:'p4',a_colors:'p1',a_hello:'p2',a_animals:'p3',a_fruit:'p5',a_body:'p6',a_count:'p9'};
 const MOVES={wave:'El salla!',jump:'Zıpla!',clap:'Alkışla!',spin:'Dön!',stomp:'Ayaklarını vur!',fly:'Kollarını aç, uç!',swim:'Yüz!',touch:'Dokun!',shake:'Sallan!',stretch:'Uzan, gerin!',sleep:'Uyu!',hop:'Tek ayakla zıpla!'};
 const ACT_SONGS=[
+ {id:'a_yoga',unit:'',title:'Animal Yoga',tr:'Hayvan yogası',pic:'cat',yoga:1,lines:[
+  {t:'Be a tall tree. Stretch up high and breathe.',tr:'Uzun bir ağaç ol. Yukarı uzan ve nefes al.',pic:'tree',mv:'stretch'},
+  {t:'Be a bird. Open your wings and fly.',tr:'Kuş ol. Kanatlarını aç ve uç.',pic:'bird',mv:'fly'},
+  {t:'Be a frog. Squat down and hop!',tr:'Kurbağa ol. Çömel ve zıpla!',pic:'frog',mv:'hop'},
+  {t:'Be a fish. Swim slowly.',tr:'Balık ol. Yavaşça yüz.',pic:'fish',mv:'swim'},
+  {t:'Be a sleepy cat. Curl up and rest.',tr:'Uykulu bir kedi ol. Kıvrıl ve dinlen.',pic:'cat',mv:'sleep'}]},
+ {id:'a_calm',unit:'',title:'Calm Down Yoga',tr:'Sakinleşme yogası',pic:'balloon',yoga:1,lines:[
+  {t:'Breathe in like a balloon. Stretch up!',tr:'Balon gibi nefes al. Yukarı uzan!',pic:'balloon',mv:'stretch'},
+  {t:'Breathe out slowly. Touch your toes.',tr:'Yavaşça nefes ver. Ayak parmaklarına dokun.',pic:'foot',mv:'touch'},
+  {t:'Wave hello to the sun.',tr:'Güneşe el salla.',pic:'sun',mv:'wave'},
+  {t:'Shake out your hands. Shake, shake.',tr:'Ellerini silkele. Sallan sallan.',pic:'hand',mv:'shake'},
+  {t:'Close your eyes. You are calm.',tr:'Gözlerini kapat. Sakinsin.',pic:'moon',mv:'sleep'}]},
  {id:'a_snow',unit:'',title:'Snowy Day',tr:'Karlı gün',pic:'snowman',lines:[
   {t:'Snow is falling! Turn around!',tr:'Kar yağıyor! Dön bakalım!',pic:'snowflake',mv:'spin'},
   {t:'Brrr! Shake, shake, I am cold!',tr:'Brrr! Titre titre, üşüdüm!',pic:'coat',mv:'shake'},

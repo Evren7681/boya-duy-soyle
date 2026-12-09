@@ -1112,3 +1112,71 @@ html[data-motion=r] *,html[data-motion=r] *::before,html[data-motion=r] *::after
 .quest li button{flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:8px 6px;min-height:72px}
 .quest li button span{flex:none}
 .quest li button b{display:none}
+/* ebeveyn sihirbazı */
+.wz-dots{align-items:center;gap:8px;flex:1;margin:0 12px}
+.wz-bar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden;display:block}
+.wz-bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
+.wz-dots small{font-weight:700;opacity:.7}
+.wz-hi{background:var(--soft);border-radius:16px;padding:10px 12px;font-weight:700;margin:0 0 6px}
+.wz-cs{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.wz-cs.wz-is{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wz-c{background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 4px 0 var(--line);text-align:left;display:grid;gap:2px;border:3px solid transparent;color:inherit;font:inherit}
+.wz-c b{font-size:17px}.wz-c small{opacity:.75;font-size:13px}
+.wz-c.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,#fff)}
+.wz-c.sel b::after{content:' ✓';color:var(--acc)}
+.wz-is .wz-c{text-align:center;justify-items:center;padding:8px 4px}
+.wz-is .wz-c b{font-size:14px;line-height:1.15}
+.wz-ci{width:54px;height:54px;display:block}.wz-ci svg{width:100%;height:100%}
+.wz-seg{flex-wrap:wrap}
+.wz-plan{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.wz-plan li{background:var(--soft);border-radius:14px;padding:8px 12px;display:grid}
+.wz-plan li span{font-size:14px;opacity:.85}
+.wz-why{background:color-mix(in srgb,var(--ok) 15%,#fff);border-radius:14px;padding:8px 12px;font-size:14px}
+@media (min-width:700px){.wz-cs{grid-template-columns:1fr 1fr}.wz-cs.wz-is{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* yeni oyunlar: karşılaştır, topla, örüntü, duygu, yaşam alanı */
+.cg{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-content:center}
+.cg i{display:block}.cg i svg{width:100%;height:auto;display:block}
+.cg.ns i{width:30%}.cg.nm i{width:26%}.cg.nl i{width:19%}
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:12px;height:100%;align-items:stretch;padding:6px}
+.cmpb{background:#fff;border-radius:22px;box-shadow:0 5px 0 var(--line);padding:10px;display:grid;place-items:center;min-height:180px;border:4px solid transparent}
+.cmpb.ok{border-color:var(--ok)}
+.addq{display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;border-radius:22px;padding:10px;box-shadow:0 5px 0 var(--line)}
+.addq .cg{width:34%}.addq b{font-size:34px;font-weight:700}
+.addq .aq{min-width:40px;text-align:center;color:var(--acc)}
+.patq{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;background:#fff;border-radius:22px;padding:10px;box-shadow:0 5px 0 var(--line)}
+.patq i{display:block;aspect-ratio:1}.patq i svg{width:100%;height:100%}
+.patq i.q{border:4px dashed var(--acc);border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:30px;font-weight:700;color:var(--acc)}
+.pato .cd{width:min(26vw,110px);aspect-ratio:1;padding:6px}
+.fc{display:grid;justify-items:center;gap:2px}.fc svg{width:80%;height:auto}.fc b{min-height:1.2em;font-size:18px}
+.hab-a{display:grid;place-items:center;min-height:30%}
+.hab-p{width:min(36vw,150px);display:block;transition:transform .3s}.hab-p svg{width:100%;height:auto}
+.hab-z{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:10px}
+.hz{border-radius:20px;min-height:150px;box-shadow:0 5px 0 var(--line);display:grid;align-content:end;justify-items:center;padding:8px;color:#1d2a6b;border:4px solid transparent;position:relative}
+.hz b{font-size:22px}.hz small{font-weight:700;opacity:.8}
+.hz-sea{background:linear-gradient(#b3e5fc,#4fc3f7)}.hz-land{background:linear-gradient(#dcedc8,#9ccc65)}.hz-sky{background:linear-gradient(#e3f2fd,#90caf9)}
+.hz.ok{border-color:var(--ok)}.hz .hab-p{width:70%;position:absolute;top:8px}
+/* Senin için rafı */
+.foryou{margin:0 0 12px}
+.foryou h3{margin:4px 2px 8px;font-size:20px}
+.fy-l{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+.fy{flex:0 0 132px;scroll-snap-align:start;background:var(--card);border-radius:20px;box-shadow:0 5px 0 var(--line);padding:10px 8px;display:grid;justify-items:center;gap:2px;text-align:center;color:inherit;font:inherit;border:0}
+.fy-i{width:72px;height:72px;display:block}.fy-i svg{width:100%;height:100%}
+.fy b{font-size:15px;line-height:1.15}.fy small{font-size:12.5px;opacity:.75}
+.fy-p small{background:var(--acc);color:#fff;border-radius:99px;padding:1px 10px;opacity:1;font-weight:700}
+/* beceri haritası */
+.sk-l{display:grid;gap:8px}
+.sk{background:var(--soft);border-radius:14px;padding:6px 10px}
+.sk summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}
+.sk summary::-webkit-details-marker{display:none}
+.sk-i{width:40px;height:40px;flex:none}.sk-i svg{width:100%;height:100%}
+.sk-t{flex:1;display:grid;gap:2px}.sk-t small{font-size:12.5px;opacity:.8}
+.sk-b{height:8px;border-radius:99px;background:color-mix(in srgb,var(--line) 25%,#fff);overflow:hidden;display:block}.sk-b i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.sk p{margin:6px 0;font-size:14px}
+.sk-tip{background:color-mix(in srgb,var(--acc) 12%,#fff);border-radius:14px;padding:8px 12px;font-size:14px;margin:10px 0 0}
+.pl-c{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.pl-c button{background:var(--soft);border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;font-weight:700;color:inherit;border:3px solid transparent}
+.pl-c button.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,#fff)}
+.pl-c button.sel::before{content:'✓ ';color:var(--acc)}
+.cg{width:100%}.cmpb .cg.ns i{width:44%}.cmpb .cg.nm i{width:30%}.cmpb .cg.nl i{width:22%}
+.addq .cg.ns i{width:46%}.addq .cg.nm i{width:32%}
+.fc-w{min-height:1.3em;font-size:20px;font-weight:700;display:block}

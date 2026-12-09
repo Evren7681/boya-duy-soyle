@@ -6,7 +6,7 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   const on=()=>p.$eval('section.scr.on',e=>e.id);
   const gate=async()=>{const q=(await p.textContent('#gQ')).toLowerCase().split(/\s+/);for(const d of String(W[q[0]]*W[q[2]]))await p.click(`#gPad button[data-n="${d}"]`);await p.click('#gOk');await p.waitForTimeout(400)};
   const moved=async()=>await p.isVisible('#tlNext')||await p.isVisible('#tlQ');
-  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(300);
+  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');for(let k=0;k<5&&!(await p.$('#wzBody [data-m]'));k++)await p.click('#wzBody .wz-go');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(300);
   if(await p.isVisible('#awGo'))await p.click('#awGo');
   await p.click('#boboNew');await p.waitForTimeout(400);if(await on()!=='tale')fail('bölüm açılmadı');
   if(!await p.isVisible('#tlSkip'))fail('boyamadan geç düğmesi yok');await snap('a1-dugme');

@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const SH
   const errs=[];p.on('pageerror',e=>errs.push(e.message));const fail=m=>errs.push(m);const snap=async n=>{if(SHOT)await p.screenshot({path:`${SHOT}/${n}.png`})};
   await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={win:()=>win(),glv,run:()=>run,GAMES,show};}');r.fulfill({response:res,body:t})});
   const on=()=>p.$eval('section.scr.on',e=>e.id);
-  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="6"]');await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(400);
+  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="6"]');await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');for(let k=0;k<5&&!(await p.$('#wzBody [data-m]'));k++)await p.click('#wzBody .wz-go');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(400);
   if(await p.isVisible('#awGo'))await p.click('#awGo');
   if(!await p.isVisible('#toGames'))fail('ana sayfada oyun dünyası kartı yok');
   await p.click('#toGames');await p.waitForTimeout(300);if(await on()!=='games')fail('oyun dünyası açılmadı');

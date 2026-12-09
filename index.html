@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-09.18">
+<meta name="bds-build" content="2026-12-09.19">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -121,6 +121,7 @@
   <button class="hwcard" id="hwCard" hidden></button>
   <div class="duo"><button class="bobo-new" id="boboNew" hidden></button><button class="pathcard" id="pathCard" aria-label="Okul yolum"></button></div>
   <button class="gamescard" id="toGames" aria-label="Oyun dünyası"></button>
+  <div class="foryou" id="forYou" hidden></div>
   <div class="quest" id="quest"></div>
   <div class="fam">
     <button id="toTalk"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h26a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H18l-8 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#fff" stroke="#1d2a6b" stroke-width="3"/><path d="M26 22h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-2v6l-7-6h-5a4 4 0 0 1-4-4z" fill="#ff5a4e" stroke="#1d2a6b" stroke-width="3"/></svg><span><b>Birlikte konuşun</b><small id="talkSub">Bugünün 3 kelimesi</small></span></button>
@@ -498,6 +499,8 @@
   <div class="card ageprog" id="ageProg"></div>
   <p class="small" style="text-align:center"><a href="privacy.html" target="_blank" rel="noopener">Gizlilik politikası</a> · <a href="privacy.html#iletisim" target="_blank" rel="noopener">Destek ve iletişim</a></p>
   <div class="card wk" id="pWk"></div>
+  <div class="card sk-c" id="pSkill"></div>
+  <div class="card" id="pPlan"></div>
   <div class="card eve" id="pEve"></div>
   <div class="card">
     <h3 id="wkTitle">Bu hafta</h3>

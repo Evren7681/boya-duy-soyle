@@ -22,7 +22,7 @@ const keysOf=p=>[...p.svg.matchAll(/data-k="(\w+)"/g)].map(m=>m[1]);
 const svgOf=p=>`<svg viewBox="0 0 300 300" role="img" aria-label="${p.en}"><g fill="#fff" stroke="#1d2a6b" stroke-width="6" stroke-linejoin="round">${p.svg}</g></svg>`;
 const paintWith=(root,f)=>root.querySelectorAll('.r').forEach(r=>r.setAttribute('fill',(f||{})[r.dataset.k]||'#fff'));
 const defaultFill=p=>{let h=0;for(const ch of p.id)h=(h*31+ch.charCodeAt(0))%997;const f={};keysOf(p).forEach((k,i)=>f[k]=PAL[(h+i*3)%8].c);return Object.assign(f,NAT[p.id]||{})};
-const hasFill=p=>P.fills[p.id]&&Object.keys(P.fills[p.id]).length>=keysOf(p).length;
+const hasFill=p=>!!(P&&P.fills[p.id])&&Object.keys(P.fills[p.id]).length>=keysOf(p).length;
 const colorOf=p=>hasFill(p)?P.fills[p.id]:defaultFill(p);
 const paint=(root,p)=>paintWith(root,P.fills[p.id]);
 const paintC=(root,p)=>paintWith(root,colorOf(p));
@@ -211,25 +211,53 @@ $('suOk').onclick=()=>{
   profiles.push({id,name:name||('Çocuk '+(profiles.length+1)),age:suAge,av:suAv});S.set('profiles',profiles);
   const np=blankP();np.limit=AGE_LIMIT[suAge]||50;S.set('p_'+id,np);load(id);SFX.ok();show('home');
 };
-// =============== ilk giriş sihirbazı: kız/erkek → yaş → ad → oyun arkadaşı ===============
-let wz={i:0,g:'',age:0,lv:-1,name:'',m:''};
-function openWizard(){wz={i:0,g:'',age:0,lv:-1,name:'',m:''};show('wiz');wzRender()}
+// =============== ilk giriş sihirbazı (ebeveyn): kız/erkek → yaş → seviye → ad → hedef → ilgi → süre → plan → oyun arkadaşı ===============
+const GOALS=[['ing','İngilizce kelimeler','Günlük hayattan kelimeler, dinleme ve konuşma'],['okul','Okula destek','MEB ünite sırasıyla okul yolu'],['harf','Harfler ve sayılar','Harf sesleri, harf yazma, sayma ve matematik'],['boya','Boyama ve yaratıcılık','Boyayarak öğrenme, atölye ve albüm'],['deger','Değerler ve duygular','Duyguları tanıma, paylaşma, özür dileme'],['masal','Uyku öncesi masal','Sakin, sesli masallar ve Bobo dizisi']];
+const INTS=[['hayvan','Hayvanlar','cat',['pets','birds','farm','sea','bugs','wild']],['arac','Araçlar','car',['land','water','air','emergency']],['kraliyet',g=>g==='e'?'Prensler ve şövalyeler':'Prensesler','partyhat',['party','clothes','family']],['uzay','Uzay','rocket',['sky','explorers']],['dino','Dinozorlar','trex',['dino']],['muzik','Müzik ve dans','drum',['music']],['mutfak','Mutfak','cake',['fruits','veg','sweets','breakfast','meals','kitchen','drinks']],['doga','Doğa','tree',['plants','weather','beach']],['spor','Spor ve oyun','ball',['sports','toys']]];
+const intLabel=(x,g)=>typeof x[1]==='function'?x[1](g):x[1];
+const WZN=10;let wz={};
+function openWizard(){wz={i:0,g:'',age:0,lv:-1,name:'',m:'',goals:['ing'],ints:[],lim:0,rem:'',mic:micOn};show('wiz');wzRender()}
+const wzGo=(t='Devam',dis)=>`<div class="tools"><button class="btn big wz-go"${dis?' disabled':''}>${t}</button></div>`;
+const wzChip=(attr,id,on,ic,t,s)=>`<button class="wz-c${on?' sel':''}" data-${attr}="${id}" aria-pressed="${on}">${ic?`<span class="wz-ci">${svgOf(byId(ic)||PICS[0])}</span>`:''}<b>${t}</b>${s?`<small>${s}</small>`:''}</button>`;
+function wzPlan(){const nm=wz.name||'Çocuğunuz',G=wz.goals.map(g=>GOALS.find(x=>x[0]===g)).filter(Boolean),I=wz.ints.map(k=>INTS.find(x=>x[0]===k)).filter(Boolean);
+  const plan={ing:'Her gün 5–8 yeni İngilizce kelime, dinle-bul oyunları',okul:'Okul yolu: her hafta bir ünite, aralıklı tekrar',harf:'Harf sesleri, harf yazma ve sayı oyunları',boya:'Her gün bir boyama; boyadıkça kelimeyi duyar',deger:'Duygu oyunları ve değerler masalları',masal:'Akşamları sakin bir masal ya da Bobo bölümü'};
+  return `<h2>${esc(nm)} için plan hazır!</h2><p>Bu planı istediğiniz zaman ebeveyn panelinden değiştirebilirsiniz.</p>
+  <ul class="wz-plan"><li><b>Günde ${wz.lim} dakika</b><span>Süre dolunca nazikçe mola verilir.</span></li>${G.map(g=>`<li><b>${g[1]}</b><span>${plan[g[0]]}</span></li>`).join('')}${I.length?`<li><b>Sevdikleri</b><span>${I.map(x=>intLabel(x,wz.g)).join(', ')} resimleri ve oyunları öne çıkar.</span></li>`:''}${wz.rem?`<li><b>Hatırlatma ${wz.rem}</b><span>Her gün bu saatte kısa bir hatırlatma.</span></li>`:''}</ul>
+  <p class="wz-why"><b>Reklam yok.</b> Satın alma bağlantısı yok. Veriler bu cihazda kalır. Ebeveyn bölümleri matematik sorusuyla korunur.</p>
+  <p class="small">Devam ederek <a href="privacy.html" target="_blank" rel="noopener">gizlilik politikasını</a> kabul etmiş olursunuz.</p>${wzGo('Cihazı çocuğa verin: Oyun arkadaşını seçsin!')}`}
 function wzRender(){const st=wz.i;
-  $('wzDots').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('');
+  $('wzDots').innerHTML=`<span class="wz-bar"><i style="width:${Math.round((st+1)/WZN*100)}%"></i></span><small>${st+1}/${WZN}</small>`;
   $('wzBack').style.visibility=st||(profiles&&profiles.length)?'visible':'hidden';
   let h='';
-  if(st===0)h=`<h2>Çocuğunuz kız mı, erkek mi?</h2><p>Ona uygun bir oyun arkadaşı seçelim.</p><div class="wz-g"><button data-g="k">${avHtml('m3k2')}<b>Kız</b></button><button data-g="e">${avHtml('m3e2')}<b>Erkek</b></button></div>`;
+  if(st===0)h=`${profiles&&profiles.length?'':'<p class="wz-hi">Merhaba! Birkaç kısa soruyla çocuğunuza özel bir öğrenme planı hazırlayalım. (1 dakika)</p>'}<h2>Çocuğunuz kız mı, erkek mi?</h2><p>Ona uygun bir oyun arkadaşı ve karakterler seçelim.</p><div class="wz-g"><button data-g="k">${avHtml('m3k2')}<b>Kız</b></button><button data-g="e">${avHtml('m3e2')}<b>Erkek</b></button></div>`;
   else if(st===1)h=`<h2>Kaç yaşında?</h2><p>Resimler, oyunlar ve günlük süre yaşına göre ayarlanır.</p><div class="ages">${Object.entries(AGE).map(([k,a])=>`<button data-age="${k}"${+k===wz.age?' class="sel"':''}><b>${k}</b><span><strong>${a.label}</strong><br>${a.desc}</span></button>`).join('')}</div>`;
   else if(st===2)h=`<h2>İngilizcesi ne durumda?</h2><p>Okul yolu ve oyunların zorluğu buna göre ayarlanır. Sonra ayarlardan değiştirebilirsiniz.</p><div class="ages lvs">${LVL.map(([a,b],i)=>`<button data-lv="${i}"${i===wz.lv?' class="sel"':''}><b>${i+1}</b><span><strong>${a}</strong><br>${b}</span></button>`).join('')}</div>`;
   else if(st===3)h=`<h2>Adı ne?</h2><p>Oyun arkadaşı ona adıyla seslenecek.</p><input class="name" id="wzName" maxlength="14" autocomplete="off" placeholder="${wz.g==='k'?'Örneğin Ela':'Örneğin Can'}" value="${esc(wz.name)}"><div class="tools"><button class="btn big" id="wzNext">Devam</button></div>`;
+  else if(st===4)h=`<h2>${wz.name?esc(wz.name)+' için':'Çocuğunuz için'} neler istiyorsunuz?</h2><p>Birden fazla seçebilirsiniz. Ana sayfa ve günlük plan buna göre hazırlanır.</p><div class="wz-cs">${GOALS.map(([id,t,s])=>wzChip('goal',id,wz.goals.includes(id),'',t,s)).join('')}</div>${wzGo('Devam',!wz.goals.length)}`;
+  else if(st===5)h=`<h2>Neleri seviyor?</h2><p>Sevdiği konular öne çıkar. İsterseniz atlayabilirsiniz.</p><div class="wz-cs wz-is">${INTS.map(x=>wzChip('int',x[0],wz.ints.includes(x[0]),x[2],intLabel(x,wz.g))).join('')}</div>${wzGo(wz.ints.length?'Devam':'Atla')}`;
+  else if(st===6){const rec=AGE_LIMIT[wz.age]||40;h=`<h2>Günlük süre ve hatırlatma</h2><p>Önerilen süre ${wz.age} yaş için ${rec} dakika.</p>
+    <label class="f">Günlük oyun süresi</label><div class="seg wz-seg">${[15,20,30,40,50,60].map(m=>`<button data-lim="${m}"${m===wz.lim?' class="sel"':''}>${m} dk${m===rec?' ✓':''}</button>`).join('')}</div>
+    <label class="f">Günlük hatırlatma</label><div class="seg wz-seg">${[['','Kapalı'],['17:30','17:30'],['18:30','18:30'],['19:30','19:30']].map(([v,t])=>`<button data-rem="${v}"${v===wz.rem?' class="sel"':''}>${t}</button>`).join('')}</div>
+    <label class="f">Sesli oyunlar için mikrofon</label><div class="seg wz-seg"><button data-mic="1"${wz.mic?' class="sel"':''}>Kullanılsın</button><button data-mic="0"${wz.mic?'':' class="sel"'}>Kullanılmasın</button></div>
+    <p class="small">Mikrofon yalnızca çocuk "Sen söyle" düğmesine bastığında birkaç saniye açılır; uygulama ses kaydı saklamaz. Ses, cihazın konuşma tanıma hizmetinde (Google ya da Apple) işlenebilir. Cihaz ilk kullanımda ayrıca izin ister.</p>${wzGo()}`}
+  else if(st===7)h=wzPlan();
   else h=`<h2>${wz.name?esc(wz.name)+', oyun':'Oyun'} arkadaşını seç!</h2><p>Her gün seninle oynayacak.</p><div class="wz-m">${mascotsFor(wz.age,wz.g).map(m=>`<button data-m="${m.id}"${m.id===wz.m?' class="sel"':''}>${avHtml(m.id)}<b>${m.name}</b></button>`).join('')}</div><div class="err" id="wzErr"></div><div class="tools"><button class="btn big" id="wzOk"${wz.m?'':' disabled'}>Başlayalım!</button></div>`;
-  $('wzBody').innerHTML=h;if(st===3)setTimeout(()=>{try{$('wzName').focus()}catch(e){}},60)}
-$('wzBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SFX.tap();
-  if(b.dataset.g){wz.g=b.dataset.g;wz.m='';wz.i=1;wzRender()}
-  else if(b.dataset.age){wz.age=+b.dataset.age;wz.m='';wz.i=2;wzRender()}
-  else if(b.dataset.lv){wz.lv=+b.dataset.lv;wz.i=3;wzRender()}
+  $('wzBody').innerHTML=h;$('wzBody').scrollTop=0;try{window.scrollTo(0,0)}catch(e){}
+  $('wzBody').querySelectorAll('.wz-ci').forEach(s=>{const p=byId(s.parentNode.dataset.int?INTS.find(x=>x[0]===s.parentNode.dataset.int)[2]:'');if(p)paintC(s,p)});
+  if(st===3)setTimeout(()=>{try{$('wzName').focus()}catch(e){}},60)}
+const tog=(L,v)=>L.includes(v)?L.filter(x=>x!==v):L.concat(v);
+$('wzBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SFX.tap();const d=b.dataset;
+  if(d.g){wz.g=d.g;wz.m='';wz.i=1;wzRender()}
+  else if(d.age){wz.age=+d.age;wz.m='';wz.lim=AGE_LIMIT[wz.age]||40;wz.i=2;wzRender()}
+  else if(d.lv){wz.lv=+d.lv;wz.i=3;wzRender()}
   else if(b.id==='wzNext'){wz.name=$('wzName').value.trim().slice(0,14);wz.i=4;wzRender()}
-  else if(b.dataset.m){wz.m=b.dataset.m;sayTr(`Merhaba${wz.name?' '+wz.name:''}! Ben ${MSC(wz.m).name}.`);wzRender()}
+  else if(d.goal){wz.goals=tog(wz.goals,d.goal);wzRender()}
+  else if(d.int){wz.ints=tog(wz.ints,d.int);wzRender()}
+  else if(d.lim){wz.lim=+d.lim;wzRender()}
+  else if(d.rem!==undefined){wz.rem=d.rem;wzRender()}
+  else if(d.mic){wz.mic=d.mic==='1';wzRender()}
+  else if(b.classList.contains('wz-go')){wz.i++;wzRender()}
+  else if(d.m){wz.m=d.m;sayTr(`Merhaba${wz.name?' '+wz.name:''}! Ben ${MSC(wz.m).name}.`);wzRender()}
   else if(b.id==='wzOk')wzDone()});
 $('wzBody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='wzName'){e.preventDefault();$('wzNext').click()}});
 $('wzBack').onclick=()=>{SFX.tap();if(wz.i>0){wz.i--;wzRender()}else if(profiles&&profiles.length)show(P?'parent':'who')};
@@ -237,7 +265,10 @@ function wzDone(){profiles=profiles||[];
   if(profiles.length>=4){$('wzErr').textContent='En fazla 4 profil oluşturabilirsiniz.';return}
   const id='p'+Date.now().toString(36);
   profiles.push({id,name:wz.name||('Çocuk '+(profiles.length+1)),age:wz.age,av:wz.m,g:wz.g,m:wz.m,lv:Math.max(0,wz.lv)});S.set('profiles',profiles);
-  const np=blankP();np.limit=AGE_LIMIT[wz.age]||50;S.set('p_'+id,np);load(id);SFX.ok();show('home')}
+  const np=blankP();np.limit=wz.lim||AGE_LIMIT[wz.age]||50;np.limitCustom=np.limit!==AGE_LIMIT[wz.age];np.goals=wz.goals.slice();np.ints=wz.ints.slice();S.set('p_'+id,np);
+  if(wz.mic!==micOn){micOn=wz.mic;S.set('mic',micOn)}
+  if(wz.rem!==(UI.rem||'')){UI.rem=wz.rem;saveUI();try{remApply()}catch(e){}}
+  load(id);SFX.ok();show('home')}
 function renderKidSw(){const el=$('kidSw');if(!el)return;const o=(profiles||[]).filter(x=>x.id!==(prof()||{}).id);el.hidden=!o.length;
   el.innerHTML=o.length?`<small>Kardeşe geç</small>`+o.slice(0,4).map(x=>`<button data-pid="${x.id}" aria-label="${esc(x.name||'Çocuk')} profiline geç">${avHtml(x.av)}<span>${esc(x.name||'')}</span></button>`).join(''):''}
 $('kidSw').addEventListener('click',e=>{const b=e.target.closest('[data-pid]');if(!b)return;load(b.dataset.pid);SFX.ok();const p=prof();if(p.name)say('Hello, '+p.name+'!');show('home');toast(`${p.name||'Profil'} oynuyor`)});
@@ -273,7 +304,7 @@ function renderHome(){
   $('meName').textContent=p.name?`Merhaba ${p.name}!`:'Merhaba!';
   $('ageTag').textContent=cfg().label+' · Boya, dinle, söyle!';
   $('starN').textContent=P.stars;
-  renderQuest();
+  renderQuest();renderForYou();
   applyAgeLook();fixTheme();renderAgeWorld();hwTake();renderBuddy();renderBoboBanner();renderHwCard();renderPathCard();buddyHello();
   ['talk','voice','hunt','duel'].forEach(k=>{const el=$('to'+k[0].toUpperCase()+k.slice(1));if(el)el.hidden=!AP().fam.includes(k)});
   const th=THEMES.find(t=>t.id===P.theme),grp=GROUPS.find(g=>g.id===th.g);
@@ -543,23 +574,29 @@ function listenLock(host,speak,txt){const t=++lkTok;if(!host)return;host.classLi
   try{speak(done)}catch(e){done()}setTimeout(done,Math.min(9000,1600+String(txt||'').length*65))}
 const glv=g=>((P&&P.glv)||{})[g]||1;
 const GDEF={
- bpop:{tr:'Kelime balonları',en:'Word balloons',ic:'balloon',lv:1,nw:1,d:'Dinle, doğru resmin balonunu patlat'},
- feed:{get tr(){return ROY().tr+' acıktı'},get en(){return 'Feed the '+ROY().en},ic:'banana',lv:1,nw:1,get d(){return ROY().tr+' ne istiyor? Dinle ve ver'}},
- paint:{tr:'Boya bakalım',en:'Colour it',ic:'crayons',lv:1,nw:1,d:'Rengi dinle, resmi o renge boya'},
- count:{tr:'Kaç tane?',en:'How many?',ic:'apple',lv:1,nw:1,d:'Dokunarak say, sayıyı bul'},
- odd:{tr:'Hangisi farklı?',en:'Odd one out',ic:'frog',lv:1,nw:1,d:'Gruba uymayanı bul'},
- bubble:{tr:'Harf baloncukları',en:'Letter bubbles',ic:'fish',lv:1,nw:1,d:'Harfi dinle, baloncuğu patlat'},
- where:{tr:'Nerede?',en:'Where is it?',ic:'cat',lv:1,nw:1,d:'on, under, in: yeri bul'},
- balloons:{tr:'Renk balonları',en:'Colour balloons',ic:'balloon'},
- stars:{tr:'Yıldız say',en:'Count the stars',ic:'star'},
- find:{tr:'Bul bakalım',en:'Find it',ic:'dog'},
- memory:{tr:'Hafıza kartları',en:'Memory',ic:'rabbit'},
- shapes:{tr:'Şekil bul',en:'Shapes',ic:'circle'},
- letter:{tr:'İlk harf',en:'First letter',ic:'bird'},
- trace:{tr:'Harf çiz',en:'Trace',ic:'pencil'},
- spell:{tr:'Kelime yap',en:'Spell it',ic:'duck'},
- read:{tr:'Oku ve bul',en:'Read it',ic:'book'},
- speak:{tr:'Konuş bakalım',en:'Say it',ic:'ear'}};
+ bpop:{cat:'ing',tr:'Kelime balonları',en:'Word balloons',ic:'balloon',lv:1,nw:1,d:'Dinle, doğru resmin balonunu patlat'},
+ feed:{cat:'ing',get tr(){return ROY().tr+' acıktı'},get en(){return 'Feed the '+ROY().en},ic:'banana',lv:1,nw:1,get d(){return ROY().tr+' ne istiyor? Dinle ve ver'}},
+ paint:{cat:'ing',tr:'Boya bakalım',en:'Colour it',ic:'crayons',lv:1,nw:1,d:'Rengi dinle, resmi o renge boya'},
+ count:{cat:'mat',tr:'Kaç tane?',en:'How many?',ic:'apple',lv:1,nw:1,d:'Dokunarak say, sayıyı bul'},
+ odd:{cat:'mat',tr:'Hangisi farklı?',en:'Odd one out',ic:'frog',lv:1,nw:1,d:'Gruba uymayanı bul'},
+ bubble:{cat:'harf',tr:'Harf baloncukları',en:'Letter bubbles',ic:'fish',lv:1,nw:1,d:'Harfi dinle, baloncuğu patlat'},
+ where:{cat:'ing',tr:'Nerede?',en:'Where is it?',ic:'cat',lv:1,nw:1,d:'on, under, in: yeri bul'},
+ balloons:{cat:'ing',tr:'Renk balonları',en:'Colour balloons',ic:'balloon'},
+ stars:{cat:'mat',tr:'Yıldız say',en:'Count the stars',ic:'star'},
+ find:{cat:'ing',tr:'Bul bakalım',en:'Find it',ic:'dog'},
+ memory:{cat:'ing',tr:'Hafıza kartları',en:'Memory',ic:'hare'},
+ shapes:{cat:'mat',tr:'Şekil bul',en:'Shapes',ic:'circle'},
+ letter:{cat:'harf',tr:'İlk harf',en:'First letter',ic:'bird'},
+ trace:{cat:'harf',tr:'Harf çiz',en:'Trace',ic:'pencil'},
+ spell:{cat:'harf',tr:'Kelime yap',en:'Spell it',ic:'duck'},
+ read:{cat:'harf',tr:'Oku ve bul',en:'Read it',ic:'book'},
+ speak:{cat:'ing',tr:'Konuş bakalım',en:'Say it',ic:'ear'},
+ more:{cat:'mat',tr:'Hangisi çok?',en:'More or fewer',ic:'cherry',lv:1,nw:1,d:'İki grubu karşılaştır'},
+ add:{cat:'mat',tr:'Topla bakalım',en:'Add them up',ic:'strawberry',lv:1,nw:1,d:'Resimlerle toplama'},
+ pattern:{cat:'mat',tr:'Sıradaki ne?',en:'What comes next?',ic:'triangle',lv:1,nw:1,d:'Örüntüyü tamamla'},
+ feel:{cat:'duygu',tr:'Duygular',en:'Feelings',ic:'heart',lv:1,nw:1,d:'Mutlu, üzgün, kızgın... duyguyu bul'},
+ habitat:{cat:'bilim',tr:'Nerede yaşar?',en:'Where do they live?',ic:'whale',lv:1,nw:1,d:'Hayvanı evine götür: deniz, kara, gökyüzü'}};
+const GCAT=[['ing','İngilizce kelimeler'],['harf','Harfler ve okuma'],['mat','Sayılar ve düşünme'],['duygu','Duygular'],['bilim','Bilim ve dünya']];
 const starPath=()=>starP(20,21,18,7.5);
 function runBar(){const el=$('fRun');if(!el)return;el.hidden=!run;if(!run){el.innerHTML='';return}
   el.innerHTML=Array.from({length:run.need},(_,i)=>`<i class="${i<run.n?'on':''}${i===run.n-1&&run.pop?' pop':''}"><svg viewBox="0 0 40 40"><path d="${starPath()}"/></svg></i>`).join('')+(run.g&&GDEF[run.g]&&GDEF[run.g].lv?`<small>Seviye ${glv(run.g)}</small>`:'')}
@@ -571,7 +608,7 @@ function nextRound(){if(!run||scr!=='fun')return;run.pop=false;runBar();let k=ru
   GAMES[k]()}
 function surprise(){startRun(null,{from:'surprise'})}
 const PRAISE=['Harika!','Süper!','Aferin!','Bravo!','Muhteşem!'];
-function roundWin(opts){stopGame();run.n++;run.pop=true;runBar();SFX.star();
+function roundWin(opts){stopGame();if(last){P.gw=P.gw||{};P.gw[last]=(P.gw[last]||0)+1;save()}run.n++;run.pop=true;runBar();SFX.star();
   const A=$('arena');if(A)A.insertAdjacentHTML('beforeend',`<div class="rw"><svg viewBox="0 0 40 40"><path d="${starPath()}"/></svg><b>${PRAISE[run.n%PRAISE.length]}</b><span>${run.n} / ${run.need}</span></div>`);
   if(run.n>=run.need){const r=run;
     setTimeout(()=>{run=null;runBar();celebrate(()=>{winShow(opts);if(r.g&&GDEF[r.g]&&GDEF[r.g].lv){P.glv=P.glv||{};const l=glv(r.g);if(l<3){P.glv[r.g]=l+1;save();setTimeout(()=>toast(`Yeni seviye açıldı: Seviye ${l+1}!`),900)}}})},1100);return}
@@ -678,6 +715,60 @@ function whereGame(){const lv=glv('where'),ks=[['on','under'],['on','under','nex
 function gpickGame(){const pool=gPool(),o=Math.min(4,cfg().o),t=pic&&pool.includes(pic)?pic:shuf(pool)[0];const opts=shuf([t,...pickN(pool,o-1,t)]);
   setQ('Bul bakalım!',`Which one is the ${t.en}?`,`Hangisi ${t.tr}?`);picks(opts,t,()=>say(`Yes! The ${t.en}!`),o===4?2:o)}
 Object.assign(GAMES,{bpop:bpopGame,feed:feedGame,paint:paintGame,count:countGame,odd:oddGame,bubble:bubbleGame,where:whereGame,gpick:gpickGame});
+
+// ===== Sayılar ve düşünme, duygular, bilim =====
+const CNT_TH=['fruits','veg','pets','farm','toys','sweets','birds','sea','bugs','wild','sports'];
+const cntPics=()=>{const ok=p=>CNT_TH.includes(p.th);const L=gPool().filter(ok);return L.length>=3?L:agePics().filter(ok)};
+const grpHtml=(p,n,cls='')=>`<span class="cg ${cls} n${n>6?'l':n>3?'m':'s'}">${[...Array(n)].map(()=>`<i>${svgOf(p)}</i>`).join('')}</span>`;
+// Hangisi çok? (3. seviyede "fewer" de sorulur)
+function moreGame(){const lv=glv('more'),mx=[4,6,10][lv-1],p=shuf(cntPics())[0];let x=1+Math.floor(Math.random()*mx),y;do{y=1+Math.floor(Math.random()*mx)}while(y===x||(lv===1&&Math.abs(x-y)<2));
+  const few=lv===3&&Math.random()<.5,ans=few?(x<y?0:1):(x>y?0:1),pl=plur(p.en);
+  setQ('Hangisi çok?',few?`Which has fewer ${pl}?`:`Which has more ${pl}?`,few?`Hangisinde daha az ${p.tr} var?`:`Hangisinde daha çok ${p.tr} var?`);
+  const A=arena('plain cmp');A.innerHTML=`<div class="cmp2">${[x,y].map((n,i)=>`<button class="cmpb" data-i="${i}" aria-label="${n}">${grpHtml(p,n)}</button>`).join('')}</div>`;
+  A.querySelectorAll('.cg i').forEach(s=>paintC(s,p));let ok=false,wrong=false;
+  A.onclick=e=>{const b=e.target.closest('.cmpb');if(!b||ok)return;
+    if(+b.dataset.i===ans){ok=true;b.classList.add('ok');SFX.ok();if(!wrong)learn(p.id);const n=[x,y][ans];say(`Yes! ${cap(NUM[n-1])} ${n===1?p.en:pl}. ${few?'Fewer':'More'}!`);setTimeout(win,2000)}
+    else{if(!wrong){wrong=true;missed(p.id)}shake(b);SFX.no();say(few?'Look again. Fewer means less.':'Look again. More means a lot!')}}}
+// Topla bakalım
+function addGame(){const lv=glv('add'),mx=[3,5,10][lv-1],p=shuf(cntPics())[0];const s=2+Math.floor(Math.random()*(mx-1)),x=1+Math.floor(Math.random()*(s-1)),y=s-x;
+  const nums=[s,...shuf([...Array(mx+1)].map((_,i)=>i+1).filter(v=>v!==s&&v<=mx+1)).slice(0,2)].sort((u,v)=>u-v),pl=plur(p.en);
+  setQ('Topla bakalım',`${cap(NUM[x-1])} plus ${NUM[y-1]} is…?`,`${x} ${p.tr} ve ${y} ${p.tr} daha. Hepsi kaç tane?`);
+  const A=arena('plain add');A.innerHTML=`<div class="addq">${grpHtml(p,x,'a')}<b>+</b>${grpHtml(p,y,'b')}<b>=</b><b class="aq">?</b></div><div class="tiles">${nums.map(v=>`<button class="tile num" data-n="${v}">${v}</button>`).join('')}</div>`;
+  A.querySelectorAll('.cg i').forEach(t=>paintC(t,p));let ok=false,wrong=false;
+  A.onclick=e=>{const b=e.target.closest('.num');if(!b||ok)return;
+    if(+b.dataset.n===s){ok=true;b.classList.add('ok');A.querySelector(".aq").textContent=s;SFX.ok();if(!wrong)learn(p.id);say(`Yes! ${cap(NUM[x-1])} plus ${NUM[y-1]} is ${NUM[s-1]}!`);setTimeout(win,2200)}
+    else{if(!wrong){wrong=true;missed(p.id)}shake(b);SFX.no();say('Count them all together!')}}}
+// Sıradaki ne? örüntü
+function patternGame(){const lv=glv('pattern'),src=agePics().filter(p=>p.th==='shapes'||p.th==='fruits'||p.th==='pets');const P3=shuf(src.length>=4?src:cntPics()).slice(0,4);
+  const pat=[[0,1],[0,1,2],[0,0,1]][lv-1],len=lv===1?5:lv===2?5:5,seq=[...Array(len+1)].map((_,i)=>P3[pat[i%pat.length]]),ans=seq[len];
+  const opts=shuf([ans,...shuf(P3.filter(p=>p!==ans)).slice(0,2)]);
+  setQ('Sıradaki ne?','What comes next?','Sırayı takip et. Sonra hangisi gelir?');
+  const A=arena('plain pat');A.innerHTML=`<div class="patq">${seq.slice(0,len).map(p=>`<i>${svgOf(p)}</i>`).join('')}<i class="q">?</i></div><div class="tiles pato">${opts.map(p=>`<button class="cd up" data-id="${p.id}" aria-label="${p.en}">${svgOf(p)}</button>`).join('')}</div>`;
+  A.querySelectorAll('.patq i:not(.q)').forEach((s,i)=>paintC(s,seq[i]));A.querySelectorAll('.pato .cd').forEach(b=>paintC(b,byId(b.dataset.id)));let ok=false,wrong=false;
+  A.onclick=e=>{const b=e.target.closest('.cd');if(!b||ok)return;
+    if(b.dataset.id===ans.id){ok=true;b.classList.add('got');const q=A.querySelector('.patq .q');q.classList.remove('q');q.innerHTML=svgOf(ans);paintC(q,ans);SFX.ok();if(!wrong)learn(ans.id);say(`Yes! ${seq.map(p=>p.en).join(', ')}!`);setTimeout(win,2600)}
+    else{if(!wrong){wrong=true;missed(ans.id)}shake(b);SFX.no();say('Look at the pattern again.')}}}
+// Duygular
+const FEELQ=[['happy','mutlu','Doğum günün kutlanıyor ve en sevdiğin pasta geldi.'],['sad','üzgün','Balonun uçup gitti ve geri gelmedi.'],['angry','kızgın','Biri kulene çarpıp yıktı ve özür dilemedi.'],['scared','korkmuş','Gece birden gök gürledi: güm!'],['surprised','şaşkın','Kutuyu açtın, içinden zıplayan bir oyuncak çıktı!'],['sleepy','uykulu','Bütün gün parkta oynadın, akşam oldu.']];
+const faceSvg=id=>faceSVG(FEELS.find(f=>f.id===id));
+function feelGame(){const lv=glv('feel'),o=[2,3,4][lv-1],F=shuf(FEELQ).slice(0,o),t=F[0];
+  if(lv===3)setQ('Duygular','How do you feel?',t[2]+' Nasıl hissedersin?',t[2]+' Nasıl hissedersin?');
+  else setQ('Duygular',`Show me ${t[0]}!`,`Hangisi ${t[1]}? (${t[0]})`);
+  const A=arena('cards',o===4?2:o);A.innerHTML=shuf(F).map(f=>`<button class="cd up fc" data-f="${f[0]}" aria-label="${f[0]}">${faceSvg(f[0])}<span class="fc-w" lang="en">${lv===1?f[0]:''}</span></button>`).join('');let ok=false,wrong=false;
+  A.onclick=e=>{const b=e.target.closest('.fc');if(!b||ok)return;
+    if(b.dataset.f===t[0]){ok=true;b.classList.add('got');b.querySelector('.fc-w').textContent=t[0];SFX.ok();say(`Yes! ${cap(t[0])}! I feel ${t[0]}.`);setTimeout(win,2000)}
+    else{wrong=true;shake(b);SFX.no();say(`That is ${b.dataset.f}. Find ${t[0]}.`)}}}
+// Nerede yaşar? deniz / kara / gökyüzü
+const HAB={sea:['fish','whale','dolphin','octopus','crab','starfish','jellyfish','seahorse'],land:['cat','dog','cow','horse','lion','elephant','giraffe','monkey','zebra','sheep','pig','fox','bear','hare','goat'],sky:['bird','owl','parrot','eagle','butterfly','bee','dragonfly']};
+const HABT={sea:['sea','denizde'],land:['land','karada'],sky:['sky','gökyüzünde']};
+function habitatGame(){const lv=glv('habitat'),Z=lv===1?['land','sea']:['land','sea','sky'];const z=shuf(Z)[0],p=byId(shuf(HAB[z].filter(byId))[0]);
+  setQ('Nerede yaşar?',`Where does the ${p.en} live?`,`${cap(p.tr)} nerede yaşar?`);
+  const A=arena('plain hab');A.innerHTML=`<div class="hab-a"><span class="hab-p">${svgOf(p)}</span></div><div class="hab-z">${Z.map(k=>`<button class="hz hz-${k}" data-z="${k}"><b lang="en">${HABT[k][0]}</b><small>${HABT[k][1]}</small></button>`).join('')}</div>`;
+  paintC(A.querySelector('.hab-p'),p);let ok=false,wrong=false;
+  A.onclick=e=>{const b=e.target.closest('.hz');if(!b||ok)return;
+    if(b.dataset.z===z){ok=true;b.classList.add('ok');const s=A.querySelector('.hab-p');b.appendChild(s);s.classList.add('in');SFX.ok();if(!wrong)learn(p.id);say(`Yes! The ${p.en} lives ${z==='sky'?'in the sky':z==='sea'?'in the sea':'on land'}!`);setTimeout(win,2000)}
+    else{if(!wrong){wrong=true;missed(p.id)}shake(b);SFX.no();say(`Hmm. Can the ${p.en} live there?`)}}}
+Object.assign(GAMES,{more:moreGame,add:addGame,pattern:patternGame,feel:feelGame,habitat:habitatGame});
 
 // ---- konuş bakalım ----
 const lev=(a,b)=>{const m=[...Array(b.length+1)].map((_,i)=>i);for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
@@ -998,7 +1089,7 @@ function renderParent(){
   {const A=AP();$('ageProg').innerHTML=`<h3>${age()} yaş programı · ${A.world} <small>(${A.months})</small></h3><p class="small" style="margin:0 0 6px">Bu yaşın odağı: <b>${A.focus}</b></p><div class="goals">${A.goals.map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div><h3 style="margin-top:10px">Uygulama bu yaşta neyi değiştiriyor?</h3><ul class="small">${A.changes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="small" style="opacity:.75">Yaş bantları MEB okul öncesi programının 36–48, 48–60 ve 60–72 ay ayrımını izler. Her çocuk kendi hızında gelişir; yaşı panelden ya da ana ekrandan değiştirebilirsiniz.</p>`}
   $('pProfs').innerHTML=profiles.map(x=>`<button class="pr${x.id===pid?' cur':''}" data-pid="${x.id}">${avHtml(x.av)}<b>${esc(x.name||'Çocuk')}</b><span>${AGE[x.age].label}</span></button>`).join('');
   $('pDel').hidden=profiles.length<2;$('pAdd').hidden=profiles.length>=4;
-  renderWeek();$('wkTitle').textContent=`${p.name||'Çocuğunuz'} · son 7 gün`;
+  renderWeekAll();$('wkTitle').textContent=`${p.name||'Çocuğunuz'} · son 7 gün`;
   const words=[...new Set(w.flatMap(d=>d.v.words))];
   $('pWords').textContent=words.length;$('pWins').textContent=w.reduce((s,d)=>s+d.v.wins,0);$('pDone').textContent=w.reduce((s,d)=>s+d.v.col,0);
   $('pStreak').textContent=P.garden||0;$('pUnitsH').innerHTML=age()<7?'Kelime yolu <small style="font-weight:600;opacity:.7">(okul öncesi)</small>':'Okul yolu <small style="font-weight:600;opacity:.7">(MEB 2. sınıf İngilizce üniteleri)</small>';$('pUnits').innerHTML=UL().map(u=>`<li class="${uSt()[u.id]?'ok':''}"><b>${u.no}. ${esc(u.en)} <small>${esc(u.tr)}</small></b><span class="bar"><i style="width:${uProg(u)/u.words.length*100}%"></i></span><span>${uProg(u)}/${u.words.length} kelime gördü · ${uMast(u)} kelimeyi öğrendi${uSt()[u.id]?' · ünite bitti ✓':''}</span></li>`).join('');$('pEve').innerHTML=eveningCard();
@@ -2237,6 +2328,10 @@ function weekReport(){const a=weekRange(0),b=weekRange(7),sum=(L,f)=>L.reduce((s
   return{min:Math.round(sum(a,'sec')/60),pmin:Math.round(sum(b,'sec')/60),days:a.filter(d=>d.sec>60).length,words:[...new Set(a.flatMap(d=>d.words||[]))],pw:[...new Set(b.flatMap(d=>d.words||[]))].length,
     wins:sum(a,'wins'),col:sum(a,'col'),pr:Object.values(P.pron||{}).filter(x=>x>=3).length,lv:Object.values(P.glv||{}).reduce((s,x)=>s+x-1,0)}}
 function weekText(){const r=weekReport(),n=(prof()||{}).name||'Çocuğunuz';return r.days?`${n} bu hafta ${r.days} gün oynadı, ${r.words.length} yeni kelimeyle tanıştı ve ${r.wins} oyun kazandı.`:`${n} bu hafta henüz oynamadı. Birlikte 10 dakika boyamaya ne dersiniz?`}
+function renderWeekAll(){renderWeek();renderSkills();renderPlanEd()}
+function renderPlanEd(){const el=$('pPlan');if(!el||!P)return;const g=(prof()||{}).g,G=P.goals||[],I=P.ints||[];
+  el.innerHTML=`<h3>Öğrenme planı</h3><p class="small" style="margin:0 0 6px">Ana sayfadaki "Senin için" rafı bu seçimlere göre hazırlanır.</p><label class="f">Hedefler</label><div class="pl-c">${GOALS.map(([id,t])=>`<button data-pg="${id}" class="${G.includes(id)?'sel':''}" aria-pressed="${G.includes(id)}">${t}</button>`).join('')}</div><label class="f">İlgi alanları</label><div class="pl-c">${INTS.map(x=>`<button data-pi="${x[0]}" class="${I.includes(x[0])?'sel':''}" aria-pressed="${I.includes(x[0])}">${intLabel(x,g)}</button>`).join('')}</div>`}
+$('pPlan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!P)return;SFX.tap();if(b.dataset.pg)P.goals=tog(P.goals||[],b.dataset.pg);else if(b.dataset.pi)P.ints=tog(P.ints||[],b.dataset.pi);else return;save();renderPlanEd()});
 function renderWeek(){const el=$('pWk');if(!el||!P)return;const r=weekReport(),d=r.min-r.pmin,ws=r.words.map(byId).filter(Boolean).slice(0,10);
   el.innerHTML=`<h3>Haftalık rapor</h3><p style="margin:2px 0 8px"><b>${esc(weekText())}</b></p>
   <div class="wk-g"><div><b>${r.min} dk</b><span>bu hafta${r.pmin||r.min?` · geçen hafta ${r.pmin} dk`:''}${d?` <em class="${d>0?'up':'dn'}">${d>0?'▲':'▼'} ${Math.abs(d)}</em>`:''}</span></div><div><b>${r.words.length}</b><span>yeni kelime${r.pw?` · geçen hafta ${r.pw}`:''}</span></div><div><b>${r.col}</b><span>boyanan resim</span></div><div><b>${r.pr}</b><span>kelimeyi kusursuz söyledi</span></div></div>
@@ -2260,14 +2355,48 @@ $('sIcs').onclick=()=>{const [h,m]=(UI.rem||'18:30').split(':'),d=new Date(),p=n
   const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='boya-duy-soyle-hatirlatma.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Takvim dosyası indirildi; açıp kaydedin')};
 
 // =============== oyun dünyası ===============
-function renderGames(){const L=cfg().g.filter(g=>GDEF[g]&&GAMES[g]),nw=L.filter(g=>GDEF[g].nw),old=L.filter(g=>!GDEF[g].nw);
+function renderGames(){const L=cfg().g.filter(g=>GDEF[g]&&GAMES[g]);
   const card=g=>{const d=GDEF[g],l=glv(g);return `<button data-gm="${g}"><span class="gm-i">${svgOf(byId(d.ic)||PICS[0])}</span><b>${d.tr}</b><small lang="en">${d.en}</small>${d.lv?`<span class="gm-lv" aria-label="Seviye ${l}">${[1,2,3].map(i=>`<i class="${i<=l?'on':''}">★</i>`).join('')}</span>`:''}${d.nw?'<em>Yeni</em>':''}</button>`};
-  $('gmList').innerHTML=(nw.length?`<h3>Yeni oyunlar <small>3 seviye</small></h3><div class="gm-g">${nw.map(card).join('')}</div>`:'')+`<h3>Diğer oyunlar</h3><div class="gm-g">${old.map(card).join('')}</div>`;
+  $('gmList').innerHTML=GCAT.map(([c,t])=>{const G=L.filter(g=>(GDEF[g].cat||'ing')===c).sort((x,y)=>(GDEF[y].nw?1:0)-(GDEF[x].nw?1:0));return G.length?`<h3>${t} <small>${G.length} oyun</small></h3><div class="gm-g">${G.map(card).join('')}</div>`:''}).join('');
   $('gmList').querySelectorAll('[data-gm]').forEach(b=>paintC(b.querySelector('.gm-i'),byId(GDEF[b.dataset.gm].ic)||PICS[0]))}
 RENDER.games=renderGames;
 $('gmList').addEventListener('click',e=>{const b=e.target.closest('[data-gm]');if(!b)return;SFX.tap();startRun(b.dataset.gm,{from:'hub'})});
 $('gmMix').onclick=()=>{SFX.tap();surprise()};
 $('toGames').onclick=()=>{SFX.tap();show('games')};
+// ---- Senin için: hedef ve ilgi alanlarına göre kişisel raf ----
+const GOAL_GO={ing:{t:'Kelime oyunu',s:'5 görevlik tur',ic:'balloon',go:()=>startRun(null,{from:'foryou',games:['bpop','feed','gpick','paint'].filter(g=>GAMES[g]&&cfg().g.concat('gpick').includes(g)),pool:fyPool().map(p=>p.id)})},
+ okul:{t:age()<7?'Kelime yolum':'Okul yolum',s:'Sıradaki adım',ic:'backpack',go:()=>show('path')},
+ harf:{t:'Harfler ve sayılar',s:'Harf ve sayı oyunları',ic:'pencil',go:()=>startRun(null,{from:'foryou',games:['bubble','letter','trace','count','add','more','pattern'].filter(g=>GAMES[g]&&cfg().g.includes(g))})},
+ boya:{t:'Atölye',s:'Serbest boyama',ic:'crayons',go:()=>tabGo('atelier')},
+ deger:{t:'Duygular',s:'Duygu oyunu ve değerler',ic:'heart',go:()=>GAMES.feel&&cfg().g.includes('feel')?startRun('feel',{from:'foryou'}):tabGo('values')},
+ masal:{t:'Masal zamanı',s:'Sesli masallar',ic:'moon',go:()=>tabGo('tales')}};
+const tabGo=t=>{const b=document.querySelector(`[data-tab="${t}"]`);if(b)b.click();else show(t)};
+function fyPool(){const I=(P.ints||[]).map(k=>INTS.find(x=>x[0]===k)).filter(Boolean),th=I.flatMap(x=>x[3]);const L=agePics().filter(p=>th.includes(p.th));return L.length>=4?L:[]}
+function renderForYou(){const el=$('forYou');if(!el||!P)return;const G=(P.goals||[]).filter(g=>GOAL_GO[g]),pool=fyPool();
+  if(!G.length&&!pool.length){el.hidden=true;el.innerHTML='';return}el.hidden=false;
+  const paint=shuf(pool.filter(p=>!hasFill(p))).slice(0,3);
+  el.innerHTML=`<h3>Senin için</h3><div class="fy-l">${G.map(g=>{const d=GOAL_GO[g];return `<button class="fy fy-g" data-fy="${g}"><span class="fy-i">${svgOf(byId(d.ic)||PICS[0])}</span><b>${d.t}</b><small>${d.s}</small></button>`}).join('')}${paint.map(p=>`<button class="fy fy-p" data-fp="${p.id}"><span class="fy-i">${svgOf(p)}</span><b lang="en">${esc(p.en)}</b><small>Boya</small></button>`).join('')}</div>`;
+  el.querySelectorAll('.fy-g .fy-i').forEach(s=>paintC(s,byId(GOAL_GO[s.parentNode.dataset.fy].ic)||PICS[0]))}
+$('forYou').addEventListener('click',e=>{const b=e.target.closest('.fy');if(!b)return;SFX.tap();if(b.dataset.fp)openPic(b.dataset.fp);else{try{GOAL_GO[b.dataset.fy].go()}catch(x){show('games')}}});
+
+// ---- Ebeveyn: beceri haritası, gelişim adımları ve evde öneriler ----
+const SKILLS=[
+ {id:'kel',t:'Kelime bilgisi',ic:'book',pts:()=>(P.learned||[]).length*2,next:['İlk 10 kelimeyi öğrenmek','Renkleri ve hayvanları İngilizce söylemek','Bir ünitedeki tüm kelimeleri tanımak','Kelimeleri farklı günlerde hatırlamak','Kelimelerle kısa cümle kurmak'],ev:'Evde gördüğünüz nesneleri İngilizce sorun: "What is this?" Doğru söyleyince alkışlayın.'},
+ {id:'din',t:'Dinleme ve konuşma',ic:'ear',pts:()=>cw('ing')+Object.keys(P.pron||{}).length*2,next:['Dinleyip doğru resmi bulmak','Kısa komutları anlamak (Show me…)','Kelimeyi yüksek sesle tekrar etmek','Telaffuzda 2 yıldız almak','Basit soruya cevap vermek'],ev:'Arabada ya da yemekte bir İngilizce şarkıyı birlikte söyleyin; çocuk hareketleri yapsın.'},
+ {id:'harf',t:'Harfler ve okuma',ic:'pencil',pts:()=>cw('harf'),next:['Harfleri tanımak','Harf seslerini duymak','Kelimenin ilk harfini bulmak','Harfi çizerek yazmak','Kısa kelime okumak'],ev:'Tabelalarda ve kitap kapaklarında tanıdığı harfleri birlikte avlayın.'},
+ {id:'mat',t:'Sayılar ve düşünme',ic:'blocks',pts:()=>cw('mat'),next:['1–5 arası saymak','Çok ve az olanı ayırt etmek','Örüntüyü tamamlamak','1–10 arası saymak ve toplamak','Basit problemleri çözmek'],ev:'Sofrayı kurarken tabakları birlikte sayın: "One, two, three!" Kim daha çok bezelye aldı, karşılaştırın.'},
+ {id:'duy',t:'Duygular ve değerler',ic:'heart',pts:()=>cw('duygu')+Object.keys(P.feel||{}).length*2,next:['Duyguları yüzlerden tanımak','Kendi duygusunu söylemek','Bir olayın nasıl hissettirdiğini tahmin etmek','Sakinleşme yollarını bilmek','Arkadaşına empatiyle yaklaşmak'],ev:'Akşam "Bugün seni en çok ne mutlu etti?" diye sorun ve sizin cevabınızı da paylaşın.'},
+ {id:'bil',t:'Bilim ve dünya',ic:'earth',pts:()=>cw('bilim')+(P.gw&&P.gw.where||0),next:['Hayvanların yaşadığı yerleri bilmek','Hava durumunu söylemek','Bitkilerin nasıl büyüdüğünü anlamak','Yer bildiren kelimeler (on, under, in)','Neden-sonuç ilişkisi kurmak'],ev:'Bir saksıya fasulye ekip her gün birlikte bakın; büyümeyi İngilizce anlatın: "It is growing!"'},
+ {id:'yar',t:'Yaratıcılık',ic:'crayons',pts:()=>(P.done||[]).length+(P.mixes||[]).length*2,next:['İlk resmini boyamak','Renkleri isimleriyle seçmek','Kendi renk karışımını yapmak','Bir sahneyi baştan sona boyamak','Boyadığı resmi İngilizce anlatmak'],ev:'Boyadığı resmi buzdolabına asın ve İngilizce anlatmasını isteyin: "Tell me about it!"'}];
+const cw=c=>Object.entries(P.gw||{}).reduce((s,[g,n])=>s+((GDEF[g]&&(GDEF[g].cat||'ing'))===c?n:0),0);
+const SK_T=[0,6,18,40,80],SK_N=['Başlıyor','Gelişiyor','İyi','Çok iyi','Uzman'];
+function renderSkills(){const el=$('pSkill');if(!el||!P)return;
+  const R=SKILLS.map(s=>{const p=s.pts();let l=0;while(l<4&&p>=SK_T[l+1])l++;const nx=l<4?SK_T[l+1]:SK_T[4],pv=SK_T[l],pc=l>=4?100:Math.round((p-pv)/(nx-pv)*100);return {s,p,l,pc}});
+  const low=R.slice().sort((x,y)=>x.l-y.l||x.p-y.p)[0];
+  el.innerHTML=`<h3>Beceri haritası</h3><p class="small" style="margin:0 0 8px">Oynadıkça dolar. Her alanda sıradaki gelişim adımı ve evde deneyebileceğiniz bir öneri var.</p>
+  <div class="sk-l">${R.map(({s,l,pc})=>`<details class="sk"><summary><span class="sk-i">${svgOf(byId(s.ic)||PICS[0])}</span><span class="sk-t"><b>${s.t}</b><small>${SK_N[l]} · ${l+1}/5</small><span class="sk-b"><i style="width:${Math.max(4,(l*20+pc/5))}%"></i></span></span></summary><p><b>Sıradaki adım:</b> ${s.next[Math.min(l,4)]}</p><p><b>Evde deneyin:</b> ${s.ev}</p></details>`).join('')}</div>
+  <p class="sk-tip"><b>Bu hafta önerimiz:</b> ${low.s.t}. ${low.s.ev}</p>`;
+  el.querySelectorAll('.sk-i').forEach((x,i)=>paintC(x,byId(R[i].s.ic)||PICS[0]))}
 function renderGamesCard(){const el=$('toGames');if(!el||!P)return;const L=cfg().g.filter(g=>GDEF[g]&&GDEF[g].lv),st=L.reduce((a,g)=>a+glv(g),0);
   el.innerHTML=`<span class="gc-i">${['balloon','banana','fish'].map(id=>byId(id)?`<span>${svgOf(byId(id))}</span>`:'').join('')}</span><span class="gc-t"><small>Oyun dünyası</small><b>${L.length+cfg().g.length-L.length} oyun</b><i>${st} / ${L.length*3} seviye yıldızı</i></span><em>Oyna</em>`;
   el.querySelectorAll('.gc-i>span').forEach((s,i)=>paintC(s,byId(['balloon','banana','fish'][i])))}
