@@ -5,14 +5,14 @@ import {transform} from 'esbuild';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 const ROOT=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');const OUT=path.join(ROOT,'dist');
 fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(OUT,{recursive:true});
-const JS=['app.js','data.js','data2.js','data3.js','data4.js','audio/index.js','sw.js'];
+const JS=['app.js','config.js','data.js','data2.js','data3.js','data4.js','sw.js'];
 const CSS=['styles.css'];
-const COPY=['index.html','manifest.webmanifest','_headers','icon-192.png','icon-512.png','icon-maskable-512.png','fonts/fredoka-latin.woff2','fonts/fredoka-latin-ext.woff2','fonts/OFL.txt'];
+const COPY=['index.html','privacy.html','audio/index.json','manifest.webmanifest','_headers','icon-192.png','icon-512.png','icon-maskable-512.png','fonts/fredoka-latin.woff2','fonts/fredoka-latin-ext.woff2','fonts/OFL.txt','shots/ss-1.png','shots/ss-2.png','shots/ss-3.png'];
 const put=(rel,data)=>{const f=path.join(OUT,rel);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,data)};
 let before=0,after=0;
 for(const f of JS){const src=fs.readFileSync(path.join(ROOT,f),'utf8');const r=await transform(src,{loader:'js',minifyWhitespace:true,minifySyntax:true,target:'es2020',legalComments:'none'});put(f,r.code);before+=src.length;after+=r.code.length}
 for(const f of CSS){const src=fs.readFileSync(path.join(ROOT,f),'utf8');const r=await transform(src,{loader:'css',minify:true,target:['safari15','chrome90']});put(f,r.code);before+=src.length;after+=r.code.length}
 for(const f of COPY)put(f,fs.readFileSync(path.join(ROOT,f)));
 // ses kayıtları (varsa)
-const AD=path.join(ROOT,'audio');let mp3=0;for(const f of fs.readdirSync(AD))if(f.endsWith('.mp3')){put('audio/'+f,fs.readFileSync(path.join(AD,f)));mp3++}
+const AD=path.join(ROOT,'audio');let mp3=0;for(const f of fs.readdirSync(AD))if(f.endsWith('.mp3')||f.endsWith('.bin')){put('audio/'+f,fs.readFileSync(path.join(AD,f)));mp3++}
 console.log(`dist/ hazır: kod ${Math.round(before/1024)} KB → ${Math.round(after/1024)} KB, ${mp3} ses dosyası.`);

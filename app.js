@@ -8,7 +8,8 @@ const cap=s=>s[0].toUpperCase()+s.slice(1);
 const first=p=>p.en[0].toUpperCase();
 const byId=id=>PICS.find(p=>p.id===id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const S={get(k,d){try{const v=localStorage.getItem('bds_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bds_'+k,JSON.stringify(v));return true}catch(e){return false}}};
+const S={get(k,d){try{const v=localStorage.getItem('bds_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bds_'+k,JSON.stringify(v));if(k==='profiles'||/^p_/.test(k))syncMark(k);return true}catch(e){return false}}};
+function syncMark(k){try{const m=JSON.parse(localStorage.getItem('bds_syncT')||'{}');m[k]=Date.now();localStorage.setItem('bds_syncT',JSON.stringify(m));if(typeof syncSoon==='function')syncSoon()}catch(e){}}
 const dkOff=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const dk=()=>dkOff(0);
 const keysOf=p=>[...p.svg.matchAll(/data-k="(\w+)"/g)].map(m=>m[1]);
@@ -65,31 +66,51 @@ const pickVoice=()=>{const v=voicesAll(),en=v.filter(x=>/^en/i.test(x.lang)),tr=
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 let curAudio=null;const noFiles=/claude/.test(location.hostname)||location.protocol==='file:';
 const RF=()=>VS.rate==='slow'?.82:1;
-// kayıtlı ses: audio/index.js içindeki AUDIO_FILES listesinde olan dosya çalınır, yoksa telefonun sesi
+// ---- gerçek ses kayıtları: audio/index.json {"en|cat":"en-xxxx.mp3"} ----
+let VOX={},voxReady=false;const vKey=(lang,t)=>lang+'|'+String(t).trim().replace(/\s+/g,' ');
+if(!noFiles){fetch('audio/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{VOX=j||{};voxReady=true}).catch(()=>{voxReady=true})}
+const HARVEST=/harvest=1/.test(location.search);window._spoken=window._spoken||new Set();
+function voxMiss(k){try{if(HARVEST)window._spoken.add(k);if(!voxReady||VOX[k]||noFiles)return;const m=S.get('voxMiss',[]);if(m.length<800&&!m.includes(k)){m.push(k);S.set('voxMiss',m)}}catch(e){}}
+// ses paketleri: index.json girdisi [paketAdı, başlangıç, uzunluk]; paket yalnızca gereken kısmı indirilir (Range)
+const voxUrl=new Map(),packBuf=new Map();let voxCache=null;try{caches.open('bds-vox').then(c=>voxCache=c).catch(()=>{})}catch(e){}
+const vHash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
+async function voxBytes(k,e){if(typeof e==='string'){const r=await fetch('audio/'+e);return r.ok?r.arrayBuffer():null}
+  const [p,o,l]=e,ck='vox/'+vHash(k);
+  if(voxCache){try{const hit=await voxCache.match(ck);if(hit)return await hit.arrayBuffer()}catch(x){}}
+  let b=null;if(packBuf.has(p))b=packBuf.get(p).slice(o,o+l);
+  else{const r=await fetch('audio/'+p,{headers:{Range:`bytes=${o}-${o+l-1}`}});
+    if(r.status===206)b=await r.arrayBuffer();else if(r.ok){const all=await r.arrayBuffer();packBuf.set(p,all);if(packBuf.size>3)packBuf.delete(packBuf.keys().next().value);b=all.slice(o,o+l)}}
+  if(b&&b.byteLength===l&&voxCache){try{voxCache.put(ck,new Response(b.slice(0),{headers:{'Content-Type':'audio/mpeg'}}))}catch(x){}}
+  return b&&b.byteLength?b:null}
+async function voxSrc(k){if(voxUrl.has(k))return voxUrl.get(k);const b=await voxBytes(k,VOX[k]);if(!b)return null;const u=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));voxUrl.set(k,u);if(voxUrl.size>250){const [k0,u0]=voxUrl.entries().next().value;voxUrl.delete(k0);URL.revokeObjectURL(u0)}return u}
+let voxTok=0;
 // Mağaza sürümü (Capacitor): Android'in uygulama içi tarayıcısında speechSynthesis yoktur;
 // orada @capacitor-community/text-to-speech eklentisi telefonun okuma motorunu kullanır.
 const NTTS=(()=>{try{return !('speechSynthesis' in window)&&window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.TextToSpeech||null}catch(e){return null}})();
 let nttsTok=0;
 const nativeSay=(t,lang,rate,pitch,o)=>{const tok=++nttsTok;const done=()=>{if(tok===nttsTok&&o.end)o.end()};
   NTTS.stop().catch(()=>{}).then(()=>NTTS.speak({text:t,lang,rate,pitch,volume:1,category:'playback'})).then(done,done);return true};
-const stopSpeech=()=>{nttsTok++;if(NTTS)NTTS.stop().catch(()=>{});try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.onended=curAudio.onerror=null;curAudio.pause();curAudio=null}};
-const AUDIO=new Set(window.AUDIO_FILES||[]);
-const normT=t=>String(t).replace(/\s+/g,' ').trim();
-const hashT=t=>{let h=0x811c9dc5;for(const ch of normT(t)){h^=ch.codePointAt(0);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
-const SPOKEN=new Map();const logSpoken=(lang,t)=>{if(!t)return;const k=lang+'-'+hashT(t);if(!SPOKEN.has(k))SPOKEN.set(k,normT(t))};
-const playFile=(key,o={})=>{if(noFiles||!AUDIO.has(key))return false;try{if(!o.keep)speechSynthesis.cancel()}catch(e){}if(curAudio)curAudio.pause();
-  const a=new Audio('audio/'+key+'.mp3');a.playbackRate=RF();curAudio=a;let fin=false;const end=()=>{if(fin)return;fin=true;if(curAudio===a)curAudio=null;if(o.end)o.end()};
-  a.onended=end;a.onerror=()=>{AUDIO.delete(key);if(o.fallback)o.fallback();else end()};a.play().catch(()=>{AUDIO.delete(key);if(o.fallback)o.fallback();else end()});return true};
+// konuşmayı ve çalan kaydı tamamen durdur (ekran değişince ses devam etmesin)
+const stopSpeech=()=>{voxTok++;nttsTok++;if(NTTS)NTTS.stop().catch(()=>{});try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.onended=curAudio.onerror=null;curAudio.pause();curAudio=null}};
+function playVox(keys,o,fallback){try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}
+  const tok=++voxTok;let i=0;if(HARVEST)window._voxLast=keys;
+  const next=async()=>{if(tok!==voxTok)return;if(i>=keys.length){if(o.end)o.end();return}
+    let u=null;try{u=await voxSrc(keys[i])}catch(e){}if(tok!==voxTok)return;if(!u){fallback();return}
+    const a=new Audio(u);curAudio=a;if(VS.rate==='slow'){a.playbackRate=.85;a.preservesPitch=true}
+    a.onended=()=>{i++;next()};a.onerror=()=>{if(tok===voxTok)fallback()};a.play().catch(()=>{if(tok===voxTok)fallback()})};
+  next();return true}
+// tam cümle kaydı yoksa: cümleleri ayrı ayrı kayıtlardan birleştir ("Great job!" + "A red cat!")
+function voxKeys(lang,t){const k=vKey(lang,t);if(VOX[k])return [k];const parts=String(t).trim().split(/(?<=[!.?])\s+/);if(parts.length<2)return null;const ks=parts.map(x=>vKey(lang,x));return ks.every(x=>VOX[x])?ks:null}
+const say=(t,o={})=>{const k=vKey('en',t);if(HARVEST)window._spoken.add(k);const ks=!noFiles&&voxKeys('en',t);if(ks){voxTok++;return playVox(ks,o,()=>ttsEn(t,o))}voxMiss(k);voxTok++;return ttsEn(t,o)};
+const sayTr=(t,o={})=>{const k=vKey('tr',t);if(HARVEST)window._spoken.add(k);const ks=!noFiles&&voxKeys('tr',t);if(ks){voxTok++;return playVox(ks,o,()=>ttsTr(t,o))}voxMiss(k);voxTok++;return ttsTr(t,o)};
 const ttsEn=(t,o={})=>{if(NTTS){if(curAudio){curAudio.pause();curAudio=null}return nativeSay(t,'en-US',(o.rate||(age()<=4?.72:.82))*RF(),o.pitch||1.15,o)}try{if(curAudio){curAudio.pause();curAudio=null}if(!o.keep)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=(o.rate||(age()<=4?.72:.82))*RF();u.pitch=o.pitch||1.15;if(voice)u.voice=voice;if(o.end){u.onend=o.end;u.onerror=o.end}speechSynthesis.speak(u);return true}catch(e){if(o.end)setTimeout(o.end,300);return false}};
 const ttsTr=(t,o={})=>{if(NTTS){if(curAudio){curAudio.pause();curAudio=null}return nativeSay(t,'tr-TR',.95*RF(),1.05,o)}try{if(curAudio){curAudio.pause();curAudio=null}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=.95*RF();u.pitch=1.05;if(trVoice)u.voice=trVoice;if(o.end){u.onend=o.end;u.onerror=o.end}speechSynthesis.speak(u);return true}catch(e){if(o.end)setTimeout(o.end,300);return false}};
-const say=(t,o={})=>{logSpoken('en',t);if(playFile('en-'+hashT(t),Object.assign({},o,{fallback:()=>ttsEn(t,o)})))return true;return ttsEn(t,o)};
-const sayTr=(t,o={})=>{logSpoken('tr',t);if(playFile('tr-'+hashT(t),Object.assign({},o,{fallback:()=>ttsTr(t,o)})))return true;return ttsTr(t,o)};
 // yönlendirme: ayara göre Türkçe, İngilizce ya da ikisi; hedef İngilizce kelime/cümle her zaman İngilizce
 const guide=(enI,trI,target='',o={})=>{const en=[enI,target].filter(Boolean).join(' ');
   if(VS.mode==='en'||!trI)return say(en,o);
   if(VS.mode==='tr')return sayTr(trI,{end:target?()=>say(target,Object.assign({keep:true},o)):o.end});
   return sayTr(trI,{end:en?()=>say(en,Object.assign({keep:true},o)):o.end})};
-const clip=(key,text)=>{logSpoken('en',text);if(playFile(key,{fallback:()=>say(text)}))return;say(text)};
+const clip=(key,text)=>say(text);
 const sayWord=p=>clip('w-'+p.id,p.en),sayColor=c=>clip('c-'+c.en,c.en),sayNum=n=>clip('n-'+n,NUM[n-1]),sayLetter=l=>clip('l-'+l.toLowerCase(),l);
 let ac=null;
 const actx=()=>{if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});return ac};
@@ -232,7 +253,7 @@ function renderWordStrip(p){const m=AP().word,w=p.en,F=w[0].toUpperCase(),spk='<
   if(m==='listen')h=`${spk}<b class="ws-big">${esc(w)}</b>`;
   else if(m==='word')h=`${spk}<b class="ws-big">${esc(w)}</b><span>${esc(p.tr)}</span>`;
   else if(m==='letter')h=`${spk}<b class="ws-big"><span class="fl">${esc(w[0])}</span>${esc(w.slice(1))}</b><span>${esc(p.tr)} · <b>${F}</b> harfiyle başlar</span>`;
-  else if(m==='spell')h=`${spk}<span class="tiles">${[...w].map(c=>c===' '||c==='-'?'<i class="gap"></i>':`<button data-l="${c}">${c}</button>`).join('')}</span><span>${esc(p.tr)} · ${w.replace(/[^a-z]/g,'').length} harf</span>`;
+  else if(m==='spell')h=`${spk}<span class="tiles" lang="en">${[...w].map(c=>c===' '||c==='-'?'<i class="gap"></i>':`<button data-l="${c}">${c.toUpperCase()}</button>`).join('')}</span><span>${esc(p.tr)} · ${w.replace(/[^a-z]/g,'').length} harf</span>`;
   else{const s=sentenceOf(p);h=`${spk}<span class="sent">${s.en.split(' ').map(x=>`<button data-w="${esc(x.replace(/[.]/g,''))}">${esc(x)}</button>`).join(' ')}</span><span>${esc(s.tr)}</span>`}
   $('wStrip').className='wstrip ws-'+m;$('wStrip').innerHTML=h}
 $('wStrip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SFX.tap();
@@ -516,7 +537,7 @@ function renderAtelier(){
   $('atMenu').querySelectorAll('[data-at]').forEach(b=>paintWith(b,defaultFill(byId(AT.find(a=>a.id===b.dataset.at).ic))));
 }
 $('atMenu').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(!b)return;SFX.tap();const k=b.dataset.at;
-  if(k==='num')openNum();else if(k==='pix')openPix();else if(k==='dots')openDots();else if(k==='steps')openDraw('steps');else if(k==='free')openDraw('free');else if(k==='mix')show('mix');else if(k==='lines')openLines();else if(k==='photo')show('photo');else show('gallery')});
+  if(k==='num')openNum();else if(k==='pix')openPix();else if(k==='dots')openDots();else if(k==='steps')openDraw('steps');else if(k==='free')openDraw('free');else if(k==='mix')show('mix');else if(k==='lines')openLines();else if(k==='photo')withGate('photo','Fotoğraf seçmek için kamera ve galeri izni istenecek. Lütfen bir ebeveyn onaylasın.',()=>show('photo'));else show('gallery')});
 
 // ---- çizim tuvali (serbest ve adım adım) ----
 const DPAL=[...PAL.map(c=>c.c),'#1d2a6b','rb'];
@@ -721,25 +742,34 @@ $('syNext').onclick=()=>{if(spage<story.pages.length-1){spage++;SFX.flip();rende
   giveStar();day().lis++;questDo('art');save();celebrate(()=>{toast('Hikâye bitti! +1 yıldız');show('listen')})};
 
 // =============== ebeveyn kilidi ===============
-let ga=0;
-// ebeveyn kapısı: soru yazıyla sorulur (rakam yok), yanlışta yeni soru, 3 yanlışta 30 sn bekleme
-const GW=['','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz'];let gateBad=0,gateLock=0;
-function newGateQ(){const a=6+Math.floor(Math.random()*4),b=6+Math.floor(Math.random()*4);ga=a*b;$('gQ').textContent=`${cap(GW[a])} çarpı ${GW[b]} kaç eder?`;$('gA').value=''}
-function gateLockMsg(){const left=Math.ceil((gateLock-Date.now())/1000);if(left>0){$('gErr').textContent=`Çok fazla yanlış yanıt. ${left} saniye sonra tekrar deneyin.`;$('gOk').disabled=true;$('gA').disabled=true;setTimeout(()=>{if(scr==='gate')gateLockMsg()},1000);return true}
-  $('gOk').disabled=false;$('gA').disabled=false;$('gErr').textContent='';return false}
-function openGate(next){gateNext=next;newGateQ();$('gErr').textContent='';show('gate');if(!gateLockMsg())setTimeout(()=>$('gA').focus(),50)}
+let ga=0,gIn='',gWrong=0,gLockUntil=0,gateCb=null,gateTimer=null;
+const NW=['sıfır','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz'];
+function openGate(next,why){gateNext=typeof next==='string'?next:null;gateCb=typeof next==='function'?next:null;
+  const a=6+Math.floor(Math.random()*4),b=6+Math.floor(Math.random()*4);ga=a*b;gIn='';
+  $('gQ').textContent=`${NW[a]} kere ${NW[b]} kaç eder?`;$('gWhy').textContent=why||'Bu bölüm ebeveynler içindir. Devam etmek için soruyu yanıtlayın.';
+  $('gPad').innerHTML=shuf([0,1,2,3,4,5,6,7,8,9]).map(n=>`<button data-n="${n}">${n}</button>`).join('')+'<button data-n="del" class="gdel" aria-label="Sil">⌫</button>';
+  gDisp();$('gErr').textContent='';show('gate');gLockTick()}
+function gDisp(){$('gA').textContent=gIn||'·'}
+function gLockTick(){clearInterval(gateTimer);const left=()=>Math.ceil((gLockUntil-Date.now())/1000);
+  const upd=()=>{const l=left();$('gPad').classList.toggle('lock',l>0);$('gOk').disabled=l>0;if(l>0)$('gErr').textContent=`Çok fazla hatalı deneme. ${l} saniye bekleyin.`;else{clearInterval(gateTimer);if(gWrong>=3){gWrong=0;$('gErr').textContent=''}}};upd();if(left()>0)gateTimer=setInterval(upd,1000)}
+$('gPad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||Date.now()<gLockUntil)return;if(b.dataset.n==='del')gIn=gIn.slice(0,-1);else if(gIn.length<3)gIn+=b.dataset.n;gDisp()});
 $('toParent').onclick=()=>openGate('parent');
 $('stopParent').onclick=()=>openGate('parent');
 $('nightParent').onclick=()=>openGate('parent');
-$('gBack').onclick=()=>show('home');
-const gateOk=()=>{if(gateLockMsg())return;const v=$('gA').value.trim();if(!v)return;if(+v===ga){gateBad=0;if(typeof gateNext==='function'){const f=gateNext;gateNext='parent';f()}else show(gateNext);return}
-  gateBad++;newGateQ();if(gateBad>=3){gateBad=0;gateLock=Date.now()+30000;gateLockMsg();return}$('gErr').textContent='Yanıt doğru değil. Yeni soruyu deneyin.'};
-$('gOk').onclick=gateOk;$('gA').addEventListener('keydown',e=>{if(e.key==='Enter')gateOk()});
+$('gBack').onclick=()=>{gateCb=null;goBack('home')};
+const gateOk=()=>{if(Date.now()<gLockUntil)return;
+  if(+gIn===ga&&gIn!==''){gWrong=0;const cb=gateCb;gateCb=null;if(cb){goBack('home');setTimeout(cb,50)}else show(gateNext||'parent');return}
+  gWrong++;gIn='';gDisp();if(gWrong>=3){gLockUntil=Date.now()+60000;gLockTick()}else $('gErr').textContent='Yanıt doğru değil.'};
+// izin isteyen ya da dışarı paylaşan işlemler için ebeveyn onayı (oturum boyunca bir kez)
+const gatePass=new Set();
+function withGate(kind,why,fn){if(gatePass.has(kind))return fn();openGate(()=>{gatePass.add(kind);fn()},why)}
+$('gOk').onclick=gateOk;
 
 // =============== ebeveyn paneli ===============
 const DAYTR=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
 function week(){const out=[];for(let i=6;i>=0;i--){const k=dkOff(i),d=new Date();d.setDate(d.getDate()-i);out.push({k,lab:DAYTR[d.getDay()],v:P.days[k]||{sec:0,wins:0,col:0,drw:0,lis:0,words:[]}})}return out}
 function renderParent(){
+  if(!P&&profiles&&profiles.length)load(profiles.some(x=>x.id===pid)?pid:profiles[0].id);
   const p=prof(),w=week();
   renderAccount();renderBed();renderVoiceSet();renderAppInfo();renderPaintSet();
   {const A=AP();$('ageProg').innerHTML=`<h3>${age()} yaş programı · ${A.world} <small>(${A.months})</small></h3><p class="small" style="margin:0 0 6px">Bu yaşın odağı: <b>${A.focus}</b></p><div class="goals">${A.goals.map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div><h3 style="margin-top:10px">Uygulama bu yaşta neyi değiştiriyor?</h3><ul class="small">${A.changes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="small" style="opacity:.75">Yaş bantları MEB okul öncesi programının 36–48, 48–60 ve 60–72 ay ayrımını izler. Her çocuk kendi hızında gelişir; yaşı panelden ya da ana ekrandan değiştirebilirsiniz.</p>`}
@@ -858,9 +888,9 @@ const normTel=t=>{let d=String(t).replace(/\D/g,'');if(d.startsWith('90')&&d.len
 const fmtTel=d=>d?`${d.slice(0,4)} ${d.slice(4,7)} ${d.slice(7,9)} ${d.slice(9)}`:'';
 const okMail=m=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m);
 async function hashPw(pw,salt){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+'|'+pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const ch of salt+'|'+pw)h=((h<<5)+h+ch.charCodeAt(0))|0;return 'f'+(h>>>0).toString(16)}}
-// Hesap özelliği sunucu bağlanınca açılacak. Kapalıyken uygulama doğrudan çocuk profiliyle başlar,
-// kayıt/giriş ekranları gösterilmez; daha önce bu telefonda açılmış hesap kaydı panelden silinebilir.
-const ACCOUNTS=false;
+// Hesaplar yalnızca sunucu adresi (config.js → BDS_API) girildiğinde açılır. Sunucu yoksa uygulama doğrudan
+// çocuk profiliyle başlar, kayıt/giriş ekranları gösterilmez; eski yerel hesap kaydı panelden silinebilir.
+const ACCOUNTS=!!String(window.BDS_API||'').trim();
 if(!ACCOUNTS){$('wReg').hidden=true;$('wLogin').hidden=true;const g=$('wGuest');g.className='btn big';g.textContent='Başlayalım';}
 $('wReg').onclick=()=>{SFX.tap();show('register')};$('wLogin').onclick=()=>{SFX.tap();show('login')};
 $('wGuest').onclick=()=>{SFX.tap();S.set('session',false);if(profiles&&profiles.length){profiles.length>1?show('who'):(load(profiles[0].id),show('home'))}else openSetup('new')};
@@ -870,32 +900,92 @@ $('regForm').addEventListener('submit',async e=>{e.preventDefault();const err=$(
   if(name.length<2)return err.textContent='Lütfen adınızı yazın.';
   if(!okMail(mail))return err.textContent='E-posta adresi geçerli görünmüyor.';
   if(!tel)return err.textContent='Telefonu 05XX XXX XX XX biçiminde yazın.';
-  if(pw.length<6)return err.textContent='Şifre en az 6 karakter olmalı.';
+  if(pw.length<8)return err.textContent='Şifre en az 8 karakter olmalı.';
   if(!$('rKvkk').checked)return err.textContent='Devam etmek için aydınlatma metnini onaylayın.';
-  err.textContent='';const salt=Math.random().toString(36).slice(2,10);
-  S.set('account',{name,mail,tel,salt,hash:await hashPw(pw,salt),mkt:$('rMkt').checked,created:new Date().toISOString()});S.set('session',true);
-  $('regForm').reset();SFX.ok();toast(`Hoş geldiniz ${name.split(' ')[0]}!`);
-  if(profiles&&profiles.length){load(pid&&profiles.some(x=>x.id===pid)?pid:profiles[0].id);show('home')}else openSetup('new');
+  err.textContent='';
+  if(API){const btn=$('regForm').querySelector('[type=submit]');btn.disabled=true;err.textContent='Hesap oluşturuluyor…';
+    const r=await api('POST','/api/register',{name,email:mail,phone:tel,password:pw,kvkk:true,mkt:$('rMkt').checked});btn.disabled=false;
+    if(!r.ok)return err.textContent=r.msg;err.textContent='';
+    S.set('token',r.data.token);S.set('account',{name,mail,tel,cloud:true,mkt:$('rMkt').checked,created:new Date().toISOString()});S.set('session',true);
+    await syncNow(true)}
+  else{const salt=Math.random().toString(36).slice(2,10);S.set('account',{name,mail,tel,salt,hash:await hashPw(pw,salt),mkt:$('rMkt').checked,created:new Date().toISOString()});S.set('session',true)}
+  $('regForm').reset();SFX.ok();toast(`Hoş geldiniz ${name.split(' ')[0]}!`);afterAuth();
 });
-$('logForm').addEventListener('submit',async e=>{e.preventDefault();const a=S.get('account',null),id=$('lId').value.trim().toLowerCase(),err=$('lErr');
+function afterAuth(){profiles=S.get('profiles',null);if(!profiles||!profiles.length)openSetup('new');else if(profiles.length>1)show('who');else{load(pid&&profiles.some(x=>x.id===pid)?pid:profiles[0].id);show('home')}}
+$('logForm').addEventListener('submit',async e=>{e.preventDefault();const id=$('lId').value.trim().toLowerCase(),err=$('lErr'),pw=$('lPw').value;
+  if(API){if(!id||!pw)return err.textContent='E-posta/telefon ve şifreyi yazın.';const btn=$('logForm').querySelector('[type=submit]');btn.disabled=true;err.textContent='Giriş yapılıyor…';
+    const r=await api('POST','/api/login',{id,password:pw});btn.disabled=false;if(!r.ok)return err.textContent=r.msg;
+    const u=r.data.user;S.set('token',r.data.token);S.set('account',{name:u.name,mail:u.email,tel:u.phone,cloud:true,mkt:u.mkt,created:new Date(u.created).toISOString()});S.set('session',true);
+    err.textContent='Verileriniz getiriliyor…';await syncNow(true);err.textContent='';$('logForm').reset();SFX.ok();toast(`Tekrar hoş geldiniz ${u.name.split(' ')[0]}!`);afterAuth();return}
+  const a=S.get('account',null);
   if(!a)return err.textContent='Bu telefonda kayıtlı hesap yok. Önce kayıt olun.';
   const match=id===a.mail||(normTel(id)&&normTel(id)===a.tel);
-  if(!match||await hashPw($('lPw').value,a.salt)!==a.hash)return err.textContent='E-posta/telefon ya da şifre hatalı.';
-  err.textContent='';S.set('session',true);$('logForm').reset();SFX.ok();toast(`Tekrar hoş geldiniz ${a.name.split(' ')[0]}!`);
-  if(!profiles||!profiles.length)openSetup('new');else if(profiles.length>1)show('who');else{load(profiles[0].id);show('home')}
+  if(!match||await hashPw(pw,a.salt)!==a.hash)return err.textContent='E-posta/telefon ya da şifre hatalı.';
+  err.textContent='';S.set('session',true);$('logForm').reset();SFX.ok();toast(`Tekrar hoş geldiniz ${a.name.split(' ')[0]}!`);afterAuth();
 });
+// ---- şifre sıfırlama ----
+let rsStep=1;
+$('lForgot').onclick=()=>{SFX.tap();rsStep=1;$('rsStep2').hidden=true;$('rsBtn').textContent='Kod gönder';$('rsErr').textContent='';
+  $('rsInfo').textContent=API?'Hesabınızın e-posta adresini yazın; size 6 haneli bir kod gönderelim.':'Bu sürümde hesap yalnızca bu telefonda saklanıyor; şifre sıfırlama için bulut hesabı gerekir. Şifrenizi hatırlamıyorsanız uygulamayı misafir olarak kullanmaya devam edebilirsiniz; çocuk profilleri silinmez.';
+  $('rsMail').value=$('lId').value.includes('@')?$('lId').value:'';$('rsBtn').hidden=!API;show('pwreset')};
+$('rsForm').addEventListener('submit',async e=>{e.preventDefault();const err=$('rsErr'),mail=$('rsMail').value.trim().toLowerCase();if(!API)return;
+  if(!okMail(mail))return err.textContent='E-posta adresi geçerli görünmüyor.';
+  if(rsStep===1){err.textContent='Gönderiliyor…';const r=await api('POST','/api/reset/request',{email:mail});if(!r.ok)return err.textContent=r.msg;
+    rsStep=2;$('rsStep2').hidden=false;$('rsBtn').textContent='Şifreyi değiştir';err.textContent='';$('rsInfo').textContent='Bu adrese kayıtlı bir hesap varsa kod gönderildi. Gelen kutunuzu ve gereksiz klasörünü kontrol edin.';return}
+  const code=$('rsCode').value.trim(),pw=$('rsPw').value;if(!/^\d{6}$/.test(code))return err.textContent='6 haneli kodu yazın.';if(pw.length<8)return err.textContent='Şifre en az 8 karakter olmalı.';
+  err.textContent='Kontrol ediliyor…';const r=await api('POST','/api/reset/confirm',{email:mail,code,password:pw});if(!r.ok)return err.textContent=r.msg;
+  S.set('token',r.data.token);const me=await api('GET','/api/me');if(me.ok){const u=me.data.user;S.set('account',{name:u.name,mail:u.email,tel:u.phone,cloud:true,mkt:u.mkt,created:new Date(u.created).toISOString()})}
+  S.set('session',true);await syncNow(true);$('rsForm').reset();SFX.ok();toast('Şifreniz değiştirildi');afterAuth()});
+// ---- bulut eşitleme ----
+const API=String(window.BDS_API||'').replace(/\/+$/,'');
+async function api(m,p,b){const tok=S.get('token',null);const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),12000);
+  try{const r=await fetch(API+p,{method:m,headers:Object.assign({'Content-Type':'application/json'},tok?{Authorization:'Bearer '+tok}:{}),body:b?JSON.stringify(b):undefined,signal:ctl.signal});clearTimeout(to);
+    let d={};try{d=await r.json()}catch(e){}
+    if(r.status===401&&tok&&!/\/api\/(login|register|reset)/.test(p)){S.set('token',null);toast('Oturumun süresi doldu; tekrar giriş yapın. Veriler bu telefonda duruyor.')}
+    return {ok:r.ok,status:r.status,data:d,msg:d.message||('Sunucu hatası ('+r.status+')')}}
+  catch(e){clearTimeout(to);return {ok:false,status:0,data:{},msg:'Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edin.'}}}
+const cloudOn=()=>!!(API&&S.get('token',null));
+let syncTmr=null,syncing=false;
+function syncSoon(){if(!cloudOn())return;clearTimeout(syncTmr);syncTmr=setTimeout(()=>syncNow(false),15000)}
+async function syncNow(force){if(!cloudOn()||syncing)return false;syncing=true;
+  try{const T=JSON.parse(localStorage.getItem('bds_syncT')||'{}'),sent=S.get('syncSent',{}),items=[];
+    const keys=['profiles',...((S.get('profiles',[])||[]).map(x=>'p_'+x.id))];
+    for(const k of keys){const raw=localStorage.getItem('bds_'+k);if(raw==null)continue;const t=T[k]||1;if(force||t>(sent[k]||0))items.push({k,v:raw,t})}
+    const r=await api('PUT','/api/sync',{items});if(!r.ok){syncing=false;return false}
+    let changed=false;
+    let needPush=false;
+    for(const it of r.data.items||[]){const lt=T[it.k]||0;
+      if(it.k==='profiles'){let sv=[],lv=[];try{sv=JSON.parse(it.v)||[]}catch(e){}try{lv=JSON.parse(localStorage.getItem('bds_profiles')||'[]')||[]}catch(e){}
+        const ids=new Set(sv.map(x=>x.id)),extra=lv.filter(x=>!ids.has(x.id));
+        if(it.t>lt){const merged=sv.map(x=>x);extra.forEach(x=>merged.push(x));localStorage.setItem('bds_profiles',JSON.stringify(merged));T.profiles=extra.length?Date.now():it.t;changed=true;if(extra.length)needPush=true}
+        else if(sv.some(x=>!lv.some(y=>y.id===x.id))){const merged=lv.concat(sv.filter(x=>!lv.some(y=>y.id===x.id)));localStorage.setItem('bds_profiles',JSON.stringify(merged));T.profiles=Date.now();changed=true;needPush=true}
+        sent[it.k]=Math.max(sent[it.k]||0,it.t);continue}
+      if(it.t>lt){localStorage.setItem('bds_'+it.k,it.v);T[it.k]=it.t;changed=true}sent[it.k]=Math.max(sent[it.k]||0,it.t)}
+    for(const it of items)sent[it.k]=Math.max(sent[it.k]||0,it.t);
+    localStorage.setItem('bds_syncT',JSON.stringify(T));localStorage.setItem('bds_syncSent',JSON.stringify(sent));localStorage.setItem('bds_syncAt',JSON.stringify(Date.now()));
+    if(changed){profiles=S.get('profiles',profiles)||profiles;if(pid&&profiles&&profiles.some(x=>x.id===pid)){P=Object.assign(blankP(),S.get('p_'+pid,{}))}if(scr==='home')renderHome();if(scr==='parent')renderParent()}
+    syncing=false;if(needPush)setTimeout(()=>syncNow(false),300);return true}catch(e){syncing=false;return false}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&cloudOn()){clearTimeout(syncTmr);syncNow(false)}});
+const ago=t=>{if(!t)return 'henüz yok';const m=Math.round((Date.now()-t)/60000);return m<1?'az önce':m<60?m+' dk önce':Math.round(m/60)+' saat önce'};
 let accArm=false;
 function renderAccount(){
   const a=S.get('account',null);$('accCard').hidden=!ACCOUNTS&&!a;
   if(!ACCOUNTS){if(a){$('accCard').innerHTML=`<h3>Ebeveyn hesabı</h3><p style="margin:0;font-size:15px">Bu telefonda daha önce oluşturulmuş bir hesap kaydı var (${esc(a.mail)}). Hesaplar, çoklu cihaz desteğiyle birlikte yenilenecek; çocuk profilleri bundan etkilenmez.</p><div class="tools" style="justify-content:flex-start"><button class="btn sm" id="accDel">Hesap kaydını sil</button></div>`;
     $('accDel').onclick=()=>{if(!accArm){accArm=true;$('accDel').textContent='Emin misiniz? Tekrar dokunun';setTimeout(()=>{accArm=false;const b=$('accDel');if(b)b.textContent='Hesap kaydını sil'},4000);return}
       try{localStorage.removeItem('bds_account');localStorage.removeItem('bds_session')}catch(e){}accArm=false;toast('Hesap kaydı silindi; çocuk profilleri duruyor');renderAccount()}}return}
-  if(!a){$('accCard').innerHTML=`<h3>Ebeveyn hesabı</h3><p style="margin:0;font-size:15px">Şu an misafir olarak kullanıyorsunuz. Hesap oluşturursanız ilerleme kaybolmaz; ileride başka cihazdan da giriş yapabileceksiniz.</p><div class="tools" style="justify-content:flex-start"><button class="btn sm" data-go="register">Hesap oluştur</button></div>`;return}
-  $('accCard').innerHTML=`<h3>Ebeveyn hesabı</h3><div class="acc"><span class="av">${esc(a.name[0]||'?').toUpperCase()}</span><div><b>${esc(a.name)}</b><br>${esc(a.mail)}<br>${esc(fmtTel(a.tel))}</div></div><p class="small">Kampanya iletisi: ${a.mkt?'izin verildi':'izin yok'} · Hesap bu telefonda saklanıyor.</p><div class="tools" style="justify-content:flex-start"><button class="btn sm" id="accMkt">${a.mkt?'İleti iznini geri al':'İleti izni ver'}</button><button class="btn sm" id="accOut">Çıkış yap</button><button class="btn sm" id="accDel">Hesabı sil</button></div>`;
-  $('accMkt').onclick=()=>{a.mkt=!a.mkt;S.set('account',a);renderAccount()};
-  $('accOut').onclick=()=>{S.set('session',false);toast('Çıkış yapıldı');show('welcome')};
-  $('accDel').onclick=()=>{if(!accArm){accArm=true;$('accDel').textContent='Emin misiniz? Tekrar dokunun';setTimeout(()=>{accArm=false;const b=$('accDel');if(b)b.textContent='Hesabı sil'},4000);return}
-    try{localStorage.removeItem('bds_account');localStorage.removeItem('bds_session')}catch(e){}accArm=false;toast('Hesap bilgileri silindi; çocuk profilleri bu telefonda duruyor');renderAccount()};
+  if(!a){$('accCard').innerHTML=`<h3>Ebeveyn hesabı</h3><p style="margin:0;font-size:15px">Şu an misafir olarak kullanıyorsunuz. ${API?'Hesap oluşturursanız ilerleme buluta yedeklenir; başka telefondan da giriş yapabilirsiniz.':'Hesap oluşturursanız ilerleme bu telefonda korunur.'}</p><div class="tools" style="justify-content:flex-start"><button class="btn sm" data-go="register">Hesap oluştur</button>${API?'<button class="btn sm" data-go="login">Giriş yap</button>':''}</div>`;return}
+  const cloud=a.cloud&&API,on=cloudOn();
+  $('accCard').innerHTML=`<h3>Ebeveyn hesabı</h3><div class="acc"><span class="av">${esc(a.name[0]||'?').toUpperCase()}</span><div><b>${esc(a.name)}</b><br>${esc(a.mail)}<br>${esc(fmtTel(a.tel||''))}</div></div>
+   <p class="small">${cloud?(on?`☁ Bulut yedekleme açık · son eşitleme: ${ago(S.get('syncAt',0))}. Çocuk ses kayıtları, çizimler ve fotoğraflar buluta gönderilmez.`:'☁ Bulut hesabı · oturum kapalı. Eşitlemek için tekrar giriş yapın.'):'Hesap bu telefonda saklanıyor.'} · Kampanya iletisi: ${a.mkt?'izin verildi':'izin yok'}</p>
+   <div class="tools" style="justify-content:flex-start">${cloud&&on?'<button class="btn sm" id="accSync">Şimdi eşitle</button><button class="btn sm" id="accExp">Verilerimi indir</button>':''}${cloud&&!on?'<button class="btn sm" data-go="login">Giriş yap</button>':''}<button class="btn sm" id="accMkt">${a.mkt?'İleti iznini geri al':'İleti izni ver'}</button><button class="btn sm" id="accOut">Çıkış yap</button><button class="btn sm" id="accDel">Hesabı sil</button></div>
+   <div id="accDelBox" hidden class="small"><p>${cloud?'Hesabınız ve buluttaki bütün verileriniz kalıcı olarak silinir. Onay için şifrenizi yazın.':'Hesap bilgileri bu telefondan silinir; çocuk profilleri durur.'}</p>${cloud?'<input class="inp" id="accDelPw" type="password" autocomplete="current-password" placeholder="Şifre">':''}<div class="tools" style="justify-content:flex-start"><button class="btn sm" id="accDelGo">Kalıcı olarak sil</button></div><div class="err" id="accErr"></div></div>`;
+  if($('accSync'))$('accSync').onclick=async()=>{$('accSync').textContent='Eşitleniyor…';const ok=await syncNow(true);toast(ok?'Eşitlendi ✓':'Eşitlenemedi; bağlantıyı kontrol edin');renderAccount()};
+  if($('accExp'))$('accExp').onclick=async()=>{const r=await api('GET','/api/export');if(!r.ok)return toast(r.msg);const u=URL.createObjectURL(new Blob([JSON.stringify(r.data,null,2)],{type:'application/json'})),x=document.createElement('a');x.href=u;x.download='boya-duy-soyle-verilerim.json';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)};
+  $('accMkt').onclick=async()=>{a.mkt=!a.mkt;if(cloud&&on){const r=await api('PUT','/api/me',{mkt:a.mkt});if(!r.ok){a.mkt=!a.mkt;return toast(r.msg)}}S.set('account',a);renderAccount()};
+  $('accOut').onclick=async()=>{if(cloud&&on){await syncNow(false);await api('POST','/api/logout')}S.set('token',null);S.set('session',false);toast('Çıkış yapıldı');show('welcome')};
+  $('accDel').onclick=()=>{$('accDelBox').hidden=!$('accDelBox').hidden};
+  $('accDelGo').onclick=async()=>{if(cloud){if(!on)return $('accErr').textContent='Silmek için önce giriş yapın.';const r=await api('DELETE','/api/account',{password:$('accDelPw').value});if(!r.ok)return $('accErr').textContent=r.msg}
+    ['bds_account','bds_session','bds_token','bds_syncSent','bds_syncAt'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});toast(cloud?'Hesabınız ve buluttaki verileriniz silindi':'Hesap bilgileri silindi; çocuk profilleri bu telefonda duruyor');renderAccount()};
 }
 
 // =============== her alt ekranda ana sayfa düğmesi ===============
@@ -966,7 +1056,9 @@ $('vList').addEventListener('click',async e=>{const b=e.target.closest('[data-a]
   if(b.dataset.a==='old'){playBlob(await DB.get(b.dataset.k));return}
   if(recState){stopRec();return}
   if(!navigator.mediaDevices||!window.MediaRecorder){$('vErr').textContent='Bu cihaz ses kaydını desteklemiyor.';return}
+  if(!gatePass.has('mic')&&!recState){withGate('mic','Sesli karne için mikrofon izni istenecek. Lütfen bir ebeveyn onaylasın.',()=>{const ba=b.dataset.a;setTimeout(()=>{const x=$('vList').querySelector(`.vr[data-id="${id}"] [data-a="${ba}"]`);if(x)x.click()},120)});return}
   let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(err){$('vErr').textContent=noFiles?'Bu önizlemede mikrofon kapalı; telefona yüklenen uygulamada çalışır.':'Mikrofon izni verilmedi. Tarayıcı ayarlarından izin verebilirsiniz.';return}
+  try{speechSynthesis.cancel()}catch(_){}
   stopSpeech();
   const mr=new MediaRecorder(stream),chunks=[];recState={mr,stream};b.classList.add('live');$('vErr').textContent=`Kayıt: "${p.en}" (3 saniye)`;
   mr.ondataavailable=ev=>{if(ev.data.size)chunks.push(ev.data)};
@@ -980,9 +1072,7 @@ async function playWeek(w){const ids=weekWords(w),list=[];for(const id of ids){c
   for(const r of list){if(scr!=='voice')return;await new Promise(res=>say(r.word,{rate:.8,end:res}));await new Promise(res=>setTimeout(res,200));await playBlob(r);await new Promise(res=>setTimeout(res,350))}}
 $('vPlayAll').onclick=()=>playWeek(wk());
 $('vPast').addEventListener('click',e=>{const b=e.target.closest('[data-wk]');if(b)playWeek(b.dataset.wk)});
-// paylaşım uygulama dışına çıkar: önce ebeveyn kapısı
-$('vShare').onclick=()=>openGate(()=>{show('voice');shareVoice()});
-const shareVoice=async()=>{const w=wk(),files=[];for(const id of weekWords(w)){const r=await DB.get(`${pid}|${w}|${id}`).catch(()=>null);if(r){const ext=(r.blob.type||'').includes('mp4')?'m4a':'webm';files.push(new File([r.blob],`${prof().name||'cocuk'}-${r.word}-${w}.${ext}`,{type:r.blob.type||'audio/webm'}))}}
+$('vShare').onclick=async()=>{if(!gatePass.has('share'))return withGate('share','Kayıtları paylaşmak için ebeveyn onayı gerekir.',()=>$('vShare').click());const w=wk(),files=[];for(const id of weekWords(w)){const r=await DB.get(`${pid}|${w}|${id}`).catch(()=>null);if(r){const ext=(r.blob.type||'').includes('mp4')?'m4a':'webm';files.push(new File([r.blob],`${prof().name||'cocuk'}-${r.word}-${w}.${ext}`,{type:r.blob.type||'audio/webm'}))}}
   if(!files.length){toast('Paylaşmak için önce kayıt yapın');return}
   try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,title:'Sesli karne',text:`${prof().name||'Çocuğumun'} bu haftaki İngilizce kelimeleri 🎧`});return}}catch(e){if(e&&e.name==='AbortError')return}
   toast('Bu cihazda dosya paylaşımı desteklenmiyor')};
@@ -996,6 +1086,8 @@ function renderVoiceSet(){
   const opt=(list,sel)=>`<option value="">Otomatik (en iyisi)</option>`+list.map(x=>`<option value="${esc(x.voiceURI)}"${x.voiceURI===sel?' selected':''}>${esc(x.name)} · ${esc(x.lang)}</option>`).join('');
   $('vsEn').innerHTML=opt(en,VS.en);$('vsTr').innerHTML=tr.length?opt(tr,VS.tr):'<option value="">Bu telefonda Türkçe ses bulunamadı</option>';
   $('vsRate').innerHTML=[['slow','Yavaş'],['normal','Normal']].map(([k,t])=>`<button data-vr="${k}"${VS.rate===k?' class="sel"':''}>${t}</button>`).join('');
+  {const n=Object.keys(VOX).length,m=S.get('voxMiss',[]).length;$('vsVox').innerHTML=n?`<b>Gerçek ses kayıtları açık:</b> ${n} cümle kayıtlı. Kaydı olmayan ${m} cümle telefonun sesiyle okunuyor.${m?' <button class="btn sm" id="vsMissDl">Eksik cümleleri indir</button>':''}`:`<b>Gerçek ses kayıtları:</b> henüz yüklenmedi; bütün konuşmalar telefonun kendi sesiyle yapılıyor.${m?` Kullanım sırasında ${m} cümle toplandı. <button class="btn sm" id="vsMissDl">Listeyi indir</button>`:''}`;
+   const d=$('vsMissDl');if(d)d.onclick=()=>{const blob=new Blob([JSON.stringify(S.get('voxMiss',[]),null,1)],{type:'application/json'});const u=URL.createObjectURL(blob),x=document.createElement('a');x.href=u;x.download='eksik-sesler.json';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}}
   $('vsNote').textContent=`Bu telefonda ${en.length} İngilizce, ${tr.length} Türkçe ses var. Daha doğal sesler için telefonun ayarlarında "Metin okuma" bölümünden Google ya da Apple'ın gelişmiş seslerini indirebilirsiniz.`;
 }
 $('vsMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;VS.mode=b.dataset.vm;saveVS();renderVoiceSet();guide('Pop the red balloons!','Kırmızı balonları patlat!')});
@@ -1029,9 +1121,9 @@ function huntStep(){
   setTimeout(()=>guide('',t.tr,t.en),300);
 }
 $('toHunt').onclick=()=>{SFX.tap();openHunt()};
-$('hnSay').onclick=()=>{const t=hunt.tasks[hunt.i];guide('',t.tr,t.en)};
-function huntNext(){SFX.ok();const t=hunt.tasks[hunt.i];say(`Yes! ${t.target}!`);hunt.i++;
-  if(hunt.i>=hunt.tasks.length){pic=shuf(PICS.filter(p=>p.th===P.theme))[0];setTimeout(()=>win(),900)}else setTimeout(huntStep,1200)}
+$('hnSay').onclick=()=>{if(!hunt)return;const t=hunt.tasks[hunt.i];guide('',t.tr,t.en)};
+function huntNext(){if(!hunt)return;SFX.ok();const t=hunt.tasks[hunt.i];say(`Yes! ${t.target}!`);hunt.i++;
+  if(hunt.i>=hunt.tasks.length){pic=shuf(PICS.filter(p=>p.th===P.theme&&ageOK(p)))[0]||pic;setTimeout(()=>win(),900)}else setTimeout(huntStep,1200)}
 $('hnFound').onclick=huntNext;
 $('hnPhoto').onchange=async e=>{const f=e.target.files[0];if(!f)return;const img=await squareJpeg(f);if(img){addGallery(img);toast('Fotoğraf galeriye eklendi')}e.target.value='';huntNext()};
 
@@ -1527,11 +1619,14 @@ function phFinish(){if(PH.done)return;PH.done=true;const cv=phSnap(false),t=docu
   celebrate(()=>{toast('Galerine kaydedildi! ⭐');say('Beautiful!');PH.done=false})}
 $('phPrint').onclick=()=>{const cv=phSnap(true);const url=cv.toDataURL('image/png');const a=document.createElement('a');a.href=url;a.download='boyama-sayfasi.png';document.body.appendChild(a);a.click();a.remove();toast('Boyama sayfası indirildi; yazdırıp kağıtta da boyayabilirsiniz')};
 
+if(HARVEST){window.bdsDbg={show:x=>show(x),openTale:x=>openTale(x),paint:m=>{P.paintMode=m;save()}};window.bdsAll=()=>PICS;window.bdsSync=()=>syncNow(true);window.bdsSay=t=>say(t);window.bdsSayTr=t=>sayTr(t);window.bdsSetTheme=t=>{P.theme=t;pic=PICS.find(p=>p.th===t)};window.bdsFill=p=>defaultFill(p);window.bdsPH=()=>({n:PH.nComp,sz:PH.pix.map((p,c)=>[p.length,PH.compCl[c]]),W:PH.W,H:PH.H,labels:PH.labels.map(l=>[l.x,l.y,PH.compCl[l.c]])});}
 // =============== başlangıç ===============
+$('rNote').textContent=API?'Hesabınız güvenli sunucumuzda tutulur; başka telefondan giriş yapabilir, şifrenizi e-postayla sıfırlayabilirsiniz. Çocuk ses kayıtları, çizimler ve fotoğraflar telefondan çıkmaz.':'Bu sürümde hesabınız yalnızca bu telefonda saklanır.';
+if(cloudOn())setTimeout(()=>syncNow(false),1500);
 const acc0=S.get('account',null);
 if((!profiles||!profiles.length)&&(!acc0||!ACCOUNTS))show('welcome');
 else if(ACCOUNTS&&acc0&&!S.get('session',false))show('welcome');
 else if(!profiles||!profiles.length)openSetup('new');
 else if(profiles.length>1)show('who');
-else{load(profiles[0].id);show('home')}
+else{load(profiles[0].id);show(location.hash==='#tales'?'tales':'home')}
 }

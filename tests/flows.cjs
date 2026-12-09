@@ -1,0 +1,24 @@
+// Akış testleri: ebeveyn kapısı (tuş takımı, yanlışta kilit), kapı arkasında yaş değişikliği, konuşma.
+const {chromium}=require('playwright');const srv=require('./serve.cjs');
+const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,dokuz:9};
+(async()=>{const U=await srv.start();const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});
+  const errs=[];p.on('pageerror',e=>errs.push(e.message));const fail=m=>{errs.push(m)};
+  await p.goto(U);await p.click('#wGuest');await p.fill('#suName','Ela');await (await p.$$('#suAges button'))[2].click();await p.click('#suOk');await p.waitForTimeout(300);
+  if(await p.isVisible('#awGo'))await p.click('#awGo');
+  const answer=async()=>{const q=(await p.textContent('#gQ')).toLowerCase().split(/\s+/);const n=String(W[q[0]]*W[q[2]]);for(const d of n)await p.click(`#gPad button[data-n="${d}"]`);await p.click('#gOk');await p.waitForTimeout(250)};
+  const on=()=>p.$eval('section.scr.on',e=>e.id);
+  // 1) kilit simgesi → kapı → doğru yanıt → ebeveyn paneli
+  await p.click('#toParent');if(await on()!=='gate')fail('kapı açılmadı');
+  if(/\d/.test(await p.textContent('#gQ')))fail('soru rakam içeriyor');
+  await answer();if(await on()!=='parent')fail('doğru yanıtta panel açılmadı: '+await on());
+  // 2) yaş çubuğu → kapı → doğru yanıt → yaş değişir
+  await p.click('#nav button[data-tab=home]').catch(()=>{});await p.evaluate(()=>history.back());await p.waitForTimeout(300);
+  if(await on()!=='home'){await p.click('[data-go=home]').catch(()=>{});await p.waitForTimeout(300)}
+  await p.click('#ageBar button[data-age="7"]');if(await on()!=='gate')fail('yaş değişikliği kapıya gitmedi');
+  await answer();await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');
+  const sel=await p.$eval('#ageBar button.sel',e=>e.dataset.age).catch(()=>null);if(sel!=='7')fail('yaş değişmedi: '+sel);
+  // 3) üç yanlış yanıt → kilit
+  await p.click('#toParent');for(let i=0;i<3;i++){await p.click('#gPad button[data-n="1"]');await p.click('#gOk')}
+  if(!(await p.isDisabled('#gOk')))fail('3 yanlıştan sonra kilitlenmedi');
+  await b.close();srv.stop();
+  if(errs.length){console.log('SORUNLAR:\n'+errs.join('\n'));process.exit(1)}console.log('Tamam: ebeveyn kapısı, kapı arkasında yaş değişikliği ve kilit çalışıyor.')})();

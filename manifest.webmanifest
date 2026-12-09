@@ -1,7 +1,7 @@
 {
   "name": "Boya Duy Söyle",
   "short_name": "Boya Duy",
-  "description": "3–7 yaş için boyarken, çizerken ve oynarken İngilizce: boyama, masallar, şarkılar ve kelime oyunları.",
+  "description": "Boyarken İngilizce öğren: 3–7 yaş için yaşa göre boyama, masal, değerler eğitimi ve kelime oyunları. Reklamsız.",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",
@@ -29,9 +29,47 @@
       "purpose": "maskable"
     }
   ],
-  "id": "./",
+  "id": "/",
   "categories": [
     "education",
-    "kids"
+    "kids",
+    "entertainment"
+  ],
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "screenshots": [
+    {
+      "src": "shots/ss-1.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Yaşa göre boyama"
+    },
+    {
+      "src": "shots/ss-2.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Boyarken İngilizce"
+    },
+    {
+      "src": "shots/ss-3.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Masallar"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Masallar",
+      "url": "./#tales",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }

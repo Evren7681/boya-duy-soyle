@@ -5,7 +5,7 @@
 // Bu dosyada sürüm değiştirmeye gerek yok.
 const CACHE = 'bds';
 const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'data.js', 'data2.js', 'data3.js', 'data4.js',
-  'audio/index.js', 'fonts/fredoka-latin.woff2', 'fonts/fredoka-latin-ext.woff2',
+  'audio/index.json', 'config.js', 'privacy.html', 'fonts/fredoka-latin.woff2', 'fonts/fredoka-latin-ext.woff2',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -18,6 +18,9 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+
+  // ses paketleri (.bin): tarayıcı kendi önbelleğini ve parça indirmeyi (Range) kullanır
+  if (/\/audio\/.+\.bin$/.test(url.pathname)) return;
 
   if (/\/audio\/.+\.mp3$/.test(url.pathname)) {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {

@@ -607,7 +607,7 @@ html[data-age="6"] .pic span,html[data-age="7"] .pic span{font-size:12px}
 .wstrip .ws-big{font-size:32px;line-height:1}.wstrip .fl{color:var(--acc);font-size:40px}
 .wstrip>span{font-size:15px;opacity:.85}
 .wstrip .tiles{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
-.wstrip .tiles button{width:38px;height:44px;border-radius:10px;background:var(--soft);font:700 24px Fredoka,sans-serif;color:var(--ink);box-shadow:0 3px 0 var(--line);text-transform:uppercase}
+.wstrip .tiles button{width:38px;height:44px;border-radius:10px;background:var(--soft);font:700 24px Fredoka,sans-serif;color:var(--ink);box-shadow:0 3px 0 var(--line)}
 .wstrip .tiles button.on{background:var(--acc);color:#fff;transform:translateY(-3px)}
 .wstrip .tiles .gap{width:10px}
 .wstrip .sent{font-size:24px;font-weight:700}.wstrip .sent button{font:inherit;color:inherit;padding:0 2px;border-radius:8px}.wstrip .sent button:active{background:var(--soft)}
@@ -640,6 +640,14 @@ html[data-age="6"] .pic span,html[data-age="7"] .pic span{font-size:12px}
 .atage{text-align:center;margin:-4px 0 8px;font-weight:600}
 .tcats{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px}.tcats::-webkit-scrollbar{display:none}
 .tcats button{white-space:nowrap;flex:none}
+/* ebeveyn kapısı */
+.gq{font-size:24px;font-weight:700;margin:6px 0 4px}
+.gdisp{font:700 34px Fredoka,sans-serif;letter-spacing:6px;min-height:46px;background:var(--soft);border-radius:14px;margin:6px auto;max-width:200px;display:grid;place-items:center}
+.gpad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:300px;margin:8px auto}
+.gpad button{height:52px;border-radius:14px;background:var(--card);font:700 24px Fredoka,sans-serif;color:var(--ink);box-shadow:0 3px 0 var(--line)}
+.gpad .gdel{background:var(--soft)}
+.gpad.lock{opacity:.4;pointer-events:none}
+
 
 /* yatay ekran ve tablet yatay: resim/tuval solda, araçlar sağda (kaydırmadan boyanır).
    .split olan ekranlarda .vis sınıflı öğe sol sütuna yerleşir. Tuval boyutu app.js canvasSide() ile aynı hesaptır. */

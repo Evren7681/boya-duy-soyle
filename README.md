@@ -8,7 +8,7 @@
 |---|---|
 | `index.html`, `app.js`, `styles.css` | Uygulama |
 | `data.js` … `data4.js` | İçerik: resimler, masallar, şarkılar, değerler, okunuşlar |
-| `audio/` | Kayıtlı sesler. `audio/index.js` hangi kayıtların var olduğunu listeler; listede olmayan her cümle telefonun sesiyle okunur |
+| `audio/` | Kayıtlı sesler. `audio/index.json` hangi cümlenin hangi kayıtta (ya da ses paketinin hangi parçasında) olduğunu listeler; listede olmayan her cümle telefonun sesiyle okunur |
 | `fonts/` | Fredoka yazı tipi (SIL OFL 1.1), uygulamanın içinde |
 | `sw.js` | Çevrimdışı çalışma ve otomatik güncelleme |
 | `tests/` | Otomatik testler |
