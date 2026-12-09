@@ -12,6 +12,9 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
+  // ses paketleri: tarayıcı kendi önbelleğini ve parça indirmeyi (Range) kullanır
+  if (url.origin === location.origin && /\/audio\/.+\.bin$/.test(url.pathname)) return;
+
   if (url.origin === location.origin) {
     const key = req.mode === 'navigate' ? 'index.html' : req;
     e.respondWith(

@@ -1,7 +1,7 @@
 {
   "name": "Boya Duy Söyle",
   "short_name": "Boya Duy",
-  "description": "Boyarken İngilizce öğren: 3-6 yaş için boyama ve kelime oyunları.",
+  "description": "Boyarken İngilizce öğren: 3–7 yaş için yaşa göre boyama, masal, değerler eğitimi ve kelime oyunları. Reklamsız.",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",
@@ -10,8 +10,66 @@
   "background_color": "#ffd84d",
   "theme_color": "#ffd84d",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/",
+  "categories": [
+    "education",
+    "kids",
+    "entertainment"
+  ],
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "screenshots": [
+    {
+      "src": "shots/ss-1.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Yaşa göre boyama"
+    },
+    {
+      "src": "shots/ss-2.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Boyarken İngilizce"
+    },
+    {
+      "src": "shots/ss-3.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Masallar"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Masallar",
+      "url": "./#tales",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }

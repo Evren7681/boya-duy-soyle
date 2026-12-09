@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Boya Duy Söyle</title>
-<meta name="claude:search" content="Çocuklar için boyama, çizim ve oyunlarla İngilizce öğreten mobil uygulama prototipi, 3–7 yaş ve 1. sınıfa göre ayarlanır. Otuz sekiz resim boyanır; balon, yıldız sayma, hafıza, şekil, ilk harf, harf çizme, kelime yapma, okuma ve konuşma oyunları, özgün şarkılar, kısa hikâyeler ve çıkartma albümü vardır. Atölye sekmesinde adım adım çizim, ayna modlu serbest çizim, renk karıştırma ve çizgi çalışması bulunur. Ebeveyn panelinde çocuk profilleri, haftalık rapor, süre sınırı ve öğretmen için çalışma kağıdı yazdırma yer alır.">
+<meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-09.3">
+<meta name="bds-build" content="2026-12-09.4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,12 +38,12 @@
     <label class="f" for="rName">Adınız soyadınız</label><input class="inp" id="rName" autocomplete="name" maxlength="40">
     <label class="f" for="rMail">E-posta</label><input class="inp" id="rMail" type="email" inputmode="email" autocomplete="email" maxlength="80">
     <label class="f" for="rTel">Cep telefonu</label><input class="inp" id="rTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05XX XXX XX XX" maxlength="17">
-    <label class="f" for="rPw">Şifre (en az 6 karakter)</label><input class="inp" id="rPw" type="password" autocomplete="new-password" maxlength="64">
+    <label class="f" for="rPw">Şifre (en az 8 karakter)</label><input class="inp" id="rPw" type="password" autocomplete="new-password" maxlength="64">
     <label class="chk"><input type="checkbox" id="rKvkk"><span><button type="button" class="link" id="rLegal">Aydınlatma metnini</button> okudum; hesabım için verilerimin işlenmesini kabul ediyorum. (zorunlu)</span></label>
     <label class="chk"><input type="checkbox" id="rMkt"><span>Yeni içerik ve kampanyalarla ilgili e-posta ve SMS almak istiyorum. (isteğe bağlı)</span></label>
     <div class="err" id="rErr"></div>
     <button class="btn big" type="submit">Kayıt ol</button>
-    <p class="small">Bu test sürümünde hesabınız yalnızca bu telefonda saklanır. Başka cihazdan giriş ve şifre sıfırlama, sunucu bağlandığında gelecek.</p>
+    <p class="small" id="rNote"></p>
   </form>
 </section>
 
@@ -54,7 +54,22 @@
     <label class="f" for="lPw">Şifre</label><input class="inp" id="lPw" type="password" autocomplete="current-password" maxlength="64">
     <div class="err" id="lErr"></div>
     <button class="btn big" type="submit">Giriş yap</button>
+    <p class="small"><button type="button" class="link" id="lForgot">Şifremi unuttum</button></p>
     <p class="small">Hesabınız yok mu? <button type="button" class="link" data-go="register">Kayıt olun</button></p>
+  </form>
+</section>
+
+<section class="scr" id="pwreset">
+  <div class="hdr"><button class="round" data-go="login" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Şifre sıfırlama</h2></div>
+  <form class="box form" id="rsForm" novalidate>
+    <p class="small" id="rsInfo">Hesabınızın e-posta adresini yazın; size 6 haneli bir kod gönderelim.</p>
+    <label class="f" for="rsMail">E-posta</label><input class="inp" id="rsMail" type="email" inputmode="email" autocomplete="email" maxlength="80">
+    <div id="rsStep2" hidden>
+      <label class="f" for="rsCode">E-postadaki kod</label><input class="inp" id="rsCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+      <label class="f" for="rsPw">Yeni şifre (en az 8 karakter)</label><input class="inp" id="rsPw" type="password" autocomplete="new-password" maxlength="64">
+    </div>
+    <div class="err" id="rsErr"></div>
+    <button class="btn big" type="submit" id="rsBtn">Kod gönder</button>
   </form>
 </section>
 
@@ -104,7 +119,7 @@
   <div class="tabs subtabs" id="tabs"></div>
   <p class="small" id="picNone" hidden style="text-align:center">Bu isimde bir resim yok. Başka bir kelime deneyin.</p>
   <div class="grid" id="grid"></div>
-  <p class="note">Prototip · <span id="ver"></span></p>
+  <p class="note"><span id="ver"></span></p>
 </section>
 
 <section class="scr" id="color">
@@ -372,9 +387,10 @@
 <section class="scr" id="gate">
   <div class="box">
     <h2>Ebeveyn kontrolü</h2>
-    <p>Devam etmek için soruyu yanıtlayın.</p>
-    <p style="font-size:30px;font-weight:700;margin:6px 0" id="gQ">7 × 8 = ?</p>
-    <input class="ans" id="gA" inputmode="numeric" autocomplete="off" aria-label="Yanıt">
+    <p id="gWhy">Bu bölüm ebeveynler içindir. Devam etmek için soruyu yanıtlayın.</p>
+    <p class="gq" id="gQ">yedi kere sekiz kaç eder?</p>
+    <div class="gdisp" id="gA" aria-live="polite"></div>
+    <div class="gpad" id="gPad"></div>
     <div class="err" id="gErr"></div>
     <div class="tools"><button class="btn" id="gBack">Vazgeç</button><button class="btn big" id="gOk">Tamam</button></div>
   </div>
@@ -436,6 +452,7 @@
   </div>
   <div class="card" id="accCard"></div>
   <div class="card ageprog" id="ageProg"></div>
+  <p class="small" style="text-align:center"><a href="privacy.html" target="_blank" rel="noopener">Gizlilik politikası</a> · <a href="privacy.html#iletisim" target="_blank" rel="noopener">Destek ve iletişim</a></p>
   <div class="card">
     <h3>Çocuk profilleri</h3>
     <div class="profs" id="pProfs"></div>
@@ -484,7 +501,7 @@
     <p class="small" id="pPaintD"></p>
   </div>
   <div class="card">
-    <h3>Uygulama (test aşaması)</h3>
+    <h3>Uygulama</h3>
     <p style="margin:0;font-size:15px" id="appInfo"></p>
     <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="appInst">Telefona yükle</button><button class="btn sm" id="appChk">Güncellemeleri kontrol et</button><button class="btn sm" id="appReload">Yeniden yükle</button></div>
     <p class="small" id="appHint">iPhone'da: Safari'de Paylaş düğmesi → "Ana Ekrana Ekle". Android'de: Chrome menüsü → "Ana ekrana ekle" ya da "Uygulamayı yükle".</p>
@@ -500,6 +517,7 @@
     <div class="seg"><select id="vsTr" aria-label="Türkçe ses"></select><button class="btn sm" id="vsTrT">Dene</button></div>
     <label class="f">Konuşma hızı</label>
     <div class="seg" id="vsRate"></div>
+    <p class="small vsvox" id="vsVox"></p>
     <p class="small" id="vsNote">Sesler telefonunuzdan gelir. Daha doğal sesler için telefonun ayarlarında "Metin okuma" bölümünden Google ya da Apple'ın gelişmiş seslerini indirebilirsiniz.</p>
   </div>
   <div class="card">
@@ -514,7 +532,7 @@
     <div class="seg"><select id="tTheme" aria-label="Tema seç"></select><button class="btn" id="tPrint">Çalışma kağıdı yazdır</button></div>
     <div class="seg" style="margin-top:8px"><select id="prSel" aria-label="Resim seç"></select><button class="btn" id="prBtn">Tek sayfa yazdır</button></div>
     <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="tCopy">Kelime listesini kopyala</button></div>
-    <p class="small" id="prNote">Yazdırma, uygulama Cloudflare adresinden açıldığında çalışır.</p>
+    <p class="small" id="prNote" hidden>Bu önizlemede yazdırma kapalı; telefona yüklenen uygulamada çalışır.</p>
   </div>
   <div class="card">
     <h3>İlerlemeyi sıfırla</h3>
@@ -556,13 +574,15 @@
   <p><b>Veri sorumlusu:</b> [Şirket / şahıs adı, adres] (yayından önce doldurulacak).</p>
   <p><b>İşlenen veriler:</b> Ebeveynin adı soyadı, e-posta adresi, telefon numarası ve şifrenin geri çevrilemez özeti (hash).</p>
   <p><b>Amaç:</b> Hesabın oluşturulması ve yönetimi, giriş, hizmetle ilgili bilgilendirme. İsteğe bağlı onay verilirse kampanya ve yeni içerik iletileri.</p>
-  <p><b>Çocuğa ait bilgiler:</b> Çocuğun adı, yaşı, ilerlemesi, çizimleri ve ses kayıtları yalnızca bu cihazda saklanır, sunucuya gönderilmez. Konuşma oyununda mikrofon açılırsa telefonun konuşma tanıma servisi sesi üreticinin sunucusunda işleyebilir; bu özellik varsayılan olarak kapalıdır.</p>
+  <p><b>Çocuğa ait bilgiler:</b> Çocuğun ses kayıtları, çizimleri ve fotoğrafları yalnızca bu cihazda saklanır, sunucuya gönderilmez. Bulut hesabı açarsanız takma adı, yaşı ve uygulama ilerlemesi cihazlar arası eşitleme için sunucumuzda yedeklenir. Konuşma oyununda mikrofon açılırsa telefonun konuşma tanıma servisi sesi üreticinin sunucusunda işleyebilir; bu özellik varsayılan olarak kapalıdır.</p>
   <p><b>Haklarınız:</b> 6698 sayılı KVKK'nın 11. maddesindeki haklarınızı (bilgi talep etme, düzeltme, silme vb.) [iletişim adresi] üzerinden kullanabilirsiniz. Hesabınızı ebeveyn panelinden silebilirsiniz.</p>
+  <p><a href="privacy.html" target="_blank" rel="noopener">Gizlilik politikasının tamamını okuyun</a></p>
   <p class="small">Bu metin bir taslaktır; yayına almadan önce bir hukukçuya kontrol ettirilmelidir.</p>
   </div>
   <div class="tools"><button class="btn big" id="legalOk">Tamam</button></div>
 </div></div>
 
+<script src="config.js"></script>
 <script src="data.js"></script>
 <script src="data2.js"></script>
 <script src="data3.js"></script>
