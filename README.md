@@ -13,6 +13,7 @@
 | `sw.js` | Çevrimdışı çalışma ve otomatik güncelleme |
 | `tests/` | Otomatik testler |
 | `tools/build.mjs` | Yayın paketi (`dist/`) |
+| `server/` | Hesap ve bulut yedekleme sunucusu (Cloudflare Workers + D1). İsteğe bağlı: `config.js` boşken uygulama hesapsız çalışır |
 | `android/` | Google Play için Android projesi (Capacitor) |
 
 ## Komutlar
@@ -23,6 +24,7 @@ npm test             # tüm ekranlar, 4 ekran boyutu, 276 resim, çevrimdışı 
 npm run build        # dist/ klasörünü üretir (web ve mağaza sürümü buradan çıkar)
 npm run test:dist    # dist/ paketini test eder
 npm run cap:sync     # dist/ klasörünü Android projesine kopyalar
+npm run test:server  # hesap sunucusunu yerelde çalıştırıp uygulamayla birlikte dener
 ```
 
 Her yayında `index.html` içindeki `bds-build` sürümünü artırın; telefona yüklü uygulama "Yeni sürüm hazır" uyarısını buna göre gösterir.
@@ -30,6 +32,26 @@ Her yayında `index.html` içindeki `bds-build` sürümünü artırın; telefona
 ## Web'de yayın (Cloudflare Pages)
 
 `npm run build` → `dist/` klasörünün içeriğini Cloudflare Pages'e yükleyin. `_headers` dosyası önbellek ve güvenlik başlıklarını ayarlar.
+
+## Hesap sunucusu (isteğe bağlı)
+
+Uygulama hesap olmadan tam çalışır; ilerleme telefonda kalır. Ebeveynlerin ilerlemeyi birden çok cihazda görmesi için hesap sunucusu `server/` klasöründedir.
+Sunucuya yalnızca ebeveynin adı, e-postası, telefonu, şifrenin özeti ve profil ilerlemesi gider. Çocuğun ses kayıtları, çizimleri ve fotoğrafları gitmez.
+
+1. Cloudflare hesabıyla giriş: `npx wrangler login`
+2. Veritabanı: `npx wrangler d1 create bds`. Verilen `database_id` değerini `server/wrangler.toml` dosyasına yazın.
+3. Tablolar: `cd server && npx wrangler d1 execute bds --remote --file=schema.sql`
+4. `server/wrangler.toml` içinde `ALLOWED_ORIGINS` değerine sitenin adresini yazın.
+5. Şifre sıfırlama e-postası için [Resend](https://resend.com) anahtarı: `npx wrangler secret put RESEND_API_KEY`. Alan adınızı Resend'de doğrulayıp `MAIL_FROM` değerini ona göre değiştirin.
+6. Yayın: `cd server && npx wrangler deploy`. Çıkan adresi (ör. `https://boya-duy-soyle-api.<hesap>.workers.dev`) kök dizindeki `config.js` içine `window.BDS_API='...'` olarak yazın.
+   Uygulamada "Kayıt ol" ve "Giriş yap" düğmeleri o zaman görünür.
+
+Güvenlik:
+- Şifreler PBKDF2 (100.000 tur) ile saklanır.
+- Oturum jetonlarının yalnızca SHA-256 özeti tutulur; jetonlar 60 gün geçerlidir.
+- Giriş, kayıt ve sıfırlama denemelerine sınır vardır.
+- Şifre sıfırlanınca bütün cihazlardaki oturumlar kapanır.
+- Hesap silindiğinde bütün veriler silinir.
 
 ## Google Play
 

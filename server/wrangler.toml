@@ -1,0 +1,16 @@
+# Boya Duy Söyle hesap sunucusu
+# Kurulum adımları için README.md → "Hesap sunucusu"
+name = "boya-duy-soyle-api"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Uygulamanın yayınlandığı web adresleri (virgülle). Mağaza uygulaması her zaman izinlidir.
+ALLOWED_ORIGINS = "https://boya-duy-soyle.pages.dev"
+MAIL_FROM = "Boya Duy Söyle <onboarding@resend.dev>"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bds"
+# `npx wrangler d1 create bds` komutunun verdiği kimliği buraya yazın
+database_id = "00000000-0000-0000-0000-000000000000"
