@@ -683,3 +683,61 @@ html[data-age="6"] .pic span,html[data-age="7"] .pic span{font-size:12px}
 .wiz .name{margin-top:12px}
 .seg{display:flex;gap:10px;margin-top:8px}.seg button{flex:1;background:var(--soft);border-radius:16px;padding:10px;font-weight:600;font-size:18px;box-shadow:0 4px 0 var(--line)}.seg button.sel{background:var(--acc);color:#fff}
 .avs small{display:block;font-weight:600;font-size:14px;padding-bottom:4px}
+/* oyun arkadaşı kartı (dünü hatırla, gizemli resim, yarının kutusu) */
+.buddy{background:var(--card);border-radius:22px;padding:12px;box-shadow:0 5px 0 var(--line);margin-bottom:12px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:6px 10px;align-items:start}
+.buddy:empty{display:none}
+.bd-av{width:64px;height:64px;animation:wv 2.4s ease-in-out infinite}
+.bd-av svg{width:100%;height:100%}
+.bd-b{background:var(--soft);border-radius:16px 16px 16px 4px;padding:8px 12px;position:relative}
+.bd-b small{display:block;font-weight:700;color:var(--acc);font-size:13px}
+.bd-b p{margin:2px 0 0;font-size:16px;line-height:1.3}
+.bd-act,.bd-pics,.bd-mys{grid-column:1/-1;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.bd-pics .pic{width:31%;max-width:120px;padding:4px}
+.bd-pics .pic.ok{outline:5px solid var(--ok)}
+.bd-mys .pic{width:120px;padding:4px}
+.bd-mys .pic b{display:block}
+.bd-mys .pic span{font-size:13px;opacity:.8}
+.sil{position:relative;width:96px;height:96px;display:block;flex:none}
+.sil svg{width:100%;height:100%;filter:brightness(0) opacity(.22)}
+.sil i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:44px;font-weight:700;color:var(--acc)}
+.bxs{display:flex;gap:8px}
+.bxs button,.bx-done{background:none;border:0;padding:0;width:74px;display:grid;justify-items:center;font-size:13px;text-align:center}
+.bxs button svg{width:74px;height:74px;transition:transform .2s}
+.bxs button:hover svg,.bxs button:focus-visible svg{transform:translateY(-4px) rotate(-4deg)}
+.bxs button.open{animation:pop .5s}
+.bxs .gi,.bx-done .gi{width:62px;height:62px;display:block;background:#fff;border-radius:14px}
+.bxs .gi svg,.bx-done .gi svg{width:100%;height:100%}
+.bx-done{width:auto;display:flex;align-items:center;gap:8px;font-size:15px;text-align:left}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+/* bahçe (alev serisinin yerine) */
+.garden{display:flex;align-items:center;gap:4px;background:none;border:0;padding:0;color:#43a047;font-weight:700;white-space:nowrap;font:inherit}
+.garden svg{width:38px;height:38px}
+/* güzel kapanış */
+.wave.sleepy{animation:sl 3s ease-in-out infinite;position:relative}
+@keyframes sl{50%{transform:translateY(4px) rotate(-3deg)}}
+.wave.sleepy::after{content:"z z";position:absolute;right:-18px;top:-6px;font-weight:700;font-size:22px;color:var(--acc);animation:zz 2s ease-in-out infinite}
+@keyframes zz{0%{opacity:0;transform:translateY(8px)}50%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
+.chips button{background:var(--soft);border-radius:999px;padding:6px 12px;font-weight:700;font-size:15px;border:0;color:inherit}
+.stopnext{margin:8px 0}
+.stopnext small{display:block;font-weight:600;opacity:.8;margin-bottom:6px}
+.stopnext .bxs{justify-content:center}
+.stopnext .bx-done{justify-content:center}
+/* sürpriz */
+.surp .box{text-align:center}
+.sp-av{width:110px;height:110px;margin:0 auto;animation:wv 1.2s ease-in-out infinite}
+.sp-av svg{width:100%;height:100%}
+.sp-gift{background:none;border:0;padding:0;width:150px;height:150px;margin:6px auto;display:block;animation:wv 1s ease-in-out infinite}
+.sp-gift.open{animation:pop .6s}
+.sp-gift svg{width:100%;height:100%}
+/* albüm: sayfa okuma */
+.alb h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.alb h3 small{font-size:14px;opacity:.7}
+.alb h3 .rd{margin-left:auto;font-size:13px;padding:6px 10px;background:var(--soft);box-shadow:none}
+.alb button.rd-on{outline:5px solid var(--acc);transform:scale(1.06)}
+/* ebeveyn: bu akşam */
+.eve-q{background:var(--soft);border-radius:16px;padding:10px 12px;margin-top:8px}
+.eve-q small{display:block;font-weight:600;opacity:.75}
+.eve-q b[lang]{display:block;font-size:19px;margin:2px 0}
+.eve-q span{font-size:14px}
+@media (prefers-reduced-motion:reduce){.bd-av,.wave.sleepy,.wave.sleepy::after,.sp-av,.sp-gift{animation:none}}

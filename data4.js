@@ -83,3 +83,26 @@ const MASCOTS=[
 ];
 const mascotSvg=m=>{const b=AVATARS.find(x=>x.id===m.base);return (b?b.svg:'')+m.a.map(([t,x,y,s,r,c])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${MSK_ACC[t](c)}</g>`).join('')};
 const mascotsFor=(age,g)=>MASCOTS.filter(m=>m.age===age&&(!g||m.g===g));
+
+// ---- sürpriz (hediye) çıkartmaları: günde en fazla bir kez, boyama bitince ----
+const GIFTS=[
+ {id:'gStar',en:'golden star',tr:'altın yıldız',svg:'<path d="M150 30l34 72 78 10-57 54 15 78-70-38-70 38 15-78-57-54 78-10z" fill="#fdd835"/><circle cx="128" cy="150" r="9" fill="#1d2a6b"/><circle cx="172" cy="150" r="9" fill="#1d2a6b"/><path d="M132 182q18 14 36 0" fill="none"/>'},
+ {id:'gRain',en:'rainbow',tr:'gökkuşağı',svg:'<path d="M30 220a120 120 0 0 1 240 0" fill="none" stroke="#ff5a4e" stroke-width="22"/><path d="M52 220a98 98 0 0 1 196 0" fill="none" stroke="#fdd835" stroke-width="22"/><path d="M74 220a76 76 0 0 1 152 0" fill="none" stroke="#43a047" stroke-width="22"/><path d="M96 220a54 54 0 0 1 108 0" fill="none" stroke="#1e88e5" stroke-width="22"/><ellipse cx="60" cy="226" rx="44" ry="24" fill="#fff"/><ellipse cx="240" cy="226" rx="44" ry="24" fill="#fff"/>'},
+ {id:'gCrown',en:'crown',tr:'taç',svg:'<path d="M50 220l-10-130 60 60 50-90 50 90 60-60-10 130z" fill="#fdd835"/><rect x="50" y="215" width="200" height="30" rx="8" fill="#ffb300"/><circle cx="150" cy="180" r="16" fill="#ff5a4e"/><circle cx="95" cy="190" r="11" fill="#1e88e5"/><circle cx="205" cy="190" r="11" fill="#43a047"/>'},
+ {id:'gMedal',en:'medal',tr:'madalya',svg:'<path d="M110 30h30l20 90h-30zM190 30h-30l-20 90h30z" fill="#1e88e5"/><circle cx="150" cy="190" r="72" fill="#fdd835"/><circle cx="150" cy="190" r="48" fill="#ffb300"/><path d="M150 160l10 20 22 3-16 15 4 22-20-11-20 11 4-22-16-15 22-3z" fill="#fff"/>'},
+ {id:'gHeart',en:'heart',tr:'kalp',svg:'<path d="M150 260C60 200 30 150 40 105c10-45 70-60 110-15 40-45 100-30 110 15 10 45-20 95-110 155z" fill="#ff5a4e"/><path d="M80 110q10-25 35-25" fill="none" stroke="#fff" stroke-width="10"/>'},
+ {id:'gRocket',en:'rocket',tr:'roket',svg:'<path d="M150 25c50 40 60 110 40 170h-80c-20-60-10-130 40-170z" fill="#fff"/><circle cx="150" cy="110" r="24" fill="#1e88e5"/><path d="M110 165l-40 50 45-5zM190 165l40 50-45-5z" fill="#ff5a4e"/><path d="M125 200l25 75 25-75z" fill="#ffb300"/>'},
+ {id:'gCake',en:'cake',tr:'pasta',svg:'<rect x="60" y="150" width="180" height="100" rx="16" fill="#f8bbd0"/><path d="M60 180q22 22 45 0t45 0 45 0 45 0" fill="#fff"/><rect x="142" y="95" width="16" height="55" fill="#1e88e5"/><path d="M150 60q16 20 0 32-16-12 0-32z" fill="#ffb300"/>'},
+ {id:'gTrophy',en:'trophy',tr:'kupa',svg:'<path d="M90 40h120v60a60 60 0 0 1-120 0z" fill="#fdd835"/><path d="M90 60H50q0 60 50 70M210 60h40q0 60-50 70" fill="none"/><rect x="138" y="160" width="24" height="45" fill="#ffb300"/><rect x="95" y="205" width="110" height="40" rx="8" fill="#8d6e63"/>'}
+];
+const giftSvg=g=>`<svg viewBox="0 0 300 300" role="img" aria-label="${g.en}"><g stroke="#1d2a6b" stroke-width="6" stroke-linejoin="round">${g.svg}</g></svg>`;
+
+// ---- büyüyen bahçe: alev serisi yerine, hiç kurumayan bahçe (her tamamlanan gün bir çiçek) ----
+function gardenSvg(n){
+  const f=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0v40" stroke="#43a047" stroke-width="5"/>${[0,72,144,216,288].map(a=>`<circle cx="${Math.round(12*Math.cos(a*Math.PI/180))}" cy="${Math.round(12*Math.sin(a*Math.PI/180))}" r="9" fill="${c}"/>`).join('')}<circle r="7" fill="#fdd835"/></g>`;
+  const C=['#ff5a4e','#ab47bc','#1e88e5','#ff7043','#ec407a','#ffb300','#26a69a'];
+  let h='<rect x="10" y="78" width="80" height="16" rx="8" fill="#8d6e63"/>';
+  if(n<=0)h+='<ellipse cx="50" cy="76" rx="8" ry="5" fill="#8d6e63"/>';
+  else if(n===1)h+='<path d="M50 78V60" stroke="#43a047" stroke-width="5"/><path d="M50 64q-14-10-18 2 12 4 18-2zM50 60q12-12 18 0-10 6-18 0z" fill="#66bb6a"/>';
+  else{const k=Math.min(n,7),xs=[50,30,70,18,82,40,60];for(let i=0;i<k;i++)h+=f(xs[i],(i===0?34:44)+(i>2?6:0),C[i%7],i===0?1:.8)}
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${h}</svg>`}

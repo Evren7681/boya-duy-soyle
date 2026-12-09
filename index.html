@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-09.9">
+<meta name="bds-build" content="2026-12-09.10">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -113,6 +113,7 @@
   </div>
   <div class="agebar" id="ageBar"></div>
   <button class="ageworld" id="ageWorld" aria-label="Yaş dünyası"></button>
+  <div class="buddy" id="buddy" aria-live="polite"></div>
   <div class="quest" id="quest"></div>
   <div class="fam">
     <button id="toTalk"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h26a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H18l-8 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#fff" stroke="#1d2a6b" stroke-width="3"/><path d="M26 22h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-2v6l-7-6h-5a4 4 0 0 1-4-4z" fill="#ff5a4e" stroke="#1d2a6b" stroke-width="3"/></svg><span><b>Birlikte konuşun</b><small id="talkSub">Bugünün 3 kelimesi</small></span></button>
@@ -343,7 +344,7 @@
 
 <section class="scr" id="album">
   <div class="hdr"><h2>Albümüm</h2><span class="cnt" id="aCnt">0 / 38</span></div>
-  <p style="margin:0 0 6px">Her oyunu kazandığında yeni bir çıkartma gelir. Hepsini topla!</p>
+  <p style="margin:0 0 6px" id="aInfo">Öğrendiğin her kelime ve kazandığın her oyun yeni bir çıkartma getirir.</p>
   <div class="alb" id="alb"></div>
 </section>
 
@@ -408,7 +409,9 @@
   <div class="box">
     <div class="wave" id="stopAv"></div>
     <h2>Bugünlük bu kadar!</h2>
-    <p>Harika çalıştın. <b>Bye bye! See you tomorrow!</b></p>
+    <p id="stopSum">Harika çalıştın. <b>Bye bye! See you tomorrow!</b></p>
+    <div class="chips" id="stopWords" lang="en"></div>
+    <div class="stopnext" id="stopNext"></div>
     <div class="mission">
       <small>Ekran kapanınca görevin</small>
       <b id="msT">Evde 3 kırmızı şey bul!</b>
@@ -466,13 +469,14 @@
     <div class="profs" id="pProfs"></div>
     <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="pAdd">+ Yeni profil</button><button class="btn sm" id="pEdit">Bu profili düzenle</button><button class="btn sm" id="pDel">Bu profili sil</button></div>
   </div>
+  <div class="card eve" id="pEve"></div>
   <div class="card">
     <h3 id="wkTitle">Bu hafta</h3>
     <div class="stats">
       <div class="stat"><b id="pWords">0</b><span>bu hafta yeni kelime</span></div>
       <div class="stat"><b id="pWins">0</b><span>kazanılan oyun</span></div>
       <div class="stat"><b id="pDone">0</b><span>boyanan resim</span></div>
-      <div class="stat"><b id="pStreak">0</b><span>günlük seri</span></div>
+      <div class="stat"><b id="pStreak">0</b><span>bahçedeki çiçek</span></div>
     </div>
     <h3 style="margin-top:14px;font-size:16px">Günlük süre (dakika)</h3>
     <div class="week" id="pWeek"></div>
@@ -556,6 +560,12 @@
 <div id="printArea"></div>
 </div>
 
+<div class="win surp" id="surp" role="dialog" aria-label="Sürpriz"><div class="box">
+  <div class="sp-av" id="spAv"></div>
+  <p id="spTxt"></p>
+  <button class="sp-gift" id="spGift" aria-label="Hediyeyi aç"></button>
+  <div class="tools"><button class="btn big" id="spOk" hidden>Teşekkürler!</button></div>
+</div></div>
 <div class="win" id="win"><div class="box">
   <div class="big-star" aria-hidden="true">★</div>
   <h2>Süpersin!</h2>
@@ -587,7 +597,7 @@
   <p><b>Kısaca:</b> Reklam yok, takip yok. Çocuğunuzun bilgileri, çizimleri ve ses kayıtları yalnızca bu cihazda saklanır.</p>
   <p><b>Veri sorumlusu:</b> [Şirket / şahıs adı, adres] (yayından önce doldurulacak).</p>
   <p><b>Ebeveyn hesabı (isteğe bağlı):</b> Uygulama hesap açmadan kullanılabilir. Hesap açarsanız adınız soyadınız, e-posta adresiniz, telefon numaranız ve şifrenizin geri çevrilemez özeti (hash) hesabın yönetimi, giriş ve şifre sıfırlama için işlenir. İsteğe bağlı onay verirseniz kampanya ve yeni içerik iletileri gönderilir.</p>
-  <p><b>Çocuğa ait bilgiler:</b> Çocuğun ses kayıtları, çizimleri ve fotoğrafları yalnızca bu cihazda saklanır, hiçbir sunucuya gönderilmez. Hesap açmazsanız çocuğun takma adı, yaşı ve ilerlemesi de yalnızca cihazda kalır; hesap açarsanız bunlar cihazlar arası eşitleme için sunucumuzda yedeklenir.</p>
+  <p><b>Çocuğa ait bilgiler:</b> Çocuğun ses kayıtları, çizimleri ve fotoğrafları yalnızca bu cihazda saklanır, hiçbir sunucuya gönderilmez. Hesap açmazsanız çocuğun takma adı, yaşı, kız/erkek seçimi (yalnızca maskot önerisi için) ve ilerlemesi de yalnızca cihazda kalır; hesap açarsanız bunlar cihazlar arası eşitleme için sunucumuzda yedeklenir.</p>
   <p><b>Mikrofon:</b> "Konuş bakalım" oyununda mikrofon izni açılırsa telefonun konuşma tanıma servisi sesi üreticinin (çoğunlukla Google veya Apple) sunucusunda işleyebilir. Bu özellik varsayılan olarak kapalıdır ve ebeveyn panelinden yönetilir. Sesli karne ve masal kayıtları cihazda kalır.</p>
   <p><b>Üçüncü taraflar:</b> Uygulamada reklam, analiz ya da takip aracı yoktur.</p>
   <p><b>Haklarınız:</b> 6698 sayılı KVKK'nın 11. maddesindeki haklarınızı (bilgi talep etme, düzeltme, silme vb.) [iletişim adresi] üzerinden kullanabilirsiniz. Hesabınızı ebeveyn panelinden silebilirsiniz.</p>
