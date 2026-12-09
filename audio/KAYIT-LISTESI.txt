@@ -1,0 +1,90 @@
+BOYA DUY SÖYLE - SES KAYIT LİSTESİ
+
+Bu klasöre aşağıdaki adlarla MP3 dosyası koyarsanız uygulama telefonun okuma sesi yerine bu kayıtları çalar.
+Eksik dosyalar için otomatik olarak telefonun sesi kullanılır; hepsini birden kaydetmeniz gerekmez.
+
+Öneri: anadili İngilizce (ABD aksanı), neşeli ve yavaş bir ses; her dosya tek kelime; başta/sonda en fazla 0,2 sn sessizlik;
+MP3, mono, 64-96 kbps yeterli. Dosya adları küçük harf ve aynen aşağıdaki gibi olmalı.
+
+KELİMELER (38 dosya)
+  w-cat.mp3    ->  "cat"   (kedi)
+  w-dog.mp3    ->  "dog"   (köpek)
+  w-fish.mp3    ->  "fish"   (balık)
+  w-bird.mp3    ->  "bird"   (kuş)
+  w-duck.mp3    ->  "duck"   (ördek)
+  w-frog.mp3    ->  "frog"   (kurbağa)
+  w-bee.mp3    ->  "bee"   (arı)
+  w-snail.mp3    ->  "snail"   (salyangoz)
+  w-turtle.mp3    ->  "turtle"   (kaplumbağa)
+  w-owl.mp3    ->  "owl"   (baykuş)
+  w-apple.mp3    ->  "apple"   (elma)
+  w-banana.mp3    ->  "banana"   (muz)
+  w-cherry.mp3    ->  "cherry"   (kiraz)
+  w-pear.mp3    ->  "pear"   (armut)
+  w-strawberry.mp3    ->  "strawberry"   (çilek)
+  w-carrot.mp3    ->  "carrot"   (havuç)
+  w-grapes.mp3    ->  "grapes"   (üzüm)
+  w-watermelon.mp3    ->  "watermelon"   (karpuz)
+  w-icecream.mp3    ->  "ice cream"   (dondurma)
+  w-cake.mp3    ->  "cake"   (pasta)
+  w-sun.mp3    ->  "sun"   (güneş)
+  w-car.mp3    ->  "car"   (araba)
+  w-house.mp3    ->  "house"   (ev)
+  w-tree.mp3    ->  "tree"   (ağaç)
+  w-flower.mp3    ->  "flower"   (çiçek)
+  w-ball.mp3    ->  "ball"   (top)
+  w-boat.mp3    ->  "boat"   (tekne)
+  w-star.mp3    ->  "star"   (yıldız)
+  w-rainbow.mp3    ->  "rainbow"   (gökkuşağı)
+  w-balloon.mp3    ->  "balloon"   (balon)
+  w-circle.mp3    ->  "circle"   (daire)
+  w-square.mp3    ->  "square"   (kare)
+  w-triangle.mp3    ->  "triangle"   (üçgen)
+  w-rectangle.mp3    ->  "rectangle"   (dikdörtgen)
+  w-heart.mp3    ->  "heart"   (kalp)
+  w-oval.mp3    ->  "oval"   (oval)
+  w-diamond.mp3    ->  "diamond"   (baklava)
+  w-hexagon.mp3    ->  "hexagon"   (altıgen)
+
+RENKLER (9 dosya)
+  c-red.mp3    ->  "red"   (kırmızı)
+  c-orange.mp3    ->  "orange"   (turuncu)
+  c-yellow.mp3    ->  "yellow"   (sarı)
+  c-green.mp3    ->  "green"   (yeşil)
+  c-blue.mp3    ->  "blue"   (mavi)
+  c-purple.mp3    ->  "purple"   (mor)
+  c-pink.mp3    ->  "pink"   (pembe)
+  c-brown.mp3    ->  "brown"   (kahverengi)
+  c-white.mp3    ->  "white"   (beyaz)
+
+SAYILAR (10 dosya)
+  n-1.mp3    ->  "one"
+  n-2.mp3    ->  "two"
+  n-3.mp3    ->  "three"
+  n-4.mp3    ->  "four"
+  n-5.mp3    ->  "five"
+  n-6.mp3    ->  "six"
+  n-7.mp3    ->  "seven"
+  n-8.mp3    ->  "eight"
+  n-9.mp3    ->  "nine"
+  n-10.mp3    ->  "ten"
+
+HARFLER (14 dosya; harfin İngilizce adı: A = "ey", B = "bi" ...)
+  l-a.mp3    ->  "A"
+  l-b.mp3    ->  "B"
+  l-c.mp3    ->  "C"
+  l-d.mp3    ->  "D"
+  l-f.mp3    ->  "F"
+  l-g.mp3    ->  "G"
+  l-h.mp3    ->  "H"
+  l-i.mp3    ->  "I"
+  l-o.mp3    ->  "O"
+  l-p.mp3    ->  "P"
+  l-r.mp3    ->  "R"
+  l-s.mp3    ->  "S"
+  l-t.mp3    ->  "T"
+  l-w.mp3    ->  "W"
+
+TOPLAM: 71 kısa kayıt.
+
+Not: Cümleler, şarkılar ve hikâyeler şimdilik telefonun sesiyle okunuyor; bunlar için ayrı kayıt listesi sonra eklenebilir.
