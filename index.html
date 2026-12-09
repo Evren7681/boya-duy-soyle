@@ -79,12 +79,21 @@
     <p id="suText">Çocuğunuz için bir profil oluşturalım. Oyunlar yaşına göre ayarlanır.</p>
     <label class="f" for="suName">Adı</label>
     <input class="name" id="suName" maxlength="14" autocomplete="off" placeholder="Örneğin Ela">
+    <label class="f">Kız mı, erkek mi?</label>
+    <div class="seg" id="suGs"></div>
     <label class="f">Yaşı</label>
     <div class="ages" id="suAges"></div>
-    <label class="f">Resmini seç</label>
+    <label class="f">Oyun arkadaşı</label>
     <div class="avs" id="suAvs"></div>
     <div class="err" id="suErr"></div>
     <div class="tools"><button class="btn" id="suCancel" hidden>Vazgeç</button><button class="btn big" id="suOk">Başla</button></div>
+  </div>
+</section>
+
+<section class="scr" id="wiz">
+  <div class="box wiz">
+    <div class="wz-top"><button class="round" id="wzBack" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="wz-dots" id="wzDots"></div><span style="width:56px"></span></div>
+    <div id="wzBody"></div>
   </div>
 </section>
 

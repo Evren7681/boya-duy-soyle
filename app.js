@@ -24,8 +24,8 @@ let toastT=0;
 const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2200)};
 const copyText=t=>{try{navigator.clipboard.writeText(t).then(()=>toast('Kopyalandı')).catch(()=>toast('Kopyalanamadı, bu önizlemede izin yok'))}catch(e){toast('Kopyalanamadı')}};
 const shake=el=>{el.classList.remove('no');void el.offsetWidth;el.classList.add('no')};
-const AVS=[...AVATARS.map(a=>a.id),'cat','owl','frog','fish'];
-const setAv=(el,id)=>{const A=AVATARS.find(a=>a.id===id);if(A){el.innerHTML=`<svg viewBox="0 0 300 300" role="img" aria-label="${A.tr}">${A.svg}</svg>`;return}const p=byId(id)||PICS[0];el.innerHTML=svgOf(p);paintWith(el,defaultFill(p))};
+const MSC=id=>MASCOTS.find(m=>m.id===id);
+const setAv=(el,id)=>{const M=MSC(id);if(M){el.innerHTML=`<svg viewBox="0 0 300 300" role="img" aria-label="${M.name}">${mascotSvg(M)}</svg>`;return}const A=AVATARS.find(a=>a.id===id);if(A){el.innerHTML=`<svg viewBox="0 0 300 300" role="img" aria-label="${A.tr}">${A.svg}</svg>`;return}const p=byId(id)||PICS[0];el.innerHTML=svgOf(p);paintWith(el,defaultFill(p))};
 const avHtml=id=>{const d=document.createElement('div');setAv(d,id);return d.innerHTML};
 
 // =============== profiller ve veri ===============
@@ -42,6 +42,10 @@ const blankP=()=>({fills:{},learned:[],stars:0,done:[],stickers:{},theme:'animal
 })();
 const prof=()=>profiles.find(x=>x.id===pid);
 const cfg=()=>AGE[prof()?prof().age:5];
+// çocuğun oyun arkadaşı (maskot): yaşa ve kız/erkek seçimine göre
+const myMascot=()=>{const p=prof();return p&&MSC(p.m)||null};
+function fitMascot(p){const m=MSC(p.m);if(!m||m.age===p.age)return;const i=Math.max(0,mascotsFor(m.age,m.g).indexOf(m)),nw=mascotsFor(p.age,m.g),n=nw[i]||nw[0];if(!n)return;if(p.av===p.m)p.av=n.id;p.m=n.id}
+const mascotInto=el=>{const M=myMascot();if(!M)return false;el.innerHTML=`<svg viewBox="0 0 300 300" role="img" aria-label="${M.name}">${mascotSvg(M)}</svg>`;return true};
 const age=()=>{try{const p=prof();return p?p.age:5}catch(e){return 5}};
 function load(id){
   pid=id;S.set('pid',id);P=Object.assign(blankP(),S.get('p_'+id,{}));
@@ -126,7 +130,7 @@ const TABS=['home','atelier','tales','values','listen','album'];
 const KIDS=['home','tales','tale','color','fun','atelier','draw','mix','lines','gallery','listen','song','story','album','hunt','duel','num','pix','dots','values','value','feel','calm','photo'];
 const SUB=['draw','mix','lines','gallery','song','story','num','pix','dots'];
 const RENDER={tales:()=>renderTales(),photo:()=>renderPhoto(),values:()=>renderValues(),feel:()=>renderFeel(),calm:()=>renderCalm(),narrate:()=>{narT=null;renderNarrate()},welcome:()=>renderWelcome(),stop:()=>renderStop(),talk:()=>renderTalk(),voice:()=>renderVoice(),home:()=>renderHome(),parent:()=>renderParent(),album:()=>renderAlbum(),atelier:()=>renderAtelier(),listen:()=>renderListen(),gallery:()=>renderGallery(),mix:()=>renderMix(),who:()=>renderWho()};
-let navStack=[];const NOPUSH=['gate','welcome','register','login','setup','who','stop','night'];
+let navStack=[];const NOPUSH=['gate','welcome','register','login','setup','wiz','who','stop','night'];
 // çizim tuvalinin kenar uzunluğu: yatayda sol sütunu doldurur (styles.css .split kuralıyla aynı), dikeyde sütun genişliği
 const SPLIT_MQ=matchMedia('(orientation:landscape) and (min-width:640px)');
 const canvasSide=()=>SPLIT_MQ.matches?Math.round(Math.max(220,Math.min(innerHeight-112,innerWidth*.62,760))):Math.min(document.querySelector('.app').clientWidth-32,720);
@@ -165,10 +169,11 @@ document.addEventListener('click',e=>{
 });
 
 // =============== profil kurulumu ===============
-let suMode='new',suAge=5,suAv='cat';
+let suMode='new',suAge=5,suAv='cat',suG='';
 function openSetup(mode){
-  suMode=mode;const pr=mode==='edit'?prof():null;
-  suAge=pr?pr.age:5;suAv=pr?pr.av:AVS[(profiles?profiles.length:0)%AVS.length];
+  if(mode!=='edit')return openWizard();
+  suMode=mode;const pr=prof();
+  suAge=pr.age;suG=pr.g||'';suAv=pr.m||pr.av;
   $('suName').value=pr?pr.name:'';$('suErr').textContent='';
   $('suTitle').textContent=mode==='edit'?'Profili düzenle':(profiles&&profiles.length?'Yeni profil':'Merhaba!');
   $('suText').textContent=mode==='edit'?'Adı, yaşı ve resmi değiştirebilirsiniz.':'Çocuğunuz için bir profil oluşturalım. Oyunlar ve zorluk yaşına göre ayarlanır.';
@@ -178,20 +183,48 @@ function openSetup(mode){
 }
 function renderSetup(){
   $('suAges').innerHTML=Object.entries(AGE).map(([k,a])=>`<button data-age="${k}"${+k===suAge?' class="sel"':''}><b>${k}</b><span><strong>${a.label}</strong><br>${a.desc}</span></button>`).join('');
-  $('suAvs').innerHTML=AVS.map(id=>`<button data-av="${id}"${id===suAv?' class="sel"':''} aria-label="${id}">${avHtml(id)}</button>`).join('');
+  $('suGs').innerHTML=[['k','Kız'],['e','Erkek']].map(([g,t])=>`<button data-g="${g}"${g===suG?' class="sel"':''}>${t}</button>`).join('');
+  const ms=mascotsFor(suAge,suG);$('suAvs').innerHTML=ms.map(m=>`<button data-av="${m.id}"${m.id===suAv?' class="sel"':''} aria-label="${m.name}">${avHtml(m.id)}<small>${m.name}</small></button>`).join('');
 }
-$('suAges').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;suAge=+b.dataset.age;SFX.tap();renderSetup()});
-$('suAvs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;suAv=b.dataset.av;SFX.tap();const A=AVATARS.find(a=>a.id===suAv);A?say(A.en):sayWord(byId(suAv));renderSetup()});
+const suRemap=()=>{const t={m:suAv,av:suAv,age:suAge};fitMascot(t);if(!MSC(t.m)||(suG&&MSC(t.m).g!==suG))t.m=(mascotsFor(suAge,suG)[0]||{}).id;suAv=t.m};
+$('suAges').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;suAge=+b.dataset.age;suRemap();SFX.tap();renderSetup()});
+$('suGs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;suG=b.dataset.g;suRemap();SFX.tap();renderSetup()});
+$('suAvs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;suAv=b.dataset.av;SFX.tap();const M=MSC(suAv);if(M)sayTr('Merhaba! Ben '+M.name+'.');renderSetup()});
 $('suCancel').onclick=()=>show(P?'parent':'who');
 $('suOk').onclick=()=>{
   const name=$('suName').value.trim().slice(0,14);
-  if(suMode==='edit'){const ch=prof().age!==suAge;Object.assign(prof(),{name,age:suAge,av:suAv});S.set('profiles',profiles);if(ch)applyAgeLimit();SFX.ok();show('parent');return}
+  if(suMode==='edit'){const ch=prof().age!==suAge;Object.assign(prof(),{name,age:suAge,av:suAv},MSC(suAv)?{m:suAv,g:MSC(suAv).g}:{});S.set('profiles',profiles);if(ch)applyAgeLimit();SFX.ok();show('parent');return}
   profiles=profiles||[];
   if(profiles.length>=4){$('suErr').textContent='En fazla 4 profil oluşturabilirsiniz.';return}
   const id='p'+Date.now().toString(36);
   profiles.push({id,name:name||('Çocuk '+(profiles.length+1)),age:suAge,av:suAv});S.set('profiles',profiles);
   const np=blankP();np.limit=AGE_LIMIT[suAge]||50;S.set('p_'+id,np);load(id);SFX.ok();show('home');
 };
+// =============== ilk giriş sihirbazı: kız/erkek → yaş → ad → oyun arkadaşı ===============
+let wz={i:0,g:'',age:0,name:'',m:''};
+function openWizard(){wz={i:0,g:'',age:0,name:'',m:''};show('wiz');wzRender()}
+function wzRender(){const st=wz.i;
+  $('wzDots').innerHTML=[0,1,2,3].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('');
+  $('wzBack').style.visibility=st||(profiles&&profiles.length)?'visible':'hidden';
+  let h='';
+  if(st===0)h=`<h2>Çocuğunuz kız mı, erkek mi?</h2><p>Ona uygun bir oyun arkadaşı seçelim.</p><div class="wz-g"><button data-g="k">${avHtml('m3k2')}<b>Kız</b></button><button data-g="e">${avHtml('m3e2')}<b>Erkek</b></button></div>`;
+  else if(st===1)h=`<h2>Kaç yaşında?</h2><p>Resimler, oyunlar ve günlük süre yaşına göre ayarlanır.</p><div class="ages">${Object.entries(AGE).map(([k,a])=>`<button data-age="${k}"${+k===wz.age?' class="sel"':''}><b>${k}</b><span><strong>${a.label}</strong><br>${a.desc}</span></button>`).join('')}</div>`;
+  else if(st===2)h=`<h2>Adı ne?</h2><p>Oyun arkadaşı ona adıyla seslenecek.</p><input class="name" id="wzName" maxlength="14" autocomplete="off" placeholder="${wz.g==='k'?'Örneğin Ela':'Örneğin Can'}" value="${esc(wz.name)}"><div class="tools"><button class="btn big" id="wzNext">Devam</button></div>`;
+  else h=`<h2>${wz.name?esc(wz.name)+', oyun':'Oyun'} arkadaşını seç!</h2><p>Her gün seninle oynayacak.</p><div class="wz-m">${mascotsFor(wz.age,wz.g).map(m=>`<button data-m="${m.id}"${m.id===wz.m?' class="sel"':''}>${avHtml(m.id)}<b>${m.name}</b></button>`).join('')}</div><div class="err" id="wzErr"></div><div class="tools"><button class="btn big" id="wzOk"${wz.m?'':' disabled'}>Başlayalım!</button></div>`;
+  $('wzBody').innerHTML=h;if(st===2)setTimeout(()=>{try{$('wzName').focus()}catch(e){}},60)}
+$('wzBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SFX.tap();
+  if(b.dataset.g){wz.g=b.dataset.g;wz.m='';wz.i=1;wzRender()}
+  else if(b.dataset.age){wz.age=+b.dataset.age;wz.m='';wz.i=2;wzRender()}
+  else if(b.id==='wzNext'){wz.name=$('wzName').value.trim().slice(0,14);wz.i=3;wzRender()}
+  else if(b.dataset.m){wz.m=b.dataset.m;sayTr(`Merhaba${wz.name?' '+wz.name:''}! Ben ${MSC(wz.m).name}.`);wzRender()}
+  else if(b.id==='wzOk')wzDone()});
+$('wzBody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='wzName'){e.preventDefault();$('wzNext').click()}});
+$('wzBack').onclick=()=>{SFX.tap();if(wz.i>0){wz.i--;wzRender()}else if(profiles&&profiles.length)show(P?'parent':'who')};
+function wzDone(){profiles=profiles||[];
+  if(profiles.length>=4){$('wzErr').textContent='En fazla 4 profil oluşturabilirsiniz.';return}
+  const id='p'+Date.now().toString(36);
+  profiles.push({id,name:wz.name||('Çocuk '+(profiles.length+1)),age:wz.age,av:wz.m,g:wz.g,m:wz.m});S.set('profiles',profiles);
+  const np=blankP();np.limit=AGE_LIMIT[wz.age]||50;S.set('p_'+id,np);load(id);SFX.ok();show('home')}
 function renderWho(){
   $('whoList').innerHTML=profiles.map(p=>`<button data-pid="${p.id}">${avHtml(p.av)}${esc(p.name||'Çocuk')}</button>`).join('');
 }
@@ -211,8 +244,8 @@ function renderQuest(){
 }
 
 // =============== ana sayfa ===============
-function renderAgeWorld(){const A=AP(),m=byId(A.mascot)||PICS[0];
-  $('ageWorld').innerHTML=`<span class="aw-i">${svgOf(m)}</span><span class="aw-t"><b>${A.world} dünyası</b><small>${age()} yaş · ${A.months} · ${agePics().length} resim</small></span><span class="aw-f">${A.focus}</span>`;paintWith($('ageWorld').querySelector('.aw-i'),defaultFill(m))}
+function renderAgeWorld(){const A=AP(),m=byId(A.mascot)||PICS[0],M=myMascot();
+  $('ageWorld').innerHTML=`<span class="aw-i">${M?'':svgOf(m)}</span><span class="aw-t"><b>${A.world} dünyası</b><small>${age()} yaş · ${A.months} · ${agePics().length} resim</small></span><span class="aw-f">${A.focus}</span>`;if(!mascotInto($('ageWorld').querySelector('.aw-i')))paintWith($('ageWorld').querySelector('.aw-i'),defaultFill(m))}
 $('ageWorld').addEventListener('click',()=>{SFX.tap();showAgeWelcome()});
 function renderHome(){
   const p=prof();
@@ -270,9 +303,9 @@ function stepPic(dir){const L=seqPics();if(!L.length)return;let i=L.indexOf(pic)
 function picPos(){const L=PICS.filter(p=>p.th===pic.th&&ageOK(p)),t=THEMES.find(t=>t.id===pic.th);const i=L.indexOf(pic);$('pPos').textContent=i<0?(t?t.tr:''):`${t?t.tr:''} · ${i+1} / ${L.length}`}
 $('pPrev').onclick=()=>stepPic(-1);$('pNext').onclick=()=>stepPic(1);$('dNext').onclick=()=>stepPic(1);$('dHome').onclick=()=>{SFX.tap();show('home')};
 // yaş dünyası karşılama
-function showAgeWelcome(){const A=AP(),m=byId(A.mascot)||PICS[0];
-  $('awBody').innerHTML=`<div class="aw-m">${svgOf(m)}</div><small>${age()} yaş · ${A.months}</small><h2>${A.hello}</h2><p class="aw-f">${A.focus}</p><ul>${A.changes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`;
-  paintWith($('awBody').querySelector('.aw-m'),defaultFill(m));$('ageWel').classList.add('on');setTimeout(()=>sayTr(A.hello+' '+A.focus),300)}
+function showAgeWelcome(){const A=AP(),m=byId(A.mascot)||PICS[0],M=myMascot();
+  $('awBody').innerHTML=`<div class="aw-m">${M?'':svgOf(m)}</div><small>${age()} yaş · ${A.months}</small><h2>${M?'Ben '+M.name+'! ':''}${A.hello}</h2><p class="aw-f">${A.focus}</p><ul>${A.changes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`;
+  if(!mascotInto($('awBody').querySelector('.aw-m')))paintWith($('awBody').querySelector('.aw-m'),defaultFill(m));$('ageWel').classList.add('on');setTimeout(()=>sayTr((M?'Ben '+M.name+'! ':'')+A.hello+' '+A.focus),300)}
 $('awGo').onclick=()=>{$('ageWel').classList.remove('on');SFX.ok()};
 const trNorm=s=>(s||'').toLocaleLowerCase('tr').trim();
 $('picQ').addEventListener('input',()=>renderHome());
@@ -858,7 +891,7 @@ function renderAgeBar(){
 }
 $('ageBar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=+b.dataset.age;if(a===age())return;
   // yaş değişince süre sınırı da değişir: ebeveyn onayı gerekir
-  openGate(()=>{prof().age=a;S.set('profiles',profiles);applyAgeLimit();SFX.ok();show('home');renderHome();showAgeWelcome()})});
+  openGate(()=>{prof().age=a;fitMascot(prof());S.set('profiles',profiles);applyAgeLimit();SFX.ok();show('home');renderHome();showAgeWelcome()})});
 
 // =============== kavgasız kapanış ===============
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
@@ -993,7 +1026,7 @@ function renderAccount(){
 // =============== her alt ekranda ana sayfa düğmesi ===============
 const HOMEB='<button class="round homeb" data-go="home" aria-label="Ana sayfa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M6 9v11h12V9"/></svg></button>';
 const BACKB=go=>`<button class="round bk" data-go="${go}" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;
-document.querySelectorAll('.scr').forEach(sec=>{if(['home','welcome','setup','who','gate','stop','night','duel'].includes(sec.id))return;
+document.querySelectorAll('.scr').forEach(sec=>{if(['home','welcome','setup','wiz','who','gate','stop','night','duel'].includes(sec.id))return;
   let h=sec.querySelector('.hdr');if(!h){h=document.createElement('div');h.className='hdr';sec.prepend(h)}
   const f=h.firstElementChild;
   if(f&&f.matches('.round[data-go]'))f.classList.add('bk');else h.insertAdjacentHTML('afterbegin',BACKB(TABS.includes(sec.id)?'home':'home'));

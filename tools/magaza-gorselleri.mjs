@@ -28,8 +28,7 @@ const b = await chromium.launch();
 const app = await b.newPage({ viewport: { width: 390, height: 760 }, deviceScaleFactor: 2 });
 await app.route('**/app.js', async r => { const res = await r.fetch(); const t = (await res.text()).replace(/\}\s*$/, ';window.__t={show,openPic};window.__pick=[\'firefighter\',\'lion\',\'astronaut\',\'cat\'].find(id=>PICS.some(p=>p.id===id&&ageOK(p)));}'); r.fulfill({ response: res, body: t }); });
 await app.goto(U);
-await app.click('#wGuest'); await app.fill('#suName', 'Ela');
-await (await app.$$('#suAges button'))[1].click(); await app.click('#suOk'); await app.waitForTimeout(500);
+await app.click('#wGuest'); await app.click('#wzBody [data-g="k"]'); await app.click('#wzBody [data-age="4"]'); await app.fill('#wzName', 'Ela'); await app.click('#wzNext'); await app.click('#wzBody [data-m]'); await app.click('#wzOk'); await app.waitForTimeout(500);
 if (await app.isVisible('#awGo')) await app.click('#awGo');
 await app.evaluate(() => document.fonts.ready);
 
