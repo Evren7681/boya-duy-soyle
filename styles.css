@@ -711,7 +711,7 @@ html[data-age="6"] .pic span,html[data-age="7"] .pic span{font-size:12px}
 @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 /* bahçe (alev serisinin yerine) */
 .garden{display:flex;align-items:center;gap:4px;background:none;border:0;padding:0;color:#43a047;font-weight:700;white-space:nowrap;font:inherit}
-.garden svg{width:38px;height:38px}
+.garden svg{width:46px;height:46px}
 /* güzel kapanış */
 .wave.sleepy{animation:sl 3s ease-in-out infinite;position:relative}
 @keyframes sl{50%{transform:translateY(4px) rotate(-3deg)}}
@@ -1320,3 +1320,114 @@ html[data-motion=r] *,html[data-motion=r] *::before,html[data-motion=r] *::after
 .vcard{background:linear-gradient(170deg,color-mix(in srgb,var(--vc) 12%,#fff),color-mix(in srgb,var(--vc) 28%,#fff))}
 @media (min-width:700px){.thero{grid-template-columns:240px 1fr}.vhero{grid-template-columns:190px 1fr}.vh2{grid-template-columns:140px 1fr}.tcv-c{width:240px}}
 @media (orientation:landscape) and (min-width:640px){#tale.split.on>.tstage.scene{height:min(calc(100dvh - 112px),62vw)}#tale .narr{margin-top:0}}
+/* duygular köşesi: boş metin şeridi görünmesin, oyun önizlemesi */
+#feel .intro:empty{display:none}
+.fprev{display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 4px 0 rgba(29,42,107,.12)}
+.fprev .fp-f{display:flex}.fprev .fp-f svg{width:46px;height:46px;margin-left:-10px}.fprev .fp-f svg:first-child{margin-left:0}
+.fprev p{margin:0;display:flex;flex-direction:column}.fprev b{font-size:17px}.fprev span{font-size:14px;opacity:.75}
+.btn .bic{display:inline-flex;width:26px;height:26px;margin-right:6px;vertical-align:middle}.btn .bic svg{width:100%;height:100%}
+/* arama kutusu: emoji yerine çizgi büyüteç ikonu */
+.search{position:relative}
+.search::before{content:"";position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);opacity:.6;pointer-events:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d2a6b' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E")}
+.search input{padding-left:42px}
+.ico{vertical-align:-4px;flex:none}
+.btn .ico{margin-right:4px}
+/* ---- şarkı oynatıcı: sahne + karaoke + kontrol ---- */
+#song .sgstage{margin-top:4px}
+.sgstage .sg-mas{position:absolute;right:3%;bottom:6%;width:24%;max-width:100px;z-index:3}
+.sgstage .sg-mas svg{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 3px rgba(0,0,0,.15))}
+.sgstage.live .sg-mas{animation:sgDance .7s ease-in-out infinite alternate}
+.sgstage.act-on .act{position:absolute;inset:0;z-index:2;padding:12px 10px 8px}
+.sgstage.act-on .act-p{background:rgba(255,255,255,.85)}
+.sgstage.act-on .act-l{background:rgba(255,255,255,.9);border-radius:14px;padding:2px 12px;justify-self:center}
+.sg-ns{position:absolute;inset:0;z-index:1;pointer-events:none;color:#7e57c2}
+.sg-n{position:absolute;width:26px;height:26px;bottom:30%;opacity:0;animation:sgNote 2.4s ease-out infinite}
+.sg-n:nth-child(1){left:14%}.sg-n:nth-child(2){left:46%;animation-delay:.8s;color:#ec407a}.sg-n:nth-child(3){left:78%;animation-delay:1.6s;color:#1e88e5}
+@keyframes sgNote{0%{opacity:0;transform:translateY(0) rotate(-10deg)}20%{opacity:.95}100%{opacity:0;transform:translateY(-120px) rotate(14deg)}}
+@keyframes sgDance{from{transform:rotate(-6deg) translateY(0)}to{transform:rotate(6deg) translateY(-6px)}}
+.sgkar{margin:12px 0 0;background:var(--card);border-radius:22px;padding:12px 16px;text-align:center;box-shadow:0 4px 0 var(--line);min-height:74px}
+.sgkar p{margin:0;font-size:24px;font-weight:700;line-height:1.25}
+.sgkar p span{transition:color .2s,transform .2s;display:inline-block}
+.sgkar.on p span{opacity:.55}
+.sgkar.on p span.lit{opacity:1;color:var(--acc);transform:translateY(-2px)}
+.sgkar small{display:block;margin-top:4px;font-size:15px;opacity:.7}
+.sgprog{display:flex;gap:6px;justify-content:center;margin:10px 0 2px}
+.sgprog i{width:10px;height:10px;border-radius:50%;background:var(--line);opacity:.35;transition:.25s}
+.sgprog i.done{opacity:.8;background:var(--acc)}
+.sgprog i.now{opacity:1;background:var(--acc);width:26px;border-radius:6px}
+.sgctl{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0 4px}
+.sgplay{border:0;border-radius:999px;background:var(--acc);color:#fff;font:700 22px Fredoka,sans-serif;padding:14px 30px;min-width:150px;box-shadow:0 5px 0 rgba(29,42,107,.35);cursor:pointer}
+.sgplay:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(29,42,107,.35)}
+#song.playing .sgplay{background:#ff7043}
+#sgLoop.sel{background:var(--acc);color:#fff}
+.sgall{margin-top:12px;background:var(--card);border-radius:18px;padding:6px 12px;box-shadow:0 3px 0 var(--line)}
+.sgall summary{cursor:pointer;font-weight:700;padding:6px 2px;list-style:none}
+.sgall summary::before{content:'▸ ';display:inline-block;transition:.2s}
+.sgall[open] summary::before{transform:rotate(90deg)}
+.sgall .lyrics{margin:4px 0 8px}
+.sgall .lyrics li{box-shadow:none;border:2px solid var(--line);font-size:17px}
+@media (prefers-reduced-motion:reduce){.sg-n,.sgstage.live .sg-mas{animation:none}}
+.sgstage:not(.live) .main>svg{background:none}
+/* balon oyunu: gökyüzü sahnesi, büyük balonlar */
+.arena .arena-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.arena.skyb .fly{z-index:1}.arena.skyb .score{z-index:2}
+.arena.big-fly .fly{width:104px;height:134px}
+.pball span{padding:7px;box-shadow:inset 0 0 0 3px rgba(29,42,107,.25),0 2px 0 rgba(255,255,255,.6)}
+/* ders kartı 2.0 */
+.un-card.un2{position:relative;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--uc,var(--acc)) 16%,var(--card)),var(--card) 70%);padding:18px 16px 16px}
+.un2 .un-vis{border:0;background:none;padding:0;cursor:pointer;animation:tIn .5s cubic-bezier(.3,1.4,.5,1) both}
+.un2 .un-vis:active{transform:scale(.96)}
+.un2 .un-vis .wv{box-shadow:0 6px 0 rgba(29,42,107,.12)}
+.un2.col .blob{width:min(40vw,150px);height:min(40vw,150px);margin:6px auto;box-shadow:0 8px 0 rgba(29,42,107,.15),inset 0 -10px 0 rgba(0,0,0,.08),inset 10px 10px 0 rgba(255,255,255,.25)}
+.un2 .un-w{display:flex;align-items:center;gap:10px}
+.un2 .un-l{font-style:normal;font-weight:700;font-size:18px;background:var(--acc);color:#fff;border-radius:12px;padding:2px 10px}
+.un2 .un-s{margin:6px 0 0;font-size:18px;background:#fff;border-radius:14px;padding:6px 14px;box-shadow:0 2px 0 rgba(29,42,107,.1)}
+.un2 .un-s b{font-size:inherit;color:var(--acc)}
+.un2 .un-ex{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-top:8px}
+.un2 .un-x{display:grid;justify-items:center;background:#fff;border-radius:16px;padding:6px 4px;box-shadow:0 3px 0 rgba(29,42,107,.1);opacity:1}
+.un2 .un-x svg{width:100%;max-width:84px;aspect-ratio:1}
+.un2 .un-x small{font-size:13px;font-weight:700;opacity:.85}
+/* ev avı: oda sahnesi + görev adımları */
+.hsteps{display:flex;gap:10px;justify-content:center}
+.hsteps span{display:grid;justify-items:center;gap:2px;opacity:.45;transition:.25s}
+.hsteps span.now{opacity:1;transform:scale(1.1)}.hsteps span.done{opacity:.9}
+.hsteps i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 3px rgba(29,42,107,.15);font-style:normal;font-weight:700;color:#ff5a4e;overflow:hidden}
+.hsteps .hs-c{border:3px solid #fff;box-shadow:0 0 0 2px rgba(29,42,107,.25)}
+.hsteps .hs-p svg{width:80%;height:80%}
+.hsteps small{font-size:12px;font-weight:700}
+.hsteps span.done small{color:#2e7d32}
+.hscene{position:relative;width:100%;height:190px;border-radius:20px;overflow:hidden;display:grid;place-items:center;background:#fff1dc}
+.hscene .tbg{position:absolute;inset:0;width:100%;height:100%}
+.hscene .hvis{position:relative;z-index:1;width:130px;height:130px;background:rgba(255,255,255,.92);border-radius:50%;padding:12px;box-shadow:0 6px 0 rgba(29,42,107,.15)}
+.hscene .hvis .blob{width:96px;height:96px}
+.hvis.hpop{animation:tIn .55s cubic-bezier(.3,1.4,.5,1) both}
+/* albüm: özet kartı, kilitli siluetler */
+.alb-sum{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:10px 14px;box-shadow:0 4px 0 var(--line)}
+.alb-sum .as-i{width:56px;height:56px;flex:none;background:#fff8e1;border-radius:16px;padding:4px}
+.alb-sum .as-i svg{width:100%;height:100%}
+.alb-sum .as-t{flex:1;display:grid;gap:3px}
+.alb-sum b{font-size:17px}.alb-sum small{font-size:13px;opacity:.75;line-height:1.3}
+.alb-sum .bar{height:10px;border-radius:6px;background:var(--soft,#e8f5e9);overflow:hidden;display:block}
+.alb-sum .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb300,#ff7043);border-radius:6px}
+.alb .lk{position:relative;background:light-dark(#f4f1ff,#2b3170)}
+.alb .lk svg{opacity:.2;filter:brightness(0)}
+.alb .lk .lk-i{position:absolute;right:8px;top:8px;width:24px;height:24px;border-radius:50%;background:#fff;color:#9e9ac8;display:grid;place-items:center;box-shadow:0 2px 0 rgba(29,42,107,.15)}
+.alb .lk .lk-i svg{opacity:1;filter:none;background:none;width:14px;height:14px;aspect-ratio:auto}
+/* düello 2.0: büyük 2x2 kartlar, takım başlığı, yıldız skor */
+.duel .half{align-content:center;justify-items:center;padding:14px 16px;position:relative;overflow:hidden}
+.duel .half::before{content:'';position:absolute;width:260px;height:260px;border-radius:50%;right:-80px;bottom:-90px;background:rgba(255,255,255,.35);pointer-events:none}
+.duel .half.top{background:linear-gradient(160deg,light-dark(#bfe0ff,#22306a),light-dark(#e3f1ff,#2c3d80))}
+.duel .half.bot{background:linear-gradient(160deg,light-dark(#ffd0c8,#3a2350),light-dark(#fff0ec,#4a2c60))}
+.duel .dsc{width:100%;max-width:360px;gap:10px;position:relative}
+.duel .dteam{color:#fff;font-size:15px;border-radius:999px;padding:4px 12px;box-shadow:0 3px 0 rgba(29,42,107,.25)}
+.duel .top .dteam{background:#1e88e5}.duel .bot .dteam{background:#e53935}
+.duel .dst{flex:1;display:flex;justify-content:center;gap:3px;font-style:normal}
+.duel .dst i{font-style:normal;font-size:20px;color:rgba(29,42,107,.18)}
+.duel .dst i.on{color:#ffb300;text-shadow:0 2px 0 rgba(29,42,107,.25)}
+.duel .dop{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:min(320px,calc(50vh - 160px));position:relative}
+.duel .dop button{border-radius:22px;padding:8px;box-shadow:0 5px 0 var(--line)}
+.duel .dop button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+@media (orientation:landscape){.duel .dop{grid-template-columns:repeat(4,minmax(0,1fr));max-width:min(560px,calc((50vh - 90px) * 4.2))}}
+.alb .lk svg{background:none}
+@media (max-width:360px){.sgctl{gap:6px}.sgplay{min-width:0;padding:12px 18px;font-size:19px}}
+@media (min-width:700px){#song>*:not(.hdr){max-width:720px;margin-left:auto;margin-right:auto;width:100%;box-sizing:border-box}#song .sgstage{height:min(52vh,420px)}}

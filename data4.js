@@ -99,12 +99,14 @@ const giftSvg=g=>`<svg viewBox="0 0 300 300" role="img" aria-label="${g.en}"><g 
 
 // ---- büyüyen bahçe: alev serisi yerine, hiç kurumayan bahçe (her tamamlanan gün bir çiçek) ----
 function gardenSvg(n){
-  const f=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0v40" stroke="#43a047" stroke-width="5"/>${[0,72,144,216,288].map(a=>`<circle cx="${Math.round(12*Math.cos(a*Math.PI/180))}" cy="${Math.round(12*Math.sin(a*Math.PI/180))}" r="9" fill="${c}"/>`).join('')}<circle r="7" fill="#fdd835"/></g>`;
+  const f=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0V${62-y}" stroke="#43a047" stroke-width="4" stroke-linecap="round"/>${[0,72,144,216,288].map(a=>`<circle cx="${Math.round(11*Math.cos(a*Math.PI/180))}" cy="${Math.round(11*Math.sin(a*Math.PI/180))}" r="8" fill="${c}"/>`).join('')}<circle r="6" fill="#fdd835"/></g>`;
   const C=['#ff5a4e','#ab47bc','#1e88e5','#ff7043','#ec407a','#ffb300','#26a69a'];
-  let h='<rect x="10" y="78" width="80" height="16" rx="8" fill="#8d6e63"/>';
-  if(n<=0)h+='<ellipse cx="50" cy="76" rx="8" ry="5" fill="#8d6e63"/>';
-  else if(n===1)h+='<path d="M50 78V60" stroke="#43a047" stroke-width="5"/><path d="M50 64q-14-10-18 2 12 4 18-2zM50 60q12-12 18 0-10 6-18 0z" fill="#66bb6a"/>';
-  else{const k=Math.min(n,7),xs=[50,30,70,18,82,40,60];for(let i=0;i<k;i++)h+=f(xs[i],(i===0?34:44)+(i>2?6:0),C[i%7],i===0?1:.8)}
+  // saksı: her durumda dolu görünür (0 çiçekte toprak ve tohum)
+  const pot='<path d="M14 62h72l-8 32H22z" fill="#e57c4a"/><rect x="10" y="56" width="80" height="12" rx="6" fill="#f08a55"/><path d="M16 58h68" stroke="#6d4c41" stroke-width="5" stroke-linecap="round"/>';
+  let h='';
+  if(n<=0)h=pot+'<ellipse cx="50" cy="56" rx="6" ry="4" fill="#8d6e63"/><path d="M50 50q-2-8 4-12" stroke="#66bb6a" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#ffd54f"><circle cx="30" cy="34" r="3"/><circle cx="70" cy="28" r="2.5"/><circle cx="62" cy="44" r="2"/></g>';
+  else if(n===1)h='<path d="M50 58V34" stroke="#43a047" stroke-width="5" stroke-linecap="round"/><path d="M50 44q-16-12-22 2 14 6 22-2zM50 38q14-14 22 0-12 8-22 0z" fill="#66bb6a"/>'+pot;
+  else{const k=Math.min(n,7),xs=[50,30,70,20,80,40,60],ys=[22,32,32,40,40,28,28];let fl='';for(let i=k-1;i>=0;i--)fl+=f(xs[i],ys[i],C[i%7],i===0?1:.8);h=fl+pot}
   return `<svg viewBox="0 0 100 100" aria-hidden="true">${h}</svg>`}
 
 // ---- Bobo dizisi: "Bobo'nun Büyük Yolculuğu" — her gün bir yeni bölüm, her bölüm merakla biter ----

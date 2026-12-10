@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-09.20">
+<meta name="bds-build" content="2026-12-10.21">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -131,7 +131,7 @@
   </div>
   <div class="inst" id="inst" hidden><span>Uygulamayı telefona yükle</span><button class="btn sm" id="instGo">Yükle</button><button class="link" id="instX" aria-label="Kapat">Sonra</button></div>
   <div class="timer"><span id="tLeft">15 dk kaldı</span><div class="bar"><i id="tBar" style="width:100%"></i></div></div>
-  <div class="search"><input id="picQ" type="search" placeholder="🔍 Resim ara: kedi, araba, doktor, pizza…" aria-label="Resim ara" autocomplete="off"></div>
+  <div class="search"><input id="picQ" type="search" placeholder="Resim ara: kedi, araba, doktor, pizza…" aria-label="Resim ara" autocomplete="off"></div>
   <div class="groups" id="groups"></div>
   <div class="tabs subtabs" id="tabs"></div>
   <p class="small" id="picNone" hidden style="text-align:center">Bu isimde bir resim yok. Başka bir kelime deneyin.</p>
@@ -154,7 +154,7 @@
   <div class="mcpanel card" id="mcPanel" hidden><b>Kendi rengini yap</b><div class="mcrow"><span id="mcPrev" class="mcprev"></span><span id="mcName" class="small"></span></div>
     <label class="small">Renk<input type="range" id="mcH" min="0" max="360" value="200" class="hue"></label><label class="small">Açık / koyu<input type="range" id="mcL" min="18" max="88" value="55" class="lig"></label>
     <div class="tools" style="margin-top:4px"><button class="btn big" id="mcOk">Rengimi ekle</button></div></div>
-  <div class="tools"><button class="btn" id="clear">Sil, baştan boya</button><button class="btn" id="printPic">🖨 Kağıda yazdır</button></div>
+  <div class="tools"><button class="btn" id="clear">Sil, baştan boya</button><button class="btn" id="printPic"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg> Kağıda yazdır</button></div>
   <div class="done" id="done">
     <div class="w" id="dWord">A red apple!</div>
     <p id="dTr">kırmızı elma = red apple</p>
@@ -192,7 +192,7 @@
   <div class="hdr"><button class="round" data-go="atelier" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Fotoğraftan boyama</h2></div>
   <div id="phPick">
     <p class="intro">Bir fotoğraf seçin, biz onu boyama sayfasına çevirelim: oyuncağınız, evcil hayvanınız, bir meyve ya da aile fotoğrafı. <b>Fotoğraf yalnızca bu cihazda işlenir, hiçbir yere gönderilmez.</b></p>
-    <div class="tools"><label class="btn big">📷 Fotoğraf çek<input type="file" accept="image/*" capture="environment" id="phCam" hidden></label><label class="btn big">🖼 Galeriden seç<input type="file" accept="image/*" id="phFile" hidden></label></div>
+    <div class="tools"><label class="btn big"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg> Fotoğraf çek<input type="file" accept="image/*" capture="environment" id="phCam" hidden></label><label class="btn big"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg> Galeriden seç<input type="file" accept="image/*" id="phFile" hidden></label></div>
     <p class="small" style="text-align:center">İpucu: Tek bir nesne, sade bir arka plan ve iyi ışık en güzel sayfayı verir. Renkli ya da siyah beyaz fotoğraf olabilir.</p>
     <p class="small" id="phErr" style="text-align:center"></p>
   </div>
@@ -330,7 +330,7 @@
   <h3 class="sec">Bugün nasıl hissediyorsun?</h3>
   <div class="fgrid" id="fCheck"></div>
   <p class="intro" id="fToday"></p>
-  <div class="tools"><button class="btn" id="fCalm" data-go="calm">🎈 Balon nefesi</button></div>
+  <div class="tools"><button class="btn" id="fCalm" data-go="calm">Balon nefesi</button></div>
   <h3 class="sec">Duygu oyunu</h3>
   <div id="fGame"></div>
   <div class="tools"><button class="btn big" id="fStart">Oyna ▸</button></div>
@@ -356,9 +356,16 @@
     <button class="round" data-go="listen" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2 id="sgTitle">Song</h2>
   </div>
-  <div class="vis stage one" id="sgStage"></div>
-  <ol class="lyrics" id="sgLines"></ol>
-  <div class="tools"><button class="btn big" id="sgPlay">Çal ▸</button></div>
+  <div class="tstage scene sgstage" id="sgStage"></div>
+  <div class="sgkar" id="sgKar" aria-live="polite"><p id="sgNow"></p><small id="sgNowTr"></small></div>
+  <div class="sgprog" id="sgProg" aria-hidden="true"></div>
+  <div class="sgctl">
+    <button class="round" id="sgPrev" aria-label="Önceki satır"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14M19 5l-9 7 9 7z"/></svg></button>
+    <button class="sgplay" id="sgPlay">Çal ▸</button>
+    <button class="round" id="sgNext" aria-label="Sonraki satır"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5v14M5 5l9 7-9 7z"/></svg></button>
+    <button class="round" id="sgLoop" aria-label="Tekrar tekrar çal" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3"/></svg></button>
+  </div>
+  <details class="sgall"><summary>Tüm sözler</summary><ol class="lyrics" id="sgLines"></ol></details>
 </section>
 
 <section class="scr split" id="story">
@@ -375,7 +382,7 @@
 
 <section class="scr" id="album">
   <div class="hdr"><h2>Albümüm</h2><span class="cnt" id="aCnt">0 / 38</span></div>
-  <p style="margin:0 0 6px" id="aInfo">Öğrendiğin her kelime ve kazandığın her oyun yeni bir çıkartma getirir.</p>
+  <div style="margin:0 0 6px" id="aInfo"></div>
   <div class="albtabs" id="albTabs"></div>
   <div class="alb" id="alb"></div>
 </section>
@@ -384,7 +391,8 @@
 <section class="scr" id="hunt">
   <div class="hdr"><button class="round" data-go="home" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Ev avı</h2><span class="cnt" id="hnStep">1 / 3</span></div>
   <div class="hcard">
-    <div class="hvis" id="hnVis"></div>
+    <div class="hsteps" id="hnSteps"></div>
+    <div class="hscene" id="hnScene"><div class="hvis" id="hnVis"></div></div>
     <b id="hnEn">Find something red!</b>
     <span id="hnTr">Evde kırmızı bir şey bul!</span>
     <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#fde58a" stroke-width="10"/><circle id="hnRing" cx="50" cy="50" r="44" fill="none" stroke="#ff5a4e" stroke-width="10" stroke-linecap="round" stroke-dasharray="276.5" transform="rotate(-90 50 50)"/><text id="hnSec" x="50" y="58" text-anchor="middle" font-size="26" font-weight="700" fill="#1d2a6b">60</text></svg>
