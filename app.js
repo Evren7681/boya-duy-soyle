@@ -1172,7 +1172,9 @@ $('instGo').onclick=doInstall;$('instX').onclick=()=>{$('inst').hidden=true;S.se
 $('updGo').onclick=async()=>{$('updGo').textContent='Yükleniyor…';try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update()))}catch(e){}location.reload()};
 $('appInst').onclick=doInstall;$('appChk').onclick=()=>checkUpd(true);$('appReload').onclick=()=>location.reload();
 const renderAppInfo=()=>{$('appInfo').textContent=`Sürüm ${BUILD} · ${standalone()?'Telefona yüklü olarak çalışıyor':'Tarayıcıda çalışıyor'} · Yeni sürüm olunca ekranın altında "Güncelle" çıkar.`};
-$('ver').textContent='Sürüm '+BUILD;if(noFiles)$('prNote').hidden=false;
+$('ver').textContent='Sürüm '+BUILD;
+// çevrimdışı hazır göstergesi: uygulama dosyaları önbellekteyse internetsiz de açılır
+setTimeout(async()=>{try{if(!window.caches||!(await caches.has('bds')))return;const c=await caches.open('bds'),need=['index.html','app.js','data.js','styles.css','fonts/fredoka-latin.woff2'];const ok=(await Promise.all(need.map(u=>c.match(u,{ignoreSearch:true})))).every(Boolean);if(ok)$('ver').textContent='Sürüm '+BUILD+' · İnternetsiz kullanıma hazır ✓'}catch(e){}},4000);if(noFiles)$('prNote').hidden=false;
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.hostname)){
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})});

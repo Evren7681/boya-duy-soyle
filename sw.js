@@ -31,12 +31,19 @@ self.addEventListener('fetch', e => {
   }
 
   const key = req.mode === 'navigate' ? 'index.html' : req;
-  e.respondWith(
-    fetch(req, { cache: 'no-store' })
-      .then(r => {
-        if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(key, c)); }
-        return r;
-      })
-      .catch(() => caches.match(key, { ignoreSearch: true }).then(hit => hit || caches.match('index.html')))
-  );
+  // önce ağ; ama zayıf bağlantıda 3 sn içinde cevap gelmezse önbellekteki sürüm açılır,
+  // ağdan gelen yeni sürüm arka planda önbelleğe yazılır (bir sonraki açılışta kullanılır)
+  const net = fetch(req, { cache: 'no-store' }).then(r => {
+    if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(key, c)); }
+    return r;
+  });
+  const cached = () => caches.match(key, { ignoreSearch: true });
+  e.respondWith(new Promise(res => {
+    let done = false;
+    const give = r => { if (!done && r) { done = true; res(r); } };
+    const t = setTimeout(() => cached().then(give), 3000);
+    net.then(r => { clearTimeout(t); give(r); })
+      .catch(() => { clearTimeout(t); cached().then(hit => hit || caches.match('index.html')).then(hit => { if (hit) give(hit); else { done = true; res(Response.error()); } }); });
+  }));
+  e.waitUntil(net.catch(() => {}));
 });
