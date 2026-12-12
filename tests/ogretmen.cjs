@@ -1,12 +1,13 @@
 // Öğretmen ödevi bağlantısı, hareketli şarkı ve ebeveyn hatırlatması.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const SHOT=process.argv[2]||'';
 const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,dokuz:9};
-(async()=>{const U=await srv.start();const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844},acceptDownloads:true});
+(async()=>{const U=await srv.start();const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844},acceptDownloads:true});require('./anasayfa.cjs')(p);
   const errs=[];p.on('pageerror',e=>errs.push(e.message+' @ '+(e.stack||'').split('\n')[1]));const fail=m=>errs.push(m);const snap=async n=>{if(SHOT)await p.screenshot({path:`${SHOT}/${n}.png`})};
   const on=()=>p.$eval('section.scr.on',e=>e.id);
   const gate=async()=>{const q=(await p.textContent('#gQ')).toLowerCase().split(/\s+/);for(const d of String(W[q[0]]*W[q[2]]))await p.click(`#gPad button[data-n="${d}"]`);await p.click('#gOk');await p.waitForTimeout(300)};
   await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="e"]');await p.click('#wzBody [data-age="7"]');await p.click('#wzBody [data-lv="2"]');await p.fill('#wzName','Can');await p.click('#wzNext');for(let k=0;k<5&&!(await p.$('#wzBody [data-m]'));k++)await p.click('#wzBody .wz-go');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(300);
   if(await p.isVisible('#awGo'))await p.click('#awGo');
+  await p.waitForTimeout(250);await p.evaluate(()=>{if(document.querySelector('#journey.on'))document.querySelector('[data-tab=home]').click()});
   if(await p.isVisible('#hwCard'))fail('ödev yokken ödev kartı görünüyor');
   // öğretmen: bağlantı oluştur
   await p.click('#toParent');await gate();if(await on()!=='parent')fail('panel açılmadı');
@@ -14,6 +15,7 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   const url=await p.getAttribute('#hwOut a','href');if(!url||!/#odev=/.test(url))fail('ödev bağlantısı oluşmadı');
   // veli bağlantıyı açar
   await p.goto(url);await p.reload();await p.waitForTimeout(600);if(await p.isVisible('#awGo'))await p.click('#awGo');
+  if(!await p.isVisible('#jrHw'))fail('yolculukta ödev daveti görünmüyor');await p.evaluate(()=>{if(document.querySelector('#journey.on'))document.querySelector('[data-tab=home]').click()});await p.waitForTimeout(200);
   if(/#odev/.test(p.url()))fail('adres temizlenmedi');
   if(!await p.isVisible('#hwCard'))fail('ödev kartı görünmüyor');else{if(!/Ünite 3/.test(await p.textContent('#hwCard')))fail('yanlış ünite');await p.evaluate(()=>scrollTo(0,0));await snap('t1-odev')}
   await p.click('#hwCard');await p.waitForTimeout(300);if(await on()!=='unit')fail('ödev üniteyi açmadı');
@@ -23,7 +25,7 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   if(!await p.isVisible('.un-done'))fail('ders bitmedi');
   await p.evaluate(()=>document.querySelector('#unit [data-go="path"]').click());await p.waitForTimeout(200);await p.evaluate(()=>document.querySelector('#path [data-go="home"]').click());await p.waitForTimeout(400);
   if(!/Ödev tamam/.test(await p.textContent('#hwCard')))fail('ödev tamam görünmüyor');await p.evaluate(()=>scrollTo(0,0));await snap('t2-tamam');
-  await p.click('#hwCard');await p.waitForTimeout(200);if(await on()!=='gate')fail('bildir kapıya gitmedi');await gate();
+  await p.evaluate(()=>{if(!document.querySelector('#home.on'))document.querySelector('[data-tab=home]').click()});await p.waitForTimeout(200);await p.click('#hwCard');await p.waitForTimeout(200);if(await on()!=='gate')fail('bildir kapıya gitmedi');await gate();
   if(await p.isVisible('#hwCard'))fail('bildirdikten sonra kart hâlâ görünüyor');
   // hareketli şarkı
   await p.evaluate(()=>document.querySelector('[data-tab="listen"]').click());await p.waitForTimeout(300);

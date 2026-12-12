@@ -1,7 +1,7 @@
 // Ebeveyn kurulum sihirbazı, Senin için rafı, yeni oyunlar (karşılaştır, topla, örüntü, duygular, yaşam alanı), beceri haritası ve plan düzenleme.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const SHOT=process.argv[2]||'';
 const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,dokuz:9};
-(async()=>{const U=await srv.start();const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();
+(async()=>{const U=await srv.start();const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();require('./anasayfa.cjs')(p);
   const errs=[];p.on('pageerror',e=>errs.push(e.message));const fail=m=>errs.push(m);const snap=async n=>{if(SHOT)await p.screenshot({path:`${SHOT}/${n}.png`})};
   await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={win:()=>win(),GAMES,show,P:()=>P};}');r.fulfill({response:res,body:t})});
   const on=()=>p.$eval('section.scr.on',e=>e.id);
@@ -20,6 +20,7 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   // plan
   const pl=await p.textContent('#wzBody');if(!/Günde 30 dakika/.test(pl)||!/Harfler ve sayılar/.test(pl)||!/Reklam yok/.test(pl))fail('plan özeti eksik');await snap('s4-plan');await p.click('#wzBody .wz-go');
   await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(500);if(await p.isVisible('#awGo'))await p.click('#awGo');
+  await p.waitForTimeout(250);await p.evaluate(()=>{if(document.querySelector('#journey.on'))document.querySelector('[data-tab=home]').click()});
   const st=await p.evaluate(()=>{const P=__t.P();return {l:P.limit,g:P.goals,i:P.ints}});
   if(st.l!==30||!st.g.includes('harf')||!st.i.includes('dino'))fail('sihirbaz seçimleri kaydedilmedi: '+JSON.stringify(st));
   // Senin için

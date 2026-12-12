@@ -1,11 +1,12 @@
 // Bobo dizisi: ana sayfa bandı, bölümü boyayarak izleme, yarına tahmin, ertesi gün yeni bölüm.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const SHOT=process.argv[2]||'';
-(async()=>{const U=await srv.start();const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});
+(async()=>{const U=await srv.start();const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});require('./anasayfa.cjs')(p);
   const errs=[];p.on('pageerror',e=>errs.push(e.message));const fail=m=>errs.push(m);const snap=async n=>{if(SHOT)await p.screenshot({path:`${SHOT}/${n}.png`})};
   const on=()=>p.$eval('section.scr.on',e=>e.id);
   const edit=f=>p.evaluate(f=>{const k='bds_p_'+JSON.parse(localStorage.bds_pid),P=JSON.parse(localStorage[k]);new Function('P',f)(P);localStorage[k]=JSON.stringify(P)},f);
   await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="e"]');await p.click('#wzBody [data-age="4"]');await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Can');await p.click('#wzNext');for(let k=0;k<5&&!(await p.$('#wzBody [data-m]'));k++)await p.click('#wzBody .wz-go');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(300);
-  await edit("P.paintMode='tap'");await p.reload();await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');
+  await edit("P.paintMode='tap'");await p.evaluate(()=>history.replaceState(null,'','#home'));await p.reload();await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');
+  await p.waitForTimeout(250);await p.evaluate(()=>{if(document.querySelector('#journey.on'))document.querySelector('[data-tab=home]').click()});
   if(!await p.isVisible('#boboNew.on'))fail('ana sayfada yeni bölüm bandı yok');
   await p.$eval('#boboNew',e=>e.scrollIntoView());await snap('b1-bant');
   await p.click('#boboNew');await p.waitForTimeout(300);if(await on()!=='tale')fail('bölüm açılmadı');
@@ -21,7 +22,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const SH
   await p.click('[data-bo-act="home"]');await p.waitForTimeout(400);
   if(await p.isVisible('#boboNew.on'))fail('aynı gün ikinci bölüm açıldı');
   await p.$eval('#boboNew',e=>e.scrollIntoView());await snap('b3-yarin');
-  await edit("P.bobo.last-=1");await p.reload();await p.waitForTimeout(400);
+  await edit("P.bobo.last-=1");await p.evaluate(()=>history.replaceState(null,'','#home'));await p.reload();await p.waitForTimeout(400);
   if(!await p.isVisible('#boboNew.on'))fail('ertesi gün yeni bölüm açılmadı');
   if(!/tahminin/.test(await p.textContent('#boboNew')))fail('dünkü tahmin gösterilmedi');
   await p.evaluate(()=>document.querySelector('[data-tab="tales"]').click());await p.waitForTimeout(300);

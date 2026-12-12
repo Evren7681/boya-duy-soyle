@@ -1,6 +1,6 @@
 // Okul yolu: sihirbazda seviye, MEB üniteleri, ders (tanış → dinle ve bul → konuş), aralıklı tekrar, masalda sesli okuma.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const SHOT=process.argv[2]||'';
-(async()=>{const U=await srv.start();const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});
+(async()=>{const U=await srv.start();const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});require('./anasayfa.cjs')(p);
   const errs=[];p.on('pageerror',e=>errs.push(e.message+' @ '+(e.stack||'').split('\n')[1]));const fail=m=>errs.push(m);const snap=async n=>{if(SHOT)await p.screenshot({path:`${SHOT}/${n}.png`})};
   const on=()=>p.$eval('section.scr.on',e=>e.id);
   const P=()=>p.evaluate(()=>JSON.parse(localStorage['bds_p_'+JSON.parse(localStorage.bds_pid)]));
@@ -9,6 +9,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const SH
   if(!await p.isVisible('#wzBody [data-lv]'))fail('sihirbazda seviye sorusu yok');await snap('o0-seviye');
   await p.click('#wzBody [data-lv="0"]');await p.fill('#wzName','Ela');await p.click('#wzNext');for(let k=0;k<5&&!(await p.$('#wzBody [data-m]'));k++)await p.click('#wzBody .wz-go');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(300);
   if(await p.isVisible('#awGo'))await p.click('#awGo');
+  await p.waitForTimeout(250);await p.evaluate(()=>{if(document.querySelector('#journey.on'))document.querySelector('[data-tab=home]').click()});
   const pr=await p.evaluate(()=>JSON.parse(localStorage.bds_profiles)[0]);if(pr.lv!==0)fail('seviye kaydedilmedi: '+pr.lv);
   await p.click('#pathCard');await p.waitForTimeout(300);if(await on()!=='path')fail('okul yolu açılmadı');
   if(await p.$$eval('#ptList .unit',x=>x.length)!==10)fail('10 ünite yok');
@@ -30,7 +31,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const SH
   x=await P();if(!x.units||!x.units.p1)fail('ünite 1 tamamlanmadı');
   await p.click('#unBody [data-un="path"]');await p.waitForTimeout(300);if(await p.$('#ptList [data-unit="p2"].lk'))fail('ünite 2 açılmadı');
   // tekrar zamanı
-  await edit("Object.values(P.srs).forEach(s=>s.d=0)");await p.reload();await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');
+  await edit("Object.values(P.srs).forEach(s=>s.d=0)");await p.evaluate(()=>history.replaceState(null,'','#home'));await p.reload();await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');
   if(!/Tekrar/.test(await p.textContent('#pathCard')))fail('ana sayfada tekrar sayısı yok');
   await p.click('#pathCard');await p.waitForTimeout(300);if(!await p.isVisible('#ptRevB'))fail('tekrar düğmesi yok');else{await p.click('#ptRevB');await p.waitForTimeout(300);if(!await p.isVisible('#unBody [data-pick]'))fail('tekrar dersi açılmadı')}
   // ünite 2 (sohbet: merhaba, adın ne)
