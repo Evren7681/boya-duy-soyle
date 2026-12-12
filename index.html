@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-12.24">
+<meta name="bds-build" content="2026-12-12.25">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -109,7 +109,10 @@
 <section class="scr" id="journey">
   <div class="jr-top">
     <button class="jr-me" id="jrMe" aria-label="Kim oynuyor?"><span class="av" id="jrAv"></span><b id="jrName"></b></button>
+    <button class="jr-bobo" id="jrToday" hidden></button>
+    <span class="jr-streak" id="jrStreak" hidden></span>
     <span class="stars" aria-label="toplanan yıldız"><i>★</i> <span id="jrStars">0</span></span>
+    <button class="lock" id="jrFind" aria-label="Resim ara"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg></button>
     <button class="lock" id="jrPar" aria-label="Ebeveyn paneli"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></button>
   </div>
   <div class="jr-ch">
@@ -118,9 +121,10 @@
     <button class="round" id="jrNext" aria-label="Sonraki bölüm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <button class="hwcard jr-hw" id="jrHw" hidden></button>
-  <button class="jr-today" id="jrToday" hidden></button>
   <div class="jr-map" id="jrMap"></div>
   <div class="jr-dots" id="jrDots"></div>
+  <div class="jr-bud" id="jrBud"></div>
+  <div class="jr-day" id="jrDay"></div>
 </section>
 
 <!-- ana sayfa: boya -->
@@ -284,7 +288,7 @@
 <section class="scr" id="gallery">
   <div class="hdr">
     <button class="round" data-go="atelier" aria-label="Atölyeye dön"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <h2>Günlüğüm</h2><span class="cnt" id="gCnt">0 / 12</span>
+    <h2>Günlüğüm</h2><span class="cnt" id="gCnt">0 / 100</span>
   </div>
   <div id="galView"></div>
 </section>
@@ -528,6 +532,7 @@
   <nav class="ptabs" id="pTabs" role="tablist" aria-label="Panel bölümleri"><button data-pt="ozet" class="sel" role="tab" aria-selected="true">Özet</button><button data-pt="gel" role="tab" aria-selected="false">Gelişim</button><button data-pt="plan" role="tab" aria-selected="false">Plan</button><button data-pt="okul" role="tab" aria-selected="false">Okul</button></nav>
   <div class="card" id="accCard" data-pt="ozet"></div>
   <div class="card ageprog" id="ageProg" data-pt="gel"></div>
+  <div class="card pjr-c" id="pJr" data-pt="gel"></div>
   <div class="card wk" id="pWk" data-pt="ozet"></div>
   <div class="card sk-c" id="pSkill" data-pt="gel"></div>
   <div class="card" id="pPlan" data-pt="plan"></div>

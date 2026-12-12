@@ -1483,7 +1483,7 @@ button,label.btn{transition-property:scale,transform,box-shadow,background-color
 .jr-prog i.on{background:#43a047}
 .jr-prog small{font-size:13px;font-weight:700;margin-left:4px;text-transform:none;color:inherit;display:inline}
 .jr-map{position:relative;height:max(760px,calc(100dvh - 300px));border-radius:30px;overflow:hidden;margin:10px 0 8px;box-shadow:0 6px 0 var(--line);background:#bfe7ff;isolation:isolate}
-.jr-map>.tbg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.jr-map>.tbg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;filter:grayscale(var(--gs,0));transition:filter 1.2s}
 .jr-road{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .jr-road path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .jr-road .rd-b{stroke:#fff;stroke-width:26;opacity:.9}
@@ -1493,7 +1493,7 @@ button,label.btn{transition-property:scale,transform,box-shadow,background-color
 .jn-c{width:86px;height:86px;border-radius:50%;background:#fff;border:5px solid #1d2a6b;box-shadow:0 7px 0 rgba(29,42,107,.35);display:grid;place-items:center;overflow:hidden;transition:transform .2s}
 .jn-c>svg,.jn-c>span,.jn-c>.wv{width:74%;height:74%;display:grid;place-items:center}
 .jn-c span svg,.jn-c .wv svg{width:100%;height:100%}
-.jn b{background:#fff;color:#1d2a6b;border-radius:999px;padding:2px 12px 3px;font-size:16px;line-height:1.1;box-shadow:0 3px 0 rgba(29,42,107,.25);text-align:center}
+.jn b{position:relative;z-index:2;background:#fff;color:#1d2a6b;border-radius:999px;padding:2px 12px 3px;font-size:16px;line-height:1.1;box-shadow:0 3px 0 rgba(29,42,107,.25);text-align:center}
 .jn b small{display:block;font-size:11px;font-weight:600;opacity:.75}
 .jn.done .jn-c{border-color:#2e7d32}
 .jn-ok{position:absolute;top:-2px;right:6px;width:32px;height:32px;border-radius:50%;background:#2e7d32;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}
@@ -1666,3 +1666,76 @@ button,label.btn{transition-property:scale,transform,box-shadow,background-color
 .jr-today b{font-size:17px}
 .jr-today em{font-style:normal;font-weight:700;background:var(--acc);color:#fff;border-radius:99px;padding:4px 12px;white-space:nowrap}
 .jr-hw{margin-top:10px;width:100%}
+
+/* ===== Tur 4: yolculuk cilası ===== */
+.jr-top .lock{flex:none}
+.jr-bobo{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:3px 12px 3px 3px;box-shadow:0 4px 0 var(--line);font-size:14px;animation:jrBob 2.4s ease-in-out infinite}
+.jr-bobo .bn-i{width:34px;height:34px;border-radius:50%;overflow:hidden;background:#fff;flex:none}
+.jr-bobo .bn-i svg{width:100%;height:100%}
+.jr-bobo b{white-space:nowrap;color:var(--acc-ink)}
+.jr-streak{display:flex;align-items:center;gap:2px;background:var(--card);border-radius:999px;padding:4px 10px 4px 6px;box-shadow:0 4px 0 var(--line);font-weight:700}
+.jr-streak svg{width:22px;height:22px}
+.jr-t b{cursor:pointer}
+.jr-bud .buddy{margin:10px 0 0}
+.jr-day{margin-top:6px}
+.jr-day .timer{margin-top:8px}
+.jn-flag{position:absolute;top:-30px;left:50%;transform:translateX(-10%);display:flex;align-items:center;gap:2px;font-style:normal;font-size:12px;font-weight:700;color:#1d2a6b;background:#fff;border-radius:99px;padding:1px 8px 1px 2px;box-shadow:0 2px 0 rgba(29,42,107,.25);z-index:3;white-space:nowrap}
+.jn-flag svg{width:18px;height:18px}
+.jr-map .jn.now{z-index:3}
+.jr-crit{position:absolute;bottom:3%;left:-70px;width:56px;height:56px;padding:0;background:none;box-shadow:none!important;z-index:0;animation:crWalk 26s linear infinite;animation-delay:calc(var(--i) * -9s)}
+.jr-crit svg{width:100%;height:100%;filter:drop-shadow(0 3px 0 rgba(29,42,107,.2))}
+.jr-crit.walk svg{animation:crStep .6s ease-in-out infinite alternate}
+.jr-crit.swim{bottom:auto;top:calc(62% + var(--i) * 9%);animation-name:crSwim;animation-duration:30s}
+.jr-crit.fly{bottom:auto;top:calc(8% + var(--i) * 12%);animation-name:crFly;animation-duration:34s}
+.jr-crit.hop svg{animation:jnPop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes crWalk{from{left:-70px}to{left:calc(100% + 10px)}}
+@keyframes crSwim{0%{left:-70px;translate:0 0}50%{translate:0 14px}100%{left:calc(100% + 10px);translate:0 0}}
+@keyframes crFly{0%{left:-70px;translate:0 0}25%{translate:0 -16px}75%{translate:0 16px}100%{left:calc(100% + 10px);translate:0 0}}
+@keyframes crStep{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(5deg) translateY(-5px)}}
+.jr-map.short .jn{width:84px}
+.jr-map.short .jn-c{width:62px;height:62px;border-width:4px}
+.jr-map.short .jn-chest .jn-c{width:72px;height:72px}
+.jr-map.short .jn b{font-size:13px;padding:1px 8px}
+.jr-map.short .jn b small{display:none}
+.jr-map.short .jr-mas{width:56px;height:56px}
+.jr-map.short .jr-crit{width:40px;height:40px}
+.jr-map.short .jn-flag{display:none}
+/* yatay telefon: başlık tek satır, harita ekrana sığar */
+@media (orientation:landscape) and (max-height:520px){
+  #journey{position:relative}
+  #journey .jr-ch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(400px,44vw);z-index:2}
+  .jr-ch{grid-template-columns:44px 1fr 44px}
+  .jr-ch .round{width:44px;height:44px}
+  .jr-t b{font-size:22px}.jr-t span,.jr-prog{display:none}
+  .jr-me b{display:none}.jr-me{padding:3px;margin-right:0}
+  .jr-bobo{padding:3px}.jr-bobo b{display:none}.jr-top>.stars,.jr-top>.jr-streak:not([hidden]){margin-left:auto}.jr-top>.jr-streak:not([hidden])+.stars{margin-left:0}
+  #journey .jr-ch{width:min(360px,40vw)}
+  .jr-map{height:max(220px,calc(100dvh - 150px))!important;margin-top:6px}
+  .jr-bud,.jr-dots,.jr-day{display:none}
+  .jrdlg .box{margin:4px auto}.jr-chest{width:110px;margin-top:14px}
+}
+@media (max-width:360px){.nav button{font-size:10px;letter-spacing:-.3px}.jr-me b{max-width:70px}.jr-bobo b{display:none}.jr-bobo{padding:3px}}
+/* anahtar oyunu */
+.jk-q{margin:2px 0 8px;font-size:18px}
+.jk-keys{display:flex;justify-content:center;gap:10px;margin-bottom:6px}
+.jk-keys i{width:44px;height:44px;color:var(--line);display:grid;place-items:center}
+.jk-keys i.on{color:#f9a825;animation:jnPop .5s}
+.jk-keys svg{width:100%;height:100%}
+.jk-hear{margin:0 auto 10px}
+.jk-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.jk-opts button{background:var(--soft);border-radius:20px;padding:8px;aspect-ratio:1;display:grid;place-items:center;box-shadow:0 4px 0 var(--line)}
+.jk-opts button>*{width:100%;height:100%}
+.jk-opts button svg{width:100%;height:100%}
+.jk-opts button.ok{box-shadow:0 0 0 4px #43a047;background:#e8f5e9}
+.jk-opts button.no{animation:jnWig .5s}
+/* ebeveyn: yolculuk kartı */
+.pjr{display:grid;gap:8px}
+.pjr-r{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;background:var(--soft);border-radius:14px;padding:8px 10px}
+.pjr-n{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700}
+.pjr-d{display:flex;align-items:center;gap:4px;margin:3px 0}
+.pjr-d i{width:18px;height:7px;border-radius:9px;background:var(--line)}
+.pjr-d i.on{background:#43a047}
+.pjr-d em{font-style:normal;font-size:12px;font-weight:700;color:#2e7d32;margin-left:6px}
+.pjr-r small{opacity:.85}
+.gn-full{background:#fff3e0;color:#7a3e00;border-radius:14px;padding:8px 12px;margin:0 0 10px;font-size:15px}
+@media (prefers-reduced-motion:reduce){.jr-crit,.jr-crit svg,.jr-bobo{animation:none}.jr-crit{left:auto;right:calc(8% + var(--i) * 22%)}}

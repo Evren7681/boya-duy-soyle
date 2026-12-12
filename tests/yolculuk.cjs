@@ -18,9 +18,17 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(await on()!=='journey')fail(`${k} sonrası yolculuğa dönmedi`);
     if(!await p.$(`#jrMap .jn-${k}.done`))fail(`${k} durağı işaretlenmedi`)}
   const st0=await p.evaluate(()=>JSON.parse(localStorage['bds_p_'+JSON.parse(localStorage.bds_pid)]).stars);
-  await p.click('#jrMap .jn-chest');await p.waitForTimeout(400);if(!await p.isVisible('#jrDlg.on'))fail('sandık açılmadı');
+  if(!await p.isVisible('#jrStreak'))fail('seri rozeti görünmüyor');
+  if(await p.$$eval('#jrMap .jr-crit',x=>x.length)<1)fail('sahnede canlı yok');
+  if(!await p.$('#jrMap .jn-chest .jn-flag'))fail('bugün bayrağı sandıkta değil');
+  // sandık önce anahtar oyunu ister
+  await p.click('#jrMap .jn-chest');await p.waitForTimeout(400);if(!await p.isVisible('#jrBox .jk-opts'))fail('anahtar oyunu açılmadı');
+  for(let r=0;r<12&&!(await p.isVisible('#jrOn'));r++){const n=await p.$$eval('#jrBox [data-jk]',x=>x.length);for(let k=0;k<n;k++){const ok=await p.evaluate(k=>{const b=document.querySelectorAll('#jrBox [data-jk]')[k];if(!b)return false;b.click();return b.classList.contains('ok')},k);await p.waitForTimeout(120);if(ok){await p.waitForTimeout(900);break}}}
+  if(!await p.isVisible('#jrDlg.on'))fail('sandık açılmadı');
   const st1=await p.evaluate(()=>JSON.parse(localStorage['bds_p_'+JSON.parse(localStorage.bds_pid)]).stars);if(st1<st0+3)fail('sandık 3 yıldız vermedi');
   await p.click('#jrOn');await p.waitForTimeout(300);if(!/Bölüm 2/.test(await p.textContent('#jrNo')))fail('sıradaki bölüme geçmedi');
+  // ebeveyn paneli yolculuk kartı
+  {const q=await p.evaluate(()=>{const s=JSON.parse(localStorage['bds_p_'+JSON.parse(localStorage.bds_pid)]);return JSON.stringify(s.jr&&s.jr.q||{})});if(q==='{}')fail('anahtar oyunu puanı kaydedilmedi')}
   // sekmeden ana sayfaya bilerek gidilince yönlendirme olmaz
   await p.click('[data-tab=home]');await p.waitForTimeout(200);if(await on()!=='home')fail('Boya sekmesi açılmadı');
   // çizim dersi: Bak → Birlikte çiz → Kendin boya, kalp
@@ -50,5 +58,10 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     for(let k=0;k<6&&!(await q.$('#wzBody [data-m]'));k++)await q.click('#wzBody .wz-go');await q.click('#wzBody [data-m]');await q.click('#wzOk');await q.waitForTimeout(400);if(await q.isVisible('#awGo'))await q.click('#awGo');
     const nav=await q.evaluate(()=>{const r=document.getElementById('nav').getBoundingClientRect();return {w:r.width,h:r.height,l:r.left}});if(!(nav.w<140&&nav.h>600&&nav.l===0))fail('tablette sol menü yok: '+JSON.stringify(nav));
     if(!await q.$('#jrMap.hor'))fail('tablette harita yatay değil');await c2.close()}
+  // 3 yaş: Çiz yerine İz sür
+  {const c3=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const q=await c3.newPage();q.on('pageerror',e=>fail('JS (3 yaş): '+e.message));
+    await q.goto(U);await q.click('#wGuest');await q.click('#wzBody [data-g="k"]');await q.click('#wzBody [data-age="3"]');await q.click('#wzBody [data-lv="1"]');await q.fill('#wzName','Su');await q.click('#wzNext');
+    for(let k=0;k<6&&!(await q.$('#wzBody [data-m]'));k++)await q.click('#wzBody .wz-go');await q.click('#wzBody [data-m]');await q.click('#wzOk');await q.waitForTimeout(400);if(await q.isVisible('#awGo'))await q.click('#awGo');
+    if(!await q.$('#jrMap .jn-trace')||await q.$('#jrMap .jn-draw'))fail('3 yaşta İz sür durağı yok');await c3.close()}
   await b.close();srv.stop&&srv.stop();
-  if(errs.length){console.log('SORUNLAR:\n'+errs.join('\n'));process.exit(1)}console.log('Tamam: yolculuk haritası, sandık, Kim oynuyor, çizim dersi aşamaları, seçtiklerim, Günlüğüm, birlikte çiz, aile karnesi ve tablet sol menü çalışıyor.')})();
+  if(errs.length){console.log('SORUNLAR:\n'+errs.join('\n'));process.exit(1)}console.log('Tamam: yolculuk haritası, anahtar oyunu, sandık, seri, canlı sahne, 3 yaş İz sür, Kim oynuyor, çizim dersi aşamaları, seçtiklerim, Günlüğüm, birlikte çiz, aile karnesi ve tablet sol menü çalışıyor.')})();
