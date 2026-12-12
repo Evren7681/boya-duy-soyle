@@ -138,7 +138,7 @@ let scr='',pending=false,gateNext='parent',rec=null,songTok=0;
 const TABS=['home','atelier','tales','values','listen','album'];
 const KIDS=['games','home','path','unit','tales','tale','color','fun','atelier','draw','mix','lines','gallery','listen','song','story','album','hunt','duel','num','pix','dots','values','value','feel','calm','photo'];
 const SUB=['draw','mix','lines','gallery','song','story','num','pix','dots'];
-const RENDER={settings:()=>{renderParent();renderSettings();renderRem()},path:()=>renderPath(),unit:()=>{if(!LS)show('path')},tales:()=>renderTales(),photo:()=>renderPhoto(),values:()=>renderValues(),feel:()=>renderFeel(),calm:()=>renderCalm(),narrate:()=>{narT=null;renderNarrate()},welcome:()=>renderWelcome(),stop:()=>renderStop(),talk:()=>renderTalk(),voice:()=>renderVoice(),home:()=>renderHome(),parent:()=>renderParent(),album:()=>renderAlbum(),atelier:()=>renderAtelier(),listen:()=>renderListen(),gallery:()=>renderGallery(),mix:()=>renderMix(),who:()=>renderWho()};
+const RENDER={settings:()=>{renderParent();renderSettings();renderRem()},path:()=>renderPath(),unit:()=>{if(!LS)show('path')},tales:()=>renderTales(),photo:()=>renderPhoto(),values:()=>renderValues(),feel:()=>renderFeel(),calm:()=>renderCalm(),narrate:()=>{narT=null;renderNarrate()},welcome:()=>renderWelcome(),stop:()=>renderStop(),talk:()=>renderTalk(),voice:()=>renderVoice(),home:()=>renderHome(),parent:()=>{renderParent();if(typeof pTab==='function')pTab('ozet')},album:()=>renderAlbum(),atelier:()=>renderAtelier(),listen:()=>renderListen(),gallery:()=>renderGallery(),mix:()=>renderMix(),who:()=>renderWho()};
 let navStack=[];const NOPUSH=['gate','welcome','register','login','setup','wiz','who','stop','night'];
 // çizim tuvalinin kenar uzunluğu: yatayda sol sütunu doldurur (styles.css .split kuralıyla aynı), dikeyde sütun genişliği
 const SPLIT_MQ=matchMedia('(orientation:landscape) and (min-width:640px)');
@@ -568,7 +568,7 @@ function spellGame(){
 }
 function readGame(){
   const target=shuf(PICS)[0],opts=shuf([target,...shuf(PICS.filter(p=>p!==target)).slice(0,3)]);
-  setQ('Oku ve bul!',`Read: <span style="display:inline;font-size:30px;opacity:1;color:var(--acc);font-weight:700">${target.en}</span>`,'Kelimeyi oku, resmini bul!','Read the word and find the picture!');
+  setQ('Oku ve bul!',`Read: <span style="display:inline;font-size:30px;opacity:1;color:var(--acc-ink);font-weight:700">${target.en}</span>`,'Kelimeyi oku, resmini bul!','Read the word and find the picture!');
   picks(opts,target,()=>say(`Yes! ${target.en}! You can read!`),2);
 }
 // =============== oyun turu (5 görev), dinleme kilidi ve yeni oyunlar ===============
@@ -1173,6 +1173,9 @@ $('updGo').onclick=async()=>{$('updGo').textContent='Yükleniyor…';try{const r
 $('appInst').onclick=doInstall;$('appChk').onclick=()=>checkUpd(true);$('appReload').onclick=()=>location.reload();
 const renderAppInfo=()=>{$('appInfo').textContent=`Sürüm ${BUILD} · ${standalone()?'Telefona yüklü olarak çalışıyor':'Tarayıcıda çalışıyor'} · Yeni sürüm olunca ekranın altında "Güncelle" çıkar.`};
 $('ver').textContent='Sürüm '+BUILD;
+// ebeveyn paneli sekmeleri: Özet · Gelişim · Plan · Okul
+function pTab(t){$('parent').dataset.pt=t;$('pTabs').querySelectorAll('[data-pt]').forEach(b=>{const on=b.dataset.pt===t;b.classList.toggle('sel',on);b.setAttribute('aria-selected',on)});window.scrollTo(0,0)}
+$('pTabs').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(!b)return;SFX.tap();pTab(b.dataset.pt)});pTab('ozet');
 // çevrimdışı hazır göstergesi: uygulama dosyaları önbellekteyse internetsiz de açılır
 setTimeout(async()=>{try{if(!window.caches||!(await caches.has('bds')))return;const c=await caches.open('bds'),need=['index.html','app.js','data.js','styles.css','fonts/fredoka-latin.woff2'];const ok=(await Promise.all(need.map(u=>c.match(u,{ignoreSearch:true})))).every(Boolean);if(ok)$('ver').textContent='Sürüm '+BUILD+' · İnternetsiz kullanıma hazır ✓'}catch(e){}},4000);if(noFiles)$('prNote').hidden=false;
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.hostname)){
@@ -1485,7 +1488,7 @@ function duelRound(){
   duel.target=target;duel.kind=kind;
   const html=list=>list.map((x,i)=>`<button data-i="${PAL.includes(x)?'c'+PAL.indexOf(x):x.id}">${kind==='c'?`<i class="sw" style="background:${x.c}"></i>`:svgOf(x)}</button>`).join('');
   ['dTop','dBot'].forEach((id,pl)=>{const el=$(id);{const sc=duel.s[pl===0?1:0];el.innerHTML=`<div class="dsc"><span class="dteam">${pl?'Kırmızı takım':'Mavi takım'}</span><em class="dst" aria-label="${sc} puan">${Array.from({length:duel.need},(_,j)=>`<i class="${j<sc?'on':''}">★</i>`).join('')}</em><b>${sc}</b></div><div class="dop">${html(shuf(items))}</div>`}el.classList.remove('frozen');if(kind!=='c')el.querySelectorAll('button').forEach(b=>paintC(b,byId(b.dataset.i)))});
-  $('dTarget').innerHTML=`${kind==='c'?'Find':'Find the'} <span style="color:var(--acc)">${label}</span>!<small>${cap(tr)} hangisi? İlk bulan kazanır!</small>`;
+  $('dTarget').innerHTML=`${kind==='c'?'Find':'Find the'} <span style="color:var(--acc-ink)">${label}</span>!<small>${cap(tr)} hangisi? İlk bulan kazanır!</small>`;
   setTimeout(()=>guide('Find','Bul bakalım!',label),250);
 }
 function duelTap(pl,b){
@@ -1511,7 +1514,7 @@ const plink=(prog=0)=>tone(520+prog*700,0,.18,'sine',.14,(520+prog*700)*1.5);
 function sparkle(svg,x,y,color){const ns='http://www.w3.org/2000/svg';for(let i=0;i<7;i++){const a=i/7*Math.PI*2,c=document.createElementNS(ns,'circle');c.setAttribute('cx',x+Math.cos(a)*22);c.setAttribute('cy',y+Math.sin(a)*22);c.setAttribute('r',6);c.setAttribute('fill',i%2?'#fdd835':color);c.setAttribute('class','spark');c.style.transformOrigin=`${x}px ${y}px`;svg.appendChild(c);setTimeout(()=>c.remove(),750)}}
 const svgPt=(svg,e)=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*300/r.width,(e.clientY-r.top)*300/r.height]};
 const colorName=c=>{const p=PAL.find(x=>x.c===c);return p||(c==='#1d2a6b'?{en:'dark blue',tr:'lacivert'}:c==='#ffffff'?{en:'white',tr:'beyaz'}:null)};
-function pickChips(el,cur,onPick,filter){el.innerHTML=PICS.filter(filter||(()=>true)).map(p=>`<button data-l="${p.id}"${p.id===cur?' class="sel"':''}>${svgOf(p)}${p.en}</button>`).join('');el.querySelectorAll('button').forEach(b=>paintWith(b,defaultFill(byId(b.dataset.l))));el.onclick=e=>{const b=e.target.closest('button');if(b){SFX.tap();onPick(b.dataset.l)}};const s=el.querySelector('.sel');if(s)s.scrollIntoView({inline:'center',block:'nearest'})}
+function pickChips(el,cur,onPick,filter){el.innerHTML=PICS.filter(filter||(()=>true)).map(p=>`<button data-l="${p.id}"${p.id===cur?' class="sel"':''}>${svgOf(p)}${p.en}</button>`).join('');el.querySelectorAll('button').forEach(b=>paintWith(b,defaultFill(byId(b.dataset.l))));el.onclick=e=>{const b=e.target.closest('button');if(b){SFX.tap();onPick(b.dataset.l)}};const s=el.querySelector('.sel');if(s)requestAnimationFrame(()=>hCenter(el,s))}
 const nextPic=(doneKey)=>{P[doneKey]=P[doneKey]||[];const left=PICS.filter(p=>!P[doneKey].includes(p.id));return(left[0]||PICS[0]).id};
 
 // =============== sayıyla boya ===============
@@ -2231,7 +2234,15 @@ const wSay=(id,o)=>say(wEn(id),o);
 const wVis=id=>id.startsWith('c:')?`<span class="blob" style="background:${COLW(id).c}"></span>`:`<span class="wv" data-pic="${id}">${svgOf(byId(id))}</span>`;
 const paintVis=root=>root.querySelectorAll('[data-pic]').forEach(e=>paintC(e,byId(e.dataset.pic)));
 const TOUCH_TR={eye:'gözüne',ear:'kulağına',nose:'burnuna',mouth:'ağzına',hand:'eline',foot:'ayağına',tooth:'dişine'};
-const plur=w=>w==='grapes'?w:/(ch|sh|s|x)$/.test(w)?w+'es':/[^aeiou]y$/.test(w)?w.slice(0,-1)+'ies':w+'s';
+// İngilizce çoğul: düzensizler sözlükten; zaten çoğul olan kelimeler (socks, glasses, scissors…) olduğu gibi kalır
+const PL_IRR={fish:'fish',sheep:'sheep',deer:'deer',moose:'moose',shrimp:'shrimp',salmon:'salmon',starfish:'starfish',jellyfish:'jellyfish',goldfish:'goldfish',triceratops:'triceratops',
+ mouse:'mice',goose:'geese',tooth:'teeth',foot:'feet',child:'children',person:'people',man:'men',woman:'women',ox:'oxen',
+ wolf:'wolves',leaf:'leaves',scarf:'scarves',knife:'knives',wife:'wives',loaf:'loaves',calf:'calves',half:'halves',shelf:'shelves',
+ tomato:'tomatoes',potato:'potatoes',mango:'mangoes',hero:'heroes',volcano:'volcanoes',domino:'dominoes',cactus:'cacti',octopus:'octopuses',bus:'buses',
+ snowman:'snowmen',fireman:'firemen',policeman:'policemen',postman:'postmen',spaceman:'spacemen'};
+const PL_ALREADY=/(grapes|peas|blocks|slices|meatballs|trousers|shorts|jeans|pants|pajamas|socks|gloves|mittens|glasses|sunglasses|goggles|scissors|crayons|skates|fireworks|candles|headphones|binoculars|stairs|clothes|noodles|chips|sweets|cookies)$/;
+const plur=w=>{if(PL_ALREADY.test(w))return w;const i=w.lastIndexOf(' '),h=w.slice(0,i+1),t=w.slice(i+1);
+  if(PL_IRR[t])return h+PL_IRR[t];return h+(/(ch|sh|ss|s|x|z)$/.test(t)?t+'es':/[^aeiou]y$/.test(t)?t.slice(0,-1)+'ies':t+'s')};
 const artOf=w=>PLURAL.has(w)?'':/^[aeiou]/.test(w)?'an ':'a ';
 // aralıklı tekrar: 0..5. kutu, sonraki tekrar 1, 2, 4, 7, 14, 30 gün sonra
 const SRS_GAP=[1,2,4,7,14,30];
@@ -2333,7 +2344,7 @@ function chatTurns(){const u=LS.u,name=prof().name,ws=LS.ws.filter(w=>!w.startsW
   return T}
 function chatStart(){LS.T=chatTurns();LS.t=0;chatTurn()}
 function chatTurn(){const t=LS.T[LS.t];if(!t){unNext();return}const B=$('unBody');LS.picked=null;
-  let vis='';if(t.count){const p=byId(t.count[0]);vis=`<div class="cnt">${Array(t.count[1]).fill(0).map(()=>`<span class="wv sm" data-pic="${p.id}">${svgOf(p)}</span>`).join('')}</div>`}
+  let vis='';if(t.count){const p=byId(t.count[0]);vis=`<div class="ch-cnt">${Array(t.count[1]).fill(0).map(()=>`<span class="wv sm" data-pic="${p.id}">${svgOf(p)}</span>`).join('')}</div>`}
   else if(t.vis)vis=`<div class="ch-vis">${svgOf(byId(t.vis))}</div>`;
   const opts=t.pick?`<div class="un-opts n${t.pick.length}">${t.pick.map(w=>`<button data-ch="${w}">${wVis(w)}</button>`).join('')}</div>`:`<div class="ch-opts">${(LS.order=shuf(t.opts.map((_,j)=>j))).map(j=>`<button class="opt" data-ch="${j}" lang="en">${esc(t.opts[j])}</button>`).join('')}</div>`;
   B.innerHTML=`<div class="chat"><div class="ch-m"><div class="bd-av" id="chAv"></div><div class="bd-b"><small>${esc(budName())}</small><p lang="en"><b>${esc(t.q)}</b></p><p class="small">${esc(t.tr)}</p></div></div>${vis}<div id="chArea">${opts}</div><p class="small" style="text-align:center">${LS.t+1} / ${LS.T.length}</p></div>`;

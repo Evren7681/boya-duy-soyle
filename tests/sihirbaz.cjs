@@ -40,9 +40,9 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   const gw=await p.evaluate(()=>__t.P().gw||{});if(!gw.add)fail('oyun başarısı kaydedilmedi');
   // ebeveyn: beceri haritası + plan düzenleme
   await p.evaluate(()=>__t.show('home'));await p.waitForTimeout(300);await p.click('#toParent');await p.waitForTimeout(200);await gate();
-  if((await p.$$('#pSkill details.sk')).length!==7)fail('beceri haritası eksik');
+  await p.click('#pTabs [data-pt="gel"]');if((await p.$$('#pSkill details.sk')).length!==7)fail('beceri haritası eksik');
   if(SHOT)await p.locator('#pSkill').screenshot({path:SHOT+'/s6-beceri.png'});
-  await p.click('#pPlan [data-pi="uzay"]');const ints=await p.evaluate(()=>__t.P().ints);if(!ints.includes('uzay'))fail('plan düzenleme kaydedilmedi');
+  await p.click('#pTabs [data-pt="plan"]');await p.click('#pPlan [data-pi="uzay"]');const ints=await p.evaluate(()=>__t.P().ints);if(!ints.includes('uzay'))fail('plan düzenleme kaydedilmedi');
   if(SHOT)await p.locator('#pPlan').screenshot({path:SHOT+'/s7-plan.png'});
   if(errs.length){console.log('SORUNLAR:\n'+errs.join('\n'));process.exit(1)}
   console.log('Tamam: ebeveyn sihirbazı, Senin için rafı, 5 yeni oyun, oyun kategorileri, beceri haritası ve plan düzenleme çalışıyor.');await b.close();process.exit(0)})();

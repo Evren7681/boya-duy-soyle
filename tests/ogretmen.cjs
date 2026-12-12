@@ -10,7 +10,7 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   if(await p.isVisible('#hwCard'))fail('ödev yokken ödev kartı görünüyor');
   // öğretmen: bağlantı oluştur
   await p.click('#toParent');await gate();if(await on()!=='parent')fail('panel açılmadı');
-  await p.selectOption('#hwUnit','u3');await p.fill('#hwFrom','Ayşe Öğretmen · 2-A');await p.click('#hwMake');await p.waitForTimeout(300);
+  await p.click('#pTabs [data-pt="okul"]');await p.selectOption('#hwUnit','u3');await p.fill('#hwFrom','Ayşe Öğretmen · 2-A');await p.click('#hwMake');await p.waitForTimeout(300);
   const url=await p.getAttribute('#hwOut a','href');if(!url||!/#odev=/.test(url))fail('ödev bağlantısı oluşmadı');
   // veli bağlantıyı açar
   await p.goto(url);await p.reload();await p.waitForTimeout(600);if(await p.isVisible('#awGo'))await p.click('#awGo');

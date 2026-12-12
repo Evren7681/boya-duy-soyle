@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-11.22">
+<meta name="bds-build" content="2026-12-12.23">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -219,7 +219,7 @@
   </div>
   <p class="stepinfo" id="stInfo" hidden></p>
   <div class="dots" id="stDots" hidden></div>
-  <div class="chips" id="stPick" hidden></div>
+  <div class="chips pick" id="stPick" hidden></div>
   <div class="vis canvasw" id="dwWrap"><div class="guide" id="dwGuide"></div><canvas id="dwC"></canvas><i class="mline v"></i><i class="mline h"></i></div>
   <div class="tools" id="stNav" hidden><button class="btn" id="stPrev">◂ Geri</button><button class="btn" id="stHide">İzi gizle</button><button class="btn big" id="stNext">İleri ▸</button></div>
   <div class="dpal" id="dwPal"></div>
@@ -253,7 +253,7 @@
     <button class="round" data-go="atelier" aria-label="Atölyeye dön"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2>Çizgi çalışması</h2>
   </div>
-  <div class="chips" id="lnPick"></div>
+  <div class="chips pick" id="lnPick"></div>
   <div class="q"><b id="lnQ"></b><button class="round" id="lnSay" aria-label="Tekrar dinle"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 8a5 5 0 0 1 0 8M19.5 5.5a8.5 8.5 0 0 1 0 13"/></svg></button></div>
   <div class="vis arena plain" id="lnArena"></div>
 </section>
@@ -411,7 +411,7 @@
 <!-- sayıyla boya -->
 <section class="scr split" id="num">
   <div class="hdr"><button class="round" data-go="atelier" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Sayıyla boya</h2><span class="cnt" id="nmPct">0%</span></div>
-  <div class="chips" id="nmPick"></div>
+  <div class="chips pick" id="nmPick"></div>
   <div class="vis page sat" id="nmPage"></div>
   <div class="npal" id="nmPal"></div>
 </section>
@@ -419,7 +419,7 @@
 <!-- piksel boya -->
 <section class="scr split" id="pix">
   <div class="hdr"><button class="round" data-go="atelier" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Piksel boya</h2><span class="cnt" id="pxPct">0%</span></div>
-  <div class="chips" id="pxPick"></div>
+  <div class="chips pick" id="pxPick"></div>
   <div class="vis canvasw sat" id="pxWrap"><canvas id="pxC"></canvas></div>
   <div class="npal" id="pxPal"></div>
   <p class="small" style="text-align:center">Bir numara seç, parmağını karelerin üstünde gezdir.</p>
@@ -428,7 +428,7 @@
 <!-- nokta birleştir -->
 <section class="scr split" id="dots">
   <div class="hdr"><button class="round" data-go="atelier" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Nokta birleştir</h2><span class="cnt" id="dtCnt">1</span></div>
-  <div class="chips" id="dtPick"></div>
+  <div class="chips pick" id="dtPick"></div>
   <div class="vis page sat" id="dtPage"></div>
   <p class="stepinfo" id="dtInfo">1'den başla, sırayla dokun!</p>
 </section>
@@ -502,14 +502,14 @@
     <h2>Ebeveyn paneli</h2>
     <button class="round" id="toSet2" aria-label="Ayarlar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
-  <div class="card" id="accCard"></div>
-  <div class="card ageprog" id="ageProg"></div>
-  <p class="small" style="text-align:center"><a href="privacy.html" target="_blank" rel="noopener">Gizlilik politikası</a> · <a href="privacy.html#iletisim" target="_blank" rel="noopener">Destek ve iletişim</a></p>
-  <div class="card wk" id="pWk"></div>
-  <div class="card sk-c" id="pSkill"></div>
-  <div class="card" id="pPlan"></div>
-  <div class="card eve" id="pEve"></div>
-  <div class="card">
+  <nav class="ptabs" id="pTabs" role="tablist" aria-label="Panel bölümleri"><button data-pt="ozet" class="sel" role="tab" aria-selected="true">Özet</button><button data-pt="gel" role="tab" aria-selected="false">Gelişim</button><button data-pt="plan" role="tab" aria-selected="false">Plan</button><button data-pt="okul" role="tab" aria-selected="false">Okul</button></nav>
+  <div class="card" id="accCard" data-pt="ozet"></div>
+  <div class="card ageprog" id="ageProg" data-pt="gel"></div>
+  <div class="card wk" id="pWk" data-pt="ozet"></div>
+  <div class="card sk-c" id="pSkill" data-pt="gel"></div>
+  <div class="card" id="pPlan" data-pt="plan"></div>
+  <div class="card eve" id="pEve" data-pt="ozet"></div>
+  <div class="card" data-pt="gel">
     <h3 id="wkTitle">Bu hafta</h3>
     <div class="stats">
       <div class="stat"><b id="pWords">0</b><span>bu hafta yeni kelime</span></div>
@@ -528,11 +528,11 @@
     <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="pCopy">Raporu kopyala</button></div>
     <p class="small">Raporu kopyalayıp WhatsApp'tan eşinize ya da öğretmene gönderebilirsiniz.</p>
   </div>
-  <div class="card">
+  <div class="card" data-pt="plan">
     <h3>Aile köşesi</h3>
     <div class="tools" style="justify-content:flex-start;margin-top:0"><button class="btn sm" data-go="talk">Birlikte konuşun kartı</button><button class="btn sm" data-go="voice">Sesli karne</button><button class="btn sm" data-go="narrate">Masalları kendi sesinle oku</button></div>
   </div>
-  <div class="card">
+  <div class="card" data-pt="okul">
     <h3>Anaokulu ve öğretmen modu</h3>
     <p style="margin:0 0 8px;font-size:15px">Seçtiğiniz temadan sınıfa dağıtılacak çalışma kağıdı yazdırın: boyanacak resim, üzerinden yazılacak kelime ve Türkçesi.</p>
     <div class="seg"><select id="tTheme" aria-label="Tema seç"></select><button class="btn" id="tPrint">Çalışma kağıdı yazdır</button></div>
@@ -548,6 +548,8 @@
     <div class="tools" style="justify-content:flex-start"><button class="btn" id="hwMake">Bağlantıyı oluştur ve paylaş</button></div>
     <p class="small" id="hwOut"></p>
   </div>
+
+  <p class="small" style="text-align:center"><a href="privacy.html" target="_blank" rel="noopener">Gizlilik politikası</a> · <a href="privacy.html#iletisim" target="_blank" rel="noopener">Destek ve iletişim</a></p>
 </section>
 
 <section class="scr pan" id="settings">
