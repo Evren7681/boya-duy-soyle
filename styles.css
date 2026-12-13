@@ -1876,3 +1876,28 @@ html[data-age="3"]:not(.fullnav) .nav,html[data-age="4"]:not(.fullnav) .nav{disp
 html[data-age="3"]:not(.fullnav) .app,html[data-age="4"]:not(.fullnav) .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 html[data-age="3"]:not(.fullnav) body,html[data-age="4"]:not(.fullnav) body{padding-left:0!important}
 @media (max-width:599px){.wm-p{flex-basis:31%;min-width:104px;padding:4px 4px 6px;border-radius:20px}.wm-p b{font-size:13px}.wm-p small{display:none}.wm-row{gap:8px;padding-bottom:8px}.wmap{margin:4px 0 0}}
+/* Plan 2: dokunsal keyif (yaylanma, parıltı, karakter tepkisi) */
+@keyframes ppress{0%{scale:.94}55%{scale:1.05}100%{scale:1}}
+.pp{animation:ppress .32s cubic-bezier(.3,1.5,.5,1)}
+.jz{position:fixed;width:0;height:0;pointer-events:none;z-index:80}
+.jz i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;border:2px solid #1d2a6b;animation:jz .6s ease-out forwards}
+@keyframes jz{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
+.wm-bobo{background:none;border:0;padding:0;pointer-events:auto;cursor:pointer}
+.jr-mas{background:none;border:0;padding:0;cursor:pointer;pointer-events:auto}
+@keyframes wig{0%,100%{rotate:0deg;scale:1}20%{rotate:-12deg;scale:1.12}45%{rotate:10deg}70%{rotate:-6deg}}
+.wig{animation:wig .6s ease-in-out}
+.wm-bobo.wig{animation:wig .6s ease-in-out,wmIdle 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.pp,.wig,.jz{animation:none!important}}
+html[data-motion="r"] .pp,html[data-motion="r"] .wig{animation:none!important}
+/* hediye: kutu yok, çizim kendiliğinden belirir */
+.sp-gift.sp-draw{animation:spDraw .9s cubic-bezier(.3,1.4,.5,1)}
+@keyframes spDraw{0%{opacity:0;scale:.4;rotate:-10deg}100%{opacity:1;scale:1;rotate:0deg}}
+/* yarının konusu: açık seçim */
+.bxs button.bx-open{width:88px;padding:8px 4px;border-radius:18px;background:var(--bc);box-shadow:0 4px 0 var(--line);gap:2px;color:#1d2a6b}
+.bxs button.bx-open .gi{width:52px;height:52px;display:block}.bxs button.bx-open .gi svg{width:52px;height:52px}
+.bxs button.bx-open b{font-size:13px;line-height:1.1}
+/* Plan 2: çentik / durum çubuğu güvenli alanı (iOS/Android, viewport-fit=cover) */
+.app{padding-top:calc(14px + env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.win,.modal,.agewel{padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.duel.on{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+@media (min-width:900px) and (orientation:landscape),(min-width:1100px){.nav{padding-top:calc(16px + env(safe-area-inset-top));padding-left:max(8px,env(safe-area-inset-left))}}
