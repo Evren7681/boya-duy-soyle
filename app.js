@@ -200,9 +200,19 @@ function show(id,o={}){
   if(rec){try{rec.abort()}catch(e){}rec=null}
   $('win').classList.remove('on');
   document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
+  touchGuard(id);
   window.scrollTo(0,0);
   if(RENDER[id])RENDER[id]();
 }
+// =============== çocuk dostu dokunma: kazara yakınlaştırma, kaydırıp yenileme, uzun basınca seçme yok ===============
+const DRAW_SCR=['draw','color','mtrace','dstory','dots','pix','num','lines','guess','mix','mystory'];
+function touchGuard(id){const h=document.documentElement;h.classList.toggle('kid',KIDS.includes(id));h.classList.toggle('drawing',DRAW_SCR.includes(id))}
+{const kid=()=>document.documentElement.classList.contains('kid'),drw=()=>document.documentElement.classList.contains('drawing');
+  // iOS Safari: iki parmakla yakınlaştırma (touch-action'ı her zaman dinlemez)
+  ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(kid())e.preventDefault()},{passive:false}));
+  document.addEventListener('touchmove',e=>{if(kid()&&e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+  document.addEventListener('contextmenu',e=>{if(drw()&&!e.target.closest('input,textarea'))e.preventDefault()});
+  document.addEventListener('selectstart',e=>{if(drw()&&!e.target.closest('input,textarea'))e.preventDefault()})}
 function goBack(fallback){if(navStack.length){try{history.back();return}catch(e){}}show(fallback||'home',{pop:true})}
 const overlayOpen=()=>['cele','win','legal','ageWel','jrDlg'].find(id=>$(id).classList.contains('on'));
 window.addEventListener('popstate',()=>{
@@ -1422,8 +1432,9 @@ setInterval(()=>{
 const BUILD=(document.querySelector('meta[name=bds-build]')||{}).content||'dev';
 // ---- TEST AŞAMASI: telefona yükle + güncelleme düğmeleri (mağazaya çıkarken kaldırılacak) ----
 let checkUpd=m=>{if(m)toast('Güncelleme kontrolü yalnızca yayın adresinde çalışır')},instEv=null;
-const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(!standalone()&&!S.get('instHide',false))$('inst').hidden=false});
+const NATIVE=window.isNativeApp?isNativeApp():false;
+const standalone=()=>NATIVE||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(NATIVE)return;instEv=e;if(!standalone()&&!S.get('instHide',false))$('inst').hidden=false});
 window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('Uygulama telefona yüklendi')});
 const doInstall=async()=>{if(instEv){instEv.prompt();try{const r=await instEv.userChoice;if(r.outcome==='accepted')$('inst').hidden=true}catch(e){}instEv=null}else toast(standalone()?'Uygulama zaten yüklü':'Tarayıcı menüsünden "Ana ekrana ekle"yi seçin')};
 $('instGo').onclick=doInstall;$('instX').onclick=()=>{$('inst').hidden=true;S.set('instHide',true)};
@@ -1447,7 +1458,8 @@ function pTab(t){$('parent').dataset.pt=t;$('pTabs').querySelectorAll('[data-pt]
 $('pTabs').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(!b)return;SFX.tap();pTab(b.dataset.pt)});pTab('ozet');
 // çevrimdışı hazır göstergesi: uygulama dosyaları önbellekteyse internetsiz de açılır
 setTimeout(async()=>{try{if(!window.caches||!(await caches.has('bds')))return;const c=await caches.open('bds'),need=['index.html','app.js','data.js','styles.css','fonts/fredoka-latin.woff2'];const ok=(await Promise.all(need.map(u=>c.match(u,{ignoreSearch:true})))).every(Boolean);if(ok)$('ver').textContent='Sürüm '+BUILD+' · İnternetsiz kullanıma hazır ✓'}catch(e){}},4000);if(noFiles)$('prNote').hidden=false;
-try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.hostname)){
+// native pakette service worker yok: dosyalar uygulamanın içinde, güncellemeyi mağaza yapar
+try{if(!NATIVE&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.hostname)){
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})});
   }).catch(()=>{});
@@ -3154,7 +3166,7 @@ function renderJourney(){if(!P)return;applyAgeLook();renderDayQ();JR.back=false;
   $('jrNext').classList.toggle('lk',ci<L.length-1&&!jrOpenCh(L,ci+1));
   const done=jrN(u,ci);
   $('jrProg').innerHTML=O.slice(0,5).map(k=>`<i class="${jrDone(u,k)?'on':''}"></i>`).join('')+`<small>${done}/5</small>`;
-  $('jrDots').innerHTML=L.map((x,j)=>`<button data-jc="${j}" class="${j===ci?'sel ':''}${jrCh(x)?'ok ':''}${jrOpenCh(L,j)?'':'lk'}" aria-label="Bölüm ${j+1}: ${esc(x.tr)}"></button>`).join('');
+  $('jrDots').innerHTML=L.map((x,j)=>`<i class="${j===ci?'sel ':''}${jrCh(x)?'ok ':''}${jrOpenCh(L,j)?'':'lk'}"></i>`).join('');$('jrDots').setAttribute('aria-label',`Bölüm ${ci+1} / ${L.length}`);
   // seri göstergesi çocuk haritasında yok (sakin teknoloji); ebeveyn özetinde duruyor
   const st=jrStreak();$('jrStreak').hidden=true;$('jrStreak').innerHTML=`${JR_ICO.sprout}<b>${st}</b><small>/7</small>`;$('jrStreak').setAttribute('aria-label',`Bu hafta ${st} gün yolculuktaydın`);$('jrStreak').title=`Bu hafta ${st} gün`;
   const cur=O.findIndex(k=>k==='chest'?!jrCh(u):!jrDone(u,k));
@@ -3289,7 +3301,7 @@ $('jrPrev').onclick=()=>{if(JR.view>0){SFX.tap();JR.view--;renderJourney()}};
 $('jrMap').addEventListener('click',e=>{const b=e.target.closest('.jr-dc');if(!b)return;e.stopPropagation();b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');say(b.getAttribute('aria-label'))},true);
 $('mvGo').onclick=()=>{SFX.tap();$('mvGo').hidden=true;mv.tok++;moveStep()};
 $('jrNext').onclick=()=>{const L=UL();if(JR.view>=L.length-1)return;if(!jrOpenCh(L,JR.view+1)){SFX.no();guide('Open the treasure first!','Bu bölümü açmak için sandığı aç!');return}SFX.tap();JR.view++;renderJourney()};
-$('jrDots').addEventListener('click',e=>{const b=e.target.closest('[data-jc]');if(!b)return;const L=UL(),i=+b.dataset.jc;if(!jrOpenCh(L,i)){SFX.no();toast('Bu bölüm henüz kilitli');return}SFX.tap();JR.view=i;renderJourney()});
+// bölüm noktaları yalnız gösterge: küçük çocuk parmağı için hedef değil; gezinme önceki/sonraki oklarıyla
 $('jrMe').onclick=()=>{SFX.tap();show('who')};
 $('jrPar').onclick=()=>openGate('parent');
 $('jrHw').onclick=()=>$('hwCard').click();

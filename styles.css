@@ -2080,3 +2080,23 @@ html.quiet .dq-h{display:none}
 @keyframes dqSp{from{transform:translateY(0) scale(.4);opacity:1}to{transform:translateY(-70px) scale(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.dq-s.next,.dq-s.done,.dq.cele .dq-bobo{animation:none}}
 html[data-age="3"] .dq-s,html[data-age="4"] .dq-s{width:76px;height:76px}
+/* çocuk dostu dokunma: aşağı çekip yenileme/kenar sekmesi yok; çocuk ekranlarında yakınlaştırma ve seçme yok */
+html,body{overscroll-behavior:none}
+html.kid body{touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html.kid input,html.kid textarea{-webkit-user-select:text;user-select:text}
+html.drawing body{overflow-x:hidden}
+html.drawing canvas,html.drawing .canvasw,html.drawing .mz-stage,html.drawing .ds-scene canvas,html.drawing .gs-pad,html.drawing .trw,html.drawing .pic svg{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* en az 48×48 dokunma alanı (çocuk ekranları) */
+html.kid .scr :is(button,input,select,.btn){min-height:48px}
+html.kid .scr button{min-width:48px}
+.jr-dots i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--line);opacity:.35;margin:0 4px}
+.jr-dots i.ok{opacity:.7}.jr-dots i.sel{opacity:1;background:var(--acc);width:16px;height:16px;vertical-align:middle}
+html.kid .scr .mapb{min-height:56px;min-width:56px}
+/* renk paletleri: her renk en az 48px; sığmazsa ikinci sıraya geçer (üst üste binmez) */
+.pal,.dpal{grid-template-columns:repeat(auto-fit,minmax(48px,1fr))}
+.dpal{gap:8px}
+.pal button,.dpal button{min-width:48px;max-width:72px;justify-self:center;width:100%}
+html.drawing #page,html.drawing #page svg{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* ebeveyn alanı: okunacak metin seçilip kopyalanabilir */
+html:not(.kid) .scr :is(p,li,td,h2,h3,pre){-webkit-user-select:text;user-select:text}
+html.native .pwa-only{display:none!important}
