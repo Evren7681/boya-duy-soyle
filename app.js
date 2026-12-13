@@ -1397,6 +1397,7 @@ $('pAge').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.m)return;P.limit=+b.dataset.m;P.limitCustom=P.limit!==AGE_LIMIT[age()];save();renderParent()});
 $('pSfx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sfxOn=b.dataset.s==='1';S.set('sfx',sfxOn);renderParent();SFX.ok()});
 $('pMic').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;micOn=b.dataset.mc==='1';S.set('mic',micOn);renderParent()});
+$('pCard').onclick=()=>{SFX.tap();wkCardOpen()};
 $('pCopy').onclick=()=>{const p=prof(),w=week(),words=[...new Set(w.flatMap(d=>d.v.words))].map(byId).filter(Boolean);
   const miss=Object.entries(P.miss).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([id])=>byId(id)).filter(Boolean);
   copyText(`Boya Duy Söyle · ${p.name||'Çocuğum'} · son 7 gün\nToplam süre: ${Math.round(w.reduce((s,d)=>s+d.v.sec,0)/60)} dk\nKazanılan oyun: ${w.reduce((s,d)=>s+d.v.wins,0)}\nBoyanan resim: ${w.reduce((s,d)=>s+d.v.col,0)}\nÇizim: ${w.reduce((s,d)=>s+d.v.drw,0)} · Şarkı/hikâye: ${w.reduce((s,d)=>s+d.v.lis,0)}\nYeni kelimeler: ${words.map(x=>`${x.en} (${x.tr})`).join(', ')||'-'}\nTekrar edilecekler: ${miss.map(x=>`${x.en} (${x.tr})`).join(', ')||'-'}`)};
@@ -2114,7 +2115,7 @@ function chooseEnd(){const t=tl.t;$('tlStage').className='vis tstage';$('tlPrev'
 }
 $('tlStage').addEventListener('click',e=>{const d=e.target.closest('.endc');if(d){const b=$('tlQ').querySelector(`[data-end="${d.dataset.j}"]`);if(b)b.click()}});
 $('tlNext').onclick=()=>{SFX.tap();tl.tok++;stopRec();tl.i++;if(tl.i<tl.list.length){taleScene();window.scrollTo(0,0);return}if(tl.t.ends&&!tl.ended){chooseEnd();return}finishTale()};
-function finishTale(){dayDo('story');const t=tl.t;$('tlStage').className='vis tstage';$('tlPrev').hidden=true;$('tlAuto').hidden=true;if(t.ser)return boboEnd(t);P.talesDone=P.talesDone||[];if(!P.talesDone.includes(t.id))P.talesDone.push(t.id);day().lis++;questDo('art');save();
+function finishTale(){dayDo('story');day().tl=(day().tl||0)+1;const t=tl.t;$('tlStage').className='vis tstage';$('tlPrev').hidden=true;$('tlAuto').hidden=true;if(t.ser)return boboEnd(t);P.talesDone=P.talesDone||[];if(!P.talesDone.includes(t.id))P.talesDone.push(t.id);day().lis++;questDo('art');save();
   $('tlQ').hidden=false;$('tlQ').innerHTML=`<b>Masal bitti!</b><div class="moral">Masalın dersi: ${esc(t.moral)}</div>${(t.vals||[]).length?`<div class="vtags">${t.vals.map(v=>{const x=VALUES.find(y=>y.id===v);return x?`<button class="vtag" data-val="${x.id}" style="--vc:${x.color}">${esc(x.tr)}</button>`:''}).join('')}</div>`:''}`;$('tlNext').hidden=true;if(!t.ser&&(t.scenes||[]).length>=3)$('tlQ').insertAdjacentHTML('beforeend','<div class="tools"><button class="btn big" id="tlRecall">Masalı hatırla ▸</button></div>');
   {const nt=nextTale(t);$('tlQ').insertAdjacentHTML('beforeend',`<div class="tools"><button class="btn" data-tl-act="list">Masal listesi</button>${nt?`<button class="btn big" data-tl-next="${nt.id}">Sıradaki masal ▸<small style="display:block;font-size:12px">${esc(nt.title)}</small></button>`:''}</div>`)}
   $('tlQ').onclick=e=>{const b=e.target.closest('[data-val]');if(b){SFX.tap();openValue(b.dataset.val);return}const n=e.target.closest('[data-tl-next]');if(n){SFX.tap();tl.skipWin=true;openTale(n.dataset.tlNext);return}if(e.target.closest('[data-tl-act]')){SFX.tap();tl.skipWin=true;show('tales')}};
@@ -2709,12 +2710,53 @@ function renderWeekAll(){renderWeek();renderSkills();renderPlanEd()}
 function renderPlanEd(){const el=$('pPlan');if(!el||!P)return;const g=(prof()||{}).g,G=P.goals||[],I=P.ints||[];
   el.innerHTML=`<h3>Öğrenme planı</h3><p class="small" style="margin:0 0 6px">Ana sayfadaki "Senin için" rafı bu seçimlere göre hazırlanır.</p><label class="f">Hedefler</label><div class="pl-c">${GOALS.map(([id,t])=>`<button data-pg="${id}" class="${G.includes(id)?'sel':''}" aria-pressed="${G.includes(id)}">${t}</button>`).join('')}</div><label class="f">İlgi alanları</label><div class="pl-c">${INTS.map(x=>`<button data-pi="${x[0]}" class="${I.includes(x[0])?'sel':''}" aria-pressed="${I.includes(x[0])}">${intLabel(x,g)}</button>`).join('')}</div>`}
 $('pPlan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!P)return;SFX.tap();if(b.dataset.pg)P.goals=tog(P.goals||[],b.dataset.pg);else if(b.dataset.pi)P.ints=tog(P.ints||[],b.dataset.pi);else return;save();renderPlanEd()});
+// ---- Haftalık Gelişim Kartı: tamamen cihazda (Canvas) üretilen paylaşılabilir PNG; fotoğraf, soyad, yaş yok ----
+// Türkçe ilgi eki: Ela → Ela'nın, Can → Can'ın, Ömer → Ömer'in, Duru → Duru'nun
+const trGen=n=>{const v=(n.toLocaleLowerCase('tr').match(/[aıoueiöü]/g)||['e']).pop(),k=/[aıoueiöü]$/.test(n.toLocaleLowerCase('tr'))?'n':'',m={a:'ı',ı:'ı',o:'u',u:'u',e:'i',i:'i',ö:'ü',ü:'ü'}[v];return `${n}'${k}${m}n`};
+const cardName=()=>{const p=prof();if(!p||p.auto)return '';return String(p.name||'').trim().split(/\s+/)[0]||''};
+function wkCardData(){const r=weekReport(),a=weekRange(0),from=Date.now()-7*864e5;
+  const drw=gnL().filter(e=>e.t>=from).length,tl=a.reduce((s,d)=>s+(d.tl||0),0);
+  return {words:r.words.length,ws:r.words.map(byId).filter(p=>p&&p.th!=='numbers').slice(0,6),draw:drw+r.col,tales:tl,days:r.days}}
+const svgImg=svg=>new Promise(res=>{const im=new Image();const s=new XMLSerializer().serializeToString(new DOMParser().parseFromString(svg,'image/svg+xml').documentElement);
+  im.onload=()=>res(im);im.onerror=()=>res(null);im.src=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}))});
+const picSvg=p=>{const d=document.createElement('div');d.innerHTML=svgOf(p);paintWith(d,defaultFill(p));const s=d.querySelector('svg');s.setAttribute('xmlns','http://www.w3.org/2000/svg');return s.outerHTML};
+async function wkCardMake(o={}){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),F='Fredoka,"Trebuchet MS",sans-serif',D=wkCardData();
+  try{await Promise.all(['500 40px Fredoka','700 40px Fredoka'].map(f=>document.fonts.load(f)))}catch(e){}
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#fff4d1');g.addColorStop(.55,'#e3f4ff');g.addColorStop(1,'#ffe3ef');x.fillStyle=g;x.fillRect(0,0,W,H);
+  // yumuşak süs: noktalar ve güneş
+  x.fillStyle='#ffd54f';x.beginPath();x.arc(W-120,130,70,0,7);x.fill();[[90,220,'#a5d6a7'],[160,1180,'#f8bbd0'],[960,1080,'#b3e5fc'],[880,330,'#ffe082']].forEach(([a,b2,col])=>{x.fillStyle=col;x.beginPath();x.arc(a,b2,26,0,7);x.fill()});
+  const rr=(X,Y,w,h,r,fill,st)=>{x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h);if(fill){x.fillStyle=fill;x.fill()}if(st){x.strokeStyle=st;x.lineWidth=6;x.stroke()}};
+  x.textAlign='center';x.fillStyle='#1d2a6b';x.font=`600 44px ${F}`;x.fillText('Boya · Duy · Söyle',W/2,120);
+  const nm=o.name===false?'':cardName();x.font=`700 76px ${F}`;x.fillText(nm?`${trGen(nm)} haftası`:'Küçük ressamımızın haftası',W/2,230);
+  const bear=byId('bear')||PICS[0],bi=await svgImg(picSvg(bear));if(bi)x.drawImage(bi,70,1040,230,230);
+  const M=myMascot();if(M){const mi=await svgImg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">${mascotSvg(M)}</svg>`);if(mi)x.drawImage(mi,W-300,1040,230,230)}
+  // üç büyük sayı
+  const st=[[D.words,'yeni İngilizce','kelime','#43a047'],[D.draw,'çizim ve','boyama','#1e88e5'],[D.tales,'masal','','#e53935']];
+  st.forEach(([n,a1,a2,col],i)=>{const X=70+i*320,Y=300;rr(X,Y,300,300,40,'#fff','#1d2a6b');x.fillStyle=col;x.font=`700 130px ${F}`;x.fillText(String(n),X+150,Y+160);x.fillStyle='#1d2a6b';x.font=`500 38px ${F}`;x.fillText(a1,X+150,Y+225);if(a2)x.fillText(a2,X+150,Y+268)});
+  // kelimeler
+  x.fillStyle='#1d2a6b';
+  if(D.ws.length){x.font=`600 44px ${F}`;x.fillText('Bu hafta tanıştığı kelimeler',W/2,690);
+    const n=D.ws.length,cw=150,gap=18,row=Math.min(n,3),Y0=730;
+    for(let i=0;i<n;i++){const r2=Math.floor(i/3),k=i%3,inRow=Math.min(3,n-r2*3),X=W/2-(inRow*cw+(inRow-1)*gap)/2+k*(cw+gap),Y=Y0+r2*150;
+      rr(X,Y,cw,135,28,'#fff','#1d2a6b');const im=await svgImg(picSvg(D.ws[i]));if(im)x.drawImage(im,X+35,Y+6,80,80);x.fillStyle='#1d2a6b';x.font=`600 32px ${F}`;x.fillText(D.ws[i].en,X+cw/2,Y+120)}}
+  else{x.font=`600 48px ${F}`;x.fillText(D.days?'Harika bir hafta oldu!':'Bu hafta birlikte başlayalım!',W/2,780);x.font=`500 38px ${F}`;x.fillText('Her gün 10 dakika boyamak yeter.',W/2,845)}
+  const end=new Date(),st0=new Date(Date.now()-6*864e5),fm=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long'});
+  x.fillStyle='#4a5590';x.font=`500 34px ${F}`;x.fillText(`${fm(st0)} – ${fm(end)}`,W/2,1110);x.font=`500 30px ${F}`;x.fillText('reklamsız · çevrimdışı · çocuk dostu',W/2,1160);
+  return c}
+async function wkCardOpen(){let name=true;const draw=async()=>{const c=await wkCardMake({name});const url=c.toDataURL('image/png');
+    $('jrBox').innerHTML=`<h2>Haftalık gelişim kartı</h2><img class="fam-img" id="wkImg" src="${url}" alt="Haftalık gelişim kartı"><label class="wk-nm"><input type="checkbox" id="wkNm"${name?' checked':''}${cardName()?'':' disabled'}> İsim görünsün</label><p class="small">Kart bu telefonda hazırlandı; hiçbir yere gönderilmedi. Fotoğraf, soyad ya da yaş içermez.</p><div class="tools"><button class="btn" id="wkX">Kapat</button><button class="btn big" id="wkGo">Paylaş / kaydet</button></div>`;
+    $('jrDlg').classList.add('on');$('wkX').onclick=()=>$('jrDlg').classList.remove('on');$('wkNm').onchange=e=>{name=e.target.checked;draw()};
+    $('wkGo').onclick=()=>new Promise(res=>c.toBlob(res,'image/png')).then(async bl=>{const fn=`haftalik-kart-${dk()}.png`;try{const f=new File([bl],fn,{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Boya Duy Söyle · haftalık kart'});return}}catch(e){if(e&&e.name==='AbortError')return}
+      const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fn;document.body.appendChild(a);a.click();a.remove();toast('Kart indirildi')})};
+  await draw()}
 function renderWeek(){const el=$('pWk');if(!el||!P)return;const r=weekReport(),d=r.min-r.pmin,ws=r.words.map(byId).filter(Boolean).slice(0,10);
   el.innerHTML=`<h3>Haftalık rapor</h3><p style="margin:2px 0 8px"><b>${esc(weekText())}</b></p>
   <div class="wk-g"><div><b>${r.min} dk</b><span>bu hafta${r.pmin||r.min?` · geçen hafta ${r.pmin} dk`:''}${d?` <em class="${d>0?'up':'dn'}">${d>0?'▲':'▼'} ${Math.abs(d)}</em>`:''}</span></div><div><b>${r.words.length}</b><span>yeni kelime${r.pw?` · geçen hafta ${r.pw}`:''}</span></div><div><b>${r.col}</b><span>boyanan resim</span></div><div><b>${r.pr}</b><span>kelimeyi kusursuz söyledi</span></div></div>
   ${ws.length?`<p class="small" style="margin:8px 0 4px">Bu hafta tanıştığı kelimeler:</p><div class="wk-w">${ws.map(p=>`<span lang="en">${esc(p.en)}</span>`).join('')}</div>`:''}
-  <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="wkShare">Raporu paylaş</button></div>`;
+  <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="wkShare">Raporu paylaş</button><button class="btn sm" id="wkCard">🖼️ Görsel kart</button></div>`;
   $('wkShare').onclick=async()=>{const t=`Boya Duy Söyle · haftalık rapor\n${weekText()}\nSüre: ${r.min} dk · Boyanan resim: ${r.col}${ws.length?'\nKelimeler: '+ws.map(p=>p.en).join(', '):''}`;try{if(navigator.share){await navigator.share({text:t});return}}catch(e){}copyText(t)};
+  $('wkCard').onclick=()=>{SFX.tap();wkCardOpen()};
   P.wkSeen=wkKey();save();const L=$('toParent');if(L)L.classList.remove('dot')}
 function wkBadge(){const L=$('toParent');if(!L||!P)return;const g=new Date().getDay();L.classList.toggle('dot',(g===0||g===1)&&P.wkSeen!==wkKey()&&weekReport().days>0)}
 let wkSched=false;
@@ -2942,7 +2984,7 @@ $('dsBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 const DS_DARK=['night','space','launch','planet'],dsPal=bg=>DS_DARK.includes(bg)?['#fdd835','#ffffff','#ff8a65','#81d4fa','#a5d6a7','#f48fb1']:['#1d2a6b','#e53935','#fb8c00','#fdd835','#43a047','#8d6e63'];
 // masal çizimleri küçük saydam PNG olarak saklanır (yeniden canlandırma için az yer kaplar)
 function dsSmall(c){const t=document.createElement('canvas');t.width=320;t.height=240;t.getContext('2d').drawImage(c,0,0,320,240);return t.toDataURL('image/png')}
-function dsEnd(){dayDo('story');P.dsN=(P.dsN||0)+1;P.dsDone=P.dsDone||{};P.dsDone[ds.k]=(P.dsDone[ds.k]||0)+1;save();const T=ds.T,me=ds;
+function dsEnd(){dayDo('story');day().tl=(day().tl||0)+1;P.dsN=(P.dsN||0)+1;P.dsDone=P.dsDone||{};P.dsDone[ds.k]=(P.dsDone[ds.k]||0)+1;save();const T=ds.T,me=ds;
   dsImage().then(u=>{const t=addDiary(u,{w:me.words[0]||'',ds:me.k});artSave(t,{ds:me.k,pics:me.pics});toast('Çizimlerin albümüne asıldı')}).catch(()=>toast('Kaydedilemedi'));
   $('dsBody').innerHTML=`<h3 class="ds-end">Senin masalın: ${esc(T.tr)}</h3><div class="ds-strip">${ds.pics.map(p=>`<div class="ds-mini ds-${p.bg}">${dsScene(p.bg)}<img src="${p.img}" alt=""></div>`).join('')}</div>
    <p class="ds-say">${esc(T.end[0])} Words: <b lang="en">${ds.words.join(', ')}</b></p><div class="tools"><button class="btn big" id="dsAlb">📒 Çizimlerime bak</button><button class="btn" id="dsAgain">Yeniden çiz</button></div>`;
@@ -3418,7 +3460,7 @@ async function famCardMake(u){const p=prof(),c=document.createElement('canvas');
   x.strokeStyle='#1d2a6b';x.lineWidth=14;x.strokeRect(40,40,1000,1270);x.strokeStyle='#ffd84d';x.lineWidth=8;x.strokeRect(66,66,948,1218);
   const F='Fredoka,"Trebuchet MS",sans-serif';x.fillStyle='#1d2a6b';x.textAlign='center';
   x.font=`600 46px ${F}`;x.fillText('Boya · Duy · Söyle',540,150);
-  x.font=`700 96px ${F}`;x.fillText('Tebrikler',540,290);x.fillStyle='#d63a30';x.font=`700 84px ${F}`;x.fillText((p.name||'Küçük ressam')+'!',540,390);
+  x.font=`700 96px ${F}`;x.fillText('Tebrikler',540,290);x.fillStyle='#d63a30';x.font=`700 84px ${F}`;x.fillText((cardName()||'Küçük ressam')+'!',540,390);
   const M=myMascot();if(M){try{const im=new Image();const s=new XMLSerializer().serializeToString(new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">${mascotSvg(M)}</svg>`,'image/svg+xml').documentElement);
     im.src=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));await new Promise(r=>{im.onload=r;im.onerror=r});x.drawImage(im,390,420,300,300)}catch(e){}}
   x.fillStyle='#1d2a6b';x.font=`500 44px ${F}`;x.fillText(`Bölüm ${u.no} tamamlandı`,540,790);

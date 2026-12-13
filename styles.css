@@ -2100,3 +2100,5 @@ html.drawing #page,html.drawing #page svg{touch-action:none;-webkit-user-select:
 /* ebeveyn alanı: okunacak metin seçilip kopyalanabilir */
 html:not(.kid) .scr :is(p,li,td,h2,h3,pre){-webkit-user-select:text;user-select:text}
 html.native .pwa-only{display:none!important}
+.wk-nm{display:flex;align-items:center;gap:8px;justify-content:center;margin:8px 0;font-weight:600}
+.wk-nm input{width:24px;height:24px}
