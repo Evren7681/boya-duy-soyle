@@ -3166,7 +3166,7 @@ function renderJourney(){if(!P)return;applyAgeLook();renderDayQ();JR.back=false;
   $('jrNext').classList.toggle('lk',ci<L.length-1&&!jrOpenCh(L,ci+1));
   const done=jrN(u,ci);
   $('jrProg').innerHTML=O.slice(0,5).map(k=>`<i class="${jrDone(u,k)?'on':''}"></i>`).join('')+`<small>${done}/5</small>`;
-  $('jrDots').innerHTML=L.map((x,j)=>`<i class="${j===ci?'sel ':''}${jrCh(x)?'ok ':''}${jrOpenCh(L,j)?'':'lk'}"></i>`).join('');$('jrDots').setAttribute('aria-label',`Bölüm ${ci+1} / ${L.length}`);
+  $('jrDots').innerHTML=L.map((x,j)=>`<i class="${j===ci?'sel ':''}${jrCh(x)?'ok ':''}${jrOpenCh(L,j)?'':'lk'}"></i>`).join('');$('jrDots').setAttribute('role','img');$('jrDots').setAttribute('aria-label',`Bölüm ${ci+1} / ${L.length}`);
   // seri göstergesi çocuk haritasında yok (sakin teknoloji); ebeveyn özetinde duruyor
   const st=jrStreak();$('jrStreak').hidden=true;$('jrStreak').innerHTML=`${JR_ICO.sprout}<b>${st}</b><small>/7</small>`;$('jrStreak').setAttribute('aria-label',`Bu hafta ${st} gün yolculuktaydın`);$('jrStreak').title=`Bu hafta ${st} gün`;
   const cur=O.findIndex(k=>k==='chest'?!jrCh(u):!jrDone(u,k));
