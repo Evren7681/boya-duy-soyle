@@ -13,8 +13,8 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   if(/\d/.test(await p.textContent('#gQ')))fail('soru rakam içeriyor');
   await answer();if(await on()!=='parent')fail('doğru yanıtta panel açılmadı: '+await on());
   // 2) yaş çubuğu → kapı → doğru yanıt → yaş değişir
-  await p.click('#nav button[data-tab=home]').catch(()=>{});await p.evaluate(()=>history.back());await p.waitForTimeout(300);
-  if(await on()!=='home'){await p.click('[data-go=home]').catch(()=>{});await p.waitForTimeout(300)}
+  await p.evaluate(()=>document.querySelector('#nav button[data-tab=home]').click()).catch(()=>{});await p.evaluate(()=>history.back());await p.waitForTimeout(300);
+  if(await on()!=='home'){await p.evaluate(()=>document.querySelector('#nav button[data-tab=home]').click());await p.waitForTimeout(300)}
   await p.click('#toSet');if(await on()!=='gate')fail('yaş ayarı kapıya gitmedi');
   await answer();await p.waitForTimeout(400);await p.click('#pAge button[data-a="7"]');await p.waitForTimeout(200);
   const sel=await p.$eval('#pAge button.sel',e=>e.dataset.a).catch(()=>null);if(sel!=='7')fail('yaş değişmedi: '+sel);

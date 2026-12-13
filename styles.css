@@ -1951,3 +1951,23 @@ html[data-motion="r"] .pp,html[data-motion="r"] .wig{animation:none!important}
 .gs-rev{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:16px;border-radius:22px;background:var(--card);box-shadow:0 5px 0 var(--line)}
 .gs-rev span{width:150px;height:150px;display:block;font-size:90px;line-height:150px}.gs-rev span svg{width:100%;height:100%}.gs-rev b{font-size:28px}.gs-rev small{font-size:17px}.gs-rev p{font-size:17px;margin:8px 0 0}
 .ds-hint[hidden]{display:none}
+/* Madde 2: harita ana ekran — alt menü yok (her ekranda geri + ev düğmesi haritaya döner) */
+.nav{display:none!important}
+body{padding-left:0!important}
+.app{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.toast{bottom:calc(24px + env(safe-area-inset-bottom))!important;margin-left:0!important}
+.upd{bottom:calc(20px + env(safe-area-inset-bottom))!important}
+#home .fam{display:none}
+#home .top{gap:8px}#home .top .homeb{flex:0 0 auto}
+.wm-corner{display:flex;gap:8px;justify-content:flex-end;margin:-2px 2px 6px}
+.wm-corner button{display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px 6px 8px;border:0;border-radius:999px;background:var(--card);box-shadow:0 4px 0 var(--line);font:inherit;color:var(--ink);cursor:pointer}
+.wm-corner span{font-size:22px}.wm-corner b{font-size:14px}
+.fam-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:10px 0 14px}
+.fam-g button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 6px;border:0;border-radius:20px;background:var(--soft);box-shadow:0 4px 0 var(--line);font:inherit;color:var(--ink);cursor:pointer}
+.fam-g span{font-size:42px;line-height:1}.fam-g b{font-size:15px}
+.seg2 button{font-size:15px;padding:0 4px}
+/* 4 bölge telefonda da tek bakışta sığar (kaydırma gerekmez) */
+@media (max-width:599px){.wm-row{gap:6px;overflow-x:visible}.wm-p{flex:1 1 0;min-width:0;max-width:none;padding:3px 3px 6px;border-radius:16px}.wm-p b{font-size:12px;line-height:1.15;text-align:center}
+  #home .top .logo small{display:none}#home .top #meName{font-size:20px;line-height:1.1}#home .top .me{min-width:0}#home .top .me .av{width:48px;height:48px}}
+@media (min-width:600px){.wm-p{flex:1 1 0;max-width:240px}}
+@media (max-width:599px){#home .top #meAv{display:none}#home .top .me{flex:1 1 auto;overflow:hidden}#home .top .logo{min-width:0}#home .top #meName{display:block;overflow:hidden;text-overflow:ellipsis}}

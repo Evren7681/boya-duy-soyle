@@ -176,7 +176,7 @@ let scr='',pending=false,gateNext='parent',rec=null,songTok=0;
 const TABS=['journey','home','atelier','tales','values','listen','album'];
 // 5 sekme: Atölye "Boya" sekmesinin, Değerler "Masal" sekmesinin içinde (üstteki ikili seçiciyle)
 const NAVMAP={atelier:'home',values:'tales'};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(!b||b.classList.contains('on'))return;SFX.tap();show(b.dataset.sw,{tab:1})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(!b||b.classList.contains('on'))return;SFX.tap();if(b.dataset.sw==='steps'){openDraw('steps');return}show(b.dataset.sw,{tab:1})});
 const KIDS=['dstory','guess','mystory','move','journey','games','home','path','unit','tales','tale','color','fun','atelier','draw','mix','lines','gallery','listen','song','story','album','hunt','duel','num','pix','dots','values','value','feel','calm','photo'];
 const SUB=['draw','mix','lines','gallery','song','story','num','pix','dots'];
 const RENDER={settings:()=>{renderParent();renderSettings();renderRem()},path:()=>renderPath(),unit:()=>{if(!LS)show('path')},tales:()=>renderTales(),photo:()=>renderPhoto(),values:()=>renderValues(),feel:()=>renderFeel(),calm:()=>renderCalm(),narrate:()=>{narT=null;renderNarrate()},welcome:()=>renderWelcome(),stop:()=>renderStop(),talk:()=>renderTalk(),voice:()=>renderVoice(),home:()=>renderHome(),parent:()=>{renderParent();if(typeof pTab==='function')pTab('ozet')},album:()=>renderAlbum(),atelier:()=>renderAtelier(),listen:()=>renderListen(),gallery:()=>renderGallery(),mix:()=>renderMix(),who:()=>renderWho()};
@@ -1549,6 +1549,7 @@ function renderAccount(){
 // =============== her alt ekranda ana sayfa düğmesi ===============
 const HOMEB='<button class="round homeb" data-go="journey" aria-label="Ana sayfa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M6 9v11h12V9"/></svg></button>';
 const BACKB=go=>`<button class="round bk" data-go="${go}" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;
+{const t=document.querySelector('#home .top');if(t)t.insertAdjacentHTML('afterbegin','<button class="round homeb" data-go="journey" aria-label="Haritaya dön"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M6 9v11h12V9"/></svg></button>')}
 document.querySelectorAll('.scr').forEach(sec=>{if(['home','journey','welcome','setup','wiz','who','gate','stop','night','duel'].includes(sec.id))return;
   let h=sec.querySelector('.hdr');if(!h){h=document.createElement('div');h.className='hdr';sec.prepend(h)}
   const f=h.firstElementChild;
@@ -2892,25 +2893,28 @@ const WM=[
   <path d="M30 104V88" ${WM_ST}/><circle cx="30" cy="82" r="8" fill="#ffca28" ${WM_ST}/><circle cx="30" cy="82" r="3" fill="#fb8c00"/>
   <path d="M150 104V86" ${WM_ST}/><circle cx="150" cy="80" r="8" fill="#ab47bc" ${WM_ST}/><circle cx="150" cy="80" r="3" fill="#fff59d"/>
   <path d="M124 104V92" ${WM_ST}/><circle cx="124" cy="88" r="6" fill="#42a5f5" ${WM_ST}/><path d="M50 104V94" ${WM_ST}/><circle cx="50" cy="90" r="6" fill="#ff7043" ${WM_ST}/>`},
- {id:'games',tr:'Oyun Adası',en:'Play Island',sky:'#d6f5ff',svg:`<path d="M0 96q20-6 40 0t40 0 40 0 40 0 20 0v34H0z" fill="#4fc3f7" ${WM_ST}/>
+ {id:'games',tr:'Oyun Adası',en:'Play Island',sky:'#d6f5ff',svg:`<path d="M22 40V22l12-3v17" fill="none" ${WM_ST} stroke-width="3"/><ellipse cx="19" cy="41" rx="4.5" ry="3.5" fill="#1d2a6b"/><ellipse cx="31" cy="37" rx="4.5" ry="3.5" fill="#1d2a6b"/><path d="M0 96q20-6 40 0t40 0 40 0 40 0 20 0v34H0z" fill="#4fc3f7" ${WM_ST}/>
   <path d="M34 98q56-34 112 0z" fill="#ffe082" ${WM_ST}/><path d="M96 82q-4-26 8-46" fill="none" ${WM_ST} stroke-width="6"/>
   <path d="M104 36q-22-10-36 4 18-2 36-4zM104 36q22-12 38 2-20-2-38-2zM104 36q-6-20 10-28-2 16-10 28zM104 36q-24 6-26 24 12-14 26-24z" fill="#66bb6a" ${WM_ST}/>
   <circle cx="64" cy="84" r="9" fill="#fff" ${WM_ST}/><path d="M56 80q8 4 16 0M64 75v18" stroke="#ef5350" stroke-width="3" fill="none"/>
-  <path d="M150 64l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#ffca28" ${WM_ST}/>`},
- {id:'listen',tr:'Şarkı Koyu',en:'Song Bay',sky:'#e8e4ff',svg:`<path d="M0 100q30-8 60 0t60 0 60 0v30H0z" fill="#7e9cf5" ${WM_ST}/>
-  <path d="M60 92h60l-10 14H70z" fill="#ff8a65" ${WM_ST}/><path d="M90 92V50" ${WM_ST}/><path d="M92 52l26 30H92z" fill="#fff" ${WM_ST}/>
-  <path d="M34 66V40l16-4v26" fill="none" ${WM_ST}/><ellipse cx="29" cy="67" rx="6" ry="5" fill="#1d2a6b"/><ellipse cx="45" cy="63" rx="6" ry="5" fill="#1d2a6b"/>
-  <path d="M146 54V32" fill="none" ${WM_ST}/><ellipse cx="141" cy="55" rx="6" ry="5" fill="#1d2a6b"/><path d="M146 32q10 4 8 14" fill="none" ${WM_ST}/>`}
+  <path d="M150 64l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#ffca28" ${WM_ST}/>`}
 ];
 function renderWorld(){const el=$('wMap');if(!el||!P)return;const last=WM.some(w=>w.id===P.wmLast)?P.wmLast:'home';
-  el.innerHTML=`<div class="wm-row">${WM.map(w=>`<button class="wm-p" data-wm="${w.id}" style="--sky:${w.sky}" aria-label="${w.tr}"><svg viewBox="0 18 180 112" aria-hidden="true">${w.svg}</svg><b>${w.tr}</b><small lang="en">${w.en}</small></button>`).join('')}<button class="wm-bobo" id="wmBobo" aria-label="Bobo">${svgOf(byId('bear')||PICS[0])}</button></div>`;
+  el.innerHTML=`<div class="wm-row">${WM.map(w=>`<button class="wm-p" data-wm="${w.id}" style="--sky:${w.sky}" aria-label="${w.tr}"><svg viewBox="0 18 180 112" aria-hidden="true">${w.svg}</svg><b>${w.tr}</b><small lang="en">${w.en}</small></button>`).join('')}<button class="wm-bobo" id="wmBobo" aria-label="Bobo">${svgOf(byId('bear')||PICS[0])}</button></div><div class="wm-corner"><button data-wc="album" aria-label="Albümüm"><span aria-hidden="true">📒</span><b>Albümüm</b></button><button data-wc="family" aria-label="Aileyle Oyna"><span aria-hidden="true">👪</span><b>Aileyle Oyna</b></button></div>`;
   {const b=$('wmBobo');paintWith(b,defaultFill(byId('bear')||PICS[0]))}
   requestAnimationFrame(()=>wmPlace(last,false))}
 function wmPlace(id,anim){const el=$('wMap'),b=$('wmBobo'),t=el&&el.querySelector(`[data-wm="${id}"]`);if(!b||!t)return;
   b.classList.toggle('hop',!!anim);b.style.transform=`translate(${t.offsetLeft+t.offsetWidth-52}px,${t.offsetTop+6}px)`;if(!anim)hCenter(el.querySelector('.wm-row'),t)}
-$('wMap').addEventListener('click',e=>{const t=e.target.closest('[data-wm]');if(!t)return;const w=WM.find(x=>x.id===t.dataset.wm);SFX.tap();
+$('wMap').addEventListener('click',e=>{const c=e.target.closest('[data-wc]');if(c){SFX.tap();if(c.dataset.wc==='album'){guide('My album','Albümüm');show('album',{tab:1})}else openFamily();return}
+  const t=e.target.closest('[data-wm]');if(!t)return;const w=WM.find(x=>x.id===t.dataset.wm);SFX.tap();
   if(t.classList.contains('go'))return;t.classList.add('go');P.wmLast=w.id;save();wmPlace(w.id,true);try{guide(w.en,w.tr)}catch(x){}
   setTimeout(()=>{t.classList.remove('go');show(w.id,{tab:1})},650)});
+// Aileyle Oyna: ebeveynle birlikte oynanan oyunlar tek bir resimli köşede (ana ekranda metin kalabalığı yok)
+const FAMG=[{k:'talk',b:'toTalk',ic:'💬',t:'Konuşalım',en:"Let's talk"},{k:'voice',b:'toVoice',ic:'🎙️',t:'Sesli karne',en:'My voice'},{k:'hunt',b:'toHunt',ic:'🔍',t:'Ev avı',en:'Home hunt'},{k:'duel',b:'toDuel',ic:'🤝',t:'Birlikte oyna',en:'Play together'},{k:'guess',b:'toGuess',ic:'✏️',t:'Çiz, tahmin et',en:'Draw and guess'}];
+function openFamily(){const L=FAMG.filter(g=>$(g.b)&&!$(g.b).hidden);
+  $('jrBox').innerHTML=`<h2>👪 Aileyle Oyna</h2><p class="small">Bir büyüğünle birlikte oyna!</p><div class="fam-g">${L.map(g=>`<button data-fg="${g.k}" aria-label="${g.t}"><span aria-hidden="true">${g.ic}</span><b>${g.t}</b></button>`).join('')}</div><button class="btn sm" id="famX">Kapat</button>`;
+  $('jrDlg').classList.add('on');guide("Let's play together! Pick a game.",'Aileyle oynayalım! Bir oyun seç.')}
+$('jrBox').addEventListener('click',e=>{const b=e.target.closest('[data-fg],#famX');if(!b)return;$('jrDlg').classList.remove('on');SFX.tap();if(b.id==='famX')return;const g=FAMG.find(x=>x.k===b.dataset.fg);try{say(g.en)}catch(x){}$(g.b).click()});
 // önce oyna: çocuk ilk etkinliğini bitirince ebeveyne 1 dakikalık plan daveti
 function playedAny(){return Object.values(P.days||{}).some(d=>(d.col||0)+(d.wins||0)+(d.drw||0)+(d.lis||0)>0||(d.sec||0)>=180)}
 function renderPlanAsk(){const el=$('jrPlan');if(!el)return;const on=!!(P.planAsk&&!P.planDone&&P.planSnz!==dk()&&playedAny());el.hidden=!on;

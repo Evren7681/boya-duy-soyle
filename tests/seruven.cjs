@@ -9,7 +9,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const on=p=>p.evaluate(()=>document.querySelector('.scr.on').id);
   // 1) Serüven haritası
   {const p=await start('5');
-    const rg=await p.$$eval('#wMap [data-wm]',x=>x.map(b=>b.dataset.wm));if(rg.join()!=='tales,home,values,games,listen')fail('haritada 5 bölge yok: '+rg);
+    const rg=await p.$$eval('#wMap [data-wm]',x=>x.map(b=>b.dataset.wm));if(rg.join()!=='tales,home,values,games')fail('haritada 4 bölge yok: '+rg);
     if(!await p.isVisible('#wmBobo'))fail('haritada Bobo yok');
     const top=await p.evaluate(()=>document.querySelector('#jrMap .jn.now').getBoundingClientRect().bottom);if(top>844-90)fail('telefonda ilk durak ekranın altında kalıyor: '+top);
     for(const [k,s] of [['values','values'],['games','games'],['tales','tales']]){await p.evaluate(()=>__t.show('journey',{tab:1}));await p.click(`#wMap [data-wm="${k}"]`);await p.waitForTimeout(900);if(await on(p)!==s)fail(`haritadan ${k} açılmadı`)}
@@ -61,7 +61,10 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     const g0=await p.evaluate(()=>JSON.parse(localStorage['bds_g_'+JSON.parse(localStorage.bds_pid)]||'[]').length);await p.click('#dsSave');await p.waitForTimeout(1500);
     if(await p.evaluate(()=>JSON.parse(localStorage['bds_g_'+JSON.parse(localStorage.bds_pid)]||'[]').length)!==g0+1)fail('çizerek masal günlüğe eklenmedi');
     if(!(await p.evaluate(()=>['boat','star','cake'].every(w=>__t.P.learned.includes(w)))))fail('masaldaki kelimeler öğrenilenlere eklenmedi');
-    await p.evaluate(()=>__t.show('home',{tab:1}));await p.click('#toGuess');if(await on(p)!=='guess')fail('Çiz, tahmin et açılmadı');
+    await p.evaluate(()=>__t.show('journey',{tab:1}));await p.click('#wMap [data-wc="family"]');await p.waitForTimeout(200);
+    if(await p.$$eval('#jrBox [data-fg]',x=>x.length)<4)fail('Aileyle Oyna penceresinde oyunlar yok');
+    if(await p.isVisible('#toGuess'))fail('ana ekranda aile metin kartları hâlâ görünüyor');
+    await p.click('#jrBox [data-fg="guess"]');await p.waitForTimeout(200);if(await on(p)!=='guess')fail('Çiz, tahmin et açılmadı');
     for(let r=0;r<6;r++){await p.click('#gsPeek');await p.click('#gsGo');await draw('#gsC');await p.click('#gsShow');
       if(r<3){const id=await p.evaluate(()=>{const b=[...document.querySelectorAll('[data-gw]')];return b.length});if(id!==3)fail('çocuğa 3 resim seçeneği yok');await p.evaluate(()=>{for(const b of document.querySelectorAll('[data-gw]')){b.click();if(document.querySelector('.gs-rev'))break}})}
       else await p.click('#gsGot');
@@ -69,4 +72,4 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(!/6 bildiniz|\/ 6/.test(await p.textContent('#gsBody')))fail('çiz-tahmin sonuç ekranı yok');
     await p.close()}
   await b.close();srv.stop&&srv.stop();
-  if(errs.length){console.log('SORUNLAR:\n'+errs.join('\n'));process.exit(1)}console.log('Tamam: serüven haritası (5 bölge, Bobo, 3–4 yaşta menüsüz gezinme), dokunsal keyif, şanssız hediye, açık konu seçimi, geri sayımsız ev avı, ücret etiketleri, dokulu fırçalar, sihirli iz, canlanan çizim, masalın içine çizim ve Çiz-tahmin et çalışıyor.')})();
+  if(errs.length){console.log('SORUNLAR:\n'+errs.join('\n'));process.exit(1)}console.log('Tamam: serüven haritası (4 bölge, Albümüm + Aileyle Oyna köşesi, alt menüsüz gezinme, Bobo, 3–4 yaşta menüsüz gezinme), dokunsal keyif, şanssız hediye, açık konu seçimi, geri sayımsız ev avı, ücret etiketleri, dokulu fırçalar, sihirli iz, canlanan çizim, masalın içine çizim ve Çiz-tahmin et çalışıyor.')})();

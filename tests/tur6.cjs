@@ -9,8 +9,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click(`#wzBody [data-age="${AGE}"]`);if(await p.$('#wzBody [data-lv]'))await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Elanur');await p.click('#wzNext');
   for(let k=0;k<6&&!(await p.$('#wzBody [data-m]'));k++)await p.click('#wzBody .wz-go');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');
   const nav=await p.$$eval('.nav [data-tab]',x=>x.filter(b=>b.offsetParent).map(b=>b.dataset.tab));
-  if(AGE==='3'){if(nav.includes('atelier'))fail('3 yaşta sade menü yok');if(!await p.isVisible('#jrMore'))fail('3 yaşta "daha fazla" düğmeleri yok');p.close();return}
-  if(nav.join()!=='journey,home,tales,listen,album')fail('5 yaşta 5 sekmeli menü yok: '+nav);if(!await p.isVisible('#home .seg2')&&!(await p.evaluate(()=>{__t.show('home',{tab:1});return !!document.querySelector('#home .seg2 [data-sw=atelier]')})))fail('Boya sekmesinde Atölye seçicisi yok');await p.evaluate(()=>__t.show('journey',{tab:1}));
+  if(nav.length)fail('harita ana ekranken alt menü görünüyor: '+nav);
+  if(AGE==='3'){if(!await p.isVisible('#jrMore'))fail('3 yaşta "daha fazla" düğmeleri yok');p.close();return}if(!await p.isVisible('#home .seg2')&&!(await p.evaluate(()=>{__t.show('home',{tab:1});return !!document.querySelector('#home .seg2 [data-sw=atelier]')})))fail('Boya sekmesinde Atölye seçicisi yok');await p.evaluate(()=>__t.show('journey',{tab:1}));
   // karakterler yeni sistemden geliyor
   const ch=await p.evaluate(()=>['mom','dad','doctor','redhood','pinocchio'].map(id=>{const x=__t.tpic(id);return x&&/class="r"/.test(x.svg)&&/data-k=/.test(x.svg)}));
   if(ch.some(x=>!x))fail('karakterler eksik: '+ch);
@@ -33,7 +33,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   // kademeli İngilizce
   if(!(await p.evaluate(()=>{__t.P.learned=[...Array(40)].map((_,i)=>'w'+i);return __t.engFirst()})))fail('kademeli İngilizce açılmadı');
   // sesli menü: sekme tıklaması hatasız
-  await p.evaluate(()=>__t.show('journey',{tab:1}));await p.click('[data-tab="tales"]');await p.waitForTimeout(300);
+  await p.evaluate(()=>__t.show('journey',{tab:1}));await p.evaluate(()=>document.querySelector('[data-tab="tales"]').click());await p.waitForTimeout(300);
   // yedek kartı
   await p.evaluate(()=>{for(let i=1;i<5;i++)__t.P.days[new Date(Date.now()-i*864e5).toISOString().slice(0,10)]={sec:1,wins:0,col:0,drw:0,lis:0,words:[]};__t.save();__t.show('parent')});await p.waitForTimeout(300);
   if(!await p.isVisible('#pBak'))fail('yedek hatırlatma kartı yok');
