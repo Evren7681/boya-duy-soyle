@@ -55,7 +55,7 @@ const blankP=()=>({fills:{},learned:[],stars:0,done:[],stickers:{},theme:'animal
 })();
 const prof=()=>profiles.find(x=>x.id===pid);
 const FAST_G=['balloons','stars','bpop','bubble'];
-const cfg=()=>{const c=AGE[prof()?prof().age:5],a=P&&P.adapt||0,cm=isCalm();if(!a&&!cm)return c;const r=Object.assign({},c);if(a)r.o=Math.max(2,Math.min(5,c.o+a));if(cm)r.g=c.g.filter(g=>!FAST_G.includes(g));return r};
+const cfg=()=>{const c=AGE[prof()?prof().age:5],a=P&&P.adapt||0;return a?Object.assign({},c,{o:Math.max(2,Math.min(5,c.o+a))}):c};
 // akşam sakin modu: yatmadan önceki 90 dakikada (yatma saati yoksa 19.30'dan sonra) renkler yumuşar, hızlı oyunlar dinlenir
 function isCalm(){if(typeof P==='undefined'||!P||P.noCalm)return false;const n=nowMin();if(P.bed){const [h,m]=P.bed.split(':').map(Number),b=h*60+m;return n>=b-90&&n<b}return n>=19*60+30||n<6*60}
 function applyCalm(){const c=isCalm();if(document.body.classList.contains('calm')!==c)document.body.classList.toggle('calm',c)}
@@ -623,7 +623,7 @@ function runBar(){const el=$('fRun');if(!el)return;el.hidden=!run;if(!run){el.in
 function startRun(g,o={}){run={g,n:0,need:RUN_N,pool:o.pool||null,games:o.games||null,from:o.from||'hub'};lastRun={g,o};
   if(scr!=='fun')show('fun');else{stopGame();stopSpeech()}runBar();nextRound()}
 function nextRound(){if(!run||scr!=='fun')return;run.pop=false;runBar();let k=run.g;
-  if(!k){const L=(run.games||cfg().g).filter(x=>GAMES[x]);k=shuf(L.filter(x=>x!==last))[0]||L[0]}last=k;
+  if(!k){let L=(run.games||cfg().g).filter(x=>GAMES[x]);if(isCalm()){const q=L.filter(x=>!FAST_G.includes(x));if(q.length)L=q}k=shuf(L.filter(x=>x!==last))[0]||L[0]}last=k;
   if(run.pool){const ps=run.pool.map(byId).filter(Boolean);if(ps.length)pic=shuf(ps)[0]}
   GAMES[k]()}
 function surprise(){startRun(null,{from:'surprise'})}

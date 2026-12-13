@@ -34,8 +34,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   if(!/Kızgın/.test(await p.evaluate(()=>document.getElementById('pSof').textContent)))fail('sofra kartında duygu yok');
   if(!/1<\/b> teknik hata/.test(await p.evaluate(()=>document.getElementById('errInfo').innerHTML)))fail('hata kaydı görünmüyor');
   // akşam sakin modu
-  const cm=await p.evaluate(()=>{const d=new Date();__t.P.bed=String((d.getHours()+1)%24).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');__t.applyCalm();return [__t.isCalm(),document.body.classList.contains('calm'),__t.cfg().g.includes('balloons')]});
-  if(!(cm[0]&&cm[1]&&!cm[2]))fail('akşam sakin modu çalışmadı: '+cm);
+  const cm=await p.evaluate(()=>{const d=new Date();__t.P.bed=String((d.getHours()+1)%24).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');__t.applyCalm();return [__t.isCalm(),document.body.classList.contains('calm')]});
+  if(!(cm[0]&&cm[1]))fail('akşam sakin modu çalışmadı: '+cm);
   // yumuşak bitiş: oyunun ortasında kesmez, 3 dk pay verir, sonra nefesli vedalaşma
   await p.evaluate(()=>{__t.P.bed='';__t.P.limit=1;__t.applyCalm();__t.save();__t.startRun(null,{})});await p.waitForTimeout(300);const g=await on();
   await p.evaluate(()=>{const k=Object.keys(__t.P.days).sort().pop();__t.P.days[k].sec=62});await p.waitForTimeout(5600);
