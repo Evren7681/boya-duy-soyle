@@ -1475,7 +1475,7 @@ button,label.btn{transition-property:scale,transform,box-shadow,background-color
 .jr-ch .round:disabled{opacity:.35}
 .jr-ch .round.lk{opacity:.55}
 .jr-t{text-align:center;line-height:1.15;min-width:0}
-.jr-t small{display:block;font-weight:700;color:light-dark(#b3261e,#ffaaa0);font-size:14px;letter-spacing:.5px;text-transform:uppercase}
+.jr-t small{display:block;font-weight:700;color:light-dark(#9f1f18,#ffaaa0);font-size:14px;letter-spacing:.5px;text-transform:uppercase}
 .jr-t b{display:block;font-size:clamp(24px,6vw,34px)}
 .jr-t span{font-size:16px;opacity:.85}
 .jr-prog{display:flex;justify-content:center;align-items:center;gap:5px;margin-top:6px}
