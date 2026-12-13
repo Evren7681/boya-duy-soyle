@@ -54,12 +54,21 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.close()}
   // 4) Masalın içine çiz + Çiz, tahmin et
   {const p=await start('5');const draw=async sel=>{const bx=await p.locator(sel).boundingBox();await p.mouse.move(bx.x+bx.width*.25,bx.y+bx.height*.6);await p.mouse.down();for(let k=0;k<=12;k++)await p.mouse.move(bx.x+bx.width*(.25+k*.04),bx.y+bx.height*(.6-Math.sin(k/12*3.14)*.2));await p.mouse.up()};
-    await p.evaluate(()=>__t.show('tales',{tab:1}));await p.click('#toDstory');await p.waitForTimeout(300);if(await on(p)!=='dstory')fail('Bobo ve Nehir açılmadı');
-    for(let i=0;i<3;i++){await p.click('[data-dc="1"]');if(!await p.isVisible('#dsHint'))fail('çizim ipucu görünmüyor');if(!await p.isDisabled('#dsDone'))fail('çizmeden Bitti açık');await draw('#dsC');await p.click('#dsDone');await p.waitForTimeout(2000);
-      if(!await p.evaluate(()=>document.getElementById('dsScene').className.includes('act-')))fail('çizim sahnede kullanılmadı');await p.click('#dsNext')}
-    if(await p.$$eval('.ds-strip img',x=>x.length)!==3)fail('masal sonunda 3 çizim yok');
-    const g0=await p.evaluate(()=>JSON.parse(localStorage['bds_g_'+JSON.parse(localStorage.bds_pid)]||'[]').length);await p.click('#dsSave');await p.waitForTimeout(1500);
-    if(await p.evaluate(()=>JSON.parse(localStorage['bds_g_'+JSON.parse(localStorage.bds_pid)]||'[]').length)!==g0+1)fail('çizerek masal günlüğe eklenmedi');
+    const gl=()=>p.evaluate(()=>JSON.parse(localStorage['bds_g_'+JSON.parse(localStorage.bds_pid)]||'[]').length);
+    await p.evaluate(()=>__t.show('album',{tab:1}));await p.waitForTimeout(200);if(!await p.isVisible('#myArt .aw-empty'))fail('boş galeri duvarında yönlendirme yok');
+    for(const [btn,ttl] of [['#toDstory','Bobo ve Nehir'],['#toDsSpace','Uzay'],['#toDsPicnic','Pikni']]){
+      await p.evaluate(()=>__t.show('tales',{tab:1}));await p.click(btn);await p.waitForTimeout(300);if(await on(p)!=='dstory')fail(ttl+' açılmadı');
+      if(!(await p.textContent('#dstory h2')).includes(ttl))fail(ttl+' başlığı yok');const g0=await gl();
+      for(let i=0;i<3;i++){await p.click('[data-dc="1"]');if(!await p.isVisible('#dsHint'))fail('çizim ipucu görünmüyor');if(!await p.isDisabled('#dsDone'))fail('çizmeden Bitti açık');await draw('#dsC');await p.click('#dsDone');await p.waitForTimeout(2000);
+        if(!await p.evaluate(()=>document.getElementById('dsScene').className.includes('act-')))fail(ttl+': çizim sahnede kullanılmadı');await p.click('#dsNext')}
+      if(await p.$$eval('.ds-strip img',x=>x.length)!==3)fail(ttl+': masal sonunda 3 çizim yok');await p.waitForTimeout(1200);
+      if(await gl()!==g0+1)fail(ttl+': masal kendiliğinden albüme asılmadı')}
+    await p.click('#dsAlb');await p.waitForTimeout(500);if(await on(p)!=='album')fail('Çizimlerime bak albümü açmadı');
+    if(await p.$$eval('#myArt .awt',x=>x.length)!==3)fail('galeri duvarında 3 masal yok');
+    await p.waitForTimeout(300);if(!(await p.evaluate(()=>[...document.querySelectorAll('#myArt .awt img')].every(i=>i.src.startsWith('data:')))))fail('galeri resimleri yüklenmedi');
+    await p.click('#myArt .awt');await p.waitForTimeout(800);if(!await p.isVisible('#awDs'))fail('masal galeride yeniden oynamıyor');
+    if(!(await p.evaluate(()=>document.getElementById('awDs').className.includes('act-')&&!!document.querySelector('#awDs .ds-drw'))))fail('yeniden oynatmada çizim/canlanma yok');
+    await p.click('#awX');
     if(!(await p.evaluate(()=>['boat','star','cake'].every(w=>__t.P.learned.includes(w)))))fail('masaldaki kelimeler öğrenilenlere eklenmedi');
     await p.evaluate(()=>__t.show('journey',{tab:1}));await p.click('#wMap [data-wc="family"]');await p.waitForTimeout(200);
     if(await p.$$eval('#jrBox [data-fg]',x=>x.length)<4)fail('Aileyle Oyna penceresinde oyunlar yok');

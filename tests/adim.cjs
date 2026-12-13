@@ -26,6 +26,9 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(!await p.$('#mzFx .mz-lid'))fail('kedinin göz kırpma katmanı yok');
     if(await p.evaluate(()=>(__t.P.mz||{}).cat)!==1)fail('ilerleme kaydedilmedi');
     if(await p.evaluate(()=>JSON.parse(localStorage['bds_g_'+JSON.parse(localStorage.bds_pid)]||'[]').length)!==g0+1)fail('çizim günlüğe eklenmedi');
+    await p.evaluate(()=>__t.show('album',{tab:1}));await p.waitForTimeout(400);if(await p.$$eval('#myArt .awt',x=>x.length)!==1)fail('kedi galeri duvarında yok');
+    await p.click('#myArt .awt');await p.waitForTimeout(300);if(!(await p.evaluate(()=>{const a=document.getElementById('awSt');return a&&a.classList.contains('mz-play')&&a.classList.contains('mz-blink')&&!!a.querySelector('.mz-lid')})))fail('galeride kedi yeniden canlanmadı');
+    await p.click('#awX');await p.evaluate(()=>__t.openMtrace('cat'));await p.waitForTimeout(200);for(let i=0;i<5;i++)await trace(p,0);
     await p.waitForTimeout(3600);await p.click('#mzReplay');if(!(await p.evaluate(()=>document.getElementById('mzArt').classList.contains('mz-play'))))fail('tekrar canlandır çalışmadı');
     await p.click('#mzMore');await p.waitForTimeout(200);if(!/✓/.test(await p.textContent('#mzBody [data-mz="cat"]')))fail('bitirilen resimde işaret yok');
     // 6 yaşta şekilden çok uzak çizgi adımı kendiliğinden geçmez
