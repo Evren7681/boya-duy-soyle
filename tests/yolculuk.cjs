@@ -18,7 +18,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(await on()!=='journey')fail(`${k} sonrası yolculuğa dönmedi`);
     if(!await p.$(`#jrMap .jn-${k}.done`))fail(`${k} durağı işaretlenmedi`)}
   const st0=await p.evaluate(()=>JSON.parse(localStorage['bds_p_'+JSON.parse(localStorage.bds_pid)]).stars);
-  if(!await p.isVisible('#jrStreak'))fail('seri rozeti görünmüyor');
+  if(await p.isVisible('#jrStreak'))fail('çocuk haritasında seri rozeti görünüyor (sakin teknoloji)');
   if(await p.$$eval('#jrMap .jr-crit',x=>x.length)<1)fail('sahnede canlı yok');
   if(!await p.$('#jrMap .jn-chest .jn-flag'))fail('bugün bayrağı sandıkta değil');
   // sandık önce anahtar oyunu ister
