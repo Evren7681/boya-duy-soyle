@@ -908,7 +908,7 @@ $('atMenu').addEventListener('click',e=>{const b=e.target.closest('[data-at]');i
 // ---- çizim tuvali (serbest ve adım adım) ----
 const DPAL=[...PAL.map(c=>c.c),'#1d2a6b','rb'];
 const SIZES=[5,12,24];
-let dw={mode:'free',color:'#1d2a6b',size:1,tool:'pen',mirror:0,hue:0,undo:[],stamp:null,W:0,Pp:0,dpr:1,ctx:null,step:0,steps:[],lesson:null,hide:false};
+let dw={mode:'free',color:'#1d2a6b',size:1,tool:'pen',brush:'pen',mirror:0,hue:0,undo:[],stamp:null,W:0,Pp:0,dpr:1,ctx:null,step:0,steps:[],lesson:null,hide:false};
 const stampImgs={};
 function stampImg(id){
   if(stampImgs[id])return stampImgs[id];
@@ -936,12 +936,14 @@ function openDraw(mode){
 }
 function renderDTools(){
   $('dwPal').innerHTML=DPAL.map(c=>c==='rb'?`<button class="rb${dw.tool==='rainbow'?' sel':''}" data-c="rb" aria-label="rainbow"></button>`:`<button style="background:${c}" data-c="${c}"${dw.tool==='pen'&&dw.color===c?' class="sel"':''} aria-label="renk"></button>`).join('');
+  $('dwBr').innerHTML=BRUSHES.map(b=>`<button data-br="${b.id}" class="${dw.brush===b.id&&dw.tool!=='eraser'&&dw.tool!=='stamp'?'sel':''}" aria-label="${b.tr}"><svg viewBox="0 0 24 24" fill="none" stroke="${dw.tool==='rainbow'?'#7e57c2':dw.color}" stroke-linecap="round">${BR_I[b.id]}</svg><small>${b.tr}</small></button>`).join('');
   $('dwSizes').innerHTML=SIZES.map((s,i)=>`<button data-s="${i}"${i===dw.size?' class="sel"':''} aria-label="kalınlık"><i style="width:${6+i*7}px;height:${6+i*7}px"></i></button>`).join('');
   $('dwEraser').classList.toggle('on',dw.tool==='eraser');$('dwStampBtn').classList.toggle('on',dw.tool==='stamp');$('dwMirror').classList.toggle('on',dw.mirror>0);
 }
 $('dwPal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SFX.tap();
   if(b.dataset.c==='rb'){dw.tool='rainbow';say('Rainbow!')}else{dw.tool='pen';dw.color=b.dataset.c;const pc=PAL.find(x=>x.c===dw.color);say(pc?pc.en:'dark blue')}
   $('dwStamps').classList.remove('on');renderDTools()});
+$('dwBr').addEventListener('click',e=>{const b=e.target.closest('[data-br]');if(!b)return;SFX.tap();dw.brush=b.dataset.br;if(dw.tool!=='rainbow')dw.tool='pen';$('dwStamps').classList.remove('on');const B=BRUSHES.find(x=>x.id===dw.brush);guide(B.en,B.tr);renderDTools()});
 $('dwSizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dw.size=+b.dataset.s;if(dw.tool==='stamp')dw.tool='pen';SFX.tap();renderDTools()});
 $('dwEraser').onclick=()=>{dw.tool=dw.tool==='eraser'?'pen':'eraser';$('dwStamps').classList.remove('on');SFX.tap();renderDTools()};
 $('dwStampBtn').onclick=()=>{const on=!$('dwStamps').classList.contains('on');$('dwStamps').classList.toggle('on',on);
@@ -953,21 +955,48 @@ const pushUndo=()=>{try{dw.undo.push(dw.ctx.getImageData(0,0,dw.Pp,dw.Pp));if(dw
 $('dwUndo').onclick=()=>{const u=dw.undo.pop();if(u){dw.ctx.putImageData(u,0,0);SFX.tap()}else SFX.no()};
 $('dwClear').onclick=()=>{pushUndo();dw.ctx.clearRect(0,0,dw.Pp,dw.Pp);SFX.tap()};
 const mirrors=(x,y)=>{const P2=dw.Pp,a=[[x,y]];if(dw.mode==='free'&&dw.mirror>=1)a.push([P2-x,y]);if(dw.mode==='free'&&dw.mirror===2){a.push([x,P2-y]);a.push([P2-x,P2-y])}return a};
+// ---- fırçalar: kalem, pastel boya, sulu boya, parıltılı kalem (dokulu; tek katman, gecikmesiz) ----
+const BRUSHES=[{id:'pen',tr:'Kalem',en:'pen'},{id:'crayon',tr:'Pastel',en:'crayon'},{id:'water',tr:'Sulu boya',en:'watercolour'},{id:'glitter',tr:'Parıltı',en:'glitter pen'}];
+const BR_I={pen:'<path d="M4 18C9 8 15 16 20 6" stroke-width="3.2"/>',crayon:'<path d="M4 18C9 8 15 16 20 6" stroke-width="5" stroke-dasharray="1.2 1.6"/>',water:'<path d="M4 18C9 8 15 16 20 6" stroke-width="7" opacity=".35"/><path d="M4 18C9 8 15 16 20 6" stroke-width="3" opacity=".5"/>',glitter:'<path d="M4 18C9 8 15 16 20 6" stroke-width="3"/><circle cx="8" cy="9" r="1.4" fill="#ffd54f" stroke="none"/><circle cx="17" cy="15" r="1.4" fill="#ffd54f" stroke="none"/><circle cx="13" cy="6" r="1" fill="#ffd54f" stroke="none"/>'};
+let brRnd=1;const rnd=()=>{brRnd=(brRnd*16807)%2147483647;return brRnd/2147483647};
+function brushSeg(x,p,q,col,w,br){const L=Math.hypot(q[0]-p[0],q[1]-p[1]);
+  if(br==='crayon'){x.globalAlpha=.38;x.lineWidth=w*.85;x.beginPath();x.moveTo(...p);x.lineTo(...q);x.stroke();x.globalAlpha=.75;x.fillStyle=col;const st=Math.max(1,w*.18),n=Math.ceil(L/st),d=Math.max(1,w*.09);
+    for(let i=0;i<=n;i++){const t=n?i/n:0,cx=p[0]+(q[0]-p[0])*t,cy=p[1]+(q[1]-p[1])*t;for(let j=0;j<7;j++){const a=rnd()*6.283,r=rnd()*w*.6;x.fillRect(cx+Math.cos(a)*r,cy+Math.sin(a)*r,d,d)}}x.globalAlpha=1;return}
+  if(br==='water'){x.globalAlpha=.09;x.shadowColor=col;x.shadowBlur=w*.9;[2.2,1.6,1.1].forEach(k=>{x.lineWidth=w*k;x.beginPath();x.moveTo(...p);x.lineTo(...q);x.stroke()});x.shadowBlur=0;x.globalAlpha=1;return}
+  x.lineWidth=br==='glitter'?w*.8:w;x.beginPath();x.moveTo(...p);x.lineTo(...q);x.stroke();
+  if(br==='glitter'){const n=Math.floor(L/(w*.35)+rnd()*2);for(let i=0;i<n;i++){const t=rnd(),cx=p[0]+(q[0]-p[0])*t+(rnd()-.5)*w*1.6,cy=p[1]+(q[1]-p[1])*t+(rnd()-.5)*w*1.6,r=(1.2+rnd()*2.4)*dw.dpr;
+    x.fillStyle=rnd()<.5?'#fff':'#ffe066';x.beginPath();x.arc(cx,cy,r,0,6.283);x.fill()}}}
 function seg(a,b){
   const x=dw.ctx;x.globalCompositeOperation=dw.tool==='eraser'?'destination-out':'source-over';
-  x.lineWidth=SIZES[dw.size]*dw.dpr*(dw.tool==='eraser'?1.6:1);
+  const w=SIZES[dw.size]*dw.dpr*(dw.tool==='eraser'?1.6:1);x.lineWidth=w;
   if(dw.tool==='rainbow'){dw.hue=(dw.hue+4)%360;x.strokeStyle=`hsl(${dw.hue} 85% 52%)`}else x.strokeStyle=dw.color;
-  const A=mirrors(...a),B=mirrors(...b);A.forEach((p,i)=>{x.beginPath();x.moveTo(...p);x.lineTo(...B[i]);x.stroke()});
+  const br=dw.tool==='pen'?(dw.brush||'pen'):'pen';
+  const A=mirrors(...a),B=mirrors(...b);A.forEach((p,i)=>brushSeg(x,p,B[i],x.strokeStyle,w,br));
 }
+// ---- sihirli iz: adım adım derste çizgi rehbere doğru hafifçe çekilir (3–4 yaşta daha güçlü) ----
+let dwSnap=null;
+function snapPrep(){dwSnap=null;if(dw.mode!=='steps'||dw.stage!=='draw'||dw.hide)return;const g=$('dwGuide').querySelector('g[stroke="#ff5a4e"]'),c=$('dwC');if(!g)return;
+  const r=c.getBoundingClientRect();if(!r.width)return;const k=dw.Pp/r.width,pts=[];
+  g.querySelectorAll('path,circle,ellipse,rect,line,polyline,polygon').forEach(el=>{try{const L=el.getTotalLength(),m=el.getScreenCTM();if(!m||!L)return;const n=Math.min(400,Math.max(24,Math.round(L/2)));
+    for(let i=0;i<=n;i++){const q=el.getPointAtLength(L*i/n);pts.push([((m.a*q.x+m.c*q.y+m.e)-r.left)*k,((m.b*q.x+m.d*q.y+m.f)-r.top)*k])}}catch(e){}});
+  if(pts.length){const young=age()<=4;dwSnap={pts,tol:dw.Pp*(young?.09:.05),pull:young?.6:.35}}}
+function snapPt(p){if(!dwSnap)return p;let best=null,bd=1e9;for(const q of dwSnap.pts){const d=(q[0]-p[0])**2+(q[1]-p[1])**2;if(d<bd){bd=d;best=q}}
+  const d=Math.sqrt(bd);if(d>dwSnap.tol)return p;const f=dwSnap.pull*(1-d/dwSnap.tol*.5);return [p[0]+(best[0]-p[0])*f,p[1]+(best[1]-p[1])*f]}
 {
-  const c=$('dwC');let down=false,lp=null;
+  const c=$('dwC');let down=false,lp=null,sm=null;
   const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*dw.Pp/r.width,(e.clientY-r.top)*dw.Pp/r.height]};
   c.addEventListener('pointerdown',e=>{e.preventDefault();pushUndo();const p=pt(e);
     if(dw.tool==='stamp'){const img=stampImg(dw.stamp),s=dw.Pp*.24;dw.ctx.globalCompositeOperation='source-over';mirrors(...p).forEach(q=>{try{dw.ctx.drawImage(img,q[0]-s/2,q[1]-s/2,s,s)}catch(_){}});SFX.stamp();return}
-    down=true;lp=p;try{c.setPointerCapture(e.pointerId)}catch(_){}seg(p,[p[0]+.1,p[1]+.1])});
-  c.addEventListener('pointermove',e=>{if(!down)return;const p=pt(e);seg(lp,p);lp=p});
+    if(dw.mode==='steps')snapPrep();const s=snapPt(p);
+    down=true;lp=s;sm=s;try{c.setPointerCapture(e.pointerId)}catch(_){}seg(s,[s[0]+.1,s[1]+.1])});
+  // akıllı yumuşatma: titrek parmak çizgisi hafif ortalanır (gecikme yok, her hareket hemen çizilir)
+  c.addEventListener('pointermove',e=>{if(!down)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+    for(const ev of (evs.length?evs:[e])){const raw=snapPt(pt(ev)),k=dw.mode==='steps'?.5:.65;sm=[sm[0]+(raw[0]-sm[0])*k,sm[1]+(raw[1]-sm[1])*k];if(Math.hypot(sm[0]-lp[0],sm[1]-lp[1])<.8)continue;seg(lp,sm);lp=sm}});
   const up=()=>{down=false};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
 }
+// ---- çizim bitince canlanır: araçlar sürer, roket uçar, hayvanlar zıplar ----
+function dwAlive(p){const w=$('dwWrap');if(reducedMotion())return;const id=p&&p.id||'',k=/rocket|plane|bird|kite|balloon|owl|butterfly/.test(id)?'fly':/car|bus|train|boat|ship|truck|bike|fish/.test(id)?'go':'hop';
+  w.classList.remove('alive','fly','go','hop');void w.offsetWidth;w.classList.add('alive',k);setTimeout(()=>w.classList.remove('alive',k),2400)}
 function saveDrawing(silent){
   const t=document.createElement('canvas');t.width=t.height=360;const x=t.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,360,360);x.drawImage($('dwC'),0,0,360,360);
   const o={};if(dw.mode==='steps'&&dw.lesson){o.w=dw.lesson;o.b=Date.now()%6}
@@ -994,7 +1023,7 @@ function renderStep(speak){
   const curH=done?'':st[i].html.replace(/#1d2a6b/g,'#ff5a4e');
   $('dwGuide').innerHTML=dw.hide?'':`<svg viewBox="0 0 300 300"><g fill="none" stroke="#1d2a6b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="${done?.55:.3}">${prev}</g><g fill="none" stroke="#ff5a4e" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="14 10">${curH}</g></svg>`;
   $('stDots').innerHTML=st.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('');
-  if(done){$('stInfo').innerHTML=`Bitti! Harika bir ${p.tr}!<small>You drew a ${p.en}! Şimdi istersen boya.</small>`;$('stNext').textContent='Kaydet ✓';if(speak)say(`You drew a ${p.en}! Beautiful!`);return}
+  if(done){$('stInfo').innerHTML=`Bitti! Harika bir ${p.tr}!<small>You drew a ${p.en}! Şimdi istersen boya.</small>`;$('stNext').textContent='Kaydet ✓';if(speak){say(`You drew a ${p.en}! Look, it's alive!`);dwAlive(p)}return}
   const part=st[i].d?['face and details','yüz ve detaylar']:(PART[st[i].k]||['part','parça']);
   $('stInfo').innerHTML=`Adım ${i+1}/${n}: ${part[1]} çiz<small>Draw the ${part[0]}!</small>`;$('stNext').textContent='İleri ▸';
   if(speak)guide(i===0?`Let's draw a ${p.en}!`:'Now',i===0?`Hadi ${p.tr} çizelim! Önce ${part[1]} çiz.`:`Şimdi ${part[1]} çiz.`,`Draw the ${part[0]}.`);

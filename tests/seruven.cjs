@@ -3,7 +3,7 @@
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
 (async()=>{const U=await srv.start();const b=await chromium.launch();const errs=[];const fail=m=>errs.push(m);
   const start=async(AGE,vp={width:390,height:844})=>{const ctx=await b.newContext({viewport:vp,serviceWorkers:'block'});const p=await ctx.newPage();p.on('pageerror',e=>fail(AGE+' JS: '+e.message));
-    await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,save,renderJourney,maybeGift,boxesHtml,openHunt,get P(){return P}};}');r.fulfill({response:res,body:t})});
+    await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,save,renderJourney,maybeGift,boxesHtml,openHunt,openDraw,dwAlive,get dw(){return dw},get P(){return P}};}');r.fulfill({response:res,body:t})});
     await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click(`#wzBody [data-age="${AGE}"]`);await p.fill('#wzName','Ela');await p.click('#wzNext');
     await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');return p};
   const on=p=>p.evaluate(()=>document.querySelector('.scr.on').id);
@@ -34,5 +34,19 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.dispatchEvent('#jrFind','pointerup');if(!await p.evaluate(()=>document.getElementById('jrFind').classList.contains('pp')))fail('düğmede yaylanma yok');
     await p.click('#wmBobo');await p.waitForTimeout(80);if(!await p.evaluate(()=>document.getElementById('wmBobo').classList.contains('wig')))fail('Bobo dokununca tepki vermiyor');
     await p.close()}
+  // 3) Çizim kalitesi: dokulu fırçalar, sihirli iz, canlanan çizim
+  {const p=await start('5');const px=()=>p.evaluate(()=>{const c=document.getElementById('dwC'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0,a=0;for(let i=3;i<d.length;i+=4)if(d[i]){n++;if(d[i]<250)a++}return [n,a]});
+    await p.evaluate(()=>__t.openDraw('free'));await p.waitForTimeout(300);
+    if(await p.$$eval('#dwBr [data-br]',x=>x.length)!==4)fail('4 fırça yok');
+    for(const br of ['pen','crayon','water','glitter']){await p.click('#dwClear');await p.click(`#dwBr [data-br="${br}"]`);const bx=await p.locator('#dwC').boundingBox();
+      await p.mouse.move(bx.x+30,bx.y+bx.height/2);await p.mouse.down();for(let k=0;k<=20;k++)await p.mouse.move(bx.x+30+k*12,bx.y+bx.height/2+Math.sin(k/3)*20);await p.mouse.up();
+      const [n,a]=await px();if(n<500)fail(br+' fırçası çizmiyor');if(br==='water'&&a/n<.6)fail('sulu boya saydam/yumuşak değil');if(br==='pen'&&a/n>.5)fail('kalem fazla saydam')}
+    await p.evaluate(()=>__t.openDraw('steps'));await p.waitForTimeout(300);await p.click('#stNext');await p.click('#dwSizes [data-s="1"]');await p.waitForTimeout(200);
+    const gp=await p.evaluate(()=>{const el=document.querySelector('#dwGuide g[stroke="#ff5a4e"] *');const L=el.getTotalLength(),m=el.getScreenCTM();return Array.from({length:24},(_,i)=>{const q=el.getPointAtLength(L*i/23);return [m.a*q.x+m.c*q.y+m.e,m.b*q.x+m.d*q.y+m.f]})});
+    await p.mouse.move(gp[0][0]+10,gp[0][1]+10);await p.mouse.down();for(let k=0;k<gp.length;k++)await p.mouse.move(gp[k][0]+(k%2?10:-10),gp[k][1]+(k%2?-10:10));await p.mouse.up();
+    const on=await p.evaluate(gp=>{const c=document.getElementById('dwC'),r=c.getBoundingClientRect(),k=c.width/r.width,x=c.getContext('2d');let hit=0;for(const q of gp){const d=x.getImageData((q[0]-r.left)*k-2,(q[1]-r.top)*k-2,4,4).data;if([3,7,11,15].some(i=>d[i]>0))hit++}return hit/gp.length},gp);
+    if(on<.7)fail('sihirli iz çizgiyi rehbere çekmiyor: '+on);
+    await p.evaluate(()=>__t.dwAlive({id:'car'}));if(!await p.evaluate(()=>document.getElementById('dwWrap').classList.contains('go')))fail('çizim canlanmıyor');
+    await p.close()}
   await b.close();srv.stop&&srv.stop();
-  if(errs.length){console.log('SORUNLAR:\n'+errs.join('\n'));process.exit(1)}console.log('Tamam: serüven haritası (5 bölge, Bobo, 3–4 yaşta menüsüz gezinme), dokunsal keyif, şanssız hediye, açık konu seçimi, geri sayımsız ev avı ve ücret etiketleri çalışıyor.')})();
+  if(errs.length){console.log('SORUNLAR:\n'+errs.join('\n'));process.exit(1)}console.log('Tamam: serüven haritası (5 bölge, Bobo, 3–4 yaşta menüsüz gezinme), dokunsal keyif, şanssız hediye, açık konu seçimi, geri sayımsız ev avı, ücret etiketleri, dokulu fırçalar, sihirli iz ve canlanan çizim çalışıyor.')})();

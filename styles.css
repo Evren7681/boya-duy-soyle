@@ -1901,3 +1901,15 @@ html[data-motion="r"] .pp,html[data-motion="r"] .wig{animation:none!important}
 .win,.modal,.agewel{padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
 .duel.on{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 @media (min-width:900px) and (orientation:landscape),(min-width:1100px){.nav{padding-top:calc(16px + env(safe-area-inset-top));padding-left:max(8px,env(safe-area-inset-left))}}
+/* Plan 3: fırçalar ve canlanan çizim */
+.dbr{display:flex;gap:6px;justify-content:center;margin:8px 0 2px;flex-wrap:wrap}
+.dbr button{display:flex;flex-direction:column;align-items:center;gap:0;min-width:64px;min-height:56px;padding:4px 6px;border:0;border-radius:16px;background:var(--soft);font:inherit;color:var(--ink);cursor:pointer}
+.dbr button svg{width:30px;height:30px}.dbr button small{font-size:12px;font-weight:800}
+.dbr button.sel{background:light-dark(#fff,#3b4190);box-shadow:0 0 0 3px var(--acc)}
+#dwWrap.alive{overflow:visible}
+#dwWrap.alive.hop canvas{animation:dwHop .6s ease-in-out 3}
+#dwWrap.alive.go canvas{animation:dwGo 2.2s ease-in-out}
+#dwWrap.alive.fly canvas{animation:dwFly 2.2s ease-in-out}
+@keyframes dwHop{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.06,.9)}55%{transform:translateY(-14%) scale(.96,1.05)}80%{transform:translateY(0) scale(1.04,.95)}}
+@keyframes dwGo{0%,100%{transform:translateX(0)}12%{transform:translateX(-3%) rotate(1deg)}45%{transform:translateX(18%) rotate(-1deg)}75%{transform:translateX(-10%)}}
+@keyframes dwFly{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(6%,-16%) rotate(-6deg)}60%{transform:translate(-6%,-8%) rotate(5deg)}}
