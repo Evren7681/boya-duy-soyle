@@ -1,4 +1,4 @@
-// Oyun dünyası: 7 yeni oyun, dinlemeden dokunma kilidi, 5 görev sonra sürpriz kutulu kutlama, seviye atlama.
+// Oyun dünyası: 7 yeni oyun, dinlemeden dokunma kilidi, 5 görev sonra kutusuz kutlama, seviye atlama.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const SHOT=process.argv[2]||'';
 (async()=>{const U=await srv.start();const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();require('./anasayfa.cjs')(p);
   const errs=[];p.on('pageerror',e=>errs.push(e.message));const fail=m=>errs.push(m);const snap=async n=>{if(SHOT)await p.screenshot({path:`${SHOT}/${n}.png`})};
@@ -18,13 +18,12 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const SH
     if(!await p.isVisible('#fRun'))fail(g+': 5 görev çubuğu yok');
     await p.waitForTimeout(g==='bpop'||g==='bubble'?1500:300);await snap('o-'+g);
   }
-  // 5 görev: 4 turda kutlama yok, 5.de sürpriz kutuları
+  // 5 görev: 4 turda kutlama yok, 5.de kutusuz kutlama
   await p.evaluate(()=>__t.show('games'));await p.waitForTimeout(200);await p.click('#gmList [data-gm="paint"]');await p.waitForTimeout(300);
   for(let i=1;i<=4;i++){await p.evaluate(()=>__t.win());await p.waitForTimeout(250);if(await p.isVisible('#cele.on'))fail(`${i}. görevde kutlama çıktı`);if(await p.$$eval('#fRun i.on',a=>a.length)!==i)fail('yıldız sayısı yanlış: '+i);await p.waitForTimeout(1500)}
   await snap('o2-tur');
   await p.evaluate(()=>__t.win());await p.waitForTimeout(1500);if(!await p.isVisible('#cele.on'))fail('5. görevden sonra kutlama yok');
-  if((await p.$$('#cOpts button')).length!==3)fail('sürpriz kutuları yok');await snap('o3-kutular');
-  await p.click('#cOpts button');await p.waitForTimeout(1600);await snap('o4-kutlama');
+  if(await p.$('#cOpts button'))fail('kutlamada hâlâ kutu seçtiriliyor');if(!await p.$('#cStage .act'))fail('kutlama sahnesi doğrudan oynamadı');await snap('o4-kutlama');
   await p.waitForSelector('#win.on',{timeout:9000}).catch(()=>fail('kutlamadan sonra kazanma kutusu yok'));
   if(await p.evaluate(()=>__t.glv('paint'))!==2)fail('seviye atlamadı');
   // tüm kutlamalar hatasız oynuyor

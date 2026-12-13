@@ -468,7 +468,6 @@ function finish(){
 }
 $('clear').onclick=()=>{P.fills[pic.id]={};save();$('done').classList.remove('on');SFX.tap();if(paintMode()==='tap')paint($('page'),pic);else setupFinger()};
 $('sayWord').onclick=()=>sayWord(pic);
-$('gift').onclick=()=>{const g=$('gift');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');SFX.gift();setTimeout(()=>say('Surprise!'),300);setTimeout(surprise,800)};
 
 // =============== sürpriz oyunlar ===============
 let raf=0,timers=[],last='',fsay='';
@@ -1424,7 +1423,7 @@ function renderStop(){
   $('stopWords').innerHTML=ids.slice(0,8).map(x=>`<button data-sw="${x.id}">${esc(x.en)}</button>`).join('');
   stopNext();stopMs();
   [523,659,784,659,523].forEach((f,i)=>tone(f,i*.18,.3,'triangle',.12,0,true));
-  setTimeout(()=>guide(`Bye bye${prof().name?', '+prof().name:''}! See you tomorrow!`,`Bugünlük bu kadar! ${budName()} uyumaya gidiyor. Yarın görüşürüz.${nextFor()?'':' Uyumadan önce yarın için bir kutu seç!'} Görevin: ${m.t}`,m.en),1000);
+  setTimeout(()=>guide(`Bye bye${prof().name?', '+prof().name:''}! See you tomorrow!`,`Bugünlük bu kadar! ${budName()} uyumaya gidiyor. Yarın görüşürüz.${nextFor()?'':' Uyumadan önce yarın ne boyayacağımızı seç!'} Görevin: ${m.t}`,m.en),1000);
 }
 // kapanış ritüeli: üç derin nefes (yavaşlama), sonra yarının planı
 function breathe(){const b=$('stopBr');if(!b)return;clearInterval(breathe.t);let n=0;b.hidden=false;b.classList.add('in');$('stopBrT').textContent='Nefes al…';
@@ -1866,8 +1865,6 @@ CELE.push(
  {id:'giant',tr:'Dev maskot',run:st=>{st.innerHTML=`<div class="act c-giant"><div class="gm-m" id="gM"></div><svg class="glasses" viewBox="0 0 120 40"><circle cx="30" cy="20" r="16" fill="rgba(255,255,255,.35)" stroke="#1d2a6b" stroke-width="5"/><circle cx="90" cy="20" r="16" fill="rgba(255,255,255,.35)" stroke="#1d2a6b" stroke-width="5"/><path d="M46 20h28" stroke="#1d2a6b" stroke-width="5"/></svg></div>`+twinkles(6);budAv(st.querySelector('#gM'));boing();setTimeout(boing,900);setTimeout(giggle,1900)},line:'Boing boing! Ha ha!',lineAt:1300,dur:4600},
  {id:'slide',tr:'Gökkuşağı kaydırağı',run:st=>{st.innerHTML=`<div class="act c-rb">${svgOf(byId('rainbow'))}</div><div class="c-slider kidbox mv-wave">${kidSvg()}</div>`+twinkles(10);paintWith(st.querySelector('.c-rb'),NAT.rainbow);slideW();setTimeout(giggle,1600)},line:'Wheee!',lineAt:300,dur:4400}
 );
-const BOXC=[['#e53935','#fdd835'],['#1e88e5','#ff80ab'],['#43a047','#ffb300'],['#8e24aa','#4dd0e1']];
-const giftBoxSvg=([a,b])=>`<svg viewBox="0 0 120 120" class="gbox"><g class="gb-lid"><rect x="12" y="30" width="96" height="22" rx="5" fill="${a}" stroke="#1d2a6b" stroke-width="4"/><rect x="52" y="30" width="16" height="22" fill="${b}"/><path d="M60 30C40 6 24 16 34 28ZM60 30C80 6 96 16 86 28Z" fill="${b}" stroke="#1d2a6b" stroke-width="4"/></g><rect x="18" y="52" width="84" height="58" rx="5" fill="${a}" stroke="#1d2a6b" stroke-width="4"/><rect x="52" y="52" width="16" height="58" fill="${b}"/><text x="60" y="94" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" stroke="#1d2a6b" stroke-width="2" font-family="Fredoka, sans-serif">?</text></svg>`;
 // konfeti motoru
 let cf=null,fireworks=false;
 function confettiStart(){if(reducedMotion())return;const c=$('confetti'),dpr=Math.min(2,devicePixelRatio||1);c.width=innerWidth*dpr;c.height=innerHeight*dpr;const x=c.getContext('2d');const cols=['#e53935','#fdd835','#43a047','#1e88e5','#8e24aa','#f06292','#fb8c00','#fff'];
@@ -1877,17 +1874,14 @@ function confettiStart(){if(reducedMotion())return;const c=$('confetti'),dpr=Mat
   cf={stop:()=>{cancelAnimationFrame(raf2);x.clearRect(0,0,c.width,c.height)}}}
 window.burst=()=>{};
 let celeCb=null,celeT=0,celeAuto=0,celeAt=0;
+// sakin teknoloji: şansla seçim yok; kutlama sahneleri sırayla, doğrudan oynar ve dokununca kapanır
 function celebrate(cb){
   if($('cele').classList.contains('on')){cb&&cb();return}
-  celeCb=cb;const opts=shuf(CELE).slice(0,3);
-  $('cStage').innerHTML='';$('cStage').className='cstage';$('cChoose').hidden=false;
-  $('cOpts').innerHTML=opts.map((o,i)=>`<button data-c="${o.id}" aria-label="Sürpriz kutusu ${i+1}">${giftBoxSvg(BOXC[(i+Math.floor(Math.random()*4))%4])}</button>`).join('');
-  $('cele').classList.add('on');SFX.gift();confettiStart();
-  setTimeout(()=>guide('Pick a surprise box!','Bir sürpriz kutusu seç!'),250);
-  clearTimeout(celeAuto);celeAuto=setTimeout(()=>{if($('cele').classList.contains('on')&&!$('cChoose').hidden)runCele(opts[0].id)},12000);
+  celeCb=cb;const o=CELE[(P&&P.celeI||0)%CELE.length];if(P){P.celeI=(P.celeI||0)+1;save()}
+  $('cStage').innerHTML='';$('cStage').className='cstage';$('cele').classList.add('on');confettiStart();runCele(o.id);
 }
 function runCele(id){
-  clearTimeout(celeAuto);const o=CELE.find(c=>c.id===id);$('cChoose').hidden=true;const st=$('cStage');o.run(st);
+  clearTimeout(celeAuto);const o=CELE.find(c=>c.id===id);const st=$('cStage');o.run(st);
   st.insertAdjacentHTML('beforeend',`<div class="msg">${['Süpersin!','Harikasın!','Bravo!','Muhteşem!'][Math.floor(Math.random()*4)]}</div>`);
   if(window.burst)[.3,.8].forEach((t,i)=>setTimeout(()=>window.burst(.25+i*.5,.35),t*1000));
   if(o.line)setTimeout(()=>{if($('cele').classList.contains('on'))say(o.line,{rate:.9,pitch:1.3})},o.lineAt||500);celeAt=Date.now();
@@ -1895,8 +1889,7 @@ function runCele(id){
 }
 function endCele(){clearTimeout(celeT);clearTimeout(celeAuto);celeIv.forEach(clearInterval);celeIv=[];if(cf){cf.stop();cf=null}$('cele').classList.remove('on');$('cStage').innerHTML='';$('cStage').className='cstage';const cb=celeCb;celeCb=null;if(cb)cb()}
 function skipCele(){endCele()}
-$('cOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||$('cOpts').classList.contains('picked'))return;$('cOpts').classList.add('picked');b.classList.add('open');SFX.gift();tone(1568,.2,.4,'sine',.1,2400,true);clearTimeout(celeAuto);setTimeout(()=>{$('cOpts').classList.remove('picked');runCele(b.dataset.c)},750)});
-$('cStage').parentElement.addEventListener('click',e=>{if($('cChoose').hidden&&!e.target.closest('.copts')&&Date.now()-celeAt>1500)endCele()});
+$('cStage').parentElement.addEventListener('click',()=>{if(Date.now()-celeAt>900)endCele()});
 
 // =============== boyama şekli: dokun / parmak / karışık ===============
 const PMODES=[['tap','Dokun-doldur','Bölgeye dokununca içi dolar. 3–4 yaş için en kolayı.'],['mix','Karışık','Parmakla boyar; hızlıca dokunursa içi tek seferde dolar. Çoğu çocuk için önerilen.'],['finger','Sadece parmakla','Çocuk bölgeyi parmağıyla doldurur; çizgi dışına taşmaz. El-göz koordinasyonu ve kalem tutmaya hazırlık için.']];
@@ -2300,7 +2293,7 @@ function renderBuddy(){const el=$('buddy');if(!el||!P)return;if(P.noBuddy){el.in
   // 3) günün gizemli resmi
   else{const m=ensureMys(),p=byId(m.id);
     if(m.n<=t){mode='mys';h=top(`<b>Günün gizemli resmi</b> açıldı! Bugün onu birlikte boyayalım mı?`)+`<div class="bd-mys"><button class="pic" data-mys="${p.id}">${svgOf(p)}<b>${esc(p.en)}</b><span>${esc(p.tr)}</span></button><button class="btn big" data-mys="${p.id}">Boya</button></div>`}
-    else{mode='tom';h=top(nextFor()?`Yarın yeni bir gizemli resim açılıyor. Bakalım ne olacak?`:`Yarın yeni bir gizemli resim açılıyor! <b>Yarın ne boyayalım?</b> Bir kutu seç.`)+`<div class="bd-mys"><span class="sil" aria-label="gizli resim">${svgOf(p)}<i>?</i></span>${boxesHtml()}</div>`}}
+    else{mode='tom';h=top(nextFor()?`Yarın yeni bir gizemli resim açılıyor. Bakalım ne olacak?`:`Yarın yeni bir gizemli resim açılıyor! <b>Yarın ne boyayalım?</b> Birini seç.`)+`<div class="bd-mys"><span class="sil" aria-label="gizli resim">${svgOf(p)}<i>?</i></span>${boxesHtml()}</div>`}}
   el.className='buddy bd-'+mode;el.innerHTML=h;budAv($('bdAv'));
   el.querySelectorAll('.bd-pics .pic').forEach(b=>paintC(b,byId(b.dataset.rc)));
   el.querySelectorAll('[data-mys].pic').forEach(b=>paint(b,byId(b.dataset.mys)));
@@ -2325,8 +2318,8 @@ function afterFinish(){const d=day();d.pics=d.pics||[];if(!d.pics.includes(pic.i
 // sakin teknoloji: rastgele ödül ya da kutu açma yok; her 3 bitmiş resimde bir (günde en çok bir) sıradaki çizim hediye edilir
 function maybeGift(force){if(P.noGift)return false;if(P.gift===dn()&&!force)return false;if(!force){P.finN=(P.finN||0)+1;save();if(P.finN%3)return false}
   P.gift=dn();P.gifts=P.gifts||[];const left=GIFTS.filter(g=>!P.gifts.includes(g.id)),g=(left.length?left:GIFTS)[0];if(!P.gifts.includes(g.id))P.gifts.push(g.id);save();
-  const o=$('surp');$('spAv').innerHTML='';budAv($('spAv'));$('spGift').innerHTML=giftSvg(g);$('spGift').className='sp-gift open sp-draw';$('spTxt').innerHTML=`${esc(budName())} senin için bir resim çizdi: <b lang="en">${esc(g.en)}</b> · ${esc(g.tr)}<br><small>Albümündeki "Sürprizler" sayfasına eklendi.</small>`;$('spOk').hidden=false;o.classList.add('on');SFX.gift();
-  setTimeout(()=>guide(`I drew a ${g.en} for you!`,`Bak, senin için bir ${g.tr} çizdim!`),300);
+  const o=$('surp');$('spAv').innerHTML=svgOf(byId('bear')||PICS[0]);paintWith($('spAv'),defaultFill(byId('bear')||PICS[0]));$('spAv').classList.add('sp-bobo');$('spGift').innerHTML=giftSvg(g);$('spGift').className='sp-gift open sp-draw';$('spTxt').innerHTML=`<b>Bobo:</b> Harika boyadın! Sana albümün için bunu getirdim: <b lang="en">${esc(g.en)}</b> · ${esc(g.tr)}<br><small>Albümündeki "Sürprizler" sayfasına eklendi.</small>`;$('spOk').hidden=false;o.classList.add('on');SFX.gift();
+  setTimeout(()=>guide(`Great colouring! I brought you a ${g.en} for your album!`,`Harika boyadın! Sana albümün için bir ${g.tr} getirdim!`),300);
   $('spGift').onclick=()=>{SFX.tap();say(`A ${g.en}!`)};
   return true}
 $('spOk').onclick=()=>{$('surp').classList.remove('on');stopSpeech()};
@@ -2342,7 +2335,7 @@ function eveningCard(){const d=P.days[dk()]||{words:[],pics:[]},ids=[...new Set(
   <div class="eve-q"><small>Akşam yemeğinde sorun:</small><b lang="en">“${esc(q.en)}”</b><span>${esc(q.tr)} · beklenen cevap: <b>${esc(q.a)}</b></span></div>
   <p class="small" style="margin:6px 0 0">Bugünün ekran dışı görevi: <b>${esc(ms.t)}</b> Yarın ${esc(budName())} bunu soracak.</p>`}
 
-function stopNext(){const nb=$('stopNext'),bn=boboNext();nb.innerHTML=`<small>${nextFor()?'Yarının kutusu seçildi':'Uyumadan önce: yarın ne boyayalım?'}</small>${boxesHtml()}${bn.ep?`<p class="bo-tom">Yarın Bobo'nun ${bn.ok?'yeni bölümleri seni bekliyor':bn.ep.no+'. bölümü açılıyor'}!</p>`:''}`;bindBoxes(nb,stopNext)}
+function stopNext(){const nb=$('stopNext'),bn=boboNext();nb.innerHTML=`<small>${nextFor()?'Yarının konusu seçildi':'Uyumadan önce: yarın ne boyayalım?'}</small>${boxesHtml()}${bn.ep?`<p class="bo-tom">Yarın Bobo'nun ${bn.ok?'yeni bölümleri seni bekliyor':bn.ep.no+'. bölümü açılıyor'}!</p>`:''}`;bindBoxes(nb,stopNext)}
 $('stopWords').addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(!b)return;SFX.tap();sayWord(byId(b.dataset.sw))});
 
 // =============== Bobo dizisi: her gün bir yeni bölüm ===============

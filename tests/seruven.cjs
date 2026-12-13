@@ -3,7 +3,7 @@
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
 (async()=>{const U=await srv.start();const b=await chromium.launch();const errs=[];const fail=m=>errs.push(m);
   const start=async(AGE,vp={width:390,height:844})=>{const ctx=await b.newContext({viewport:vp,serviceWorkers:'block'});const p=await ctx.newPage();p.on('pageerror',e=>fail(AGE+' JS: '+e.message));
-    await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,save,renderJourney,maybeGift,boxesHtml,openHunt,openDraw,dwAlive,get dw(){return dw},get P(){return P}};}');r.fulfill({response:res,body:t})});
+    await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,save,renderJourney,celebrate,maybeGift,boxesHtml,openHunt,openDraw,dwAlive,get dw(){return dw},get P(){return P}};}');r.fulfill({response:res,body:t})});
     await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click(`#wzBody [data-age="${AGE}"]`);await p.fill('#wzName','Ela');await p.click('#wzNext');
     await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');return p};
   const on=p=>p.evaluate(()=>document.querySelector('.scr.on').id);
@@ -28,6 +28,10 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(g.join()!=='false,false,true')fail('hediye her 3 resimde bir değil (şans var): '+g);
     if(!await p.isVisible('#spOk'))fail('hediye kutu açtırıyor (Tamam hemen görünmüyor)');if(await p.$('#spGift rect[x="14"]'))fail('hediye hâlâ kutu çiziyor');await p.click('#spOk');
     if(!/bx-open/.test(await p.evaluate(()=>__t.boxesHtml())))fail('yarının konusu kapalı kutularla seçiliyor');
+    {const src=await p.evaluate(async()=>(await (await fetch('app.js')).text())+(await (await fetch('index.html')).text()));const bad=src.match(/kutu(su|yu)? seç|Sürprizi aç|surprise box|Kutuya dokun|id="gift"/gi);if(bad)fail('kutu/şans mekaniği kalmış: '+bad.join(', '))}
+    await p.evaluate(()=>__t.celebrate(()=>{}));await p.waitForTimeout(300);if(await p.$('#cOpts button'))fail('kutlama kutu seçtiriyor');if(!await p.$('#cStage .act'))fail('kutlama doğrudan oynamadı');
+    await p.click('#cele',{position:{x:30,y:30}}).catch(()=>{});await p.waitForTimeout(1000);await p.click('#cele',{position:{x:30,y:30}}).catch(()=>{});await p.waitForTimeout(300);if(await p.isVisible('#cele.on'))fail('kutlama dokununca kapanmıyor');
+    {const t=await p.evaluate(()=>{__t.P.gift=-1;__t.P.finN=2;__t.maybeGift();return document.getElementById('spTxt').textContent});if(!/Bobo: Harika boyadın! Sana albümün için bunu getirdim/.test(t))fail('Bobo hediyeyi doğrudan getirmiyor: '+t);await p.click('#spOk')}
     await p.evaluate(()=>__t.openHunt());await p.waitForTimeout(1500);const o1=await p.evaluate(()=>document.getElementById('hnRing').style.strokeDashoffset);await p.waitForTimeout(2200);
     if(o1!==await p.evaluate(()=>document.getElementById('hnRing').style.strokeDashoffset))fail('ev avında geri sayım var');
     await p.evaluate(()=>__t.show('journey',{tab:1}));await p.waitForTimeout(300);
