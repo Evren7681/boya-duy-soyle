@@ -48,5 +48,21 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(on<.7)fail('sihirli iz çizgiyi rehbere çekmiyor: '+on);
     await p.evaluate(()=>__t.dwAlive({id:'car'}));if(!await p.evaluate(()=>document.getElementById('dwWrap').classList.contains('go')))fail('çizim canlanmıyor');
     await p.close()}
+  // 4) Masalın içine çiz + Çiz, tahmin et
+  {const p=await start('5');const draw=async sel=>{const bx=await p.locator(sel).boundingBox();await p.mouse.move(bx.x+bx.width*.25,bx.y+bx.height*.6);await p.mouse.down();for(let k=0;k<=12;k++)await p.mouse.move(bx.x+bx.width*(.25+k*.04),bx.y+bx.height*(.6-Math.sin(k/12*3.14)*.2));await p.mouse.up()};
+    await p.evaluate(()=>__t.show('tales',{tab:1}));await p.click('#toDstory');await p.waitForTimeout(300);if(await on(p)!=='dstory')fail('Bobo ve Nehir açılmadı');
+    for(let i=0;i<3;i++){await p.click('[data-dc="1"]');if(!await p.isVisible('#dsHint'))fail('çizim ipucu görünmüyor');if(!await p.isDisabled('#dsDone'))fail('çizmeden Bitti açık');await draw('#dsC');await p.click('#dsDone');await p.waitForTimeout(2000);
+      if(!await p.evaluate(()=>document.getElementById('dsScene').className.includes('act-')))fail('çizim sahnede kullanılmadı');await p.click('#dsNext')}
+    if(await p.$$eval('.ds-strip img',x=>x.length)!==3)fail('masal sonunda 3 çizim yok');
+    const g0=await p.evaluate(()=>JSON.parse(localStorage['bds_g_'+JSON.parse(localStorage.bds_pid)]||'[]').length);await p.click('#dsSave');await p.waitForTimeout(1500);
+    if(await p.evaluate(()=>JSON.parse(localStorage['bds_g_'+JSON.parse(localStorage.bds_pid)]||'[]').length)!==g0+1)fail('çizerek masal günlüğe eklenmedi');
+    if(!(await p.evaluate(()=>['boat','star','cake'].every(w=>__t.P.learned.includes(w)))))fail('masaldaki kelimeler öğrenilenlere eklenmedi');
+    await p.evaluate(()=>__t.show('home',{tab:1}));await p.click('#toGuess');if(await on(p)!=='guess')fail('Çiz, tahmin et açılmadı');
+    for(let r=0;r<6;r++){await p.click('#gsPeek');await p.click('#gsGo');await draw('#gsC');await p.click('#gsShow');
+      if(r<3){const id=await p.evaluate(()=>{const b=[...document.querySelectorAll('[data-gw]')];return b.length});if(id!==3)fail('çocuğa 3 resim seçeneği yok');await p.evaluate(()=>{for(const b of document.querySelectorAll('[data-gw]')){b.click();if(document.querySelector('.gs-rev'))break}})}
+      else await p.click('#gsGot');
+      await p.click('#gsNx')}
+    if(!/6 bildiniz|\/ 6/.test(await p.textContent('#gsBody')))fail('çiz-tahmin sonuç ekranı yok');
+    await p.close()}
   await b.close();srv.stop&&srv.stop();
-  if(errs.length){console.log('SORUNLAR:\n'+errs.join('\n'));process.exit(1)}console.log('Tamam: serüven haritası (5 bölge, Bobo, 3–4 yaşta menüsüz gezinme), dokunsal keyif, şanssız hediye, açık konu seçimi, geri sayımsız ev avı, ücret etiketleri, dokulu fırçalar, sihirli iz ve canlanan çizim çalışıyor.')})();
+  if(errs.length){console.log('SORUNLAR:\n'+errs.join('\n'));process.exit(1)}console.log('Tamam: serüven haritası (5 bölge, Bobo, 3–4 yaşta menüsüz gezinme), dokunsal keyif, şanssız hediye, açık konu seçimi, geri sayımsız ev avı, ücret etiketleri, dokulu fırçalar, sihirli iz, canlanan çizim, masalın içine çizim ve Çiz-tahmin et çalışıyor.')})();

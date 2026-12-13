@@ -177,7 +177,7 @@ const TABS=['journey','home','atelier','tales','values','listen','album'];
 // 5 sekme: Atölye "Boya" sekmesinin, Değerler "Masal" sekmesinin içinde (üstteki ikili seçiciyle)
 const NAVMAP={atelier:'home',values:'tales'};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(!b||b.classList.contains('on'))return;SFX.tap();show(b.dataset.sw,{tab:1})});
-const KIDS=['mystory','move','journey','games','home','path','unit','tales','tale','color','fun','atelier','draw','mix','lines','gallery','listen','song','story','album','hunt','duel','num','pix','dots','values','value','feel','calm','photo'];
+const KIDS=['dstory','guess','mystory','move','journey','games','home','path','unit','tales','tale','color','fun','atelier','draw','mix','lines','gallery','listen','song','story','album','hunt','duel','num','pix','dots','values','value','feel','calm','photo'];
 const SUB=['draw','mix','lines','gallery','song','story','num','pix','dots'];
 const RENDER={settings:()=>{renderParent();renderSettings();renderRem()},path:()=>renderPath(),unit:()=>{if(!LS)show('path')},tales:()=>renderTales(),photo:()=>renderPhoto(),values:()=>renderValues(),feel:()=>renderFeel(),calm:()=>renderCalm(),narrate:()=>{narT=null;renderNarrate()},welcome:()=>renderWelcome(),stop:()=>renderStop(),talk:()=>renderTalk(),voice:()=>renderVoice(),home:()=>renderHome(),parent:()=>{renderParent();if(typeof pTab==='function')pTab('ozet')},album:()=>renderAlbum(),atelier:()=>renderAtelier(),listen:()=>renderListen(),gallery:()=>renderGallery(),mix:()=>renderMix(),who:()=>renderWho()};
 let navStack=[];const JR={view:null,pend:null,back:false,just:null};let duo=null;const NOPUSH=['gate','welcome','register','login','setup','wiz','who','stop','night'];
@@ -1723,6 +1723,7 @@ $('dTop').addEventListener('click',e=>duelTap(1,e.target.closest('.dop button'))
 $('dBot').addEventListener('click',e=>duelTap(0,e.target.closest('.dop button')));
 $('dSay').onclick=()=>duel&&duel.target&&guide('Find','Bul bakalım!',duel.target.en);
 $('toDuel').onclick=()=>{SFX.tap();openDuel()};
+$('toGuess').onclick=()=>{SFX.tap();openGuess()};$('toDstory').onclick=()=>{SFX.tap();openDstory()};
 
 // =============== tatmin edici efektler ===============
 let plinkN=0;
@@ -2790,6 +2791,96 @@ function jrStreak(){const s=jrSt().days;let n=0;for(let i=0;i<7;i++)if(s.include
 // canlı sahne: bölümün kelimeleri haritada dolaşır; dokununca İngilizcesini söyler
 function jrCritters(u){const scn=JR_SCN[u.id]||'meadow';let ps=u.words.map(jrPaintable).filter(Boolean).filter(p=>p.th!=='numbers').slice(0,3);if(!ps.length)ps=['balloon','kite','star'].map(byId).filter(Boolean);
   return ps.map((p,i)=>`<button class="jr-crit ${scn==='sea'?'swim':scn==='night'||/^c:|balloon|kite|star/.test(p.id)?'fly':'walk'}" data-cw="${p.id}" style="--i:${i}" aria-label="${esc(p.en)}" tabindex="-1">${svgOf(p)}</button>`).join('')}
+// =============== Masalın içine çiz: "Bobo ve Nehir" ===============
+// Çocuğun çizimi (ne kadar amatör olursa olsun) sahneye olduğu yerde yerleşir; Bobo onu kullanarak yoluna devam eder.
+function drawPad(c,opt={}){const x=c.getContext('2d');let down=false,lp=null,used=false;const dpr=Math.min(2,devicePixelRatio||1);
+  const fit=()=>{const r=c.getBoundingClientRect();if(!r.width)return;c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);x.lineCap='round';x.lineJoin='round'};fit();
+  const pt=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+  const line=(a,b)=>{x.strokeStyle=opt.color();x.lineWidth=(opt.width?opt.width():7)*dpr;x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke()};
+  c.onpointerdown=e=>{e.preventDefault();down=true;used=true;lp=pt(e);try{c.setPointerCapture(e.pointerId)}catch(_){}line(lp,[lp[0]+.1,lp[1]+.1]);opt.onDraw&&opt.onDraw()};
+  c.onpointermove=e=>{if(!down)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of (evs.length?evs:[e])){const q=pt(ev);line(lp,q);lp=q}};
+  c.onpointerup=c.onpointercancel=()=>{down=false};
+  return {clear(){x.clearRect(0,0,c.width,c.height);used=false},get used(){return used},url:()=>c.toDataURL('image/png'),fit}}
+const DS_STOPS=[
+ {bg:'river',say:['Bobo nehrin kenarına gelmiş. Karşıya geçmek istiyor ama su çok derin! Ona ne çizelim?','Bobo wants to cross the river!'],
+  ch:[{w:'bridge',tr:'köprü',hint:'M70 205Q200 120 330 205'},{w:'boat',tr:'kayık',hint:'M140 200h120l-18 30h-84z'}],act:'cross',
+  done:w=>[`Bobo senin ${w.tr==='köprü'?'köprünle':'kayığınla'} karşıya geçti!`,`Thank you for the ${w.w}!`]},
+ {bg:'night',say:['Hava karardı. Bobo yolunu göremiyor. Gökyüzüne ne çizelim?','It is dark! Bobo cannot see.'],
+  ch:[{w:'moon',tr:'ay',hint:'M300 40a34 34 0 1 0 1 0'},{w:'star',tr:'yıldız',hint:'M300 30l10 22 24 2-18 16 6 24-22-12-22 12 6-24-18-16 24-2z'}],act:'light',
+  done:w=>[`Senin ${w.tr==='ay'?'ayın':'yıldızın'} her yeri aydınlattı! Bobo yolunu buldu.`,`What a bright ${w.w}!`]},
+ {bg:'meadow',say:['Bobo arkadaşı Kedi\'ye gelmiş. Kedi biraz üzgün. Ona ne çizelim?','Cat is sad. Let\'s draw a present!'],
+  ch:[{w:'flower',tr:'çiçek',hint:'M250 200v-40m0 0a14 14 0 1 0 0-28 14 14 0 1 0 0 28'},{w:'cake',tr:'pasta',hint:'M220 205h70v-34h-70zM228 171v-14h54v14'}],act:'happy',
+  done:w=>[`Kedi ${w.tr==='çiçek'?'çiçeğe':'pastaya'} bayıldı! Artık çok mutlu.`,`Cat loves the ${w.w}! Thank you!`]}
+];
+let ds=null;
+function dsScene(k){if(k==='river')return `<svg class="tbg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="300" fill="#bfe6ff"/><circle cx="330" cy="54" r="28" fill="#ffe082"/><path d="M0 170Q100 150 200 168T400 160V300H0Z" fill="#a5d6a7"/><path d="M130 172Q200 160 270 172L300 300H100Z" fill="#4fc3f7"/><path d="M150 210q15-6 30 0M210 240q15-6 30 0M170 270q15-6 30 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;return bgSvg(k)}
+function openDstory(){ds={i:0,pics:[],words:[]};show('dstory');dsRender()}
+function dsRender(){const st=DS_STOPS[ds.i],b=$('dsBody');if(!st)return dsEnd();
+  b.innerHTML=`<div class="ds-prog">${DS_STOPS.map((_,j)=>`<i class="${j<ds.i?'on':j===ds.i?'now':''}"></i>`).join('')}</div>
+   <div class="ds-scene ds-${st.bg}" id="dsScene">${dsScene(st.bg)}<span class="ds-bobo" id="dsBobo">${svgOf(byId('bear')||PICS[0])}</span>${st.act==='happy'?`<span class="ds-friend" id="dsFr">${svgOf(byId('cat')||PICS[0])}</span>`:''}<svg class="ds-hint" id="dsHint" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" hidden><path d="" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round"/></svg><canvas id="dsC" aria-label="Çizim alanı"></canvas></div>
+   <p class="ds-say" id="dsSay">${esc(st.say[0])}</p>
+   <div class="ds-ch" id="dsCh">${st.ch.map((c,j)=>`<button data-dc="${j}"><span class="ds-ci">${byId(c.w)?svgOf(byId(c.w)):dsWordIc(c.w)}</span><b lang="en">${c.w}</b><small>${c.tr}</small></button>`).join('')}</div>
+   <div class="ds-tools" id="dsTools" hidden>${['#1d2a6b','#e53935','#fb8c00','#fdd835','#43a047','#8d6e63'].map((c,j)=>`<button class="ds-col${j?'':' sel'}" data-dcol="${c}" style="background:${c}" aria-label="renk"></button>`).join('')}<button class="btn sm" id="dsClr">Sil</button><button class="btn big" id="dsDone" disabled>Bitti ✓</button></div>`;
+  b.querySelectorAll('.ds-ci').forEach(s=>{const p=byId(s.parentNode.querySelector('b').textContent);if(p)paintWith(s,colorOf(p))});
+  paintWith($('dsBobo'),defaultFill(byId('bear')||PICS[0]));if($('dsFr'))paintWith($('dsFr'),defaultFill(byId('cat')||PICS[0]));
+  ds.col='#1d2a6b';ds.pad=drawPad($('dsC'),{color:()=>ds.col,width:()=>age()<=4?9:7,onDraw:()=>{$('dsDone').disabled=false}});$('dsC').style.pointerEvents='none';
+  guide(st.say[1],st.say[0])}
+const dsWordIc=w=>w==='bridge'?'<svg viewBox="0 0 100 100"><path d="M8 70Q50 20 92 70" fill="none" stroke="#8d6e63" stroke-width="10" stroke-linecap="round"/><path d="M8 70h84" stroke="#1d2a6b" stroke-width="5"/><path d="M30 52v18M50 45v25M70 52v18" stroke="#1d2a6b" stroke-width="4"/></svg>':w==='moon'?'<svg viewBox="0 0 100 100"><path d="M64 16a36 36 0 1 0 20 58A30 30 0 0 1 64 16z" fill="#fff59d" stroke="#1d2a6b" stroke-width="5"/></svg>':'';
+$('dsBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ds)return;const st=DS_STOPS[ds.i];
+  if(b.dataset.dc!==undefined){SFX.tap();const c=st.ch[+b.dataset.dc];ds.cur=c;if(byId(c.w))learn(c.w);ds.words.push(c.w);
+    $('dsCh').hidden=true;$('dsTools').hidden=false;$('dsC').style.pointerEvents='auto';const h=$('dsHint');h.removeAttribute('hidden');h.querySelector('path').setAttribute('d',c.hint);
+    $('dsSay').textContent=`Bir ${c.tr} çiz! İstediğin gibi olabilir.`;guide(`Draw a ${c.w}!`,`Hadi bir ${c.tr} çiz! İstediğin gibi olabilir.`);return}
+  if(b.dataset.dcol){SFX.tap();ds.col=b.dataset.dcol;$('dsTools').querySelectorAll('.ds-col').forEach(x=>x.classList.toggle('sel',x===b));return}
+  if(b.id==='dsClr'){SFX.tap();ds.pad.clear();$('dsDone').disabled=true;return}
+  if(b.id==='dsDone'){if(!ds.pad.used)return;SFX.ok();$('dsHint').setAttribute('hidden','');$('dsTools').hidden=true;$('dsC').style.pointerEvents='none';ds.pics[ds.i]={bg:st.bg,img:ds.pad.url(),w:ds.cur.w};
+    const [tr,en]=st.done(ds.cur);$('dsScene').classList.add('act-'+st.act);$('dsSay').textContent=tr;guide(en,tr);giveStar(1);
+    setTimeout(()=>{const n=document.createElement('div');n.className='tools';n.innerHTML=`<button class="btn big" id="dsNext">${ds.i<DS_STOPS.length-1?'Devam ▸':'Masalın sonu ▸'}</button>`;$('dsBody').append(n)},1800);return}
+  if(b.id==='dsNext'){SFX.tap();ds.i++;dsRender();return}
+  if(b.id==='dsSave'){SFX.ok();b.disabled=true;dsImage().then(u=>{addDiary(u,{w:'bridge'});toast('Günlüğüne eklendi');say('Your story is in your diary!')}).catch(()=>toast('Kaydedilemedi'));return}
+  if(b.id==='dsAgain'){SFX.tap();openDstory()}});
+function dsEnd(){P.dsN=(P.dsN||0)+1;save();
+  $('dsBody').innerHTML=`<h3 class="ds-end">Senin masalın: Bobo ve Nehir</h3><div class="ds-strip">${ds.pics.map(p=>`<div class="ds-mini ds-${p.bg}">${dsScene(p.bg)}<img src="${p.img}" alt=""></div>`).join('')}</div>
+   <p class="ds-say">Bobo senin çizimlerinle evine döndü. Words: <b lang="en">${ds.words.join(', ')}</b></p><div class="tools"><button class="btn big" id="dsSave">Günlüğüme ekle</button><button class="btn" id="dsAgain">Yeniden çiz</button></div>`;
+  guide('The end! You helped Bobo with your drawings!','Masal bitti! Bobo senin çizimlerinle evine döndü.')}
+async function dsImage(){const W=900,H=300,c=document.createElement('canvas');c.width=W;c.height=H+70;const x=c.getContext('2d');x.fillStyle='#fffdf5';x.fillRect(0,0,W,H+70);
+  for(let i=0;i<ds.pics.length;i++){const p=ds.pics[i],d=document.createElement('div');d.innerHTML=dsScene(p.bg);const sv=d.querySelector('svg');sv.setAttribute('xmlns','http://www.w3.org/2000/svg');sv.setAttribute('width','400');sv.setAttribute('height','300');
+    const ld=src=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=src});
+    const bg=await ld('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv.outerHTML)),dr=await ld(p.img);x.drawImage(bg,i*300+6,6,288,216);x.drawImage(dr,i*300+6,6,288,216)}
+  x.fillStyle='#1d2a6b';x.font='bold 30px sans-serif';x.textAlign='center';x.fillText('Bobo and the River',W/2,H-30);x.font='24px sans-serif';x.fillText(ds.words.join(' · '),W/2,H+20);
+  return c.toDataURL('image/jpeg',.85)}
+
+// =============== Ebeveyn çizer, çocuk tahmin eder (ortak oyun) ===============
+// Uygulama ebeveyne gizlice bir kelime gösterir, ebeveyn çizer, çocuk resimlerden tahmin eder; sonra roller değişir. Süre baskısı yok.
+const GS_WORDS=['cat','dog','fish','sun','house','tree','car','apple','ball','star','heart','flower','boat','bird','moon','cake','banana','bus'];
+let gs=null;
+function openGuess(){const pool=shuf(GS_WORDS.filter(id=>byId(id)));gs={r:0,pool,score:0,who:'parent'};show('guess');gsTurn()}
+function gsTurn(){if(gs.r>=6)return gsEnd();gs.who=gs.r<3?'parent':'kid';gs.w=byId(gs.pool[gs.r%gs.pool.length]);const b=$('gsBody');
+  if(gs.who==='parent')b.innerHTML=`<div class="gs-role"><span>👪</span><b>${gs.r+1}/6 · Ebeveyn çizer</b><small>Çocuğunuz ekrana bakmasın! Gizli kelimeyi görmek için düğmeye basın.</small></div><div class="tools"><button class="btn big" id="gsPeek">Gizli kelimeyi göster</button></div>`;
+  else b.innerHTML=`<div class="gs-role"><span>🧒</span><b>${gs.r+1}/6 · Sen çiz, ebeveynin tahmin etsin!</b><small>Ekranı kendine çevir. Resme bak, sonra çiz.</small></div><div class="tools"><button class="btn big" id="gsPeek">Resmime bak</button></div>`;
+  guide(gs.who==='parent'?'Parent, your turn to draw!':'Your turn to draw!',gs.who==='parent'?'Sıra ebeveynde! Çocuk bakmasın.':'Şimdi sıra sende! Sen çiz, ebeveynin tahmin etsin.')}
+function gsDraw(){const b=$('gsBody');
+  b.innerHTML=`<p class="gs-tip">${gs.who==='parent'?'Çizin! Bitince çocuğunuza gösterin.':`Bir <b>${esc(gs.w.tr)}</b> çiz! Bitince ebeveynine göster.`}</p><div class="gs-pad"><canvas id="gsC" aria-label="Çizim alanı"></canvas></div><div class="tools"><button class="btn sm" id="gsClr">Sil</button><button class="btn big" id="gsShow" disabled>Bitti, tahmin zamanı!</button></div>`;
+  gs.pad=drawPad($('gsC'),{color:()=>'#1d2a6b',width:()=>6,onDraw:()=>{$('gsShow').disabled=false}})}
+function gsAsk(){const b=$('gsBody'),img=gs.pad.url();
+  if(gs.who==='parent'){const opts=shuf([gs.w,...shuf(GS_WORDS.filter(id=>id!==gs.w.id&&byId(id))).slice(0,2).map(byId)]);
+    b.innerHTML=`<p class="gs-tip">Bu ne olabilir? Tahmin et!</p><div class="gs-pad"><img src="${img}" alt="çizim"></div><div class="gs-opts">${opts.map(p=>`<button data-gw="${p.id}"><span>${svgOf(p)}</span><b lang="en">${p.en}</b></button>`).join('')}</div>`;
+    b.querySelectorAll('[data-gw] span').forEach(s=>paintWith(s,colorOf(byId(s.parentNode.dataset.gw))));guide('What is it?','Bu ne olabilir? Tahmin et!')}
+  else{b.innerHTML=`<p class="gs-tip">Ebeveyn: Sesli tahmin edin! İngilizcesini birlikte söyleyin.</p><div class="gs-pad"><img src="${img}" alt="çizim"></div><div class="tools"><button class="btn big" id="gsGot">Bildim ✓</button><button class="btn" id="gsRev">Göster</button></div>`}}
+function gsReveal(ok){const w=gs.w;if(ok)gs.score++;learn(w.id);SFX[ok?'ok':'tap']();
+  $('gsBody').innerHTML=`<div class="gs-rev"><span id="gsRi">${svgOf(w)}</span><b lang="en">${w.en}</b><small>${w.tr}</small><p>${ok?'Bildin! Harika!':'Neredeyse! Bu bir '+esc(w.tr)+'.'}</p></div><div class="tools"><button class="btn big" id="gsNx">${gs.r===2?'Roller değişiyor ▸':gs.r>=5?'Sonuç ▸':'Sıradaki ▸'}</button></div>`;
+  paintWith($('gsRi'),colorOf(w));say(ok?`Yes! It's a ${w.en}!`:`It's a ${w.en}!`)}
+function gsEnd(){giveStar(2);P.gsN=(P.gsN||0)+1;save();$('gsBody').innerHTML=`<div class="gs-rev"><span>🎉</span><b>${gs.score} / 6 bildiniz!</b><p>Ailecek 6 resim çizdiniz ve ${gs.score} tanesini bildiniz. Kazanan hep birlikte gülmek!</p></div><div class="tools"><button class="btn big" id="gsAgain">Yeniden oyna</button></div>`;
+  guide('Great family game!','Harika bir aile oyunuydu!')}
+$('gsBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!gs)return;
+  if(b.id==='gsPeek'){SFX.tap();const w=gs.w;$('gsBody').innerHTML=`<div class="gs-rev gs-secret"><span id="gsRi">${svgOf(w)}</span><b lang="en">${w.en}</b><small>${w.tr}</small></div><div class="tools"><button class="btn big" id="gsGo">Çizmeye başla</button></div>`;paintWith($('gsRi'),colorOf(w));if(gs.who==='kid')say(`Shh! A ${w.en}.`);return}
+  if(b.id==='gsGo'){SFX.tap();gsDraw();return}
+  if(b.id==='gsClr'){SFX.tap();gs.pad.clear();$('gsShow').disabled=true;return}
+  if(b.id==='gsShow'){SFX.tap();gsAsk();return}
+  if(b.dataset.gw){const ok=b.dataset.gw===gs.w.id;if(!ok){b.classList.add('ruled');b.disabled=true;SFX.no();say('Try again!');if(gs.miss){gsReveal(false)}gs.miss=true;return}gs.miss=false;gsReveal(true);return}
+  if(b.id==='gsGot'){gsReveal(true);return}if(b.id==='gsRev'){gsReveal(false);return}
+  if(b.id==='gsNx'){gs.r++;gs.miss=false;gsTurn();return}
+  if(b.id==='gsAgain'){openGuess()}});
+
 // =============== Bobo'nun Serüven Haritası: tek dünya gezinmesi ===============
 // Her köşe haritada bir yer: yeni özellikler sekme değil, buraya bir durak olarak eklenir.
 const WM_ST='stroke="#1d2a6b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';

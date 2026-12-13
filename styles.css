@@ -1913,3 +1913,41 @@ html[data-motion="r"] .pp,html[data-motion="r"] .wig{animation:none!important}
 @keyframes dwHop{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.06,.9)}55%{transform:translateY(-14%) scale(.96,1.05)}80%{transform:translateY(0) scale(1.04,.95)}}
 @keyframes dwGo{0%,100%{transform:translateX(0)}12%{transform:translateX(-3%) rotate(1deg)}45%{transform:translateX(18%) rotate(-1deg)}75%{transform:translateX(-10%)}}
 @keyframes dwFly{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(6%,-16%) rotate(-6deg)}60%{transform:translate(-6%,-8%) rotate(5deg)}}
+/* Plan 4: Masalın içine çiz (Bobo ve Nehir) */
+.dscard{display:flex;align-items:center;gap:12px;width:calc(100% - 24px);margin:0 12px 12px;padding:12px 14px;border:0;border-radius:22px;background:linear-gradient(120deg,#fff3c4,#ffe0ec);box-shadow:0 5px 0 var(--line);font:inherit;color:#1d2a6b;text-align:left;cursor:pointer}
+.dscard .dsc-i{font-size:30px}.dscard span:nth-child(2){flex:1}.dscard b{display:block;font-size:17px}.dscard small{display:block;font-size:13px;opacity:.85}.dscard i{font-style:normal;font-size:22px}
+.ds-prog{display:flex;gap:6px;justify-content:center;margin:4px 0 8px}.ds-prog i{width:38px;height:8px;border-radius:8px;background:var(--line)}.ds-prog i.on{background:var(--acc)}.ds-prog i.now{background:#ffb300}
+.ds-scene{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;box-shadow:0 5px 0 var(--line);background:#bfe6ff;touch-action:none}
+.ds-scene>.tbg,.ds-scene canvas,.ds-scene .ds-hint{position:absolute;inset:0;width:100%;height:100%}
+.ds-scene canvas{touch-action:none;z-index:3}
+.ds-hint{z-index:2;opacity:.9;pointer-events:none}
+.ds-bobo{position:absolute;left:4%;bottom:26%;width:20%;z-index:4;pointer-events:none;transition:left 2.4s ease-in-out,bottom 2.4s ease-in-out}
+.ds-bobo svg,.ds-friend svg{width:100%;height:auto;display:block}
+.ds-friend{position:absolute;right:8%;bottom:10%;width:20%;z-index:4;pointer-events:none;filter:saturate(.6)}
+.act-cross .ds-bobo{left:76%;animation:dsWalk .4s ease-in-out 6}
+.act-light .tbg{filter:brightness(1.45) saturate(1.2);transition:filter 1.4s}.act-light .ds-bobo{left:70%;animation:dsWalk .4s ease-in-out 6}
+.act-happy .ds-friend{filter:none;animation:dsHop .55s ease-in-out 4}.act-happy .ds-bobo{left:40%}
+@keyframes dsWalk{50%{transform:translateY(-8%) rotate(-4deg)}}
+@keyframes dsHop{50%{transform:translateY(-22%)}}
+.ds-say{font-size:18px;font-weight:700;text-align:center;margin:12px 8px;line-height:1.35}
+.ds-ch{display:flex;gap:12px;justify-content:center}.ds-ch[hidden]{display:none}
+.ds-ch button{display:flex;flex-direction:column;align-items:center;width:132px;padding:10px;border:0;border-radius:22px;background:var(--card);box-shadow:0 5px 0 var(--line);font:inherit;color:var(--ink);cursor:pointer}
+.ds-ch .ds-ci{width:80px;height:80px;display:block}.ds-ch .ds-ci svg{width:100%;height:100%}.ds-ch b{font-size:20px}.ds-ch small{font-size:14px}
+.ds-tools{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}.ds-tools[hidden]{display:none}
+.ds-col{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}.ds-col.sel{box-shadow:0 0 0 4px var(--acc)}
+.ds-end{text-align:center;margin:6px 0 10px}
+.ds-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ds-mini{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;box-shadow:0 3px 0 var(--line)}.ds-mini>.tbg,.ds-mini img{position:absolute;inset:0;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){.ds-bobo,.ds-friend{animation:none!important;transition:none}}
+/* Plan 4: Çiz, tahmin et */
+.gs-role{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:18px;border-radius:22px;background:var(--card);box-shadow:0 5px 0 var(--line);margin-bottom:12px}
+.gs-role span{font-size:44px}.gs-role b{font-size:19px}.gs-role small{font-size:15px;opacity:.85}
+.gs-tip{text-align:center;font-size:17px;font-weight:700;margin:6px 0 10px}
+.gs-pad{position:relative;aspect-ratio:1;max-width:520px;margin:0 auto;background:#fff;border-radius:22px;box-shadow:0 5px 0 var(--line);overflow:hidden;touch-action:none}
+.gs-pad canvas,.gs-pad img{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.gs-opts{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.gs-opts button{display:flex;flex-direction:column;align-items:center;width:104px;padding:8px;border:0;border-radius:20px;background:var(--card);box-shadow:0 4px 0 var(--line);font:inherit;color:var(--ink)}
+.gs-opts button span{width:64px;height:64px;display:block}.gs-opts button span svg{width:100%;height:100%}.gs-opts button.ruled{opacity:.35}
+.gs-rev{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:16px;border-radius:22px;background:var(--card);box-shadow:0 5px 0 var(--line)}
+.gs-rev span{width:150px;height:150px;display:block;font-size:90px;line-height:150px}.gs-rev span svg{width:100%;height:100%}.gs-rev b{font-size:28px}.gs-rev small{font-size:17px}.gs-rev p{font-size:17px;margin:8px 0 0}
+.ds-hint[hidden]{display:none}
