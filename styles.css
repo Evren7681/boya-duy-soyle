@@ -1971,3 +1971,27 @@ body{padding-left:0!important}
   #home .top .logo small{display:none}#home .top #meName{font-size:20px;line-height:1.1}#home .top .me{min-width:0}#home .top .me .av{width:48px;height:48px}}
 @media (min-width:600px){.wm-p{flex:1 1 0;max-width:240px}}
 @media (max-width:599px){#home .top #meAv{display:none}#home .top .me{flex:1 1 auto;overflow:hidden}#home .top .logo{min-width:0}#home .top #meName{display:block;overflow:hidden;text-overflow:ellipsis}}
+/* Adım Adım Çiz */
+.mz-tip,.mz-say{text-align:center;font-size:18px;font-weight:700;margin:8px 6px 10px;line-height:1.3}
+.mz-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;padding:0 4px 12px}
+.mz-pick button{display:flex;flex-direction:column;align-items:center;padding:10px 8px 12px;border:0;border-radius:22px;background:var(--card);box-shadow:0 5px 0 var(--line);font:inherit;color:var(--ink);cursor:pointer}
+.mz-pick svg{width:100%;max-width:120px;aspect-ratio:1}.mz-pick b{font-size:20px}.mz-pick small{font-size:14px;opacity:.8}
+.mz-prog{display:flex;gap:6px;justify-content:center;margin:4px 0 2px}.mz-prog i{width:34px;height:9px;border-radius:9px;background:var(--line)}.mz-prog i.on{background:#43a047}.mz-prog i.now{background:#ff5a4e}
+.mz-stage{position:relative;width:min(100%,62vh,560px);aspect-ratio:1;margin:0 auto 12px;border-radius:24px;background:#fffdf5;box-shadow:0 5px 0 var(--line);touch-action:none;overflow:hidden}
+.mz-stage>*{position:absolute;inset:0;width:100%;height:100%}
+.mz-stage canvas{z-index:2;touch-action:none}.mz-g{z-index:1;pointer-events:none}.mz-fx{z-index:3;pointer-events:none}
+.mz-march{animation:mzMarch 1s linear infinite}@keyframes mzMarch{to{stroke-dashoffset:-18}}
+.mz-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;padding-bottom:8px}
+.mz-lid{fill:#fffdf5;transform-box:fill-box;transform-origin:center;transform:scaleY(0)}
+.mz-bub,.mz-flame,.mz-lines,.mz-spark,.mz-smoke,.mz-win{opacity:0}
+.mz-play .mz-lid{animation:mzBlink 1.1s ease-in-out 3}@keyframes mzBlink{0%,40%,60%,100%{transform:scaleY(0)}50%{transform:scaleY(1)}}
+.mz-play .mz-bub{animation:mzPop 3s ease both}@keyframes mzPop{0%{opacity:0;transform:scale(.6)}15%,85%{opacity:1;transform:none}100%{opacity:0}}
+.mz-play.mz-blink canvas{animation:mzBob .55s ease-in-out 5}@keyframes mzBob{50%{transform:translateY(-3%) rotate(-2deg)}}
+.mz-play.mz-fly canvas,.mz-play.mz-fly .mz-fx{animation:mzFly 3s ease-in-out}@keyframes mzFly{0%,100%{transform:none}10%{transform:translateY(2%)}50%{transform:translateY(-75%)}55%{transform:translateY(-75%)}90%{transform:translateY(-4%)}}
+.mz-play .mz-flame{animation:mzFlick .18s steps(2) infinite;opacity:1}@keyframes mzFlick{50%{transform:scaleY(1.25);transform-origin:100px 156px}}
+.mz-play.mz-go canvas,.mz-play.mz-go .mz-fx{animation:mzDrive 3s ease-in-out}@keyframes mzDrive{0%,100%{transform:none}35%{transform:translateX(60%)}36%{transform:translateX(-80%)}70%{transform:translateX(0)}}
+.mz-play .mz-lines{animation:mzPop 3s ease both}
+.mz-play.mz-flap canvas{animation:mzFlap .32s ease-in-out 9;transform-origin:50% 50%}@keyframes mzFlap{50%{transform:scaleX(.55)}}
+.mz-play .mz-spark{animation:mzPop 3s ease both}
+.mz-play .mz-win{animation:mzPop 3.2s ease both}.mz-play .mz-smoke{animation:mzSmoke 3s ease-out both}@keyframes mzSmoke{0%{opacity:0;transform:translateY(10px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.mz-play canvas,.mz-play .mz-fx{animation:none!important}}

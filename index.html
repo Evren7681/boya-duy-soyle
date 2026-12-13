@@ -142,7 +142,7 @@
     </div>
   </div>
   <div class="kidsw" id="kidSw" hidden></div>
-  <div class="seg2" role="group" aria-label="Boya köşesi"><button data-sw="home" class="on" aria-current="page">🖍️ Boyama</button><button data-sw="atelier">🎨 Atölye</button><button data-sw="steps">✏️ Adım adım</button></div>
+  <div class="seg2" role="group" aria-label="Boya köşesi"><button data-sw="home" class="on" aria-current="page">🖍️ Boyama</button><button data-sw="atelier">🎨 Atölye</button><button data-sw="mtrace">✏️ Adım adım</button></div>
   <div class="agebar" id="ageBar"></div>
   <button class="ageworld" id="ageWorld" aria-label="Yaş dünyası"></button>
   <div class="buddy" id="buddy" aria-live="polite"></div>
@@ -214,7 +214,7 @@
 <!-- atölye -->
 <section class="scr" id="atelier">
   <div class="hdr"><h2>Resim atölyesi</h2></div>
-  <div class="seg2" role="group" aria-label="Boya köşesi"><button data-sw="home">🖍️ Boyama</button><button data-sw="atelier" class="on" aria-current="page">🎨 Atölye</button><button data-sw="steps">✏️ Adım adım</button></div>
+  <div class="seg2" role="group" aria-label="Boya köşesi"><button data-sw="home">🖍️ Boyama</button><button data-sw="atelier" class="on" aria-current="page">🎨 Atölye</button><button data-sw="mtrace">✏️ Adım adım</button></div>
   <p class="small atage" id="atAge"></p>
   <div class="atfav" id="atFav" hidden></div>
   <div class="tip" id="tip"></div>
@@ -376,6 +376,11 @@
   <h3 class="sec">Duygu oyunu</h3>
   <div id="fGame"></div>
   <div class="tools"><button class="btn big" id="fStart">Oyna ▸</button></div>
+</section>
+<section class="scr" id="mtrace">
+  <div class="hdr"><button class="round" data-go="home" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Adım Adım Çiz</h2></div>
+  <div class="seg2" role="group" aria-label="Boya köşesi"><button data-sw="home">🖍️ Boyama</button><button data-sw="atelier">🎨 Atölye</button><button data-sw="mtrace" class="on" aria-current="page">✏️ Adım adım</button></div>
+  <div id="mzBody"></div>
 </section>
 <section class="scr" id="dstory">
   <div class="hdr"><button class="round" data-go="tales" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Bobo ve Nehir</h2></div>

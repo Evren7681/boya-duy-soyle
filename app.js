@@ -175,11 +175,11 @@ const playMotif=i=>MOTIF[i%4].forEach((f,j)=>tone(f,j*.16,.22,'triangle',.12,0,t
 let scr='',pending=false,gateNext='parent',rec=null,songTok=0;
 const TABS=['journey','home','atelier','tales','values','listen','album'];
 // 5 sekme: Atölye "Boya" sekmesinin, Değerler "Masal" sekmesinin içinde (üstteki ikili seçiciyle)
-const NAVMAP={atelier:'home',values:'tales'};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(!b||b.classList.contains('on'))return;SFX.tap();if(b.dataset.sw==='steps'){openDraw('steps');return}show(b.dataset.sw,{tab:1})});
-const KIDS=['dstory','guess','mystory','move','journey','games','home','path','unit','tales','tale','color','fun','atelier','draw','mix','lines','gallery','listen','song','story','album','hunt','duel','num','pix','dots','values','value','feel','calm','photo'];
+const NAVMAP={mtrace:'home',atelier:'home',values:'tales'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(!b||b.classList.contains('on'))return;SFX.tap();if(b.dataset.sw==='mtrace'&&mz)mz=null;show(b.dataset.sw,{tab:1})});
+const KIDS=['mtrace','dstory','guess','mystory','move','journey','games','home','path','unit','tales','tale','color','fun','atelier','draw','mix','lines','gallery','listen','song','story','album','hunt','duel','num','pix','dots','values','value','feel','calm','photo'];
 const SUB=['draw','mix','lines','gallery','song','story','num','pix','dots'];
-const RENDER={settings:()=>{renderParent();renderSettings();renderRem()},path:()=>renderPath(),unit:()=>{if(!LS)show('path')},tales:()=>renderTales(),photo:()=>renderPhoto(),values:()=>renderValues(),feel:()=>renderFeel(),calm:()=>renderCalm(),narrate:()=>{narT=null;renderNarrate()},welcome:()=>renderWelcome(),stop:()=>renderStop(),talk:()=>renderTalk(),voice:()=>renderVoice(),home:()=>renderHome(),parent:()=>{renderParent();if(typeof pTab==='function')pTab('ozet')},album:()=>renderAlbum(),atelier:()=>renderAtelier(),listen:()=>renderListen(),gallery:()=>renderGallery(),mix:()=>renderMix(),who:()=>renderWho()};
+const RENDER={mtrace:()=>renderMtrace(),settings:()=>{renderParent();renderSettings();renderRem()},path:()=>renderPath(),unit:()=>{if(!LS)show('path')},tales:()=>renderTales(),photo:()=>renderPhoto(),values:()=>renderValues(),feel:()=>renderFeel(),calm:()=>renderCalm(),narrate:()=>{narT=null;renderNarrate()},welcome:()=>renderWelcome(),stop:()=>renderStop(),talk:()=>renderTalk(),voice:()=>renderVoice(),home:()=>renderHome(),parent:()=>{renderParent();if(typeof pTab==='function')pTab('ozet')},album:()=>renderAlbum(),atelier:()=>renderAtelier(),listen:()=>renderListen(),gallery:()=>renderGallery(),mix:()=>renderMix(),who:()=>renderWho()};
 let navStack=[];const JR={view:null,pend:null,back:false,just:null};let duo=null;const NOPUSH=['gate','welcome','register','login','setup','wiz','who','stop','night'];
 // çizim tuvalinin kenar uzunluğu: yatayda sol sütunu doldurur (styles.css .split kuralıyla aynı), dikeyde sütun genişliği
 const SPLIT_MQ=matchMedia('(orientation:landscape) and (min-width:640px)');
@@ -2842,6 +2842,91 @@ async function dsImage(){const W=900,H=300,c=document.createElement('canvas');c.
     const bg=await ld('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv.outerHTML)),dr=await ld(p.img);x.drawImage(bg,i*300+6,6,288,216);x.drawImage(dr,i*300+6,6,288,216)}
   x.fillStyle='#1d2a6b';x.font='bold 30px sans-serif';x.textAlign='center';x.fillText('Bobo and the River',W/2,H-30);x.font='24px sans-serif';x.fillText(ds.words.join(' · '),W/2,H+20);
   return c.toDataURL('image/jpeg',.85)}
+
+// =============== Adım Adım Çiz (sihirli iz) ===============
+// Her nesne 4–5 basit şekil adımıyla çizilir; o adımın şekli kesik çizgiyle parlar, çocuğun çizgisi şekle yumuşakça çekilir (3–4 yaşta daha güçlü).
+// Bitince çizim canlanır, İngilizce adı söylenir ve günlüğe kaydedilir. Yanlış uyarısı yok; her adımda "Devam" serbest.
+const MZ=[
+ {id:'cat',en:'cat',tr:'Kedi',k:'blink',say:'Meow! Meow!',steps:[
+  ['Büyük bir daire: kafası','A big circle','M60 112a40 40 0 1 0 80 0a40 40 0 1 0-80 0'],
+  ['İki üçgen kulak','Two triangle ears','M66 92L70 52L94 76M106 76L130 52L134 92'],
+  ['İki göz','Two eyes','M80 104a6 6 0 1 0 12 0a6 6 0 1 0-12 0M108 104a6 6 0 1 0 12 0a6 6 0 1 0-12 0'],
+  ['Burun ve gülen ağız','A nose and a smile','M95 118h10l-5 6zM100 124q-6 9-13 3M100 124q6 9 13 3'],
+  ['Bıyıklar','Whiskers','M56 116l24 4M56 130l24-4M144 116l-24 4M144 130l-24-4']]},
+ {id:'rocket',en:'rocket',tr:'Roket',k:'fly',say:'Three, two, one, blast off!',steps:[
+  ['Uzun bir gövde','A long body','M80 150V82q20-56 40 0v68z'],
+  ['Yuvarlak pencere','A round window','M88 96a12 12 0 1 0 24 0a12 12 0 1 0-24 0'],
+  ['İki kanat','Two wings','M80 118l-24 36h24M120 118l24 36h-24'],
+  ['Ateş','Fire','M86 154q14 36 28 0']]},
+ {id:'car',en:'car',tr:'Araba',k:'go',say:'Vroom vroom!',steps:[
+  ['Uzun bir dikdörtgen','A long rectangle','M28 104h144v30H28z'],
+  ['Tavan','The roof','M56 104l20-30h50l20 30'],
+  ['İki tekerlek','Two wheels','M48 136a16 16 0 1 0 32 0a16 16 0 1 0-32 0M120 136a16 16 0 1 0 32 0a16 16 0 1 0-32 0'],
+  ['Pencereler','Windows','M80 100l9-20h10v20zM106 100V80h16l12 20z']]},
+ {id:'butterfly',en:'butterfly',tr:'Kelebek',k:'flap',say:'Flap, flap, flap!',steps:[
+  ['Düz bir çizgi: gövdesi','A straight line','M100 64v86'],
+  ['Üst kanatlar','Top wings','M100 92C72 42 28 58 48 96C58 112 90 106 100 96M100 92C128 42 172 58 152 96C142 112 110 106 100 96'],
+  ['Alt kanatlar','Bottom wings','M100 106C72 110 54 140 74 152C90 158 98 132 100 116M100 106C128 110 146 140 126 152C110 158 102 132 100 116'],
+  ['İki anten','Two feelers','M100 66q-8-22-20-28M100 66q8-22 20-28'],
+  ['Benekler','Spots','M64 84a6 6 0 1 0 12 0a6 6 0 1 0-12 0M124 84a6 6 0 1 0 12 0a6 6 0 1 0-12 0']]},
+ {id:'house',en:'house',tr:'Ev',k:'light',say:'Welcome home!',steps:[
+  ['Bir kare: duvarlar','A square','M52 100h96v72H52z'],
+  ['Bir üçgen: çatı','A triangle roof','M40 102L100 46l60 56'],
+  ['Kapı','A door','M86 172v-38h28v38'],
+  ['Pencere','A window','M120 110h20v20h-20zM130 110v20M120 120h20'],
+  ['Baca','A chimney','M128 70V50h14v33']]}
+];
+const MZ_COL=['#1d2a6b','#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa'];
+const MZ_FX={
+ blink:'<ellipse class="mz-lid" cx="86" cy="104" rx="10" ry="10"/><ellipse class="mz-lid" cx="114" cy="104" rx="10" ry="10"/><g class="mz-bub"><path d="M140 40h52v26h-34l-8 8v-8h-10z" fill="#fff" stroke="#1d2a6b" stroke-width="3"/><text x="166" y="58" text-anchor="middle" font-size="14" font-weight="800" fill="#1d2a6b">Meow!</text></g>',
+ fly:'<path class="mz-flame" d="M86 156q14 40 28 0q-6 10-14 4q-8 6-14-4z" fill="#ff9800" stroke="#e53935" stroke-width="3"/>',
+ go:'<path class="mz-lines" d="M4 100h18M0 116h22M6 132h14" stroke="#1d2a6b" stroke-width="4" stroke-linecap="round"/>',
+ flap:'<g class="mz-spark"><path d="M30 40l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#fdd835"/><path d="M168 150l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#ff80ab"/></g>',
+ light:'<rect class="mz-win" x="121" y="111" width="18" height="18" fill="#ffd54f"/><g class="mz-smoke" fill="#cfd8dc"><circle cx="135" cy="42" r="6"/><circle cx="142" cy="30" r="8"/><circle cx="150" cy="16" r="10"/></g>'};
+let mz=null;
+function renderMtrace(){const b=$('mzBody');if(mz&&mz.on)return;
+  b.innerHTML=`<p class="mz-tip">Bir resim seç. Adım adım birlikte çizelim!</p><div class="mz-pick">${MZ.map(o=>`<button data-mz="${o.id}" aria-label="${o.tr}"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="${o.steps.map(s=>s[2]).join('')}" fill="none" stroke="#1d2a6b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b lang="en">${o.en}</b><small>${o.tr}${(P.mz||{})[o.id]?' ✓':''}</small></button>`).join('')}</div>`;
+  guide('Pick a picture to draw!','Bir resim seç, adım adım çizelim!')}
+function openMtrace(id){const o=MZ.find(x=>x.id===id);if(!o)return;const young=age()<=4;
+  mz={on:1,o,i:0,col:'#1d2a6b',young,tol:young?.13:.065,pull:young?.7:.35,need:young?.5:.68};show('mtrace',{tab:1});
+  $('mzBody').innerHTML=`<div class="mz-prog">${o.steps.map((_,j)=>`<i data-mi="${j}"></i>`).join('')}</div><p class="mz-say" id="mzSay"></p>
+   <div class="mz-stage" id="mzArt"><svg class="mz-g" id="mzG" viewBox="0 0 200 200" aria-hidden="true"></svg><canvas id="mzC" aria-label="Çizim alanı"></canvas><svg class="mz-fx" id="mzFx" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
+   <div class="mz-tools" id="mzTools">${MZ_COL.map((c,j)=>`<button class="ds-col${j?'':' sel'}" data-mcol="${c}" style="background:${c}" aria-label="renk"></button>`).join('')}<button class="btn big" id="mzNext">Devam ▸</button></div>`;
+  const c=$('mzC'),r=c.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);c.width=c.height=Math.round((r.width||300)*dpr);
+  mz.x=c.getContext('2d');mz.x.lineCap=mz.x.lineJoin='round';mz.k=c.width/200;mzStep()}
+function mzStep(){const o=mz.o,s=o.steps[mz.i];$('mzBody').querySelectorAll('[data-mi]').forEach((e,j)=>e.className=j<mz.i?'on':j===mz.i?'now':'');
+  const rm=reducedMotion();$('mzG').innerHTML=`<path id="mzPath" d="${s[2]}" fill="none" stroke="#ff5a4e" stroke-width="${mz.young?9:6}" stroke-dasharray="9 9" stroke-linecap="round" stroke-linejoin="round" opacity=".75"${rm?'':' class="mz-march"'}/>${rm?'':`<circle r="7" fill="#ffd54f" stroke="#1d2a6b" stroke-width="2"><animateMotion dur="2.6s" repeatCount="indefinite" path="${s[2]}"/></circle>`}`;
+  const p=$('mzPath'),L=p.getTotalLength(),n=Math.max(30,Math.round(L/3));mz.g=[];for(let i=0;i<=n;i++){const q=p.getPointAtLength(L*i/n);mz.g.push([q.x*mz.k,q.y*mz.k])}
+  mz.hit=new Uint8Array(mz.g.length);mz.drew=false;$('mzNext').disabled=true;$('mzNext').textContent=mz.i<o.steps.length-1?'Devam ▸':'Bitti ✓';
+  $('mzSay').innerHTML=`<b>${mz.i+1}/${o.steps.length}</b> · ${esc(s[0])}`;guide(s[1]+'!',s[0]+'!')}
+function mzSnap(p){let best=null,bd=1e18;for(const q of mz.g){const d=(q[0]-p[0])**2+(q[1]-p[1])**2;if(d<bd){bd=d;best=q}}
+  const tol=mz.tol*200*mz.k,d=Math.sqrt(bd);if(d>tol)return p;const f=mz.pull*(1-d/tol*.5);return [p[0]+(best[0]-p[0])*f,p[1]+(best[1]-p[1])*f]}
+function mzMark(p){const R=(mz.young?.075:.05)*200*mz.k,R2=R*R;for(let i=0;i<mz.g.length;i++){if(mz.hit[i])continue;const q=mz.g[i];if((q[0]-p[0])**2+(q[1]-p[1])**2<R2)mz.hit[i]=1}}
+const mzCov=()=>mz.hit.reduce((a,b)=>a+b,0)/mz.hit.length;
+function mzSeg(a,b){const x=mz.x;x.strokeStyle=mz.col;x.lineWidth=(mz.young?9:7)*mz.k*.9;x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke();mzMark(b)}
+function mzDone(auto){if(!mz||mz.busy)return;mz.busy=1;SFX.ok();if(UI.vib&&navigator.vibrate)try{navigator.vibrate(12)}catch(e){}
+  const pr=$('mzBody').querySelector(`[data-mi="${mz.i}"]`);if(pr)pr.className='on';
+  setTimeout(()=>{if(!mz)return;mz.busy=0;mz.i++;if(mz.i<mz.o.steps.length){mzStep();if(auto)toast('Harika! Sıradaki adım')}else mzFinish()},auto?650:150)}
+function mzAnimate(){const o=mz.o,a=$('mzArt');$('mzFx').innerHTML=MZ_FX[o.k]||'';a.classList.remove('mz-play');void a.offsetWidth;a.classList.add('mz-play','mz-'+o.k);
+  if(sfxOn){if(o.k==='fly')whoosh();else if(o.k==='go')vroom();else if(o.k==='blink'){tone(760,.2,.42,'sawtooth',.06,480,true);tone(820,.9,.38,'sawtooth',.05,520,true)}else magic()}
+  setTimeout(()=>{say(o.en);setTimeout(()=>say(o.say),1300)},300);setTimeout(()=>a.classList.remove('mz-play'),3400)}
+function mzFinish(){const o=mz.o;$('mzG').innerHTML='';mz.done=1;P.mz=P.mz||{};P.mz[o.id]=(P.mz[o.id]||0)+1;if(byId(o.id))learn(o.id);giveStar(1);save();
+  const t=document.createElement('canvas');t.width=t.height=360;const x=t.getContext('2d');x.fillStyle='#fffdf5';x.fillRect(0,0,360,360);x.drawImage($('mzC'),0,0,360,360);
+  try{addDiary(t.toDataURL('image/jpeg',.85),{w:o.id,mz:1})}catch(e){}
+  $('mzSay').innerHTML=`<b lang="en">${o.en}</b> · Harika çizdin! Çizimin albümüne kondu.`;
+  $('mzTools').innerHTML=`<button class="btn big" id="mzReplay">▶ Tekrar canlandır</button><button class="btn" id="mzMore">Başka çiz</button>`;mzAnimate()}
+$('mzBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.mz){SFX.tap();openMtrace(b.dataset.mz);return}
+  if(b.dataset.mcol){SFX.tap();mz.col=b.dataset.mcol;$('mzTools').querySelectorAll('.ds-col').forEach(x=>x.classList.toggle('sel',x===b));return}
+  if(b.id==='mzNext'){mzDone(false);return}
+  if(b.id==='mzReplay'){mzAnimate();return}
+  if(b.id==='mzMore'){SFX.tap();mz=null;renderMtrace()}});
+{const ptr=e=>{const c=$('mzC'),r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};let down=false,lp=null,sm=null;
+  $('mzBody').addEventListener('pointerdown',e=>{if(e.target.id!=='mzC'||!mz||mz.done||mz.busy)return;e.preventDefault();down=true;const s=mzSnap(ptr(e));lp=sm=s;try{e.target.setPointerCapture(e.pointerId)}catch(_){}mzSeg(s,[s[0]+.1,s[1]+.1]);juice(e,mz.col)});
+  $('mzBody').addEventListener('pointermove',e=>{if(!down||!mz)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+    for(const ev of (evs.length?evs:[e])){const raw=mzSnap(ptr(ev));sm=[sm[0]+(raw[0]-sm[0])*.55,sm[1]+(raw[1]-sm[1])*.55];if(Math.hypot(sm[0]-lp[0],sm[1]-lp[1])<.8)continue;mzSeg(lp,sm);lp=sm}});
+  const up=()=>{if(!down||!mz)return;down=false;mz.drew=true;$('mzNext').disabled=false;if(mzCov()>=mz.need)mzDone(true)};
+  $('mzBody').addEventListener('pointerup',up);$('mzBody').addEventListener('pointercancel',up)}
 
 // =============== Ebeveyn çizer, çocuk tahmin eder (ortak oyun) ===============
 // Uygulama ebeveyne gizlice bir kelime gösterir, ebeveyn çizer, çocuk resimlerden tahmin eder; sonra roller değişir. Süre baskısı yok.
