@@ -2738,7 +2738,7 @@ const GOAL_GO={ing:{t:'Kelime oyunu',s:'5 görevlik tur',ic:'balloon',go:()=>sta
 // sesli menü: okuyamayan çocuk için sekme adı Türkçe ve İngilizce söylenir (6 yaşa kadar)
 const TAB_V={journey:['Journey','Yolculuk'],home:['Colouring','Boyama'],atelier:['Art studio','Atölye'],tales:['Stories','Masallar'],values:['Kindness','Değerler'],listen:['Listen','Dinle'],album:['Album','Albüm'],games:['Games','Oyunlar']};
 function tabSay(t){const v=TAB_V[t];if(!v||!P||age()>6||t===scr)return;try{guide(v[0]+'!',v[1])}catch(e){}}
-// bölgeye git: alt menü yok, her yer haritadan (ve harita içi kısayollardan) açılır
+// bölgeye git: gezinme yalnız haritadan (ve harita içi kısayollardan)
 const tabGo=t=>{JR.back=false;JR.pend=null;tabSay(t);show(t,{tab:1})};
 document.addEventListener('bds-go',e=>{if(e.detail)tabGo(e.detail)});
 function fyPool(){const I=(P.ints||[]).map(k=>INTS.find(x=>x[0]===k)).filter(Boolean),th=I.flatMap(x=>x[3]);const L=agePics().filter(p=>th.includes(p.th));return L.length>=4?L:[]}
