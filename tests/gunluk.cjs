@@ -1,4 +1,4 @@
-// Günlük bağ testleri: dünkü görev sorusu, maskot dünü hatırlar, gizemli resim, sürpriz, yarının kutusu,
+// Günlük bağ testleri: dünkü görev sorusu, maskot dünü hatırlar, gizemli resim, sürpriz, yarın ne boyayalım,
 // güzel kapanış, akşam ebeveyn özeti, bahçe ve kelime çıkartmaları.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
 const SHOT=process.argv[2]||'';
@@ -56,4 +56,4 @@ const SHOT=process.argv[2]||'';
   else{const n=await p.$$eval('#stopWords button',x=>x.length);if(!n)fail('kapanışta bugünün kelimeleri yok');if(!await p.isVisible('#stopNext .bx-done'))fail('kapanışta yarının seçimi görünmüyor');await snap('8-kapanis')}
   // albüm ve ebeveyn özeti (iç işlevlere doğrudan bakmadan: albüm ekranı)
   await b.close();srv.stop();
-  if(errs.length){console.log('SORUNLAR:\n'+errs.join('\n'));process.exit(1)}console.log('Tamam: dünkü görev, dünü hatırla, gizemli resim, sürpriz, yarının kutusu, kapanış ve çıkartmalar çalışıyor.')})();
+  if(errs.length){console.log('SORUNLAR:\n'+errs.join('\n'));process.exit(1)}console.log('Tamam: dünkü görev, dünü hatırla, gizemli resim, sürpriz, yarın ne boyayalım, kapanış ve çıkartmalar çalışıyor.')})();
