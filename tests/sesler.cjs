@@ -6,7 +6,7 @@ const LIST=new Set(JSON.parse(fs.readFileSync(path.join(ROOT,'audio','ses-listes
 (async()=>{const errs=[];const fail=m=>errs.push(m);
   // 1) metin taraması: kullanıcıya görünen yerde eski arayüz kalıntısı yok
   const txt=['index.html','app.js'].map(f=>fs.readFileSync(path.join(ROOT,f),'utf8')).join('\n');
-  for(const re of [/yarın ne boyayalım/i,/alt menü/i,/Boya sekmesi/i,/sade menü/i,/kutu seç/i,/Yolculuk ekranından/i])if(re.test(txt))fail('eski arayüz metni kaldı: '+re);
+  for(const re of [/yarının kutusu/i,/alt menü/i,/Boya sekmesi/i,/sade menü/i,/kutu seç/i,/Yolculuk ekranından/i])if(re.test(txt))fail('eski arayüz metni kaldı: '+re);
   const U=await srv.start();const b=await chromium.launch();
   const start=async AGE=>{const p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>fail('JS: '+e.message));
     await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,openMtrace,applyAgeLook,save,get P(){return P}}}');r.fulfill({response:res,body:t})});
