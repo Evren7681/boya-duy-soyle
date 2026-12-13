@@ -62,7 +62,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   // 4) Masalın içine çiz + Çiz, tahmin et
   {const p=await start('5');const draw=async sel=>{const bx=await p.locator(sel).boundingBox();await p.mouse.move(bx.x+bx.width*.25,bx.y+bx.height*.6);await p.mouse.down();for(let k=0;k<=12;k++)await p.mouse.move(bx.x+bx.width*(.25+k*.04),bx.y+bx.height*(.6-Math.sin(k/12*3.14)*.2));await p.mouse.up()};
     const gl=()=>p.evaluate(()=>JSON.parse(localStorage['bds_g_'+JSON.parse(localStorage.bds_pid)]||'[]').length);
-    await p.evaluate(()=>__t.show('album',{tab:1}));await p.waitForTimeout(200);if(!await p.isVisible('#myArt .aw-empty'))fail('boş galeri duvarında yönlendirme yok');
+    await p.evaluate(()=>__t.show('album',{tab:1}));await p.waitForTimeout(200);await p.click('#albTop [data-at="art"]');await p.waitForTimeout(200);if(!await p.isVisible('#myArt .aw-empty'))fail('boş galeri duvarında yönlendirme yok');
     for(const [btn,ttl] of [['#toDstory','Bobo ve Nehir'],['#toDsSpace','Uzay'],['#toDsPicnic','Pikni']]){
       await p.evaluate(()=>__t.show('tales',{tab:1}));await p.click(btn);await p.waitForTimeout(300);if(await on(p)!=='dstory')fail(ttl+' açılmadı');
       if(!(await p.textContent('#dstory h2')).includes(ttl))fail(ttl+' başlığı yok');const g0=await gl();
