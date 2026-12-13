@@ -2049,3 +2049,29 @@ html[data-age="3"] .wm-p.armed,html[data-age="4"] .wm-p.armed{box-shadow:0 0 0 5
 .aw-sp{position:absolute;inset:0;pointer-events:none}.aw-sp i{position:absolute;font-style:normal;font-size:26px;opacity:0}
 .aw-pop.on .aw-sp i{animation:awSp 1.6s ease-out calc(var(--i)*.12s) both}@keyframes awSp{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:translateY(-30px) scale(.8)}}
 @media (prefers-reduced-motion:reduce){.aw-pop.on img,.aw-pop.on .aw-sp i{animation:none}}
+/* Bobo Baksın! */
+.bb-row{margin:8px 0 2px}
+.bb-go{display:inline-flex;align-items:center;gap:8px;background:#ffd54f;color:#1d2a6b}
+.bb-go i{font-style:normal;font-size:24px}
+.bb-go:disabled{opacity:.45}
+html.quiet .bb-go span{display:none}
+html.quiet .bb-go i{font-size:34px}
+.bb-look{position:absolute;inset:0;z-index:5;pointer-events:auto;display:flex;align-items:flex-end;justify-content:flex-start;padding:10px;background:rgba(255,255,255,.08)}
+.bb-look[hidden]{display:none}
+.bb-bobo{position:absolute;width:30%;aspect-ratio:1;left:4%;bottom:4%;filter:drop-shadow(0 4px 0 rgba(0,0,0,.12))}
+.bb-bobo svg{width:100%;height:100%}
+.bb-lens{position:absolute;right:-28%;top:-8%;font-style:normal;font-size:clamp(28px,9vw,52px)}
+.bb-look.scan .bb-bobo{animation:bbScan 1.5s ease-in-out}
+.bb-look.scan .bb-lens{animation:bbLens .5s ease-in-out 3}
+@keyframes bbScan{0%{left:4%;bottom:4%}30%{left:60%;bottom:50%}60%{left:10%;bottom:55%}100%{left:4%;bottom:4%}}
+@keyframes bbLens{50%{transform:scale(1.25) rotate(-12deg)}}
+.bb-say{display:none;position:absolute;left:36%;right:4%;bottom:18%;background:#fff;border:3px solid var(--line,#1d2a6b);border-radius:18px;padding:10px 12px;box-shadow:0 4px 0 var(--line,#1d2a6b);color:#1d2a6b}
+.bb-say b{display:block;font-size:1.05em}
+.bb-say small{display:block;opacity:.8;margin-top:2px}
+.bb-look.talk .bb-say{display:block;animation:bbPop .35s cubic-bezier(.3,1.6,.6,1)}
+.bb-look.talk .bb-bobo{animation:bbHop .6s ease-in-out 2}
+@keyframes bbPop{from{transform:scale(.6);opacity:0}}
+@keyframes bbHop{50%{transform:translateY(-8%)}}
+html.quiet .bb-say small,html.quiet .bb-say b{display:none}
+html.quiet .bb-say{display:none!important}
+@media (prefers-reduced-motion:reduce){.bb-look .bb-bobo,.bb-look .bb-lens,.bb-say{animation:none!important}}

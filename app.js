@@ -972,7 +972,7 @@ function openDraw(mode){
   const steps=mode==='steps';
   $('dwTitle').textContent=steps?'Çizim dersi':'Serbest çiz';fitTitle($('dwTitle'));
   ['stInfo','stDots','stPick','stNav','stStg','stFav'].forEach(id=>$(id).hidden=!steps);$('dwPal').classList.remove('dim');
-  $('dwMirror').hidden=steps;$('dwStampBtn').hidden=steps;$('dwHint').hidden=steps;$('dwStamps').classList.remove('on');
+  $('dwLookRow').hidden=steps;$('dwLook').disabled=true;bbHide();$('dwMirror').hidden=steps;$('dwStampBtn').hidden=steps;$('dwHint').hidden=steps;$('dwStamps').classList.remove('on');
   $('dwGuide').innerHTML='';
   renderDTools();
   if(steps){
@@ -998,7 +998,19 @@ $('dwStamps').addEventListener('click',e=>{const b=e.target.closest('button');if
 $('dwMirror').onclick=()=>{dw.mirror=(dw.mirror+1)%3;$('dwWrap').className='vis canvasw'+(dw.mirror?' m'+dw.mirror:'');SFX.tap();toast(['Ayna kapalı','Ayna: iki taraf','Ayna: dört taraf'][dw.mirror]);if(dw.mirror)say('Mirror magic!');renderDTools()};
 const pushUndo=()=>{try{dw.undo.push(dw.ctx.getImageData(0,0,dw.Pp,dw.Pp));if(dw.undo.length>8)dw.undo.shift()}catch(e){}};
 $('dwUndo').onclick=()=>{const u=dw.undo.pop();if(u){dw.ctx.putImageData(u,0,0);SFX.tap()}else SFX.no()};
-$('dwClear').onclick=()=>{pushUndo();dw.ctx.clearRect(0,0,dw.Pp,dw.Pp);SFX.tap()};
+$('dwClear').onclick=()=>{pushUndo();dw.ctx.clearRect(0,0,dw.Pp,dw.Pp);SFX.tap();$('dwLook').disabled=true;bbHide()};
+// =============== Bobo Baksın!: çizimi cihazda inceler (bobo-bak.js), sıcak bir yorum yapar; not vermez ===============
+let bbTok=0;
+function bbHide(){bbTok++;const o=$('bbLook');if(o){o.hidden=true;o.className='bb-look';o.innerHTML=''}}
+async function boboLook(){const b=$('dwLook');if(b.disabled||!window.BoboBak)return;SFX.tap();b.disabled=true;const tok=++bbTok;
+  let r;try{r=await BoboBak.analyzeDrawing($('dwC').toDataURL('image/png'))}catch(e){r=null}
+  if(tok!==bbTok)return;b.disabled=false;if(!r)return;
+  const o=$('bbLook'),bear=byId('bear')||PICS[0];o.innerHTML=`<span class="bb-bobo">${svgOf(bear)}<i class="bb-lens" aria-hidden="true">🔍</i></span><div class="bb-say" role="status"><b lang="en">${esc(r.lines.en)}</b><small>${esc(r.lines.tr)}</small></div>`;
+  paintWith(o.querySelector('.bb-bobo'),defaultFill(bear));o.hidden=false;o.className='bb-look'+(reducedMotion()?' talk':' scan');
+  boboLook.last=r;
+  setTimeout(()=>{if(tok!==bbTok)return;o.className='bb-look talk';SFX.pop&&SFX.pop();guide(r.lines.en,r.lines.tr)},reducedMotion()?0:1500)}
+$('dwLook').onclick=boboLook;
+$('bbLook').onclick=()=>bbHide();
 const mirrors=(x,y)=>{const P2=dw.Pp,a=[[x,y]];if(dw.mode==='free'&&dw.mirror>=1)a.push([P2-x,y]);if(dw.mode==='free'&&dw.mirror===2){a.push([x,P2-y]);a.push([P2-x,P2-y])}return a};
 // ---- fırçalar: kalem, pastel boya, sulu boya, parıltılı kalem (dokulu; tek katman, gecikmesiz) ----
 const BRUSHES=[{id:'pen',tr:'Kalem',en:'pen'},{id:'crayon',tr:'Pastel',en:'crayon'},{id:'water',tr:'Sulu boya',en:'watercolour'},{id:'glitter',tr:'Sihirli',en:'glitter pen'}];
@@ -1034,7 +1046,7 @@ function snapPt(p){if(!dwSnap)return p;let best=null,bd=1e9;for(const q of dwSna
 {
   const c=$('dwC');let down=false,lp=null,sm=null;
   const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*dw.Pp/r.width,(e.clientY-r.top)*dw.Pp/r.height]};
-  c.addEventListener('pointerdown',e=>{e.preventDefault();pushUndo();const p=pt(e);
+  c.addEventListener('pointerdown',e=>{e.preventDefault();pushUndo();const p=pt(e);if(dw.mode!=='steps'){$('dwLook').disabled=false;bbHide()}
     if(dw.tool==='stamp'){const img=stampImg(dw.stamp),s=dw.Pp*.24;dw.ctx.globalCompositeOperation='source-over';mirrors(...p).forEach(q=>{try{dw.ctx.drawImage(img,q[0]-s/2,q[1]-s/2,s,s)}catch(_){}});SFX.stamp();return}
     if(dw.mode==='steps')snapPrep();const s=snapPt(p);
     down=true;lp=s;sm=s;try{c.setPointerCapture(e.pointerId)}catch(_){}seg(s,[s[0]+.1,s[1]+.1])});
