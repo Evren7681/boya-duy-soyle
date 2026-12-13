@@ -26,7 +26,7 @@ const guess = t => (TR_CHARS.test(t) || TR_WORDS.test(t)) ? 'tr' : 'en';
 // 1) İçerik dosyaları: uygulamadaki gibi hepsini aynı bağlamda çalıştır, sonra yapıları gez
 const ctx = { window: {}, document: {}, navigator: {}, console };
 vm.createContext(ctx);
-const names = 'PICS TALES BOBO ACT_SONGS MOVES UNITS SONGS STORIES TALK MISSIONS VALUES PAL NUMEN NUMTR LINES HUNT_THINGS SENT_TR THEMES AGEP TIPS'.split(' ');
+const names = 'PICS TALES BOBO ACT_SONGS MOVES UNITS SONGS STORIES TALK MISSIONS VALUES PAL NUMEN NUMTR LINES HUNT_THINGS SENT_TR THEMES AGEP TIPS MASCOTS'.split(' ');
 vm.runInContext(['data.js', 'data2.js', 'data3.js', 'data4.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n;\n') +
   `\n;this.__o={${names.map(n => `${n}:typeof ${n}!=='undefined'?${n}:null`).join(',')}};`, ctx);
 const SKIP = new Set(['svg', 'd', 'id', 'c', 'color', 'fill', 'icon', 'pic', 'pics', 'p', 'cover', 'th', 'main', 'src', 'pr', 'g', 'side', 'vals', 'mascot', 'months', 'world', 'subs', 'pal', 'at', 'fam', 'word', 'changes', 'when', 'next', 'cat', 'ser', 'mv', 'unit', 'words', 'chat']);
@@ -50,12 +50,55 @@ for (const n of ctx.__o.NUMEN || []) add('en', n);
 
 // 2) app.js'teki sabit cümleler: say('…'), sayTr('…'), praise('…','…') gibi çağrılar
 const app = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
-for (const m of app.matchAll(/\b(say|sayTr|\w*[Ss]ay\w*|praise\w*|cheer\w*)\(\s*'((?:[^'\\]|\\.)+)'(?:\s*,\s*'((?:[^'\\]|\\.)+)')?/g)) {
-  for (const t of [m[2], m[3]].filter(Boolean)) {
-    const lang = m[1] === 'say' ? 'en' : m[1] === 'sayTr' ? 'tr' : guess(t);
-    add(lang, t); sentences(t).forEach(x => add(lang, x));
+const STR = `'((?:[^'\\\\]|\\\\.)+)'|"((?:[^"\\\\]|\\\\.)+)"`;
+for (const m of app.matchAll(new RegExp(`\\b(say|sayTr|\\w*[Ss]ay\\w*|praise\\w*|cheer\\w*|guide|jrBubble)\\(\\s*(?:${STR})(?:\\s*,\\s*(?:${STR}))?`, 'g'))) {
+  const a1 = (m[2] ?? m[3]), a2 = (m[4] ?? m[5]);
+  for (const [i, t] of [a1, a2].entries()) { if (!t) continue;
+    const un = t.replace(/\\(.)/g, '$1');
+    const lang = m[1] === 'say' ? 'en' : m[1] === 'sayTr' ? 'tr' : m[1] === 'guide' ? (i ? 'tr' : 'en') : m[1] === 'jrBubble' ? (i ? 'en' : 'tr') : guess(t);
+    add(lang, un); sentences(un).forEach(x => add(lang, x)); }
+}
+
+// 2b) app.js'teki yapılar: çizerek masallar, Adım Adım Çiz, Serüven Haritası, Aileyle Oyna, Sanat Duvarı.
+// Sabitler kaynak koddan aynen alınır ve uygulamanın konuşurken kurduğu cümleler burada da aynı kalıpla kurulur.
+export function grab(src, name) {
+  const at = src.indexOf(`const ${name}=`); if (at < 0) throw new Error(name + ' app.js içinde yok');
+  let i = src.indexOf('=', at) + 1, depth = 0, q = null;
+  for (; i < src.length; i++) {
+    const c = src[i];
+    if (q) { if (c === '\\') { i++; continue } if (c === q) q = null; continue }
+    if (c === "'" || c === '"' || c === '`') { q = c; continue }
+    if ('[{('.includes(c)) depth++;
+    else if (']})'.includes(c)) { depth--; if (depth === 0) return src.slice(src.indexOf('=', at) + 1, i + 1) }
+  }
+  throw new Error(name + ' kapanmadı');
+}
+const appCtx = { WM_ST: '' }; vm.createContext(appCtx);
+const A = {}; for (const n of ['DS_STOPS', 'DS_TALES', 'MZ', 'WM', 'FAMG', 'ART_COLS', 'GS_WORDS', 'JR_TALE'])
+  A[n] = vm.runInContext(`(()=>{const DS_STOPS=${n === 'DS_TALES' ? grab(app, 'DS_STOPS') : '[]'};return ${grab(app, n)}})()`, appCtx);
+const both = (en, tr) => { for (const [l, t] of [['en', en], ['tr', tr]]) if (t) { add(l, t); sentences(t).forEach(x => add(l, x)); } };
+const pic = id => (ctx.__o.PICS || []).find(p => p.id === id);
+const artWord = p => p && both(`${p.en}! What a lovely ${p.en}!`, `${p.tr}! Ne güzel çizmişsin!`);
+for (const T of Object.values(A.DS_TALES)) {
+  both(T.en, T.tr); both(T.end[1], T.end[0]); both('The end! ' + T.end[1], 'Masal bitti! ' + T.end[0]);
+  for (const st of T.stops) {
+    both(st.say[1], st.say[0]);
+    for (const c of st.ch) { const [tr, en] = st.done(c); both(en, tr); both(`Draw a ${c.w}!`, `Hadi bir ${c.tr} çiz! İstediğin gibi olabilir.`); add('en', c.w); artWord(pic(c.w)); }
   }
 }
+for (const o of A.MZ) {
+  both(o.en, o.tr); add('en', o.say); artWord(pic(o.id));
+  for (const s of o.steps) both(s[1] + '!', s[0] + '!');
+}
+for (const w of A.WM) { both(w.en, w.tr); }
+for (const g of A.FAMG) { both(g.en, g.t); }
+for (const C of A.ART_COLS) both(`${C[0][0].toUpperCase() + C[0].slice(1)}! What a lovely picture!`, `Ne güzel ${C[1]} kullanmışsın!`);
+for (const id of A.GS_WORDS) { const w = pic(id); if (w) { add('en', `Yes! It's a ${w.en}!`); add('en', `It's a ${w.en}!`); add('en', `Shh! A ${w.en}.`); } }
+for (const u of ctx.__o.UNITS || []) if (u.en) add('en', `Welcome to ${u.en}!`);
+both('What a lovely picture!', 'Ne güzel bir resim!');
+for (const v of Object.values(A.JR_TALE)) for (const t of [].concat(v)) if (typeof t === 'string') { add(guess(t), t); sentences(t).forEach(x => add(guess(t), x)); }
+for (const m of ctx.__o.MASCOTS || []) add('tr', `Merhaba! Ben ${m.name}.`);
+both('Mystery picture!', 'Merhaba! Günün gizemli resmi açıldı!');
 
 // 3) uygulamadan indirilen eksik cümle listeleri
 for (const f of args.filter(a => !a.startsWith('--'))) {

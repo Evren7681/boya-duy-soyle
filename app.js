@@ -174,7 +174,7 @@ const playMotif=i=>MOTIF[i%4].forEach((f,j)=>tone(f,j*.16,.22,'triangle',.12,0,t
 // =============== ekran yönetimi ===============
 let scr='',pending=false,gateNext='parent',rec=null,songTok=0;
 const TABS=['journey','home','atelier','tales','values','listen','album'];
-// 5 sekme: Atölye "Boya" sekmesinin, Değerler "Masal" sekmesinin içinde (üstteki ikili seçiciyle)
+// Harita bölgeleri: Atölye ve Adım adım Boyama bölgesinde, Değerler Masallar bölgesinde (üstteki ikili seçiciyle)
 const NAVMAP={mtrace:'home',atelier:'home',values:'tales'};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(!b||b.classList.contains('on'))return;SFX.tap();if(b.dataset.sw==='mtrace'&&mz)mz=null;show(b.dataset.sw,{tab:1})});
 const KIDS=['mtrace','dstory','guess','mystory','move','journey','games','home','path','unit','tales','tale','color','fun','atelier','draw','mix','lines','gallery','listen','song','story','album','hunt','duel','num','pix','dots','values','value','feel','calm','photo'];
@@ -380,7 +380,7 @@ const ageOK=p=>{const A=AP();if(p.th==='numbers')return +p.id.slice(3)<=A.maxNum
 const agePics=()=>PICS.filter(ageOK);
 const ageSubs=g=>g.subs.filter(s=>PICS.some(p=>p.th===s.id&&ageOK(p)));
 function fixTheme(){if(!PICS.some(p=>p.th===P.theme&&ageOK(p))){const s=THEMES.find(t=>PICS.some(p=>p.th===t.id&&ageOK(p)));if(s)P.theme=s.id}}
-function applyAgeLook(){try{document.documentElement.dataset.age=age();document.documentElement.classList.toggle('fullnav',!!(P&&P.fullNav))}catch(e){}}
+function applyAgeLook(){try{document.documentElement.dataset.age=age();document.documentElement.classList.toggle('fullnav',!!(P&&P.fullNav));document.documentElement.classList.toggle('quiet',age()<=4&&!(P&&P.fullNav))}catch(e){}}
 const PLURAL=new Set(['grapes','peas','socks','gloves','glasses','meatballs','crayons','fireworks','tomato slices','sunglasses','roller skates','birthday candles','trousers','scissors','blocks','cherries']);
 function sentenceOf(p){const w=p.en;if(p.th==='numbers')return{en:`This is number ${w}.`,tr:`Bu ${p.tr} sayısı.`};
   if(['family','body'].includes(p.th))return{en:`This is my ${w}.`,tr:`Bu benim ${p.tr}${p.th==='body'?'ım':'m'}.`};
@@ -2304,12 +2304,12 @@ function phFinish(){if(PH.done)return;PH.done=true;const cv=phSnap(false),t=docu
 $('phPrint').onclick=()=>{const cv=phSnap(true);const url=cv.toDataURL('image/png');const a=document.createElement('a');a.href=url;a.download='boyama-sayfasi.png';document.body.appendChild(a);a.click();a.remove();toast('Boyama sayfası indirildi; yazdırıp kağıtta da boyayabilirsiniz')};
 
 if(HARVEST){window.bdsDbg={show:x=>show(x),openTale:x=>openTale(x),paint:m=>{P.paintMode=m;save()}};window.bdsAll=()=>PICS;window.bdsSync=()=>syncNow(true);window.bdsSay=t=>say(t);window.bdsSayTr=t=>sayTr(t);window.bdsSetTheme=t=>{P.theme=t;pic=PICS.find(p=>p.th===t)};window.bdsFill=p=>defaultFill(p);window.bdsPH=()=>({n:PH.nComp,sz:PH.pix.map((p,c)=>[p.length,PH.compCl[c]]),W:PH.W,H:PH.H,labels:PH.labels.map(l=>[l.x,l.y,PH.compCl[l.c]])});}
-// =============== oyun arkadaşı: dünü hatırla, gizemli resim, yarının kutusu, sürpriz ===============
+// =============== oyun arkadaşı: dünü hatırla, gizemli resim, yarın ne boyayalım, sürpriz ===============
 const dn=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
 const budName=()=>{const M=myMascot();return M?M.name:'Bobo'};
 const budAv=el=>{if(!mascotInto(el))setAv(el,prof().av)};
 const buddy={r:null,said:-1};
-const kidN=()=>prof().name?', '+prof().name:'';
+const kidN=()=>prof().name&&!prof().auto?', '+prof().name:'';
 const grpOf=p=>GROUPS.find(g=>g.subs.some(s=>s.id===p.th));
 // dünkü (ya da en yakın önceki) oyun gününde boyanan/öğrenilen resimler
 function lastDay(){for(let i=1;i<=7;i++){const d=P.days[dkOff(i)];if(!d)continue;const ids=[...new Set([...(d.pics||[]),...(d.words||[])])].filter(id=>{const p=byId(id);return p&&ageOK(p)});if(ids.length)return{i,ids,d}}return null}
@@ -2436,7 +2436,7 @@ function renderSettings(){
   $('sGift').innerHTML=`<span style="min-width:7.5em">Sürpriz hediye</span><button data-gf="1"${P.noGift?'':' class="sel"'}>Açık</button><button data-gf="0"${P.noGift?' class="sel"':''}>Kapalı</button>`;
   segHtml('sSkip',[['gate','Ebeveyne sorsun'],['free','Çocuk serbestçe geçsin']],skipFree()?'free':'gate','sk');
   $('sSkipD').textContent=skipFree()?'Çocuk masallarda ve Bobo bölümlerinde resmi boyamadan "Boyamadan geç" ile devam edebilir.':'Çocuk "Boyamadan geç"e bastığında ebeveyn kapısı açılır; masal ancak siz onaylarsanız boyamadan devam eder.';
-  $('sNav').innerHTML=`<span style="min-width:7.5em">3–4 yaşta sade menü</span><button data-nv="1"${P.fullNav?'':' class="sel"'}>Açık</button><button data-nv="0"${P.fullNav?' class="sel"':''}>Kapalı</button>`;
+  $('sNav').innerHTML=`<span style="min-width:7.5em">3–4 yaşta yazısız ekran</span><button data-nv="1"${P.fullNav?'':' class="sel"'}>Açık</button><button data-nv="0"${P.fullNav?' class="sel"':''}>Kapalı</button>`;
   $('sCalm').innerHTML=`<span style="min-width:7.5em">Akşam sakin modu</span><button data-cm="1"${P.noCalm?'':' class="sel"'}>Açık</button><button data-cm="0"${P.noCalm?' class="sel"':''}>Kapalı</button>`;
   $('sMood').innerHTML=`<span style="min-width:7.5em">Duygu sorusu</span><button data-mdq="1"${P.noMood?'':' class="sel"'}>Açık</button><button data-mdq="0"${P.noMood?' class="sel"':''}>Kapalı</button>`;
   $('sBuddy').innerHTML=`<span style="min-width:7.5em">Oyun arkadaşı kartı</span><button data-bd="1"${P.noBuddy?'':' class="sel"'}>Açık</button><button data-bd="0"${P.noBuddy?' class="sel"':''}>Kapalı</button>`;
