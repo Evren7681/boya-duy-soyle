@@ -54,7 +54,7 @@ const gate=async p=>{const q=(await p.textContent('#gQ')).toLowerCase().split(/\
     ok(await p.evaluate(()=>!!localStorage.getItem('bds_token')),'uygulamadan kayıt olunamadı: '+await p.textContent('#rErr'));
     if(await p.isVisible('#wzBody')){await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');if(await p.$('#wzBody [data-lv]'))await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');for(let k=0;k<5&&!(await p.$('#wzBody [data-m]'));k++)await p.click('#wzBody .wz-go');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(500)}
     if(await p.isVisible('#awGo'))await p.click('#awGo');
-    await p.click('#toParent');await gate(p);
+    await p.click(await p.isVisible('#jrPar')?'#jrPar':'#toParent');await gate(p);
     ok(await p.isVisible('#accSync'),'hesap kartında "Şimdi eşitle" yok');
     if(await p.isVisible('#accSync')){await p.click('#accSync');await p.waitForTimeout(1500)}
     const lg=await call('POST','/api/login',{id:'mehmet@ornek.com',password:'parola123'});

@@ -249,7 +249,7 @@ $('suAvs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('suCancel').onclick=()=>show(P?'parent':'who');
 $('suOk').onclick=()=>{
   const name=$('suName').value.trim().slice(0,14);
-  if(suMode==='edit'){const ch=prof().age!==suAge;Object.assign(prof(),{name,age:suAge,av:suAv,lv:suLv},MSC(suAv)?{m:suAv,g:MSC(suAv).g}:{});S.set('profiles',profiles);if(ch)applyAgeLimit();SFX.ok();show('parent');return}
+  if(suMode==='edit'){const ch=prof().age!==suAge;Object.assign(prof(),{name:name||prof().name,auto:name&&name!==prof().name?0:prof().auto,age:suAge,av:suAv,lv:suLv},MSC(suAv)?{m:suAv,g:MSC(suAv).g}:{});S.set('profiles',profiles);if(ch)applyAgeLimit();SFX.ok();show('parent');return}
   profiles=profiles||[];
   if(profiles.length>=4){$('suErr').textContent='En fazla 4 profil oluşturabilirsiniz.';return}
   const id='p'+Date.now().toString(36);
@@ -282,7 +282,7 @@ function wzRender(){const st=wz.seq[wz.i],N=wz.seq.length;
   if(st===0)h=`${profiles&&profiles.length?'':'<p class="wz-hi">Merhaba! 4 kısa adımda oyuna başlıyoruz. Öğrenme planını çocuğunuz ilk oyununu oynadıktan sonra 1 dakikada kişiselleştirebilirsiniz.</p>'}<h2>Çocuğunuz kız mı, erkek mi?</h2><p>Ona uygun bir oyun arkadaşı ve karakterler seçelim.</p><div class="wz-g"><button data-g="k">${avHtml('m3k2')}<b>Kız</b></button><button data-g="e">${avHtml('m3e2')}<b>Erkek</b></button></div>`;
   else if(st===1)h=`<h2>Kaç yaşında?</h2><p>Resimler, oyunlar ve günlük süre yaşına göre ayarlanır.</p><div class="ages">${Object.entries(AGE).map(([k,a])=>`<button data-age="${k}"${+k===wz.age?' class="sel"':''}><b>${k}</b><span><strong>${a.label}</strong><br>${a.desc}</span></button>`).join('')}</div>`;
   else if(st===2)h=`<h2>İngilizcesi ne durumda?</h2><p>Okul yolu ve oyunların zorluğu buna göre ayarlanır. Sonra ayarlardan değiştirebilirsiniz.</p><div class="ages lvs">${LVL.map(([a,b],i)=>`<button data-lv="${i}"${i===wz.lv?' class="sel"':''}><b>${i+1}</b><span><strong>${a}</strong><br>${b}</span></button>`).join('')}</div>${wz.mode==='plan'?wzGo('Devam'):''}`;
-  else if(st===3)h=`<h2>Adı ne?</h2><p>Oyun arkadaşı ona adıyla seslenecek.</p><input class="name" id="wzName" maxlength="14" autocomplete="off" placeholder="${wz.g==='k'?'Örneğin Ela':'Örneğin Can'}" value="${esc(wz.name)}"><div class="tools"><button class="btn big" id="wzNext">Devam</button></div>`;
+  else if(st===3)h=`<h2>Adı ne?</h2><p>Oyun arkadaşı ona adıyla seslenecek.</p><input class="name" id="wzName" maxlength="14" autocomplete="off" placeholder="${wz.g==='k'?'Örneğin Ela':'Örneğin Can'}" value="${esc(wz.name)}"><div class="tools"><button class="btn big" id="wzNext">Devam</button><button class="btn" id="wzSkip">Atla</button></div><p class="small">İsim isteğe bağlı; sonra ebeveyn ayarlarından eklenebilir.</p>`;
   else if(st===4)h=`<h2>${wz.name?esc(wz.name)+' için':'Çocuğunuz için'} neler istiyorsunuz?</h2><p>Birden fazla seçebilirsiniz. Ana sayfa ve günlük plan buna göre hazırlanır.</p><div class="wz-cs">${GOALS.map(([id,t,s])=>wzChip('goal',id,wz.goals.includes(id),'',t,s)).join('')}</div>${wzGo('Devam',!wz.goals.length)}`;
   else if(st===5)h=`<h2>Neleri seviyor?</h2><p>Sevdiği konular öne çıkar. İsterseniz atlayabilirsiniz.</p><div class="wz-cs wz-is">${INTS.map(x=>wzChip('int',x[0],wz.ints.includes(x[0]),x[2],intLabel(x,wz.g))).join('')}</div>${wzGo(wz.ints.length?'Devam':'Atla')}`;
   else if(st===6){const rec=AGE_LIMIT[wz.age]||40;h=`<h2>Günlük süre ve hatırlatma</h2><p>Önerilen süre ${wz.age} yaş için ${rec} dakika.</p>
@@ -301,20 +301,21 @@ $('wzBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   else if(d.age){wz.age=+d.age;wz.m='';wz.lim=AGE_LIMIT[wz.age]||40;wz.i++;wzRender()}
   else if(d.lv){wz.lv=+d.lv;if(wz.mode==='plan')wzRender();else{wz.i++;wzRender()}}
   else if(b.id==='wzNext'){wz.name=$('wzName').value.trim().slice(0,14);wz.i++;wzRender()}
+  else if(b.id==='wzSkip'){wz.name='';wz.i++;wzRender()}
   else if(d.goal){wz.goals=tog(wz.goals,d.goal);wzRender()}
   else if(d.int){wz.ints=tog(wz.ints,d.int);wzRender()}
   else if(d.lim){wz.lim=+d.lim;wzRender()}
   else if(d.rem!==undefined){wz.rem=d.rem;wzRender()}
   else if(d.mic){wz.mic=d.mic==='1';wzRender()}
   else if(b.classList.contains('wz-go')){if(wz.mode==='plan'&&wz.i>=wz.seq.length-1)wzPlanSave();else{wz.i++;wzRender()}}
-  else if(d.m){wz.m=d.m;sayTr(`Merhaba${wz.name?' '+wz.name:''}! Ben ${MSC(wz.m).name}.`);wzRender()}
+  else if(d.m){wz.m=d.m;sayTr(`Merhaba${wz.name?' '+wz.name:''}! Ben ${MSC(wz.m).name}.`);wzRender();if(wz.mode!=='plan'&&wz.seq[wz.i]===8){const my=wz;setTimeout(()=>{if(wz===my&&!my.fin&&$('wzOk'))wzDone()},700)}}
   else if(b.id==='wzOk')wzDone()});
 $('wzBody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='wzName'){e.preventDefault();$('wzNext').click()}});
 $('wzBack').onclick=()=>{SFX.tap();if(wz.i>0){wz.i--;wzRender()}else if(wz.mode==='plan')show('journey');else if(profiles&&profiles.length)show(P?'parent':'who')};
-function wzDone(){profiles=profiles||[];
+function wzDone(){if(wz.fin)return;profiles=profiles||[];
   if(profiles.length>=4){$('wzErr').textContent='En fazla 4 profil oluşturabilirsiniz.';return}
-  const id='p'+Date.now().toString(36);
-  profiles.push({id,name:wz.name||('Çocuk '+(profiles.length+1)),age:wz.age,av:wz.m,g:wz.g,m:wz.m,lv:Math.max(0,wz.lv)});S.set('profiles',profiles);
+  wz.fin=1;const id='p'+Date.now().toString(36);
+  profiles.push({id,name:wz.name||('Çocuk '+(profiles.length+1)),auto:wz.name?0:1,age:wz.age,av:wz.m,g:wz.g,m:wz.m,lv:Math.max(0,wz.lv)});S.set('profiles',profiles);
   const np=blankP();np.limit=wz.lim||AGE_LIMIT[wz.age]||50;np.limitCustom=np.limit!==AGE_LIMIT[wz.age];np.goals=wz.goals.slice();np.ints=wz.ints.slice();if(wz.quick)np.planAsk=1;S.set('p_'+id,np);
   if(wz.mic!==micOn){micOn=wz.mic;S.set('mic',micOn)}
   if(wz.rem!==(UI.rem||'')){UI.rem=wz.rem;saveUI();try{remApply()}catch(e){}}
@@ -1478,7 +1479,8 @@ async function hashPw(pw,salt){try{const b=await crypto.subtle.digest('SHA-256',
 // Hesaplar yalnızca sunucu adresi (config.js → BDS_API) girildiğinde açılır. Sunucu yoksa uygulama doğrudan
 // çocuk profiliyle başlar, kayıt/giriş ekranları gösterilmez; eski yerel hesap kaydı panelden silinebilir.
 const ACCOUNTS=!!String(window.BDS_API||'').trim();
-if(!ACCOUNTS){$('wReg').hidden=true;$('wLogin').hidden=true;const g=$('wGuest');g.className='btn big';g.textContent='Başlayalım';}
+if(!ACCOUNTS){$('wReg').hidden=true;$('wLogin').hidden=true;const a=document.querySelector('.w-acc');if(a)a.hidden=true}
+{const w=$('wBobo');if(w){w.innerHTML=svgOf(byId('bear')||PICS[0]);paintWith(w,defaultFill(byId('bear')||PICS[0]))}}
 $('wReg').onclick=()=>{SFX.tap();show('register')};$('wLogin').onclick=()=>{SFX.tap();show('login')};
 $('wGuest').onclick=()=>{SFX.tap();S.set('session',false);if(profiles&&profiles.length){profiles.length>1?show('who'):(load(profiles[0].id),show('journey'))}else openSetup('new')};
 $('rLegal').onclick=()=>$('legal').classList.add('on');document.querySelectorAll('[data-legal]').forEach(b=>b.onclick=()=>$('legal').classList.add('on'));$('legalOk').onclick=()=>$('legal').classList.remove('on');
@@ -3052,14 +3054,18 @@ const WM=[
   <path d="M150 64l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#ffca28" ${WM_ST}/>`}
 ];
 function renderWorld(){const el=$('wMap');if(!el||!P)return;const last=WM.some(w=>w.id===P.wmLast)?P.wmLast:'home';
-  el.innerHTML=`<div class="wm-row">${WM.map(w=>`<button class="wm-p" data-wm="${w.id}" style="--sky:${w.sky}" aria-label="${w.tr}"><svg viewBox="0 18 180 112" aria-hidden="true">${w.svg}</svg><b>${w.tr}</b><small lang="en">${w.en}</small></button>`).join('')}<button class="wm-bobo" id="wmBobo" aria-label="Bobo">${svgOf(byId('bear')||PICS[0])}</button></div><div class="wm-corner"><button data-wc="album" aria-label="Albümüm"><span aria-hidden="true">📒</span><b>Albümüm</b></button><button data-wc="family" aria-label="Aileyle Oyna"><span aria-hidden="true">👪</span><b>Aileyle Oyna</b></button></div>`;
+  el.innerHTML=`<div class="wm-row">${WM.map(w=>`<button class="wm-p" data-wm="${w.id}" style="--sky:${w.sky}" aria-label="${w.tr}"><svg viewBox="0 18 180 112" aria-hidden="true">${w.svg}</svg><b>${w.tr}</b><small lang="en">${w.en}</small></button>`).join('')}<button class="wm-bobo" id="wmBobo" aria-label="Bobo">${svgOf(byId('bear')||PICS[0])}</button></div>`;
   {const b=$('wmBobo');paintWith(b,defaultFill(byId('bear')||PICS[0]))}
   requestAnimationFrame(()=>wmPlace(last,false))}
 function wmPlace(id,anim){const el=$('wMap'),b=$('wmBobo'),t=el&&el.querySelector(`[data-wm="${id}"]`);if(!b||!t)return;
   b.classList.toggle('hop',!!anim);b.style.transform=`translate(${t.offsetLeft+t.offsetWidth-52}px,${t.offsetTop+6}px)`;if(!anim)hCenter(el.querySelector('.wm-row'),t)}
-$('wMap').addEventListener('click',e=>{const c=e.target.closest('[data-wc]');if(c){SFX.tap();if(c.dataset.wc==='album'){guide('My album','Albümüm');show('album',{tab:1})}else openFamily();return}
-  const t=e.target.closest('[data-wm]');if(!t)return;const w=WM.find(x=>x.id===t.dataset.wm);SFX.tap();
-  if(t.classList.contains('go'))return;t.classList.add('go');P.wmLast=w.id;save();wmPlace(w.id,true);try{guide(w.en,w.tr)}catch(x){}
+$('jrAlb').onclick=()=>{SFX.tap();guide('My album','Albümüm');show('album',{tab:1})};$('jrFamily').onclick=()=>{SFX.tap();openFamily()};
+const young=()=>age()<=4;
+$('wMap').addEventListener('click',e=>{const t=e.target.closest('[data-wm]');if(!t)return;const w=WM.find(x=>x.id===t.dataset.wm);SFX.tap();
+  if(t.classList.contains('go'))return;
+  // 3–4 yaş: ilk dokunuş bölgenin adını söyler (yanlış dokunma affedilir), ikinci dokunuş açar
+  if(young()&&!t.classList.contains('armed')){$('wMap').querySelectorAll('.armed').forEach(x=>x.classList.remove('armed'));t.classList.add('armed');wmPlace(w.id,true);try{guide(w.en,w.tr)}catch(x){}clearTimeout(t._ar);t._ar=setTimeout(()=>t.classList.remove('armed'),5000);return}
+  t.classList.remove('armed');t.classList.add('go');P.wmLast=w.id;save();wmPlace(w.id,true);try{guide(w.en,w.tr)}catch(x){}
   setTimeout(()=>{t.classList.remove('go');show(w.id,{tab:1})},650)});
 // Aileyle Oyna: ebeveynle birlikte oynanan oyunlar tek bir resimli köşede (ana ekranda metin kalabalığı yok)
 const FAMG=[{k:'talk',b:'toTalk',ic:'💬',t:'Konuşalım',en:"Let's talk"},{k:'voice',b:'toVoice',ic:'🎙️',t:'Sesli karne',en:'My voice'},{k:'hunt',b:'toHunt',ic:'🔍',t:'Ev avı',en:'Home hunt'},{k:'duel',b:'toDuel',ic:'🤝',t:'Birlikte oyna',en:'Play together'},{k:'guess',b:'toGuess',ic:'✏️',t:'Çiz, tahmin et',en:'Draw and guess'}];
@@ -3073,7 +3079,7 @@ function renderPlanAsk(){const el=$('jrPlan');if(!el)return;const on=!!(P.planAs
   if(on)el.innerHTML=`<span class="jp-i" aria-hidden="true">👪</span><span class="jp-t"><b>Ebeveyn için: 1 dakika</b><small>Hedef, sevdiği konular ve günlük süreyle öğrenme planını kişiselleştirin.</small></span><button class="btn sm" id="jpGo">Başla</button><button class="link jp-x" id="jpX" aria-label="Daha sonra">✕</button>`}
 $('jrPlan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SFX.tap();if(b.id==='jpX'){P.planSnz=dk();save();renderPlanAsk()}else if(b.id==='jpGo')openGate(()=>openPlanWiz(),'Öğrenme planını bir ebeveyn hazırlasın.')});
 function renderJourney(){if(!P)return;applyAgeLook();JR.back=false;JR.pend=null;const L=UL(),ci=jrIdx(),u=L[ci];JR.view=ci;const O=jrOrder(ci);
-  const p=prof();setAv($('jrAv'),p.av);$('jrName').textContent=p.name||'Merhaba!';$('jrStars').textContent=P.stars;
+  const p=prof();setAv($('jrAv'),p.av);$('jrName').textContent=(p.auto?'':p.name)||'Merhaba!';$('jrStars').textContent=P.stars;
   $('jrNo').textContent=`Bölüm ${ci+1} / ${L.length}`;$('jrEn').textContent=u.en;$('jrTr').textContent=u.tr;
   $('jrPrev').disabled=ci===0;$('jrNext').disabled=ci>=L.length-1;
   $('jrNext').classList.toggle('lk',ci<L.length-1&&!jrOpenCh(L,ci+1));
@@ -3111,7 +3117,7 @@ function renderJourney(){if(!P)return;applyAgeLook();JR.back=false;JR.pend=null;
   if(!spoke)try{buddyHello()}catch(e){}
   if(!spoke)setTimeout(moodAsk,600)
 }
-function jrBubble(tr,en){const b=$('jrSay');if(!b)return;b.innerHTML=`<b>${esc(budName())}</b>${esc(tr)}`;b.hidden=false;guide(en,tr);clearTimeout(jrBubble.t);jrBubble.t=setTimeout(()=>{if($('jrSay'))$('jrSay').hidden=true},9000)}
+function jrBubble(tr,en){const b=$('jrSay');if(!b)return;jrBubble.last=[en,tr];b.innerHTML=`<b>${esc(budName())}</b><span class="jr-st">${esc(tr)}</span><button class="jr-hear" data-hear="1" aria-label="Dinle">🔊</button>`;b.hidden=false;guide(en,tr);clearTimeout(jrBubble.t);jrBubble.t=setTimeout(()=>{if($('jrSay'))$('jrSay').hidden=true},9000)}
 // =============== yıldızlarla dünyayı süsle ===============
 const DECO=[['flower','flower','çiçek',3,'<circle cx="24" cy="18" r="6" fill="#ffd84d"/><g fill="#ff7aa8" stroke="#1d2a6b" stroke-width="2"><circle cx="24" cy="8" r="6"/><circle cx="34" cy="16" r="6"/><circle cx="30" cy="27" r="6"/><circle cx="18" cy="27" r="6"/><circle cx="14" cy="16" r="6"/></g><circle cx="24" cy="18" r="5" fill="#ffd84d" stroke="#1d2a6b" stroke-width="2"/><path d="M24 30v16" stroke="#2e7d32" stroke-width="3"/>'],
   ['tree','tree','ağaç',5,'<path d="M24 30v16" stroke="#6d4c41" stroke-width="6"/><circle cx="24" cy="20" r="15" fill="#66bb6a" stroke="#1d2a6b" stroke-width="2.5"/><circle cx="18" cy="16" r="3" fill="#e53935"/><circle cx="29" cy="23" r="3" fill="#e53935"/>'],
@@ -3216,8 +3222,8 @@ $('jrNext').onclick=()=>{const L=UL();if(JR.view>=L.length-1)return;if(!jrOpenCh
 $('jrDots').addEventListener('click',e=>{const b=e.target.closest('[data-jc]');if(!b)return;const L=UL(),i=+b.dataset.jc;if(!jrOpenCh(L,i)){SFX.no();toast('Bu bölüm henüz kilitli');return}SFX.tap();JR.view=i;renderJourney()});
 $('jrMe').onclick=()=>{SFX.tap();show('who')};
 $('jrPar').onclick=()=>openGate('parent');
-$('jrFind').onclick=()=>{SFX.tap();show('home',{tab:1});setTimeout(()=>{const q=$('picQ');q.scrollIntoView({block:'center'});q.focus()},250)};
 $('jrHw').onclick=()=>$('hwCard').click();
+document.addEventListener('click',e=>{const h=e.target.closest('#jrSay [data-hear]');if(h&&jrBubble.last){SFX.tap();guide(...jrBubble.last);return}if(e.target.closest('#jrChHear')){SFX.tap();const L=UL(),u=L[JR.view==null?jrIdx():JR.view];if(u)guide(u.en,u.tr)}});
 $('jrToday').onclick=()=>{const id=$('jrToday').dataset.ep;if(id){SFX.tap();openTale(id)}};
 $('jrDlg').addEventListener('click',e=>{if(e.target.id==='jrDlg'){$('jrDlg').classList.remove('on');renderJourney()}});
 // ---- adım adım çizim dersi: Bak → Birlikte çiz → Kendin boya; seçtiklerim (favoriler) ----

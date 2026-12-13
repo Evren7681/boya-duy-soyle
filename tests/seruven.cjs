@@ -9,6 +9,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const on=p=>p.evaluate(()=>document.querySelector('.scr.on').id);
   // 1) Serüven haritası
   {const p=await start('5');
+    {const ic=await p.$$eval('.jr-top button:not([hidden])',x=>x.filter(b=>b.offsetParent).map(b=>b.id));if(ic.join()!=='jrMe,jrAlb,jrFamily,jrPar')fail('üst barda yalnız Albümüm/Aileyle Oyna/Ebeveyn olmalı: '+ic)}
+    if(!/\d/.test(await p.textContent('#jrAlb .jr-badge')))fail('yıldız rozeti Albümüm ikonunda yok');
     const rg=await p.$$eval('#wMap [data-wm]',x=>x.map(b=>b.dataset.wm));if(rg.join()!=='tales,home,values,games')fail('haritada 4 bölge yok: '+rg);
     if(!await p.isVisible('#wmBobo'))fail('haritada Bobo yok');
     const top=await p.evaluate(()=>document.querySelector('#jrMap .jn.now').getBoundingClientRect().bottom);if(top>844-90)fail('telefonda ilk durak ekranın altında kalıyor: '+top);
@@ -18,7 +20,12 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   {const p=await start('3',{width:1180,height:820});
     if(await p.isVisible('#nav'))fail('3 yaşta alt menü görünüyor');
     if(await p.evaluate(()=>getComputedStyle(document.body).paddingLeft)!=='0px')fail('3 yaşta tablette boş sol boşluk var');
-    await p.click('#wMap [data-wm="home"]');await p.waitForTimeout(900);if(await on(p)!=='home')fail('3 yaşta haritadan Boya açılmadı');
+    await p.click('#wMap [data-wm="home"]');await p.waitForTimeout(300);if(await on(p)!=='journey')fail('3 yaşta ilk dokunuş bölgeyi hemen açtı (önce adını söylemeli)');
+    if(!await p.$('#wMap [data-wm="home"].armed'))fail('3 yaşta ilk dokunuş bölgeyi işaretlemedi');
+    await p.click('#wMap [data-wm="home"]');await p.waitForTimeout(900);if(await on(p)!=='home')fail('3 yaşta ikinci dokunuşta Boya açılmadı');
+    await p.evaluate(()=>__t.show('journey',{tab:1}));await p.waitForTimeout(200);
+    const vis=await p.evaluate(()=>['#jrName','.wm-p b','#jrEn','#jrTr'].filter(q=>{const e=document.querySelector(q);return e&&e.offsetParent&&e.textContent.trim()}));if(vis.length)fail('3 yaşta okunacak yazı görünüyor: '+vis);
+    if(!await p.isVisible('#jrChHear'))fail('3 yaşta bölümü dinle (🔊) yok');
     await p.close()}
   // 2) Dokunsal keyif + sakin teknoloji + ücret kancası
   {const p=await start('5');
@@ -35,7 +42,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.evaluate(()=>__t.openHunt());await p.waitForTimeout(1500);const o1=await p.evaluate(()=>document.getElementById('hnRing').style.strokeDashoffset);await p.waitForTimeout(2200);
     if(o1!==await p.evaluate(()=>document.getElementById('hnRing').style.strokeDashoffset))fail('ev avında geri sayım var');
     await p.evaluate(()=>__t.show('journey',{tab:1}));await p.waitForTimeout(300);
-    await p.dispatchEvent('#jrFind','pointerup');if(!await p.evaluate(()=>document.getElementById('jrFind').classList.contains('pp')))fail('düğmede yaylanma yok');
+    await p.dispatchEvent('#jrFamily','pointerup');if(!await p.evaluate(()=>document.getElementById('jrFamily').classList.contains('pp')))fail('düğmede yaylanma yok');
     await p.click('#wmBobo');await p.waitForTimeout(80);if(!await p.evaluate(()=>document.getElementById('wmBobo').classList.contains('wig')))fail('Bobo dokununca tepki vermiyor');
     await p.close()}
   // 3) Çizim kalitesi: dokulu fırçalar, sihirli iz, canlanan çizim
@@ -70,7 +77,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(!(await p.evaluate(()=>document.getElementById('awDs').className.includes('act-')&&!!document.querySelector('#awDs .ds-drw'))))fail('yeniden oynatmada çizim/canlanma yok');
     await p.click('#awX');
     if(!(await p.evaluate(()=>['boat','star','cake'].every(w=>__t.P.learned.includes(w)))))fail('masaldaki kelimeler öğrenilenlere eklenmedi');
-    await p.evaluate(()=>__t.show('journey',{tab:1}));await p.click('#wMap [data-wc="family"]');await p.waitForTimeout(200);
+    await p.evaluate(()=>__t.show('journey',{tab:1}));await p.click('#jrFamily');await p.waitForTimeout(200);
     if(await p.$$eval('#jrBox [data-fg]',x=>x.length)<4)fail('Aileyle Oyna penceresinde oyunlar yok');
     if(await p.isVisible('#toGuess'))fail('ana ekranda aile metin kartları hâlâ görünüyor');
     await p.click('#jrBox [data-fg="guess"]');await p.waitForTimeout(200);if(await on(p)!=='guess')fail('Çiz, tahmin et açılmadı');

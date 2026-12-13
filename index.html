@@ -22,13 +22,11 @@
     <h1>Boya · Duy · Söyle</h1>
     <p class="lead">3–7 yaş için boyarken, çizerken ve oynarken İngilizce</p>
   </div>
-  <ul class="vals">
-    <li><b>Kavgasız ekran süresi</b><span>Süre dolmadan uyarır, vedalaşır, çocuğa ekran dışı bir görev verir.</span></li>
-    <li><b>Sesini duyacağınız ilerleme</b><span>Haftalık sesli karne: ilk haftayla bugünü yan yana dinleyin.</span></li>
-    <li><b>İngilizce bilmeseniz de birlikte</b><span>Her gün Türkçe okunuşlu 3 kelime ve 1 soru.</span></li>
-  </ul>
-  <div class="tools col"><button class="btn big" id="wReg">Ücretsiz kayıt ol</button><button class="btn" id="wLogin">Giriş yap</button><button class="link" id="wGuest">Kayıt olmadan dene</button></div>
-  <p class="small" style="text-align:center">Reklam yok · Çocuk verisi telefonda kalır · <button class="link" data-legal>Gizlilik</button></p>
+  <div class="w-bobo" id="wBobo" aria-hidden="true"></div>
+  <div class="tools col w-main"><button class="btn big w-go" id="wGuest"><span>Hemen Başla</span><small>Kayıtsız dene · 15 saniyede oyunda</small></button></div>
+  <p class="w-trust">Reklam yok · Satın alma yok · Veriler telefonda kalır</p>
+  <div class="w-acc"><p><button class="link" id="wReg">Ebeveyn hesabı oluştur</button> · <button class="link" id="wLogin">Giriş yap</button></p><small>İsteğe bağlı: yedekleme ve cihazlar arası eşitleme için.</small></div>
+  <p class="small" style="text-align:center"><button class="link" data-legal>Gizlilik</button></p>
 </section>
 
 <section class="scr" id="register">
@@ -109,16 +107,16 @@
 <section class="scr" id="journey">
   <div class="jr-top">
     <button class="jr-me" id="jrMe" aria-label="Kim oynuyor?"><span class="av" id="jrAv"></span><b id="jrName"></b></button>
-    <button class="jr-bobo" id="jrToday" hidden></button>
-    <span class="jr-streak" id="jrStreak" hidden></span>
-    <span class="stars" aria-label="toplanan yıldız"><i>★</i> <span id="jrStars">0</span></span>
-    <button class="lock" id="jrFind" aria-label="Resim ara"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg></button>
-    <button class="lock" id="jrPar" aria-label="Ebeveyn paneli"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></button>
+    <span class="jr-sp"></span>
+    <button class="jr-ic" id="jrAlb" aria-label="Albümüm"><span aria-hidden="true">📒</span><i class="jr-badge" aria-label="toplanan yıldız">★<span id="jrStars">0</span></i></button>
+    <button class="jr-ic" id="jrFamily" aria-label="Aileyle Oyna"><span aria-hidden="true">👨‍👩‍👧</span></button>
+    <button class="lock jr-ic" id="jrPar" aria-label="Ebeveyn alanı"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></button>
   </div>
   <nav class="wmap" id="wMap" aria-label="Bobo'nun serüven haritası"></nav>
+  <div class="jr-sub"><button class="jr-bobo" id="jrToday" hidden></button><span class="jr-streak" id="jrStreak" hidden></span></div>
   <div class="jr-ch">
     <button class="round" id="jrPrev" aria-label="Önceki bölüm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="jr-t"><small id="jrNo"></small><b lang="en" id="jrEn"></b><span id="jrTr"></span><div class="jr-prog" id="jrProg"></div></div>
+    <div class="jr-t"><button class="jr-hear" id="jrChHear" aria-label="Bölümü dinle">🔊</button><small id="jrNo"></small><b lang="en" id="jrEn"></b><span id="jrTr"></span><div class="jr-prog" id="jrProg"></div></div>
     <button class="round" id="jrNext" aria-label="Sonraki bölüm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <button class="hwcard jr-hw" id="jrHw" hidden></button>
