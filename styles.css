@@ -1739,3 +1739,49 @@ button,label.btn{transition-property:scale,transform,box-shadow,background-color
 .pjr-r small{opacity:.85}
 .gn-full{background:#fff3e0;color:#7a3e00;border-radius:14px;padding:8px 12px;margin:0 0 10px;font-size:15px}
 @media (prefers-reduced-motion:reduce){.jr-crit,.jr-crit svg,.jr-bobo{animation:none}.jr-crit{left:auto;right:calc(8% + var(--i) * 22%)}}
+
+/* Tur 5 A: hatasız öğrenme, süreç övgüsü, nefes */
+.ruled{opacity:.32;filter:grayscale(.7);pointer-events:none;transition:opacity .5s,filter .5s}
+.d-pr{margin:0 0 4px;font-weight:700;color:var(--acc-ink);font-size:17px}
+.breathe{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0 10px}
+.breathe i{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,#b3e5fc,#4fc3f7);box-shadow:0 0 0 6px rgba(79,195,247,.25);transform:scale(.6);transition:transform 3.4s ease-in-out}
+.breathe.in i{transform:scale(1.15)}
+.breathe span{font-weight:700;font-size:17px}
+.jr-streak small{font-size:11px;opacity:.7;margin-left:1px}
+@media (prefers-reduced-motion:reduce){.breathe i{transition:none}}
+
+/* Tur 5 B: duygu sorusu, sofra kartı */
+.md-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:10px;margin:14px 0}
+.md-opts button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:18px;background:var(--soft);box-shadow:0 4px 0 var(--line);font:inherit}
+.md-opts span{font-size:40px;line-height:1}
+.md-big{font-size:64px;line-height:1;margin:10px 0}
+.md-say{font-size:18px;font-weight:700;margin:6px 0 12px}
+.sof-w{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.sof-w button{display:flex;flex-direction:column;align-items:flex-start;padding:6px 12px;border-radius:14px;background:var(--soft);font:inherit;box-shadow:0 3px 0 var(--line)}
+.sof-w small{opacity:.75}
+.sof-q{margin:6px 0;font-size:15px}
+.sof-md{display:flex;gap:6px;font-size:20px;margin-top:6px}
+
+/* Tur 5 C: süsler, ailecek görev, akşam sakin modu */
+.jr-dc{position:absolute;width:52px;height:52px;transform:translate(-50%,-50%);z-index:1;background:none;border:0;padding:0}
+.jr-dc svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 0 rgba(29,42,107,.2))}
+.jr-dc.pop{animation:dcPop .7s cubic-bezier(.3,1.6,.5,1)}
+.jr-dc.hop svg{animation:jnPop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes dcPop{0%{transform:translate(-50%,-50%) scale(0)}100%{transform:translate(-50%,-50%) scale(1)}}
+.jr-dbtn{position:absolute;left:10px;bottom:10px;z-index:3;display:flex;align-items:center;gap:4px;background:var(--card);border-radius:999px;padding:6px 12px 6px 8px;box-shadow:0 4px 0 var(--line);font:inherit;font-size:14px;color:var(--acc-ink)}
+.jr-dbtn svg{width:22px;height:22px}
+.dc-shop{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.dc-shop button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:16px;background:var(--soft);box-shadow:0 4px 0 var(--line);font:inherit}
+.dc-shop button svg{width:48px;height:48px}
+.dc-shop button i{font-style:normal;font-weight:700;color:#b26a00}
+.dc-shop button:disabled{opacity:.45}
+.jr-fam{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:20px;padding:10px 12px;margin:10px 0 0;box-shadow:0 4px 0 var(--line)}
+.jr-fam .jf-i{width:46px;height:46px;flex:none}.jr-fam .jf-i svg{width:100%;height:100%}
+.jr-fam div{flex:1;min-width:0}
+.jr-fam small{font-weight:700;color:var(--acc-ink)}
+.jr-fam p{margin:2px 0 0;font-size:15px;cursor:pointer}
+body.calm .jr-map>.tbg{filter:grayscale(var(--gs,0)) saturate(.7) brightness(.88)}
+body.calm .jr-map::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,40,110,.22),rgba(40,40,110,.08));pointer-events:none;z-index:0;border-radius:inherit}
+body.calm .jr-crit,body.calm .jr-crit svg,body.calm .jr-mas,body.calm .jr-bobo{animation-duration:6s}
+@media (orientation:landscape) and (max-height:520px){.jr-fam{display:none}.jr-dbtn b{display:none}.jr-dbtn{padding:6px}}
+@media (prefers-reduced-motion:reduce){.jr-dc.pop,.jr-dc.hop{animation:none}}
