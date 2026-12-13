@@ -1792,8 +1792,8 @@ body.calm .jr-crit,body.calm .jr-crit svg,body.calm .jr-mas,body.calm .jr-bobo{a
 .bak-c{border:3px dashed #f9a825}
 
 /* Tur 6 B: sade menü, masal hatırlama, Bobo diyor ki */
-html[data-age="3"]:not(.fullnav) .nav [data-tab="atelier"],html[data-age="3"]:not(.fullnav) .nav [data-tab="values"],html[data-age="3"]:not(.fullnav) .nav [data-tab="album"],
-html[data-age="4"]:not(.fullnav) .nav [data-tab="atelier"],html[data-age="4"]:not(.fullnav) .nav [data-tab="values"],html[data-age="4"]:not(.fullnav) .nav [data-tab="album"]{display:none}
+.nav [data-tab="atelier"],.nav [data-tab="values"],
+html[data-age="3"]:not(.fullnav) .nav [data-tab="album"],html[data-age="4"]:not(.fullnav) .nav [data-tab="album"]{display:none}
 .jr-more{display:none;gap:8px;margin:10px 0 0;overflow-x:auto}
 html[data-age="3"]:not(.fullnav) .jr-more,html[data-age="4"]:not(.fullnav) .jr-more{display:flex}
 .jr-more button{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border-radius:18px;padding:8px 12px;box-shadow:0 4px 0 var(--line);font:inherit;font-size:13px;font-weight:700;color:var(--acc-ink)}
@@ -1840,3 +1840,17 @@ html[data-age="3"]:not(.fullnav) .jr-more,html[data-age="4"]:not(.fullnav) .jr-m
 .ms-scene svg{width:100%;height:auto;animation:jnPop .6s cubic-bezier(.3,1.6,.5,1)}
 .ms-en{font-size:24px;font-weight:800;text-align:center;margin:14px 0 4px}
 .ms-tr{text-align:center;margin:0;opacity:.8}
+/* Tur 7 A1: ebeveyn plan daveti */
+.jr-plan{display:flex;align-items:center;gap:10px;margin:8px 12px;padding:10px 12px;border-radius:18px;background:light-dark(#fff8e1,#2b2a4a);border:2px dashed light-dark(#f0b400,#8c7a3a)}
+.jr-plan[hidden]{display:none}
+.jr-plan .jp-i{font-size:26px}.jr-plan .jp-t{flex:1;min-width:0}.jr-plan b{display:block;font-size:15px}.jr-plan small{display:block;font-size:13px;line-height:1.3;opacity:.85}
+.jr-plan .jp-x{font-size:18px;padding:6px;min-width:36px;min-height:36px}
+/* Tur 7 A2: sekme içi ikili seçici (Boyama|Atölye, Masallar|Değerler) */
+.seg2{display:flex;gap:4px;margin:6px 12px 10px;padding:4px;border-radius:999px;background:light-dark(#e6eefc,#262a55)}
+.seg2 button{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;font:inherit;font-weight:800;font-size:16px;color:light-dark(#1d2a6b,#dfe3ff);cursor:pointer}
+.seg2 button.on{background:light-dark(#fff,#3b4190);box-shadow:0 2px 0 light-dark(#c9d6f2,#14163a)}
+/* Tur 7 A3: albümde 6'lık hedef */
+.alb-6{display:flex;gap:6px;margin-top:6px}
+.alb-6 i{width:30px;height:30px;border-radius:50%;border:2.5px dashed light-dark(#9aa6d6,#6a70b0);display:grid;place-items:center;font-style:normal;font-size:16px;color:#fff}
+.alb-6 i.on{border:2.5px solid light-dark(#e0a800,#ffd54f);background:light-dark(#ffc928,#c99a00);color:light-dark(#7a4b00,#fff8e1)}
+.alb-lv{color:light-dark(#2e7d32,#a5d6a7);font-weight:700}

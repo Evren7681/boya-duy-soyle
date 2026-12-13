@@ -7,7 +7,15 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   const on=()=>p.$eval('section.scr.on',e=>e.id);
   const gate=async()=>{const q=(await p.textContent('#gQ')).toLowerCase().split(/\s+/);for(const d of String(W[q[0]]*W[q[2]]))await p.click(`#gPad button[data-n="${d}"]`);await p.click('#gOk');await p.waitForTimeout(400)};
   await p.goto(U);await p.click('#wGuest');await snap('s0-cinsiyet');
-  await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');
+  await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');if(await p.$('#wzBody [data-lv]'))await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');
+  // önce oyna: hedef/ilgi/süre soruları ilk kurulumda yok
+  if(await p.$('#wzBody [data-goal]'))fail('önce oyna: hedef sorusu ilk kurulumda sorulmamalı');
+  await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(500);if(await p.isVisible('#awGo'))await p.click('#awGo');
+  if(await p.isVisible('#jrPlan'))fail('plan daveti oynamadan çıktı');
+  await p.evaluate(()=>{const P=__t.P();const k=Object.keys(P.days).sort().pop()||new Date().toISOString().slice(0,10);P.days[k]=Object.assign(P.days[k]||{sec:30,words:[]},{col:1});__t.show('home');__t.show('journey')});await p.waitForTimeout(300);
+  if(!await p.isVisible('#jrPlan'))fail('ilk oyundan sonra ebeveyn plan daveti çıkmadı');else{await p.click('#jpGo');await gate();await p.waitForTimeout(300);
+  // seviye
+  await p.click('#wzBody [data-lv="1"]');await p.click('#wzBody .wz-go');
   // hedefler
   if((await p.$$('#wzBody [data-goal]')).length!==6)fail('hedef seçenekleri eksik');
   await p.click('#wzBody [data-goal="harf"]');await p.click('#wzBody [data-goal="masal"]');await snap('s1-hedef');await p.click('#wzBody .wz-go');
@@ -18,8 +26,9 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   // süre
   await p.click('#wzBody [data-lim="30"]');await p.click('#wzBody [data-rem="18:30"]');await snap('s3-sure');await p.click('#wzBody .wz-go');
   // plan
-  const pl=await p.textContent('#wzBody');if(!/Günde 30 dakika/.test(pl)||!/Harfler ve sayılar/.test(pl)||!/Reklam yok/.test(pl))fail('plan özeti eksik');await snap('s4-plan');await p.click('#wzBody .wz-go');
-  await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(500);if(await p.isVisible('#awGo'))await p.click('#awGo');
+  const pl=await p.textContent('#wzBody');if(!/Günde 30 dakika/.test(pl)||!/Harfler ve sayılar/.test(pl)||!/Reklam yok/.test(pl))fail('plan özeti eksik');await snap('s4-plan');await p.click('#wzBody .wz-go');await p.waitForTimeout(300);
+  if(await on()!=='journey')fail('plan kaydedilince yolculuğa dönmedi');if(await p.isVisible('#jrPlan'))fail('plan daveti kaydedildikten sonra kalktı mı: hayır');
+  if((await p.evaluate(()=>JSON.parse(localStorage.bds_profiles)[0].lv))!==1)fail('plan sihirbazında seviye kaydedilmedi')}
   await p.waitForTimeout(250);await p.evaluate(()=>{if(document.querySelector('#journey.on'))document.querySelector('[data-tab=home]').click()});
   const st=await p.evaluate(()=>{const P=__t.P();return {l:P.limit,g:P.goals,i:P.ints}});
   if(st.l!==30||!st.g.includes('harf')||!st.i.includes('dino'))fail('sihirbaz seçimleri kaydedilmedi: '+JSON.stringify(st));

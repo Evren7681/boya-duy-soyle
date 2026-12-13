@@ -22,7 +22,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
       return [...document.querySelectorAll(sel)].filter(e=>e.offsetParent&&e.textContent.trim()).filter(e=>{const a=L(getComputedStyle(e).color),c=L(bg(e));return (Math.max(a,c)+.05)/(Math.min(a,c)+.05)<3}).map(e=>e.tagName+'.'+e.className+' "'+e.textContent.trim().slice(0,20)+'"')},sel);
     await p.goto(U);await p.click('#wGuest');
     let lc=await lowContrast('#wzBody b,#wzBody small,#wzBody span');if(lc.length)fail('koyu mod sihirbaz (cinsiyet) okunmuyor: '+lc.join(' | '));
-    await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');
+    await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');if(await p.$('#wzBody [data-lv]'))await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');
     lc=await lowContrast('#wzBody b,#wzBody small');if(lc.length)fail('koyu mod sihirbaz (hedefler) okunmuyor: '+lc.join(' | '));
     for(let k=0;k<6&&!(await p.$('#wzBody [data-m]'));k++){lc=await lowContrast('#wzBody b,#wzBody small,#wzBody li span,.wz-why');if(lc.length){fail('koyu mod sihirbaz adım '+k+': '+lc.join(' | '));break}await p.click('#wzBody .wz-go')}
     await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');

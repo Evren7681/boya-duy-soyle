@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();p.on('pageerror',e=>fail('JS: '+e.message));
   await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,jrHit,openLesson,stPaint,addDiary,famCardMake,UL};}');r.fulfill({response:res,body:t})});
   const on=()=>p.evaluate(()=>document.querySelector('.scr.on').id);
-  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');
+  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');if(await p.$('#wzBody [data-lv]'))await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');
   for(let k=0;k<6&&!(await p.$('#wzBody [data-m]'));k++)await p.click('#wzBody .wz-go');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');
   if(await on()!=='journey')fail('açılış ekranı yolculuk değil: '+await on());
   if(await p.$$eval('#jrMap .jn',x=>x.length)!==6)fail('bölümde 6 durak yok');
@@ -54,13 +54,13 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   await ctx.close();
   // tablet yatay: sol menü ve yatay harita
   {const c2=await b.newContext({viewport:{width:1280,height:800},serviceWorkers:'block'});const q=await c2.newPage();q.on('pageerror',e=>fail('JS (tablet): '+e.message));
-    await q.goto(U);await q.click('#wGuest');await q.click('#wzBody [data-g="e"]');await q.click('#wzBody [data-age="6"]');await q.click('#wzBody [data-lv="1"]');await q.fill('#wzName','Can');await q.click('#wzNext');
+    await q.goto(U);await q.click('#wGuest');await q.click('#wzBody [data-g="e"]');await q.click('#wzBody [data-age="6"]');if(await q.$('#wzBody [data-lv]'))await q.click('#wzBody [data-lv="1"]');await q.fill('#wzName','Can');await q.click('#wzNext');
     for(let k=0;k<6&&!(await q.$('#wzBody [data-m]'));k++)await q.click('#wzBody .wz-go');await q.click('#wzBody [data-m]');await q.click('#wzOk');await q.waitForTimeout(400);if(await q.isVisible('#awGo'))await q.click('#awGo');
     const nav=await q.evaluate(()=>{const r=document.getElementById('nav').getBoundingClientRect();return {w:r.width,h:r.height,l:r.left}});if(!(nav.w<140&&nav.h>600&&nav.l===0))fail('tablette sol menü yok: '+JSON.stringify(nav));
     if(!await q.$('#jrMap.hor'))fail('tablette harita yatay değil');await c2.close()}
   // 3 yaş: Çiz yerine İz sür
   {const c3=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const q=await c3.newPage();q.on('pageerror',e=>fail('JS (3 yaş): '+e.message));
-    await q.goto(U);await q.click('#wGuest');await q.click('#wzBody [data-g="k"]');await q.click('#wzBody [data-age="3"]');await q.click('#wzBody [data-lv="1"]');await q.fill('#wzName','Su');await q.click('#wzNext');
+    await q.goto(U);await q.click('#wGuest');await q.click('#wzBody [data-g="k"]');await q.click('#wzBody [data-age="3"]');if(await q.$('#wzBody [data-lv]'))await q.click('#wzBody [data-lv="1"]');await q.fill('#wzName','Su');await q.click('#wzNext');
     for(let k=0;k<6&&!(await q.$('#wzBody [data-m]'));k++)await q.click('#wzBody .wz-go');await q.click('#wzBody [data-m]');await q.click('#wzOk');await q.waitForTimeout(400);if(await q.isVisible('#awGo'))await q.click('#awGo');
     if(!await q.$('#jrMap .jn-trace')||await q.$('#jrMap .jn-draw'))fail('3 yaşta İz sür durağı yok');await c3.close()}
   await b.close();srv.stop&&srv.stop();
