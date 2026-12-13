@@ -1785,3 +1785,58 @@ body.calm .jr-map::after{content:"";position:absolute;inset:0;background:linear-
 body.calm .jr-crit,body.calm .jr-crit svg,body.calm .jr-mas,body.calm .jr-bobo{animation-duration:6s}
 @media (orientation:landscape) and (max-height:520px){.jr-fam{display:none}.jr-dbtn b{display:none}.jr-dbtn{padding:6px}}
 @media (prefers-reduced-motion:reduce){.jr-dc.pop,.jr-dc.hop{animation:none}}
+
+/* Tur 6 A */
+.jr-me b{min-width:2.6ch}
+@media (max-width:430px){.jr-top .jr-bobo b{display:none}.jr-top .jr-bobo{padding:3px}.jr-top{gap:7px}}
+.bak-c{border:3px dashed #f9a825}
+
+/* Tur 6 B: sade menü, masal hatırlama, Bobo diyor ki */
+html[data-age="3"]:not(.fullnav) .nav [data-tab="atelier"],html[data-age="3"]:not(.fullnav) .nav [data-tab="values"],html[data-age="3"]:not(.fullnav) .nav [data-tab="album"],
+html[data-age="4"]:not(.fullnav) .nav [data-tab="atelier"],html[data-age="4"]:not(.fullnav) .nav [data-tab="values"],html[data-age="4"]:not(.fullnav) .nav [data-tab="album"]{display:none}
+.jr-more{display:none;gap:8px;margin:10px 0 0;overflow-x:auto}
+html[data-age="3"]:not(.fullnav) .jr-more,html[data-age="4"]:not(.fullnav) .jr-more{display:flex}
+.jr-more button{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border-radius:18px;padding:8px 12px;box-shadow:0 4px 0 var(--line);font:inherit;font-size:13px;font-weight:700;color:var(--acc-ink)}
+.jr-more span{font-size:26px;line-height:1}
+.tq-seq{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.tq-seq button{position:relative;aspect-ratio:1;border-radius:18px;background:#fff8e1;box-shadow:0 4px 0 var(--line);padding:8px}
+.tq-seq button svg{width:100%;height:100%}
+.tq-seq button.ok{outline:4px solid #43a047}
+.tq-n{position:absolute;top:-8px;left:-8px;width:30px;height:30px;border-radius:50%;background:#43a047;color:#fff;font-weight:800;display:grid;place-items:center;font-size:17px}
+.tq-n:empty{display:none}
+.mv-card{display:flex;align-items:center;gap:12px;width:100%;background:linear-gradient(135deg,#7cd992,#3fb6a8);color:#10332e;border-radius:24px;padding:14px;margin:0 0 14px;box-shadow:0 5px 0 var(--line);font:inherit;text-align:left}
+.mv-card .mv-ci{font-size:44px}
+.mv-card>span:nth-child(2){flex:1;display:flex;flex-direction:column}
+.mv-card small{font-weight:700;opacity:.8}.mv-card b{font-size:22px}.mv-card i{font-style:normal;opacity:.85}
+.mv-card em{font-style:normal;font-weight:800;background:#10332e;color:#fff;border-radius:999px;padding:8px 16px}
+.mv-step{margin-left:auto;font-weight:800}
+.mv-stage{display:grid;place-items:center;min-height:200px}
+.mv-av{width:180px;height:180px}
+.mv-av svg{width:100%;height:100%}
+.mv-cmd{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card);border-radius:24px;padding:14px;margin:8px 0;box-shadow:0 5px 0 var(--line);text-align:center}
+.mv-cmd.trap{background:#fff3e0}
+.mv-ic{font-size:56px;line-height:1}
+.mv-cmd b{font-size:26px}
+.mv-jump{animation:mvJump .6s ease-in-out infinite}.mv-shake{animation:mvShake .35s ease-in-out infinite}.mv-pulse{animation:mvPulse .9s ease-in-out infinite}
+.mv-turn{animation:mvTurn 1.6s linear infinite}.mv-wave{animation:mvWave .8s ease-in-out infinite;transform-origin:50% 90%}.mv-down{animation:mvDown 1.4s ease-in-out infinite}.mv-up{animation:mvUp 1.4s ease-in-out infinite}
+.mv-freeze{filter:saturate(.3) brightness(1.15) drop-shadow(0 0 10px #81d4fa)}
+@keyframes mvJump{50%{transform:translateY(-40px)}}@keyframes mvShake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}@keyframes mvPulse{50%{transform:scale(1.1)}}
+@keyframes mvTurn{to{transform:rotateY(360deg)}}@keyframes mvWave{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}@keyframes mvDown{50%{transform:translateY(30px) scaleY(.8)}}@keyframes mvUp{50%{transform:translateY(-20px) scaleY(1.1)}}
+@media (prefers-reduced-motion:reduce){.mv-av{animation:none!important}}
+
+/* Tur 6 C: giydirme, masalını yap */
+.shop-t{display:flex;gap:6px;margin:-4px 0 10px;background:var(--soft);border-radius:999px;padding:4px}
+.shop-t button{flex:1;border-radius:999px;padding:8px 6px;font:inherit;font-weight:700;font-size:14px;background:none}
+.shop-t button.sel{background:var(--card);box-shadow:0 3px 0 var(--line)}
+.wr-prev{width:150px;height:150px;margin:0 auto}
+.wr-prev svg{width:100%;height:100%;overflow:visible}
+.dc-shop button.on{outline:4px solid #43a047}
+.ms-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin:10px 0}
+.ms-pick button{position:relative;background:var(--card);border-radius:18px;padding:6px;box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;align-items:center;font:inherit}
+.ms-pick button svg{width:100%;aspect-ratio:1;height:auto}
+.ms-pick button.on{outline:4px solid #43a047}
+.ms-scene{display:flex;justify-content:center;align-items:flex-end;gap:8px;background:linear-gradient(#bfe7ff,#e8f5e9);border-radius:26px;padding:16px;min-height:200px;box-shadow:0 5px 0 var(--line)}
+.ms-scene span{flex:1;max-width:180px}.ms-scene span:first-child{max-width:220px}
+.ms-scene svg{width:100%;height:auto;animation:jnPop .6s cubic-bezier(.3,1.6,.5,1)}
+.ms-en{font-size:24px;font-weight:800;text-align:center;margin:14px 0 4px}
+.ms-tr{text-align:center;margin:0;opacity:.8}

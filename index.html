@@ -123,6 +123,7 @@
   <button class="hwcard jr-hw" id="jrHw" hidden></button>
   <div class="jr-map" id="jrMap"></div>
   <div class="jr-dots" id="jrDots"></div>
+  <div class="jr-more" id="jrMore" aria-label="Diğer köşeler"><button data-mo="atelier"><span aria-hidden="true">🎨</span>Atölye</button><button data-mo="values"><span aria-hidden="true">💛</span>Değerler</button><button data-mo="album"><span aria-hidden="true">📒</span>Albüm</button><button data-mo="move"><span aria-hidden="true">🦘</span>Bobo diyor ki</button></div>
   <div class="jr-fam" id="jrFam" hidden></div>
   <div class="jr-bud" id="jrBud"></div>
   <div class="jr-day" id="jrDay"></div>
@@ -298,6 +299,7 @@
 <!-- dinle -->
 <section class="scr" id="listen">
   <div class="hdr"><h2>Dinle ve söyle</h2></div>
+  <button class="mv-card" id="toMove"><span class="mv-ci" aria-hidden="true">🦘</span><span><small>Ekransız hareket oyunu</small><b>Bobo diyor ki</b><i lang="en">Bobo says!</i></span><em>Oyna</em></button>
   <h3 class="sec">Hareketli şarkılar <small>söyle ve hareket et</small></h3>
   <div class="menu" id="actMenu"></div>
   <h3 class="sec">Şarkılar</h3>
@@ -363,6 +365,18 @@
   <h3 class="sec">Duygu oyunu</h3>
   <div id="fGame"></div>
   <div class="tools"><button class="btn big" id="fStart">Oyna ▸</button></div>
+</section>
+<section class="scr" id="mystory">
+  <div class="hdr"><button class="round" data-go="atelier" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Masalını yap</h2></div>
+  <div id="msBody"></div>
+</section>
+<section class="scr" id="move">
+  <div class="hdr"><button class="round" data-go="listen" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Bobo diyor ki</h2><span class="mv-step" id="mvStep"></span></div>
+  <p class="intro" id="mvRule"></p>
+  <div class="mv-stage"><div class="mv-av" id="mvAv"></div></div>
+  <div class="mv-cmd" id="mvCard" hidden><span class="mv-ic" id="mvIc" aria-hidden="true"></span><b lang="en" id="mvEn"></b><span id="mvTr"></span></div>
+  <div class="tools"><button class="btn big" id="mvGo">Başla ▸</button></div>
+  <p class="small" style="text-align:center">Telefonu bir yere koyun; ekrana dokunmadan, bedeninle oyna. Ebeveynler de katılabilir!</p>
 </section>
 <section class="scr" id="calm">
   <div class="hdr"><button class="round" data-go="values" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Balon nefesi</h2></div>
@@ -533,6 +547,7 @@
     <button class="round" id="toSet2" aria-label="Ayarlar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
   <nav class="ptabs" id="pTabs" role="tablist" aria-label="Panel bölümleri"><button data-pt="ozet" class="sel" role="tab" aria-selected="true">Özet</button><button data-pt="gel" role="tab" aria-selected="false">Gelişim</button><button data-pt="plan" role="tab" aria-selected="false">Plan</button><button data-pt="okul" role="tab" aria-selected="false">Okul</button></nav>
+  <div class="card bak-c" id="pBak" data-pt="ozet" hidden></div>
   <div class="card" id="accCard" data-pt="ozet"></div>
   <div class="card ageprog" id="ageProg" data-pt="gel"></div>
   <div class="card pjr-c" id="pJr" data-pt="gel"></div>
@@ -677,8 +692,9 @@
     <p class="small">Açıkken oyun arkadaşı ara sıra, haber vermeden küçük bir hediye çıkartma getirir (günde en fazla bir kez). Ödüller önceden vaat edilmez, kaçırılınca hiçbir şey kaybedilmez.</p>
     <div class="seg" id="sBuddy" style="margin-top:8px"></div>
     <div class="seg" id="sMood" style="margin-top:8px"></div>
+    <div class="seg" id="sNav" style="margin-top:8px"></div>
     <div class="seg" id="sCalm" style="margin-top:8px"></div>
-    <p class="small">Duygu sorusu: çocuk günde bir kez nasıl hissettiğini seçer; cevap yalnızca bu telefonda kalır ve Sofra kartında görünür. Akşam sakin modu: yatma saatinden önceki 90 dakikada (yatma saati yoksa 19.30'dan sonra) renkler yumuşar ve otomatik oyun turlarında hızlı oyunlar dinlenir (Oyun dünyasında yine seçilebilir).</p>
+    <p class="small">Duygu sorusu: çocuk günde bir kez nasıl hissettiğini seçer; cevap yalnızca bu telefonda kalır ve Sofra kartında görünür. Sade menü: 3–4 yaşta alt menüde yalnız Yolculuk, Boya, Masal ve Dinle görünür; diğer köşelere Yolculuk ekranından gidilir. Akşam sakin modu: yatma saatinden önceki 90 dakikada (yatma saati yoksa 19.30'dan sonra) renkler yumuşar ve otomatik oyun turlarında hızlı oyunlar dinlenir (Oyun dünyasında yine seçilebilir).</p>
     <p class="small">Ana sayfadaki oyun arkadaşı kartı: dünü hatırlatma sorusu, günün gizemli resmi ve yarının kutusu.</p>
   </div>
   <div class="card">
