@@ -980,15 +980,19 @@ $('dwUndo').onclick=()=>{const u=dw.undo.pop();if(u){dw.ctx.putImageData(u,0,0);
 $('dwClear').onclick=()=>{pushUndo();dw.ctx.clearRect(0,0,dw.Pp,dw.Pp);SFX.tap()};
 const mirrors=(x,y)=>{const P2=dw.Pp,a=[[x,y]];if(dw.mode==='free'&&dw.mirror>=1)a.push([P2-x,y]);if(dw.mode==='free'&&dw.mirror===2){a.push([x,P2-y]);a.push([P2-x,P2-y])}return a};
 // ---- fırçalar: kalem, pastel boya, sulu boya, parıltılı kalem (dokulu; tek katman, gecikmesiz) ----
-const BRUSHES=[{id:'pen',tr:'Kalem',en:'pen'},{id:'crayon',tr:'Pastel',en:'crayon'},{id:'water',tr:'Sulu boya',en:'watercolour'},{id:'glitter',tr:'Parıltı',en:'glitter pen'}];
+const BRUSHES=[{id:'pen',tr:'Kalem',en:'pen'},{id:'crayon',tr:'Pastel',en:'crayon'},{id:'water',tr:'Sulu boya',en:'watercolour'},{id:'glitter',tr:'Sihirli',en:'glitter pen'}];
 const BR_I={pen:'<path d="M4 18C9 8 15 16 20 6" stroke-width="3.2"/>',crayon:'<path d="M4 18C9 8 15 16 20 6" stroke-width="5" stroke-dasharray="1.2 1.6"/>',water:'<path d="M4 18C9 8 15 16 20 6" stroke-width="7" opacity=".35"/><path d="M4 18C9 8 15 16 20 6" stroke-width="3" opacity=".5"/>',glitter:'<path d="M4 18C9 8 15 16 20 6" stroke-width="3"/><circle cx="8" cy="9" r="1.4" fill="#ffd54f" stroke="none"/><circle cx="17" cy="15" r="1.4" fill="#ffd54f" stroke="none"/><circle cx="13" cy="6" r="1" fill="#ffd54f" stroke="none"/>'};
+// tüm çizim ekranlarında aynı fırça satırı (Kalem, Pastel, Sulu boya, Sihirli parıltı)
+const brRow=(cur,col)=>BRUSHES.map(b=>`<button data-bru="${b.id}" class="${cur===b.id?'sel':''}" aria-pressed="${cur===b.id}" aria-label="${b.tr}"><svg viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-linecap="round">${BR_I[b.id]}</svg><small>${b.tr}</small></button>`).join('');
+function brPick(row,id){SFX.tap();row.querySelectorAll('[data-bru]').forEach(x=>{const on=x.dataset.bru===id;x.classList.toggle('sel',on);x.setAttribute('aria-pressed',on)});const B=BRUSHES.find(x=>x.id===id);if(B)guide(B.en,B.tr);return id}
+const brTint=(row,col)=>{if(row)row.querySelectorAll('[data-bru] svg').forEach(v=>v.setAttribute('stroke',col))};
 let brRnd=1;const rnd=()=>{brRnd=(brRnd*16807)%2147483647;return brRnd/2147483647};
-function brushSeg(x,p,q,col,w,br){const L=Math.hypot(q[0]-p[0],q[1]-p[1]);
+function brushSeg(x,p,q,col,w,br,dpr=dw.dpr){const L=Math.hypot(q[0]-p[0],q[1]-p[1]);
   if(br==='crayon'){x.globalAlpha=.38;x.lineWidth=w*.85;x.beginPath();x.moveTo(...p);x.lineTo(...q);x.stroke();x.globalAlpha=.75;x.fillStyle=col;const st=Math.max(1,w*.18),n=Math.ceil(L/st),d=Math.max(1,w*.09);
     for(let i=0;i<=n;i++){const t=n?i/n:0,cx=p[0]+(q[0]-p[0])*t,cy=p[1]+(q[1]-p[1])*t;for(let j=0;j<7;j++){const a=rnd()*6.283,r=rnd()*w*.6;x.fillRect(cx+Math.cos(a)*r,cy+Math.sin(a)*r,d,d)}}x.globalAlpha=1;return}
   if(br==='water'){x.globalAlpha=.09;x.shadowColor=col;x.shadowBlur=w*.9;[2.2,1.6,1.1].forEach(k=>{x.lineWidth=w*k;x.beginPath();x.moveTo(...p);x.lineTo(...q);x.stroke()});x.shadowBlur=0;x.globalAlpha=1;return}
   x.lineWidth=br==='glitter'?w*.8:w;x.beginPath();x.moveTo(...p);x.lineTo(...q);x.stroke();
-  if(br==='glitter'){const n=Math.floor(L/(w*.35)+rnd()*2);for(let i=0;i<n;i++){const t=rnd(),cx=p[0]+(q[0]-p[0])*t+(rnd()-.5)*w*1.6,cy=p[1]+(q[1]-p[1])*t+(rnd()-.5)*w*1.6,r=(1.2+rnd()*2.4)*dw.dpr;
+  if(br==='glitter'){const n=Math.floor(L/(w*.35)+rnd()*2);for(let i=0;i<n;i++){const t=rnd(),cx=p[0]+(q[0]-p[0])*t+(rnd()-.5)*w*1.6,cy=p[1]+(q[1]-p[1])*t+(rnd()-.5)*w*1.6,r=(1.2+rnd()*2.4)*dpr;
     x.fillStyle=rnd()<.5?'#fff':'#ffe066';x.beginPath();x.arc(cx,cy,r,0,6.283);x.fill()}}}
 function seg(a,b){
   const x=dw.ctx;x.globalCompositeOperation=dw.tool==='eraser'?'destination-out':'source-over';
@@ -2815,7 +2819,7 @@ function jrCritters(u){const scn=JR_SCN[u.id]||'meadow';let ps=u.words.map(jrPai
 function drawPad(c,opt={}){const x=c.getContext('2d');let down=false,lp=null,used=false;const dpr=Math.min(2,devicePixelRatio||1);
   const fit=()=>{const r=c.getBoundingClientRect();if(!r.width)return;c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);x.lineCap='round';x.lineJoin='round'};fit();
   const pt=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
-  const line=(a,b)=>{x.strokeStyle=opt.color();x.lineWidth=(opt.width?opt.width():7)*dpr;x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke()};
+  const line=(a,b)=>{const col=opt.color(),w=(opt.width?opt.width():7)*dpr;x.strokeStyle=col;x.lineWidth=w;brushSeg(x,a,b,col,w,opt.brush?opt.brush():'pen',dpr)};
   c.onpointerdown=e=>{e.preventDefault();down=true;used=true;lp=pt(e);try{c.setPointerCapture(e.pointerId)}catch(_){}line(lp,[lp[0]+.1,lp[1]+.1]);opt.onDraw&&opt.onDraw()};
   c.onpointermove=e=>{if(!down)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of (evs.length?evs:[e])){const q=pt(ev);line(lp,q);lp=q}};
   c.onpointerup=c.onpointercancel=()=>{down=false};
@@ -2864,23 +2868,24 @@ function dsScene(k){if(k==='river')return `<svg class="tbg" viewBox="0 0 400 300
   if(k==='cloudy')return W(`<rect width="400" height="300" fill="#b0bec5"/><g class="ds-cloud" fill="#eceff1"><ellipse cx="120" cy="70" rx="70" ry="28"/><ellipse cx="300" cy="90" rx="80" ry="30"/><ellipse cx="210" cy="50" rx="60" ry="22"/></g><path d="M0 220Q100 180 200 210T400 200V300H0Z" fill="#a5d6a7"/>`);
   if(k==='picnic')return bgSvg('meadow').replace('</svg>','<path d="M110 250l70-26 100 12-60 30z" fill="#ef9a9a" stroke="#e53935" stroke-width="3"/><path d="M150 236h80l-8 36h-64z" fill="#d7a86e" stroke="#8d6e63" stroke-width="4"/><path d="M160 236q30-36 60 0" fill="none" stroke="#8d6e63" stroke-width="5"/></svg>');
   return bgSvg(k)}
-function openDstory(k){k=DS_TALES[k]?k:'river';const T=DS_TALES[k];ds={k,T,i:0,pics:[],words:[]};show('dstory');const h=document.querySelector('#dstory h2');if(h)h.textContent=T.tr;dsRender()}
+function openDstory(k){k=DS_TALES[k]?k:'river';const T=DS_TALES[k];ds={k,T,i:0,pics:[],words:[],br:'pen'};show('dstory');const h=document.querySelector('#dstory h2');if(h)h.textContent=T.tr;dsRender()}
 function dsRender(){const L=ds.T.stops,st=L[ds.i],b=$('dsBody');if(!st)return dsEnd();
   b.innerHTML=`<div class="ds-prog">${L.map((_,j)=>`<i class="${j<ds.i?'on':j===ds.i?'now':''}"></i>`).join('')}</div>
    <div class="ds-scene ds-${st.bg}" id="dsScene">${dsScene(st.bg)}<span class="ds-bobo" id="dsBobo">${svgOf(byId('bear')||PICS[0])}</span>${st.fr?`<span class="ds-friend" id="dsFr">${dsFrHtml(st.fr)}</span>`:''}<svg class="ds-hint" id="dsHint" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" hidden><path d="" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round"/></svg><canvas id="dsC" aria-label="Çizim alanı"></canvas></div>
    <p class="ds-say" id="dsSay">${esc(st.say[0])}</p>
    <div class="ds-ch" id="dsCh">${st.ch.map((c,j)=>`<button data-dc="${j}"><span class="ds-ci">${byId(c.w)?svgOf(byId(c.w)):dsWordIc(c.w)}</span><b lang="en">${c.w}</b><small>${c.tr}</small></button>`).join('')}</div>
-   <div class="ds-tools" id="dsTools" hidden>${dsPal(st.bg).map((c,j)=>`<button class="ds-col${j?'':' sel'}" data-dcol="${c}" style="background:${c}" aria-label="renk"></button>`).join('')}<button class="btn sm" id="dsClr">Sil</button><button class="btn big" id="dsDone" disabled>Bitti ✓</button></div>`;
+   <div class="ds-tools" id="dsTools" hidden>${dsPal(st.bg).map((c,j)=>`<button class="ds-col${j?'':' sel'}" data-dcol="${c}" style="background:${c}" aria-label="renk"></button>`).join('')}<button class="btn sm" id="dsClr">Sil</button><button class="btn big" id="dsDone" disabled>Bitti ✓</button><div class="dbr" id="dsBr" role="group" aria-label="Fırça">${brRow(ds.br||'pen',dsPal(st.bg)[0])}</div></div>`;
   b.querySelectorAll('.ds-ci').forEach(s=>{const p=byId(s.parentNode.querySelector('b').textContent);if(p)paintWith(s,colorOf(p))});
   paintWith($('dsBobo'),defaultFill(byId('bear')||PICS[0]));if($('dsFr')&&byId(st.fr))paintWith($('dsFr'),defaultFill(byId(st.fr)));
-  ds.col=dsPal(st.bg)[0];ds.pad=drawPad($('dsC'),{color:()=>ds.col,width:()=>age()<=4?9:7,onDraw:()=>{$('dsDone').disabled=false}});$('dsC').style.pointerEvents='none';
+  ds.col=dsPal(st.bg)[0];ds.pad=drawPad($('dsC'),{color:()=>ds.col,brush:()=>ds.br||'pen',width:()=>age()<=4?9:7,onDraw:()=>{$('dsDone').disabled=false}});$('dsC').style.pointerEvents='none';
   guide(st.say[1],st.say[0])}
 const dsWordIc=w=>w==='bridge'?'<svg viewBox="0 0 100 100"><path d="M8 70Q50 20 92 70" fill="none" stroke="#8d6e63" stroke-width="10" stroke-linecap="round"/><path d="M8 70h84" stroke="#1d2a6b" stroke-width="5"/><path d="M30 52v18M50 45v25M70 52v18" stroke="#1d2a6b" stroke-width="4"/></svg>':w==='moon'?'<svg viewBox="0 0 100 100"><path d="M64 16a36 36 0 1 0 20 58A30 30 0 0 1 64 16z" fill="#fff59d" stroke="#1d2a6b" stroke-width="5"/></svg>':w==='nest'?'<svg viewBox="0 0 100 100"><path d="M14 52q36 40 72 0z" fill="#a1887f" stroke="#1d2a6b" stroke-width="5" stroke-linejoin="round"/><path d="M20 60l60-4M24 68l52 2" stroke="#6d4c41" stroke-width="3"/><ellipse cx="40" cy="48" rx="9" ry="11" fill="#e3f2fd" stroke="#1d2a6b" stroke-width="3"/><ellipse cx="58" cy="48" rx="9" ry="11" fill="#e3f2fd" stroke="#1d2a6b" stroke-width="3"/></svg>':'';
 $('dsBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ds)return;const st=ds.T.stops[ds.i];
   if(b.dataset.dc!==undefined){SFX.tap();const c=st.ch[+b.dataset.dc];ds.cur=c;if(byId(c.w))learn(c.w);ds.words.push(c.w);
     $('dsCh').hidden=true;$('dsTools').hidden=false;$('dsC').style.pointerEvents='auto';const h=$('dsHint');h.removeAttribute('hidden');h.querySelector('path').setAttribute('d',c.hint);
     $('dsSay').textContent=`Bir ${c.tr} çiz! İstediğin gibi olabilir.`;guide(`Draw a ${c.w}!`,`Hadi bir ${c.tr} çiz! İstediğin gibi olabilir.`);return}
-  if(b.dataset.dcol){SFX.tap();ds.col=b.dataset.dcol;$('dsTools').querySelectorAll('.ds-col').forEach(x=>x.classList.toggle('sel',x===b));return}
+  if(b.dataset.dcol){SFX.tap();ds.col=b.dataset.dcol;$('dsTools').querySelectorAll('.ds-col').forEach(x=>x.classList.toggle('sel',x===b));brTint($('dsBr'),ds.col);return}
+  if(b.dataset.bru){ds.br=brPick($('dsBr'),b.dataset.bru);return}
   if(b.id==='dsClr'){SFX.tap();ds.pad.clear();$('dsDone').disabled=true;return}
   if(b.id==='dsDone'){if(!ds.pad.used)return;SFX.ok();$('dsHint').setAttribute('hidden','');$('dsTools').hidden=true;$('dsC').style.pointerEvents='none';ds.pics[ds.i]={bg:st.bg,img:dsSmall($('dsC')),w:ds.cur.w,act:st.act,fr:st.fr||'',line:st.done(ds.cur)[0]};
     const [tr,en]=st.done(ds.cur);$('dsScene').classList.add('act-'+st.act);$('dsSay').textContent=tr;guide(en,tr);giveStar(1);
@@ -2949,10 +2954,10 @@ function renderMtrace(){const b=$('mzBody');if(mz&&mz.on)return;
   b.innerHTML=`<p class="mz-tip">Bir resim seç. Adım adım birlikte çizelim!</p><div class="mz-pick">${MZ.map(o=>`<button data-mz="${o.id}" aria-label="${o.tr}"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="${o.steps.map(s=>s[2]).join('')}" fill="none" stroke="#1d2a6b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b lang="en">${o.en}</b><small>${o.tr}${(P.mz||{})[o.id]?' ✓':''}</small></button>`).join('')}</div>`;
   guide('Pick a picture to draw!','Bir resim seç, adım adım çizelim!')}
 function openMtrace(id){const o=MZ.find(x=>x.id===id);if(!o)return;const young=age()<=4;
-  mz={on:1,o,i:0,col:'#1d2a6b',young,tol:young?.13:.065,pull:young?.7:.35,need:young?.5:.68};show('mtrace',{tab:1});
+  mz={on:1,o,i:0,col:'#1d2a6b',br:'pen',young,tol:young?.13:.065,pull:young?.7:.35,need:young?.5:.68};show('mtrace',{tab:1});
   $('mzBody').innerHTML=`<div class="mz-prog">${o.steps.map((_,j)=>`<i data-mi="${j}"></i>`).join('')}</div><p class="mz-say" id="mzSay"></p>
    <div class="mz-stage" id="mzArt"><svg class="mz-g" id="mzG" viewBox="0 0 200 200" aria-hidden="true"></svg><canvas id="mzC" class="mz-art" aria-label="Çizim alanı"></canvas><svg class="mz-fx" id="mzFx" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
-   <div class="mz-tools" id="mzTools">${MZ_COL.map((c,j)=>`<button class="ds-col${j?'':' sel'}" data-mcol="${c}" style="background:${c}" aria-label="renk"></button>`).join('')}<button class="btn big" id="mzNext">Devam ▸</button></div>`;
+   <div class="mz-tools" id="mzTools">${MZ_COL.map((c,j)=>`<button class="ds-col${j?'':' sel'}" data-mcol="${c}" style="background:${c}" aria-label="renk"></button>`).join('')}<button class="btn big" id="mzNext">Devam ▸</button><div class="dbr" id="mzBr" role="group" aria-label="Fırça">${brRow('pen','#1d2a6b')}</div></div>`;
   const c=$('mzC'),r=c.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);c.width=c.height=Math.round((r.width||300)*dpr);
   mz.x=c.getContext('2d');mz.x.lineCap=mz.x.lineJoin='round';mz.k=c.width/200;mzStep()}
 function mzStep(){const o=mz.o,s=o.steps[mz.i];$('mzBody').querySelectorAll('[data-mi]').forEach((e,j)=>e.className=j<mz.i?'on':j===mz.i?'now':'');
@@ -2964,7 +2969,7 @@ function mzSnap(p){let best=null,bd=1e18;for(const q of mz.g){const d=(q[0]-p[0]
   const tol=mz.tol*200*mz.k,d=Math.sqrt(bd);if(d>tol)return p;const f=mz.pull*(1-d/tol*.5);return [p[0]+(best[0]-p[0])*f,p[1]+(best[1]-p[1])*f]}
 function mzMark(p){const R=(mz.young?.075:.05)*200*mz.k,R2=R*R;for(let i=0;i<mz.g.length;i++){if(mz.hit[i])continue;const q=mz.g[i];if((q[0]-p[0])**2+(q[1]-p[1])**2<R2)mz.hit[i]=1}}
 const mzCov=()=>mz.hit.reduce((a,b)=>a+b,0)/mz.hit.length;
-function mzSeg(a,b){const x=mz.x;x.strokeStyle=mz.col;x.lineWidth=(mz.young?9:7)*mz.k*.9;x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke();mzMark(b)}
+function mzSeg(a,b){const x=mz.x,w=(mz.young?9:7)*mz.k*.9;x.strokeStyle=mz.col;x.lineWidth=w;brushSeg(x,a,b,mz.col,w,mz.br,mz.k/1.6);mzMark(b)}
 function mzDone(auto){if(!mz||mz.busy)return;mz.busy=1;SFX.ok();if(UI.vib&&navigator.vibrate)try{navigator.vibrate(12)}catch(e){}
   const pr=$('mzBody').querySelector(`[data-mi="${mz.i}"]`);if(pr)pr.className='on';
   setTimeout(()=>{if(!mz)return;mz.busy=0;mz.i++;if(mz.i<mz.o.steps.length){mzStep();if(auto)toast('Harika! Sıradaki adım')}else mzFinish()},auto?650:150)}
@@ -2978,7 +2983,8 @@ function mzFinish(){const o=mz.o;$('mzG').innerHTML='';mz.done=1;P.mz=P.mz||{};P
   $('mzTools').innerHTML=`<button class="btn big" id="mzReplay">▶ Tekrar canlandır</button><button class="btn" id="mzMore">Başka çiz</button>`;mzAnimate()}
 $('mzBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.mz){SFX.tap();openMtrace(b.dataset.mz);return}
-  if(b.dataset.mcol){SFX.tap();mz.col=b.dataset.mcol;$('mzTools').querySelectorAll('.ds-col').forEach(x=>x.classList.toggle('sel',x===b));return}
+  if(b.dataset.mcol){SFX.tap();mz.col=b.dataset.mcol;$('mzTools').querySelectorAll('.ds-col').forEach(x=>x.classList.toggle('sel',x===b));brTint($('mzBr'),mz.col);return}
+  if(b.dataset.bru){mz.br=brPick($('mzBr'),b.dataset.bru);return}
   if(b.id==='mzNext'){mzDone(false);return}
   if(b.id==='mzReplay'){mzAnimate();return}
   if(b.id==='mzMore'){SFX.tap();mz=null;renderMtrace()}});

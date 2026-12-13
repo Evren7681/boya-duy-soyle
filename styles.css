@@ -2017,3 +2017,5 @@ body{padding-left:0!important}
 .aw-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px;border-radius:20px;background:var(--card);box-shadow:0 4px 0 var(--line);text-align:center}.aw-empty span{font-size:40px}.aw-empty p{margin:0;font-weight:700}.aw-empty div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .aw-st{width:min(100%,52vh,420px)}.aw-ds{width:100%;max-width:520px;margin:0 auto}.aw-strip{width:100%;border-radius:14px}
 .ds-mini .ds-drw{display:none}
+.ds-tools .dbr,.mz-tools .dbr{flex-basis:100%;margin:2px 0 0}
+.ds-tools .dbr,.mz-tools .dbr{order:1}.ds-tools .btn,.mz-tools .btn{order:2}
