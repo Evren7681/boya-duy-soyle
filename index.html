@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-13.31">
+<meta name="bds-build" content="2026-12-13.32">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -112,6 +112,7 @@
     <button class="jr-ic" id="jrFamily" aria-label="Aileyle Oyna"><span aria-hidden="true">👨‍👩‍👧</span></button>
     <button class="lock jr-ic" id="jrPar" aria-label="Ebeveyn alanı"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></button>
   </div>
+  <div class="dq" id="dayQ" aria-label="Bugünün yolculuğu"></div>
   <nav class="wmap" id="wMap" aria-label="Bobo'nun serüven haritası"></nav>
   <div class="jr-sub"><button class="jr-bobo" id="jrToday" hidden></button><span class="jr-streak" id="jrStreak" hidden></span></div>
   <div class="jr-ch">
@@ -149,13 +150,6 @@
   <button class="gamescard" id="toGames" aria-label="Oyun dünyası"></button>
   <div class="foryou" id="forYou" hidden></div>
   <div class="quest" id="quest"></div>
-  <div class="fam">
-    <button id="toTalk"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h26a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H18l-8 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#fff" stroke="#1d2a6b" stroke-width="3"/><path d="M26 22h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-2v6l-7-6h-5a4 4 0 0 1-4-4z" fill="#ff5a4e" stroke="#1d2a6b" stroke-width="3"/></svg><span><b>Birlikte konuşun</b><small id="talkSub">Bugünün 3 kelimesi</small></span></button>
-    <button id="toVoice"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="5" width="14" height="24" rx="7" fill="#ff5a4e" stroke="#1d2a6b" stroke-width="3"/><path d="M10 22a14 14 0 0 0 28 0M24 36v7M16 43h16" fill="none" stroke="#1d2a6b" stroke-width="3" stroke-linecap="round"/></svg><span><b>Sesli karne</b><small id="voiceSub">Bu haftanın kaydı</small></span></button>
-    <button id="toHunt"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="#fff" stroke="#1d2a6b" stroke-width="3"/><path d="M30 30l12 12" stroke="#1d2a6b" stroke-width="5" stroke-linecap="round"/><circle cx="20" cy="20" r="6" fill="#ff5a4e"/></svg><span><b>Ev avı</b><small>Evde bul, söyle!</small></span></button>
-    <button id="toDuel"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="18" r="8" fill="#1e88e5" stroke="#1d2a6b" stroke-width="3"/><circle cx="33" cy="18" r="8" fill="#ff5a4e" stroke="#1d2a6b" stroke-width="3"/><path d="M4 42c0-9 22-9 22 0M22 42c0-9 22-9 22 0" fill="none" stroke="#1d2a6b" stroke-width="3"/></svg><span><b>Birlikte oyna</b><small>İki kişilik yarış</small></span></button>
-    <button id="toGuess"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="28" rx="5" fill="#fff" stroke="#1d2a6b" stroke-width="3"/><path d="M12 28c5-10 10 2 14-6s6 0 10-4" fill="none" stroke="#ff5a4e" stroke-width="3" stroke-linecap="round"/><text x="36" y="45" font-size="16" font-weight="800" fill="#1d2a6b">?</text></svg><span><b>Çiz, tahmin et</b><small>Ebeveyn çizer, çocuk bilir</small></span></button>
-  </div>
   <div class="inst" id="inst" hidden><span>Uygulamayı telefona yükle</span><button class="btn sm" id="instGo">Yükle</button><button class="link" id="instX" aria-label="Kapat">Sonra</button></div>
   <div class="timer"><span id="tLeft">15 dk kaldı</span><div class="bar"><i id="tBar" style="width:100%"></i></div></div>
   <div class="search"><input id="picQ" type="search" placeholder="Resim ara: kedi, araba, doktor, pizza…" aria-label="Resim ara" autocomplete="off"></div>
@@ -780,15 +774,6 @@
   <div class="tools"><button class="btn" id="wHome">Ana sayfa</button><button class="btn" id="wStay" hidden>Devam et</button><button class="btn big" id="wMore">Bir tur daha</button></div>
 </div></div>
 
-<nav class="nav" id="nav"><div>
-  <button data-tab="journey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c0-4 3-5 6-5s6-1 6-5"/><circle cx="17" cy="6" r="2.6"/><path d="M4 21l2-1"/><path d="M14 3h6v4"/></svg>Yolculuk</button>
-  <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg>Boya</button>
-  <button data-tab="atelier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5S14 15 15 15h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.5" fill="currentColor"/><circle cx="10" cy="7" r="1.5" fill="currentColor"/><circle cx="15" cy="7.5" r="1.5" fill="currentColor"/></svg>Atölye</button>
-  <button data-tab="tales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 21V9l4-4 4 4 4-4 4 4v12z"/><path d="M10 21v-5h4v5M4 9h16"/></svg>Masal</button>
-  <button data-tab="values"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Değerler</button>
-  <button data-tab="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Dinle</button>
-  <button data-tab="album"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z"/></svg>Albüm</button>
-</div></nav>
 <div class="toast" id="toast"></div>
 <div class="modal jrdlg" id="jrDlg" role="dialog" aria-label="Hazine sandığı"><div class="box" id="jrBox"></div></div>
 <div class="agewel" id="ageWel"><div class="box"><div id="awBody"></div><button class="btn big" id="awGo">Başlayalım ▸</button></div></div>

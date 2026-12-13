@@ -30,7 +30,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   // ebeveyn paneli yolculuk kartı
   {const q=await p.evaluate(()=>{const s=JSON.parse(localStorage['bds_p_'+JSON.parse(localStorage.bds_pid)]);return JSON.stringify(s.jr&&s.jr.q||{})});if(q==='{}')fail('anahtar oyunu puanı kaydedilmedi')}
   // sekmeden ana sayfaya bilerek gidilince yönlendirme olmaz
-  await p.evaluate(()=>document.querySelector('[data-tab=home]').click());await p.waitForTimeout(200);if(await on()!=='home')fail('Boya sekmesi açılmadı');
+  await p.evaluate(()=>document.dispatchEvent(new CustomEvent('bds-go',{detail:'home'})));await p.waitForTimeout(200);if(await on()!=='home')fail('Boya sekmesi açılmadı');
   // çizim dersi: Bak → Birlikte çiz → Kendin boya, kalp
   await p.evaluate(()=>__t.openLesson('fish'));await p.waitForTimeout(300);
   if(!/now/.test(await p.getAttribute('#stStg li:nth-child(1)','class')))fail('ders Bak aşamasıyla başlamadı');

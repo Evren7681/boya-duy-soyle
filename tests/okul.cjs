@@ -9,7 +9,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const SH
   if(await p.isVisible('#wzBody [data-lv]'))fail('önce oyna: seviye sorusu ilk kurulumda sorulmamalı');
   await p.fill('#wzName','Ela');await p.click('#wzNext');for(let k=0;k<5&&!(await p.$('#wzBody [data-m]'));k++)await p.click('#wzBody .wz-go');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(300);
   if(await p.isVisible('#awGo'))await p.click('#awGo');
-  await p.waitForTimeout(250);await p.evaluate(()=>{if(document.querySelector('#journey.on'))document.querySelector('[data-tab=home]').click()});
+  await p.waitForTimeout(250);await p.evaluate(()=>{if(document.querySelector('#journey.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'home'}))});
   const pr=await p.evaluate(()=>JSON.parse(localStorage.bds_profiles)[0]);if(pr.lv!==0)fail('seviye kaydedilmedi: '+pr.lv);
   await p.click('#pathCard');await p.waitForTimeout(300);if(await on()!=='path')fail('okul yolu açılmadı');
   if(await p.$$eval('#ptList .unit',x=>x.length)!==10)fail('10 ünite yok');
@@ -41,7 +41,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const SH
   g=0;while(await p.isVisible('#unBody [data-pick]')&&g++<12){const os=await p.$$('#unBody [data-pick]:not([disabled])');for(const o of os){await o.click();await p.waitForTimeout(120);if(await p.$('#unBody [data-pick].ok'))break}await p.waitForTimeout(1500)}
   if(!/name/.test(await p.textContent('#unBody').catch(()=>''))&&!/Hello/.test(await p.textContent('#unBody')))fail('merhaba sohbeti yok');
   // masalda sesli okuma
-  await p.evaluate(()=>document.querySelector('[data-tab="tales"]').click());await p.waitForTimeout(300);
+  await p.evaluate(()=>document.dispatchEvent(new CustomEvent('bds-go',{detail:'tales'})));await p.waitForTimeout(300);
   await p.click('#taleList .tp[data-tale]');await p.waitForTimeout(400);if(!await p.isVisible('#tlCover [data-tm]'))fail('masal kapağı yok');await p.click('#tlCover [data-tm="paint"]');await p.waitForTimeout(300);
   if(!(await p.$$('#tlNarr .kw')).length)fail('masalda kelime kelime okuma yok');if(!await p.isVisible('#tlYou'))fail('Sen oku düğmesi yok');
   await snap('o7-masal');

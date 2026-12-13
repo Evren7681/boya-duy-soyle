@@ -26,7 +26,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     lc=await lowContrast('#wzBody b,#wzBody small');if(lc.length)fail('koyu mod sihirbaz (hedefler) okunmuyor: '+lc.join(' | '));
     for(let k=0;k<6&&!(await p.$('#wzBody [data-m]'));k++){lc=await lowContrast('#wzBody b,#wzBody small,#wzBody li span,.wz-why');if(lc.length){fail('koyu mod sihirbaz adım '+k+': '+lc.join(' | '));break}await p.click('#wzBody .wz-go')}
     await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');
-    await p.waitForTimeout(250);await p.evaluate(()=>{if(document.querySelector('#journey.on'))document.querySelector('[data-tab=home]').click()});
+    await p.waitForTimeout(250);await p.evaluate(()=>{if(document.querySelector('#journey.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'home'}))});
     await p.evaluate(()=>__t.show('album'));await p.waitForTimeout(300);lc=await lowContrast('#aCnt');if(lc.length)fail('koyu mod albüm sayacı okunmuyor');
     // atölye: seçici tek satır, etkinlik alanı ilk ekranda görünür
     for(const [n,f,area] of [['num',()=>__t.openNum(),'#nmPage'],['pix',()=>__t.openPix(),'#pxWrap'],['dots',()=>__t.openDots(),'#dtPage'],['steps',()=>__t.openDraw('steps'),'#dwWrap']]){

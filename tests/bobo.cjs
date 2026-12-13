@@ -6,7 +6,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const SH
   const edit=f=>p.evaluate(f=>{const k='bds_p_'+JSON.parse(localStorage.bds_pid),P=JSON.parse(localStorage[k]);new Function('P',f)(P);localStorage[k]=JSON.stringify(P)},f);
   await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="e"]');await p.click('#wzBody [data-age="4"]');if(await p.$('#wzBody [data-lv]'))await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Can');await p.click('#wzNext');for(let k=0;k<5&&!(await p.$('#wzBody [data-m]'));k++)await p.click('#wzBody .wz-go');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(300);
   await edit("P.paintMode='tap'");await p.evaluate(()=>history.replaceState(null,'','#home'));await p.reload();await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');
-  await p.waitForTimeout(250);await p.evaluate(()=>{if(document.querySelector('#journey.on'))document.querySelector('[data-tab=home]').click()});
+  await p.waitForTimeout(250);await p.evaluate(()=>{if(document.querySelector('#journey.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'home'}))});
   if(!await p.isVisible('#boboNew.on'))fail('ana sayfada yeni bölüm bandı yok');
   await p.$eval('#boboNew',e=>e.scrollIntoView());await snap('b1-bant');
   await p.click('#boboNew');await p.waitForTimeout(300);if(await on()!=='tale')fail('bölüm açılmadı');
@@ -25,7 +25,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const SH
   await edit("P.bobo.last-=1");await p.evaluate(()=>history.replaceState(null,'','#home'));await p.reload();await p.waitForTimeout(400);
   if(!await p.isVisible('#boboNew.on'))fail('ertesi gün yeni bölüm açılmadı');
   if(!/tahminin/.test(await p.textContent('#boboNew')))fail('dünkü tahmin gösterilmedi');
-  await p.evaluate(()=>document.querySelector('[data-tab="tales"]').click());await p.waitForTimeout(300);
+  await p.evaluate(()=>document.dispatchEvent(new CustomEvent('bds-go',{detail:'tales'})));await p.waitForTimeout(300);
   if(await on()!=='tales')fail('masallar açılmadı');else{const n=await p.$$eval('#boboStrip button',x=>x.length);if(n!==21)fail('bölüm şeridi eksik: '+n);await snap('b4-serit')}
   await b.close();srv.stop();
   if(errs.length){console.log('SORUNLAR:\n'+errs.join('\n'));process.exit(1)}console.log('Tamam: Bobo dizisi (yeni bölüm, boyayarak izleme, tahmin, ertesi gün açılma) çalışıyor.')})();

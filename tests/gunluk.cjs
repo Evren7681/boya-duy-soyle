@@ -7,7 +7,7 @@ const SHOT=process.argv[2]||'';
   const snap=async n=>{if(SHOT)await p.screenshot({path:`${SHOT}/${n}.png`})};
   await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');if(await p.$('#wzBody [data-lv]'))await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');for(let k=0;k<5&&!(await p.$('#wzBody [data-m]'));k++)await p.click('#wzBody .wz-go');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(300);
   if(await p.isVisible('#awGo'))await p.click('#awGo');
-  await p.waitForTimeout(250);await p.evaluate(()=>{if(document.querySelector('#journey.on'))document.querySelector('[data-tab=home]').click()});
+  await p.waitForTimeout(250);await p.evaluate(()=>{if(document.querySelector('#journey.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'home'}))});
   const on=()=>p.$eval('section.scr.on',e=>e.id);
   // ilk gün: gizemli resim açık olmalı
   if(!/bd-mys/.test(await p.getAttribute('#buddy','class')))fail('ilk gün gizemli resim yok: '+await p.getAttribute('#buddy','class'));

@@ -74,7 +74,7 @@ export function grab(src, name) {
   throw new Error(name + ' kapanmadı');
 }
 const appCtx = { WM_ST: '' }; vm.createContext(appCtx);
-const A = {}; for (const n of ['DS_STOPS', 'DS_TALES', 'MZ', 'WM', 'FAMG', 'ART_COLS', 'GS_WORDS', 'JR_TALE'])
+const A = {}; for (const n of ['DS_STOPS', 'DS_TALES', 'MZ', 'WM', 'FAMG', 'ART_COLS', 'GS_WORDS', 'JR_TALE', 'DQ_SAY'])
   A[n] = vm.runInContext(`(()=>{const DS_STOPS=${n === 'DS_TALES' ? grab(app, 'DS_STOPS') : '[]'};return ${grab(app, n)}})()`, appCtx);
 const both = (en, tr) => { for (const [l, t] of [['en', en], ['tr', tr]]) if (t) { add(l, t); sentences(t).forEach(x => add(l, x)); } };
 const pic = id => (ctx.__o.PICS || []).find(p => p.id === id);
@@ -96,6 +96,7 @@ for (const C of A.ART_COLS) both(`${C[0][0].toUpperCase() + C[0].slice(1)}! What
 for (const id of A.GS_WORDS) { const w = pic(id); if (w) { add('en', `Yes! It's a ${w.en}!`); add('en', `It's a ${w.en}!`); add('en', `Shh! A ${w.en}.`); } }
 for (const u of ctx.__o.UNITS || []) if (u.en) add('en', `Welcome to ${u.en}!`);
 both('What a lovely picture!', 'Ne güzel bir resim!');
+for (const [en, tr] of Object.values(A.DQ_SAY)) both(en, tr);
 for (const v of Object.values(A.JR_TALE)) for (const t of [].concat(v)) if (typeof t === 'string') { add(guess(t), t); sentences(t).forEach(x => add(guess(t), x)); }
 for (const m of ctx.__o.MASCOTS || []) add('tr', `Merhaba! Ben ${m.name}.`);
 // Bobo Baksın!: bobo-bak.js'in söyleyebileceği bütün yorumlar

@@ -5,8 +5,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const SH
   const on=()=>p.$eval('section.scr.on',e=>e.id);
   await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="e"]');await p.click('#wzBody [data-age="5"]');if(await p.$('#wzBody [data-lv]'))await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Can');await p.click('#wzNext');
   for(let k=0;k<5&&!(await p.$('#wzBody [data-m]'));k++)await p.click('#wzBody .wz-go');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');
-  await p.waitForTimeout(250);await p.evaluate(()=>{if(document.querySelector('#journey.on'))document.querySelector('[data-tab=home]').click()});
-  await p.evaluate(()=>document.querySelector('[data-tab="tales"]').click());await p.waitForTimeout(400);
+  await p.waitForTimeout(250);await p.evaluate(()=>{if(document.querySelector('#journey.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'home'}))});
+  await p.evaluate(()=>document.dispatchEvent(new CustomEvent('bds-go',{detail:'tales'})));await p.waitForTimeout(400);
   if(!await p.isVisible('#taleList .thero'))fail('bugünün masalı vitrini yok');
   if((await p.$$('#taleList .tshelf')).length<3)fail('masal rafları eksik');
   // kapak
@@ -23,7 +23,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const SH
   await p.evaluate(()=>document.querySelector('#tale [data-go="tales"]').click());await p.waitForTimeout(300);
   await p.click('#taleList .thero [data-tm="paint"]');await p.waitForTimeout(400);if(await p.isVisible('#tlCover'))fail('vitrin düğmesi kapağı atlamadı');if(!await p.isVisible('#tlPal'))fail('Boyayarak okuda palet yok');
   // Değerler
-  await p.evaluate(()=>document.querySelector('[data-tab="values"]').click());await p.waitForTimeout(400);
+  await p.evaluate(()=>document.dispatchEvent(new CustomEvent('bds-go',{detail:'values'})));await p.waitForTimeout(400);
   if(!await p.isVisible('#vWeekV .vhero'))fail('haftanın değeri vitrini yok');if(!await p.$('#vTree svg.vtree'))fail('iyilik ağacı yok');
   if(await p.evaluate(()=>/[🍃🍎😊🎈📖]/u.test(document.getElementById('values').textContent)))fail('Değerler ekranında emoji kaldı');
   await p.click('#vWeekV .vhero [data-val]');await p.waitForTimeout(400);if(await on()!=='value')fail('değer sayfası açılmadı');

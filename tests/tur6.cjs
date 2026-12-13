@@ -33,7 +33,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   // kademeli İngilizce
   if(!(await p.evaluate(()=>{__t.P.learned=[...Array(40)].map((_,i)=>'w'+i);return __t.engFirst()})))fail('kademeli İngilizce açılmadı');
   // sesli menü: sekme tıklaması hatasız
-  await p.evaluate(()=>__t.show('journey',{tab:1}));await p.evaluate(()=>document.querySelector('[data-tab="tales"]').click());await p.waitForTimeout(300);
+  await p.evaluate(()=>__t.show('journey',{tab:1}));await p.evaluate(()=>document.dispatchEvent(new CustomEvent('bds-go',{detail:'tales'})));await p.waitForTimeout(300);
   // yedek kartı
   await p.evaluate(()=>{for(let i=1;i<5;i++)__t.P.days[new Date(Date.now()-i*864e5).toISOString().slice(0,10)]={sec:1,wins:0,col:0,drw:0,lis:0,words:[]};__t.save();__t.show('parent')});await p.waitForTimeout(300);
   if(!await p.isVisible('#pBak'))fail('yedek hatırlatma kartı yok');

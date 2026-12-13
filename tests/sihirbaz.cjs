@@ -29,7 +29,7 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   const pl=await p.textContent('#wzBody');if(!/Günde 30 dakika/.test(pl)||!/Harfler ve sayılar/.test(pl)||!/Reklam yok/.test(pl))fail('plan özeti eksik');await snap('s4-plan');await p.click('#wzBody .wz-go');await p.waitForTimeout(300);
   if(await on()!=='journey')fail('plan kaydedilince yolculuğa dönmedi');if(await p.isVisible('#jrPlan'))fail('plan daveti kaydedildikten sonra kalktı mı: hayır');
   if((await p.evaluate(()=>JSON.parse(localStorage.bds_profiles)[0].lv))!==1)fail('plan sihirbazında seviye kaydedilmedi')}
-  await p.waitForTimeout(250);await p.evaluate(()=>{if(document.querySelector('#journey.on'))document.querySelector('[data-tab=home]').click()});
+  await p.waitForTimeout(250);await p.evaluate(()=>{if(document.querySelector('#journey.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'home'}))});
   const st=await p.evaluate(()=>{const P=__t.P();return {l:P.limit,g:P.goals,i:P.ints}});
   if(st.l!==30||!st.g.includes('harf')||!st.i.includes('dino'))fail('sihirbaz seçimleri kaydedilmedi: '+JSON.stringify(st));
   // Senin için
