@@ -2750,6 +2750,43 @@ function jrStreak(){const s=jrSt().days;let n=0;for(let i=0;i<7;i++)if(s.include
 // canlı sahne: bölümün kelimeleri haritada dolaşır; dokununca İngilizcesini söyler
 function jrCritters(u){const scn=JR_SCN[u.id]||'meadow';let ps=u.words.map(jrPaintable).filter(Boolean).filter(p=>p.th!=='numbers').slice(0,3);if(!ps.length)ps=['balloon','kite','star'].map(byId).filter(Boolean);
   return ps.map((p,i)=>`<button class="jr-crit ${scn==='sea'?'swim':scn==='night'||/^c:|balloon|kite|star/.test(p.id)?'fly':'walk'}" data-cw="${p.id}" style="--i:${i}" aria-label="${esc(p.en)}" tabindex="-1">${svgOf(p)}</button>`).join('')}
+// =============== Bobo'nun Serüven Haritası: tek dünya gezinmesi ===============
+// Her köşe haritada bir yer: yeni özellikler sekme değil, buraya bir durak olarak eklenir.
+const WM_ST='stroke="#1d2a6b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+const WM=[
+ {id:'tales',tr:'Masal Ormanı',en:'Story Forest',sky:'#d7f0ff',svg:`<path d="M0 104q45-14 90-4t90-2v32H0z" fill="#9ed36a" ${WM_ST}/>
+  <path d="M30 100V74" ${WM_ST}/><path d="M30 34l-20 30h12l-14 18h44l-14-18h12z" fill="#43a047" ${WM_ST}/>
+  <path d="M150 100V70" ${WM_ST}/><path d="M150 26l-22 32h13l-15 20h48l-15-20h13z" fill="#2e7d32" ${WM_ST}/>
+  <path d="M64 96l26-8 26 8V70l-26-6-26 6z" fill="#fff" ${WM_ST}/><path d="M90 64v24" ${WM_ST}/><path d="M70 74h12M70 81h12M98 74h12M98 81h12" stroke="#7a86c2" stroke-width="3" stroke-linecap="round"/>
+  <path d="M112 104q0-12 12-12t12 12z" fill="#ef5350" ${WM_ST}/><path d="M121 104v8h6v-8" fill="#fff" ${WM_ST}/><circle cx="119" cy="98" r="2.5" fill="#fff"/><circle cx="128" cy="96" r="2" fill="#fff"/>`},
+ {id:'home',tr:'Renk Tepesi',en:'Colour Hill',sky:'#fff3d6',svg:`<path d="M0 116q50-70 100-70t80 46v38H0z" fill="#a5d6a7" ${WM_ST}/>
+  <path d="M30 70a60 60 0 0 1 120 0" fill="none" stroke="#ef5350" stroke-width="8"/><path d="M40 70a50 50 0 0 1 100 0" fill="none" stroke="#ffca28" stroke-width="8"/><path d="M50 70a40 40 0 0 1 80 0" fill="none" stroke="#42a5f5" stroke-width="8"/>
+  <path d="M108 96l26-34 8 6-24 34z" fill="#ffb300" ${WM_ST}/><path d="M108 96q-8 4-6 12 8 2 12-6z" fill="#e53935" ${WM_ST}/>
+  <circle cx="44" cy="102" r="7" fill="#ab47bc" ${WM_ST}/><circle cx="64" cy="108" r="6" fill="#ff7043" ${WM_ST}/><circle cx="150" cy="110" r="6" fill="#26c6da" ${WM_ST}/>`},
+ {id:'values',tr:'İyilik Bahçesi',en:'Kindness Garden',sky:'#ffe4ec',svg:`<path d="M0 104q90-12 180 0v26H0z" fill="#9ed36a" ${WM_ST}/>
+  <path d="M90 104V66" ${WM_ST} stroke-width="6"/><path d="M90 74C62 56 50 30 70 22c10-4 18 2 20 10 2-8 10-14 20-10 20 8 8 34-20 52z" fill="#ec407a" ${WM_ST}/>
+  <path d="M30 104V88" ${WM_ST}/><circle cx="30" cy="82" r="8" fill="#ffca28" ${WM_ST}/><circle cx="30" cy="82" r="3" fill="#fb8c00"/>
+  <path d="M150 104V86" ${WM_ST}/><circle cx="150" cy="80" r="8" fill="#ab47bc" ${WM_ST}/><circle cx="150" cy="80" r="3" fill="#fff59d"/>
+  <path d="M124 104V92" ${WM_ST}/><circle cx="124" cy="88" r="6" fill="#42a5f5" ${WM_ST}/><path d="M50 104V94" ${WM_ST}/><circle cx="50" cy="90" r="6" fill="#ff7043" ${WM_ST}/>`},
+ {id:'games',tr:'Oyun Adası',en:'Play Island',sky:'#d6f5ff',svg:`<path d="M0 96q20-6 40 0t40 0 40 0 40 0 20 0v34H0z" fill="#4fc3f7" ${WM_ST}/>
+  <path d="M34 98q56-34 112 0z" fill="#ffe082" ${WM_ST}/><path d="M96 82q-4-26 8-46" fill="none" ${WM_ST} stroke-width="6"/>
+  <path d="M104 36q-22-10-36 4 18-2 36-4zM104 36q22-12 38 2-20-2-38-2zM104 36q-6-20 10-28-2 16-10 28zM104 36q-24 6-26 24 12-14 26-24z" fill="#66bb6a" ${WM_ST}/>
+  <circle cx="64" cy="84" r="9" fill="#fff" ${WM_ST}/><path d="M56 80q8 4 16 0M64 75v18" stroke="#ef5350" stroke-width="3" fill="none"/>
+  <path d="M150 64l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#ffca28" ${WM_ST}/>`},
+ {id:'listen',tr:'Şarkı Koyu',en:'Song Bay',sky:'#e8e4ff',svg:`<path d="M0 100q30-8 60 0t60 0 60 0v30H0z" fill="#7e9cf5" ${WM_ST}/>
+  <path d="M60 92h60l-10 14H70z" fill="#ff8a65" ${WM_ST}/><path d="M90 92V50" ${WM_ST}/><path d="M92 52l26 30H92z" fill="#fff" ${WM_ST}/>
+  <path d="M34 66V40l16-4v26" fill="none" ${WM_ST}/><ellipse cx="29" cy="67" rx="6" ry="5" fill="#1d2a6b"/><ellipse cx="45" cy="63" rx="6" ry="5" fill="#1d2a6b"/>
+  <path d="M146 54V32" fill="none" ${WM_ST}/><ellipse cx="141" cy="55" rx="6" ry="5" fill="#1d2a6b"/><path d="M146 32q10 4 8 14" fill="none" ${WM_ST}/>`}
+];
+function renderWorld(){const el=$('wMap');if(!el||!P)return;const last=WM.some(w=>w.id===P.wmLast)?P.wmLast:'home';
+  el.innerHTML=`<div class="wm-row">${WM.map(w=>`<button class="wm-p" data-wm="${w.id}" style="--sky:${w.sky}" aria-label="${w.tr}"><svg viewBox="0 18 180 112" aria-hidden="true">${w.svg}</svg><b>${w.tr}</b><small lang="en">${w.en}</small></button>`).join('')}<span class="wm-bobo" id="wmBobo" aria-hidden="true">${svgOf(byId('bear')||PICS[0])}</span></div>`;
+  {const b=$('wmBobo');paintWith(b,defaultFill(byId('bear')||PICS[0]))}
+  requestAnimationFrame(()=>wmPlace(last,false))}
+function wmPlace(id,anim){const el=$('wMap'),b=$('wmBobo'),t=el&&el.querySelector(`[data-wm="${id}"]`);if(!b||!t)return;
+  b.classList.toggle('hop',!!anim);b.style.transform=`translate(${t.offsetLeft+t.offsetWidth-52}px,${t.offsetTop+6}px)`;if(!anim)hCenter(el.querySelector('.wm-row'),t)}
+$('wMap').addEventListener('click',e=>{const t=e.target.closest('[data-wm]');if(!t)return;const w=WM.find(x=>x.id===t.dataset.wm);SFX.tap();
+  if(t.classList.contains('go'))return;t.classList.add('go');P.wmLast=w.id;save();wmPlace(w.id,true);try{guide(w.en,w.tr)}catch(x){}
+  setTimeout(()=>{t.classList.remove('go');show(w.id,{tab:1})},650)});
 // önce oyna: çocuk ilk etkinliğini bitirince ebeveyne 1 dakikalık plan daveti
 function playedAny(){return Object.values(P.days||{}).some(d=>(d.col||0)+(d.wins||0)+(d.drw||0)+(d.lis||0)>0||(d.sec||0)>=180)}
 function renderPlanAsk(){const el=$('jrPlan');if(!el)return;const on=!!(P.planAsk&&!P.planDone&&P.planSnz!==dk()&&playedAny());el.hidden=!on;
@@ -2777,7 +2814,7 @@ function renderJourney(){if(!P)return;applyAgeLook();JR.back=false;JR.pend=null;
   // ana sayfanın günlük parçaları (maskotun sözü, görevler, süre) yolculukta da görünür
   $('jrBud').append($('buddy'));$('jrDay').append($('forYou'),$('quest'),$('tLeft').closest('.timer'));
   try{renderQuest();updTimer();hwTake();renderBuddy();renderForYou()}catch(e){}
-  renderPlanAsk();
+  renderPlanAsk();try{renderWorld()}catch(e){}
   // öğretmenin ödevi varsa yolculukta da görünsün
   {const hw=$('jrHw');try{renderHwCard()}catch(e){}hw.hidden=$('hwCard').hidden;hw.innerHTML=hw.hidden?'':$('hwCard').innerHTML}
   // yeni Bobo bölümü: başlıkta küçük bir davet
