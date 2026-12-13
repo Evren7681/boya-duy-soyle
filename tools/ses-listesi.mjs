@@ -102,6 +102,9 @@ for (const m of ctx.__o.MASCOTS || []) add('tr', `Merhaba! Ben ${m.name}.`);
 // Bobo Baksın!: bobo-bak.js'in söyleyebileceği bütün yorumlar
 { const c = { window: {}, document: {}, console }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'bobo-bak.js'), 'utf8'), c);
   for (const l of c.window.BoboBak.allLines()) both(l.en, l.tr); }
+// Yaşayan Bobo: gıdıklama tepkileri, dolap, ruh hali
+{ const c = { window: {}, document: {}, console }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'bobo-life.js'), 'utf8'), c);
+  for (const l of c.window.BoboLife.allLines()) both(l.en, l.tr); }
 both('Mystery picture!', 'Merhaba! Günün gizemli resmi açıldı!');
 
 // 3) uygulamadan indirilen eksik cümle listeleri

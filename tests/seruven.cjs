@@ -43,7 +43,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(o1!==await p.evaluate(()=>document.getElementById('hnRing').style.strokeDashoffset))fail('ev avında geri sayım var');
     await p.evaluate(()=>__t.show('journey',{tab:1}));await p.waitForTimeout(300);
     await p.dispatchEvent('#jrFamily','pointerup');if(!await p.evaluate(()=>document.getElementById('jrFamily').classList.contains('pp')))fail('düğmede yaylanma yok');
-    await p.click('#wmBobo');await p.waitForTimeout(80);if(!await p.evaluate(()=>document.getElementById('wmBobo').classList.contains('wig')))fail('Bobo dokununca tepki vermiyor');
+    await p.click('#wmBobo');await p.waitForTimeout(80);if(!await p.evaluate(()=>document.getElementById('wmBobo').className.match(/\bb-\w+/)))fail('Bobo dokununca tepki vermiyor');
     await p.close()}
   // 3) Çizim kalitesi: dokulu fırçalar, sihirli iz, canlanan çizim
   {const p=await start('5');const px=()=>p.evaluate(()=>{const c=document.getElementById('dwC'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0,a=0;for(let i=3;i<d.length;i+=4)if(d[i]){n++;if(d[i]<250)a++}return [n,a]});

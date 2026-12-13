@@ -1838,8 +1838,8 @@ html[data-age="3"]:not(.fullnav) .jr-more,html[data-age="4"]:not(.fullnav) .jr-m
 .wm-p b{font-size:15px;line-height:1.1}.wm-p small{font-size:11.5px;opacity:.75;font-weight:700}
 @media (min-width:600px){.wm-p b{font-size:17px}.wm-p small{font-size:12px}}
 .wm-p:active,.wm-p.go{transform:scale(.94)}
-.wm-bobo{position:absolute;left:0;top:0;width:44px;height:44px;z-index:1;pointer-events:none;transition:transform .55s cubic-bezier(.4,1.5,.5,1);animation:wmIdle 2.6s ease-in-out infinite}
-.wm-bobo svg{width:44px;height:44px;filter:drop-shadow(0 3px 0 rgba(29,42,107,.25))}
+.wm-bobo{position:absolute;left:0;top:0;width:52px;height:52px;z-index:1;pointer-events:none;transition:transform .55s cubic-bezier(.4,1.5,.5,1);animation:wmIdle 2.6s ease-in-out infinite}
+.wm-bobo svg{overflow:visible;width:52px;height:52px;filter:drop-shadow(0 3px 0 rgba(29,42,107,.25))}
 .wm-bobo.hop svg{animation:wmHop .55s ease-out}
 @keyframes wmIdle{0%,100%{margin-top:0}50%{margin-top:-4px}}
 @keyframes wmHop{0%{transform:translateY(0)}40%{transform:translateY(-26px) rotate(-8deg)}100%{transform:translateY(0)}}
@@ -2102,3 +2102,47 @@ html:not(.kid) .scr :is(p,li,td,h2,h3,pre){-webkit-user-select:text;user-select:
 html.native .pwa-only{display:none!important}
 .wk-nm{display:flex;align-items:center;gap:8px;justify-content:center;margin:8px 0;font-weight:600}
 .wk-nm input{width:24px;height:24px}
+
+/* ---- yaşayan Bobo: dokunma tepkileri (animasyon svg'de; düğmenin konumu transform ile taşınıyor) ---- */
+html.kid .scr .wm-bobo{min-width:52px;min-height:52px}
+.wm-bobo svg{transform-origin:50% 90%}
+.wm-bobo.b-giggle svg{animation:bGig .7s ease-in-out}
+.wm-bobo.b-laugh svg{animation:bGig .35s ease-in-out 4}
+.wm-bobo.b-wave svg{animation:bWave .8s ease-in-out}
+.wm-bobo.b-jump svg,.wm-bobo.b-stretch svg{animation:bJump .7s cubic-bezier(.3,1.6,.5,1)}
+.wm-bobo.b-spin svg{animation:bSpin .8s ease-in-out}
+.wm-bobo.b-peek svg{animation:bPeek .8s ease-in-out}
+.wm-bobo.b-sneeze svg{animation:bSneeze .8s ease-out}
+.wm-bobo.b-hug svg{animation:bHug .9s ease-in-out}
+.wm-bobo.b-yawn svg,.wm-bobo.b-tired svg{animation:bYawn 1.4s ease-in-out}
+@keyframes bGig{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg) scale(1.04)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg) scale(1.04)}80%{transform:rotate(4deg)}}
+@keyframes bWave{0%,100%{transform:rotate(0)}25%,75%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+@keyframes bJump{0%,100%{transform:translateY(0) scale(1)}15%{transform:scale(1.12,.86)}50%{transform:translateY(-30px) scale(.95,1.08)}80%{transform:scale(1.08,.92)}}
+@keyframes bSpin{to{transform:rotate(360deg)}}
+@keyframes bPeek{0%,100%{transform:scale(1)}35%,60%{transform:scale(.2);opacity:.3}}
+@keyframes bSneeze{0%,100%{transform:scale(1)}40%{transform:scale(.92,1.08) rotate(-6deg)}55%{transform:scale(1.15,.9) rotate(6deg)}}
+@keyframes bHug{0%,100%{transform:scale(1)}40%,60%{transform:scale(1.18)}}
+@keyframes bYawn{0%,100%{transform:scale(1)}50%{transform:scale(1.06,.94) translateY(4px) rotate(-4deg)}}
+/* keşif anı: eşya yukarıdan süzülüp Bobo'ya iner */
+.wm-find{position:absolute;left:0;top:0;width:52px;height:52px;z-index:2;pointer-events:none}
+.wm-find svg{width:52px;height:52px;overflow:visible;animation:bFind 1.3s cubic-bezier(.3,1.2,.5,1) both;filter:drop-shadow(0 0 8px #fff59d)}
+@keyframes bFind{0%{transform:translateY(-70px) scale(.4);opacity:0}30%{transform:translateY(-60px) scale(1.2) rotate(-10deg);opacity:1}60%{transform:translateY(-55px) scale(1.1) rotate(8deg)}100%{transform:translateY(-14px) scale(.7);opacity:.2}}
+/* yorulunca Bobo'nun gösterdiği bölge */
+.wm-p.beck{animation:bBeck .9s ease-in-out 3}
+@keyframes bBeck{0%,100%{box-shadow:0 0 0 0 rgba(255,202,40,0)}50%{box-shadow:0 0 0 8px rgba(255,202,40,.85)}}
+@media (prefers-reduced-motion:reduce){.wm-bobo[class*="b-"] svg,.wm-find svg,.wm-p.beck{animation:none!important}}
+html[data-motion="r"] .wm-bobo[class*="b-"] svg,html[data-motion="r"] .wm-find svg,html[data-motion="r"] .wm-p.beck{animation:none!important}
+/* Bobo'nun Dolabı */
+.jr-dolap{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:4px 16px 4px 10px;border:0;border-radius:999px;background:var(--card);box-shadow:0 4px 0 var(--line);font:inherit;font-weight:800;color:var(--ink);cursor:pointer}
+.jr-dolap span{font-size:26px;line-height:1}html.quiet .jr-dolap b{display:none}html.quiet .jr-dolap{padding:4px 10px}
+#jrDolap.new::after{content:"";position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#ff7043;box-shadow:0 0 0 3px var(--card)}
+.dl-h{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 6px}
+.dl-prev{display:flex;justify-content:center;align-items:flex-end;gap:10px}
+.dl-bobo{width:150px;height:150px}.dl-bobo svg{width:100%;height:100%;overflow:visible}
+.dl-prev .wr-prev{width:96px;height:96px;margin:0}
+.dl-grid button svg{overflow:visible}
+.dl-lk{position:relative;background:var(--soft);opacity:.9}
+.dl-sh{display:block;filter:grayscale(1) brightness(1.6) contrast(.5);opacity:.55}
+.dl-ic{position:absolute;top:6px;right:8px;font-size:22px}
+.dl-lk small{font-size:12px;line-height:1.2;text-align:center}
+html.quiet .dl-lk small,html.quiet .dl-grid b,html.quiet .dl-grid small{display:none}

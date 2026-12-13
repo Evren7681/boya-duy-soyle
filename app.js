@@ -22,8 +22,8 @@ function juice(e,c){try{if(UI.vib&&navigator.vibrate)navigator.vibrate(8)}catch(
 // her düğme bırakılınca yumuşak bir yaylanma
 document.addEventListener('pointerup',e=>{const b=e.target.closest&&e.target.closest('button,.pic');if(!b||b.disabled||reducedMotion())return;b.classList.remove('pp');void b.offsetWidth;b.classList.add('pp');setTimeout(()=>b.classList.remove('pp'),340)},{passive:true});
 // karakterler dokununca tepki verir (Bobo haritada, oyun arkadaşı yolculukta)
-document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('#wmBobo,#jrMas');if(!m)return;e.stopPropagation();m.classList.remove('wig');void m.offsetWidth;m.classList.add('wig');SFX.pop();
-  if(m.id==='wmBobo')guide("Hi! I'm Bobo. Where shall we go?",'Merhaba! Ben Bobo. Nereye gidelim?');else{const L=['Hello!','Hi there!','Let\'s play!','You are my friend!'];say(L[Math.floor(Math.random()*L.length)])}},true);
+document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('#wmBobo,#jrMas');if(!m)return;e.stopPropagation();if(m.id!=='wmBobo'){m.classList.remove('wig');void m.offsetWidth;m.classList.add('wig');SFX.pop()}
+  if(m.id==='wmBobo')boboTap(m);else{const L=['Hello!','Hi there!','Let\'s play!','You are my friend!'];say(L[Math.floor(Math.random()*L.length)])}},true);
 const vib=k=>{if(!UI.vib||!navigator.vibrate||k==='no')return;try{navigator.vibrate(k==='no'?[40,40,40]:k==='win'?[30,50,30,50,60]:25)}catch(e){}};
 function syncMark(k){try{const m=JSON.parse(localStorage.getItem('bds_syncT')||'{}');m[k]=Date.now();localStorage.setItem('bds_syncT',JSON.stringify(m));if(typeof syncSoon==='function')syncSoon()}catch(e){}}
 const dkOff=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
@@ -73,16 +73,28 @@ function applyCalm(){const c=isCalm();if(document.body.classList.contains('calm'
 const myMascot=()=>{const p=prof();return p&&MSC(p.m)||null};
 function fitMascot(p){const m=MSC(p.m);if(!m||m.age===p.age)return;const i=Math.max(0,mascotsFor(m.age,m.g).indexOf(m)),nw=mascotsFor(p.age,m.g),n=nw[i]||nw[0];if(!n)return;if(p.av===p.m)p.av=n.id;p.m=n.id}
 // maskotu giydirme: yıldızla alınan şapka, gözlük, fular... her maskotun baş/göz/boyun noktası
-const WEAR=[['partyhat','party hat','parti şapkası','t',6],['cap','cap','kasket','t',8],['crown','crown','taç','t',15],['sunglasses','sunglasses','güneş gözlüğü','e',10],['bowtie','bow tie','papyon','n',5],['scarf','scarf','atkı','n',7]];
+// dolap eşyaları bobo-life.js'ten gelir (keşifle açılır, yıldızla alınmaz)
+const WEAR=BoboLife.ITEMS.map(x=>[x.id,x.en,x.tr,x.s]);
 const WEAR_SVG={partyhat:c=>`<path d="M0 -78L-32 0H32Z" fill="#ab47bc" ${MSK_ST}/><path d="M-16 -36L10 -60M-24 -14L24 -50M-6 -4L28 -30" stroke="#fdd835" stroke-width="7" stroke-linecap="round"/><path d="M0 -78L-32 0H32Z" fill="none" ${MSK_ST}/><circle cy="-80" r="10" fill="#ff7043" ${MSK_ST}/>`,
   cap:c=>MSK_ACC.cap('#e53935'),crown:c=>`<path d="M-44 0V-42L-22 -18L0 -50L22 -18L44 -42V0Z" fill="#fdd835" ${MSK_ST}/><circle cy="-14" r="7" fill="#e53935" ${MSK_ST}/><circle cx="-26" cy="-10" r="5" fill="#42a5f5" ${MSK_ST}/><circle cx="26" cy="-10" r="5" fill="#66bb6a" ${MSK_ST}/>`,
   sunglasses:c=>`<rect x="-50" y="-16" width="42" height="30" rx="12" fill="#263238" ${MSK_ST}/><rect x="8" y="-16" width="42" height="30" rx="12" fill="#263238" ${MSK_ST}/><path d="M-8 -6Q0 -12 8 -6" fill="none" stroke="#1d2a6b" stroke-width="5"/><path d="M-42 -8L-30 -8M16 -8L28 -8" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>`,
-  bowtie:c=>MSK_ACC.bowtie('#1e88e5'),scarf:c=>`<path d="M-56 -12Q0 16 56 -12L56 8Q0 34 -56 8Z" fill="#e53935" ${MSK_ST}/><path d="M18 14L32 54L14 56L6 18Z" fill="#e53935" ${MSK_ST}/><path d="M-30 4Q0 14 30 4" stroke="#fff" stroke-width="5" fill="none" opacity=".6"/>`};
+  bowtie:c=>MSK_ACC.bowtie('#1e88e5'),scarf:c=>`<path d="M-56 -12Q0 16 56 -12L56 8Q0 34 -56 8Z" fill="${c||'#e53935'}" ${MSK_ST}/><path d="M18 14L32 54L14 56L6 18Z" fill="${c||'#e53935'}" ${MSK_ST}/><path d="M-30 4Q0 14 30 4" stroke="#fff" stroke-width="5" fill="none" opacity=".6"/>`,
+  astro:c=>`<path d="M0 -62V-84" stroke="#1d2a6b" stroke-width="5"/><circle cy="-90" r="8" fill="#ff7043" ${MSK_ST}/><path d="M-52 2Q-54 -64 0 -64Q54 -64 52 2Z" fill="#eceff1" ${MSK_ST}/><rect x="-54" y="-14" width="108" height="16" rx="8" fill="#64b5f6" ${MSK_ST}/><path d="M-22 -40l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#fdd835" stroke="#1d2a6b" stroke-width="3"/>`,
+  beret:c=>`<path d="M-2 -34q2 -14 12 -12" fill="none" stroke="#1d2a6b" stroke-width="6" stroke-linecap="round"/><ellipse cx="-6" cy="-14" rx="58" ry="22" fill="#d81b60" ${MSK_ST}/><circle cx="-28" cy="-18" r="5" fill="#fdd835"/><circle cx="-8" cy="-24" r="5" fill="#42a5f5"/><circle cx="14" cy="-16" r="5" fill="#66bb6a"/>`,
+  wizard:c=>`<path d="M0 -96L-30 -6H30Z" fill="#5e35b1" ${MSK_ST}/><ellipse cy="-4" rx="54" ry="12" fill="#5e35b1" ${MSK_ST}/><path d="M-4 -60l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#fdd835"/><circle cx="12" cy="-34" r="4" fill="#fdd835"/><circle cx="-12" cy="-24" r="3" fill="#fff"/>`};
 // [baş(şapka tabanı) y, göz y, boyun y, ölçek]; null: o bölgeye takılmaz (taç, boynuz, kask)
 const WEAR_A={chick:[72,150,262,1],bunny:[96,172,270,.95],bear:[74,145,258,1],panda:[72,150,266,1],penguin:[62,160,262,1],lion:[50,150,262,1],fox:[88,147,258,.95],unicorn:[null,157,262,.95],
   princess:[null,180,284,.85],robot:[78,137,266,1.1],prince:[null,175,284,.85],astro:[null,165,270,.9],dino:[76,147,262,1]};
 const wearOn=()=>{if(!P)return {};P.wear=P.wear||{own:[],on:{}};return P.wear.on};
-function wearSvg(M){const A=WEAR_A[M.base];if(!A||!P||!P.wear)return '';const on=P.wear.on||{};return ['n','e','t'].map(sl=>{const id=on[sl],y=A[{t:0,e:1,n:2}[sl]];if(!id||y==null)return '';return `<g transform="translate(150 ${y}) scale(${A[3]})">${WEAR_SVG[id]()}</g>`}).join('')}
+function wearSvg(M){const A=WEAR_A[M.base];if(!A||!P||!P.wear)return '';const on=P.wear.on||{};return ['n','e','t'].map(sl=>{const id=on[sl],y=A[{t:0,e:1,n:2}[sl]];if(!id||y==null||!WEAR_SVG[id])return '';return `<g transform="translate(150 ${y}) scale(${A[3]})">${WEAR_SVG[id](wearCol(id))}</g>`}).join('')}
+// haritadaki Bobo (boyama ayısı) da aynı dolaptan giyer: [baş, göz, boyun, ölçek]
+const BOBO_A=[66,108,182,.78];
+function boboWear(){const on=P&&P.wear&&P.wear.on||{};return ['n','e','t'].map(sl=>{const id=on[sl];if(!id||!WEAR_SVG[id])return '';return `<g class="bw" transform="translate(150 ${BOBO_A[{t:0,e:1,n:2}[sl]]}) scale(${BOBO_A[3]})">${WEAR_SVG[id](wearCol(id))}</g>`}).join('')}
+function boboHtml(){return svgOf(byId('bear')||PICS[0]).replace(/<\/svg>$/,boboWear()+'</svg>')}
+function boboInto(el){if(!el)return;el.innerHTML=boboHtml();paintWith(el,defaultFill(byId('bear')||PICS[0]))}
+// "senin rengin": atkı, çocuğun bu hafta en çok seçtiği renge boyanır
+function boboCol(c){try{if(!P||!c||!/^#[0-9a-f]{3,8}$/i.test(c)||/^#f{3}(f{3})?$/i.test(c))return;const b=lifeSt(),w=wkKey();if(!b.col||b.col.w!==w)b.col={w,c:{}};b.col.c[c]=(b.col.c[c]||0)+1}catch(e){}}
+function wearCol(id){if(id!=='scarf'||!P||!P.life||!P.life.col||P.life.col.w!==wkKey())return undefined;const e=Object.entries(P.life.col.c).sort((a,b)=>b[1]-a[1])[0];return e?e[0]:undefined}
 function mascotFull(M){const on=P&&P.wear&&P.wear.on||{},A=WEAR_A[M.base]||[];const keep=M.a.filter(([t,x,y])=>!(on.t&&A[0]!=null&&['cap','bow','flower'].includes(t)&&y<(A[1]||150))&&!(on.e&&A[1]!=null&&t==='glasses')&&!(on.n&&t==='bowtie'));
   return mascotSvg(Object.assign({},M,{a:keep}))+wearSvg(M)}
 const mascotInto=el=>{const M=myMascot();if(!M)return false;el.innerHTML=`<svg viewBox="0 0 300 300" role="img" aria-label="${M.name}">${mascotFull(M)}</svg>`;return true};
@@ -444,7 +456,7 @@ function renderPal(){const my=(P&&P.myColors)||[];
   $('pal').className='pal pal-'+A.pal.length;$('pal').innerHTML=PAL.map((c,i)=>A.pal.includes(c.en)?`<button style="background:${c.c}" data-i="${i}" aria-label="${c.en}"${cur===c?' class="sel"':''}></button>`:'').join('')+(A.custom?my:[]).map((c,i)=>`<button style="background:${c}" data-mc="${i}" aria-label="benim rengim"${cur&&cur.c===c&&cur.mine?' class="sel"':''}></button>`).join('')+(A.custom?`<button class="mcadd" id="mcAdd" aria-label="Kendi rengini yap">+</button>`:'')}
 $('pal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='mcAdd'){SFX.tap();$('mcPanel').hidden=!$('mcPanel').hidden;mcUpd();return}
-  if(b.dataset.mc!==undefined){const c=P.myColors[+b.dataset.mc];cur=Object.assign({c,mine:1},mixName(c))}else cur=PAL[+b.dataset.i];
+  if(b.dataset.mc!==undefined){const c=P.myColors[+b.dataset.mc];cur=Object.assign({c,mine:1},mixName(c))}else cur=PAL[+b.dataset.i];boboCol(cur&&cur.c);
   $('pal').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));$('cname').innerHTML=`<b>${cur.en}</b> · ${cur.tr}`;if(cur.mine)say(cur.en);else sayColor(cur)});
 const mcUpd=()=>{const h=+$('mcH').value,l=+$('mcL').value,c=hsl2hex(h,h>=360?0:85,l);$('mcPrev').style.background=c;const n=mixName(c);$('mcName').textContent=`${n.tr} · ${n.en}`;return c};
 ['mcH','mcL'].forEach(id=>$(id).addEventListener('input',mcUpd));
@@ -991,7 +1003,7 @@ function renderDTools(){
   $('dwEraser').classList.toggle('on',dw.tool==='eraser');$('dwStampBtn').classList.toggle('on',dw.tool==='stamp');$('dwMirror').classList.toggle('on',dw.mirror>0);
 }
 $('dwPal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SFX.tap();
-  if(b.dataset.c==='rb'){dw.tool='rainbow';say('Rainbow!')}else{dw.tool='pen';dw.color=b.dataset.c;const pc=PAL.find(x=>x.c===dw.color);say(pc?pc.en:'dark blue')}
+  if(b.dataset.c==='rb'){dw.tool='rainbow';say('Rainbow!')}else{dw.tool='pen';dw.color=b.dataset.c;boboCol(dw.color);const pc=PAL.find(x=>x.c===dw.color);say(pc?pc.en:'dark blue')}
   $('dwStamps').classList.remove('on');renderDTools()});
 $('dwBr').addEventListener('click',e=>{const b=e.target.closest('[data-br]');if(!b)return;SFX.tap();dw.brush=b.dataset.br;if(dw.tool!=='rainbow')dw.tool='pen';$('dwStamps').classList.remove('on');const B=BRUSHES.find(x=>x.id===dw.brush);guide(B.en,B.tr);renderDTools()});
 $('dwSizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dw.size=+b.dataset.s;if(dw.tool==='stamp')dw.tool='pen';SFX.tap();renderDTools()});
@@ -1009,8 +1021,8 @@ let bbTok=0;
 function bbHide(){bbTok++;const o=$('bbLook');if(o){o.hidden=true;o.className='bb-look';o.innerHTML=''}}
 async function boboLook(){const b=$('dwLook');if(b.disabled||!window.BoboBak)return;SFX.tap();b.disabled=true;const tok=++bbTok;
   let r;try{r=await BoboBak.analyzeDrawing($('dwC').toDataURL('image/png'))}catch(e){r=null}
-  if(tok!==bbTok)return;b.disabled=false;if(!r)return;
-  const o=$('bbLook'),bear=byId('bear')||PICS[0];o.innerHTML=`<span class="bb-bobo">${svgOf(bear)}<i class="bb-lens" aria-hidden="true">🔍</i></span><div class="bb-say" role="status"><b lang="en">${esc(r.lines.en)}</b><small>${esc(r.lines.tr)}</small></div>`;
+  if(tok!==bbTok)return;b.disabled=false;if(!r)return;if(!r.empty)boboEv('look');
+  const o=$('bbLook'),bear=byId('bear')||PICS[0];o.innerHTML=`<span class="bb-bobo">${boboHtml()}<i class="bb-lens" aria-hidden="true">🔍</i></span><div class="bb-say" role="status"><b lang="en">${esc(r.lines.en)}</b><small>${esc(r.lines.tr)}</small></div>`;
   paintWith(o.querySelector('.bb-bobo'),defaultFill(bear));o.hidden=false;o.className='bb-look'+(reducedMotion()?' talk':' scan');
   boboLook.last=r;
   setTimeout(()=>{if(tok!==bbTok)return;o.className='bb-look talk';SFX.pop&&SFX.pop();guide(r.lines.en,r.lines.tr)},reducedMotion()?0:1500)}
@@ -2191,7 +2203,7 @@ function renderValue(){const v=curVal;vstate();
   $('vlBody').querySelectorAll('.vtales [data-tale]').forEach(b=>paintWith(b.querySelector('.tp-c'),tFill(tpic(TALES.find(t=>t.id===b.dataset.tale).cover))));
   $('vlBody').querySelectorAll('.fb-av').forEach(el=>setAv(el,M.m||M.av));
   $('vlSay').onclick=()=>say(v.phrase.en);
-  $('vlDone').onclick=()=>{if(P.vfd[dk()+'|'+v.id])return;P.vfd[dk()+'|'+v.id]=1;P.vf[v.id]=(P.vf[v.id]||0)+1;giveStar();questDo('art');dayDo('story');save();SFX.win();toast('İyilik ağacına bir meyve eklendi! +1 yıldız');renderValue()};
+  $('vlDone').onclick=()=>{if(P.vfd[dk()+'|'+v.id])return;P.vfd[dk()+'|'+v.id]=1;P.vf[v.id]=(P.vf[v.id]||0)+1;giveStar();questDo('art');boboEv('value');dayDo('story');save();SFX.win();toast('İyilik ağacına bir meyve eklendi! +1 yıldız');renderValue()};
   setTimeout(()=>{if(scr==='value')guide(v.phrase.en,v.tr+'. '+v.desc,'')},300);
 }
 $('vlBody').addEventListener('click',e=>{const to=e.target.closest('[data-tale-open],.vtales [data-tale]');if(to){SFX.tap();openTale(to.dataset.taleOpen||to.dataset.tale);return}
@@ -3139,11 +3151,11 @@ const WM=[
   <path d="M150 64l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#ffca28" ${WM_ST}/>`}
 ];
 function renderWorld(){const el=$('wMap');if(!el||!P)return;const last=WM.some(w=>w.id===P.wmLast)?P.wmLast:'home';
-  el.innerHTML=`<div class="wm-row">${WM.map(w=>`<button class="wm-p" data-wm="${w.id}" style="--sky:${w.sky}" aria-label="${w.tr}"><svg viewBox="0 18 180 112" aria-hidden="true">${w.svg}</svg><b>${w.tr}</b><small lang="en">${w.en}</small></button>`).join('')}<button class="wm-bobo" id="wmBobo" aria-label="Bobo">${svgOf(byId('bear')||PICS[0])}</button></div>`;
-  {const b=$('wmBobo');paintWith(b,defaultFill(byId('bear')||PICS[0]))}
-  requestAnimationFrame(()=>wmPlace(last,false))}
+  el.innerHTML=`<div class="wm-row">${WM.map(w=>`<button class="wm-p" data-wm="${w.id}" style="--sky:${w.sky}" aria-label="${w.tr}"><svg viewBox="0 18 180 112" aria-hidden="true">${w.svg}</svg><b>${w.tr}</b><small lang="en">${w.en}</small></button>`).join('')}<button class="wm-bobo" id="wmBobo" aria-label="Bobo">${boboHtml()}</button></div>`;
+  boboInto($('wmBobo'));jrDolapDot();
+  requestAnimationFrame(()=>wmPlace(last,false));clearTimeout(renderWorld.t);renderWorld.t=setTimeout(boboReveal,900)}
 function wmPlace(id,anim){const el=$('wMap'),b=$('wmBobo'),t=el&&el.querySelector(`[data-wm="${id}"]`);if(!b||!t)return;
-  b.classList.toggle('hop',!!anim);b.style.transform=`translate(${t.offsetLeft+t.offsetWidth-52}px,${t.offsetTop+6}px)`;if(!anim)hCenter(el.querySelector('.wm-row'),t)}
+  b.classList.toggle('hop',!!anim);b.style.transform=`translate(${t.offsetLeft+t.offsetWidth-48}px,${t.offsetTop-2}px)`;if(!anim)hCenter(el.querySelector('.wm-row'),t)}
 $('jrAlb').onclick=()=>{SFX.tap();guide('My album','Albümüm');show('album',{tab:1})};$('jrFamily').onclick=()=>{SFX.tap();openFamily()};
 const young=()=>age()<=4;
 $('wMap').addEventListener('click',e=>{const t=e.target.closest('[data-wm]');if(!t)return;const w=WM.find(x=>x.id===t.dataset.wm);SFX.tap();
@@ -3199,7 +3211,7 @@ function dqGo(i){const q=dqPlan(),s=q.s[i];if(!s)return;try{guide(DQ_SAY[s.k][0]
   if(s.o==='value')return tabGo('values');
   const t=nextTale(null);if(t)openTale(t.id);else tabGo('tales')}
 // tamamlanma: o türden bir etkinlik bitince ilgili adım dolar (sıra zorunlu değil)
-function dayDo(k){try{if(!P)return;const q=dqPlan(),i=DQ_KINDS.indexOf(k);if(i<0||q.done[i])return;q.done[i]=1;save()}catch(e){}}
+function dayDo(k){try{if(!P)return;boboEv(k);const q=dqPlan(),i=DQ_KINDS.indexOf(k);if(i<0||q.done[i])return;q.done[i]=1;save()}catch(e){}}
 $('dayQ').addEventListener('click',e=>{const b=e.target.closest('[data-dq]');if(!b)return;SFX.tap();dqGo(+b.dataset.dq)});
 function renderJourney(){if(!P)return;applyAgeLook();renderDayQ();JR.back=false;JR.pend=null;const L=UL(),ci=jrIdx(),u=L[ci];JR.view=ci;const O=jrOrder(ci);
   const p=prof();setAv($('jrAv'),p.av);$('jrName').textContent=(p.auto?'':p.name)||'Merhaba!';$('jrStars').textContent=P.stars;
@@ -3236,7 +3248,7 @@ function renderJourney(){if(!P)return;applyAgeLook();renderDayQ();JR.back=false;
     const nx=O[cur];jrBubble(nx==='chest'?'Bütün durakları geçtin! Hazine sandığını aç!':`Süper! Sıradaki durak: ${JR_K[nx]?JR_K[nx].t:''}`,nx==='chest'?'Open the treasure!':'Well done!');spoke=true}
   try{renderJrFam(u)}catch(e){}
   {const m=$('jrMore');if(m)m.onclick=e=>{const b=e.target.closest('[data-mo]');if(!b)return;SFX.tap();const k=b.dataset.mo;if(k==='move')openMove();else{tabSay(k);show(k,{tab:1})}}}
-  $('jrDeco').onclick=()=>{SFX.tap();jrDecoShop()};
+  $('jrDeco').onclick=()=>{SFX.tap();jrDecoShop()};$('jrDolap').onclick=()=>{SFX.tap();guide('My wardrobe',"Bobo'nun Dolabı");wearShop()};
   if(isCalm()&&!spoke&&!JR.calmSaid){JR.calmSaid=1;jrBubble('Akşam oldu. Şimdi sakin oyunlar ve masal zamanı.','Good evening!');spoke=true}
   if(!spoke)try{buddyHello()}catch(e){}
   if(!spoke)setTimeout(moodAsk,600)
@@ -3252,24 +3264,57 @@ const DECO=[['flower','flower','çiçek',3,'<circle cx="24" cy="18" r="6" fill="
 const DSLOT={v:[[.2,.25],[.84,.55],[.16,.6],[.82,.84],[.3,.93],[.86,.14]],h:[[.18,.86],[.36,.18],[.6,.88],[.72,.16],[.9,.88],[.04,.2]]};
 const jrDeco=u=>{P.deco=P.deco||{};return P.deco[u.id]=P.deco[u.id]||[]};
 const jrDecoHtml=u=>jrDeco(u).map((id,i)=>{const d=DECO.find(x=>x[0]===id);return d?`<button class="jr-dc" data-dc="${id}" data-i="${i}" aria-label="${d[1]}" lang="en"><svg viewBox="0 0 48 48" aria-hidden="true">${d[4]}</svg></button>`:''}).join('');
-function jrDecoShop(tab){if(tab==='wear')return wearShop();const u=UL()[JR.view];if(!u)return;const have=jrDeco(u),full=have.length>=6;
+function jrDecoShop(tab){if(tab==='wear')return wearShop(true);const u=UL()[JR.view];if(!u)return;const have=jrDeco(u),full=have.length>=6;
   $('jrBox').innerHTML=`${shopTabs('deco')}<h2>Dünyanı süsle</h2><p class="small">Yıldızlarınla bu bölüme süs koy. Sende <b>★ ${P.stars}</b> var.</p>${full?'<p class="small"><b>Bu bölüm dolu! Başka bölümü de süsleyebilirsin.</b></p>':''}
    <div class="dc-shop">${DECO.map(([id,en,tr,c,svg])=>`<button data-buy="${id}"${full||P.stars<c?' disabled':''}><svg viewBox="0 0 48 48" aria-hidden="true">${svg}</svg><b lang="en">${en}</b><small>${tr}</small><i>★ ${c}</i></button>`).join('')}</div>
    <button class="btn sm" data-buy="x">Kapat</button>`;$('jrDlg').classList.add('on')}
 $('jrBox').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b||b.disabled)return;const id=b.dataset.buy;$('jrDlg').classList.remove('on');if(id==='x'){SFX.tap();return}
   const d=DECO.find(x=>x[0]===id),u=UL()[JR.view];if(!d||!u||P.stars<d[3])return;P.stars-=d[3];jrDeco(u).push(id);save();SFX.win();renderJourney();
   const el=[...$('jrMap').querySelectorAll('.jr-dc')].pop();if(el)el.classList.add('pop');guide(`A ${d[1]}!`,`Dünyana bir ${d[2]} koydun!`,d[1])});
-const shopTabs=k=>myMascot()?`<div class="shop-t" role="tablist"><button data-shop="deco" class="${k==='deco'?'sel':''}">Dünyanı süsle</button><button data-shop="wear" class="${k==='wear'?'sel':''}">Arkadaşını giydir</button></div>`:'';
-function wearShop(){const M=myMascot();if(!M)return jrDecoShop('deco');const W=P.wear=P.wear||{own:[],on:{}},A=WEAR_A[M.base]||[];
-  $('jrBox').innerHTML=`${shopTabs('wear')}<div class="wr-prev" id="wrPrev"></div><p class="small">Sende <b>★ ${P.stars}</b> var. Aldığını dokunarak tak ya da çıkar.</p>
-   <div class="dc-shop">${WEAR.map(([id,en,tr,sl,c])=>{const own=W.own.includes(id),on=W.on[sl]===id,na=A[{t:0,e:1,n:2}[sl]]==null;
-     return `<button data-wr="${id}"${na||(!own&&P.stars<c)?' disabled':''} class="${on?'on':''}"><svg viewBox="-60 -90 120 150" aria-hidden="true">${WEAR_SVG[id]()}</svg><b lang="en">${en}</b><small>${tr}</small><i>${na?'Uymuyor':on?'Takılı ✓':own?'Tak':'★ '+c}</i></button>`}).join('')}</div>
-   <button class="btn sm" data-buy="x">Kapat</button>`;mascotInto($('wrPrev'));$('jrDlg').classList.add('on')}
+const shopTabs=k=>`<div class="shop-t" role="tablist"><button data-shop="deco" class="${k==='deco'?'sel':''}">Dünyanı süsle</button><button data-shop="wear" class="${k==='wear'?'sel':''}">Bobo'nun Dolabı</button></div>`;
+// Bobo'nun Dolabı: açılmış eşyalar dokununca takılır/çıkar; kilitliler gölge + resimli ipucu (fiyat yok)
+function wearShop(tabs){const W=P.wear=P.wear||{own:[],on:{}},M=myMascot(),b=lifeSt();b.fresh=0;save();jrDolapDot();
+  const sv=(id,c)=>`<svg viewBox="-62 -100 124 160" aria-hidden="true">${WEAR_SVG[id](c)}</svg>`;
+  $('jrBox').innerHTML=`${tabs?shopTabs('wear'):''}<h2 class="dl-h"><span aria-hidden="true">👕</span> Bobo'nun Dolabı</h2><div class="dl-prev"><span class="dl-bobo" id="dlBobo"></span>${M?'<span class="wr-prev" id="wrPrev"></span>':''}</div>
+   <div class="dc-shop dl-grid">${BoboLife.ITEMS.map(it=>{const own=W.own.includes(it.id),on=W.on[it.s]===it.id;
+     return own?`<button data-wr="${it.id}" class="${on?'on':''}" aria-pressed="${on}" aria-label="${it.tr}">${sv(it.id,wearCol(it.id))}<b lang="en">${it.en}</b><small>${it.tr}</small><i>${on?'Takılı ✓':'Tak'}</i></button>`
+       :`<button class="dl-lk" data-lk="${it.id}" aria-label="Kilitli: ${it.hint}"><span class="dl-sh">${sv(it.id)}</span><span class="dl-ic" aria-hidden="true">${it.ic}</span><small>${it.hint}</small></button>`}).join('')}</div>
+   <button class="btn sm" data-buy="x">Kapat</button>`;
+  boboInto($('dlBobo'));if(M)mascotInto($('wrPrev'));$('jrDlg').classList.add('on')}
 $('jrBox').addEventListener('click',e=>{const t=e.target.closest('[data-shop]');if(t){SFX.tap();jrDecoShop(t.dataset.shop);return}
-  const b=e.target.closest('[data-wr]');if(!b||b.disabled)return;const it=WEAR.find(x=>x[0]===b.dataset.wr);if(!it)return;const [id,en,tr,sl,c]=it,W=P.wear;
-  if(!W.own.includes(id)){if(P.stars<c)return;P.stars-=c;W.own.push(id);W.on[sl]=id;SFX.win();guide(`A ${en}!`,`${myMascot().name} artık ${tr} takıyor!`,en)}
-  else{W.on[sl]=W.on[sl]===id?null:id;SFX.tap();if(W.on[sl])say(`${cap(en)}!`)}
-  save();wearShop();try{const a=$('jrMas');if(a&&!mascotInto(a))0;$('jrStars').textContent=P.stars}catch(e){}});
+  const lk=e.target.closest('[data-lk]');if(lk){const it=BoboLife.item(lk.dataset.lk);if(it){SFX.tap();guide(it.he,it.hint)}return}
+  const b=e.target.closest('[data-wr]');if(!b)return;const it=BoboLife.item(b.dataset.wr),W=P.wear;if(!it||!W||!W.own.includes(it.id))return;
+  W.on[it.s]=W.on[it.s]===it.id?null:it.id;SFX.tap();if(W.on[it.s])say(`${cap(it.en)}!`);
+  save();wearShop(!!$('jrBox').querySelector('.shop-t'));try{mascotInto($('jrMas'));boboInto($('wmBobo'))}catch(e){}});
+// ---- yaşayan Bobo: sayaçlar, keşif anı, dokunma tepkileri ----
+function lifeSt(){const b=P.life=P.life||{};if(!b.c){const D=Object.values(P.days||{}),sum=f=>D.reduce((s,d)=>s+(f(d)||0),0);
+    b.c={story:sum(d=>(d.lis||0)+(d.tl||0)),art:sum(d=>(d.col||0)+(d.drw||0)),game:sum(d=>d.wins),value:Object.keys(P.vf||{}).length,look:0}}
+  b.pend=b.pend||[];return b}
+function boboCheck(){const b=lifeSt(),W=P.wear=P.wear||{own:[],on:{}};W.on=W.on||{};
+  const nw=BoboLife.check(Object.assign({},b.c,{days:Object.keys(P.days||{}).length}),W.own);
+  nw.forEach(id=>{W.own.push(id);b.pend.push(id)});if(nw.length){b.fresh=1;save();jrDolapDot()}return nw}
+function boboEv(k){try{if(!P)return;const b=lifeSt();b.c[k]=(b.c[k]||0)+1;if(['story','art','game'].includes(k))b.last={k,d:dk()};boboCheck()}catch(e){}}
+function jrDolapDot(){const d=$('jrDolap');if(d&&P)d.classList.toggle('new',!!(P.life&&P.life.fresh))}
+// haritaya dönünce: Bobo bulduğu eşyayı gösterir, takar ve nedenini söyler (kutu yok, içerik belli)
+function boboReveal(){try{if(scr!=='journey'||!P)return;const b=lifeSt();boboCheck();if(!b.pend.length)return;const bo=$('wmBobo'),row=$('wMap')&&$('wMap').querySelector('.wm-row');if(!bo||!row)return;
+  const id=b.pend.shift(),it=BoboLife.item(id);save();if(!it)return;
+  const fin=()=>{wearOn()[it.s]=id;save();boboInto(bo);try{mascotInto($('jrMas'))}catch(x){}bo.classList.remove('b-hug');void bo.offsetWidth;bo.classList.add('b-hug');setTimeout(()=>bo.classList.remove('b-hug'),900);
+    [523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.25,'sine',.1));guide(it.why.en,it.why.tr);jrDolapDot()};
+  if(reducedMotion())return fin();
+  const g=document.createElement('span');g.className='wm-find';g.setAttribute('aria-hidden','true');g.innerHTML=`<svg viewBox="-62 -100 124 160">${WEAR_SVG[id](wearCol(id))}</svg>`;
+  g.style.transform=bo.style.transform;row.append(g);tone(880,0,.3,'sine',.08,1320);setTimeout(()=>{g.remove();fin()},1300)}catch(e){}}
+const BT={t:[],n:0,last:'',laughed:false,said:false};
+const BSFX={giggle:()=>[880,988,1175].forEach((f,i)=>tone(f,i*.07,.09,'sine',.08)),laugh:()=>[880,988,1175,988,1175,1319].forEach((f,i)=>tone(f,i*.08,.1,'sine',.08)),
+  jump:()=>tone(260,0,.25,'sine',.12,780),spin:()=>tone(400,0,.4,'triangle',.08,1200),sneeze:()=>{tone(700,0,.15,'sine',.06,900);tone(220,.22,.12,'triangle',.08,120)},
+  yawn:()=>tone(520,0,.7,'sine',.07,260),tired:()=>tone(600,0,.5,'sine',.07,300),stretch:()=>tone(300,0,.5,'sine',.08,600)};
+function boboTap(m){if(!P)return;let r;
+  // günün ilk dokunuşu: ruh hali ya da son etkinliği hatırlama; sonra gıdıklama
+  if(!BT.said){BT.said=true;r=BoboLife.mood(nowMin(),lifeSt().last,dk())}else r=BoboLife.tap(BT,Date.now());
+  const k='b-'+r.k;m.className=m.className.replace(/\bb-\w+/g,'').trim();void m.offsetWidth;m.classList.add(k);clearTimeout(m._bt);m._bt=setTimeout(()=>m.classList.remove(k),r.k==='laugh'||r.k==='yawn'||r.k==='tired'?1400:800);
+  (BSFX[r.k]||SFX.pop)();guide(r.en,r.tr);boboTap.last=r;
+  // çok dokununca Bobo yorulur ve bir bölgeyi gösterir: dokunmayı oyuna çevirir
+  if(r.point){const ids=WM.map(w=>w.id).filter(x=>x!==P.wmLast),id=ids[Math.floor(Math.random()*ids.length)],t=$('wMap').querySelector(`[data-wm="${id}"]`);
+    if(t){setTimeout(()=>wmPlace(id,true),700);t.classList.add('beck');setTimeout(()=>t.classList.remove('beck'),3500)}}}
 function jrLayout(){const M=$('jrMap');if(!M||scr!=='journey')return;const W=M.clientWidth,H=M.clientHeight;if(!W||!H)return;
   const ns=[...M.querySelectorAll('.jn')],n=ns.length,hor=W>H*1.2;M.classList.toggle('hor',hor);M.classList.toggle('short',H<360);
   M.querySelectorAll('.jr-dc').forEach(b=>{const sl=DSLOT[hor?'h':'v'][+b.dataset.i]||[.5,.5];b.style.left=(W*sl[0])+'px';b.style.top=(H*sl[1])+'px'});

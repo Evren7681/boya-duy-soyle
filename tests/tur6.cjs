@@ -3,7 +3,7 @@
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
 (async()=>{const U=await srv.start();const b=await chromium.launch();const errs=[];const fail=m=>errs.push(m);
   const run=async AGE=>{
-  const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();p.on('pageerror',e=>fail(AGE+' JS: '+e.message));
+  const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();p.on('pageerror',e=>fail(AGE+' JS: '+e.stack));
   await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,save,renderJourney,openTale,finishTale,openMove,openMyStory,engFirst,tpic,get P(){return P}};}');r.fulfill({response:res,body:t})});
   const on=()=>p.evaluate(()=>document.querySelector('.scr.on').id);
   await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click(`#wzBody [data-age="${AGE}"]`);if(await p.$('#wzBody [data-lv]'))await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Elanur');await p.click('#wzNext');
@@ -15,8 +15,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const ch=await p.evaluate(()=>['mom','dad','doctor','redhood','pinocchio'].map(id=>{const x=__t.tpic(id);return x&&/class="r"/.test(x.svg)&&/data-k=/.test(x.svg)}));
   if(ch.some(x=>!x))fail('karakterler eksik: '+ch);
   // giydirme
-  await p.evaluate(()=>{__t.P.stars=40;__t.save();__t.renderJourney()});await p.click('#jrDeco');await p.click('[data-shop="wear"]');await p.click('[data-wr="partyhat"]');await p.waitForTimeout(200);
-  if(!(await p.evaluate(()=>__t.P.wear.own.includes('partyhat'))))fail('şapka alınmadı');await p.click('[data-buy="x"]');
+  await p.evaluate(()=>{__t.P.life={c:{story:0,art:0,game:1,value:0,look:0},pend:[]};__t.save();__t.renderJourney()});await p.waitForTimeout(1600);await p.evaluate(()=>document.getElementById('jrDlg').classList.remove('on'));await p.click('#jrDeco');await p.click('[data-shop="wear"]');
+  if(!(await p.evaluate(()=>__t.P.wear.own.includes('sunglasses'))))fail('gözlük keşifle açılmadı');await p.click('[data-wr="sunglasses"]');await p.click('[data-buy="x"]');
   // masal anlama + sıralama
   await p.evaluate(()=>__t.openTale('redhood'));await p.waitForTimeout(400);await p.click('[data-tm="listen"]');await p.waitForTimeout(300);await p.evaluate(()=>__t.finishTale());await p.waitForTimeout(400);
   await p.evaluate(()=>document.querySelectorAll('#cele.on,#win.on').forEach(x=>x.classList.remove('on')));
