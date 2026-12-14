@@ -2206,3 +2206,44 @@ html[data-age="3"] #color #page,html[data-age="4"] #color #page{touch-action:non
 .wz-friends button.sel{animation:wzHop .55s cubic-bezier(.3,1.6,.5,1)}
 @keyframes wzHop{0%{transform:translateY(0)}40%{transform:translateY(-14px) scale(1.04)}100%{transform:translateY(0)}}
 html[data-motion="r"] .wz-friends button.sel{animation:none}@media (prefers-reduced-motion:reduce){.wz-friends button.sel{animation:none}}
+/* ===== Canlanma büyüsü (canlan.js) ===== */
+.alive-host{position:relative}
+:is(img,svg,canvas,div).alive{transform-origin:50% 80%;will-change:transform}
+:is(img,svg,canvas,div).alive.alive-hop{animation:alHop .8s cubic-bezier(.3,1.5,.5,1) 3}
+:is(img,svg,canvas,div).alive.alive-drive{animation:alDrive 2.4s ease-in-out}
+:is(img,svg,canvas,div).alive.alive-fly{animation:alFly 2.4s ease-in-out}
+:is(img,svg,canvas,div).alive.alive-sail{animation:alSail 1.2s ease-in-out 2}
+:is(img,svg,canvas,div).alive.alive-grow{animation:alGrow 2.4s cubic-bezier(.3,1.4,.5,1)}
+:is(img,svg,canvas,div).alive.alive-shine{animation:alShine 1.2s ease-in-out 2}
+:is(img,svg,canvas,div).alive.alive-wiggle{animation:alWig .6s ease-in-out 4}
+:is(img,svg,canvas,div).alive.alive-settle{animation:alSettle 1.1s cubic-bezier(.3,1.5,.5,1) both}
+:is(img,svg,canvas,div).alive.alive-twinkle{animation:alTwinkle 1.2s ease-in-out 2}
+:is(img,svg,canvas,div).alive.alive-hopto{animation:alHopTo 2.2s ease-in-out both}
+:is(img,svg,canvas,div).alive.alive-rise{animation:alRise 2.4s ease-in-out both}
+/* masal sahnesinde son hâl kalır: yıldız parlak, güneş yukarıda */
+.alive-end.alive-twinkle{filter:drop-shadow(0 0 10px #fff59d)}.alive-end.alive-rise{transform:translateY(-6%);filter:drop-shadow(0 0 12px #ffe082)}
+@keyframes alHop{0%,100%{transform:none}35%{transform:translateY(-14%) scale(1.03,.97)}60%{transform:translateY(0) scale(1.06,.92)}}
+@keyframes alDrive{0%,100%{transform:none}25%{transform:translateX(-9%) rotate(-1deg)}60%{transform:translateX(9%) rotate(1deg)}}
+@keyframes alFly{0%,100%{transform:none}30%{transform:translate(-4%,-12%) rotate(-5deg)}65%{transform:translate(5%,-8%) rotate(5deg)}}
+@keyframes alSail{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg) translateY(-3%)}75%{transform:rotate(5deg) translateY(2%)}}
+@keyframes alGrow{0%{transform:scale(.55)}45%{transform:scale(1.08)}65%{transform:scale(1) rotate(-3deg)}85%{transform:rotate(3deg)}100%{transform:none}}
+@keyframes alShine{0%,100%{transform:none;filter:none}50%{transform:scale(1.07);filter:drop-shadow(0 0 14px #ffe082)}}
+@keyframes alWig{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes alSettle{0%{transform:translateY(-30%);opacity:.4}60%{transform:translateY(2%) scale(1.04,.94);opacity:1}100%{transform:none}}
+@keyframes alTwinkle{0%,100%{transform:none;filter:drop-shadow(0 0 4px #fff59d)}50%{transform:scale(1.1);filter:drop-shadow(0 0 18px #fff59d)}}
+@keyframes alHopTo{0%{transform:none}25%{transform:translate(-8%,-12%)}50%{transform:translate(-16%,0)}75%{transform:translate(-24%,-10%)}100%{transform:translate(-30%,0)}}
+@keyframes alRise{0%{transform:translateY(12%);filter:none}100%{transform:translateY(-6%);filter:drop-shadow(0 0 12px #ffe082)}}
+.alive-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5;border-radius:inherit}
+.alive-fx i{position:absolute;left:var(--x);top:-8%;font-style:normal;font-size:calc(22px*var(--s));color:#ffca28;text-shadow:0 1px 0 #c77800;animation:alStar 2.3s ease-in var(--d) both}
+@keyframes alStar{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(105cqh) rotate(200deg);opacity:0}}
+.alive-fx{container-type:size}
+.alive-fx.out{opacity:0;transition:opacity .35s}
+.alive-bobo{position:absolute;right:3%;bottom:3%;width:30%;max-width:120px;animation:alBobo 2.5s cubic-bezier(.3,1.4,.5,1) both}
+.alive-bobo svg{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 0 rgba(29,42,107,.25))}
+.alive-clap{position:absolute;left:-8%;top:30%;font-size:28px;animation:alClap .35s ease-in-out .5s 5}
+@keyframes alBobo{0%{transform:translateY(120%)}25%{transform:translateY(-8%)}35%{transform:none}55%{transform:translateY(-10%)}65%{transform:none}85%{transform:translateY(-6%)}100%{transform:none}}
+@keyframes alClap{0%,100%{transform:scale(1)}50%{transform:scale(1.35) rotate(-10deg)}}
+/* Hareketler azaltılmış: kıpırtı yok, yalnız yumuşak parlama ve yerinde duran yıldızlar */
+:is(img,svg,canvas,div).alive.alive-calm{animation:none!important;filter:drop-shadow(0 0 12px #ffe082)}
+.alive-fx.calm i{top:var(--y);animation:alFade 1s ease-in-out both}.alive-fx.calm .alive-bobo,.alive-fx.calm .alive-clap{animation:none}
+@keyframes alFade{0%,100%{opacity:0}30%,70%{opacity:1}}

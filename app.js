@@ -92,6 +92,7 @@ const BOBO_A=[66,108,182,.78];
 function boboWear(){const on=P&&P.wear&&P.wear.on||{};return ['n','e','t'].map(sl=>{const id=on[sl];if(!id||!WEAR_SVG[id])return '';return `<g class="bw" transform="translate(150 ${BOBO_A[{t:0,e:1,n:2}[sl]]}) scale(${BOBO_A[3]})">${WEAR_SVG[id](wearCol(id))}</g>`}).join('')}
 function boboHtml(){return svgOf(byId('bear')||PICS[0]).replace(/<\/svg>$/,boboWear()+'</svg>')}
 function boboInto(el){if(!el)return;el.innerHTML=boboHtml();paintWith(el,defaultFill(byId('bear')||PICS[0]))}
+function boboPainted(){const d=document.createElement('div');boboInto(d);return d.innerHTML}
 // "senin rengin": atkı, çocuğun bu hafta en çok seçtiği renge boyanır
 function boboCol(c){try{if(!P||!c||!/^#[0-9a-f]{3,8}$/i.test(c)||/^#f{3}(f{3})?$/i.test(c))return;const b=lifeSt(),w=wkKey();if(!b.col||b.col.w!==w)b.col={w,c:{}};b.col.c[c]=(b.col.c[c]||0)+1}catch(e){}}
 function wearCol(id){if(id!=='scarf'||!P||!P.life||!P.life.col||P.life.col.w!==wkKey())return undefined;const e=Object.entries(P.life.col.c).sort((a,b)=>b[1]-a[1])[0];return e?e[0]:undefined}
@@ -938,10 +939,11 @@ async function openArt(t){const e=gnL().find(z=>z.t===+t);if(!e)return;const box
   box.dataset.k='ds';box._d=d;$('jrDlg').classList.add('on');artTale(d)}
 let awTok=0;
 function artPop(e){const a=$('awPop');if(!a)return;a.classList.remove('on');void a.offsetWidth;a.classList.add('on');SFX.pop&&SFX.pop();
+  {const im=a.querySelector('img');if(im)Alive.play(a,im,{kind:Alive.motionFor(e.w&&byId(e.w)),reduced:reducedMotion(),bobo:boboPainted(),stars:8})}
   const p=e.w&&byId(e.w),c=(e.col||[])[0],C=ART_COLS.find(x=>x[0]===c);
   if(p)guide(`${p.en}! What a lovely ${p.en}!`,`${p.tr}! Ne güzel çizmişsin!`);else if(C)guide(`${C[0][0].toUpperCase()+C[0].slice(1)}! What a lovely picture!`,`Ne güzel ${C[1]} kullanmışsın!`);else guide('What a lovely picture!','Ne güzel bir resim!')}
 function artTale(d){const tok=++awTok;let i=0;const step=()=>{if(tok!==awTok||!$('awDs'))return;const p=d.pics[i];if(!p){$('awSay').textContent='Son! 🌟';return}
-  const sc=$('awDs');sc.className='ds-scene aw-ds';sc.innerHTML=`${dsScene(p.bg)}<span class="ds-bobo">${svgOf(byId('bear')||PICS[0])}</span>${p.fr?`<span class="ds-friend">${dsFrHtml(p.fr)}</span>`:''}<img class="ds-drw" src="${p.img}" alt="">`;
+  const sc=$('awDs');sc.className='ds-scene aw-ds';sc.innerHTML=`${dsScene(p.bg)}<span class="ds-bobo">${svgOf(byId('bear')||PICS[0])}</span>${p.fr?`<span class="ds-friend">${dsFrHtml(p.fr)}</span>`:''}<img class="ds-drw${Alive.dsMotion(p.w)&&!reducedMotion()?' alive alive-end alive-'+Alive.dsMotion(p.w):''}" src="${p.img}" alt="">`;
   paintWith(sc.querySelector('.ds-bobo'),defaultFill(byId('bear')||PICS[0]));const f=sc.querySelector('.ds-friend');if(f&&byId(p.fr))paintWith(f,defaultFill(byId(p.fr)));
   $('awSay').textContent=p.line||'';setTimeout(()=>{if(tok===awTok&&$('awDs'))sc.classList.add('act-'+(p.act||'happy'))},350);try{say(p.w)}catch(x){}
   i++;setTimeout(step,3400)};step()}
@@ -1111,6 +1113,9 @@ function snapPt(p){if(!dwSnap)return p;let best=null,bd=1e9;for(const q of dwSna
 // ---- çizim bitince canlanır: araçlar sürer, roket uçar, hayvanlar zıplar ----
 function dwAlive(p){const w=$('dwWrap');if(reducedMotion())return;const id=p&&p.id||'',k=/rocket|plane|bird|kite|balloon|owl|butterfly/.test(id)?'fly':/car|bus|train|boat|ship|truck|bike|fish/.test(id)?'go':'hop';
   w.classList.remove('alive','fly','go','hop');void w.offsetWidth;w.classList.add('alive',k);setTimeout(()=>w.classList.remove('alive',k),2400)}
+// Canlanma büyüsü (canlan.js): bitirilen çizim canlanır, yıldız yağar, Bobo alkışlar; sonra kutlama
+function aliveGo(host,target,kind,cb,o={}){const st=Alive.play(host,target,Object.assign({kind,reduced:reducedMotion(),bobo:boboPainted()},o,{onEnd:cb}));if(!st){if(cb)cb();return null}
+  try{FX.play('win')}catch(e){}return st}
 function saveDrawing(silent){
   const t=document.createElement('canvas');t.width=t.height=360;const x=t.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,360,360);x.drawImage($('dwC'),0,0,360,360);
   const o={fd:1};if(dw.mode==='steps'&&dw.lesson){o.w=dw.lesson;o.b=Date.now()%6;ageSig('steps')}{const a=artColors($('dwC'));if(a.cols.length)o.col=a.cols}
@@ -1143,7 +1148,8 @@ function renderStep(speak){
   if(speak)guide(i===0?`Let's draw a ${p.en}!`:'Now',i===0?`Hadi ${p.tr} çizelim! Önce ${part[1]} çiz.`:`Şimdi ${part[1]} çiz.`,`Draw the ${part[0]}.`);
 }
 $('stPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SFX.tap();pickLesson(b.dataset.l)});
-$('stNext').onclick=()=>{if(dw.stage==='look'){dw.step=0;SFX.tap();renderStep(true);return}if(dw.stage==='paint'){saveDrawing(true);pic=byId(dw.lesson);win({stay:true});toast('Günlüğüne kaydedildi');const i=STEP_PICS.indexOf(dw.lesson);pickLesson(STEP_PICS[(i+1)%STEP_PICS.length]);return}dw.step++;SFX.tap();renderStep(true)};
+$('stNext').onclick=()=>{if(dw.stage==='look'){dw.step=0;SFX.tap();renderStep(true);return}if(dw.stage==='paint'){if(dw.aliving)return;saveDrawing(true);const L=dw.lesson,lp=byId(L);toast('Günlüğüne kaydedildi');dw.aliving=true;guide('Yay! You did it!','Yaşasın! Çizimin canlandı!');
+    aliveGo($('dwWrap'),[$('dwGuide'),$('dwC')],Alive.motionFor(lp),()=>{dw.aliving=false;if(scr!=='draw'||dw.lesson!==L)return;pic=lp;win({stay:true});const i=STEP_PICS.indexOf(L);pickLesson(STEP_PICS[(i+1)%STEP_PICS.length])});return}dw.step++;SFX.tap();renderStep(true)};
 $('stPrev').onclick=()=>{SFX.tap();if(dw.stage==='look')return stLook();if(dw.stage==='paint'){dw.step=dw.steps.length-1;return renderStep(true)}if(dw.step>0){dw.step--;renderStep(true)}};
 $('stHide').onclick=()=>{dw.hide=!dw.hide;$('stHide').textContent=dw.hide?'İzi göster':'İzi gizle';renderStep(false)};
 
@@ -1951,7 +1957,8 @@ $('dtPage').addEventListener('click',e=>{if(!dt)return;const g=e.target.closest(
   if(dt.k<dt.N){const nx=dt.dg.querySelector(`.dt[data-i="${dt.k}"]`);if(nx)nx.classList.add('next');return}
   const a=dt.pts[dt.N-1],b=dt.pts[0],l=document.createElementNS(ns,'line');l.setAttribute('x1',a[0]);l.setAttribute('y1',a[1]);l.setAttribute('x2',b[0]);l.setAttribute('y2',b[1]);l.setAttribute('stroke','#ff5a4e');l.setAttribute('stroke-width','6');l.setAttribute('stroke-linecap','round');dt.lines.appendChild(l);
   setTimeout(()=>{dt.art.style.opacity=1;dt.dg.style.transition=dt.lines.style.transition='opacity .8s';dt.dg.style.opacity=0;dt.lines.style.opacity=0;sparkle(dt.svg,150,150,'#ff5a4e');SFX.mix();$('dtInfo').textContent=`Bu bir ${dt.p.tr}! It is a ${dt.p.en}!`;
-    guide('It is','Bu bir '+dt.p.tr+'!',`a ${dt.p.en}!`);P.dotDone=P.dotDone||[];if(!P.dotDone.includes(dt.p.id))P.dotDone.push(dt.p.id);learn(dt.p.id);questDo('art');dayDo('art');save();pic=dt.p;setTimeout(()=>win({stay:true}),1800)},500);
+    guide('It is','Bu bir '+dt.p.tr+'!',`a ${dt.p.en}!`);P.dotDone=P.dotDone||[];if(!P.dotDone.includes(dt.p.id))P.dotDone.push(dt.p.id);learn(dt.p.id);questDo('art');dayDo('art');save();pic=dt.p;const P0=dt.p,svg=dt.svg;
+    setTimeout(()=>{if(!svg.isConnected)return;aliveGo($('dtPage'),svg,Alive.motionFor(P0),()=>{if(svg.isConnected)win({stay:true})},{replay:true,onReplay:()=>say(P0.en)})},1300)},500);
 });
 
 
@@ -3062,7 +3069,7 @@ $('dsBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   if(b.dataset.bru){ds.br=brPick($('dsBr'),b.dataset.bru);return}
   if(b.id==='dsClr'){SFX.tap();ds.pad.clear();$('dsDone').disabled=true;return}
   if(b.id==='dsDone'){if(!ds.pad.used)return;SFX.ok();$('dsHint').setAttribute('hidden','');$('dsTools').hidden=true;$('dsC').style.pointerEvents='none';ds.pics[ds.i]={bg:st.bg,img:dsSmall($('dsC')),w:ds.cur.w,act:st.act,fr:st.fr||'',line:st.done(ds.cur)[0]};
-    const [tr,en]=st.done(ds.cur);$('dsScene').classList.add('act-'+st.act);$('dsSay').textContent=tr;guide(en,tr);giveStar(1);
+    const [tr,en]=st.done(ds.cur);$('dsScene').classList.add('act-'+st.act);{const k=Alive.dsMotion(ds.cur.w);if(k)Alive.play($('dsScene'),$('dsC'),{kind:k,reduced:reducedMotion(),keep:true,stars:reducedMotion()?4:8})}$('dsSay').textContent=tr;guide(en,tr);giveStar(1);
     setTimeout(()=>{const n=document.createElement('div');n.className='tools';n.innerHTML=`<button class="btn big" id="dsNext">${ds.i<ds.T.stops.length-1?'Devam ▸':'Masalın sonu ▸'}</button>`;$('dsBody').append(n)},1800);return}
   if(b.id==='dsNext'){SFX.tap();ds.i++;dsRender();return}
   if(b.id==='dsAlb'){SFX.tap();show('album',{tab:1});return}
