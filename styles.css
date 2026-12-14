@@ -2180,3 +2180,8 @@ html.band-mini #taleCats{display:none}
 html.quiet .seg2 button span{display:none}html.quiet .seg2 button i{font-size:28px;font-style:normal}
 .seg2 button i{font-style:normal}
 @media (max-width:420px){#home .mapb b{display:none}#home .mapb{padding-left:0;padding-right:0;justify-content:center}}
+/* Ayarlar: tek dokunuşla efekt sesleri */
+.sfx-top{display:flex;align-items:center;gap:10px;width:100%;margin:4px 0 12px;padding:14px 16px;border-radius:18px;border:2px solid var(--line,#d9def0);background:var(--card,#fff);color:inherit;font:inherit;font-size:17px;text-align:left;cursor:pointer}
+.sfx-top i{font-style:normal;font-size:24px}.sfx-top span{flex:1}.sfx-top b{padding:4px 12px;border-radius:999px;background:#2e7d32;color:#fff;font-size:14px}
+.sfx-top.off b{background:#55608f}
+.sfx-top small{display:block;font-size:13px;color:light-dark(#55608f,#c5cbe8)}

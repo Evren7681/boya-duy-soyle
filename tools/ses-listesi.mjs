@@ -14,10 +14,16 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'audio', 'ses-listesi.json');
+const MAN = path.join(ROOT, 'audio', 'manifest.json');
 const args = process.argv.slice(2);
 const norm = t => String(t).trim().replace(/\s+/g, ' ');
 const keys = new Set();
-const add = (lang, t) => { t = norm(t); if (!t || t.length > 600 || /[{}<>#]|^M\d/.test(t) || !/\p{L}/u.test(t)) return; keys.add(lang + '|' + t); };
+// ses listesi (manifest) için: her cümlenin karakteri ve İngilizce–Türkçe eşleri
+let SRC = 'narrator';
+const who = new Map(), pairs = [];
+const ok = t => t && t.length <= 600 && !/[{}<>#]|^M\d/.test(t) && /\p{L}/u.test(t);
+const add = (lang, t) => { t = norm(t); if (!ok(t)) return; const k = lang + '|' + t; keys.add(k); if (!who.has(k)) who.set(k, SRC); };
+const pair = (en, tr) => { en = en && norm(en); tr = tr && norm(tr); if (ok(en) && ok(tr)) pairs.push([en, tr, SRC]); };
 const sentences = t => norm(t).split(/(?<=[!.?])\s+/);
 const TR_CHARS = /[çğıöşüÇĞİÖŞÜâ]/;
 const TR_WORDS = /\b(bir|ve|bu|ne|için|ile|gibi|değil|mi|mı|da|de|ben|sen|biz|hadi|evet|hayır|aferin|var|yok|ona|onu|neden|hemen|tekrar|su|abla|olsun|fark|derim)\b|\w(yor\w*|rim|rım|riz|rız|meli\w*|mle|yla|yle|nda|nde|sini|ları|leri)\b/i;
@@ -34,6 +40,7 @@ const EN = new Set(['en', 'w', 'sound', 'phrase_en']);
 const TR = new Set(['tr', 'n', 'y', 'a', 'moral', 'lesson', 'desc', 'label', 'hello', 'focus']);
 (function walk(v, key) {
   if (v == null) return;
+  if (typeof v === 'object' && !Array.isArray(v) && typeof v.en === 'string' && typeof v.tr === 'string') pair(v.en, v.tr);
   if (typeof v === 'string') {
     if (SKIP.has(key)) return;
     const lang = EN.has(key) ? 'en' : TR.has(key) ? 'tr' : guess(v);
@@ -45,11 +52,15 @@ const TR = new Set(['tr', 'n', 'y', 'a', 'moral', 'lesson', 'desc', 'label', 'he
   if (Array.isArray(v)) return v.forEach(x => walk(x, key));
   if (typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, k);
 })(ctx.__o, '');
+// Bobo masalları Bobo'nun, maskot sözleri maskotun ağzından
+for (const [n, ch] of [['BOBO', 'bobo'], ['MASCOTS', 'mascot']]) { SRC = ch; (function re(v) { if (v == null) return; if (typeof v === 'string') { for (const l of ['en', 'tr']) { const k = l + '|' + norm(v); if (keys.has(k)) who.set(k, ch); } return; } if (Array.isArray(v)) return v.forEach(re); if (typeof v === 'object') Object.values(v).forEach(re); })(ctx.__o[n]); }
+SRC = 'narrator';
 // renk + resim: "red cat" gibi birleşik ifadeler uygulamada çok geçer
 for (const n of ctx.__o.NUMEN || []) add('en', n);
 
 // 2) app.js'teki sabit cümleler: say('…'), sayTr('…'), praise('…','…') gibi çağrılar
 const app = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
+SRC = 'guide';
 const STR = `'((?:[^'\\\\]|\\\\.)+)'|"((?:[^"\\\\]|\\\\.)+)"`;
 for (const m of app.matchAll(new RegExp(`\\b(say|sayTr|\\w*[Ss]ay\\w*|praise\\w*|cheer\\w*|guide|jrBubble)\\(\\s*(?:${STR})(?:\\s*,\\s*(?:${STR}))?`, 'g'))) {
   const a1 = (m[2] ?? m[3]), a2 = (m[4] ?? m[5]);
@@ -57,7 +68,10 @@ for (const m of app.matchAll(new RegExp(`\\b(say|sayTr|\\w*[Ss]ay\\w*|praise\\w*
     const un = t.replace(/\\(.)/g, '$1');
     const lang = m[1] === 'say' ? 'en' : m[1] === 'sayTr' ? 'tr' : m[1] === 'guide' ? (i ? 'tr' : 'en') : m[1] === 'jrBubble' ? (i ? 'en' : 'tr') : guess(t);
     add(lang, un); sentences(un).forEach(x => add(lang, x)); }
+  const u = t => t && t.replace(/\\(.)/g, '$1');
+  if (m[1] === 'guide') pair(u(a1), u(a2)); else if (m[1] === 'jrBubble') pair(u(a2), u(a1));
 }
+SRC = 'narrator';
 
 // 2b) app.js'teki yapılar: çizerek masallar, Adım Adım Çiz, Serüven Haritası, Aileyle Oyna, Sanat Duvarı.
 // Sabitler kaynak koddan aynen alınır ve uygulamanın konuşurken kurduğu cümleler burada da aynı kalıpla kurulur.
@@ -76,7 +90,7 @@ export function grab(src, name) {
 const appCtx = { WM_ST: '' }; vm.createContext(appCtx);
 const A = {}; for (const n of ['DS_STOPS', 'DS_TALES', 'MZ', 'WM', 'FAMG', 'ART_COLS', 'GS_WORDS', 'JR_TALE', 'DQ_SAY'])
   A[n] = vm.runInContext(`(()=>{const DS_STOPS=${n === 'DS_TALES' ? grab(app, 'DS_STOPS') : '[]'};return ${grab(app, n)}})()`, appCtx);
-const both = (en, tr) => { for (const [l, t] of [['en', en], ['tr', tr]]) if (t) { add(l, t); sentences(t).forEach(x => add(l, x)); } };
+const both = (en, tr) => { pair(en, tr); for (const [l, t] of [['en', en], ['tr', tr]]) if (t) { add(l, t); sentences(t).forEach(x => add(l, x)); } };
 const pic = id => (ctx.__o.PICS || []).find(p => p.id === id);
 const artWord = p => p && both(`${p.en}! What a lovely ${p.en}!`, `${p.tr}! Ne güzel çizmişsin!`);
 for (const T of Object.values(A.DS_TALES)) {
@@ -90,24 +104,30 @@ for (const o of A.MZ) {
   both(o.en, o.tr); add('en', o.say); artWord(pic(o.id));
   for (const s of o.steps) both(s[1] + '!', s[0] + '!');
 }
+SRC = 'guide';
 for (const w of A.WM) { both(w.en, w.tr); }
 for (const g of A.FAMG) { both(g.en, g.t); }
+SRC = 'narrator';
 for (const C of A.ART_COLS) both(`${C[0][0].toUpperCase() + C[0].slice(1)}! What a lovely picture!`, `Ne güzel ${C[1]} kullanmışsın!`);
 for (const id of A.GS_WORDS) { const w = pic(id); if (w) { add('en', `Yes! It's a ${w.en}!`); add('en', `It's a ${w.en}!`); add('en', `Shh! A ${w.en}.`); } }
 for (const u of ctx.__o.UNITS || []) if (u.en) add('en', `Welcome to ${u.en}!`);
 both('What a lovely picture!', 'Ne güzel bir resim!');
 for (const [en, tr] of Object.values(A.DQ_SAY)) both(en, tr);
 for (const v of Object.values(A.JR_TALE)) for (const t of [].concat(v)) if (typeof t === 'string') { add(guess(t), t); sentences(t).forEach(x => add(guess(t), x)); }
+SRC = 'mascot';
 for (const m of ctx.__o.MASCOTS || []) add('tr', `Merhaba! Ben ${m.name}.`);
+SRC = 'bobo';
 // Bobo Baksın!: bobo-bak.js'in söyleyebileceği bütün yorumlar
 { const c = { window: {}, document: {}, console }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'bobo-bak.js'), 'utf8'), c);
   for (const l of c.window.BoboBak.allLines()) both(l.en, l.tr); }
 // Yaşayan Bobo: gıdıklama tepkileri, dolap, ruh hali
 { const c = { window: {}, document: {}, console }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'bobo-life.js'), 'utf8'), c);
   for (const l of c.window.BoboLife.allLines()) both(l.en, l.tr); }
+SRC = 'guide';
 both('Mystery picture!', 'Merhaba! Günün gizemli resmi açıldı!');
 
 // 3) uygulamadan indirilen eksik cümle listeleri
+SRC = 'guide';
 for (const f of args.filter(a => !a.startsWith('--'))) {
   const list = JSON.parse(fs.readFileSync(f, 'utf8'));
   let n = 0; for (const k of list) { const i = k.indexOf('|'); if (i > 0) { add(k.slice(0, i), k.slice(i + 1)); n++; } }
@@ -132,5 +152,20 @@ if (args.includes('--gez')) {
 const list = [...keys].sort();
 fs.writeFileSync(OUT, JSON.stringify(list, null, 1) + '\n');
 const chars = l => list.filter(k => k.startsWith(l + '|')).reduce((s, k) => s + k.length - 3, 0);
+// ses listesi (audioManifest): audio_id, en_text, tr_text, character, tone. Eşi bilinen cümleler tek satırda.
+export function buildManifest(keySet, pairList, whoMap, Fx) {
+  const used = new Set(), man = [], ids = new Set();
+  const push = e => { let id = e.audio_id, i = 2; while (ids.has(id)) id = e.audio_id + '_' + i++; ids.add(id); e.audio_id = id; man.push(e); };
+  for (const [en, tr, ch] of pairList) { const ek = 'en|' + en, tk = 'tr|' + tr;
+    if (!keySet.has(ek) || !keySet.has(tk) || used.has(ek) || used.has(tk)) continue; used.add(ek); used.add(tk); push(Fx.entry(en, tr, ch)); }
+  for (const k of [...keySet].sort()) { if (used.has(k)) continue; const i = k.indexOf('|'), l = k.slice(0, i), t = k.slice(i + 1);
+    push(Fx.entry(l === 'en' ? t : '', l === 'tr' ? t : '', whoMap.get(k) || 'guide')); }
+  return man.sort((a, b) => a.audio_id < b.audio_id ? -1 : 1);
+}
+{ const c = { window: {}, console }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'ses-efekt.js'), 'utf8'), c);
+  const man = buildManifest(keys, pairs, who, c.window.SesFx);
+  fs.writeFileSync(MAN, '[\n' + man.map(e => JSON.stringify(e)).join(',\n') + '\n]\n');
+  const by = f => Object.entries(man.reduce((o, e) => (o[e[f]] = (o[e[f]] || 0) + 1, o), {})).map(([k, n]) => `${k} ${n}`).join(', ');
+  console.log(`audio/manifest.json: ${man.length} satır (${man.filter(e => e.en_text && e.tr_text).length} eşli) · karakter: ${by('character')} · ton: ${by('tone')}`); }
 console.log(`audio/ses-listesi.json: ${list.length} cümle (İngilizce ${list.filter(k => k.startsWith('en|')).length}, Türkçe ${list.filter(k => k.startsWith('tr|')).length})`);
 console.log(`Toplam ${chars('en') + chars('tr')} karakter. Ses ücreti çoğu serviste karakter başınadır; tahmini maliyet için: node tools/ses-uret.mjs --deneme`);

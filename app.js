@@ -176,8 +176,11 @@ const clip=(key,text)=>say(text);
 const sayWord=p=>clip('w-'+p.id,p.en),sayColor=c=>clip('c-'+c.en,c.en),sayNum=n=>clip('n-'+n,NUM[n-1]),sayLetter=l=>clip('l-'+l.toLowerCase(),l);
 let ac=null;
 const actx=()=>{if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});return ac};
-const tone=(f,t0,d,type='triangle',v=.16,f2,force)=>{if(!sfxOn&&!force)return;const a=actx();if(!a)return;try{const t=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}catch(e){}};
-const SFX={tap:()=>tone(660,0,.07,'sine',.12),paint:()=>tone(440,0,.14,'sine',.14,880),pop:()=>{tone(1200,0,.1,'square',.06,140);tone(300,0,.08,'triangle',.12,60)},ok:()=>[523,659,784].forEach((f,i)=>tone(f,i*.08,.2)),no:()=>{tone(392,0,.12,'sine',.07,330);tone(200,.14,.2,'sawtooth',.05)},win:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.09,.22,'triangle',.14)),gift:()=>[392,523,659,784,1047].forEach((f,i)=>tone(f,i*.06,.14,'square',.05)),flip:()=>tone(500,0,.06,'triangle',.1,700),star:()=>tone(880,0,.12,'sine',.12,1320),stamp:()=>tone(180,0,.12,'triangle',.18,90),mix:()=>[330,392,494,587,698].forEach((f,i)=>tone(f,i*.12,.3,'sine',.1))};
+const tone=(f,t0,d,type='triangle',v=.16,f2,force)=>{if(!sfxOn&&!force)return;const a=actx();if(!a)return;try{const t=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type==='sine'?'sine':'triangle';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(force?a.destination:FX.out(a));o.start(t);o.stop(t+d+.02)}catch(e){}};
+// yumuşak efekt paleti (ses-efekt.js): ahşap tık, su damlası, marimba, pof, çan; renk seçince rengin notası
+const FX=SesFx.create({ctx:actx,on:()=>sfxOn,calm:()=>{try{return isCalm()}catch(e){return false}}});
+const palNote=hex=>SesFx.noteFor(hex,PAL.map(c=>c.c));
+const SFX=Object.assign({},FX.sfx,{paint:hex=>FX.sfx.paint(palNote(hex||(typeof cur!=='undefined'&&cur?cur.c:'')))});
 ['ok','win','no'].forEach(k=>{const f=SFX[k];SFX[k]=(...a)=>{vib(k);if(k==='ok'&&['fun','unit','journey','games'].includes(scr)){adRec(!missSinceOk);missSinceOk=false}return f(...a)}});
 // şarkı motifleri (müzik efektler kapalıyken de çalar)
 const MOTIF=[[523,587,659,784],[659,587,523,587],[392,523,659,523],[784,659,587,523]];
@@ -470,7 +473,7 @@ function renderPal(){const my=(P&&P.myColors)||[];
 $('pal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='mcAdd'){SFX.tap();$('mcPanel').hidden=!$('mcPanel').hidden;mcUpd();return}
   if(b.dataset.mc!==undefined){const c=P.myColors[+b.dataset.mc];cur=Object.assign({c,mine:1},mixName(c))}else cur=PAL[+b.dataset.i];boboCol(cur&&cur.c);
-  $('pal').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));$('cname').innerHTML=`<b>${cur.en}</b> · ${cur.tr}`;if(cur.mine)say(cur.en);else sayColor(cur)});
+  SFX.paint(cur.c);$('pal').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));$('cname').innerHTML=`<b>${cur.en}</b> · ${cur.tr}`;if(cur.mine)say(cur.en);else sayColor(cur)});
 const mcUpd=()=>{const h=+$('mcH').value,l=+$('mcL').value,c=hsl2hex(h,h>=360?0:85,l);$('mcPrev').style.background=c;const n=mixName(c);$('mcName').textContent=`${n.tr} · ${n.en}`;return c};
 ['mcH','mcL'].forEach(id=>$(id).addEventListener('input',mcUpd));
 $('mcOk').onclick=()=>{const c=mcUpd();P.myColors=[c,...(P.myColors||[]).filter(x=>x!==c)].slice(0,6);save();cur=Object.assign({c,mine:1},mixName(c));renderPal();$('mcPanel').hidden=true;SFX.ok();say(cur.en);$('cname').innerHTML=`<b>${cur.en}</b> · ${cur.tr}`};
@@ -738,9 +741,9 @@ function feedGame(){const lv=glv('feed'),o=[2,3,4][lv-1],reqN=[1,2,3][lv-1];
     $('monSay').textContent=`I want ${art(cur.en)} ${cur.en}!`;$('sc').textContent=`${r} / ${reqN}`;
     setQ(ROY().tr+' acıktı',`I want ${art(cur.en)} ${cur.en}!`,`${ROY().tr} ${cur.tr} istiyor!`)};
   A.onclick=e=>{const b=e.target.closest('.food');if(!b||!cur||b.classList.contains('eaten'))return;const p=byId(b.dataset.id),m=A.querySelector('.mon');
-    if(p===cur){cur=null;b.classList.add('eaten');SFX.ok();m.classList.add('chomp');[.3,.48,.66].forEach(t=>tone(170,t,.1,'square',.12,80));wordHit(p.id,wrong);
+    if(p===cur){cur=null;b.classList.add('eaten');SFX.ok();m.classList.add('chomp');[.3,.48,.66].forEach(t=>tone(170,t,.1,'triangle',.12,80));wordHit(p.id,wrong);
       setTimeout(()=>{if(!m.isConnected)return;m.classList.remove('chomp');r++;$('sc').textContent=`${r} / ${reqN}`;
-        if(r>=reqN){m.classList.add('happy');tone(120,0,.55,'sawtooth',.08,70);say('Yum yum! Thank you!');$('monSay').textContent='Yum yum! Thank you!';setTimeout(win,1800)}
+        if(r>=reqN){m.classList.add('happy');tone(120,0,.55,'triangle',.08,70);say('Yum yum! Thank you!');$('monSay').textContent='Yum yum! Thank you!';setTimeout(win,1800)}
         else{say(`Yum! ${cap(p.en)}!`);setTimeout(ask,1500)}},950)}
     else{if(!wrong){wrong=true;missed(cur.id)}nope(b);SFX.no();m.classList.remove('nope');void m.offsetWidth;m.classList.add('nope');say(`No, no! That is ${art(p.en)} ${p.en}.`)}};
   ask()}
@@ -753,7 +756,7 @@ function paintGame(){const lv=glv('paint'),k=[2,3,5][lv-1];const pool=gPool().fi
   const H=A.querySelector('.pg-hero');paintWith(H,{});let ok=false,wrong=false;
   const fill=col=>{const f={};keysOf(p).forEach(q=>f[q]=col);paintWith(H,f)};
   A.onclick=e=>{const b=e.target.closest('.sw');if(!b||ok)return;const x=PAL.find(q=>q.en===b.dataset.c);
-    if(x===c){ok=true;fill(c.c);H.classList.add('celebrate');SFX.paint();SFX.ok();wordHit(p.id,wrong);say(`Yes! ${cap(art(c.en))} ${c.en} ${p.en}!`);setTimeout(win,1800)}
+    if(x===c){ok=true;fill(c.c);H.classList.add('celebrate');SFX.paint(c.c);SFX.ok();wordHit(p.id,wrong);say(`Yes! ${cap(art(c.en))} ${c.en} ${p.en}!`);setTimeout(win,1800)}
     else{if(!wrong){wrong=true;missed(p.id)}fill(x.c);nope(b);SFX.no();say(`This is ${x.en}.`);setTimeout(()=>{if(!ok)paintWith(H,{})},1000)}}}
 
 // 4) Kaç tane? dokunarak say, sayıyı seç
@@ -1018,7 +1021,7 @@ function renderDTools(){
   $('dwSizes').innerHTML=SIZES.map((s,i)=>`<button data-s="${i}"${i===dw.size?' class="sel"':''} aria-label="kalınlık"><i style="width:${6+i*7}px;height:${6+i*7}px"></i></button>`).join('');
   $('dwEraser').classList.toggle('on',dw.tool==='eraser');$('dwStampBtn').classList.toggle('on',dw.tool==='stamp');$('dwMirror').classList.toggle('on',dw.mirror>0);
 }
-$('dwPal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SFX.tap();
+$('dwPal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c==='rb')FX.play('chime');else SFX.paint(b.dataset.c);
   if(b.dataset.c==='rb'){dw.tool='rainbow';say('Rainbow!')}else{dw.tool='pen';dw.color=b.dataset.c;boboCol(dw.color);const pc=PAL.find(x=>x.c===dw.color);say(pc?pc.en:'dark blue')}
   $('dwStamps').classList.remove('on');renderDTools()});
 $('dwBr').addEventListener('click',e=>{const b=e.target.closest('[data-br]');if(!b)return;SFX.tap();dw.brush=b.dataset.br;if(dw.tool!=='rainbow')dw.tool='pen';$('dwStamps').classList.remove('on');const B=BRUSHES.find(x=>x.id===dw.brush);guide(B.en,B.tr);renderDTools()});
@@ -1215,7 +1218,7 @@ function playSong(from=0){
   const next=()=>{if(tok!==songTok)return;
     if(i>=song.lines.length){if(sgLoop){i=0;return next()}$('sgPlay').textContent='Tekrar çal ▸';$('song').classList.remove('playing');showLine(song.lines.length-1,false);giveStar();day().lis++;questDo('art');save();celebrate(()=>toast('Şarkı bitti! +1 yıldız'));return}
     const l=song.lines[i];showLine(i,true);playMotif(i);
-    setTimeout(()=>{if(tok!==songTok)return;let fired=false;sgWords(tok,600+l.t.split(' ').length*380);const go=()=>{if(fired||tok!==songTok)return;fired=true;if(l.mv){const L=$('actL'),m=/^num(\d)$/.exec(l.pic),n=m?+m[1]:4;if(L)L.classList.add('now');for(let k=0;k<n;k++){tone(k%2?523:784,k*.6,.15,'square',.07);if(m)setTimeout(()=>{if(tok===songTok&&$('actL'))$('actL').textContent=Array.from({length:k+1},(_,j)=>j+1).join(' · ')},k*600)}setTimeout(()=>{i++;next()},Math.max(2500,n*600+900))}else{i++;setTimeout(next,350)}};
+    setTimeout(()=>{if(tok!==songTok)return;let fired=false;sgWords(tok,600+l.t.split(' ').length*380);const go=()=>{if(fired||tok!==songTok)return;fired=true;if(l.mv){const L=$('actL'),m=/^num(\d)$/.exec(l.pic),n=m?+m[1]:4;if(L)L.classList.add('now');for(let k=0;k<n;k++){tone(k%2?523:784,k*.6,.15,'triangle',.07);if(m)setTimeout(()=>{if(tok===songTok&&$('actL'))$('actL').textContent=Array.from({length:k+1},(_,j)=>j+1).join(' · ')},k*600)}setTimeout(()=>{i++;next()},Math.max(2500,n*600+900))}else{i++;setTimeout(next,350)}};
       say(l.t,{rate:.85,pitch:1.35,end:go});setTimeout(go,1500+l.t.split(' ').length*520)},700)};
   next();
 }
@@ -1752,6 +1755,10 @@ $('vShare').onclick=async()=>{if(!gatePass.has('share'))return withGate('share',
 
 // =============== konuşan ses ayarları ===============
 const saveVS=()=>{S.set('voiceSet',VS);pickVoice()};
+// ses listesi: yapımda çıkarılan audio/manifest.json + bu telefonda toplanan eksik cümleler (audio_id, en_text, tr_text, character, tone)
+function audioManifest(){return (noFiles?Promise.resolve([]):fetch('audio/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])).then(b=>SesFx.merge(Array.isArray(b)?b:[],S.get('voxMiss',[])))}
+function dlJson(o,name){const blob=new Blob([JSON.stringify(o,null,1)],{type:'application/json'});const u=URL.createObjectURL(blob),x=document.createElement('a');x.href=u;x.download=name;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+window.bdsAudioManifest=()=>audioManifest().then(l=>{try{console.table(l.slice(0,30))}catch(e){}return l});
 function renderVoiceSet(){
   const v=voicesAll(),en=v.filter(x=>/^en/i.test(x.lang)),tr=v.filter(x=>/^tr/i.test(x.lang));
   $('vsMode').innerHTML=[['grow','Kademeli (önerilen)'],['both','Türkçe + İngilizce'],['en','Sadece İngilizce'],['tr','Sadece Türkçe']].map(([k,t])=>`<button data-vm="${k}"${VS.mode===k?' class="sel"':''}>${t}</button>`).join('');
@@ -1759,6 +1766,7 @@ function renderVoiceSet(){
   $('vsEn').innerHTML=opt(en,VS.en);$('vsTr').innerHTML=tr.length?opt(tr,VS.tr):'<option value="">Bu telefonda Türkçe ses bulunamadı</option>';
   $('vsRate').innerHTML=[['slow','Yavaş'],['normal','Normal']].map(([k,t])=>`<button data-vr="${k}"${VS.rate===k?' class="sel"':''}>${t}</button>`).join('');
   {const n=Object.keys(VOX).length,m=S.get('voxMiss',[]).length;$('vsVox').innerHTML=n?`<b>Gerçek ses kayıtları açık:</b> ${n} cümle kayıtlı. Kaydı olmayan ${m} cümle telefonun sesiyle okunuyor.${m?' <button class="btn sm" id="vsMissDl">Eksik cümleleri indir</button>':''}`:`<b>Gerçek ses kayıtları:</b> henüz yüklenmedi; bütün konuşmalar telefonun kendi sesiyle yapılıyor.${m?` Kullanım sırasında ${m} cümle toplandı. <button class="btn sm" id="vsMissDl">Listeyi indir</button>`:''}`;
+   $('vsVox').insertAdjacentHTML('beforeend',' <button class="btn sm" id="vsManDl">Ses listesini indir (JSON)</button>');$('vsManDl').onclick=()=>audioManifest().then(l=>dlJson(l,'ses-listesi-manifest.json'));
    const d=$('vsMissDl');if(d)d.onclick=()=>{const blob=new Blob([JSON.stringify(S.get('voxMiss',[]),null,1)],{type:'application/json'});const u=URL.createObjectURL(blob),x=document.createElement('a');x.href=u;x.download='eksik-sesler.json';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}}
   $('vsNote').textContent=`Bu telefonda ${en.length} İngilizce, ${tr.length} Türkçe ses var. Daha doğal sesler için telefonun ayarlarında "Metin okuma" bölümünden Google ya da Apple'ın gelişmiş seslerini indirebilirsiniz.`;
 }
@@ -1776,7 +1784,7 @@ function addGallery(img){addDiary(img)}
 let hunt=null;
 const shapeIcon=id=>{const p=byId(id);return svgOf(p)};
 function huntTasks(){
-  const r=Math.random,cols=shuf(PAL.filter(c=>c.en!=='brown')).slice(0,1),shp=shuf(PICS.filter(p=>p.th==='shapes'&&['circle','square','triangle','rectangle','heart'].includes(p.id))).slice(0,1),th=shuf(HUNT_THINGS)[0];
+  const r=Math.random,cols=shuf(PAL.filter(c=>c.en!=='brown')).slice(0,1),shp=shuf(PICS.filter(p=>p.th==='shapes'&&['circle','triangle','triangle','rectangle','heart'].includes(p.id))).slice(0,1),th=shuf(HUNT_THINGS)[0];
   const t=[{k:'c',c:cols[0],en:`Find something ${cols[0].en}!`,tr:`Evde ${cols[0].tr} bir şey bul!`,target:cols[0].en},
            {k:'s',p:shp[0],en:`Find something like a ${shp[0].en}!`,tr:`${cap(shp[0].tr)} şeklinde bir şey bul!`,target:shp[0].en},
            {k:'t',th,en:`Find ${th.en}!`,tr:`${cap(th.tr)} bul!`,target:th.en}];
@@ -1940,20 +1948,20 @@ const CELE=[
  {id:'dino',tr:'Dinozor dansı',icon:()=>avHtml('dino'),run:st=>{st.innerHTML=`<div class="act a-dance">${avHtml('dino')}</div>`;stomp()},line:'Roar! Dance party!'},
  {id:'balloons',tr:'Balon şöleni',icon:()=>{const d=document.createElement('div');d.innerHTML=svgOf(byId('balloon'));paintWith(d,NAT.balloon);return d.innerHTML},run:st=>{st.innerHTML=[...Array(14)].map((_,i)=>`<div class="bl" style="left:${(i*7+Math.random()*5)%96}%;animation-delay:${(i%7)*.18}s">${balloonSvg(PAL[i%8].c)}</div>`).join('');[0,.3,.6,.9].forEach(t=>setTimeout(SFX.pop,t*1000+600))},line:'Pop pop! Hooray!'},
  {id:'fireworks',tr:'Havai fişek',icon:()=>`<svg viewBox="0 0 100 100">${[0,1,2,3,4,5,6,7].map(i=>`<path d="M50 50L${50+40*Math.cos(i*Math.PI/4)} ${50+40*Math.sin(i*Math.PI/4)}" stroke="${PAL[i].c}" stroke-width="7" stroke-linecap="round"/>`).join('')}<circle cx="50" cy="50" r="9" fill="#fdd835" stroke="#1d2a6b" stroke-width="4"/></svg>`,run:st=>{st.innerHTML='';fireworks=true;[0,.5,1,1.5,2].forEach(t=>setTimeout(()=>{burst(.2+Math.random()*.6,.2+Math.random()*.4);tone(180,0,.25,'triangle',.18,60,true)},t*1000))},line:'Boom! Wonderful!'},
- {id:'robot',tr:'Robot dansı',icon:()=>avHtml('robot'),run:st=>{st.classList.add('disco');st.innerHTML=`<div class="act a-dance">${avHtml('robot')}</div>`;[523,659,523,784,523,659,880].forEach((f,i)=>tone(f,i*.2,.16,'square',.06,0,true))},line:'Beep boop! Great job!'}
+ {id:'robot',tr:'Robot dansı',icon:()=>avHtml('robot'),run:st=>{st.classList.add('disco');st.innerHTML=`<div class="act a-dance">${avHtml('robot')}</div>`;[523,659,523,784,523,659,880].forEach((f,i)=>tone(f,i*.2,.16,'triangle',.06,0,true))},line:'Beep boop! Great job!'}
 ];
 const twinkles=n=>[...Array(n)].map(()=>`<svg class="tw" style="left:${Math.random()*92}%;top:${Math.random()*85}%;animation-delay:${Math.random()}s" viewBox="0 0 40 40"><path d="${starP(20,20,18,7)}" fill="#fdd835" stroke="#fff" stroke-width="2"/></svg>`).join('');
 const speedLines=()=>[...Array(8)].map((_,i)=>`<i class="speed" style="top:${35+i*4}%;left:${(i*13)%60}%;width:${60+i*12}px;animation-delay:${i*.07}s"></i>`).join('');
 const magic=()=>[1047,1319,1568,2093,1568,2093].forEach((f,i)=>tone(f,i*.12,.3,'sine',.08,0,true));
-const vroom=()=>{tone(90,0,1.2,'sawtooth',.07,260,true);tone(260,1.2,1,'sawtooth',.06,80,true)};
-const whoosh=()=>{tone(120,0,2,'sawtooth',.05,900,true);[0,.4,.8].forEach(t=>tone(880-t*200,t,.15,'sine',.1,0,true))};
+const vroom=()=>{tone(90,0,1.2,'triangle',.07,260,true);tone(260,1.2,1,'triangle',.06,80,true)};
+const whoosh=()=>{tone(120,0,2,'triangle',.05,900,true);[0,.4,.8].forEach(t=>tone(880-t*200,t,.15,'sine',.1,0,true))};
 const stomp=()=>[0,.5,1,1.5,2].forEach(t=>tone(70,t,.25,'triangle',.25,40,true));
 // yeni, daha şaşırtıcı kutlamalar
 const boing=()=>{tone(170,0,.35,'sine',.22,520,true);tone(520,.3,.35,'sine',.18,150,true)};
 const slideW=()=>tone(320,0,1.4,'sine',.16,1500,true);
 const giggle=()=>[0,.12,.24,.36,.48,.6].forEach((t,i)=>tone(720+(i%2)*180,t,.09,'sine',.12,950,true));
-const achoo=()=>{tone(300,0,.5,'sine',.13,420,true);tone(330,.7,.5,'sine',.13,480,true);tone(950,1.5,.35,'sawtooth',.16,90,true);tone(140,1.52,.3,'square',.12,60,true)};
-const whack=()=>tone(160,0,.12,'square',.25,60,true);
+const achoo=()=>{tone(300,0,.5,'sine',.13,420,true);tone(330,.7,.5,'sine',.13,480,true);tone(950,1.5,.35,'triangle',.16,90,true);tone(140,1.52,.3,'triangle',.12,60,true)};
+const whack=()=>tone(160,0,.12,'triangle',.25,60,true);
 const tune=(ns,st=.18)=>ns.forEach((f,i)=>f&&tone(f,i*st,st*.9,'triangle',.12,0,true));
 let celeIv=[];
 const PINATA=`<svg viewBox="0 0 200 230"><path d="M100 0V34" stroke="#1d2a6b" stroke-width="4"/><path d="${starP(100,128,92,42)}" fill="#ff7043" stroke="#1d2a6b" stroke-width="6" stroke-linejoin="round"/><path d="M38 112H162M50 148H150" stroke="#fdd835" stroke-width="12"/><circle cx="82" cy="120" r="7" fill="#1d2a6b"/><circle cx="118" cy="120" r="7" fill="#1d2a6b"/><path d="M84 140q16 12 32 0" stroke="#1d2a6b" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
@@ -1969,7 +1977,7 @@ CELE.push(
    setTimeout(()=>{const p=st.querySelector('.c-pin');if(!p)return;p.classList.add('break');SFX.pop();tune([784,988,1175,1568],.1);
      st.insertAdjacentHTML('beforeend',[...Array(20)].map((_,i)=>`<div class="candy" style="left:${6+Math.random()*86}%;animation-delay:${(Math.random()*.5).toFixed(2)}s;--r:${Math.round(Math.random()*720-360)}deg">${candy(i)}</div>`).join(''));if(window.burst)window.burst(.5,.38)},2300)},line:'Wow! Candy rain!',lineAt:2500,dur:5400},
  {id:'cake',tr:'Pasta',run:st=>{const nm=esc(((prof()||{}).name||'').slice(0,10));st.innerHTML=`<div class="act c-cake"><svg viewBox="0 0 240 230"><g class="flames">${[70,100,130,160].map(x=>`<path d="M${x} 52q-9-14 0-28q9 13 0 28Z" fill="#ffb300" stroke="#e65100" stroke-width="2"/>`).join('')}</g>${[70,100,130,160].map((x,i)=>`<rect x="${x-5}" y="52" width="10" height="34" rx="3" fill="${PAL[i+3].c}" stroke="#1d2a6b" stroke-width="3"/>`).join('')}<rect x="30" y="86" width="180" height="56" rx="12" fill="#f8bbd0" stroke="#1d2a6b" stroke-width="5"/><path d="M34 104q13 14 26 0t26 0 26 0 26 0 26 0 26 0 26 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="16" y="140" width="208" height="62" rx="12" fill="#8d6e63" stroke="#1d2a6b" stroke-width="5"/><text x="120" y="182" text-anchor="middle" font-size="28" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">${nm}</text><rect x="6" y="200" width="228" height="14" rx="7" fill="#eceff1" stroke="#1d2a6b" stroke-width="4"/></svg></div>`+twinkles(8);
-   tune([523,659,784,1047,0,784,1047,0,880,784,659,784,1047],.2);setTimeout(()=>{const f=st.querySelector('.flames');if(f){f.classList.add('out');tone(500,0,.5,'sawtooth',.05,150,true)}if(window.burst){window.burst(.3,.4);window.burst(.7,.4)}},3000)},line:'Hip hip hooray!',lineAt:3200,dur:5200},
+   tune([523,659,784,1047,0,784,1047,0,880,784,659,784,1047],.2);setTimeout(()=>{const f=st.querySelector('.flames');if(f){f.classList.add('out');tone(500,0,.5,'triangle',.05,150,true)}if(window.burst){window.burst(.3,.4);window.burst(.7,.4)}},3000)},line:'Hip hip hooray!',lineAt:3200,dur:5200},
  {id:'giant',tr:'Dev maskot',run:st=>{st.innerHTML=`<div class="act c-giant"><div class="gm-m" id="gM"></div><svg class="glasses" viewBox="0 0 120 40"><circle cx="30" cy="20" r="16" fill="rgba(255,255,255,.35)" stroke="#1d2a6b" stroke-width="5"/><circle cx="90" cy="20" r="16" fill="rgba(255,255,255,.35)" stroke="#1d2a6b" stroke-width="5"/><path d="M46 20h28" stroke="#1d2a6b" stroke-width="5"/></svg></div>`+twinkles(6);budAv(st.querySelector('#gM'));boing();setTimeout(boing,900);setTimeout(giggle,1900)},line:'Boing boing! Ha ha!',lineAt:1300,dur:4600},
  {id:'slide',tr:'Gökkuşağı kaydırağı',run:st=>{st.innerHTML=`<div class="act c-rb">${svgOf(byId('rainbow'))}</div><div class="c-slider kidbox mv-wave">${kidSvg()}</div>`+twinkles(10);paintWith(st.querySelector('.c-rb'),NAT.rainbow);slideW();setTimeout(giggle,1600)},line:'Wheee!',lineAt:300,dur:4400}
 );
@@ -2342,9 +2350,9 @@ $('phC').addEventListener('click',e=>{if(!PH.started||PH.done||!PH.comp)return;c
   if(px<0||py<0||px>=W||py>=H)return;
   if(PH.line[i]){let found=-1;for(let rr2=1;rr2<6&&found<0;rr2++)for(let dy=-rr2;dy<=rr2&&found<0;dy++)for(let dx=-rr2;dx<=rr2;dx++){const x2=px+dx,y2=py+dy;if(x2<0||y2<0||x2>=W||y2>=H)continue;const j=y2*W+x2;if(!PH.line[j]){found=j;break}}if(found<0)return;i=found}
   const c=PH.comp[i];
-  if(PH.mode==='num'){if(PH.fill[c])return;if(PH.compCl[c]!==PH.sel){SFX.no();toast(`Bu bölge ${PH.compCl[c]+1} numara`);return}PH.undo.push([c,null]);PH.fill[c]=PH.cent[PH.sel];SFX.paint();phRender();phPalette();
+  if(PH.mode==='num'){if(PH.fill[c])return;if(PH.compCl[c]!==PH.sel){SFX.no();toast(`Bu bölge ${PH.compCl[c]+1} numara`);return}PH.undo.push([c,null]);PH.fill[c]=PH.cent[PH.sel];SFX.paint(String(PH.cent[PH.sel]));phRender();phPalette();
     if(PH.labels.every(l=>PH.fill[l.c]))phFinish();return}
-  PH.undo.push([c,PH.fill[c]]);PH.fill[c]=PH.cur;SFX.paint();phRender()});
+  PH.undo.push([c,PH.fill[c]]);PH.fill[c]=PH.cur;SFX.paint(String(PH.cur));phRender()});
 document.querySelectorAll('#phLevel button').forEach(b=>b.onclick=()=>{PH.level=+b.dataset.l;SFX.tap();phBuild();phShowEdit()});
 document.querySelectorAll('#phMode button').forEach(b=>b.onclick=()=>{PH.mode=b.dataset.m;SFX.tap();phBuild();phShowEdit()});
 $('phStart').onclick=()=>{SFX.ok();PH.started=true;phShowEdit();guide(PH.mode==='num'?'Pick a number and color!':'Pick a color and tap!',PH.mode==='num'?'Bir numara seç, aynı numaralı yerlere dokun!':'Bir renk seç, boyamak istediğin yere dokun!','')};
@@ -2496,6 +2504,7 @@ function renderSettings(){
   $('sNav').innerHTML=`<span style="min-width:7.5em">3–4 yaşta yazısız ekran</span><button data-nv="1"${P.fullNav?'':' class="sel"'}>Açık</button><button data-nv="0"${P.fullNav?' class="sel"':''}>Kapalı</button>`;
   $('sCalm').innerHTML=`<span style="min-width:7.5em">Akşam sakin modu</span><button data-cm="1"${P.noCalm?'':' class="sel"'}>Açık</button><button data-cm="0"${P.noCalm?' class="sel"':''}>Kapalı</button>`;
   $('sMood').innerHTML=`<span style="min-width:7.5em">Duygu sorusu</span><button data-mdq="1"${P.noMood?'':' class="sel"'}>Açık</button><button data-mdq="0"${P.noMood?' class="sel"':''}>Kapalı</button>`;
+  {const t=$('sSfxTop');if(t){t.innerHTML=`<i aria-hidden="true">${sfxOn?'🔔':'🔕'}</i> <span>Efekt sesleri<small>Konuşma ve şarkılar etkilenmez</small></span> <b>${sfxOn?'Açık':'Kapalı'}</b>`;t.setAttribute('aria-pressed',sfxOn?'true':'false');t.classList.toggle('off',!sfxOn)}}
   $('sBuddy').innerHTML=`<span style="min-width:7.5em">Oyun arkadaşı kartı</span><button data-bd="1"${P.noBuddy?'':' class="sel"'}>Açık</button><button data-bd="0"${P.noBuddy?' class="sel"':''}>Kapalı</button>`;
 }
 $('settings').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;let hit=true;
@@ -2503,6 +2512,7 @@ $('settings').addEventListener('click',e=>{const b=e.target.closest('button');if
   else if(d.th){UI.theme=d.th;saveUI()}else if(d.fs){UI.font=d.fs;saveUI()}else if(d.mo){UI.motion=d.mo;saveUI()}
   else if(d.vb!==undefined){UI.vib=d.vb==='1';saveUI();if(UI.vib)vib('ok')}
   else if(d.sk){P.skipPaint=d.sk;save()}else if(d.gf!==undefined){P.noGift=d.gf==='0';save()}else if(d.bd!==undefined){P.noBuddy=d.bd==='0';save()}else if(d.mdq!==undefined){P.noMood=d.mdq==='0';save()}else if(d.cm!==undefined){P.noCalm=d.cm==='0';save();applyCalm()}else if(d.nv!==undefined){P.fullNav=d.nv==='0';save();applyAgeLook()}
+  else if(b.id==='sSfxTop'){sfxOn=!sfxOn;S.set('sfx',sfxOn);if(sfxOn)FX.play('ok');renderSettings();return}
   else if(d.sg){const t=$('sg-'+d.sg);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});hit=false}
   else hit=false;
   if(hit){SFX.tap();renderSettings()}});
@@ -3118,7 +3128,7 @@ function mzDone(auto){if(!mz||mz.busy)return;mz.busy=1;SFX.ok();if(UI.vib&&navig
   const pr=$('mzBody').querySelector(`[data-mi="${mz.i}"]`);if(pr)pr.className='on';
   setTimeout(()=>{if(!mz)return;mz.busy=0;mz.i++;if(mz.i<mz.o.steps.length){mzStep();if(auto)toast('Harika! Sıradaki adım')}else mzFinish()},auto?650:150)}
 function mzAnimate(a,o){a=a||$('mzArt');o=o||mz.o;a.querySelector('.mz-fx').innerHTML=MZ_FX[o.k]||'';a.classList.remove('mz-play');void a.offsetWidth;a.classList.add('mz-play','mz-'+o.k);
-  if(sfxOn){if(o.k==='fly')whoosh();else if(o.k==='go')vroom();else if(o.k==='blink'){tone(760,.2,.42,'sawtooth',.06,480,true);tone(820,.9,.38,'sawtooth',.05,520,true)}else magic()}
+  if(sfxOn){if(o.k==='fly')whoosh();else if(o.k==='go')vroom();else if(o.k==='blink'){tone(760,.2,.42,'triangle',.06,480,true);tone(820,.9,.38,'triangle',.05,520,true)}else magic()}
   setTimeout(()=>{say(o.en);setTimeout(()=>say(o.say),1300)},300);setTimeout(()=>a.classList.remove('mz-play'),3400)}
 function mzFinish(){const o=mz.o;$('mzG').innerHTML='';mz.done=1;P.mz=P.mz||{};P.mz[o.id]=(P.mz[o.id]||0)+1;if(byId(o.id))learn(o.id);giveStar(1);save();
   const t=document.createElement('canvas');t.width=t.height=360;const x=t.getContext('2d');x.fillStyle='#fffdf5';x.fillRect(0,0,360,360);x.drawImage($('mzC'),0,0,360,360);
@@ -3203,7 +3213,7 @@ function wmPlace(id,anim){const el=$('wMap'),b=$('wmBobo'),t=el&&el.querySelecto
   b.classList.toggle('hop',!!anim);b.style.transform=`translate(${t.offsetLeft+t.offsetWidth-48}px,${t.offsetTop-2}px)`;if(!anim)hCenter(el.querySelector('.wm-row'),t)}
 $('jrAlb').onclick=()=>{SFX.tap();guide('My album','Albümüm');show('album',{tab:1})};$('jrFamily').onclick=()=>{SFX.tap();openFamily()};
 const young=()=>age()<=4;
-$('wMap').addEventListener('click',e=>{const t=e.target.closest('[data-wm]');if(!t)return;const w=WM.find(x=>x.id===t.dataset.wm);SFX.tap();
+$('wMap').addEventListener('click',e=>{const t=e.target.closest('[data-wm]');if(!t)return;const w=WM.find(x=>x.id===t.dataset.wm);FX.region(t.dataset.wm);
   if(t.classList.contains('go'))return;
   // 3–4 yaş: ilk dokunuş bölgenin adını söyler (yanlış dokunma affedilir), ikinci dokunuş açar
   if(young()&&!t.classList.contains('armed')){$('wMap').querySelectorAll('.armed').forEach(x=>x.classList.remove('armed'));t.classList.add('armed');wmPlace(w.id,true);try{guide(w.en,w.tr)}catch(x){}clearTimeout(t._ar);t._ar=setTimeout(()=>t.classList.remove('armed'),5000);return}
