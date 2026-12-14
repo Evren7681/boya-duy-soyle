@@ -46,7 +46,7 @@ let lastMiss=0,missSinceOk=false;
 const adK=(n,mx=5)=>Math.max(2,Math.min(mx,n+((typeof P!=='undefined'&&P&&P.adapt)||0)));
 function adRec(ok){if(!P)return;const w=P.adw=(P.adw||[]);w.push(ok?1:0);if(w.length>10)w.shift();const r=w.reduce((a,b)=>a+b,0)/w.length,old=P.adapt||0;
   P.adapt=w.length>=4&&r<=.5?-1:w.length>=8&&r>=.9?1:(old===-1&&r<.75)||(old===1&&r>=.75)?old:0;if(P.adapt!==old)P.adw=w.slice(-3)}
-const nope=el=>{lastMiss=Date.now();missSinceOk=true;if(!GL.used&&Date.now()-GL.t<40000){GL.used=true;setTimeout(()=>sayTr(GL.tr),1300)}shake(el);if(el&&el.classList){el.classList.add('ruled');el.setAttribute('aria-disabled','true')}};
+const nope=el=>{lastMiss=Date.now();missSinceOk=true;if(!GL.used&&Date.now()-GL.t<40000){GL.used=true;setTimeout(()=>sayTr(GL.tr),1300)}if(typeof run!=='undefined'&&run)run.miss=(run.miss||0)+1;if(el&&el.classList){el.classList.remove('nz');void el.offsetWidth;el.classList.add('nz')}if(el&&el.classList){el.classList.add('ruled');el.setAttribute('aria-disabled','true')}};
 const MSC=id=>MASCOTS.find(m=>m.id===id);
 const setAv=(el,id)=>{if(id==='monster'){let g='';try{g=prof().g}catch(e){}id=g==='k'?'princess':'prince'}const M=MSC(id);if(M){el.innerHTML=`<svg viewBox="0 0 300 300" role="img" aria-label="${M.name}">${mascotSvg(M)}</svg>`;return}const A=AVATARS.find(a=>a.id===id);if(A){el.innerHTML=`<svg viewBox="0 0 300 300" role="img" aria-label="${A.tr}">${A.svg}</svg>`;return}const p=byId(id)||PICS[0];el.innerHTML=svgOf(p);paintWith(el,defaultFill(p))};
 const avHtml=id=>{const d=document.createElement('div');setAv(d,id);return d.innerHTML};
@@ -526,7 +526,15 @@ function stopGame(){cancelAnimationFrame(raf);raf=0;timers.forEach(clearInterval
 const GAMES={balloons:balloonGame,stars:starGame,find:findGame,memory:memoryGame,shapes:shapesGame,letter:letterGame,trace:traceGame,spell:spellGame,read:readGame,speak:speakGame};
 function setQ(title,en,tr,spoken){$('fTitle').textContent=title;$('fQ').innerHTML=`${en}<span>${tr}</span>`;fsay={en:spoken===undefined?en.replace(/<[^>]+>/g,''):spoken,tr:String(tr).replace(/<[^>]+>/g,'')};const s=fsay;listenLock($('fun'),done=>{if(s.en||s.tr)setTimeout(()=>{if(fsay===s&&scr==='fun')guide(s.en,s.tr,'',{end:done});else done()},300);else done()},s.en+' '+s.tr)}
 $('fSay').onclick=()=>{if(fsay)guide(fsay.en,fsay.tr)};
-const arena=(cls,cols)=>{const A=$('arena');A.className='arena'+(cls?' '+cls:'');A.style.gridTemplateColumns=cols?`repeat(${cols},minmax(0,1fr))`:'';A.onclick=null;A.innerHTML='';return A};
+// nazik oyun: 2. yanlışta doğru parlar, art arda ipucunda bir seçenek eksik gelir
+const HT=Gentle.tracker(),CUSH=Gentle.cushion();
+const ez=(o,min=2)=>run?Gentle.ease(CUSH,o,min):o;
+const hintMark=(el,key)=>{el.classList.add('is-t');if(HT.hinted(key))el.classList.add('gl-hint')};
+function gHint(key,get,o={}){if(!key)return;if(HT.miss(key)!==Gentle.HINT_AT)return;const A=$('arena');
+  const els=[].concat(typeof get==='function'?get():typeof get==='string'?(A&&A.querySelector(get)):get).filter(Boolean);if(!els.length)return;
+  Gentle.glow(els,{bobo:o.bobo===false?'':boboPainted()});if(run)run.hinted=true;
+  const s=fsay;setTimeout(()=>{if(scr==='fun'&&fsay===s&&s&&s.en)say(s.en,{rate:.85})},1500)}
+const arena=(cls,cols)=>{HT.reset();const A=$('arena');A.className='arena'+(cls?' '+cls:'');A.style.gridTemplateColumns=cols?`repeat(${cols},minmax(0,1fr))`:'';A.onclick=null;A.innerHTML='';return A};
 function winShow(opts={}){
   stopGame();giveStar();day().wins++;questDo('win');dayDo('game');SFX.win();$('wStay').hidden=!opts.stay;$('wH').textContent=praise('win');
   const left=PICS.filter(p=>!P.stickers[p.id]);const box=$('wStk');
@@ -557,10 +565,10 @@ const zap=(it,items)=>{it.el.classList.add('pop');const i=items.indexOf(it);if(i
 function balloonGame(){
   const set=shuf(PAL).slice(0,age()===3?2:4),t=set[0];let n=0;const need=cfg().need;
   setQ('Balon patlat!',`Pop the ${t.en} balloons!`,`${cap(t.tr)} balonları patlat!`);
-  mover(-1,()=>{const c=Math.random()<.45?t:set[1+Math.floor(Math.random()*(set.length-1))];return{html:balloonSvg(c.c),label:c.en+' balloon',c}},(it,items)=>{
+  mover(-1,()=>{const c=Math.random()<.45?t:set[1+Math.floor(Math.random()*(set.length-1))];return{html:balloonSvg(c.c),label:c.en+' balloon',c,after:el=>{if(c===t)hintMark(el,t)}}},(it,items)=>{
     if(n>=need)return;
     if(it.o.c===t){zap(it,items);SFX.pop();n++;$('sc').textContent=`${n} / ${need}`;n>=need?say(t.en+'! Well done!'):sayColor(t);if(n>=need)setTimeout(win,700)}
-    else{shake(it.el);SFX.no();say(`No, this is ${it.o.c.en}.`)}
+    else{nope(it.el);SFX.no();say(`This is ${it.o.c.en}.`);gHint(t,()=>[...$('arena').querySelectorAll('.fly.is-t:not(.pop)')],{bobo:false})}
   });
   $('sc').textContent=`0 / ${need}`;
 }
@@ -588,16 +596,16 @@ function picks(opts,target,onOk,cols){
   let ok=false,wrong=false;
   A.onclick=e=>{const b=e.target.closest('.cd');if(!b||ok)return;
     if(b.dataset.id===target.id){ok=true;b.classList.add('got');SFX.ok();wordHit(target.id,wrong);onOk();setTimeout(win,1300)}
-    else{if(!wrong){wrong=true;missed(target.id)}nope(b);SFX.no();say('Try again!')}};
+    else{if(!wrong){wrong=true;missed(target.id)}nope(b);SFX.no();say('Try again!');gHint(target,`[data-id="${target.id}"]`)}};
 }
 function findGame(){
-  const o=cfg().o,target=Math.random()<.5?pic:shuf(sibs(pic).concat([pic]))[0];
+  const o=ez(cfg().o),target=Math.random()<.5?pic:shuf(sibs(pic).concat([pic]))[0];
   const opts=shuf([target,...shuf(PICS.filter(p=>p!==target&&p.th!=='shapes'&&p.th!=='numbers')).slice(0,o-1)]);
   setQ('Bul bakalım!',`Which one is the ${target.en}?`,`Hangisi ${target.tr}?`);
   picks(opts,target,()=>say(`Yes! The ${target.en}!`),o===4?2:o);
 }
 function shapesGame(){
-  const pool=PICS.filter(p=>p.th==='shapes'),o=cfg().o,target=shuf(pool)[0];
+  const pool=PICS.filter(p=>p.th==='shapes'),o=ez(cfg().o),target=shuf(pool)[0];
   const opts=shuf([target,...shuf(pool.filter(x=>x!==target&&!(target.id==='circle'&&x.id==='oval')&&!(target.id==='oval'&&x.id==='circle'))).slice(0,o-1)]);
   setQ('Şekil bul!',`Which one is the ${target.en}?`,`Hangisi ${target.tr}?`);
   const extra=target.sides===3?' It has three sides.':target.sides===4?' It has four sides.':target.sides===6?' It has six sides.':target.sides==='round'?' It is round.':'';
@@ -605,7 +613,7 @@ function shapesGame(){
 }
 function letterGame(){
   const p=shuf(sibs(pic).concat([pic]).filter(x=>x.th!=='numbers'&&x.th!=='shapes'||x===pic))[0],Lt=first(p);
-  const others=shuf([...new Set(PICS.map(first))].filter(x=>x!==Lt)).slice(0,cfg().o-1);
+  const others=shuf([...new Set(PICS.map(first))].filter(x=>x!==Lt)).slice(0,ez(cfg().o)-1);
   const opts=shuf([Lt,...others]);
   setQ('İlk harf',`What letter does ${p.en} start with?`,`${cap(p.tr)} İngilizcede hangi harfle başlar?`);
   const A=arena('plain');
@@ -613,7 +621,7 @@ function letterGame(){
   paintC(A,p);let ok=false,wrong=false;
   A.onclick=e=>{const b=e.target.closest('.tile');if(!b||ok)return;
     if(b.dataset.l===Lt){ok=true;b.classList.add('ok');SFX.ok();wordHit(p.id,wrong);A.querySelector('.word').innerHTML=`<span style="color:#43a047">${Lt}</span>${p.en.slice(1)}`;say(`${Lt}! ${Lt} is for ${p.en}!`);setTimeout(win,1600)}
-    else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();sayLetter(b.dataset.l)}};
+    else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();sayLetter(b.dataset.l);gHint(p,`.tile[data-l="${Lt}"]`)}};
 }
 
 // ---- iz sürme motoru (harf ve çizgi çalışması) ----
@@ -663,9 +671,9 @@ function spellGame(){
   A.innerHTML=`<div class="hero">${svgOf(p)}</div><div class="slots">${[...w].map(ch=>`<span class="slot">${hint?`<i>${ch}</i>`:''}</span>`).join('')}</div><div class="tiles">${tiles.map(ch=>`<button class="tile">${ch}</button>`).join('')}</div>`;
   paintC(A,p);let k=0,wrong=false;const slots=A.querySelectorAll('.slot');
   A.onclick=e=>{const b=e.target.closest('.tile');if(!b||k>=w.length||b.classList.contains('used'))return;const ch=b.textContent;
-    if(ch===w[k]){b.classList.add('used');slots[k].textContent=ch;k++;SFX.tap();sayLetter(ch);
+    if(ch===w[k]){Gentle.unglow(A);b.classList.add('used');slots[k].textContent=ch;k++;SFX.tap();sayLetter(ch);
       if(k===w.length){SFX.ok();wordHit(p.id,wrong);setTimeout(()=>say(`${[...w].join(', ')}. ${p.en}! Well done!`),500);setTimeout(win,2600)}}
-    else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();sayLetter(ch)}};
+    else{if(!wrong){wrong=true;missed(p.id)}nope(b);b.classList.remove('ruled');b.removeAttribute('aria-disabled');SFX.no();sayLetter(ch);gHint(slots[k],()=>[...A.querySelectorAll('.tile:not(.used)')].find(t=>t.textContent===w[k]),{bobo:false})}};
 }
 function readGame(){
   const target=shuf(PICS)[0],opts=shuf([target,...shuf(PICS.filter(p=>p!==target)).slice(0,3)]);
@@ -707,7 +715,7 @@ function runBar(){const el=$('fRun');if(!el)return;el.hidden=!run;if(!run){el.in
   el.innerHTML=Array.from({length:run.need},(_,i)=>`<i class="${i<run.n?'on':''}${i===run.n-1&&run.pop?' pop':''}"><svg viewBox="0 0 40 40"><path d="${starPath()}"/></svg></i>`).join('')+(run.g&&GDEF[run.g]&&GDEF[run.g].lv?`<small>Seviye ${glv(run.g)}</small>`:'')}
 function startRun(g,o={}){run={g,n:0,need:RUN_N,pool:o.pool||null,games:o.games||null,from:o.from||'hub'};lastRun={g,o};
   if(scr!=='fun')show('fun');else{stopGame();stopSpeech()}runBar();nextRound()}
-function nextRound(){if(!run||scr!=='fun')return;run.pop=false;runBar();let k=run.g;
+function nextRound(){if(!run||scr!=='fun')return;run.pop=false;run.hinted=false;run.miss=0;HT.reset();runBar();let k=run.g;
   if(!k){let L=(run.games||cfg().g).filter(x=>GAMES[x]);if(isCalm()){const q=L.filter(x=>!FAST_G.includes(x));if(q.length)L=q}k=shuf(L.filter(x=>x!==last))[0]||L[0]}last=k;
   run.tw=null;if(run.pool){const ps=run.pool.map(byId).filter(Boolean);if(ps.length)pic=shuf(ps)[0]}
   // akıllı kelime döngüsü: zamanı gelen bir kelime bu turun hedefi olabilir (turda en çok 2, 3–4 yaşta 1)
@@ -721,11 +729,15 @@ const PR={first:['Çok dikkatli dinledin!','Kulakların harika!','İlk denemede 
   col:['Renkleri ne güzel seçtin!','Sabırla boyadın!','Her yeri özenle doldurdun!','Kendi renklerini seçtin!'],win:['Sonuna kadar devam ettin!','Çok emek verdin!','Adım adım başardın!','Dikkatini hiç bırakmadın!'],
   line:['Çizgiyi sabırla takip ettin!','Elin çok dikkatliydi!'],mem:['Hatırladın, çok güzel!','Hafızan çok çalıştı!']};
 const praise=k=>{if(k==='auto')k=Date.now()-lastMiss<20000?'try':'first';const a=PR[k]||PR.win;return a[Math.floor(Math.random()*a.length)]};
-function roundWin(opts){stopGame();if(last){P.gw=P.gw||{};P.gw[last]=(P.gw[last]||0)+1;save()}run.n++;run.pop=true;runBar();SFX.star();
+function roundWin(opts){stopGame();Gentle.settle(CUSH,{hinted:run.hinted,clean:!run.miss});if(last){P.gw=P.gw||{};P.gw[last]=(P.gw[last]||0)+1;save()}run.n++;run.pop=true;runBar();SFX.star();
   const A=$('arena');if(A)A.insertAdjacentHTML('beforeend',`<div class="rw"><svg viewBox="0 0 40 40"><path d="${starPath()}"/></svg><b>${praise('auto')}</b><span>${run.n} / ${run.need}</span></div>`);
-  if(run.n>=run.need){const r=run;
-    setTimeout(()=>{run=null;runBar();celebrate(()=>{winShow(opts);if(r.g&&GDEF[r.g]&&GDEF[r.g].lv){P.glv=P.glv||{};const l=glv(r.g);if((P.adapt||0)<0&&l>1){P.glv[r.g]=l-1;save()}else if(l<3){P.glv[r.g]=l+1;save();setTimeout(()=>toast(`Yeni seviye açıldı: Seviye ${l+1}!`),900)}}})},1100);return}
+  if(run.n>=run.need){const r=run;P.isle=(P.isle||0)+1;save();
+    setTimeout(()=>{run=null;runBar();isleThen(()=>celebrate(()=>{winShow(opts);if(r.g&&GDEF[r.g]&&GDEF[r.g].lv){P.glv=P.glv||{};const l=glv(r.g);if((P.adapt||0)<0&&l>1){P.glv[r.g]=l-1;save()}else if(l<3){P.glv[r.g]=l+1;save();setTimeout(()=>toast(`Yeni seviye açıldı: Seviye ${l+1}!`),900)}}}))},1100);return}
   const R=run;setTimeout(()=>{if(run===R&&scr==='fun')nextRound()},1600)}
+// tur sonu: kazanılan yıldız Oyun Adası'na uçar, adaya kalıcı bir parça eklenir
+function isleThen(cb){if(scr!=='fun'){cb();return}const w=WM.find(x=>x.id==='games');
+  const sh=Gentle.isleShow(document.body,P.isle||0,{base:w?w.svg:'',star:starPath(),reduced:reducedMotion(),onEnd:cb});
+  if(!sh){cb();return}SFX.star();if(sh.piece)setTimeout(()=>{if(sh.el.isConnected)say(sh.piece.en)},reducedMotion()?200:1000)}
 function win(opts={}){if(scr==='fun'&&run){roundWin(opts);return}stopGame();celebrate(()=>winShow(opts))}
 const MASS=/^(soup|bread|rice|milk|juice|water|cheese|pasta|honey|meat|cereal|cocoa|tea|lemonade|salad|popcorn|yogurt|yoghurt|butter|jam|chocolate|ice cream|cake|pizza|corn|broccoli|toast|spaghetti|sugar|salt|cream|coffee|food)$/;
 const art=w=>MASS.test(w)||/[^s]s$/.test(w)&&!/(bus|glass|dress|grass)$/.test(w)?'some':/^[aeiou]/.test(w)?'an':'a';
@@ -733,14 +745,14 @@ const gPool=()=>{const ps=run&&run.pool?run.pool.map(byId).filter(Boolean):[];re
 const pickN=(pool,n,ex)=>shuf(pool.filter(p=>p!==ex&&(!ex||p.en!==ex.en))).slice(0,n);
 
 // 1) Kelime balonları: dinle, doğru resmin balonunu patlat (3. seviyede 6+ yaş için kelime okuma)
-function bpopGame(){const lv=glv('bpop'),pool=gPool(),k=adK([2,3,4][lv-1]),need=[3,4,4][lv-1],words=lv>=3&&age()>=6;
+function bpopGame(){const lv=glv('bpop'),pool=gPool(),k=ez(adK([2,3,4][lv-1])),need=[3,4,4][lv-1],words=lv>=3&&age()>=6;
   const t=shuf(pool)[0],set=[t,...pickN(pool,k-1,t)];let n=0,wrong=false;
   setQ('Kelime balonları',words?`Pop the word: ${t.en}!`:`Pop the ${t.en}!`,words?`"${t.en}" yazan balonları patlat!`:`${cap(t.tr)} balonlarını patlat!`);
   mover(-1,()=>{const p=Math.random()<.45?t:set[1+Math.floor(Math.random()*(set.length-1))],c=shuf(PAL.slice(0,7))[0].c;
-    return{html:`<div class="pball">${balloonSvg(c)}${words?`<b>${p.en}</b>`:`<span>${svgOf(p)}</span>`}</div>`,label:p.en,p,after:el=>{if(!words)paintC(el.querySelector('span'),p)}}},(it,items)=>{
+    return{html:`<div class="pball">${balloonSvg(c)}${words?`<b>${p.en}</b>`:`<span>${svgOf(p)}</span>`}</div>`,label:p.en,p,after:el=>{if(!words)paintC(el.querySelector('span'),p);if(p===t)hintMark(el,t)}}},(it,items)=>{
     if(n>=need)return;
     if(it.o.p===t){zap(it,items);SFX.pop();n++;$('sc').textContent=`${n} / ${need}`;sayWord(t);if(n>=need){wordHit(t.id,wrong);setTimeout(win,900)}}
-    else{if(!wrong){wrong=true;missed(t.id)}nope(it.el);SFX.no();sayWord(it.o.p)}});
+    else{if(!wrong){wrong=true;missed(t.id)}nope(it.el);SFX.no();sayWord(it.o.p);gHint(t,()=>[...$('arena').querySelectorAll('.fly.is-t:not(.pop)')],{bobo:false})}});
   $('arena').classList.add('big-fly','skyb');$('arena').insertAdjacentHTML('afterbegin',SKY_BG);$('sc').textContent=`0 / ${need}`}
 const SKY_BG='<svg class="arena-bg" viewBox="0 0 400 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="340" cy="60" r="34" fill="#ffe082"/><circle cx="340" cy="60" r="52" fill="#ffe082" opacity=".3"/><g fill="#fff" opacity=".9"><ellipse cx="80" cy="80" rx="40" ry="16"/><ellipse cx="104" cy="68" rx="24" ry="18"/><ellipse cx="220" cy="150" rx="34" ry="13"/><ellipse cx="240" cy="140" rx="20" ry="14"/><ellipse cx="60" cy="250" rx="30" ry="11"/></g><path d="M0 370Q100 330 200 360T400 350V420H0Z" fill="#a5d6a7"/><path d="M0 395Q120 370 240 392T400 388V420H0Z" fill="#81c784"/></svg>';
 
@@ -750,11 +762,11 @@ const ROY=()=>(dn()%2)?{id:'prince',tr:'Prens',en:'prince'}:{id:'princess',tr:'P
 const MONSTER=()=>{const r=ROY(),A=AVATARS.find(x=>x.id===r.id),y=r.id==='prince'?178:182;
   const body=A.svg.replace(/<circle cx="125" cy="\d+" r="10"[\s\S]*?stroke-linecap="round"\/>/,'');
   return `<svg viewBox="0 0 300 300" class="mon roy"><g class="mon-b">${body}<circle cx="125" cy="${y}" r="10" fill="#1d2a6b" class="mon-p"/><circle cx="175" cy="${y}" r="10" fill="#1d2a6b" class="mon-p"/><circle cx="128" cy="${y-3}" r="3" fill="#fff"/><circle cx="178" cy="${y-3}" r="3" fill="#fff"/></g><g class="mon-m" style="transform-origin:150px ${y+28}px"><path d="M124 ${y+24}Q150 ${y+62} 176 ${y+24}Z" fill="#c62828" stroke="#1d2a6b" stroke-width="6" stroke-linejoin="round"/><path d="M134 ${y+26}h32v6h-32z" fill="#fff"/></g></svg>`};
-function feedGame(){const lv=glv('feed'),o=[2,3,4][lv-1],reqN=[1,2,3][lv-1];
+function feedGame(){const lv=glv('feed'),o=ez([2,3,4][lv-1]),reqN=[1,2,3][lv-1];
   const foods=agePics().filter(p=>{const g=grpOf(p);return g&&g.id==='g_food'}),up=gPool().filter(p=>foods.includes(p)),F=up.length>=o?up:foods;
   const A=arena('plain feed');const col=shuf(['#7cb342','#ab47bc','#29b6f6','#ff7043'])[0];let r=0,cur=null,wrong=false;
   A.innerHTML=`<div class="mon-w">${MONSTER()}<div class="mon-say" id="monSay"></div></div><div class="foods" id="foods"></div><div class="score" id="sc"></div>`;
-  const ask=()=>{if(scr!=='fun')return;const opts=shuf(F).slice(0,o);cur=opts[0];wrong=false;
+  const ask=()=>{if(scr!=='fun')return;HT.reset();const opts=shuf(F).slice(0,o);cur=opts[0];wrong=false;
     $('foods').innerHTML=shuf(opts).map(p=>`<button class="cd up food" data-id="${p.id}" aria-label="${p.en}">${svgOf(p)}</button>`).join('');$('foods').querySelectorAll('.food').forEach(b=>paintC(b,byId(b.dataset.id)));
     $('monSay').textContent=`I want ${art(cur.en)} ${cur.en}!`;$('sc').textContent=`${r} / ${reqN}`;
     setQ(ROY().tr+' acıktı',`I want ${art(cur.en)} ${cur.en}!`,`${ROY().tr} ${cur.tr} istiyor!`)};
@@ -763,11 +775,11 @@ function feedGame(){const lv=glv('feed'),o=[2,3,4][lv-1],reqN=[1,2,3][lv-1];
       setTimeout(()=>{if(!m.isConnected)return;m.classList.remove('chomp');r++;$('sc').textContent=`${r} / ${reqN}`;
         if(r>=reqN){m.classList.add('happy');tone(120,0,.55,'triangle',.08,70);say('Yum yum! Thank you!');$('monSay').textContent='Yum yum! Thank you!';setTimeout(win,1800)}
         else{say(`Yum! ${cap(p.en)}!`);setTimeout(ask,1500)}},950)}
-    else{if(!wrong){wrong=true;missed(cur.id)}nope(b);SFX.no();m.classList.remove('nope');void m.offsetWidth;m.classList.add('nope');say(`No, no! That is ${art(p.en)} ${p.en}.`)}};
+    else{if(!wrong){wrong=true;missed(cur.id)}nope(b);SFX.no();m.classList.remove('nope');void m.offsetWidth;m.classList.add('nope');say(`That is ${art(p.en)} ${p.en}.`);gHint(cur,`.food[data-id="${cur.id}"]`)}};
   ask()}
 
 // 3) Boya bakalım: söylenen renge boya
-function paintGame(){const lv=glv('paint'),k=[2,3,5][lv-1];const pool=gPool().filter(p=>keysOf(p).length);const p=tgt(pool);
+function paintGame(){const lv=glv('paint'),k=ez([2,3,5][lv-1]);const pool=gPool().filter(p=>keysOf(p).length);const p=tgt(pool);
   const cols=shuf(PAL.slice(0,8)).slice(0,k),c=cols[0];
   setQ('Boya bakalım',`Make the ${p.en} ${c.en}!`,`${cap(p.tr)} ${c.tr} olsun!`);
   const A=arena('plain');A.innerHTML=`<div class="hero pg-hero">${svgOf(p)}</div><div class="swatches">${shuf(cols).map(x=>`<button class="sw" data-c="${x.en}" style="--sw:${x.c}" aria-label="${x.en}">${lv===1?`<small>${x.en}</small>`:''}</button>`).join('')}</div>`;
@@ -775,10 +787,10 @@ function paintGame(){const lv=glv('paint'),k=[2,3,5][lv-1];const pool=gPool().fi
   const fill=col=>{const f={};keysOf(p).forEach(q=>f[q]=col);paintWith(H,f)};
   A.onclick=e=>{const b=e.target.closest('.sw');if(!b||ok)return;const x=PAL.find(q=>q.en===b.dataset.c);
     if(x===c){ok=true;fill(c.c);H.classList.add('celebrate');SFX.paint(c.c);SFX.ok();wordHit(p.id,wrong);say(`Yes! ${cap(art(c.en))} ${c.en} ${p.en}!`);setTimeout(win,1800)}
-    else{if(!wrong){wrong=true;missed(p.id)}fill(x.c);nope(b);SFX.no();say(`This is ${x.en}.`);setTimeout(()=>{if(!ok)paintWith(H,{})},1000)}}}
+    else{if(!wrong){wrong=true;missed(p.id)}fill(x.c);nope(b);SFX.no();say(`This is ${x.en}.`);gHint(p,`.sw[data-c="${c.en}"]`);setTimeout(()=>{if(!ok)paintWith(H,{})},1000)}}}
 
 // 4) Kaç tane? dokunarak say, sayıyı seç
-function countGame(){const lv=glv('count'),mx=Math.min([3,5,10][lv-1],cfg().cnt||10),o=lv===1?2:3;const p=shuf(gPool())[0],n=1+Math.floor(Math.random()*mx);
+function countGame(){const lv=glv('count'),mx=Math.min([3,5,10][lv-1],cfg().cnt||10),o=ez(lv===1?2:3);const p=shuf(gPool())[0],n=1+Math.floor(Math.random()*mx);
   const nums=[n,...shuf([...Array(Math.max(mx,o))].map((_,i)=>i+1).filter(x=>x!==n)).slice(0,o-1)].sort((a,b)=>a-b);
   setQ('Kaç tane?',`How many ${plur(p.en)}?`,`Kaç tane ${p.tr} var? Dokunarak say!`);
   const A=arena('plain');A.innerHTML=`<div class="cnt-f n${n>6?'l':n>3?'m':'s'}">${[...Array(n)].map((_,i)=>`<button class="ci" aria-label="${p.en}">${svgOf(p)}<em></em></button>`).join('')}</div><div class="tiles">${nums.map(x=>`<button class="tile num" data-n="${x}">${x}</button>`).join('')}</div>`;
@@ -786,10 +798,10 @@ function countGame(){const lv=glv('count'),mx=Math.min([3,5,10][lv-1],cfg().cnt|
   A.onclick=e=>{const ci=e.target.closest('.ci');if(ci){if(!ci.classList.contains('cnt')&&!ok){ci.classList.add('cnt');c++;ci.querySelector('em').textContent=c;sayNum(c);SFX.tap()}return}
     const b=e.target.closest('.num');if(!b||ok)return;const x=+b.dataset.n;
     if(x===n){ok=true;b.classList.add('ok');SFX.ok();wordHit(p.id,wrong);say(`Yes! ${cap(NUM[n-1])} ${n===1?p.en:plur(p.en)}!`);setTimeout(win,1900)}
-    else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();say('Count again!')}}}
+    else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();say('Count again!');gHint(p,`.num[data-n="${n}"]`)}}}
 
 // 5) Hangisi farklı? gruba uymayanı bul
-function oddGame(){const lv=glv('odd'),o=lv===1?3:4,AP2=agePics().filter(p=>p.th!=='numbers'&&p.th!=='shapes');
+function oddGame(){const lv=glv('odd'),o=ez(lv===1?3:4,3),AP2=agePics().filter(p=>p.th!=='numbers'&&p.th!=='shapes');
   const subs=[...new Set(AP2.map(p=>p.th))].filter(s=>AP2.filter(p=>p.th===s).length>=o-1);const s=shuf(subs)[0],G=GROUPS.find(g=>g.subs.some(x=>x.id===s));
   const same=shuf(AP2.filter(p=>p.th===s)).slice(0,o-1);let cand=AP2.filter(p=>p.th!==s&&(lv>=3?grpOf(p)===G:grpOf(p)!==G));if(!cand.length)cand=AP2.filter(p=>p.th!==s);
   const odd=shuf(cand)[0];
@@ -803,10 +815,10 @@ function bubbleGame(){const lv=glv('bubble'),need=[3,4,4][lv-1],pics=lv>=3;const
   mover(-1,()=>{const good=Math.random()<.45;let html,ok,p;
     if(pics){p=good?shuf(pool.filter(x=>first(x)===L))[0]:(shuf(pool.filter(x=>others.includes(first(x))))[0]||shuf(pool.filter(x=>first(x)!==L))[0]);ok=first(p)===L;html=`<div class="bub"><span>${svgOf(p)}</span></div>`}
     else{const l=good?L:shuf(others)[0];ok=l===L;p={l};html=`<div class="bub"><b>${l}</b></div>`}
-    return{html,label:'bubble',ok,p,after:el=>{if(pics)paintC(el.querySelector('span'),p)}}},(it,items)=>{
+    return{html,label:'bubble',ok,p,after:el=>{if(pics)paintC(el.querySelector('span'),p);if(ok)hintMark(el,tp)}}},(it,items)=>{
     if(n>=need)return;
     if(it.o.ok){zap(it,items);SFX.pop();n++;$('sc').textContent=`${n} / ${need}`;if(pics)sayWord(it.o.p);else sayLetter(L);if(n>=need){wordHit(tp.id,wrong);setTimeout(win,900)}}
-    else{if(!wrong){wrong=true;missed(tp.id)}nope(it.el);SFX.no();if(pics)sayWord(it.o.p);else sayLetter(it.o.p.l)}});
+    else{if(!wrong){wrong=true;missed(tp.id)}nope(it.el);SFX.no();if(pics)sayWord(it.o.p);else sayLetter(it.o.p.l);gHint(tp,()=>[...$('arena').querySelectorAll('.fly.is-t:not(.pop)')],{bobo:false})}});
   const A=$('arena');A.classList.add('sea','big-fly');$('sc').textContent=`0 / ${need}`;
   if(!pics){A.insertAdjacentHTML('beforeend',`<div class="bhint">${svgOf(tp)}<b>${L} is for ${tp.en}</b></div>`);paintC(A.querySelector('.bhint'),tp)}}
 
@@ -817,17 +829,17 @@ function whereScene(p,pos){const obj=(x,y,w)=>svgOf(p).replace('<svg ',`<svg x="
   const boxB=`<path d="M74 170H226L210 192H90Z" fill="#e69a3c" stroke="#1d2a6b" stroke-width="5" stroke-linejoin="round"/>`,boxF=`<path d="M90 192H210V268H90Z" fill="#ffb74d" stroke="#1d2a6b" stroke-width="5" stroke-linejoin="round"/>`;
   const s=pos==='on'?table+obj(85,-4,132):pos==='under'?table+obj(100,154,104):pos==='next'?table+obj(204,150,104):boxB+obj(96,96,108)+boxF;
   return `<svg viewBox="0 0 300 290" class="where"><rect x="0" y="266" width="300" height="24" fill="#c5e1a5"/>${s}</svg>`}
-function whereGame(){const lv=glv('where'),ks=[['on','under'],['on','under','next'],['in','on','under','next']][lv-1];
+function whereGame(){const lv=glv('where'),ks0=[['on','under'],['on','under','next'],['in','on','under','next']][lv-1],ks=ks0.slice(0,ez(ks0.length));
   const okIds=['cat','dog','ball','mouse','rabbit','bear','duck','frog','bird','apple','teddy','fish'];const pool=agePics().filter(p=>okIds.includes(p.id));const p=shuf(pool.length?pool:agePics())[0],pos=shuf(ks)[0];
   const w=WHERE[pos],obj=pos==='in'?'box':'table',objTr=pos==='in'?'kutunun':'masanın';
   setQ('Nerede?',`The ${p.en} is ${w[0]} the ${obj}.`,`${cap(p.tr)} ${objTr} ${w[1]}.`);
   const A=arena('cards',ks.length===4?2:ks.length);A.innerHTML=shuf(ks).map(k=>`<button class="cd up wh" data-k="${k}" aria-label="${WHERE[k][0]}">${whereScene(p,k)}</button>`).join('');A.querySelectorAll('.wh').forEach(b=>paintC(b,p));
   let ok=false,wrong=false;A.onclick=e=>{const b=e.target.closest('.wh');if(!b||ok)return;
     if(b.dataset.k===pos){ok=true;b.classList.add('got');SFX.ok();wordHit(p.id,wrong);say(`Yes! ${cap(w[0])} the ${obj}!`);setTimeout(win,1700)}
-    else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();const k=b.dataset.k;say(`No. This is ${WHERE[k][0]} the ${k==='in'?'box':'table'}.`)}}}
+    else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();const k=b.dataset.k;say(`This is ${WHERE[k][0]} the ${k==='in'?'box':'table'}.`);gHint(p,`.wh[data-k="${pos}"]`)}}}
 
 // ünite oyunu için: ünite kelimelerinden "hangisi?"
-function gpickGame(){const pool=gPool(),o=Math.min(4,cfg().o),t=pic&&pool.includes(pic)?pic:tgt(pool);const opts=shuf([t,...pickN(pool,o-1,t)]);
+function gpickGame(){const pool=gPool(),o=ez(Math.min(4,cfg().o)),t=pic&&pool.includes(pic)?pic:tgt(pool);const opts=shuf([t,...pickN(pool,o-1,t)]);
   setQ('Bul bakalım!',`Which one is the ${t.en}?`,`Hangisi ${t.tr}?`);picks(opts,t,()=>say(`Yes! The ${t.en}!`),o===4?2:o)}
 Object.assign(GAMES,{bpop:bpopGame,feed:feedGame,paint:paintGame,count:countGame,odd:oddGame,bubble:bubbleGame,where:whereGame,gpick:gpickGame});
 
@@ -843,7 +855,7 @@ function moreGame(){const lv=glv('more'),mx=[4,6,10][lv-1],p=shuf(cntPics())[0];
   A.querySelectorAll('.cg i').forEach(s=>paintC(s,p));let ok=false,wrong=false;
   A.onclick=e=>{const b=e.target.closest('.cmpb');if(!b||ok)return;
     if(+b.dataset.i===ans){ok=true;b.classList.add('ok');SFX.ok();wordHit(p.id,wrong);const n=[x,y][ans];say(`Yes! ${cap(NUM[n-1])} ${n===1?p.en:pl}. ${few?'Fewer':'More'}!`);setTimeout(win,2000)}
-    else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();say(few?'Look again. Fewer means less.':'Look again. More means a lot!')}}}
+    else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();say(few?'Look again. Fewer means less.':'Look again. More means a lot!');gHint(p,`.cmpb[data-i="${ans}"]`)}}}
 // Topla bakalım
 function addGame(){const lv=glv('add'),mx=[3,5,10][lv-1],p=shuf(cntPics())[0];const s=2+Math.floor(Math.random()*(mx-1)),x=1+Math.floor(Math.random()*(s-1)),y=s-x;
   const nums=[s,...shuf([...Array(mx+1)].map((_,i)=>i+1).filter(v=>v!==s&&v<=mx+1)).slice(0,2)].sort((u,v)=>u-v),pl=plur(p.en);
@@ -852,7 +864,7 @@ function addGame(){const lv=glv('add'),mx=[3,5,10][lv-1],p=shuf(cntPics())[0];co
   A.querySelectorAll('.cg i').forEach(t=>paintC(t,p));let ok=false,wrong=false;
   A.onclick=e=>{const b=e.target.closest('.num');if(!b||ok)return;
     if(+b.dataset.n===s){ok=true;b.classList.add('ok');A.querySelector(".aq").textContent=s;SFX.ok();wordHit(p.id,wrong);say(`Yes! ${cap(NUM[x-1])} plus ${NUM[y-1]} is ${NUM[s-1]}!`);setTimeout(win,2200)}
-    else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();say('Count them all together!')}}}
+    else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();say('Count them all together!');gHint(p,`.num[data-n="${s}"]`)}}}
 // Sıradaki ne? örüntü
 function patternGame(){const lv=glv('pattern'),src=agePics().filter(p=>p.th==='shapes'||p.th==='fruits'||p.th==='pets');const P3=shuf(src.length>=4?src:cntPics()).slice(0,4);
   const pat=[[0,1],[0,1,2],[0,0,1]][lv-1],len=lv===1?5:lv===2?5:5,seq=[...Array(len+1)].map((_,i)=>P3[pat[i%pat.length]]),ans=seq[len];
@@ -862,17 +874,17 @@ function patternGame(){const lv=glv('pattern'),src=agePics().filter(p=>p.th==='s
   A.querySelectorAll('.patq i:not(.q)').forEach((s,i)=>paintC(s,seq[i]));A.querySelectorAll('.pato .cd').forEach(b=>paintC(b,byId(b.dataset.id)));let ok=false,wrong=false;
   A.onclick=e=>{const b=e.target.closest('.cd');if(!b||ok)return;
     if(b.dataset.id===ans.id){ok=true;b.classList.add('got');const q=A.querySelector('.patq .q');q.classList.remove('q');q.innerHTML=svgOf(ans);paintC(q,ans);SFX.ok();wordHit(ans.id,wrong);say(`Yes! ${seq.map(p=>p.en).join(', ')}!`);setTimeout(win,2600)}
-    else{if(!wrong){wrong=true;missed(ans.id)}nope(b);SFX.no();say('Look at the pattern again.')}}}
+    else{if(!wrong){wrong=true;missed(ans.id)}nope(b);SFX.no();say('Look at the pattern again.');gHint(ans,`.pato .cd[data-id="${ans.id}"]`)}}}
 // Duygular
 const FEELQ=[['happy','mutlu','Doğum günün kutlanıyor ve en sevdiğin pasta geldi.'],['sad','üzgün','Balonun uçup gitti ve geri gelmedi.'],['angry','kızgın','Biri kulene çarpıp yıktı ve özür dilemedi.'],['scared','korkmuş','Gece birden gök gürledi: güm!'],['surprised','şaşkın','Kutuyu açtın, içinden zıplayan bir oyuncak çıktı!'],['sleepy','uykulu','Bütün gün parkta oynadın, akşam oldu.']];
 const faceSvg=id=>faceSVG(FEELS.find(f=>f.id===id));
-function feelGame(){const lv=glv('feel'),o=[2,3,4][lv-1],F=shuf(FEELQ).slice(0,o),t=F[0];
+function feelGame(){const lv=glv('feel'),o=ez([2,3,4][lv-1]),F=shuf(FEELQ).slice(0,o),t=F[0];
   if(lv===3)setQ('Duygular','How do you feel?',t[2]+' Nasıl hissedersin?',t[2]+' Nasıl hissedersin?');
   else setQ('Duygular',`Show me ${t[0]}!`,`Hangisi ${t[1]}? (${t[0]})`);
   const A=arena('cards',o===4?2:o);A.innerHTML=shuf(F).map(f=>`<button class="cd up fc" data-f="${f[0]}" aria-label="${f[0]}">${faceSvg(f[0])}<span class="fc-w" lang="en">${lv===1?f[0]:''}</span></button>`).join('');let ok=false,wrong=false;
   A.onclick=e=>{const b=e.target.closest('.fc');if(!b||ok)return;
     if(b.dataset.f===t[0]){ok=true;b.classList.add('got');b.querySelector('.fc-w').textContent=t[0];SFX.ok();say(`Yes! ${cap(t[0])}! I feel ${t[0]}.`);setTimeout(win,2000)}
-    else{wrong=true;nope(b);SFX.no();say(`That is ${b.dataset.f}. Find ${t[0]}.`)}}}
+    else{wrong=true;nope(b);SFX.no();say(`That is ${b.dataset.f}. Find ${t[0]}.`);gHint(t,`.fc[data-f="${t[0]}"]`)}}}
 // Nerede yaşar? deniz / kara / gökyüzü
 const HAB={sea:['fish','whale','dolphin','octopus','crab','starfish','jellyfish','seahorse'],land:['cat','dog','cow','horse','lion','elephant','giraffe','monkey','zebra','sheep','pig','fox','bear','hare','goat'],sky:['bird','owl','parrot','eagle','butterfly','bee','dragonfly']};
 const HABT={sea:['sea','denizde'],land:['land','karada'],sky:['sky','gökyüzünde']};
@@ -882,7 +894,7 @@ function habitatGame(){const lv=glv('habitat'),Z=lv===1?['land','sea']:['land','
   paintC(A.querySelector('.hab-p'),p);let ok=false,wrong=false;
   A.onclick=e=>{const b=e.target.closest('.hz');if(!b||ok)return;
     if(b.dataset.z===z){ok=true;b.classList.add('ok');const s=A.querySelector('.hab-p');b.appendChild(s);s.classList.add('in');SFX.ok();wordHit(p.id,wrong);say(`Yes! The ${p.en} lives ${z==='sky'?'in the sky':z==='sea'?'in the sea':'on land'}!`);setTimeout(win,2000)}
-    else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();say(`Hmm. Can the ${p.en} live there?`)}}}
+    else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();say(`Hmm. Can the ${p.en} live there?`);gHint(p,`.hz[data-z="${z}"]`)}}}
 Object.assign(GAMES,{more:moreGame,add:addGame,pattern:patternGame,feel:feelGame,habitat:habitatGame});
 
 // ---- konuş bakalım ----
@@ -3233,7 +3245,7 @@ const WM=[
   <path d="M150 64l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#ffca28" ${WM_ST}/>`}
 ];
 function renderWorld(){const el=$('wMap');if(!el||!P)return;const last=WM.some(w=>w.id===P.wmLast)?P.wmLast:'home';
-  el.innerHTML=`<div class="wm-row">${WM.map(w=>`<button class="wm-p" data-wm="${w.id}" style="--sky:${w.sky}" aria-label="${w.tr}"><svg viewBox="0 18 180 112" aria-hidden="true">${w.svg}</svg><b>${w.tr}</b><small lang="en">${w.en}</small></button>`).join('')}<button class="wm-bobo" id="wmBobo" aria-label="Bobo">${boboHtml()}</button><button class="wm-hanger" id="jrDolap" aria-label="Bobo'nun Dolabı"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 9a3.5 3.5 0 1 1 3.5 3.5c-1.6 0-3.5 1.2-3.5 3v1.2M20 16.7 6.5 26.5c-1.6 1.2-.8 3.5 1.2 3.5h24.6c2 0 2.8-2.3 1.2-3.5L20 16.7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
+  el.innerHTML=`<div class="wm-row">${WM.map(w=>`<button class="wm-p" data-wm="${w.id}" style="--sky:${w.sky}" aria-label="${w.tr}"><svg viewBox="0 18 180 112" aria-hidden="true">${w.svg}${w.id==='games'?Gentle.isleSvg(P.isle||0):''}</svg><b>${w.tr}</b><small lang="en">${w.en}</small></button>`).join('')}<button class="wm-bobo" id="wmBobo" aria-label="Bobo">${boboHtml()}</button><button class="wm-hanger" id="jrDolap" aria-label="Bobo'nun Dolabı"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 9a3.5 3.5 0 1 1 3.5 3.5c-1.6 0-3.5 1.2-3.5 3v1.2M20 16.7 6.5 26.5c-1.6 1.2-.8 3.5 1.2 3.5h24.6c2 0 2.8-2.3 1.2-3.5L20 16.7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
   boboInto($('wmBobo'));jrDolapDot();
   requestAnimationFrame(()=>wmPlace(last,false));clearTimeout(renderWorld.t);renderWorld.t=setTimeout(boboReveal,900)}
 function wmPlace(id,anim){const el=$('wMap'),b=$('wmBobo'),t=el&&el.querySelector(`[data-wm="${id}"]`);if(!b||!t)return;

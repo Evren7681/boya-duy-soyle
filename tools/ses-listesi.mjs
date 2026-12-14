@@ -123,6 +123,9 @@ SRC = 'bobo';
 // Yaşayan Bobo: gıdıklama tepkileri, dolap, ruh hali
 { const c = { window: {}, document: {}, console }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'bobo-life.js'), 'utf8'), c);
   for (const l of c.window.BoboLife.allLines()) both(l.en, l.tr); }
+// Oyun Adası parçaları: nazik.js tur sonunda adı söylenir
+{ const c = { window: {}, document: {}, console }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'nazik.js'), 'utf8'), c);
+  for (const p of c.window.Gentle.PIECES) add('en', p.en); }
 SRC = 'guide';
 both('Mystery picture!', 'Merhaba! Günün gizemli resmi açıldı!');
 

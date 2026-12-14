@@ -2247,3 +2247,29 @@ html[data-motion="r"] .wz-friends button.sel{animation:none}@media (prefers-redu
 :is(img,svg,canvas,div).alive.alive-calm{animation:none!important;filter:drop-shadow(0 0 12px #ffe082)}
 .alive-fx.calm i{top:var(--y);animation:alFade 1s ease-in-out both}.alive-fx.calm .alive-bobo,.alive-fx.calm .alive-clap{animation:none}
 @keyframes alFade{0%,100%{opacity:0}30%,70%{opacity:1}}
+
+/* ===== nazik oyun: yumuşak yanlış, 2. yanlışta ipucu, ada büyüyor ===== */
+.nz{animation:nzWob .45s ease}
+@keyframes nzWob{25%{transform:rotate(-3deg) scale(.97)}60%{transform:rotate(2deg) scale(.98)}}
+.ruled{opacity:.4}
+.gl-hint:not(.fly){position:relative;z-index:2;box-shadow:0 0 0 4px #ffd54f,0 0 22px 6px rgba(255,202,40,.75)!important;animation:glPulse 1.4s ease-in-out infinite}
+@keyframes glPulse{50%{box-shadow:0 0 0 7px #ffe082,0 0 34px 12px rgba(255,202,40,.9)}}
+.fly.gl-hint{filter:drop-shadow(0 0 8px #ffca28) drop-shadow(0 0 3px #ffb300)}
+.gl-bobo{position:absolute;right:-14px;bottom:-14px;width:50px;height:50px;pointer-events:none;animation:glPeek .55s cubic-bezier(.3,1.6,.5,1) both}
+.gl-bobo .gl-bb{display:block;width:100%;height:100%}
+.gl-bobo .gl-bb svg,.cd .gl-bobo .gl-bb svg{width:100%;height:100%}
+.gl-bobo i{position:absolute;left:-20px;top:10px;font-style:normal;font-size:22px;line-height:1;transform:scaleX(-1)}
+@keyframes glPeek{0%{transform:translate(20px,20px) scale(.3);opacity:0}100%{transform:none;opacity:1}}
+.isle-fx{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(29,42,107,.28);animation:isIn .3s ease;transition:opacity .3s}
+.isle-fx.out{opacity:0}
+@keyframes isIn{from{opacity:0}}
+.isle-card{position:relative;background:#fff;color:#1d2a6b;border-radius:28px;padding:16px 18px 14px;box-shadow:0 6px 0 #1d2a6b;display:grid;justify-items:center;gap:4px;width:min(84vw,360px)}
+.isle-card>svg{width:100%;height:auto;background:#d6f5ff;border-radius:18px}
+.isle-card b{font-size:24px}
+.isle-card small{opacity:.75;font-weight:700}
+.isle-star{position:absolute;left:50%;top:-30px;width:56px;height:56px;margin-left:-28px;animation:isStar 1.1s cubic-bezier(.5,0,.6,1) forwards}
+.isle-star svg{width:100%;height:100%;fill:#fdd835;stroke:#1d2a6b;stroke-width:2.5;stroke-linejoin:round}
+@keyframes isStar{0%{transform:translateY(-30vh) scale(1.3)}70%{transform:translateY(100px) scale(.8);opacity:1}100%{transform:translateY(120px) scale(.2);opacity:0}}
+.isle-new{transform-box:fill-box;transform-origin:center;animation:isPop .6s .9s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes isPop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.isle-calm .isle-star{display:none}
