@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-13.35">
+<meta name="bds-build" content="2026-12-13.36">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -543,6 +543,8 @@
   <p class="intro">Ebeveyn kartı · İngilizce bilmeseniz de olur. Hoparlöre dokunup doğru söylenişi dinleyin, sonra gün içinde çocuğunuzla kullanın.</p>
   <h3 class="sec">Bugünün 3 kelimesi</h3>
   <div class="tw" id="tWords"></div>
+  <p class="small" style="margin:8px 0 4px">Gün içinde kelimeyi kendiliğinden söyledi mi? Dokunun:</p>
+  <div class="tools said-row" id="tSaid" style="justify-content:flex-start"></div>
   <h3 class="sec">Bugünün soruları</h3>
   <div id="tQs"></div>
   <p class="small">Türkçe okunuşlar yaklaşıktır; en doğrusu için hoparlöre dokunun.</p>
@@ -577,6 +579,7 @@
   <div class="card wk" id="pWk" data-pt="ozet"></div>
   <div class="card sk-c" id="pSkill" data-pt="gel"></div>
   <div class="card" id="pPlan" data-pt="plan"></div>
+  <div class="card wl" id="pLoop" data-pt="gel"></div>
   <div class="card eve" id="pEve" data-pt="ozet"></div>
   <div class="card" data-pt="gel">
     <h3 id="wkTitle">Bu hafta</h3>
@@ -817,6 +820,7 @@
 <script src="tiers.js"></script>
 <script src="bobo-bak.js"></script>
 <script src="bobo-life.js"></script>
+<script src="kelime-dongu.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

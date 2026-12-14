@@ -2146,3 +2146,20 @@ html[data-motion="r"] .wm-bobo[class*="b-"] svg,html[data-motion="r"] .wm-find s
 .dl-ic{position:absolute;top:6px;right:8px;font-size:22px}
 .dl-lk small{font-size:12px;line-height:1.2;text-align:center}
 html.quiet .dl-lk small,html.quiet .dl-grid b,html.quiet .dl-grid small{display:none}
+
+/* ---- akıllı kelime döngüsü ---- */
+.tw button{position:relative}
+.wst{position:absolute;top:4px;right:6px;font-style:normal;font-size:18px;line-height:1}
+.said-row{gap:8px;flex-wrap:wrap}.said-row .said.on{background:#e8f5e9;color:#2e7d32}
+.wl-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wl-col{background:var(--soft);border-radius:16px;padding:8px;min-width:0}
+.wl-col>b{display:block;font-size:14px}.wl-n{display:block;font-size:26px;font-weight:800;line-height:1.1}
+.wl-col .words{margin:4px 0 0;padding:0}.wl-col .words li{font-size:12px}
+.wl-seen{background:#f3f0ff}.wl-learned{background:#fff8e1}.wl-know{background:#e3f2fd}
+.wl-col,.wl-col .words li{color:#1d2a6b}.wl-col .words li{background:#fff}
+@media (max-width:420px){.wl-cols{grid-template-columns:1fr}}
+.wm-pocket{position:absolute;left:0;top:0;width:52px;height:52px;z-index:2;pointer-events:none}
+.wm-pocket svg{width:64px;height:64px;overflow:visible;background:#fff;border-radius:50%;box-shadow:0 4px 0 var(--line),0 0 0 4px #ffca28;animation:bPocket 3.6s ease-in-out both}
+@keyframes bPocket{0%{transform:translate(-6px,0) scale(.2);opacity:0}15%{transform:translate(-6px,-64px) scale(1.1);opacity:1}25%,85%{transform:translate(-6px,-60px) scale(1)}100%{transform:translate(-6px,-40px) scale(.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.wm-pocket svg{animation:none;transform:translate(-6px,-60px)}}
+html[data-motion="r"] .wm-pocket svg{animation:none;transform:translate(-6px,-60px)}

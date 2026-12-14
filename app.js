@@ -554,7 +554,7 @@ function picks(opts,target,onOk,cols){
   A.querySelectorAll('.cd').forEach(b=>paintC(b,byId(b.dataset.id)));
   let ok=false,wrong=false;
   A.onclick=e=>{const b=e.target.closest('.cd');if(!b||ok)return;
-    if(b.dataset.id===target.id){ok=true;b.classList.add('got');SFX.ok();if(!wrong)learn(target.id);onOk();setTimeout(win,1300)}
+    if(b.dataset.id===target.id){ok=true;b.classList.add('got');SFX.ok();wordHit(target.id,wrong);onOk();setTimeout(win,1300)}
     else{if(!wrong){wrong=true;missed(target.id)}nope(b);SFX.no();say('Try again!')}};
 }
 function findGame(){
@@ -579,7 +579,7 @@ function letterGame(){
   A.innerHTML=`<div class="hero">${svgOf(p)}</div><div class="word">${p.en}</div><div class="tiles">${opts.map(x=>`<button class="tile" data-l="${x}">${x}</button>`).join('')}</div>`;
   paintC(A,p);let ok=false,wrong=false;
   A.onclick=e=>{const b=e.target.closest('.tile');if(!b||ok)return;
-    if(b.dataset.l===Lt){ok=true;b.classList.add('ok');SFX.ok();if(!wrong)learn(p.id);A.querySelector('.word').innerHTML=`<span style="color:#43a047">${Lt}</span>${p.en.slice(1)}`;say(`${Lt}! ${Lt} is for ${p.en}!`);setTimeout(win,1600)}
+    if(b.dataset.l===Lt){ok=true;b.classList.add('ok');SFX.ok();wordHit(p.id,wrong);A.querySelector('.word').innerHTML=`<span style="color:#43a047">${Lt}</span>${p.en.slice(1)}`;say(`${Lt}! ${Lt} is for ${p.en}!`);setTimeout(win,1600)}
     else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();sayLetter(b.dataset.l)}};
 }
 
@@ -631,7 +631,7 @@ function spellGame(){
   paintC(A,p);let k=0,wrong=false;const slots=A.querySelectorAll('.slot');
   A.onclick=e=>{const b=e.target.closest('.tile');if(!b||k>=w.length||b.classList.contains('used'))return;const ch=b.textContent;
     if(ch===w[k]){b.classList.add('used');slots[k].textContent=ch;k++;SFX.tap();sayLetter(ch);
-      if(k===w.length){SFX.ok();if(!wrong)learn(p.id);setTimeout(()=>say(`${[...w].join(', ')}. ${p.en}! Well done!`),500);setTimeout(win,2600)}}
+      if(k===w.length){SFX.ok();wordHit(p.id,wrong);setTimeout(()=>say(`${[...w].join(', ')}. ${p.en}! Well done!`),500);setTimeout(win,2600)}}
     else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();sayLetter(ch)}};
 }
 function readGame(){
@@ -676,8 +676,11 @@ function startRun(g,o={}){run={g,n:0,need:RUN_N,pool:o.pool||null,games:o.games|
   if(scr!=='fun')show('fun');else{stopGame();stopSpeech()}runBar();nextRound()}
 function nextRound(){if(!run||scr!=='fun')return;run.pop=false;runBar();let k=run.g;
   if(!k){let L=(run.games||cfg().g).filter(x=>GAMES[x]);if(isCalm()){const q=L.filter(x=>!FAST_G.includes(x));if(q.length)L=q}k=shuf(L.filter(x=>x!==last))[0]||L[0]}last=k;
-  if(run.pool){const ps=run.pool.map(byId).filter(Boolean);if(ps.length)pic=shuf(ps)[0]}
+  run.tw=null;if(run.pool){const ps=run.pool.map(byId).filter(Boolean);if(ps.length)pic=shuf(ps)[0]}
+  // akıllı kelime döngüsü: zamanı gelen bir kelime bu turun hedefi olabilir (turda en çok 2, 3–4 yaşta 1)
+  else{run.rv=run.rv||[];const w=WordLoop.pickRound(loopDue(),run.rv,young()?1:2);if(w){run.rv.push(w);run.tw=w;pic=byId(w)}}
   GAMES[k]()}
+const tgt=pool=>{const w=run&&run.tw&&byId(run.tw);return w&&pool.includes(w)?w:shuf(pool)[0]};
 function surprise(){startRun(null,{from:'surprise'})}
 const PRAISE=['Harika!','Süper!','Aferin!','Bravo!','Muhteşem!'];
 // süreç övgüsü: sonucu değil çabayı, dikkati ve seçimi över
@@ -703,7 +706,7 @@ function bpopGame(){const lv=glv('bpop'),pool=gPool(),k=adK([2,3,4][lv-1]),need=
   mover(-1,()=>{const p=Math.random()<.45?t:set[1+Math.floor(Math.random()*(set.length-1))],c=shuf(PAL.slice(0,7))[0].c;
     return{html:`<div class="pball">${balloonSvg(c)}${words?`<b>${p.en}</b>`:`<span>${svgOf(p)}</span>`}</div>`,label:p.en,p,after:el=>{if(!words)paintC(el.querySelector('span'),p)}}},(it,items)=>{
     if(n>=need)return;
-    if(it.o.p===t){zap(it,items);SFX.pop();n++;$('sc').textContent=`${n} / ${need}`;sayWord(t);if(n>=need){if(!wrong)learn(t.id);setTimeout(win,900)}}
+    if(it.o.p===t){zap(it,items);SFX.pop();n++;$('sc').textContent=`${n} / ${need}`;sayWord(t);if(n>=need){wordHit(t.id,wrong);setTimeout(win,900)}}
     else{if(!wrong){wrong=true;missed(t.id)}nope(it.el);SFX.no();sayWord(it.o.p)}});
   $('arena').classList.add('big-fly','skyb');$('arena').insertAdjacentHTML('afterbegin',SKY_BG);$('sc').textContent=`0 / ${need}`}
 const SKY_BG='<svg class="arena-bg" viewBox="0 0 400 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="340" cy="60" r="34" fill="#ffe082"/><circle cx="340" cy="60" r="52" fill="#ffe082" opacity=".3"/><g fill="#fff" opacity=".9"><ellipse cx="80" cy="80" rx="40" ry="16"/><ellipse cx="104" cy="68" rx="24" ry="18"/><ellipse cx="220" cy="150" rx="34" ry="13"/><ellipse cx="240" cy="140" rx="20" ry="14"/><ellipse cx="60" cy="250" rx="30" ry="11"/></g><path d="M0 370Q100 330 200 360T400 350V420H0Z" fill="#a5d6a7"/><path d="M0 395Q120 370 240 392T400 388V420H0Z" fill="#81c784"/></svg>';
@@ -722,7 +725,7 @@ function feedGame(){const lv=glv('feed'),o=[2,3,4][lv-1],reqN=[1,2,3][lv-1];
     $('monSay').textContent=`I want ${art(cur.en)} ${cur.en}!`;$('sc').textContent=`${r} / ${reqN}`;
     setQ(ROY().tr+' acıktı',`I want ${art(cur.en)} ${cur.en}!`,`${ROY().tr} ${cur.tr} istiyor!`)};
   A.onclick=e=>{const b=e.target.closest('.food');if(!b||!cur||b.classList.contains('eaten'))return;const p=byId(b.dataset.id),m=A.querySelector('.mon');
-    if(p===cur){cur=null;b.classList.add('eaten');SFX.ok();m.classList.add('chomp');[.3,.48,.66].forEach(t=>tone(170,t,.1,'square',.12,80));if(!wrong)learn(p.id);
+    if(p===cur){cur=null;b.classList.add('eaten');SFX.ok();m.classList.add('chomp');[.3,.48,.66].forEach(t=>tone(170,t,.1,'square',.12,80));wordHit(p.id,wrong);
       setTimeout(()=>{if(!m.isConnected)return;m.classList.remove('chomp');r++;$('sc').textContent=`${r} / ${reqN}`;
         if(r>=reqN){m.classList.add('happy');tone(120,0,.55,'sawtooth',.08,70);say('Yum yum! Thank you!');$('monSay').textContent='Yum yum! Thank you!';setTimeout(win,1800)}
         else{say(`Yum! ${cap(p.en)}!`);setTimeout(ask,1500)}},950)}
@@ -730,14 +733,14 @@ function feedGame(){const lv=glv('feed'),o=[2,3,4][lv-1],reqN=[1,2,3][lv-1];
   ask()}
 
 // 3) Boya bakalım: söylenen renge boya
-function paintGame(){const lv=glv('paint'),k=[2,3,5][lv-1];const pool=gPool().filter(p=>keysOf(p).length);const p=shuf(pool)[0];
+function paintGame(){const lv=glv('paint'),k=[2,3,5][lv-1];const pool=gPool().filter(p=>keysOf(p).length);const p=tgt(pool);
   const cols=shuf(PAL.slice(0,8)).slice(0,k),c=cols[0];
   setQ('Boya bakalım',`Make the ${p.en} ${c.en}!`,`${cap(p.tr)} ${c.tr} olsun!`);
   const A=arena('plain');A.innerHTML=`<div class="hero pg-hero">${svgOf(p)}</div><div class="swatches">${shuf(cols).map(x=>`<button class="sw" data-c="${x.en}" style="--sw:${x.c}" aria-label="${x.en}">${lv===1?`<small>${x.en}</small>`:''}</button>`).join('')}</div>`;
   const H=A.querySelector('.pg-hero');paintWith(H,{});let ok=false,wrong=false;
   const fill=col=>{const f={};keysOf(p).forEach(q=>f[q]=col);paintWith(H,f)};
   A.onclick=e=>{const b=e.target.closest('.sw');if(!b||ok)return;const x=PAL.find(q=>q.en===b.dataset.c);
-    if(x===c){ok=true;fill(c.c);H.classList.add('celebrate');SFX.paint();SFX.ok();if(!wrong)learn(p.id);say(`Yes! ${cap(art(c.en))} ${c.en} ${p.en}!`);setTimeout(win,1800)}
+    if(x===c){ok=true;fill(c.c);H.classList.add('celebrate');SFX.paint();SFX.ok();wordHit(p.id,wrong);say(`Yes! ${cap(art(c.en))} ${c.en} ${p.en}!`);setTimeout(win,1800)}
     else{if(!wrong){wrong=true;missed(p.id)}fill(x.c);nope(b);SFX.no();say(`This is ${x.en}.`);setTimeout(()=>{if(!ok)paintWith(H,{})},1000)}}}
 
 // 4) Kaç tane? dokunarak say, sayıyı seç
@@ -748,7 +751,7 @@ function countGame(){const lv=glv('count'),mx=Math.min([3,5,10][lv-1],cfg().cnt|
   A.querySelectorAll('.ci').forEach(b=>paintC(b,p));let c=0,ok=false,wrong=false;
   A.onclick=e=>{const ci=e.target.closest('.ci');if(ci){if(!ci.classList.contains('cnt')&&!ok){ci.classList.add('cnt');c++;ci.querySelector('em').textContent=c;sayNum(c);SFX.tap()}return}
     const b=e.target.closest('.num');if(!b||ok)return;const x=+b.dataset.n;
-    if(x===n){ok=true;b.classList.add('ok');SFX.ok();if(!wrong)learn(p.id);say(`Yes! ${cap(NUM[n-1])} ${n===1?p.en:plur(p.en)}!`);setTimeout(win,1900)}
+    if(x===n){ok=true;b.classList.add('ok');SFX.ok();wordHit(p.id,wrong);say(`Yes! ${cap(NUM[n-1])} ${n===1?p.en:plur(p.en)}!`);setTimeout(win,1900)}
     else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();say('Count again!')}}}
 
 // 5) Hangisi farklı? gruba uymayanı bul
@@ -761,14 +764,14 @@ function oddGame(){const lv=glv('odd'),o=lv===1?3:4,AP2=agePics().filter(p=>p.th
 
 // 6) Harf baloncukları: harfi (3. seviyede o harfle başlayan resmi) patlat
 function bubbleGame(){const lv=glv('bubble'),need=[3,4,4][lv-1],pics=lv>=3;const pool=agePics().filter(p=>/^[a-z]/.test(p.en)&&p.th!=='numbers'&&p.th!=='shapes');
-  const tp=shuf(pool)[0],L=first(tp),others=shuf([...new Set(pool.map(first))].filter(x=>x!==L)).slice(0,lv===1?1:2);let n=0,wrong=false;
+  const tp=tgt(pool),L=first(tp),others=shuf([...new Set(pool.map(first))].filter(x=>x!==L)).slice(0,lv===1?1:2);let n=0,wrong=false;
   setQ('Harf baloncukları',pics?`Pop the pictures that start with ${L}!`:`Pop the letter ${L}! ${L} is for ${tp.en}.`,pics?`${L} harfiyle başlayan resimleri patlat!`:`${L} harfli baloncukları patlat!`);
   mover(-1,()=>{const good=Math.random()<.45;let html,ok,p;
     if(pics){p=good?shuf(pool.filter(x=>first(x)===L))[0]:(shuf(pool.filter(x=>others.includes(first(x))))[0]||shuf(pool.filter(x=>first(x)!==L))[0]);ok=first(p)===L;html=`<div class="bub"><span>${svgOf(p)}</span></div>`}
     else{const l=good?L:shuf(others)[0];ok=l===L;p={l};html=`<div class="bub"><b>${l}</b></div>`}
     return{html,label:'bubble',ok,p,after:el=>{if(pics)paintC(el.querySelector('span'),p)}}},(it,items)=>{
     if(n>=need)return;
-    if(it.o.ok){zap(it,items);SFX.pop();n++;$('sc').textContent=`${n} / ${need}`;if(pics)sayWord(it.o.p);else sayLetter(L);if(n>=need){if(!wrong)learn(tp.id);setTimeout(win,900)}}
+    if(it.o.ok){zap(it,items);SFX.pop();n++;$('sc').textContent=`${n} / ${need}`;if(pics)sayWord(it.o.p);else sayLetter(L);if(n>=need){wordHit(tp.id,wrong);setTimeout(win,900)}}
     else{if(!wrong){wrong=true;missed(tp.id)}nope(it.el);SFX.no();if(pics)sayWord(it.o.p);else sayLetter(it.o.p.l)}});
   const A=$('arena');A.classList.add('sea','big-fly');$('sc').textContent=`0 / ${need}`;
   if(!pics){A.insertAdjacentHTML('beforeend',`<div class="bhint">${svgOf(tp)}<b>${L} is for ${tp.en}</b></div>`);paintC(A.querySelector('.bhint'),tp)}}
@@ -786,11 +789,11 @@ function whereGame(){const lv=glv('where'),ks=[['on','under'],['on','under','nex
   setQ('Nerede?',`The ${p.en} is ${w[0]} the ${obj}.`,`${cap(p.tr)} ${objTr} ${w[1]}.`);
   const A=arena('cards',ks.length===4?2:ks.length);A.innerHTML=shuf(ks).map(k=>`<button class="cd up wh" data-k="${k}" aria-label="${WHERE[k][0]}">${whereScene(p,k)}</button>`).join('');A.querySelectorAll('.wh').forEach(b=>paintC(b,p));
   let ok=false,wrong=false;A.onclick=e=>{const b=e.target.closest('.wh');if(!b||ok)return;
-    if(b.dataset.k===pos){ok=true;b.classList.add('got');SFX.ok();if(!wrong)learn(p.id);say(`Yes! ${cap(w[0])} the ${obj}!`);setTimeout(win,1700)}
+    if(b.dataset.k===pos){ok=true;b.classList.add('got');SFX.ok();wordHit(p.id,wrong);say(`Yes! ${cap(w[0])} the ${obj}!`);setTimeout(win,1700)}
     else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();const k=b.dataset.k;say(`No. This is ${WHERE[k][0]} the ${k==='in'?'box':'table'}.`)}}}
 
 // ünite oyunu için: ünite kelimelerinden "hangisi?"
-function gpickGame(){const pool=gPool(),o=Math.min(4,cfg().o),t=pic&&pool.includes(pic)?pic:shuf(pool)[0];const opts=shuf([t,...pickN(pool,o-1,t)]);
+function gpickGame(){const pool=gPool(),o=Math.min(4,cfg().o),t=pic&&pool.includes(pic)?pic:tgt(pool);const opts=shuf([t,...pickN(pool,o-1,t)]);
   setQ('Bul bakalım!',`Which one is the ${t.en}?`,`Hangisi ${t.tr}?`);picks(opts,t,()=>say(`Yes! The ${t.en}!`),o===4?2:o)}
 Object.assign(GAMES,{bpop:bpopGame,feed:feedGame,paint:paintGame,count:countGame,odd:oddGame,bubble:bubbleGame,where:whereGame,gpick:gpickGame});
 
@@ -805,7 +808,7 @@ function moreGame(){const lv=glv('more'),mx=[4,6,10][lv-1],p=shuf(cntPics())[0];
   const A=arena('plain cmp');A.innerHTML=`<div class="cmp2">${[x,y].map((n,i)=>`<button class="cmpb" data-i="${i}" aria-label="${n}">${grpHtml(p,n)}</button>`).join('')}</div>`;
   A.querySelectorAll('.cg i').forEach(s=>paintC(s,p));let ok=false,wrong=false;
   A.onclick=e=>{const b=e.target.closest('.cmpb');if(!b||ok)return;
-    if(+b.dataset.i===ans){ok=true;b.classList.add('ok');SFX.ok();if(!wrong)learn(p.id);const n=[x,y][ans];say(`Yes! ${cap(NUM[n-1])} ${n===1?p.en:pl}. ${few?'Fewer':'More'}!`);setTimeout(win,2000)}
+    if(+b.dataset.i===ans){ok=true;b.classList.add('ok');SFX.ok();wordHit(p.id,wrong);const n=[x,y][ans];say(`Yes! ${cap(NUM[n-1])} ${n===1?p.en:pl}. ${few?'Fewer':'More'}!`);setTimeout(win,2000)}
     else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();say(few?'Look again. Fewer means less.':'Look again. More means a lot!')}}}
 // Topla bakalım
 function addGame(){const lv=glv('add'),mx=[3,5,10][lv-1],p=shuf(cntPics())[0];const s=2+Math.floor(Math.random()*(mx-1)),x=1+Math.floor(Math.random()*(s-1)),y=s-x;
@@ -814,7 +817,7 @@ function addGame(){const lv=glv('add'),mx=[3,5,10][lv-1],p=shuf(cntPics())[0];co
   const A=arena('plain add');A.innerHTML=`<div class="addq">${grpHtml(p,x,'a')}<b>+</b>${grpHtml(p,y,'b')}<b>=</b><b class="aq">?</b></div><div class="tiles">${nums.map(v=>`<button class="tile num" data-n="${v}">${v}</button>`).join('')}</div>`;
   A.querySelectorAll('.cg i').forEach(t=>paintC(t,p));let ok=false,wrong=false;
   A.onclick=e=>{const b=e.target.closest('.num');if(!b||ok)return;
-    if(+b.dataset.n===s){ok=true;b.classList.add('ok');A.querySelector(".aq").textContent=s;SFX.ok();if(!wrong)learn(p.id);say(`Yes! ${cap(NUM[x-1])} plus ${NUM[y-1]} is ${NUM[s-1]}!`);setTimeout(win,2200)}
+    if(+b.dataset.n===s){ok=true;b.classList.add('ok');A.querySelector(".aq").textContent=s;SFX.ok();wordHit(p.id,wrong);say(`Yes! ${cap(NUM[x-1])} plus ${NUM[y-1]} is ${NUM[s-1]}!`);setTimeout(win,2200)}
     else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();say('Count them all together!')}}}
 // Sıradaki ne? örüntü
 function patternGame(){const lv=glv('pattern'),src=agePics().filter(p=>p.th==='shapes'||p.th==='fruits'||p.th==='pets');const P3=shuf(src.length>=4?src:cntPics()).slice(0,4);
@@ -824,7 +827,7 @@ function patternGame(){const lv=glv('pattern'),src=agePics().filter(p=>p.th==='s
   const A=arena('plain pat');A.innerHTML=`<div class="patq">${seq.slice(0,len).map(p=>`<i>${svgOf(p)}</i>`).join('')}<i class="q">?</i></div><div class="tiles pato">${opts.map(p=>`<button class="cd up" data-id="${p.id}" aria-label="${p.en}">${svgOf(p)}</button>`).join('')}</div>`;
   A.querySelectorAll('.patq i:not(.q)').forEach((s,i)=>paintC(s,seq[i]));A.querySelectorAll('.pato .cd').forEach(b=>paintC(b,byId(b.dataset.id)));let ok=false,wrong=false;
   A.onclick=e=>{const b=e.target.closest('.cd');if(!b||ok)return;
-    if(b.dataset.id===ans.id){ok=true;b.classList.add('got');const q=A.querySelector('.patq .q');q.classList.remove('q');q.innerHTML=svgOf(ans);paintC(q,ans);SFX.ok();if(!wrong)learn(ans.id);say(`Yes! ${seq.map(p=>p.en).join(', ')}!`);setTimeout(win,2600)}
+    if(b.dataset.id===ans.id){ok=true;b.classList.add('got');const q=A.querySelector('.patq .q');q.classList.remove('q');q.innerHTML=svgOf(ans);paintC(q,ans);SFX.ok();wordHit(ans.id,wrong);say(`Yes! ${seq.map(p=>p.en).join(', ')}!`);setTimeout(win,2600)}
     else{if(!wrong){wrong=true;missed(ans.id)}nope(b);SFX.no();say('Look at the pattern again.')}}}
 // Duygular
 const FEELQ=[['happy','mutlu','Doğum günün kutlanıyor ve en sevdiğin pasta geldi.'],['sad','üzgün','Balonun uçup gitti ve geri gelmedi.'],['angry','kızgın','Biri kulene çarpıp yıktı ve özür dilemedi.'],['scared','korkmuş','Gece birden gök gürledi: güm!'],['surprised','şaşkın','Kutuyu açtın, içinden zıplayan bir oyuncak çıktı!'],['sleepy','uykulu','Bütün gün parkta oynadın, akşam oldu.']];
@@ -844,7 +847,7 @@ function habitatGame(){const lv=glv('habitat'),Z=lv===1?['land','sea']:['land','
   const A=arena('plain hab');A.innerHTML=`<div class="hab-a"><span class="hab-p">${svgOf(p)}</span></div><div class="hab-z">${Z.map(k=>`<button class="hz hz-${k}" data-z="${k}"><b lang="en">${HABT[k][0]}</b><small>${HABT[k][1]}</small></button>`).join('')}</div>`;
   paintC(A.querySelector('.hab-p'),p);let ok=false,wrong=false;
   A.onclick=e=>{const b=e.target.closest('.hz');if(!b||ok)return;
-    if(b.dataset.z===z){ok=true;b.classList.add('ok');const s=A.querySelector('.hab-p');b.appendChild(s);s.classList.add('in');SFX.ok();if(!wrong)learn(p.id);say(`Yes! The ${p.en} lives ${z==='sky'?'in the sky':z==='sea'?'in the sea':'on land'}!`);setTimeout(win,2000)}
+    if(b.dataset.z===z){ok=true;b.classList.add('ok');const s=A.querySelector('.hab-p');b.appendChild(s);s.classList.add('in');SFX.ok();wordHit(p.id,wrong);say(`Yes! The ${p.en} lives ${z==='sky'?'in the sky':z==='sea'?'in the sea':'on land'}!`);setTimeout(win,2000)}
     else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();say(`Hmm. Can the ${p.en} live there?`)}}}
 Object.assign(GAMES,{more:moreGame,add:addGame,pattern:patternGame,feel:feelGame,habitat:habitatGame});
 
@@ -1384,7 +1387,7 @@ function renderParent(){
   $('pProfs').innerHTML=profiles.map(x=>`<button class="pr${x.id===pid?' cur':''}" data-pid="${x.id}">${avHtml(x.av)}<b>${esc(x.name||'Çocuk')}</b><span>${AGE[x.age].label}</span></button>`).join('');
   $('pDel').hidden=profiles.length<2;$('pAdd').hidden=profiles.length>=4;
   renderWeekAll();$('wkTitle').textContent=`${p.name||'Çocuğunuz'} · son 7 gün`;
-  const words=[...new Set(w.flatMap(d=>d.v.words))];
+  const words=[...new Set(w.flatMap(d=>d.v.words))];renderLoop();
   $('pWords').textContent=words.length;$('pWins').textContent=w.reduce((s,d)=>s+d.v.wins,0);$('pDone').textContent=w.reduce((s,d)=>s+d.v.col,0);
   $('pStreak').textContent=P.garden||0;$('pStk').textContent=`${Object.keys(P.stickers||{}).length+(P.gifts||[]).length} / ${PICS.length+GIFTS.length}`;$('pUnitsH').innerHTML=age()<7?'Kelime yolu <small style="font-weight:600;opacity:.7">(okul öncesi)</small>':'Okul yolu <small style="font-weight:600;opacity:.7">(MEB 2. sınıf İngilizce üniteleri)</small>';$('pUnits').innerHTML=UL().map(u=>`<li class="${uSt()[u.id]?'ok':''}"><b>${u.no}. ${esc(u.en)} <small>${esc(u.tr)}</small></b><span class="bar"><i style="width:${uProg(u)/u.words.length*100}%"></i></span><span>${uProg(u)}/${u.words.length} kelime gördü · ${uMast(u)} kelimeyi öğrendi${uSt()[u.id]?' · ünite bitti ✓':''}</span></li>`).join('');$('pEve').innerHTML=eveningCard();
   const mx=Math.max(P.limit*60,...w.map(d=>d.v.sec));
@@ -1658,7 +1661,9 @@ function talkPlan(){
   const r=seeded(dk()+'|'+pid);
   const recent=[...new Set(Object.values(P.days).flatMap(d=>d.words||[]))].map(byId).filter(Boolean);
   const pool=[...recent,...PICS.filter(p=>p.th===P.theme)].filter((p,i,a)=>a.indexOf(p)===i&&PRON[p.en]);
-  const words=sshuf(pool,r).slice(0,3);
+  // önce zamanı gelen kelimeler; gün boyunca aynı kart kalır
+  if(!P.tw||P.tw.d!==dk()){const due=loopDue().filter(id=>PRON[(byId(id)||{}).en]);P.tw={d:dk(),ids:WordLoop.talkWords(due,sshuf(pool,r).map(p=>p.id),3)};save()}
+  let words=P.tw.ids.map(byId).filter(Boolean);if(words.length<3)words=words.concat(sshuf(pool,r).filter(p=>!words.includes(p))).slice(0,3);
   const animals=PICS.filter(p=>p.sound);const an=sshuf(words.filter(w=>w.sound).concat(animals),r)[0];
   const col=sshuf(PAL,r)[0];
   const qs=sshuf(TALK,r).slice(0,3).map(q=>{const w=q.animal?an:words[0];
@@ -1668,8 +1673,12 @@ function talkPlan(){
 }
 function renderTalk(){
   if(!P)return;const {words,qs}=talkPlan();P.talk=P.talk||{};
-  $('tWords').innerHTML=words.map(w=>`<button data-tw="${w.id}">${svgOf(w)}<b>${w.en}</b><i>okunuşu: ${PRON[w.en]}</i><small>${w.tr}</small></button>`).join('');
+  const stg=id=>WordLoop.STAGES[WordLoop.stage(srs()[id])]||null;
+  $('tWords').innerHTML=words.map(w=>`<button data-tw="${w.id}">${(s=>s?`<em class="wst" title="${s.tr}" aria-label="${s.tr}">${s.ic}</em>`:'')(stg(w.id))}${svgOf(w)}<b>${w.en}</b><i>okunuşu: ${PRON[w.en]}</i><small>${w.tr}</small></button>`).join('');
   $('tWords').querySelectorAll('button').forEach(b=>paintC(b,byId(b.dataset.tw)));
+  // "evde söyledi": çocuk kelimeyi gün içinde kendiliğinden söylediyse ebeveyn işaretler (günde bir kez)
+  P.said=P.said||{};$('tSaid').innerHTML=words.map(w=>{const on=P.said[dk()+'|'+w.id];return `<button class="btn sm said${on?' on':''}" data-said="${w.id}"${on?' aria-pressed="true"':''}>${on?'✓ ':''}“${w.en}” dedi</button>`}).join('');
+  $('tSaid').onclick=e=>{const b=e.target.closest('[data-said]');if(!b)return;const id=b.dataset.said,k=dk()+'|'+id;if(P.said[k])return;P.said[k]=1;wordHit(id,false);SFX.ok();toast(`Harika! “${byId(id).en}” kelime yolculuğunda bir adım ilerledi.`);renderTalk()};
   $('tQs').innerHTML=qs.map((q,i)=>`<div class="tq"><div><b>${esc(q.en)}</b><i>${esc(q.pr)}</i><span>${esc(q.tr)}</span><small>Ne zaman: ${esc(q.when)}</small></div><button class="round" data-tq="${i}" aria-label="Dinle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 8a5 5 0 0 1 0 8"/></svg></button></div>`).join('');
   $('tQs').onclick=e=>{const b=e.target.closest('[data-tq]');if(b)say(qs[+b.dataset.tq].en,{rate:.75})};
   const n=[...Array(7)].filter((_,i)=>P.talk[dkOff(i)]).length;
@@ -2531,6 +2540,13 @@ const nChoice=()=>age()<=3?2:[2,3,4][lvl()];
 const COLW=id=>PAL.find(c=>'c:'+c.en===id);
 const wOk=id=>id.startsWith('c:')?!!COLW(id):!!byId(id);
 const wEn=id=>id.startsWith('c:')?id.slice(2):byId(id).en;
+// ebeveyn paneli: Gördü → Tanıdı → Öğrendi
+function renderLoop(){const el=$('pLoop');if(!el||!P)return;loopDue();const s=WordLoop.summary(srs(),dn(),id=>id.startsWith('c:')?!!COLW(id):!!byId(id));
+  const li=id=>`<li lang="en">${esc(wEn(id))}</li>`;
+  el.innerHTML=`<h3>Kelime yolculuğu</h3><p class="small" style="margin:0 0 8px">👀 <b>Gördü:</b> boyamada, masalda ya da derste karşılaştı. 👂 <b>Tanıdı:</b> oyunda ilk denemede buldu. ⭐ <b>Öğrendi:</b> başka bir günde yine tanıdı.</p>
+   <div class="wl-cols">${WordLoop.STAGES.map(g=>{const L=s[g.k];return `<div class="wl-col wl-${g.k}"><b>${g.ic} ${g.tr}</b><span class="wl-n">${L.length}</span><ul class="words">${L.slice(0,12).map(li).join('')}${L.length>12?`<li>+${L.length-12}</li>`:''}</ul></div>`}).join('')}</div>
+   ${s.week.length?`<p class="small"><b>Bu hafta öğrendikleri:</b> <span lang="en">${s.week.map(id=>esc(wEn(id))).join(', ')}</span></p>`:''}
+   <p class="small" style="margin-bottom:0">Oyun Adası ve "Birlikte Konuşun" kartı, tekrar zamanı gelen kelimeleri kendiliğinden geri getirir. Çocuğunuz bir kelimeyi evde söylerse konuşma kartında "dedi" düğmesine dokunun.</p>`}
 const wTr=id=>id.startsWith('c:')?COLW(id).tr:byId(id).tr;
 const wSay=(id,o)=>say(wEn(id),o);
 const wVis=id=>id.startsWith('c:')?`<span class="blob" style="background:${COLW(id).c}"></span>`:`<span class="wv" data-pic="${id}">${svgOf(byId(id))}</span>`;
@@ -2549,9 +2565,14 @@ const artOf=w=>PLURAL.has(w)?'':/^[aeiou]/.test(w)?'an ':'a ';
 // aralıklı tekrar: 0..5. kutu, sonraki tekrar 1, 2, 4, 7, 14, 30 gün sonra
 const SRS_GAP=[1,2,4,7,14,30];
 const srs=()=>P.srs||(P.srs={});
-function srsSeen(id){const s=srs();if(!s[id])s[id]={b:0,d:dn()+1}}
-function srsOk(id){const s=srs(),x=s[id]||{b:0};x.b=Math.min(5,(x.b||0)+1);x.d=dn()+SRS_GAP[x.b];s[id]=x}
-function srsBad(id){srs()[id]={b:0,d:dn()+1}}
+// basamak kuralları kelime-dongu.js'te: aynı gün ikinci kez ilerlemez, yanlış yalnızca bir basamak indirir
+function srsSeen(id){const s=srs();if(!s[id])s[id]=WordLoop.seen(null,dn())}
+function srsOk(id){const s=srs();s[id]=WordLoop.ok(s[id],dn())}
+function srsBad(id){const s=srs();s[id]=WordLoop.miss(s[id],dn())||{b:0,d:dn()+1}}
+// oyunda hedef kelime: ilk denemede doğruysa bir basamak ilerler, yanlış denendiyse bir basamak geri
+function wordHit(id,wrong){if(!id||!P)return;if(wrong){if(srs()[id]){srsBad(id);save()}return}learn(id);srsOk(id);save()}
+// zamanı gelen resimli kelimeler (renkler hariç), yaşa uygun olanlar
+function loopDue(){try{if(!P)return [];(P.learned||[]).forEach(id=>{if(!srs()[id]&&byId(id))srsSeen(id)});return WordLoop.due(srs(),dn(),id=>!id.startsWith('c:')&&!!byId(id)&&ageOK(byId(id)))}catch(e){return []}}
 const srsDue=()=>Object.keys(srs()).filter(id=>srs()[id].d<=dn()&&wOk(id));
 const mastered=id=>((srs()[id]||{}).b||0)>=2;
 const uSt=()=>P.units||(P.units={});
@@ -3307,9 +3328,13 @@ const BT={t:[],n:0,last:'',laughed:false,said:false};
 const BSFX={giggle:()=>[880,988,1175].forEach((f,i)=>tone(f,i*.07,.09,'sine',.08)),laugh:()=>[880,988,1175,988,1175,1319].forEach((f,i)=>tone(f,i*.08,.1,'sine',.08)),
   jump:()=>tone(260,0,.25,'sine',.12,780),spin:()=>tone(400,0,.4,'triangle',.08,1200),sneeze:()=>{tone(700,0,.15,'sine',.06,900);tone(220,.22,.12,'triangle',.08,120)},
   yawn:()=>tone(520,0,.7,'sine',.07,260),tired:()=>tone(600,0,.5,'sine',.07,300),stretch:()=>tone(300,0,.5,'sine',.08,600)};
+// Bobo'nun cebinden kelime: günde bir kez, tekrar zamanı gelen bir resmi gösterir (soru yok, yanlış yok)
+function boboPocket(m,w){if(!w)return;const row=$('wMap')&&$('wMap').querySelector('.wm-row');m.className=m.className.replace(/\bb-\w+/g,'').trim();void m.offsetWidth;m.classList.add('b-hug');setTimeout(()=>m.classList.remove('b-hug'),900);
+  if(row){const g=document.createElement('span');g.className='wm-pocket';g.setAttribute('aria-hidden','true');g.innerHTML=svgOf(w);paintWith(g,defaultFill(w));g.style.transform=m.style.transform;row.append(g);setTimeout(()=>g.remove(),3600)}
+  [659,784,988].forEach((f,i)=>tone(f,i*.08,.18,'sine',.09));guide(`Look what I found! ${cap(w.en)}!`,'Bak, cebimde ne var?',w.en);boboPocket.last=w.id}
 function boboTap(m){if(!P)return;let r;
   // günün ilk dokunuşu: ruh hali ya da son etkinliği hatırlama; sonra gıdıklama
-  if(!BT.said){BT.said=true;r=BoboLife.mood(nowMin(),lifeSt().last,dk())}else r=BoboLife.tap(BT,Date.now());
+  if(!BT.said){BT.said=true;const L=lifeSt(),due=L.pocket!==dk()?loopDue():[];if(due.length){L.pocket=dk();save();return boboPocket(m,byId(due[0]))}r=BoboLife.mood(nowMin(),L.last,dk())}else r=BoboLife.tap(BT,Date.now());
   const k='b-'+r.k;m.className=m.className.replace(/\bb-\w+/g,'').trim();void m.offsetWidth;m.classList.add(k);clearTimeout(m._bt);m._bt=setTimeout(()=>m.classList.remove(k),r.k==='laugh'||r.k==='yawn'||r.k==='tired'?1400:800);
   (BSFX[r.k]||SFX.pop)();guide(r.en,r.tr);boboTap.last=r;
   // çok dokununca Bobo yorulur ve bir bölgeyi gösterir: dokunmayı oyuna çevirir

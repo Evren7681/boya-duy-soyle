@@ -66,7 +66,7 @@
     return TIME.day}
 
   const allLines=()=>[...TICKLE,LAUGH,TIRED,...ITEMS.map(x=>x.why),...ITEMS.map(x=>({en:x.he,tr:x.hint})),...Object.values(MEM),...Object.values(TIME),
-    {en:'My wardrobe',tr:"Bobo'nun Dolabı"},{en:'Look! I found something!',tr:'Bak! Bir şey buldum!'}].map(x=>({en:x.en,tr:x.tr}));
+    {en:'My wardrobe',tr:"Bobo'nun Dolabı"},{en:'Look what I found!',tr:'Bak, cebimde ne var?'}].map(x=>({en:x.en,tr:x.tr}));
 
   window.BoboLife={TICKLE,LAUGH,TIRED,ITEMS,item,tap,check,mood,allLines,BURST_MS,LAUGH_N,TIRED_N};
 })();
