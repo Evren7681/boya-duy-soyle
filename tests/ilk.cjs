@@ -10,7 +10,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const gb=await p.locator('#wGuest').boundingBox();if(gb.y+gb.height>844)fail('Hemen Başla ilk ekranda görünmüyor');
   if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))fail('karşılama ekranı taşıyor');
   const t0=Date.now();let taps=0;const tap=async s=>{await p.click(s);taps++};
-  await tap('#wGuest');await tap('#wzBody [data-g="e"]');await tap('#wzBody [data-age="4"]');await tap('#wzSkip');await tap('#wzBody [data-m]');
+  await tap('#wGuest');await tap('#wzBody [data-age="4"]');await tap('#wzSkip');await tap('#wzBody [data-m]');
   await p.waitForSelector('#journey.on,#awGo',{timeout:15000}).catch(()=>fail('maskota dokununca oyuna geçilmedi'));
   const sec=(Date.now()-t0)/1000;if(sec>15)fail('ilk kurulum 15 saniyeyi aştı: '+sec);if(taps>5)fail('çok dokunuş: '+taps);
   const pr=await p.evaluate(()=>JSON.parse(localStorage.bds_profiles||'[]'));if(pr.length!==1)fail('profil oluşmadı / çift oluştu: '+pr.length);

@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const run=async(mode)=>{const ctx=await b.newContext({viewport:{width:390,height:844}});const p=await ctx.newPage();p.on('pageerror',e=>fail(mode+' JS: '+e.message));
     if(mode==='capacitor')await p.addInitScript(()=>{window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'ios'}});
     if(mode==='flag')await p.route('**/config.js',r=>r.fulfill({contentType:'text/javascript',body:"window.BDS_API='';window.BDS_NATIVE=true;"}));
-    await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+    await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
     // tarayıcı kurulum isteği gelse bile bant çıkmamalı (native)
     await p.evaluate(()=>{const e=new Event('beforeinstallprompt',{cancelable:true});e.prompt=()=>{};e.userChoice=Promise.resolve({});window.dispatchEvent(e)});await p.waitForTimeout(200);
     const shown=sel=>p.evaluate(s=>{const e=document.querySelector(s);return !!e&&getComputedStyle(e).display!=='none'&&!e.hidden},sel);

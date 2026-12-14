@@ -10,7 +10,7 @@ const LIST=new Set(JSON.parse(fs.readFileSync(path.join(ROOT,'audio','ses-listes
   const U=await srv.start();const b=await chromium.launch();
   const start=async AGE=>{const p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>fail('JS: '+e.message));
     await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,openMtrace,applyAgeLook,save,get P(){return P}}}');r.fulfill({response:res,body:t})});
-    await p.goto(U+'?harvest=1');await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click(`#wzBody [data-age="${AGE}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+    await p.goto(U+'?harvest=1');await p.click('#wGuest');await p.click(`#wzBody [data-age="${AGE}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
     return p};
   const spoken=new Set();const grabSpoken=async p=>(await p.evaluate(()=>[...window._spoken])).forEach(k=>spoken.add(k));
   const on=p=>p.evaluate(()=>document.querySelector('.scr.on').id);

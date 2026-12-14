@@ -14,7 +14,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
   const U=await srv.start();const b=await chromium.launch();
   const p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>fail('JS: '+e.message));
   await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,save,startRun,nextRound,loopDue,wordHit,renderTalk,dn,learn,get run(){return run},get P(){return P}}}');r.fulfill({response:res,body:t})});
-  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
   // boyamada görülen kelime → Gördü; yarın zamanı gelir
   const s0=await p.evaluate(()=>{__t.learn('cat');return __t.P.srs.cat});if(!s0||s0.b!==0)fail('görülen kelime tekrar listesine girmedi');
   if(await p.evaluate(()=>__t.loopDue().includes('cat')))fail('görülen kelime aynı gün tekrar geldi');

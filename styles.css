@@ -583,7 +583,6 @@ html[data-age="3"] .grid{gap:16px}
 html[data-age="3"] .pic b{font-size:26px}
 html[data-age="3"] .pic span{display:none}
 html[data-age="3"] .search{display:none}
-html[data-age="3"] .pal button{width:64px;height:64px}
 html[data-age="3"] .tabs.subtabs button{font-size:17px;padding:10px 12px}
 /* 6–7 yaş: daha çok içerik */
 html[data-age="6"] .grid,html[data-age="7"] .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -1767,11 +1766,6 @@ body.calm .jr-crit,body.calm .jr-crit svg,body.calm .jr-mas,body.calm .jr-bobo{a
 .bak-c{border:3px dashed #f9a825}
 
 /* Tur 6 B: sade menü, masal hatırlama{display:none}
-.jr-more{display:none;gap:8px;margin:10px 0 0;overflow-x:auto}
-html[data-age="3"]:not(.fullnav) .jr-more,html[data-age="4"]:not(.fullnav) .jr-more{display:flex}
-.jr-more button{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border-radius:18px;padding:8px 12px;box-shadow:0 4px 0 var(--line);font:inherit;font-size:13px;font-weight:700;color:var(--acc-ink)}
-.jr-more span{font-size:26px;line-height:1}
-.tq-seq{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .tq-seq button{position:relative;aspect-ratio:1;border-radius:18px;background:#fff8e1;box-shadow:0 4px 0 var(--line);padding:8px}
 .tq-seq button svg{width:100%;height:100%}
 .tq-seq button.ok{outline:4px solid #43a047}
@@ -2133,8 +2127,6 @@ html.kid .scr .wm-bobo{min-width:52px;min-height:52px}
 @media (prefers-reduced-motion:reduce){.wm-bobo[class*="b-"] svg,.wm-find svg,.wm-p.beck{animation:none!important}}
 html[data-motion="r"] .wm-bobo[class*="b-"] svg,html[data-motion="r"] .wm-find svg,html[data-motion="r"] .wm-p.beck{animation:none!important}
 /* Bobo'nun Dolabı */
-.jr-dolap{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:4px 16px 4px 10px;border:0;border-radius:999px;background:var(--card);box-shadow:0 4px 0 var(--line);font:inherit;font-weight:800;color:var(--ink);cursor:pointer}
-.jr-dolap span{font-size:26px;line-height:1}html.quiet .jr-dolap b{display:none}html.quiet .jr-dolap{padding:4px 10px}
 #jrDolap.new::after{content:"";position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#ff7043;box-shadow:0 0 0 3px var(--card)}
 .dl-h{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 6px}
 .dl-prev{display:flex;justify-content:center;align-items:flex-end;gap:10px}
@@ -2185,3 +2177,32 @@ html.quiet .seg2 button span{display:none}html.quiet .seg2 button i{font-size:28
 .sfx-top i{font-style:normal;font-size:24px}.sfx-top span{flex:1}.sfx-top b{padding:4px 12px;border-radius:999px;background:#2e7d32;color:#fff;font-size:14px}
 .sfx-top.off b{background:#55608f}
 .sfx-top small{display:block;font-size:13px;color:light-dark(#55608f,#c5cbe8)}
+/* Bobo'nun Dolabı: haritada Bobo'nun yanındaki askı rozeti (Bobo'ya dokunmak gıdıklar, askıya dokunmak dolabı açar) */
+.wm-hanger{position:absolute;left:0;top:0;z-index:2;width:44px;height:44px;padding:6px;border:3px solid #fff;border-radius:50%;background:#7b4fe0;color:#fff;box-shadow:0 3px 0 rgba(29,42,107,.3);cursor:pointer;transition:transform .55s cubic-bezier(.4,1.5,.5,1)}
+.wm-hanger svg{width:100%;height:100%;display:block}
+.wm-hanger.new::after{content:'';position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#e53935;border:2px solid #fff}
+.wm-hanger:active{transform-origin:center;filter:brightness(.92)}
+@media (prefers-reduced-motion:reduce){.wm-hanger{transition:none}}html[data-motion="r"] .wm-hanger{transition:none}
+/* Boyama: palet ve araçlar başparmağın altında sabit (resim kaysa da renkler kaybolmaz) */
+.pdock{position:sticky;bottom:0;z-index:4;margin:10px -6px 0;padding:0 6px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--bg) 14px)}
+.pdock .pal{margin:8px 0 6px}
+.ptools{display:flex;gap:8px;justify-content:center}
+.pt{position:relative;overflow:hidden;flex:1;max-width:150px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:6px 10px;border:0;border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.pt svg{width:24px;height:24px;flex:none}
+.pt:disabled{opacity:.45;cursor:default}
+.pt.on{background:var(--acc);color:#fff}
+.pt-hold{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--acc)}
+.pt-clear.holding .pt-hold{width:100%;transition:width .8s linear}
+#page.erasing{cursor:cell}
+/* 3–4 yaş: 5'li iki sıra büyük renk, büyük araçlar (yazı yok, ikon büyük) */
+.pdock.big .pal{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pdock.big .pal button{width:100%;max-width:76px;height:auto}
+#pDock.big .pt{min-height:64px;border-radius:20px}.pdock.big .pt svg{width:34px;height:34px}
+html.quiet .pdock.big .pt b{display:none}
+html[data-age="3"] #color #page,html[data-age="4"] #color #page{touch-action:none}
+/* Oyun arkadaşını seç: renkli, büyük, dokununca zıplayan kartlar (cinsiyet sorusu yok) */
+.wz-friends button{background:var(--fc,#fff);border:4px solid #fff;transition:transform .15s}
+.wz-friends button:active{transform:scale(.96)}
+.wz-friends button.sel{animation:wzHop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes wzHop{0%{transform:translateY(0)}40%{transform:translateY(-14px) scale(1.04)}100%{transform:translateY(0)}}
+html[data-motion="r"] .wz-friends button.sel{animation:none}@media (prefers-reduced-motion:reduce){.wz-friends button.sel{animation:none}}

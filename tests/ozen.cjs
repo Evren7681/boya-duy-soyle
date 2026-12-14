@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();p.on('pageerror',e=>fail('JS: '+e.message));
   await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,save,renderJourney,moodAsk,isCalm,applyCalm,cfg,adRec,jrKey,UL,startRun,praise,jrStreak,get P(){return P}};}');r.fulfill({response:res,body:t})});
   const on=()=>p.evaluate(()=>document.querySelector('.scr.on').id);const lastDay=()=>p.evaluate(()=>{const k=Object.keys(__t.P.days).sort().pop();return __t.P.days[k]});
-  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');if(await p.$('#wzBody [data-lv]'))await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');
+  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');if(await p.$('#wzBody [data-lv]'))await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');
   for(let k=0;k<6&&!(await p.$('#wzBody [data-m]'));k++)await p.click('#wzBody .wz-go');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');
   if(await p.isVisible('#jrDlg.on'))fail('duygu sorusu ilk gün sorulmamalı');
   // haftalık seri: hiç sıfırlanmayan "/7"

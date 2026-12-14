@@ -17,12 +17,12 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   {const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block',colorScheme:'dark'});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));
     await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,openNum,openPix,openDots,openDraw};}');r.fulfill({response:res,body:t})});
     // metin rengi ile gerçek zemin rengi arasındaki kontrast
-    const lowContrast=sel=>p.evaluate(sel=>{const L=c=>{const m=c.match(/[\d.]+/g).map(Number);const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(m[0])+.7152*f(m[1])+.0722*f(m[2])};
+    const lowContrast=sel=>p.evaluate(sel=>{const L=c=>{const m=c.match(/[\d.]+/g).map(Number).map(v=>/^color\(/.test(c)?v*255:v);const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(m[0])+.7152*f(m[1])+.0722*f(m[2])};
       const bg=e=>{for(let x=e;x;x=x.parentElement){const c=getComputedStyle(x).backgroundColor;const a=(c.match(/[\d.]+/g)||[]).map(Number);if(a.length===3||(a.length===4&&a[3]>.5))return c}return 'rgb(255,255,255)'};
       return [...document.querySelectorAll(sel)].filter(e=>e.offsetParent&&e.textContent.trim()).filter(e=>{const a=L(getComputedStyle(e).color),c=L(bg(e));return (Math.max(a,c)+.05)/(Math.min(a,c)+.05)<3}).map(e=>e.tagName+'.'+e.className+' "'+e.textContent.trim().slice(0,20)+'"')},sel);
     await p.goto(U);await p.click('#wGuest');
-    let lc=await lowContrast('#wzBody b,#wzBody small,#wzBody span');if(lc.length)fail('koyu mod sihirbaz (cinsiyet) okunmuyor: '+lc.join(' | '));
-    await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');if(await p.$('#wzBody [data-lv]'))await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');
+    let lc=await lowContrast('#wzBody b,#wzBody small,#wzBody span');if(lc.length)fail('koyu mod sihirbaz (yaş) okunmuyor: '+lc.join(' | '));
+    await p.click('#wzBody [data-age="5"]');if(await p.$('#wzBody [data-lv]'))await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');
     lc=await lowContrast('#wzBody b,#wzBody small');if(lc.length)fail('koyu mod sihirbaz (hedefler) okunmuyor: '+lc.join(' | '));
     for(let k=0;k<6&&!(await p.$('#wzBody [data-m]'));k++){lc=await lowContrast('#wzBody b,#wzBody small,#wzBody li span,.wz-why');if(lc.length){fail('koyu mod sihirbaz adım '+k+': '+lc.join(' | '));break}await p.click('#wzBody .wz-go')}
     await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');

@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
 (async()=>{const U=await srv.start();const b=await chromium.launch();const errs=[];const fail=m=>errs.push(m);
   const start=async(AGE,vp={width:390,height:844})=>{const ctx=await b.newContext({viewport:vp,serviceWorkers:'block'});const p=await ctx.newPage();p.on('pageerror',e=>fail(AGE+' JS: '+e.message));
     await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,save,renderJourney,celebrate,maybeGift,boxesHtml,openHunt,openDraw,dwAlive,get dw(){return dw},get P(){return P}};}');r.fulfill({response:res,body:t})});
-    await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click(`#wzBody [data-age="${AGE}"]`);await p.fill('#wzName','Ela');await p.click('#wzNext');
+    await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${AGE}"]`);await p.fill('#wzName','Ela');await p.click('#wzNext');
     await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');return p};
   const on=p=>p.evaluate(()=>document.querySelector('.scr.on').id);
   // 1) Serüven haritası

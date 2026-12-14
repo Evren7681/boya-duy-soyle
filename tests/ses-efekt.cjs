@@ -46,7 +46,7 @@ const ROOT=path.join(__dirname,'..');
   await p.addInitScript(()=>{window.__fx=[];const d=Object.getOwnPropertyDescriptor(OscillatorNode.prototype,'type');Object.defineProperty(OscillatorNode.prototype,'type',{configurable:true,set(v){window.__fx.push(v);d.set.call(this,v)},get(){return d.get.call(this)}});
     const cs=BaseAudioContext.prototype.createBufferSource;BaseAudioContext.prototype.createBufferSource=function(){window.__fx.push('noise');return cs.call(this)}});
   await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,save,S,SFX,FX,get sfxOn(){return sfxOn},get P(){return P}}}');r.fulfill({response:res,body:t})});
-  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="6"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="6"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
   const fx=()=>p.evaluate(()=>window.__fx.length);
   await p.evaluate(()=>{__t.P.noCalm=true;__t.save();window.__fx.length=0;for(const k of ['tap','paint','pop','ok','no','win','gift','flip','star','stamp','mix','page'])__t.SFX[k]('#e53935')});
   const types=await p.evaluate(()=>[...new Set(window.__fx)]);if(types.some(t=>t==='square'||t==='sawtooth'))fail('sert dalga çalındı: '+types);if(!types.includes('sine'))fail('efekt çalmadı: '+types);

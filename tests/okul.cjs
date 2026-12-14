@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const SH
   const on=()=>p.$eval('section.scr.on',e=>e.id);
   const P=()=>p.evaluate(()=>JSON.parse(localStorage['bds_p_'+JSON.parse(localStorage.bds_pid)]));
   const edit=f=>p.evaluate(f=>{const k='bds_p_'+JSON.parse(localStorage.bds_pid),P=JSON.parse(localStorage[k]);new Function('P',f)(P);localStorage[k]=JSON.stringify(P)},f);
-  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="6"]');
+  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="6"]');
   if(await p.isVisible('#wzBody [data-lv]'))fail('önce oyna: seviye sorusu ilk kurulumda sorulmamalı');
   await p.fill('#wzName','Ela');await p.click('#wzNext');for(let k=0;k<5&&!(await p.$('#wzBody [data-m]'));k++)await p.click('#wzBody .wz-go');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(300);
   if(await p.isVisible('#awGo'))await p.click('#awGo');

@@ -1,7 +1,7 @@
 // Boya Duy Söyle - içerik verisi
 // Resimler, temalar, yaş ayarları, şarkılar, hikâyeler, çizgi desenleri
 'use strict';
-const PAL=[{en:'red',tr:'kırmızı',c:'#e53935'},{en:'orange',tr:'turuncu',c:'#fb8c00'},{en:'yellow',tr:'sarı',c:'#fdd835'},{en:'green',tr:'yeşil',c:'#43a047'},{en:'blue',tr:'mavi',c:'#1e88e5'},{en:'purple',tr:'mor',c:'#8e24aa'},{en:'pink',tr:'pembe',c:'#f06292'},{en:'brown',tr:'kahverengi',c:'#8d5a3b'}];
+const PAL=[{en:'red',tr:'kırmızı',c:'#e53935'},{en:'orange',tr:'turuncu',c:'#fb8c00'},{en:'yellow',tr:'sarı',c:'#fdd835'},{en:'green',tr:'yeşil',c:'#43a047'},{en:'blue',tr:'mavi',c:'#1e88e5'},{en:'purple',tr:'mor',c:'#8e24aa'},{en:'pink',tr:'pembe',c:'#f06292'},{en:'brown',tr:'kahverengi',c:'#8d5a3b'},{en:'sky blue',tr:'gök mavisi',c:'#29b6f6'},{en:'black',tr:'siyah',c:'#263238'}];
 const NUM=['one','two','three','four','five','six','seven','eight','nine','ten'];
 const NUMTR=['bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz','on'];
 const THEMES=[{id:'animals',tr:'Hayvanlar',en:'Animals'},{id:'food',tr:'Meyveler',en:'Food'},{id:'world',tr:'Dünyam',en:'My world'},{id:'shapes',tr:'Şekiller',en:'Shapes'}];

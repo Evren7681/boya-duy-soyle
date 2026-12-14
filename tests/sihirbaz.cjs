@@ -7,7 +7,7 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   const on=()=>p.$eval('section.scr.on',e=>e.id);
   const gate=async()=>{const q=(await p.textContent('#gQ')).toLowerCase().split(/\s+/);for(const d of String(W[q[0]]*W[q[2]]))await p.click(`#gPad button[data-n="${d}"]`);await p.click('#gOk');await p.waitForTimeout(400)};
   await p.goto(U);await p.click('#wGuest');await snap('s0-cinsiyet');
-  await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');if(await p.$('#wzBody [data-lv]'))await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');
+  await p.click('#wzBody [data-age="5"]');if(await p.$('#wzBody [data-lv]'))await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');
   // önce oyna: hedef/ilgi/süre soruları ilk kurulumda yok
   if(await p.$('#wzBody [data-goal]'))fail('önce oyna: hedef sorusu ilk kurulumda sorulmamalı');
   await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(500);if(await p.isVisible('#awGo'))await p.click('#awGo');

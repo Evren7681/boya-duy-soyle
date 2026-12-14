@@ -6,11 +6,11 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();p.on('pageerror',e=>fail(AGE+' JS: '+e.stack));
   await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,save,renderJourney,openTale,finishTale,openMove,openMyStory,engFirst,tpic,get P(){return P}};}');r.fulfill({response:res,body:t})});
   const on=()=>p.evaluate(()=>document.querySelector('.scr.on').id);
-  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click(`#wzBody [data-age="${AGE}"]`);if(await p.$('#wzBody [data-lv]'))await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Elanur');await p.click('#wzNext');
+  await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${AGE}"]`);if(await p.$('#wzBody [data-lv]'))await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Elanur');await p.click('#wzNext');
   for(let k=0;k<6&&!(await p.$('#wzBody [data-m]'));k++)await p.click('#wzBody .wz-go');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');
   const nav=await p.$$eval('.nav [data-tab]',x=>x.filter(b=>b.offsetParent).map(b=>b.dataset.tab));
   if(nav.length)fail('harita ana ekranken alt menü görünüyor: '+nav);
-  if(AGE==='3'){if(!await p.isVisible('#jrMore'))fail('3 yaşta "daha fazla" düğmeleri yok');p.close();return}if(!await p.isVisible('#home .seg2')&&!(await p.evaluate(()=>{__t.show('home',{tab:1});return !!document.querySelector('#home .seg2 [data-sw=atelier]')})))fail('Boya sekmesinde Atölye seçicisi yok');await p.evaluate(()=>__t.show('journey',{tab:1}));
+  if(AGE==='3'){if(await p.$('#jrMore'))fail('3 yaşta haritada fazladan "Bobo diyor ki" satırı var');if(!await p.$('#listen #toMove'))fail('"Bobo diyor ki" Dinle bölümünde yok');p.close();return}if(!await p.isVisible('#home .seg2')&&!(await p.evaluate(()=>{__t.show('home',{tab:1});return !!document.querySelector('#home .seg2 [data-sw=atelier]')})))fail('Boya sekmesinde Atölye seçicisi yok');await p.evaluate(()=>__t.show('journey',{tab:1}));
   // karakterler yeni sistemden geliyor
   const ch=await p.evaluate(()=>['mom','dad','doctor','redhood','pinocchio'].map(id=>{const x=__t.tpic(id);return x&&/class="r"/.test(x.svg)&&/data-k=/.test(x.svg)}));
   if(ch.some(x=>!x))fail('karakterler eksik: '+ch);

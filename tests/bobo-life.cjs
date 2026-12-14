@@ -18,7 +18,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
   const p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>fail('JS: '+e.message));
   await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,save,renderJourney,dayDo,boboEv,wearCol,boboCol,BT,get P(){return P}}}');r.fulfill({response:res,body:t})});
   await p.addInitScript(()=>{window.__said=[];const f=()=>{if(window.speechSynthesis){const o=speechSynthesis.speak.bind(speechSynthesis);speechSynthesis.speak=u=>{window.__said.push(u.text);try{o(u)}catch(e){}}}};f()});
-  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
   await p.evaluate(()=>__t.show('journey',{tab:1}));await p.waitForTimeout(500);
   const box=await p.$eval('#wmBobo',e=>{const r=e.getBoundingClientRect();return [r.width,r.height]});if(box[0]<50||box[1]<50)fail('haritadaki Bobo küçük: '+box);
   if(!await p.isVisible('#jrDolap'))fail('dolap düğmesi yok');

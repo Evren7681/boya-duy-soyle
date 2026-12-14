@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const start=async AGE=>{const p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>fail('JS: '+e.message));
     await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,openDraw,dw,get P(){return P}}}');r.fulfill({response:res,body:t})});
     await p.addInitScript(()=>{window.__said=[];const ss=window.speechSynthesis;if(ss){const sp=ss.speak.bind(ss);ss.speak=u=>{window.__said.push(u.text);try{sp(u)}catch(e){}}}});
-    await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-g="k"]');await p.click(`#wzBody [data-age="${AGE}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+    await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${AGE}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
     await p.evaluate(()=>__t.openDraw('free'));await p.waitForTimeout(300);return p};
   const stroke=async(p,col,y0,rows=3)=>{await p.evaluate(c=>{__t.dw.color=c;__t.dw.tool='pen'},col);const bx=await p.locator('#dwC').boundingBox();
     for(let r=0;r<rows;r++){const y=bx.y+y0+r*26;await p.mouse.move(bx.x+30,y);await p.mouse.down();for(let k=0;k<=16;k++)await p.mouse.move(bx.x+30+k*(bx.width-60)/16,y+Math.sin(k)*5);await p.mouse.up()}};

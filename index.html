@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-13.38">
+<meta name="bds-build" content="2026-12-14.39">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -79,8 +79,6 @@
     <input class="name" id="suName" maxlength="14" autocomplete="off" placeholder="Örneğin Ela">
     <label class="f">İngilizcesi ne durumda?</label>
     <div class="seg" id="suLv"></div>
-    <label class="f">Kız mı, erkek mi?</label>
-    <div class="seg" id="suGs"></div>
     <label class="f">Yaşı</label>
     <div class="ages" id="suAges"></div>
     <label class="f">Oyun arkadaşı</label>
@@ -114,7 +112,7 @@
   </div>
   <div class="dq" id="dayQ" aria-label="Bugünün yolculuğu"></div>
   <nav class="wmap" id="wMap" aria-label="Bobo'nun serüven haritası"></nav>
-  <div class="jr-sub"><button class="jr-dolap" id="jrDolap" aria-label="Bobo'nun Dolabı"><span aria-hidden="true">👕</span><b>Bobo'nun Dolabı</b></button><button class="jr-bobo" id="jrToday" hidden></button><span class="jr-streak" id="jrStreak" hidden></span></div>
+  <div class="jr-sub"><button class="jr-bobo" id="jrToday" hidden></button><span class="jr-streak" id="jrStreak" hidden></span></div>
   <div class="jr-ch">
     <button class="round" id="jrPrev" aria-label="Önceki bölüm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="jr-t"><button class="jr-hear" id="jrChHear" aria-label="Bölümü dinle">🔊</button><small id="jrNo"></small><b lang="en" id="jrEn"></b><span id="jrTr"></span><div class="jr-prog" id="jrProg"></div></div>
@@ -124,7 +122,6 @@
   <div class="jr-plan" id="jrPlan" hidden></div>
   <div class="jr-map" id="jrMap"></div>
   <div class="jr-dots" id="jrDots"></div>
-  <div class="jr-more" id="jrMore" aria-label="Diğer köşeler"><button data-mo="move"><span aria-hidden="true">🦘</span>Bobo diyor ki</button></div>
   <div class="jr-fam" id="jrFam" hidden></div>
   <div class="jr-bud" id="jrBud"></div>
   <div class="jr-day" id="jrDay"></div>
@@ -170,13 +167,19 @@
   <div class="vis page" id="page"></div>
   <div class="picnav"><button class="round" id="pPrev" aria-label="Önceki resim">◂</button><span id="pPos"></span><button class="round" id="pNext" aria-label="Sıradaki resim">▸</button></div>
   <div class="wstrip" id="wStrip"></div>
-  <div class="pal" id="pal"></div>
   <p class="cname" id="cname"></p>
   <p class="small" id="paintHint" style="text-align:center;margin:0"></p>
   <div class="mcpanel card" id="mcPanel" hidden><b>Kendi rengini yap</b><div class="mcrow"><span id="mcPrev" class="mcprev"></span><span id="mcName" class="small"></span></div>
     <label class="small">Renk<input type="range" id="mcH" min="0" max="360" value="200" class="hue"></label><label class="small">Açık / koyu<input type="range" id="mcL" min="18" max="88" value="55" class="lig"></label>
     <div class="tools" style="margin-top:4px"><button class="btn big" id="mcOk">Rengimi ekle</button></div></div>
-  <div class="tools"><button class="btn" id="clear">Sil, baştan boya</button><button class="btn" id="printPic"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg> Kağıda yazdır</button></div>
+  <div class="pdock" id="pDock">
+    <div class="pal" id="pal"></div>
+    <div class="ptools" id="pTools" role="group" aria-label="Boyama araçları">
+      <button class="pt" id="pUndo" aria-label="Geri al"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4.5 12H15a5 5 0 0 1 0 10h-2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Geri al</b></button>
+      <button class="pt" id="pErase" aria-label="Silgi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6-9 9H6l-3-3 11-12ZM9 9l6 6M11 19h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Silgi</b></button>
+      <button class="pt pt-clear" id="clear" aria-label="Baştan boya"><i class="pt-hold" aria-hidden="true"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Baştan</b></button>
+    </div>
+  </div>
   <div class="done" id="done">
     <p class="d-pr" id="dPr"></p>
     <div class="w" id="dWord">A red apple!</div>
@@ -611,7 +614,8 @@
     <h3>Anaokulu ve öğretmen modu</h3>
     <p style="margin:0 0 8px;font-size:15px">Seçtiğiniz temadan sınıfa dağıtılacak çalışma kağıdı yazdırın: boyanacak resim, üzerinden yazılacak kelime ve Türkçesi.</p>
     <div class="seg"><select id="tTheme" aria-label="Tema seç"></select><button class="btn" id="tPrint">Çalışma kağıdı yazdır</button></div>
-    <div class="seg" style="margin-top:8px"><select id="prSel" aria-label="Resim seç"></select><button class="btn" id="prBtn">Tek sayfa yazdır</button></div>
+    <div class="seg" style="margin-top:8px"><select id="prSel" aria-label="Resim seç"></select><button class="btn" id="prBtn">Tek sayfa yazdır</button><button class="btn" id="prBtn2">Boyanmış halini yazdır</button></div>
+    <p class="small" style="margin:4px 0 0">Kağıda yazdırma çocuk ekranında yok; çocuğun en son boyadığı resim burada seçili gelir.</p>
     <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="tCopy">Kelime listesini kopyala</button></div>
     <p class="small" id="prNote" hidden>Bu önizlemede yazdırma kapalı; telefona yüklenen uygulamada çalışır.</p>
     <h3 style="margin-top:14px">Sınıfa ödev gönder</h3>
@@ -826,6 +830,7 @@
 <script src="kelime-dongu.js"></script>
 <script src="yas-uyum.js"></script>
 <script src="ses-efekt.js"></script>
+<script src="boya-arac.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
