@@ -12,7 +12,7 @@ const AGEP={
    hello:'Meraklılar dünyasına hoş geldin!',focus:'Kelimeleri öğreniyorum',
    subs:['pets','farm','wild','sea','birds','bugs','fruits','veg','breakfast','sweets','drinks','family','body','land','air','water','rooms','kitchen','bath','toys','clothes','weather','plants','sky','beach','party','shapes','numbers'],maxR:7,maxNum:5,
    pal:['red','orange','yellow','green','blue','purple','pink','brown'],custom:false,cols:2,word:'word',talesMax:4,
-   at:['free','mix','dots','pix','lines','photo','gallery'],fam:['talk','voice','hunt','duel'],
+   at:['free','mix','dots','lines','pix','photo','gallery'],fam:['talk','voice','hunt','duel'],
    changes:['Daha fazla kategori: vahşi hayvanlar, deniz, taşıtlar, evim','Resimler 7 bölgeye kadar detaylanır','8 renk ve parmakla boyama','Kelime + Türkçesi birlikte gösterilir','1–5 sayılar, nokta birleştirme ve piksel boyama açılır'],
    goals:[['Dil','Basit sorulara cevap verir, kısa olay anlatır'],['İnce motor','Daire ve artı çizer, çizgi içinde kalmaya çalışır'],['Bilişsel','5\'e kadar sayar, şekilleri ve renkleri gruplar'],['Sosyal-duygusal','Arkadaşıyla oyun kurar, duygularını adlandırır']]},
  5:{world:'Kâşifler',months:'60–72 ay',mascot:'fox',color:'#00a676',

@@ -372,12 +372,12 @@ $('ageWorld').addEventListener('click',()=>{SFX.tap();showAgeWelcome()});
 function renderHome(){
   const p=prof();$('ageWorld').after($('buddy'));$('toGames').after($('forYou'));$('forYou').after($('quest'));$('inst').after($('tLeft').closest('.timer'));
   setAv($('meAv'),p.av);renderAgeBar();renderGamesCard();renderKidSw();wkBadge();wkApply();
-  $('meName').textContent=p.name?`Merhaba ${p.name}!`:'Merhaba!';
+  $('meName').textContent=p.name&&!p.auto?`Merhaba ${p.name}!`:'Merhaba!';
   $('ageTag').textContent=cfg().label+' · Boya, dinle, söyle!';
   $('starN').textContent=P.stars;
   renderQuest();renderForYou();
   applyAgeLook();fixTheme();renderAgeWorld();hwTake();renderBuddy();renderBoboBanner();renderHwCard();renderPathCard();buddyHello();
-  ['talk','voice','hunt','duel'].forEach(k=>{const el=$('to'+k[0].toUpperCase()+k.slice(1));if(el)el.hidden=!AP().fam.includes(k)});
+  ['talk','voice','hunt','duel'].forEach(k=>{const el=$('to'+k[0].toUpperCase()+k.slice(1));if(el)el.hidden=!AP().fam.includes(k)});ageHome();
   const th=THEMES.find(t=>t.id===P.theme),grp=GROUPS.find(g=>g.id===th.g);
   $('groups').innerHTML=GROUPS.filter(g=>ageSubs(g).length).map(g=>{const ids=g.subs.map(s=>s.id),n=PICS.filter(x=>ids.includes(x.th)&&ageOK(x)),d=n.filter(x=>P.done.includes(x.id)).length;return `<button data-gr="${g.id}"${g===grp?' class="sel"':''}><span class="gi" data-ic="${g.icon}">${svgOf(byId(g.icon)||PICS[0])}</span><b>${g.tr}</b><small>${d}/${n.length}</small></button>`}).join('');
   $('groups').querySelectorAll('.gi').forEach(s=>paint(s,byId(s.dataset.ic)));
@@ -397,7 +397,20 @@ const ageOK=p=>{const A=AP();if(p.th==='numbers')return +p.id.slice(3)<=A.maxNum
 const agePics=()=>PICS.filter(ageOK);
 const ageSubs=g=>g.subs.filter(s=>PICS.some(p=>p.th===s.id&&ageOK(p)));
 function fixTheme(){if(!PICS.some(p=>p.th===P.theme&&ageOK(p))){const s=THEMES.find(t=>PICS.some(p=>p.th===t.id&&ageOK(p)));if(s)P.theme=s.id}}
-function applyAgeLook(){try{document.documentElement.dataset.age=age();document.documentElement.classList.toggle('fullnav',!!(P&&P.fullNav));document.documentElement.classList.toggle('quiet',age()<=4&&!(P&&P.fullNav))}catch(e){}}
+function applyAgeLook(){try{document.documentElement.dataset.age=age();document.documentElement.classList.toggle('fullnav',!!(P&&P.fullNav));document.documentElement.classList.toggle('quiet',age()<=4&&!(P&&P.fullNav));const b=ageBand();document.documentElement.classList.toggle('band-mini',b==='mini');document.documentElement.classList.toggle('band-big',b==='big')}catch(e){}}
+// yaşa göre düzen (yas-uyum.js): mini = 3–4 yaş, big = 5–7 yaş ya da ebeveynin "tam menü" ayarı
+document.querySelectorAll('.seg2 button').forEach(b=>{const m=b.textContent.trim().match(/^(\S+)\s+(.+)$/);if(!m||b.querySelector('span'))return;b.setAttribute('aria-label',m[2]);b.innerHTML=`<i aria-hidden="true">${m[1]}</i> <span>${m[2]}</span>`});
+const ageBand=()=>AgeFit.band(age(),!!(P&&P.fullNav));
+const layOf=(scr,b)=>Object.assign({anchor:AgeFit.LAYOUT[scr].anchor},AgeFit.LAYOUT[scr][b]);
+function ageHome(){try{const b=ageBand();renderAgeShelf(b);$('pathCard').hidden=b==='big';AgeFit.arrange($('home'),layOf('home',b),'Büyükler için')}catch(e){}}
+function renderAgeShelf(b){const el=$('ageShelf');if(!el||!P)return;const L=AgeFit.shelfFor(b,P.agePin);el.hidden=!L.length;if(!L.length){el.innerHTML='';return}
+  const sub=k=>{if(k==='path'){const u=uNow(),d=srsDue().length;return `${u.no}. adım · ${esc(u.tr)}${d?` · ${d} tekrar`:''}`}return {steps:'Sıradaki çizim dersi',guess:'Bir büyüğünle oyna',mystory:'Kahramanını seç, masalı kur'}[k]};
+  const tt=x=>x.k==='path'&&age()<7?'Kelime Yolum':x.t;
+  el.innerHTML=`${b==='big'?'<h3 class="as-h">Bugün ne yapalım?</h3>':''}<div class="as-g">${L.map(x=>`<button data-as="${x.k}" aria-label="${tt(x)}"><span class="as-i" aria-hidden="true">${x.ic}</span><b>${tt(x)}</b><small>${sub(x.k)}</small></button>`).join('')}</div>`}
+$('ageShelf').addEventListener('click',e=>{const b=e.target.closest('[data-as]');if(!b)return;SFX.tap();const k=b.dataset.as;
+  if(k==='steps')openDraw('steps');else if(k==='path')show('path');else if(k==='guess')openGuess();else if(k==='mystory')openMyStory()});
+// yetenek sinyali: "büyük" bir etkinliği bitirmek; 3–4 yaşta ebeveyne öneri olur
+function ageSig(k){try{if(!P)return;P.sig=P.sig||{};P.sig[k]=(P.sig[k]||0)+1;save()}catch(e){}}
 const PLURAL=new Set(['grapes','peas','socks','gloves','glasses','meatballs','crayons','fireworks','tomato slices','sunglasses','roller skates','birthday candles','trousers','scissors','blocks','cherries']);
 function sentenceOf(p){const w=p.en;if(p.th==='numbers')return{en:`This is number ${w}.`,tr:`Bu ${p.tr} sayısı.`};
   if(['family','body'].includes(p.th))return{en:`This is my ${w}.`,tr:`Bu benim ${p.tr}${p.th==='body'?'ım':'m'}.`};
@@ -1080,7 +1093,7 @@ function dwAlive(p){const w=$('dwWrap');if(reducedMotion())return;const id=p&&p.
   w.classList.remove('alive','fly','go','hop');void w.offsetWidth;w.classList.add('alive',k);setTimeout(()=>w.classList.remove('alive',k),2400)}
 function saveDrawing(silent){
   const t=document.createElement('canvas');t.width=t.height=360;const x=t.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,360,360);x.drawImage($('dwC'),0,0,360,360);
-  const o={fd:1};if(dw.mode==='steps'&&dw.lesson){o.w=dw.lesson;o.b=Date.now()%6}{const a=artColors($('dwC'));if(a.cols.length)o.col=a.cols}
+  const o={fd:1};if(dw.mode==='steps'&&dw.lesson){o.w=dw.lesson;o.b=Date.now()%6;ageSig('steps')}{const a=artColors($('dwC'));if(a.cols.length)o.col=a.cols}
   if(chwPend){chwPend=false;const wk=wkNo();o.ch=wk;o.w=o.w||wkTask().w;o.b=1;P.chw=wk;giveStar(2);setTimeout(()=>toast('Haftanın görevi tamam! +2 yıldız ve rozet'),900)}
   addDiary(t.toDataURL('image/jpeg',.72),o);if(!silent){SFX.ok();toast('Günlüğüne kaydedildi');say('Beautiful!')}
 }
@@ -1357,7 +1370,7 @@ function msLines(a,b,c){const A=x=>`${art(x.en)} ${x.en}`,T=x=>x.en;
   return [[`Once upon a time, there was ${A(a)}.`,`Bir zamanlar bir ${a.tr} varmış.`,[a]],[`One day, the ${T(a)} found ${A(b)}!`,`Bir gün ${a.tr} bir ${b.tr} bulmuş!`,[a,b]],
     [`Then the ${T(a)} met ${A(c)}.`,`Sonra bir ${c.tr} ile karşılaşmış.`,[a,c]],[`The ${T(a)} and the ${T(c)} played with the ${T(b)}. They were very happy!`,`${cap(a.tr)} ve ${c.tr}, ${b.tr} ile oynamışlar. Çok mutlu olmuşlar!`,[a,b,c]],[`The end!`,`Son!`,[a,b,c]]]}
 function msFill(p){return P.fills[p.id]&&Object.keys(P.fills[p.id]).length?P.fills[p.id]:tFill(p)}
-function msTell(){const [a,b,c]=ms.pick.map(byId),L=msLines(a,b,c);let i=0;const tok=ms.tok=(ms.tok||0)+1;const box=$('msBody');
+function msTell(){ageSig('mystory');const [a,b,c]=ms.pick.map(byId),L=msLines(a,b,c);let i=0;const tok=ms.tok=(ms.tok||0)+1;const box=$('msBody');
   const step=()=>{if(!ms||ms.tok!==tok||scr!=='mystory')return;const [en,tr,ps]=L[i];
     box.innerHTML=`<div class="ms-scene">${ps.map(p=>`<span data-ms="${p.id}">${svgOf(p)}</span>`).join('')}</div><p class="ms-en" lang="en">${esc(en)}</p><p class="ms-tr">${esc(tr)}</p><p class="small" style="text-align:center">${i+1} / ${L.length}</p>
       <div class="tools">${i<L.length-1?'<button class="btn big" id="msNext">Sonra ▸</button>':'<button class="btn big" id="msSave">Günlüğüme ekle</button><button class="btn" id="msAgain">Yeni masal</button>'}</div>`;
@@ -1387,7 +1400,7 @@ function renderParent(){
   $('pProfs').innerHTML=profiles.map(x=>`<button class="pr${x.id===pid?' cur':''}" data-pid="${x.id}">${avHtml(x.av)}<b>${esc(x.name||'Çocuk')}</b><span>${AGE[x.age].label}</span></button>`).join('');
   $('pDel').hidden=profiles.length<2;$('pAdd').hidden=profiles.length>=4;
   renderWeekAll();$('wkTitle').textContent=`${p.name||'Çocuğunuz'} · son 7 gün`;
-  const words=[...new Set(w.flatMap(d=>d.v.words))];renderLoop();
+  const words=[...new Set(w.flatMap(d=>d.v.words))];renderLoop();renderAgeSug();
   $('pWords').textContent=words.length;$('pWins').textContent=w.reduce((s,d)=>s+d.v.wins,0);$('pDone').textContent=w.reduce((s,d)=>s+d.v.col,0);
   $('pStreak').textContent=P.garden||0;$('pStk').textContent=`${Object.keys(P.stickers||{}).length+(P.gifts||[]).length} / ${PICS.length+GIFTS.length}`;$('pUnitsH').innerHTML=age()<7?'Kelime yolu <small style="font-weight:600;opacity:.7">(okul öncesi)</small>':'Okul yolu <small style="font-weight:600;opacity:.7">(MEB 2. sınıf İngilizce üniteleri)</small>';$('pUnits').innerHTML=UL().map(u=>`<li class="${uSt()[u.id]?'ok':''}"><b>${u.no}. ${esc(u.en)} <small>${esc(u.tr)}</small></b><span class="bar"><i style="width:${uProg(u)/u.words.length*100}%"></i></span><span>${uProg(u)}/${u.words.length} kelime gördü · ${uMast(u)} kelimeyi öğrendi${uSt()[u.id]?' · ünite bitti ✓':''}</span></li>`).join('');$('pEve').innerHTML=eveningCard();
   const mx=Math.max(P.limit*60,...w.map(d=>d.v.sec));
@@ -2054,9 +2067,10 @@ function renderTales(){P.talesDone=P.talesDone||[];renderBoboStrip();const c=P.t
   let h=hero?taleHero(hero):'';
   if(c==='all'){h+=TCAT.filter(x=>x.id!=='all').map(x=>{const S=mine.filter(t=>t.cat===x.id);return S.length?`<h3 class="tsh">${x.tr}<small>${S.length} masal</small></h3><div class="tshelf">${S.map(t=>taleCard(t,false)).join('')}</div>`:''}).join('')}
   else h+=`<h3 class="tsh">${TCAT.find(x=>x.id===c).tr}<small>${nd?nd+' yeni':'hepsini okudun'}</small></h3><div class="tgrid">${mine.map(t=>taleCard(t,false)).join('')}</div>`;
-  if(later.length)h+=`<h3 class="tsh">Biraz büyüyünce<small>daha uzun masallar</small></h3><div class="tshelf">${later.map(t=>taleCard(t,true)).join('')}</div>`;
+  if(later.length&&!(a<=3&&ageBand()==='mini'))h+=`<h3 class="tsh">Biraz büyüyünce<small>daha uzun masallar</small></h3><div class="tshelf">${later.map(t=>taleCard(t,true)).join('')}</div>`;
   $('taleList').innerHTML=h;
   $('taleList').querySelectorAll('[data-tale]').forEach(b=>paintWith(b.classList.contains('th-c')?b:b.querySelector('.tp-c'),tFill(tpic(TALES.find(t=>t.id===b.dataset.tale).cover))));
+  try{AgeFit.arrange($('tales'),layOf('tales',ageBand()))}catch(e){}
 }
 $('taleCats').addEventListener('click',e=>{const b=e.target.closest('[data-tc]');if(!b)return;SFX.tap();P.tcat=b.dataset.tc;save();renderTales()});
 function nextTale(cur){const a=age(),pool=TALES.filter(t=>t.age<=a&&t!==cur).sort((x,y)=>y.age-x.age);return pool.find(t=>!(P.talesDone||[]).includes(t.id))||pool[0]}
@@ -2540,6 +2554,15 @@ const nChoice=()=>age()<=3?2:[2,3,4][lvl()];
 const COLW=id=>PAL.find(c=>'c:'+c.en===id);
 const wOk=id=>id.startsWith('c:')?!!COLW(id):!!byId(id);
 const wEn=id=>id.startsWith('c:')?id.slice(2):byId(id).en;
+// ebeveyn paneli: küçük çocuğun kendi bulduğu "büyük" etkinlik → öne alma önerisi (karar ebeveynde)
+function renderAgeSug(){const el=$('pAgeSug');if(!el||!P)return;const b=ageBand(),pins=(P.agePin||[]).map(k=>AgeFit.SHELF.find(x=>x.k===k)).filter(Boolean),s=AgeFit.suggest(b,P.sig||{},P.agePin,P.ageNope);
+  if(b!=='mini'||(!s&&!pins.length)){el.hidden=true;el.innerHTML='';return}const nm=cardName()||'Çocuğunuz';el.hidden=false;
+  el.innerHTML=`<h3>Yaşına göre düzen</h3>${s?`<p class="small" style="margin:0 0 8px">${esc(nm)}, <b>${s.t}</b> etkinliğini kendisi buldu ve ${P.sig[s.k]} kez bitirdi. Renk Tepesi'nde öne alınsın mı?</p><div class="tools" style="justify-content:flex-start"><button class="btn sm" data-apin="${s.k}">Öne al</button><button class="btn sm ghost" data-anope="${s.k}">Şimdilik değil</button></div>`:''}
+   ${pins.length?`<p class="small" style="margin:8px 0 4px">Öne alınanlar:</p><div class="tools" style="justify-content:flex-start">${pins.map(x=>`<button class="btn sm ghost" data-aunpin="${x.k}" aria-label="${x.t} öne alınmasın">${x.ic} ${x.t} ✕</button>`).join('')}</div>`:''}`}
+$('pAgeSug').addEventListener('click',e=>{const t=e.target.closest('[data-apin],[data-anope],[data-aunpin]');if(!t)return;SFX.tap();
+  if(t.dataset.apin){P.agePin=[...new Set([...(P.agePin||[]),t.dataset.apin])];toast('Renk Tepesi\'nde öne alındı')}
+  else if(t.dataset.anope)P.ageNope=[...new Set([...(P.ageNope||[]),t.dataset.anope])];
+  else P.agePin=(P.agePin||[]).filter(k=>k!==t.dataset.aunpin);save();renderAgeSug()});
 // ebeveyn paneli: Gördü → Tanıdı → Öğrendi
 function renderLoop(){const el=$('pLoop');if(!el||!P)return;loopDue();const s=WordLoop.summary(srs(),dn(),id=>id.startsWith('c:')?!!COLW(id):!!byId(id));
   const li=id=>`<li lang="en">${esc(wEn(id))}</li>`;
@@ -2624,7 +2647,7 @@ function unRender(){if(!LS)return;const st=unStep(),u=LS.u;
     paintVis(B);setTimeout(()=>{if(scr==='unit')listenLock($('unit'),d=>findSay(id,d),wEn(id)+' Hangisi?')},300)}
   else if(st==='chat')chatStart();
   else{const N=LS.ws.length,ok=Math.max(0,N-LS.miss),stars=LS.miss===0?3:LS.miss<=2?2:1;
-    if(!LS.paid){LS.paid=true;giveStar(stars);hwDone(ok,N,stars);day().wins++;questDo('win');if(LS.u&&LS.u.words.every(w=>srs()[w]))uSt()[LS.u.id]=dn();if(LS.u)jrMark(LS.u.id,'learn');save()}
+    if(!LS.paid){LS.paid=true;giveStar(stars);hwDone(ok,N,stars);day().wins++;questDo('win');if(LS.u&&LS.u.words.every(w=>srs()[w]))uSt()[LS.u.id]=dn();ageSig('path');if(LS.u)jrMark(LS.u.id,'learn');save()}
     const u=LS.u,full=u&&uSt()[u.id],nx=u&&UOF(u)[UOF(u).indexOf(u)+1],pk=u&&u.words.find(w=>!w.startsWith('c:'));
     B.innerHTML=`<div class="un-done"><div class="sp-av" id="unAv"></div><div class="un-stars">${'★'.repeat(stars)}<span>${'★'.repeat(3-stars)}</span></div><h2>${LS.rev?'Tekrar bitti!':full?'Ünite tamam!':'Ders bitti!'}</h2><p>${ok} / ${N} kelimeyi ilk denemede buldun. +${stars} yıldız</p>${u?`<p class="small">Bu ünitede ${uProg(u)} / ${u.words.length} kelimeyle tanıştın${uMast(u)?`, ${uMast(u)} tanesi artık kalıcı`:''}. ${full?'Kelimeler birkaç gün sonraki kısa tekrarlarla kalıcı olacak.':'Bir ders daha yaparsan ünite tamamlanır.'}</p>`:''}
       <div class="tools">${pk?`<button class="btn" data-un="paint">Bir resim boya</button>`:''}${u&&ACT_SONGS.find(a=>a.unit===u.id||PRE_SONG[a.id]===u.id)?`<button class="btn" data-un="song">Şarkısını söyle</button>`:''}${u&&u.words.filter(w=>!w.startsWith('c:')&&byId(w)).length>=3?`<button class="btn" data-un="play">Ünite oyunu</button>`:''}<button class="btn" data-un="path">Okul yolu</button>${u&&!full?'<button class="btn big" data-un="again">Bir ders daha</button>':nx&&uOpen(nx)?`<button class="btn big" data-un="nextu">Ünite ${nx.no} ▸</button>`:''}</div></div>`;
@@ -2809,7 +2832,8 @@ $('sIcs').onclick=()=>{const [h,m]=(UI.rem||'18:30').split(':'),d=new Date(),p=n
 // =============== oyun dünyası ===============
 function renderGames(){const L=cfg().g.filter(g=>GDEF[g]&&GAMES[g]);
   const card=g=>{const d=GDEF[g],l=glv(g);return `<button data-gm="${g}"><span class="gm-i">${svgOf(byId(d.ic)||PICS[0])}</span><b>${d.tr}</b><small lang="en">${d.en}</small>${d.lv?`<span class="gm-lv" aria-label="Seviye ${l}">${[1,2,3].map(i=>`<i class="${i<=l?'on':''}">★</i>`).join('')}</span>`:''}${d.nw?'<em>Yeni</em>':''}</button>`};
-  $('gmList').innerHTML=GCAT.map(([c,t])=>{const G=L.filter(g=>(GDEF[g].cat||'ing')===c).sort((x,y)=>(GDEF[y].nw?1:0)-(GDEF[x].nw?1:0));return G.length?`<h3>${t} <small>${G.length} oyun</small></h3><div class="gm-g">${G.map(card).join('')}</div>`:''}).join('');
+  const ab=ageBand(),rk=g=>AgeFit.rank(ab,g),cr=c=>Math.min(99,...L.filter(g=>(GDEF[g].cat||'ing')===c).map(rk));
+  $('gmList').innerHTML=GCAT.slice().sort((a,b)=>cr(a[0])-cr(b[0])).map(([c,t])=>{const G=L.filter(g=>(GDEF[g].cat||'ing')===c).sort((x,y)=>(rk(x)-rk(y))||(GDEF[y].nw?1:0)-(GDEF[x].nw?1:0));return G.length?`<h3>${t} <small>${G.length} oyun</small></h3><div class="gm-g">${G.map(card).join('')}</div>`:''}).join('');
   $('gmList').querySelectorAll('[data-gm]').forEach(b=>paintC(b.querySelector('.gm-i'),byId(GDEF[b.dataset.gm].ic)||PICS[0]))}
 RENDER.games=renderGames;RENDER.journey=renderJourney;
 $('gmList').addEventListener('click',e=>{const b=e.target.closest('[data-gm]');if(!b)return;SFX.tap();startRun(b.dataset.gm,{from:'hub'})});
@@ -3135,7 +3159,7 @@ function gsAsk(){const b=$('gsBody'),img=gs.pad.url();
 function gsReveal(ok){const w=gs.w;if(ok)gs.score++;learn(w.id);SFX[ok?'ok':'tap']();
   $('gsBody').innerHTML=`<div class="gs-rev"><span id="gsRi">${svgOf(w)}</span><b lang="en">${w.en}</b><small>${w.tr}</small><p>${ok?'Bildin! Harika!':'Neredeyse! Bu bir '+esc(w.tr)+'.'}</p></div><div class="tools"><button class="btn big" id="gsNx">${gs.r===2?'Roller değişiyor ▸':gs.r>=5?'Sonuç ▸':'Sıradaki ▸'}</button></div>`;
   paintWith($('gsRi'),colorOf(w));say(ok?`Yes! It's a ${w.en}!`:`It's a ${w.en}!`)}
-function gsEnd(){giveStar(2);P.gsN=(P.gsN||0)+1;save();$('gsBody').innerHTML=`<div class="gs-rev"><span>🎉</span><b>${gs.score} / 6 bildiniz!</b><p>Ailecek 6 resim çizdiniz ve ${gs.score} tanesini bildiniz. Kazanan hep birlikte gülmek!</p></div><div class="tools"><button class="btn big" id="gsAgain">Yeniden oyna</button></div>`;
+function gsEnd(){giveStar(2);ageSig('guess');P.gsN=(P.gsN||0)+1;save();$('gsBody').innerHTML=`<div class="gs-rev"><span>🎉</span><b>${gs.score} / 6 bildiniz!</b><p>Ailecek 6 resim çizdiniz ve ${gs.score} tanesini bildiniz. Kazanan hep birlikte gülmek!</p></div><div class="tools"><button class="btn big" id="gsAgain">Yeniden oyna</button></div>`;
   guide('Great family game!','Harika bir aile oyunuydu!')}
 $('gsBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!gs)return;
   if(b.id==='gsPeek'){SFX.tap();const w=gs.w;$('gsBody').innerHTML=`<div class="gs-rev gs-secret"><span id="gsRi">${svgOf(w)}</span><b lang="en">${w.en}</b><small>${w.tr}</small></div><div class="tools"><button class="btn big" id="gsGo">Çizmeye başla</button></div>`;paintWith($('gsRi'),colorOf(w));if(gs.who==='kid')say(`Shh! A ${w.en}.`);return}

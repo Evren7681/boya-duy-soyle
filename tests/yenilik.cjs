@@ -11,13 +11,15 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   // tek profil: kardeş şeridi yok
   if(await p.isVisible('#kidSw'))fail('tek profilde kardeş şeridi görünüyor');
   // görev düğmeleri
+  // 4 yaş: görev kartı "Büyükler için" bölümünde
+  await p.evaluate(()=>{const d=document.querySelector('#home details.age-fold');if(d)d.open=true});
   if((await p.$$('#quest [data-qg]')).length!==3)fail('görevler tıklanabilir değil');
   await p.click('#quest [data-qg="games"]');await p.waitForTimeout(300);if(await on()!=='games')fail('görev oyun dünyasını açmadı');
   await p.evaluate(()=>document.querySelector('#games .back,[data-back]')?.click());
   // okul öncesi yol (4 yaş)
   await p.goto(U);await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');await p.evaluate(()=>{if(document.querySelector('#journey.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'home'}))});await p.waitForTimeout(200);
   const pc=await p.textContent('#pathCard');if(!/Kelime yolum/.test(pc))fail('4 yaşta kelime yolu yazmıyor: '+pc);
-  await p.click('#pathCard');await p.waitForTimeout(300);if(await on()!=='path')fail('yol açılmadı');
+  await p.evaluate(()=>{const d=document.querySelector('#home details.age-fold');if(d)d.open=true});await p.click('#pathCard');await p.waitForTimeout(300);if(await on()!=='path')fail('yol açılmadı');
   const t=await p.textContent('#path');if(!/Colours|Renkler/.test(t))fail('okul öncesi üniteler yok');await snap('y1-yol');
   // haftalık rapor
   await p.goto(U);await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');

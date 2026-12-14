@@ -11,7 +11,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const SH
   if(await p.isVisible('#awGo'))await p.click('#awGo');
   await p.waitForTimeout(250);await p.evaluate(()=>{if(document.querySelector('#journey.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'home'}))});
   const pr=await p.evaluate(()=>JSON.parse(localStorage.bds_profiles)[0]);if(pr.lv!==0)fail('seviye kaydedilmedi: '+pr.lv);
-  await p.click('#pathCard');await p.waitForTimeout(300);if(await on()!=='path')fail('okul yolu açılmadı');
+  await p.click('#ageShelf [data-as="path"]');await p.waitForTimeout(300);if(await on()!=='path')fail('okul yolu açılmadı');
   if(await p.$$eval('#ptList .unit',x=>x.length)!==10)fail('10 ünite yok');
   if(!await p.$('#ptList [data-unit="p2"].lk'))fail('seviye 0 iken 2. ünite açık');
   await snap('o1-yol');
@@ -32,8 +32,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const SH
   await p.click('#unBody [data-un="path"]');await p.waitForTimeout(300);if(await p.$('#ptList [data-unit="p2"].lk'))fail('ünite 2 açılmadı');
   // tekrar zamanı
   await edit("Object.values(P.srs).forEach(s=>s.d=0)");await p.evaluate(()=>history.replaceState(null,'','#home'));await p.reload();await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');
-  if(!/Tekrar/.test(await p.textContent('#pathCard')))fail('ana sayfada tekrar sayısı yok');
-  await p.click('#pathCard');await p.waitForTimeout(300);if(!await p.isVisible('#ptRevB'))fail('tekrar düğmesi yok');else{await p.click('#ptRevB');await p.waitForTimeout(300);if(!await p.isVisible('#unBody [data-pick]'))fail('tekrar dersi açılmadı')}
+  if(!/tekrar/i.test(await p.textContent('#ageShelf [data-as="path"]')))fail('ana sayfada tekrar sayısı yok');
+  await p.click('#ageShelf [data-as="path"]');await p.waitForTimeout(300);if(!await p.isVisible('#ptRevB'))fail('tekrar düğmesi yok');else{await p.click('#ptRevB');await p.waitForTimeout(300);if(!await p.isVisible('#unBody [data-pick]'))fail('tekrar dersi açılmadı')}
   // ünite 2 (sohbet: merhaba, adın ne)
   await p.evaluate(()=>document.querySelector('#unit [data-go="path"]').click());await p.waitForTimeout(300);
   await p.click('#ptList [data-unit="p2"]');await p.waitForTimeout(300);

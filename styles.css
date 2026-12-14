@@ -2163,3 +2163,20 @@ html.quiet .dl-lk small,html.quiet .dl-grid b,html.quiet .dl-grid small{display:
 @keyframes bPocket{0%{transform:translate(-6px,0) scale(.2);opacity:0}15%{transform:translate(-6px,-64px) scale(1.1);opacity:1}25%,85%{transform:translate(-6px,-60px) scale(1)}100%{transform:translate(-6px,-40px) scale(.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){.wm-pocket svg{animation:none;transform:translate(-6px,-60px)}}
 html[data-motion="r"] .wm-pocket svg{animation:none;transform:translate(-6px,-60px)}
+
+/* ---- yaşa göre düzen ---- */
+.age-shelf{margin:4px 0 12px}.as-h{margin:0 0 8px;font-size:18px}
+.as-g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.as-g button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:96px;padding:12px;border:0;border-radius:22px;background:var(--card);box-shadow:0 5px 0 var(--line);font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.as-g .as-i{font-size:34px;line-height:1}.as-g b{font-size:16px}.as-g small{font-size:12px;opacity:.8}
+.as-g button:nth-child(1){background:light-dark(#fff3e0,#3a2a1c)}.as-g button:nth-child(2){background:light-dark(#e8f5e9,#1c3324)}.as-g button:nth-child(3){background:light-dark(#e3f2fd,#1c2a3a)}.as-g button:nth-child(4){background:light-dark(#f3e5f5,#33203a)}
+@media (min-width:700px){.as-g{grid-template-columns:repeat(4,1fr)}}
+html.quiet .as-g small{display:none}
+details.age-fold{margin:16px 0 8px;border-radius:20px;background:var(--soft);padding:6px 10px}
+details.age-fold>summary{min-height:48px;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:800;list-style:none}
+details.age-fold>summary::-webkit-details-marker{display:none}
+details.age-fold[open]>summary span{display:inline-block;transform:rotate(45deg)}
+html.band-mini #taleCats{display:none}
+html.quiet .seg2 button span{display:none}html.quiet .seg2 button i{font-size:28px;font-style:normal}
+.seg2 button i{font-style:normal}
+@media (max-width:420px){#home .mapb b{display:none}#home .mapb{padding-left:0;padding-right:0;justify-content:center}}
