@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-15.42">
+<meta name="bds-build" content="2026-12-15.43">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -236,7 +236,7 @@
       <div class="tools"><button class="btn" id="phOther">Başka fotoğraf</button><button class="btn big" id="phStart">Boyamaya başla ▸</button></div>
     </div>
     <div class="pal phpal" id="phPal" hidden></div>
-    <div class="tools" id="phTools" hidden><button class="btn sm" id="phUndo">↶ Geri al</button><button class="btn sm" id="phClear">Baştan</button><button class="btn sm" id="phPrint">⬇ Yazdırmak için indir</button><button class="btn big" id="phDone">Bitti ✓</button></div>
+    <div class="tools" id="phTools" hidden><button class="btn sm" id="phUndo">↶ Geri al</button><button class="btn sm" id="phClear">Baştan</button><button class="btn big" id="phDone">Bitti ✓</button></div>
   </div>
 </section>
 
@@ -616,7 +616,8 @@
     <p style="margin:0 0 8px;font-size:15px">Seçtiğiniz temadan sınıfa dağıtılacak çalışma kağıdı yazdırın: boyanacak resim, üzerinden yazılacak kelime ve Türkçesi.</p>
     <div class="seg"><select id="tTheme" aria-label="Tema seç"></select><button class="btn" id="tPrint">Çalışma kağıdı yazdır</button></div>
     <div class="seg" style="margin-top:8px"><select id="prSel" aria-label="Resim seç"></select><button class="btn" id="prBtn">Tek sayfa yazdır</button><button class="btn" id="prBtn2">Boyanmış halini yazdır</button></div>
-    <p class="small" style="margin:4px 0 0">Kağıda yazdırma çocuk ekranında yok; çocuğun en son boyadığı resim burada seçili gelir.</p>
+    <div class="seg" style="margin-top:8px"><button class="btn" id="prPh">Son fotoğrafın boyama sayfası</button></div>
+    <p class="small" style="margin:4px 0 0">Kağıda yazdırma ve indirme çocuk ekranında yok; çocuğun en son boyadığı resim burada seçili gelir. Fotoğraftan boyanan resimler Albüm → Sanat Duvarı'nda; "İndir (ebeveyn)" ile kaydedebilirsiniz.</p>
     <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="tCopy">Kelime listesini kopyala</button></div>
     <p class="small" id="prNote" hidden>Bu önizlemede yazdırma kapalı; telefona yüklenen uygulamada çalışır.</p>
     <h3 style="margin-top:14px">Sınıfa ödev gönder</h3>
@@ -808,7 +809,7 @@
   <p><b>Kısaca:</b> Reklam yok, takip yok. Çocuğunuzun bilgileri, çizimleri ve ses kayıtları yalnızca bu cihazda saklanır.</p>
   <p><b>Veri sorumlusu:</b> [Şirket / şahıs adı, adres] (yayından önce doldurulacak).</p>
   <p><b>Ebeveyn hesabı (isteğe bağlı):</b> Uygulama hesap açmadan kullanılabilir. Hesap açarsanız adınız soyadınız, e-posta adresiniz, telefon numaranız ve şifrenizin geri çevrilemez özeti (hash) hesabın yönetimi, giriş ve şifre sıfırlama için işlenir. İsteğe bağlı onay verirseniz kampanya ve yeni içerik iletileri gönderilir.</p>
-  <p><b>Çocuğa ait bilgiler:</b> Çocuğun ses kayıtları, çizimleri ve fotoğrafları yalnızca bu cihazda saklanır, hiçbir sunucuya gönderilmez. Hesap açmazsanız çocuğun takma adı, yaşı, kız/erkek seçimi (yalnızca maskot önerisi için), İngilizce seviyesi (yalnızca zorluk ayarı için) ve ilerlemesi de yalnızca cihazda kalır; hesap açarsanız bunlar cihazlar arası eşitleme için sunucumuzda yedeklenir.</p>
+  <p><b>Çocuğa ait bilgiler:</b> Çocuğun ses kayıtları, çizimleri ve fotoğrafları yalnızca bu cihazda saklanır, hiçbir sunucuya gönderilmez. Hesap açmazsanız çocuğun takma adı, yaşı, İngilizce seviyesi (yalnızca zorluk ayarı için) ve ilerlemesi de yalnızca cihazda kalır; hesap açarsanız bunlar cihazlar arası eşitleme için sunucumuzda yedeklenir.</p>
   <p><b>Mikrofon:</b> "Konuş bakalım" oyununda mikrofon izni açılırsa telefonun konuşma tanıma servisi sesi üreticinin (çoğunlukla Google veya Apple) sunucusunda işleyebilir. Bu özellik varsayılan olarak kapalıdır ve ebeveyn panelinden yönetilir. Sesli karne ve masal kayıtları cihazda kalır.</p>
   <p><b>Üçüncü taraflar:</b> Uygulamada reklam, analiz ya da takip aracı yoktur.</p>
   <p><b>Haklarınız:</b> 6698 sayılı KVKK'nın 11. maddesindeki haklarınızı (bilgi talep etme, düzeltme, silme vb.) [iletişim adresi] üzerinden kullanabilirsiniz. Hesabınızı ebeveyn panelinden silebilirsiniz.</p>
@@ -835,6 +836,7 @@
 <script src="canlan.js"></script>
 <script src="nazik.js"></script>
 <script src="ozet.js"></script>
+<script src="zaman.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

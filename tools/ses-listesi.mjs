@@ -126,6 +126,9 @@ SRC = 'bobo';
 // Oyun Adası parçaları: nazik.js tur sonunda adı söylenir
 { const c = { window: {}, document: {}, console }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'nazik.js'), 'utf8'), c);
   for (const p of c.window.Gentle.PIECES) add('en', p.en); }
+// günün saati karşılamaları: zaman.js
+{ const c = { window: {}, console }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'zaman.js'), 'utf8'), c);
+  for (const k of ['morning', 'evening']) { const g = c.window.TimeOfDay.PARTS[k]; both(g.en, g.tr); } }
 SRC = 'guide';
 both('Mystery picture!', 'Merhaba! Günün gizemli resmi açıldı!');
 
