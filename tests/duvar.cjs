@@ -10,7 +10,7 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   {const p=await start('5');
     await p.evaluate(()=>__t.show('album',{tab:1}));await p.waitForTimeout(200);
     if(await p.$$eval('#albTop [data-at]',x=>x.length)!==2)fail('Albümüm iki sekmeli değil');
-    if(!await p.isVisible('#alb'))fail('çizim yokken Çıkartmalarım açık değil');
+    if(!await p.isVisible('#myArt .aw-empty'))fail('çizim yokken Sanat Duvarım boş-duvar yönlendirmesiyle açılmadı');if(!/0 \/ 100/.test(await p.textContent('#aCnt')))fail('Sanat Duvarım sayacı N / 100 değil');
     // serbest çizim (mavi)
     await p.evaluate(()=>__t.openDraw('free'));await p.waitForTimeout(300);await p.evaluate(()=>{__t.dw.color='#1e88e5'});
     const bx=await p.locator('#dwC').boundingBox();for(let r=0;r<6;r++){await p.mouse.move(bx.x+40,bx.y+60+r*30);await p.mouse.down();for(let k=0;k<=20;k++)await p.mouse.move(bx.x+40+k*(bx.width-80)/20,bx.y+60+r*30+Math.sin(k)*6);await p.mouse.up()}

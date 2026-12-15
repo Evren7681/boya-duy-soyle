@@ -68,7 +68,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.evaluate(()=>__t.openDraw('free'));await p.waitForTimeout(400);await p.click('#dwStampBtn');await p.waitForTimeout(200);
     if(await p.$$eval('#dwStamps .mg',a=>a.length)!==8)fail('serbest çizimde 8 sihirli damga yok');if(await p.$('#dwStamps .stp-more'))fail('5 yaşta Daha fazla olmamalı');
     const c0=await p.$eval('#dwC',c=>c.toDataURL());const cb=await p.$eval('#dwC',e=>{const b=e.getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2]});
-    await p.click('#dwStamps [data-st="m:star"]');await p.mouse.click(cb[0],cb[1]);await p.waitForTimeout(500);
+    await p.click('#dwStamps [data-st="m:star"]');{const q=await p.$eval('#dwC',e=>{e.scrollIntoView({block:'center'});const b=e.getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2]});cb[0]=q[0];cb[1]=q[1]}await p.mouse.click(cb[0],cb[1]);await p.waitForTimeout(500);
     if(await p.$eval('#dwC',c=>c.toDataURL())===c0)fail('serbest çizimde damga basılmadı');
     await p.close()}
   // 3–4 yaş büyük tepsi; 6 yaşta "Daha fazla"

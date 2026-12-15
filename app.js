@@ -207,6 +207,7 @@ const fitTitle=el=>{el.style.fontSize='';requestAnimationFrame(()=>{let f=30;whi
 // yatay şeritte öğeyi ortala; sayfayı dikeyde kaydırmaz (scrollIntoView sayfayı da kaydırıyordu)
 function hCenter(box,el){try{if(box.scrollWidth>box.clientWidth){const b=box.getBoundingClientRect(),r=el.getBoundingClientRect();box.scrollLeft=Math.max(0,box.scrollLeft+r.left-b.left-(b.width-r.width)/2)}}catch(e){}}
 function show(id,o={}){
+  if(id==='gallery'){if(P)P.albTop='art';id='album';o=Object.assign({},o,{tab:1});galOpen=true}
   if(JR.back&&!o.tab&&!o.pop&&['home','atelier','listen','path','games'].includes(id))id='journey';
   if(id==='journey')JR.back=false;if(id!=='draw'&&duo){duo=null;duoBar()}
   if(P&&KIDS.includes(id)){if(isNight())id='night';else if(overLimit()&&!(id===scr&&day().grace&&day().sec<day().grace))id='stop'}
@@ -469,8 +470,9 @@ function updTimer(){const el=$('pSun');if(!el||!P)return;const used=day().sec,L=
 
 // =============== boyama ===============
 let cur=PAL[0],pic=PICS[0];
+const FIN_HTML='<b>Bitti </b><span class="fin-c" aria-hidden="true">✓</span>';
 function openPic(id){
-  pic=byId(id);P.fills[pic.id]=P.fills[pic.id]||{};
+  pic=byId(id);P.fills[pic.id]=P.fills[pic.id]||{};$('cDone').hidden=false;
   $('cTitle').innerHTML=`${pic.en}<small>${pic.tr}</small>`;fitTitle($('cTitle'));
   $('done').classList.remove('on');$('page').classList.remove('yay');$('cname').textContent='';
   show('color');setErase(false);renderPal();$('mcPanel').hidden=true;renderWordStrip(pic);picPos();pUndoState();$('pDock').classList.toggle('big',ptools().big);
@@ -545,7 +547,15 @@ function holdBtn(c,act){let t=null;const stop=()=>{clearTimeout(t);t=null;c.clas
   ['pointerup','pointerleave','pointercancel'].forEach(k=>c.addEventListener(k,stop));
   c.onclick=()=>{if(ptools().holdClear){if(Date.now()-(c._held||0)>600){SFX.tap();toast('Silmek için basılı tut');}return}act()}}
 holdBtn($('clear'),doClear);
+// boyanan sayfa da Sanat Duvarım'a asılır (aynı resmin eski hali değişir)
+function wallColor(p){try{const d=document.createElement('div');d.innerHTML=svgOf(p);paint(d,p);const sv=d.querySelector('svg');if(!sv)return;if(picStamps(p.id).length)sv.insertAdjacentHTML('beforeend',Damga.layer(picStamps(p.id)));
+  sv.setAttribute('xmlns','http://www.w3.org/2000/svg');sv.setAttribute('width','600');sv.setAttribute('height','600');const old=gnL().find(e=>e.cp&&e.w===p.id),me=pid;
+  svgJpeg(sv.outerHTML,360).then(img=>{if(me!==pid)return;artPut(img,{cp:1,w:p.id},old&&old.t)}).catch(()=>{})}catch(e){}}
+$('cDone').onclick=()=>{if(!pic||$('done').classList.contains('on'))return;const f=P.fills[pic.id]||{};
+  if(!Object.keys(f).length&&!picStamps(pic.id).length){SFX.no();guide('Pick a colour first!','Önce bir renk seç, sonra resme dokun.');const b=$('pal').querySelector('button');if(b){Gentle.glow(b,{bobo:boboHtml()});const bb=b.querySelector('.gl-bb');if(bb)paintWith(bb,defaultFill(byId('bear')||PICS[0]));setTimeout(()=>Gentle.unglow(b.parentElement||document.body),4000)}return}
+  SFX.tap();finish()};
 function finish(){
+  $('cDone').hidden=true;wallColor(pic);
   if(!P.done.includes(pic.id))P.done.push(pic.id);day().col++;questDo('col');dayDo('art');const mysNow=afterFinish();$('dPr').textContent=praise('col');
   const mc=PAL.find(c=>c.c===P.fills[pic.id][pic.main])||cur;
   let en,tr;
@@ -669,7 +679,7 @@ function letterGame(){
 
 // ---- iz sürme motoru (harf ve çizgi çalışması) ----
 function makeTrace(host,W,shape,onOk,opt={}){
-  host.innerHTML=`<div class="trw" style="width:${W}px;height:${W}px"><canvas></canvas><canvas></canvas></div>${opt.extra||''}<div class="tools"><button class="btn" data-t="clr">Sil</button><button class="btn big" data-t="ok">${opt.okLabel||'Bitti'}</button></div>`;
+  host.innerHTML=`<div class="trw" style="width:${W}px;height:${W}px"><canvas></canvas><canvas></canvas></div>${opt.extra||''}<div class="tools"><button class="btn" data-t="clr">Sil</button><button class="${opt.okLabel==='Bitti ✓'?'fin':'btn big'}" data-t="ok">${opt.okLabel==='Bitti ✓'?FIN_HTML:(opt.okLabel||'Bitti')}</button></div>`;
   const [g,ink]=host.querySelectorAll('canvas');
   const dpr=Math.min(2,window.devicePixelRatio||1),Pp=Math.round(W*dpr);
   [g,ink].forEach(c=>{c.width=Pp;c.height=Pp});
@@ -968,13 +978,13 @@ function speakGame(){
 // =============== Benim Çizimlerim: masal ve adım adım çizimlerinin galeri duvarı ===============
 const artSave=(t,d)=>{if(t)DB.put('gr|'+pid+'|'+t,JSON.stringify(d)).catch(()=>{})};
 // sanat duvarı: Adım Adım, masallar ve Serbest Çiz eserleri; ebeveyn kapısıyla düzenlenir
-const isArt=e=>!!(e.mz||e.ds||e.fd||e.ph||e.mx||e.ln||e.ms);let awEdit=false;
-function artName(e){if(e.ph)return 'Fotoğraftan boyama';if(e.mx)return 'Renk karışımım';if(e.ln)return 'Çizgi çalışmam';if(e.ms){const p=e.w&&byId(e.w);return p?'Masalım: '+p.tr:'Masalım'}if(e.ds)return (DS_TALES[e.ds]||{}).tr||'Masal';if(e.mz){const o=MZ.find(o=>o.id===(typeof e.mz==='string'?e.mz:e.w));return o?o.tr:'Çizim'}const p=e.w&&byId(e.w);return p?p.tr:'Resmim'}
-function renderArtWall(){const el=$('myArt');if(!el)return;const L=gnL().filter(isArt).slice(0,60);
+const isArt=e=>!!(e.mz||e.ds||e.fd||e.ph||e.mx||e.ln||e.ms||e.cp);let awEdit=false,galOpen=false;
+function artName(e){if(e.cp){const p=byId(e.w);return p?'Boyamam: '+p.tr:'Boyamam'}if(e.p)return 'Kâğıt resmim';if(e.ph)return 'Fotoğraftan boyama';if(e.mx)return 'Renk karışımım';if(e.ln)return 'Çizgi çalışmam';if(e.ms){const p=e.w&&byId(e.w);return p?'Masalım: '+p.tr:'Masalım'}if(e.ds)return (DS_TALES[e.ds]||{}).tr||'Masal';if(e.mz){const o=MZ.find(o=>o.id===(typeof e.mz==='string'?e.mz:e.w));return o?o.tr:'Çizim'}const p=e.w&&byId(e.w);return p?p.tr:'Resmim'}
+function renderArtWall(){const el=$('myArt');if(!el)return;const L=gnL().slice(0,GN_MAX);
   el.innerHTML=(awEdit?`<div class="aw-edit"><b>Düzenleme: kaldırmak istediğiniz çizime ✕ ile dokunun</b><button class="btn sm" id="awEditDone">Bitti</button></div>`:'')+(L.length?`<div class="aw-grid">${L.map(e=>`<button class="awt${e.ds?' ds':''}" data-aw="${e.t}" aria-label="${esc(artName(e))}"><img alt=""><i aria-hidden="true">${e.ds||e.ms?'📖':e.mz?'✏️':e.ph?'📷':e.mx?'🌈':e.ln?'〰️':'🎨'}</i>${awEdit?'<span class="aw-del" aria-hidden="true">✕</span>':''}</button>`).join('')}</div>`
    :`<div class="aw-empty"><span aria-hidden="true">🖼️</span><p>Çizimlerin burada sergilenecek! Çiz, masala çiz ya da adım adım çiz.</p><div><button class="btn sm" data-awgo="mtrace">✏️ Adım adım</button><button class="btn sm" data-awgo="tales">📖 Masala çiz</button><button class="btn sm" data-awgo="draw">🎨 Serbest çiz</button></div></div>`);
   L.forEach(e=>gnImg(e).then(u=>{const im=el.querySelector(`[data-aw="${e.t}"] img`);if(im&&u)im.src=u}))}
-function artDel(t){const g=gnL().filter(z=>z.t!==+t);gnS(g);gnDrop(pid,+t);delete GN_C[+t];SFX.pop();renderArtWall()}
+function artDel(t){const g=gnL().filter(z=>z.t!==+t);gnS(g);gnDrop(pid,+t);delete GN_C[+t];SFX.pop();renderArtWall();artCount();renderGallery()}
 // serbest çizimin baskın rengi (çocuğa İngilizce renk adı olarak söylenir)
 const ART_COLS=[['red','kırmızı',[229,57,53]],['orange','turuncu',[251,140,0]],['yellow','sarı',[253,216,53]],['green','yeşil',[67,160,71]],['blue','mavi',[30,136,229]],['purple','mor',[142,36,170]],['pink','pembe',[244,143,177]],['brown','kahverengi',[141,110,99]],['black','siyah',[40,40,60]]];
 function artColors(c){try{const t=document.createElement('canvas');t.width=t.height=48;const x=t.getContext('2d');x.drawImage(c,0,0,48,48);const d=x.getImageData(0,0,48,48).data,n={};let ink=0;
@@ -1009,16 +1019,20 @@ $('jrBox').addEventListener('click',e=>{const b=e.target.closest('#awPlay,#awX,#
   SFX.tap();if(box.dataset.k==='ds'){artTale(box._d);return}if(box.dataset.k==='fd'){artPop(box._e);return}const o=MZ.find(x=>'mz:'+x.id===box.dataset.k);if(o)mzAnimate($('awSt'),o)});
 $('myArt').addEventListener('click',e=>{if(e.target.closest('#awEditDone')){SFX.tap();awEdit=false;renderArtWall();return}const g=e.target.closest('[data-awgo]');if(g){SFX.tap();if(g.dataset.awgo==='draw')openDraw('free');else show(g.dataset.awgo,{tab:1});return}
   if(awEdit){const d=e.target.closest('[data-aw]');if(d)artDel(d.dataset.aw);return}const b=e.target.closest('[data-aw]');if(b){SFX.tap();openArt(b.dataset.aw)}});
-function albTop(){const art=(P.albTop||(gnL().some(isArt)?'art':'st'))==='art';document.querySelectorAll('#albTop [data-at]').forEach(b=>{const on=(b.dataset.at==='art')===art;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  $('myArt').hidden=!art;['aInfo','albTabs','alb'].forEach(id=>$(id).hidden=art);$('awEdit').hidden=!art||!gnL().some(isArt);$('aCnt').hidden=art;if(!art)awEdit=false;return art}
-$('albTop').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(!b)return;SFX.tap();P.albTop=b.dataset.at;save();const art=albTop();if(art){renderArtWall();guide('My art wall','Benim Sanat Duvarım')}else guide('My stickers','Çıkartmalarım')});
+function albTop(){const art=(P.albTop||'art')==='art';document.querySelectorAll('#albTop [data-at]').forEach(b=>{const on=(b.dataset.at==='art')===art;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  $('myArt').hidden=!art;['halfRow','galTop','gnMore'].forEach(id=>{const e=$(id);if(e)e.hidden=!art});['aInfo','albTabs','alb'].forEach(id=>$(id).hidden=art);$('awEdit').hidden=!art||!gnL().length;if(!art)awEdit=false;
+  $('albH').textContent=art?'Sanat Duvarım':'Çıkartmalarım';return art}
+// tek çatı: Sanat Duvarım sayacı (tüm eserler, en çok GN_MAX)
+function artCount(){const n=gnL().length;$('aCnt').textContent=`${n} / ${GN_MAX}`;$('aCnt').setAttribute('aria-label',`${n} eser, en çok ${GN_MAX}`)}
+$('albTop').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(!b)return;SFX.tap();P.albTop=b.dataset.at;save();renderAlbum();if(P.albTop!=='st')guide('My art wall','Benim Sanat Duvarım');else guide('My stickers','Çıkartmalarım')});
 $('awEdit').onclick=()=>{SFX.tap();openGate(()=>{show('album',{tab:1});awEdit=true;renderArtWall()},'Çizimleri bir ebeveyn düzenlesin.')};
-function renderAlbum(){if(albTop())renderArtWall();
+function renderAlbum(){const art=albTop();
   const gs=P.gifts||[];rdTok++;
   // çocuğa ulaşılabilir hedef: toplamı değil, sıradaki 6'lık sayfayı gösterir (toplam yalnız ebeveyn panelinde)
   {const have=Object.keys(P.stickers).length+gs.length,lap=6,inLap=have%lap,left=lap-inLap,lvl=Math.floor(have/lap);
    $('aCnt').textContent=`★ ${have}`;$('aCnt').setAttribute('aria-label',`${have} çıkartma`);
    $('aInfo').innerHTML=`<div class="alb-sum"><span class="as-i">${giftSvg(GIFTS[0])}</span><span class="as-t"><b>${left===lap&&have?'Yeni sayfa açıldı! ':''}Sıradaki hedef: ${left} çıkartma kaldı</b><small>Her yeni kelime ve oyun bir çıkartma getirir. Resim boyadıkça ${esc(budName())} sürpriz hediye bırakır.</small><span class="alb-6" aria-hidden="true">${Array.from({length:lap},(_,i)=>`<i class="${i<inLap?'on':''}">${i<inLap?'★':''}</i>`).join('')}</span>${lvl?`<small class="alb-lv">${lvl} hedef sayfası tamam!</small>`:''}</span></div>`;
+   if(art){artCount();renderArtWall();renderHalf();renderGallery();const gm=$('gnMore');if(gm&&galOpen){gm.open=true;galOpen=false}}
    if(P.albLap!==undefined&&lvl>P.albLap){setTimeout(()=>{SFX.win();say('A full page! Hooray!');toast('Bir hedef sayfası daha tamam! ★')},300)}if(P.albLap!==lvl){P.albLap=lvl;save()}}
   const cnt=g=>{const L=PICS.filter(p=>g.subs.some(s=>s.id===p.th));return [L.filter(p=>P.stickers[p.id]).length,L.length]};
   let pg=P.albPg;if(!pg||(pg!=='gifts'&&!GROUPS.some(g=>g.id===pg)))pg=(GROUPS.find(g=>cnt(g)[0])||{}).id||'gifts';
@@ -1045,7 +1059,7 @@ const AT=[
  {id:'mix',t:'Renk karıştır',d:'İki rengi karıştır, yenisini bul',ic:'rainbow'},
  {id:'lines',t:'Çizgi çalışması',d:'Zikzak, dalga, sarmal: yazıya hazırlık',ic:'snail'},
  {id:'photo',t:'Fotoğraftan boyama',d:'Kendi fotoğrafın boyama sayfası olsun',ic:'camera'},
- {id:'gallery',t:'Günlüğüm',d:'Çizimlerin, kâğıt resimlerin, rozetlerin',ic:'book'},
+ {id:'gallery',t:'Sanat Duvarım',d:'Tüm resimlerin tek yerde',ic:'book'},
  {id:'duo',t:'Birlikte çiz',d:'Kardeşinle ya da annenle sırayla aynı resme',ic:'heart'},
  {id:'story',t:'Masalını yap',d:'Üç resim seç, masalın İngilizce anlatılsın',ic:'book'}
 ];
@@ -1086,7 +1100,7 @@ function openDraw(mode){
   const steps=mode==='steps';
   $('dwTitle').textContent=steps?'Çizim dersi':'Serbest çiz';fitTitle($('dwTitle'));
   ['stInfo','stDots','stPick','stNav','stStg','stFav'].forEach(id=>$(id).hidden=!steps);$('dwPal').classList.remove('dim');
-  $('dwLookRow').hidden=steps;$('dwSave').hidden=!steps;dw.savedT=null;$('dwLook').disabled=true;bbHide();$('dwMirror').hidden=steps;$('dwStampBtn').hidden=steps;$('dwHint').hidden=steps;$('dwStamps').classList.remove('on');
+  $('dwLookRow').hidden=steps;$('dwSave').hidden=true;dw.savedT=null;$('dwLook').disabled=true;bbHide();$('dwMirror').hidden=steps;$('dwStampBtn').hidden=steps;$('dwHint').hidden=steps;$('dwStamps').classList.remove('on');
   $('dwGuide').innerHTML='';
   renderDTools();
   if(steps){
@@ -1186,7 +1200,7 @@ function saveDrawing(silent,prev){
   const t=document.createElement('canvas');t.width=t.height=360;const x=t.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,360,360);x.drawImage($('dwC'),0,0,360,360);
   const o={fd:1};if(dw.mode==='steps'&&dw.lesson){o.w=dw.lesson;o.b=Date.now()%6;ageSig('steps')}{const a=artColors($('dwC'));if(a.cols.length)o.col=a.cols}
   if(chwPend){chwPend=false;const wk=wkNo();o.ch=wk;o.w=o.w||wkTask().w;o.b=1;P.chw=wk;giveStar(2);setTimeout(()=>toast('Haftanın görevi tamam! +2 yıldız ve rozet'),900)}
-  const T=artPut(t.toDataURL('image/jpeg',.72),o,prev);if(!silent){SFX.ok();toast('Günlüğüne kaydedildi');say('Beautiful!')}return T
+  const T=artPut(t.toDataURL('image/jpeg',.72),o,prev);if(!silent){SFX.ok();toast('Sanat Duvarına asıldı ★');say('Beautiful!')}return T
 }
 $('dwSave').onclick=()=>saveDrawing(false);
 // Serbest Çiz "Bitti ✓": kutlama + Sanat Duvarı + iki kart; aynı çizim iki kez asılmaz (dw.savedT)
@@ -1211,13 +1225,13 @@ function renderStep(speak){
   const curH=done?'':st[i].html.replace(/#1d2a6b/g,'#ff5a4e');
   $('dwGuide').innerHTML=dw.hide?'':`<svg viewBox="0 0 300 300"><g fill="none" stroke="#1d2a6b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="${done?.55:.3}">${prev}</g><g fill="none" stroke="#ff5a4e" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="14 10">${curH}</g></svg>`;
   $('stDots').innerHTML=st.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('');
-  if(done){$('stInfo').innerHTML=`Bitti! Harika bir ${p.tr}!<small>You drew a ${p.en}! Şimdi istersen boya.</small>`;$('stNext').textContent='Kaydet ✓';if(speak){say(`You drew a ${p.en}! Look, it's alive!`);dwAlive(p)}return}
+  if(done){$('stInfo').innerHTML=`Bitti! Harika bir ${p.tr}!<small>You drew a ${p.en}! Şimdi istersen boya.</small>`;$('stNext').innerHTML=FIN_HTML;$('stNext').classList.add('fin');if(speak){say(`You drew a ${p.en}! Look, it's alive!`);dwAlive(p)}return}
   const part=st[i].d?['face and details','yüz ve detaylar']:(PART[st[i].k]||['part','parça']);
-  $('stInfo').innerHTML=`Adım ${i+1}/${n}: ${part[1]} çiz<small>Draw the ${part[0]}!</small>`;$('stNext').textContent='İleri ▸';
+  $('stInfo').innerHTML=`Adım ${i+1}/${n}: ${part[1]} çiz<small>Draw the ${part[0]}!</small>`;$('stNext').textContent='İleri ▸';$('stNext').classList.remove('fin');
   if(speak)guide(i===0?`Let's draw a ${p.en}!`:'Now',i===0?`Hadi ${p.tr} çizelim! Önce ${part[1]} çiz.`:`Şimdi ${part[1]} çiz.`,`Draw the ${part[0]}.`);
 }
 $('stPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SFX.tap();pickLesson(b.dataset.l)});
-$('stNext').onclick=()=>{if(dw.stage==='look'){dw.step=0;SFX.tap();renderStep(true);return}if(dw.stage==='paint'){if(dw.aliving)return;saveDrawing(true);const L=dw.lesson,lp=byId(L);toast('Günlüğüne kaydedildi');dw.aliving=true;guide('Yay! You did it!','Yaşasın! Çizimin canlandı!');
+$('stNext').onclick=()=>{if(dw.stage==='look'){dw.step=0;SFX.tap();renderStep(true);return}if(dw.stage==='paint'){if(dw.aliving)return;saveDrawing(true);const L=dw.lesson,lp=byId(L);toast('Sanat Duvarına asıldı ★');dw.aliving=true;guide('Yay! You did it!','Yaşasın! Çizimin canlandı!');
     aliveGo($('dwWrap'),[$('dwGuide'),$('dwC')],Alive.motionFor(lp),()=>{dw.aliving=false;if(scr!=='draw'||dw.lesson!==L)return;pic=lp;win({stay:true});const i=STEP_PICS.indexOf(L);pickLesson(STEP_PICS[(i+1)%STEP_PICS.length])});return}dw.step++;SFX.tap();renderStep(true)};
 $('stPrev').onclick=()=>{SFX.tap();if(dw.stage==='look')return stLook();if(dw.stage==='paint'){dw.step=dw.steps.length-1;return renderStep(true)}if(dw.step>0){dw.step--;renderStep(true)}};
 $('stHide').onclick=()=>{dw.hide=!dw.hide;$('stHide').textContent=dw.hide?'İzi göster':'İzi gizle';renderStep(false)};
@@ -1481,7 +1495,7 @@ function msFill(p){return P.fills[p.id]&&Object.keys(P.fills[p.id]).length?P.fil
 function msTell(){ageSig('mystory');const [a,b,c]=ms.pick.map(byId),L=msLines(a,b,c);let i=0;const tok=ms.tok=(ms.tok||0)+1;const box=$('msBody');
   const step=()=>{if(!ms||ms.tok!==tok||scr!=='mystory')return;const [en,tr,ps]=L[i];
     box.innerHTML=`<div class="ms-scene">${ps.map(p=>`<span data-ms="${p.id}">${svgOf(p)}</span>`).join('')}</div><p class="ms-en" lang="en">${esc(en)}</p><p class="ms-tr">${esc(tr)}</p><p class="small" style="text-align:center">${i+1} / ${L.length}</p>
-      <div class="tools">${i<L.length-1?'<button class="btn big" id="msNext">Sonra ▸</button>':'<button class="btn big" id="msSave">Bitti ✓</button><button class="btn" id="msAgain">Yeni masal</button>'}</div>`;
+      <div class="tools">${i<L.length-1?'<button class="btn big" id="msNext">Sonra ▸</button>':'<button class="fin" id="msSave">'+FIN_HTML+'</button><button class="btn" id="msAgain">Yeni masal</button>'}</div>`;
     box.querySelectorAll('[data-ms]').forEach(e=>paintWith(e,msFill(byId(e.dataset.ms))));
     if(VS.mode==='en')say(en);else guide(en,tr);
     const n=$('msNext');if(n)n.onclick=()=>{SFX.tap();i++;step()};
@@ -1679,7 +1693,7 @@ function renderStop(){
 function breathe(){const b=$('stopBr');if(!b)return;clearInterval(breathe.t);let n=0;b.hidden=false;b.classList.add('in');$('stopBrT').textContent='Nefes al…';
   breathe.t=setInterval(()=>{n++;if(n>=6){clearInterval(breathe.t);b.classList.remove('in');$('stopBrT').textContent='Aferin, şimdi sakinsin.';return}const inh=n%2===0;b.classList.toggle('in',inh);$('stopBrT').textContent=inh?'Nefes al…':'Nefes ver…'},3500)}
 function stopMs(){const done=P.missions&&P.missions[dk()];$('msDone').textContent=done?'Görev tamam ✓':'Görevi yaptık ✓';$('msDone').disabled=!!done}
-$('msDone').onclick=()=>{P.missions=P.missions||{};if(P.missions[dk()])return;P.missions[dk()]=true;giveStar();SFX.win();toast('Süper! +1 yıldız');say('Great job! You are a star!');stopMs()};
+$('msDone').onclick=()=>{P.missions=P.missions||{};if(P.missions[dk()])return;P.missions[dk()]=true;vtAdd('bird','','mission',missionToday().t);giveStar();SFX.win();toast('Süper! İyilik ağacına bir kuş kondu 🐦 +1 yıldız');say('Great job! You are a star!');stopMs()};
 function renderBed(){
   $('pBed').innerHTML=['','19:30','20:00','20:30','21:00'].map(t=>`<button data-bed="${t}"${(P.bed||'')===t?' class="sel"':''}>${t||'Kapalı'}</button>`).join('');
   $('pBedSkip').hidden=!P.bed;
@@ -1955,7 +1969,7 @@ function huntStep(){
 }
 $('hnSay').onclick=()=>{if(!hunt)return;const t=hunt.tasks[hunt.i];guide('',t.tr,t.en)};
 function huntNext(){if(!hunt)return;SFX.ok();const t=hunt.tasks[hunt.i];say(`Yes! ${t.target}!`);hunt.i++;
-  if(hunt.i>=hunt.tasks.length){pic=shuf(PICS.filter(p=>p.th===P.theme&&ageOK(p)))[0]||pic;setTimeout(()=>win(),900)}else setTimeout(huntStep,1200)}
+  if(hunt.i>=hunt.tasks.length){if(P.vtHunt!==dk()){P.vtHunt=dk();vtAdd('bird','','mission','Ev Avı')}pic=shuf(PICS.filter(p=>p.th===P.theme&&ageOK(p)))[0]||pic;setTimeout(()=>win(),900)}else setTimeout(huntStep,1200)}
 $('hnFound').onclick=huntNext;
 $('hnPhoto').onchange=async e=>{const f=e.target.files[0];if(!f)return;const img=await squareJpeg(f);if(img){addGallery(img);toast('Fotoğraf galeriye eklendi')}e.target.value='';huntNext()};
 
@@ -2311,7 +2325,8 @@ function chooseEnd(){const t=tl.t;$('tlStage').className='vis tstage';$('tlPrev'
 }
 $('tlStage').addEventListener('click',e=>{const d=e.target.closest('.endc');if(d){const b=$('tlQ').querySelector(`[data-end="${d.dataset.j}"]`);if(b)b.click()}});
 $('tlNext').onclick=()=>{SFX.tap();tl.tok++;stopRec();tl.i++;if(tl.i<tl.list.length){taleScene();window.scrollTo(0,0);return}if(tl.t.ends&&!tl.ended){chooseEnd();return}finishTale()};
-function finishTale(){dayDo('story');day().tl=(day().tl||0)+1;const t=tl.t;$('tlStage').className='vis tstage';$('tlPrev').hidden=true;$('tlAuto').hidden=true;if(t.ser)return boboEnd(t);P.talesDone=P.talesDone||[];if(!P.talesDone.includes(t.id))P.talesDone.push(t.id);day().lis++;questDo('art');save();
+function finishTale(){dayDo('story');day().tl=(day().tl||0)+1;const t=tl.t;
+  if(t&&(t.vals||[]).length){vstate();if(P.vtTaleD!==dk()){P.vtTale={};P.vtTaleD=dk()}const kk=t.id;if(!P.vtTale[kk]){P.vtTale[kk]=1;vtAdd('flower',t.vals[0],'tale');setTimeout(()=>toast('İyilik ağacında bir çiçek açtı! 🌸'),1600)}}$('tlStage').className='vis tstage';$('tlPrev').hidden=true;$('tlAuto').hidden=true;if(t.ser)return boboEnd(t);P.talesDone=P.talesDone||[];if(!P.talesDone.includes(t.id))P.talesDone.push(t.id);day().lis++;questDo('art');save();
   $('tlQ').hidden=false;$('tlQ').innerHTML=`<b>Masal bitti!</b><div class="moral">Masalın dersi: ${esc(t.moral)}</div>${(t.vals||[]).length?`<div class="vtags">${t.vals.map(v=>{const x=VALUES.find(y=>y.id===v);return x?`<button class="vtag" data-val="${x.id}" style="--vc:${x.color}">${esc(x.tr)}</button>`:''}).join('')}</div>`:''}`;$('tlNext').hidden=true;if(!t.ser&&(t.scenes||[]).length>=3)$('tlQ').insertAdjacentHTML('beforeend','<div class="tools"><button class="btn big" id="tlRecall">Masalı hatırla ▸</button></div>');
   {const nt=nextTale(t);$('tlQ').insertAdjacentHTML('beforeend',`<div class="tools"><button class="btn" data-tl-act="list">Masal listesi</button>${nt?`<button class="btn big" data-tl-next="${nt.id}">Sıradaki masal ▸<small style="display:block;font-size:12px">${esc(nt.title)}</small></button>`:''}</div>`)}
   $('tlQ').onclick=e=>{const b=e.target.closest('[data-val]');if(b){SFX.tap();openValue(b.dataset.val);return}const n=e.target.closest('[data-tl-next]');if(n){SFX.tap();tl.skipWin=true;openTale(n.dataset.tlNext);return}if(e.target.closest('[data-tl-act]')){SFX.tap();tl.skipWin=true;show('tales')}};
@@ -2350,9 +2365,11 @@ $('nrScenes').addEventListener('click',async e=>{const b=e.target.closest('[data
 // =============== değerler eğitimi ===============
 const valOf=id=>VALUES.find(v=>v.id===id);
 const weekVal=()=>{const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,1))/864e5/7);return VALUES[n%VALUES.length]};
-function vstate(){P.vl=P.vl||{};P.vf=P.vf||{};P.vfd=P.vfd||{};P.feel=P.feel||{};return P}
+function vstate(){P.vl=P.vl||{};P.vf=P.vf||{};P.vfd=P.vfd||{};P.feel=P.feel||{};Agac.migrate(P);return P}
+// İyilik Ağacı'na yeni öğe (agac.js): değerler köşesine dönünce yumuşakça açılır
+function vtAdd(k,v,src,t){vstate();Agac.add(P,{k,v,src,d:dk(),t});save()}
 const LEAF_I='<svg class="ico" width="18" height="18" viewBox="0 0 24 24"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z" fill="#43a047"/><path d="M5 19L14 10" stroke="#1b5e20" stroke-width="2" stroke-linecap="round"/></svg>',APPLE_I='<svg class="ico" width="18" height="18" viewBox="0 0 24 24"><path d="M12 7c-3-2-8-1-8 5 0 5 3 9 5 9 1 0 2-.6 3-.6s2 .6 3 .6c2 0 5-4 5-9 0-6-5-7-8-5z" fill="#e53935"/><path d="M12 7c0-2 1-4 3-5" stroke="#5d4037" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 5c2-1 4 0 4 0s-1 2-4 1" fill="#43a047"/></svg>';
-function treeSVG(leaves,fruits){const st=leaves+fruits*2,g=Math.min(1,.55+st*.03),th0=90*g,cy=282-th0-48-20*g,r=seeded('tree2'),pts=[];for(let i=0;i<70;i++){const a=r()*Math.PI*2,d=Math.sqrt(r())*.9;pts.push([150+Math.cos(a)*d*100*g,cy+Math.sin(a)*d*66*g])}
+function treeSVG(leaves,fruits,overlay){const st=leaves+fruits*2,g=Math.min(1,.55+st*.03),th0=90*g,cy=282-th0-48-20*g,r=seeded('tree2'),pts=[];for(let i=0;i<70;i++){const a=r()*Math.PI*2,d=Math.sqrt(r())*.9;pts.push([150+Math.cos(a)*d*100*g,cy+Math.sin(a)*d*66*g])}
   const blob=(x,y,rr,c)=>`<circle cx="${x}" cy="${y}" r="${rr}" fill="${c}"/>`;
   const canopy=[[150,cy-30*g,58],[100,cy+4*g,50],[200,cy+4*g,50],[125,cy-44*g,40],[178,cy-40*g,44],[150,cy+20*g,54]].map(([x,y,rr])=>[150+(x-150)*g,y,rr*g]);
   const dark=canopy.map(([x,y,rr])=>blob(x.toFixed(1),(y+6).toFixed(1),rr.toFixed(1),'#2e7d32')).join(''),light=canopy.map(([x,y,rr])=>blob(x.toFixed(1),y.toFixed(1),rr.toFixed(1),'#66bb6a')).join(''),hi=canopy.slice(0,3).map(([x,y,rr])=>blob((x-rr*.3).toFixed(1),(y-rr*.35).toFixed(1),(rr*.42).toFixed(1),'#a5d6a7')).join('');
@@ -2361,9 +2378,12 @@ function treeSVG(leaves,fruits){const st=leaves+fruits*2,g=Math.min(1,.55+st*.03
   const th=(90*g).toFixed(1);
   return `<svg viewBox="0 0 300 300" class="vtree"><defs><radialGradient id="vtg" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#e8f5e9"/><stop offset="1" stop-color="#c8e6c9" stop-opacity="0"/></radialGradient></defs><circle cx="150" cy="140" r="140" fill="url(#vtg)"/><ellipse cx="150" cy="282" rx="120" ry="13" fill="#a5d6a7"/><ellipse cx="150" cy="280" rx="70" ry="8" fill="#81c784"/>
   <path d="M138 282c5-30 4-${th} 2-${(+th+48).toFixed(1)}h22c-2 ${(+th*.5).toFixed(1)}-3 ${(+th+10).toFixed(1)} 2 ${(+th+48).toFixed(1)}z" fill="#8d6e63" stroke="#4e342e" stroke-width="3" stroke-linejoin="round"/><path d="M150 ${(232-th*.6).toFixed(1)}l-30-24M151 ${(246-th*.5).toFixed(1)}l28-22" stroke="#6d4c41" stroke-width="7" stroke-linecap="round"/>
-  ${dark}${light}${hi}${lv}${fr}${st?'':'<text x="150" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#1b5e20">İlk yaprağını kazan!</text>'}</svg>`}
+  ${dark}${light}${hi}${overlay!=null?overlay:lv+fr}${st?'':'<text x="150" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#1b5e20">İlk yaprağını kazan!</text>'}</svg>`}
 function renderValues(){vstate();const L=Object.keys(P.vl).length,F=Object.values(P.vf).reduce((a,b)=>a+b,0),wv=weekVal(),wn=wv.scen.filter((_,i)=>P.vl[wv.id+'_'+i]).length;
-  $('vTree').innerHTML=treeSVG(L,F)+`<div class="vt-s"><span>${LEAF_I}<b>${L}</b> yaprak</span><span>${APPLE_I}<b>${F}</b> meyve</span></div><p class="small vt-h">"Ne yapardın?" sorularıyla yaprak, evde yaptığınız iyiliklerle meyve kazanılır.</p>`;
+  {const VT=P.vt,G=Agac.geo(VT),from=reducedMotion()?VT.length:Math.min(P.vtSeen==null?VT.length:P.vtSeen,VT.length),fresh=VT.length-from,n=k=>Agac.count(VT,k);
+   $('vTree').innerHTML=`<div class="vt-wrap" id="vtWrap">${treeSVG(G.leaves,G.fruits,Agac.layer(VT,{from,color:v=>(valOf(v)||{}).color}))}<div class="vt-badge" id="vtBadge" hidden></div></div><div class="vt-s"><span>${LEAF_I}<b>${n('leaf')}</b> yaprak</span><span>${APPLE_I}<b>${n('fruit')}</b> meyve</span><span><i aria-hidden="true">🌸</i><b>${n('flower')}</b> çiçek</span><span><i aria-hidden="true">🐦</i><b>${n('bird')}</b> kuş</span></div><p class="small vt-h">"Ne yapardın?" sorularıyla yaprak, evdeki iyiliklerle meyve, değer masallarıyla çiçek, ekran dışı görevlerle kuş gelir. Ağaçtakilere dokun!</p>`;
+   if(P.vtSeen!==VT.length){P.vtSeen=VT.length;save()}
+   if(fresh>0){for(let i=0;i<Math.min(fresh,6);i++)setTimeout(()=>{try{SFX.pop()}catch(e){}},400+i*450);setTimeout(()=>{if(scr==='values')guide('Look! Your tree is growing!','Bak! İyilik ağacın büyüyor!')},600)}}
   $('vWeekV').innerHTML=`<div class="vhero" style="--vc:${wv.color}"><span class="vh-i">${svgOf(tpic(wv.icon))}</span><div class="vh-t"><small>Haftanın değeri</small><b>${esc(wv.tr)}</b><span lang="en">“${esc(wv.phrase.en)}”</span><span class="vh-p">${wv.scen.map((_,i)=>`<i class="${P.vl[wv.id+'_'+i]?'on':''}"></i>`).join('')}<em>${wn}/${wv.scen.length} görev</em></span><button class="btn big" data-val="${wv.id}">Başla ▸</button></div></div>`;
   $('vWeekV').querySelectorAll('.vh-i').forEach(d=>paintWith(d,tFill(tpic(wv.icon))));
   const fc=document.querySelector('#values .vcorner');if(fc&&!fc.dataset.v2){fc.dataset.v2=1;fc.innerHTML=`<button class="vcbtn vc-f" data-go="feel"><span class="vc-i">${faceSVG(FEELS[0])}</span><b>Duygular köşesi</b><i lang="en">How do you feel?</i></button><button class="vcbtn vc-c" id="fCalmLink" data-go="calm"><span class="vc-i">${svgOf(byId('balloon')||PICS[0])}</span><b>Balon nefesi</b><i lang="en">Calm down</i></button>`;paintC(fc.querySelector('.vc-c .vc-i'),byId('balloon')||PICS[0])}
@@ -2387,13 +2407,13 @@ function renderValue(){const v=curVal;vstate();
   $('vlBody').querySelectorAll('.vtales [data-tale]').forEach(b=>paintWith(b.querySelector('.tp-c'),tFill(tpic(TALES.find(t=>t.id===b.dataset.tale).cover))));
   $('vlBody').querySelectorAll('.fb-av').forEach(el=>setAv(el,M.m||M.av));
   $('vlSay').onclick=()=>say(v.phrase.en);
-  $('vlDone').onclick=()=>{if(P.vfd[dk()+'|'+v.id])return;P.vfd[dk()+'|'+v.id]=1;P.vf[v.id]=(P.vf[v.id]||0)+1;giveStar();questDo('art');boboEv('value');dayDo('story');save();SFX.win();toast('İyilik ağacına bir meyve eklendi! +1 yıldız');renderValue()};
+  $('vlDone').onclick=()=>{if(P.vfd[dk()+'|'+v.id])return;P.vfd[dk()+'|'+v.id]=1;vstate();P.vf[v.id]=(P.vf[v.id]||0)+1;vtAdd('fruit',v.id,'home');giveStar();questDo('art');boboEv('value');dayDo('story');save();SFX.win();toast('İyilik ağacına bir meyve eklendi! +1 yıldız');renderValue()};
   setTimeout(()=>{if(scr==='value')guide(v.phrase.en,v.tr+'. '+v.desc,'')},300);
 }
 $('vlBody').addEventListener('click',e=>{const to=e.target.closest('[data-tale-open],.vtales [data-tale]');if(to){SFX.tap();openTale(to.dataset.taleOpen||to.dataset.tale);return}
   const b=e.target.closest('.vsc .opt');if(!b)return;const card=b.closest('.vsc'),i=+card.dataset.si,s=curVal.scen[i],j=+b.dataset.j,fb=card.querySelector('.fb');
   if(card.querySelector('.good'))return;
-  if(j===s.ok){b.classList.add('good');card.classList.add('solved');fb.innerHTML=`<span class="fb-av"></span><p>${LEAF_I} ${esc(s.y)}</p>`;{const M=prof()||{};setAv(fb.querySelector('.fb-av'),M.m||M.av)}SFX.ok();sayTr(s.y);const k=curVal.id+'_'+i;if(!P.vl[k]){P.vl[k]=1;giveStar();save();toast('İyilik ağacına bir yaprak eklendi!')}}
+  if(j===s.ok){b.classList.add('good');card.classList.add('solved');fb.innerHTML=`<span class="fb-av"></span><p>${LEAF_I} ${esc(s.y)}</p>`;{const M=prof()||{};setAv(fb.querySelector('.fb-av'),M.m||M.av)}SFX.ok();sayTr(s.y);const k=curVal.id+'_'+i;if(!P.vl[k]){P.vl[k]=1;vtAdd('leaf',curVal.id,'scen');giveStar();save();toast('İyilik ağacına bir yaprak eklendi!')}}
   else{b.classList.add('bad');fb.innerHTML=`<p class="no">${esc(s.n)}</p>`;tone(330,0,.25,'sine',.1);sayTr(s.n);setTimeout(()=>b.classList.remove('bad'),1500)}});
 // duygular köşesi
 const FEELS=[{id:'happy',tr:'mutlu',c:'#fdd835',m:'M110 185q40 40 80 0',b:''},{id:'sad',tr:'üzgün',c:'#64b5f6',m:'M110 205q40-35 80 0',b:'<path d="M105 120l30 8M195 120l-30 8" stroke="#333" stroke-width="6" stroke-linecap="round"/><path d="M118 165q-6 14 0 20q6-6 0-20" fill="#1e88e5"/>'},{id:'angry',tr:'kızgın',c:'#ef5350',m:'M115 200h70',b:'<path d="M100 115l38 15M200 115l-38 15" stroke="#333" stroke-width="8" stroke-linecap="round"/>'},{id:'scared',tr:'korkmuş',c:'#ce93d8',m:'M120 195q15-15 30 0t30 0',b:'<path d="M105 112l30-8M195 112l-30-8" stroke="#333" stroke-width="6" stroke-linecap="round"/>'},{id:'surprised',tr:'şaşkın',c:'#ffb74d',m:'',b:'<ellipse cx="150" cy="195" rx="14" ry="20" fill="#5d2b2b"/>'},{id:'sleepy',tr:'uykulu',c:'#90a4ae',m:'M130 195q20 10 40 0',b:'<text x="205" y="95" font-size="34" font-weight="700" fill="#455a64">z</text><text x="228" y="70" font-size="24" font-weight="700" fill="#455a64">z</text>'}];
@@ -3481,7 +3501,7 @@ function dqGo(i){const q=dqPlan(),s=q.s[i];if(!s)return;try{guide(DQ_SAY[s.k][0]
 // tamamlanma: o türden bir etkinlik bitince ilgili adım dolar (sıra zorunlu değil)
 function dayDo(k){try{if(!P)return;boboEv(k);const q=dqPlan(),i=DQ_KINDS.indexOf(k);if(i<0||q.done[i])return;q.done[i]=1;save()}catch(e){}}
 $('dayQ').addEventListener('click',e=>{const b=e.target.closest('[data-dq]');if(!b)return;SFX.tap();dqGo(+b.dataset.dq)});
-function renderJourney(){if(!P)return;applyAgeLook();renderDayQ();JR.back=false;JR.pend=null;const L=UL(),ci=jrIdx(),u=L[ci];JR.view=ci;const O=jrOrder(ci);
+function renderJourney(){if(!P)return;applyAgeLook();renderDayQ();vtRemind();JR.back=false;JR.pend=null;const L=UL(),ci=jrIdx(),u=L[ci];JR.view=ci;const O=jrOrder(ci);
   const p=prof();setAv($('jrAv'),p.av);$('jrName').textContent=(p.auto?'':p.name)||'Merhaba!';$('jrStars').textContent=P.stars;meBadge(p);
   $('jrNo').textContent=`Bölüm ${ci+1} / ${L.length}`;$('jrEn').textContent=u.en;$('jrTr').textContent=u.tr;
   $('jrPrev').disabled=ci===0;$('jrNext').disabled=ci>=L.length-1;
@@ -3682,11 +3702,11 @@ function stLook(){dw.stage='look';dw.step=0;dw.ctx.clearRect(0,0,dw.Pp,dw.Pp);co
   const D=1.15;$('dwGuide').innerHTML=`<svg viewBox="0 0 300 300" class="demo"><g fill="none" stroke="#1d2a6b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${st.map((s,i)=>`<g style="--d:${(i*D).toFixed(2)}s">${s.html}</g>`).join('')}</g></svg><span class="dm-mas" id="dmMas"></span>`;
   if(!mascotInto($('dmMas')))$('dmMas').remove();
   $('stDots').innerHTML='';$('stInfo').innerHTML=`İzle: ${esc(budName())} ${esc(p.tr)} çiziyor<small>Watch me draw a ${esc(p.en)}!</small>`;
-  $('stNext').textContent='Ben de çizeyim ▸';$('stPrev').textContent='Tekrar izle';$('stHide').hidden=true;$('dwPal').classList.add('dim');
+  $('stNext').textContent='Ben de çizeyim ▸';$('stNext').classList.remove('fin');$('stPrev').textContent='Tekrar izle';$('stHide').hidden=true;$('dwPal').classList.add('dim');
   guide(`Watch me draw a ${p.en}!`,`İzle, ${p.tr} çiziyorum!`);renderStages();
   clearTimeout(stLook.t);stLook.t=setTimeout(()=>{if(scr==='draw'&&dw.stage==='look')guide('Now you try!','Şimdi sıra sende!')},Math.min(9000,st.length*D*1000+900))}
 function stPaint(){dw.stage='paint';const p=byId(dw.lesson);$('dwGuide').innerHTML=`<svg viewBox="0 0 300 300"><g fill="none" stroke="#1d2a6b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity=".18">${dw.steps.map(s=>s.html).join('')}</g></svg>`;$('stDots').innerHTML='';$('stHide').hidden=true;$('dwPal').classList.remove('dim');
-  $('stInfo').innerHTML=`Şimdi kendin boya!<small>Colour your ${esc(p.en)}!</small>`;$('stNext').textContent='Bitti ✓';$('stPrev').textContent='◂ Geri';
+  $('stInfo').innerHTML=`Şimdi kendin boya!<small>Colour your ${esc(p.en)}!</small>`;$('stNext').innerHTML=FIN_HTML;$('stNext').classList.add('fin');$('stPrev').textContent='◂ Geri';
   guide(`Colour your ${p.en}!`,'Şimdi renkleri seç ve kendin boya!');renderStages()}
 $('stFav').onclick=()=>{const f=favs(),i=f.indexOf(dw.lesson);if(i>=0){f.splice(i,1);toast('Seçtiklerimden çıkarıldı')}else{f.unshift(dw.lesson);if(f.length>12)f.pop();toast('Seçtiklerime eklendi');say('I love it!')}SFX.tap();save();renderStages();renderStPick()};
 function renderFavShelf(){const el=$('atFav');if(!el)return;const f=favs().filter(byId);el.hidden=!f.length;if(!f.length){el.innerHTML='';return}
@@ -3742,14 +3762,14 @@ function idleReset(){if(IDLE.on){IDLE.on=false;document.querySelectorAll('.idle-
 function addDiary(img,o={}){const g=gnL(),t=Date.now(),me=pid;GN_C[t]=img;g.unshift(Object.assign({d:dk(),t},o));
   DB.put(gnKey(t),img).catch(()=>{const h=S.get('g_'+me,[]),y=h.find(z=>z.t===t);if(y){y.img=img;S.set('g_'+me,h)}});
   while(g.length>GN_MAX){const r=g.pop();gnDrop(pid,r.t)}
-  if(g.length>=GN_MAX-10)setTimeout(()=>toast(`Günlüğün dolmak üzere (${g.length} / ${GN_MAX}). Yer açılması için en eski sayfalar silinecek.`),1400);
+  if(g.length>=GN_MAX-10)setTimeout(()=>toast(`Sanat Duvarın dolmak üzere (${g.length} / ${GN_MAX}). Yer açılması için en eski sayfalar silinecek.`),1400);
   gnS(g);day().drw++;questDo('art');dayDo('art');save();return t}
-function renderGallery(){const g=gnL();let mig=false;g.forEach((x,i)=>{if(!x.t){x.t=(Date.parse(x.d)||Date.now())-i;mig=true}});if(mig)gnS(g);gnMig();$('gCnt').textContent=`${g.length} / ${GN_MAX}`;const T=wkTask(),wk=wkNo(),chDone=g.some(x=>x.ch===wk)||(P.chw===wk);
+function renderGallery(){const g=gnL();let mig=false;g.forEach((x,i)=>{if(!x.t){x.t=(Date.parse(x.d)||Date.now())-i;mig=true}});if(mig)gnS(g);gnMig();if($('gCnt'))$('gCnt').textContent=`${g.length} / ${GN_MAX}`;const T=wkTask(),wk=wkNo(),chDone=g.some(x=>x.ch===wk)||(P.chw===wk);
   gnPg=Math.max(0,Math.min(gnPg,g.length-1));
   const task=`<div class="gn-task${chDone?' ok':''}"><span class="gn-ti">${svgOf(byId(T.w)||PICS[0])}</span><div><small>Haftanın çizim görevi</small><b>${esc(T.tr)}</b><i lang="en">${esc(T.en)}</i></div>
    ${chDone?`<em>${JR_ICO.ok} Tamam</em>`:`<div class="gn-tb"><label class="btn sm">Kâğıda çizdim<input type="file" accept="image/*" capture="environment" id="gChw" hidden></label><button class="btn sm" id="gChwD">Ekranda çiz</button></div>`}</div>`;
   const add=`<div class="tools gn-add"><label class="btn"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg> Kâğıttaki resmimi ekle<input type="file" accept="image/*" capture="environment" id="gFile" hidden></label><button class="btn" id="gDraw">Yeni çizim</button></div>`;
-  if(!g.length){$('galView').innerHTML=task+add+`<div class="nb nb-empty"><div class="nb-pg"><b>Günlüğün boş</b><p>Kâğıda çizdiğin resmin fotoğrafını ekle ya da ekranda çiz. Her sayfa bir anı olur!</p></div></div>`;gnBind();return}
+  if(!g.length){$('galTop').innerHTML=task+add;$('galView').innerHTML=`<div class="nb nb-empty"><div class="nb-pg"><b>Defterin boş</b><p>Kâğıda çizdiğin resmin fotoğrafını ekle ya da ekranda çiz. Her sayfa bir anı olur!</p></div></div>`;gnBind();return}
   const two=matchMedia('(min-width:760px)').matches,pg=i=>{const x=g[i];if(!x)return`<div class="nb-pg nb-blank"></div>`;const w=x.w&&byId(x.w),dd=new Date(x.t||Date.parse(x.d)||Date.now());
     return `<div class="nb-pg" data-pg="${i}"><span class="nb-date">${dd.toLocaleDateString('tr-TR',{day:'numeric',month:'long'})}</span>
      <div class="nb-ph${x.p?' paper':''}"><i class="tape"></i><img data-gt="${x.t}" alt="${w?esc(w.en):'resim'} ${i+1}"></div>
@@ -3759,18 +3779,18 @@ function renderGallery(){const g=gnL();let mig=false;g.forEach((x,i)=>{if(!x.t){
       <button class="round" data-gn="paint" aria-label="Bu resmi ekranda boya"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-9 9H5v-6z"/></svg></button>
       <button class="round" data-gn="del" aria-label="Sayfayı sil"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></div></div>`};
   const a=two?gnPg-gnPg%2:gnPg,per=two?2:1;
-  $('galView').innerHTML=task+add+`<div class="nb${two?' two':''}" id="nbBook">${pg(a)}${two?pg(a+1):''}</div>
+  $('galTop').innerHTML=task+add;$('galView').innerHTML=`<div class="nb${two?' two':''}" id="nbBook">${pg(a)}${two?pg(a+1):''}</div>
    <div class="nb-nav"><button class="round" id="gnPrev" aria-label="Önceki sayfa"${a<=0?' disabled':''}>◂</button><span>${a+1}${two&&g[a+1]?'–'+(a+2):''} / ${g.length}</span><button class="round" id="gnNext" aria-label="Sonraki sayfa"${a+per>=g.length?' disabled':''}>▸</button></div>
    ${gnLab?`<div class="nb-labs" id="gnLabs"><b>Bu resimde ne var?</b><div class="chips">${gnLabWords().map(p=>`<button data-gw="${p.id}">${svgOf(p)}<span lang="en">${esc(p.en)}</span></button>`).join('')}</div></div>`:''}
    <div class="nb-thumbs">${g.map((x,i)=>`<button data-gi="${i}" class="${i===gnPg?'sel':''}"><img data-gt="${x.t}" loading="lazy" alt="sayfa ${i+1}"></button>`).join('')}</div>`;
   $('galView').querySelectorAll('.gn-ti,[data-gw]').forEach(b=>paintWith(b,colorOf(byId(b.dataset.gw||T.w)||PICS[0])));
   $('galView').querySelectorAll('img[data-gt]').forEach(im=>{const x=g.find(z=>String(z.t)===im.dataset.gt);if(x)gnImg(x).then(v=>{if(v)im.src=v})});
-  if(g.length>=GN_MAX-10)$('galView').insertAdjacentHTML('afterbegin',`<p class="gn-full">Günlüğün neredeyse dolu (${g.length} / ${GN_MAX}). Yeni sayfa eklenince en eski sayfa silinir.</p>`);
+  if(g.length>=GN_MAX-10)$('galView').insertAdjacentHTML('afterbegin',`<p class="gn-full">Sanat Duvarın neredeyse dolu (${g.length} / ${GN_MAX}). Yeni sayfa eklenince en eski sayfa silinir.</p>`);
   gnBind()}
 const canRecord=()=>!!(navigator.mediaDevices&&window.MediaRecorder);
 function gnLabWords(){const ids=[...new Set(P.learned.concat(agePics().map(p=>p.id)))].map(byId).filter(p=>p&&p.th!=='numbers'&&p.th!=='shapes');return ids.slice(0,18)}
 function gnBind(){const v=$('galView');
-  const f=$('gFile');if(f)f.onchange=async ev=>{const fl=ev.target.files[0];ev.target.value='';if(!fl)return;const img=await squareJpeg(fl);if(img){addDiary(img,{p:1});gnPg=0;gnLab=true;SFX.ok();toast('Resmin günlüğüne eklendi');guide('What is it?','Bu resimde ne var? Adını koyalım!');renderGallery()}else toast('Fotoğraf açılamadı')};
+  const f=$('gFile');if(f)f.onchange=async ev=>{const fl=ev.target.files[0];ev.target.value='';if(!fl)return;const img=await squareJpeg(fl);if(img){addDiary(img,{p:1});gnPg=0;gnLab=true;SFX.ok();toast('Resmin Sanat Duvarına asıldı ★');guide('What is it?','Bu resimde ne var? Adını koyalım!');renderGallery()}else toast('Fotoğraf açılamadı')};
   const c=$('gChw');if(c)c.onchange=async ev=>{const fl=ev.target.files[0];ev.target.value='';if(!fl)return;const img=await squareJpeg(fl);if(!img){toast('Fotoğraf açılamadı');return}const wk=wkNo();addDiary(img,{p:1,ch:wk,w:wkTask().w,b:gnL().length});P.chw=wk;giveStar(2);save();gnPg=0;SFX.win();toast('Haftanın görevi tamam! +2 yıldız ve rozet');say('Amazing! You did the challenge!');renderGallery()};
   const d=$('gChwD');if(d)d.onclick=()=>{SFX.tap();chwPend=true;openDraw('free');toast('Çizimini bitirince ✓ düğmesine bas')};
   const n=$('gDraw');if(n)n.onclick=()=>{SFX.tap();openDraw('free')};
@@ -3836,4 +3856,24 @@ else if(ACCOUNTS&&acc0&&!S.get('session',false))show('welcome');
 else if(!profiles||!profiles.length)openSetup('new');
 else if(profiles.length>1)show('who');
 else{load(profiles[0].id);show(location.hash==='#tales'?'tales':location.hash==='#home'?'home':'journey')}
+
+// ---- İyilik Ağacı: dokununca hangi iyilikten büyüdüğünü gösteren sıcak rozet ----
+$('vTree').addEventListener('click',e=>{const sv=e.target.closest('svg.vtree'),bd=$('vtBadge');if(!sv||!bd||!P)return;const [x,y]=svgPt(sv,e),i=Agac.nearest(P.vt,x,y,34);
+  sv.querySelectorAll('.vt-sel').forEach(g=>g.classList.remove('vt-sel'));if(i<0){bd.hidden=true;return}
+  const it=P.vt[i],V=valOf(it.v),b=Agac.badge(it,V?{[it.v]:V}:{},fmtDue),g=sv.querySelector(`.vt-it[data-i="${i}"]`);if(g)g.classList.add('vt-sel');
+  bd.style.setProperty('--vc',b.color);bd.innerHTML=`<span class="vb-i">${V?svgOf(tpic(V.icon)):`<b>${Agac.EMO[it.k]}</b>`}</span><span class="vb-t"><b>${esc(b.name)} <i aria-hidden="true">${Agac.EMO[it.k]}</i></b><small>${esc(b.text)}</small>${b.day?`<em>${esc(b.day)}</em>`:''}</span>`;
+  {const ic=bd.querySelector('.vb-i');if(V&&ic)paintWith(ic,tFill(tpic(V.icon)))}
+  const r=sv.getBoundingClientRect(),W=$('vtWrap').getBoundingClientRect(),px=r.left-W.left+x*r.width/300,py=r.top-W.top+y*r.height/300;
+  bd.style.left=Math.max(8,Math.min(W.width-228,px-110))+'px';bd.style.top=Math.max(4,py-96)+'px';bd.hidden=false;bd.classList.remove('pop');void bd.offsetWidth;bd.classList.add('pop');SFX.pop();
+  try{if(V)guide(V.en,V.tr);else sayTr('Görev kuşu')}catch(x){}});
+// ---- Fikir A: dünden bugüne köprü; dün görev yaptıysa Bobo haritada hatırlatır ----
+function vtRemind(){if(!P||P.vtRem===dk())return;vstate();const lb=Agac.lastBird(P.vt,dkOff(1));if(!lb)return;P.vtRem=dk();save();
+  setTimeout(()=>{if(scr==='journey'&&!document.querySelector('.modal.on'))guide('Yesterday you did your mission!','Dün ekran dışı görevini yaptın! Kuşun İyilik Ağacında seni bekliyor.')},2600)}
+// ---- Fikir B: Sanat Duvarım'da yarım kalan boyamalar (en çok 3), tek dokunuşla devam ----
+function halfList(){if(!P||!P.fills)return [];return Object.keys(P.fills).filter(id=>{const p=byId(id);return p&&p.th!=='numbers'&&!(P.done||[]).includes(id)&&Object.keys(P.fills[id]||{}).length}).slice(-3).reverse()}
+function renderHalf(){const el=$('halfRow');if(!el||!P)return;const L=halfList();el.hidden=!L.length||P.albTop==='st';if(!L.length){el.innerHTML='';return}const yg=young();
+  el.innerHTML=`<h3 class="half-h"><span aria-hidden="true">⏳</span> <span class="half-ht">Yarım kalanlar</span></h3><div class="half-g">${L.map(id=>{const p=byId(id),f=Math.min(1,Object.keys(P.fills[id]).length/Math.max(1,nKeys(p))),pc=Math.round(f*100);
+    return `<button class="half-c" data-half="${id}" aria-label="Devam et: ${esc(p.tr)}"><span class="half-i">${svgOf(p)}</span>${yg?'':`<span class="half-p" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="#fff" stroke="#e0e0e0" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#43a047" stroke-width="4" stroke-dasharray="${(94.2*f).toFixed(1)} 94.2" transform="rotate(-90 18 18)" stroke-linecap="round"/></svg><b>${pc}%</b></span>`}</button>`}).join('')}</div>`;
+  el.querySelectorAll('[data-half]').forEach(b=>paintWith(b.querySelector('.half-i'),P.fills[b.dataset.half]))}
+$('halfRow').addEventListener('click',e=>{const b=e.target.closest('[data-half]');if(!b)return;SFX.tap();openPic(b.dataset.half)});
 }
