@@ -12,7 +12,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if((await p.textContent('#meName')).includes('Çocuk'))fail('3: isimsiz profilde "Çocuk 1" yazıyor');
     const g=await top(p,'#grid'),f=await top(p,'#home details.age-fold');if(g==null||f==null||g>f)fail('3: boyama resimleri katlanır bölümün üstünde değil '+[g,f]);
     if(g>800)fail('3: boyama resimleri çok aşağıda: '+g);
-    for(const s of ['#pathCard','#toGames','#quest','.timer'])if(!(await inFold(p,s)))fail('3: '+s+' katlanır bölümde değil');
+    for(const s of ['#pathCard','#toGames','#quest','#pSun'])if(!(await inFold(p,s)))fail('3: '+s+' katlanır bölümde değil');
     if(await p.isVisible('#ageShelf'))fail('3: büyük çocuk rafı görünüyor');
     if(await p.evaluate(()=>[...document.querySelectorAll('#home .seg2 button span')].some(s=>s.offsetParent)))fail('3: üst sekmede yazı görünüyor');
     if(await p.evaluate(()=>[...document.querySelectorAll('#home .seg2 button')].some(b=>!b.getAttribute('aria-label'))))fail('3: ikon sekmelerde erişilebilir ad yok');

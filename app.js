@@ -373,7 +373,7 @@ function renderAgeWorld(){const A=AP(),m=byId(A.mascot)||PICS[0],M=myMascot();
   $('ageWorld').innerHTML=`<span class="aw-i">${M?'':svgOf(m)}</span><span class="aw-t"><b>${A.world} dünyası</b><small>${age()} yaş · ${A.months} · ${agePics().length} resim</small></span><span class="awt">${A.focus}</span>`;if(!mascotInto($('ageWorld').querySelector('.aw-i')))paintWith($('ageWorld').querySelector('.aw-i'),defaultFill(m))}
 $('ageWorld').addEventListener('click',()=>{SFX.tap();showAgeWelcome()});
 function renderHome(){
-  const p=prof();$('ageWorld').after($('buddy'));$('toGames').after($('forYou'));$('forYou').after($('quest'));$('inst').after($('tLeft').closest('.timer'));
+  const p=prof();$('ageWorld').after($('buddy'));$('toGames').after($('forYou'));$('forYou').after($('quest'));$('inst').after($('pSun'));
   setAv($('meAv'),p.av);renderAgeBar();renderGamesCard();renderKidSw();wkBadge();wkApply();
   $('meName').textContent=p.name&&!p.auto?`Merhaba ${p.name}!`:'Merhaba!';
   $('ageTag').textContent=cfg().label+' · Boya, dinle, söyle!';
@@ -387,11 +387,18 @@ function renderHome(){
   $('tabs').innerHTML=ageSubs(grp).map(t=>{const n=PICS.filter(x=>x.th===t.id&&ageOK(x)),d=n.filter(x=>P.done.includes(x.id)).length;return `<button data-th="${t.id}"${t.id===P.theme?' class="sel"':''}>${t.tr}<small>${d}/${n.length}</small></button>`}).join('');
   {const sel=$('groups').querySelector('.sel');if(sel)hCenter($('groups'),sel)}
   const q=trNorm($('picQ').value);$('groups').hidden=!!q;$('tabs').hidden=!!q;
-  const list=(q?PICS.filter(x=>trNorm(x.tr).includes(q)||x.en.includes(q)):PICS.filter(x=>x.th===P.theme)).filter(ageOK);$('picNone').hidden=!q||list.length>0;
+  const list=(q?PICS.filter(x=>trNorm(x.tr).includes(q)||x.en.includes(q)):PICS.filter(x=>x.th===P.theme)).filter(ageOK);picSug(list.length?null:q);
   $('grid').innerHTML=list.map(x=>`<button class="pic" data-id="${x.id}">${svgOf(x)}<b>${x.en}</b><span>${x.tr}</span>${P.learned.includes(x.id)?'<i class="star" aria-label="öğrenildi">★</i>':''}</button>`).join('');
   $('grid').querySelectorAll('.pic').forEach(b=>paint(b,byId(b.dataset.id)));
   updTimer();
 }
+// çıkmaz sokak yok: arama boşsa ya da yaş bir kategoriyi boşalttıysa Bobo 3 renkli resim önerir (yol.js)
+function picSug(q){const el=$('picSug');if(!el)return;if(q===null){el.hidden=true;picSug.k='';return}
+  const pool=PICS.filter(ageOK),cur0=THEMES.find(t=>t.id===P.theme),fav=q?P.theme:null,ids=Yol.suggest(q,q?pool:pool.filter(x=>cur0&&THEMES.some(t=>t.id===x.th&&t.g===cur0.g)).concat(pool),{fav,seed:dk()+pid});
+  el.hidden=false;$('sugG').innerHTML=ids.map(id=>{const p=byId(id);return `<button class="pic sug-c" data-id="${id}" aria-label="${esc(p.tr)}">${svgOf(p)}<b lang="en">${p.en}</b></button>`}).join('');
+  $('sugG').querySelectorAll('.sug-c').forEach(b=>paintWith(b,defaultFill(byId(b.dataset.id))));
+  if(!$('sugBobo').childElementCount){$('sugBobo').innerHTML=boboHtml();try{boboInto($('sugBobo'))}catch(e){}}
+  const k=(q||'')+'|'+P.theme;if(picSug.k!==k){picSug.k=k;clearTimeout(picSug.t);picSug.t=setTimeout(()=>{if(!$('picSug').hidden)guide('How about these?','Bunlardan birini boyayalım mı?')},q?900:300)}}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;P.theme=b.dataset.th;save();SFX.tap();renderHome();say(THEMES.find(x=>x.id===P.theme).en)});
 $('groups').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=GROUPS.find(x=>x.id===b.dataset.gr);P.lastSub=P.lastSub||{};const cur0=THEMES.find(t=>t.id===P.theme);if(cur0)P.lastSub[cur0.g]=P.theme;const subs=ageSubs(g);P.theme=(subs.find(s=>s.id===P.lastSub[g.id])||subs[0]).id;save();SFX.tap();renderHome();say(g.en)});
 const AP=()=>AGEP[age()]||AGEP[5];
@@ -446,7 +453,9 @@ $('awGo').onclick=()=>{$('ageWel').classList.remove('on');SFX.ok()};
 const trNorm=s=>(s||'').toLocaleLowerCase('tr').trim();
 $('picQ').addEventListener('input',()=>renderHome());
 const sibs=(p,ex)=>{let a=PICS.filter(x=>x.th===p.th&&x!==ex&&ageOK(x));if(a.length<5){const t=THEMES.find(t=>t.id===p.th),ids=t?GROUPS.find(g=>g.id===t.g).subs.map(s=>s.id):[p.th];a=PICS.filter(x=>ids.includes(x.th)&&x!==ex&&x.th!=='numbers'&&ageOK(x));if(a.length<3)a=agePics().filter(x=>x!==ex&&x.th!=='numbers')}return a};
-function updTimer(){const used=day().sec,left=Math.max(0,P.limit*60-used);$('tLeft').textContent=Math.ceil(left/60)+' dk kaldı';$('tBar').style.width=(left/(P.limit*60)*100)+'%'}
+// Oyun Güneşi (sure.js): çocukta rakam yok; güneş/ay süre ilerledikçe alçalır. Dakikalar yalnızca ebeveyn panelinde
+function updTimer(){const el=$('pSun');if(!el||!P)return;const used=day().sec,L=P.limit*60,ph=PlaySun.phase(used,L),moon=isCalm()||TimeOfDay.part(new Date())==='evening',k=ph+'|'+moon+'|'+Math.round(PlaySun.frac(used,L)*100);
+  if(el.dataset.k===k)return;el.dataset.k=k;el.innerHTML=PlaySun.svg(used,L,{moon});el.setAttribute('aria-label',PlaySun.label(used,L));el.dataset.ph=ph}
 
 // =============== boyama ===============
 let cur=PAL[0],pic=PICS[0];
@@ -519,11 +528,13 @@ function tapFill(r,e){const k=r.dataset.k,f=P.fills[pic.id];
 $('pUndo').onclick=()=>{const h=PH_.undo(pic.id);pUndoState();if(!h){SFX.tap();return}P.fills[pic.id]=h.f||{};P.stamps=P.stamps||{};P.stamps[pic.id]=h.s||[];save();$('done').classList.remove('on');SFX.flip();repaintPic()};
 $('pErase').onclick=()=>{setErase(!eraseOn);SFX.tap();if(eraseOn)guide('Eraser','Silgi: silmek istediğin yere dokun.')};
 function doClear(){pSnap();P.fills[pic.id]={};if(P.stamps)delete P.stamps[pic.id];save();$('done').classList.remove('on');SFX.mix();setErase(false);repaintPic()}
-// 3–4 yaş: yanlışlıkla silinmesin diye basılı tutunca (dolan halka) siler; büyükler tek dokunuşla siler, Geri al ile geri gelir
-{const c=$('clear');let t=null;const stop=()=>{clearTimeout(t);t=null;c.classList.remove('holding')};
-  c.addEventListener('pointerdown',e=>{if(!ptools().holdClear)return;c.classList.add('holding');t=setTimeout(()=>{stop();c._held=Date.now();doClear()},PaintKit.HOLD_MS)});
+// 3–4 yaş: yanlışlıkla silinmesin diye basılı tutunca (dolan halka) siler; büyükler tek dokunuşla siler, Geri al ile geri gelir.
+// Boyama ve Serbest Çiz aynı düğmeyi kullanır (holdBtn)
+function holdBtn(c,act){let t=null;const stop=()=>{clearTimeout(t);t=null;c.classList.remove('holding')};
+  c.addEventListener('pointerdown',e=>{if(!ptools().holdClear)return;c.classList.add('holding');t=setTimeout(()=>{stop();c._held=Date.now();act()},PaintKit.HOLD_MS)});
   ['pointerup','pointerleave','pointercancel'].forEach(k=>c.addEventListener(k,stop));
-  c.onclick=()=>{if(ptools().holdClear){if(Date.now()-(c._held||0)>600){SFX.tap();toast('Silmek için basılı tut');}return}doClear()}}
+  c.onclick=()=>{if(ptools().holdClear){if(Date.now()-(c._held||0)>600){SFX.tap();toast('Silmek için basılı tut');}return}act()}}
+holdBtn($('clear'),doClear);
 function finish(){
   if(!P.done.includes(pic.id))P.done.push(pic.id);day().col++;questDo('col');dayDo('art');const mysNow=afterFinish();$('dPr').textContent=praise('col');
   const mc=PAL.find(c=>c.c===P.fills[pic.id][pic.main])||cur;
@@ -648,7 +659,7 @@ function letterGame(){
 
 // ---- iz sürme motoru (harf ve çizgi çalışması) ----
 function makeTrace(host,W,shape,onOk,opt={}){
-  host.innerHTML=`<div class="trw" style="width:${W}px;height:${W}px"><canvas></canvas><canvas></canvas></div>${opt.extra||''}<div class="tools"><button class="btn" data-t="clr">Sil</button><button class="btn big" data-t="ok">Bitti</button></div>`;
+  host.innerHTML=`<div class="trw" style="width:${W}px;height:${W}px"><canvas></canvas><canvas></canvas></div>${opt.extra||''}<div class="tools"><button class="btn" data-t="clr">Sil</button><button class="btn big" data-t="ok">${opt.okLabel||'Bitti'}</button></div>`;
   const [g,ink]=host.querySelectorAll('canvas');
   const dpr=Math.min(2,window.devicePixelRatio||1),Pp=Math.round(W*dpr);
   [g,ink].forEach(c=>{c.width=Pp;c.height=Pp});
@@ -947,10 +958,10 @@ function speakGame(){
 // =============== Benim Çizimlerim: masal ve adım adım çizimlerinin galeri duvarı ===============
 const artSave=(t,d)=>{if(t)DB.put('gr|'+pid+'|'+t,JSON.stringify(d)).catch(()=>{})};
 // sanat duvarı: Adım Adım, masallar ve Serbest Çiz eserleri; ebeveyn kapısıyla düzenlenir
-const isArt=e=>!!(e.mz||e.ds||e.fd||e.ph);let awEdit=false;
-function artName(e){if(e.ph)return 'Fotoğraftan boyama';if(e.ds)return (DS_TALES[e.ds]||{}).tr||'Masal';if(e.mz){const o=MZ.find(o=>o.id===(typeof e.mz==='string'?e.mz:e.w));return o?o.tr:'Çizim'}const p=e.w&&byId(e.w);return p?p.tr:'Resmim'}
+const isArt=e=>!!(e.mz||e.ds||e.fd||e.ph||e.mx||e.ln||e.ms);let awEdit=false;
+function artName(e){if(e.ph)return 'Fotoğraftan boyama';if(e.mx)return 'Renk karışımım';if(e.ln)return 'Çizgi çalışmam';if(e.ms){const p=e.w&&byId(e.w);return p?'Masalım: '+p.tr:'Masalım'}if(e.ds)return (DS_TALES[e.ds]||{}).tr||'Masal';if(e.mz){const o=MZ.find(o=>o.id===(typeof e.mz==='string'?e.mz:e.w));return o?o.tr:'Çizim'}const p=e.w&&byId(e.w);return p?p.tr:'Resmim'}
 function renderArtWall(){const el=$('myArt');if(!el)return;const L=gnL().filter(isArt).slice(0,60);
-  el.innerHTML=(awEdit?`<div class="aw-edit"><b>Düzenleme: kaldırmak istediğiniz çizime ✕ ile dokunun</b><button class="btn sm" id="awEditDone">Bitti</button></div>`:'')+(L.length?`<div class="aw-grid">${L.map(e=>`<button class="awt${e.ds?' ds':''}" data-aw="${e.t}" aria-label="${esc(artName(e))}"><img alt=""><i aria-hidden="true">${e.ds?'📖':e.mz?'✏️':e.ph?'📷':'🎨'}</i>${awEdit?'<span class="aw-del" aria-hidden="true">✕</span>':''}</button>`).join('')}</div>`
+  el.innerHTML=(awEdit?`<div class="aw-edit"><b>Düzenleme: kaldırmak istediğiniz çizime ✕ ile dokunun</b><button class="btn sm" id="awEditDone">Bitti</button></div>`:'')+(L.length?`<div class="aw-grid">${L.map(e=>`<button class="awt${e.ds?' ds':''}" data-aw="${e.t}" aria-label="${esc(artName(e))}"><img alt=""><i aria-hidden="true">${e.ds||e.ms?'📖':e.mz?'✏️':e.ph?'📷':e.mx?'🌈':e.ln?'〰️':'🎨'}</i>${awEdit?'<span class="aw-del" aria-hidden="true">✕</span>':''}</button>`).join('')}</div>`
    :`<div class="aw-empty"><span aria-hidden="true">🖼️</span><p>Çizimlerin burada sergilenecek! Çiz, masala çiz ya da adım adım çiz.</p><div><button class="btn sm" data-awgo="mtrace">✏️ Adım adım</button><button class="btn sm" data-awgo="tales">📖 Masala çiz</button><button class="btn sm" data-awgo="draw">🎨 Serbest çiz</button></div></div>`);
   L.forEach(e=>gnImg(e).then(u=>{const im=el.querySelector(`[data-aw="${e.t}"] img`);if(im&&u)im.src=u}))}
 function artDel(t){const g=gnL().filter(z=>z.t!==+t);gnS(g);gnDrop(pid,+t);delete GN_C[+t];SFX.pop();renderArtWall()}
@@ -1065,7 +1076,7 @@ function openDraw(mode){
   const steps=mode==='steps';
   $('dwTitle').textContent=steps?'Çizim dersi':'Serbest çiz';fitTitle($('dwTitle'));
   ['stInfo','stDots','stPick','stNav','stStg','stFav'].forEach(id=>$(id).hidden=!steps);$('dwPal').classList.remove('dim');
-  $('dwLookRow').hidden=steps;$('dwLook').disabled=true;bbHide();$('dwMirror').hidden=steps;$('dwStampBtn').hidden=steps;$('dwHint').hidden=steps;$('dwStamps').classList.remove('on');
+  $('dwLookRow').hidden=steps;$('dwSave').hidden=!steps;dw.savedT=null;$('dwLook').disabled=true;bbHide();$('dwMirror').hidden=steps;$('dwStampBtn').hidden=steps;$('dwHint').hidden=steps;$('dwStamps').classList.remove('on');
   $('dwGuide').innerHTML='';
   renderDTools();
   if(steps){
@@ -1076,7 +1087,7 @@ function renderDTools(){
   $('dwPal').innerHTML=DPAL.map(c=>c==='rb'?`<button class="rb${dw.tool==='rainbow'?' sel':''}" data-c="rb" aria-label="rainbow"></button>`:`<button style="background:${c}" data-c="${c}"${dw.tool==='pen'&&dw.color===c?' class="sel"':''} aria-label="renk"></button>`).join('');
   $('dwBr').innerHTML=BRUSHES.map(b=>`<button data-br="${b.id}" class="${dw.brush===b.id&&dw.tool!=='eraser'&&dw.tool!=='stamp'?'sel':''}" aria-label="${b.tr}"><svg viewBox="0 0 24 24" fill="none" stroke="${dw.tool==='rainbow'?'#7e57c2':dw.color}" stroke-linecap="round">${BR_I[b.id]}</svg><small>${b.tr}</small></button>`).join('');
   $('dwSizes').innerHTML=SIZES.map((s,i)=>`<button data-s="${i}"${i===dw.size?' class="sel"':''} aria-label="kalınlık"><i style="width:${6+i*7}px;height:${6+i*7}px"></i></button>`).join('');
-  $('dwEraser').classList.toggle('on',dw.tool==='eraser');$('dwStampBtn').classList.toggle('on',dw.tool==='stamp');$('dwMirror').classList.toggle('on',dw.mirror>0);
+  [['dwEraser',dw.tool==='eraser'],['dwStampBtn',dw.tool==='stamp'],['dwMirror',dw.mirror>0]].forEach(([id,on])=>{const b=$(id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});$('dwTools').classList.toggle('big',ptools().big);
 }
 $('dwPal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c==='rb')FX.play('chime');else SFX.paint(b.dataset.c);
   if(b.dataset.c==='rb'){dw.tool='rainbow';say('Rainbow!')}else{dw.tool='pen';dw.color=b.dataset.c;boboCol(dw.color);const pc=PAL.find(x=>x.c===dw.color);say(pc?pc.en:'dark blue')}
@@ -1096,7 +1107,7 @@ $('dwStamps').addEventListener('click',e=>{const b=e.target.closest('button');if
 $('dwMirror').onclick=()=>{dw.mirror=(dw.mirror+1)%3;$('dwWrap').className='vis canvasw'+(dw.mirror?' m'+dw.mirror:'');SFX.tap();toast(['Ayna kapalı','Ayna: iki taraf','Ayna: dört taraf'][dw.mirror]);if(dw.mirror)say('Mirror magic!');renderDTools()};
 const pushUndo=()=>{try{dw.undo.push(dw.ctx.getImageData(0,0,dw.Pp,dw.Pp));if(dw.undo.length>8)dw.undo.shift()}catch(e){}};
 $('dwUndo').onclick=()=>{const u=dw.undo.pop();if(u){dw.ctx.putImageData(u,0,0);SFX.tap()}else SFX.no()};
-$('dwClear').onclick=()=>{pushUndo();dw.ctx.clearRect(0,0,dw.Pp,dw.Pp);SFX.tap();$('dwLook').disabled=true;bbHide()};
+holdBtn($('dwClear'),()=>{dw.savedT=null;pushUndo();dw.ctx.clearRect(0,0,dw.Pp,dw.Pp);SFX.mix();$('dwLook').disabled=true;bbHide()});
 // =============== Bobo Baksın!: çizimi cihazda inceler (bobo-bak.js), sıcak bir yorum yapar; not vermez ===============
 let bbTok=0;
 function bbHide(){bbTok++;const o=$('bbLook');if(o){o.hidden=true;o.className='bb-look';o.innerHTML=''}}
@@ -1161,13 +1172,16 @@ function dwAlive(p){const w=$('dwWrap');if(reducedMotion())return;const id=p&&p.
 // Canlanma büyüsü (canlan.js): bitirilen çizim canlanır, yıldız yağar, Bobo alkışlar; sonra kutlama
 function aliveGo(host,target,kind,cb,o={}){const st=Alive.play(host,target,Object.assign({kind,reduced:reducedMotion(),bobo:boboPainted()},o,{onEnd:cb}));if(!st){if(cb)cb();return null}
   try{FX.play('win')}catch(e){}return st}
-function saveDrawing(silent){
+function saveDrawing(silent,prev){
   const t=document.createElement('canvas');t.width=t.height=360;const x=t.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,360,360);x.drawImage($('dwC'),0,0,360,360);
   const o={fd:1};if(dw.mode==='steps'&&dw.lesson){o.w=dw.lesson;o.b=Date.now()%6;ageSig('steps')}{const a=artColors($('dwC'));if(a.cols.length)o.col=a.cols}
   if(chwPend){chwPend=false;const wk=wkNo();o.ch=wk;o.w=o.w||wkTask().w;o.b=1;P.chw=wk;giveStar(2);setTimeout(()=>toast('Haftanın görevi tamam! +2 yıldız ve rozet'),900)}
-  addDiary(t.toDataURL('image/jpeg',.72),o);if(!silent){SFX.ok();toast('Günlüğüne kaydedildi');say('Beautiful!')}
+  const T=artPut(t.toDataURL('image/jpeg',.72),o,prev);if(!silent){SFX.ok();toast('Günlüğüne kaydedildi');say('Beautiful!')}return T
 }
 $('dwSave').onclick=()=>saveDrawing(false);
+// Serbest Çiz "Bitti ✓": kutlama + Sanat Duvarı + iki kart; aynı çizim iki kez asılmaz (dw.savedT)
+$('dwDone').onclick=()=>{if($('dwLook').disabled){SFX.no();guide('Draw something first!','Önce bir şey çiz, sonra Bitti\'ye dokun.');return}
+  const t=saveDrawing(true,dw.savedT);dw.savedT=t;finishArt('free',null,null,{t,after:()=>say('Beautiful!')})};
 // adım adım
 function stepsOf(p){
   const doc=new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${p.svg}</svg>`,'image/svg+xml');const out=[];
@@ -1199,7 +1213,12 @@ $('stPrev').onclick=()=>{SFX.tap();if(dw.stage==='look')return stLook();if(dw.st
 $('stHide').onclick=()=>{dw.hide=!dw.hide;$('stHide').textContent=dw.hide?'İzi göster':'İzi gizle';renderStep(false)};
 
 // ---- renk karıştırma ----
-let mixSel=[];
+let mixSel=[];const mixSess={keys:[],t:null};
+// karışım kartı: bu oturumda bulunan renkler, "red + yellow = orange" (Sanat Duvarı'na asılır)
+function mixCardSvg(keys){const L=keys.slice(-4),W=600,rh=L.length?Math.min(130,460/L.length):130,dot=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="${rh*.3}" fill="${c}" stroke="#1d2a6b" stroke-width="5"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${W}" viewBox="0 0 ${W} ${W}"><rect width="${W}" height="${W}" fill="#fffdf5"/><text x="300" y="78" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="46" fill="#1d2a6b">My colours!</text>`+
+    L.map((k,i)=>{const [a,b]=k.split('+').map(n=>MIX_BASE.find(m=>m.en===n)),r=MIX[k],y=140+rh*.5+i*rh;return dot(90,y,a.c)+`<text x="158" y="${y+14}" font-family="sans-serif" font-weight="700" font-size="44" fill="#1d2a6b">+</text>`+dot(230,y,b.c)+`<text x="298" y="${y+14}" font-family="sans-serif" font-weight="700" font-size="44" fill="#1d2a6b">=</text>`+dot(380,y,r.c)+`<text x="${380+rh*.36}" y="${y+12}" font-family="sans-serif" font-weight="700" font-size="${Math.round(rh*.26)}" fill="#1d2a6b">${r.en}</text>`}).join('')+'</svg>'}
+$('mixDone').onclick=async()=>{if(!mixSess.keys.length){SFX.no();return}SFX.tap();try{const img=await svgJpeg(mixCardSvg(mixSess.keys),600);mixSess.t=finishArt('mix',img,{mx:1},{prev:mixSess.t,after:()=>guide('What lovely colours!','Ne güzel renkler buldun!')})}catch(e){toast('Kaydedilemedi')}};
 function renderMix(){
   $('pots').innerHTML=MIX_BASE.map((c,i)=>`<button data-i="${i}"${mixSel.includes(i)?' class="sel"':''}><i style="background:${c.c}"></i>${c.tr}</button>`).join('');
   const [a,b]=mixSel.map(i=>MIX_BASE[i]);
@@ -1215,13 +1234,21 @@ $('mixGo').onclick=()=>{if(mixSel.length<2){SFX.no();toast('Önce iki renk seç'
   const [a,b]=mixSel.map(i=>MIX_BASE[i]),key=[a.en,b.en].sort().join('+'),r=MIX[key];
   const res=$('bowl').querySelector('.res');res.style.background=r.c;$('bowl').classList.add('mix');SFX.mix();
   setTimeout(()=>{$('eq').innerHTML=`${a.en} + ${b.en} = <span style="color:${r.c==='#ffffff'?'inherit':r.c};-webkit-text-stroke:.5px #1d2a6b">${r.en}</span><small>${a.tr} + ${b.tr} = ${r.tr}</small>`;say(`${cap(a.en)} and ${b.en} make ${r.en}!`);
+    if(!mixSess.keys.includes(key))mixSess.keys.push(key);$('mixDone').hidden=false;
     if(!P.mixes.includes(key)){P.mixes.push(key);questDo('art');dayDo('art');save();if(P.mixes.length===Object.keys(MIX).length){giveStar(2);toast('Bütün renkleri buldun! +2 yıldız')}}
     $('mixFound').textContent=`Bulduğun renkler: ${P.mixes.length} / ${Object.keys(MIX).length}`},900);
   setTimeout(()=>{mixSel=[];$('eq').dataset.keep='1';renderMix()},3600);
 };
 
 // ---- çizgi çalışması ----
-let lnCur=LINES[0];
+let lnCur=LINES[0];const lnSess={shots:[],t:null};
+// çocuğun çizdiği çizgi (kılavuz + mürekkep) oturum sayfasına eklenir; sayfa Sanat Duvarı'nda tek eser olarak güncellenir
+function lnShot(l){const cs=$('lnArena').querySelectorAll('.trw canvas');if(cs.length<2)return;const c=document.createElement('canvas');c.width=c.height=280;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,280,280);cs.forEach(k=>x.drawImage(k,0,0,280,280));
+  lnSess.shots=lnSess.shots.filter(s=>s.id!==l.id).concat([{id:l.id,en:l.en,c}]).slice(-4)}
+function lnSheet(){const S=lnSess.shots,c=document.createElement('canvas');c.width=c.height=600;const x=c.getContext('2d');x.fillStyle='#fffdf5';x.fillRect(0,0,600,600);
+  const n=S.length,cell=n<=1?500:280,pos=n<=1?[[50,40]]:[[14,14],[306,14],[14,306],[306,306]];
+  S.forEach((s,i)=>{const [px,py]=pos[i];x.fillStyle='#fff';x.strokeStyle='#1d2a6b';x.lineWidth=4;x.beginPath();x.roundRect?x.roundRect(px,py,cell,cell,22):x.rect(px,py,cell,cell);x.fill();x.stroke();x.drawImage(s.c,px+6,py+6,cell-12,cell-12)});
+  return Promise.resolve(c.toDataURL('image/jpeg',.8))}
 function openLines(){show('lines');
   $('lnPick').innerHTML=LINES.map(l=>`<button data-ln="${l.id}"><svg viewBox="0 0 300 300"><path d="${l.d}" fill="none" stroke="#1d2a6b" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>${l.tr}</button>`).join('');
   startLine(lnCur)}
@@ -1229,8 +1256,8 @@ function startLine(l){
   lnCur=l;$('lnPick').querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.ln===l.id));
   $('lnQ').innerHTML=`${l.tr}<span>Yeşil noktadan başla, kesik çizginin üstünden git. · Draw a ${l.en}!</span>`;
   const A=$('lnArena'),W=Math.min(A.clientWidth-28||320,340);
-  makeTrace(A,W,pathShape(l.d),()=>{giveStar();questDo('art');dayDo('art');save();celebrate(()=>toast(praise('line')+' +1 yıldız'));
-    setTimeout(()=>{const i=LINES.indexOf(l);if(scr==='lines')startLine(LINES[(i+1)%LINES.length])},1800)},{ink:.075,cover:.5,stray:.5});
+  makeTrace(A,W,pathShape(l.d),()=>{giveStar();questDo('art');dayDo('art');save();lnShot(l);
+    lnSheet().then(img=>{lnSess.t=finishArt('lines',img,{ln:1},{prev:lnSess.t,after:()=>toast(praise('line')+' +1 yıldız')})}).catch(()=>celebrate(()=>toast(praise('line')+' +1 yıldız')))},{ink:.075,cover:.5,stray:.5,okLabel:'Bitti ✓'});
   setTimeout(()=>guide('',`${l.tr} çiz. Yeşil noktadan başla.`,`Draw a ${l.en}!`),200);
 }
 $('lnPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SFX.tap();startLine(LINES.find(l=>l.id===b.dataset.ln))});
@@ -1444,11 +1471,11 @@ function msFill(p){return P.fills[p.id]&&Object.keys(P.fills[p.id]).length?P.fil
 function msTell(){ageSig('mystory');const [a,b,c]=ms.pick.map(byId),L=msLines(a,b,c);let i=0;const tok=ms.tok=(ms.tok||0)+1;const box=$('msBody');
   const step=()=>{if(!ms||ms.tok!==tok||scr!=='mystory')return;const [en,tr,ps]=L[i];
     box.innerHTML=`<div class="ms-scene">${ps.map(p=>`<span data-ms="${p.id}">${svgOf(p)}</span>`).join('')}</div><p class="ms-en" lang="en">${esc(en)}</p><p class="ms-tr">${esc(tr)}</p><p class="small" style="text-align:center">${i+1} / ${L.length}</p>
-      <div class="tools">${i<L.length-1?'<button class="btn big" id="msNext">Sonra ▸</button>':'<button class="btn big" id="msSave">Günlüğüme ekle</button><button class="btn" id="msAgain">Yeni masal</button>'}</div>`;
+      <div class="tools">${i<L.length-1?'<button class="btn big" id="msNext">Sonra ▸</button>':'<button class="btn big" id="msSave">Bitti ✓</button><button class="btn" id="msAgain">Yeni masal</button>'}</div>`;
     box.querySelectorAll('[data-ms]').forEach(e=>paintWith(e,msFill(byId(e.dataset.ms))));
     if(VS.mode==='en')say(en);else guide(en,tr);
     const n=$('msNext');if(n)n.onclick=()=>{SFX.tap();i++;step()};
-    const sv=$('msSave');if(sv)sv.onclick=async()=>{sv.disabled=true;try{const img=await msImage([a,b,c]);addDiary(img,{w:a.id});P.msd=P.msd||0;P.msd++;save();SFX.win();toast('Masalın günlüğüne eklendi!');guide('What a great story!','Ne güzel bir masal!')}catch(e){toast('Kaydedilemedi')}};
+    const sv=$('msSave');if(sv)sv.onclick=async()=>{sv.disabled=true;try{const img=await msImage([a,b,c]);P.msd=P.msd||0;P.msd++;save();finishArt('story',img,{w:a.id,ms:1},{after:()=>guide('What a great story!','Ne güzel bir masal!')})}catch(e){toast('Kaydedilemedi')}};
     const ag=$('msAgain');if(ag)ag.onclick=()=>{SFX.tap();openMyStory()}};
   step()}
 async function msImage(ps){const W=720,H=720,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fffdf5';x.fillRect(0,0,W,H);
@@ -1468,7 +1495,7 @@ const togN=()=>Ozet.together(P&&P.tg,wkKey());
 const TOGL={talk:['💬','Birlikte Konuşun'],guess:['✏️','Çiz, Tahmin Et']};
 function renderHl(){const el=$('pHl');if(!el||!P)return;const r=weekReport(),G={};Object.entries(GDEF).forEach(([k,v])=>{G[k]={tr:v.tr}});
   const h=Ozet.highlights({days:weekRange(0),gdef:G,words:r.words.filter(id=>{const p=byId(id);return p&&p.th!=='numbers'}),together:togN(),name:(prof()||{}).name||'Çocuğunuz'}),alt=h.suggest==='talk'?'guess':'talk';
-  el.innerHTML=`<div class="hl-m"><h3>Bu hafta öne çıkanlar</h3><p class="hl-l">${esc(h.line)}</p>${h.top?`<div class="hl-top"><span aria-hidden="true">${h.top.ic}</span><b>${esc(h.top.t)}</b></div>`:''}${h.words.length?`<div class="hl-w" aria-label="Yeni kelimeler">${h.words.map(id=>{const p=byId(id);return `<button data-hw="${id}" aria-label="${esc(p.en)}: dinle">${svgOf(p)}<b lang="en">${esc(p.en)}</b></button>`}).join('')}</div>`:''}${h.tg?`<p class="hl-tg">👪 ${esc(h.tg)}</p>`:''}</div>
+  el.innerHTML=`<div class="hl-m"><h3>Bu hafta öne çıkanlar</h3><p class="hl-l">${esc(h.line)}</p>${h.top?`<div class="hl-top"><span aria-hidden="true">${h.top.ic}</span><b>${esc(h.top.t)}</b></div>`:''}${h.words.length?`<div class="hl-w" aria-label="Yeni kelimeler">${h.words.map(id=>{const p=byId(id);return `<button data-hw="${id}" aria-label="${esc(p.en)}: dinle">${svgOf(p)}<b lang="en">${esc(p.en)}</b></button>`}).join('')}</div>`:''}${h.tg?`<p class="hl-tg">👪 ${esc(h.tg)}</p>`:''}${(()=>{const m=PlaySun.minutes(day().sec,P.limit*60);return `<p class="hl-min" id="hlMin">⏱ Bugün ${m.used} dk oynandı · ${m.left} dk kaldı <small>(günlük sınır ${m.limit} dk; çocuk bunu rakamla değil batan güneşle görür)</small></p>`})()}</div>
    <div class="hl-go"><button class="btn big" id="hlGo" data-tg="${h.suggest}"><span aria-hidden="true">${TOGL[h.suggest][0]}</span><span class="hl-gt">Bugün birlikte 2 dakika<small>${TOGL[h.suggest][1]}</small></span></button><button class="link" id="hlAlt" data-tg="${alt}">ya da ${TOGL[alt][1]}</button></div>`;
   el.querySelectorAll('[data-hw]').forEach(b=>paintC(b,byId(b.dataset.hw)))}
 $('pHl').addEventListener('click',e=>{const w=e.target.closest('[data-hw]');if(w){sayWord(byId(w.dataset.hw));return}const b=e.target.closest('[data-tg]');if(!b)return;SFX.tap();togStart(b.dataset.tg)});
@@ -1543,7 +1570,7 @@ setInterval(()=>{
   const left=P.limit*60-day().sec;
   if(left<=120&&left>0&&!day().warn){day().warn=true;warnNow()}
   save();
-  if(scr==='home')updTimer();
+  if(scr==='home'||scr==='journey')updTimer();
   applyCalm();
   if(isNight()){show('night');return}
   if(overLimit()){const d=day();
@@ -1606,7 +1633,7 @@ $('ageBar').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 function isNight(){if(!P||!P.bed)return false;if(P.bedSkip&&Date.now()<P.bedSkip)return false;const [h,m]=P.bed.split(':').map(Number),b=h*60+m,n=nowMin();return n>=b||n<7*60}
 let warnT=0;
-function warnNow(){setAv($('warnAv'),prof().av);$('warn').classList.add('on');[784,659].forEach((f,i)=>tone(f,i*.2,.3,'sine',.12));setTimeout(()=>guide('Two more minutes! Finish your picture.','İki dakika kaldı! Son resmini bitir.'),500);clearTimeout(warnT);warnT=setTimeout(()=>$('warn').classList.remove('on'),6000)}
+function warnNow(){setAv($('warnAv'),prof().av);$('warn').classList.add('on');[784,659].forEach((f,i)=>tone(f,i*.2,.3,'sine',.12));setTimeout(()=>guide('The sun is setting. Finish your picture.','Güneş batıyor! Son resmini bitirelim.'),500);clearTimeout(warnT);warnT=setTimeout(()=>$('warn').classList.remove('on'),6000)}
 $('warn').onclick=()=>$('warn').classList.remove('on');
 function missionToday(){let h=0;for(const ch of dk()+pid)h=(h*31+ch.charCodeAt(0))%9973;return MISSIONS[h%MISSIONS.length]}
 function renderStop(){
@@ -3416,7 +3443,7 @@ function renderJourney(){if(!P)return;applyAgeLook();renderDayQ();JR.back=false;
   M.classList.toggle('fin',cur<0);JR.scroll=true;
   requestAnimationFrame(jrLayout);
   // ana sayfanın günlük parçaları (maskotun sözü, görevler, süre) yolculukta da görünür
-  $('jrBud').append($('buddy'));$('jrDay').append($('forYou'),$('quest'),$('tLeft').closest('.timer'));
+  $('jrBud').append($('buddy'));$('jrDay').append($('forYou'),$('quest'),$('pSun'));
   try{renderQuest();updTimer();hwTake();renderBuddy();renderForYou()}catch(e){}
   renderPlanAsk();try{renderWorld()}catch(e){}
   // öğretmenin ödevi varsa yolculukta da görünsün
@@ -3626,6 +3653,33 @@ function gnDrop(id,t){DB.del('gi|'+id+'|'+t).catch(()=>{});DB.del('gr|'+id+'|'+t
 function gnPurge(id){DB.keys().then(ks=>(ks||[]).filter(k=>typeof k==='string'&&(k.startsWith('gi|'+id+'|')||k.startsWith('gn|'+id+'|')||k.startsWith('gr|'+id+'|'))).forEach(k=>DB.del(k).catch(()=>{}))).catch(()=>{})}
 // eski kayıtlar resmi telefon hafızasında (localStorage) tutuyordu: IndexedDB'ye taşı
 function gnMig(){const g=gnL();g.filter(x=>x.img&&x.t).forEach(x=>{const im=x.img,me=pid;DB.put('gi|'+me+'|'+x.t,im).then(()=>{if(me!==pid)return;const h=gnL(),y=h.find(z=>z.t===x.t);if(y&&y.img){GN_C[y.t]=y.img;delete y.img;gnS(h)}}).catch(()=>{})})}
+// ---- Bitti ✓ döngüsü: emeği kutla, Sanat Duvarı'na as, sonra iki resimli kart (yol.js) ----
+function artPut(img,meta,prev){if(prev&&gnL().some(z=>z.t===prev)){gnS(gnL().filter(z=>z.t!==prev));gnDrop(pid,prev);delete GN_C[prev]}return addDiary(img,meta||{})}
+function finishArt(kind,img,meta,o={}){const t=o.t||artPut(img,meta,o.prev);SFX.ok();toast('Sanat Duvarına asıldı! ★');
+  celebrate(()=>{try{if(o.after)o.after()}catch(e){}setTimeout(()=>nextCards(kind),reducedMotion()?200:700)});return t}
+function svgJpeg(svg,px){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=px;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,px,px);x.drawImage(im,0,0,px,px);res(c.toDataURL('image/jpeg',.85))};im.onerror=rej;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
+function nextCards(kind){const N=Yol.next(kind);if(!N||!KIDS.includes(scr))return;const box=$('jrBox');
+  box.innerHTML=`<div class="nx-g">${['again','idea'].map(w=>{const c=N[w];return `<button class="nx-c nx-${w}" data-nx="${c.k}" aria-label="${esc(c.tr)}"><span class="nx-i" data-ic="${c.ic}">${svgOf(byId(c.ic)||PICS[0])}</span><b>${esc(c.tr)}</b>${w==='idea'?`<i class="nx-bb" aria-hidden="true">${boboHtml()}</i>`:'<i class="nx-re" aria-hidden="true">↻</i>'}</button>`}).join('')}</div><button class="round nx-x" id="nxX" aria-label="Kapat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
+  box.querySelectorAll('.nx-i').forEach(e=>paintWith(e,defaultFill(byId(e.dataset.ic)||PICS[0])));box.querySelectorAll('.nx-bb').forEach(e=>paintWith(e,defaultFill(byId('bear')||PICS[0])));
+  box.dataset.k='next';box.dataset.nk=kind;$('jrDlg').classList.add('on');guide(N.idea.en,'Bir daha mı, yoksa Bobo\'nun önerisi mi?')}
+function nextGo(k,from){$('jrDlg').classList.remove('on');SFX.tap();
+  if(k==='mix'){mixSel=[];show('mix');renderMix()}else if(k==='lines'){const i=LINES.indexOf(lnCur);if(scr==='lines')startLine(LINES[(i+1)%LINES.length]);else openLines()}
+  else if(k==='story')openMyStory();else if(k==='free')openDraw('free');else if(k==='tales')show('tales',{tab:1});else if(k==='color')show('home',{tab:1})}
+$('jrBox').addEventListener('click',e=>{const box=$('jrBox');if(box.dataset.k!=='next')return;const c=e.target.closest('[data-nx]');if(c){box.dataset.k='';nextGo(c.dataset.nx,box.dataset.nk);return}
+  if(e.target.closest('#nxX')){box.dataset.k='';$('jrDlg').classList.remove('on');SFX.tap();if(box.dataset.nk==='lines'&&scr==='lines'){const i=LINES.indexOf(lnCur);startLine(LINES[(i+1)%LINES.length])}}});
+// ---- Bobo'nun İşaret Parmağı: yaratıcı ekranlarda 12 sn dokunulmazsa sıradaki mantıklı düğme nazikçe parlar (yol.js) ----
+const IDLE={t:null,on:false};
+function idleState(){const s={screen:scr};
+  if(scr==='color'){s.done=$('done').classList.contains('on');s.filled=!!(pic&&P.fills[pic.id]&&Object.keys(P.fills[pic.id]).length)}
+  else if(scr==='draw'){s.steps=dw.mode==='steps';s.ink=!$('dwLook').disabled}
+  else if(scr==='mix'){s.sel=mixSel.length;s.result=!$('mixDone').hidden}
+  else if(scr==='mystory'){s.next=!!$('msNext');s.save=!!$('msSave')}return s}
+function idleFire(){IDLE.t=null;if(!P||document.visibilityState!=='visible'||document.querySelector('.modal.on,#cele.on'))return idleArm();
+  const sel=Yol.idleTarget(idleState());if(!sel)return idleArm();const el=[...document.querySelectorAll('.scr.on '+sel)].find(e=>e.offsetParent&&!e.disabled);if(!el)return idleArm();
+  IDLE.on=true;Gentle.glow(el,{bobo:boboHtml()});const bb=el.querySelector('.gl-bb');if(bb)paintWith(bb,defaultFill(byId('bear')||PICS[0]));el.classList.add('idle-pt')}
+function idleArm(){clearTimeout(IDLE.t);IDLE.t=setTimeout(idleFire,Yol.IDLE_MS)}
+function idleReset(){if(IDLE.on){IDLE.on=false;document.querySelectorAll('.idle-pt').forEach(e=>{e.classList.remove('idle-pt');Gentle.unglow(e.parentElement||document.body)})}idleArm()}
+['pointerdown','keydown'].forEach(k=>document.addEventListener(k,idleReset,true));idleArm();
 function addDiary(img,o={}){const g=gnL(),t=Date.now(),me=pid;GN_C[t]=img;g.unshift(Object.assign({d:dk(),t},o));
   DB.put(gnKey(t),img).catch(()=>{const h=S.get('g_'+me,[]),y=h.find(z=>z.t===t);if(y){y.img=img;S.set('g_'+me,h)}});
   while(g.length>GN_MAX){const r=g.pop();gnDrop(pid,r.t)}

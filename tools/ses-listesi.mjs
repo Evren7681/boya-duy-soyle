@@ -136,6 +136,9 @@ SRC = 'bobo';
 { const c = { window: {}, console }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'sir.js'), 'utf8'), c);
   for (const it of c.window.Secret.ITEMS) add('en', it.en);
   for (let n = 1; n <= c.window.Secret.ITEMS.length; n++) both(`You found ${n}!`, `${n} sır buldun!`); }
+// Bitti sonrası iki kart: Bobo'nun önerisi (yol.js)
+{ const c = { window: {}, console }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'yol.js'), 'utf8'), c);
+  for (const n of Object.values(c.window.Yol.NEXT)) both(n.idea.en, "Bir daha mı, yoksa Bobo'nun önerisi mi?"); }
 SRC = 'guide';
 both('Mystery picture!', 'Merhaba! Günün gizemli resmi açıldı!');
 

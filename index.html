@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-15.44">
+<meta name="bds-build" content="2026-12-15.45">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -149,11 +149,11 @@
   <div class="foryou" id="forYou" hidden></div>
   <div class="quest" id="quest"></div>
   <div class="inst pwa-only" id="inst" hidden><span>Uygulamayı telefona yükle</span><button class="btn sm" id="instGo">Yükle</button><button class="link" id="instX" aria-label="Kapat">Sonra</button></div>
-  <div class="timer"><span id="tLeft">15 dk kaldı</span><div class="bar"><i id="tBar" style="width:100%"></i></div></div>
+  <div class="psun" id="pSun" role="img" aria-label="Oyun güneşi yüksekte"></div>
   <div class="search"><input id="picQ" type="search" placeholder="Resim ara: kedi, araba, doktor, pizza…" aria-label="Resim ara" autocomplete="off"></div>
   <div class="groups" id="groups"></div>
   <div class="tabs subtabs" id="tabs"></div>
-  <p class="small" id="picNone" hidden style="text-align:center">Bu isimde bir resim yok. Başka bir kelime deneyin.</p>
+  <div class="sug" id="picSug" hidden><span class="sug-b" id="sugBobo" aria-hidden="true"></span><div class="sug-g" id="sugG" role="group" aria-label="Bobo'nun önerileri"></div></div>
   <div class="grid" id="grid"></div>
   <p class="note"><span id="ver"></span></p>
 </section>
@@ -255,17 +255,17 @@
   <div class="dots" id="stDots" hidden></div>
   <div class="chips pick" id="stPick" hidden></div>
   <div class="vis canvasw" id="dwWrap"><div class="guide" id="dwGuide"></div><canvas id="dwC"></canvas><i class="mline v"></i><i class="mline h"></i><div class="bb-look" id="bbLook" hidden></div></div>
-  <div class="tools bb-row" id="dwLookRow" hidden><button class="btn big bb-go" id="dwLook" disabled aria-label="Bobo baksın"><i aria-hidden="true">👀</i><span>Bobo Baksın!</span></button></div>
+  <div class="tools bb-row" id="dwLookRow" hidden><button class="btn big bb-go" id="dwLook" disabled aria-label="Bobo baksın"><i aria-hidden="true">👀</i><span>Bobo Baksın!</span></button><button class="btn big" id="dwDone">Bitti ✓</button></div>
   <div class="tools" id="stNav" hidden><button class="btn" id="stPrev">◂ Geri</button><button class="btn" id="stHide">İzi gizle</button><button class="btn big" id="stNext">İleri ▸</button></div>
   <div class="dbr" id="dwBr" role="group" aria-label="Fırça"></div>
   <div class="dpal" id="dwPal"></div>
-  <div class="dtools">
-    <div class="sizes" id="dwSizes"></div>
-    <button class="round" id="dwEraser" aria-label="Silgi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 16l9-9 7 7-6 6H8z"/><path d="M9 11l7 7"/></svg></button>
-    <button class="round" id="dwStampBtn" aria-label="Damga"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></button>
-    <button class="round" id="dwMirror" aria-label="Ayna modu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3v18" stroke-dasharray="2 3"/><path d="M9 7L4 17h5zM15 7l5 10h-5z"/></svg></button>
-    <button class="round" id="dwUndo" aria-label="Geri al"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
-    <button class="round" id="dwClear" aria-label="Temizle"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
+  <div class="dtools"><div class="sizes" id="dwSizes"></div></div>
+  <div class="ptools dwtools" id="dwTools" role="group" aria-label="Çizim araçları">
+    <button class="pt" id="dwUndo" aria-label="Geri al"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><b>Geri al</b></button>
+    <button class="pt" id="dwEraser" aria-label="Silgi" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 16l9-9 7 7-6 6H8z"/><path d="M9 11l7 7"/></svg><b>Silgi</b></button>
+    <button class="pt" id="dwStampBtn" aria-label="Damga" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><b>Damga</b></button>
+    <button class="pt" id="dwMirror" aria-label="Ayna modu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3v18" stroke-dasharray="2 3"/><path d="M9 7L4 17h5zM15 7l5 10h-5z"/></svg><b>Ayna</b></button>
+    <button class="pt pt-clear" id="dwClear" aria-label="Baştan çiz"><i class="pt-hold" aria-hidden="true"></i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg><b>Baştan</b></button>
   </div>
   <div class="stamps" id="dwStamps"></div>
   <p class="small" style="text-align:center" id="dwHint">Ayna düğmesi: kapalı → iki taraf → dört taraf</p>
@@ -280,7 +280,7 @@
   <div class="pots" id="pots"></div>
   <div class="bowl" id="bowl"><i class="a"></i><i class="b"></i><i class="res"></i></div>
   <div class="eq" id="eq"></div>
-  <div class="tools"><button class="btn big" id="mixGo">Karıştır!</button></div>
+  <div class="tools"><button class="btn big" id="mixGo">Karıştır!</button><button class="btn big" id="mixDone" hidden>Bitti ✓</button></div>
   <p class="small" style="text-align:center" id="mixFound"></p>
 </section>
 
@@ -804,7 +804,7 @@
   <p class="small" lang="en" id="rsEn"></p>
   <div class="tools"><button class="btn big" id="rsOk" disabled>20 saniye</button></div>
 </div></div>
-<div class="warn" id="warn"><div class="wav" id="warnAv"></div><div><b>2 dakika kaldı!</b><span>Son resmini bitir, sonra vedalaşacağız.</span></div></div>
+<div class="warn" id="warn"><div class="wav" id="warnAv"></div><div><b>Güneş batıyor!</b><span>Son resmini bitir, sonra vedalaşacağız.</span></div></div>
 <div class="modal" id="legal"><div class="box" style="text-align:left">
   <h2>Gizlilik ve veriler</h2>
   <div class="legal-t">
@@ -841,6 +841,8 @@
 <script src="zaman.js"></script>
 <script src="damga.js"></script>
 <script src="sir.js"></script>
+<script src="sure.js"></script>
+<script src="yol.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

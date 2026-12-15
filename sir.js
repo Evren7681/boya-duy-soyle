@@ -19,7 +19,8 @@
     {id:'owl',en:'owl',tr:'baykuş',when:'evening',a:'hop',svg:`<path d="M5 6l3 3h8l3-3v11a7 6 0 0 1-14 0z" fill="#a1887f" ${S}/><circle cx="9" cy="12" r="2.6" fill="#fff" ${S}/><circle cx="15" cy="12" r="2.6" fill="#fff" ${S}/><circle cx="9" cy="12" r="1" fill="#1d2a6b"/><circle cx="15" cy="12" r="1" fill="#1d2a6b"/><path d="M11 15l1 1.5 1-1.5z" fill="#ffb300" ${S}/>`}
   ];
   // bölge resimlerinde saklanma yerleri (harita kartı çizimi: viewBox 0 18 180 112); sol alt köşe "benim izim" için boş bırakılır
-  const SLOTS={tales:[[150,94],[112,60],[160,46]],home:[[150,96],[120,46],[164,70]],values:[[150,98],[122,52],[72,40]],games:[[128,112],[164,56],[66,50]]};
+  // yerler kartın orta noktasından (dokunma merkezi) uzakta: üst bant ya da sağ kenar
+  const SLOTS={tales:[[164,84],[112,50],[160,40]],home:[[166,84],[120,40],[164,62]],values:[[164,86],[122,46],[72,38]],games:[[166,84],[164,52],[66,44]]};
   const REGIONS=Object.keys(SLOTS);
   const hash=str=>{let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
   const fits=(it,tod)=>it.when==='any'||it.when===tod;
@@ -34,7 +35,7 @@
   function svg(id){const it=byId(id);return it?`<svg viewBox="0 0 24 24" aria-hidden="true">${it.svg}</svg>`:''}
   const WHEN_TR={any:'',morning:'Sabah görünür',day:'Gündüz görünür',evening:'Akşam görünür'};
   // dünün izi: dünkü son eser; çizim/masal yoksa dün boyanan son resim
-  function mark(entries,yKey,yDay){const e=(entries||[]).find(z=>z&&z.d===yKey&&(z.fd||z.mz||z.ds||z.ph));
+  function mark(entries,yKey,yDay){const e=(entries||[]).find(z=>z&&z.d===yKey&&(z.fd||z.mz||z.ds||z.ph||z.mx||z.ln||z.ms));
     if(e)return {kind:'art',t:e.t,region:e.ds?'tales':'home'};
     const pics=(yDay&&yDay.pics)||[];if(pics.length)return {kind:'pic',id:pics[pics.length-1],region:'home'};return null}
   window.Secret={ITEMS,SLOTS,REGIONS,today,jarAdd,byId,svg,WHEN_TR,mark,hash};

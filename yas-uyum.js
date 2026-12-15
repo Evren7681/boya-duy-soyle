@@ -8,8 +8,8 @@
   const GRID=['.search','#groups','#tabs','#picNone','#grid'];
   const LAYOUT={
     home:{anchor:'.note',
-      mini:{order:['#kidSw','.seg2','#ageBar','#ageShelf','#buddy','#hwCard',...GRID,'#boboNew','#forYou'],fold:['#ageWorld','.duo','#toGames','#quest','#inst','.timer']},
-      big:{order:['#kidSw','.seg2','#ageBar','#ageWorld','#ageShelf','#buddy','#hwCard','#boboNew','.duo','#toGames','#forYou','#quest','#inst','.timer',...GRID],fold:[]}},
+      mini:{order:['#kidSw','.seg2','#ageBar','#ageShelf','#buddy','#hwCard',...GRID,'#boboNew','#forYou'],fold:['#ageWorld','.duo','#toGames','#quest','#inst','#pSun']},
+      big:{order:['#kidSw','.seg2','#ageBar','#ageWorld','#ageShelf','#buddy','#hwCard','#boboNew','.duo','#toGames','#forYou','#quest','#inst','#pSun',...GRID],fold:[]}},
     tales:{anchor:':scope > p.small:last-of-type',
       mini:{order:['.seg2','#taleList','#boboStrip','.ds-shelf','.ds-cards','#taleCats'],fold:[]},
       big:{order:['.seg2','.ds-shelf','.ds-cards','#taleCats','#boboStrip','#taleList'],fold:[]}}};
