@@ -2306,7 +2306,7 @@ html[data-motion="r"] .wz-friends button.sel{animation:none}@media (prefers-redu
 .wmap[data-tod=morning]{background:linear-gradient(180deg,#b9e0ff 0%,#ffe1bd 45%,#fff3e0 100%)}
 .wmap[data-tod=day]{background:linear-gradient(180deg,#d9f1ff 0%,#eef9ff 100%)}
 .wmap[data-tod=evening]{background:linear-gradient(180deg,#2f3a7a 0%,#6c5fa8 45%,#f4a37f 100%)}
-.wmap .tod-sky{position:absolute;left:0;top:0;width:100%;height:34px;pointer-events:none;z-index:0}
+.wmap .tod-sky{position:absolute;left:0;top:0;width:100%;height:50px;pointer-events:none;z-index:0}
 .wmap .wm-row{z-index:1}
 .wmap[data-tod=morning] .wm-p{background:linear-gradient(color-mix(in srgb,var(--sky) 78%,#ffe0b8) 60%,light-dark(#fff,#2a2e60) 60%)}
 .wmap[data-tod=evening] .wm-p{background:linear-gradient(color-mix(in srgb,var(--sky) 72%,#ffc9a3) 60%,light-dark(#fff,#2a2e60) 60%);box-shadow:0 5px 0 #1d2a6b,0 0 18px rgba(255,214,150,.25)}
@@ -2318,3 +2318,60 @@ html[data-motion="r"] .wz-friends button.sel{animation:none}@media (prefers-redu
 @keyframes todGlow{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
 .tod-ff{transform-box:fill-box}
 .aw-dl{display:block;margin:6px auto 0;font-size:14px;opacity:.8}
+
+/* ===== Sihirli Damgalar ===== */
+#page{position:relative}
+#page .stp-layer{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);pointer-events:none;overflow:visible}
+#page.stamping{cursor:copy}
+.stp{transform-box:fill-box}
+.stp-new{animation:stpIn .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes stpIn{0%{opacity:0;scale:.2}100%{opacity:1;scale:1}}
+.stp-lbl{position:absolute;z-index:5;transform:translate(-50%,-150%);pointer-events:none;background:#fff;color:#1d2a6b;font-weight:700;font-size:20px;padding:2px 12px;border-radius:999px;box-shadow:0 3px 0 #1d2a6b;animation:stpLbl 1.3s ease forwards;white-space:nowrap}
+@keyframes stpLbl{0%{opacity:0;margin-top:8px}15%{opacity:1;margin-top:0}75%{opacity:1}100%{opacity:0;margin-top:-10px}}
+.stp-pop{position:absolute;z-index:4;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:4px solid #ffd54f;pointer-events:none;animation:stpRing .5s ease-out forwards}
+@keyframes stpRing{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.3);opacity:0}}
+.stp-tray{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none}
+.stp-tray[hidden]{display:none}
+.stp-tray button{flex:none;width:54px;height:54px;padding:4px;border-radius:14px;background:var(--card);box-shadow:0 3px 0 var(--line);border:0}
+.stp-tray button svg{width:100%;height:100%}
+.stp-tray button.sel{box-shadow:0 0 0 3px var(--acc),0 3px 0 var(--line)}
+.stp-tray.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stp-tray.big button{width:100%;height:auto;aspect-ratio:1;max-height:76px}
+#dwWrap{position:relative}
+.stamps.big{display:none}.stamps.big.on{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stamps.big button{width:100%;height:auto;aspect-ratio:1}
+.stamps .stp-more{width:auto;padding:0 14px;font-weight:700;color:var(--ink)}
+
+/* ===== Mini Sır, Keşif Kavanozu, benim izim ===== */
+.wm-sec{position:absolute;left:0;top:0;z-index:2;width:44px;height:44px;padding:11px;border:0;background:transparent;box-shadow:none;cursor:pointer;min-height:0}
+.wm-sec.big{width:52px;height:52px;padding:14px}
+.wm-sec svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 1px 0 rgba(29,42,107,.25));animation:secTw 5s ease-in-out infinite}
+@keyframes secTw{0%,82%,100%{transform:scale(1)}88%{transform:scale(1.22)}94%{transform:scale(.95)}}
+.wm-sec.found svg{animation:secHop .9s cubic-bezier(.3,1.6,.5,1) forwards}
+.wm-sec.sec-fly.found svg{animation:secFly 1.4s ease-in forwards}
+.wm-sec.sec-glow.found svg{animation:secGlow 1.2s ease forwards}
+@keyframes secHop{0%{transform:scale(1)}30%{transform:translateY(-22px) scale(1.8)}60%{transform:translateY(0) scale(1.6)}100%{transform:translateY(-6px) scale(1.7)}}
+@keyframes secFly{0%{transform:scale(1)}30%{transform:scale(1.8)}100%{transform:translate(40px,-60px) scale(1.4);opacity:.2}}
+@keyframes secGlow{0%{transform:scale(1);filter:none}50%{transform:scale(2);filter:drop-shadow(0 0 10px #ffd54f)}100%{transform:scale(1.7);filter:drop-shadow(0 0 6px #ffd54f)}}
+.wm-sec-l{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:#fff;color:#1d2a6b;font-weight:700;font-size:16px;padding:2px 10px;border-radius:999px;box-shadow:0 3px 0 #1d2a6b;white-space:nowrap;animation:stpLbl 1.8s ease forwards}
+.wm-jar{position:absolute;left:10px;top:2px;z-index:3;display:flex;align-items:center;gap:3px;height:48px;min-width:64px;padding:0 12px 0 8px;border:0;border-radius:999px;background:rgba(255,255,255,.85);color:#1d2a6b;box-shadow:0 2px 0 rgba(29,42,107,.3);min-height:0;cursor:pointer}
+.wm-jar svg{width:28px;height:34px}
+.wm-jar b{font-size:17px}
+.wm-jar.pop{animation:rbPop .6s cubic-bezier(.3,1.8,.5,1)}
+.wm-jar.full{box-shadow:0 0 0 3px #ffd54f,0 2px 0 rgba(29,42,107,.3)}
+.wm-mark{position:absolute;left:var(--mkx,84px);top:5px;z-index:3;width:60px;height:44px;min-height:0;padding:3px;border:2px solid #fff;border-radius:6px;background:#fff;box-shadow:0 2px 0 rgba(29,42,107,.35);rotate:-5deg;cursor:pointer}
+.wm-mark::before{content:'';position:absolute;left:50%;top:-5px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#e53935;border:1.5px solid #fff}
+.wm-mark .wm-mk-in{display:block;width:100%;height:100%;overflow:hidden;border-radius:4px;background:#fff}
+.wm-mark img,.wm-mark svg{width:100%;height:100%;object-fit:cover;display:block}
+.jar-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;margin:10px 0}
+.jar-g button,.jar-q{display:grid;justify-items:center;align-content:center;gap:2px;aspect-ratio:1;border-radius:16px;background:#fff;box-shadow:0 3px 0 rgba(29,42,107,.25);padding:6px;min-height:0;border:0}
+.jar-g button svg{width:40px;height:40px}
+.jar-g button b{font-size:12px;color:#1d2a6b}
+.jar-q{background:#eef1fb;color:#8a93c8;font-size:26px;font-weight:700}
+.jar-q small{font-size:10px;font-weight:700;color:#5a63a0}
+.mk-pop{display:grid;place-items:center}.mk-pop img,.mk-pop svg{width:min(70vw,300px);height:auto;border-radius:16px}
+/* gökyüzü şeridi: kavanoz ve dünkü resim 48px dokunma alanıyla şeritte durur, kartlara taşmaz */
+.wmap[data-tod]{padding-top:52px}
+.wm-sec,html.kid .scr .wm-sec{width:48px;height:48px;padding:12px;min-width:0}
+.wm-sec.big,html.kid .scr .wm-sec.big{width:52px;height:52px;padding:13px}
+@media (max-width:480px){#pTools .pt{flex-direction:column;gap:2px;padding:6px 4px;min-height:56px}#pTools .pt b{font-size:13px;line-height:1.1;white-space:nowrap}}

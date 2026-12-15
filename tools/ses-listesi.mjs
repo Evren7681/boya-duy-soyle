@@ -129,6 +129,13 @@ SRC = 'bobo';
 // günün saati karşılamaları: zaman.js
 { const c = { window: {}, console }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'zaman.js'), 'utf8'), c);
   for (const k of ['morning', 'evening']) { const g = c.window.TimeOfDay.PARTS[k]; both(g.en, g.tr); } }
+// Sihirli Damgalar: basınca İngilizce adı söylenir (damga.js)
+{ const c = { window: {}, console }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'damga.js'), 'utf8'), c);
+  for (const d of c.window.Damga.STAMPS) add('en', d.en); }
+// Bugünün Mini Sırrı + Keşif Kavanozu: sir.js nesne adları ve kavanoz sayısı
+{ const c = { window: {}, console }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'sir.js'), 'utf8'), c);
+  for (const it of c.window.Secret.ITEMS) add('en', it.en);
+  for (let n = 1; n <= c.window.Secret.ITEMS.length; n++) both(`You found ${n}!`, `${n} sır buldun!`); }
 SRC = 'guide';
 both('Mystery picture!', 'Merhaba! Günün gizemli resmi açıldı!');
 

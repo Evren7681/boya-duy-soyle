@@ -457,7 +457,7 @@ function openPic(id){
   show('color');setErase(false);renderPal();$('mcPanel').hidden=true;renderWordStrip(pic);picPos();pUndoState();$('pDock').classList.toggle('big',ptools().big);
   if(paintMode()==='tap'){$('page').innerHTML=svgOf(pic);paint($('page'),pic);$('paintHint').textContent='Bir renk seç, boyamak istediğin yere dokun.'}
   else{setupFinger();$('paintHint').textContent=paintMode()==='finger'?'Parmağınla içini boya! Çizgilerin dışına taşmaz.':'Parmağınla boya ya da hızlıca dokun, içi dolsun!'}
-  SFX.tap();sayWord(pic);
+  setStamp(false);renderStamps();SFX.tap();sayWord(pic);
 }
 // ---- palet + kendi rengini yap ----
 const hex2rgb=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
@@ -473,7 +473,7 @@ function renderPal(){const my=(P&&P.myColors)||[];
 $('pal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='mcAdd'){SFX.tap();$('mcPanel').hidden=!$('mcPanel').hidden;mcUpd();return}
   if(b.dataset.mc!==undefined){const c=P.myColors[+b.dataset.mc];cur=Object.assign({c,mine:1},mixName(c))}else cur=PAL[+b.dataset.i];boboCol(cur&&cur.c);
-  setErase(false);SFX.paint(cur.c);$('pal').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));$('cname').innerHTML=`<b>${cur.en}</b> · ${cur.tr}`;if(cur.mine)say(cur.en);else sayColor(cur)});
+  setErase(false);if(stampOn)renderStampTray();SFX.paint(cur.c);$('pal').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));$('cname').innerHTML=`<b>${cur.en}</b> · ${cur.tr}`;if(cur.mine)say(cur.en);else sayColor(cur)});
 const mcUpd=()=>{const h=+$('mcH').value,l=+$('mcL').value,c=hsl2hex(h,h>=360?0:85,l);$('mcPrev').style.background=c;const n=mixName(c);$('mcName').textContent=`${n.tr} · ${n.en}`;return c};
 ['mcH','mcL'].forEach(id=>$(id).addEventListener('input',mcUpd));
 $('mcOk').onclick=()=>{const c=mcUpd();P.myColors=[c,...(P.myColors||[]).filter(x=>x!==c)].slice(0,6);save();cur=Object.assign({c,mine:1},mixName(c));renderPal();$('mcPanel').hidden=true;SFX.ok();say(cur.en);$('cname').innerHTML=`<b>${cur.en}</b> · ${cur.tr}`};
@@ -481,10 +481,30 @@ renderPal();
 // ---- boyama araçları (boya-arac.js): Geri al, Silgi, basılı tutunca "Baştan"; 3–4 yaşta parmağı gezdirince boyar ----
 const PH_=PaintKit.hist();let eraseOn=false;
 function ptools(){return PaintKit.tools(age())}
-function setErase(on){eraseOn=!!on;const b=$('pErase');if(b){b.classList.toggle('on',eraseOn);b.setAttribute('aria-pressed',eraseOn?'true':'false')}$('page').classList.toggle('erasing',eraseOn);if(eraseOn)$('pal').querySelectorAll('button').forEach(x=>x.classList.remove('sel'))}
+function setErase(on){eraseOn=!!on;if(eraseOn&&stampOn)setStamp(false);const b=$('pErase');if(b){b.classList.toggle('on',eraseOn);b.setAttribute('aria-pressed',eraseOn?'true':'false')}$('page').classList.toggle('erasing',eraseOn);if(eraseOn)$('pal').querySelectorAll('button').forEach(x=>x.classList.remove('sel'))}
 function pUndoState(){const b=$('pUndo');if(b)b.disabled=!PH_.size(pic.id)}
-function repaintPic(){if(paintMode()==='tap')paint($('page'),pic);else setupFinger()}
-const pSnap=()=>{PH_.push(pic.id,P.fills[pic.id]);pUndoState()};
+function repaintPic(){if(paintMode()==='tap')paint($('page'),pic);else setupFinger();renderStamps()}
+const pSnap=()=>{PH_.push(pic.id,{f:P.fills[pic.id]||{},s:(P.stamps&&P.stamps[pic.id])||[]});pUndoState()};
+// ---- Sihirli Damgalar (damga.js): seçili renkle basılır, resimle birlikte saklanır, Geri al / Baştan ile kalkar ----
+let stampOn=false,stampK='star';
+const picStamps=id=>(P.stamps&&P.stamps[id])||[];
+function renderStamps(fresh){const pg=$('page');if(!pg||!pic)return;let L=pg.querySelector('.stp-layer');
+  if(!L){pg.insertAdjacentHTML('beforeend','<svg class="stp-layer" viewBox="0 0 300 300" aria-hidden="true"></svg>');L=pg.querySelector('.stp-layer')}
+  L.innerHTML=Damga.layer(picStamps(pic.id),fresh)}
+function renderStampTray(){const t=$('pStamps');if(!t)return;t.classList.toggle('big',ptools().big);
+  t.innerHTML=Damga.STAMPS.map(x=>`<button data-stk="${x.k}" aria-label="${x.en}"${x.k===stampK?' class="sel"':''}>${Damga.svg(x.k,x.fixed?null:cur.c)}</button>`).join('')}
+function setStamp(on){stampOn=!!on;const b=$('pStamp');if(b){b.classList.toggle('on',stampOn);b.setAttribute('aria-pressed',stampOn?'true':'false')}$('pStamps').hidden=!stampOn;$('page').classList.toggle('stamping',stampOn);if(stampOn){if(eraseOn)setErase(false);renderStampTray()}}
+function stampLabel(host,x,y,word){if(!host)return;const l=document.createElement('span');l.className='stp-lbl';l.textContent=word+'!';l.style.left=x+'px';l.style.top=y+'px';host.appendChild(l);setTimeout(()=>l.remove(),1300)}
+function placeStamp(e){const pg=$('page'),box=pg.querySelector('.stp-layer');if(!box)return;const r=box.getBoundingClientRect();if(!r.width)return;
+  const x=(e.clientX-r.left)*300/r.width,y=(e.clientY-r.top)*300/r.height;if(x<0||y<0||x>300||y>300)return;
+  const D=Damga.byK(stampK),st={k:stampK,x:Math.round(x),y:Math.round(y),s:Damga.sizeFor(age()),c:D.fixed?null:cur.c};
+  const res=Damga.add(picStamps(pic.id),st);if(res.full){SFX.tap();toast('Resmin çok süslü oldu!');return}
+  pSnap();P.stamps=P.stamps||{};P.stamps[pic.id]=res.list;save();renderStamps(res.list.length-1);
+  SFX.stamp?SFX.stamp():SFX.pop();stampLabel(pg,e.clientX-pg.getBoundingClientRect().left,e.clientY-pg.getBoundingClientRect().top,D.en);try{say(D.en)}catch(x){}}
+$('pStamp').onclick=()=>{setStamp(!stampOn);SFX.tap();if(stampOn)guide('Magic stamps!','Sihirli damgalar! Birini seç, resme dokun.')};
+$('pStamps').addEventListener('click',e=>{const b=e.target.closest('[data-stk]');if(!b)return;stampK=b.dataset.stk;SFX.tap();$('pStamps').querySelectorAll('[data-stk]').forEach(x=>x.classList.toggle('sel',x===b));try{say(Damga.word(stampK))}catch(x){}});
+$('page').addEventListener('pointerdown',e=>{if(!stampOn||scr!=='color')return;e.stopPropagation();e.preventDefault();placeStamp(e)},true);
+$('page').addEventListener('click',e=>{if(stampOn)e.stopPropagation()},true);
 const regAt=(x,y)=>{const el=document.elementFromPoint(x,y),r=el&&el.closest&&el.closest('#page .r');return r||null};
 function tapFill(r,e){const k=r.dataset.k,f=P.fills[pic.id];
   if(eraseOn){if(!f[k])return false;pSnap();delete f[k];r.setAttribute('fill','#fff');save();SFX.pop();return true}
@@ -496,9 +516,9 @@ function tapFill(r,e){const k=r.dataset.k,f=P.fills[pic.id];
   // işaretçi olmadan gelen tıklama (ekran okuyucu, klavye): eski yol
   pg.addEventListener('click',e=>{if(paintMode()!=='tap'||Date.now()-(pg._pd||0)<600)return;const r=e.target.closest('.r');if(r)tapFill(r,e)});
   const end=()=>{st=null};pg.addEventListener('pointerup',end);pg.addEventListener('pointercancel',end);pg.addEventListener('pointerleave',end)}
-$('pUndo').onclick=()=>{const f=PH_.undo(pic.id);pUndoState();if(!f){SFX.tap();return}P.fills[pic.id]=f;save();$('done').classList.remove('on');SFX.flip();repaintPic()};
+$('pUndo').onclick=()=>{const h=PH_.undo(pic.id);pUndoState();if(!h){SFX.tap();return}P.fills[pic.id]=h.f||{};P.stamps=P.stamps||{};P.stamps[pic.id]=h.s||[];save();$('done').classList.remove('on');SFX.flip();repaintPic()};
 $('pErase').onclick=()=>{setErase(!eraseOn);SFX.tap();if(eraseOn)guide('Eraser','Silgi: silmek istediğin yere dokun.')};
-function doClear(){pSnap();P.fills[pic.id]={};save();$('done').classList.remove('on');SFX.mix();setErase(false);repaintPic()}
+function doClear(){pSnap();P.fills[pic.id]={};if(P.stamps)delete P.stamps[pic.id];save();$('done').classList.remove('on');SFX.mix();setErase(false);repaintPic()}
 // 3–4 yaş: yanlışlıkla silinmesin diye basılı tutunca (dolan halka) siler; büyükler tek dokunuşla siler, Geri al ile geri gelir
 {const c=$('clear');let t=null;const stop=()=>{clearTimeout(t);t=null;c.classList.remove('holding')};
   c.addEventListener('pointerdown',e=>{if(!ptools().holdClear)return;c.classList.add('holding');t=setTimeout(()=>{stop();c._held=Date.now();doClear()},PaintKit.HOLD_MS)});
@@ -1027,6 +1047,8 @@ const SIZES=[5,12,24];
 let dw={mode:'free',color:'#1d2a6b',size:1,tool:'pen',brush:'pen',mirror:0,hue:0,undo:[],stamp:null,W:0,Pp:0,dpr:1,ctx:null,step:0,steps:[],lesson:null,hide:false};
 const stampImgs={};
 function stampImg(id){
+  if(/^m:/.test(id)){const k=id.slice(2),D=Damga.byK(k),c=D&&D.fixed?'':dw.color,key=id+'|'+c;if(stampImgs[key])return stampImgs[key];
+    const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(Damga.doc(k,c||null,300));stampImgs[key]=img;return img}
   if(stampImgs[id])return stampImgs[id];
   const p=byId(id),div=document.createElement('div');div.innerHTML=svgOf(p);paintWith(div,colorOf(p));
   const s=div.firstChild;s.setAttribute('xmlns','http://www.w3.org/2000/svg');s.setAttribute('width','300');s.setAttribute('height','300');
@@ -1058,14 +1080,19 @@ function renderDTools(){
 }
 $('dwPal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c==='rb')FX.play('chime');else SFX.paint(b.dataset.c);
   if(b.dataset.c==='rb'){dw.tool='rainbow';say('Rainbow!')}else{dw.tool='pen';dw.color=b.dataset.c;boboCol(dw.color);const pc=PAL.find(x=>x.c===dw.color);say(pc?pc.en:'dark blue')}
-  $('dwStamps').classList.remove('on');renderDTools()});
+  if($('dwStamps').classList.contains('on')&&dw.tool!=='rainbow'){dw.tool='stamp';dwStampTray(false)}else $('dwStamps').classList.remove('on');renderDTools()});
 $('dwBr').addEventListener('click',e=>{const b=e.target.closest('[data-br]');if(!b)return;SFX.tap();dw.brush=b.dataset.br;if(dw.tool!=='rainbow')dw.tool='pen';$('dwStamps').classList.remove('on');const B=BRUSHES.find(x=>x.id===dw.brush);guide(B.en,B.tr);renderDTools()});
 $('dwSizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dw.size=+b.dataset.s;if(dw.tool==='stamp')dw.tool='pen';SFX.tap();renderDTools()});
 $('dwEraser').onclick=()=>{dw.tool=dw.tool==='eraser'?'pen':'eraser';$('dwStamps').classList.remove('on');SFX.tap();renderDTools()};
 $('dwStampBtn').onclick=()=>{const on=!$('dwStamps').classList.contains('on');$('dwStamps').classList.toggle('on',on);
-  if(on){$('dwStamps').innerHTML=PICS.filter(p=>p.th!=='shapes').concat(PICS.filter(p=>p.th==='shapes')).map(p=>`<button data-st="${p.id}"${dw.stamp===p.id?' class="sel"':''} aria-label="${p.en}">${svgOf(p)}</button>`).join('');$('dwStamps').querySelectorAll('button').forEach(b=>paintWith(b,colorOf(byId(b.dataset.st))));if(!dw.stamp)dw.stamp='star';dw.tool='stamp';stampImg(dw.stamp)}
+  if(on){dwStampTray(false);if(!dw.stamp)dw.stamp='m:star';dw.tool='stamp';stampImg(dw.stamp)}
   else if(dw.tool==='stamp')dw.tool='pen';SFX.tap();renderDTools()};
-$('dwStamps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dw.stamp=b.dataset.st;dw.tool='stamp';stampImg(dw.stamp);$('dwStamps').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));sayWord(byId(dw.stamp));renderDTools()});
+// Sihirli Damgalar önce; 6 yaş ve üstünde "Daha fazla" ile resim damgaları
+function dwStampTray(more){const T=$('dwStamps');T.classList.toggle('big',age()<=4);
+  T.innerHTML=Damga.STAMPS.map(x=>`<button data-st="m:${x.k}" class="mg${dw.stamp==='m:'+x.k?' sel':''}" aria-label="${x.en}">${Damga.svg(x.k,x.fixed?null:dw.color)}</button>`).join('')+
+    (more?PICS.filter(p=>p.th!=='shapes').concat(PICS.filter(p=>p.th==='shapes')).map(p=>`<button data-st="${p.id}"${dw.stamp===p.id?' class="sel"':''} aria-label="${p.en}">${svgOf(p)}</button>`).join(''):(age()>=6?'<button class="stp-more" data-more="1">Daha fazla</button>':''));
+  if(more)T.querySelectorAll('button[data-st]:not(.mg)').forEach(b=>paintWith(b,colorOf(byId(b.dataset.st))));if(dw.stamp)stampImg(dw.stamp)}
+$('dwStamps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.more){SFX.tap();dwStampTray(true);return}dw.stamp=b.dataset.st;dw.tool='stamp';stampImg(dw.stamp);$('dwStamps').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));if(/^m:/.test(dw.stamp))say(Damga.word(dw.stamp.slice(2)));else sayWord(byId(dw.stamp));renderDTools()});
 $('dwMirror').onclick=()=>{dw.mirror=(dw.mirror+1)%3;$('dwWrap').className='vis canvasw'+(dw.mirror?' m'+dw.mirror:'');SFX.tap();toast(['Ayna kapalı','Ayna: iki taraf','Ayna: dört taraf'][dw.mirror]);if(dw.mirror)say('Mirror magic!');renderDTools()};
 const pushUndo=()=>{try{dw.undo.push(dw.ctx.getImageData(0,0,dw.Pp,dw.Pp));if(dw.undo.length>8)dw.undo.shift()}catch(e){}};
 $('dwUndo').onclick=()=>{const u=dw.undo.pop();if(u){dw.ctx.putImageData(u,0,0);SFX.tap()}else SFX.no()};
@@ -1118,7 +1145,9 @@ function snapPt(p){if(!dwSnap)return p;let best=null,bd=1e9;for(const q of dwSna
   const c=$('dwC');let down=false,lp=null,sm=null;
   const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*dw.Pp/r.width,(e.clientY-r.top)*dw.Pp/r.height]};
   c.addEventListener('pointerdown',e=>{e.preventDefault();pushUndo();const p=pt(e);if(dw.mode!=='steps'){$('dwLook').disabled=false;bbHide()}
-    if(dw.tool==='stamp'){const img=stampImg(dw.stamp),s=dw.Pp*.24;dw.ctx.globalCompositeOperation='source-over';mirrors(...p).forEach(q=>{try{dw.ctx.drawImage(img,q[0]-s/2,q[1]-s/2,s,s)}catch(_){}});SFX.stamp();return}
+    if(dw.tool==='stamp'){const img=stampImg(dw.stamp),s=dw.Pp*(age()<=4?.3:.24);const drawS=()=>{dw.ctx.globalCompositeOperation='source-over';mirrors(...p).forEach(q=>{try{dw.ctx.drawImage(img,q[0]-s/2,q[1]-s/2,s,s)}catch(_){}})};if(img.complete&&img.naturalWidth)drawS();else img.addEventListener('load',drawS,{once:true});SFX.stamp();
+      if(/^m:/.test(dw.stamp)){const k=dw.stamp.slice(2),w=$('dwWrap');stampLabel(w,p[0]/dw.dpr,p[1]/dw.dpr,Damga.word(k));const pop=document.createElement('i');pop.className='stp-pop';pop.style.left=p[0]/dw.dpr+'px';pop.style.top=p[1]/dw.dpr+'px';w.appendChild(pop);setTimeout(()=>pop.remove(),500);try{say(Damga.word(k))}catch(_){}}
+      return}
     if(dw.mode==='steps')snapPrep();const s=snapPt(p);
     down=true;lp=s;sm=s;try{c.setPointerCapture(e.pointerId)}catch(_){}seg(s,[s[0]+.1,s[1]+.1])});
   // akıllı yumuşatma: titrek parmak çizgisi hafif ortalanır (gecikme yok, her hareket hemen çizilir)
@@ -1496,7 +1525,7 @@ $('tPrint').onclick=()=>{const t=THEMES.find(x=>x.id===$('tTheme').value),items=
   printNow(`<h1 style="margin:4mm 0">${t.en} · ${t.tr}</h1><p>Adı: ______________________</p><div class="ws">${items.map(x=>`<div>${svgOf(x)}<div class="trc">${x.en}</div><div>${x.tr}</div></div>`).join('')}</div>`)};
 $('prBtn').onclick=()=>{const x=byId($('prSel').value);printNow(`<div class="one"><h1 style="font-size:48px;margin:20px 0">${x.en} · ${x.tr}</h1>${svgOf(x)}</div>`)};
 $('prPh').onclick=()=>DB.get('phl|'+pid).then(u=>{if(!u){toast('Henüz fotoğraftan boyama yapılmadı');return}printNow(`<div class="one"><h1 style="font-size:40px;margin:20px 0">Fotoğrafımı boyuyorum</h1><img src="${u}" style="max-width:100%;max-height:85vh"></div>`)}).catch(()=>toast('Boyama sayfası bulunamadı'));
-$('prBtn2').onclick=()=>{const x=byId($('prSel').value);if(!x)return;const d=document.createElement('div');d.innerHTML=svgOf(x);paint(d,x);printNow(`<div class="one"><h1 style="font-size:48px;margin:20px 0">${x.en} · ${x.tr}</h1>${d.innerHTML}</div>`)};
+$('prBtn2').onclick=()=>{const x=byId($('prSel').value);if(!x)return;const d=document.createElement('div');d.innerHTML=svgOf(x);paint(d,x);{const sv=d.querySelector('svg');if(sv&&picStamps(x.id).length)sv.insertAdjacentHTML('beforeend',Damga.layer(picStamps(x.id)))}printNow(`<div class="one"><h1 style="font-size:48px;margin:20px 0">${x.en} · ${x.tr}</h1>${d.innerHTML}</div>`)};
 // en son boyanan resim: P.done'un sonu ya da dolgusu olan son resim
 const lastPainted=()=>{if(!P)return null;const d=(P.done||[]).slice(-1)[0];if(d&&byId(d))return d;const f=Object.keys(P.fills||{}).filter(k=>Object.keys(P.fills[k]||{}).length&&byId(k));return f.slice(-1)[0]||null};
 $('tCopy').onclick=()=>{const t=THEMES.find(x=>x.id===$('tTheme').value);copyText(`${t.en} / ${t.tr}\n`+PICS.filter(x=>x.th===t.id).map(x=>`${x.en} - ${x.tr}`).join('\n'))};
@@ -3273,17 +3302,45 @@ const WM=[
 function renderWorld(){const el=$('wMap');if(!el||!P)return;const last=WM.some(w=>w.id===P.wmLast)?P.wmLast:'home';
   const tod=TimeOfDay.part(new Date());el.dataset.tod=tod;el.classList.toggle('calm',isCalm());
   el.innerHTML=`${TimeOfDay.sky(tod)}<div class="wm-row">${WM.map(w=>`<button class="wm-p" data-wm="${w.id}" style="--sky:${w.sky}" aria-label="${w.tr}"><svg viewBox="0 18 180 112" aria-hidden="true">${w.svg}${w.id==='games'?Gentle.isleSvg(P.isle||0):''}</svg><b>${w.tr}</b><small lang="en">${w.en}</small></button>`).join('')}<button class="wm-bobo" id="wmBobo" aria-label="Bobo">${boboHtml()}</button><button class="wm-hanger" id="jrDolap" aria-label="Bobo'nun Dolabı"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 9a3.5 3.5 0 1 1 3.5 3.5c-1.6 0-3.5 1.2-3.5 3v1.2M20 16.7 6.5 26.5c-1.6 1.2-.8 3.5 1.2 3.5h24.6c2 0 2.8-2.3 1.2-3.5L20 16.7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
-  boboInto($('wmBobo'));jrDolapDot();todGreet(tod);
+  boboInto($('wmBobo'));jrDolapDot();todGreet(tod);wmExtras(tod,last);
   requestAnimationFrame(()=>wmPlace(last,false));clearTimeout(renderWorld.t);renderWorld.t=setTimeout(boboReveal,900)}
 // günün saati: sabah/akşam karşılaması günde bir kez; dönem değişince harita kendini yeniler
 function todGreet(tod){if(!TimeOfDay.shouldGreet(P.todG,dk(),tod))return;P.todG=TimeOfDay.greetKey(dk(),tod);save();const g=TimeOfDay.PARTS[tod];
   clearTimeout(todGreet.t);todGreet.t=setTimeout(()=>{if(scr!=='journey')return;try{guide(g.en,g.tr)}catch(e){}const b=$('wmBobo');if(b){b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')}},700)}
 setInterval(()=>{try{const el=$('wMap');if(el&&P&&scr==='journey'&&el.dataset.tod!==TimeOfDay.part(new Date()))renderWorld()}catch(e){}},60000);
+// ---- Bugünün Mini Sırrı, Keşif Kavanozu ve Haritada benim izim (sir.js) ----
+function wmAt(region,x,y){const row=$('wMap')&&$('wMap').querySelector('.wm-row'),t=row&&row.querySelector(`[data-wm="${region}"] svg`);if(!t)return null;
+  const rr=row.getBoundingClientRect(),sr=t.getBoundingClientRect();return [sr.left-rr.left+row.scrollLeft+x/180*sr.width,sr.top-rr.top+row.scrollTop+(y-18)/112*sr.height,sr.width]}
+function wmExtras(tod,last){const M=$('wMap'),row=M&&M.querySelector('.wm-row');if(!row||!P)return;
+  const jar=(P.jar&&P.jar.ids)||[];M.insertAdjacentHTML('beforeend',`<button class="wm-jar${jar.length>=Secret.ITEMS.length?' full':''}" id="wmJar" aria-label="Keşif kavanozu: ${jar.length} buluntu"><svg viewBox="0 0 28 32" aria-hidden="true"><rect x="7" y="2" width="14" height="5" rx="2" fill="#a1887f" stroke="#1d2a6b" stroke-width="1.8"/><path d="M6 8h16c2 0 3 2 3 4v14c0 3-2 4-4 4H7c-2 0-4-1-4-4V12c0-2 1-4 3-4z" fill="#e3f6ff" fill-opacity=".85" stroke="#1d2a6b" stroke-width="1.8"/>${jar.slice(-4).map((id,i)=>`<g transform="translate(${5+(i%2)*9} ${12+Math.floor(i/2)*8}) scale(.4)">${(Secret.byId(id)||{}).svg||''}</g>`).join('')}</svg><b>${jar.length}</b></button>`);
+  const sec=P.secF===dk()?null:Secret.today(dk(),pid,tod,last),mk=Secret.mark(gnL(),dkOff(1),P.days[dkOff(1)]),big=young();
+  if(sec)row.insertAdjacentHTML('beforeend',`<button class="wm-sec sec-${sec.item.a}${big?' big':''}" id="wmSec" data-sec="${sec.item.id}" aria-label="Gizli bir şey var!">${Secret.svg(sec.item.id)}</button>`);
+  if(mk)M.insertAdjacentHTML('beforeend',`<button class="wm-mark" id="wmMark" aria-label="Dünkü resmin"><span class="wm-mk-in"></span></button>`);
+  if(mk){const b=$('wmMark').querySelector('.wm-mk-in');b._mk=mk;if(mk.kind==='art'){const e=gnL().find(z=>z.t===mk.t);if(e)gnImg(e).then(u=>{if(u)b.innerHTML=`<img src="${u}" alt="">`})}else{const p=byId(mk.id);if(p){b.innerHTML=svgOf(p);paint(b,p)}}}
+  const place=()=>{if(sec){const a=wmAt(sec.region,sec.x,sec.y),e=$('wmSec');if(a&&e)e.style.transform=`translate(${a[0]}px,${a[1]}px) translate(-50%,-50%)`}
+    if(mk){const j=$('wmJar'),e=$('wmMark');if(j&&e)e.style.setProperty('--mkx',(j.offsetLeft+j.offsetWidth+12)+'px')}};
+  requestAnimationFrame(place);clearTimeout(wmExtras.t);wmExtras.t=setTimeout(place,400)}
+window.addEventListener('resize',()=>{try{if(scr==='journey'&&($('wmSec')||$('wmMark')))renderWorld()}catch(e){}});
+function secFound(b){if(!b||b.classList.contains('found'))return;const it=Secret.byId(b.dataset.sec);if(!it)return;
+  P.secF=dk();const r=Secret.jarAdd(P.jar,it.id);P.jar=r.jar;save();b.classList.add('found');
+  b.insertAdjacentHTML('beforeend',`<span class="wm-sec-l" lang="en">${it.en}!</span>`);FX.play('win');try{say(it.en)}catch(e){}
+  const bo=$('wmBobo');if(bo){bo.classList.remove('hop');void bo.offsetWidth;bo.classList.add('hop')}
+  setTimeout(()=>{try{guide('You found it!','Buldun!')}catch(e){}},900);
+  setTimeout(()=>{if(b.isConnected)b.remove();const j=$('wmJar');if(j){const L=P.jar.ids;j.querySelector('b').textContent=L.length;j.classList.remove('pop');void j.offsetWidth;j.classList.add('pop');j.setAttribute('aria-label',`Keşif kavanozu: ${L.length} buluntu`);if(r.full)j.classList.add('full')}
+    if(r.full&&r.fresh)setTimeout(()=>{SFX.win();toast('Kavanoz doldu! Bütün sırları buldun!');try{guide('Wow! You found them all!','Vay! Hepsini buldun!')}catch(e){}},700)},reducedMotion()?600:1800)}
+function openJar(){const L=(P.jar&&P.jar.ids)||[];SFX.tap();
+  $('jrBox').innerHTML=`<h2>Keşif kavanozum</h2><p class="small">Her gün haritada bir sır saklanıyor. Bulduklarını buraya koyuyoruz.</p><div class="jar-g">${Secret.ITEMS.map(it=>L.includes(it.id)?`<button data-jit="${it.id}" aria-label="${it.en}">${Secret.svg(it.id)}<b lang="en">${it.en}</b></button>`:`<span class="jar-q" aria-label="henüz bulunmadı">?<small>${Secret.WHEN_TR[it.when]||''}</small></span>`).join('')}</div><button class="btn sm" id="jarX">Kapat</button>`;
+  $('jrDlg').classList.add('on');guide(L.length?`You found ${L.length}!`:'Find a secret on the map!',L.length?`${L.length} sır buldun!`:'Haritada bir sır ara!')}
+function openMark(mk){if(!mk)return;SFX.tap();const box=$('jrBox');
+  const done=html=>{box.innerHTML=`<h2>Dünkü resmin</h2><div class="aw-pop on mk-pop">${html}</div><button class="btn sm" id="jarX">Kapat</button>`;$('jrDlg').classList.add('on');try{guide('Look! Your picture!','Bak! Senin resmin!')}catch(e){}};
+  if(mk.kind==='art'){const e=gnL().find(z=>z.t===mk.t);if(!e)return;gnImg(e).then(u=>done(`<img src="${u||''}" alt="Dünkü resmin">`))}
+  else{const p=byId(mk.id);if(!p)return;done(svgOf(p));paint(box.querySelector('.mk-pop'),p)}}
+$('jrBox').addEventListener('click',e=>{const j=e.target.closest('[data-jit]');if(j){const it=Secret.byId(j.dataset.jit);try{say(it.en)}catch(x){}return}if(e.target.closest('#jarX')){SFX.tap();$('jrDlg').classList.remove('on')}});
 function wmPlace(id,anim){const el=$('wMap'),b=$('wmBobo'),t=el&&el.querySelector(`[data-wm="${id}"]`);if(!b||!t)return;
-  b.classList.toggle('hop',!!anim);b.style.transform=`translate(${t.offsetLeft+t.offsetWidth-48}px,${t.offsetTop-2}px)`;{const h=$('jrDolap');if(h)h.style.transform=`translate(${t.offsetLeft+t.offsetWidth-88}px,${t.offsetTop+8}px)`}if(!anim)hCenter(el.querySelector('.wm-row'),t)}
+  b.classList.toggle('hop',!!anim);b.style.transform=`translate(${t.offsetLeft+t.offsetWidth-48}px,${t.offsetTop-2}px)`;{const h=$('jrDolap');if(h)h.style.transform=`translate(${Math.max(t.offsetLeft-4,t.offsetLeft+t.offsetWidth-80)}px,${t.offsetTop-2}px)`}if(!anim)hCenter(el.querySelector('.wm-row'),t)}
 $('jrAlb').onclick=()=>{SFX.tap();guide('My album','Albümüm');show('album',{tab:1})};$('jrFamily').onclick=()=>{SFX.tap();openFamily()};
 const young=()=>age()<=4;
-$('wMap').addEventListener('click',e=>{if(e.target.closest('#jrDolap')){SFX.tap();guide('My wardrobe',"Bobo'nun Dolabı");wearShop();return}const t=e.target.closest('[data-wm]');if(!t)return;const w=WM.find(x=>x.id===t.dataset.wm);FX.region(t.dataset.wm);
+$('wMap').addEventListener('click',e=>{{const s=e.target.closest('#wmSec');if(s){secFound(s);return}}if(e.target.closest('#wmJar')){openJar();return}{const m=e.target.closest('#wmMark');if(m){openMark(m.querySelector('.wm-mk-in')._mk);return}}if(e.target.closest('#jrDolap')){SFX.tap();guide('My wardrobe',"Bobo'nun Dolabı");wearShop();return}const t=e.target.closest('[data-wm]');if(!t)return;const w=WM.find(x=>x.id===t.dataset.wm);FX.region(t.dataset.wm);
   if(t.classList.contains('go'))return;
   // 3–4 yaş: ilk dokunuş bölgenin adını söyler (yanlış dokunma affedilir), ikinci dokunuş açar
   if(young()&&!t.classList.contains('armed')){$('wMap').querySelectorAll('.armed').forEach(x=>x.classList.remove('armed'));t.classList.add('armed');wmPlace(w.id,true);try{guide(w.en,w.tr)}catch(x){}clearTimeout(t._ar);t._ar=setTimeout(()=>t.classList.remove('armed'),5000);return}
