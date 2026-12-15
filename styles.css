@@ -2273,3 +2273,30 @@ html[data-motion="r"] .wz-friends button.sel{animation:none}@media (prefers-redu
 .isle-new{transform-box:fill-box;transform-origin:center;animation:isPop .6s .9s cubic-bezier(.3,1.8,.5,1) both}
 @keyframes isPop{0%{transform:scale(0)}100%{transform:scale(1)}}
 .isle-calm .isle-star{display:none}
+
+/* ===== 3 saniyede özet ===== */
+.card.hl{display:grid;gap:12px;background:linear-gradient(135deg,#fff8e1,#e3f4ff)}
+.hl h3{margin:0 0 4px}
+.hl-l{margin:0 0 8px;font-size:17px;font-weight:600;color:#1d2a6b}
+.hl-top{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:8px 12px;box-shadow:0 3px 0 rgba(29,42,107,.25);margin-bottom:8px}
+.hl-top span{font-size:30px;line-height:1}
+.hl-top b{font-size:18px;color:#1d2a6b}
+.hl-w{display:flex;flex-wrap:wrap;gap:8px}
+.hl-w button{display:grid;justify-items:center;gap:2px;width:72px;padding:6px 4px;border-radius:14px;background:#fff;box-shadow:0 3px 0 rgba(29,42,107,.25);min-height:0}
+.hl-w button svg{width:44px;height:44px}
+.hl-w button b{font-size:14px;color:#1d2a6b}
+.hl-tg{margin:8px 0 0;font-weight:600;color:#2e3b7a}
+.hl-go{display:grid;gap:6px;align-content:center}
+#hlGo{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+#hlGo>span:first-child{font-size:28px}
+.hl-gt{display:grid;text-align:left;line-height:1.15}
+.hl-gt small{font-weight:600;opacity:.85;font-size:14px}
+#hlAlt{justify-self:center}
+@media (min-width:700px){.card.hl{grid-template-columns:1fr 240px;align-items:center}}
+.tog{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:6px;background:#fff;color:#1d2a6b;border-radius:999px;padding:6px 12px 6px 6px;box-shadow:0 4px 0 #1d2a6b;pointer-events:none;transition:opacity .4s}
+.tog svg{width:40px;height:40px;transform:rotate(-90deg)}
+.tog .tog-b{fill:none;stroke:#e3e7f7;stroke-width:4}
+.tog .tog-f{fill:none;stroke:#ffb300;stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.tog .tog-h{fill:none;stroke:#1d2a6b;stroke-width:2;stroke-linecap:round;transform:rotate(90deg);transform-origin:20px 20px}
+.tog b{font-size:16px}
+.tog.ok .tog-f{stroke:#43a047}

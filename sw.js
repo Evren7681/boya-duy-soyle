@@ -4,7 +4,7 @@
 // Ses kayıtları (audio/*.mp3): önce önbellek, çünkü içerikleri değişmez.
 // Bu dosyada sürüm değiştirmeye gerek yok.
 const CACHE = 'bds';
-const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'data.js', 'data2.js', 'data3.js', 'data4.js', 'chars.js','tiers.js','bobo-bak.js','bobo-life.js','kelime-dongu.js','yas-uyum.js','ses-efekt.js','boya-arac.js','canlan.js','nazik.js','platform.js',
+const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'data.js', 'data2.js', 'data3.js', 'data4.js', 'chars.js','tiers.js','bobo-bak.js','bobo-life.js','kelime-dongu.js','yas-uyum.js','ses-efekt.js','boya-arac.js','canlan.js','nazik.js','ozet.js','platform.js',
   'audio/index.json', 'config.js', 'privacy.html', 'fonts/fredoka-latin.woff2', 'fonts/fredoka-latin-ext.woff2',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 

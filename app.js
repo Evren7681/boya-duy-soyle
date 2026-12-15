@@ -729,7 +729,7 @@ const PR={first:['Çok dikkatli dinledin!','Kulakların harika!','İlk denemede 
   col:['Renkleri ne güzel seçtin!','Sabırla boyadın!','Her yeri özenle doldurdun!','Kendi renklerini seçtin!'],win:['Sonuna kadar devam ettin!','Çok emek verdin!','Adım adım başardın!','Dikkatini hiç bırakmadın!'],
   line:['Çizgiyi sabırla takip ettin!','Elin çok dikkatliydi!'],mem:['Hatırladın, çok güzel!','Hafızan çok çalıştı!']};
 const praise=k=>{if(k==='auto')k=Date.now()-lastMiss<20000?'try':'first';const a=PR[k]||PR.win;return a[Math.floor(Math.random()*a.length)]};
-function roundWin(opts){stopGame();Gentle.settle(CUSH,{hinted:run.hinted,clean:!run.miss});if(last){P.gw=P.gw||{};P.gw[last]=(P.gw[last]||0)+1;save()}run.n++;run.pop=true;runBar();SFX.star();
+function roundWin(opts){stopGame();if(last){const d=day();d.gw=d.gw||{};d.gw[last]=(d.gw[last]||0)+1}Gentle.settle(CUSH,{hinted:run.hinted,clean:!run.miss});if(last){P.gw=P.gw||{};P.gw[last]=(P.gw[last]||0)+1;save()}run.n++;run.pop=true;runBar();SFX.star();
   const A=$('arena');if(A)A.insertAdjacentHTML('beforeend',`<div class="rw"><svg viewBox="0 0 40 40"><path d="${starPath()}"/></svg><b>${praise('auto')}</b><span>${run.n} / ${run.need}</span></div>`);
   if(run.n>=run.need){const r=run;P.isle=(P.isle||0)+1;save();
     setTimeout(()=>{run=null;runBar();isleThen(()=>celebrate(()=>{winShow(opts);if(r.g&&GDEF[r.g]&&GDEF[r.g].lv){P.glv=P.glv||{};const l=glv(r.g);if((P.adapt||0)<0&&l>1){P.glv[r.g]=l-1;save()}else if(l<3){P.glv[r.g]=l+1;save();setTimeout(()=>toast(`Yeni seviye açıldı: Seviye ${l+1}!`),900)}}}))},1100);return}
@@ -1430,10 +1430,30 @@ function renderPJr(){const el=$('pJr');if(!el||!P)return;const L=UL(),s=jrSt(),g
     return `<div class="pjr-r"><span class="pjr-n">${i+1}</span><div><b lang="en">${esc(u.en)}</b> <small>${esc(u.tr)}</small><div class="pjr-d">${jrOrder(i).slice(0,5).map(k=>`<i class="${jrDone(u,k)?'on':''}" title="${JR_K[k].t}"></i>`).join('')}${jrCh(u)?'<em>Sandık açıldı</em>':''}</div>${q?`<small>Anahtar oyunu: ilk denemede ${q.ok}/${q.n}</small>`:''}</div>${jrCh(u)?`<button class="btn sm" data-pjc="${i}">Karne</button>`:''}</div>`}).join('')}</div>
    <p class="small" style="margin:8px 0 0">Günlükte <b>${g.length}</b> sayfa, <b>${g.filter(x=>x.b!=null).length}</b> rozet${jrStreak()?` · son 7 günde <b>${jrStreak()}</b> gün oynadı`:''}.</p>`}
 $('pJr').addEventListener('click',e=>{const b=e.target.closest('[data-pjc]');if(!b)return;SFX.tap();famCardMake(UL()[+b.dataset.pjc])});
+// =============== 3 saniyede özet: bu hafta öne çıkanlar + bugün birlikte 2 dakika ===============
+const togN=()=>Ozet.together(P&&P.tg,wkKey());
+const TOGL={talk:['💬','Birlikte Konuşun'],guess:['✏️','Çiz, Tahmin Et']};
+function renderHl(){const el=$('pHl');if(!el||!P)return;const r=weekReport(),G={};Object.entries(GDEF).forEach(([k,v])=>{G[k]={tr:v.tr}});
+  const h=Ozet.highlights({days:weekRange(0),gdef:G,words:r.words.filter(id=>{const p=byId(id);return p&&p.th!=='numbers'}),together:togN(),name:(prof()||{}).name||'Çocuğunuz'}),alt=h.suggest==='talk'?'guess':'talk';
+  el.innerHTML=`<div class="hl-m"><h3>Bu hafta öne çıkanlar</h3><p class="hl-l">${esc(h.line)}</p>${h.top?`<div class="hl-top"><span aria-hidden="true">${h.top.ic}</span><b>${esc(h.top.t)}</b></div>`:''}${h.words.length?`<div class="hl-w" aria-label="Yeni kelimeler">${h.words.map(id=>{const p=byId(id);return `<button data-hw="${id}" aria-label="${esc(p.en)}: dinle">${svgOf(p)}<b lang="en">${esc(p.en)}</b></button>`}).join('')}</div>`:''}${h.tg?`<p class="hl-tg">👪 ${esc(h.tg)}</p>`:''}</div>
+   <div class="hl-go"><button class="btn big" id="hlGo" data-tg="${h.suggest}"><span aria-hidden="true">${TOGL[h.suggest][0]}</span><span class="hl-gt">Bugün birlikte 2 dakika<small>${TOGL[h.suggest][1]}</small></span></button><button class="link" id="hlAlt" data-tg="${alt}">ya da ${TOGL[alt][1]}</button></div>`;
+  el.querySelectorAll('[data-hw]').forEach(b=>paintC(b,byId(b.dataset.hw)))}
+$('pHl').addEventListener('click',e=>{const w=e.target.closest('[data-hw]');if(w){sayWord(byId(w.dataset.hw));return}const b=e.target.closest('[data-tg]');if(!b)return;SFX.tap();togStart(b.dataset.tg)});
+// kum saati: 2 dakika dolunca oyun kesilmez, yalnızca nazikçe söylenir; ekrandan çıkılınca sessizce kapanır
+let TOG=null;
+function togStart(k){togStop();if(k==='talk')show('talk');else openGuess();const ms=Ozet.TOG_MS,el=document.createElement('div');el.className='tog';el.setAttribute('role','timer');el.setAttribute('aria-label','Birlikte 2 dakika');
+  el.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" class="tog-b"/><circle cx="20" cy="20" r="16" class="tog-f" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><path d="M14 11h12M14 29h12M15 11c0 6 10 6 10 9s-10 3-10 9M25 11c0 6-10 6-10 9s10 3 10 9" class="tog-h"/></svg><b>2 dk</b>';
+  document.body.appendChild(el);const scrK=k==='talk'?'talk':'guess';TOG={k,scr:scrK,t0:Date.now(),ms,el,done:false};
+  TOG.iv=setInterval(()=>{const T=TOG;if(!T)return;if(scr!==T.scr){togStop();return}const f=Math.min(1,(Date.now()-T.t0)/T.ms);
+    T.el.querySelector('.tog-f').setAttribute('stroke-dashoffset',String(100-f*100));if(!T.done){const left=Math.ceil((T.ms-(Date.now()-T.t0))/60000);T.el.querySelector('b').textContent=f>=1?'✓':left+' dk'}
+    if(f>=1)togDone(T.k)},Math.min(1000,Math.max(100,ms/40)))}
+function togDone(k){const T=TOG;if(!T||T.done||T.k!==k)return;T.done=true;P.tg=Ozet.addTogether(P.tg,wkKey());save();T.el.classList.add('ok');T.el.querySelector('b').textContent='✓';
+  toast('2 dakika tamam, harikaydınız!');setTimeout(()=>{if(TOG===T)togStop()},5000)}
+function togStop(){if(!TOG)return;clearInterval(TOG.iv);TOG.el.remove();TOG=null}
 function renderParent(){
   if(!P&&profiles&&profiles.length)load(profiles.some(x=>x.id===pid)?pid:profiles[0].id);
   const p=prof(),w=week();
-  renderAccount();renderBed();renderVoiceSet();renderAppInfo();renderPaintSet();try{renderPJr()}catch(e){}try{renderSofra()}catch(e){}try{renderBakCard()}catch(e){}try{renderErrLog()}catch(e){}
+  renderAccount();renderBed();renderVoiceSet();renderAppInfo();renderPaintSet();try{renderPJr()}catch(e){}try{renderHl()}catch(e){}try{renderSofra()}catch(e){}try{renderBakCard()}catch(e){}try{renderErrLog()}catch(e){}
   {const A=AP();$('ageProg').innerHTML=`<h3>${age()} yaş programı · ${A.world} <small>(${A.months})</small></h3><p class="small" style="margin:0 0 6px">Bu yaşın odağı: <b>${A.focus}</b></p><div class="goals">${A.goals.map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div><h3 style="margin-top:10px">Uygulama bu yaşta neyi değiştiriyor?</h3><ul class="small">${A.changes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="small" style="opacity:.75">Yaş bantları MEB okul öncesi programının 36–48, 48–60 ve 60–72 ay ayrımını izler. Her çocuk kendi hızında gelişir; yaşı panelden ya da ana ekrandan değiştirebilirsiniz.</p>`}
   $('pProfs').innerHTML=profiles.map(x=>`<button class="pr${x.id===pid?' cur':''}" data-pid="${x.id}">${avHtml(x.av)}<b>${esc(x.name||'Çocuk')}</b><span>${AGE[x.age].label}</span></button>`).join('');
   $('pDel').hidden=profiles.length<2;$('pAdd').hidden=profiles.length>=4;
@@ -1716,7 +1736,7 @@ function talkPlan(){
   const recent=[...new Set(Object.values(P.days).flatMap(d=>d.words||[]))].map(byId).filter(Boolean);
   const pool=[...recent,...PICS.filter(p=>p.th===P.theme)].filter((p,i,a)=>a.indexOf(p)===i&&PRON[p.en]);
   // önce zamanı gelen kelimeler; gün boyunca aynı kart kalır
-  if(!P.tw||P.tw.d!==dk()){const due=loopDue().filter(id=>PRON[(byId(id)||{}).en]);P.tw={d:dk(),ids:WordLoop.talkWords(due,sshuf(pool,r).map(p=>p.id),3)};save()}
+  if(!P.tw||P.tw.d!==dk()){const due=loopDue().filter(id=>PRON[(byId(id)||{}).en]);{const wk=new Set(weekReport().words);P.tw={d:dk(),ids:WordLoop.talkWords(due,[...sshuf(pool.filter(p=>wk.has(p.id)),r),...sshuf(pool.filter(p=>!wk.has(p.id)),r)].map(p=>p.id),3)}};save()}
   let words=P.tw.ids.map(byId).filter(Boolean);if(words.length<3)words=words.concat(sshuf(pool,r).filter(p=>!words.includes(p))).slice(0,3);
   const animals=PICS.filter(p=>p.sound);const an=sshuf(words.filter(w=>w.sound).concat(animals),r)[0];
   const col=sshuf(PAL,r)[0];
@@ -3192,7 +3212,7 @@ $('mzBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 // Uygulama ebeveyne gizlice bir kelime gösterir, ebeveyn çizer, çocuk resimlerden tahmin eder; sonra roller değişir. Süre baskısı yok.
 const GS_WORDS=['cat','dog','fish','sun','house','tree','car','apple','ball','star','heart','flower','boat','bird','moon','cake','banana','bus'];
 let gs=null;
-function openGuess(){const pool=shuf(GS_WORDS.filter(id=>byId(id)));gs={r:0,pool,score:0,who:'parent'};show('guess');gsTurn()}
+function openGuess(){const pool=Ozet.guessPool(GS_WORDS.filter(id=>byId(id)),weekReport().words,shuf);gs={r:0,pool,score:0,who:'parent'};show('guess');gsTurn()}
 function gsTurn(){if(gs.r>=6)return gsEnd();gs.who=gs.r<3?'parent':'kid';gs.w=byId(gs.pool[gs.r%gs.pool.length]);const b=$('gsBody');
   if(gs.who==='parent')b.innerHTML=`<div class="gs-role"><span>👪</span><b>${gs.r+1}/6 · Ebeveyn çizer</b><small>Çocuğunuz ekrana bakmasın! Gizli kelimeyi görmek için düğmeye basın.</small></div><div class="tools"><button class="btn big" id="gsPeek">Gizli kelimeyi göster</button></div>`;
   else b.innerHTML=`<div class="gs-role"><span>🧒</span><b>${gs.r+1}/6 · Sen çiz, ebeveynin tahmin etsin!</b><small>Ekranı kendine çevir. Resme bak, sonra çiz.</small></div><div class="tools"><button class="btn big" id="gsPeek">Resmime bak</button></div>`;
@@ -3208,7 +3228,7 @@ function gsAsk(){const b=$('gsBody'),img=gs.pad.url();
 function gsReveal(ok){const w=gs.w;if(ok)gs.score++;learn(w.id);SFX[ok?'ok':'tap']();
   $('gsBody').innerHTML=`<div class="gs-rev"><span id="gsRi">${svgOf(w)}</span><b lang="en">${w.en}</b><small>${w.tr}</small><p>${ok?'Bildin! Harika!':'Neredeyse! Bu bir '+esc(w.tr)+'.'}</p></div><div class="tools"><button class="btn big" id="gsNx">${gs.r===2?'Roller değişiyor ▸':gs.r>=5?'Sonuç ▸':'Sıradaki ▸'}</button></div>`;
   paintWith($('gsRi'),colorOf(w));say(ok?`Yes! It's a ${w.en}!`:`It's a ${w.en}!`)}
-function gsEnd(){giveStar(2);ageSig('guess');P.gsN=(P.gsN||0)+1;save();$('gsBody').innerHTML=`<div class="gs-rev"><span>🎉</span><b>${gs.score} / 6 bildiniz!</b><p>Ailecek 6 resim çizdiniz ve ${gs.score} tanesini bildiniz. Kazanan hep birlikte gülmek!</p></div><div class="tools"><button class="btn big" id="gsAgain">Yeniden oyna</button></div>`;
+function gsEnd(){giveStar(2);togDone('guess');ageSig('guess');P.gsN=(P.gsN||0)+1;save();$('gsBody').innerHTML=`<div class="gs-rev"><span>🎉</span><b>${gs.score} / 6 bildiniz!</b><p>Ailecek 6 resim çizdiniz ve ${gs.score} tanesini bildiniz. Kazanan hep birlikte gülmek!</p></div><div class="tools"><button class="btn big" id="gsAgain">Yeniden oyna</button></div>`;
   guide('Great family game!','Harika bir aile oyunuydu!')}
 $('gsBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!gs)return;
   if(b.id==='gsPeek'){SFX.tap();const w=gs.w;$('gsBody').innerHTML=`<div class="gs-rev gs-secret"><span id="gsRi">${svgOf(w)}</span><b lang="en">${w.en}</b><small>${w.tr}</small></div><div class="tools"><button class="btn big" id="gsGo">Çizmeye başla</button></div>`;paintWith($('gsRi'),colorOf(w));if(gs.who==='kid')say(`Shh! A ${w.en}.`);return}
