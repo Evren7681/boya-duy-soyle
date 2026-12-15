@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-15.45">
+<meta name="bds-build" content="2026-12-15.46">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -104,7 +104,7 @@
 <!-- yolculuk: bölüm haritası -->
 <section class="scr" id="journey">
   <div class="jr-top">
-    <button class="jr-me" id="jrMe" aria-label="Kim oynuyor?"><span class="av" id="jrAv"></span><b id="jrName"></b></button>
+    <button class="jr-me" id="jrMe" aria-label="Kim oynuyor?"><span class="av" id="jrAv"></span><span class="jr-me-t"><b id="jrName"></b><i class="jr-age" id="jrAge" aria-hidden="true"></i></span></button><button class="jr-sib" id="jrSib" hidden></button>
     <span class="jr-sp"></span>
     <button class="jr-ic" id="jrAlb" aria-label="Albümüm"><span aria-hidden="true">📒</span><i class="jr-badge" aria-label="toplanan yıldız">★<span id="jrStars">0</span></i></button>
     <button class="jr-ic" id="jrFamily" aria-label="Aileyle Oyna"><span aria-hidden="true">👨‍👩‍👧</span></button>
@@ -615,14 +615,13 @@
   </div>
   <div class="card" data-pt="okul">
     <h3>Anaokulu ve öğretmen modu</h3>
-    <p style="margin:0 0 8px;font-size:15px">Seçtiğiniz temadan sınıfa dağıtılacak çalışma kağıdı yazdırın: boyanacak resim, üzerinden yazılacak kelime ve Türkçesi.</p>
-    <div class="seg"><select id="tTheme" aria-label="Tema seç"></select><button class="btn" id="tPrint">Çalışma kağıdı yazdır</button></div>
-    <div class="seg" style="margin-top:8px"><select id="prSel" aria-label="Resim seç"></select><button class="btn" id="prBtn">Tek sayfa yazdır</button><button class="btn" id="prBtn2">Boyanmış halini yazdır</button></div>
+    <p style="margin:0 0 8px;font-size:15px">Seçtiğiniz temadan sınıfa dağıtılacak çalışma kağıdı hazırlayın (boyanacak resim, üzerinden yazılacak kelime ve Türkçesi). Her çıktıyı yazdırabilir, A4 resim olarak indirebilir ya da paylaşabilirsiniz.</p>
+    <div class="seg"><select id="tTheme" aria-label="Tema seç"></select><button class="btn" id="tPrint">Çalışma kağıdı</button></div>
+    <div class="seg" style="margin-top:8px"><select id="prSel" aria-label="Resim seç"></select><button class="btn" id="prBtn">Tek sayfa</button><button class="btn" id="prBtn2">Boyanmış hali</button></div>
     <div class="seg" style="margin-top:8px"><button class="btn" id="prPh">Son fotoğrafın boyama sayfası</button></div>
     <p class="small" style="margin:4px 0 0">Kağıda yazdırma ve indirme çocuk ekranında yok; çocuğun en son boyadığı resim burada seçili gelir. Fotoğraftan boyanan resimler Albüm → Sanat Duvarı'nda; "İndir (ebeveyn)" ile kaydedebilirsiniz.</p>
     <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="tCopy">Kelime listesini kopyala</button></div>
-    <p class="small" id="prNote" hidden>Bu önizlemede yazdırma kapalı; telefona yüklenen uygulamada çalışır.</p>
-    <h3 style="margin-top:14px">Sınıfa ödev gönder</h3>
+        <h3 style="margin-top:14px">Sınıfa ödev gönder</h3>
     <p style="margin:0 0 8px;font-size:15px">Bir ünite seçin, bağlantıyı velilere WhatsApp'tan gönderin. Ödev çocuğun ana sayfasında görünür; bitince veli sonucu size tek dokunuşla iletir. Sunucu yok, hiçbir bilgi bize gelmez.</p>
     <div class="seg"><select id="hwUnit" aria-label="Ünite seç"></select></div>
     <input class="name" id="hwFrom" maxlength="40" aria-label="Öğretmen ve sınıf" placeholder="Öğretmen ve sınıf (ör. Ayşe Öğretmen · 2-A)" style="margin-top:8px">
@@ -843,6 +842,7 @@
 <script src="sir.js"></script>
 <script src="sure.js"></script>
 <script src="yol.js"></script>
+<script src="renk-kopru.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

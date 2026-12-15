@@ -2409,3 +2409,32 @@ html.quiet #dwTools.big .pt b{display:none}
 .nx-re{position:absolute;left:8px;top:6px;font-style:normal;font-size:22px;font-weight:800;color:var(--acc)}
 .nx-x{margin:10px auto 0}
 html.quiet .nx-c b{display:none}
+
+/* renk köprüsü: palet = beyaz karo + büyük renk noktası (5–7 yaşta içinde rakam) */
+.npal button{width:60px;height:60px;border-radius:18px;border:0;background:var(--card);box-shadow:0 3px 0 var(--line);display:grid;place-items:center;padding:0;text-shadow:none}
+.npal button.sel{transform:scale(1.1);box-shadow:0 0 0 4px var(--acc),0 3px 0 var(--line)}
+.npal .cb-dot{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2.5px solid #1d2a6b;font-style:normal;font-weight:700;font-size:20px;line-height:1}
+html[data-age="3"] .npal button,html[data-age="4"] .npal button{width:68px;height:68px}html[data-age="3"] .npal .cb-dot,html[data-age="4"] .npal .cb-dot{width:54px;height:54px}
+.nl-g{pointer-events:none}.nl-g .nl-dot{stroke:#1d2a6b;stroke-width:1.6}.nl-g text{font-family:Fredoka,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.nl-g.nl-no .nl-dot{stroke:#ff5a4e;stroke-width:4}
+
+/* profil rozeti: yaş halkası + mumlar; kardeşe geçiş */
+.jr-me .av{box-shadow:0 0 0 4px var(--ring,var(--line)),0 0 0 6px #fff}
+.jr-me-t{display:flex;flex-direction:column;align-items:flex-start;min-width:0;line-height:1.05}
+.jr-me{position:relative}.jr-age{position:absolute;left:27px;bottom:-7px;transform:translateX(-50%);display:block;height:17px;padding:1px 4px;border-radius:9px;background:#fff;box-shadow:0 1px 0 rgba(29,42,107,.35);pointer-events:none}.jr-age svg{height:100%;width:auto;display:block}
+html:not(.quiet) #journey .jr-me .jr-me-t b{display:block;max-width:8.5em}
+.jr-me-t{flex:none}.jr-age{flex:none}
+.jr-me.hello{animation:meHello .8s cubic-bezier(.3,1.7,.5,1)}
+@keyframes meHello{0%{transform:scale(.8)}45%{transform:scale(1.12) rotate(-3deg)}100%{transform:none}}
+.jr-sib{width:48px;height:48px;border-radius:50%;padding:0;margin-left:2px;border:3px solid #fff;background:var(--card);box-shadow:0 3px 0 var(--line);overflow:hidden;flex:none;position:relative}
+.jr-sib svg{width:100%;height:100%;opacity:.9}.jr-sib-n{font-weight:800;font-size:16px}
+.jr-me:has(+ .jr-sib:not([hidden])){margin-right:0}.jr-sib{margin-right:auto}
+
+/* Ödev Yıldızı: gökyüzü şeridinde, yazısız */
+.wm-hw{position:absolute;left:var(--hwx,150px);top:1px;z-index:3;width:50px;height:50px;padding:2px;border:0;background:transparent;min-height:0;min-width:0;cursor:pointer;filter:drop-shadow(0 0 6px rgba(255,202,40,.9))}
+html.kid .scr .wm-hw{min-height:0;min-width:0}
+.wm-hw svg{width:100%;height:100%;display:block;animation:hwGlow 2.2s ease-in-out infinite}.wm-hw.ok{filter:drop-shadow(0 0 6px rgba(102,187,106,.9))}
+@keyframes hwGlow{50%{transform:scale(1.08) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.wm-hw svg{animation:none}}html[data-motion="r"] .wm-hw svg{animation:none}
+.hw-sum svg{width:100%;height:auto;max-height:55vh;display:block;margin:0 auto}
+.out-pv svg{display:block;width:min(100%,300px);height:auto;margin:6px auto 10px;border-radius:10px;box-shadow:0 2px 10px rgba(29,42,107,.18);background:#fff}

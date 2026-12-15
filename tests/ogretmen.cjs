@@ -26,6 +26,10 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   await p.evaluate(()=>document.querySelector('#unit [data-go="path"]').click());await p.waitForTimeout(200);await p.evaluate(()=>document.querySelector('#path [data-go="home"]').click());await p.waitForTimeout(400);
   if(!/Ödev tamam/.test(await p.textContent('#hwCard')))fail('ödev tamam görünmüyor');await p.evaluate(()=>scrollTo(0,0));await snap('t2-tamam');
   await p.evaluate(()=>{if(!document.querySelector('#home.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'home'}))});await p.waitForTimeout(200);await p.click('#hwCard');await p.waitForTimeout(200);if(await on()!=='gate')fail('bildir kapıya gitmedi');await gate();
+  // ebeveyn onayından sonra haritada özet kartı açılır; "Resim olarak indir" ile öğretmene gönderilmiş sayılır
+  try{await p.waitForSelector('#jrDlg.on #hwDl',{timeout:4000})}catch(e){fail('onaydan sonra ödev özet kartı açılmadı')}
+  if(await p.$('#jrDlg.on #hwDl')){const [dl]=await Promise.all([p.waitForEvent('download',{timeout:8000}).catch(()=>null),p.click('#hwDl')]);if(!dl)fail('ödev özet kartı indirilmedi');await p.waitForTimeout(400)}
+  await p.evaluate(()=>document.dispatchEvent(new CustomEvent('bds-go',{detail:'home'})));await p.waitForTimeout(300);
   if(await p.isVisible('#hwCard'))fail('bildirdikten sonra kart hâlâ görünüyor');
   // hareketli şarkı
   await p.evaluate(()=>document.dispatchEvent(new CustomEvent('bds-go',{detail:'listen'})));await p.waitForTimeout(300);

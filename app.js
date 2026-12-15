@@ -345,6 +345,16 @@ function wzDone(){if(wz.fin)return;profiles=profiles||[];
 function renderKidSw(){const el=$('kidSw');if(!el)return;const o=(profiles||[]).filter(x=>x.id!==(prof()||{}).id);el.hidden=!o.length;
   el.innerHTML=o.length?`<small>Kardeşe geç</small>`+o.slice(0,4).map(x=>`<button data-pid="${x.id}" aria-label="${esc(x.name||'Çocuk')} profiline geç">${avHtml(x.av)}<span>${esc(x.name||'')}</span></button>`).join(''):''}
 $('kidSw').addEventListener('click',e=>{const b=e.target.closest('[data-pid]');if(!b)return;load(b.dataset.pid);SFX.ok();const p=prof();if(p.name)say('Hello, '+p.name+'!');show('journey');toast(`${p.name||'Profil'} oynuyor`)});
+// profil rozeti: yaşa göre renkli halka + yazısız yaş (mum), profil değişince "merhaba" zıplaması; kardeşe tek dokunuşla geçiş
+const AGE_RING={3:'#ff8a65',4:'#ffca28',5:'#66bb6a',6:'#42a5f5',7:'#ab47bc'};
+const candles=n=>`<svg viewBox="0 0 ${n*9+2} 18" aria-hidden="true">${[...Array(n)].map((_,i)=>`<rect x="${2+i*9}" y="7" width="5" height="10" rx="1.5" fill="${['#ef5350','#42a5f5','#66bb6a','#ffca28','#ab47bc','#ff8a65','#26c6da'][i%7]}" stroke="#1d2a6b" stroke-width="1"/><path d="M${4.5+i*9} 1.5c1.8 2 1.8 3.6 0 4.6-1.8-1-1.8-2.6 0-4.6z" fill="#ffb300"/>`).join('')}</svg>`;
+let meLast=null;
+function meBadge(p){const m=$('jrMe');if(!m||!p)return;const a=p.age||5;m.style.setProperty('--ring',AGE_RING[a]||'#66bb6a');$('jrAge').innerHTML=candles(a);
+  m.setAttribute('aria-label',`Kim oynuyor? ${p.auto?'':(p.name||'')} ${a} yaş`.replace(/\s+/g,' ').trim());
+  if(meLast&&meLast!==p.id&&!reducedMotion()){m.classList.remove('hello');void m.offsetWidth;m.classList.add('hello');setTimeout(()=>m.classList.remove('hello'),900)}meLast=p.id;
+  const o=(profiles||[]).filter(x=>x.id!==p.id),sb=$('jrSib');sb.hidden=!o.length;
+  if(o.length){const x=o.length===1?o[0]:null;sb.dataset.pid=x?x.id:'';sb.innerHTML=x?avHtml(x.av):`<span class="jr-sib-n" aria-hidden="true">+${o.length}</span>`;sb.setAttribute('aria-label',x?`${x.name||'Kardeş'} profiline geç`:'Kim oynuyor?')}}
+$('jrSib').onclick=()=>{const id=$('jrSib').dataset.pid;if(!id){SFX.tap();show('who');return}load(id);SFX.ok();const p=prof();if(p.name)say('Hello, '+p.name+'!');show('journey');toast(`${p.name||'Profil'} oynuyor`)};
 const WHO_C=['#ffb74d','#4fc3f7','#81c784','#f48fb1','#b39ddb'];
 function renderWho(){
   $('whoList').innerHTML=profiles.map((p,i)=>{const d=S.get('p_'+p.id,null)||{};return `<button data-pid="${p.id}" style="--wc:${WHO_C[i%WHO_C.length]}" aria-label="${esc(p.name||'Çocuk')} oynuyor"><span class="who-av">${avHtml(p.av)}</span><b>${esc(p.name||'Çocuk')}</b><small>${p.age||''} yaş · ★ ${d.stars||0}</small></button>`}).join('')+(profiles.length<4?`<button class="who-add" id="whoAdd" aria-label="Yeni profil ekle"><span class="who-av">+</span><b>Ekle</b><small>ebeveyn</small></button>`:'');
@@ -1547,12 +1557,32 @@ $('pCard').onclick=()=>{SFX.tap();wkCardOpen()};
 $('pCopy').onclick=()=>{const p=prof(),w=week(),words=[...new Set(w.flatMap(d=>d.v.words))].map(byId).filter(Boolean);
   const miss=Object.entries(P.miss).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([id])=>byId(id)).filter(Boolean);
   copyText(`Boya Duy Söyle · ${p.name||'Çocuğum'} · son 7 gün\nToplam süre: ${Math.round(w.reduce((s,d)=>s+d.v.sec,0)/60)} dk\nKazanılan oyun: ${w.reduce((s,d)=>s+d.v.wins,0)}\nBoyanan resim: ${w.reduce((s,d)=>s+d.v.col,0)}\nÇizim: ${w.reduce((s,d)=>s+d.v.drw,0)} · Şarkı/hikâye: ${w.reduce((s,d)=>s+d.v.lis,0)}\nYeni kelimeler: ${words.map(x=>`${x.en} (${x.tr})`).join(', ')||'-'}\nTekrar edilecekler: ${miss.map(x=>`${x.en} (${x.tr})`).join(', ')||'-'}`)};
-const printNow=html=>{$('printArea').innerHTML=html;try{window.print()}catch(e){}if(noFiles)toast('Bu önizlemede yazdırma kapalı; telefona yüklenen uygulamada çalışır')};
-$('tPrint').onclick=()=>{const t=THEMES.find(x=>x.id===$('tTheme').value),items=PICS.filter(x=>x.th===t.id);
-  printNow(`<h1 style="margin:4mm 0">${t.en} · ${t.tr}</h1><p>Adı: ______________________</p><div class="ws">${items.map(x=>`<div>${svgOf(x)}<div class="trc">${x.en}</div><div>${x.tr}</div></div>`).join('')}</div>`)};
-$('prBtn').onclick=()=>{const x=byId($('prSel').value);printNow(`<div class="one"><h1 style="font-size:48px;margin:20px 0">${x.en} · ${x.tr}</h1>${svgOf(x)}</div>`)};
-$('prPh').onclick=()=>DB.get('phl|'+pid).then(u=>{if(!u){toast('Henüz fotoğraftan boyama yapılmadı');return}printNow(`<div class="one"><h1 style="font-size:40px;margin:20px 0">Fotoğrafımı boyuyorum</h1><img src="${u}" style="max-width:100%;max-height:85vh"></div>`)}).catch(()=>toast('Boyama sayfası bulunamadı'));
-$('prBtn2').onclick=()=>{const x=byId($('prSel').value);if(!x)return;const d=document.createElement('div');d.innerHTML=svgOf(x);paint(d,x);{const sv=d.querySelector('svg');if(sv&&picStamps(x.id).length)sv.insertAdjacentHTML('beforeend',Damga.layer(picStamps(x.id)))}printNow(`<div class="one"><h1 style="font-size:48px;margin:20px 0">${x.en} · ${x.tr}</h1>${d.innerHTML}</div>`)};
+const printNow=html=>{$('printArea').innerHTML=html;try{window.print()}catch(e){}};
+$('tPrint').onclick=()=>{const t=THEMES.find(x=>x.id===$('tTheme').value),items=PICS.filter(x=>x.th===t.id);SFX.tap();
+  outOpen({title:'Çalışma kağıdı',name:`calisma-${t.id}.png`,text:`${t.en} / ${t.tr}\n`+items.map(x=>`${x.en} - ${x.tr}`).join('\n'),svg:outSheet(t),html:`<h1 style="margin:4mm 0">${t.en} · ${t.tr}</h1><p>Adı: ______________________</p><div class="ws">${items.map(x=>`<div>${svgOf(x)}<div class="trc">${x.en}</div><div>${x.tr}</div></div>`).join('')}</div>`})};
+$('prBtn').onclick=()=>{const x=byId($('prSel').value);if(!x)return;SFX.tap();outOpen({title:'Tek sayfa',name:`boyama-${x.id}.png`,text:`${x.en} · ${x.tr}`,...outOne(x,false)})};
+$('prPh').onclick=()=>DB.get('phl|'+pid).then(u=>{if(!u){toast('Henüz fotoğraftan boyama yapılmadı');return}SFX.tap();outOpen({title:'Fotoğrafın boyama sayfası',name:'foto-boyama.png',text:'Fotoğrafımı boyuyorum',...outPhoto(u)})}).catch(()=>toast('Boyama sayfası bulunamadı'));
+$('prBtn2').onclick=()=>{const x=byId($('prSel').value);if(!x)return;SFX.tap();outOpen({title:'Boyanmış hali',name:`boyanmis-${x.id}.png`,text:`${x.en} · ${x.tr}`,...outOne(x,true)})};
+// ---- Öğretmen çıktıları: her çıktı için Yazdır / Resim olarak indir / Paylaş (A4 oranlı görsel) ----
+const A4W=1240,A4H=1754;
+function a4Svg(title,body){const T=(x,y,t,fs,o='')=>`<text x="${x}" y="${y}" font-family="Fredoka,sans-serif" font-weight="700" font-size="${fs}" ${/fill=/.test(o)?'':'fill="#1d2a6b" '}text-anchor="middle" ${o}>${esc(t)}</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${A4W}" height="${A4H}" viewBox="0 0 ${A4W} ${A4H}"><rect width="${A4W}" height="${A4H}" fill="#fff"/>${T(A4W/2,120,title,64)}${body(T)}${T(A4W/2,A4H-40,'Boya · Duy · Söyle',26,'opacity=".45"')}</svg>`}
+const picAt=(html,x,y,s)=>html.replace(/^<svg/,`<svg x="${x}" y="${y}" width="${s}" height="${s}"`).replace(/ role="img" aria-label="[^"]*"/,'');
+function outSheet(t){const items=PICS.filter(x=>x.th===t.id),n=items.length,cols=n<=6?2:3,rows=Math.ceil(n/cols),top=260,cw=(A4W-120)/cols,ch=(A4H-top-90)/rows,fm=cols===2?84:62,s=Math.min(cw-60,ch-90-fm*.75);
+  return a4Svg(`${t.en} · ${t.tr}`,T=>`<text x="80" y="200" font-family="Fredoka,sans-serif" font-size="38" fill="#1d2a6b">Adı: ______________________</text>`+items.map((x,i)=>{const cx=60+(i%cols)*cw,cy=top+Math.floor(i/cols)*ch;
+    return `<rect x="${cx+8}" y="${cy+8}" width="${cw-16}" height="${ch-16}" rx="28" fill="none" stroke="#ccd" stroke-width="3"/>`+picAt(svgOf(x),cx+(cw-s)/2,cy+18,s)+T(cx+cw/2,cy+ch-66,x.en,Math.round(Math.min(fm,(cw-56)/(x.en.length*.66))),'fill="none" stroke="#6f7bc4" stroke-width="2.2" stroke-dasharray="5 4" letter-spacing="2"')+T(cx+cw/2,cy+ch-22,x.tr,28,'opacity=".75"')}).join(''))}
+function outOne(x,painted){let h=svgOf(x);if(painted){const d=document.createElement('div');d.innerHTML=h;paint(d,x);const sv=d.querySelector('svg');if(sv&&picStamps(x.id).length)sv.insertAdjacentHTML('beforeend',Damga.layer(picStamps(x.id)));h=d.innerHTML}
+  return {svg:a4Svg(`${x.en} · ${x.tr}`,()=>picAt(h,70,220,1100)),html:`<div class="one"><h1 style="font-size:48px;margin:20px 0">${x.en} · ${x.tr}</h1>${h}</div>`}}
+function outPhoto(u){return {svg:a4Svg('Fotoğrafımı boyuyorum',()=>`<image x="70" y="200" width="1100" height="1460" preserveAspectRatio="xMidYMid meet" href="${u}" xlink:href="${u}"/>`),html:`<div class="one"><h1 style="font-size:40px;margin:20px 0">Fotoğrafımı boyuyorum</h1><img src="${u}" style="max-width:100%;max-height:85vh"></div>`}}
+let outCur=null;
+function outOpen(o){outCur=o;const box=$('jrBox');box.innerHTML=`<h2>${esc(o.title)}</h2><div class="out-pv">${o.svg.replace(/^<svg xmlns="[^"]+" xmlns:xlink="[^"]+" width="\d+" height="\d+"/,'<svg role="img" aria-label="Önizleme"')}</div><div class="tools"><button class="btn" id="outPr">Yazdır</button><button class="btn" id="outDl">Resim olarak indir</button><button class="btn" id="outSh">Paylaş</button><button class="btn sm" id="outX">Kapat</button></div>`;
+  box.dataset.k='out';$('jrDlg').classList.add('on')}
+$('jrBox').addEventListener('click',async e=>{const box=$('jrBox');if(box.dataset.k!=='out')return;const b=e.target.closest('#outPr,#outDl,#outSh,#outX');if(!b||!outCur)return;SFX.tap();const o=outCur,close=()=>{$('jrDlg').classList.remove('on');box.dataset.k=''};
+  if(b.id==='outX'){close();return}
+  if(b.id==='outPr'&&!noFiles){close();printNow(o.html);return}
+  try{const blob=await svgPng(o.svg,A4W,A4H);
+    if(b.id==='outSh'){const r=await shareOrSave(blob,o.name,o.text);if(r!=='cancel'){toast(r==='shared'?'Paylaşıldı ✓':'Resim indirildi ✓');close()}return}
+    const url=URL.createObjectURL(blob);dlUrl(url,o.name);setTimeout(()=>URL.revokeObjectURL(url),4000);toast(b.id==='outPr'?'Yazdırma burada açılmıyor; resmi indirdik, oradan yazdırabilirsiniz ✓':'Resim indirildi ✓');close()}catch(x){toast('Resim oluşturulamadı')}});
 // en son boyanan resim: P.done'un sonu ya da dolgusu olan son resim
 const lastPainted=()=>{if(!P)return null;const d=(P.done||[]).slice(-1)[0];if(d&&byId(d))return d;const f=Object.keys(P.fills||{}).filter(k=>Object.keys(P.fills[k]||{}).length&&byId(k));return f.slice(-1)[0]||null};
 $('tCopy').onclick=()=>{const t=THEMES.find(x=>x.id===$('tTheme').value);copyText(`${t.en} / ${t.tr}\n`+PICS.filter(x=>x.th===t.id).map(x=>`${x.en} - ${x.tr}`).join('\n'))};
@@ -1851,7 +1881,7 @@ $('vList').addEventListener('click',async e=>{const b=e.target.closest('[data-a]
   if(recState){stopRec();return}
   if(!navigator.mediaDevices||!window.MediaRecorder){$('vErr').textContent='Bu cihaz ses kaydını desteklemiyor.';return}
   if(!gatePass.has('mic')&&!recState){withGate('mic','Sesli karne için mikrofon izni istenecek. Lütfen bir ebeveyn onaylasın.',()=>{const ba=b.dataset.a;setTimeout(()=>{const x=$('vList').querySelector(`.vr[data-id="${id}"] [data-a="${ba}"]`);if(x)x.click()},120)});return}
-  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(err){$('vErr').textContent=noFiles?'Bu önizlemede mikrofon kapalı; telefona yüklenen uygulamada çalışır.':'Mikrofon izni verilmedi. Tarayıcı ayarlarından izin verebilirsiniz.';return}
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(err){$('vErr').textContent=noFiles?'Mikrofon bu tarayıcıda kapalı; Bobo dinlemeden devam eder.':'Mikrofon izni verilmedi. Tarayıcı ayarlarından izin verebilirsiniz.';return}
   try{speechSynthesis.cancel()}catch(_){}
   stopSpeech();
   const mr=new MediaRecorder(stream),chunks=[];recState={mr,stream};b.classList.add('live');$('vErr').textContent=`Kayıt: "${p.en}" (3 saniye)`;
@@ -1977,14 +2007,17 @@ function openNum(id){show('num');id=id||nextPic('numDone');const p=byId(id);pick
   nm={p,f,cols,num:Object.fromEntries(keys.map(k=>[k,cols.indexOf(f[k])+1])),sel:1,filled:new Set(),total:keys.length};
   $('nmPage').innerHTML=svgOf(p);const svg=$('nmPage').querySelector('svg');svg.querySelectorAll('.r').forEach(r=>r.setAttribute('fill','#fff'));
   const ns='http://www.w3.org/2000/svg',g=document.createElementNS(ns,'g');svg.appendChild(g);
-  svg.querySelectorAll('.r').forEach(r=>{let bb;try{bb=r.getBBox()}catch(e){return}const t=document.createElementNS(ns,'text');t.setAttribute('x',bb.x+bb.width/2);t.setAttribute('y',bb.y+bb.height/2);t.setAttribute('class','nl');t.dataset.k=r.dataset.k;t.style.fontSize=Math.max(14,Math.min(30,Math.min(bb.width,bb.height)*.45))+'px';t.textContent=nm.num[r.dataset.k];g.appendChild(t)});
+  // renk köprüsü (renk-kopru.js): her bölgede rengin noktası; 5–7 yaşta içinde rakam, 3–4 yaşta yalnızca renk
+  svg.querySelectorAll('.r').forEach(r=>{let bb;try{bb=r.getBBox()}catch(e){return}const n=nm.num[r.dataset.k],L=Kopru.label(bb,n,nm.cols[n-1],age());
+    const t=document.createElementNS(ns,'g');t.setAttribute('class','nl nl-g');t.dataset.k=r.dataset.k;
+    t.innerHTML=`<circle class="nl-dot" cx="${L.cx.toFixed(1)}" cy="${L.cy.toFixed(1)}" r="${L.r.toFixed(1)}" fill="${L.fill}"/>${L.text?`<text x="${L.cx.toFixed(1)}" y="${L.cy.toFixed(1)}" style="font-size:${L.fs}px;fill:${L.ink}">${L.text}</text>`:''}`;g.appendChild(t)});
   renderNumPal();hlNum();$('nmPct').textContent='0%';guide('Color by number!','Numarayı seç, aynı numaralı yerleri boya!');
 }
-function renderNumPal(){$('nmPal').innerHTML=nm.cols.map((c,i)=>{const n=i+1,left=Object.entries(nm.num).some(([k,v])=>v===n&&!nm.filled.has(k));return `<button data-n="${n}" style="background:${c}" class="${n===nm.sel?'sel ':''}${left?'':'done'}">${n}</button>`}).join('')}
+function renderNumPal(){$('nmPal').innerHTML=nm.cols.map((c,i)=>{const n=i+1,left=Object.entries(nm.num).some(([k,v])=>v===n&&!nm.filled.has(k));return Kopru.palBtn(n,c,{age:age(),sel:n===nm.sel,done:!left,name:(colorName(c)||{}).en})}).join('')}
 function hlNum(){$('nmPage').querySelectorAll('.r').forEach(r=>{if(!nm.filled.has(r.dataset.k))r.classList.toggle('hl',nm.num[r.dataset.k]===nm.sel)})}
 $('nmPal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;nm.sel=+b.dataset.n;renderNumPal();hlNum();const cn=colorName(nm.cols[nm.sel-1]);cn?sayColor(cn):SFX.tap()});
 $('nmPage').addEventListener('click',e=>{if(!nm)return;const r=e.target.closest('.r');if(!r)return;const k=r.dataset.k;if(nm.filled.has(k))return;const svg=$('nmPage').querySelector('svg');
-  if(nm.num[k]!==nm.sel){SFX.no();const t=svg.querySelector(`.nl[data-k="${k}"]`);if(t){t.style.fill='#ff5a4e';setTimeout(()=>t.style.fill='',500)}return}
+  if(nm.num[k]!==nm.sel){SFX.no();const t=svg.querySelector(`.nl[data-k="${k}"]`);if(t){t.classList.remove('nl-no');void t.getBBox();t.classList.add('nl-no');setTimeout(()=>t.classList.remove('nl-no'),500)}return}
   nm.filled.add(k);r.classList.remove('hl');r.setAttribute('fill',nm.f[k]);const t=svg.querySelector(`.nl[data-k="${k}"]`);if(t)t.remove();
   const pr=nm.filled.size/nm.total;plink(pr);const [x,y]=svgPt(svg,e);sparkle(svg,x,y,nm.f[k]);$('nmPct').textContent=Math.round(pr*100)+'%';renderNumPal();
   const left=Object.entries(nm.num).filter(([kk,v])=>v===nm.sel&&!nm.filled.has(kk)).length;if(!left){const nx=nm.cols.findIndex((c,i)=>Object.entries(nm.num).some(([kk,v])=>v===i+1&&!nm.filled.has(kk)));if(nx>=0){nm.sel=nx+1;renderNumPal();hlNum()}}
@@ -2014,9 +2047,9 @@ async function openPix(id){show('pix');id=id||nextPic('pixDone');const p=byId(id
 }
 function drawPix(final){const {g,c,x}=px,n=g.n,cs=c.width/n;x.clearRect(0,0,c.width,c.width);x.textAlign='center';x.textBaseline='middle';x.font=`600 ${Math.floor(cs*.5)}px Fredoka, sans-serif`;
   g.cells.forEach((v,i)=>{const cx=(i%n)*cs,cy=Math.floor(i/n)*cs;if(!v)return;if(px.fill[i]){x.fillStyle=g.cols[v-1];x.fillRect(cx,cy,cs+.5,cs+.5);return}
-    x.fillStyle=v===px.sel?'#dfe3ff':'#f3f4fa';x.fillRect(cx+1,cy+1,cs-2,cs-2);if(cs>14){x.fillStyle=v===px.sel?'#3f4aa0':'#a3a9cf';x.fillText(v,cx+cs/2,cy+cs/2+1)}});
+    const K=Kopru.cell(g.cols[v-1],v===px.sel,age());x.fillStyle=K.bg;x.fillRect(cx+1,cy+1,cs-2,cs-2);if(K.num&&cs>14){x.fillStyle=K.fg;x.fillText(v,cx+cs/2,cy+cs/2+1)}});
   if(!final){x.strokeStyle='rgba(29,42,107,.08)';x.lineWidth=1;for(let i=0;i<=n;i++){x.beginPath();x.moveTo(i*cs,0);x.lineTo(i*cs,c.width);x.stroke();x.beginPath();x.moveTo(0,i*cs);x.lineTo(c.width,i*cs);x.stroke()}}}
-function renderPixPal(){$('pxPal').innerHTML=px.g.cols.map((col,i)=>{const n=i+1,left=px.g.cells.some((v,j)=>v===n&&!px.fill[j]);return `<button data-n="${n}" style="background:${col}" class="${n===px.sel?'sel ':''}${left?'':'done'}">${n}</button>`}).join('')}
+function renderPixPal(){$('pxPal').innerHTML=px.g.cols.map((col,i)=>{const n=i+1,left=px.g.cells.some((v,j)=>v===n&&!px.fill[j]);return Kopru.palBtn(n,col,{age:age(),sel:n===px.sel,done:!left,name:(colorName(col)||{}).en})}).join('')}
 $('pxPal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!px)return;px.sel=+b.dataset.n;renderPixPal();drawPix();const cn=colorName(px.g.cols[px.sel-1]);cn?sayColor(cn):SFX.tap()});
 {const c=$('pxC');let down=false;
   const hit=e=>{if(!px)return;const r=c.getBoundingClientRect(),n=px.g.n,i=Math.floor((e.clientX-r.left)/r.width*n),j=Math.floor((e.clientY-r.top)/r.height*n);if(i<0||j<0||i>=n||j>=n)return;const k=j*n+i;
@@ -2305,7 +2338,7 @@ $('nrScenes').addEventListener('click',async e=>{const b=e.target.closest('[data
   if(b.dataset.na==='del'){await DB.del(key).catch(()=>{});renderNarrate();return}
   if(recState){stopRec();return}
   if(!navigator.mediaDevices||!window.MediaRecorder){$('nrErr').textContent='Bu cihaz ses kaydını desteklemiyor.';return}
-  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(err){$('nrErr').textContent=noFiles?'Bu önizlemede mikrofon kapalı; telefona yüklenen uygulamada çalışır.':'Mikrofon izni verilmedi.';return}
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(err){$('nrErr').textContent=noFiles?'Mikrofon bu tarayıcıda kapalı; Bobo dinlemeden devam eder.':'Mikrofon izni verilmedi.';return}
   const mr=new MediaRecorder(stream),chunks=[];recState={mr,stream};b.textContent='■ Bitir';b.classList.add('live');$('nrErr').textContent='Kaydediliyor… Metni okuyun, bitince "Bitir"e basın (en fazla 40 sn).';
   mr.ondataavailable=ev=>{if(ev.data.size)chunks.push(ev.data)};
   mr.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());recState=null;const blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
@@ -2862,16 +2895,40 @@ function hwParse(code){try{const j=JSON.parse(b64d(code));const u=UNITS.find(x=>
 // açılışta adresteki #odev=… okunur, profil yüklenince o profile verilir
 (function(){const m=/^#odev=([A-Za-z0-9_-]{4,400})$/.exec(location.hash||'');if(!m)return;const hw=hwParse(m[1]);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(hw)S.set('hwPend',hw)})();
 function hwTake(){const hw=S.get('hwPend',null);if(!hw||!P)return;S.set('hwPend',null);if(P.hw&&P.hw.id===hw.id)return;P.hw=Object.assign(hw,{got:dk(),done:null,sent:false});save();
-  const u=UNITS.find(x=>x.id===hw.u);setTimeout(()=>{toast(`Öğretmenin ödevi geldi: Ünite ${u.no}`);sayTr('Öğretmeninden bir ödev geldi!')},800)}
+  const u=UNITS.find(x=>x.id===hw.u);setTimeout(()=>{toast(`Öğretmenin ödevi geldi: Ünite ${u.no}`);sayTr('Öğretmeninden bir ödev geldi! Haritadaki yıldıza dokun.');if(scr==='journey')renderWorld()},800)}
 const fmtDue=d=>{if(!d)return'';const [y,m,g]=d.split('-').map(Number);return `${g} ${['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'][m-1]}`};
+// ---- Ödev Yıldızı: haritada yazısız altın yıldız; bitince yeşil ✓ yıldız ve veliye paylaşılabilir özet kartı ----
+function hwStarSvg(done){return `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5l6 12.3 13.5 2-9.8 9.5 2.3 13.4L24 34.4l-12 6.3 2.3-13.4-9.8-9.5 13.5-2z" fill="${done?'#66bb6a':'#ffca28'}" stroke="#1d2a6b" stroke-width="2.6" stroke-linejoin="round"/>${done?'<path d="M16 24.5l5.5 5.5L32.5 19" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>':'<circle cx="19.5" cy="22" r="2" fill="#1d2a6b"/><circle cx="28.5" cy="22" r="2" fill="#1d2a6b"/><path d="M19.5 27.5q4.5 3.5 9 0" fill="none" stroke="#1d2a6b" stroke-width="2.2" stroke-linecap="round"/>'}</svg>`}
+function hwStar(){const hw=P.hw;if(!hw)return;const u=UNITS.find(x=>x.id===hw.u);if(!u)return;SFX.tap();
+  if(!hw.done){guide('Your teacher sent you homework!','Öğretmeninden bir ödev var! Hadi başlayalım.');openUnit(u);LS.hw=true;return}
+  openGate(()=>hwSummary(),'Ödev özetini paylaşmak için ebeveyn onayı gerekir.')}
+function hwText(hw,u){const r=hw.done;return `${prof().name||'Öğrenciniz'} · ${hw.from?hw.from+' ':''}ödevi tamamlandı ✓\nÜnite ${u.no}: ${u.en} (${u.tr})\nİlk denemede ${r.first}/${r.n} kelime, ${r.stars} yıldız · ${r.d}\n— Boya Duy Söyle`}
+function hwCardSvg(hw,u){const r=hw.done,p=prof(),W=720,H=900,ws=u.words.slice(0,8),T=(x,y,t,fs,o='')=>`<text x="${x}" y="${y}" font-family="Fredoka,sans-serif" font-weight="700" font-size="${fs}" fill="#1d2a6b" ${o}>${esc(t)}</text>`;
+  const av=avHtml(p.av).replace(/^<svg/,'<svg x="40" y="44" width="130" height="130"'),star=hwStarSvg(true).replace('<svg ','<svg x="560" y="40" width="120" height="120" ');
+  const pics=ws.map((id,i)=>{const q=byId(id);if(!q)return '';const d=document.createElement('div');d.innerHTML=svgOf(q);paintWith(d,defaultFill(q));const x=40+(i%4)*165,y=470+Math.floor(i/4)*190;
+    return `<rect x="${x}" y="${y}" width="150" height="176" rx="20" fill="#fff" stroke="#1d2a6b" stroke-width="3"/>`+d.innerHTML.replace(/^<svg/,`<svg x="${x+15}" y="${y+8}" width="120" height="120"`)+T(x+75,y+160,q.en,26,'text-anchor="middle"')}).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" rx="36" fill="#fff6e0"/><rect x="14" y="14" width="${W-28}" height="${H-28}" rx="28" fill="none" stroke="#ffca28" stroke-width="8"/>${av}${star}`+
+    T(190,100,(p.auto?'':p.name)||'Bravo!',46)+T(190,148,'Ödev tamam! ✓',34)+T(40,240,`Ünite ${u.no}: ${u.en}`,40)+T(40,286,`(${u.tr})`,28,'opacity=".75"')+
+    T(40,350,`İlk denemede ${r.first}/${r.n} kelime · ★ ${r.stars}`,32)+T(40,400,`${fmtDue(r.d)||r.d}${hw.from?' · '+hw.from:''}`,28,'opacity=".75"')+T(40,450,'Öğrendiği kelimeler:',28)+pics+T(W/2,H-34,'Boya · Duy · Söyle',26,'text-anchor="middle" opacity=".6"')+'</svg>'}
+// görsel üret (svg → png) ve paylaş/indir: telefonda paylaşım menüsü, yoksa indir + metni kopyala
+function svgPng(svg,w,h){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/png')};im.onerror=rej;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
+async function shareOrSave(blob,name,text){const f=new File([blob],name,{type:blob.type||'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text});return 'shared'}}catch(e){if(e&&e.name==='AbortError')return 'cancel'}
+  const u=URL.createObjectURL(blob);dlUrl(u,name);setTimeout(()=>URL.revokeObjectURL(u),4000);if(text)copyText(text);return 'saved'}
+async function hwSummary(){const hw=P.hw;if(!hw||!hw.done)return;const u=UNITS.find(x=>x.id===hw.u);if(!u)return;const box=$('jrBox'),svg=hwCardSvg(hw,u);
+  box.innerHTML=`<h2>Ödev özeti</h2><div class="hw-sum">${svg.replace(/^<svg xmlns="[^"]+" width="\d+" height="\d+"/,'<svg')}</div><div class="tools"><button class="btn big" id="hwShare">Paylaş</button><button class="btn" id="hwDl">Resim olarak indir</button><button class="btn sm" id="hwX">Kapat</button></div>`;
+  box.dataset.k='hw';$('jrDlg').classList.add('on')}
+$('jrBox').addEventListener('click',async e=>{const box=$('jrBox');if(box.dataset.k!=='hw')return;const b=e.target.closest('#hwShare,#hwDl,#hwX');if(!b)return;SFX.tap();const hw=P.hw,u=hw&&UNITS.find(x=>x.id===hw.u);
+  if(b.id==='hwX'||!u){$('jrDlg').classList.remove('on');box.dataset.k='';return}
+  try{const blob=await svgPng(hwCardSvg(hw,u),720,900),name=`odev-unite-${u.no}-${hw.done.d}.png`;let r;
+    if(b.id==='hwDl'){const url=URL.createObjectURL(blob);dlUrl(url,name);setTimeout(()=>URL.revokeObjectURL(url),4000);r='saved'}else r=await shareOrSave(blob,name,hwText(hw,u));
+    if(r!=='cancel'){hw.sent=true;save();toast(r==='shared'?'Paylaşıldı ✓':'Özet kartı indirildi ✓');$('jrDlg').classList.remove('on');box.dataset.k='';if(scr==='journey')renderWorld()}}catch(x){toast('Özet kartı oluşturulamadı')}});
 function renderHwCard(){const el=$('hwCard');if(!el)return;const hw=P&&P.hw;if(!hw||hw.sent){el.hidden=true;return}el.hidden=false;const u=UNITS.find(x=>x.id===hw.u);
   el.className='hwcard'+(hw.done?' done':'');
   el.innerHTML=`<span class="pc-i">${wVis(uIcon(u))}</span><span class="pc-t"><small>${hw.done?'Ödev tamam!':'Öğretmenin ödevi'}${hw.from?' · '+esc(hw.from):''}</small><b>Ünite ${u.no}: <span lang="en">${esc(u.en)}</span></b><i>${hw.done?'Öğretmene bildirmek için dokun (ebeveyn)':hw.due?'Son gün: '+fmtDue(hw.due):'Hadi başlayalım!'}</i></span><em>${hw.done?'Bildir':'Ödev'}</em>`;paintVis(el)}
 $('hwCard').addEventListener('click',()=>{const hw=P.hw;if(!hw)return;SFX.tap();const u=UNITS.find(x=>x.id===hw.u);
   if(!hw.done){openUnit(u);LS.hw=true;return}
-  openGate(()=>{const r=hw.done,t=`${prof().name||'Öğrenciniz'} · ${hw.from?hw.from+' ':''}ödevi tamamlandı ✓\nÜnite ${u.no}: ${u.en} (${u.tr})\nİlk denemede ${r.first}/${r.n} kelime, ${r.stars} yıldız · ${r.d}\n— Boya Duy Söyle`;
-    const fin=()=>{hw.sent=true;save();show('home')};
-    if(navigator.share)navigator.share({text:t}).then(fin).catch(()=>{copyText(t);fin()});else{copyText(t);fin()}},'Ödev sonucunu öğretmene göndermek için ebeveyn onayı gerekir.')});
+  openGate(()=>{show('journey');setTimeout(hwSummary,300)},'Ödev sonucunu öğretmene göndermek için ebeveyn onayı gerekir.')});
 function hwDone(first,n,stars){const hw=P.hw;if(!hw||hw.done||!LS||!LS.u||LS.u.id!==hw.u)return;hw.done={first,n,stars,d:dk()};save()}
 function renderHwMaker(){$('hwUnit').innerHTML=UNITS.map(u=>`<option value="${u.id}">Ünite ${u.no}: ${u.en} (${u.tr})</option>`).join('')}
 $('hwMake').onclick=()=>{const from=clean($('hwFrom').value,40),due=$('hwDue').value||'';const code=b64e(JSON.stringify({u:$('hwUnit').value,f:from,d:due,i:Date.now().toString(36)}));
@@ -3342,10 +3399,12 @@ function wmExtras(tod,last){const M=$('wMap'),row=M&&M.querySelector('.wm-row');
   const jar=(P.jar&&P.jar.ids)||[];M.insertAdjacentHTML('beforeend',`<button class="wm-jar${jar.length>=Secret.ITEMS.length?' full':''}" id="wmJar" aria-label="Keşif kavanozu: ${jar.length} buluntu"><svg viewBox="0 0 28 32" aria-hidden="true"><rect x="7" y="2" width="14" height="5" rx="2" fill="#a1887f" stroke="#1d2a6b" stroke-width="1.8"/><path d="M6 8h16c2 0 3 2 3 4v14c0 3-2 4-4 4H7c-2 0-4-1-4-4V12c0-2 1-4 3-4z" fill="#e3f6ff" fill-opacity=".85" stroke="#1d2a6b" stroke-width="1.8"/>${jar.slice(-4).map((id,i)=>`<g transform="translate(${5+(i%2)*9} ${12+Math.floor(i/2)*8}) scale(.4)">${(Secret.byId(id)||{}).svg||''}</g>`).join('')}</svg><b>${jar.length}</b></button>`);
   const sec=P.secF===dk()?null:Secret.today(dk(),pid,tod,last),mk=Secret.mark(gnL(),dkOff(1),P.days[dkOff(1)]),big=young();
   if(sec)row.insertAdjacentHTML('beforeend',`<button class="wm-sec sec-${sec.item.a}${big?' big':''}" id="wmSec" data-sec="${sec.item.id}" aria-label="Gizli bir şey var!">${Secret.svg(sec.item.id)}</button>`);
+  {const hw=P.hw;if(hw&&!hw.sent&&UNITS.some(x=>x.id===hw.u))M.insertAdjacentHTML('beforeend',`<button class="wm-hw${hw.done?' ok':''}" id="wmHw" aria-label="${hw.done?'Ödev tamam! Veliye özet':'Öğretmenin ödevi'}">${hwStarSvg(!!hw.done)}</button>`)}
   if(mk)M.insertAdjacentHTML('beforeend',`<button class="wm-mark" id="wmMark" aria-label="Dünkü resmin"><span class="wm-mk-in"></span></button>`);
   if(mk){const b=$('wmMark').querySelector('.wm-mk-in');b._mk=mk;if(mk.kind==='art'){const e=gnL().find(z=>z.t===mk.t);if(e)gnImg(e).then(u=>{if(u)b.innerHTML=`<img src="${u}" alt="">`})}else{const p=byId(mk.id);if(p){b.innerHTML=svgOf(p);paint(b,p)}}}
   const place=()=>{if(sec){const a=wmAt(sec.region,sec.x,sec.y),e=$('wmSec');if(a&&e)e.style.transform=`translate(${a[0]}px,${a[1]}px) translate(-50%,-50%)`}
-    if(mk){const j=$('wmJar'),e=$('wmMark');if(j&&e)e.style.setProperty('--mkx',(j.offsetLeft+j.offsetWidth+12)+'px')}};
+    if(mk){const j=$('wmJar'),e=$('wmMark');if(j&&e)e.style.setProperty('--mkx',(j.offsetLeft+j.offsetWidth+12)+'px')}
+    {const h=$('wmHw'),a=$('wmMark')||$('wmJar');if(h&&a)h.style.setProperty('--hwx',(a.offsetLeft+a.offsetWidth+12)+'px')}};
   requestAnimationFrame(place);clearTimeout(wmExtras.t);wmExtras.t=setTimeout(place,400)}
 window.addEventListener('resize',()=>{try{if(scr==='journey'&&($('wmSec')||$('wmMark')))renderWorld()}catch(e){}});
 function secFound(b){if(!b||b.classList.contains('found'))return;const it=Secret.byId(b.dataset.sec);if(!it)return;
@@ -3367,7 +3426,7 @@ function wmPlace(id,anim){const el=$('wMap'),b=$('wmBobo'),t=el&&el.querySelecto
   b.classList.toggle('hop',!!anim);b.style.transform=`translate(${t.offsetLeft+t.offsetWidth-48}px,${t.offsetTop-2}px)`;{const h=$('jrDolap');if(h)h.style.transform=`translate(${Math.max(t.offsetLeft-4,t.offsetLeft+t.offsetWidth-80)}px,${t.offsetTop-2}px)`}if(!anim)hCenter(el.querySelector('.wm-row'),t)}
 $('jrAlb').onclick=()=>{SFX.tap();guide('My album','Albümüm');show('album',{tab:1})};$('jrFamily').onclick=()=>{SFX.tap();openFamily()};
 const young=()=>age()<=4;
-$('wMap').addEventListener('click',e=>{{const s=e.target.closest('#wmSec');if(s){secFound(s);return}}if(e.target.closest('#wmJar')){openJar();return}{const m=e.target.closest('#wmMark');if(m){openMark(m.querySelector('.wm-mk-in')._mk);return}}if(e.target.closest('#jrDolap')){SFX.tap();guide('My wardrobe',"Bobo'nun Dolabı");wearShop();return}const t=e.target.closest('[data-wm]');if(!t)return;const w=WM.find(x=>x.id===t.dataset.wm);FX.region(t.dataset.wm);
+$('wMap').addEventListener('click',e=>{{const s=e.target.closest('#wmSec');if(s){secFound(s);return}}if(e.target.closest('#wmJar')){openJar();return}if(e.target.closest('#wmHw')){hwStar();return}{const m=e.target.closest('#wmMark');if(m){openMark(m.querySelector('.wm-mk-in')._mk);return}}if(e.target.closest('#jrDolap')){SFX.tap();guide('My wardrobe',"Bobo'nun Dolabı");wearShop();return}const t=e.target.closest('[data-wm]');if(!t)return;const w=WM.find(x=>x.id===t.dataset.wm);FX.region(t.dataset.wm);
   if(t.classList.contains('go'))return;
   // 3–4 yaş: ilk dokunuş bölgenin adını söyler (yanlış dokunma affedilir), ikinci dokunuş açar
   if(young()&&!t.classList.contains('armed')){$('wMap').querySelectorAll('.armed').forEach(x=>x.classList.remove('armed'));t.classList.add('armed');wmPlace(w.id,true);try{guide(w.en,w.tr)}catch(x){}clearTimeout(t._ar);t._ar=setTimeout(()=>t.classList.remove('armed'),5000);return}
@@ -3423,7 +3482,7 @@ function dqGo(i){const q=dqPlan(),s=q.s[i];if(!s)return;try{guide(DQ_SAY[s.k][0]
 function dayDo(k){try{if(!P)return;boboEv(k);const q=dqPlan(),i=DQ_KINDS.indexOf(k);if(i<0||q.done[i])return;q.done[i]=1;save()}catch(e){}}
 $('dayQ').addEventListener('click',e=>{const b=e.target.closest('[data-dq]');if(!b)return;SFX.tap();dqGo(+b.dataset.dq)});
 function renderJourney(){if(!P)return;applyAgeLook();renderDayQ();JR.back=false;JR.pend=null;const L=UL(),ci=jrIdx(),u=L[ci];JR.view=ci;const O=jrOrder(ci);
-  const p=prof();setAv($('jrAv'),p.av);$('jrName').textContent=(p.auto?'':p.name)||'Merhaba!';$('jrStars').textContent=P.stars;
+  const p=prof();setAv($('jrAv'),p.av);$('jrName').textContent=(p.auto?'':p.name)||'Merhaba!';$('jrStars').textContent=P.stars;meBadge(p);
   $('jrNo').textContent=`Bölüm ${ci+1} / ${L.length}`;$('jrEn').textContent=u.en;$('jrTr').textContent=u.tr;
   $('jrPrev').disabled=ci===0;$('jrNext').disabled=ci>=L.length-1;
   $('jrNext').classList.toggle('lk',ci<L.length-1&&!jrOpenCh(L,ci+1));
