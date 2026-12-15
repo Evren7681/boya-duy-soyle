@@ -508,7 +508,7 @@ function renderPal(){const my=(P&&P.myColors)||[];
 $('pal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='mcAdd'){SFX.tap();$('mcPanel').hidden=!$('mcPanel').hidden;mcUpd();return}
   if(b.dataset.mc!==undefined){const c=P.myColors[+b.dataset.mc];cur=Object.assign({c,mine:1},mixName(c))}else cur=PAL[+b.dataset.i];boboCol(cur&&cur.c);
-  setErase(false);if(stampOn)renderStampTray();SFX.paint(cur.c);$('pal').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));$('cname').innerHTML=`<b>${cur.en}</b> · ${cur.tr}`;if(cur.mine)say(cur.en);else sayColor(cur)});
+  setErase(false);if(stampOn){renderStampTray();const L=picStamps(pic.id),st=L[stpSel];if(st&&st.c&&!(Damga.byK(st.k)||{}).fixed&&st.c!==cur.c){pSnap();const M=L.slice();M[stpSel]=Object.assign({},st,{c:cur.c});setStamps(M)}}SFX.paint(cur.c);$('pal').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));$('cname').innerHTML=`<b>${cur.en}</b> · ${cur.tr}`;if(cur.mine)say(cur.en);else sayColor(cur)});
 const mcUpd=()=>{const h=+$('mcH').value,l=+$('mcL').value,c=hsl2hex(h,h>=360?0:85,l);$('mcPrev').style.background=c;const n=mixName(c);$('mcName').textContent=`${n.tr} · ${n.en}`;return c};
 ['mcH','mcL'].forEach(id=>$(id).addEventListener('input',mcUpd));
 $('mcX').onclick=()=>{SFX.tap();$('mcPanel').hidden=true};$('page').addEventListener('pointerdown',()=>{if(!$('mcPanel').hidden)$('mcPanel').hidden=true},true);
@@ -522,25 +522,39 @@ function pUndoState(){const b=$('pUndo');if(b)b.disabled=!PH_.size(pic.id)}
 function repaintPic(){if(paintMode()==='tap')paint($('page'),pic);else setupFinger();renderStamps()}
 const pSnap=()=>{PH_.push(pic.id,{f:P.fills[pic.id]||{},s:(P.stamps&&P.stamps[pic.id])||[]});pUndoState()};
 // ---- Sihirli Damgalar (damga.js): seçili renkle basılır, resimle birlikte saklanır, Geri al / Baştan ile kalkar ----
-let stampOn=false,stampK='star';
+let stampOn=false,stampK='star',stpSel=-1,stpDrag=null;
 const picStamps=id=>(P.stamps&&P.stamps[id])||[];
 function renderStamps(fresh){const pg=$('page');if(!pg||!pic)return;let L=pg.querySelector('.stp-layer');
   if(!L){pg.insertAdjacentHTML('beforeend','<svg class="stp-layer" viewBox="0 0 300 300" aria-hidden="true"></svg>');L=pg.querySelector('.stp-layer')}
-  L.innerHTML=Damga.layer(picStamps(pic.id),fresh)}
+  L.innerHTML=picStamps(pic.id).map((st,i)=>Damga.g(st,[i===fresh?'stp-new':'',stampOn&&i===stpSel?'stp-sel':''].join(' ').trim())).join('')}
 function renderStampTray(){const t=$('pStamps');if(!t)return;t.classList.toggle('big',ptools().big);
   t.innerHTML=Damga.STAMPS.map(x=>`<button data-stk="${x.k}" aria-label="${x.en}"${x.k===stampK?' class="sel"':''}>${Damga.svg(x.k,x.fixed?null:cur.c)}</button>`).join('')}
-function setStamp(on){stampOn=!!on;const b=$('pStamp');if(b){b.classList.toggle('on',stampOn);b.setAttribute('aria-pressed',stampOn?'true':'false')}$('pStamps').hidden=!stampOn;$('page').classList.toggle('stamping',stampOn);if(stampOn){if(eraseOn)setErase(false);renderStampTray()}}
+function setStamp(on){stampOn=!!on;const b=$('pStamp');if(b){b.classList.toggle('on',stampOn);b.setAttribute('aria-pressed',stampOn?'true':'false')}$('pStamps').hidden=!stampOn;$('page').classList.toggle('stamping',stampOn);if(stampOn){if(eraseOn)setErase(false);renderStampTray()}stpSel=stampOn?picStamps(pic&&pic.id).length-1:-1;stpDrag=null;if(pic)renderStamps()}
 function stampLabel(host,x,y,word){if(!host)return;const l=document.createElement('span');l.className='stp-lbl';l.textContent=word+'!';l.style.left=x+'px';l.style.top=y+'px';host.appendChild(l);setTimeout(()=>l.remove(),1300)}
-function placeStamp(e){const pg=$('page'),box=pg.querySelector('.stp-layer');if(!box)return;const r=box.getBoundingClientRect();if(!r.width)return;
-  const x=(e.clientX-r.left)*300/r.width,y=(e.clientY-r.top)*300/r.height;if(x<0||y<0||x>300||y>300)return;
-  const D=Damga.byK(stampK),st={k:stampK,x:Math.round(x),y:Math.round(y),s:Damga.sizeFor(age()),c:D.fixed?null:cur.c};
+// Taşınabilir damgalar: tepsiden seçmek resme TEK damga koyar (ortaya yakın boş yere) ve onu seçer; çocuk damgayı parmağıyla
+// sürükler ya da resimde bir yere dokunarak seçili damgayı oraya taşır. Silgi açıkken damgaya dokunmak onu kaldırır.
+const stpXY=e=>{const box=$('page').querySelector('.stp-layer');if(!box)return null;const r=box.getBoundingClientRect();if(!r.width)return null;return [(e.clientX-r.left)*300/r.width,(e.clientY-r.top)*300/r.height]};
+function setStamps(L,fresh){P.stamps=P.stamps||{};P.stamps[pic.id]=L;save();renderStamps(fresh)}
+function addStamp(){const D=Damga.byK(stampK),z=Damga.sizeFor(age()),[x,y]=Damga.spot(picStamps(pic.id),z),st={k:stampK,x,y,s:z,c:D.fixed?null:cur.c};
   const res=Damga.add(picStamps(pic.id),st);if(res.full){SFX.tap();toast('Resmin çok süslü oldu!');return}
-  pSnap();P.stamps=P.stamps||{};P.stamps[pic.id]=res.list;save();renderStamps(res.list.length-1);
-  SFX.stamp?SFX.stamp():SFX.pop();stampLabel(pg,e.clientX-pg.getBoundingClientRect().left,e.clientY-pg.getBoundingClientRect().top,D.en);try{say(D.en)}catch(x){}}
-$('pStamp').onclick=()=>{setStamp(!stampOn);SFX.tap();if(stampOn)guide('Magic stamps!','Sihirli damgalar! Birini seç, resme dokun.')};
-$('pStamps').addEventListener('click',e=>{const b=e.target.closest('[data-stk]');if(!b)return;stampK=b.dataset.stk;SFX.tap();$('pStamps').querySelectorAll('[data-stk]').forEach(x=>x.classList.toggle('sel',x===b));try{say(Damga.word(stampK))}catch(x){}});
-$('page').addEventListener('pointerdown',e=>{if(!stampOn||scr!=='color')return;e.stopPropagation();e.preventDefault();placeStamp(e)},true);
-$('page').addEventListener('click',e=>{if(stampOn)e.stopPropagation()},true);
+  pSnap();stpSel=res.list.length-1;setStamps(res.list,stpSel);SFX.stamp?SFX.stamp():SFX.pop();
+  const pg=$('page'),L=pg.querySelector('.stp-layer'),r=L.getBoundingClientRect(),q=pg.getBoundingClientRect();stampLabel(pg,r.left-q.left+x*r.width/300,r.top-q.top+y*r.height/300,D.en);
+  try{say(D.en)}catch(_){}if(!P.stpTip){P.stpTip=1;save();setTimeout(()=>guide('Move it!','Damgayı parmağınla istediğin yere kaydır!'),900)}}
+$('pStamp').onclick=()=>{setStamp(!stampOn);SFX.tap();if(stampOn)guide('Magic stamps!','Sihirli damgalar! Birini seç, sonra parmağınla istediğin yere kaydır.')};
+$('pStamps').addEventListener('click',e=>{const b=e.target.closest('[data-stk]');if(!b)return;stampK=b.dataset.stk;$('pStamps').querySelectorAll('[data-stk]').forEach(x=>x.classList.toggle('sel',x===b));addStamp()});
+$('page').addEventListener('pointerdown',e=>{if(scr!=='color'||!pic)return;const L=picStamps(pic.id);
+  if(eraseOn&&L.length){const p=stpXY(e);const i=p?Damga.hit(L,p[0],p[1]):-1;if(i<0)return;e.stopPropagation();e.preventDefault();pSnap();stpSel=-1;setStamps(Damga.remove(L,i));SFX.pop();stpEat=true;return}
+  if(!stampOn)return;e.stopPropagation();e.preventDefault();const p=stpXY(e);if(!p)return;const i=Damga.hit(L,p[0],p[1]);
+  if(i>=0){stpSel=i;stpDrag={i,id:e.pointerId,moved:false,dx:L[i].x-p[0],dy:L[i].y-p[1]};try{$('page').setPointerCapture(e.pointerId)}catch(_){}renderStamps();SFX.tap();return}
+  if(stpSel>=0&&L[stpSel]){pSnap();setStamps(Damga.move(L,stpSel,p[0],p[1]));SFX.tap();return}
+  guide('Pick a stamp!','Önce aşağıdan bir damga seç.')},true);
+$('page').addEventListener('pointermove',e=>{if(!stpDrag||e.pointerId!==stpDrag.id)return;const p=stpXY(e);if(!p)return;e.preventDefault();
+  if(!stpDrag.moved){stpDrag.moved=true;pSnap()}const L=Damga.move(picStamps(pic.id),stpDrag.i,p[0]+stpDrag.dx,p[1]+stpDrag.dy);P.stamps[pic.id]=L;
+  const g=$('page').querySelectorAll('.stp-layer .stp')[stpDrag.i],st=L[stpDrag.i];if(g&&st)g.setAttribute('transform',`translate(${(st.x-st.s/2).toFixed(1)} ${(st.y-st.s/2).toFixed(1)}) scale(${(st.s/40).toFixed(3)})`)},true);
+const stpUp=e=>{if(!stpDrag)return;const m=stpDrag.moved;stpDrag=null;if(m){save();renderStamps();SFX.pop()}};
+$('page').addEventListener('pointerup',stpUp,true);$('page').addEventListener('pointercancel',stpUp,true);
+let stpEat=false;
+$('page').addEventListener('click',e=>{if(stampOn||stpEat){stpEat=false;e.stopPropagation()}},true);
 const regAt=(x,y)=>{const el=document.elementFromPoint(x,y),r=el&&el.closest&&el.closest('#page .r');return r||null};
 function tapFill(r,e){const k=r.dataset.k,f=P.fills[pic.id];
   if(eraseOn){if(!f[k])return false;pSnap();delete f[k];r.setAttribute('fill','#fff');save();SFX.pop();return true}
@@ -1096,8 +1110,8 @@ const DPAL=[...PAL.map(c=>c.c),'#1d2a6b','rb'];
 const SIZES=[5,12,24];
 let dw={mode:'free',color:'#1d2a6b',size:1,tool:'pen',brush:'pen',mirror:0,hue:0,undo:[],stamp:null,W:0,Pp:0,dpr:1,ctx:null,step:0,steps:[],lesson:null,hide:false};
 const stampImgs={};
-function stampImg(id){
-  if(/^m:/.test(id)){const k=id.slice(2),D=Damga.byK(k),c=D&&D.fixed?'':dw.color,key=id+'|'+c;if(stampImgs[key])return stampImgs[key];
+function stampImg(id,col){
+  if(/^m:/.test(id)){const k=id.slice(2),D=Damga.byK(k),c=D&&D.fixed?'':(col||dw.color),key=id+'|'+c;if(stampImgs[key])return stampImgs[key];
     const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(Damga.doc(k,c||null,300));stampImgs[key]=img;return img}
   if(stampImgs[id])return stampImgs[id];
   const p=byId(id),div=document.createElement('div');div.innerHTML=svgOf(p);paintWith(div,colorOf(p));
@@ -1106,7 +1120,7 @@ function stampImg(id){
   stampImgs[id]=img;return img;
 }
 function openDraw(mode){
-  dw.mode=mode;dw.tool='pen';dw.undo=[];dw.mirror=0;
+  dw.mode=mode;dw.tool='pen';dw.undo=[];dw.mirror=0;dw.st=[];dw.stSel=-1;dwStRender();
   show('draw');
   const steps=mode==='steps';
   ['stInfo','stDots','stPick','stNav','stStg','stFav'].forEach(id=>$(id).hidden=!steps);$('dwLookRow').hidden=steps;$('dwHint').hidden=steps;
@@ -1128,7 +1142,7 @@ function renderDTools(){
   $('dwPal').innerHTML=DPAL.map(c=>c==='rb'?`<button class="rb${dw.tool==='rainbow'?' sel':''}" data-c="rb" aria-label="rainbow"></button>`:`<button style="background:${c}" data-c="${c}"${dw.tool==='pen'&&dw.color===c?' class="sel"':''} aria-label="renk"></button>`).join('');
   $('dwBr').innerHTML=BRUSHES.map(b=>`<button data-br="${b.id}" class="${dw.brush===b.id&&dw.tool!=='eraser'&&dw.tool!=='stamp'?'sel':''}" aria-label="${b.tr}"><svg viewBox="0 0 24 24" fill="none" stroke="${dw.tool==='rainbow'?'#7e57c2':dw.color}" stroke-linecap="round">${BR_I[b.id]}</svg><small>${b.tr}</small></button>`).join('');
   {const i=dw.size||0;$('dwSizes').innerHTML=`<button data-s="${i}" class="sz-cyc" aria-label="Kalınlık: ${['ince','orta','kalın'][i]||''}"><i style="width:${6+i*7}px;height:${6+i*7}px"></i></button>`}
-  [['dwEraser',dw.tool==='eraser'],['dwStampBtn',dw.tool==='stamp'],['dwMirror',dw.mirror>0]].forEach(([id,on])=>{const b=$(id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});$('dwTools').classList.toggle('big',ptools().big);
+  [['dwEraser',dw.tool==='eraser'],['dwStampBtn',dw.tool==='stamp'],['dwMirror',dw.mirror>0]].forEach(([id,on])=>{const b=$(id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});$('dwTools').classList.toggle('big',ptools().big);dwStRender();
 }
 $('dwPal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c==='rb')FX.play('chime');else SFX.paint(b.dataset.c);
   if(b.dataset.c==='rb'){dw.tool='rainbow';say('Rainbow!')}else{dw.tool='pen';dw.color=b.dataset.c;boboCol(dw.color);const pc=PAL.find(x=>x.c===dw.color);say(pc?pc.en:'dark blue')}
@@ -1144,16 +1158,16 @@ function dwStampTray(more){const T=$('dwStamps');T.classList.toggle('big',age()<
   T.innerHTML=Damga.STAMPS.map(x=>`<button data-st="m:${x.k}" class="mg${dw.stamp==='m:'+x.k?' sel':''}" aria-label="${x.en}">${Damga.svg(x.k,x.fixed?null:dw.color)}</button>`).join('')+
     (more?PICS.filter(p=>p.th!=='shapes').concat(PICS.filter(p=>p.th==='shapes')).map(p=>`<button data-st="${p.id}"${dw.stamp===p.id?' class="sel"':''} aria-label="${p.en}">${svgOf(p)}</button>`).join(''):(age()>=6?'<button class="stp-more" data-more="1">Daha fazla</button>':''));
   if(more)T.querySelectorAll('button[data-st]:not(.mg)').forEach(b=>paintWith(b,colorOf(byId(b.dataset.st))));if(dw.stamp)stampImg(dw.stamp)}
-$('dwStamps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.more){SFX.tap();dwStampTray(true);return}dw.stamp=b.dataset.st;dw.tool='stamp';stampImg(dw.stamp);$('dwStamps').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));if(/^m:/.test(dw.stamp))say(Damga.word(dw.stamp.slice(2)));else sayWord(byId(dw.stamp));renderDTools()});
+$('dwStamps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.more){SFX.tap();dwStampTray(true);return}dw.stamp=b.dataset.st;dw.tool='stamp';stampImg(dw.stamp);$('dwStamps').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));renderDTools();dwStAdd()});
 $('dwMirror').onclick=()=>{dw.mirror=(dw.mirror+1)%3;$('dwWrap').className='vis canvasw'+(dw.mirror?' m'+dw.mirror:'');SFX.tap();toast(['Ayna kapalı','Ayna: iki taraf','Ayna: dört taraf'][dw.mirror]);if(dw.mirror)say('Mirror magic!');renderDTools()};
-const pushUndo=()=>{try{dw.undo.push(dw.ctx.getImageData(0,0,dw.Pp,dw.Pp));if(dw.undo.length>8)dw.undo.shift()}catch(e){}};
-$('dwUndo').onclick=()=>{const u=dw.undo.pop();if(u){dw.ctx.putImageData(u,0,0);SFX.tap()}else SFX.no()};
-holdBtn($('dwClear'),()=>{dw.savedT=null;pushUndo();dw.ctx.clearRect(0,0,dw.Pp,dw.Pp);SFX.mix();$('dwLook').disabled=true;bbHide()});
+const pushUndo=()=>{try{dw.undo.push({im:dw.ctx.getImageData(0,0,dw.Pp,dw.Pp),st:(dw.st||[]).map(o=>Object.assign({},o))});if(dw.undo.length>8)dw.undo.shift()}catch(e){}};
+$('dwUndo').onclick=()=>{const u=dw.undo.pop();if(u){dw.ctx.putImageData(u.im,0,0);dw.st=u.st||[];if(dw.stSel>=dw.st.length)dw.stSel=dw.st.length-1;dwStRender();SFX.tap()}else SFX.no()};
+holdBtn($('dwClear'),()=>{dw.savedT=null;pushUndo();dw.ctx.clearRect(0,0,dw.Pp,dw.Pp);dw.st=[];dw.stSel=-1;dwStRender();SFX.mix();$('dwLook').disabled=true;bbHide()});
 // =============== Bobo Baksın!: çizimi cihazda inceler (bobo-bak.js), sıcak bir yorum yapar; not vermez ===============
 let bbTok=0;
 function bbHide(){bbTok++;const o=$('bbLook');if(o){o.hidden=true;o.className='bb-look';o.innerHTML=''}}
 async function boboLook(){const b=$('dwLook');if(b.disabled||!window.BoboBak)return;SFX.tap();b.disabled=true;const tok=++bbTok;
-  let r;try{r=await BoboBak.analyzeDrawing($('dwC').toDataURL('image/png'))}catch(e){r=null}
+  let r;try{r=await BoboBak.analyzeDrawing(dwFlat().toDataURL('image/png'))}catch(e){r=null}
   if(tok!==bbTok)return;b.disabled=false;if(!r)return;if(!r.empty)boboEv('look');
   const o=$('bbLook'),bear=byId('bear')||PICS[0];o.innerHTML=`<span class="bb-bobo">${boboHtml()}<i class="bb-lens" aria-hidden="true">🔍</i></span><div class="bb-say" role="status"><b lang="en">${esc(r.lines.en)}</b><small>${esc(r.lines.tr)}</small></div>`;
   paintWith(o.querySelector('.bb-bobo'),defaultFill(bear));o.hidden=false;o.className='bb-look'+(reducedMotion()?' talk':' scan');
@@ -1197,9 +1211,7 @@ function snapPt(p){if(!dwSnap)return p;let best=null,bd=1e9;for(const q of dwSna
   const c=$('dwC');let down=false,lp=null,sm=null;
   const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*dw.Pp/r.width,(e.clientY-r.top)*dw.Pp/r.height]};
   c.addEventListener('pointerdown',e=>{e.preventDefault();pushUndo();const p=pt(e);if(dw.mode!=='steps'){$('dwLook').disabled=false;bbHide()}
-    if(dw.tool==='stamp'){const img=stampImg(dw.stamp),s=dw.Pp*(age()<=4?.3:.24);const drawS=()=>{dw.ctx.globalCompositeOperation='source-over';mirrors(...p).forEach(q=>{try{dw.ctx.drawImage(img,q[0]-s/2,q[1]-s/2,s,s)}catch(_){}})};if(img.complete&&img.naturalWidth)drawS();else img.addEventListener('load',drawS,{once:true});SFX.stamp();
-      if(/^m:/.test(dw.stamp)){const k=dw.stamp.slice(2),w=$('dwWrap');stampLabel(w,p[0]/dw.dpr,p[1]/dw.dpr,Damga.word(k));const pop=document.createElement('i');pop.className='stp-pop';pop.style.left=p[0]/dw.dpr+'px';pop.style.top=p[1]/dw.dpr+'px';w.appendChild(pop);setTimeout(()=>pop.remove(),500);try{say(Damga.word(k))}catch(_){}}
-      return}
+    if(dw.tool==='stamp'){dw.undo.pop();const o=dw.st[dw.stSel];if(o){pushUndo();o.x=Math.max(0,Math.min(1,p[0]/dw.Pp));o.y=Math.max(0,Math.min(1,p[1]/dw.Pp));dwStRender();SFX.tap()}else guide('Pick a stamp!','Önce aşağıdan bir damga seç.');return}
     if(dw.mode==='steps')snapPrep();const s=snapPt(p);
     down=true;lp=s;sm=s;try{c.setPointerCapture(e.pointerId)}catch(_){}seg(s,[s[0]+.1,s[1]+.1])});
   // akıllı yumuşatma: titrek parmak çizgisi hafif ortalanır (gecikme yok, her hareket hemen çizilir)
@@ -1214,8 +1226,8 @@ function dwAlive(p){const w=$('dwWrap');if(reducedMotion())return;const id=p&&p.
 function aliveGo(host,target,kind,cb,o={}){const st=Alive.play(host,target,Object.assign({kind,reduced:reducedMotion(),bobo:boboPainted()},o,{onEnd:cb}));if(!st){if(cb)cb();return null}
   try{FX.play('win')}catch(e){}return st}
 function saveDrawing(silent,prev){
-  const t=document.createElement('canvas');t.width=t.height=360;const x=t.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,360,360);x.drawImage($('dwC'),0,0,360,360);
-  const o={fd:1};if(dw.mode==='steps'&&dw.lesson){o.w=dw.lesson;o.b=Date.now()%6;ageSig('steps')}{const a=artColors($('dwC'));if(a.cols.length)o.col=a.cols}
+  const t=document.createElement('canvas');t.width=t.height=360;const x=t.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,360,360);x.drawImage(dwFlat(),0,0,360,360);
+  const o={fd:1};if(dw.mode==='steps'&&dw.lesson){o.w=dw.lesson;o.b=Date.now()%6;ageSig('steps')}{const a=artColors(dwFlat());if(a.cols.length)o.col=a.cols}
   if(chwPend){chwPend=false;const wk=wkNo();o.ch=wk;o.w=o.w||wkTask().w;o.b=1;P.chw=wk;giveStar(2);setTimeout(()=>toast('Haftanın görevi tamam! +2 yıldız ve rozet'),900)}
   const T=artPut(t.toDataURL('image/jpeg',.72),o,prev);if(!silent){SFX.ok();toast('Sanat Duvarına asıldı ★');say('Beautiful!')}return T
 }
@@ -1231,7 +1243,7 @@ function stepsOf(p){
   return out;
 }
 function pickLesson(id){
-  dw.lesson=id;dw.steps=stepsOf(byId(id));dw.step=0;dw.hide=false;dw.undo=[];dw.ctx.clearRect(0,0,dw.Pp,dw.Pp);
+  dw.lesson=id;dw.steps=stepsOf(byId(id));dw.step=0;dw.hide=false;dw.undo=[];dw.st=[];dw.stSel=-1;dwStRender();dw.ctx.clearRect(0,0,dw.Pp,dw.Pp);
   renderStPick();stLook();
 }
 function renderStep(speak){
@@ -1249,7 +1261,7 @@ function renderStep(speak){
 }
 $('stPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SFX.tap();pickLesson(b.dataset.l)});
 $('stNext').onclick=()=>{if(dw.stage==='look'){dw.step=0;SFX.tap();renderStep(true);return}if(dw.stage==='paint'){if(dw.aliving)return;saveDrawing(true);const L=dw.lesson,lp=byId(L);toast('Sanat Duvarına asıldı ★');dw.aliving=true;guide('Yay! You did it!','Yaşasın! Çizimin canlandı!');
-    aliveGo($('dwWrap'),[$('dwGuide'),$('dwC')],Alive.motionFor(lp),()=>{dw.aliving=false;if(scr!=='draw'||dw.lesson!==L)return;pic=lp;win({stay:true});const i=STEP_PICS.indexOf(L);pickLesson(STEP_PICS[(i+1)%STEP_PICS.length])});return}dw.step++;SFX.tap();renderStep(true)};
+    aliveGo($('dwWrap'),[$('dwGuide'),$('dwC'),$('dwSt')],Alive.motionFor(lp),()=>{dw.aliving=false;if(scr!=='draw'||dw.lesson!==L)return;pic=lp;win({stay:true});const i=STEP_PICS.indexOf(L);pickLesson(STEP_PICS[(i+1)%STEP_PICS.length])});return}dw.step++;SFX.tap();renderStep(true)};
 $('stPrev').onclick=()=>{SFX.tap();if(dw.stage==='look')return stLook();if(dw.stage==='paint'){dw.step=dw.steps.length-1;return renderStep(true)}if(dw.step>0){dw.step--;renderStep(true)}};
 $('stHide').onclick=()=>{dw.hide=!dw.hide;$('stHide').textContent=dw.hide?'İzi göster':'İzi gizle';renderStep(false)};
 
@@ -3995,4 +4007,28 @@ $('jrBox').addEventListener('click',e=>{const box=$('jrBox');if(box.dataset.k!==
   const b=e.target.closest('[data-sz]');if(!b||b.disabled||box.classList.contains('busy'))return;const p=byId(sz.tg);
   if(b.dataset.sz===sz.tg){SFX.ok();b.classList.add('ok');say(`Yes! ${p.en}!`);sz.r++;box.classList.add('busy');setTimeout(()=>{box.classList.remove('busy');if(sz&&box.dataset.k==='sz')szRound()},1100)}
   else{SFX.no();b.disabled=true;b.classList.add('ruled');say(`Try again! Where is the ${p.en}?`)}});
+
+// ---- Serbest Çiz taşınabilir damgalar: tuvale basılmaz, üstünde nesne olarak durur (dw.st, 0..1 koordinat) ----
+// tepsiden seçmek TEK damga ekler; damga sürüklenir ya da seçiliyken tuvalde bir yere dokununca oraya gider; silgiyle dokununca kalkar.
+// Kaydetme, Bobo Baksın ve renk özeti dwFlat() ile çizim + damgaları birleştirir.
+function dwStSrc(o){const im=stampImg(o.id,o.c);return im&&im.src||''}
+function dwStRender(fresh){const L=$('dwSt');if(!L)return;const on=dw.tool==='stamp';$('dwWrap').classList.toggle('st-on',on);$('dwWrap').classList.toggle('st-er',dw.tool==='eraser');
+  L.innerHTML=(dw.st||[]).map((o,i)=>`<img data-i="${i}" src="${dwStSrc(o)}" alt="" draggable="false" class="${on&&i===dw.stSel?'sel':''}${i===fresh?' stp-new':''}" style="left:${(o.x*100).toFixed(2)}%;top:${(o.y*100).toFixed(2)}%;width:${(o.s*100).toFixed(2)}%;height:${(o.s*100).toFixed(2)}%">`).join('')}
+function dwStAdd(){if(!dw.stamp)return;dw.st=dw.st||[];if(dw.st.length>=Damga.MAX){SFX.tap();toast('Resmin çok süslü oldu!');return}
+  const z=age()<=4?.3:.24,[x,y]=Damga.spot(dw.st.map(o=>({x:o.x*300,y:o.y*300,s:o.s*300})),z*300),D=/^m:/.test(dw.stamp)?Damga.byK(dw.stamp.slice(2)):null;
+  pushUndo();dw.st.push({id:dw.stamp,c:D&&D.fixed?'':dw.color,x:x/300,y:y/300,s:z});dw.stSel=dw.st.length-1;dwStRender(dw.stSel);
+  if(dw.mode!=='steps'){$('dwLook').disabled=false;bbHide()}SFX.stamp?SFX.stamp():SFX.pop();
+  const w=$('dwWrap');if(D){stampLabel(w,x/300*w.clientWidth,y/300*w.clientHeight,Damga.word(D.k));try{say(Damga.word(D.k))}catch(_){}}else sayWord(byId(dw.stamp));
+  if(!P.stpTip){P.stpTip=1;save();setTimeout(()=>guide('Move it!','Damgayı parmağınla istediğin yere kaydır!'),900)}}
+function dwFlat(){const c=$('dwC');if(!dw.st||!dw.st.length)return c;const t=document.createElement('canvas');t.width=t.height=dw.Pp;const x=t.getContext('2d');x.drawImage(c,0,0);
+  dw.st.forEach(o=>{const im=stampImg(o.id,o.c),z=o.s*dw.Pp;try{if(im&&im.complete&&im.naturalWidth)x.drawImage(im,o.x*dw.Pp-z/2,o.y*dw.Pp-z/2,z,z)}catch(_){}});return t}
+{const L=$('dwSt');let dg=null;
+  L.addEventListener('pointerdown',e=>{const im=e.target.closest('img[data-i]');if(!im)return;const i=+im.dataset.i;e.preventDefault();e.stopPropagation();
+    if(dw.tool==='eraser'){pushUndo();dw.st.splice(i,1);dw.stSel=-1;dwStRender();SFX.pop();return}
+    if(dw.tool!=='stamp')return;const r=$('dwWrap').getBoundingClientRect(),o=dw.st[i];dw.stSel=i;dg={i,id:e.pointerId,r,dx:o.x-(e.clientX-r.left)/r.width,dy:o.y-(e.clientY-r.top)/r.height,moved:false};
+    try{L.setPointerCapture(e.pointerId)}catch(_){}dwStRender();SFX.tap()});
+  L.addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;e.preventDefault();const o=dw.st[dg.i];if(!o)return;if(!dg.moved){dg.moved=true;pushUndo()}
+    o.x=Math.max(0,Math.min(1,(e.clientX-dg.r.left)/dg.r.width+dg.dx));o.y=Math.max(0,Math.min(1,(e.clientY-dg.r.top)/dg.r.height+dg.dy));
+    const im=L.querySelector(`img[data-i="${dg.i}"]`);if(im){im.style.left=(o.x*100).toFixed(2)+'%';im.style.top=(o.y*100).toFixed(2)+'%'}});
+  const up=()=>{if(dg&&dg.moved)SFX.pop();dg=null};L.addEventListener('pointerup',up);L.addEventListener('pointercancel',up)}
 }

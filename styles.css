@@ -2567,3 +2567,10 @@ html.quiet .fin{padding:0}html.quiet .fin .fin-c{width:46px;height:46px;font-siz
 
 .ages #wzAgePv{grid-column:1/-1}#wzAgePv .age-pv{margin:2px 0 6px}
 .ages .age-pv b,.age-pv b{font-size:inherit;color:inherit;width:auto;display:inline;font-weight:800}.ages .age-pv{text-align:left}
+.stp-sel{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 3px #1e88e5) drop-shadow(0 0 2px #1e88e5)}#page.stamping{cursor:grab}
+
+/* Serbest Çiz taşınabilir damgalar */
+.dw-st{position:absolute;inset:0;pointer-events:none;z-index:2;touch-action:none}
+.dw-st img{position:absolute;transform:translate(-50%,-50%);pointer-events:none;user-select:none;-webkit-user-drag:none}
+.st-on .dw-st img,.st-er .dw-st img{pointer-events:auto;cursor:grab}
+.st-on .dw-st img.sel{filter:drop-shadow(0 0 3px #1e88e5) drop-shadow(0 0 6px #1e88e5)}

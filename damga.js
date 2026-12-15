@@ -23,5 +23,14 @@
   function doc(k,c,px=200){return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 40 40">${inner(k,c)}</svg>`}
   const sizeFor=age=>age<=4?66:age<=5?54:46;
   function add(list,st){const L=(list||[]).slice();if(L.length>=MAX)return {list:L,full:true};L.push(st);return {list:L,full:false}}
-  window.Damga={STAMPS,MAX,byK,svg,g,layer,doc,sizeFor,add,word:k=>(byK(k)||{}).en||''};
+  // ---- taşınabilir damgalar: her dokunuş tek damga ekler, sonra parmakla istenen yere kaydırılır ----
+  // hit: (x,y) noktasındaki en üstteki damga (son eklenen üstte); yoksa -1. Pay: kenarın %60'ı (küçük parmaklar için cömert).
+  function hit(list,x,y){const L=list||[];for(let i=L.length-1;i>=0;i--){const st=L[i],r=(st.s||48)*.6;if(Math.abs(st.x-x)<=r&&Math.abs(st.y-y)<=r)return i}return -1}
+  // move: damgayı kopya listede yeni yere taşır; merkez resim kutusunun (0..W) içinde kalır
+  function move(list,i,x,y,W=300){const L=(list||[]).slice();if(!L[i])return L;const h=(L[i].s||48)/2;L[i]=Object.assign({},L[i],{x:Math.round(Math.max(h*.4,Math.min(W-h*.4,x))),y:Math.round(Math.max(h*.4,Math.min(W-h*.4,y)))});return L}
+  function remove(list,i){const L=(list||[]).slice();if(i>=0&&i<L.length)L.splice(i,1);return L}
+  // spot: yeni damga için ortaya yakın, başka damgayla çakışmayan yer (sarmal arama)
+  function spot(list,s,W=300){const L=list||[],c=W/2;for(let r=0;r<W/2;r+=s*.55)for(let a=0;a<360;a+=r?40:360){const x=c+r*Math.cos(a*Math.PI/180),y=c+r*Math.sin(a*Math.PI/180);
+      if(x<s/2||y<s/2||x>W-s/2||y>W-s/2)continue;if(!L.some(st=>Math.hypot(st.x-x,st.y-y)<(st.s||48)*.7))return [Math.round(x),Math.round(y)]}return [c,c]}
+  window.Damga={STAMPS,MAX,byK,svg,g,layer,doc,sizeFor,add,hit,move,remove,spot,word:k=>(byK(k)||{}).en||''};
 })();
