@@ -2488,3 +2488,12 @@ html.quiet .vt-badge{width:auto}html.quiet .vb-t small,html.quiet .vb-t em{displ
 html.kid .scr .fin{min-height:70px;min-width:70px}
 html.quiet .fin{padding:0}html.quiet .fin .fin-c{width:46px;height:46px;font-size:30px}
 .scr.has-fin .pdock .ptools,.scr.has-fin .dwtools{padding-right:90px}
+/* ---- kapanış görevi resmi + kartpostal ---- */
+.ms-ic{display:block;width:72px;height:72px;margin:6px auto 2px}.ms-ic[hidden]{display:none}.ms-ic svg{width:100%;height:100%}
+.ms-ic .ms-dot{display:block;width:60px;height:60px;margin:6px;border-radius:50%;border:4px solid #1d2a6b}
+.aw-par{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px}
+.pc-pv svg{display:block;width:100%;height:auto;max-height:52vh;margin:4px auto 10px;border-radius:12px;box-shadow:0 3px 12px rgba(29,42,107,.2)}
+.pc-fr{display:flex;justify-content:center;gap:10px;margin:0 0 6px}
+.pc-fr button{display:flex;align-items:center;gap:6px;min-height:48px;padding:6px 14px;border-radius:24px;border:3px solid transparent;background:var(--pb);color:#1d2a6b;font:700 15px Fredoka,sans-serif}
+.pc-fr button i{width:18px;height:18px;border-radius:50%;background:var(--pc)}.pc-fr button.on{border-color:var(--pc)}
+#jrBox .tools .btn{min-height:48px}

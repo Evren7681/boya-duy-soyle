@@ -992,7 +992,7 @@ function artColors(c){try{const t=document.createElement('canvas');t.width=t.hei
   return {cols:Object.entries(n).sort((a,b)=>b[1]-a[1]).filter(([,v])=>v>=ink*.12).map(([k])=>k).slice(0,3),ink:ink/(48*48)}}catch(e){return {cols:[],ink:0}}}
 async function openArt(t){const e=gnL().find(z=>z.t===+t);if(!e)return;const box=$('jrBox');
   if(!e.mz&&!e.ds){const u=await gnImg(e),p=e.w&&byId(e.w),c=(e.col||[])[0],C=ART_COLS.find(x=>x[0]===c);
-    box.innerHTML=`<h2>${p?`<span lang="en">${p.en}</span>`:'Resmim'}</h2><div class="aw-pop" id="awPop"><img src="${u||''}" alt="${esc(artName(e))}"><span class="aw-sp" aria-hidden="true">${[[6,8],[82,4],[88,72],[4,80],[46,0]].map(([l,t],i)=>`<i style="--i:${i};left:${l}%;top:${t}%">✨</i>`).join('')}</span></div><div class="tools"><button class="btn big" id="awPlay">▶ Canlandır</button><button class="btn sm" id="awX">Kapat</button></div><button class="link aw-dl" id="awDl">İndir (ebeveyn)</button>`;
+    box.innerHTML=`<h2>${p?`<span lang="en">${p.en}</span>`:'Resmim'}</h2><div class="aw-pop" id="awPop"><img src="${u||''}" alt="${esc(artName(e))}"><span class="aw-sp" aria-hidden="true">${[[6,8],[82,4],[88,72],[4,80],[46,0]].map(([l,t],i)=>`<i style="--i:${i};left:${l}%;top:${t}%">✨</i>`).join('')}</span></div><div class="tools"><button class="btn big" id="awPlay">▶ Canlandır</button><button class="btn sm" id="awX">Kapat</button></div><div class="aw-par"><button class="link aw-dl" id="awPc">💌 Kartpostal yap (ebeveyn)</button><button class="link aw-dl" id="awDl">İndir (ebeveyn)</button></div>`;
     box.dataset.k='fd';box._e=e;$('jrDlg').classList.add('on');artPop(e);return}
   if(e.mz){const id=typeof e.mz==='string'?e.mz:e.w,o=MZ.find(x=>x.id===id);if(!o)return;const u=await gnImg(e);
     box.innerHTML=`<h2 lang="en">${o.en}</h2><div class="mz-stage aw-st" id="awSt"><img class="mz-art" src="${u||''}" alt="${esc(o.tr)}"><svg class="mz-fx" viewBox="0 0 200 200" aria-hidden="true"></svg></div><div class="tools"><button class="btn big" id="awPlay">▶ Canlandır</button><button class="btn sm" id="awX">Kapat</button></div>`;
@@ -1679,9 +1679,19 @@ function isNight(){if(!P||!P.bed)return false;if(P.bedSkip&&Date.now()<P.bedSkip
 let warnT=0;
 function warnNow(){setAv($('warnAv'),prof().av);$('warn').classList.add('on');[784,659].forEach((f,i)=>tone(f,i*.2,.3,'sine',.12));setTimeout(()=>guide('The sun is setting. Finish your picture.','Güneş batıyor! Son resmini bitirelim.'),500);clearTimeout(warnT);warnT=setTimeout(()=>$('warn').classList.remove('on'),6000)}
 $('warn').onclick=()=>$('warn').classList.remove('on');
-function missionToday(){let h=0;for(const ch of dk()+pid)h=(h*31+ch.charCodeAt(0))%9973;return MISSIONS[h%MISSIONS.length]}
+// bugünün kelimeleri (boyanan + oyunda görülen) ve renkleri (boyamalar + çizimlerin baskın renkleri)
+function todayWords(){if(!P)return [];const d=P.days[dk()]||{};return [...new Set([...(d.pics||[]),...(d.words||[])])].map(byId).filter(Boolean)}
+function todayColors(){if(!P)return [];const d=P.days[dk()]||{},n={};
+  (d.pics||[]).forEach(id=>Object.values(P.fills[id]||{}).forEach(h=>{const c=PAL.find(x=>x.c.toLowerCase()===String(h).toLowerCase());if(c&&c.en!=='white')n[c.en]=(n[c.en]||0)+1}));
+  gnL().filter(e=>e.d===dk()&&e.col).forEach(e=>e.col.forEach(en=>{if(PAL.some(x=>x.en===en))n[en]=(n[en]||0)+2}));
+  return Object.entries(n).sort((a,b)=>b[1]-a[1]).map(([en])=>PAL.find(x=>x.en===en)).slice(0,4)}
+// kapanış görevi: bugünün kelime/renklerinden (gorev.js); hiç yoksa sabit listeden
+function missionToday(){const L=Gorev.pool({words:todayWords(),colors:todayColors(),age:age()}),m=Gorev.pick(L,dk()+'|'+pid);if(m)return m;
+  let h=0;for(const ch of dk()+pid)h=(h*31+ch.charCodeAt(0))%9973;return MISSIONS[h%MISSIONS.length]}
+function msIcon(m){const el=$('msIc');if(!el)return;const ic=m&&m.ic;el.hidden=!ic;if(!ic){el.innerHTML='';return}
+  if(ic.c){el.innerHTML=`<i class="ms-dot" style="background:${ic.c}"></i>`;return}const p=byId(ic.p);if(!p){el.hidden=true;return}el.innerHTML=svgOf(p);paintWith(el,defaultFill(p))}
 function renderStop(){
-  if(!P)return;const st=$('stopAv');st.innerHTML='';budAv(st);st.className='wave sleepy';breathe();const m=missionToday();$('msT').textContent=m.t;$('msEn').textContent=m.en;
+  if(!P)return;const st=$('stopAv');st.innerHTML='';budAv(st);st.className='wave sleepy';breathe();const m=missionToday();$('msT').textContent=m.t;$('msEn').textContent=m.en;msIcon(m);
   const d=P.days[dk()]||{},ids=[...new Set([...(d.pics||[]),...(d.words||[])])].map(byId).filter(Boolean);
   $('stopSum').innerHTML=ids.length?`Harika çalıştın! Bugün <b>${ids.length}</b> kelimeyle oynadın:`:'Harika çalıştın. <b lang="en">Bye bye! See you tomorrow!</b>';
   $('stopWords').innerHTML=ids.slice(0,8).map(x=>`<button data-sw="${x.id}">${esc(x.en)}</button>`).join('');
@@ -1947,20 +1957,22 @@ function addGallery(img){addDiary(img)}
 let hunt=null;
 const shapeIcon=id=>{const p=byId(id);return svgOf(p)};
 function huntTasks(){
-  const r=Math.random,cols=shuf(PAL.filter(c=>c.en!=='brown')).slice(0,1),shp=shuf(PICS.filter(p=>p.th==='shapes'&&['circle','triangle','triangle','rectangle','heart'].includes(p.id))).slice(0,1),th=shuf(HUNT_THINGS)[0];
-  const t=[{k:'c',c:cols[0],en:`Find something ${cols[0].en}!`,tr:`Evde ${cols[0].tr} bir şey bul!`,target:cols[0].en},
+  const m=missionToday(),mc=m&&m.k==='color'?m.key.slice(2):null,tc=todayColors().filter(c=>c.en!==mc&&c.en!=='brown');
+  const col=tc[0]||shuf(PAL.filter(c=>c.en!=='brown'&&c.en!==mc&&c.en!=='white'))[0],shp=shuf(PICS.filter(p=>p.th==='shapes'&&['circle','triangle','triangle','rectangle','heart'].includes(p.id))).slice(0,1);
+  const tw=shuf(todayWords().filter(p=>!(m&&m.key==='w:'+p.id))).map(p=>Gorev.thing(p)).find(Boolean),th=tw||shuf(HUNT_THINGS)[0];
+  const t=[{k:'c',c:col,en:`Find something ${col.en}!`,tr:`Evde ${col.tr} (${col.en}) bir şey bul!`,target:col.en},
            {k:'s',p:shp[0],en:`Find something like a ${shp[0].en}!`,tr:`${cap(shp[0].tr)} şeklinde bir şey bul!`,target:shp[0].en},
-           {k:'t',th,en:`Find ${th.en}!`,tr:`${cap(th.tr)} bul!`,target:th.en}];
-  return age()<=3?shuf(t).slice(0,2):shuf(t);
+           tw&&byId(tw.p)?{k:'w',p:byId(tw.p),en:`Find ${tw.en}!`,tr:`${cap(tw.tr)} bul! (${tw.target})`,target:tw.target}:{k:'t',th,en:`Find ${th.en}!`,tr:`${cap(th.tr)} bul!`,target:th.en}];
+  return age()<=3?(tw?[t[0],t[2]]:shuf(t).slice(0,2)):t;
 }
 function openHunt(){hunt={tasks:huntTasks(),i:0};show('hunt');huntStep()}
 function huntStep(){
   stopGame();const t=hunt.tasks[hunt.i];$('hnStep').textContent=`${hunt.i+1} / ${hunt.tasks.length}`;
-  $('hnVis').innerHTML=t.k==='c'?`<i class="blob" style="background:${t.c.c}"></i>`:t.k==='s'?svgOf(t.p):`<svg viewBox="0 0 100 100"><circle cx="44" cy="44" r="28" fill="#fff" stroke="#1d2a6b" stroke-width="7"/><path d="M64 64l22 22" stroke="#1d2a6b" stroke-width="10" stroke-linecap="round"/><text x="44" y="54" text-anchor="middle" font-size="30" font-weight="700" fill="#ff5a4e">?</text></svg>`;
-  if(t.k==='s')paintC($('hnVis'),t.p);
+  $('hnVis').innerHTML=t.k==='c'?`<i class="blob" style="background:${t.c.c}"></i>`:t.k==='s'||t.k==='w'?svgOf(t.p):`<svg viewBox="0 0 100 100"><circle cx="44" cy="44" r="28" fill="#fff" stroke="#1d2a6b" stroke-width="7"/><path d="M64 64l22 22" stroke="#1d2a6b" stroke-width="10" stroke-linecap="round"/><text x="44" y="54" text-anchor="middle" font-size="30" font-weight="700" fill="#ff5a4e">?</text></svg>`;
+  if(t.k==='s')paintC($('hnVis'),t.p);else if(t.k==='w')paintWith($('hnVis'),defaultFill(t.p));
   {const sc=$('hnScene');if(!sc.dataset.bg){sc.insertAdjacentHTML('afterbegin',bgSvg('home'));sc.dataset.bg=1}}
-  $('hnSteps').innerHTML=hunt.tasks.map((x,j)=>{const ic=x.k==='c'?`<i class="hs-c" style="background:${x.c.c}"></i>`:x.k==='s'?`<i class="hs-p">${svgOf(x.p)}</i>`:'<i class="hs-q">?</i>';return `<span class="${j<hunt.i?'done':j===hunt.i?'now':''}">${ic}<small>${j<hunt.i?'✓':j+1}</small></span>`}).join('');
-  $('hnSteps').querySelectorAll('.hs-p').forEach((e,k)=>{const x=hunt.tasks.filter(t=>t.k==='s')[0];if(x)paintC(e,x.p)});
+  $('hnSteps').innerHTML=hunt.tasks.map((x,j)=>{const ic=x.k==='c'?`<i class="hs-c" style="background:${x.c.c}"></i>`:x.k==='s'||x.k==='w'?`<i class="hs-p" data-j="${j}">${svgOf(x.p)}</i>`:'<i class="hs-q">?</i>';return `<span class="${j<hunt.i?'done':j===hunt.i?'now':''}">${ic}<small>${j<hunt.i?'✓':j+1}</small></span>`}).join('');
+  $('hnSteps').querySelectorAll('.hs-p').forEach(e=>{const x=hunt.tasks[+e.dataset.j];if(!x)return;if(x.k==='s')paintC(e,x.p);else paintWith(e,defaultFill(x.p))});
   $('hnVis').classList.remove('hpop');void $('hnVis').offsetWidth;$('hnVis').classList.add('hpop');
   $('hnEn').textContent=t.en;$('hnTr').textContent=t.tr;
   $('hnRing').style.strokeDashoffset=276.5*(1-hunt.i/hunt.tasks.length);
@@ -3876,4 +3888,37 @@ function renderHalf(){const el=$('halfRow');if(!el||!P)return;const L=halfList()
     return `<button class="half-c" data-half="${id}" aria-label="Devam et: ${esc(p.tr)}"><span class="half-i">${svgOf(p)}</span>${yg?'':`<span class="half-p" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="#fff" stroke="#e0e0e0" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#43a047" stroke-width="4" stroke-dasharray="${(94.2*f).toFixed(1)} 94.2" transform="rotate(-90 18 18)" stroke-linecap="round"/></svg><b>${pc}%</b></span>`}</button>`}).join('')}</div>`;
   el.querySelectorAll('[data-half]').forEach(b=>paintWith(b.querySelector('.half-i'),P.fills[b.dataset.half]))}
 $('halfRow').addEventListener('click',e=>{const b=e.target.closest('[data-half]');if(!b)return;SFX.tap();openPic(b.dataset.half)});
+
+// ---- Çocuğumun Kartpostalı: ebeveyn onayıyla eseri sıcak bir tebrik kartına çevir, PNG indir ya da paylaş ----
+const PC_W=1200,PC_H=900,PC_FR=[{id:'sun',tr:'Güneş',bg:'#fff3d6',ed:'#ffb300'},{id:'flower',tr:'Çiçek',bg:'#fde4ee',ed:'#ec407a'},{id:'star',tr:'Yıldız',bg:'#e3ecff',ed:'#3f51b5'}];
+let pcCur=null;
+function pcDeco(f){const r=Agac.hash(f.id);let o='';const n=22;
+  for(let i=0;i<n;i++){const t=i/n,side=i%4,x=side<2?40+((t*7919+r%97)%1)*1120:side===2?42:PC_W-42,y=side===0?42:side===1?PC_H-42:60+((t*4099+r%53)%1)*780;
+    o+=f.id==='sun'?`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><circle r="15" fill="#ffca28" stroke="#f57f17" stroke-width="3"/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M0-21v-9" transform="rotate(${a})" stroke="#f57f17" stroke-width="4" stroke-linecap="round"/>`).join('')}</g>`
+     :f.id==='flower'?`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})">${[0,72,144,216,288].map(a=>`<ellipse rx="9" ry="15" cy="-13" transform="rotate(${a})" fill="${['#f48fb1','#ce93d8','#ffab91'][i%3]}" stroke="#ad1457" stroke-width="2"/>`).join('')}<circle r="7" fill="#ffd54f" stroke="#ad1457" stroke-width="2"/></g>`
+     :`<path transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(1.5)" d="M0-14l4 9 10 1-7.5 7 2 10L0 8l-8.5 5 2-10L-14-4l10-1z" fill="${['#ffd54f','#90caf9','#fff'][i%3]}" stroke="#283593" stroke-width="1.6" stroke-linejoin="round"/>`}return o}
+function pcSvg(img,e,f){const p=prof()||{},nm=p.auto?'':(p.name||''),w=e.w&&byId(e.w),T=(x,y,t,fs,o='')=>`<text x="${x}" y="${y}" font-family="Fredoka,sans-serif" font-weight="700" font-size="${fs}" fill="#1d2a6b" ${o}>${esc(t)}</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${PC_W}" height="${PC_H}" viewBox="0 0 ${PC_W} ${PC_H}"><rect width="${PC_W}" height="${PC_H}" fill="${f.bg}"/>
+  <rect x="18" y="18" width="${PC_W-36}" height="${PC_H-36}" rx="36" fill="none" stroke="${f.ed}" stroke-width="10"/>${pcDeco(f)}
+  <g transform="rotate(-2.5 400 450)"><rect x="96" y="126" width="620" height="660" rx="14" fill="#fff" stroke="#1d2a6b" stroke-width="4"/><image x="126" y="156" width="560" height="560" preserveAspectRatio="xMidYMid meet" href="${img}" xlink:href="${img}"/>${w?T(406,762,w.en,34,'text-anchor="middle"'):''}</g>
+  ${T(790,280,'Sevgilerle,',62)}${nm?T(790,370,nm,74):''}${T(790,nm?440:370,`${p.age||5} yaş`,44,'opacity=".8"')}
+  <path d="M790 ${nm?482:412}h320" stroke="${f.ed}" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>
+  ${T(790,nm?560:490,new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}),32,'opacity=".75"')}
+  ${T(950,800,'Boya · Duy · Söyle',30,'text-anchor="middle" opacity=".65"')}</svg>`}
+async function pcOpen(e){const img=await gnImg(e);if(!img){toast('Resim bulunamadı');return}pcCur={e,img,f:pcCur&&pcCur.f||'sun'};pcRender()}
+function pcRender(){const box=$('jrBox'),c=pcCur,f=PC_FR.find(x=>x.id===c.f)||PC_FR[0];
+  box.innerHTML=`<h2>Kartpostal</h2><div class="pc-pv">${pcSvg(c.img,c.e,f).replace(/^<svg xmlns="[^"]+" xmlns:xlink="[^"]+" width="\d+" height="\d+"/,'<svg role="img" aria-label="Kartpostal önizleme"')}</div>
+   <div class="pc-fr" role="group" aria-label="Çerçeve">${PC_FR.map(x=>`<button data-pcf="${x.id}" class="${x.id===f.id?'on':''}" aria-pressed="${x.id===f.id}" style="--pc:${x.ed};--pb:${x.bg}"><i aria-hidden="true"></i>${x.tr}</button>`).join('')}</div>
+   <div class="tools"><button class="btn big" id="pcShare">Paylaş</button><button class="btn" id="pcDl">PNG indir</button><button class="btn" id="pcX">Kapat</button></div>
+   <p class="small">WhatsApp ve diğer uygulamalara telefonun paylaşım menüsünden gönderilir; resim hiçbir sunucuya yüklenmez.</p>`;
+  box.dataset.k='pc';$('jrDlg').classList.add('on')}
+$('jrBox').addEventListener('click',async ev=>{const box=$('jrBox');
+  if(ev.target.closest('#awPc')){const x=box._e;if(!x)return;awTok++;$('jrDlg').classList.remove('on');SFX.tap();const back=scr;
+    openGate(()=>{show(back==='gate'?'album':back,{tab:1});setTimeout(()=>pcOpen(x),250)},'Kartpostalı bir ebeveyn hazırlasın.');return}
+  if(box.dataset.k!=='pc'||!pcCur)return;const fb=ev.target.closest('[data-pcf]');if(fb){SFX.tap();pcCur.f=fb.dataset.pcf;pcRender();return}
+  const b=ev.target.closest('#pcShare,#pcDl,#pcX');if(!b)return;SFX.tap();const close=()=>{$('jrDlg').classList.remove('on');box.dataset.k=''};
+  if(b.id==='pcX'){close();return}
+  try{const f=PC_FR.find(x=>x.id===pcCur.f)||PC_FR[0],blob=await svgPng(pcSvg(pcCur.img,pcCur.e,f),PC_W,PC_H),p=prof()||{},name=`kartpostal-${pcCur.e.d||dk()}.png`,txt=`${p.auto||!p.name?'Küçük ressamımızdan':p.name+'’den'} sevgilerle 💛 — Boya · Duy · Söyle`;
+    if(b.id==='pcDl'){const u=URL.createObjectURL(blob);dlUrl(u,name);setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Kartpostal indirildi ✓');close();return}
+    const r=await shareOrSave(blob,name,txt);if(r!=='cancel'){toast(r==='shared'?'Kartpostal gönderildi ✓':'Kartpostal indirildi ✓');close()}}catch(x){toast('Kartpostal oluşturulamadı')}});
 }
