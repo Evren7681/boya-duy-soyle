@@ -2497,3 +2497,73 @@ html.quiet .fin{padding:0}html.quiet .fin .fin-c{width:46px;height:46px;font-siz
 .pc-fr button{display:flex;align-items:center;gap:6px;min-height:48px;padding:6px 14px;border-radius:24px;border:3px solid transparent;background:var(--pb);color:#1d2a6b;font:700 15px Fredoka,sans-serif}
 .pc-fr button i{width:18px;height:18px;border-radius:50%;background:var(--pc)}.pc-fr button.on{border-color:var(--pc)}
 #jrBox .tools .btn{min-height:48px}
+/* ---- .49 Serbest Çiz / çizim dersi: boyamadaki yapışık alt dock (fırça+kalınlık tek satır, palet 2 sıra, araçlar) ---- */
+.dwdock{margin-top:8px}
+.dwrow{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:nowrap}
+.dwdock .dbr{margin:4px 0 2px;flex-wrap:nowrap;gap:5px}
+.dwdock .dbr button{min-width:56px;min-height:52px;padding:3px 4px}
+.dwdock .dbr button svg{width:26px;height:26px}.dwdock .dbr button small{font-size:11px}
+.dwdock .sizes button.sz-cyc{width:52px;height:52px;border-radius:16px;background:var(--soft);box-shadow:0 0 0 2px var(--line) inset}
+.dwdock .dpal{margin-top:6px;padding:6px;gap:6px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.dwdock .dpal button{min-width:44px;max-width:56px;min-height:44px}
+.dwdock .dwtools{margin-top:8px}
+.dwdock .stamps{margin-top:4px}
+#draw .bb-row{margin:0;height:0}
+.bb-hd{width:auto;min-width:56px;height:56px;padding:0 12px;border-radius:28px;display:inline-flex;gap:4px;font-weight:800;font-size:15px}.bb-hd[hidden]{display:none}
+.bb-hd:not(:disabled){animation:bbPulse 2.4s ease-in-out 2}@keyframes bbPulse{50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.bb-hd{animation:none!important}}html[data-motion="r"] .bb-hd{animation:none!important}
+@media (max-width:480px){#dwTools .pt{min-height:52px}}
+/* Kendi rengini yap: tuvali daraltmasın; paletin üstünde açılan küçük yüzer kart */
+#color .mcpanel{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:70;width:min(420px,calc(100vw - 20px));margin:0;padding:12px 14px 14px;box-shadow:0 10px 30px rgba(29,42,107,.35)}
+#color .mcpanel[hidden]{display:none}
+.mc-x{position:absolute;top:6px;right:6px;width:48px;height:48px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);font-size:22px;cursor:pointer}
+/* çizim dersi: aşamaya göre sade düzen (telefon) */
+#draw .ststg{flex-wrap:nowrap;gap:4px;margin:2px 0 0}#draw .ststg li{font-size:13px;padding:2px 8px 2px 2px}#draw .ststg li i{width:24px;height:24px}
+#draw .stepinfo{margin:4px 0 0;font-size:17px;min-height:0}#draw .stepinfo small{font-size:13px}
+#draw[data-st=look] .dwdock,#draw[data-st=draw] #stPick,#draw[data-st=paint] #stPick{display:none}
+#draw:not([data-st=free]) .dwrow{display:none}
+#draw[data-st=draw] #stNav,#draw[data-st=look] #stNav,#draw[data-st=paint] #stNav{flex-wrap:nowrap;gap:6px;margin:6px 0 0}
+#draw #stNav .btn{flex:1 1 auto;min-height:52px;padding:6px 10px;font-size:15px;white-space:nowrap}
+#draw #stNav .btn.fin{flex:none}
+#draw .chips.pick button{width:60px}
+#draw[data-st=draw] .dwdock .dpal{display:none}
+#draw[data-st=paint] #stPrev{display:none}#draw[data-st=paint] #stNav{margin:0;min-height:0}
+/* Fotoğraftan boyama: palet + araçlar yapışık dock; Bitti son rengin üstüne binmesin */
+.phdock .phpal{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;justify-items:center;margin:6px 0}
+.phdock .phpal button{width:48px;height:48px;min-width:48px}
+.phdock #phTools{justify-content:flex-start;padding-right:90px;margin:4px 0 0}
+.phdock .phpal{padding-right:0}
+/* çizgi çalışması: seçim şeridi ve yönerge kartı telefonda daha ince, iz alanı büyür */
+@media (max-width:480px){#lines .chips.pick{margin-bottom:2px;padding-bottom:6px}#lines .chips.pick button{width:58px;font-size:11px}
+#lines .q{padding:8px 12px;margin:4px 0}#lines .q b{font-size:16px}}
+/* Defterim: adını yaz → İngilizcesi */
+.gn-nm{display:grid;gap:4px;margin:8px 0 4px;text-align:left;font-weight:700;font-size:15px}
+.gn-nm input{min-height:52px;border-radius:14px;border:3px solid var(--line);padding:6px 12px;font:inherit;font-size:20px;background:#fff;color:#1d2a6b}
+.gn-match{min-height:8px;margin:4px 0}
+.gn-hit{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;padding:6px 12px;border:0;border-radius:16px;background:#e8f5e9;color:#1d2a6b;font:inherit;font-size:20px;box-shadow:0 0 0 3px #66bb6a inset;cursor:pointer;text-align:left}
+.gn-hit .gn-hi{width:52px;height:52px;flex:none;background:#fff;border-radius:12px}.gn-hit .gn-hi svg{width:100%;height:100%}
+.gn-hit small{display:block;font-size:13px;font-weight:700;color:#2e7d32}
+.gn-miss{display:block;margin-top:4px;opacity:.8}.gn-or{display:block;margin-top:6px;opacity:.75}
+.nb-lab.own{font-size:22px}
+/* Benim Sözlüğüm */
+.gn-sz{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:8px 0;padding:8px 14px;border:0;border-radius:18px;background:#fff4c2;color:#1d2a6b;font:inherit;text-align:left;box-shadow:0 4px 0 var(--line);cursor:pointer}
+.gn-sz .gn-szi{font-size:32px}.gn-sz b{display:block;font-size:18px}.gn-sz small{font-size:13px;opacity:.8}.gn-sz i{margin-left:auto;font-style:normal;font-size:22px}
+.sz-q{display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;margin:6px 0 10px}.sz-q b{font-size:26px}
+.sz-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sz-g.k3 button:first-child{grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}
+.sz-g button{aspect-ratio:1;min-height:140px;padding:6px;border:0;border-radius:18px;background:#fff;box-shadow:0 4px 0 var(--line),0 0 0 3px transparent inset;cursor:pointer}
+.sz-g img{width:100%;height:100%;object-fit:contain;border-radius:12px;pointer-events:none}
+.sz-g button.ok{box-shadow:0 0 0 5px #43a047;transform:scale(1.04)}.sz-g button.ruled{opacity:.3}
+.sz-dots{display:flex;justify-content:center;gap:6px;margin:10px 0 0}.sz-dots i{width:12px;height:12px;border-radius:50%;background:var(--soft)}.sz-dots i.ok{background:#43a047}.sz-dots i.now{background:var(--acc)}
+.sz-end{font-size:72px;color:#f9a825;text-align:center;line-height:1}
+.hn-calm{margin:8px 0 0;font-size:16px;font-weight:700;color:var(--ink);opacity:.8}.hn-calm span{font-size:20px}
+.age-pv{margin:10px 0 4px;padding:10px 14px;border-radius:16px;background:#fff4c2;color:#1d2a6b;font-size:16px;line-height:1.35;animation:pvIn .35s ease-out}@keyframes pvIn{from{opacity:0;transform:translateY(6px)}}@media (prefers-reduced-motion:reduce){.age-pv{animation:none}}html[data-motion="r"] .age-pv{animation:none}
+/* Duygular → Balon nefesi daveti */
+.f-inv{display:flex;align-items:center;gap:12px;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;width:min(480px,calc(100vw - 20px));margin:0;padding:12px;border-radius:22px;background:#e3f2fd;color:#1d2a6b;box-shadow:0 10px 30px rgba(29,42,107,.35)}
+.f-inv[hidden]{display:none}
+.f-inv .f-bobo{width:84px;height:84px;flex:none}.f-inv .f-bobo svg{width:100%;height:100%}
+.f-inv b{font-size:18px;line-height:1.3}.f-inv .tools{justify-content:flex-start;margin-top:8px}
+.f-inv.f-in{animation:fInvIn .5s ease-out}@keyframes fInvIn{from{opacity:0;transform:translate(-50%,14px) scale(.97)}}
+@media (prefers-reduced-motion:reduce){.f-inv.f-in{animation:none}}html[data-motion="r"] .f-inv.f-in{animation:none}
+
+.ages #wzAgePv{grid-column:1/-1}#wzAgePv .age-pv{margin:2px 0 6px}
+.ages .age-pv b,.age-pv b{font-size:inherit;color:inherit;width:auto;display:inline;font-weight:800}.ages .age-pv{text-align:left}

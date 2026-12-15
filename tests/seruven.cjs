@@ -38,9 +38,9 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     {const src=await p.evaluate(async()=>(await (await fetch('app.js')).text())+(await (await fetch('index.html')).text()));const bad=src.match(/kutu(su|yu)? seç|Sürprizi aç|surprise box|Kutuya dokun|id="gift"/gi);if(bad)fail('kutu/şans mekaniği kalmış: '+bad.join(', '))}
     await p.evaluate(()=>__t.celebrate(()=>{}));await p.waitForTimeout(300);if(await p.$('#cOpts button'))fail('kutlama kutu seçtiriyor');if(!await p.$('#cStage .act'))fail('kutlama doğrudan oynamadı');
     await p.click('#cele',{position:{x:30,y:30}}).catch(()=>{});await p.waitForTimeout(1000);await p.click('#cele',{position:{x:30,y:30}}).catch(()=>{});await p.waitForTimeout(300);if(await p.isVisible('#cele.on'))fail('kutlama dokununca kapanmıyor');
-    {const t=await p.evaluate(()=>{__t.P.gift=-1;__t.P.finN=2;__t.maybeGift();return document.getElementById('spTxt').textContent});if(!/Bobo: Harika boyadın! Sana albümün için bunu getirdim/.test(t))fail('Bobo hediyeyi doğrudan getirmiyor: '+t);await p.click('#spOk')}
-    await p.evaluate(()=>__t.openHunt());await p.waitForTimeout(1500);const o1=await p.evaluate(()=>document.getElementById('hnRing').style.strokeDashoffset);await p.waitForTimeout(2200);
-    if(o1!==await p.evaluate(()=>document.getElementById('hnRing').style.strokeDashoffset))fail('ev avında geri sayım var');
+    {const t=await p.evaluate(()=>{__t.P.gift=-1;__t.P.finN=2;__t.maybeGift();return document.getElementById('spTxt').textContent});if(!/Bobo: Harika boyadın! Çıkartmaların için bunu getirdim/.test(t))fail('Bobo hediyeyi doğrudan getirmiyor: '+t);await p.click('#spOk')}
+    await p.evaluate(()=>__t.openHunt());await p.waitForTimeout(1500);await p.waitForTimeout(2200);
+    if(await p.evaluate(()=>!!document.getElementById('hnRing')||/⏳/.test(document.getElementById('hunt').textContent)||!/Bulunca dokun/.test(document.getElementById('hunt').textContent)))fail('ev avında süre/kum saati izi var ya da "Bulunca dokun" yok');
     await p.evaluate(()=>__t.show('journey',{tab:1}));await p.waitForTimeout(300);
     await p.dispatchEvent('#jrFamily','pointerup');if(!await p.evaluate(()=>document.getElementById('jrFamily').classList.contains('pp')))fail('düğmede yaylanma yok');
     await p.click('#wmBobo');await p.waitForTimeout(80);if(!await p.evaluate(()=>document.getElementById('wmBobo').className.match(/\bb-\w+/)))fail('Bobo dokununca tepki vermiyor');
@@ -52,7 +52,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     for(const br of ['pen','crayon','water','glitter']){await p.click('#dwClear');await p.click(`#dwBr [data-br="${br}"]`);const bx=await p.locator('#dwC').boundingBox();
       await p.mouse.move(bx.x+30,bx.y+bx.height/2);await p.mouse.down();for(let k=0;k<=20;k++)await p.mouse.move(bx.x+30+k*12,bx.y+bx.height/2+Math.sin(k/3)*20);await p.mouse.up();
       const [n,a]=await px();if(n<500)fail(br+' fırçası çizmiyor');if(br==='water'&&a/n<.6)fail('sulu boya saydam/yumuşak değil');if(br==='pen'&&a/n>.5)fail('kalem fazla saydam')}
-    await p.evaluate(()=>__t.openDraw('steps'));await p.waitForTimeout(300);await p.click('#stNext');await p.click('#dwSizes [data-s="1"]');await p.waitForTimeout(200);
+    await p.evaluate(()=>__t.openDraw('steps'));await p.waitForTimeout(300);await p.click('#stNext');await p.waitForTimeout(200);
     const gp=await p.evaluate(()=>{const el=document.querySelector('#dwGuide g[stroke="#ff5a4e"] *');const L=el.getTotalLength(),m=el.getScreenCTM();return Array.from({length:24},(_,i)=>{const q=el.getPointAtLength(L*i/23);return [m.a*q.x+m.c*q.y+m.e,m.b*q.x+m.d*q.y+m.f]})});
     await p.mouse.move(gp[0][0]+10,gp[0][1]+10);await p.mouse.down();for(let k=0;k<gp.length;k++)await p.mouse.move(gp[k][0]+(k%2?10:-10),gp[k][1]+(k%2?-10:10));await p.mouse.up();
     const on=await p.evaluate(gp=>{const c=document.getElementById('dwC'),r=c.getBoundingClientRect(),k=c.width/r.width,x=c.getContext('2d');let hit=0;for(const q of gp){const d=x.getImageData((q[0]-r.left)*k-2,(q[1]-r.top)*k-2,4,4).data;if([3,7,11,15].some(i=>d[i]>0))hit++}return hit/gp.length},gp);

@@ -35,7 +35,7 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
     await p.close()}
   {const p=await start('3');await p.evaluate(()=>__t.show('album',{tab:1}));await p.waitForTimeout(200);
     if(await p.evaluate(()=>[...document.querySelectorAll('#albTop span')].some(s=>s.offsetParent)))fail('3 yaşta sekme yazıları görünüyor');
-    await p.evaluate(()=>window.__said=[]);await p.click('#albTop [data-at="art"]');if(!(await p.evaluate(()=>window.__said.some(s=>/art wall|Sanat Duvar/i.test(s)))))fail('3 yaşta sekme adı söylenmedi');await p.close()}
+    await p.evaluate(()=>window.__said=[]);await p.click('#albTop [data-at="art"]');if(!(await p.evaluate(()=>window.__said.some(s=>/My drawings|Çizimlerim/i.test(s)))))fail('3 yaşta sekme adı söylenmedi');await p.close()}
   await b.close();await srv.stop();
   if(errs.length){console.error('HATA:\n'+errs.join('\n'));process.exit(1)}
   console.log('Tamam: Albümüm iki sekme, Serbest Çiz eseri duvarda, dokununca büyür/parlar ve İngilizce renk söylenir, ebeveyn kapısıyla silinir, 3 yaşta yazısız sekmeler.')})();
