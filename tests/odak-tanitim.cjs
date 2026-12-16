@@ -43,7 +43,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(await p.isVisible('#gmList [data-gm]'))fail('3 yaş: oyun listesi açık başladı');
     const r=await p.$eval('#gmFc',e=>{const r=e.getBoundingClientRect();return {w:r.width,h:r.height}});if(r.h<100||r.w<300)fail('3 yaş: odak kartı büyük değil '+JSON.stringify(r));
     if(!await p.$('#gmFc .fc-bb svg'))fail('odak kartında Bobo yok');
-    const tg=await p.$eval('#gmFcT',e=>({t:e.textContent,h:e.getBoundingClientRect().height,a:e.getAttribute('aria-expanded')}));if(tg.t!=='Tümünü Gör'||tg.h<48||tg.a!=='false')fail('Tümünü Gör düğmesi: '+JSON.stringify(tg));
+    const tg=await p.$eval('#gmFcT',e=>({t:e.getAttribute('aria-label'),h:e.getBoundingClientRect().height,a:e.getAttribute('aria-expanded')}));if(tg.t!=='Tümünü Gör'||tg.h<48||tg.a!=='false')fail('Tümünü Gör düğmesi: '+JSON.stringify(tg));
     await p.click('#gmFcT');await W(p,300);if(!await p.isVisible('#gmList [data-gm]'))fail('Tümünü Gör listeyi açmadı');
     if(await p.$eval('#gmFcT',e=>e.getAttribute('aria-expanded'))!=='true')fail('aria-expanded güncellenmedi');
     const g=await p.$eval('#gmFc',e=>e.dataset.g);await p.click('#gmFc',{force:true});await W(p,400);

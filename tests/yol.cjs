@@ -57,9 +57,11 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(await p.isVisible('#dwSave'))fail('serbest çizimde eski kaydet düğmesi görünüyor');
     await p.click('#dwDone');await p.waitForTimeout(200);if(await p.evaluate(()=>__t.gnL().length))fail('boş tuval duvara asıldı');
     const cb=await p.$eval('#dwC',e=>{const b=e.getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2]});await p.mouse.move(cb[0],cb[1]);await p.mouse.down();await p.mouse.move(cb[0]+70,cb[1]+50,{steps:6});await p.mouse.up();
-    await p.click('#dwDone');await waitNext(p,'serbest çiz');if(!await wallHas(p,'fd'))fail('çizim Sanat Duvarına asılmadı');
-    const cards=await p.$$eval('#jrBox .nx-c[data-nx]',a=>a.map(x=>x.dataset.nx));if(cards.join()!=='free,color')fail('serbest çiz kartları: '+cards);
-    await p.click('#jrBox #nxX');await p.click('#dwDone');await p.waitForTimeout(500);if(await p.evaluate(()=>__t.gnL().filter(e=>e.fd).length)!==1)fail('aynı çizim iki kez asıldı');
+    // kesintisiz döngü: çizim teraryumda canlanır, iki kart yerine tek "Masala götür" kartı (5–7 yaşta ikinci seçenek: teraryum)
+    await p.click('#dwDone');try{await p.waitForSelector('#jrDlg.on .lv-card',{timeout:9000})}catch(e){fail('serbest çiz: canlandı kartı çıkmadı')}if(!await wallHas(p,'fd'))fail('çizim Sanat Duvarına asılmadı');
+    const cards=await p.$$eval('#jrBox [data-lv]',a=>a.map(x=>x.dataset.lv));if(cards.join()!=='tale,terra')fail('serbest çiz kartları: '+cards);
+    if(!(await p.evaluate(()=>{const g=__t.gnL().find(e=>e.fd);return !!(g&&g.ml)})))fail('çizim duvarda canlı eserle bağlı değil');
+    await p.click('#jrBox #lvX');await p.click('#dwDone');await p.waitForTimeout(500);if(await p.evaluate(()=>__t.gnL().filter(e=>e.fd).length)!==1)fail('aynı çizim iki kez asıldı');
     await cl(p);await p.waitForTimeout(4500);await cl(p);
     // 3–4 yaşta Baştan basılı tutunca siler, araçlar büyük
     await p.close()}

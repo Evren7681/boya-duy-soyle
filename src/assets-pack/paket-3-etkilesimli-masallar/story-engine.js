@@ -9,7 +9,7 @@
  * - agac.js İyilik Ağacı yaprak ödülü (masal bitince değer yaprağı verisi üretir)
  */
 
-import { PLAYABLE_TALES_20, getTaleById } from './playable-tales-20.js';
+import { allTales, getTaleById } from './playable-tales-20.js';
 import { pickStoryCreation } from '../paket-2-magic-loop/magic-loop-bridge.js';
 
 /**
@@ -23,13 +23,14 @@ export function getRecommendedTales({
   bedtimeOnly = false,
 } = {}) {
   if (bedtimeOnly) {
-    return PLAYABLE_TALES_20.filter((t) => t.isBedtime);
+    return allTales().filter((t) => t.isBedtime);
   }
   const preferBedtime = sunPhase === 'set' || sunPhase === 'done' || timePart === 'evening';
-  if (!preferBedtime) return [...PLAYABLE_TALES_20];
+  const ALL = allTales();
+  if (!preferBedtime) return [...ALL];
 
-  const bedtime = PLAYABLE_TALES_20.filter((t) => t.isBedtime);
-  const daytime = PLAYABLE_TALES_20.filter((t) => !t.isBedtime);
+  const bedtime = ALL.filter((t) => t.isBedtime);
+  const daytime = ALL.filter((t) => !t.isBedtime);
   return [...bedtime, ...daytime];
 }
 

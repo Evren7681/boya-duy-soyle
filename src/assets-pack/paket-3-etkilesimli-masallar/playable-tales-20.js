@@ -1037,14 +1037,50 @@ export const PLAYABLE_TALES_20 = Object.freeze([
   },
 ]);
 
+/**
+ * Stüdyo masalları (src/assets-pack/studio-drops/<drop>/*.json → studio-manifest.js): çalışma anında eklenir.
+ * Sayfa sayısı serbesttir (3–6); sayfa kendi sahnesini (sceneId), sıcak nokta kendi sahnesini seçebilir.
+ */
+export const DROP_TALES = [];
+const REQ = ['id', 'titleTr', 'titleEn', 'valueId', 'valueTr', 'valueEn', 'sceneId', 'pages'];
+export function validateTale(t) {
+  const err = [];
+  if (!t || typeof t !== 'object') return ['masal nesnesi değil'];
+  REQ.forEach((k) => { if (t[k] == null || t[k] === '') err.push(`eksik alan: ${k}`); });
+  if (t.id && !/^[a-z0-9_]+$/.test(t.id)) err.push('id yalnız küçük harf, rakam ve _');
+  if (Array.isArray(t.pages)) {
+    if (t.pages.length < 3 || t.pages.length > 6) err.push('3–6 sayfa olmalı');
+    t.pages.forEach((pg, i) => ['age34Tr', 'age34En', 'age57Tr', 'age57En'].forEach((k) => { if (!pg || !pg[k]) err.push(`sayfa ${i + 1}: ${k} eksik`); }));
+  } else if (t.pages != null) err.push('pages dizi olmalı');
+  (t.hotspots || []).forEach((h, i) => { if (!h.id || !(h.xPct >= 0 && h.xPct <= 100) || !(h.yPct >= 0 && h.yPct <= 100) || !h.enChunk) err.push(`sıcak nokta ${i + 1} eksik/yanlış`); });
+  if ((t.choices || []).length && (t.choices.length !== 2 || t.choices.some((c) => !c.id || !c.labelTr || !c.replyEn))) err.push('2 tam seçenek olmalı');
+  return err;
+}
+export function registerTales(list) {
+  const added = [];
+  (list || []).forEach((t) => {
+    if (validateTale(t).length) return;
+    if (PLAYABLE_TALES_20.some((x) => x.id === t.id) || DROP_TALES.some((x) => x.id === t.id)) return;
+    DROP_TALES.push(Object.freeze({ category: 'courage', isBedtime: false, storyRole: 'hero', hotspots: [], choices: [], ...t }));
+    added.push(t.id);
+  });
+  return added;
+}
+export function allTales() {
+  return [...PLAYABLE_TALES_20, ...DROP_TALES];
+}
 export function getTaleById(id) {
-  return PLAYABLE_TALES_20.find((t) => t.id === id) || PLAYABLE_TALES_20[0];
+  return PLAYABLE_TALES_20.find((t) => t.id === id) || DROP_TALES.find((t) => t.id === id) || PLAYABLE_TALES_20[0];
 }
 
 if (typeof window !== 'undefined') {
   window.BDS_PLAYABLE_TALES = {
     TALE_CATEGORIES,
     PLAYABLE_TALES_20,
+    DROP_TALES,
     getTaleById,
+    registerTales,
+    validateTale,
+    allTales,
   };
 }

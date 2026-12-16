@@ -4,12 +4,15 @@
 // Ses kayıtları (audio/*.mp3): önce önbellek, çünkü içerikleri değişmez.
 // Bu dosyada sürüm değiştirmeye gerek yok.
 const CACHE = 'bds';
-const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'data.js', 'data2.js', 'data3.js', 'data4.js', 'chars.js','tiers.js','bobo-bak.js','bobo-life.js','kelime-dongu.js','yas-uyum.js','ses-efekt.js','boya-arac.js','canlan.js','nazik.js','ozet.js','zaman.js','damga.js','sir.js','sure.js','yol.js','renk-kopru.js','agac.js','gorev.js','sozluk.js','tahmin.js','terzi-kuafor.js','sihirli-garaj.js','paket.js','kitap.js','platform.js',
+const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'studio-manifest.js', 'varlik.js', 'data.js', 'data2.js', 'data3.js', 'data4.js', 'chars.js','tiers.js','bobo-bak.js','bobo-life.js','kelime-dongu.js','yas-uyum.js','ses-efekt.js','boya-arac.js','canlan.js','nazik.js','ozet.js','zaman.js','damga.js','sir.js','sure.js','yol.js','renk-kopru.js','agac.js','gorev.js','sozluk.js','tahmin.js','terzi-kuafor.js','sihirli-garaj.js','paket.js','kitap.js','platform.js',
   'audio/index.json', 'config.js', 'privacy.html', 'fonts/fredoka-latin.woff2', 'fonts/fredoka-latin-ext.woff2',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
+// stüdyo görselleri: dizindeki "pre" işaretli olanlar (Bobo pozları) kurulumda önbelleğe girer; adları içerik özetli olduğu için önce önbellek
+try { importScripts('studio-manifest.js'); } catch (e) {}
+const STUDIO = () => { const it = (self.BDS_STUDIO && self.BDS_STUDIO.items) || {}; return Object.keys(it).filter(k => it[k].pre).map(k => it[k].u); };
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).catch(() => {}).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.concat(STUDIO()).map(u => new Request(u, { cache: 'reload' })))).catch(() => {}).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 
@@ -22,7 +25,7 @@ self.addEventListener('fetch', e => {
   // ses paketleri (.bin): tarayıcı kendi önbelleğini ve parça indirmeyi (Range) kullanır
   if (/\/audio\/.+\.bin$/.test(url.pathname)) return;
 
-  if (/\/audio\/.+\.mp3$/.test(url.pathname)) {
+  if (/\/audio\/.+\.mp3$/.test(url.pathname) || /\/studio\/.+\.(webp|svg)$/.test(url.pathname)) {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
       if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); }
       return r;

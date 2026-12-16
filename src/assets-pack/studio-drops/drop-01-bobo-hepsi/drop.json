@@ -1,0 +1,44 @@
+{
+  "targetFolder": "src/assets-pack/studio-drops/drop-01-bobo-hepsi/",
+  "files": [
+    { "fileName": "bobo_painter_pose.jpg", "assetSlot": "bobo.painter_wave", "aspectRatio": "1:1",
+      "hotspots": [
+        { "id": "beret", "xPercent": 45, "yPercent": 24, "wordEn": "beret", "wordTr": "bere" },
+        { "id": "paintbrush", "xPercent": 51, "yPercent": 63, "wordEn": "paintbrush", "wordTr": "fırça" } ] },
+    { "fileName": "tailor_dressup_set.jpg", "assetSlot": "tailor.accessories_2x2", "aspectRatio": "1:1",
+      "hotspots": [
+        { "id": "artist_beret", "xPercent": 26, "yPercent": 26, "wordEn": "artist beret", "wordTr": "ressam beresi" },
+        { "id": "flower_crown", "xPercent": 74, "yPercent": 26, "wordEn": "flower crown", "wordTr": "çiçekli taç" },
+        { "id": "space_helmet", "xPercent": 26, "yPercent": 74, "wordEn": "space helmet", "wordTr": "astronot kaskı" },
+        { "id": "sleep_cap", "xPercent": 74, "yPercent": 74, "wordEn": "sleep cap", "wordTr": "uyku başlığı" } ] },
+    { "fileName": "story_rainbow_meadow.jpg", "assetSlot": "scene.rainbow_meadow", "aspectRatio": "16:9",
+      "hotspots": [
+        { "id": "cloud", "xPercent": 64, "yPercent": 18, "wordEn": "cloud", "wordTr": "bulut" },
+        { "id": "apple_tree", "xPercent": 15, "yPercent": 36, "wordEn": "apple tree", "wordTr": "elma ağacı" },
+        { "id": "wildflowers", "xPercent": 86, "yPercent": 82, "wordEn": "wildflowers", "wordTr": "kır çiçekleri" } ] },
+    { "fileName": "story_twilight_cove.jpg", "assetSlot": "scene.twilight_rainbow_hill", "aspectRatio": "16:9",
+      "hotspots": [
+        { "id": "moon", "xPercent": 31, "yPercent": 24, "wordEn": "moon", "wordTr": "ay" },
+        { "id": "rainbow", "xPercent": 64, "yPercent": 28, "wordEn": "rainbow", "wordTr": "gökkuşağı" },
+        { "id": "lantern", "xPercent": 84, "yPercent": 52, "wordEn": "lantern", "wordTr": "fener" } ] },
+    { "fileName": "bobo-kayip-gokkusagi-masali.json", "assetSlot": "story.tale_drop_01", "aspectRatio": "16:9",
+      "hotspots": [ { "id": "choice_ladder", "xPercent": 50, "yPercent": 72, "wordEn": "fire truck", "wordTr": "itfaiye" } ] },
+    { "fileName": "garage_firetruck_lineart.jpg", "assetSlot": "garage.firetruck_lineart", "aspectRatio": "1:1",
+      "hotspots": [
+        { "id": "ladder", "xPercent": 62, "yPercent": 27, "wordEn": "ladder", "wordTr": "merdiven" },
+        { "id": "hose", "xPercent": 68, "yPercent": 46, "wordEn": "hose", "wordTr": "hortum" } ] },
+    { "fileName": "garage-firetruck-hero.svg", "assetSlot": "garage.firetruck_hero_svg", "aspectRatio": "1:1",
+      "hotspots": [
+        { "id": "ft_body", "xPercent": 50, "yPercent": 55, "wordEn": "fire truck", "wordTr": "itfaiye kamyonu" },
+        { "id": "ft_wheel_front", "xPercent": 36, "yPercent": 71, "wordEn": "wheel", "wordTr": "tekerlek" } ] },
+    { "fileName": "terrarium_town_elements.jpg", "assetSlot": "terrarium.elements_3x2", "aspectRatio": "16:9",
+      "hotspots": [
+        { "id": "mushroom_cottage", "xPercent": 19, "yPercent": 28, "wordEn": "mushroom house", "wordTr": "mantar ev" },
+        { "id": "rainbow_cloud", "xPercent": 50, "yPercent": 28, "wordEn": "rainbow cloud", "wordTr": "gökkuşağı bulutu" },
+        { "id": "apple_tree", "xPercent": 80, "yPercent": 28, "wordEn": "apple tree", "wordTr": "elma ağacı" },
+        { "id": "wind_chime", "xPercent": 19, "yPercent": 74, "wordEn": "wind chime", "wordTr": "rüzgâr çanı" },
+        { "id": "wildflowers", "xPercent": 50, "yPercent": 74, "wordEn": "wildflowers", "wordTr": "kır çiçekleri" },
+        { "id": "lily_pond", "xPercent": 80, "yPercent": 74, "wordEn": "pond", "wordTr": "gölet" } ] },
+    { "fileName": "studio-drop-manifest.js", "assetSlot": "manifest.drop_01", "aspectRatio": "16:9", "hotspots": [] }
+  ]
+}

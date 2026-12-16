@@ -32,7 +32,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.evaluate(()=>{const P=__t.P;P.fills.pk_elephant={ele_body:'#8e24aa',ele_head:'#8e24aa',ele_ear_l:'#8e24aa',ele_ear_r:'#fdd835'};__t.mlFromPic(__t.byId('pk_elephant'))});
     if(!(await p.evaluate(()=>__t.mlLoad().some(c=>c.wordEn==='elephant'))))fail('fil kaydedilmedi');
     await p.evaluate(()=>__t.show('tales'));await W(p,400);
-    const cards=await p.$$eval('#ptShelf [data-pt-tale]',x=>x.map(b=>[b.dataset.ptTale,b.classList.contains('bed')]));if(cards.length!==20)fail('rafta 20 masal yok: '+cards.length);if(cards[0]&&cards[0][1])fail('gündüz uyku masalı en üstte');
+    const cards=await p.$$eval('#ptShelf [data-pt-tale]',x=>x.map(b=>[b.dataset.ptTale,b.classList.contains('bed')]));const nT=20+(await p.evaluate(()=>((window.BDS_STUDIO&&BDS_STUDIO.tales)||[]).length));if(cards.length!==nT)fail(`rafta ${nT} masal yok (20 + stüdyo): `+cards.length);if(cards[0]&&cards[0][1])fail('gündüz uyku masalı en üstte');
     const ord=await p.evaluate(()=>{const g=document.querySelector('#tales .seg2'),sh=document.getElementById('ptShelf');return !!(g.compareDocumentPosition(sh)&Node.DOCUMENT_POSITION_FOLLOWING)});if(!ord)fail('masal rafı sekmelerin altında değil');
     await clr(p);await p.click('#ptShelf [data-pt-tale="lion_and_tiny_mouse"]');await W(p,500);
     if(await p.evaluate(()=>__t.scr)!=='ptale')fail('masal ekranı açılmadı');

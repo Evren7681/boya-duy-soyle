@@ -1,0 +1,79 @@
+{
+  "id": "bobo_lost_rainbow",
+  "category": "courage",
+  "isBedtime": false,
+  "titleTr": "Bobo ve Kayıp Gökkuşağı",
+  "titleEn": "Bobo and the Lost Rainbow",
+  "valueId": "yardimlasma",
+  "valueTr": "Yardımlaşma",
+  "valueEn": "Helping Together",
+  "leafColor": "#7FC8F8",
+  "sceneId": "rainbow_meadow",
+  "fallbackScenes": { "rainbow_meadow": "sunny_meadow", "twilight_rainbow_hill": "ocean_cove" },
+  "storyRole": "hero",
+  "preferredWordEn": "fire truck",
+  "heroIntroTr": "Bak! Senin yaptığın kahraman da gökkuşağını aramaya geldi!",
+  "heroIntroEn": "Look! Your hero came to find the rainbow too!",
+  "audioPrefix": "tale_21_lost_rainbow",
+  "voiceDirection": "meraklı, sıcak, sonunda huzurlu",
+  "choicePage": 2,
+  "pages": [
+    {
+      "sceneId": "rainbow_meadow",
+      "boboPose": "surprised",
+      "age34Tr": "Gökkuşağı yok! Renkler nereye gitti?",
+      "age34En": "Oh! Where is the rainbow?",
+      "age57Tr": "Yağmurdan sonra çayırda gökkuşağı çıkacaktı ama gökyüzü bomboştu. Bobo çimenlerde renkli damlalar gördü.",
+      "age57En": "After the rain, the sky has no rainbow. Bobo spots colourful drops in the grass."
+    },
+    {
+      "sceneId": "whispering_forest",
+      "boboPose": "curious_peek",
+      "age34Tr": "Kırmızı damla! Turuncu damla! Haydi takip edelim.",
+      "age34En": "A red drop! An orange drop! Let us follow!",
+      "age57Tr": "Damlalar ormana doğru uzanıyordu. Bobo mantarların üstünde kırmızı ve turuncu renkleri buldu.",
+      "age57En": "The drops lead into the forest. Bobo finds red and orange on the mushrooms."
+    },
+    {
+      "sceneId": "rainbow_village",
+      "boboPose": "thinking",
+      "age34Tr": "Gökkuşağı kulenin tepesine takıldı! Çok yüksek!",
+      "age34En": "The rainbow is stuck up high!",
+      "age57Tr": "Köyde gökkuşağının ucu en yüksek kuleye takılmıştı. Bobo uzandı ama yetişemedi. Nasıl yardım edelim?",
+      "age57En": "In the village, the rainbow is stuck on the tallest tower. How can we help?"
+    },
+    {
+      "sceneId": "cloud_observatory",
+      "boboPose": "gentle_help",
+      "age34Tr": "Birlikte gökkuşağını göğe taşıdık. Sarı, yeşil, mavi!",
+      "age34En": "Yellow, green, blue! Up it goes!",
+      "age57Tr": "Bulut gözlemevinde herkes bir rengi tuttu; sarı, yeşil, mavi ve mor yan yana dizildi.",
+      "age57En": "At the cloud observatory, everyone holds one colour: yellow, green, blue and purple."
+    },
+    {
+      "sceneId": "twilight_rainbow_hill",
+      "boboPose": "celebrate_dance",
+      "age34Tr": "Gökkuşağı geri geldi! Teşekkürler arkadaşlar!",
+      "age34En": "The rainbow is back! Thank you, friends!",
+      "age57Tr": "Akşam olurken gökkuşağı ayın yanında parladı. Bobo fısıldadı: Birlikte olunca her renk yerini bulur.",
+      "age57En": "As evening falls, the rainbow glows by the moon. Together, every colour finds its place."
+    }
+  ],
+  "hotspots": [
+    { "id": "cloud", "sceneId": "rainbow_meadow", "xPct": 64, "yPct": 18, "trLabel": "Bulut", "enChunk": "A fluffy cloud!", "wordEn": "cloud", "wordTr": "bulut", "reactionTr": "Bulut bir damla daha bıraktı!", "boboPose": "surprised" },
+    { "id": "apple_tree", "sceneId": "rainbow_meadow", "xPct": 15, "yPct": 36, "trLabel": "Elma Ağacı", "enChunk": "An apple tree!", "wordEn": "apple tree", "wordTr": "elma ağacı", "reactionTr": "Elma ağacının dalları sallandı!", "boboPose": "happy_jump" },
+    { "id": "wildflowers", "sceneId": "rainbow_meadow", "xPct": 86, "yPct": 82, "trLabel": "Kır Çiçekleri", "enChunk": "Pretty wildflowers!", "wordEn": "wildflowers", "wordTr": "kır çiçekleri", "reactionTr": "Çiçeklerin arasında renkli bir damla parladı!", "boboPose": "curious_peek" },
+    { "id": "mushroom_drops", "sceneId": "whispering_forest", "xPct": 82, "yPct": 62, "trLabel": "Mantarlar", "enChunk": "Red and orange!", "wordEn": "mushroom", "wordTr": "mantar", "reactionTr": "Mantarın üstünde kırmızı ve turuncu damlalar!", "boboPose": "surprised" },
+    { "id": "forest_owl", "sceneId": "whispering_forest", "xPct": 16, "yPct": 40, "trLabel": "Orman", "enChunk": "This way, Bobo!", "wordEn": "forest", "wordTr": "orman", "reactionTr": "Ağaçlar fısıldadı: Bu taraftan!", "boboPose": "curious_peek" },
+    { "id": "choice_ladder", "sceneId": "rainbow_village", "xPct": 50, "yPct": 72, "trLabel": "İtfaiye", "enChunk": "The fire truck has a ladder!", "wordEn": "fire truck", "wordTr": "itfaiye", "reactionTr": "İtfaiyenin uzun merdiveni var!", "boboPose": "happy_jump" },
+    { "id": "village_tower", "sceneId": "rainbow_village", "xPct": 22, "yPct": 30, "trLabel": "Kule", "enChunk": "So tall!", "wordEn": "tower", "wordTr": "kule", "reactionTr": "Kule çok yüksek!", "boboPose": "thinking" },
+    { "id": "telescope", "sceneId": "cloud_observatory", "xPct": 70, "yPct": 40, "trLabel": "Teleskop", "enChunk": "Look through the telescope!", "wordEn": "telescope", "wordTr": "teleskop", "reactionTr": "Teleskopla bakınca renkler yerine oturdu!", "boboPose": "curious_peek" },
+    { "id": "moon", "sceneId": "twilight_rainbow_hill", "xPct": 31, "yPct": 24, "trLabel": "Ay", "enChunk": "Hello, moon!", "wordEn": "moon", "wordTr": "ay", "reactionTr": "Ay gülümseyerek parladı.", "boboPose": "idle_wave" },
+    { "id": "rainbow", "sceneId": "twilight_rainbow_hill", "xPct": 64, "yPct": 28, "trLabel": "Gökkuşağı", "enChunk": "A big rainbow!", "wordEn": "rainbow", "wordTr": "gökkuşağı", "reactionTr": "Gökkuşağının yedi rengi göğe yayıldı!", "boboPose": "celebrate_dance" },
+    { "id": "lantern", "sceneId": "twilight_rainbow_hill", "xPct": 84, "yPct": 52, "trLabel": "Fener", "enChunk": "A warm lantern!", "wordEn": "lantern", "wordTr": "fener", "reactionTr": "Fener sıcacık yandı.", "boboPose": "proud_clap" }
+  ],
+  "choices": [
+    { "id": "fire_truck_ladder", "labelTr": "İtfaiyenin merdivenini getirelim", "labelEn": "Bring the fire truck ladder", "replyTr": "İtfaiye geldi, merdiven uzadı ve gökkuşağı kurtuldu!", "replyEn": "The fire truck came and its ladder reached the rainbow!", "boboPose": "happy_jump" },
+    { "id": "ask_clouds", "labelTr": "Bulutlardan yardım isteyelim", "labelEn": "Ask the clouds for help", "replyTr": "Bulutlar nazikçe üfledi ve gökkuşağı süzülüp kurtuldu!", "replyEn": "The clouds blew gently and the rainbow floated free!", "boboPose": "gentle_help" }
+  ]
+}

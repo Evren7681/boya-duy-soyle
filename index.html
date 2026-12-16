@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-16.57">
+<meta name="bds-build" content="2026-12-16.58">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -224,6 +224,7 @@
   <p class="small atage" id="atAge"></p>
   <div class="atfav" id="atFav" hidden></div>
   <div class="tip" id="tip"></div>
+  <div class="atpaint" id="atPainter"></div>
   <div class="menu" id="atMenu"></div>
 </section>
 
@@ -350,7 +351,8 @@
   <h3 class="ds-shelf">✏️ Sen çiz, masal sürsün!</h3><div class="ds-cards">
   <button class="dscard" id="toDstory"><span class="dsc-i" aria-hidden="true">🌊</span><span><b>Bobo ve Nehir</b><small>Köprü, ay ve hediye çiz</small></span><i aria-hidden="true">▸</i></button>
   <button class="dscard ds-sp" id="toDsSpace"><span class="dsc-i" aria-hidden="true">🚀</span><span><b>Bobo'nun Uzay Macerası</b><small>Roket, yıldız ve uzaylıya hediye çiz</small></span><i aria-hidden="true">▸</i></button>
-  <button class="dscard ds-pc" id="toDsPicnic"><span class="dsc-i" aria-hidden="true">🧺</span><span><b>Bobo'nun Pikniği</b><small>Güneş, sepet ve kuşa yuva çiz</small></span><i aria-hidden="true">▸</i></button></div>
+  <button class="dscard ds-pc" id="toDsPicnic"><span class="dsc-i" aria-hidden="true">🧺</span><span><b>Bobo'nun Pikniği</b><small>Güneş, sepet ve kuşa yuva çiz</small></span><i aria-hidden="true">▸</i></button>
+  <button class="dscard ds-my" id="toMystory"><span class="dsc-i" aria-hidden="true">✨</span><span><b>Kendi masalını yap</b><small>3 resim seç, Bobo masal anlatsın</small></span><i aria-hidden="true">▸</i></button></div>
   <div class="chips tcats" id="taleCats"></div>
   <div class="bobo-strip" id="boboStrip"></div>
   <div class="tales2" id="taleList"></div>
@@ -384,7 +386,7 @@
   <div class="pt-ch" id="ptChoices" hidden></div>
   <div class="pt-gate" id="ptGate" hidden></div>
   <div class="pt-done card" id="ptDone" hidden></div>
-  <div class="tools"><button class="btn big" id="ptNext">İleri ▸</button></div>
+  <div class="tools"><button class="btn big" id="ptNext" aria-label="İleri"><span class="qic" aria-hidden="true">➡️</span><span class="qtx">İleri</span></button></div>
 </section>
 
 <!-- değerler eğitimi -->
@@ -446,7 +448,7 @@
   <div id="gsBody"></div>
 </section>
 <section class="scr has-fin" id="mystory">
-  <div class="hdr"><button class="round" data-go="atelier" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Masalını yap</h2></div>
+  <div class="hdr"><button class="round" data-go="tales" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Masalını yap</h2></div>
   <div id="msBody"></div>
 </section>
 <section class="scr" id="move">
@@ -506,8 +508,7 @@
   <div class="hdr"><h2 id="albH">Sanat Duvarım</h2><span class="cnt" id="aCnt">0 / 100</span><button class="round aw-edb" id="awEdit" aria-label="Duvarı düzenle (ebeveyn)" hidden>✎</button></div>
   <div class="seg2 alb-top" id="albTop" role="group" aria-label="Sanat Duvarım"><button data-at="st" aria-label="Çıkartmalarım"><i aria-hidden="true">⭐</i><span>Çıkartmalarım</span></button><button data-at="art" aria-label="Çizimlerim"><i aria-hidden="true">🖼️</i><span>Çizimlerim</span></button></div>
   <div style="margin:0 0 6px" id="aInfo"></div>
-  <div class="ml-mus" id="mlMuseum" hidden></div>
-  <div class="half" id="halfRow" hidden></div>
+    <div class="half" id="halfRow" hidden></div>
   <div class="artwall" id="myArt"></div>
   <div id="galTop"></div>
   <details class="gn-more" id="gnMore"><summary><span aria-hidden="true">📒</span> <span class="gm-t">Defterim: sayfa sayfa, adını koy, sesli not</span></summary><div id="galView"></div></details>
@@ -890,6 +891,8 @@
 </div></div>
 
 <script src="config.js"></script>
+<script src="studio-manifest.js"></script>
+<script src="varlik.js"></script>
 <script src="platform.js"></script>
 <script src="data.js"></script>
 <script src="data2.js"></script>

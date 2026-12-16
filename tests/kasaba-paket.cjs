@@ -119,8 +119,12 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
       const c=await p.evaluate(()=>{const e=document.querySelector('#garden-creatures-layer image.tw-cr');e.scrollIntoView({inline:'center',block:'center'});const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]});
       await p.evaluate(()=>{window.__said.length=0});await p.mouse.click(c[0],c[1]);await wait(p,200);if(!/Look! Your purple elephant!/.test(await said(p)))fail('bahçedeki file dokununca söylenmedi: '+await said(p))}
     // Sanat Müzesi
-    await p.evaluate(()=>__t.show('album'));await wait(p,400);if(!await p.isVisible('#mlMuseum .ml-fr[data-ml="pc_pk_elephant"] img'))fail('fil Sanat Müzesi\'nde yok');
-    await p.evaluate(()=>{window.__said.length=0});await p.click('#mlMuseum .ml-fr');await wait(p,200);if(!/purple and yellow elephant/.test(await said(p)))fail('müzede övgü yok');
+    // Sanat Müzesi ayrı şerit değil: duvarda 🌿 canlı eser; açınca övgü + Masala götür / Teraryum
+    await p.evaluate(()=>__t.show('album',{tab:1}));await wait(p,400);if(await p.$('#mlMuseum'))fail('ayrı müze şeridi duruyor');
+    const lv=await p.$('#myArt .awt.live');if(!lv)fail('fil duvarda canlı (🌿) değil');else{
+      await p.evaluate(()=>{window.__said.length=0});await lv.click();await wait(p,600);if(!/purple and yellow elephant/.test(await said(p)))fail('canlı eserde övgü yok: '+await said(p));
+      if(!await p.isVisible('#awTale')||!await p.isVisible('#awTerra'))fail('canlı eserde Masala götür / Teraryum yok');
+      await p.click('#awTale');await wait(p,600);if(await p.evaluate(()=>__t.scr)!=='ptale')fail('Masala götür masalı açmadı')}
     // Serbest Çiz: doku kalemi + Bobo Baksın teraryuma ekler
     await p.evaluate(()=>__t.openDraw('free'));await wait(p,400);await p.click('#dwTexB');await wait(p,150);
     if(await p.$$eval('#dwTexes [data-tx]',x=>x.length)!==6)fail('serbest çizimde 5 doku yok');await p.click('#dwTexes [data-tx="polka"]');

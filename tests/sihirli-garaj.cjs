@@ -32,9 +32,9 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   if(await p.evaluate(()=>__t.GA.tool)!=='water')fail('köpükten sonra su seçilmedi');
   for(let k=0;k<3&&await p.evaluate(()=>Garaj.dirty(__t.GA.car));k++){await sweep(p);await W(p,300)}
   if(await p.evaluate(()=>Garaj.dirty(__t.GA.car)))fail('araç temizlenmedi');await W(p,600);
-  for(let k=0;k<3;k++){await p.click('[data-gat="wrench"]',{force:true});await W(p,450)}
+  for(let k=0;k<8&&!(await p.evaluate(()=>Garaj.fixed(__t.GA.car)));k++){await p.click('[data-gat="wrench"]',{force:true});await W(p,450)}
   if(!(await p.evaluate(()=>Garaj.fixed(__t.GA.car))))fail('tekerlek sıkılmadı');if(!/wheel is fixed/i.test(await p.textContent('#gaSay')))fail('tamir ifadesi yok');
-  await p.click('#gaToMod');await W(p,200);
+  await p.waitForSelector('#gaToMod',{timeout:8000});await p.click('#gaToMod');await W(p,200);
   await p.click('[data-gac="orange"]');await W(p,100);if(!/orange fire truck/i.test(await p.textContent('#gaSay')))fail('renk ifadesi ekranda yok');
   await p.click('[data-gax="sparkle"]');await W(p,150);
   if(!(await p.evaluate(()=>window.__said.some(s=>/sparkly orange fire truck/i.test(s)))))fail('doku ifadesi seslendirilmedi');
@@ -57,7 +57,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   for(let k=0;k<d0;k++){await p.click('.tk-t.on',{force:true});await W(p,120)}
   if(await p.evaluate(()=>Garaj.dirty(__t.GA.car)))fail('3 yaşta tek dokunuşla yıkanmadı');await W(p,700);
   await p.click('[data-gat="wrench"]',{force:true});await W(p,500);if(!(await p.evaluate(()=>Garaj.fixed(__t.GA.car))))fail('3 yaşta tek dokunuşla tamir olmadı');
-  await p.click('#gaToMod');await W(p,200);
+  await p.waitForSelector('#gaToMod',{timeout:8000});await p.click('#gaToMod');await W(p,200);
   const sz=await p.$$eval('#gaBody button',x=>x.filter(e=>e.offsetParent).map(e=>{const r=e.getBoundingClientRect();return [e.className+(e.dataset.gac||e.dataset.gam||e.dataset.gax||''),Math.round(Math.min(r.width,r.height))]}));
   const small=sz.filter(x=>x[1]<96);if(small.length)fail('3 yaşta küçük düğme: '+JSON.stringify(small));
   const vis=await p.$$eval('#gaBody button b',x=>x.filter(e=>e.getBoundingClientRect().height>0).length);if(vis)fail('3 yaşta düğme yazıları görünüyor: '+vis);

@@ -4,20 +4,22 @@
   "version": "0.9.0",
   "description": "3–7 yaş için boyama, çizim ve oyunlarla İngilizce",
   "scripts": {
-    "test": "node tests/smoke.cjs && node tests/offline.cjs && node tests/flows.cjs && node tests/gunluk.cjs && node tests/bobo.cjs && node tests/ayarlar.cjs && node tests/okul.cjs && node tests/ogretmen.cjs && node tests/atla.cjs && node tests/oyunlar.cjs && node tests/yenilik.cjs && node tests/sihirbaz.cjs && node tests/masal.cjs && node tests/cila.cjs && node tests/yolculuk.cjs && node tests/ozen.cjs && node tests/tur6.cjs && node tests/seruven.cjs && node tests/adim.cjs && node tests/firca.cjs && node tests/ilk.cjs && node tests/duvar.cjs && node tests/sesler.cjs && node tests/bobo-bak.cjs && node tests/gunyol.cjs && node tests/dokunma.cjs && node tests/native.cjs && node tests/kart.cjs && node tests/bobo-life.cjs && node tests/kelime.cjs && node tests/yas.cjs && node tests/ses-efekt.cjs && node tests/sade.cjs && node tests/canlan.cjs && node tests/nazik.cjs && node tests/ozet.cjs && node tests/yasayan.cjs && node tests/damga-sir.cjs && node tests/yol.cjs && node tests/kopru-odev.cjs && node tests/duvar-agac.cjs && node tests/gorev-kart.cjs && node tests/ergonomi-duygu.cjs && node tests/kasaba-paket.cjs && node tests/masal-uyku.cjs && node tests/tahmin-ciz.cjs && node tests/engel-akis.cjs && node tests/hafiza-sakin.cjs && node tests/odak-tanitim.cjs && node tests/uyku-karar.cjs && node tests/terzi-kuafor.cjs && node tests/sihirli-garaj.cjs",
+    "test": "node tests/smoke.cjs && node tests/offline.cjs && node tests/flows.cjs && node tests/gunluk.cjs && node tests/bobo.cjs && node tests/ayarlar.cjs && node tests/okul.cjs && node tests/ogretmen.cjs && node tests/atla.cjs && node tests/oyunlar.cjs && node tests/yenilik.cjs && node tests/sihirbaz.cjs && node tests/masal.cjs && node tests/cila.cjs && node tests/yolculuk.cjs && node tests/ozen.cjs && node tests/tur6.cjs && node tests/seruven.cjs && node tests/adim.cjs && node tests/firca.cjs && node tests/ilk.cjs && node tests/duvar.cjs && node tests/sesler.cjs && node tests/bobo-bak.cjs && node tests/gunyol.cjs && node tests/dokunma.cjs && node tests/native.cjs && node tests/kart.cjs && node tests/bobo-life.cjs && node tests/kelime.cjs && node tests/yas.cjs && node tests/ses-efekt.cjs && node tests/sade.cjs && node tests/canlan.cjs && node tests/nazik.cjs && node tests/ozet.cjs && node tests/yasayan.cjs && node tests/damga-sir.cjs && node tests/yol.cjs && node tests/kopru-odev.cjs && node tests/duvar-agac.cjs && node tests/gorev-kart.cjs && node tests/ergonomi-duygu.cjs && node tests/kasaba-paket.cjs && node tests/masal-uyku.cjs && node tests/tahmin-ciz.cjs && node tests/engel-akis.cjs && node tests/hafiza-sakin.cjs && node tests/odak-tanitim.cjs && node tests/uyku-karar.cjs && node tests/terzi-kuafor.cjs && node tests/sihirli-garaj.cjs && node tests/birim.cjs && node tests/varlik.cjs && node tests/drop01.cjs && node tests/dongu.cjs && node tests/acilis.cjs && node tests/kucuk-denetim.cjs",
     "serve": "python3 -m http.server 8080",
-    "build": "node tools/build.mjs",
+    "build": "node tools/studio-tara.mjs && node tools/build.mjs",
     "test:dist": "node tests/smoke.cjs dist",
     "cap:sync": "npm run build && npx cap sync",
     "test:server": "node tests/server.cjs",
     "server:dev": "cd server && wrangler d1 execute boya-duy-soyle --local --file=schema.sql && wrangler dev --local --var DEV_SHOW_CODE:1",
     "magaza:gorsel": "node tools/magaza-gorselleri.mjs",
     "ses:liste": "node tools/ses-listesi.mjs",
-    "ses:uret": "node tools/ses-uret.mjs"
+    "ses:uret": "node tools/ses-uret.mjs",
+    "studio": "node tools/studio-tara.mjs"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.6.11",
     "esbuild": "^0.28.2",
+    "sharp": "^0.35.5",
     "wrangler": "^4.172.1"
   },
   "dependencies": {

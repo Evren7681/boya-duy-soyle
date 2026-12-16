@@ -4,6 +4,8 @@
 (function(){
   'use strict';
   const INK='#1d2a6b';
+  // stüdyo aksesuar görselleri (drop: tailor.accessories_2x2 hücreleri); yoksa kodla çizim
+  const STUDIO_HAT={beret:'artist_beret',wreath:'flower_crown',helmet:'space_helmet',sleepcap:'sleep_cap'};const VK=()=>(typeof window!=='undefined'&&window.Varlik)||null;
   const HEADS=[
     {id:'bobo',tr:'Bobo',en:'Bobo',fur:'#b9783f',light:'#e8c39a'},
     {id:'hero',tr:'Masal kahramanı',en:'story hero',fur:'#f3c6a2',light:'#f8dcc4'},
@@ -15,7 +17,7 @@
       {id:'gown',tr:'balo elbisesi',en:'gown',y:1},{id:'dress',tr:'elbise',en:'dress',y:1},{id:'tunic',tr:'şövalye tuniği',en:'tunic',y:1},{id:'suit',tr:'kaşif takımı',en:'explorer suit'}]},
     cape:{tr:'Pelerin',en:'cape',ic:'🦸',items:[{id:'none',tr:'yok',en:'no cape',y:1},{id:'cape',tr:'pelerin',en:'cape',y:1},{id:'long',tr:'uzun pelerin',en:'long cape'}]},
     shoes:{tr:'Ayakkabı',en:'shoes',ic:'👟',items:[{id:'shoe',tr:'ayakkabı',en:'shoes',pl:1,y:1},{id:'boot',tr:'çizme',en:'boots',pl:1,y:1},{id:'slipper',tr:'cam pabuç',en:'glass slippers',pl:1}]},
-    crown:{tr:'Taç',en:'crown',ic:'👑',items:[{id:'none',tr:'yok',en:'no crown',y:1},{id:'crown',tr:'taç',en:'crown',y:1},{id:'tiara',tr:'tiara',en:'tiara'},{id:'wreath',tr:'çiçek taç',en:'flower crown',y:1}]},
+    crown:{tr:'Başlık',en:'crown',ic:'👑',items:[{id:'none',tr:'yok',en:'no crown',y:1},{id:'crown',tr:'taç',en:'crown',y:1},{id:'tiara',tr:'tiara',en:'tiara'},{id:'wreath',tr:'çiçekli taç',en:'flower crown',y:1},{id:'beret',tr:'ressam beresi',en:'artist beret',y:1},{id:'helmet',tr:'astronot kaskı',en:'space helmet'},{id:'sleepcap',tr:'uyku başlığı',en:'sleep cap'}]},
     flower:{tr:'Çiçek',en:'flower',ic:'🌸',items:[{id:'none',tr:'yok',en:'no flower',y:1},{id:'rose',tr:'gül',en:'rose',y:1},{id:'bouquet',tr:'buket',en:'bouquet'}]}};
   const ORDER=['dress','cape','shoes','crown','flower'];
   const TEX=[{id:'flat',tr:'Düz',en:'plain',ic:'⬤'},{id:'sparkle',tr:'Sim',en:'sparkly',ic:'✨'},{id:'polka',tr:'Puantiye',en:'polka-dot',ic:'🔴'},{id:'rainbow',tr:'Gökkuşağı',en:'rainbow',ic:'🌈'}];
@@ -95,6 +97,10 @@
   function topAcc(O,F){let s='';const c=O.crown;if(c.id!=='none'){const cf=F.fill(c.c,c.t),cp=' data-part="crown"';
       if(c.id==='crown')s+=P_('tk-part tk-crown','M110 58 L116 22 L134 44 L150 14 L166 44 L184 22 L190 58 Z',cf,cp)+`<circle cx="150" cy="44" r="5" fill="#e53935" stroke="${INK}" stroke-width="2"/>`;
       else if(c.id==='tiara')s+=P_('tk-part tk-crown','M112 60 Q150 18 188 60 Q170 46 150 44 Q130 46 112 60Z',cf,cp)+`<circle cx="150" cy="30" r="6" fill="#80deea" stroke="${INK}" stroke-width="2"/>`;
+      else if(STUDIO_HAT[c.id]&&VK()&&VK().has('tailor/'+STUDIO_HAT[c.id])){const b=c.id==='helmet'?[52,10,196,196]:[78,-16,144,104];s+=`<g class="tk-part tk-crown" data-part="crown" data-studio="1">${VK().svgImage('tailor/'+STUDIO_HAT[c.id],{x:b[0],y:b[1],w:b[2],h:b[3]})}</g>`}
+      else if(c.id==='beret')s+=`<circle class="tk-part tk-crown" data-part="crown" cx="150" cy="30" r="8" fill="${cf}" stroke="${INK}" stroke-width="3"/>`+P_('tk-part tk-crown','M84 64 Q86 30 150 34 Q214 36 210 62 Q150 76 84 64Z',cf,cp)+`<path d="M92 62 Q150 70 204 60" fill="none" stroke="${INK}" stroke-width="2" opacity=".35"/>`;
+      else if(c.id==='helmet')s+=`<circle cx="150" cy="108" r="80" fill="#e3f2fd" fill-opacity=".32" stroke="${INK}" stroke-width="4"/><path d="M104 66 Q122 48 146 44" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/>`+P_('tk-part tk-crown','M78 150 Q150 200 222 150 L226 166 Q150 214 74 166Z',cf,cp)+`<path d="M150 28 V10" stroke="${INK}" stroke-width="4"/><circle cx="150" cy="8" r="6" fill="#e53935" stroke="${INK}" stroke-width="2"/>`;
+      else if(c.id==='sleepcap')s+=P_('tk-part tk-crown','M90 64 Q118 4 190 20 Q236 34 236 92 Q214 52 196 50 Q160 46 210 64Z',cf,cp)+`<rect x="86" y="54" width="128" height="18" rx="9" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="236" cy="96" r="11" fill="#fff" stroke="${INK}" stroke-width="3"/>`;
       else s+=[96,118,140,160,182,204].map((x,i)=>`<circle class="tk-part tk-crown" data-part="crown" cx="${x}" cy="${58-Math.sin(i/5*Math.PI)*16}" r="11" fill="${cf}" stroke="${INK}" stroke-width="3"/><circle cx="${x}" cy="${58-Math.sin(i/5*Math.PI)*16}" r="3.5" fill="#fff59d"/>`).join('')}
     const f=O.flower;if(f.id!=='none'){const ff=F.fill(f.c,f.t),fp=' data-part="flower"';
       const fl=(x,y,r)=>[0,72,144,216,288].map(a=>`<ellipse class="tk-part tk-flower" data-part="flower" cx="${x}" cy="${y-r*.7}" rx="${r*.5}" ry="${r*.8}" transform="rotate(${a} ${x} ${y})" fill="${ff}" stroke="${INK}" stroke-width="2.5"/>`).join('')+`<circle cx="${x}" cy="${y}" r="${r*.4}" fill="#fdd835" stroke="${INK}" stroke-width="2"/>`;

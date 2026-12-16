@@ -2,7 +2,7 @@
 const http=require('http'),fs=require('fs'),path=require('path');
 // İsteğe bağlı: node tests/smoke.cjs dist  → yayın paketini test eder
 const ROOT=path.join(__dirname,'..',process.argv[2]==='dist'?'dist':'');
-const TYPES={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.woff2':'font/woff2','.webmanifest':'application/manifest+json','.mp3':'audio/mpeg','.json':'application/json'};
+const TYPES={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.woff2':'font/woff2','.webmanifest':'application/manifest+json','.mp3':'audio/mpeg','.json':'application/json','.webp':'image/webp','.svg':'image/svg+xml','.jpg':'image/jpeg'};
 let server;
 exports.start=()=>new Promise(r=>{server=http.createServer((req,res)=>{let p=decodeURIComponent(req.url.split('?')[0]);if(p==='/')p='/index.html';
   const f=path.join(ROOT,p);if(!f.startsWith(ROOT)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);return res.end()}
