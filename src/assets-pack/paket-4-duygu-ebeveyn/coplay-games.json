@@ -1,0 +1,80 @@
+[
+  {
+    "id": "color_detective",
+    "titleTr": "Evde Renk Dedektifi",
+    "titleEn": "Home Color Detective",
+    "duration": "5 dk",
+    "ageRange": "3–7 yaş",
+    "howToPlayTr": [
+      "Ebeveyn bir İngilizce renk ve küçük ipucu söyler (“Find something blue!”).",
+      "Çocuk odada o renkte güvenli bir eşya bulup dokunur ve İngilizcesini tekrar eder.",
+      "Son turda roller değişir: Çocuk dedektif şefi olur, ebeveyn arar!"
+    ],
+    "samplePrompts": [
+      {
+        "en": "Find something yellow!",
+        "tr": "Sarı bir şey bul!"
+      },
+      {
+        "en": "Touch something soft and blue!",
+        "tr": "Yumuşak ve mavi bir şeye dokun!"
+      },
+      {
+        "en": "Bring something round and green!",
+        "tr": "Yuvarlak ve yeşil bir şey göster!"
+      }
+    ]
+  },
+  {
+    "id": "story_bag",
+    "titleTr": "Bobo’nun Canlı Hikâye Çantası",
+    "titleEn": "Bobo’s Living Story Bag",
+    "duration": "6 dk",
+    "ageRange": "4–7 yaş",
+    "howToPlayTr": [
+      "Çocuğun Paket 2’de boyadığı 2 eseri seçin (örneğin mor fil ve sarı denizaltı).",
+      "Ebeveyn ilk cümleyi kurar (“Bir gün mor fil gölete gitti…”), çocuk devamını getirir.",
+      "Her turda bir İngilizce kelime veya kalıp (“Let us share!”, “Splash!”) masala eklenir."
+    ],
+    "samplePrompts": [
+      {
+        "en": "A purple elephant meets a yellow boat!",
+        "tr": "Mor fil sarı tekneyle tanışır!"
+      },
+      {
+        "en": "What happens next?",
+        "tr": "Sence sonra ne oldu?"
+      },
+      {
+        "en": "Let us help our friend!",
+        "tr": "Arkadaşımıza yardım edelim!"
+      }
+    ]
+  },
+  {
+    "id": "emotion_mirror",
+    "titleTr": "Ayna Duygu Oyunu",
+    "titleEn": "Emotion Mirror Game",
+    "duration": "4 dk",
+    "ageRange": "3–6 yaş",
+    "howToPlayTr": [
+      "Karşılıklı oturun. Ebeveyn bir duyguyu yüz ifadesiyle canlandırır (mutlu, şaşkın, uykulu, cesur).",
+      "Çocuk aynadaki gibi taklit eder ve duygunun adını hem Türkçe hem İngilizce söyler.",
+      "Bitişte “Bobo ile 3 Nefes Balonu” yaparak oyunu sakinleştirerek kapatın."
+    ],
+    "samplePrompts": [
+      {
+        "en": "I feel happy!",
+        "tr": "Mutlu hissediyorum!"
+      },
+      {
+        "en": "I am surprised!",
+        "tr": "Çok şaşırdım!"
+      },
+      {
+        "en": "I feel calm now!",
+        "tr": "Şimdi sakinim!"
+      }
+    ]
+  }
+]

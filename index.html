@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-16.51">
+<meta name="bds-build" content="2026-12-16.52">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -340,6 +340,7 @@
 <section class="scr" id="tales">
   <div class="hdr"><h2>Masallar</h2></div>
   <div class="seg2" role="group" aria-label="Masal köşesi"><button data-sw="tales" class="on" aria-current="page">📚 Masallar</button><button data-sw="values">💛 Değerler</button></div>
+  <div class="pt-shelf" id="ptShelf"></div>
   <h3 class="ds-shelf">✏️ Sen çiz, masal sürsün!</h3><div class="ds-cards">
   <button class="dscard" id="toDstory"><span class="dsc-i" aria-hidden="true">🌊</span><span><b>Bobo ve Nehir</b><small>Köprü, ay ve hediye çiz</small></span><i aria-hidden="true">▸</i></button>
   <button class="dscard ds-sp" id="toDsSpace"><span class="dsc-i" aria-hidden="true">🚀</span><span><b>Bobo'nun Uzay Macerası</b><small>Roket, yıldız ve uzaylıya hediye çiz</small></span><i aria-hidden="true">▸</i></button>
@@ -363,6 +364,17 @@
 </section>
 
 
+<!-- Paket 3: oynanabilir etkileşimli masal (story-engine.js) -->
+<section class="scr" id="ptale">
+  <div class="hdr"><button class="round" data-go="tales" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="ptTitle">Masal</h2><button class="round" id="ptSay" aria-label="Bir daha oku"><span aria-hidden="true">🔊</span></button></div>
+  <div class="dots" id="ptDots"></div>
+  <div class="pt-stage" id="ptStage"></div>
+  <div class="pt-text" id="ptText" aria-live="polite"></div>
+  <div class="pt-ch" id="ptChoices" hidden></div>
+  <div class="pt-done card" id="ptDone" hidden></div>
+  <div class="tools"><button class="btn big" id="ptNext">İleri ▸</button></div>
+</section>
+
 <!-- değerler eğitimi -->
 <section class="scr" id="values">
   <div class="hdr"><h2>Değerler</h2></div>
@@ -385,6 +397,9 @@
   <p class="intro" id="fToday"></p>
   <div class="f-inv card" id="fInv" hidden role="group" aria-label="Bobo'nun daveti"><span class="f-bobo" id="fInvAv" aria-hidden="true"></span><div><b id="fInvT">Birlikte 3 balon nefesi yapalım mı?</b><div class="tools"><button class="btn big" id="fInvGo"><span aria-hidden="true">🎈</span> Evet, nefes alalım</button><button class="btn sm" id="fInvNo">Şimdi değil</button></div></div></div>
   <div class="tools"><button class="btn" id="fCalm" data-go="calm">Balon nefesi</button></div>
+  <h3 class="sec">Bobo'nun Duygu Pusulası <small lang="en">Emotion Compass</small></h3>
+  <div class="ecomp" id="eComp" role="group" aria-label="Duygu pusulası"></div>
+  <div class="etool card" id="eTool" hidden></div>
   <h3 class="sec">Duygu oyunu</h3>
   <div id="fGame"></div>
   <div class="tools"><button class="btn big" id="fStart">Oyna ▸</button></div>
@@ -532,6 +547,7 @@
 
 <section class="scr" id="stop">
   <div class="box">
+    <div class="rit" id="stopRit" hidden><div class="rit-sv" id="ritSv"></div><p class="rit-t" id="ritT" aria-live="polite"></p><div class="rit-steps" id="ritSteps" role="group" aria-label="Bobo'yu uyut"></div></div>
     <div class="wave" id="stopAv"></div>
     <div class="breathe" id="stopBr" hidden><i aria-hidden="true"></i><span id="stopBrT" aria-live="polite">Nefes al…</span></div>
     <h2>Bugünlük bu kadar!</h2>
@@ -545,7 +561,7 @@
       <span id="msEn"></span>
     </div>
     <div class="tools"><button class="btn big" id="msDone">Görevi yaptık ✓</button></div>
-    <div class="tools"><button class="btn sm" id="stopParent">Ebeveyn</button></div>
+    <div class="tools st-par"><button class="btn sm" id="stopParent">Ebeveyn</button></div>
   </div>
 </section>
 
@@ -598,6 +614,9 @@
   <div class="card ageprog" id="ageProg" data-pt="gel"></div>
   <div class="card pjr-c" id="pJr" data-pt="gel"></div>
   <div class="card sof" id="pSof" data-pt="ozet"></div>
+  <div class="card din" id="pDin" data-pt="ozet"></div>
+  <div class="card cop" id="pCop" data-pt="ozet"></div>
+  <div class="card keep" id="pKeep" data-pt="ozet"></div>
   <div class="card wk" id="pWk" data-pt="ozet"></div>
   <div class="card sk-c" id="pSkill" data-pt="gel"></div>
   <div class="card" id="pPlan" data-pt="plan"></div>

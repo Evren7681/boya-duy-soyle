@@ -1,0 +1,241 @@
+audio_id,tale_id,kind,character,tone,tr_text,en_text
+tale_01_apples_title,bobo_shares_apples,title,narrator,"sıcak, meraklı, neşeli masal tonu",Bobo’nun Kırmızı Elması,Bobo Shares His Red Apple
+tale_01_apples_p1_mini,bobo_shares_apples,page_age34,narrator,"sıcak, meraklı, neşeli masal tonu",Bobo ağaçta parlak bir elma gördü. Kırmızı elma!,Bobo sees a red apple! Yum!
+tale_01_apples_p1_big,bobo_shares_apples,page_age57,narrator,"sıcak, meraklı, neşeli masal tonu","Güneşli çayırda Bobo dalda kıpkırmızı bir elma buldu, tam ısıracaktı ki dostu geldi.","In the sunny meadow, Bobo finds a bright red apple just as his friend arrives."
+tale_01_apples_p2_mini,bobo_shares_apples,page_age34,narrator,"sıcak, meraklı, neşeli masal tonu","İki arkadaş, bir elma! Ne yapalım?","Two friends, one apple! What can we do?"
+tale_01_apples_p2_big,bobo_shares_apples,page_age57,narrator,"sıcak, meraklı, neşeli masal tonu",Sepette yalnızca bir elma vardı. Bobo gülümseyerek düşündü: Elmayı paylaşsak mı?,There is only one apple in the basket. Bobo wonders: shall we share it together?
+tale_01_apples_p3_mini,bobo_shares_apples,page_age34,narrator,"sıcak, meraklı, neşeli masal tonu",Elmayı paylaştılar! İkisi de çok mutlu!,They share the apple! Both are happy!
+tale_01_apples_p3_big,bobo_shares_apples,page_age57,narrator,"sıcak, meraklı, neşeli masal tonu",Elmayı ortadan bölüp paylaştılar; paylaşılan elma dünyadaki en tatlı elmaymış!,They split the apple in two — a shared apple tastes twice as sweet!
+tale_01_apples_hs_apple_tree,bobo_shares_apples,hotspot,bobo,"meraklı, neşeli",Kıtır kıtır parlak bir elma sallandı!,Red apple on the tree!
+tale_01_apples_hs_picnic_mat,bobo_shares_apples,hotspot,bobo,"meraklı, neşeli","Piknik örtüsü açıldı, herkese yer var!",Let us sit together!
+tale_01_apples_hs_meadow_sun,bobo_shares_apples,hotspot,bobo,"meraklı, neşeli",Güneş sıcacık gülümsedi!,"Hello, warm sun!"
+tale_01_apples_ch_split,bobo_shares_apples,choice_reply,bobo,"gururlu, sıcak",Harika fikir! Paylaşınca neşe ikiye katlanır!,Let us share! Sharing doubles our joy!
+tale_01_apples_ch_pick_more,bobo_shares_apples,choice_reply,bobo,"gururlu, sıcak",Birlikte uzandık ve taptaze bir elma daha topladık!,We reached together and picked another red apple!
+tale_02_lion_mouse_title,lion_and_tiny_mouse,title,narrator,"yumuşak, güven verici, sevgi dolu",Aslan ile Minik Fare,The Lion and the Tiny Mouse
+tale_02_lion_mouse_p1_mini,lion_and_tiny_mouse,page_age34,narrator,"yumuşak, güven verici, sevgi dolu",Ormanda minik bir fare uyuyan aslanı gördü.,A tiny mouse sees a big sleepy lion.
+tale_02_lion_mouse_p1_big,lion_and_tiny_mouse,page_age57,narrator,"yumuşak, güven verici, sevgi dolu",Fısıldayan ormanda minik fare yanlışlıkla koca aslanın patisine bastı ama aslan ona nazik davrandı.,"In the whispering forest, a tiny mouse wakes a big lion, and the lion is gentle and kind."
+tale_02_lion_mouse_p2_mini,lion_and_tiny_mouse,page_age34,narrator,"yumuşak, güven verici, sevgi dolu",Aslan dallara takıldı! Minik fare yardıma geldi.,"Oh no, twigs! The tiny mouse comes to help!"
+tale_02_lion_mouse_p2_big,lion_and_tiny_mouse,page_age57,narrator,"yumuşak, güven verici, sevgi dolu",Ertesi gün aslanın patisi sarmaşığa dolandı. Minik fare hiç korkmadan hemen yardıma koştu!,"The next day, vines tangle around the lion. The tiny mouse rushes right over to help!"
+tale_02_lion_mouse_p3_mini,lion_and_tiny_mouse,page_age34,narrator,"yumuşak, güven verici, sevgi dolu",Minik dostlar büyük işler başarır! Teşekkürler!,Little friends can be big helpers! Thank you!
+tale_02_lion_mouse_p3_big,lion_and_tiny_mouse,page_age57,narrator,"yumuşak, güven verici, sevgi dolu",Aslan kurtuldu ve minik fareye kocaman sarıldı: Küçücük bir dost bile kocaman bir kalp taşır.,The lion is free and hugs the mouse: even the smallest friend has the biggest heart.
+tale_02_lion_mouse_hs_oak_hollow,lion_and_tiny_mouse,hotspot,bobo,"meraklı, neşeli",Ağaç kovuğundan minik bıyıklar göründü!,"Peek-a-boo, little mouse!"
+tale_02_lion_mouse_hs_forest_lantern,lion_and_tiny_mouse,hotspot,bobo,"meraklı, neşeli","Fener parladı, orman patikası aydınlandı!",Warm golden light!
+tale_02_lion_mouse_hs_mushroom_home,lion_and_tiny_mouse,hotspot,bobo,"meraklı, neşeli",Mantar evin kapısından neşeli bir selam geldi!,A cozy mushroom house!
+tale_02_lion_mouse_ch_untangle,lion_and_tiny_mouse,choice_reply,bobo,"gururlu, sıcak",Yavaşça ve sevgiyle çözdük! Harika yardımcısın!,We untangled it gently! You are a great helper!
+tale_02_lion_mouse_ch_call_friend,lion_and_tiny_mouse,choice_reply,bobo,"gururlu, sıcak",Birlikte çekince sarmaşık hemen açıldı!,Together we are even stronger!
+tale_03_scarf_title,lost_blue_scarf,title,narrator,"şefkatli, dinleyen, sakin",Kayıp Mavi Atkı,The Lost Blue Scarf
+tale_03_scarf_p1_mini,lost_blue_scarf,page_age34,narrator,"şefkatli, dinleyen, sakin",Küçük kirpi üzgün. Mavi atkısı kaybolmuş!,Little hedgehog is sad. Where is the blue scarf?
+tale_03_scarf_p1_big,lost_blue_scarf,page_age57,narrator,"şefkatli, dinleyen, sakin",Kasaba meydanında rüzgâr esince küçük kirpinin en sevdiği mavi atkısı uçup gitmiş.,A playful breeze carried away little hedgehog’s favorite blue scarf in the village square.
+tale_03_scarf_p2_mini,lost_blue_scarf,page_age34,narrator,"şefkatli, dinleyen, sakin",Bobo kirpiye sarıldı: Birlikte bulacağız!,Bobo hugs him: We will find it together!
+tale_03_scarf_p2_big,lost_blue_scarf,page_age57,narrator,"şefkatli, dinleyen, sakin","Bobo önce kirpinin üzüntüsünü dinledi, sonra elinden tuttu: Üzülme, her yere birlikte bakalım.","Bobo listens with care and holds his paw: Do not worry, we will search together."
+tale_03_scarf_p3_mini,lost_blue_scarf,page_age34,narrator,"şefkatli, dinleyen, sakin",İşte mavi atkı! Kirpi yeniden gülümsedi!,Here is the blue scarf! Hedgehog smiles again!
+tale_03_scarf_p3_big,lost_blue_scarf,page_age57,narrator,"şefkatli, dinleyen, sakin",Mavi atkıyı bayrak ipinde sallanırken buldular! Kirpi sıcacık gülümsedi.,They spot the blue scarf dancing on the bunting! Hedgehog smiles a warm smile.
+tale_03_scarf_hs_flags,lost_blue_scarf,hotspot,bobo,"meraklı, neşeli",Bayrakların arasında yumuşacık mavi atkı sallanıyor!,Blue scarf in the wind!
+tale_03_scarf_hs_cottage,lost_blue_scarf,hotspot,bobo,"meraklı, neşeli",Pencereden sıcak bir gülümseme uzandı!,Knock knock on the door!
+tale_03_scarf_hs_rainbow_arc,lost_blue_scarf,hotspot,bobo,"meraklı, neşeli",Gökkuşağı renkleriyle meydanı ısıttı!,Look at the bright rainbow!
+tale_03_scarf_ch_hug_first,lost_blue_scarf,choice_reply,bobo,"gururlu, sıcak",Sarılmak üzüntüyü hemen küçülttü!,A warm hug makes sad feelings smaller!
+tale_03_scarf_ch_lend_scarf,lost_blue_scarf,choice_reply,bobo,"gururlu, sıcak",Ne düşünceli bir kalp! Kirpi hemen ısındı!,How thoughtful! Hedgehog feels warm now!
+tale_04_bridges_title,two_little_bridges,title,narrator,"ritmik, enerjik, iş birliği coşkulu",İki Küçük Köprü,Two Little Bridges
+tale_04_bridges_p1_mini,two_little_bridges,page_age34,narrator,"ritmik, enerjik, iş birliği coşkulu",Koyun karşı kıyısında minik fener bekliyor.,The little lighthouse waits across the cove.
+tale_04_bridges_p1_big,two_little_bridges,page_age57,narrator,"ritmik, enerjik, iş birliği coşkulu",Bobo ve dostları karşı adadaki deniz fenerine boya kalemleri götürmek istedi ama dalgalar yüksekti.,"Bobo and friends want to bring crayons to the lighthouse island, but the waves are splashing."
+tale_04_bridges_p2_mini,two_little_bridges,page_age34,narrator,"ritmik, enerjik, iş birliği coşkulu","Tek başımıza zor, ama birlikte kolay!","Hard alone, easy together!"
+tale_04_bridges_p2_big,two_little_bridges,page_age57,narrator,"ritmik, enerjik, iş birliği coşkulu","Biri yelkeni tuttu, biri haritaya baktı, biri de kürekleri ritimle çekti: Bir, iki, üç!","One holds the sail, one reads the map, one rows in rhythm: One, two, three!"
+tale_04_bridges_p3_mini,two_little_bridges,page_age34,narrator,"ritmik, enerjik, iş birliği coşkulu",Başardık! Deniz feneri ışıl ışıl yandı!,We did it! The lighthouse shines bright!
+tale_04_bridges_p3_big,two_little_bridges,page_age57,narrator,"ritmik, enerjik, iş birliği coşkulu",El ele çalışınca adaya güvenle ulaştılar ve deniz feneri gökyüzüne altın ışık saçtı!,"Working as a team, they reach the island safely and the lighthouse glows gold!"
+tale_04_bridges_hs_lighthouse,two_little_bridges,hotspot,bobo,"meraklı, neşeli",Deniz feneri sarı ışığıyla göz kırptı!,"Shine, little lighthouse!"
+tale_04_bridges_hs_sea_star,two_little_bridges,hotspot,bobo,"meraklı, neşeli",Kumdaki deniz yıldızı neşeyle selam verdi!,"Hello, orange starfish!"
+tale_04_bridges_hs_waves,two_little_bridges,hotspot,bobo,"meraklı, neşeli",Mavi dalgalar şarkı gibi şırıldadı!,"Splash, splash, blue water!"
+tale_04_bridges_ch_sail_team,two_little_bridges,choice_reply,bobo,"gururlu, sıcak","Rüzgâr yelkenimizi doldurdu, uçuyoruz!",The breeze fills our sail! Teamwork rocks!
+tale_04_bridges_ch_row_song,two_little_bridges,choice_reply,bobo,"gururlu, sıcak","Bir, iki, çek! Şarkıyla yol hemencecik bitti!","Row, row, row together! That was fun!"
+tale_05_picnic_title,picnic_for_everyone,title,narrator,"neşeli, davetkâr, sıcak",Herkese Yeten Piknik,A Picnic for Everyone
+tale_05_picnic_p1_mini,picnic_for_everyone,page_age34,narrator,"neşeli, davetkâr, sıcak",Bobo çayıra büyük bir piknik örtüsü serdi.,Bobo spreads a big picnic blanket.
+tale_05_picnic_p1_big,picnic_for_everyone,page_age57,narrator,"neşeli, davetkâr, sıcak","Bobo rengârenk piknik örtüsünü serdi; sepetinde çıtır havuçlar, elmalar ve limonata vardı.","Bobo lays out a colorful blanket with crunchy carrots, sweet apples, and cool lemonade."
+tale_05_picnic_p2_mini,picnic_for_everyone,page_age34,narrator,"neşeli, davetkâr, sıcak","Kuşlar, tavşan ve arkadaşlarımız geldi! Hoş geldiniz!",Birds and friends arrive! Welcome!
+tale_05_picnic_p2_big,picnic_for_everyone,page_age57,narrator,"neşeli, davetkâr, sıcak",Her gelen arkadaş kendi küçük hediyesini ortaya koyunca sofra kocaman bir şölene dönüştü.,Every friend places a small treat in the middle until the blanket becomes a grand feast.
+tale_05_picnic_p3_mini,picnic_for_everyone,page_age34,narrator,"neşeli, davetkâr, sıcak","Herkes doydu, herkes güldü! Ne güzel bir gün!",Everyone is happy! What a lovely day!
+tale_05_picnic_p3_big,picnic_for_everyone,page_age57,narrator,"neşeli, davetkâr, sıcak",Gönülden paylaşınca küçük bir sepet bile bütün kasabaya yetermiş!,"When we give from the heart, even one small basket is enough for everyone!"
+tale_05_picnic_hs_flowers,picnic_for_everyone,hotspot,bobo,"meraklı, neşeli",Papatyalar ve gelincikler mis gibi koktu!,Pretty meadow flowers!
+tale_05_picnic_hs_blanket,picnic_for_everyone,hotspot,bobo,"meraklı, neşeli",Örtüde herkes için yumuşak bir yer açıldı!,Come and join us!
+tale_05_picnic_hs_clouds,picnic_for_everyone,hotspot,bobo,"meraklı, neşeli",Pamuk bulut gökyüzünde tavşana benzedi!,Fluffy white cloud!
+tale_05_picnic_ch_bird_crumbs,picnic_for_everyone,choice_reply,bobo,"gururlu, sıcak",Cik cik! Kuşlar sevinçle şarkı söyledi!,Tweet tweet! The birds sing thank you!
+tale_05_picnic_ch_thank_song,picnic_for_everyone,choice_reply,bobo,"gururlu, sıcak",Şak şak şak! Herkes birbirine teşekkür etti!,"Clap, clap! Thank you, friends!"
+tale_06_rainbow_wall_title,rainbow_wall_studio,title,narrator,"cesaretlendirici, sıcak, gururlu",Gökkuşağı Duvarı,The Rainbow Wall
+tale_06_rainbow_wall_p1_mini,rainbow_wall_studio,page_age34,narrator,"cesaretlendirici, sıcak, gururlu",Bobo büyük duvara gökkuşağı çizmek istedi.,Bobo wants to paint a big rainbow.
+tale_06_rainbow_wall_p1_big,rainbow_wall_studio,page_age57,narrator,"cesaretlendirici, sıcak, gururlu",Bobo kasaba duvarına kocaman bir gökkuşağı boyamak istedi ama ilk çizgisi biraz yamuk oldu.,"Bobo wants to paint a giant rainbow on the village wall, but his first line turns wiggly."
+tale_06_rainbow_wall_p2_mini,rainbow_wall_studio,page_age34,narrator,"cesaretlendirici, sıcak, gururlu",Olsun! Denemek çok güzel! Bir daha çizelim!,That is okay! Let us try again!
+tale_06_rainbow_wall_p2_big,rainbow_wall_studio,page_age57,narrator,"cesaretlendirici, sıcak, gururlu","Bobo derin bir nefes aldı: Hata yapınca vazgeçmem, yamuk çizgiyi de kelebek yoluna çeviririm!",Bobo takes a calm breath: Mistakes help us learn — I can turn a wiggly line into a butterfly path!
+tale_06_rainbow_wall_p3_mini,rainbow_wall_studio,page_age34,narrator,"cesaretlendirici, sıcak, gururlu",Yaşasın! Harika bir gökkuşağı oldu!,Hooray! What a wonderful rainbow!
+tale_06_rainbow_wall_p3_big,rainbow_wall_studio,page_age57,narrator,"cesaretlendirici, sıcak, gururlu",Sabırla boyamaya devam edince bütün kasabanın hayran kaldığı bir gökkuşağı ortaya çıktı!,"By keeping at it with patience, Bobo creates a rainbow the whole village cheers for!"
+tale_06_rainbow_wall_hs_wall_canvas,rainbow_wall_studio,hotspot,bobo,"meraklı, neşeli",Duvara sıcacık sarı ve mercan rengi eklendi!,Paint a bright stripe!
+tale_06_rainbow_wall_hs_rainbow_sky,rainbow_wall_studio,hotspot,bobo,"meraklı, neşeli",Tüm renkler sırayla parıldadı!,"Red, yellow, green, blue!"
+tale_06_rainbow_wall_hs_studio_roof,rainbow_wall_studio,hotspot,bobo,"meraklı, neşeli",Fırçalar neşeyle dans etmeye başladı!,Paint brushes are ready!
+tale_06_rainbow_wall_ch_keep_trying,rainbow_wall_studio,choice_reply,bobo,"gururlu, sıcak",Her denemede fırçamız daha da ustalaşıyor!,Every try makes us stronger artists!
+tale_06_rainbow_wall_ch_add_sparkles,rainbow_wall_studio,choice_reply,bobo,"gururlu, sıcak",Işıl ışıl yıldızlar resmi sihirli yaptı!,Golden stars make the painting magical!
+tale_07_seed_title,tiny_seed_waits,title,narrator,"sakin, merhametli, doğa ritminde",Bekleyen Minik Tohum,The Patient Little Seed
+tale_07_seed_p1_mini,tiny_seed_waits,page_age34,narrator,"sakin, merhametli, doğa ritminde",Bobo toprağa minik bir tohum ekti. Su verdi.,"Bobo plants a tiny seed. Splash, splash!"
+tale_07_seed_p1_big,tiny_seed_waits,page_age57,narrator,"sakin, merhametli, doğa ritminde",Bobo toprağa küçücük bir ayçiçeği tohumu ekti ve her sabah hemen açmasını bekledi.,Bobo plants a tiny sunflower seed and checks every morning hoping it will bloom right away.
+tale_07_seed_p2_mini,tiny_seed_waits,page_age34,narrator,"sakin, merhametli, doğa ritminde","Henüz çıkmadı… Biraz daha sabır, minik tohum!","Not yet… Wait with patience, little seed!"
+tale_07_seed_p2_big,tiny_seed_waits,page_age57,narrator,"sakin, merhametli, doğa ritminde",Toprağın altında tohum köklerini uzatıyordu. Bobo ona her gün su ve tatlı sözler verdi.,"Under the soil, the seed was busy growing roots. Bobo gave it water and kind words each day."
+tale_07_seed_p3_mini,tiny_seed_waits,page_age34,narrator,"sakin, merhametli, doğa ritminde",Bak! Kocaman sarı bir çiçek açtı!,Look! A big yellow flower bloomed!
+tale_07_seed_p3_big,tiny_seed_waits,page_age57,narrator,"sakin, merhametli, doğa ritminde","Bir sabah güneşle birlikte upuzun, sapsarı bir ayçiçeği açtı: Sabırla büyüyen her şey çok güzeldir!","One sunny morning, a tall golden sunflower blooms: good things grow with patience!"
+tale_07_seed_hs_sun_rays,tiny_seed_waits,hotspot,bobo,"meraklı, neşeli",Sıcacık güneş ışınları toprağı okşadı!,Warm sunshine helps it grow!
+tale_07_seed_hs_garden_soil,tiny_seed_waits,hotspot,bobo,"meraklı, neşeli",Topraktan minicik yeşil bir filiz başını uzattı!,"Grow, little seed, grow!"
+tale_07_seed_hs_tree_shade,tiny_seed_waits,hotspot,bobo,"meraklı, neşeli",Yapraklar rüzgârda alkış tutar gibi hışırdadı!,Green leaves rustle softly!
+tale_07_seed_ch_water_gently,tiny_seed_waits,choice_reply,bobo,"gururlu, sıcak",Şırıl şırıl! Minik tohum çok mutlu oldu!,"Splash, splash! The little seed loves water!"
+tale_07_seed_ch_sing_grow,tiny_seed_waits,choice_reply,bobo,"gururlu, sıcak",Tatlı sesini duyan filiz güneşle birlikte uzadı!,The little sprout stretches toward the sun!
+tale_08_boat_title,brave_little_boat,title,narrator,"cesur, neşeli, güven dolu",Cesur Küçük Yelkenli,The Brave Little Sailboat
+tale_08_boat_p1_mini,brave_little_boat,page_age34,narrator,"cesur, neşeli, güven dolu",Küçük yelkenli ilk kez mavi denize açılıyor!,The little boat sails on the blue sea!
+tale_08_boat_p1_big,brave_little_boat,page_age57,narrator,"cesur, neşeli, güven dolu",Küçük yelkenli kıyıdan ilk kez ayrılacağı için biraz heyecanlıydı; dalgalar gözüne büyük göründü.,The little sailboat feels butterflies before its first voyage; the waves look big at first.
+tale_08_boat_p2_mini,brave_little_boat,page_age34,narrator,"cesur, neşeli, güven dolu",Derin nefes al! Yapabilirsin küçük yelkenli!,Take a deep breath! You can do it!
+tale_08_boat_p2_big,brave_little_boat,page_age57,narrator,"cesur, neşeli, güven dolu","Bobo fener ışığını gösterdi: Korkmak çok normal, adım adım ilerleyince deniz dostumuz olur!",Bobo points to the lighthouse: Feeling shy is okay — one gentle wave at a time!
+tale_08_boat_p3_mini,brave_little_boat,page_age34,narrator,"cesur, neşeli, güven dolu",Yelkenli süzüldü! Çok cesursun!,The boat glides smoothly! So brave!
+tale_08_boat_p3_big,brave_little_boat,page_age57,narrator,"cesur, neşeli, güven dolu",Küçük yelkenli rüzgârla dans ederek koyu dolaştı ve gururla kıyıya selam verdi!,The little sailboat dances with the breeze across the cove and waves proudly!
+tale_08_boat_hs_cove_sun,brave_little_boat,hotspot,bobo,"meraklı, neşeli",Denizin üstünde altın pırıltılar dans etti!,Bright sun over the sea!
+tale_08_boat_hs_lighthouse_beam,brave_little_boat,hotspot,bobo,"meraklı, neşeli",Fener ışığı güvenli yolu gösterdi!,Follow the gentle light!
+tale_08_boat_hs_sea_breeze,brave_little_boat,hotspot,bobo,"meraklı, neşeli",Yumuşacık meltem yelkeni şişirdi!,Whoosh goes the wind!
+tale_08_boat_ch_deep_breath,brave_little_boat,choice_reply,bobo,"gururlu, sıcak","Huuuh… Kalbimiz sakinleşti, artık hazırız!","Breathe in, breathe out… Now we feel brave!"
+tale_08_boat_ch_wave_fish,brave_little_boat,choice_reply,bobo,"gururlu, sıcak",Küçük balıklar teknemizin yanında neşeyle yüzdü!,Little fish swim right beside our boat!
+tale_09_acorn_title,honest_acorn,title,narrator,"içten, sıcak, güven veren",Dürüst Palamut,The Honest Acorn
+tale_09_acorn_p1_mini,honest_acorn,page_age34,narrator,"içten, sıcak, güven veren",Eyvah! Sincabın palamut sepeti devrildi!,Oops! The acorn basket tipped over!
+tale_09_acorn_p1_big,honest_acorn,page_age57,narrator,"içten, sıcak, güven veren",Ormanda top oynarken Bobo’nun topu yanlışlıkla sincabın özenle topladığı palamut sepetini devirdi.,"While playing ball in the forest, Bobo accidentally tips over the squirrel’s acorn basket."
+tale_09_acorn_p2_mini,honest_acorn,page_age34,narrator,"içten, sıcak, güven veren",Doğruyu söyleyelim ve birlikte toplayalım!,Let us tell the truth and pick them up!
+tale_09_acorn_p2_big,honest_acorn,page_age57,narrator,"içten, sıcak, güven veren","Bobo saklanmak yerine sincabın yanına gitti: Özür dilerim, topum çarptı. Hepsini birlikte toplayalım!","Instead of hiding, Bobo tells the truth: I am sorry, my ball bumped it. Let me help!"
+tale_09_acorn_p3_mini,honest_acorn,page_age34,narrator,"içten, sıcak, güven veren",Doğruyu söylemek çok cesurca! Teşekkürler!,Telling the truth is so brave! Thank you!
+tale_09_acorn_p3_big,honest_acorn,page_age57,narrator,"içten, sıcak, güven veren",Sincap gülümseyip Bobo’ya sarıldı: Doğruyu söylediğin için sana daha da çok güveniyorum!,Squirrel smiles and hugs Bobo: Telling the truth makes our friendship even stronger!
+tale_09_acorn_hs_acorn_trail,honest_acorn,hotspot,bobo,"meraklı, neşeli",Yuvarlanan palamutlar sepete neşeyle zıpladı!,"One, two, three acorns!"
+tale_09_acorn_hs_big_oak,honest_acorn,hotspot,bobo,"meraklı, neşeli",Meşe ağacı yapraklarını gururla salladı!,Tall oak tree!
+tale_09_acorn_hs_mushroom_door,honest_acorn,hotspot,bobo,"meraklı, neşeli",Sincap gülümseyerek kapıyı açtı!,"I am sorry, my friend!"
+tale_09_acorn_ch_say_sorry,honest_acorn,choice_reply,bobo,"gururlu, sıcak",Dürüst olmak en büyük cesarettir! Harikasın!,Being honest is the bravest choice!
+tale_09_acorn_ch_collect_fast,honest_acorn,choice_reply,bobo,"gururlu, sıcak",Sepet eskisinden bile dolu oldu!,The basket is even fuller than before!
+tale_10_rocket_title,rocket_to_kindness_star,title,narrator,"heyecanlı, hayal gücü yüksek, neşeli",İyilik Yıldızına Yolculuk,Rocket to the Kindness Star
+tale_10_rocket_p1_mini,rocket_to_kindness_star,page_age34,narrator,"heyecanlı, hayal gücü yüksek, neşeli",Bobo teleskoptan parlak bir yıldız gördü!,Bobo sees a shiny star through the telescope!
+tale_10_rocket_p1_big,rocket_to_kindness_star,page_age57,narrator,"heyecanlı, hayal gücü yüksek, neşeli",Bulut gözlemevinde Bobo gökyüzünde altın gibi parlayan İyilik Yıldızını keşfetti.,"At the cloud observatory, Bobo spots the glowing Kindness Star twinkling in the sky."
+tale_10_rocket_p2_mini,rocket_to_kindness_star,page_age34,narrator,"heyecanlı, hayal gücü yüksek, neşeli","Üç, iki, bir… Havalanıyoruz! Vuuu!","Three, two, one… Blast off! Zoom!"
+tale_10_rocket_p2_big,rocket_to_kindness_star,page_age57,narrator,"heyecanlı, hayal gücü yüksek, neşeli",Bobo ve senin boyadığın uzay dostu bulutların arasından süzülerek yıldızlara merhaba dedi!,Bobo and your painted space friend zoom softly through the clouds to wave at the stars!
+tale_10_rocket_p3_mini,rocket_to_kindness_star,page_age34,narrator,"heyecanlı, hayal gücü yüksek, neşeli",Yıldız parladı! Merak etmek çok eğlenceli!,The star shines! Exploring is so much fun!
+tale_10_rocket_p3_big,rocket_to_kindness_star,page_age57,narrator,"heyecanlı, hayal gücü yüksek, neşeli",İyilik Yıldızı onlara bir sır fısıldadı: Ne zaman yeni bir şey merak etsen gökyüzünde yeni bir ışık yanar!,The Kindness Star whispers: Every curious question lights up a brand-new star!
+tale_10_rocket_hs_telescope,rocket_to_kindness_star,hotspot,bobo,"meraklı, neşeli",Teleskopta kıpır kıpır yıldızlar parladı!,Look through the telescope!
+tale_10_rocket_hs_crescent,rocket_to_kindness_star,hotspot,bobo,"meraklı, neşeli",Hilal ay yumuşacık göz kırptı!,"Hello, smiling moon!"
+tale_10_rocket_hs_fluffy_cloud,rocket_to_kindness_star,hotspot,bobo,"meraklı, neşeli",Bulutlar pamuk yastık gibi kabardı!,Soft fluffy clouds!
+tale_10_rocket_ch_count_stars,rocket_to_kindness_star,choice_reply,bobo,"gururlu, sıcak","One, two, three, four, five! Parıl parıl yıldızlar!","One, two, three, four, five shining stars!"
+tale_10_rocket_ch_send_wave,rocket_to_kindness_star,choice_reply,bobo,"gururlu, sıcak",Merhaba güzel dünyamız! Evimiz çok güzel görünüyor!,"Hello, beautiful Earth down below!"
+tale_11_thankyou_title,thank_you_garden,title,narrator,"nazik, yumuşak, gülümseyen",Teşekkür Bahçesi,The Thank-You Garden
+tale_11_thankyou_p1_mini,thank_you_garden,page_age34,narrator,"nazik, yumuşak, gülümseyen",Bobo çiçeğe dedi ki: Teşekkür ederim!,"Bobo says: Thank you, little flower!"
+tale_11_thankyou_p1_big,thank_you_garden,page_age57,narrator,"nazik, yumuşak, gülümseyen",Bu sihirli bahçede ne zaman “Lütfen” ya da “Teşekkür ederim” desen yeni bir çiçek açarmış.,"In this magic garden, whenever someone says “Please” or “Thank you”, a brand-new flower blooms."
+tale_11_thankyou_p2_mini,thank_you_garden,page_age34,narrator,"nazik, yumuşak, gülümseyen","Lütfen güneş, ısıt bizi! Teşekkürler!","Please shine, sun! Thank you!"
+tale_11_thankyou_p2_big,thank_you_garden,page_age57,narrator,"nazik, yumuşak, gülümseyen","Bobo güneşe, yağmura, kuşlara ve arkadaşlarına tek tek teşekkür edince bahçe renk cümbüşüne döndü!","Bobo thanks the sun, the rain, the birds, and his friends — and the whole meadow bursts with color!"
+tale_11_thankyou_p3_mini,thank_you_garden,page_age34,narrator,"nazik, yumuşak, gülümseyen",Güzel sözler kalpleri çiçek gibi açar!,Kind words bloom like flowers!
+tale_11_thankyou_p3_big,thank_you_garden,page_age57,narrator,"nazik, yumuşak, gülümseyen",Nazik sözler hem söyleyenin hem duyanın kalbini sıcacık yapar!,Polite and kind words make every heart feel warm and sunny!
+tale_11_thankyou_hs_pink_flower,thank_you_garden,hotspot,bobo,"meraklı, neşeli",Pembe çiçek yapraklarını neşeyle açtı!,Thank you so much!
+tale_11_thankyou_hs_apple_bough,thank_you_garden,hotspot,bobo,"meraklı, neşeli",Ağaç nazikçe bir elma uzattı!,Please share an apple!
+tale_11_thankyou_hs_warm_sun,thank_you_garden,hotspot,bobo,"meraklı, neşeli",Güneş sıcacık ışınlarıyla gülümsedi!,"Thank you, sunny sky!"
+tale_11_thankyou_ch_say_thanks,thank_you_garden,choice_reply,bobo,"gururlu, sıcak","Thank you! Bak, üç yeni çiçek birden açtı!","Thank you! Look, three new flowers bloomed!"
+tale_11_thankyou_ch_give_flower,thank_you_garden,choice_reply,bobo,"gururlu, sıcak",Ne nazik bir hediye! Herkesin yüzü güldü!,What a kind gift! Everyone is smiling!
+tale_12_tidy_title,tidy_treehouse,title,narrator,"ritmik, oyunlaştırıcı, destekleyici",Düzenli Ağaç Ev,The Tidy Treehouse
+tale_12_tidy_p1_mini,tidy_treehouse,page_age34,narrator,"ritmik, oyunlaştırıcı, destekleyici","Oyun bitti, boyalar ve bloklar her yerde!",Playtime is done! Toys are everywhere!
+tale_12_tidy_p1_big,tidy_treehouse,page_age57,narrator,"ritmik, oyunlaştırıcı, destekleyici","Bobo harika oyunlar oynadı ama yerde boya kalemleri, kitaplar ve bloklar karışık duruyordu.","Bobo had a blast playing, and now crayons, books, and blocks are scattered across the floor."
+tale_12_tidy_p2_mini,tidy_treehouse,page_age34,narrator,"ritmik, oyunlaştırıcı, destekleyici",Toplama oyunu! Renkleri kutusuna koyalım!,Clean-up game! Put toys in the box!
+tale_12_tidy_p2_big,tidy_treehouse,page_age57,narrator,"ritmik, oyunlaştırıcı, destekleyici","Bobo toplamayı eğlenceli bir oyuna çevirdi: Önce kırmızılar sepete, sonra kitaplar rafa!","Bobo turns tidying into a game: red crayons in the cup, picture books back on the shelf!"
+tale_12_tidy_p3_mini,tidy_treehouse,page_age34,narrator,"ritmik, oyunlaştırıcı, destekleyici",Tertemiz oldu! Yarın hemen bulabiliriz!,All tidy! Ready for tomorrow!
+tale_12_tidy_p3_big,tidy_treehouse,page_age57,narrator,"ritmik, oyunlaştırıcı, destekleyici",Oda pırıl pırıl olunca Bobo kendini çok büyümüş ve gururlu hissetti!,"With everything in its cozy spot, Bobo feels proud and ready for tomorrow’s play!"
+tale_12_tidy_hs_art_house,tidy_treehouse,hotspot,bobo,"meraklı, neşeli",Tüm pastel kalemler düzenli sıraya girdi!,Crayons go in the cup!
+tale_12_tidy_hs_book_window,tidy_treehouse,hotspot,bobo,"meraklı, neşeli",Masal kitapları rafa yerleşti!,Books go on the shelf!
+tale_12_tidy_hs_square_floor,tidy_treehouse,hotspot,bobo,"meraklı, neşeli",Zemin tertemiz parladı!,Nice and clean!
+tale_12_tidy_ch_color_sort,tidy_treehouse,choice_reply,bobo,"gururlu, sıcak","Maviler maviye, sarılar sarıya! Süper hızlı bitti!","Blue with blue, yellow with yellow! So fast!"
+tale_12_tidy_ch_tidy_dance,tidy_treehouse,choice_reply,bobo,"gururlu, sıcak","Bir sağa, bir sola, oyuncaklar kutuya!","Step left, step right, toys tucked in tight!"
+tale_13_water_title,water_drop_journey,title,narrator,"akıcı, meraklı, serin ve ferah",Minik Su Damlasının Yolculuğu,The Little Water Drop
+tale_13_water_p1_mini,water_drop_journey,page_age34,narrator,"akıcı, meraklı, serin ve ferah",Pıt pıt! Minik su damlası buluttan düştü!,"Drip, drop! A little water drop falls!"
+tale_13_water_p1_big,water_drop_journey,page_age57,narrator,"akıcı, meraklı, serin ve ferah","Minik mavi bir su damlası pamuk buluttan zıplayıp çiçeklere su verdi, sonra dereyle denize aktı.",A tiny blue water drop leaps from a fluffy cloud to water the flowers and dance to the sea.
+tale_13_water_p2_mini,water_drop_journey,page_age34,narrator,"akıcı, meraklı, serin ve ferah",Su çok değerli! Musluğu kapatalım!,Water is precious! Save every drop!
+tale_13_water_p2_big,water_drop_journey,page_age57,narrator,"akıcı, meraklı, serin ve ferah","Bobo su damlasına söz verdi: Ellerimizi yıkarken musluğu boşa akıtmayacağız, doğayı koruyacağız!",Bobo makes a promise: We will turn off the tap and protect every precious drop of water!
+tale_13_water_p3_mini,water_drop_journey,page_age34,narrator,"akıcı, meraklı, serin ve ferah",Su damlası güneşte parladı! Teşekkürler!,The water drop sparkles! Thank you!
+tale_13_water_p3_big,water_drop_journey,page_age57,narrator,"akıcı, meraklı, serin ve ferah",Denizdeki tüm canlılar ve kıyıdaki çiçekler Bobo’ya sevgiyle el salladı!,All the sea creatures and flowers along the shore wave warmly to Bobo!
+tale_13_water_hs_blue_sea,water_drop_journey,hotspot,bobo,"meraklı, neşeli",Tertemiz deniz ışıl ışıl dalgalandı!,Clean blue ocean!
+tale_13_water_hs_starfish,water_drop_journey,hotspot,bobo,"meraklı, neşeli",Deniz yıldızı sevinçle zıpladı!,Happy sea friend!
+tale_13_water_hs_warm_sky,water_drop_journey,hotspot,bobo,"meraklı, neşeli",Minik damla buhar olup bulutlara gülümsedi!,Up to the clouds again!
+tale_13_water_ch_save_water,water_drop_journey,choice_reply,bobo,"gururlu, sıcak",Harika! Sen artık doğanın su koruyucususun!,Hooray! You are a nature water protector!
+tale_13_water_ch_water_flower,water_drop_journey,choice_reply,bobo,"gururlu, sıcak",Çiçek hemen canlandı ve mis gibi koktu!,The flower perks right up!
+tale_14_butterfly_title,butterfly_colors,title,narrator,"hayran, kapsayıcı, renkli",Kelebeğin Yeni Renkleri,The Butterfly’s Own Colors
+tale_14_butterfly_p1_mini,butterfly_colors,page_age34,narrator,"hayran, kapsayıcı, renkli",Ormanda her kelebeğin rengi farklı! Ne güzel!,Every butterfly has different colors! So pretty!
+tale_14_butterfly_p1_big,butterfly_colors,page_age57,narrator,"hayran, kapsayıcı, renkli",Minik kelebek kendi kanatlarının diğerlerinden farklı desenli olduğunu görünce biraz çekindi.,A little butterfly feels shy because her wings have different patterns from the others.
+tale_14_butterfly_p2_mini,butterfly_colors,page_age34,narrator,"hayran, kapsayıcı, renkli",Senin renklerin çok özel! Hepimiz eşsiziz!,Your colors are special! We are all unique!
+tale_14_butterfly_p2_big,butterfly_colors,page_age57,narrator,"hayran, kapsayıcı, renkli",Bobo hayranlıkla baktı: Bütün çiçekler aynı renk olsaydı bahçe bu kadar güzel olur muydu?,Bobo smiles warmly: Would a garden be as lovely if every flower were the exact same color?
+tale_14_butterfly_p3_mini,butterfly_colors,page_age34,narrator,"hayran, kapsayıcı, renkli",Farklı renkler bir arada dans ediyor!,Different colors dance together!
+tale_14_butterfly_p3_big,butterfly_colors,page_age57,narrator,"hayran, kapsayıcı, renkli",Minik kelebek kanatlarını gururla açtı ve tüm arkadaşlarıyla gökyüzünde renkli bir dans yaptı!,The butterfly opens her wings proudly and dances in the sky with all her friends!
+tale_14_butterfly_hs_lantern_glow,butterfly_colors,hotspot,bobo,"meraklı, neşeli",Fener gökkuşağı ışıltıları saçtı!,Shine in your own way!
+tale_14_butterfly_hs_forest_mushrooms,butterfly_colors,hotspot,bobo,"meraklı, neşeli",Benekli mantar neşeyle sallandı!,Dots and stripes are fun!
+tale_14_butterfly_hs_clearing_path,butterfly_colors,hotspot,bobo,"meraklı, neşeli",Renkli yapraklar havada süzüldü!,Dance together!
+tale_14_butterfly_ch_compliment,butterfly_colors,choice_reply,bobo,"gururlu, sıcak",Kelebek mutlulukla süzüldü: Teşekkür ederim!,The butterfly flutters happily: Thank you!
+tale_14_butterfly_ch_wing_dance,butterfly_colors,choice_reply,bobo,"gururlu, sıcak",Pır pır pır! Bütün orman birlikte uçuyor!,"Flutter, flutter! Everyone dances together!"
+tale_15_fox_melody_title,gentle_fox_melody,title,narrator,"melodik, neşeli, şefkatli",Nazik Tilkinin Melodisi,Gentle Fox’s Melody
+tale_15_fox_melody_p1_mini,gentle_fox_melody,page_age34,narrator,"melodik, neşeli, şefkatli",Dinle! Ormandan tatlı bir müzik geliyor!,Listen! Sweet music in the forest!
+tale_15_fox_melody_p1_big,gentle_fox_melody,page_age57,narrator,"melodik, neşeli, şefkatli",Nazik tilki yapraklardan küçük bir flüt yaptı ama tek başına çalarken sesi biraz cılız kaldı.,"Gentle Fox crafts a leaf flute, but playing all alone sounds a little quiet."
+tale_15_fox_melody_p2_mini,gentle_fox_melody,page_age34,narrator,"melodik, neşeli, şefkatli","Bobo alkış tuttu, kuşlar şarkı söyledi!",Bobo claps and birds sing along!
+tale_15_fox_melody_p2_big,gentle_fox_melody,page_age57,narrator,"melodik, neşeli, şefkatli","Bobo ritim tuttu, rüzgâr yaprakları hışırdattı ve orman dostları melodiyi birlikte tamamladı!","Bobo claps a gentle beat, the wind sways the leaves, and friends join the melody!"
+tale_15_fox_melody_p3_mini,gentle_fox_melody,page_age34,narrator,"melodik, neşeli, şefkatli",La la la! Birlikte müzik yapmak harika!,La la la! Making music together is fun!
+tale_15_fox_melody_p3_big,gentle_fox_melody,page_age57,narrator,"melodik, neşeli, şefkatli",Sevgiyle çalınan melodi bütün ormanda neşe ve huzur dalgası yaydı!,Music played with love fills the whole forest with warmth and joy!
+tale_15_fox_melody_hs_oak_canopy,gentle_fox_melody,hotspot,bobo,"meraklı, neşeli",Dallar tatlı bir ritimle sallandı!,"Swish, swish, gentle rhythm!"
+tale_15_fox_melody_hs_lantern_bell,gentle_fox_melody,hotspot,bobo,"meraklı, neşeli",Fener müzikle birlikte ışıltı saçtı!,"Ding, ding, music light!"
+tale_15_fox_melody_hs_little_shroom,gentle_fox_melody,hotspot,bobo,"meraklı, neşeli",Tıp tıp tıp! Minik mantar yumuşak bir davul oldu!,"Tap, tap, soft drum!"
+tale_15_fox_melody_ch_clap_beat,gentle_fox_melody,choice_reply,bobo,"gururlu, sıcak","Şak şak, tıp tıp! Harika bir orkestra olduk!","Clap, clap! What a wonderful forest band!"
+tale_15_fox_melody_ch_hum_tune,gentle_fox_melody,choice_reply,bobo,"gururlu, sıcak",Mmm la la la… Bütün orman gülümsedi!,La la la… The whole forest is smiling!
+tale_16_goodnight_moon_title,goodnight_moon_blanket,title,narrator,"fısıltılı, çok yavaş, sakin ninni tonu",İyi Geceler Ay ve Yıldızlar,"Good Night, Moon and Stars"
+tale_16_goodnight_moon_p1_mini,goodnight_moon_blanket,page_age34,narrator,"fısıltılı, çok yavaş, sakin ninni tonu",Oyun güneşi uyudu. Gökte ay dede çıktı…,"The sun went to sleep. Hello, quiet moon…"
+tale_16_goodnight_moon_p1_big,goodnight_moon_blanket,page_age57,narrator,"fısıltılı, çok yavaş, sakin ninni tonu",Günün bütün renkleri dinlenmeye çekildi. Pencereden gümüş ay ışığı odaya yumuşacık doldu.,All the colors of the day are resting now. Soft silver moonlight fills the quiet room.
+tale_16_goodnight_moon_p2_mini,goodnight_moon_blanket,page_age34,narrator,"fısıltılı, çok yavaş, sakin ninni tonu",İyi geceler oyuncaklar… İyi geceler yıldızlar…,"Good night, toys… Good night, stars…"
+tale_16_goodnight_moon_p2_big,goodnight_moon_blanket,page_age57,narrator,"fısıltılı, çok yavaş, sakin ninni tonu","Bobo yumuşacık yorganını örttü, derin ve sakin bir nefes aldı. Her şey güvende ve huzurlu.","Bobo pulls up his cozy blanket and takes a slow, calm breath. Everything is safe and peaceful."
+tale_16_goodnight_moon_p3_mini,goodnight_moon_blanket,page_age34,narrator,"fısıltılı, çok yavaş, sakin ninni tonu",İyi geceler Bobo… Tatlı rüyalar…,"Good night, Bobo… Sweet dreams…"
+tale_16_goodnight_moon_p3_big,goodnight_moon_blanket,page_age57,narrator,"fısıltılı, çok yavaş, sakin ninni tonu",Yıldızlar ninni söylerken Bobo gözlerini kapattı. Yarın yeni renklerle uyanacağız…,"While the stars hum a lullaby, Bobo closes his eyes. See you tomorrow with fresh colors…"
+tale_16_goodnight_moon_hs_moon_win,goodnight_moon_blanket,hotspot,bobo,"fısıltılı, çok yavaş",Ay dede yumuşacık göz kırptı…,"Good night, gentle moon…"
+tale_16_goodnight_moon_hs_warm_lamp,goodnight_moon_blanket,hotspot,bobo,"fısıltılı, çok yavaş",Gece lambası usulca kısıldı…,Soft warm light…
+tale_16_goodnight_moon_hs_star_rug,goodnight_moon_blanket,hotspot,bobo,"fısıltılı, çok yavaş",Oda sıcacık ve çok sakin…,Cozy and quiet…
+tale_16_goodnight_moon_ch_tuck_bobo,goodnight_moon_blanket,choice_reply,bobo,yumuşak ninni tonu,Mmm sıcacık oldu… İyi geceler arkadaşım…,"So warm and cozy… Good night, friend…"
+tale_16_goodnight_moon_ch_whisper_stars,goodnight_moon_blanket,choice_reply,bobo,yumuşak ninni tonu,İyi geceler yıldızlar… Tatlı rüyalar…,"Good night, little stars… Sweet dreams…"
+tale_17_cloud_train_title,sleepy_cloud_train,title,narrator,"yavaş, ritmik, fısıltılı çuf-çuf",Uykulu Bulut Treni,The Sleepy Cloud Train
+tale_17_cloud_train_p1_mini,sleepy_cloud_train,page_age34,narrator,"yavaş, ritmik, fısıltılı çuf-çuf",Şşş… Pamuk bulut treni yavaşça geliyor…,Shhh… The sleepy cloud train is coming…
+tale_17_cloud_train_p1_big,sleepy_cloud_train,page_age57,narrator,"yavaş, ritmik, fısıltılı çuf-çuf","Akşam olunca yumuşacık bulut treni gökyüzünden süzülür, yorulan bütün oyuncakları rüya diyarına taşır.","At bedtime, the fluffy cloud train glides quietly across the sky to carry sleepy friends to dreamland."
+tale_17_cloud_train_p2_mini,sleepy_cloud_train,page_age34,narrator,"yavaş, ritmik, fısıltılı çuf-çuf","Çuf… çuf… Çok yavaş, çok sakin…",Choo… choo… Slow and calm…
+tale_17_cloud_train_p2_big,sleepy_cloud_train,page_age57,narrator,"yavaş, ritmik, fısıltılı çuf-çuf","Bobo yumuşak koltuğuna yerleşti, pencereden parlayan yıldızları izleyerek yavaşça esnedi.",Bobo curls up in a soft seat and yawns slowly while watching the quiet stars drift by.
+tale_17_cloud_train_p3_mini,sleepy_cloud_train,page_age34,narrator,"yavaş, ritmik, fısıltılı çuf-çuf",Rüya istasyonuna geldik… İyi uykular…,Dream station is here… Sleep tight…
+tale_17_cloud_train_p3_big,sleepy_cloud_train,page_age57,narrator,"yavaş, ritmik, fısıltılı çuf-çuf",Bulut treni yumuşacık durdu. Herkes sıcacık yatağında güvenle uykuya daldı…,The cloud train comes to a soft stop. Everyone drifts safely into sweet dreams…
+tale_17_cloud_train_hs_sleepy_moon,sleepy_cloud_train,hotspot,bobo,"fısıltılı, çok yavaş",Ay ışığı bulutlara ninni fısıldadı…,Sleepy moon smiles softly…
+tale_17_cloud_train_hs_pillow_cloud,sleepy_cloud_train,hotspot,bobo,"fısıltılı, çok yavaş",Bulut yastık gibi yumuşacık kabardı…,Soft like a pillow…
+tale_17_cloud_train_hs_star_scope,sleepy_cloud_train,hotspot,bobo,"fısıltılı, çok yavaş",Bir yıldız daha usulca parladı…,One quiet star…
+tale_17_cloud_train_ch_slow_breath,sleepy_cloud_train,choice_reply,bobo,yumuşak ninni tonu,Şşşş… Çok sakin ve huzurlu…,Shhhh… So calm and sleepy…
+tale_17_cloud_train_ch_wave_clouds,sleepy_cloud_train,choice_reply,bobo,yumuşak ninni tonu,İyi geceler pamuk bulutlar…,"Good night, fluffy clouds…"
+tale_18_owl_lullaby_title,whispering_owl_lullaby,title,narrator,"yumuşak, fısıltı, çok sakin",Fısıldayan Baykuşun Ninnisi,Whispering Owl’s Lullaby
+tale_18_owl_lullaby_p1_mini,whispering_owl_lullaby,page_age34,narrator,"yumuşak, fısıltı, çok sakin",Huuu… Pencerenin dışında nazik bir baykuş var.,Hooo… A gentle owl sits outside the window.
+tale_18_owl_lullaby_p1_big,whispering_owl_lullaby,page_age57,narrator,"yumuşak, fısıltı, çok sakin",Gece olunca pencerenin önündeki dala tüneyen küçük baykuş en yumuşak ninnisini mırıldanır.,"When night falls, a gentle little owl perches outside the window and hums the softest lullaby."
+tale_18_owl_lullaby_p2_mini,whispering_owl_lullaby,page_age34,narrator,"yumuşak, fısıltı, çok sakin",Göz kapakları ağırlaşıyor… Çok sakin…,Eyes getting sleepy… So calm…
+tale_18_owl_lullaby_p2_big,whispering_owl_lullaby,page_age57,narrator,"yumuşak, fısıltı, çok sakin","Bobo baykuşun sakin sesini dinledikçe omuzları gevşedi, kalbi ninni ritminde yavaşladı.","As Bobo listens to the calm voice, his shoulders relax and his breath grows slow and gentle."
+tale_18_owl_lullaby_p3_mini,whispering_owl_lullaby,page_age34,narrator,"yumuşak, fısıltı, çok sakin",Teşekkürler küçük baykuş… İyi geceler…,"Thank you, little owl… Good night…"
+tale_18_owl_lullaby_p3_big,whispering_owl_lullaby,page_age57,narrator,"yumuşak, fısıltı, çok sakin","Baykuş kanatlarını indirip gülümsedi: İyi uykular minik kâşif, rüyaların yıldızlarla dolsun…","The owl folds her wings and smiles: Sleep well, little explorer, may your dreams be starry…"
+tale_18_owl_lullaby_hs_window_stars,whispering_owl_lullaby,hotspot,bobo,"fısıltılı, çok yavaş",Yıldızlar usulca pırıldadı…,"Twinkle, twinkle, softly…"
+tale_18_owl_lullaby_hs_night_lamp,whispering_owl_lullaby,hotspot,bobo,"fısıltılı, çok yavaş",Lamba sıcacık bir uyku ışığına döndü…,Dim the warm lamp…
+tale_18_owl_lullaby_hs_floating_star,whispering_owl_lullaby,hotspot,bobo,"fısıltılı, çok yavaş",Yumuşacık bir ninni melodisi yayıldı…,"Hush, little friend…"
+tale_18_owl_lullaby_ch_hum_lullaby,whispering_owl_lullaby,choice_reply,bobo,yumuşak ninni tonu,Huuu… mmm… Gözlerimiz yavaşça kapanıyor…,Hooo… mmm… Time for cozy sleep…
+tale_18_owl_lullaby_ch_thank_day,whispering_owl_lullaby,choice_reply,bobo,yumuşak ninni tonu,Bugün çok güzel oynadık… Şimdi uyku vakti…,Thank you for a happy day… Now time to rest…
+tale_19_little_star_title,little_star_finds_bed,title,narrator,"şefkatli, yavaş, yatıştırıcı",Yatağını Bulan Minik Yıldız,The Little Star Finds Its Bed
+tale_19_little_star_p1_mini,little_star_finds_bed,page_age34,narrator,"şefkatli, yavaş, yatıştırıcı",Minik yıldız esnedi. Bulut yatağını arıyor…,Little star yawns. Time for its cloud bed…
+tale_19_little_star_p1_big,little_star_finds_bed,page_age57,narrator,"şefkatli, yavaş, yatıştırıcı","Bütün akşam gökyüzünde ışıldayan minik yıldız çok yorulmuş, yumuşak bulut yatağını arıyormuş.","After twinkling all evening, a tiny star feels sleepy and looks for its soft cloud bed."
+tale_19_little_star_p2_mini,little_star_finds_bed,page_age34,narrator,"şefkatli, yavaş, yatıştırıcı",Bobo ona en yumuşak bulutu gösterdi.,Bobo shows the softest cloud.
+tale_19_little_star_p2_big,little_star_finds_bed,page_age57,narrator,"şefkatli, yavaş, yatıştırıcı",Bobo elinden tutup onu en pofuduk bulutun üstüne yatırdı ve üstünü yıldız ışığıyla örttü.,Bobo gently guides it to the fluffiest cloud and tucks it in with a blanket of starlight.
+tale_19_little_star_p3_mini,little_star_finds_bed,page_age34,narrator,"şefkatli, yavaş, yatıştırıcı",Minik yıldız uyudu. Şimdi bizim uyku vaktimiz…,Little star is asleep. Good night…
+tale_19_little_star_p3_big,little_star_finds_bed,page_age57,narrator,"şefkatli, yavaş, yatıştırıcı",Minik yıldız huzurla uyuyunca bütün gökyüzü tatlı bir sessizliğe büründü…,"As the little star drifts off peacefully, the whole night sky grows calm and still…"
+tale_19_little_star_hs_moon_friend,little_star_finds_bed,hotspot,bobo,"fısıltılı, çok yavaş",Ay ışığı yumuşak bir örtü oldu…,Soft moonlight blanket…
+tale_19_little_star_hs_cloud_bed,little_star_finds_bed,hotspot,bobo,"fısıltılı, çok yavaş",Bulut yatağı pofuduk pofuduk kabardı…,Warm cloud bed…
+tale_19_little_star_hs_sky_stars,little_star_finds_bed,hotspot,bobo,"fısıltılı, çok yavaş",Yıldızlar sevgiyle göz kırptı…,"Sleep tight, little star…"
+tale_19_little_star_ch_soft_blanket,little_star_finds_bed,choice_reply,bobo,yumuşak ninni tonu,Yumuşacık… Minik yıldız hemen uyudu…,So soft… The little star is fast asleep…
+tale_19_little_star_ch_calm_wish,little_star_finds_bed,choice_reply,bobo,yumuşak ninni tonu,"Tatlı rüyalar minik yıldız, tatlı rüyalar sana…","Sweet dreams, little star, sweet dreams to you…"
+tale_20_dream_pond_title,dream_lantern_pond,title,narrator,"dingin, su gibi akıcı, fısıltılı",Rüya Feneri Göleti,The Dream Lantern Pond
+tale_20_dream_pond_p1_mini,dream_lantern_pond,page_age34,narrator,"dingin, su gibi akıcı, fısıltılı",Sakin gölette minik sarı fenerler yüzüyor…,Tiny warm lanterns float on the calm water…
+tale_20_dream_pond_p1_big,dream_lantern_pond,page_age57,narrator,"dingin, su gibi akıcı, fısıltılı",Gece masalında her güzel anı küçük bir kâğıt fenere dönüşür ve durgun gölette yavaşça süzülür.,"In the bedtime tale, every happy memory turns into a tiny paper lantern drifting on still water."
+tale_20_dream_pond_p2_mini,dream_lantern_pond,page_age34,narrator,"dingin, su gibi akıcı, fısıltılı",Bir fener senin boyadığın resim için parlıyor…,One warm lantern shines for your painting…
+tale_20_dream_pond_p2_big,dream_lantern_pond,page_age57,narrator,"dingin, su gibi akıcı, fısıltılı",Bobo bugün boyadığın renkleri fenerin içine koydu; yumuşak altın ışık yavaşça salındı.,"Bobo places the colors you painted today inside a lantern, glowing soft and gold."
+tale_20_dream_pond_p3_mini,dream_lantern_pond,page_age34,narrator,"dingin, su gibi akıcı, fısıltılı","Gölet çok sakin… İyi geceler, tatlı uykular…","All is still… Good night, sweet dreams…"
+tale_20_dream_pond_p3_big,dream_lantern_pond,page_age57,narrator,"dingin, su gibi akıcı, fısıltılı",Altın ışıklar yavaşça süzülürken Bobo derin bir uykuya daldı. Yarın yeniden oynayacağız…,"As the golden lights drift gently away, Bobo falls fast asleep. See you tomorrow…"
+tale_20_dream_pond_hs_lantern_glow,dream_lantern_pond,hotspot,bobo,"fısıltılı, çok yavaş",Altın fener huzurla salındı…,Soft golden dreamlight…
+tale_20_dream_pond_hs_moon_beam,dream_lantern_pond,hotspot,bobo,"fısıltılı, çok yavaş",Ay ışığı odayı ninni gibi sardı…,Quiet silver moon…
+tale_20_dream_pond_hs_star_spark,dream_lantern_pond,hotspot,bobo,"fısıltılı, çok yavaş",Yıldız tatlı rüyalar fısıldadı…,Sweet dreams tonight…
+tale_20_dream_pond_ch_float_lantern,dream_lantern_pond,choice_reply,bobo,yumuşak ninni tonu,Fener sıcacık parladı ve huzurla süzüldü…,The lantern glows warm and floats gently…
+tale_20_dream_pond_ch_close_eyes,dream_lantern_pond,choice_reply,bobo,yumuşak ninni tonu,İyi geceler canım arkadaşım… Mışıl mışıl uyu…,"Good night, dear friend… Sleep peacefully…"

@@ -2661,3 +2661,60 @@ html[data-motion="r"] .tw-cr,html[data-motion="r"] .cr-anim,html[data-motion="r"
 .dwdock .dbr{min-width:0;overflow-x:auto;scrollbar-width:none;justify-content:safe center;padding:3px}
 .dwdock .dbr::-webkit-scrollbar{display:none}
 .dwdock .dbr button{flex:0 0 auto;min-width:50px}
+/* ===== Paket 3: oynanabilir masallar ===== */
+.pt-shelf{margin:4px 0 2px}
+.pt-row{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 10px;scrollbar-width:none}.pt-row::-webkit-scrollbar{display:none}
+.pt-card{position:relative;flex:0 0 auto;width:148px;min-height:120px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;border:0;border-radius:22px;background:light-dark(#fff,#2b3170);color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:0 3px 0 rgba(29,42,107,.14),inset 0 -6px 0 var(--lc)}
+.pt-card b{font-size:15px;line-height:1.2}.pt-card small{font-size:11px;opacity:.75;line-height:1.2}
+.pt-card .pt-ic{font-size:28px;line-height:1}.pt-card i{position:absolute;top:8px;right:10px;font-style:normal;color:#2e7d32;font-weight:900}
+.pt-card.bed{background:linear-gradient(160deg,#2a3470,#45508f);color:#fff8e1}.pt-card.bed small{opacity:.85}
+html[data-age="3"] .pt-card,html[data-age="4"] .pt-card{width:132px;min-height:112px}html.quiet .pt-card small{display:none}
+.pt-stage{position:relative;width:100%;max-width:760px;margin:6px auto 0;border-radius:22px;overflow:hidden;box-shadow:0 4px 0 rgba(29,42,107,.16)}
+.pt-stage svg{display:block;width:100%;height:auto}
+.pt-hs{position:absolute;inset:0;pointer-events:none}
+.pt-spot{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border:3px solid #fff;border-radius:50%;background:rgba(255,236,150,.55);box-shadow:0 0 0 4px rgba(255,214,79,.45);pointer-events:auto;cursor:pointer;font-size:22px;padding:0;animation:ptGlow 2.4s ease-in-out infinite}
+.pt-spot.big{width:68px;height:68px;margin:-34px 0 0 -34px;font-size:28px}
+.pt-spot.found{background:rgba(255,255,255,.35);box-shadow:none;animation:none;opacity:.75}
+.pt-spot.pop{animation:ptPop .5s ease-out}
+@keyframes ptGlow{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}@keyframes ptPop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+[data-story-bobo-slot].pt-pop image{transform-box:fill-box;transform-origin:50% 90%;animation:ptPop .5s ease-out}
+.pt-text{max-width:760px;margin:10px auto 0;padding:12px 16px;border-radius:18px;background:light-dark(#fff,#2b3170);display:flex;flex-direction:column;gap:4px;text-align:center}
+.pt-text b{font-size:20px;line-height:1.3}.pt-text span{font-size:15px;opacity:.8}
+html[data-age="3"] .pt-text b,html[data-age="4"] .pt-text b{font-size:24px}
+.pt-ch{max-width:760px;margin:10px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}.pt-ch p{grid-column:1/-1;margin:0}
+.pt-cho{min-height:64px;padding:10px;border:0;border-radius:18px;background:var(--soft);color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center}
+.pt-cho b{font-size:15px}.pt-cho small{font-size:12px;opacity:.75}.pt-cho.sel{background:light-dark(#fff,#3b4190);box-shadow:0 0 0 3px var(--acc)}
+.pt-done{max-width:760px;margin:10px auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px}.pt-done .tools{flex-basis:100%;margin:0}
+.pt-leaf svg{width:56px;height:56px;animation:ptPop .7s ease-out}.pt-done small{display:block;opacity:.75}
+@media (prefers-reduced-motion:reduce){.pt-spot,.pt-spot.pop,.pt-leaf svg,[data-story-bobo-slot].pt-pop image{animation:none}}
+/* ===== Paket 4a: Bobo'yu Uyut ===== */
+.rit{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.rit-sv{width:100%;max-width:560px}.rit-sv svg{display:block;width:100%;height:auto;border-radius:22px}
+.rit-sv [id^="ritual-"]{transition:opacity 1.2s ease}
+.rit-t{margin:0;display:flex;flex-direction:column;gap:2px;text-align:center}.rit-t b{font-size:19px}.rit-t span{opacity:.8;font-size:14px}
+.rit-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:560px}
+.rit-b{min-height:96px;padding:8px 6px;border:0;border-radius:20px;background:rgba(255,255,255,.14);color:inherit;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;opacity:.55}
+.rit-b span{font-size:28px}.rit-b b{font-size:13px;line-height:1.15}.rit-b small{font-size:11px;opacity:.75}
+.rit-b.next{opacity:1;background:rgba(255,236,150,.25);box-shadow:0 0 0 3px #ffd54f;animation:ptGlow 2.4s ease-in-out infinite}.rit-b.done{opacity:.9;background:rgba(129,199,132,.3)}
+#stop.rit-on .box>:not(.rit):not(.st-par){display:none!important}
+.rit.asleep .rit-steps,.rit.asleep .rit-t{display:none}
+@media (prefers-reduced-motion:reduce){.rit-b.next{animation:none}.rit-sv [id^="ritual-"]{transition:none}}
+/* ===== Paket 4b: Duygu Pusulası ===== */
+.ecomp{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0}
+.ec-b{min-height:84px;padding:8px 4px;border:0;border-radius:20px;background:light-dark(#fff,#2b3170);color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;box-shadow:inset 0 -5px 0 var(--ec)}
+.ec-dot{width:30px;height:30px;border-radius:50%;background:var(--ec);border:3px solid #fff;box-shadow:0 1px 0 rgba(0,0,0,.15)}.ec-b b{font-size:13px;line-height:1.1;text-align:center}.ec-b small{font-size:11px;opacity:.7}
+.ec-b.sel{box-shadow:0 0 0 3px var(--ec),inset 0 -5px 0 var(--ec)}
+@media (max-width:420px){.ecomp{grid-template-columns:repeat(3,1fr)}}
+.etool{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ec-hd{display:flex;gap:10px;align-items:center;width:100%}.ec-bobo{flex:0 0 84px;height:84px}.ec-bobo svg{width:84px;height:84px}
+.ec-hd p{margin:0;display:flex;flex-direction:column;gap:2px}.ec-hd p b{font-size:16px}.ec-hd p span{font-size:14px;opacity:.8}
+.ec-bal{width:220px;height:236px;border:0;background:none;padding:0;cursor:pointer;touch-action:none;transition:transform 4s ease-in-out;transform:scale(.8)}
+.ec-bal.in{transform:scale(1.18)}.ec-bal svg{width:100%;height:100%}.ec-bal.done{transform:scale(1)}
+.ec-cue{margin:0;text-align:center;font-weight:700}.ec-n{display:flex;gap:8px}.ec-n i{width:18px;height:18px;border-radius:50%;background:var(--soft);border:2px solid #68B5E8}.ec-n i.ok{background:#68B5E8}
+.ec-cv{width:100%;max-width:560px;aspect-ratio:16/9;border-radius:18px;touch-action:none;background:#FFF9EE;box-shadow:inset 0 0 0 3px #E8DAC2;cursor:crosshair}
+.ec-cv.swept{animation:ptPop .6s ease-out}
+@media (prefers-reduced-motion:reduce){.ec-bal{transition:none}.ec-cv.swept{animation:none}}
+/* ===== Paket 4c: ebeveyn kartları ===== */
+.din-q{font-size:17px;font-weight:700;margin:4px 0 8px}.din-tip{opacity:.85}
+.cop-g{border-top:1px solid var(--soft);padding:8px 0}.cop-g summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.cop-g summary small{opacity:.7}.cop-g ol{margin:6px 0;padding-left:20px}
+.keep-prev img{display:block;width:100%;max-width:540px;border-radius:12px;margin:8px 0;box-shadow:0 2px 6px rgba(0,0,0,.12)}

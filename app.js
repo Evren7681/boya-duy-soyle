@@ -203,7 +203,7 @@ const TABS=['journey','home','atelier','tales','values','listen','album'];
 // Harita bölgeleri: Atölye ve Adım adım Boyama bölgesinde, Değerler Masallar bölgesinde (üstteki ikili seçiciyle)
 const NAVMAP={mtrace:'home',atelier:'home',values:'tales'};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(!b||b.classList.contains('on'))return;SFX.tap();if(b.dataset.sw==='mtrace'&&mz)mz=null;show(b.dataset.sw,{tab:1})});
-const KIDS=['mtrace','dstory','guess','mystory','move','journey','games','home','path','unit','tales','tale','color','fun','atelier','draw','mix','lines','gallery','listen','song','story','album','hunt','duel','num','pix','dots','values','value','feel','calm','photo'];
+const KIDS=['mtrace','dstory','guess','mystory','move','journey','games','home','path','unit','tales','tale','color','fun','atelier','draw','mix','lines','gallery','listen','song','story','album','hunt','duel','num','pix','dots','values','value','feel','calm','photo','ptale'];
 const SUB=['draw','mix','lines','gallery','song','story','num','pix','dots'];
 const RENDER={mtrace:()=>renderMtrace(),settings:()=>{renderParent();renderSettings();renderRem()},path:()=>renderPath(),unit:()=>{if(!LS)show('path')},tales:()=>renderTales(),photo:()=>renderPhoto(),values:()=>renderValues(),feel:()=>renderFeel(),calm:()=>renderCalm(),narrate:()=>{narT=null;renderNarrate()},welcome:()=>renderWelcome(),stop:()=>renderStop(),talk:()=>renderTalk(),voice:()=>renderVoice(),home:()=>renderHome(),parent:()=>{renderParent();if(typeof pTab==='function')pTab('ozet')},album:()=>renderAlbum(),atelier:()=>renderAtelier(),listen:()=>renderListen(),gallery:()=>renderGallery(),mix:()=>renderMix(),who:()=>renderWho()};
 let navStack=[];const JR={view:null,pend:null,back:false,just:null};let duo=null;const NOPUSH=['gate','welcome','register','login','setup','wiz','who','stop','night'];
@@ -1576,7 +1576,7 @@ function togStop(){if(!TOG)return;clearInterval(TOG.iv);TOG.el.remove();TOG=null
 function renderParent(){
   if(!P&&profiles&&profiles.length)load(profiles.some(x=>x.id===pid)?pid:profiles[0].id);
   const p=prof(),w=week();
-  renderAccount();renderBed();renderVoiceSet();renderAppInfo();renderPaintSet();try{renderPJr()}catch(e){}try{renderHl()}catch(e){}try{renderSofra()}catch(e){}try{renderBakCard()}catch(e){}try{renderErrLog()}catch(e){}
+  renderAccount();renderBed();renderVoiceSet();renderAppInfo();renderPaintSet();try{renderPJr()}catch(e){}try{renderHl()}catch(e){}try{renderSofra()}catch(e){}try{renderP4()}catch(e){}try{renderBakCard()}catch(e){}try{renderErrLog()}catch(e){}
   {const A=AP();$('ageProg').innerHTML=`<h3>${age()} yaş programı · ${A.world} <small>(${A.months})</small></h3><p class="small" style="margin:0 0 6px">Bu yaşın odağı: <b>${A.focus}</b></p><div class="goals">${A.goals.map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div><h3 style="margin-top:10px">Uygulama bu yaşta neyi değiştiriyor?</h3><ul class="small">${A.changes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="small" style="opacity:.75">Yaş bantları MEB okul öncesi programının 36–48, 48–60 ve 60–72 ay ayrımını izler. Her çocuk kendi hızında gelişir; yaşı panelden ya da ana ekrandan değiştirebilirsiniz.</p>`}
   $('pProfs').innerHTML=profiles.map(x=>`<button class="pr${x.id===pid?' cur':''}" data-pid="${x.id}">${avHtml(x.av)}<b>${esc(x.name||'Çocuk')}</b><span>${AGE[x.age].label}</span></button>`).join('');
   $('pDel').hidden=profiles.length<2;$('pAdd').hidden=profiles.length>=4;
@@ -1730,11 +1730,13 @@ function missionToday(){const L=Gorev.pool({words:todayWords(),colors:todayColor
 function msIcon(m){const el=$('msIc');if(!el)return;const ic=m&&m.ic;el.hidden=!ic;if(!ic){el.innerHTML='';return}
   if(ic.c){el.innerHTML=`<i class="ms-dot" style="background:${ic.c}"></i>`;return}const p=byId(ic.p);if(!p){el.hidden=true;return}el.innerHTML=svgOf(p);paintWith(el,defaultFill(p))}
 function renderStop(){
-  if(!P)return;const st=$('stopAv');st.innerHTML='';budAv(st);st.className='wave sleepy';breathe();const m=missionToday();$('msT').textContent=m.t;$('msEn').textContent=m.en;msIcon(m);
+  if(!P)return;const st=$('stopAv');st.innerHTML='';budAv(st);st.className='wave sleepy';const rit=ritStart();if(!rit)breathe();const m=missionToday();$('msT').textContent=m.t;$('msEn').textContent=m.en;msIcon(m);
   const d=P.days[dk()]||{},ids=[...new Set([...(d.pics||[]),...(d.words||[])])].map(byId).filter(Boolean);
   $('stopSum').innerHTML=ids.length?`Harika çalıştın! Bugün <b>${ids.length}</b> kelimeyle oynadın:`:'Harika çalıştın. <b lang="en">Bye bye! See you tomorrow!</b>';
   $('stopWords').innerHTML=ids.slice(0,8).map(x=>`<button data-sw="${x.id}">${esc(x.en)}</button>`).join('');
-  stopNext();stopMs();
+  stopNext();stopMs();if(rit)return;stopBye()}
+// süre bitişinin eski vedası: ritüel bitince (ya da ritüel yoksa) çalar
+function stopBye(){const m=missionToday();
   [523,659,784,659,523].forEach((f,i)=>tone(f,i*.18,.3,'triangle',.12,0,true));
   setTimeout(()=>guide(`Bye bye${prof().name?', '+prof().name:''}! See you tomorrow!`,`Bugünlük bu kadar! ${budName()} uyumaya gidiyor. Yarın görüşürüz.${nextFor()?'':' Uyumadan önce yarın ne boyayacağımızı seç!'} Görevin: ${m.t}`,m.en),1000);
 }
@@ -2285,7 +2287,7 @@ function taleCard(t,later){const done=(P.talesDone||[]).includes(t.id);
   return `<button data-tale="${t.id}" class="tp${later?' later':''}${done?' done':''}" style="--tc:${tCol(t)}"><span class="tp-c">${svgOf(tpic(t.cover))}${done?'<em class="tp-ok" aria-label="okundu">✓</em>':''}${t.ends?'<em class="tp-b">Sonu sende</em>':''}${later?`<em class="tp-b">${t.age}+ yaş</em>`:''}</span><b>${esc(t.title)}</b><small>${tMin(t)} dk · ${t.age}+ yaş</small></button>`}
 function taleHero(t){const vals=(t.vals||[]).map(v=>{const x=VALUES.find(y=>y.id===v);return x?`<i>${esc(x.tr)}</i>`:''}).join('');
   return `<div class="thero" style="--tc:${tCol(t)}"><span class="th-c" data-tale="${t.id}">${svgOf(tpic(t.cover))}</span><div class="th-t"><small>Bugünün masalı</small><b>${esc(t.title)}</b><span class="th-en" lang="en">${esc(t.en)}</span><span class="th-m">${vals}<i>${tMin(t)} dk</i></span><div class="th-b"><button class="btn big" data-tale-go="${t.id}" data-tm="listen">${PLAY_I} Dinle</button><button class="btn" data-tale-go="${t.id}" data-tm="paint">${BRUSH_I} Boyayarak oku</button></div></div></div>`}
-function renderTales(){P.talesDone=P.talesDone||[];renderBoboStrip();const c=P.tcat||'all',a=age();
+function renderTales(){P.talesDone=P.talesDone||[];renderBoboStrip();try{renderPtShelf()}catch(e){}const c=P.tcat||'all',a=age();
   $('taleCats').innerHTML=TCAT.map(x=>{const n=TALES.filter(t=>x.id==='all'||t.cat===x.id).length;return `<button data-tc="${x.id}"${x.id===c?' class="sel"':''}>${x.tr}<small>${n}</small></button>`}).join('');
   const L=TALES.filter(t=>c==='all'||t.cat===c),ord=(x,y)=>((P.talesDone.includes(x.id)?1:0)-(P.talesDone.includes(y.id)?1:0))||(y.age-x.age),mine=L.filter(t=>t.age<=a).sort(ord),later=L.filter(t=>t.age>a);
   const hero=c==='all'?nextTale(null):null,nd=mine.filter(t=>!P.talesDone.includes(t.id)).length;
@@ -2472,6 +2474,7 @@ const faceSVG=f=>{const eyes=f.id==='sleepy'?'<path d="M110 145q15 10 30 0M160 1
 let feelG=null;
 function renderFeel(){feelAfter=null;$('fInv').hidden=true;{const c=$('fCalm');if(c&&!c.dataset.ic){c.dataset.ic=1;c.innerHTML=`<span class="bic">${svgOf(byId('balloon'))}</span>Balon nefesi`;paintWith(c,defaultFill(byId('balloon')))}}vstate();feelG={n:0,target:null};$('fCheck').innerHTML=FEELS.map(f=>`<button class="fface" data-fc="${f.id}">${faceSVG(f)}<b>${f.tr}</b><i>${f.id}</i></button>`).join('');
   const today=P.feel[dk()];$('fToday').textContent=today?`Bugün "${FEELS.find(f=>f.id===today).tr}" hissettin. İstersen değiştirebilirsin.`:'';
+  try{renderCompass()}catch(e){}
   $('fGame').innerHTML=`<div class="fprev"><div class="fp-f">${FEELS.slice(0,3).map(f=>faceSVG(f)).join('')}</div><p><b>Doğru yüzü bul!</b><span>6 duyguyu tanı, yıldız kazan.</span></p></div>`;$('fStart').hidden=false}
 $('fCheck').addEventListener('click',e=>{const b=e.target.closest('[data-fc]');if(!b)return;const f=FEELS.find(x=>x.id===b.dataset.fc);vstate();P.feel[dk()]=f.id;save();SFX.tap();
   const tip={happy:'Ne güzel! Mutluluğunu kiminle paylaşmak istersin?',sad:'Üzülmek normaldir. Bir büyüğüne sarılıp anlatabilirsin.',angry:'Kızmak normaldir. Hadi balon nefesiyle sakinleşelim mi?',scared:'Korkunca güvendiğin bir büyüğünün yanına gidebilirsin.',surprised:'Vay! Seni ne şaşırttı? Bir büyüğüne anlat.',sleepy:'Uykun gelmiş. Belki biraz dinlenme zamanıdır.'}[f.id];
@@ -4162,4 +4165,134 @@ function boboAccRow(){const B=window.BDS_BOBO_CHARACTER;if(!B)return '';const cu
 $('jrBox').addEventListener('click',e=>{const b=e.target.closest('[data-bacc]');if(!b)return;const B=window.BDS_BOBO_CHARACTER,a=B&&B.BOBO_ACCESSORIES.find(x=>x.id===b.dataset.bacc);if(!a)return;
   P.boboAcc=a.id;save();SFX.tap();if(a.id!=='none')say(a.labelEn+'!');$('jrBox').querySelectorAll('[data-bacc]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
   try{boboInto($('dlBobo'));boboInto($('wmBobo'))}catch(x){}});
+
+// =============== Paket 3: 20 oynanabilir etkileşimli masal (story-engine.js + story-scenes.js) ===============
+// Masal Ağaç Evi (tales) rafı; akşam / oyun güneşi batarken 5 Uyku Masalı en üstte. Masalda çocuğun boyadığı eser kahraman olur,
+// Bobo her dokunuşta pozunu değiştirir; 3–4 yaş kısa metin + 2 dokunma noktası, 5–7 yaş zengin metin + 3 nokta + 2 seçenekli karar.
+// Bitince İyilik Ağacı'na değer yaprağı (agac.js) eklenir.
+const PT_CAT={friendship:'🤝',courage:'🦁',nature:'🌱',bedtime:'🌙'};
+// paketin değer kimlikleri → İyilik Ağacı'ndaki MEB değerleri (eşi yoksa yaprak yine açılır, adı masaldan gelir)
+const PT_VAL={paylasma:'dostluk',yardimseverlik:'yardim',empati:'duyarlilik',sabir:'sabir',saygi:'saygi',sevgi:'sevgi',sorumluluk:'sorumluluk',durustluk:'durustluk',sefkat:'merhamet',doga_sevgisi:'duyarlilik',nezaket:'saygi',comertlik:'dostluk',is_birligi:'dostluk',azim:'caliskanlik',merak:'estetik',guven:'aile',huzur:'saglikli',dinginlik:'saglikli',sukunet:'saglikli',cesaret:'caliskanlik'};
+function ptSun(){let sun='high';try{if(P&&P.limit)sun=PlaySun.phase(day().sec,P.limit*60)}catch(e){}return sun}
+function ptTimePart(){try{return TimeOfDay.part()}catch(e){return 'day'}}
+function ptBedFirst(){const s=ptSun();return s==='set'||s==='done'||ptTimePart()==='evening'}
+function ptList(){const E=window.BDS_STORY_ENGINE;return E?E.getRecommendedTales({sunPhase:ptSun(),timePart:ptTimePart()}):[]}
+function renderPtShelf(){const el=$('ptShelf');if(!el)return;const L=ptList();if(!L.length){el.innerHTML='';return}const bed=ptBedFirst(),done=P.ptDone||{};
+  el.innerHTML=`<h3 class="tsh">${bed?'🌙 Uyku vakti masalları':'🎭 Oyna-dinle masalları'}<small lang="en">${bed?'Calm bedtime tales':'Tap, choose, play!'}</small></h3>
+  <div class="tshelf pt-row">${L.map(t=>`<button class="pt-card${t.isBedtime?' bed':''}${done[t.id]?' done':''}" data-pt-tale="${t.id}" style="--lc:${t.leafColor}" aria-label="${esc(t.titleTr)}"><span class="pt-ic" aria-hidden="true">${PT_CAT[t.category]||'📖'}</span><b>${esc(t.titleTr)}</b><small lang="en">${esc(t.titleEn)}</small>${done[t.id]?'<i aria-hidden="true">✓</i>':''}</button>`).join('')}</div>`}
+$('ptShelf').addEventListener('click',e=>{const b=e.target.closest('[data-pt-tale]');if(!b)return;SFX.tap();openPtale(b.dataset.ptTale)});
+const PT={s:null};
+const svgUrl=sv=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv);
+function ptBoboUrl(pose){try{return svgUrl(boboHtml(pose))}catch(e){return null}}
+function openPtale(id){const E=window.BDS_STORY_ENGINE;if(!E)return;
+  PT.s=E.createStorySession(id,{age:age(),paintedCreations:mlLoad()});PT.uid=(PT.uid||0)+1;
+  show('ptale');$('ptTitle').textContent=PT.s.tale.titleTr;$('ptDone').hidden=true;
+  ptRenderScene();ptRenderPage(true)}
+// sahne: resimli kitap svg + çocuğun eseri (data-story-hero-slot) + Bobo (data-story-bobo-slot)
+function ptRenderScene(){const S=window.BDS_STORY_SCENES,s=PT.s;if(!S||!s)return;
+  $('ptStage').innerHTML=S.renderStorySceneSvg(s.tale.sceneId,{uid:'ps'+PT.uid,creation:s.heroCreation,boboSvgDataUrl:ptBoboUrl(s.boboPose)}).replace(' role="img"',' role="group"')+'<div class="pt-hs" id="ptHs"></div>';
+  if(s.heroCreation){const h=$('ptStage').querySelector('[data-story-hero-slot] image');if(h)h.classList.add('pt-hero','cr-anim','cr-'+(['fly','float','swim','sway','hop'].includes(s.heroCreation.animType)?s.heroCreation.animType:'hop'))}}
+function ptPose(){const s=PT.s,g=$('ptStage').querySelector('[data-story-bobo-slot]');if(!g||!s)return;const u=ptBoboUrl(s.boboPose),im=g.querySelector('image');if(im&&u){im.setAttribute('href',u);g.classList.remove('pt-pop');void g.getBoundingClientRect();g.classList.add('pt-pop')}g.dataset.pose=s.boboPose}
+function ptText(){const E=window.BDS_STORY_ENGINE,s=PT.s;return E.getAgeText(s.tale.pages[s.pageIndex],s.age)}
+function ptRenderPage(first){const E=window.BDS_STORY_ENGINE,s=PT.s,t=ptText(),young=s.age<=4;
+  $('ptDots').innerHTML=s.tale.pages.map((_,i)=>`<i class="${i<s.pageIndex?'ok':i===s.pageIndex?'on':''}"></i>`).join('');
+  $('ptText').innerHTML=`<b lang="en">${esc(t.en)}</b><span>${esc(t.tr)}</span>`;
+  // dokunma noktaları: sayfa sayfa değil masal boyunca açık kalır (yaşa göre 2 ya da 3)
+  $('ptHs').innerHTML=E.getAgeHotspots(s.tale,s.age).map(h=>`<button class="pt-spot${young?' big':''}${s.discoveredHotspots.includes(h.id)?' found':''}" data-hs="${h.id}" style="left:${h.xPct}%;top:${h.yPct}%" aria-label="${esc(h.trLabel)}"><span aria-hidden="true">✨</span></button>`).join('');
+  // karar: 5–7 yaşta orta sayfada 2 seçenek; seçmeden ilerlenmez
+  const ask=!young&&s.pageIndex===1&&(s.tale.choices||[]).length;
+  $('ptChoices').hidden=!ask;$('ptChoices').innerHTML=ask?`<p class="small">Sence ne yapalım?</p>`+s.tale.choices.map(c=>`<button class="pt-cho${s.selectedChoiceId===c.id?' sel':''}" data-ch="${c.id}"><b>${esc(c.labelTr)}</b><small lang="en">${esc(c.labelEn)}</small></button>`).join(''):'';
+  const last=s.pageIndex>=s.totalPages-1;$('ptNext').textContent=last?'Masalı bitir ✓':'İleri ▸';$('ptNext').disabled=!!(ask&&!s.selectedChoiceId);$('ptNext').hidden=false;
+  ptPose();
+  const read=()=>guide(t.en,t.tr);
+  if(first&&s.heroIntroEn)guide(s.heroIntroEn,s.heroIntroTr,'',{end:()=>setTimeout(read,400)});else read()}
+$('ptStage').addEventListener('click',e=>{const b=e.target.closest('[data-hs]');if(!b||!PT.s)return;const E=window.BDS_STORY_ENGINE;
+  PT.s=E.tapHotspot(PT.s,b.dataset.hs);const h=PT.s.tale.hotspots.find(x=>x.id===b.dataset.hs);b.classList.add('found');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+  SFX.pop();ptPose();if(h)guide(h.enChunk,h.reactionTr)});
+$('ptChoices').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b||!PT.s)return;PT.s=window.BDS_STORY_ENGINE.chooseBranch(PT.s,b.dataset.ch);SFX.ok();
+  $('ptChoices').querySelectorAll('[data-ch]').forEach(x=>x.classList.toggle('sel',x===b));$('ptNext').disabled=false;ptPose();guide(PT.s.reactionEn,PT.s.reactionTr)});
+$('ptSay').onclick=()=>{if(!PT.s)return;SFX.tap();if(PT.s.completed&&PT.s.kindnessLeaf)say(PT.s.kindnessLeaf.messageEn);else{const t=ptText();guide(t.en,t.tr)}};
+$('ptNext').onclick=()=>{if(!PT.s||PT.s.completed||$('ptNext').disabled)return;SFX.flip();PT.s=window.BDS_STORY_ENGINE.advancePage(PT.s);
+  if(PT.s.completed)ptFinish();else ptRenderPage(false)};
+function ptFinish(){const s=PT.s,L=s.kindnessLeaf;ptPose();$('ptNext').hidden=true;$('ptChoices').hidden=true;$('ptDots').querySelectorAll('i').forEach(i=>i.className='ok');
+  P.ptDone=P.ptDone||{};const again=P.ptDone[s.taleId]===dk();P.ptDone[s.taleId]=dk();
+  // İyilik Ağacı: aynı masal aynı gün bir kez yaprak verir
+  if(L&&!again)vtAdd('leaf',PT_VAL[L.valueId]||'','tale',`${L.valueTr} · ${s.tale.titleTr}`);
+  try{dayDo('story')}catch(e){}save();
+  $('ptText').innerHTML=`<b lang="en">${esc(L?L.messageEn:'The end!')}</b><span>${esc(L?L.messageTr:'Masal bitti!')}</span>`;
+  $('ptDone').innerHTML=`<span class="pt-leaf" style="--lc:${L?L.leafColor:'#7FB685'}" aria-hidden="true"><svg viewBox="-12 -12 24 24"><path d="M-8 2c5-7 13-7 16-5-3 7-11 9-16 5z" fill="var(--lc)" stroke="#33691e" stroke-width="1.2"/></svg></span><div><b>${L?esc(L.valueTr)+' yaprağı':'Masal bitti'}</b><small>${again?'Bu masalın yaprağı bugün zaten açtı.':'İyilik Ağacına eklendi.'}</small></div><div class="tools"><button class="btn" data-go="values">🌳 Ağaca bak</button><button class="btn" data-go="tales">📚 Başka masal</button></div>`;
+  $('ptDone').hidden=false;SFX.ok();if(L)say(L.messageEn)}
+
+// =============== Paket 4a: Bobo'yu Uyut (sure.js 'done' → sert kilit yerine 3 adımlı ağlatmayan kapanış) ===============
+function ritIc(id){return {pajamas:'👕',blanket:'🛏️',dim_lamp:'💡'}[id]}
+function ritStart(){const R=window.BDS_BEDTIME_RITUAL,box=$('stopRit');if(!R||!box||!window.BDS_SCENES)return false;
+  if(P.ritD===dk()){box.hidden=true;$('stop').classList.remove('rit-on');return false}
+  ritStart.s=R.createBedtimeRitualSession();box.hidden=false;$('stop').classList.add('rit-on');
+  $('ritSv').innerHTML=BDS_SCENES.bedtime.replace(' role="img"',' role="img" class="rit-svg"');R.applyRitualToSvg($('ritSv').querySelector('svg'),ritStart.s);ritRender();
+  setTimeout(()=>guide(ritStart.s.lastMessageEn,ritStart.s.lastMessageTr),700);return true}
+function ritRender(){const R=window.BDS_BEDTIME_RITUAL,s=ritStart.s,next=R.BEDTIME_RITUAL_STEPS.find(x=>!s.completedStepIds.includes(x.id));
+  $('ritT').innerHTML=`<b lang="en">${esc(s.lastMessageEn)}</b><span>${esc(s.lastMessageTr)}</span>`;
+  $('ritSteps').innerHTML=R.BEDTIME_RITUAL_STEPS.map(x=>{const d=s.completedStepIds.includes(x.id),on=next&&next.id===x.id;return `<button class="rit-b${d?' done':''}${on?' next':''}" data-rit="${x.id}"${!on?' disabled':''} aria-label="${esc(x.actionTr)}"><span aria-hidden="true">${d?'✓':ritIc(x.id)||x.stepNo}</span><b>${esc(x.actionTr)}</b><small lang="en">${esc(x.actionEn)}</small></button>`}).join('')}
+$('ritSteps').addEventListener('click',e=>{const b=e.target.closest('[data-rit]');if(!b||b.disabled||!ritStart.s)return;const R=window.BDS_BEDTIME_RITUAL;
+  ritStart.s=R.completeRitualStep(ritStart.s,b.dataset.rit);R.applyRitualToSvg($('ritSv').querySelector('svg'),ritStart.s);SFX.pop();ritRender();
+  if(ritStart.s.isAllAsleep){P.ritD=dk();save();[392,330,262].forEach((f,i)=>tone(f,i*.35,.6,'sine',.08,0,true));
+    say(ritStart.s.lastMessageEn,{end:()=>setTimeout(()=>{if(scr!=='stop')return;$('stop').classList.remove('rit-on');$('stopRit').classList.add('asleep');stopBye()},600)});
+    setTimeout(()=>{if(scr==='stop'&&$('stop').classList.contains('rit-on')){$('stop').classList.remove('rit-on');$('stopRit').classList.add('asleep');stopBye()}},6000)}
+  else say(ritStart.s.lastMessageEn)});
+
+// =============== Paket 4b: Duygu Pusulası (EMOTION_COMPASS) → Nefes Balonu / Öfke Karalama → Gökkuşağı ===============
+function renderCompass(){const R=window.BDS_EMOTION_REGULATION,el=$('eComp');if(!R||!el)return;$('eTool').hidden=true;$('eTool').innerHTML='';
+  el.innerHTML=R.EMOTION_COMPASS.map(x=>`<button class="ec-b" data-ec="${x.id}" style="--ec:${x.colorHex}" aria-label="${esc(x.trName)}"><span class="ec-dot" aria-hidden="true"></span><b>${esc(x.trName)}</b><small lang="en">${esc(x.enName)}</small></button>`).join('')}
+$('eComp').addEventListener('click',e=>{const b=e.target.closest('[data-ec]');if(!b)return;const R=window.BDS_EMOTION_REGULATION,x=R.EMOTION_COMPASS.find(q=>q.id===b.dataset.ec);if(!x)return;
+  SFX.tap();$('eComp').querySelectorAll('[data-ec]').forEach(q=>q.classList.toggle('sel',q===b));ecOpen(x)});
+function ecBobo(pose){const el=$('eTool').querySelector('.ec-bobo');if(el)el.innerHTML=boboPainted(pose)}
+function ecOpen(x){const R=window.BDS_EMOTION_REGULATION,T=$('eTool');T.hidden=false;clearTimeout(ecOpen.t);
+  const head=`<div class="ec-hd"><span class="ec-bobo" aria-hidden="true"></span><p><b lang="en">${esc(x.boboEn)}</b><span>${esc(x.boboTr)}</span></p></div>`;
+  if(x.toolId==='breath_balloon'){ecOpen.b=R.createBreathSession(age());const C=R.BREATH_BALLOON_CONFIG.cues;
+    T.innerHTML=head+`<button class="ec-bal" id="ecBal" aria-label="Nefes balonu: basılı tut, nefes al; bırak, nefes ver">${R.renderBreathBalloonSvg({scale:.72,holding:false,uid:'ebl'})}</button><p class="ec-cue" id="ecCue" aria-live="polite">${esc(C.idleTr)}</p><div class="ec-n" id="ecN">${'<i></i>'.repeat(ecOpen.b.totalCycles)}</div>`;
+    ecBal()}
+  else if(x.toolId==='scribble_rainbow'){const C=R.SCRIBBLE_RAINBOW_CONFIG;
+    T.innerHTML=head+`<canvas class="ec-cv" id="ecCv" width="640" height="360" aria-label="Karalama tuvali"></canvas><p class="ec-cue" id="ecCue">${esc(C.promptTr)}</p><div class="tools"><button class="btn big" id="ecBroom"><span aria-hidden="true">🧹</span> ${esc(C.broomActionTr)}</button></div>`;
+    ecScribble()}
+  else{T.innerHTML=head+`<div class="tools"><button class="btn big" data-go="draw">🎨 Resim yap</button><button class="btn big" id="ecDance">💃 Dans et</button></div>`;
+    $('ecDance').onclick=()=>{SFX.ok();ecBobo('celebrate_dance');say('Dance, dance, dance!')}}
+  ecBobo(x.boboPose);guide(x.boboEn,x.boboTr)}
+// nefes balonu: basılı tut → 4 sn şişer (nefes al), bırak → 4 sn iner (nefes ver); 3–4 yaş 2, 5–7 yaş 3 nefes. Süre baskısı yok: kısa basış da sayılır.
+function ecBal(){const R=window.BDS_EMOTION_REGULATION,C=R.BREATH_BALLOON_CONFIG,b=$('ecBal');let t0=0;
+  const cue=(en,tr)=>{$('ecCue').textContent=tr;say(en)};
+  const down=e=>{e.preventDefault();if(ecOpen.b.isDone)return;t0=Date.now();b.classList.add('in');b.innerHTML=R.renderBreathBalloonSvg({scale:.72,holding:true,uid:'ebl'});cue(C.cues.inhaleEn,C.cues.inhaleTr)};
+  const up=()=>{if(!t0||ecOpen.b.isDone)return;const held=Date.now()-t0;t0=0;b.classList.remove('in');b.innerHTML=R.renderBreathBalloonSvg({scale:.72,holding:false,uid:'ebl'});
+    if(held<600){$('ecCue').textContent=C.cues.idleTr;return}
+    ecOpen.b=R.advanceBreathCycle(ecOpen.b);$('ecN').querySelectorAll('i').forEach((i,k)=>i.classList.toggle('ok',k<ecOpen.b.completedCycles));ecBobo(ecOpen.b.boboPose);
+    if(ecOpen.b.isDone){SFX.ok();$('ecCue').textContent=C.cues.doneTr;say(C.cues.doneEn);b.classList.add('done')}else cue(C.cues.exhaleEn,C.cues.exhaleTr)};
+  b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up);
+  b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat&&!t0)down(e)});b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')up()})}
+// öfke karalama: fırtına renkleriyle özgürce karala, Sihirli Süpürge tuvali gökkuşağına çevirir
+function ecScribble(){const R=window.BDS_EMOTION_REGULATION,C=R.SCRIBBLE_RAINBOW_CONFIG,c=$('ecCv'),x=c.getContext('2d');let last=null,n=0,col=0;
+  x.fillStyle='#FFF9EE';x.fillRect(0,0,c.width,c.height);
+  const pt=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+  c.addEventListener('pointerdown',e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(_){}last=pt(e);col=(col+1)%C.stormColors.length});
+  c.addEventListener('pointermove',e=>{if(!last)return;const p=pt(e);x.strokeStyle=C.stormColors[col];x.lineWidth=10;x.lineCap='round';x.beginPath();x.moveTo(...last);x.lineTo(...p);x.stroke();last=p;if(++n%25===0)SFX.tap()});
+  const end=()=>{last=null};c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+  $('ecBroom').onclick=()=>{if(!R.sweepCanvasToRainbow(c))return;c.classList.add('swept');SFX.ok();ecBobo('proud_clap');$('ecCue').textContent=C.afterSweepTr;say(C.afterSweepEn)}}
+
+// =============== Paket 4c: ebeveyn kapısı arkası: akşam sohbet kartı, birlikte oyunlar, haftalık hatıra kartı (PNG) ===============
+function renderP4(){const D=window.BDS_DINNER_CARDS,K=window.BDS_COPLAY_KEEPSAKE;if(!P)return;
+  if(D&&$('pDin')){const c=D.getTodayDinnerCard();$('pDin').innerHTML=`<h3>Akşam sohbet kartı <small>${c.day}. gün · ${esc(c.valueTr)}</small></h3>
+    <p class="din-q">“${esc(c.tableQuestionTr)}”</p><p class="small"><b>1 dakikalık oyun:</b> ${esc(c.oneMinGameTr)}</p><p class="small"><b>İngilizce kalıp:</b> <span lang="en">${esc(c.chunkEn)}</span> · <b>Kelime:</b> <span lang="en">${esc(c.wordEn)}</span> (${esc(c.wordTr)})</p><p class="small din-tip">💡 ${esc(c.parentTipTr)}</p>`}
+  if(K&&$('pCop'))$('pCop').innerHTML=`<h3>Birlikte oyna <small>ekran dışı aile oyunları</small></h3>${K.COPLAY_GAMES.map(g=>`<details class="cop-g"><summary><b>${esc(g.titleTr)}</b><small>${esc(g.duration)} · ${esc(g.ageRange)}</small></summary><ol>${g.howToPlayTr.map(h=>`<li>${esc(h.replace(/Paket \d[’']de /,''))}</li>`).join('')}</ol>${(g.samplePrompts||[]).length?`<p class="small">${g.samplePrompts.map(p=>`<span lang="en">${esc(p.en)}</span> (${esc(p.tr)})`).join(' · ')}</p>`:''}</details>`).join('')}`;
+  if(K&&$('pKeep'))$('pKeep').innerHTML=`<h3>Haftalık hatıra kartı <small>tamamen bu cihazda üretilir</small></h3><p class="small">Boyadığı resimler, öğrendiği İngilizce kalıplar ve akşam sohbet sorusu tek bir kartta. Hiçbir veri gönderilmez.</p><div class="tools" style="justify-content:flex-start"><button class="btn sm" id="pKeepGo">🖼️ Hatıra kartı hazırla (PNG)</button></div><div class="keep-prev" id="pKeepPrev"></div>`}
+document.addEventListener('click',e=>{if(e.target.closest('#pKeepGo'))keepsakeMake();else if(e.target.closest('#pKeepSave'))keepsakeSave(e.target.closest('#pKeepSave').dataset.fn)});
+// paylaş (telefon) ya da indir: haftalık kartla aynı yol; dosya cihazdan çıkmadan önce ebeveyn onaylar
+async function keepsakeSave(fn){const url=keepsakeMake.url;if(!url)return;SFX.tap();const bl=await (await fetch(url)).blob();
+  try{const f=new File([bl],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Boya Duy Söyle · hatıra kartı'});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fn;document.body.appendChild(a);a.click();a.remove();toast('Hatıra kartı indirildi')}
+async function keepsakeMake(){const K=window.BDS_COPLAY_KEEPSAKE,D=window.BDS_DINNER_CARDS,b=$('pKeepGo');if(!K||!b)return;SFX.tap();b.disabled=true;
+  try{const vt=Agac.migrate(P);
+    const url=await K.renderWeeklyKeepsakeCanvas({childName:prof().name||'Minik Sanatçı',creations:mlLoad(),dinnerCard:D?D.getTodayDinnerCard():undefined,
+      completedTalesCount:Object.keys(P.ptDone||{}).length,leavesCount:vt.filter(x=>x.k==='leaf').length});
+    if(!url)throw new Error('kart üretilemedi');keepsakeMake.url=url;
+    const nm=(prof().name||'cocuk').replace(/[çÇğĞıİöÖşŞüÜ]/g,c=>({ç:'c',Ç:'C',ğ:'g',Ğ:'G',ı:'i',İ:'I',ö:'o',Ö:'O',ş:'s',Ş:'S',ü:'u',Ü:'U'})[c]).replace(/[^\w-]+/g,'-');
+    $('pKeepPrev').innerHTML=`<img src="${url}" alt="Haftalık hatıra kartı önizlemesi"><div class="tools" style="justify-content:flex-start"><button class="btn sm" id="pKeepSave" data-fn="hatira-karti-${nm}-${dk()}.png">⬇️ Paylaş / PNG kaydet</button></div>`;toast('Hatıra kartı hazır ✓')}
+  catch(err){toast('Kart hazırlanamadı, tekrar dener misiniz?')}finally{b.disabled=false}}
 }

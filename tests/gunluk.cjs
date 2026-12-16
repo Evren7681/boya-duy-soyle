@@ -50,7 +50,7 @@ const SHOT=process.argv[2]||'';
   if(!P2.stickers.cat)fail('öğrenilen kelime çıkartma olmadı');
   await snap('7-secildi');
   // kapanış ekranı
-  await p.evaluate(()=>{const id=JSON.parse(localStorage.bds_pid),k='bds_p_'+id,P=JSON.parse(localStorage[k]);P.limit=15;const d=new Date(),t=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();P.days[t].sec=99999;localStorage[k]=JSON.stringify(P)});
+  await p.evaluate(()=>{const id=JSON.parse(localStorage.bds_pid),k='bds_p_'+id,P=JSON.parse(localStorage[k]);P.limit=15;const d=new Date(),t=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();P.days[t].sec=99999;P.ritD=t;localStorage[k]=JSON.stringify(P)});
   await p.reload();await p.waitForTimeout(600);
   if(await on()!=='stop')fail('kapanış ekranı açılmadı: '+await on());
   else{const n=await p.$$eval('#stopWords button',x=>x.length);if(!n)fail('kapanışta bugünün kelimeleri yok');if(!await p.isVisible('#stopNext .bx-done'))fail('kapanışta yarının seçimi görünmüyor');await snap('8-kapanis')}

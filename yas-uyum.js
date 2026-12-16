@@ -11,8 +11,8 @@
       mini:{order:['#kidSw','.seg2','#ageBar','#ageShelf','#buddy','#hwCard',...GRID,'#boboNew','#forYou'],fold:['#ageWorld','.duo','#toGames','#quest','#inst','#pSun']},
       big:{order:['#kidSw','.seg2','#ageBar','#ageWorld','#ageShelf','#buddy','#hwCard','#boboNew','.duo','#toGames','#forYou','#quest','#inst','#pSun',...GRID],fold:[]}},
     tales:{anchor:':scope > p.small:last-of-type',
-      mini:{order:['.seg2','#taleList','#boboStrip','.ds-shelf','.ds-cards','#taleCats'],fold:[]},
-      big:{order:['.seg2','.ds-shelf','.ds-cards','#taleCats','#boboStrip','#taleList'],fold:[]}}};
+      mini:{order:['.seg2','#ptShelf','#taleList','#boboStrip','.ds-shelf','.ds-cards','#taleCats'],fold:[]},
+      big:{order:['.seg2','#ptShelf','.ds-shelf','.ds-cards','#taleCats','#boboStrip','#taleList'],fold:[]}}};
   // 5–7 yaş rafı; 3–4 yaşta yalnızca ebeveynin öne aldıkları
   const SHELF=[
     {k:'steps',ic:'✏️',t:'Adım Adım Çiz',en:'Draw step by step',need:3},

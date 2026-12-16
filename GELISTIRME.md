@@ -9,7 +9,7 @@
 | Dal | `main` |
 | Canlı site | https://billowing-art-1395.evren-zak.workers.dev |
 | Android uygulama kimliği | `com.boyaduysoyle.app` (Capacitor 7) |
-| Sürüm numarası | `index.html` içindeki `bds-build` (ör. `2026-12-16.51`) |
+| Sürüm numarası | `index.html` içindeki `bds-build` (ör. `2026-12-16.52`) |
 
 ## Nerede ne var
 - `index.html`: tüm ekranlar (`<section class="scr" id="...">`).
@@ -19,9 +19,9 @@
 - `damga.js`, `sozluk.js`, `agac.js`, `sure.js` ...: küçük, saf yardımcı modüller.
 - `audio/`: kayıtlı sesler. `ses-efekt.js`: dokunma, boyama gibi efekt sesleri.
 - `android/`: Android projesi. **`android/app/src/main/assets/public` klasörünü elle değiştirme**: `npm run cap:sync` her çalıştığında üzerine yazılır.
-- `src/assets-pack/`: Paket 1 (kasaba haritası, Bobo karakteri, atmosfer) ve Paket 2 (15 resimli kitap şablonu, dokulu fırçalar, Magic Loop, teraryum) kaynakları. **Bunları düzenledikten sonra `node tools/paket-cevir.mjs` çalıştır**: tarayıcının okuduğu `paket.js` bu kaynaklardan üretilir, `paket.js`'i elle değiştirme.
+- `src/assets-pack/`: Paket 1 (kasaba haritası, Bobo karakteri, atmosfer) ve Paket 2 (15 resimli kitap şablonu, dokulu fırçalar, Magic Loop, teraryum), Paket 3 (20 etkileşimli masal) ve Paket 4 (uyku ritüeli, duygu araçları, sofra kartları, hatıra kartı) kaynakları. **Bunları düzenledikten sonra `node tools/paket-cevir.mjs` çalıştır**: tarayıcının okuduğu `paket.js` bu kaynaklardan üretilir, `paket.js`'i elle değiştirme.
 - `kitap.js`: 15 şablonu boyama kataloğuna bağlayan ince köprü (3–4 yaşta bölgeler sadeleşir).
-- `tests/`: 44 otomatik test (`npm test`).
+- `tests/`: 45 otomatik test (`npm test`).
 
 ## Yeni bir `.js` dosyası eklersen
 Dosyayı şu üç yere de ekle: `index.html` (script satırı), `sw.js` (`CORE` listesi), `tools/build.mjs` (`JS` listesi).

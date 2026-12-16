@@ -74,7 +74,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.emulateMedia({reducedMotion:'reduce'});await p.evaluate(()=>{__t.vtAdd('leaf','sevgi','scen');__t.renderValues()});await p.waitForTimeout(200);
     if(await p.$$eval('#vTree .vt-new',x=>x.length))fail('hareket azaltmada açılma animasyonu var');await p.emulateMedia({reducedMotion:'no-preference'});
     // ekran dışı görev → kuş
-    await p.evaluate(()=>__t.show('stop'));await p.waitForTimeout(500);await p.click('#msDone');await p.waitForTimeout(300);
+    await p.evaluate(()=>{__t.P.ritD=__t.dk();__t.show('stop')});await p.waitForTimeout(500);await p.click('#msDone');await p.waitForTimeout(300);
     const bird=await p.evaluate(()=>__t.P.vt.filter(x=>x.k==='bird'&&x.src==='mission').length);if(bird!==1)fail('görev ağaca kuş kondurmadı: '+bird);
     // ertesi gün: Bobo hatırlatır (bir kez)
     await p.evaluate(()=>{const P=__t.P,b=P.vt.filter(x=>x.k==='bird').pop();b.d=__t.dkOff(1);P.vtRem=null;__t.save();window.__said=[];__t.show('journey',{tab:1})});await p.waitForTimeout(3400);

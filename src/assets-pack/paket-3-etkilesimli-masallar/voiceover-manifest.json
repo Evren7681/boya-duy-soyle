@@ -1,0 +1,2162 @@
+[
+  {
+    "audio_id": "tale_01_apples_title",
+    "tale_id": "bobo_shares_apples",
+    "kind": "title",
+    "character": "narrator",
+    "tone": "sıcak, meraklı, neşeli masal tonu",
+    "tr_text": "Bobo’nun Kırmızı Elması",
+    "en_text": "Bobo Shares His Red Apple"
+  },
+  {
+    "audio_id": "tale_01_apples_p1_mini",
+    "tale_id": "bobo_shares_apples",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "sıcak, meraklı, neşeli masal tonu",
+    "tr_text": "Bobo ağaçta parlak bir elma gördü. Kırmızı elma!",
+    "en_text": "Bobo sees a red apple! Yum!"
+  },
+  {
+    "audio_id": "tale_01_apples_p1_big",
+    "tale_id": "bobo_shares_apples",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "sıcak, meraklı, neşeli masal tonu",
+    "tr_text": "Güneşli çayırda Bobo dalda kıpkırmızı bir elma buldu, tam ısıracaktı ki dostu geldi.",
+    "en_text": "In the sunny meadow, Bobo finds a bright red apple just as his friend arrives."
+  },
+  {
+    "audio_id": "tale_01_apples_p2_mini",
+    "tale_id": "bobo_shares_apples",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "sıcak, meraklı, neşeli masal tonu",
+    "tr_text": "İki arkadaş, bir elma! Ne yapalım?",
+    "en_text": "Two friends, one apple! What can we do?"
+  },
+  {
+    "audio_id": "tale_01_apples_p2_big",
+    "tale_id": "bobo_shares_apples",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "sıcak, meraklı, neşeli masal tonu",
+    "tr_text": "Sepette yalnızca bir elma vardı. Bobo gülümseyerek düşündü: Elmayı paylaşsak mı?",
+    "en_text": "There is only one apple in the basket. Bobo wonders: shall we share it together?"
+  },
+  {
+    "audio_id": "tale_01_apples_p3_mini",
+    "tale_id": "bobo_shares_apples",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "sıcak, meraklı, neşeli masal tonu",
+    "tr_text": "Elmayı paylaştılar! İkisi de çok mutlu!",
+    "en_text": "They share the apple! Both are happy!"
+  },
+  {
+    "audio_id": "tale_01_apples_p3_big",
+    "tale_id": "bobo_shares_apples",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "sıcak, meraklı, neşeli masal tonu",
+    "tr_text": "Elmayı ortadan bölüp paylaştılar; paylaşılan elma dünyadaki en tatlı elmaymış!",
+    "en_text": "They split the apple in two — a shared apple tastes twice as sweet!"
+  },
+  {
+    "audio_id": "tale_01_apples_hs_apple_tree",
+    "tale_id": "bobo_shares_apples",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Kıtır kıtır parlak bir elma sallandı!",
+    "en_text": "Red apple on the tree!"
+  },
+  {
+    "audio_id": "tale_01_apples_hs_picnic_mat",
+    "tale_id": "bobo_shares_apples",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Piknik örtüsü açıldı, herkese yer var!",
+    "en_text": "Let us sit together!"
+  },
+  {
+    "audio_id": "tale_01_apples_hs_meadow_sun",
+    "tale_id": "bobo_shares_apples",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Güneş sıcacık gülümsedi!",
+    "en_text": "Hello, warm sun!"
+  },
+  {
+    "audio_id": "tale_01_apples_ch_split",
+    "tale_id": "bobo_shares_apples",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Harika fikir! Paylaşınca neşe ikiye katlanır!",
+    "en_text": "Let us share! Sharing doubles our joy!"
+  },
+  {
+    "audio_id": "tale_01_apples_ch_pick_more",
+    "tale_id": "bobo_shares_apples",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Birlikte uzandık ve taptaze bir elma daha topladık!",
+    "en_text": "We reached together and picked another red apple!"
+  },
+  {
+    "audio_id": "tale_02_lion_mouse_title",
+    "tale_id": "lion_and_tiny_mouse",
+    "kind": "title",
+    "character": "narrator",
+    "tone": "yumuşak, güven verici, sevgi dolu",
+    "tr_text": "Aslan ile Minik Fare",
+    "en_text": "The Lion and the Tiny Mouse"
+  },
+  {
+    "audio_id": "tale_02_lion_mouse_p1_mini",
+    "tale_id": "lion_and_tiny_mouse",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "yumuşak, güven verici, sevgi dolu",
+    "tr_text": "Ormanda minik bir fare uyuyan aslanı gördü.",
+    "en_text": "A tiny mouse sees a big sleepy lion."
+  },
+  {
+    "audio_id": "tale_02_lion_mouse_p1_big",
+    "tale_id": "lion_and_tiny_mouse",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "yumuşak, güven verici, sevgi dolu",
+    "tr_text": "Fısıldayan ormanda minik fare yanlışlıkla koca aslanın patisine bastı ama aslan ona nazik davrandı.",
+    "en_text": "In the whispering forest, a tiny mouse wakes a big lion, and the lion is gentle and kind."
+  },
+  {
+    "audio_id": "tale_02_lion_mouse_p2_mini",
+    "tale_id": "lion_and_tiny_mouse",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "yumuşak, güven verici, sevgi dolu",
+    "tr_text": "Aslan dallara takıldı! Minik fare yardıma geldi.",
+    "en_text": "Oh no, twigs! The tiny mouse comes to help!"
+  },
+  {
+    "audio_id": "tale_02_lion_mouse_p2_big",
+    "tale_id": "lion_and_tiny_mouse",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "yumuşak, güven verici, sevgi dolu",
+    "tr_text": "Ertesi gün aslanın patisi sarmaşığa dolandı. Minik fare hiç korkmadan hemen yardıma koştu!",
+    "en_text": "The next day, vines tangle around the lion. The tiny mouse rushes right over to help!"
+  },
+  {
+    "audio_id": "tale_02_lion_mouse_p3_mini",
+    "tale_id": "lion_and_tiny_mouse",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "yumuşak, güven verici, sevgi dolu",
+    "tr_text": "Minik dostlar büyük işler başarır! Teşekkürler!",
+    "en_text": "Little friends can be big helpers! Thank you!"
+  },
+  {
+    "audio_id": "tale_02_lion_mouse_p3_big",
+    "tale_id": "lion_and_tiny_mouse",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "yumuşak, güven verici, sevgi dolu",
+    "tr_text": "Aslan kurtuldu ve minik fareye kocaman sarıldı: Küçücük bir dost bile kocaman bir kalp taşır.",
+    "en_text": "The lion is free and hugs the mouse: even the smallest friend has the biggest heart."
+  },
+  {
+    "audio_id": "tale_02_lion_mouse_hs_oak_hollow",
+    "tale_id": "lion_and_tiny_mouse",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Ağaç kovuğundan minik bıyıklar göründü!",
+    "en_text": "Peek-a-boo, little mouse!"
+  },
+  {
+    "audio_id": "tale_02_lion_mouse_hs_forest_lantern",
+    "tale_id": "lion_and_tiny_mouse",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Fener parladı, orman patikası aydınlandı!",
+    "en_text": "Warm golden light!"
+  },
+  {
+    "audio_id": "tale_02_lion_mouse_hs_mushroom_home",
+    "tale_id": "lion_and_tiny_mouse",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Mantar evin kapısından neşeli bir selam geldi!",
+    "en_text": "A cozy mushroom house!"
+  },
+  {
+    "audio_id": "tale_02_lion_mouse_ch_untangle",
+    "tale_id": "lion_and_tiny_mouse",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Yavaşça ve sevgiyle çözdük! Harika yardımcısın!",
+    "en_text": "We untangled it gently! You are a great helper!"
+  },
+  {
+    "audio_id": "tale_02_lion_mouse_ch_call_friend",
+    "tale_id": "lion_and_tiny_mouse",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Birlikte çekince sarmaşık hemen açıldı!",
+    "en_text": "Together we are even stronger!"
+  },
+  {
+    "audio_id": "tale_03_scarf_title",
+    "tale_id": "lost_blue_scarf",
+    "kind": "title",
+    "character": "narrator",
+    "tone": "şefkatli, dinleyen, sakin",
+    "tr_text": "Kayıp Mavi Atkı",
+    "en_text": "The Lost Blue Scarf"
+  },
+  {
+    "audio_id": "tale_03_scarf_p1_mini",
+    "tale_id": "lost_blue_scarf",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "şefkatli, dinleyen, sakin",
+    "tr_text": "Küçük kirpi üzgün. Mavi atkısı kaybolmuş!",
+    "en_text": "Little hedgehog is sad. Where is the blue scarf?"
+  },
+  {
+    "audio_id": "tale_03_scarf_p1_big",
+    "tale_id": "lost_blue_scarf",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "şefkatli, dinleyen, sakin",
+    "tr_text": "Kasaba meydanında rüzgâr esince küçük kirpinin en sevdiği mavi atkısı uçup gitmiş.",
+    "en_text": "A playful breeze carried away little hedgehog’s favorite blue scarf in the village square."
+  },
+  {
+    "audio_id": "tale_03_scarf_p2_mini",
+    "tale_id": "lost_blue_scarf",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "şefkatli, dinleyen, sakin",
+    "tr_text": "Bobo kirpiye sarıldı: Birlikte bulacağız!",
+    "en_text": "Bobo hugs him: We will find it together!"
+  },
+  {
+    "audio_id": "tale_03_scarf_p2_big",
+    "tale_id": "lost_blue_scarf",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "şefkatli, dinleyen, sakin",
+    "tr_text": "Bobo önce kirpinin üzüntüsünü dinledi, sonra elinden tuttu: Üzülme, her yere birlikte bakalım.",
+    "en_text": "Bobo listens with care and holds his paw: Do not worry, we will search together."
+  },
+  {
+    "audio_id": "tale_03_scarf_p3_mini",
+    "tale_id": "lost_blue_scarf",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "şefkatli, dinleyen, sakin",
+    "tr_text": "İşte mavi atkı! Kirpi yeniden gülümsedi!",
+    "en_text": "Here is the blue scarf! Hedgehog smiles again!"
+  },
+  {
+    "audio_id": "tale_03_scarf_p3_big",
+    "tale_id": "lost_blue_scarf",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "şefkatli, dinleyen, sakin",
+    "tr_text": "Mavi atkıyı bayrak ipinde sallanırken buldular! Kirpi sıcacık gülümsedi.",
+    "en_text": "They spot the blue scarf dancing on the bunting! Hedgehog smiles a warm smile."
+  },
+  {
+    "audio_id": "tale_03_scarf_hs_flags",
+    "tale_id": "lost_blue_scarf",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Bayrakların arasında yumuşacık mavi atkı sallanıyor!",
+    "en_text": "Blue scarf in the wind!"
+  },
+  {
+    "audio_id": "tale_03_scarf_hs_cottage",
+    "tale_id": "lost_blue_scarf",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Pencereden sıcak bir gülümseme uzandı!",
+    "en_text": "Knock knock on the door!"
+  },
+  {
+    "audio_id": "tale_03_scarf_hs_rainbow_arc",
+    "tale_id": "lost_blue_scarf",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Gökkuşağı renkleriyle meydanı ısıttı!",
+    "en_text": "Look at the bright rainbow!"
+  },
+  {
+    "audio_id": "tale_03_scarf_ch_hug_first",
+    "tale_id": "lost_blue_scarf",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Sarılmak üzüntüyü hemen küçülttü!",
+    "en_text": "A warm hug makes sad feelings smaller!"
+  },
+  {
+    "audio_id": "tale_03_scarf_ch_lend_scarf",
+    "tale_id": "lost_blue_scarf",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Ne düşünceli bir kalp! Kirpi hemen ısındı!",
+    "en_text": "How thoughtful! Hedgehog feels warm now!"
+  },
+  {
+    "audio_id": "tale_04_bridges_title",
+    "tale_id": "two_little_bridges",
+    "kind": "title",
+    "character": "narrator",
+    "tone": "ritmik, enerjik, iş birliği coşkulu",
+    "tr_text": "İki Küçük Köprü",
+    "en_text": "Two Little Bridges"
+  },
+  {
+    "audio_id": "tale_04_bridges_p1_mini",
+    "tale_id": "two_little_bridges",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "ritmik, enerjik, iş birliği coşkulu",
+    "tr_text": "Koyun karşı kıyısında minik fener bekliyor.",
+    "en_text": "The little lighthouse waits across the cove."
+  },
+  {
+    "audio_id": "tale_04_bridges_p1_big",
+    "tale_id": "two_little_bridges",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "ritmik, enerjik, iş birliği coşkulu",
+    "tr_text": "Bobo ve dostları karşı adadaki deniz fenerine boya kalemleri götürmek istedi ama dalgalar yüksekti.",
+    "en_text": "Bobo and friends want to bring crayons to the lighthouse island, but the waves are splashing."
+  },
+  {
+    "audio_id": "tale_04_bridges_p2_mini",
+    "tale_id": "two_little_bridges",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "ritmik, enerjik, iş birliği coşkulu",
+    "tr_text": "Tek başımıza zor, ama birlikte kolay!",
+    "en_text": "Hard alone, easy together!"
+  },
+  {
+    "audio_id": "tale_04_bridges_p2_big",
+    "tale_id": "two_little_bridges",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "ritmik, enerjik, iş birliği coşkulu",
+    "tr_text": "Biri yelkeni tuttu, biri haritaya baktı, biri de kürekleri ritimle çekti: Bir, iki, üç!",
+    "en_text": "One holds the sail, one reads the map, one rows in rhythm: One, two, three!"
+  },
+  {
+    "audio_id": "tale_04_bridges_p3_mini",
+    "tale_id": "two_little_bridges",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "ritmik, enerjik, iş birliği coşkulu",
+    "tr_text": "Başardık! Deniz feneri ışıl ışıl yandı!",
+    "en_text": "We did it! The lighthouse shines bright!"
+  },
+  {
+    "audio_id": "tale_04_bridges_p3_big",
+    "tale_id": "two_little_bridges",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "ritmik, enerjik, iş birliği coşkulu",
+    "tr_text": "El ele çalışınca adaya güvenle ulaştılar ve deniz feneri gökyüzüne altın ışık saçtı!",
+    "en_text": "Working as a team, they reach the island safely and the lighthouse glows gold!"
+  },
+  {
+    "audio_id": "tale_04_bridges_hs_lighthouse",
+    "tale_id": "two_little_bridges",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Deniz feneri sarı ışığıyla göz kırptı!",
+    "en_text": "Shine, little lighthouse!"
+  },
+  {
+    "audio_id": "tale_04_bridges_hs_sea_star",
+    "tale_id": "two_little_bridges",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Kumdaki deniz yıldızı neşeyle selam verdi!",
+    "en_text": "Hello, orange starfish!"
+  },
+  {
+    "audio_id": "tale_04_bridges_hs_waves",
+    "tale_id": "two_little_bridges",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Mavi dalgalar şarkı gibi şırıldadı!",
+    "en_text": "Splash, splash, blue water!"
+  },
+  {
+    "audio_id": "tale_04_bridges_ch_sail_team",
+    "tale_id": "two_little_bridges",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Rüzgâr yelkenimizi doldurdu, uçuyoruz!",
+    "en_text": "The breeze fills our sail! Teamwork rocks!"
+  },
+  {
+    "audio_id": "tale_04_bridges_ch_row_song",
+    "tale_id": "two_little_bridges",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Bir, iki, çek! Şarkıyla yol hemencecik bitti!",
+    "en_text": "Row, row, row together! That was fun!"
+  },
+  {
+    "audio_id": "tale_05_picnic_title",
+    "tale_id": "picnic_for_everyone",
+    "kind": "title",
+    "character": "narrator",
+    "tone": "neşeli, davetkâr, sıcak",
+    "tr_text": "Herkese Yeten Piknik",
+    "en_text": "A Picnic for Everyone"
+  },
+  {
+    "audio_id": "tale_05_picnic_p1_mini",
+    "tale_id": "picnic_for_everyone",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "neşeli, davetkâr, sıcak",
+    "tr_text": "Bobo çayıra büyük bir piknik örtüsü serdi.",
+    "en_text": "Bobo spreads a big picnic blanket."
+  },
+  {
+    "audio_id": "tale_05_picnic_p1_big",
+    "tale_id": "picnic_for_everyone",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "neşeli, davetkâr, sıcak",
+    "tr_text": "Bobo rengârenk piknik örtüsünü serdi; sepetinde çıtır havuçlar, elmalar ve limonata vardı.",
+    "en_text": "Bobo lays out a colorful blanket with crunchy carrots, sweet apples, and cool lemonade."
+  },
+  {
+    "audio_id": "tale_05_picnic_p2_mini",
+    "tale_id": "picnic_for_everyone",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "neşeli, davetkâr, sıcak",
+    "tr_text": "Kuşlar, tavşan ve arkadaşlarımız geldi! Hoş geldiniz!",
+    "en_text": "Birds and friends arrive! Welcome!"
+  },
+  {
+    "audio_id": "tale_05_picnic_p2_big",
+    "tale_id": "picnic_for_everyone",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "neşeli, davetkâr, sıcak",
+    "tr_text": "Her gelen arkadaş kendi küçük hediyesini ortaya koyunca sofra kocaman bir şölene dönüştü.",
+    "en_text": "Every friend places a small treat in the middle until the blanket becomes a grand feast."
+  },
+  {
+    "audio_id": "tale_05_picnic_p3_mini",
+    "tale_id": "picnic_for_everyone",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "neşeli, davetkâr, sıcak",
+    "tr_text": "Herkes doydu, herkes güldü! Ne güzel bir gün!",
+    "en_text": "Everyone is happy! What a lovely day!"
+  },
+  {
+    "audio_id": "tale_05_picnic_p3_big",
+    "tale_id": "picnic_for_everyone",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "neşeli, davetkâr, sıcak",
+    "tr_text": "Gönülden paylaşınca küçük bir sepet bile bütün kasabaya yetermiş!",
+    "en_text": "When we give from the heart, even one small basket is enough for everyone!"
+  },
+  {
+    "audio_id": "tale_05_picnic_hs_flowers",
+    "tale_id": "picnic_for_everyone",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Papatyalar ve gelincikler mis gibi koktu!",
+    "en_text": "Pretty meadow flowers!"
+  },
+  {
+    "audio_id": "tale_05_picnic_hs_blanket",
+    "tale_id": "picnic_for_everyone",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Örtüde herkes için yumuşak bir yer açıldı!",
+    "en_text": "Come and join us!"
+  },
+  {
+    "audio_id": "tale_05_picnic_hs_clouds",
+    "tale_id": "picnic_for_everyone",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Pamuk bulut gökyüzünde tavşana benzedi!",
+    "en_text": "Fluffy white cloud!"
+  },
+  {
+    "audio_id": "tale_05_picnic_ch_bird_crumbs",
+    "tale_id": "picnic_for_everyone",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Cik cik! Kuşlar sevinçle şarkı söyledi!",
+    "en_text": "Tweet tweet! The birds sing thank you!"
+  },
+  {
+    "audio_id": "tale_05_picnic_ch_thank_song",
+    "tale_id": "picnic_for_everyone",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Şak şak şak! Herkes birbirine teşekkür etti!",
+    "en_text": "Clap, clap! Thank you, friends!"
+  },
+  {
+    "audio_id": "tale_06_rainbow_wall_title",
+    "tale_id": "rainbow_wall_studio",
+    "kind": "title",
+    "character": "narrator",
+    "tone": "cesaretlendirici, sıcak, gururlu",
+    "tr_text": "Gökkuşağı Duvarı",
+    "en_text": "The Rainbow Wall"
+  },
+  {
+    "audio_id": "tale_06_rainbow_wall_p1_mini",
+    "tale_id": "rainbow_wall_studio",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "cesaretlendirici, sıcak, gururlu",
+    "tr_text": "Bobo büyük duvara gökkuşağı çizmek istedi.",
+    "en_text": "Bobo wants to paint a big rainbow."
+  },
+  {
+    "audio_id": "tale_06_rainbow_wall_p1_big",
+    "tale_id": "rainbow_wall_studio",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "cesaretlendirici, sıcak, gururlu",
+    "tr_text": "Bobo kasaba duvarına kocaman bir gökkuşağı boyamak istedi ama ilk çizgisi biraz yamuk oldu.",
+    "en_text": "Bobo wants to paint a giant rainbow on the village wall, but his first line turns wiggly."
+  },
+  {
+    "audio_id": "tale_06_rainbow_wall_p2_mini",
+    "tale_id": "rainbow_wall_studio",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "cesaretlendirici, sıcak, gururlu",
+    "tr_text": "Olsun! Denemek çok güzel! Bir daha çizelim!",
+    "en_text": "That is okay! Let us try again!"
+  },
+  {
+    "audio_id": "tale_06_rainbow_wall_p2_big",
+    "tale_id": "rainbow_wall_studio",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "cesaretlendirici, sıcak, gururlu",
+    "tr_text": "Bobo derin bir nefes aldı: Hata yapınca vazgeçmem, yamuk çizgiyi de kelebek yoluna çeviririm!",
+    "en_text": "Bobo takes a calm breath: Mistakes help us learn — I can turn a wiggly line into a butterfly path!"
+  },
+  {
+    "audio_id": "tale_06_rainbow_wall_p3_mini",
+    "tale_id": "rainbow_wall_studio",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "cesaretlendirici, sıcak, gururlu",
+    "tr_text": "Yaşasın! Harika bir gökkuşağı oldu!",
+    "en_text": "Hooray! What a wonderful rainbow!"
+  },
+  {
+    "audio_id": "tale_06_rainbow_wall_p3_big",
+    "tale_id": "rainbow_wall_studio",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "cesaretlendirici, sıcak, gururlu",
+    "tr_text": "Sabırla boyamaya devam edince bütün kasabanın hayran kaldığı bir gökkuşağı ortaya çıktı!",
+    "en_text": "By keeping at it with patience, Bobo creates a rainbow the whole village cheers for!"
+  },
+  {
+    "audio_id": "tale_06_rainbow_wall_hs_wall_canvas",
+    "tale_id": "rainbow_wall_studio",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Duvara sıcacık sarı ve mercan rengi eklendi!",
+    "en_text": "Paint a bright stripe!"
+  },
+  {
+    "audio_id": "tale_06_rainbow_wall_hs_rainbow_sky",
+    "tale_id": "rainbow_wall_studio",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Tüm renkler sırayla parıldadı!",
+    "en_text": "Red, yellow, green, blue!"
+  },
+  {
+    "audio_id": "tale_06_rainbow_wall_hs_studio_roof",
+    "tale_id": "rainbow_wall_studio",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Fırçalar neşeyle dans etmeye başladı!",
+    "en_text": "Paint brushes are ready!"
+  },
+  {
+    "audio_id": "tale_06_rainbow_wall_ch_keep_trying",
+    "tale_id": "rainbow_wall_studio",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Her denemede fırçamız daha da ustalaşıyor!",
+    "en_text": "Every try makes us stronger artists!"
+  },
+  {
+    "audio_id": "tale_06_rainbow_wall_ch_add_sparkles",
+    "tale_id": "rainbow_wall_studio",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Işıl ışıl yıldızlar resmi sihirli yaptı!",
+    "en_text": "Golden stars make the painting magical!"
+  },
+  {
+    "audio_id": "tale_07_seed_title",
+    "tale_id": "tiny_seed_waits",
+    "kind": "title",
+    "character": "narrator",
+    "tone": "sakin, merhametli, doğa ritminde",
+    "tr_text": "Bekleyen Minik Tohum",
+    "en_text": "The Patient Little Seed"
+  },
+  {
+    "audio_id": "tale_07_seed_p1_mini",
+    "tale_id": "tiny_seed_waits",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "sakin, merhametli, doğa ritminde",
+    "tr_text": "Bobo toprağa minik bir tohum ekti. Su verdi.",
+    "en_text": "Bobo plants a tiny seed. Splash, splash!"
+  },
+  {
+    "audio_id": "tale_07_seed_p1_big",
+    "tale_id": "tiny_seed_waits",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "sakin, merhametli, doğa ritminde",
+    "tr_text": "Bobo toprağa küçücük bir ayçiçeği tohumu ekti ve her sabah hemen açmasını bekledi.",
+    "en_text": "Bobo plants a tiny sunflower seed and checks every morning hoping it will bloom right away."
+  },
+  {
+    "audio_id": "tale_07_seed_p2_mini",
+    "tale_id": "tiny_seed_waits",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "sakin, merhametli, doğa ritminde",
+    "tr_text": "Henüz çıkmadı… Biraz daha sabır, minik tohum!",
+    "en_text": "Not yet… Wait with patience, little seed!"
+  },
+  {
+    "audio_id": "tale_07_seed_p2_big",
+    "tale_id": "tiny_seed_waits",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "sakin, merhametli, doğa ritminde",
+    "tr_text": "Toprağın altında tohum köklerini uzatıyordu. Bobo ona her gün su ve tatlı sözler verdi.",
+    "en_text": "Under the soil, the seed was busy growing roots. Bobo gave it water and kind words each day."
+  },
+  {
+    "audio_id": "tale_07_seed_p3_mini",
+    "tale_id": "tiny_seed_waits",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "sakin, merhametli, doğa ritminde",
+    "tr_text": "Bak! Kocaman sarı bir çiçek açtı!",
+    "en_text": "Look! A big yellow flower bloomed!"
+  },
+  {
+    "audio_id": "tale_07_seed_p3_big",
+    "tale_id": "tiny_seed_waits",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "sakin, merhametli, doğa ritminde",
+    "tr_text": "Bir sabah güneşle birlikte upuzun, sapsarı bir ayçiçeği açtı: Sabırla büyüyen her şey çok güzeldir!",
+    "en_text": "One sunny morning, a tall golden sunflower blooms: good things grow with patience!"
+  },
+  {
+    "audio_id": "tale_07_seed_hs_sun_rays",
+    "tale_id": "tiny_seed_waits",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Sıcacık güneş ışınları toprağı okşadı!",
+    "en_text": "Warm sunshine helps it grow!"
+  },
+  {
+    "audio_id": "tale_07_seed_hs_garden_soil",
+    "tale_id": "tiny_seed_waits",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Topraktan minicik yeşil bir filiz başını uzattı!",
+    "en_text": "Grow, little seed, grow!"
+  },
+  {
+    "audio_id": "tale_07_seed_hs_tree_shade",
+    "tale_id": "tiny_seed_waits",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Yapraklar rüzgârda alkış tutar gibi hışırdadı!",
+    "en_text": "Green leaves rustle softly!"
+  },
+  {
+    "audio_id": "tale_07_seed_ch_water_gently",
+    "tale_id": "tiny_seed_waits",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Şırıl şırıl! Minik tohum çok mutlu oldu!",
+    "en_text": "Splash, splash! The little seed loves water!"
+  },
+  {
+    "audio_id": "tale_07_seed_ch_sing_grow",
+    "tale_id": "tiny_seed_waits",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Tatlı sesini duyan filiz güneşle birlikte uzadı!",
+    "en_text": "The little sprout stretches toward the sun!"
+  },
+  {
+    "audio_id": "tale_08_boat_title",
+    "tale_id": "brave_little_boat",
+    "kind": "title",
+    "character": "narrator",
+    "tone": "cesur, neşeli, güven dolu",
+    "tr_text": "Cesur Küçük Yelkenli",
+    "en_text": "The Brave Little Sailboat"
+  },
+  {
+    "audio_id": "tale_08_boat_p1_mini",
+    "tale_id": "brave_little_boat",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "cesur, neşeli, güven dolu",
+    "tr_text": "Küçük yelkenli ilk kez mavi denize açılıyor!",
+    "en_text": "The little boat sails on the blue sea!"
+  },
+  {
+    "audio_id": "tale_08_boat_p1_big",
+    "tale_id": "brave_little_boat",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "cesur, neşeli, güven dolu",
+    "tr_text": "Küçük yelkenli kıyıdan ilk kez ayrılacağı için biraz heyecanlıydı; dalgalar gözüne büyük göründü.",
+    "en_text": "The little sailboat feels butterflies before its first voyage; the waves look big at first."
+  },
+  {
+    "audio_id": "tale_08_boat_p2_mini",
+    "tale_id": "brave_little_boat",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "cesur, neşeli, güven dolu",
+    "tr_text": "Derin nefes al! Yapabilirsin küçük yelkenli!",
+    "en_text": "Take a deep breath! You can do it!"
+  },
+  {
+    "audio_id": "tale_08_boat_p2_big",
+    "tale_id": "brave_little_boat",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "cesur, neşeli, güven dolu",
+    "tr_text": "Bobo fener ışığını gösterdi: Korkmak çok normal, adım adım ilerleyince deniz dostumuz olur!",
+    "en_text": "Bobo points to the lighthouse: Feeling shy is okay — one gentle wave at a time!"
+  },
+  {
+    "audio_id": "tale_08_boat_p3_mini",
+    "tale_id": "brave_little_boat",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "cesur, neşeli, güven dolu",
+    "tr_text": "Yelkenli süzüldü! Çok cesursun!",
+    "en_text": "The boat glides smoothly! So brave!"
+  },
+  {
+    "audio_id": "tale_08_boat_p3_big",
+    "tale_id": "brave_little_boat",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "cesur, neşeli, güven dolu",
+    "tr_text": "Küçük yelkenli rüzgârla dans ederek koyu dolaştı ve gururla kıyıya selam verdi!",
+    "en_text": "The little sailboat dances with the breeze across the cove and waves proudly!"
+  },
+  {
+    "audio_id": "tale_08_boat_hs_cove_sun",
+    "tale_id": "brave_little_boat",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Denizin üstünde altın pırıltılar dans etti!",
+    "en_text": "Bright sun over the sea!"
+  },
+  {
+    "audio_id": "tale_08_boat_hs_lighthouse_beam",
+    "tale_id": "brave_little_boat",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Fener ışığı güvenli yolu gösterdi!",
+    "en_text": "Follow the gentle light!"
+  },
+  {
+    "audio_id": "tale_08_boat_hs_sea_breeze",
+    "tale_id": "brave_little_boat",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Yumuşacık meltem yelkeni şişirdi!",
+    "en_text": "Whoosh goes the wind!"
+  },
+  {
+    "audio_id": "tale_08_boat_ch_deep_breath",
+    "tale_id": "brave_little_boat",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Huuuh… Kalbimiz sakinleşti, artık hazırız!",
+    "en_text": "Breathe in, breathe out… Now we feel brave!"
+  },
+  {
+    "audio_id": "tale_08_boat_ch_wave_fish",
+    "tale_id": "brave_little_boat",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Küçük balıklar teknemizin yanında neşeyle yüzdü!",
+    "en_text": "Little fish swim right beside our boat!"
+  },
+  {
+    "audio_id": "tale_09_acorn_title",
+    "tale_id": "honest_acorn",
+    "kind": "title",
+    "character": "narrator",
+    "tone": "içten, sıcak, güven veren",
+    "tr_text": "Dürüst Palamut",
+    "en_text": "The Honest Acorn"
+  },
+  {
+    "audio_id": "tale_09_acorn_p1_mini",
+    "tale_id": "honest_acorn",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "içten, sıcak, güven veren",
+    "tr_text": "Eyvah! Sincabın palamut sepeti devrildi!",
+    "en_text": "Oops! The acorn basket tipped over!"
+  },
+  {
+    "audio_id": "tale_09_acorn_p1_big",
+    "tale_id": "honest_acorn",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "içten, sıcak, güven veren",
+    "tr_text": "Ormanda top oynarken Bobo’nun topu yanlışlıkla sincabın özenle topladığı palamut sepetini devirdi.",
+    "en_text": "While playing ball in the forest, Bobo accidentally tips over the squirrel’s acorn basket."
+  },
+  {
+    "audio_id": "tale_09_acorn_p2_mini",
+    "tale_id": "honest_acorn",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "içten, sıcak, güven veren",
+    "tr_text": "Doğruyu söyleyelim ve birlikte toplayalım!",
+    "en_text": "Let us tell the truth and pick them up!"
+  },
+  {
+    "audio_id": "tale_09_acorn_p2_big",
+    "tale_id": "honest_acorn",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "içten, sıcak, güven veren",
+    "tr_text": "Bobo saklanmak yerine sincabın yanına gitti: Özür dilerim, topum çarptı. Hepsini birlikte toplayalım!",
+    "en_text": "Instead of hiding, Bobo tells the truth: I am sorry, my ball bumped it. Let me help!"
+  },
+  {
+    "audio_id": "tale_09_acorn_p3_mini",
+    "tale_id": "honest_acorn",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "içten, sıcak, güven veren",
+    "tr_text": "Doğruyu söylemek çok cesurca! Teşekkürler!",
+    "en_text": "Telling the truth is so brave! Thank you!"
+  },
+  {
+    "audio_id": "tale_09_acorn_p3_big",
+    "tale_id": "honest_acorn",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "içten, sıcak, güven veren",
+    "tr_text": "Sincap gülümseyip Bobo’ya sarıldı: Doğruyu söylediğin için sana daha da çok güveniyorum!",
+    "en_text": "Squirrel smiles and hugs Bobo: Telling the truth makes our friendship even stronger!"
+  },
+  {
+    "audio_id": "tale_09_acorn_hs_acorn_trail",
+    "tale_id": "honest_acorn",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Yuvarlanan palamutlar sepete neşeyle zıpladı!",
+    "en_text": "One, two, three acorns!"
+  },
+  {
+    "audio_id": "tale_09_acorn_hs_big_oak",
+    "tale_id": "honest_acorn",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Meşe ağacı yapraklarını gururla salladı!",
+    "en_text": "Tall oak tree!"
+  },
+  {
+    "audio_id": "tale_09_acorn_hs_mushroom_door",
+    "tale_id": "honest_acorn",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Sincap gülümseyerek kapıyı açtı!",
+    "en_text": "I am sorry, my friend!"
+  },
+  {
+    "audio_id": "tale_09_acorn_ch_say_sorry",
+    "tale_id": "honest_acorn",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Dürüst olmak en büyük cesarettir! Harikasın!",
+    "en_text": "Being honest is the bravest choice!"
+  },
+  {
+    "audio_id": "tale_09_acorn_ch_collect_fast",
+    "tale_id": "honest_acorn",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Sepet eskisinden bile dolu oldu!",
+    "en_text": "The basket is even fuller than before!"
+  },
+  {
+    "audio_id": "tale_10_rocket_title",
+    "tale_id": "rocket_to_kindness_star",
+    "kind": "title",
+    "character": "narrator",
+    "tone": "heyecanlı, hayal gücü yüksek, neşeli",
+    "tr_text": "İyilik Yıldızına Yolculuk",
+    "en_text": "Rocket to the Kindness Star"
+  },
+  {
+    "audio_id": "tale_10_rocket_p1_mini",
+    "tale_id": "rocket_to_kindness_star",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "heyecanlı, hayal gücü yüksek, neşeli",
+    "tr_text": "Bobo teleskoptan parlak bir yıldız gördü!",
+    "en_text": "Bobo sees a shiny star through the telescope!"
+  },
+  {
+    "audio_id": "tale_10_rocket_p1_big",
+    "tale_id": "rocket_to_kindness_star",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "heyecanlı, hayal gücü yüksek, neşeli",
+    "tr_text": "Bulut gözlemevinde Bobo gökyüzünde altın gibi parlayan İyilik Yıldızını keşfetti.",
+    "en_text": "At the cloud observatory, Bobo spots the glowing Kindness Star twinkling in the sky."
+  },
+  {
+    "audio_id": "tale_10_rocket_p2_mini",
+    "tale_id": "rocket_to_kindness_star",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "heyecanlı, hayal gücü yüksek, neşeli",
+    "tr_text": "Üç, iki, bir… Havalanıyoruz! Vuuu!",
+    "en_text": "Three, two, one… Blast off! Zoom!"
+  },
+  {
+    "audio_id": "tale_10_rocket_p2_big",
+    "tale_id": "rocket_to_kindness_star",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "heyecanlı, hayal gücü yüksek, neşeli",
+    "tr_text": "Bobo ve senin boyadığın uzay dostu bulutların arasından süzülerek yıldızlara merhaba dedi!",
+    "en_text": "Bobo and your painted space friend zoom softly through the clouds to wave at the stars!"
+  },
+  {
+    "audio_id": "tale_10_rocket_p3_mini",
+    "tale_id": "rocket_to_kindness_star",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "heyecanlı, hayal gücü yüksek, neşeli",
+    "tr_text": "Yıldız parladı! Merak etmek çok eğlenceli!",
+    "en_text": "The star shines! Exploring is so much fun!"
+  },
+  {
+    "audio_id": "tale_10_rocket_p3_big",
+    "tale_id": "rocket_to_kindness_star",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "heyecanlı, hayal gücü yüksek, neşeli",
+    "tr_text": "İyilik Yıldızı onlara bir sır fısıldadı: Ne zaman yeni bir şey merak etsen gökyüzünde yeni bir ışık yanar!",
+    "en_text": "The Kindness Star whispers: Every curious question lights up a brand-new star!"
+  },
+  {
+    "audio_id": "tale_10_rocket_hs_telescope",
+    "tale_id": "rocket_to_kindness_star",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Teleskopta kıpır kıpır yıldızlar parladı!",
+    "en_text": "Look through the telescope!"
+  },
+  {
+    "audio_id": "tale_10_rocket_hs_crescent",
+    "tale_id": "rocket_to_kindness_star",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Hilal ay yumuşacık göz kırptı!",
+    "en_text": "Hello, smiling moon!"
+  },
+  {
+    "audio_id": "tale_10_rocket_hs_fluffy_cloud",
+    "tale_id": "rocket_to_kindness_star",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Bulutlar pamuk yastık gibi kabardı!",
+    "en_text": "Soft fluffy clouds!"
+  },
+  {
+    "audio_id": "tale_10_rocket_ch_count_stars",
+    "tale_id": "rocket_to_kindness_star",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "One, two, three, four, five! Parıl parıl yıldızlar!",
+    "en_text": "One, two, three, four, five shining stars!"
+  },
+  {
+    "audio_id": "tale_10_rocket_ch_send_wave",
+    "tale_id": "rocket_to_kindness_star",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Merhaba güzel dünyamız! Evimiz çok güzel görünüyor!",
+    "en_text": "Hello, beautiful Earth down below!"
+  },
+  {
+    "audio_id": "tale_11_thankyou_title",
+    "tale_id": "thank_you_garden",
+    "kind": "title",
+    "character": "narrator",
+    "tone": "nazik, yumuşak, gülümseyen",
+    "tr_text": "Teşekkür Bahçesi",
+    "en_text": "The Thank-You Garden"
+  },
+  {
+    "audio_id": "tale_11_thankyou_p1_mini",
+    "tale_id": "thank_you_garden",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "nazik, yumuşak, gülümseyen",
+    "tr_text": "Bobo çiçeğe dedi ki: Teşekkür ederim!",
+    "en_text": "Bobo says: Thank you, little flower!"
+  },
+  {
+    "audio_id": "tale_11_thankyou_p1_big",
+    "tale_id": "thank_you_garden",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "nazik, yumuşak, gülümseyen",
+    "tr_text": "Bu sihirli bahçede ne zaman “Lütfen” ya da “Teşekkür ederim” desen yeni bir çiçek açarmış.",
+    "en_text": "In this magic garden, whenever someone says “Please” or “Thank you”, a brand-new flower blooms."
+  },
+  {
+    "audio_id": "tale_11_thankyou_p2_mini",
+    "tale_id": "thank_you_garden",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "nazik, yumuşak, gülümseyen",
+    "tr_text": "Lütfen güneş, ısıt bizi! Teşekkürler!",
+    "en_text": "Please shine, sun! Thank you!"
+  },
+  {
+    "audio_id": "tale_11_thankyou_p2_big",
+    "tale_id": "thank_you_garden",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "nazik, yumuşak, gülümseyen",
+    "tr_text": "Bobo güneşe, yağmura, kuşlara ve arkadaşlarına tek tek teşekkür edince bahçe renk cümbüşüne döndü!",
+    "en_text": "Bobo thanks the sun, the rain, the birds, and his friends — and the whole meadow bursts with color!"
+  },
+  {
+    "audio_id": "tale_11_thankyou_p3_mini",
+    "tale_id": "thank_you_garden",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "nazik, yumuşak, gülümseyen",
+    "tr_text": "Güzel sözler kalpleri çiçek gibi açar!",
+    "en_text": "Kind words bloom like flowers!"
+  },
+  {
+    "audio_id": "tale_11_thankyou_p3_big",
+    "tale_id": "thank_you_garden",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "nazik, yumuşak, gülümseyen",
+    "tr_text": "Nazik sözler hem söyleyenin hem duyanın kalbini sıcacık yapar!",
+    "en_text": "Polite and kind words make every heart feel warm and sunny!"
+  },
+  {
+    "audio_id": "tale_11_thankyou_hs_pink_flower",
+    "tale_id": "thank_you_garden",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Pembe çiçek yapraklarını neşeyle açtı!",
+    "en_text": "Thank you so much!"
+  },
+  {
+    "audio_id": "tale_11_thankyou_hs_apple_bough",
+    "tale_id": "thank_you_garden",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Ağaç nazikçe bir elma uzattı!",
+    "en_text": "Please share an apple!"
+  },
+  {
+    "audio_id": "tale_11_thankyou_hs_warm_sun",
+    "tale_id": "thank_you_garden",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Güneş sıcacık ışınlarıyla gülümsedi!",
+    "en_text": "Thank you, sunny sky!"
+  },
+  {
+    "audio_id": "tale_11_thankyou_ch_say_thanks",
+    "tale_id": "thank_you_garden",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Thank you! Bak, üç yeni çiçek birden açtı!",
+    "en_text": "Thank you! Look, three new flowers bloomed!"
+  },
+  {
+    "audio_id": "tale_11_thankyou_ch_give_flower",
+    "tale_id": "thank_you_garden",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Ne nazik bir hediye! Herkesin yüzü güldü!",
+    "en_text": "What a kind gift! Everyone is smiling!"
+  },
+  {
+    "audio_id": "tale_12_tidy_title",
+    "tale_id": "tidy_treehouse",
+    "kind": "title",
+    "character": "narrator",
+    "tone": "ritmik, oyunlaştırıcı, destekleyici",
+    "tr_text": "Düzenli Ağaç Ev",
+    "en_text": "The Tidy Treehouse"
+  },
+  {
+    "audio_id": "tale_12_tidy_p1_mini",
+    "tale_id": "tidy_treehouse",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "ritmik, oyunlaştırıcı, destekleyici",
+    "tr_text": "Oyun bitti, boyalar ve bloklar her yerde!",
+    "en_text": "Playtime is done! Toys are everywhere!"
+  },
+  {
+    "audio_id": "tale_12_tidy_p1_big",
+    "tale_id": "tidy_treehouse",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "ritmik, oyunlaştırıcı, destekleyici",
+    "tr_text": "Bobo harika oyunlar oynadı ama yerde boya kalemleri, kitaplar ve bloklar karışık duruyordu.",
+    "en_text": "Bobo had a blast playing, and now crayons, books, and blocks are scattered across the floor."
+  },
+  {
+    "audio_id": "tale_12_tidy_p2_mini",
+    "tale_id": "tidy_treehouse",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "ritmik, oyunlaştırıcı, destekleyici",
+    "tr_text": "Toplama oyunu! Renkleri kutusuna koyalım!",
+    "en_text": "Clean-up game! Put toys in the box!"
+  },
+  {
+    "audio_id": "tale_12_tidy_p2_big",
+    "tale_id": "tidy_treehouse",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "ritmik, oyunlaştırıcı, destekleyici",
+    "tr_text": "Bobo toplamayı eğlenceli bir oyuna çevirdi: Önce kırmızılar sepete, sonra kitaplar rafa!",
+    "en_text": "Bobo turns tidying into a game: red crayons in the cup, picture books back on the shelf!"
+  },
+  {
+    "audio_id": "tale_12_tidy_p3_mini",
+    "tale_id": "tidy_treehouse",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "ritmik, oyunlaştırıcı, destekleyici",
+    "tr_text": "Tertemiz oldu! Yarın hemen bulabiliriz!",
+    "en_text": "All tidy! Ready for tomorrow!"
+  },
+  {
+    "audio_id": "tale_12_tidy_p3_big",
+    "tale_id": "tidy_treehouse",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "ritmik, oyunlaştırıcı, destekleyici",
+    "tr_text": "Oda pırıl pırıl olunca Bobo kendini çok büyümüş ve gururlu hissetti!",
+    "en_text": "With everything in its cozy spot, Bobo feels proud and ready for tomorrow’s play!"
+  },
+  {
+    "audio_id": "tale_12_tidy_hs_art_house",
+    "tale_id": "tidy_treehouse",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Tüm pastel kalemler düzenli sıraya girdi!",
+    "en_text": "Crayons go in the cup!"
+  },
+  {
+    "audio_id": "tale_12_tidy_hs_book_window",
+    "tale_id": "tidy_treehouse",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Masal kitapları rafa yerleşti!",
+    "en_text": "Books go on the shelf!"
+  },
+  {
+    "audio_id": "tale_12_tidy_hs_square_floor",
+    "tale_id": "tidy_treehouse",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Zemin tertemiz parladı!",
+    "en_text": "Nice and clean!"
+  },
+  {
+    "audio_id": "tale_12_tidy_ch_color_sort",
+    "tale_id": "tidy_treehouse",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Maviler maviye, sarılar sarıya! Süper hızlı bitti!",
+    "en_text": "Blue with blue, yellow with yellow! So fast!"
+  },
+  {
+    "audio_id": "tale_12_tidy_ch_tidy_dance",
+    "tale_id": "tidy_treehouse",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Bir sağa, bir sola, oyuncaklar kutuya!",
+    "en_text": "Step left, step right, toys tucked in tight!"
+  },
+  {
+    "audio_id": "tale_13_water_title",
+    "tale_id": "water_drop_journey",
+    "kind": "title",
+    "character": "narrator",
+    "tone": "akıcı, meraklı, serin ve ferah",
+    "tr_text": "Minik Su Damlasının Yolculuğu",
+    "en_text": "The Little Water Drop"
+  },
+  {
+    "audio_id": "tale_13_water_p1_mini",
+    "tale_id": "water_drop_journey",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "akıcı, meraklı, serin ve ferah",
+    "tr_text": "Pıt pıt! Minik su damlası buluttan düştü!",
+    "en_text": "Drip, drop! A little water drop falls!"
+  },
+  {
+    "audio_id": "tale_13_water_p1_big",
+    "tale_id": "water_drop_journey",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "akıcı, meraklı, serin ve ferah",
+    "tr_text": "Minik mavi bir su damlası pamuk buluttan zıplayıp çiçeklere su verdi, sonra dereyle denize aktı.",
+    "en_text": "A tiny blue water drop leaps from a fluffy cloud to water the flowers and dance to the sea."
+  },
+  {
+    "audio_id": "tale_13_water_p2_mini",
+    "tale_id": "water_drop_journey",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "akıcı, meraklı, serin ve ferah",
+    "tr_text": "Su çok değerli! Musluğu kapatalım!",
+    "en_text": "Water is precious! Save every drop!"
+  },
+  {
+    "audio_id": "tale_13_water_p2_big",
+    "tale_id": "water_drop_journey",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "akıcı, meraklı, serin ve ferah",
+    "tr_text": "Bobo su damlasına söz verdi: Ellerimizi yıkarken musluğu boşa akıtmayacağız, doğayı koruyacağız!",
+    "en_text": "Bobo makes a promise: We will turn off the tap and protect every precious drop of water!"
+  },
+  {
+    "audio_id": "tale_13_water_p3_mini",
+    "tale_id": "water_drop_journey",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "akıcı, meraklı, serin ve ferah",
+    "tr_text": "Su damlası güneşte parladı! Teşekkürler!",
+    "en_text": "The water drop sparkles! Thank you!"
+  },
+  {
+    "audio_id": "tale_13_water_p3_big",
+    "tale_id": "water_drop_journey",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "akıcı, meraklı, serin ve ferah",
+    "tr_text": "Denizdeki tüm canlılar ve kıyıdaki çiçekler Bobo’ya sevgiyle el salladı!",
+    "en_text": "All the sea creatures and flowers along the shore wave warmly to Bobo!"
+  },
+  {
+    "audio_id": "tale_13_water_hs_blue_sea",
+    "tale_id": "water_drop_journey",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Tertemiz deniz ışıl ışıl dalgalandı!",
+    "en_text": "Clean blue ocean!"
+  },
+  {
+    "audio_id": "tale_13_water_hs_starfish",
+    "tale_id": "water_drop_journey",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Deniz yıldızı sevinçle zıpladı!",
+    "en_text": "Happy sea friend!"
+  },
+  {
+    "audio_id": "tale_13_water_hs_warm_sky",
+    "tale_id": "water_drop_journey",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Minik damla buhar olup bulutlara gülümsedi!",
+    "en_text": "Up to the clouds again!"
+  },
+  {
+    "audio_id": "tale_13_water_ch_save_water",
+    "tale_id": "water_drop_journey",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Harika! Sen artık doğanın su koruyucususun!",
+    "en_text": "Hooray! You are a nature water protector!"
+  },
+  {
+    "audio_id": "tale_13_water_ch_water_flower",
+    "tale_id": "water_drop_journey",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Çiçek hemen canlandı ve mis gibi koktu!",
+    "en_text": "The flower perks right up!"
+  },
+  {
+    "audio_id": "tale_14_butterfly_title",
+    "tale_id": "butterfly_colors",
+    "kind": "title",
+    "character": "narrator",
+    "tone": "hayran, kapsayıcı, renkli",
+    "tr_text": "Kelebeğin Yeni Renkleri",
+    "en_text": "The Butterfly’s Own Colors"
+  },
+  {
+    "audio_id": "tale_14_butterfly_p1_mini",
+    "tale_id": "butterfly_colors",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "hayran, kapsayıcı, renkli",
+    "tr_text": "Ormanda her kelebeğin rengi farklı! Ne güzel!",
+    "en_text": "Every butterfly has different colors! So pretty!"
+  },
+  {
+    "audio_id": "tale_14_butterfly_p1_big",
+    "tale_id": "butterfly_colors",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "hayran, kapsayıcı, renkli",
+    "tr_text": "Minik kelebek kendi kanatlarının diğerlerinden farklı desenli olduğunu görünce biraz çekindi.",
+    "en_text": "A little butterfly feels shy because her wings have different patterns from the others."
+  },
+  {
+    "audio_id": "tale_14_butterfly_p2_mini",
+    "tale_id": "butterfly_colors",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "hayran, kapsayıcı, renkli",
+    "tr_text": "Senin renklerin çok özel! Hepimiz eşsiziz!",
+    "en_text": "Your colors are special! We are all unique!"
+  },
+  {
+    "audio_id": "tale_14_butterfly_p2_big",
+    "tale_id": "butterfly_colors",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "hayran, kapsayıcı, renkli",
+    "tr_text": "Bobo hayranlıkla baktı: Bütün çiçekler aynı renk olsaydı bahçe bu kadar güzel olur muydu?",
+    "en_text": "Bobo smiles warmly: Would a garden be as lovely if every flower were the exact same color?"
+  },
+  {
+    "audio_id": "tale_14_butterfly_p3_mini",
+    "tale_id": "butterfly_colors",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "hayran, kapsayıcı, renkli",
+    "tr_text": "Farklı renkler bir arada dans ediyor!",
+    "en_text": "Different colors dance together!"
+  },
+  {
+    "audio_id": "tale_14_butterfly_p3_big",
+    "tale_id": "butterfly_colors",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "hayran, kapsayıcı, renkli",
+    "tr_text": "Minik kelebek kanatlarını gururla açtı ve tüm arkadaşlarıyla gökyüzünde renkli bir dans yaptı!",
+    "en_text": "The butterfly opens her wings proudly and dances in the sky with all her friends!"
+  },
+  {
+    "audio_id": "tale_14_butterfly_hs_lantern_glow",
+    "tale_id": "butterfly_colors",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Fener gökkuşağı ışıltıları saçtı!",
+    "en_text": "Shine in your own way!"
+  },
+  {
+    "audio_id": "tale_14_butterfly_hs_forest_mushrooms",
+    "tale_id": "butterfly_colors",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Benekli mantar neşeyle sallandı!",
+    "en_text": "Dots and stripes are fun!"
+  },
+  {
+    "audio_id": "tale_14_butterfly_hs_clearing_path",
+    "tale_id": "butterfly_colors",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Renkli yapraklar havada süzüldü!",
+    "en_text": "Dance together!"
+  },
+  {
+    "audio_id": "tale_14_butterfly_ch_compliment",
+    "tale_id": "butterfly_colors",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Kelebek mutlulukla süzüldü: Teşekkür ederim!",
+    "en_text": "The butterfly flutters happily: Thank you!"
+  },
+  {
+    "audio_id": "tale_14_butterfly_ch_wing_dance",
+    "tale_id": "butterfly_colors",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Pır pır pır! Bütün orman birlikte uçuyor!",
+    "en_text": "Flutter, flutter! Everyone dances together!"
+  },
+  {
+    "audio_id": "tale_15_fox_melody_title",
+    "tale_id": "gentle_fox_melody",
+    "kind": "title",
+    "character": "narrator",
+    "tone": "melodik, neşeli, şefkatli",
+    "tr_text": "Nazik Tilkinin Melodisi",
+    "en_text": "Gentle Fox’s Melody"
+  },
+  {
+    "audio_id": "tale_15_fox_melody_p1_mini",
+    "tale_id": "gentle_fox_melody",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "melodik, neşeli, şefkatli",
+    "tr_text": "Dinle! Ormandan tatlı bir müzik geliyor!",
+    "en_text": "Listen! Sweet music in the forest!"
+  },
+  {
+    "audio_id": "tale_15_fox_melody_p1_big",
+    "tale_id": "gentle_fox_melody",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "melodik, neşeli, şefkatli",
+    "tr_text": "Nazik tilki yapraklardan küçük bir flüt yaptı ama tek başına çalarken sesi biraz cılız kaldı.",
+    "en_text": "Gentle Fox crafts a leaf flute, but playing all alone sounds a little quiet."
+  },
+  {
+    "audio_id": "tale_15_fox_melody_p2_mini",
+    "tale_id": "gentle_fox_melody",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "melodik, neşeli, şefkatli",
+    "tr_text": "Bobo alkış tuttu, kuşlar şarkı söyledi!",
+    "en_text": "Bobo claps and birds sing along!"
+  },
+  {
+    "audio_id": "tale_15_fox_melody_p2_big",
+    "tale_id": "gentle_fox_melody",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "melodik, neşeli, şefkatli",
+    "tr_text": "Bobo ritim tuttu, rüzgâr yaprakları hışırdattı ve orman dostları melodiyi birlikte tamamladı!",
+    "en_text": "Bobo claps a gentle beat, the wind sways the leaves, and friends join the melody!"
+  },
+  {
+    "audio_id": "tale_15_fox_melody_p3_mini",
+    "tale_id": "gentle_fox_melody",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "melodik, neşeli, şefkatli",
+    "tr_text": "La la la! Birlikte müzik yapmak harika!",
+    "en_text": "La la la! Making music together is fun!"
+  },
+  {
+    "audio_id": "tale_15_fox_melody_p3_big",
+    "tale_id": "gentle_fox_melody",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "melodik, neşeli, şefkatli",
+    "tr_text": "Sevgiyle çalınan melodi bütün ormanda neşe ve huzur dalgası yaydı!",
+    "en_text": "Music played with love fills the whole forest with warmth and joy!"
+  },
+  {
+    "audio_id": "tale_15_fox_melody_hs_oak_canopy",
+    "tale_id": "gentle_fox_melody",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Dallar tatlı bir ritimle sallandı!",
+    "en_text": "Swish, swish, gentle rhythm!"
+  },
+  {
+    "audio_id": "tale_15_fox_melody_hs_lantern_bell",
+    "tale_id": "gentle_fox_melody",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Fener müzikle birlikte ışıltı saçtı!",
+    "en_text": "Ding, ding, music light!"
+  },
+  {
+    "audio_id": "tale_15_fox_melody_hs_little_shroom",
+    "tale_id": "gentle_fox_melody",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "meraklı, neşeli",
+    "tr_text": "Tıp tıp tıp! Minik mantar yumuşak bir davul oldu!",
+    "en_text": "Tap, tap, soft drum!"
+  },
+  {
+    "audio_id": "tale_15_fox_melody_ch_clap_beat",
+    "tale_id": "gentle_fox_melody",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Şak şak, tıp tıp! Harika bir orkestra olduk!",
+    "en_text": "Clap, clap! What a wonderful forest band!"
+  },
+  {
+    "audio_id": "tale_15_fox_melody_ch_hum_tune",
+    "tale_id": "gentle_fox_melody",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "gururlu, sıcak",
+    "tr_text": "Mmm la la la… Bütün orman gülümsedi!",
+    "en_text": "La la la… The whole forest is smiling!"
+  },
+  {
+    "audio_id": "tale_16_goodnight_moon_title",
+    "tale_id": "goodnight_moon_blanket",
+    "kind": "title",
+    "character": "narrator",
+    "tone": "fısıltılı, çok yavaş, sakin ninni tonu",
+    "tr_text": "İyi Geceler Ay ve Yıldızlar",
+    "en_text": "Good Night, Moon and Stars"
+  },
+  {
+    "audio_id": "tale_16_goodnight_moon_p1_mini",
+    "tale_id": "goodnight_moon_blanket",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "fısıltılı, çok yavaş, sakin ninni tonu",
+    "tr_text": "Oyun güneşi uyudu. Gökte ay dede çıktı…",
+    "en_text": "The sun went to sleep. Hello, quiet moon…"
+  },
+  {
+    "audio_id": "tale_16_goodnight_moon_p1_big",
+    "tale_id": "goodnight_moon_blanket",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "fısıltılı, çok yavaş, sakin ninni tonu",
+    "tr_text": "Günün bütün renkleri dinlenmeye çekildi. Pencereden gümüş ay ışığı odaya yumuşacık doldu.",
+    "en_text": "All the colors of the day are resting now. Soft silver moonlight fills the quiet room."
+  },
+  {
+    "audio_id": "tale_16_goodnight_moon_p2_mini",
+    "tale_id": "goodnight_moon_blanket",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "fısıltılı, çok yavaş, sakin ninni tonu",
+    "tr_text": "İyi geceler oyuncaklar… İyi geceler yıldızlar…",
+    "en_text": "Good night, toys… Good night, stars…"
+  },
+  {
+    "audio_id": "tale_16_goodnight_moon_p2_big",
+    "tale_id": "goodnight_moon_blanket",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "fısıltılı, çok yavaş, sakin ninni tonu",
+    "tr_text": "Bobo yumuşacık yorganını örttü, derin ve sakin bir nefes aldı. Her şey güvende ve huzurlu.",
+    "en_text": "Bobo pulls up his cozy blanket and takes a slow, calm breath. Everything is safe and peaceful."
+  },
+  {
+    "audio_id": "tale_16_goodnight_moon_p3_mini",
+    "tale_id": "goodnight_moon_blanket",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "fısıltılı, çok yavaş, sakin ninni tonu",
+    "tr_text": "İyi geceler Bobo… Tatlı rüyalar…",
+    "en_text": "Good night, Bobo… Sweet dreams…"
+  },
+  {
+    "audio_id": "tale_16_goodnight_moon_p3_big",
+    "tale_id": "goodnight_moon_blanket",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "fısıltılı, çok yavaş, sakin ninni tonu",
+    "tr_text": "Yıldızlar ninni söylerken Bobo gözlerini kapattı. Yarın yeni renklerle uyanacağız…",
+    "en_text": "While the stars hum a lullaby, Bobo closes his eyes. See you tomorrow with fresh colors…"
+  },
+  {
+    "audio_id": "tale_16_goodnight_moon_hs_moon_win",
+    "tale_id": "goodnight_moon_blanket",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "fısıltılı, çok yavaş",
+    "tr_text": "Ay dede yumuşacık göz kırptı…",
+    "en_text": "Good night, gentle moon…"
+  },
+  {
+    "audio_id": "tale_16_goodnight_moon_hs_warm_lamp",
+    "tale_id": "goodnight_moon_blanket",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "fısıltılı, çok yavaş",
+    "tr_text": "Gece lambası usulca kısıldı…",
+    "en_text": "Soft warm light…"
+  },
+  {
+    "audio_id": "tale_16_goodnight_moon_hs_star_rug",
+    "tale_id": "goodnight_moon_blanket",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "fısıltılı, çok yavaş",
+    "tr_text": "Oda sıcacık ve çok sakin…",
+    "en_text": "Cozy and quiet…"
+  },
+  {
+    "audio_id": "tale_16_goodnight_moon_ch_tuck_bobo",
+    "tale_id": "goodnight_moon_blanket",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "yumuşak ninni tonu",
+    "tr_text": "Mmm sıcacık oldu… İyi geceler arkadaşım…",
+    "en_text": "So warm and cozy… Good night, friend…"
+  },
+  {
+    "audio_id": "tale_16_goodnight_moon_ch_whisper_stars",
+    "tale_id": "goodnight_moon_blanket",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "yumuşak ninni tonu",
+    "tr_text": "İyi geceler yıldızlar… Tatlı rüyalar…",
+    "en_text": "Good night, little stars… Sweet dreams…"
+  },
+  {
+    "audio_id": "tale_17_cloud_train_title",
+    "tale_id": "sleepy_cloud_train",
+    "kind": "title",
+    "character": "narrator",
+    "tone": "yavaş, ritmik, fısıltılı çuf-çuf",
+    "tr_text": "Uykulu Bulut Treni",
+    "en_text": "The Sleepy Cloud Train"
+  },
+  {
+    "audio_id": "tale_17_cloud_train_p1_mini",
+    "tale_id": "sleepy_cloud_train",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "yavaş, ritmik, fısıltılı çuf-çuf",
+    "tr_text": "Şşş… Pamuk bulut treni yavaşça geliyor…",
+    "en_text": "Shhh… The sleepy cloud train is coming…"
+  },
+  {
+    "audio_id": "tale_17_cloud_train_p1_big",
+    "tale_id": "sleepy_cloud_train",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "yavaş, ritmik, fısıltılı çuf-çuf",
+    "tr_text": "Akşam olunca yumuşacık bulut treni gökyüzünden süzülür, yorulan bütün oyuncakları rüya diyarına taşır.",
+    "en_text": "At bedtime, the fluffy cloud train glides quietly across the sky to carry sleepy friends to dreamland."
+  },
+  {
+    "audio_id": "tale_17_cloud_train_p2_mini",
+    "tale_id": "sleepy_cloud_train",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "yavaş, ritmik, fısıltılı çuf-çuf",
+    "tr_text": "Çuf… çuf… Çok yavaş, çok sakin…",
+    "en_text": "Choo… choo… Slow and calm…"
+  },
+  {
+    "audio_id": "tale_17_cloud_train_p2_big",
+    "tale_id": "sleepy_cloud_train",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "yavaş, ritmik, fısıltılı çuf-çuf",
+    "tr_text": "Bobo yumuşak koltuğuna yerleşti, pencereden parlayan yıldızları izleyerek yavaşça esnedi.",
+    "en_text": "Bobo curls up in a soft seat and yawns slowly while watching the quiet stars drift by."
+  },
+  {
+    "audio_id": "tale_17_cloud_train_p3_mini",
+    "tale_id": "sleepy_cloud_train",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "yavaş, ritmik, fısıltılı çuf-çuf",
+    "tr_text": "Rüya istasyonuna geldik… İyi uykular…",
+    "en_text": "Dream station is here… Sleep tight…"
+  },
+  {
+    "audio_id": "tale_17_cloud_train_p3_big",
+    "tale_id": "sleepy_cloud_train",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "yavaş, ritmik, fısıltılı çuf-çuf",
+    "tr_text": "Bulut treni yumuşacık durdu. Herkes sıcacık yatağında güvenle uykuya daldı…",
+    "en_text": "The cloud train comes to a soft stop. Everyone drifts safely into sweet dreams…"
+  },
+  {
+    "audio_id": "tale_17_cloud_train_hs_sleepy_moon",
+    "tale_id": "sleepy_cloud_train",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "fısıltılı, çok yavaş",
+    "tr_text": "Ay ışığı bulutlara ninni fısıldadı…",
+    "en_text": "Sleepy moon smiles softly…"
+  },
+  {
+    "audio_id": "tale_17_cloud_train_hs_pillow_cloud",
+    "tale_id": "sleepy_cloud_train",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "fısıltılı, çok yavaş",
+    "tr_text": "Bulut yastık gibi yumuşacık kabardı…",
+    "en_text": "Soft like a pillow…"
+  },
+  {
+    "audio_id": "tale_17_cloud_train_hs_star_scope",
+    "tale_id": "sleepy_cloud_train",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "fısıltılı, çok yavaş",
+    "tr_text": "Bir yıldız daha usulca parladı…",
+    "en_text": "One quiet star…"
+  },
+  {
+    "audio_id": "tale_17_cloud_train_ch_slow_breath",
+    "tale_id": "sleepy_cloud_train",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "yumuşak ninni tonu",
+    "tr_text": "Şşşş… Çok sakin ve huzurlu…",
+    "en_text": "Shhhh… So calm and sleepy…"
+  },
+  {
+    "audio_id": "tale_17_cloud_train_ch_wave_clouds",
+    "tale_id": "sleepy_cloud_train",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "yumuşak ninni tonu",
+    "tr_text": "İyi geceler pamuk bulutlar…",
+    "en_text": "Good night, fluffy clouds…"
+  },
+  {
+    "audio_id": "tale_18_owl_lullaby_title",
+    "tale_id": "whispering_owl_lullaby",
+    "kind": "title",
+    "character": "narrator",
+    "tone": "yumuşak, fısıltı, çok sakin",
+    "tr_text": "Fısıldayan Baykuşun Ninnisi",
+    "en_text": "Whispering Owl’s Lullaby"
+  },
+  {
+    "audio_id": "tale_18_owl_lullaby_p1_mini",
+    "tale_id": "whispering_owl_lullaby",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "yumuşak, fısıltı, çok sakin",
+    "tr_text": "Huuu… Pencerenin dışında nazik bir baykuş var.",
+    "en_text": "Hooo… A gentle owl sits outside the window."
+  },
+  {
+    "audio_id": "tale_18_owl_lullaby_p1_big",
+    "tale_id": "whispering_owl_lullaby",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "yumuşak, fısıltı, çok sakin",
+    "tr_text": "Gece olunca pencerenin önündeki dala tüneyen küçük baykuş en yumuşak ninnisini mırıldanır.",
+    "en_text": "When night falls, a gentle little owl perches outside the window and hums the softest lullaby."
+  },
+  {
+    "audio_id": "tale_18_owl_lullaby_p2_mini",
+    "tale_id": "whispering_owl_lullaby",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "yumuşak, fısıltı, çok sakin",
+    "tr_text": "Göz kapakları ağırlaşıyor… Çok sakin…",
+    "en_text": "Eyes getting sleepy… So calm…"
+  },
+  {
+    "audio_id": "tale_18_owl_lullaby_p2_big",
+    "tale_id": "whispering_owl_lullaby",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "yumuşak, fısıltı, çok sakin",
+    "tr_text": "Bobo baykuşun sakin sesini dinledikçe omuzları gevşedi, kalbi ninni ritminde yavaşladı.",
+    "en_text": "As Bobo listens to the calm voice, his shoulders relax and his breath grows slow and gentle."
+  },
+  {
+    "audio_id": "tale_18_owl_lullaby_p3_mini",
+    "tale_id": "whispering_owl_lullaby",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "yumuşak, fısıltı, çok sakin",
+    "tr_text": "Teşekkürler küçük baykuş… İyi geceler…",
+    "en_text": "Thank you, little owl… Good night…"
+  },
+  {
+    "audio_id": "tale_18_owl_lullaby_p3_big",
+    "tale_id": "whispering_owl_lullaby",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "yumuşak, fısıltı, çok sakin",
+    "tr_text": "Baykuş kanatlarını indirip gülümsedi: İyi uykular minik kâşif, rüyaların yıldızlarla dolsun…",
+    "en_text": "The owl folds her wings and smiles: Sleep well, little explorer, may your dreams be starry…"
+  },
+  {
+    "audio_id": "tale_18_owl_lullaby_hs_window_stars",
+    "tale_id": "whispering_owl_lullaby",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "fısıltılı, çok yavaş",
+    "tr_text": "Yıldızlar usulca pırıldadı…",
+    "en_text": "Twinkle, twinkle, softly…"
+  },
+  {
+    "audio_id": "tale_18_owl_lullaby_hs_night_lamp",
+    "tale_id": "whispering_owl_lullaby",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "fısıltılı, çok yavaş",
+    "tr_text": "Lamba sıcacık bir uyku ışığına döndü…",
+    "en_text": "Dim the warm lamp…"
+  },
+  {
+    "audio_id": "tale_18_owl_lullaby_hs_floating_star",
+    "tale_id": "whispering_owl_lullaby",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "fısıltılı, çok yavaş",
+    "tr_text": "Yumuşacık bir ninni melodisi yayıldı…",
+    "en_text": "Hush, little friend…"
+  },
+  {
+    "audio_id": "tale_18_owl_lullaby_ch_hum_lullaby",
+    "tale_id": "whispering_owl_lullaby",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "yumuşak ninni tonu",
+    "tr_text": "Huuu… mmm… Gözlerimiz yavaşça kapanıyor…",
+    "en_text": "Hooo… mmm… Time for cozy sleep…"
+  },
+  {
+    "audio_id": "tale_18_owl_lullaby_ch_thank_day",
+    "tale_id": "whispering_owl_lullaby",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "yumuşak ninni tonu",
+    "tr_text": "Bugün çok güzel oynadık… Şimdi uyku vakti…",
+    "en_text": "Thank you for a happy day… Now time to rest…"
+  },
+  {
+    "audio_id": "tale_19_little_star_title",
+    "tale_id": "little_star_finds_bed",
+    "kind": "title",
+    "character": "narrator",
+    "tone": "şefkatli, yavaş, yatıştırıcı",
+    "tr_text": "Yatağını Bulan Minik Yıldız",
+    "en_text": "The Little Star Finds Its Bed"
+  },
+  {
+    "audio_id": "tale_19_little_star_p1_mini",
+    "tale_id": "little_star_finds_bed",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "şefkatli, yavaş, yatıştırıcı",
+    "tr_text": "Minik yıldız esnedi. Bulut yatağını arıyor…",
+    "en_text": "Little star yawns. Time for its cloud bed…"
+  },
+  {
+    "audio_id": "tale_19_little_star_p1_big",
+    "tale_id": "little_star_finds_bed",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "şefkatli, yavaş, yatıştırıcı",
+    "tr_text": "Bütün akşam gökyüzünde ışıldayan minik yıldız çok yorulmuş, yumuşak bulut yatağını arıyormuş.",
+    "en_text": "After twinkling all evening, a tiny star feels sleepy and looks for its soft cloud bed."
+  },
+  {
+    "audio_id": "tale_19_little_star_p2_mini",
+    "tale_id": "little_star_finds_bed",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "şefkatli, yavaş, yatıştırıcı",
+    "tr_text": "Bobo ona en yumuşak bulutu gösterdi.",
+    "en_text": "Bobo shows the softest cloud."
+  },
+  {
+    "audio_id": "tale_19_little_star_p2_big",
+    "tale_id": "little_star_finds_bed",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "şefkatli, yavaş, yatıştırıcı",
+    "tr_text": "Bobo elinden tutup onu en pofuduk bulutun üstüne yatırdı ve üstünü yıldız ışığıyla örttü.",
+    "en_text": "Bobo gently guides it to the fluffiest cloud and tucks it in with a blanket of starlight."
+  },
+  {
+    "audio_id": "tale_19_little_star_p3_mini",
+    "tale_id": "little_star_finds_bed",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "şefkatli, yavaş, yatıştırıcı",
+    "tr_text": "Minik yıldız uyudu. Şimdi bizim uyku vaktimiz…",
+    "en_text": "Little star is asleep. Good night…"
+  },
+  {
+    "audio_id": "tale_19_little_star_p3_big",
+    "tale_id": "little_star_finds_bed",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "şefkatli, yavaş, yatıştırıcı",
+    "tr_text": "Minik yıldız huzurla uyuyunca bütün gökyüzü tatlı bir sessizliğe büründü…",
+    "en_text": "As the little star drifts off peacefully, the whole night sky grows calm and still…"
+  },
+  {
+    "audio_id": "tale_19_little_star_hs_moon_friend",
+    "tale_id": "little_star_finds_bed",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "fısıltılı, çok yavaş",
+    "tr_text": "Ay ışığı yumuşak bir örtü oldu…",
+    "en_text": "Soft moonlight blanket…"
+  },
+  {
+    "audio_id": "tale_19_little_star_hs_cloud_bed",
+    "tale_id": "little_star_finds_bed",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "fısıltılı, çok yavaş",
+    "tr_text": "Bulut yatağı pofuduk pofuduk kabardı…",
+    "en_text": "Warm cloud bed…"
+  },
+  {
+    "audio_id": "tale_19_little_star_hs_sky_stars",
+    "tale_id": "little_star_finds_bed",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "fısıltılı, çok yavaş",
+    "tr_text": "Yıldızlar sevgiyle göz kırptı…",
+    "en_text": "Sleep tight, little star…"
+  },
+  {
+    "audio_id": "tale_19_little_star_ch_soft_blanket",
+    "tale_id": "little_star_finds_bed",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "yumuşak ninni tonu",
+    "tr_text": "Yumuşacık… Minik yıldız hemen uyudu…",
+    "en_text": "So soft… The little star is fast asleep…"
+  },
+  {
+    "audio_id": "tale_19_little_star_ch_calm_wish",
+    "tale_id": "little_star_finds_bed",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "yumuşak ninni tonu",
+    "tr_text": "Tatlı rüyalar minik yıldız, tatlı rüyalar sana…",
+    "en_text": "Sweet dreams, little star, sweet dreams to you…"
+  },
+  {
+    "audio_id": "tale_20_dream_pond_title",
+    "tale_id": "dream_lantern_pond",
+    "kind": "title",
+    "character": "narrator",
+    "tone": "dingin, su gibi akıcı, fısıltılı",
+    "tr_text": "Rüya Feneri Göleti",
+    "en_text": "The Dream Lantern Pond"
+  },
+  {
+    "audio_id": "tale_20_dream_pond_p1_mini",
+    "tale_id": "dream_lantern_pond",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "dingin, su gibi akıcı, fısıltılı",
+    "tr_text": "Sakin gölette minik sarı fenerler yüzüyor…",
+    "en_text": "Tiny warm lanterns float on the calm water…"
+  },
+  {
+    "audio_id": "tale_20_dream_pond_p1_big",
+    "tale_id": "dream_lantern_pond",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "dingin, su gibi akıcı, fısıltılı",
+    "tr_text": "Gece masalında her güzel anı küçük bir kâğıt fenere dönüşür ve durgun gölette yavaşça süzülür.",
+    "en_text": "In the bedtime tale, every happy memory turns into a tiny paper lantern drifting on still water."
+  },
+  {
+    "audio_id": "tale_20_dream_pond_p2_mini",
+    "tale_id": "dream_lantern_pond",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "dingin, su gibi akıcı, fısıltılı",
+    "tr_text": "Bir fener senin boyadığın resim için parlıyor…",
+    "en_text": "One warm lantern shines for your painting…"
+  },
+  {
+    "audio_id": "tale_20_dream_pond_p2_big",
+    "tale_id": "dream_lantern_pond",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "dingin, su gibi akıcı, fısıltılı",
+    "tr_text": "Bobo bugün boyadığın renkleri fenerin içine koydu; yumuşak altın ışık yavaşça salındı.",
+    "en_text": "Bobo places the colors you painted today inside a lantern, glowing soft and gold."
+  },
+  {
+    "audio_id": "tale_20_dream_pond_p3_mini",
+    "tale_id": "dream_lantern_pond",
+    "kind": "page_age34",
+    "character": "narrator",
+    "tone": "dingin, su gibi akıcı, fısıltılı",
+    "tr_text": "Gölet çok sakin… İyi geceler, tatlı uykular…",
+    "en_text": "All is still… Good night, sweet dreams…"
+  },
+  {
+    "audio_id": "tale_20_dream_pond_p3_big",
+    "tale_id": "dream_lantern_pond",
+    "kind": "page_age57",
+    "character": "narrator",
+    "tone": "dingin, su gibi akıcı, fısıltılı",
+    "tr_text": "Altın ışıklar yavaşça süzülürken Bobo derin bir uykuya daldı. Yarın yeniden oynayacağız…",
+    "en_text": "As the golden lights drift gently away, Bobo falls fast asleep. See you tomorrow…"
+  },
+  {
+    "audio_id": "tale_20_dream_pond_hs_lantern_glow",
+    "tale_id": "dream_lantern_pond",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "fısıltılı, çok yavaş",
+    "tr_text": "Altın fener huzurla salındı…",
+    "en_text": "Soft golden dreamlight…"
+  },
+  {
+    "audio_id": "tale_20_dream_pond_hs_moon_beam",
+    "tale_id": "dream_lantern_pond",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "fısıltılı, çok yavaş",
+    "tr_text": "Ay ışığı odayı ninni gibi sardı…",
+    "en_text": "Quiet silver moon…"
+  },
+  {
+    "audio_id": "tale_20_dream_pond_hs_star_spark",
+    "tale_id": "dream_lantern_pond",
+    "kind": "hotspot",
+    "character": "bobo",
+    "tone": "fısıltılı, çok yavaş",
+    "tr_text": "Yıldız tatlı rüyalar fısıldadı…",
+    "en_text": "Sweet dreams tonight…"
+  },
+  {
+    "audio_id": "tale_20_dream_pond_ch_float_lantern",
+    "tale_id": "dream_lantern_pond",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "yumuşak ninni tonu",
+    "tr_text": "Fener sıcacık parladı ve huzurla süzüldü…",
+    "en_text": "The lantern glows warm and floats gently…"
+  },
+  {
+    "audio_id": "tale_20_dream_pond_ch_close_eyes",
+    "tale_id": "dream_lantern_pond",
+    "kind": "choice_reply",
+    "character": "bobo",
+    "tone": "yumuşak ninni tonu",
+    "tr_text": "İyi geceler canım arkadaşım… Mışıl mışıl uyu…",
+    "en_text": "Good night, dear friend… Sleep peacefully…"
+  }
+]

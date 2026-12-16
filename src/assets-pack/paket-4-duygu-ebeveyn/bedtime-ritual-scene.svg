@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="Bobo'yu Uyut — Ağlatmayan Ekran Kapanışı Sahnesi">
+  <defs>
+    <linearGradient id="br_wall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#222C5A"/>
+      <stop offset="62%" stop-color="#34417D"/>
+      <stop offset="100%" stop-color="#4A548E"/>
+    </linearGradient>
+    <linearGradient id="br_window_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#141B3D"/>
+      <stop offset="100%" stop-color="#354484"/>
+    </linearGradient>
+    <radialGradient id="br_lamp_aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE699" stop-opacity="0.88"/>
+      <stop offset="58%" stop-color="#F8C957" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#F8C957" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="br_wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A8744F"/>
+      <stop offset="100%" stop-color="#805334"/>
+    </linearGradient>
+    <linearGradient id="br_quilt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B82D6"/>
+      <stop offset="55%" stop-color="#6E6AA8"/>
+      <stop offset="100%" stop-color="#585492"/>
+    </linearGradient>
+    <linearGradient id="br_bear_fur" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E7B37E"/>
+      <stop offset="100%" stop-color="#C98D56"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cozy bedtime room wall & wooden floor -->
+  <rect width="800" height="480" fill="url(#br_wall)"/>
+  <rect x="0" y="368" width="800" height="112" fill="#544267"/>
+  <line x1="0" y1="368" x2="800" y2="368" stroke="#2A203A" stroke-width="3.5"/>
+
+  <!-- Arched storybook night window -->
+  <path d="M510 256 L510 108 C510 52 696 52 696 108 L696 256 Z" fill="url(#br_window_sky)" stroke="#F6EBD6" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Crescent moon -->
+  <path d="M626 98 C598 106 588 134 602 156 C614 176 644 180 660 162 C640 168 620 156 616 138 C612 120 618 108 626 98 Z" fill="#FFF2B2"/>
+  <g id="ritual-stars-layer" opacity="0.55">
+    <path d="M548 112 L552 122 L562 126 L552 130 L548 140 L544 130 L534 126 L544 122 Z" fill="#FFE89E"/>
+    <circle cx="576" cy="184" r="3.4" fill="#FFF6C4"/>
+    <circle cx="662" cy="120" r="3.2" fill="#FFF6C4"/>
+    <circle cx="654" cy="212" r="2.8" fill="#FFF6C4"/>
+    <circle cx="542" cy="214" r="2.6" fill="#FFF6C4"/>
+  </g>
+  <line x1="603" y1="66" x2="603" y2="256" stroke="#F6EBD6" stroke-width="4.5" opacity="0.6"/>
+  <line x1="510" y1="170" x2="696" y2="170" stroke="#F6EBD6" stroke-width="4.5" opacity="0.6"/>
+
+  <!-- Soft bedside table & interactive glowing lamp -->
+  <g id="ritual-lamp-group">
+    <circle id="ritual-lamp-glow" cx="122" cy="232" r="118" fill="url(#br_lamp_aura)" opacity="1"/>
+    <rect x="74" y="302" width="96" height="82" rx="14" fill="url(#br_wood)" stroke="#3D322C" stroke-width="3.2"/>
+    <circle cx="122" cy="342" r="6" fill="#F8C957" stroke="#3D322C" stroke-width="2.2"/>
+    <path d="M122 262 L122 302" stroke="#3D322C" stroke-width="5" stroke-linecap="round"/>
+    <path d="M94 264 L150 264 L138 214 L106 214 Z" fill="#F8C957" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Cozy wooden bed frame -->
+  <g id="ritual-bed">
+    <!-- Headboard -->
+    <rect x="218" y="216" width="248" height="162" rx="28" fill="url(#br_wood)" stroke="#3D322C" stroke-width="4"/>
+    <!-- Pillow -->
+    <ellipse cx="342" cy="264" rx="92" ry="38" fill="#FFF9EE" stroke="#3D322C" stroke-width="3.4"/>
+    <!-- Bed base -->
+    <rect x="200" y="328" width="286" height="72" rx="18" fill="url(#br_wood)" stroke="#3D322C" stroke-width="4"/>
+    <!-- Mattress edge -->
+    <rect x="210" y="302" width="266" height="36" rx="14" fill="#FFF9EE" stroke="#3D322C" stroke-width="3.2"/>
+  </g>
+
+  <!-- Bobo sitting/resting in bed -->
+  <g id="ritual-bobo-character">
+    <!-- Ears -->
+    <circle cx="294" cy="204" r="24" fill="url(#br_bear_fur)" stroke="#3D322C" stroke-width="3.6"/>
+    <circle cx="294" cy="204" r="12" fill="#F5C6AA"/>
+    <circle cx="390" cy="204" r="24" fill="url(#br_bear_fur)" stroke="#3D322C" stroke-width="3.6"/>
+    <circle cx="390" cy="204" r="12" fill="#F5C6AA"/>
+    <!-- Torso -->
+    <path d="M276 322 C276 276 300 258 342 258 C384 258 408 276 408 322 Z" fill="url(#br_bear_fur)" stroke="#3D322C" stroke-width="3.6"/>
+    <!-- Pajama shirt (Step 1 toggles opacity from 0 to 1) -->
+    <g id="ritual-pajama-layer" opacity="0">
+      <path d="M274 324 C274 276 300 262 342 262 C384 262 410 276 410 324 Z" fill="#68B5E8" stroke="#3D322C" stroke-width="3.4"/>
+      <circle cx="312" cy="292" r="5" fill="#FFF2B2"/>
+      <circle cx="342" cy="304" r="5" fill="#FFF2B2"/>
+      <circle cx="372" cy="292" r="5" fill="#FFF2B2"/>
+      <!-- Sleep cap -->
+      <path d="M294 206 C312 162 374 162 396 206 C370 198 318 198 294 206 Z" fill="#68B5E8" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <circle cx="396" cy="178" r="10" fill="#FFF9EE" stroke="#3D322C" stroke-width="2.6"/>
+    </g>
+    <!-- Head -->
+    <ellipse cx="342" cy="236" rx="58" ry="48" fill="url(#br_bear_fur)" stroke="#3D322C" stroke-width="3.6"/>
+    <ellipse cx="342" cy="252" rx="28" ry="20" fill="#FFF5E4"/>
+    <ellipse cx="342" cy="244" rx="9" ry="6.5" fill="#3D322C"/>
+    <!-- Rosy cheeks -->
+    <ellipse cx="302" cy="248" rx="10" ry="6.5" fill="#F07468" opacity="0.38"/>
+    <ellipse cx="382" cy="248" rx="10" ry="6.5" fill="#F07468" opacity="0.38"/>
+    <!-- Awake sleepy eyes (visible until lamp dimmed / all asleep) -->
+    <g id="ritual-eyes-awake" opacity="1">
+      <path d="M312 232 Q322 224 332 232" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M352 232 Q362 224 372 232" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M332 258 Q342 266 352 258" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+    <!-- Deep sleep closed eyes -->
+    <g id="ritual-eyes-asleep" opacity="0">
+      <path d="M310 232 Q322 242 334 232" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M350 232 Q362 242 374 232" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M334 258 Q342 262 350 258" fill="none" stroke="#3D322C" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Starry Quilt Blanket (Step 2 pulls blanket smoothly up over Bobo) -->
+  <g id="ritual-blanket-layer" opacity="0.22">
+    <path d="M206 312 C258 292 426 292 478 312 L482 384 C418 394 266 394 202 384 Z" fill="url(#br_quilt)" stroke="#3D322C" stroke-width="3.6" stroke-linejoin="round"/>
+    <!-- Scalloped cream quilt fold -->
+    <path d="M208 312 C264 294 420 294 476 312 L476 330 C420 314 264 314 208 330 Z" fill="#FFF9EE" stroke="#3D322C" stroke-width="2.6"/>
+    <!-- Golden stars on quilt -->
+    <path d="M276 346 L279 354 L288 356 L279 359 L276 367 L273 359 L264 356 L273 354 Z" fill="#FFE89E"/>
+    <path d="M346 342 L349 351 L358 353 L349 356 L346 364 L343 356 L334 353 L343 351 Z" fill="#FFE89E"/>
+    <path d="M416 348 L419 356 L428 358 L419 361 L416 369 L413 361 L404 358 L413 356 Z" fill="#FFE89E"/>
+  </g>
+
+  <!-- Soft floating Zzz (appears when all 3 steps complete) -->
+  <g id="ritual-zzz-layer" opacity="0">
+    <text x="418" y="194" font-family="Outfit, sans-serif" font-size="22" font-weight="700" fill="#FFF2B2">z</text>
+    <text x="440" y="168" font-family="Outfit, sans-serif" font-size="28" font-weight="700" fill="#FFF2B2">z</text>
+    <text x="466" y="138" font-family="Outfit, sans-serif" font-size="34" font-weight="700" fill="#FFE066">Z</text>
+  </g>
+
+  <!-- Gentle dimming veil when lamp is turned down -->
+  <rect id="ritual-night-veil" width="800" height="480" fill="#0F1430" opacity="0" pointer-events="none"/>
+</svg>

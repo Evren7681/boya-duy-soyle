@@ -146,6 +146,19 @@ SRC = 'bobo';
   for (const sp of W.BDS_TOWN_MAP_CONFIG.TOWN_SECRET_SPOTS) both(sp.enReveal, sp.trReveal);
   for (const b of W.BDS_BRUSH_TEXTURES.BRUSH_TEXTURES) both(b.enName, b.trName);
   for (const it of W.BDS_TERRARIUM_CONFIG.TERRARIUM_CARE_ITEMS) both(it.enMessage, it.trMessage); }
+// Paket 3 + 4 (paket.js): etkileşimli masallar, uyku ritüeli, duygu pusulası, nefes balonu, karalama gökkuşağı
+{ const c = { window: {}, console, document: { documentElement: { dataset: {} } } }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'paket.js'), 'utf8'), c);
+  const W = c.window; SRC = 'bobo';
+  const walk = o => { if (Array.isArray(o)) return o.forEach(walk); if (!o || typeof o !== 'object') return;
+    for (const [k, v] of Object.entries(o)) { if (typeof v === 'string') {
+        if (/En$/.test(k)) { const tk = k.replace(/En$/, 'Tr'); both(v, typeof o[tk] === 'string' ? o[tk] : ''); }
+        else if (/^en[A-Z]/.test(k) || k === 'enChunk') both(v, o.reactionTr || '');
+        else if (/Tr$/.test(k) && !(k.replace(/Tr$/, 'En') in o) && !/^(trLabel|labelTr|voiceDirection)$/.test(k)) add('tr', v); }
+      else walk(v); } };
+  for (const g of ['BDS_PLAYABLE_TALES', 'BDS_EMOTION_REGULATION', 'BDS_BEDTIME_RITUAL']) walk(Object.fromEntries(Object.entries(W[g]).filter(([, v]) => typeof v !== 'function')));
+  const E = W.BDS_STORY_ENGINE;
+  for (const t of W.BDS_PLAYABLE_TALES.PLAYABLE_TALES_20) for (const age of [3, 6]) { const ss = E.createStorySession(t.id, { age, paintedCreations: [] }); walk(ss.kindnessLeaf); walk(ss.hero); }
+  for (const e of W.BDS_EMOTION_REGULATION.EMOTION_COMPASS) { const b = W.BDS_EMOTION_REGULATION.createBreathSession(4); walk(b); } }
 SRC = 'guide';
 both('Mystery picture!', 'Merhaba! Günün gizemli resmi açıldı!');
 
