@@ -61,6 +61,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     // Bobo: yeni karakter + aksesuar yuvası; dolaptan aksesuar
     if(!await p.$('#wmBobo svg #bobo-accessory-slot'))fail('haritadaki Bobo yeni karakter değil');
     await p.$eval('#jrDolap',e=>e.click());await p.clock.runFor(300);if(await p.$$eval('#jrBox [data-bacc]',x=>x.length)!==9)fail('dolapta 8 aksesuar + yok seçeneği yok');
+    {const rows=await p.$$eval('#jrBox [data-bacc]',x=>{const t=x.map(e=>Math.round(e.getBoundingClientRect().top));return [new Set(t).size,Math.min(...x.map(e=>e.getBoundingClientRect().width))]});if(rows[0]>3)fail(`aksesuarlar yan yana değil (${rows[0]} satır)`);if(rows[1]<48)fail('aksesuar kartı 48px altında')}
     await p.$eval('#jrBox [data-bacc="wizard_hat"]',e=>e.click());await p.clock.runFor(100);if(await p.evaluate(()=>__t.P.boboAcc)!=='wizard_hat')fail('P.boboAcc saklanmadı');
     if(!(await p.evaluate(()=>document.getElementById('wmBobo').innerHTML.includes('_wizard)'))))fail('haritadaki Bobo sihirbaz şapkası takmadı');
     await p.evaluate(()=>document.getElementById('jrDlg').classList.remove('on'));
