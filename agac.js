@@ -4,7 +4,7 @@
 (function(){
   const MAX=160,KINDS=['leaf','fruit','flower','bird'];
   const KTR={leaf:'yaprak',fruit:'meyve',flower:'çiçek',bird:'kuş'};
-  const SRC={scen:'"Ne yapardın?" sorusundan',home:'evde yaptığın iyilikten',tale:'değer masalından',mission:'ekran dışı görevinden'};
+  const SRC={scen:'"Ne yapardın?" sorusundan',home:'evde yaptığın iyilikten',tale:'değer masalından',mission:'ekran dışı görevinden',calm:'Duygu köşesinde sakinleştiğin an'};
   const EMO={leaf:'🍃',fruit:'🍎',flower:'🌸',bird:'🐦'};
   const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
   const rnd=seed=>{let a=hash(seed);return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}};
@@ -40,6 +40,7 @@
   function nearest(L,x,y,max=30){const pos=place(L);let best=-1,bd=max*max;
     pos.forEach(([px,py],i)=>{const w=L[i].k==='leaf'?1.25:1,d=((px-x)**2+(py-y)**2)*w;if(d<bd){bd=d;best=i}});return best}
   function badge(it,V,fmt){const v=V&&V[it.v];const day=it.d&&fmt?fmt(it.d):'';
+    if(it.src==='calm')return {emo:'🫧',kind:KTR[it.k],name:'🫧 Sakinleşme',color:'#80deea',icon:'',text:`${SRC.calm} açan ${KTR[it.k]}`,day,t:it.t||'',calm:1};
     return {emo:EMO[it.k],kind:KTR[it.k],name:v?v.tr:(it.k==='bird'?'Görev kuşu':'İyilik'),color:v&&v.color||(it.k==='bird'?'#4fc3f7':'#66bb6a'),icon:v&&v.icon||'',
       text:`${v?v.tr+' · ':''}${SRC[it.src]||''} büyüyen ${KTR[it.k]}`.trim(),day,t:it.t||''}}
   // dünden kalan görev kuşu: ertesi gün Bobo hatırlatır

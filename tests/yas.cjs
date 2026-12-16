@@ -20,6 +20,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.click('#home details.age-fold summary');await p.waitForTimeout(200);if(!await p.isVisible('#toGames'))fail('3: katlanır bölüm açılmıyor');
     // masallar
     await p.evaluate(()=>__t.show('tales',{tab:1}));await p.waitForTimeout(300);
+    if(await p.isVisible('#taFcT')&&await p.getAttribute('#taFcT','aria-expanded')==='false')await p.click('#taFcT');await p.waitForTimeout(200);
     const tl=await top(p,'#taleList'),ds=await top(p,'#tales .ds-shelf');if(!(tl<ds))fail('3: bugünün masalı çizimli masalların üstünde değil');
     if(/Biraz büyüyünce/.test(await p.textContent('#taleList')))fail('3: "Biraz büyüyünce" rafı görünüyor');if(await p.isVisible('#taleCats'))fail('3: yazılı kategori çipleri görünüyor');
     // oyunlar

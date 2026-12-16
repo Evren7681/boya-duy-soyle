@@ -2729,3 +2729,65 @@ html[data-age="3"] .pt-text b,html[data-age="4"] .pt-text b{font-size:24px}
 html.quiet .town .tw-ter b{display:none}
 .town .tw-ter:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
 #terra #terraHost .terc{margin-top:6px}
+
+/* Canlı tahmin: Bobo'nun konuşma balonu (çizim alanının üstünde) */
+.lg{display:flex;align-items:center;gap:10px;max-width:520px;margin:0 auto 10px}
+.lg-bb{flex:none;width:64px;height:64px}.lg-bb svg{width:100%;height:100%;overflow:visible}
+.lg-t{position:relative;flex:1;margin:0;padding:10px 14px;border-radius:18px;background:#fff;box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;gap:2px;min-height:52px;justify-content:center}
+.lg-t::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.lg-t b{font-size:17px}.lg-t span{font-size:14px;opacity:.8}
+.lg[data-stage="3"] .lg-t{background:#fff8dc}
+html.quiet .lg-t span{display:none}
+/* Anlat-Çiz */
+.tl-card{max-width:520px;margin:0 auto 10px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.tl-card small{font-weight:700;opacity:.7}.tl-card b{font-size:20px;line-height:1.25}.tl-card span{opacity:.8}
+.tl-card .btn{align-self:flex-end;margin-top:4px}
+.tl-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px;margin:0 auto}
+.tl-cmp figure{margin:0;background:#fff;border-radius:18px;box-shadow:0 4px 0 var(--line);padding:6px;display:flex;flex-direction:column;align-items:center}
+.tl-cmp img,.tl-cmp svg{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+.tl-cmp figcaption{font-weight:700;font-size:14px;padding:4px 0}
+.tl-ok{text-align:center;margin:12px 0}.tl-ok b{font-size:20px;display:block}
+
+/* Öğrenme-kilitli engel: nehir / yol sahnesi, doğru seçimle araç gelir, Bobo karşıya geçer */
+.ob{position:relative;height:150px;max-width:560px;margin:0 auto 8px;border-radius:20px;overflow:hidden;background:linear-gradient(#bfe3ff 0 55%,#8fd17a 55%);box-shadow:0 4px 0 var(--line)}
+.ob-band{position:absolute;left:30%;right:30%;top:48%;bottom:0;background:#4fa3e8;border-radius:10px 10px 0 0}
+.ob-river .ob-band{background:repeating-linear-gradient(-12deg,#4fa3e8 0 14px,#6bb8f0 14px 22px)}
+.ob-road .ob-band{left:0;right:0;top:66%;bottom:6%;border-radius:0;background:linear-gradient(#8d8d99,#77778a);background-image:repeating-linear-gradient(90deg,transparent 0 26px,#fff 26px 46px),linear-gradient(#8d8d99,#77778a);background-size:100% 4px,100% 100%;background-position:0 50%,0 0;background-repeat:repeat-x,no-repeat}
+.ob-bb{position:absolute;left:6%;bottom:22%;width:70px;height:70px;transition:left 1.1s cubic-bezier(.4,1.3,.5,1)}
+.ob-bb svg,.ob-veh svg{width:100%;height:100%;overflow:visible}
+.ob-veh{position:absolute;left:50%;bottom:4%;width:96px;height:80px;transform:translate(-50%,120%);opacity:0;transition:transform .7s cubic-bezier(.4,1.4,.5,1),opacity .3s}
+.ob.open .ob-veh{transform:translate(-50%,0);opacity:1}
+.ob.open .ob-bb{left:calc(100% - 6% - 70px);transition-delay:.55s}
+.ob-q{text-align:center;margin:4px 0 8px;display:flex;flex-direction:column;gap:2px}.ob-q b{font-size:18px}.ob-q span{opacity:.8;font-size:14px}
+.ob-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;max-width:560px;margin:0 auto}
+.ob-o{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:96px;padding:8px 4px;border:0;border-radius:18px;background:#fff;box-shadow:0 4px 0 var(--line);font:inherit;color:inherit;cursor:pointer}
+.ob-o .ob-pic{display:block;width:72px;height:60px}.ob-o .ob-pic svg{width:100%;height:100%}
+.ob-o b{font-size:15px}
+.ob-o.off{opacity:.35}.ob-o.sel{outline:4px solid #43a047}
+.ob-o.hint{animation:obHint 1.2s ease-in-out 2}
+@keyframes obHint{50%{box-shadow:0 0 0 6px rgba(255,202,40,.8),0 4px 0 var(--line)}}
+.pt-gate{margin:8px 0}
+@media (prefers-reduced-motion:reduce){.ob-bb,.ob-veh{transition:none}.ob-o.hint{animation:none;outline:4px dashed #ffca28}}
+/* Sıradaki Macera */
+.nx-adv{display:flex;align-items:center;gap:12px;width:100%;margin:6px 0 2px;padding:10px 16px;min-height:72px;border-radius:22px;background:linear-gradient(135deg,#e3f2fd,#e8f5e9);box-shadow:0 5px 0 var(--line);text-align:left}
+.nx-adv .nx-ai svg{width:56px;height:56px}.nx-adv .nx-at{flex:1;display:grid}.nx-adv b{font-size:16px}.nx-adv small{opacity:.75}.nx-adv>i{font-style:normal;font-size:22px;font-weight:800}
+html.quiet .nx-adv .nx-at{display:none}
+.d-adv{flex-wrap:wrap}.d-adv .btn{min-height:52px}
+/* Odak kartı */
+.fc-wrap:empty{display:none}
+.fc-wrap{display:grid;gap:10px;margin:0 0 14px}
+.fc-card{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:128px;padding:16px 92px 16px 16px;border-radius:28px;background:linear-gradient(135deg,#fff8e1,#e3f2fd);box-shadow:0 6px 0 var(--line);text-align:left}
+.fc-ic svg{width:86px;height:86px}.fc-emo{display:grid;place-items:center;width:86px;height:86px;font-size:54px}
+.fc-tx{flex:1;display:grid;gap:2px}.fc-tx em{font-style:normal;font-size:13px;font-weight:700;opacity:.7}.fc-tx b{font-size:20px;line-height:1.15}.fc-tx small{opacity:.8}
+.fc-go{font-size:26px;font-weight:800}
+.fc-bb{position:absolute;right:8px;bottom:6px;width:74px;height:74px;pointer-events:none}.fc-bb svg{width:100%;height:100%}
+.fc-tg{justify-self:center;min-height:48px}
+html.quiet .fc-tx em,html.quiet .fc-tx small{display:none}
+/* Karşılama tanıtım kartları */
+.w-intro{margin:14px auto 4px;max-width:720px;width:100%}
+.in-h{display:flex;justify-content:space-between;align-items:center;margin:0 4px 8px}
+.in-skip{min-height:48px;padding:0 12px}
+.in-g{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.in-c{position:relative;scroll-snap-align:start;display:grid;gap:4px;padding:14px;border-radius:20px;background:var(--soft);box-shadow:0 4px 0 var(--line)}
+.in-c .in-i{font-size:32px}.in-c small{line-height:1.35}.in-n{position:absolute;right:12px;top:10px;font-style:normal;font-size:12px;opacity:.6}
+.jrdlg .box .in-g{grid-auto-flow:row;grid-auto-columns:auto}

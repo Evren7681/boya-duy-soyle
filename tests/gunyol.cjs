@@ -19,7 +19,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     // aile kartları yalnız 👨‍👩‍👧 penceresinde
     if(await p.evaluate(()=>!!document.querySelector('#toTalk,#toVoice,#toHunt,#toDuel,#toGuess,#home .fam')))fail('aile kartları ana ekranda duruyor');
     await p.click('#jrFamily');await p.waitForTimeout(200);const fg=await p.$$eval('#jrBox [data-fg]',x=>x.map(b=>b.dataset.fg));
-    if(fg.join()!=='talk,voice,hunt,duel,guess')fail('Aileyle Oyna penceresinde 5 oyun yok: '+fg);
+    if(fg.join()!=='talk,voice,hunt,duel,guess,tell')fail('Aileyle Oyna penceresinde 5 oyun yok: '+fg);
     await p.click('#jrBox [data-fg="hunt"]');await p.waitForTimeout(300);if(await on(p)!=='hunt')fail('Ev avı pencereden açılmadı');
     // geri tuşu ana ekranda haritaya döner
     await p.evaluate(()=>__t.show('journey',{tab:1}));await p.evaluate(()=>__t.show('tales',{tab:1}));await p.evaluate(()=>history.back());await p.waitForTimeout(300);if(await on(p)!=='journey')fail('geri tuşu haritaya dönmedi: '+await on(p));

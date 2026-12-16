@@ -35,5 +35,12 @@
     for(const id of Object.keys(map||{})){if(valid&&!valid(id))continue;const r=map[id],g=stage(r);
       s[['seen','know','learned'][g]].push(id);if(g===2&&r.t!=null&&today-r.t<7)s.week.push(id)}
     return s}
-  window.WordLoop={GAP,STAGES,stage,seen,ok,miss,due,pickRound,talkWords,summary};
+  // görünmez tekrar: son 48 saatte boyanan ya da ilk denemede kaçırılan kelimeler (önce kaçırılanlar, en yeni önce, en çok 3)
+  function priority(o){o=o||{};const now=o.now||Date.now(),win=o.win||48*3600e3,max=o.max==null?3:o.max,ok=o.valid||(()=>true),out=[];
+    const fresh=t=>typeof t==='number'&&now-t>=0&&now-t<=win;
+    const ms=Object.entries(o.missed||{}).filter(([id,t])=>fresh(t)).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+    const pn=(o.painted||[]).filter(x=>x&&fresh(x.t)).sort((a,b)=>b.t-a.t).map(x=>x.id);
+    for(const id of ms.concat(pn)){if(out.length>=max)break;if(id&&!out.includes(id)&&ok(id))out.push(id)}
+    return out}
+  window.WordLoop={GAP,STAGES,stage,seen,ok,miss,due,pickRound,talkWords,summary,priority};
 })();

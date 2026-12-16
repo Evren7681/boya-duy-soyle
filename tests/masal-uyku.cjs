@@ -12,7 +12,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(!E.getRecommendedTales({sunPhase:'set'}).slice(0,5).every(t=>t.isBedtime)||E.getRecommendedTales({timePart:'day'})[0].isBedtime)fail('uyku masalı önerisi');
     if(W.BDS_DINNER_CARDS.DINNER_CARDS_30.length!==30)fail('30 sohbet kartı yok')}
   const U=await srv.start();const b=await chromium.launch();
-  const T='show,openPic,mlLoad,mlFromPic,byId,applyAgeLook,prof,day,dk,get P(){return P},get scr(){return scr},save';
+  const T='get PT(){return PT},show,openPic,mlLoad,mlFromPic,byId,applyAgeLook,prof,day,dk,get P(){return P},get scr(){return scr},save';
   const start=async(age,o={})=>{const p=await b.newPage({viewport:o.vp||{width:390,height:844},acceptDownloads:true});p.on('pageerror',e=>fail(`JS (${age}): `+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|Failed to load resource/.test(m.text()))fail(`konsol (${age}): `+m.text())});
     if(o.time)await p.clock.install({time:new Date(o.time)});
     await p.addInitScript(()=>{window.__said=[];const ss=window.speechSynthesis;if(ss){const sp=ss.speak.bind(ss);ss.speak=u=>{window.__said.push(u.text);try{sp(u)}catch(e){};setTimeout(()=>{try{u.onend&&u.onend()}catch(e){}},30)}}});
@@ -22,6 +22,9 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.evaluate(()=>document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on')));return p};
   const said=p=>p.evaluate(()=>window.__said.join(' | '));const clr=p=>p.evaluate(()=>{window.__said.length=0});
   const W=(p,ms)=>p.waitForTimeout(ms);
+  // öğrenme-kilitli engel: görünüyorsa doğru seçeneği seçip yolun açılmasını bekler
+  const gate=async p=>{if(await p.isVisible('#ptGate .ob-o')){const i=await p.evaluate(()=>__t.PT.gate.G.opts.findIndex(z=>z.ok));await p.click(`#ptGate .ob-o[data-ob-i="${i}"]`);await W(p,1700)}};
+  const nx=async p=>{await gate(p);await p.click('#ptNext')};
 
   // ---- 1) 6 yaş, gündüz: Magic Loop kahramanı, Bobo pozu, 3 nokta + karar, yaprak ----
   {const p=await start(6,{time:'2026-12-16T10:00:00'});await p.clock.resume();
@@ -30,7 +33,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(!(await p.evaluate(()=>__t.mlLoad().some(c=>c.wordEn==='elephant'))))fail('fil kaydedilmedi');
     await p.evaluate(()=>__t.show('tales'));await W(p,400);
     const cards=await p.$$eval('#ptShelf [data-pt-tale]',x=>x.map(b=>[b.dataset.ptTale,b.classList.contains('bed')]));if(cards.length!==20)fail('rafta 20 masal yok: '+cards.length);if(cards[0]&&cards[0][1])fail('gündüz uyku masalı en üstte');
-    const ord=await p.evaluate(()=>{const s=document.getElementById('tales'),a=[...s.children].map(e=>e.id||e.className);return a.indexOf('ptShelf')>a.findIndex(x=>/seg2/.test(x))});if(!ord)fail('masal rafı sekmelerin altında değil');
+    const ord=await p.evaluate(()=>{const g=document.querySelector('#tales .seg2'),sh=document.getElementById('ptShelf');return !!(g.compareDocumentPosition(sh)&Node.DOCUMENT_POSITION_FOLLOWING)});if(!ord)fail('masal rafı sekmelerin altında değil');
     await clr(p);await p.click('#ptShelf [data-pt-tale="lion_and_tiny_mouse"]');await W(p,500);
     if(await p.evaluate(()=>__t.scr)!=='ptale')fail('masal ekranı açılmadı');
     const hero=await p.evaluate(()=>{const i=document.querySelector('#ptStage [data-story-hero-slot] image');return i?decodeURIComponent(i.getAttribute('href')):''});
@@ -43,17 +46,17 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await clr(p);await p.click(`#ptHs [data-hs="forest_lantern"]`,{force:true});await W(p,200);
     if(await p.$eval('#ptStage [data-story-bobo-slot]',g=>g.dataset.pose)!=='surprised'||pose0==='surprised')fail('dokunuşta Bobo pozu değişmedi');
     if(!/Warm golden light!/.test(await said(p)))fail('sıcak nokta cümlesi yok');
-    await p.click('#ptNext');await W(p,300);
+    await nx(p);await W(p,300);
     if(await p.isHidden('#ptChoices'))fail('5–7 yaşta karar kartı yok');if(!(await p.$eval('#ptNext',x=>x.disabled)))fail('karar vermeden ilerlenebiliyor');
     await clr(p);await p.click('#ptChoices [data-ch="untangle"]');await W(p,200);if(!/We untangled it gently/.test(await said(p)))fail('karar yanıtı yok');
     const vt0=await p.evaluate(()=>(__t.P.vt||[]).length);
-    await p.click('#ptNext');await W(p,300);await clr(p);await p.click('#ptNext');await W(p,400);
+    await nx(p);await W(p,300);await clr(p);await nx(p);await W(p,400);
     if(await p.isHidden('#ptDone'))fail('masal sonu kartı yok');
     const vt=await p.evaluate(()=>__t.P.vt.slice(-1)[0]);if(await p.evaluate(()=>__t.P.vt.length)!==vt0+1||vt.k!=='leaf'||vt.src!=='tale'||vt.v!=='yardim')fail('İyilik Ağacına yaprak eklenmedi: '+JSON.stringify(vt));
     if(!/A new Helping Others leaf bloomed on your Kindness Tree!/.test(await said(p)))fail('yaprak cümlesi söylenmedi: '+await said(p));
     if(await p.$eval('#ptStage [data-story-bobo-slot]',g=>g.dataset.pose)!=='celebrate_dance')fail('masal sonunda Bobo dans etmiyor');
     // aynı gün tekrar: yaprak çoğalmaz
-    await p.evaluate(()=>__t.show('tales'));await p.click('#ptShelf [data-pt-tale="lion_and_tiny_mouse"]');await W(p,300);for(let i=0;i<3;i++){if(await p.isVisible('#ptChoices [data-ch]'))await p.click('#ptChoices [data-ch="untangle"]');await p.click('#ptNext');await W(p,150)}
+    await p.evaluate(()=>__t.show('tales'));await p.click('#ptShelf [data-pt-tale="lion_and_tiny_mouse"]');await W(p,300);for(let i=0;i<3;i++){if(await p.isVisible('#ptChoices [data-ch]'))await p.click('#ptChoices [data-ch="untangle"]');await nx(p);await W(p,150)}
     if(await p.evaluate(()=>__t.P.vt.length)!==vt0+1)fail('aynı masal aynı gün ikinci yaprak verdi');
     // ---- Duygu Pusulası: üzgün → 3 nefes; kızgın → karala → gökkuşağı
     await p.evaluate(()=>__t.show('feel'));await W(p,300);if(await p.$$eval('#eComp [data-ec]',x=>x.length)!==5)fail('5 duygu yok');
@@ -87,12 +90,13 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   // ---- 2) 3 yaş, akşam: uyku masalları önde, kısa metin, 2 büyük nokta, karar yok; 2 nefes ----
   {const p=await start(3,{time:'2026-12-16T19:30:00'});await p.clock.resume();
     await p.evaluate(()=>__t.show('tales'));await W(p,400);
+    if(await p.isVisible('#taFcT')&&await p.getAttribute('#taFcT','aria-expanded')==='false'){await p.click('#taFcT');await W(p,200)}
     const bed=await p.$$eval('#ptShelf [data-pt-tale]',x=>x.slice(0,5).map(b=>b.classList.contains('bed')));if(bed.length!==5||bed.some(v=>!v))fail('akşam 5 uyku masalı en üstte değil');
     await clr(p);await p.click('#ptShelf [data-pt-tale="bobo_shares_apples"]');await W(p,500);
     if(!/Bobo sees a red apple! Yum!/.test(await said(p)))fail('3–4 yaş kısa metin okunmadı');
     const hs=await p.$$eval('#ptHs [data-hs]',x=>x.map(b=>[b.classList.contains('big'),Math.round(b.getBoundingClientRect().width)]));if(hs.length!==2||hs.some(h=>!h[0]||h[1]<60))fail('3–4 yaşta 2 büyük nokta yok: '+JSON.stringify(hs));
-    await p.click('#ptNext');await W(p,200);if(!(await p.isHidden('#ptChoices')))fail('3–4 yaşta karar kartı çıktı');
-    await p.click('#ptNext');await W(p,200);await p.click('#ptNext');await W(p,300);if(await p.isHidden('#ptDone'))fail('3 yaşta masal bitmedi');
+    await nx(p);await W(p,200);if(!(await p.isHidden('#ptChoices')))fail('3–4 yaşta karar kartı çıktı');
+    await nx(p);await W(p,200);await nx(p);await W(p,300);if(await p.isHidden('#ptDone'))fail('3 yaşta masal bitmedi');
     await p.evaluate(()=>__t.show('feel'));await W(p,300);await p.click('#eComp [data-ec="korkmus"]');await W(p,150);if(await p.$$eval('#ecN i',x=>x.length)!==2)fail('3–4 yaşta 2 nefes değil');
     // ---- 3) Bobo'yu Uyut: oyun güneşi battı → 3 adım ----
     await p.evaluate(()=>{__t.P.limit=10;__t.day().sec=10*60;__t.save()});await clr(p);await p.evaluate(()=>__t.show('journey'));await W(p,1200);

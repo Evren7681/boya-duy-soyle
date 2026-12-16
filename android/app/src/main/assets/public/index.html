@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-16.54">
+<meta name="bds-build" content="2026-12-16.55">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,6 +24,7 @@
   </div>
   <div class="w-bobo" id="wBobo" aria-hidden="true"></div>
   <div class="tools col w-main"><button class="btn big w-go" id="wGuest"><span>Hemen Başla</span><small>Kayıtsız dene · 15 saniyede oyunda</small></button></div>
+  <div class="w-intro" id="wIntro" hidden aria-label="Ebeveynler için kısa tanıtım"></div>
   <p class="w-trust">Reklam yok · Satın alma yok · Veriler telefonda kalır</p>
   <div class="w-acc"><p><button class="link" id="wReg">Ebeveyn hesabı oluştur</button> · <button class="link" id="wLogin">Giriş yap</button></p><small>İsteğe bağlı: yedekleme ve cihazlar arası eşitleme için.</small></div>
   <p class="small" style="text-align:center"><button class="link" data-legal>Gizlilik</button></p>
@@ -190,7 +191,7 @@
     <p id="dTr">kırmızı elma = red apple</p>
     
     <div class="tools dnav"><button class="btn" id="dHome">Kategoriler</button><button class="btn big" id="dNext">Sıradaki resim ▸</button></div>
-    <div class="tools"><button class="btn" id="dTerra"><span aria-hidden="true">🌿</span> Teraryuma gönder</button></div>
+    <div class="tools d-adv"><button class="btn big" id="dAdv"><span aria-hidden="true">⛵</span> Sıradaki Macera</button><button class="btn" id="dTerra"><span aria-hidden="true">🌿</span> Teraryumda Gör</button></div>
   </div>
   <button class="fin" id="cDone" aria-label="Bitti"><b>Bitti </b><span class="fin-c" aria-hidden="true">✓</span></button>
 </section>
@@ -199,8 +200,11 @@
   <div class="hdr"><button class="round" data-go="home" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Oyun dünyası</h2></div>
   <div class="seg2" role="group" aria-label="Oyun Adası"><button data-sw="games" class="on" aria-current="page">🎮 Oyunlar</button><button data-sw="listen">🎵 Dinle ve söyle</button></div>
   <p class="small" style="margin:0 0 10px">Her oyun 5 görevden oluşur. 5 görevi bitirince sürpriz kutlama ve yeni seviye!</p>
+  <div class="fc-wrap" id="gmFocus"></div>
+  <div class="fc-all" id="gmAll">
   <button class="btn big" id="gmMix" style="width:100%;margin-bottom:14px">Karışık oyna ▸</button>
   <div id="gmList"></div>
+  </div>
 </section>
 
 <section class="scr" id="fun">
@@ -340,6 +344,8 @@
 <section class="scr" id="tales">
   <div class="hdr"><h2>Masallar</h2></div>
   <div class="seg2" role="group" aria-label="Masal köşesi"><button data-sw="tales" class="on" aria-current="page">📚 Masallar</button><button data-sw="values">💛 Değerler</button></div>
+  <div class="fc-wrap" id="taFocus"></div>
+  <div class="fc-all" id="taAll">
   <div class="pt-shelf" id="ptShelf"></div>
   <h3 class="ds-shelf">✏️ Sen çiz, masal sürsün!</h3><div class="ds-cards">
   <button class="dscard" id="toDstory"><span class="dsc-i" aria-hidden="true">🌊</span><span><b>Bobo ve Nehir</b><small>Köprü, ay ve hediye çiz</small></span><i aria-hidden="true">▸</i></button>
@@ -348,6 +354,7 @@
   <div class="chips tcats" id="taleCats"></div>
   <div class="bobo-strip" id="boboStrip"></div>
   <div class="tales2" id="taleList"></div>
+  </div>
   <p class="small" style="text-align:center">Halk masalları ve Ezop masalları telifsizdir; çizimler ve anlatımlar bu uygulamaya özeldir.</p>
 </section>
 
@@ -375,6 +382,7 @@
   <div class="pt-stage" id="ptStage"></div>
   <div class="pt-text" id="ptText" aria-live="polite"></div>
   <div class="pt-ch" id="ptChoices" hidden></div>
+  <div class="pt-gate" id="ptGate" hidden></div>
   <div class="pt-done card" id="ptDone" hidden></div>
   <div class="tools"><button class="btn big" id="ptNext">İleri ▸</button></div>
 </section>
@@ -416,6 +424,10 @@
 <section class="scr" id="dstory">
   <div class="hdr"><button class="round" data-go="tales" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Bobo ve Nehir</h2></div>
   <div id="dsBody"></div>
+</section>
+<section class="scr" id="tell">
+  <div class="hdr"><button class="round" data-go="journey" aria-label="Haritaya dön"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Anlat, çiz</h2></div>
+  <div id="tcBody"></div>
 </section>
 <section class="scr" id="guess">
   <div class="hdr"><button class="round" data-go="home" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Çiz, tahmin et</h2></div>
@@ -621,6 +633,7 @@
   <div class="card din" id="pDin" data-pt="ozet"></div>
   <div class="card cop" id="pCop" data-pt="ozet"></div>
   <div class="card keep" id="pKeep" data-pt="ozet"></div>
+  <div class="card nf-c" id="pNew" data-pt="ozet"><h3>Neler farklı? <small>3 kısa kart</small></h3><p class="small">Bu uygulamayı diğerlerinden ayıran üç şey.</p><button class="btn" id="pNewB">Neler farklı?</button></div>
   <div class="card wk" id="pWk" data-pt="ozet"></div>
   <div class="card sk-c" id="pSkill" data-pt="gel"></div>
   <div class="card" id="pPlan" data-pt="plan"></div>
@@ -884,6 +897,7 @@
 <script src="agac.js"></script>
 <script src="gorev.js"></script>
 <script src="sozluk.js"></script>
+<script src="tahmin.js"></script>
 <script src="paket.js"></script>
 <script src="kitap.js"></script>
 <script src="app.js"></script>
