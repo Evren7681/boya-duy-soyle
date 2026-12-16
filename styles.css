@@ -791,7 +791,8 @@ html[data-motion=r] *,html[data-motion=r] *::before,html[data-motion=r] *::after
 .units{display:grid;gap:10px}
 .units .sec{margin:8px 4px 0}
 .unit{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:20px;padding:10px 12px;box-shadow:0 5px 0 var(--line);text-align:left;color:inherit;font:inherit;border:0;position:relative}
-.unit.lk{opacity:.55}
+.unit.lk{background:light-dark(#eef0f6,#262c5c);box-shadow:0 5px 0 light-dark(#d5d9e6,#1b2049)}.unit.lk .un-i{filter:grayscale(.9);opacity:.5}.unit.lk .bar{opacity:.5}
+/* kilitli ünite: soluk görünüm yalnız resimde, yazı okunur kalır (kontrast ≥4.5) */
 .unit.done{outline:3px solid var(--ok)}
 .unit em{font-style:normal;font-weight:700;color:var(--ok);font-size:20px}
 .unit em.lk{font-size:13px;color:inherit;opacity:.8}
@@ -2903,3 +2904,32 @@ html.quiet .qic{margin:0;font-size:1.6em;line-height:1}
 html.quiet #tabs .tb-ic{width:40px;height:40px;margin:0}
 .atpaint .bp-txt{min-width:0;overflow-wrap:anywhere}
 @media (max-width:480px){.atpaint{flex-direction:column;text-align:center}.atpaint .bp-pic{width:180px;height:180px}html.quiet .atpaint .bp-pic{width:240px;height:240px}}
+
+.hw-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.hw-l li{background:var(--soft);border-radius:14px;padding:6px 10px}.hw-l small{opacity:.7}
+/* boyama Bitti panelindeki canlandı kartı: yatay, kompakt */
+.d-live{display:grid;grid-template-columns:120px 1fr;grid-template-areas:"pic t" "pic go";gap:6px 12px;align-items:center;text-align:left;margin:10px 0 4px;padding:10px;background:var(--soft);border-radius:22px}
+.d-live[hidden]{display:none}
+.d-live .lv-pic{grid-area:pic;width:120px;height:120px;margin:0}
+.d-live .lv-t{grid-area:t;margin:0}.d-live .lv-t b{font-size:19px}
+.d-live .lv-go{grid-area:go;margin:0;gap:8px}
+.d-live .lv-b{min-height:72px;font-size:16px}.d-live .lv-b span{font-size:26px}
+html.quiet .d-live .lv-b{min-height:96px}html.quiet .d-live .lv-b span{font-size:44px}
+html.quiet .d-live{grid-template-areas:"pic go" "pic go"}
+/* yatay tablette boyama yan paneli dar: araç adları simgenin altına (yazı sıkışıp kaybolmasın) */
+@media (orientation:landscape) and (min-width:640px){#pTools .pt{flex-direction:column;gap:2px;padding:6px 3px;min-height:58px}#pTools .pt b{font-size:12px;line-height:1.1;white-space:nowrap}}
+
+.pt-gift{display:flex;align-items:center;gap:10px;width:100%;background:#fff8e1;border-radius:18px;padding:8px 10px;margin-bottom:8px;text-align:left}
+.pt-gift-i{width:56px;height:56px;flex:none}.pt-gift-i svg{width:100%;height:100%}
+.pt-gift b{display:block}.pt-gift small{opacity:.75}.pt-gift .btn{margin-left:auto}
+html.quiet .pt-gift div{display:none}html.quiet .pt-gift .btn{min-width:96px;min-height:96px;font-size:0}html.quiet .pt-gift .btn span{font-size:40px}
+.ter-gift{pointer-events:none;animation:terGift 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes terGift{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.ter-gift{animation:none}}
+/* 3–4 yaş: masal dokunma noktası görünüşte aynı (68px), dokunma alanı 96px */
+html.quiet .pt-spot.big{width:96px;height:96px;margin:-48px 0 0 -48px;border:0;background:none;box-shadow:none;isolation:isolate;display:grid;place-items:center}
+html.quiet .pt-spot.big::before{content:'';position:absolute;inset:14px;border:3px solid #fff;border-radius:50%;background:rgba(255,236,150,.55);box-shadow:0 0 0 4px rgba(255,214,79,.45);z-index:-1}
+html.quiet .pt-spot.big.found::before{background:rgba(255,255,255,.35);box-shadow:none}
+/* 3–4 yaş: üst çubuk düğmeleri 64px */
+html.quiet .hdr .round{width:64px;height:64px}
+html.quiet .mapb{width:64px;height:64px;min-width:64px;min-height:64px}
+@media (max-width:480px){html.quiet .hdr h2{font-size:21px;line-height:1.15;overflow-wrap:anywhere;min-width:0}}

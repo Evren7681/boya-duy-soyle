@@ -9,7 +9,7 @@
 | Dal | `main` |
 | Canlı site | https://billowing-art-1395.evren-zak.workers.dev |
 | Android uygulama kimliği | `com.boyaduysoyle.app` (Capacitor 7) |
-| Sürüm numarası | `index.html` içindeki `bds-build` (ör. `2026-12-16.58`) |
+| Sürüm numarası | `index.html` içindeki `bds-build` (ör. `2026-12-16.59`) |
 
 ## Nerede ne var
 - `index.html`: tüm ekranlar (`<section class="scr" id="...">`).
@@ -24,7 +24,8 @@
 - `kitap.js`: 15 şablonu boyama kataloğuna bağlayan ince köprü (3–4 yaşta bölgeler sadeleşir).
 - `terzi-kuafor.js` (Masal Terzisi & Kuaför, `#tailor`) ve `sihirli-garaj.js` (Bobo'nun Sihirli Garajı, `#garage`): yaratıcı oyunların saf çizim/kural modülleri; ekran mantığı `app.js` sonundaki blokta.
 - `src/assets-pack/studio-drops/`: stüdyoda üretilen görseller (Bobo pozları, masal sahneleri). `npm run studio` (ya da `npm run build`) bunları doğrulayıp `studio/` ve `studio-manifest.js` üretir; `varlik.js` görsel varsa onu, yoksa koddaki SVG'yi kullanır. Ayrıntı: klasördeki `BENIOKU.md`. `studio/` ve `studio-manifest.js`'i elle değiştirme.
-- `tests/`: 58 otomatik test (`npm test`); hızlı birim testleri: `node tests/birim.cjs` (~1 sn).
+- `tests/`: 61 otomatik test (`npm test`, ~12 dk); hızlı grup: `npm run test:hizli` (~1 dk, 7 test); yalnız birim: `node tests/birim.cjs` (~1 sn).
+- Stüdyo görselleri: `npm run studio` (tara) ve `npm run studio:onizle` (`studio-onizleme.html`: gelen / bekleyen / hatalı yuvalar). Sıradaki görsel siparişi: `src/assets-pack/studio-drops/drop-02-bobo-sahneler/SARTNAME.md`.
 
 ## Yeni bir `.js` dosyası eklersen
 Dosyayı şu üç yere de ekle: `index.html` (script satırı), `sw.js` (`CORE` listesi), `tools/build.mjs` (`JS` listesi).

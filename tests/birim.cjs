@@ -51,5 +51,13 @@ const vm=require('vm'),fs=require('fs'),path=require('path'),os=require('os');co
     const {scan}=await import(path.join(__dirname,'../tools/studio-tara.mjs'));const S=await scan({src:path.join(T,'src'),dst:path.join(T,'out'),log:()=>{}});
     ok(S.tales.length===1,'tara: masal alınmadı');ok(S.pend.some(x=>/yok\.jpg/.test(x)),'tara: eksik görsel beklemede değil');ok(S.slots['scene/rainbow_meadow']&&S.slots['scene/rainbow_meadow'].hs.length===1,'tara: yuva noktası');
     ok(S.errs.some(e=>/geçersiz yuva/.test(e)),'tara: geçersiz yuva yakalanmadı');ok(!Object.keys(S.items).length,'tara: görsel yokken öğe çıktı');fs.rmSync(T,{recursive:true,force:true})}
+  // ---- drop-02 şartnamesi + önizleme aracı: gerçek klasör, geçici çıktı ----
+  {const T=fs.mkdtempSync(path.join(os.tmpdir(),'birim-on-')),out=path.join(T,'on.html');
+    const {preview}=await import(path.join(__dirname,'../tools/studio-onizle.mjs'));const P=await preview({out,quiet:true});const H=fs.readFileSync(out,'utf8');
+    ok(P.hatali===0,'önizleme: depodaki drop klasörlerinde hata var');ok(P.bekleyen>=22,'önizleme: drop-02 yuvaları bekleyen görünmedi ('+P.bekleyen+')');
+    ['bobo/idle_wave','bobo/sleeping_blanket','scene/ocean_cove','scene/cloud_observatory'].forEach(k=>ok(H.includes('<code>'+k+'</code>'),'önizleme: '+k+' yok'));
+    const J=JSON.parse(fs.readFileSync(path.join(__dirname,'../src/assets-pack/studio-drops/drop-02-bobo-sahneler/drop.json'),'utf8'));
+    for(const F of J.files.filter(f=>/^scene\./.test(f.assetSlot)))for(const h of F.hotspots){const inHero=h.yPercent>50&&h.xPercent>18&&h.xPercent<82;ok(!inHero,`drop-02: ${F.assetSlot}/${h.id} Bobo/kahraman alanında`)}
+    fs.rmSync(T,{recursive:true,force:true})}
   const ms=Date.now()-t0;ok(ms<15000,'birim testleri yavaş: '+ms+'ms');
   if(errs.length){console.error('BİRİM HATALARI:\n- '+errs.join('\n- '));process.exit(1)}console.log(`birim: tamam (${ms} ms)`)})().catch(e=>{console.error(e);process.exit(1)});

@@ -1,0 +1,45 @@
+{
+  "targetFolder": "src/assets-pack/studio-drops/drop-02-bobo-sahneler/",
+  "files": [
+    { "fileName": "bobo_idle_wave.png", "assetSlot": "bobo.idle_wave", "aspectRatio": "1:1", "hotspots": [] },
+    { "fileName": "bobo_happy_jump.png", "assetSlot": "bobo.happy_jump", "aspectRatio": "1:1", "hotspots": [] },
+    { "fileName": "bobo_curious_peek.png", "assetSlot": "bobo.curious_peek", "aspectRatio": "1:1", "hotspots": [] },
+    { "fileName": "bobo_proud_clap.png", "assetSlot": "bobo.proud_clap", "aspectRatio": "1:1", "hotspots": [] },
+    { "fileName": "bobo_thinking.png", "assetSlot": "bobo.thinking", "aspectRatio": "1:1", "hotspots": [] },
+    { "fileName": "bobo_surprised.png", "assetSlot": "bobo.surprised", "aspectRatio": "1:1", "hotspots": [] },
+    { "fileName": "bobo_gentle_help.png", "assetSlot": "bobo.gentle_help", "aspectRatio": "1:1", "hotspots": [] },
+    { "fileName": "bobo_celebrate_dance.png", "assetSlot": "bobo.celebrate_dance", "aspectRatio": "1:1", "hotspots": [] },
+    { "fileName": "bobo_sleepy_yawn.png", "assetSlot": "bobo.sleepy_yawn", "aspectRatio": "1:1", "hotspots": [] },
+    { "fileName": "bobo_sleeping_blanket.png", "assetSlot": "bobo.sleeping_blanket", "aspectRatio": "1:1", "hotspots": [] },
+    { "fileName": "scene_sunny_meadow.jpg", "assetSlot": "scene.sunny_meadow", "aspectRatio": "16:9",
+      "hotspots": [
+        { "id": "sun", "xPercent": 86, "yPercent": 16, "wordEn": "sun", "wordTr": "güneş" },
+        { "id": "tree", "xPercent": 10, "yPercent": 34, "wordEn": "tree", "wordTr": "ağaç" },
+        { "id": "butterfly", "xPercent": 50, "yPercent": 22, "wordEn": "butterfly", "wordTr": "kelebek" } ] },
+    { "fileName": "scene_whispering_forest.jpg", "assetSlot": "scene.whispering_forest", "aspectRatio": "16:9",
+      "hotspots": [
+        { "id": "mushroom", "xPercent": 9, "yPercent": 80, "wordEn": "mushroom", "wordTr": "mantar" },
+        { "id": "owl", "xPercent": 84, "yPercent": 20, "wordEn": "owl", "wordTr": "baykuş" },
+        { "id": "leaf", "xPercent": 48, "yPercent": 14, "wordEn": "leaf", "wordTr": "yaprak" } ] },
+    { "fileName": "scene_starlight_bedroom.jpg", "assetSlot": "scene.starlight_bedroom", "aspectRatio": "16:9",
+      "hotspots": [
+        { "id": "moon", "xPercent": 50, "yPercent": 16, "wordEn": "moon", "wordTr": "ay" },
+        { "id": "lamp", "xPercent": 90, "yPercent": 44, "wordEn": "lamp", "wordTr": "lamba" },
+        { "id": "teddy", "xPercent": 9, "yPercent": 78, "wordEn": "teddy bear", "wordTr": "oyuncak ayı" } ] },
+    { "fileName": "scene_rainbow_village.jpg", "assetSlot": "scene.rainbow_village", "aspectRatio": "16:9",
+      "hotspots": [
+        { "id": "rainbow", "xPercent": 50, "yPercent": 14, "wordEn": "rainbow", "wordTr": "gökkuşağı" },
+        { "id": "house", "xPercent": 10, "yPercent": 40, "wordEn": "house", "wordTr": "ev" },
+        { "id": "fountain", "xPercent": 88, "yPercent": 72, "wordEn": "fountain", "wordTr": "çeşme" } ] },
+    { "fileName": "scene_ocean_cove.jpg", "assetSlot": "scene.ocean_cove", "aspectRatio": "16:9",
+      "hotspots": [
+        { "id": "lighthouse", "xPercent": 88, "yPercent": 30, "wordEn": "lighthouse", "wordTr": "deniz feneri" },
+        { "id": "boat", "xPercent": 46, "yPercent": 34, "wordEn": "boat", "wordTr": "tekne" },
+        { "id": "shell", "xPercent": 10, "yPercent": 84, "wordEn": "shell", "wordTr": "deniz kabuğu" } ] },
+    { "fileName": "scene_cloud_observatory.jpg", "assetSlot": "scene.cloud_observatory", "aspectRatio": "16:9",
+      "hotspots": [
+        { "id": "telescope", "xPercent": 88, "yPercent": 38, "wordEn": "telescope", "wordTr": "teleskop" },
+        { "id": "star", "xPercent": 50, "yPercent": 12, "wordEn": "star", "wordTr": "yıldız" },
+        { "id": "cloud", "xPercent": 10, "yPercent": 70, "wordEn": "cloud", "wordTr": "bulut" } ] }
+  ]
+}

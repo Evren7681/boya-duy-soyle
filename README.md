@@ -20,6 +20,7 @@
 
 ```bash
 npm install          # ilk seferde
+npm run test:hizli   # ~1 dk, sık kullanılan hızlı grup
 npm test             # tüm ekranlar, 4 ekran boyutu, 276 resim, çevrimdışı açılış
 npm run build        # dist/ klasörünü üretir (web ve mağaza sürümü buradan çıkar)
 npm run test:dist    # dist/ paketini test eder

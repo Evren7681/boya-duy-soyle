@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-16.58">
+<meta name="bds-build" content="2026-12-16.59">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -189,9 +189,11 @@
     <p class="d-pr" id="dPr"></p>
     <div class="w" id="dWord">A red apple!</div>
     <p id="dTr">kırmızı elma = red apple</p>
-    
+    <div class="d-live lv-card" id="dLive" hidden><div class="lv-pic"><img id="dLiveImg" class="cr-anim cr-hop" alt=""><span class="lv-leaf" aria-hidden="true">🌿</span></div>
+      <p class="lv-t"><b>Teraryumda canlandı!</b><small lang="en">It came alive!</small></p>
+      <div class="lv-go" id="dLiveGo"><button class="lv-b lv-tale" id="dTale" aria-label="Masala götür"><span aria-hidden="true">📖</span><b>Masala götür</b></button><button class="lv-b lv-terra" id="dTerra" aria-label="Teraryumda Gör"><span aria-hidden="true">🌿</span><b>Teraryumda Gör</b></button></div></div>
     <div class="tools dnav"><button class="btn" id="dHome">Kategoriler</button><button class="btn big" id="dNext">Sıradaki resim ▸</button></div>
-    <div class="tools d-adv"><button class="btn big" id="dAdv"><span aria-hidden="true">⛵</span> Sıradaki Macera</button><button class="btn" id="dTerra"><span aria-hidden="true">🌿</span> Teraryumda Gör</button></div>
+    <div class="tools d-adv"><button class="btn big" id="dAdv"><span aria-hidden="true">⛵</span> Sıradaki Macera</button></div>
   </div>
   <button class="fin" id="cDone" aria-label="Bitti"><b>Bitti </b><span class="fin-c" aria-hidden="true">✓</span></button>
 </section>
@@ -656,6 +658,7 @@
   <div class="card sk-c" id="pSkill" data-pt="gel"></div>
   <div class="card" id="pPlan" data-pt="plan"></div>
   <div class="card wl" id="pLoop" data-pt="gel"></div>
+  <div class="card wl" id="pHeard" data-pt="gel" hidden></div>
   <div class="card" id="pAgeSug" data-pt="ozet" hidden></div>
   <div class="card eve" id="pEve" data-pt="ozet"></div>
   <div class="card" data-pt="gel">

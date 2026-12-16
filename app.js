@@ -500,7 +500,7 @@ const FIN_HTML='<b>Bitti </b><span class="fin-c" aria-hidden="true">✓</span>';
 function openPic(id){
   pic=byId(id);P.fills[pic.id]=P.fills[pic.id]||{};$('cDone').hidden=false;
   $('cTitle').innerHTML=`${pic.en}<small>${pic.tr}</small>`;fitTitle($('cTitle'));
-  $('done').classList.remove('on');$('page').classList.remove('yay');$('cname').textContent='';
+  $('done').classList.remove('on');$('dLive').hidden=true;$('page').classList.remove('yay');$('cname').textContent='';
   show('color');setErase(false);renderPal();$('mcPanel').hidden=true;renderWordStrip(pic);picPos();pUndoState();$('pDock').classList.toggle('big',ptools().big);
   if(paintMode()==='tap'){$('page').innerHTML=svgOf(pic);paint($('page'),pic);$('paintHint').textContent='Bir renk seç, boyamak istediğin yere dokun.'}
   else{setupFinger();$('paintHint').textContent=paintMode()==='finger'?'Parmağınla içini boya! Çizgilerin dışına taşmaz.':'Parmağınla boya ya da hızlıca dokun, içi dolsun!'}
@@ -598,7 +598,7 @@ $('cDone').onclick=()=>{if(!pic||$('done').classList.contains('on'))return;const
   SFX.tap();finish()};
 function finish(){
   $('cDone').hidden=true;wallColor(pic);
-  if(!P.done.includes(pic.id))P.done.push(pic.id);P.paintT=P.paintT||{};P.paintT[pic.id]=Date.now();day().col++;questDo('col');dayDo('art');const mysNow=afterFinish();$('dPr').textContent=praise('col');const ml=mlFromPic(pic);if(ml)$('dPr').textContent=ml.praiseTr;
+  if(!P.done.includes(pic.id))P.done.push(pic.id);P.paintT=P.paintT||{};P.paintT[pic.id]=Date.now();day().col++;questDo('col');dayDo('art');const mysNow=afterFinish();$('dPr').textContent=praise('col');const ml=mlFromPic(pic);if(ml)$('dPr').textContent=ml.praiseTr;dLiveShow(ml);
   const mc=PAL.find(c=>c.c===P.fills[pic.id][pic.main])||cur;
   let en,tr;
   if(pic.nc||age()===3){en=`${cap(pic.en)}!`;tr=`${pic.tr} = ${pic.en}`}
@@ -1595,7 +1595,7 @@ function renderParent(){
   $('pProfs').innerHTML=profiles.map(x=>`<button class="pr${x.id===pid?' cur':''}" data-pid="${x.id}">${avHtml(x.av)}<b>${esc(x.name||'Çocuk')}</b><span>${AGE[x.age].label}</span></button>`).join('');
   $('pDel').hidden=profiles.length<2;$('pAdd').hidden=profiles.length>=4;
   renderWeekAll();$('wkTitle').textContent=`${p.name||'Çocuğunuz'} · son 7 gün`;
-  const words=[...new Set(w.flatMap(d=>d.v.words))];renderLoop();renderAgeSug();
+  const words=[...new Set(w.flatMap(d=>d.v.words))];renderLoop();renderHeard();renderAgeSug();
   $('pWords').textContent=words.length;$('pWins').textContent=w.reduce((s,d)=>s+d.v.wins,0);$('pDone').textContent=w.reduce((s,d)=>s+d.v.col,0);
   $('pStreak').textContent=P.garden||0;$('pStk').textContent=`${Object.keys(P.stickers||{}).length+(P.gifts||[]).length} / ${PICS.length+GIFTS.length}`;$('pUnitsH').innerHTML=age()<7?'Kelime yolu <small style="font-weight:600;opacity:.7">(okul öncesi)</small>':'Okul yolu <small style="font-weight:600;opacity:.7">(MEB 2. sınıf İngilizce üniteleri)</small>';$('pUnits').innerHTML=UL().map(u=>`<li class="${uSt()[u.id]?'ok':''}"><b>${u.no}. ${esc(u.en)} <small>${esc(u.tr)}</small></b><span class="bar"><i style="width:${uProg(u)/u.words.length*100}%"></i></span><span>${uProg(u)}/${u.words.length} kelime gördü · ${uMast(u)} kelimeyi öğrendi${uSt()[u.id]?' · ünite bitti ✓':''}</span></li>`).join('');$('pEve').innerHTML=eveningCard();
   const mx=Math.max(P.limit*60,...w.map(d=>d.v.sec));
@@ -4153,7 +4153,8 @@ function renderTerrarium(){const box=$('vTerra'),C=window.BDS_TERRARIUM_CONFIG;i
   const list=mlLoad(),pl=C.placeCreationsInTerrarium(list);renderTerrarium.list=pl;
   L.innerHTML=pl.map(({creation:c,slot},i)=>{const z=Math.round(400*slot.scale),ox=Math.round((c.pivotX||200)/400*z),oy=Math.round((c.pivotY||340)/400*z),a=['fly','float','swim','sway','hop'].includes(c.animType)?c.animType:'hop';
     return `<g class="ter-cr" data-ml="${esc(c.id)}" data-i="${i}" role="button" tabindex="0" aria-label="${esc(c.wordTr)}"><image class="cr-anim cr-${a}" href="${c.svgDataUrl}" x="${slot.x-z/2}" y="${slot.y-z/2}" width="${z}" height="${z}" style="transform-origin:${ox}px ${oy}px;animation-delay:${(i*.41%1.8).toFixed(2)}s"/></g>`}).join('');
-  C.TERRARIUM_CARE_ITEMS.forEach(it=>{const g=sv.querySelector('#'+it.svgId);if(g){g.classList.add('ter-care');g.setAttribute('role','button');g.setAttribute('tabindex','0');g.setAttribute('aria-label',it.trName);g.dataset.care=it.id}});
+  terGifts(L,pl);
+  C.TERRARIUM_CARE_ITEMS.forEach(it=>{const g=sv.querySelector('#'+it.svgId);if(g&&young()&&!g.querySelector('.ter-hit')){try{const bb=g.getBBox(),r=TER_HIT/2;g.insertAdjacentHTML('afterbegin',`<circle class="ter-hit" cx="${(bb.x+bb.width/2).toFixed(1)}" cy="${(bb.y+bb.height/2).toFixed(1)}" r="${r}" fill="#000" fill-opacity="0"/>`)}catch(e){}}if(g){g.classList.add('ter-care');g.setAttribute('role','button');g.setAttribute('tabindex','0');g.setAttribute('aria-label',it.trName);g.dataset.care=it.id}});
   if(!pl.length)box.insertAdjacentHTML('beforeend',`<div class="ter-empty"><p>Boyadığın resimler burada canlanacak!</p><button class="btn sm" data-go="home">🖍️ Boyamaya git</button></div>`)}
 function terCare(id){const C=window.BDS_TERRARIUM_CONFIG,it=C&&C.TERRARIUM_CARE_ITEMS.find(x=>x.id===id),sv=$('vTerra')&&$('vTerra').querySelector('svg');if(!it||!sv)return;
   const crs=[...sv.querySelectorAll('.ter-cr image')],pulse=(cls,ms)=>crs.forEach((im,i)=>{im.classList.remove(cls);void im.getBoundingClientRect();setTimeout(()=>im.classList.add(cls),i*60);setTimeout(()=>im.classList.remove(cls),ms+i*60)});
@@ -4164,7 +4165,7 @@ function terCare(id){const C=window.BDS_TERRARIUM_CONFIG,it=C&&C.TERRARIUM_CARE_
   else{[784,988,1175,1319,1568].forEach((f,i)=>tone(f,i*.12,.5,'sine',.08));pulse('cr-dance',2000)}
   guide(it.enMessage,it.trMessage)}
 $('vTerra').addEventListener('click',e=>{const c=e.target.closest('[data-care]');if(c){terCare(c.dataset.care);return}const dc=e.target.closest('[data-dec]');if(dc&&!e.target.closest('.ter-cr')){terDecSay(dc);return}
-  const g=e.target.closest('.ter-cr');if(g){const L=renderTerrarium.list||[],x=L[+g.dataset.i];if(!x)return;const c2=x.creation;SFX.pop();guide(c2.praiseEn||`Look! Your ${c2.wordEn}!`,c2.praiseTr||`Bak! Senin ${c2.wordTr}!`);
+  const g=e.target.closest('.ter-cr');if(g){const L=renderTerrarium.list||[],x=L[+g.dataset.i];if(!x)return;const c2=x.creation;SFX.pop();if(!terGiftSay(c2))guide(c2.praiseEn||`Look! Your ${c2.wordEn}!`,c2.praiseTr||`Bak! Senin ${c2.wordTr}!`);
     const im=g.querySelector('image');if(im){im.classList.remove('cr-jump');void im.getBoundingClientRect();im.classList.add('cr-jump');setTimeout(()=>im.classList.remove('cr-jump'),1300)}}});
 $('vTerra').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-care],.ter-cr,[data-dec]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 // ---- Sanat Müzesi (album): Magic Loop eserleri çerçeveli duvarda ----
@@ -4232,7 +4233,7 @@ function ptSceneSvg(id,o){const S=window.BDS_STORY_SCENES,V=window.Varlik,k='sce
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" data-story-scene="${esc(id)}" data-studio="1" role="img" aria-label="${esc(sc.trName)}">${V.svgImage(k,{w:800,h:450,fit:'slice'})}
     <g data-story-bobo-slot transform="translate(${bx}, ${by})">${o.boboSvgDataUrl?`<image href="${o.boboSvgDataUrl}" x="${-bs/2}" y="${-bs/2}" width="${bs}" height="${bs}"/>`:''}</g>
     <g data-story-hero-slot transform="translate(${hx}, ${hy})">${c&&c.svgDataUrl?`<image href="${c.svgDataUrl}" x="${-hs/2}" y="${-hs/2}" width="${hs}" height="${hs}" data-creation-id="${esc(c.id||'')}"/>`:''}</g></svg>`}
-function openPtale(id,o={}){PT.gate=null;const E=window.BDS_STORY_ENGINE;if(!E)return;
+function openPtale(id,o={}){PT.gate=null;PT.got=[];const E=window.BDS_STORY_ENGINE;if(!E)return;
   PT.s=E.createStorySession(id,{age:age(),paintedCreations:o.hero?[o.hero]:mlLoad()});PT.uid=(PT.uid||0)+1;
   show('ptale');$('ptTitle').textContent=PT.s.tale.titleTr;$('ptDone').hidden=true;
   ptRenderScene();ptRenderPage(true)}
@@ -4269,7 +4270,7 @@ function ptRenderPage(first){const E=window.BDS_STORY_ENGINE,s=PT.s,t=ptText(),y
   if(first&&s.heroIntroEn)guide(s.heroIntroEn,s.heroIntroTr,'',{end:()=>setTimeout(read,400)});else read()}
 $('ptStage').addEventListener('click',e=>{const b=e.target.closest('[data-hs]');if(!b||!PT.s)return;const E=window.BDS_STORY_ENGINE;
   PT.s=E.tapHotspot(PT.s,b.dataset.hs);const h=PT.s.tale.hotspots.find(x=>x.id===b.dataset.hs);b.classList.add('found');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
-  SFX.pop();ptPose();if(h)guide(h.enChunk,h.reactionTr)});
+  SFX.pop();ptPose();if(h){guide(h.enChunk,h.reactionTr);const hid=heard(h.wordEn,h.wordTr||h.trLabel,'tale',[h.id]);if(hid)(PT.got=PT.got||[]).push(hid)}});
 $('ptChoices').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b||!PT.s)return;PT.s=window.BDS_STORY_ENGINE.chooseBranch(PT.s,b.dataset.ch);SFX.ok();
   $('ptChoices').querySelectorAll('[data-ch]').forEach(x=>x.classList.toggle('sel',x===b));$('ptNext').disabled=false;ptPose();guide(PT.s.reactionEn,PT.s.reactionTr)});
 $('ptSay').onclick=()=>{if(!PT.s)return;SFX.tap();if(PT.s.completed&&PT.s.kindnessLeaf)say(PT.s.kindnessLeaf.messageEn);else{const t=ptText();guide(t.en,t.tr)}};
@@ -4282,6 +4283,7 @@ function ptFinish(){const s=PT.s,L=s.kindnessLeaf;ptPose();$('ptNext').hidden=tr
   try{dayDo('story')}catch(e){}save();
   $('ptText').innerHTML=`<b lang="en">${esc(L?L.messageEn:'The end!')}</b><span>${esc(L?L.messageTr:'Masal bitti!')}</span>`;
   $('ptDone').innerHTML=`<span class="pt-leaf" style="--lc:${L?L.leafColor:'#7FB685'}" aria-hidden="true"><svg viewBox="-12 -12 24 24"><path d="M-8 2c5-7 13-7 16-5-3 7-11 9-16 5z" fill="var(--lc)" stroke="#33691e" stroke-width="1.2"/></svg></span><div><b>${L?esc(L.valueTr)+' yaprağı':'Masal bitti'}</b><small>${again?'Bu masalın yaprağı bugün zaten açtı.':'İyilik Ağacına eklendi.'}</small></div><div class="tools"><button class="btn" data-go="values">🌳 Ağaca bak</button><button class="btn" data-go="tales">📚 Başka masal</button></div>`;
+  {const g=ptGift();if(g)$('ptDone').insertAdjacentHTML('afterbegin',g)}
   $('ptDone').hidden=false;SFX.ok();if(L)say(L.messageEn)}
 
 // =============== Paket 4a: Bobo'yu Uyut (sure.js 'done' → sert kilit yerine 3 adımlı ağlatmayan kapanış) ===============
@@ -4446,6 +4448,8 @@ function advPool(id){const base=agePics().filter(q=>q.th!=='numbers'&&q.th!=='sh
 function advSrc(){const P2=P||{},en={};agePics().forEach(q=>{en[q.en]=q.id});
   const painted=[];try{mlLoad().forEach(c=>{const id=en[c.wordEn];if(id)painted.push({id,t:c.createdAt})})}catch(e){}
   Object.entries(P2.paintT||{}).forEach(([id,t])=>{if(typeof t==='number')painted.push({id,t})});
+  // masalda, teraryumda, atölyede dokunup duyulan kelimeler de 48 saat içinde oyunda bir kez daha çıkar
+  Object.entries(P2.heardT||{}).forEach(([id,t])=>{if(typeof t==='number')painted.push({id,t})});
   return {painted,missed:P2.miss1||{},valid:id=>{const q=byId(id);return !!q&&ageOK(q)&&q.th!=='numbers'&&q.th!=='shapes'}}}
 function wordPri(){try{return WordLoop.priority(advSrc())}catch(e){return []}}
 $('dAdv').onclick=()=>{if(pic)advGo(pic.id)};
@@ -4549,7 +4553,7 @@ $('tkBody').addEventListener('click',e=>{if(!TK)return;const b=e.target.closest(
   if(b.id==='tkToDress'){SFX.tap();TK.stage='dress';TK.part='dress';tkRender();guide('Now the costume! Pick a dress, a cape and a crown.','Şimdi kostüm! Kıyafet, pelerin ve taç seç.');return}
   if(b.dataset.tkp){SFX.tap();TK.part=b.dataset.tkp;tkRender();return}
   const cur=TK.L.out[TK.part],colOf=hex=>PAL.find(x=>x.c===hex);
-  if(b.dataset.tki){cur.id=b.dataset.tki;SFX.tap();tkRender();tkSay(Terzi.phrase(TK.part,cur.id,colOf(cur.c),cur.t));return}
+  if(b.dataset.tki){cur.id=b.dataset.tki;SFX.tap();tkRender();tkSay(Terzi.phrase(TK.part,cur.id,colOf(cur.c),cur.t));{const it=Terzi.itemOf(TK.part,cur.id);if(it&&cur.id!=='none')heard(it.en,it.tr,'tailor',[cur.id])}return}
   if(b.dataset.tkc){const c=PAL.find(x=>x.en===b.dataset.tkc);cur.c=c.c;if(cur.id==='none'){const it=Terzi.itemsFor(TK.part,young()).find(x=>x.id!=='none');if(it)cur.id=it.id}SFX.tap();tkRender();tkSay(Terzi.phrase(TK.part,cur.id,c,cur.t));return}
   if(b.dataset.tkx){cur.t=b.dataset.tkx;if(cur.id==='none'){const it=Terzi.itemsFor(TK.part,young()).find(x=>x.id!=='none');if(it)cur.id=it.id}SFX.ok();tkRender();tkSay(Terzi.phrase(TK.part,cur.id,colOf(cur.c),cur.t));return}
   if(b.id==='tkTale'){SFX.tap();tkTale();return}if(b.id==='tkNew'){SFX.tap();openTailor();return}
@@ -4661,7 +4665,7 @@ function renderPainter(){const el=$('atPainter');if(!el)return;const V=window.Va
   const sp=(V&&V.spots(k).length?V.spots(k):PAINTER_SP).map(vkSp).filter(h=>h&&h.wordEn&&h.xPercent>=0&&h.xPercent<=100&&h.yPercent>=0&&h.yPercent<=100).slice(0,4);
   const pic=V?V.img(k,{cls:'bp-img',alt:'',yedek:painterCode}):painterCode();
   el.innerHTML=`<div class="bp-pic" data-studio="${V&&V.has(k)?1:0}">${pic}${sp.map(h=>`<button class="bp-spot" data-bpw="${esc(h.id)}" style="left:${h.xPercent}%;top:${h.yPercent}%" aria-label="${esc(h.wordTr)} · ${esc(h.wordEn)}"><span aria-hidden="true">✨</span></button>`).join('')}</div><div class="bp-txt"><b>Ressam Bobo</b><span>Bereye ve fırçaya dokun, Bobo İngilizcesini söylesin.</span></div>`;
-  el.querySelectorAll('[data-bpw]').forEach(b=>b.onclick=()=>{const h=sp.find(x=>x.id===b.dataset.bpw);if(!h)return;SFX.tap();b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');guide(cap(h.wordEn)+'!',cap(h.wordTr)+'!')})}
+  el.querySelectorAll('[data-bpw]').forEach(b=>b.onclick=()=>{const h=sp.find(x=>x.id===b.dataset.bpw);if(!h)return;SFX.tap();b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');guide(cap(h.wordEn)+'!',cap(h.wordTr)+'!');heard(h.wordEn,h.wordTr,'painter',[h.id])})}
 
 // ---- Garaj · stüdyo görselleri (drop-01): itfaiye seçim kartı, evde boyama sayfası ----
 function gaPickPic(v){const code=()=>Garaj.svg(Garaj.newCar(v.id,{seed:3}),{uid:'gp'+v.id,noMud:1});const V=window.Varlik;
@@ -4681,14 +4685,58 @@ const TER_DEC=[
  {id:'rainbow_cloud',en:'rainbow cloud',tr:'gökkuşağı bulutu',b:[420,150,110,90],d:`${['#F07468','#F8C957','#7FB685','#68B5E8','#A68CE0'].map((c,i)=>`<path d="M${434+i*6} 228 A${42-i*6} ${42-i*6} 0 0 1 ${518-i*6} 228" fill="none" stroke="${c}" stroke-width="6"/>`).join('')}<path d="M424 236 a14 14 0 0 1 16 -18 a18 18 0 0 1 32 4 a12 12 0 0 1 8 18 Z" fill="#fff" stroke="#3D322C" stroke-width="2.6"/><path d="M490 236 a12 12 0 0 1 14 -14 a14 14 0 0 1 24 6 a10 10 0 0 1 2 8 Z" fill="#fff" stroke="#3D322C" stroke-width="2.6"/>`},
  {id:'wildflowers',en:'wildflowers',tr:'kır çiçekleri',b:[722,430,74,62],d:`${[[736,462,'#E77AA4'],[756,450,'#F8C957'],[776,466,'#A68CE0'],[748,478,'#68B5E8']].map(([x,y,c])=>`<path d="M${x} ${y+6} V492" stroke="#589361" stroke-width="3"/>${[0,72,144,216,288].map(a=>`<circle cx="${(x+Math.cos(a*Math.PI/180)*6).toFixed(1)}" cy="${(y+Math.sin(a*Math.PI/180)*6).toFixed(1)}" r="5" fill="${c}" stroke="#3D322C" stroke-width="1.6"/>`).join('')}<circle cx="${x}" cy="${y}" r="3.5" fill="#fff59d"/>`).join('')}`},
  {id:'pond',en:'pond',tr:'gölet',b:[402,358,286,124],d:`<ellipse cx="545" cy="419" rx="140" ry="60" fill="#000" fill-opacity="0"/>`,hit:1}];
+// 3–4 yaşta dokunma alanı: tablette ≈96px (sahne biriminde 116); telefonda sahne küçülür, alan en az ≈60px olacak kadar büyür (en çok 150)
+let TER_HIT=116;
+function terHitFor(sv){const w=sv&&sv.getBoundingClientRect?sv.getBoundingClientRect().width:0;TER_HIT=w>0?Math.round(Math.min(150,Math.max(116,60/(w/800)))):116;return TER_HIT}
 function terDecWords(){const V=window.Varlik,sp=V?V.spots('terrarium/elements_3x2'):[],W={};sp.map(vkSp).forEach(h=>{if(h&&h.id&&h.wordEn)W[h.id]=h});return W}
-function terDecor(sv){if(!sv||sv.querySelector('#terrarium-decor-layer'))return;const cr=sv.querySelector('#terrarium-creatures-layer');if(!cr)return;const V=window.Varlik,W=terDecWords();
+function terDecor(sv){if(!sv||sv.querySelector('#terrarium-decor-layer'))return;terHitFor(sv);const cr=sv.querySelector('#terrarium-creatures-layer');if(!cr)return;const V=window.Varlik,W=terDecWords();
   const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('id','terrarium-decor-layer');
   g.innerHTML=TER_DEC.map(d=>{const w=W[d.id]||d,k='terrarium/'+d.id,st=!d.hit&&V&&V.has(k);const [x,y,bw,bh]=d.b;
-    return `<g class="ter-dec" data-dec="${d.id}" data-en="${esc(w.wordEn||d.en)}" data-tr="${esc(w.wordTr||d.tr)}" role="button" tabindex="0" aria-label="${esc(w.wordTr||d.tr)}"${st?' data-studio="1"':''}><rect x="${x}" y="${y}" width="${bw}" height="${bh}" fill="#000" fill-opacity="0"/>${st?V.svgImage(k,{x,y,w:bw,h:bh}):d.d}</g>`}).join('');
+    const q=young()?Math.max(0,(TER_HIT-Math.min(bw,bh))/2):0;
+    return `<g class="ter-dec" data-dec="${d.id}" data-en="${esc(w.wordEn||d.en)}" data-tr="${esc(w.wordTr||d.tr)}" role="button" tabindex="0" aria-label="${esc(w.wordTr||d.tr)}"${st?' data-studio="1"':''}><rect class="ter-hit" x="${x-q}" y="${y-q}" width="${bw+2*q}" height="${bh+2*q}" fill="#000" fill-opacity="0"/>${st?V.svgImage(k,{x,y,w:bw,h:bh}):d.d}</g>`}).join('');
   cr.parentNode.insertBefore(g,cr)}
-function terDecSay(el){SFX.pop();guide(cap(el.dataset.en)+'!',cap(el.dataset.tr)+'!');el.classList.remove('ter-pop');void el.getBoundingClientRect();el.classList.add('ter-pop');setTimeout(()=>el.classList.remove('ter-pop'),700)}
+function terDecSay(el){SFX.pop();guide(cap(el.dataset.en)+'!',cap(el.dataset.tr)+'!');heard(el.dataset.en,el.dataset.tr,'terra',[el.dataset.dec]);el.classList.remove('ter-pop');void el.getBoundingClientRect();el.classList.add('ter-pop');setTimeout(()=>el.classList.remove('ter-pop'),700)}
 
 // 3–4 yaşta yazıya dayalı gezinme yok: düğme simge + yazı taşır, html.quiet yazıyı gizler, simge büyür
 function qBtn(ic,tx){return `<span class="qic" aria-hidden="true">${ic}</span><span class="qtx">${esc(tx)}</span>`}
+
+// ---- Duyulan kelimeler (Sprint 2): dokunup duyulan her kelime tek yoldan deftere işlenir ----
+// Resimli sözlükte karşılığı olan kelime: aralıklı tekrara "görüldü" olarak girer, günün kelimelerine (veli raporu) eklenir,
+// 48 saat içinde oyun turunda öncelikli çıkar. Karşılığı yoksa (fener, bere…) "masallarda duyduğu kelimeler" listesine yazılır.
+const HEARD_MAX=60;
+// adaylar: verilen İngilizce kelime, sonra kimliğin tamamı, sonra kimliğin parçaları (sondan başa: sea_star → star)
+function wordCand(en,alt){const out=[en];(alt||[]).forEach(a=>{if(!a)return;const t=String(a).toLowerCase().split(/[_\s-]+/).filter(Boolean);out.push(t.join(' '));t.slice().reverse().forEach(x=>out.push(x))});return out}
+function wordRes(c){for(const w of c){if(!w)continue;const x=String(w).toLowerCase().replace(/_/g,' ').replace(/[!.?]/g,'').trim();if(!x)continue;
+  const p=PICS.find(q=>q.en===x||q.id===x)||(x.endsWith('s')&&PICS.find(q=>q.en===x.slice(0,-1)))||null;if(p)return p}return null}
+function heard(en,tr,src,alt){try{if(!P||!(en||(alt&&alt.length)))return null;const now=Date.now(),p=wordRes(wordCand(en,alt));
+  if(p){srsSeen(p.id);const d=day();if(!d.words.includes(p.id))d.words.push(p.id);P.heardT=P.heardT||{};P.heardT[p.id]=now;
+    const ids=Object.keys(P.heardT);if(ids.length>HEARD_MAX)ids.sort((a,b)=>P.heardT[a]-P.heardT[b]).slice(0,ids.length-HEARD_MAX).forEach(k=>delete P.heardT[k])}
+  else{if(!en)return null;const k=String(en).toLowerCase().replace(/_/g,' ').trim();if(!k)return null;P.heardX=P.heardX||{};const r=P.heardX[k]||{en:k,n:0};r.n++;r.t=now;r.src=src;if(tr)r.tr=tr;P.heardX[k]=r;
+    const ks=Object.keys(P.heardX);if(ks.length>HEARD_MAX)ks.sort((a,b)=>P.heardX[a].t-P.heardX[b].t).slice(0,ks.length-HEARD_MAX).forEach(x=>delete P.heardX[x])}
+  save();return p?p.id:null}catch(e){return null}}
+// son 7 günde duyulan, sözlükte resmi olmayan kelimeler (veli raporu için)
+function heardWeek(){const from=Date.now()-7*864e5;return Object.values((P&&P.heardX)||{}).filter(r=>r.t>=from).sort((a,b)=>b.n-a.n||b.t-a.t)}
+
+const HEARD_SRC={tale:'masal',painter:'atölye',terra:'teraryum',tailor:'terzi'};
+function renderHeard(){const el=$('pHeard');if(!el||!P)return;const L=heardWeek().slice(0,12);el.hidden=!L.length;if(!L.length){el.innerHTML='';return}
+  el.innerHTML=`<h3>Masallarda ve oyunda duyduğu kelimeler</h3><p class="small" style="margin:0 0 8px">Resimli sözlükte henüz olmayan, dokunup dinlediği kelimeler. Evde bir kez birlikte söyleyebilirsiniz.</p><ul class="hw-l">${L.map(r=>`<li><b lang="en">${esc(r.en)}</b>${r.tr?` <span>${esc(r.tr)}</span>`:''} <small>${esc(HEARD_SRC[r.src]||'')}${r.n>1?` · ${r.n} kez`:''}</small></li>`).join('')}</ul>`}
+
+// boyama Bitti paneli: eser teraryumda canlandı kartı (Sprint 2); 3–4 yaşta tek seçenek "Masala götür"
+function dLiveShow(ml){const L=$('dLive');if(!L)return;L.hidden=!ml;if(!ml)return;const im=$('dLiveImg'),a=['fly','float','swim','sway','hop'].includes(ml.animType)?ml.animType:'hop';
+  im.src=ml.svgDataUrl;im.className='cr-anim cr-'+a;dLive.cur=ml;const y=young();$('dLiveGo').classList.toggle('one',y);$('dTerra').hidden=y}
+function dLive(){}
+$('dTale').onclick=()=>{const ml=dLive.cur||(pic&&mlLoad().find(c=>c.picId===pic.id));SFX.tap();$('done').classList.remove('on');if(ml)liveTale(ml);else show('tales',{tab:1})};
+
+// ---- Masaldan dönüş hatırası (Sprint 2 · adım 3): kahraman, masalda dokunulan bir kelimenin resmini teraryuma getirir ----
+// Seçim: masalda en son dokunulan sözlük kelimesi; hiç dokunulmadıysa masalın ilk eşleşen dokunma noktası.
+function ptGiftPick(s){const got=(PT.got||[]).filter(id=>byId(id));if(got.length)return byId(got[got.length-1]);
+  const t=s.tale;for(const h of (t.hotspots||[])){const q=wordRes(wordCand(h.wordEn,[h.id]));if(q)return q}return byId('star')}
+function ptGift(){try{const s=PT.s,h=s&&s.heroCreation,M=window.BDS_MAGIC_LOOP;if(!h||!h.id||!M||!pid)return '';const rec=mlLoad().find(c=>c.id===h.id);if(!rec)return '';
+  const q=ptGiftPick(s);if(!q)return '';rec.gift={id:q.id,en:q.en,tr:q.tr,tale:s.tale.titleTr,t:Date.now()};M.savePaintedCreation(pid,rec);
+  const nm=rec.wordTr||'Kahramanın';setTimeout(()=>guide(`Your ${rec.wordEn||'friend'} brought a ${q.en} home!`,`${cap(nm)} masaldan ${q.tr} getirdi! Teraryumda seni bekliyor.`),1800);
+  return `<div class="pt-gift"><span class="pt-gift-i" data-ic="${q.id}" aria-hidden="true">${svgOf(q)}</span><div><b>${esc(cap(nm))} masaldan <span lang="en">${esc(q.en)}</span> getirdi!</b><small>Teraryumda yanında duruyor.</small></div><button class="btn sm" data-go="terra" aria-label="Teraryumda gör"><span aria-hidden="true">🌿</span> Gör</button></div>`}catch(e){return ''}}
+function terGifts(L,pl){try{const gs=pl.map(({creation:c,slot},i)=>{const q=c.gift&&byId(c.gift.id);if(!q)return '';const z=Math.round(400*slot.scale),w=Math.round(z*.42);
+    return `<g class="ter-gift" data-i="${i}" data-ic="${q.id}" aria-hidden="true">${svgOf(q).replace(/^<svg/,`<svg x="${Math.round(slot.x+z*.18)}" y="${Math.round(slot.y-z*.62)}" width="${w}" height="${w}"`).replace(/ role="img" aria-label="[^"]*"/,'')}</g>`}).join('');
+  if(!gs)return;L.insertAdjacentHTML('beforeend',gs);L.querySelectorAll('.ter-gift').forEach(g=>paintWith(g,defaultFill(byId(g.dataset.ic)||PICS[0])))}catch(e){}}
+function terGiftSay(c){const q=c.gift&&byId(c.gift.id);if(!q)return false;guide(`Your ${c.wordEn} found a ${q.en} in the story!`,`${cap(c.wordTr||'Eserin')} masaldan ${q.tr} getirdi!`);heard(q.en,q.tr,'terra',[q.id]);return true}
 }

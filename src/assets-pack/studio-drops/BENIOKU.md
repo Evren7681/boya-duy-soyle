@@ -32,3 +32,8 @@ Dosya adı = kimlik. Yalnız küçük harf, rakam, `-` ve `_`. Türler: `.png`, 
 - **Boyanabilen parçalar** (kostüm, araç gövdesi) PNG olamaz: renk ve doku bölge bölge verildiği için bunlar SVG kalır.
 - SVG'de betik, `on...=` olayı ve dış bağlantı kabul edilmez.
 - Aynı kimliğe iki dosya koyma (`thinking.png` + `thinking.webp`).
+
+## Önizleme
+
+`npm run studio:onizle` → `studio-onizleme.html`: her yuva gelen / bekleyen / hatalı olarak, gelen görseller dokunma
+noktalarıyla gösterilir. Depodaki `studio/` klasörüne dokunmaz. Sıradaki sipariş: `drop-02-bobo-sahneler/SARTNAME.md`.
