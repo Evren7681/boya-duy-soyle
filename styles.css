@@ -2791,3 +2791,8 @@ html.quiet .fc-tx em,html.quiet .fc-tx small{display:none}
 .in-c{position:relative;scroll-snap-align:start;display:grid;gap:4px;padding:14px;border-radius:20px;background:var(--soft);box-shadow:0 4px 0 var(--line)}
 .in-c .in-i{font-size:32px}.in-c small{line-height:1.35}.in-n{position:absolute;right:12px;top:10px;font-style:normal;font-size:12px;opacity:.6}
 .jrdlg .box .in-g{grid-auto-flow:row;grid-auto-columns:auto}
+/* uyku ekranı: ebeveyn kararı */
+.ngt-o{margin-top:10px;display:grid;gap:10px}
+.ngt-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.ngt-g .btn{min-height:56px;display:grid;place-items:center}.ngt-g .btn small{display:block;font-size:12px;opacity:.75;font-weight:600}
+.ngt-o .link{min-height:48px;padding:0 10px}

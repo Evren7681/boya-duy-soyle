@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-16.55">
+<meta name="bds-build" content="2026-12-16.56">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -586,7 +586,12 @@
     <svg width="120" height="120" viewBox="0 0 100 100" aria-hidden="true"><path d="M62 14A38 38 0 1 0 86 66 30 30 0 1 1 62 14Z" fill="#fdd835" stroke="#1d2a6b" stroke-width="4"/><circle cx="20" cy="22" r="3" fill="#fdd835"/><circle cx="84" cy="30" r="2.5" fill="#fdd835"/><circle cx="12" cy="70" r="2" fill="#fdd835"/></svg>
     <h2>Uyku vakti!</h2>
     <p><b>Good night!</b> Yarın sabah yeni resimler seni bekliyor.</p>
-    <div class="tools"><button class="btn sm" id="nightParent">Ebeveyn</button></div>
+    <div class="tools"><button class="btn sm" id="nightParent">Ebeveyn: devam et</button></div>
+    <div class="ngt-o" id="nightOpts" hidden role="group" aria-label="Ebeveyn kararı">
+      <p class="small">Bu akşam nasıl devam edelim? Karar sizin.</p>
+      <div class="ngt-g"><button class="btn" data-ngt="30">30 dakika daha</button><button class="btn" data-ngt="60">1 saat daha</button><button class="btn" data-ngt="night">Bu gece serbest<small>hastalık, yolculuk, özel gün</small></button></div>
+      <div class="tools"><button class="link" data-ngt="set">Uyku saati ayarları</button><button class="link" data-ngt="no">Vazgeç, uyku vakti</button></div>
+    </div>
   </div>
 </section>
 
@@ -715,8 +720,9 @@
   <div class="card">
     <h3>Uyku saati</h3>
     <div class="seg" id="pBed"></div>
-    <p class="small">Bu saatten sabah 07:00'ye kadar uygulama "Uyku vakti" ekranında kalır. Bakanlık uyku öncesi ekran kullanılmamasını öneriyor.</p>
-    <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="pBedSkip" hidden>Bu akşam 30 dk daha aç</button></div>
+    <p class="small">Bu saatten sabah 07:00'ye kadar çocuk "Uyku vakti" ekranını görür; devam kararını yalnızca ebeveyn verir (30 dk, 1 saat ya da "bu gece serbest"). Bakanlık uyku öncesi ekran kullanılmamasını öneriyor; çocuğunuz hastaysa ya da yolculuktaysanız istisna sizin kararınızdır.</p>
+    <div class="tools" style="justify-content:flex-start" id="pBedT" hidden><button class="btn sm" id="pBedSkip">Bu akşam 30 dk daha aç</button><button class="btn sm" id="pBedNight">Bu gece serbest</button><button class="btn sm" id="pBedOn" hidden>Uyku saatini yeniden aç</button></div>
+    <p class="small" id="pBedSt" hidden></p>
   </div>
   <div class="card">
     <h3>Göz molası</h3>

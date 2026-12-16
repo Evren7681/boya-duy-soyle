@@ -1421,7 +1421,7 @@ function gLockTick(){clearInterval(gateTimer);const left=()=>Math.ceil((gLockUnt
 $('gPad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||Date.now()<gLockUntil)return;if(b.dataset.n==='del')gIn=gIn.slice(0,-1);else if(gIn.length<3)gIn+=b.dataset.n;gDisp()});
 $('toParent').onclick=()=>openGate('parent');
 $('stopParent').onclick=()=>openGate('parent');
-$('nightParent').onclick=()=>openGate('parent');
+$('nightParent').onclick=()=>openGate(()=>{show('night');$('nightParent').hidden=true;$('nightOpts').hidden=false},'Uyku saati geldi. Devam edip etmeyeceğine bir ebeveyn karar versin.');
 $('gBack').onclick=()=>{gateCb=null;goBack('home')};
 const gateOk=()=>{if(Date.now()<gLockUntil)return;
   if(+gIn===ga&&gIn!==''){gWrong=0;const cb=gateCb;gateCb=null;if(cb){goBack('home');setTimeout(cb,50)}else show(gateNext||'parent');return}
@@ -1749,10 +1749,18 @@ function stopMs(){const done=P.missions&&P.missions[dk()];$('msDone').textConten
 $('msDone').onclick=()=>{P.missions=P.missions||{};if(P.missions[dk()])return;P.missions[dk()]=true;vtAdd('bird','','mission',missionToday().t);giveStar();SFX.win();toast('Süper! İyilik ağacına bir kuş kondu 🐦 +1 yıldız');say('Great job! You are a star!');stopMs()};
 function renderBed(){
   $('pBed').innerHTML=['','19:30','20:00','20:30','21:00'].map(t=>`<button data-bed="${t}"${(P.bed||'')===t?' class="sel"':''}>${t||'Kapalı'}</button>`).join('');
-  $('pBedSkip').hidden=!P.bed;
+  $('pBedT').hidden=!P.bed;const on=bedFree();$('pBedOn').hidden=!on;$('pBedSt').hidden=!on;
+  if(on)$('pBedSt').textContent=`Uyku ekranı ${new Date(P.bedSkip).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})} saatine kadar kapalı.`;
 }
+// ebeveyn kararı: uyku ekranı belirli süre ya da sabaha kadar açılmaz
+const bedFree=()=>!!(P&&P.bedSkip&&Date.now()<P.bedSkip);
+function nextMorning(){const d=new Date();if(d.getHours()>=7)d.setDate(d.getDate()+1);d.setHours(7,0,0,0);return d.getTime()}
+function bedAllow(k){if(!P)return;P.bedSkip=k==='night'?nextMorning():Date.now()+(+k)*60e3;save();try{renderBed()}catch(e){}
+  toast(k==='night'?'Bu gece uyku ekranı çıkmayacak 🌙':k==='60'?'Bir saat daha açık':'30 dakika daha açık')}
 $('pBed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;P.bed=b.dataset.bed;P.bedSkip=0;save();renderBed()});
-$('pBedSkip').onclick=()=>{P.bedSkip=Date.now()+30*60e3;save();toast('Bu akşam 30 dakika daha açık')};
+$('pBedSkip').onclick=()=>bedAllow('30');$('pBedNight').onclick=()=>bedAllow('night');$('pBedOn').onclick=()=>{P.bedSkip=0;save();renderBed();toast('Uyku saati yeniden açık')};
+$('nightOpts').addEventListener('click',e=>{const b=e.target.closest('[data-ngt]');if(!b)return;SFX.tap();const k=b.dataset.ngt;$('nightOpts').hidden=true;$('nightParent').hidden=false;
+  if(k==='no')return;if(k==='set'){show('settings');return}bedAllow(k);show('journey')});
 
 // =============== karşılama, kayıt, giriş ===============
 function renderWelcome(){
