@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-15.50">
+<meta name="bds-build" content="2026-12-16.51">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -174,11 +174,13 @@
     <div class="tools" style="margin-top:4px"><button class="btn big" id="mcOk">Rengimi ekle</button></div></div>
   <div class="pdock" id="pDock">
     <div class="stp-tray" id="pStamps" role="group" aria-label="Sihirli damgalar" hidden></div>
+    <div class="tx-tray" id="pTexes" role="group" aria-label="Dokulu boyalar" hidden></div>
     <div class="pal" id="pal"></div>
     <div class="ptools" id="pTools" role="group" aria-label="Boyama araçları">
       <button class="pt" id="pUndo" aria-label="Geri al"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4.5 12H15a5 5 0 0 1 0 10h-2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Geri al</b></button>
       <button class="pt" id="pErase" aria-label="Silgi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6-9 9H6l-3-3 11-12ZM9 9l6 6M11 19h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Silgi</b></button>
       <button class="pt" id="pStamp" aria-label="Damga" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.8 5.8 6.3.8-4.6 4.3 1.2 6.3L12 16.6l-5.7 3.1 1.2-6.3-4.6-4.3 6.3-.8z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></svg><b>Damga</b></button>
+      <button class="pt" id="pTex" aria-label="Doku" aria-pressed="false"><span class="tx-ic" aria-hidden="true"></span><b>Doku</b></button>
       <button class="pt pt-clear" id="clear" aria-label="Baştan boya"><i class="pt-hold" aria-hidden="true"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Baştan</b></button>
     </div>
   </div>
@@ -188,6 +190,7 @@
     <p id="dTr">kırmızı elma = red apple</p>
     
     <div class="tools dnav"><button class="btn" id="dHome">Kategoriler</button><button class="btn big" id="dNext">Sıradaki resim ▸</button></div>
+    <div class="tools"><button class="btn" id="dTerra"><span aria-hidden="true">🌿</span> Teraryuma gönder</button></div>
   </div>
   <button class="fin" id="cDone" aria-label="Bitti"><b>Bitti </b><span class="fin-c" aria-hidden="true">✓</span></button>
 </section>
@@ -263,6 +266,7 @@
   <div class="tools" id="stNav" hidden><button class="btn" id="stPrev">◂ Geri</button><button class="btn" id="stHide">İzi gizle</button><button class="btn big" id="stNext">İleri ▸</button></div>
   <div class="pdock dwdock" id="dwDock">
   <div class="dwrow"><div class="dbr" id="dwBr" role="group" aria-label="Fırça"></div><div class="sizes" id="dwSizes"></div></div>
+  <div class="tx-tray" id="dwTexes" role="group" aria-label="Dokulu boyalar" hidden></div>
   <div class="dpal" id="dwPal"></div>
   <div class="ptools dwtools" id="dwTools" role="group" aria-label="Çizim araçları">
     <button class="pt" id="dwUndo" aria-label="Geri al"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><b>Geri al</b></button>
@@ -365,6 +369,7 @@
   <div class="seg2" role="group" aria-label="Masal köşesi"><button data-sw="tales">📚 Masallar</button><button data-sw="values" class="on" aria-current="page">💛 Değerler</button></div>
   <div id="vWeekV"></div>
   <div class="card vtreec"><h3>İyilik ağacım</h3><div id="vTree"></div></div>
+  <div class="card terc" id="vTerraC"><h3>Benim Canlı Teraryumum <small lang="en">My Living Terrarium</small></h3><div class="ter-box" id="vTerra"></div></div>
   <div class="vcorner"><button class="vcbtn" data-go="feel"><span>😊</span><b>Duygular köşesi</b><i>How do you feel?</i></button><button class="vcbtn" id="fCalmLink" data-go="calm"><span>🎈</span><b>Balon nefesi</b><i>Calm down</i></button></div>
   <div id="vGroups"></div>
   <p class="small" style="text-align:center">Değerler masallar, "Ne yapardın?" soruları ve evde yapılan küçük iyiliklerle öğrenilir. Değer listesi MEB Türkiye Yüzyılı Maarif Modeli Erdem-Değer-Eylem Çerçevesi'nden alınmıştır; anlatımlar bu uygulamaya özeldir.</p>
@@ -458,6 +463,7 @@
   <div class="hdr"><h2 id="albH">Sanat Duvarım</h2><span class="cnt" id="aCnt">0 / 100</span><button class="round aw-edb" id="awEdit" aria-label="Duvarı düzenle (ebeveyn)" hidden>✎</button></div>
   <div class="seg2 alb-top" id="albTop" role="group" aria-label="Sanat Duvarım"><button data-at="st" aria-label="Çıkartmalarım"><i aria-hidden="true">⭐</i><span>Çıkartmalarım</span></button><button data-at="art" aria-label="Çizimlerim"><i aria-hidden="true">🖼️</i><span>Çizimlerim</span></button></div>
   <div style="margin:0 0 6px" id="aInfo"></div>
+  <div class="ml-mus" id="mlMuseum" hidden></div>
   <div class="half" id="halfRow" hidden></div>
   <div class="artwall" id="myArt"></div>
   <div id="galTop"></div>
@@ -855,6 +861,8 @@
 <script src="agac.js"></script>
 <script src="gorev.js"></script>
 <script src="sozluk.js"></script>
+<script src="paket.js"></script>
+<script src="kitap.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

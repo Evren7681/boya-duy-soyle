@@ -139,6 +139,13 @@ SRC = 'bobo';
 // Bitti sonrası iki kart: Bobo'nun önerisi (yol.js)
 { const c = { window: {}, console }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'yol.js'), 'utf8'), c);
   for (const n of Object.values(c.window.Yol.NEXT)) both(n.idea.en, "Bir daha mı, yoksa Bobo'nun önerisi mi?"); }
+// Paket 1 + 2 (paket.js): kasaba durakları, sır noktaları, dokulu fırçalar, teraryum bakım eşyaları
+{ const c = { window: {}, console, document: { documentElement: { dataset: {} } } }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'paket.js'), 'utf8'), c);
+  const W = c.window;
+  for (const l of W.BDS_TOWN_MAP_CONFIG.TOWN_LANDMARKS) { both(l.enName, l.trName); if (l.boboLineEn) both(l.boboLineEn, l.boboLineTr); }
+  for (const sp of W.BDS_TOWN_MAP_CONFIG.TOWN_SECRET_SPOTS) both(sp.enReveal, sp.trReveal);
+  for (const b of W.BDS_BRUSH_TEXTURES.BRUSH_TEXTURES) both(b.enName, b.trName);
+  for (const it of W.BDS_TERRARIUM_CONFIG.TERRARIUM_CARE_ITEMS) both(it.enMessage, it.trMessage); }
 SRC = 'guide';
 both('Mystery picture!', 'Merhaba! Günün gizemli resmi açıldı!');
 

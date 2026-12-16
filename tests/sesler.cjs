@@ -31,7 +31,7 @@ const LIST=new Set(JSON.parse(fs.readFileSync(path.join(ROOT,'audio','ses-listes
     await grabSpoken(p);await p.close()}
   // 3 yaş: harita bölgeleri (yazısız, sesli) + Aileyle Oyna
   {const p=await start('3');await p.evaluate(()=>__t.show('journey',{tab:1}));await p.waitForTimeout(300);
-    for(const id of ['tales','home','values','games']){await p.click(`#wMap [data-wm="${id}"]`).catch(()=>fail('harita bölgesi yok: '+id));await p.waitForTimeout(200)}
+    for(const id of ['atelier','tales','values','games','album']){await p.click(`#wMap [data-wm="${id}"]`,{timeout:4000}).catch(e=>fail('harita bölgesi yok: '+id+' '+String(e.message).split('\n').slice(0,12).join(' | ')));await p.waitForTimeout(200)}
     await p.click('#jrFamily');await p.waitForTimeout(300);await grabSpoken(p);
     // yazısız ekran: 3–4 yaşta varsayılan açık, ebeveyn kapatınca yazılar görünür
     await p.keyboard.press('Escape');await p.evaluate(()=>{const d=document.getElementById('jrDlg');if(d&&d.open)d.close();__t.show('journey',{tab:1})});await p.waitForTimeout(200);

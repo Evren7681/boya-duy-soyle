@@ -1,0 +1,358 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" width="1600" height="720" role="img" aria-label="Bobo'nun Yaşayan Kasabası Haritası">
+  <defs>
+    <!-- Gökyüzü (theme-tokens.js CSS değişkenleriyle canlı güncellenir) -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color: var(--bds-sky-top, #BDE4FF)"/>
+      <stop offset="56%" style="stop-color: var(--bds-sky-mid, #E6F5FF)"/>
+      <stop offset="100%" style="stop-color: var(--bds-sky-bottom, #FFF6DC)"/>
+    </linearGradient>
+
+    <!-- Güneş ve fener ışıkları -->
+    <radialGradient id="sunHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF7C2" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#FFE066" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFE066" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lanternAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE07D" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#F8C957" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#F8C957" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fireflyGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF7B2" stop-opacity="1"/>
+      <stop offset="55%" stop-color="#F8C957" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#F8C957" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Katmanlı tepeler -->
+    <linearGradient id="farHillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color: var(--bds-hill-far, #B8D9B5)"/>
+      <stop offset="100%" stop-color="#8BB88B"/>
+    </linearGradient>
+    <linearGradient id="midHillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color: var(--bds-hill-mid, #98C794)"/>
+      <stop offset="100%" stop-color="#6EA373"/>
+    </linearGradient>
+    <linearGradient id="nearHillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color: var(--bds-hill-near, #7FB685)"/>
+      <stop offset="100%" stop-color="#589361"/>
+    </linearGradient>
+
+    <!-- Yol, gölet, ahşap ve çatılar -->
+    <linearGradient id="pathGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F7E8CC"/>
+      <stop offset="50%" stop-color="#FFF5E1"/>
+      <stop offset="100%" stop-color="#F3DFBE"/>
+    </linearGradient>
+    <linearGradient id="pondGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9BD6F7"/>
+      <stop offset="60%" stop-color="#68B5E8"/>
+      <stop offset="100%" stop-color="#4893C8"/>
+    </linearGradient>
+    <linearGradient id="barkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9A6843"/>
+      <stop offset="48%" stop-color="#B98256"/>
+      <stop offset="100%" stop-color="#7B4E2E"/>
+    </linearGradient>
+    <linearGradient id="canopyGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#9CD197"/>
+      <stop offset="55%" stop-color="#71AC76"/>
+      <stop offset="100%" stop-color="#4C8558"/>
+    </linearGradient>
+    <linearGradient id="creamWall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F5E6CC"/>
+    </linearGradient>
+    <linearGradient id="coralRoof" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F79083"/>
+      <stop offset="100%" stop-color="#D9574B"/>
+    </linearGradient>
+    <linearGradient id="rainbowRoof" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F07468"/>
+      <stop offset="28%" stop-color="#F8C957"/>
+      <stop offset="56%" stop-color="#7FB685"/>
+      <stop offset="82%" stop-color="#68B5E8"/>
+      <stop offset="100%" stop-color="#A68CE0"/>
+    </linearGradient>
+    <linearGradient id="woodWarm" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DFAA74"/>
+      <stop offset="100%" stop-color="#B87E49"/>
+    </linearGradient>
+    <radialGradient id="cloudSoft" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#F5F1E6" stop-opacity="0.88"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 1. GÖKYÜZÜ KATMANI -->
+  <rect width="1600" height="720" fill="url(#skyGrad)"/>
+
+  <!-- Gece Yıldızları ve Hilal Ay (gece/gün batımında açılır) -->
+  <g id="layer-moon-stars" opacity="0">
+    <path d="M1380 84 C1352 94 1344 132 1368 152 C1390 170 1424 162 1436 138 C1412 146 1388 134 1384 112 C1381 101 1382 91 1380 84 Z"
+          fill="#FFE89E" stroke="#24305E" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="150" cy="76" r="3" fill="#FFF7C2"/>
+    <circle cx="340" cy="54" r="2.4" fill="#FFF7C2"/>
+    <circle cx="620" cy="68" r="3.2" fill="#FFF7C2"/>
+    <circle cx="940" cy="58" r="2.6" fill="#FFF7C2"/>
+    <circle cx="1140" cy="84" r="3.1" fill="#FFF7C2"/>
+    <circle cx="1265" cy="60" r="2.5" fill="#FFF7C2"/>
+    <circle cx="1495" cy="96" r="3" fill="#FFF7C2"/>
+  </g>
+
+  <!-- Oyun Güneşi (zaman.js + sure.js ile konumu ve rengi hareket eder) -->
+  <g id="layer-sun">
+    <circle id="town-sun-halo" cx="230" cy="118" r="88" fill="url(#sunHalo)"/>
+    <circle id="town-sun-disc" cx="230" cy="118" r="40" fill="#FFE066" stroke="#24305E" stroke-width="2.8"/>
+    <path d="M217 116 Q223 110 229 116 M235 116 Q241 110 247 116" fill="none" stroke="#24305E" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>
+    <path d="M224 126 Q232 132 240 126" fill="none" stroke="#24305E" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>
+  </g>
+
+  <!-- Yumuşak Resimli Kitap Bulutları -->
+  <g id="layer-clouds">
+    <path d="M360 124 C360 104 384 94 402 104 C414 82 454 82 468 104 C488 98 510 112 508 130 C506 144 490 148 474 148 L384 148 C368 148 360 138 360 124 Z"
+          fill="url(#cloudSoft)" stroke="#24305E" stroke-width="2.2" stroke-opacity="0.28"/>
+
+    <!-- Gizli Sürpriz #1: Pofuduk Bulut (sir.js) -->
+    <g id="secret-cloud" data-secret="secret-cloud" cursor="pointer">
+      <path d="M742 132 C742 108 770 96 792 108 C808 80 858 80 874 108 C898 102 924 118 920 138 C918 154 898 158 880 158 L770 158 C752 158 742 148 742 132 Z"
+            fill="url(#cloudSoft)" stroke="#24305E" stroke-width="2.6" stroke-opacity="0.45"/>
+      <circle cx="816" cy="128" r="2.6" fill="#24305E" opacity="0.45"/>
+      <circle cx="844" cy="128" r="2.6" fill="#24305E" opacity="0.45"/>
+      <path d="M825 135 Q830 140 835 135" fill="none" stroke="#24305E" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+    </g>
+
+    <path d="M1110 134 C1110 116 1134 106 1152 116 C1164 96 1200 96 1212 116 C1232 112 1250 124 1248 140 C1246 152 1232 156 1218 156 L1132 156 C1118 156 1110 146 1110 134 Z"
+          fill="url(#cloudSoft)" stroke="#24305E" stroke-width="2.2" stroke-opacity="0.28"/>
+  </g>
+
+  <!-- 2. UZAK VE ORTA TEPELER (PARALAKS DERİNLİK) -->
+  <path d="M0 370 C190 290 360 300 540 355 C730 412 910 295 1130 320 C1310 340 1460 285 1600 330 L1600 720 L0 720 Z"
+        fill="url(#farHillGrad)"/>
+  <path d="M0 430 C220 355 420 385 650 420 C880 455 1070 352 1310 382 C1440 398 1530 380 1600 400 L1600 720 L0 720 Z"
+        fill="url(#midHillGrad)"/>
+  <path d="M0 498 C250 452 490 486 780 472 C1060 458 1310 476 1600 458 L1600 720 L0 720 Z"
+        fill="url(#nearHillGrad)"/>
+
+  <!-- Arka Plan Organik Ağaç Kümeleri -->
+  <g opacity="0.88">
+    <path d="M62 420 L62 355" stroke="#7B4E2E" stroke-width="8" stroke-linecap="round"/>
+    <path d="M32 358 C24 318 62 292 86 314 C104 330 96 368 62 368 C44 368 35 366 32 358 Z" fill="#82B686" stroke="#24305E" stroke-width="2.4"/>
+    <path d="M1010 386 L1010 326" stroke="#7B4E2E" stroke-width="7" stroke-linecap="round"/>
+    <path d="M982 328 C974 294 1012 274 1034 294 C1050 310 1040 340 1010 340 C992 340 985 336 982 328 Z" fill="#8CC18E" stroke="#24305E" stroke-width="2.4"/>
+    <path d="M1546 410 L1546 340" stroke="#7B4E2E" stroke-width="8" stroke-linecap="round"/>
+    <path d="M1516 346 C1508 308 1546 286 1572 308 C1588 324 1578 358 1546 358 C1528 358 1520 354 1516 346 Z" fill="#7AB37E" stroke="#24305E" stroke-width="2.4"/>
+  </g>
+
+  <!-- 3. KIVRIMLI TAŞLI KASABA YOLU -->
+  <path d="M170 540 C285 605 420 572 520 518 C625 462 720 622 870 618 C1010 614 1075 498 1190 502 C1295 506 1350 574 1455 568"
+        fill="none" stroke="#D9C39F" stroke-width="58" stroke-linecap="round"/>
+  <path d="M170 540 C285 605 420 572 520 518 C625 462 720 622 870 618 C1010 614 1075 498 1190 502 C1295 506 1350 574 1455 568"
+        fill="none" stroke="url(#pathGrad)" stroke-width="46" stroke-linecap="round"/>
+  <!-- Yol taşları -->
+  <g fill="#E6D2B2" opacity="0.85">
+    <ellipse cx="265" cy="575" rx="11" ry="6"/>
+    <ellipse cx="362" cy="572" rx="13" ry="6.5"/>
+    <ellipse cx="468" cy="542" rx="10" ry="5.5"/>
+    <ellipse cx="645" cy="545" rx="12" ry="6"/>
+    <ellipse cx="755" cy="605" rx="13" ry="6.5"/>
+    <ellipse cx="965" cy="596" rx="11" ry="6"/>
+    <ellipse cx="1108" cy="518" rx="12" ry="6"/>
+    <ellipse cx="1275" cy="532" rx="13" ry="6"/>
+    <ellipse cx="1378" cy="564" rx="11" ry="6"/>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- DURAK 1: BOYA ATÖLYESİ (#landmark-atelier)                -->
+  <!-- ========================================================= -->
+  <g id="landmark-atelier" data-landmark="atelier" cursor="pointer">
+    <ellipse cx="205" cy="528" rx="118" ry="22" fill="#24305E" opacity="0.14"/>
+    <!-- Fırça şekilli baca -->
+    <path d="M132 330 L132 256 L154 256 L154 330 Z" fill="#DFAA74" stroke="#24305E" stroke-width="3.2"/>
+    <rect x="129" y="246" width="28" height="14" rx="4" fill="#CBD5E1" stroke="#24305E" stroke-width="3"/>
+    <path d="M131 246 C125 224 143 198 152 194 C156 214 162 228 155 246 Z" fill="#68B5E8" stroke="#24305E" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Fırça ucundan gökyüzüne yumuşak boya bulutu -->
+    <path d="M148 188 C138 164 166 150 182 158 C194 144 218 152 212 170 C206 184 176 184 148 188 Z" fill="#9BD6F7" opacity="0.62"/>
+
+    <!-- Krem ev duvarı -->
+    <path d="M114 398 L296 398 L292 522 C292 526 118 526 118 522 Z" fill="url(#creamWall)" stroke="#24305E" stroke-width="3.6" stroke-linejoin="round"/>
+    <!-- Duvar boya sıçramaları -->
+    <circle cx="138" cy="436" r="10" fill="#F07468" opacity="0.82"/>
+    <circle cx="152" cy="452" r="5.5" fill="#F8C957" opacity="0.9"/>
+    <circle cx="272" cy="434" r="9" fill="#68B5E8" opacity="0.82"/>
+    <circle cx="262" cy="454" r="5" fill="#7FB685" opacity="0.85"/>
+
+    <!-- Gökkuşağı şeritli çatı -->
+    <path d="M92 404 C122 350 162 316 205 304 C248 316 288 350 318 404 C260 396 150 396 92 404 Z"
+          fill="url(#rainbowRoof)" stroke="#24305E" stroke-width="3.6" stroke-linejoin="round"/>
+
+    <!-- Yuvarlak renkli kapı -->
+    <path d="M178 522 L178 446 C178 428 232 428 232 446 L232 522 Z" fill="#F8C957" stroke="#24305E" stroke-width="3.4"/>
+    <circle cx="220" cy="482" r="4.5" fill="#24305E"/>
+
+    <!-- Pencere + sıcak gece ışığı -->
+    <rect x="128" y="462" width="34" height="36" rx="10" fill="#FFF3B8" stroke="#24305E" stroke-width="3"/>
+    <path d="M145 462 L145 498 M128 480 L162 480" stroke="#24305E" stroke-width="2.6"/>
+
+    <!-- Kapı önünde boya kavanozları -->
+    <rect x="248" y="492" width="18" height="24" rx="4" fill="#F07468" stroke="#24305E" stroke-width="2.6"/>
+    <rect x="270" y="496" width="18" height="20" rx="4" fill="#68B5E8" stroke="#24305E" stroke-width="2.6"/>
+    <path d="M254 492 L248 468 M278 496 L284 472" stroke="#8C5E3C" stroke-width="3.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Gizli Sürpriz #2: Mercan Posta Kutusu (sir.js) -->
+  <g id="secret-mailbox" data-secret="secret-mailbox" cursor="pointer">
+    <path d="M342 544 L342 488" stroke="#7B4E2E" stroke-width="7" stroke-linecap="round"/>
+    <path d="M322 488 L322 466 C322 454 362 454 362 466 L362 488 Z" fill="#F07468" stroke="#24305E" stroke-width="3"/>
+    <path d="M362 474 L376 462 L376 470 L362 478" fill="#F8C957" stroke="#24305E" stroke-width="2.4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- DURAK 2: MASAL AĞAÇ EVİ (#landmark-treehouse)             -->
+  <!-- ========================================================= -->
+  <g id="landmark-treehouse" data-landmark="treehouse" cursor="pointer">
+    <ellipse cx="520" cy="472" rx="112" ry="20" fill="#24305E" opacity="0.14"/>
+    <!-- Gövde ve kökler -->
+    <path d="M446 472 C474 446 480 370 474 282 L566 282 C560 370 568 446 598 472 C558 464 486 464 446 472 Z"
+          fill="url(#barkGrad)" stroke="#24305E" stroke-width="3.6" stroke-linejoin="round"/>
+    <!-- Organik dev yaprak tacı -->
+    <path d="M366 246 C344 196 382 140 434 148 C452 94 532 76 584 106 C644 92 700 138 688 194 C714 232 686 290 634 294 C598 318 456 318 416 294 C382 292 362 272 366 246 Z"
+          fill="url(#canopyGrad)" stroke="#24305E" stroke-width="3.6" stroke-linejoin="round"/>
+    <!-- Taç içi renkli sonbahar/çiçek yaprakları -->
+    <circle cx="430" cy="182" r="9" fill="#F8C957"/>
+    <circle cx="614" cy="168" r="10" fill="#F07468"/>
+    <circle cx="545" cy="126" r="8" fill="#FFF9EE" opacity="0.85"/>
+    <circle cx="472" cy="134" r="7" fill="#F7B385"/>
+
+    <!-- Ağaç üstü ahşap kulübe -->
+    <path d="M462 288 L462 208 L578 208 L578 288 Z" fill="url(#woodWarm)" stroke="#24305E" stroke-width="3.4" stroke-linejoin="round"/>
+    <path d="M446 212 C480 176 560 176 594 212 Z" fill="url(#coralRoof)" stroke="#24305E" stroke-width="3.4" stroke-linejoin="round"/>
+    <!-- Yuvarlak kitaplık penceresi -->
+    <circle cx="520" cy="246" r="21" fill="#FFF3B8" stroke="#24305E" stroke-width="3.2"/>
+    <path d="M520 225 L520 267 M499 246 L541 246" stroke="#24305E" stroke-width="2.6"/>
+
+    <!-- Alt kapı ve kıvrımlı merdiven -->
+    <path d="M498 468 L498 408 C498 392 542 392 542 408 L542 468 Z" fill="#F8C957" stroke="#24305E" stroke-width="3.2"/>
+    <path d="M482 404 C446 378 438 326 462 292" fill="none" stroke="#8C5E3C" stroke-width="10" stroke-linecap="round"/>
+    <path d="M482 404 C446 378 438 326 462 292" fill="none" stroke="#DFAA74" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 10"/>
+
+    <!-- Asılı Sıcak Fenerler -->
+    <g id="layer-lantern-glow">
+      <circle cx="418" cy="312" r="34" fill="url(#lanternAura)"/>
+      <circle cx="622" cy="314" r="34" fill="url(#lanternAura)"/>
+    </g>
+    <path d="M418 282 L418 300 M622 282 L622 302" stroke="#24305E" stroke-width="2.6"/>
+    <rect x="408" y="300" width="20" height="24" rx="8" fill="#FFE07D" stroke="#24305E" stroke-width="2.8"/>
+    <rect x="612" y="302" width="20" height="24" rx="8" fill="#FFE07D" stroke="#24305E" stroke-width="2.8"/>
+  </g>
+
+  <!-- Gizli Sürpriz #3: Ağaç Kovuğu (sir.js) -->
+  <g id="secret-hollow" data-secret="secret-hollow" cursor="pointer">
+    <ellipse cx="520" cy="348" rx="16" ry="20" fill="#4E311E" stroke="#24305E" stroke-width="2.8"/>
+    <circle cx="514" cy="346" r="2.6" fill="#FFE07D"/>
+    <circle cx="526" cy="346" r="2.6" fill="#FFE07D"/>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- DURAK 3: İYİLİK BAHÇESİ (#landmark-garden)                -->
+  <!-- ========================================================= -->
+  <g id="landmark-garden" data-landmark="garden" cursor="pointer">
+    <!-- İyilik Ağacı (agac.js ile eşleşir) -->
+    <path d="M842 478 C846 432 848 394 844 356 L868 356 C864 394 868 434 876 478 Z"
+          fill="url(#barkGrad)" stroke="#24305E" stroke-width="3.4"/>
+    <path d="M776 346 C762 302 798 258 844 268 C876 238 934 256 936 306 C960 330 942 374 902 376 C874 392 814 390 790 374 C774 368 770 358 776 346 Z"
+          fill="url(#canopyGrad)" stroke="#24305E" stroke-width="3.4" stroke-linejoin="round"/>
+    <!-- İyilik meyveleri ve çiçekleri -->
+    <circle cx="814" cy="322" r="10" fill="#F07468" stroke="#24305E" stroke-width="2.4"/>
+    <circle cx="888" cy="306" r="10" fill="#F07468" stroke="#24305E" stroke-width="2.4"/>
+    <circle cx="852" cy="284" r="9" fill="#F8C957" stroke="#24305E" stroke-width="2.4"/>
+    <circle cx="914" cy="346" r="8.5" fill="#FFF9EE" stroke="#24305E" stroke-width="2.2"/>
+    <circle cx="834" cy="356" r="8.5" fill="#FFF9EE" stroke="#24305E" stroke-width="2.2"/>
+
+    <!-- Nilüferli Bahçe Göleti -->
+    <path d="M744 552 C744 514 824 502 894 514 C964 526 986 566 942 590 C896 614 786 608 756 584 C746 574 744 564 744 552 Z"
+          fill="url(#pondGrad)" stroke="#24305E" stroke-width="3.2"/>
+    <!-- Nilüfer yaprağı ve çiçeği -->
+    <ellipse cx="810" cy="560" rx="22" ry="11" fill="#7FB685" stroke="#24305E" stroke-width="2.4"/>
+    <path d="M802 558 C806 544 814 544 818 558 Z" fill="#F7B385" stroke="#24305E" stroke-width="2"/>
+  </g>
+
+  <!-- Gizli Sürpriz #4: Ahşap Gölet Köprüsü Altı (sir.js) -->
+  <g id="secret-bridge" data-secret="secret-bridge" cursor="pointer">
+    <path d="M862 544 C888 516 926 516 952 544 L944 562 C922 540 892 540 870 562 Z"
+          fill="url(#woodWarm)" stroke="#24305E" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M870 536 C892 514 922 514 944 536" fill="none" stroke="#8C5E3C" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Gizli Sürpriz #5: Çiçekli Bahçe Çalısı (sir.js) -->
+  <g id="secret-bush" data-secret="secret-bush" cursor="pointer">
+    <path d="M674 520 C670 492 698 474 720 488 C734 472 764 484 764 510 C772 522 760 536 742 536 L690 536 C678 536 674 528 674 520 Z"
+          fill="#6FA874" stroke="#24305E" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="702" cy="508" r="5" fill="#F8C957"/>
+    <circle cx="734" cy="502" r="5.5" fill="#F07468"/>
+    <circle cx="748" cy="522" r="4.5" fill="#FFF9EE"/>
+  </g>
+
+  <!-- MAGIC LOOP KATMANI: Çocuğun boyadığı canlılar (paintedCreations) burada dolaşır -->
+  <g id="garden-creatures-layer" data-magic-loop="paintedCreations"></g>
+
+  <!-- ========================================================= -->
+  <!-- DURAK 4: OYUN MEYDANI (#landmark-playground)              -->
+  <!-- ========================================================= -->
+  <g id="landmark-playground" data-landmark="playground" cursor="pointer">
+    <ellipse cx="1165" cy="466" rx="116" ry="20" fill="#24305E" opacity="0.13"/>
+    <!-- Ahşap kule ve kaydırak -->
+    <path d="M1088 456 L1088 352 L1146 352 L1146 456" fill="none" stroke="#8C5E3C" stroke-width="8" stroke-linecap="round"/>
+    <rect x="1082" y="346" width="70" height="44" rx="8" fill="url(#woodWarm)" stroke="#24305E" stroke-width="3.2"/>
+    <path d="M1072 350 L1117 312 L1162 350 Z" fill="url(#coralRoof)" stroke="#24305E" stroke-width="3.2" stroke-linejoin="round"/>
+    <!-- Kaydırak -->
+    <path d="M1146 382 C1176 386 1190 434 1222 454" fill="none" stroke="#F8C957" stroke-width="14" stroke-linecap="round"/>
+    <path d="M1146 382 C1176 386 1190 434 1222 454" fill="none" stroke="#24305E" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Salıncak -->
+    <path d="M1230 456 L1254 366 L1278 456 M1254 366 L1312 366 L1330 456" fill="none" stroke="#8C5E3C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1274 366 L1274 426 M1294 366 L1294 426" stroke="#24305E" stroke-width="2.4"/>
+    <rect x="1268" y="424" width="32" height="8" rx="4" fill="#68B5E8" stroke="#24305E" stroke-width="2.4"/>
+    <!-- Şenlik bayrakları -->
+    <path d="M1152 346 Q1204 374 1254 366" fill="none" stroke="#24305E" stroke-width="2.2"/>
+    <polygon points="1174,358 1188,364 1178,376" fill="#F07468"/>
+    <polygon points="1202,366 1216,368 1208,382" fill="#F8C957"/>
+    <polygon points="1228,366 1242,366 1236,380" fill="#68B5E8"/>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- DURAK 5: SANAT MÜZESİ (#landmark-museum)                  -->
+  <!-- ========================================================= -->
+  <g id="landmark-museum" data-landmark="museum" cursor="pointer">
+    <ellipse cx="1444" cy="542" rx="108" ry="20" fill="#24305E" opacity="0.14"/>
+    <!-- Taş ve krem müze evi -->
+    <rect x="1364" y="416" width="160" height="118" rx="12" fill="url(#creamWall)" stroke="#24305E" stroke-width="3.6"/>
+    <!-- Mercan kiremit çatı -->
+    <path d="M1344 424 L1444 342 L1544 424 Z" fill="url(#coralRoof)" stroke="#24305E" stroke-width="3.6" stroke-linejoin="round"/>
+    <circle cx="1444" cy="388" r="14" fill="#FFF3B8" stroke="#24305E" stroke-width="2.8"/>
+    <!-- Kemerli galeri kapısı -->
+    <path d="M1422 534 L1422 472 C1422 454 1466 454 1466 472 L1466 534 Z" fill="url(#woodWarm)" stroke="#24305E" stroke-width="3.2"/>
+    <!-- Duvar çerçeveleri -->
+    <rect x="1378" y="446" width="32" height="36" rx="4" fill="#FFF9EE" stroke="#F8C957" stroke-width="4"/>
+    <circle cx="1394" cy="462" r="8" fill="#68B5E8"/>
+    <rect x="1478" y="446" width="32" height="36" rx="4" fill="#FFF9EE" stroke="#F8C957" stroke-width="4"/>
+    <path d="M1484 472 Q1494 452 1504 472 Z" fill="#7FB685"/>
+  </g>
+
+  <!-- Gizli Sürpriz #6: Müze Önü Şövale (sir.js) -->
+  <g id="secret-easel" data-secret="secret-easel" cursor="pointer">
+    <path d="M1332 548 L1344 492 L1356 548 M1324 532 L1364 532" stroke="#8C5E3C" stroke-width="4" stroke-linecap="round"/>
+    <rect x="1326" y="494" width="36" height="30" rx="4" fill="#FFF9EE" stroke="#24305E" stroke-width="2.6"/>
+    <path d="M1332 518 Q1344 502 1356 518" fill="none" stroke="#F07468" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="1350" cy="504" r="3.5" fill="#F8C957"/>
+  </g>
+
+  <!-- 4. GECE ATEŞ BÖCEKLERİ KATMANI (sunset/night fazlarında parlar) -->
+  <g id="layer-fireflies" opacity="0" pointer-events="none">
+    <circle cx="430" cy="442" r="10" fill="url(#fireflyGlow)"/>
+    <circle cx="662" cy="422" r="9" fill="url(#fireflyGlow)"/>
+    <circle cx="812" cy="454" r="11" fill="url(#fireflyGlow)"/>
+    <circle cx="944" cy="482" r="9" fill="url(#fireflyGlow)"/>
+    <circle cx="1118" cy="436" r="10" fill="url(#fireflyGlow)"/>
+    <circle cx="1338" cy="448" r="9" fill="url(#fireflyGlow)"/>
+  </g>
+</svg>

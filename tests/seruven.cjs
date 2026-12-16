@@ -11,7 +11,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   {const p=await start('5');
     {const ic=await p.$$eval('.jr-top button:not([hidden])',x=>x.filter(b=>b.offsetParent).map(b=>b.id));if(ic.join()!=='jrMe,jrAlb,jrFamily,jrPar')fail('üst barda yalnız Albümüm/Aileyle Oyna/Ebeveyn olmalı: '+ic)}
     if(!/\d/.test(await p.textContent('#jrAlb .jr-badge')))fail('yıldız rozeti Albümüm ikonunda yok');
-    const rg=await p.$$eval('#wMap [data-wm]',x=>x.map(b=>b.dataset.wm));if(rg.join()!=='tales,home,values,games')fail('haritada 4 bölge yok: '+rg);
+    const rg=await p.$$eval('#wMap [data-wm]',x=>x.map(b=>b.dataset.wm));if(rg.join()!=='atelier,tales,values,games,album')fail('kasaba haritasında 5 durak yok: '+rg);
     if(!await p.isVisible('#wmBobo'))fail('haritada Bobo yok');
     const top=await p.evaluate(()=>document.querySelector('#jrMap .jn.now').getBoundingClientRect().bottom);if(top>844-90)fail('telefonda ilk durak ekranın altında kalıyor: '+top);
     for(const [k,s] of [['values','values'],['games','games'],['tales','tales']]){await p.evaluate(()=>__t.show('journey',{tab:1}));await p.click(`#wMap [data-wm="${k}"]`);await p.waitForTimeout(900);if(await on(p)!==s)fail(`haritadan ${k} açılmadı`)}
@@ -20,9 +20,9 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   {const p=await start('3',{width:1180,height:820});
     if(await p.isVisible('#nav'))fail('3 yaşta alt menü görünüyor');
     if(await p.evaluate(()=>getComputedStyle(document.body).paddingLeft)!=='0px')fail('3 yaşta tablette boş sol boşluk var');
-    await p.click('#wMap [data-wm="home"]');await p.waitForTimeout(300);if(await on(p)!=='journey')fail('3 yaşta ilk dokunuş bölgeyi hemen açtı (önce adını söylemeli)');
-    if(!await p.$('#wMap [data-wm="home"].armed'))fail('3 yaşta ilk dokunuş bölgeyi işaretlemedi');
-    await p.click('#wMap [data-wm="home"]');await p.waitForTimeout(900);if(await on(p)!=='home')fail('3 yaşta ikinci dokunuşta Boya açılmadı');
+    await p.click('#wMap [data-wm="atelier"]');await p.waitForTimeout(300);if(await on(p)!=='journey')fail('3 yaşta ilk dokunuş bölgeyi hemen açtı (önce adını söylemeli)');
+    if(!await p.$('#wMap [data-wm="atelier"].armed'))fail('3 yaşta ilk dokunuş bölgeyi işaretlemedi');
+    await p.click('#wMap [data-wm="atelier"]');await p.waitForTimeout(900);if(await on(p)!=='atelier')fail('3 yaşta ikinci dokunuşta Boya Atölyesi açılmadı');
     await p.evaluate(()=>__t.show('journey',{tab:1}));await p.waitForTimeout(200);
     const vis=await p.evaluate(()=>['#jrName','.wm-p b','#jrEn','#jrTr'].filter(q=>{const e=document.querySelector(q);return e&&e.offsetParent&&e.textContent.trim()}));if(vis.length)fail('3 yaşta okunacak yazı görünüyor: '+vis);
     if(!await p.isVisible('#jrChHear'))fail('3 yaşta bölümü dinle (🔊) yok');

@@ -2574,3 +2574,90 @@ html.quiet .fin{padding:0}html.quiet .fin .fin-c{width:46px;height:46px;font-siz
 .dw-st img{position:absolute;transform:translate(-50%,-50%);pointer-events:none;user-select:none;-webkit-user-drag:none}
 .st-on .dw-st img,.st-er .dw-st img{pointer-events:auto;cursor:grab}
 .st-on .dw-st img.sel{filter:drop-shadow(0 0 3px #1e88e5) drop-shadow(0 0 6px #1e88e5)}
+
+/* ===== Paket 1: Bobo'nun Yaşayan Kasabası (town-map.svg) ===== */
+.wmap.town-on[data-tod]{background:linear-gradient(180deg,var(--bds-sky-top,#bde4ff),var(--bds-sky-mid,#e6f5ff));padding:52px 0 0;overflow:hidden}
+.wmap .wm-row.town{display:block;overflow-x:auto;overflow-y:hidden;padding:0;scroll-snap-type:none;-webkit-overflow-scrolling:touch;border-radius:0 0 28px 28px}
+.tw-in{position:relative;height:clamp(250px,44vh,420px);aspect-ratio:1600/720;width:auto}
+.tw-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tw-svg #layer-moon-stars,.tw-svg #layer-fireflies,.tw-svg #layer-lantern-glow,.tw-svg #layer-sun{transition:opacity 1.2s}
+.wmap .town .wm-p.tw-lm,.wmap[data-tod] .town .wm-p.tw-lm{position:absolute;display:block;flex:none;min-width:0;max-width:none;padding:0;margin:0;border:0;border-radius:24px;background:transparent;box-shadow:none;cursor:pointer;transform:none}
+.town .tw-lm:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
+.town .tw-lm.armed{box-shadow:0 0 0 5px var(--acc)!important;background:rgba(255,255,255,.18)!important}
+.town .tw-lm.go{background:rgba(255,255,255,.25)!important}
+.town .tw-lm b{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap;font-size:13px;line-height:1.1;padding:3px 10px 4px;border-radius:14px;background:rgba(255,253,245,.94);color:#1d2a6b;box-shadow:0 2px 0 rgba(36,48,94,.25);pointer-events:none}
+.town .tw-lm b small{display:block;font-size:11px;opacity:.75;font-weight:700}
+html.quiet .town .tw-lm b{display:none}
+.town .tw-isle{position:absolute;right:-6%;top:-14%;width:46%;height:auto;pointer-events:none}
+.tw-sp{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;cursor:pointer;min-height:0;z-index:1}
+.tw-sp.big{width:64px;height:64px;margin:-32px 0 0 -32px}
+.tw-sp:focus-visible{outline:3px dashed #fff}
+.tw-pop{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;z-index:4;pointer-events:none;animation:twPop 1.6s cubic-bezier(.3,1.6,.5,1) both}
+.tw-pop svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 2px 0 rgba(36,48,94,.3))}
+@keyframes twPop{0%{transform:translateY(0) scale(.2);opacity:0}25%{transform:translateY(-46px) scale(1.15);opacity:1}45%{transform:translateY(-30px) scale(1)}80%{opacity:1}100%{transform:translateY(-40px) scale(1);opacity:0}}
+.town .wm-bobo{width:84px;height:84px;z-index:3}
+html.kid .scr .town .wm-bobo{min-width:84px;min-height:84px}
+.town .wm-bobo svg{width:100%;height:100%}
+.town .wm-hanger{z-index:3}
+/* boyalı dostlar bahçede gezinir */
+.tw-cr,.cr-anim{transform-box:fill-box;transform-origin:50% 90%;animation:crHop 2.6s ease-in-out infinite}
+.tw-cr.cr-fly,.cr-anim.cr-fly,.cr-anim.cr-float{animation:crFly 4.2s ease-in-out infinite}
+.tw-cr.cr-swim,.cr-anim.cr-swim{animation:crSwim 3.4s ease-in-out infinite}
+.cr-anim.cr-sway{animation:crSway 3.2s ease-in-out infinite}
+.tw-cr.cr-jump,.cr-anim.cr-jump{animation:crJump .65s cubic-bezier(.3,1.6,.5,1) 2}
+.cr-anim.cr-dance{animation:crDance .5s ease-in-out 4}
+.cr-anim.cr-sway2{animation:crSway .7s ease-in-out 2}
+@keyframes crHop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-8%)}90%{transform:translateY(0) scaleY(.96)}}
+@keyframes crFly{0%,100%{transform:translate(0,0) rotate(-3deg)}50%{transform:translate(6%,-8%) rotate(3deg)}}
+@keyframes crSwim{0%,100%{transform:translateX(-4%) rotate(-2deg)}50%{transform:translateX(4%) rotate(2deg)}}
+@keyframes crSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes crJump{0%,100%{transform:translateY(0)}45%{transform:translateY(-22%) scale(1.06)}}
+@keyframes crDance{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-10deg) translateY(-6%)}75%{transform:rotate(10deg) translateY(-6%)}}
+@media (prefers-reduced-motion:reduce){.tw-cr,.cr-anim,.tw-pop{animation:none!important}}
+html[data-motion="r"] .tw-cr,html[data-motion="r"] .cr-anim,html[data-motion="r"] .tw-pop{animation:none!important}
+.wmap.calm .tw-cr,.wmap[data-atm="night"] .tw-cr{animation-duration:6s}
+/* ===== Paket 2: Benim Canlı Teraryumum ===== */
+.terc h3 small{font-size:12px;opacity:.7;font-weight:700;margin-left:4px}
+.ter-box{position:relative;border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 3px var(--line)}
+.ter-svg{display:block;width:100%;height:auto}
+.ter-care{cursor:pointer}.ter-care:focus-visible{outline:3px solid var(--acc)}
+.ter-cr{cursor:pointer}
+.ter-bloom{transform-box:fill-box;transform-origin:50% 100%;animation:terBloom .9s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes terBloom{from{transform:scale(0)}to{transform:scale(1)}}
+.ter-empty{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 16px;border-radius:18px;background:rgba(255,253,245,.92);box-shadow:0 3px 0 var(--line);text-align:center;width:max-content;max-width:86%}
+.ter-empty p{margin:0;font-weight:700}
+/* ===== Sanat Müzem (album) ===== */
+.ml-mus{margin:4px 0 10px;padding:10px;border-radius:22px;background:linear-gradient(#f6ebd6,#fff9ee);box-shadow:0 4px 0 var(--line)}
+.ml-mus h3{margin:0 0 6px;font-size:17px;color:#24305e}.ml-mus h3 small{font-size:12px;opacity:.7}
+.ml-row{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}.ml-row::-webkit-scrollbar{display:none}
+.ml-fr{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;width:104px;padding:7px;border:0;border-radius:6px;background:#fff;box-shadow:0 0 0 5px #c9955c,0 0 0 8px #8c5e3c,0 6px 0 8px rgba(36,48,94,.2);margin:8px;cursor:pointer}
+.ml-fr img{width:86px;height:86px;object-fit:contain;display:block}.ml-fr b{font-size:13px;color:#24305e}
+/* ===== Dokulu boyalar ===== */
+.tx-tray{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 2px}
+.tx-tray button{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:56px;min-height:56px;padding:4px;border:0;border-radius:16px;background:var(--soft);color:var(--ink);font:inherit;cursor:pointer}
+.tx-tray button svg{width:34px;height:34px}.tx-tray button small{font-size:11px;font-weight:800}
+.tx-tray button.sel{background:light-dark(#fff,#3b4190);box-shadow:0 0 0 3px var(--acc)}
+.tx-tray.big button{min-width:64px;min-height:64px}.tx-tray.big button svg{width:42px;height:42px}
+.tx-ic{display:block;width:26px;height:26px}.tx-ic svg{width:100%;height:100%;display:block}
+#pTex .tx-ic{width:24px;height:24px}
+.pdock.big #pTex .tx-ic{width:34px;height:34px}
+/* Bobo aksesuar seçimi */
+.dl-h2{margin:10px 0 4px;font-size:16px}
+.dl-grid.bacc{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+.bacc button{display:flex;flex-direction:column;align-items:center}
+.bacc-pv{display:block;width:64px;height:64px}.bacc-pv svg{width:100%;height:100%}
+.bacc button.on{box-shadow:0 0 0 3px var(--acc)}
+/* kasaba ateşböcekleri: akşam/gece yavaşça parıldar (azaltılmış harekette durur) */
+.tw-svg #layer-fireflies circle{transform-box:fill-box;transform-origin:center;animation:twFf 2.8s ease-in-out infinite alternate}
+.tw-svg #layer-fireflies circle:nth-child(2n){animation-duration:3.6s;animation-delay:-1.2s}
+.tw-svg #layer-fireflies circle:nth-child(3n){animation-duration:4.2s;animation-delay:-2s}
+@keyframes twFf{0%{opacity:.35;transform:translate(0,0) scale(.85)}100%{opacity:1;transform:translate(6px,-8px) scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.tw-svg #layer-fireflies circle{animation:none}}
+.tw-sp[hidden]{display:none}
+/* dokular tek satırda kalır (dar telefonda resmi örtmez, yana kayar); çizim fırça satırı 48px altına inmez */
+.tx-tray{flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding:4px 6px;-webkit-overflow-scrolling:touch}
+.tx-tray::-webkit-scrollbar{display:none}
+.tx-tray button{flex:0 0 auto}
+.dwdock .dbr{min-width:0;overflow-x:auto;scrollbar-width:none;justify-content:safe center;padding:3px}
+.dwdock .dbr::-webkit-scrollbar{display:none}
+.dwdock .dbr button{flex:0 0 auto;min-width:50px}

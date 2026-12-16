@@ -12,7 +12,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     for(const [h,k] of [[5,'evening'],[6,'morning'],[11,'morning'],[12,'day'],[17,'day'],[18,'evening'],[23,'evening'],[0,'evening']])if(at(h)!==k)fail(`saat ${h}: ${at(h)} (beklenen ${k})`);
     if(!T.shouldGreet(null,'d1','morning')||T.shouldGreet(T.greetKey('d1','morning'),'d1','morning')||!T.shouldGreet(T.greetKey('d0','morning'),'d1','morning'))fail('karşılama günde bir kez kuralı');
     if(T.shouldGreet(null,'d1','day'))fail('öğlen karşılaması olmamalı');
-    if(!/tod-cloud/.test(T.sky('morning'))||!/tod-ff/.test(T.sky('evening'))||T.sky('day'))fail('gökyüzü katmanı yanlış');
+    if(!/tod-cloud/.test(T.sky('morning'))||!/tod-ff/.test(T.sky('evening'))||T.sky('day'))fail('gökyüzü katmanı yanlış (zaman.js)');
     if(T.PARTS.morning.en!=='Good morning!'||T.PARTS.evening.en!=='Good evening!')fail('karşılama cümleleri')}
   const U=await srv.start();const b=await chromium.launch();
   const start=async(o={},h)=>{const p=await b.newPage(Object.assign({viewport:{width:390,height:844}},o));p.on('pageerror',e=>fail('JS: '+e.message));
@@ -52,7 +52,9 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.close()}
   // 3) günün saati
   for(const [h,k,greet] of [[8,'morning','Good morning!'],[14,'day',null],[20,'evening','Good evening!']]){const p=await start({},h);await p.clock.runFor(2500);
-    const r=await p.evaluate(()=>{const m=document.getElementById('wMap'),s=m.querySelector('.tod-sky'),bg=getComputedStyle(m).backgroundImage;return {tod:m.dataset.tod,sky:!!s,cl:!!m.querySelector('.tod-cloud'),ff:m.querySelectorAll('.tod-ff').length,bg,todG:__t.P.todG}});
+    // kasaba atmosferi (theme-tokens): sabah güneşi doğuda, akşam ay + ateşböcekleri; gündüz gece katmanları kapalı
+    const r=await p.evaluate(()=>{const m=document.getElementById('wMap'),o=q=>+m.querySelector(q).getAttribute('opacity'),bg=getComputedStyle(m).backgroundImage;return {tod:m.dataset.tod,atm:m.dataset.atm,sky:o('#layer-moon-stars')>0,cl:o('#layer-sun')>0,ff:o('#layer-fireflies')>0?m.querySelectorAll('#layer-fireflies circle').length:0,bg,todG:__t.P.todG}});
+    if(r.atm!==({morning:'morning',day:'day',evening:'sunset'})[k])fail(`${k}: atmosfer ${r.atm}`);
     if(r.tod!==k)fail(`${h}:00 harita ${r.tod} (beklenen ${k})`);if(!/gradient/.test(r.bg))fail(`${k}: gökyüzü rengi yok`);
     if(k==='morning'&&!r.cl)fail('sabah bulutları yok');if(k==='evening'&&r.ff<3)fail('akşam ateşböcekleri yok');if(k==='day'&&r.sky)fail('gündüz ek katman olmamalı');
     if(greet&&!r.todG)fail(`${k}: Bobo karşılamadı`);if(!greet&&r.todG)fail('gündüz karşılama olmamalı');
@@ -63,6 +65,6 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   // saat değişince harita kendini yeniler
   {const p=await start({},11);await p.clock.runFor(1500);await p.clock.fastForward('01:00:00');await p.clock.runFor(61000);const t=await p.evaluate(()=>document.getElementById('wMap').dataset.tod);if(t!=='day')fail('öğlen olunca harita yenilenmedi: '+t);await p.close()}
   // 4) hareketler azaltılmış: akşam ateşböcekleri ve sabah bulutları kıpırdamaz
-  {const p=await start({reducedMotion:'reduce'},20);await p.clock.runFor(1500);const a=await p.evaluate(()=>{const f=document.querySelector('#wMap .tod-ff');return f?getComputedStyle(f).animationName:'yok'});if(a!=='none')fail('azaltılmış: ateşböceği hareket ediyor: '+a);await p.close()}
+  {const p=await start({reducedMotion:'reduce'},20);await p.clock.runFor(1500);const a=await p.evaluate(()=>{const f=document.querySelector('#wMap #layer-fireflies circle');return f?getComputedStyle(f).animationName:'yok'});if(a!=='none')fail('azaltılmış: ateşböceği hareket ediyor: '+a);await p.close()}
   await b.close();srv.stop();
   if(errs.length){console.log('HATA:\n'+errs.join('\n'));process.exit(1)}console.log('Tamam: yaşayan dünya 1–2 (gizlilik, fotoğraf → Sanat Duvarı, ebeveyn indirmesi, sabah/gün/akşam haritası, karşılama, azaltılmış hareket)')})();
