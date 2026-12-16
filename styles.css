@@ -2796,3 +2796,59 @@ html.quiet .fc-tx em,html.quiet .fc-tx small{display:none}
 .ngt-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .ngt-g .btn{min-height:56px;display:grid;place-items:center}.ngt-g .btn small{display:block;font-size:12px;opacity:.75;font-weight:600}
 .ngt-o .link{min-height:48px;padding:0 10px}
+/* ===== Masal Terzisi & Kuaför + Sihirli Garaj ===== */
+.tk-lead{text-align:center;font-weight:700;margin:6px 0 12px}.tk-lead span{display:block;font-weight:500;opacity:.75}
+.tk-heads{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.tk-hd,.ga-pk{display:grid;justify-items:center;gap:4px;padding:10px;border-radius:24px;background:var(--soft);box-shadow:0 5px 0 var(--line);min-height:150px}
+.tk-hd svg{width:100%;max-width:150px;height:auto;max-height:190px}.tk-hd b,.ga-pk b{font-size:15px}
+.ga-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.ga-pk svg{width:100%;height:auto}
+.tk-steps{display:flex;justify-content:center;gap:8px;list-style:none;margin:0 0 10px;padding:0}
+.tk-steps li{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--soft);opacity:.6;font-size:14px}
+.tk-steps li.on{opacity:1;background:#fff3c4;box-shadow:0 3px 0 var(--line)}.tk-steps li.ok{opacity:1}.tk-steps li.ok::after{content:'✓';color:#2e7d32;font-weight:800}
+.tk-wrap{display:grid;gap:12px}
+@media (min-width:760px){.tk-wrap{grid-template-columns:minmax(260px,1fr) minmax(300px,1.2fr);align-items:start}}
+.tk-stage,.ga-stage{position:relative;border-radius:28px;background:radial-gradient(circle at 50% 40%,#fff,#fde7f3);box-shadow:inset 0 0 0 3px var(--line);touch-action:none;user-select:none;display:grid;place-items:center;padding:8px}
+.ga-stage{background:linear-gradient(#e3f2fd,#e3f2fd 78%,#cfd8dc 78%)}
+.tk-stage svg{width:100%;max-width:340px;height:auto;max-height:52vh}.ga-stage svg{width:100%;height:auto;max-height:40vh}
+.tk-stage.rub{cursor:grab}.ga-stage.rub.t-sponge{cursor:cell}.ga-stage.rub.t-water{cursor:crosshair}.ga-stage.stamping{cursor:copy;box-shadow:inset 0 0 0 4px #fdd835}
+.tk-side{display:grid;gap:10px;align-content:start}
+.tk-say{min-height:52px;margin:0;padding:8px 14px;border-radius:18px;background:#fff;box-shadow:0 3px 0 var(--line);display:grid;gap:2px;text-align:center}
+.tk-say b{font-size:18px}.tk-say span{font-size:14px;opacity:.8}.tk-say.pop{animation:tkPop .4s ease}
+@keyframes tkPop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.tk-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px}
+.tk-t{position:relative;display:grid;justify-items:center;gap:2px;min-height:76px;padding:8px 4px;border-radius:20px;background:var(--soft);box-shadow:0 4px 0 var(--line)}
+.tk-t span{font-size:30px;line-height:1}.tk-t b{font-size:13px}.tk-t.on{background:#fff3c4;outline:3px solid #fdd835;animation:tkPulse 1.6s ease-in-out infinite}.tk-t.lk{opacity:.45}
+.tk-t.ok i{position:absolute;top:4px;right:8px;font-style:normal;color:#2e7d32;font-weight:800}
+@keyframes tkPulse{50%{transform:translateY(-3px)}}
+.tk-hint{margin:0;text-align:center;font-size:14px;opacity:.85}.tk-hint span{display:block;opacity:.75}
+.tk-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tk-tab{flex:1 0 auto;display:grid;justify-items:center;min-height:64px;min-width:64px;padding:6px 10px;border-radius:18px;background:var(--soft)}
+.tk-tab span{font-size:26px}.tk-tab b{font-size:12px}.tk-tab.sel{background:#fff3c4;box-shadow:0 3px 0 var(--line)}
+.tk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tk-c{display:grid;justify-items:center;gap:2px;min-height:64px;min-width:72px;padding:6px 8px;border-radius:18px;background:var(--soft);box-shadow:0 3px 0 var(--line)}
+.tk-c span{font-size:24px;line-height:1}.tk-c b{font-size:12px}.tk-c.sel{background:#fff3c4;outline:3px solid #fdd835}
+.tk-mini svg{width:52px;height:52px}.tk-sw svg{width:40px;height:40px}
+.tk-cols .tk-col{width:52px;height:52px;border-radius:50%;background:var(--c);border:4px solid #fff;box-shadow:0 0 0 3px var(--line)}
+.tk-col.sel{box-shadow:0 0 0 4px #1d2a6b}.tk-lb{font-size:26px}
+.tk-next,.tk-ready{width:100%}.tk-end{display:grid;gap:10px}
+html.quiet .tk-t b,html.quiet .tk-c b,html.quiet .tk-tab b,html.quiet .tk-hint,html.quiet .tk-lead span,html.quiet .tk-steps b,html.quiet .tk-say span{display:none}
+html.quiet .tk-t,html.quiet .tk-c,html.quiet .tk-tab{min-height:96px;min-width:96px}html.quiet .tk-cols .tk-col{width:72px;height:72px}
+html.quiet .tk-t span,html.quiet .tk-c span,html.quiet .tk-tab span{font-size:40px}html.quiet .tk-mini svg{width:72px;height:72px}
+/* test pisti */
+.ga-track{position:relative;height:240px;border-radius:24px;overflow:hidden;box-shadow:inset 0 0 0 3px var(--line)}
+.ga-hill{position:absolute;inset:0;width:100%;height:100%}
+.ga-runner{position:absolute;bottom:58px;width:120px;transform:translateX(-10%)}
+.ga-runner .ga-mini{width:120px;height:auto;display:block}.ga-bobo{position:absolute;left:52px;top:-34px;width:44px;height:44px}.ga-bobo svg{width:100%;height:100%}
+.ga-runner.ga-win{animation:gaHop .6s ease 3}@keyframes gaHop{50%{transform:translateX(-10%) translateY(-14px)}}
+.ga-stop{position:absolute;bottom:64px;transform:translateX(-50%);font-size:34px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.15))}.ga-stop.open{color:#2e7d32;font-weight:800;font-size:28px}
+.ga-gate{margin-top:12px}
+.ga-flame{animation:gaFl .5s ease-in-out infinite alternate;transform-origin:2px 123px}@keyframes gaFl{to{transform:scaleX(1.5)}}
+.ga-wheel.loose{animation:gaWob 1s ease-in-out infinite}@keyframes gaWob{50%{opacity:.75}}
+@media (prefers-reduced-motion:reduce){.tk-t.on,.ga-flame,.ga-wheel.loose,.ga-runner.ga-win{animation:none}.ga-runner{transition:none!important}}
+.town .tw-shop{min-width:58px;min-height:58px;padding:4px 8px}.town .tw-shop span{font-size:24px}
+/* 3-4 yaş: terzi ve garajda tüm hedefler en az 96px (genel çocuk kuralından daha özgül) */
+html.quiet :is(#tailor,#garage) :is(.tk-t,.tk-c,.tk-tab,.tk-col,.btn){min-height:96px;min-width:96px}
+html.quiet :is(#tailor,#garage) .tk-cols .tk-col{width:96px;height:96px}
+html.quiet :is(#tailor,#garage) .tk-row{gap:10px}
+html.quiet #tailor .tk-tabs{flex-wrap:wrap;overflow:visible}
+#tkBody,#gaBody{padding-bottom:96px}

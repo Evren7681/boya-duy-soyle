@@ -20,7 +20,9 @@
     mix:{again:{k:'mix',ic:'rainbow',tr:'Bir daha karıştır',en:'Mix again!'},idea:{k:'color',ic:'flower',tr:'Yeni renginle boya',en:'Paint with your new colour!'}},
     lines:{again:{k:'lines',ic:'snail',tr:'Yeni çizgi',en:'One more line!'},idea:{k:'free',ic:'star',tr:'Serbest çiz',en:'Draw anything!'}},
     story:{again:{k:'story',ic:'book',tr:'Yeni masal',en:'A new story!'},idea:{k:'tales',ic:'owl',tr:'Masal dinle',en:'Listen to a story!'}},
-    free:{again:{k:'free',ic:'star',tr:'Yeni çizim',en:'Draw again!'},idea:{k:'color',ic:'flower',tr:'Resim boya',en:'Colour a picture!'}}
+    free:{again:{k:'free',ic:'star',tr:'Yeni çizim',en:'Draw again!'},idea:{k:'color',ic:'flower',tr:'Resim boya',en:'Colour a picture!'}},
+    tailor:{again:{k:'tailor',ic:'dress',tr:'Yeni kostüm',en:'A new costume!'},idea:{k:'herotale',ic:'owl',tr:'Bu kostümle masala gir',en:'Let us go into a story with your costume!'}},
+    garage:{again:{k:'garage',ic:'firetruck',tr:'Yeni araç',en:'A new car!'},idea:{k:'terra',ic:'tree',tr:'Teraryuma gönder',en:'Send it to the terrarium!'}}
   };
   function next(kind){return NEXT[kind]||null}
   // st: {screen, ...durum}; seçici döner (yoksa null)
