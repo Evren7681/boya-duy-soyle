@@ -68,6 +68,13 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.mouse.move(cv[0]+cv[2]*.2,cv[1]+cv[3]*.3);await p.mouse.down();for(let i=1;i<12;i++)await p.mouse.move(cv[0]+cv[2]*(.2+i*.05),cv[1]+cv[3]*(i%2?.7:.3));await p.mouse.up();
     await p.click('#ecBroom');await W(p,150);const px=await p.$eval('#ecCv',c=>{const x=c.getContext('2d');const r=Math.min(c.width*.42,c.height*.82),d=x.getImageData(c.width/2,Math.round(c.height+16-r),1,1).data;return [...d].slice(0,3).join()});
     if(px==='255,249,238')fail('süpürge gökkuşağı çizmedi');if(!/The storm has passed/.test(await said(p)))fail('gökkuşağı cümlesi yok');
+    // ---- teraryum kasaba haritasından da açılır (Değerler'deki kartın aynısı) ----
+    await p.evaluate(()=>__t.show('journey'));await W(p,600);
+    if(!await p.$('#wMap #wmTer'))fail('haritada teraryum düğmesi yok');else{if(await p.$eval('#wmTer',b=>{const r=b.getBoundingClientRect();return Math.min(r.width,r.height)})<48)fail('teraryum düğmesi 48px altında');await p.click('#wmTer',{force:true});await W(p,700);
+      if(await p.evaluate(()=>__t.scr)!=='terra')fail('teraryum haritadan açılmadı');
+      if(!await p.$('#terraHost #vTerraC #vTerra svg'))fail('teraryum ekranında sahne yok');
+      if(!(await p.$$('#terraHost .ter-cr')).length)fail('teraryumda boyanan fil yok');
+      await p.evaluate(()=>__t.show('values'));await W(p,400);if(!await p.$('#values #vTerraC'))fail('teraryum kartı Değerler\'e geri dönmedi')}
     // ---- ebeveyn: sohbet kartı, birlikte oyunlar, hatıra kartı PNG
     await p.evaluate(()=>__t.show('parent'));await W(p,400);
     const q=await p.evaluate(()=>BDS_DINNER_CARDS.getTodayDinnerCard().tableQuestionTr);if(!(await p.textContent('#pDin')).includes(q))fail('günün sohbet kartı yok');

@@ -2718,3 +2718,12 @@ html[data-age="3"] .pt-text b,html[data-age="4"] .pt-text b{font-size:24px}
 .din-q{font-size:17px;font-weight:700;margin:4px 0 8px}.din-tip{opacity:.85}
 .cop-g{border-top:1px solid var(--soft);padding:8px 0}.cop-g summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.cop-g summary small{opacity:.7}.cop-g ol{margin:6px 0;padding-left:20px}
 .keep-prev img{display:block;width:100%;max-width:540px;border-radius:12px;margin:8px 0;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+
+/* Teraryum kısayolu: kasaba haritasında İyilik Bahçesi'nin yanında küçük cam kavanoz */
+.town .tw-ter{position:absolute;z-index:3;transform:translate(-50%,-50%);min-width:64px;min-height:64px;padding:6px 10px;border:3px solid #fff;border-radius:22px;background:rgba(255,255,255,.88);box-shadow:0 4px 0 rgba(30,40,80,.18);display:flex;flex-direction:column;align-items:center;gap:0;font:inherit;color:var(--ink,#1d2a5c);cursor:pointer}
+.town .tw-ter span{font-size:28px;line-height:1}
+.town .tw-ter b{font-size:12px;line-height:1.1;text-align:center}
+.town .tw-ter b small{display:block;font-weight:500;font-size:10px;opacity:.75}
+html.quiet .town .tw-ter b{display:none}
+.town .tw-ter:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
+#terra #terraHost .terc{margin-top:6px}

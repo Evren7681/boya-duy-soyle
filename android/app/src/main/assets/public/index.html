@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boya Duy Söyle</title>
+<meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
+<meta name="theme-color" content="#ffd84d">
+<meta name="bds-build" content="2026-12-16.53">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+<!-- karşılama -->
+<section class="scr" id="welcome">
+  <div class="hero-w">
+    <div class="sky" id="wSky"></div>
+    <h1>Boya · Duy · Söyle</h1>
+    <p class="lead">3–7 yaş için boyarken, çizerken ve oynarken İngilizce</p>
+  </div>
+  <div class="w-bobo" id="wBobo" aria-hidden="true"></div>
+  <div class="tools col w-main"><button class="btn big w-go" id="wGuest"><span>Hemen Başla</span><small>Kayıtsız dene · 15 saniyede oyunda</small></button></div>
+  <p class="w-trust">Reklam yok · Satın alma yok · Veriler telefonda kalır</p>
+  <div class="w-acc"><p><button class="link" id="wReg">Ebeveyn hesabı oluştur</button> · <button class="link" id="wLogin">Giriş yap</button></p><small>İsteğe bağlı: yedekleme ve cihazlar arası eşitleme için.</small></div>
+  <p class="small" style="text-align:center"><button class="link" data-legal>Gizlilik</button></p>
+</section>
+
+<section class="scr" id="register">
+  <div class="hdr"><button class="round" data-go="welcome" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Ebeveyn kaydı</h2></div>
+  <form class="box form" id="regForm" novalidate>
+    <label class="f" for="rName">Adınız soyadınız</label><input class="inp" id="rName" autocomplete="name" maxlength="40">
+    <label class="f" for="rMail">E-posta</label><input class="inp" id="rMail" type="email" inputmode="email" autocomplete="email" maxlength="80">
+    <label class="f" for="rTel">Cep telefonu</label><input class="inp" id="rTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05XX XXX XX XX" maxlength="17">
+    <label class="f" for="rPw">Şifre (en az 8 karakter)</label><input class="inp" id="rPw" type="password" autocomplete="new-password" maxlength="64">
+    <label class="chk"><input type="checkbox" id="rKvkk"><span><button type="button" class="link" id="rLegal">Aydınlatma metnini</button> okudum; hesabım için verilerimin işlenmesini kabul ediyorum. (zorunlu)</span></label>
+    <label class="chk"><input type="checkbox" id="rMkt"><span>Yeni içerik ve kampanyalarla ilgili e-posta ve SMS almak istiyorum. (isteğe bağlı)</span></label>
+    <div class="err" id="rErr"></div>
+    <button class="btn big" type="submit">Kayıt ol</button>
+    <p class="small" id="rNote"></p>
+  </form>
+</section>
+
+<section class="scr" id="login">
+  <div class="hdr"><button class="round" data-go="welcome" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Giriş yap</h2></div>
+  <form class="box form" id="logForm" novalidate>
+    <label class="f" for="lId">E-posta ya da telefon</label><input class="inp" id="lId" autocomplete="username" maxlength="80">
+    <label class="f" for="lPw">Şifre</label><input class="inp" id="lPw" type="password" autocomplete="current-password" maxlength="64">
+    <div class="err" id="lErr"></div>
+    <button class="btn big" type="submit">Giriş yap</button>
+    <p class="small"><button type="button" class="link" id="lForgot">Şifremi unuttum</button></p>
+    <p class="small">Hesabınız yok mu? <button type="button" class="link" data-go="register">Kayıt olun</button></p>
+  </form>
+</section>
+
+<section class="scr" id="pwreset">
+  <div class="hdr"><button class="round" data-go="login" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Şifre sıfırlama</h2></div>
+  <form class="box form" id="rsForm" novalidate>
+    <p class="small" id="rsInfo">Hesabınızın e-posta adresini yazın; size 6 haneli bir kod gönderelim.</p>
+    <label class="f" for="rsMail">E-posta</label><input class="inp" id="rsMail" type="email" inputmode="email" autocomplete="email" maxlength="80">
+    <div id="rsStep2" hidden>
+      <label class="f" for="rsCode">E-postadaki kod</label><input class="inp" id="rsCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+      <label class="f" for="rsPw">Yeni şifre (en az 8 karakter)</label><input class="inp" id="rsPw" type="password" autocomplete="new-password" maxlength="64">
+    </div>
+    <div class="err" id="rsErr"></div>
+    <button class="btn big" type="submit" id="rsBtn">Kod gönder</button>
+  </form>
+</section>
+
+<!-- profil kurulumu -->
+<section class="scr" id="setup">
+  <div class="box">
+    <h2 id="suTitle">Merhaba!</h2>
+    <p id="suText">Çocuğunuz için bir profil oluşturalım. Oyunlar yaşına göre ayarlanır.</p>
+    <label class="f" for="suName">Adı</label>
+    <input class="name" id="suName" maxlength="14" autocomplete="off" placeholder="Örneğin Ela">
+    <label class="f">İngilizcesi ne durumda?</label>
+    <div class="seg" id="suLv"></div>
+    <label class="f">Yaşı</label>
+    <div class="ages" id="suAges"></div>
+    <label class="f">Oyun arkadaşı</label>
+    <div class="avs" id="suAvs"></div>
+    <div class="err" id="suErr"></div>
+    <div class="tools"><button class="btn" id="suCancel" hidden>Vazgeç</button><button class="btn big" id="suOk">Başla</button></div>
+  </div>
+</section>
+
+<section class="scr" id="wiz">
+  <div class="box wiz">
+    <div class="wz-top"><button class="round" id="wzBack" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="wz-dots" id="wzDots"></div><span style="width:56px"></span></div>
+    <div id="wzBody"></div>
+  </div>
+</section>
+
+<section class="scr" id="who">
+  <div class="who-top"><h2>Kim oynuyor?</h2><small lang="en">Who is playing?</small></div>
+  <div class="who" id="whoList"></div>
+  <div class="who-ft"><button class="btn" id="whoPar"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Ebeveyn alanı</button></div>
+</section>
+
+<!-- yolculuk: bölüm haritası -->
+<section class="scr" id="journey">
+  <div class="jr-top">
+    <button class="jr-me" id="jrMe" aria-label="Kim oynuyor?"><span class="av" id="jrAv"></span><span class="jr-me-t"><b id="jrName"></b><i class="jr-age" id="jrAge" aria-hidden="true"></i></span></button><button class="jr-sib" id="jrSib" hidden></button>
+    <span class="jr-sp"></span>
+    <button class="jr-ic" id="jrAlb" aria-label="Sanat Duvarım"><span aria-hidden="true">📒</span><i class="jr-badge" aria-label="toplanan yıldız">★<span id="jrStars">0</span></i></button>
+    <button class="jr-ic" id="jrFamily" aria-label="Aileyle Oyna"><span aria-hidden="true">👨‍👩‍👧</span></button>
+    <button class="lock jr-ic" id="jrPar" aria-label="Ebeveyn alanı"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></button>
+  </div>
+  <div class="dq" id="dayQ" aria-label="Bugünün yolculuğu"></div>
+  <nav class="wmap" id="wMap" aria-label="Bobo'nun serüven haritası"></nav>
+  <div class="jr-sub"><button class="jr-bobo" id="jrToday" hidden></button><span class="jr-streak" id="jrStreak" hidden></span></div>
+  <div class="jr-ch">
+    <button class="round" id="jrPrev" aria-label="Önceki bölüm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="jr-t"><button class="jr-hear" id="jrChHear" aria-label="Bölümü dinle">🔊</button><small id="jrNo"></small><b lang="en" id="jrEn"></b><span id="jrTr"></span><div class="jr-prog" id="jrProg"></div></div>
+    <button class="round" id="jrNext" aria-label="Sonraki bölüm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <button class="hwcard jr-hw" id="jrHw" hidden></button>
+  <div class="jr-plan" id="jrPlan" hidden></div>
+  <div class="jr-map" id="jrMap"></div>
+  <div class="jr-dots" id="jrDots"></div>
+  <div class="jr-fam" id="jrFam" hidden></div>
+  <div class="jr-bud" id="jrBud"></div>
+  <div class="jr-day" id="jrDay"></div>
+</section>
+
+<!-- ana sayfa: boya -->
+<section class="scr" id="home">
+  <div class="top">
+    <div class="me"><div class="av" id="meAv"></div><div class="logo"><span id="meName">Merhaba!</span><small id="ageTag">5 yaş</small></div></div>
+    <div class="tr">
+      <span class="stars" aria-label="toplanan yıldız"><i>★</i> <span id="starN">0</span></span>
+      <button class="lock" id="toSet" aria-label="Ayarlar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      <button class="lock" id="toParent" aria-label="Ebeveyn paneli"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></button>
+    </div>
+  </div>
+  <div class="kidsw" id="kidSw" hidden></div>
+  <div class="seg2" role="group" aria-label="Boya köşesi"><button data-sw="home" class="on" aria-current="page">🖍️ Boyama</button><button data-sw="atelier">🎨 Atölye</button><button data-sw="mtrace">✏️ Adım adım</button></div>
+  <div class="agebar" id="ageBar"></div>
+  <button class="ageworld" id="ageWorld" aria-label="Yaş dünyası"></button>
+  <div class="age-shelf" id="ageShelf" hidden></div>
+  <div class="buddy" id="buddy" aria-live="polite"></div>
+  <button class="hwcard" id="hwCard" hidden></button>
+  <div class="duo"><button class="bobo-new" id="boboNew" hidden></button><button class="pathcard" id="pathCard" aria-label="Okul yolum"></button></div>
+  <button class="gamescard" id="toGames" aria-label="Oyun dünyası"></button>
+  <div class="foryou" id="forYou" hidden></div>
+  <div class="quest" id="quest"></div>
+  <div class="inst pwa-only" id="inst" hidden><span>Uygulamayı telefona yükle</span><button class="btn sm" id="instGo">Yükle</button><button class="link" id="instX" aria-label="Kapat">Sonra</button></div>
+  <div class="psun" id="pSun" role="img" aria-label="Oyun güneşi yüksekte"></div>
+  <div class="search"><input id="picQ" type="search" placeholder="Resim ara: kedi, araba, doktor, pizza…" aria-label="Resim ara" autocomplete="off"></div>
+  <div class="groups" id="groups"></div>
+  <div class="tabs subtabs" id="tabs"></div>
+  <div class="sug" id="picSug" hidden><span class="sug-b" id="sugBobo" aria-hidden="true"></span><div class="sug-g" id="sugG" role="group" aria-label="Bobo'nun önerileri"></div></div>
+  <div class="grid" id="grid"></div>
+  <p class="note"><span id="ver"></span></p>
+</section>
+
+<section class="scr has-fin split" id="color">
+  <div class="hdr">
+    <button class="round" data-go="home" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 id="cTitle">apple</h2>
+    <button class="round" id="sayWord" aria-label="Kelimeyi dinle"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 8a5 5 0 0 1 0 8M19.5 5.5a8.5 8.5 0 0 1 0 13"/></svg></button>
+  </div>
+  <div class="vis page" id="page"></div>
+  <div class="picnav"><button class="round" id="pPrev" aria-label="Önceki resim">◂</button><span id="pPos"></span><button class="round" id="pNext" aria-label="Sıradaki resim">▸</button></div>
+  <div class="wstrip" id="wStrip"></div>
+  <p class="cname" id="cname"></p>
+  <p class="small" id="paintHint" style="text-align:center;margin:0"></p>
+  <div class="mcpanel card" id="mcPanel" role="dialog" aria-label="Kendi rengini yap" hidden><button class="mc-x" id="mcX" aria-label="Kapat">✕</button><b>Kendi rengini yap</b><div class="mcrow"><span id="mcPrev" class="mcprev"></span><span id="mcName" class="small"></span></div>
+    <label class="small">Renk<input type="range" id="mcH" min="0" max="360" value="200" class="hue"></label><label class="small">Açık / koyu<input type="range" id="mcL" min="18" max="88" value="55" class="lig"></label>
+    <div class="tools" style="margin-top:4px"><button class="btn big" id="mcOk">Rengimi ekle</button></div></div>
+  <div class="pdock" id="pDock">
+    <div class="stp-tray" id="pStamps" role="group" aria-label="Sihirli damgalar" hidden></div>
+    <div class="tx-tray" id="pTexes" role="group" aria-label="Dokulu boyalar" hidden></div>
+    <div class="pal" id="pal"></div>
+    <div class="ptools" id="pTools" role="group" aria-label="Boyama araçları">
+      <button class="pt" id="pUndo" aria-label="Geri al"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4.5 12H15a5 5 0 0 1 0 10h-2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Geri al</b></button>
+      <button class="pt" id="pErase" aria-label="Silgi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6-9 9H6l-3-3 11-12ZM9 9l6 6M11 19h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Silgi</b></button>
+      <button class="pt" id="pStamp" aria-label="Damga" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.8 5.8 6.3.8-4.6 4.3 1.2 6.3L12 16.6l-5.7 3.1 1.2-6.3-4.6-4.3 6.3-.8z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></svg><b>Damga</b></button>
+      <button class="pt" id="pTex" aria-label="Doku" aria-pressed="false"><span class="tx-ic" aria-hidden="true"></span><b>Doku</b></button>
+      <button class="pt pt-clear" id="clear" aria-label="Baştan boya"><i class="pt-hold" aria-hidden="true"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Baştan</b></button>
+    </div>
+  </div>
+  <div class="done" id="done">
+    <p class="d-pr" id="dPr"></p>
+    <div class="w" id="dWord">A red apple!</div>
+    <p id="dTr">kırmızı elma = red apple</p>
+    
+    <div class="tools dnav"><button class="btn" id="dHome">Kategoriler</button><button class="btn big" id="dNext">Sıradaki resim ▸</button></div>
+    <div class="tools"><button class="btn" id="dTerra"><span aria-hidden="true">🌿</span> Teraryuma gönder</button></div>
+  </div>
+  <button class="fin" id="cDone" aria-label="Bitti"><b>Bitti </b><span class="fin-c" aria-hidden="true">✓</span></button>
+</section>
+
+<section class="scr" id="games">
+  <div class="hdr"><button class="round" data-go="home" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Oyun dünyası</h2></div>
+  <div class="seg2" role="group" aria-label="Oyun Adası"><button data-sw="games" class="on" aria-current="page">🎮 Oyunlar</button><button data-sw="listen">🎵 Dinle ve söyle</button></div>
+  <p class="small" style="margin:0 0 10px">Her oyun 5 görevden oluşur. 5 görevi bitirince sürpriz kutlama ve yeni seviye!</p>
+  <button class="btn big" id="gmMix" style="width:100%;margin-bottom:14px">Karışık oyna ▸</button>
+  <div id="gmList"></div>
+</section>
+
+<section class="scr" id="fun">
+  <div class="hdr">
+    <button class="round" data-go="home" aria-label="Ana sayfa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 id="fTitle">Sürpriz!</h2>
+  </div>
+  <div class="runbar" id="fRun" hidden></div>
+  <div class="q"><b id="fQ"></b><button class="round" id="fSay" aria-label="Tekrar dinle"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 8a5 5 0 0 1 0 8M19.5 5.5a8.5 8.5 0 0 1 0 13"/></svg></button></div>
+  <div class="arena" id="arena"></div>
+</section>
+
+<!-- atölye -->
+<section class="scr" id="atelier">
+  <div class="hdr"><h2>Resim atölyesi</h2></div>
+  <div class="seg2" role="group" aria-label="Boya köşesi"><button data-sw="home">🖍️ Boyama</button><button data-sw="atelier" class="on" aria-current="page">🎨 Atölye</button><button data-sw="mtrace">✏️ Adım adım</button></div>
+  <p class="small atage" id="atAge"></p>
+  <div class="atfav" id="atFav" hidden></div>
+  <div class="tip" id="tip"></div>
+  <div class="menu" id="atMenu"></div>
+</section>
+
+<section class="scr has-fin" id="photo">
+  <div class="hdr"><button class="round" data-go="atelier" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Fotoğraftan boyama</h2></div>
+  <div id="phPick">
+    <p class="intro">Bir fotoğraf seçin, biz onu boyama sayfasına çevirelim: oyuncağınız, evcil hayvanınız, bir meyve ya da aile fotoğrafı. <b>Fotoğraf yalnızca bu cihazda işlenir, hiçbir yere gönderilmez.</b></p>
+    <div class="tools"><label class="btn big"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg> Fotoğraf çek<input type="file" accept="image/*" capture="environment" id="phCam" hidden></label><label class="btn big"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg> Galeriden seç<input type="file" accept="image/*" id="phFile" hidden></label></div>
+    <p class="small" style="text-align:center">İpucu: Tek bir nesne, sade bir arka plan ve iyi ışık en güzel sayfayı verir. Renkli ya da siyah beyaz fotoğraf olabilir.</p>
+    <p class="small" id="phErr" style="text-align:center"></p>
+  </div>
+  <div id="phEdit" hidden>
+    <div class="phwrap"><canvas id="phC"></canvas></div>
+    <div id="phSet" class="card">
+      <h3>Ne kadar detaylı olsun?</h3>
+      <div class="seg" id="phLevel"><button data-l="0">Az (3–4 yaş)</button><button data-l="1">Orta</button><button data-l="2">Çok (6–7 yaş)</button></div>
+      <h3>Nasıl boyansın?</h3>
+      <div class="seg" id="phMode"><button data-m="free">Serbest boya</button><button data-m="num">Sayılarla boya</button></div>
+      <p class="small">Sayılarla boyada fotoğrafın kendi renkleri numaralanır; çocuk numarayı bulup boyar, sonunda fotoğraf renkleriyle ortaya çıkar.</p>
+      <div class="tools"><button class="btn" id="phOther">Başka fotoğraf</button><button class="btn big" id="phStart">Boyamaya başla ▸</button></div>
+    </div>
+    <div class="pdock phdock" id="phDock">
+    <div class="pal phpal" id="phPal" hidden></div>
+    <div class="tools" id="phTools" hidden><button class="btn sm" id="phUndo">↶ Geri al</button><button class="btn sm" id="phClear">Baştan</button><button class="fin" id="phDone" aria-label="Bitti"><b>Bitti </b><span class="fin-c" aria-hidden="true">✓</span></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="scr has-fin split" id="draw">
+  <div class="hdr">
+    <button class="round" data-go="atelier" aria-label="Atölyeye dön"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 id="dwTitle">Serbest çiz</h2>
+    <button class="round bb-go bb-hd" id="dwLook" disabled aria-label="Bobo baksın"><i aria-hidden="true">👀</i><span>Bobo</span></button>
+    <button class="round fav" id="stFav" hidden aria-label="Seçtiklerime ekle" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
+    <button class="round" id="dwSave" aria-label="Galeriye kaydet"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button>
+  </div>
+  <ol class="ststg" id="stStg" hidden></ol>
+  <div class="duobar" id="duoBar" hidden></div>
+  <p class="stepinfo" id="stInfo" hidden></p>
+  <div class="dots" id="stDots" hidden></div>
+  <div class="chips pick" id="stPick" hidden></div>
+  <div class="vis canvasw" id="dwWrap"><div class="guide" id="dwGuide"></div><canvas id="dwC"></canvas><div class="dw-st" id="dwSt"></div><i class="mline v"></i><i class="mline h"></i><div class="bb-look" id="bbLook" hidden></div></div>
+  <div class="bb-row" id="dwLookRow" hidden><button class="fin" id="dwDone" aria-label="Bitti"><b>Bitti </b><span class="fin-c" aria-hidden="true">✓</span></button></div>
+  <div class="tools" id="stNav" hidden><button class="btn" id="stPrev">◂ Geri</button><button class="btn" id="stHide">İzi gizle</button><button class="btn big" id="stNext">İleri ▸</button></div>
+  <div class="pdock dwdock" id="dwDock">
+  <div class="dwrow"><div class="dbr" id="dwBr" role="group" aria-label="Fırça"></div><div class="sizes" id="dwSizes"></div></div>
+  <div class="tx-tray" id="dwTexes" role="group" aria-label="Dokulu boyalar" hidden></div>
+  <div class="dpal" id="dwPal"></div>
+  <div class="ptools dwtools" id="dwTools" role="group" aria-label="Çizim araçları">
+    <button class="pt" id="dwUndo" aria-label="Geri al"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><b>Geri al</b></button>
+    <button class="pt" id="dwEraser" aria-label="Silgi" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 16l9-9 7 7-6 6H8z"/><path d="M9 11l7 7"/></svg><b>Silgi</b></button>
+    <button class="pt" id="dwStampBtn" aria-label="Damga" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><b>Damga</b></button>
+    <button class="pt" id="dwMirror" aria-label="Ayna modu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3v18" stroke-dasharray="2 3"/><path d="M9 7L4 17h5zM15 7l5 10h-5z"/></svg><b>Ayna</b></button>
+    <button class="pt pt-clear" id="dwClear" aria-label="Baştan çiz"><i class="pt-hold" aria-hidden="true"></i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg><b>Baştan</b></button>
+  </div>
+  <div class="stamps" id="dwStamps"></div>
+  </div>
+  <p class="small" style="text-align:center" id="dwHint">Ayna düğmesi: kapalı → iki taraf → dört taraf</p>
+</section>
+
+<section class="scr has-fin" id="mix">
+  <div class="hdr">
+    <button class="round" data-go="atelier" aria-label="Atölyeye dön"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2>Renk karıştır</h2>
+  </div>
+  <p style="margin:0 0 6px;text-align:center">İki boya seç, karıştır, yeni rengi keşfet!</p>
+  <div class="pots" id="pots"></div>
+  <div class="bowl" id="bowl"><i class="a"></i><i class="b"></i><i class="res"></i></div>
+  <div class="eq" id="eq"></div>
+  <div class="tools"><button class="btn big" id="mixGo">Karıştır!</button><button class="fin" id="mixDone" aria-label="Bitti" hidden><b>Bitti </b><span class="fin-c" aria-hidden="true">✓</span></button></div>
+  <p class="small" style="text-align:center" id="mixFound"></p>
+</section>
+
+<section class="scr has-fin split" id="lines">
+  <div class="hdr">
+    <button class="round" data-go="atelier" aria-label="Atölyeye dön"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2>Çizgi çalışması</h2>
+  </div>
+  <div class="chips pick" id="lnPick"></div>
+  <div class="q"><b id="lnQ"></b><button class="round" id="lnSay" aria-label="Tekrar dinle"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 8a5 5 0 0 1 0 8M19.5 5.5a8.5 8.5 0 0 1 0 13"/></svg></button></div>
+  <div class="vis arena plain" id="lnArena"></div>
+</section>
+
+<section class="scr" id="gallery">
+  <div class="hdr">
+    <button class="round" data-go="atelier" aria-label="Atölyeye dön"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2>Sanat Duvarım</h2><span class="cnt" id="gCnt">0 / 100</span>
+  </div>
+</section>
+
+<!-- dinle -->
+<section class="scr" id="listen">
+  <div class="hdr"><h2>Dinle ve söyle</h2></div>
+  <div class="seg2" role="group" aria-label="Oyun Adası"><button data-sw="games">🎮 Oyunlar</button><button data-sw="listen" class="on" aria-current="page">🎵 Dinle ve söyle</button></div>
+  <button class="mv-card" id="toMove"><span class="mv-ci" aria-hidden="true">🦘</span><span><small>Ekransız hareket oyunu</small><b>Bobo diyor ki</b><i lang="en">Bobo says!</i></span><em>Oyna</em></button>
+  <h3 class="sec">Hareketli şarkılar <small>söyle ve hareket et</small></h3>
+  <div class="menu" id="actMenu"></div>
+  <h3 class="sec">Şarkılar</h3>
+  <div class="menu" id="songMenu"></div>
+  <h3 class="sec">Hikâyeler</h3>
+  <div class="menu" id="storyMenu"></div>
+</section>
+
+<!-- masal modu -->
+<section class="scr" id="path">
+  <div class="hdr"><button class="round" data-go="home" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Okul yolum</h2></div>
+  <p class="intro" id="ptIntro">Okuldaki İngilizce dersinin ünite sırası (MEB 2. sınıf). Her ders: kelimelerle tanış, dinle ve bul, oyun arkadaşınla konuş.</p>
+  <div class="card ptrev" id="ptRev"></div>
+  <div class="units" id="ptList"></div>
+</section>
+
+<section class="scr" id="unit">
+  <div class="hdr"><button class="round" data-go="path" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="unTitle">Ünite</h2></div>
+  <div class="un-dots" id="unDots"></div>
+  <div id="unBody"></div>
+</section>
+
+<section class="scr" id="tales">
+  <div class="hdr"><h2>Masallar</h2></div>
+  <div class="seg2" role="group" aria-label="Masal köşesi"><button data-sw="tales" class="on" aria-current="page">📚 Masallar</button><button data-sw="values">💛 Değerler</button></div>
+  <div class="pt-shelf" id="ptShelf"></div>
+  <h3 class="ds-shelf">✏️ Sen çiz, masal sürsün!</h3><div class="ds-cards">
+  <button class="dscard" id="toDstory"><span class="dsc-i" aria-hidden="true">🌊</span><span><b>Bobo ve Nehir</b><small>Köprü, ay ve hediye çiz</small></span><i aria-hidden="true">▸</i></button>
+  <button class="dscard ds-sp" id="toDsSpace"><span class="dsc-i" aria-hidden="true">🚀</span><span><b>Bobo'nun Uzay Macerası</b><small>Roket, yıldız ve uzaylıya hediye çiz</small></span><i aria-hidden="true">▸</i></button>
+  <button class="dscard ds-pc" id="toDsPicnic"><span class="dsc-i" aria-hidden="true">🧺</span><span><b>Bobo'nun Pikniği</b><small>Güneş, sepet ve kuşa yuva çiz</small></span><i aria-hidden="true">▸</i></button></div>
+  <div class="chips tcats" id="taleCats"></div>
+  <div class="bobo-strip" id="boboStrip"></div>
+  <div class="tales2" id="taleList"></div>
+  <p class="small" style="text-align:center">Halk masalları ve Ezop masalları telifsizdir; çizimler ve anlatımlar bu uygulamaya özeldir.</p>
+</section>
+
+<section class="scr split" id="tale">
+  <div class="hdr"><button class="round" data-go="tales" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="tlTitle">Masal</h2></div>
+  <div class="tcover" id="tlCover" hidden></div>
+  <div class="dots" id="tlDots"></div>
+  <div class="vis tstage" id="tlStage"></div>
+  <div class="narr" id="tlNarr"></div>
+  <div class="pal" id="tlPal"></div>
+  <p class="small" id="tlHint" style="text-align:center;margin:4px 0 0"></p>
+  <div class="tq2" id="tlQ" hidden></div>
+  <div class="tools tltools"><button class="round" id="tlPrev" aria-label="Önceki sahne" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="btn" id="tlReplay">Tekrar dinle</button><button class="round tauto" id="tlAuto" aria-label="Kendiliğinden ilerle" aria-pressed="true" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></button><button class="btn ghost" id="tlSkip">Boyamadan geç ▸</button><button class="btn big" id="tlNext" hidden>Devam ▸</button></div>
+</section>
+
+
+<!-- Paket 3: oynanabilir etkileşimli masal (story-engine.js) -->
+<section class="scr" id="terra">
+  <div class="hdr"><button class="round" data-go="journey" aria-label="Haritaya dön"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Teraryumum</h2></div>
+  <div id="terraHost"></div>
+</section>
+<section class="scr" id="ptale">
+  <div class="hdr"><button class="round" data-go="tales" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="ptTitle">Masal</h2><button class="round" id="ptSay" aria-label="Bir daha oku"><span aria-hidden="true">🔊</span></button></div>
+  <div class="dots" id="ptDots"></div>
+  <div class="pt-stage" id="ptStage"></div>
+  <div class="pt-text" id="ptText" aria-live="polite"></div>
+  <div class="pt-ch" id="ptChoices" hidden></div>
+  <div class="pt-done card" id="ptDone" hidden></div>
+  <div class="tools"><button class="btn big" id="ptNext">İleri ▸</button></div>
+</section>
+
+<!-- değerler eğitimi -->
+<section class="scr" id="values">
+  <div class="hdr"><h2>Değerler</h2></div>
+  <div class="seg2" role="group" aria-label="Masal köşesi"><button data-sw="tales">📚 Masallar</button><button data-sw="values" class="on" aria-current="page">💛 Değerler</button></div>
+  <div id="vWeekV"></div>
+  <div class="card vtreec"><h3>İyilik ağacım</h3><div id="vTree"></div></div>
+  <div class="card terc" id="vTerraC"><h3>Benim Canlı Teraryumum <small lang="en">My Living Terrarium</small></h3><div class="ter-box" id="vTerra"></div></div>
+  <div class="vcorner"><button class="vcbtn" data-go="feel"><span>😊</span><b>Duygular köşesi</b><i>How do you feel?</i></button><button class="vcbtn" id="fCalmLink" data-go="calm"><span>🎈</span><b>Balon nefesi</b><i>Calm down</i></button></div>
+  <div id="vGroups"></div>
+  <p class="small" style="text-align:center">Değerler masallar, "Ne yapardın?" soruları ve evde yapılan küçük iyiliklerle öğrenilir. Değer listesi MEB Türkiye Yüzyılı Maarif Modeli Erdem-Değer-Eylem Çerçevesi'nden alınmıştır; anlatımlar bu uygulamaya özeldir.</p>
+</section>
+<section class="scr" id="value">
+  <div class="hdr"><button class="round" data-go="values" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="vlTitle">Değer</h2></div>
+  <div id="vlBody"></div>
+</section>
+<section class="scr" id="feel">
+  <div class="hdr"><button class="round" data-go="values" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Duygular köşesi</h2></div>
+  <h3 class="sec">Bugün nasıl hissediyorsun?</h3>
+  <div class="fgrid" id="fCheck"></div>
+  <p class="intro" id="fToday"></p>
+  <div class="f-inv card" id="fInv" hidden role="group" aria-label="Bobo'nun daveti"><span class="f-bobo" id="fInvAv" aria-hidden="true"></span><div><b id="fInvT">Birlikte 3 balon nefesi yapalım mı?</b><div class="tools"><button class="btn big" id="fInvGo"><span aria-hidden="true">🎈</span> Evet, nefes alalım</button><button class="btn sm" id="fInvNo">Şimdi değil</button></div></div></div>
+  <div class="tools"><button class="btn" id="fCalm" data-go="calm">Balon nefesi</button></div>
+  <h3 class="sec">Bobo'nun Duygu Pusulası <small lang="en">Emotion Compass</small></h3>
+  <div class="ecomp" id="eComp" role="group" aria-label="Duygu pusulası"></div>
+  <div class="etool card" id="eTool" hidden></div>
+  <h3 class="sec">Duygu oyunu</h3>
+  <div id="fGame"></div>
+  <div class="tools"><button class="btn big" id="fStart">Oyna ▸</button></div>
+</section>
+<section class="scr" id="mtrace">
+  <div class="hdr"><button class="round" data-go="home" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Adım Adım Çiz</h2></div>
+  <div class="seg2" role="group" aria-label="Boya köşesi"><button data-sw="home">🖍️ Boyama</button><button data-sw="atelier">🎨 Atölye</button><button data-sw="mtrace" class="on" aria-current="page">✏️ Adım adım</button></div>
+  <div id="mzBody"></div>
+</section>
+<section class="scr" id="dstory">
+  <div class="hdr"><button class="round" data-go="tales" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Bobo ve Nehir</h2></div>
+  <div id="dsBody"></div>
+</section>
+<section class="scr" id="guess">
+  <div class="hdr"><button class="round" data-go="home" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Çiz, tahmin et</h2></div>
+  <div id="gsBody"></div>
+</section>
+<section class="scr has-fin" id="mystory">
+  <div class="hdr"><button class="round" data-go="atelier" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Masalını yap</h2></div>
+  <div id="msBody"></div>
+</section>
+<section class="scr" id="move">
+  <div class="hdr"><button class="round" data-go="listen" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Bobo diyor ki</h2><span class="mv-step" id="mvStep"></span></div>
+  <p class="intro" id="mvRule"></p>
+  <div class="mv-stage"><div class="mv-av" id="mvAv"></div></div>
+  <div class="mv-cmd" id="mvCard" hidden><span class="mv-ic" id="mvIc" aria-hidden="true"></span><b lang="en" id="mvEn"></b><span id="mvTr"></span></div>
+  <div class="tools"><button class="btn big" id="mvGo">Başla ▸</button></div>
+  <p class="small" style="text-align:center">Telefonu bir yere koyun; ekrana dokunmadan, bedeninle oyna. Ebeveynler de katılabilir!</p>
+</section>
+<section class="scr" id="calm">
+  <div class="hdr"><button class="round" data-go="values" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Balon nefesi</h2></div>
+  <p class="intro">Kızgın, üzgün ya da heyecanlıysan balon gibi nefes al. Burnundan al, balonu şişir; ağzından yavaşça ver. Üç kere!</p>
+  <div class="cwrap"><div class="cball" id="cBall"></div></div>
+  <p class="ctxt" id="cTxt"></p><p class="small" id="cCount" style="text-align:center"></p>
+  <div class="tools"><button class="btn big" id="cGo">Başla ▸</button><button class="btn big" id="cAfter" hidden>Şimdi nasılsın? ▸</button></div>
+</section>
+<section class="scr pan" id="narrate">
+  <div class="hdr"><button class="round" data-go="parent" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="nrTitle">Masalları kendi sesinle oku</h2></div>
+  <p class="intro">Her sahneyi kendi sesinizle kaydedin; çocuğunuz masalı sizin sesinizle dinlesin. Kayıtlar yalnızca bu cihazda saklanır, hiçbir yere gönderilmez.</p>
+  <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="nrBack" hidden>◂ Masal listesi</button></div>
+  <div class="tools" id="nrList" style="justify-content:flex-start"></div>
+  <p class="small" id="nrErr"></p>
+  <div id="nrScenes"></div>
+</section>
+
+<section class="scr split" id="song">
+  <div class="hdr">
+    <button class="round" data-go="listen" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 id="sgTitle">Song</h2>
+  </div>
+  <div class="tstage scene sgstage" id="sgStage"></div>
+  <div class="sgkar" id="sgKar" aria-live="polite"><p id="sgNow"></p><small id="sgNowTr"></small></div>
+  <div class="sgprog" id="sgProg" aria-hidden="true"></div>
+  <div class="sgctl">
+    <button class="round" id="sgPrev" aria-label="Önceki satır"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14M19 5l-9 7 9 7z"/></svg></button>
+    <button class="sgplay" id="sgPlay">Çal ▸</button>
+    <button class="round" id="sgNext" aria-label="Sonraki satır"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5v14M5 5l9 7-9 7z"/></svg></button>
+    <button class="round" id="sgLoop" aria-label="Tekrar tekrar çal" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3"/></svg></button>
+  </div>
+  <details class="sgall"><summary>Tüm sözler</summary><ol class="lyrics" id="sgLines"></ol></details>
+</section>
+
+<section class="scr split" id="story">
+  <div class="hdr">
+    <button class="round" data-go="listen" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 id="syTitle">Story</h2>
+    <button class="round" id="syRead" aria-label="Sesli oku"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 8a5 5 0 0 1 0 8M19.5 5.5a8.5 8.5 0 0 1 0 13"/></svg></button>
+  </div>
+  <div class="vis stage" id="syStage"></div>
+  <div class="sent" id="sySent"></div>
+  <p class="sent-tr" id="syTr"></p>
+  <div class="pager"><button class="btn" id="syPrev">◂ Geri</button><span class="dots" id="syDots"></span><button class="btn big" id="syNext">İleri ▸</button></div>
+</section>
+
+<section class="scr" id="album">
+  <div class="hdr"><h2 id="albH">Sanat Duvarım</h2><span class="cnt" id="aCnt">0 / 100</span><button class="round aw-edb" id="awEdit" aria-label="Duvarı düzenle (ebeveyn)" hidden>✎</button></div>
+  <div class="seg2 alb-top" id="albTop" role="group" aria-label="Sanat Duvarım"><button data-at="st" aria-label="Çıkartmalarım"><i aria-hidden="true">⭐</i><span>Çıkartmalarım</span></button><button data-at="art" aria-label="Çizimlerim"><i aria-hidden="true">🖼️</i><span>Çizimlerim</span></button></div>
+  <div style="margin:0 0 6px" id="aInfo"></div>
+  <div class="ml-mus" id="mlMuseum" hidden></div>
+  <div class="half" id="halfRow" hidden></div>
+  <div class="artwall" id="myArt"></div>
+  <div id="galTop"></div>
+  <details class="gn-more" id="gnMore"><summary><span aria-hidden="true">📒</span> <span class="gm-t">Defterim: sayfa sayfa, adını koy, sesli not</span></summary><div id="galView"></div></details>
+  <div class="albtabs" id="albTabs"></div>
+  <div class="alb" id="alb"></div>
+</section>
+
+<!-- ev avı -->
+<section class="scr" id="hunt">
+  <div class="hdr"><button class="round" data-go="home" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Ev avı</h2><span class="cnt" id="hnStep">1 / 3</span></div>
+  <div class="hcard">
+    <div class="hsteps" id="hnSteps"></div>
+    <div class="hscene" id="hnScene"><div class="hvis" id="hnVis"></div></div>
+    <b id="hnEn">Find something red!</b>
+    <span id="hnTr">Evde kırmızı bir şey bul!</span>
+    <p class="hn-calm" id="hnCalm"><span aria-hidden="true">🔍</span> Bulunca dokun! Acele yok.</p>
+  </div>
+  <div class="tools"><button class="btn big" id="hnFound">Buldum! ✓</button><label class="btn" id="hnPhotoL">Fotoğrafını çek<input type="file" accept="image/*" capture="environment" id="hnPhoto" hidden></label><button class="round" id="hnSay" aria-label="Tekrar dinle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 8a5 5 0 0 1 0 8"/></svg></button></div>
+  <p class="small" style="text-align:center">Fotoğraf yalnızca bu telefondaki galeriye kaydedilir.</p>
+</section>
+
+<!-- birlikte oyna -->
+<section class="scr duel" id="duel">
+  <div class="half top" id="dTop"></div>
+  <div class="mid"><button class="round" data-go="home" aria-label="Ana sayfa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M6 9v11h12V9"/></svg></button><div class="tg" id="dTarget"></div><button class="round" id="dSay" aria-label="Tekrar dinle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 8a5 5 0 0 1 0 8"/></svg></button></div>
+  <div class="half bot" id="dBot"></div>
+</section>
+
+<!-- sayıyla boya -->
+<section class="scr split" id="num">
+  <div class="hdr"><button class="round" data-go="atelier" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Sayıyla boya</h2><span class="cnt" id="nmPct">0%</span></div>
+  <div class="chips pick" id="nmPick"></div>
+  <div class="vis page sat" id="nmPage"></div>
+  <div class="npal" id="nmPal"></div>
+</section>
+
+<!-- piksel boya -->
+<section class="scr split" id="pix">
+  <div class="hdr"><button class="round" data-go="atelier" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Piksel boya</h2><span class="cnt" id="pxPct">0%</span></div>
+  <div class="chips pick" id="pxPick"></div>
+  <div class="vis canvasw sat" id="pxWrap"><canvas id="pxC"></canvas></div>
+  <div class="npal" id="pxPal"></div>
+  <p class="small" style="text-align:center">Bir numara seç, parmağını karelerin üstünde gezdir.</p>
+</section>
+
+<!-- nokta birleştir -->
+<section class="scr split" id="dots">
+  <div class="hdr"><button class="round" data-go="atelier" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Nokta birleştir</h2><span class="cnt" id="dtCnt">1</span></div>
+  <div class="chips pick" id="dtPick"></div>
+  <div class="vis page sat" id="dtPage"></div>
+  <p class="stepinfo" id="dtInfo">1'den başla, sırayla dokun!</p>
+</section>
+
+<section class="scr" id="gate">
+  <div class="box">
+    <h2>Ebeveyn kontrolü</h2>
+    <p id="gWhy">Bu bölüm ebeveynler içindir. Devam etmek için soruyu yanıtlayın.</p>
+    <p class="gq" id="gQ">yedi kere sekiz kaç eder?</p>
+    <div class="gdisp" id="gA" aria-live="polite"></div>
+    <div class="gpad" id="gPad"></div>
+    <div class="err" id="gErr"></div>
+    <div class="tools"><button class="btn" id="gBack">Vazgeç</button><button class="btn big" id="gOk">Tamam</button></div>
+  </div>
+</section>
+
+<section class="scr" id="stop">
+  <div class="box">
+    <div class="rit" id="stopRit" hidden><div class="rit-sv" id="ritSv"></div><p class="rit-t" id="ritT" aria-live="polite"></p><div class="rit-steps" id="ritSteps" role="group" aria-label="Bobo'yu uyut"></div></div>
+    <div class="wave" id="stopAv"></div>
+    <div class="breathe" id="stopBr" hidden><i aria-hidden="true"></i><span id="stopBrT" aria-live="polite">Nefes al…</span></div>
+    <h2>Bugünlük bu kadar!</h2>
+    <p id="stopSum">Harika çalıştın. <b>Bye bye! See you tomorrow!</b></p>
+    <div class="chips" id="stopWords" lang="en"></div>
+    <div class="stopnext" id="stopNext"></div>
+    <div class="mission">
+      <small>Ekran kapanınca görevin</small>
+      <span class="ms-ic" id="msIc" aria-hidden="true" hidden></span>
+      <b id="msT">Evde 3 kırmızı şey bul!</b>
+      <span id="msEn"></span>
+    </div>
+    <div class="tools"><button class="btn big" id="msDone">Görevi yaptık ✓</button></div>
+    <div class="tools st-par"><button class="btn sm" id="stopParent">Ebeveyn</button></div>
+  </div>
+</section>
+
+<section class="scr night" id="night">
+  <div class="box">
+    <svg width="120" height="120" viewBox="0 0 100 100" aria-hidden="true"><path d="M62 14A38 38 0 1 0 86 66 30 30 0 1 1 62 14Z" fill="#fdd835" stroke="#1d2a6b" stroke-width="4"/><circle cx="20" cy="22" r="3" fill="#fdd835"/><circle cx="84" cy="30" r="2.5" fill="#fdd835"/><circle cx="12" cy="70" r="2" fill="#fdd835"/></svg>
+    <h2>Uyku vakti!</h2>
+    <p><b>Good night!</b> Yarın sabah yeni resimler seni bekliyor.</p>
+    <div class="tools"><button class="btn sm" id="nightParent">Ebeveyn</button></div>
+  </div>
+</section>
+
+<!-- birlikte konuş -->
+<section class="scr" id="talk">
+  <div class="hdr"><button class="round" data-go="home" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Birlikte konuşun</h2></div>
+  <p class="intro">Ebeveyn kartı · İngilizce bilmeseniz de olur. Hoparlöre dokunup doğru söylenişi dinleyin, sonra gün içinde çocuğunuzla kullanın.</p>
+  <h3 class="sec">Bugünün 3 kelimesi</h3>
+  <div class="tw" id="tWords"></div>
+  <p class="small" style="margin:8px 0 4px">Gün içinde kelimeyi kendiliğinden söyledi mi? Dokunun:</p>
+  <div class="tools said-row" id="tSaid" style="justify-content:flex-start"></div>
+  <h3 class="sec">Bugünün soruları</h3>
+  <div id="tQs"></div>
+  <p class="small">Türkçe okunuşlar yaklaşıktır; en doğrusu için hoparlöre dokunun.</p>
+  <div class="tools"><button class="btn big" id="tDone">Bugün konuştuk ✓</button></div>
+  <p class="small" style="text-align:center" id="tStat"></p>
+</section>
+
+<!-- sesli karne -->
+<section class="scr" id="voice">
+  <div class="hdr"><button class="round" data-go="home" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Sesli karne</h2><span class="cnt" id="vWeek">Hafta</span></div>
+  <p class="intro">Bu haftanın 5 kelimesi. Çocuğunuz her kelimeyi söylesin, kırmızı düğmeyle kaydedin. Kayıtlar <b>yalnızca bu telefonda</b> saklanır, hiçbir yere gönderilmez.</p>
+  <div id="vList"></div>
+  <div class="tools"><button class="btn big" id="vPlayAll">▶ Karneyi dinle</button><button class="btn" id="vShare">Paylaş</button></div>
+  <p class="err" id="vErr" style="text-align:center"></p>
+  <h3 class="sec">Önceki haftalar</h3>
+  <div id="vPast"></div>
+</section>
+
+<!-- ebeveyn paneli -->
+<section class="scr pan" id="parent">
+  <div class="hdr">
+    <button class="round" data-go="home" aria-label="Çocuk moduna dön"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2>Ebeveyn paneli</h2>
+    <button class="round" id="toSet2" aria-label="Ayarlar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+  <nav class="ptabs" id="pTabs" role="tablist" aria-label="Panel bölümleri"><button data-pt="ozet" class="sel" role="tab" aria-selected="true">Özet</button><button data-pt="gel" role="tab" aria-selected="false">Gelişim</button><button data-pt="plan" role="tab" aria-selected="false">Plan</button><button data-pt="okul" role="tab" aria-selected="false">Okul</button></nav>
+  <div class="card hl" id="pHl" data-pt="ozet"></div>
+  <div class="card bak-c" id="pBak" data-pt="ozet" hidden></div>
+  <div class="card" id="accCard" data-pt="ozet"></div>
+  <div class="card ageprog" id="ageProg" data-pt="gel"></div>
+  <div class="card pjr-c" id="pJr" data-pt="gel"></div>
+  <div class="card sof" id="pSof" data-pt="ozet"></div>
+  <div class="card din" id="pDin" data-pt="ozet"></div>
+  <div class="card cop" id="pCop" data-pt="ozet"></div>
+  <div class="card keep" id="pKeep" data-pt="ozet"></div>
+  <div class="card wk" id="pWk" data-pt="ozet"></div>
+  <div class="card sk-c" id="pSkill" data-pt="gel"></div>
+  <div class="card" id="pPlan" data-pt="plan"></div>
+  <div class="card wl" id="pLoop" data-pt="gel"></div>
+  <div class="card" id="pAgeSug" data-pt="ozet" hidden></div>
+  <div class="card eve" id="pEve" data-pt="ozet"></div>
+  <div class="card" data-pt="gel">
+    <h3 id="wkTitle">Bu hafta</h3>
+    <div class="stats">
+      <div class="stat"><b id="pWords">0</b><span>bu hafta yeni kelime</span></div>
+      <div class="stat"><b id="pWins">0</b><span>kazanılan oyun</span></div>
+      <div class="stat"><b id="pDone">0</b><span>boyanan resim</span></div>
+      <div class="stat"><b id="pStreak">0</b><span>bahçedeki çiçek</span></div>
+      <div class="stat"><b id="pStk">0</b><span>toplanan çıkartma</span></div>
+    </div>
+    <h3 style="margin-top:14px;font-size:16px">Günlük süre (dakika)</h3>
+    <div class="week" id="pWeek"></div>
+    <h3 style="margin-top:14px;font-size:16px">Bu hafta öğrendikleri</h3>
+    <ul class="words" id="pList"></ul>
+    <h3 style="margin-top:14px;font-size:16px" id="pUnitsH">Okul yolu</h3><p class="small" style="margin:0 0 6px">"Gördü": derste karşılaştı. "Öğrendi": farklı günlerde tekrar edip doğru bildi.</p>
+    <ul class="units-r" id="pUnits"></ul>
+    <h3 style="margin-top:14px;font-size:16px">Tekrar etmekte fayda var</h3>
+    <ul class="words miss" id="pMiss"></ul>
+    <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="pCopy">Raporu kopyala</button><button class="btn sm" id="pCard">🖼️ Görsel kart indir / paylaş</button></div>
+    <p class="small">Raporu kopyalayıp WhatsApp'tan eşinize ya da öğretmene gönderebilirsiniz.</p>
+  </div>
+  <div class="card" data-pt="plan">
+    <h3>Aile köşesi</h3>
+    <div class="tools" style="justify-content:flex-start;margin-top:0"><button class="btn sm" data-go="talk">Birlikte konuşun kartı</button><button class="btn sm" data-go="voice">Sesli karne</button><button class="btn sm" data-go="narrate">Masalları kendi sesinle oku</button></div>
+  </div>
+  <div class="card" data-pt="okul">
+    <h3>Anaokulu ve öğretmen modu</h3>
+    <p style="margin:0 0 8px;font-size:15px">Seçtiğiniz temadan sınıfa dağıtılacak çalışma kağıdı hazırlayın (boyanacak resim, üzerinden yazılacak kelime ve Türkçesi). Her çıktıyı yazdırabilir, A4 resim olarak indirebilir ya da paylaşabilirsiniz.</p>
+    <div class="seg"><select id="tTheme" aria-label="Tema seç"></select><button class="btn" id="tPrint">Çalışma kağıdı</button></div>
+    <div class="seg" style="margin-top:8px"><select id="prSel" aria-label="Resim seç"></select><button class="btn" id="prBtn">Tek sayfa</button><button class="btn" id="prBtn2">Boyanmış hali</button></div>
+    <div class="seg" style="margin-top:8px"><button class="btn" id="prPh">Son fotoğrafın boyama sayfası</button></div>
+    <p class="small" style="margin:4px 0 0">Kağıda yazdırma ve indirme çocuk ekranında yok; çocuğun en son boyadığı resim burada seçili gelir. Fotoğraftan boyanan resimler Sanat Duvarı → Çizimlerim'de; "İndir (ebeveyn)" ile kaydedebilirsiniz.</p>
+    <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="tCopy">Kelime listesini kopyala</button></div>
+        <h3 style="margin-top:14px">Sınıfa ödev gönder</h3>
+    <p style="margin:0 0 8px;font-size:15px">Bir ünite seçin, bağlantıyı velilere WhatsApp'tan gönderin. Ödev çocuğun ana sayfasında görünür; bitince veli sonucu size tek dokunuşla iletir. Sunucu yok, hiçbir bilgi bize gelmez.</p>
+    <div class="seg"><select id="hwUnit" aria-label="Ünite seç"></select></div>
+    <input class="name" id="hwFrom" maxlength="40" aria-label="Öğretmen ve sınıf" placeholder="Öğretmen ve sınıf (ör. Ayşe Öğretmen · 2-A)" style="margin-top:8px">
+    <label class="f" for="hwDue">Son gün (isteğe bağlı)</label>
+    <input class="name" id="hwDue" type="date">
+    <div class="tools" style="justify-content:flex-start"><button class="btn" id="hwMake">Bağlantıyı oluştur ve paylaş</button></div>
+    <p class="small" id="hwOut"></p>
+  </div>
+
+  <p class="small" style="text-align:center"><a href="privacy.html" target="_blank" rel="noopener">Gizlilik politikası</a> · <a href="privacy.html#iletisim" target="_blank" rel="noopener">Destek ve iletişim</a></p>
+</section>
+
+<section class="scr pan" id="settings">
+  <div class="hdr">
+    <button class="round" data-go="home" aria-label="Çocuk moduna dön"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2>Ayarlar</h2>
+    <button class="btn sm" id="toReport">Rapor</button>
+  </div>
+  <nav class="chips sg-nav" id="sgNav" aria-label="Ayar bölümleri"><button data-sg="child">Çocuk</button><button data-sg="time">Ekran süresi</button><button data-sg="sound">Ses ve dil</button><button data-sg="look">Görünüm</button><button data-sg="play">Oyun</button><button data-sg="data">Veri ve gizlilik</button><button data-sg="about">Hakkında</button></nav>
+  <button class="sfx-top" id="sSfxTop" aria-label="Efekt sesleri (konuşma etkilenmez)"></button>
+  <h2 class="sg-h" id="sg-child">Çocuk</h2>
+  <p class="sg-d">Profil, yaş ve oyun arkadaşı (maskot).</p>
+  <div class="card">
+    <h3>Çocuk profilleri</h3>
+    <div class="profs" id="pProfs"></div>
+    <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="pAdd">+ Yeni profil</button><button class="btn sm" id="pEdit">Bu profili düzenle</button><button class="btn sm" id="pDel">Bu profili sil</button></div>
+  </div>
+  <div class="card">
+    <h3>Yaş ve seviye</h3>
+    <div class="seg" id="pAge"></div>
+    <p class="small" id="pGames"></p>
+  </div>
+  <h2 class="sg-h" id="sg-time">Ekran süresi</h2>
+  <p class="sg-d">Sağlıklı kullanım için sınırlar. Süre dolunca uygulama kavgasız bir kapanış ekranı gösterir.</p>
+  <div class="card">
+    <h3>Günlük süre sınırı</h3>
+    <div class="seg" id="seg"></div>
+    <p class="small">Aile ve Sosyal Hizmetler Bakanlığı önerisi: 4 yaş 40 dk, 5 yaş 50 dk, 6 yaş en fazla 60 dk. Yaş seçildiğinde süre buna göre ayarlanır; isterseniz değiştirebilirsiniz. Süre dolmadan 2 dakika önce çocuk uyarılır, sonra vedalaşıp ekran dışı bir görev alır.</p>
+  </div>
+  <div class="card">
+    <h3>Uyku saati</h3>
+    <div class="seg" id="pBed"></div>
+    <p class="small">Bu saatten sabah 07:00'ye kadar uygulama "Uyku vakti" ekranında kalır. Bakanlık uyku öncesi ekran kullanılmamasını öneriyor.</p>
+    <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="pBedSkip" hidden>Bu akşam 30 dk daha aç</button></div>
+  </div>
+  <div class="card">
+    <h3>Göz molası</h3>
+    <div class="seg" id="sRest"></div>
+    <p class="small">Seçilen sürede bir, maskot çocuğa kısa bir mola verdirir: uzağa bakmak, gerinmek, zıplamak. Göz doktorlarının önerdiği 20-20-20 kuralına dayanır.</p>
+  </div>
+  <div class="card">
+    <h3>Ebeveyn hatırlatması</h3>
+    <div class="seg" id="sRem"></div>
+    <p class="small" id="sRemD"></p>
+    <div class="tools" style="justify-content:flex-start;margin-top:0"><button class="btn sm" id="sIcs" hidden>Takvime ekle</button></div>
+    <div class="seg" id="sWk" style="margin-top:10px"></div>
+    <p class="small" id="sWkD"></p>
+  </div>
+  <h2 class="sg-h" id="sg-sound">Ses ve dil</h2>
+  <p class="sg-d">Yönlendirme dili, sesler ve mikrofon.</p>
+  <div class="card">
+    <h3>Konuşan ses</h3>
+    <label class="f" style="margin-top:0">Yönlendirmeler hangi dilde olsun?</label>
+    <div class="seg" id="vsMode"></div>
+    <p class="small">İngilizce kelimeler her zaman İngilizce söylenir. Bu ayar "Kırmızı balonları patlat!" gibi yönlendirmelerin dilini belirler.</p>
+    <label class="f" for="vsEn">İngilizce ses</label>
+    <div class="seg"><select id="vsEn" aria-label="İngilizce ses"></select><button class="btn sm" id="vsEnT">Dene</button></div>
+    <label class="f" for="vsTr">Türkçe ses</label>
+    <div class="seg"><select id="vsTr" aria-label="Türkçe ses"></select><button class="btn sm" id="vsTrT">Dene</button></div>
+    <label class="f">Konuşma hızı</label>
+    <div class="seg" id="vsRate"></div>
+    <p class="small vsvox" id="vsVox"></p>
+    <p class="small" id="vsNote">Sesler telefonunuzdan gelir. Daha doğal sesler için telefonun ayarlarında "Metin okuma" bölümünden Google ya da Apple'ın gelişmiş seslerini indirebilirsiniz.</p>
+  </div>
+  <div class="card">
+    <h3>Ses ve mikrofon</h3>
+    <div class="seg" id="pSfx"></div>
+    <div class="seg" id="pMic" style="margin-top:8px"></div>
+    <div class="seg" id="sVib" style="margin-top:8px"></div>
+    <p class="small">"Konuş bakalım" oyunu mikrofonla çocuğun kelimeyi doğru söyleyip söylemediğini dinler. Telefonun konuşma tanıma servisi sesi işlemek için üreticinin (çoğunlukla Google veya Apple) sunucularına gönderebilir. Kapalıyken oyun mikrofonsuz çalışır: çocuk söyler, siz onaylarsınız.</p>
+  </div>
+  <h2 class="sg-h" id="sg-look">Görünüm</h2>
+  <p class="sg-d">Ekranın rengi, yazı boyutu ve hareketler.</p>
+  <div class="card">
+    <h3>Tema</h3>
+    <div class="seg" id="sTheme"></div>
+    <p class="small">Otomatik: telefonun açık/koyu ayarına uyar. Akşamları koyu tema gözü daha az yorar.</p>
+    <h3 style="margin-top:12px">Yazı boyutu</h3>
+    <div class="seg" id="sFont"></div>
+    <h3 style="margin-top:12px">Hareketler</h3>
+    <div class="seg" id="sMotion"></div>
+    <p class="small">Azaltılmış: sallanan, zıplayan ve konfeti animasyonları kapanır. Hareketten çabuk etkilenen çocuklar için.</p>
+  </div>
+  <h2 class="sg-h" id="sg-play">Oyun</h2>
+  <p class="sg-d">Boyama şekli ve ödüller.</p>
+  <div class="card">
+    <h3>Boyama şekli</h3>
+    <div class="seg" id="pPaint"></div>
+    <p class="small" id="pPaintD"></p>
+  </div>
+  <div class="card">
+    <h3>Sürprizler ve merak</h3>
+    <div class="seg" id="sGift"></div>
+    <p class="small">Açıkken oyun arkadaşı her 3 resimde bir çocuğa küçük bir çizim hediye eder (günde en fazla bir kez). Şans, kutu açma ya da geri sayım yoktur; kaçırılınca hiçbir şey kaybedilmez.</p>
+    <div class="seg" id="sBuddy" style="margin-top:8px"></div>
+    <div class="seg" id="sMood" style="margin-top:8px"></div>
+    <div class="seg" id="sNav" style="margin-top:8px"></div>
+    <div class="seg" id="sCalm" style="margin-top:8px"></div>
+    <p class="small">Duygu sorusu: çocuk günde bir kez nasıl hissettiğini seçer; cevap yalnızca bu telefonda kalır ve Sofra kartında görünür. Yazısız ekran: 3–4 yaşta haritada okunacak yazı gösterilmez; bölge, bölüm ve oyun arkadaşının sözleri 🔊 düğmesiyle sesli dinlenir. Kapatırsanız yazılar da görünür. Akşam sakin modu: yatma saatinden önceki 90 dakikada (yatma saati yoksa 19.30'dan sonra) renkler yumuşar ve otomatik oyun turlarında hızlı oyunlar dinlenir (Oyun dünyasında yine seçilebilir).</p>
+    <p class="small">Boyama köşesindeki oyun arkadaşı kartı: dünü hatırlatma sorusu, günün gizemli resmi ve yarın ne boyayalım seçimi.</p>
+  </div>
+  <div class="card">
+    <h3>Boyamadan geçme</h3>
+    <div class="seg" id="sSkip"></div>
+    <p class="small" id="sSkipD"></p>
+  </div>
+  <h2 class="sg-h" id="sg-data">Veri ve gizlilik</h2>
+  <p class="sg-d">Bilgiler bu cihazda kalır. Telefon değiştirirken yedeği kullanın.</p>
+  <div class="card">
+    <h3>Yedekle ve geri yükle</h3>
+    <p style="margin:0 0 8px;font-size:15px">Bütün profiller, ilerleme, çıkartmalar ve ayarlar tek bir dosyaya kaydedilir. Ses kayıtları ve fotoğraflar dosyaya girmez.</p>
+    <div class="tools" style="justify-content:flex-start;margin-top:0"><button class="btn sm" id="sBak">Yedek dosyası indir</button><button class="btn sm" id="sRes">Yedekten geri yükle</button><input type="file" id="sResF" accept="application/json,.json" hidden></div>
+  </div>
+  <div class="card">
+    <h3>Gizlilik</h3>
+    <p style="margin:0 0 8px;font-size:15px">Çocuğunuzun bilgileri yalnızca bu cihazda saklanır. Reklam ve takip yoktur.</p>
+    <div class="tools" style="justify-content:flex-start;margin-top:0"><button class="btn sm" data-legal>Gizlilik ve veriler</button></div>
+  </div>
+  <div class="card">
+    <h3>İlerlemeyi sıfırla</h3>
+    <button class="btn" id="reset">Bu profilin tüm ilerlemesini sil</button>
+  </div>
+  <h2 class="sg-h" id="sg-about">Hakkında</h2>
+  <p class="sg-d">Sürüm, güncelleme ve destek.</p>
+  <div class="card">
+    <h3>Uygulama</h3>
+    <p style="margin:0;font-size:15px" id="appInfo"></p>
+    <div class="tools" style="justify-content:flex-start"><button class="btn sm pwa-only" id="appInst">Telefona yükle</button><button class="btn sm pwa-only" id="appChk">Güncellemeleri kontrol et</button><button class="btn sm" id="appReload">Yeniden yükle</button></div>
+    <p class="small" id="errInfo" style="margin:8px 0"></p>
+    <p class="small pwa-only" id="appHint">iPhone'da: Safari'de Paylaş düğmesi → "Ana Ekrana Ekle". Android'de: Chrome menüsü → "Ana ekrana ekle" ya da "Uygulamayı yükle".</p>
+  </div>
+  <div class="card">
+    <h3>Destek</h3>
+    <p style="margin:0 0 8px;font-size:15px">Soru, öneri ya da hata bildirimi için bize yazın.</p>
+    <div class="tools" style="justify-content:flex-start;margin-top:0"><a class="btn sm" href="privacy.html#iletisim" target="_blank" rel="noopener">İletişim</a><a class="btn sm" href="privacy.html" target="_blank" rel="noopener">Gizlilik politikası</a></div>
+  </div>
+</section>
+
+<div id="printArea"></div>
+</div>
+
+<div class="win surp" id="surp" role="dialog" aria-label="Sürpriz"><div class="box">
+  <div class="sp-av" id="spAv"></div>
+  <p id="spTxt"></p>
+  <button class="sp-gift" id="spGift" aria-label="Hediyeyi aç"></button>
+  <div class="tools"><button class="btn big" id="spOk" hidden>Teşekkürler!</button></div>
+</div></div>
+<div class="win" id="win"><div class="box">
+  <div class="big-star" aria-hidden="true">★</div>
+  <h2 id="wH">Süpersin!</h2>
+  <p style="margin:4px 0">Bir yıldız kazandın. <b>You are a star!</b></p>
+  <div class="stk" id="wStk"></div>
+  <div class="tools"><button class="btn" id="wHome">Ana sayfa</button><button class="btn" id="wStay" hidden>Devam et</button><button class="btn big" id="wMore">Bir tur daha</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<div class="modal jrdlg" id="jrDlg" role="dialog" aria-label="Hazine sandığı"><div class="box" id="jrBox"></div></div>
+<div class="agewel" id="ageWel"><div class="box"><div id="awBody"></div><button class="btn big" id="awGo">Başlayalım ▸</button></div></div>
+<div class="cele" id="cele">
+  
+  <div class="cstage" id="cStage"></div>
+  <canvas id="confetti"></canvas>
+</div>
+<div class="upd" id="upd"><span><b>Yeni sürüm hazır</b><small id="updV"></small></span><button class="btn big" id="updGo">Güncelle</button></div>
+<div class="win rest" id="rest" role="dialog" aria-label="Göz molası"><div class="box">
+  <div class="sp-av" id="rsAv"></div>
+  <h2>Mola zamanı!</h2>
+  <p id="rsTxt"></p>
+  <p class="small" lang="en" id="rsEn"></p>
+  <div class="tools"><button class="btn big" id="rsOk" disabled>20 saniye</button></div>
+</div></div>
+<div class="warn" id="warn"><div class="wav" id="warnAv"></div><div><b>Güneş batıyor!</b><span>Son resmini bitir, sonra vedalaşacağız.</span></div></div>
+<div class="modal" id="legal"><div class="box" style="text-align:left">
+  <h2>Gizlilik ve veriler</h2>
+  <div class="legal-t">
+  <p><b>Kısaca:</b> Reklam yok, takip yok. Çocuğunuzun bilgileri, çizimleri ve ses kayıtları yalnızca bu cihazda saklanır.</p>
+  <p><b>Veri sorumlusu:</b> [Şirket / şahıs adı, adres] (yayından önce doldurulacak).</p>
+  <p><b>Ebeveyn hesabı (isteğe bağlı):</b> Uygulama hesap açmadan kullanılabilir. Hesap açarsanız adınız soyadınız, e-posta adresiniz, telefon numaranız ve şifrenizin geri çevrilemez özeti (hash) hesabın yönetimi, giriş ve şifre sıfırlama için işlenir. İsteğe bağlı onay verirseniz kampanya ve yeni içerik iletileri gönderilir.</p>
+  <p><b>Çocuğa ait bilgiler:</b> Çocuğun ses kayıtları, çizimleri ve fotoğrafları yalnızca bu cihazda saklanır, hiçbir sunucuya gönderilmez. Hesap açmazsanız çocuğun takma adı, yaşı, İngilizce seviyesi (yalnızca zorluk ayarı için) ve ilerlemesi de yalnızca cihazda kalır; hesap açarsanız bunlar cihazlar arası eşitleme için sunucumuzda yedeklenir.</p>
+  <p><b>Mikrofon:</b> "Konuş bakalım" oyununda mikrofon izni açılırsa telefonun konuşma tanıma servisi sesi üreticinin (çoğunlukla Google veya Apple) sunucusunda işleyebilir. Bu özellik varsayılan olarak kapalıdır ve ebeveyn panelinden yönetilir. Sesli karne ve masal kayıtları cihazda kalır.</p>
+  <p><b>Üçüncü taraflar:</b> Uygulamada reklam, analiz ya da takip aracı yoktur.</p>
+  <p><b>Haklarınız:</b> 6698 sayılı KVKK'nın 11. maddesindeki haklarınızı (bilgi talep etme, düzeltme, silme vb.) [iletişim adresi] üzerinden kullanabilirsiniz. Hesabınızı ebeveyn panelinden silebilirsiniz.</p>
+  <p><a href="privacy.html" target="_blank" rel="noopener">Gizlilik politikasının tamamını okuyun</a></p>
+  <p class="small">Bu metin bir taslaktır; yayına almadan önce bir hukukçuya kontrol ettirilmelidir.</p>
+  </div>
+  <div class="tools"><button class="btn big" id="legalOk">Tamam</button></div>
+</div></div>
+
+<script src="config.js"></script>
+<script src="platform.js"></script>
+<script src="data.js"></script>
+<script src="data2.js"></script>
+<script src="data3.js"></script>
+<script src="data4.js"></script>
+<script src="chars.js"></script>
+<script src="tiers.js"></script>
+<script src="bobo-bak.js"></script>
+<script src="bobo-life.js"></script>
+<script src="kelime-dongu.js"></script>
+<script src="yas-uyum.js"></script>
+<script src="ses-efekt.js"></script>
+<script src="boya-arac.js"></script>
+<script src="canlan.js"></script>
+<script src="nazik.js"></script>
+<script src="ozet.js"></script>
+<script src="zaman.js"></script>
+<script src="damga.js"></script>
+<script src="sir.js"></script>
+<script src="sure.js"></script>
+<script src="yol.js"></script>
+<script src="renk-kopru.js"></script>
+<script src="agac.js"></script>
+<script src="gorev.js"></script>
+<script src="sozluk.js"></script>
+<script src="paket.js"></script>
+<script src="kitap.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

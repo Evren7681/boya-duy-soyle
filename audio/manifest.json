@@ -1559,6 +1559,7 @@
 {"audio_id":"guide_move_it_30d6","en_text":"Move it!","tr_text":"Damgayı parmağınla istediğin yere kaydır!","character":"guide","tone":"neşeli"},
 {"audio_id":"guide_my_art_wall_089b","en_text":"My art wall","tr_text":"Sanat Duvarım","character":"guide","tone":"sakin"},
 {"audio_id":"guide_my_drawings_929f","en_text":"My drawings","tr_text":"Çizimlerim","character":"guide","tone":"sakin"},
+{"audio_id":"guide_my_living_terrarium_17c2","en_text":"My living terrarium","tr_text":"Benim canlı teraryumum","character":"guide","tone":"sakin"},
 {"audio_id":"guide_my_stickers_8e3c","en_text":"My stickers","tr_text":"Çıkartmalarım","character":"guide","tone":"sakin"},
 {"audio_id":"guide_my_voice_be6c","en_text":"My voice","tr_text":"Sesli karne","character":"guide","tone":"sakin"},
 {"audio_id":"guide_my_wardrobe_9240","en_text":"My wardrobe","tr_text":"Bobo'nun Dolabı","character":"guide","tone":"sakin"},

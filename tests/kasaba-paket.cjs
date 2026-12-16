@@ -53,7 +53,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.evaluate(()=>{__t.day().sec=10*60-60});if(await p.evaluate(()=>__t.boboPose())!=='sleepy_yawn')fail('güneş batarken Bobo esnemiyor');
     await p.evaluate(l=>{__t.P.limit=l;__t.day().sec=0;__t.renderWorld()},lim0);
     // sır noktası
-    await p.evaluate(()=>{window.__said.length=0});const spId=await p.$eval('#wMap [data-spot]:not([hidden])',e=>e.dataset.spot);await p.click(`#wMap [data-spot="${spId}"]`,{force:true});await p.clock.runFor(300);
+    await p.clock.runFor(1200);await p.evaluate(()=>{window.__said.length=0});const spId=await p.$eval('#wMap [data-spot]:not([hidden])',e=>e.dataset.spot);await p.click(`#wMap [data-spot="${spId}"]`,{force:true});await p.clock.runFor(300);
     const rev=await p.evaluate(id=>BDS_TOWN_MAP_CONFIG.TOWN_SECRET_SPOTS.find(x=>x.id===id).enReveal,spId);
     if(!await p.$('#twIn .tw-pop svg'))fail('sır noktasında sürpriz görsel çıkmadı');if(!(await said(p)).includes(rev))fail('sır cümlesi söylenmedi: '+await said(p));
     // günün gizli buluntusu bir sır noktasına saklanınca o noktanın düğmesi gizlenir, çakışma olmaz
@@ -71,7 +71,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   {const p=await start(3);
     if(await p.isVisible('#wMap [data-wm="atelier"] b'))fail('3 yaşta tabela görünüyor');
     const st=await p.evaluate(()=>{const r=document.getElementById('wTown'),a=document.querySelector('#wMap [data-wm="atelier"]').getBoundingClientRect(),b=r.getBoundingClientRect();return a.left>=b.left-5&&a.right<=b.right+5});if(!st)fail('3 yaşta harita atölyede başlamıyor');
-    if(await p.$eval('#wMap [data-spot]',e=>e.getBoundingClientRect().width)<60)fail('3 yaşta sır noktası küçük');
+    if(await p.$eval('#wMap [data-spot]:not([hidden])',e=>e.getBoundingClientRect().width)<60)fail('3 yaşta sır noktası küçük');
     await p.click('#wMap [data-wm="atelier"]',{force:true});await wait(p,300);if(await p.evaluate(()=>__t.scr)!=='journey')fail('3 yaşta ilk dokunuş hemen açtı');
     await p.click('#wMap [data-wm="atelier"]',{force:true});await wait(p,900);if(await p.evaluate(()=>__t.scr)!=='atelier')fail('3 yaşta ikinci dokunuş atölyeyi açmadı');
     await p.evaluate(()=>__t.openPic('pk_cat'));await wait(p,300);
