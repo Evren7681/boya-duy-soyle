@@ -69,6 +69,22 @@ Canlı site: https://billowing-art-1395.evren-zak.workers.dev
 - Aynı anda iki oturum aynı sprinti yürütmez. Push reddedilirse `git pull --rebase origin main`, çakışmayı çöz, testleri yeniden çalıştır.
 - Her sprint ya da yayın sonunda bu dosyanın **"Kaldığımız yer"** bölümünü güncelle ve commit'e dahil et:
   sürüm numarası, ne yapıldı, ne bekliyor, sıradaki adım.
+- **Eski sürümü yayınlama:** yayından önce `main`'i çek; `canliya-al.mjs web` "yayındaki → yeni" sürümü gösterir.
+  Yeni sürüm yayındakinden büyük değilse yayınlama, kullanıcıya sor (en son yayınlayan kazanır, site geriye gidebilir).
+- **Sürüm numarası çakışması:** NN'yi artırmadan önce `main`'deki `bds-build` değerine bak; diğer hesap artırmışsa onun üstüne devam et.
+
+### Hesaplara göre kurulum
+
+- **Git ile push yapabilen oturum:** yukarıdaki adımlar aynen geçerli (`git push origin <yerel-dal>:main`).
+- **GitHub bağlayıcısıyla gönderen oturum** (depo oturuma eklenemiyor; depo herkese açık olduğu için `git clone` ile okunur,
+  gönderim bağlayıcının `push_files` aracıyla yapılır): bu yol git'in "arada değişiklik var" reddini vermez, sessizce üstüne yazabilir.
+  Bu yüzden göndermeden hemen önce `main`'in son commit'ini (`list_commits`) yereldeki taban commit'le karşılaştır; farklıysa önce
+  `git pull --rebase origin main`, testleri yeniden çalıştır, sonra yalnız değişen dosyaları gönder. Gönderimden sonra
+  `git fetch origin main && git reset --hard origin/main` ile yerel kopyayı GitHub'daki commit'e eşitle (içerik aynı olmalı).
+- **Cloudflare anahtarı:** her Claude hesabının kendi token'ı vardır, ortam ayarlarında "ağ gizli anahtarı" olarak durur
+  (`api.cloudflare.com`). Ortam değişkeni yoksa komutları `CLOUDFLARE_API_TOKEN=proxy-injected` ile çalıştır; gerçek anahtarı
+  ağ katmanı ekler. Canlı siteyi doğrulamak için ortamın ağ izinlerinde `billowing-art-1395.evren-zak.workers.dev` açık olmalı.
+  Token'lar birbirinden bağımsızdır; birini yenilemek (Roll) diğerini etkilemez. Token değeri asla sohbete, koda ya da commit'e girmez.
 
 ## Kaldığımız yer (2026-12-17)
 
@@ -78,4 +94,10 @@ Canlı site: https://billowing-art-1395.evren-zak.workers.dev
 - **Bekleyen görseller:** `src/assets-pack/studio-drops/drop-02-bobo-sahneler/SARTNAME.md` (10 Bobo pozu, 6 masal sahnesi)
   ve drop-01'den eksik 6 dosya. Gelince: klasöre bırak → `npm run studio:onizle` → `studio-onizleme.html`'i kontrol et.
   Uygulama kod değişikliği gerektirmeden görselleri kullanır.
-- **Sıradaki adım:** kullanıcı yeni sprint planı isteyecek ya da görselleri getirecek; önce planı Türkçe sun, onay bekle.
+- **İkinci hesap hazır (2026-12-17):** GitHub bağlayıcısıyla gönderim, Cloudflare token'ı (`boya-duy-soyle-claude`, 2027-12-17'ye
+  kadar) ve canlı site erişimi kuruldu; deneme yayını geçti. Hesap sunucusu için token'a ileride D1 Edit izni eklenmeli.
+- **Önerilen sprint (onay bekliyor): "Büyük parmaklar"**: 3–4 yaşta eski ekranlarda düğmeler 96 px'in altında
+  (boyama paleti 48–59, resim okları 52, harita/sekme/albüm 48–60, şarkı 52, konuşma "söyledi" ve gece ebeveyn düğmesi 40 px).
+  Plan: boyama paleti + oklar 96 px (telefonda iki sıra), harita ve sekmeler büyük simgeli kartlar, şarkı/konuşma/hazine/hareket/
+  sakinleş düğmeleri 96 px, ebeveyn düğmeleri köşede ama ≥ 48 px, `kucuk-denetim` testi bu ekranları da 96 px ile denetler.
+- **Sıradaki adım:** kullanıcı "Başla" derse "Büyük parmaklar"ı kodla; ya da görselleri getirirse stüdyo akışını çalıştır.
