@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Paket 19 — Bobo’nun Güneşli Çiftliği — Önizleme</title>
+<style>
+  :root { --bg:#FFFDF7; --card:#FFFFFF; --ink:#3D322C; --muted:#7A6A5F; --line:#EADBC7; }
+  body.night { --bg:#2B253A; --card:#3A324D; --ink:#F6F0E6; --muted:#C9BCDD; --line:#574B73; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); padding:24px; transition:background .25s,color .25s; }
+  .wrap { max-width:1160px; margin:0 auto; }
+  body.mobile .wrap { max-width:390px; border:3px solid var(--line); border-radius:28px; padding:16px; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:2px solid var(--line); padding-bottom:16px; margin-bottom:20px; }
+  h1 { margin:0; font-size:20px; }
+  p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+  .btns { display:flex; gap:8px; }
+  button { border:2px solid var(--line); background:var(--card); color:var(--ink); padding:8px 14px; border-radius:12px; font-weight:600; cursor:pointer; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:18px; overflow:hidden; }
+  .stage { aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; padding:12px; background:rgba(242,204,143,.12); }
+  .stage.wide { aspect-ratio:16/9; padding:0; }
+  .stage img { width:100%; height:100%; object-fit:contain; display:block; }
+  .meta { padding:10px 12px; display:flex; flex-direction:column; gap:2px; font-size:12px; }
+  .meta span { color:var(--muted); font-size:11px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>Paket 19 — Bobo’nun Güneşli Çiftliği</h1><p>8 Çiftlik Hayvanı + 2 Sahne + 4 Bakım Aracı (14 SVG)</p></div>
+    <div class="btns">
+      <button onclick="document.body.classList.toggle('night')">Gündüz / Akşam</button>
+      <button onclick="document.body.classList.toggle('mobile')">390px Mobil</button>
+    </div>
+  </header>
+  <main class="grid">
+    <article class="card">
+      <div class="stage "><img src="./svg/animal-cow.svg" alt="Benekli İnek" loading="lazy"/></div>
+      <div class="meta"><strong>Benekli İnek</strong><span>Mööö! · Spotted Cow</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/animal-sheep.svg" alt="Puf Koyun" loading="lazy"/></div>
+      <div class="meta"><strong>Puf Koyun</strong><span>Meee! · Fluffy Sheep</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/animal-duck.svg" alt="Sarı Ördek" loading="lazy"/></div>
+      <div class="meta"><strong>Sarı Ördek</strong><span>Vak-vak! · Yellow Duck</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/animal-chick.svg" alt="Minik Civciv" loading="lazy"/></div>
+      <div class="meta"><strong>Minik Civciv</strong><span>Cik-cik! · Little Chick</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/animal-pony.svg" alt="Neşeli Midilli" loading="lazy"/></div>
+      <div class="meta"><strong>Neşeli Midilli</strong><span>İhaaa! · Happy Pony</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/animal-goat.svg" alt="Zıplayan Keçi" loading="lazy"/></div>
+      <div class="meta"><strong>Zıplayan Keçi</strong><span>Meee-he! · Bouncy Goat</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/animal-bunny.svg" alt="Pamuk Tavşan" loading="lazy"/></div>
+      <div class="meta"><strong>Pamuk Tavşan</strong><span>Pıt-pıt! · Cotton Bunny</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/animal-bee.svg" alt="Bal Arısı" loading="lazy"/></div>
+      <div class="meta"><strong>Bal Arısı</strong><span>Vızzz! · Honey Bee</span></div>
+    </article>
+    <article class="card">
+      <div class="stage wide"><img src="./svg/farm-morning-barn.svg" alt="Güneşli Kırmızı Ahır" loading="lazy"/></div>
+      <div class="meta"><strong>Güneşli Kırmızı Ahır</strong><span>Sunny Red Barn (16:9)</span></div>
+    </article>
+    <article class="card">
+      <div class="stage wide"><img src="./svg/farm-duck-pond.svg" alt="Ördek Göleti & Elma Bahçesi" loading="lazy"/></div>
+      <div class="meta"><strong>Ördek Göleti & Elma Bahçesi</strong><span>Duck Pond & Orchard (16:9)</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/care-hay-bundle.svg" alt="Altın Saman" loading="lazy"/></div>
+      <div class="meta"><strong>Altın Saman</strong><span>Besle! · Hay Bundle</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/care-apple-basket.svg" alt="Elma Sepeti" loading="lazy"/></div>
+      <div class="meta"><strong>Elma Sepeti</strong><span>İkram Et! · Apple Basket</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/care-soft-brush.svg" alt="Yumuşak Fırça" loading="lazy"/></div>
+      <div class="meta"><strong>Yumuşak Fırça</strong><span>Sev & Tara! · Soft Brush</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/care-water-bucket.svg" alt="Serin Su" loading="lazy"/></div>
+      <div class="meta"><strong>Serin Su</strong><span>Su Ver! · Fresh Water</span></div>
+    </article></main>
+</div>
+</body>
+</html>

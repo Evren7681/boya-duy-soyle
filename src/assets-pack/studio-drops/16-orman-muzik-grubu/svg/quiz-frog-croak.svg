@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="frog_croak">
+  <defs>
+    <filter id="p16q_frog_croak_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.045 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <radialGradient id="p16q_frog_croak_bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F5E6D3"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p16q_frog_croak_paper)">
+    <path d="M150 24 C226 24 276 74 276 150 C276 226 226 276 150 276 C74 276 24 226 24 150 C24 74 74 24 150 24 Z" fill="url(#p16q_frog_croak_bg)" stroke="#EADBC7" stroke-width="4"/>
+    
+      <path d="M52 204 C62 178 238 178 248 204 C252 224 210 236 150 236 C90 236 48 224 52 204 Z" fill="#81B29A" stroke="#3D322C" stroke-width="4"/>
+      <path d="M94 184 C88 136 118 112 150 112 C182 112 212 136 206 184 C202 206 98 206 94 184 Z" fill="#9DC9AF" stroke="#3D322C" stroke-width="4"/>
+      <path d="M112 108 C112 90 138 90 138 108 C138 124 112 124 112 108 Z M162 108 C162 90 188 90 188 108 C188 124 162 124 162 108 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.6"/>
+      <circle cx="125" cy="108" r="5" fill="#3D322C"/>
+      <circle cx="175" cy="108" r="5" fill="#3D322C"/>
+      <path d="M126 152 C140 166 160 166 174 152" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

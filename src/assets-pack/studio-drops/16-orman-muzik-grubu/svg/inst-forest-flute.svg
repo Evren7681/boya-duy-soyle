@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="forest_flute">
+  <defs>
+    <filter id="p16i_forest_flute_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.045 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <radialGradient id="p16i_forest_flute_bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F7EAD6"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p16i_forest_flute_paper)">
+    <path d="M150 22 C228 22 278 72 278 150 C278 228 228 278 150 278 C72 278 22 228 22 150 C22 72 72 22 150 22 Z" fill="url(#p16i_forest_flute_bg)" stroke="#EADBC7" stroke-width="4"/>
+    
+      <path d="M46 198 C86 172 192 110 248 80 C258 76 268 92 258 100 C200 132 98 194 58 218 C48 222 38 206 46 198 Z" fill="#81B29A" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+      <path d="M88 176 L100 194 M140 144 L152 162 M194 112 L206 130" stroke="#3D322C" stroke-width="3" stroke-linecap="round"/>
+      <path d="M112 168 C116 164 124 170 118 176 C114 180 108 172 112 168 Z M134 155 C138 151 146 157 140 163 C136 167 130 159 134 155 Z M162 138 C166 134 174 140 168 146 C164 150 158 142 162 138 Z M184 125 C188 121 196 127 190 133 C186 137 180 129 184 125 Z" fill="#3D322C"/>
+      <path d="M214 82 C218 62 238 56 246 72 C232 76 222 80 214 82 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.2"/>
+      <path d="M96 98 C108 78 138 80 146 98" fill="none" stroke="#6BA3BE" stroke-width="4" stroke-linecap="round"/>
+      <path d="M174 202 C192 214 218 208 228 192" fill="none" stroke="#E07A5F" stroke-width="4" stroke-linecap="round"/>
+    <path d="M238 52 L238 78 M238 52 L256 46 L256 72" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M232 78 C236 74 242 78 238 84 C234 86 228 82 232 78 Z M250 72 C254 68 260 72 256 78 C252 80 246 76 250 72 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="2.4"/>
+  </g>
+</svg>

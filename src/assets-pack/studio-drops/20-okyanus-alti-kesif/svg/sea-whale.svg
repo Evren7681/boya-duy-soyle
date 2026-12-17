@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="whale">
+  <defs>
+    <filter id="p20c_whale_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <radialGradient id="p20c_whale_bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#EBF7FC"/><stop offset="100%" stop-color="#C8E6F2"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p20c_whale_paper)">
+    <path d="M150 20 C228 20 280 72 280 150 C280 228 228 280 150 280 C72 280 20 228 20 150 C20 72 72 20 150 20 Z" fill="url(#p20c_whale_bg)" stroke="#9EC8DC" stroke-width="4"/>
+    
+        <path d="M136 96 C126 66 106 66 108 82 M148 96 C158 66 178 66 176 82" fill="none" stroke="#A6D8EC" stroke-width="6" stroke-linecap="round"/>
+        <path d="M62 174 C56 122 108 98 158 106 C198 112 214 148 228 164 L250 144 C256 158 248 182 230 186 C216 218 82 222 62 174 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M72 184 C106 174 156 178 186 204 C144 218 86 212 72 184 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.2"/>
+        <circle cx="112" cy="150" r="5.5" fill="#3D322C"/><path d="M98 168 C110 178 124 178 134 168" fill="none" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round"/>
+  </g>
+</svg>

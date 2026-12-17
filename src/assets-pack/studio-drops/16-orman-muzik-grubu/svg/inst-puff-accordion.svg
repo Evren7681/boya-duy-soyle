@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="puff_accordion">
+  <defs>
+    <filter id="p16i_puff_accordion_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.045 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <radialGradient id="p16i_puff_accordion_bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F7EAD6"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p16i_puff_accordion_paper)">
+    <path d="M150 22 C228 22 278 72 278 150 C278 228 228 278 150 278 C72 278 22 228 22 150 C22 72 72 22 150 22 Z" fill="url(#p16i_puff_accordion_bg)" stroke="#EADBC7" stroke-width="4"/>
+    
+      <path d="M52 104 C52 92 78 88 94 94 L94 214 C78 220 52 216 52 204 Z" fill="#B8A1D9" stroke="#3D322C" stroke-width="4.2"/>
+      <path d="M248 104 C248 92 222 88 206 94 L206 214 C222 220 248 216 248 204 Z" fill="#B8A1D9" stroke="#3D322C" stroke-width="4.2"/>
+      <path d="M94 102 L114 96 L132 104 L150 96 L168 104 L186 96 L206 102 L206 206 L186 212 L168 204 L150 212 L132 204 L114 212 L94 206 Z" fill="#FFF4E0" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round"/>
+      <path d="M114 98 L114 210 M132 104 L132 204 M150 98 L150 210 M168 104 L168 204 M186 98 L186 210" stroke="#3D322C" stroke-width="2.8"/>
+      <path d="M68 124 C74 124 74 134 68 134 C62 134 62 124 68 124 Z M68 148 C74 148 74 158 68 158 C62 158 62 148 68 148 Z M68 172 C74 172 74 182 68 182 C62 182 62 172 68 172 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.6"/>
+      <path d="M230 124 C236 124 236 134 230 134 C224 134 224 124 230 124 Z M230 148 C236 148 236 158 230 158 C224 158 224 148 230 148 Z M230 172 C236 172 236 182 230 182 C224 182 224 172 230 172 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.6"/>
+    <path d="M238 52 L238 78 M238 52 L256 46 L256 72" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M232 78 C236 74 242 78 238 84 C234 86 228 82 232 78 Z M250 72 C254 68 260 72 256 78 C252 80 246 76 250 72 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="2.4"/>
+  </g>
+</svg>

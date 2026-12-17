@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260" role="img" aria-label="saturn">
+  <defs>
+    <filter id="p21p_saturn_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <radialGradient id="p21p_saturn_bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#6B6491"/><stop offset="100%" stop-color="#4A446B"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p21p_saturn_paper)">
+    <path d="M130 18 C198 18 242 62 242 130 C242 198 198 242 130 242 C62 242 18 198 18 130 C18 62 62 18 130 18 Z" fill="url(#p21p_saturn_bg)" stroke="#9C87C2" stroke-width="4"/>
+    <ellipse cx="130" cy="136" rx="96" ry="28" transform="rotate(-14 130 136)" fill="none" stroke="#F2CC8F" stroke-width="16"/>
+           <ellipse cx="130" cy="136" rx="96" ry="28" transform="rotate(-14 130 136)" fill="none" stroke="#3D322C" stroke-width="3.6"/>
+           <circle cx="130" cy="130" r="50" fill="#E6B27B" stroke="#3D322C" stroke-width="4.2"/><circle cx="116" cy="126" r="4.8" fill="#3D322C"/><circle cx="144" cy="126" r="4.8" fill="#3D322C"/>
+    <path d="M122 138 C128 146 134 146 140 138" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+</svg>

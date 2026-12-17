@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="moon_picnic">
+  <defs>
+    <filter id="p21s_moon_picnic_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <linearGradient id="p21s_moon_picnic_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4B567C"/><stop offset="55%" stop-color="#6E6599"/><stop offset="100%" stop-color="#9C87C2"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p21s_moon_picnic_paper)">
+    <rect width="1280" height="720" fill="url(#p21s_moon_picnic_sky)"/>
+    <!-- Gentle orbital paths -->
+    <ellipse cx="640" cy="360" rx="540" ry="210" fill="none" stroke="#F6F0E6" stroke-width="3" stroke-dasharray="10 14" opacity="0.35"/>
+    <ellipse cx="640" cy="360" rx="360" ry="138" fill="none" stroke="#F2CC8F" stroke-width="3" stroke-dasharray="8 12" opacity="0.4"/>
+    <!-- Twinkling stars -->
+    <g fill="#F2CC8F">
+      <path d="M180 120 Q184 106 188 120 Q202 124 188 128 Q184 142 180 128 Q166 124 180 120 Z"/>
+      <path d="M1060 144 Q1064 130 1068 144 Q1082 148 1068 152 Q1064 166 1060 152 Q1046 148 1060 144 Z"/>
+      <circle cx="420" cy="96" r="5"/><circle cx="880" cy="108" r="6"/><circle cx="290" cy="240" r="4"/>
+    </g>
+    <path d="M0 510 C320 434 960 434 1280 510 L1280 720 L0 720 Z" fill="#F6E9CE" stroke="#3D322C" stroke-width="4.5"/>
+           <ellipse cx="260" cy="586" rx="68" ry="22" fill="#E3D0AB" stroke="#3D322C" stroke-width="3"/>
+           <ellipse cx="980" cy="596" rx="82" ry="26" fill="#E3D0AB" stroke="#3D322C" stroke-width="3"/>
+           <circle cx="1040" cy="170" r="56" fill="#6BA3BE" stroke="#3D322C" stroke-width="4"/>
+           <path d="M1012 158 C1028 140 1054 146 1050 172 C1042 188 1018 184 1012 158 Z" fill="#81B29A"/>
+  </g>
+</svg>

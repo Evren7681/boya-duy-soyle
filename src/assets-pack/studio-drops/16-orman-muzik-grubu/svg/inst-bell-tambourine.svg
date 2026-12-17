@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="bell_tambourine">
+  <defs>
+    <filter id="p16i_bell_tambourine_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.045 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <radialGradient id="p16i_bell_tambourine_bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F7EAD6"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p16i_bell_tambourine_paper)">
+    <path d="M150 22 C228 22 278 72 278 150 C278 228 228 278 150 278 C72 278 22 228 22 150 C22 72 72 22 150 22 Z" fill="url(#p16i_bell_tambourine_bg)" stroke="#EADBC7" stroke-width="4"/>
+    
+      <path d="M150 66 C206 66 244 104 244 154 C244 204 206 242 150 242 C94 242 56 204 56 154 C56 104 94 66 150 66 Z" fill="#E39B5A" stroke="#3D322C" stroke-width="4.2"/>
+      <path d="M150 90 C190 90 218 118 218 154 C218 190 190 218 150 218 C110 218 82 190 82 154 C82 118 110 90 150 90 Z" fill="#FFF4E0" stroke="#3D322C" stroke-width="3.8"/>
+      <path d="M138 66 C142 54 158 54 162 66 Z M226 110 C238 106 248 118 240 128 Z M226 198 C238 202 248 190 240 180 Z M62 110 C50 106 42 118 50 128 Z M62 198 C50 202 42 190 50 180 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3"/>
+      <path d="M136 238 C126 264 114 274 104 278 M152 242 C152 266 156 278 164 282 M168 238 C180 262 194 272 204 274" fill="none" stroke="#E07A5F" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M238 52 L238 78 M238 52 L256 46 L256 72" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M232 78 C236 74 242 78 238 84 C234 86 228 82 232 78 Z M250 72 C254 68 260 72 256 78 C252 80 246 76 250 72 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="2.4"/>
+  </g>
+</svg>

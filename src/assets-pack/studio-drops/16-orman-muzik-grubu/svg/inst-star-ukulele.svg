@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="star_ukulele">
+  <defs>
+    <filter id="p16i_star_ukulele_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.045 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <radialGradient id="p16i_star_ukulele_bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F7EAD6"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p16i_star_ukulele_paper)">
+    <path d="M150 22 C228 22 278 72 278 150 C278 228 228 278 150 278 C72 278 22 228 22 150 C22 72 72 22 150 22 Z" fill="url(#p16i_star_ukulele_bg)" stroke="#EADBC7" stroke-width="4"/>
+    
+      <path d="M196 60 L238 92 L182 148 L156 126 Z" fill="#C97A3D" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M158 124 C122 104 72 128 66 174 C60 220 106 254 152 242 C196 230 210 176 184 146 C174 134 166 128 158 124 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="4.2"/>
+      <path d="M128 164 L134 180 L150 182 L138 192 L142 208 L128 198 L114 208 L118 192 L106 182 L122 180 Z" fill="#3D322C"/>
+      <path d="M216 74 L106 202 M224 80 L114 208" stroke="#FFFDF7" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M96 196 L122 218" stroke="#3D322C" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M238 52 L238 78 M238 52 L256 46 L256 72" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M232 78 C236 74 242 78 238 84 C234 86 228 82 232 78 Z M250 72 C254 68 260 72 256 78 C252 80 246 76 250 72 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="2.4"/>
+  </g>
+</svg>

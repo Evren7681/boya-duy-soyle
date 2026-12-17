@@ -1,0 +1,348 @@
+{
+  "packageCode": "17",
+  "packageName": "Bobo Neşeli Mutfak & Piknik",
+  "artBibleCompliant": true,
+  "svgCount": 18,
+  "tasteReactions": [
+    {
+      "id": "loved_hearts",
+      "trLabel": "Bayıldı!",
+      "enLabel": "Yummy Love!",
+      "motion": "joy_bounce",
+      "replyTr": "Mmm! Hayatımın en nefis ikramı! Bir dilim daha alabilir miyim?",
+      "replyEn": "Mmm! Best treat ever! May I have one more bite?",
+      "particle": "hearts"
+    },
+    {
+      "id": "sour_giggle",
+      "trLabel": "Ekşi Kahkaha!",
+      "enLabel": "Sour Giggle!",
+      "motion": "giggle_wiggle",
+      "replyTr": "Brrr! Çok ekşi ama çok komik! Yüzüm buruştu, hihihi!",
+      "replyEn": "Brrr! So sour and so funny! My face scrunched up, hehehe!",
+      "particle": "stars"
+    },
+    {
+      "id": "spicy_puff",
+      "trLabel": "Sıcak Sürpriz!",
+      "enLabel": "Warm Surprise!",
+      "motion": "curious_lean",
+      "replyTr": "Püf püf! Dumanı tütüyor, birlikte üfleyip soğutalım!",
+      "replyEn": "Puff puff! It is steamy warm, let us blow on it together!",
+      "particle": "steam"
+    },
+    {
+      "id": "sleepy_warm",
+      "trLabel": "Sıcacık Uyku!",
+      "enLabel": "Cozy Sleepy!",
+      "motion": "sleepy_yawn",
+      "replyTr": "Ohhh... Sıcacık süt ve puf kurabiye gözlerimi tatlı tatlı kapattı.",
+      "replyEn": "Ahhh... Warm milk and fluffy treats made me cozy and sleepy.",
+      "particle": "zzz"
+    }
+  ],
+  "assets": [
+    {
+      "id": "strawberry",
+      "fileName": "svg/ing-strawberry.svg",
+      "assetSlot": "ingredient",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Çilek",
+      "wordEn": "Strawberry",
+      "taste": "sweet",
+      "tasteWordTr": "Tatlı",
+      "tasteWordEn": "Sweet",
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "id": "banana",
+      "fileName": "svg/ing-banana.svg",
+      "assetSlot": "ingredient",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Muz",
+      "wordEn": "Banana",
+      "taste": "sweet",
+      "tasteWordTr": "Yumuşak",
+      "tasteWordEn": "Soft",
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "id": "lemon",
+      "fileName": "svg/ing-lemon.svg",
+      "assetSlot": "ingredient",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Limon",
+      "wordEn": "Lemon",
+      "taste": "sour",
+      "tasteWordTr": "Ekşi",
+      "tasteWordEn": "Sour",
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "id": "broccoli",
+      "fileName": "svg/ing-broccoli.svg",
+      "assetSlot": "ingredient",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Brokoli",
+      "wordEn": "Broccoli",
+      "taste": "crunchy",
+      "tasteWordTr": "Çıtır",
+      "tasteWordEn": "Crunchy",
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "id": "cheese",
+      "fileName": "svg/ing-cheese.svg",
+      "assetSlot": "ingredient",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Peynir",
+      "wordEn": "Cheese",
+      "taste": "savory",
+      "tasteWordTr": "Leziz",
+      "tasteWordEn": "Yummy",
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "id": "dough",
+      "fileName": "svg/ing-dough.svg",
+      "assetSlot": "ingredient",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Hamur",
+      "wordEn": "Dough",
+      "taste": "cozy",
+      "tasteWordTr": "Puf Puf",
+      "tasteWordEn": "Fluffy",
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "id": "honey",
+      "fileName": "svg/ing-honey.svg",
+      "assetSlot": "ingredient",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Bal",
+      "wordEn": "Honey",
+      "taste": "sweet",
+      "tasteWordTr": "Ballı",
+      "tasteWordEn": "Honeyed",
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "id": "icecream",
+      "fileName": "svg/ing-icecream.svg",
+      "assetSlot": "ingredient",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Dondurma",
+      "wordEn": "Ice Cream",
+      "taste": "sweet",
+      "tasteWordTr": "Serin",
+      "tasteWordEn": "Cool",
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "id": "blueberry",
+      "fileName": "svg/ing-blueberry.svg",
+      "assetSlot": "ingredient",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Yaban Mersini",
+      "wordEn": "Blueberry",
+      "taste": "sour",
+      "tasteWordTr": "Mayhoş",
+      "tasteWordEn": "Tangy",
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "id": "carrot",
+      "fileName": "svg/ing-carrot.svg",
+      "assetSlot": "ingredient",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Havuç",
+      "wordEn": "Carrot",
+      "taste": "crunchy",
+      "tasteWordTr": "Kıtır",
+      "tasteWordEn": "Crispy",
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "id": "warm_milk",
+      "fileName": "svg/ing-warm-milk.svg",
+      "assetSlot": "ingredient",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Ilık Süt",
+      "wordEn": "Warm Milk",
+      "taste": "sleepy",
+      "tasteWordTr": "Sıcacık",
+      "tasteWordEn": "Warm",
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "id": "cocoa_drop",
+      "fileName": "svg/ing-cocoa-drop.svg",
+      "assetSlot": "ingredient",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Kakao Damlası",
+      "wordEn": "Cocoa Drop",
+      "taste": "warm_surprise",
+      "tasteWordTr": "Sürpriz",
+      "tasteWordEn": "Surprise",
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "id": "mixing_bowl",
+      "fileName": "svg/ktool-mixing-bowl.svg",
+      "assetSlot": "kitchen_tool",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Karıştırma Kâsesi",
+      "wordEn": "Mixing Bowl",
+      "verbTr": "Karıştır!",
+      "pivot": {
+        "x": 140,
+        "y": 140
+      }
+    },
+    {
+      "id": "cozy_oven",
+      "fileName": "svg/ktool-cozy-oven.svg",
+      "assetSlot": "kitchen_tool",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Neşeli Fırın",
+      "wordEn": "Cozy Oven",
+      "verbTr": "Fırınla!",
+      "pivot": {
+        "x": 140,
+        "y": 140
+      }
+    },
+    {
+      "id": "fruit_blender",
+      "fileName": "svg/ktool-fruit-blender.svg",
+      "assetSlot": "kitchen_tool",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Meyve Sıkacağı",
+      "wordEn": "Fruit Blender",
+      "verbTr": "Bızz Çırp!",
+      "pivot": {
+        "x": 140,
+        "y": 140
+      }
+    },
+    {
+      "id": "frosting_bag",
+      "fileName": "svg/ktool-frosting-bag.svg",
+      "assetSlot": "kitchen_tool",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Süsleme Kreması",
+      "wordEn": "Frosting Bag",
+      "verbTr": "Süsle!",
+      "pivot": {
+        "x": 140,
+        "y": 140
+      }
+    },
+    {
+      "id": "cozy_kitchen",
+      "fileName": "svg/scene-cozy-kitchen.svg",
+      "assetSlot": "kitchen_scene",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "wordTr": "Sıcak Kasaba Mutfağı",
+      "wordEn": "Cozy Town Kitchen",
+      "hotspots": [
+        {
+          "id": "kettle",
+          "xPercent": 22,
+          "yPercent": 48,
+          "wordTr": "Çaydanlık",
+          "wordEn": "Kettle",
+          "funTr": "Fıss-fıss! Çaydanlık ıslık çaldı!"
+        },
+        {
+          "id": "window_herb",
+          "xPercent": 52,
+          "yPercent": 26,
+          "wordTr": "Fesleğen Saksısı",
+          "wordEn": "Herb Pot",
+          "funTr": "Mis gibi fesleğen kokusu yayıldı!"
+        }
+      ]
+    },
+    {
+      "id": "garden_picnic",
+      "fileName": "svg/scene-garden-picnic.svg",
+      "assetSlot": "kitchen_scene",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "wordTr": "Bahçe Piknik Sofrası",
+      "wordEn": "Garden Picnic Blanket",
+      "hotspots": [
+        {
+          "id": "picnic_basket",
+          "xPercent": 20,
+          "yPercent": 62,
+          "wordTr": "Piknik Sepeti",
+          "wordEn": "Picnic Basket",
+          "funTr": "Sepetten rengârenk peçeteler çıktı!"
+        },
+        {
+          "id": "butterfly_visit",
+          "xPercent": 80,
+          "yPercent": 28,
+          "wordTr": "Misafir Kelebek",
+          "wordEn": "Friendly Butterfly",
+          "funTr": "Kelebek de çilek kokusuna geldi!"
+        }
+      ]
+    }
+  ]
+}

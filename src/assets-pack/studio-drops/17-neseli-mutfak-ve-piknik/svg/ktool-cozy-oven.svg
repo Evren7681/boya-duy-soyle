@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280" role="img" aria-label="cozy_oven">
+  <defs>
+    <filter id="p17t_cozy_oven_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <radialGradient id="p17t_cozy_oven_bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F7EAD6"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p17t_cozy_oven_paper)">
+    <path d="M140 20 C214 20 260 66 260 140 C260 214 214 260 140 260 C66 260 20 214 20 140 C20 66 66 20 140 20 Z" fill="url(#p17t_cozy_oven_bg)" stroke="#EADBC7" stroke-width="4"/>
+    
+      <path d="M56 76 C56 64 68 58 80 58 L200 58 C212 58 224 64 224 76 L224 212 C224 222 214 228 202 228 L78 228 C66 228 56 222 56 212 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4.2"/>
+      <path d="M78 106 L202 106 L202 204 L78 204 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round"/>
+      <circle cx="96" cy="82" r="7" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.8"/>
+      <circle cx="122" cy="82" r="7" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.8"/>
+      <circle cx="184" cy="82" r="7" fill="#81B29A" stroke="#3D322C" stroke-width="2.8"/>
+      <path d="M108 178 C114 148 166 148 172 178 Z" fill="#FFF4E0" stroke="#3D322C" stroke-width="3.2"/>
+  </g>
+</svg>

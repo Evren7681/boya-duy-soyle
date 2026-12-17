@@ -1,0 +1,219 @@
+{
+  "packageCode": "21",
+  "packageName": "Uzay Yolculuğu & 6 Keşif Hikâyesi",
+  "artBibleCompliant": true,
+  "svgCount": 18,
+  "talesCount": 6,
+  "assets": [
+    {
+      "id": "sun",
+      "fileName": "svg/planet-sun.svg",
+      "assetSlot": "planet",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Sıcacık Güneş",
+      "wordEn": "Warm Sun",
+      "factTr": "Bütün gezegenlere sıcak ışık ve neşe verir!",
+      "pivot": {
+        "x": 130,
+        "y": 130
+      }
+    },
+    {
+      "id": "earth",
+      "fileName": "svg/planet-earth.svg",
+      "assetSlot": "planet",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Mavi Yuvamız Dünya",
+      "wordEn": "Blue Earth",
+      "factTr": "Denizlerin, ağaçların ve bizim güzel evimiz!",
+      "pivot": {
+        "x": 130,
+        "y": 130
+      }
+    },
+    {
+      "id": "moon",
+      "fileName": "svg/planet-moon.svg",
+      "assetSlot": "planet",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Ay Dede",
+      "wordEn": "Cozy Moon",
+      "factTr": "Geceleri penceremizden yumuşak ışıkla bakar!",
+      "pivot": {
+        "x": 130,
+        "y": 130
+      }
+    },
+    {
+      "id": "mars",
+      "fileName": "svg/planet-mars.svg",
+      "assetSlot": "planet",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Kızıl Mars",
+      "wordEn": "Red Mars",
+      "factTr": "Kırmızı kumlarında zıpzıp yürümek çok eğlenceli!",
+      "pivot": {
+        "x": 130,
+        "y": 130
+      }
+    },
+    {
+      "id": "saturn",
+      "fileName": "svg/planet-saturn.svg",
+      "assetSlot": "planet",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Halkalı Satürn",
+      "wordEn": "Ringed Saturn",
+      "factTr": "Etrafında ışıl ışıl buzdan hulahop halkası vardır!",
+      "pivot": {
+        "x": 130,
+        "y": 130
+      }
+    },
+    {
+      "id": "jupiter",
+      "fileName": "svg/planet-jupiter.svg",
+      "assetSlot": "planet",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Dev Jüpiter",
+      "wordEn": "Giant Jupiter",
+      "factTr": "Çizgili pijamalı en büyük gezegen dostumuz!",
+      "pivot": {
+        "x": 130,
+        "y": 130
+      }
+    },
+    {
+      "id": "neptune",
+      "fileName": "svg/planet-neptune.svg",
+      "assetSlot": "planet",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Mavi Neptün",
+      "wordEn": "Blue Neptune",
+      "factTr": "Masal gibi masmavi rüzgârların dans ettiği gezegen!",
+      "pivot": {
+        "x": 130,
+        "y": 130
+      }
+    },
+    {
+      "id": "comet",
+      "fileName": "svg/planet-comet.svg",
+      "assetSlot": "planet",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Dilek Yıldızı",
+      "wordEn": "Wish Comet",
+      "factTr": "Kuyruğundan pırıltılar saçarak gökyüzünde uçar!",
+      "pivot": {
+        "x": 130,
+        "y": 130
+      }
+    },
+    {
+      "id": "star_meadow",
+      "fileName": "svg/space-star-meadow.svg",
+      "assetSlot": "space_scene",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "wordTr": "Yıldız Tarlası & Yörüngeler",
+      "wordEn": "Starlight Orbits"
+    },
+    {
+      "id": "moon_picnic",
+      "fileName": "svg/space-moon-picnic.svg",
+      "assetSlot": "space_scene",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "wordTr": "Ay Yüzeyinde Zıplama",
+      "wordEn": "Moon Bounce Picnic"
+    },
+    {
+      "id": "star_rocket",
+      "fileName": "svg/gear-star-rocket.svg",
+      "assetSlot": "space_gear",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Yıldız Roketi",
+      "wordEn": "Star Rocket",
+      "actionTr": "3-2-1 Fırlat!"
+    },
+    {
+      "id": "moon_rover",
+      "fileName": "svg/gear-moon-rover.svg",
+      "assetSlot": "space_gear",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Puf Ay Arabası",
+      "wordEn": "Moon Rover",
+      "actionTr": "Zıp-zıp Sür!"
+    },
+    {
+      "id": "farm_counting_sheep",
+      "fileName": "svg/cover-farm-counting-sheep.svg",
+      "assetSlot": "tale_cover",
+      "aspectRatio": "16:11",
+      "ageMode": "all",
+      "wordTr": "Zıplayan Puf Koyunların Dansı",
+      "wordEn": "Dance of the Bouncy Sheep",
+      "realm": "farm"
+    },
+    {
+      "id": "farm_duck_parade",
+      "fileName": "svg/cover-farm-duck-parade.svg",
+      "assetSlot": "tale_cover",
+      "aspectRatio": "16:11",
+      "ageMode": "all",
+      "wordTr": "Şapkalı Ördeklerin Gölet Geçidi",
+      "wordEn": "Parade of the Hat-Wearing Ducks",
+      "realm": "farm"
+    },
+    {
+      "id": "ocean_giggle_whale",
+      "fileName": "svg/cover-ocean-giggle-whale.svg",
+      "assetSlot": "tale_cover",
+      "aspectRatio": "16:11",
+      "ageMode": "all",
+      "wordTr": "Köpük Üfleyen Şakacı Balina",
+      "wordEn": "The Bubble-Blowing Whale",
+      "realm": "ocean"
+    },
+    {
+      "id": "ocean_crab_band",
+      "fileName": "svg/cover-ocean-crab-band.svg",
+      "assetSlot": "tale_cover",
+      "aspectRatio": "16:11",
+      "ageMode": "all",
+      "wordTr": "Yengeçlerin Kabuk Orkestrası",
+      "wordEn": "The Crabs’ Shell Orchestra",
+      "realm": "ocean"
+    },
+    {
+      "id": "space_saturn_hula",
+      "fileName": "svg/cover-space-saturn-hula.svg",
+      "assetSlot": "tale_cover",
+      "aspectRatio": "16:11",
+      "ageMode": "all",
+      "wordTr": "Satürn’ün Hulahop Halkası",
+      "wordEn": "Saturn’s Hula-Hoop Ring",
+      "realm": "space"
+    },
+    {
+      "id": "space_moon_cheese",
+      "fileName": "svg/cover-space-moon-cheese.svg",
+      "assetSlot": "tale_cover",
+      "aspectRatio": "16:11",
+      "ageMode": "all",
+      "wordTr": "Ay Dede’nin Sütlü Kurabiyesi",
+      "wordEn": "Moon’s Cozy Milk & Cookies",
+      "realm": "space"
+    }
+  ]
+}

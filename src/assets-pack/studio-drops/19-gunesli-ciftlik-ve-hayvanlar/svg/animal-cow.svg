@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="cow">
+  <defs>
+    <filter id="p19a_cow_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <radialGradient id="p19a_cow_bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF7"/><stop offset="100%" stop-color="#F5E8D3"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p19a_cow_paper)">
+    <path d="M150 20 C228 20 280 72 280 150 C280 228 228 280 150 280 C72 280 20 228 20 150 C20 72 72 20 150 20 Z" fill="url(#p19a_cow_bg)" stroke="#EADBC7" stroke-width="4"/>
+    
+        <path d="M98 86 C86 64 106 54 114 74 M202 86 C214 64 194 54 186 74" fill="#F2CC8F" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+        <path d="M84 112 C56 106 54 134 80 134 M216 112 C244 106 246 134 220 134" fill="#FFFDF7" stroke="#3D322C" stroke-width="4"/>
+        <path d="M84 128 C78 86 114 72 150 72 C186 72 222 86 216 128 L218 206 C218 232 82 232 82 206 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.2"/>
+        <path d="M90 102 C112 94 126 116 110 134 C96 144 82 132 90 102 Z M184 176 C202 164 218 184 206 208 C190 218 174 202 184 176 Z" fill="#6E5A4F"/>
+        <path d="M104 166 C104 146 196 146 196 166 C196 194 104 194 104 166 Z" fill="#F6C8B8" stroke="#3D322C" stroke-width="3.8"/>
+        <circle cx="132" cy="166" r="4" fill="#3D322C"/><circle cx="168" cy="166" r="4" fill="#3D322C"/>
+        
+    <circle cx="132" cy="128" r="5.5" fill="#3D322C"/><circle cx="130" cy="126" r="1.8" fill="#FFFDF7"/>
+    <circle cx="168" cy="128" r="5.5" fill="#3D322C"/><circle cx="166" cy="126" r="1.8" fill="#FFFDF7"/>
+    <circle cx="122" cy="138" r="6.5" fill="#EE9A82" opacity="0.45"/>
+    <circle cx="178" cy="138" r="6.5" fill="#EE9A82" opacity="0.45"/>
+    <path d="M141 142 C148 150 156 150 161 142" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+  </g>
+</svg>

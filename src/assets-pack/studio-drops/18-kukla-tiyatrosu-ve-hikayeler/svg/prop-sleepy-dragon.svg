@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="sleepy_dragon">
+  <defs>
+    <filter id="p18p_sleepy_dragon_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.045 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <radialGradient id="p18p_sleepy_dragon_bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF7"/><stop offset="100%" stop-color="#F6E8D4"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p18p_sleepy_dragon_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="url(#p18p_sleepy_dragon_bg)" stroke="#EADBC7" stroke-width="3.8"/>
+    
+      <path d="M76 156 C62 112 96 76 134 86 C168 94 184 134 168 172 C154 198 88 198 76 156 Z" fill="#81B29A" stroke="#3D322C" stroke-width="4.2"/>
+      <path d="M158 122 C188 100 202 128 176 150 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.4"/>
+      <path d="M98 122 C104 128 112 128 116 122 M132 122 C138 128 146 128 150 122" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+      <circle cx="62" cy="118" r="12" fill="#DDF0F9" stroke="#3D322C" stroke-width="3"/>
+      <circle cx="46" cy="96" r="8" fill="#B8A1D9" stroke="#3D322C" stroke-width="2.6"/>
+  </g>
+</svg>

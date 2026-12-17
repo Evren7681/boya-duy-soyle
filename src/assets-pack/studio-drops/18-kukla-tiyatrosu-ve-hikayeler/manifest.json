@@ -1,0 +1,193 @@
+{
+  "packageCode": "18",
+  "packageName": "Kukla Tiyatrosu & 6 Şenlik Hikâyesi",
+  "artBibleCompliant": true,
+  "svgCount": 16,
+  "talesCount": 6,
+  "assets": [
+    {
+      "id": "sugar_cloud",
+      "fileName": "svg/theater-sugar-cloud.svg",
+      "assetSlot": "puppet_theater_stage",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "wordTr": "Şeker Bulutu Diyarı",
+      "wordEn": "Sugar Cloud Kingdom",
+      "promptTr": "Yumuşacık pamuk bulutların üstünde sence neler uçuyor?"
+    },
+    {
+      "id": "pirate_cove",
+      "fileName": "svg/theater-pirate-cove.svg",
+      "assetSlot": "puppet_theater_stage",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "wordTr": "Dostluk Korsan Koyu",
+      "wordEn": "Friendly Pirate Cove",
+      "promptTr": "Gökkuşağı yelkenli gemide hazine yerine ne saklı?"
+    },
+    {
+      "id": "snow_castle",
+      "fileName": "svg/theater-snow-castle.svg",
+      "assetSlot": "puppet_theater_stage",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "wordTr": "Karlı Şeker Şatosu",
+      "wordEn": "Cozy Snow Castle",
+      "promptTr": "Kar şatosunun kapısını çalınca içeriden kim çıkıyor?"
+    },
+    {
+      "id": "giant_garden",
+      "fileName": "svg/theater-giant-garden.svg",
+      "assetSlot": "puppet_theater_stage",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "wordTr": "Dev Çiçek Bahçesi",
+      "wordEn": "Giant Flower Garden",
+      "promptTr": "Dev papatyanın yaprağında hangi kahraman zıplıyor?"
+    },
+    {
+      "id": "flying_cake",
+      "fileName": "svg/prop-flying-cake.svg",
+      "assetSlot": "story_wheel_prop",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Uçan Çilekli Kek",
+      "wordEn": "Flying Berry Cake",
+      "sparkTr": "Bir anda kek kanatlanıp masanın üstünde uçmaya başladı!",
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "id": "talking_umbrella",
+      "fileName": "svg/prop-talking-umbrella.svg",
+      "assetSlot": "story_wheel_prop",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Konuşan Şemsiye",
+      "wordEn": "Talking Umbrella",
+      "sparkTr": "Şemsiye \"Gıdıklanıyorum!\" deyip yağmur yerine konfeti yağdırdı!",
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "id": "giant_bubble",
+      "fileName": "svg/prop-giant-bubble.svg",
+      "assetSlot": "story_wheel_prop",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Dev Sabun Köpüğü",
+      "wordEn": "Giant Soap Bubble",
+      "sparkTr": "Dev köpük herkesi hafifçe havaya kaldırıp kıkırdattı!",
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "id": "missing_sock",
+      "fileName": "svg/prop-missing-sock.svg",
+      "assetSlot": "story_wheel_prop",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Dans Eden Çorap",
+      "wordEn": "Dancing Sock",
+      "sparkTr": "Kayıp çizgili çorap sahneye fırlayıp kendi başına dans etti!",
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "id": "rainbow_train",
+      "fileName": "svg/prop-rainbow-train.svg",
+      "assetSlot": "story_wheel_prop",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Gökkuşağı Treni",
+      "wordEn": "Rainbow Train",
+      "sparkTr": "Çuf-çuf! Minik tren gökkuşağı raylarında şarkı söyleyerek geldi!",
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "id": "sleepy_dragon",
+      "fileName": "svg/prop-sleepy-dragon.svg",
+      "assetSlot": "story_wheel_prop",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Uykucu Ejderha",
+      "wordEn": "Sleepy Dragon",
+      "sparkTr": "Minik ejderha hapşırınca ateş değil renkli köpükler çıkardı!",
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "id": "band_ticklish_drum",
+      "fileName": "svg/cover-band-ticklish-drum.svg",
+      "assetSlot": "tale_cover",
+      "aspectRatio": "16:11",
+      "ageMode": "all",
+      "wordTr": "Gıdıklanan Şeker Davul",
+      "wordEn": "The Ticklish Sugar Drum",
+      "valueTr": "Birlikte Ritim Tutmak"
+    },
+    {
+      "id": "band_lullaby_fireflies",
+      "fileName": "svg/cover-band-lullaby-fireflies.svg",
+      "assetSlot": "tale_cover",
+      "aspectRatio": "16:11",
+      "ageMode": "all",
+      "wordTr": "Ateşböceklerinin Ninnisi",
+      "wordEn": "Lullaby of the Fireflies",
+      "valueTr": "Sakinleşme & Huzur"
+    },
+    {
+      "id": "kitchen_lemon_giggle",
+      "fileName": "svg/cover-kitchen-lemon-giggle.svg",
+      "assetSlot": "tale_cover",
+      "aspectRatio": "16:11",
+      "ageMode": "all",
+      "wordTr": "Ekşi Limonlu Kahkaha Keki",
+      "wordEn": "The Sour Lemon Giggle Cake",
+      "valueTr": "Hatalara Gülümsemek"
+    },
+    {
+      "id": "kitchen_picnic_sharing",
+      "fileName": "svg/cover-kitchen-picnic-sharing.svg",
+      "assetSlot": "tale_cover",
+      "aspectRatio": "16:11",
+      "ageMode": "all",
+      "wordTr": "Dev Piknik Sepeti Sürprizi",
+      "wordEn": "The Giant Picnic Basket Surprise",
+      "valueTr": "Paylaşmak & Yardımlaşmak"
+    },
+    {
+      "id": "theater_flying_sock",
+      "fileName": "svg/cover-theater-flying-sock.svg",
+      "assetSlot": "tale_cover",
+      "aspectRatio": "16:11",
+      "ageMode": "all",
+      "wordTr": "Kayıp Çorabın Sahne Gösterisi",
+      "wordEn": "The Dancing Sock Show",
+      "valueTr": "Hayal Gücü & Özgüven"
+    },
+    {
+      "id": "theater_sleepy_dragon",
+      "fileName": "svg/cover-theater-sleepy-dragon.svg",
+      "assetSlot": "tale_cover",
+      "aspectRatio": "16:11",
+      "ageMode": "all",
+      "wordTr": "Uykucu Ejderhanın Köpük Hapşırığı",
+      "wordEn": "The Sleepy Dragon’s Bubble Sneeze",
+      "valueTr": "Önyargısız Dostluk"
+    }
+  ]
+}

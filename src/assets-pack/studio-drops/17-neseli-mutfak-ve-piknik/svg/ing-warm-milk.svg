@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="warm_milk">
+  <defs>
+    <filter id="p17i_warm_milk_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <radialGradient id="p17i_warm_milk_bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F6E9D5"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p17i_warm_milk_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="url(#p17i_warm_milk_bg)" stroke="#EADBC7" stroke-width="3.6"/>
+    <path d="M78 96 L162 96 L154 190 C152 200 88 200 86 190 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+             <path d="M160 114 C186 114 186 160 156 160" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+             <path d="M104 78 C100 66 110 60 106 50 M132 78 C128 66 138 60 134 50" fill="none" stroke="#B8A1D9" stroke-width="3.6" stroke-linecap="round"/>
+             
+    <circle cx="106" cy="144" r="4.2" fill="#3D322C"/>
+    <circle cx="134" cy="144" r="4.2" fill="#3D322C"/>
+    <path d="M112 154 C118 162 126 162 130 154" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="98" cy="151" r="5" fill="#EE9A82" opacity="0.45"/>
+    <circle cx="142" cy="151" r="5" fill="#EE9A82" opacity="0.45"/>
+  </g>
+</svg>

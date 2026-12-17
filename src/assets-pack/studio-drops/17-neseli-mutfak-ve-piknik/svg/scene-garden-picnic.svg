@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="garden_picnic">
+      <defs>
+        <filter id="p17s_garden_picnic_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+        <linearGradient id="p17s_garden_picnic_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#BBE0EE"/><stop offset="100%" stop-color="#FFFDF7"/>
+        </linearGradient>
+      </defs>
+      <g filter="url(#p17s_garden_picnic_paper)">
+        <rect width="1280" height="720" fill="url(#p17s_garden_picnic_sky)"/>
+        <path d="M0 368 C310 310 640 358 960 324 C1120 308 1220 330 1280 350 L1280 720 L0 720 Z" fill="#81B29A" stroke="#3D322C" stroke-width="4"/>
+        <path d="M196 520 L1084 520 L1180 688 L100 688 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M196 520 L1084 520 L1106 560 L174 560 Z M152 602 L1128 602 L1152 646 L128 646 Z" fill="#E07A5F" opacity="0.28"/>
+        <path d="M168 456 L296 456 L284 532 L180 532 Z" fill="#D59A62" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M194 456 C194 402 270 402 270 456" fill="none" stroke="#8C5A3C" stroke-width="7" stroke-linecap="round"/>
+        <path d="M982 184 C968 158 1004 146 1018 166 C1032 146 1066 158 1052 184 C1038 202 1000 202 982 184 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3"/>
+      </g>
+    </svg>

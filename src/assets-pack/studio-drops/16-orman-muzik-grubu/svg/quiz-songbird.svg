@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="songbird">
+  <defs>
+    <filter id="p16q_songbird_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.045 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <radialGradient id="p16q_songbird_bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F5E6D3"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p16q_songbird_paper)">
+    <path d="M150 24 C226 24 276 74 276 150 C276 226 226 276 150 276 C74 276 24 226 24 150 C24 74 74 24 150 24 Z" fill="url(#p16q_songbird_bg)" stroke="#EADBC7" stroke-width="4"/>
+    
+      <path d="M54 214 C118 202 188 200 246 212" fill="none" stroke="#8C5A3C" stroke-width="9" stroke-linecap="round"/>
+      <path d="M108 170 C94 128 134 94 176 106 C206 114 218 148 204 178 C186 210 124 210 108 170 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="4"/>
+      <path d="M138 158 C154 146 184 152 192 170 C176 188 148 184 138 158 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.2"/>
+      <path d="M198 132 L226 124 L204 146 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <circle cx="176" cy="128" r="5.5" fill="#3D322C"/>
+      <path d="M150 202 L148 214 M170 202 L172 214" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220" role="img" aria-label="theater_flying_sock">
+  <defs><filter id="p18c_theater_flying_sock_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.045 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p18c_theater_flying_sock_paper)">
+    <rect x="8" y="8" width="304" height="204" rx="28" fill="#FCEAE4" stroke="#3D322C" stroke-width="4.2"/>
+    <path d="M8 144 C96 122 224 166 312 138 L312 184 C312 200 300 212 284 212 L36 212 C20 212 8 200 8 184 Z" fill="#C95944" opacity="0.28"/>
+    <!-- Storybook crest emblem (no text inside art!) -->
+    <path d="M160 36 C204 36 226 68 226 108 C226 150 198 180 160 180 C122 180 94 150 94 108 C94 68 116 36 160 36 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4"/>
+    <path d="M160 54 L170 84 L202 86 L176 106 L186 138 L160 118 L134 138 L144 106 L118 86 L150 84 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+    <circle cx="58" cy="54" r="10" fill="#C95944" stroke="#3D322C" stroke-width="2.8"/>
+    <circle cx="262" cy="54" r="10" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.8"/>
+    <path d="M48 170 C74 156 96 178 122 164 M198 164 C224 178 246 156 272 170" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+</svg>

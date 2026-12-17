@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="bee">
+  <defs>
+    <filter id="p19a_bee_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <radialGradient id="p19a_bee_bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF7"/><stop offset="100%" stop-color="#F5E8D3"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p19a_bee_paper)">
+    <path d="M150 20 C228 20 280 72 280 150 C280 228 228 280 150 280 C72 280 20 228 20 150 C20 72 72 20 150 20 Z" fill="url(#p19a_bee_bg)" stroke="#EADBC7" stroke-width="4"/>
+    
+        <path d="M126 112 C98 72 64 94 94 128 M174 112 C202 72 236 94 206 128" fill="#E6F4FA" stroke="#3D322C" stroke-width="3.8"/>
+        <path d="M84 158 C84 112 118 94 150 94 C182 94 216 112 216 158 C216 202 182 218 150 218 C118 218 84 202 84 158 Z" fill="#F4D26B" stroke="#3D322C" stroke-width="4.2"/>
+        <path d="M90 144 C126 154 174 154 210 144 M94 176 C128 186 172 186 206 176" fill="none" stroke="#3D322C" stroke-width="11" stroke-linecap="round"/>
+        
+    <circle cx="132" cy="126" r="5.5" fill="#3D322C"/><circle cx="130" cy="124" r="1.8" fill="#FFFDF7"/>
+    <circle cx="168" cy="126" r="5.5" fill="#3D322C"/><circle cx="166" cy="124" r="1.8" fill="#FFFDF7"/>
+    <circle cx="122" cy="136" r="6.5" fill="#EE9A82" opacity="0.45"/>
+    <circle cx="178" cy="136" r="6.5" fill="#EE9A82" opacity="0.45"/>
+    <path d="M141 140 C148 148 156 148 161 140" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+  </g>
+</svg>

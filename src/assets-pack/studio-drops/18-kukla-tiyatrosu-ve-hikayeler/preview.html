@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Paket 18 — Kadife Kukla Tiyatrosu & 6 Şenlik Hikâyesi — Önizleme</title>
+<style>
+  :root { --bg:#FFFDF7; --card:#FFFFFF; --ink:#3D322C; --muted:#7A6A5F; --line:#EADBC7; }
+  body.night { --bg:#2B253A; --card:#3A324D; --ink:#F6F0E6; --muted:#C9BCDD; --line:#574B73; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); padding:24px; transition:background .25s,color .25s; }
+  .wrap { max-width:1160px; margin:0 auto; }
+  body.mobile .wrap { max-width:390px; border:3px solid var(--line); border-radius:28px; padding:16px; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:2px solid var(--line); padding-bottom:16px; margin-bottom:20px; }
+  h1 { margin:0; font-size:20px; }
+  p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+  .btns { display:flex; gap:8px; }
+  button { border:2px solid var(--line); background:var(--card); color:var(--ink); padding:8px 14px; border-radius:12px; font-weight:600; cursor:pointer; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:18px; overflow:hidden; }
+  .stage { aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; padding:12px; background:rgba(242,204,143,.12); }
+  .stage.wide { aspect-ratio:16/9; padding:0; }
+  .stage img { width:100%; height:100%; object-fit:contain; display:block; }
+  .meta { padding:10px 12px; display:flex; flex-direction:column; gap:2px; font-size:12px; }
+  .meta span { color:var(--muted); font-size:11px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>Paket 18 — Kadife Kukla Tiyatrosu & 6 Şenlik Hikâyesi</h1><p>4 Tiyatro Fonu + 6 Masal Çarkı Sürprizi + 6 Yeni Hikâye Kapağı (16 SVG)</p></div>
+    <div class="btns">
+      <button onclick="document.body.classList.toggle('night')">Gündüz / Akşam</button>
+      <button onclick="document.body.classList.toggle('mobile')">390px Mobil</button>
+    </div>
+  </header>
+  <main class="grid">
+    <article class="card">
+      <div class="stage wide"><img src="./svg/theater-sugar-cloud.svg" alt="Şeker Bulutu Diyarı" loading="lazy"/></div>
+      <div class="meta"><strong>Şeker Bulutu Diyarı</strong><span>Sugar Cloud Kingdom (16:9)</span></div>
+    </article>
+    <article class="card">
+      <div class="stage wide"><img src="./svg/theater-pirate-cove.svg" alt="Dostluk Korsan Koyu" loading="lazy"/></div>
+      <div class="meta"><strong>Dostluk Korsan Koyu</strong><span>Friendly Pirate Cove (16:9)</span></div>
+    </article>
+    <article class="card">
+      <div class="stage wide"><img src="./svg/theater-snow-castle.svg" alt="Karlı Şeker Şatosu" loading="lazy"/></div>
+      <div class="meta"><strong>Karlı Şeker Şatosu</strong><span>Cozy Snow Castle (16:9)</span></div>
+    </article>
+    <article class="card">
+      <div class="stage wide"><img src="./svg/theater-giant-garden.svg" alt="Dev Çiçek Bahçesi" loading="lazy"/></div>
+      <div class="meta"><strong>Dev Çiçek Bahçesi</strong><span>Giant Flower Garden (16:9)</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/prop-flying-cake.svg" alt="Uçan Çilekli Kek" loading="lazy"/></div>
+      <div class="meta"><strong>Uçan Çilekli Kek</strong><span>Flying Berry Cake · Masal Çarkı</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/prop-talking-umbrella.svg" alt="Konuşan Şemsiye" loading="lazy"/></div>
+      <div class="meta"><strong>Konuşan Şemsiye</strong><span>Talking Umbrella · Masal Çarkı</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/prop-giant-bubble.svg" alt="Dev Sabun Köpüğü" loading="lazy"/></div>
+      <div class="meta"><strong>Dev Sabun Köpüğü</strong><span>Giant Soap Bubble · Masal Çarkı</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/prop-missing-sock.svg" alt="Dans Eden Çorap" loading="lazy"/></div>
+      <div class="meta"><strong>Dans Eden Çorap</strong><span>Dancing Sock · Masal Çarkı</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/prop-rainbow-train.svg" alt="Gökkuşağı Treni" loading="lazy"/></div>
+      <div class="meta"><strong>Gökkuşağı Treni</strong><span>Rainbow Train · Masal Çarkı</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/prop-sleepy-dragon.svg" alt="Uykucu Ejderha" loading="lazy"/></div>
+      <div class="meta"><strong>Uykucu Ejderha</strong><span>Sleepy Dragon · Masal Çarkı</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/cover-band-ticklish-drum.svg" alt="Gıdıklanan Şeker Davul" loading="lazy"/></div>
+      <div class="meta"><strong>Gıdıklanan Şeker Davul</strong><span>Pipo dikenleriyle çalınca davul kahkaha atmaya başladı!</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/cover-band-lullaby-fireflies.svg" alt="Ateşböceklerinin Ninnisi" loading="lazy"/></div>
+      <div class="meta"><strong>Ateşböceklerinin Ninnisi</strong><span>Lulu flüt çalarken ateşböcekleri gökte kalp çizdi!</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/cover-kitchen-lemon-giggle.svg" alt="Ekşi Limonlu Kahkaha Keki" loading="lazy"/></div>
+      <div class="meta"><strong>Ekşi Limonlu Kahkaha Keki</strong><span>Toto bal yerine limon sıkınca herkesin yüzü buruştu!</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/cover-kitchen-picnic-sharing.svg" alt="Dev Piknik Sepeti Sürprizi" loading="lazy"/></div>
+      <div class="meta"><strong>Dev Piknik Sepeti Sürprizi</strong><span>Rüzgâr örtüyü uçurdu ama dostlar paylaşarak şölen kurdu!</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/cover-theater-flying-sock.svg" alt="Kayıp Çorabın Sahne Gösterisi" loading="lazy"/></div>
+      <div class="meta"><strong>Kayıp Çorabın Sahne Gösterisi</strong><span>Kadife perde açılınca Bobo’nun çizgili çorabı kukla oldu!</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/cover-theater-sleepy-dragon.svg" alt="Uykucu Ejderhanın Köpük Hapşırığı" loading="lazy"/></div>
+      <div class="meta"><strong>Uykucu Ejderhanın Köpük Hapşırığı</strong><span>Minik ejderha hapşırınca ateş değil sabun köpüğü çıkardı!</span></div>
+    </article></main>
+</div>
+</body>
+</html>

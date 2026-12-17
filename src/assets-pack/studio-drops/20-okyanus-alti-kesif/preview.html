@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Paket 20 — Okyanus Altı Keşif & Hazine Avı — Önizleme</title>
+<style>
+  :root { --bg:#FFFDF7; --card:#FFFFFF; --ink:#3D322C; --muted:#7A6A5F; --line:#EADBC7; }
+  body.night { --bg:#2B253A; --card:#3A324D; --ink:#F6F0E6; --muted:#C9BCDD; --line:#574B73; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); padding:24px; transition:background .25s,color .25s; }
+  .wrap { max-width:1160px; margin:0 auto; }
+  body.mobile .wrap { max-width:390px; border:3px solid var(--line); border-radius:28px; padding:16px; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:2px solid var(--line); padding-bottom:16px; margin-bottom:20px; }
+  h1 { margin:0; font-size:20px; }
+  p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+  .btns { display:flex; gap:8px; }
+  button { border:2px solid var(--line); background:var(--card); color:var(--ink); padding:8px 14px; border-radius:12px; font-weight:600; cursor:pointer; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:18px; overflow:hidden; }
+  .stage { aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; padding:12px; background:rgba(242,204,143,.12); }
+  .stage.wide { aspect-ratio:16/9; padding:0; }
+  .stage img { width:100%; height:100%; object-fit:contain; display:block; }
+  .meta { padding:10px 12px; display:flex; flex-direction:column; gap:2px; font-size:12px; }
+  .meta span { color:var(--muted); font-size:11px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>Paket 20 — Okyanus Altı Keşif & Hazine Avı</h1><p>8 Deniz Canlısı + 2 Sualtı Sahnesi + 6 Gizli Hazine (16 SVG)</p></div>
+    <div class="btns">
+      <button onclick="document.body.classList.toggle('night')">Gündüz / Akşam</button>
+      <button onclick="document.body.classList.toggle('mobile')">390px Mobil</button>
+    </div>
+  </header>
+  <main class="grid">
+    <article class="card">
+      <div class="stage "><img src="./svg/sea-whale.svg" alt="Mavi Balina" loading="lazy"/></div>
+      <div class="meta"><strong>Mavi Balina</strong><span>Fışşş-blup! · Blue Whale</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/sea-octopus.svg" alt="Dansçı Ahtapot" loading="lazy"/></div>
+      <div class="meta"><strong>Dansçı Ahtapot</strong><span>Şıp-şap! · Dancing Octopus</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/sea-turtle.svg" alt="Deniz Kaplumbağası" loading="lazy"/></div>
+      <div class="meta"><strong>Deniz Kaplumbağası</strong><span>Süzül-süzül! · Sea Turtle</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/sea-clownfish.svg" alt="Palyaço Balığı" loading="lazy"/></div>
+      <div class="meta"><strong>Palyaço Balığı</strong><span>Blup-blup! · Clownfish</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/sea-seahorse.svg" alt="Sihirli Denizatı" loading="lazy"/></div>
+      <div class="meta"><strong>Sihirli Denizatı</strong><span>Tık-tık! · Seahorse</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/sea-starfish.svg" alt="Denizyıldızı" loading="lazy"/></div>
+      <div class="meta"><strong>Denizyıldızı</strong><span>Parla-parla! · Starfish</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/sea-crab.svg" alt="Neşeli Yengeç" loading="lazy"/></div>
+      <div class="meta"><strong>Neşeli Yengeç</strong><span>Çıt-çıt! · Happy Crab</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/sea-jellyfish.svg" alt="Fener Denizanası" loading="lazy"/></div>
+      <div class="meta"><strong>Fener Denizanası</strong><span>Işıl-ışıl! · Lantern Jelly</span></div>
+    </article>
+    <article class="card">
+      <div class="stage wide"><img src="./svg/ocean-coral-reef.svg" alt="Güneşli Mercan Resifi" loading="lazy"/></div>
+      <div class="meta"><strong>Güneşli Mercan Resifi</strong><span>Sunny Coral Reef (16:9)</span></div>
+    </article>
+    <article class="card">
+      <div class="stage wide"><img src="./svg/ocean-twilight-lagoon.svg" alt="Işıltılı Akşam Lagünü" loading="lazy"/></div>
+      <div class="meta"><strong>Işıltılı Akşam Lagünü</strong><span>Glowing Twilight Lagoon (16:9)</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/tr-pearl-shell.svg" alt="İncili İstiridye" loading="lazy"/></div>
+      <div class="meta"><strong>İncili İstiridye</strong><span>Pearl Shell · Hazine</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/tr-message-bottle.svg" alt="Masal Şişesi" loading="lazy"/></div>
+      <div class="meta"><strong>Masal Şişesi</strong><span>Story Bottle · Hazine</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/tr-rainbow-coral.svg" alt="Gökkuşağı Mercanı" loading="lazy"/></div>
+      <div class="meta"><strong>Gökkuşağı Mercanı</strong><span>Rainbow Coral · Hazine</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/tr-golden-compass.svg" alt="Altın Pusula" loading="lazy"/></div>
+      <div class="meta"><strong>Altın Pusula</strong><span>Golden Compass · Hazine</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/tr-shell-trumpet.svg" alt="Kabuk Borazanı" loading="lazy"/></div>
+      <div class="meta"><strong>Kabuk Borazanı</strong><span>Shell Trumpet · Hazine</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/tr-sunken-crown.svg" alt="Yıldız Tacı" loading="lazy"/></div>
+      <div class="meta"><strong>Yıldız Tacı</strong><span>Star Crown · Hazine</span></div>
+    </article></main>
+</div>
+</body>
+</html>

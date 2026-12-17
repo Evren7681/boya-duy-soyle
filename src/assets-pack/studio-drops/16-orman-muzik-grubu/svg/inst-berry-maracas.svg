@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="berry_maracas">
+  <defs>
+    <filter id="p16i_berry_maracas_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.045 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <radialGradient id="p16i_berry_maracas_bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F7EAD6"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p16i_berry_maracas_paper)">
+    <path d="M150 22 C228 22 278 72 278 150 C278 228 228 278 150 278 C72 278 22 228 22 150 C22 72 72 22 150 22 Z" fill="url(#p16i_berry_maracas_bg)" stroke="#EADBC7" stroke-width="4"/>
+    
+      <path d="M98 164 L76 234 C72 244 88 250 92 238 L114 170 Z" fill="#C97A3D" stroke="#3D322C" stroke-width="3.8"/>
+      <path d="M112 72 C142 74 158 104 146 138 C136 168 102 180 80 162 C60 146 66 102 88 80 C96 74 104 72 112 72 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4.2"/>
+      <path d="M74 126 C96 116 126 120 144 132" fill="none" stroke="#F2CC8F" stroke-width="7" stroke-linecap="round"/>
+      <path d="M202 164 L224 234 C228 244 212 250 208 238 L186 170 Z" fill="#C97A3D" stroke="#3D322C" stroke-width="3.8"/>
+      <path d="M188 72 C158 74 142 104 154 138 C164 168 198 180 220 162 C240 146 234 102 212 80 C204 74 196 72 188 72 Z" fill="#81B29A" stroke="#3D322C" stroke-width="4.2"/>
+      <path d="M156 132 C174 120 204 116 226 126" fill="none" stroke="#F2CC8F" stroke-width="7" stroke-linecap="round"/>
+    <path d="M238 52 L238 78 M238 52 L256 46 L256 72" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M232 78 C236 74 242 78 238 84 C234 86 228 82 232 78 Z M250 72 C254 68 260 72 256 78 C252 80 246 76 250 72 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="2.4"/>
+  </g>
+</svg>

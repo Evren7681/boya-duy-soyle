@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="theater_snow_castle">
+  <defs><filter id="p18b_snow_castle_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.045 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p18b_snow_castle_paper)">
+    
+      <rect width="1280" height="720" fill="#D5D0EA"/>
+      <path d="M100 470 C360 410 920 410 1180 470 L1180 650 L100 650 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4"/>
+      <path d="M460 446 L460 278 L544 278 L544 446 Z M736 446 L736 278 L820 278 L820 446 Z M544 446 L544 246 L736 246 L736 446 Z" fill="#F6F0E6" stroke="#3D322C" stroke-width="4"/>
+      <path d="M452 278 L502 184 L552 278 Z M728 278 L778 184 L828 278 Z M582 246 L640 144 L698 246 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M606 446 L606 368 C606 336 674 336 674 368 L674 446 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="3.8"/>
+    <!-- Velvet curtains & valance -->
+    <path d="M0 0 L248 0 C228 190 190 360 120 590 L0 590 Z" fill="#C95944" stroke="#3D322C" stroke-width="4.5"/>
+       <path d="M66 0 C58 180 44 360 28 590 M142 0 C128 180 102 360 76 590" fill="none" stroke="#9F3F2E" stroke-width="4" opacity="0.65"/>
+       <path d="M126 394 C160 404 184 402 204 388" fill="none" stroke="#F2CC8F" stroke-width="11" stroke-linecap="round"/>
+    <path d="M1280 0 L1032 0 C1052 190 1090 360 1160 590 L1280 590 Z" fill="#C95944" stroke="#3D322C" stroke-width="4.5"/>
+       <path d="M1214 0 C1222 180 1236 360 1252 590 M1138 0 C1152 180 1178 360 1204 590" fill="none" stroke="#9F3F2E" stroke-width="4" opacity="0.65"/>
+       <path d="M1154 394 C1120 404 1096 402 1076 388" fill="none" stroke="#F2CC8F" stroke-width="11" stroke-linecap="round"/>
+    <path d="M0 0 L1280 0 L1280 86 C1160 124 1040 124 960 86 C860 128 740 128 640 86 C540 128 420 128 320 86 C220 124 120 124 0 86 Z" fill="#B54936" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Wooden puppet stage lip & glowing warm footlights -->
+    <path d="M0 584 L1280 584 L1280 720 L0 720 Z" fill="#C98A51" stroke="#3D322C" stroke-width="5"/>
+    <path d="M0 584 L1280 584 L1280 616 L0 616 Z" fill="#E3B37A" stroke="#3D322C" stroke-width="4"/>
+    <g fill="#F2CC8F" stroke="#3D322C" stroke-width="3">
+      <circle cx="280" cy="600" r="14"/><circle cx="460" cy="600" r="14"/><circle cx="640" cy="600" r="14"/><circle cx="820" cy="600" r="14"/><circle cx="1000" cy="600" r="14"/>
+    </g>
+  </g>
+</svg>

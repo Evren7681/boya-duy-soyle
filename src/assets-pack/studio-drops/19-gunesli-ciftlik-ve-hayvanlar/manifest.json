@@ -1,0 +1,222 @@
+{
+  "packageCode": "19",
+  "packageName": "Güneşli Çiftlik & Hayvanlar",
+  "artBibleCompliant": true,
+  "svgCount": 14,
+  "assets": [
+    {
+      "id": "cow",
+      "fileName": "svg/animal-cow.svg",
+      "assetSlot": "farm_animal",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Benekli İnek",
+      "wordEn": "Spotted Cow",
+      "soundTr": "Mööö!",
+      "favCare": "hay_bundle",
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "sheep",
+      "fileName": "svg/animal-sheep.svg",
+      "assetSlot": "farm_animal",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Puf Koyun",
+      "wordEn": "Fluffy Sheep",
+      "soundTr": "Meee!",
+      "favCare": "soft_brush",
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "duck",
+      "fileName": "svg/animal-duck.svg",
+      "assetSlot": "farm_animal",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Sarı Ördek",
+      "wordEn": "Yellow Duck",
+      "soundTr": "Vak-vak!",
+      "favCare": "water_bucket",
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "chick",
+      "fileName": "svg/animal-chick.svg",
+      "assetSlot": "farm_animal",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Minik Civciv",
+      "wordEn": "Little Chick",
+      "soundTr": "Cik-cik!",
+      "favCare": "apple_basket",
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "pony",
+      "fileName": "svg/animal-pony.svg",
+      "assetSlot": "farm_animal",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Neşeli Midilli",
+      "wordEn": "Happy Pony",
+      "soundTr": "İhaaa!",
+      "favCare": "apple_basket",
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "goat",
+      "fileName": "svg/animal-goat.svg",
+      "assetSlot": "farm_animal",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Zıplayan Keçi",
+      "wordEn": "Bouncy Goat",
+      "soundTr": "Meee-he!",
+      "favCare": "hay_bundle",
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "bunny",
+      "fileName": "svg/animal-bunny.svg",
+      "assetSlot": "farm_animal",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Pamuk Tavşan",
+      "wordEn": "Cotton Bunny",
+      "soundTr": "Pıt-pıt!",
+      "favCare": "soft_brush",
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "bee",
+      "fileName": "svg/animal-bee.svg",
+      "assetSlot": "farm_animal",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Bal Arısı",
+      "wordEn": "Honey Bee",
+      "soundTr": "Vızzz!",
+      "favCare": "water_bucket",
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "morning_barn",
+      "fileName": "svg/farm-morning-barn.svg",
+      "assetSlot": "farm_scene",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "wordTr": "Güneşli Kırmızı Ahır",
+      "wordEn": "Sunny Red Barn",
+      "hotspots": [
+        {
+          "id": "windmill",
+          "xPercent": 84,
+          "yPercent": 26,
+          "wordTr": "Yel Değirmeni",
+          "wordEn": "Windmill",
+          "funTr": "Fır-fır! Değirmen rüzgârla döndü!"
+        },
+        {
+          "id": "barn_door",
+          "xPercent": 22,
+          "yPercent": 52,
+          "wordTr": "Ahır Kapısı",
+          "wordEn": "Barn Door",
+          "funTr": "Kapı açıldı, samanlıktan mis koku geldi!"
+        }
+      ]
+    },
+    {
+      "id": "duck_pond",
+      "fileName": "svg/farm-duck-pond.svg",
+      "assetSlot": "farm_scene",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "wordTr": "Ördek Göleti & Elma Bahçesi",
+      "wordEn": "Duck Pond & Orchard",
+      "hotspots": [
+        {
+          "id": "apple_tree",
+          "xPercent": 18,
+          "yPercent": 34,
+          "wordTr": "Elma Ağacı",
+          "wordEn": "Apple Tree",
+          "funTr": "Pıt! Sepete iki kıtır elma düştü!"
+        },
+        {
+          "id": "lily_pad",
+          "xPercent": 68,
+          "yPercent": 72,
+          "wordTr": "Nilüfer Yaprağı",
+          "wordEn": "Lily Pad",
+          "funTr": "Gölette minik su halkaları oluştu!"
+        }
+      ]
+    },
+    {
+      "id": "hay_bundle",
+      "fileName": "svg/care-hay-bundle.svg",
+      "assetSlot": "farm_care_prop",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Altın Saman",
+      "wordEn": "Hay Bundle",
+      "verbTr": "Besle!"
+    },
+    {
+      "id": "apple_basket",
+      "fileName": "svg/care-apple-basket.svg",
+      "assetSlot": "farm_care_prop",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Elma Sepeti",
+      "wordEn": "Apple Basket",
+      "verbTr": "İkram Et!"
+    },
+    {
+      "id": "soft_brush",
+      "fileName": "svg/care-soft-brush.svg",
+      "assetSlot": "farm_care_prop",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Yumuşak Fırça",
+      "wordEn": "Soft Brush",
+      "verbTr": "Sev & Tara!"
+    },
+    {
+      "id": "water_bucket",
+      "fileName": "svg/care-water-bucket.svg",
+      "assetSlot": "farm_care_prop",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Serin Su",
+      "wordEn": "Fresh Water",
+      "verbTr": "Su Ver!"
+    }
+  ]
+}

@@ -6,13 +6,17 @@ import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} fro
 const ROOT=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');
 const SRC=path.join(ROOT,'src/assets-pack/studio-drops');
 const OUT=path.join(ROOT,'studio-paketler.js');
-const YASAK=/\b(fetch|eval|Function|XMLHttpRequest|WebSocket|localStorage|sessionStorage|indexedDB|document|navigator|importScripts|setTimeout|setInterval|postMessage|require|process|globalThis|location|cookie)\b|<script|javascript:|\son[a-z]+\s*=|(href|src)\s*=\s*["'](https?:|\/\/)|import\s*\(/;
+const YASAK=/\b(fetch|eval|Function|XMLHttpRequest|WebSocket|localStorage|sessionStorage|indexedDB|document|navigator|importScripts|setTimeout|setInterval|postMessage|require|process|globalThis|location)\b|\.cookie\b|<script|javascript:|\son[a-z]+\s*=|(href|src)\s*=\s*["'](https?:|\/\/)|import\s*\(/;
 const temizle=s=>s.replace(/https?:\/\/www\.w3\.org\/(2000\/svg|1999\/xlink)/g,'').replace(/\/\*[\s\S]*?\*\//g,m=>m.replace(/[^\n]/g,' ')).replace(/(^|[^:])\/\/.*$/gm,'$1');
 // "window.BDS_X = {" atamasından önceki "typeof window" denetimi izinlidir; başka window kullanımı yok
+// Web Audio: paketin yazdığı tek ifade "window.AudioContext || window.webkitAudioContext" uygulamanın kendi ses bağlamına yönlendirilir
+// (__bdsSes: ses kapalıysa null döner, açıksa app.js'in tek AudioContext'ini veren kurucu). Paket tarayıcının ses API'sine doğrudan dokunmaz.
+const SES_RE=/\bwindow\.AudioContext\s*\|\|\s*window\.webkitAudioContext\b/g;
+const SES_YARDIM="const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};\n";
 const windowOk=s=>(s.match(/\bwindow\s*[.[]/g)||[]).length===(s.match(/\bwindow\.BDS_[A-Z0-9_]+\s*=/g)||[]).length;
 export function paketler(){return fs.readdirSync(SRC,{withFileTypes:true}).filter(d=>d.isDirectory()&&/^\d\d[a-z]?-/.test(d.name)&&fs.existsSync(path.join(SRC,d.name,'INTEGRATION_CONTRACT.md'))).map(d=>d.name).sort()}
 function cevirPaket(ad){const dir=path.join(SRC,ad),dosyalar=fs.readdirSync(dir).filter(f=>f.endsWith('.js')).sort(),parca={},bag={},globaller=[];
-  for(const f of dosyalar){let s=fs.readFileSync(path.join(dir,f),'utf8');const t=temizle(s);
+  for(const f of dosyalar){let s=fs.readFileSync(path.join(dir,f),'utf8').replace(SES_RE,'__bdsSes()');const t=temizle(s);
     t.split('\n').forEach((l,i)=>{if(YASAK.test(l))throw new Error(`${ad}/${f}:${i+1}: izin verilmeyen ifade: ${l.trim().slice(0,100)}`)});
     if(!windowOk(t))throw new Error(`${ad}/${f}: window yalnız window.BDS_* ataması için kullanılabilir`);
     bag[f]=[];
@@ -23,10 +27,14 @@ function cevirPaket(ad){const dir=path.join(SRC,ad),dosyalar=fs.readdirSync(dir)
     (s.match(/window\.(BDS_[A-Z0-9_]+)\s*=/g)||[]).forEach(g=>globaller.push(g.replace(/^window\.|\s*=$/g,'')));parca[f]=s}
   const sira=[],ziyaret=new Set(),git=(f,yol=[])=>{if(yol.includes(f))throw new Error(`${ad}: döngüsel import ${yol.concat(f).join(' → ')}`);if(ziyaret.has(f))return;bag[f].forEach(d=>git(d,yol.concat(f)));ziyaret.add(f);sira.push(f)};
   dosyalar.forEach(f=>git(f));if(!globaller.length)throw new Error(`${ad}: window.BDS_* bulunamadı`);
-  return {ad,globaller,kod:`// ---- ${ad} (${sira.join(', ')}) ----\n(function(){'use strict';\n${sira.map(f=>parca[f]).join('\n')}\n})();\n`}}
+  return {ad,globaller,kod:`// ---- ${ad} (${sira.join(', ')}) ----\n(function(){'use strict';\n${sira.some(f=>parca[f].includes('__bdsSes()'))?SES_YARDIM:''}${sira.map(f=>parca[f]).join('\n')}\n})();\n`}}
+// Açılış bütçesi: 01–15 açılışta yüklenir (studio-paketler.js); 16 ve sonrası (dünya ekranları, şenlik/keşif hikâyeleri) ayrı dosyada,
+// yalnız Oyunlar / Masallar ekranına girilince yüklenir (studio-paketler-2.js, app.js pk2()).
+const OUT2=path.join(ROOT,'studio-paketler-2.js');export const GEC=ad=>parseInt(ad,10)>=16;
+const baslik=L=>`// ÜRETİLDİ: node tools/kod-paket-cevir.mjs; elle değiştirme. Kaynak: src/assets-pack/studio-drops/NN-*/ (${L.map(p=>p.ad.slice(0,3).replace(/-$/,'')).join(', ')})\n${L.map(p=>p.kod).join('')}`;
 export function uret(){const P=paketler().filter(ad=>fs.readdirSync(path.join(SRC,ad)).some(f=>f.endsWith('.js'))).map(cevirPaket),tum=P.flatMap(p=>p.globaller);
   if(new Set(tum).size!==tum.length)throw new Error('iki paket aynı window.BDS_* adını kullanıyor');
-  return {P,kod:`// ÜRETİLDİ: node tools/kod-paket-cevir.mjs; elle değiştirme. Kaynak: src/assets-pack/studio-drops/NN-*/ (${P.map(p=>p.ad.slice(0,3).replace(/-$/,'')).join(', ')})\n${P.map(p=>p.kod).join('')}`}}
-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){const {P,kod}=uret();
-  if(process.argv.includes('--denetle')){const eski=fs.existsSync(OUT)?fs.readFileSync(OUT,'utf8'):'';if(eski!==kod){console.error('studio-paketler.js güncel değil: node tools/kod-paket-cevir.mjs');process.exit(1)}console.log('studio-paketler.js güncel');}
-  else{fs.writeFileSync(OUT,kod);console.log(`studio-paketler.js yazıldı (${Math.round(kod.length/1024)} KB): ${P.map(p=>`${p.ad} → ${p.globaller.join(',')}`).join(' · ')}`)}}
+  return {P,kod:baslik(P.filter(p=>!GEC(p.ad))),kod2:baslik(P.filter(p=>GEC(p.ad)))}}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){const {P,kod,kod2}=uret();
+  if(process.argv.includes('--denetle')){for(const [f,k] of [[OUT,kod],[OUT2,kod2]]){const eski=fs.existsSync(f)?fs.readFileSync(f,'utf8'):'';if(eski!==k){console.error(`${path.basename(f)} güncel değil: node tools/kod-paket-cevir.mjs`);process.exit(1)}}console.log('studio-paketler.js + studio-paketler-2.js güncel');}
+  else{fs.writeFileSync(OUT,kod);fs.writeFileSync(OUT2,kod2);console.log(`studio-paketler.js (${Math.round(kod.length/1024)} KB) + studio-paketler-2.js (${Math.round(kod2.length/1024)} KB): ${P.map(p=>`${p.ad} → ${p.globaller.join(',')}`).join(' · ')}`)}}

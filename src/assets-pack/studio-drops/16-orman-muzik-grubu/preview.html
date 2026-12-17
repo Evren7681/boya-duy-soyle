@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Paket 16 — Bobo’nun Orman Müzik Grubu — Önizleme</title>
+<style>
+  :root { --bg:#FFFDF7; --card:#FFFFFF; --ink:#3D322C; --muted:#7A6A5F; --line:#EADBC7; }
+  body.night { --bg:#2B253A; --card:#3A324D; --ink:#F6F0E6; --muted:#C9BCDD; --line:#574B73; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); padding:24px; transition:background .25s,color .25s; }
+  .wrap { max-width:1160px; margin:0 auto; }
+  body.mobile .wrap { max-width:390px; border:3px solid var(--line); border-radius:28px; padding:16px; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:2px solid var(--line); padding-bottom:16px; margin-bottom:20px; }
+  h1 { margin:0; font-size:20px; }
+  p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+  .btns { display:flex; gap:8px; }
+  button { border:2px solid var(--line); background:var(--card); color:var(--ink); padding:8px 14px; border-radius:12px; font-weight:600; cursor:pointer; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:18px; overflow:hidden; }
+  .stage { aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; padding:12px; background:rgba(242,204,143,.12); }
+  .stage.wide { aspect-ratio:16/9; padding:0; }
+  .stage img { width:100%; height:100%; object-fit:contain; display:block; }
+  .meta { padding:10px 12px; display:flex; flex-direction:column; gap:2px; font-size:12px; }
+  .meta span { color:var(--muted); font-size:11px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>Paket 16 — Bobo’nun Orman Müzik Grubu</h1><p>8 Enstrüman + 2 Konser Sahnesi (Gündüz/Ninni) + 4 Kulak Tahmin Kartı (14 SVG)</p></div>
+    <div class="btns">
+      <button onclick="document.body.classList.toggle('night')">Gündüz / Akşam</button>
+      <button onclick="document.body.classList.toggle('mobile')">390px Mobil</button>
+    </div>
+  </header>
+  <main class="grid">
+    <article class="card">
+      <div class="stage "><img src="./svg/inst-xylophone.svg" alt="Gökkuşağı Ksilofon" loading="lazy"/></div>
+      <div class="meta"><strong>Gökkuşağı Ksilofon</strong><span>Tın-tın-tın! · Rainbow Xylophone</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/inst-sugar-drum.svg" alt="Şeker Davul" loading="lazy"/></div>
+      <div class="meta"><strong>Şeker Davul</strong><span>Güm-büm-taka! · Sugar Drum</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/inst-forest-flute.svg" alt="Orman Flütü" loading="lazy"/></div>
+      <div class="meta"><strong>Orman Flütü</strong><span>Füü-lü-lü! · Forest Flute</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/inst-star-ukulele.svg" alt="Yıldız Ukulele" loading="lazy"/></div>
+      <div class="meta"><strong>Yıldız Ukulele</strong><span>Tıngır-mıngır! · Star Ukulele</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/inst-bubble-piano.svg" alt="Kabarcık Piyano" loading="lazy"/></div>
+      <div class="meta"><strong>Kabarcık Piyano</strong><span>Do-Re-Mi! · Bubble Piano</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/inst-bell-tambourine.svg" alt="Zilli Tef" loading="lazy"/></div>
+      <div class="meta"><strong>Zilli Tef</strong><span>Şıngır-şıngır! · Bell Tambourine</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/inst-puff-accordion.svg" alt="Puf Akordeon" loading="lazy"/></div>
+      <div class="meta"><strong>Puf Akordeon</strong><span>Vuu-vaa-vuu! · Puff Accordion</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/inst-berry-maracas.svg" alt="Çilek Marakas" loading="lazy"/></div>
+      <div class="meta"><strong>Çilek Marakas</strong><span>Çıkı-çıkı-çak! · Berry Maracas</span></div>
+    </article>
+    <article class="card">
+      <div class="stage wide"><img src="./svg/concert-day-meadow.svg" alt="Gündüz Piknik Konseri" loading="lazy"/></div>
+      <div class="meta"><strong>Gündüz Piknik Konseri</strong><span>Sunny Meadow Concert (16:9)</span></div>
+    </article>
+    <article class="card">
+      <div class="stage wide"><img src="./svg/concert-night-lullaby.svg" alt="Akşam Fenerli Ninni Sahnesi" loading="lazy"/></div>
+      <div class="meta"><strong>Akşam Fenerli Ninni Sahnesi</strong><span>Lantern Lullaby Stage (16:9)</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/quiz-songbird.svg" alt="Öten Saka Kuşu" loading="lazy"/></div>
+      <div class="meta"><strong>Öten Saka Kuşu</strong><span>Forest Songbird · Kulak Oyunu</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/quiz-frog-croak.svg" alt="Gölet Kurbağası" loading="lazy"/></div>
+      <div class="meta"><strong>Gölet Kurbağası</strong><span>Pond Frog · Kulak Oyunu</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/quiz-raindrops.svg" alt="Şıp Şıp Yağmur" loading="lazy"/></div>
+      <div class="meta"><strong>Şıp Şıp Yağmur</strong><span>Gentle Raindrops · Kulak Oyunu</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/quiz-wind-chime.svg" alt="Rüzgâr Çanı" loading="lazy"/></div>
+      <div class="meta"><strong>Rüzgâr Çanı</strong><span>Wind Chime · Kulak Oyunu</span></div>
+    </article></main>
+</div>
+</body>
+</html>

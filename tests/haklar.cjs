@@ -2,7 +2,8 @@
 // "kilitli" diye gösterilmez, listelerden sessizce çıkar; aile paketi hakkı gelince geri döner. Her iki durumda da çocuk
 // ekranlarında fiyat, satın alma, abonelik ya da "premium" sözü yer almaz (oyun ortasında ödeme duvarı yok).
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
-const YASAK=/₺|\$\s?\d|€|\bTL\b|fiyat|premium|abonelik|abone ol|satın al(?!ma (yok|bağlantısı yok))|ücretli|kilidi aç|unlock|buy now|subscribe/i;
+// TL tek başına bir sözcükse yakalanır; Türkçe harflerin arasındaki "tl" (ör. "Sütlü") para birimi değildir
+const YASAK=/₺|\$\s?\d|€|(?<![\p{L}\d])TL(?![\p{L}\d])|fiyat|premium|abonelik|abone ol|satın al(?!ma (yok|bağlantısı yok))|ücretli|kilidi aç|unlock|buy now|subscribe/iu;
 const COCUK=['journey','home','tales','atelier','games','listen','album','color','garage','tailor','song','night'];
 (async()=>{const errs=[];const fail=m=>errs.push(m);const U=await srv.start();const b=await chromium.launch();
   async function ac(flags,age){

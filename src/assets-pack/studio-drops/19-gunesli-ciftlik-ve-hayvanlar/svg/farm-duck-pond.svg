@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="duck_pond">
+      <defs>
+        <filter id="p19s_duck_pond_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+        <linearGradient id="p19s_duck_pond_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#BCE0EE"/><stop offset="100%" stop-color="#FFFDF7"/>
+        </linearGradient>
+      </defs>
+      <g filter="url(#p19s_duck_pond_paper)">
+        <rect width="1280" height="720" fill="url(#p19s_duck_pond_sky)"/>
+        <path d="M0 374 C320 318 680 370 1000 328 C1130 312 1220 336 1280 352 L1280 720 L0 720 Z" fill="#8CC0A4" stroke="#3D322C" stroke-width="4"/>
+        <!-- Cozy blue duck pond -->
+        <path d="M360 544 C380 460 940 454 1024 548 C1080 618 900 688 680 684 C450 680 340 614 360 544 Z" fill="#7FB8D0" stroke="#3D322C" stroke-width="4.2"/>
+        <path d="M460 564 C520 554 580 574 640 564 M760 598 C820 588 880 606 930 594" fill="none" stroke="#FFFDF7" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+        <!-- Apple tree left -->
+        <path d="M174 320 L174 510" stroke="#8C5A3C" stroke-width="28" stroke-linecap="round"/>
+        <path d="M72 288 C52 214 126 154 196 184 C256 164 314 224 284 294 C298 352 222 384 168 368 C108 380 58 338 72 288 Z" fill="#73A88C" stroke="#3D322C" stroke-width="4.2"/>
+        <circle cx="136" cy="248" r="14" fill="#E07A5F" stroke="#3D322C" stroke-width="3"/>
+        <circle cx="218" cy="236" r="14" fill="#E07A5F" stroke="#3D322C" stroke-width="3"/>
+        <circle cx="182" cy="306" r="14" fill="#E07A5F" stroke="#3D322C" stroke-width="3"/>
+      </g>
+    </svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280" role="img" aria-label="star_rocket">
+  <defs><filter id="p21g_star_rocket_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p21g_star_rocket_paper)">
+    <path d="M140 20 C214 20 260 66 260 140 C260 214 214 260 140 260 C66 260 20 214 20 140 C20 66 66 20 140 20 Z" fill="#5D5682" stroke="#9C87C2" stroke-width="4"/>
+    <path d="M98 182 L64 218 L104 212 Z M182 182 L216 218 L176 212 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+         <path d="M140 48 C176 82 186 142 178 206 L102 206 C94 142 104 82 140 48 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+         <path d="M112 94 C128 84 152 84 168 94 C160 72 150 56 140 48 C130 56 120 72 112 94 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="3.6"/>
+         <circle cx="140" cy="134" r="24" fill="#6BA3BE" stroke="#3D322C" stroke-width="4"/>
+         <path d="M118 206 C126 238 154 238 162 206 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.6"/>
+  </g>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="night_lullaby">
+  <defs>
+    <filter id="p16s_night_lullaby_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.045 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <linearGradient id="p16s_night_lullaby_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#557E99"/>
+      <stop offset="58%" stop-color="#9C87C2"/>
+      <stop offset="100%" stop-color="#C8B9DC"/>
+    </linearGradient>
+    <linearGradient id="p16s_night_lullaby_hill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6B9982"/>
+      <stop offset="100%" stop-color="#4F7765"/>
+    </linearGradient>
+    <linearGradient id="p16s_night_lullaby_stage" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E6B27B"/>
+      <stop offset="100%" stop-color="#C6874D"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p16s_night_lullaby_paper)">
+    <rect width="1280" height="720" fill="url(#p16s_night_lullaby_sky)"/>
+
+    <path d="M1076 92 C1042 104 1030 148 1052 178 C1074 206 1118 206 1140 182 C1106 186 1082 162 1084 128 C1085 112 1082 100 1076 92 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.6" stroke-linejoin="round"/>
+           <g fill="#F2CC8F">
+             <path d="M220 112 Q224 98 228 112 Q242 116 228 120 Q224 134 220 120 Q206 116 220 112 Z"/>
+             <path d="M480 86 Q483 76 486 86 Q496 89 486 92 Q483 102 480 92 Q470 89 480 86 Z"/>
+             <path d="M840 106 Q844 94 848 106 Q860 110 848 114 Q844 126 840 114 Q828 110 840 106 Z"/>
+           </g>
+
+    <!-- Rolling storybook hills -->
+    <path d="M0 440 C240 356 460 390 690 426 C920 460 1110 368 1280 414 L1280 720 L0 720 Z" fill="url(#p16s_night_lullaby_hill)" stroke="#3D322C" stroke-width="4"/>
+
+    <!-- Left & Right cozy forest trees framing the stage -->
+    <path d="M86 350 L86 570 M1182 340 L1182 570" stroke="#8C5A3C" stroke-width="26" stroke-linecap="round"/>
+    <path d="M24 316 C12 252 68 202 126 226 C174 206 218 258 192 318 C206 364 148 398 102 384 C50 394 12 356 24 316 Z" fill="#5C8572" stroke="#3D322C" stroke-width="4"/>
+    <path d="M1088 308 C1076 244 1134 198 1192 222 C1238 204 1278 256 1256 312 C1268 358 1212 392 1164 378 C1116 388 1076 350 1088 308 Z" fill="#5C8572" stroke="#3D322C" stroke-width="4"/>
+
+    <!-- Festival garland / warm lanterns strung between the trees -->
+    <path d="M168 254 C420 338 860 338 1112 254" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+    <g stroke="#3D322C" stroke-width="3">
+             <path d="M310 294 C310 278 346 278 346 294 C346 318 310 318 310 294 Z" fill="#F2CC8F"/>
+             <path d="M510 318 C510 302 546 302 546 318 C546 342 510 342 510 318 Z" fill="#E07A5F"/>
+             <path d="M734 318 C734 302 770 302 770 318 C770 342 734 342 734 318 Z" fill="#F2CC8F"/>
+             <path d="M934 294 C934 278 970 278 970 294 C970 318 934 318 934 294 Z" fill="#B8A1D9"/>
+           </g>
+
+    <!-- Cozy wooden tree-stump concert stage -->
+    <path d="M132 542 C142 502 1138 502 1148 542 L1176 648 C1176 672 104 672 104 648 Z" fill="url(#p16s_night_lullaby_stage)" stroke="#3D322C" stroke-width="4.6" stroke-linejoin="round"/>
+    <path d="M138 546 C360 518 920 518 1142 546" fill="none" stroke="#FFF4E0" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- 4 quiet band mat spots for Bobo, Pipo, Lulu, Toto -->
+    <g data-slot="band-stage-spots" opacity="0.55">
+      <path d="M210 582 C210 568 330 568 330 582 C330 596 210 596 210 582 Z" fill="#FFF4E0"/>
+      <path d="M450 584 C450 570 570 570 570 584 C570 598 450 598 450 584 Z" fill="#FFF4E0"/>
+      <path d="M710 584 C710 570 830 570 830 584 C830 598 710 598 710 584 Z" fill="#FFF4E0"/>
+      <path d="M950 582 C950 568 1070 568 1070 582 C1070 596 950 596 950 582 Z" fill="#FFF4E0"/>
+    </g>
+
+    <!-- Foreground wildflowers -->
+    <g stroke="#3D322C" stroke-width="2.6">
+      <path d="M196 674 C196 654 220 654 220 674 C220 690 196 690 196 674 Z" fill="#F2CC8F"/>
+      <path d="M1062 670 C1062 652 1086 652 1086 670 C1086 686 1062 686 1062 670 Z" fill="#E07A5F"/>
+      <path d="M628 682 C628 666 652 666 652 682 C652 696 628 696 628 682 Z" fill="#B8A1D9"/>
+    </g>
+  </g>
+</svg>

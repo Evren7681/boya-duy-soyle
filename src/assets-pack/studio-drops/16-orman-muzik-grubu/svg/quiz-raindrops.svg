@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="raindrops">
+  <defs>
+    <filter id="p16q_raindrops_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.045 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <radialGradient id="p16q_raindrops_bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F5E6D3"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p16q_raindrops_paper)">
+    <path d="M150 24 C226 24 276 74 276 150 C276 226 226 276 150 276 C74 276 24 226 24 150 C24 74 74 24 150 24 Z" fill="url(#p16q_raindrops_bg)" stroke="#EADBC7" stroke-width="4"/>
+    
+      <path d="M74 146 C62 118 92 92 122 102 C136 74 184 74 196 104 C226 102 244 128 228 150 C218 162 84 162 74 146 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4"/>
+      <path d="M108 176 C100 194 100 208 110 208 C120 208 120 194 108 176 Z M150 184 C142 202 142 216 152 216 C162 216 162 202 150 184 Z M192 174 C184 192 184 206 194 206 C204 206 204 192 192 174 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="3.2"/>
+  </g>
+</svg>

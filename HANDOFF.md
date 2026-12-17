@@ -7,12 +7,29 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-17.67` (stüdyo paketleri 09–15); 2026-12-17'de yayınlandı, 44 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.67` (75 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-17.68` (stüdyo paketleri 16–21); deneme yayını yapıldı, kullanıcı onayı bekleniyor |
+| **`main` üzerinde** | `.68` (76 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.68` Stüdyo kod paketleri 16–21 bağlandı** (zip'ler: `paket-16-17-18`, `paket-19-20-21`; `paket-13-14-15` yeniden geldi, `.67`'dekiyle aynı):
+   - **Tek "dünya" ekranı** (`#world`, Oyunlar listesinde 6 yeni kart): paketin 16:9 sahnesi + Paket 14 rig'li karakterler (gıdıklanır) + altta büyük resimli düğmeler.
+     - **Orman Müzik Grubu (16):** 8 enstrüman; dokununca nota (Web Audio) + sahnedeki çalan karakter dans eder + İngilizce adı. Akşam sakin saatte gece
+       sahnesi ve ninni modu. **"Bu Kimin Sesi?":** ses çalar + ipucu; 3–4 yaşta 2, büyüklerde 4 kart; yanlışta "Listen again", doğruda övgü.
+     - **Neşeli Mutfak (17):** 12 malzeme (en çok 3) + 4 alet → dostlara ikram; tadım tepkisi (bayıldı / ekşi kıkırdama / sıcak püf / uykulu) karakterin hareketine bağlı; mutfak ↔ piknik.
+     - **Kukla Tiyatrosu (18):** perde kapalı açılır, Bobo + dost sahneye çıkar; **Masal Çarkı** kim / nerede / sürpriz seçer, çocuğu anlatmaya davet eder, "Ben anlattım!" övülür.
+     - **Güneşli Çiftlik (19):** 8 hayvan (ses tınısı + İngilizce ses taklidi), 4 bakım aracı; hayvanın sevdiği bakım kalpler çıkarır, yanlışta sevdiği bakım parlar (hatasız öğrenme).
+     - **Okyanus Altı (20):** 8 yüzen canlı (kabarcık sesi + bilgi), 6 gizli hazine, sandıkta 6/6 kutlama, "yeniden sakla".
+     - **Uzay Yolculuğu (21):** 8 gezegen (çan tınısı + bilgi, ziyaret sayacı), roket fırlar, ay arabası zıplar.
+   - **Hikâyeler:** masal rafında Meslek (8) + **Şenlik (6, kukla sahnesinde, mini-eylemde sürpriz nesne belirir)** + **Keşif (6, çiftlik/okyanus/uzay sahnesinde)**
+     = 20 canlı hikâye; ilgili dünya ekranının altında da kendi hikâyeleri. Oynatıcı tek (Paket 15'inki genelleştirildi).
+   - **Ses güvenliği:** paketler tarayıcının ses API'sine doğrudan dokunmaz; dönüştürücü bu ifadeyi uygulamanın tek ses bağlamına yönlendirir, ses kapalıyken çalmaz.
+     Denetimdeki `cookie` yanlış alarmı (`"cookie picnic"`) `.cookie` erişimine daraltıldı.
+   - **Açılış bütçesi:** 16–21 ayrı dosyada (`studio-paketler-2.js`), yalnız Oyunlar / Masallar / Meslekler ekranında yüklenir; açılış 758 KB (sınır 1000).
+   - Düzeltme: hikâye açılırken ilk sayfa iki kez okunuyordu (`.67`'den); konuşma balonu sahnenin üst kenarında artık alta açılıyor.
+   - `haklar` testinde "TL" yakalaması Türkçe harfleri tanıyor ("Sü**tl**ü Kurabiye" para birimi değil; tek başına "TL" yine yakalanır).
+   - Yeni test: `tests/paketler-16-21.cjs`. 76 test paralel hepsi geçti (gündüz saatiyle); dist, sunucu, çevrimdışı tamam. Ses listesi 7073 cümle.
 1. **`.67` Stüdyo kod paketleri 09–15 bağlandı** (zip'ler: `paket-09-10`, `paket-11-12`, `paket-13-14-15`; hepsi `studio-paketler.js`'te, ~380 KB):
    - **09 Magic Loop 2.0:** 12 organik boyama şablonu "Sihirli Bahçe › Masal Dostları" grubunda (5–7 yaş şablonları 3–4 yaşta görünmez);
      **Bobo Renk Zarı** 5–7 yaşta paletin sonunda (uyumlu renk seçer, "Let us try honey yellow!"; 3–4 yaşta palet sade 10 renk kalır).
@@ -142,7 +159,7 @@
 
 `npm run studio:durum` ile güncel liste. Özet: `drop-01` bağlı (garaj itfaiye SVG'si + kayıp gökkuşağı masalı), `drop-02` bekliyor
 (10 Bobo pozu, 6 masal sahnesi; `SARTNAME.md`), terzi aksesuarları yedek çizimle. Yeni paket: `SOZLESME-SABLONU.md` → `INTEGRATION_CONTRACT.md`.
-Kod paketleri `01`–`15` bağlı: `studio-paketler.js` (`npm run paketler`); uygulama ikonu `npm run ikon`.
+Kod paketleri `01`–`21` bağlı: `studio-paketler.js` (01–15) + `studio-paketler-2.js` (16–21, gecikmeli) (`npm run paketler`); uygulama ikonu `npm run ikon`.
 
 **Bekleyen (kullanıcının getirdiği büyük zip `tum-paketler_3`, henüz işlenmedi):** `drop-01-bobo-hepsi` içinde eksik 6 görsel
 (ressam Bobo, terzi seti, gökkuşağı çayırı, alacakaranlık koyu, itfaiye çizgisi, teraryum öğeleri), yeni `drop-02-uyku-yildizlari`

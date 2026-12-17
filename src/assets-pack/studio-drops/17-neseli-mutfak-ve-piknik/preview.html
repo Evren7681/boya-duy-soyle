@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Paket 17 — Bobo’nun Neşeli Mutfağı & Piknik — Önizleme</title>
+<style>
+  :root { --bg:#FFFDF7; --card:#FFFFFF; --ink:#3D322C; --muted:#7A6A5F; --line:#EADBC7; }
+  body.night { --bg:#2B253A; --card:#3A324D; --ink:#F6F0E6; --muted:#C9BCDD; --line:#574B73; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); padding:24px; transition:background .25s,color .25s; }
+  .wrap { max-width:1160px; margin:0 auto; }
+  body.mobile .wrap { max-width:390px; border:3px solid var(--line); border-radius:28px; padding:16px; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:2px solid var(--line); padding-bottom:16px; margin-bottom:20px; }
+  h1 { margin:0; font-size:20px; }
+  p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+  .btns { display:flex; gap:8px; }
+  button { border:2px solid var(--line); background:var(--card); color:var(--ink); padding:8px 14px; border-radius:12px; font-weight:600; cursor:pointer; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:18px; overflow:hidden; }
+  .stage { aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; padding:12px; background:rgba(242,204,143,.12); }
+  .stage.wide { aspect-ratio:16/9; padding:0; }
+  .stage img { width:100%; height:100%; object-fit:contain; display:block; }
+  .meta { padding:10px 12px; display:flex; flex-direction:column; gap:2px; font-size:12px; }
+  .meta span { color:var(--muted); font-size:11px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>Paket 17 — Bobo’nun Neşeli Mutfağı & Piknik</h1><p>12 Malzeme + 4 Mutfak Aracı + 2 Mutfak/Piknik Sahnesi (18 SVG)</p></div>
+    <div class="btns">
+      <button onclick="document.body.classList.toggle('night')">Gündüz / Akşam</button>
+      <button onclick="document.body.classList.toggle('mobile')">390px Mobil</button>
+    </div>
+  </header>
+  <main class="grid">
+    <article class="card">
+      <div class="stage "><img src="./svg/ing-strawberry.svg" alt="Çilek" loading="lazy"/></div>
+      <div class="meta"><strong>Çilek</strong><span>Tatlı / Strawberry</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/ing-banana.svg" alt="Muz" loading="lazy"/></div>
+      <div class="meta"><strong>Muz</strong><span>Yumuşak / Banana</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/ing-lemon.svg" alt="Limon" loading="lazy"/></div>
+      <div class="meta"><strong>Limon</strong><span>Ekşi / Lemon</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/ing-broccoli.svg" alt="Brokoli" loading="lazy"/></div>
+      <div class="meta"><strong>Brokoli</strong><span>Çıtır / Broccoli</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/ing-cheese.svg" alt="Peynir" loading="lazy"/></div>
+      <div class="meta"><strong>Peynir</strong><span>Leziz / Cheese</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/ing-dough.svg" alt="Hamur" loading="lazy"/></div>
+      <div class="meta"><strong>Hamur</strong><span>Puf Puf / Dough</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/ing-honey.svg" alt="Bal" loading="lazy"/></div>
+      <div class="meta"><strong>Bal</strong><span>Ballı / Honey</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/ing-icecream.svg" alt="Dondurma" loading="lazy"/></div>
+      <div class="meta"><strong>Dondurma</strong><span>Serin / Ice Cream</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/ing-blueberry.svg" alt="Yaban Mersini" loading="lazy"/></div>
+      <div class="meta"><strong>Yaban Mersini</strong><span>Mayhoş / Blueberry</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/ing-carrot.svg" alt="Havuç" loading="lazy"/></div>
+      <div class="meta"><strong>Havuç</strong><span>Kıtır / Carrot</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/ing-warm-milk.svg" alt="Ilık Süt" loading="lazy"/></div>
+      <div class="meta"><strong>Ilık Süt</strong><span>Sıcacık / Warm Milk</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/ing-cocoa-drop.svg" alt="Kakao Damlası" loading="lazy"/></div>
+      <div class="meta"><strong>Kakao Damlası</strong><span>Sürpriz / Cocoa Drop</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/ktool-mixing-bowl.svg" alt="Karıştırma Kâsesi" loading="lazy"/></div>
+      <div class="meta"><strong>Karıştırma Kâsesi</strong><span>Karıştır! · Mixing Bowl</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/ktool-cozy-oven.svg" alt="Neşeli Fırın" loading="lazy"/></div>
+      <div class="meta"><strong>Neşeli Fırın</strong><span>Fırınla! · Cozy Oven</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/ktool-fruit-blender.svg" alt="Meyve Sıkacağı" loading="lazy"/></div>
+      <div class="meta"><strong>Meyve Sıkacağı</strong><span>Bızz Çırp! · Fruit Blender</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/ktool-frosting-bag.svg" alt="Süsleme Kreması" loading="lazy"/></div>
+      <div class="meta"><strong>Süsleme Kreması</strong><span>Süsle! · Frosting Bag</span></div>
+    </article>
+    <article class="card">
+      <div class="stage wide"><img src="./svg/scene-cozy-kitchen.svg" alt="Sıcak Kasaba Mutfağı" loading="lazy"/></div>
+      <div class="meta"><strong>Sıcak Kasaba Mutfağı</strong><span>Cozy Town Kitchen (16:9)</span></div>
+    </article>
+    <article class="card">
+      <div class="stage wide"><img src="./svg/scene-garden-picnic.svg" alt="Bahçe Piknik Sofrası" loading="lazy"/></div>
+      <div class="meta"><strong>Bahçe Piknik Sofrası</strong><span>Garden Picnic Blanket (16:9)</span></div>
+    </article></main>
+</div>
+</body>
+</html>

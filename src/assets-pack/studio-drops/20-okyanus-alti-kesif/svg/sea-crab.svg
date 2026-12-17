@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="crab">
+  <defs>
+    <filter id="p20c_crab_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <radialGradient id="p20c_crab_bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#EBF7FC"/><stop offset="100%" stop-color="#C8E6F2"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p20c_crab_paper)">
+    <path d="M150 20 C228 20 280 72 280 150 C280 228 228 280 150 280 C72 280 20 228 20 150 C20 72 72 20 150 20 Z" fill="url(#p20c_crab_bg)" stroke="#9EC8DC" stroke-width="4"/>
+    
+        <path d="M88 126 C64 94 74 72 96 86 C86 98 92 108 104 106 M212 126 C236 94 226 72 204 86 C214 98 208 108 196 106" fill="#E07A5F" stroke="#3D322C" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M74 166 C74 124 110 108 150 108 C190 108 226 124 226 166 C226 206 190 218 150 218 C110 218 74 206 74 166 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4.2"/>
+        
+    <circle cx="134" cy="162" r="5" fill="#3D322C"/><circle cx="166" cy="162" r="5" fill="#3D322C"/>
+    <path d="M142 174 C148 182 156 182 160 174" fill="none" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round"/>
+  </g>
+</svg>

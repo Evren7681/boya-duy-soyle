@@ -1,0 +1,198 @@
+{
+  "packageCode": "20",
+  "packageName": "Okyanus Altı Keşif & Hazine Avı",
+  "artBibleCompliant": true,
+  "svgCount": 16,
+  "assets": [
+    {
+      "id": "whale",
+      "fileName": "svg/sea-whale.svg",
+      "assetSlot": "sea_creature",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Mavi Balina",
+      "wordEn": "Blue Whale",
+      "soundTr": "Fışşş-blup!",
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "octopus",
+      "fileName": "svg/sea-octopus.svg",
+      "assetSlot": "sea_creature",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Dansçı Ahtapot",
+      "wordEn": "Dancing Octopus",
+      "soundTr": "Şıp-şap!",
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "turtle",
+      "fileName": "svg/sea-turtle.svg",
+      "assetSlot": "sea_creature",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Deniz Kaplumbağası",
+      "wordEn": "Sea Turtle",
+      "soundTr": "Süzül-süzül!",
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "clownfish",
+      "fileName": "svg/sea-clownfish.svg",
+      "assetSlot": "sea_creature",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Palyaço Balığı",
+      "wordEn": "Clownfish",
+      "soundTr": "Blup-blup!",
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "seahorse",
+      "fileName": "svg/sea-seahorse.svg",
+      "assetSlot": "sea_creature",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Sihirli Denizatı",
+      "wordEn": "Seahorse",
+      "soundTr": "Tık-tık!",
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "starfish",
+      "fileName": "svg/sea-starfish.svg",
+      "assetSlot": "sea_creature",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Denizyıldızı",
+      "wordEn": "Starfish",
+      "soundTr": "Parla-parla!",
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "crab",
+      "fileName": "svg/sea-crab.svg",
+      "assetSlot": "sea_creature",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Neşeli Yengeç",
+      "wordEn": "Happy Crab",
+      "soundTr": "Çıt-çıt!",
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "jellyfish",
+      "fileName": "svg/sea-jellyfish.svg",
+      "assetSlot": "sea_creature",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Fener Denizanası",
+      "wordEn": "Lantern Jelly",
+      "soundTr": "Işıl-ışıl!",
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "coral_reef",
+      "fileName": "svg/ocean-coral-reef.svg",
+      "assetSlot": "ocean_scene",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "wordTr": "Güneşli Mercan Resifi",
+      "wordEn": "Sunny Coral Reef"
+    },
+    {
+      "id": "twilight_lagoon",
+      "fileName": "svg/ocean-twilight-lagoon.svg",
+      "assetSlot": "ocean_scene",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "wordTr": "Işıltılı Akşam Lagünü",
+      "wordEn": "Glowing Twilight Lagoon"
+    },
+    {
+      "id": "pearl_shell",
+      "fileName": "svg/tr-pearl-shell.svg",
+      "assetSlot": "ocean_treasure",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "İncili İstiridye",
+      "wordEn": "Pearl Shell",
+      "funTr": "Kabuk açıldı, içinden parlak inci çıktı!"
+    },
+    {
+      "id": "message_bottle",
+      "fileName": "svg/tr-message-bottle.svg",
+      "assetSlot": "ocean_treasure",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Masal Şişesi",
+      "wordEn": "Story Bottle",
+      "funTr": "Şişede \"Gülümse dostum!\" yazan çizim var!"
+    },
+    {
+      "id": "rainbow_coral",
+      "fileName": "svg/tr-rainbow-coral.svg",
+      "assetSlot": "ocean_treasure",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Gökkuşağı Mercanı",
+      "wordEn": "Rainbow Coral",
+      "funTr": "Mercan dokununca müzik kabarcığı çıkardı!"
+    },
+    {
+      "id": "golden_compass",
+      "fileName": "svg/tr-golden-compass.svg",
+      "assetSlot": "ocean_treasure",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Altın Pusula",
+      "wordEn": "Golden Compass",
+      "funTr": "Pusula en neşeli adayı gösteriyor!"
+    },
+    {
+      "id": "shell_trumpet",
+      "fileName": "svg/tr-shell-trumpet.svg",
+      "assetSlot": "ocean_treasure",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Kabuk Borazanı",
+      "wordEn": "Shell Trumpet",
+      "funTr": "Tuuu! Bütün balıklar selam verdi!"
+    },
+    {
+      "id": "sunken_crown",
+      "fileName": "svg/tr-sunken-crown.svg",
+      "assetSlot": "ocean_treasure",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Yıldız Tacı",
+      "wordEn": "Star Crown",
+      "funTr": "Okyanus şenliği tacı bulundu!"
+    }
+  ]
+}

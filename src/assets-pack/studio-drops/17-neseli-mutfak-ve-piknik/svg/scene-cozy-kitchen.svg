@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="cozy_kitchen">
+    <defs>
+      <filter id="p17s_cozy_kitchen_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+      <linearGradient id="p17s_cozy_kitchen_wall" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFF7E8"/><stop offset="100%" stop-color="#F6E5CB"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p17s_cozy_kitchen_paper)">
+      <rect width="1280" height="720" fill="url(#p17s_cozy_kitchen_wall)"/>
+      <!-- Sunny kitchen window -->
+      <path d="M446 66 L834 66 L834 328 L446 328 Z" fill="#C9E6F2" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M640 66 L640 328 M446 198 L834 198" stroke="#FFFDF7" stroke-width="9"/>
+      <path d="M640 66 L640 328 M446 198 L834 198" stroke="#3D322C" stroke-width="3"/>
+      <!-- Hanging wooden shelves -->
+      <path d="M96 184 L366 184 L366 206 L96 206 Z M914 184 L1184 184 L1184 206 L914 206 Z" fill="#D59A62" stroke="#3D322C" stroke-width="3.6"/>
+      <path d="M148 124 L208 124 L202 184 L154 184 Z" fill="#81B29A" stroke="#3D322C" stroke-width="3.4"/>
+      <path d="M242 134 L298 134 L294 184 L246 184 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.4"/>
+      <path d="M968 128 L1026 128 L1022 184 L972 184 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="3.4"/>
+      <!-- Warm wooden counter -->
+      <path d="M0 478 L1280 478 L1280 720 L0 720 Z" fill="#E5B784" stroke="#3D322C" stroke-width="4.5"/>
+      <path d="M0 478 L1280 478 L1280 518 L0 518 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="4"/>
+      <!-- Kettle on left counter -->
+      <path d="M168 412 C164 364 252 364 248 412 L256 476 L160 476 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4"/>
+      <path d="M180 374 C180 342 236 342 236 374" fill="none" stroke="#3D322C" stroke-width="5" stroke-linecap="round"/>
+      <!-- Serving plate mat center -->
+      <path d="M460 598 C460 568 820 568 820 598 C820 628 460 628 460 598 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.8"/>
+    </g>
+  </svg>

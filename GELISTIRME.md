@@ -11,13 +11,13 @@
 | Dal | `main` |
 | Canlı site | https://billowing-art-1395.evren-zak.workers.dev |
 | Android uygulama kimliği | `com.boyaduysoyle.app` (Capacitor 7) |
-| Sürüm numarası | `index.html` içindeki `bds-build` (ör. `2026-12-17.67`) |
+| Sürüm numarası | `index.html` içindeki `bds-build` (ör. `2026-12-17.68`) |
 
 ## Nerede ne var
 - `index.html`: tüm ekranlar (`<section class="scr" id="...">`).
 - `styles.css`: bütün görünüm (renkler, boyutlar, düğmeler). **Görsel iyileştirmelerin çoğu burada yapılır.**
 - `app.js`: uygulamanın mantığı. Tek ve büyük bir blok; yeni kodu dosyanın en sonundaki `}` işaretinin **içine** ekle.
-- `studio-paketler.js`: stüdyo kod paketleri 01–15 (üretilir: `npm run paketler`, elle değiştirme). Uygulama ikonu ve Android açılış görseli Paket 12'den: `npm run ikon`.
+- `studio-paketler.js`: stüdyo kod paketleri 01–15, açılışta yüklenir; `studio-paketler-2.js`: 16 ve sonrası, Oyunlar/Masallar ekranında yüklenir (ikisi de üretilir: `npm run paketler`, elle değiştirme). Uygulama ikonu ve Android açılış görseli Paket 12'den: `npm run ikon`.
 - `data*.js`: boyama resimleri (SVG) ve kelimeler. `chars.js`: maskotlar (Bobo).
 - `damga.js`, `sozluk.js`, `agac.js`, `sure.js` ...: küçük, saf yardımcı modüller.
 - `audio/`: kayıtlı sesler. `ses-efekt.js`: dokunma, boyama gibi efekt sesleri.

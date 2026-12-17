@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="octopus">
+  <defs>
+    <filter id="p20c_octopus_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <radialGradient id="p20c_octopus_bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#EBF7FC"/><stop offset="100%" stop-color="#C8E6F2"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p20c_octopus_paper)">
+    <path d="M150 20 C228 20 280 72 280 150 C280 228 228 280 150 280 C72 280 20 228 20 150 C20 72 72 20 150 20 Z" fill="url(#p20c_octopus_bg)" stroke="#9EC8DC" stroke-width="4"/>
+    
+        <path d="M84 186 C64 216 86 236 104 214 M112 192 C104 228 128 238 136 212 M164 192 C172 228 196 238 188 212 M198 186 C222 216 238 202 216 174" fill="none" stroke="#B8A1D9" stroke-width="14" stroke-linecap="round"/>
+        <path d="M84 186 C64 216 86 236 104 214 M112 192 C104 228 128 238 136 212 M164 192 C172 228 196 238 188 212 M198 186 C222 216 238 202 216 174" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M88 150 C84 94 118 74 150 74 C182 74 216 94 212 150 C208 198 92 198 88 150 Z" fill="#B8A1D9" stroke="#3D322C" stroke-width="4.2"/>
+        
+    <circle cx="134" cy="144" r="5" fill="#3D322C"/><circle cx="166" cy="144" r="5" fill="#3D322C"/>
+    <path d="M142 156 C148 164 156 164 160 156" fill="none" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round"/>
+  </g>
+</svg>

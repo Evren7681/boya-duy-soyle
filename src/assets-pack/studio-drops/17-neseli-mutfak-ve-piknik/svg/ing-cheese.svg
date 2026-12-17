@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="cheese">
+  <defs>
+    <filter id="p17i_cheese_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <radialGradient id="p17i_cheese_bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F6E9D5"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p17i_cheese_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="url(#p17i_cheese_bg)" stroke="#EADBC7" stroke-width="3.6"/>
+    <path d="M56 168 L184 168 L174 88 C134 78 86 106 56 168 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+             <circle cx="152" cy="116" r="10" fill="#E3B368" stroke="#3D322C" stroke-width="2.6"/>
+             <circle cx="96" cy="148" r="8" fill="#E3B368" stroke="#3D322C" stroke-width="2.6"/>
+             
+    <circle cx="114" cy="140" r="4.2" fill="#3D322C"/>
+    <circle cx="142" cy="140" r="4.2" fill="#3D322C"/>
+    <path d="M120 150 C126 158 134 158 138 150" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="106" cy="147" r="5" fill="#EE9A82" opacity="0.45"/>
+    <circle cx="150" cy="147" r="5" fill="#EE9A82" opacity="0.45"/>
+  </g>
+</svg>

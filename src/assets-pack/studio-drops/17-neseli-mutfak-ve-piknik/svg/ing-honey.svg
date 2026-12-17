@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="honey">
+  <defs>
+    <filter id="p17i_honey_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <radialGradient id="p17i_honey_bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F6E9D5"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p17i_honey_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="url(#p17i_honey_bg)" stroke="#EADBC7" stroke-width="3.6"/>
+    <path d="M74 104 C66 132 70 184 94 194 L146 194 C170 184 174 132 166 104 Z" fill="#E9B45B" stroke="#3D322C" stroke-width="4"/>
+             <path d="M84 76 L156 76 L160 100 L80 100 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round"/>
+             <path d="M82 100 C94 120 110 106 122 118 C136 104 150 116 158 100" fill="#F2CC8F" stroke="#3D322C" stroke-width="3"/>
+             
+    <circle cx="106" cy="148" r="4.2" fill="#3D322C"/>
+    <circle cx="134" cy="148" r="4.2" fill="#3D322C"/>
+    <path d="M112 158 C118 166 126 166 130 158" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="98" cy="155" r="5" fill="#EE9A82" opacity="0.45"/>
+    <circle cx="142" cy="155" r="5" fill="#EE9A82" opacity="0.45"/>
+  </g>
+</svg>

@@ -5225,11 +5225,12 @@ function tickle(host,e,o={}){const M=mo14();if(!M||!host)return null;const zone=
   if(o.say!==false){jbBubble(host,T.reactionTr);guide(T.reactionEn,T.reactionTr)}
   return T}
 // diğer ekranlardaki karakterler (kasaba dostları, haritadaki ve ekranlardaki Bobo): dokununca görsel kıkırdama; kendi sesleri ve işleri aynen sürer
-document.addEventListener('pointerdown',e=>{if(!mo14()||!e.target.closest)return;if(e.target.closest('#jobs'))return;
+document.addEventListener('pointerdown',e=>{if(!mo14()||!e.target.closest)return;if(e.target.closest('#jobs,#world'))return;
   const h=e.target.closest('.tw-fr,.wm-bobo,.jr-bobo,.bobo-st,.bobo2');if(h)tickle(h,e,{say:false})},true);
 function jbBubble(host,txt){if(!host||!txt)return;const st=host.closest('.jb-stage');if(!st)return;st.querySelectorAll('.jb-bub').forEach(b=>b.remove());
   const r=host.getBoundingClientRect(),s=st.getBoundingClientRect(),d=document.createElement('div');d.className='jb-bub';d.textContent=txt;
-  d.style.left=((r.left+r.width/2-s.left)/s.width*100).toFixed(1)+'%';d.style.top=Math.max(2,(r.top-s.top)/s.height*100-2).toFixed(1)+'%';st.appendChild(d);setTimeout(()=>d.remove(),1800)}
+  const top=(r.top-s.top)/s.height*100;d.style.left=Math.min(84,Math.max(16,(r.left+r.width/2-s.left)/s.width*100)).toFixed(1)+'%';
+  if(top<22){d.classList.add('below');d.style.top=Math.min(80,(r.bottom-s.top)/s.height*100+2).toFixed(1)+'%'}else d.style.top=(top-2).toFixed(1)+'%';st.appendChild(d);setTimeout(()=>d.remove(),1800)}
 
 // ---- Paket 13: Meslekler ekranı (8 kostüm, 4 atölye, alet + sahne noktaları) ----
 const JB_FRIEND={cozy_clinic:'pipo',warm_bakery:'lulu',star_station:'toto',captain_deck:'pipo'};
@@ -5239,15 +5240,24 @@ function jbProfs(){return jbOn()?BDS_PROFESSIONS_PACK13.PROFESSIONS_8:[]}
 function jbProf(id){const L=jbProfs();return L.find(p=>p.id===id)||L[0]}
 function jbWs(id){return BDS_WORKSHOPS_PACK13.WORKSHOPS_4.find(w=>w.id===id)||BDS_WORKSHOPS_PACK13.WORKSHOPS_4[0]}
 const jbClean=s=>String(s).replace(/<style[^]*?<\/style>/g,'').replace(/ role="img"/,' aria-hidden="true" focusable="false"').replace(/ aria-label="[^"]*"/,'').replace(/ class="bds-motion-root[^"]*"/,'');
-function jbCharHtml(kind,id,idle,uid){const svg=kind==='bobo'?BDS_PROFESSIONS_PACK13.renderProfessionBoboSvg(id,{uid,animated:false}):mo14().renderAnimatedRiggedCharacterSvg(id,'idle_alive',{uid});
-  const nm=kind==='bobo'?jbProf(id).trName:({pipo:'Kirpi Pipo',lulu:'Baykuş Lulu',toto:'Kaplumbağa Toto'})[id]||id;
-  return `<button class="jb-ch jb-${kind==='bobo'?'bobo':'fr'} bds-motion-root${moStill()?'':' bds-m-'+idle}" data-jbch="${kind==='bobo'?'bobo':esc(id)}" data-idle="${idle}" aria-label="${esc(nm)}: gıdıkla">${jbClean(svg)}</button>`}
+const FR_NAME={bobo:['Bobo','Bobo'],pipo:['Kirpi Pipo','Pipo the hedgehog'],lulu:['Baykuş Lulu','Lulu the owl'],toto:['Kaplumbağa Toto','Toto the turtle']};
+// kind: 'bobo' = Paket 13 meslek kostümlü Bobo (id = meslek), 'fr' = Paket 14 rig'li karakter (id = bobo|pipo|lulu|toto)
+function jbCharHtml(kind,id,idle,uid,pos){const svg=kind==='bobo'?BDS_PROFESSIONS_PACK13.renderProfessionBoboSvg(id,{uid,animated:false}):mo14().renderAnimatedRiggedCharacterSvg(id,'idle_alive',{uid});
+  const isB=kind==='bobo'||id==='bobo',nm=kind==='bobo'?jbProf(id).trName:(FR_NAME[id]||[id])[0];
+  const st=pos?` style="left:${pos.x}%;top:${pos.y}%;bottom:auto;width:${pos.w}%;transform:translate(-50%,-62%)"`:'';
+  return `<button class="jb-ch jb-${isB&&!pos?'bobo':'fr'} bds-motion-root${moStill()?'':' bds-m-'+idle}" data-jbch="${isB?'bobo':esc(id)}" data-idle="${idle}" aria-label="${esc(nm)}: gıdıkla"${st}>${jbClean(svg)}</button>`}
 // sahne: 16:9 atölye + bobo-slot (480,580) / friend-slot (780,580) çapaları + sahne noktaları
-function jbStage(o){const W=jbWs(o.ws),uid='jb'+(JB.uid=(JB.uid||0)+1),y=young();
-  return `<div class="jb-stage" data-ws="${W.id}">${jbClean(BDS_WORKSHOPS_PACK13.renderWorkshopSceneSvg(W.id,{uid}))}
-    ${jbCharHtml('bobo',o.prof,o.boboMotion||'idle_alive',uid+'b')}${o.friend?jbCharHtml('fr',o.friend,o.friendMotion||'idle_alive',uid+'f'):''}
-    ${W.hotspots.map(h=>`<button class="jb-hs${y?' big':''}" data-jbhs="${h.id}" style="left:${h.xPct}%;top:${h.yPct}%" aria-label="${esc(h.wordTr)}"><span aria-hidden="true">✨</span></button>`).join('')}</div>`}
-function openJobs(id){if(!jbOn())return;JB={mode:'play',prof:id||(P.jobLast)||jbProfs()[0].id,uid:0};show('jobs');jbRender()}
+// o.scene verilirse hazır 16:9 sahne (Paket 16–21), yoksa Paket 13 atölyesi; o.prof yoksa Bobo Paket 14'ün rig'li Bobo'su
+const STG_HS={};let STG_N=0;
+function jbStage(o){const uid='jb'+(++STG_N),y=young();let sc=o.scene,hs=o.hs||[];
+  if(!sc){const W=jbWs(o.ws);sc=BDS_WORKSHOPS_PACK13.renderWorkshopSceneSvg(W.id,{uid});hs=W.hotspots;o.ws=W.id}
+  hs.forEach(h=>STG_HS[h.id]=h);
+  const ch=o.chars?o.chars.map((c,i)=>jbCharHtml('fr',c.id,c.m||'idle_alive',uid+'c'+i,c)).join(''):
+    (o.prof?jbCharHtml('bobo',o.prof,o.boboMotion||'idle_alive',uid+'b'):o.noBobo?'':jbCharHtml('fr','bobo',o.boboMotion||'idle_alive',uid+'b',null))+(o.friend?jbCharHtml('fr',o.friend,o.friendMotion||'idle_alive',uid+'f'):'');
+  const lab=(sc.match(/^<svg[^>]*aria-label="([^"]*)"/)||[])[1]||'';
+  return `<div class="jb-stage${o.cls?' '+o.cls:''}" data-ws="${o.ws||''}" data-scene="${esc(lab)}">${jbClean(sc)}${o.extra||''}${ch}
+    ${hs.map(h=>`<button class="jb-hs${y?' big':''}" data-jbhs="${h.id}" style="left:${h.xPct!=null?h.xPct:h.xPercent}%;top:${h.yPct!=null?h.yPct:h.yPercent}%" aria-label="${esc(h.wordTr)}"><span aria-hidden="true">✨</span></button>`).join('')}</div>`}
+function openJobs(id){if(!jbOn())return;JB={mode:'play',prof:id||(P.jobLast)||jbProfs()[0].id,uid:0};show('jobs')}
 function jbRender(){const b=$('jbBody');if(!b||!JB)return;moStill();
   if(JB.mode==='tale'){jbTaleRender();return}
   const p=jbProf(JB.prof),y=young(),T=jbTales().find(t=>t.professionId===p.id);$('jbTitle').textContent='Meslekler';
@@ -5258,13 +5268,14 @@ function jbRender(){const b=$('jbBody');if(!b||!JB)return;moStill();
 function jbPick(id){const p=jbProf(id);JB.prof=p.id;P.jobLast=p.id;P.jobSeen=P.jobSeen||{};P.jobSeen[p.id]=dk();save();SFX.ok();jbRender();
   const bo=$('jbBody').querySelector('[data-jbch="bobo"]');motion(bo,'joy_bounce');setTimeout(()=>motion(bo,'idle_alive'),1600);guide(`I am ${p.enName}!`,`Ben ${p.trName}!`);try{heard(p.enName.replace(/ Bobo$/,'').toLowerCase(),p.trName,'jobs')}catch(e){}}
 function jbTool(){const p=jbProf(JB.prof),bo=$('jbBody').querySelector('[data-jbch="bobo"]');SFX.pop();motion(bo,'tool_action');clearTimeout(bo._mt);bo._mt=setTimeout(()=>motion(bo,'idle_alive'),1600);jbBubble(bo,p.phraseTr);guide(p.phraseEn,p.phraseTr)}
-function jbHot(b){const W=jbWs(b.closest('.jb-stage').dataset.ws),h=W.hotspots.find(x=>x.id===b.dataset.jbhs);if(!h)return;SFX.pop();b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop','found');
-  const ch=$('jbBody').querySelectorAll('.jb-ch');ch.forEach(c=>{motion(c,'joy_bounce');clearTimeout(c._mt);c._mt=setTimeout(()=>motion(c,c.dataset.idle||'idle_alive'),1600)});
+function jbHot(b){const h=STG_HS[b.dataset.jbhs];if(!h)return;SFX.pop();b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop','found');
+  const ch=b.closest('.jb-stage').querySelectorAll('.jb-ch');ch.forEach(c=>{motion(c,'joy_bounce');clearTimeout(c._mt);c._mt=setTimeout(()=>motion(c,c.dataset.idle||'idle_alive'),1600)});
   jbBubble(b,h.funTr);guide(`Look! ${cap(h.wordEn)}!`,h.funTr);try{heard(h.wordEn,h.wordTr,'jobs',[h.id])}catch(e){}}
 $('jbBody').addEventListener('click',e=>{if(!JB)return;const t=e.target;
   {const k=t.closest('[data-jbp]');if(k){jbPick(k.dataset.jbp);return}}
   if(t.closest('#jbTool')){jbTool();return}
   {const r=t.closest('[data-pj]');if(r){SFX.tap();openPjTale(r.dataset.pj);return}}
+  {const w=t.closest('[data-wdgo]');if(w){SFX.tap();openWorld(w.dataset.wdgo);return}}
   {const h=t.closest('[data-jbhs]');if(h){jbHot(h);return}}
   {const c=t.closest('[data-jbch]');if(c){SFX.pop();tickle(c,e);return}}
   if(JB.mode==='tale')jbTaleClick(e)});
@@ -5274,26 +5285,43 @@ GDEF.jobs={cat:'ing',tr:'Meslekler',en:'Jobs',ic:'bear',nw:1,scr:1,d:'Bobo kost�
 if(!jbOn()){delete GDEF.jobs;delete GAMES.jobs}else Object.values(AGE).forEach(a=>{if(a.g&&!a.g.includes('jobs'))a.g.splice(a.g.indexOf('garage')+1,0,'jobs')});
 
 // ---- Paket 15: Meslek Maceraları rafı + canlı oynatıcı (4 sahne, mini-eylem, 5–7 yaşta 2 komik seçim) ----
-function jbTales(){return (window.BDS_PROFESSION_TALES_PACK15&&jbOn())?BDS_PROFESSION_TALES_PACK15.PROFESSION_TALES_8:[]}
+// üç hikâye ailesi tek oynatıcıda: job (Paket 15, meslek atölyesi), fest (Paket 18, kukla sahnesi), explore (Paket 21, çiftlik/okyanus/uzay sahnesi)
+function jbTales(){if(!jbOn())return [];const L=[],a=(arr,fam)=>(arr||[]).forEach(t=>L.push(Object.assign({fam},t)));
+  a(window.BDS_PROFESSION_TALES_PACK15&&BDS_PROFESSION_TALES_PACK15.PROFESSION_TALES_8,'job');
+  a(window.BDS_PUPPET_THEATER_PACK18&&BDS_PUPPET_THEATER_PACK18.CARNIVAL_TALES_6,'fest');
+  a(window.BDS_SPACE_EXPLORER_PACK21&&BDS_SPACE_EXPLORER_PACK21.EXPLORER_TALES_6,'explore');return L}
+const PJ_FAM={job:['🧑‍🚒 Meslek Maceraları','Job adventures','#E07A5F'],fest:['🎭 Şenlik Masalları','Carnival tales','#B388D8'],explore:['🔭 Keşif Masalları','Explorer tales','#6BA3BE']};
+function pjCover(t){const u={uid:'pjc'};if(t.fam==='fest')return BDS_PUPPET_THEATER_PACK18.renderCarnivalTaleCoverSvg(t.id,u);if(t.fam==='explore')return BDS_SPACE_EXPLORER_PACK21.renderExplorerTaleCoverSvg(t.id,u);return BDS_PROFESSION_TALES_PACK15.renderTaleIllustrationBadgeSvg(t.id,u)}
+// keşif hikâyesinin sahnesi: aynı diyarın 1. hikâyesi 1. sahnede, 2. hikâyesi 2. sahnede
+function pjRealmScene(t){const L=jbTales().filter(x=>x.fam==='explore'&&x.realm===t.realm),i=Math.max(0,L.findIndex(x=>x.id===t.id))%2,u={uid:'pjs'};
+  if(t.realm==='farm'&&window.BDS_FARM_PACK19){const S=BDS_FARM_PACK19.FARM_SCENES_2[i];return {scene:BDS_FARM_PACK19.renderFarmSceneSvg(S.id,u),hs:S.hotspots}}
+  if(t.realm==='ocean'&&window.BDS_OCEAN_PACK20)return {scene:BDS_OCEAN_PACK20.renderOceanSceneSvg(BDS_OCEAN_PACK20.OCEAN_SCENES_2[i].id,u)};
+  if(window.BDS_SPACE_EXPLORER_PACK21)return {scene:BDS_SPACE_EXPLORER_PACK21.renderSpaceSceneSvg(BDS_SPACE_EXPLORER_PACK21.SPACE_SCENES_2[i].id,u)};return {}}
+function pjStage(t,s){const o={friend:t.coStarFriendId,boboMotion:s.boboMotion,friendMotion:s.friendMotion};
+  if(t.fam==='job')return Object.assign(o,{ws:t.workshopId,prof:t.professionId});
+  if(t.fam==='fest'){const P18=BDS_PUPPET_THEATER_PACK18;return Object.assign(o,{scene:P18.renderPuppetStageSvg(t.backdropId,{uid:'pjp',curtainsOpen:true}),cls:'jb-theater',
+    extra:t.propId?`<div class="jb-prop${JB.acted[JB.pg]?' on':''}" aria-hidden="true">${jbClean(P18.renderStorySurpriseSvg(t.propId,{uid:'pjq'}))}</div>`:''})}
+  return Object.assign(o,pjRealmScene(t))}
+function pjCard(t,done){return `<button class="pt-card pj-card${done[t.id]?' done':''}" data-pj="${t.id}" data-pj-fam="${t.fam}" style="--lc:${t.accent||PJ_FAM[t.fam][2]}" aria-label="${esc(t.titleTr)}"><span class="pj-cv" aria-hidden="true">${jbClean(pjCover(t))}</span><b>${esc(t.titleTr)}</b><small lang="en">${esc(t.titleEn)}</small>${done[t.id]?'<i aria-hidden="true">✓</i>':''}</button>`}
 function renderPjShelf(){const el=$('pjShelf');if(!el)return;const L=jbTales();if(!L.length){el.innerHTML='';return}const done=P.pjDone||{};
-  el.innerHTML=`<h3 class="tsh">🧑‍🚒 Meslek Maceraları<small lang="en">Job adventures</small></h3><div class="tshelf pt-row">${L.map(t=>`<button class="pt-card pj-card${done[t.id]?' done':''}" data-pj="${t.id}" style="--lc:${t.accent}" aria-label="${esc(t.titleTr)}"><span class="pj-cv" aria-hidden="true">${jbClean(BDS_PROFESSION_TALES_PACK15.renderTaleIllustrationBadgeSvg(t.id,{uid:'pjc'}))}</span><b>${esc(t.titleTr)}</b><small lang="en">${esc(t.titleEn)}</small>${done[t.id]?'<i aria-hidden="true">✓</i>':''}</button>`).join('')}</div>`}
+  el.innerHTML=Object.keys(PJ_FAM).map(f=>{const T=L.filter(t=>t.fam===f);return T.length?`<h3 class="tsh">${PJ_FAM[f][0]}<small lang="en">${PJ_FAM[f][1]}</small></h3><div class="tshelf pt-row">${T.map(t=>pjCard(t,done)).join('')}</div>`:''}).join('')}
 $('pjShelf').addEventListener('click',e=>{const b=e.target.closest('[data-pj]');if(!b)return;SFX.tap();openPjTale(b.dataset.pj)});
 {const _rt=RENDER.tales;RENDER.tales=()=>{_rt();try{renderPjShelf()}catch(e){}}}
-function openPjTale(id){if(!jbOn())return;const t=jbTales().find(x=>x.id===id);if(!t)return;JB={mode:'tale',prof:t.professionId,tale:t,pg:0,acted:{},choice:null,uid:(JB&&JB.uid)||0};show('jobs');jbRender()}
+function openPjTale(id){if(!jbOn())return;const t=jbTales().find(x=>x.id===id);if(!t)return;JB={mode:'tale',prof:t.professionId,tale:t,pg:0,acted:{},choice:null,uid:(JB&&JB.uid)||0};show('jobs')}
 function jbPage(){const t=JB.tale,s=t.scenes[JB.pg],y=age()<=4;return {s,en:y?s.age34En:s.age57En,tr:y?s.age34Tr:s.age57Tr}}
 function jbTaleRender(first){const t=JB.tale,{s,en,tr}=jbPage(),y=young(),last=JB.pg>=t.scenes.length-1,ask=last&&!y&&(t.choices||[]).length&&!JB.fin;
   $('jbTitle').textContent=t.titleTr;
-  $('jbBody').innerHTML=`${jbStage({ws:t.workshopId,prof:t.professionId,friend:t.coStarFriendId,boboMotion:s.boboMotion,friendMotion:s.friendMotion})}
+  $('jbBody').innerHTML=`${jbStage(pjStage(t,s))}
     <div class="pt-dots jb-dots">${t.scenes.map((_,i)=>`<i class="${i<JB.pg||JB.fin?'ok':i===JB.pg?'on':''}"></i>`).join('')}</div>
     <div class="jb-text" id="jbText">${JB.fin?`<b lang="en">${esc(JB.fin.en)}</b><span>${esc(JB.fin.tr)}</span>`:`<b lang="en">${esc(en)}</b><span>${esc(tr)}</span>`}</div>
-    ${JB.fin?`<div class="jb-fin"><div><b>${esc(t.valueTr)} yaprağı</b><small>${JB.fin.again?'Bu hikâyenin yaprağı bugün zaten açtı.':'İyilik Ağacına eklendi.'}</small></div><div class="tools"><button class="btn" data-go="values">🌳 Ağaca bak</button><button class="btn" data-go="tales">📚 Başka masal</button><button class="btn" data-jbp="${t.professionId}">🎭 Atölyede oyna</button></div></div>`:
+    ${JB.fin?`<div class="jb-fin"><div><b>${esc(t.valueTr)} yaprağı</b><small>${JB.fin.again?'Bu hikâyenin yaprağı bugün zaten açtı.':'İyilik Ağacına eklendi.'}</small></div><div class="tools"><button class="btn" data-go="values">🌳 Ağaca bak</button><button class="btn" data-go="tales">📚 Başka masal</button>${t.fam==='job'?`<button class="btn" data-jbp="${t.professionId}">🎭 Atölyede oyna</button>`:`<button class="btn" data-wdgo="${t.fam==='fest'?'theater':t.realm}">${t.fam==='fest'?'🎭 Tiyatroya git':'🔭 Keşfe çık'}</button>`}</div></div>`:
     `<button class="btn jb-act${JB.acted[JB.pg]?' done':''}" id="jbAct">${qBtn('✨',s.interactiveActionTr)}</button>
-    ${ask?`<div class="pt-choices jb-cho"><p class="small">Sence ne yapalım?</p>${t.choices.map(c=>`<button class="pt-cho${JB.choice===c.id?' sel':''}" data-jbc="${c.id}"><b>${esc(c.labelTr)}</b><small lang="en">${esc(c.labelEn)}</small></button>`).join('')}</div>`:''}
+    ${ask?`<div class="pt-choices jb-cho"><p class="small">Sence ne yapalım?</p>${t.choices.map(c=>`<button class="pt-cho${JB.choice===c.id?' sel':''}" data-jbc="${c.id}"><b>${esc(c.labelTr)}</b>${c.labelEn?`<small lang="en">${esc(c.labelEn)}</small>`:''}</button>`).join('')}</div>`:''}
     <div class="jb-nav"><button class="round" id="jbSay" aria-label="Tekrar dinle">${uiIc('sound')||'🔊'}</button><button class="btn jb-next" id="jbNext" aria-label="${last?'Hikâyeyi bitir':'İleri'}"${ask&&!JB.choice?' disabled':''}>${qBtn(last?'✅':'➡️',last?'Hikâyeyi bitir':'İleri')}</button></div>`}`;
   if(JB.fin)return;
   if(first!==false)guide(en,tr)}
 function jbTaleClick(e){const t=e.target;
-  if(t.closest('#jbAct')){const {s}=jbPage();JB.acted[JB.pg]=1;SFX.ok();t.closest('#jbAct').classList.add('done');const m=JB.pg%2?'giggle_wiggle':'joy_bounce';
+  if(t.closest('#jbAct')){const {s}=jbPage();JB.acted[JB.pg]=1;SFX.ok();t.closest('#jbAct').classList.add('done');{const pr=$('jbBody').querySelector('.jb-prop');if(pr)pr.classList.add('on')}const m=JB.pg%2?'giggle_wiggle':'joy_bounce';
     $('jbBody').querySelectorAll('.jb-ch').forEach(c=>{motion(c,m);clearTimeout(c._mt);c._mt=setTimeout(()=>motion(c,c.dataset.idle||'idle_alive'),1600)});
     jbBubble($('jbBody').querySelector('[data-jbch="bobo"]'),s.funnyTwistTr);guide('Wow!',s.funnyTwistTr);return}
   {const c=t.closest('[data-jbc]');if(c){const ch=JB.tale.choices.find(x=>x.id===c.dataset.jbc);JB.choice=ch.id;SFX.ok();$('jbBody').querySelectorAll('[data-jbc]').forEach(x=>x.classList.toggle('sel',x===c));$('jbNext').disabled=false;
@@ -5304,5 +5332,157 @@ function jbTaleFinish(){const t=JB.tale;P.pjDone=P.pjDone||{};const again=P.pjDo
   if(!again)vtAdd('leaf','','tale',`${t.valueTr} · ${t.titleTr}`);try{dayDo('story')}catch(e){}save();
   JB.fin={en:'The end! What a happy team!',tr:'Masal bitti! Ne neşeli bir ekip!',again};jbTaleRender(false);SFX.ok();
   $('jbBody').querySelectorAll('.jb-ch').forEach(c=>{motion(c,'clap_dance');c.dataset.idle='clap_dance'});say(JB.fin.en)}
+
+
+// =============== Paket 16–21: Dünya ekranları (Orman Müzik Grubu, Neşeli Mutfak, Kukla Tiyatrosu, Güneşli Çiftlik, Okyanus Altı, Uzay Yolculuğu) ===============
+// Hepsi aynı #world ekranında: 16:9 paket sahnesi + Paket 14 rig'li karakterler (gıdıklanır) + altta büyük resimli düğmeler.
+// Paketlerin Web Audio tınıları app.js'in tek AudioContext'ini kullanır ve ses kapalıyken çalmaz (BDS_SES; tools/kod-paket-cevir.mjs).
+window.BDS_SES={on:()=>!!sfxOn,ctx:()=>actx()};
+const WD_DEF={band:['BDS_MUSIC_BAND_PACK16','Orman Müzik Grubu','Forest band','bear'],kitchen:['BDS_KITCHEN_PACK17','Neşeli Mutfak','Happy kitchen','cake'],
+  theater:['BDS_PUPPET_THEATER_PACK18','Kukla Tiyatrosu','Puppet theater','balloon'],farm:['BDS_FARM_PACK19','Güneşli Çiftlik','Sunny farm','sheep'],
+  ocean:['BDS_OCEAN_PACK20','Okyanus Altı','Under the sea','fish'],space:['BDS_SPACE_EXPLORER_PACK21','Uzay Yolculuğu','Space trip','sun']};
+const WD_GDESC={band:'8 enstrüman, "Bu kimin sesi?"',kitchen:'Malzeme seç, pişir, dostlarına ikram et',theater:'Perdeyi aç, masal çarkını çevir, sen anlat',farm:'Hayvanları sev, besle, sesini dinle',ocean:'Deniz canlıları ve 6 gizli hazine',space:'8 gezegen, roket ve ay arabası'};
+let WD=null;
+const wdPk=k=>window[WD_DEF[k][0]];
+const wdOn=k=>!!(wdPk(k)&&mo14());
+const wdFrN=id=>(FR_NAME[id]||[id,id]);
+function wdSvg(sv,cls){return `<span class="${cls||'wd-i'}" aria-hidden="true">${jbClean(sv)}</span>`}
+function wdBtn(attr,sv,tr,en,on){return `<button class="wd-b${on?' on':''}" ${attr} aria-label="${esc(tr)}">${wdSvg(sv)}<b>${esc(tr)}</b>${en?`<small lang="en">${esc(en)}</small>`:''}</button>`}
+function wdAnim(el,m,ms){if(!el)return;clearTimeout(el._mt);if(el.querySelector('[data-rig]')){motion(el,m);el._mt=setTimeout(()=>motion(el,el.dataset.idle||'idle_alive'),ms||1600);return}
+  if(moStill())return;MO_IDS.forEach(x=>el.classList.remove('bds-fx-'+x));void el.getBoundingClientRect();el.classList.add('bds-fx-'+m);el._mt=setTimeout(()=>el.classList.remove('bds-fx-'+m),ms||1600)}
+function wdChars(m){document.querySelectorAll('#wdBody .jb-ch').forEach(c=>wdAnim(c,m))}
+function wdHearts(host,ch){const st=$('wdBody').querySelector('.jb-stage');if(!st||moStill())return;const r=(host||st).getBoundingClientRect(),s=st.getBoundingClientRect();
+  for(let i=0;i<5;i++){const d=document.createElement('span');d.className='wd-heart';d.textContent=ch||'♥';d.style.left=((r.left-s.left+r.width*(.2+.15*i))/s.width*100).toFixed(1)+'%';d.style.top=((r.top-s.top+r.height*.2)/s.height*100).toFixed(1)+'%';d.style.animationDelay=(i*.08)+'s';st.appendChild(d);setTimeout(()=>d.remove(),1400)}}
+function wdSay(en,tr){try{guide(en,tr)}catch(e){}}
+function openWorld(k){if(!wdPk(k)&&mo14()){pk2().then(()=>{if(wdPk(k))openWorld(k)});return}if(!wdOn(k))return;WD={k,uid:0};show('world');const d=WD_DEF[k];wdSay(d[2]+'!',d[1])}
+function wdRender(){const b=$('wdBody');if(!b||!WD)return;moStill();$('wdTitle').textContent=WD_DEF[WD.k][1];({band:wdBand,kitchen:wdKitchen,theater:wdTheater,farm:wdFarm,ocean:wdOcean,space:wdSpace})[WD.k](b)}
+function wdTalesRow(filter){const L=jbTales().filter(filter),done=P.pjDone||{};return L.length?`<div class="wd-tales"><h3 class="tsh">📖 Masalları<small lang="en">Stories</small></h3><div class="tshelf pt-row">${L.map(t=>pjCard(t,done)).join('')}</div></div>`:''}
+const wdY=()=>young()?' big':'';
+
+// ---- Paket 16: Orman Müzik Grubu + "Bu Kimin Sesi?" ----
+function wdBand(b){const M=wdPk('band'),calm=isCalm(),S=M.CONCERT_SCENES_2.find(x=>x.mode===(calm?'night':'day'))||M.CONCERT_SCENES_2[0];WD.calm=calm;
+  const chars=S.bandSlots.map(s=>({id:s.charId,x:s.xPercent,y:s.yPercent,w:17,m:calm?'sleepy_yawn':'idle_alive'}));
+  let low;if(WD.quiz){const Q=WD.quiz,c=M.SOUND_QUIZ_CARDS_4[Q.i];
+    low=`<div class="wd-quiz"><div class="jb-text"><b lang="en">${esc(c.clueEn)}</b><span>${esc(c.clueTr)}</span></div>
+      <div class="wd-row${wdY()}" role="group" aria-label="Bu kimin sesi?">${Q.opts.map(id=>{const q=M.SOUND_QUIZ_CARDS_4.find(x=>x.id===id);return wdBtn(`data-qz="${id}"`,M.renderSoundQuizSvg(id,{uid:'qz'+id}),q.trName,q.enName,Q.ok&&id===c.id)}).join('')}</div>
+      <div class="jb-nav"><button class="round" id="wdQAgain" aria-label="Bir daha dinle">${uiIc('sound')||'🔊'}</button>${Q.ok?`<button class="btn jb-next" id="wdQNext">${qBtn(Q.i<M.SOUND_QUIZ_CARDS_4.length-1?'➡️':'🎵',Q.i<M.SOUND_QUIZ_CARDS_4.length-1?'Sıradaki ses':'Konsere dön')}</button>`:''}</div></div>`}
+  else low=`<div class="wd-row${wdY()}" role="group" aria-label="Enstrümanlar">${M.INSTRUMENTS_8.map(i=>wdBtn(`data-inst="${i.id}" style="--ac:${i.accent}"`,M.renderInstrumentSvg(i.id,{uid:'in'+i.id}),i.trName,i.enName)).join('')}</div>
+    <div class="jb-acts"><button class="btn wd-act" id="wdQuiz">${qBtn('🎵','Bu kimin sesi?')}</button></div>`;
+  b.innerHTML=jbStage({scene:M.renderConcertSceneSvg(S.id,{uid:'cs'}),hs:S.hotspots,chars})+low}
+function wdQuizStart(i){const M=wdPk('band'),L=M.SOUND_QUIZ_CARDS_4,c=L[i],n=young()?2:L.length,others=shuf(L.filter(x=>x.id!==c.id)).slice(0,n-1).map(x=>x.id);
+  WD.quiz={i,ok:false,opts:shuf([c.id].concat(others))};wdRender();wdQuizCue()}
+function wdQuizCue(){const M=wdPk('band'),c=M.SOUND_QUIZ_CARDS_4[WD.quiz.i];try{M.playSoundQuizCue(c.id)}catch(e){}setTimeout(()=>{if(WD&&WD.quiz)wdSay(c.clueEn,c.clueTr)},900)}
+function wdBandClick(e){const M=wdPk('band'),t=e.target;
+  {const ib=t.closest('[data-inst]');if(ib){const i=M.INSTRUMENTS_8.find(x=>x.id===ib.dataset.inst);try{M.playInstrumentNote(i.id,{lullaby:WD.calm})}catch(x){}
+    const ch=$('wdBody').querySelector(`[data-jbch="${i.assignedDefault}"]`);wdAnim(ch,WD.calm?'warm_hug':'clap_dance');jbBubble(ch,i.soundWordTr);wdAnim(ib,'joy_bounce',900);
+    setTimeout(()=>{try{say(i.enName)}catch(x){}},450);try{heard(i.enName,i.trName,'band',[i.id])}catch(x){}return}}
+  if(t.closest('#wdQuiz')){SFX.tap();wdQuizStart(0);return}
+  if(t.closest('#wdQAgain')){SFX.tap();wdQuizCue();return}
+  if(t.closest('#wdQNext')){SFX.tap();const n=WD.quiz.i+1;if(n<M.SOUND_QUIZ_CARDS_4.length)wdQuizStart(n);else{WD.quiz=null;wdRender();wdSay('What a concert!','Ne güzel konser!')}return}
+  {const q=t.closest('[data-qz]');if(q&&WD.quiz&&!WD.quiz.ok){const c=M.SOUND_QUIZ_CARDS_4[WD.quiz.i];
+    if(q.dataset.qz===c.id){WD.quiz.ok=true;SFX.ok();wdRender();wdChars('joy_bounce');wdSay(`Yes! The ${c.enName}!`,`Evet! ${c.trName}!`);try{heard(c.enName,c.trName,'band',[c.id])}catch(x){}}
+    else{wdAnim(q,'curious_lean',900);try{M.playSoundQuizCue(c.id)}catch(x){}wdSay('Listen again!','Bir daha dinle!')}return}}}
+
+// ---- Paket 17: Neşeli Mutfak & Piknik ----
+const WD_GUESTS=['pipo','lulu','toto'];
+function wdKitchen(b){const M=wdPk('kitchen');WD.sc=WD.sc||'cozy_kitchen';WD.ing=WD.ing||[];WD.guest=WD.guest||'pipo';const S=M.KITCHEN_SCENES_2.find(x=>x.id===WD.sc);
+  const bowl=WD.ing.map(id=>wdSvg(M.renderIngredientSvg(id,{uid:'bw'+id}),'wd-bw')).join('')+(WD.tool?wdSvg(M.renderKitchenToolSvg(WD.tool,{uid:'bwt'}),'wd-bw wd-bwt'):'');
+  b.innerHTML=jbStage({scene:M.renderKitchenSceneSvg(S.id,{uid:'ks'}),hs:S.hotspots,friend:WD.guest})+
+    `<div class="wd-bowl" aria-live="polite"><span class="wd-bowl-l" aria-hidden="true">🥣</span>${bowl||'<span class="small">Malzeme seç</span>'}</div>
+    <div class="wd-row${wdY()}" role="group" aria-label="Malzemeler">${M.INGREDIENTS_12.map(i=>wdBtn(`data-ing="${i.id}"`,M.renderIngredientSvg(i.id,{uid:'ig'+i.id}),i.trName,i.enName,WD.ing.includes(i.id))).join('')}</div>
+    <div class="wd-row wd-tools${wdY()}" role="group" aria-label="Mutfak aletleri">${M.KITCHEN_TOOLS_4.map(t=>wdBtn(`data-ktool="${t.id}"`,M.renderKitchenToolSvg(t.id,{uid:'kt'+t.id}),t.trName,t.enName,WD.tool===t.id)).join('')}</div>
+    <div class="jb-acts"><button class="btn wd-act" id="wdServe"${WD.ing.length?'':' disabled'}>${qBtn('🍽️',wdFrN(WD.guest)[0]+' tadına baksın')}</button><button class="btn wd-act" id="wdScene">${WD.sc==='cozy_kitchen'?qBtn('🧺','Pikniğe çık'):qBtn('🏠','Mutfağa dön')}</button></div>`}
+function wdKitchenClick(e){const M=wdPk('kitchen'),t=e.target;
+  {const ib=t.closest('[data-ing]');if(ib){const i=M.INGREDIENTS_12.find(x=>x.id===ib.dataset.ing),k=WD.ing.indexOf(i.id);SFX.pop();
+    if(k>=0)WD.ing.splice(k,1);else{WD.ing.push(i.id);if(WD.ing.length>3)WD.ing.shift();wdSay(`${i.enName}! ${i.wordEn}!`,`${i.trName}, ${i.wordTr.toLocaleLowerCase('tr')}!`);try{heard(i.enName,i.trName,'kitchen',[i.id])}catch(x){}}
+    wdRender();return}}
+  {const tb=t.closest('[data-ktool]');if(tb){const k=M.KITCHEN_TOOLS_4.find(x=>x.id===tb.dataset.ktool);WD.tool=k.id;SFX.pop();wdRender();wdAnim($('wdBody').querySelector('[data-jbch="bobo"]'),'tool_action');wdSay(k.verbEn,k.verbTr);return}}
+  if(t.closest('#wdServe')){if(!WD.ing.length)return;const r=M.evaluateRecipeTaste(WD.ing.slice(),WD.tool||'mixing_bowl'),g=$('wdBody').querySelector(`[data-jbch="${WD.guest}"]`);SFX.ok();
+    wdAnim(g,r.motion,2200);jbBubble(g,r.replyTr);if(r.particle==='hearts')wdHearts(g,'♥');wdSay(r.replyEn,r.replyTr);
+    P.kitchenN=(P.kitchenN||0)+1;save();WD.ing=[];WD.tool=null;const gi=WD_GUESTS.indexOf(WD.guest);setTimeout(()=>{if(!WD||WD.k!=='kitchen'||scr!=='world')return;WD.guest=WD_GUESTS[(gi+1)%3];wdRender()},2600);
+    $('wdBody').querySelector('.wd-bowl').innerHTML='<span class="wd-bowl-l" aria-hidden="true">🥣</span><span class="small">Afiyet olsun!</span>';$('wdServe').disabled=true;return}
+  if(t.closest('#wdScene')){SFX.tap();WD.sc=WD.sc==='cozy_kitchen'?'garden_picnic':'cozy_kitchen';wdRender();const S=M.KITCHEN_SCENES_2.find(x=>x.id===WD.sc);wdSay(S.enName,S.trName);return}}
+
+// ---- Paket 18: Kadife Kukla Tiyatrosu + Masal Çarkı (Kim? Nerede? Sürpriz ne?) ----
+function wdTheater(b){const M=wdPk('theater');WD.bd=WD.bd||M.THEATER_BACKDROPS_4[0].id;const bd=M.THEATER_BACKDROPS_4.find(x=>x.id===WD.bd),pr=WD.prop&&M.STORY_SURPRISES_6.find(x=>x.id===WD.prop);
+  const extra=WD.open&&pr?`<div class="jb-prop on wd-propst" aria-hidden="true">${jbClean(M.renderStorySurpriseSvg(pr.id,{uid:'tp'}))}</div>`:'';
+  b.innerHTML=jbStage({scene:M.renderPuppetStageSvg(bd.id,{uid:'th',curtainsOpen:!!WD.open}),cls:'jb-theater'+(WD.open?' open':''),noBobo:!WD.open,friend:WD.open?(WD.who||'lulu'):null,extra})+
+    (WD.open?`${WD.spun?`<div class="wd-wheel"><div class="wd-wh"><i aria-hidden="true">👤</i><b>${esc(wdFrN(WD.who)[0])}</b><small>Kim?</small></div><div class="wd-wh"><i aria-hidden="true">🏰</i><b>${esc(bd.trName)}</b><small>Nerede?</small></div><div class="wd-wh">${wdSvg(M.renderStorySurpriseSvg(pr.id,{uid:'tw'}),'wd-whi')}<b>${esc(pr.trName)}</b><small>Sürpriz ne?</small></div></div>
+      <div class="jb-text"><b>${esc(bd.promptTr)}</b><span>Şimdi sen anlat: kim, nerede, ne oldu?</span></div>`:''}
+      <div class="jb-acts"><button class="btn wd-act" id="wdSpin">${qBtn('🎡',WD.spun?'Çarkı yine çevir':'Masal Çarkı')}</button>${WD.spun?`<button class="btn wd-act" id="wdTold">${qBtn('🗣️','Ben anlattım!')}</button>`:''}</div>`
+    :`<div class="jb-acts"><button class="btn wd-act wd-curtain" id="wdCurtain">${qBtn('🎭','Perdeyi aç')}</button></div>`)+
+    wdTalesRow(t=>t.fam==='fest')}
+function wdTheaterClick(e){const M=wdPk('theater'),t=e.target;
+  if(t.closest('#wdCurtain')){SFX.ok();WD.open=true;wdRender();wdChars('joy_bounce');wdSay('The curtain opens!','Perde açılıyor!');return}
+  if(t.closest('#wdSpin')){SFX.flip&&SFX.flip();const who=shuf(WD_GUESTS)[0],bd=shuf(M.THEATER_BACKDROPS_4)[0],pr=shuf(M.STORY_SURPRISES_6)[0];WD.who=who;WD.bd=bd.id;WD.prop=pr.id;WD.spun=true;wdRender();wdChars('curious_lean');
+    wdSay(`${wdFrN(who)[1]}, in the ${bd.enName}. Surprise! ${pr.enName}!`,`${wdFrN(who)[0]}, ${bd.trName}. ${pr.sparkTr}`);try{heard(pr.enName,pr.trName,'theater',[pr.id])}catch(x){}return}
+  if(t.closest('#wdTold')){SFX.win?SFX.win():SFX.ok();wdChars('clap_dance');wdHearts(null,'★');P.toldN=(P.toldN||0)+1;save();wdSay('What a wonderful story!','Ne güzel anlattın! Alkışlar senin için!');return}}
+
+// ---- Paket 19: Güneşli Çiftlik (8 hayvan, 4 bakım aracı; her hayvanın sevdiği bakım) ----
+function wdFarm(b){const M=wdPk('farm');WD.sc=WD.sc||'morning_barn';WD.an=WD.an||M.FARM_ANIMALS_8[0].id;const S=M.FARM_SCENES_2.find(x=>x.id===WD.sc),a=M.FARM_ANIMALS_8.find(x=>x.id===WD.an);
+  const star=`<button class="wd-it wd-star" data-an="${a.id}" style="left:68%;top:60%;width:22%" aria-label="${esc(a.trName)}">${jbClean(M.renderFarmAnimalSvg(a.id,{uid:'fa'}))}</button>`;
+  b.innerHTML=jbStage({scene:M.renderFarmSceneSvg(S.id,{uid:'fs'}),hs:S.hotspots,extra:star})+
+    `<div class="wd-row${wdY()}" role="group" aria-label="Hayvanlar">${M.FARM_ANIMALS_8.map(x=>wdBtn(`data-an="${x.id}"`,M.renderFarmAnimalSvg(x.id,{uid:'fp'+x.id}),x.trName,x.enName,x.id===a.id)).join('')}</div>
+    <div class="wd-row wd-tools${wdY()}" role="group" aria-label="Bakım">${M.FARM_CARE_PROPS_4.map(c=>wdBtn(`data-fcare="${c.id}"`,M.renderFarmCarePropSvg(c.id,{uid:'fc'+c.id}),c.trName,c.enName,WD.hint&&c.id===a.favCare)).join('')}</div>
+    <div class="jb-acts"><button class="btn wd-act" id="wdScene">${WD.sc==='morning_barn'?qBtn('🦆','Ördek göletine git'):qBtn('🏡','Ahıra dön')}</button></div>`+wdTalesRow(t=>t.realm==='farm')}
+function wdFarmClick(e){const M=wdPk('farm'),t=e.target;
+  {const ab=t.closest('[data-an]');if(ab){const a=M.FARM_ANIMALS_8.find(x=>x.id===ab.dataset.an);if(WD.an!==a.id){WD.an=a.id;WD.hint=false;wdRender()}
+    try{M.playFarmAnimalCue(a.id)}catch(x){}const st=$('wdBody').querySelector('.wd-star');wdAnim(st,'joy_bounce',1000);jbBubble(st,a.soundTr);wdSay(`${a.enName}! ${a.soundEn}`,a.factTr);try{heard(a.enName,a.trName,'farm',[a.id])}catch(x){}return}}
+  {const cb=t.closest('[data-fcare]');if(cb){const a=M.FARM_ANIMALS_8.find(x=>x.id===WD.an),c=M.FARM_CARE_PROPS_4.find(x=>x.id===cb.dataset.fcare),st=$('wdBody').querySelector('.wd-star');
+    if(c.id===a.favCare){SFX.ok();WD.hint=false;wdRender();const s2=$('wdBody').querySelector('.wd-star');wdAnim(s2,'joy_bounce',1600);wdHearts(s2,'♥');wdAnim($('wdBody').querySelector('[data-jbch="bobo"]'),'clap_dance');
+      jbBubble(s2,c.verbTr);wdSay(`Yummy! Thank you!`,`${a.trName} çok sevindi!`);P.farmLove=P.farmLove||{};P.farmLove[a.id]=(P.farmLove[a.id]||0)+1;save();try{heard(c.enName,c.trName,'farm',[c.id])}catch(x){}}
+    else{SFX.pop();wdAnim(st,'curious_lean',1200);WD.hint=true;wdSay('Hmm, something else?','Hımm, başka bir şey mi istiyor?');$('wdBody').querySelectorAll('[data-fcare]').forEach(x=>x.classList.toggle('on',x.dataset.fcare===a.favCare))}return}}
+  if(t.closest('#wdScene')){SFX.tap();WD.sc=WD.sc==='morning_barn'?'duck_pond':'morning_barn';wdRender();const S=M.FARM_SCENES_2.find(x=>x.id===WD.sc);wdSay(S.enName,S.trName);return}}
+
+// ---- Paket 20: Okyanus Altı Keşif (8 canlı + 6 gizli hazine; 6/6 kutlama) ----
+const OC_AT=[[16,30],[38,22],[62,30],[84,24],[24,58],[50,52],[74,60],[90,50]],OC_TR=[[8,84],[30,90],[47,80],[64,88],[80,82],[95,72]];
+function wdOcean(b){const M=wdPk('ocean');WD.sc=WD.sc||(isCalm()?'twilight_lagoon':'coral_reef');P.oceanTr=P.oceanTr||[];
+  const cr=M.SEA_CREATURES_8.map((c,i)=>`<button class="wd-it wd-swim" data-sea="${c.id}" style="left:${OC_AT[i][0]}%;top:${OC_AT[i][1]}%;width:13%;animation-delay:${(i*.37).toFixed(2)}s" aria-label="${esc(c.trName)}">${jbClean(M.renderSeaCreatureSvg(c.id,{uid:'sc'+c.id}))}</button>`).join('');
+  const tr=M.OCEAN_TREASURES_6.map((x,i)=>P.oceanTr.includes(x.id)?'':`<button class="wd-it wd-tr" data-otr="${x.id}" style="left:${OC_TR[i][0]}%;top:${OC_TR[i][1]}%;width:9%" aria-label="Gizli hazine">${jbClean(M.renderOceanTreasureSvg(x.id,{uid:'ot'+x.id}))}</button>`).join('');
+  const all=P.oceanTr.length>=M.OCEAN_TREASURES_6.length;
+  b.innerHTML=jbStage({scene:M.renderOceanSceneSvg(WD.sc,{uid:'os'}),noBobo:true,extra:cr+tr})+
+    `<div class="wd-tray" aria-label="Hazine sandığı: ${P.oceanTr.length} / 6"><b class="wd-cnt">${P.oceanTr.length} / 6</b>${M.OCEAN_TREASURES_6.map(x=>P.oceanTr.includes(x.id)?wdSvg(M.renderOceanTreasureSvg(x.id,{uid:'oy'+x.id}),'wd-trs got'):'<span class="wd-trs" aria-hidden="true">?</span>').join('')}</div>
+    <div class="jb-acts">${all?`<button class="btn wd-act" id="wdHide">${qBtn('🫧','Hazineleri yeniden sakla')}</button>`:''}<button class="btn wd-act" id="wdScene">${WD.sc==='coral_reef'?qBtn('🌙','Akşam lagününe yüz'):qBtn('🐠','Mercan resifine dön')}</button></div>`+wdTalesRow(t=>t.realm==='ocean')}
+function wdOceanClick(e){const M=wdPk('ocean'),t=e.target;
+  {const sb=t.closest('[data-sea]');if(sb){const c=M.SEA_CREATURES_8.find(x=>x.id===sb.dataset.sea);try{M.playOceanBubbleCue(c.freqHz)}catch(x){}wdAnim(sb,'joy_bounce',1100);jbBubble(sb,c.factTr);wdSay(`${c.enName}!`,`${c.trName}! ${c.soundTr}`);try{heard(c.enName,c.trName,'ocean',[c.id])}catch(x){}return}}
+  {const tb=t.closest('[data-otr]');if(tb){const x=M.OCEAN_TREASURES_6.find(q=>q.id===tb.dataset.otr);if(!P.oceanTr.includes(x.id))P.oceanTr.push(x.id);save();SFX.ok();try{M.playOceanBubbleCue(660)}catch(q){}
+    const all=P.oceanTr.length>=M.OCEAN_TREASURES_6.length;wdRender();const st=$('wdBody').querySelector('.jb-stage');wdHearts(null,'✦');
+    if(all){wdSay('You found all six treasures!','Altı hazinenin hepsini buldun!');st.classList.add('wd-party');stkGet('golden_star')}else wdSay(`${x.enName}!`,x.funTr);try{heard(x.enName,x.trName,'ocean',[x.id])}catch(q){}return}}
+  if(t.closest('#wdHide')){SFX.tap();P.oceanTr=[];save();wdRender();wdSay('The treasures are hiding again!','Hazineler yeniden saklandı!');return}
+  if(t.closest('#wdScene')){SFX.tap();WD.sc=WD.sc==='coral_reef'?'twilight_lagoon':'coral_reef';wdRender();const S=M.OCEAN_SCENES_2.find(x=>x.id===WD.sc);wdSay(S.enName,S.trName);return}}
+
+// ---- Paket 21: Uzay Yolculuğu (8 gezegen, roket + ay arabası) ----
+const SP_AT=[[12,24],[30,40],[45,18],[60,38],[76,20],[90,40],[22,68],[86,72]];
+function wdSpace(b){const M=wdPk('space');WD.sc=WD.sc||'star_meadow';P.spaceSeen=P.spaceSeen||[];
+  const pl=M.SOLAR_PLANETS_8.map((p,i)=>`<button class="wd-it wd-orb" data-pl="${p.id}" style="left:${SP_AT[i][0]}%;top:${SP_AT[i][1]}%;width:${p.id==='sun'||p.id==='jupiter'?14:11}%;animation-delay:${(i*.5).toFixed(1)}s" aria-label="${esc(p.trName)}">${jbClean(M.renderPlanetSvg(p.id,{uid:'pl'+p.id}))}</button>`).join('');
+  const gear=`<div class="wd-gear wd-rocket" aria-hidden="true">${jbClean(M.renderSpaceGearSvg('star_rocket',{uid:'gr'}))}</div><div class="wd-gear wd-rover" aria-hidden="true">${jbClean(M.renderSpaceGearSvg('moon_rover',{uid:'gv'}))}</div>`;
+  b.innerHTML=jbStage({scene:M.renderSpaceSceneSvg(WD.sc,{uid:'ss'}),chars:[{id:'bobo',x:52,y:80,w:16}],extra:pl+gear})+
+    `<div class="wd-tray"><b class="wd-cnt">🪐 ${P.spaceSeen.length} / 8</b><span class="small">gezegen ziyaret edildi</span></div>
+    <div class="wd-row wd-tools${wdY()}" role="group" aria-label="Uzay araçları">${M.SPACE_GEAR_2.map(g=>wdBtn(`data-gear="${g.id}"`,M.renderSpaceGearSvg(g.id,{uid:'gb'+g.id}),g.trName,g.enName)).join('')}</div>
+    <div class="jb-acts"><button class="btn wd-act" id="wdScene">${WD.sc==='star_meadow'?qBtn('🌕','Ay pikniğine git'):qBtn('✨','Yıldız tarlasına dön')}</button></div>`+wdTalesRow(t=>t.realm==='space')}
+function wdSpaceClick(e){const M=wdPk('space'),t=e.target;
+  {const pb=t.closest('[data-pl]');if(pb){const p=M.SOLAR_PLANETS_8.find(x=>x.id===pb.dataset.pl);try{M.playSpaceChimeCue(p.freqHz)}catch(x){}wdAnim(pb,'joy_bounce',1100);jbBubble(pb,p.factTr);
+    wdAnim($('wdBody').querySelector('[data-jbch="bobo"]'),'curious_lean');wdSay(`${p.enName}!`,`${p.trName}! ${p.factTr}`);try{heard(p.enName,p.trName,'space',[p.id])}catch(x){}
+    if(!P.spaceSeen.includes(p.id)){P.spaceSeen.push(p.id);save();const c=$('wdBody').querySelector('.wd-cnt');if(c)c.textContent=`🪐 ${P.spaceSeen.length} / 8`;if(P.spaceSeen.length===8){stkGet('star_rocket');wdHearts(null,'★')}}return}}
+  {const gb=t.closest('[data-gear]');if(gb){const g=M.SPACE_GEAR_2.find(x=>x.id===gb.dataset.gear),el=$('wdBody').querySelector(g.id==='star_rocket'?'.wd-rocket':'.wd-rover');SFX.ok();try{M.playSpaceChimeCue(g.id==='star_rocket'?392:330)}catch(x){}
+    if(el&&!moStill()){el.classList.remove('go');void el.getBoundingClientRect();el.classList.add('go')}jbBubble(el,g.actionTr);wdChars('joy_bounce');wdSay(g.id==='star_rocket'?'Three, two, one... blast off!':'Bounce, bounce! Moon rover!',g.actionTr);try{heard(g.enName,g.trName,'space',[g.id])}catch(x){}return}}
+  if(t.closest('#wdScene')){SFX.tap();WD.sc=WD.sc==='star_meadow'?'moon_picnic':'star_meadow';wdRender();const S=M.SPACE_SCENES_2.find(x=>x.id===WD.sc);wdSay(S.enName,S.trName);return}}
+
+$('wdBody').addEventListener('click',e=>{if(!WD||!e.target.closest)return;const t=e.target;
+  {const r=t.closest('[data-pj]');if(r){SFX.tap();openPjTale(r.dataset.pj);return}}
+  {const h=t.closest('[data-jbhs]');if(h){jbHot(h);return}}
+  ({band:wdBandClick,kitchen:wdKitchenClick,theater:wdTheaterClick,farm:wdFarmClick,ocean:wdOceanClick,space:wdSpaceClick})[WD.k](e);
+  if(e.defaultPrevented)return;{const c=t.closest('[data-jbch]');if(c&&!t.closest('[data-inst],[data-qz],[data-ing],[data-ktool]')){SFX.pop();tickle(c,e)}}});
+RENDER.world=()=>{if(!WD)show('games');else wdRender()};
+KIDS.push('world');
+function wdRegister(){Object.keys(WD_DEF).forEach(k=>{if(!wdOn(k)||GDEF[k])return;const d=WD_DEF[k];GDEF[k]={cat:'ing',tr:d[1],en:d[2],ic:d[3],nw:1,scr:1,d:WD_GDESC[k]};GAMES[k]=()=>{run=null;runBar();openWorld(k)};
+  Object.values(AGE).forEach(a=>{if(a.g&&!a.g.includes(k)){const j=a.g.indexOf('jobs');a.g.splice(j>=0?j+1:a.g.length,0,k)}})})}
+// Paket 16–21 açılışı yavaşlatmasın diye ayrı dosyada (studio-paketler-2.js): Oyunlar / Masallar / Meslekler ekranına girilince bir kez yüklenir
+let PK2=null;
+function pk2(){if(window.BDS_MUSIC_BAND_PACK16||window.BDS_SPACE_EXPLORER_PACK21)return Promise.resolve();if(PK2)return PK2;
+  PK2=new Promise(res=>{const sc=document.createElement('script');sc.src='studio-paketler-2.js';sc.onload=sc.onerror=()=>res();document.head.appendChild(sc)}).then(()=>{wdRegister();
+    if(scr==='games')renderGames();if(scr==='tales')try{renderPjShelf()}catch(e){}});return PK2}
+wdRegister();
+{const _g=RENDER.games;RENDER.games=()=>{_g();pk2()};const _t=RENDER.tales;RENDER.tales=()=>{_t();pk2()};const _j=RENDER.jobs;RENDER.jobs=()=>{_j();pk2()}}
 
 }

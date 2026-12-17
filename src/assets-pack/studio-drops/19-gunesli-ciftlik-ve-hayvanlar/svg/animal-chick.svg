@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="chick">
+  <defs>
+    <filter id="p19a_chick_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <radialGradient id="p19a_chick_bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF7"/><stop offset="100%" stop-color="#F5E8D3"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p19a_chick_paper)">
+    <path d="M150 20 C228 20 280 72 280 150 C280 228 228 280 150 280 C72 280 20 228 20 150 C20 72 72 20 150 20 Z" fill="url(#p19a_chick_bg)" stroke="#EADBC7" stroke-width="4"/>
+    
+        <path d="M138 78 C144 58 158 60 156 80 M154 80 C166 64 176 74 164 86" fill="none" stroke="#E07A5F" stroke-width="5" stroke-linecap="round"/>
+        <path d="M90 154 C84 102 118 78 150 78 C182 78 216 102 210 154 C204 206 96 206 90 154 Z" fill="#F6DC86" stroke="#3D322C" stroke-width="4.2"/>
+        <path d="M84 148 C62 138 62 172 90 174 M216 148 C238 138 238 172 210 174" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.8"/>
+        <path d="M138 150 L162 150 L150 168 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+        <path d="M132 204 L126 228 M168 204 L174 228" stroke="#E07A5F" stroke-width="6" stroke-linecap="round"/>
+        
+    <circle cx="132" cy="130" r="5.5" fill="#3D322C"/><circle cx="130" cy="128" r="1.8" fill="#FFFDF7"/>
+    <circle cx="168" cy="130" r="5.5" fill="#3D322C"/><circle cx="166" cy="128" r="1.8" fill="#FFFDF7"/>
+    <circle cx="122" cy="140" r="6.5" fill="#EE9A82" opacity="0.45"/>
+    <circle cx="178" cy="140" r="6.5" fill="#EE9A82" opacity="0.45"/>
+    <path d="M141 144 C148 152 156 152 161 144" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+  </g>
+</svg>

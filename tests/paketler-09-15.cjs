@@ -72,7 +72,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
   await p.evaluate(()=>__t.show('journey',{tab:1}));await p.waitForTimeout(700);
   const fr=await p.$('#twIn [data-friend]');if(fr){const r=await fr.boundingBox();await p.mouse.click(r.x+r.width/2,r.y+r.height*.7);await p.waitForTimeout(100);if(!(await fr.evaluate(e=>/bds-fx-/.test(e.className))))fail('kasaba dostu gıdıklanınca kıpırdamadı')}
   // ---- 5) Meslek Maceraları rafı + canlı oynatıcı ----
-  await p.evaluate(()=>__t.show('tales'));await p.waitForTimeout(500);if(await p.locator('#pjShelf [data-pj]').count()!==8)fail('masal rafında 8 meslek hikâyesi yok');
+  await p.evaluate(()=>__t.show('tales'));await p.waitForTimeout(500);if(await p.locator('#pjShelf [data-pj][data-pj-fam="job"]').count()!==8)fail('masal rafında 8 meslek hikâyesi yok');
   if(!(await p.$('#pjShelf [data-pj] .pj-cv svg')))fail('hikâye kapağı yok');
   await clr(p);await p.click('#pjShelf [data-pj="vet_sneezing_pipo"]');await p.waitForTimeout(400);
   v=await p.evaluate(()=>({ws:document.querySelector('.jb-stage').dataset.ws,fr:!!document.querySelector('[data-jbch="pipo"]'),bm:document.querySelector('[data-jbch="bobo"]').dataset.idle,t:document.getElementById('jbText').textContent}));

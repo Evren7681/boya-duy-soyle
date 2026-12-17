@@ -1,0 +1,264 @@
+{
+  "packageCode": "16",
+  "packageName": "Bobo Orman Müzik Grubu",
+  "artBibleCompliant": true,
+  "svgCount": 14,
+  "assets": [
+    {
+      "id": "xylophone",
+      "fileName": "svg/inst-xylophone.svg",
+      "assetSlot": "instrument",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Gökkuşağı Ksilofon",
+      "wordEn": "Rainbow Xylophone",
+      "soundWordTr": "Tın-tın-tın!",
+      "freqHz": 523.25,
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "sugar_drum",
+      "fileName": "svg/inst-sugar-drum.svg",
+      "assetSlot": "instrument",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Şeker Davul",
+      "wordEn": "Sugar Drum",
+      "soundWordTr": "Güm-büm-taka!",
+      "freqHz": 146.83,
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "forest_flute",
+      "fileName": "svg/inst-forest-flute.svg",
+      "assetSlot": "instrument",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Orman Flütü",
+      "wordEn": "Forest Flute",
+      "soundWordTr": "Füü-lü-lü!",
+      "freqHz": 659.25,
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "star_ukulele",
+      "fileName": "svg/inst-star-ukulele.svg",
+      "assetSlot": "instrument",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Yıldız Ukulele",
+      "wordEn": "Star Ukulele",
+      "soundWordTr": "Tıngır-mıngır!",
+      "freqHz": 392,
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "bubble_piano",
+      "fileName": "svg/inst-bubble-piano.svg",
+      "assetSlot": "instrument",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Kabarcık Piyano",
+      "wordEn": "Bubble Piano",
+      "soundWordTr": "Do-Re-Mi!",
+      "freqHz": 440,
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "bell_tambourine",
+      "fileName": "svg/inst-bell-tambourine.svg",
+      "assetSlot": "instrument",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Zilli Tef",
+      "wordEn": "Bell Tambourine",
+      "soundWordTr": "Şıngır-şıngır!",
+      "freqHz": 880,
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "puff_accordion",
+      "fileName": "svg/inst-puff-accordion.svg",
+      "assetSlot": "instrument",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Puf Akordeon",
+      "wordEn": "Puff Accordion",
+      "soundWordTr": "Vuu-vaa-vuu!",
+      "freqHz": 329.63,
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "berry_maracas",
+      "fileName": "svg/inst-berry-maracas.svg",
+      "assetSlot": "instrument",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Çilek Marakas",
+      "wordEn": "Berry Maracas",
+      "soundWordTr": "Çıkı-çıkı-çak!",
+      "freqHz": 740,
+      "pivot": {
+        "x": 150,
+        "y": 150
+      }
+    },
+    {
+      "id": "day_meadow",
+      "fileName": "svg/concert-day-meadow.svg",
+      "assetSlot": "concert_stage",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "mode": "day",
+      "hotspots": [
+        {
+          "id": "bunting",
+          "xPercent": 50,
+          "yPercent": 16,
+          "wordTr": "Şenlik Bayrakları",
+          "wordEn": "Festival Bunting",
+          "funTr": "Bayraklar müzikle dalgalandı!"
+        },
+        {
+          "id": "sun_smile",
+          "xPercent": 14,
+          "yPercent": 18,
+          "wordTr": "Gülümseyen Güneş",
+          "wordEn": "Smiling Sun",
+          "funTr": "Güneş alkış tutuyor!"
+        }
+      ],
+      "bandSlots": [
+        {
+          "charId": "bobo",
+          "xPercent": 18,
+          "yPercent": 52
+        },
+        {
+          "charId": "pipo",
+          "xPercent": 40,
+          "yPercent": 54
+        },
+        {
+          "charId": "lulu",
+          "xPercent": 62,
+          "yPercent": 52
+        },
+        {
+          "charId": "toto",
+          "xPercent": 82,
+          "yPercent": 55
+        }
+      ]
+    },
+    {
+      "id": "night_lullaby",
+      "fileName": "svg/concert-night-lullaby.svg",
+      "assetSlot": "concert_stage",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "mode": "night",
+      "hotspots": [
+        {
+          "id": "moon_cradle",
+          "xPercent": 84,
+          "yPercent": 18,
+          "wordTr": "Hilal Ay",
+          "wordEn": "Crescent Moon",
+          "funTr": "Ay dede yumuşak bir ninni fısıldıyor."
+        },
+        {
+          "id": "fireflies",
+          "xPercent": 26,
+          "yPercent": 28,
+          "wordTr": "Ateşböcekleri",
+          "wordEn": "Fireflies",
+          "funTr": "Ateşböcekleri ritimle parıldadı!"
+        }
+      ],
+      "bandSlots": [
+        {
+          "charId": "bobo",
+          "xPercent": 18,
+          "yPercent": 52
+        },
+        {
+          "charId": "pipo",
+          "xPercent": 40,
+          "yPercent": 54
+        },
+        {
+          "charId": "lulu",
+          "xPercent": 62,
+          "yPercent": 52
+        },
+        {
+          "charId": "toto",
+          "xPercent": 82,
+          "yPercent": 55
+        }
+      ]
+    },
+    {
+      "id": "songbird",
+      "fileName": "svg/quiz-songbird.svg",
+      "assetSlot": "sound_quiz_card",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Öten Saka Kuşu",
+      "wordEn": "Forest Songbird",
+      "clueTr": "Cik-cik-ciik! Sabah ağacın dalından kim şarkı söylüyor?"
+    },
+    {
+      "id": "frog_croak",
+      "fileName": "svg/quiz-frog-croak.svg",
+      "assetSlot": "sound_quiz_card",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Gölet Kurbağası",
+      "wordEn": "Pond Frog",
+      "clueTr": "Vırak-vırak! Nilüfer yaprağının üstünde kim zıplıyor?"
+    },
+    {
+      "id": "raindrops",
+      "fileName": "svg/quiz-raindrops.svg",
+      "assetSlot": "sound_quiz_card",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Şıp Şıp Yağmur",
+      "wordEn": "Gentle Raindrops",
+      "clueTr": "Şıp-şıp-şıp! Yapraklara yumuşacık dokunan kim?"
+    },
+    {
+      "id": "wind_chime",
+      "fileName": "svg/quiz-wind-chime.svg",
+      "assetSlot": "sound_quiz_card",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "wordTr": "Rüzgâr Çanı",
+      "wordEn": "Wind Chime",
+      "clueTr": "Çın-çın-çın! Esinti gelince kim tatlı tatlı çınlar?"
+    }
+  ]
+}

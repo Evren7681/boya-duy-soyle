@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Paket 21 — Uzay Yolculuğu & 6 Keşif Hikâyesi — Önizleme</title>
+<style>
+  :root { --bg:#FFFDF7; --card:#FFFFFF; --ink:#3D322C; --muted:#7A6A5F; --line:#EADBC7; }
+  body.night { --bg:#2B253A; --card:#3A324D; --ink:#F6F0E6; --muted:#C9BCDD; --line:#574B73; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); padding:24px; transition:background .25s,color .25s; }
+  .wrap { max-width:1160px; margin:0 auto; }
+  body.mobile .wrap { max-width:390px; border:3px solid var(--line); border-radius:28px; padding:16px; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:2px solid var(--line); padding-bottom:16px; margin-bottom:20px; }
+  h1 { margin:0; font-size:20px; }
+  p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+  .btns { display:flex; gap:8px; }
+  button { border:2px solid var(--line); background:var(--card); color:var(--ink); padding:8px 14px; border-radius:12px; font-weight:600; cursor:pointer; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:18px; overflow:hidden; }
+  .stage { aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; padding:12px; background:rgba(242,204,143,.12); }
+  .stage.wide { aspect-ratio:16/9; padding:0; }
+  .stage img { width:100%; height:100%; object-fit:contain; display:block; }
+  .meta { padding:10px 12px; display:flex; flex-direction:column; gap:2px; font-size:12px; }
+  .meta span { color:var(--muted); font-size:11px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>Paket 21 — Uzay Yolculuğu & 6 Keşif Hikâyesi</h1><p>8 Gezegen + 2 Uzay Sahnesi + 2 Uzay Aracı + 6 Yeni Hikâye Kapağı (18 SVG)</p></div>
+    <div class="btns">
+      <button onclick="document.body.classList.toggle('night')">Gündüz / Akşam</button>
+      <button onclick="document.body.classList.toggle('mobile')">390px Mobil</button>
+    </div>
+  </header>
+  <main class="grid">
+    <article class="card">
+      <div class="stage "><img src="./svg/planet-sun.svg" alt="Sıcacık Güneş" loading="lazy"/></div>
+      <div class="meta"><strong>Sıcacık Güneş</strong><span>Warm Sun</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/planet-earth.svg" alt="Mavi Yuvamız Dünya" loading="lazy"/></div>
+      <div class="meta"><strong>Mavi Yuvamız Dünya</strong><span>Blue Earth</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/planet-moon.svg" alt="Ay Dede" loading="lazy"/></div>
+      <div class="meta"><strong>Ay Dede</strong><span>Cozy Moon</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/planet-mars.svg" alt="Kızıl Mars" loading="lazy"/></div>
+      <div class="meta"><strong>Kızıl Mars</strong><span>Red Mars</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/planet-saturn.svg" alt="Halkalı Satürn" loading="lazy"/></div>
+      <div class="meta"><strong>Halkalı Satürn</strong><span>Ringed Saturn</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/planet-jupiter.svg" alt="Dev Jüpiter" loading="lazy"/></div>
+      <div class="meta"><strong>Dev Jüpiter</strong><span>Giant Jupiter</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/planet-neptune.svg" alt="Mavi Neptün" loading="lazy"/></div>
+      <div class="meta"><strong>Mavi Neptün</strong><span>Blue Neptune</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/planet-comet.svg" alt="Dilek Yıldızı" loading="lazy"/></div>
+      <div class="meta"><strong>Dilek Yıldızı</strong><span>Wish Comet</span></div>
+    </article>
+    <article class="card">
+      <div class="stage wide"><img src="./svg/space-star-meadow.svg" alt="Yıldız Tarlası & Yörüngeler" loading="lazy"/></div>
+      <div class="meta"><strong>Yıldız Tarlası & Yörüngeler</strong><span>Starlight Orbits (16:9)</span></div>
+    </article>
+    <article class="card">
+      <div class="stage wide"><img src="./svg/space-moon-picnic.svg" alt="Ay Yüzeyinde Zıplama" loading="lazy"/></div>
+      <div class="meta"><strong>Ay Yüzeyinde Zıplama</strong><span>Moon Bounce Picnic (16:9)</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/gear-star-rocket.svg" alt="Yıldız Roketi" loading="lazy"/></div>
+      <div class="meta"><strong>Yıldız Roketi</strong><span>3-2-1 Fırlat! · Star Rocket</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/gear-moon-rover.svg" alt="Puf Ay Arabası" loading="lazy"/></div>
+      <div class="meta"><strong>Puf Ay Arabası</strong><span>Zıp-zıp Sür! · Moon Rover</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/cover-farm-counting-sheep.svg" alt="Zıplayan Puf Koyunların Dansı" loading="lazy"/></div>
+      <div class="meta"><strong>Zıplayan Puf Koyunların Dansı</strong><span>Koyunlar çitin üstünden atlarken Pipo’yla komik bir ritim tuttu!</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/cover-farm-duck-parade.svg" alt="Şapkalı Ördeklerin Gölet Geçidi" loading="lazy"/></div>
+      <div class="meta"><strong>Şapkalı Ördeklerin Gölet Geçidi</strong><span>Nilüfer yaprağını şapka yapan ördekler Toto’yla yarıştı!</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/cover-ocean-giggle-whale.svg" alt="Köpük Üfleyen Şakacı Balina" loading="lazy"/></div>
+      <div class="meta"><strong>Köpük Üfleyen Şakacı Balina</strong><span>Mavi balina her güldüğünde gökkuşağı köpükleri yükseldi!</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/cover-ocean-crab-band.svg" alt="Yengeçlerin Kabuk Orkestrası" loading="lazy"/></div>
+      <div class="meta"><strong>Yengeçlerin Kabuk Orkestrası</strong><span>Yana yana yürüyen yengeçler deniz kabuğuyla konser verdi!</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/cover-space-saturn-hula.svg" alt="Satürn’ün Hulahop Halkası" loading="lazy"/></div>
+      <div class="meta"><strong>Satürn’ün Hulahop Halkası</strong><span>Yıldız roketiyle uçan Bobo, Satürn’le hulahop çevirdi!</span></div>
+    </article>
+    <article class="card">
+      <div class="stage "><img src="./svg/cover-space-moon-cheese.svg" alt="Ay Dede’nin Sütlü Kurabiyesi" loading="lazy"/></div>
+      <div class="meta"><strong>Ay Dede’nin Sütlü Kurabiyesi</strong><span>Ay yüzeyinde zıplayan Bobo ve Lulu, Ay Dede’yle piknik yaptı!</span></div>
+    </article></main>
+</div>
+</body>
+</html>

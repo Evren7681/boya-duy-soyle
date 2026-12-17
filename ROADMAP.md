@@ -48,6 +48,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - `.61`: Büyük parmaklar (3–4 yaşta 96 px).
 - `.62`: Sprint 1 "Sağlam temel": hak katmanı, görsel yuva kaydı, 3–4 yaş boyama araçları, garaj bakım zinciri, Gölge Parmak, Eserin Yolculuğu.
 - 2026-12-17: kalıcı hafıza (CLAUDE.md, HANDOFF.md, ROADMAP.md).
+- `.68`: stüdyo paketleri 16–21: tek dünya ekranında Orman Müzik Grubu + Bu Kimin Sesi?, Neşeli Mutfak, Kukla Tiyatrosu + Masal Çarkı, Güneşli Çiftlik, Okyanus Altı (6 hazine), Uzay Yolculuğu; 6 şenlik + 6 keşif hikâyesi (toplam 20 canlı hikâye); paket sesleri uygulamanın ses ayarına bağlı; 16–21 gecikmeli yüklenir.
 - `.67`: stüdyo paketleri 09–15: 12 organik şablon + Bobo Renk Zarı, Teraryum 2.0 (gündüz/akşam, 3 bakım aracı), duygu hava madalyonları, sofra kart çerçevesi, kitap ikonları, 24 çıkartmalı pano + Resimli Sözlük (masal noktalarından), açılış sahnesi + yaş kartları + kapı çerçevesi + uygulama ikonu (PWA/Android), Meslekler ekranı (8 kostüm, 4 atölye), karakter hareket kiti + gıdıklama, 8 meslek hikâyesi.
 - `.66`: Sprint 4: kuaför bakım zinciri + saç boyama (`bakim.js`), pistte gerçek yol, `studio-baglar.js`, ilk 15 saniye kartları + Aile paketi sayfası, Dostların Görevi, mevsim boyaması.
 - `.65`: stüdyo kod paketleri 02–08 (4 atmosferli kasaba, macera/uyku sahneleri + Dim-to-Sleep, Terzi Bobo 5 yuva, garaj 3 aşama + köprülü pist, büyüyen ağaç, nefes sahnesi, hatıra çerçeveleri, mevsim katmanı, Pipo/Lulu/Toto).

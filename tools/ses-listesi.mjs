@@ -156,7 +156,7 @@ SRC = 'bobo';
   if (m) for (const id of Object.values(vm.runInNewContext('(' + m[1] + ')'))) { const p = PICx.find(x => x.id === id); if (!p) continue;
     both(`Let's paint a ${p.en}!`.replace(/a ([aeiou])/i, 'an $1'), `Bir ${p.tr} boyayalım mı?`); both(`My ${p.en}!`, `Benim ${p.tr} resmim!`); } }
 // Stüdyo kod paketleri (studio-paketler.js): kasaba durakları ve sırları, masal sahnesi noktaları, pist, mevsim noktası; dostların cümleleri app.js'te
-{ const c = { window: {}, console }; vm.createContext(c); try { vm.runInContext(fs.readFileSync(path.join(ROOT, 'studio-paketler.js'), 'utf8'), c); } catch (e) {}
+{ const c = { window: {}, console }; vm.createContext(c); for (const f of ['studio-paketler.js', 'studio-paketler-2.js']) try { vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), c); } catch (e) {}
   const W = c.window, cap1 = x => String(x || '').charAt(0).toLocaleUpperCase('tr') + String(x || '').slice(1), an = x => x.replace(/A ([aeiou])/i, 'An $1');
   if (W.BDS_TOWN_PACK02) { for (const st of W.BDS_TOWN_PACK02.TOWN_STOPS_6) { both(st.enName, st.trName); both(st.lineEn, st.lineTr); }
     for (const z of W.BDS_TOWN_PACK02.TOWN_SECRETS_5) both(an(`Look! A ${z.wordEn}!`), z.reactionTr); }
@@ -173,6 +173,15 @@ SRC = 'bobo';
   if (W.BDS_MOTION_PACK14) for (const t of W.BDS_MOTION_PACK14.TICKLE_REACTIONS_4) both(t.reactionEn, t.reactionTr);
   if (W.BDS_PROFESSION_TALES_PACK15) for (const t of W.BDS_PROFESSION_TALES_PACK15.PROFESSION_TALES_8) { for (const sc of t.scenes) { both(sc.age34En, sc.age34Tr); both(sc.age57En, sc.age57Tr); both('Wow!', sc.funnyTwistTr); }
     for (const c of t.choices || []) both(c.replyEn, c.replyTr); }
+  // Paket 16–21: müzik grubu + ses kartları, mutfak, kukla tiyatrosu, çiftlik, okyanus, uzay; şenlik ve keşif hikâyeleri
+  { const tale = t => { for (const sc of t.scenes) { both(sc.age34En, sc.age34Tr); both(sc.age57En, sc.age57Tr); both('Wow!', sc.funnyTwistTr); } for (const c of t.choices || []) both(c.replyEn, c.replyTr); };
+    const P16 = W.BDS_MUSIC_BAND_PACK16; if (P16) { for (const i of P16.INSTRUMENTS_8) { add('en', i.enName); add('tr', i.soundWordTr); } for (const c of P16.SOUND_QUIZ_CARDS_4) { both(c.clueEn, c.clueTr); both(`Yes! The ${c.enName}!`, `Evet! ${c.trName}!`); } for (const sc of P16.CONCERT_SCENES_2) for (const h of sc.hotspots || []) both(`Look! ${cap1(h.wordEn)}!`, h.funTr); }
+    const P17 = W.BDS_KITCHEN_PACK17; if (P17) { for (const i of P17.INGREDIENTS_12) both(`${i.enName}! ${i.wordEn}!`, `${i.trName}, ${i.wordTr.toLocaleLowerCase('tr')}!`); for (const t of P17.KITCHEN_TOOLS_4) both(t.verbEn, t.verbTr); for (const r of P17.TASTE_REACTIONS_4) both(r.replyEn, r.replyTr); for (const sc of P17.KITCHEN_SCENES_2) { both(sc.enName, sc.trName); for (const h of sc.hotspots || []) both(`Look! ${cap1(h.wordEn)}!`, h.funTr); } }
+    const P18 = W.BDS_PUPPET_THEATER_PACK18; if (P18) { for (const x of P18.STORY_SURPRISES_6) add('tr', x.sparkTr); for (const x of P18.THEATER_BACKDROPS_4) add('tr', x.promptTr); P18.CARNIVAL_TALES_6.forEach(tale); }
+    const P19 = W.BDS_FARM_PACK19; if (P19) { for (const a of P19.FARM_ANIMALS_8) both(`${a.enName}! ${a.soundEn}`, a.factTr); for (const sc of P19.FARM_SCENES_2) { both(sc.enName, sc.trName); for (const h of sc.hotspots || []) both(`Look! ${cap1(h.wordEn)}!`, h.funTr); } }
+    const P20 = W.BDS_OCEAN_PACK20; if (P20) { for (const c of P20.SEA_CREATURES_8) both(`${c.enName}!`, `${c.trName}! ${c.soundTr}`); for (const x of P20.OCEAN_TREASURES_6) both(`${x.enName}!`, x.funTr); for (const sc of P20.OCEAN_SCENES_2) both(sc.enName, sc.trName); }
+    const P21 = W.BDS_SPACE_EXPLORER_PACK21; if (P21) { for (const x of P21.SOLAR_PLANETS_8) both(`${x.enName}!`, `${x.trName}! ${x.factTr}`); for (const sc of P21.SPACE_SCENES_2) both(sc.enName, sc.trName); P21.EXPLORER_TALES_6.forEach(tale); }
+    for (const [en, tr] of [['Forest band!', 'Orman Müzik Grubu'], ['Happy kitchen!', 'Neşeli Mutfak'], ['Puppet theater!', 'Kukla Tiyatrosu'], ['Sunny farm!', 'Güneşli Çiftlik'], ['Under the sea!', 'Okyanus Altı'], ['Space trip!', 'Uzay Yolculuğu']]) both(en, tr); }
   { const b = { window: {} }; vm.createContext(b); vm.runInContext(fs.readFileSync(path.join(ROOT, 'studio-baglar.js'), 'utf8'), b);
     for (const o of [b.window.StudioBag.FRIEND_LINES, b.window.StudioBag.FRIEND_SLEEP]) for (const v of Object.values(o)) for (const pr of (Array.isArray(v[0]) ? v : [v])) both(pr[0], pr[1]); } }
 // Paket 3 + 4 (paket.js): etkileşimli masallar, uyku ritüeli, duygu pusulası, nefes balonu, karalama gökkuşağı
