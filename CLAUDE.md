@@ -62,6 +62,14 @@ Yeni özellik = yeni `tests/<ad>.cjs` + `package.json` `scripts.test` listesine 
 
 Canlı site: https://billowing-art-1395.evren-zak.workers.dev
 
+## Ortak çalışma (iki Claude hesabı aynı depoda)
+
+- Her oturuma `git pull origin main` ile başla; işe başlamadan son commit'leri (`git log --oneline -10`) ve bu dosyanın
+  "Kaldığımız yer" bölümünü oku.
+- Aynı anda iki oturum aynı sprinti yürütmez. Push reddedilirse `git pull --rebase origin main`, çakışmayı çöz, testleri yeniden çalıştır.
+- Her sprint ya da yayın sonunda bu dosyanın **"Kaldığımız yer"** bölümünü güncelle ve commit'e dahil et:
+  sürüm numarası, ne yapıldı, ne bekliyor, sıradaki adım.
+
 ## Kaldığımız yer (2026-12-17)
 
 - **Canlıda:** `2026-12-17.60`, Sprint 3 "Söyle halkası" (teraryumda "Sen de söyle", uyku öncesi bugünün 3 kelimesi,
