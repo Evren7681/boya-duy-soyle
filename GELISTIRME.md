@@ -1,5 +1,7 @@
 # Geliştirme notu (başka bir araçta / yapay zekâyla devam ederken önce bunu oku)
 
+> Claude Code ile çalışırken çalışma kuralları ve kaldığımız yer: **`CLAUDE.md`**.
+
 **Boya · Duy · Söyle**: 3–7 yaş çocuklar için İngilizce öğreten boyama uygulaması. Çerçeve kullanılmıyor: düz HTML + CSS + JavaScript.
 
 | Bilgi | Değer |
