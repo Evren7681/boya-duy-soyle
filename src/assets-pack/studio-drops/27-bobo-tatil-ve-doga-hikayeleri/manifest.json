@@ -1,0 +1,122 @@
+{
+  "packageCode": "27",
+  "packageId": "27-bobo-tatil-ve-doga-hikayeleri",
+  "title": "Doğa Pasaportu, Uçurtma Şenliği & 6 Yeni Hikâye",
+  "artBibleVersion": "1.0",
+  "svgCount": 16,
+  "talesCount": 6,
+  "module": "nature-passport-and-tales.js",
+  "globalNamespace": "window.BDS_NATURE_PASSPORT_PACK27",
+  "assets": [
+    {
+      "id": "tent_builder",
+      "kind": "explorer_stamp",
+      "fileName": "stamp-tent-builder.svg",
+      "label": "Çadır Kurucusu (Tent Builder)"
+    },
+    {
+      "id": "bird_watcher",
+      "kind": "explorer_stamp",
+      "fileName": "stamp-bird-watcher.svg",
+      "label": "Kuş Gözlemcisi (Bird Watcher)"
+    },
+    {
+      "id": "rainbow_painter",
+      "kind": "explorer_stamp",
+      "fileName": "stamp-rainbow-painter.svg",
+      "label": "Gökkuşağı Ressamı (Rainbow Artist)"
+    },
+    {
+      "id": "color_wizard",
+      "kind": "explorer_stamp",
+      "fileName": "stamp-color-wizard.svg",
+      "label": "Renk Sihirbazı (Color Wizard)"
+    },
+    {
+      "id": "firefly_friend",
+      "kind": "explorer_stamp",
+      "fileName": "stamp-firefly-friend.svg",
+      "label": "Ateşböceği Dostu (Firefly Friend)"
+    },
+    {
+      "id": "snow_sculptor",
+      "kind": "explorer_stamp",
+      "fileName": "stamp-snow-sculptor.svg",
+      "label": "Kar Heykeltıraşı (Snow Sculptor)"
+    },
+    {
+      "id": "kite_flyer",
+      "kind": "explorer_stamp",
+      "fileName": "stamp-kite-flyer.svg",
+      "label": "Uçurtma Kaptanı (Kite Captain)"
+    },
+    {
+      "id": "forest_keeper",
+      "kind": "explorer_stamp",
+      "fileName": "stamp-forest-keeper.svg",
+      "label": "Orman Koruyucusu (Forest Keeper)"
+    },
+    {
+      "id": "kite_hill",
+      "kind": "festival_scene",
+      "fileName": "scene-kite-hill.svg",
+      "label": "Rüzgârlı Uçurtma Tepesi (Breezy Kite Hill)",
+      "wide": true
+    },
+    {
+      "id": "passport_desk",
+      "kind": "festival_scene",
+      "fileName": "scene-passport-desk.svg",
+      "label": "Kâşif Pasaportu Masası (Explorer Passport Desk)",
+      "wide": true
+    },
+    {
+      "id": "camp_marshmallow_moon",
+      "kind": "tale_cover",
+      "fileName": "cover-camp-marshmallow-moon.svg",
+      "label": "Ay Işığında Çadır & Marshmallow (Moonlight Tent and Marshmallows)",
+      "stageType": "camp_night",
+      "coStarFriendId": "pipo"
+    },
+    {
+      "id": "camp_firefly_dance",
+      "kind": "tale_cover",
+      "fileName": "cover-camp-firefly-dance.svg",
+      "label": "Ateşböceklerinin Özgürlük Dansı (Dance of the Free Fireflies)",
+      "stageType": "camp_day",
+      "coStarFriendId": "lulu"
+    },
+    {
+      "id": "weather_rain_puddle",
+      "kind": "tale_cover",
+      "fileName": "cover-weather-rain-puddle.svg",
+      "label": "Şemsiyeli Su Birikintisi Zıplaması (Umbrella Puddle Hop)",
+      "stageType": "rainbow",
+      "coStarFriendId": "toto"
+    },
+    {
+      "id": "weather_color_magic",
+      "kind": "tale_cover",
+      "fileName": "cover-weather-color-magic.svg",
+      "label": "Sarı ile Mavi Sarılınca Ne Oldu? (When Yellow Hugged Blue)",
+      "stageType": "passport",
+      "coStarFriendId": "lulu"
+    },
+    {
+      "id": "nature_snow_bunny",
+      "kind": "tale_cover",
+      "fileName": "cover-nature-snow-bunny.svg",
+      "label": "Yumuşacık Kar Tavşanı Heykeli (The Fluffy Snow Bunny)",
+      "stageType": "snow",
+      "coStarFriendId": "pipo"
+    },
+    {
+      "id": "nature_kite_breeze",
+      "kind": "tale_cover",
+      "fileName": "cover-nature-kite-breeze.svg",
+      "label": "Gökkuşağı Uçurtmasının Rüzgâr Macerası (The Rainbow Kite Adventure)",
+      "stageType": "kite",
+      "coStarFriendId": "toto"
+    }
+  ]
+}

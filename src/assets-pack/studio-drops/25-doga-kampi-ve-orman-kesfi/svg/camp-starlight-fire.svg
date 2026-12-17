@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="starlight_fire">
+  <defs>
+    <filter id="p25_sc_starlight_fire_starlight_fire_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <linearGradient id="p25_sc_starlight_fire_starlight_fire_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5C5B8B"/>
+      <stop offset="100%" stop-color="#9C8CC0"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p25_sc_starlight_fire_starlight_fire_paper)">
+    <rect width="1280" height="720" fill="url(#p25_sc_starlight_fire_starlight_fire_sky)"/>
+    <circle cx="1020" cy="130" r="44" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.6"/><circle cx="260" cy="110" r="6" fill="#FFFDF7"/><circle cx="540" cy="90" r="5" fill="#FFFDF7"/><circle cx="780" cy="136" r="6" fill="#F2CC8F"/>
+    <!-- Distant rolling pines -->
+    <path d="M0 420 C340 350 940 350 1280 420 L1280 720 L0 720 Z" fill="#5C8572" stroke="#3D322C" stroke-width="4.2"/>
+    <g fill="#446A5A" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round">
+      <path d="M160 200 L240 390 L80 390 Z"/>
+      <path d="M310 240 L376 394 L244 394 Z"/>
+      <path d="M1080 210 L1164 404 L996 404 Z"/>
+    </g>
+    <!-- Cozy meadow foreground -->
+    <path d="M0 500 C420 462 860 462 1280 500 L1280 720 L0 720 Z" fill="#6E9A84" stroke="#3D322C" stroke-width="4"/>
+  </g>
+</svg>

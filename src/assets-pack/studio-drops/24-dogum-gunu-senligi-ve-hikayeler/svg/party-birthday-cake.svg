@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="birthday_cake">
+  <defs><filter id="p24_it_birthday_cake_birthday_cake_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p24_it_birthday_cake_birthday_cake_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    <path d="M58 134 L182 134 L178 190 C176 198 64 198 62 190 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="4.2"/>
+             <path d="M56 134 C72 152 94 134 112 148 C130 132 152 152 184 134 C178 112 62 112 56 134 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="3.8"/>
+             <path d="M96 86 L106 86 L106 118 L96 118 Z M134 86 L144 86 L144 118 L134 118 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="3"/>
+             <path d="M101 62 C108 72 108 82 101 86 C94 82 94 72 101 62 Z M139 62 C146 72 146 82 139 86 C132 82 132 72 139 62 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.6"/>
+  </g>
+</svg>

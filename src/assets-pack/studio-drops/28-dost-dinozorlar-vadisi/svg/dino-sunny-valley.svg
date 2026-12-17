@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="sunny_valley">
+  <defs>
+    <filter id="p28_sc_sunny_valley_sunny_valley_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <linearGradient id="p28_sc_sunny_valley_sunny_valley_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#BCE2F0"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p28_sc_sunny_valley_sunny_valley_paper)">
+    <rect width="1280" height="720" fill="url(#p28_sc_sunny_valley_sunny_valley_sky)"/>
+    <circle cx="1050" cy="128" r="54" fill="#F2CC8F" stroke="#3D322C" stroke-width="4"/>
+    <!-- Gentle prehistoric rounded hills -->
+    <path d="M0 440 C280 310 600 350 860 410 C1060 350 1180 380 1280 420 L1280 720 L0 720 Z" fill="#8CC0A4" stroke="#3D322C" stroke-width="4.2"/>
+    <path d="M0 510 C420 458 860 472 1280 518 L1280 720 L0 720 Z" fill="#A6D1B5" stroke="#3D322C" stroke-width="4"/>
+  </g>
+</svg>

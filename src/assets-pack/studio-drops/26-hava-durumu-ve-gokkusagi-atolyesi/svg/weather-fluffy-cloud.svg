@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="cloudy">
+  <defs><filter id="p26_w_cloudy_cloudy_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p26_w_cloudy_cloudy_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    <path d="M68 154 C46 154 44 120 66 114 C68 84 106 72 128 92 C148 80 184 96 178 122 C196 128 192 154 170 154 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+           <circle cx="106" cy="126" r="4.4" fill="#3D322C"/><circle cx="134" cy="126" r="4.4" fill="#3D322C"/>
+           <path d="M112 136 C118 142 122 142 128 136" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+</svg>

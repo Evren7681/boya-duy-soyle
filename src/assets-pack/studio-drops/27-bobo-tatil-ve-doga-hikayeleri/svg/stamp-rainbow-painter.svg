@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="rainbow_painter">
+  <defs><filter id="p27_st_rainbow_painter_rainbow_painter_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p27_st_rainbow_painter_rainbow_painter_paper)">
+    <rect x="24" y="24" width="172" height="172" rx="28" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.2" stroke-dasharray="10 6"/>
+    <rect x="38" y="38" width="144" height="144" rx="20" fill="#FFF8EC" stroke="#F2CC8F" stroke-width="4"/>
+    <path d="M70 132 C74 84 146 84 150 132" fill="none" stroke="#E07A5F" stroke-width="10" stroke-linecap="round"/><path d="M84 132 C88 98 132 98 136 132" fill="none" stroke="#F2CC8F" stroke-width="10" stroke-linecap="round"/><path d="M98 132 C100 112 120 112 122 132" fill="none" stroke="#81B29A" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>

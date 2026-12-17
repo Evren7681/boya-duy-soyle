@@ -3188,3 +3188,21 @@ html.kid #wdBody :is(.wd-act,.jb-next){min-height:64px}html.quiet #wdBody :is(.w
 @media (prefers-reduced-motion:reduce){.jb-stage .wd-swim,.jb-stage .wd-orb,.jb-stage .wd-gear.go,.jb-stage .wd-heart,.jb-stage.wd-party{animation:none}}
 html.bds-still .jb-stage :is(.wd-swim,.wd-orb){animation:none}
 .jb-bub.below{transform:translate(-50%,0)}.jb-bub.below::after{bottom:auto;top:-8px;border-top:0;border-bottom:8px solid #fff}
+/* Paket 22–30 */
+.gm-i.gm-pk svg{width:100%;height:100%;display:block}
+.jb-stage .wd-it.hint{animation:wdHint .6s ease 3}@keyframes wdHint{50%{transform:translate(-50%,-50%) scale(1.18);filter:drop-shadow(0 0 10px #FFD84D)}}
+.jb-stage .wd-mixres{position:absolute;z-index:3;left:44%;top:10%;width:13%;aspect-ratio:1;animation:wdPop .5s cubic-bezier(.34,1.56,.64,1)}.jb-stage .wd-mixres svg{width:100%;height:100%}
+@keyframes wdPop{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+.wd-mix b{font-size:22px}
+.jb-stage .wd-kite{position:absolute;z-index:3;left:56%;top:40%;width:9%;pointer-events:none;transform-origin:50% 100%}.jb-stage .wd-kite svg{width:100%;display:block}
+.jb-stage .wd-kite.go{animation:wdKite 4s ease-out forwards}@keyframes wdKite{0%{transform:none}40%{transform:translate(60%,-230%) rotate(12deg)}70%{transform:translate(20%,-260%) rotate(-10deg)}100%{transform:translate(80%,-280%) rotate(8deg)}}
+.jb-stage .wd-train{position:absolute;z-index:2;left:22%;bottom:6%;display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:2px;width:64%;pointer-events:none}
+.jb-stage .wd-car{flex:0 0 15%;aspect-ratio:1.3}.jb-stage .wd-car svg{width:100%;height:100%;display:block}
+.jb-stage .wd-train.go{animation:wdTrain 3.4s ease-in-out}@keyframes wdTrain{0%{transform:none}45%{transform:translateX(55%)}55%{transform:translateX(55%)}100%{transform:none}}
+.jb-stage .wd-veh{position:absolute;z-index:3;left:44%;top:12%;width:14%;aspect-ratio:1;pointer-events:none}.jb-stage .wd-veh svg{width:100%;height:100%}
+.jb-stage .wd-veh.go{animation:wdVeh 3s ease-in-out}@keyframes wdVeh{0%{transform:translateX(-60%) scale(.6);opacity:0}30%{opacity:1}100%{transform:none}}
+#wdBody .wd-stamp.off .wd-i{filter:grayscale(1);opacity:.45}#wdBody .wd-stamp.off small{opacity:.9}
+.jb-stage.wd-prism::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(224,122,95,.28),rgba(242,204,143,.28),rgba(129,178,154,.28),rgba(107,163,190,.28),rgba(179,136,216,.28),transparent 75%);animation:wdFade .6s ease}
+@media (prefers-reduced-motion:reduce){.jb-stage :is(.wd-kite.go,.wd-train.go,.wd-veh.go,.wd-mixres,.wd-it.hint){animation:none}}
+html.bds-still .jb-stage :is(.wd-kite.go,.wd-train.go,.wd-veh.go){animation:none}
+.jb-stage .wd-it.wd-tr{z-index:4}

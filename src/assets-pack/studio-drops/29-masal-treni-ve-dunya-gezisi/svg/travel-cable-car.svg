@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="cable_car">
+  <defs><filter id="p29_v_cable_car_cable_car_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p29_v_cable_car_cable_car_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    <path d="M36 66 L204 66" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+             <path d="M120 66 L120 96" stroke="#3D322C" stroke-width="4"/>
+             <rect x="66" y="96" width="108" height="82" rx="20" fill="#B8A1D9" stroke="#3D322C" stroke-width="4.2"/>
+             <rect x="82" y="112" width="32" height="34" rx="8" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.2"/>
+             <rect x="126" y="112" width="32" height="34" rx="8" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.2"/>
+  </g>
+</svg>

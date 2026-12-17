@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="tent">
+  <defs><filter id="p25_g_tent_tent_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p25_g_tent_tent_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    <path d="M120 56 L194 182 L46 182 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+             <path d="M120 96 L152 182 L88 182 Z" fill="#FFF8EC" stroke="#3D322C" stroke-width="3.6" stroke-linejoin="round"/>
+             <path d="M120 56 L120 182" stroke="#3D322C" stroke-width="3"/>
+             <path d="M120 42 L144 50 L120 60 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.6" stroke-linejoin="round"/>
+  </g>
+</svg>

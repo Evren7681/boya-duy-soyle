@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="windy">
+  <defs><filter id="p26_w_windy_windy_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p26_w_windy_windy_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    <g fill="none" stroke="#6BA3BE" stroke-width="9" stroke-linecap="round">
+             <path d="M48 102 L148 102 C172 102 172 72 148 74"/>
+             <path d="M44 132 L172 132 C194 132 194 160 168 158"/>
+             <path d="M64 162 L132 162"/>
+           </g>
+           <path d="M168 92 L188 86 L180 104 Z" fill="#81B29A" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+</svg>

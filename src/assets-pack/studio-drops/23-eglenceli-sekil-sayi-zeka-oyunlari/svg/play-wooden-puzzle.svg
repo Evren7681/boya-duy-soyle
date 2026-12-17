@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="wooden_puzzle">
+      <defs><filter id="p23_sc_wooden_puzzle_wooden_puzzle_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+      <g filter="url(#p23_sc_wooden_puzzle_wooden_puzzle_paper)">
+        <rect width="1280" height="720" fill="#FFF8EC"/>
+        <rect x="64" y="64" width="1152" height="592" rx="44" fill="#E6BE8A" stroke="#3D322C" stroke-width="5"/>
+        <rect x="104" y="104" width="1072" height="512" rx="30" fill="#F5DFC0" stroke="#3D322C" stroke-width="3.6"/>
+        <!-- Subtle recessed puzzle cutouts -->
+        <circle cx="290" cy="360" r="88" fill="#E5CBA6" stroke="#3D322C" stroke-width="3" stroke-dasharray="10 10"/>
+        <rect x="552" y="272" width="176" height="176" rx="28" fill="#E5CBA6" stroke="#3D322C" stroke-width="3" stroke-dasharray="10 10"/>
+        <path d="M990 272 L1076 446 L904 446 Z" fill="#E5CBA6" stroke="#3D322C" stroke-width="3" stroke-dasharray="10 10"/>
+      </g>
+    </svg>

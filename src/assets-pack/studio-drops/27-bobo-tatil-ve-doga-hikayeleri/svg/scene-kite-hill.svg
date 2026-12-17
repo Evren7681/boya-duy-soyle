@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="kite_hill">
+    <defs>
+      <filter id="p27_sc_kite_hill_kite_hill_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+      <linearGradient id="p27_sc_kite_hill_kite_hill_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#B9DFF0"/><stop offset="100%" stop-color="#FFFDF7"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p27_sc_kite_hill_kite_hill_paper)">
+      <rect width="1280" height="720" fill="url(#p27_sc_kite_hill_kite_hill_sky)"/>
+      <!-- Soaring rainbow kite -->
+      <path d="M880 120 L954 202 L880 286 L806 202 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+      <path d="M880 120 L954 202 L880 202 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.2"/>
+      <path d="M880 286 C832 346 924 410 830 490" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+      <circle cx="856" cy="342" r="10" fill="#81B29A" stroke="#3D322C" stroke-width="2.6"/>
+      <circle cx="888" cy="404" r="10" fill="#6BA3BE" stroke="#3D322C" stroke-width="2.6"/>
+      <path d="M0 456 C360 364 920 388 1280 462 L1280 720 L0 720 Z" fill="#8DC2A6" stroke="#3D322C" stroke-width="4.4"/>
+    </g>
+  </svg>

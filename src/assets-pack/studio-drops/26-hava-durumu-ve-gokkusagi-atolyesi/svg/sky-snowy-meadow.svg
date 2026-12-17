@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="snowy_meadow">
+  <defs>
+    <filter id="p26_sc_snowy_meadow_snowy_meadow_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <linearGradient id="p26_sc_snowy_meadow_snowy_meadow_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CFE4F2"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p26_sc_snowy_meadow_snowy_meadow_paper)">
+    <rect width="1280" height="720" fill="url(#p26_sc_snowy_meadow_snowy_meadow_sky)"/>
+    <g fill="#FFFDF7" stroke="#6BA3BE" stroke-width="2.6"><circle cx="240" cy="140" r="12"/><circle cx="460" cy="210" r="9"/><circle cx="720" cy="120" r="13"/><circle cx="960" cy="190" r="10"/><circle cx="1110" cy="120" r="11"/></g>
+    <path d="M0 448 C340 380 940 380 1280 448 L1280 720 L0 720 Z" fill="#EEF6FA" stroke="#3D322C" stroke-width="4.2"/>
+  </g>
+</svg>

@@ -1,0 +1,109 @@
+{
+  "packageCode": "29",
+  "packageId": "29-masal-treni-ve-dunya-gezisi",
+  "title": "Bobo'nun Renkli Masal Treni & Ulaşım Dünyası",
+  "artBibleVersion": "1.0",
+  "svgCount": 16,
+  "module": "storybook-train-travel.js",
+  "globalNamespace": "window.BDS_TRAIN_PACK29",
+  "assets": [
+    {
+      "id": "engine",
+      "kind": "train_car",
+      "fileName": "train-engine.svg",
+      "label": "Buharlı Lokomotif (Steam Engine)"
+    },
+    {
+      "id": "passenger",
+      "kind": "train_car",
+      "fileName": "train-passenger.svg",
+      "label": "Dostlar Vagonu (Friends Car)"
+    },
+    {
+      "id": "music",
+      "kind": "train_car",
+      "fileName": "train-music.svg",
+      "label": "Müzik Vagonu (Music Car)"
+    },
+    {
+      "id": "garden",
+      "kind": "train_car",
+      "fileName": "train-garden.svg",
+      "label": "Çiçek Vagonu (Garden Car)"
+    },
+    {
+      "id": "picnic",
+      "kind": "train_car",
+      "fileName": "train-picnic.svg",
+      "label": "Piknik Vagonu (Picnic Car)"
+    },
+    {
+      "id": "caboose",
+      "kind": "train_car",
+      "fileName": "train-caboose.svg",
+      "label": "Yıldızlı Son Vagon (Starry Caboose)"
+    },
+    {
+      "id": "hot_air_balloon",
+      "kind": "travel_vehicle",
+      "fileName": "travel-hot-air-balloon.svg",
+      "label": "Gökkuşağı Balonu (Hot Air Balloon)"
+    },
+    {
+      "id": "sailboat",
+      "kind": "travel_vehicle",
+      "fileName": "travel-sailboat.svg",
+      "label": "Beyaz Yelkenli (Sailboat)"
+    },
+    {
+      "id": "bicycle",
+      "kind": "travel_vehicle",
+      "fileName": "travel-bicycle.svg",
+      "label": "Sepetli Bisiklet (Bicycle)"
+    },
+    {
+      "id": "wooden_plane",
+      "kind": "travel_vehicle",
+      "fileName": "travel-wooden-plane.svg",
+      "label": "Masal Uçağı (Story Plane)"
+    },
+    {
+      "id": "scooter",
+      "kind": "travel_vehicle",
+      "fileName": "travel-scooter.svg",
+      "label": "Renkli Scooter (Scooter)"
+    },
+    {
+      "id": "cable_car",
+      "kind": "travel_vehicle",
+      "fileName": "travel-cable-car.svg",
+      "label": "Dağ Teleferiği (Cable Car)"
+    },
+    {
+      "id": "golden_ticket",
+      "kind": "station_prop",
+      "fileName": "prop-golden-ticket.svg",
+      "label": "Altın Masal Bileti (Golden Ticket)"
+    },
+    {
+      "id": "station_bell",
+      "kind": "station_prop",
+      "fileName": "prop-station-bell.svg",
+      "label": "İstasyon Zili (Station Bell)"
+    },
+    {
+      "id": "bridge_meadow",
+      "kind": "travel_scene",
+      "fileName": "travel-bridge-meadow.svg",
+      "label": "Taş Köprülü Demiryolu (Stone Bridge Railway)",
+      "wide": true
+    },
+    {
+      "id": "harbor_station",
+      "kind": "travel_scene",
+      "fileName": "travel-harbor-station.svg",
+      "label": "Güneşli Liman & İstasyon (Sunny Harbor Station)",
+      "wide": true
+    }
+  ]
+}

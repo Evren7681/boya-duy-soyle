@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="amber_gem">
+  <defs><filter id="p28_f_amber_gem_amber_gem_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p28_f_amber_gem_amber_gem_paper)">
+    <circle cx="110" cy="110" r="94" fill="#FFFDF7" stroke="#EADBC7" stroke-width="3.8"/>
+    <path d="M110 52 C146 62 162 96 154 134 C146 164 128 176 110 176 C92 176 74 164 66 134 C58 96 74 62 110 52 Z" fill="#E39B5A" stroke="#3D322C" stroke-width="4.2"/>
+             <ellipse cx="96" cy="96" rx="10" ry="18" fill="#F2CC8F" opacity="0.8"/>
+  </g>
+</svg>

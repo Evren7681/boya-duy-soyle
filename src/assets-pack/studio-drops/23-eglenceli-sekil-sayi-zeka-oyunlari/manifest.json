@@ -1,0 +1,131 @@
+{
+  "packageCode": "23",
+  "packageId": "23-eglenceli-sekil-sayi-zeka-oyunlari",
+  "title": "Eğlenceli Şekil, Sayı & Oyun Parkı",
+  "artBibleVersion": "1.0",
+  "svgCount": 18,
+  "module": "shapes-numbers-play-kit.js",
+  "globalNamespace": "window.BDS_PLAY_PARK_PACK23",
+  "assets": [
+    {
+      "id": "circle",
+      "kind": "shape_friend",
+      "fileName": "shape-circle.svg",
+      "label": "Daire (Circle)"
+    },
+    {
+      "id": "square",
+      "kind": "shape_friend",
+      "fileName": "shape-square.svg",
+      "label": "Kare (Square)"
+    },
+    {
+      "id": "triangle",
+      "kind": "shape_friend",
+      "fileName": "shape-triangle.svg",
+      "label": "Üçgen (Triangle)"
+    },
+    {
+      "id": "star",
+      "kind": "shape_friend",
+      "fileName": "shape-star.svg",
+      "label": "Yıldız (Star)"
+    },
+    {
+      "id": "heart",
+      "kind": "shape_friend",
+      "fileName": "shape-heart.svg",
+      "label": "Kalp (Heart)"
+    },
+    {
+      "id": "crescent",
+      "kind": "shape_friend",
+      "fileName": "shape-crescent.svg",
+      "label": "Hilal (Crescent)"
+    },
+    {
+      "id": "num_1",
+      "kind": "number_balloon",
+      "n": 1,
+      "fileName": "num-01.svg",
+      "label": "1 · Bir (One)"
+    },
+    {
+      "id": "num_2",
+      "kind": "number_balloon",
+      "n": 2,
+      "fileName": "num-02.svg",
+      "label": "2 · İki (Two)"
+    },
+    {
+      "id": "num_3",
+      "kind": "number_balloon",
+      "n": 3,
+      "fileName": "num-03.svg",
+      "label": "3 · Üç (Three)"
+    },
+    {
+      "id": "num_4",
+      "kind": "number_balloon",
+      "n": 4,
+      "fileName": "num-04.svg",
+      "label": "4 · Dört (Four)"
+    },
+    {
+      "id": "num_5",
+      "kind": "number_balloon",
+      "n": 5,
+      "fileName": "num-05.svg",
+      "label": "5 · Beş (Five)"
+    },
+    {
+      "id": "num_6",
+      "kind": "number_balloon",
+      "n": 6,
+      "fileName": "num-06.svg",
+      "label": "6 · Altı (Six)"
+    },
+    {
+      "id": "num_7",
+      "kind": "number_balloon",
+      "n": 7,
+      "fileName": "num-07.svg",
+      "label": "7 · Yedi (Seven)"
+    },
+    {
+      "id": "num_8",
+      "kind": "number_balloon",
+      "n": 8,
+      "fileName": "num-08.svg",
+      "label": "8 · Sekiz (Eight)"
+    },
+    {
+      "id": "num_9",
+      "kind": "number_balloon",
+      "n": 9,
+      "fileName": "num-09.svg",
+      "label": "9 · Dokuz (Nine)"
+    },
+    {
+      "id": "num_10",
+      "kind": "number_balloon",
+      "n": 10,
+      "fileName": "num-10.svg",
+      "label": "10 · On (Ten)"
+    },
+    {
+      "id": "treehouse_park",
+      "kind": "play_scene",
+      "fileName": "play-treehouse-park.svg",
+      "label": "Ağaç Evli Oyun Parkı (Treehouse Play Park)",
+      "wide": true
+    },
+    {
+      "id": "wooden_puzzle",
+      "kind": "play_scene",
+      "fileName": "play-wooden-puzzle.svg",
+      "label": "Ahşap Şekil & Sayı Masası (Wooden Puzzle Table)",
+      "wide": true
+    }
+  ]
+}

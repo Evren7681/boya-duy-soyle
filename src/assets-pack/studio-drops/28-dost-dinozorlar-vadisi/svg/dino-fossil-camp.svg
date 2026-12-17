@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="fossil_camp">
+  <defs>
+    <filter id="p28_sc_fossil_camp_fossil_camp_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <linearGradient id="p28_sc_fossil_camp_fossil_camp_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F4D8B8"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p28_sc_fossil_camp_fossil_camp_paper)">
+    <rect width="1280" height="720" fill="url(#p28_sc_fossil_camp_fossil_camp_sky)"/>
+    <circle cx="1050" cy="128" r="54" fill="#F2CC8F" stroke="#3D322C" stroke-width="4"/>
+    <!-- Gentle prehistoric rounded hills -->
+    <path d="M0 440 C280 310 600 350 860 410 C1060 350 1180 380 1280 420 L1280 720 L0 720 Z" fill="#E3BA8A" stroke="#3D322C" stroke-width="4.2"/>
+    <path d="M0 510 C420 458 860 472 1280 518 L1280 720 L0 720 Z" fill="#F2D8B3" stroke="#3D322C" stroke-width="4"/>
+  </g>
+</svg>

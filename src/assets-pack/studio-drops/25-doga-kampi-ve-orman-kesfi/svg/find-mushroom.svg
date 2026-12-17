@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="mushroom">
+  <defs><filter id="p25_f_mushroom_mushroom_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p25_f_mushroom_mushroom_paper)">
+    <circle cx="110" cy="110" r="94" fill="#FFFDF7" stroke="#EADBC7" stroke-width="3.8"/>
+    <path d="M90 116 L130 116 L136 172 C136 178 84 178 84 172 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4"/>
+             <path d="M48 118 C50 62 170 62 172 118 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+             <circle cx="88" cy="92" r="9" fill="#FFFDF7"/><circle cx="128" cy="86" r="10" fill="#FFFDF7"/><circle cx="112" cy="106" r="7" fill="#FFFDF7"/>
+  </g>
+</svg>

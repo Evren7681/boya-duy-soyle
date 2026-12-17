@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" width="260" height="200" role="img" aria-label="train_caboose">
+  <defs><filter id="p29_t_caboose_caboose_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p29_t_caboose_caboose_paper)">
+    <rect x="34" y="64" width="192" height="86" rx="18" fill="#E39B5A" stroke="#3D322C" stroke-width="4.2"/>
+            <rect x="54" y="82" width="60" height="38" rx="10" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.4"/>
+            <rect x="146" y="82" width="60" height="38" rx="10" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.4"/>
+            <path d="M20 132 L34 132 M226 132 L240 132" stroke="#3D322C" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="76" cy="158" r="22" fill="#3D322C"/><circle cx="76" cy="158" r="10" fill="#F2CC8F"/>
+                  <circle cx="184" cy="158" r="22" fill="#3D322C"/><circle cx="184" cy="158" r="10" fill="#F2CC8F"/>
+  </g>
+</svg>

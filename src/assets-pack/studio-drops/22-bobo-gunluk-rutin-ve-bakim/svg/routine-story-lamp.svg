@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260" role="img" aria-label="story_lamp">
+  <defs><filter id="p22_st_story_lamp_story_lamp_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p22_st_story_lamp_story_lamp_paper)">
+    <path d="M130 18 C198 18 242 62 242 130 C242 198 198 242 130 242 C62 242 18 198 18 130 C18 62 62 18 130 18 Z" fill="#FFF8EC" stroke="#EADBC7" stroke-width="4"/>
+    <path d="M88 128 L106 72 L154 72 L172 128 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+             <path d="M130 128 L130 178" stroke="#3D322C" stroke-width="8" stroke-linecap="round"/>
+             <path d="M98 178 C98 164 162 164 162 178 L166 196 L94 196 Z" fill="#81B29A" stroke="#3D322C" stroke-width="4"/>
+  </g>
+</svg>

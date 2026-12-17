@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="crescent">
+  <defs><filter id="p23_sh_crescent_crescent_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p23_sh_crescent_crescent_paper)">
+    <path d="M120 16 C184 16 224 56 224 120 C224 184 184 224 120 224 C56 224 16 184 16 120 C16 56 56 16 120 16 Z" fill="#FFFDF7" stroke="#EADBC7" stroke-width="3.8"/>
+    <path d="M148 52 C98 56 64 96 68 138 C72 178 118 202 166 182 C132 178 112 152 114 118 C116 86 130 66 148 52 Z" fill="#B8A1D9" stroke="#3D322C" stroke-width="4.4" stroke-linejoin="round"/>
+            <circle cx="92" cy="122" r="4.4" fill="#3D322C"/><path d="M88 136 C94 142 102 142 106 136" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+</svg>

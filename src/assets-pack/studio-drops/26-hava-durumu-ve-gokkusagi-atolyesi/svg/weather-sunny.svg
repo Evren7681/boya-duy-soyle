@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="sunny">
+  <defs><filter id="p26_w_sunny_sunny_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p26_w_sunny_sunny_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    <g stroke="#E39B5A" stroke-width="8" stroke-linecap="round">
+             <path d="M120 38 L120 56 M120 184 L120 202 M38 120 L56 120 M184 120 L202 120 M62 62 L76 76 M164 164 L178 178 M178 62 L164 76 M76 164 L62 178"/>
+           </g>
+           <circle cx="120" cy="120" r="48" fill="#F2CC8F" stroke="#3D322C" stroke-width="4.2"/>
+           <circle cx="106" cy="116" r="4.5" fill="#3D322C"/><circle cx="134" cy="116" r="4.5" fill="#3D322C"/>
+           <path d="M110 128 C116 136 124 136 130 128" fill="none" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round"/>
+  </g>
+</svg>

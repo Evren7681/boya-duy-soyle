@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="binoculars">
+  <defs><filter id="p25_g_binoculars_binoculars_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p25_g_binoculars_binoculars_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    <rect x="58" y="76" width="48" height="94" rx="18" fill="#81B29A" stroke="#3D322C" stroke-width="4.2"/>
+             <rect x="134" y="76" width="48" height="94" rx="18" fill="#81B29A" stroke="#3D322C" stroke-width="4.2"/>
+             <rect x="98" y="104" width="44" height="26" rx="8" fill="#E39B5A" stroke="#3D322C" stroke-width="3.8"/>
+             <circle cx="82" cy="148" r="18" fill="#6BA3BE" stroke="#3D322C" stroke-width="3.4"/>
+             <circle cx="158" cy="148" r="18" fill="#6BA3BE" stroke="#3D322C" stroke-width="3.4"/>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="bubble_bath">
+    <defs>
+      <filter id="p22_sc_bubble_bath_bubble_bath_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+      <linearGradient id="p22_sc_bubble_bath_bubble_bath_b" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#EBF7FC"/><stop offset="100%" stop-color="#D4ECF4"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p22_sc_bubble_bath_bubble_bath_paper)">
+      <rect width="1280" height="720" fill="url(#p22_sc_bubble_bath_bubble_bath_b)"/>
+      <!-- Round mirror above sink -->
+      <ellipse cx="640" cy="218" rx="156" ry="132" fill="#FFFDF7" stroke="#E39B5A" stroke-width="14"/>
+      <ellipse cx="640" cy="218" rx="156" ry="132" fill="none" stroke="#3D322C" stroke-width="4"/>
+      <!-- Wooden vanity & ceramic sink -->
+      <path d="M0 472 L1280 472 L1280 720 L0 720 Z" fill="#E6BE8A" stroke="#3D322C" stroke-width="4.5"/>
+      <path d="M446 472 L834 472 C822 558 756 594 640 594 C524 594 458 558 446 472 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.2"/>
+      <!-- Soap bubbles floating -->
+      <g fill="#FFFDF7" stroke="#6BA3BE" stroke-width="3" opacity="0.82">
+        <circle cx="240" cy="220" r="24"/><circle cx="290" cy="176" r="14"/><circle cx="990" cy="210" r="26"/><circle cx="1044" cy="166" r="15"/>
+      </g>
+    </g>
+  </svg>

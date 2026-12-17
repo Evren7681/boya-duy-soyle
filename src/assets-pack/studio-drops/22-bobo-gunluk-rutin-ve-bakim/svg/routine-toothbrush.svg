@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260" role="img" aria-label="toothbrush">
+  <defs><filter id="p22_st_toothbrush_toothbrush_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p22_st_toothbrush_toothbrush_paper)">
+    <path d="M130 18 C198 18 242 62 242 130 C242 198 198 242 130 242 C62 242 18 198 18 130 C18 62 62 18 130 18 Z" fill="#FFF8EC" stroke="#EADBC7" stroke-width="4"/>
+    <path d="M56 178 C84 156 154 108 194 82 C204 76 216 90 206 98 C164 128 96 176 68 196 C58 202 48 186 56 178 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="4"/>
+             <path d="M168 96 L196 78 L182 56 L154 74 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.6" stroke-linejoin="round"/>
+             <path d="M150 66 C158 50 176 48 184 60 C196 54 206 68 194 78" fill="#81B29A" stroke="#3D322C" stroke-width="3"/>
+             <circle cx="98" cy="108" r="12" fill="#EBF7FC" stroke="#3D322C" stroke-width="2.6"/><circle cx="76" cy="128" r="8" fill="#EBF7FC" stroke="#3D322C" stroke-width="2.4"/>
+  </g>
+</svg>

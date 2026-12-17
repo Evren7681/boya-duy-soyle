@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="plant_sprout">
+  <defs><filter id="p30_p_sprout_sprout_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p30_p_sprout_sprout_paper)">
+    <circle cx="110" cy="110" r="94" fill="#FFFDF7" stroke="#EADBC7" stroke-width="3.8"/>
+    <path d="M110 132 L110 92" stroke="#5E8C75" stroke-width="6" stroke-linecap="round"/>
+             <ellipse cx="92" cy="96" rx="18" ry="10" fill="#81B29A" stroke="#3D322C" stroke-width="3.4"/>
+             <ellipse cx="128" cy="96" rx="18" ry="10" fill="#81B29A" stroke="#3D322C" stroke-width="3.4"/>
+    <path d="M68 144 L152 144 L142 184 L78 184 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+               <rect x="62" y="132" width="96" height="16" rx="6" fill="#E39B5A" stroke="#3D322C" stroke-width="3.6"/>
+  </g>
+</svg>

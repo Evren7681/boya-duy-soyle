@@ -7,12 +7,24 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-17.68` (stüdyo paketleri 16–21); 2026-12-17'de yayınlandı, 45 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.68` (76 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-17.69` (stüdyo paketleri 22–30); deneme yayını yapıldı, kullanıcı onayı bekleniyor |
+| **`main` üzerinde** | `.69` (77 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.69` Stüdyo kod paketleri 22–30 bağlandı** (zip'ler: `paket-22-23-24`, `paket-25-26-27`, `paket-28-29-30`), hepsi aynı dünya ekranında, Paket 14 karakterleriyle:
+   - **Sabah-Akşam Rutini (22):** saate göre sabah/akşam adımları (banyo / yatak odası sahnesi), her adımda tını + Bobo'nun hareketi + 4 madalyondan ilgilisi; gün içinde yapılan adım işaretli.
+   - **Oyun Parkı (23):** noktalı sayı balonları (3–4 yaşta 5, büyüklerde 10) sırayla sayılır; yanlışta "Bu üç. Biri bul!" ve doğru balon parlar. **Şekil bul:** 3–4 yaşta 3, büyüklerde 6 seçenek.
+   - **Doğum Günü Şenliği (24):** mumlu pasta üflenir (fanfar, konfeti), yeniden yakılır; 7 parti öğesi karakterleri hareketlendirir.
+   - **Doğa Kampı (25):** 8 kamp aracı (tını + hareket), 6 gizli orman hazinesi. **Gökkuşağı Laboratuvarı (26):** 6 hava durumu arkadaşı; iki ana renk karıştırılır ("Red and yellow make orange!"), şemsiye/atkı.
+   - **Doğa Pasaportu (27):** 8 pul oyunun içinde kazanılır (çadır, dürbün, ateşböceği, 6 orman hazinesi, gökkuşağı, kar, 3 yeni renk, uçurtma); kazanılmayan pul gri, nerede kazanılacağını söyler. **Uçurtma Tepesi:** uçurtma uçar.
+   - **Dinozor Vadisi (28):** 6 dost dinozor ve sevdiği ikram (yanlışta doğrusu parlar); fosil kazısında 6 bulgu. **Masal Treni (29):** vagonları birleştir, tren köprüden geçer; 6 gezi aracı, bilet ve istasyon zili.
+     **Bilim Bahçesi (30):** sulama ile tohum → filiz → tomurcuk → ayçiçeği (kalıcı), mıknatıs / prizma (gökkuşağı ışığı) / terazi.
+   - **Hikâyeler:** masal rafında 6 aile, 38 canlı hikâye (yeni: Rutin ve Parti 6, Doğa 6, Büyük Keşif 6); her hikâye kendi dünyasının sahnesinde, bitişte o dünyaya dönüş.
+   - **Oyunlar listesi:** 16 dünya ayrı "Keşif dünyaları" başlığında, kartlarda paketin kendi çizimi.
+   - Düzeltme: gizli hazineler karakterlerin arkasında kalabiliyordu (dokunulamıyordu); artık önde.
+   - Yeni test: `tests/paketler-22-30.cjs` (77 test paralel hepsi geçti, gündüz saatiyle); dist, sunucu tamam. Ses listesi 8121 cümle. `studio-paketler-2.js` 317 KB (gecikmeli; açılış bütçesi etkilenmez).
 1. **`.68` Stüdyo kod paketleri 16–21 bağlandı** (zip'ler: `paket-16-17-18`, `paket-19-20-21`; `paket-13-14-15` yeniden geldi, `.67`'dekiyle aynı):
    - **Tek "dünya" ekranı** (`#world`, Oyunlar listesinde 6 yeni kart): paketin 16:9 sahnesi + Paket 14 rig'li karakterler (gıdıklanır) + altta büyük resimli düğmeler.
      - **Orman Müzik Grubu (16):** 8 enstrüman; dokununca nota (Web Audio) + sahnedeki çalan karakter dans eder + İngilizce adı. Akşam sakin saatte gece
@@ -159,7 +171,7 @@
 
 `npm run studio:durum` ile güncel liste. Özet: `drop-01` bağlı (garaj itfaiye SVG'si + kayıp gökkuşağı masalı), `drop-02` bekliyor
 (10 Bobo pozu, 6 masal sahnesi; `SARTNAME.md`), terzi aksesuarları yedek çizimle. Yeni paket: `SOZLESME-SABLONU.md` → `INTEGRATION_CONTRACT.md`.
-Kod paketleri `01`–`21` bağlı: `studio-paketler.js` (01–15) + `studio-paketler-2.js` (16–21, gecikmeli) (`npm run paketler`); uygulama ikonu `npm run ikon`.
+Kod paketleri `01`–`30` bağlı: `studio-paketler.js` (01–15) + `studio-paketler-2.js` (16–30, gecikmeli) (`npm run paketler`); uygulama ikonu `npm run ikon`.
 
 **Bekleyen (kullanıcının getirdiği büyük zip `tum-paketler_3`, henüz işlenmedi):** `drop-01-bobo-hepsi` içinde eksik 6 görsel
 (ressam Bobo, terzi seti, gökkuşağı çayırı, alacakaranlık koyu, itfaiye çizgisi, teraryum öğeleri), yeni `drop-02-uyku-yildizlari`

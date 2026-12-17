@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="lemonade_jug">
+  <defs><filter id="p24_it_lemonade_jug_lemonade_jug_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p24_it_lemonade_jug_lemonade_jug_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    <path d="M86 84 L154 84 L164 186 C164 194 76 194 76 186 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.2"/>
+             <path d="M82 126 L158 126 L162 184 L78 184 Z" fill="#F2CC8F"/>
+             <circle cx="110" cy="156" r="10" fill="#E07A5F" stroke="#3D322C" stroke-width="2.6"/>
+             <path d="M156 106 C184 106 184 156 160 156" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</svg>

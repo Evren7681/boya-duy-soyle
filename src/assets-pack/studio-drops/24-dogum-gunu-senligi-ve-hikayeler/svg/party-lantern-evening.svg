@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="party_evening">
+  <defs>
+    <filter id="p24_sc_party_evening_party_evening_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <linearGradient id="p24_sc_party_evening_party_evening_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6B6094"/>
+      <stop offset="100%" stop-color="#B8A1D9"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p24_sc_party_evening_party_evening_paper)">
+    <rect width="1280" height="720" fill="url(#p24_sc_party_evening_party_evening_sky)"/>
+    <path d="M0 436 C320 384 960 384 1280 436 L1280 720 L0 720 Z" fill="#6B9982" stroke="#3D322C" stroke-width="4.2"/>
+    <!-- Festive bunting across top -->
+    <path d="M60 110 C420 210 860 210 1220 110" fill="none" stroke="#3D322C" stroke-width="4"/>
+    <g stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round">
+      <path d="M180 144 L244 158 L206 206 Z" fill="#E07A5F"/>
+      <path d="M360 174 L424 182 L390 232 Z" fill="#F2CC8F"/>
+      <path d="M590 186 L656 186 L623 238 Z" fill="#6BA3BE"/>
+      <path d="M840 182 L904 174 L876 232 Z" fill="#B8A1D9"/>
+      <path d="M1030 158 L1094 144 L1072 206 Z" fill="#E07A5F"/>
+    </g>
+    <!-- Party table center -->
+    <path d="M350 538 L930 538 L956 684 L324 684 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.4" stroke-linejoin="round"/>
+    <path d="M350 538 L930 538 L938 584 L342 584 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.8"/>
+  </g>
+</svg>

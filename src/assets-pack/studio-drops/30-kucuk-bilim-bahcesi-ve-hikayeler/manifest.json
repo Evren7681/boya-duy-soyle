@@ -1,0 +1,126 @@
+{
+  "packageCode": "30",
+  "packageId": "30-kucuk-bilim-bahcesi-ve-hikayeler",
+  "title": "Küçük Bilim Bahçesi & 6 Yeni Hikâye",
+  "artBibleVersion": "1.0",
+  "svgCount": 16,
+  "talesCount": 6,
+  "module": "science-garden-and-tales.js",
+  "globalNamespace": "window.BDS_SCIENCE_PACK30",
+  "assets": [
+    {
+      "id": "seed",
+      "kind": "plant_stage",
+      "step": 1,
+      "fileName": "plant-01-seed.svg",
+      "label": "1. Minik Tohum (Tiny Seed)"
+    },
+    {
+      "id": "sprout",
+      "kind": "plant_stage",
+      "step": 2,
+      "fileName": "plant-02-sprout.svg",
+      "label": "2. Yeşil Filiz (Green Sprout)"
+    },
+    {
+      "id": "bud",
+      "kind": "plant_stage",
+      "step": 3,
+      "fileName": "plant-03-bud.svg",
+      "label": "3. Tatlı Tomurcuk (Flower Bud)"
+    },
+    {
+      "id": "sunflower",
+      "kind": "plant_stage",
+      "step": 4,
+      "fileName": "plant-04-sunflower.svg",
+      "label": "4. Güneş Çiçeği (Happy Sunflower)"
+    },
+    {
+      "id": "watering_can",
+      "kind": "science_tool",
+      "fileName": "sci-watering-can.svg",
+      "label": "Bahçe Süzgeci (Watering Can)"
+    },
+    {
+      "id": "magnet",
+      "kind": "science_tool",
+      "fileName": "sci-magnet.svg",
+      "label": "Sihirli Mıknatıs (Magic Magnet)"
+    },
+    {
+      "id": "prism",
+      "kind": "science_tool",
+      "fileName": "sci-prism.svg",
+      "label": "Gökkuşağı Prizması (Rainbow Prism)"
+    },
+    {
+      "id": "balance_scale",
+      "kind": "science_tool",
+      "fileName": "sci-balance-scale.svg",
+      "label": "Ahşap Terazi (Wooden Scale)"
+    },
+    {
+      "id": "glass_greenhouse",
+      "kind": "science_scene",
+      "fileName": "sci-glass-greenhouse.svg",
+      "label": "Güneşli Cam Sera (Sunny Greenhouse)",
+      "wide": true
+    },
+    {
+      "id": "discovery_bench",
+      "kind": "science_scene",
+      "fileName": "sci-discovery-bench.svg",
+      "label": "Ahşap Keşif Masası (Discovery Bench)",
+      "wide": true
+    },
+    {
+      "id": "dino_egg_surprise",
+      "kind": "tale_cover",
+      "fileName": "cover-dino-egg-surprise.svg",
+      "label": "Benekli Yumurtadan Çıkan Minik Pıtır (Baby Dino from the Spotted Egg)",
+      "stageType": "dino_valley",
+      "coStarFriendId": "pipo"
+    },
+    {
+      "id": "dino_leaf_picnic",
+      "kind": "tale_cover",
+      "fileName": "cover-dino-leaf-picnic.svg",
+      "label": "Uzun Boyun Bronto’nun Yaprak Pikniği (Gentle Bronto’s Leaf Picnic)",
+      "stageType": "dino_camp",
+      "coStarFriendId": "toto"
+    },
+    {
+      "id": "train_music_express",
+      "kind": "tale_cover",
+      "fileName": "cover-train-music-express.svg",
+      "label": "Çuf-Çuf! Müzikli Masal Treni Yola Çıktı (Choo-Choo! The Musical Story Train)",
+      "stageType": "train_bridge",
+      "coStarFriendId": "lulu"
+    },
+    {
+      "id": "travel_balloon_clouds",
+      "kind": "tale_cover",
+      "fileName": "cover-travel-balloon-clouds.svg",
+      "label": "Gökkuşağı Balonuyla Bulutlara Merhaba (Hello Clouds by Rainbow Balloon)",
+      "stageType": "harbor",
+      "coStarFriendId": "pipo"
+    },
+    {
+      "id": "sci_sunflower_seed",
+      "kind": "tale_cover",
+      "fileName": "cover-sci-sunflower-seed.svg",
+      "label": "Minicik Tohumun Büyük Güneş Çiçeği (The Tiny Seed’s Big Sunflower)",
+      "stageType": "greenhouse",
+      "coStarFriendId": "toto"
+    },
+    {
+      "id": "sci_prism_rainbow",
+      "kind": "tale_cover",
+      "fileName": "cover-sci-prism-rainbow.svg",
+      "label": "Prizmadan Odaya Doğan Gökkuşağı (Rainbow from the Magic Prism)",
+      "stageType": "science_bench",
+      "coStarFriendId": "lulu"
+    }
+  ]
+}

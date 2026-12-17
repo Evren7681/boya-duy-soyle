@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="bronto">
+  <defs><filter id="p28_d_bronto_bronto_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p28_d_bronto_bronto_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    <path d="M160 156 C188 156 202 146 208 134" fill="none" stroke="#81B29A" stroke-width="18" stroke-linecap="round"/>
+             <path d="M88 186 L88 148 C70 144 64 118 70 84 C74 58 98 54 114 68 C124 76 118 94 102 98 C100 112 104 126 122 126 C158 126 172 142 172 164 L172 186 L152 186 L152 168 L108 168 L108 186 Z" fill="#81B29A" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+             <circle cx="96" cy="76" r="4.2" fill="#3D322C"/>
+             <path d="M98 86 C104 92 110 90 114 86" fill="none" stroke="#3D322C" stroke-width="3" stroke-linecap="round"/>
+             <circle cx="136" cy="146" r="7" fill="#F2CC8F"/><circle cx="154" cy="154" r="5" fill="#F2CC8F"/>
+  </g>
+</svg>

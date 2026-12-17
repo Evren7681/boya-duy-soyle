@@ -1,0 +1,113 @@
+{
+  "packageCode": "22",
+  "packageId": "22-bobo-gunluk-rutin-ve-bakim",
+  "title": "Bobo'nun Sabah-Akşam Neşeli Rutinleri",
+  "artBibleVersion": "1.0",
+  "svgCount": 14,
+  "module": "daily-routine-kit.js",
+  "globalNamespace": "window.BDS_ROUTINE_PACK22",
+  "assets": [
+    {
+      "id": "toothbrush",
+      "kind": "routine_step",
+      "fileName": "routine-toothbrush.svg",
+      "label": "Köpüklü Diş Fırçası (Sparkle Brush)",
+      "period": "both",
+      "badgeId": "sparkle_teeth"
+    },
+    {
+      "id": "bubble_soap",
+      "kind": "routine_step",
+      "fileName": "routine-bubble-soap.svg",
+      "label": "Baloncuklu Sabun (Bubble Soap)",
+      "period": "both",
+      "badgeId": "clean_hands"
+    },
+    {
+      "id": "warm_towel",
+      "kind": "routine_step",
+      "fileName": "routine-warm-towel.svg",
+      "label": "Yumuşak Havlu (Cozy Towel)",
+      "period": "morning",
+      "badgeId": "clean_hands"
+    },
+    {
+      "id": "sunny_breakfast",
+      "kind": "routine_step",
+      "fileName": "routine-sunny-breakfast.svg",
+      "label": "Güneşli Kahvaltı (Sunny Breakfast)",
+      "period": "morning",
+      "badgeId": "sparkle_teeth"
+    },
+    {
+      "id": "toy_basket",
+      "kind": "routine_step",
+      "fileName": "routine-toy-basket.svg",
+      "label": "Oyuncak Sepeti (Toy Basket)",
+      "period": "evening",
+      "badgeId": "tidy_room"
+    },
+    {
+      "id": "cozy_pajamas",
+      "kind": "routine_step",
+      "fileName": "routine-cozy-pajamas.svg",
+      "label": "Yıldızlı Pijama (Starry Pajamas)",
+      "period": "evening",
+      "badgeId": "dream_keeper"
+    },
+    {
+      "id": "story_lamp",
+      "kind": "routine_step",
+      "fileName": "routine-story-lamp.svg",
+      "label": "Gece Lambası (Story Lamp)",
+      "period": "evening",
+      "badgeId": "dream_keeper"
+    },
+    {
+      "id": "goodnight_pillow",
+      "kind": "routine_step",
+      "fileName": "routine-goodnight-pillow.svg",
+      "label": "Bulut Yastık (Cloud Pillow)",
+      "period": "evening",
+      "badgeId": "dream_keeper"
+    },
+    {
+      "id": "bubble_bath",
+      "kind": "home_scene",
+      "fileName": "home-bubble-bath.svg",
+      "label": "Köpüklü Banyo Köşesi (Bubble Wash Corner)",
+      "wide": true
+    },
+    {
+      "id": "cozy_bedroom",
+      "kind": "home_scene",
+      "fileName": "home-cozy-bedroom.svg",
+      "label": "Sıcak Masal Odası (Cozy Storybook Room)",
+      "wide": true
+    },
+    {
+      "id": "sparkle_teeth",
+      "kind": "routine_badge",
+      "fileName": "badge-sparkle-teeth.svg",
+      "label": "Pırıl Pırıl Diş Yıldızı (Sparkle Smile Star)"
+    },
+    {
+      "id": "clean_hands",
+      "kind": "routine_badge",
+      "fileName": "badge-clean-hands.svg",
+      "label": "Köpük Kahramanı (Bubble Hero)"
+    },
+    {
+      "id": "tidy_room",
+      "kind": "routine_badge",
+      "fileName": "badge-tidy-room.svg",
+      "label": "Düzenli Oda Yıldızı (Tidy Room Star)"
+    },
+    {
+      "id": "dream_keeper",
+      "kind": "routine_badge",
+      "fileName": "badge-dream-keeper.svg",
+      "label": "Tatlı Rüya Bekçisi (Sweet Dream Keeper)"
+    }
+  ]
+}

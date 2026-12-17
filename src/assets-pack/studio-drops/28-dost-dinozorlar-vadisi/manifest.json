@@ -1,0 +1,109 @@
+{
+  "packageCode": "28",
+  "packageId": "28-dost-dinozorlar-vadisi",
+  "title": "Bobo'nun Dost Dinozorlar Vadisi",
+  "artBibleVersion": "1.0",
+  "svgCount": 16,
+  "module": "friendly-dino-valley.js",
+  "globalNamespace": "window.BDS_DINO_PACK28",
+  "assets": [
+    {
+      "id": "bronto",
+      "kind": "friendly_dino",
+      "fileName": "dino-bronto.svg",
+      "label": "Uzun Boyun Bronto (Gentle Bronto)"
+    },
+    {
+      "id": "trice",
+      "kind": "friendly_dino",
+      "fileName": "dino-trice.svg",
+      "label": "Üç Boynuz Tiri (Friendly Trike)"
+    },
+    {
+      "id": "stego",
+      "kind": "friendly_dino",
+      "fileName": "dino-stego.svg",
+      "label": "Yaprak Sırt Stego (Sunny Stego)"
+    },
+    {
+      "id": "ptero",
+      "kind": "friendly_dino",
+      "fileName": "dino-ptero.svg",
+      "label": "Kanatlı Piter (Soaring Ptero)"
+    },
+    {
+      "id": "ankylo",
+      "kind": "friendly_dino",
+      "fileName": "dino-ankylo.svg",
+      "label": "Zırhlı Anki (Cozy Anky)"
+    },
+    {
+      "id": "baby_rex",
+      "kind": "friendly_dino",
+      "fileName": "dino-baby-rex.svg",
+      "label": "Minik Pıtır (Baby Dino)"
+    },
+    {
+      "id": "spotted_egg",
+      "kind": "dino_find",
+      "fileName": "find-spotted-egg.svg",
+      "label": "Benekli Yumurta (Spotted Egg)"
+    },
+    {
+      "id": "ammonite",
+      "kind": "dino_find",
+      "fileName": "find-ammonite.svg",
+      "label": "Sarmal Fosil (Spiral Fossil)"
+    },
+    {
+      "id": "fern_leaf",
+      "kind": "dino_find",
+      "fileName": "find-fern-leaf.svg",
+      "label": "Eğrelti Yaprağı (Ancient Fern)"
+    },
+    {
+      "id": "footprint",
+      "kind": "dino_find",
+      "fileName": "find-footprint.svg",
+      "label": "Dino Ayak İzi (Dino Footprint)"
+    },
+    {
+      "id": "dino_brush",
+      "kind": "dino_find",
+      "fileName": "find-dino-brush.svg",
+      "label": "Fosil Fırçası (Fossil Brush)"
+    },
+    {
+      "id": "amber_gem",
+      "kind": "dino_find",
+      "fileName": "find-amber-gem.svg",
+      "label": "Bal Kehribar (Golden Amber)"
+    },
+    {
+      "id": "leaf_bunch",
+      "kind": "dino_treat",
+      "fileName": "treat-leaf-bunch.svg",
+      "label": "Taze Yaprak Demeti (Fresh Leaves)"
+    },
+    {
+      "id": "berry_bowl",
+      "kind": "dino_treat",
+      "fileName": "treat-berry-bowl.svg",
+      "label": "Orman Meyvesi (Berry Bowl)"
+    },
+    {
+      "id": "sunny_valley",
+      "kind": "dino_scene",
+      "fileName": "dino-sunny-valley.svg",
+      "label": "Güneşli Dinozor Vadisi (Sunny Dino Valley)",
+      "wide": true
+    },
+    {
+      "id": "fossil_camp",
+      "kind": "dino_scene",
+      "fileName": "dino-fossil-camp.svg",
+      "label": "Fosil Kazı & Keşif Alanı (Fossil Discovery Camp)",
+      "wide": true
+    }
+  ]
+}

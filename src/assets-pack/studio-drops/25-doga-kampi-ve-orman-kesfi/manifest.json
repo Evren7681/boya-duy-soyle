@@ -1,0 +1,109 @@
+{
+  "packageCode": "25",
+  "packageId": "25-doga-kampi-ve-orman-kesfi",
+  "title": "Bobo'nun Doğa Kampı & Yıldızlı Çadırı",
+  "artBibleVersion": "1.0",
+  "svgCount": 16,
+  "module": "nature-camp-kit.js",
+  "globalNamespace": "window.BDS_CAMP_PACK25",
+  "assets": [
+    {
+      "id": "tent",
+      "kind": "camp_gear",
+      "fileName": "camp-tent.svg",
+      "label": "Üçgen Çadır (Cozy Tent)"
+    },
+    {
+      "id": "lantern",
+      "kind": "camp_gear",
+      "fileName": "camp-lantern.svg",
+      "label": "Kamp Feneri (Camp Lantern)"
+    },
+    {
+      "id": "binoculars",
+      "kind": "camp_gear",
+      "fileName": "camp-binoculars.svg",
+      "label": "Ahşap Dürbün (Binoculars)"
+    },
+    {
+      "id": "compass",
+      "kind": "camp_gear",
+      "fileName": "camp-compass.svg",
+      "label": "Doğa Pusulası (Nature Compass)"
+    },
+    {
+      "id": "campfire",
+      "kind": "camp_gear",
+      "fileName": "camp-campfire.svg",
+      "label": "Kamp Ateşi (Campfire)"
+    },
+    {
+      "id": "magnifying_glass",
+      "kind": "camp_gear",
+      "fileName": "camp-magnifying-glass.svg",
+      "label": "Kâşif Büyüteci (Explorer Glass)"
+    },
+    {
+      "id": "backpack",
+      "kind": "camp_gear",
+      "fileName": "camp-backpack.svg",
+      "label": "Kâşif Çantası (Explorer Pack)"
+    },
+    {
+      "id": "firefly_jar",
+      "kind": "camp_gear",
+      "fileName": "camp-firefly-jar.svg",
+      "label": "Ateşböceği Feneri (Firefly Glow)"
+    },
+    {
+      "id": "pinecone",
+      "kind": "woodland_find",
+      "fileName": "find-pinecone.svg",
+      "label": "Çam Kozalağı (Pinecone)"
+    },
+    {
+      "id": "acorn",
+      "kind": "woodland_find",
+      "fileName": "find-acorn.svg",
+      "label": "Meşe Palamudu (Acorn)"
+    },
+    {
+      "id": "ladybug",
+      "kind": "woodland_find",
+      "fileName": "find-ladybug.svg",
+      "label": "Uğur Böceği (Ladybug)"
+    },
+    {
+      "id": "mushroom",
+      "kind": "woodland_find",
+      "fileName": "find-mushroom.svg",
+      "label": "Benekli Mantar (Forest Mushroom)"
+    },
+    {
+      "id": "feather",
+      "kind": "woodland_find",
+      "fileName": "find-feather.svg",
+      "label": "Mavi Kuş Tüyü (Bluebird Feather)"
+    },
+    {
+      "id": "maple_leaf",
+      "kind": "woodland_find",
+      "fileName": "find-maple-leaf.svg",
+      "label": "Altın Yaprak (Maple Leaf)"
+    },
+    {
+      "id": "pine_clearing",
+      "kind": "camp_scene",
+      "fileName": "camp-pine-clearing.svg",
+      "label": "Güneşli Çamlık Kampı (Sunny Pine Clearing)",
+      "wide": true
+    },
+    {
+      "id": "starlight_fire",
+      "kind": "camp_scene",
+      "fileName": "camp-starlight-fire.svg",
+      "label": "Yıldızlı Kamp Ateşi (Starry Campfire Night)",
+      "wide": true
+    }
+  ]
+}

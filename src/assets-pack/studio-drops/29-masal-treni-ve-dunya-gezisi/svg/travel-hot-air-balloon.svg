@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="hot_air_balloon">
+  <defs><filter id="p29_v_hot_air_balloon_hot_air_balloon_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p29_v_hot_air_balloon_hot_air_balloon_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    <path d="M120 38 C164 38 184 74 176 112 C170 138 144 152 138 162 L102 162 C96 152 70 138 64 112 C56 74 76 38 120 38 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4.2"/>
+             <path d="M120 38 C140 62 142 126 132 162 L108 162 C98 126 100 62 120 38 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.2"/>
+             <path d="M104 162 L106 178 M136 162 L134 178" stroke="#3D322C" stroke-width="3.2"/>
+             <rect x="98" y="176" width="44" height="26" rx="8" fill="#D59A62" stroke="#3D322C" stroke-width="3.8"/>
+  </g>
+</svg>

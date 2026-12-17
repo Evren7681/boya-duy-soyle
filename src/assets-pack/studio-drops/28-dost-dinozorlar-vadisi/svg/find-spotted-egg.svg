@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="spotted_egg">
+  <defs><filter id="p28_f_spotted_egg_spotted_egg_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p28_f_spotted_egg_spotted_egg_paper)">
+    <circle cx="110" cy="110" r="94" fill="#FFFDF7" stroke="#EADBC7" stroke-width="3.8"/>
+    <path d="M110 48 C144 48 162 96 158 134 C154 166 136 176 110 176 C84 176 66 166 62 134 C58 96 76 48 110 48 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.2"/>
+             <circle cx="94" cy="104" r="11" fill="#81B29A"/><circle cx="128" cy="126" r="13" fill="#E07A5F"/><circle cx="96" cy="146" r="9" fill="#F2CC8F"/>
+  </g>
+</svg>

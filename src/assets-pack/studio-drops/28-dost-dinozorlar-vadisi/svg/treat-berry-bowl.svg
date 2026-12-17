@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="berry_bowl">
+  <defs><filter id="p28_t_berry_bowl_berry_bowl_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p28_t_berry_bowl_berry_bowl_paper)">
+    <circle cx="110" cy="110" r="94" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    <path d="M56 116 L164 116 C158 164 138 174 110 174 C82 174 62 164 56 116 Z" fill="#D59A62" stroke="#3D322C" stroke-width="4.2"/>
+         <circle cx="88" cy="108" r="16" fill="#E07A5F" stroke="#3D322C" stroke-width="3.4"/>
+         <circle cx="116" cy="102" r="16" fill="#B8A1D9" stroke="#3D322C" stroke-width="3.4"/>
+         <circle cx="138" cy="110" r="15" fill="#E07A5F" stroke="#3D322C" stroke-width="3.4"/>
+  </g>
+</svg>

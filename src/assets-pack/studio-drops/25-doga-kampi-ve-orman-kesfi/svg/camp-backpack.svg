@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="backpack">
+  <defs><filter id="p25_g_backpack_backpack_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p25_g_backpack_backpack_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    <path d="M96 64 C96 44 144 44 144 64" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+             <rect x="66" y="64" width="108" height="122" rx="34" fill="#E39B5A" stroke="#3D322C" stroke-width="4.2"/>
+             <path d="M66 112 C96 128 144 128 174 112 L174 92 C174 74 158 64 140 64 L100 64 C82 64 66 74 66 92 Z" fill="#81B29A" stroke="#3D322C" stroke-width="3.8"/>
+             <rect x="86" y="136" width="68" height="36" rx="12" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.4"/>
+  </g>
+</svg>

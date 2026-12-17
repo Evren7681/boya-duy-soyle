@@ -1,0 +1,122 @@
+{
+  "packageCode": "24",
+  "packageId": "24-dogum-gunu-senligi-ve-hikayeler",
+  "title": "Doğum Günü & Arkadaşlık Şenliği + 6 Yeni Hikâye",
+  "artBibleVersion": "1.0",
+  "svgCount": 16,
+  "talesCount": 6,
+  "module": "birthday-party-and-tales.js",
+  "globalNamespace": "window.BDS_PARTY_PACK24",
+  "assets": [
+    {
+      "id": "birthday_cake",
+      "kind": "party_item",
+      "fileName": "party-birthday-cake.svg",
+      "label": "Mumlu Pasta (Birthday Cake)"
+    },
+    {
+      "id": "balloon_bunch",
+      "kind": "party_item",
+      "fileName": "party-balloon-bunch.svg",
+      "label": "Şenlik Balonları (Party Balloons)"
+    },
+    {
+      "id": "gift_box",
+      "kind": "party_item",
+      "fileName": "party-gift-box.svg",
+      "label": "Sürpriz Hediye (Surprise Gift)"
+    },
+    {
+      "id": "party_hat",
+      "kind": "party_item",
+      "fileName": "party-hat.svg",
+      "label": "Ponpon Şapka (Party Hat)"
+    },
+    {
+      "id": "confetti_popper",
+      "kind": "party_item",
+      "fileName": "party-confetti-popper.svg",
+      "label": "Konfeti Borusu (Confetti Popper)"
+    },
+    {
+      "id": "pinata_star",
+      "kind": "party_item",
+      "fileName": "party-pinata-star.svg",
+      "label": "Yıldız Pinyata (Star Pinata)"
+    },
+    {
+      "id": "lemonade_jug",
+      "kind": "party_item",
+      "fileName": "party-lemonade-jug.svg",
+      "label": "Çilekli Limonata (Berry Lemonade)"
+    },
+    {
+      "id": "friendship_banner",
+      "kind": "party_item",
+      "fileName": "party-friendship-banner.svg",
+      "label": "Dostluk Süsü (Party Banner)"
+    },
+    {
+      "id": "party_garden",
+      "kind": "party_scene",
+      "fileName": "party-garden-stage.svg",
+      "label": "Güneşli Doğum Günü Bahçesi (Sunny Party Garden)",
+      "wide": true
+    },
+    {
+      "id": "party_evening",
+      "kind": "party_scene",
+      "fileName": "party-lantern-evening.svg",
+      "label": "Fenerli Akşam Şenliği (Lantern Evening Party)",
+      "wide": true
+    },
+    {
+      "id": "routine_bubble_beard",
+      "kind": "tale_cover",
+      "fileName": "cover-routine-bubble-beard.svg",
+      "label": "Köpük Sakallı Diş Fırçalama (The Bubble-Beard Brushing Fun)",
+      "stageType": "bath",
+      "coStarFriendId": "pipo"
+    },
+    {
+      "id": "routine_tidy_race",
+      "kind": "tale_cover",
+      "fileName": "cover-routine-tidy-race.svg",
+      "label": "Zıplayan Oyuncakların Saklambacı (Hide-and-Seek of the Bouncy Toys)",
+      "stageType": "bedroom",
+      "coStarFriendId": "toto"
+    },
+    {
+      "id": "play_triangle_hat",
+      "kind": "tale_cover",
+      "fileName": "cover-play-triangle-hat.svg",
+      "label": "Üçgen Şapkalı Ağaç Ev (The Triangle-Hat Treehouse)",
+      "stageType": "park",
+      "coStarFriendId": "lulu"
+    },
+    {
+      "id": "play_counting_balloons",
+      "kind": "tale_cover",
+      "fileName": "cover-play-counting-balloons.svg",
+      "label": "On Balonluk Uçuş Macerası (The Ten-Balloon Float)",
+      "stageType": "park",
+      "coStarFriendId": "pipo"
+    },
+    {
+      "id": "party_surprise_cake",
+      "kind": "tale_cover",
+      "fileName": "cover-party-surprise-cake.svg",
+      "label": "Sürpriz Doğum Günü Pastası (The Surprise Birthday Cake)",
+      "stageType": "party",
+      "coStarFriendId": "toto"
+    },
+    {
+      "id": "party_star_pinata",
+      "kind": "tale_cover",
+      "fileName": "cover-party-star-pinata.svg",
+      "label": "Yıldız Pinyatadan Yağan Çıkartmalar (Stickers from the Star Piñata)",
+      "stageType": "party_evening",
+      "coStarFriendId": "lulu"
+    }
+  ]
+}

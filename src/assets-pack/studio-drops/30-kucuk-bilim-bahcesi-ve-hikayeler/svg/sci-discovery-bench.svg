@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="discovery_bench">
+  <defs>
+    <filter id="p30_sc_discovery_bench_discovery_bench_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+    <linearGradient id="p30_sc_discovery_bench_discovery_bench_bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4E0"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p30_sc_discovery_bench_discovery_bench_paper)">
+    <rect width="1280" height="720" fill="url(#p30_sc_discovery_bench_discovery_bench_bg)"/>
+    <rect x="110" y="454" width="1060" height="210" rx="28" fill="#E6BE8A" stroke="#3D322C" stroke-width="4.6"/>
+  </g>
+</svg>

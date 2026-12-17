@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="cozy_bedroom">
+      <defs>
+        <filter id="p22_sc_cozy_bedroom_cozy_bedroom_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+        <linearGradient id="p22_sc_cozy_bedroom_cozy_bedroom_w" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#F6F0E6"/><stop offset="100%" stop-color="#E7D9F0"/>
+        </linearGradient>
+      </defs>
+      <g filter="url(#p22_sc_cozy_bedroom_cozy_bedroom_paper)">
+        <rect width="1280" height="720" fill="url(#p22_sc_cozy_bedroom_cozy_bedroom_w)"/>
+        <path d="M510 76 L770 76 L770 300 L510 300 Z" fill="#6E7EA8" stroke="#3D322C" stroke-width="4.5"/>
+        <circle cx="688" cy="148" r="34" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.2"/>
+        <path d="M0 490 L1280 490 L1280 720 L0 720 Z" fill="#E3C39D" stroke="#3D322C" stroke-width="4.2"/>
+        <!-- Cozy storybook bed right -->
+        <path d="M770 400 L1180 400 L1180 568 L770 568 Z" fill="#B8A1D9" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M792 380 C810 350 900 350 920 380 L920 426 L792 426 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.8"/>
+        <!-- Round rug center -->
+        <ellipse cx="440" cy="608" rx="220" ry="52" fill="#81B29A" opacity="0.5" stroke="#3D322C" stroke-width="3.6"/>
+      </g>
+    </svg>

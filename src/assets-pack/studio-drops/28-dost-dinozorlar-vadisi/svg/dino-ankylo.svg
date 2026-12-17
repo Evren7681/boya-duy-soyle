@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="ankylo">
+  <defs><filter id="p28_d_ankylo_ankylo_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p28_d_ankylo_ankylo_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    <path d="M174 148 L198 148" stroke="#3D322C" stroke-width="7" stroke-linecap="round"/>
+             <circle cx="200" cy="148" r="12" fill="#E07A5F" stroke="#3D322C" stroke-width="3.6"/>
+             <path d="M56 156 C58 106 96 94 128 94 C160 94 182 118 182 156 L176 184 L154 184 L154 166 L96 166 L96 184 L74 184 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+             <circle cx="76" cy="138" r="4.2" fill="#3D322C"/>
+             <path d="M68 150 C74 156 80 156 86 150" fill="none" stroke="#3D322C" stroke-width="3" stroke-linecap="round"/>
+             <circle cx="116" cy="122" r="8" fill="#F2CC8F"/><circle cx="144" cy="126" r="8" fill="#F2CC8F"/>
+  </g>
+</svg>

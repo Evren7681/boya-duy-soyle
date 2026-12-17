@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="rainy">
+  <defs><filter id="p26_w_rainy_rainy_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+  <g filter="url(#p26_w_rainy_rainy_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    <path d="M68 130 C48 130 46 98 68 92 C70 64 108 54 128 72 C148 62 182 76 176 100 C194 106 190 130 170 130 Z" fill="#D5E7F0" stroke="#3D322C" stroke-width="4.2"/>
+           <g fill="#6BA3BE" stroke="#3D322C" stroke-width="2.6">
+             <path d="M88 146 C96 160 96 172 88 176 C80 172 80 160 88 146 Z"/>
+             <path d="M120 152 C128 166 128 178 120 182 C112 178 112 166 120 152 Z"/>
+             <path d="M152 146 C160 160 160 172 152 176 C144 172 144 160 152 146 Z"/>
+           </g>
+  </g>
+</svg>

@@ -1,4 +1,4 @@
-// ÜRETİLDİ: node tools/kod-paket-cevir.mjs; elle değiştirme. Kaynak: src/assets-pack/studio-drops/NN-*/ (16, 17, 18, 19, 20, 21)
+// ÜRETİLDİ: node tools/kod-paket-cevir.mjs; elle değiştirme. Kaynak: src/assets-pack/studio-drops/NN-*/ (16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30)
 // ---- 16-orman-muzik-grubu (forest-band-kit.js) ----
 (function(){'use strict';
 const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
@@ -2384,6 +2384,2416 @@ if (typeof window !== 'undefined') {
     renderSpaceSceneSvg,
     renderSpaceGearSvg,
     renderExplorerTaleCoverSvg,
+  };
+}
+
+})();
+// ---- 22-bobo-gunluk-rutin-ve-bakim (daily-routine-kit.js) ----
+(function(){'use strict';
+const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
+/**
+ * Boya · Duy · Söyle — Studio Drop Paket 22: Bobo'nun Sabah-Akşam Neşeli Rutinleri
+ * Dosya: src/assets-pack/studio-drops/22-bobo-gunluk-rutin-ve-bakim/daily-routine-kit.js
+ *
+ * 3–7 yaş için günlük öz-bakımı eğlenceli oyuna çeviren paket:
+ * - 8 Etkileşimli Rutin Adımı & Aracı (260×260 SVG, sabah/akşam kategorisi + Web Audio neşeli ses efekti)
+ * - 2 adet 16:9 Ev İçi Sıcak Sahne (Köpüklü Banyo Köşesi & Sıcak Masal Odası)
+ * - 4 adet Rutin Başarı Madalyonu (240×240 SVG)
+ */
+
+const ROUTINE_STEPS_8 = Object.freeze([
+  { id: 'toothbrush', fileName: 'routine-toothbrush.svg', trName: 'Köpüklü Diş Fırçası', enName: 'Sparkle Brush', period: 'both', verbTr: 'Fırçala!', cheerTr: 'Fırç-fırç! İnci gibi pırıl pırıl dişler!', motion: 'tool_action', badgeId: 'sparkle_teeth', freqHz: 523.25 },
+  { id: 'bubble_soap', fileName: 'routine-bubble-soap.svg', trName: 'Baloncuklu Sabun', enName: 'Bubble Soap', period: 'both', verbTr: 'Ellerini Yıka!', cheerTr: 'Şıp-şap! Köpükler dans ediyor, eller tertemiz!', motion: 'giggle_wiggle', badgeId: 'clean_hands', freqHz: 587.33 },
+  { id: 'warm_towel', fileName: 'routine-warm-towel.svg', trName: 'Yumuşak Havlu', enName: 'Cozy Towel', period: 'morning', verbTr: 'Kurulan!', cheerTr: 'Puf puf yumuşacık havluyla kurulandık!', motion: 'warm_hug', badgeId: 'clean_hands', freqHz: 659.25 },
+  { id: 'sunny_breakfast', fileName: 'routine-sunny-breakfast.svg', trName: 'Güneşli Kahvaltı', enName: 'Sunny Breakfast', period: 'morning', verbTr: 'Enerji Al!', cheerTr: 'Mmm! Güne süper enerjiyle başladık!', motion: 'joy_bounce', badgeId: 'sparkle_teeth', freqHz: 698.46 },
+  { id: 'toy_basket', fileName: 'routine-toy-basket.svg', trName: 'Oyuncak Sepeti', enName: 'Toy Basket', period: 'evening', verbTr: 'Odanı Topla!', cheerTr: 'Basket! Bütün oyuncaklar yuvasına yerleşti!', motion: 'clap_dance', badgeId: 'tidy_room', freqHz: 783.99 },
+  { id: 'cozy_pajamas', fileName: 'routine-cozy-pajamas.svg', trName: 'Yıldızlı Pijama', enName: 'Starry Pajamas', period: 'evening', verbTr: 'Pijamanı Giy!', cheerTr: 'Yıldızlı pijamalarla çok rahat olduk!', motion: 'joy_bounce', badgeId: 'dream_keeper', freqHz: 440.0 },
+  { id: 'story_lamp', fileName: 'routine-story-lamp.svg', trName: 'Gece Lambası', enName: 'Story Lamp', period: 'evening', verbTr: 'Işığı Kıs!', cheerTr: 'Sıcak fener ışığı odayı huzurla sardı.', motion: 'curious_lean', badgeId: 'dream_keeper', freqHz: 392.0 },
+  { id: 'goodnight_pillow', fileName: 'routine-goodnight-pillow.svg', trName: 'Bulut Yastık', enName: 'Cloud Pillow', period: 'evening', verbTr: 'Tatlı Rüyalar!', cheerTr: 'Ohhh... İyi geceler dostum, yarın görüşürüz!', motion: 'sleepy_yawn', badgeId: 'dream_keeper', freqHz: 329.63 },
+]);
+
+const HOME_SCENES_2 = Object.freeze([
+  { id: 'bubble_bath', fileName: 'home-bubble-bath.svg', trName: 'Köpüklü Banyo Köşesi', enName: 'Bubble Wash Corner' },
+  { id: 'cozy_bedroom', fileName: 'home-cozy-bedroom.svg', trName: 'Sıcak Masal Odası', enName: 'Cozy Storybook Room' },
+]);
+
+const ROUTINE_BADGES_4 = Object.freeze([
+  { id: 'sparkle_teeth', fileName: 'badge-sparkle-teeth.svg', trName: 'Pırıl Pırıl Diş Yıldızı', enName: 'Sparkle Smile Star' },
+  { id: 'clean_hands', fileName: 'badge-clean-hands.svg', trName: 'Köpük Kahramanı', enName: 'Bubble Hero' },
+  { id: 'tidy_room', fileName: 'badge-tidy-room.svg', trName: 'Düzenli Oda Yıldızı', enName: 'Tidy Room Star' },
+  { id: 'dream_keeper', fileName: 'badge-dream-keeper.svg', trName: 'Tatlı Rüya Bekçisi', enName: 'Sweet Dream Keeper' },
+]);
+
+let routineAudioCtx = null;
+
+/**
+ * Rutin tamamlandığında çocuk dostu kutlama tınısı çalar (Web Audio API).
+ * @param {number} [baseHz]
+ */
+function playRoutineCheerCue(baseHz = 523.25) {
+  if (typeof window === 'undefined') return false;
+  const Ctx = __bdsSes();
+  if (!Ctx) return false;
+  if (!routineAudioCtx) routineAudioCtx = new Ctx();
+  if (routineAudioCtx.state === 'suspended') routineAudioCtx.resume().catch(() => {});
+
+  const now = routineAudioCtx.currentTime;
+  [1, 1.25, 1.5].forEach((m, idx) => {
+    const osc = routineAudioCtx.createOscillator();
+    const gain = routineAudioCtx.createGain();
+    const st = now + idx * 0.08;
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(baseHz * m, st);
+    gain.gain.setValueAtTime(0.001, st);
+    gain.gain.linearRampToValueAtTime(0.12, st + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, st + 0.28);
+    osc.connect(gain);
+    gain.connect(routineAudioCtx.destination);
+    osc.start(st);
+    osc.stop(st + 0.3);
+  });
+  return true;
+}
+
+function paperFilter(uid) {
+  return `<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>`;
+}
+
+/**
+ * 8 Etkileşimli Rutin Aracı SVG üreticisi (260×260).
+ * @param {'toothbrush'|'bubble_soap'|'warm_towel'|'sunny_breakfast'|'toy_basket'|'cozy_pajamas'|'story_lamp'|'goodnight_pillow'} stepId
+ * @param {{ uid?: string }} [options]
+ */
+function renderRoutineStepSvg(stepId = 'toothbrush', { uid = 'p22r' } = {}) {
+  const u = `${uid}_${stepId}`;
+  let art = '';
+  switch (stepId) {
+    case 'toothbrush':
+      art = `<path d="M56 178 C84 156 154 108 194 82 C204 76 216 90 206 98 C164 128 96 176 68 196 C58 202 48 186 56 178 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="4"/>
+             <path d="M168 96 L196 78 L182 56 L154 74 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.6" stroke-linejoin="round"/>
+             <path d="M150 66 C158 50 176 48 184 60 C196 54 206 68 194 78" fill="#81B29A" stroke="#3D322C" stroke-width="3"/>
+             <circle cx="98" cy="108" r="12" fill="#EBF7FC" stroke="#3D322C" stroke-width="2.6"/><circle cx="76" cy="128" r="8" fill="#EBF7FC" stroke="#3D322C" stroke-width="2.4"/>`;
+      break;
+    case 'bubble_soap':
+      art = `<path d="M68 144 C64 108 98 92 130 92 C162 92 196 108 192 144 C188 178 72 178 68 144 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4.2"/>
+             <circle cx="88" cy="80" r="16" fill="#EBF7FC" stroke="#3D322C" stroke-width="3"/>
+             <circle cx="172" cy="76" r="12" fill="#EBF7FC" stroke="#3D322C" stroke-width="3"/>
+             <circle cx="132" cy="64" r="10" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.8"/>`;
+      break;
+    case 'warm_towel':
+      art = `<path d="M76 74 L184 74 L184 190 C166 198 148 184 130 192 C112 200 94 184 76 192 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+             <path d="M76 154 L184 154 M76 170 L184 170" stroke="#E07A5F" stroke-width="6"/>`;
+      break;
+    case 'sunny_breakfast':
+      art = `<circle cx="130" cy="136" r="70" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.2"/>
+             <circle cx="130" cy="136" r="52" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3"/>
+             <circle cx="114" cy="126" r="18" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.2"/>
+             <path d="M148 112 C164 106 176 126 164 148 C152 162 138 148 148 112 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="3.2"/>
+             <path d="M98 164 C118 178 144 178 162 162" fill="none" stroke="#81B29A" stroke-width="8" stroke-linecap="round"/>`;
+      break;
+    case 'toy_basket':
+      art = `<circle cx="104" cy="100" r="22" fill="#E07A5F" stroke="#3D322C" stroke-width="3.6"/>
+             <path d="M134 78 L174 78 L174 118 L134 118 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="3.6"/>
+             <path d="M68 116 L192 116 L178 194 L82 194 Z" fill="#D59A62" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+             <path d="M76 146 L184 146 M80 172 L180 172" stroke="#8C5A3C" stroke-width="3.2"/>`;
+      break;
+    case 'cozy_pajamas':
+      art = `<path d="M90 78 L170 78 L204 114 L182 136 L168 122 L168 194 L92 194 L92 122 L78 136 L56 114 Z" fill="#B8A1D9" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+             <path d="M130 112 L136 128 L152 130 L140 140 L144 156 L130 146 L116 156 L120 140 L108 130 L124 128 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.6"/>`;
+      break;
+    case 'story_lamp':
+      art = `<path d="M88 128 L106 72 L154 72 L172 128 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+             <path d="M130 128 L130 178" stroke="#3D322C" stroke-width="8" stroke-linecap="round"/>
+             <path d="M98 178 C98 164 162 164 162 178 L166 196 L94 196 Z" fill="#81B29A" stroke="#3D322C" stroke-width="4"/>`;
+      break;
+    default:
+      art = `<path d="M62 118 C52 92 94 74 130 82 C166 74 208 92 198 118 C210 156 184 188 130 184 C76 188 50 156 62 118 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.2"/>
+             <path d="M130 104 L136 122 L154 124 L140 134 L144 152 L130 142 L116 152 L120 134 L106 124 L124 122 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.8"/>`;
+      break;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260" role="img" aria-label="${stepId}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    <path d="M130 18 C198 18 242 62 242 130 C242 198 198 242 130 242 C62 242 18 198 18 130 C18 62 62 18 130 18 Z" fill="#FFF8EC" stroke="#EADBC7" stroke-width="4"/>
+    ${art}
+  </g>
+</svg>`;
+}
+
+/**
+ * 2 adet 16:9 Ev İçi Sıcak Sahne SVG üreticisi (1280×720).
+ * @param {'bubble_bath'|'cozy_bedroom'} sceneId
+ * @param {{ uid?: string }} [options]
+ */
+function renderHomeSceneSvg(sceneId = 'bubble_bath', { uid = 'p22s' } = {}) {
+  const u = `${uid}_${sceneId}`;
+  if (sceneId === 'cozy_bedroom') {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="cozy_bedroom">
+      <defs>
+        ${paperFilter(u)}
+        <linearGradient id="${u}_w" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#F6F0E6"/><stop offset="100%" stop-color="#E7D9F0"/>
+        </linearGradient>
+      </defs>
+      <g filter="url(#${u}_paper)">
+        <rect width="1280" height="720" fill="url(#${u}_w)"/>
+        <path d="M510 76 L770 76 L770 300 L510 300 Z" fill="#6E7EA8" stroke="#3D322C" stroke-width="4.5"/>
+        <circle cx="688" cy="148" r="34" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.2"/>
+        <path d="M0 490 L1280 490 L1280 720 L0 720 Z" fill="#E3C39D" stroke="#3D322C" stroke-width="4.2"/>
+        <!-- Cozy storybook bed right -->
+        <path d="M770 400 L1180 400 L1180 568 L770 568 Z" fill="#B8A1D9" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M792 380 C810 350 900 350 920 380 L920 426 L792 426 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.8"/>
+        <!-- Round rug center -->
+        <ellipse cx="440" cy="608" rx="220" ry="52" fill="#81B29A" opacity="0.5" stroke="#3D322C" stroke-width="3.6"/>
+      </g>
+    </svg>`;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="bubble_bath">
+    <defs>
+      ${paperFilter(u)}
+      <linearGradient id="${u}_b" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#EBF7FC"/><stop offset="100%" stop-color="#D4ECF4"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${u}_paper)">
+      <rect width="1280" height="720" fill="url(#${u}_b)"/>
+      <!-- Round mirror above sink -->
+      <ellipse cx="640" cy="218" rx="156" ry="132" fill="#FFFDF7" stroke="#E39B5A" stroke-width="14"/>
+      <ellipse cx="640" cy="218" rx="156" ry="132" fill="none" stroke="#3D322C" stroke-width="4"/>
+      <!-- Wooden vanity & ceramic sink -->
+      <path d="M0 472 L1280 472 L1280 720 L0 720 Z" fill="#E6BE8A" stroke="#3D322C" stroke-width="4.5"/>
+      <path d="M446 472 L834 472 C822 558 756 594 640 594 C524 594 458 558 446 472 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.2"/>
+      <!-- Soap bubbles floating -->
+      <g fill="#FFFDF7" stroke="#6BA3BE" stroke-width="3" opacity="0.82">
+        <circle cx="240" cy="220" r="24"/><circle cx="290" cy="176" r="14"/><circle cx="990" cy="210" r="26"/><circle cx="1044" cy="166" r="15"/>
+      </g>
+    </g>
+  </svg>`;
+}
+
+/**
+ * 4 Rutin Başarı Madalyonu SVG üreticisi (240×240).
+ * @param {'sparkle_teeth'|'clean_hands'|'tidy_room'|'dream_keeper'} badgeId
+ * @param {{ uid?: string }} [options]
+ */
+function renderRoutineBadgeSvg(badgeId = 'sparkle_teeth', { uid = 'p22b' } = {}) {
+  const u = `${uid}_${badgeId}`;
+  const palette = {
+    sparkle_teeth: '#F2CC8F',
+    clean_hands: '#6BA3BE',
+    tidy_room: '#81B29A',
+    dream_keeper: '#B8A1D9',
+  };
+  const fill = palette[badgeId] || '#F2CC8F';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${badgeId}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    <path d="M88 158 L72 220 L108 202 L120 224 L132 202 L168 220 L152 158 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round"/>
+    <circle cx="120" cy="108" r="68" fill="${fill}" stroke="#3D322C" stroke-width="4.2"/>
+    <circle cx="120" cy="108" r="52" fill="#FFFDF7" stroke="#3D322C" stroke-width="3"/>
+    <path d="M120 68 L131 94 L160 96 L138 114 L145 142 L120 126 L95 142 L102 114 L80 96 L109 94 Z" fill="${fill}" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+  </g>
+</svg>`;
+}
+
+if (typeof window !== 'undefined') {
+  window.BDS_ROUTINE_PACK22 = {
+    ROUTINE_STEPS_8,
+    HOME_SCENES_2,
+    ROUTINE_BADGES_4,
+    playRoutineCheerCue,
+    renderRoutineStepSvg,
+    renderHomeSceneSvg,
+    renderRoutineBadgeSvg,
+  };
+}
+
+})();
+// ---- 23-eglenceli-sekil-sayi-zeka-oyunlari (shapes-numbers-play-kit.js) ----
+(function(){'use strict';
+const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
+/**
+ * Boya · Duy · Söyle — Studio Drop Paket 23: Bobo'nun Eğlenceli Şekil, Sayı & Hafıza Oyun Parkı
+ * Dosya: src/assets-pack/studio-drops/23-eglenceli-sekil-sayi-zeka-oyunlari/shapes-numbers-play-kit.js
+ *
+ * - 6 Gülümseyen Şekil Arkadaşı (240×240 SVG — TR/EN şekil eşleştirme oyunu)
+ * - 10 Sayılabilir Noktalı Sayı Balonu (1–10 · 220×220 SVG — görsel içi metin olmadan organik nokta grupları + artan nota skalası)
+ * - 2 adet 16:9 Oyun Parkı & Ahşap Yapboz Masası Sahnesi (1280×720 SVG)
+ */
+
+const SHAPE_FRIENDS_6 = Object.freeze([
+  { id: 'circle', fileName: 'shape-circle.svg', trName: 'Daire', enName: 'Circle', color: '#E07A5F', clueTr: 'Güneş ve tekerlek gibi yuvarlacık!' },
+  { id: 'square', fileName: 'shape-square.svg', trName: 'Kare', enName: 'Square', color: '#6BA3BE', clueTr: 'Dört kenarı da eşit, pencere gibi!' },
+  { id: 'triangle', fileName: 'shape-triangle.svg', trName: 'Üçgen', enName: 'Triangle', color: '#81B29A', clueTr: 'Çatı ve parti şapkası gibi üç köşeli!' },
+  { id: 'star', fileName: 'shape-star.svg', trName: 'Yıldız', enName: 'Star', color: '#F2CC8F', clueTr: 'Gece gökyüzünde pırıl pırıl parlar!' },
+  { id: 'heart', fileName: 'shape-heart.svg', trName: 'Kalp', enName: 'Heart', color: '#E07A5F', clueTr: 'Sevgi ve sarılma şeklimiz!' },
+  { id: 'crescent', fileName: 'shape-crescent.svg', trName: 'Hilal', enName: 'Crescent', color: '#B8A1D9', clueTr: 'Gülümseyen Ay Dede gibi kıvrımlı!' },
+]);
+
+const NUMBER_BALLOONS_10 = Object.freeze([
+  { n: 1, fileName: 'num-01.svg', trName: 'Bir', enName: 'One', color: '#E07A5F', freqHz: 261.63 },
+  { n: 2, fileName: 'num-02.svg', trName: 'İki', enName: 'Two', color: '#F2CC8F', freqHz: 293.66 },
+  { n: 3, fileName: 'num-03.svg', trName: 'Üç', enName: 'Three', color: '#81B29A', freqHz: 329.63 },
+  { n: 4, fileName: 'num-04.svg', trName: 'Dört', enName: 'Four', color: '#6BA3BE', freqHz: 349.23 },
+  { n: 5, fileName: 'num-05.svg', trName: 'Beş', enName: 'Five', color: '#B8A1D9', freqHz: 392.0 },
+  { n: 6, fileName: 'num-06.svg', trName: 'Altı', enName: 'Six', color: '#E07A5F', freqHz: 440.0 },
+  { n: 7, fileName: 'num-07.svg', trName: 'Yedi', enName: 'Seven', color: '#F2CC8F', freqHz: 493.88 },
+  { n: 8, fileName: 'num-08.svg', trName: 'Sekiz', enName: 'Eight', color: '#81B29A', freqHz: 523.25 },
+  { n: 9, fileName: 'num-09.svg', trName: 'Dokuz', enName: 'Nine', color: '#6BA3BE', freqHz: 587.33 },
+  { n: 10, fileName: 'num-10.svg', trName: 'On', enName: 'Ten', color: '#B8A1D9', freqHz: 659.25 },
+]);
+
+const PLAY_SCENES_2 = Object.freeze([
+  { id: 'treehouse_park', fileName: 'play-treehouse-park.svg', trName: 'Ağaç Evli Oyun Parkı', enName: 'Treehouse Play Park' },
+  { id: 'wooden_puzzle', fileName: 'play-wooden-puzzle.svg', trName: 'Ahşap Şekil & Sayı Masası', enName: 'Wooden Puzzle Table' },
+]);
+
+let playAudioCtx = null;
+
+/**
+ * Sayı balonlarına veya şekillere dokununca tatlı ksilofon notası çalar.
+ * @param {number} [freqHz]
+ */
+function playCountNote(freqHz = 440) {
+  if (typeof window === 'undefined') return false;
+  const Ctx = __bdsSes();
+  if (!Ctx) return false;
+  if (!playAudioCtx) playAudioCtx = new Ctx();
+  if (playAudioCtx.state === 'suspended') playAudioCtx.resume().catch(() => {});
+
+  const now = playAudioCtx.currentTime;
+  const osc = playAudioCtx.createOscillator();
+  const gain = playAudioCtx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(freqHz, now);
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.linearRampToValueAtTime(0.16, now + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+  osc.connect(gain);
+  gain.connect(playAudioCtx.destination);
+  osc.start(now);
+  osc.stop(now + 0.36);
+  return true;
+}
+
+function paperFilter(uid) {
+  return `<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>`;
+}
+
+/**
+ * 6 Gülümseyen Şekil Arkadaşı SVG üreticisi (240×240).
+ * @param {'circle'|'square'|'triangle'|'star'|'heart'|'crescent'} shapeId
+ * @param {{ uid?: string }} [options]
+ */
+function renderShapeFriendSvg(shapeId = 'circle', { uid = 'p23s' } = {}) {
+  const u = `${uid}_${shapeId}`;
+  const face = (cy = 122) => `
+    <circle cx="106" cy="${cy}" r="4.6" fill="#3D322C"/><circle cx="134" cy="${cy}" r="4.6" fill="#3D322C"/>
+    <path d="M112 ${cy + 12} C118 ${cy + 20} 124 ${cy + 20} 130 ${cy + 12}" fill="none" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round"/>`;
+  let body = '';
+  if (shapeId === 'circle') {
+    body = `<circle cx="120" cy="120" r="68" fill="#E07A5F" stroke="#3D322C" stroke-width="4.4"/>${face(118)}`;
+  } else if (shapeId === 'square') {
+    body = `<rect x="56" y="56" width="128" height="128" rx="22" fill="#6BA3BE" stroke="#3D322C" stroke-width="4.4"/>${face(118)}`;
+  } else if (shapeId === 'triangle') {
+    body = `<path d="M120 46 L192 178 C196 186 190 192 182 192 L58 192 C50 192 44 186 48 178 Z" fill="#81B29A" stroke="#3D322C" stroke-width="4.4" stroke-linejoin="round"/>${face(144)}`;
+  } else if (shapeId === 'star') {
+    body = `<path d="M120 40 L142 94 L198 100 L156 138 L168 194 L120 164 L72 194 L84 138 L42 100 L98 94 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>${face(122)}`;
+  } else if (shapeId === 'heart') {
+    body = `<path d="M120 190 C70 156 46 120 56 88 C66 56 102 58 120 84 C138 58 174 56 184 88 C194 120 170 156 120 190 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4.4" stroke-linejoin="round"/>${face(118)}`;
+  } else {
+    body = `<path d="M148 52 C98 56 64 96 68 138 C72 178 118 202 166 182 C132 178 112 152 114 118 C116 86 130 66 148 52 Z" fill="#B8A1D9" stroke="#3D322C" stroke-width="4.4" stroke-linejoin="round"/>
+            <circle cx="92" cy="122" r="4.4" fill="#3D322C"/><path d="M88 136 C94 142 102 142 106 136" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>`;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${shapeId}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    <path d="M120 16 C184 16 224 56 224 120 C224 184 184 224 120 224 C56 224 16 184 16 120 C16 56 56 16 120 16 Z" fill="#FFFDF7" stroke="#EADBC7" stroke-width="3.8"/>
+    ${body}
+  </g>
+</svg>`;
+}
+
+/**
+ * 1–10 Sayılabilir Noktalı Balon SVG üreticisi (220×220 — görsel içi metin olmadan saf sayma noktaları).
+ * @param {number} n
+ * @param {{ uid?: string }} [options]
+ */
+function renderNumberBalloonSvg(n = 1, { uid = 'p23n' } = {}) {
+  const item = NUMBER_BALLOONS_10.find((x) => x.n === n) || NUMBER_BALLOONS_10[0];
+  const u = `${uid}_${item.n}`;
+  const cols = item.n <= 3 ? item.n : item.n <= 6 ? 3 : item.n <= 8 ? 4 : 5;
+  const rows = Math.ceil(item.n / cols);
+  let dots = '';
+  for (let i = 0; i < item.n; i++) {
+    const r = Math.floor(i / cols);
+    const c = i % cols;
+    const itemsInRow = r === rows - 1 ? item.n - r * cols : cols;
+    const cx = 110 + (c - (itemsInRow - 1) / 2) * 22;
+    const cy = 96 + (r - (rows - 1) / 2) * 24;
+    dots += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.6"/>`;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="count_${item.n}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    <path d="M110 172 C106 188 118 196 110 212" fill="none" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M110 26 C160 26 186 60 184 102 C182 142 146 168 110 172 C74 168 38 142 36 102 C34 60 60 26 110 26 Z" fill="${item.color}" stroke="#3D322C" stroke-width="4.2"/>
+    <path d="M102 170 L118 170 L114 180 L106 180 Z" fill="${item.color}" stroke="#3D322C" stroke-width="3"/>
+    ${dots}
+  </g>
+</svg>`;
+}
+
+/**
+ * 2 adet 16:9 Oyun Parkı & Ahşap Yapboz Masası Sahnesi SVG üreticisi (1280×720).
+ * @param {'treehouse_park'|'wooden_puzzle'} sceneId
+ * @param {{ uid?: string }} [options]
+ */
+function renderPlaySceneSvg(sceneId = 'treehouse_park', { uid = 'p23p' } = {}) {
+  const u = `${uid}_${sceneId}`;
+  if (sceneId === 'wooden_puzzle') {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="wooden_puzzle">
+      <defs>${paperFilter(u)}</defs>
+      <g filter="url(#${u}_paper)">
+        <rect width="1280" height="720" fill="#FFF8EC"/>
+        <rect x="64" y="64" width="1152" height="592" rx="44" fill="#E6BE8A" stroke="#3D322C" stroke-width="5"/>
+        <rect x="104" y="104" width="1072" height="512" rx="30" fill="#F5DFC0" stroke="#3D322C" stroke-width="3.6"/>
+        <!-- Subtle recessed puzzle cutouts -->
+        <circle cx="290" cy="360" r="88" fill="#E5CBA6" stroke="#3D322C" stroke-width="3" stroke-dasharray="10 10"/>
+        <rect x="552" y="272" width="176" height="176" rx="28" fill="#E5CBA6" stroke="#3D322C" stroke-width="3" stroke-dasharray="10 10"/>
+        <path d="M990 272 L1076 446 L904 446 Z" fill="#E5CBA6" stroke="#3D322C" stroke-width="3" stroke-dasharray="10 10"/>
+      </g>
+    </svg>`;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="treehouse_park">
+    <defs>
+      ${paperFilter(u)}
+      <linearGradient id="${u}_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#BEE2F0"/><stop offset="100%" stop-color="#FFFDF7"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${u}_paper)">
+      <rect width="1280" height="720" fill="url(#${u}_sky)"/>
+      <path d="M0 440 C320 384 960 384 1280 440 L1280 720 L0 720 Z" fill="#8CC0A4" stroke="#3D322C" stroke-width="4.2"/>
+      <!-- Cozy treehouse left -->
+      <path d="M230 270 L230 560" stroke="#8C5A3C" stroke-width="46" stroke-linecap="round"/>
+      <path d="M110 218 L230 130 L350 218 L350 326 L110 326 Z" fill="#E39B5A" stroke="#3D322C" stroke-width="4.4" stroke-linejoin="round"/>
+      <circle cx="230" cy="248" r="30" fill="#6BA3BE" stroke="#3D322C" stroke-width="4"/>
+      <!-- Rainbow slide right -->
+      <path d="M840 310 C910 310 950 480 1120 536" fill="none" stroke="#E07A5F" stroke-width="28" stroke-linecap="round"/>
+      <path d="M840 310 C910 310 950 480 1120 536" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+      <path d="M812 308 L812 536 M864 308 L864 536" stroke="#C98A51" stroke-width="10" stroke-linecap="round"/>
+    </g>
+  </svg>`;
+}
+
+if (typeof window !== 'undefined') {
+  window.BDS_PLAY_PARK_PACK23 = {
+    SHAPE_FRIENDS_6,
+    NUMBER_BALLOONS_10,
+    PLAY_SCENES_2,
+    playCountNote,
+    renderShapeFriendSvg,
+    renderNumberBalloonSvg,
+    renderPlaySceneSvg,
+  };
+}
+
+})();
+// ---- 24-dogum-gunu-senligi-ve-hikayeler (birthday-party-and-tales.js) ----
+(function(){'use strict';
+const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
+/**
+ * Boya · Duy · Söyle — Studio Drop Paket 24: Doğum Günü & Arkadaşlık Şenliği + 6 Yeni Hikâye
+ * Dosya: src/assets-pack/studio-drops/24-dogum-gunu-senligi-ve-hikayeler/birthday-party-and-tales.js
+ *
+ * - 8 Etkileşimli Parti & Kutlama Öğesi (240×240 SVG — mum üfle, balon patlat, hediye aç, pinyata salla!)
+ * - 2 adet 16:9 Parti Bahçesi Sahnesi (Güneşli Doğum Günü Bahçesi & Fenerli Akşam Şenliği)
+ * - 6 adet yepyeni 4-sahneli "Rutin, Oyun Parkı & Doğum Günü" hikâyesi (`PARTY_ROUTINE_TALES_6`) + 6 kapak SVG
+ */
+
+const PARTY_ITEMS_8 = Object.freeze([
+  { id: 'birthday_cake', fileName: 'party-birthday-cake.svg', trName: 'Mumlu Pasta', enName: 'Birthday Cake', actionTr: 'Mumu Üfle!', cheerTr: 'Püüüf! Dileğin yıldızlara uçtu, iyi ki doğdun!' },
+  { id: 'balloon_bunch', fileName: 'party-balloon-bunch.svg', trName: 'Şenlik Balonları', enName: 'Party Balloons', actionTr: 'Balon Zıplat!', cheerTr: 'Pıt-pıt! Balonlardan renkli konfetiler saçıldı!' },
+  { id: 'gift_box', fileName: 'party-gift-box.svg', trName: 'Sürpriz Hediye', enName: 'Surprise Gift', actionTr: 'Hediyeyi Aç!', cheerTr: 'Yaşasın! Kutudan sıcacık dostluk rozeti çıktı!' },
+  { id: 'party_hat', fileName: 'party-hat.svg', trName: 'Ponpon Şapka', enName: 'Party Hat', actionTr: 'Şapka Tak!', cheerTr: 'Ponponlar zıplıyor, harika görünüyorsun!' },
+  { id: 'confetti_popper', fileName: 'party-confetti-popper.svg', trName: 'Konfeti Borusu', enName: 'Confetti Popper', actionTr: 'Konfeti Patlat!', cheerTr: 'Paaat! Gökkuşağı kâğıtları yağıyor!' },
+  { id: 'pinata_star', fileName: 'party-pinata-star.svg', trName: 'Yıldız Pinyata', enName: 'Star Pinata', actionTr: 'Pinyata Salla!', cheerTr: 'Şıngır! İçinden parlayan çıkartmalar yağdı!' },
+  { id: 'lemonade_jug', fileName: 'party-lemonade-jug.svg', trName: 'Çilekli Limonata', enName: 'Berry Lemonade', actionTr: 'İkram Et!', cheerTr: 'Ferah ferah! Dostlarla paylaşmak çok güzel!' },
+  { id: 'friendship_banner', fileName: 'party-friendship-banner.svg', trName: 'Dostluk Süsü', enName: 'Party Banner', actionTr: 'Bahçeyi Süsle!', cheerTr: 'Rengârenk süslerle bahçemiz şenlendi!' },
+]);
+
+const PARTY_SCENES_2 = Object.freeze([
+  { id: 'party_garden', fileName: 'party-garden-stage.svg', trName: 'Güneşli Doğum Günü Bahçesi', enName: 'Sunny Party Garden' },
+  { id: 'party_evening', fileName: 'party-lantern-evening.svg', trName: 'Fenerli Akşam Şenliği', enName: 'Lantern Evening Party' },
+]);
+
+const PARTY_ROUTINE_TALES_6 = Object.freeze([
+  {
+    id: 'routine_bubble_beard',
+    fileName: 'cover-routine-bubble-beard.svg',
+    titleTr: 'Köpük Sakallı Diş Fırçalama',
+    titleEn: 'The Bubble-Beard Brushing Fun',
+    taglineTr: 'Bobo ile Pipo diş fırçalarken köpükten komik sakal yaptı!',
+    valueTr: 'Öz-Bakım & Neşe',
+    stageType: 'bath',
+    coStarFriendId: 'pipo',
+    scenes: [
+      { speaker: 'Bobo', boboMotion: 'tool_action', friendMotion: 'curious_lean', age34Tr: 'Günaydın! Köpüklü diş fırçamız göreve hazır.', age34En: 'Good morning! Our bubbly toothbrush is ready.', age57Tr: 'Bobo ve Kirpi Pipo güneşli banyoda ayna karşısına geçip diş fırçalama oyununu başlattı.', age57En: 'Bobo and Pipo stood before the sunny mirror to begin their toothbrushing game.', interactiveActionTr: 'Fırç-Fırç Fırçala!', funnyTwistTr: 'Pipo’nun çenesinde bulut gibi bembeyaz bir köpük sakal oluştu!' },
+      { speaker: 'Kirpi Pipo', boboMotion: 'giggle_wiggle', friendMotion: 'joy_bounce', age34Tr: 'Pipo güldü: "Aynadaki dede kim Bobo? Hihihi!"', age34En: 'Pipo laughed: "Who is that bubble grandpa? Hehehe!"', age57Tr: 'Bobo da yanağına minik köpük bıyık yapınca ikisi birden aynaya bakıp kıkırdadı.', age57En: 'Bobo added a tiny bubble mustache and both friends giggled in the mirror!', interactiveActionTr: 'Ellerini Köpürt!', funnyTwistTr: 'Lavabodan üç parlak sabun baloncuğu uçup tavana kondu!' },
+      { speaker: 'Bobo', boboMotion: 'warm_hug', friendMotion: 'clap_dance', age34Tr: 'Yumuşacık havluyla kurulandık, dişlerimiz parlıyor!', age34En: 'We dried with a cozy towel—sparkly clean teeth!', age57Tr: 'Pırıl pırıl gülümsemeler ortaya çıkınca banyo köşesinde Pırıl Diş Yıldızı parladı!', age57En: 'Their bright smiles unlocked the shiny Sparkle Smile Star!', interactiveActionTr: 'Gülümse & Parla!', funnyTwistTr: 'Ayna kenarından altın gibi iki minik yıldız parladı!' },
+      { speaker: 'Bobo & Pipo', boboMotion: 'joy_bounce', friendMotion: 'joy_bounce', age34Tr: 'Temiz olmak çok keyifli! Şimdi güneşli kahvaltı vakti.', age34En: 'Being clean is so fun! Now sunny breakfast time.', age57Tr: 'Sabah rutini kahkahayla tamamlandı. Kahvaltıda tabağına ne koyalım?', age57En: 'Morning routine complete with giggles. What shall we put on your breakfast plate?', interactiveActionTr: 'Kahvaltıya Koş!', funnyTwistTr: 'Güneş pencereden girip masaya sıcacık ışık serdi!' },
+    ],
+    choices: [
+      { id: 'c1', labelTr: 'Ballı Muzlu Tost', replyTr: 'Mmm! Süper enerjiyle oyuna hazırsın!', replyEn: 'Mmm! Ready to play with happy energy!' },
+      { id: 'c2', labelTr: 'Peynir & Kıtır Havuç', replyTr: 'Kıtır kıtır harika bir sabah seçimi!', replyEn: 'A crunchy wonderful morning pick!' },
+    ],
+  },
+  {
+    id: 'routine_tidy_race',
+    fileName: 'cover-routine-tidy-race.svg',
+    titleTr: 'Zıplayan Oyuncakların Saklambacı',
+    titleEn: 'Hide-and-Seek of the Bouncy Toys',
+    taglineTr: 'Odayı toplarken renkli toplar sepete basket gibi uçtu!',
+    valueTr: 'Sorumluluk & Düzen',
+    stageType: 'bedroom',
+    coStarFriendId: 'toto',
+    scenes: [
+      { speaker: 'Kaplumbağa Toto', boboMotion: 'curious_lean', friendMotion: 'idle_alive', age34Tr: 'Oyun bitti, oda rengârenk oyuncaklarla dolu!', age34En: 'Playtime is done, toys are all around the room!', age57Tr: 'Bobo ve Toto gün boyu oynadıktan sonra odalarını toplamak için eğlenceli bir basket oyunu kurdu.', age57En: 'After playing all day, Bobo and Toto turned tidying up into a fun basket game!', interactiveActionTr: 'Topu Sepete At!', funnyTwistTr: 'Kırmızı top sepete girip "Yaşasın!" der gibi zıpladı!' },
+      { speaker: 'Bobo', boboMotion: 'clap_dance', friendMotion: 'joy_bounce', age34Tr: 'Mavi küp de yuvaya! Bir, iki, üç—harika gidiyoruz!', age34En: 'Blue block into the basket! One, two, three—great job!', age57Tr: 'Toto yastığın altında saklanan minik sarı bloğu bulunca ikisi de alkış tuttu.', age57En: 'Toto found a tiny yellow block hiding under the pillow and both cheered!', interactiveActionTr: 'Gizli Bloğu Bul!', funnyTwistTr: 'Oyuncak sepeti dolunca etrafında Düzenli Oda Yıldızı parladı!' },
+      { speaker: 'Kaplumbağa Toto', boboMotion: 'warm_hug', friendMotion: 'sleepy_yawn', age34Tr: 'Yıldızlı pijamalar giyildi, gece lambası yandı.', age34En: 'Starry pajamas are on and the night lamp glows.', age57Tr: 'Oda tertemiz olunca gece lambasının yumuşak ışığı altında masal vakti geldi.', age57En: 'With the room tidy and cozy, story time began under the warm lamp glow.', interactiveActionTr: 'Gece Lambasını Yak!', funnyTwistTr: 'Tavanda yıldız ve ay gölgeleri tatlı tatlı dönmeye başladı!' },
+      { speaker: 'Bobo & Toto', boboMotion: 'sleepy_yawn', friendMotion: 'sleepy_yawn', age34Tr: 'Düzenli odada uyumak pamuk gibi rahat!', age34En: 'Sleeping in a tidy room feels soft as cotton!', age57Tr: 'Harika iş çıkardın! Şimdi uyku öncesi hangi sakin adımı seçelim?', age57En: 'Great job! Which calm bedtime step shall we pick now?', interactiveActionTr: 'İyi Geceler De!', funnyTwistTr: 'Bulut yastık puf diye kabarıp iyi geceler fısıldadı!' },
+    ],
+    choices: [
+      { id: 'c1', labelTr: 'Derin Nefes & Yıldız Sayma', replyTr: 'Bir, iki, üç yıldız... Tatlı rüyalar!', replyEn: 'One, two, three stars... Sweet dreams!' },
+      { id: 'c2', labelTr: 'Kısa Bir Uyku Masalı', replyTr: 'Fener ışığında en huzurlu masal başlıyor!', replyEn: 'The coziest lantern story begins!' },
+    ],
+  },
+  {
+    id: 'play_triangle_hat',
+    fileName: 'cover-play-triangle-hat.svg',
+    titleTr: 'Üçgen Şapkalı Ağaç Ev',
+    titleEn: 'The Triangle-Hat Treehouse',
+    taglineTr: 'Kare, üçgen ve daire birleşip harika bir ağaç ev oldu!',
+    valueTr: 'Şekilleri Keşfetmek',
+    stageType: 'park',
+    coStarFriendId: 'lulu',
+    scenes: [
+      { speaker: 'Baykuş Lulu', boboMotion: 'curious_lean', friendMotion: 'joy_bounce', age34Tr: 'Oyun parkındayız! Kare duvar, üçgen çatı oluyor!', age34En: 'At the play park! Square walls and a triangle roof!', age57Tr: 'Bobo ve Ressam Baykuş Lulu dev ahşap şekillerle ağaç evlerini süslemeye başladı.', age57En: 'Bobo and Owl Lulu decorated their treehouse using giant friendly wooden shapes!', interactiveActionTr: 'Üçgen Çatıyı Koy!', funnyTwistTr: 'Üçgen çatı gülümsedi: "Ben aynı zamanda parti şapkasıyım!"' },
+      { speaker: 'Bobo', boboMotion: 'joy_bounce', friendMotion: 'clap_dance', age34Tr: 'Yuvarlak daire pencere oldu! Bak, güneş gibi!', age34En: 'The round circle became a sunny window!', age57Tr: 'Daire pencereden gökyüzüne bakınca parlak yıldız ve tatlı hilal de oyuna katıldı.', age57En: 'Peeking through the circle window, Star and Crescent joined the fun too!', interactiveActionTr: 'Daire Pencereyi Tak!', funnyTwistTr: 'Pencereden iki neşeli kelebek geçip alkış yaptı!' },
+      { speaker: 'Baykuş Lulu', boboMotion: 'giggle_wiggle', friendMotion: 'giggle_wiggle', age34Tr: 'Gökkuşağı kaydıraktan vııın diye kaydık!', age34En: 'Wheee! We zoomed down the rainbow slide!', age57Tr: 'Ağaç ev bitince ikisi de rengârenk kaydıraktan kahkahalarla kaydı!', age57En: 'Once the treehouse was done, both zoomed down the rainbow slide laughing!', interactiveActionTr: 'Kaydıraktan Kay!', funnyTwistTr: 'Kaydırağın sonunda kalp şeklinde yumuşak yastık onları karşıladı!' },
+      { speaker: 'Bobo & Lulu', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Şekillerle her şeyi kurabiliriz!', age34En: 'With shapes we can build anything!', age57Tr: 'Ağaç ev şahane oldu. Kapısına hangi şekil arkadaşını asalım?', age57En: 'The treehouse looks awesome. Which shape friend shall we hang on the door?', interactiveActionTr: 'Kapıyı Süsle!', funnyTwistTr: 'Bütün şekil arkadaşları el sallayarak selam verdi!' },
+    ],
+    choices: [
+      { id: 'c1', labelTr: 'Parlak Yıldız Asalım', replyTr: 'Yıldız ağaç evin kapısında ışıl ışıl parladı!', replyEn: 'Star sparkled brightly on the treehouse door!' },
+      { id: 'c2', labelTr: 'Sıcacık Kalp Asalım', replyTr: 'Dostluk kalbi herkesi sevgiyle karşılıyor!', replyEn: 'The warm heart welcomes every friend!' },
+    ],
+  },
+  {
+    id: 'play_counting_balloons',
+    fileName: 'cover-play-counting-balloons.svg',
+    titleTr: 'On Balonluk Uçuş Macerası',
+    titleEn: 'The Ten-Balloon Float',
+    taglineTr: '1’den 10’a sayarken balonlar Pipo’yu puf diye havalandırdı!',
+    valueTr: '1–10 Sayma Keyfi',
+    stageType: 'park',
+    coStarFriendId: 'pipo',
+    scenes: [
+      { speaker: 'Bobo', boboMotion: 'joy_bounce', friendMotion: 'curious_lean', age34Tr: 'Bir, iki, üç! Rengârenk sayı balonları hazır.', age34En: 'One, two, three! Colorful counting balloons are ready.', age57Tr: 'Bobo oyun masasında üstünde noktalar olan on tane neşeli balon şişirdi.', age57En: 'At the play table, Bobo inflated ten cheerful balloons covered in countable dots.', interactiveActionTr: '5’e Kadar Say!', funnyTwistTr: 'Her balona dokundukça do-re-mi gibi tatlı bir nota çaldı!' },
+      { speaker: 'Kirpi Pipo', boboMotion: 'giggle_wiggle', friendMotion: 'joy_bounce', age34Tr: 'Altı, yedi, sekiz! Balonlar Pipo’nun şapkasını kaldırdı!', age34En: 'Six, seven, eight! Balloons lifted Pipo’s hat!', age57Tr: 'Dokuz ve onuncu balon da eklenince Pipo’nun şapkası havada komikçe süzülmeye başladı!', age57En: 'When balloons nine and ten joined in, Pipo’s hat floated right into the air!', interactiveActionTr: '10’a Kadar Tamamla!', funnyTwistTr: 'Bobo zıplayıp şapkayı yakaladı ve ikisi birden kahkaha attı!' },
+      { speaker: 'Bobo', boboMotion: 'clap_dance', friendMotion: 'clap_dance', age34Tr: 'Yaşasın! On balonu da hep birlikte saydık!', age34En: 'Hooray! We counted all ten balloons together!', age57Tr: 'Bobo ile Pipo her sayıyı alkışla kutladı; gökyüzü notalarla doldu.', age57En: 'Bobo and Pipo celebrated every number with claps and musical notes!', interactiveActionTr: 'Müzikli Sayma Yap!', funnyTwistTr: 'On balon birden gökkuşağı sırasına dizildi!' },
+      { speaker: 'Bobo & Pipo', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Saymak oyun gibi, çok eğlenceli!', age34En: 'Counting feels like a joyful game!', age57Tr: 'Süper saydın! En çok hangi sayı balonunun rengini sevdin?', age57En: 'Super counting! Which balloon color was your favorite?', interactiveActionTr: 'Balonları Selamla!', funnyTwistTr: 'Balonlar neşeyle sallanıp konfeti yağdırdı!' },
+    ],
+    choices: [
+      { id: 'c1', labelTr: 'Beş Numaralı Lavanta Balon', replyTr: 'Beş noktalı lavanta balon sana özel parladı!', replyEn: 'The five-dot lavender balloon glowed for you!' },
+      { id: 'c2', labelTr: 'On Numaralı Şenlik Balonu', replyTr: 'On üzerinden on! Harikasın!', replyEn: 'Ten out of ten! You are amazing!' },
+    ],
+  },
+  {
+    id: 'party_surprise_cake',
+    fileName: 'cover-party-surprise-cake.svg',
+    titleTr: 'Sürpriz Doğum Günü Pastası',
+    titleEn: 'The Surprise Birthday Cake',
+    taglineTr: 'Dostlar gizlice dev bir çilekli pasta hazırlayıp sürpriz yaptı!',
+    valueTr: 'Arkadaşlık & Kutlama',
+    stageType: 'party',
+    coStarFriendId: 'toto',
+    scenes: [
+      { speaker: 'Bobo', boboMotion: 'curious_lean', friendMotion: 'joy_bounce', age34Tr: 'Şşşt! Bahçede sürpriz parti hazırlıyoruz!', age34En: 'Shhh! We are setting up a surprise garden party!', age57Tr: 'Bobo ve Toto, bahçeyi rengârenk bayraklarla süsleyip en sevimli dostluk pastasını hazırladı.', age57En: 'Bobo and Toto decorated the garden with banners and prepared the happiest berry cake.', interactiveActionTr: 'Bahçeyi Süsle!', funnyTwistTr: 'Toto’nun başına ponponlu parti şapkası konunca ponpon zıp zıp oynadı!' },
+      { speaker: 'Kaplumbağa Toto', boboMotion: 'clap_dance', friendMotion: 'clap_dance', age34Tr: 'Sürpriiiz! Bütün dostlar bahçeye geldi!', age34En: 'Surprise! All the friends arrived in the garden!', age57Tr: 'Kirpi Pipo ve Baykuş Lulu bahçeye adım atınca herkes hep bir ağızdan "Yaşasın!" dedi.', age57En: 'When Pipo and Lulu stepped into the garden, everyone cheered together!', interactiveActionTr: 'Konfeti Patlat!', funnyTwistTr: 'Konfetiler havada süzülüp çilekli limonatanın üstünde dans etti!' },
+      { speaker: 'Bobo', boboMotion: 'joy_bounce', friendMotion: 'giggle_wiggle', age34Tr: 'Bir dilek tut ve mumları püüüf diye üfle!', age34En: 'Make a wish and blow out the candles—poof!', age57Tr: 'Herkes gözlerini kapayıp güzel bir dilek tuttu; tek nefeste tüm mumlar neşeyle söndü!', age57En: 'Everyone made a happy wish and blew out the glowing candles together!', interactiveActionTr: 'Mumları Üfle!', funnyTwistTr: 'Mumların dumanı havada kocaman gülen bir kalp çizdi!' },
+      { speaker: 'Bobo & Toto', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'En güzel hediye dostlarla gülmek!', age34En: 'The best gift is laughing with friends!', age57Tr: 'Parti harika geçti! Şimdi sürpriz hediye kutusundan ne çıksın istersin?', age57En: 'The party was wonderful! What should pop out of the gift box?', interactiveActionTr: 'Hediyeyi Aç!', funnyTwistTr: 'Kutudan rengârenk müzik notaları ve kucak dolusu sevgi çıktı!' },
+    ],
+    choices: [
+      { id: 'c1', labelTr: 'Parlayan Boya Kalemi Seti', replyTr: 'Yeni resimler çizmek için harika bir hediye!', replyEn: 'A wonderful gift for drawing new worlds!' },
+      { id: 'c2', labelTr: 'Kocaman Bir Dostluk Sarılması', replyTr: 'Bobo ve tüm dostlar sana sımsıkı sarıldı!', replyEn: 'Bobo and all friends gave you a giant warm hug!' },
+    ],
+  },
+  {
+    id: 'party_star_pinata',
+    fileName: 'cover-party-star-pinata.svg',
+    titleTr: 'Yıldız Pinyatadan Yağan Çıkartmalar',
+    titleEn: 'Stickers from the Star Piñata',
+    taglineTr: 'Fenerli akşam şenliğinde pinyatadan ışıl ışıl çıkartmalar yağdı!',
+    valueTr: 'Paylaşma Sevinci',
+    stageType: 'party_evening',
+    coStarFriendId: 'lulu',
+    scenes: [
+      { speaker: 'Baykuş Lulu', boboMotion: 'idle_alive', friendMotion: 'joy_bounce', age34Tr: 'Fenerler yandı! Ağaçta kocaman yıldız pinyata sallanıyor.', age34En: 'Lanterns glow! A big star piñata sways on the tree.', age57Tr: 'Akşam şenliğinde bahçe fenerleri yanınca Bobo ve Lulu parlayan yıldız pinyatayı astı.', age57En: 'As warm lanterns glowed at the evening party, Bobo and Lulu hung the shiny star piñata.', interactiveActionTr: 'Pinyatayı Salla!', funnyTwistTr: 'Pinyata sallandıkça içinden tatlı çıngırak sesleri geldi!' },
+      { speaker: 'Bobo', boboMotion: 'tool_action', friendMotion: 'clap_dance', age34Tr: 'Bir, iki, üç—tık! Pinyata açıldı, yıldızlar yağıyor!', age34En: 'One, two, three—tap! The piñata opened with starry stickers!', age57Tr: 'Bobo yumuşak çubukla nazikçe dokununca pinyatadan şeker yerine parlayan dostluk çıkartmaları yağdı!', age57En: 'With one gentle tap, glowing friendship stickers rained down from the star piñata!', interactiveActionTr: 'Çıkartmaları Topla!', funnyTwistTr: 'Minik bir yıldız çıkartması tam Lulu’nun burnuna yapıştı!' },
+      { speaker: 'Baykuş Lulu', boboMotion: 'giggle_wiggle', friendMotion: 'giggle_wiggle', age34Tr: 'Herkes çıkartmasını dostuyla paylaştı!', age34En: 'Everyone shared their stickers with a friend!', age57Tr: 'Bobo, Lulu, Pipo ve Toto çıkartmalarını değiş tokuş edip albümlerine yapıştırdı.', age57En: 'Bobo, Lulu, Pipo, and Toto traded stickers and placed them in their album.', interactiveActionTr: 'Albüme Yapıştır!', funnyTwistTr: 'Bahçedeki bütün fenerler alkışla parlayıp gökyüzünü aydınlattı!' },
+      { speaker: 'Bobo & Lulu', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Ne güzel bir şenlik oldu, teşekkürler dostum!', age34En: 'What a joyful celebration, thank you friend!', age57Tr: 'Şenlik kahkahalarla bitti. Son olarak bahçede hangi kutlamayı yapalım?', age57En: 'The celebration ended happily. What final cheer shall we do?', interactiveActionTr: 'Şenliği Kutla!', funnyTwistTr: 'Gökten yumuşacık altın yıldız konfetileri yağdı!' },
+    ],
+    choices: [
+      { id: 'c1', labelTr: 'Birlikte Şarkı Söyleyelim', replyTr: 'La-la-la! Orman şenliği şarkısı gökyüzüne yükseldi!', replyEn: 'La-la-la! The forest celebration song rose to the stars!' },
+      { id: 'c2', labelTr: 'Fenerlerle İyi Geceler Yürüyüşü', replyTr: 'Sıcak fener ışığında huzurlu bir akşam sonu!', replyEn: 'A peaceful lantern stroll to end the evening!' },
+    ],
+  },
+]);
+
+function getPartyRoutineTaleById(taleId) {
+  return PARTY_ROUTINE_TALES_6.find((t) => t.id === taleId) || PARTY_ROUTINE_TALES_6[0];
+}
+
+let partyAudioCtx = null;
+
+/**
+ * Parti & kutlama fanfarı (Web Audio API).
+ */
+function playPartyFanfareCue() {
+  if (typeof window === 'undefined') return false;
+  const Ctx = __bdsSes();
+  if (!Ctx) return false;
+  if (!partyAudioCtx) partyAudioCtx = new Ctx();
+  if (partyAudioCtx.state === 'suspended') partyAudioCtx.resume().catch(() => {});
+
+  const now = partyAudioCtx.currentTime;
+  [523.25, 659.25, 783.99, 1046.5].forEach((hz, idx) => {
+    const osc = partyAudioCtx.createOscillator();
+    const gain = partyAudioCtx.createGain();
+    const st = now + idx * 0.08;
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(hz, st);
+    gain.gain.setValueAtTime(0.001, st);
+    gain.gain.linearRampToValueAtTime(0.13, st + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, st + 0.32);
+    osc.connect(gain);
+    gain.connect(partyAudioCtx.destination);
+    osc.start(st);
+    osc.stop(st + 0.35);
+  });
+  return true;
+}
+
+function paperFilter(uid) {
+  return `<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>`;
+}
+
+/**
+ * 8 Parti & Kutlama Öğesi SVG üreticisi (240×240).
+ * @param {'birthday_cake'|'balloon_bunch'|'gift_box'|'party_hat'|'confetti_popper'|'pinata_star'|'lemonade_jug'|'friendship_banner'} itemId
+ * @param {{ uid?: string, candlesLit?: boolean }} [options]
+ */
+function renderPartyItemSvg(itemId = 'birthday_cake', { uid = 'p24p', candlesLit = true } = {}) {
+  const u = `${uid}_${itemId}`;
+  let art = '';
+  switch (itemId) {
+    case 'birthday_cake':
+      art = `<path d="M58 134 L182 134 L178 190 C176 198 64 198 62 190 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="4.2"/>
+             <path d="M56 134 C72 152 94 134 112 148 C130 132 152 152 184 134 C178 112 62 112 56 134 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="3.8"/>
+             <path d="M96 86 L106 86 L106 118 L96 118 Z M134 86 L144 86 L144 118 L134 118 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="3"/>
+             ${candlesLit ? '<path d="M101 62 C108 72 108 82 101 86 C94 82 94 72 101 62 Z M139 62 C146 72 146 82 139 86 C132 82 132 72 139 62 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.6"/>' : ''}`;
+      break;
+    case 'balloon_bunch':
+      art = `<path d="M90 134 L118 198 M152 130 L122 198 M120 118 L120 198" stroke="#3D322C" stroke-width="3"/>
+             <ellipse cx="86" cy="100" rx="28" ry="34" fill="#E07A5F" stroke="#3D322C" stroke-width="3.8"/>
+             <ellipse cx="154" cy="96" rx="28" ry="34" fill="#6BA3BE" stroke="#3D322C" stroke-width="3.8"/>
+             <ellipse cx="120" cy="82" rx="30" ry="36" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.8"/>`;
+      break;
+    case 'gift_box':
+      art = `<rect x="64" y="102" width="112" height="88" rx="12" fill="#81B29A" stroke="#3D322C" stroke-width="4.2"/>
+             <rect x="56" y="84" width="128" height="24" rx="8" fill="#6FA38A" stroke="#3D322C" stroke-width="4"/>
+             <rect x="108" y="84" width="24" height="106" fill="#E07A5F" stroke="#3D322C" stroke-width="3.4"/>
+             <path d="M120 84 C98 54 74 68 94 84 M120 84 C142 54 166 68 146 84" fill="#E07A5F" stroke="#3D322C" stroke-width="3.6"/>`;
+      break;
+    case 'party_hat':
+      art = `<path d="M120 56 L176 184 C150 194 90 194 64 184 Z" fill="#B8A1D9" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+             <circle cx="120" cy="52" r="14" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.6"/>
+             <circle cx="106" cy="128" r="8" fill="#FFFDF7"/><circle cx="136" cy="152" r="8" fill="#F2CC8F"/>`;
+      break;
+    case 'confetti_popper':
+      art = `<path d="M68 182 L106 106 L160 156 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+             <circle cx="144" cy="78" r="9" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.6"/>
+             <circle cx="176" cy="100" r="8" fill="#6BA3BE" stroke="#3D322C" stroke-width="2.6"/>
+             <circle cx="118" cy="68" r="7" fill="#81B29A" stroke="#3D322C" stroke-width="2.6"/>
+             <circle cx="184" cy="68" r="8" fill="#B8A1D9" stroke="#3D322C" stroke-width="2.6"/>`;
+      break;
+    case 'pinata_star':
+      art = `<path d="M120 34 L120 62" stroke="#3D322C" stroke-width="3.6"/>
+             <path d="M120 58 L138 102 L186 106 L150 138 L160 186 L120 160 L80 186 L90 138 L54 106 L102 102 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+             <path d="M84 114 L156 114 M78 136 L162 136" stroke="#E07A5F" stroke-width="6"/>`;
+      break;
+    case 'lemonade_jug':
+      art = `<path d="M86 84 L154 84 L164 186 C164 194 76 194 76 186 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.2"/>
+             <path d="M82 126 L158 126 L162 184 L78 184 Z" fill="#F2CC8F"/>
+             <circle cx="110" cy="156" r="10" fill="#E07A5F" stroke="#3D322C" stroke-width="2.6"/>
+             <path d="M156 106 C184 106 184 156 160 156" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>`;
+      break;
+    default:
+      art = `<path d="M40 94 C94 128 146 128 200 94" fill="none" stroke="#3D322C" stroke-width="3.6"/>
+             <path d="M56 104 L88 114 L68 148 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+             <path d="M104 116 L136 116 L120 154 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+             <path d="M152 114 L184 104 L172 148 Z" fill="#81B29A" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>`;
+      break;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${itemId}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    ${art}
+  </g>
+</svg>`;
+}
+
+/**
+ * 2 adet 16:9 Parti Bahçesi Sahnesi SVG üreticisi (1280×720).
+ * @param {'party_garden'|'party_evening'} sceneId
+ * @param {{ uid?: string }} [options]
+ */
+function renderPartySceneSvg(sceneId = 'party_garden', { uid = 'p24s' } = {}) {
+  const isEvening = sceneId === 'party_evening';
+  const u = `${uid}_${sceneId}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="${sceneId}">
+  <defs>
+    ${paperFilter(u)}
+    <linearGradient id="${u}_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="${isEvening ? '#6B6094' : '#BDE1EF'}"/>
+      <stop offset="100%" stop-color="${isEvening ? '#B8A1D9' : '#FFFDF7'}"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#${u}_paper)">
+    <rect width="1280" height="720" fill="url(#${u}_sky)"/>
+    <path d="M0 436 C320 384 960 384 1280 436 L1280 720 L0 720 Z" fill="${isEvening ? '#6B9982' : '#8DC2A6'}" stroke="#3D322C" stroke-width="4.2"/>
+    <!-- Festive bunting across top -->
+    <path d="M60 110 C420 210 860 210 1220 110" fill="none" stroke="#3D322C" stroke-width="4"/>
+    <g stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round">
+      <path d="M180 144 L244 158 L206 206 Z" fill="#E07A5F"/>
+      <path d="M360 174 L424 182 L390 232 Z" fill="#F2CC8F"/>
+      <path d="M590 186 L656 186 L623 238 Z" fill="#6BA3BE"/>
+      <path d="M840 182 L904 174 L876 232 Z" fill="#B8A1D9"/>
+      <path d="M1030 158 L1094 144 L1072 206 Z" fill="#E07A5F"/>
+    </g>
+    <!-- Party table center -->
+    <path d="M350 538 L930 538 L956 684 L324 684 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.4" stroke-linejoin="round"/>
+    <path d="M350 538 L930 538 L938 584 L342 584 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.8"/>
+  </g>
+</svg>`;
+}
+
+/**
+ * 6 Yeni Rutin/Oyun/Parti Hikâyesi Kitap Kapağı SVG üreticisi (320×220).
+ * @param {string} taleId
+ * @param {{ uid?: string }} [options]
+ */
+function renderPartyRoutineCoverSvg(taleId, { uid = 'p24c' } = {}) {
+  const tale = getPartyRoutineTaleById(taleId);
+  const u = `${uid}_${tale.id}`;
+  const map = {
+    bath: { bg: '#E6F5FA', band: '#6BA3BE', star: '#F2CC8F' },
+    bedroom: { bg: '#EFE7F8', band: '#B8A1D9', star: '#F2CC8F' },
+    park: { bg: '#E7F5EC', band: '#81B29A', star: '#E07A5F' },
+    party: { bg: '#FFF2E0', band: '#E07A5F', star: '#F2CC8F' },
+    party_evening: { bg: '#EAE3F6', band: '#6B6094', star: '#F2CC8F' },
+  };
+  const c = map[tale.stageType] || map.party;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220" role="img" aria-label="${tale.id}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    <rect x="8" y="8" width="304" height="204" rx="28" fill="${c.bg}" stroke="#3D322C" stroke-width="4.2"/>
+    <path d="M8 142 C104 120 216 168 312 138 L312 184 C312 200 300 212 284 212 L36 212 C20 212 8 200 8 184 Z" fill="${c.band}" opacity="0.3"/>
+    <path d="M160 36 C204 36 226 68 226 108 C226 150 198 180 160 180 C122 180 94 150 94 108 C94 68 116 36 160 36 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4"/>
+    <path d="M160 56 L172 86 L204 88 L178 108 L188 140 L160 120 L132 140 L142 108 L116 88 L148 86 Z" fill="${c.star}" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+  </g>
+</svg>`;
+}
+
+if (typeof window !== 'undefined') {
+  window.BDS_PARTY_PACK24 = {
+    PARTY_ITEMS_8,
+    PARTY_SCENES_2,
+    PARTY_ROUTINE_TALES_6,
+    getPartyRoutineTaleById,
+    playPartyFanfareCue,
+    renderPartyItemSvg,
+    renderPartySceneSvg,
+    renderPartyRoutineCoverSvg,
+  };
+}
+
+})();
+// ---- 25-doga-kampi-ve-orman-kesfi (nature-camp-kit.js) ----
+(function(){'use strict';
+const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
+/**
+ * Boya · Duy · Söyle — Studio Drop Paket 25: Bobo'nun Doğa Kampı & Yıldızlı Çadırı
+ * Dosya: src/assets-pack/studio-drops/25-doga-kampi-ve-orman-kesfi/nature-camp-kit.js
+ *
+ * 3–7 yaş için doğa sevgisi ve orman keşfi paketi:
+ * - 8 Etkileşimli Kamp & Doğa Aracı (240×240 SVG + Web Audio doğa/marimba tınısı)
+ * - 6 Orman Keşif Hazinesi (220×220 SVG — kozalak, palamut, uğur böceği, mantar, tüy, çınar yaprağı)
+ * - 2 adet 16:9 Doğa Kampı Sahnesi (Güneşli Çamlık Kampı & Yıldızlı Kamp Ateşi)
+ */
+
+const CAMP_GEAR_8 = Object.freeze([
+  { id: 'tent', fileName: 'camp-tent.svg', trName: 'Üçgen Çadır', enName: 'Cozy Tent', actionTr: 'Çadır Kur!', cheerTr: 'Tık-tık! Yumuşacık orman çadırımız hazır!', motion: 'clap_dance', freqHz: 392.0 },
+  { id: 'lantern', fileName: 'camp-lantern.svg', trName: 'Kamp Feneri', enName: 'Camp Lantern', actionTr: 'Feneri Yak!', cheerTr: 'Sıcacık altın ışık çadırın önünü aydınlattı!', motion: 'curious_lean', freqHz: 440.0 },
+  { id: 'binoculars', fileName: 'camp-binoculars.svg', trName: 'Ahşap Dürbün', enName: 'Binoculars', actionTr: 'Kuşları Gözle!', cheerTr: 'Bak! Çam dalında mavi bir serçe şarkı söylüyor!', motion: 'curious_lean', freqHz: 523.25 },
+  { id: 'compass', fileName: 'camp-compass.svg', trName: 'Doğa Pusulası', enName: 'Nature Compass', actionTr: 'Yönünü Bul!', cheerTr: 'İbre kuzeyi gösteriyor, macera patikası burası!', motion: 'tool_action', freqHz: 587.33 },
+  { id: 'campfire', fileName: 'camp-campfire.svg', trName: 'Kamp Ateşi', enName: 'Campfire', actionTr: 'Marshmallow Kızart!', cheerTr: 'Çıtır çıtır ateş! Pamuk gibi sıcak marshmallow hazır!', motion: 'joy_bounce', freqHz: 329.63 },
+  { id: 'magnifying_glass', fileName: 'camp-magnifying-glass.svg', trName: 'Kâşif Büyüteci', enName: 'Explorer Glass', actionTr: 'Yaprağı İncele!', cheerTr: 'Vay canına! Yaprağın üstünde minik bir uğur böceği var!', motion: 'curious_lean', freqHz: 659.25 },
+  { id: 'backpack', fileName: 'camp-backpack.svg', trName: 'Kâşif Çantası', enName: 'Explorer Pack', actionTr: 'Çantanı Hazırla!', cheerTr: 'Matara, harita ve elma tamam; yürüyüşe hazırız!', motion: 'joy_bounce', freqHz: 493.88 },
+  { id: 'firefly_jar', fileName: 'camp-firefly-jar.svg', trName: 'Ateşböceği Feneri', enName: 'Firefly Glow', actionTr: 'Özgür Bırak!', cheerTr: 'Pır-pır! Ateşböceklerine teşekkür edip gökyüzüne uğurladık!', motion: 'warm_hug', freqHz: 783.99 },
+]);
+
+const WOODLAND_FINDS_6 = Object.freeze([
+  { id: 'pinecone', fileName: 'find-pinecone.svg', trName: 'Çam Kozalağı', enName: 'Pinecone', factTr: 'Sincapların en sevdiği orman hazinesi!' },
+  { id: 'acorn', fileName: 'find-acorn.svg', trName: 'Meşe Palamudu', enName: 'Acorn', factTr: 'Şapkalı minik tohumdan dev meşe ağacı büyür!' },
+  { id: 'ladybug', fileName: 'find-ladybug.svg', trName: 'Uğur Böceği', enName: 'Ladybug', factTr: 'Benekli kanatlarıyla bahçedeki çiçekleri korur!' },
+  { id: 'mushroom', fileName: 'find-mushroom.svg', trName: 'Benekli Mantar', enName: 'Forest Mushroom', factTr: 'Yağmurdan sonra yosunların yanında şemsiye gibi açar!' },
+  { id: 'feather', fileName: 'find-feather.svg', trName: 'Mavi Kuş Tüyü', enName: 'Bluebird Feather', factTr: 'Rüzgârda tüy gibi hafifçe süzülür!' },
+  { id: 'maple_leaf', fileName: 'find-maple-leaf.svg', trName: 'Altın Yaprak', enName: 'Maple Leaf', factTr: 'Sonbahar esintisinde dans ederek toprağa iner!' },
+]);
+
+const CAMP_SCENES_2 = Object.freeze([
+  { id: 'pine_clearing', fileName: 'camp-pine-clearing.svg', trName: 'Güneşli Çamlık Kampı', enName: 'Sunny Pine Clearing' },
+  { id: 'starlight_fire', fileName: 'camp-starlight-fire.svg', trName: 'Yıldızlı Kamp Ateşi', enName: 'Starry Campfire Night' },
+]);
+
+let campAudioCtx = null;
+
+/**
+ * Kamp aracı veya orman keşfi tınısı çalar (Web Audio API).
+ * @param {number} [baseHz]
+ */
+function playCampNatureCue(baseHz = 440) {
+  if (typeof window === 'undefined') return false;
+  const Ctx = __bdsSes();
+  if (!Ctx) return false;
+  if (!campAudioCtx) campAudioCtx = new Ctx();
+  if (campAudioCtx.state === 'suspended') campAudioCtx.resume().catch(() => {});
+
+  const now = campAudioCtx.currentTime;
+  [1, 1.25].forEach((m, idx) => {
+    const osc = campAudioCtx.createOscillator();
+    const gain = campAudioCtx.createGain();
+    const st = now + idx * 0.09;
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(baseHz * m, st);
+    gain.gain.setValueAtTime(0.001, st);
+    gain.gain.linearRampToValueAtTime(0.14, st + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, st + 0.3);
+    osc.connect(gain);
+    gain.connect(campAudioCtx.destination);
+    osc.start(st);
+    osc.stop(st + 0.32);
+  });
+  return true;
+}
+
+function paperFilter(uid) {
+  return `<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>`;
+}
+
+/**
+ * 8 Kamp & Doğa Aracı SVG üreticisi (240×240).
+ * @param {'tent'|'lantern'|'binoculars'|'compass'|'campfire'|'magnifying_glass'|'backpack'|'firefly_jar'} gearId
+ * @param {{ uid?: string }} [options]
+ */
+function renderCampGearSvg(gearId = 'tent', { uid = 'p25g' } = {}) {
+  const u = `${uid}_${gearId}`;
+  let art = '';
+  switch (gearId) {
+    case 'tent':
+      art = `<path d="M120 56 L194 182 L46 182 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+             <path d="M120 96 L152 182 L88 182 Z" fill="#FFF8EC" stroke="#3D322C" stroke-width="3.6" stroke-linejoin="round"/>
+             <path d="M120 56 L120 182" stroke="#3D322C" stroke-width="3"/>
+             <path d="M120 42 L144 50 L120 60 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.6" stroke-linejoin="round"/>`;
+      break;
+    case 'lantern':
+      art = `<path d="M92 64 C92 42 148 42 148 64" fill="none" stroke="#3D322C" stroke-width="4.2" stroke-linecap="round"/>
+             <rect x="86" y="64" width="68" height="16" rx="6" fill="#6BA3BE" stroke="#3D322C" stroke-width="3.8"/>
+             <path d="M90 80 L150 80 L158 164 L82 164 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+             <circle cx="120" cy="122" r="22" fill="#FFFDF7" opacity="0.88"/>
+             <rect x="78" y="164" width="84" height="20" rx="8" fill="#6BA3BE" stroke="#3D322C" stroke-width="3.8"/>`;
+      break;
+    case 'binoculars':
+      art = `<rect x="58" y="76" width="48" height="94" rx="18" fill="#81B29A" stroke="#3D322C" stroke-width="4.2"/>
+             <rect x="134" y="76" width="48" height="94" rx="18" fill="#81B29A" stroke="#3D322C" stroke-width="4.2"/>
+             <rect x="98" y="104" width="44" height="26" rx="8" fill="#E39B5A" stroke="#3D322C" stroke-width="3.8"/>
+             <circle cx="82" cy="148" r="18" fill="#6BA3BE" stroke="#3D322C" stroke-width="3.4"/>
+             <circle cx="158" cy="148" r="18" fill="#6BA3BE" stroke="#3D322C" stroke-width="3.4"/>`;
+      break;
+    case 'compass':
+      art = `<circle cx="120" cy="124" r="64" fill="#F2CC8F" stroke="#3D322C" stroke-width="4.2"/>
+             <circle cx="120" cy="124" r="48" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.2"/>
+             <path d="M120 82 L134 124 L120 166 L106 124 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+             <path d="M120 124 L134 124 L120 166 L106 124 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+             <circle cx="120" cy="124" r="7" fill="#FFFDF7" stroke="#3D322C" stroke-width="3"/>`;
+      break;
+    case 'campfire':
+      art = `<path d="M62 174 L178 148 M62 148 L178 174" stroke="#8C5A3C" stroke-width="16" stroke-linecap="round"/>
+             <path d="M62 174 L178 148 M62 148 L178 174" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+             <path d="M120 56 C154 92 162 132 148 156 C136 168 104 168 92 156 C78 132 86 92 120 56 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+             <path d="M120 94 C138 114 140 138 132 152 C124 158 116 158 108 152 C100 138 102 114 120 94 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3"/>`;
+      break;
+    case 'magnifying_glass':
+      art = `<path d="M148 148 L188 188" stroke="#8C5A3C" stroke-width="18" stroke-linecap="round"/>
+             <path d="M148 148 L188 188" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+             <circle cx="108" cy="108" r="52" fill="#EBF7FC" stroke="#E07A5F" stroke-width="10"/>
+             <circle cx="108" cy="108" r="56" fill="none" stroke="#3D322C" stroke-width="4"/>
+             <circle cx="108" cy="108" r="46" fill="none" stroke="#3D322C" stroke-width="3"/>
+             <path d="M84 92 C92 78 112 74 126 82" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round"/>`;
+      break;
+    case 'backpack':
+      art = `<path d="M96 64 C96 44 144 44 144 64" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+             <rect x="66" y="64" width="108" height="122" rx="34" fill="#E39B5A" stroke="#3D322C" stroke-width="4.2"/>
+             <path d="M66 112 C96 128 144 128 174 112 L174 92 C174 74 158 64 140 64 L100 64 C82 64 66 74 66 92 Z" fill="#81B29A" stroke="#3D322C" stroke-width="3.8"/>
+             <rect x="86" y="136" width="68" height="36" rx="12" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.4"/>`;
+      break;
+    default:
+      art = `<rect x="88" y="62" width="64" height="18" rx="6" fill="#D59A62" stroke="#3D322C" stroke-width="3.8"/>
+             <path d="M82 80 L158 80 C170 86 172 172 158 186 L82 186 C68 172 70 86 82 80 Z" fill="#EBF7FC" stroke="#3D322C" stroke-width="4"/>
+             <circle cx="104" cy="120" r="10" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.6"/>
+             <circle cx="138" cy="144" r="9" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.6"/>
+             <circle cx="122" cy="100" r="7" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.4"/>`;
+      break;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${gearId}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    ${art}
+  </g>
+</svg>`;
+}
+
+/**
+ * 6 Orman Keşif Hazinesi SVG üreticisi (220×220).
+ * @param {'pinecone'|'acorn'|'ladybug'|'mushroom'|'feather'|'maple_leaf'} findId
+ * @param {{ uid?: string }} [options]
+ */
+function renderWoodlandFindSvg(findId = 'pinecone', { uid = 'p25f' } = {}) {
+  const u = `${uid}_${findId}`;
+  let art = '';
+  switch (findId) {
+    case 'pinecone':
+      art = `<ellipse cx="110" cy="116" rx="44" ry="58" fill="#A67452" stroke="#3D322C" stroke-width="4"/>
+             <path d="M74 96 C98 110 122 110 146 96 M70 122 C96 138 124 138 150 122 M80 148 C100 160 120 160 140 148" fill="none" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round"/>`;
+      break;
+    case 'acorn':
+      art = `<path d="M110 46 L110 66" stroke="#3D322C" stroke-width="6" stroke-linecap="round"/>
+             <path d="M72 96 L148 96 C150 144 128 168 110 174 C92 168 70 144 72 96 Z" fill="#D59A62" stroke="#3D322C" stroke-width="4"/>
+             <path d="M62 96 C62 66 158 66 158 96 Z" fill="#8C5A3C" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>`;
+      break;
+    case 'ladybug':
+      art = `<circle cx="110" cy="74" r="24" fill="#3D322C"/>
+             <circle cx="110" cy="122" r="48" fill="#E07A5F" stroke="#3D322C" stroke-width="4.2"/>
+             <path d="M110 74 L110 170" stroke="#3D322C" stroke-width="4"/>
+             <circle cx="88" cy="108" r="8" fill="#3D322C"/><circle cx="132" cy="108" r="8" fill="#3D322C"/>
+             <circle cx="92" cy="142" r="7" fill="#3D322C"/><circle cx="128" cy="142" r="7" fill="#3D322C"/>`;
+      break;
+    case 'mushroom':
+      art = `<path d="M90 116 L130 116 L136 172 C136 178 84 178 84 172 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4"/>
+             <path d="M48 118 C50 62 170 62 172 118 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+             <circle cx="88" cy="92" r="9" fill="#FFFDF7"/><circle cx="128" cy="86" r="10" fill="#FFFDF7"/><circle cx="112" cy="106" r="7" fill="#FFFDF7"/>`;
+      break;
+    case 'feather':
+      art = `<path d="M66 164 C78 102 126 62 162 54 C156 96 128 140 76 160 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+             <path d="M58 174 C92 134 128 96 156 60" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>`;
+      break;
+    default:
+      art = `<path d="M110 46 L124 84 L162 76 L142 112 L166 136 L126 140 L110 164 L94 140 L54 136 L78 112 L58 76 L96 84 Z" fill="#E39B5A" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+             <path d="M110 148 L110 182" stroke="#3D322C" stroke-width="4.4" stroke-linecap="round"/>`;
+      break;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="${findId}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    <circle cx="110" cy="110" r="94" fill="#FFFDF7" stroke="#EADBC7" stroke-width="3.8"/>
+    ${art}
+  </g>
+</svg>`;
+}
+
+/**
+ * 2 adet 16:9 Doğa Kampı Sahnesi SVG üreticisi (1280×720).
+ * @param {'pine_clearing'|'starlight_fire'} sceneId
+ * @param {{ uid?: string }} [options]
+ */
+function renderCampSceneSvg(sceneId = 'pine_clearing', { uid = 'p25s' } = {}) {
+  const isNight = sceneId === 'starlight_fire';
+  const u = `${uid}_${sceneId}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="${sceneId}">
+  <defs>
+    ${paperFilter(u)}
+    <linearGradient id="${u}_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="${isNight ? '#5C5B8B' : '#BBE0EE'}"/>
+      <stop offset="100%" stop-color="${isNight ? '#9C8CC0' : '#FFFDF7'}"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#${u}_paper)">
+    <rect width="1280" height="720" fill="url(#${u}_sky)"/>
+    ${
+      isNight
+        ? '<circle cx="1020" cy="130" r="44" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.6"/><circle cx="260" cy="110" r="6" fill="#FFFDF7"/><circle cx="540" cy="90" r="5" fill="#FFFDF7"/><circle cx="780" cy="136" r="6" fill="#F2CC8F"/>'
+        : '<circle cx="1040" cy="124" r="52" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.8"/>'
+    }
+    <!-- Distant rolling pines -->
+    <path d="M0 420 C340 350 940 350 1280 420 L1280 720 L0 720 Z" fill="${isNight ? '#5C8572' : '#81B29A'}" stroke="#3D322C" stroke-width="4.2"/>
+    <g fill="${isNight ? '#446A5A' : '#65967E'}" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round">
+      <path d="M160 200 L240 390 L80 390 Z"/>
+      <path d="M310 240 L376 394 L244 394 Z"/>
+      <path d="M1080 210 L1164 404 L996 404 Z"/>
+    </g>
+    <!-- Cozy meadow foreground -->
+    <path d="M0 500 C420 462 860 462 1280 500 L1280 720 L0 720 Z" fill="${isNight ? '#6E9A84' : '#A4CFAF'}" stroke="#3D322C" stroke-width="4"/>
+  </g>
+</svg>`;
+}
+
+if (typeof window !== 'undefined') {
+  window.BDS_CAMP_PACK25 = {
+    CAMP_GEAR_8,
+    WOODLAND_FINDS_6,
+    CAMP_SCENES_2,
+    playCampNatureCue,
+    renderCampGearSvg,
+    renderWoodlandFindSvg,
+    renderCampSceneSvg,
+  };
+}
+
+})();
+// ---- 26-hava-durumu-ve-gokkusagi-atolyesi (weather-rainbow-lab.js) ----
+(function(){'use strict';
+const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
+/**
+ * Boya · Duy · Söyle — Studio Drop Paket 26: Gökkuşağı & Hava Durumu Laboratuvarı
+ * Dosya: src/assets-pack/studio-drops/26-hava-durumu-ve-gokkusagi-atolyesi/weather-rainbow-lab.js
+ *
+ * - 6 Gülümseyen Hava Durumu Arkadaşı (240×240 SVG — Güneşli, Bulutlu, Yağmurlu, Gökkuşağı, Karlı, Rüzgârlı)
+ * - 6 Renk Karışım Kavanozu (220×220 SVG — Kırmızı, Sarı, Mavi + Turuncu, Yeşil, Mor + canlı renk karıştırma fonksiyonu)
+ * - 2 Hava Durumu Aksesuarı (220×220 SVG — Gökkuşağı Şemsiye & Yumuşak Atkı)
+ * - 2 adet 16:9 Gökyüzü Gözlem Sahnesi (1280×720 SVG — Gökkuşağı Tepesi & Kar Tanesi Çayırı)
+ */
+
+const WEATHER_FRIENDS_6 = Object.freeze([
+  { id: 'sunny', fileName: 'weather-sunny.svg', trName: 'Güneşli', enName: 'Sunny', soundTr: 'Işıl ışıl!', tipTr: 'Sıcacık güneş çiçekleri ve oyun parkını ısıtıyor!', freqHz: 523.25 },
+  { id: 'cloudy', fileName: 'weather-fluffy-cloud.svg', trName: 'Bulutlu', enName: 'Cloudy', soundTr: 'Puf puf!', tipTr: 'Pamuk bulutlar gökyüzünde gemi gibi yüzüyor!', freqHz: 392.0 },
+  { id: 'rainy', fileName: 'weather-gentle-rain.svg', trName: 'Yağmurlu', enName: 'Rainy', soundTr: 'Şıp şıp!', tipTr: 'Yağmur damlaları ağaçlara su veriyor; şemsiyeler açılsın!', freqHz: 440.0 },
+  { id: 'rainbow', fileName: 'weather-rainbow.svg', trName: 'Gökkuşağı', enName: 'Rainbow', soundTr: 'Vuuuv!', tipTr: 'Güneş ile yağmur el ele verince gökkuşağı doğar!', freqHz: 659.25 },
+  { id: 'snowy', fileName: 'weather-soft-snow.svg', trName: 'Karlı', enName: 'Snowy', soundTr: 'Lapa lapa!', tipTr: 'Yumuşacık kar taneleri çayırı beyaz battaniyeyle örter!', freqHz: 587.33 },
+  { id: 'windy', fileName: 'weather-breezy-wind.svg', trName: 'Rüzgârlı', enName: 'Windy', soundTr: 'Fiuuu!', tipTr: 'Neşeli esinti uçurtmaları gökyüzüne yükseltir!', freqHz: 493.88 },
+]);
+
+const COLOR_JARS_6 = Object.freeze([
+  { id: 'red', fileName: 'jar-red.svg', trName: 'Kırmızı', enName: 'Red', hex: '#E07A5F', primary: true, freqHz: 261.63 },
+  { id: 'yellow', fileName: 'jar-yellow.svg', trName: 'Sarı', enName: 'Yellow', hex: '#F2CC8F', primary: true, freqHz: 329.63 },
+  { id: 'blue', fileName: 'jar-blue.svg', trName: 'Mavi', enName: 'Blue', hex: '#6BA3BE', primary: true, freqHz: 392.0 },
+  { id: 'orange', fileName: 'jar-orange.svg', trName: 'Turuncu', enName: 'Orange', hex: '#E39B5A', primary: false, freqHz: 440.0 },
+  { id: 'green', fileName: 'jar-green.svg', trName: 'Yeşil', enName: 'Green', hex: '#81B29A', primary: false, freqHz: 493.88 },
+  { id: 'purple', fileName: 'jar-purple.svg', trName: 'Mor', enName: 'Purple', hex: '#B8A1D9', primary: false, freqHz: 523.25 },
+]);
+
+const WEATHER_GEAR_2 = Object.freeze([
+  { id: 'rainbow_umbrella', fileName: 'gear-rainbow-umbrella.svg', trName: 'Gökkuşağı Şemsiye', enName: 'Rainbow Umbrella', tipTr: 'Yağmurda şıp-şıp şarkısı söylemek için!' },
+  { id: 'cozy_scarf', fileName: 'gear-cozy-scarf.svg', trName: 'Yumuşak Atkı', enName: 'Cozy Scarf', tipTr: 'Karlı ve rüzgârlı günlerde sıcacık tutar!' },
+]);
+
+const SKY_SCENES_2 = Object.freeze([
+  { id: 'rainbow_hill', fileName: 'sky-rainbow-hill.svg', trName: 'Gökkuşağı Tepesi', enName: 'Rainbow Hill' },
+  { id: 'snowy_meadow', fileName: 'sky-snowy-meadow.svg', trName: 'Kar Tanesi Çayırı', enName: 'Snowy Meadow' },
+]);
+
+/**
+ * İki ana rengi karıştırarak yeni rengi döndürür.
+ * @param {'red'|'yellow'|'blue'} c1
+ * @param {'red'|'yellow'|'blue'} c2
+ */
+function mixPrimaryColors(c1, c2) {
+  const pair = [c1, c2].sort().join('+');
+  if (pair === 'red+yellow') return { resultId: 'orange', cheerTr: 'Kırmızı + Sarı = Sıcacık Turuncu!' };
+  if (pair === 'blue+yellow') return { resultId: 'green', cheerTr: 'Sarı + Mavi = Yaprak Yeşili!' };
+  if (pair === 'blue+red') return { resultId: 'purple', cheerTr: 'Kırmızı + Mavi = Masal Moru!' };
+  const same = COLOR_JARS_6.find((j) => j.id === c1) || COLOR_JARS_6[0];
+  return { resultId: same.id, cheerTr: `İkisi de ${same.trName}! Farklı bir renk ekleyip sihri gör!` };
+}
+
+let weatherAudioCtx = null;
+
+/**
+ * Hava durumu & renk karışımı melodi tınısı (Web Audio API).
+ * @param {number} [baseHz]
+ */
+function playWeatherChimeCue(baseHz = 523.25) {
+  if (typeof window === 'undefined') return false;
+  const Ctx = __bdsSes();
+  if (!Ctx) return false;
+  if (!weatherAudioCtx) weatherAudioCtx = new Ctx();
+  if (weatherAudioCtx.state === 'suspended') weatherAudioCtx.resume().catch(() => {});
+
+  const now = weatherAudioCtx.currentTime;
+  [1, 1.2, 1.5].forEach((m, idx) => {
+    const osc = weatherAudioCtx.createOscillator();
+    const gain = weatherAudioCtx.createGain();
+    const st = now + idx * 0.07;
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(baseHz * m, st);
+    gain.gain.setValueAtTime(0.001, st);
+    gain.gain.linearRampToValueAtTime(0.12, st + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, st + 0.28);
+    osc.connect(gain);
+    gain.connect(weatherAudioCtx.destination);
+    osc.start(st);
+    osc.stop(st + 0.3);
+  });
+  return true;
+}
+
+function paperFilter(uid) {
+  return `<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>`;
+}
+
+/**
+ * 6 Gülümseyen Hava Durumu Arkadaşı SVG üreticisi (240×240).
+ * @param {'sunny'|'cloudy'|'rainy'|'rainbow'|'snowy'|'windy'} weatherId
+ * @param {{ uid?: string }} [options]
+ */
+function renderWeatherFriendSvg(weatherId = 'sunny', { uid = 'p26w' } = {}) {
+  const u = `${uid}_${weatherId}`;
+  let art = '';
+  if (weatherId === 'sunny') {
+    art = `<g stroke="#E39B5A" stroke-width="8" stroke-linecap="round">
+             <path d="M120 38 L120 56 M120 184 L120 202 M38 120 L56 120 M184 120 L202 120 M62 62 L76 76 M164 164 L178 178 M178 62 L164 76 M76 164 L62 178"/>
+           </g>
+           <circle cx="120" cy="120" r="48" fill="#F2CC8F" stroke="#3D322C" stroke-width="4.2"/>
+           <circle cx="106" cy="116" r="4.5" fill="#3D322C"/><circle cx="134" cy="116" r="4.5" fill="#3D322C"/>
+           <path d="M110 128 C116 136 124 136 130 128" fill="none" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round"/>`;
+  } else if (weatherId === 'cloudy') {
+    art = `<path d="M68 154 C46 154 44 120 66 114 C68 84 106 72 128 92 C148 80 184 96 178 122 C196 128 192 154 170 154 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+           <circle cx="106" cy="126" r="4.4" fill="#3D322C"/><circle cx="134" cy="126" r="4.4" fill="#3D322C"/>
+           <path d="M112 136 C118 142 122 142 128 136" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>`;
+  } else if (weatherId === 'rainy') {
+    art = `<path d="M68 130 C48 130 46 98 68 92 C70 64 108 54 128 72 C148 62 182 76 176 100 C194 106 190 130 170 130 Z" fill="#D5E7F0" stroke="#3D322C" stroke-width="4.2"/>
+           <g fill="#6BA3BE" stroke="#3D322C" stroke-width="2.6">
+             <path d="M88 146 C96 160 96 172 88 176 C80 172 80 160 88 146 Z"/>
+             <path d="M120 152 C128 166 128 178 120 182 C112 178 112 166 120 152 Z"/>
+             <path d="M152 146 C160 160 160 172 152 176 C144 172 144 160 152 146 Z"/>
+           </g>`;
+  } else if (weatherId === 'rainbow') {
+    art = `<path d="M46 164 C46 96 194 96 194 164" fill="none" stroke="#E07A5F" stroke-width="14" stroke-linecap="round"/>
+           <path d="M62 164 C62 114 178 114 178 164" fill="none" stroke="#F2CC8F" stroke-width="14" stroke-linecap="round"/>
+           <path d="M78 164 C78 132 162 132 162 164" fill="none" stroke="#81B29A" stroke-width="14" stroke-linecap="round"/>
+           <path d="M94 164 C94 148 146 148 146 164" fill="none" stroke="#6BA3BE" stroke-width="12" stroke-linecap="round"/>
+           <circle cx="52" cy="164" r="18" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.6"/>
+           <circle cx="188" cy="164" r="18" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.6"/>`;
+  } else if (weatherId === 'snowy') {
+    art = `<g stroke="#6BA3BE" stroke-width="8" stroke-linecap="round">
+             <path d="M120 56 L120 184 M56 120 L184 120 M74 74 L166 166 M166 74 L74 166"/>
+           </g>
+           <circle cx="120" cy="120" r="24" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.8"/>
+           <circle cx="112" cy="118" r="3.6" fill="#3D322C"/><circle cx="128" cy="118" r="3.6" fill="#3D322C"/>
+           <path d="M114 128 C118 132 122 132 126 128" fill="none" stroke="#3D322C" stroke-width="2.8" stroke-linecap="round"/>`;
+  } else {
+    art = `<g fill="none" stroke="#6BA3BE" stroke-width="9" stroke-linecap="round">
+             <path d="M48 102 L148 102 C172 102 172 72 148 74"/>
+             <path d="M44 132 L172 132 C194 132 194 160 168 158"/>
+             <path d="M64 162 L132 162"/>
+           </g>
+           <path d="M168 92 L188 86 L180 104 Z" fill="#81B29A" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>`;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${weatherId}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    ${art}
+  </g>
+</svg>`;
+}
+
+/**
+ * 6 Boya Kavanozu SVG üreticisi (220×220).
+ * @param {'red'|'yellow'|'blue'|'orange'|'green'|'purple'} colorId
+ * @param {{ uid?: string }} [options]
+ */
+function renderColorJarSvg(colorId = 'red', { uid = 'p26c' } = {}) {
+  const jar = COLOR_JARS_6.find((j) => j.id === colorId) || COLOR_JARS_6[0];
+  const u = `${uid}_${jar.id}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="jar_${jar.id}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    <circle cx="110" cy="110" r="94" fill="#FFFDF7" stroke="#EADBC7" stroke-width="3.8"/>
+    <rect x="74" y="48" width="72" height="20" rx="8" fill="#D59A62" stroke="#3D322C" stroke-width="3.8"/>
+    <path d="M68 68 L152 68 L162 166 C162 178 58 178 58 166 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4"/>
+    <path d="M64 102 C86 112 134 92 156 102 L160 164 C160 174 60 174 60 164 Z" fill="${jar.hex}" stroke="#3D322C" stroke-width="3.2"/>
+    <circle cx="96" cy="136" r="4.2" fill="#3D322C"/><circle cx="124" cy="136" r="4.2" fill="#3D322C"/>
+    <path d="M102 148 C108 154 112 154 118 148" fill="none" stroke="#3D322C" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>`;
+}
+
+/**
+ * 2 Hava Durumu Aksesuarı SVG üreticisi (220×220).
+ * @param {'rainbow_umbrella'|'cozy_scarf'} gearId
+ * @param {{ uid?: string }} [options]
+ */
+function renderWeatherGearSvg(gearId = 'rainbow_umbrella', { uid = 'p26g' } = {}) {
+  const u = `${uid}_${gearId}`;
+  const art =
+    gearId === 'rainbow_umbrella'
+      ? `<path d="M110 108 L110 164 C110 178 90 178 90 164" fill="none" stroke="#8C5A3C" stroke-width="7" stroke-linecap="round"/>
+         <path d="M44 114 C50 56 170 56 176 114 C158 104 140 104 128 114 C118 104 102 104 92 114 C80 104 62 104 44 114 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+         <path d="M84 112 C88 64 132 64 136 112 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.4"/>`
+      : `<path d="M58 96 C82 118 138 118 162 96 C168 116 156 132 134 134 L144 176 L114 178 L108 136 C82 136 52 120 58 96 Z" fill="#81B29A" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+         <path d="M68 112 L152 112" stroke="#E07A5F" stroke-width="7" stroke-linecap="round"/>`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="${gearId}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    <circle cx="110" cy="110" r="94" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    ${art}
+  </g>
+</svg>`;
+}
+
+/**
+ * 2 adet 16:9 Gökyüzü Gözlem Sahnesi SVG üreticisi (1280×720).
+ * @param {'rainbow_hill'|'snowy_meadow'} sceneId
+ * @param {{ uid?: string }} [options]
+ */
+function renderSkySceneSvg(sceneId = 'rainbow_hill', { uid = 'p26s' } = {}) {
+  const isSnow = sceneId === 'snowy_meadow';
+  const u = `${uid}_${sceneId}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="${sceneId}">
+  <defs>
+    ${paperFilter(u)}
+    <linearGradient id="${u}_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="${isSnow ? '#CFE4F2' : '#BDE3F2'}"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#${u}_paper)">
+    <rect width="1280" height="720" fill="url(#${u}_sky)"/>
+    ${
+      isSnow
+        ? '<g fill="#FFFDF7" stroke="#6BA3BE" stroke-width="2.6"><circle cx="240" cy="140" r="12"/><circle cx="460" cy="210" r="9"/><circle cx="720" cy="120" r="13"/><circle cx="960" cy="190" r="10"/><circle cx="1110" cy="120" r="11"/></g>'
+        : '<g fill="none" stroke-linecap="round" opacity="0.88"><path d="M220 480 C280 120 1000 120 1060 480" stroke="#E07A5F" stroke-width="26"/><path d="M250 480 C306 154 974 154 1030 480" stroke="#F2CC8F" stroke-width="26"/><path d="M280 480 C332 188 948 188 1000 480" stroke="#81B29A" stroke-width="26"/><path d="M310 480 C358 222 922 222 970 480" stroke="#6BA3BE" stroke-width="24"/></g>'
+    }
+    <path d="M0 448 C340 380 940 380 1280 448 L1280 720 L0 720 Z" fill="${isSnow ? '#EEF6FA' : '#8DC2A6'}" stroke="#3D322C" stroke-width="4.2"/>
+  </g>
+</svg>`;
+}
+
+if (typeof window !== 'undefined') {
+  window.BDS_WEATHER_PACK26 = {
+    WEATHER_FRIENDS_6,
+    COLOR_JARS_6,
+    WEATHER_GEAR_2,
+    SKY_SCENES_2,
+    mixPrimaryColors,
+    playWeatherChimeCue,
+    renderWeatherFriendSvg,
+    renderColorJarSvg,
+    renderWeatherGearSvg,
+    renderSkySceneSvg,
+  };
+}
+
+})();
+// ---- 27-bobo-tatil-ve-doga-hikayeleri (nature-passport-and-tales.js) ----
+(function(){'use strict';
+const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
+/**
+ * Boya · Duy · Söyle — Studio Drop Paket 27: Doğa Pasaportu, Uçurtma Şenliği & 6 Yeni Hikâye
+ * Dosya: src/assets-pack/studio-drops/27-bobo-tatil-ve-doga-hikayeleri/nature-passport-and-tales.js
+ *
+ * - 8 Doğa & Mevsim Kâşif Pasaport Pulu (220×220 SVG)
+ * - 2 adet 16:9 Uçurtma Tepesi & Kâşif Masası Sahnesi (1280×720 SVG)
+ * - 6 adet yepyeni 4-sahneli "Kamp, Hava Durumu & Gökkuşağı" Hikâyesi (`NATURE_RAINBOW_TALES_6`) + 6 kapak SVG (320×220)
+ */
+
+const EXPLORER_STAMPS_8 = Object.freeze([
+  { id: 'tent_builder', fileName: 'stamp-tent-builder.svg', trName: 'Çadır Kurucusu', enName: 'Tent Builder', color: '#E07A5F', cheerTr: 'Orman çadırını ustaca kurdun!' },
+  { id: 'bird_watcher', fileName: 'stamp-bird-watcher.svg', trName: 'Kuş Gözlemcisi', enName: 'Bird Watcher', color: '#6BA3BE', cheerTr: 'Dürbünle mavi serçeyi sessizce selamladın!' },
+  { id: 'rainbow_painter', fileName: 'stamp-rainbow-painter.svg', trName: 'Gökkuşağı Ressamı', enName: 'Rainbow Artist', color: '#F2CC8F', cheerTr: 'Gökyüzünü gökkuşağıyla süsledin!' },
+  { id: 'color_wizard', fileName: 'stamp-color-wizard.svg', trName: 'Renk Sihirbazı', enName: 'Color Wizard', color: '#B8A1D9', cheerTr: 'İki rengi karıştırıp yeni bir renk keşfettin!' },
+  { id: 'firefly_friend', fileName: 'stamp-firefly-friend.svg', trName: 'Ateşböceği Dostu', enName: 'Firefly Friend', color: '#F2CC8F', cheerTr: 'Ateşböceklerini doğaya özgürce uğurladın!' },
+  { id: 'snow_sculptor', fileName: 'stamp-snow-sculptor.svg', trName: 'Kar Heykeltıraşı', enName: 'Snow Sculptor', color: '#6BA3BE', cheerTr: 'Pamuk kardan gülümseyen bir dost yaptın!' },
+  { id: 'kite_flyer', fileName: 'stamp-kite-flyer.svg', trName: 'Uçurtma Kaptanı', enName: 'Kite Captain', color: '#E07A5F', cheerTr: 'Rüzgârla dans eden uçurtmayı bulutlara çıkardın!' },
+  { id: 'forest_keeper', fileName: 'stamp-forest-keeper.svg', trName: 'Orman Koruyucusu', enName: 'Forest Keeper', color: '#81B29A', cheerTr: 'Doğayı temiz ve sevgiyle korudun!' },
+]);
+
+const FESTIVAL_SCENES_2 = Object.freeze([
+  { id: 'kite_hill', fileName: 'scene-kite-hill.svg', trName: 'Rüzgârlı Uçurtma Tepesi', enName: 'Breezy Kite Hill' },
+  { id: 'passport_desk', fileName: 'scene-passport-desk.svg', trName: 'Kâşif Pasaportu Masası', enName: 'Explorer Passport Desk' },
+]);
+
+const NATURE_RAINBOW_TALES_6 = Object.freeze([
+  {
+    id: 'camp_marshmallow_moon',
+    fileName: 'cover-camp-marshmallow-moon.svg',
+    titleTr: 'Ay Işığında Çadır & Marshmallow',
+    titleEn: 'Moonlight Tent and Marshmallows',
+    taglineTr: 'Bobo ile Pipo yıldızların altında çadır kurup tatlı marshmallow kızarttı!',
+    valueTr: 'Doğa Sevgisi & Yardımlaşma',
+    stageType: 'camp_night',
+    coStarFriendId: 'pipo',
+    scenes: [
+      { speaker: 'Bobo', boboMotion: 'clap_dance', friendMotion: 'joy_bounce', age34Tr: 'Çam ormanına geldik! Haydi kırmızı çadırımızı kuralım.', age34En: 'We reached the pine forest! Let us pitch our cozy tent.', age57Tr: 'Bobo ve Kirpi Pipo güneş batarken çamlık çayırda üçgen çadırlarını el ele kurdu.', age57En: 'As sunset glowed, Bobo and Pipo pitched their triangle tent together in the pine clearing.', interactiveActionTr: 'Çadırı Kur!', funnyTwistTr: 'Çadırın tepesindeki sarı bayrak rüzgârla neşeyle dalgalandı!' },
+      { speaker: 'Kirpi Pipo', boboMotion: 'curious_lean', friendMotion: 'giggle_wiggle', age34Tr: 'Fener yandı! Bak, kozalaklar çadırın önünde bekliyor.', age34En: 'The lantern is on! Look, pinecones are by the tent.', age57Tr: 'Pipo kamp fenerini yakınca gökyüzünde pırıl pırıl yıldızlar ve gülümseyen Ay Dede belirdi.', age57En: 'When Pipo lit the camp lantern, bright stars and a smiling moon appeared overhead.', interactiveActionTr: 'Feneri Yak!', funnyTwistTr: 'Çadırın gölgesinde iki komik tavşan kulağı şekli çıktı!' },
+      { speaker: 'Bobo', boboMotion: 'joy_bounce', friendMotion: 'clap_dance', age34Tr: 'Çıtır çıtır kamp ateşi! Marshmallow pamuk gibi oldu!', age34En: 'Cozy campfire! The marshmallow is fluffy like a cloud!', age57Tr: 'İki dost sıcak ateşin etrafında oturup birbirine ormanın en neşeli bilmecelerini sordu.', age57En: 'Sitting by the warm fire, both friends shared happy forest riddles and giggles.', interactiveActionTr: 'Marshmallow Kızart!', funnyTwistTr: 'Pipo’nun burnuna minicik beyaz bir marshmallow lekesi bulaştı!' },
+      { speaker: 'Bobo & Pipo', boboMotion: 'warm_hug', friendMotion: 'sleepy_yawn', age34Tr: 'Yıldızların altında kamp yapmak harika! İyi geceler orman.', age34En: 'Camping under the stars is wonderful! Good night forest.', age57Tr: 'Kamp günü huzurla bitti. Çadırda uyumadan önce ne yapalım?', age57En: 'Camp day ended peacefully. What shall we do inside the tent?', interactiveActionTr: 'Yıldızlara El Salla!', funnyTwistTr: 'Kayan bir yıldız çadırın üstünden geçip "İyi geceler!" dedi!' },
+    ],
+    choices: [
+      { id: 'c1', labelTr: 'Gölge Kuklası Oynayalım', replyTr: 'Fener ışığında tavşan ve kuş gölgeleri dans etti!', replyEn: 'Bunny and bird shadows danced in lantern light!' },
+      { id: 'c2', labelTr: 'Cırcır Böceği Ninnisi Dinleyelim', replyTr: 'Cır-cır ninni eşliğinde tatlı rüyalar başladı!', replyEn: 'Sweet dreams began with the cricket lullaby!' },
+    ],
+  },
+  {
+    id: 'camp_firefly_dance',
+    fileName: 'cover-camp-firefly-dance.svg',
+    titleTr: 'Ateşböceklerinin Özgürlük Dansı',
+    titleEn: 'Dance of the Free Fireflies',
+    taglineTr: 'Bobo ile Lulu ateşböceklerine teşekkür edip onları gökyüzüne uğurladı!',
+    valueTr: 'Canlılara Saygı',
+    stageType: 'camp_day',
+    coStarFriendId: 'lulu',
+    scenes: [
+      { speaker: 'Baykuş Lulu', boboMotion: 'curious_lean', friendMotion: 'idle_alive', age34Tr: 'Büyüteçle yaprağa bak! Minicik uğur böceği gülümsüyor.', age34En: 'Look through the explorer glass! A tiny ladybug smiles.', age57Tr: 'Bobo ve Baykuş Lulu ormanda büyüteçle kozalakları, benekli mantarları ve yaprakları inceledi.', age57En: 'Bobo and Owl Lulu explored pinecones, spotted mushrooms, and leaves with their explorer glass.', interactiveActionTr: 'Büyüteçle Bak!', funnyTwistTr: 'Uğur böceği kanatlarını açıp Bobo’nun şapkasına kondu!' },
+      { speaker: 'Bobo', boboMotion: 'joy_bounce', friendMotion: 'joy_bounce', age34Tr: 'Akşam olunca minik ışıklar parladı! Ateşböcekleri geldi!', age34En: 'Tiny lights twinkled at dusk! The fireflies arrived!', age57Tr: 'Üç meraklı ateşböceği kamp fenerinin etrafında altın halkalar çizerek dans etmeye başladı.', age57En: 'Three curious fireflies danced in golden rings around the warm camp lantern.', interactiveActionTr: 'Işıkları İzle!', funnyTwistTr: 'Ateşböcekleri havada kocaman bir kalp şekli çizdi!' },
+      { speaker: 'Baykuş Lulu', boboMotion: 'warm_hug', friendMotion: 'clap_dance', age34Tr: 'Onların evi koca orman! Haydi özgürce uçsunlar!', age34En: 'Their home is the big forest! Let them fly free!', age57Tr: 'Bobo kavanozun kapağını sevgiyle açık tuttu; ateşböcekleri pır-pır diye çam ağaçlarına yükseldi.', age57En: 'Bobo kept the jar open with love, and the fireflies floated happily back to the pines.', interactiveActionTr: 'Özgür Bırak!', funnyTwistTr: 'Giderken parlayan minik bir Ateşböceği Dostu pulu bıraktılar!' },
+      { speaker: 'Bobo & Lulu', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Doğadaki her canlıyı sevgiyle koruruz!', age34En: 'We care for every creature in nature!', age57Tr: 'Harika bir kâşif oldun! Doğa defterine hangi orman hazinesini çizelim?', age57En: 'You are a wonderful explorer! Which woodland find shall we sketch?', interactiveActionTr: 'Deftere Çiz!', funnyTwistTr: 'Lulu’nun fırçası defterde altın yıldızlar saçtı!' },
+    ],
+    choices: [
+      { id: 'c1', labelTr: 'Benekli Uğur Böceği', replyTr: 'Kırmızı benekli uğur böceği defterin en neşeli sayfası oldu!', replyEn: 'The spotted ladybug brightened your nature journal!' },
+      { id: 'c2', labelTr: 'Parlayan Ateşböcekleri', replyTr: 'Sayfan yıldızlı gece gibi pırıl pırıl parladı!', replyEn: 'Your page glowed like a starry forest night!' },
+    ],
+  },
+  {
+    id: 'weather_rain_puddle',
+    fileName: 'cover-weather-rain-puddle.svg',
+    titleTr: 'Şemsiyeli Su Birikintisi Zıplaması',
+    titleEn: 'Umbrella Puddle Hop',
+    taglineTr: 'Yağmur yağınca Bobo ile Toto gökkuşağı şemsiyeyle şıp-şıp zıpladı!',
+    valueTr: 'Her Havada Neşe',
+    stageType: 'rainbow',
+    coStarFriendId: 'toto',
+    scenes: [
+      { speaker: 'Kaplumbağa Toto', boboMotion: 'curious_lean', friendMotion: 'joy_bounce', age34Tr: 'Şıp, şıp, şıp! Pamuk bulut tatlı yağmur damlaları gönderiyor.', age34En: 'Drip, drop! The fluffy cloud sends gentle raindrops.', age57Tr: 'Çayırda minik yağmur damlaları başlayınca Bobo hemen rengârenk gökkuşağı şemsiyesini açtı.', age57En: 'When gentle raindrops started on the meadow, Bobo popped open his rainbow umbrella.', interactiveActionTr: 'Şemsiyeyi Aç!', funnyTwistTr: 'Şemsiye açılınca üstünden komik bir ksilofon sesi çıktı!' },
+      { speaker: 'Bobo', boboMotion: 'joy_bounce', friendMotion: 'giggle_wiggle', age34Tr: 'Bir, iki, üç—şıp! Su birikintisinde halkalar oluştu!', age34En: 'One, two, three—splash! Ripples danced in the puddle!', age57Tr: 'Toto çizmeleriyle zıplayınca su damlaları parlayan küçük boncuklar gibi havaya sıçradı.', age57En: 'Toto hopped in his boots and shiny water droplets sparkled in the air!', interactiveActionTr: 'Şıp-Şıp Zıpla!', funnyTwistTr: 'Minik bir kurbağa da onlara katılıp "Vrak, harika!" dedi!' },
+      { speaker: 'Kaplumbağa Toto', boboMotion: 'clap_dance', friendMotion: 'clap_dance', age34Tr: 'Bak gökyüzüne! Güneş çıktı ve dev gökkuşağı açtı!', age34En: 'Look up! The sun came out and painted a giant rainbow!', age57Tr: 'Yağmur dinip güneş gülümseyince tepenin üstünde yedi renkli kocaman bir gökkuşağı parladı.', age57En: 'As the sun smiled through the rain, a huge rainbow arched across the hill.', interactiveActionTr: 'Gökkuşağını Karşıla!', funnyTwistTr: 'Gökkuşağının ucunda iki pamuk bulut alkış tuttu!' },
+      { speaker: 'Bobo & Toto', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Yağmur da güneş de doğaya çok yakışıyor!', age34En: 'Both rain and sunshine make nature bloom!', age57Tr: 'Yağmur sonrası çayır mis gibi kokuyor. Şimdi hangi oyunu oynayalım?', age57En: 'The meadow smells fresh after the rain. What shall we play now?', interactiveActionTr: 'Gökkuşağını Selamla!', funnyTwistTr: 'Bütün çiçekler su içip neşeyle başlarını kaldırdı!' },
+    ],
+    choices: [
+      { id: 'c1', labelTr: 'Kâğıt Gemi Yüzdürelim', replyTr: 'Renkli kâğıt gemimiz su birikintisinde süzüldü!', replyEn: 'Our paper boat sailed happily across the puddle!' },
+      { id: 'c2', labelTr: 'Gökkuşağı Renklerini Sayalım', replyTr: 'Kırmızı, turuncu, sarı, yeşil, mavi, mor—hepsi parlıyor!', replyEn: 'Red, orange, yellow, green, blue, purple—all shining!' },
+    ],
+  },
+  {
+    id: 'weather_color_magic',
+    fileName: 'cover-weather-color-magic.svg',
+    titleTr: 'Sarı ile Mavi Sarılınca Ne Oldu?',
+    titleEn: 'When Yellow Hugged Blue',
+    taglineTr: 'Renk laboratuvarında ana renkler sarılınca yepyeni renkler doğdu!',
+    valueTr: 'Merak & Keşif',
+    stageType: 'passport',
+    coStarFriendId: 'lulu',
+    scenes: [
+      { speaker: 'Baykuş Lulu', boboMotion: 'curious_lean', friendMotion: 'joy_bounce', age34Tr: 'Masada üç sihirli boya kavanozu var: Kırmızı, Sarı ve Mavi!', age34En: 'Three magic paint jars sit on the desk: Red, Yellow, and Blue!', age57Tr: 'Ressam Baykuş Lulu ile Bobo gökkuşağı atölyesinde renk karıştırma deneyine başladı.', age57En: 'Artist Owl Lulu and Bobo began a playful color-mixing experiment in their studio.', interactiveActionTr: 'Sarı + Mavi Karıştır!', funnyTwistTr: 'İki kavanoz kucaklaşınca puf diye parlak Yaprak Yeşili doğdu!' },
+      { speaker: 'Bobo', boboMotion: 'giggle_wiggle', friendMotion: 'clap_dance', age34Tr: 'Vay! Şimdi Kırmızı ile Sarı el ele tutuşsun!', age34En: 'Whoa! Now let Red and Yellow hold hands!', age57Tr: 'Kırmızı ve sarı damlalar birlikte dönünce mandalina gibi sıcacık Turuncu ortaya çıktı!', age57En: 'Red and yellow swirled together and blossomed into warm tangerine Orange!', interactiveActionTr: 'Kırmızı + Sarı Karıştır!', funnyTwistTr: 'Turuncu boya kavanozu kıkırdayıp minik güneşler çizdi!' },
+      { speaker: 'Baykuş Lulu', boboMotion: 'clap_dance', friendMotion: 'joy_bounce', age34Tr: 'Son deney: Kırmızı + Mavi! İşte masal rengi Mor!', age34En: 'Final mix: Red + Blue! Hello storybook Purple!', age57Tr: 'Altı renk kavanozu yan yana dizilince atölyede gerçek bir gökkuşağı şöleni oluştu.', age57En: 'With all six paint jars lined up, the studio glowed like a true rainbow!', interactiveActionTr: 'Kırmızı + Mavi Karıştır!', funnyTwistTr: 'Altı kavanoz birden do-re-mi-fa-sol-la diye şarkı söyledi!' },
+      { speaker: 'Bobo & Lulu', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Harika bir renk sihirbazısın!', age34En: 'You are an amazing color wizard!', age57Tr: 'Renk karışımının sırrını çözdün! Bu yeni renklerle ne boyayalım?', age57En: 'You unlocked color magic! What shall we paint with these new colors?', interactiveActionTr: 'Fırçanı Salla!', funnyTwistTr: 'Kâğıdın üstünde Renk Sihirbazı pasaport pulu belirdi!' },
+    ],
+    choices: [
+      { id: 'c1', labelTr: 'Mor Bir Masal Şatosu', replyTr: 'Kırmızı ve mavi birleşip en tatlı masal şatosunu boyadı!', replyEn: 'Red and blue teamed up for the sweetest storybook castle!' },
+      { id: 'c2', labelTr: 'Yeşil Orman & Turuncu Güneş', replyTr: 'Sıcacık ve capcanlı bir doğa tablosu oldu!', replyEn: 'A bright, cozy nature painting came to life!' },
+    ],
+  },
+  {
+    id: 'nature_snow_bunny',
+    fileName: 'cover-nature-snow-bunny.svg',
+    titleTr: 'Yumuşacık Kar Tavşanı Heykeli',
+    titleEn: 'The Fluffy Snow Bunny',
+    taglineTr: 'Kar yağınca Bobo ile Pipo atkılı, gülümseyen bir kar tavşanı yaptı!',
+    valueTr: 'Yaratıcılık & Paylaşım',
+    stageType: 'snow',
+    coStarFriendId: 'pipo',
+    scenes: [
+      { speaker: 'Bobo', boboMotion: 'joy_bounce', friendMotion: 'curious_lean', age34Tr: 'Lapa lapa kar yağıyor! Yumuşak atkımızı taktık.', age34En: 'Soft snowflakes are falling! Our cozy scarves are on.', age57Tr: 'Çayır bembeyaz kar taneleriyle örtülünce Bobo ve Pipo eldivenlerini giyip dışarı koştu.', age57En: 'When soft snow blanketed the meadow, Bobo and Pipo bundled up and ran outside.', interactiveActionTr: 'Kar Topu Yuvarla!', funnyTwistTr: 'Yuvarlanan kar topu kendi kendine gülümseyen kocaman bir göbeğe dönüştü!' },
+      { speaker: 'Kirpi Pipo', boboMotion: 'tool_action', friendMotion: 'giggle_wiggle', age34Tr: 'Kardan adama uzun iki kulak yaptık—işte Kar Tavşanı!', age34En: 'We added two long ears—meet our Snow Bunny!', age57Tr: 'Bobo kozalaklardan göz, Pipo ise kendi yeşil atkısını kar tavşanının boynuna sardı.', age57En: 'Bobo used pinecones for eyes and Pipo wrapped his cozy green scarf around the snow bunny!', interactiveActionTr: 'Atkıyı Sar!', funnyTwistTr: 'İki minik serçe gelip kar tavşanının kulağına tünedi!' },
+      { speaker: 'Bobo', boboMotion: 'clap_dance', friendMotion: 'joy_bounce', age34Tr: 'Kar taneleri burnumuza kondu, hihihi!', age34En: 'Snowflakes landed on our noses, hehehe!', age57Tr: 'İki dost kar tavşanının etrafında el ele dönüp kış şarkısı söyledi.', age57En: 'Both friends spun happily around their snow bunny singing a cheerful winter song.', interactiveActionTr: 'Kar Dansı Yap!', funnyTwistTr: 'Gökyüzünden yıldız şeklinde dev bir kar tanesi süzüldü!' },
+      { speaker: 'Bobo & Pipo', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Oyun bitti, şimdi sıcak ıhlamur ve sohbet vakti!', age34En: 'Playtime done—time for a warm cozy drink!', age57Tr: 'Kar Heykeltıraşı pulunu kazandın! Kar tavşanına son dokunuş ne olsun?', age57En: 'You earned the Snow Sculptor stamp! What final touch shall we give the snow bunny?', interactiveActionTr: 'Heykeli Alkışla!', funnyTwistTr: 'Kar tavşanı kış güneşinde inci gibi parladı!' },
+    ],
+    choices: [
+      { id: 'c1', labelTr: 'Altın Yapraktan Papyon', replyTr: 'Çok şık bir kar tavşanı oldu!', replyEn: 'What a dapper snow bunny!' },
+      { id: 'c2', labelTr: 'Kuşlar İçin Minik Yem Tabağı', replyTr: 'Serçeler neşeyle cıvıldayıp teşekkür etti!', replyEn: 'The sparrows chirped a happy thank you!' },
+    ],
+  },
+  {
+    id: 'nature_kite_breeze',
+    fileName: 'cover-nature-kite-breeze.svg',
+    titleTr: 'Gökkuşağı Uçurtmasının Rüzgâr Macerası',
+    titleEn: 'The Rainbow Kite Adventure',
+    taglineTr: 'Neşeli esintiyle uçurtma bulutlara kadar yükselip herkese el salladı!',
+    valueTr: 'Sabır & Özgüven',
+    stageType: 'kite',
+    coStarFriendId: 'toto',
+    scenes: [
+      { speaker: 'Kaplumbağa Toto', boboMotion: 'curious_lean', friendMotion: 'joy_bounce', age34Tr: 'Fiuuu! Rüzgâr tepede tatlı tatlı esiyor!', age34En: 'Whoosh! A playful breeze blows across the hill!', age57Tr: 'Bobo ve Toto rengârenk kuyruklu gökkuşağı uçurtmasını alıp rüzgârlı tepeye çıktı.', age57En: 'Bobo and Toto carried their rainbow-tailed kite up to the breezy hilltop.', interactiveActionTr: 'Rüzgârı Hisset!', funnyTwistTr: 'Rüzgâr Bobo’nun kulaklarını komikçe gıdıkladı!' },
+      { speaker: 'Bobo', boboMotion: 'tool_action', friendMotion: 'clap_dance', age34Tr: 'Koşuyoruz... Bir, iki, üç! Uçurtma havalandı!', age34En: 'Running... One, two, three! The kite is flying!', age57Tr: 'İlk denemede uçurtma yere konsa da pes etmediler; ikinci denemede bulutlara yükseldi!', age57En: 'After one gentle dip, they tried again—and up, up it soared toward the clouds!', interactiveActionTr: 'Uçurtmayı Uçur!', funnyTwistTr: 'Uçurtmanın kurdeleli kuyruğu havada sekiz çizdi!' },
+      { speaker: 'Kaplumbağa Toto', boboMotion: 'joy_bounce', friendMotion: 'giggle_wiggle', age34Tr: 'Bak Bobo, uçurtma bulutla selamlaşıyor!', age34En: 'Look Bobo, the kite is waving at the cloud!', age57Tr: 'Toto ipi tutarken iki renkli kelebek de uçurtmayla yarış yapıp onları güldürdü.', age57En: 'While Toto held the spool, two butterflies raced the kite and made everyone laugh.', interactiveActionTr: 'İpi Salla!', funnyTwistTr: 'Uçurtma gökyüzünde "Yaşasın!" der gibi takla attı!' },
+      { speaker: 'Bobo & Toto', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Denemekten vazgeçmeyince uçurtmamız göklere çıktı!', age34En: 'Trying again helped our kite reach the sky!', age57Tr: 'Uçurtma Kaptanı oldun! Doğa Pasaportundaki son pulu hangi macera için yapıştıralım?', age57En: 'You are a Kite Captain! Which adventure stamp shall we place next?', interactiveActionTr: 'Pulu Yapıştır!', funnyTwistTr: 'Pasaportun bütün pulları yıldız gibi parladı!' },
+    ],
+    choices: [
+      { id: 'c1', labelTr: 'Uçurtma Kaptanı Pulu', replyTr: 'Rüzgâr seni alkışladı, harika kaptan!', replyEn: 'The breeze cheered for you, awesome captain!' },
+      { id: 'c2', labelTr: 'Orman Koruyucusu Pulu', replyTr: 'Bütün orman dostları sana teşekkür etti!', replyEn: 'All the forest friends thanked you!' },
+    ],
+  },
+]);
+
+function getNatureRainbowTaleById(taleId) {
+  return NATURE_RAINBOW_TALES_6.find((t) => t.id === taleId) || NATURE_RAINBOW_TALES_6[0];
+}
+
+let passportAudioCtx = null;
+
+/**
+ * Pasaport pulu kazanma tınısı (Web Audio API).
+ */
+function playStampUnlockCue() {
+  if (typeof window === 'undefined') return false;
+  const Ctx = __bdsSes();
+  if (!Ctx) return false;
+  if (!passportAudioCtx) passportAudioCtx = new Ctx();
+  if (passportAudioCtx.state === 'suspended') passportAudioCtx.resume().catch(() => {});
+
+  const now = passportAudioCtx.currentTime;
+  [440, 554.37, 659.25, 880].forEach((hz, idx) => {
+    const osc = passportAudioCtx.createOscillator();
+    const gain = passportAudioCtx.createGain();
+    const st = now + idx * 0.07;
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(hz, st);
+    gain.gain.setValueAtTime(0.001, st);
+    gain.gain.linearRampToValueAtTime(0.12, st + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, st + 0.28);
+    osc.connect(gain);
+    gain.connect(passportAudioCtx.destination);
+    osc.start(st);
+    osc.stop(st + 0.3);
+  });
+  return true;
+}
+
+function paperFilter(uid) {
+  return `<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>`;
+}
+
+/**
+ * 8 Doğa Pasaportu Pulu SVG üreticisi (220×220).
+ * @param {'tent_builder'|'bird_watcher'|'rainbow_painter'|'color_wizard'|'firefly_friend'|'snow_sculptor'|'kite_flyer'|'forest_keeper'} stampId
+ * @param {{ uid?: string }} [options]
+ */
+function renderExplorerStampSvg(stampId = 'tent_builder', { uid = 'p27st' } = {}) {
+  const st = EXPLORER_STAMPS_8.find((s) => s.id === stampId) || EXPLORER_STAMPS_8[0];
+  const u = `${uid}_${st.id}`;
+  let icon = '';
+  if (stampId === 'tent_builder') {
+    icon = `<path d="M110 66 L152 142 L68 142 Z" fill="${st.color}" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round"/><path d="M110 98 L128 142 L92 142 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="3"/>`;
+  } else if (stampId === 'bird_watcher') {
+    icon = `<circle cx="92" cy="112" r="22" fill="${st.color}" stroke="#3D322C" stroke-width="3.6"/><circle cx="128" cy="112" r="22" fill="${st.color}" stroke="#3D322C" stroke-width="3.6"/><circle cx="92" cy="112" r="9" fill="#FFFDF7"/><circle cx="128" cy="112" r="9" fill="#FFFDF7"/>`;
+  } else if (stampId === 'rainbow_painter') {
+    icon = `<path d="M70 132 C74 84 146 84 150 132" fill="none" stroke="#E07A5F" stroke-width="10" stroke-linecap="round"/><path d="M84 132 C88 98 132 98 136 132" fill="none" stroke="#F2CC8F" stroke-width="10" stroke-linecap="round"/><path d="M98 132 C100 112 120 112 122 132" fill="none" stroke="#81B29A" stroke-width="10" stroke-linecap="round"/>`;
+  } else if (stampId === 'color_wizard') {
+    icon = `<circle cx="94" cy="108" r="22" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.2"/><circle cx="126" cy="108" r="22" fill="#6BA3BE" opacity="0.82" stroke="#3D322C" stroke-width="3.2"/><circle cx="110" cy="128" r="20" fill="#B8A1D9" opacity="0.86" stroke="#3D322C" stroke-width="3.2"/>`;
+  } else if (stampId === 'firefly_friend') {
+    icon = `<circle cx="110" cy="108" r="26" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.6"/><path d="M110 66 L110 76 M110 140 L110 150 M68 108 L78 108 M142 108 L152 108" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>`;
+  } else if (stampId === 'snow_sculptor') {
+    icon = `<circle cx="110" cy="128" r="24" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.6"/><circle cx="110" cy="92" r="16" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.6"/><path d="M94 106 L126 106" stroke="#E07A5F" stroke-width="6" stroke-linecap="round"/>`;
+  } else if (stampId === 'kite_flyer') {
+    icon = `<path d="M110 62 L144 104 L110 146 L76 104 Z" fill="${st.color}" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round"/><path d="M110 146 C104 162 122 164 114 176" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>`;
+  } else {
+    icon = `<path d="M110 66 C144 76 146 122 110 146 C74 122 76 76 110 66 Z" fill="${st.color}" stroke="#3D322C" stroke-width="3.8"/><path d="M110 86 L110 154" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round"/>`;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="${st.id}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    <rect x="24" y="24" width="172" height="172" rx="28" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.2" stroke-dasharray="10 6"/>
+    <rect x="38" y="38" width="144" height="144" rx="20" fill="#FFF8EC" stroke="${st.color}" stroke-width="4"/>
+    ${icon}
+  </g>
+</svg>`;
+}
+
+/**
+ * 2 adet 16:9 Uçurtma Tepesi & Kâşif Pasaportu Masası Sahnesi SVG üreticisi (1280×720).
+ * @param {'kite_hill'|'passport_desk'} sceneId
+ * @param {{ uid?: string }} [options]
+ */
+function renderFestivalSceneSvg(sceneId = 'kite_hill', { uid = 'p27s' } = {}) {
+  const u = `${uid}_${sceneId}`;
+  if (sceneId === 'passport_desk') {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="passport_desk">
+      <defs>${paperFilter(u)}</defs>
+      <g filter="url(#${u}_paper)">
+        <rect width="1280" height="720" fill="#E6BE8A"/>
+        <rect x="76" y="68" width="1128" height="584" rx="38" fill="#FFF8EC" stroke="#3D322C" stroke-width="4.8"/>
+        <path d="M640 68 L640 652" stroke="#D8C2A7" stroke-width="4" stroke-dasharray="12 12"/>
+        <rect x="132" y="132" width="448" height="456" rx="24" fill="#FFFDF7" stroke="#EADBC7" stroke-width="3.6"/>
+        <rect x="700" y="132" width="448" height="456" rx="24" fill="#FFFDF7" stroke="#EADBC7" stroke-width="3.6"/>
+      </g>
+    </svg>`;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="kite_hill">
+    <defs>
+      ${paperFilter(u)}
+      <linearGradient id="${u}_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#B9DFF0"/><stop offset="100%" stop-color="#FFFDF7"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${u}_paper)">
+      <rect width="1280" height="720" fill="url(#${u}_sky)"/>
+      <!-- Soaring rainbow kite -->
+      <path d="M880 120 L954 202 L880 286 L806 202 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+      <path d="M880 120 L954 202 L880 202 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.2"/>
+      <path d="M880 286 C832 346 924 410 830 490" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+      <circle cx="856" cy="342" r="10" fill="#81B29A" stroke="#3D322C" stroke-width="2.6"/>
+      <circle cx="888" cy="404" r="10" fill="#6BA3BE" stroke="#3D322C" stroke-width="2.6"/>
+      <path d="M0 456 C360 364 920 388 1280 462 L1280 720 L0 720 Z" fill="#8DC2A6" stroke="#3D322C" stroke-width="4.4"/>
+    </g>
+  </svg>`;
+}
+
+/**
+ * 6 Yeni Doğa & Gökkuşağı Hikâyesi Kitap Kapağı SVG üreticisi (320×220).
+ * @param {string} taleId
+ * @param {{ uid?: string }} [options]
+ */
+function renderNatureRainbowCoverSvg(taleId, { uid = 'p27c' } = {}) {
+  const tale = getNatureRainbowTaleById(taleId);
+  const u = `${uid}_${tale.id}`;
+  const map = {
+    camp_night: { bg: '#E6E2F5', band: '#5C5B8B', star: '#F2CC8F' },
+    camp_day: { bg: '#E7F5EC', band: '#81B29A', star: '#E39B5A' },
+    rainbow: { bg: '#EBF7FC', band: '#6BA3BE', star: '#E07A5F' },
+    passport: { bg: '#FFF2E0', band: '#E39B5A', star: '#B8A1D9' },
+    snow: { bg: '#EDF6FB', band: '#6BA3BE', star: '#FFFDF7' },
+    kite: { bg: '#FFF5E8', band: '#E07A5F', star: '#F2CC8F' },
+  };
+  const c = map[tale.stageType] || map.rainbow;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220" role="img" aria-label="${tale.id}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    <rect x="8" y="8" width="304" height="204" rx="28" fill="${c.bg}" stroke="#3D322C" stroke-width="4.2"/>
+    <path d="M8 142 C104 120 216 168 312 138 L312 184 C312 200 300 212 284 212 L36 212 C20 212 8 200 8 184 Z" fill="${c.band}" opacity="0.3"/>
+    <path d="M160 36 C204 36 226 68 226 108 C226 150 198 180 160 180 C122 180 94 150 94 108 C94 68 116 36 160 36 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4"/>
+    <path d="M160 56 L172 86 L204 88 L178 108 L188 140 L160 120 L132 140 L142 108 L116 88 L148 86 Z" fill="${c.star}" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+  </g>
+</svg>`;
+}
+
+if (typeof window !== 'undefined') {
+  window.BDS_NATURE_PASSPORT_PACK27 = {
+    EXPLORER_STAMPS_8,
+    FESTIVAL_SCENES_2,
+    NATURE_RAINBOW_TALES_6,
+    getNatureRainbowTaleById,
+    playStampUnlockCue,
+    renderExplorerStampSvg,
+    renderFestivalSceneSvg,
+    renderNatureRainbowCoverSvg,
+  };
+}
+
+})();
+// ---- 28-dost-dinozorlar-vadisi (friendly-dino-valley.js) ----
+(function(){'use strict';
+const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
+/**
+ * Boya · Duy · Söyle — Studio Drop Paket 28: Bobo'nun Dost Dinozorlar Vadisi
+ * Dosya: src/assets-pack/studio-drops/28-dost-dinozorlar-vadisi/friendly-dino-valley.js
+ *
+ * 3–7 yaş için yumuşak, gülümseyen ve korkusuz masal dinozorları:
+ * - 6 Gülümseyen Dost Dinozor (240×240 SVG + Web Audio dost canlısı melodi)
+ * - 6 Fosil & Yumurta Keşif Öğesi (220×220 SVG)
+ * - 2 Dinozor Besleme Öğesi (220×220 SVG)
+ * - 2 adet 16:9 Dinozor Vadisi & Fosil Kazı Alanı Sahnesi (1280×720 SVG)
+ */
+
+const FRIENDLY_DINOS_6 = Object.freeze([
+  { id: 'bronto', fileName: 'dino-bronto.svg', trName: 'Uzun Boyun Bronto', enName: 'Gentle Bronto', soundTr: 'Huu-huu!', factTr: 'Uzun boynuyla en yüksek dallardaki taze yapraklara uzanır!', favTreat: 'leaf_bunch', freqHz: 261.63 },
+  { id: 'trice', fileName: 'dino-trice.svg', trName: 'Üç Boynuz Tiri', enName: 'Friendly Trike', soundTr: 'Tıp-tıp!', factTr: 'Kocaman yaka kalkanıyla arkadaşlarını korur!', favTreat: 'leaf_bunch', freqHz: 293.66 },
+  { id: 'stego', fileName: 'dino-stego.svg', trName: 'Yaprak Sırt Stego', enName: 'Sunny Stego', soundTr: 'Mır-mır!', factTr: 'Sırtındaki güneş plakalarıyla ısınmayı çok sever!', favTreat: 'berry_bowl', freqHz: 329.63 },
+  { id: 'ptero', fileName: 'dino-ptero.svg', trName: 'Kanatlı Piter', enName: 'Soaring Ptero', soundTr: 'Fiuuu!', factTr: 'Geniş kanatlarıyla bulutların arasında süzülür!', favTreat: 'berry_bowl', freqHz: 392.0 },
+  { id: 'ankylo', fileName: 'dino-ankylo.svg', trName: 'Zırhlı Anki', enName: 'Cozy Anky', soundTr: 'Tak-tuk!', factTr: 'Yuvarlak kuyruğuyla ritim tutup oyun oynar!', favTreat: 'leaf_bunch', freqHz: 349.23 },
+  { id: 'baby_rex', fileName: 'dino-baby-rex.svg', trName: 'Minik Pıtır', enName: 'Baby Dino', soundTr: 'Pıt-pıt! Hihihi!', factTr: 'Yumurtadan yeni çıktı ve saklambaç oynamaya bayılıyor!', favTreat: 'berry_bowl', freqHz: 523.25 },
+]);
+
+const DINO_FINDS_6 = Object.freeze([
+  { id: 'spotted_egg', fileName: 'find-spotted-egg.svg', trName: 'Benekli Yumurta', enName: 'Spotted Egg', funTr: 'Tık-tık! İçinden minik bir gülümseme geliyor!' },
+  { id: 'ammonite', fileName: 'find-ammonite.svg', trName: 'Sarmal Fosil', enName: 'Spiral Fossil', funTr: 'Çok eski denizlerden kalma spiral bir deniz kabuğu!' },
+  { id: 'fern_leaf', fileName: 'find-fern-leaf.svg', trName: 'Eğrelti Yaprağı', enName: 'Ancient Fern', funTr: 'Dinozorların en sevdiği kıtır yeşil yaprak!' },
+  { id: 'footprint', fileName: 'find-footprint.svg', trName: 'Dino Ayak İzi', enName: 'Dino Footprint', funTr: 'Kocaman üç parmaklı iz vadideki yolu gösteriyor!' },
+  { id: 'dino_brush', fileName: 'find-dino-brush.svg', trName: 'Fosil Fırçası', enName: 'Fossil Brush', funTr: 'Kumları nazikçe süpürüp gizli fosilleri çıkarır!' },
+  { id: 'amber_gem', fileName: 'find-amber-gem.svg', trName: 'Bal Kehribar', enName: 'Golden Amber', funTr: 'Güneş gibi parlayan sıcacık doğal ağaç damlası!' },
+]);
+
+const DINO_TREATS_2 = Object.freeze([
+  { id: 'leaf_bunch', fileName: 'treat-leaf-bunch.svg', trName: 'Taze Yaprak Demeti', enName: 'Fresh Leaves', verbTr: 'Yaprak Ver!' },
+  { id: 'berry_bowl', fileName: 'treat-berry-bowl.svg', trName: 'Orman Meyvesi', enName: 'Berry Bowl', verbTr: 'Meyve İkram Et!' },
+]);
+
+const DINO_SCENES_2 = Object.freeze([
+  { id: 'sunny_valley', fileName: 'dino-sunny-valley.svg', trName: 'Güneşli Dinozor Vadisi', enName: 'Sunny Dino Valley' },
+  { id: 'fossil_camp', fileName: 'dino-fossil-camp.svg', trName: 'Fosil Kazı & Keşif Alanı', enName: 'Fossil Discovery Camp' },
+]);
+
+let dinoAudioCtx = null;
+
+/**
+ * Dost dinozor & fosil keşfi neşeli marimba tınısı (Web Audio API).
+ * @param {number} [baseHz]
+ */
+function playDinoCheerCue(baseHz = 329.63) {
+  if (typeof window === 'undefined') return false;
+  const Ctx = __bdsSes();
+  if (!Ctx) return false;
+  if (!dinoAudioCtx) dinoAudioCtx = new Ctx();
+  if (dinoAudioCtx.state === 'suspended') dinoAudioCtx.resume().catch(() => {});
+
+  const now = dinoAudioCtx.currentTime;
+  [1, 1.25, 1.5].forEach((m, idx) => {
+    const osc = dinoAudioCtx.createOscillator();
+    const gain = dinoAudioCtx.createGain();
+    const st = now + idx * 0.08;
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(baseHz * m, st);
+    gain.gain.setValueAtTime(0.001, st);
+    gain.gain.linearRampToValueAtTime(0.14, st + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, st + 0.3);
+    osc.connect(gain);
+    gain.connect(dinoAudioCtx.destination);
+    osc.start(st);
+    osc.stop(st + 0.32);
+  });
+  return true;
+}
+
+function paperFilter(uid) {
+  return `<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>`;
+}
+
+/**
+ * 6 Gülümseyen Dost Dinozor SVG üreticisi (240×240).
+ * @param {'bronto'|'trice'|'stego'|'ptero'|'ankylo'|'baby_rex'} dinoId
+ * @param {{ uid?: string }} [options]
+ */
+function renderFriendlyDinoSvg(dinoId = 'bronto', { uid = 'p28d' } = {}) {
+  const u = `${uid}_${dinoId}`;
+  let art = '';
+  switch (dinoId) {
+    case 'bronto':
+      art = `<path d="M160 156 C188 156 202 146 208 134" fill="none" stroke="#81B29A" stroke-width="18" stroke-linecap="round"/>
+             <path d="M88 186 L88 148 C70 144 64 118 70 84 C74 58 98 54 114 68 C124 76 118 94 102 98 C100 112 104 126 122 126 C158 126 172 142 172 164 L172 186 L152 186 L152 168 L108 168 L108 186 Z" fill="#81B29A" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+             <circle cx="96" cy="76" r="4.2" fill="#3D322C"/>
+             <path d="M98 86 C104 92 110 90 114 86" fill="none" stroke="#3D322C" stroke-width="3" stroke-linecap="round"/>
+             <circle cx="136" cy="146" r="7" fill="#F2CC8F"/><circle cx="154" cy="154" r="5" fill="#F2CC8F"/>`;
+      break;
+    case 'trice':
+      art = `<circle cx="92" cy="108" r="38" fill="#E39B5A" stroke="#3D322C" stroke-width="4"/>
+             <path d="M92 134 C110 116 168 116 184 148 L196 158 L178 168 L172 186 L150 186 L150 168 L108 168 L108 186 L88 186 L88 146 Z" fill="#E39B5A" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+             <circle cx="76" cy="118" r="24" fill="#E39B5A" stroke="#3D322C" stroke-width="4"/>
+             <path d="M58 104 L46 90 M68 96 L62 78" stroke="#FFFDF7" stroke-width="7" stroke-linecap="round"/>
+             <path d="M58 104 L46 90 M68 96 L62 78" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+             <circle cx="72" cy="114" r="4.2" fill="#3D322C"/>
+             <path d="M62 126 C68 132 76 132 82 126" fill="none" stroke="#3D322C" stroke-width="3" stroke-linecap="round"/>`;
+      break;
+    case 'stego':
+      art = `<g fill="#F2CC8F" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round">
+               <path d="M84 114 L96 86 L108 114 Z"/><path d="M110 108 L124 78 L138 108 Z"/><path d="M138 116 L152 90 L164 118 Z"/>
+             </g>
+             <path d="M58 146 C62 124 88 110 124 110 C162 110 184 134 198 156 L176 168 L170 186 L148 186 L148 168 L104 168 L104 186 L84 186 L84 162 C68 162 56 156 58 146 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+             <circle cx="72" cy="144" r="4" fill="#3D322C"/>
+             <path d="M66 154 C72 158 78 158 82 154" fill="none" stroke="#3D322C" stroke-width="2.8" stroke-linecap="round"/>`;
+      break;
+    case 'ptero':
+      art = `<path d="M44 108 C72 74 104 92 120 116 C136 92 168 74 196 108 C170 132 146 136 120 144 C94 136 70 132 44 108 Z" fill="#B8A1D9" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+             <circle cx="120" cy="116" r="22" fill="#B8A1D9" stroke="#3D322C" stroke-width="4"/>
+             <path d="M114 124 L126 124 L120 144 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+             <circle cx="112" cy="112" r="4" fill="#3D322C"/><circle cx="128" cy="112" r="4" fill="#3D322C"/>`;
+      break;
+    case 'ankylo':
+      art = `<path d="M174 148 L198 148" stroke="#3D322C" stroke-width="7" stroke-linecap="round"/>
+             <circle cx="200" cy="148" r="12" fill="#E07A5F" stroke="#3D322C" stroke-width="3.6"/>
+             <path d="M56 156 C58 106 96 94 128 94 C160 94 182 118 182 156 L176 184 L154 184 L154 166 L96 166 L96 184 L74 184 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+             <circle cx="76" cy="138" r="4.2" fill="#3D322C"/>
+             <path d="M68 150 C74 156 80 156 86 150" fill="none" stroke="#3D322C" stroke-width="3" stroke-linecap="round"/>
+             <circle cx="116" cy="122" r="8" fill="#F2CC8F"/><circle cx="144" cy="126" r="8" fill="#F2CC8F"/>`;
+      break;
+    default:
+      art = `<path d="M74 146 C74 102 96 72 122 72 C148 72 164 96 160 124 C174 134 176 164 156 176 L150 190 L132 190 L132 174 L106 174 L106 190 L88 190 L88 174 C76 168 74 156 74 146 Z" fill="#81B29A" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+             <ellipse cx="120" cy="144" rx="22" ry="26" fill="#F2CC8F"/>
+             <circle cx="108" cy="100" r="4.5" fill="#3D322C"/><circle cx="134" cy="100" r="4.5" fill="#3D322C"/>
+             <path d="M112 112 C118 120 124 120 130 112" fill="none" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round"/>`;
+      break;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${dinoId}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    ${art}
+  </g>
+</svg>`;
+}
+
+/**
+ * 6 Fosil & Yumurta Keşif Öğesi SVG üreticisi (220×220).
+ * @param {'spotted_egg'|'ammonite'|'fern_leaf'|'footprint'|'dino_brush'|'amber_gem'} findId
+ * @param {{ uid?: string }} [options]
+ */
+function renderDinoFindSvg(findId = 'spotted_egg', { uid = 'p28f' } = {}) {
+  const u = `${uid}_${findId}`;
+  let art = '';
+  switch (findId) {
+    case 'spotted_egg':
+      art = `<path d="M110 48 C144 48 162 96 158 134 C154 166 136 176 110 176 C84 176 66 166 62 134 C58 96 76 48 110 48 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.2"/>
+             <circle cx="94" cy="104" r="11" fill="#81B29A"/><circle cx="128" cy="126" r="13" fill="#E07A5F"/><circle cx="96" cy="146" r="9" fill="#F2CC8F"/>`;
+      break;
+    case 'ammonite':
+      art = `<circle cx="110" cy="112" r="52" fill="#E6BE8A" stroke="#3D322C" stroke-width="4.2"/>
+             <path d="M110 112 C110 98 128 98 128 112 C128 132 94 134 90 112 C86 82 136 74 146 112" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>`;
+      break;
+    case 'fern_leaf':
+      art = `<path d="M110 176 L110 56" stroke="#3D322C" stroke-width="4.4" stroke-linecap="round"/>
+             <g fill="#81B29A" stroke="#3D322C" stroke-width="3.2">
+               <ellipse cx="86" cy="142" rx="22" ry="10"/><ellipse cx="134" cy="142" rx="22" ry="10"/>
+               <ellipse cx="88" cy="112" rx="20" ry="9"/><ellipse cx="132" cy="112" rx="20" ry="9"/>
+               <ellipse cx="94" cy="84" rx="15" ry="8"/><ellipse cx="126" cy="84" rx="15" ry="8"/>
+             </g>`;
+      break;
+    case 'footprint':
+      art = `<ellipse cx="110" cy="134" rx="34" ry="30" fill="#D59A62" stroke="#3D322C" stroke-width="4"/>
+             <ellipse cx="76" cy="88" rx="12" ry="20" fill="#D59A62" stroke="#3D322C" stroke-width="3.6"/>
+             <ellipse cx="110" cy="76" rx="12" ry="22" fill="#D59A62" stroke="#3D322C" stroke-width="3.6"/>
+             <ellipse cx="144" cy="88" rx="12" ry="20" fill="#D59A62" stroke="#3D322C" stroke-width="3.6"/>`;
+      break;
+    case 'dino_brush':
+      art = `<path d="M62 164 L132 94" stroke="#E07A5F" stroke-width="18" stroke-linecap="round"/>
+             <path d="M62 164 L132 94" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+             <path d="M120 82 L144 106 L168 78 L148 58 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round"/>`;
+      break;
+    default:
+      art = `<path d="M110 52 C146 62 162 96 154 134 C146 164 128 176 110 176 C92 176 74 164 66 134 C58 96 74 62 110 52 Z" fill="#E39B5A" stroke="#3D322C" stroke-width="4.2"/>
+             <ellipse cx="96" cy="96" rx="10" ry="18" fill="#F2CC8F" opacity="0.8"/>`;
+      break;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="${findId}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    <circle cx="110" cy="110" r="94" fill="#FFFDF7" stroke="#EADBC7" stroke-width="3.8"/>
+    ${art}
+  </g>
+</svg>`;
+}
+
+/**
+ * 2 Dinozor Besleme Öğesi SVG üreticisi (220×220).
+ * @param {'leaf_bunch'|'berry_bowl'} treatId
+ * @param {{ uid?: string }} [options]
+ */
+function renderDinoTreatSvg(treatId = 'leaf_bunch', { uid = 'p28t' } = {}) {
+  const u = `${uid}_${treatId}`;
+  const art =
+    treatId === 'leaf_bunch'
+      ? `<path d="M110 168 L110 74" stroke="#3D322C" stroke-width="4.6" stroke-linecap="round"/>
+         <path d="M110 74 C146 74 156 122 110 144 C64 122 74 74 110 74 Z" fill="#81B29A" stroke="#3D322C" stroke-width="4"/>`
+      : `<path d="M56 116 L164 116 C158 164 138 174 110 174 C82 174 62 164 56 116 Z" fill="#D59A62" stroke="#3D322C" stroke-width="4.2"/>
+         <circle cx="88" cy="108" r="16" fill="#E07A5F" stroke="#3D322C" stroke-width="3.4"/>
+         <circle cx="116" cy="102" r="16" fill="#B8A1D9" stroke="#3D322C" stroke-width="3.4"/>
+         <circle cx="138" cy="110" r="15" fill="#E07A5F" stroke="#3D322C" stroke-width="3.4"/>`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="${treatId}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    <circle cx="110" cy="110" r="94" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    ${art}
+  </g>
+</svg>`;
+}
+
+/**
+ * 2 adet 16:9 Dinozor Vadisi Sahnesi SVG üreticisi (1280×720).
+ * @param {'sunny_valley'|'fossil_camp'} sceneId
+ * @param {{ uid?: string }} [options]
+ */
+function renderDinoSceneSvg(sceneId = 'sunny_valley', { uid = 'p28s' } = {}) {
+  const isCamp = sceneId === 'fossil_camp';
+  const u = `${uid}_${sceneId}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="${sceneId}">
+  <defs>
+    ${paperFilter(u)}
+    <linearGradient id="${u}_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="${isCamp ? '#F4D8B8' : '#BCE2F0'}"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#${u}_paper)">
+    <rect width="1280" height="720" fill="url(#${u}_sky)"/>
+    <circle cx="1050" cy="128" r="54" fill="#F2CC8F" stroke="#3D322C" stroke-width="4"/>
+    <!-- Gentle prehistoric rounded hills -->
+    <path d="M0 440 C280 310 600 350 860 410 C1060 350 1180 380 1280 420 L1280 720 L0 720 Z" fill="${isCamp ? '#E3BA8A' : '#8CC0A4'}" stroke="#3D322C" stroke-width="4.2"/>
+    <path d="M0 510 C420 458 860 472 1280 518 L1280 720 L0 720 Z" fill="${isCamp ? '#F2D8B3' : '#A6D1B5'}" stroke="#3D322C" stroke-width="4"/>
+  </g>
+</svg>`;
+}
+
+if (typeof window !== 'undefined') {
+  window.BDS_DINO_PACK28 = {
+    FRIENDLY_DINOS_6,
+    DINO_FINDS_6,
+    DINO_TREATS_2,
+    DINO_SCENES_2,
+    playDinoCheerCue,
+    renderFriendlyDinoSvg,
+    renderDinoFindSvg,
+    renderDinoTreatSvg,
+    renderDinoSceneSvg,
+  };
+}
+
+})();
+// ---- 29-masal-treni-ve-dunya-gezisi (storybook-train-travel.js) ----
+(function(){'use strict';
+const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
+/**
+ * Boya · Duy · Söyle — Studio Drop Paket 29: Bobo'nun Renkli Masal Treni & Ulaşım Dünyası
+ * Dosya: src/assets-pack/studio-drops/29-masal-treni-ve-dunya-gezisi/storybook-train-travel.js
+ *
+ * - 6 Birleştirilebilir Masal Treni Vagonu (260×200 SVG — Lokomotif, Dostlar, Müzik, Bahçe, Piknik, Yıldızlı Son Vagon)
+ * - 6 Gökyüzü & Deniz Gezi Aracı (240×240 SVG — Balon, Yelkenli, Bisiklet, Uçak, Scooter, Teleferik)
+ * - 2 İstasyon Öğesi (220×220 SVG — Altın Bilet & İstasyon Zili)
+ * - 2 adet 16:9 Taş Köprülü Demiryolu & Güneşli Liman Sahnesi (1280×720 SVG)
+ */
+
+const TRAIN_CARS_6 = Object.freeze([
+  { id: 'engine', fileName: 'train-engine.svg', trName: 'Buharlı Lokomotif', enName: 'Steam Engine', color: '#E07A5F', cheerTr: 'Çuf-çuf! Masal treni istasyondan yola çıkıyor!' },
+  { id: 'passenger', fileName: 'train-passenger.svg', trName: 'Dostlar Vagonu', enName: 'Friends Car', color: '#6BA3BE', cheerTr: 'Bütün dostlar pencerelerden el sallıyor!' },
+  { id: 'music', fileName: 'train-music.svg', trName: 'Müzik Vagonu', enName: 'Music Car', color: '#B8A1D9', cheerTr: 'Tıkır-tıkır raylarda neşeli şarkılar çalıyor!' },
+  { id: 'garden', fileName: 'train-garden.svg', trName: 'Çiçek Vagonu', enName: 'Garden Car', color: '#81B29A', cheerTr: 'Papatyalar ve mis kokulu yapraklar yolculukta!' },
+  { id: 'picnic', fileName: 'train-picnic.svg', trName: 'Piknik Vagonu', enName: 'Picnic Car', color: '#F2CC8F', cheerTr: 'Yol boyunca taze meyveler ve kurabiyeler hazır!' },
+  { id: 'caboose', fileName: 'train-caboose.svg', trName: 'Yıldızlı Son Vagon', enName: 'Starry Caboose', color: '#E39B5A', cheerTr: 'Fenerli son vagon tüm trene yıldız ışığı saçıyor!' },
+]);
+
+const TRAVEL_VEHICLES_6 = Object.freeze([
+  { id: 'hot_air_balloon', fileName: 'travel-hot-air-balloon.svg', trName: 'Gökkuşağı Balonu', enName: 'Hot Air Balloon', soundTr: 'Fııış!', tipTr: 'Sıcak havayla pamuk bulutlara yükselir!' },
+  { id: 'sailboat', fileName: 'travel-sailboat.svg', trName: 'Beyaz Yelkenli', enName: 'Sailboat', soundTr: 'Şıp-şap!', tipTr: 'Rüzgâr yelkeni doldurur, denizde süzülür!' },
+  { id: 'bicycle', fileName: 'travel-bicycle.svg', trName: 'Sepetli Bisiklet', enName: 'Bicycle', soundTr: 'Zırr-zırr!', tipTr: 'Pedalları çevirince park yollarında uçar gibi gider!' },
+  { id: 'wooden_plane', fileName: 'travel-wooden-plane.svg', trName: 'Masal Uçağı', enName: 'Story Plane', soundTr: 'Vııın!', tipTr: 'Pervanesi dönüp gökyüzünde neşeyle süzülür!' },
+  { id: 'scooter', fileName: 'travel-scooter.svg', trName: 'Renkli Scooter', enName: 'Scooter', soundTr: 'Vuuuş!', tipTr: 'Kaskımızı takıp bahçe patikasında kayarız!' },
+  { id: 'cable_car', fileName: 'travel-cable-car.svg', trName: 'Dağ Teleferiği', enName: 'Cable Car', soundTr: 'Tık-tık!', tipTr: 'Çam ağaçlarının üstünden dağ tepesine çıkar!' },
+]);
+
+const STATION_PROPS_2 = Object.freeze([
+  { id: 'golden_ticket', fileName: 'prop-golden-ticket.svg', trName: 'Altın Masal Bileti', enName: 'Golden Ticket', actionTr: 'Bileti Onayla!' },
+  { id: 'station_bell', fileName: 'prop-station-bell.svg', trName: 'İstasyon Zili', enName: 'Station Bell', actionTr: 'Zili Çal!' },
+]);
+
+const TRAVEL_SCENES_2 = Object.freeze([
+  { id: 'bridge_meadow', fileName: 'travel-bridge-meadow.svg', trName: 'Taş Köprülü Demiryolu', enName: 'Stone Bridge Railway' },
+  { id: 'harbor_station', fileName: 'travel-harbor-station.svg', trName: 'Güneşli Liman & İstasyon', enName: 'Sunny Harbor Station' },
+]);
+
+let trainAudioCtx = null;
+
+/**
+ * Tren düdüğü veya istasyon zili tınısı (Web Audio API).
+ * @param {'whistle'|'bell'} [kind]
+ */
+function playTrainWhistleCue(kind = 'whistle') {
+  if (typeof window === 'undefined') return false;
+  const Ctx = __bdsSes();
+  if (!Ctx) return false;
+  if (!trainAudioCtx) trainAudioCtx = new Ctx();
+  if (trainAudioCtx.state === 'suspended') trainAudioCtx.resume().catch(() => {});
+
+  const now = trainAudioCtx.currentTime;
+  const notes = kind === 'bell' ? [880, 1174.66] : [392.0, 493.88, 392.0];
+  notes.forEach((hz, idx) => {
+    const osc = trainAudioCtx.createOscillator();
+    const gain = trainAudioCtx.createGain();
+    const st = now + idx * 0.14;
+    osc.type = kind === 'bell' ? 'sine' : 'triangle';
+    osc.frequency.setValueAtTime(hz, st);
+    gain.gain.setValueAtTime(0.001, st);
+    gain.gain.linearRampToValueAtTime(0.14, st + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, st + 0.34);
+    osc.connect(gain);
+    gain.connect(trainAudioCtx.destination);
+    osc.start(st);
+    osc.stop(st + 0.36);
+  });
+  return true;
+}
+
+function paperFilter(uid) {
+  return `<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>`;
+}
+
+/**
+ * 6 Birleştirilebilir Masal Treni Vagonu SVG üreticisi (260×200).
+ * @param {'engine'|'passenger'|'music'|'garden'|'picnic'|'caboose'} carId
+ * @param {{ uid?: string }} [options]
+ */
+function renderTrainCarSvg(carId = 'engine', { uid = 'p29t' } = {}) {
+  const car = TRAIN_CARS_6.find((c) => c.id === carId) || TRAIN_CARS_6[0];
+  const u = `${uid}_${car.id}`;
+  const wheels = `<circle cx="76" cy="158" r="22" fill="#3D322C"/><circle cx="76" cy="158" r="10" fill="#F2CC8F"/>
+                  <circle cx="184" cy="158" r="22" fill="#3D322C"/><circle cx="184" cy="158" r="10" fill="#F2CC8F"/>`;
+  let body = '';
+  if (carId === 'engine') {
+    body = `<circle cx="70" cy="40" r="14" fill="#FFFDF7" stroke="#3D322C" stroke-width="3"/><circle cx="94" cy="28" r="10" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.6"/>
+            <rect x="62" y="54" width="24" height="42" rx="6" fill="#3D322C"/>
+            <rect x="40" y="90" width="110" height="60" rx="14" fill="${car.color}" stroke="#3D322C" stroke-width="4.2"/>
+            <rect x="132" y="56" width="84" height="94" rx="14" fill="${car.color}" stroke="#3D322C" stroke-width="4.2"/>
+            <rect x="148" y="74" width="52" height="38" rx="10" fill="#EBF7FC" stroke="#3D322C" stroke-width="3.4"/>`;
+  } else {
+    body = `<rect x="34" y="64" width="192" height="86" rx="18" fill="${car.color}" stroke="#3D322C" stroke-width="4.2"/>
+            <rect x="54" y="82" width="60" height="38" rx="10" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.4"/>
+            <rect x="146" y="82" width="60" height="38" rx="10" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.4"/>
+            <path d="M20 132 L34 132 M226 132 L240 132" stroke="#3D322C" stroke-width="6" stroke-linecap="round"/>`;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" width="260" height="200" role="img" aria-label="train_${car.id}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    ${body}
+    ${wheels}
+  </g>
+</svg>`;
+}
+
+/**
+ * 6 Gökyüzü & Deniz Gezi Aracı SVG üreticisi (240×240).
+ * @param {'hot_air_balloon'|'sailboat'|'bicycle'|'wooden_plane'|'scooter'|'cable_car'} vehicleId
+ * @param {{ uid?: string }} [options]
+ */
+function renderTravelVehicleSvg(vehicleId = 'hot_air_balloon', { uid = 'p29v' } = {}) {
+  const u = `${uid}_${vehicleId}`;
+  let art = '';
+  switch (vehicleId) {
+    case 'hot_air_balloon':
+      art = `<path d="M120 38 C164 38 184 74 176 112 C170 138 144 152 138 162 L102 162 C96 152 70 138 64 112 C56 74 76 38 120 38 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4.2"/>
+             <path d="M120 38 C140 62 142 126 132 162 L108 162 C98 126 100 62 120 38 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.2"/>
+             <path d="M104 162 L106 178 M136 162 L134 178" stroke="#3D322C" stroke-width="3.2"/>
+             <rect x="98" y="176" width="44" height="26" rx="8" fill="#D59A62" stroke="#3D322C" stroke-width="3.8"/>`;
+      break;
+    case 'sailboat':
+      art = `<path d="M120 48 L120 144" stroke="#3D322C" stroke-width="5" stroke-linecap="round"/>
+             <path d="M120 52 L176 134 L120 134 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+             <path d="M116 66 L72 134 L116 134 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round"/>
+             <path d="M54 144 L186 144 L166 180 L74 180 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>`;
+      break;
+    case 'bicycle':
+      art = `<circle cx="76" cy="154" r="30" fill="none" stroke="#3D322C" stroke-width="6"/>
+             <circle cx="164" cy="154" r="30" fill="none" stroke="#3D322C" stroke-width="6"/>
+             <path d="M76 154 L114 112 L152 112 L164 154 M114 112 L120 154 L76 154 M144 90 L166 90" fill="none" stroke="#E07A5F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+             <rect x="156" y="96" width="28" height="24" rx="6" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.2"/>`;
+      break;
+    case 'wooden_plane':
+      art = `<path d="M52 126 C72 104 148 100 184 118 C194 124 190 144 176 146 L72 146 L52 114 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+             <rect x="96" y="88" width="54" height="18" rx="8" fill="#E07A5F" stroke="#3D322C" stroke-width="3.6"/>
+             <path d="M190 104 L190 156" stroke="#F2CC8F" stroke-width="8" stroke-linecap="round"/>
+             <path d="M190 104 L190 156" stroke="#3D322C" stroke-width="3" stroke-linecap="round"/>`;
+      break;
+    case 'scooter':
+      art = `<circle cx="78" cy="166" r="18" fill="#3D322C"/><circle cx="164" cy="166" r="18" fill="#3D322C"/>
+             <path d="M78 166 L158 166 L146 78 L128 78" fill="none" stroke="#81B29A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+             <path d="M78 166 L158 166 L146 78 L128 78" fill="none" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+      break;
+    default:
+      art = `<path d="M36 66 L204 66" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+             <path d="M120 66 L120 96" stroke="#3D322C" stroke-width="4"/>
+             <rect x="66" y="96" width="108" height="82" rx="20" fill="#B8A1D9" stroke="#3D322C" stroke-width="4.2"/>
+             <rect x="82" y="112" width="32" height="34" rx="8" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.2"/>
+             <rect x="126" y="112" width="32" height="34" rx="8" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.2"/>`;
+      break;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${vehicleId}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    <path d="M120 18 C182 18 222 58 222 120 C222 182 182 222 120 222 C58 222 18 182 18 120 C18 58 58 18 120 18 Z" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    ${art}
+  </g>
+</svg>`;
+}
+
+/**
+ * 2 İstasyon Öğesi SVG üreticisi (220×220).
+ * @param {'golden_ticket'|'station_bell'} propId
+ * @param {{ uid?: string }} [options]
+ */
+function renderStationPropSvg(propId = 'golden_ticket', { uid = 'p29p' } = {}) {
+  const u = `${uid}_${propId}`;
+  const art =
+    propId === 'golden_ticket'
+      ? `<rect x="44" y="72" width="132" height="76" rx="14" fill="#F2CC8F" stroke="#3D322C" stroke-width="4.2"/>
+         <path d="M110 88 L118 104 L136 106 L122 118 L126 134 L110 124 L94 134 L98 118 L84 106 L102 104 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="3"/>`
+      : `<path d="M110 58 C138 58 152 84 156 138 L64 138 C68 84 82 58 110 58 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+         <circle cx="110" cy="152" r="14" fill="#E07A5F" stroke="#3D322C" stroke-width="3.6"/>`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="${propId}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    <circle cx="110" cy="110" r="94" fill="#FFFDF7" stroke="#EADBC7" stroke-width="3.8"/>
+    ${art}
+  </g>
+</svg>`;
+}
+
+/**
+ * 2 adet 16:9 Demiryolu & Liman Sahnesi SVG üreticisi (1280×720).
+ * @param {'bridge_meadow'|'harbor_station'} sceneId
+ * @param {{ uid?: string }} [options]
+ */
+function renderTravelSceneSvg(sceneId = 'bridge_meadow', { uid = 'p29s' } = {}) {
+  const isHarbor = sceneId === 'harbor_station';
+  const u = `${uid}_${sceneId}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="${sceneId}">
+  <defs>
+    ${paperFilter(u)}
+    <linearGradient id="${u}_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#BDE3F2"/><stop offset="100%" stop-color="#FFFDF7"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#${u}_paper)">
+    <rect width="1280" height="720" fill="url(#${u}_sky)"/>
+    ${
+      isHarbor
+        ? '<path d="M0 470 C360 440 920 440 1280 470 L1280 720 L0 720 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="4.2"/><path d="M0 540 L740 540 L740 720 L0 720 Z" fill="#E6BE8A" stroke="#3D322C" stroke-width="4.2"/>'
+        : '<path d="M0 460 C340 390 940 390 1280 460 L1280 720 L0 720 Z" fill="#8DC2A6" stroke="#3D322C" stroke-width="4.2"/><path d="M0 544 L1280 544 L1280 612 L0 612 Z" fill="#D59A62" stroke="#3D322C" stroke-width="4.2"/><path d="M0 578 L1280 578" stroke="#3D322C" stroke-width="6" stroke-dasharray="28 18"/>'
+    }
+  </g>
+</svg>`;
+}
+
+if (typeof window !== 'undefined') {
+  window.BDS_TRAIN_PACK29 = {
+    TRAIN_CARS_6,
+    TRAVEL_VEHICLES_6,
+    STATION_PROPS_2,
+    TRAVEL_SCENES_2,
+    playTrainWhistleCue,
+    renderTrainCarSvg,
+    renderTravelVehicleSvg,
+    renderStationPropSvg,
+    renderTravelSceneSvg,
+  };
+}
+
+})();
+// ---- 30-kucuk-bilim-bahcesi-ve-hikayeler (science-garden-and-tales.js) ----
+(function(){'use strict';
+const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
+/**
+ * Boya · Duy · Söyle — Studio Drop Paket 30: Küçük Bilim Bahçesi & 6 Yeni Hikâye (30/30 Final!)
+ * Dosya: src/assets-pack/studio-drops/30-kucuk-bilim-bahcesi-ve-hikayeler/science-garden-and-tales.js
+ *
+ * - 4 Aşamalı Tohumdan Güneş Çiçeğine Büyüme Seti (220×220 SVG)
+ * - 4 Eğlenceli Keşif & Bilim Aracı (220×220 SVG — Süzgeç, Mıknatıs, Gökkuşağı Prizması, Ahşap Terazi)
+ * - 2 adet 16:9 Cam Sera & Keşif Masası Sahnesi (1280×720 SVG)
+ * - 6 adet yepyeni 4-sahneli "Dinozor, Masal Treni & Bilim Bahçesi" Hikâyesi (`GRAND_DISCOVERY_TALES_6`) + 6 kapak SVG (320×220)
+ */
+
+const PLANT_STAGES_4 = Object.freeze([
+  { step: 1, id: 'seed', fileName: 'plant-01-seed.svg', trName: 'Minik Tohum', enName: 'Tiny Seed', cheerTr: 'Toprağa minicik tohumumuzu sevgiyle ektik!' },
+  { step: 2, id: 'sprout', fileName: 'plant-02-sprout.svg', trName: 'Yeşil Filiz', enName: 'Green Sprout', cheerTr: 'Su ve güneşle iki taze yaprak başını uzattı!' },
+  { step: 3, id: 'bud', fileName: 'plant-03-bud.svg', trName: 'Tatlı Tomurcuk', enName: 'Flower Bud', cheerTr: 'Tomurcuk açılmak üzere, az kaldı!' },
+  { step: 4, id: 'sunflower', fileName: 'plant-04-sunflower.svg', trName: 'Güneş Çiçeği', enName: 'Happy Sunflower', cheerTr: 'Yaşasın! Kocaman gülümseyen güneş çiçeği açtı!' },
+]);
+
+const SCIENCE_TOOLS_4 = Object.freeze([
+  { id: 'watering_can', fileName: 'sci-watering-can.svg', trName: 'Bahçe Süzgeci', enName: 'Watering Can', actionTr: 'Sula!', cheerTr: 'Şıp-şıp! Toprak su içti, filiz büyümeye başladı!' },
+  { id: 'magnet', fileName: 'sci-magnet.svg', trName: 'Sihirli Mıknatıs', enName: 'Magic Magnet', actionTr: 'Çek!', cheerTr: 'Tık! Mıknatıs metal yıldızları kendine çekti!' },
+  { id: 'prism', fileName: 'sci-prism.svg', trName: 'Gökkuşağı Prizması', enName: 'Rainbow Prism', actionTr: 'Işık Tut!', cheerTr: 'Vay canına! Güneş ışığı prizmadan gökkuşağına bölündü!' },
+  { id: 'balance_scale', fileName: 'sci-balance-scale.svg', trName: 'Ahşap Terazi', enName: 'Wooden Scale', actionTr: 'Dengele!', cheerTr: 'İki kefe tam dengede! Harika bir bilim gözlemi!' },
+]);
+
+const SCIENCE_SCENES_2 = Object.freeze([
+  { id: 'glass_greenhouse', fileName: 'sci-glass-greenhouse.svg', trName: 'Güneşli Cam Sera', enName: 'Sunny Greenhouse' },
+  { id: 'discovery_bench', fileName: 'sci-discovery-bench.svg', trName: 'Ahşap Keşif Masası', enName: 'Discovery Bench' },
+]);
+
+const GRAND_DISCOVERY_TALES_6 = Object.freeze([
+  {
+    id: 'dino_egg_surprise',
+    fileName: 'cover-dino-egg-surprise.svg',
+    titleTr: 'Benekli Yumurtadan Çıkan Minik Pıtır',
+    titleEn: 'Baby Dino from the Spotted Egg',
+    taglineTr: 'Bobo ile Pipo dinozor vadisinde kıpırdayan benekli bir yumurta buldu!',
+    valueTr: 'Şefkat & Dostluk',
+    stageType: 'dino_valley',
+    coStarFriendId: 'pipo',
+    scenes: [
+      { speaker: 'Bobo', boboMotion: 'curious_lean', friendMotion: 'curious_lean', age34Tr: 'Bak Pipo! Eğrelti yapraklarının arasında benekli bir yumurta var!', age34En: 'Look Pipo! A spotted egg sits among the ferns!', age57Tr: 'Bobo ve Kirpi Pipo güneşli dinozor vadisinde dolaşırken tık-tık diye sallanan kocaman bir yumurta gördü.', age57En: 'Walking in Sunny Dino Valley, Bobo and Pipo spotted a big speckled egg gently wobbling.', interactiveActionTr: 'Yumurtaya Dinle!', funnyTwistTr: 'Yumurtanın içinden "Hihihi!" diye minicik bir kıkırtı geldi!' },
+      { speaker: 'Kirpi Pipo', boboMotion: 'joy_bounce', friendMotion: 'clap_dance', age34Tr: 'Çıt! Kabuk açıldı ve Minik Pıtır el salladı!', age34En: 'Pop! The shell opened and Baby Dino waved hello!', age57Tr: 'Yeşil, gülümseyen Minik Pıtır yumurtadan çıkıp Bobo’nun burnuna tatlı bir öpücük kondurdu.', age57En: 'Smiling green Baby Dino popped out and gave Bobo a cheerful greeting!', interactiveActionTr: 'Merhaba De!', funnyTwistTr: 'Pıtır sevinçten zıplayıp küçük bir takla attı!' },
+      { speaker: 'Bobo', boboMotion: 'warm_hug', friendMotion: 'joy_bounce', age34Tr: 'Pıtır’a taze orman meyveleri ikram ettik!', age34En: 'We shared fresh forest berries with Baby Dino!', age57Tr: 'Pıtır meyveleri yiyip güçlenince Bobo ve Pipo ile eğreltilerin arasında saklambaç oynadı.', age57En: 'After enjoying sweet berries, Baby Dino played hide-and-seek among the ferns.', interactiveActionTr: 'Meyve İkram Et!', funnyTwistTr: 'Pıtır’ın kuyruğu yaprakların arasından sallanıp yerini ele verdi!' },
+      { speaker: 'Bobo & Pipo', boboMotion: 'clap_dance', friendMotion: 'warm_hug', age34Tr: 'Hoş geldin Minik Pıtır, artık en yakın dostumuzsun!', age34En: 'Welcome Baby Dino, you are our new best friend!', age57Tr: 'Vadide harika bir dost kazandık. Şimdi Pıtır’a hangi oyunu öğretelim?', age57En: 'We made a wonderful new friend. Which game shall we teach Baby Dino?', interactiveActionTr: 'Kutlama Alkışı!', funnyTwistTr: 'Uzun Boyun Bronto da gelip hep birlikte alkış tuttu!' },
+    ],
+    choices: [
+      { id: 'c1', labelTr: 'Fosil Fırçasıyla Hazine Avı', replyTr: 'Pıtır kumlardan sarmal bir deniz fosili buldu!', replyEn: 'Baby Dino brushed away sand to find a spiral fossil!' },
+      { id: 'c2', labelTr: 'Vadide Zıplama Yarışı', replyTr: 'Pıt-pıt! Herkes kahkahayla bitiş çizgisine ulaştı!', replyEn: 'Hop-hop! Everyone crossed the finish line laughing!' },
+    ],
+  },
+  {
+    id: 'dino_leaf_picnic',
+    fileName: 'cover-dino-leaf-picnic.svg',
+    titleTr: 'Uzun Boyun Bronto’nun Yaprak Pikniği',
+    titleEn: 'Gentle Bronto’s Leaf Picnic',
+    taglineTr: 'Bronto uzun boynuyla en yüksek dallardan tüm dostlara yaprak topladı!',
+    valueTr: 'Yardımlaşma & Paylaşım',
+    stageType: 'dino_camp',
+    coStarFriendId: 'toto',
+    scenes: [
+      { speaker: 'Kaplumbağa Toto', boboMotion: 'curious_lean', friendMotion: 'idle_alive', age34Tr: 'Ağaç tepesindeki tatlı yapraklara ulaşamıyoruz!', age34En: 'We cannot reach the sweet leaves at the treetop!', age57Tr: 'Bobo ve Toto dinozor vadisinde piknik örtüsünü serdi ama en taze meyveler yüksek daldaydı.', age57En: 'Bobo and Toto laid out their picnic blanket, but the freshest treats hung high above.', interactiveActionTr: 'Bronto’yu Çağır!', funnyTwistTr: 'Uzun Boyun Bronto gülümseyerek başını bulutların arasından uzattı!' },
+      { speaker: 'Bobo', boboMotion: 'joy_bounce', friendMotion: 'clap_dance', age34Tr: 'Teşekkürler Bronto! Sepetimiz taze yaprakla doldu!', age34En: 'Thank you Bronto! Our basket is full of fresh leaves!', age57Tr: 'Bronto nazikçe uzanıp hem yaprakları hem de bal rengi meyveleri sepete indirdi.', age57En: 'Bronto gently reached up and filled their basket with leaves and sweet berries.', interactiveActionTr: 'Sepeti Doldur!', funnyTwistTr: 'Stego ve Tiri de pikniğe katılıp neşeli bir şarkı söyledi!' },
+      { speaker: 'Kaplumbağa Toto', boboMotion: 'giggle_wiggle', friendMotion: 'giggle_wiggle', age34Tr: 'Herkes paylaşarak yedi, çok lezzetli!', age34En: 'Everyone shared together, so yummy!', age57Tr: 'Büyük küçük tüm dinozorlar ve dostlar birlikte gülerken gökyüzünden Kanatlı Piter el salladı.', age57En: 'While all the dinos laughed together, Soaring Ptero waved from the sunny sky.', interactiveActionTr: 'Piter’e El Salla!', funnyTwistTr: 'Piter havada kalp şeklinde küçük bir dönüş yaptı!' },
+      { speaker: 'Bobo & Toto', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Birlikte olunca her zorluk kolaylaşır!', age34En: 'Together, every challenge becomes easy!', age57Tr: 'Muhteşem bir vadi pikniği oldu. Eve dönerken yanımıza hangi hatırayı alalım?', age57En: 'What a grand valley picnic! Which keepsake shall we bring home?', interactiveActionTr: 'Hatıra Seç!', funnyTwistTr: 'Bronto’nun ayak izi altın güneş ışığında parladı!' },
+    ],
+    choices: [
+      { id: 'c1', labelTr: 'Bal Rengi Kehribar Taşı', replyTr: 'Güneş gibi parlayan sıcacık bir hatıra!', replyEn: 'A warm keepsake glowing like sunshine!' },
+      { id: 'c2', labelTr: 'Eğrelti Yaprağı Çizimi', replyTr: 'Doğa defterimizin en güzel sayfası oldu!', replyEn: 'The loveliest page in our nature journal!' },
+    ],
+  },
+  {
+    id: 'train_music_express',
+    fileName: 'cover-train-music-express.svg',
+    titleTr: 'Çuf-Çuf! Müzikli Masal Treni Yola Çıktı',
+    titleEn: 'Choo-Choo! The Musical Story Train',
+    taglineTr: 'Altın bileti alan herkes rengârenk vagonlarla taş köprüden geçti!',
+    valueTr: 'Birlikte Yolculuk',
+    stageType: 'train_bridge',
+    coStarFriendId: 'lulu',
+    scenes: [
+      { speaker: 'Bobo', boboMotion: 'tool_action', friendMotion: 'joy_bounce', age34Tr: 'Çın-çın! İstasyon zili çaldı, altın biletler hazır!', age34En: 'Ding-ding! Station bell rings, golden tickets ready!', age57Tr: 'Bobo makinist şapkasını taktı, Baykuş Lulu ise rengârenk altı vagonu tek tek lokomotife bağladı.', age57En: 'Bobo wore his conductor cap while Owl Lulu coupled all six colorful train cars.', interactiveActionTr: 'Düdüğü Çal!', funnyTwistTr: 'Lokomotifin bacasından kalp şeklinde bembeyaz bulut çıktı!' },
+      { speaker: 'Baykuş Lulu', boboMotion: 'clap_dance', friendMotion: 'clap_dance', age34Tr: 'Çuf-çuf! Çiçek ve müzik vagonu raylarda dans ediyor!', age34En: 'Choo-choo! The flower and music cars dance along!', age57Tr: 'Tren taş köprüden geçerken müzik vagonundan tatlı ksilofon notaları bütün çayırda yankılandı.', age57En: 'Crossing the stone bridge, cheerful xylophone notes floated from the music car.', interactiveActionTr: 'Köprüden Geç!', funnyTwistTr: 'Köprünün altındaki ördekler ritme uyup kanat çırptı!' },
+      { speaker: 'Bobo', boboMotion: 'joy_bounce', friendMotion: 'giggle_wiggle', age34Tr: 'Piknik vagonunda sıcak kurabiye molası!', age34En: 'Warm cookie break in the picnic car!', age57Tr: 'Güneşli liman istasyonunda durduklarında Pipo ve Toto da el sallayıp yolculuğa katıldı.', age57En: 'At Sunny Harbor Station, Pipo and Toto hopped aboard waving happily.', interactiveActionTr: 'Dostları Karşıla!', funnyTwistTr: 'Yıldızlı son vagonun feneri gökkuşağı gibi parladı!' },
+      { speaker: 'Bobo & Lulu', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Ne keyifli bir tren yolculuğu oldu!', age34En: 'What a joyful train ride!', age57Tr: 'Masal treni yeni durağa hazır. Bir sonraki vagon hangisi olsun?', age57En: 'The Story Train is ready for the next stop. Which car shall we visit?', interactiveActionTr: 'Yeni Durağa Git!', funnyTwistTr: 'İstasyon zili neşeyle iki kez çınladı!' },
+    ],
+    choices: [
+      { id: 'c1', labelTr: 'Müzik Vagonunda Konser', replyTr: 'Raylar üzerinde harika bir orman konseri başladı!', replyEn: 'A joyful forest concert rolled along the tracks!' },
+      { id: 'c2', labelTr: 'Çiçek Vagonunda Bahçe Gezisi', replyTr: 'Papatya kokuları eşliğinde güneşli yolculuk!', replyEn: 'A sunny ride filled with daisy breezes!' },
+    ],
+  },
+  {
+    id: 'travel_balloon_clouds',
+    fileName: 'cover-travel-balloon-clouds.svg',
+    titleTr: 'Gökkuşağı Balonuyla Bulutlara Merhaba',
+    titleEn: 'Hello Clouds by Rainbow Balloon',
+    taglineTr: 'Bobo ile Pipo sıcak hava balonuna binip kasabayı kuşbakışı izledi!',
+    valueTr: 'Hayal Gücü & Cesaret',
+    stageType: 'harbor',
+    coStarFriendId: 'pipo',
+    scenes: [
+      { speaker: 'Kirpi Pipo', boboMotion: 'joy_bounce', friendMotion: 'curious_lean', age34Tr: 'Fııış! Gökkuşağı balonumuz puf diye şişti!', age34En: 'Whoosh! Our rainbow balloon puffed right up!', age57Tr: 'Bobo ve Pipo hasır sepete bindi; renkli sıcak hava balonu yavaşça limandan yükseldi.', age57En: 'Bobo and Pipo stepped into the woven basket as the colorful balloon rose gently.', interactiveActionTr: 'Balonu Yükselt!', funnyTwistTr: 'Aşağıdaki yelkenli tekne oyuncak kadar minik göründü!' },
+      { speaker: 'Bobo', boboMotion: 'curious_lean', friendMotion: 'joy_bounce', age34Tr: 'Bak Pipo, pamuk bulut tam yanımızda gülümsüyor!', age34En: 'Look Pipo, a fluffy cloud smiles right beside us!', age57Tr: 'Gökyüzünde süzülürken pervaneli masal uçağı ve mavi kuşlar onlara selam verdi.', age57En: 'Drifting through the breeze, the storybook plane and bluebirds waved hello.', interactiveActionTr: 'Buluta El Salla!', funnyTwistTr: 'Bulut gülümseyip sepete iki minik gökkuşağı damlası bıraktı!' },
+      { speaker: 'Kirpi Pipo', boboMotion: 'giggle_wiggle', friendMotion: 'clap_dance', age34Tr: 'Yukarıdan tüm kasabamız masal haritası gibi!', age34En: 'From up here our town looks like a storybook map!', age57Tr: 'Bobo dürbünüyle hem ağaç evli parkı hem de güneşli çiftliği bulup Pipo’ya gösterdi.', age57En: 'With binoculars, Bobo spotted the treehouse park and sunny farm below.', interactiveActionTr: 'Dürbünle Bak!', funnyTwistTr: 'Çayırda bekleyen Toto kocaman bir bez sallayıp "Hoş geldiniz!" dedi!' },
+      { speaker: 'Bobo & Pipo', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Yumuşacık iniş yaptık! Gökyüzü harikaydı!', age34En: 'Soft landing! The sky was amazing!', age57Tr: 'Büyük gökyüzü gezisi tamamlandı. Şimdi hangi araçla eve dönelim?', age57En: 'Our sky adventure is complete. Which vehicle shall we take home?', interactiveActionTr: 'Eve Dönelim!', funnyTwistTr: 'Sepetli bisikletin zili zırr-zırr diye neşeyle çaldı!' },
+    ],
+    choices: [
+      { id: 'c1', labelTr: 'Zilli Sepetli Bisiklet', replyTr: 'Zırr-zırr! Park yolundan neşeyle eve vardık!', replyEn: 'Ring-ring! Riding happily home through the park!' },
+      { id: 'c2', labelTr: 'Beyaz Yelkenli Tekne', replyTr: 'Rüzgârla denizde süzülerek kıyıya ulaştık!', replyEn: 'Gliding across the water with a gentle breeze!' },
+    ],
+  },
+  {
+    id: 'sci_sunflower_seed',
+    fileName: 'cover-sci-sunflower-seed.svg',
+    titleTr: 'Minicik Tohumun Büyük Güneş Çiçeği',
+    titleEn: 'The Tiny Seed’s Big Sunflower',
+    taglineTr: 'Bobo ile Toto bir tohumu sulayıp her gün büyümesini izledi!',
+    valueTr: 'Sabır & Bilim Merakı',
+    stageType: 'greenhouse',
+    coStarFriendId: 'toto',
+    scenes: [
+      { speaker: 'Bobo', boboMotion: 'tool_action', friendMotion: 'curious_lean', age34Tr: 'Güneşli seradayız! Minik tohumu yumuşak toprağa ektik.', age34En: 'In the sunny greenhouse! We planted a tiny seed.', age57Tr: 'Bobo ve Toto cam serada saksıyı hazırlayıp tohumu bahçe süzgeciyle nazikçe suladı.', age57En: 'Inside the glass greenhouse, Bobo and Toto watered their tiny seed with care.', interactiveActionTr: 'Tohumu Sula!', funnyTwistTr: 'Su damlaları toprakta "Teşekkürler!" der gibi parladı!' },
+      { speaker: 'Kaplumbağa Toto', boboMotion: 'joy_bounce', friendMotion: 'joy_bounce', age34Tr: 'Bak Bobo! Topraktan yeşil bir filiz çıktı!', age34En: 'Look Bobo! A green sprout peeked from the soil!', age57Tr: 'Birkaç güneşli gün sonra iki taze yaprak uzayıp tomurcuk oluşturmaya başladı.', age57En: 'After sunny days, two fresh leaves stretched upward into a round flower bud.', interactiveActionTr: 'Güneş Işığı Ver!', funnyTwistTr: 'Filiz güneşe doğru dönüp hafifçe esnedi!' },
+      { speaker: 'Bobo', boboMotion: 'clap_dance', friendMotion: 'clap_dance', age34Tr: 'Yaşasın! Kocaman sarı Güneş Çiçeği açtı!', age34En: 'Hooray! A big golden Sunflower bloomed!', age57Tr: 'Tomurcuk altın yapraklarını açınca tüm sera güneş gibi aydınlandı; minik bir arı selam verdi.', age57En: 'Golden petals unfolded across the greenhouse and a friendly bee buzzed hello.', interactiveActionTr: 'Çiçeği Alkışla!', funnyTwistTr: 'Güneş çiçeğinin ortasında gülümseyen bir yüz belirdi!' },
+      { speaker: 'Bobo & Toto', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Sabırla bakınca minicik tohum kocaman çiçek olur!', age34En: 'With patience and care, tiny seeds bloom big!', age57Tr: 'Harika bir bahçe bilimcisiyiz! Şimdi keşif masasında hangi deneyi yapalım?', age57En: 'We are great garden scientists! Which experiment shall we try next?', interactiveActionTr: 'Yeni Deney Seç!', funnyTwistTr: 'Keşif defterine parlak bir çiçek rozeti eklendi!' },
+    ],
+    choices: [
+      { id: 'c1', labelTr: 'Ahşap Terazide Kozalak Tartalım', replyTr: 'İki kefe tam dengede, süper gözlem!', replyEn: 'Both pans balanced perfectly—super observation!' },
+      { id: 'c2', labelTr: 'Yeni Bir Papatya Tohumu Ekelim', replyTr: 'Seramız rengârenk çiçeklerle doluyor!', replyEn: 'Our greenhouse is blooming with colorful flowers!' },
+    ],
+  },
+  {
+    id: 'sci_prism_rainbow',
+    fileName: 'cover-sci-prism-rainbow.svg',
+    titleTr: 'Prizmadan Odaya Doğan Gökkuşağı',
+    titleEn: 'Rainbow from the Magic Prism',
+    taglineTr: 'Güneş ışığı cam prizmadan geçince keşif masası gökkuşağına boyandı!',
+    valueTr: 'Bilim & Merak Sevinci',
+    stageType: 'science_bench',
+    coStarFriendId: 'lulu',
+    scenes: [
+      { speaker: 'Baykuş Lulu', boboMotion: 'curious_lean', friendMotion: 'joy_bounce', age34Tr: 'Keşif masasında parlayan üçgen cam prizma var!', age34En: 'A sparkling triangle prism sits on the discovery bench!', age57Tr: 'Bobo ve Baykuş Lulu pencereden giren güneş ışığını cam prizmaya tutmaya hazırlandı.', age57En: 'Bobo and Owl Lulu held the clear glass prism right in a beam of sunshine.', interactiveActionTr: 'Prizmaya Işık Tut!', funnyTwistTr: 'Duvarda bir anda yedi renkli pırıl pırıl bir gökkuşağı belirdi!' },
+      { speaker: 'Bobo', boboMotion: 'giggle_wiggle', friendMotion: 'clap_dance', age34Tr: 'Vay! Beyaz ışığın içinde bütün renkler saklıymış!', age34En: 'Whoa! Every rainbow color hides inside white sunlight!', age57Tr: 'Bobo prizmayı hafifçe çevirdikçe gökkuşağı masada kelebek gibi dans etmeye başladı.', age57En: 'As Bobo tilted the prism, the rainbow danced across the wooden desk like a butterfly.', interactiveActionTr: 'Gökkuşağını Dans Ettir!', funnyTwistTr: 'Mıknatıs da oyuna katılıp metal yıldızları tık-tık topladı!' },
+      { speaker: 'Baykuş Lulu', boboMotion: 'joy_bounce', friendMotion: 'joy_bounce', age34Tr: 'Bilim oyun gibi, her gün yeni bir sürpriz!', age34En: 'Science feels like a joyful game of surprises!', age57Tr: 'Bobo, Lulu, Pipo ve Toto keşif masasında hem terazi hem mıknatısla neşeli deneyler yaptı.', age57En: 'Bobo, Lulu, Pipo, and Toto tried balanced scales and magnets together with giggles.', interactiveActionTr: 'Mıknatısı Dene!', funnyTwistTr: 'Üç metal yıldız havada süzülüp mıknatısa gülümseyerek yapıştı!' },
+      { speaker: 'Bobo & Lulu', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Merak eden çocuk dünyayı neşeyle keşfeder!', age34En: 'A curious heart discovers the world with joy!', age57Tr: '30 paketlik büyük Bobo dünyasının en parlak kâşifi sensin! Kutlamayı nasıl yapalım?', age57En: 'You are the brightest explorer in Bobo’s world! How shall we celebrate?', interactiveActionTr: 'Büyük Şenlik!', funnyTwistTr: 'Tüm dostlar gökkuşağı ışığında alkış tuttu!' },
+    ],
+    choices: [
+      { id: 'c1', labelTr: 'Gökkuşağı Resmi Çizelim', replyTr: 'Prizmanın tüm renkleri tuvalde canlandı!', replyEn: 'Every prism color came alive on the canvas!' },
+      { id: 'c2', labelTr: 'Tüm Dostlarla Büyük Alkış', replyTr: 'Yaşasın! Bobo ve dostları seni ayakta alkışladı!', replyEn: 'Hooray! Bobo and all friends cheered for you!' },
+    ],
+  },
+]);
+
+function getGrandDiscoveryTaleById(taleId) {
+  return GRAND_DISCOVERY_TALES_6.find((t) => t.id === taleId) || GRAND_DISCOVERY_TALES_6[0];
+}
+
+let sciAudioCtx = null;
+
+/**
+ * Bilim bahçesi büyüme & deney tınısı (Web Audio API).
+ * @param {number} [baseHz]
+ */
+function playScienceSparkCue(baseHz = 523.25) {
+  if (typeof window === 'undefined') return false;
+  const Ctx = __bdsSes();
+  if (!Ctx) return false;
+  if (!sciAudioCtx) sciAudioCtx = new Ctx();
+  if (sciAudioCtx.state === 'suspended') sciAudioCtx.resume().catch(() => {});
+
+  const now = sciAudioCtx.currentTime;
+  [1, 1.25, 1.5, 2].forEach((m, idx) => {
+    const osc = sciAudioCtx.createOscillator();
+    const gain = sciAudioCtx.createGain();
+    const st = now + idx * 0.065;
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(baseHz * m, st);
+    gain.gain.setValueAtTime(0.001, st);
+    gain.gain.linearRampToValueAtTime(0.11, st + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, st + 0.28);
+    osc.connect(gain);
+    gain.connect(sciAudioCtx.destination);
+    osc.start(st);
+    osc.stop(st + 0.3);
+  });
+  return true;
+}
+
+function paperFilter(uid) {
+  return `<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>`;
+}
+
+/**
+ * 4 Aşamalı Tohumdan Güneş Çiçeğine SVG üreticisi (220×220).
+ * @param {'seed'|'sprout'|'bud'|'sunflower'} stageId
+ * @param {{ uid?: string }} [options]
+ */
+function renderPlantStageSvg(stageId = 'seed', { uid = 'p30p' } = {}) {
+  const u = `${uid}_${stageId}`;
+  const pot = `<path d="M68 144 L152 144 L142 184 L78 184 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+               <rect x="62" y="132" width="96" height="16" rx="6" fill="#E39B5A" stroke="#3D322C" stroke-width="3.6"/>`;
+  let plant = '';
+  if (stageId === 'seed') {
+    plant = `<ellipse cx="110" cy="120" rx="14" ry="18" fill="#8C5A3C" stroke="#3D322C" stroke-width="3.6"/>`;
+  } else if (stageId === 'sprout') {
+    plant = `<path d="M110 132 L110 92" stroke="#5E8C75" stroke-width="6" stroke-linecap="round"/>
+             <ellipse cx="92" cy="96" rx="18" ry="10" fill="#81B29A" stroke="#3D322C" stroke-width="3.4"/>
+             <ellipse cx="128" cy="96" rx="18" ry="10" fill="#81B29A" stroke="#3D322C" stroke-width="3.4"/>`;
+  } else if (stageId === 'bud') {
+    plant = `<path d="M110 132 L110 74" stroke="#5E8C75" stroke-width="6" stroke-linecap="round"/>
+             <ellipse cx="90" cy="108" rx="18" ry="10" fill="#81B29A" stroke="#3D322C" stroke-width="3.4"/>
+             <ellipse cx="130" cy="108" rx="18" ry="10" fill="#81B29A" stroke="#3D322C" stroke-width="3.4"/>
+             <circle cx="110" cy="68" r="20" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.8"/>`;
+  } else {
+    plant = `<path d="M110 132 L110 82" stroke="#5E8C75" stroke-width="7" stroke-linecap="round"/>
+             <g fill="#F2CC8F" stroke="#3D322C" stroke-width="3">
+               <circle cx="110" cy="44" r="14"/><circle cx="136" cy="56" r="14"/><circle cx="142" cy="84" r="14"/>
+               <circle cx="122" cy="104" r="14"/><circle cx="98" cy="104" r="14"/><circle cx="78" cy="84" r="14"/><circle cx="84" cy="56" r="14"/>
+             </g>
+             <circle cx="110" cy="76" r="24" fill="#8C5A3C" stroke="#3D322C" stroke-width="3.8"/>
+             <circle cx="102" cy="74" r="3.4" fill="#FFFDF7"/><circle cx="118" cy="74" r="3.4" fill="#FFFDF7"/>
+             <path d="M104 84 C108 88 112 88 116 84" fill="none" stroke="#FFFDF7" stroke-width="2.6" stroke-linecap="round"/>`;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="plant_${stageId}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    <circle cx="110" cy="110" r="94" fill="#FFFDF7" stroke="#EADBC7" stroke-width="3.8"/>
+    ${plant}
+    ${pot}
+  </g>
+</svg>`;
+}
+
+/**
+ * 4 Keşif & Bilim Aracı SVG üreticisi (220×220).
+ * @param {'watering_can'|'magnet'|'prism'|'balance_scale'} toolId
+ * @param {{ uid?: string }} [options]
+ */
+function renderScienceToolSvg(toolId = 'watering_can', { uid = 'p30t' } = {}) {
+  const u = `${uid}_${toolId}`;
+  let art = '';
+  if (toolId === 'watering_can') {
+    art = `<path d="M138 112 L176 86 L186 96 L146 130 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="3.6" stroke-linejoin="round"/>
+           <rect x="64" y="96" width="84" height="68" rx="16" fill="#6BA3BE" stroke="#3D322C" stroke-width="4.2"/>
+           <path d="M64 106 C40 106 40 152 64 152" fill="none" stroke="#3D322C" stroke-width="5"/>`;
+  } else if (toolId === 'magnet') {
+    art = `<path d="M68 68 L68 124 C68 168 152 168 152 124 L152 68 L130 68 L130 124 C130 146 90 146 90 124 L90 68 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+           <rect x="68" y="68" width="22" height="22" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.4"/>
+           <rect x="130" y="68" width="22" height="22" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.4"/>`;
+  } else if (toolId === 'prism') {
+    art = `<path d="M110 52 L166 156 L54 156 Z" fill="#EBF7FC" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+           <path d="M138 106 L186 94 M144 118 L188 114 M150 130 L186 136" stroke="#E07A5F" stroke-width="6" stroke-linecap="round"/>
+           <path d="M144 118 L188 114" stroke="#F2CC8F" stroke-width="6" stroke-linecap="round"/>
+           <path d="M150 130 L186 136" stroke="#6BA3BE" stroke-width="6" stroke-linecap="round"/>`;
+  } else {
+    art = `<path d="M110 64 L110 166 M78 166 L142 166 M58 84 L162 84" stroke="#8C5A3C" stroke-width="7" stroke-linecap="round"/>
+           <path d="M46 128 C46 144 82 144 82 128 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.6"/>
+           <path d="M138 128 C138 144 174 144 174 128 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.6"/>
+           <path d="M64 84 L64 128 M156 84 L156 128" stroke="#3D322C" stroke-width="3"/>`;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="${toolId}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    <circle cx="110" cy="110" r="94" fill="#FFF8EC" stroke="#EADBC7" stroke-width="3.8"/>
+    ${art}
+  </g>
+</svg>`;
+}
+
+/**
+ * 2 adet 16:9 Bilim Bahçesi & Sera Sahnesi SVG üreticisi (1280×720).
+ * @param {'glass_greenhouse'|'discovery_bench'} sceneId
+ * @param {{ uid?: string }} [options]
+ */
+function renderScienceSceneSvg(sceneId = 'glass_greenhouse', { uid = 'p30s' } = {}) {
+  const isBench = sceneId === 'discovery_bench';
+  const u = `${uid}_${sceneId}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="${sceneId}">
+  <defs>
+    ${paperFilter(u)}
+    <linearGradient id="${u}_bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="${isBench ? '#FFF4E0' : '#D9F1F8'}"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#${u}_paper)">
+    <rect width="1280" height="720" fill="url(#${u}_bg)"/>
+    ${
+      isBench
+        ? '<rect x="110" y="454" width="1060" height="210" rx="28" fill="#E6BE8A" stroke="#3D322C" stroke-width="4.6"/>'
+        : '<path d="M120 480 L120 240 C120 110 1160 110 1160 240 L1160 480 Z" fill="#FFFDF7" opacity="0.65" stroke="#6BA3BE" stroke-width="6"/><path d="M0 480 L1280 480 L1280 720 L0 720 Z" fill="#A6D1B5" stroke="#3D322C" stroke-width="4.4"/>'
+    }
+  </g>
+</svg>`;
+}
+
+/**
+ * 6 Yeni Bilim/Dino/Tren Hikâyesi Kitap Kapağı SVG üreticisi (320×220).
+ * @param {string} taleId
+ * @param {{ uid?: string }} [options]
+ */
+function renderGrandDiscoveryCoverSvg(taleId, { uid = 'p30c' } = {}) {
+  const tale = getGrandDiscoveryTaleById(taleId);
+  const u = `${uid}_${tale.id}`;
+  const map = {
+    dino_valley: { bg: '#E7F5EC', band: '#81B29A', star: '#F2CC8F' },
+    dino_camp: { bg: '#FFF2E0', band: '#E39B5A', star: '#81B29A' },
+    train_bridge: { bg: '#FDECE8', band: '#E07A5F', star: '#F2CC8F' },
+    harbor: { bg: '#EBF7FC', band: '#6BA3BE', star: '#E07A5F' },
+    greenhouse: { bg: '#EEF7EE', band: '#81B29A', star: '#F2CC8F' },
+    science_bench: { bg: '#F0EBF8', band: '#B8A1D9', star: '#F2CC8F' },
+  };
+  const c = map[tale.stageType] || map.greenhouse;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220" role="img" aria-label="${tale.id}">
+  <defs>${paperFilter(u)}</defs>
+  <g filter="url(#${u}_paper)">
+    <rect x="8" y="8" width="304" height="204" rx="28" fill="${c.bg}" stroke="#3D322C" stroke-width="4.2"/>
+    <path d="M8 142 C104 120 216 168 312 138 L312 184 C312 200 300 212 284 212 L36 212 C20 212 8 200 8 184 Z" fill="${c.band}" opacity="0.3"/>
+    <path d="M160 36 C204 36 226 68 226 108 C226 150 198 180 160 180 C122 180 94 150 94 108 C94 68 116 36 160 36 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4"/>
+    <path d="M160 56 L172 86 L204 88 L178 108 L188 140 L160 120 L132 140 L142 108 L116 88 L148 86 Z" fill="${c.star}" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+  </g>
+</svg>`;
+}
+
+if (typeof window !== 'undefined') {
+  window.BDS_SCIENCE_PACK30 = {
+    PLANT_STAGES_4,
+    SCIENCE_TOOLS_4,
+    SCIENCE_SCENES_2,
+    GRAND_DISCOVERY_TALES_6,
+    getGrandDiscoveryTaleById,
+    playScienceSparkCue,
+    renderPlantStageSvg,
+    renderScienceToolSvg,
+    renderScienceSceneSvg,
+    renderGrandDiscoveryCoverSvg,
   };
 }
 

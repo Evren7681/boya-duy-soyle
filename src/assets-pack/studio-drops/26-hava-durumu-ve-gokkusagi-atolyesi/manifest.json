@@ -1,0 +1,115 @@
+{
+  "packageCode": "26",
+  "packageId": "26-hava-durumu-ve-gokkusagi-atolyesi",
+  "title": "Gökkuşağı & Hava Durumu Laboratuvarı",
+  "artBibleVersion": "1.0",
+  "svgCount": 16,
+  "module": "weather-rainbow-lab.js",
+  "globalNamespace": "window.BDS_WEATHER_PACK26",
+  "assets": [
+    {
+      "id": "sunny",
+      "kind": "weather_friend",
+      "fileName": "weather-sunny.svg",
+      "label": "Güneşli (Sunny)"
+    },
+    {
+      "id": "cloudy",
+      "kind": "weather_friend",
+      "fileName": "weather-fluffy-cloud.svg",
+      "label": "Bulutlu (Cloudy)"
+    },
+    {
+      "id": "rainy",
+      "kind": "weather_friend",
+      "fileName": "weather-gentle-rain.svg",
+      "label": "Yağmurlu (Rainy)"
+    },
+    {
+      "id": "rainbow",
+      "kind": "weather_friend",
+      "fileName": "weather-rainbow.svg",
+      "label": "Gökkuşağı (Rainbow)"
+    },
+    {
+      "id": "snowy",
+      "kind": "weather_friend",
+      "fileName": "weather-soft-snow.svg",
+      "label": "Karlı (Snowy)"
+    },
+    {
+      "id": "windy",
+      "kind": "weather_friend",
+      "fileName": "weather-breezy-wind.svg",
+      "label": "Rüzgârlı (Windy)"
+    },
+    {
+      "id": "red",
+      "kind": "color_jar",
+      "fileName": "jar-red.svg",
+      "label": "Kırmızı (Red)",
+      "primary": true
+    },
+    {
+      "id": "yellow",
+      "kind": "color_jar",
+      "fileName": "jar-yellow.svg",
+      "label": "Sarı (Yellow)",
+      "primary": true
+    },
+    {
+      "id": "blue",
+      "kind": "color_jar",
+      "fileName": "jar-blue.svg",
+      "label": "Mavi (Blue)",
+      "primary": true
+    },
+    {
+      "id": "orange",
+      "kind": "color_jar",
+      "fileName": "jar-orange.svg",
+      "label": "Turuncu (Orange)",
+      "primary": false
+    },
+    {
+      "id": "green",
+      "kind": "color_jar",
+      "fileName": "jar-green.svg",
+      "label": "Yeşil (Green)",
+      "primary": false
+    },
+    {
+      "id": "purple",
+      "kind": "color_jar",
+      "fileName": "jar-purple.svg",
+      "label": "Mor (Purple)",
+      "primary": false
+    },
+    {
+      "id": "rainbow_umbrella",
+      "kind": "weather_gear",
+      "fileName": "gear-rainbow-umbrella.svg",
+      "label": "Gökkuşağı Şemsiye (Rainbow Umbrella)"
+    },
+    {
+      "id": "cozy_scarf",
+      "kind": "weather_gear",
+      "fileName": "gear-cozy-scarf.svg",
+      "label": "Yumuşak Atkı (Cozy Scarf)"
+    },
+    {
+      "id": "rainbow_hill",
+      "kind": "sky_scene",
+      "fileName": "sky-rainbow-hill.svg",
+      "label": "Gökkuşağı Tepesi (Rainbow Hill)",
+      "wide": true
+    },
+    {
+      "id": "snowy_meadow",
+      "kind": "sky_scene",
+      "fileName": "sky-snowy-meadow.svg",
+      "label": "Kar Tanesi Çayırı (Snowy Meadow)",
+      "wide": true
+    }
+  ]
+}
