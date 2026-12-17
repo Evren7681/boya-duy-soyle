@@ -42,7 +42,7 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 | Komut | Ne | Süre |
 |---|---|---|
 | `npm run test:hizli` | 7 hızlı test, sık kullanım | ~1 dk |
-| `npm run test:paralel` | tam takım (65 test), 4 iş | ~6 dk |
+| `npm run test:paralel` | tam takım (66 test), 4 iş | ~6 dk |
 | `npm test` | tam takım, sıralı | ~13 dk |
 | `node tests/birim.cjs` | saf modüller, tarayıcısız | ~1 sn |
 | `npm run -s build && npm run -s test:dist && npm run -s test:server` | dağıtım paketi + hesap sunucusu | |
@@ -88,16 +88,19 @@ Canlı site: https://billowing-art-1395.evren-zak.workers.dev
 
 ## Kaldığımız yer (2026-12-17)
 
-- **Canlıda:** `2026-12-17.60`, Sprint 3 "Söyle halkası" (teraryumda "Sen de söyle", uyku öncesi bugünün 3 kelimesi,
-  ebeveyn haftalık "Boya → Duy → Söyle" özeti + A4 kelime kartları, görseller gelince masal noktalarının taşınması,
-  telefonda 3–4 yaş teraryum 96 px, `npm run test:paralel`).
+- **Hazır, canlıya alınmayı bekliyor:** `2026-12-17.61`, Sprint 4 "Büyük parmaklar" (3–4 yaş, `html.quiet`):
+  boyama renkleri 96 px yana kaydırılan şerit (tablette 2 sıra, telefonda 1 sıra, 10 rengin hepsi duruyor), resim okları ve Bitti 96 px;
+  Boyama/Masal/Oyun/Albüm sekmeleri 96 px simge kartları; ana sayfa kategori ve alt sekmeleri, görev kartları, yolculuk adımları 96 px;
+  harita/kasaba sahnesindeki küçük nesnelere görünmez 96 px dokunma alanı (`::before`, görünüş aynı); şarkı, konuşma, hazine avı,
+  hareket, sakinleş, dinle kartı ve albüm düğmeleri 96 px; gece ekranı ebeveyn düğmesi 40 → 48 px; "Doku" aracı açılışta boş
+  görünüyordu, simgesi artık hemen çiziliyor. Yeni test: `tests/buyuk-parmak.cjs` (14 ekran × 2 boy).
+  Canlıda hâlâ `2026-12-17.60`.
+- **Bilerek bırakılanlar:** boyama araç çubuğu (Geri al/Silgi/Damga/Doku/Baştan) 3–4 yaşta 48–64 px kaldı; 5 araç 96 px'le
+  telefona sığmıyor. Seçenekler: 3–4 yaşta araçları 3'e indirmek (geri al, silgi, baştan) ya da iki sıra; kullanıcıya sorulacak.
+  Üst çubuk düğmeleri 64 px kuralında (değişmedi).
 - **Bekleyen görseller:** `src/assets-pack/studio-drops/drop-02-bobo-sahneler/SARTNAME.md` (10 Bobo pozu, 6 masal sahnesi)
   ve drop-01'den eksik 6 dosya. Gelince: klasöre bırak → `npm run studio:onizle` → `studio-onizleme.html`'i kontrol et.
   Uygulama kod değişikliği gerektirmeden görselleri kullanır.
 - **İkinci hesap hazır (2026-12-17):** GitHub bağlayıcısıyla gönderim, Cloudflare token'ı (`boya-duy-soyle-claude`, 2027-12-17'ye
-  kadar) ve canlı site erişimi kuruldu; deneme yayını geçti. Hesap sunucusu için token'a ileride D1 Edit izni eklenmeli.
-- **Önerilen sprint (onay bekliyor): "Büyük parmaklar"**: 3–4 yaşta eski ekranlarda düğmeler 96 px'in altında
-  (boyama paleti 48–59, resim okları 52, harita/sekme/albüm 48–60, şarkı 52, konuşma "söyledi" ve gece ebeveyn düğmesi 40 px).
-  Plan: boyama paleti + oklar 96 px (telefonda iki sıra), harita ve sekmeler büyük simgeli kartlar, şarkı/konuşma/hazine/hareket/
-  sakinleş düğmeleri 96 px, ebeveyn düğmeleri köşede ama ≥ 48 px, `kucuk-denetim` testi bu ekranları da 96 px ile denetler.
-- **Sıradaki adım:** kullanıcı "Başla" derse "Büyük parmaklar"ı kodla; ya da görselleri getirirse stüdyo akışını çalıştır.
+  kadar) ve canlı site erişimi kuruldu. Hesap sunucusu için token'a ileride D1 Edit izni eklenmeli.
+- **Sıradaki adım:** kullanıcı "canlıya al" derse `.61`'i yayınla ve doğrula; sonra boyama araç çubuğu kararı ya da görseller.

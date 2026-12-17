@@ -2958,3 +2958,49 @@ html.quiet .rit-wp{width:100px;height:100px}
 @media (max-width:600px){html.quiet .ter-box{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   html.quiet .ter-box::-webkit-scrollbar{display:none}html.quiet .ter-svg{width:580px;max-width:none}
   html.quiet .ter-box{-webkit-mask-image:linear-gradient(90deg,#0004,#000 6%,#000 94%,#0004);mask-image:linear-gradient(90deg,#0004,#000 6%,#000 94%,#0004)}}
+
+/* ---- Büyük parmaklar (sprint 4): 3–4 yaşta (html.quiet) eski ekranlarda dokunma hedefleri ≥ 96px ---- */
+/* Boyama: renkler 96px, yan yana kaydırılan şerit (tablette iki sıra, telefonda bir sıra; teraryumdaki gibi kenarda solma ipucu) */
+html.quiet #pDock #pal{display:grid;grid-template-columns:none;grid-template-rows:repeat(2,96px);grid-auto-flow:column;grid-auto-columns:96px;gap:12px;
+  overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:14px 16px;
+  -webkit-mask-image:linear-gradient(90deg,#000 92%,#0005);mask-image:linear-gradient(90deg,#000 92%,#0005)}
+html.quiet #pDock #pal::-webkit-scrollbar{display:none}
+html.quiet #pDock #pal button{width:96px;height:96px;min-width:96px;max-width:none;scroll-snap-align:start;border-width:4px}
+html.quiet #pDock #pal button.sel{transform:none;box-shadow:0 0 0 3px var(--line),0 0 0 7px var(--acc)}
+@media (max-width:600px){html.quiet #pDock #pal{grid-template-rows:96px}}
+html.quiet .picnav .round{width:96px;height:96px;font-size:30px}
+/* Bitti düğmesi 96px; araç çubuğu onun altında kalmasın */
+html.quiet .fin{height:96px;min-width:96px;border-radius:48px}html.quiet .fin .fin-c{width:62px;height:62px;font-size:38px}
+html.quiet .scr.has-fin{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+html.quiet .scr.has-fin .pdock .ptools,html.quiet .scr.has-fin .dwtools{padding-right:96px;gap:4px}
+html.quiet .scr .fin{min-width:96px;min-height:96px}
+/* Kelime kartındaki "dinle": görünüş 64px, dokunma alanı 96px (görünmez halka) */
+html.quiet .ws-say{position:relative;width:64px;height:64px}
+html.quiet .ws-say::before,html.quiet .hit96::before{content:'';position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%}
+/* Sekmeler (Boyama/Atölye/Adım adım, Masallar/Değerler, Oyunlar/Dinle, albüm): 96px yüksek simge kartları */
+html.quiet .seg2{border-radius:28px}html.quiet .scr .seg2 button{min-height:96px;border-radius:24px}html.quiet .seg2 button i{font-size:44px}
+/* Ana sayfa: kategori kartları, alt sekmeler, büyük kartlar */
+html.quiet .scr .groups button{flex-basis:100px;min-height:100px}
+html.quiet .scr :is(.tabs.subtabs button,.bobo-new,.gamescard,.fc-tg,[data-un],.bd-mys .btn,#jfDone){min-height:96px;min-width:96px}
+/* Harita üst çubuğu: 64px (üst çubuk kuralı) */
+html.quiet .jr-ic{width:64px;height:64px}html.quiet .jr-me{min-height:64px}html.quiet .jr-me .av{width:56px;height:56px}
+/* Yolculuk adımları */
+html.quiet .dq-s{width:96px;height:96px}
+/* Harita ve kasaba sahnesindeki nesneler: görünüş aynı kalır, çevresinde görünmez 96px dokunma alanı (hit96 kuralı) */
+html.quiet :is(.jr-bobo,.jr-hear,.jr-ch .round,.garden){position:relative}
+html.quiet :is(.jn,.town .tw-ter,.wm-hanger,.wm-sec,.wm-jar,.tw-sp,.jr-crit,.wm-bobo,.jr-mas,.town .tw-lm,.jr-dbtn,.jr-bobo,.jr-hear,.jr-ch .round,.garden)::before{
+  content:'';position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%}
+/* Günün görevleri, albüm, dinle kartı */
+html.quiet .scr :is([data-qg],.aw-empty .btn,.gn-tb .btn,.gn-add .btn,.mv-card){min-height:96px;min-width:96px}
+/* Oyun ekranlarının denetimleri: hazine avı, şarkı, hareket, sakinleş, konuşma */
+html.quiet .scr :is(#hnFound,#mvGo,#cGo,#tDone,.said-row .said,.sgplay){min-height:96px;min-width:96px}
+html.quiet .scr :is(#hnSay,.sgctl .round,.tq .round){width:96px;height:96px;font-size:30px}
+html.quiet .sgctl{flex-wrap:wrap}
+/* Ebeveyn düğmeleri bilerek küçük ve kenarda; ama en az 48px */
+html.quiet .scr #nightParent{min-height:48px}
+html.quiet .scr :is(.aw-empty .btn,.gn-tb .btn,.gn-add .btn,.said-row .said,#hnFound,#mvGo,#cGo,#tDone){display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:28px}
+/* Telefon: resim okları 96×64 görünür, 96px dokunma alanı (taşan kısım resmin beyaz kenar payına denk gelir);
+   böylece küçük telefonda kelime kartı alttaki sabit paletin arkasında kalmaz */
+@media (max-width:600px){html.quiet .picnav .round{height:64px;position:relative}
+  html.quiet .picnav .round::before{content:'';position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%}
+  html.quiet #pDock #pal{padding:8px 14px}}

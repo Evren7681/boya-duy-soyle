@@ -4204,6 +4204,7 @@ $('pTex').onclick=()=>{SFX.tap();const on=$('pTexes').hidden;texTray(on,'p');tex
 $('pTexes').addEventListener('click',e=>{const b=e.target.closest('[data-tx]');if(b)texPick('p',b.dataset.tx||null)});
 $('dwTexes').addEventListener('click',e=>{const b=e.target.closest('[data-tx]');if(b)texPick('dw',b.dataset.tx||null)});
 $('pal').addEventListener('click',()=>{setTimeout(()=>{if(!$('pTexes').hidden)texTray(true,'p');texIcon()},0)});
+try{texIcon()}catch(e){} // Doku düğmesi ilk açılışta da simgeli olsun (3–4 yaşta yazı gizli, simgesiz düğme boş görünüyordu)
 $('dwPal').addEventListener('click',()=>{setTimeout(()=>{if(!$('dwTexes').hidden)texTray(true,'dw');const b=$('dwTexB');if(b)b.querySelector('.tx-ic').innerHTML=texSw(dw.tex,dw.color,'tbd')},0)});
 // ---- Bobo'nun 8 aksesuarı (P.boboAcc): dolapta, haritada ve tüm ekranlarda aynı ----
 function boboAccRow(){const B=window.BDS_BOBO_CHARACTER;if(!B)return '';const cur=P.boboAcc||'yellow_scarf';
