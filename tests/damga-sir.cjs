@@ -1,5 +1,6 @@
 // Yaşayan dünya 3–4: Sihirli Damgalar (boyama + serbest çizim), Bugünün Mini Sırrı, Keşif Kavanozu, Haritada benim izim.
-// Damgalar tek tek eklenir, parmakla sürüklenir / dokunulan yere taşınır, silgiyle kalkar; seçili renkle basılır, resimle saklanır, Geri al kaldırır, 30'da durur; 3–4 yaşta tepsi büyük.
+// Damgalar tek tek eklenir, parmakla sürüklenir / dokunulan yere taşınır, silgiyle kalkar; seçili renkle basılır, resimle saklanır, Geri al kaldırır, 30'da durur;
+// 3–4 yaşta damgalar Serbest Çiz'de büyük tepsiyle (boyamada Sprint 1'den beri 5 yaştan itibaren).
 // Sır günde bir kez bulunur, kavanoz yalnızca dolar, dünkü resim haritada küçük çerçevede görünür.
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
@@ -103,10 +104,9 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(await p.evaluate(()=>__t.dw.st.length)!==0)fail('serbest çizimde silgi damgayı kaldırmadı');
     await p.close()}
   // 3–4 yaş büyük tepsi; 6 yaşta "Daha fazla"
-  {const p=await start(3);await p.evaluate(()=>__t.openPic('cat'));await p.waitForTimeout(300);await p.click('#pStamp');
-    if(!await p.$('#pStamps.big'))fail('3 yaşta damga tepsisi büyük değil');
-    await p.click('#pStamps [data-stk="star"]');await p.waitForTimeout(100);
-    const s=await p.evaluate(()=>__t.P.stamps.cat[0].s);if(s<60)fail('3 yaşta damga büyük olmalı: '+s);
+  // Sprint 1 (onaylı plan): 3–4 yaşta boyama araçları 96 px'e çıktı ve Geri al / Silgi / Baştan'a indi; damgalar 3–4 yaşta Serbest Çiz'de
+  {const p=await start(3);await p.evaluate(()=>__t.openPic('cat'));await p.waitForTimeout(300);
+    if(await p.isVisible('#pStamp'))fail('3 yaşta boyamada Damga görünüyor (Sprint 1: 5 yaştan itibaren)');
     await p.evaluate(()=>__t.openDraw('free'));await p.waitForTimeout(300);await p.click('#dwStampBtn');if(!await p.$('#dwStamps.big'))fail('3 yaşta çizim tepsisi büyük değil');await p.close()}
   {const p=await start(7);await p.evaluate(()=>__t.openDraw('free'));await p.waitForTimeout(300);await p.click('#dwStampBtn');
     if(!await p.$('#dwStamps .stp-more'))fail('6+ yaşta Daha fazla yok');else{await p.click('#dwStamps .stp-more');if(await p.$$eval('#dwStamps button[data-st]:not(.mg)',a=>a.length)<10)fail('Daha fazla resim damgalarını açmadı')}

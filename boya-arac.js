@@ -2,11 +2,12 @@
 // Boyama araçları (window.PaintKit): yaşa göre araç seti, geri alma geçmişi, "yakına dokunsa da boyar" bölge arama.
 // Saf mantık; ekrana dokunmaz, testlerde tarayıcısız denenebilir.
 (function () {
-  // Yaşa göre araçlar: 3–4 yaşta yalnızca büyük renkler, Geri al, Silgi ve basılı tutunca silen "Baştan".
-  // Kendi rengini yapma 5 yaştan itibaren; yazdırma çocuk ekranında hiç yok (ebeveyn alanında).
+  // Yaşa göre araçlar (Sprint 1, onaylı plan): 3–4 yaşta büyük renkler ve 96 px'lik üç araç: Geri al, Silgi ve basılı tutunca
+  // silen "Baştan". Damga ve dokulu boya 5 yaştan itibaren. Dar telefonda 96 px'lik ikiden fazla araç Bitti'nin yanına sığmadığı için
+  // orada Baştan gizlenir (styles.css); Geri al her adımı tek tek geri aldığı için işini görür.
   const tools = age => {
     const mini = age <= 4;
-    return { undo: true, erase: true, clear: true, holdClear: mini, custom: !mini, big: mini, drag: mini, near: mini ? 16 : 8 };
+    return { undo: true, erase: true, clear: true, stamp: !mini, texture: !mini, holdClear: mini, custom: !mini, big: mini, drag: mini, near: mini ? 16 : 8 };
   };
 
   // Geri alma geçmişi: her resim için ayrı, en fazla 30 adım. Kayıt = o anki dolguların kopyası.

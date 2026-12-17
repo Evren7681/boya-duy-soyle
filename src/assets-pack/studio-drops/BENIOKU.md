@@ -37,3 +37,8 @@ Dosya adı = kimlik. Yalnız küçük harf, rakam, `-` ve `_`. Türler: `.png`, 
 
 `npm run studio:onizle` → `studio-onizleme.html`: her yuva gelen / bekleyen / hatalı olarak, gelen görseller dokunma
 noktalarıyla gösterilir. Depodaki `studio/` klasörüne dokunmaz. Sıradaki sipariş: `drop-02-bobo-sahneler/SARTNAME.md`.
+
+## Yuva durumu ve yeni paket
+
+`npm run studio:durum`: uygulamanın tanıdığı her görsel yuvası ve durumu (✅ stüdyo · ⏳ bekliyor · 🖍 yedek çizim).
+Yeni paket açarken `SOZLESME-SABLONU.md`'yi `INTEGRATION_CONTRACT.md` adıyla paketin klasörüne koyup doldur.

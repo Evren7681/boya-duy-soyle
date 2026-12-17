@@ -1,4 +1,5 @@
-// Bobo'nun Sihirli Garajı: saf modül (DOM'a dokunmaz). Araç durumu → SVG (yan görünüm), çamur lekeleri, gevşek tekerlek,
+// Bobo'nun Sihirli Garajı: saf modül (DOM'a dokunmaz). Araç durumu → SVG (yan görünüm), çamur lekeleri, su damlaları, gevşek tekerlek,
+// bakım zinciri (köpürt → durula → kurula → tamir; her aleti İngilizce adıyla bul),
 // modifiyeler (dev tekerlek, siren, kanat, roket egzozu), damgalar ve test pisti; seçimlerin İngilizce kalıpları.
 (function(){
   'use strict';
@@ -15,7 +16,15 @@
   const TEX=[{id:'flat',en:'',tr:''},{id:'sparkle',en:'sparkly',tr:'Simli'},{id:'polka',en:'polka-dot',tr:'Puantiyeli'},{id:'rainbow',en:'rainbow',tr:'Gökkuşağı desenli'}];
   const LINES={wash:{en:'Wash the mud!',tr:'Çamuru yıkayalım!'},scrub:{en:'Scrub, scrub! Bubbles!',tr:'Ovala ovala, köpükler!'},rinse:{en:'Splash! So shiny!',tr:'Şıpır şıpır, pırıl pırıl!'},
     clean:{en:'All clean! Now fix the wheel!',tr:'Tertemiz! Şimdi tekerleği tamir et!'},fix:{en:'Fix the wheel!',tr:'Tekerleği tamir et!'},turn:{en:'Turn, turn!',tr:'Çevir, çevir!'},
-    fixed:{en:'The wheel is fixed!',tr:'Tekerlek tamir oldu!'},go:{en:'Ready, steady, go!',tr:'Hazır, dikkat, başla!'},finish:{en:'Hooray! We did it!',tr:'Yaşasın, başardık!'}};
+    fixed:{en:'The wheel is fixed!',tr:'Tekerlek tamir oldu!'},go:{en:'Ready, steady, go!',tr:'Hazır, dikkat, başla!'},finish:{en:'Hooray! We did it!',tr:'Yaşasın, başardık!'},
+    wet:{en:'Drip, drip! Now dry it!',tr:'Damla damla! Şimdi kurula!'},dry:{en:'Rub, rub! So dry!',tr:'Sil sil, kupkuru!'},dried:{en:'All dry! Now fix the wheel!',tr:'Kupkuru! Şimdi tekerleği tamir et!'},
+    nope:{en:'Hmm, not that one. Listen again!',tr:'Hımm, o değil. Bir daha dinle!'}};
+  // Bakım zinciri (Sprint 1): köpürt → durula → kurula → tamir. Her adımın aleti İngilizce adıyla bulunur (kelime = anahtar);
+  // yanlış alet yalnızca nazikçe kıpırdar, ceza yok.
+  const CARE=[{id:'sponge',ic:'🧽',en:'sponge',tr:'sünger',ask:{en:'Find the sponge!',tr:'Süngeri bul!'},got:{en:'Sponge! Scrub the mud!',tr:'Sünger! Çamuru ovala!'}},
+    {id:'water',ic:'🚿',en:'water',tr:'su',ask:{en:'Find the water!',tr:'Suyu bul!'},got:{en:'Water! Splash the bubbles!',tr:'Su! Köpükleri durula!'}},
+    {id:'towel',ic:'🧺',en:'towel',tr:'havlu',ask:{en:'Find the towel!',tr:'Havluyu bul!'},got:{en:'Towel! Rub it dry!',tr:'Havlu! Sil, kurula!'}},
+    {id:'wrench',ic:'🔧',en:'wrench',tr:'anahtar',ask:{en:'Find the wrench!',tr:'İngiliz anahtarını bul!'},got:{en:'Wrench! Turn the wheel!',tr:'Anahtar! Tekerleği sık!'}}];
   const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
   const art=w=>/^[aeiou]/i.test(w)?'an':'a';
   function rnd(seed){let a=(seed>>>0)||1;return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
@@ -23,13 +32,24 @@
   function newCar(type,o={}){const V=VEH.find(v=>v.id===type)||VEH[0],R=rnd(o.seed||Date.now()),n=o.young?3:5;
     const spots=[[120,96],[186,110],[240,92],[150,140],[220,146],[100,140],[270,128]];const mud=[];
     const used=new Set();while(mud.length<n){const i=Math.floor(R()*spots.length);if(used.has(i))continue;used.add(i);mud.push({id:'m'+mud.length,x:spots[i][0],y:spots[i][1],r:20+Math.round(R()*8),s:'mud'})}
-    return {type:V.id,c:V.c,t:'flat',mud,loose:R()<.5?0:1,turns:0,need:o.young?1:3,mods:{big:type==='monster',siren:type==='firetruck',wing:type==='racecar',rocket:type==='rocketcar'},stamps:[]}}
+    return {type:V.id,c:V.c,t:'flat',mud,drops:[],soaked:false,loose:R()<.5?0:1,turns:0,need:o.young?1:3,mods:{big:type==='monster',siren:type==='firetruck',wing:type==='racecar',rocket:type==='rocketcar'},stamps:[]}}
   const vehOf=car=>VEH.find(v=>v.id===car.type)||VEH[0];
   const dirty=car=>car.mud.filter(m=>m.s!=='clean').length;
   const fixed=car=>car.turns>=car.need;
   // ovma: sünger çamuru köpüğe, su köpüğü temizliğe çevirir (x,y araç koordinatı). Değişen leke döner.
-  function rub(car,tool,x,y){const m=car.mud.find(q=>q.s!=='clean'&&Math.hypot(q.x-x,q.y-y)<=q.r+26);if(!m)return null;
+  function rub(car,tool,x,y){const want=tool==='sponge'?'mud':tool==='water'?'foam':null;  // üst üste binen lekelerde aletin işleyebildiği leke seçilir
+    const m=car.mud.find(q=>q.s!=='clean'&&(!want||q.s===want)&&Math.hypot(q.x-x,q.y-y)<=q.r+26);if(!m)return null;
     if(tool==='sponge'&&m.s==='mud'){m.s='foam';return m}if(tool==='water'&&m.s==='foam'){m.s='clean';return m}if(tool==='one'){m.s='clean';return m}return null}
+  // durulama bitince araç ıslanır: eski lekelerin yerinde su damlaları (young → 2, yoksa 4)
+  function soak(car,o={}){if(car.soaked)return false;car.soaked=true;const n=o.young?2:4;car.drops=car.mud.slice(0,n).map((m,i)=>({id:'d'+i,x:m.x+6,y:m.y-4,s:'wet'}));return true}
+  const wet=car=>(car.drops||[]).filter(d=>d.s==='wet').length;
+  function dry(car,x,y){const d=(car.drops||[]).find(q=>q.s==='wet'&&Math.hypot(q.x-x,q.y-y)<=44);if(!d)return null;d.s='dry';return d}
+  // sıradaki bakım adımı: sponge | water | towel | wrench | done
+  function step(car){if(car.mud.some(m=>m.s==='mud'))return 'sponge';if(car.mud.some(m=>m.s==='foam'))return 'water';
+    if(!car.soaked||wet(car))return 'towel';return fixed(car)?'done':'wrench'}
+  // anahtar seçenekleri: doğru alet + (young ? 1 : 3) diğer; sıra karışık ama tohumla tekrarlanabilir
+  function choices(id,o={}){const R=rnd(o.seed||Date.now()),oth=CARE.filter(c=>c.id!==id).sort(()=>R()-.5).slice(0,o.young?1:3);
+    return [CARE.find(c=>c.id===id),...oth].sort(()=>R()-.5)}
   function turn(car){if(fixed(car))return false;car.turns++;return true}
   function colorPhrase(car,col){const V=vehOf(car),t=TEX.find(x=>x.id===car.t)||TEX[0];
     if(car.t==='rainbow')return {en:`A rainbow ${V.en}!`,tr:`Gökkuşağı desenli ${V.tr}!`};
@@ -60,6 +80,7 @@
     car.stamps.forEach(st=>{s+=st.k==='star'?`<path class="ga-stamp" d="M${st.x} ${st.y-12}l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2-7.4-4.3-7.4 4.3 1.8-8.2-6.2-5.6 8.3-.9z" fill="#fdd835" stroke="${INK}" stroke-width="2"/>`:`<path class="ga-stamp" d="M${st.x-12} ${st.y+8}q2-14 10-18q-2 8 4 10q2-10 10-14q-2 12 4 16q2 6-4 8h-20q-6-2-4-2z" fill="#ff7043" stroke="${INK}" stroke-width="2"/>`});
     if(!o.noMud)car.mud.forEach(m=>{if(m.s==='mud')s+=`<g class="ga-mud" data-mud="${m.id}">${[[0,0,1],[-.7,.3,.62],[.66,.36,.58],[.2,-.6,.5]].map(([a,b,k])=>`<circle cx="${(m.x+a*m.r).toFixed(1)}" cy="${(m.y+b*m.r).toFixed(1)}" r="${(m.r*k).toFixed(1)}" fill="#795548" stroke="#4e342e" stroke-width="2"/>`).join('')}<circle cx="${m.x-m.r*.3}" cy="${m.y-m.r*.3}" r="${m.r*.18}" fill="#a1887f"/></g>`;
       else if(m.s==='foam')s+=`<g class="ga-foam" data-mud="${m.id}">${[[0,0],[-12,-8],[12,-6],[-6,10],[10,10]].map(([dx,dy],i)=>`<circle cx="${m.x+dx}" cy="${m.y+dy}" r="${9+i%2*3}" fill="#fff" stroke="#90caf9" stroke-width="2"/>`).join('')}</g>`});
+    if(!o.noMud)(car.drops||[]).forEach(d=>{if(d.s==='wet')s+=`<path class="ga-drop" data-drop="${d.id}" d="M${d.x} ${d.y-16} q11 15 0 22 q-11 -7 0 -22z" fill="#81d4fa" stroke="#0277bd" stroke-width="2.5"/>`});
     s+=`</g>`;
     V.w.forEach((x,i)=>{const lo=i===car.loose&&!fixed(car),a=lo?(o.spin||0)+18:0;
       s+=`<g class="ga-wheel${lo?' loose':''}" data-wheel="${i}" transform="translate(${x} ${cy}) rotate(${a})"><circle r="${R}" fill="#37474f" stroke="${INK}" stroke-width="4"/><circle r="${R*.48}" fill="#cfd8dc" stroke="${INK}" stroke-width="3"/>${[0,72,144,216,288].map(d=>`<circle cx="${(Math.cos(d*Math.PI/180)*R*.3).toFixed(1)}" cy="${(Math.sin(d*Math.PI/180)*R*.3).toFixed(1)}" r="2.6" fill="${INK}"/>`).join('')}</g>`});
@@ -68,5 +89,5 @@
   function bodyDy(car){return 200-wheelR(car)-140}
   // pist: tepeler + köprü; n engel noktası (yüzde olarak)
   function track(n){const k=Math.max(2,Math.min(3,n));return {stops:k===2?[34,68]:[26,52,78],hill:'M0 160 Q120 100 240 150 T480 140 T720 150 T960 130 V220 H0Z',bridge:{x:540,w:160}}}
-  window.Garaj={wheelR,bodyDy,VEH,MODS,STAMPS,TEX,LINES,newCar,vehOf,dirty,fixed,rub,turn,colorPhrase,svg,track};
+  window.Garaj={wheelR,bodyDy,VEH,MODS,STAMPS,TEX,LINES,CARE,newCar,vehOf,dirty,fixed,rub,turn,soak,wet,dry,step,choices,colorPhrase,svg,track};
 })();

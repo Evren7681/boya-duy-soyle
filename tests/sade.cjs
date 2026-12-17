@@ -34,7 +34,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.evaluate(()=>__t.openPic('apple'));await p.waitForTimeout(400);
     const pal=await p.$$eval('#pal button',x=>x.map(e=>[e.getAttribute('aria-label'),e.getBoundingClientRect().width]));if(pal.length!==10)fail('3 yaş renk sayısı: '+pal.length);if(pal.some(x=>x[1]<52))fail('renkler küçük: '+pal.map(x=>x[1]|0));
     if(await p.$('#mcAdd'))fail('3 yaşta kendi rengini yap var');if(await p.$('#printPic'))fail('çocuk ekranında yazdır düğmesi var');
-    for(const id of ['#pUndo','#pErase','#clear'])if(!await p.isVisible(id))fail('araç yok: '+id);
+    for(const id of ['#pUndo','#pErase'])if(!await p.isVisible(id))fail('araç yok: '+id);
+    for(const id of ['#pStamp','#pTex','#clear'])if(await p.isVisible(id))fail('3 yaşta telefonda görünmemeli: '+id);
     const th=await p.$eval('#pUndo',e=>e.getBoundingClientRect().height);if(th<60)fail('3 yaş araçları küçük: '+th);
     const dock=await p.evaluate(()=>{const d=document.getElementById('pDock');return [getComputedStyle(d).position,d.getBoundingClientRect().bottom<=innerHeight+1]});if(dock[0]!=='sticky'||!dock[1])fail('palet ekranın altında sabit değil: '+dock);
     // parmağı gezdirince geçtiği bölgeler boyanır
@@ -52,8 +53,9 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
       // çizginin hemen yanına dokunmak da boyar
       const edge=await p.evaluate(k=>{const r=document.querySelector(`#page .r[data-k="${k}"]`),b=r.getBoundingClientRect();for(let dx=1;dx<14;dx++){const x=b.right+dx,y=b.y+b.height/2,e=document.elementFromPoint(x,y);if(!e||!e.closest('.r'))return {x,y}}return null},two[0].k);
       if(edge){await p.mouse.click(edge.x,edge.y);const f3=await p.evaluate(()=>__t.P.fills[__t.pic.id]);if(!Object.keys(f3).length)fail('çizginin yanına dokununca boyamadı')}
-      // Baştan: tek dokunuş silmez, basılı tutunca siler, Geri al geri getirir
-      await p.mouse.click(two[1].x,two[1].y);const n0=Object.keys(await p.evaluate(()=>__t.P.fills[__t.pic.id])).length;
+      // Baştan (tablette; telefonda yer yok): tek dokunuş silmez, basılı tutunca siler, Geri al geri getirir
+      await p.setViewportSize({width:1024,height:768});await p.waitForTimeout(300);if(!await p.isVisible('#clear'))fail('tablette Baştan yok');
+      await p.evaluate(k=>{__t.P.fills[__t.pic.id]=Object.assign({},__t.P.fills[__t.pic.id],{[k[0]]:'#e53935',[k[1]]:'#1e88e5'})},[two[0].k,two[1].k]);const n0=Object.keys(await p.evaluate(()=>__t.P.fills[__t.pic.id])).length;if(n0<2)fail('Baştan testi için boya yok');
       await p.click('#clear');if(Object.keys(await p.evaluate(()=>__t.P.fills[__t.pic.id])).length!==n0)fail('3 yaşta tek dokunuş resmi sildi');
       const cb=await p.$eval('#clear',e=>{const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]});await p.mouse.move(...cb);await p.mouse.down();await p.waitForTimeout(1000);await p.mouse.up();
       if(Object.keys(await p.evaluate(()=>__t.P.fills[__t.pic.id])).length)fail('basılı tutunca silmedi');

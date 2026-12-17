@@ -7,43 +7,50 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-17.60` |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-17.61` (Büyük parmaklar) + belge turu (bu commit, kod değişikliği yok) |
-| **`main` üzerinde** | `.60` + CLAUDE.md notu (`47330c1`); `.61` zip devriyle bekliyor |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-17.62` (Sprint 1 "Sağlam temel"); `.61` (Büyük parmaklar) da içinde |
+| **`main` üzerinde** | `13142cf`: `.60` + PR #1 birleştirmesi. PR #1 yalnız `yama/` paket dosyalarını taşıdı, `.61` kodu `main`'e geçmedi; `.61`, belge turu ve `.62` zip devriyle bekliyor (`boya-tur-2.zip`, `yama/` klasörünü de kaldırır) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
-1. **Belge turu (2026-12-17):** kalıcı hafıza kuruldu: CLAUDE.md'ye ürün yönü, piyasa kıyası, 6 uzman gözü, klasör sınırları,
-   tur protokolü; HANDOFF.md ve ROADMAP.md açıldı; Cloudflare notu düzeltildi (ağ gizli anahtarı yayını bozuyor). Oyun kodu değişmedi.
-2. **`.61` Büyük parmaklar:** 3–4 yaşta 14 ekranda dokunma hedefleri 96 px (palet şeridi, sekmeler, harita nesnelerine görünmez alan,
-   oyun düğmeleri); gece ebeveyn düğmesi 48 px; yeni test `tests/buyuk-parmak.cjs`. Ölçüm: 214 küçük hedef → 0 (belgelenmiş istisnalar hariç).
-3. **`.60` Söyle halkası:** hatıra kelimesini söyle, uyku öncesi bugünün kelimeleri, ebeveyn kelime kartları, paralel test.
+1. **`.62` Sprint 1 "Sağlam temel":**
+   - **Hak ve bayrak katmanı** (`haklar.js`): ücret bayrağı kapalı. Açılırsa premium içerik çocuğa "kilitli" diye gösterilmez, listelerden
+     sessizce çıkar; aile paketi hakkıyla geri döner. Test, çocuk ekranlarında fiyat/satın alma/abonelik sözü olmadığını denetler (`tests/haklar.cjs`).
+   - **Görsel yuva kaydı:** `npm run studio:durum` 28 yuvayı listeler (2 stüdyo, 22 bekliyor, 4 yedek çizim); paket sözleşmesi şablonu
+     `studio-drops/SOZLESME-SABLONU.md` (`tests/yuva-durum.cjs`).
+   - **Boyama araçları 3–4 yaş:** 96 px; tablette Geri al, Silgi, Baştan; dar telefonda Geri al + Silgi (Baştan sığmıyor). Damga ve Doku
+     boyamada 5 yaştan itibaren (3–4 yaş damgaları Serbest Çiz'de duruyor). Kısa telefonda tuval en az 260 px'e küçülür ki oklar ve kelime kartı örtülmesin.
+   - **Garaj bakım zinciri:** köpürt (sünger) → durula (su) → kurula (havlu, yeni: su damlaları) → tamir (anahtar). Her adımda Bobo aleti
+     İngilizce sorar ("Find the towel!"); çocuk dinleyip doğru aleti bulur (3–4 yaşta 2, büyüklerde 4 seçenek); yanlış alet yalnız kıpırdar,
+     ipucu verir. Adım şeridi cevabı göstermez. Üst üste binen lekelerde süngerin işlemediği hata da düzeltildi.
+   - **Gölge Parmak** (öneri): mevcut "Bobo'nun İşaret Parmağı" genişledi: 3–4 yaşta 8 sn boşta kalınca yarı saydam el sıradaki adımı gösterir;
+     garajda cevabı değil "bir daha dinle"yi gösterir (`tests/golge-parmak.cjs`).
+   - **Eserin Yolculuğu** (öneri): Sanat Duvarı'nda eserin gittiği yerler küçük pullarla: 🏁 pist, 🌿 teraryum, 📖 masal (`tests/eser-yolculugu.cjs`).
+2. **Belge turu:** kalıcı hafıza (CLAUDE.md anayasa, HANDOFF.md, ROADMAP.md).
+3. **`.61` Büyük parmaklar:** 3–4 yaşta 14 ekranda dokunma hedefleri 96 px (`tests/buyuk-parmak.cjs`).
+
+## Testler (`.62`)
+
+- 70 test. Paralel koşularda her seferinde farklı tek bir test zaman aşımına düşebiliyor (`kasaba-paket`, `oyunlar`; tek başına her biri geçiyor;
+  `kasaba-paket` değişiklikler olmadan da aynı). Bu makinenin yüküyle ilgili; izlenmeli.
+- `tests/firca.cjs` (çizim hızı) bu makinede sınırda; `.60`'ta da öyleydi.
 
 ## Açık eksikler
 
-- **Yayın / gönderim:** `.61` ve belge turu `main`'de değil; diğer hesap zip'i uygulamalı. Sonra `yama/61-buyuk-parmak` dalı silinmeli.
-- **Boyama araç çubuğu (3–4 yaş):** Geri al / Silgi / Damga / Doku / Baştan hâlâ 48–64 px. Öneri: 3–4 yaşta 3 araç (geri al, silgi, baştan) 96 px.
-- **Hak katmanı bağlı değil:** `tiers.js` var ama `isLocked()` uygulamada hiç çağrılmıyor; özellik bayrağı yok.
-- **Mimari:** `app.js` 655 KB / 4.808 satır / 637 fonksiyon tek blok; 53 ekran tek `index.html`'de.
-- **İçerik dengesi:** 276 boyama resmi, 24 masal, 20 değer masalı ama 5 şarkı, 6 dinleme hikâyesi, 11 konuşma kartı.
-- **Performans:** sulu fırça çizim karesi bu makinede 17,7 ms (bütçe 16,7); eski telefonlar için düşük güç modu yok.
+- **Yayın / gönderim:** `.61` + `.62` `main`'de değil; diğer hesap `boya-tur-2.zip`'i uygulamalı, sonra `yama/61-buyuk-parmak` dalını silmeli (PR #1 ile birleşti, artık gereksiz).
+- **Gizlilik metni:** `index.html` içindeki gizlilik bölümünde `[iletişim adresi]` yer tutucusu duruyor; mağaza öncesi doldurulmalı (kullanıcı verir).
+- **Mimari:** `app.js` ~660 KB tek blok; bölme Faz 1'de.
+- **İçerik dengesi:** 5 şarkı, 6 dinleme hikâyesi, 11 konuşma kartı.
 - **Token:** ikinci hesabın Cloudflare token'ına hesap sunucusu için ileride D1 Edit izni eklenmeli.
 
 ## Görsel paketleri (`src/assets-pack/studio-drops/`)
 
-| Paket | Durum |
-|---|---|
-| `drop-01-bobo-hepsi` | Bağlı (`garage-firetruck-hero.svg`, kayıp gökkuşağı masalı JSON). 6 dosya eksik; gelince kod değişmeden devreye girer. |
-| `drop-02-bobo-sahneler` | **Bekliyor:** `SARTNAME.md`: 10 Bobo pozu, 6 masal sahnesi. Yalnız şartname ve `drop.json` var. |
-| `bobo/ garage/ map/ scene/ tailor/ ui/` | Boş yuvalar (`.gitkeep`). |
+`npm run studio:durum` ile güncel liste. Özet: `drop-01` bağlı (garaj itfaiye SVG'si + kayıp gökkuşağı masalı), `drop-02` bekliyor
+(10 Bobo pozu, 6 masal sahnesi; `SARTNAME.md`), terzi aksesuarları yedek çizimle. Yeni paket: `SOZLESME-SABLONU.md` → `INTEGRATION_CONTRACT.md`.
 
-Gelince: klasöre bırak → `npm run studio:onizle` → `studio-onizleme.html` kontrol → test.
+## Sıradaki önerilen tur (Sprint 2, onay bekliyor)
 
-## Sıradaki önerilen tur
-
-**Sprint 1 "Sağlam temel"** (ROADMAP Faz 1), onay bekliyor:
-1. Hak ve özellik bayrağı katmanı (`haklar.js`), çocuk ekranında ödeme izi olmadığını denetleyen test.
-2. Görsel yuva kayıt defteri + `npm run studio:durum` raporu + paket sözleşmesi şablonu.
-3. Boyama araç çubuğu 3–4 yaşta 3 araç × 96 px.
-4. Garajda bakım zinciri (köpürt → durula → kurula → tamir), İngilizce kelime engeli açan anahtar.
-+ Claude önerileri: **Eserin Yolculuğu**, **Gölge Parmak**.
+1. **Terzi & Kuaför bakım zinciri:** yıka → kurut → tara → giydir; garajdaki kelime-anahtar kalıbı (`Garaj.CARE`) ortak bir modüle taşınıp yeniden kullanılır.
+2. **Ebeveyn ilk 15 saniye + şeffaf "Aile paketi" taslağı:** ilk açılışta 3 kartlık değer önerisi (reklamsız, takipsiz, sakin); ebeveyn köşesinde
+   ne ücretsiz / ne ücretli / nasıl iptal edilir sayfası (bayrak kapalıyken görünmez).
+3. **app.js'i bölmeye başlamak:** ekran kayıt defteri + garaj ekran kodunun `garaj-ekran.js`'e taşınması (davranış aynı, testler kanıtlar).

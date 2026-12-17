@@ -1,8 +1,7 @@
 // ===== Ücretlendirme kancası (şimdilik KAPALI) =====
 // Her içerik veri yapısında tier:'free'|'premium' alanı taşır. Şu an hiçbir şey kilitlenmez ve ödeme ekranı yoktur:
-// TIER_ON=false iken isLocked() her zaman false döner. Abonelik eklendiğinde yalnızca bu dosya değişir.
+// Kilit kararı haklar.js'te (Haklar.kilitli): bayrak 'ucret' kapalıyken hiçbir şey kilitlenmez. Bu dosya yalnız tier alanını dağıtır.
 // Kural: her listenin başındaki içerikler (ilk günlerin yolu) her zaman ücretsiz kalır; ayrıca tek tek tier yazılan öğe kurala üstün gelir.
-const TIER_ON=false;
 const TIER_RULES={
   PICS:{perGroup:'th',free:4},      // her konunun ilk 4 resmi
   TALES:{free:8},BOBO:{free:7},UNITS:{free:3},PRE_UNITS:{free:2},
@@ -12,4 +11,4 @@ const TIER_RULES={
   for(const [k,r] of Object.entries(TIER_RULES)){const A=L[k];if(!Array.isArray(A))continue;const n={};
     A.forEach((x,i)=>{if(!x||typeof x!=='object'||x.tier)return;const g=r.perGroup?x[r.perGroup]:'_';n[g]=(n[g]||0)+1;x.tier=n[g]<=r.free?'free':'premium'})}})();
 const tierOf=x=>(x&&x.tier)||'free';
-const isLocked=x=>TIER_ON&&tierOf(x)==='premium'&&!(window.BDS_PREMIUM);
+const isLocked=x=>!!(window.Haklar&&window.Haklar.kilitli(x));

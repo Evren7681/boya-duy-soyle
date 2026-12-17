@@ -78,7 +78,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.click('#wMap [data-wm="atelier"]',{force:true});await wait(p,900);if(await p.evaluate(()=>__t.scr)!=='atelier')fail('3 yaşta ikinci dokunuş atölyeyi açmadı');
     await p.evaluate(()=>__t.openPic('pk_cat'));await wait(p,300);
     const k3=await p.$$eval('#page .r',a=>new Set(a.map(x=>x.dataset.k)).size);if(k3!==5)fail('3 yaşta kedi 5 bölge değil: '+k3);
-    await p.click('#pTex');await wait(p,150);const tx=await p.$$eval('#pTexes [data-tx]',x=>x.map(b=>b.dataset.tx).join());if(tx!==',crayon,watercolor,sparkle')fail('3 yaşta dokular: '+tx);
+    if(await p.isVisible('#pTex')||await p.isVisible('#pStamp'))fail('3 yaşta Doku/Damga görünüyor (Sprint 1: 5 yaştan itibaren)');
     // 4 yaş "karışık" (parmak tuvali) modunda da birleşik bölge: çıngırağa dokununca gövdenin tüm parçaları boyanır
     await p.evaluate(()=>{__t.prof().age=4;__t.applyAgeLook()});await p.evaluate(()=>__t.openPic('pk_cat'));await wait(p,300);
     if(!await p.$('#page .fpage'))fail('4 yaşta karışık mod beklenirdi');await pickCol(p,'blue');await tapAt(p,200,262);

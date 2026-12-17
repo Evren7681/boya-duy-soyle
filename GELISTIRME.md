@@ -11,7 +11,7 @@
 | Dal | `main` |
 | Canlı site | https://billowing-art-1395.evren-zak.workers.dev |
 | Android uygulama kimliği | `com.boyaduysoyle.app` (Capacitor 7) |
-| Sürüm numarası | `index.html` içindeki `bds-build` (ör. `2026-12-17.61`) |
+| Sürüm numarası | `index.html` içindeki `bds-build` (ör. `2026-12-17.62`) |
 
 ## Nerede ne var
 - `index.html`: tüm ekranlar (`<section class="scr" id="...">`).
@@ -26,8 +26,9 @@
 - `kitap.js`: 15 şablonu boyama kataloğuna bağlayan ince köprü (3–4 yaşta bölgeler sadeleşir).
 - `terzi-kuafor.js` (Masal Terzisi & Kuaför, `#tailor`) ve `sihirli-garaj.js` (Bobo'nun Sihirli Garajı, `#garage`): yaratıcı oyunların saf çizim/kural modülleri; ekran mantığı `app.js` sonundaki blokta.
 - `src/assets-pack/studio-drops/`: stüdyoda üretilen görseller (Bobo pozları, masal sahneleri). `npm run studio` (ya da `npm run build`) bunları doğrulayıp `studio/` ve `studio-manifest.js` üretir; `varlik.js` görsel varsa onu, yoksa koddaki SVG'yi kullanır. Ayrıntı: klasördeki `BENIOKU.md`. `studio/` ve `studio-manifest.js`'i elle değiştirme.
-- `tests/`: 66 otomatik test. Tam takım: `npm run test:paralel` (4 iş paralel, ~6–7 dk; çıktılar `.test-cikti/`) ya da sıralı `npm test` (~13 dk); hızlı grup: `npm run test:hizli` (~1 dk, 7 test); yalnız birim: `node tests/birim.cjs` (~1 sn).
-- Stüdyo görselleri: `npm run studio` (tara) ve `npm run studio:onizle` (`studio-onizleme.html`: gelen / bekleyen / hatalı yuvalar). Sıradaki görsel siparişi: `src/assets-pack/studio-drops/drop-02-bobo-sahneler/SARTNAME.md`.
+- `haklar.js`: ücret ve özellik bayrakları (şimdilik kapalı). Kilitli içerik çocuğa gösterilmez, listelerden sessizce çıkar; çocuk ekranında fiyat/satın alma sözü yok (`tests/haklar.cjs`). `tiers.js` yalnız içeriklere `tier` alanı dağıtır.
+- `tests/`: 70 otomatik test. Tam takım: `npm run test:paralel` (4 iş paralel, ~6–7 dk; çıktılar `.test-cikti/`) ya da sıralı `npm test` (~13 dk); hızlı grup: `npm run test:hizli` (~1 dk, 7 test); yalnız birim: `node tests/birim.cjs` (~1 sn).
+- Stüdyo görselleri: `npm run studio` (tara), `npm run studio:onizle` (`studio-onizleme.html`: gelen / bekleyen / hatalı yuvalar) ve `npm run studio:durum` (tüm görsel yuvaları: stüdyo / bekliyor / yedek çizim). Yeni paket sözleşmesi: `studio-drops/SOZLESME-SABLONU.md`. Sıradaki görsel siparişi: `src/assets-pack/studio-drops/drop-02-bobo-sahneler/SARTNAME.md`.
 
 ## Yeni bir `.js` dosyası eklersen
 Dosyayı şu üç yere de ekle: `index.html` (script satırı), `sw.js` (`CORE` listesi), `tools/build.mjs` (`JS` listesi).

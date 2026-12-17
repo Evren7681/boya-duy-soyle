@@ -440,7 +440,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('groups').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=GROUPS.find(x=>x.id===b.dataset.gr);P.lastSub=P.lastSub||{};const cur0=THEMES.find(t=>t.id===P.theme);if(cur0)P.lastSub[cur0.g]=P.theme;const subs=ageSubs(g);P.theme=(subs.find(s=>s.id===P.lastSub[g.id])||subs[0]).id;save();SFX.tap();renderHome();say(g.en)});
 const AP=()=>AGEP[age()]||AGEP[5];
 const nKeys=p=>new Set(keysOf(p)).size;
-const ageOK=p=>{const A=AP();if(p.th==='numbers')return +p.id.slice(3)<=A.maxNum;return (!A.subs||A.subs.includes(p.th))&&nKeys(p)<=A.maxR};
+const ageOK=p=>{if(isLocked(p))return false;const A=AP();if(p.th==='numbers')return +p.id.slice(3)<=A.maxNum;return (!A.subs||A.subs.includes(p.th))&&nKeys(p)<=A.maxR};
 const agePics=()=>PICS.filter(ageOK);
 const ageSubs=g=>g.subs.filter(s=>PICS.some(p=>p.th===s.id&&ageOK(p)));
 function fixTheme(){if(!PICS.some(p=>p.th===P.theme&&ageOK(p))){const s=THEMES.find(t=>PICS.some(p=>p.th===t.id&&ageOK(p)));if(s)P.theme=s.id}}
@@ -501,7 +501,7 @@ function openPic(id){
   pic=byId(id);P.fills[pic.id]=P.fills[pic.id]||{};$('cDone').hidden=false;
   $('cTitle').innerHTML=`${pic.en}<small>${pic.tr}</small>`;fitTitle($('cTitle'));
   $('done').classList.remove('on');$('dLive').hidden=true;$('page').classList.remove('yay');$('cname').textContent='';
-  show('color');setErase(false);renderPal();$('mcPanel').hidden=true;renderWordStrip(pic);picPos();pUndoState();$('pDock').classList.toggle('big',ptools().big);
+  show('color');setErase(false);renderPal();$('mcPanel').hidden=true;renderWordStrip(pic);picPos();pUndoState();$('pDock').classList.toggle('big',ptools().big);$('pTex').hidden=!ptools().texture;if(!ptools().texture)texTray(false,'p');$('pStamp').hidden=!ptools().stamp;if(!ptools().stamp&&stampOn)setStamp(false);
   if(paintMode()==='tap'){$('page').innerHTML=svgOf(pic);paint($('page'),pic);$('paintHint').textContent='Bir renk seç, boyamak istediğin yere dokun.'}
   else{setupFinger();$('paintHint').textContent=paintMode()==='finger'?'Parmağınla içini boya! Çizgilerin dışına taşmaz.':'Parmağınla boya ya da hızlıca dokun, içi dolsun!'}
   setStamp(false);texTray(false);renderStamps();SFX.tap();sayWord(pic);
@@ -1026,8 +1026,12 @@ const isArt=e=>!!(e.mz||e.ds||e.fd||e.ph||e.mx||e.ln||e.ms||e.cp);let awEdit=fal
 function artName(e){if(e.cp){const p=byId(e.w);return p?'Boyamam: '+p.tr:'Boyamam'}if(e.p)return 'Kâğıt resmim';if(e.ph)return 'Fotoğraftan boyama';if(e.mx)return 'Renk karışımım';if(e.ln)return 'Çizgi çalışmam';if(e.ms){const p=e.w&&byId(e.w);return p?'Masalım: '+p.tr:'Masalım'}if(e.ds)return (DS_TALES[e.ds]||{}).tr||'Masal';if(e.mz){const o=MZ.find(o=>o.id===(typeof e.mz==='string'?e.mz:e.w));return o?o.tr:'Çizim'}const p=e.w&&byId(e.w);return e.n||(p?p.tr:'Resmim')}
 // duvardaki resmin teraryumda yaşayan (Magic Loop) karşılığı: kayıtla (ml) ya da boyanan resimle (w = picId) bağlı
 function artLive(e,L){L=L||mlLoad();return (e.ml&&L.find(c=>c.id===e.ml))||(e.cp&&e.w&&L.find(c=>c.picId===e.w))||null}
+// Eserin Yolculuğu (Sprint 1): bir eser döngüde nereye gittiyse duvarda küçük izi kalır. 🏁 pist (garaj aracı yarışı bitirdi),
+// 🌿 teraryum (canlandı), 📖 masal (masala kahraman olarak girdi). İz kaydı yalnız masal için tutulur; diğerleri eserden çıkar.
+function artTrips(e,lv){const r=[];if(e.ga)r.push(['track','🏁','pistte yarıştı']);if(lv)r.push(['terra','🌿','teraryumda yaşıyor']);if((e.jy||[]).includes('tale'))r.push(['tale','📖','masala girdi']);return r}
+function artTripAdd(mlId,k){if(!mlId)return;try{const g=gnL();let ch=false;g.forEach(x=>{if(x.ml===mlId&&!(x.jy||[]).includes(k)){x.jy=(x.jy||[]).concat(k);ch=true}});if(ch)gnS(g)}catch(e){}}
 function renderArtWall(){const el=$('myArt');if(!el)return;const L=gnL().slice(0,GN_MAX),ML=mlLoad();
-  el.innerHTML=(awEdit?`<div class="aw-edit"><b>Düzenleme: kaldırmak istediğiniz çizime ✕ ile dokunun</b><button class="btn sm" id="awEditDone">Bitti</button></div>`:'')+(L.length?`<div class="aw-grid">${L.map(e=>{const lv=artLive(e,ML);return `<button class="awt${e.ds?' ds':''}${lv?' live':''}" data-aw="${e.t}" aria-label="${esc(artName(e))}${lv?' · teraryumda yaşıyor':''}"><img alt=""><i aria-hidden="true">${lv?'🌿':e.ds||e.ms?'📖':e.mz?'✏️':e.ph?'📷':e.mx?'🌈':e.ln?'〰️':'🎨'}</i>${awEdit?'<span class="aw-del" aria-hidden="true">✕</span>':''}</button>`}).join('')}</div>`
+  el.innerHTML=(awEdit?`<div class="aw-edit"><b>Düzenleme: kaldırmak istediğiniz çizime ✕ ile dokunun</b><button class="btn sm" id="awEditDone">Bitti</button></div>`:'')+(L.length?`<div class="aw-grid">${L.map(e=>{const lv=artLive(e,ML);return `<button class="awt${e.ds?' ds':''}${lv?' live':''}" data-aw="${e.t}" aria-label="${esc(artName(e))}${artTrips(e,lv).map(x=>' · '+x[2]).join('')}"><img alt=""><i aria-hidden="true">${lv?'🌿':e.ds||e.ms?'📖':e.mz?'✏️':e.ph?'📷':e.mx?'🌈':e.ln?'〰️':'🎨'}</i>${(T=>T.length>1||(T.length&&T[0][0]!=='terra')?`<span class="aw-trip" aria-hidden="true">${T.map(x=>`<b class="tr-${x[0]}">${x[1]}</b>`).join('')}</span>`:'')(artTrips(e,lv))}${awEdit?'<span class="aw-del" aria-hidden="true">✕</span>':''}</button>`}).join('')}</div>`
    :`<div class="aw-empty"><span aria-hidden="true">🖼️</span><p>Çizimlerin burada sergilenecek! Çiz, masala çiz ya da adım adım çiz.</p><div><button class="btn sm" data-awgo="mtrace">✏️ Adım adım</button><button class="btn sm" data-awgo="tales">📖 Masala çiz</button><button class="btn sm" data-awgo="draw">🎨 Serbest çiz</button></div></div>`);
   L.forEach(e=>gnImg(e).then(u=>{const im=el.querySelector(`[data-aw="${e.t}"] img`);if(im&&u)im.src=u}))}
 function artDel(t){const g=gnL().filter(z=>z.t!==+t);gnS(g);gnDrop(pid,+t);delete GN_C[+t];SFX.pop();renderArtWall();artCount();renderGallery()}
@@ -1342,10 +1346,10 @@ $('lnSay').onclick=()=>say(`Draw a ${lnCur.en}!`);
 // =============== dinle: şarkılar ve hikâyeler ===============
 function renderListen(){
   {const c=$('toMove');if(c)c.onclick=()=>{SFX.tap();openMove()}}
-  $('actMenu').innerHTML=ACT_SONGS.map(s=>`<button data-song="${s.id}"><div class="ic" style="background:#fff">${svgOf(byId(s.pic))}</div><b>${s.title}</b><span>${s.tr} · hareketli</span></button>`).join('');
+  $('actMenu').innerHTML=ACT_SONGS.filter(x=>!isLocked(x)).map(s=>`<button data-song="${s.id}"><div class="ic" style="background:#fff">${svgOf(byId(s.pic))}</div><b>${s.title}</b><span>${s.tr} · hareketli</span></button>`).join('');
   $('actMenu').querySelectorAll('button').forEach(b=>paintC(b,byId(ACT_SONGS.find(s=>s.id===b.dataset.song).pic)));
-  $('songMenu').innerHTML=SONGS.map(s=>`<button data-song="${s.id}"><div class="ic" style="background:#fff">${svgOf(byId(s.pic))}</div><b>${s.title}</b><span>${s.tr}</span></button>`).join('');
-  $('storyMenu').innerHTML=STORIES.map(s=>`<button data-story="${s.id}"><div class="ic" style="background:#fff">${svgOf(byId(s.cover))}</div><b>${s.title}</b><span>${s.tr} · ${s.pages.length} sayfa</span></button>`).join('');
+  $('songMenu').innerHTML=SONGS.filter(x=>!isLocked(x)).map(s=>`<button data-song="${s.id}"><div class="ic" style="background:#fff">${svgOf(byId(s.pic))}</div><b>${s.title}</b><span>${s.tr}</span></button>`).join('');
+  $('storyMenu').innerHTML=STORIES.filter(x=>!isLocked(x)).map(s=>`<button data-story="${s.id}"><div class="ic" style="background:#fff">${svgOf(byId(s.cover))}</div><b>${s.title}</b><span>${s.tr} · ${s.pages.length} sayfa</span></button>`).join('');
   $('songMenu').querySelectorAll('button').forEach(b=>paintC(b,byId(SONGS.find(s=>s.id===b.dataset.song).pic)));
   $('storyMenu').querySelectorAll('button').forEach(b=>paintC(b,byId(STORIES.find(s=>s.id===b.dataset.story).cover)));
 }
@@ -2310,8 +2314,8 @@ function taleCard(t,later){const done=(P.talesDone||[]).includes(t.id);
 function taleHero(t){const vals=(t.vals||[]).map(v=>{const x=VALUES.find(y=>y.id===v);return x?`<i>${esc(x.tr)}</i>`:''}).join('');
   return `<div class="thero" style="--tc:${tCol(t)}"><span class="th-c" data-tale="${t.id}">${svgOf(tpic(t.cover))}</span><div class="th-t"><small>Bugünün masalı</small><b>${esc(t.title)}</b><span class="th-en" lang="en">${esc(t.en)}</span><span class="th-m">${vals}<i>${tMin(t)} dk</i></span><div class="th-b"><button class="btn big" data-tale-go="${t.id}" data-tm="listen">${PLAY_I} Dinle</button><button class="btn" data-tale-go="${t.id}" data-tm="paint">${BRUSH_I} Boyayarak oku</button></div></div></div>`}
 function renderTales(){P.talesDone=P.talesDone||[];renderBoboStrip();try{renderPtShelf()}catch(e){}const c=P.tcat||'all',a=age();
-  $('taleCats').innerHTML=TCAT.map(x=>{const n=TALES.filter(t=>x.id==='all'||t.cat===x.id).length;return `<button data-tc="${x.id}"${x.id===c?' class="sel"':''}>${x.tr}<small>${n}</small></button>`}).join('');
-  const L=TALES.filter(t=>c==='all'||t.cat===c),ord=(x,y)=>((P.talesDone.includes(x.id)?1:0)-(P.talesDone.includes(y.id)?1:0))||(y.age-x.age),mine=L.filter(t=>t.age<=a).sort(ord),later=L.filter(t=>t.age>a);
+  $('taleCats').innerHTML=TCAT.map(x=>{const n=TALES.filter(t=>(x.id==='all'||t.cat===x.id)&&!isLocked(t)).length;return `<button data-tc="${x.id}"${x.id===c?' class="sel"':''}>${x.tr}<small>${n}</small></button>`}).join('');
+  const L=TALES.filter(t=>(c==='all'||t.cat===c)&&!isLocked(t)),ord=(x,y)=>((P.talesDone.includes(x.id)?1:0)-(P.talesDone.includes(y.id)?1:0))||(y.age-x.age),mine=L.filter(t=>t.age<=a).sort(ord),later=L.filter(t=>t.age>a);
   const hero=c==='all'?nextTale(null):null,nd=mine.filter(t=>!P.talesDone.includes(t.id)).length;
   let h=hero?taleHero(hero):'';
   if(c==='all'){h+=TCAT.filter(x=>x.id!=='all').map(x=>{const S=mine.filter(t=>t.cat===x.id);return S.length?`<h3 class="tsh">${x.tr}<small>${S.length} masal</small></h3><div class="tshelf">${S.map(t=>taleCard(t,false)).join('')}</div>`:''}).join('')}
@@ -3878,12 +3882,18 @@ function idleState(){const s={screen:scr};
   if(scr==='color'){s.done=$('done').classList.contains('on');s.filled=!!(pic&&P.fills[pic.id]&&Object.keys(P.fills[pic.id]).length)}
   else if(scr==='draw'){s.steps=dw.mode==='steps';s.ink=!$('dwLook').disabled}
   else if(scr==='mix'){s.sel=mixSel.length;s.result=!$('mixDone').hidden}
-  else if(scr==='mystory'){s.next=!!$('msNext');s.save=!!$('msSave')}return s}
+  else if(scr==='mystory'){s.next=!!$('msNext');s.save=!!$('msSave')}
+  else if(scr==='garage'&&GA){s.ga=GA.stage;s.key=GA.key;s.care=GA.car?Garaj.step(GA.car):null}return s}
 function idleFire(){IDLE.t=null;if(!P||document.visibilityState!=='visible'||document.querySelector('.modal.on,#cele.on'))return idleArm();
   const sel=Yol.idleTarget(idleState());if(!sel)return idleArm();const el=[...document.querySelectorAll('.scr.on '+sel)].find(e=>e.offsetParent&&!e.disabled);if(!el)return idleArm();
-  IDLE.on=true;Gentle.glow(el,{bobo:boboHtml()});const bb=el.querySelector('.gl-bb');if(bb)paintWith(bb,defaultFill(byId('bear')||PICS[0]));el.classList.add('idle-pt')}
-function idleArm(){clearTimeout(IDLE.t);IDLE.t=setTimeout(idleFire,Yol.IDLE_MS)}
-function idleReset(){if(IDLE.on){IDLE.on=false;document.querySelectorAll('.idle-pt').forEach(e=>{e.classList.remove('idle-pt');Gentle.unglow(e.parentElement||document.body)})}idleArm()}
+  IDLE.on=true;Gentle.glow(el,{bobo:boboHtml()});const bb=el.querySelector('.gl-bb');if(bb)paintWith(bb,defaultFill(byId('bear')||PICS[0]));el.classList.add('idle-pt');
+  if(young())idleHand(el)}
+// Gölge Parmak (Sprint 1): 3–4 yaşta yarı saydam bir el hedefe doğru süzülüp iki kez dokunur. Yazı yok; dokununca kaybolur.
+function idleHand(el){document.querySelectorAll('.gp-hand').forEach(h=>h.remove());const r=el.getBoundingClientRect();if(!r.width)return;
+  const h=document.createElement('i');h.className='gp-hand';h.setAttribute('aria-hidden','true');h.textContent='👆';
+  h.style.left=Math.round(r.left+r.width/2-28)+'px';h.style.top=Math.round(Math.min(innerHeight-70,r.top+r.height*.55))+'px';document.body.appendChild(h)}
+function idleArm(){clearTimeout(IDLE.t);let a=null;try{a=P?age():null}catch(e){}IDLE.t=setTimeout(idleFire,Yol.idleMs(a))}
+function idleReset(){if(IDLE.on){IDLE.on=false;document.querySelectorAll('.idle-pt').forEach(e=>{e.classList.remove('idle-pt');Gentle.unglow(e.parentElement||document.body)});document.querySelectorAll('.gp-hand').forEach(h=>h.remove())}idleArm()}
 ['pointerdown','keydown'].forEach(k=>document.addEventListener(k,idleReset,true));idleArm();
 function addDiary(img,o={}){const g=gnL(),t=Date.now(),me=pid;GN_C[t]=img;g.unshift(Object.assign({d:dk(),t},o));
   DB.put(gnKey(t),img).catch(()=>{const h=S.get('g_'+me,[]),y=h.find(z=>z.t===t);if(y){y.img=img;S.set('g_'+me,h)}});
@@ -4241,7 +4251,7 @@ function ptSceneSvg(id,o){const S=window.BDS_STORY_SCENES,V=window.Varlik,k='sce
     <g data-story-bobo-slot transform="translate(${bx}, ${by})">${o.boboSvgDataUrl?`<image href="${o.boboSvgDataUrl}" x="${-bs/2}" y="${-bs/2}" width="${bs}" height="${bs}"/>`:''}</g>
     <g data-story-hero-slot transform="translate(${hx}, ${hy})">${c&&c.svgDataUrl?`<image href="${c.svgDataUrl}" x="${-hs/2}" y="${-hs/2}" width="${hs}" height="${hs}" data-creation-id="${esc(c.id||'')}"/>`:''}</g></svg>`}
 function openPtale(id,o={}){PT.gate=null;PT.got=[];const E=window.BDS_STORY_ENGINE;if(!E)return;
-  PT.s=E.createStorySession(id,{age:age(),paintedCreations:o.hero?[o.hero]:mlLoad()});PT.uid=(PT.uid||0)+1;
+  PT.s=E.createStorySession(id,{age:age(),paintedCreations:o.hero?[o.hero]:mlLoad()});if(o.hero&&o.hero.id)artTripAdd(o.hero.id,'tale');PT.uid=(PT.uid||0)+1;
   show('ptale');$('ptTitle').textContent=PT.s.tale.titleTr;$('ptDone').hidden=true;
   ptRenderScene();ptRenderPage(true)}
 // sahne: resimli kitap svg + çocuğun eseri (data-story-hero-slot) + Bobo (data-story-bobo-slot)
@@ -4605,12 +4615,12 @@ function gaRender(){const B=$('gaBody');if(!B||!GA)return;const y=young();$('gaD
   if(GA.stage==='pick'){B.innerHTML=`<p class="tk-lead">Garaja hangi araç gelsin? <span lang="en">Which car comes to the garage?</span></p><div class="ga-picks">${Garaj.VEH.map(v=>`<button class="ga-pk" data-gav="${v.id}" aria-label="${esc(v.tr)}">${gaPickPic(v)}<b>${esc(cap(v.tr))}</b></button>`).join('')}</div>`;return}
   if(GA.stage==='track'||GA.stage==='done'||GA.stage==='hung'){B.innerHTML=`${gaSteps()}<p class="tk-say" id="gaSay" aria-live="polite">${GA.said?`<b lang="en">${esc(GA.said)}</b>`:''}</p>${gaTrackHtml()}<div class="pt-gate ga-gate" id="gaGate" hidden></div>${GA.stage==='hung'?`<div class="tk-end"><button class="btn big" id="gaTerra"><span aria-hidden="true">🌿</span> Teraryumda gör</button><button class="btn" id="gaNew"><span aria-hidden="true">🚗</span> Yeni araç</button><button class="btn" id="gaPrint"><span aria-hidden="true">🖨️</span> Evde boya</button></div>`:''}`;gaTrackGo();return}
   const c=GA.car,dirty=Garaj.dirty(c),fx=Garaj.fixed(c);let tools='';
-  if(GA.stage==='wash'){tools=`<div class="tk-tools" role="group" aria-label="Garaj araçları">
-      <button class="tk-t${dirty&&GA.tool==='sponge'?' on':''}${!dirty?' ok':''}" data-gat="sponge" aria-label="Sünger"><span aria-hidden="true">🧽</span><b>Sünger</b></button>
-      <button class="tk-t${dirty&&GA.tool==='water'?' on':''}${!dirty?' ok':''}" data-gat="water" aria-label="Su"><span aria-hidden="true">🚿</span><b>Su</b></button>
-      <button class="tk-t${!dirty&&!fx?' on':''}${fx?' ok':''}" data-gat="wrench" aria-label="Anahtar"${dirty?' disabled':''}><span aria-hidden="true">🔧</span><b>Anahtar</b></button></div>
-      <p class="tk-hint">${dirty?(y?'Çamura dokun!':'Süngerle çamuru ovala, sonra suyla durula!'):!fx?'Gevşek tekerleğe dokunup anahtarla sık!':'Tertemiz ve sağlam!'}</p>
-      ${!dirty&&fx?'<button class="btn big tk-next" id="gaToMod">Süslemeye geç ▸</button>':''}`}
+  if(GA.stage==='wash'){const st=gaStep(),C=Garaj.CARE,si=C.findIndex(k=>k.id===st),T=C[si];
+    tools=`<ol class="ga-care" aria-label="Bakım adımları">${C.map((k,n)=>`<li class="${n<si||st==='done'?'ok':n===si?'now':''}" aria-label="${n<si||st==='done'?esc(k.tr)+' (bitti)':(n+1)+'. adım'}"><span aria-hidden="true">${n<si||st==='done'?k.ic:n===si?'👂':''}</span></li>`).join('')}</ol>`+
+      (st==='done'?`<p class="tk-hint">Tertemiz, kupkuru ve sağlam!</p><button class="btn big tk-next" id="gaToMod">Süslemeye geç ▸</button>`:
+      `<div class="tk-tools ga-keys" role="group" aria-label="Aletler">${GA.opts.map(k=>`<button class="tk-t${GA.key===k.id?' on':''}" data-gak="${k.id}" aria-label="${esc(cap(k.tr))}"><span aria-hidden="true">${k.ic}</span>${GA.key===k.id?`<b lang="en">${esc(k.en)}</b>`:''}</button>`).join('')}</div>
+      <button class="tk-again" id="gaAsk" aria-label="Bobo ne istedi? Bir daha dinle"><span aria-hidden="true">🔊</span></button>
+      <p class="tk-hint">${GA.key?(st==='sponge'?(y?'Çamura dokun!':'Süngerle çamuru ovala!'):st==='water'?'Köpüklere dokun, durula!':st==='towel'?'Damlaları sil, kurula!':'Gevşek tekerleğe dokun, sık!'):'Bobo hangi aleti istiyor? Dinle ve bul!'}</p>`)}
   else{tools=`<div class="tk-row tk-cols" role="group" aria-label="Gövde rengi">${GA_COL().map(k=>`<button class="tk-col${c.c===k.c?' sel':''}" data-gac="${k.en}" style="--c:${k.c}" aria-label="${esc(k.tr)}"></button>`).join('')}</div>
      <div class="tk-row" role="group" aria-label="Doku">${TK_TEX().map(t=>`<button class="tk-c tk-tx${c.t===t.id?' sel':''}" data-gax="${t.id}" aria-label="${esc(t.tr)}" aria-pressed="${c.t===t.id}"><span class="tk-sw" aria-hidden="true">${tkSwatch(t.id,c.c)}</span><b>${esc(t.tr)}</b></button>`).join('')}</div>
      <div class="tk-row" role="group" aria-label="Parçalar">${Garaj.MODS.filter(m=>!y||m.y).map(m=>`<button class="tk-c${c.mods[m.id]?' sel':''}" data-gam="${m.id}" aria-pressed="${!!c.mods[m.id]}" aria-label="${esc(m.tr)}"><span aria-hidden="true">${m.ic}</span><b>${esc(m.tr)}</b></button>`).join('')}</div>
@@ -4621,21 +4631,33 @@ function gaRender(){const B=$('gaBody');if(!B||!GA)return;const y=young();$('gaD
 // ekran noktası → araç gövdesi koordinatı
 function gaPt(e){const sv=$('gaStage').querySelector('svg');let x,y;const M=sv.getScreenCTM&&sv.getScreenCTM();if(M&&sv.createSVGPoint){const q=sv.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const r=q.matrixTransform(M.inverse());x=r.x;y=r.y}else{const r=sv.getBoundingClientRect();x=(e.clientX-r.left)/r.width*400-30;y=(e.clientY-r.top)/r.height*210}return [x,y-Garaj.bodyDy(GA.car)]}
 function gaRub(){const st=$('gaStage');if(!st)return;let down=false;
-  const hit=e=>{const c=GA.car;if(GA.stage==='wash'&&Garaj.dirty(c)){const [x,y]=gaPt(e);const m=Garaj.rub(c,young()?'one':GA.tool,x,y);if(m){gaStageUpd();if(m.s==='foam'){SFX.pop();if(GA.said!==Garaj.LINES.scrub.en)gaSay(Garaj.LINES.scrub)}else{SFX.ok();if(young()||GA.said!==Garaj.LINES.rinse.en)gaSay(Garaj.LINES.rinse)}
-        if(!Garaj.dirty(c)){setTimeout(()=>{gaSay(Garaj.LINES.clean);gaRender()},500)}
-        else if(GA.tool==='sponge'&&!c.mud.some(q=>q.s==='mud')){GA.tool='water';setTimeout(()=>{gaRender();gaSay({en:'Now the water!',tr:'Şimdi suyla durula!'})},300)}}}};
+  const hit=e=>{const c=GA.car;if(GA.stage!=='wash')return;const st=Garaj.step(c);if(GA.key!==st)return;const [x,y]=gaPt(e);gaApply(st,x,y)};
   st.onpointerdown=e=>{e.preventDefault();down=true;try{st.setPointerCapture(e.pointerId)}catch(_){}
-    if(GA.stage==='wash'&&!Garaj.dirty(GA.car)&&!Garaj.fixed(GA.car)){gaTurn();return}
+    if(GA.stage==='wash'&&Garaj.step(GA.car)==='wrench'){if(GA.key==='wrench')gaTurn();else gaAskNow();return}
     if(GA.stage==='mod'&&GA.stamp){const [x,y]=gaPt(e);gaStamp(x,y);return}hit(e)};
   st.onpointermove=e=>{if(down&&GA.stage==='wash')hit(e)};st.onpointerup=st.onpointercancel=()=>{down=false}}
 function gaTurn(){const c=GA.car;if(!Garaj.turn(c))return;GA.spin+=120;SFX.tap();
   const w=$('gaStage').querySelector('.ga-wheel.loose');if(w){w.style.transition='transform .35s';const t=w.getAttribute('transform').replace(/rotate\([^)]*\)/,`rotate(${GA.spin+18})`);w.setAttribute('transform',t)}
   if(Garaj.fixed(c)){setTimeout(()=>{SFX.ok();gaSay(Garaj.LINES.fixed);gaRender()},380)}else gaSay(Garaj.LINES.turn)}
+// ---- bakım zinciri (Sprint 1): köpürt → durula → kurula → tamir; her adımın aleti İngilizce adıyla bulunur (kelime = anahtar) ----
+// sıradaki adım; yeni adıma geçilince seçenekler bir kez karıştırılır ve Bobo aleti İngilizce sorar
+function gaStep(){const c=GA.car;let st=Garaj.step(c);if(st==='towel'&&!c.soaked){Garaj.soak(c,{young:young()});st=Garaj.step(c)}
+  if(st!==GA.st){GA.st=st;GA.key=null;GA.opts=st==='done'?[]:Garaj.choices(st,{young:young()});if(st!=='done')setTimeout(gaAskNow,GA.said?900:250)}return st}
+function gaAskNow(){if(!GA||GA.stage!=='wash'||GA.key)return;const T=Garaj.CARE.find(k=>k.id===GA.st);if(T)gaSay(T.ask)}
+// sahnede bir noktaya alet uygula (x,y araç koordinatı; null → sıradaki ilk leke/damla)
+function gaApply(st,x,y){const c=GA.car,L=Garaj.LINES;if(x==null){const q=st==='towel'?(c.drops||[]).find(d=>d.s==='wet'):c.mud.find(m=>m.s===(st==='sponge'?'mud':'foam'));if(!q)return;x=q.x;y=q.y}
+  if(st==='sponge'||st==='water'){const m=Garaj.rub(c,st,x,y);if(!m)return;gaStageUpd();if(m.s==='foam'){SFX.pop();if(GA.said!==L.scrub.en)gaSay(L.scrub)}else{SFX.ok();if(GA.said!==L.rinse.en)gaSay(L.rinse)}}
+  else if(st==='towel'){if(!Garaj.dry(c,x,y))return;gaStageUpd();SFX.tap();if(GA.said!==L.dry.en)gaSay(L.dry)}else return;
+  const nx=Garaj.step(c);if(nx!==st){clearTimeout(GA.nt);GA.nt=setTimeout(()=>{if(!GA||GA.stage!=='wash')return;if(nx==='towel'&&!c.soaked){Garaj.soak(c,{young:young()});gaSay(L.wet)}else if(nx==='wrench')gaSay(L.dried);gaRender()},500)}}
 function gaStamp(x,y){const c=GA.car;c.stamps.push({k:GA.stamp,x:Math.max(60,Math.min(300,x)),y:Math.max(70,Math.min(140,y))});if(c.stamps.length>8)c.stamps.shift();SFX.pop();gaStageUpd();gaSay(Garaj.STAMPS.find(s=>s.id===GA.stamp))}
 $('gaBody').addEventListener('click',e=>{if(!GA)return;const b=e.target.closest('button');if(!b||b.disabled)return;const c=GA.car;
   if(b.id==='gaTerra'){SFX.tap();gaToTerra();return}if(b.id==='gaPrint'){SFX.tap();gaPrint();return}if(b.id==='gaNew'){SFX.tap();openGarage();return}
-  if(b.dataset.gav){SFX.tap();GA.car=Garaj.newCar(b.dataset.gav,{young:young()});GA.stage='wash';GA.tool='sponge';GA.said='';gaRender();gaSay(Garaj.LINES.wash);return}
-  if(b.dataset.gat){SFX.tap();if(b.dataset.gat==='wrench'){gaTurn();return}if(young()&&Garaj.dirty(c)){const m=c.mud.find(q=>q.s!=='clean');m.s='clean';gaStageUpd();SFX.ok();gaSay(Garaj.LINES.rinse);if(!Garaj.dirty(c))setTimeout(()=>{gaSay(Garaj.LINES.clean);gaRender()},500);return}GA.tool=b.dataset.gat;gaRender();return}
+  if(b.dataset.gav){SFX.tap();GA.car=Garaj.newCar(b.dataset.gav,{young:young()});GA.stage='wash';GA.tool='sponge';GA.said='';GA.st=null;GA.key=null;gaRender();gaSay(Garaj.LINES.wash);return}
+  if(b.id==='gaAsk'){SFX.tap();const T=Garaj.CARE.find(k=>k.id===GA.st);if(T)guide(T.ask.en,T.ask.tr);return}
+  if(b.dataset.gak){const k=b.dataset.gak,st=Garaj.step(c),T=Garaj.CARE.find(x=>x.id===st);if(!T)return;
+    if(k!==st){SFX.tap();b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');gaSay(Garaj.LINES.nope);setTimeout(()=>{if(GA&&!GA.key)guide(T.ask.en,T.ask.tr)},900);return}
+    if(GA.key===k){if(k==='wrench'){gaTurn();return}if(young())gaApply(k,null,null);return}  // 3–4 yaş: alete yeniden dokunmak sıradaki lekeyi temizler
+    GA.key=k;GA.tool=k;SFX.ok();gaRender();gaSay(T.got);try{heard(T.en,T.tr,'garage')}catch(e){}return}
   if(b.id==='gaToMod'){SFX.tap();GA.stage='mod';gaRender();guide('Now make it cool! Pick a colour and big wheels!','Şimdi süsle! Renk seç, dev tekerlek tak!');return}
   if(b.dataset.gac){const k=PAL.find(x=>x.en===b.dataset.gac);c.c=k.c;SFX.tap();gaRender();gaSay(Garaj.colorPhrase(c,k));return}
   if(b.dataset.gax){c.t=b.dataset.gax;SFX.ok();gaRender();gaSay(Garaj.colorPhrase(c,PAL.find(x=>x.c===c.c)||{en:'',tr:''}));return}

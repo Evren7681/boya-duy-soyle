@@ -1,10 +1,10 @@
 // Büyük parmaklar (sprint 4): 3–4 yaşta (sessiz mod) eski ekranlardaki dokunma hedefleri de en az 96px.
 // İstisnalar: üst çubuk (harita, geri, profil, sanat duvarı) ≥ 64px; ebeveyn düğmeleri (kilitli) ≥ 48px, köşede kalır;
-// boyama araç çubuğu (#pTools) şimdilik ≥ 48px (yer sorunu, sonraki sprint).
+// boyama araç çubuğu (#pTools) Sprint 1'den beri 96px (3–4 yaşta Geri al, Silgi, Baştan; telefonda Baştan yok).
 // Görünür boyutu küçük kalan sahne nesneleri (makas, askı, bulut, uçan kuş...) görünmez ::before alanıyla 96px dokunma alanı taşır;
 // ölçüm bu alanı da hesaba katar.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
-const HDR='.hdr,.jr-top,.top,.mapb',ADULT='.lock,#nightParent,#toSet,#toParent,#jrPar',LATER='#pTools .pt';
+const HDR='.hdr,.jr-top,.top,.mapb',ADULT='.lock,#nightParent,#toSet,#toParent,#jrPar',LATER='#__yok__';
 (async()=>{const errs=[];const fail=m=>errs.push(m);const U=await srv.start();const b=await chromium.launch();
   for(const vp of [{width:1024,height:768},{width:390,height:844}]){
   const cx=await b.newContext({viewport:vp,serviceWorkers:'block'});const p=await cx.newPage();p.on('pageerror',e=>fail('JS: '+e.message));
@@ -28,6 +28,11 @@ const HDR='.hdr,.jr-top,.top,.mapb',ADULT='.lock,#nightParent,#toSet,#toParent,#
   {await p.evaluate(()=>__t.openPic('apple'));await p.waitForTimeout(500);
    const r=await p.evaluate(()=>({doc:document.documentElement.scrollWidth,vw:innerWidth,pal:document.querySelectorAll('#pal button').length}));
    if(r.doc>r.vw+1)fail(`${W} boyama: sayfa yana taşıyor (${r.doc} > ${r.vw})`);if(r.pal<8)fail(`${W} boyama: palette ${r.pal} renk kaldı`)}
+  // Boyama araçları: tablette Geri al, Silgi, Baştan; telefonda Geri al + Silgi; hepsi 96px; Damga ve Doku 3–4 yaşta yok
+  {const t=await p.evaluate(()=>[...document.querySelectorAll('#pTools .pt')].filter(e=>e.offsetParent).map(e=>[e.id,Math.round(e.getBoundingClientRect().width),Math.round(e.getBoundingClientRect().height)]));
+   const want=vp.width>600?['pUndo','pErase','clear']:['pUndo','pErase'];
+   if(t.map(x=>x[0]).join()!==want.join())fail(`${W} boyama araçları ${t.map(x=>x[0]).join()} (beklenen ${want.join()})`);
+   t.forEach(([id,w,h])=>{if(w<96||h<96)fail(`${W} ${id} ${w}×${h} < 96`)})}
   await cx.close()}
   await b.close();srv.stop();
   if(errs.length){console.error('BÜYÜK PARMAKLAR:\n- '+errs.join('\n- '));process.exit(1)}

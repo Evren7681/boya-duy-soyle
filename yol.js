@@ -1,9 +1,10 @@
 // yol.js: çıkmaz sokaksız yol. Saf yardımcılar; DOM'a dokunmaz.
 // suggest: arama boş dönünce ya da yaş filtresi bir kategoriyi boşaltınca Bobo'nun göstereceği 3 resim
 // next: "Bitti ✓" sonrası iki resimli kart (Bir daha + Bobo'nun önerisi)
-// idleTarget: Bobo'nun İşaret Parmağı için ekran durumuna göre gösterilecek düğme
+// idleTarget: Bobo'nun İşaret Parmağı için ekran durumuna göre gösterilecek düğme (3–4 yaşta ayrıca Gölge Parmak eli)
 (function(){
-  const IDLE_MS=12000;
+  const IDLE_MS=12000,IDLE_MS_MINI=8000;   // 3–4 yaş (okuma bilmeyen) daha erken, 8 sn'de yardım görür (Gölge Parmak)
+  const idleMs=age=>age!=null&&age<=4?IDLE_MS_MINI:IDLE_MS;
   const norm=s=>String(s||'').toLocaleLowerCase('tr').trim();
   const hash=str=>{let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
   // pool: yaşa uygun resimler [{id,tr,en,th}]; o.fav: sevilen tema; o.seed: gün/profil
@@ -31,6 +32,8 @@
     case 'draw':return st.steps?null:st.ink?'#dwDone':'#dwPal button:not(.sel)';
     case 'mix':return st.sel>=2?'#mixGo':st.result?'#mixDone':'#pots button:not(.sel)';
     case 'mystory':return st.next?'#msNext':st.save?'#msSave':null;
+    // garaj: araç seç → (aleti bulmak çocuğun işi: cevabı değil "bir daha dinle"yi göster) → süsle → piste çık → Bitti
+    case 'garage':return st.ga==='pick'?'[data-gav]':st.ga==='wash'?(st.care==='done'?'#gaToMod':st.key?null:'#gaAsk'):st.ga==='mod'?'#gaToTrack':st.ga==='done'?'#gaDone':null;
     default:return null}}
-  window.Yol={IDLE_MS,suggest,next,NEXT,idleTarget,hash};
+  window.Yol={IDLE_MS,IDLE_MS_MINI,idleMs,suggest,next,NEXT,idleTarget,hash};
 })();

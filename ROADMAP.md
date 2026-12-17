@@ -8,12 +8,12 @@
 
 Amaç: sonraki her özelliğin üstüne güvenle kurulacağı zemin; ebeveyn güveni kodda garanti altında.
 
-- [ ] **Hak ve özellik bayrağı katmanı** (`haklar.js`): `Haklar.var('aile')`, `Bayrak.acik('x')`; `tiers.js` buraya bağlanır, kapalı kalır.
+- [x] **Hak ve özellik bayrağı katmanı** (`.62`) (`haklar.js`): `Haklar.var('aile')`, `Bayrak.acik('x')`; `tiers.js` buraya bağlanır, kapalı kalır.
       Kural testle korunur: çocuk ekranlarında fiyat, satın alma, kilit simgesi yok; kilitli içerik çocuğa hiç görünmez.
 - [ ] **Ebeveyn köşesinde "Aile paketi" bilgi sayfası** (bayrak kapalıyken görünmez): ne ücretsiz, ne ücretli, nasıl iptal edilir: şeffaf taslak.
-- [ ] **Görsel yuva kayıt defteri:** tüm görsel yuvaları (anahtar, boyut, yedek SVG) tek listede; `npm run studio:durum` hangi yuvanın
+- [x] **Görsel yuva kayıt defteri** (`.62`, `npm run studio:durum`): tüm görsel yuvaları (anahtar, boyut, yedek SVG) tek listede; `npm run studio:durum` hangi yuvanın
       stüdyo görseliyle, hangisinin yedekle çalıştığını raporlar. Her drop için `INTEGRATION_CONTRACT.md` şablonu.
-- [ ] **Boyama araç çubuğu 3–4 yaş:** 3 araç × 96 px (96 px sözünün son açığı).
+- [x] **Boyama araç çubuğu 3–4 yaş** (`.62`): Geri al, Silgi, Baştan × 96 px (telefonda Geri al + Silgi).
 - [ ] **app.js'i bölme:** ekran kayıt defteri (`ekran.js`: aç/kapat/geri), sonra ekranlar tek tek modüle (önce Garaj, Terzi, Teraryum).
       Her taşımada davranış aynı kalır; testler kanıtlar.
 - [ ] **Performans bütçesi:** düşük güç modu (eski telefonda doku/parçacık azalır), açılış süresi ve çizim karesi testte izlenir.
@@ -23,7 +23,8 @@ Amaç: sonraki her özelliğin üstüne güvenle kurulacağı zemin; ebeveyn gü
 
 Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı döngüsü kesintisiz, şaşırtıcı, tekrar oynanır.
 
-- [ ] **Bakım zincirleri:** Garaj (köpürt → durula → kurula → tamir → modifiye), Terzi & Kuaför (yıka → kurut → tara → giydir); her adımda neden-sonuç tepkisi.
+- [x] **Garaj bakım zinciri** (`.62`): köpürt → durula → kurula → tamir, her aleti İngilizce adıyla bul.
+- [ ] **Terzi & Kuaför bakım zinciri:** yıka → kurut → tara → giydir; garajdaki kalıp ortak modüle taşınır.
 - [ ] **Kelime = anahtar:** atölyelerde ve pistte engeli İngilizce kelime açar (masal kapısındaki `gatePlan` deseni yaygınlaşır).
 - [ ] **Yaşa göre otomatik zorluk:** seçenek sayısı, kelime kalıbı uzunluğu, ipucu sıklığı çocuğun başarısına göre sessizce ayarlanır.
 - [ ] **Pist:** garajda yapılan araç pistte koşar; engelleri kelimeyle açar; kaybetmek yok, varış her zaman kutlanır.
@@ -45,12 +46,13 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - `.55–.57`: canlı çizim tahmini, Anlat-Çiz, kelime kilitli engel, Masal Terzisi & Kuaför, Sihirli Garaj.
 - `.58–.60`: stüdyo görsel hattı (`varlik.js` çözücü + yedek SVG), drop-01, Söyle halkası, paralel test.
 - `.61`: Büyük parmaklar (3–4 yaşta 96 px).
+- `.62`: Sprint 1 "Sağlam temel": hak katmanı, görsel yuva kaydı, 3–4 yaş boyama araçları, garaj bakım zinciri, Gölge Parmak, Eserin Yolculuğu.
 - 2026-12-17: kalıcı hafıza (CLAUDE.md, HANDOFF.md, ROADMAP.md).
 
 ## Fikir havuzu
 
-- **Eserin Yolculuğu:** çocuğun bir eseri döngüde yol alır (boyadığı araç pistte koşar, diktiği kostümü masal kahramanı giyer), Sanat Duvarı'nda izi kalır.
-- **Gölge Parmak:** okuma bilmeyen çocuk 8 sn bekleyince yarı saydam bir el sıradaki adımı nazikçe gösterir; yazı yok, ses isteğe bağlı.
+- ~~Eserin Yolculuğu~~ (`.62`'de yapıldı: duvarda 🏁 🌿 📖 izleri). Sonraki adım: izlere dokununca o yere gitmek.
+- ~~Gölge Parmak~~ (`.62`'de yapıldı). Sonraki adım: harita, terzi ve masal ekranlarına hedef eklemek.
 - Aile anlat-çiz için iki kişilik "sıra sende" geçişi; ebeveyn telefonunu ikinci tuval yapma.
 - Kardeş profili arası "hediye çizim" gönderme (cihaz içi).
 - Mevsim ve bayramlara göre haritada sakin süslemeler (geri sayım olmadan).
