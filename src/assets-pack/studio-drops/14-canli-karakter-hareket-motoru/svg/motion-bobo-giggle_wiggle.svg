@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" class="bds-motion-root bds-m-giggle_wiggle" role="img" aria-label="bobo — giggle_wiggle" data-rigged="true" data-motion="giggle_wiggle">
+    <defs>
+      <filter id="p14_giggle_wiggle_bobo_giggle_wiggle_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+      <linearGradient id="p14_giggle_wiggle_bobo_giggle_wiggle_fur" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#E7A262"/><stop offset="100%" stop-color="#C97A3D"/>
+      </linearGradient>
+    </defs>
+    <style>
+.bds-motion-root [data-rig="body"] { transform-origin: 200px 350px; }
+.bds-motion-root [data-rig="head"] { transform-origin: 200px 206px; }
+.bds-motion-root [data-rig="ear-l"] { transform-origin: 168px 124px; }
+.bds-motion-root [data-rig="ear-r"] { transform-origin: 232px 124px; }
+.bds-motion-root [data-rig="tail"] { transform-origin: 256px 294px; }
+.bds-motion-root [data-rig="arm-l"] { transform-origin: 146px 236px; }
+.bds-motion-root [data-rig="arm-r"] { transform-origin: 254px 236px; }
+.bds-motion-root [data-rig="eyes"] { transform-origin: 200px 156px; }
+
+.bds-m-idle_alive [data-rig="body"] { animation: bdsBreath 3.4s ease-in-out infinite; }
+.bds-m-idle_alive [data-rig="eyes"] { animation: bdsBlink 4.2s ease-in-out infinite; }
+.bds-m-idle_alive [data-rig="ear-l"] { animation: bdsEarL 3.8s ease-in-out infinite; }
+.bds-m-idle_alive [data-rig="ear-r"] { animation: bdsEarR 3.8s ease-in-out infinite .25s; }
+.bds-m-idle_alive [data-rig="tail"] { animation: bdsTail 2.1s ease-in-out infinite; }
+
+.bds-m-joy_bounce [data-rig="body"] { animation: bdsBounce 0.92s cubic-bezier(.34,1.56,.64,1) infinite; }
+.bds-m-joy_bounce [data-rig="arm-l"] { animation: bdsArmUpL 0.92s ease-in-out infinite; }
+.bds-m-joy_bounce [data-rig="arm-r"] { animation: bdsArmUpR 0.92s ease-in-out infinite; }
+
+.bds-m-clap_dance [data-rig="body"] { animation: bdsDance 1.1s ease-in-out infinite; }
+.bds-m-clap_dance [data-rig="head"] { animation: bdsHeadBob 0.55s ease-in-out infinite; }
+.bds-m-clap_dance [data-rig="arm-l"] { animation: bdsClapL 0.55s ease-in-out infinite; }
+.bds-m-clap_dance [data-rig="arm-r"] { animation: bdsClapR 0.55s ease-in-out infinite; }
+
+.bds-m-giggle_wiggle [data-rig="body"] { animation: bdsGiggle 0.45s ease-in-out infinite; }
+.bds-m-giggle_wiggle [data-rig="ear-l"] { animation: bdsEarL 0.45s ease-in-out infinite; }
+.bds-m-giggle_wiggle [data-rig="ear-r"] { animation: bdsEarR 0.45s ease-in-out infinite; }
+
+.bds-m-curious_lean [data-rig="head"] { animation: bdsCurious 2.4s ease-in-out infinite; }
+.bds-m-curious_lean [data-rig="ear-l"] { animation: bdsEarL 1.2s ease-in-out infinite; }
+
+.bds-m-tool_action [data-rig="body"] { animation: bdsBreath 1.4s ease-in-out infinite; }
+.bds-m-tool_action [data-rig="arm-l"] { animation: bdsToolWave 0.72s ease-in-out infinite; }
+
+.bds-m-warm_hug [data-rig="body"] { animation: bdsHugSway 2.4s ease-in-out infinite; }
+.bds-m-warm_hug [data-rig="arm-l"] { animation: bdsArmUpL 2.4s ease-in-out infinite; }
+.bds-m-warm_hug [data-rig="arm-r"] { animation: bdsArmUpR 2.4s ease-in-out infinite; }
+
+.bds-m-sleepy_yawn [data-rig="body"] { animation: bdsSleepBreath 5.2s ease-in-out infinite; }
+.bds-m-sleepy_yawn [data-rig="head"] { animation: bdsSleepNod 5.2s ease-in-out infinite; }
+
+@keyframes bdsBreath { 0%,100% { transform: scale(1,1) translateY(0); } 50% { transform: scale(1.015,0.988) translateY(2px); } }
+@keyframes bdsBlink { 0%,44%,48%,100% { transform: scaleY(1); } 46% { transform: scaleY(0.1); } }
+@keyframes bdsEarL { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-10deg); } }
+@keyframes bdsEarR { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(10deg); } }
+@keyframes bdsTail { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(11deg); } }
+@keyframes bdsBounce { 0%,100% { transform: translateY(0) scale(1.05,0.93); } 35% { transform: translateY(-28px) scale(0.95,1.06); } 70% { transform: translateY(-4px) scale(1.02,0.98); } }
+@keyframes bdsDance { 0%,100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(6deg) translateY(-10px); } }
+@keyframes bdsHeadBob { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes bdsArmUpL { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(28deg); } }
+@keyframes bdsArmUpR { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-28deg); } }
+@keyframes bdsClapL { 0%,100% { transform: rotate(8deg); } 50% { transform: rotate(-22deg); } }
+@keyframes bdsClapR { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(22deg); } }
+@keyframes bdsGiggle { 0%,100% { transform: rotate(-3.5deg) scale(1.03,0.97); } 50% { transform: rotate(3.5deg) scale(0.97,1.03); } }
+@keyframes bdsCurious { 0%,100% { transform: rotate(0deg); } 45% { transform: rotate(14deg) translateX(6px); } }
+@keyframes bdsToolWave { 0%,100% { transform: rotate(-16deg); } 50% { transform: rotate(24deg); } }
+@keyframes bdsHugSway { 0%,100% { transform: rotate(-4deg) scale(1.02); } 50% { transform: rotate(4deg) scale(1.05); } }
+@keyframes bdsSleepBreath { 0%,100% { transform: scale(1,1); } 50% { transform: scale(1.02,0.97); } }
+@keyframes bdsSleepNod { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(8deg) translateY(5px); } }
+@media (prefers-reduced-motion: reduce) { .bds-motion-root * { animation: none !important; } }
+</style>
+    <g filter="url(#p14_giggle_wiggle_bobo_giggle_wiggle_paper)" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="200" cy="354" rx="76" ry="14" fill="#3D322C" opacity="0.12" stroke="none"/>
+      <path d="M94 98 C84 82 64 90 70 106 C76 120 94 132 94 132 C94 132 112 120 118 106 C124 90 104 82 94 98 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="2.6"/><path d="M312 112 Q316 98 320 112 Q334 116 320 120 Q316 134 312 120 Q298 116 312 112 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.2"/>
+      
+      <g data-rig="body">
+        <g data-rig="tail">
+          <path d="M254 292 C298 294 334 274 342 246 C348 278 318 320 256 318 Z" fill="url(#p14_giggle_wiggle_bobo_giggle_wiggle_fur)"/>
+        </g>
+        <path d="M150 326 C142 348 164 358 184 352 C192 346 188 330 182 324 Z" fill="url(#p14_giggle_wiggle_bobo_giggle_wiggle_fur)"/>
+        <path d="M250 326 C258 348 236 358 216 352 C208 346 212 330 218 324 Z" fill="url(#p14_giggle_wiggle_bobo_giggle_wiggle_fur)"/>
+        <path d="M142 216 C132 254 134 304 150 328 C180 338 220 338 250 328 C266 304 268 254 258 216 Z" fill="url(#p14_giggle_wiggle_bobo_giggle_wiggle_fur)"/>
+        <path data-tap-zone="belly" d="M168 236 C188 226 212 226 232 236 C242 272 238 308 200 314 C162 308 158 272 168 236 Z" fill="#FFF4E0"/>
+        <path d="M174 274 C190 284 210 284 226 274" fill="none" stroke-width="2.6"/>
+        <g data-rig="arm-l" data-tap-zone="tool">
+          <path d="M146 232 C116 236 106 256 122 268 C136 274 152 260 156 246" fill="url(#p14_giggle_wiggle_bobo_giggle_wiggle_fur)"/>
+        </g>
+        <g data-rig="arm-r">
+          <path d="M254 232 C284 236 294 256 278 268 C264 274 248 260 244 246" fill="url(#p14_giggle_wiggle_bobo_giggle_wiggle_fur)"/>
+        </g>
+        <g data-rig="head" data-tap-zone="head">
+          <g data-rig="ear-l" data-tap-zone="ears">
+            <path d="M162 128 C142 74 166 56 186 106 Z" fill="url(#p14_giggle_wiggle_bobo_giggle_wiggle_fur)"/>
+            <path d="M166 122 C154 88 168 78 180 108 Z" fill="#FFF4E0" stroke-width="2.4"/>
+          </g>
+          <g data-rig="ear-r" data-tap-zone="ears">
+            <path d="M238 128 C258 74 234 56 214 106 Z" fill="url(#p14_giggle_wiggle_bobo_giggle_wiggle_fur)"/>
+            <path d="M234 122 C246 88 232 78 220 108 Z" fill="#FFF4E0" stroke-width="2.4"/>
+          </g>
+          <path d="M144 160 C144 108 256 108 256 160 C256 202 230 218 200 218 C170 218 144 202 144 160 Z" fill="url(#p14_giggle_wiggle_bobo_giggle_wiggle_fur)"/>
+          <path d="M172 176 C180 158 220 158 228 176 C230 198 214 208 200 208 C186 208 170 198 172 176 Z" fill="#FFF4E0" stroke-width="2.6"/>
+          <g data-rig="eyes"><path d="M166 160 Q176 148 186 160 M214 160 Q224 148 234 160" fill="none" stroke="#3D322C" stroke-width="3.8"/></g>
+          <ellipse cx="160" cy="176" rx="10" ry="6" fill="#EE9A82" opacity="0.45" stroke="none"/>
+          <ellipse cx="240" cy="176" rx="10" ry="6" fill="#EE9A82" opacity="0.45" stroke="none"/>
+          <path d="M194 172 C198 168 202 168 206 172 C204 178 196 178 194 172 Z" fill="#3D322C" stroke="none"/>
+          <path d="M186 188 Q200 202 214 188" fill="none" stroke-width="3.2"/>
+        </g>
+      </g>
+    </g>
+  </svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" role="img" aria-label="Akşam Sofrası Kart Çerçevesi: Cesaret & Sakinlik" data-dinner-theme="cesaret">
+    <defs><filter id="p10_cesaret_cesaret_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p10_cesaret_cesaret_paper)" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Outer warm storybook card -->
+      <rect x="12" y="12" width="576" height="356" rx="30" fill="#FFFDF7"/>
+      <!-- Soft colored inner mat -->
+      <rect x="24" y="24" width="552" height="332" rx="22" fill="#F2CC8F" fill-opacity="0.18" stroke="#F2CC8F" stroke-width="2.6" stroke-dasharray="10 7"/>
+      <!-- Clean text-safe cream center panel -->
+      <rect data-slot="dinner-text-safe" x="114" y="54" width="372" height="272" rx="20" fill="#FFFDF7" stroke="#EADBC7" stroke-width="2.2"/>
+      <!-- Top & bottom corner storybook motifs -->
+      
+      <path d="M34 94 C44 58 84 54 98 86" fill="none" stroke="#E07A5F" stroke-width="8"/>
+      <path d="M42 96 C50 68 80 66 90 90" fill="none" stroke="#F2CC8F" stroke-width="7"/>
+      <path d="M50 98 C56 78 76 76 82 94" fill="none" stroke="#81B29A" stroke-width="6"/>
+      <path d="M532 306 L552 268 L572 306 Z" fill="#F2CC8F"/>
+    </g>
+  </svg>

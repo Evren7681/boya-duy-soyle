@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Paket 09 · Magic Loop 2.0 & Canlı Teraryum — Studio Drop Preview</title>
+  <style>
+    :root { --bg: #FFFDF7; --card: #FFFFFF; --ink: #3D322C; --border: #EADBC7; }
+    body.night { --bg: #2B2438; --card: #382F47; --ink: #F6F0E6; --border: #5A4D70; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--ink); padding: 24px; transition: background .25s; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+    button { background: #E07A5F; color: #FFFDF7; border: 0; border-radius: 12px; padding: 9px 14px; font-weight: 600; cursor: pointer; }
+    .stage { transition: max-width .25s; margin: 0 auto; }
+    .stage.mobile { max-width: 390px; border: 2px dashed var(--border); border-radius: 24px; padding: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .card img { width: 100%; height: auto; border-radius: 12px; background: rgba(255,253,247,.55); }
+    .meta { font-size: 12px; opacity: .8; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div><h1 style="margin:0;font-size:20px">Paket 09 · Magic Loop 2.0 & Canlı Teraryum</h1><div class="meta">2 Teraryum + 3 Bakım Aracı + 2 Widget + 12 Organik Boyama Şablonu (19 SVG)</div></div>
+    <div style="display:flex;gap:8px">
+      <button onclick="document.body.classList.toggle('night')">Gündüz / Gece Modu</button>
+      <button onclick="document.getElementById('stage').classList.toggle('mobile')">390px Mobil Çerçeve</button>
+    </div>
+  </div>
+  <div id="stage" class="stage"><div class="grid">
+    <div class="card"><img src="svg/terrarium-v2-day.svg" alt="Güneşli Teraryum" loading="lazy"/><strong>Güneşli Teraryum</strong><div class="meta">svg/terrarium-v2-day.svg · 16:9 · yaş: all</div></div>
+    <div class="card"><img src="svg/terrarium-v2-twilight.svg" alt="Akşam Sakin Teraryum" loading="lazy"/><strong>Akşam Sakin Teraryum</strong><div class="meta">svg/terrarium-v2-twilight.svg · 16:9 · yaş: all</div></div>
+    <div class="card"><img src="svg/care-watering_can.svg" alt="Sihirli Sulama Kabı" loading="lazy"/><strong>Sihirli Sulama Kabı</strong><div class="meta">svg/care-watering_can.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/care-fruit_basket.svg" alt="Meyve Sepeti" loading="lazy"/><strong>Meyve Sepeti</strong><div class="meta">svg/care-fruit_basket.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/care-wind_chime.svg" alt="Rüzgâr Çanı" loading="lazy"/><strong>Rüzgâr Çanı</strong><div class="meta">svg/care-wind_chime.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/widget-color_dice.svg" alt="Bobo Renk Zarı" loading="lazy"/><strong>Bobo Renk Zarı</strong><div class="meta">svg/widget-color_dice.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/widget-sensory_particles.svg" alt="Duyusal Parçacık Buketi" loading="lazy"/><strong>Duyusal Parçacık Buketi</strong><div class="meta">svg/widget-sensory_particles.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/template-elephant_balloon.svg" alt="Balonlu Fil" loading="lazy"/><strong>Balonlu Fil</strong><div class="meta">svg/template-elephant_balloon.svg · 1:1 · yaş: 3-4</div></div>
+    <div class="card"><img src="svg/template-flying_whale.svg" alt="Uçan Bulut Balinası" loading="lazy"/><strong>Uçan Bulut Balinası</strong><div class="meta">svg/template-flying_whale.svg · 1:1 · yaş: 3-4</div></div>
+    <div class="card"><img src="svg/template-garden_butterfly.svg" alt="Bahçe Kelebeği" loading="lazy"/><strong>Bahçe Kelebeği</strong><div class="meta">svg/template-garden_butterfly.svg · 1:1 · yaş: 3-4</div></div>
+    <div class="card"><img src="svg/template-star_rocket.svg" alt="Yıldız Roketi" loading="lazy"/><strong>Yıldız Roketi</strong><div class="meta">svg/template-star_rocket.svg · 1:1 · yaş: 3-4</div></div>
+    <div class="card"><img src="svg/template-happy_turtle.svg" alt="Neşeli Kaplumbağa" loading="lazy"/><strong>Neşeli Kaplumbağa</strong><div class="meta">svg/template-happy_turtle.svg · 1:1 · yaş: 3-4</div></div>
+    <div class="card"><img src="svg/template-flower_house.svg" alt="Çiçek Evi" loading="lazy"/><strong>Çiçek Evi</strong><div class="meta">svg/template-flower_house.svg · 1:1 · yaş: 3-4</div></div>
+    <div class="card"><img src="svg/template-rainbow_owl.svg" alt="Gökkuşağı Baykuşu" loading="lazy"/><strong>Gökkuşağı Baykuşu</strong><div class="meta">svg/template-rainbow_owl.svg · 1:1 · yaş: 5-7</div></div>
+    <div class="card"><img src="svg/template-submarine_explorer.svg" alt="Kâşif Denizaltı" loading="lazy"/><strong>Kâşif Denizaltı</strong><div class="meta">svg/template-submarine_explorer.svg · 1:1 · yaş: 5-7</div></div>
+    <div class="card"><img src="svg/template-meadow_fox.svg" alt="Çayır Tilkisi" loading="lazy"/><strong>Çayır Tilkisi</strong><div class="meta">svg/template-meadow_fox.svg · 1:1 · yaş: 5-7</div></div>
+    <div class="card"><img src="svg/template-hot_air_balloon.svg" alt="Masal Balonu" loading="lazy"/><strong>Masal Balonu</strong><div class="meta">svg/template-hot_air_balloon.svg · 1:1 · yaş: 5-7</div></div>
+    <div class="card"><img src="svg/template-friendly_dragon.svg" alt="Sıcak Ejderha" loading="lazy"/><strong>Sıcak Ejderha</strong><div class="meta">svg/template-friendly_dragon.svg · 1:1 · yaş: 5-7</div></div>
+    <div class="card"><img src="svg/template-mushroom_cottage.svg" alt="Mantar Kulübesi" loading="lazy"/><strong>Mantar Kulübesi</strong><div class="meta">svg/template-mushroom_cottage.svg · 1:1 · yaş: 5-7</div></div>
+  </div></div>
+</body>
+</html>

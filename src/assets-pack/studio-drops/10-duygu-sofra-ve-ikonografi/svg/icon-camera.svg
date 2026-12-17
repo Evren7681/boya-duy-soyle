@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Hatıra Kartı" data-icon-id="camera">
+    <defs>
+      <filter id="p10_camera_camera_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.038 0" in="noise" result="tint"/>
+        <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+      </filter>
+    </defs>
+    <g filter="url(#p10_camera_camera_paper)" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M48 6 C76 6 90 20 90 48 C90 76 76 90 48 90 C20 90 6 76 6 48 C6 20 20 6 48 6 Z" fill="#6BA3BE" fill-opacity="0.22" stroke="#3D322C" stroke-width="2.6"/>
+      
+        <rect x="20" y="32" width="56" height="40" rx="10" fill="#6BA3BE"/>
+        <path d="M36 32 L42 24 L54 24 L60 32 Z" fill="#F2CC8F"/>
+        <circle cx="48" cy="52" r="11" fill="#FFFDF7"/>
+        <circle cx="48" cy="52" r="5" fill="#F2CC8F"/>
+    </g>
+  </svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Meslek Atölyesi: Sıcak Masal Fırını" data-workshop-id="warm_bakery">
+    <defs><filter id="p13w_warm_bakery_warm_bakery_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p13w_warm_bakery_warm_bakery_paper)" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      
+      <rect width="1280" height="720" fill="#FFF6E6" stroke="none"/>
+      <rect x="0" y="516" width="1280" height="204" fill="#E5CEAF" stroke="none"/>
+      <path d="M0 516 L1280 516" fill="none"/>
+      <!-- Warm arched storybook oven -->
+      <path d="M110 546 L110 296 C110 190 410 190 410 296 L410 546 Z" fill="#E07A5F"/>
+      <path d="M176 476 L176 346 C176 286 344 286 344 346 L344 476 Z" fill="#F2CC8F"/>
+      <path d="M210 476 C210 426 310 426 310 476 Z" fill="#FFFDF7"/>
+      <!-- Pastel bunting flags -->
+      <path d="M440 120 C680 184 940 184 1180 110" fill="none" stroke-width="3.6"/>
+      <path d="M510 140 L544 190 L578 148 Z" fill="#E07A5F"/>
+      <path d="M640 158 L674 208 L708 160 Z" fill="#81B29A"/>
+      <path d="M770 160 L804 210 L838 156 Z" fill="#F2CC8F"/>
+      <path d="M900 150 L934 200 L968 144 Z" fill="#B8A1D9"/>
+      <!-- Bakery wooden island & berry jars -->
+      <rect x="860" y="260" width="300" height="22" rx="10" fill="#D4A362"/>
+      <circle cx="930" cy="232" r="28" fill="#E07A5F"/>
+      <circle cx="1010" cy="232" r="28" fill="#81B29A"/>
+      <circle cx="1090" cy="232" r="28" fill="#F2CC8F"/>
+      <rect x="840" y="454" width="340" height="166" rx="18" fill="#FFFDF7"/>
+      <!-- Bobo & Friend live stage slots -->
+      <g data-slot="bobo-slot" data-anchor="480,580"><ellipse cx="480" cy="602" rx="92" ry="16" fill="#3D322C" opacity="0.12" stroke="none"/></g>
+      <g data-slot="friend-slot" data-anchor="780,580"><ellipse cx="780" cy="602" rx="78" ry="14" fill="#3D322C" opacity="0.12" stroke="none"/></g>
+    </g>
+  </svg>

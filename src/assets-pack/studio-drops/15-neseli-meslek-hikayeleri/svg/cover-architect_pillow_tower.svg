@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Hikâye Kapağı: Mimar Bobo’nun Bulut Köprüsü" data-tale-id="architect_pillow_tower">
+    <defs>
+      <filter id="p15_architect_pillow_tower_architect_pillow_tower_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+        <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+      </filter>
+    </defs>
+    <g filter="url(#p15_architect_pillow_tower_architect_pillow_tower_paper)" stroke="#3D322C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="12" y="12" width="296" height="216" rx="28" fill="#FFFDF7"/>
+      <rect x="24" y="24" width="272" height="192" rx="20" fill="#F2CC8F" fill-opacity="0.16" stroke="#F2CC8F" stroke-width="2.4" stroke-dasharray="8 6"/>
+      <rect x="100" y="144" width="56" height="44" rx="8" fill="#E07A5F"/><rect x="164" y="144" width="56" height="44" rx="8" fill="#6BA3BE"/><rect x="128" y="102" width="64" height="42" rx="8" fill="#81B29A"/><path d="M132 102 L160 62 L188 102 Z" fill="#F2CC8F"/>
+    </g>
+  </svg>

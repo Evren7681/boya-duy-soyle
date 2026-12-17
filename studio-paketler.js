@@ -1,4 +1,4 @@
-// ÜRETİLDİ: node tools/kod-paket-cevir.mjs; elle değiştirme. Kaynak: src/assets-pack/studio-drops/NN-*/ (01, 02, 03a, 03b, 04, 05, 06, 07, 08)
+// ÜRETİLDİ: node tools/kod-paket-cevir.mjs; elle değiştirme. Kaynak: src/assets-pack/studio-drops/NN-*/ (01, 02, 03a, 03b, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15)
 // ---- 01-bobo-duygu-ve-pozlar (bobo-accessories.js, bobo-library.js) ----
 (function(){'use strict';
 /**
@@ -3475,6 +3475,3446 @@ if (typeof window !== 'undefined') {
     FRIENDS_3,
     FRIEND_POSES_3,
     renderFriendPose,
+  };
+}
+
+})();
+// ---- 09-magic-loop-teraryum (coloring-templates-v2.js, terrarium-v2-scenes.js) ----
+(function(){'use strict';
+/**
+ * Boya · Duy · Söyle — Studio Drop Paket 09: 12 Organik Boyama Şablonu (Magic Loop 2.0)
+ * Dosya: src/assets-pack/studio-drops/09-magic-loop-teraryum/coloring-templates-v2.js
+ *
+ * Sanat İncili %100 uyumlu:
+ * - viewBox="0 0 400 400", kalın ve dostça #3D322C round-cap organik bezier konturlar
+ * - 3–4 yaş (6 adet, 4–5 büyük kolay boyama bölgesi) + 5–7 yaş (6 adet, 6–7 detaylı bölge)
+ * - Her şablon Teraryum'da canlanmak üzere `animType` (fly|float|hop|sway|swim) ve `data-pivot` grubu taşır
+ * - `pickBoboColorDiceRoll()` ile tek dokunuşlu "Bobo Renk Önersin" zarı
+ */
+
+const BOBO_DICE_PALETTE = Object.freeze([
+  { hex: '#E07A5F', nameTr: 'Mercan', nameEn: 'coral', brush: 'crayon' },
+  { hex: '#81B29A', nameTr: 'Adaçayı Yeşili', nameEn: 'sage green', brush: 'watercolor' },
+  { hex: '#6BA3BE', nameTr: 'Gök Mavisi', nameEn: 'sky blue', brush: 'sparkle' },
+  { hex: '#F2CC8F', nameTr: 'Bal Sarısı', nameEn: 'honey yellow', brush: 'polka' },
+  { hex: '#B8A1D9', nameTr: 'Lavanta', nameEn: 'lavender', brush: 'rainbow' },
+  { hex: '#E89A84', nameTr: 'Şeftali', nameEn: 'peach', brush: 'watercolor' },
+]);
+
+const COLORING_TEMPLATES_V2_12 = Object.freeze([
+  {
+    id: 'elephant_balloon',
+    trName: 'Balonlu Fil',
+    enName: 'Balloon Elephant',
+    ageMode: '3-4',
+    animType: 'hop',
+    pivotName: 'ear_flap',
+    regions: [
+      { id: 'body', labelTr: 'Gövde', labelEn: 'body', defaultFill: '#FFFDF7' },
+      { id: 'ear', labelTr: 'Kulak', labelEn: 'ear', defaultFill: '#FFFDF7' },
+      { id: 'blanket', labelTr: 'Sırt Örtüsü', labelEn: 'blanket', defaultFill: '#FFFDF7' },
+      { id: 'balloon', labelTr: 'Balon', labelEn: 'balloon', defaultFill: '#FFFDF7' },
+    ],
+  },
+  {
+    id: 'flying_whale',
+    trName: 'Uçan Bulut Balinası',
+    enName: 'Cloud Whale',
+    ageMode: '3-4',
+    animType: 'float',
+    pivotName: 'tail_swish',
+    regions: [
+      { id: 'body', labelTr: 'Balina Sırtı', labelEn: 'whale back', defaultFill: '#FFFDF7' },
+      { id: 'belly', labelTr: 'Karın', labelEn: 'belly', defaultFill: '#FFFDF7' },
+      { id: 'tail', labelTr: 'Kuyruk', labelEn: 'tail', defaultFill: '#FFFDF7' },
+      { id: 'cloud', labelTr: 'Bulut', labelEn: 'cloud', defaultFill: '#FFFDF7' },
+    ],
+  },
+  {
+    id: 'garden_butterfly',
+    trName: 'Bahçe Kelebeği',
+    enName: 'Garden Butterfly',
+    ageMode: '3-4',
+    animType: 'fly',
+    pivotName: 'wing_flutter',
+    regions: [
+      { id: 'wing_top', labelTr: 'Üst Kanatlar', labelEn: 'top wings', defaultFill: '#FFFDF7' },
+      { id: 'wing_bot', labelTr: 'Alt Kanatlar', labelEn: 'bottom wings', defaultFill: '#FFFDF7' },
+      { id: 'spots', labelTr: 'Benekler', labelEn: 'spots', defaultFill: '#FFFDF7' },
+      { id: 'body', labelTr: 'Gövde', labelEn: 'body', defaultFill: '#FFFDF7' },
+    ],
+  },
+  {
+    id: 'star_rocket',
+    trName: 'Yıldız Roketi',
+    enName: 'Star Rocket',
+    ageMode: '3-4',
+    animType: 'fly',
+    pivotName: 'flame_glow',
+    regions: [
+      { id: 'hull', labelTr: 'Gövde', labelEn: 'hull', defaultFill: '#FFFDF7' },
+      { id: 'nose', labelTr: 'Burun', labelEn: 'nose cone', defaultFill: '#FFFDF7' },
+      { id: 'fins', labelTr: 'Kanatçıklar', labelEn: 'fins', defaultFill: '#FFFDF7' },
+      { id: 'window', labelTr: 'Pencere', labelEn: 'window', defaultFill: '#FFFDF7' },
+      { id: 'flame', labelTr: 'Yıldız Alevi', labelEn: 'star flame', defaultFill: '#FFFDF7' },
+    ],
+  },
+  {
+    id: 'happy_turtle',
+    trName: 'Neşeli Kaplumbağa',
+    enName: 'Happy Turtle',
+    ageMode: '3-4',
+    animType: 'swim',
+    pivotName: 'flipper_paddle',
+    regions: [
+      { id: 'shell', labelTr: 'Kabuk', labelEn: 'shell', defaultFill: '#FFFDF7' },
+      { id: 'patch', labelTr: 'Kabuk Deseni', labelEn: 'shell patch', defaultFill: '#FFFDF7' },
+      { id: 'head', labelTr: 'Baş ve Ayaklar', labelEn: 'head and feet', defaultFill: '#FFFDF7' },
+      { id: 'flower', labelTr: 'Çiçek', labelEn: 'flower', defaultFill: '#FFFDF7' },
+    ],
+  },
+  {
+    id: 'flower_house',
+    trName: 'Çiçek Evi',
+    enName: 'Flower House',
+    ageMode: '3-4',
+    animType: 'sway',
+    pivotName: 'petal_sway',
+    regions: [
+      { id: 'roof', labelTr: 'Çiçek Çatı', labelEn: 'flower roof', defaultFill: '#FFFDF7' },
+      { id: 'wall', labelTr: 'Duvar', labelEn: 'wall', defaultFill: '#FFFDF7' },
+      { id: 'door', labelTr: 'Kapı', labelEn: 'door', defaultFill: '#FFFDF7' },
+      { id: 'leaves', labelTr: 'Yapraklar', labelEn: 'leaves', defaultFill: '#FFFDF7' },
+    ],
+  },
+  {
+    id: 'rainbow_owl',
+    trName: 'Gökkuşağı Baykuşu',
+    enName: 'Rainbow Owl',
+    ageMode: '5-7',
+    animType: 'fly',
+    pivotName: 'wing_flutter',
+    regions: [
+      { id: 'body', labelTr: 'Gövde', labelEn: 'body', defaultFill: '#FFFDF7' },
+      { id: 'belly', labelTr: 'Karın Tüyleri', labelEn: 'belly', defaultFill: '#FFFDF7' },
+      { id: 'wing_l', labelTr: 'Sol Kanat', labelEn: 'left wing', defaultFill: '#FFFDF7' },
+      { id: 'wing_r', labelTr: 'Sağ Kanat', labelEn: 'right wing', defaultFill: '#FFFDF7' },
+      { id: 'scarf', labelTr: 'Fular', labelEn: 'scarf', defaultFill: '#FFFDF7' },
+      { id: 'branch', labelTr: 'Dal', labelEn: 'branch', defaultFill: '#FFFDF7' },
+    ],
+  },
+  {
+    id: 'submarine_explorer',
+    trName: 'Kâşif Denizaltı',
+    enName: 'Explorer Submarine',
+    ageMode: '5-7',
+    animType: 'swim',
+    pivotName: 'prop_spin',
+    regions: [
+      { id: 'hull', labelTr: 'Gövde', labelEn: 'hull', defaultFill: '#FFFDF7' },
+      { id: 'stripe', labelTr: 'Şerit', labelEn: 'stripe', defaultFill: '#FFFDF7' },
+      { id: 'tower', labelTr: 'Kule', labelEn: 'tower', defaultFill: '#FFFDF7' },
+      { id: 'windows', labelTr: 'Lombozlar', labelEn: 'portholes', defaultFill: '#FFFDF7' },
+      { id: 'propeller', labelTr: 'Pervane', labelEn: 'propeller', defaultFill: '#FFFDF7' },
+      { id: 'periscope', labelTr: 'Periskop', labelEn: 'periscope', defaultFill: '#FFFDF7' },
+    ],
+  },
+  {
+    id: 'meadow_fox',
+    trName: 'Çayır Tilkisi',
+    enName: 'Meadow Fox',
+    ageMode: '5-7',
+    animType: 'hop',
+    pivotName: 'tail_swish',
+    regions: [
+      { id: 'head', labelTr: 'Baş', labelEn: 'head', defaultFill: '#FFFDF7' },
+      { id: 'body', labelTr: 'Gövde', labelEn: 'body', defaultFill: '#FFFDF7' },
+      { id: 'tail', labelTr: 'Kuyruk', labelEn: 'tail', defaultFill: '#FFFDF7' },
+      { id: 'tail_tip', labelTr: 'Kuyruk Ucu', labelEn: 'tail tip', defaultFill: '#FFFDF7' },
+      { id: 'scarf', labelTr: 'Atkı', labelEn: 'scarf', defaultFill: '#FFFDF7' },
+      { id: 'clover', labelTr: 'Yonca', labelEn: 'clover', defaultFill: '#FFFDF7' },
+    ],
+  },
+  {
+    id: 'hot_air_balloon',
+    trName: 'Masal Balonu',
+    enName: 'Storybook Balloon',
+    ageMode: '5-7',
+    animType: 'float',
+    pivotName: 'basket_sway',
+    regions: [
+      { id: 'band_top', labelTr: 'Üst Kubbe', labelEn: 'top dome', defaultFill: '#FFFDF7' },
+      { id: 'band_mid', labelTr: 'Orta Kuşak', labelEn: 'middle band', defaultFill: '#FFFDF7' },
+      { id: 'band_bot', labelTr: 'Alt Kuşak', labelEn: 'bottom band', defaultFill: '#FFFDF7' },
+      { id: 'stars', labelTr: 'Yıldızlar', labelEn: 'stars', defaultFill: '#FFFDF7' },
+      { id: 'basket', labelTr: 'Sepet', labelEn: 'basket', defaultFill: '#FFFDF7' },
+      { id: 'flags', labelTr: 'Flama', labelEn: 'pennants', defaultFill: '#FFFDF7' },
+    ],
+  },
+  {
+    id: 'friendly_dragon',
+    trName: 'Sıcak Ejderha',
+    enName: 'Friendly Dragon',
+    ageMode: '5-7',
+    animType: 'fly',
+    pivotName: 'wing_flutter',
+    regions: [
+      { id: 'body', labelTr: 'Gövde', labelEn: 'body', defaultFill: '#FFFDF7' },
+      { id: 'belly', labelTr: 'Karın', labelEn: 'belly', defaultFill: '#FFFDF7' },
+      { id: 'wings', labelTr: 'Kanatlar', labelEn: 'wings', defaultFill: '#FFFDF7' },
+      { id: 'crest', labelTr: 'Sırt Tepeleri', labelEn: 'crest', defaultFill: '#FFFDF7' },
+      { id: 'tail_heart', labelTr: 'Kuyruk Kalbi', labelEn: 'tail heart', defaultFill: '#FFFDF7' },
+      { id: 'star_puff', labelTr: 'Yıldız Nefesi', labelEn: 'star puff', defaultFill: '#FFFDF7' },
+    ],
+  },
+  {
+    id: 'mushroom_cottage',
+    trName: 'Mantar Kulübesi',
+    enName: 'Mushroom Cottage',
+    ageMode: '5-7',
+    animType: 'sway',
+    pivotName: 'chimney_puff',
+    regions: [
+      { id: 'cap', labelTr: 'Mantar Şapkası', labelEn: 'mushroom cap', defaultFill: '#FFFDF7' },
+      { id: 'spots', labelTr: 'Şapka Benekleri', labelEn: 'cap spots', defaultFill: '#FFFDF7' },
+      { id: 'stem', labelTr: 'Kulübe Duvarı', labelEn: 'cottage wall', defaultFill: '#FFFDF7' },
+      { id: 'door', labelTr: 'Ahşap Kapı', labelEn: 'wooden door', defaultFill: '#FFFDF7' },
+      { id: 'window', labelTr: 'Pencere', labelEn: 'window', defaultFill: '#FFFDF7' },
+      { id: 'grass', labelTr: 'Çimen ve Çiçek', labelEn: 'grass', defaultFill: '#FFFDF7' },
+    ],
+  },
+]);
+
+/**
+ * Bobo Renk Önersin Sihirli Zarı: rastgele uyumlu renk + fırça çifti döndürür.
+ * @param {number} [seed]
+ */
+function pickBoboColorDiceRoll(seed) {
+  const idx =
+    typeof seed === 'number'
+      ? Math.abs(Math.floor(seed)) % BOBO_DICE_PALETTE.length
+      : Math.floor(Math.random() * BOBO_DICE_PALETTE.length);
+  const pick = BOBO_DICE_PALETTE[idx];
+  return {
+    ...pick,
+    cueTr: `Bobo öneriyor: ${pick.nameTr}!`,
+    cueEn: `Let us try ${pick.nameEn}!`,
+  };
+}
+
+function getFill(fills, regionId, fallback = '#FFFDF7') {
+  const val = fills?.[regionId];
+  if (!val) return fallback;
+  return typeof val === 'string' ? val : val.hex || fallback;
+}
+
+/**
+ * 12 organik boyama şablonundan birini 400×400 SVG olarak üretir.
+ * @param {string} templateId
+ * @param {{ fills?: Record<string, string | { hex: string }>, uid?: string }} [options]
+ */
+function renderColoringTemplateV2Svg(templateId, { fills = {}, uid = 'tpl2' } = {}) {
+  const tpl = COLORING_TEMPLATES_V2_12.find((t) => t.id === templateId) || COLORING_TEMPLATES_V2_12[0];
+  const u = `${uid}_${tpl.id}`;
+  const f = (r) => getFill(fills, r, '#FFFDF7');
+
+  let art = '';
+  switch (tpl.id) {
+    case 'elephant_balloon':
+      art = `
+        <path d="M274 202 C286 164 294 142 288 122" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+        <path data-region="balloon" d="M286 42 C250 42 234 72 246 102 C256 120 278 126 288 126 C298 126 320 118 328 96 C338 68 318 42 286 42 Z" fill="${f('balloon')}"/>
+        <path data-region="body" d="M108 262 C92 216 116 162 174 156 C228 152 268 186 276 232 C288 224 304 206 312 192 C324 206 314 238 286 254 C272 262 264 264 264 282 L264 334 C264 344 234 344 232 334 L228 296 C204 300 176 300 156 296 L152 334 C150 344 120 344 118 334 L116 286 C100 282 94 274 108 262 Z" fill="${f('body')}"/>
+        <path data-region="blanket" d="M150 170 C178 164 214 168 232 186 C228 224 198 242 152 236 C144 214 142 190 150 170 Z" fill="${f('blanket')}"/>
+        <g data-pivot="ear_flap" style="transform-origin: 212px 214px;">
+          <path data-region="ear" d="M206 172 C176 168 164 210 178 244 C190 270 226 266 236 236 C244 208 232 176 206 172 Z" fill="${f('ear')}"/>
+        </g>
+        <circle cx="252" cy="204" r="5" fill="#3D322C"/>
+        <path d="M266 226 Q278 234 288 222" fill="none" stroke="#3D322C" stroke-width="3.6"/>`;
+      break;
+
+    case 'flying_whale':
+      art = `
+        <path data-region="cloud" d="M62 308 C54 282 82 264 112 272 C132 248 180 250 198 276 C228 272 248 298 234 322 C220 338 82 340 62 308 Z" fill="${f('cloud')}"/>
+        <g data-pivot="tail_swish" style="transform-origin: 294px 206px;">
+          <path data-region="tail" d="M286 196 C318 184 344 152 358 142 C364 166 352 192 328 206 C352 218 364 242 350 262 C332 248 310 226 286 218 Z" fill="${f('tail')}"/>
+        </g>
+        <path data-region="body" d="M72 212 C74 134 144 96 220 110 C268 118 296 154 298 206 C272 238 222 252 162 252 C110 252 70 242 72 212 Z" fill="${f('body')}"/>
+        <path data-region="belly" d="M84 226 C128 214 196 214 248 228 C222 248 178 256 134 252 C104 248 88 238 84 226 Z" fill="${f('belly')}"/>
+        <circle cx="122" cy="184" r="5.5" fill="#3D322C"/>
+        <path d="M98 206 Q116 218 138 206" fill="none" stroke="#3D322C" stroke-width="3.6"/>
+        <path d="M168 102 C164 78 150 66 140 70 M176 100 C182 76 198 64 208 72" fill="none" stroke="#3D322C" stroke-width="3.6"/>`;
+      break;
+
+    case 'garden_butterfly':
+      art = `
+        <g data-pivot="wing_flutter" style="transform-origin: 200px 206px;">
+          <path data-region="wing_top" d="M188 182 C136 96 54 102 62 178 C68 214 128 226 184 214 Z M212 182 C264 96 346 102 338 178 C332 214 272 226 216 214 Z" fill="${f('wing_top')}"/>
+          <path data-region="wing_bot" d="M186 218 C126 220 82 254 98 298 C114 334 176 314 190 262 Z M214 218 C274 220 318 254 302 298 C286 334 224 314 210 262 Z" fill="${f('wing_bot')}"/>
+          <path data-region="spots" d="M108 162 C118 144 146 154 140 176 C132 192 100 182 108 162 Z M292 162 C282 144 254 154 260 176 C268 192 300 182 292 162 Z" fill="${f('spots')}"/>
+        </g>
+        <path data-region="body" d="M198 134 C216 134 218 164 214 214 C214 264 210 306 198 308 C186 306 182 264 184 214 C180 164 182 134 198 134 Z" fill="${f('body')}"/>
+        <path d="M190 136 C174 106 156 96 146 102 M208 136 C224 106 242 96 252 102" fill="none" stroke="#3D322C" stroke-width="3.6"/>
+        <circle cx="192" cy="156" r="3.8" fill="#3D322C"/>
+        <circle cx="206" cy="156" r="3.8" fill="#3D322C"/>`;
+      break;
+
+    case 'star_rocket':
+      art = `
+        <g data-pivot="flame_glow" style="transform-origin: 200px 294px;">
+          <path data-region="flame" d="M170 286 C164 318 184 344 200 356 C216 344 236 318 230 286 Z" fill="${f('flame')}"/>
+        </g>
+        <path data-region="fins" d="M142 224 C104 242 92 276 98 304 C122 292 142 284 154 282 Z M258 224 C296 242 308 276 302 304 C278 292 258 284 246 282 Z" fill="${f('fins')}"/>
+        <path data-region="hull" d="M150 138 C174 132 226 132 250 138 C266 190 264 246 246 288 C218 296 182 296 154 288 C136 246 134 190 150 138 Z" fill="${f('hull')}"/>
+        <path data-region="nose" d="M150 138 C162 94 182 62 200 46 C218 62 238 94 250 138 C222 146 178 146 150 138 Z" fill="${f('nose')}"/>
+        <path data-region="window" d="M200 166 C224 166 236 184 236 204 C236 226 220 242 200 242 C180 242 164 226 164 204 C164 184 176 166 200 166 Z" fill="${f('window')}"/>`;
+      break;
+
+    case 'happy_turtle':
+      art = `
+        <g data-pivot="flipper_paddle" style="transform-origin: 200px 266px;">
+          <path data-region="head" d="M276 210 C292 184 328 184 338 214 C346 238 320 262 282 258 Z M116 268 C94 286 96 318 124 316 C144 314 152 290 148 272 Z M246 270 C244 294 258 318 282 316 C302 314 298 282 276 268 Z" fill="${f('head')}"/>
+        </g>
+        <path data-region="shell" d="M88 264 C86 168 146 124 208 132 C266 138 300 192 292 264 C244 278 138 278 88 264 Z" fill="${f('shell')}"/>
+        <path data-region="patch" d="M148 228 C142 186 174 162 206 166 C236 170 250 202 236 232 C214 244 168 242 148 228 Z" fill="${f('patch')}"/>
+        <path data-region="flower" d="M196 116 C182 100 204 86 212 104 C228 96 236 118 216 124 C224 140 194 140 196 116 Z" fill="${f('flower')}"/>
+        <circle cx="316" cy="214" r="4.5" fill="#3D322C"/>
+        <path d="M304 234 Q316 244 328 232" fill="none" stroke="#3D322C" stroke-width="3.4"/>`;
+      break;
+
+    case 'flower_house':
+      art = `
+        <path data-region="leaves" d="M74 324 C56 280 96 254 134 278 C126 306 102 326 74 324 Z M326 324 C344 280 304 254 266 278 C274 306 298 326 326 324 Z" fill="${f('leaves')}"/>
+        <path data-region="wall" d="M124 196 C168 190 232 190 276 196 C284 246 286 292 276 334 C230 342 170 342 124 334 C114 292 116 246 124 196 Z" fill="${f('wall')}"/>
+        <path data-region="door" d="M174 336 L174 262 C174 238 226 238 226 262 L226 336 Z" fill="${f('door')}"/>
+        <g data-pivot="petal_sway" style="transform-origin: 200px 186px;">
+          <path data-region="roof" d="M84 196 C74 138 122 96 164 114 C178 68 224 68 236 114 C278 96 326 138 316 196 C268 214 132 214 84 196 Z" fill="${f('roof')}"/>
+        </g>
+        <circle cx="212" cy="296" r="4.5" fill="#3D322C"/>`;
+      break;
+
+    case 'rainbow_owl':
+      art = `
+        <path data-region="branch" d="M62 324 C144 308 256 308 338 328 C334 344 254 338 198 340 C138 342 74 344 62 324 Z" fill="${f('branch')}"/>
+        <g data-pivot="wing_flutter" style="transform-origin: 200px 214px;">
+          <path data-region="wing_l" d="M132 184 C88 202 82 256 114 288 C134 274 146 238 142 198 Z" fill="${f('wing_l')}"/>
+          <path data-region="wing_r" d="M268 184 C312 202 318 256 286 288 C266 274 254 238 258 198 Z" fill="${f('wing_r')}"/>
+        </g>
+        <path data-region="body" d="M132 126 C126 88 158 84 176 106 C192 98 208 98 224 106 C242 84 274 88 268 126 C284 176 284 258 254 304 C222 322 178 322 146 304 C116 258 116 176 132 126 Z" fill="${f('body')}"/>
+        <path data-region="belly" d="M158 216 C182 208 218 208 242 216 C250 258 236 296 200 302 C164 296 150 258 158 216 Z" fill="${f('belly')}"/>
+        <path data-region="scarf" d="M142 194 C178 212 222 212 258 194 C260 212 246 226 226 228 L234 256 L208 252 L204 226 C176 226 146 218 142 194 Z" fill="${f('scarf')}"/>
+        <circle cx="172" cy="154" r="18" fill="#FFFDF7"/>
+        <circle cx="228" cy="154" r="18" fill="#FFFDF7"/>
+        <circle cx="174" cy="154" r="6" fill="#3D322C"/>
+        <circle cx="226" cy="154" r="6" fill="#3D322C"/>
+        <path d="M192 168 L208 168 L200 182 Z" fill="#F2CC8F"/>`;
+      break;
+
+    case 'submarine_explorer':
+      art = `
+        <path data-region="periscope" d="M196 124 L196 78 C196 68 218 68 230 74 L230 92 L212 92 L212 124 Z" fill="${f('periscope')}"/>
+        <path data-region="tower" d="M160 166 C162 128 182 118 206 118 C228 118 244 130 246 166 Z" fill="${f('tower')}"/>
+        <g data-pivot="prop_spin" style="transform-origin: 76px 232px;">
+          <path data-region="propeller" d="M68 220 C44 196 42 226 62 232 C42 238 44 268 68 244 L92 244 L92 220 Z" fill="${f('propeller')}"/>
+        </g>
+        <path data-region="hull" d="M90 228 C92 168 158 152 226 156 C292 160 342 188 340 232 C338 276 286 298 218 298 C148 298 88 278 90 228 Z" fill="${f('hull')}"/>
+        <path data-region="stripe" d="M96 244 C158 256 264 256 334 244 C330 264 314 278 292 284 C236 292 162 292 114 278 C102 268 98 256 96 244 Z" fill="${f('stripe')}"/>
+        <path data-region="windows" d="M156 188 C174 188 182 200 182 214 C182 228 170 238 156 238 C142 238 130 228 130 214 C130 200 138 188 156 188 Z M222 188 C240 188 248 200 248 214 C248 228 236 238 222 238 C208 238 196 228 196 214 C196 200 204 188 222 188 Z M286 192 C300 192 308 202 308 214 C308 226 298 236 286 236 C272 236 264 226 264 214 C264 202 272 192 286 192 Z" fill="${f('windows')}"/>`;
+      break;
+
+    case 'meadow_fox':
+      art = `
+        <g data-pivot="tail_swish" style="transform-origin: 246px 282px;">
+          <path data-region="tail" d="M236 276 C278 264 328 220 330 182 C348 224 334 294 274 316 C252 322 236 306 236 276 Z" fill="${f('tail')}"/>
+          <path data-region="tail_tip" d="M306 218 C318 202 326 190 330 182 C340 206 338 228 326 246 C312 242 304 232 306 218 Z" fill="${f('tail_tip')}"/>
+        </g>
+        <path data-region="body" d="M144 214 C184 204 228 210 248 236 C260 268 256 308 242 332 L214 332 L210 296 L176 296 L172 332 L144 332 C132 304 130 250 144 214 Z" fill="${f('body')}"/>
+        <path data-region="scarf" d="M140 208 C172 224 212 224 242 208 C244 224 230 236 214 238 L220 264 L196 260 L194 236 C168 236 144 228 140 208 Z" fill="${f('scarf')}"/>
+        <path data-region="head" d="M126 146 C116 104 134 76 156 106 C178 96 206 96 228 106 C250 76 268 104 258 146 C264 186 228 216 192 216 C156 216 120 186 126 146 Z" fill="${f('head')}"/>
+        <path data-region="clover" d="M88 308 C72 292 94 276 102 294 C118 286 124 308 106 314 C112 330 86 330 88 308 Z" fill="${f('clover')}"/>
+        <circle cx="166" cy="158" r="5" fill="#3D322C"/>
+        <circle cx="218" cy="158" r="5" fill="#3D322C"/>
+        <path d="M186 178 Q192 186 198 178 Z" fill="#3D322C"/>`;
+      break;
+
+    case 'hot_air_balloon':
+      art = `
+        <path d="M168 252 L176 294 M232 252 L224 294" fill="none" stroke="#3D322C" stroke-width="3.4"/>
+        <g data-pivot="basket_sway" style="transform-origin: 200px 268px;">
+          <path data-region="basket" d="M166 294 C188 290 212 290 234 294 C232 326 226 346 200 348 C174 346 168 326 166 294 Z" fill="${f('basket')}"/>
+        </g>
+        <path data-region="band_top" d="M108 134 C118 76 158 48 200 48 C242 48 282 76 292 134 C244 122 156 122 108 134 Z" fill="${f('band_top')}"/>
+        <path data-region="band_mid" d="M108 134 C156 122 244 122 292 134 C296 168 286 196 272 214 C232 224 168 224 128 214 C114 196 104 168 108 134 Z" fill="${f('band_mid')}"/>
+        <path data-region="band_bot" d="M128 214 C168 224 232 224 272 214 C260 234 246 248 232 254 C210 258 190 258 168 254 C154 248 140 234 128 214 Z" fill="${f('band_bot')}"/>
+        <path data-region="stars" d="M196 152 Q200 138 204 152 Q218 156 204 160 Q200 174 196 160 Q182 156 196 152 Z M142 162 Q145 152 148 162 Q158 165 148 168 Q145 178 142 168 Q132 165 142 162 Z M252 162 Q255 152 258 162 Q268 165 258 168 Q255 178 252 168 Q242 165 252 162 Z" fill="${f('stars')}"/>
+        <path data-region="flags" d="M138 220 L156 240 L170 222 L188 242 L202 222 L220 242 L234 222 L252 240 L264 218" fill="${f('flags')}"/>`;
+      break;
+
+    case 'friendly_dragon':
+      art = `
+        <path data-region="crest" d="M134 114 C122 96 144 88 154 106 C158 88 180 90 178 112 C192 98 208 112 198 130 Z" fill="${f('crest')}"/>
+        <g data-pivot="wing_flutter" style="transform-origin: 186px 192px;">
+          <path data-region="wings" d="M158 184 C104 128 62 152 78 204 C92 224 128 222 156 206 Z" fill="${f('wings')}"/>
+        </g>
+        <path data-region="body" d="M126 276 C116 226 144 184 184 176 C174 134 202 98 244 104 C284 110 298 148 274 178 C252 198 244 218 248 258 C250 296 246 332 222 336 L196 336 L192 302 L162 302 L158 336 L132 336 C126 320 128 296 126 276 Z M126 278 C96 286 78 274 72 252 C86 254 106 258 128 252" fill="${f('body')}"/>
+        <path data-region="belly" d="M196 196 C224 196 240 228 236 272 C226 296 196 300 184 282 C178 248 182 214 196 196 Z" fill="${f('belly')}"/>
+        <path data-region="tail_heart" d="M72 250 C60 232 42 246 52 262 C62 272 72 276 72 276 C72 276 86 266 86 252 C86 240 76 238 72 250 Z" fill="${f('tail_heart')}"/>
+        <path data-region="star_puff" d="M312 132 Q318 112 324 132 Q344 138 324 144 Q318 164 312 144 Q292 138 312 132 Z" fill="${f('star_puff')}"/>
+        <circle cx="248" cy="136" r="5" fill="#3D322C"/>
+        <path d="M258 158 Q270 166 280 154" fill="none" stroke="#3D322C" stroke-width="3.4"/>`;
+      break;
+
+    case 'mushroom_cottage':
+    default:
+      art = `
+        <path data-region="grass" d="M58 328 C98 302 152 310 200 314 C248 310 302 302 342 328 C334 348 266 354 200 354 C134 354 66 348 58 328 Z" fill="${f('grass')}"/>
+        <path data-region="stem" d="M132 198 C176 192 224 192 268 198 C274 246 282 288 276 328 C230 336 170 336 124 328 C118 288 126 246 132 198 Z" fill="${f('stem')}"/>
+        <path data-region="door" d="M174 330 L174 256 C174 234 224 234 224 256 L224 330 Z" fill="${f('door')}"/>
+        <path data-region="window" d="M242 246 C256 246 264 256 264 268 C264 280 254 288 242 288 C230 288 222 280 222 268 C222 256 230 246 242 246 Z" fill="${f('window')}"/>
+        <g data-pivot="chimney_puff" style="transform-origin: 274px 104px;">
+          <path d="M266 128 L272 94 L294 98 L288 136 Z" fill="#F2CC8F"/>
+        </g>
+        <path data-region="cap" d="M68 202 C66 112 132 66 200 66 C268 66 334 112 332 202 C282 224 118 224 68 202 Z" fill="${f('cap')}"/>
+        <path data-region="spots" d="M126 134 C138 118 164 128 156 148 C146 164 116 152 126 134 Z M202 104 C216 92 238 106 230 124 C220 138 192 122 202 104 Z M264 148 C276 136 298 148 290 166 C280 178 254 164 264 148 Z" fill="${f('spots')}"/>`;
+      break;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="${tpl.trName} Boyama Şablonu" data-template-id="${tpl.id}" data-age-mode="${tpl.ageMode}" data-anim-type="${tpl.animType}">
+    <defs>
+      <filter id="${u}_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="noise"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+        <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+      </filter>
+    </defs>
+    <g filter="url(#${u}_paper)" stroke="#3D322C" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+      ${art}
+    </g>
+  </svg>`;
+}
+
+if (typeof window !== 'undefined') {
+  window.BDS_COLORING_V2_PACK09 = {
+    BOBO_DICE_PALETTE,
+    COLORING_TEMPLATES_V2_12,
+    pickBoboColorDiceRoll,
+    renderColoringTemplateV2Svg,
+  };
+}
+
+/**
+ * Boya · Duy · Söyle — Studio Drop Paket 09: Magic Loop 2.0 (Canlı Teraryum & Bakım Araçları)
+ * Dosya: src/assets-pack/studio-drops/09-magic-loop-teraryum/terrarium-v2-scenes.js
+ *
+ * Sanat İncili (ART_BIBLE.md) %100 uyumlu:
+ * - Organik cubic bezier eğrileri, #3D322C round-cap/join konturlar, <filter> kâğıt greni
+ * - 16:9 (1280×720) Gündüz ve Akşam Sakin Modu Teraryum sahneleri (sky | meadow | pond)
+ * - 3 bağımsız bakım aracı (Sihirli Sulama Kabı, Meyve Sepeti, Rüzgâr Çanı)
+ * - Bobo Renk Zarı + Duyusal Parçacık Buketi mikro widget SVG'leri
+ */
+
+const TERRARIUM_V2_VIEWBOX = Object.freeze({
+  width: 1280,
+  height: 720,
+});
+
+const TERRARIUM_V2_MODES = Object.freeze([
+  { id: 'day', trName: 'Güneşli Teraryum', enName: 'Sunny Terrarium' },
+  { id: 'twilight', trName: 'Akşam Sakin Teraryum', enName: 'Twilight Terrarium' },
+]);
+
+/**
+ * Legacy terrarium-config.js (800x500) ile %100 aynı bölge mantığında
+ * 16:9 (1280x720) ölçeklenmiş 12 yaşam slotu.
+ */
+const TERRARIUM_V2_ZONES = Object.freeze({
+  sky: {
+    id: 'sky',
+    trName: 'Gökyüzü',
+    enName: 'Sunny Sky',
+    allowedAnimTypes: ['fly', 'float'],
+    slots: [
+      { id: 'sky_1', x: 245, y: 158, xPct: 19.1, yPct: 21.9, scale: 0.34 },
+      { id: 'sky_2', x: 540, y: 132, xPct: 42.2, yPct: 18.3, scale: 0.36 },
+      { id: 'sky_3', x: 830, y: 168, xPct: 64.8, yPct: 23.3, scale: 0.33 },
+      { id: 'sky_4', x: 1060, y: 205, xPct: 82.8, yPct: 28.5, scale: 0.31 },
+    ],
+  },
+  meadow: {
+    id: 'meadow',
+    trName: 'Çayır ve Patika',
+    enName: 'Meadow & Path',
+    allowedAnimTypes: ['hop', 'sway'],
+    slots: [
+      { id: 'meadow_1', x: 225, y: 458, xPct: 17.6, yPct: 63.6, scale: 0.36 },
+      { id: 'meadow_2', x: 455, y: 486, xPct: 35.5, yPct: 67.5, scale: 0.37 },
+      { id: 'meadow_3', x: 695, y: 432, xPct: 54.3, yPct: 60.0, scale: 0.34 },
+      { id: 'meadow_4', x: 968, y: 456, xPct: 75.6, yPct: 63.3, scale: 0.35 },
+      { id: 'meadow_5', x: 328, y: 586, xPct: 25.6, yPct: 81.4, scale: 0.35 },
+    ],
+  },
+  pond: {
+    id: 'pond',
+    trName: 'Sihirli Gölet',
+    enName: 'Magic Pond',
+    allowedAnimTypes: ['swim'],
+    slots: [
+      { id: 'pond_1', x: 778, y: 598, xPct: 60.8, yPct: 83.1, scale: 0.33 },
+      { id: 'pond_2', x: 962, y: 616, xPct: 75.2, yPct: 85.6, scale: 0.34 },
+      { id: 'pond_3', x: 874, y: 552, xPct: 68.3, yPct: 76.7, scale: 0.30 },
+    ],
+  },
+});
+
+const CARE_PROPS_3 = Object.freeze([
+  {
+    id: 'watering_can',
+    trName: 'Sihirli Sulama Kabı',
+    enName: 'Magic Watering Can',
+    reactionType: 'water_bloom',
+    targetZones: ['meadow'],
+    xPct: 12,
+    yPct: 82,
+    wordEn: 'water',
+    wordTr: 'sulamak',
+  },
+  {
+    id: 'fruit_basket',
+    trName: 'Meyve Sepeti',
+    enName: 'Fruit Basket',
+    reactionType: 'feed_bounce',
+    targetZones: ['meadow', 'pond', 'sky'],
+    xPct: 43,
+    yPct: 86,
+    wordEn: 'fruit',
+    wordTr: 'meyve',
+  },
+  {
+    id: 'wind_chime',
+    trName: 'Rüzgâr Çanı',
+    enName: 'Wind Chime',
+    reactionType: 'chime_dance',
+    targetZones: ['sky', 'meadow', 'pond'],
+    xPct: 87,
+    yPct: 26,
+    wordEn: 'music',
+    wordTr: 'müzik',
+  },
+]);
+
+function paperFilter(uid) {
+  return `<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.045 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>`;
+}
+
+/**
+ * 16:9 (1280×720) Canlı Teraryum 2.0 sahnesi üretir.
+ * @param {'day' | 'twilight'} [mode]
+ * @param {{ animated?: boolean, showSlotGuides?: boolean, uid?: string }} [options]
+ */
+function renderTerrariumV2Svg(mode = 'day', { animated = true, showSlotGuides = false, uid = 'tv2' } = {}) {
+  const isNight = mode === 'twilight';
+  const u = `${uid}_${mode}`;
+
+  const skyTop = isNight ? '#7E6BA8' : '#78B5D1';
+  const skyMid = isNight ? '#9C87C2' : '#B9DFEC';
+  const skyBot = isNight ? '#D9CBE4' : '#FFF8E8';
+  const hillFar = isNight ? '#6B8B83' : '#9DC7A9';
+  const hillMid = isNight ? '#5C8574' : '#81B29A';
+  const hillNear = isNight ? '#4F7768' : '#6FA489';
+  const pathCol = isNight ? '#E7DAC6' : '#F6E7CE';
+  const pondTop = isNight ? '#5E88A8' : '#7EC0D8';
+  const pondBot = isNight ? '#456A87' : '#5E9EBA';
+
+  const animCss = animated
+    ? `<style>
+      .${u}_cloud { animation: ${u}_drift 22s ease-in-out infinite alternate; }
+      .${u}_glow { animation: ${u}_pulse 5.2s ease-in-out infinite; }
+      .${u}_ripple { animation: ${u}_wave 4.8s ease-in-out infinite; transform-origin: 880px 596px; }
+      @keyframes ${u}_drift { from { transform: translateX(-14px); } to { transform: translateX(16px); } }
+      @keyframes ${u}_pulse { 0%,100% { opacity: 0.62; } 50% { opacity: 0.98; } }
+      @keyframes ${u}_wave { 0%,100% { transform: scaleX(0.98); opacity: 0.55; } 50% { transform: scaleX(1.03); opacity: 0.85; } }
+      @media (prefers-reduced-motion: reduce) { .${u}_cloud, .${u}_glow, .${u}_ripple { animation: none; } }
+    </style>`
+    : '';
+
+  const slotGuides = showSlotGuides
+    ? `<g data-layer="slot-guides" opacity="0.72">
+        ${Object.values(TERRARIUM_V2_ZONES)
+          .flatMap((z) =>
+            z.slots.map(
+              (s) =>
+                `<g data-slot-id="${s.id}" data-zone="${z.id}">
+                  <circle cx="${s.x}" cy="${s.y}" r="26" fill="#FFFDF7" fill-opacity="0.38" stroke="#3D322C" stroke-width="2" stroke-dasharray="5 5"/>
+                  <circle cx="${s.x}" cy="${s.y}" r="4" fill="#E07A5F"/>
+                </g>`,
+            ),
+          )
+          .join('')}
+      </g>`
+    : '';
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="${isNight ? 'Akşam Sakin Teraryum' : 'Güneşli Canlı Teraryum'}">
+    <defs>
+      ${paperFilter(u)}
+      <linearGradient id="${u}_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${skyTop}"/>
+        <stop offset="56%" stop-color="${skyMid}"/>
+        <stop offset="100%" stop-color="${skyBot}"/>
+      </linearGradient>
+      <radialGradient id="${u}_celestial" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFF5C8" stop-opacity="0.95"/>
+        <stop offset="55%" stop-color="#F2CC8F" stop-opacity="0.5"/>
+        <stop offset="100%" stop-color="#F2CC8F" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="${u}_pond" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${pondTop}"/>
+        <stop offset="100%" stop-color="${pondBot}"/>
+      </linearGradient>
+      <linearGradient id="${u}_trunk" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#B07A56"/>
+        <stop offset="100%" stop-color="#8C5B3C"/>
+      </linearGradient>
+    </defs>
+    ${animCss}
+
+    <!-- Sky backdrop -->
+    <rect width="1280" height="720" fill="url(#${u}_sky)" filter="url(#${u}_paper)"/>
+
+    <!-- Sun or Moon -->
+    <g data-zone="sky" class="${u}_glow">
+      <circle cx="${isNight ? 1055 : 196}" cy="${isNight ? 132 : 128}" r="112" fill="url(#${u}_celestial)"/>
+      ${
+        isNight
+          ? `<path d="M1070 84 C1034 90 1014 128 1028 164 C1042 194 1082 204 1110 184 C1078 184 1056 164 1056 132 C1056 112 1062 96 1070 84 Z" fill="#FFF4C8" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`
+          : `<path d="M196 76 C226 76 248 98 248 128 C248 158 226 180 196 180 C166 180 144 158 144 128 C144 98 166 76 196 76 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`
+      }
+    </g>
+
+    <!-- Soft drifting storybook clouds -->
+    <g class="${u}_cloud" opacity="${isNight ? '0.52' : '0.92'}">
+      <path d="M312 142 C304 114 334 96 364 104 C382 82 426 84 440 110 C468 108 486 132 474 154 C464 168 336 170 318 158 C312 154 310 148 312 142 Z" fill="${isNight ? '#EAE0F2' : '#FFFDF7'}" stroke="#3D322C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M726 118 C720 94 748 78 776 86 C794 64 838 66 854 90 C882 88 900 112 888 132 C878 146 750 148 732 136 C726 132 724 124 726 118 Z" fill="${isNight ? '#EAE0F2' : '#FFFDF7'}" stroke="#3D322C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    ${
+      isNight
+        ? `<g class="${u}_glow" fill="#FFF4C8">
+            <path d="M242 96 Q246 84 250 96 Q262 100 250 104 Q246 116 242 104 Q230 100 242 96 Z"/>
+            <path d="M518 74 Q521 65 524 74 Q533 77 524 80 Q521 89 518 80 Q509 77 518 74 Z"/>
+            <path d="M920 156 Q923 148 926 156 Q934 159 926 162 Q923 170 920 162 Q912 159 920 156 Z"/>
+            <path d="M134 198 Q137 190 140 198 Q148 201 140 204 Q137 212 134 204 Q126 201 134 198 Z"/>
+          </g>`
+        : ''
+    }
+
+    <!-- Distant rolling storybook hills -->
+    <path d="M-20 412 C180 318 390 330 610 388 C840 442 1050 326 1300 378 L1300 720 L-20 720 Z" fill="${hillFar}" stroke="#3D322C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Midground meadow -->
+    <path data-zone="meadow" d="M-20 468 C210 398 460 418 708 468 C928 512 1110 422 1300 458 L1300 720 L-20 720 Z" fill="${hillMid}" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Storybook tree framing right-back (Wind chime perch) -->
+    <g id="${u}_tree">
+      <path d="M1126 462 C1132 374 1144 294 1140 218 C1154 218 1172 222 1184 222 C1176 306 1188 388 1204 466 Z" fill="url(#${u}_trunk)" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Hanging branch for wind chime -->
+      <path d="M1142 262 C1086 246 1044 236 1004 244 C1048 256 1094 268 1142 284 Z" fill="url(#${u}_trunk)" stroke="#3D322C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Lush leafy crown -->
+      <path d="M1044 224 C1022 162 1068 106 1134 112 C1172 82 1244 96 1266 146 C1304 176 1296 244 1246 266 C1198 286 1068 278 1044 224 Z" fill="${isNight ? '#5C8A78' : '#70A88B'}" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M1088 186 C1094 152 1138 134 1176 146 C1214 140 1246 172 1236 206" fill="none" stroke="${isNight ? '#81B29A' : '#A9D4B8'}" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+    </g>
+
+    <!-- Foreground gentle meadow & warm pebble path -->
+    <path d="M-20 554 C240 500 500 526 730 564 C968 602 1138 548 1300 572 L1300 720 L-20 720 Z" fill="${hillNear}" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M88 720 C156 640 242 588 362 562 C474 538 552 518 632 478 C674 456 710 462 728 482 C666 534 558 584 446 624 C346 660 278 690 244 720 Z" fill="${pathCol}" stroke="#3D322C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Magic Pond (Sihirli Gölet) -->
+    <g data-zone="pond">
+      <path d="M642 604 C644 542 752 514 888 522 C1022 530 1136 566 1126 624 C1116 682 992 706 854 700 C724 694 640 660 642 604 Z" fill="url(#${u}_pond)" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="${u}_ripple" d="M744 584 C796 572 864 574 918 584 M826 632 C886 622 962 626 1018 638" fill="none" stroke="#FFFDF7" stroke-width="3.2" stroke-linecap="round" opacity="0.65"/>
+      <!-- Organic lily pads -->
+      <path d="M708 622 C692 608 712 588 742 592 C768 596 778 616 762 628 C744 640 722 634 728 622 L718 616 Z" fill="#81B29A" stroke="#3D322C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M1018 584 C1004 572 1022 556 1048 560 C1070 564 1078 580 1064 590 C1050 600 1032 594 1036 584 Z" fill="#81B29A" stroke="#3D322C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Tiny lotus blossom -->
+      <path d="M736 592 C730 578 738 568 746 578 C752 566 762 574 756 592 Z" fill="#E89A84" stroke="#3D322C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Meadow wildflowers & warm pebbles -->
+    <g stroke="#3D322C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M142 592 C140 570 144 556 148 544" fill="none"/>
+      <path d="M148 544 C138 534 156 524 158 538 C170 532 172 548 156 550 C162 560 144 562 148 544 Z" fill="#F2CC8F"/>
+      <path d="M518 634 C516 614 522 600 526 588" fill="none"/>
+      <path d="M526 588 C516 578 534 570 536 582 C548 576 550 592 534 594 C540 604 522 604 526 588 Z" fill="#E07A5F"/>
+      <path d="M1176 626 C1174 606 1180 592 1184 580" fill="none"/>
+      <path d="M1184 580 C1174 570 1192 562 1194 574 C1206 568 1208 584 1192 586 C1198 596 1180 596 1184 580 Z" fill="#B8A1D9"/>
+    </g>
+
+    ${
+      isNight
+        ? `<g class="${u}_glow">
+            <circle cx="290" cy="492" r="14" fill="url(#${u}_celestial)"/>
+            <circle cx="290" cy="492" r="3.5" fill="#FFF4C8"/>
+            <circle cx="628" cy="442" r="16" fill="url(#${u}_celestial)"/>
+            <circle cx="628" cy="442" r="3.8" fill="#FFF4C8"/>
+            <circle cx="1018" cy="412" r="14" fill="url(#${u}_celestial)"/>
+            <circle cx="1018" cy="412" r="3.4" fill="#FFF4C8"/>
+          </g>`
+        : ''
+    }
+
+    ${slotGuides}
+  </svg>`;
+}
+
+/**
+ * 3 Teraryum Bakım Aracı SVG üretir (viewBox 0 0 240 240).
+ * @param {'watering_can' | 'fruit_basket' | 'wind_chime'} propId
+ * @param {{ uid?: string }} [options]
+ */
+function renderCarePropSvg(propId, { uid = 'care' } = {}) {
+  const u = `${uid}_${propId}`;
+  let body = '';
+  let aria = 'Teraryum Bakım Aracı';
+
+  if (propId === 'watering_can') {
+    aria = 'Sihirli Sulama Kabı';
+    body = `
+      <defs>
+        ${paperFilter(u)}
+        <linearGradient id="${u}_body" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#EE9478"/>
+          <stop offset="100%" stop-color="#D46A4F"/>
+        </linearGradient>
+      </defs>
+      <g filter="url(#${u}_paper)" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Rear handle -->
+        <path d="M84 96 C46 92 38 156 76 168" fill="none" stroke-width="8" stroke="#3D322C"/>
+        <path d="M84 96 C46 92 38 156 76 168" fill="none" stroke-width="4" stroke="#F2CC8F"/>
+        <!-- Spout -->
+        <path d="M150 144 C178 128 194 106 206 90 L216 102 C198 126 180 150 152 166 Z" fill="url(#${u}_body)"/>
+        <!-- Rose sprinkler head -->
+        <path d="M202 82 C214 74 226 88 220 102 C212 110 198 96 202 82 Z" fill="#F2CC8F"/>
+        <!-- Main rounded pitcher body -->
+        <path d="M80 94 C104 86 138 86 154 94 C162 128 164 164 152 186 C132 196 98 196 78 186 C68 164 72 126 80 94 Z" fill="url(#${u}_body)"/>
+        <!-- Top rim & flower crest -->
+        <path d="M82 94 C104 104 134 104 152 94 C140 84 94 84 82 94 Z" fill="#FFFDF7"/>
+        <path d="M116 128 C108 118 124 112 124 124 C134 120 136 134 124 136 C128 146 112 146 116 128 Z" fill="#F2CC8F" stroke-width="2.4"/>
+        <!-- Water droplets -->
+        <path d="M222 118 C226 126 226 134 220 134 C214 134 216 126 222 118 Z" fill="#6BA3BE" stroke-width="2.4"/>
+        <path d="M206 136 C210 144 210 152 204 152 C198 152 200 144 206 136 Z" fill="#6BA3BE" stroke-width="2.4"/>
+      </g>`;
+  } else if (propId === 'fruit_basket') {
+    aria = 'Meyve Sepeti';
+    body = `
+      <defs>
+        ${paperFilter(u)}
+        <linearGradient id="${u}_basket" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#F2CC8F"/>
+          <stop offset="100%" stop-color="#D4A362"/>
+        </linearGradient>
+      </defs>
+      <g filter="url(#${u}_paper)" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Arched handle -->
+        <path d="M62 118 C64 46 176 46 178 118" fill="none" stroke-width="9" stroke="#3D322C"/>
+        <path d="M62 118 C64 46 176 46 178 118" fill="none" stroke-width="4.5" stroke="#D4A362"/>
+        <!-- Fruits peeking out -->
+        <path d="M82 116 C70 94 90 76 108 86 C122 80 132 102 118 120 Z" fill="#E07A5F"/>
+        <path d="M124 114 C122 86 144 74 156 90 C170 94 166 116 146 122 Z" fill="#81B29A"/>
+        <path d="M104 122 C96 100 120 92 132 104 C144 100 148 118 132 126 Z" fill="#F2CC8F"/>
+        <!-- Leaf -->
+        <path d="M108 84 C114 70 128 70 124 84 C118 88 112 88 108 84 Z" fill="#81B29A" stroke-width="2.6"/>
+        <!-- Woven basket body -->
+        <path d="M46 118 C82 112 158 112 194 118 C186 162 168 190 120 192 C72 190 54 162 46 118 Z" fill="url(#${u}_basket)"/>
+        <path d="M56 142 C96 148 144 148 184 142 M66 168 C98 174 142 174 174 168" fill="none" stroke-width="2.6" opacity="0.65"/>
+        <path d="M88 118 L94 188 M120 116 L120 192 M152 118 L146 188" fill="none" stroke-width="2.4" opacity="0.55"/>
+      </g>`;
+  } else {
+    aria = 'Rüzgâr Çanı';
+    body = `
+      <defs>
+        ${paperFilter(u)}
+        <linearGradient id="${u}_hoop" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#E6B87A"/>
+          <stop offset="100%" stop-color="#C89353"/>
+        </linearGradient>
+      </defs>
+      <g filter="url(#${u}_paper)" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Hanging loop -->
+        <path d="M120 26 C106 38 106 54 120 62 C134 54 134 38 120 26 Z" fill="none"/>
+        <path d="M120 62 L78 86 M120 62 L162 86 M120 62 L120 82" fill="none" stroke-width="2.6"/>
+        <!-- Wooden ring -->
+        <path d="M62 86 C86 74 154 74 178 86 C178 100 154 108 120 108 C86 108 62 100 62 86 Z" fill="url(#${u}_hoop)"/>
+        <!-- Chime strings -->
+        <path d="M82 104 L82 152 M106 108 L106 176 M134 108 L134 166 M158 104 L158 144" fill="none" stroke-width="2.4"/>
+        <!-- Ceramic bells & stars -->
+        <path d="M74 152 C74 138 90 138 90 152 L94 172 L70 172 Z" fill="#6BA3BE"/>
+        <path d="M98 176 C98 162 114 162 114 176 L118 202 L94 202 Z" fill="#E07A5F"/>
+        <path d="M126 166 C126 152 142 152 142 166 L146 190 L122 190 Z" fill="#81B29A"/>
+        <path d="M158 140 Q162 128 166 140 Q178 144 166 148 Q162 160 158 148 Q146 144 158 140 Z" fill="#F2CC8F"/>
+      </g>`;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="${aria}">${body}</svg>`;
+}
+
+/**
+ * Bobo Renk Zarı mikro widget SVG (240×240).
+ * @param {{ uid?: string }} [options]
+ */
+function renderColorDiceSvg({ uid = 'dice' } = {}) {
+  const u = `${uid}_color`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Bobo Renk Zarı">
+    <defs>
+      ${paperFilter(u)}
+      <linearGradient id="${u}_top" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FFFDF7"/>
+        <stop offset="100%" stop-color="#F6E9D2"/>
+      </linearGradient>
+      <linearGradient id="${u}_left" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F4E2C6"/>
+        <stop offset="100%" stop-color="#E5CBA6"/>
+      </linearGradient>
+      <linearGradient id="${u}_right" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#E9D3B4"/>
+        <stop offset="100%" stop-color="#D4B58D"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${u}_paper)" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Sparkles around dice -->
+      <path d="M44 64 Q48 52 52 64 Q64 68 52 72 Q48 84 44 72 Q32 68 44 64 Z" fill="#F2CC8F" stroke-width="2.4"/>
+      <path d="M192 54 Q195 44 198 54 Q208 57 198 60 Q195 70 192 60 Q182 57 192 54 Z" fill="#B8A1D9" stroke-width="2.4"/>
+      <!-- Soft isometric wooden cube -->
+      <path d="M120 46 C148 56 176 70 192 86 C172 104 146 118 120 128 C94 118 68 104 48 86 C64 70 92 56 120 46 Z" fill="url(#${u}_top)"/>
+      <path d="M48 86 C72 104 96 118 120 128 C120 156 120 182 118 202 C90 192 64 176 50 156 C46 134 46 108 48 86 Z" fill="url(#${u}_left)"/>
+      <path d="M120 128 C144 118 168 104 192 86 C194 108 194 134 190 156 C176 176 150 192 118 202 C120 182 120 156 120 128 Z" fill="url(#${u}_right)"/>
+      <!-- Painterly color pips -->
+      <path d="M114 78 C122 72 134 78 130 88 C124 96 108 90 114 78 Z" fill="#E07A5F" stroke-width="2.6"/>
+      <path d="M72 122 C80 116 90 124 86 134 C80 142 66 134 72 122 Z" fill="#6BA3BE" stroke-width="2.6"/>
+      <path d="M90 158 C98 152 108 160 104 170 C98 178 84 170 90 158 Z" fill="#81B29A" stroke-width="2.6"/>
+      <path d="M142 138 C150 132 160 140 156 150 C150 158 136 150 142 138 Z" fill="#F2CC8F" stroke-width="2.6"/>
+      <path d="M164 118 C172 112 180 120 176 130 C170 136 158 128 164 118 Z" fill="#B8A1D9" stroke-width="2.6"/>
+      <path d="M156 164 C164 158 174 166 170 176 C164 182 150 174 156 164 Z" fill="#E07A5F" stroke-width="2.6"/>
+    </g>
+  </svg>`;
+}
+
+/**
+ * Duyusal Parçacık Buketi SVG (240×240) — dokunma anında uçuşacak organik şekiller.
+ * @param {{ uid?: string }} [options]
+ */
+function renderSensoryParticlesSvg({ uid = 'part' } = {}) {
+  const u = `${uid}_sensory`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Duyusal Parçacık Buketi">
+    <defs>${paperFilter(u)}</defs>
+    <g filter="url(#${u}_paper)" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Heart -->
+      <path d="M74 96 C62 76 36 82 42 104 C48 124 74 138 74 138 C74 138 100 124 106 104 C112 82 86 76 74 96 Z" fill="#E07A5F"/>
+      <!-- Star -->
+      <path d="M156 54 Q166 84 196 92 Q166 100 156 130 Q146 100 116 92 Q146 84 156 54 Z" fill="#F2CC8F"/>
+      <!-- Water drop -->
+      <path d="M168 144 C184 168 188 192 168 196 C148 192 152 168 168 144 Z" fill="#6BA3BE"/>
+      <!-- Sprout leaf -->
+      <path d="M68 194 C64 168 88 152 114 158 C110 184 90 198 68 194 Z" fill="#81B29A"/>
+      <path d="M74 190 C88 178 98 170 108 162" fill="none" stroke-width="2.4"/>
+      <!-- Tiny sparkle dot -->
+      <path d="M124 148 Q128 138 132 148 Q142 152 132 156 Q128 166 124 156 Q114 152 124 148 Z" fill="#B8A1D9" stroke-width="2.4"/>
+    </g>
+  </svg>`;
+}
+
+if (typeof window !== 'undefined') {
+  window.BDS_TERRARIUM_V2_PACK09 = {
+    TERRARIUM_V2_VIEWBOX,
+    TERRARIUM_V2_MODES,
+    TERRARIUM_V2_ZONES,
+    CARE_PROPS_3,
+    renderTerrariumV2Svg,
+    renderCarePropSvg,
+    renderColorDiceSvg,
+    renderSensoryParticlesSvg,
+  };
+}
+
+})();
+// ---- 10-duygu-sofra-ve-ikonografi (emotion-weather-and-dinner.js, storybook-ui-icons.js) ----
+(function(){'use strict';
+/**
+ * Boya · Duy · Söyle — Studio Drop Paket 10: Duygu Hava Durumu & Akşam Sofrası Kart Çerçeveleri
+ * Dosya: src/assets-pack/studio-drops/10-duygu-sofra-ve-ikonografi/emotion-weather-and-dinner.js
+ *
+ * Sanat İncili %100 uyumlu:
+ * - 6 Duygu Hava Durumu Madalyonu (320×320 SVG): mutlu, uzgun, kizgin, korkmus, heyecanli, sakin
+ *   (`emotion-regulation-engine.js` EMOTION_COMPASS kimlikleriyle birebir eşleşir)
+ * - 5 Akşam Sofrası Resimli Kart Çerçevesi (600×380 SVG): hayal, iyilik, doga, merak, cesaret
+ *   (`dinner-cards-30.js` içindeki 30 değerin tamamını `resolveDinnerThemeByValueId` ile eşler)
+ */
+
+const EMOTION_WEATHER_6 = Object.freeze([
+  {
+    id: 'mutlu',
+    weatherSlug: 'mutlu_sun',
+    trName: 'Mutlu Güneş',
+    enName: 'Happy Sun',
+    compassId: 'mutlu',
+    toolId: 'celebrate',
+    boboPose: 'happy_jump',
+    accentHex: '#F2CC8F',
+  },
+  {
+    id: 'uzgun',
+    weatherSlug: 'uzgun_cloud',
+    trName: 'Üzgün Bulut',
+    enName: 'Gentle Rain Cloud',
+    compassId: 'uzgun',
+    toolId: 'breath_balloon',
+    boboPose: 'gentle_help',
+    accentHex: '#6BA3BE',
+  },
+  {
+    id: 'kizgin',
+    weatherSlug: 'kizgin_volcano',
+    trName: 'Kızgın Minik Volkan',
+    enName: 'Little Steam Volcano',
+    compassId: 'kizgin',
+    toolId: 'scribble_rainbow',
+    boboPose: 'gentle_help',
+    accentHex: '#E07A5F',
+  },
+  {
+    id: 'korkmus',
+    weatherSlug: 'korkmus_mist',
+    trName: 'Çekingen Sisli Orman',
+    enName: 'Lantern in the Mist',
+    compassId: 'korkmus',
+    toolId: 'breath_balloon',
+    boboPose: 'gentle_help',
+    accentHex: '#B8A1D9',
+  },
+  {
+    id: 'heyecanli',
+    weatherSlug: 'heyecanli_star',
+    trName: 'Heyecanlı Kayan Yıldız',
+    enName: 'Sparkling Shooting Star',
+    compassId: 'heyecanli',
+    toolId: 'breath_balloon',
+    boboPose: 'surprised',
+    accentHex: '#E89A84',
+  },
+  {
+    id: 'sakin',
+    weatherSlug: 'sakin_pond',
+    trName: 'Sakin Gölet',
+    enName: 'Calm Lily Pond',
+    compassId: 'sakin',
+    toolId: 'kindness_tree',
+    boboPose: 'calm_smile',
+    accentHex: '#81B29A',
+  },
+]);
+
+const DINNER_THEMES_5 = Object.freeze([
+  {
+    id: 'iyilik',
+    trName: 'İyilik & Paylaşma',
+    enName: 'Kindness & Sharing',
+    accentHex: '#E07A5F',
+    valueIds: ['paylasma', 'yardimseverlik', 'nezaket', 'empati', 'sevgi', 'comertlik', 'dostluk', 'aile_bagi', 'misafirperverlik', 'sukran'],
+  },
+  {
+    id: 'doga',
+    trName: 'Doğa & Canlılar',
+    enName: 'Nature & Animals',
+    accentHex: '#81B29A',
+    valueIds: ['doga_sevgisi', 'hayvan_sevgisi', 'tasarruf', 'temizlik', 'sorumluluk'],
+  },
+  {
+    id: 'merak',
+    trName: 'Merak & Keşif',
+    enName: 'Curiosity & Discovery',
+    accentHex: '#6BA3BE',
+    valueIds: ['merak', 'dinleme', 'saygi', 'is_birligi', 'adalet'],
+  },
+  {
+    id: 'cesaret',
+    trName: 'Cesaret & Sakinlik',
+    enName: 'Courage & Calm',
+    accentHex: '#F2CC8F',
+    valueIds: ['cesaret', 'durustluk', 'sabir', 'azim', 'oz_denetim', 'guven', 'oz_saygi'],
+  },
+  {
+    id: 'hayal',
+    trName: 'Hayal & Masal',
+    enName: 'Imagination & Dreams',
+    accentHex: '#B8A1D9',
+    valueIds: ['hayal_gucu', 'neseli_olma', 'huzur'],
+  },
+]);
+
+/**
+ * `dinner-cards-30.js` içindeki herhangi bir `valueId` değerini 5 kart temasından birine eşler.
+ * @param {string} valueId
+ */
+function resolveDinnerThemeByValueId(valueId) {
+  const key = String(valueId || '').toLowerCase();
+  return DINNER_THEMES_5.find((t) => t.valueIds.includes(key)) || DINNER_THEMES_5[0];
+}
+
+function paperFilter(uid) {
+  return `<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>`;
+}
+
+/**
+ * 6 Duygu Hava Durumu Madalyonundan birini 320×320 SVG olarak üretir.
+ * @param {'mutlu' | 'uzgun' | 'kizgin' | 'korkmus' | 'heyecanli' | 'sakin'} emotionId
+ * @param {{ uid?: string }} [options]
+ */
+function renderEmotionWeatherSvg(emotionId, { uid = 'emw' } = {}) {
+  const meta = EMOTION_WEATHER_6.find((e) => e.id === emotionId) || EMOTION_WEATHER_6[0];
+  const u = `${uid}_${meta.id}`;
+  let scene = '';
+
+  switch (meta.id) {
+    case 'mutlu':
+      scene = `
+        <radialGradient id="${u}_bg" cx="50%" cy="45%" r="58%">
+          <stop offset="0%" stop-color="#FFF9DF"/>
+          <stop offset="100%" stop-color="#F8DFB1"/>
+        </radialGradient>
+        <g>
+          <path d="M160 28 C236 28 292 84 292 160 C292 236 236 292 160 292 C84 292 28 236 28 160 C28 84 84 28 160 28 Z" fill="url(#${u}_bg)" stroke="#3D322C" stroke-width="4.2"/>
+          <!-- Sun rays -->
+          <g stroke="#E07A5F" stroke-width="5.5" stroke-linecap="round">
+            <path d="M160 56 L160 76 M160 244 L160 264 M56 160 L76 160 M244 160 L264 160 M86 86 L102 102 M218 218 L234 234 M234 86 L218 102 M102 218 L86 234"/>
+          </g>
+          <!-- Smiling warm sun -->
+          <path d="M160 94 C198 94 226 122 226 160 C226 198 198 226 160 226 C122 226 94 198 94 160 C94 122 122 94 160 94 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="4.2"/>
+          <path d="M132 152 Q140 142 148 152 M172 152 Q180 142 188 152" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+          <path d="M142 174 Q160 192 178 174" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="122" cy="170" rx="10" ry="6" fill="#E07A5F" opacity="0.4"/>
+          <ellipse cx="198" cy="170" rx="10" ry="6" fill="#E07A5F" opacity="0.4"/>
+        </g>`;
+      break;
+
+    case 'uzgun':
+      scene = `
+        <linearGradient id="${u}_bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#D7EBF4"/>
+          <stop offset="100%" stop-color="#EEF6FA"/>
+        </linearGradient>
+        <g>
+          <path d="M160 28 C236 28 292 84 292 160 C292 236 236 292 160 292 C84 292 28 236 28 160 C28 84 84 28 160 28 Z" fill="url(#${u}_bg)" stroke="#3D322C" stroke-width="4.2"/>
+          <!-- Tiny comforting rainbow peeking behind cloud -->
+          <path d="M174 114 C196 86 238 92 248 124" fill="none" stroke="#F2CC8F" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
+          <path d="M184 118 C202 98 232 102 240 126" fill="none" stroke="#81B29A" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+          <!-- Soft storybook rain cloud -->
+          <path d="M84 176 C70 150 96 122 126 126 C142 94 192 94 208 124 C242 122 258 154 242 180 C226 196 102 198 84 176 Z" fill="#9AC5DA" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+          <!-- Gentle compassionate face -->
+          <circle cx="140" cy="152" r="4.5" fill="#3D322C"/>
+          <circle cx="182" cy="152" r="4.5" fill="#3D322C"/>
+          <path d="M148 172 Q161 164 174 172" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+          <!-- Soft rain droplets -->
+          <path d="M118 208 C124 220 124 232 116 234 C108 232 110 220 118 208 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="2.8"/>
+          <path d="M160 218 C166 232 166 244 158 246 C150 244 152 232 160 218 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="2.8"/>
+          <path d="M202 208 C208 220 208 232 200 234 C192 232 194 220 202 208 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="2.8"/>
+        </g>`;
+      break;
+
+    case 'kizgin':
+      scene = `
+        <linearGradient id="${u}_bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FCE8DF"/>
+          <stop offset="100%" stop-color="#F6D0BF"/>
+        </linearGradient>
+        <g>
+          <path d="M160 28 C236 28 292 84 292 160 C292 236 236 292 160 292 C84 292 28 236 28 160 C28 84 84 28 160 28 Z" fill="url(#${u}_bg)" stroke="#3D322C" stroke-width="4.2"/>
+          <!-- Warm steam puff softening into stars -->
+          <path d="M142 130 C116 112 126 78 156 84 C172 64 208 76 198 104 C214 116 196 134 176 130 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M214 76 Q218 64 222 76 Q234 80 222 84 Q218 96 214 84 Q202 80 214 76 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.4"/>
+          <!-- Non-scary storybook little volcano hill -->
+          <path d="M74 246 C96 202 122 162 136 136 C152 142 168 142 184 136 C198 162 224 202 246 246 C194 264 126 264 74 246 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+          <!-- Determined puffing cheeks (cute, safe) -->
+          <path d="M134 186 L148 192 M186 186 L172 192" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+          <circle cx="142" cy="198" r="4.5" fill="#3D322C"/>
+          <circle cx="178" cy="198" r="4.5" fill="#3D322C"/>
+          <path d="M150 216 Q160 210 170 216" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+        </g>`;
+      break;
+
+    case 'korkmus':
+      scene = `
+        <linearGradient id="${u}_bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#DFD5EE"/>
+          <stop offset="100%" stop-color="#F2EDF8"/>
+        </linearGradient>
+        <radialGradient id="${u}_glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFF4C2" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#F2CC8F" stop-opacity="0"/>
+        </radialGradient>
+        <g>
+          <path d="M160 28 C236 28 292 84 292 160 C292 236 236 292 160 292 C84 292 28 236 28 160 C28 84 84 28 160 28 Z" fill="url(#${u}_bg)" stroke="#3D322C" stroke-width="4.2"/>
+          <!-- Gentle misty pine silhouettes -->
+          <path d="M74 234 L106 144 L138 234 Z" fill="#9C87C2" opacity="0.65" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M184 234 L216 148 L248 234 Z" fill="#9C87C2" opacity="0.65" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+          <!-- Warm guiding lantern in the center -->
+          <circle cx="160" cy="176" r="68" fill="url(#${u}_glow)"/>
+          <path d="M160 94 L160 126" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M138 134 C150 124 170 124 182 134 L188 198 C172 212 148 212 132 198 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round"/>
+          <path d="M160 150 C170 162 170 176 160 184 C150 176 150 162 160 150 Z" fill="#FFFDF7" stroke="#E07A5F" stroke-width="2.4"/>
+          <!-- Soft mist ribbons -->
+          <path d="M88 238 C128 226 192 226 232 238" fill="none" stroke="#FFFDF7" stroke-width="10" stroke-linecap="round" opacity="0.8"/>
+        </g>`;
+      break;
+
+    case 'heyecanli':
+      scene = `
+        <radialGradient id="${u}_bg" cx="50%" cy="50%" r="58%">
+          <stop offset="0%" stop-color="#FFF5E1"/>
+          <stop offset="100%" stop-color="#F6D8BE"/>
+        </radialGradient>
+        <g>
+          <path d="M160 28 C236 28 292 84 292 160 C292 236 236 292 160 292 C84 292 28 236 28 160 C28 84 84 28 160 28 Z" fill="url(#${u}_bg)" stroke="#3D322C" stroke-width="4.2"/>
+          <!-- Rainbow comet tail -->
+          <path d="M72 226 C102 204 134 184 166 164" fill="none" stroke="#E07A5F" stroke-width="12" stroke-linecap="round"/>
+          <path d="M86 240 C114 218 144 198 176 178" fill="none" stroke="#6BA3BE" stroke-width="10" stroke-linecap="round"/>
+          <path d="M68 208 C98 186 128 168 158 152" fill="none" stroke="#81B29A" stroke-width="9" stroke-linecap="round"/>
+          <!-- Big joyful star -->
+          <path d="M188 86 Q204 132 248 146 Q204 160 188 206 Q172 160 128 146 Q172 132 188 86 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="176" cy="144" r="4.2" fill="#3D322C"/>
+          <circle cx="200" cy="144" r="4.2" fill="#3D322C"/>
+          <path d="M180 158 Q188 168 196 158" fill="none" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round"/>
+          <!-- Sparkles -->
+          <path d="M108 112 Q112 100 116 112 Q128 116 116 120 Q112 132 108 120 Q96 116 108 112 Z" fill="#B8A1D9" stroke="#3D322C" stroke-width="2.4"/>
+        </g>`;
+      break;
+
+    case 'sakin':
+    default:
+      scene = `
+        <linearGradient id="${u}_bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E4F1E8"/>
+          <stop offset="100%" stop-color="#CBE3D3"/>
+        </linearGradient>
+        <g>
+          <path d="M160 28 C236 28 292 84 292 160 C292 236 236 292 160 292 C84 292 28 236 28 160 C28 84 84 28 160 28 Z" fill="url(#${u}_bg)" stroke="#3D322C" stroke-width="4.2"/>
+          <!-- Calm pond oval -->
+          <path d="M68 192 C72 146 124 132 164 134 C208 136 254 156 250 196 C246 236 196 248 154 246 C108 244 64 226 68 192 Z" fill="#7FB8CE" stroke="#3D322C" stroke-width="3.8"/>
+          <!-- Gentle ripple -->
+          <path d="M102 216 C138 224 184 224 218 214" fill="none" stroke="#FFFDF7" stroke-width="3.2" stroke-linecap="round" opacity="0.75"/>
+          <!-- Lily pad + blooming lotus -->
+          <path d="M116 184 C104 166 132 148 164 152 C194 156 206 178 186 192 C164 206 130 198 138 184 L126 178 Z" fill="#81B29A" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M148 162 C136 138 152 118 162 134 C172 114 188 134 176 162 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M156 160 C152 144 162 132 168 144 C174 136 178 150 168 160 Z" fill="#E89A84" stroke="#3D322C" stroke-width="2.4"/>
+        </g>`;
+      break;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="${meta.trName} Duygu Madalyonu" data-emotion-id="${meta.id}">
+    <defs>${paperFilter(u)}</defs>
+    <g filter="url(#${u}_paper)">${scene}</g>
+  </svg>`;
+}
+
+/**
+ * 5 Akşam Sofrası Resimli Kart Çerçevesinden birini 600×380 SVG olarak üretir.
+ * Orta alan (`data-slot="dinner-text-safe"`) soru ve 1 dakikalık oyun metni için ferah bırakılır.
+ * @param {'iyilik' | 'doga' | 'merak' | 'cesaret' | 'hayal'} themeId
+ * @param {{ uid?: string }} [options]
+ */
+function renderDinnerCardFrameSvg(themeId, { uid = 'dcard' } = {}) {
+  const theme = DINNER_THEMES_5.find((t) => t.id === themeId) || DINNER_THEMES_5[0];
+  const u = `${uid}_${theme.id}`;
+
+  let emblem = '';
+  let borderCol = theme.accentHex;
+  if (theme.id === 'iyilik') {
+    emblem = `
+      <path d="M66 70 C54 50 30 58 38 78 C46 94 66 106 66 106 C66 106 86 94 94 78 C102 58 78 50 66 70 Z" fill="#E07A5F"/>
+      <path d="M530 308 C516 286 540 272 554 288 C568 272 586 292 566 312 C552 324 540 322 530 308 Z" fill="#F2CC8F"/>`;
+  } else if (theme.id === 'doga') {
+    emblem = `
+      <path d="M36 92 C34 56 68 40 98 56 C92 86 64 102 36 92 Z" fill="#81B29A"/>
+      <path d="M44 86 C62 74 76 66 90 60" fill="none" stroke-width="2.4"/>
+      <path d="M522 308 C520 276 550 264 574 278 C568 304 544 316 522 308 Z" fill="#81B29A"/>`;
+  } else if (theme.id === 'merak') {
+    emblem = `
+      <circle cx="62" cy="70" r="24" fill="#A9D3E6"/>
+      <path d="M78 88 L98 108" fill="none" stroke-width="6"/>
+      <path d="M544 278 Q548 264 552 278 Q566 282 552 286 Q548 300 544 286 Q530 282 544 278 Z" fill="#F2CC8F"/>`;
+  } else if (theme.id === 'cesaret') {
+    emblem = `
+      <path d="M34 94 C44 58 84 54 98 86" fill="none" stroke="#E07A5F" stroke-width="8"/>
+      <path d="M42 96 C50 68 80 66 90 90" fill="none" stroke="#F2CC8F" stroke-width="7"/>
+      <path d="M50 98 C56 78 76 76 82 94" fill="none" stroke="#81B29A" stroke-width="6"/>
+      <path d="M532 306 L552 268 L572 306 Z" fill="#F2CC8F"/>`;
+  } else {
+    emblem = `
+      <path d="M72 48 C48 54 40 82 54 100 C68 114 92 110 100 94 C78 96 64 82 66 64 C66 56 68 52 72 48 Z" fill="#F2CC8F"/>
+      <path d="M534 274 Q538 262 542 274 Q554 278 542 282 Q538 294 534 282 Q522 278 534 274 Z" fill="#B8A1D9"/>`;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" role="img" aria-label="Akşam Sofrası Kart Çerçevesi: ${theme.trName}" data-dinner-theme="${theme.id}">
+    <defs>${paperFilter(u)}</defs>
+    <g filter="url(#${u}_paper)" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Outer warm storybook card -->
+      <rect x="12" y="12" width="576" height="356" rx="30" fill="#FFFDF7"/>
+      <!-- Soft colored inner mat -->
+      <rect x="24" y="24" width="552" height="332" rx="22" fill="${borderCol}" fill-opacity="0.18" stroke="${borderCol}" stroke-width="2.6" stroke-dasharray="10 7"/>
+      <!-- Clean text-safe cream center panel -->
+      <rect data-slot="dinner-text-safe" x="114" y="54" width="372" height="272" rx="20" fill="#FFFDF7" stroke="#EADBC7" stroke-width="2.2"/>
+      <!-- Top & bottom corner storybook motifs -->
+      ${emblem}
+    </g>
+  </svg>`;
+}
+
+if (typeof window !== 'undefined') {
+  window.BDS_EMOTION_DINNER_PACK10 = {
+    EMOTION_WEATHER_6,
+    DINNER_THEMES_5,
+    resolveDinnerThemeByValueId,
+    renderEmotionWeatherSvg,
+    renderDinnerCardFrameSvg,
+  };
+}
+
+/**
+ * Boya · Duy · Söyle — Studio Drop Paket 10: 16 Resimli Kitap UI İkonu
+ * Dosya: src/assets-pack/studio-drops/10-duygu-sofra-ve-ikonografi/storybook-ui-icons.js
+ *
+ * Sanat İncili %100 uyumlu:
+ * - viewBox="0 0 96 96", 48–56dp dokunmatik hedeflere uygun okunaklı siluetler
+ * - Yumuşak koyu kahve (#3D322C) round-cap/join organik bezier çizgiler + Calm Tech pastel dolgular
+ * - Uygulamadaki tüm emoji ve düz sistem ikonlarının yerini alacak 16 tek elden çıkmış ikon
+ */
+
+const STORYBOOK_ICONS_16 = Object.freeze([
+  { id: 'paint', trName: 'Boya Fırçası', enName: 'Paint Brush', accent: '#E07A5F' },
+  { id: 'terrarium', trName: 'Canlı Teraryum', enName: 'Terrarium', accent: '#81B29A' },
+  { id: 'story', trName: 'Masal Kitabı', enName: 'Storybook', accent: '#6BA3BE' },
+  { id: 'garage', trName: 'Sihirli Garaj', enName: 'Magic Garage', accent: '#E07A5F' },
+  { id: 'tailor', trName: 'Masal Terzisi', enName: 'Fairy Tailor', accent: '#B8A1D9' },
+  { id: 'town', trName: 'Kasaba Haritası', enName: 'Town Map', accent: '#81B29A' },
+  { id: 'emotion', trName: 'Duygu Pusulası', enName: 'Emotion Compass', accent: '#F2CC8F' },
+  { id: 'tree', trName: 'İyilik Ağacı', enName: 'Kindness Tree', accent: '#81B29A' },
+  { id: 'dice', trName: 'Bobo Renk Zarı', enName: 'Color Dice', accent: '#F2CC8F' },
+  { id: 'sticker', trName: 'Çıkartma Yıldızı', enName: 'Sticker Star', accent: '#F2CC8F' },
+  { id: 'night', trName: 'Akşam Sakin Modu', enName: 'Bedtime Mode', accent: '#B8A1D9' },
+  { id: 'sound', trName: 'Dinle & Söyle', enName: 'Listen & Speak', accent: '#6BA3BE' },
+  { id: 'back', trName: 'Güvenli Geri', enName: 'Safe Back', accent: '#E07A5F' },
+  { id: 'parent', trName: 'Ebeveyn Kapısı', enName: 'Parent Gate', accent: '#81B29A' },
+  { id: 'camera', trName: 'Hatıra Kartı', enName: 'Keepsake Card', accent: '#6BA3BE' },
+  { id: 'sparkle', trName: 'Sihirli Dokunuş', enName: 'Magic Sparkle', accent: '#B8A1D9' },
+]);
+
+/**
+ * 16 Resimli Kitap UI İkonundan birini 96×96 SVG olarak üretir.
+ * @param {'paint'|'terrarium'|'story'|'garage'|'tailor'|'town'|'emotion'|'tree'|'dice'|'sticker'|'night'|'sound'|'back'|'parent'|'camera'|'sparkle'} iconId
+ * @param {{ uid?: string, withBadgeBg?: boolean }} [options]
+ */
+function renderStorybookIconSvg(iconId, { uid = 'sbic', withBadgeBg = true } = {}) {
+  const meta = STORYBOOK_ICONS_16.find((i) => i.id === iconId) || STORYBOOK_ICONS_16[0];
+  const u = `${uid}_${meta.id}`;
+
+  const badge = withBadgeBg
+    ? `<path d="M48 6 C76 6 90 20 90 48 C90 76 76 90 48 90 C20 90 6 76 6 48 C6 20 20 6 48 6 Z" fill="${meta.accent}" fill-opacity="0.22" stroke="#3D322C" stroke-width="2.6"/>`
+    : '';
+
+  let glyph = '';
+  switch (meta.id) {
+    case 'paint':
+      glyph = `
+        <path d="M68 22 C74 28 74 34 66 42 L44 64 L34 54 L56 32 C62 24 66 20 68 22 Z" fill="#F2CC8F"/>
+        <path d="M34 54 L44 64 C38 74 26 76 22 72 C24 64 26 58 34 54 Z" fill="#E07A5F"/>
+        <path d="M48 40 L58 50" fill="none"/>`;
+      break;
+    case 'terrarium':
+      glyph = `
+        <path d="M22 68 C22 44 34 26 48 26 C62 26 74 44 74 68 C58 74 38 74 22 68 Z" fill="#FFFDF7"/>
+        <path d="M24 64 C38 56 58 56 72 64 C60 72 36 72 24 64 Z" fill="#81B29A"/>
+        <path d="M48 60 L48 42 M48 48 C38 44 38 34 48 38 C58 34 58 44 48 48 Z" fill="#81B29A"/>`;
+      break;
+    case 'story':
+      glyph = `
+        <path d="M20 30 C32 26 44 28 48 34 C52 28 64 26 76 30 L76 68 C64 64 52 66 48 72 C44 66 32 64 20 68 Z" fill="#FFFDF7"/>
+        <path d="M48 34 L48 72" fill="none"/>
+        <path d="M28 42 L40 42 M28 52 L40 52 M56 42 L68 42 M56 52 L68 52" fill="none" stroke-width="2.6"/>
+        <path d="M48 16 Q50 22 56 24 Q50 26 48 32 Q46 26 40 24 Q46 22 48 16 Z" fill="#F2CC8F" stroke-width="2.2"/>`;
+      break;
+    case 'garage':
+      glyph = `
+        <path d="M20 56 C22 44 32 36 44 36 L60 36 C70 36 76 44 78 56 L78 64 L18 64 Z" fill="#E07A5F"/>
+        <path d="M36 42 L58 42 L62 50 L32 50 Z" fill="#FFFDF7"/>
+        <circle cx="32" cy="64" r="8" fill="#F2CC8F"/>
+        <circle cx="64" cy="64" r="8" fill="#F2CC8F"/>`;
+      break;
+    case 'tailor':
+      glyph = `
+        <path d="M36 24 C42 28 54 28 60 24 L66 38 L58 44 L70 72 C56 76 40 76 26 72 L38 44 L30 38 Z" fill="#B8A1D9"/>
+        <path d="M38 44 C44 48 52 48 58 44" fill="none"/>
+        <path d="M48 54 Q50 58 54 60 Q50 62 48 66 Q46 62 42 60 Q46 58 48 54 Z" fill="#F2CC8F" stroke-width="2.2"/>`;
+      break;
+    case 'town':
+      glyph = `
+        <path d="M22 48 L48 24 L74 48 Z" fill="#E07A5F"/>
+        <path d="M28 48 L68 48 L68 72 L28 72 Z" fill="#FFFDF7"/>
+        <path d="M42 72 L42 56 C42 52 54 52 54 56 L54 72 Z" fill="#81B29A"/>`;
+      break;
+    case 'emotion':
+      glyph = `
+        <circle cx="48" cy="48" r="24" fill="#F2CC8F"/>
+        <path d="M38 44 Q41 40 44 44 M52 44 Q55 40 58 44" fill="none"/>
+        <path d="M38 54 Q48 64 58 54" fill="none"/>`;
+      break;
+    case 'tree':
+      glyph = `
+        <path d="M44 74 L44 52 L52 52 L52 74 Z" fill="#B07A56"/>
+        <path d="M26 48 C24 30 38 22 48 24 C60 20 74 30 70 48 C66 58 30 58 26 48 Z" fill="#81B29A"/>
+        <circle cx="40" cy="38" r="4" fill="#E07A5F"/>
+        <circle cx="56" cy="42" r="4" fill="#F2CC8F"/>`;
+      break;
+    case 'dice':
+      glyph = `
+        <rect x="24" y="24" width="48" height="48" rx="12" fill="#FFFDF7"/>
+        <circle cx="38" cy="38" r="4.5" fill="#E07A5F"/>
+        <circle cx="58" cy="38" r="4.5" fill="#6BA3BE"/>
+        <circle cx="48" cy="48" r="4.5" fill="#F2CC8F"/>
+        <circle cx="38" cy="58" r="4.5" fill="#81B29A"/>
+        <circle cx="58" cy="58" r="4.5" fill="#B8A1D9"/>`;
+      break;
+    case 'sticker':
+      glyph = `
+        <path d="M48 18 L56 36 L76 38 L61 52 L65 72 L48 62 L31 72 L35 52 L20 38 L40 36 Z" fill="#F2CC8F"/>`;
+      break;
+    case 'night':
+      glyph = `
+        <path d="M56 22 C36 24 24 42 28 60 C34 74 52 78 68 68 C52 70 42 58 44 42 C44 32 48 26 56 22 Z" fill="#B8A1D9"/>
+        <path d="M64 28 Q66 34 72 36 Q66 38 64 44 Q62 38 56 36 Q62 34 64 28 Z" fill="#F2CC8F" stroke-width="2.2"/>`;
+      break;
+    case 'sound':
+      glyph = `
+        <path d="M24 40 L36 40 L52 26 L52 70 L36 56 L24 56 Z" fill="#6BA3BE"/>
+        <path d="M62 38 C68 44 68 52 62 58 M70 30 C80 40 80 56 70 66" fill="none"/>`;
+      break;
+    case 'back':
+      glyph = `
+        <path d="M44 26 L22 48 L44 70" fill="none" stroke-width="5.2"/>
+        <path d="M24 48 C42 46 58 48 74 54" fill="none" stroke-width="5.2"/>`;
+      break;
+    case 'parent':
+      glyph = `
+        <circle cx="40" cy="36" r="10" fill="#81B29A"/>
+        <path d="M24 68 C26 54 34 48 40 48 C48 48 54 54 56 68 Z" fill="#81B29A"/>
+        <circle cx="62" cy="44" r="7" fill="#F2CC8F"/>
+        <path d="M52 68 C54 58 58 54 62 54 C68 54 72 58 74 68 Z" fill="#F2CC8F"/>`;
+      break;
+    case 'camera':
+      glyph = `
+        <rect x="20" y="32" width="56" height="40" rx="10" fill="#6BA3BE"/>
+        <path d="M36 32 L42 24 L54 24 L60 32 Z" fill="#F2CC8F"/>
+        <circle cx="48" cy="52" r="11" fill="#FFFDF7"/>
+        <circle cx="48" cy="52" r="5" fill="#F2CC8F"/>`;
+      break;
+    case 'sparkle':
+    default:
+      glyph = `
+        <path d="M48 16 Q54 40 78 48 Q54 56 48 80 Q42 56 18 48 Q42 40 48 16 Z" fill="#B8A1D9"/>
+        <path d="M70 22 Q72 28 78 30 Q72 32 70 38 Q68 32 62 30 Q68 28 70 22 Z" fill="#F2CC8F" stroke-width="2.2"/>`;
+      break;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="${meta.trName}" data-icon-id="${meta.id}">
+    <defs>
+      <filter id="${u}_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.038 0" in="noise" result="tint"/>
+        <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+      </filter>
+    </defs>
+    <g filter="url(#${u}_paper)" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      ${badge}
+      ${glyph}
+    </g>
+  </svg>`;
+}
+
+if (typeof window !== 'undefined') {
+  window.BDS_UI_ICONS_PACK10 = {
+    STORYBOOK_ICONS_16,
+    renderStorybookIconSvg,
+  };
+}
+
+})();
+// ---- 11-cikartma-albumu-ve-sozluk (bilingual-word-cards-12.js, sticker-album-24.js) ----
+(function(){'use strict';
+/**
+ * Boya · Duy · Söyle — Studio Drop Paket 11: 12 Çift Dilli Resimli Kelime Kartı (TR/EN Sözlük)
+ * Dosya: src/assets-pack/studio-drops/11-cikartma-albumu-ve-sozluk/bilingual-word-cards-12.js
+ *
+ * Sanat İncili %100 uyumlu:
+ * - 12 adet 320×320 SVG illüstrasyon (görsel içinde metin YOK — TR/EN etiketleri arayüzde net tipografiyle gösterilir)
+ * - 20 masal hotspot'ları ve 30 akşam sofrası kartlarıyla birebir uyumlu temel kelime hazinesi
+ */
+
+const WORD_CARDS_12 = Object.freeze([
+  { id: 'apple', wordTr: 'Elma', wordEn: 'Apple', phraseEn: 'Let us share an apple!', accent: '#E07A5F' },
+  { id: 'sun', wordTr: 'Güneş', wordEn: 'Sun', phraseEn: 'Good morning, warm sun!', accent: '#F2CC8F' },
+  { id: 'moon', wordTr: 'Ay', wordEn: 'Moon', phraseEn: 'Good night, gentle moon!', accent: '#B8A1D9' },
+  { id: 'star', wordTr: 'Yıldız', wordEn: 'Star', phraseEn: 'Look at the bright star!', accent: '#F2CC8F' },
+  { id: 'tree', wordTr: 'Ağaç', wordEn: 'Tree', phraseEn: 'Love our kindness tree!', accent: '#81B29A' },
+  { id: 'flower', wordTr: 'Çiçek', wordEn: 'Flower', phraseEn: 'The flower is blooming!', accent: '#E89A84' },
+  { id: 'cloud', wordTr: 'Bulut', wordEn: 'Cloud', phraseEn: 'A soft fluffy cloud!', accent: '#6BA3BE' },
+  { id: 'rainbow', wordTr: 'Gökkuşağı', wordEn: 'Rainbow', phraseEn: 'See the rainbow colors!', accent: '#E07A5F' },
+  { id: 'butterfly', wordTr: 'Kelebek', wordEn: 'Butterfly', phraseEn: 'Fly, little butterfly!', accent: '#6BA3BE' },
+  { id: 'bird', wordTr: 'Kuş', wordEn: 'Bird', phraseEn: 'Sing a happy song, bird!', accent: '#81B29A' },
+  { id: 'rocket', wordTr: 'Roket', wordEn: 'Rocket', phraseEn: 'Up, up goes the rocket!', accent: '#6BA3BE' },
+  { id: 'heart', wordTr: 'Kalp', wordEn: 'Heart', phraseEn: 'A gift from my heart!', accent: '#E07A5F' },
+]);
+
+function paperFilter(uid) {
+  return `<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>`;
+}
+
+/**
+ * 12 çift dilli resimli kelime kartı illüstrasyonundan birini 320×320 SVG olarak üretir.
+ * @param {'apple'|'sun'|'moon'|'star'|'tree'|'flower'|'cloud'|'rainbow'|'butterfly'|'bird'|'rocket'|'heart'} wordId
+ * @param {{ uid?: string }} [options]
+ */
+function renderWordCardIllustrationSvg(wordId, { uid = 'wcd' } = {}) {
+  const meta = WORD_CARDS_12.find((w) => w.id === wordId) || WORD_CARDS_12[0];
+  const u = `${uid}_${meta.id}`;
+
+  let art = '';
+  switch (meta.id) {
+    case 'apple':
+      art = `
+        <path d="M160 110 C112 94 82 142 98 196 C112 232 146 236 160 224 C174 236 208 232 222 196 C238 142 208 94 160 110 Z" fill="#E07A5F"/>
+        <path d="M160 108 C160 84 168 72 178 66" fill="none" stroke-width="5.5"/>
+        <path d="M166 90 C186 68 214 78 202 98 C190 106 174 102 166 90 Z" fill="#81B29A"/>
+        <path d="M122 138 C114 152 114 168 122 180" fill="none" stroke="#FFFDF7" stroke-width="6" opacity="0.7"/>`;
+      break;
+    case 'sun':
+      art = `
+        <g stroke="#E07A5F" stroke-width="6"><path d="M160 56 L160 80 M160 240 L160 264 M56 160 L80 160 M240 160 L264 160 M86 86 L104 104 M216 216 L234 234 M234 86 L216 104 M104 216 L86 234"/></g>
+        <circle cx="160" cy="160" r="62" fill="#F2CC8F"/>
+        <circle cx="140" cy="152" r="5" fill="#3D322C"/><circle cx="180" cy="152" r="5" fill="#3D322C"/>
+        <path d="M142 174 Q160 190 178 174" fill="none"/>`;
+      break;
+    case 'moon':
+      art = `
+        <path d="M184 78 C120 84 88 144 108 198 C130 238 194 244 228 212 C180 218 148 186 152 140 C154 112 166 92 184 78 Z" fill="#F2CC8F"/>
+        <path d="M204 108 Q210 90 216 108 Q234 114 216 120 Q210 138 204 120 Q186 114 204 108 Z" fill="#B8A1D9"/>`;
+      break;
+    case 'star':
+      art = `
+        <path d="M160 66 L186 126 L252 134 L202 178 L216 242 L160 208 L104 242 L118 178 L68 134 L134 126 Z" fill="#F2CC8F"/>
+        <circle cx="144" cy="156" r="5" fill="#3D322C"/><circle cx="176" cy="156" r="5" fill="#3D322C"/>
+        <path d="M148 174 Q160 184 172 174" fill="none"/>`;
+      break;
+    case 'tree':
+      art = `
+        <path d="M142 252 L146 174 L174 174 L178 252 Z" fill="#B07A56"/>
+        <path d="M88 174 C76 118 118 76 160 82 C202 76 244 118 232 174 C216 202 104 202 88 174 Z" fill="#81B29A"/>
+        <circle cx="132" cy="134" r="10" fill="#E07A5F"/>
+        <circle cx="188" cy="144" r="10" fill="#F2CC8F"/>
+        <circle cx="160" cy="112" r="9" fill="#E07A5F"/>`;
+      break;
+    case 'flower':
+      art = `
+        <path d="M160 166 C158 206 162 232 160 256" fill="none" stroke="#81B29A" stroke-width="7"/>
+        <path d="M160 218 C132 204 124 228 156 234 M160 212 C188 198 196 222 164 228" fill="#81B29A"/>
+        <path d="M160 132 C132 84 188 84 160 132 C208 104 208 160 160 132 C188 180 132 180 160 132 C112 160 112 104 160 132 Z" fill="#E89A84"/>
+        <circle cx="160" cy="132" r="22" fill="#F2CC8F"/>`;
+      break;
+    case 'cloud':
+      art = `
+        <path d="M74 196 C58 162 88 128 124 134 C144 96 202 96 222 132 C260 130 278 168 258 200 C238 218 96 220 74 196 Z" fill="#FFFDF7"/>
+        <circle cx="142" cy="166" r="4.8" fill="#3D322C"/><circle cx="182" cy="166" r="4.8" fill="#3D322C"/>
+        <path d="M150 184 Q162 194 174 184" fill="none"/>`;
+      break;
+    case 'rainbow':
+      art = `
+        <path d="M68 212 C78 112 242 112 252 212" fill="none" stroke="#E07A5F" stroke-width="18"/>
+        <path d="M84 212 C94 132 226 132 236 212" fill="none" stroke="#F2CC8F" stroke-width="16"/>
+        <path d="M100 212 C110 152 210 152 220 212" fill="none" stroke="#81B29A" stroke-width="15"/>
+        <path d="M116 212 C124 172 196 172 204 212" fill="none" stroke="#6BA3BE" stroke-width="14"/>
+        <path d="M58 214 C56 192 88 188 100 204 C112 218 64 228 58 214 Z M220 204 C232 188 264 192 262 214 C256 228 208 218 220 204 Z" fill="#FFFDF7"/>`;
+      break;
+    case 'butterfly':
+      art = `
+        <path d="M152 148 C110 82 64 98 76 154 C84 182 128 184 152 170 Z M168 148 C210 82 256 98 244 154 C236 182 192 184 168 170 Z" fill="#6BA3BE"/>
+        <path d="M152 174 C110 176 90 210 110 232 C130 246 154 222 156 188 Z M168 174 C210 176 230 210 210 232 C190 246 166 222 164 188 Z" fill="#F2CC8F"/>
+        <path d="M152 122 C160 118 168 122 168 208 C164 224 156 224 152 208 Z" fill="#3D322C"/>`;
+      break;
+    case 'bird':
+      art = `
+        <path d="M84 176 C88 122 142 98 196 112 C222 120 236 144 234 174 C228 206 188 222 142 220 C106 218 82 202 84 176 Z" fill="#6BA3BE"/>
+        <path d="M126 166 C146 146 184 148 192 172 C176 190 144 188 126 166 Z" fill="#81B29A"/>
+        <path d="M230 148 L254 156 L230 168 Z" fill="#F2CC8F"/>
+        <circle cx="204" cy="144" r="5" fill="#3D322C"/>
+        <path d="M148 220 L146 244 M174 220 L178 244" fill="none" stroke-width="4.5"/>`;
+      break;
+    case 'rocket':
+      art = `
+        <path d="M134 210 C130 236 146 254 160 264 C174 254 190 236 186 210 Z" fill="#F2CC8F"/>
+        <path d="M126 176 L96 212 L124 214 Z M194 176 L224 212 L196 214 Z" fill="#E07A5F"/>
+        <path d="M126 132 C136 92 150 74 160 64 C170 74 184 92 194 132 C204 166 200 198 190 214 L130 214 C120 198 116 166 126 132 Z" fill="#6BA3BE"/>
+        <circle cx="160" cy="154" r="22" fill="#FFFDF7"/>`;
+      break;
+    case 'heart':
+    default:
+      art = `
+        <path d="M160 116 C132 76 74 96 88 148 C102 196 160 242 160 242 C160 242 218 196 232 148 C246 96 188 76 160 116 Z" fill="#E07A5F"/>
+        <path d="M118 134 C110 148 114 162 124 174" fill="none" stroke="#FFFDF7" stroke-width="7" opacity="0.72"/>`;
+      break;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Kelime Kartı: ${meta.wordTr} / ${meta.wordEn}" data-word-id="${meta.id}">
+    <defs>${paperFilter(u)}</defs>
+    <g filter="url(#${u}_paper)" stroke="#3D322C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="16" y="16" width="288" height="288" rx="34" fill="#FFFDF7"/>
+      <rect x="28" y="28" width="264" height="264" rx="26" fill="${meta.accent}" fill-opacity="0.14" stroke="${meta.accent}" stroke-width="2.4" stroke-dasharray="8 6"/>
+      ${art}
+    </g>
+  </svg>`;
+}
+
+if (typeof window !== 'undefined') {
+  window.BDS_WORD_CARDS_PACK11 = {
+    WORD_CARDS_12,
+    renderWordCardIllustrationSvg,
+  };
+}
+
+/**
+ * Boya · Duy · Söyle — Studio Drop Paket 11: Bobo'nun Çıkartma Albümü (24 Çıkartma + Pano)
+ * Dosya: src/assets-pack/studio-drops/11-cikartma-albumu-ve-sozluk/sticker-album-24.js
+ *
+ * Sanat İncili %100 uyumlu:
+ * - 24 adet die-cut krem kenarlı koleksiyon çıkartması (200×200 SVG)
+ * - 4 kategori (dostlar | doga | macera | iyilik) — rekabetsiz, merak ve koleksiyon odaklı
+ * - 1 adet açık masal albümü çıkartma panosu (1200×800 SVG)
+ */
+
+const STICKER_CATEGORIES = Object.freeze([
+  { id: 'dostlar', trName: 'Bobo ve Dostları', enName: 'Bobo & Friends', accent: '#E07A5F' },
+  { id: 'doga', trName: 'Doğa ve Gökyüzü', enName: 'Nature & Sky', accent: '#81B29A' },
+  { id: 'macera', trName: 'Macera Araçları', enName: 'Adventures', accent: '#6BA3BE' },
+  { id: 'iyilik', trName: 'İyilik ve Sihir', enName: 'Kindness & Magic', accent: '#B8A1D9' },
+]);
+
+const STICKER_ALBUM_24 = Object.freeze([
+  // Dostlar (6)
+  { id: 'bobo_wave', category: 'dostlar', trName: 'El Sallayan Bobo', enName: 'Waving Bobo', unlockHintTr: 'İlk boyamanı tamamladığında açılır' },
+  { id: 'pipo_berry', category: 'dostlar', trName: 'Kirpi Pipo', enName: 'Pipo the Hedgehog', unlockHintTr: 'Kasabada Pipo ile tanışınca açılır' },
+  { id: 'lulu_brush', category: 'dostlar', trName: 'Ressam Baykuş Lulu', enName: 'Lulu the Owl', unlockHintTr: '3 farklı renk kullandığında açılır' },
+  { id: 'toto_shell', category: 'dostlar', trName: 'Kaplumbağa Toto', enName: 'Toto the Turtle', unlockHintTr: 'Sihirli Gölet’i ziyaret edince açılır' },
+  { id: 'bobo_sleep', category: 'dostlar', trName: 'Uykulu Bobo', enName: 'Sleepy Bobo', unlockHintTr: 'Bir uyku masalı dinleyince açılır' },
+  { id: 'friend_hug', category: 'dostlar', trName: 'Dostluk Sarılması', enName: 'Warm Hug', unlockHintTr: 'Duygu pusulasında nefes alınca açılır' },
+  // Doğa (6)
+  { id: 'rainbow_arc', category: 'doga', trName: 'Gökkuşağı Kemeri', enName: 'Rainbow Arc', unlockHintTr: 'Öfke fırtınasını gökkuşağına çevirince açılır' },
+  { id: 'smiling_sun', category: 'doga', trName: 'Gülümseyen Güneş', enName: 'Smiling Sun', unlockHintTr: 'Sabah atmosferinde kasabayı açınca açılır' },
+  { id: 'crescent_moon', category: 'doga', trName: 'Ay Dede', enName: 'Crescent Moon', unlockHintTr: 'Akşam sakin modunu açınca açılır' },
+  { id: 'blue_butterfly', category: 'doga', trName: 'Mavi Kelebek', enName: 'Blue Butterfly', unlockHintTr: 'Teraryumda bir canlı uçurunca açılır' },
+  { id: 'clover_leaf', category: 'doga', trName: 'Şans Yoncası', enName: 'Clover Leaf', unlockHintTr: 'Teraryumu suladığında açılır' },
+  { id: 'acorn_sprout', category: 'doga', trName: 'Meşe Filizi', enName: 'Acorn Sprout', unlockHintTr: 'İyilik ağacına ilk yaprağı ekleyince açılır' },
+  // Macera (6)
+  { id: 'red_firetruck', category: 'macera', trName: 'İtfaiye Kahramanı', enName: 'Hero Firetruck', unlockHintTr: 'Sihirli Garaj’da itfaiye yıkayınca açılır' },
+  { id: 'star_rocket', category: 'macera', trName: 'Yıldız Roketi', enName: 'Star Rocket', unlockHintTr: 'Roketi boyayıp gökyüzüne yollayınca açılır' },
+  { id: 'paper_boat', category: 'macera', trName: 'Kâğıt Gemi', enName: 'Paper Boat', unlockHintTr: 'Deniz Feneri masalını oynayınca açılır' },
+  { id: 'hot_balloon', category: 'macera', trName: 'Masal Balonu', enName: 'Story Balloon', unlockHintTr: 'Gökkuşağı Köprüsü masalını açınca açılır' },
+  { id: 'lighthouse_glow', category: 'macera', trName: 'Deniz Feneri', enName: 'Lighthouse', unlockHintTr: 'Koyda bir gizli sürpriz bulunca açılır' },
+  { id: 'camping_tent', category: 'macera', trName: 'Fenerli Çadır', enName: 'Lantern Tent', unlockHintTr: 'Çadır uyku sahnesini açınca açılır' },
+  // İyilik (6)
+  { id: 'warm_heart', category: 'iyilik', trName: 'Sıcak Kalp', enName: 'Warm Heart', unlockHintTr: 'Bir akşam sofrası kartı konuşunca açılır' },
+  { id: 'golden_star', category: 'iyilik', trName: 'Altın Yıldız', enName: 'Golden Star', unlockHintTr: 'Bir masalı sonuna kadar dinleyince açılır' },
+  { id: 'kindness_apple', category: 'iyilik', trName: 'Paylaşılan Elma', enName: 'Shared Apple', unlockHintTr: 'Paylaşma pikniğine katılınca açılır' },
+  { id: 'magic_lantern', category: 'iyilik', trName: 'Sihirli Fener', enName: 'Magic Lantern', unlockHintTr: 'Gece modunda fener yakınca açılır' },
+  { id: 'music_note', category: 'iyilik', trName: 'Neşeli Nota', enName: 'Happy Note', unlockHintTr: 'Rüzgâr çanını çaldığında açılır' },
+  { id: 'story_crown', category: 'iyilik', trName: 'Masal Tacı', enName: 'Story Crown', unlockHintTr: 'Masal Terzisi’nde kıyafet seçince açılır' },
+]);
+
+function paperFilter(uid) {
+  return `<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>`;
+}
+
+/**
+ * 24 die-cut koleksiyon çıkartmasından birini 200×200 SVG olarak üretir.
+ * @param {string} stickerId
+ * @param {{ uid?: string }} [options]
+ */
+function renderStickerSvg(stickerId, { uid = 'stk' } = {}) {
+  const meta = STICKER_ALBUM_24.find((s) => s.id === stickerId) || STICKER_ALBUM_24[0];
+  const cat = STICKER_CATEGORIES.find((c) => c.id === meta.category) || STICKER_CATEGORIES[0];
+  const u = `${uid}_${meta.id}`;
+
+  let art = '';
+  switch (meta.id) {
+    case 'bobo_wave':
+      art = `
+        <path d="M72 78 C60 44 76 34 88 64 M128 78 C140 44 124 34 112 64" fill="#E39B5A"/>
+        <path d="M62 114 C60 76 140 76 138 114 C138 148 62 148 62 114 Z" fill="#E39B5A"/>
+        <path d="M82 118 C88 104 112 104 118 118 C116 138 84 138 82 118 Z" fill="#FFF4E0"/>
+        <circle cx="86" cy="106" r="4.5" fill="#3D322C"/><circle cx="114" cy="106" r="4.5" fill="#3D322C"/>
+        <path d="M94 122 Q100 130 106 122" fill="none"/>
+        <path d="M138 102 C154 88 164 98 152 114" fill="#E39B5A"/>`;
+      break;
+    case 'pipo_berry':
+      art = `
+        <path d="M52 126 C48 80 86 58 124 72 C148 82 154 116 144 136 C116 146 72 146 52 126 Z" fill="#8C6B54"/>
+        <path d="M116 90 C138 88 156 106 148 132 C132 142 114 138 110 120 Z" fill="#F4DFC1"/>
+        <circle cx="132" cy="112" r="4" fill="#3D322C"/>
+        <circle cx="150" cy="118" r="4.5" fill="#3D322C"/>
+        <circle cx="78" cy="76" r="10" fill="#E07A5F"/>
+        <path d="M78 66 C82 58 90 60 86 68" fill="#81B29A"/>`;
+      break;
+    case 'lulu_brush':
+      art = `
+        <path d="M68 78 C64 56 84 56 92 70 C98 66 102 66 108 70 C116 56 136 56 132 78 C144 106 140 142 100 148 C60 142 56 106 68 78 Z" fill="#B8A1D9"/>
+        <circle cx="86" cy="96" r="12" fill="#FFFDF7"/><circle cx="114" cy="96" r="12" fill="#FFFDF7"/>
+        <circle cx="88" cy="96" r="4" fill="#3D322C"/><circle cx="112" cy="96" r="4" fill="#3D322C"/>
+        <path d="M96 104 L104 104 L100 114 Z" fill="#F2CC8F"/>
+        <path d="M132 124 L156 94" fill="none" stroke-width="5"/><circle cx="158" cy="90" r="7" fill="#E07A5F"/>`;
+      break;
+    case 'toto_shell':
+      art = `
+        <path d="M56 124 C56 76 92 60 116 66 C140 72 150 96 146 124 C122 134 78 134 56 124 Z" fill="#81B29A"/>
+        <path d="M84 108 C82 86 102 78 116 84 C128 90 128 110 112 116 Z" fill="#F2CC8F"/>
+        <path d="M142 106 C158 96 168 112 158 126 C150 132 138 126 142 106 Z" fill="#A9CFAF"/>
+        <circle cx="154" cy="112" r="3.5" fill="#3D322C"/>`;
+      break;
+    case 'bobo_sleep':
+      art = `
+        <path d="M62 126 C56 108 74 96 92 102 C104 88 130 92 136 108 C154 110 156 132 138 140 C112 146 72 146 62 126 Z" fill="#FFFDF7"/>
+        <path d="M80 100 C80 72 122 72 122 100 C122 118 80 118 80 100 Z" fill="#E39B5A"/>
+        <path d="M88 94 Q92 98 96 94 M106 94 Q110 98 114 94" fill="none"/>
+        <path d="M80 78 C92 56 116 56 128 74 Z" fill="#B8A1D9"/>
+        <circle cx="132" cy="74" r="6" fill="#F2CC8F"/>`;
+      break;
+    case 'friend_hug':
+      art = `
+        <path d="M100 76 C84 52 50 64 58 92 C66 118 100 144 100 144 C100 144 134 118 142 92 C150 64 116 52 100 76 Z" fill="#E89A84"/>
+        <circle cx="84" cy="98" r="14" fill="#E39B5A"/>
+        <circle cx="116" cy="98" r="14" fill="#81B29A"/>
+        <path d="M80 100 Q84 104 88 100 M112 100 Q116 104 120 100" fill="none"/>`;
+      break;
+    case 'rainbow_arc':
+      art = `
+        <path d="M50 132 C56 72 144 72 150 132" fill="none" stroke="#E07A5F" stroke-width="11"/>
+        <path d="M60 132 C66 84 134 84 140 132" fill="none" stroke="#F2CC8F" stroke-width="10"/>
+        <path d="M70 132 C76 96 124 96 130 132" fill="none" stroke="#81B29A" stroke-width="9"/>
+        <path d="M80 132 C84 108 116 108 120 132" fill="none" stroke="#6BA3BE" stroke-width="8"/>
+        <path d="M44 134 C44 120 64 118 72 128 C78 138 48 144 44 134 Z M128 128 C136 118 156 120 156 134 C152 144 122 138 128 128 Z" fill="#FFFDF7"/>`;
+      break;
+    case 'smiling_sun':
+      art = `
+        <g stroke="#E07A5F" stroke-width="5"><path d="M100 44 L100 58 M100 142 L100 156 M44 100 L58 100 M142 100 L156 100 M62 62 L72 72 M128 128 L138 138 M138 62 L128 72 M72 128 L62 138"/></g>
+        <circle cx="100" cy="100" r="36" fill="#F2CC8F"/>
+        <circle cx="88" cy="96" r="3.8" fill="#3D322C"/><circle cx="112" cy="96" r="3.8" fill="#3D322C"/>
+        <path d="M88 110 Q100 120 112 110" fill="none"/>`;
+      break;
+    case 'crescent_moon':
+      art = `
+        <path d="M114 54 C74 58 54 96 68 128 C82 152 122 156 144 136 C114 140 94 120 96 92 C98 74 104 62 114 54 Z" fill="#F2CC8F"/>
+        <path d="M128 74 Q132 62 136 74 Q148 78 136 82 Q132 94 128 82 Q116 78 128 74 Z" fill="#B8A1D9"/>`;
+      break;
+    case 'blue_butterfly':
+      art = `
+        <path d="M96 94 C70 54 44 64 52 98 C56 114 82 116 96 108 Z M104 94 C130 54 156 64 148 98 C144 114 118 116 104 108 Z" fill="#6BA3BE"/>
+        <path d="M96 110 C70 112 58 132 70 144 C82 152 96 138 98 118 Z M104 110 C130 112 142 132 130 144 C118 152 104 138 102 118 Z" fill="#F2CC8F"/>
+        <path d="M96 78 C100 76 104 78 104 128 C102 138 98 138 96 128 Z" fill="#3D322C"/>`;
+      break;
+    case 'clover_leaf':
+      art = `
+        <path d="M100 100 C82 70 118 70 100 100 C130 82 130 118 100 100 C118 130 82 130 100 100 C70 118 70 82 100 100 Z" fill="#81B29A"/>
+        <path d="M100 102 C100 124 94 142 84 152" fill="none" stroke-width="5"/>`;
+      break;
+    case 'acorn_sprout':
+      art = `
+        <path d="M70 96 C74 134 90 150 100 154 C110 150 126 134 130 96 Z" fill="#E39B5A"/>
+        <path d="M62 98 C66 72 134 72 138 98 C118 106 82 106 62 98 Z" fill="#8C6B54"/>
+        <path d="M100 76 C98 62 112 50 126 56 C122 70 110 78 100 76 Z" fill="#81B29A"/>`;
+      break;
+    case 'red_firetruck':
+      art = `
+        <path d="M48 124 L48 92 C48 80 62 76 80 76 L128 76 C142 76 150 86 152 104 L152 124 Z" fill="#E07A5F"/>
+        <rect x="114" y="86" width="26" height="18" rx="4" fill="#FFFDF7"/>
+        <path d="M56 76 L112 64 L114 72 L58 84 Z" fill="#F2CC8F"/>
+        <circle cx="72" cy="128" r="14" fill="#3D322C"/><circle cx="72" cy="128" r="6" fill="#F2CC8F"/>
+        <circle cx="132" cy="128" r="14" fill="#3D322C"/><circle cx="132" cy="128" r="6" fill="#F2CC8F"/>`;
+      break;
+    case 'star_rocket':
+      art = `
+        <path d="M84 128 C82 144 92 154 100 160 C108 154 118 144 116 128 Z" fill="#F2CC8F"/>
+        <path d="M80 108 L62 128 L78 130 Z M120 108 L138 128 L122 130 Z" fill="#E07A5F"/>
+        <path d="M80 82 C86 58 94 48 100 42 C106 48 114 58 120 82 C126 102 124 122 118 132 L82 132 C76 122 74 102 80 82 Z" fill="#6BA3BE"/>
+        <circle cx="100" cy="96" r="12" fill="#FFFDF7"/>`;
+      break;
+    case 'paper_boat':
+      art = `
+        <path d="M52 114 L148 114 L132 142 L68 142 Z" fill="#FFFDF7"/>
+        <path d="M100 58 L72 114 L128 114 Z" fill="#6BA3BE"/>
+        <path d="M50 144 C76 138 124 150 150 144" fill="none" stroke="#6BA3BE" stroke-width="5"/>`;
+      break;
+    case 'hot_balloon':
+      art = `
+        <path d="M68 92 C68 54 132 54 132 92 C132 114 118 124 112 130 L88 130 C82 124 68 114 68 92 Z" fill="#E07A5F"/>
+        <path d="M86 58 C92 84 92 110 92 130 M114 58 C108 84 108 110 108 130" fill="none" stroke="#F2CC8F" stroke-width="5"/>
+        <rect x="88" y="138" width="24" height="16" rx="4" fill="#F2CC8F"/>`;
+      break;
+    case 'lighthouse_glow':
+      art = `
+        <path d="M80 148 L88 76 L112 76 L120 148 Z" fill="#FFFDF7"/>
+        <path d="M84 118 L116 118 L114 98 L86 98 Z" fill="#E07A5F"/>
+        <path d="M84 76 L100 52 L116 76 Z" fill="#E07A5F"/>
+        <circle cx="100" cy="70" r="8" fill="#F2CC8F"/>`;
+      break;
+    case 'camping_tent':
+      art = `
+        <path d="M50 142 L100 62 L150 142 Z" fill="#81B29A"/>
+        <path d="M86 142 L100 100 L114 142 Z" fill="#F2CC8F"/>
+        <path d="M132 62 Q135 52 138 62 Q148 65 138 68 Q135 78 132 68 Q122 65 132 62 Z" fill="#F2CC8F"/>`;
+      break;
+    case 'warm_heart':
+      art = `
+        <path d="M100 76 C84 52 50 64 58 94 C66 122 100 148 100 148 C100 148 134 122 142 94 C150 64 116 52 100 76 Z" fill="#E07A5F"/>
+        <path d="M76 86 C72 94 74 102 80 108" fill="none" stroke="#FFFDF7" stroke-width="5"/>`;
+      break;
+    case 'golden_star':
+      art = `
+        <path d="M100 46 L115 82 L154 86 L124 112 L133 150 L100 130 L67 150 L76 112 L46 86 L85 82 Z" fill="#F2CC8F"/>
+        <circle cx="92" cy="98" r="3.5" fill="#3D322C"/><circle cx="108" cy="98" r="3.5" fill="#3D322C"/>
+        <path d="M94 108 Q100 114 106 108" fill="none"/>`;
+      break;
+    case 'kindness_apple':
+      art = `
+        <path d="M100 78 C72 68 56 96 66 126 C74 146 92 148 100 142 C108 148 126 146 134 126 C144 96 128 68 100 78 Z" fill="#E07A5F"/>
+        <path d="M100 76 C100 62 104 54 110 50" fill="none" stroke-width="4.5"/>
+        <path d="M104 66 C116 52 132 58 126 70 C118 74 108 72 104 66 Z" fill="#81B29A"/>`;
+      break;
+    case 'magic_lantern':
+      art = `
+        <path d="M88 64 C94 52 106 52 112 64" fill="none" stroke-width="4"/>
+        <path d="M74 72 C88 64 112 64 126 72 L132 134 C114 146 86 146 68 134 Z" fill="#F2CC8F"/>
+        <path d="M100 88 C110 100 110 116 100 124 C90 116 90 100 100 88 Z" fill="#FFFDF7"/>`;
+      break;
+    case 'music_note':
+      art = `
+        <path d="M84 126 L84 68 L134 58 L134 114" fill="none" stroke-width="6"/>
+        <path d="M84 78 L134 68" fill="none" stroke-width="6"/>
+        <circle cx="72" cy="130" r="14" fill="#B8A1D9"/>
+        <circle cx="122" cy="118" r="14" fill="#6BA3BE"/>`;
+      break;
+    case 'story_crown':
+    default:
+      art = `
+        <path d="M56 134 L50 78 L78 102 L100 66 L122 102 L150 78 L144 134 C116 142 84 142 56 134 Z" fill="#F2CC8F"/>
+        <circle cx="100" cy="112" r="7" fill="#E07A5F"/>
+        <circle cx="74" cy="116" r="5" fill="#6BA3BE"/>
+        <circle cx="126" cy="116" r="5" fill="#81B29A"/>`;
+      break;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Çıkartma: ${meta.trName}" data-sticker-id="${meta.id}" data-category="${meta.category}">
+    <defs>${paperFilter(u)}</defs>
+    <!-- Die-cut cream sticker backing -->
+    <g filter="url(#${u}_paper)">
+      <path d="M100 14 C152 14 186 48 186 100 C186 152 152 186 100 186 C48 186 14 152 14 100 C14 48 48 14 100 14 Z" fill="#FFFDF7" stroke="#EADBC7" stroke-width="4"/>
+      <path d="M100 24 C146 24 176 54 176 100 C176 146 146 176 100 176 C54 176 24 146 24 100 C24 54 54 24 100 24 Z" fill="${cat.accent}" fill-opacity="0.14" stroke="${cat.accent}" stroke-width="2" stroke-dasharray="6 5"/>
+      <g stroke="#3D322C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+        ${art}
+      </g>
+    </g>
+  </svg>`;
+}
+
+/**
+ * Bobo'nun Çıkartma Albümü açık sayfa panosu (1200×800 SVG).
+ * @param {{ uid?: string }} [options]
+ */
+function renderStickerBoardSvg({ uid = 'sboard' } = {}) {
+  const u = `${uid}_album`;
+  const slots = [];
+  for (let row = 0; row < 4; row++) {
+    for (let col = 0; col < 6; col++) {
+      const idx = row * 6 + col;
+      const isRight = col >= 3;
+      const x = isRight ? 660 + (col - 3) * 165 : 135 + col * 165;
+      const y = 165 + row * 160;
+      const st = STICKER_ALBUM_24[idx];
+      slots.push(
+        `<g data-sticker-slot="${st.id}" transform="translate(${x}, ${y})">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>`,
+      );
+    }
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Bobo Çıkartma Albümü Panosu" data-sticker-board="true">
+    <defs>${paperFilter(u)}</defs>
+    <g filter="url(#${u}_paper)" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Warm wooden table mat -->
+      <rect width="1200" height="800" rx="34" fill="#F3E6D3" stroke="none"/>
+      <!-- Open storybook hardcover -->
+      <rect x="28" y="34" width="1144" height="732" rx="28" fill="#E07A5F"/>
+      <!-- Left & right cream pages -->
+      <path d="M48 54 C240 44 450 48 600 68 L600 744 C450 726 240 724 48 736 Z" fill="#FFFDF7"/>
+      <path d="M1152 54 C960 44 750 48 600 68 L600 744 C750 726 960 724 1152 736 Z" fill="#FFFDF7"/>
+      <!-- Soft center spine shadow -->
+      <path d="M600 68 L600 744" fill="none" stroke="#CBB59B" stroke-width="4"/>
+      <!-- Corner decorative motifs -->
+      <path d="M88 94 Q92 80 96 94 Q110 98 96 102 Q92 116 88 102 Q74 98 88 94 Z" fill="#F2CC8F" stroke-width="2.4"/>
+      <path d="M1112 94 Q1116 80 1120 94 Q1134 98 1120 102 Q1116 116 1112 102 Q1098 98 1112 94 Z" fill="#81B29A" stroke-width="2.4"/>
+      ${slots.join('\n      ')}
+    </g>
+  </svg>`;
+}
+
+if (typeof window !== 'undefined') {
+  window.BDS_STICKERS_PACK11 = {
+    STICKER_CATEGORIES,
+    STICKER_ALBUM_24,
+    renderStickerSvg,
+    renderStickerBoardSvg,
+  };
+}
+
+})();
+// ---- 12-acilis-yas-secimi-ve-vitrin (onboarding-and-store.js) ----
+(function(){'use strict';
+/**
+ * Boya · Duy · Söyle — Studio Drop Paket 12: İlk Açılış (Onboarding), Yaş Seçimi & Mağaza Vitrin Seti
+ * Dosya: src/assets-pack/studio-drops/12-acilis-yas-secimi-ve-vitrin/onboarding-and-store.js
+ *
+ * Sanat İncili %100 uyumlu:
+ * - Uygulama İkonu (1024×1024 SVG, Android Adaptive Icon güvenli bölge uyumlu)
+ * - Açılış (Splash) Karşılama Sahnesi (1080×1920 dikey, üst logo ve alt CTA güvenli alanları boş)
+ * - 2 Yaş Profili Seçim Kartı İllüstrasyonu (480×360: 3–4 Yaş Minik Kâşifler & 5–7 Yaş Masal Kâşifleri)
+ * - 1 Ebeveyn Kapısı (Parent Gate) Sakin Kart Çerçevesi (640×420, orta güvenli alan `data-slot="parent-gate-safe"`)
+ */
+
+const ONBOARDING_ASSETS_5 = Object.freeze([
+  { id: 'app_icon_1024', fileName: 'svg/app-icon-1024.svg', trName: 'Uygulama İkonu (1024×1024)', enName: 'App Store & Android Icon', aspectRatio: '1:1', ageMode: 'all' },
+  { id: 'splash_welcome', fileName: 'svg/splash-welcome-scene.svg', trName: 'Açılış (Splash) Sahnesi', enName: 'Welcome Splash Scene', aspectRatio: '9:16', ageMode: 'all' },
+  { id: 'age_card_3_4', fileName: 'svg/age-card-3-4.svg', trName: '3–4 Yaş Profil İllüstrasyonu', enName: 'Age 3-4 Explorer Card', aspectRatio: '4:3', ageMode: '3-4' },
+  { id: 'age_card_5_7', fileName: 'svg/age-card-5-7.svg', trName: '5–7 Yaş Profil İllüstrasyonu', enName: 'Age 5-7 Storyteller Card', aspectRatio: '4:3', ageMode: '5-7' },
+  { id: 'parent_gate_frame', fileName: 'svg/parent-gate-frame.svg', trName: 'Ebeveyn Kapısı Çerçevesi', enName: 'Parent Gate Frame', aspectRatio: '32:21', ageMode: 'all' },
+]);
+
+function paperFilter(uid) {
+  return `<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>`;
+}
+
+/**
+ * 1024×1024 Android Adaptive Icon / Google Play uyumlu Bobo Uygulama İkonu SVG.
+ * @param {{ uid?: string }} [options]
+ */
+function renderAppIcon1024Svg({ uid = 'icon1024' } = {}) {
+  const u = `${uid}_app`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Boya Duy Söyle Uygulama İkonu">
+    <defs>
+      ${paperFilter(u)}
+      <radialGradient id="${u}_bg" cx="50%" cy="42%" r="62%">
+        <stop offset="0%" stop-color="#FFFDF7"/>
+        <stop offset="68%" stop-color="#F8E7CA"/>
+        <stop offset="100%" stop-color="#F2CC8F"/>
+      </radialGradient>
+      <linearGradient id="${u}_fur" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#E8A464"/>
+        <stop offset="100%" stop-color="#CC7D40"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${u}_paper)" stroke="#3D322C" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Full bleed warm storybook background (safe for squircle & circle masking) -->
+      <rect width="1024" height="1024" rx="220" fill="url(#${u}_bg)" stroke="none"/>
+      <!-- Soft pastel rainbow arc behind Bobo -->
+      <path d="M220 690 C250 320 774 320 804 690" fill="none" stroke="#E07A5F" stroke-width="46" opacity="0.82"/>
+      <path d="M276 690 C306 392 718 392 748 690" fill="none" stroke="#81B29A" stroke-width="42" opacity="0.82"/>
+      <path d="M330 690 C358 462 666 462 694 690" fill="none" stroke="#6BA3BE" stroke-width="38" opacity="0.82"/>
+      <!-- Bobo ears -->
+      <path d="M396 364 C338 206 410 156 468 296 Z" fill="url(#${u}_fur)"/>
+      <path d="M408 344 C374 244 414 214 448 300 Z" fill="#FFF4E0" stroke-width="10"/>
+      <path d="M628 364 C686 206 614 156 556 296 Z" fill="url(#${u}_fur)"/>
+      <path d="M616 344 C650 244 610 214 576 300 Z" fill="#FFF4E0" stroke-width="10"/>
+      <!-- Bobo cheerful painter beret -->
+      <path d="M398 308 C422 216 612 212 634 306 C570 330 456 330 398 308 Z" fill="#E07A5F"/>
+      <path d="M512 238 C516 206 534 198 542 218" fill="none"/>
+      <!-- Bobo warm face & shoulders -->
+      <path d="M352 742 C356 618 416 556 512 556 C608 556 668 618 672 742 C586 780 438 780 352 742 Z" fill="url(#${u}_fur)"/>
+      <path d="M424 748 C430 648 468 610 512 610 C556 610 594 648 600 748 C546 768 478 768 424 748 Z" fill="#FFF4E0" stroke-width="12"/>
+      <path d="M356 466 C356 332 668 332 668 466 C668 584 596 626 512 626 C428 626 356 584 356 466 Z" fill="url(#${u}_fur)"/>
+      <!-- Muzzle -->
+      <path d="M438 518 C456 474 568 474 586 518 C590 572 550 598 512 598 C474 598 434 572 438 518 Z" fill="#FFF4E0" stroke-width="10"/>
+      <!-- Expressive chestnut eyes with dual highlights -->
+      <circle cx="446" cy="456" r="26" fill="#4A3528" stroke="none"/>
+      <circle cx="437" cy="446" r="9" fill="#FFFDF7" stroke="none"/>
+      <circle cx="454" cy="466" r="4.5" fill="#FFFDF7" stroke="none"/>
+      <circle cx="578" cy="456" r="26" fill="#4A3528" stroke="none"/>
+      <circle cx="569" cy="446" r="9" fill="#FFFDF7" stroke="none"/>
+      <circle cx="586" cy="466" r="4.5" fill="#FFFDF7" stroke="none"/>
+      <!-- Blush, nose & warm smile -->
+      <ellipse cx="408" cy="508" rx="28" ry="16" fill="#EE9A82" opacity="0.45" stroke="none"/>
+      <ellipse cx="616" cy="508" rx="28" ry="16" fill="#EE9A82" opacity="0.45" stroke="none"/>
+      <path d="M492 508 C502 496 522 496 532 508 C524 524 500 524 492 508 Z" fill="#3D322C" stroke="none"/>
+      <path d="M472 544 Q512 580 552 544" fill="none" stroke-width="14"/>
+      <!-- Coral paintbrush held happily -->
+      <path d="M686 688 L774 554 L806 576 L718 710 Z" fill="#F2CC8F" stroke-width="14"/>
+      <path d="M774 554 C794 506 846 498 852 536 C842 562 820 576 806 576 Z" fill="#E07A5F" stroke-width="14"/>
+      <!-- Sparkle stars -->
+      <path d="M238 290 Q250 246 262 290 Q306 302 262 314 Q250 358 238 314 Q194 302 238 290 Z" fill="#FFFDF7" stroke-width="12"/>
+      <path d="M776 266 Q784 236 792 266 Q822 274 792 282 Q784 312 776 282 Q746 274 776 266 Z" fill="#B8A1D9" stroke-width="12"/>
+    </g>
+  </svg>`;
+}
+
+/**
+ * 1080×1920 (9:16) Açılış / Splash Karşılama Sahnesi SVG.
+ * Üst alan (`logo-safe-top`) ve alt alan (`cta-safe-bottom`) metin/buton için ferah bırakılmıştır.
+ * @param {{ uid?: string }} [options]
+ */
+function renderSplashSceneSvg({ uid = 'splash' } = {}) {
+  const u = `${uid}_wel`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" role="img" aria-label="Boya Duy Söyle Açılış Sahnesi">
+    <defs>
+      ${paperFilter(u)}
+      <linearGradient id="${u}_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#84BCD4"/>
+        <stop offset="48%" stop-color="#CDE8F0"/>
+        <stop offset="100%" stop-color="#FFFDF7"/>
+      </linearGradient>
+      <radialGradient id="${u}_sun" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFF6CE"/>
+        <stop offset="100%" stop-color="#F2CC8F" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <g filter="url(#${u}_paper)" stroke="#3D322C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="1080" height="1920" fill="url(#${u}_sky)" stroke="none"/>
+      <!-- Warm sun glow -->
+      <circle cx="848" cy="312" r="220" fill="url(#${u}_sun)" stroke="none"/>
+      <circle cx="848" cy="312" r="78" fill="#F2CC8F"/>
+      <!-- Soft drifting clouds -->
+      <path d="M120 356 C108 308 156 280 206 292 C236 254 312 258 336 298 C384 294 412 336 392 372 C372 396 154 398 120 356 Z" fill="#FFFDF7"/>
+      <path d="M620 500 C610 462 652 440 694 450 C718 420 778 424 798 456 C836 452 858 486 842 514 C826 534 648 536 620 500 Z" fill="#FFFDF7"/>
+      <!-- Safe top logo zone marker (invisible) -->
+      <g data-slot="logo-safe-top" data-bounds="140,180,800,360"></g>
+      <!-- Rainbow bridge arc across midground -->
+      <path d="M60 1120 C200 760 880 760 1020 1120" fill="none" stroke="#E07A5F" stroke-width="28" opacity="0.72"/>
+      <path d="M98 1134 C228 812 852 812 982 1134" fill="none" stroke="#F2CC8F" stroke-width="24" opacity="0.78"/>
+      <path d="M134 1148 C254 862 826 862 946 1148" fill="none" stroke="#81B29A" stroke-width="22" opacity="0.78"/>
+      <!-- Distant storybook town cottages on the rolling hills -->
+      <path d="M-20 1240 C260 1060 580 1090 1100 1210 L1100 1920 L-20 1920 Z" fill="#A5CEB0"/>
+      <g>
+        <path d="M170 1140 L238 1076 L306 1140 Z" fill="#E07A5F"/>
+        <rect x="188" y="1140" width="100" height="86" rx="10" fill="#FFFDF7"/>
+        <rect x="224" y="1174" width="28" height="52" rx="12" fill="#81B29A"/>
+        <path d="M770 1126 L844 1058 L918 1126 Z" fill="#B8A1D9"/>
+        <rect x="788" y="1126" width="112" height="92" rx="10" fill="#FFFDF7"/>
+        <circle cx="844" cy="1166" r="18" fill="#F2CC8F"/>
+      </g>
+      <!-- Foreground lush hill & cream path -->
+      <path d="M-20 1380 C300 1250 740 1270 1100 1390 L1100 1920 L-20 1920 Z" fill="#81B29A"/>
+      <path d="M340 1920 C400 1660 460 1520 540 1340 C580 1340 620 1346 650 1360 C620 1540 680 1720 760 1920 Z" fill="#F7E8D0"/>
+      <!-- Safe bottom CTA zone marker -->
+      <g data-slot="cta-safe-bottom" data-bounds="140,1520,800,280"></g>
+      <!-- Center mascot anchor for animated Bobo (Paket 01) -->
+      <g data-slot="bobo-welcome-slot" data-anchor="540,1290">
+        <ellipse cx="540" cy="1340" rx="110" ry="22" fill="#3D322C" opacity="0.14" stroke="none"/>
+      </g>
+    </g>
+  </svg>`;
+}
+
+/**
+ * 2 Yaş Profili Seçim Kartı İllüstrasyonu (480×360 SVG): '3-4' veya '5-7'.
+ * @param {'3-4' | '5-7'} ageMode
+ * @param {{ uid?: string }} [options]
+ */
+function renderAgeProfileCardSvg(ageMode = '3-4', { uid = 'agec' } = {}) {
+  const isMini = ageMode === '3-4';
+  const u = `${uid}_${isMini ? '34' : '57'}`;
+
+  const content = isMini
+    ? `
+      <!-- Soft pastel meadow backdrop -->
+      <rect x="12" y="12" width="456" height="336" rx="30" fill="#FFF8E8"/>
+      <path d="M12 264 C140 228 340 232 468 264 L468 318 C468 336 452 348 436 348 L44 348 C26 348 12 336 12 318 Z" fill="#B5D8BE" stroke="none"/>
+      <!-- 3 big friendly tactile paint blobs (3-4 age metaphor) -->
+      <path d="M88 188 C66 154 114 134 134 166 C148 192 110 218 88 188 Z" fill="#E07A5F"/>
+      <path d="M356 172 C338 140 384 124 402 154 C414 180 376 202 356 172 Z" fill="#6BA3BE"/>
+      <path d="M342 264 C324 236 368 222 384 248 C394 270 360 288 342 264 Z" fill="#F2CC8F"/>
+      <!-- Cozy smiling Bobo portrait -->
+      <path d="M206 124 C188 74 212 62 228 104 M274 124 C292 74 268 62 252 104" fill="#E39B5A"/>
+      <path d="M188 184 C188 118 292 118 292 184 C292 238 264 256 240 256 C216 256 188 238 188 184 Z" fill="#E39B5A"/>
+      <path d="M214 198 C222 180 258 180 266 198 C266 222 214 222 214 198 Z" fill="#FFF4E0"/>
+      <circle cx="220" cy="176" r="6" fill="#3D322C"/><circle cx="260" cy="176" r="6" fill="#3D322C"/>
+      <path d="M230 206 Q240 216 250 206" fill="none"/>
+      <!-- Giant happy daisy flower -->
+      <path d="M126 284 L126 242" fill="none" stroke="#81B29A" stroke-width="6"/>
+      <path d="M126 232 C108 202 144 202 126 232 C156 214 156 250 126 232 C144 262 108 262 126 232 C96 250 96 214 126 232 Z" fill="#FFFDF7"/>
+      <circle cx="126" cy="232" r="10" fill="#F2CC8F"/>`
+    : `
+      <!-- Soft twilight-sky & storybook adventure backdrop -->
+      <rect x="12" y="12" width="456" height="336" rx="30" fill="#EFF6FA"/>
+      <path d="M12 264 C140 232 340 226 468 264 L468 318 C468 336 452 348 436 348 L44 348 C26 348 12 336 12 318 Z" fill="#9CC4D8" stroke="none"/>
+      <!-- Open storybook & shooting star -->
+      <path d="M62 246 C86 238 112 242 120 252 C128 242 154 238 178 246 L178 296 C154 288 128 292 120 302 C112 292 86 288 62 296 Z" fill="#FFFDF7"/>
+      <path d="M120 252 L120 302" fill="none"/>
+      <!-- Mini star rocket -->
+      <path d="M364 114 C374 88 386 78 394 72 C402 78 414 88 424 114 C428 134 426 154 420 164 L368 164 C362 154 360 134 364 114 Z" fill="#E07A5F"/>
+      <circle cx="394" cy="128" r="10" fill="#FFFDF7"/>
+      <path d="M380 164 C378 180 388 188 394 194 C400 188 410 180 408 164 Z" fill="#F2CC8F"/>
+      <!-- Explorer Bobo with scarf & magnifying glass -->
+      <path d="M206 120 C188 70 212 58 228 100 M274 120 C292 70 268 58 252 100" fill="#E39B5A"/>
+      <path d="M188 180 C188 114 292 114 292 180 C292 234 264 252 240 252 C216 252 188 234 188 180 Z" fill="#E39B5A"/>
+      <path d="M214 194 C222 176 258 176 266 194 C266 218 214 218 214 194 Z" fill="#FFF4E0"/>
+      <circle cx="220" cy="172" r="6" fill="#3D322C"/><circle cx="260" cy="172" r="6" fill="#3D322C"/>
+      <path d="M230 202 Q240 212 250 202" fill="none"/>
+      <path d="M202 244 C228 258 252 258 278 244 C278 262 262 272 240 272 C218 272 202 262 202 244 Z" fill="#81B29A"/>
+      <!-- Magnifying glass & sparkle -->
+      <circle cx="332" cy="242" r="24" fill="#FFFDF7" fill-opacity="0.8"/>
+      <path d="M350 260 L374 284" fill="none" stroke-width="7"/>
+      <path d="M98 118 Q104 96 110 118 Q132 124 110 130 Q104 152 98 130 Q76 124 98 118 Z" fill="#F2CC8F"/>`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="${isMini ? '3-4 Yaş Profil Kartı' : '5-7 Yaş Profil Kartı'}" data-age-mode="${ageMode}">
+    <defs>${paperFilter(u)}</defs>
+    <g filter="url(#${u}_paper)" stroke="#3D322C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      ${content}
+    </g>
+  </svg>`;
+}
+
+/**
+ * 640×420 Ebeveyn Kapısı (Parent Gate) sakin kart çerçevesi SVG.
+ * @param {{ uid?: string }} [options]
+ */
+function renderParentGateFrameSvg({ uid = 'pgate' } = {}) {
+  const u = `${uid}_frame`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Ebeveyn Kapısı Çerçevesi">
+    <defs>${paperFilter(u)}</defs>
+    <g filter="url(#${u}_paper)" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="14" y="14" width="612" height="392" rx="32" fill="#FFFDF7"/>
+      <rect x="28" y="28" width="584" height="364" rx="24" fill="#81B29A" fill-opacity="0.14" stroke="#81B29A" stroke-width="2.6" stroke-dasharray="9 7"/>
+      <!-- Clean central confirmation safe zone -->
+      <rect data-slot="parent-gate-safe" x="116" y="72" width="408" height="276" rx="22" fill="#FFFDF7" stroke="#EADBC7" stroke-width="2.4"/>
+      <!-- Friendly storybook brass key motif (top-left) -->
+      <circle cx="68" cy="76" r="18" fill="#F2CC8F"/>
+      <circle cx="68" cy="76" r="7" fill="#FFFDF7"/>
+      <path d="M84 82 L106 104 M98 96 L108 88 M92 102 L100 94" fill="none" stroke-width="4"/>
+      <!-- Sage olive leaves motif (bottom-right) -->
+      <path d="M542 356 C540 326 572 314 594 330 C586 356 562 368 542 356 Z" fill="#81B29A"/>
+      <path d="M554 352 C566 342 578 336 588 332" fill="none" stroke-width="2.4"/>
+    </g>
+  </svg>`;
+}
+
+if (typeof window !== 'undefined') {
+  window.BDS_ONBOARDING_PACK12 = {
+    ONBOARDING_ASSETS_5,
+    renderAppIcon1024Svg,
+    renderSplashSceneSvg,
+    renderAgeProfileCardSvg,
+    renderParentGateFrameSvg,
+  };
+}
+
+})();
+// ---- 13-bobo-meslekler-dunyasi (profession-workshops-4.js, professions-costumes-8.js) ----
+(function(){'use strict';
+/**
+ * Boya · Duy · Söyle — Studio Drop Paket 13: 4 Etkileşimli Meslek Atölyesi Sahnesi (16:9)
+ * Dosya: src/assets-pack/studio-drops/13-bobo-meslekler-dunyasi/profession-workshops-4.js
+ *
+ * 1280×720 resimli kitap atölye sahneleri (`bobo-slot`, `friend-slot` ve dokunulabilir neşeli hotspot'lar).
+ */
+
+const WORKSHOPS_4 = Object.freeze([
+  {
+    id: 'cozy_clinic',
+    trName: 'Sevimli Hayvan Kliniği',
+    enName: 'Cozy Animal Clinic',
+    hotspots: [
+      { id: 'bandage_jar', xPct: 22, yPct: 48, wordEn: 'bandage', wordTr: 'yara bandı', funTr: 'Yıldızlı yara bandı pırıldadı!' },
+      { id: 'happy_scale', xPct: 78, yPct: 74, wordEn: 'heart', wordTr: 'kalp', funTr: 'Klinik terazisi neşeyle zıpladı!' },
+    ],
+  },
+  {
+    id: 'warm_bakery',
+    trName: 'Sıcak Masal Fırını',
+    enName: 'Warm Storybook Bakery',
+    hotspots: [
+      { id: 'magic_oven', xPct: 24, yPct: 58, wordEn: 'cake', wordTr: 'pasta', funTr: 'Fırından mis gibi çilek kokusu çıktı!' },
+      { id: 'berry_jars', xPct: 80, yPct: 38, wordEn: 'berry', wordTr: 'çilek', funTr: 'Kavanozdaki çilekler kıkırdadı!' },
+    ],
+  },
+  {
+    id: 'star_station',
+    trName: 'Yıldızlı Uzay İstasyonu',
+    enName: 'Starlight Space Station',
+    hotspots: [
+      { id: 'cheese_moon', xPct: 50, yPct: 32, wordEn: 'moon', wordTr: 'ay', funTr: 'Peynir Ay göz kırptı!' },
+      { id: 'control_buttons', xPct: 20, yPct: 72, wordEn: 'rocket', wordTr: 'roket', funTr: 'Bip bop! Yıldız ışıkları dans etti!' },
+    ],
+  },
+  {
+    id: 'captain_deck',
+    trName: 'Kaptan Köprüsü & Gökkuşağı Denizi',
+    enName: 'Captain Deck & Rainbow Sea',
+    hotspots: [
+      { id: 'ship_wheel', xPct: 26, yPct: 72, wordEn: 'ship', wordTr: 'gemi', funTr: 'Dümen döndü, dalgalar şarkı söyledi!' },
+      { id: 'happy_dolphin', xPct: 76, yPct: 48, wordEn: 'dolphin', wordTr: 'yunus', funTr: 'Neşeli yunus gökkuşağına sıçradı!' },
+    ],
+  },
+]);
+
+function paperFilter(uid) {
+  return `<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>`;
+}
+
+/**
+ * 4 adet 16:9 (1280×720) Meslek Atölyesi sahnesinden birini üretir.
+ * @param {'cozy_clinic'|'warm_bakery'|'star_station'|'captain_deck'} workshopId
+ * @param {{ uid?: string }} [options]
+ */
+function renderWorkshopSceneSvg(workshopId = 'cozy_clinic', { uid = 'wrk' } = {}) {
+  const ws = WORKSHOPS_4.find((w) => w.id === workshopId) || WORKSHOPS_4[0];
+  const u = `${uid}_${ws.id}`;
+  let scene = '';
+
+  if (ws.id === 'cozy_clinic') {
+    scene = `
+      <rect width="1280" height="720" fill="#F4F8F6" stroke="none"/>
+      <rect x="0" y="510" width="1280" height="210" fill="#E8DAC6" stroke="none"/>
+      <path d="M0 510 L1280 510" fill="none"/>
+      <!-- Sunny arched window -->
+      <path d="M480 420 L480 180 C480 100 800 100 800 180 L800 420 Z" fill="#BFE2EE"/>
+      <path d="M480 280 L800 280 M640 120 L640 420" fill="none" stroke-width="5"/>
+      <!-- Rainbow shelves with bandage jars -->
+      <rect x="110" y="210" width="260" height="24" rx="10" fill="#F2CC8F"/>
+      <rect x="144" y="140" width="54" height="70" rx="14" fill="#FFFDF7"/>
+      <path d="M171 162 L171 188 M158 175 L184 175" fill="none" stroke="#E07A5F" stroke-width="6"/>
+      <rect x="236" y="150" width="58" height="60" rx="14" fill="#E89A84"/>
+      <!-- Cozy pastel checkup table -->
+      <rect x="850" y="420" width="320" height="44" rx="16" fill="#81B29A"/>
+      <rect x="886" y="464" width="24" height="146" rx="8" fill="#B07A56"/>
+      <rect x="1110" y="464" width="24" height="146" rx="8" fill="#B07A56"/>
+      <path d="M900 420 C900 390 1120 390 1120 420 Z" fill="#FFFDF7"/>`;
+  } else if (ws.id === 'warm_bakery') {
+    scene = `
+      <rect width="1280" height="720" fill="#FFF6E6" stroke="none"/>
+      <rect x="0" y="516" width="1280" height="204" fill="#E5CEAF" stroke="none"/>
+      <path d="M0 516 L1280 516" fill="none"/>
+      <!-- Warm arched storybook oven -->
+      <path d="M110 546 L110 296 C110 190 410 190 410 296 L410 546 Z" fill="#E07A5F"/>
+      <path d="M176 476 L176 346 C176 286 344 286 344 346 L344 476 Z" fill="#F2CC8F"/>
+      <path d="M210 476 C210 426 310 426 310 476 Z" fill="#FFFDF7"/>
+      <!-- Pastel bunting flags -->
+      <path d="M440 120 C680 184 940 184 1180 110" fill="none" stroke-width="3.6"/>
+      <path d="M510 140 L544 190 L578 148 Z" fill="#E07A5F"/>
+      <path d="M640 158 L674 208 L708 160 Z" fill="#81B29A"/>
+      <path d="M770 160 L804 210 L838 156 Z" fill="#F2CC8F"/>
+      <path d="M900 150 L934 200 L968 144 Z" fill="#B8A1D9"/>
+      <!-- Bakery wooden island & berry jars -->
+      <rect x="860" y="260" width="300" height="22" rx="10" fill="#D4A362"/>
+      <circle cx="930" cy="232" r="28" fill="#E07A5F"/>
+      <circle cx="1010" cy="232" r="28" fill="#81B29A"/>
+      <circle cx="1090" cy="232" r="28" fill="#F2CC8F"/>
+      <rect x="840" y="454" width="340" height="166" rx="18" fill="#FFFDF7"/>`;
+  } else if (ws.id === 'star_station') {
+    scene = `
+      <rect width="1280" height="720" fill="#5D517A" stroke="none"/>
+      <rect x="0" y="530" width="1280" height="190" fill="#9C87C2" stroke="none"/>
+      <path d="M0 530 L1280 530" fill="none"/>
+      <!-- Giant panoramic space dome window -->
+      <circle cx="640" cy="290" r="228" fill="#3D3659" stroke="#F2CC8F" stroke-width="14"/>
+      <!-- Smiling cheese moon & ringed pastel planet -->
+      <circle cx="590" cy="226" r="68" fill="#F2CC8F"/>
+      <circle cx="566" cy="206" r="14" fill="#E3B46C" stroke="none"/>
+      <circle cx="622" cy="242" r="10" fill="#E3B46C" stroke="none"/>
+      <circle cx="754" cy="316" r="42" fill="#E07A5F"/>
+      <ellipse cx="754" cy="316" rx="78" ry="18" fill="none" stroke="#81B29A" stroke-width="8"/>
+      <!-- Control console with playful glowing buttons -->
+      <path d="M80 620 L130 468 L370 468 L410 620 Z" fill="#EAE2F5"/>
+      <circle cx="182" cy="524" r="20" fill="#E07A5F"/>
+      <circle cx="248" cy="524" r="20" fill="#F2CC8F"/>
+      <circle cx="314" cy="524" r="20" fill="#81B29A"/>
+      <!-- Stars inside dome -->
+      <path d="M476 234 Q482 218 488 234 Q504 240 488 246 Q482 262 476 246 Q460 240 476 234 Z" fill="#FFF4C8" stroke="none"/>`;
+  } else {
+    scene = `
+      <linearGradient id="${u}_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#7EB8D4"/><stop offset="100%" stop-color="#FFF7E6"/>
+      </linearGradient>
+      <rect width="1280" height="720" fill="url(#${u}_sky)" stroke="none"/>
+      <!-- Rainbow over calm ocean -->
+      <path d="M420 420 C520 140 1040 140 1160 420" fill="none" stroke="#E07A5F" stroke-width="20" opacity="0.72"/>
+      <path d="M452 420 C544 182 1016 182 1128 420" fill="none" stroke="#F2CC8F" stroke-width="18" opacity="0.78"/>
+      <path d="M484 420 C568 222 992 222 1096 420" fill="none" stroke="#81B29A" stroke-width="16" opacity="0.78"/>
+      <!-- Rolling sea waves -->
+      <path d="M0 400 C180 374 360 428 560 400 C760 374 980 428 1280 392 L1280 720 L0 720 Z" fill="#6BA3BE"/>
+      <!-- Friendly jumping dolphin -->
+      <path d="M900 398 C918 320 1010 318 1036 392 C1000 380 946 382 900 398 Z" fill="#9BC9DE"/>
+      <circle cx="998" cy="356" r="4.5" fill="#3D322C"/>
+      <!-- Warm wooden ship deck & captain wheel -->
+      <path d="M0 510 C320 472 960 472 1280 510 L1280 720 L0 720 Z" fill="#D9A874"/>
+      <circle cx="320" cy="520" r="88" fill="none" stroke="#8C5B3C" stroke-width="14"/>
+      <circle cx="320" cy="520" r="24" fill="#F2CC8F"/>
+      <path d="M320 412 L320 628 M212 520 L428 520 M244 444 L396 596 M396 444 L244 596" fill="none" stroke="#8C5B3C" stroke-width="8"/>`;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Meslek Atölyesi: ${ws.trName}" data-workshop-id="${ws.id}">
+    <defs>${paperFilter(u)}</defs>
+    <g filter="url(#${u}_paper)" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      ${scene}
+      <!-- Bobo & Friend live stage slots -->
+      <g data-slot="bobo-slot" data-anchor="480,580"><ellipse cx="480" cy="602" rx="92" ry="16" fill="#3D322C" opacity="0.12" stroke="none"/></g>
+      <g data-slot="friend-slot" data-anchor="780,580"><ellipse cx="780" cy="602" rx="78" ry="14" fill="#3D322C" opacity="0.12" stroke="none"/></g>
+    </g>
+  </svg>`;
+}
+
+if (typeof window !== 'undefined') {
+  window.BDS_WORKSHOPS_PACK13 = {
+    WORKSHOPS_4,
+    renderWorkshopSceneSvg,
+  };
+}
+
+/**
+ * Boya · Duy · Söyle — Studio Drop Paket 13: Bobo'nun Meslekler Dünyası (8 Meslek + 8 Alet)
+ * Dosya: src/assets-pack/studio-drops/13-bobo-meslekler-dunyasi/professions-costumes-8.js
+ *
+ * Sanat İncili %100 uyumlu:
+ * - Cinsiyet kalıplarından uzak, sıcak ve eğlenceli 8 tam meslek Bobo SVG'si (400×400)
+ * - Her SVG'de Paket 14 Canlı Hareket Motoruyla uyumlu `data-rig` grupları (`head`, `ear-l`, `ear-r`, `eyes`, `tail`, `arm-l`, `arm-r`, `tool`, `body`)
+ * - 8 bağımsız meslek aleti / rozeti (200×200 SVG)
+ */
+
+const PROFESSIONS_8 = Object.freeze([
+  {
+    id: 'vet_doctor',
+    trName: 'Veteriner Bobo',
+    enName: 'Doctor Bobo',
+    toolTr: 'Sihirli Stetoskop',
+    toolEn: 'Magic Stethoscope',
+    workshopId: 'cozy_clinic',
+    phraseTr: 'Tık tık! Kalbin çok güzel atıyor!',
+    phraseEn: 'Lub-dub! Your heart is happy!',
+    accent: '#6BA3BE',
+  },
+  {
+    id: 'chef_baker',
+    trName: 'Pastacı Bobo',
+    enName: 'Chef Bobo',
+    toolTr: 'Çırpıcı ve Çilekli Kek',
+    toolEn: 'Whisk & Berry Cake',
+    workshopId: 'warm_bakery',
+    phraseTr: 'Karıştır, karıştır! Kekimiz kabarıyor!',
+    phraseEn: 'Mix, mix! The cake is rising!',
+    accent: '#E07A5F',
+  },
+  {
+    id: 'firefighter',
+    trName: 'İtfaiyeci Bobo',
+    enName: 'Firefighter Bobo',
+    toolTr: 'Gökkuşağı Su Hortumu',
+    toolEn: 'Rainbow Water Hose',
+    workshopId: 'captain_deck',
+    phraseTr: 'Fışşş! Gökkuşağı köpükleriyle yardıma geldim!',
+    phraseEn: 'Whoosh! Rainbow bubbles to the rescue!',
+    accent: '#E07A5F',
+  },
+  {
+    id: 'astronaut',
+    trName: 'Astronot Bobo',
+    enName: 'Astronaut Bobo',
+    toolTr: 'Yıldız Roket Çantası',
+    toolEn: 'Star Rocket Pack',
+    workshopId: 'star_station',
+    phraseTr: '3, 2, 1… Yıldızların arasında süzülüyoruz!',
+    phraseEn: '3, 2, 1… Floating among the stars!',
+    accent: '#B8A1D9',
+  },
+  {
+    id: 'gardener',
+    trName: 'Bahçıvan Bobo',
+    enName: 'Gardener Bobo',
+    toolTr: 'Filizli Bahçe Küreği',
+    toolEn: 'Sprout Trowel',
+    workshopId: 'warm_bakery',
+    phraseTr: 'Minik tohum, şarkı söyleyince kocaman açar!',
+    phraseEn: 'Little seed, grow tall and bright!',
+    accent: '#81B29A',
+  },
+  {
+    id: 'captain',
+    trName: 'Kaptan Bobo',
+    enName: 'Captain Bobo',
+    toolTr: 'Kâşif Dürbünü',
+    toolEn: 'Explorer Spyglass',
+    workshopId: 'captain_deck',
+    phraseTr: 'Dürbünden bak! İleride neşeli yunuslar var!',
+    phraseEn: 'Look ahead! Friendly dolphins are jumping!',
+    accent: '#6BA3BE',
+  },
+  {
+    id: 'musician',
+    trName: 'Orkestra Şefi Bobo',
+    enName: 'Conductor Bobo',
+    toolTr: 'Sihirli Müzik Bageti',
+    toolEn: 'Magic Baton',
+    workshopId: 'cozy_clinic',
+    phraseTr: 'Bir, iki, üç! Orman orkestrası başlasın!',
+    phraseEn: 'One, two, three! Let the music play!',
+    accent: '#F2CC8F',
+  },
+  {
+    id: 'architect',
+    trName: 'Mimar & Mucit Bobo',
+    enName: 'Inventor Bobo',
+    toolTr: 'Plan Rulosu & Bloklar',
+    toolEn: 'Blueprints & Blocks',
+    workshopId: 'star_station',
+    phraseTr: 'Ölçelim, çizelim, en sağlam kuleyi kuralım!',
+    phraseEn: 'Measure and build a tall, happy tower!',
+    accent: '#F2CC8F',
+  },
+]);
+
+function paperFilter(uid) {
+  return `<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>`;
+}
+
+/**
+ * Seçili mesleğe göre giyinmiş, tam rig'li (harekete hazır) Bobo SVG üretir (400×400).
+ * @param {'vet_doctor'|'chef_baker'|'firefighter'|'astronaut'|'gardener'|'captain'|'musician'|'architect'} professionId
+ * @param {{ uid?: string, animated?: boolean }} [options]
+ */
+function renderProfessionBoboSvg(professionId = 'vet_doctor', { uid = 'pbobo', animated = true } = {}) {
+  const prof = PROFESSIONS_8.find((p) => p.id === professionId) || PROFESSIONS_8[0];
+  const u = `${uid}_${prof.id}`;
+
+  let hat = '';
+  let outfit = '';
+  let handTool = '';
+
+  switch (prof.id) {
+    case 'vet_doctor':
+      hat = `
+        <path d="M148 118 C178 106 222 106 252 118" fill="none" stroke="#6BA3BE" stroke-width="7"/>
+        <circle cx="200" cy="106" r="16" fill="#FFFDF7"/><circle cx="200" cy="106" r="7" fill="#6BA3BE"/>`;
+      outfit = `
+        <path d="M144 214 C174 206 226 206 256 214 L268 318 C226 330 174 330 132 318 Z" fill="#FFFDF7"/>
+        <path d="M200 214 L200 322" fill="none" stroke-width="2.6"/>
+        <path d="M170 212 C164 252 182 268 200 268 C218 268 236 252 230 212" fill="none" stroke="#6BA3BE" stroke-width="5"/>
+        <circle cx="200" cy="276" r="10" fill="#F2CC8F"/>
+        <path d="M226 266 C220 256 208 262 212 272 C216 280 226 286 226 286 C226 286 236 280 240 272 C244 262 232 256 226 266 Z" fill="#E07A5F" stroke-width="2.4"/>`;
+      handTool = `
+        <rect x="86" y="242" width="52" height="40" rx="10" fill="#FFFDF7"/>
+        <path d="M102 242 C102 230 122 230 122 242" fill="none"/>
+        <path d="M112 254 L112 272 M103 263 L121 263" fill="none" stroke="#E07A5F" stroke-width="5"/>`;
+      break;
+
+    case 'chef_baker':
+      hat = `
+        <path d="M152 114 C132 82 156 54 182 64 C192 44 214 44 222 64 C248 54 270 82 248 114 Z" fill="#FFFDF7"/>
+        <rect x="156" y="106" width="88" height="18" rx="6" fill="#FFFDF7"/>
+        <path d="M158 116 L242 116" fill="none" stroke="#E07A5F" stroke-width="3.5"/>`;
+      outfit = `
+        <path d="M156 222 C180 216 220 216 244 222 L256 318 C220 328 180 328 144 318 Z" fill="#FFFDF7"/>
+        <path d="M156 250 L244 250" fill="none" stroke="#E07A5F" stroke-width="4"/>
+        <path d="M180 268 L220 268 L216 296 L184 296 Z" fill="#F2CC8F" stroke-width="2.6"/>`;
+      handTool = `
+        <path d="M116 256 L92 204" fill="none" stroke="#8C5B3C" stroke-width="6"/>
+        <path d="M84 184 C74 196 86 212 96 204 C106 196 98 176 84 184 Z" fill="none" stroke="#6BA3BE" stroke-width="3"/>
+        <path d="M276 244 C276 226 308 226 308 244 L302 268 L282 268 Z" fill="#E89A84"/>
+        <circle cx="292" cy="226" r="6" fill="#E07A5F"/>`;
+      break;
+
+    case 'firefighter':
+      hat = `
+        <path d="M138 122 C148 72 252 72 262 122 C226 130 174 130 138 122 Z" fill="#F2CC8F"/>
+        <path d="M188 94 L212 94 L208 114 L192 114 Z" fill="#E07A5F"/>`;
+      outfit = `
+        <path d="M142 214 C174 206 226 206 258 214 L270 318 C226 330 174 330 130 318 Z" fill="#E07A5F"/>
+        <rect x="138" y="256" width="124" height="14" rx="4" fill="#F2CC8F"/>
+        <rect x="134" y="294" width="132" height="12" rx="4" fill="#F2CC8F"/>`;
+      handTool = `
+        <path d="M124 252 C104 252 94 236 84 226" fill="none" stroke="#6BA3BE" stroke-width="8"/>
+        <path d="M86 224 L68 212 L76 202 L94 214 Z" fill="#F2CC8F"/>
+        <path d="M62 204 C44 192 42 176 58 176 M56 214 C36 210 34 198 48 192" fill="none" stroke="#6BA3BE" stroke-width="4"/>`;
+      break;
+
+    case 'astronaut':
+      hat = `
+        <circle cx="200" cy="154" r="68" fill="#6BA3BE" fill-opacity="0.22" stroke="#6BA3BE" stroke-width="4.5"/>
+        <path d="M158 120 C168 104 186 98 202 98" fill="none" stroke="#FFFDF7" stroke-width="6" opacity="0.8"/>`;
+      outfit = `
+        <path d="M140 214 C174 206 226 206 260 214 L272 318 C226 330 174 330 128 318 Z" fill="#FFFDF7"/>
+        <rect x="174" y="242" width="52" height="36" rx="8" fill="#B8A1D9"/>
+        <circle cx="188" cy="260" r="5" fill="#F2CC8F"/><circle cx="212" cy="260" r="5" fill="#E07A5F"/>`;
+      handTool = `
+        <path d="M96 226 Q104 206 112 226 Q132 234 112 242 Q104 262 96 242 Q76 234 96 226 Z" fill="#F2CC8F"/>`;
+      break;
+
+    case 'gardener':
+      hat = `
+        <path d="M126 122 C164 110 236 110 274 122 C244 134 156 134 126 122 Z" fill="#F2CC8F"/>
+        <path d="M156 118 C164 82 236 82 244 118 Z" fill="#F2CC8F"/>
+        <path d="M158 112 L242 112" fill="none" stroke="#81B29A" stroke-width="6"/>
+        <circle cx="232" cy="104" r="8" fill="#FFFDF7"/><circle cx="232" cy="104" r="3.5" fill="#E07A5F"/>`;
+      outfit = `
+        <path d="M150 220 L250 220 L262 320 C222 330 178 330 138 320 Z" fill="#81B29A"/>
+        <path d="M164 208 L168 232 M236 208 L232 232" fill="none" stroke="#81B29A" stroke-width="8"/>
+        <path d="M180 264 L220 264 L216 294 L184 294 Z" fill="#F2CC8F"/>
+        <path d="M200 264 C194 248 206 244 200 264 C214 252 216 264 200 264 Z" fill="#6FA489"/>`;
+      handTool = `
+        <path d="M114 252 L92 226" fill="none" stroke="#B07A56" stroke-width="6"/>
+        <path d="M92 226 L70 202 C62 214 68 230 82 234 Z" fill="#6BA3BE"/>`;
+      break;
+
+    case 'captain':
+      hat = `
+        <path d="M154 116 C160 80 240 80 246 116 Z" fill="#FFFDF7"/>
+        <path d="M148 116 L252 116 L246 126 L154 126 Z" fill="#3D322C"/>
+        <circle cx="200" cy="98" r="7" fill="#F2CC8F"/>`;
+      outfit = `
+        <path d="M144 214 C174 206 226 206 256 214 L266 318 C224 330 176 330 134 318 Z" fill="#6BA3BE"/>
+        <path d="M168 214 L200 250 L232 214 Z" fill="#FFFDF7"/>
+        <path d="M186 236 L200 254 L214 236" fill="none" stroke="#E07A5F" stroke-width="5"/>`;
+      handTool = `
+        <path d="M126 246 L76 216 L84 202 L134 232 Z" fill="#F2CC8F"/>
+        <circle cx="78" cy="208" r="8" fill="#6BA3BE"/>`;
+      break;
+
+    case 'musician':
+      hat = `
+        <path d="M174 96 L174 68 L224 60 L224 88" fill="none" stroke="#B8A1D9" stroke-width="4.5"/>
+        <circle cx="168" cy="98" r="7" fill="#B8A1D9"/><circle cx="218" cy="90" r="7" fill="#F2CC8F"/>`;
+      outfit = `
+        <path d="M146 214 C174 206 226 206 254 214 L264 318 C222 330 178 330 136 318 Z" fill="#B8A1D9"/>
+        <path d="M180 218 L200 230 L220 218 L220 238 L200 228 L180 238 Z" fill="#E07A5F"/>
+        <circle cx="200" cy="228" r="5" fill="#F2CC8F"/>`;
+      handTool = `
+        <path d="M126 248 L72 192" fill="none" stroke="#3D322C" stroke-width="4.5"/>
+        <path d="M68 184 Q72 170 76 184 Q90 188 76 192 Q72 206 68 192 Q54 188 68 184 Z" fill="#F2CC8F"/>`;
+      break;
+
+    case 'architect':
+    default:
+      hat = `
+        <rect x="160" y="96" width="32" height="22" rx="10" fill="#A9D3E6"/>
+        <rect x="208" y="96" width="32" height="22" rx="10" fill="#A9D3E6"/>
+        <path d="M192 106 L208 106 M148 112 L160 108 M240 108 L252 112" fill="none" stroke="#3D322C" stroke-width="4"/>`;
+      outfit = `
+        <path d="M148 214 C174 206 226 206 252 214 L264 318 C222 330 178 330 136 318 Z" fill="#F2CC8F"/>
+        <rect x="162" y="266" width="76" height="32" rx="8" fill="#E07A5F"/>
+        <path d="M180 266 L180 298 M220 266 L220 298" fill="none" stroke-width="2.6"/>`;
+      handTool = `
+        <path d="M84 224 L128 210 L134 234 L90 248 Z" fill="#6BA3BE"/>
+        <ellipse cx="87" cy="236" rx="6" ry="12" fill="#FFFDF7"/>`;
+      break;
+  }
+
+  const animCss = animated
+    ? `<style>
+      .${u}_bob { animation: ${u}_idle 3.4s ease-in-out infinite; transform-origin: 200px 350px; }
+      .${u}_tail { animation: ${u}_wag 2.2s ease-in-out infinite; transform-origin: 256px 294px; }
+      .${u}_tool { animation: ${u}_wave 2.6s ease-in-out infinite; transform-origin: 136px 248px; }
+      @keyframes ${u}_idle { 0%,100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-4px) scaleY(1.015); } }
+      @keyframes ${u}_wag { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(9deg); } }
+      @keyframes ${u}_wave { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
+      @media (prefers-reduced-motion: reduce) { .${u}_bob, .${u}_tail, .${u}_tool { animation: none; } }
+    </style>`
+    : '';
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="${prof.trName}" data-profession-id="${prof.id}" data-rigged="true">
+    <defs>
+      ${paperFilter(u)}
+      <linearGradient id="${u}_fur" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#E7A262"/>
+        <stop offset="100%" stop-color="#C97A3D"/>
+      </linearGradient>
+    </defs>
+    ${animCss}
+    <g filter="url(#${u}_paper)" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Ground shadow -->
+      <ellipse cx="200" cy="354" rx="76" ry="14" fill="#3D322C" opacity="0.12" stroke="none"/>
+      <g data-rig="body" class="${u}_bob">
+        <!-- Wagging kangaroo tail -->
+        <g data-rig="tail" class="${u}_tail">
+          <path d="M254 292 C298 294 334 274 342 246 C348 278 318 320 256 318 Z" fill="url(#${u}_fur)"/>
+        </g>
+        <!-- Feet -->
+        <path d="M150 326 C142 348 164 358 184 352 C192 346 188 330 182 324 Z" fill="url(#${u}_fur)"/>
+        <path d="M250 326 C258 348 236 358 216 352 C208 346 212 330 218 324 Z" fill="url(#${u}_fur)"/>
+        <!-- Body + profession outfit -->
+        <path d="M142 216 C132 254 134 304 150 328 C180 338 220 338 250 328 C266 304 268 254 258 216 Z" fill="url(#${u}_fur)"/>
+        <g data-slot="outfit" data-anchor="200,255">${outfit}</g>
+        <!-- Arms & profession tool -->
+        <g data-rig="arm-l" class="${u}_tool">
+          <path d="M146 232 C122 238 112 256 126 268 C138 272 152 260 156 246" fill="url(#${u}_fur)"/>
+          <g data-rig="tool" data-slot="hand" data-anchor="136,246">${handTool}</g>
+        </g>
+        <g data-rig="arm-r">
+          <path d="M254 232 C278 238 286 258 272 268 C260 272 248 260 244 246" fill="url(#${u}_fur)"/>
+        </g>
+        <!-- Head, ears & eyes -->
+        <g data-rig="head" style="transform-origin: 200px 206px;">
+          <g data-rig="ear-l" style="transform-origin: 168px 124px;">
+            <path d="M162 128 C142 74 166 56 186 106 Z" fill="url(#${u}_fur)"/>
+            <path d="M166 122 C154 88 168 78 180 108 Z" fill="#FFF4E0" stroke-width="2.4"/>
+          </g>
+          <g data-rig="ear-r" style="transform-origin: 232px 124px;">
+            <path d="M238 128 C258 74 234 56 214 106 Z" fill="url(#${u}_fur)"/>
+            <path d="M234 122 C246 88 232 78 220 108 Z" fill="#FFF4E0" stroke-width="2.4"/>
+          </g>
+          <path d="M144 160 C144 108 256 108 256 160 C256 202 230 218 200 218 C170 218 144 202 144 160 Z" fill="url(#${u}_fur)"/>
+          <path d="M172 176 C180 158 220 158 228 176 C230 198 214 208 200 208 C186 208 170 198 172 176 Z" fill="#FFF4E0" stroke-width="2.6"/>
+          <g data-rig="eyes">
+            <circle cx="176" cy="156" r="9" fill="#4A3528" stroke="none"/>
+            <circle cx="173" cy="152" r="3" fill="#FFFDF7" stroke="none"/>
+            <circle cx="224" cy="156" r="9" fill="#4A3528" stroke="none"/>
+            <circle cx="221" cy="152" r="3" fill="#FFFDF7" stroke="none"/>
+          </g>
+          <ellipse cx="160" cy="176" rx="10" ry="6" fill="#EE9A82" opacity="0.45" stroke="none"/>
+          <ellipse cx="240" cy="176" rx="10" ry="6" fill="#EE9A82" opacity="0.45" stroke="none"/>
+          <path d="M194 172 C198 168 202 168 206 172 C204 178 196 178 194 172 Z" fill="#3D322C" stroke="none"/>
+          <path d="M188 188 Q200 200 212 188" fill="none" stroke-width="3.2"/>
+          <g data-slot="head" data-anchor="200,118">${hat}</g>
+        </g>
+      </g>
+    </g>
+  </svg>`;
+}
+
+/**
+ * 8 Meslek Aleti / Etkileşim Rozeti SVG (200×200).
+ * @param {'vet_doctor'|'chef_baker'|'firefighter'|'astronaut'|'gardener'|'captain'|'musician'|'architect'} professionId
+ * @param {{ uid?: string }} [options]
+ */
+function renderProfessionToolSvg(professionId = 'vet_doctor', { uid = 'ptool' } = {}) {
+  const prof = PROFESSIONS_8.find((p) => p.id === professionId) || PROFESSIONS_8[0];
+  const u = `${uid}_${prof.id}`;
+  let art = '';
+
+  switch (prof.id) {
+    case 'vet_doctor':
+      art = `
+        <path d="M68 62 C64 114 92 132 114 128 C134 124 142 98 136 62" fill="none" stroke="#6BA3BE" stroke-width="8"/>
+        <circle cx="68" cy="58" r="8" fill="#3D322C"/><circle cx="136" cy="58" r="8" fill="#3D322C"/>
+        <path d="M104 128 C104 150 124 154 134 144" fill="none" stroke="#6BA3BE" stroke-width="6"/>
+        <circle cx="140" cy="138" r="16" fill="#F2CC8F"/>`;
+      break;
+    case 'chef_baker':
+      art = `
+        <path d="M56 126 C56 96 144 96 144 126 L136 154 L64 154 Z" fill="#E89A84"/>
+        <path d="M52 122 C64 102 82 114 100 102 C118 114 136 102 148 122 C136 134 64 134 52 122 Z" fill="#FFFDF7"/>
+        <circle cx="100" cy="86" r="14" fill="#E07A5F"/>
+        <path d="M100 72 C104 62 114 64 110 74" fill="#81B29A"/>`;
+      break;
+    case 'firefighter':
+      art = `
+        <path d="M52 144 C78 138 96 116 108 98" fill="none" stroke="#E07A5F" stroke-width="12"/>
+        <path d="M98 92 L124 72 L134 86 L108 106 Z" fill="#F2CC8F"/>
+        <path d="M132 68 C148 56 164 60 156 76 M140 82 C158 78 168 88 154 96" fill="none" stroke="#6BA3BE" stroke-width="5"/>`;
+      break;
+    case 'astronaut':
+      art = `
+        <path d="M78 130 C76 148 88 158 100 164 C112 158 124 148 122 130 Z" fill="#F2CC8F"/>
+        <path d="M74 88 C82 58 92 48 100 42 C108 48 118 58 126 88 C132 108 130 124 122 134 L78 134 C70 124 68 108 74 88 Z" fill="#B8A1D9"/>
+        <circle cx="100" cy="96" r="14" fill="#FFFDF7"/>`;
+      break;
+    case 'gardener':
+      art = `
+        <path d="M68 148 L104 112" fill="none" stroke="#B07A56" stroke-width="10"/>
+        <path d="M104 112 L144 62 C154 84 142 114 116 122 Z" fill="#81B29A"/>
+        <path d="M126 134 C122 114 142 106 152 120 C144 134 134 138 126 134 Z" fill="#81B29A"/>`;
+      break;
+    case 'captain':
+      art = `
+        <path d="M56 124 L132 76 L146 98 L70 146 Z" fill="#F2CC8F"/>
+        <circle cx="140" cy="86" r="14" fill="#6BA3BE"/>
+        <path d="M88 104 L102 126 M112 88 L126 110" fill="none" stroke-width="3.6"/>`;
+      break;
+    case 'musician':
+      art = `
+        <path d="M56 146 L138 64" fill="none" stroke="#3D322C" stroke-width="6"/>
+        <path d="M140 52 Q146 36 152 52 Q168 58 152 64 Q146 80 140 64 Q124 58 140 52 Z" fill="#F2CC8F"/>
+        <circle cx="82" cy="82" r="10" fill="#B8A1D9"/>
+        <path d="M90 80 L90 50 L114 44" fill="none" stroke="#B8A1D9" stroke-width="5"/>`;
+      break;
+    case 'architect':
+    default:
+      art = `
+        <rect x="52" y="106" width="44" height="44" rx="8" fill="#E07A5F"/>
+        <rect x="104" y="106" width="44" height="44" rx="8" fill="#6BA3BE"/>
+        <path d="M76 106 L100 62 L124 106 Z" fill="#F2CC8F"/>`;
+      break;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="${prof.toolTr}" data-tool-id="${prof.id}">
+    <defs>${paperFilter(u)}</defs>
+    <g filter="url(#${u}_paper)" stroke="#3D322C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="100" cy="100" r="84" fill="#FFFDF7"/>
+      <circle cx="100" cy="100" r="74" fill="${prof.accent}" fill-opacity="0.16" stroke="${prof.accent}" stroke-width="2.4" stroke-dasharray="7 6"/>
+      ${art}
+    </g>
+  </svg>`;
+}
+
+if (typeof window !== 'undefined') {
+  window.BDS_PROFESSIONS_PACK13 = {
+    PROFESSIONS_8,
+    renderProfessionBoboSvg,
+    renderProfessionToolSvg,
+  };
+}
+
+})();
+// ---- 14-canli-karakter-hareket-motoru (character-motion-kit.js) ----
+(function(){'use strict';
+/**
+ * Boya · Duy · Söyle — Studio Drop Paket 14: Canlı Karakter Hareket & Duygu Animasyon Motoru
+ * Dosya: src/assets-pack/studio-drops/14-canli-karakter-hareket-motoru/character-motion-kit.js
+ *
+ * Tüm karakterleri (Bobo + Kirpi Pipo + Baykuş Lulu + Kaplumbağa Toto) sabit resim olmaktan çıkarıp
+ * çizgi film tadında canlandıran rig + CSS keyframes + gıdıklama/dokunma tepki motoru:
+ * - 8 Hareket Preset'i: idle_alive, joy_bounce, clap_dance, giggle_wiggle, curious_lean, tool_action, warm_hug, sleepy_yawn
+ * - 4 Gıdıklama & Sürpriz Bölgesi: belly, ears, head, tool
+ * - Kendi içinde çalışan (<style> gömülü) 8 Bobo + 3 Dost = 11 canlı SVG üreticisi
+ */
+
+const MOTION_PRESETS_8 = Object.freeze([
+  { id: 'idle_alive', trName: 'Canlı Bekleme', enName: 'Alive Idle', descTr: 'Göz kırpma + kulak oynatma + kuyruk sallama' },
+  { id: 'joy_bounce', trName: 'Neşeli Zıplama', enName: 'Joy Bounce', descTr: 'Esneyip zıplayan çizgi film sevinci (squash & stretch)' },
+  { id: 'clap_dance', trName: 'Ritimli Dans', enName: 'Clap Dance', descTr: 'Sağa sola sallanarak el çırpma ve müzik notaları' },
+  { id: 'giggle_wiggle', trName: 'Kıkırdama', enName: 'Giggle Wiggle', descTr: 'Karın gıdıklanınca neşeli titreme ve kalp parıltısı' },
+  { id: 'curious_lean', trName: 'Meraklı Bakış', enName: 'Curious Lean', descTr: 'Kafasını yana eğip kulak kabartarak keşfetme' },
+  { id: 'tool_action', trName: 'Meslek Aksiyonu', enName: 'Tool Action', descTr: 'Çırpıcı, stetoskop, hortum veya bageti sallama' },
+  { id: 'warm_hug', trName: 'Sıcak Sarılma', enName: 'Warm Hug', descTr: 'Kolları açıp yumuşakça kucaklama' },
+  { id: 'sleepy_yawn', trName: 'Uykulu Esneme', enName: 'Sleepy Yawn', descTr: '5.2sn nefes ritminde yavaş esneme ve yıldızlar' },
+]);
+
+const TICKLE_REACTIONS_4 = Object.freeze([
+  { zone: 'belly', motion: 'giggle_wiggle', reactionTr: 'Hihihi! Karnım gıdıklandı!', reactionEn: 'Hehehe! That tickles!', particle: 'heart' },
+  { zone: 'ears', motion: 'curious_lean', reactionTr: 'Kulaklarım kıpır kıpır oynadı!', reactionEn: 'My ears are wiggling!', particle: 'star' },
+  { zone: 'head', motion: 'joy_bounce', reactionTr: 'Yaşasın! Hadi birlikte zıplayalım!', reactionEn: 'Yay! Let us jump together!', particle: 'sparkle' },
+  { zone: 'tool', motion: 'tool_action', reactionTr: 'Sihirli aletimiz göreve hazır!', reactionEn: 'Magic tool ready to play!', particle: 'note' },
+]);
+
+/**
+ * Herhangi bir `data-rigged="true"` karakter SVG'sine uygulanabilecek ortak CSS animasyon kiti.
+ */
+const MOTION_KEYFRAMES_CSS = `
+.bds-motion-root [data-rig="body"] { transform-origin: 200px 350px; }
+.bds-motion-root [data-rig="head"] { transform-origin: 200px 206px; }
+.bds-motion-root [data-rig="ear-l"] { transform-origin: 168px 124px; }
+.bds-motion-root [data-rig="ear-r"] { transform-origin: 232px 124px; }
+.bds-motion-root [data-rig="tail"] { transform-origin: 256px 294px; }
+.bds-motion-root [data-rig="arm-l"] { transform-origin: 146px 236px; }
+.bds-motion-root [data-rig="arm-r"] { transform-origin: 254px 236px; }
+.bds-motion-root [data-rig="eyes"] { transform-origin: 200px 156px; }
+
+.bds-m-idle_alive [data-rig="body"] { animation: bdsBreath 3.4s ease-in-out infinite; }
+.bds-m-idle_alive [data-rig="eyes"] { animation: bdsBlink 4.2s ease-in-out infinite; }
+.bds-m-idle_alive [data-rig="ear-l"] { animation: bdsEarL 3.8s ease-in-out infinite; }
+.bds-m-idle_alive [data-rig="ear-r"] { animation: bdsEarR 3.8s ease-in-out infinite .25s; }
+.bds-m-idle_alive [data-rig="tail"] { animation: bdsTail 2.1s ease-in-out infinite; }
+
+.bds-m-joy_bounce [data-rig="body"] { animation: bdsBounce 0.92s cubic-bezier(.34,1.56,.64,1) infinite; }
+.bds-m-joy_bounce [data-rig="arm-l"] { animation: bdsArmUpL 0.92s ease-in-out infinite; }
+.bds-m-joy_bounce [data-rig="arm-r"] { animation: bdsArmUpR 0.92s ease-in-out infinite; }
+
+.bds-m-clap_dance [data-rig="body"] { animation: bdsDance 1.1s ease-in-out infinite; }
+.bds-m-clap_dance [data-rig="head"] { animation: bdsHeadBob 0.55s ease-in-out infinite; }
+.bds-m-clap_dance [data-rig="arm-l"] { animation: bdsClapL 0.55s ease-in-out infinite; }
+.bds-m-clap_dance [data-rig="arm-r"] { animation: bdsClapR 0.55s ease-in-out infinite; }
+
+.bds-m-giggle_wiggle [data-rig="body"] { animation: bdsGiggle 0.45s ease-in-out infinite; }
+.bds-m-giggle_wiggle [data-rig="ear-l"] { animation: bdsEarL 0.45s ease-in-out infinite; }
+.bds-m-giggle_wiggle [data-rig="ear-r"] { animation: bdsEarR 0.45s ease-in-out infinite; }
+
+.bds-m-curious_lean [data-rig="head"] { animation: bdsCurious 2.4s ease-in-out infinite; }
+.bds-m-curious_lean [data-rig="ear-l"] { animation: bdsEarL 1.2s ease-in-out infinite; }
+
+.bds-m-tool_action [data-rig="body"] { animation: bdsBreath 1.4s ease-in-out infinite; }
+.bds-m-tool_action [data-rig="arm-l"] { animation: bdsToolWave 0.72s ease-in-out infinite; }
+
+.bds-m-warm_hug [data-rig="body"] { animation: bdsHugSway 2.4s ease-in-out infinite; }
+.bds-m-warm_hug [data-rig="arm-l"] { animation: bdsArmUpL 2.4s ease-in-out infinite; }
+.bds-m-warm_hug [data-rig="arm-r"] { animation: bdsArmUpR 2.4s ease-in-out infinite; }
+
+.bds-m-sleepy_yawn [data-rig="body"] { animation: bdsSleepBreath 5.2s ease-in-out infinite; }
+.bds-m-sleepy_yawn [data-rig="head"] { animation: bdsSleepNod 5.2s ease-in-out infinite; }
+
+@keyframes bdsBreath { 0%,100% { transform: scale(1,1) translateY(0); } 50% { transform: scale(1.015,0.988) translateY(2px); } }
+@keyframes bdsBlink { 0%,44%,48%,100% { transform: scaleY(1); } 46% { transform: scaleY(0.1); } }
+@keyframes bdsEarL { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-10deg); } }
+@keyframes bdsEarR { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(10deg); } }
+@keyframes bdsTail { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(11deg); } }
+@keyframes bdsBounce { 0%,100% { transform: translateY(0) scale(1.05,0.93); } 35% { transform: translateY(-28px) scale(0.95,1.06); } 70% { transform: translateY(-4px) scale(1.02,0.98); } }
+@keyframes bdsDance { 0%,100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(6deg) translateY(-10px); } }
+@keyframes bdsHeadBob { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes bdsArmUpL { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(28deg); } }
+@keyframes bdsArmUpR { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-28deg); } }
+@keyframes bdsClapL { 0%,100% { transform: rotate(8deg); } 50% { transform: rotate(-22deg); } }
+@keyframes bdsClapR { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(22deg); } }
+@keyframes bdsGiggle { 0%,100% { transform: rotate(-3.5deg) scale(1.03,0.97); } 50% { transform: rotate(3.5deg) scale(0.97,1.03); } }
+@keyframes bdsCurious { 0%,100% { transform: rotate(0deg); } 45% { transform: rotate(14deg) translateX(6px); } }
+@keyframes bdsToolWave { 0%,100% { transform: rotate(-16deg); } 50% { transform: rotate(24deg); } }
+@keyframes bdsHugSway { 0%,100% { transform: rotate(-4deg) scale(1.02); } 50% { transform: rotate(4deg) scale(1.05); } }
+@keyframes bdsSleepBreath { 0%,100% { transform: scale(1,1); } 50% { transform: scale(1.02,0.97); } }
+@keyframes bdsSleepNod { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(8deg) translateY(5px); } }
+@media (prefers-reduced-motion: reduce) { .bds-motion-root * { animation: none !important; } }
+`;
+
+function paperFilter(uid) {
+  return `<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>`;
+}
+
+/**
+ * Bağımsız, kendi içinde hareketli (animasyonlu) Rig'li Bobo veya Dost SVG üretir (400×400).
+ * @param {'bobo'|'pipo'|'lulu'|'toto'} characterId
+ * @param {'idle_alive'|'joy_bounce'|'clap_dance'|'giggle_wiggle'|'curious_lean'|'tool_action'|'warm_hug'|'sleepy_yawn'} [motionId]
+ * @param {{ uid?: string }} [options]
+ */
+function renderAnimatedRiggedCharacterSvg(characterId = 'bobo', motionId = 'idle_alive', { uid = 'anim' } = {}) {
+  const u = `${uid}_${characterId}_${motionId}`;
+  const isSleepy = motionId === 'sleepy_yawn';
+  const isGiggle = motionId === 'giggle_wiggle' || motionId === 'joy_bounce' || motionId === 'clap_dance';
+
+  const floatingDecor =
+    motionId === 'clap_dance'
+      ? `<g fill="#F2CC8F" stroke="#3D322C" stroke-width="2.4"><circle cx="88" cy="112" r="8"/><path d="M96 110 L96 76 L120 70" fill="none" stroke-width="3.6"/><circle cx="312" cy="100" r="7" fill="#B8A1D9"/></g>`
+      : motionId === 'giggle_wiggle' || motionId === 'warm_hug'
+        ? `<path d="M94 98 C84 82 64 90 70 106 C76 120 94 132 94 132 C94 132 112 120 118 106 C124 90 104 82 94 98 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="2.6"/><path d="M312 112 Q316 98 320 112 Q334 116 320 120 Q316 134 312 120 Q298 116 312 112 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.2"/>`
+        : motionId === 'sleepy_yawn'
+          ? `<path d="M294 86 Q298 72 302 86 Q316 90 302 94 Q298 108 294 94 Q280 90 294 86 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.2"/><path d="M96 96 C82 98 78 114 86 124 C94 132 108 130 112 120 C100 122 92 114 94 104 Z" fill="#B8A1D9" stroke="#3D322C" stroke-width="2.4"/>`
+          : `<path d="M312 94 Q316 82 320 94 Q332 98 320 102 Q316 114 312 102 Q300 98 312 94 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.2"/>`;
+
+  let charMarkup = '';
+  if (characterId === 'pipo') {
+    charMarkup = `
+      <g data-rig="body">
+        <path d="M104 282 C92 182 158 124 236 144 C296 160 314 232 292 294 C236 318 144 318 104 282 Z" fill="#8C6B54"/>
+        <g data-rig="head">
+          <path d="M222 186 C268 176 314 212 298 272 C266 296 226 290 214 252 Z" fill="#F4DFC1"/>
+          <g data-rig="eyes"><circle cx="256" cy="226" r="7.5" fill="#3D322C" stroke="none"/><circle cx="253" cy="223" r="2.5" fill="#FFFDF7" stroke="none"/></g>
+          <circle cx="302" cy="242" r="8" fill="#3D322C" stroke="none"/>
+          <path d="M266 258 Q280 268 290 256" fill="none"/>
+        </g>
+        <g data-rig="arm-l"><circle cx="152" cy="146" r="18" fill="#E07A5F"/></g>
+      </g>`;
+  } else if (characterId === 'lulu') {
+    charMarkup = `
+      <g data-rig="body">
+        <g data-rig="arm-l"><path d="M134 210 C86 224 82 280 118 308 C138 294 148 258 142 222 Z" fill="#9C87C2"/></g>
+        <g data-rig="arm-r"><path d="M266 210 C314 224 318 280 282 308 C262 294 252 258 258 222 Z" fill="#9C87C2"/></g>
+        <path d="M132 146 C126 106 160 100 176 124 C192 116 208 116 224 124 C240 100 274 106 268 146 C284 198 284 276 254 316 C222 332 178 332 146 316 C116 276 116 198 132 146 Z" fill="#B8A1D9"/>
+        <path d="M160 226 C182 218 218 218 240 226 C248 268 234 306 200 312 C166 306 152 268 160 226 Z" fill="#FFF4E0"/>
+        <g data-rig="head">
+          <circle cx="172" cy="174" r="22" fill="#FFFDF7"/><circle cx="228" cy="174" r="22" fill="#FFFDF7"/>
+          <g data-rig="eyes"><circle cx="174" cy="174" r="7.5" fill="#3D322C" stroke="none"/><circle cx="226" cy="174" r="7.5" fill="#3D322C" stroke="none"/></g>
+          <path d="M192 190 L208 190 L200 206 Z" fill="#F2CC8F"/>
+        </g>
+      </g>`;
+  } else if (characterId === 'toto') {
+    charMarkup = `
+      <g data-rig="body">
+        <path d="M96 286 C94 188 156 146 214 154 C272 162 302 212 294 286 C244 302 144 302 96 286 Z" fill="#81B29A"/>
+        <path d="M150 248 C144 206 178 182 210 186 C240 190 252 222 238 252 C214 264 170 262 150 248 Z" fill="#F2CC8F"/>
+        <g data-rig="head">
+          <path d="M278 232 C296 202 336 202 346 234 C354 262 324 284 284 280 Z" fill="#A9CFAF"/>
+          <g data-rig="eyes"><circle cx="320" cy="236" r="6" fill="#3D322C" stroke="none"/></g>
+          <path d="M306 256 Q320 268 332 254" fill="none"/>
+        </g>
+        <g data-rig="arm-l"><path d="M124 290 C104 310 108 336 136 334 C154 332 160 310 156 292 Z" fill="#A9CFAF"/></g>
+        <g data-rig="arm-r"><path d="M244 290 C242 314 256 336 280 334 C300 332 296 302 274 288 Z" fill="#A9CFAF"/></g>
+      </g>`;
+  } else {
+    const eyeMarkup = isSleepy
+      ? `<path d="M166 158 Q176 166 186 158 M214 158 Q224 166 234 158" fill="none" stroke="#3D322C" stroke-width="3.6"/>`
+      : isGiggle
+        ? `<path d="M166 160 Q176 148 186 160 M214 160 Q224 148 234 160" fill="none" stroke="#3D322C" stroke-width="3.8"/>`
+        : `<circle cx="176" cy="156" r="9.5" fill="#4A3528" stroke="none"/><circle cx="173" cy="152" r="3.2" fill="#FFFDF7" stroke="none"/><circle cx="224" cy="156" r="9.5" fill="#4A3528" stroke="none"/><circle cx="221" cy="152" r="3.2" fill="#FFFDF7" stroke="none"/>`;
+
+    charMarkup = `
+      <g data-rig="body">
+        <g data-rig="tail">
+          <path d="M254 292 C298 294 334 274 342 246 C348 278 318 320 256 318 Z" fill="url(#${u}_fur)"/>
+        </g>
+        <path d="M150 326 C142 348 164 358 184 352 C192 346 188 330 182 324 Z" fill="url(#${u}_fur)"/>
+        <path d="M250 326 C258 348 236 358 216 352 C208 346 212 330 218 324 Z" fill="url(#${u}_fur)"/>
+        <path d="M142 216 C132 254 134 304 150 328 C180 338 220 338 250 328 C266 304 268 254 258 216 Z" fill="url(#${u}_fur)"/>
+        <path data-tap-zone="belly" d="M168 236 C188 226 212 226 232 236 C242 272 238 308 200 314 C162 308 158 272 168 236 Z" fill="#FFF4E0"/>
+        <path d="M174 274 C190 284 210 284 226 274" fill="none" stroke-width="2.6"/>
+        <g data-rig="arm-l" data-tap-zone="tool">
+          <path d="M146 232 C116 236 106 256 122 268 C136 274 152 260 156 246" fill="url(#${u}_fur)"/>
+        </g>
+        <g data-rig="arm-r">
+          <path d="M254 232 C284 236 294 256 278 268 C264 274 248 260 244 246" fill="url(#${u}_fur)"/>
+        </g>
+        <g data-rig="head" data-tap-zone="head">
+          <g data-rig="ear-l" data-tap-zone="ears">
+            <path d="M162 128 C142 74 166 56 186 106 Z" fill="url(#${u}_fur)"/>
+            <path d="M166 122 C154 88 168 78 180 108 Z" fill="#FFF4E0" stroke-width="2.4"/>
+          </g>
+          <g data-rig="ear-r" data-tap-zone="ears">
+            <path d="M238 128 C258 74 234 56 214 106 Z" fill="url(#${u}_fur)"/>
+            <path d="M234 122 C246 88 232 78 220 108 Z" fill="#FFF4E0" stroke-width="2.4"/>
+          </g>
+          <path d="M144 160 C144 108 256 108 256 160 C256 202 230 218 200 218 C170 218 144 202 144 160 Z" fill="url(#${u}_fur)"/>
+          <path d="M172 176 C180 158 220 158 228 176 C230 198 214 208 200 208 C186 208 170 198 172 176 Z" fill="#FFF4E0" stroke-width="2.6"/>
+          <g data-rig="eyes">${eyeMarkup}</g>
+          <ellipse cx="160" cy="176" rx="10" ry="6" fill="#EE9A82" opacity="0.45" stroke="none"/>
+          <ellipse cx="240" cy="176" rx="10" ry="6" fill="#EE9A82" opacity="0.45" stroke="none"/>
+          <path d="M194 172 C198 168 202 168 206 172 C204 178 196 178 194 172 Z" fill="#3D322C" stroke="none"/>
+          <path d="${isSleepy ? 'M192 192 C196 184 204 184 208 192 C204 200 196 200 192 192 Z' : 'M186 188 Q200 202 214 188'}" fill="${isSleepy ? '#E07A5F' : 'none'}" stroke-width="3.2"/>
+        </g>
+      </g>`;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" class="bds-motion-root bds-m-${motionId}" role="img" aria-label="${characterId} — ${motionId}" data-rigged="true" data-motion="${motionId}">
+    <defs>
+      ${paperFilter(u)}
+      <linearGradient id="${u}_fur" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#E7A262"/><stop offset="100%" stop-color="#C97A3D"/>
+      </linearGradient>
+    </defs>
+    <style>${MOTION_KEYFRAMES_CSS}</style>
+    <g filter="url(#${u}_paper)" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="200" cy="354" rx="76" ry="14" fill="#3D322C" opacity="0.12" stroke="none"/>
+      ${floatingDecor}
+      ${charMarkup}
+    </g>
+  </svg>`;
+}
+
+/**
+ * DOM'daki herhangi bir rig'li karakter kapsayıcısına anında hareket sınıfı uygular.
+ * @param {HTMLElement | null} el
+ * @param {string} motionId
+ */
+function applyMotionPreset(el, motionId = 'idle_alive') {
+  if (!el) return;
+  el.classList.add('bds-motion-root');
+  MOTION_PRESETS_8.forEach((m) => el.classList.remove(`bds-m-${m.id}`));
+  el.classList.add(`bds-m-${motionId}`);
+}
+
+if (typeof window !== 'undefined') {
+  window.BDS_MOTION_PACK14 = {
+    MOTION_PRESETS_8,
+    TICKLE_REACTIONS_4,
+    MOTION_KEYFRAMES_CSS,
+    renderAnimatedRiggedCharacterSvg,
+    applyMotionPreset,
+  };
+}
+
+})();
+// ---- 15-neseli-meslek-hikayeleri (profession-tales-8.js) ----
+(function(){'use strict';
+/**
+ * Boya · Duy · Söyle — Studio Drop Paket 15: 8 Yeni Neşeli Bobo & Dostları Meslek Hikâyesi
+ * Dosya: src/assets-pack/studio-drops/15-neseli-meslek-hikayeleri/profession-tales-8.js
+ *
+ * Her hikâye:
+ * - Bobo (Paket 13 meslek kostümüyle) + Kirpi Pipo / Baykuş Lulu / Kaplumbağa Toto iş birliği
+ * - 4 komik, sıcak ve sürprizli sahne + Paket 14 canlı karakter hareketi (`boboMotion`, `friendMotion`)
+ * - Her sahnede çocuğun dokunup yapacağı eğlenceli mini-eylem (`interactiveActionTr`)
+ * - 2 komik çocuk seçimi (`choices`) + doğal çift dilli (TR/EN) neşeli kalıplar
+ */
+
+const PROFESSION_TALES_8 = Object.freeze([
+  {
+    id: 'chef_bouncing_cake',
+    professionId: 'chef_baker',
+    workshopId: 'warm_bakery',
+    coStarFriendId: 'lulu',
+    titleTr: 'Pastacı Bobo’nun Zıplayan Çilekli Pastası',
+    titleEn: 'Chef Bobo’s Bouncing Berry Cake',
+    taglineTr: 'Fırındaki pasta kahkaha atıp zıplamaya başlarsa ne olur?',
+    valueTr: 'Birlikte Üretme ve Neşe',
+    accent: '#E07A5F',
+    scenes: [
+      {
+        boboMotion: 'tool_action',
+        friendMotion: 'curious_lean',
+        speaker: 'Bobo & Lulu',
+        age34Tr: 'Pastacı Bobo kocaman bir çilekli pasta karıştırıyor! Çırp, çırp!',
+        age34En: 'Chef Bobo mixes a berry cake! Mix, mix!',
+        age57Tr: 'Sıcak Masal Fırını’nda Pastacı Bobo ile Baykuş Lulu doğum günü pastası yapıyor; derken Lulu yanlışlıkla kâseye bir kaşık “gülme tozu” döküyor!',
+        age57En: 'Chef Bobo and Lulu bake a berry cake, and Lulu accidentally adds a spoon of giggle powder!',
+        interactiveActionTr: 'Çırpıcıya dokun ve hamuru köpürt!',
+        funnyTwistTr: 'Bloop! Hamur baloncuk çıkarıp şarkı mırıldandı!',
+      },
+      {
+        boboMotion: 'joy_bounce',
+        friendMotion: 'giggle_wiggle',
+        speaker: 'Lulu',
+        age34Tr: 'Aaa! Pasta fırından çıkınca trambolin gibi zıpladı! Boing, boing!',
+        age34En: 'Whoa! The cake jumps like a ball! Boing, boing!',
+        age57Tr: 'Fırın kapağı açılır açılmaz pembe çilekli pasta “Boing! Boing!” diye mutfakta sekip durmaya başladı!',
+        age57En: 'Pop! The strawberry cake bounces around the bakery going boing, boing!',
+        interactiveActionTr: 'Zıplayan pastayı havada yakala!',
+        funnyTwistTr: 'Pasta Bobo’nun aşçı şapkasının üstüne yumuşacık kondu!',
+      },
+      {
+        boboMotion: 'curious_lean',
+        friendMotion: 'clap_dance',
+        speaker: 'Bobo',
+        age34Tr: 'Pastamız dans etmek istiyor! Hadi alkışlayalım!',
+        age34En: 'Our cake wants to dance! Clap, clap!',
+        age57Tr: 'Bobo kahkahayla güldü: “Meğer bu pasta sadece dans şarkısı duyunca duruyormuş!”',
+        age57En: 'Bobo laughs: “This silly cake calms down when we sing a happy song!”',
+        interactiveActionTr: 'Pastaya çilek süsü koy ve alkışla!',
+        funnyTwistTr: 'Çilekleri takınca pasta pırıl pırıl gülümsedi!',
+      },
+      {
+        boboMotion: 'clap_dance',
+        friendMotion: 'joy_bounce',
+        speaker: 'Herkes',
+        age34Tr: 'Yaşasın! Dünyanın en komik çilekli pastasını paylaştık!',
+        age34En: 'Hooray! Yummy berry cake for everyone!',
+        age57Tr: 'Bütün kasaba dostları masaya oturdu; her dilimde minik bir kıkırdama saklıymış!',
+        age57En: 'Everyone shares a slice of the giggliest, yummiest berry cake ever!',
+        interactiveActionTr: 'Kutlama dansını başlat!',
+        funnyTwistTr: 'Bobo ve Lulu fırında alkışlarla dans etti!',
+      },
+    ],
+    choices: [
+      { id: 'more_berries', labelTr: 'Üstüne çilek ve yıldız serp!', labelEn: 'Add berries and stars!', replyTr: 'Vay canına! Pasta gökkuşağı gibi parladı!', replyEn: 'Sparkly berry cake! Delicious!' },
+      { id: 'sing_cake', labelTr: 'Pastaya komik bir ninni söyle!', labelEn: 'Sing a silly song!', replyTr: 'Hihihi! Pasta müziği duyunca usulca tabağa oturdu!', replyEn: 'Hehe! The cake loves your song!' },
+    ],
+  },
+  {
+    id: 'vet_sneezing_pipo',
+    professionId: 'vet_doctor',
+    workshopId: 'cozy_clinic',
+    coStarFriendId: 'pipo',
+    titleTr: 'Veteriner Bobo ve Hapşıran Kirpi Pipo',
+    titleEn: 'Doctor Bobo & Sneezing Pipo',
+    taglineTr: 'Pipo her “Hapşu!” dediğinde klinikte rengârenk çiçekler uçuşuyor!',
+    valueTr: 'Şefkat ve İyileştirme',
+    accent: '#6BA3BE',
+    scenes: [
+      {
+        boboMotion: 'curious_lean',
+        friendMotion: 'giggle_wiggle',
+        speaker: 'Pipo',
+        age34Tr: 'Kirpi Pipo’nun burnu gıdıklandı… Haaap-şuuu!',
+        age34En: 'Pipo has a tickly nose… Achoo!',
+        age57Tr: 'Meraklı Kirpi Pipo çiçek koklarken burnuna polen kaçmış; kliniğe gelip kocaman bir “Haaap-şuuu!” dedi.',
+        age57En: 'Curious Pipo sniffed a giant dandelion and let out a funny “Achoo!” at the clinic.',
+        interactiveActionTr: 'Pipo’ya yumuşak mendil uzat!',
+        funnyTwistTr: 'Hapşırıkla birlikte havaya 5 sarı karahindiba uçtu!',
+      },
+      {
+        boboMotion: 'tool_action',
+        friendMotion: 'idle_alive',
+        speaker: 'Bobo',
+        age34Tr: 'Veteriner Bobo stetoskopla dinliyor: Tık-tık, tık-tık!',
+        age34En: 'Doctor Bobo listens: Lub-dub, lub-dub!',
+        age57Tr: 'Bobo sıcak stetoskopunu Pipo’nun minik kalbine dokundurdu; kalbi neşeli bir davul gibi ritim tutuyordu!',
+        age57En: 'Doctor Bobo listens with his magic stethoscope—Pipo’s heart beats like a happy drum!',
+        interactiveActionTr: 'Stetoskopla kalp ritmini dinle!',
+        funnyTwistTr: 'Stetoskop gıdıklayınca Pipo kıkır kıkır güldü!',
+      },
+      {
+        boboMotion: 'warm_hug',
+        friendMotion: 'joy_bounce',
+        speaker: 'Bobo',
+        age34Tr: 'Bir kaşık ılık bal ve yıldızlı yara bandı! İşte geçti!',
+        age34En: 'Warm honey tea and a star sticker! All better!',
+        age57Tr: 'Ilık ıhlamur çayı ve burnuna minik bir yıldızlı cesaret bandı yapışınca hapşırık hemen uçup gitti.',
+        age57En: 'With warm honey tea and a sparkly star badge, Pipo’s tickly sneeze vanished!',
+        interactiveActionTr: 'Yıldızlı cesaret bandını yapıştır!',
+        funnyTwistTr: 'Pipo’nun dikenleri neşeyle pırıldadı!',
+      },
+      {
+        boboMotion: 'clap_dance',
+        friendMotion: 'clap_dance',
+        speaker: 'Pipo & Bobo',
+        age34Tr: 'Yaşasın! Pipo iyileşti, şimdi oyun zamanı!',
+        age34En: 'Yay! Pipo feels great now!',
+        age57Tr: 'Pipo “Teşekkürler Doktor Bobo!” deyip zıpladı; klinikte kimse korkmaz, herkes gülümsermiş!',
+        age57En: '“Thank you, Doctor Bobo!” cheers Pipo. The cozy clinic is full of smiles!',
+        interactiveActionTr: 'İyileşme alkışı yap!',
+        funnyTwistTr: 'İki arkadaş sıcacık kucaklaştı!',
+      },
+    ],
+    choices: [
+      { id: 'star_bandage', labelTr: 'Yıldızlı yara bandı seç!', labelEn: 'Pick the star sticker!', replyTr: 'Parlak yıldız bandı Pipo’ya süper yakıştı!', replyEn: 'A bright star for brave Pipo!' },
+      { id: 'honey_tea', labelTr: 'Ballı papatya çayı ikram et!', labelEn: 'Serve warm honey tea!', replyTr: 'Mmmm! Sıcak çay boğazını yumuşacık yaptı!', replyEn: 'Mmm! Warm tea feels so cozy!' },
+    ],
+  },
+  {
+    id: 'astronaut_cheese_moon',
+    professionId: 'astronaut',
+    workshopId: 'star_station',
+    coStarFriendId: 'toto',
+    titleTr: 'Astronot Bobo ve Peynir Ay’ı Arayan Toto',
+    titleEn: 'Astronaut Bobo & Toto’s Cheese Moon',
+    taglineTr: 'Kaplumbağa Toto Ay’ı dev bir ballı peynir sanırsa uzayda neler yaşanır?',
+    valueTr: 'Merak ve Keşif',
+    accent: '#B8A1D9',
+    scenes: [
+      {
+        boboMotion: 'joy_bounce',
+        friendMotion: 'curious_lean',
+        speaker: 'Toto',
+        age34Tr: '3, 2, 1… Roket havalandı! Bobo ve Toto uzayda uçuyor!',
+        age34En: '3, 2, 1… Blast off! Up to the stars!',
+        age57Tr: 'Kaplumbağa Toto elinde minik bir kaşıkla geldi: “Bobo, Ay gerçekten ballı peynirden mi?” Astronot Bobo gülerek kaskını taktı: “Gidip bakalım!”',
+        age57En: 'Toto brings a tiny spoon: “Is the Moon made of honey cheese?” Astronaut Bobo smiles: “Let us go check!”',
+        interactiveActionTr: 'Roket düğmesine bas ve fırlat!',
+        funnyTwistTr: 'Vuuuş! Pencereden kayan yıldızlar el salladı!',
+      },
+      {
+        boboMotion: 'giggle_wiggle',
+        friendMotion: 'joy_bounce',
+        speaker: 'Bobo & Toto',
+        age34Tr: 'Havada yüzüyoruz! Toto kabuğuyla havada takla attı!',
+        age34En: 'We are floating! Wheee!',
+        age57Tr: 'Uzay istasyonunda yerçekimi yokmuş! Toto bir anda havada balon gibi süzülüp yavaşça döndü.',
+        age57En: 'Zero gravity! Toto floats gently like a happy green balloon and spins in slow motion!',
+        interactiveActionTr: 'Süzülen yıldızları yakala!',
+        funnyTwistTr: 'Toto’nun kaşığı bile havada vals yaptı!',
+      },
+      {
+        boboMotion: 'curious_lean',
+        friendMotion: 'giggle_wiggle',
+        speaker: 'Bobo',
+        age34Tr: 'Ay peynir değilmiş ama yumuşacık parlak kumluymuş!',
+        age34En: 'The Moon is shiny and sparkly!',
+        age57Tr: 'Ay yüzeyine konunca Toto gülümseyerek baktı: “Peynir değilmiş ama ay tozunda dev ayak izleri bırakmak çok eğlenceli!”',
+        age57En: 'No cheese—but bouncing in sparkly moon dust and making giant footprints is even better!',
+        interactiveActionTr: 'Ay’da dev bir zıplayış yap!',
+        funnyTwistTr: 'Bobo zıplayınca bulut kadar yükseğe çıktı!',
+      },
+      {
+        boboMotion: 'warm_hug',
+        friendMotion: 'clap_dance',
+        speaker: 'Toto',
+        age34Tr: 'Evimize dönelim, akşam sofrasında bu macerayı anlatalım!',
+        age34En: 'Time to fly home, space heroes!',
+        age57Tr: 'Bobo çantasından gerçek peynirli kraker çıkardı; uzay penceresinden Dünya’ya el sallayarak piknik yaptılar.',
+        age57En: 'Bobo pulls out real cheese crackers from his pack—a space picnic waving at Earth!',
+        interactiveActionTr: 'Dünya’ya el salla!',
+        funnyTwistTr: 'Ay Dede onlara kocaman göz kırptı!',
+      },
+    ],
+    choices: [
+      { id: 'moon_bounce', labelTr: 'Ay’da dev zıplayış yarışı yap!', labelEn: 'Do a giant Moon bounce!', replyTr: 'Hoppala! Gökyüzüne kadar zıpladınız!', replyEn: 'Boing! Highest jump in space!' },
+      { id: 'star_picnic', labelTr: 'Yıldızların altında kraker paylaş!', labelEn: 'Share a star picnic!', replyTr: 'Kıtır kıtır! Uzayda en tatlı piknik!', replyEn: 'Yum! Best picnic in the galaxy!' },
+    ],
+  },
+  {
+    id: 'firefighter_rainbow_hose',
+    professionId: 'firefighter',
+    workshopId: 'captain_deck',
+    coStarFriendId: 'pipo',
+    titleTr: 'İtfaiyeci Bobo’nun Gökkuşağı Hortumu',
+    titleEn: 'Firefighter Bobo’s Rainbow Hose',
+    taglineTr: 'Yüksek ağaçta gıdıklanan uçurtmayı köpük gökkuşağıyla kurtaralım!',
+    valueTr: 'Cesaret ve Yardımlaşma',
+    accent: '#E07A5F',
+    scenes: [
+      {
+        boboMotion: 'curious_lean',
+        friendMotion: 'joy_bounce',
+        speaker: 'Pipo',
+        age34Tr: 'Viiiuuu! Rüzgâr uçurtmayı yüksek ağaca çıkardı!',
+        age34En: 'Whoosh! The kite is up in the tall tree!',
+        age57Tr: 'Pipo’nun renkli uçurtması dev çınar ağacının en üst dalına takıldı; ama hiç korkmaya gerek yok, İtfaiyeci Bobo geldi!',
+        age57En: 'Pipo’s colorful kite got stuck on the tallest branch—never fear, Firefighter Bobo is here!',
+        interactiveActionTr: 'İtfaiye zilini çal: Dıngır dıngır!',
+        funnyTwistTr: 'Ağaç dalları rüzgârla kıkırdayıp yaprak salladı!',
+      },
+      {
+        boboMotion: 'tool_action',
+        friendMotion: 'curious_lean',
+        speaker: 'Bobo',
+        age34Tr: 'Sarı kaskım tamam! Gökkuşağı köpük hortumu hazır!',
+        age34En: 'Yellow helmet on! Rainbow bubbles ready!',
+        age57Tr: 'Bobo hortumu açınca sıradan su yerine yumuşacık gökkuşağı sabun baloncukları göğe yükseldi!',
+        age57En: 'Bobo turns on his hose and gentle rainbow soap bubbles float right up to the kite!',
+        interactiveActionTr: 'Hortuma dokun, gökkuşağı köpüğü püskürt!',
+        funnyTwistTr: 'Köpükler uçurtmayı yastık gibi havalandırdı!',
+      },
+      {
+        boboMotion: 'joy_bounce',
+        friendMotion: 'giggle_wiggle',
+        speaker: 'Pipo',
+        age34Tr: 'İşte iniyor! Uçurtma yumuşacık Pipo’nun eline kondu!',
+        age34En: 'Hooray! The kite floats safely down!',
+        age57Tr: 'Köpüklerin üstünde süzülen uçurtma hiç yırtılmadan usulca Pipo’nun patilerine indi.',
+        age57En: 'Riding the rainbow bubbles, the kite glides gently right back into Pipo’s paws!',
+        interactiveActionTr: 'Uçurtmayı yakala!',
+        funnyTwistTr: 'Bir köpük Bobo’nun burnuna konup “pıt!” diye patladı!',
+      },
+      {
+        boboMotion: 'clap_dance',
+        friendMotion: 'clap_dance',
+        speaker: 'Herkes',
+        age34Tr: 'Teşekkürler Cesur İtfaiyeci Bobo!',
+        age34En: 'Thank you, Brave Firefighter Bobo!',
+        age57Tr: 'Gökyüzünde hem uçurtma hem de gerçek bir gökkuşağı açtı; birlikte başarmak harikaymış!',
+        age57En: 'Both the kite and a real rainbow shine in the sky—teamwork saves the day!',
+        interactiveActionTr: 'Kahraman alkışı yap!',
+        funnyTwistTr: 'Bobo kaskını kaldırıp neşeyle selam verdi!',
+      },
+    ],
+    choices: [
+      { id: 'big_bubbles', labelTr: 'Dev gökkuşağı baloncukları yap!', labelEn: 'Make giant rainbow bubbles!', replyTr: 'Pıt, pıt! Her yer gökkuşağı rengi oldu!', replyEn: 'Pop, pop! Colorful bubbles everywhere!' },
+      { id: 'fly_kite', labelTr: 'Uçurtmayı birlikte uçur!', labelEn: 'Fly the kite together!', replyTr: 'Vuuuş! Uçurtma bulutlara selam verdi!', replyEn: 'Whoosh! Up, up goes the kite!' },
+    ],
+  },
+  {
+    id: 'captain_giggle_island',
+    professionId: 'captain',
+    workshopId: 'captain_deck',
+    coStarFriendId: 'toto',
+    titleTr: 'Kaptan Bobo ve Kıkırdak Adası',
+    titleEn: 'Captain Bobo & Giggle Island',
+    taglineTr: 'Deniz kabuklarının şarkı mırıldandığı gizemli adaya yelken açıyoruz!',
+    valueTr: 'Keşif ve Dinleme',
+    accent: '#6BA3BE',
+    scenes: [
+      {
+        boboMotion: 'tool_action',
+        friendMotion: 'curious_lean',
+        speaker: 'Bobo',
+        age34Tr: 'Kaptan Bobo dürbünden baktı: İleride bir yunus zıplıyor!',
+        age34En: 'Captain Bobo looks ahead: A jumping dolphin!',
+        age57Tr: 'Gökkuşağı Denizi’nde Kaptan Bobo dürbününü uzattı; neşeli bir yunus gemilerine yol gösteriyordu.',
+        age57En: 'On the Rainbow Sea, Captain Bobo spots a playful dolphin guiding their wooden ship!',
+        interactiveActionTr: 'Dürbüne dokun ve adayı bul!',
+        funnyTwistTr: 'Yunus havada takla atıp su damlalarıyla gülümsedi!',
+      },
+      {
+        boboMotion: 'clap_dance',
+        friendMotion: 'joy_bounce',
+        speaker: 'Toto',
+        age34Tr: 'Dümeni sağa çevir, sola çevir! Dalgalar şarkı söylüyor!',
+        age34En: 'Turn the wheel! The waves are singing!',
+        age57Tr: 'Toto kaptan dümenini çevirdikçe gemi yumuşak dalgalarda beşik gibi sallanıyordu.',
+        age57En: 'Toto steers the big wheel while gentle waves rock the boat in a happy rhythm.',
+        interactiveActionTr: 'Gemi dümenini çevir!',
+        funnyTwistTr: 'Yelken rüzgârla şişip “Pufff!” diye gülümsedi!',
+      },
+      {
+        boboMotion: 'giggle_wiggle',
+        friendMotion: 'giggle_wiggle',
+        speaker: 'Bobo & Toto',
+        age34Tr: 'Kıkırdak Adası’ndayız! Deniz kabuğu kulağımıza şarkı fısıldadı!',
+        age34En: 'Giggle Island! The seashell sings a song!',
+        age57Tr: 'Altın kumlu adada kulağa yaklaştırılan her deniz kabuğu komik bir melodi mırıldanıyormuş!',
+        age57En: 'On Giggle Island, every seashell hums a silly, cheerful tune when you listen closely!',
+        interactiveActionTr: 'Deniz kabuğunu dinle!',
+        funnyTwistTr: 'Kabuktan çıkan melodi Toto’yu dansa kaldırdı!',
+      },
+      {
+        boboMotion: 'joy_bounce',
+        friendMotion: 'clap_dance',
+        speaker: 'Herkes',
+        age34Tr: 'En güzel hazine müzik ve dostlukmuş!',
+        age34En: 'The best treasure is friendship!',
+        age57Tr: 'Kaptan Bobo haritaya kalp çizdi: Kıkırdak Adası’nın hazinesi altın değil, kahkahaymış!',
+        age57En: 'Captain Bobo draws a heart on the map: the real treasure is laughter with friends!',
+        interactiveActionTr: 'Kaptan selamı ver!',
+        funnyTwistTr: 'Yunus geminin yanında alkış tuttu!',
+      },
+    ],
+    choices: [
+      { id: 'follow_dolphin', labelTr: 'Neşeli yunusu takip et!', labelEn: 'Follow the happy dolphin!', replyTr: 'Yunus bizi doğrudan gökkuşağı koyuna götürdü!', replyEn: 'Straight to Rainbow Cove!' },
+      { id: 'shell_song', labelTr: 'Deniz kabuğu korosu kur!', labelEn: 'Start a seashell choir!', replyTr: 'La la la! Bütün plaj şarkı söylüyor!', replyEn: 'La la la! Musical seashells!' },
+    ],
+  },
+  {
+    id: 'gardener_giant_sunflower',
+    professionId: 'gardener',
+    workshopId: 'warm_bakery',
+    coStarFriendId: 'lulu',
+    titleTr: 'Bahçıvan Bobo’nun Göğe Uzanan Ayçiçeği',
+    titleEn: 'Gardener Bobo’s Giant Sunflower',
+    taglineTr: 'Minik bir tohuma şarkı söylersen ne kadar büyüyebilir?',
+    valueTr: 'Sabır ve Doğa Sevgisi',
+    accent: '#81B29A',
+    scenes: [
+      {
+        boboMotion: 'tool_action',
+        friendMotion: 'curious_lean',
+        speaker: 'Bobo',
+        age34Tr: 'Bahçıvan Bobo toprağa minik bir tohum ekti. Şırıl şırıl su!',
+        age34En: 'Gardener Bobo plants a tiny seed! Splash, water!',
+        age57Tr: 'Bobo hasır şapkasını taktı, küçücük bir ayçiçeği tohumunu toprağa sevgiyle yerleştirdi.',
+        age57En: 'Wearing his straw hat, Gardener Bobo tucks a tiny sunflower seed into the warm soil.',
+        interactiveActionTr: 'Tohumu sula!',
+        funnyTwistTr: 'Topraktan minicik bir yeşil filiz “Merhaba!” diye kafasını uzattı!',
+      },
+      {
+        boboMotion: 'clap_dance',
+        friendMotion: 'clap_dance',
+        speaker: 'Lulu',
+        age34Tr: 'Şarkı söyledikçe çiçek büyüdü, büyüdü, bulutlara uzandı!',
+        age34En: 'Sing a song! Grow, grow, tall flower!',
+        age57Tr: 'Baykuş Lulu kanat çırpıp şarkı söyledikçe ayçiçeği “Büyüdü, büyüdü…” fırının çatısını bile geçti!',
+        age57En: 'As Lulu sings, the sunflower grows taller and taller—right past the bakery roof!',
+        interactiveActionTr: 'Çiçeğe güneş ışığı gönder!',
+        funnyTwistTr: 'Ayçiçeğinin yaprakları neşeyle alkış çaldı!',
+      },
+      {
+        boboMotion: 'joy_bounce',
+        friendMotion: 'giggle_wiggle',
+        speaker: 'Bobo & Lulu',
+        age34Tr: 'Kocaman sarı çiçek açtı! Kelebekler dansa geldi!',
+        age34En: 'A giant yellow flower! Butterflies are dancing!',
+        age57Tr: 'Güneş gibi parlayan dev ayçiçeğinin yapraklarında mavi kelebekler ve uğur böcekleri piknik kurdu.',
+        age57En: 'Butterflies and ladybugs gather for a joyful sunny picnic on the giant golden petals!',
+        interactiveActionTr: 'Kelebekleri selamla!',
+        funnyTwistTr: 'Bir kelebek Bobo’nun hasır şapkasına kondu!',
+      },
+      {
+        boboMotion: 'warm_hug',
+        friendMotion: 'joy_bounce',
+        speaker: 'Bobo',
+        age34Tr: 'Sabırla bakınca en küçük tohum bile mucize olur!',
+        age34En: 'Little seeds grow with love and patience!',
+        age57Tr: 'Bobo gülümsedi: “Su, güneş, sabır ve biraz da şarkı — doğanın en güzel tarifi!”',
+        age57En: '“Water, sunshine, patience, and a song—nature’s best recipe!” smiles Bobo.',
+        interactiveActionTr: 'Doğa kalbini parlat!',
+        funnyTwistTr: 'Ayçiçeği güneşe bakıp kocaman gülümsedi!',
+      },
+    ],
+    choices: [
+      { id: 'sing_louder', labelTr: 'Tohuma neşeli bir şarkı söyle!', labelEn: 'Sing a happy song!', replyTr: 'Filiz müziği duyunca iki kat hızlı büyüdü!', replyEn: 'The sprout loves your music!' },
+      { id: 'butterfly_party', labelTr: 'Kelebekleri bahçeye davet et!', labelEn: 'Invite the butterflies!', replyTr: 'Pır pır! Bahçe rengârenk kanatlarla doldu!', replyEn: 'Flutter, flutter! Colorful garden!' },
+    ],
+  },
+  {
+    id: 'musician_forest_band',
+    professionId: 'musician',
+    workshopId: 'cozy_clinic',
+    coStarFriendId: 'pipo',
+    titleTr: 'Şef Bobo ve Orman Ritim Orkestrası',
+    titleEn: 'Conductor Bobo’s Forest Band',
+    taglineTr: 'Tencere kapağı, yağmur damlası ve Toto’nun kabuğuyla en komik konser!',
+    valueTr: 'İş Birliği ve Ritim',
+    accent: '#F2CC8F',
+    scenes: [
+      {
+        boboMotion: 'tool_action',
+        friendMotion: 'curious_lean',
+        speaker: 'Bobo',
+        age34Tr: 'Şef Bobo bagetini salladı: Bir, iki, üç… Müzik başlasın!',
+        age34En: 'Conductor Bobo waves the baton: One, two, three!',
+        age57Tr: 'Konser başlamak üzereydi ama enstrüman sandığı kayıptı! Şef Bobo gülümsedi: “Etrafımızdaki her şey müzik yapabilir!”',
+        age57En: 'Oh no, the instrument box is missing! Conductor Bobo grins: “Everything around us can make music!”',
+        interactiveActionTr: 'Sihirli bageti salla!',
+        funnyTwistTr: 'Bagetin ucundan altın müzik notaları fışkırdı!',
+      },
+      {
+        boboMotion: 'clap_dance',
+        friendMotion: 'joy_bounce',
+        speaker: 'Pipo',
+        age34Tr: 'Pipo tahta kaşıkla ritim tuttu: Tık-tak, tık-tak!',
+        age34En: 'Pipo taps wooden spoons: Tap-tap, tap-tap!',
+        age57Tr: 'Pipo iki tahta kaşıkla “Tık-tak!”, Toto kabuğuna yumuşacık vurup “Dum-dum!”, Lulu ise “Cik-cik!” korosunu başlattı.',
+        age57En: 'Pipo taps spoons “Click-clack!”, Toto drums “Boom-boom!”, and Lulu sings the melody!',
+        interactiveActionTr: 'Ritim tut: Alkış, alkış!',
+        funnyTwistTr: 'Ağaçtaki sincaplar bile ritme uyup zıpladı!',
+      },
+      {
+        boboMotion: 'giggle_wiggle',
+        friendMotion: 'clap_dance',
+        speaker: 'Herkes',
+        age34Tr: 'Herkes aynı anda çalınca orman dans pistine döndü!',
+        age34En: 'The whole forest is dancing!',
+        age57Tr: 'Şef Bobo hızlanınca hepsi kıkırdayarak hızlandı, yavaşlayınca fısıltı gibi tatlı bir ninni çaldılar.',
+        age57En: 'Fast and giggly, then slow and gentle—the funniest, sweetest forest concert ever!',
+        interactiveActionTr: 'Konseri hızlandır!',
+        funnyTwistTr: 'Rüzgâr çanı kendi kendine alkış melodisi çaldı!',
+      },
+      {
+        boboMotion: 'joy_bounce',
+        friendMotion: 'joy_bounce',
+        speaker: 'Bobo',
+        age34Tr: 'Bravo orkestra! Birlikte müzik yapmak harika!',
+        age34En: 'Bravo, band! Music is better together!',
+        age57Tr: 'Konser sonunda herkes eğilip selam verdi; en güzel orkestra birlikte gülen dostlarmış!',
+        age57En: 'They take a big bow—the best orchestra is friends making music together!',
+        interactiveActionTr: 'Büyük final selamı ver!',
+        funnyTwistTr: 'Gökyüzünden renkli konfeti yıldızları yağdı!',
+      },
+    ],
+    choices: [
+      { id: 'fast_beat', labelTr: 'Hızlı ve zıplatan ritim çal!', labelEn: 'Play a fast bouncy beat!', replyTr: 'Hoppala! Herkes gülerek zıplıyor!', replyEn: 'Bouncy beat! Everyone is jumping!' },
+      { id: 'soft_lullaby', labelTr: 'Yumuşacık yıldız melodisi çal!', labelEn: 'Play a gentle star tune!', replyTr: 'Pırıl pırıl, ne kadar huzurlu bir melodi!', replyEn: 'So calm and sparkly!' },
+    ],
+  },
+  {
+    id: 'architect_pillow_tower',
+    professionId: 'architect',
+    workshopId: 'star_station',
+    coStarFriendId: 'toto',
+    titleTr: 'Mimar Bobo’nun Bulut Köprüsü',
+    titleEn: 'Inventor Bobo’s Cloud Bridge',
+    taglineTr: 'Toto’yu Baykuş Lulu’nun ağaç evine çıkaracak en eğlenceli köprü!',
+    valueTr: 'Azim ve Problem Çözme',
+    accent: '#F2CC8F',
+    scenes: [
+      {
+        boboMotion: 'curious_lean',
+        friendMotion: 'curious_lean',
+        speaker: 'Toto',
+        age34Tr: 'Toto ağaç evine çıkmak istiyor ama merdiven çok yüksek!',
+        age34En: 'Toto wants to visit the treehouse!',
+        age57Tr: 'Baykuş Lulu resim sergisi açmış ama Kaplumbağa Toto yüksek ağaç evine çıkamıyor. Mimar Bobo plan rulosunu açtı!',
+        age57En: 'Lulu’s art show is up in the treehouse, and Toto needs a clever way up. Inventor Bobo unrolls his blueprint!',
+        interactiveActionTr: 'Plan rulosunu aç ve çiz!',
+        funnyTwistTr: 'Plan kâğıdında yıldızlı bir kaydırak parladı!',
+      },
+      {
+        boboMotion: 'tool_action',
+        friendMotion: 'giggle_wiggle',
+        speaker: 'Bobo',
+        age34Tr: 'Blokları üst üste dizelim… Eyvah, sallandı! Tekrar deneyelim!',
+        age34En: 'Stack the blocks… Oops, wobbly! Try again!',
+        age57Tr: 'İlk kule biraz yamuk olup “Löp!” diye yumuşacık minderlere devrildi; Bobo ile Toto gülüp “Daha sağlamını yaparız!” dedi.',
+        age57En: 'The first tower wobbles and tumbles onto soft pillows! Bobo and Toto laugh: “Let us try again!”',
+        interactiveActionTr: 'Geniş taban bloğunu yerleştir!',
+        funnyTwistTr: 'Altı geniş olunca köprü kaya gibi sağlam durdu!',
+      },
+      {
+        boboMotion: 'joy_bounce',
+        friendMotion: 'joy_bounce',
+        speaker: 'Toto',
+        age34Tr: 'Başardık! Gökkuşağı rampasından Toto rahatça çıktı!',
+        age34En: 'We did it! Up goes happy Toto!',
+        age57Tr: 'Yumuşak eğimli gökkuşağı rampası bitince Toto ağır ağır ama gururla yukarı çıktı; Lulu kapıda alkışlıyordu!',
+        age57En: 'With a gentle rainbow ramp, Toto walks right up to the treehouse while Lulu cheers!',
+        interactiveActionTr: 'Toto’yu rampadan yürüt!',
+        funnyTwistTr: 'Köprüden geçerken her basamak “Do-Re-Mi!” diye ses çıkardı!',
+      },
+      {
+        boboMotion: 'clap_dance',
+        friendMotion: 'clap_dance',
+        speaker: 'Herkes',
+        age34Tr: 'Harika Mimar Bobo! Deneyince her şeyi başarırız!',
+        age34En: 'Great job, Inventor Bobo! Try, try again!',
+        age57Tr: 'Lulu’nun sergisini birlikte gezdiler; hata yapınca gülüp yeniden denemek en büyük mucit sırrıymış!',
+        age57En: 'Laughing at wobbly tries and building again is the greatest inventor secret!',
+        interactiveActionTr: 'Mucit alkışı yap!',
+        funnyTwistTr: 'Toto aşağı inerken gökkuşağı kaydırağından kaydı!',
+      },
+    ],
+    choices: [
+      { id: 'musical_ramp', labelTr: 'Müzikli gökkuşağı rampası yap!', labelEn: 'Build a musical rainbow ramp!', replyTr: 'Do-Re-Mi! Her adımda şarkı çalan köprü!', replyEn: 'A singing rainbow bridge!' },
+      { id: 'bubble_lift', labelTr: 'Yumuşak bulut asansörü kur!', labelEn: 'Build a soft cloud lift!', replyTr: 'Vuuuş! Bulut asansörü Toto’yu puf diye çıkardı!', replyEn: 'Floating up on a cozy cloud!' },
+    ],
+  },
+]);
+
+/**
+ * ID ile meslek hikâyesi getirir.
+ * @param {string} id
+ */
+function getProfessionTaleById(id) {
+  return PROFESSION_TALES_8.find((t) => t.id === id) || PROFESSION_TALES_8[0];
+}
+
+/**
+ * 8 meslek hikâyesinin her biri için 320×240 kitap kapağı madalyonu SVG üretir (görsel içi metin yok).
+ * @param {string} taleId
+ * @param {{ uid?: string }} [options]
+ */
+function renderTaleIllustrationBadgeSvg(taleId, { uid = 'tcover' } = {}) {
+  const tale = getProfessionTaleById(taleId);
+  const u = `${uid}_${tale.id}`;
+
+  let motif = '';
+  switch (tale.id) {
+    case 'chef_bouncing_cake':
+      motif = `<path d="M108 156 C108 118 212 118 212 156 L202 190 L118 190 Z" fill="#E89A84"/><path d="M102 150 C118 128 140 142 160 128 C180 142 202 128 218 150 C200 164 120 164 102 150 Z" fill="#FFFDF7"/><circle cx="160" cy="108" r="16" fill="#E07A5F"/>`;
+      break;
+    case 'vet_sneezing_pipo':
+      motif = `<path d="M112 168 C108 120 156 96 196 112 C220 122 228 152 216 176 C182 188 134 188 112 168 Z" fill="#8C6B54"/><path d="M180 128 C206 126 226 146 218 172 C200 182 180 176 174 158 Z" fill="#F4DFC1"/><circle cx="222" cy="158" r="5" fill="#3D322C"/><path d="M242 116 Q246 102 250 116 Q264 120 250 124 Q246 138 242 124 Q228 120 242 116 Z" fill="#F2CC8F"/>`;
+      break;
+    case 'astronaut_cheese_moon':
+      motif = `<circle cx="160" cy="122" r="58" fill="#F2CC8F"/><circle cx="138" cy="104" r="12" fill="#E3B46C" stroke="none"/><circle cx="184" cy="136" r="9" fill="#E3B46C" stroke="none"/><path d="M72 86 Q76 74 80 86 Q92 90 80 94 Q76 106 72 94 Q60 90 72 86 Z" fill="#B8A1D9"/>`;
+      break;
+    case 'firefighter_rainbow_hose':
+      motif = `<path d="M88 168 C98 96 222 96 232 168" fill="none" stroke="#E07A5F" stroke-width="14"/><path d="M104 168 C112 112 208 112 216 168" fill="none" stroke="#F2CC8F" stroke-width="13"/><path d="M120 168 C126 128 194 128 200 168" fill="none" stroke="#6BA3BE" stroke-width="12"/><path d="M160 64 L182 92 L160 120 L138 92 Z" fill="#81B29A"/>`;
+      break;
+    case 'captain_giggle_island':
+      motif = `<path d="M88 144 L232 144 L208 180 L112 180 Z" fill="#FFFDF7"/><path d="M160 66 L122 144 L198 144 Z" fill="#6BA3BE"/><path d="M76 184 C120 172 200 194 244 182" fill="none" stroke="#6BA3BE" stroke-width="6"/>`;
+      break;
+    case 'gardener_giant_sunflower':
+      motif = `<path d="M160 124 L160 194" fill="none" stroke="#81B29A" stroke-width="8"/><path d="M160 108 C132 62 188 62 160 108 C206 80 206 136 160 108 C188 154 132 154 160 108 C114 136 114 80 160 108 Z" fill="#F2CC8F"/><circle cx="160" cy="108" r="22" fill="#8C5B3C"/>`;
+      break;
+    case 'musician_forest_band':
+      motif = `<path d="M126 160 L126 88 L200 72 L200 144" fill="none" stroke-width="7"/><path d="M126 102 L200 86" fill="none" stroke-width="7"/><circle cx="110" cy="164" r="18" fill="#B8A1D9"/><circle cx="184" cy="148" r="18" fill="#E07A5F"/>`;
+      break;
+    case 'architect_pillow_tower':
+    default:
+      motif = `<rect x="100" y="144" width="56" height="44" rx="8" fill="#E07A5F"/><rect x="164" y="144" width="56" height="44" rx="8" fill="#6BA3BE"/><rect x="128" y="102" width="64" height="42" rx="8" fill="#81B29A"/><path d="M132 102 L160 62 L188 102 Z" fill="#F2CC8F"/>`;
+      break;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Hikâye Kapağı: ${tale.titleTr}" data-tale-id="${tale.id}">
+    <defs>
+      <filter id="${u}_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+        <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+      </filter>
+    </defs>
+    <g filter="url(#${u}_paper)" stroke="#3D322C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="12" y="12" width="296" height="216" rx="28" fill="#FFFDF7"/>
+      <rect x="24" y="24" width="272" height="192" rx="20" fill="${tale.accent}" fill-opacity="0.16" stroke="${tale.accent}" stroke-width="2.4" stroke-dasharray="8 6"/>
+      ${motif}
+    </g>
+  </svg>`;
+}
+
+if (typeof window !== 'undefined') {
+  window.BDS_PROFESSION_TALES_PACK15 = {
+    PROFESSION_TALES_8,
+    getProfessionTaleById,
+    renderTaleIllustrationBadgeSvg,
   };
 }
 

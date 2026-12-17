@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Bahçe Kelebeği Boyama Şablonu" data-template-id="garden_butterfly" data-age-mode="3-4" data-anim-type="fly">
+    <defs>
+      <filter id="p09_garden_butterfly_garden_butterfly_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="noise"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+        <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+      </filter>
+    </defs>
+    <g filter="url(#p09_garden_butterfly_garden_butterfly_paper)" stroke="#3D322C" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+      
+        <g data-pivot="wing_flutter" style="transform-origin: 200px 206px;">
+          <path data-region="wing_top" d="M188 182 C136 96 54 102 62 178 C68 214 128 226 184 214 Z M212 182 C264 96 346 102 338 178 C332 214 272 226 216 214 Z" fill="#FFFDF7"/>
+          <path data-region="wing_bot" d="M186 218 C126 220 82 254 98 298 C114 334 176 314 190 262 Z M214 218 C274 220 318 254 302 298 C286 334 224 314 210 262 Z" fill="#FFFDF7"/>
+          <path data-region="spots" d="M108 162 C118 144 146 154 140 176 C132 192 100 182 108 162 Z M292 162 C282 144 254 154 260 176 C268 192 300 182 292 162 Z" fill="#FFFDF7"/>
+        </g>
+        <path data-region="body" d="M198 134 C216 134 218 164 214 214 C214 264 210 306 198 308 C186 306 182 264 184 214 C180 164 182 134 198 134 Z" fill="#FFFDF7"/>
+        <path d="M190 136 C174 106 156 96 146 102 M208 136 C224 106 242 96 252 102" fill="none" stroke="#3D322C" stroke-width="3.6"/>
+        <circle cx="192" cy="156" r="3.8" fill="#3D322C"/>
+        <circle cx="206" cy="156" r="3.8" fill="#3D322C"/>
+    </g>
+  </svg>

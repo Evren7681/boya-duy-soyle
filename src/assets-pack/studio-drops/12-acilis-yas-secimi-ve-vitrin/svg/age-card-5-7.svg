@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="5-7 Yaş Profil Kartı" data-age-mode="5-7">
+    <defs><filter id="p12_age57_57_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p12_age57_57_paper)" stroke="#3D322C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      
+      <!-- Soft twilight-sky & storybook adventure backdrop -->
+      <rect x="12" y="12" width="456" height="336" rx="30" fill="#EFF6FA"/>
+      <path d="M12 264 C140 232 340 226 468 264 L468 318 C468 336 452 348 436 348 L44 348 C26 348 12 336 12 318 Z" fill="#9CC4D8" stroke="none"/>
+      <!-- Open storybook & shooting star -->
+      <path d="M62 246 C86 238 112 242 120 252 C128 242 154 238 178 246 L178 296 C154 288 128 292 120 302 C112 292 86 288 62 296 Z" fill="#FFFDF7"/>
+      <path d="M120 252 L120 302" fill="none"/>
+      <!-- Mini star rocket -->
+      <path d="M364 114 C374 88 386 78 394 72 C402 78 414 88 424 114 C428 134 426 154 420 164 L368 164 C362 154 360 134 364 114 Z" fill="#E07A5F"/>
+      <circle cx="394" cy="128" r="10" fill="#FFFDF7"/>
+      <path d="M380 164 C378 180 388 188 394 194 C400 188 410 180 408 164 Z" fill="#F2CC8F"/>
+      <!-- Explorer Bobo with scarf & magnifying glass -->
+      <path d="M206 120 C188 70 212 58 228 100 M274 120 C292 70 268 58 252 100" fill="#E39B5A"/>
+      <path d="M188 180 C188 114 292 114 292 180 C292 234 264 252 240 252 C216 252 188 234 188 180 Z" fill="#E39B5A"/>
+      <path d="M214 194 C222 176 258 176 266 194 C266 218 214 218 214 194 Z" fill="#FFF4E0"/>
+      <circle cx="220" cy="172" r="6" fill="#3D322C"/><circle cx="260" cy="172" r="6" fill="#3D322C"/>
+      <path d="M230 202 Q240 212 250 202" fill="none"/>
+      <path d="M202 244 C228 258 252 258 278 244 C278 262 262 272 240 272 C218 272 202 262 202 244 Z" fill="#81B29A"/>
+      <!-- Magnifying glass & sparkle -->
+      <circle cx="332" cy="242" r="24" fill="#FFFDF7" fill-opacity="0.8"/>
+      <path d="M350 260 L374 284" fill="none" stroke-width="7"/>
+      <path d="M98 118 Q104 96 110 118 Q132 124 110 130 Q104 152 98 130 Q76 124 98 118 Z" fill="#F2CC8F"/>
+    </g>
+  </svg>

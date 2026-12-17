@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Kızgın Minik Volkan Duygu Madalyonu" data-emotion-id="kizgin">
+    <defs><filter id="p10_kizgin_kizgin_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p10_kizgin_kizgin_paper)">
+        <linearGradient id="p10_kizgin_kizgin_bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FCE8DF"/>
+          <stop offset="100%" stop-color="#F6D0BF"/>
+        </linearGradient>
+        <g>
+          <path d="M160 28 C236 28 292 84 292 160 C292 236 236 292 160 292 C84 292 28 236 28 160 C28 84 84 28 160 28 Z" fill="url(#p10_kizgin_kizgin_bg)" stroke="#3D322C" stroke-width="4.2"/>
+          <!-- Warm steam puff softening into stars -->
+          <path d="M142 130 C116 112 126 78 156 84 C172 64 208 76 198 104 C214 116 196 134 176 130 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M214 76 Q218 64 222 76 Q234 80 222 84 Q218 96 214 84 Q202 80 214 76 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.4"/>
+          <!-- Non-scary storybook little volcano hill -->
+          <path d="M74 246 C96 202 122 162 136 136 C152 142 168 142 184 136 C198 162 224 202 246 246 C194 264 126 264 74 246 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+          <!-- Determined puffing cheeks (cute, safe) -->
+          <path d="M134 186 L148 192 M186 186 L172 192" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+          <circle cx="142" cy="198" r="4.5" fill="#3D322C"/>
+          <circle cx="178" cy="198" r="4.5" fill="#3D322C"/>
+          <path d="M150 216 Q160 210 170 216" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+        </g></g>
+  </svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Boya Duy Söyle Uygulama İkonu">
+    <defs>
+      <filter id="p12_icon_app_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+      <radialGradient id="p12_icon_app_bg" cx="50%" cy="42%" r="62%">
+        <stop offset="0%" stop-color="#FFFDF7"/>
+        <stop offset="68%" stop-color="#F8E7CA"/>
+        <stop offset="100%" stop-color="#F2CC8F"/>
+      </radialGradient>
+      <linearGradient id="p12_icon_app_fur" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#E8A464"/>
+        <stop offset="100%" stop-color="#CC7D40"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p12_icon_app_paper)" stroke="#3D322C" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Full bleed warm storybook background (safe for squircle & circle masking) -->
+      <rect width="1024" height="1024" rx="220" fill="url(#p12_icon_app_bg)" stroke="none"/>
+      <!-- Soft pastel rainbow arc behind Bobo -->
+      <path d="M220 690 C250 320 774 320 804 690" fill="none" stroke="#E07A5F" stroke-width="46" opacity="0.82"/>
+      <path d="M276 690 C306 392 718 392 748 690" fill="none" stroke="#81B29A" stroke-width="42" opacity="0.82"/>
+      <path d="M330 690 C358 462 666 462 694 690" fill="none" stroke="#6BA3BE" stroke-width="38" opacity="0.82"/>
+      <!-- Bobo ears -->
+      <path d="M396 364 C338 206 410 156 468 296 Z" fill="url(#p12_icon_app_fur)"/>
+      <path d="M408 344 C374 244 414 214 448 300 Z" fill="#FFF4E0" stroke-width="10"/>
+      <path d="M628 364 C686 206 614 156 556 296 Z" fill="url(#p12_icon_app_fur)"/>
+      <path d="M616 344 C650 244 610 214 576 300 Z" fill="#FFF4E0" stroke-width="10"/>
+      <!-- Bobo cheerful painter beret -->
+      <path d="M398 308 C422 216 612 212 634 306 C570 330 456 330 398 308 Z" fill="#E07A5F"/>
+      <path d="M512 238 C516 206 534 198 542 218" fill="none"/>
+      <!-- Bobo warm face & shoulders -->
+      <path d="M352 742 C356 618 416 556 512 556 C608 556 668 618 672 742 C586 780 438 780 352 742 Z" fill="url(#p12_icon_app_fur)"/>
+      <path d="M424 748 C430 648 468 610 512 610 C556 610 594 648 600 748 C546 768 478 768 424 748 Z" fill="#FFF4E0" stroke-width="12"/>
+      <path d="M356 466 C356 332 668 332 668 466 C668 584 596 626 512 626 C428 626 356 584 356 466 Z" fill="url(#p12_icon_app_fur)"/>
+      <!-- Muzzle -->
+      <path d="M438 518 C456 474 568 474 586 518 C590 572 550 598 512 598 C474 598 434 572 438 518 Z" fill="#FFF4E0" stroke-width="10"/>
+      <!-- Expressive chestnut eyes with dual highlights -->
+      <circle cx="446" cy="456" r="26" fill="#4A3528" stroke="none"/>
+      <circle cx="437" cy="446" r="9" fill="#FFFDF7" stroke="none"/>
+      <circle cx="454" cy="466" r="4.5" fill="#FFFDF7" stroke="none"/>
+      <circle cx="578" cy="456" r="26" fill="#4A3528" stroke="none"/>
+      <circle cx="569" cy="446" r="9" fill="#FFFDF7" stroke="none"/>
+      <circle cx="586" cy="466" r="4.5" fill="#FFFDF7" stroke="none"/>
+      <!-- Blush, nose & warm smile -->
+      <ellipse cx="408" cy="508" rx="28" ry="16" fill="#EE9A82" opacity="0.45" stroke="none"/>
+      <ellipse cx="616" cy="508" rx="28" ry="16" fill="#EE9A82" opacity="0.45" stroke="none"/>
+      <path d="M492 508 C502 496 522 496 532 508 C524 524 500 524 492 508 Z" fill="#3D322C" stroke="none"/>
+      <path d="M472 544 Q512 580 552 544" fill="none" stroke-width="14"/>
+      <!-- Coral paintbrush held happily -->
+      <path d="M686 688 L774 554 L806 576 L718 710 Z" fill="#F2CC8F" stroke-width="14"/>
+      <path d="M774 554 C794 506 846 498 852 536 C842 562 820 576 806 576 Z" fill="#E07A5F" stroke-width="14"/>
+      <!-- Sparkle stars -->
+      <path d="M238 290 Q250 246 262 290 Q306 302 262 314 Q250 358 238 314 Q194 302 238 290 Z" fill="#FFFDF7" stroke-width="12"/>
+      <path d="M776 266 Q784 236 792 266 Q822 274 792 282 Q784 312 776 282 Q746 274 776 266 Z" fill="#B8A1D9" stroke-width="12"/>
+    </g>
+  </svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Sihirli Stetoskop" data-tool-id="vet_doctor">
+    <defs><filter id="p13t_vet_doctor_vet_doctor_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p13t_vet_doctor_vet_doctor_paper)" stroke="#3D322C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="100" cy="100" r="84" fill="#FFFDF7"/>
+      <circle cx="100" cy="100" r="74" fill="#6BA3BE" fill-opacity="0.16" stroke="#6BA3BE" stroke-width="2.4" stroke-dasharray="7 6"/>
+      
+        <path d="M68 62 C64 114 92 132 114 128 C134 124 142 98 136 62" fill="none" stroke="#6BA3BE" stroke-width="8"/>
+        <circle cx="68" cy="58" r="8" fill="#3D322C"/><circle cx="136" cy="58" r="8" fill="#3D322C"/>
+        <path d="M104 128 C104 150 124 154 134 144" fill="none" stroke="#6BA3BE" stroke-width="6"/>
+        <circle cx="140" cy="138" r="16" fill="#F2CC8F"/>
+    </g>
+  </svg>

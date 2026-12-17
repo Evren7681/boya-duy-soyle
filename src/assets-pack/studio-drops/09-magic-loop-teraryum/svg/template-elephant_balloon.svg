@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Balonlu Fil Boyama Şablonu" data-template-id="elephant_balloon" data-age-mode="3-4" data-anim-type="hop">
+    <defs>
+      <filter id="p09_elephant_balloon_elephant_balloon_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="noise"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+        <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+      </filter>
+    </defs>
+    <g filter="url(#p09_elephant_balloon_elephant_balloon_paper)" stroke="#3D322C" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+      
+        <path d="M274 202 C286 164 294 142 288 122" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+        <path data-region="balloon" d="M286 42 C250 42 234 72 246 102 C256 120 278 126 288 126 C298 126 320 118 328 96 C338 68 318 42 286 42 Z" fill="#FFFDF7"/>
+        <path data-region="body" d="M108 262 C92 216 116 162 174 156 C228 152 268 186 276 232 C288 224 304 206 312 192 C324 206 314 238 286 254 C272 262 264 264 264 282 L264 334 C264 344 234 344 232 334 L228 296 C204 300 176 300 156 296 L152 334 C150 344 120 344 118 334 L116 286 C100 282 94 274 108 262 Z" fill="#FFFDF7"/>
+        <path data-region="blanket" d="M150 170 C178 164 214 168 232 186 C228 224 198 242 152 236 C144 214 142 190 150 170 Z" fill="#FFFDF7"/>
+        <g data-pivot="ear_flap" style="transform-origin: 212px 214px;">
+          <path data-region="ear" d="M206 172 C176 168 164 210 178 244 C190 270 226 266 236 236 C244 208 232 176 206 172 Z" fill="#FFFDF7"/>
+        </g>
+        <circle cx="252" cy="204" r="5" fill="#3D322C"/>
+        <path d="M266 226 Q278 234 288 222" fill="none" stroke="#3D322C" stroke-width="3.6"/>
+    </g>
+  </svg>

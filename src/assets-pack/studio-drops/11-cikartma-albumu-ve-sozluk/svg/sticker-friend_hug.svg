@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Çıkartma: Dostluk Sarılması" data-sticker-id="friend_hug" data-category="dostlar">
+    <defs><filter id="p11_friend_hug_friend_hug_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <!-- Die-cut cream sticker backing -->
+    <g filter="url(#p11_friend_hug_friend_hug_paper)">
+      <path d="M100 14 C152 14 186 48 186 100 C186 152 152 186 100 186 C48 186 14 152 14 100 C14 48 48 14 100 14 Z" fill="#FFFDF7" stroke="#EADBC7" stroke-width="4"/>
+      <path d="M100 24 C146 24 176 54 176 100 C176 146 146 176 100 176 C54 176 24 146 24 100 C24 54 54 24 100 24 Z" fill="#E07A5F" fill-opacity="0.14" stroke="#E07A5F" stroke-width="2" stroke-dasharray="6 5"/>
+      <g stroke="#3D322C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M100 76 C84 52 50 64 58 92 C66 118 100 144 100 144 C100 144 134 118 142 92 C150 64 116 52 100 76 Z" fill="#E89A84"/>
+        <circle cx="84" cy="98" r="14" fill="#E39B5A"/>
+        <circle cx="116" cy="98" r="14" fill="#81B29A"/>
+        <path d="M80 100 Q84 104 88 100 M112 100 Q116 104 120 100" fill="none"/>
+      </g>
+    </g>
+  </svg>

@@ -1,0 +1,113 @@
+{
+  "packageCode": "12",
+  "packageName": "İlk Açılış (Onboarding), Yaş Seçimi & Mağaza Vitrin Seti",
+  "artBibleVersion": "1.0",
+  "totalSvgs": 5,
+  "assets": [
+    {
+      "fileName": "svg/app-icon-1024.svg",
+      "assetSlot": "app_icon_1024",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Uygulama İkonu (1024×1024)",
+      "enName": "App Store & Android Icon",
+      "hotspots": [
+        {
+          "id": "app_icon",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "bobo",
+          "wordTr": "bobo"
+        }
+      ],
+      "pivot": {
+        "x": 512,
+        "y": 512
+      }
+    },
+    {
+      "fileName": "svg/splash-welcome-scene.svg",
+      "assetSlot": "splash_welcome",
+      "aspectRatio": "9:16",
+      "ageMode": "all",
+      "trName": "Açılış (Splash) Sahnesi",
+      "enName": "Welcome Splash Scene",
+      "hotspots": [
+        {
+          "id": "welcome",
+          "xPercent": 50,
+          "yPercent": 67,
+          "wordEn": "welcome",
+          "wordTr": "hoş geldin"
+        }
+      ],
+      "pivot": {
+        "x": 540,
+        "y": 960
+      }
+    },
+    {
+      "fileName": "svg/age-card-3-4.svg",
+      "assetSlot": "age_card_3_4",
+      "aspectRatio": "4:3",
+      "ageMode": "3-4",
+      "trName": "3–4 Yaş Profil İllüstrasyonu",
+      "enName": "Age 3-4 Explorer Card",
+      "hotspots": [
+        {
+          "id": "age_3_4",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "paint",
+          "wordTr": "boya"
+        }
+      ],
+      "pivot": {
+        "x": 240,
+        "y": 180
+      }
+    },
+    {
+      "fileName": "svg/age-card-5-7.svg",
+      "assetSlot": "age_card_5_7",
+      "aspectRatio": "4:3",
+      "ageMode": "5-7",
+      "trName": "5–7 Yaş Profil İllüstrasyonu",
+      "enName": "Age 5-7 Storyteller Card",
+      "hotspots": [
+        {
+          "id": "age_5_7",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "story",
+          "wordTr": "masal"
+        }
+      ],
+      "pivot": {
+        "x": 240,
+        "y": 180
+      }
+    },
+    {
+      "fileName": "svg/parent-gate-frame.svg",
+      "assetSlot": "parent_gate_frame",
+      "aspectRatio": "32:21",
+      "ageMode": "all",
+      "trName": "Ebeveyn Kapısı Çerçevesi",
+      "enName": "Parent Gate Frame",
+      "hotspots": [
+        {
+          "id": "parent_gate",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "family",
+          "wordTr": "aile"
+        }
+      ],
+      "pivot": {
+        "x": 320,
+        "y": 210
+      }
+    }
+  ]
+}

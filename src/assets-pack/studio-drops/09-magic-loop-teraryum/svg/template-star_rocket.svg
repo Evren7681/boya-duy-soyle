@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Yıldız Roketi Boyama Şablonu" data-template-id="star_rocket" data-age-mode="3-4" data-anim-type="fly">
+    <defs>
+      <filter id="p09_star_rocket_star_rocket_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="noise"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+        <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+      </filter>
+    </defs>
+    <g filter="url(#p09_star_rocket_star_rocket_paper)" stroke="#3D322C" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+      
+        <g data-pivot="flame_glow" style="transform-origin: 200px 294px;">
+          <path data-region="flame" d="M170 286 C164 318 184 344 200 356 C216 344 236 318 230 286 Z" fill="#FFFDF7"/>
+        </g>
+        <path data-region="fins" d="M142 224 C104 242 92 276 98 304 C122 292 142 284 154 282 Z M258 224 C296 242 308 276 302 304 C278 292 258 284 246 282 Z" fill="#FFFDF7"/>
+        <path data-region="hull" d="M150 138 C174 132 226 132 250 138 C266 190 264 246 246 288 C218 296 182 296 154 288 C136 246 134 190 150 138 Z" fill="#FFFDF7"/>
+        <path data-region="nose" d="M150 138 C162 94 182 62 200 46 C218 62 238 94 250 138 C222 146 178 146 150 138 Z" fill="#FFFDF7"/>
+        <path data-region="window" d="M200 166 C224 166 236 184 236 204 C236 226 220 242 200 242 C180 242 164 226 164 204 C164 184 176 166 200 166 Z" fill="#FFFDF7"/>
+    </g>
+  </svg>

@@ -164,6 +164,15 @@ SRC = 'bobo';
   if (W.BDS_GARAGE_PACK05) for (const t of W.BDS_GARAGE_PACK05.TRACK_HOTSPOTS_5) both(`Look! The ${t.wordEn}!`, t.reactionTr);
   if (W.BDS_SEASONS_PACK07) for (const z of W.BDS_SEASONS_PACK07.SEASONS_5) if (z.hotspot) both(an(`Look! A ${z.hotspot.wordEn}!`), z.hotspot.reactionTr);
   if (W.BDS_BOBO_PACK01) for (const a of W.BDS_BOBO_PACK01.BOBO_ACCESSORIES_12) add('en', cap1(a.wordEn) + '!');
+  // Paket 09–15: Renk Zarı, bakım araçları, çıkartmalar, sözlük kartları, meslekler + atölye noktaları, gıdıklama, meslek hikâyeleri
+  if (W.BDS_COLORING_V2_PACK09) for (const d of W.BDS_COLORING_V2_PACK09.BOBO_DICE_PALETTE) { both(`Let us try ${d.nameEn}!`, `Bobo öneriyor: ${d.nameTr}!`); }
+  if (W.BDS_STICKERS_PACK11) for (const s of W.BDS_STICKERS_PACK11.STICKER_ALBUM_24) { both(s.enName + '!', s.trName + '!'); add('tr', s.unlockHintTr); }
+  if (W.BDS_WORD_CARDS_PACK11) for (const w of W.BDS_WORD_CARDS_PACK11.WORD_CARDS_12) { both(w.wordEn, w.wordTr); add('en', w.phraseEn); }
+  if (W.BDS_PROFESSIONS_PACK13) for (const p of W.BDS_PROFESSIONS_PACK13.PROFESSIONS_8) { both(`I am ${p.enName}!`, `Ben ${p.trName}!`); both(p.phraseEn, p.phraseTr); }
+  if (W.BDS_WORKSHOPS_PACK13) for (const w of W.BDS_WORKSHOPS_PACK13.WORKSHOPS_4) for (const h of w.hotspots) both(`Look! ${cap1(h.wordEn)}!`, h.funTr);
+  if (W.BDS_MOTION_PACK14) for (const t of W.BDS_MOTION_PACK14.TICKLE_REACTIONS_4) both(t.reactionEn, t.reactionTr);
+  if (W.BDS_PROFESSION_TALES_PACK15) for (const t of W.BDS_PROFESSION_TALES_PACK15.PROFESSION_TALES_8) { for (const sc of t.scenes) { both(sc.age34En, sc.age34Tr); both(sc.age57En, sc.age57Tr); both('Wow!', sc.funnyTwistTr); }
+    for (const c of t.choices || []) both(c.replyEn, c.replyTr); }
   { const b = { window: {} }; vm.createContext(b); vm.runInContext(fs.readFileSync(path.join(ROOT, 'studio-baglar.js'), 'utf8'), b);
     for (const o of [b.window.StudioBag.FRIEND_LINES, b.window.StudioBag.FRIEND_SLEEP]) for (const v of Object.values(o)) for (const pr of (Array.isArray(v[0]) ? v : [v])) both(pr[0], pr[1]); } }
 // Paket 3 + 4 (paket.js): etkileşimli masallar, uyku ritüeli, duygu pusulası, nefes balonu, karalama gökkuşağı

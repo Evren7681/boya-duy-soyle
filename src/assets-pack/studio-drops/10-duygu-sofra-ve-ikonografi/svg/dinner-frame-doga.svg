@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" role="img" aria-label="Akşam Sofrası Kart Çerçevesi: Doğa & Canlılar" data-dinner-theme="doga">
+    <defs><filter id="p10_doga_doga_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p10_doga_doga_paper)" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Outer warm storybook card -->
+      <rect x="12" y="12" width="576" height="356" rx="30" fill="#FFFDF7"/>
+      <!-- Soft colored inner mat -->
+      <rect x="24" y="24" width="552" height="332" rx="22" fill="#81B29A" fill-opacity="0.18" stroke="#81B29A" stroke-width="2.6" stroke-dasharray="10 7"/>
+      <!-- Clean text-safe cream center panel -->
+      <rect data-slot="dinner-text-safe" x="114" y="54" width="372" height="272" rx="20" fill="#FFFDF7" stroke="#EADBC7" stroke-width="2.2"/>
+      <!-- Top & bottom corner storybook motifs -->
+      
+      <path d="M36 92 C34 56 68 40 98 56 C92 86 64 102 36 92 Z" fill="#81B29A"/>
+      <path d="M44 86 C62 74 76 66 90 60" fill="none" stroke-width="2.4"/>
+      <path d="M522 308 C520 276 550 264 574 278 C568 304 544 316 522 308 Z" fill="#81B29A"/>
+    </g>
+  </svg>

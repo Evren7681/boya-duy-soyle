@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" role="img" aria-label="Boya Duy Söyle Açılış Sahnesi">
+    <defs>
+      <filter id="p12_splash_wel_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+      <linearGradient id="p12_splash_wel_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#84BCD4"/>
+        <stop offset="48%" stop-color="#CDE8F0"/>
+        <stop offset="100%" stop-color="#FFFDF7"/>
+      </linearGradient>
+      <radialGradient id="p12_splash_wel_sun" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFF6CE"/>
+        <stop offset="100%" stop-color="#F2CC8F" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <g filter="url(#p12_splash_wel_paper)" stroke="#3D322C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="1080" height="1920" fill="url(#p12_splash_wel_sky)" stroke="none"/>
+      <!-- Warm sun glow -->
+      <circle cx="848" cy="312" r="220" fill="url(#p12_splash_wel_sun)" stroke="none"/>
+      <circle cx="848" cy="312" r="78" fill="#F2CC8F"/>
+      <!-- Soft drifting clouds -->
+      <path d="M120 356 C108 308 156 280 206 292 C236 254 312 258 336 298 C384 294 412 336 392 372 C372 396 154 398 120 356 Z" fill="#FFFDF7"/>
+      <path d="M620 500 C610 462 652 440 694 450 C718 420 778 424 798 456 C836 452 858 486 842 514 C826 534 648 536 620 500 Z" fill="#FFFDF7"/>
+      <!-- Safe top logo zone marker (invisible) -->
+      <g data-slot="logo-safe-top" data-bounds="140,180,800,360"></g>
+      <!-- Rainbow bridge arc across midground -->
+      <path d="M60 1120 C200 760 880 760 1020 1120" fill="none" stroke="#E07A5F" stroke-width="28" opacity="0.72"/>
+      <path d="M98 1134 C228 812 852 812 982 1134" fill="none" stroke="#F2CC8F" stroke-width="24" opacity="0.78"/>
+      <path d="M134 1148 C254 862 826 862 946 1148" fill="none" stroke="#81B29A" stroke-width="22" opacity="0.78"/>
+      <!-- Distant storybook town cottages on the rolling hills -->
+      <path d="M-20 1240 C260 1060 580 1090 1100 1210 L1100 1920 L-20 1920 Z" fill="#A5CEB0"/>
+      <g>
+        <path d="M170 1140 L238 1076 L306 1140 Z" fill="#E07A5F"/>
+        <rect x="188" y="1140" width="100" height="86" rx="10" fill="#FFFDF7"/>
+        <rect x="224" y="1174" width="28" height="52" rx="12" fill="#81B29A"/>
+        <path d="M770 1126 L844 1058 L918 1126 Z" fill="#B8A1D9"/>
+        <rect x="788" y="1126" width="112" height="92" rx="10" fill="#FFFDF7"/>
+        <circle cx="844" cy="1166" r="18" fill="#F2CC8F"/>
+      </g>
+      <!-- Foreground lush hill & cream path -->
+      <path d="M-20 1380 C300 1250 740 1270 1100 1390 L1100 1920 L-20 1920 Z" fill="#81B29A"/>
+      <path d="M340 1920 C400 1660 460 1520 540 1340 C580 1340 620 1346 650 1360 C620 1540 680 1720 760 1920 Z" fill="#F7E8D0"/>
+      <!-- Safe bottom CTA zone marker -->
+      <g data-slot="cta-safe-bottom" data-bounds="140,1520,800,280"></g>
+      <!-- Center mascot anchor for animated Bobo (Paket 01) -->
+      <g data-slot="bobo-welcome-slot" data-anchor="540,1290">
+        <ellipse cx="540" cy="1340" rx="110" ry="22" fill="#3D322C" opacity="0.14" stroke="none"/>
+      </g>
+    </g>
+  </svg>

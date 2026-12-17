@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Paket 11 · Çıkartma Albümü & Çift Dilli Sözlük — Studio Drop Preview</title>
+  <style>
+    :root { --bg: #FFFDF7; --card: #FFFFFF; --ink: #3D322C; --border: #EADBC7; }
+    body.night { --bg: #2B2438; --card: #382F47; --ink: #F6F0E6; --border: #5A4D70; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--ink); padding: 24px; transition: background .25s; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+    button { background: #E07A5F; color: #FFFDF7; border: 0; border-radius: 12px; padding: 9px 14px; font-weight: 600; cursor: pointer; }
+    .stage { transition: max-width .25s; margin: 0 auto; }
+    .stage.mobile { max-width: 390px; border: 2px dashed var(--border); border-radius: 24px; padding: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .card img { width: 100%; height: auto; border-radius: 12px; background: rgba(255,253,247,.55); }
+    .meta { font-size: 12px; opacity: .8; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div><h1 style="margin:0;font-size:20px">Paket 11 · Çıkartma Albümü & Çift Dilli Sözlük</h1><div class="meta">1 Albüm Panosu + 24 Die-Cut Çıkartma + 12 Çift Dilli Kelime Kartı (37 SVG)</div></div>
+    <div style="display:flex;gap:8px">
+      <button onclick="document.body.classList.toggle('night')">Gündüz / Gece Modu</button>
+      <button onclick="document.getElementById('stage').classList.toggle('mobile')">390px Mobil Çerçeve</button>
+    </div>
+  </div>
+  <div id="stage" class="stage"><div class="grid">
+    <div class="card"><img src="svg/sticker-album-board.svg" alt="Çıkartma Albümü Panosu" loading="lazy"/><strong>Çıkartma Albümü Panosu</strong><div class="meta">svg/sticker-album-board.svg · 3:2 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-bobo_wave.svg" alt="El Sallayan Bobo" loading="lazy"/><strong>El Sallayan Bobo</strong><div class="meta">svg/sticker-bobo_wave.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-pipo_berry.svg" alt="Kirpi Pipo" loading="lazy"/><strong>Kirpi Pipo</strong><div class="meta">svg/sticker-pipo_berry.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-lulu_brush.svg" alt="Ressam Baykuş Lulu" loading="lazy"/><strong>Ressam Baykuş Lulu</strong><div class="meta">svg/sticker-lulu_brush.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-toto_shell.svg" alt="Kaplumbağa Toto" loading="lazy"/><strong>Kaplumbağa Toto</strong><div class="meta">svg/sticker-toto_shell.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-bobo_sleep.svg" alt="Uykulu Bobo" loading="lazy"/><strong>Uykulu Bobo</strong><div class="meta">svg/sticker-bobo_sleep.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-friend_hug.svg" alt="Dostluk Sarılması" loading="lazy"/><strong>Dostluk Sarılması</strong><div class="meta">svg/sticker-friend_hug.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-rainbow_arc.svg" alt="Gökkuşağı Kemeri" loading="lazy"/><strong>Gökkuşağı Kemeri</strong><div class="meta">svg/sticker-rainbow_arc.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-smiling_sun.svg" alt="Gülümseyen Güneş" loading="lazy"/><strong>Gülümseyen Güneş</strong><div class="meta">svg/sticker-smiling_sun.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-crescent_moon.svg" alt="Ay Dede" loading="lazy"/><strong>Ay Dede</strong><div class="meta">svg/sticker-crescent_moon.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-blue_butterfly.svg" alt="Mavi Kelebek" loading="lazy"/><strong>Mavi Kelebek</strong><div class="meta">svg/sticker-blue_butterfly.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-clover_leaf.svg" alt="Şans Yoncası" loading="lazy"/><strong>Şans Yoncası</strong><div class="meta">svg/sticker-clover_leaf.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-acorn_sprout.svg" alt="Meşe Filizi" loading="lazy"/><strong>Meşe Filizi</strong><div class="meta">svg/sticker-acorn_sprout.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-red_firetruck.svg" alt="İtfaiye Kahramanı" loading="lazy"/><strong>İtfaiye Kahramanı</strong><div class="meta">svg/sticker-red_firetruck.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-star_rocket.svg" alt="Yıldız Roketi" loading="lazy"/><strong>Yıldız Roketi</strong><div class="meta">svg/sticker-star_rocket.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-paper_boat.svg" alt="Kâğıt Gemi" loading="lazy"/><strong>Kâğıt Gemi</strong><div class="meta">svg/sticker-paper_boat.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-hot_balloon.svg" alt="Masal Balonu" loading="lazy"/><strong>Masal Balonu</strong><div class="meta">svg/sticker-hot_balloon.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-lighthouse_glow.svg" alt="Deniz Feneri" loading="lazy"/><strong>Deniz Feneri</strong><div class="meta">svg/sticker-lighthouse_glow.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-camping_tent.svg" alt="Fenerli Çadır" loading="lazy"/><strong>Fenerli Çadır</strong><div class="meta">svg/sticker-camping_tent.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-warm_heart.svg" alt="Sıcak Kalp" loading="lazy"/><strong>Sıcak Kalp</strong><div class="meta">svg/sticker-warm_heart.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-golden_star.svg" alt="Altın Yıldız" loading="lazy"/><strong>Altın Yıldız</strong><div class="meta">svg/sticker-golden_star.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-kindness_apple.svg" alt="Paylaşılan Elma" loading="lazy"/><strong>Paylaşılan Elma</strong><div class="meta">svg/sticker-kindness_apple.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-magic_lantern.svg" alt="Sihirli Fener" loading="lazy"/><strong>Sihirli Fener</strong><div class="meta">svg/sticker-magic_lantern.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-music_note.svg" alt="Neşeli Nota" loading="lazy"/><strong>Neşeli Nota</strong><div class="meta">svg/sticker-music_note.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/sticker-story_crown.svg" alt="Masal Tacı" loading="lazy"/><strong>Masal Tacı</strong><div class="meta">svg/sticker-story_crown.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/word-apple.svg" alt="Elma / Apple" loading="lazy"/><strong>Elma / Apple</strong><div class="meta">svg/word-apple.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/word-sun.svg" alt="Güneş / Sun" loading="lazy"/><strong>Güneş / Sun</strong><div class="meta">svg/word-sun.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/word-moon.svg" alt="Ay / Moon" loading="lazy"/><strong>Ay / Moon</strong><div class="meta">svg/word-moon.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/word-star.svg" alt="Yıldız / Star" loading="lazy"/><strong>Yıldız / Star</strong><div class="meta">svg/word-star.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/word-tree.svg" alt="Ağaç / Tree" loading="lazy"/><strong>Ağaç / Tree</strong><div class="meta">svg/word-tree.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/word-flower.svg" alt="Çiçek / Flower" loading="lazy"/><strong>Çiçek / Flower</strong><div class="meta">svg/word-flower.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/word-cloud.svg" alt="Bulut / Cloud" loading="lazy"/><strong>Bulut / Cloud</strong><div class="meta">svg/word-cloud.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/word-rainbow.svg" alt="Gökkuşağı / Rainbow" loading="lazy"/><strong>Gökkuşağı / Rainbow</strong><div class="meta">svg/word-rainbow.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/word-butterfly.svg" alt="Kelebek / Butterfly" loading="lazy"/><strong>Kelebek / Butterfly</strong><div class="meta">svg/word-butterfly.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/word-bird.svg" alt="Kuş / Bird" loading="lazy"/><strong>Kuş / Bird</strong><div class="meta">svg/word-bird.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/word-rocket.svg" alt="Roket / Rocket" loading="lazy"/><strong>Roket / Rocket</strong><div class="meta">svg/word-rocket.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/word-heart.svg" alt="Kalp / Heart" loading="lazy"/><strong>Kalp / Heart</strong><div class="meta">svg/word-heart.svg · 1:1 · yaş: all</div></div>
+  </div></div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Mantar Kulübesi Boyama Şablonu" data-template-id="mushroom_cottage" data-age-mode="5-7" data-anim-type="sway">
+    <defs>
+      <filter id="p09_mushroom_cottage_mushroom_cottage_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="noise"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+        <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+      </filter>
+    </defs>
+    <g filter="url(#p09_mushroom_cottage_mushroom_cottage_paper)" stroke="#3D322C" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+      
+        <path data-region="grass" d="M58 328 C98 302 152 310 200 314 C248 310 302 302 342 328 C334 348 266 354 200 354 C134 354 66 348 58 328 Z" fill="#FFFDF7"/>
+        <path data-region="stem" d="M132 198 C176 192 224 192 268 198 C274 246 282 288 276 328 C230 336 170 336 124 328 C118 288 126 246 132 198 Z" fill="#FFFDF7"/>
+        <path data-region="door" d="M174 330 L174 256 C174 234 224 234 224 256 L224 330 Z" fill="#FFFDF7"/>
+        <path data-region="window" d="M242 246 C256 246 264 256 264 268 C264 280 254 288 242 288 C230 288 222 280 222 268 C222 256 230 246 242 246 Z" fill="#FFFDF7"/>
+        <g data-pivot="chimney_puff" style="transform-origin: 274px 104px;">
+          <path d="M266 128 L272 94 L294 98 L288 136 Z" fill="#F2CC8F"/>
+        </g>
+        <path data-region="cap" d="M68 202 C66 112 132 66 200 66 C268 66 334 112 332 202 C282 224 118 224 68 202 Z" fill="#FFFDF7"/>
+        <path data-region="spots" d="M126 134 C138 118 164 128 156 148 C146 164 116 152 126 134 Z M202 104 C216 92 238 106 230 124 C220 138 192 122 202 104 Z M264 148 C276 136 298 148 290 166 C280 178 254 164 264 148 Z" fill="#FFFDF7"/>
+    </g>
+  </svg>

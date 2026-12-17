@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Kelime Kartı: Roket / Rocket" data-word-id="rocket">
+    <defs><filter id="p11_w_rocket_rocket_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p11_w_rocket_rocket_paper)" stroke="#3D322C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="16" y="16" width="288" height="288" rx="34" fill="#FFFDF7"/>
+      <rect x="28" y="28" width="264" height="264" rx="26" fill="#6BA3BE" fill-opacity="0.14" stroke="#6BA3BE" stroke-width="2.4" stroke-dasharray="8 6"/>
+      
+        <path d="M134 210 C130 236 146 254 160 264 C174 254 190 236 186 210 Z" fill="#F2CC8F"/>
+        <path d="M126 176 L96 212 L124 214 Z M194 176 L224 212 L196 214 Z" fill="#E07A5F"/>
+        <path d="M126 132 C136 92 150 74 160 64 C170 74 184 92 194 132 C204 166 200 198 190 214 L130 214 C120 198 116 166 126 132 Z" fill="#6BA3BE"/>
+        <circle cx="160" cy="154" r="22" fill="#FFFDF7"/>
+    </g>
+  </svg>

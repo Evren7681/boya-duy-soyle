@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Sıcak Ejderha Boyama Şablonu" data-template-id="friendly_dragon" data-age-mode="5-7" data-anim-type="fly">
+    <defs>
+      <filter id="p09_friendly_dragon_friendly_dragon_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="noise"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+        <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+      </filter>
+    </defs>
+    <g filter="url(#p09_friendly_dragon_friendly_dragon_paper)" stroke="#3D322C" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+      
+        <path data-region="crest" d="M134 114 C122 96 144 88 154 106 C158 88 180 90 178 112 C192 98 208 112 198 130 Z" fill="#FFFDF7"/>
+        <g data-pivot="wing_flutter" style="transform-origin: 186px 192px;">
+          <path data-region="wings" d="M158 184 C104 128 62 152 78 204 C92 224 128 222 156 206 Z" fill="#FFFDF7"/>
+        </g>
+        <path data-region="body" d="M126 276 C116 226 144 184 184 176 C174 134 202 98 244 104 C284 110 298 148 274 178 C252 198 244 218 248 258 C250 296 246 332 222 336 L196 336 L192 302 L162 302 L158 336 L132 336 C126 320 128 296 126 276 Z M126 278 C96 286 78 274 72 252 C86 254 106 258 128 252" fill="#FFFDF7"/>
+        <path data-region="belly" d="M196 196 C224 196 240 228 236 272 C226 296 196 300 184 282 C178 248 182 214 196 196 Z" fill="#FFFDF7"/>
+        <path data-region="tail_heart" d="M72 250 C60 232 42 246 52 262 C62 272 72 276 72 276 C72 276 86 266 86 252 C86 240 76 238 72 250 Z" fill="#FFFDF7"/>
+        <path data-region="star_puff" d="M312 132 Q318 112 324 132 Q344 138 324 144 Q318 164 312 144 Q292 138 312 132 Z" fill="#FFFDF7"/>
+        <circle cx="248" cy="136" r="5" fill="#3D322C"/>
+        <path d="M258 158 Q270 166 280 154" fill="none" stroke="#3D322C" stroke-width="3.4"/>
+    </g>
+  </svg>

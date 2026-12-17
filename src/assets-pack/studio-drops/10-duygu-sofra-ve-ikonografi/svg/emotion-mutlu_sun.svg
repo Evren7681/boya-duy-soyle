@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Mutlu Güneş Duygu Madalyonu" data-emotion-id="mutlu">
+    <defs><filter id="p10_mutlu_mutlu_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p10_mutlu_mutlu_paper)">
+        <radialGradient id="p10_mutlu_mutlu_bg" cx="50%" cy="45%" r="58%">
+          <stop offset="0%" stop-color="#FFF9DF"/>
+          <stop offset="100%" stop-color="#F8DFB1"/>
+        </radialGradient>
+        <g>
+          <path d="M160 28 C236 28 292 84 292 160 C292 236 236 292 160 292 C84 292 28 236 28 160 C28 84 84 28 160 28 Z" fill="url(#p10_mutlu_mutlu_bg)" stroke="#3D322C" stroke-width="4.2"/>
+          <!-- Sun rays -->
+          <g stroke="#E07A5F" stroke-width="5.5" stroke-linecap="round">
+            <path d="M160 56 L160 76 M160 244 L160 264 M56 160 L76 160 M244 160 L264 160 M86 86 L102 102 M218 218 L234 234 M234 86 L218 102 M102 218 L86 234"/>
+          </g>
+          <!-- Smiling warm sun -->
+          <path d="M160 94 C198 94 226 122 226 160 C226 198 198 226 160 226 C122 226 94 198 94 160 C94 122 122 94 160 94 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="4.2"/>
+          <path d="M132 152 Q140 142 148 152 M172 152 Q180 142 188 152" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+          <path d="M142 174 Q160 192 178 174" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="122" cy="170" rx="10" ry="6" fill="#E07A5F" opacity="0.4"/>
+          <ellipse cx="198" cy="170" rx="10" ry="6" fill="#E07A5F" opacity="0.4"/>
+        </g></g>
+  </svg>

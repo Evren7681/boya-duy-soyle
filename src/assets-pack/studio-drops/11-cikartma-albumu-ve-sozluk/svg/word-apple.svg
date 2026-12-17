@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Kelime Kartı: Elma / Apple" data-word-id="apple">
+    <defs><filter id="p11_w_apple_apple_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p11_w_apple_apple_paper)" stroke="#3D322C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="16" y="16" width="288" height="288" rx="34" fill="#FFFDF7"/>
+      <rect x="28" y="28" width="264" height="264" rx="26" fill="#E07A5F" fill-opacity="0.14" stroke="#E07A5F" stroke-width="2.4" stroke-dasharray="8 6"/>
+      
+        <path d="M160 110 C112 94 82 142 98 196 C112 232 146 236 160 224 C174 236 208 232 222 196 C238 142 208 94 160 110 Z" fill="#E07A5F"/>
+        <path d="M160 108 C160 84 168 72 178 66" fill="none" stroke-width="5.5"/>
+        <path d="M166 90 C186 68 214 78 202 98 C190 106 174 102 166 90 Z" fill="#81B29A"/>
+        <path d="M122 138 C114 152 114 168 122 180" fill="none" stroke="#FFFDF7" stroke-width="6" opacity="0.7"/>
+    </g>
+  </svg>

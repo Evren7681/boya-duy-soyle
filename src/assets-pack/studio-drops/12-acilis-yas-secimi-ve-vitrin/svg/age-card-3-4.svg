@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="3-4 Yaş Profil Kartı" data-age-mode="3-4">
+    <defs><filter id="p12_age34_34_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p12_age34_34_paper)" stroke="#3D322C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      
+      <!-- Soft pastel meadow backdrop -->
+      <rect x="12" y="12" width="456" height="336" rx="30" fill="#FFF8E8"/>
+      <path d="M12 264 C140 228 340 232 468 264 L468 318 C468 336 452 348 436 348 L44 348 C26 348 12 336 12 318 Z" fill="#B5D8BE" stroke="none"/>
+      <!-- 3 big friendly tactile paint blobs (3-4 age metaphor) -->
+      <path d="M88 188 C66 154 114 134 134 166 C148 192 110 218 88 188 Z" fill="#E07A5F"/>
+      <path d="M356 172 C338 140 384 124 402 154 C414 180 376 202 356 172 Z" fill="#6BA3BE"/>
+      <path d="M342 264 C324 236 368 222 384 248 C394 270 360 288 342 264 Z" fill="#F2CC8F"/>
+      <!-- Cozy smiling Bobo portrait -->
+      <path d="M206 124 C188 74 212 62 228 104 M274 124 C292 74 268 62 252 104" fill="#E39B5A"/>
+      <path d="M188 184 C188 118 292 118 292 184 C292 238 264 256 240 256 C216 256 188 238 188 184 Z" fill="#E39B5A"/>
+      <path d="M214 198 C222 180 258 180 266 198 C266 222 214 222 214 198 Z" fill="#FFF4E0"/>
+      <circle cx="220" cy="176" r="6" fill="#3D322C"/><circle cx="260" cy="176" r="6" fill="#3D322C"/>
+      <path d="M230 206 Q240 216 250 206" fill="none"/>
+      <!-- Giant happy daisy flower -->
+      <path d="M126 284 L126 242" fill="none" stroke="#81B29A" stroke-width="6"/>
+      <path d="M126 232 C108 202 144 202 126 232 C156 214 156 250 126 232 C144 262 108 262 126 232 C96 250 96 214 126 232 Z" fill="#FFFDF7"/>
+      <circle cx="126" cy="232" r="10" fill="#F2CC8F"/>
+    </g>
+  </svg>

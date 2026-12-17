@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Kelime Kartı: Kuş / Bird" data-word-id="bird">
+    <defs><filter id="p11_w_bird_bird_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p11_w_bird_bird_paper)" stroke="#3D322C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="16" y="16" width="288" height="288" rx="34" fill="#FFFDF7"/>
+      <rect x="28" y="28" width="264" height="264" rx="26" fill="#81B29A" fill-opacity="0.14" stroke="#81B29A" stroke-width="2.4" stroke-dasharray="8 6"/>
+      
+        <path d="M84 176 C88 122 142 98 196 112 C222 120 236 144 234 174 C228 206 188 222 142 220 C106 218 82 202 84 176 Z" fill="#6BA3BE"/>
+        <path d="M126 166 C146 146 184 148 192 172 C176 190 144 188 126 166 Z" fill="#81B29A"/>
+        <path d="M230 148 L254 156 L230 168 Z" fill="#F2CC8F"/>
+        <circle cx="204" cy="144" r="5" fill="#3D322C"/>
+        <path d="M148 220 L146 244 M174 220 L178 244" fill="none" stroke-width="4.5"/>
+    </g>
+  </svg>

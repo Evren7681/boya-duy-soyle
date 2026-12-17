@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Kelime Kartı: Ağaç / Tree" data-word-id="tree">
+    <defs><filter id="p11_w_tree_tree_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p11_w_tree_tree_paper)" stroke="#3D322C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="16" y="16" width="288" height="288" rx="34" fill="#FFFDF7"/>
+      <rect x="28" y="28" width="264" height="264" rx="26" fill="#81B29A" fill-opacity="0.14" stroke="#81B29A" stroke-width="2.4" stroke-dasharray="8 6"/>
+      
+        <path d="M142 252 L146 174 L174 174 L178 252 Z" fill="#B07A56"/>
+        <path d="M88 174 C76 118 118 76 160 82 C202 76 244 118 232 174 C216 202 104 202 88 174 Z" fill="#81B29A"/>
+        <circle cx="132" cy="134" r="10" fill="#E07A5F"/>
+        <circle cx="188" cy="144" r="10" fill="#F2CC8F"/>
+        <circle cx="160" cy="112" r="9" fill="#E07A5F"/>
+    </g>
+  </svg>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Paket 14 · Canlı Karakter Hareket Motoru — Studio Drop Preview</title>
+  <style>
+    :root { --bg: #FFFDF7; --card: #FFFFFF; --ink: #3D322C; --border: #EADBC7; }
+    body.night { --bg: #2B2438; --card: #382F47; --ink: #F6F0E6; --border: #5A4D70; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--ink); padding: 24px; transition: background .25s; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+    button { background: #E07A5F; color: #FFFDF7; border: 0; border-radius: 12px; padding: 9px 14px; font-weight: 600; cursor: pointer; }
+    .stage { transition: max-width .25s; margin: 0 auto; }
+    .stage.mobile { max-width: 390px; border: 2px dashed var(--border); border-radius: 24px; padding: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .card img { width: 100%; height: auto; border-radius: 12px; background: rgba(255,253,247,.55); }
+    .meta { font-size: 12px; opacity: .8; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div><h1 style="margin:0;font-size:20px">Paket 14 · Canlı Karakter Hareket Motoru</h1><div class="meta">8 Hareketli Bobo + 3 Canlı Yan Karakter (Gömülü CSS Keyframes) (11 SVG)</div></div>
+    <div style="display:flex;gap:8px">
+      <button onclick="document.body.classList.toggle('night')">Gündüz / Gece Modu</button>
+      <button onclick="document.getElementById('stage').classList.toggle('mobile')">390px Mobil Çerçeve</button>
+    </div>
+  </div>
+  <div id="stage" class="stage"><div class="grid">
+    <div class="card"><img src="svg/motion-bobo-idle_alive.svg" alt="Bobo · Canlı Bekleme" loading="lazy"/><strong>Bobo · Canlı Bekleme</strong><div class="meta">svg/motion-bobo-idle_alive.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/motion-bobo-joy_bounce.svg" alt="Bobo · Neşeli Zıplama" loading="lazy"/><strong>Bobo · Neşeli Zıplama</strong><div class="meta">svg/motion-bobo-joy_bounce.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/motion-bobo-clap_dance.svg" alt="Bobo · Ritimli Dans" loading="lazy"/><strong>Bobo · Ritimli Dans</strong><div class="meta">svg/motion-bobo-clap_dance.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/motion-bobo-giggle_wiggle.svg" alt="Bobo · Kıkırdama" loading="lazy"/><strong>Bobo · Kıkırdama</strong><div class="meta">svg/motion-bobo-giggle_wiggle.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/motion-bobo-curious_lean.svg" alt="Bobo · Meraklı Bakış" loading="lazy"/><strong>Bobo · Meraklı Bakış</strong><div class="meta">svg/motion-bobo-curious_lean.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/motion-bobo-tool_action.svg" alt="Bobo · Meslek Aksiyonu" loading="lazy"/><strong>Bobo · Meslek Aksiyonu</strong><div class="meta">svg/motion-bobo-tool_action.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/motion-bobo-warm_hug.svg" alt="Bobo · Sıcak Sarılma" loading="lazy"/><strong>Bobo · Sıcak Sarılma</strong><div class="meta">svg/motion-bobo-warm_hug.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/motion-bobo-sleepy_yawn.svg" alt="Bobo · Uykulu Esneme" loading="lazy"/><strong>Bobo · Uykulu Esneme</strong><div class="meta">svg/motion-bobo-sleepy_yawn.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/motion-friend-pipo.svg" alt="Kirpi Pipo · Kıkırdama" loading="lazy"/><strong>Kirpi Pipo · Kıkırdama</strong><div class="meta">svg/motion-friend-pipo.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/motion-friend-lulu.svg" alt="Baykuş Lulu · Ritimli Dans" loading="lazy"/><strong>Baykuş Lulu · Ritimli Dans</strong><div class="meta">svg/motion-friend-lulu.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/motion-friend-toto.svg" alt="Kaplumbağa Toto · Neşeli Zıplama" loading="lazy"/><strong>Kaplumbağa Toto · Neşeli Zıplama</strong><div class="meta">svg/motion-friend-toto.svg · 1:1 · yaş: all</div></div>
+  </div></div>
+</body>
+</html>

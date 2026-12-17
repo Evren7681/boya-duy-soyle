@@ -1,0 +1,809 @@
+{
+  "packageCode": "11",
+  "packageName": "Bobo Çıkartma Albümü (24 Çıkartma + Pano) & 12 Çift Dilli Kelime Kartı",
+  "artBibleVersion": "1.0",
+  "totalSvgs": 37,
+  "assets": [
+    {
+      "fileName": "svg/sticker-album-board.svg",
+      "assetSlot": "sticker_album_board",
+      "aspectRatio": "3:2",
+      "ageMode": "all",
+      "trName": "Çıkartma Albümü Panosu",
+      "enName": "Sticker Album Board",
+      "hotspots": [
+        {
+          "id": "album",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "album",
+          "wordTr": "albüm"
+        }
+      ],
+      "pivot": {
+        "x": 600,
+        "y": 400
+      }
+    },
+    {
+      "fileName": "svg/sticker-bobo_wave.svg",
+      "assetSlot": "sticker_bobo_wave",
+      "category": "dostlar",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "El Sallayan Bobo",
+      "enName": "Waving Bobo",
+      "hotspots": [
+        {
+          "id": "bobo_wave",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "waving bobo",
+          "wordTr": "el sallayan bobo"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-pipo_berry.svg",
+      "assetSlot": "sticker_pipo_berry",
+      "category": "dostlar",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Kirpi Pipo",
+      "enName": "Pipo the Hedgehog",
+      "hotspots": [
+        {
+          "id": "pipo_berry",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "pipo the hedgehog",
+          "wordTr": "kirpi pipo"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-lulu_brush.svg",
+      "assetSlot": "sticker_lulu_brush",
+      "category": "dostlar",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Ressam Baykuş Lulu",
+      "enName": "Lulu the Owl",
+      "hotspots": [
+        {
+          "id": "lulu_brush",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "lulu the owl",
+          "wordTr": "ressam baykuş lulu"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-toto_shell.svg",
+      "assetSlot": "sticker_toto_shell",
+      "category": "dostlar",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Kaplumbağa Toto",
+      "enName": "Toto the Turtle",
+      "hotspots": [
+        {
+          "id": "toto_shell",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "toto the turtle",
+          "wordTr": "kaplumbağa toto"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-bobo_sleep.svg",
+      "assetSlot": "sticker_bobo_sleep",
+      "category": "dostlar",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Uykulu Bobo",
+      "enName": "Sleepy Bobo",
+      "hotspots": [
+        {
+          "id": "bobo_sleep",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "sleepy bobo",
+          "wordTr": "uykulu bobo"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-friend_hug.svg",
+      "assetSlot": "sticker_friend_hug",
+      "category": "dostlar",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Dostluk Sarılması",
+      "enName": "Warm Hug",
+      "hotspots": [
+        {
+          "id": "friend_hug",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "warm hug",
+          "wordTr": "dostluk sarılması"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-rainbow_arc.svg",
+      "assetSlot": "sticker_rainbow_arc",
+      "category": "doga",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Gökkuşağı Kemeri",
+      "enName": "Rainbow Arc",
+      "hotspots": [
+        {
+          "id": "rainbow_arc",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "rainbow arc",
+          "wordTr": "gökkuşağı kemeri"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-smiling_sun.svg",
+      "assetSlot": "sticker_smiling_sun",
+      "category": "doga",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Gülümseyen Güneş",
+      "enName": "Smiling Sun",
+      "hotspots": [
+        {
+          "id": "smiling_sun",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "smiling sun",
+          "wordTr": "gülümseyen güneş"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-crescent_moon.svg",
+      "assetSlot": "sticker_crescent_moon",
+      "category": "doga",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Ay Dede",
+      "enName": "Crescent Moon",
+      "hotspots": [
+        {
+          "id": "crescent_moon",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "crescent moon",
+          "wordTr": "ay dede"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-blue_butterfly.svg",
+      "assetSlot": "sticker_blue_butterfly",
+      "category": "doga",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Mavi Kelebek",
+      "enName": "Blue Butterfly",
+      "hotspots": [
+        {
+          "id": "blue_butterfly",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "blue butterfly",
+          "wordTr": "mavi kelebek"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-clover_leaf.svg",
+      "assetSlot": "sticker_clover_leaf",
+      "category": "doga",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Şans Yoncası",
+      "enName": "Clover Leaf",
+      "hotspots": [
+        {
+          "id": "clover_leaf",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "clover leaf",
+          "wordTr": "şans yoncası"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-acorn_sprout.svg",
+      "assetSlot": "sticker_acorn_sprout",
+      "category": "doga",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Meşe Filizi",
+      "enName": "Acorn Sprout",
+      "hotspots": [
+        {
+          "id": "acorn_sprout",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "acorn sprout",
+          "wordTr": "meşe filizi"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-red_firetruck.svg",
+      "assetSlot": "sticker_red_firetruck",
+      "category": "macera",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "İtfaiye Kahramanı",
+      "enName": "Hero Firetruck",
+      "hotspots": [
+        {
+          "id": "red_firetruck",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "hero firetruck",
+          "wordTr": "i̇tfaiye kahramanı"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-star_rocket.svg",
+      "assetSlot": "sticker_star_rocket",
+      "category": "macera",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Yıldız Roketi",
+      "enName": "Star Rocket",
+      "hotspots": [
+        {
+          "id": "star_rocket",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "star rocket",
+          "wordTr": "yıldız roketi"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-paper_boat.svg",
+      "assetSlot": "sticker_paper_boat",
+      "category": "macera",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Kâğıt Gemi",
+      "enName": "Paper Boat",
+      "hotspots": [
+        {
+          "id": "paper_boat",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "paper boat",
+          "wordTr": "kâğıt gemi"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-hot_balloon.svg",
+      "assetSlot": "sticker_hot_balloon",
+      "category": "macera",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Masal Balonu",
+      "enName": "Story Balloon",
+      "hotspots": [
+        {
+          "id": "hot_balloon",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "story balloon",
+          "wordTr": "masal balonu"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-lighthouse_glow.svg",
+      "assetSlot": "sticker_lighthouse_glow",
+      "category": "macera",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Deniz Feneri",
+      "enName": "Lighthouse",
+      "hotspots": [
+        {
+          "id": "lighthouse_glow",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "lighthouse",
+          "wordTr": "deniz feneri"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-camping_tent.svg",
+      "assetSlot": "sticker_camping_tent",
+      "category": "macera",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Fenerli Çadır",
+      "enName": "Lantern Tent",
+      "hotspots": [
+        {
+          "id": "camping_tent",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "lantern tent",
+          "wordTr": "fenerli çadır"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-warm_heart.svg",
+      "assetSlot": "sticker_warm_heart",
+      "category": "iyilik",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Sıcak Kalp",
+      "enName": "Warm Heart",
+      "hotspots": [
+        {
+          "id": "warm_heart",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "warm heart",
+          "wordTr": "sıcak kalp"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-golden_star.svg",
+      "assetSlot": "sticker_golden_star",
+      "category": "iyilik",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Altın Yıldız",
+      "enName": "Golden Star",
+      "hotspots": [
+        {
+          "id": "golden_star",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "golden star",
+          "wordTr": "altın yıldız"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-kindness_apple.svg",
+      "assetSlot": "sticker_kindness_apple",
+      "category": "iyilik",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Paylaşılan Elma",
+      "enName": "Shared Apple",
+      "hotspots": [
+        {
+          "id": "kindness_apple",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "shared apple",
+          "wordTr": "paylaşılan elma"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-magic_lantern.svg",
+      "assetSlot": "sticker_magic_lantern",
+      "category": "iyilik",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Sihirli Fener",
+      "enName": "Magic Lantern",
+      "hotspots": [
+        {
+          "id": "magic_lantern",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "magic lantern",
+          "wordTr": "sihirli fener"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-music_note.svg",
+      "assetSlot": "sticker_music_note",
+      "category": "iyilik",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Neşeli Nota",
+      "enName": "Happy Note",
+      "hotspots": [
+        {
+          "id": "music_note",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "happy note",
+          "wordTr": "neşeli nota"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/sticker-story_crown.svg",
+      "assetSlot": "sticker_story_crown",
+      "category": "iyilik",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Masal Tacı",
+      "enName": "Story Crown",
+      "hotspots": [
+        {
+          "id": "story_crown",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "story crown",
+          "wordTr": "masal tacı"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/word-apple.svg",
+      "assetSlot": "word_card_apple",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Elma / Apple",
+      "enName": "Apple",
+      "hotspots": [
+        {
+          "id": "apple",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "apple",
+          "wordTr": "elma"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 160
+      }
+    },
+    {
+      "fileName": "svg/word-sun.svg",
+      "assetSlot": "word_card_sun",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Güneş / Sun",
+      "enName": "Sun",
+      "hotspots": [
+        {
+          "id": "sun",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "sun",
+          "wordTr": "güneş"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 160
+      }
+    },
+    {
+      "fileName": "svg/word-moon.svg",
+      "assetSlot": "word_card_moon",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Ay / Moon",
+      "enName": "Moon",
+      "hotspots": [
+        {
+          "id": "moon",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "moon",
+          "wordTr": "ay"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 160
+      }
+    },
+    {
+      "fileName": "svg/word-star.svg",
+      "assetSlot": "word_card_star",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Yıldız / Star",
+      "enName": "Star",
+      "hotspots": [
+        {
+          "id": "star",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "star",
+          "wordTr": "yıldız"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 160
+      }
+    },
+    {
+      "fileName": "svg/word-tree.svg",
+      "assetSlot": "word_card_tree",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Ağaç / Tree",
+      "enName": "Tree",
+      "hotspots": [
+        {
+          "id": "tree",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "tree",
+          "wordTr": "ağaç"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 160
+      }
+    },
+    {
+      "fileName": "svg/word-flower.svg",
+      "assetSlot": "word_card_flower",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Çiçek / Flower",
+      "enName": "Flower",
+      "hotspots": [
+        {
+          "id": "flower",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "flower",
+          "wordTr": "çiçek"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 160
+      }
+    },
+    {
+      "fileName": "svg/word-cloud.svg",
+      "assetSlot": "word_card_cloud",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Bulut / Cloud",
+      "enName": "Cloud",
+      "hotspots": [
+        {
+          "id": "cloud",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "cloud",
+          "wordTr": "bulut"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 160
+      }
+    },
+    {
+      "fileName": "svg/word-rainbow.svg",
+      "assetSlot": "word_card_rainbow",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Gökkuşağı / Rainbow",
+      "enName": "Rainbow",
+      "hotspots": [
+        {
+          "id": "rainbow",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "rainbow",
+          "wordTr": "gökkuşağı"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 160
+      }
+    },
+    {
+      "fileName": "svg/word-butterfly.svg",
+      "assetSlot": "word_card_butterfly",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Kelebek / Butterfly",
+      "enName": "Butterfly",
+      "hotspots": [
+        {
+          "id": "butterfly",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "butterfly",
+          "wordTr": "kelebek"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 160
+      }
+    },
+    {
+      "fileName": "svg/word-bird.svg",
+      "assetSlot": "word_card_bird",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Kuş / Bird",
+      "enName": "Bird",
+      "hotspots": [
+        {
+          "id": "bird",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "bird",
+          "wordTr": "kuş"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 160
+      }
+    },
+    {
+      "fileName": "svg/word-rocket.svg",
+      "assetSlot": "word_card_rocket",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Roket / Rocket",
+      "enName": "Rocket",
+      "hotspots": [
+        {
+          "id": "rocket",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "rocket",
+          "wordTr": "roket"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 160
+      }
+    },
+    {
+      "fileName": "svg/word-heart.svg",
+      "assetSlot": "word_card_heart",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Kalp / Heart",
+      "enName": "Heart",
+      "hotspots": [
+        {
+          "id": "heart",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "heart",
+          "wordTr": "kalp"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 160
+      }
+    }
+  ]
+}

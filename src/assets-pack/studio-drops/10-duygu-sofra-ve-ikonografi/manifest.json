@@ -1,0 +1,575 @@
+{
+  "packageCode": "10",
+  "packageName": "Duygu Hava Durumu, Akşam Sofrası Kart Çerçeveleri & 16 Resimli Kitap UI İkonu",
+  "artBibleVersion": "1.0",
+  "totalSvgs": 27,
+  "assets": [
+    {
+      "fileName": "svg/emotion-mutlu_sun.svg",
+      "assetSlot": "emotion_weather_mutlu",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Mutlu Güneş",
+      "enName": "Happy Sun",
+      "hotspots": [
+        {
+          "id": "mutlu",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "happy sun",
+          "wordTr": "mutlu güneş"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 160
+      }
+    },
+    {
+      "fileName": "svg/emotion-uzgun_cloud.svg",
+      "assetSlot": "emotion_weather_uzgun",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Üzgün Bulut",
+      "enName": "Gentle Rain Cloud",
+      "hotspots": [
+        {
+          "id": "uzgun",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "gentle rain cloud",
+          "wordTr": "üzgün bulut"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 160
+      }
+    },
+    {
+      "fileName": "svg/emotion-kizgin_volcano.svg",
+      "assetSlot": "emotion_weather_kizgin",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Kızgın Minik Volkan",
+      "enName": "Little Steam Volcano",
+      "hotspots": [
+        {
+          "id": "kizgin",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "little steam volcano",
+          "wordTr": "kızgın minik volkan"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 160
+      }
+    },
+    {
+      "fileName": "svg/emotion-korkmus_mist.svg",
+      "assetSlot": "emotion_weather_korkmus",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Çekingen Sisli Orman",
+      "enName": "Lantern in the Mist",
+      "hotspots": [
+        {
+          "id": "korkmus",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "lantern in the mist",
+          "wordTr": "çekingen sisli orman"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 160
+      }
+    },
+    {
+      "fileName": "svg/emotion-heyecanli_star.svg",
+      "assetSlot": "emotion_weather_heyecanli",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Heyecanlı Kayan Yıldız",
+      "enName": "Sparkling Shooting Star",
+      "hotspots": [
+        {
+          "id": "heyecanli",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "sparkling shooting star",
+          "wordTr": "heyecanlı kayan yıldız"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 160
+      }
+    },
+    {
+      "fileName": "svg/emotion-sakin_pond.svg",
+      "assetSlot": "emotion_weather_sakin",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Sakin Gölet",
+      "enName": "Calm Lily Pond",
+      "hotspots": [
+        {
+          "id": "sakin",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "calm lily pond",
+          "wordTr": "sakin gölet"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 160
+      }
+    },
+    {
+      "fileName": "svg/dinner-frame-iyilik.svg",
+      "assetSlot": "dinner_frame_iyilik",
+      "aspectRatio": "15:9.5",
+      "ageMode": "all",
+      "trName": "Sofra Kartı · İyilik & Paylaşma",
+      "enName": "Kindness & Sharing",
+      "hotspots": [
+        {
+          "id": "iyilik",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "kindness & sharing",
+          "wordTr": "i̇yilik & paylaşma"
+        }
+      ],
+      "pivot": {
+        "x": 300,
+        "y": 190
+      }
+    },
+    {
+      "fileName": "svg/dinner-frame-doga.svg",
+      "assetSlot": "dinner_frame_doga",
+      "aspectRatio": "15:9.5",
+      "ageMode": "all",
+      "trName": "Sofra Kartı · Doğa & Canlılar",
+      "enName": "Nature & Animals",
+      "hotspots": [
+        {
+          "id": "doga",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "nature & animals",
+          "wordTr": "doğa & canlılar"
+        }
+      ],
+      "pivot": {
+        "x": 300,
+        "y": 190
+      }
+    },
+    {
+      "fileName": "svg/dinner-frame-merak.svg",
+      "assetSlot": "dinner_frame_merak",
+      "aspectRatio": "15:9.5",
+      "ageMode": "all",
+      "trName": "Sofra Kartı · Merak & Keşif",
+      "enName": "Curiosity & Discovery",
+      "hotspots": [
+        {
+          "id": "merak",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "curiosity & discovery",
+          "wordTr": "merak & keşif"
+        }
+      ],
+      "pivot": {
+        "x": 300,
+        "y": 190
+      }
+    },
+    {
+      "fileName": "svg/dinner-frame-cesaret.svg",
+      "assetSlot": "dinner_frame_cesaret",
+      "aspectRatio": "15:9.5",
+      "ageMode": "all",
+      "trName": "Sofra Kartı · Cesaret & Sakinlik",
+      "enName": "Courage & Calm",
+      "hotspots": [
+        {
+          "id": "cesaret",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "courage & calm",
+          "wordTr": "cesaret & sakinlik"
+        }
+      ],
+      "pivot": {
+        "x": 300,
+        "y": 190
+      }
+    },
+    {
+      "fileName": "svg/dinner-frame-hayal.svg",
+      "assetSlot": "dinner_frame_hayal",
+      "aspectRatio": "15:9.5",
+      "ageMode": "all",
+      "trName": "Sofra Kartı · Hayal & Masal",
+      "enName": "Imagination & Dreams",
+      "hotspots": [
+        {
+          "id": "hayal",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "imagination & dreams",
+          "wordTr": "hayal & masal"
+        }
+      ],
+      "pivot": {
+        "x": 300,
+        "y": 190
+      }
+    },
+    {
+      "fileName": "svg/icon-paint.svg",
+      "assetSlot": "ui_icon_paint",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "İkon · Boya Fırçası",
+      "enName": "Paint Brush",
+      "hotspots": [
+        {
+          "id": "paint",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "paint brush",
+          "wordTr": "boya fırçası"
+        }
+      ],
+      "pivot": {
+        "x": 48,
+        "y": 48
+      }
+    },
+    {
+      "fileName": "svg/icon-terrarium.svg",
+      "assetSlot": "ui_icon_terrarium",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "İkon · Canlı Teraryum",
+      "enName": "Terrarium",
+      "hotspots": [
+        {
+          "id": "terrarium",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "terrarium",
+          "wordTr": "canlı teraryum"
+        }
+      ],
+      "pivot": {
+        "x": 48,
+        "y": 48
+      }
+    },
+    {
+      "fileName": "svg/icon-story.svg",
+      "assetSlot": "ui_icon_story",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "İkon · Masal Kitabı",
+      "enName": "Storybook",
+      "hotspots": [
+        {
+          "id": "story",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "storybook",
+          "wordTr": "masal kitabı"
+        }
+      ],
+      "pivot": {
+        "x": 48,
+        "y": 48
+      }
+    },
+    {
+      "fileName": "svg/icon-garage.svg",
+      "assetSlot": "ui_icon_garage",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "İkon · Sihirli Garaj",
+      "enName": "Magic Garage",
+      "hotspots": [
+        {
+          "id": "garage",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "magic garage",
+          "wordTr": "sihirli garaj"
+        }
+      ],
+      "pivot": {
+        "x": 48,
+        "y": 48
+      }
+    },
+    {
+      "fileName": "svg/icon-tailor.svg",
+      "assetSlot": "ui_icon_tailor",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "İkon · Masal Terzisi",
+      "enName": "Fairy Tailor",
+      "hotspots": [
+        {
+          "id": "tailor",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "fairy tailor",
+          "wordTr": "masal terzisi"
+        }
+      ],
+      "pivot": {
+        "x": 48,
+        "y": 48
+      }
+    },
+    {
+      "fileName": "svg/icon-town.svg",
+      "assetSlot": "ui_icon_town",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "İkon · Kasaba Haritası",
+      "enName": "Town Map",
+      "hotspots": [
+        {
+          "id": "town",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "town map",
+          "wordTr": "kasaba haritası"
+        }
+      ],
+      "pivot": {
+        "x": 48,
+        "y": 48
+      }
+    },
+    {
+      "fileName": "svg/icon-emotion.svg",
+      "assetSlot": "ui_icon_emotion",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "İkon · Duygu Pusulası",
+      "enName": "Emotion Compass",
+      "hotspots": [
+        {
+          "id": "emotion",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "emotion compass",
+          "wordTr": "duygu pusulası"
+        }
+      ],
+      "pivot": {
+        "x": 48,
+        "y": 48
+      }
+    },
+    {
+      "fileName": "svg/icon-tree.svg",
+      "assetSlot": "ui_icon_tree",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "İkon · İyilik Ağacı",
+      "enName": "Kindness Tree",
+      "hotspots": [
+        {
+          "id": "tree",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "kindness tree",
+          "wordTr": "i̇yilik ağacı"
+        }
+      ],
+      "pivot": {
+        "x": 48,
+        "y": 48
+      }
+    },
+    {
+      "fileName": "svg/icon-dice.svg",
+      "assetSlot": "ui_icon_dice",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "İkon · Bobo Renk Zarı",
+      "enName": "Color Dice",
+      "hotspots": [
+        {
+          "id": "dice",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "color dice",
+          "wordTr": "bobo renk zarı"
+        }
+      ],
+      "pivot": {
+        "x": 48,
+        "y": 48
+      }
+    },
+    {
+      "fileName": "svg/icon-sticker.svg",
+      "assetSlot": "ui_icon_sticker",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "İkon · Çıkartma Yıldızı",
+      "enName": "Sticker Star",
+      "hotspots": [
+        {
+          "id": "sticker",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "sticker star",
+          "wordTr": "çıkartma yıldızı"
+        }
+      ],
+      "pivot": {
+        "x": 48,
+        "y": 48
+      }
+    },
+    {
+      "fileName": "svg/icon-night.svg",
+      "assetSlot": "ui_icon_night",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "İkon · Akşam Sakin Modu",
+      "enName": "Bedtime Mode",
+      "hotspots": [
+        {
+          "id": "night",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "bedtime mode",
+          "wordTr": "akşam sakin modu"
+        }
+      ],
+      "pivot": {
+        "x": 48,
+        "y": 48
+      }
+    },
+    {
+      "fileName": "svg/icon-sound.svg",
+      "assetSlot": "ui_icon_sound",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "İkon · Dinle & Söyle",
+      "enName": "Listen & Speak",
+      "hotspots": [
+        {
+          "id": "sound",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "listen & speak",
+          "wordTr": "dinle & söyle"
+        }
+      ],
+      "pivot": {
+        "x": 48,
+        "y": 48
+      }
+    },
+    {
+      "fileName": "svg/icon-back.svg",
+      "assetSlot": "ui_icon_back",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "İkon · Güvenli Geri",
+      "enName": "Safe Back",
+      "hotspots": [
+        {
+          "id": "back",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "safe back",
+          "wordTr": "güvenli geri"
+        }
+      ],
+      "pivot": {
+        "x": 48,
+        "y": 48
+      }
+    },
+    {
+      "fileName": "svg/icon-parent.svg",
+      "assetSlot": "ui_icon_parent",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "İkon · Ebeveyn Kapısı",
+      "enName": "Parent Gate",
+      "hotspots": [
+        {
+          "id": "parent",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "parent gate",
+          "wordTr": "ebeveyn kapısı"
+        }
+      ],
+      "pivot": {
+        "x": 48,
+        "y": 48
+      }
+    },
+    {
+      "fileName": "svg/icon-camera.svg",
+      "assetSlot": "ui_icon_camera",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "İkon · Hatıra Kartı",
+      "enName": "Keepsake Card",
+      "hotspots": [
+        {
+          "id": "camera",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "keepsake card",
+          "wordTr": "hatıra kartı"
+        }
+      ],
+      "pivot": {
+        "x": 48,
+        "y": 48
+      }
+    },
+    {
+      "fileName": "svg/icon-sparkle.svg",
+      "assetSlot": "ui_icon_sparkle",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "İkon · Sihirli Dokunuş",
+      "enName": "Magic Sparkle",
+      "hotspots": [
+        {
+          "id": "sparkle",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "magic sparkle",
+          "wordTr": "sihirli dokunuş"
+        }
+      ],
+      "pivot": {
+        "x": 48,
+        "y": 48
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Çıkartma: Neşeli Nota" data-sticker-id="music_note" data-category="iyilik">
+    <defs><filter id="p11_music_note_music_note_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <!-- Die-cut cream sticker backing -->
+    <g filter="url(#p11_music_note_music_note_paper)">
+      <path d="M100 14 C152 14 186 48 186 100 C186 152 152 186 100 186 C48 186 14 152 14 100 C14 48 48 14 100 14 Z" fill="#FFFDF7" stroke="#EADBC7" stroke-width="4"/>
+      <path d="M100 24 C146 24 176 54 176 100 C176 146 146 176 100 176 C54 176 24 146 24 100 C24 54 54 24 100 24 Z" fill="#B8A1D9" fill-opacity="0.14" stroke="#B8A1D9" stroke-width="2" stroke-dasharray="6 5"/>
+      <g stroke="#3D322C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M84 126 L84 68 L134 58 L134 114" fill="none" stroke-width="6"/>
+        <path d="M84 78 L134 68" fill="none" stroke-width="6"/>
+        <circle cx="72" cy="130" r="14" fill="#B8A1D9"/>
+        <circle cx="122" cy="118" r="14" fill="#6BA3BE"/>
+      </g>
+    </g>
+  </svg>

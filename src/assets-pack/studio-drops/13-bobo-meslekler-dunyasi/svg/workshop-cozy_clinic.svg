@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Meslek Atölyesi: Sevimli Hayvan Kliniği" data-workshop-id="cozy_clinic">
+    <defs><filter id="p13w_cozy_clinic_cozy_clinic_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p13w_cozy_clinic_cozy_clinic_paper)" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      
+      <rect width="1280" height="720" fill="#F4F8F6" stroke="none"/>
+      <rect x="0" y="510" width="1280" height="210" fill="#E8DAC6" stroke="none"/>
+      <path d="M0 510 L1280 510" fill="none"/>
+      <!-- Sunny arched window -->
+      <path d="M480 420 L480 180 C480 100 800 100 800 180 L800 420 Z" fill="#BFE2EE"/>
+      <path d="M480 280 L800 280 M640 120 L640 420" fill="none" stroke-width="5"/>
+      <!-- Rainbow shelves with bandage jars -->
+      <rect x="110" y="210" width="260" height="24" rx="10" fill="#F2CC8F"/>
+      <rect x="144" y="140" width="54" height="70" rx="14" fill="#FFFDF7"/>
+      <path d="M171 162 L171 188 M158 175 L184 175" fill="none" stroke="#E07A5F" stroke-width="6"/>
+      <rect x="236" y="150" width="58" height="60" rx="14" fill="#E89A84"/>
+      <!-- Cozy pastel checkup table -->
+      <rect x="850" y="420" width="320" height="44" rx="16" fill="#81B29A"/>
+      <rect x="886" y="464" width="24" height="146" rx="8" fill="#B07A56"/>
+      <rect x="1110" y="464" width="24" height="146" rx="8" fill="#B07A56"/>
+      <path d="M900 420 C900 390 1120 390 1120 420 Z" fill="#FFFDF7"/>
+      <!-- Bobo & Friend live stage slots -->
+      <g data-slot="bobo-slot" data-anchor="480,580"><ellipse cx="480" cy="602" rx="92" ry="16" fill="#3D322C" opacity="0.12" stroke="none"/></g>
+      <g data-slot="friend-slot" data-anchor="780,580"><ellipse cx="780" cy="602" rx="78" ry="14" fill="#3D322C" opacity="0.12" stroke="none"/></g>
+    </g>
+  </svg>

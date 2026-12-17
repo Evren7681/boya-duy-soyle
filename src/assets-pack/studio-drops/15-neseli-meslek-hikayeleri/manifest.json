@@ -1,0 +1,176 @@
+{
+  "packageCode": "15",
+  "packageName": "8 Yeni Neşeli Bobo & Dostları Meslek Hikâyesi",
+  "artBibleVersion": "1.0",
+  "totalSvgs": 8,
+  "assets": [
+    {
+      "fileName": "svg/cover-chef_bouncing_cake.svg",
+      "assetSlot": "tale_cover_chef_bouncing_cake",
+      "aspectRatio": "4:3",
+      "ageMode": "all",
+      "trName": "Pastacı Bobo’nun Zıplayan Çilekli Pastası",
+      "enName": "Chef Bobo’s Bouncing Berry Cake",
+      "hotspots": [
+        {
+          "id": "chef_bouncing_cake",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "chef bobo’s bouncing berry cake",
+          "wordTr": "pastacı bobo’nun zıplayan çilekli pastası"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 120
+      }
+    },
+    {
+      "fileName": "svg/cover-vet_sneezing_pipo.svg",
+      "assetSlot": "tale_cover_vet_sneezing_pipo",
+      "aspectRatio": "4:3",
+      "ageMode": "all",
+      "trName": "Veteriner Bobo ve Hapşıran Kirpi Pipo",
+      "enName": "Doctor Bobo & Sneezing Pipo",
+      "hotspots": [
+        {
+          "id": "vet_sneezing_pipo",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "doctor bobo & sneezing pipo",
+          "wordTr": "veteriner bobo ve hapşıran kirpi pipo"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 120
+      }
+    },
+    {
+      "fileName": "svg/cover-astronaut_cheese_moon.svg",
+      "assetSlot": "tale_cover_astronaut_cheese_moon",
+      "aspectRatio": "4:3",
+      "ageMode": "all",
+      "trName": "Astronot Bobo ve Peynir Ay’ı Arayan Toto",
+      "enName": "Astronaut Bobo & Toto’s Cheese Moon",
+      "hotspots": [
+        {
+          "id": "astronaut_cheese_moon",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "astronaut bobo & toto’s cheese moon",
+          "wordTr": "astronot bobo ve peynir ay’ı arayan toto"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 120
+      }
+    },
+    {
+      "fileName": "svg/cover-firefighter_rainbow_hose.svg",
+      "assetSlot": "tale_cover_firefighter_rainbow_hose",
+      "aspectRatio": "4:3",
+      "ageMode": "all",
+      "trName": "İtfaiyeci Bobo’nun Gökkuşağı Hortumu",
+      "enName": "Firefighter Bobo’s Rainbow Hose",
+      "hotspots": [
+        {
+          "id": "firefighter_rainbow_hose",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "firefighter bobo’s rainbow hose",
+          "wordTr": "i̇tfaiyeci bobo’nun gökkuşağı hortumu"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 120
+      }
+    },
+    {
+      "fileName": "svg/cover-captain_giggle_island.svg",
+      "assetSlot": "tale_cover_captain_giggle_island",
+      "aspectRatio": "4:3",
+      "ageMode": "all",
+      "trName": "Kaptan Bobo ve Kıkırdak Adası",
+      "enName": "Captain Bobo & Giggle Island",
+      "hotspots": [
+        {
+          "id": "captain_giggle_island",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "captain bobo & giggle island",
+          "wordTr": "kaptan bobo ve kıkırdak adası"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 120
+      }
+    },
+    {
+      "fileName": "svg/cover-gardener_giant_sunflower.svg",
+      "assetSlot": "tale_cover_gardener_giant_sunflower",
+      "aspectRatio": "4:3",
+      "ageMode": "all",
+      "trName": "Bahçıvan Bobo’nun Göğe Uzanan Ayçiçeği",
+      "enName": "Gardener Bobo’s Giant Sunflower",
+      "hotspots": [
+        {
+          "id": "gardener_giant_sunflower",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "gardener bobo’s giant sunflower",
+          "wordTr": "bahçıvan bobo’nun göğe uzanan ayçiçeği"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 120
+      }
+    },
+    {
+      "fileName": "svg/cover-musician_forest_band.svg",
+      "assetSlot": "tale_cover_musician_forest_band",
+      "aspectRatio": "4:3",
+      "ageMode": "all",
+      "trName": "Şef Bobo ve Orman Ritim Orkestrası",
+      "enName": "Conductor Bobo’s Forest Band",
+      "hotspots": [
+        {
+          "id": "musician_forest_band",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "conductor bobo’s forest band",
+          "wordTr": "şef bobo ve orman ritim orkestrası"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 120
+      }
+    },
+    {
+      "fileName": "svg/cover-architect_pillow_tower.svg",
+      "assetSlot": "tale_cover_architect_pillow_tower",
+      "aspectRatio": "4:3",
+      "ageMode": "all",
+      "trName": "Mimar Bobo’nun Bulut Köprüsü",
+      "enName": "Inventor Bobo’s Cloud Bridge",
+      "hotspots": [
+        {
+          "id": "architect_pillow_tower",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "inventor bobo’s cloud bridge",
+          "wordTr": "mimar bobo’nun bulut köprüsü"
+        }
+      ],
+      "pivot": {
+        "x": 160,
+        "y": 120
+      }
+    }
+  ]
+}

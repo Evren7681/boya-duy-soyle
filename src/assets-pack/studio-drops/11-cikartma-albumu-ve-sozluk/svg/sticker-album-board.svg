@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Bobo Çıkartma Albümü Panosu" data-sticker-board="true">
+    <defs><filter id="p11_board_album_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p11_board_album_paper)" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Warm wooden table mat -->
+      <rect width="1200" height="800" rx="34" fill="#F3E6D3" stroke="none"/>
+      <!-- Open storybook hardcover -->
+      <rect x="28" y="34" width="1144" height="732" rx="28" fill="#E07A5F"/>
+      <!-- Left & right cream pages -->
+      <path d="M48 54 C240 44 450 48 600 68 L600 744 C450 726 240 724 48 736 Z" fill="#FFFDF7"/>
+      <path d="M1152 54 C960 44 750 48 600 68 L600 744 C750 726 960 724 1152 736 Z" fill="#FFFDF7"/>
+      <!-- Soft center spine shadow -->
+      <path d="M600 68 L600 744" fill="none" stroke="#CBB59B" stroke-width="4"/>
+      <!-- Corner decorative motifs -->
+      <path d="M88 94 Q92 80 96 94 Q110 98 96 102 Q92 116 88 102 Q74 98 88 94 Z" fill="#F2CC8F" stroke-width="2.4"/>
+      <path d="M1112 94 Q1116 80 1120 94 Q1134 98 1120 102 Q1116 116 1112 102 Q1098 98 1112 94 Z" fill="#81B29A" stroke-width="2.4"/>
+      <g data-sticker-slot="bobo_wave" transform="translate(135, 165)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="pipo_berry" transform="translate(300, 165)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="lulu_brush" transform="translate(465, 165)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="toto_shell" transform="translate(660, 165)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="bobo_sleep" transform="translate(825, 165)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="friend_hug" transform="translate(990, 165)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="rainbow_arc" transform="translate(135, 325)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="smiling_sun" transform="translate(300, 325)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="crescent_moon" transform="translate(465, 325)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="blue_butterfly" transform="translate(660, 325)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="clover_leaf" transform="translate(825, 325)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="acorn_sprout" transform="translate(990, 325)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="red_firetruck" transform="translate(135, 485)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="star_rocket" transform="translate(300, 485)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="paper_boat" transform="translate(465, 485)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="hot_balloon" transform="translate(660, 485)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="lighthouse_glow" transform="translate(825, 485)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="camping_tent" transform="translate(990, 485)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="warm_heart" transform="translate(135, 645)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="golden_star" transform="translate(300, 645)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="kindness_apple" transform="translate(465, 645)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="magic_lantern" transform="translate(660, 645)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="music_note" transform="translate(825, 645)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+      <g data-sticker-slot="story_crown" transform="translate(990, 645)">
+          <circle cx="0" cy="0" r="56" fill="#FFFDF7" fill-opacity="0.7" stroke="#D8C5AE" stroke-width="2.6" stroke-dasharray="7 6"/>
+        </g>
+    </g>
+  </svg>

@@ -3092,3 +3092,62 @@ html.quiet #garage .tk-again{min-width:96px;min-height:96px;font-size:36px}
 .tw-ssn-art{position:absolute;width:6%;min-width:56px;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;border:0;background:none;cursor:pointer;z-index:2;filter:drop-shadow(0 3px 3px rgba(61,50,44,.3))}
 .tw-ssn-art img{width:100%;height:100%;object-fit:contain;display:block}.tw-ssn-art.pop{animation:terPop .6s}
 @media (prefers-reduced-motion:reduce){.tw-ssn-go,.tw-ssn-art.pop{animation:none}}
+/* Paket 09: Bobo Renk Zarı */
+.pal-x{display:flex;justify-content:center;margin-top:6px}.pal-x:empty{display:none}.pal-x .pal-dice{width:56px;height:56px;border-radius:50%;border:3px solid #fff;cursor:pointer}.pal-x .pal-dice.sel{box-shadow:0 0 0 4px #2b4fc7,inset 0 0 0 3px #F2CC8F}html.quiet .pal-x .pal-dice{width:96px;height:96px}.pal .pal-dice,.pal-x .pal-dice{background:#FFF9EC!important;padding:2px;box-shadow:inset 0 0 0 3px #F2CC8F}.pal .pal-dice svg,.pal-x .pal-dice svg{width:100%;height:100%;display:block}
+.pal-x .pal-dice.roll,.pal .pal-dice.roll{animation:diceRoll .6s ease-out}@keyframes diceRoll{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(1.15)}100%{transform:rotate(360deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.pal-x .pal-dice.roll{animation:none}}
+/* Paket 10: resimli kitap ikonları, duygu madalyonları, sofra kart çerçevesi */
+.ui-ic-w{display:inline-flex;width:1.7em;height:1.7em;align-items:center;justify-content:center}.ui-ic-w .ui-ic,.tw-ter .ui-ic,.tk-again .ui-ic{width:100%;height:100%;display:block}
+.tw-ter>span .ui-ic{width:30px;height:30px}.tk-again span{display:inline-flex;width:36px;height:36px}
+.ec-dot.ec-wx{width:64px;height:64px;background:none!important;box-shadow:none!important}.ec-dot.ec-wx svg{width:100%;height:100%;display:block}
+.din-card.din-fr{position:relative;aspect-ratio:600/380;max-width:560px;margin:6px auto}.din-card .din-bg{position:absolute;inset:0;width:100%;height:100%}
+.din-card.din-fr .din-in{position:absolute;left:19%;right:19%;top:15%;bottom:15%;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:4px;text-align:center}
+.din-card.din-fr .din-q{margin:0;font-size:17px}.din-card.din-fr .small{margin:0}
+/* Paket 11: Masal Albümü + Resimli Sözlük */
+.stk-wrap{margin:8px 0 14px}.stk-h{display:flex;align-items:baseline;gap:6px;margin:6px 0}.stk-h small{opacity:.7;font-size:13px}
+.stk-board{width:100%;height:auto;display:block;max-width:900px;margin:0 auto}
+.stk-slot{cursor:pointer}.stk-art.stk-lock{filter:grayscale(1) brightness(1.15);opacity:.28}.stk-slot:focus-visible{outline:3px solid #1d2a6b}
+.wc-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.wc-mini{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:96px;padding:6px;border:0;border-radius:16px;background:var(--soft);box-shadow:0 3px 0 var(--line);cursor:pointer;font:inherit;color:inherit}
+.wc-mini svg{width:72px;height:72px}
+.wc-ov{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(29,42,107,.35);padding:16px}
+.wc-card{background:#FFFDF7;border-radius:28px;box-shadow:0 0 0 6px var(--wc,#F2CC8F),0 12px 30px rgba(0,0,0,.2);padding:16px 18px;max-width:360px;width:100%;text-align:center;animation:terPop .4s}
+.wc-card>svg{width:220px;height:220px;max-width:70vw;max-height:70vw}
+.wc-w{margin:6px 0 2px;display:flex;flex-direction:column}.wc-w b{font-size:34px}.wc-w span{font-size:20px;opacity:.8}.wc-p{margin:2px 0 10px;font-size:16px}
+.wc-b{display:flex;gap:10px;justify-content:center}.wc-b .btn{min-width:96px;min-height:72px;font-size:26px}.wc-b .btn span{display:inline-flex;width:40px;height:40px}
+@media (prefers-reduced-motion:reduce){.wc-card{animation:none}}
+.wc-ov.wc-peek{background:none;pointer-events:none;align-items:flex-end;justify-content:flex-end;padding:12px}
+.wc-peek .wc-card{pointer-events:auto;max-width:240px;padding:10px 12px}.wc-peek .wc-card>svg{width:120px;height:120px}.wc-peek .wc-w b{font-size:24px}.wc-peek .wc-p{font-size:13px}
+/* Paket 12: açılış sahnesi, yaş kartları, ebeveyn kapısı çerçevesi */
+.hero-w .w-splash{position:absolute;inset:0;z-index:0;pointer-events:none}.hero-w .w-splash svg{width:100%;height:100%;display:block}
+.hero-w>*:not(.w-splash){position:relative;z-index:1}
+@media (prefers-color-scheme:dark){.hero-w .w-splash{opacity:.18}}
+.ages .age-art{display:block;flex:0 0 auto;width:96px;height:64px;border-radius:12px;overflow:hidden}.ages .age-art svg{width:100%;height:100%;display:block}
+#gate .box.g-framed{position:relative;isolation:isolate;padding:28px 26px}#gate .g-frame{position:absolute;inset:0;z-index:-1;pointer-events:none}#gate .g-frame svg{width:100%;height:100%;display:block}
+/* Paket 13–15: Meslekler ekranı + canlı hikâye */
+#jbBody{display:flex;flex-direction:column;gap:12px;max-width:960px;margin:0 auto;width:100%}
+.jb-stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#F4F8F6;box-shadow:0 4px 0 rgba(30,40,80,.18)}
+.jb-stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.jb-ch{position:absolute;bottom:13%;width:34%;aspect-ratio:1;transform:translateX(-50%);padding:0;border:0;background:none;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
+.jb-ch.jb-bobo{left:37.5%}.jb-ch.jb-fr{left:61%;width:27%;bottom:14%}
+.jb-ch svg{width:100%;height:100%;display:block;overflow:visible}
+.jb-hs{position:absolute;z-index:3;width:64px;height:64px;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:50%;background:rgba(255,255,255,.55);font-size:26px;cursor:pointer;box-shadow:0 0 0 4px rgba(255,214,77,.55)}
+.jb-hs.big{width:96px;height:96px;font-size:34px}.jb-hs.found{background:rgba(255,236,170,.8)}.jb-hs.pop{animation:ptPop .5s ease}
+.jb-bub{position:absolute;z-index:5;transform:translate(-50%,-100%);max-width:46%;padding:8px 14px;border-radius:18px;background:#fff;color:#1e2a5a;font-weight:800;font-size:15px;line-height:1.25;text-align:center;box-shadow:0 3px 0 rgba(30,40,80,.18);pointer-events:none}
+.jb-bub::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff}
+.jb-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+html.kid #jbBody :is(.jb-tool,.jb-read,.jb-act,.jb-next),.jb-tool,.jb-read,.jb-act,.jb-next{min-height:64px;display:inline-flex;align-items:center;gap:8px;font-size:16px}
+.jb-tl{width:48px;height:48px;display:inline-block}.jb-tl svg{width:100%;height:100%}
+.jb-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.jb-pk{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:104px;padding:8px 6px;border:3px solid transparent;border-radius:20px;background:light-dark(#fff,#2b3170);color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 3px 0 rgba(30,40,80,.15)}
+.jb-pk.on{border-color:var(--ac,#E07A5F)}.jb-pk b{font-size:13px;line-height:1.15;text-align:center}.jb-pk small{font-size:11px;opacity:.75}
+.jb-pk-i{width:56px;height:56px}.jb-pk-i svg{width:100%;height:100%}
+html.quiet .jb-pk b,html.quiet .jb-pk small{display:none}html.kid #jbBody .jb-pk{min-height:104px}html.quiet #jbBody .jb-pk,#jbBody .jb-pick.big .jb-pk{min-height:108px;min-width:96px}html.quiet .jb-pk-i{width:72px;height:72px}
+.jb-text{background:light-dark(#fff,#2b3170);border-radius:20px;padding:14px 18px;display:flex;flex-direction:column;gap:4px;box-shadow:0 3px 0 rgba(30,40,80,.15)}
+.jb-text b{font-size:19px}.jb-text span{font-size:15px;opacity:.85}
+.jb-act{align-self:center;background:#fff3c4}.jb-act.done{background:#e3f4e4}
+html.quiet #jbBody .jb-act,html.quiet #jbBody .jb-next,html.quiet #jbBody .jb-tool,html.quiet #jbBody .jb-read{min-height:96px;min-width:96px}
+.jb-nav{display:flex;gap:10px;justify-content:space-between;align-items:center}.jb-next{margin-left:auto}
+.jb-dots{justify-content:center}
+.jb-fin{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.pj-card{width:176px}.pj-cv{display:block;width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden}.pj-cv svg{width:100%;height:100%;display:block}

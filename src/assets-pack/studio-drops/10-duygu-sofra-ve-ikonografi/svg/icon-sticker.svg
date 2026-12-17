@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Çıkartma Yıldızı" data-icon-id="sticker">
+    <defs>
+      <filter id="p10_sticker_sticker_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.038 0" in="noise" result="tint"/>
+        <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+      </filter>
+    </defs>
+    <g filter="url(#p10_sticker_sticker_paper)" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M48 6 C76 6 90 20 90 48 C90 76 76 90 48 90 C20 90 6 76 6 48 C6 20 20 6 48 6 Z" fill="#F2CC8F" fill-opacity="0.22" stroke="#3D322C" stroke-width="2.6"/>
+      
+        <path d="M48 18 L56 36 L76 38 L61 52 L65 72 L48 62 L31 72 L35 52 L20 38 L40 36 Z" fill="#F2CC8F"/>
+    </g>
+  </svg>

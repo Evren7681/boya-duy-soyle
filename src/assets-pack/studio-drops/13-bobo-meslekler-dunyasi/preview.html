@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Paket 13 · Bobo Meslekler Dünyası — Studio Drop Preview</title>
+  <style>
+    :root { --bg: #FFFDF7; --card: #FFFFFF; --ink: #3D322C; --border: #EADBC7; }
+    body.night { --bg: #2B2438; --card: #382F47; --ink: #F6F0E6; --border: #5A4D70; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--ink); padding: 24px; transition: background .25s; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+    button { background: #E07A5F; color: #FFFDF7; border: 0; border-radius: 12px; padding: 9px 14px; font-weight: 600; cursor: pointer; }
+    .stage { transition: max-width .25s; margin: 0 auto; }
+    .stage.mobile { max-width: 390px; border: 2px dashed var(--border); border-radius: 24px; padding: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .card img { width: 100%; height: auto; border-radius: 12px; background: rgba(255,253,247,.55); }
+    .meta { font-size: 12px; opacity: .8; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div><h1 style="margin:0;font-size:20px">Paket 13 · Bobo Meslekler Dünyası</h1><div class="meta">8 Meslek Kostümlü Rigli Bobo + 8 Alet + 4 16:9 Atölye Sahnesi (20 SVG)</div></div>
+    <div style="display:flex;gap:8px">
+      <button onclick="document.body.classList.toggle('night')">Gündüz / Gece Modu</button>
+      <button onclick="document.getElementById('stage').classList.toggle('mobile')">390px Mobil Çerçeve</button>
+    </div>
+  </div>
+  <div id="stage" class="stage"><div class="grid">
+    <div class="card"><img src="svg/bobo-prof-vet_doctor.svg" alt="Veteriner Bobo" loading="lazy"/><strong>Veteriner Bobo</strong><div class="meta">svg/bobo-prof-vet_doctor.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/tool-vet_doctor.svg" alt="Sihirli Stetoskop" loading="lazy"/><strong>Sihirli Stetoskop</strong><div class="meta">svg/tool-vet_doctor.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/bobo-prof-chef_baker.svg" alt="Pastacı Bobo" loading="lazy"/><strong>Pastacı Bobo</strong><div class="meta">svg/bobo-prof-chef_baker.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/tool-chef_baker.svg" alt="Çırpıcı ve Çilekli Kek" loading="lazy"/><strong>Çırpıcı ve Çilekli Kek</strong><div class="meta">svg/tool-chef_baker.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/bobo-prof-firefighter.svg" alt="İtfaiyeci Bobo" loading="lazy"/><strong>İtfaiyeci Bobo</strong><div class="meta">svg/bobo-prof-firefighter.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/tool-firefighter.svg" alt="Gökkuşağı Su Hortumu" loading="lazy"/><strong>Gökkuşağı Su Hortumu</strong><div class="meta">svg/tool-firefighter.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/bobo-prof-astronaut.svg" alt="Astronot Bobo" loading="lazy"/><strong>Astronot Bobo</strong><div class="meta">svg/bobo-prof-astronaut.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/tool-astronaut.svg" alt="Yıldız Roket Çantası" loading="lazy"/><strong>Yıldız Roket Çantası</strong><div class="meta">svg/tool-astronaut.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/bobo-prof-gardener.svg" alt="Bahçıvan Bobo" loading="lazy"/><strong>Bahçıvan Bobo</strong><div class="meta">svg/bobo-prof-gardener.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/tool-gardener.svg" alt="Filizli Bahçe Küreği" loading="lazy"/><strong>Filizli Bahçe Küreği</strong><div class="meta">svg/tool-gardener.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/bobo-prof-captain.svg" alt="Kaptan Bobo" loading="lazy"/><strong>Kaptan Bobo</strong><div class="meta">svg/bobo-prof-captain.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/tool-captain.svg" alt="Kâşif Dürbünü" loading="lazy"/><strong>Kâşif Dürbünü</strong><div class="meta">svg/tool-captain.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/bobo-prof-musician.svg" alt="Orkestra Şefi Bobo" loading="lazy"/><strong>Orkestra Şefi Bobo</strong><div class="meta">svg/bobo-prof-musician.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/tool-musician.svg" alt="Sihirli Müzik Bageti" loading="lazy"/><strong>Sihirli Müzik Bageti</strong><div class="meta">svg/tool-musician.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/bobo-prof-architect.svg" alt="Mimar & Mucit Bobo" loading="lazy"/><strong>Mimar & Mucit Bobo</strong><div class="meta">svg/bobo-prof-architect.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/tool-architect.svg" alt="Plan Rulosu & Bloklar" loading="lazy"/><strong>Plan Rulosu & Bloklar</strong><div class="meta">svg/tool-architect.svg · 1:1 · yaş: all</div></div>
+    <div class="card"><img src="svg/workshop-cozy_clinic.svg" alt="Sevimli Hayvan Kliniği" loading="lazy"/><strong>Sevimli Hayvan Kliniği</strong><div class="meta">svg/workshop-cozy_clinic.svg · 16:9 · yaş: all</div></div>
+    <div class="card"><img src="svg/workshop-warm_bakery.svg" alt="Sıcak Masal Fırını" loading="lazy"/><strong>Sıcak Masal Fırını</strong><div class="meta">svg/workshop-warm_bakery.svg · 16:9 · yaş: all</div></div>
+    <div class="card"><img src="svg/workshop-star_station.svg" alt="Yıldızlı Uzay İstasyonu" loading="lazy"/><strong>Yıldızlı Uzay İstasyonu</strong><div class="meta">svg/workshop-star_station.svg · 16:9 · yaş: all</div></div>
+    <div class="card"><img src="svg/workshop-captain_deck.svg" alt="Kaptan Köprüsü & Gökkuşağı Denizi" loading="lazy"/><strong>Kaptan Köprüsü & Gökkuşağı Denizi</strong><div class="meta">svg/workshop-captain_deck.svg · 16:9 · yaş: all</div></div>
+  </div></div>
+</body>
+</html>

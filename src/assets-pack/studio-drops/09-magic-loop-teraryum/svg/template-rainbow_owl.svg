@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Gökkuşağı Baykuşu Boyama Şablonu" data-template-id="rainbow_owl" data-age-mode="5-7" data-anim-type="fly">
+    <defs>
+      <filter id="p09_rainbow_owl_rainbow_owl_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="noise"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+        <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+      </filter>
+    </defs>
+    <g filter="url(#p09_rainbow_owl_rainbow_owl_paper)" stroke="#3D322C" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+      
+        <path data-region="branch" d="M62 324 C144 308 256 308 338 328 C334 344 254 338 198 340 C138 342 74 344 62 324 Z" fill="#FFFDF7"/>
+        <g data-pivot="wing_flutter" style="transform-origin: 200px 214px;">
+          <path data-region="wing_l" d="M132 184 C88 202 82 256 114 288 C134 274 146 238 142 198 Z" fill="#FFFDF7"/>
+          <path data-region="wing_r" d="M268 184 C312 202 318 256 286 288 C266 274 254 238 258 198 Z" fill="#FFFDF7"/>
+        </g>
+        <path data-region="body" d="M132 126 C126 88 158 84 176 106 C192 98 208 98 224 106 C242 84 274 88 268 126 C284 176 284 258 254 304 C222 322 178 322 146 304 C116 258 116 176 132 126 Z" fill="#FFFDF7"/>
+        <path data-region="belly" d="M158 216 C182 208 218 208 242 216 C250 258 236 296 200 302 C164 296 150 258 158 216 Z" fill="#FFFDF7"/>
+        <path data-region="scarf" d="M142 194 C178 212 222 212 258 194 C260 212 246 226 226 228 L234 256 L208 252 L204 226 C176 226 146 218 142 194 Z" fill="#FFFDF7"/>
+        <circle cx="172" cy="154" r="18" fill="#FFFDF7"/>
+        <circle cx="228" cy="154" r="18" fill="#FFFDF7"/>
+        <circle cx="174" cy="154" r="6" fill="#3D322C"/>
+        <circle cx="226" cy="154" r="6" fill="#3D322C"/>
+        <path d="M192 168 L208 168 L200 182 Z" fill="#F2CC8F"/>
+    </g>
+  </svg>

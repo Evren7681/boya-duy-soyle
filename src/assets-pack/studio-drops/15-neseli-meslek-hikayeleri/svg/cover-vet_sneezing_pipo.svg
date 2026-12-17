@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Hikâye Kapağı: Veteriner Bobo ve Hapşıran Kirpi Pipo" data-tale-id="vet_sneezing_pipo">
+    <defs>
+      <filter id="p15_vet_sneezing_pipo_vet_sneezing_pipo_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+        <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+      </filter>
+    </defs>
+    <g filter="url(#p15_vet_sneezing_pipo_vet_sneezing_pipo_paper)" stroke="#3D322C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="12" y="12" width="296" height="216" rx="28" fill="#FFFDF7"/>
+      <rect x="24" y="24" width="272" height="192" rx="20" fill="#6BA3BE" fill-opacity="0.16" stroke="#6BA3BE" stroke-width="2.4" stroke-dasharray="8 6"/>
+      <path d="M112 168 C108 120 156 96 196 112 C220 122 228 152 216 176 C182 188 134 188 112 168 Z" fill="#8C6B54"/><path d="M180 128 C206 126 226 146 218 172 C200 182 180 176 174 158 Z" fill="#F4DFC1"/><circle cx="222" cy="158" r="5" fill="#3D322C"/><path d="M242 116 Q246 102 250 116 Q264 120 250 124 Q246 138 242 124 Q228 120 242 116 Z" fill="#F2CC8F"/>
+    </g>
+  </svg>

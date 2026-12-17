@@ -7,12 +7,37 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-17.66` (Sprint 4 "Derinlik ve sağlamlık"); 2026-12-17'de yayınlandı, 44 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.66` (74 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-17.67` (stüdyo paketleri 09–15); deneme yayını yapıldı, kullanıcı onayı bekleniyor |
+| **`main` üzerinde** | `.67` (75 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.67` Stüdyo kod paketleri 09–15 bağlandı** (zip'ler: `paket-09-10`, `paket-11-12`, `paket-13-14-15`; hepsi `studio-paketler.js`'te, ~380 KB):
+   - **09 Magic Loop 2.0:** 12 organik boyama şablonu "Sihirli Bahçe › Masal Dostları" grubunda (5–7 yaş şablonları 3–4 yaşta görünmez);
+     **Bobo Renk Zarı** 5–7 yaşta paletin sonunda (uyumlu renk seçer, "Let us try honey yellow!"; 3–4 yaşta palet sade 10 renk kalır).
+     **Teraryum 2.0:** 16:9 gündüz sahnesi, akşam sakin saatte alacakaranlık; 3 bakım aracı (sulama kabı, meyve sepeti, rüzgâr çanı) sahnede,
+     görünmez dokunma alanıyla (çanın ortası boştu, ıskalanıyordu).
+   - **10:** Duygu Pusulası'nda 6 hava durumu madalyonu; ebeveyn panelinde Akşam Sofrası kartı tematik çerçevede; kitap ikonları
+     (geri, ebeveyn, çıkartma, ses, teraryum, terzi, garaj) Paket 10 setinden.
+   - **11:** Sanat Duvarı › Çıkartmalarım'da **Çıkartma Panom** (24 çıkartma, kazanılan renkli, kilitli olan gri; dokununca adı ya da
+     "Not yet. Keep playing!" + Türkçe ipucu) ve **Resimli Sözlük** (12 çift dilli kart). Çıkartmalar oyunun doğal anlarında açılır (ilk boyama,
+     ağaç yaprağı, Pipo'ya dokunma, masal bitişi, sulama…). Masal noktasına dokununca eşleşen sözlük kartı 6 sn kenarda görünür.
+   - **12:** karşılamada açılış sahnesi, yaş seçiminde 3–4 / 5–7 resimli kartlar, ebeveyn kapısı çerçevesi. **Uygulama ikonu** 1024'lük SVG'den
+     üretildi: `npm run ikon` (`tools/ikon-uret.mjs`) → `icon-192/512`, `icon-maskable-512`, Android `mipmap-*` (kare, yuvarlak, uyarlanır ön katman),
+     uyarlanır zemin rengi `#F7E9D0`, tüm `drawable*/splash.png` açılış sahnesinden.
+   - **13 Meslekler ekranı** (Oyunlar listesinde "Meslekler", `#jobs`): 8 meslek kostümlü Bobo (Veteriner, Pastacı, İtfaiyeci, Astronot, Bahçıvan,
+     Kaptan, Orkestra Şefi, Mimar) 4 atölyede (klinik, fırın, uzay istasyonu, kaptan köprüsü) bir dostla. Alet düğmesi Bobo'yu çalıştırır + balon
+     + iki dilli cümle; atölye noktaları kelime söyler ve deftere yazar. Cinsiyet etiketi yok.
+   - **14 Hareket kiti:** `MOTION_KEYFRAMES_CSS` açılışta bir kez eklenir. Meslek ve hikâye sahnelerindeki rig'li Bobo/Pipo/Lulu/Toto canlı bekler
+     (nefes, göz kırpma, kulak, kuyruk); gıdıklama: kulak / baş / karın / alet bölgesi → kıkırdama, zıplama vb. 1,6 sn + balon + ses.
+     Kasabadaki dostlar ve ekranlardaki Bobo (rig'siz çizimler) dokununca aynı keyframe'lerle kıpırdar (kendi sesleri/işleri değişmedi).
+     Hareket azaltılınca hiçbiri oynamaz.
+   - **15 Meslek Maceraları:** masal rafında 8 kapaklı hikâye; canlı oynatıcı aynı atölye sahnesinde 4 sayfa (3–4 / 5–7 yaş metni), her sayfada
+     sahneye özel Bobo/dost hareketi, mini-eylem düğmesi (komik sürpriz), 5–7 yaşta son sayfada 2 komik seçim. Bitince İyilik Ağacı yaprağı (günde bir)
+     ve altın yıldız çıkartması.
+   - Yeni test: `tests/paketler-09-15.cjs`. Ses listesi paket cümlelerini topluyor (6282 cümle).
+   - Testler: 75 test paralel hepsi geçti (gündüz saatiyle, aşağıdaki nota bakın); dist, sunucu, birim, çevrimdışı tamam.
 1. **`.66` Sprint 4 "Derinlik ve sağlamlık":**
    - **Kuaför bakım zinciri:** ortak modül `bakim.js` (garaj da kullanır). Bobo aleti İngilizce ister (şampuan, duş, saç kurutma makinesi, tarak),
      çocuk dinleyip bulur (3–4 yaşta 2, büyüklerde 4 seçenek; yanlış alet yalnız kıpırdar), sonra saçı ovalar. Adım şeridi cevabı göstermez.
@@ -93,7 +118,10 @@
    - **Eserin Yolculuğu** (öneri): Sanat Duvarı'nda eserin gittiği yerler küçük pullarla: 🏁 pist, 🌿 teraryum, 📖 masal (`tests/eser-yolculugu.cjs`).
 3. **Belge turu:** kalıcı hafıza (CLAUDE.md anayasa, HANDOFF.md, ROADMAP.md).
 
-## Testler (`.63`)
+## Testler (`.67`)
+
+- **Saate bağlı testler:** akşam 19:30'dan sonra (sakin saat) `duyulan`, `bobo-paket01`, `kasaba-paket` gece görünümünü gördüğü için düşer
+  (`.66` kodunda da aynı). Gündüz saat dilimiyle çalıştır: `TZ=Pacific/Honolulu npm run -s test:paralel`. İleride testler saati sabitlemeli.
 
 - 71 test, paralel 8:02 dk hepsi geçti; test:dist, test:server, birim, axe 0, çevrimdışı denetim tamam.
   `kasaba-paket` ve `varlik` yeni Bobo çizimine göre güncellendi (amaç aynı: kod Bobo'su, dolap eşyası, bozuk pozda yedek).
@@ -114,7 +142,7 @@
 
 `npm run studio:durum` ile güncel liste. Özet: `drop-01` bağlı (garaj itfaiye SVG'si + kayıp gökkuşağı masalı), `drop-02` bekliyor
 (10 Bobo pozu, 6 masal sahnesi; `SARTNAME.md`), terzi aksesuarları yedek çizimle. Yeni paket: `SOZLESME-SABLONU.md` → `INTEGRATION_CONTRACT.md`.
-Kod paketleri `01`–`08` bağlı: `studio-paketler.js` (`npm run paketler`).
+Kod paketleri `01`–`15` bağlı: `studio-paketler.js` (`npm run paketler`); uygulama ikonu `npm run ikon`.
 
 **Bekleyen (kullanıcının getirdiği büyük zip `tum-paketler_3`, henüz işlenmedi):** `drop-01-bobo-hepsi` içinde eksik 6 görsel
 (ressam Bobo, terzi seti, gökkuşağı çayırı, alacakaranlık koyu, itfaiye çizgisi, teraryum öğeleri), yeni `drop-02-uyku-yildizlari`
@@ -122,6 +150,7 @@ Kod paketleri `01`–`08` bağlı: `studio-paketler.js` (`npm run paketler`).
 
 ## Sıradaki önerilen tur (öneri)
 
+0. **Testlerde saati sabitle** (`page.clock`): akşam düşen 3 test gündüz/gece iki kez koşsun.
 1. **app.js'i bölme 1. adım:** ekran kayıt defteri + paylaşılan durum için küçük bir köprü (`P`, `guide`, `say`…); ardından paket bağlama işlevleri `studio-baglar.js`'e.
 2. **Yaşa göre otomatik zorluk:** kuaför/garaj/pist seçenek sayısı ve ipucu sıklığı çocuğun başarısına göre sessizce ayarlansın (`bakim.js` üzerinden).
 3. **Akşam ritüeli tek akış:** Bobo'yu Uyut + Sofra Kartı + bugünün kelimeleri + dostların uykulu iyi geceleri.

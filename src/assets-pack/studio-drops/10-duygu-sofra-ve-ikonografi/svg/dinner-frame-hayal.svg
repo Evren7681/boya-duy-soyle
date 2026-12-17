@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" role="img" aria-label="Akşam Sofrası Kart Çerçevesi: Hayal & Masal" data-dinner-theme="hayal">
+    <defs><filter id="p10_hayal_hayal_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p10_hayal_hayal_paper)" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Outer warm storybook card -->
+      <rect x="12" y="12" width="576" height="356" rx="30" fill="#FFFDF7"/>
+      <!-- Soft colored inner mat -->
+      <rect x="24" y="24" width="552" height="332" rx="22" fill="#B8A1D9" fill-opacity="0.18" stroke="#B8A1D9" stroke-width="2.6" stroke-dasharray="10 7"/>
+      <!-- Clean text-safe cream center panel -->
+      <rect data-slot="dinner-text-safe" x="114" y="54" width="372" height="272" rx="20" fill="#FFFDF7" stroke="#EADBC7" stroke-width="2.2"/>
+      <!-- Top & bottom corner storybook motifs -->
+      
+      <path d="M72 48 C48 54 40 82 54 100 C68 114 92 110 100 94 C78 96 64 82 66 64 C66 56 68 52 72 48 Z" fill="#F2CC8F"/>
+      <path d="M534 274 Q538 262 542 274 Q554 278 542 282 Q538 294 534 282 Q522 278 534 274 Z" fill="#B8A1D9"/>
+    </g>
+  </svg>

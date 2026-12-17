@@ -1,0 +1,456 @@
+{
+  "packageCode": "13",
+  "packageName": "Bobo Meslekler Dünyası (8 Meslek + 8 Alet + 4 Atölye)",
+  "artBibleVersion": "1.0",
+  "totalSvgs": 20,
+  "assets": [
+    {
+      "fileName": "svg/bobo-prof-vet_doctor.svg",
+      "assetSlot": "bobo_profession_vet_doctor",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Veteriner Bobo",
+      "enName": "Doctor Bobo",
+      "hotspots": [
+        {
+          "id": "vet_doctor",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "doctor bobo",
+          "wordTr": "veteriner bobo"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 350
+      }
+    },
+    {
+      "fileName": "svg/tool-vet_doctor.svg",
+      "assetSlot": "profession_tool_vet_doctor",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Sihirli Stetoskop",
+      "enName": "Magic Stethoscope",
+      "hotspots": [
+        {
+          "id": "tool_vet_doctor",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "magic stethoscope",
+          "wordTr": "sihirli stetoskop"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/bobo-prof-chef_baker.svg",
+      "assetSlot": "bobo_profession_chef_baker",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Pastacı Bobo",
+      "enName": "Chef Bobo",
+      "hotspots": [
+        {
+          "id": "chef_baker",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "chef bobo",
+          "wordTr": "pastacı bobo"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 350
+      }
+    },
+    {
+      "fileName": "svg/tool-chef_baker.svg",
+      "assetSlot": "profession_tool_chef_baker",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Çırpıcı ve Çilekli Kek",
+      "enName": "Whisk & Berry Cake",
+      "hotspots": [
+        {
+          "id": "tool_chef_baker",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "whisk & berry cake",
+          "wordTr": "çırpıcı ve çilekli kek"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/bobo-prof-firefighter.svg",
+      "assetSlot": "bobo_profession_firefighter",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "İtfaiyeci Bobo",
+      "enName": "Firefighter Bobo",
+      "hotspots": [
+        {
+          "id": "firefighter",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "firefighter bobo",
+          "wordTr": "i̇tfaiyeci bobo"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 350
+      }
+    },
+    {
+      "fileName": "svg/tool-firefighter.svg",
+      "assetSlot": "profession_tool_firefighter",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Gökkuşağı Su Hortumu",
+      "enName": "Rainbow Water Hose",
+      "hotspots": [
+        {
+          "id": "tool_firefighter",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "rainbow water hose",
+          "wordTr": "gökkuşağı su hortumu"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/bobo-prof-astronaut.svg",
+      "assetSlot": "bobo_profession_astronaut",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Astronot Bobo",
+      "enName": "Astronaut Bobo",
+      "hotspots": [
+        {
+          "id": "astronaut",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "astronaut bobo",
+          "wordTr": "astronot bobo"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 350
+      }
+    },
+    {
+      "fileName": "svg/tool-astronaut.svg",
+      "assetSlot": "profession_tool_astronaut",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Yıldız Roket Çantası",
+      "enName": "Star Rocket Pack",
+      "hotspots": [
+        {
+          "id": "tool_astronaut",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "star rocket pack",
+          "wordTr": "yıldız roket çantası"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/bobo-prof-gardener.svg",
+      "assetSlot": "bobo_profession_gardener",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Bahçıvan Bobo",
+      "enName": "Gardener Bobo",
+      "hotspots": [
+        {
+          "id": "gardener",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "gardener bobo",
+          "wordTr": "bahçıvan bobo"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 350
+      }
+    },
+    {
+      "fileName": "svg/tool-gardener.svg",
+      "assetSlot": "profession_tool_gardener",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Filizli Bahçe Küreği",
+      "enName": "Sprout Trowel",
+      "hotspots": [
+        {
+          "id": "tool_gardener",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "sprout trowel",
+          "wordTr": "filizli bahçe küreği"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/bobo-prof-captain.svg",
+      "assetSlot": "bobo_profession_captain",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Kaptan Bobo",
+      "enName": "Captain Bobo",
+      "hotspots": [
+        {
+          "id": "captain",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "captain bobo",
+          "wordTr": "kaptan bobo"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 350
+      }
+    },
+    {
+      "fileName": "svg/tool-captain.svg",
+      "assetSlot": "profession_tool_captain",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Kâşif Dürbünü",
+      "enName": "Explorer Spyglass",
+      "hotspots": [
+        {
+          "id": "tool_captain",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "explorer spyglass",
+          "wordTr": "kâşif dürbünü"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/bobo-prof-musician.svg",
+      "assetSlot": "bobo_profession_musician",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Orkestra Şefi Bobo",
+      "enName": "Conductor Bobo",
+      "hotspots": [
+        {
+          "id": "musician",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "conductor bobo",
+          "wordTr": "orkestra şefi bobo"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 350
+      }
+    },
+    {
+      "fileName": "svg/tool-musician.svg",
+      "assetSlot": "profession_tool_musician",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Sihirli Müzik Bageti",
+      "enName": "Magic Baton",
+      "hotspots": [
+        {
+          "id": "tool_musician",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "magic baton",
+          "wordTr": "sihirli müzik bageti"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/bobo-prof-architect.svg",
+      "assetSlot": "bobo_profession_architect",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Mimar & Mucit Bobo",
+      "enName": "Inventor Bobo",
+      "hotspots": [
+        {
+          "id": "architect",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "inventor bobo",
+          "wordTr": "mimar & mucit bobo"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 350
+      }
+    },
+    {
+      "fileName": "svg/tool-architect.svg",
+      "assetSlot": "profession_tool_architect",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Plan Rulosu & Bloklar",
+      "enName": "Blueprints & Blocks",
+      "hotspots": [
+        {
+          "id": "tool_architect",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "blueprints & blocks",
+          "wordTr": "plan rulosu & bloklar"
+        }
+      ],
+      "pivot": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "fileName": "svg/workshop-cozy_clinic.svg",
+      "assetSlot": "workshop_cozy_clinic",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "trName": "Sevimli Hayvan Kliniği",
+      "enName": "Cozy Animal Clinic",
+      "hotspots": [
+        {
+          "id": "bandage_jar",
+          "xPercent": 22,
+          "yPercent": 48,
+          "wordEn": "bandage",
+          "wordTr": "yara bandı"
+        },
+        {
+          "id": "happy_scale",
+          "xPercent": 78,
+          "yPercent": 74,
+          "wordEn": "heart",
+          "wordTr": "kalp"
+        }
+      ],
+      "pivot": {
+        "x": 640,
+        "y": 360
+      }
+    },
+    {
+      "fileName": "svg/workshop-warm_bakery.svg",
+      "assetSlot": "workshop_warm_bakery",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "trName": "Sıcak Masal Fırını",
+      "enName": "Warm Storybook Bakery",
+      "hotspots": [
+        {
+          "id": "magic_oven",
+          "xPercent": 24,
+          "yPercent": 58,
+          "wordEn": "cake",
+          "wordTr": "pasta"
+        },
+        {
+          "id": "berry_jars",
+          "xPercent": 80,
+          "yPercent": 38,
+          "wordEn": "berry",
+          "wordTr": "çilek"
+        }
+      ],
+      "pivot": {
+        "x": 640,
+        "y": 360
+      }
+    },
+    {
+      "fileName": "svg/workshop-star_station.svg",
+      "assetSlot": "workshop_star_station",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "trName": "Yıldızlı Uzay İstasyonu",
+      "enName": "Starlight Space Station",
+      "hotspots": [
+        {
+          "id": "cheese_moon",
+          "xPercent": 50,
+          "yPercent": 32,
+          "wordEn": "moon",
+          "wordTr": "ay"
+        },
+        {
+          "id": "control_buttons",
+          "xPercent": 20,
+          "yPercent": 72,
+          "wordEn": "rocket",
+          "wordTr": "roket"
+        }
+      ],
+      "pivot": {
+        "x": 640,
+        "y": 360
+      }
+    },
+    {
+      "fileName": "svg/workshop-captain_deck.svg",
+      "assetSlot": "workshop_captain_deck",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "trName": "Kaptan Köprüsü & Gökkuşağı Denizi",
+      "enName": "Captain Deck & Rainbow Sea",
+      "hotspots": [
+        {
+          "id": "ship_wheel",
+          "xPercent": 26,
+          "yPercent": 72,
+          "wordEn": "ship",
+          "wordTr": "gemi"
+        },
+        {
+          "id": "happy_dolphin",
+          "xPercent": 76,
+          "yPercent": 48,
+          "wordEn": "dolphin",
+          "wordTr": "yunus"
+        }
+      ],
+      "pivot": {
+        "x": 640,
+        "y": 360
+      }
+    }
+  ]
+}

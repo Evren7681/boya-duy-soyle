@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Hikâye Kapağı: Kaptan Bobo ve Kıkırdak Adası" data-tale-id="captain_giggle_island">
+    <defs>
+      <filter id="p15_captain_giggle_island_captain_giggle_island_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+        <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+      </filter>
+    </defs>
+    <g filter="url(#p15_captain_giggle_island_captain_giggle_island_paper)" stroke="#3D322C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="12" y="12" width="296" height="216" rx="28" fill="#FFFDF7"/>
+      <rect x="24" y="24" width="272" height="192" rx="20" fill="#6BA3BE" fill-opacity="0.16" stroke="#6BA3BE" stroke-width="2.4" stroke-dasharray="8 6"/>
+      <path d="M88 144 L232 144 L208 180 L112 180 Z" fill="#FFFDF7"/><path d="M160 66 L122 144 L198 144 Z" fill="#6BA3BE"/><path d="M76 184 C120 172 200 194 244 182" fill="none" stroke="#6BA3BE" stroke-width="6"/>
+    </g>
+  </svg>

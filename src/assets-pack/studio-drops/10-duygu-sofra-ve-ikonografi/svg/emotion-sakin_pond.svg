@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Sakin Gölet Duygu Madalyonu" data-emotion-id="sakin">
+    <defs><filter id="p10_sakin_sakin_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p10_sakin_sakin_paper)">
+        <linearGradient id="p10_sakin_sakin_bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E4F1E8"/>
+          <stop offset="100%" stop-color="#CBE3D3"/>
+        </linearGradient>
+        <g>
+          <path d="M160 28 C236 28 292 84 292 160 C292 236 236 292 160 292 C84 292 28 236 28 160 C28 84 84 28 160 28 Z" fill="url(#p10_sakin_sakin_bg)" stroke="#3D322C" stroke-width="4.2"/>
+          <!-- Calm pond oval -->
+          <path d="M68 192 C72 146 124 132 164 134 C208 136 254 156 250 196 C246 236 196 248 154 246 C108 244 64 226 68 192 Z" fill="#7FB8CE" stroke="#3D322C" stroke-width="3.8"/>
+          <!-- Gentle ripple -->
+          <path d="M102 216 C138 224 184 224 218 214" fill="none" stroke="#FFFDF7" stroke-width="3.2" stroke-linecap="round" opacity="0.75"/>
+          <!-- Lily pad + blooming lotus -->
+          <path d="M116 184 C104 166 132 148 164 152 C194 156 206 178 186 192 C164 206 130 198 138 184 L126 178 Z" fill="#81B29A" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M148 162 C136 138 152 118 162 134 C172 114 188 134 176 162 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M156 160 C152 144 162 132 168 144 C174 136 178 150 168 160 Z" fill="#E89A84" stroke="#3D322C" stroke-width="2.4"/>
+        </g></g>
+  </svg>

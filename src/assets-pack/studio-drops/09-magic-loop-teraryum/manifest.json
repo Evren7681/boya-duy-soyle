@@ -1,0 +1,459 @@
+{
+  "packageCode": "09",
+  "packageName": "Magic Loop 2.0 — Canlı Teraryum & 12 Organik Boyama Şablonu",
+  "artBibleVersion": "1.0",
+  "totalSvgs": 19,
+  "assets": [
+    {
+      "fileName": "svg/terrarium-v2-day.svg",
+      "assetSlot": "terrarium_v2_day",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "trName": "Güneşli Teraryum",
+      "enName": "Sunny Terrarium",
+      "hotspots": [
+        {
+          "id": "watering_can",
+          "xPercent": 12,
+          "yPercent": 82,
+          "wordEn": "water",
+          "wordTr": "sulamak"
+        },
+        {
+          "id": "fruit_basket",
+          "xPercent": 43,
+          "yPercent": 86,
+          "wordEn": "fruit",
+          "wordTr": "meyve"
+        },
+        {
+          "id": "wind_chime",
+          "xPercent": 87,
+          "yPercent": 26,
+          "wordEn": "music",
+          "wordTr": "müzik"
+        }
+      ],
+      "pivot": {
+        "x": 640,
+        "y": 360
+      }
+    },
+    {
+      "fileName": "svg/terrarium-v2-twilight.svg",
+      "assetSlot": "terrarium_v2_twilight",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "trName": "Akşam Sakin Teraryum",
+      "enName": "Twilight Terrarium",
+      "hotspots": [
+        {
+          "id": "watering_can",
+          "xPercent": 12,
+          "yPercent": 82,
+          "wordEn": "water",
+          "wordTr": "sulamak"
+        },
+        {
+          "id": "fruit_basket",
+          "xPercent": 43,
+          "yPercent": 86,
+          "wordEn": "fruit",
+          "wordTr": "meyve"
+        },
+        {
+          "id": "wind_chime",
+          "xPercent": 87,
+          "yPercent": 26,
+          "wordEn": "music",
+          "wordTr": "müzik"
+        }
+      ],
+      "pivot": {
+        "x": 640,
+        "y": 360
+      }
+    },
+    {
+      "fileName": "svg/care-watering_can.svg",
+      "assetSlot": "terrarium_care_watering_can",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Sihirli Sulama Kabı",
+      "enName": "Magic Watering Can",
+      "hotspots": [
+        {
+          "id": "watering_can",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "water",
+          "wordTr": "sulamak"
+        }
+      ],
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "fileName": "svg/care-fruit_basket.svg",
+      "assetSlot": "terrarium_care_fruit_basket",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Meyve Sepeti",
+      "enName": "Fruit Basket",
+      "hotspots": [
+        {
+          "id": "fruit_basket",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "fruit",
+          "wordTr": "meyve"
+        }
+      ],
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "fileName": "svg/care-wind_chime.svg",
+      "assetSlot": "terrarium_care_wind_chime",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Rüzgâr Çanı",
+      "enName": "Wind Chime",
+      "hotspots": [
+        {
+          "id": "wind_chime",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "music",
+          "wordTr": "müzik"
+        }
+      ],
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "fileName": "svg/widget-color_dice.svg",
+      "assetSlot": "bobo_color_dice",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Bobo Renk Zarı",
+      "enName": "Bobo Color Dice",
+      "hotspots": [
+        {
+          "id": "roll",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "color",
+          "wordTr": "renk"
+        }
+      ],
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "fileName": "svg/widget-sensory_particles.svg",
+      "assetSlot": "sensory_particles",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Duyusal Parçacık Buketi",
+      "enName": "Sensory Particles",
+      "hotspots": [
+        {
+          "id": "spark",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "sparkle",
+          "wordTr": "parıltı"
+        }
+      ],
+      "pivot": {
+        "x": 120,
+        "y": 120
+      }
+    },
+    {
+      "fileName": "svg/template-elephant_balloon.svg",
+      "assetSlot": "coloring_template_elephant_balloon",
+      "aspectRatio": "1:1",
+      "ageMode": "3-4",
+      "animType": "hop",
+      "trName": "Balonlu Fil",
+      "enName": "Balloon Elephant",
+      "hotspots": [
+        {
+          "id": "elephant_balloon",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "balloon elephant",
+          "wordTr": "balonlu fil"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 200,
+        "group": "ear_flap"
+      }
+    },
+    {
+      "fileName": "svg/template-flying_whale.svg",
+      "assetSlot": "coloring_template_flying_whale",
+      "aspectRatio": "1:1",
+      "ageMode": "3-4",
+      "animType": "float",
+      "trName": "Uçan Bulut Balinası",
+      "enName": "Cloud Whale",
+      "hotspots": [
+        {
+          "id": "flying_whale",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "cloud whale",
+          "wordTr": "uçan bulut balinası"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 200,
+        "group": "tail_swish"
+      }
+    },
+    {
+      "fileName": "svg/template-garden_butterfly.svg",
+      "assetSlot": "coloring_template_garden_butterfly",
+      "aspectRatio": "1:1",
+      "ageMode": "3-4",
+      "animType": "fly",
+      "trName": "Bahçe Kelebeği",
+      "enName": "Garden Butterfly",
+      "hotspots": [
+        {
+          "id": "garden_butterfly",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "garden butterfly",
+          "wordTr": "bahçe kelebeği"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 200,
+        "group": "wing_flutter"
+      }
+    },
+    {
+      "fileName": "svg/template-star_rocket.svg",
+      "assetSlot": "coloring_template_star_rocket",
+      "aspectRatio": "1:1",
+      "ageMode": "3-4",
+      "animType": "fly",
+      "trName": "Yıldız Roketi",
+      "enName": "Star Rocket",
+      "hotspots": [
+        {
+          "id": "star_rocket",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "star rocket",
+          "wordTr": "yıldız roketi"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 200,
+        "group": "flame_glow"
+      }
+    },
+    {
+      "fileName": "svg/template-happy_turtle.svg",
+      "assetSlot": "coloring_template_happy_turtle",
+      "aspectRatio": "1:1",
+      "ageMode": "3-4",
+      "animType": "swim",
+      "trName": "Neşeli Kaplumbağa",
+      "enName": "Happy Turtle",
+      "hotspots": [
+        {
+          "id": "happy_turtle",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "happy turtle",
+          "wordTr": "neşeli kaplumbağa"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 200,
+        "group": "flipper_paddle"
+      }
+    },
+    {
+      "fileName": "svg/template-flower_house.svg",
+      "assetSlot": "coloring_template_flower_house",
+      "aspectRatio": "1:1",
+      "ageMode": "3-4",
+      "animType": "sway",
+      "trName": "Çiçek Evi",
+      "enName": "Flower House",
+      "hotspots": [
+        {
+          "id": "flower_house",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "flower house",
+          "wordTr": "çiçek evi"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 200,
+        "group": "petal_sway"
+      }
+    },
+    {
+      "fileName": "svg/template-rainbow_owl.svg",
+      "assetSlot": "coloring_template_rainbow_owl",
+      "aspectRatio": "1:1",
+      "ageMode": "5-7",
+      "animType": "fly",
+      "trName": "Gökkuşağı Baykuşu",
+      "enName": "Rainbow Owl",
+      "hotspots": [
+        {
+          "id": "rainbow_owl",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "rainbow owl",
+          "wordTr": "gökkuşağı baykuşu"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 200,
+        "group": "wing_flutter"
+      }
+    },
+    {
+      "fileName": "svg/template-submarine_explorer.svg",
+      "assetSlot": "coloring_template_submarine_explorer",
+      "aspectRatio": "1:1",
+      "ageMode": "5-7",
+      "animType": "swim",
+      "trName": "Kâşif Denizaltı",
+      "enName": "Explorer Submarine",
+      "hotspots": [
+        {
+          "id": "submarine_explorer",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "explorer submarine",
+          "wordTr": "kâşif denizaltı"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 200,
+        "group": "prop_spin"
+      }
+    },
+    {
+      "fileName": "svg/template-meadow_fox.svg",
+      "assetSlot": "coloring_template_meadow_fox",
+      "aspectRatio": "1:1",
+      "ageMode": "5-7",
+      "animType": "hop",
+      "trName": "Çayır Tilkisi",
+      "enName": "Meadow Fox",
+      "hotspots": [
+        {
+          "id": "meadow_fox",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "meadow fox",
+          "wordTr": "çayır tilkisi"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 200,
+        "group": "tail_swish"
+      }
+    },
+    {
+      "fileName": "svg/template-hot_air_balloon.svg",
+      "assetSlot": "coloring_template_hot_air_balloon",
+      "aspectRatio": "1:1",
+      "ageMode": "5-7",
+      "animType": "float",
+      "trName": "Masal Balonu",
+      "enName": "Storybook Balloon",
+      "hotspots": [
+        {
+          "id": "hot_air_balloon",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "storybook balloon",
+          "wordTr": "masal balonu"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 200,
+        "group": "basket_sway"
+      }
+    },
+    {
+      "fileName": "svg/template-friendly_dragon.svg",
+      "assetSlot": "coloring_template_friendly_dragon",
+      "aspectRatio": "1:1",
+      "ageMode": "5-7",
+      "animType": "fly",
+      "trName": "Sıcak Ejderha",
+      "enName": "Friendly Dragon",
+      "hotspots": [
+        {
+          "id": "friendly_dragon",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "friendly dragon",
+          "wordTr": "sıcak ejderha"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 200,
+        "group": "wing_flutter"
+      }
+    },
+    {
+      "fileName": "svg/template-mushroom_cottage.svg",
+      "assetSlot": "coloring_template_mushroom_cottage",
+      "aspectRatio": "1:1",
+      "ageMode": "5-7",
+      "animType": "sway",
+      "trName": "Mantar Kulübesi",
+      "enName": "Mushroom Cottage",
+      "hotspots": [
+        {
+          "id": "mushroom_cottage",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "mushroom cottage",
+          "wordTr": "mantar kulübesi"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 200,
+        "group": "chimney_puff"
+      }
+    }
+  ]
+}

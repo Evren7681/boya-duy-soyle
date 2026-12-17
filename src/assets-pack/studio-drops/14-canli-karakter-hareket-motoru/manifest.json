@@ -1,0 +1,239 @@
+{
+  "packageCode": "14",
+  "packageName": "Canlı Karakter Hareket & Duygu Animasyon Motoru",
+  "artBibleVersion": "1.0",
+  "totalSvgs": 11,
+  "assets": [
+    {
+      "fileName": "svg/motion-bobo-idle_alive.svg",
+      "assetSlot": "motion_bobo_idle_alive",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Bobo · Canlı Bekleme",
+      "enName": "Alive Idle",
+      "hotspots": [
+        {
+          "id": "idle_alive",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "alive idle",
+          "wordTr": "canlı bekleme"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 350
+      }
+    },
+    {
+      "fileName": "svg/motion-bobo-joy_bounce.svg",
+      "assetSlot": "motion_bobo_joy_bounce",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Bobo · Neşeli Zıplama",
+      "enName": "Joy Bounce",
+      "hotspots": [
+        {
+          "id": "joy_bounce",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "joy bounce",
+          "wordTr": "neşeli zıplama"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 350
+      }
+    },
+    {
+      "fileName": "svg/motion-bobo-clap_dance.svg",
+      "assetSlot": "motion_bobo_clap_dance",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Bobo · Ritimli Dans",
+      "enName": "Clap Dance",
+      "hotspots": [
+        {
+          "id": "clap_dance",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "clap dance",
+          "wordTr": "ritimli dans"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 350
+      }
+    },
+    {
+      "fileName": "svg/motion-bobo-giggle_wiggle.svg",
+      "assetSlot": "motion_bobo_giggle_wiggle",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Bobo · Kıkırdama",
+      "enName": "Giggle Wiggle",
+      "hotspots": [
+        {
+          "id": "giggle_wiggle",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "giggle wiggle",
+          "wordTr": "kıkırdama"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 350
+      }
+    },
+    {
+      "fileName": "svg/motion-bobo-curious_lean.svg",
+      "assetSlot": "motion_bobo_curious_lean",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Bobo · Meraklı Bakış",
+      "enName": "Curious Lean",
+      "hotspots": [
+        {
+          "id": "curious_lean",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "curious lean",
+          "wordTr": "meraklı bakış"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 350
+      }
+    },
+    {
+      "fileName": "svg/motion-bobo-tool_action.svg",
+      "assetSlot": "motion_bobo_tool_action",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Bobo · Meslek Aksiyonu",
+      "enName": "Tool Action",
+      "hotspots": [
+        {
+          "id": "tool_action",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "tool action",
+          "wordTr": "meslek aksiyonu"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 350
+      }
+    },
+    {
+      "fileName": "svg/motion-bobo-warm_hug.svg",
+      "assetSlot": "motion_bobo_warm_hug",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Bobo · Sıcak Sarılma",
+      "enName": "Warm Hug",
+      "hotspots": [
+        {
+          "id": "warm_hug",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "warm hug",
+          "wordTr": "sıcak sarılma"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 350
+      }
+    },
+    {
+      "fileName": "svg/motion-bobo-sleepy_yawn.svg",
+      "assetSlot": "motion_bobo_sleepy_yawn",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Bobo · Uykulu Esneme",
+      "enName": "Sleepy Yawn",
+      "hotspots": [
+        {
+          "id": "sleepy_yawn",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "sleepy yawn",
+          "wordTr": "uykulu esneme"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 350
+      }
+    },
+    {
+      "fileName": "svg/motion-friend-pipo.svg",
+      "assetSlot": "motion_friend_pipo",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Kirpi Pipo · Kıkırdama",
+      "enName": "pipo",
+      "hotspots": [
+        {
+          "id": "pipo",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "pipo",
+          "wordTr": "kirpi pipo · kıkırdama"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 350
+      }
+    },
+    {
+      "fileName": "svg/motion-friend-lulu.svg",
+      "assetSlot": "motion_friend_lulu",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Baykuş Lulu · Ritimli Dans",
+      "enName": "lulu",
+      "hotspots": [
+        {
+          "id": "lulu",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "lulu",
+          "wordTr": "baykuş lulu · ritimli dans"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 350
+      }
+    },
+    {
+      "fileName": "svg/motion-friend-toto.svg",
+      "assetSlot": "motion_friend_toto",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "trName": "Kaplumbağa Toto · Neşeli Zıplama",
+      "enName": "toto",
+      "hotspots": [
+        {
+          "id": "toto",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "toto",
+          "wordTr": "kaplumbağa toto · neşeli zıplama"
+        }
+      ],
+      "pivot": {
+        "x": 200,
+        "y": 350
+      }
+    }
+  ]
+}

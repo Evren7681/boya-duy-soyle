@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Ebeveyn Kapısı Çerçevesi">
+    <defs><filter id="p12_pgate_frame_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.042 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p12_pgate_frame_paper)" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="14" y="14" width="612" height="392" rx="32" fill="#FFFDF7"/>
+      <rect x="28" y="28" width="584" height="364" rx="24" fill="#81B29A" fill-opacity="0.14" stroke="#81B29A" stroke-width="2.6" stroke-dasharray="9 7"/>
+      <!-- Clean central confirmation safe zone -->
+      <rect data-slot="parent-gate-safe" x="116" y="72" width="408" height="276" rx="22" fill="#FFFDF7" stroke="#EADBC7" stroke-width="2.4"/>
+      <!-- Friendly storybook brass key motif (top-left) -->
+      <circle cx="68" cy="76" r="18" fill="#F2CC8F"/>
+      <circle cx="68" cy="76" r="7" fill="#FFFDF7"/>
+      <path d="M84 82 L106 104 M98 96 L108 88 M92 102 L100 94" fill="none" stroke-width="4"/>
+      <!-- Sage olive leaves motif (bottom-right) -->
+      <path d="M542 356 C540 326 572 314 594 330 C586 356 562 368 542 356 Z" fill="#81B29A"/>
+      <path d="M554 352 C566 342 578 336 588 332" fill="none" stroke-width="2.4"/>
+    </g>
+  </svg>

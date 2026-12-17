@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Kâşif Denizaltı Boyama Şablonu" data-template-id="submarine_explorer" data-age-mode="5-7" data-anim-type="swim">
+    <defs>
+      <filter id="p09_submarine_explorer_submarine_explorer_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="noise"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+        <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+      </filter>
+    </defs>
+    <g filter="url(#p09_submarine_explorer_submarine_explorer_paper)" stroke="#3D322C" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+      
+        <path data-region="periscope" d="M196 124 L196 78 C196 68 218 68 230 74 L230 92 L212 92 L212 124 Z" fill="#FFFDF7"/>
+        <path data-region="tower" d="M160 166 C162 128 182 118 206 118 C228 118 244 130 246 166 Z" fill="#FFFDF7"/>
+        <g data-pivot="prop_spin" style="transform-origin: 76px 232px;">
+          <path data-region="propeller" d="M68 220 C44 196 42 226 62 232 C42 238 44 268 68 244 L92 244 L92 220 Z" fill="#FFFDF7"/>
+        </g>
+        <path data-region="hull" d="M90 228 C92 168 158 152 226 156 C292 160 342 188 340 232 C338 276 286 298 218 298 C148 298 88 278 90 228 Z" fill="#FFFDF7"/>
+        <path data-region="stripe" d="M96 244 C158 256 264 256 334 244 C330 264 314 278 292 284 C236 292 162 292 114 278 C102 268 98 256 96 244 Z" fill="#FFFDF7"/>
+        <path data-region="windows" d="M156 188 C174 188 182 200 182 214 C182 228 170 238 156 238 C142 238 130 228 130 214 C130 200 138 188 156 188 Z M222 188 C240 188 248 200 248 214 C248 228 236 238 222 238 C208 238 196 228 196 214 C196 200 204 188 222 188 Z M286 192 C300 192 308 202 308 214 C308 226 298 236 286 236 C272 236 264 226 264 214 C264 202 272 192 286 192 Z" fill="#FFFDF7"/>
+    </g>
+  </svg>

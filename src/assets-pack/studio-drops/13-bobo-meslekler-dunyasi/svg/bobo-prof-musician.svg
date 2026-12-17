@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Orkestra Şefi Bobo" data-profession-id="musician" data-rigged="true">
+    <defs>
+      <filter id="p13_musician_musician_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+      <linearGradient id="p13_musician_musician_fur" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#E7A262"/>
+        <stop offset="100%" stop-color="#C97A3D"/>
+      </linearGradient>
+    </defs>
+    <style>
+      .p13_musician_musician_bob { animation: p13_musician_musician_idle 3.4s ease-in-out infinite; transform-origin: 200px 350px; }
+      .p13_musician_musician_tail { animation: p13_musician_musician_wag 2.2s ease-in-out infinite; transform-origin: 256px 294px; }
+      .p13_musician_musician_tool { animation: p13_musician_musician_wave 2.6s ease-in-out infinite; transform-origin: 136px 248px; }
+      @keyframes p13_musician_musician_idle { 0%,100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-4px) scaleY(1.015); } }
+      @keyframes p13_musician_musician_wag { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(9deg); } }
+      @keyframes p13_musician_musician_wave { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
+      @media (prefers-reduced-motion: reduce) { .p13_musician_musician_bob, .p13_musician_musician_tail, .p13_musician_musician_tool { animation: none; } }
+    </style>
+    <g filter="url(#p13_musician_musician_paper)" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Ground shadow -->
+      <ellipse cx="200" cy="354" rx="76" ry="14" fill="#3D322C" opacity="0.12" stroke="none"/>
+      <g data-rig="body" class="p13_musician_musician_bob">
+        <!-- Wagging kangaroo tail -->
+        <g data-rig="tail" class="p13_musician_musician_tail">
+          <path d="M254 292 C298 294 334 274 342 246 C348 278 318 320 256 318 Z" fill="url(#p13_musician_musician_fur)"/>
+        </g>
+        <!-- Feet -->
+        <path d="M150 326 C142 348 164 358 184 352 C192 346 188 330 182 324 Z" fill="url(#p13_musician_musician_fur)"/>
+        <path d="M250 326 C258 348 236 358 216 352 C208 346 212 330 218 324 Z" fill="url(#p13_musician_musician_fur)"/>
+        <!-- Body + profession outfit -->
+        <path d="M142 216 C132 254 134 304 150 328 C180 338 220 338 250 328 C266 304 268 254 258 216 Z" fill="url(#p13_musician_musician_fur)"/>
+        <g data-slot="outfit" data-anchor="200,255">
+        <path d="M146 214 C174 206 226 206 254 214 L264 318 C222 330 178 330 136 318 Z" fill="#B8A1D9"/>
+        <path d="M180 218 L200 230 L220 218 L220 238 L200 228 L180 238 Z" fill="#E07A5F"/>
+        <circle cx="200" cy="228" r="5" fill="#F2CC8F"/></g>
+        <!-- Arms & profession tool -->
+        <g data-rig="arm-l" class="p13_musician_musician_tool">
+          <path d="M146 232 C122 238 112 256 126 268 C138 272 152 260 156 246" fill="url(#p13_musician_musician_fur)"/>
+          <g data-rig="tool" data-slot="hand" data-anchor="136,246">
+        <path d="M126 248 L72 192" fill="none" stroke="#3D322C" stroke-width="4.5"/>
+        <path d="M68 184 Q72 170 76 184 Q90 188 76 192 Q72 206 68 192 Q54 188 68 184 Z" fill="#F2CC8F"/></g>
+        </g>
+        <g data-rig="arm-r">
+          <path d="M254 232 C278 238 286 258 272 268 C260 272 248 260 244 246" fill="url(#p13_musician_musician_fur)"/>
+        </g>
+        <!-- Head, ears & eyes -->
+        <g data-rig="head" style="transform-origin: 200px 206px;">
+          <g data-rig="ear-l" style="transform-origin: 168px 124px;">
+            <path d="M162 128 C142 74 166 56 186 106 Z" fill="url(#p13_musician_musician_fur)"/>
+            <path d="M166 122 C154 88 168 78 180 108 Z" fill="#FFF4E0" stroke-width="2.4"/>
+          </g>
+          <g data-rig="ear-r" style="transform-origin: 232px 124px;">
+            <path d="M238 128 C258 74 234 56 214 106 Z" fill="url(#p13_musician_musician_fur)"/>
+            <path d="M234 122 C246 88 232 78 220 108 Z" fill="#FFF4E0" stroke-width="2.4"/>
+          </g>
+          <path d="M144 160 C144 108 256 108 256 160 C256 202 230 218 200 218 C170 218 144 202 144 160 Z" fill="url(#p13_musician_musician_fur)"/>
+          <path d="M172 176 C180 158 220 158 228 176 C230 198 214 208 200 208 C186 208 170 198 172 176 Z" fill="#FFF4E0" stroke-width="2.6"/>
+          <g data-rig="eyes">
+            <circle cx="176" cy="156" r="9" fill="#4A3528" stroke="none"/>
+            <circle cx="173" cy="152" r="3" fill="#FFFDF7" stroke="none"/>
+            <circle cx="224" cy="156" r="9" fill="#4A3528" stroke="none"/>
+            <circle cx="221" cy="152" r="3" fill="#FFFDF7" stroke="none"/>
+          </g>
+          <ellipse cx="160" cy="176" rx="10" ry="6" fill="#EE9A82" opacity="0.45" stroke="none"/>
+          <ellipse cx="240" cy="176" rx="10" ry="6" fill="#EE9A82" opacity="0.45" stroke="none"/>
+          <path d="M194 172 C198 168 202 168 206 172 C204 178 196 178 194 172 Z" fill="#3D322C" stroke="none"/>
+          <path d="M188 188 Q200 200 212 188" fill="none" stroke-width="3.2"/>
+          <g data-slot="head" data-anchor="200,118">
+        <path d="M174 96 L174 68 L224 60 L224 88" fill="none" stroke="#B8A1D9" stroke-width="4.5"/>
+        <circle cx="168" cy="98" r="7" fill="#B8A1D9"/><circle cx="218" cy="90" r="7" fill="#F2CC8F"/></g>
+        </g>
+      </g>
+    </g>
+  </svg>

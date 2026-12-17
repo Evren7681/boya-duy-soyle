@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Gökkuşağı Su Hortumu" data-tool-id="firefighter">
+    <defs><filter id="p13t_firefighter_firefighter_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.04 0" in="noise" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p13t_firefighter_firefighter_paper)" stroke="#3D322C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="100" cy="100" r="84" fill="#FFFDF7"/>
+      <circle cx="100" cy="100" r="74" fill="#E07A5F" fill-opacity="0.16" stroke="#E07A5F" stroke-width="2.4" stroke-dasharray="7 6"/>
+      
+        <path d="M52 144 C78 138 96 116 108 98" fill="none" stroke="#E07A5F" stroke-width="12"/>
+        <path d="M98 92 L124 72 L134 86 L108 106 Z" fill="#F2CC8F"/>
+        <path d="M132 68 C148 56 164 60 156 76 M140 82 C158 78 168 88 154 96" fill="none" stroke="#6BA3BE" stroke-width="5"/>
+    </g>
+  </svg>
