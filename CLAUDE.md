@@ -81,26 +81,76 @@ Canlı site: https://billowing-art-1395.evren-zak.workers.dev
   Bu yüzden göndermeden hemen önce `main`'in son commit'ini (`list_commits`) yereldeki taban commit'le karşılaştır; farklıysa önce
   `git pull --rebase origin main`, testleri yeniden çalıştır, sonra yalnız değişen dosyaları gönder. Gönderimden sonra
   `git fetch origin main && git reset --hard origin/main` ile yerel kopyayı GitHub'daki commit'e eşitle (içerik aynı olmalı).
-- **Cloudflare anahtarı:** her Claude hesabının kendi token'ı vardır, ortam ayarlarında "ağ gizli anahtarı" olarak durur
-  (`api.cloudflare.com`). Ortam değişkeni yoksa komutları `CLOUDFLARE_API_TOKEN=proxy-injected` ile çalıştır; gerçek anahtarı
-  ağ katmanı ekler. Canlı siteyi doğrulamak için ortamın ağ izinlerinde `billowing-art-1395.evren-zak.workers.dev` açık olmalı.
-  Token'lar birbirinden bağımsızdır; birini yenilemek (Roll) diğerini etkilemez. Token değeri asla sohbete, koda ya da commit'e girmez.
+- **Cloudflare anahtarı:** her Claude hesabının kendi token'ı vardır; token değeri asla sohbete, koda ya da commit'e girmez.
+  Token **ortam değişkeni** (`CLOUDFLARE_API_TOKEN`) olarak durmalı. "Ağ gizli anahtarı" (`api.cloudflare.com`) olarak saklanırsa
+  okuma çalışır ama yayın **çalışmaz**: ağ katmanı dosya yüklemenin kendi geçici anahtarının üstüne yazar (`/workers/assets/upload` 401).
+  İkinci hesapta (bağlayıcılı oturum) şu an bu yüzden yayın yapılamıyor; yayın zip devriyle diğer hesaptan yapılır (aşağıda).
+  Canlı siteyi doğrulamak için ortamın ağ izinlerinde `billowing-art-1395.evren-zak.workers.dev` açık olmalı.
+
+- **Zip devri (2026-12-17'den beri):** `git push` yapamayan oturum her turun sonunda `git bundle` + `UYGULA.md` içeren bir zip
+  üretir (`/home/user/boya-tur-NN.zip`); kullanıcı zip'i diğer hesaba verir, o hesap `main`'e alır, test eder ve kullanıcı onayıyla yayınlar.
+  Bundle tabanı her zaman `origin/main`'in o anki commit'idir; zip'i üretmeden önce `git fetch origin main` yap.
+
+## Kalıcı hafıza: her turda önce bunları oku
+
+1. **CLAUDE.md** (bu dosya): anayasa, kurallar, 6 uzman gözü, piyasa kıyası, klasör sınırları, tur protokolü.
+2. **HANDOFF.md**: canlı durum panosu: aktif sürüm, son 3 iş, açık eksikler, görsel paketleri, sıradaki tur.
+   ("Kaldığımız yer" artık orada; her tur sonunda güncellenir.)
+3. **ROADMAP.md**: fazlı yol haritası, tamamlananlar, fikir havuzu.
+
+## Ürün yönü (2026-12-17 kararı)
+
+Amaç: prototipten **Google Play ve App Store'da öne çıkan, reklamsız, adil ücretli** profesyonel bir çocuk uygulamasına.
+
+- **Şimdi odak:** mimari, oyun mekanikleri, öğretici derinlik, hikâye kalitesi, çocuk–ebeveyn deneyimi.
+- **En sona bırakılanlar (şimdi zaman harcama):** seslendirme / ses dosyası üretimi, TTS ince ayarı, APK/AAB ve mağaza paketlemesi.
+- **Ücret modeli:** çocuk ekranında sıfır reklam, sıfır takip/analitik, sıfır şans kutusu, sıfır geri sayım ve FOMO.
+  Abonelik / tek seferlik paket yalnızca **ebeveyn kapısı arkasında**, şeffaf fiyatla. Kodda yalnız temiz bir
+  özellik bayrağı + hak (entitlement) katmanı olarak hazırlanır (`tiers.js`, kapalı). **Çocuk oyunun ortasında asla ödeme duvarına çarpmaz;**
+  kilitli içerik çocuğa "kilitli" diye gösterilmez.
+- **İmza omurgası:** Oyun Güneşi (`sure.js`), 3 adımlı Bobo'yu Uyut kapanışı, Duygu Pusulası → Nefes Balonu / Öfke Karalama → Gökkuşağı,
+  İyilik Ağacı (`agac.js`), Akşam Sofrası Kartı.
+- **Açık atölyeler:** Masal Terzisi & Kuaför, Sihirli Garaj & Pist: "kız/erkek" etiketi olmadan herkesin.
+
+## Piyasa kıyası (kopyalama değil, sentez)
+
+**Uyarla:** Sago Mini / Pok Pok (yazısız keşif, oyuncak hissi, sakin tempo) · Lingokids (kelime ödül değil, engeli açan anahtar;
+görünmez aralıklı tekrar; kesintisiz geçiş) · Toca Boca / Dr. Panda (açık uçlu rol yapma, köpürt–yıka–kurut–tamir–giydir bakım zincirleri,
+neden-sonuç) · Khan Academy Kids (sıcak maskot bağı, yaşa göre otomatik zorluk, ekran dışı ebeveyn köprüsü) · Draw It (vuruş vuruş canlı tahmin,
+2 kişilik aile anlat-çiz).
+
+**Reddet:** oyun ortasında ödeme duvarı, çocuğun basabileceği satın alma düğmesi, iptali zor abonelik, seri kaybetme korkusu, geri sayım,
+bildirim tacizi, yapay bekleme, pasif video, kuru çoktan seçmeli test, kalabalık iç içe menü, okuma isteyen çocuk ekranı,
+kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz veri ve gizlilik metni.
+
+## 6 uzman gözü (her turda plan ve raporda kullan)
+
+1. **3–4 yaş, okuma bilmeyen:** nerede kaybolur, hangi hedef küçük, nerede sıkılır?
+2. **5–7 yaş, kaşif:** nerede "bebeksi" bulur, nerede daha çok yaratıcılık, seçim, meydan okuma ister?
+3. **Ebeveyn:** ilk 15 saniyede değeri anlar mı, gönül rahatlığıyla verir mi, reklamsızlık / adil ücret güveni ve akşam ritüeli belirgin mi?
+4. **Çocuk gelişim psikoloğu / pedagog:** duygu düzenleme döngüsü, değer kazanımı, bilişsel yük, bağlamsal dil edinimi.
+5. **Kıdemli çocuk oyun tasarımcısı:** çekirdek döngü (Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı) akıcı, şaşırtıcı, tekrar oynanır mı?
+6. **Baş yazılım mimarı:** kod tekrarı, şişen ekranlar, gereksiz menü dalları, dokunmatik performans, test güvenliği.
+
+## Klasör sınırları
+
+- `android/app/src/main/assets/public/`: **elle asla değiştirme.** Her web değişikliğinden sonra `npm run -s build` + `npx cap sync android`.
+- `src/assets-pack/studio-drops/`: Android Studio Gemini **yalnız buraya** paket yazar. Claude paketi okur ve çekirdeğe bağlar
+  (`tools/studio-tara.mjs` → `studio/` + `studio-manifest.js`; çözücü `varlik.js`, dosya yoksa ya da bozuksa koddaki SVG'ye düşer).
+  "Studio paket XX hazır, bağla" denince: önce paketin `INTEGRATION_CONTRACT.md` (yoksa `SARTNAME.md`) ve `manifest.json`/`drop.json`'unu oku,
+  `.js` çalıştırma, `npm run studio:onizle` ile kontrol et, test ekle.
+- `src/assets-pack/paket-*`: geçmiş entegrasyon paketleri (referans); `paket.js` bunlardan üretilir (`node tools/paket-cevir.mjs`).
+
+## Sabit tur protokolü
+
+1. Turun başında: `git pull origin main` → CLAUDE.md, HANDOFF.md, ROADMAP.md oku → `npm run test:hizli`.
+2. **Plan + Claude'un kendi 2 özgün yaratıcı önerisi** sun; 6 gözle gerekçelendir; çocuk için ne değişeceğini sade dille yaz. **Onay bekle** ("Başla").
+3. Kodla. Mevcut testlerin hiçbirini silme/gevşetme; her yeni akışa `tests/<ad>.cjs` ekle.
+4. Testler (`npm run test:paralel`, `test:dist`, `test:server`) → sürüm `.NN` → HANDOFF.md + ROADMAP.md güncelle → commit.
+5. Gönder (push ya da zip devri) → deneme yayını → **"canlıya alayım mı?"** diye sor.
+6. Sonda **en yüksek etkili 2–3 sonraki adım** önerisini HANDOFF.md'ye yaz.
 
 ## Kaldığımız yer (2026-12-17)
 
-- **Hazır, canlıya alınmayı bekliyor:** `2026-12-17.61`, Sprint 4 "Büyük parmaklar" (3–4 yaş, `html.quiet`):
-  boyama renkleri 96 px yana kaydırılan şerit (tablette 2 sıra, telefonda 1 sıra, 10 rengin hepsi duruyor), resim okları ve Bitti 96 px;
-  Boyama/Masal/Oyun/Albüm sekmeleri 96 px simge kartları; ana sayfa kategori ve alt sekmeleri, görev kartları, yolculuk adımları 96 px;
-  harita/kasaba sahnesindeki küçük nesnelere görünmez 96 px dokunma alanı (`::before`, görünüş aynı); şarkı, konuşma, hazine avı,
-  hareket, sakinleş, dinle kartı ve albüm düğmeleri 96 px; gece ekranı ebeveyn düğmesi 40 → 48 px; "Doku" aracı açılışta boş
-  görünüyordu, simgesi artık hemen çiziliyor. Yeni test: `tests/buyuk-parmak.cjs` (14 ekran × 2 boy).
-  Canlıda hâlâ `2026-12-17.60`.
-- **Bilerek bırakılanlar:** boyama araç çubuğu (Geri al/Silgi/Damga/Doku/Baştan) 3–4 yaşta 48–64 px kaldı; 5 araç 96 px'le
-  telefona sığmıyor. Seçenekler: 3–4 yaşta araçları 3'e indirmek (geri al, silgi, baştan) ya da iki sıra; kullanıcıya sorulacak.
-  Üst çubuk düğmeleri 64 px kuralında (değişmedi).
-- **Bekleyen görseller:** `src/assets-pack/studio-drops/drop-02-bobo-sahneler/SARTNAME.md` (10 Bobo pozu, 6 masal sahnesi)
-  ve drop-01'den eksik 6 dosya. Gelince: klasöre bırak → `npm run studio:onizle` → `studio-onizleme.html`'i kontrol et.
-  Uygulama kod değişikliği gerektirmeden görselleri kullanır.
-- **İkinci hesap hazır (2026-12-17):** GitHub bağlayıcısıyla gönderim, Cloudflare token'ı (`boya-duy-soyle-claude`, 2027-12-17'ye
-  kadar) ve canlı site erişimi kuruldu. Hesap sunucusu için token'a ileride D1 Edit izni eklenmeli.
-- **Sıradaki adım:** kullanıcı "canlıya al" derse `.61`'i yayınla ve doğrula; sonra boyama araç çubuğu kararı ya da görseller.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.60`; `.61` (Büyük parmaklar) ve belge turu zip devriyle diğer hesapta `main`'e alınmayı
+ve onayla yayınlanmayı bekliyor. Sıradaki: Sprint 1 "Sağlam temel" (onay bekliyor). Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.
