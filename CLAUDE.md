@@ -152,6 +152,6 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-17)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.62`; `main`'de `.63` (Paket 01 Bobo 12 poz + 5 eşya yuvası) yayın onayı bekliyor.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.63` (Paket 01 Bobo 12 poz + 5 eşya yuvası), `main` ile aynı.
 Sıradaki: büyük zip'teki görseller (drop-01 eksikleri, drop-02-uyku-yildizlari) onayla işlenecek; Sprint 2 önerisi HANDOFF.md'de.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-17.62` (Sprint 1 "Sağlam temel" + `.61` Büyük parmaklar); 2026-12-17'de yayınlandı, 40 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-17.63` (Paket 01 Bobo: 12 poz + 5 eşya yuvası ekranlara bağlandı); deneme yayını hazır, kullanıcı onayı bekleniyor |
+| **Canlıda** | `2026-12-17.63` (Paket 01 Bobo: 12 poz + 5 eşya yuvası); 2026-12-17'de yayınlandı, 41 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
 | **`main` üzerinde** | `.63` (Paket 01 entegrasyonu, 71 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
