@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-17.63` (Paket 01 Bobo: 12 poz + 5 eşya yuvası); 2026-12-17'de yayınlandı, 41 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-17.64` (büyük zip görselleri: drop-01 eksikleri + drop-02 Uyku Yıldızları); kullanıcı "canlıya al" dedi |
+| **Canlıda** | `2026-12-17.64` (büyük zip görselleri: drop-01 eksikleri + drop-02 Uyku Yıldızları); 2026-12-17'de yayınlandı, 42 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok (kod paketleri 02–08 üzerinde çalışılıyor) |
 | **`main` üzerinde** | `.64` (72 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
