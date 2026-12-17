@@ -98,7 +98,7 @@ function boboPose(){try{if(P&&P.limit){const ph=PlaySun.phase(day().sec,P.limit*
 // stüdyo pozu varsa (src/assets-pack/studio-drops/bobo/<poz>) o, yoksa ya da bozuksa koddaki Bobo; dolap eşyaları ikisinde de üstte durur
 function boboHtml(pose){pose=pose||boboPose();const V=window.Varlik,k='bobo/'+pose;if(V&&V.has(k)&&window.BDS_BOBO_CHARACTER)return V.svgWrap(k,{vb:'0 0 320 320',cls:'bobo2 bobo-st',label:'Bobo',extra:boboWearG(),yedek:()=>boboCode(pose)});return boboCode(pose)}
 function boboWearG(){const on=(P&&P.wear&&P.wear.on)||{};return ['n','e','t'].map(sl=>{const id=on[sl];if(!id||!WEAR_SVG[id])return '';return `<g class="bw" transform="translate(160 ${BOBO_A2[{t:0,e:1,n:2}[sl]]}) scale(${BOBO_A2[3]})">${WEAR_SVG[id](wearCol(id))}</g>`}).join('')}
-function boboCode(pose){const B=window.BDS_BOBO_CHARACTER;if(!B)return svgOf(byId('bear')||PICS[0]).replace(/<\/svg>$/,boboWear()+'</svg>');
+function boboCode(pose){if(window.BDS_BOBO_PACK01)try{return b01Svg(pose||boboPose())}catch(e){}const B=window.BDS_BOBO_CHARACTER;if(!B)return svgOf(byId('bear')||PICS[0]).replace(/<\/svg>$/,boboWear()+'</svg>');
   // dolapta kazanılmış eski eşyalar (P.wear) yeni Bobo'nun başında da durur; aynı yuvadaki aksesuarın yerini alır
   const on=(P&&P.wear&&P.wear.on)||{},SL={head:'t',eyes:'e',neck:'n'};let acc=(P&&P.boboAcc)||'yellow_scarf';const A=B.BOBO_ACCESSORIES.find(a=>a.id===acc);if(!A||(A.slot&&on[SL[A.slot]]))acc='none';
   const bw=boboWearG();
@@ -524,7 +524,7 @@ $('pal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 const mcUpd=()=>{const h=+$('mcH').value,l=+$('mcL').value,c=hsl2hex(h,h>=360?0:85,l);$('mcPrev').style.background=c;const n=mixName(c);$('mcName').textContent=`${n.tr} · ${n.en}`;return c};
 ['mcH','mcL'].forEach(id=>$(id).addEventListener('input',mcUpd));
 $('mcX').onclick=()=>{SFX.tap();$('mcPanel').hidden=true};$('page').addEventListener('pointerdown',()=>{if(!$('mcPanel').hidden)$('mcPanel').hidden=true},true);
-$('mcOk').onclick=()=>{const c=mcUpd();P.myColors=[c,...(P.myColors||[]).filter(x=>x!==c)].slice(0,6);save();cur=Object.assign({c,mine:1},mixName(c));renderPal();$('mcPanel').hidden=true;SFX.ok();say(cur.en);$('cname').innerHTML=`<b>${cur.en}</b> · ${cur.tr}`};
+$('mcOk').onclick=()=>{const c=mcUpd();boboCheer('surprised');P.myColors=[c,...(P.myColors||[]).filter(x=>x!==c)].slice(0,6);save();cur=Object.assign({c,mine:1},mixName(c));renderPal();$('mcPanel').hidden=true;SFX.ok();say(cur.en);$('cname').innerHTML=`<b>${cur.en}</b> · ${cur.tr}`};
 renderPal();
 // ---- boyama araçları (boya-arac.js): Geri al, Silgi, basılı tutunca "Baştan"; 3–4 yaşta parmağı gezdirince boyar ----
 const PH_=PaintKit.hist();let eraseOn=false;
@@ -594,7 +594,7 @@ function wallColor(p){try{const d=document.createElement('div');d.innerHTML=svgO
   sv.setAttribute('xmlns','http://www.w3.org/2000/svg');sv.setAttribute('width','600');sv.setAttribute('height','600');const old=gnL().find(e=>e.cp&&e.w===p.id),me=pid;
   svgJpeg(sv.outerHTML,360).then(img=>{if(me!==pid)return;artPut(img,{cp:1,w:p.id},old&&old.t)}).catch(()=>{})}catch(e){}}
 $('cDone').onclick=()=>{if(!pic||$('done').classList.contains('on'))return;const f=P.fills[pic.id]||{};
-  if(!Object.keys(f).length&&!picStamps(pic.id).length){SFX.no();guide('Pick a colour first!','Önce bir renk seç, sonra resme dokun.');const b=$('pal').querySelector('button');if(b){Gentle.glow(b,{bobo:boboHtml()});const bb=b.querySelector('.gl-bb');if(bb)paintWith(bb,defaultFill(byId('bear')||PICS[0]));setTimeout(()=>Gentle.unglow(b.parentElement||document.body),4000)}return}
+  if(!Object.keys(f).length&&!picStamps(pic.id).length){SFX.no();guide('Pick a colour first!','Önce bir renk seç, sonra resme dokun.');const b=$('pal').querySelector('button');if(b){Gentle.glow(b,{bobo:boboHtml('gentle_help')});const bb=b.querySelector('.gl-bb');if(bb)paintWith(bb,defaultFill(byId('bear')||PICS[0]));setTimeout(()=>Gentle.unglow(b.parentElement||document.body),4000)}return}
   SFX.tap();finish()};
 function finish(){
   $('cDone').hidden=true;wallColor(pic);
@@ -1250,7 +1250,7 @@ function snapPt(p){if(!dwSnap)return p;let best=null,bd=1e9;for(const q of dwSna
 function dwAlive(p){const w=$('dwWrap');if(reducedMotion())return;const id=p&&p.id||'',k=/rocket|plane|bird|kite|balloon|owl|butterfly/.test(id)?'fly':/car|bus|train|boat|ship|truck|bike|fish/.test(id)?'go':'hop';
   w.classList.remove('alive','fly','go','hop');void w.offsetWidth;w.classList.add('alive',k);setTimeout(()=>w.classList.remove('alive',k),2400)}
 // Canlanma büyüsü (canlan.js): bitirilen çizim canlanır, yıldız yağar, Bobo alkışlar; sonra kutlama
-function aliveGo(host,target,kind,cb,o={}){const st=Alive.play(host,target,Object.assign({kind,reduced:reducedMotion(),bobo:boboPainted('celebrate_dance')},o,{onEnd:cb}));if(!st){if(cb)cb();return null}
+function aliveGo(host,target,kind,cb,o={}){const st=Alive.play(host,target,Object.assign({kind,reduced:reducedMotion(),bobo:boboPainted('happy_jump')},o,{onEnd:cb}));if(!st){if(cb)cb();return null}
   try{FX.play('win')}catch(e){}return st}
 function saveDrawing(silent,prev){
   const t=document.createElement('canvas');t.width=t.height=360;const x=t.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,360,360);x.drawImage(dwFlat(),0,0,360,360);
@@ -2445,7 +2445,7 @@ const valOf=id=>VALUES.find(v=>v.id===id);
 const weekVal=()=>{const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,1))/864e5/7);return VALUES[n%VALUES.length]};
 function vstate(){P.vl=P.vl||{};P.vf=P.vf||{};P.vfd=P.vfd||{};P.feel=P.feel||{};Agac.migrate(P);return P}
 // İyilik Ağacı'na yeni öğe (agac.js): değerler köşesine dönünce yumuşakça açılır
-function vtAdd(k,v,src,t){vstate();Agac.add(P,{k,v,src,d:dk(),t});save()}
+function vtAdd(k,v,src,t){vstate();Agac.add(P,{k,v,src,d:dk(),t});save();boboCheer(src==='calm'?'breathing_calm':'celebrate_dance')}
 const LEAF_I='<svg class="ico" width="18" height="18" viewBox="0 0 24 24"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z" fill="#43a047"/><path d="M5 19L14 10" stroke="#1b5e20" stroke-width="2" stroke-linecap="round"/></svg>',APPLE_I='<svg class="ico" width="18" height="18" viewBox="0 0 24 24"><path d="M12 7c-3-2-8-1-8 5 0 5 3 9 5 9 1 0 2-.6 3-.6s2 .6 3 .6c2 0 5-4 5-9 0-6-5-7-8-5z" fill="#e53935"/><path d="M12 7c0-2 1-4 3-5" stroke="#5d4037" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 5c2-1 4 0 4 0s-1 2-4 1" fill="#43a047"/></svg>';
 function treeSVG(leaves,fruits,overlay){const st=leaves+fruits*2,g=Math.min(1,.55+st*.03),th0=90*g,cy=282-th0-48-20*g,r=seeded('tree2'),pts=[];for(let i=0;i<70;i++){const a=r()*Math.PI*2,d=Math.sqrt(r())*.9;pts.push([150+Math.cos(a)*d*100*g,cy+Math.sin(a)*d*66*g])}
   const blob=(x,y,rr,c)=>`<circle cx="${x}" cy="${y}" r="${rr}" fill="${c}"/>`;
@@ -3541,7 +3541,7 @@ window.addEventListener('resize',()=>{try{if(scr==='journey'&&($('wmSec')||$('wm
 function secFound(b){if(!b||b.classList.contains('found'))return;const it=Secret.byId(b.dataset.sec);if(!it)return;
   P.secF=dk();const r=Secret.jarAdd(P.jar,it.id);P.jar=r.jar;save();b.classList.add('found');
   b.insertAdjacentHTML('beforeend',`<span class="wm-sec-l" lang="en">${it.en}!</span>`);FX.play('win');try{say(it.en)}catch(e){}
-  const bo=$('wmBobo');if(bo){bo.classList.remove('hop');void bo.offsetWidth;bo.classList.add('hop')}
+  const bo=$('wmBobo');if(bo){boboInto(bo,'curious_peek');bo.classList.remove('hop');void bo.offsetWidth;bo.classList.add('hop');clearTimeout(secFound.t);secFound.t=setTimeout(()=>{if(bo.isConnected)boboInto(bo)},2600)}
   setTimeout(()=>{try{guide('You found it!','Buldun!')}catch(e){}},900);
   setTimeout(()=>{if(b.isConnected)b.remove();const j=$('wmJar');if(j){const L=P.jar.ids;j.querySelector('b').textContent=L.length;j.classList.remove('pop');void j.offsetWidth;j.classList.add('pop');j.setAttribute('aria-label',`Keşif kavanozu: ${L.length} buluntu`);if(r.full)j.classList.add('full')}
     if(r.full&&r.fresh)setTimeout(()=>{SFX.win();toast('Kavanoz doldu! Bütün sırları buldun!');try{guide('Wow! You found them all!','Vay! Hepsini buldun!')}catch(e){}},700)},reducedMotion()?600:1800)}
@@ -3684,7 +3684,7 @@ function wearShop(tabs){const W=P.wear=P.wear||{own:[],on:{}},M=myMascot(),b=lif
 $('jrBox').addEventListener('click',e=>{const t=e.target.closest('[data-shop]');if(t){SFX.tap();jrDecoShop(t.dataset.shop);return}
   const lk=e.target.closest('[data-lk]');if(lk){const it=BoboLife.item(lk.dataset.lk);if(it){SFX.tap();guide(it.he,it.hint)}return}
   const b=e.target.closest('[data-wr]');if(!b)return;const it=BoboLife.item(b.dataset.wr),W=P.wear;if(!it||!W||!W.own.includes(it.id))return;
-  W.on[it.s]=W.on[it.s]===it.id?null:it.id;SFX.tap();if(W.on[it.s])say(`${cap(it.en)}!`);
+  W.on[it.s]=W.on[it.s]===it.id?null:it.id;if(W.on[it.s]&&P.bobo01)delete P.bobo01[{t:'head',n:'neck',e:'eyes'}[it.s]];SFX.tap();if(W.on[it.s])say(`${cap(it.en)}!`);
   save();wearShop(!!$('jrBox').querySelector('.shop-t'));try{mascotInto($('jrMas'));boboInto($('wmBobo'))}catch(e){}});
 // ---- yaşayan Bobo: sayaçlar, keşif anı, dokunma tepkileri ----
 function lifeSt(){const b=P.life=P.life||{};if(!b.c){const D=Object.values(P.days||{}),sum=f=>D.reduce((s,d)=>s+(f(d)||0),0);
@@ -3886,7 +3886,7 @@ function idleState(){const s={screen:scr};
   else if(scr==='garage'&&GA){s.ga=GA.stage;s.key=GA.key;s.care=GA.car?Garaj.step(GA.car):null}return s}
 function idleFire(){IDLE.t=null;if(!P||document.visibilityState!=='visible'||document.querySelector('.modal.on,#cele.on'))return idleArm();
   const sel=Yol.idleTarget(idleState());if(!sel)return idleArm();const el=[...document.querySelectorAll('.scr.on '+sel)].find(e=>e.offsetParent&&!e.disabled);if(!el)return idleArm();
-  IDLE.on=true;Gentle.glow(el,{bobo:boboHtml()});const bb=el.querySelector('.gl-bb');if(bb)paintWith(bb,defaultFill(byId('bear')||PICS[0]));el.classList.add('idle-pt');
+  IDLE.on=true;Gentle.glow(el,{bobo:boboHtml('gentle_help')});const bb=el.querySelector('.gl-bb');if(bb)paintWith(bb,defaultFill(byId('bear')||PICS[0]));el.classList.add('idle-pt');
   if(young())idleHand(el)}
 // Gölge Parmak (Sprint 1): 3–4 yaşta yarı saydam bir el hedefe doğru süzülüp iki kez dokunur. Yazı yok; dokununca kaybolur.
 function idleHand(el){document.querySelectorAll('.gp-hand').forEach(h=>h.remove());const r=el.getBoundingClientRect();if(!r.width)return;
@@ -4131,7 +4131,7 @@ function townCreatureTap(e){const box=$('twIn'),L=townCreatures.list;if(!box||!L
   const c=hit.creation,col=(c.dominantColors||[])[0]||'';SFX.pop();guide(`Look! Your ${col?col+' ':''}${c.wordEn}!`,`Bak! Senin ${c.wordTr}!`);
   const im=box.querySelector(`.tw-cr[data-cr="${L.indexOf(hit)}"]`);if(im){im.classList.remove('cr-jump');void im.getBoundingClientRect();im.classList.add('cr-jump');setTimeout(()=>im.classList.remove('cr-jump'),1300)}return true}
 // sir.js: 6 saklanma noktası; dokununca sürpriz görsel zıplar ve İngilizce cümlesi söylenir
-function townSecret(b){const sp=townSpots().find(x=>x.id===b.dataset.spot),box=$('twIn');if(!sp||!box)return;SFX.ok();guide(sp.enReveal,sp.trReveal);
+function townSecret(b){const sp=townSpots().find(x=>x.id===b.dataset.spot),box=$('twIn');if(!sp||!box)return;SFX.ok();boboCheer('curious_peek');guide(sp.enReveal,sp.trReveal);
   const pool=Secret.ITEMS.filter(it=>(sp.sirPool||[]).includes(it.id)),it=(pool.length?pool:Secret.ITEMS)[Math.floor(Math.random()*(pool.length||Secret.ITEMS.length))];
   box.querySelectorAll('.tw-pop').forEach(x=>x.remove());const s=document.createElement('span');s.className='tw-pop';s.setAttribute('aria-hidden','true');
   s.style.left=(sp.x/16)+'%';s.style.top=(sp.y/7.2)+'%';s.innerHTML=it?Secret.svg(it.id):'';box.appendChild(s);setTimeout(()=>s.remove(),reducedMotion()?1200:1800)}
@@ -4217,7 +4217,7 @@ $('pal').addEventListener('click',()=>{setTimeout(()=>{if(!$('pTexes').hidden)te
 try{texIcon()}catch(e){} // Doku düğmesi ilk açılışta da simgeli olsun (3–4 yaşta yazı gizli, simgesiz düğme boş görünüyordu)
 $('dwPal').addEventListener('click',()=>{setTimeout(()=>{if(!$('dwTexes').hidden)texTray(true,'dw');const b=$('dwTexB');if(b)b.querySelector('.tx-ic').innerHTML=texSw(dw.tex,dw.color,'tbd')},0)});
 // ---- Bobo'nun 8 aksesuarı (P.boboAcc): dolapta, haritada ve tüm ekranlarda aynı ----
-function boboAccRow(){const B=window.BDS_BOBO_CHARACTER;if(!B)return '';const cur=P.boboAcc||'yellow_scarf';
+function boboAccRow(){if(window.BDS_BOBO_PACK01)return b01Row();const B=window.BDS_BOBO_CHARACTER;if(!B)return '';const cur=P.boboAcc||'yellow_scarf';
   return `<h3 class="dl-h2">Bobo'nun aksesuarı</h3><div class="dl-grid bacc">${B.BOBO_ACCESSORIES.map(a=>`<button data-bacc="${a.id}" class="${cur===a.id?'on':''}" aria-pressed="${cur===a.id}" aria-label="${a.labelTr}"><span class="bacc-pv">${B.renderBoboSvg({pose:'idle_wave',accessory:a.id,uid:'ba_'+a.id})}</span><small>${a.labelTr}</small></button>`).join('')}</div>`}
 $('jrBox').addEventListener('click',e=>{const b=e.target.closest('[data-bacc]');if(!b)return;const B=window.BDS_BOBO_CHARACTER,a=B&&B.BOBO_ACCESSORIES.find(x=>x.id===b.dataset.bacc);if(!a)return;
   P.boboAcc=a.id;save();SFX.tap();if(a.id!=='none')say(a.labelEn+'!');$('jrBox').querySelectorAll('[data-bacc]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
@@ -4321,7 +4321,7 @@ function ritStart(){const R=window.BDS_BEDTIME_RITUAL,box=$('stopRit');if(!R||!b
   ritStart.s=R.createBedtimeRitualSession();box.hidden=false;$('stop').classList.add('rit-on');
   $('ritSv').innerHTML=BDS_SCENES.bedtime.replace(' role="img"',' role="img" class="rit-svg"');R.applyRitualToSvg($('ritSv').querySelector('svg'),ritStart.s);ritRender();
   setTimeout(()=>guide(ritStart.s.lastMessageEn,ritStart.s.lastMessageTr),700);return true}
-function ritRender(){const R=window.BDS_BEDTIME_RITUAL,s=ritStart.s,next=R.BEDTIME_RITUAL_STEPS.find(x=>!s.completedStepIds.includes(x.id));
+function ritRender(){const R=window.BDS_BEDTIME_RITUAL,s=ritStart.s,next=R.BEDTIME_RITUAL_STEPS.find(x=>!s.completedStepIds.includes(x.id));ritBobo();
   $('ritT').innerHTML=`<b lang="en">${esc(s.lastMessageEn)}</b><span>${esc(s.lastMessageTr)}</span>`;
   $('ritSteps').innerHTML=R.BEDTIME_RITUAL_STEPS.map(x=>{const d=s.completedStepIds.includes(x.id),on=next&&next.id===x.id;return `<button class="rit-b${d?' done':''}${on?' next':''}" data-rit="${x.id}"${!on?' disabled':''} aria-label="${esc(x.actionTr)}"><span aria-hidden="true">${d?'✓':ritIc(x.id)||x.stepNo}</span><b>${esc(x.actionTr)}</b><small lang="en">${esc(x.actionEn)}</small></button>`}).join('')}
 $('ritSteps').addEventListener('click',e=>{const b=e.target.closest('[data-rit]');if(!b||b.disabled||!ritStart.s)return;const R=window.BDS_BEDTIME_RITUAL;
@@ -4338,7 +4338,7 @@ function renderCompass(){const R=window.BDS_EMOTION_REGULATION,el=$('eComp');if(
   el.innerHTML=R.EMOTION_COMPASS.map(x=>`<button class="ec-b" data-ec="${x.id}" style="--ec:${x.colorHex}" aria-label="${esc(x.trName)}"><span class="ec-dot" aria-hidden="true"></span><b>${esc(x.trName)}</b><small lang="en">${esc(x.enName)}</small></button>`).join('')}
 $('eComp').addEventListener('click',e=>{const b=e.target.closest('[data-ec]');if(!b)return;const R=window.BDS_EMOTION_REGULATION,x=R.EMOTION_COMPASS.find(q=>q.id===b.dataset.ec);if(!x)return;
   SFX.tap();$('eComp').querySelectorAll('[data-ec]').forEach(q=>q.classList.toggle('sel',q===b));ecOpen(x)});
-function ecBobo(pose){const el=$('eTool').querySelector('.ec-bobo');if(el)el.innerHTML=boboPainted(pose)}
+function ecBobo(pose){const el=$('eTool').querySelector('.ec-bobo');if(!el)return;if(pose==='gentle_help'&&ecOpen.b&&!ecOpen.b.isDone&&window.BDS_BOBO_PACK01)pose='breathing_calm';el.innerHTML=boboPainted(pose)}
 function ecOpen(x){const R=window.BDS_EMOTION_REGULATION,T=$('eTool');T.hidden=false;clearTimeout(ecOpen.t);
   const head=`<div class="ec-hd"><span class="ec-bobo" aria-hidden="true"></span><p><b lang="en">${esc(x.boboEn)}</b><span>${esc(x.boboTr)}</span></p></div>`;
   if(x.toolId==='breath_balloon'){ecOpen.b=R.createBreathSession(age());const C=R.BREATH_BALLOON_CONFIG.cues;
@@ -4828,4 +4828,51 @@ function wkCardsOut(){const items=wkCardIds().map(byId).filter(Boolean),title='B
   return {title:'Kelime kartları',name:'kelime-kartlari.png',text:title+'\n'+items.map(x=>`${x.en} - ${x.tr}`).join('\n'),svg:outCards(items,title),
     html:`<h1 style="margin:4mm 0">${title}</h1><div class="ws">${items.map(x=>`<div>${svgOf(x)}<div class="trc">${x.en}</div><div>${x.tr}</div></div>`).join('')}</div>`}}
 function wkWordsOpen(){if(!wkCardIds().length)return;outOpen(wkCardsOut())}
+
+// =============== Paket 01 (bobo-pack01.js): 12 poz + 5 ankraj yuvası (outfit, pouch, neck, head, hand) ===============
+// Çocuğun seçtiği eşyalar P.bobo01'de; seçilmemiş yuvalar bağlama göre dolar (uykuda başlık, alkışta fırça, kesede son eser)
+const B01_OLD={artist_beret:{head:'artist_beret'},astronaut_helmet:{head:'astronaut_helmet'},flower_crown:{head:'flower_crown'},yellow_scarf:{neck:'sage_scarf'},hero_cape:{outfit:'hero_cape'},sleep_cap:{head:'sleep_cap'},wizard_hat:{head:'wizard_hat'},sunglasses:{eyes:'sunglasses'}};
+// Paket 1'in pakette karşılığı olmayan iki eşyası dolap çizimiyle (WEAR_SVG) aynı yuvaya oturur
+const B01_X={wizard_hat:{slot:'head',w:'wizard',tr:'Sihirbaz Şapkası',en:'wizard hat'},sunglasses:{slot:'eyes',w:'sunglasses',tr:'Güneş Gözlüğü',en:'sunglasses'}};
+const B01_SLEEP=['sleepy_yawn','pajama_ready','sleeping_blanket'];
+function b01On(){if(!P)return {};if(P.bobo01)return P.bobo01;return Object.assign({},B01_OLD[P.boboAcc||'yellow_scarf']||{})}
+function b01Slots(pose){const on=Object.assign({},b01On()),w=(P&&P.wear&&P.wear.on)||{};
+  if(B01_SLEEP.includes(pose)&&!on.head&&!w.t)on.head='sleep_cap';
+  if(pose==='pajama_ready'&&!on.hand)on.hand='star_pillow';
+  if(pose==='proud_clap'&&!on.hand)on.hand='wooden_paintbrush';
+  return on}
+// kese: çocuğun son boyadığı eser Bobo'nun cebinden bakar (Magic Loop); çocuk kese eşyası seçtiyse o
+function b01Pouch(){const now=Date.now(),c=b01Pouch.c;if(c&&c.p===pid&&now-c.t<4000)return c.u;let u='';
+  try{const L=mlLoad(),x=L[L.length-1];if(x&&typeof x.svgDataUrl==='string'&&/^data:image\/(png|webp|jpeg|svg\+xml)[;,]/.test(x.svgDataUrl)&&x.svgDataUrl.length<300000)u=x.svgDataUrl}catch(e){}
+  b01Pouch.c={p:pid,t:now,u};return u}
+function b01Svg(pose){const B=window.BDS_BOBO_PACK01;if(!B.BOBO_POSES_12.some(x=>x.id===pose))pose='idle_wave';
+  const sl=b01Slots(pose),w=(P&&P.wear&&P.wear.on)||{},night=B01_SLEEP.includes(pose)||!!(document.body&&document.body.classList.contains('calm'));
+  const xh=B01_X[sl.head]?B01_X[sl.head].w:null,xe=B01_X[sl.eyes]?B01_X[sl.eyes].w:null,rs=Object.assign({},sl);if(xh)delete rs.head;
+  let sv=B.renderBoboPose(pose,{slots:rs,animated:!reducedMotion(),nightMode:night,uid:'b1'+(++boboUid)});
+  sv=sv.replace('<svg ','<svg class="bobo2 bobo01" ');
+  // dolapta kazanılmış eski eşyalar (P.wear) yeni Bobo'nun yuvalarına oturur; aynı yuvada yeni eşya varsa o kalır
+  const wg=(sl2,dy,sc,x)=>{const id=x||w[sl2];return id&&WEAR_SVG[id]?`<g class="bw bw-${id}" transform="translate(0 ${dy}) scale(${sc})">${WEAR_SVG[id](wearCol(id))}</g>`:''};
+  const hx=(xh?wg('t',-6,.95,xh):!sl.head?wg('t',-6,.95):'')+(xe?wg('e',36,.95,xe):wg('e',36,.95));if(hx)sv=sv.replace(/(<g data-slot="head"[^>]*>)/,'$1'+hx);
+  if(!sl.neck&&pose!=='sleeping_blanket'){const nx=wg('n',-4,.95);if(nx)sv=sv.replace(/(<g data-slot="neck"[^>]*>)/,'$1'+nx)}
+  if(!sl.pouch&&!B01_SLEEP.includes(pose)&&pose!=='breathing_calm'){const u=b01Pouch();if(u)sv=sv.replace(/(<g data-slot="pouch"[^>]*>)/,`$1<image class="b01-cr" href="${esc(u)}" x="-24" y="-32" width="48" height="48"/>`)}
+  return sv}
+// kısa kutlama: köşede Bobo belirir, 2,6 sn sonra kaybolur (dokunmayı engellemez)
+function boboCheer(pose){try{if(!window.BDS_BOBO_PACK01||!P||!document.body)return;let el=byId0('bbCheer');if(el)el.remove();
+  el=document.createElement('div');el.id='bbCheer';el.className='bb-cheer';el.setAttribute('aria-hidden','true');el.dataset.pose=pose;el.innerHTML=boboCode(pose);document.body.appendChild(el);
+  clearTimeout(boboCheer.t);boboCheer.t=setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),400)},2600)}catch(e){}}
+function byId0(id){return document.getElementById(id)}
+// dolap: 5 yuvalı eşya rafı (her şey açık, kilit yok); aynı yuvadan ikinci dokunuş çıkarır
+function b01Row(){const B=window.BDS_BOBO_PACK01,on=b01On(),slots=['head','neck','outfit','hand','pouch'];
+  const bt=(id,sl,tr,pv)=>{const sel=on[sl]===id;return `<button data-b01="${id}" data-sl="${sl}" class="${sel?'on':''}" aria-pressed="${sel}" aria-label="${esc(tr)}"><span class="bacc-pv">${pv}</span><small>${esc(tr)}</small></button>`};
+  const xs=id=>{const x=B01_X[id];return `<svg viewBox="-62 -100 124 160" aria-hidden="true">${WEAR_SVG[x.w](wearCol(x.w))}</svg>`};
+  return `<h3 class="dl-h2">Bobo'nun eşyaları</h3><div class="dl-grid bacc b01g">${slots.map(sl=>B.BOBO_ACCESSORIES_12.filter(a=>a.slot===sl).map(a=>bt(a.id,sl,a.labelTr,B.renderAccessoryStandaloneSvg(a.id).replace(' role="img"',' aria-hidden="true"'))).join('')+Object.keys(B01_X).filter(id=>B01_X[id].slot===sl).map(id=>bt(id,sl,B01_X[id].tr,xs(id))).join('')).join('')}${bt('sunglasses','eyes',B01_X.sunglasses.tr,xs('sunglasses'))}</div>`}
+$('jrBox').addEventListener('click',e=>{const b=e.target.closest('[data-b01]');if(!b||!P)return;const B=window.BDS_BOBO_PACK01,X=B01_X[b.dataset.b01],a=X?{id:b.dataset.b01,slot:X.slot,wordEn:X.en,wordTr:X.tr}:B&&B.BOBO_ACCESSORIES_12.find(x=>x.id===b.dataset.b01);if(!a)return;
+  const on=P.bobo01=b01On(),W=P.wear=P.wear||{own:[],on:{}};W.on=W.on||{};
+  if(on[a.slot]===a.id)delete on[a.slot];else{on[a.slot]=a.id;const old={head:'t',neck:'n',eyes:'e'}[a.slot];if(old)W.on[old]=null;say(cap(a.wordEn)+'!');try{heard(a.wordEn,a.wordTr,'closet')}catch(x){}}
+  save();SFX.tap();$('jrBox').querySelectorAll(`[data-sl="${a.slot}"]`).forEach(x=>{const s2=on[a.slot]===x.dataset.b01;x.classList.toggle('on',s2);x.setAttribute('aria-pressed',s2)});
+  $('jrBox').querySelectorAll('[data-wr]').forEach(x=>{const it=BoboLife.item(x.dataset.wr);if(it&&!W.on[it.s]&&x.classList.contains('on')){x.classList.remove('on');x.setAttribute('aria-pressed','false');const i=x.querySelector('i');if(i)i.textContent='Tak'}});
+  try{boboInto($('dlBobo'));boboInto($('wmBobo'))}catch(x){}});
+// uyku ritüeli: Bobo esner → pijamasını giyer → yorganın altında uyur
+function ritBobo(){const el=byId0('ritBb'),s=ritStart.s;if(!el||!s||!window.BDS_BOBO_PACK01)return;const d=s.completedStepIds||[];
+  const pose=s.isAllAsleep?'sleeping_blanket':d.includes('pajamas')?'pajama_ready':'sleepy_yawn';if(el.dataset.pose===pose)return;el.dataset.pose=pose;el.innerHTML=boboCode(pose)}
 }

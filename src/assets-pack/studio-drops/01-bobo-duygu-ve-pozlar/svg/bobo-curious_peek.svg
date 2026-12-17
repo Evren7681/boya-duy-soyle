@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" data-bobo-pose="curious_peek" role="img" aria-label="Bobo — Merakla Bakıyor">
+    
+    <defs>
+      <linearGradient id="p01_curious_peek_curious_peek_fur" x1="18%" y1="5%" x2="85%" y2="95%">
+        <stop offset="0%" stop-color="#EAA96B"/><stop offset="52%" stop-color="#D98B4C"/><stop offset="100%" stop-color="#C17138"/>
+      </linearGradient>
+      <linearGradient id="p01_curious_peek_curious_peek_fur_ear" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ECA96C"/><stop offset="100%" stop-color="#CC7B3F"/>
+      </linearGradient>
+      <linearGradient id="p01_curious_peek_curious_peek_cream" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFF9EC"/><stop offset="100%" stop-color="#F6E2C0"/>
+      </linearGradient>
+      <linearGradient id="p01_curious_peek_curious_peek_coral" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#EB8E74"/><stop offset="100%" stop-color="#D4694D"/>
+      </linearGradient>
+      <linearGradient id="p01_curious_peek_curious_peek_sage" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#96C5AE"/><stop offset="100%" stop-color="#6F9F87"/>
+      </linearGradient>
+      <linearGradient id="p01_curious_peek_curious_peek_sky" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#89BCD4"/><stop offset="100%" stop-color="#5B92AD"/>
+      </linearGradient>
+      <linearGradient id="p01_curious_peek_curious_peek_honey" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#F9DFAA"/><stop offset="100%" stop-color="#EBC075"/>
+      </linearGradient>
+      <linearGradient id="p01_curious_peek_curious_peek_lavender" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#CBB8E8"/><stop offset="100%" stop-color="#A68DC9"/>
+      </linearGradient>
+      <radialGradient id="p01_curious_peek_curious_peek_breath_aura" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#81B29A" stop-opacity="0.34"/>
+        <stop offset="65%" stop-color="#B8A1D9" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#B8A1D9" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="p01_curious_peek_curious_peek_shadow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#81B29A" stop-opacity="0.32"/>
+        <stop offset="100%" stop-color="#81B29A" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="p01_curious_peek_curious_peek_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" result="noise"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.045 0" in="noise" result="softNoise"/>
+        <feComposite in="softNoise" in2="SourceGraphic" operator="atop" result="textured"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="textured"/></feMerge>
+      </filter>
+    </defs><style>
+    .p01_curious_peek_curious_peek_breathe{transform-origin:200px 280px;animation:p01_curious_peek_curious_peek_kb 3.6s ease-in-out infinite}
+    .p01_curious_peek_curious_peek_ear_l{transform-origin:158px 118px;animation:p01_curious_peek_curious_peek_kel 5.6s ease-in-out infinite}
+    .p01_curious_peek_curious_peek_ear_r{transform-origin:242px 118px;animation:p01_curious_peek_curious_peek_ker 6.1s ease-in-out infinite}
+    .p01_curious_peek_curious_peek_blink{transform-origin:200px 154px;animation:p01_curious_peek_curious_peek_kbl 4.8s ease-in-out infinite}
+    .p01_curious_peek_curious_peek_aura{transform-origin:200px 230px;animation:p01_curious_peek_curious_peek_ka 5.2s ease-in-out infinite}
+    .p01_curious_peek_curious_peek_float{animation:p01_curious_peek_curious_peek_kf 2.6s ease-in-out infinite}
+    @keyframes p01_curious_peek_curious_peek_kb{0%,100%{transform:scale(1,1)}50%{transform:scale(1.016,1.016)}}
+    @keyframes p01_curious_peek_curious_peek_kel{0%,86%,100%{transform:rotate(0deg)}92%{transform:rotate(-5deg)}}
+    @keyframes p01_curious_peek_curious_peek_ker{0%,82%,100%{transform:rotate(0deg)}88%{transform:rotate(5deg)}}
+    @keyframes p01_curious_peek_curious_peek_kbl{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+    @keyframes p01_curious_peek_curious_peek_ka{0%,100%{transform:scale(.88);opacity:.45}50%{transform:scale(1.12);opacity:.92}}
+    @keyframes p01_curious_peek_curious_peek_kf{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    @media(prefers-reduced-motion:reduce){.p01_curious_peek_curious_peek_breathe,.p01_curious_peek_curious_peek_ear_l,.p01_curious_peek_curious_peek_ear_r,.p01_curious_peek_curious_peek_blink,.p01_curious_peek_curious_peek_aura,.p01_curious_peek_curious_peek_float{animation:none!important}}
+  </style>
+    <g filter="url(#p01_curious_peek_curious_peek_paper)">
+      
+      <ellipse cx="200" cy="352" rx="96" ry="16" fill="url(#p01_curious_peek_curious_peek_shadow)"/>
+      <g transform="translate(0, 0)" class="p01_curious_peek_curious_peek_breathe">
+        <path d="M150 296 C106 308 82 322 76 310 C72 298 104 282 146 272 Z" fill="url(#p01_curious_peek_curious_peek_fur)" stroke="#3D322C" stroke-width="5.2" stroke-linejoin="round"/>
+        <path d="M172 318 C164 342 138 352 132 346 C128 338 148 328 164 320 Z" fill="url(#p01_curious_peek_curious_peek_fur)" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+         <path d="M228 318 C236 342 262 352 268 346 C272 338 252 328 236 320 Z" fill="url(#p01_curious_peek_curious_peek_fur)" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M148 228 C142 268 148 324 200 326 C252 324 258 268 252 228 C246 208 226 202 200 202 C174 202 154 208 148 228 Z" fill="url(#p01_curious_peek_curious_peek_fur)" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+        <path d="M164 236 C160 272 168 314 200 316 C232 314 240 272 236 236 C224 226 176 226 164 236 Z" fill="url(#p01_curious_peek_curious_peek_cream)"/>
+        
+        <g data-slot="outfit" data-anchor="200,255" transform="translate(200, 255)"></g>
+        <g data-slot="pouch" data-anchor="200,276" transform="translate(200, 276)"></g>
+        <path d="M170 276 Q200 288 230 276" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round" opacity="0.72"/><path d="M172 278 Q200 290 228 278 C226 302 214 314 200 314 C186 314 174 302 172 278 Z" fill="url(#p01_curious_peek_curious_peek_cream)" opacity="0.92"/>
+        <path d="M150 232 C126 246 124 266 146 270 C158 272 162 256 158 244" fill="url(#p01_curious_peek_curious_peek_fur)" stroke="#3D322C" stroke-width="5.2" stroke-linecap="round"/>
+      <path d="M250 230 C272 242 276 264 254 268 C242 270 238 256 242 244" fill="url(#p01_curious_peek_curious_peek_fur)" stroke="#3D322C" stroke-width="5.2" stroke-linecap="round"/>
+        <g data-slot="neck" data-anchor="200,210" transform="translate(200, 210)"></g>
+        <g transform="rotate(-8 200 162)">
+          <g class="p01_curious_peek_curious_peek_ear_l">
+            <path d="M166 116 C142 62 114 58 124 108 C130 132 148 140 164 130 Z" fill="url(#p01_curious_peek_curious_peek_fur_ear)" stroke="#3D322C" stroke-width="5.2" stroke-linejoin="round"/>
+            <path d="M158 114 C142 80 128 80 134 106 C138 120 148 126 158 120 Z" fill="url(#p01_curious_peek_curious_peek_cream)"/>
+          </g>
+          <g class="p01_curious_peek_curious_peek_ear_r">
+            <path d="M234 116 C258 62 286 58 276 108 C270 132 252 140 236 130 Z" fill="url(#p01_curious_peek_curious_peek_fur_ear)" stroke="#3D322C" stroke-width="5.2" stroke-linejoin="round"/>
+            <path d="M242 114 C258 80 272 80 266 106 C262 120 252 126 242 120 Z" fill="url(#p01_curious_peek_curious_peek_cream)"/>
+          </g>
+          <path d="M142 162 C138 120 166 100 200 100 C234 100 262 120 258 162 C256 196 232 214 200 214 C168 214 144 196 142 162 Z" fill="url(#p01_curious_peek_curious_peek_fur)" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+          <ellipse cx="200" cy="180" rx="28" ry="20" fill="url(#p01_curious_peek_curious_peek_cream)"/>
+    <ellipse cx="152" cy="174" rx="13" ry="8" fill="#E07A5F" opacity="0.34"/>
+    <ellipse cx="248" cy="174" rx="13" ry="8" fill="#E07A5F" opacity="0.34"/>
+    <path d="M160 132 Q173 122 184 130 M216 135 Q227 133 238 137" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/><g class="p01_curious_peek_curious_peek_blink">
+    <ellipse cx="174" cy="154" rx="12.5" ry="14" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.2"/>
+    <ellipse cx="226" cy="154" rx="12.5" ry="14" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.2"/>
+    <ellipse cx="176" cy="155" rx="8.5" ry="10" fill="#4A3528"/><ellipse cx="224" cy="155" rx="8.5" ry="10" fill="#4A3528"/>
+    <circle cx="173" cy="150" r="3.4" fill="#FFFDF7"/><circle cx="221" cy="150" r="3.4" fill="#FFFDF7"/>
+    <circle cx="179" cy="159" r="1.6" fill="#FFFDF7"/><circle cx="227" cy="159" r="1.6" fill="#FFFDF7"/>
+  </g>
+    <path d="M190 171 C190 165 210 165 210 171 C210 177 204 180 200 180 C196 180 190 177 190 171 Z" fill="#3D322C"/>
+    <ellipse cx="197" cy="170" rx="3.2" ry="1.6" fill="#FFFDF7" opacity="0.5"/>
+    <path d="M192 186 Q201 191 210 184" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+          <g data-slot="head" data-anchor="200,118" transform="translate(200, 118)"></g>
+        </g>
+        <g data-slot="hand" data-anchor="136,246" transform="translate(136, 246)"></g>
+      </g>
+    </g>
+  </svg>

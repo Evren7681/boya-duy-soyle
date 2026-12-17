@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paket 01 — Bobo İfade &amp; Eylem Kütüphanesi · Canlı Galeri</title>
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --surface: #FFFFFF;
+      --border: #E6DAC8;
+      --ink: #3D322C;
+      --muted: #6E5E54;
+      --accent: #E07A5F;
+      --sage: #81B29A;
+      --lavender: #B8A1D9;
+    }
+    body.night {
+      --bg: #2A2438;
+      --surface: #362F47;
+      --border: #4D4363;
+      --ink: #F6F0E6;
+      --muted: #C7BCD9;
+      --accent: #F2CC8F;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      transition: background 0.25s ease, color 0.25s ease;
+      padding: 24px 16px 64px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; transition: max-width 0.25s ease; }
+    body.mobile-frame .wrap {
+      max-width: 390px;
+      border: 8px solid #3D322C;
+      border-radius: 32px;
+      padding: 16px;
+      background: var(--bg);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+    }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+    }
+    h1 { margin: 0; font-size: 22px; }
+    .sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      cursor: pointer; border: 1.5px solid var(--border); background: var(--surface);
+      color: var(--ink); padding: 9px 14px; border-radius: 12px; font-weight: 700; font-size: 12px;
+    }
+    button.active { background: var(--accent); color: #FFFDF7; border-color: var(--accent); }
+    body.night button.active { color: #2A2438; }
+    .stage-grid {
+      display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 20px;
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 22px; padding: 20px; margin-bottom: 28px;
+    }
+    body.mobile-frame .stage-grid { grid-template-columns: 1fr; }
+    .stage-box {
+      aspect-ratio: 1/1; background: var(--bg); border: 1.5px dashed var(--border);
+      border-radius: 18px; display: flex; align-items: center; justify-content: center; padding: 12px;
+    }
+    .stage-box svg { width: 100%; height: 100%; }
+    .controls h2 { margin: 0 0 8px; font-size: 16px; }
+    .slot-row { margin-bottom: 12px; }
+    .slot-label { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { padding: 6px 10px; font-size: 12px; border-radius: 10px; }
+    .quote {
+      margin-top: 12px; padding: 12px; border-radius: 12px; background: var(--bg);
+      border: 1px solid var(--border); font-size: 13px; line-height: 1.45;
+    }
+    .section-title { margin: 28px 0 12px; font-size: 17px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+    body.mobile-frame .grid { grid-template-columns: repeat(2, 1fr); }
+    .card {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 12px; text-align: center; cursor: pointer; transition: transform 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card svg { width: 100%; height: 140px; }
+    .card-title { font-weight: 800; font-size: 13px; margin-top: 6px; }
+    .card-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Paket 01 · Bobo İfade &amp; Eylem Kütüphanesi</h1>
+        <p class="sub">12 Tutarlı Storybook Pozu · 5 Ankraj Slotu (head · neck · outfit · hand · pouch) · Yaşayan Mikro-Canlılık</p>
+      </div>
+      <div class="toolbar">
+        <button id="btnTheme" type="button">Akşam Sakin Modu</button>
+        <button id="btnMobile" type="button">Mobil Oran (390px)</button>
+        <button id="btnAnim" type="button" class="active">Mikro-Canlılık: Açık</button>
+      </div>
+    </header>
+
+    <section class="stage-grid">
+      <div class="stage-box" id="liveStage"></div>
+      <div class="controls">
+        <h2 id="poseHeading">Bobo Canlı Giydirme Sahnesi</h2>
+        <div id="slotControls"></div>
+        <div class="quote" id="poseQuote"></div>
+      </div>
+    </section>
+
+    <h3 class="section-title">12 Duygu &amp; Eylem Pozu (Sahneye almak için tıkla)</h3>
+    <div class="grid" id="poseGrid"></div>
+
+    <h3 class="section-title">12 Ankraj Aksesuarı (5 Slot: Baş · Boyun · Kıyafet · El · Kanguru Kesesi)</h3>
+    <div class="grid" id="accGrid"></div>
+  </div>
+
+  <script type="module">
+    import {
+      BOBO_ANCHORS,
+      BOBO_POSES_12,
+      BOBO_ACCESSORIES_12,
+      renderBoboPose,
+      renderAccessoryStandaloneSvg,
+    } from './bobo-library.js';
+
+    const state = {
+      poseId: 'idle_wave',
+      nightMode: false,
+      mobile: false,
+      animated: true,
+      slots: { head: 'artist_beret', neck: 'sage_scarf', outfit: 'none', hand: 'wooden_paintbrush', pouch: 'pouch_star_buddy' },
+    };
+
+    const liveStage = document.getElementById('liveStage');
+    const poseHeading = document.getElementById('poseHeading');
+    const poseQuote = document.getElementById('poseQuote');
+    const slotControls = document.getElementById('slotControls');
+    const poseGrid = document.getElementById('poseGrid');
+    const accGrid = document.getElementById('accGrid');
+
+    function renderAll() {
+      document.body.classList.toggle('night', state.nightMode);
+      document.body.classList.toggle('mobile-frame', state.mobile);
+      document.getElementById('btnTheme').classList.toggle('active', state.nightMode);
+      document.getElementById('btnMobile').classList.toggle('active', state.mobile);
+      document.getElementById('btnAnim').classList.toggle('active', state.animated);
+      document.getElementById('btnAnim').textContent = state.animated ? 'Mikro-Canlılık: Açık' : 'Mikro-Canlılık: Kapalı';
+
+      const pose = BOBO_POSES_12.find((p) => p.id === state.poseId) || BOBO_POSES_12[0];
+      poseHeading.textContent = `${pose.labelTr} (${pose.assetSlot})`;
+      poseQuote.innerHTML = `<strong>TR:</strong> ${pose.sampleTr}<br/><em>EN:</em> ${pose.sampleEn}<br/><span style="font-size:11px;opacity:.75">${pose.hook}</span>`;
+      liveStage.innerHTML = renderBoboPose(state.poseId, {
+        slots: state.slots,
+        animated: state.animated,
+        nightMode: state.nightMode,
+        uid: 'live',
+      });
+
+      slotControls.innerHTML = Object.entries(BOBO_ANCHORS).map(([slotKey, info]) => {
+        const items = BOBO_ACCESSORIES_12.filter((a) => a.slot === slotKey);
+        const btns = [{ id: 'none', labelTr: 'Yok' }, ...items].map((item) => {
+          const active = (state.slots[slotKey] || 'none') === item.id ? 'active' : '';
+          return `<button type="button" class="chip ${active}" data-slot-pick="${slotKey}" data-acc-id="${item.id}">${item.labelTr}</button>`;
+        }).join('');
+        return `<div class="slot-row"><div class="slot-label">${info.labelTr} (${slotKey})</div><div class="chip-wrap">${btns}</div></div>`;
+      }).join('');
+
+      poseGrid.innerHTML = BOBO_POSES_12.map((p) => `
+        <div class="card" data-pose-pick="${p.id}">
+          ${renderBoboPose(p.id, { slots: p.id === 'pajama_ready' ? { head: 'sleep_cap' } : { pouch: 'pouch_crayon' }, animated: state.animated, nightMode: state.nightMode, uid: 'g_' + p.id })}
+          <div class="card-title">${p.labelTr}</div>
+          <div class="card-meta">${p.assetSlot}</div>
+        </div>`).join('');
+
+      accGrid.innerHTML = BOBO_ACCESSORIES_12.map((a) => `
+        <div class="card" data-slot-pick="${a.slot}" data-acc-id="${a.id}">
+          ${renderAccessoryStandaloneSvg(a.id)}
+          <div class="card-title">${a.labelTr}</div>
+          <div class="card-meta">${a.slot} · ${a.wordEn}</div>
+        </div>`).join('');
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-slot-pick]');
+      if (btn) {
+        state.slots[btn.dataset.slotPick] = btn.dataset.accId;
+        renderAll();
+        return;
+      }
+      const pCard = e.target.closest('[data-pose-pick]');
+      if (pCard) {
+        state.poseId = pCard.dataset.posePick;
+        renderAll();
+      }
+    });
+
+    document.getElementById('btnTheme').onclick = () => { state.nightMode = !state.nightMode; renderAll(); };
+    document.getElementById('btnMobile').onclick = () => { state.mobile = !state.mobile; renderAll(); };
+    document.getElementById('btnAnim').onclick = () => { state.animated = !state.animated; renderAll(); };
+
+    renderAll();
+  </script>
+</body>
+</html>

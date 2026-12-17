@@ -1,0 +1,797 @@
+{
+  "packageCode": "01-bobo-duygu-ve-pozlar",
+  "titleTr": "Paket 01 — Bobo İfade & Eylem Kütüphanesi",
+  "titleEn": "Pack 01 — Bobo Expression & Action Library",
+  "version": "1.0.0",
+  "targetFolder": "src/assets-pack/studio-drops/01-bobo-duygu-ve-pozlar/",
+  "artBibleCompliant": true,
+  "viewBox": {
+    "width": 400,
+    "height": 400,
+    "centerX": 200,
+    "baselineY": 352
+  },
+  "anchors": {
+    "outfit": {
+      "x": 200,
+      "y": 255,
+      "zOrder": 1,
+      "labelTr": "Kıyafet",
+      "labelEn": "Outfit"
+    },
+    "pouch": {
+      "x": 200,
+      "y": 276,
+      "zOrder": 2,
+      "labelTr": "Kanguru Kesesi",
+      "labelEn": "Pouch Friend"
+    },
+    "neck": {
+      "x": 200,
+      "y": 210,
+      "zOrder": 3,
+      "labelTr": "Boyun",
+      "labelEn": "Neck"
+    },
+    "head": {
+      "x": 200,
+      "y": 118,
+      "zOrder": 4,
+      "labelTr": "Baş / Şapka",
+      "labelEn": "Head"
+    },
+    "hand": {
+      "x": 136,
+      "y": 246,
+      "zOrder": 5,
+      "labelTr": "El / Eşya",
+      "labelEn": "Hand Prop"
+    }
+  },
+  "livingMicroAnimations": [
+    "breathe",
+    "ear_wiggle",
+    "blink",
+    "calm_aura",
+    "prefers_reduced_motion"
+  ],
+  "modules": [
+    "bobo-library.js",
+    "bobo-accessories.js"
+  ],
+  "files": [
+    {
+      "fileName": "svg/bobo-idle_wave.svg",
+      "assetSlot": "bobo.idle_wave",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 86
+      },
+      "labelTr": "El Sallıyor",
+      "labelEn": "Waving Hello",
+      "hook": "zaman.js · Ana karşılama",
+      "hotspots": [
+        {
+          "id": "head",
+          "xPercent": 50,
+          "yPercent": 30,
+          "wordEn": "head",
+          "wordTr": "baş"
+        },
+        {
+          "id": "ears",
+          "xPercent": 36,
+          "yPercent": 26,
+          "wordEn": "ears",
+          "wordTr": "kulaklar"
+        },
+        {
+          "id": "pouch",
+          "xPercent": 50,
+          "yPercent": 71,
+          "wordEn": "pouch",
+          "wordTr": "kese"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/bobo-happy_jump.svg",
+      "assetSlot": "bobo.happy_jump",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 82
+      },
+      "labelTr": "Neşeyle Zıplıyor",
+      "labelEn": "Happy Jump",
+      "hook": "canlan.js · Doğru cevap sevinci",
+      "hotspots": [
+        {
+          "id": "head",
+          "xPercent": 50,
+          "yPercent": 30,
+          "wordEn": "head",
+          "wordTr": "baş"
+        },
+        {
+          "id": "ears",
+          "xPercent": 36,
+          "yPercent": 26,
+          "wordEn": "ears",
+          "wordTr": "kulaklar"
+        },
+        {
+          "id": "pouch",
+          "xPercent": 50,
+          "yPercent": 71,
+          "wordEn": "pouch",
+          "wordTr": "kese"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/bobo-curious_peek.svg",
+      "assetSlot": "bobo.curious_peek",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 88
+      },
+      "labelTr": "Merakla Bakıyor",
+      "labelEn": "Curious Peek",
+      "hook": "sir.js · Gizli sürpriz arama",
+      "hotspots": [
+        {
+          "id": "head",
+          "xPercent": 50,
+          "yPercent": 30,
+          "wordEn": "head",
+          "wordTr": "baş"
+        },
+        {
+          "id": "ears",
+          "xPercent": 36,
+          "yPercent": 26,
+          "wordEn": "ears",
+          "wordTr": "kulaklar"
+        },
+        {
+          "id": "pouch",
+          "xPercent": 50,
+          "yPercent": 71,
+          "wordEn": "pouch",
+          "wordTr": "kese"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/bobo-proud_clap.svg",
+      "assetSlot": "bobo.proud_clap",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 88
+      },
+      "labelTr": "Gururla Alkışlıyor",
+      "labelEn": "Proud Clap",
+      "hook": "bobo-bak.js · Boyama bitince",
+      "hotspots": [
+        {
+          "id": "head",
+          "xPercent": 50,
+          "yPercent": 30,
+          "wordEn": "head",
+          "wordTr": "baş"
+        },
+        {
+          "id": "ears",
+          "xPercent": 36,
+          "yPercent": 26,
+          "wordEn": "ears",
+          "wordTr": "kulaklar"
+        },
+        {
+          "id": "pouch",
+          "xPercent": 50,
+          "yPercent": 71,
+          "wordEn": "pouch",
+          "wordTr": "kese"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/bobo-thinking.svg",
+      "assetSlot": "bobo.thinking",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 88
+      },
+      "labelTr": "Düşünüyor",
+      "labelEn": "Thinking",
+      "hook": "Masal karar seçimi ekranı",
+      "hotspots": [
+        {
+          "id": "head",
+          "xPercent": 50,
+          "yPercent": 30,
+          "wordEn": "head",
+          "wordTr": "baş"
+        },
+        {
+          "id": "ears",
+          "xPercent": 36,
+          "yPercent": 26,
+          "wordEn": "ears",
+          "wordTr": "kulaklar"
+        },
+        {
+          "id": "pouch",
+          "xPercent": 50,
+          "yPercent": 71,
+          "wordEn": "pouch",
+          "wordTr": "kese"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/bobo-surprised.svg",
+      "assetSlot": "bobo.surprised",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 86
+      },
+      "labelTr": "Şaşkınlık",
+      "labelEn": "Surprised",
+      "hook": "Renk karışımı mucizesi",
+      "hotspots": [
+        {
+          "id": "head",
+          "xPercent": 50,
+          "yPercent": 30,
+          "wordEn": "head",
+          "wordTr": "baş"
+        },
+        {
+          "id": "ears",
+          "xPercent": 36,
+          "yPercent": 26,
+          "wordEn": "ears",
+          "wordTr": "kulaklar"
+        },
+        {
+          "id": "pouch",
+          "xPercent": 50,
+          "yPercent": 71,
+          "wordEn": "pouch",
+          "wordTr": "kese"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/bobo-gentle_help.svg",
+      "assetSlot": "bobo.gentle_help",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 88
+      },
+      "labelTr": "Nazikçe Yardım",
+      "labelEn": "Gentle Help",
+      "hook": "nazik.js · Şefkatli ipucu",
+      "hotspots": [
+        {
+          "id": "head",
+          "xPercent": 50,
+          "yPercent": 30,
+          "wordEn": "head",
+          "wordTr": "baş"
+        },
+        {
+          "id": "ears",
+          "xPercent": 36,
+          "yPercent": 26,
+          "wordEn": "ears",
+          "wordTr": "kulaklar"
+        },
+        {
+          "id": "pouch",
+          "xPercent": 50,
+          "yPercent": 71,
+          "wordEn": "pouch",
+          "wordTr": "kese"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/bobo-celebrate_dance.svg",
+      "assetSlot": "bobo.celebrate_dance",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 86
+      },
+      "labelTr": "Kutlama Dansı",
+      "labelEn": "Celebrate Dance",
+      "hook": "agac.js & gorev.js · Ödül kutlaması",
+      "hotspots": [
+        {
+          "id": "head",
+          "xPercent": 50,
+          "yPercent": 30,
+          "wordEn": "head",
+          "wordTr": "baş"
+        },
+        {
+          "id": "ears",
+          "xPercent": 36,
+          "yPercent": 26,
+          "wordEn": "ears",
+          "wordTr": "kulaklar"
+        },
+        {
+          "id": "pouch",
+          "xPercent": 50,
+          "yPercent": 71,
+          "wordEn": "pouch",
+          "wordTr": "kese"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/bobo-breathing_calm.svg",
+      "assetSlot": "bobo.breathing_calm",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 88
+      },
+      "labelTr": "Huzurla Nefes",
+      "labelEn": "Calm Breathing",
+      "hook": "Nefes Balonu · Sakinleşme",
+      "hotspots": [
+        {
+          "id": "head",
+          "xPercent": 50,
+          "yPercent": 30,
+          "wordEn": "head",
+          "wordTr": "baş"
+        },
+        {
+          "id": "ears",
+          "xPercent": 36,
+          "yPercent": 26,
+          "wordEn": "ears",
+          "wordTr": "kulaklar"
+        },
+        {
+          "id": "pouch",
+          "xPercent": 50,
+          "yPercent": 71,
+          "wordEn": "pouch",
+          "wordTr": "kese"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/bobo-pajama_ready.svg",
+      "assetSlot": "bobo.pajama_ready",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 88
+      },
+      "labelTr": "Pijamalı Hazır",
+      "labelEn": "Pajama Ready",
+      "hook": "bedtime-ritual.js · Uyku 1–2. adım",
+      "hotspots": [
+        {
+          "id": "head",
+          "xPercent": 50,
+          "yPercent": 30,
+          "wordEn": "head",
+          "wordTr": "baş"
+        },
+        {
+          "id": "ears",
+          "xPercent": 36,
+          "yPercent": 26,
+          "wordEn": "ears",
+          "wordTr": "kulaklar"
+        },
+        {
+          "id": "pouch",
+          "xPercent": 50,
+          "yPercent": 71,
+          "wordEn": "pouch",
+          "wordTr": "kese"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/bobo-sleepy_yawn.svg",
+      "assetSlot": "bobo.sleepy_yawn",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 88
+      },
+      "labelTr": "Uykulu Esneme",
+      "labelEn": "Sleepy Yawn",
+      "hook": "sure.js · Oyun güneşi batarken",
+      "hotspots": [
+        {
+          "id": "head",
+          "xPercent": 50,
+          "yPercent": 30,
+          "wordEn": "head",
+          "wordTr": "baş"
+        },
+        {
+          "id": "ears",
+          "xPercent": 36,
+          "yPercent": 26,
+          "wordEn": "ears",
+          "wordTr": "kulaklar"
+        },
+        {
+          "id": "pouch",
+          "xPercent": 50,
+          "yPercent": 71,
+          "wordEn": "pouch",
+          "wordTr": "kese"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/bobo-sleeping_blanket.svg",
+      "assetSlot": "bobo.sleeping_blanket",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 84
+      },
+      "labelTr": "Yorganda Uyuyor",
+      "labelEn": "Sleeping Under Quilt",
+      "hook": "sure.js · Ağlatmayan kapanış",
+      "hotspots": [
+        {
+          "id": "head",
+          "xPercent": 50,
+          "yPercent": 30,
+          "wordEn": "head",
+          "wordTr": "baş"
+        },
+        {
+          "id": "ears",
+          "xPercent": 36,
+          "yPercent": 26,
+          "wordEn": "ears",
+          "wordTr": "kulaklar"
+        },
+        {
+          "id": "pouch",
+          "xPercent": 50,
+          "yPercent": 71,
+          "wordEn": "pouch",
+          "wordTr": "kese"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/acc-artist_beret.svg",
+      "assetSlot": "wardrobe.head.artist_beret",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "slot": "head",
+      "anchor": {
+        "x": 200,
+        "y": 118,
+        "zOrder": 4,
+        "labelTr": "Baş / Şapka",
+        "labelEn": "Head"
+      },
+      "labelTr": "Ressam Beresi",
+      "labelEn": "Artist Beret",
+      "hotspots": [
+        {
+          "id": "artist_beret",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "beret",
+          "wordTr": "bere"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/acc-flower_crown.svg",
+      "assetSlot": "wardrobe.head.flower_crown",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "slot": "head",
+      "anchor": {
+        "x": 200,
+        "y": 118,
+        "zOrder": 4,
+        "labelTr": "Baş / Şapka",
+        "labelEn": "Head"
+      },
+      "labelTr": "Çiçekli Taç",
+      "labelEn": "Wildflower Crown",
+      "hotspots": [
+        {
+          "id": "flower_crown",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "flower crown",
+          "wordTr": "çiçekli taç"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/acc-astronaut_helmet.svg",
+      "assetSlot": "wardrobe.head.astronaut_helmet",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "slot": "head",
+      "anchor": {
+        "x": 200,
+        "y": 118,
+        "zOrder": 4,
+        "labelTr": "Baş / Şapka",
+        "labelEn": "Head"
+      },
+      "labelTr": "Astronot Kaskı",
+      "labelEn": "Space Helmet",
+      "hotspots": [
+        {
+          "id": "astronaut_helmet",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "space helmet",
+          "wordTr": "astronot kaskı"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/acc-sleep_cap.svg",
+      "assetSlot": "wardrobe.head.sleep_cap",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "slot": "head",
+      "anchor": {
+        "x": 200,
+        "y": 118,
+        "zOrder": 4,
+        "labelTr": "Baş / Şapka",
+        "labelEn": "Head"
+      },
+      "labelTr": "Uyku Başlığı",
+      "labelEn": "Sleep Cap",
+      "hotspots": [
+        {
+          "id": "sleep_cap",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "sleep cap",
+          "wordTr": "uyku başlığı"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/acc-sage_scarf.svg",
+      "assetSlot": "wardrobe.neck.sage_scarf",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "slot": "neck",
+      "anchor": {
+        "x": 200,
+        "y": 210,
+        "zOrder": 3,
+        "labelTr": "Boyun",
+        "labelEn": "Neck"
+      },
+      "labelTr": "Adaçayı Fular",
+      "labelEn": "Sage Scarf",
+      "hotspots": [
+        {
+          "id": "sage_scarf",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "scarf",
+          "wordTr": "fular"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/acc-star_collar.svg",
+      "assetSlot": "wardrobe.neck.star_collar",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "slot": "neck",
+      "anchor": {
+        "x": 200,
+        "y": 210,
+        "zOrder": 3,
+        "labelTr": "Boyun",
+        "labelEn": "Neck"
+      },
+      "labelTr": "Yıldızlı Yaka",
+      "labelEn": "Star Collar",
+      "hotspots": [
+        {
+          "id": "star_collar",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "star collar",
+          "wordTr": "yıldızlı yaka"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/acc-painter_apron.svg",
+      "assetSlot": "wardrobe.outfit.painter_apron",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "slot": "outfit",
+      "anchor": {
+        "x": 200,
+        "y": 255,
+        "zOrder": 1,
+        "labelTr": "Kıyafet",
+        "labelEn": "Outfit"
+      },
+      "labelTr": "Ressam Önlüğü",
+      "labelEn": "Painter Apron",
+      "hotspots": [
+        {
+          "id": "painter_apron",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "apron",
+          "wordTr": "önlük"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/acc-hero_cape.svg",
+      "assetSlot": "wardrobe.outfit.hero_cape",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "slot": "outfit",
+      "anchor": {
+        "x": 200,
+        "y": 255,
+        "zOrder": 1,
+        "labelTr": "Kıyafet",
+        "labelEn": "Outfit"
+      },
+      "labelTr": "İyilik Pelerini",
+      "labelEn": "Kindness Cape",
+      "hotspots": [
+        {
+          "id": "hero_cape",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "cape",
+          "wordTr": "pelerin"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/acc-wooden_paintbrush.svg",
+      "assetSlot": "wardrobe.hand.wooden_paintbrush",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "slot": "hand",
+      "anchor": {
+        "x": 136,
+        "y": 246,
+        "zOrder": 5,
+        "labelTr": "El / Eşya",
+        "labelEn": "Hand Prop"
+      },
+      "labelTr": "Tahta Boya Fırçası",
+      "labelEn": "Paintbrush",
+      "hotspots": [
+        {
+          "id": "wooden_paintbrush",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "paintbrush",
+          "wordTr": "boya fırçası"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/acc-star_pillow.svg",
+      "assetSlot": "wardrobe.hand.star_pillow",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "slot": "hand",
+      "anchor": {
+        "x": 136,
+        "y": 246,
+        "zOrder": 5,
+        "labelTr": "El / Eşya",
+        "labelEn": "Hand Prop"
+      },
+      "labelTr": "Yıldız Uyku Yastığı",
+      "labelEn": "Star Pillow",
+      "hotspots": [
+        {
+          "id": "star_pillow",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "star pillow",
+          "wordTr": "yıldız yastık"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/acc-pouch_crayon.svg",
+      "assetSlot": "wardrobe.pouch.crayon_set",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "slot": "pouch",
+      "anchor": {
+        "x": 200,
+        "y": 276,
+        "zOrder": 2,
+        "labelTr": "Kanguru Kesesi",
+        "labelEn": "Pouch Friend"
+      },
+      "labelTr": "Keseden Bakan Boya Kalemi",
+      "labelEn": "Pocket Crayon",
+      "hotspots": [
+        {
+          "id": "pouch_crayon",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "crayon",
+          "wordTr": "boya kalemi"
+        }
+      ]
+    },
+    {
+      "fileName": "svg/acc-pouch_star_buddy.svg",
+      "assetSlot": "wardrobe.pouch.star_buddy",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "slot": "pouch",
+      "anchor": {
+        "x": 200,
+        "y": 276,
+        "zOrder": 2,
+        "labelTr": "Kanguru Kesesi",
+        "labelEn": "Pouch Friend"
+      },
+      "labelTr": "Kese Dostu Minik Yıldız",
+      "labelEn": "Pocket Star Buddy",
+      "hotspots": [
+        {
+          "id": "pouch_star_buddy",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "little star",
+          "wordTr": "minik yıldız"
+        }
+      ]
+    }
+  ],
+  "claudeIntegrationNote": "Paket 01 bobo-library.js ve svg/bobo-*.svg varlıklarını zaman.js, sure.js, canlan.js, bobo-bak.js, nazik.js, agac.js, sir.js ve Terzi & Kuaför (5 ankraj slotu: outfit, pouch, neck, head, hand) ekranlarına bağla."
+}

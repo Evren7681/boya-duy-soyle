@@ -42,7 +42,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
   // a) boş dizin: hiçbir yerde stüdyo sarmalı yok, Bobo koddaki çizim
   let p=await page(null);
   if(await p.locator('[data-vk-host],[data-vk]').count())fail('boş dizinde stüdyo görseli çıktı');
-  if(!/bobo-accessory-slot/.test(await p.evaluate(()=>__t.boboHtml('idle_wave'))))fail('boş dizinde Bobo koddaki çizim değil');
+  if(!/bobo-accessory-slot|data-bobo-pose="idle_wave"/.test(await p.evaluate(()=>__t.boboHtml('idle_wave'))))fail('boş dizinde Bobo koddaki çizim değil');
   await p.evaluate(id=>__t.openPtale(id),await taleFor(p,'sunny_meadow'));await p.waitForTimeout(300);
   if(await p.locator('#ptStage svg[data-studio]').count())fail('boş dizinde masal stüdyo sahnesi kullandı');await p.close();
   // b) dolu dizin: tüm Bobo pozları + bir sahne; bir sahnenin dosyası eksik (bozuk)
@@ -61,6 +61,6 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
   if(!(await p.locator('#ptStage svg[data-story-scene="whispering_forest"]').count()))fail('yedek sahne çizilmedi');
   // bozuk Bobo: sarmal koddaki Bobo ile değişir
   await p.evaluate(()=>{window.BDS_STUDIO.items['bobo/surprised']={u:'studio/bobo/yok.00000000.webp',w:640,h:640,t:'webp'};const d=document.createElement('div');d.id='vkT';d.innerHTML=__t.boboHtml('surprised');document.body.appendChild(d)});
-  await p.waitForTimeout(800);if(!(await p.evaluate(()=>{const d=document.getElementById('vkT');return !!d.querySelector('#bobo-accessory-slot')&&!d.querySelector('[data-vk-host]')})))fail('bozuk Bobo pozu yedeğe geçmedi');
+  await p.waitForTimeout(800);if(!(await p.evaluate(()=>{const d=document.getElementById('vkT');return !!d.querySelector('#bobo-accessory-slot,svg[data-bobo-pose]')&&!d.querySelector('[data-vk-host]')})))fail('bozuk Bobo pozu yedeğe geçmedi');
   await p.close();await b.close();srv.stop&&srv.stop();fs.rmSync(T,{recursive:true,force:true});
   if(errs.length){console.error('BAŞARISIZ varlik:\n - '+errs.join('\n - '));process.exit(1)}console.log('varlik: tamam')})().catch(e=>{console.error(e);process.exit(1)});

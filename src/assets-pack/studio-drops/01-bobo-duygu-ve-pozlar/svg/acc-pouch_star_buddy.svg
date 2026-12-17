@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" data-accessory="pouch_star_buddy" data-slot="pouch" role="img" aria-label="Kese Dostu Minik Yıldız">
+    
+    <defs>
+      <linearGradient id="acc_pouch_star_buddy_fur" x1="18%" y1="5%" x2="85%" y2="95%">
+        <stop offset="0%" stop-color="#EAA96B"/><stop offset="52%" stop-color="#D98B4C"/><stop offset="100%" stop-color="#C17138"/>
+      </linearGradient>
+      <linearGradient id="acc_pouch_star_buddy_fur_ear" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ECA96C"/><stop offset="100%" stop-color="#CC7B3F"/>
+      </linearGradient>
+      <linearGradient id="acc_pouch_star_buddy_cream" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFF9EC"/><stop offset="100%" stop-color="#F6E2C0"/>
+      </linearGradient>
+      <linearGradient id="acc_pouch_star_buddy_coral" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#EB8E74"/><stop offset="100%" stop-color="#D4694D"/>
+      </linearGradient>
+      <linearGradient id="acc_pouch_star_buddy_sage" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#96C5AE"/><stop offset="100%" stop-color="#6F9F87"/>
+      </linearGradient>
+      <linearGradient id="acc_pouch_star_buddy_sky" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#89BCD4"/><stop offset="100%" stop-color="#5B92AD"/>
+      </linearGradient>
+      <linearGradient id="acc_pouch_star_buddy_honey" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#F9DFAA"/><stop offset="100%" stop-color="#EBC075"/>
+      </linearGradient>
+      <linearGradient id="acc_pouch_star_buddy_lavender" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#CBB8E8"/><stop offset="100%" stop-color="#A68DC9"/>
+      </linearGradient>
+      <radialGradient id="acc_pouch_star_buddy_breath_aura" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#81B29A" stop-opacity="0.34"/>
+        <stop offset="65%" stop-color="#B8A1D9" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#B8A1D9" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="acc_pouch_star_buddy_shadow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#81B29A" stop-opacity="0.32"/>
+        <stop offset="100%" stop-color="#81B29A" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="acc_pouch_star_buddy_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" result="noise"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.045 0" in="noise" result="softNoise"/>
+        <feComposite in="softNoise" in2="SourceGraphic" operator="atop" result="textured"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="textured"/></feMerge>
+      </filter>
+    </defs>
+    <g filter="url(#acc_pouch_star_buddy_paper)" transform="translate(100, 108) scale(1.05)">
+      <g transform="translate(0, -14)">
+        <path d="M0 -28 L8 -10 L27 -8 L12 5 L17 24 L0 14 L-17 24 L-12 5 L-27 -8 L-8 -10 Z"
+          fill="url(#acc_pouch_star_buddy_honey)" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+        <circle cx="-6" cy="-2" r="2.6" fill="#3D322C"/>
+        <circle cx="6" cy="-2" r="2.6" fill="#3D322C"/>
+        <path d="M-4 6 Q0 10 4 6" fill="none" stroke="#3D322C" stroke-width="2.6" stroke-linecap="round"/>
+      </g></g>
+  </svg>

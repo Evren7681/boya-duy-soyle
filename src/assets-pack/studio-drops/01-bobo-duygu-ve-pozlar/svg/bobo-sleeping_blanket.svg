@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" data-bobo-pose="sleeping_blanket" role="img" aria-label="Bobo — Yorganda Uyuyor">
+      
+    <defs>
+      <linearGradient id="p01_sleeping_blanket_sleeping_blanket_fur" x1="18%" y1="5%" x2="85%" y2="95%">
+        <stop offset="0%" stop-color="#EAA96B"/><stop offset="52%" stop-color="#D98B4C"/><stop offset="100%" stop-color="#C17138"/>
+      </linearGradient>
+      <linearGradient id="p01_sleeping_blanket_sleeping_blanket_fur_ear" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ECA96C"/><stop offset="100%" stop-color="#CC7B3F"/>
+      </linearGradient>
+      <linearGradient id="p01_sleeping_blanket_sleeping_blanket_cream" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFF9EC"/><stop offset="100%" stop-color="#F6E2C0"/>
+      </linearGradient>
+      <linearGradient id="p01_sleeping_blanket_sleeping_blanket_coral" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#EB8E74"/><stop offset="100%" stop-color="#D4694D"/>
+      </linearGradient>
+      <linearGradient id="p01_sleeping_blanket_sleeping_blanket_sage" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#96C5AE"/><stop offset="100%" stop-color="#6F9F87"/>
+      </linearGradient>
+      <linearGradient id="p01_sleeping_blanket_sleeping_blanket_sky" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#89BCD4"/><stop offset="100%" stop-color="#5B92AD"/>
+      </linearGradient>
+      <linearGradient id="p01_sleeping_blanket_sleeping_blanket_honey" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#F9DFAA"/><stop offset="100%" stop-color="#EBC075"/>
+      </linearGradient>
+      <linearGradient id="p01_sleeping_blanket_sleeping_blanket_lavender" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#CBB8E8"/><stop offset="100%" stop-color="#A68DC9"/>
+      </linearGradient>
+      <radialGradient id="p01_sleeping_blanket_sleeping_blanket_breath_aura" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#81B29A" stop-opacity="0.34"/>
+        <stop offset="65%" stop-color="#B8A1D9" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#B8A1D9" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="p01_sleeping_blanket_sleeping_blanket_shadow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#7C679E" stop-opacity="0.32"/>
+        <stop offset="100%" stop-color="#7C679E" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="p01_sleeping_blanket_sleeping_blanket_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" result="noise"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.045 0" in="noise" result="softNoise"/>
+        <feComposite in="softNoise" in2="SourceGraphic" operator="atop" result="textured"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="textured"/></feMerge>
+      </filter>
+    </defs><style>
+    .p01_sleeping_blanket_sleeping_blanket_breathe{transform-origin:200px 280px;animation:p01_sleeping_blanket_sleeping_blanket_kb 3.6s ease-in-out infinite}
+    .p01_sleeping_blanket_sleeping_blanket_ear_l{transform-origin:158px 118px;animation:p01_sleeping_blanket_sleeping_blanket_kel 5.6s ease-in-out infinite}
+    .p01_sleeping_blanket_sleeping_blanket_ear_r{transform-origin:242px 118px;animation:p01_sleeping_blanket_sleeping_blanket_ker 6.1s ease-in-out infinite}
+    .p01_sleeping_blanket_sleeping_blanket_blink{transform-origin:200px 154px;animation:p01_sleeping_blanket_sleeping_blanket_kbl 4.8s ease-in-out infinite}
+    .p01_sleeping_blanket_sleeping_blanket_aura{transform-origin:200px 230px;animation:p01_sleeping_blanket_sleeping_blanket_ka 5.2s ease-in-out infinite}
+    .p01_sleeping_blanket_sleeping_blanket_float{animation:p01_sleeping_blanket_sleeping_blanket_kf 2.6s ease-in-out infinite}
+    @keyframes p01_sleeping_blanket_sleeping_blanket_kb{0%,100%{transform:scale(1,1)}50%{transform:scale(1.016,1.016)}}
+    @keyframes p01_sleeping_blanket_sleeping_blanket_kel{0%,86%,100%{transform:rotate(0deg)}92%{transform:rotate(-5deg)}}
+    @keyframes p01_sleeping_blanket_sleeping_blanket_ker{0%,82%,100%{transform:rotate(0deg)}88%{transform:rotate(5deg)}}
+    @keyframes p01_sleeping_blanket_sleeping_blanket_kbl{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+    @keyframes p01_sleeping_blanket_sleeping_blanket_ka{0%,100%{transform:scale(.88);opacity:.45}50%{transform:scale(1.12);opacity:.92}}
+    @keyframes p01_sleeping_blanket_sleeping_blanket_kf{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    @media(prefers-reduced-motion:reduce){.p01_sleeping_blanket_sleeping_blanket_breathe,.p01_sleeping_blanket_sleeping_blanket_ear_l,.p01_sleeping_blanket_sleeping_blanket_ear_r,.p01_sleeping_blanket_sleeping_blanket_blink,.p01_sleeping_blanket_sleeping_blanket_aura,.p01_sleeping_blanket_sleeping_blanket_float{animation:none!important}}
+  </style>
+      <g filter="url(#p01_sleeping_blanket_sleeping_blanket_paper)">
+    <ellipse cx="200" cy="340" rx="146" ry="22" fill="url(#p01_sleeping_blanket_sleeping_blanket_shadow)"/>
+    <path d="M74 256 C62 224 88 192 146 196 C188 198 202 226 192 266 C166 282 90 282 74 256 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="5.2" stroke-linejoin="round"/>
+    <g transform="translate(-52, 68) rotate(-18 200 156)">
+      <path d="M164 114 C140 66 116 62 126 108 C132 132 150 138 164 128 Z" fill="url(#p01_sleeping_blanket_sleeping_blanket_fur_ear)" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M156 112 C142 82 130 82 135 106 C138 120 148 124 156 118 Z" fill="url(#p01_sleeping_blanket_sleeping_blanket_cream)"/>
+      <path d="M236 114 C260 66 284 62 274 108 C268 132 250 138 236 128 Z" fill="url(#p01_sleeping_blanket_sleeping_blanket_fur_ear)" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M244 112 C258 82 270 82 265 106 C262 120 252 124 244 118 Z" fill="url(#p01_sleeping_blanket_sleeping_blanket_cream)"/>
+      <path d="M144 162 C142 122 168 102 200 102 C232 102 258 122 256 162 C254 196 230 212 200 212 C170 212 146 196 144 162 Z" fill="url(#p01_sleeping_blanket_sleeping_blanket_fur)" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+      <ellipse cx="200" cy="180" rx="26" ry="18" fill="url(#p01_sleeping_blanket_sleeping_blanket_cream)"/>
+      <ellipse cx="156" cy="174" rx="11" ry="7" fill="#E07A5F" opacity="0.32"/><ellipse cx="244" cy="174" rx="11" ry="7" fill="#E07A5F" opacity="0.32"/>
+      <path d="M164 156 Q174 164 184 156 M216 156 Q226 164 236 156" fill="none" stroke="#3D322C" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M191 171 C191 166 209 166 209 171 C209 176 204 179 200 179 C196 179 191 176 191 171 Z" fill="#3D322C"/>
+      <path d="M192 186 Q200 191 208 186" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+      <g data-slot="head" data-anchor="200,118" transform="translate(200, 118)">
+      <g transform="translate(4, -6)">
+        <path d="M-54 14 C-52 -24 -12 -46 32 -32 C62 -22 78 6 72 34 C58 26 54 14 48 8 C22 14 -24 18 -54 14 Z"
+          fill="url(#p01_sleeping_blanket_sleeping_blanket_lavender)" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M-56 10 C-24 2 22 2 52 10 C56 18 52 24 44 24 C16 18 -20 18 -48 24 C-56 24 -60 18 -56 10 Z"
+          fill="#FFFDF7" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+        <circle cx="72" cy="40" r="13" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.5"/>
+      </g></g>
+    </g>
+    <g class="p01_sleeping_blanket_sleeping_blanket_breathe">
+      <path d="M134 252 C194 226 286 232 324 274 C338 292 334 328 308 334 L124 334 C104 324 106 270 134 252 Z" fill="url(#p01_sleeping_blanket_sleeping_blanket_lavender)" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M132 254 C156 262 174 288 170 334 L134 334 C112 326 112 278 132 254 Z" fill="url(#p01_sleeping_blanket_sleeping_blanket_sage)" stroke="#3D322C" stroke-width="4.8" stroke-linejoin="round"/>
+      <path d="M242 268 L248 280 L262 282 L252 291 L254 305 L242 298 L230 305 L232 291 L222 282 L236 280 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+      <g data-slot="pouch" data-anchor="200,276" transform="translate(206, 260) scale(0.75)"></g>
+    </g>
+    <g class="p01_sleeping_blanket_sleeping_blanket_float">
+      <path d="M266 150 L270 160 L280 161 L272 168 L274 178 L266 173 L258 178 L260 168 L252 161 L262 160 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M302 118 L305 125 L312 126 L307 131 L308 138 L302 134 L296 138 L297 131 L292 126 L299 125 Z" fill="#B8A1D9" stroke="#3D322C" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+    <g data-slot="outfit" data-anchor="200,255" transform="translate(200, 255)"></g>
+    <g data-slot="neck" data-anchor="200,210" transform="translate(200, 210)"></g>
+    <g data-slot="hand" data-anchor="136,246" transform="translate(136, 246)"></g></g>
+    </svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" data-accessory="wooden_paintbrush" data-slot="hand" role="img" aria-label="Tahta Boya Fırçası">
+    
+    <defs>
+      <linearGradient id="acc_wooden_paintbrush_fur" x1="18%" y1="5%" x2="85%" y2="95%">
+        <stop offset="0%" stop-color="#EAA96B"/><stop offset="52%" stop-color="#D98B4C"/><stop offset="100%" stop-color="#C17138"/>
+      </linearGradient>
+      <linearGradient id="acc_wooden_paintbrush_fur_ear" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ECA96C"/><stop offset="100%" stop-color="#CC7B3F"/>
+      </linearGradient>
+      <linearGradient id="acc_wooden_paintbrush_cream" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFF9EC"/><stop offset="100%" stop-color="#F6E2C0"/>
+      </linearGradient>
+      <linearGradient id="acc_wooden_paintbrush_coral" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#EB8E74"/><stop offset="100%" stop-color="#D4694D"/>
+      </linearGradient>
+      <linearGradient id="acc_wooden_paintbrush_sage" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#96C5AE"/><stop offset="100%" stop-color="#6F9F87"/>
+      </linearGradient>
+      <linearGradient id="acc_wooden_paintbrush_sky" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#89BCD4"/><stop offset="100%" stop-color="#5B92AD"/>
+      </linearGradient>
+      <linearGradient id="acc_wooden_paintbrush_honey" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#F9DFAA"/><stop offset="100%" stop-color="#EBC075"/>
+      </linearGradient>
+      <linearGradient id="acc_wooden_paintbrush_lavender" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#CBB8E8"/><stop offset="100%" stop-color="#A68DC9"/>
+      </linearGradient>
+      <radialGradient id="acc_wooden_paintbrush_breath_aura" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#81B29A" stop-opacity="0.34"/>
+        <stop offset="65%" stop-color="#B8A1D9" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#B8A1D9" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="acc_wooden_paintbrush_shadow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#81B29A" stop-opacity="0.32"/>
+        <stop offset="100%" stop-color="#81B29A" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="acc_wooden_paintbrush_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" result="noise"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.045 0" in="noise" result="softNoise"/>
+        <feComposite in="softNoise" in2="SourceGraphic" operator="atop" result="textured"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="textured"/></feMerge>
+      </filter>
+    </defs>
+    <g filter="url(#acc_wooden_paintbrush_paper)" transform="translate(100, 108) scale(1.05)">
+      <g transform="rotate(24)">
+        <path d="M-5 36 L-4 -18 L4 -18 L5 36 C3 42 -3 42 -5 36 Z"
+          fill="#C98A54" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+        <rect x="-5.5" y="-28" width="11" height="12" rx="2" fill="#D9D3C7" stroke="#3D322C" stroke-width="3.6"/>
+        <path d="M-7 -28 C-12 -44 -2 -58 2 -64 C10 -52 14 -38 7 -28 Z"
+          fill="#F2CC8F" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M-2 -56 C2 -60 6 -56 7 -46 C3 -44 -3 -46 -2 -56 Z" fill="#E07A5F"/>
+      </g></g>
+  </svg>

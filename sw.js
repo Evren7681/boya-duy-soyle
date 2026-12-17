@@ -4,7 +4,7 @@
 // Ses kayıtları (audio/*.mp3): önce önbellek, çünkü içerikleri değişmez.
 // Bu dosyada sürüm değiştirmeye gerek yok.
 const CACHE = 'bds';
-const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'studio-manifest.js', 'varlik.js', 'data.js', 'data2.js', 'data3.js', 'data4.js', 'chars.js','haklar.js','tiers.js','bobo-bak.js','bobo-life.js','kelime-dongu.js','yas-uyum.js','ses-efekt.js','boya-arac.js','canlan.js','nazik.js','ozet.js','zaman.js','damga.js','sir.js','sure.js','yol.js','renk-kopru.js','agac.js','gorev.js','sozluk.js','tahmin.js','terzi-kuafor.js','sihirli-garaj.js','paket.js','kitap.js','platform.js',
+const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'studio-manifest.js', 'varlik.js', 'data.js', 'data2.js', 'data3.js', 'data4.js', 'chars.js','haklar.js','tiers.js','bobo-bak.js','bobo-life.js','kelime-dongu.js','yas-uyum.js','ses-efekt.js','boya-arac.js','canlan.js','nazik.js','ozet.js','zaman.js','damga.js','sir.js','sure.js','yol.js','renk-kopru.js','agac.js','gorev.js','sozluk.js','tahmin.js','terzi-kuafor.js','sihirli-garaj.js','paket.js','bobo-pack01.js','kitap.js','platform.js',
   'audio/index.json', 'config.js', 'privacy.html', 'fonts/fredoka-latin.woff2', 'fonts/fredoka-latin-ext.woff2',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
