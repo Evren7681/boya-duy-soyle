@@ -15,7 +15,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   {const p=await page();await p.goto(U);await W(p,400);
     if(!await p.isVisible('#wIntro'))fail('karşılamada tanıtım kartları yok');
     const n=await p.$$eval('#wIntro .in-c',x=>x.length);if(n!==3)fail('tanıtım kartı sayısı '+n);
-    const tx=await p.textContent('#wIntro');for(const k of ['kahraman','Bobo\'yu Uyut','Akşam Sofrası'])if(!tx.includes(k))fail('tanıtımda yok: '+k);
+    // ilk 15 saniye: güven vaadi (reklam yok, takip yok, sakin oyun); ürün kartları panelde "Neler farklı?"da
+    const tx=await p.textContent('#wIntro');for(const k of ['Reklam yok','Takip yok','Sakin oyun'])if(!tx.includes(k))fail('tanıtımda yok: '+k);
     // Hemen Başla görünür ve tanıtımın üstünde kalır, tıklanabilir
     const g=await p.$eval('#wGuest',e=>{const r=e.getBoundingClientRect(),i=document.getElementById('wIntro').getBoundingClientRect();return {top:r.top,bot:r.bottom,it:i.top,vis:r.bottom<=innerHeight}});
     if(!g.vis)fail('Hemen Başla ilk ekranda görünmüyor');if(g.bot>g.it+1)fail('tanıtım Hemen Başla\'nın üstünde/örtüyor');
@@ -30,7 +31,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     // ebeveyn panelinden yeniden: "Neler farklı?"
     await p.evaluate(()=>__t.show('parent'));await W(p,300);
     if(!await p.$('#pNewB'))fail('ebeveyn panelinde "Neler farklı?" yok');else{await p.evaluate(()=>document.getElementById('pNewB').click());await W(p,200);
-      if(await p.$$eval('#jrBox .in-c',x=>x.length)!==3)fail('"Neler farklı?" 3 kart açmadı');await p.click('#inOk');if(await p.isVisible('#jrDlg.on'))fail('Tamam diyaloğu kapatmadı')}
+      if(await p.$$eval('#jrBox .in-c',x=>x.length)!==3)fail('"Neler farklı?" 3 kart açmadı');{const t2=await p.textContent('#jrBox');for(const k of ['kahraman','Bobo\'yu Uyut','Akşam Sofrası'])if(!t2.includes(k))fail('"Neler farklı?"da yok: '+k)}await p.click('#inOk');if(await p.isVisible('#jrDlg.on'))fail('Tamam diyaloğu kapatmadı')}
     // 6 yaş: liste açık başlar
     await p.evaluate(()=>__t.show('games'));await W(p,300);
     if(!await p.isVisible('#gmFc'))fail('6 yaş: oyunlarda odak kartı yok');if(!await p.isVisible('#gmList [data-gm]'))fail('6 yaş: oyun listesi kapalı başladı');

@@ -21,8 +21,15 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   if(await p.locator('[data-tkh]').count()<4)fail('karakter seçimi eksik');
   await p.click('[data-tkh="hero"]');await W(p,200);
   if(!(await p.isVisible('#tkStage')))fail('kuaför sahnesi yok');
+  // bakım zinciri (bakim.js): Bobo aleti İngilizce ister, çocuk bulur; 6 yaşta 4 seçenek, yanlış alet adımı ilerletmez
+  const cur=()=>p.evaluate(()=>window.Bakim.HAIR[__t.TK.L.hair.step].id);
+  if(await p.locator('#tkBody [data-tkt]').count()!==4)fail('6 yaşta 4 kuaför aleti yok');
+  {const wrong=await p.evaluate(()=>[...document.querySelectorAll('#tkBody [data-tkt]')].map(b=>b.dataset.tkt).find(k=>k!=='shampoo'));await p.click(`[data-tkt="${wrong}"]`);await W(p,150);
+   if(await p.evaluate(()=>__t.TK.key))fail('yanlış alet seçildi sayıldı');}
+  await rub(p,6);if(await p.evaluate(()=>__t.TK.L.hair.foam)>0)fail('alet bulunmadan ovalama köpürttü');
+  await p.click(`[data-tkt="${await cur()}"]`);await W(p,150);
   await rub(p,12);if(await p.evaluate(()=>__t.TK.L.hair.foam)<1)fail('şampuan köpüğü oluşmadı');
-  for(let k=0;k<5&&await p.evaluate(()=>__t.TK.L.hair.step<4);k++){await rub(p,40);await W(p,150)}
+  for(let k=0;k<8&&await p.evaluate(()=>__t.TK.L.hair.step<4);k++){if(!(await p.evaluate(()=>__t.TK.key)))await p.click(`[data-tkt="${await cur()}"]`);await W(p,100);await rub(p,40);await W(p,150)}
   if(await p.evaluate(()=>__t.TK.L.hair.step)!==4)fail('kuaför adımları tamamlanmadı');
   const len0=await p.evaluate(()=>__t.TK.L.hair.len);await p.click('[data-tkl="1"]');if(await p.evaluate(()=>__t.TK.L.hair.len)!==len0+1)fail('saç uzamadı');
   await p.click('[data-tkst="pink"]');if(!(await p.evaluate(()=>__t.TK.L.hair.streaks.length)))fail('renkli tutam eklenmedi');
@@ -50,7 +57,9 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   p=await start(3);await p.evaluate(()=>__t.openTailor());await W(p,200);
   if(!(await p.evaluate(()=>document.documentElement.classList.contains('quiet'))))fail('3 yaşta sessiz düzen yok');
   await p.click('[data-tkh="bunny"]');await W(p,200);
-  for(let k=0;k<4;k++){await p.click('.tk-t.on',{force:true});await W(p,120)}
+  // 3–4 yaş: 2 seçenek; Bobo'nun istediği alete dokunmak adımı bitirir
+  if(await p.locator('#tkBody [data-tkt]').count()!==2)fail('3 yaşta 2 kuaför aleti yok');
+  for(let k=0;k<4;k++){const id=await p.evaluate(()=>window.Bakim.HAIR[__t.TK.L.hair.step].id);await p.click(`[data-tkt="${id}"]`,{force:true});await W(p,120)}
   if(await p.evaluate(()=>__t.TK.L.hair.step)!==4)fail('3 yaşta tek dokunuşla kuaför tamamlanmadı');
   await p.click('#tkToDress');await W(p,200);
   const sz=await p.$$eval('#tkBody button',x=>x.filter(e=>e.offsetParent).map(e=>{const r=e.getBoundingClientRect();return Math.min(r.width,r.height)}));

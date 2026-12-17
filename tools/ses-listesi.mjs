@@ -146,6 +146,15 @@ SRC = 'bobo';
   for (const sp of W.BDS_TOWN_MAP_CONFIG.TOWN_SECRET_SPOTS) both(sp.enReveal, sp.trReveal);
   for (const b of W.BDS_BRUSH_TEXTURES.BRUSH_TEXTURES) both(b.enName, b.trName);
   for (const it of W.BDS_TERRARIUM_CONFIG.TERRARIUM_CARE_ITEMS) both(it.enMessage, it.trMessage); }
+// Ortak bakım zinciri (bakim.js): kuaför aletleri; saç boyama cümleleri (palet renkleri)
+{ const c = { window: {} }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'bakim.js'), 'utf8'), c); const B = c.window.Bakim;
+  for (const t of B.HAIR) { both(t.ask.en, t.ask.tr); both(t.got.en, t.got.tr); add('en', t.en); add('tr', t.tr); } both(B.NOPE.en, B.NOPE.tr);
+  const PALx = (ctx.__o && ctx.__o.PAL) || [], C1 = x => String(x || '').charAt(0).toLocaleUpperCase('tr') + String(x || '').slice(1);
+  for (const k of PALx) if (k && k.en) { both(`${C1(k.en)}! Now tap the hair!`, `${C1(k.tr)}! Şimdi saça dokun!`); both(`${C1(k.en)} hair!`, `${C1(k.tr)} saç!`); } }
+// Mevsim boyaması (app.js SSN_PIC): "Let's paint a …!" ve "My …!"
+{ const m = app.match(/const SSN_PIC=(\{[^}]*\})/), PICx = (ctx.__o && ctx.__o.PICS) || [];
+  if (m) for (const id of Object.values(vm.runInNewContext('(' + m[1] + ')'))) { const p = PICx.find(x => x.id === id); if (!p) continue;
+    both(`Let's paint a ${p.en}!`.replace(/a ([aeiou])/i, 'an $1'), `Bir ${p.tr} boyayalım mı?`); both(`My ${p.en}!`, `Benim ${p.tr} resmim!`); } }
 // Stüdyo kod paketleri (studio-paketler.js): kasaba durakları ve sırları, masal sahnesi noktaları, pist, mevsim noktası; dostların cümleleri app.js'te
 { const c = { window: {}, console }; vm.createContext(c); try { vm.runInContext(fs.readFileSync(path.join(ROOT, 'studio-paketler.js'), 'utf8'), c); } catch (e) {}
   const W = c.window, cap1 = x => String(x || '').charAt(0).toLocaleUpperCase('tr') + String(x || '').slice(1), an = x => x.replace(/A ([aeiou])/i, 'An $1');
@@ -155,8 +164,8 @@ SRC = 'bobo';
   if (W.BDS_GARAGE_PACK05) for (const t of W.BDS_GARAGE_PACK05.TRACK_HOTSPOTS_5) both(`Look! The ${t.wordEn}!`, t.reactionTr);
   if (W.BDS_SEASONS_PACK07) for (const z of W.BDS_SEASONS_PACK07.SEASONS_5) if (z.hotspot) both(an(`Look! A ${z.hotspot.wordEn}!`), z.hotspot.reactionTr);
   if (W.BDS_BOBO_PACK01) for (const a of W.BDS_BOBO_PACK01.BOBO_ACCESSORIES_12) add('en', cap1(a.wordEn) + '!');
-  for (const name of ['FRIEND_LINES', 'FRIEND_SLEEP']) { const m = app.match(new RegExp(`const ${name}=(\\{[\\s\\S]*?\\}\\});|const ${name}=(\\{[^;]*\\});`)); if (!m) continue;
-    const o = vm.runInNewContext('(' + (m[1] || m[2]) + ')'); for (const v of Object.values(o)) for (const pr of (Array.isArray(v[0]) ? v : [v])) both(pr[0], pr[1]); } }
+  { const b = { window: {} }; vm.createContext(b); vm.runInContext(fs.readFileSync(path.join(ROOT, 'studio-baglar.js'), 'utf8'), b);
+    for (const o of [b.window.StudioBag.FRIEND_LINES, b.window.StudioBag.FRIEND_SLEEP]) for (const v of Object.values(o)) for (const pr of (Array.isArray(v[0]) ? v : [v])) both(pr[0], pr[1]); } }
 // Paket 3 + 4 (paket.js): etkileşimli masallar, uyku ritüeli, duygu pusulası, nefes balonu, karalama gökkuşağı
 { const c = { window: {}, console, document: { documentElement: { dataset: {} } } }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'paket.js'), 'utf8'), c);
   const W = c.window; SRC = 'bobo';

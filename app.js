@@ -1,6 +1,7 @@
 // Boya Duy Söyle - uygulama mantığı
 'use strict';
 {
+const {B01_OLD,B01_X,B01_SLEEP,TOWN02_LM,TOWN02_BOX,TOWN02_SEC,PK03_DAY,PK03_BED,TK04,TK04_P01,TK04_TEX,TK04_HAIR,GA05,GA05_W3,GA05_VB,TREE06_PTS,TREE06_SC,TREE06_CS,FRIEND_AT,FRIEND_LINES,FRIEND_SLEEP,TK_DYE_ORDER,TER_NIGHT}=window.StudioBag;
 // =============== yardımcılar ===============
 const $=id=>document.getElementById(id);
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
@@ -208,7 +209,7 @@ const NAVMAP={mtrace:'home',atelier:'home',values:'tales'};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(!b||b.classList.contains('on'))return;SFX.tap();if(b.dataset.sw==='mtrace'&&mz)mz=null;show(b.dataset.sw,{tab:1})});
 const KIDS=['tailor','garage','tell','terra','mtrace','dstory','guess','mystory','move','journey','games','home','path','unit','tales','tale','color','fun','atelier','draw','mix','lines','gallery','listen','song','story','album','hunt','duel','num','pix','dots','values','value','feel','calm','photo','ptale'];
 const SUB=['draw','mix','lines','gallery','song','story','num','pix','dots'];
-const RENDER={terra:()=>renderTerra(),mtrace:()=>renderMtrace(),settings:()=>{renderParent();renderSettings();renderRem()},path:()=>renderPath(),unit:()=>{if(!LS)show('path')},tales:()=>renderTales(),photo:()=>renderPhoto(),values:()=>renderValues(),feel:()=>renderFeel(),calm:()=>renderCalm(),narrate:()=>{narT=null;renderNarrate()},welcome:()=>renderWelcome(),stop:()=>renderStop(),talk:()=>renderTalk(),voice:()=>renderVoice(),home:()=>renderHome(),parent:()=>{renderParent();if(typeof pTab==='function')pTab('ozet')},album:()=>renderAlbum(),atelier:()=>renderAtelier(),listen:()=>renderListen(),gallery:()=>renderGallery(),mix:()=>renderMix(),who:()=>renderWho()};
+const RENDER={terra:()=>renderTerra(),mtrace:()=>renderMtrace(),settings:()=>{renderParent();renderSettings();renderRem();renderAile()},path:()=>renderPath(),unit:()=>{if(!LS)show('path')},tales:()=>renderTales(),photo:()=>renderPhoto(),values:()=>renderValues(),feel:()=>renderFeel(),calm:()=>renderCalm(),narrate:()=>{narT=null;renderNarrate()},welcome:()=>renderWelcome(),stop:()=>renderStop(),talk:()=>renderTalk(),voice:()=>renderVoice(),home:()=>renderHome(),parent:()=>{renderParent();renderAile();if(typeof pTab==='function')pTab('ozet')},album:()=>renderAlbum(),atelier:()=>renderAtelier(),listen:()=>renderListen(),gallery:()=>renderGallery(),mix:()=>renderMix(),who:()=>renderWho()};
 let navStack=[];const JR={view:null,pend:null,back:false,just:null};let duo=null;const NOPUSH=['gate','welcome','register','login','setup','wiz','who','stop','night'];
 // çizim tuvalinin kenar uzunluğu: yatayda sol sütunu doldurur (styles.css .split kuralıyla aynı), dikeyde sütun genişliği
 const SPLIT_MQ=matchMedia('(orientation:landscape) and (min-width:640px)');
@@ -1748,7 +1749,7 @@ function missionToday(){const L=Gorev.pool({words:todayWords(),colors:todayColor
 function msIcon(m){const el=$('msIc');if(!el)return;const ic=m&&m.ic;el.hidden=!ic;if(!ic){el.innerHTML='';return}
   if(ic.c){el.innerHTML=`<i class="ms-dot" style="background:${ic.c}"></i>`;return}const p=byId(ic.p);if(!p){el.hidden=true;return}el.innerHTML=svgOf(p);paintWith(el,defaultFill(p))}
 function renderStop(){
-  if(!P)return;const st=$('stopAv');st.innerHTML='';budAv(st);st.className='wave sleepy';const rit=ritStart();if(!rit)breathe();const m=missionToday();$('msT').textContent=m.t;$('msEn').textContent=m.en;msIcon(m);
+  if(!P)return;const st=$('stopAv');st.innerHTML='';budAv(st);st.className='wave sleepy';const rit=ritStart();if(!rit)breathe();const m=missionToday();$('msT').textContent=m.t;$('msEn').textContent=m.en;msIcon(m);msFriend(m);
   const d=P.days[dk()]||{},ids=[...new Set([...(d.pics||[]),...(d.words||[])])].map(byId).filter(Boolean);
   $('stopSum').innerHTML=ids.length?`Harika çalıştın! Bugün <b>${ids.length}</b> kelimeyle oynadın:`:'Harika çalıştın. <b lang="en">Bye bye! See you tomorrow!</b>';
   $('stopWords').innerHTML=ids.slice(0,8).map(x=>`<button data-sw="${x.id}">${esc(x.en)}</button>`).join('');
@@ -1762,7 +1763,7 @@ function stopBye(){const m=missionToday();
 function breathe(){const b=$('stopBr');if(!b)return;clearInterval(breathe.t);let n=0;b.hidden=false;b.classList.add('in');$('stopBrT').textContent='Nefes al…';
   breathe.t=setInterval(()=>{n++;if(n>=6){clearInterval(breathe.t);b.classList.remove('in');$('stopBrT').textContent='Aferin, şimdi sakinsin.';return}const inh=n%2===0;b.classList.toggle('in',inh);$('stopBrT').textContent=inh?'Nefes al…':'Nefes ver…'},3500)}
 function stopMs(){const done=P.missions&&P.missions[dk()];$('msDone').textContent=done?'Görev tamam ✓':'Görevi yaptık ✓';$('msDone').disabled=!!done}
-$('msDone').onclick=()=>{P.missions=P.missions||{};if(P.missions[dk()])return;P.missions[dk()]=true;vtAdd('bird','','mission',missionToday().t);giveStar();SFX.win();toast('Süper! İyilik ağacına bir kuş kondu 🐦 +1 yıldız');say('Great job! You are a star!');stopMs()};
+$('msDone').onclick=()=>{P.missions=P.missions||{};if(P.missions[dk()])return;P.missions[dk()]=true;vtAdd('bird','','mission',missionToday().t);{const f=missionFriend(missionToday());if(f){P.frDone={id:f,d:dk()};const b=$('msFr');if(b&&window.BDS_FRIENDS_PACK08){b.innerHTML=friendSvg(f,'happy',{uid:'ms'});b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')}}}giveStar();SFX.win();toast('Süper! İyilik ağacına bir kuş kondu 🐦 +1 yıldız');say('Great job! You are a star!');stopMs()};
 function renderBed(){
   $('pBed').innerHTML=['','19:30','20:00','20:30','21:00'].map(t=>`<button data-bed="${t}"${(P.bed||'')===t?' class="sel"':''}>${t||'Kapalı'}</button>`).join('');
   $('pBedT').hidden=!P.bed;const on=bedFree();$('pBedOn').hidden=!on;$('pBedSt').hidden=!on;
@@ -3559,7 +3560,7 @@ function wmPlace(id,anim){const el=$('wMap'),b=$('wmBobo'),t=el&&el.querySelecto
   b.classList.toggle('hop',!!anim);if(!anim){b.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition=''}))}b.style.transform=`translate(${bx}px,${by}px)`;{const h=$('jrDolap');if(h)h.style.transform=`translate(${bx+(b.offsetWidth-h.offsetWidth)/2}px,${by-h.offsetHeight+6}px)`}if(!anim)hCenter(el.querySelector('.wm-row'),t)}
 $('jrAlb').onclick=()=>{SFX.tap();guide('My art wall','Sanat Duvarım');show('album',{tab:1})};$('jrFamily').onclick=()=>{SFX.tap();openFamily()};
 const young=()=>age()<=4;
-$('wMap').addEventListener('click',e=>{if(e.target.closest('#wmTer')){SFX.tap();try{guide('My living terrarium','Benim canlı teraryumum')}catch(x){}show('terra');return}{const s=e.target.closest('#wmSec');if(s){secFound(s);return}}if(e.target.closest('#wmJar')){openJar();return}if(e.target.closest('#wmHw')){hwStar();return}{const m=e.target.closest('#wmMark');if(m){openMark(m.querySelector('.wm-mk-in')._mk);return}}if(e.target.closest('#jrDolap')){SFX.tap();guide('My wardrobe',"Bobo'nun Dolabı");wearShop();return}{const sp=e.target.closest('[data-spot]');if(sp){townSecret(sp);return}}{const ss=e.target.closest('[data-season]');if(ss){townSeasonTap(ss);return}}{const fr=e.target.closest('[data-friend]');if(fr){friendTap(fr);return}}if(townCreatureTap(e))return;const t=e.target.closest('[data-wm]');if(!t)return;const w=TOWN().find(x=>x.id===t.dataset.wm);if(!w)return;FX.region(w.fx||t.dataset.wm);
+$('wMap').addEventListener('click',e=>{if(e.target.closest('#wmTer')){SFX.tap();try{guide('My living terrarium','Benim canlı teraryumum')}catch(x){}show('terra');return}{const s=e.target.closest('#wmSec');if(s){secFound(s);return}}if(e.target.closest('#wmJar')){openJar();return}if(e.target.closest('#wmHw')){hwStar();return}{const m=e.target.closest('#wmMark');if(m){openMark(m.querySelector('.wm-mk-in')._mk);return}}if(e.target.closest('#jrDolap')){SFX.tap();guide('My wardrobe',"Bobo'nun Dolabı");wearShop();return}{const sp=e.target.closest('[data-spot]');if(sp){townSecret(sp);return}}{const ss=e.target.closest('[data-season]');if(ss){townSeasonTap(ss);return}}{const sg=e.target.closest('[data-ssngo]');if(sg){ssnGo(sg);return}}{const sa=e.target.closest('[data-ssnart]');if(sa){ssnArtTap(sa);return}}{const fr=e.target.closest('[data-friend]');if(fr){friendTap(fr);return}}if(townCreatureTap(e))return;const t=e.target.closest('[data-wm]');if(!t)return;const w=TOWN().find(x=>x.id===t.dataset.wm);if(!w)return;FX.region(w.fx||t.dataset.wm);
   if(t.classList.contains('go'))return;
   // 3–4 yaş: ilk dokunuş bölgenin adını söyler (yanlış dokunma affedilir), ikinci dokunuş açar
   if(young()&&!t.classList.contains('armed')){$('wMap').querySelectorAll('.armed').forEach(x=>x.classList.remove('armed'));t.classList.add('armed');wmPlace(w.id,true);try{guide(w.en,w.tr)}catch(x){}clearTimeout(t._ar);t._ar=setTimeout(()=>t.classList.remove('armed'),5000);return}
@@ -4516,10 +4517,15 @@ const INTRO=[
   {ic:'🦸',t:'Çocuğunuz masalın kahramanı',s:'Boyadığı resim Magic Loop ile canlanır: teraryumda yaşar, masallarda kahraman olur.'},
   {ic:'🌙',t:"Bobo'yu Uyut",s:'Akşamları sakin bir uyku ritüeli: Bobo esner, ekran yumuşakça kararır, gün güzelce kapanır.'},
   {ic:'🍽️',t:'Akşam Sofrası Kartı',s:'Her akşam bir sofra sorusu, 1 dakikalık oyun ve tek bir İngilizce kalıp: ekran dışında konuşun.'}];
-const introHtml=x=>`<div class="in-g">${INTRO.map((c,i)=>`<article class="in-c"><span class="in-i" aria-hidden="true">${c.ic}</span><b>${esc(c.t)}</b><small>${esc(c.s)}</small><i class="in-n" aria-hidden="true">${i+1}/3</i></article>`).join('')}</div>`;
+// ilk açılış (Sprint 4 · 4): ebeveynin ilk 15 saniyesi için güven vaadi; ürün kartları "Neler farklı?"da kalır
+const INTRO_VAL=[
+  {ic:'🚫',t:'Reklam yok, satın alma yok',s:'Çocuğunuz hiçbir zaman reklam, fiyat ya da ödeme ekranı görmez.'},
+  {ic:'🔒',t:'Takip yok',s:'Hesap gerekmez. Resimler, kelimeler ve ses kayıtları yalnız bu cihazda kalır.'},
+  {ic:'🌙',t:'Sakin oyun',s:'Geri sayım ve seri baskısı yok. Oyun Güneşi batınca Bobo uyur, gün yumuşakça kapanır.'}];
+const introHtml=(L=INTRO)=>`<div class="in-g">${L.map((c,i)=>`<article class="in-c"><span class="in-i" aria-hidden="true">${c.ic}</span><b>${esc(c.t)}</b><small>${esc(c.s)}</small><i class="in-n" aria-hidden="true">${i+1}/3</i></article>`).join('')}</div>`;
 function renderIntro(){const el=$('wIntro');if(!el)return;let seen=false;try{seen=localStorage.getItem('bds-intro')==='1'}catch(e){}
   if(seen){el.hidden=true;el.innerHTML='';return}
-  el.innerHTML=`<div class="in-h"><b>Ebeveynler için 3 kısa not</b><button class="link in-skip" id="wIntroX">Atla</button></div>${introHtml()}`;el.hidden=false;
+  el.innerHTML=`<div class="in-h"><b>Ebeveynler için 3 kısa not</b><button class="link in-skip" id="wIntroX">Atla</button></div>${introHtml(INTRO_VAL)}`;el.hidden=false;
   $('wIntroX').onclick=()=>{SFX.tap();introSeen();el.hidden=true}}
 function introSeen(){try{localStorage.setItem('bds-intro','1')}catch(e){}}
 {const g=$('wGuest'),og=g.onclick;g.onclick=e=>{introSeen();return og&&og.call(g,e)}}
@@ -4543,9 +4549,8 @@ function tkRender(){const B=$('tkBody');if(!B||!TK)return;const y=young();$('tkD
   if(TK.stage==='pick'){B.innerHTML=`<p class="tk-lead">Kimi süsleyelim? <span lang="en">Who shall we dress up?</span></p><div class="tk-heads">${Terzi.HEADS.map(h=>`<button class="tk-hd" data-tkh="${h.id}" aria-label="${esc(h.tr)}">${tkLookSvg(Terzi.newLook(h.id),{uid:'th'+h.id})}<b>${esc(h.tr)}</b></button>`).join('')}</div>`;return}
   const st=TK.L.hair.step;
   let tools='';
-  if(TK.stage==='hair'){tools=`<div class="tk-tools" role="group" aria-label="Kuaför araçları">${Terzi.HAIR_STEPS.map((s,i)=>`<button class="tk-t${i<st?' ok':i===st?' on':' lk'}" data-tkt="${s.id}"${i>st?' disabled':''} aria-label="${esc(s.tr)}"><span aria-hidden="true">${s.ic}</span><b>${esc(s.tr)}</b>${i<st?'<i aria-hidden="true">✓</i>':''}</button>`).join('')}</div>`;
-    if(st<4)tools+=`<p class="tk-hint" id="tkHint">${y?'Araca dokun, Bobo yapsın!':'Parmağınla saçı ovala!'} <span lang="en">${y?'Tap the tool!':'Rub the hair!'}</span></p>`;
-    else tools+=`<div class="tk-row" role="group" aria-label="Saç boyu"><button class="tk-c tk-len" data-tkl="-1" aria-label="Kısalt"><span aria-hidden="true">✂️</span><b>Kısalt</b></button><button class="tk-c tk-len" data-tkl="1" aria-label="Uzat"><span aria-hidden="true">🌱</span><b>Uzat</b></button></div>
+  if(TK.stage==='hair'){tools=st<4?tkCareHtml(st,y):'';
+    if(st>=4)tools+=`<div class="tk-row" role="group" aria-label="Saç boyu"><button class="tk-c tk-len" data-tkl="-1" aria-label="Kısalt"><span aria-hidden="true">✂️</span><b>Kısalt</b></button><button class="tk-c tk-len" data-tkl="1" aria-label="Uzat"><span aria-hidden="true">🌱</span><b>Uzat</b></button></div>
       <div class="tk-row tk-cols" role="group" aria-label="Saç rengi">${TK_HAIR.map(c=>`<button class="tk-col${TK.L.hair.col===c?' sel':''}" data-tkhc="${c}" style="--c:${c}" aria-label="Saç rengi"></button>`).join('')}</div>
       <div class="tk-row tk-cols" role="group" aria-label="Renkli tutam"><span class="tk-lb" aria-hidden="true">🎀</span>${TK_COL().map(c=>`<button class="tk-col" data-tkst="${c.en}" style="--c:${c.c}" aria-label="${esc(c.tr)} tutam"></button>`).join('')}</div>
       <button class="btn big tk-next" id="tkToDress">Terziye geç ▸</button>`}
@@ -4570,18 +4575,24 @@ function tkRub(){const st=$('tkStage');if(!st||TK.stage!=='hair')return;let last
     if(s.id==='shampoo'){const f=Math.min(14,Math.floor(TK.rub/45));if(f!==H.foam){H.foam=f;tkStageUpd();if(f%4===1)SFX.pop()}if(f>=14)tkStepDone()}
     else if(s.id==='rinse'){H.wet=true;const f=Math.max(0,14-Math.floor(TK.rub/45));if(f!==H.foam){H.foam=f;tkStageUpd()}if(f<=0)tkStepDone()}
     else if(TK.rub>=(s.id==='dry'?520:420))tkStepDone()};
-  st.onpointerdown=e=>{if(TK.stage!=='hair'||TK.L.hair.step>=4)return;e.preventDefault();try{st.setPointerCapture(e.pointerId)}catch(_){}last=[e.clientX,e.clientY];
+  st.onclick=e=>{if(TK.stage==='hair'&&TK.L.hair.step>=4)tkDyeTap(e)};
+  st.onpointerdown=e=>{if(TK.stage!=='hair'||TK.L.hair.step>=4)return;{const cur=Bakim.HAIR[TK.L.hair.step];if(cur&&TK.key!==cur.id){guide(cur.ask.en,cur.ask.tr);return}}e.preventDefault();try{st.setPointerCapture(e.pointerId)}catch(_){}last=[e.clientX,e.clientY];
     if(young()){tkStepDone(true);last=null}};
   st.onpointermove=e=>{if(!last)return;const d=Math.hypot(e.clientX-last[0],e.clientY-last[1]);last=[e.clientX,e.clientY];if(d>0)prog(d)};
   st.onpointerup=st.onpointercancel=()=>{last=null}}
 function tkStepDone(){const H=TK.L.hair,s=Terzi.HAIR_STEPS[H.step];if(!s)return;
   if(s.id==='shampoo')H.foam=14;if(s.id==='rinse'){H.foam=0;H.wet=true}if(s.id==='dry')H.wet=false;if(s.id==='comb')H.combed=true;
-  H.step++;TK.rub=0;SFX.ok();tkSay(Terzi.hairPhrase(s.id));tkRender();if(H.step>=4)setTimeout(()=>{if(TK&&TK.stage==='hair')guide('Now make it long or short!','Şimdi saçı uzat ya da kısalt, renkli tutam ekle!')},1400)}
+  H.step++;TK.rub=0;TK.key=null;SFX.ok();tkSay(Terzi.hairPhrase(s.id));tkRender();if(H.step>=4)setTimeout(()=>{if(TK&&TK.stage==='hair')guide('Now make it long or short!','Şimdi saçı uzat ya da kısalt, renkli tutam ekle!')},1400)}
 $('tkBody').addEventListener('click',e=>{if(!TK)return;const b=e.target.closest('button');if(!b||b.disabled)return;
   if(b.dataset.tkh){SFX.tap();TK.L=Terzi.newLook(b.dataset.tkh);TK.stage='hair';TK.said='';tkRender();guide('Welcome to the salon! Shampoo first!','Kuaföre hoş geldin! Önce şampuan!');return}
-  if(b.dataset.tkt){const H=TK.L.hair,i=Terzi.HAIR_STEPS.findIndex(s=>s.id===b.dataset.tkt);if(i!==H.step){SFX.tap();return}if(young()){tkStepDone();return}SFX.tap();const s=Terzi.HAIR_STEPS[i];tkSay({en:s.say[0].split('!')[0]+'!',tr:s.tr+': parmağınla saçı ovala'});return}
+  if(b.id==='tkAsk'){SFX.tap();const cur=Bakim.HAIR[TK.L.hair.step];if(cur)guide(cur.ask.en,cur.ask.tr);return}
+  if(b.dataset.tkt){const H=TK.L.hair,cur=Bakim.HAIR[H.step],k=b.dataset.tkt;if(!cur)return;
+    if(k!==cur.id){SFX.tap();b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');tkSay(Bakim.NOPE);setTimeout(()=>{if(TK&&!TK.key&&TK.L.hair.step===H.step)guide(cur.ask.en,cur.ask.tr)},900);return}
+    if(TK.key===k){if(young())tkStepDone();return}
+    TK.key=k;SFX.ok();try{heard(cur.en,cur.tr,'tailor')}catch(x){}if(young()){tkStepDone();return}tkRender();tkSay(cur.got);return}
   if(b.dataset.tkl){const H=TK.L.hair,n=Math.max(0,Math.min(3,H.len+(+b.dataset.tkl)));if(n===H.len){nope(b);return}H.len=n;SFX.tap();tkStageUpd();tkSay(Terzi.hairPhrase('len',n));return}
   if(b.dataset.tkhc){TK.L.hair.col=b.dataset.tkhc;SFX.tap();tkRender();tkSay({en:'New hair colour!',tr:'Yeni saç rengi!'});return}
+  if(b.dataset.tkst&&tk04On(TK.L)){const c=PAL.find(x=>x.en===b.dataset.tkst);if(!c)return;TK.dyeC=c.c;SFX.tap();$('tkBody').querySelectorAll('[data-tkst]').forEach(x=>x.classList.toggle('sel',x===b));tkSay({en:`${cap(c.en)}! Now tap the hair!`,tr:`${cap(c.tr)}! Şimdi saça dokun!`});return}
   if(b.dataset.tkst){const c=PAL.find(x=>x.en===b.dataset.tkst),H=TK.L.hair;if(!c)return;H.streaks.push(c.c);if(H.streaks.length>5)H.streaks.shift();SFX.pop();tkStageUpd();tkSay(Terzi.hairPhrase('streak',c));return}
   if(b.id==='tkToDress'){SFX.tap();TK.stage='dress';TK.part='dress';tkRender();guide('Now the costume! Pick a dress, a cape and a crown.','Şimdi kostüm! Kıyafet, pelerin ve taç seç.');return}
   if(b.dataset.tkp){SFX.tap();TK.part=b.dataset.tkp;tkRender();return}
@@ -4673,13 +4684,14 @@ function gaTrackHtml(){const T=Garaj.track(young()?2:3);GA.T=T;return `<div clas
   <path d="M930 60v90" stroke="#1d2a6b" stroke-width="5"/><path d="M930 60h-40v24h40" fill="#fff" stroke="#1d2a6b" stroke-width="4"/><path d="M890 60h10v12h-10zM910 60h10v12h-10zM900 72h10v12h-10zM920 72h10v12h-10z" fill="#1d2a6b"/></svg>
   ${T.stops.map((s,i)=>`<span class="ga-stop${i<GA.ti?' open':''}" style="left:${s}%" aria-hidden="true">${i<GA.ti?'✓':'🚧'}</span>`).join('')}
   <div class="ga-runner" id="gaRun" style="left:${GA.pos}%"><span class="ga-bobo" aria-hidden="true">${boboHtml()}</span>${ga05On(GA.car.type)?ga05Svg(GA.car.type,{car:GA.car,washStage:'clean',uid:'gar',cls:'ga-mini'}):Garaj.svg(GA.car,{uid:'gar',noMud:1,cls:'ga-mini'})}</div></div>`}
-function gaTrackGo(){const r=$('gaRun');if(!r||!GA)return;if(GA.stage==='done'||GA.stage==='hung'){r.style.left='calc(100% - 130px)';r.classList.add('ga-win');return}const T=GA.T,i=GA.ti;
+function gaTrackGo(){const r=$('gaRun');if(!r||!GA)return;if(GA.stage==='done'||GA.stage==='hung'){r.style.left='calc(100% - 130px)';{const yb=ga05Bottom(92);if(yb)r.style.bottom=yb}r.classList.add('ga-win');return}const T=GA.T,i=GA.ti;
   if(i===0&&GA.pos<5)gaSay(Garaj.LINES.go);const to=i<T.stops.length?T.stops[i]-8:88;
-  requestAnimationFrame(()=>{r.style.transition=reducedMotion()?'none':'left 1.6s ease-in-out';r.style.left=i<T.stops.length?`max(0px,calc(${T.stops[i]}% - 128px))`:'calc(100% - 130px)'});GA.pos=to;SFX.tap();
+  requestAnimationFrame(()=>{r.style.transition=reducedMotion()?'none':'left 1.6s ease-in-out, bottom 1.6s ease-in-out';r.style.left=i<T.stops.length?`max(0px,calc(${T.stops[i]}% - 128px))`:'calc(100% - 130px)';
+    {const yb=ga05Bottom(i<T.stops.length?Math.max(4,T.stops[i]-6):92);if(yb)r.style.bottom=yb}});GA.pos=to;SFX.tap();
   clearTimeout(GA.tt);GA.tt=setTimeout(()=>{if(!GA||scr!=='garage')return;if(i>=T.stops.length){gaFinish();return}
     const G=gatePlan({kind:i%2?'river':'road',young:young(),n:young()?2:3});GA.G=G;const gh=$('gaGate');gh.hidden=false;
     gateMount(gh,G,{onMiss:x=>{const a=G.opts.find(z=>z.ok);missed(a.p.id)},onDone:r2=>{wordHit(r2.p.id,r2.wrong>0);GA.ti++;gh.hidden=true;gh.innerHTML='';const st=$('gaTrack').querySelectorAll('.ga-stop')[i];if(st){st.classList.add('open');st.textContent='✓'}gaTrackGo()}})},reducedMotion()?200:1700)}
-function gaFinish(){GA.stage='done';SFX.win&&SFX.win();gaSay(Garaj.LINES.finish);{const a=document.querySelector('#gaTrack [data-trk="track_finish_arch"]');if(a)a.classList.add('ga05-win')}$('gaDone').hidden=false;const r=$('gaRun');if(r)r.classList.add('ga-win');try{giveStar(1)}catch(e){}}
+function gaFinish(){GA.stage='done';SFX.win&&SFX.win();gaSay(Garaj.LINES.finish);{const a=document.querySelector('#gaTrack [data-trk="track_finish_arch"]');if(a){a.classList.add('ga05-win');ga05Confetti()}}$('gaDone').hidden=false;const r=$('gaRun');if(r)r.classList.add('ga-win');try{giveStar(1)}catch(e){}}
 $('gaDone').onclick=async()=>{if(!GA||GA.stage!=='done')return;const b=$('gaDone');b.disabled=true;SFX.tap();
   try{const inner=Garaj.svg(GA.car,{uid:'gap',noMud:1}).replace('<svg ','<svg x="10" y="120" width="400" height="210" ');const sv=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420"><rect width="420" height="420" fill="#e3f2fd"/><circle cx="350" cy="70" r="34" fill="#ffd54f"/><path d="M0 318 H420 V420 H0Z" fill="#9ccc65"/>${inner}</svg>`;
     const img=await svgJpeg(sv,600);P.gaN=(P.gaN||0)+1;save();dayDo('art');$('gaDone').hidden=true;GA.stage='hung';gaRender();
@@ -4735,7 +4747,7 @@ let TER_HIT=116;
 function terHitFor(sv){const w=sv&&sv.getBoundingClientRect?sv.getBoundingClientRect().width:0;TER_HIT=w>0?Math.round(Math.min(150,Math.max(116,100/(w/800)))):116;return TER_HIT}
 function terDecWords(){const V=window.Varlik,W={};['terrarium/elements_3x2','terrarium/night_garden_3x2'].forEach(k=>(V?V.spots(k):[]).map(vkSp).forEach(h=>{if(h&&h.id&&h.wordEn)W[h.id]=h}));return W}
 // gece bahçesi (drop-02 terrarium.night_garden_3x2): akşam sakin saatte gündüz süsleri aynı yerde gece karşılıklarına döner
-const TER_NIGHT={mushroom_cottage:'sleeping_owl',apple_tree:'star_lantern',rainbow_cloud:'firefly_jar',wildflowers:'moonflowers',pond:'moonlit_pond'};
+
 function terNight(){const V=window.Varlik;return !!(V&&isCalm()&&['sleeping_owl','star_lantern','firefly_jar','moonflowers'].every(id=>V.has('terrarium/'+id)))}
 function terDecor(sv){if(!sv||sv.querySelector('#terrarium-decor-layer'))return;terHitFor(sv);const cr=sv.querySelector('#terrarium-creatures-layer');if(!cr)return;const V=window.Varlik,W=terDecWords();
   const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('id','terrarium-decor-layer');
@@ -4838,10 +4850,10 @@ function wkWordsOpen(){if(!wkCardIds().length)return;outOpen(wkCardsOut())}
 
 // =============== Paket 01 (bobo-pack01.js): 12 poz + 5 ankraj yuvası (outfit, pouch, neck, head, hand) ===============
 // Çocuğun seçtiği eşyalar P.bobo01'de; seçilmemiş yuvalar bağlama göre dolar (uykuda başlık, alkışta fırça, kesede son eser)
-const B01_OLD={artist_beret:{head:'artist_beret'},astronaut_helmet:{head:'astronaut_helmet'},flower_crown:{head:'flower_crown'},yellow_scarf:{neck:'sage_scarf'},hero_cape:{outfit:'hero_cape'},sleep_cap:{head:'sleep_cap'},wizard_hat:{head:'wizard_hat'},sunglasses:{eyes:'sunglasses'}};
+
 // Paket 1'in pakette karşılığı olmayan iki eşyası dolap çizimiyle (WEAR_SVG) aynı yuvaya oturur
-const B01_X={wizard_hat:{slot:'head',w:'wizard',tr:'Sihirbaz Şapkası',en:'wizard hat'},sunglasses:{slot:'eyes',w:'sunglasses',tr:'Güneş Gözlüğü',en:'sunglasses'}};
-const B01_SLEEP=['sleepy_yawn','pajama_ready','sleeping_blanket'];
+
+
 function b01On(){if(!P)return {};if(P.bobo01)return P.bobo01;return Object.assign({},B01_OLD[P.boboAcc||'yellow_scarf']||{})}
 function b01Slots(pose){const on=Object.assign({},b01On()),w=(P&&P.wear&&P.wear.on)||{};
   if(B01_SLEEP.includes(pose)&&!on.head&&!w.t)on.head='sleep_cap';
@@ -4894,12 +4906,11 @@ function terNightSky(sv){if(!sv||sv.classList.contains('ter-night'))return;sv.cl
 
 // =============== Paket 02 (studio-paketler.js · BDS_TOWN_PACK02): 4 atmosferli Yaşayan Kasaba, 6 durak, 5 sır ===============
 // zaman.js (günün bölümü) + sure.js (Oyun Güneşi) → sabah / öğle / gün batımı / gece; duraklar ve sırlar aynı şeffaf düğmelerle açılır
-const TOWN02_LM={paint_studio:'atelier',story_treehouse:'treehouse',kindness_terrarium:'garden',play_square:'playground',art_museum:'museum',magic_garage:'garage'};
+
 // durak resimlerinin ölçülen kutuları (1600×720), 3–4 yaş için en az 150 birime büyütülür
-const TOWN02_BOX=(()=>{const M={atelier:[116,337,185,122],treehouse:[391,202,184,183],garden:[682,388,189,98],playground:[964,298,152,94],museum:[1188,340,152,130]},o={};
-  for(const k in M){let [x,y,w,h]=M[k];if(w<150){x-=(150-w)/2;w=150}if(h<150){y-=(150-h);h=150}o[k]=[Math.round(x),Math.round(y),Math.round(w),Math.round(h)]}return o})();
+
 // sır noktaları: paketteki 5 sürpriz → sir.js havuzu (dokununca İngilizce kelime + küçük görsel)
-const TOWN02_SEC={secret_hollow_bunny:{x:416,y:437,pool:['rabbit']},secret_pond_frog:{x:689,y:567,pool:['fish','snail']},secret_cloud_rainbow:{x:912,y:130,pool:['rainbow','bird']},secret_garden_firefly:{x:1150,y:546,pool:['firefly','ladybug','bee']},secret_garage_horn:{x:1470,y:490,pool:['star']}};
+
 function townSpots02(){if(townSpots02.c)return townSpots02.c;const P2=window.BDS_TOWN_PACK02;
   return townSpots02.c=P2.TOWN_SECRETS_5.map(z=>{const m=TOWN02_SEC[z.id]||{x:z.xPercent*16,y:z.yPercent*7.2,pool:[]};return {id:z.id,x:m.x,y:m.y,trPlace:cap(z.wordTr),enPlace:cap(z.wordEn),trReveal:z.reactionTr,enReveal:`Look! A ${z.wordEn}!`.replace(/A ([aeiou])/i,'An $1'),sirPool:m.pool}})}
 function townMapSvg(){const P2=window.BDS_TOWN_PACK02;
@@ -4915,8 +4926,8 @@ function townBoboPose(){const P2=window.BDS_TOWN_PACK02;if(!P2)return undefined;
 // Gündüz: anlamca örtüşen kod sahnelerinin yerine 16:9 resimli kitap sahnesi (stüdyo resmi gelirse o önce). Uyku masalları: masal başına
 // bir uyku sahnesi + Dim-to-Sleep (lambaya / yıldıza dokununca ışık bir kademe kısılır: warm → dim → sleep). Bobo ve çocuğun eseri sahnenin
 // bobo-slot ve magic-loop-hero-slot yataklarına oturur; dokunma noktaları sahnenin kendi çift dilli noktalarıdır.
-const PK03_DAY={whispering_forest:'forest_clearing',ocean_cove:'lighthouse_cove',sunny_meadow:'sharing_picnic',rainbow_village:'rainbow_bridge'};
-const PK03_BED={goodnight_moon_blanket:'starry_window',whispering_owl_lullaby:'lantern_tent',dream_lantern_pond:'firefly_meadow',sleepy_cloud_train:'moon_cloud_bed',little_star_finds_bed:'moon_cloud_bed'};
+
+
 function pk03For(id){const s=PT.s,t=s&&s.tale;if(!t)return null;
   if(window.BDS_SCENES_03B&&PK03_BED[t.id])return {b:1,sc:PK03_BED[t.id]};
   const V=window.Varlik;if(V&&V.has('scene/'+id))return null;
@@ -4950,14 +4961,13 @@ function pk03Dim(){const st=$('ptStage'),old=st&&st.querySelector('svg[data-scen
 // =============== Paket 04 (BDS_TAILOR_PACK04): Masal Terzisi & Kuaför · Bobo 5 yuva + ayakkabı + 4 kumaş dokusu ===============
 // "Bobo" seçilince karakter Paket 01 Bobo'sudur; kostümler Bobo'nun yuvalarına sözleşmedeki sırayla oturur:
 // gövde → ayakkabı → kıyafet → kese → pelerin (boyun) → saç / taç (baş) → el. Diğer karakterler (kahraman, tavşan, kedi) eski çizimle kalır.
-const TK04={dress:{gown:'outfit_sparkle_gown',dress:'outfit_flower_bridal',tunic:'outfit_hero_tunic',suit:'outfit_meadow_overalls'},cape:{cape:'neck_velvet_cape',long:'neck_velvet_cape'},
-  shoes:{shoe:'shoes_rainbow_boots',boot:'shoes_rainbow_boots',slipper:'shoes_glass_slippers'},crown:{crown:'crown_star_tiara',tiara:'crown_star_tiara',wreath:'veil_flower_wreath'},flower:{rose:'pouch_flower_bouquet',bouquet:'pouch_flower_bouquet'}};
-const TK04_P01={beret:'artist_beret',helmet:'astronaut_helmet',sleepcap:'sleep_cap'},TK04_TEX={flat:'solid',sparkle:'sparkle',polka:'polka',rainbow:'rainbow'};
-const TK04_HAIR=[null,'hair_curly_puffs','hair_wavy_strands','hair_braid_ribbons'];
+
+
+
 function tk04On(L){return !!(L&&L.head==='bobo'&&window.BDS_TAILOR_PACK04&&window.BDS_BOBO_PACK01)}
 function tkLookSvg(L,o={}){return tk04On(L)?tk04Svg(L,o):Terzi.svg(L,o)}
 function tk04Svg(L,o={}){const T=window.BDS_TAILOR_PACK04,B=window.BDS_BOBO_PACK01,u=String(o.uid||'tk4').replace(/[^a-z0-9]/gi,''),O=L.out||{},hr=L.hair||{};
-  const fr=(part,id,col,tex)=>{if(!id)return '';const uu=u+'_'+part;return `<defs>${T.renderTailorPatternDefs(uu,col)}</defs>`+T.renderTailorLayerFragment(id,{color:col,strandColors:part==='hair'?{strand_left:col,strand_top:col,strand_right:col}:undefined,texture:TK04_TEX[tex]||'solid',u:uu})};
+  const dy=hr.dye||{},fr=(part,id,col,tex)=>{if(!id)return '';const uu=u+'_'+part;return `<defs>${T.renderTailorPatternDefs(uu,col)}</defs>`+T.renderTailorLayerFragment(id,{color:col,strandColors:part==='hair'?Object.assign({strand_left:col,strand_top:col,strand_right:col},dy):undefined,texture:TK04_TEX[tex]||'solid',u:uu})};
   const of=part=>{const c=O[part]||{};return fr(part,(TK04[part]||{})[c.id],c.c,c.t)};
   const crown=O.crown||{},p01=TK04_P01[crown.id],hairId=TK04_HAIR[Math.max(0,Math.min(3,hr.len|0))];
   let sv=B.renderBoboPose(o.pose||'idle_wave',{slots:p01?{head:p01}:{},animated:!!o.anim,uid:'tk'+u});
@@ -4976,16 +4986,16 @@ function tk04Svg(L,o={}){const T=window.BDS_TAILOR_PACK04,B=window.BDS_BOBO_PACK
 // =============== Paket 05 (BDS_GARAGE_PACK05): Sihirli Garaj · 5 araç, 3 aşamalı yıkama, köprülü macera pisti ===============
 // Yıkama oyunu (çamuru ovala, durula, kurula, tamir et) aynı kalır; çocuk ilerledikçe 3 aşama şeridinde araç Çamurlu → Köpüklü → Tertemiz olur.
 // Pist: paketin köprü + gökkuşağı rampası + kutlama takı sahnesi; noktalara dokununca İngilizcesi söylenir. Araç kartları ve pistteki araç paketten çizilir.
-const GA05={firetruck:'firetruck',digger:'excavator',rocketcar:'rocket_car',monster:'monster_truck',racecar:'race_car'};
+
 function ga05On(type){return !!(window.BDS_GARAGE_PACK05&&GA05[type])}
 function ga05Svg(type,o={}){const G=window.BDS_GARAGE_PACK05,c=o.car,m=(c&&c.mods)||{};
   const sv=G.renderGarageVehicleSvg(GA05[type],{bodyColor:c&&c.c,washStage:o.washStage||'clean',wheelStyle:m.big?'monster':undefined,topAddon:c?(m.siren?'siren':m.wing?'wings':m.rocket?'flag':'none'):undefined,animated:!reducedMotion(),uid:'g5'+String(o.uid||'').replace(/[^a-z0-9]/gi,'')});
   return sv.replace('<svg ',`<svg class="${o.cls||'ga05'}" data-ga05="${GA05[type]}" `).replace(/ role="img" aria-label="[^"]*"/,' aria-hidden="true"')}
-const GA05_W3=[['muddy','Çamurlu','muddy'],['soapy','Köpüklü','soapy'],['clean','Tertemiz','clean']];
+
 function ga05Strip(st){if(!GA||!GA.car||!ga05On(GA.car.type))return '';const now=st==='sponge'?0:st==='water'||st==='towel'?1:2;
   return `<div class="ga-w3" aria-label="Yıkama: ${GA05_W3[now][1]}">${GA05_W3.map(([w,tr,en],i)=>`<span class="ga-w3i${i<now?' ok':i===now?' now':''}" data-w3="${w}" aria-hidden="true">${ga05Svg(GA.car.type,{car:GA.car,washStage:w,uid:'w3'+w})}<b lang="en">${en}</b><small>${tr}</small></span>`).join('<i aria-hidden="true">›</i>')}</div>`}
 // pist sahnesi: sürüş yolunun bulunduğu alt bant gösterilir (viewBox kırpma); noktalar aynı kırpmaya göre yerleşir
-const GA05_VB=[0,330,1600,570];
+
 function ga05Track(){const G=window.BDS_GARAGE_PACK05;if(!G)return '';const [x0,y0,w,h]=GA05_VB,big=young();
   const sv=G.renderAdventureTrackSvg({animated:!reducedMotion(),uid:'trk05'}).replace('viewBox="0 0 1600 900"',`viewBox="${GA05_VB.join(' ')}" preserveAspectRatio="xMidYMax slice"`).replace('<svg ','<svg class="ga-trk05" ').replace(/ role="img" aria-label="[^"]*"/,' aria-hidden="true"');
   return sv+G.TRACK_HOTSPOTS_5.map(t=>{const y=(t.yPercent/100*900-y0)/h*100;return y<4||y>96?'':`<button class="ga-tspot${big?' big':''}" data-trk="${t.id}" style="left:${t.xPercent}%;top:${y.toFixed(1)}%" aria-label="${esc(t.wordTr)}"><span aria-hidden="true">✨</span></button>`}).join('')}
@@ -4995,10 +5005,10 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 // =============== Paket 06 (BDS_CALM_PACK06): büyüyen İyilik Ağacı, Nefes Balonu sahnesi, hatıra çerçeveleri ===============
 // Ağaç: toplam iyilik sayısına göre 4 evre (fidan → ışıltılı ağaç); son yapraklar, çiçekler, meyveler, kuşlar ve sakinleşme damlaları
 // paketin yerlerine oturur. Rozet, "yeni" açılışı ve dokunma (vt-it / vt-sel) eski ağaçla aynı çalışır.
-const TREE06_PTS={leaf:[[220,240],[310,170],[410,210],[250,310],[380,295],[320,250]],flower:[[248,196],[366,184],[436,268],[194,284]],fruit:[[284,274],[358,246],[316,322]],bird:[[206,180],[442,202]],calm_drop:[[230,356],[336,350],[414,348]]};
-const TREE06_SC={leaf:.85,flower:.85,fruit:.88,bird:.9,calm_drop:.78};
+
+
 function tree06Stage(n){return n<4?1:n<10?2:n<20?3:4}
-const TREE06_CS={1:.45,2:.7,3:.88,4:1};
+
 function tree06(VT,from){const C=window.BDS_CALM_PACK06,st=tree06Stage(VT.length),cs=TREE06_CS[st],kindOf=x=>x.k==='flower'&&x.v==='calm'?'calm_drop':x.k;
   const by={};VT.forEach((x,i)=>{const k=kindOf(x);if(TREE06_PTS[k])(by[k]=by[k]||[]).push(i)});
   let orn='',d=0;for(const k in TREE06_PTS){const L=(by[k]||[]).slice(-TREE06_PTS[k].length);L.forEach((i,n)=>{const [x,y]=TREE06_PTS[k][n],fresh=i>=from;
@@ -5027,28 +5037,85 @@ function frame06(kind){const C=window.BDS_CALM_PACK06,L=mlLoad().slice(-4).rever
 // Kasaba haritasının üstüne tarihe göre (resolveSeasonByDate) şeffaf mevsim katmanı; 23 Nisan haftasında Çocuk Şenliği. Katman dokunmayı engellemez,
 // mevsimin gizli noktası ayrı bir şeffaf düğmedir (sır noktalarıyla aynı boyut kuralı).
 function townSeason(){const S=window.BDS_SEASONS_PACK07;return S?S.resolveSeasonByDate(new Date()):null}
-function townSeasonHtml(){const S=window.BDS_SEASONS_PACK07,z=townSeason();if(!S||!z||!window.BDS_TOWN_PACK02)return '';const h=z.hotspot,big=young();
+function townSeasonHtml(){const S=window.BDS_SEASONS_PACK07,z=townSeason();if(!S||!z||!window.BDS_TOWN_PACK02)return '';const h=z.hotspot,big=young(),art=ssnArt(z);
   return `<div class="tw-season" data-season-id="${z.id}" aria-hidden="true">${S.renderSeasonalOverlaySvg(z.id,{animated:!reducedMotion(),uid:'ssn'}).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ').replace(/ role="img" aria-label="[^"]*"/,'')}</div>`+
-    (h?`<button class="tw-sp tw-ssn${big?' big':''}" data-season="${h.id}" style="left:${h.xPercent}%;top:${h.yPercent}%" aria-label="${esc(cap(h.wordTr))}"></button>`:'')}
+    (h?`<button class="tw-sp tw-ssn${big?' big':''}" data-season="${h.id}" style="left:${h.xPercent}%;top:${h.yPercent}%" aria-label="${esc(cap(h.wordTr))}"></button>`:'')+
+    (h&&art?`<button class="tw-ssn-art${big?' big':''}" data-ssnart="${esc(art.id)}" style="left:${h.xPercent}%;top:${Math.max(8,h.yPercent-12)}%" aria-label="${esc(art.tr)}"><img src="${esc(art.u)}" alt=""></button>`:'')}
 function townSeasonTap(b){const z=townSeason(),h=z&&z.hotspot;if(!h)return;SFX.ok();b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
-  guide(`Look! A ${h.wordEn}!`.replace(/A ([aeiou])/i,'An $1'),h.reactionTr);try{heard(h.wordEn,h.wordTr,'town',[h.id])}catch(e){}friendPop('pip_hedgehog','happy')}
+  guide(`Look! A ${h.wordEn}!`.replace(/A ([aeiou])/i,'An $1'),h.reactionTr);try{heard(h.wordEn,h.wordTr,'town',[h.id])}catch(e){}friendPop('pip_hedgehog','happy');ssnOffer(b)}
 // Bobo'nun dostları kendi duraklarının yanında: Pipo (Masal Ağaç Evi), Lulu (Boya Atölyesi), Toto (İyilik Bahçesi). Dokununca kısa iki dilli
 // cümle söyler (her gün sırayla); akşam/gece uykuludur. Dokunma alanı 3–4 yaşta 96 px.
-const FRIEND_AT={pip_hedgehog:[628,402],lulu_owl:[70,440],toto_turtle:[990,540]};
-const FRIEND_LINES={
-  pip_hedgehog:[["Hello! I love stories. Shall we read one?","Merhaba! Masalları çok severim. Birlikte okuyalım mı?"],["Shh… I can hear a secret in the tree!","Şşş… Ağaçta bir sır duyuyorum!"],["Let's find something new today!","Bugün yeni bir şey keşfedelim!"]],
-  lulu_owl:[["Hoo-hoo! Let's paint with yellow!","Hu-hu! Sarıyla boyayalım!"],["Your pictures make me so happy.","Resimlerin beni çok mutlu ediyor."],["Pick a colour, any colour!","Bir renk seç, hangisi olursa!"]],
-  toto_turtle:[["Slowly, slowly… let's take a deep breath.","Yavaş yavaş… derin bir nefes alalım."],["Being kind makes our tree grow.","İyilik yapınca ağacımız büyür."],["Beep beep! Let's wash a car together!","Düt düt! Birlikte araba yıkayalım!"]]};
-const FRIEND_SLEEP={pip_hedgehog:["Yawn… goodnight, little friend.","Haaa… iyi geceler küçük dostum."],lulu_owl:["Goodnight! Dream in colours.","İyi geceler! Rengârenk rüyalar."],toto_turtle:["Sleep tight. See you tomorrow!","Mışıl mışıl uyu. Yarın görüşürüz!"]};
+
+
+
 function friendNight(){try{const a=townAtmoId();return a==='night'||a==='sunset'}catch(e){return false}}
 function friendSvg(id,pose,o={}){const F=window.BDS_FRIENDS_PACK08;return F.renderFriendPose(id,pose,{animated:!reducedMotion(),nightMode:friendNight(),uid:'f'+(o.uid||'m')}).replace(/ role="img" aria-label="[^"]*"/,' aria-hidden="true"')}
 function townFriendsHtml(){const F=window.BDS_FRIENDS_PACK08;if(!F||!window.BDS_TOWN_PACK02)return '';const pose=friendNight()?'sleepy':'idle',big=young();
   return F.FRIENDS_3.map(f=>{const at=FRIEND_AT[f.id];if(!at)return '';return `<button class="tw-fr${big?' big':''}" data-friend="${f.id}" style="left:${(at[0]/16).toFixed(2)}%;top:${(at[1]/7.2).toFixed(2)}%" aria-label="${esc(f.trName)}">${friendSvg(f.id,pose)}</button>`}).join('')}
-function friendTap(b){const id=b.dataset.friend,night=friendNight(),L=night?[FRIEND_SLEEP[id]]:FRIEND_LINES[id];if(!L)return;P.frN=P.frN||{};const n=(P.frN[id]=(P.frN[id]||0)+1);save();
+function friendTap(b){const id=b.dataset.friend,night=friendNight(),L=night?[FRIEND_SLEEP[id]]:FRIEND_LINES[id];if(!L)return;
+  // dostun verdiği ekran dışı görev yapıldıysa ilk dokunuşta teşekkür eder (bir kez)
+  if(P.frDone&&P.frDone.id===id&&!P.frDone.th){P.frDone.th=1;save();SFX.ok();guide('Thank you for doing my mission!','Görevimi yaptın, teşekkür ederim!');if(!night)friendPop(id,'happy',b);return}
+  P.frN=P.frN||{};const n=(P.frN[id]=(P.frN[id]||0)+1);save();
   const [en,tr]=L[(n-1)%L.length];SFX.tap();guide(en,tr);if(!night)friendPop(id,'happy',b)}
 function friendPop(id,pose,b){b=b||document.querySelector(`#twIn [data-friend="${id}"]`);if(!b||!window.BDS_FRIENDS_PACK08||friendNight())return;b.innerHTML=friendSvg(id,pose,{uid:'p'});b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');
   clearTimeout(friendPop[id]);friendPop[id]=setTimeout(()=>{if(b.isConnected)b.innerHTML=friendSvg(id,'idle')},2400)}
 
 // büyüyen ağaçta parmak tam süse değmese de en yakın süs (44 px içinde) seçilir
 function vt06Near(sv,e){let best=null,bd=44;sv.querySelectorAll('.vt-it').forEach(g=>{const r=g.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY);if(d<bd){bd=d;best=g}});return best}
+
+// =============== Sprint 4 · 1: Kuaför bakım zinciri (bakim.js) + Bobo'nun saç tutamlarını boyama ===============
+// Garajdaki gibi Bobo aleti İngilizce ister (şampuan, duş, saç kurutma makinesi, tarak); çocuk dinleyip bulur, sonra saçı ovalar.
+// 3–4 yaşta 2 seçenek ve doğru alete dokunmak adımı bitirir. Adım şeridi cevabı göstermez (yalnız 👂 ve bitenler).
+function tkCareHtml(st,y){const H4=Bakim.HAIR,cur=H4[st];
+  if(TK.optSt!==st){TK.optSt=st;TK.key=null;TK.opts=Bakim.choices(H4,cur.id,{young:y});setTimeout(()=>{if(TK&&TK.stage==='hair'&&TK.L.hair.step===st&&!TK.key)guide(cur.ask.en,cur.ask.tr)},st?1300:350)}
+  return `<ol class="ga-care tk-care" aria-label="Kuaför adımları">${H4.map((k,n)=>`<li class="${n<st?'ok':n===st?'now':''}" aria-label="${n<st?esc(cap(k.tr))+' (bitti)':(n+1)+'. adım'}"><span aria-hidden="true">${n<st?k.ic:n===st?'👂':''}</span></li>`).join('')}</ol>
+    <div class="tk-tools ga-keys" role="group" aria-label="Kuaför araçları">${TK.opts.map(k=>`<button class="tk-t${TK.key===k.id?' on':''}" data-tkt="${k.id}" aria-label="${esc(cap(k.tr))}"><span aria-hidden="true">${k.ic}</span>${TK.key===k.id?`<b lang="en">${esc(k.en)}</b>`:''}</button>`).join('')}</div>
+    <button class="tk-again" id="tkAsk" aria-label="Bobo ne istedi? Bir daha dinle"><span aria-hidden="true">🔊</span></button>
+    <p class="tk-hint" id="tkHint">${TK.key?(y?'Saça dokun!':'Parmağınla saçı ovala!'):'Bobo hangi aleti istiyor? Dinle ve bul!'}</p>`}
+// saç boyama (Paket 04 tutamları): renkli tutam rengini seç, sonra saçın bir tutamına dokun; 3–4 yaşta sahneye dokunmak sıradaki tutamı boyar
+
+function tkDyeTap(e){if(!tk04On(TK.L)||!TK.dyeC)return;const H=TK.L.hair;H.dye=H.dye||{};let r=e.target.closest&&e.target.closest('[data-dye-region]'),k=r&&r.dataset.dyeRegion;
+  if(!k&&young()){const have=[...document.querySelectorAll('#tkStage [data-dye-region]')].map(x=>x.dataset.dyeRegion);k=TK_DYE_ORDER.find(z=>have.includes(z)&&H.dye[z]!==TK.dyeC)||have[0]}
+  if(!k)return;H.dye[k]=TK.dyeC;SFX.pop();tkStageUpd();const c=PAL.find(x=>x.c===TK.dyeC);if(c){tkSay({en:`${cap(c.en)} hair!`,tr:`${cap(c.tr)} saç!`});try{heard(c.en,c.tr,'tailor')}catch(x){}}}
+
+// =============== Sprint 4 · 2: pistte gerçek yol (Paket 05 sürüş yolu) + varış kutlaması ===============
+// Araç pistteki yolu izler: ilerlediği yüzdeye karşılık gelen yol noktası bulunur, aracın tekeri yolun üstüne oturur (köprü, rampa).
+function ga05Bottom(xPct){const sv=document.querySelector('#gaTrack svg.ga-trk05'),pa=sv&&sv.querySelector('[id$="_drive_path"]');if(!pa||!pa.getTotalLength)return null;
+  const tx=Math.max(0,Math.min(100,xPct))/100*1600,L=pa.getTotalLength();let lo=0,hi=L;for(let k=0;k<22;k++){const m=(lo+hi)/2;if(pa.getPointAtLength(m).x<tx)lo=m;else hi=m}
+  const y=pa.getPointAtLength((lo+hi)/2).y,[,y0,,h]=GA05_VB,yp=(y-y0)/h*100;return `${Math.max(2,Math.min(80,100-yp-3)).toFixed(1)}%`}
+// kutlama takında konfeti (hareket azaltılınca yalnız takın parlaması)
+function ga05Confetti(){const T=$('gaTrack');if(!T||reducedMotion())return;const C=['#E07A5F','#F2CC8F','#81B29A','#6BA3BE','#B8A1D9'];
+  const w=document.createElement('div');w.className='ga-conf';w.setAttribute('aria-hidden','true');
+  w.innerHTML=Array.from({length:18},(_,i)=>`<i style="left:${84+((i*37)%12)}%;background:${C[i%5]};animation-delay:${(i%6)*.12}s;--dx:${((i*53)%40)-20}px"></i>`).join('');T.appendChild(w);setTimeout(()=>w.remove(),2600)}
+
+// =============== Sprint 4 · 4: "Aile paketi" bilgi sayfası (ebeveyn paneli, ücret bayrağı kapalıyken görünmez) ===============
+// Şeffaf taslak: ne ücretsiz, ne ücretli, nasıl iptal edilir. Satın alma düğmesi yok (mağaza sürümünde, yalnız ebeveyn kapısı arkasında).
+function aileHtml(){const H=window.Haklar,sahip=H&&H.paketler().some(p=>p.sahip);
+  return `<h3>Aile paketi <small>şeffaf bilgi</small></h3>
+  <div class="aile-g"><section><b>Ücretsiz, her zaman</b><ul><li>Boyama, çizim ve fotoğraftan boyama</li><li>Yaşayan Kasaba, Bobo ve dostları</li><li>Günlük kelimeler, uyku ritüeli, İyilik Ağacı</li><li>Ebeveyn paneli ve haftalık hatıra kartı</li></ul></section>
+  <section><b>Aile paketiyle</b><ul><li>Ek masal ve boyama setleri</li><li>Yeni mevsim ve şenlik paketleri</li><li>Kardeşler için birden çok profil</li></ul></section>
+  <section><b>Nasıl iptal edilir?</b><ul><li>Telefonunuzun uygulama mağazasında Abonelikler bölümünden, tek dokunuşla</li><li>İptal edince çocuğunuzun resimleri ve ilerlemesi silinmez</li></ul></section></div>
+  <p class="small">${sahip?'Aile paketi bu cihazda etkin.':'Satın alma yalnız mağaza sürümünde ve yalnız bu ebeveyn bölümünden yapılabilir.'} Çocuk ekranında fiyat ya da ödeme düğmesi hiçbir zaman yer almaz.</p>`}
+function renderAile(){const el=$('pAile');if(!el)return;const on=!!(window.Haklar&&window.Haklar.acik('ucret'));el.hidden=!on;el.innerHTML=on?aileHtml():''}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#pTabs [data-pt="plan"]'))setTimeout(renderAile,0)});
+
+// =============== Sprint 4 · A: Dostların Görevi ===============
+// Günün ekran dışı görevini bir dost verir: renk görevi → Lulu (ressam), bul/keşfet → Pipo, diğerleri (iyilik, sakinlik) → Toto.
+// Görev kartında dost görünür; yapılınca sevinir, ağaca kuş konar (vtAdd), kasabada o dosta dokununca teşekkür eder.
+function missionFriend(m){if(!m||!window.BDS_FRIENDS_PACK08)return null;const k=String(m.key||'');return k.startsWith('c:')?'lulu_owl':k.startsWith('w:')?'pip_hedgehog':'toto_turtle'}
+function msFriend(m){const b=$('msFr');if(!b)return;const f=missionFriend(m);if(!f){b.hidden=true;return}const F=window.BDS_FRIENDS_PACK08.FRIENDS_3.find(x=>x.id===f),done=P.missions&&P.missions[dk()];
+  b.hidden=false;b.dataset.friend=f;b.innerHTML=friendSvg(f,done?'happy':'idle',{uid:'ms'});b.setAttribute('aria-label',`${F.trName.split(' ').pop()}'nun görevi`)}
+
+// =============== Sprint 4 · B: Mevsim boyaması ===============
+// Mevsim noktasına dokununca kısa süre "boya" düğmesi belirir; o mevsimin resmi boyanır. Boyanan eser o mevsim boyunca kasabada
+// noktanın üstünde asılı durur (Magic Loop kaydı 'pc_<resim>'); dokununca adını söyler. Kayıt yoksa ya da mevsim değişince kaybolur.
+const SSN_PIC={spring_blossoms:'flower',summer_festival:'icecream',autumn_leaves:'leaf',winter_lanterns:'snowman',celebration_23_nisan:'balloon'};
+function ssnOffer(b){const z=townSeason(),id=z&&SSN_PIC[z.id],p=id&&byId(id),box=$('twIn');if(!p||!box)return;box.querySelectorAll('.tw-ssn-go').forEach(x=>x.remove());
+  const g=document.createElement('button');g.className='tw-ssn-go'+(young()?' big':'');g.dataset.ssngo=p.id;g.setAttribute('aria-label',`${p.tr} boya`);g.style.left=b.style.left;g.style.top=`calc(${b.style.top} - 64px)`;
+  g.innerHTML=`<span class="tw-ssn-pv" aria-hidden="true">${svgOf(p)}</span><i aria-hidden="true">🎨</i>`;box.appendChild(g);paintWith(g.querySelector('.tw-ssn-pv'),defaultFill(p));
+  setTimeout(()=>guide(`Let's paint a ${p.en}!`.replace(/a ([aeiou])/i,'an $1'),`Bir ${p.tr} boyayalım mı?`),1800);clearTimeout(ssnOffer.t);ssnOffer.t=setTimeout(()=>{if(g.isConnected)g.remove()},9000)}
+function ssnGo(g){const z=townSeason();if(!z)return;SFX.tap();P.ssnPaint={s:z.id,pic:g.dataset.ssngo,t:Date.now()};save();openPic(g.dataset.ssngo)}
+function ssnArt(z){const S=P&&P.ssnPaint;if(!S||S.s!==z.id)return null;const r=mlLoad().find(c=>c.id==='pc_'+S.pic&&(c.createdAt||0)>=S.t-1000);const p=byId(S.pic);
+  return r&&p?{id:r.id,u:r.svgDataUrl,en:p.en,tr:p.tr}:null}
+function ssnArtTap(b){const z=townSeason(),a=z&&ssnArt(z);if(!a)return;SFX.pop();b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');guide(`My ${a.en}!`,`Benim ${a.tr} resmim!`)}
 }

@@ -5,7 +5,7 @@ import {transform} from 'esbuild';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 const ROOT=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');const OUT=path.join(ROOT,'dist');
 fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(OUT,{recursive:true});
-const JS=['app.js','config.js','studio-manifest.js','varlik.js','data.js','data2.js','data3.js','data4.js','chars.js','haklar.js','tiers.js','bobo-bak.js','bobo-life.js','kelime-dongu.js','yas-uyum.js','ses-efekt.js','boya-arac.js','canlan.js','nazik.js','ozet.js','zaman.js','damga.js','sir.js','sure.js','yol.js','renk-kopru.js','agac.js','gorev.js','sozluk.js','tahmin.js','terzi-kuafor.js','sihirli-garaj.js','paket.js','studio-paketler.js','kitap.js','platform.js','sw.js'];
+const JS=['app.js','config.js','studio-manifest.js','varlik.js','data.js','data2.js','data3.js','data4.js','chars.js','haklar.js','tiers.js','bobo-bak.js','bobo-life.js','kelime-dongu.js','yas-uyum.js','ses-efekt.js','boya-arac.js','canlan.js','nazik.js','ozet.js','zaman.js','damga.js','sir.js','sure.js','yol.js','renk-kopru.js','agac.js','gorev.js','sozluk.js','tahmin.js','bakim.js','terzi-kuafor.js','sihirli-garaj.js','paket.js','studio-paketler.js','studio-baglar.js','kitap.js','platform.js','sw.js'];
 const CSS=['styles.css'];
 const COPY=['index.html','privacy.html','audio/index.json','audio/manifest.json','manifest.webmanifest','_headers','icon-192.png','icon-512.png','icon-maskable-512.png','fonts/fredoka-latin.woff2','fonts/fredoka-latin-ext.woff2','fonts/OFL.txt','shots/ss-1.png','shots/ss-2.png','shots/ss-3.png'];
 const put=(rel,data)=>{const f=path.join(OUT,rel);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,data)};

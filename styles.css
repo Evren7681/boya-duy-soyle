@@ -2988,7 +2988,7 @@ html.quiet .jr-ic{width:64px;height:64px}html.quiet .jr-me{min-height:64px}html.
 html.quiet .dq-s{width:96px;height:96px}
 /* Harita ve kasaba sahnesindeki nesneler: görünüş aynı kalır, çevresinde görünmez 96px dokunma alanı (hit96 kuralı) */
 html.quiet :is(.jr-bobo,.jr-hear,.jr-ch .round,.garden){position:relative}
-html.quiet :is(.jn,.town .tw-ter,.wm-hanger,.wm-sec,.wm-jar,.tw-sp,.tw-fr,.jr-crit,.wm-bobo,.jr-mas,.town .tw-lm,.jr-dbtn,.jr-bobo,.jr-hear,.jr-ch .round,.garden)::before{
+html.quiet :is(.jn,.town .tw-ter,.wm-hanger,.wm-sec,.wm-jar,.tw-sp,.tw-fr,.tw-ssn-art,.jr-crit,.wm-bobo,.jr-mas,.town .tw-lm,.jr-dbtn,.jr-bobo,.jr-hear,.jr-ch .round,.garden)::before{
   content:'';position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%}
 /* Günün görevleri, albüm, dinle kartı */
 html.quiet .scr :is([data-qg],.aw-empty .btn,.gn-tb .btn,.gn-add .btn,.mv-card){min-height:96px;min-width:96px}
@@ -3077,3 +3077,18 @@ html.quiet #garage .tk-again{min-width:96px;min-height:96px;font-size:36px}
 .tw-fr svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 2px rgba(61,50,44,.18))}
 .tw-fr.hop{animation:terPop .7s}
 @media (prefers-reduced-motion:reduce){.tw-fr.hop,.tw-ssn.pop{animation:none}}
+.ga-conf{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.ga-conf i{position:absolute;top:30%;width:10px;height:14px;border-radius:3px;animation:gaConf 1.8s ease-in forwards}
+@keyframes gaConf{0%{transform:translate(0,-40px) rotate(0);opacity:1}100%{transform:translate(var(--dx),180px) rotate(320deg);opacity:0}}
+/* Sprint 4: Aile paketi bilgi sayfası */
+.aile-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}
+.aile-g section{background:var(--soft);border-radius:16px;padding:10px 12px}.aile-g b{display:block;margin-bottom:4px}.aile-g ul{margin:0;padding-left:18px}.aile-g li{margin:2px 0;font-size:14px}
+.ms-fr{display:block;width:84px;height:84px;margin:0 auto -4px}.ms-fr svg{width:100%;height:100%;display:block}.ms-fr.hop{animation:terPop .7s}
+@media (prefers-reduced-motion:reduce){.ms-fr.hop{animation:none}}
+/* Sprint 4 · B: mevsim boyaması */
+.tw-ssn-go{position:absolute;width:76px;height:76px;margin-left:-38px;border-radius:50%;border:4px solid #fff;background:#FFF9EC;box-shadow:0 4px 0 var(--line);padding:6px;z-index:3;cursor:pointer;animation:terPop .5s}
+.tw-ssn-go.big{width:96px;height:96px;margin-left:-48px}
+.tw-ssn-go .tw-ssn-pv,.tw-ssn-go .tw-ssn-pv svg{display:block;width:100%;height:100%}.tw-ssn-go i{position:absolute;right:-6px;bottom:-6px;font-style:normal;font-size:22px}
+.tw-ssn-art{position:absolute;width:6%;min-width:56px;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;border:0;background:none;cursor:pointer;z-index:2;filter:drop-shadow(0 3px 3px rgba(61,50,44,.3))}
+.tw-ssn-art img{width:100%;height:100%;object-fit:contain;display:block}.tw-ssn-art.pop{animation:terPop .6s}
+@media (prefers-reduced-motion:reduce){.tw-ssn-go,.tw-ssn-art.pop{animation:none}}

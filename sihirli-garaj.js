@@ -48,7 +48,7 @@
   function step(car){if(car.mud.some(m=>m.s==='mud'))return 'sponge';if(car.mud.some(m=>m.s==='foam'))return 'water';
     if(!car.soaked||wet(car))return 'towel';return fixed(car)?'done':'wrench'}
   // anahtar seçenekleri: doğru alet + (young ? 1 : 3) diğer; sıra karışık ama tohumla tekrarlanabilir
-  function choices(id,o={}){const R=rnd(o.seed||Date.now()),oth=CARE.filter(c=>c.id!==id).sort(()=>R()-.5).slice(0,o.young?1:3);
+  function choices(id,o={}){if(typeof window!=='undefined'&&window.Bakim)return window.Bakim.choices(CARE,id,o);const R=rnd(o.seed||Date.now()),oth=CARE.filter(c=>c.id!==id).sort(()=>R()-.5).slice(0,o.young?1:3);
     return [CARE.find(c=>c.id===id),...oth].sort(()=>R()-.5)}
   function turn(car){if(fixed(car))return false;car.turns++;return true}
   function colorPhrase(car,col){const V=vehOf(car),t=TEX.find(x=>x.id===car.t)||TEX[0];

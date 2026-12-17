@@ -7,12 +7,26 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-17.65` (stüdyo kod paketleri 02–08); 2026-12-17'de yayınlandı, 42 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.65` (73 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-17.66` (Sprint 4 "Derinlik ve sağlamlık"); deneme yayını hazır, kullanıcı onayı bekleniyor |
+| **`main` üzerinde** | `.66` (74 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.66` Sprint 4 "Derinlik ve sağlamlık":**
+   - **Kuaför bakım zinciri:** ortak modül `bakim.js` (garaj da kullanır). Bobo aleti İngilizce ister (şampuan, duş, saç kurutma makinesi, tarak),
+     çocuk dinleyip bulur (3–4 yaşta 2, büyüklerde 4 seçenek; yanlış alet yalnız kıpırdar), sonra saçı ovalar. Adım şeridi cevabı göstermez.
+     **Bobo'nun saç tutamlarını boyama:** renkli tutam rengini seç, tutama dokun (3–4 yaşta sahneye dokunmak sıradaki tutamı boyar), "Pink hair!".
+   - **Pist:** araç Paket 05 pistinin gerçek yolunu izler (köprü, rampa); varışta kutlama takından konfeti.
+   - **Kod toparlama:** paketlerin bağlama tabloları `studio-baglar.js`'te (`window.StudioBag`, salt veri). Bağlama işlevlerinin `app.js`'ten
+     çıkması paylaşılan durumun açılmasını gerektiriyor → "app.js'i bölme" adımına bırakıldı. Paket dosyası açılışı yavaşlatmıyor
+     (CPU 4×'te fark ölçüm gürültüsü içinde); ertelenmiş yüklemeye gerek görülmedi, sınır testte (`sprint4`) izleniyor. Paket dosyası yoksa eski çizimler çalışır.
+   - **Ebeveynin ilk 15 saniyesi:** karşılama kartları artık güven vaadi (Reklam yok, satın alma yok · Takip yok · Sakin oyun); ürün kartları "Neler farklı?"da.
+     **Aile paketi bilgi sayfası** (ebeveyn paneli > Plan): ne ücretsiz / ne ücretli / nasıl iptal; düğme yok; ücret bayrağı kapalıyken görünmez.
+   - **Dostların Görevi (öneri A):** günün ekran dışı görevini bir dost verir (renk → Lulu, bul → Pipo, diğer → Toto); yapılınca sevinir, kasabada teşekkür eder (bir kez).
+   - **Mevsim boyaması (öneri B):** mevsim noktası "boya" düğmesi açar (kışta kardan adam, 23 Nisan balon…); boyanan eser o mevsim kasabada asılı durur, dokununca adını söyler.
+   - Testler: yeni `sprint4`; `terzi-kuafor` ve `odak-tanitim` yeni akışa göre (amaç aynı). 74 test; paralelde `nazik` yük altında bir kez düştü
+     (.63'te de görülen "hedef balon yok"; tek başına 2/2 geçti). dist, sunucu, birim, axe 0, çevrimdışı tamam.
 1. **`.65` Stüdyo kod paketleri 02–08 bağlandı** (zip'ler: `paket-02-03`, `paket-04-05-06`, `paket-07-08`):
    - **Tek çevirici:** `tools/kod-paket-cevir.mjs` (`npm run paketler`) `studio-drops/NN-*` kod paketlerini okur, kodu çalıştırmadan denetler
      (ağ, eval, depolama, DOM, zamanlayıcı yok; `window` yalnız `window.BDS_*` ataması), klasör içi import'ları sıralar ve tek düz dosya üretir:
@@ -106,9 +120,8 @@ Kod paketleri `01`–`08` bağlı: `studio-paketler.js` (`npm run paketler`).
 (ressam Bobo, terzi seti, gökkuşağı çayırı, alacakaranlık koyu, itfaiye çizgisi, teraryum öğeleri), yeni `drop-02-uyku-yildizlari`
 (uyku görselleri + yeni masal + yıldız roket), `ART_BIBLE.md`, `STUDIO_MANIFEST.md`, `CLAUDE_CODE_MASTER_PLAN.md`. Kullanıcı onayıyla işlenecek.
 
-## Sıradaki önerilen tur (Sprint 2, onay bekliyor)
+## Sıradaki önerilen tur (öneri)
 
-1. **Terzi & Kuaför bakım zinciri:** yıka → kurut → tara → giydir; garajdaki kelime-anahtar kalıbı (`Garaj.CARE`) ortak bir modüle taşınıp yeniden kullanılır.
-2. **Ebeveyn ilk 15 saniye + şeffaf "Aile paketi" taslağı:** ilk açılışta 3 kartlık değer önerisi (reklamsız, takipsiz, sakin); ebeveyn köşesinde
-   ne ücretsiz / ne ücretli / nasıl iptal edilir sayfası (bayrak kapalıyken görünmez).
-3. **app.js'i bölmeye başlamak:** ekran kayıt defteri + garaj ekran kodunun `garaj-ekran.js`'e taşınması (davranış aynı, testler kanıtlar).
+1. **app.js'i bölme 1. adım:** ekran kayıt defteri + paylaşılan durum için küçük bir köprü (`P`, `guide`, `say`…); ardından paket bağlama işlevleri `studio-baglar.js`'e.
+2. **Yaşa göre otomatik zorluk:** kuaför/garaj/pist seçenek sayısı ve ipucu sıklığı çocuğun başarısına göre sessizce ayarlansın (`bakim.js` üzerinden).
+3. **Akşam ritüeli tek akış:** Bobo'yu Uyut + Sofra Kartı + bugünün kelimeleri + dostların uykulu iyi geceleri.

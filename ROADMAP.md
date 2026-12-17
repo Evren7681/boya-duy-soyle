@@ -10,7 +10,7 @@ Amaç: sonraki her özelliğin üstüne güvenle kurulacağı zemin; ebeveyn gü
 
 - [x] **Hak ve özellik bayrağı katmanı** (`.62`) (`haklar.js`): `Haklar.var('aile')`, `Bayrak.acik('x')`; `tiers.js` buraya bağlanır, kapalı kalır.
       Kural testle korunur: çocuk ekranlarında fiyat, satın alma, kilit simgesi yok; kilitli içerik çocuğa hiç görünmez.
-- [ ] **Ebeveyn köşesinde "Aile paketi" bilgi sayfası** (bayrak kapalıyken görünmez): ne ücretsiz, ne ücretli, nasıl iptal edilir: şeffaf taslak.
+- [x] **Ebeveyn köşesinde "Aile paketi" bilgi sayfası** (`.66`) (bayrak kapalıyken görünmez): ne ücretsiz, ne ücretli, nasıl iptal edilir: şeffaf taslak.
 - [x] **Görsel yuva kayıt defteri** (`.62`, `npm run studio:durum`): tüm görsel yuvaları (anahtar, boyut, yedek SVG) tek listede; `npm run studio:durum` hangi yuvanın
       stüdyo görseliyle, hangisinin yedekle çalıştığını raporlar. Her drop için `INTEGRATION_CONTRACT.md` şablonu.
 - [x] **Boyama araç çubuğu 3–4 yaş** (`.62`): Geri al, Silgi, Baştan × 96 px (telefonda Geri al + Silgi).
@@ -24,7 +24,7 @@ Amaç: sonraki her özelliğin üstüne güvenle kurulacağı zemin; ebeveyn gü
 Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı döngüsü kesintisiz, şaşırtıcı, tekrar oynanır.
 
 - [x] **Garaj bakım zinciri** (`.62`): köpürt → durula → kurula → tamir, her aleti İngilizce adıyla bul.
-- [ ] **Terzi & Kuaför bakım zinciri:** yıka → kurut → tara → giydir; garajdaki kalıp ortak modüle taşınır.
+- [x] **Terzi & Kuaför bakım zinciri** (`.66`): yıka → kurut → tara → giydir; garajdaki kalıp ortak modüle taşınır.
 - [ ] **Kelime = anahtar:** atölyelerde ve pistte engeli İngilizce kelime açar (masal kapısındaki `gatePlan` deseni yaygınlaşır).
 - [ ] **Yaşa göre otomatik zorluk:** seçenek sayısı, kelime kalıbı uzunluğu, ipucu sıklığı çocuğun başarısına göre sessizce ayarlanır.
 - [ ] **Pist:** garajda yapılan araç pistte koşar; engelleri kelimeyle açar; kaybetmek yok, varış her zaman kutlanır.
@@ -35,7 +35,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 
 - [ ] **Etkileşimli masal kalitesi:** dallanan seçimler, çocuğun eseri masalda kahraman olur, değer kazanımı masal sonunda sorusuz pekişir.
 - [ ] **Akşam ritüeli:** Bobo'yu Uyut + Sofra Kartı + bugünün kelimeleri tek akışta; ebeveyne 15 saniyelik "bugün ne öğrendi" özeti.
-- [ ] **Ebeveyn ilk 15 saniye:** ilk açılışta değer önerisi (reklamsız, takipsiz, sakin) 3 kartta.
+- [x] **Ebeveyn ilk 15 saniye** (`.66`): ilk açılışta değer önerisi (reklamsız, takipsiz, sakin) 3 kartta.
 - [ ] **Ücret açılışı:** hak katmanı açılır, mağaza abonelik/tek seferlik paket, yalnız ebeveyn kapısı arkasında.
 - [ ] **En son:** seslendirme / ses dosyaları, TTS ince ayarı, APK/AAB, mağaza görselleri ve metinleri.
 
@@ -48,6 +48,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - `.61`: Büyük parmaklar (3–4 yaşta 96 px).
 - `.62`: Sprint 1 "Sağlam temel": hak katmanı, görsel yuva kaydı, 3–4 yaş boyama araçları, garaj bakım zinciri, Gölge Parmak, Eserin Yolculuğu.
 - 2026-12-17: kalıcı hafıza (CLAUDE.md, HANDOFF.md, ROADMAP.md).
+- `.66`: Sprint 4: kuaför bakım zinciri + saç boyama (`bakim.js`), pistte gerçek yol, `studio-baglar.js`, ilk 15 saniye kartları + Aile paketi sayfası, Dostların Görevi, mevsim boyaması.
 - `.65`: stüdyo kod paketleri 02–08 (4 atmosferli kasaba, macera/uyku sahneleri + Dim-to-Sleep, Terzi Bobo 5 yuva, garaj 3 aşama + köprülü pist, büyüyen ağaç, nefes sahnesi, hatıra çerçeveleri, mevsim katmanı, Pipo/Lulu/Toto).
 - `.64`: drop-01 eksik görselleri + drop-02 Uyku Yıldızları (resimli ritüel adımları, Ay Dede uyku masalı, teraryum gece bahçesi).
 - `.63`: Paket 01 Bobo: 12 poz + 5 eşya yuvası (outfit, pouch, neck, head, hand) ekranlara bağlandı; dolapta eşya rafı, kesede çocuğun eseri, uyku ritüelinde Bobo.
