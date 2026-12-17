@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-17.64` (büyük zip görselleri: drop-01 eksikleri + drop-02 Uyku Yıldızları); 2026-12-17'de yayınlandı, 42 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-17.65` (stüdyo kod paketleri 02–08); deneme yayını hazır, kullanıcı onayı bekleniyor |
+| **Canlıda** | `2026-12-17.65` (stüdyo kod paketleri 02–08); 2026-12-17'de yayınlandı, 42 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
 | **`main` üzerinde** | `.65` (73 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 

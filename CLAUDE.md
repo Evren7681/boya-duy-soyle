@@ -153,5 +153,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-17)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.64`; `main`'de `.65` (kod paketleri 02–08) yayın onayı bekliyor.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.65` (kod paketleri 01–08 bağlı), `main` ile aynı.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.
