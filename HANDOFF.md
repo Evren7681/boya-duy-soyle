@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-17.60` |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-17.62` (Sprint 1 "Sağlam temel"); `.61` (Büyük parmaklar) da içinde |
-| **`main` üzerinde** | `13142cf`: `.60` + PR #1 birleştirmesi. PR #1 yalnız `yama/` paket dosyalarını taşıdı, `.61` kodu `main`'e geçmedi; `.61`, belge turu ve `.62` zip devriyle bekliyor (`boya-tur-2.zip`, `yama/` klasörünü de kaldırır) |
+| **Canlıda** | `2026-12-17.62` (Sprint 1 "Sağlam temel" + `.61` Büyük parmaklar); 2026-12-17'de yayınlandı, 40 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
+| **`main` üzerinde** | `.62` + test listesi düzeltmesi (`package.json`: 70 test, her biri bir kez). `boya-61-62.zip` uygulandı |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
@@ -37,7 +37,8 @@
 
 ## Açık eksikler
 
-- **Yayın / gönderim:** `.61` + `.62` `main`'de değil; diğer hesap `boya-tur-2.zip`'i uygulamalı, sonra `yama/61-buyuk-parmak` dalını silmeli (PR #1 ile birleşti, artık gereksiz).
+- **Eski dal:** `yama/61-buyuk-parmak` GitHub'da duruyor (PR #1 ile birleşti, gereksiz). Yayın yapan oturum silme iznine sahip değil (403); GitHub'dan elle silinebilir.
+- **Zip devrinde dikkat:** `package.json` `scripts.test` satırı elle birleştirilirken bozulmuştu (yinelenen, `&&`'siz komutlar); yeni test eklerken listeyi kontrol et.
 - **Gizlilik metni:** `index.html` içindeki gizlilik bölümünde `[iletişim adresi]` yer tutucusu duruyor; mağaza öncesi doldurulmalı (kullanıcı verir).
 - **Mimari:** `app.js` ~660 KB tek blok; bölme Faz 1'de.
 - **İçerik dengesi:** 5 şarkı, 6 dinleme hikâyesi, 11 konuşma kartı.

@@ -152,6 +152,6 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-17)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.60`; `.61` (Büyük parmaklar) ve `.62` (Sprint 1 "Sağlam temel") zip devriyle
-diğer hesapta `main`'e alınmayı ve onayla yayınlanmayı bekliyor. Sıradaki: Sprint 2 önerisi HANDOFF.md'de (onay bekliyor).
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.62` (Sprint 1 "Sağlam temel" + `.61` Büyük parmaklar), `main` ile aynı.
+Sıradaki: Sprint 2 önerisi HANDOFF.md'de (onay bekliyor).
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.
