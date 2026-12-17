@@ -7,12 +7,24 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-17.63` (Paket 01 Bobo: 12 poz + 5 eşya yuvası); 2026-12-17'de yayınlandı, 41 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.63` (Paket 01 entegrasyonu, 71 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-17.64` (büyük zip görselleri: drop-01 eksikleri + drop-02 Uyku Yıldızları); kullanıcı "canlıya al" dedi |
+| **`main` üzerinde** | `.64` (72 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.64` Büyük zip görselleri (drop-01 eksikleri + drop-02 "Uyku Yıldızları"):**
+   - Drop-01'in eksik 6 görseli geldi: Ressam Bobo, terzi başlıkları (4 hücre), gökkuşağı çayırı ve alacakaranlık tepesi (Kayıp Gökkuşağı masalı),
+     itfaiye boyama sayfası, teraryum süsleri (6 hücre).
+   - **Teraryum süsleri artık kutu değil:** tarayıcı ızgara hücrelerinin düz kâğıt zeminini kenardan taşma dolgusuyla saydamlaştırır
+     (`cutout`, yalnız teraryum alanı; çizgiyle kapalı açık renkli iç alanlar, ör. bulut, korunur).
+   - **Drop-02 Uyku Yıldızları:** yeni `bedtime` alanı. Uyku ritüeli adım düğmeleri resimli: pijamalı Bobo, yıldızlı yorgan, yıldız lamba (okumadan anlaşılır).
+     **Yeni uyku masalı "Bobo ve Uykulu Ay Dede"** (5 sayfa, 3. sayfada seçim, değer: huzur): stüdyo masal biçimi (`scenes[]`) tarayıcıda uygulama biçimine
+     çevrilir (`studioTale`); aynı sahneyi paylaşan sayfalar kendi dokunma noktalarını gösterir (`page`). Çocuğun eseri yoksa kahraman **Yıldız Roketi** SVG'si
+     ("senin kahramanın" denmez). Gouache yatak odası 20 masalın `starlight_bedroom` sahnesine de geldi (drop-02-bobo-sahneler'in beklediği yuva).
+   - **Akşam sakin saatte teraryum gece bahçesi:** gökyüzü lavanta geceye döner, güneş hilal ay olur, yıldızlar parlar; süsler gece karşılıklarına döner
+     (uyuyan baykuş, yıldız fener, ateşböceği kavanozu, gece çiçekleri), dokununca İngilizcesi söylenir.
+   - Yer bekleyenler: uyku setinden peluş ayı ve uyku bandı, Yıldız Roketi boyama sayfası (garajda roket araç yok). Yeni test: `tests/uyku-yildizlari.cjs`.
 1. **`.63` Paket 01 "Bobo İfade & Eylem Kütüphanesi"** (`studio-drops/01-bobo-duygu-ve-pozlar/`):
    - Paketin ES modülleri okunup denetlendi (yalnız SVG metni üretiyor) ve `tools/bobo01-cevir.mjs` ile düz betiğe çevrildi: **`bobo-pack01.js`**
      (üretilen dosya, elle değiştirme; `npm run bobo01`). Test, dosyanın kaynakla aynı olduğunu da denetler. `studio-tara` bu kod paketini hata saymaz.

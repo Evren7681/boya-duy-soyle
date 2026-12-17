@@ -1,0 +1,246 @@
+{
+  "id": "tale-drop-02-sleepy-moon",
+  "version": "1.0.0",
+  "artBible": {
+    "style": "Modern European Storybook Gouache & Watercolor — Calm Bedtime Palette",
+    "outlineHex": "#3D322C",
+    "palette": ["#FFFDF7", "#B8A1D9", "#6BA3BE", "#F2CC8F", "#81B29A", "#E07A5F"]
+  },
+  "titleTr": "Bobo ve Uykulu Ay Dede",
+  "titleEn": "Bobo and the Sleepy Moon",
+  "valueId": "calmness",
+  "valueTr": "Huzur ve İyi Geceler",
+  "valueEn": "Peace and Goodnight",
+  "leafColor": "#B8A1D9",
+  "isBedtime": true,
+  "magicLoopLink": {
+    "preferredWordEn": "star rocket",
+    "storyRole": "vehicle",
+    "fallbackAsset": "garage-starrocket-hero.svg"
+  },
+  "scenes": [
+    {
+      "sceneNumber": 1,
+      "id": "scene_01_cozy_bedroom",
+      "backgroundFile": "story_starlight_bedroom.jpg",
+      "aspectRatio": "16:9",
+      "boboPose": "sleepy_yawn",
+      "characterSafeZone": { "boboXPercent": 46, "boboYPercent": 72, "heroXPercent": 70, "heroYPercent": 74 },
+      "age34Tr": "İyi akşamlar! Bobo pijamasını giydi, pencereden Ay Dede'ye baktı.",
+      "age34En": "Good evening! Bobo puts on pajamas and waves at the moon.",
+      "age57Tr": "Yıldız lambası sıcacık yanarken Bobo adaçayı çizgili pijamasını giyip yumuşacık yıldız yastığına sarıldı. Kemerli pencereden dışarı baktığında Ay Dede tatlı tatlı esniyordu!",
+      "age57En": "As the warm star lamp glowed softly, Bobo put on his sage-striped pajamas and hugged his plush star pillow. Outside the arched window, the crescent moon gave a big gentle yawn!",
+      "hotspots": [
+        {
+          "id": "hs_d2_s1_lamp",
+          "xPercent": 9,
+          "yPercent": 56,
+          "wordEn": "star lamp",
+          "wordTr": "yıldız lambası",
+          "effect": "stars",
+          "reactionTr": "Lamba yumuşacık bal sarısı bir ninni ışığı yaydı.",
+          "reactionEn": "The star lamp glows with a soft honey lullaby light."
+        },
+        {
+          "id": "hs_d2_s1_window",
+          "xPercent": 34,
+          "yPercent": 28,
+          "wordEn": "night window",
+          "wordTr": "gece penceresi",
+          "effect": "stars",
+          "reactionTr": "Pencereden minik yıldızlar Bobo'ya göz kırptı!",
+          "reactionEn": "Tiny evening stars wink through the window!"
+        },
+        {
+          "id": "hs_d2_s1_books",
+          "xPercent": 89,
+          "yPercent": 64,
+          "wordEn": "storybooks",
+          "wordTr": "masal kitapları",
+          "effect": "sparkles",
+          "reactionTr": "Raftaki masal kitapları fısıldadı: 'Huzurlu uykular!'",
+          "reactionEn": "The storybooks whisper: 'Sweet dreams!'"
+        }
+      ],
+      "artBiblePrompt": "Wide 16:9 cozy European storybook toddler bedroom at gentle bedtime, arched window showing lavender night sky, glowing star bedside lamp on left, sage round rug, low bookshelf on right, open empty foreground for Bobo, zero characters, zero text."
+    },
+    {
+      "sceneNumber": 2,
+      "id": "scene_02_soft_quilt_color",
+      "backgroundFile": "story_starlight_bedroom.jpg",
+      "aspectRatio": "16:9",
+      "boboPose": "gentle_help",
+      "miniColoringStop": {
+        "propTr": "Uyku Yıldızı Yastığı",
+        "propEn": "sleepy star pillow",
+        "promptTr": "Bobo'nun yıldız yastığına en sakin uyku rengini seç!",
+        "promptEn": "Pick a soothing bedtime color for Bobo's star pillow!"
+      },
+      "characterSafeZone": { "boboXPercent": 42, "boboYPercent": 72, "heroXPercent": 68, "heroYPercent": 74 },
+      "age34Tr": "Ay Dede'nin bulut yastığı kaybolmuş! Ona yardım edelim mi?",
+      "age34En": "The moon needs a soft pillow! Shall we help?",
+      "age57Tr": "Bobo fısıldadı: 'Ay Dede bütün gece gökyüzünü aydınlatıp yorulmuş, yumuşak bir bulut yastığı arıyor!' Önce yıldız yastığına huzurlu bir renk verip yola çıkmaya hazırlandılar.",
+      "age57En": "Bobo whispered, 'The sleepy moon has been shining all evening and wants a cozy cloud pillow!' First they chose a peaceful color for the star pillow before floating outside.",
+      "hotspots": [
+        {
+          "id": "hs_d2_s2_rug",
+          "xPercent": 74,
+          "yPercent": 88,
+          "wordEn": "soft rug",
+          "wordTr": "yumuşak halı",
+          "effect": "sparkles",
+          "reactionTr": "Adaçayı yeşili halı pamuk gibi yumuşacıktı.",
+          "reactionEn": "The sage-green rug feels soft as cotton."
+        },
+        {
+          "id": "hs_d2_s2_curtain",
+          "xPercent": 20,
+          "yPercent": 36,
+          "wordEn": "cream curtain",
+          "wordTr": "krem perde",
+          "effect": "stars",
+          "reactionTr": "Ilık gece rüzgârı perdeyi usulca salladı.",
+          "reactionEn": "A warm night breeze gently sways the curtain."
+        }
+      ],
+      "artBiblePrompt": "Same serene 16:9 European storybook bedroom at twilight, soft watercolor paper grain, calm warm bedtime glow, wide open floor space for Bobo holding his star pillow."
+    },
+    {
+      "sceneNumber": 3,
+      "id": "scene_03_moonlight_choice",
+      "backgroundFile": "story_moonlight_hill.jpg",
+      "aspectRatio": "16:9",
+      "boboPose": "thinking",
+      "characterSafeZone": { "boboXPercent": 34, "boboYPercent": 76, "heroXPercent": 66, "heroYPercent": 74 },
+      "age34Tr": "Ay ışığı tepesindeyiz! Ay Dede'ye nasıl iyi geceler diyelim?",
+      "age34En": "We are on Moonlight Hill! How should we say goodnight?",
+      "age57Tr": "Lavanta gökyüzünün altında ateşböcekleri dans ederken Bobo tepeden Ay Dede'ye el salladı. 'Ay Dede'nin mışıl mışıl uyuması için ne yapalım?' diye sana sordu.",
+      "age57En": "Under the soft lavender sky where golden fireflies drifted slowly, Bobo waved up at the moon. 'How should we tuck the sleepy moon in tonight?' he asked you.",
+      "choice": {
+        "promptTr": "Ay Dede'yi hangi sakin sürprizle uyutalım?",
+        "promptEn": "Which calm bedtime surprise should Bobo share?",
+        "options": [
+          {
+            "id": "opt_star_rocket",
+            "labelTr": "Yıldız Roketiyle Bulut Yastığı Götürelim",
+            "labelEn": "Float up a cloud pillow in the Star Rocket!",
+            "boboPose": "proud_clap",
+            "replyTr": "Fııss! Sessiz Yıldız Roketi pamuk gibi süzülüp Ay Dede'nin altına yumuşacık bulut yastığını koydu.",
+            "replyEn": "Whoosh! The quiet Star Rocket floats softly and tucks a fluffy cloud under the moon."
+          },
+          {
+            "id": "opt_firefly_lullaby",
+            "labelTr": "Ateşböcekleriyle Sessiz Bir Ninni Söyleyelim",
+            "labelEn": "Hum a gentle lullaby with the fireflies!",
+            "boboPose": "sleepy_yawn",
+            "replyTr": "Hımm... Altın ateşböcekleri yavaşça parlayıp sönerek Ay Dede'ye tatlı bir ninni fısıldadı.",
+            "replyEn": "Hmm... Golden fireflies glow slowly like a quiet lullaby for the moon."
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "hs_d2_s3_moon",
+          "xPercent": 32,
+          "yPercent": 24,
+          "wordEn": "sleepy moon",
+          "wordTr": "uykulu ay",
+          "effect": "stars",
+          "reactionTr": "Ay Dede gözlerini kırptı: 'Ne kadar naziksiniz...'",
+          "reactionEn": "The sleepy moon smiles softly: 'How kind you are...'"
+        },
+        {
+          "id": "hs_d2_s3_firefly",
+          "xPercent": 52,
+          "yPercent": 28,
+          "wordEn": "firefly",
+          "wordTr": "ateşböceği",
+          "effect": "sparkles",
+          "reactionTr": "Minik ateşböceği altın bir yıldız izi bıraktı.",
+          "reactionEn": "The tiny firefly leaves a gentle golden sparkle."
+        },
+        {
+          "id": "hs_d2_s3_trees",
+          "xPercent": 92,
+          "yPercent": 42,
+          "wordEn": "sleepy trees",
+          "wordTr": "uyuyan ağaçlar",
+          "effect": "leaves",
+          "reactionTr": "Ağaç yaprakları 'şşş...' diye ninni fısıldadı.",
+          "reactionEn": "The leaves rustle softly: 'Shhh... goodnight.'"
+        }
+      ],
+      "artBiblePrompt": "Wide 16:9 dreamy European storybook moonlit hillside meadow, pastel lavender and sky-blue sky, smiling honey-yellow crescent moon tucked in cream clouds, golden fireflies, open calm foreground."
+    },
+    {
+      "sceneNumber": 4,
+      "id": "scene_04_moon_tucked_in",
+      "backgroundFile": "story_moonlight_hill.jpg",
+      "aspectRatio": "16:9",
+      "boboPose": "sleepy_yawn",
+      "characterSafeZone": { "boboXPercent": 38, "boboYPercent": 76, "heroXPercent": 64, "heroYPercent": 76 },
+      "age34Tr": "Ay Dede bulut yorganına sarıldı. Şimdi derin bir nefes alalım...",
+      "age34En": "The moon hugs its cloud blanket. Let's take a slow breath...",
+      "age57Tr": "Ay Dede yumuşacık bulutuna yaslanıp huzurla gülümsedi. Bobo da küçük patisini kalbine koyup yavaşça derin bir uyku nefesi aldı ve verdi.",
+      "age57En": "The crescent moon nestled into its fluffy cloud and closed its eyes with a smile. Bobo placed a paw on his tummy and took one slow, peaceful bedtime breath.",
+      "hotspots": [
+        {
+          "id": "hs_d2_s4_cloud_pillow",
+          "xPercent": 24,
+          "yPercent": 34,
+          "wordEn": "cloud pillow",
+          "wordTr": "bulut yastık",
+          "effect": "sparkles",
+          "reactionTr": "Puf! Bulut yastık sıcacık ve yumuşacık oldu.",
+          "reactionEn": "Poof! The cloud pillow feels warm and cozy."
+        },
+        {
+          "id": "hs_d2_s4_meadow_flowers",
+          "xPercent": 16,
+          "yPercent": 84,
+          "wordEn": "night flowers",
+          "wordTr": "gece çiçekleri",
+          "effect": "stars",
+          "reactionTr": "Çayır çiçekleri yapraklarını kapatıp uykuya daldı.",
+          "reactionEn": "The meadow flowers fold their petals to sleep."
+        }
+      ],
+      "artBiblePrompt": "Same serene 16:9 moonlit hillside meadow with slightly softer dimmed twilight glow, quiet floating fireflies, peaceful lullaby atmosphere."
+    },
+    {
+      "sceneNumber": 5,
+      "id": "scene_05_goodnight_bobo",
+      "backgroundFile": "story_starlight_bedroom.jpg",
+      "aspectRatio": "16:9",
+      "boboPose": "sleeping_blanket",
+      "characterSafeZone": { "boboXPercent": 50, "boboYPercent": 76, "heroXPercent": 72, "heroYPercent": 76 },
+      "age34Tr": "İyi geceler Bobo, iyi geceler güzel arkadaşım. Yarın yine oynarız!",
+      "age34En": "Goodnight Bobo, goodnight dear friend. See you tomorrow!",
+      "age57Tr": "Odasına dönen Bobo yıldız yastığına sarılıp yorganını çekti. Gece lambası usulca kısılırken fısıldadı: 'Bugün harika şeyler boyadık. İyi geceler, tatlı rüyalar!'",
+      "age57En": "Back in his cozy room, Bobo pulled up his patchwork star quilt and hugged his pillow. As the star lamp dimmed gently, he whispered: 'Goodnight, sweet dreams—we will paint again tomorrow!'",
+      "hotspots": [
+        {
+          "id": "hs_d2_s5_dim_lamp",
+          "xPercent": 9,
+          "yPercent": 56,
+          "wordEn": "goodnight light",
+          "wordTr": "iyi geceler ışığı",
+          "effect": "stars",
+          "reactionTr": "Yıldız lambası kısıldı ve odaya huzur doldu.",
+          "reactionEn": "The star lamp dims softly. Goodnight!"
+        },
+        {
+          "id": "hs_d2_s5_moon_bye",
+          "xPercent": 38,
+          "yPercent": 22,
+          "wordEn": "sweet dreams",
+          "wordTr": "tatlı rüyalar",
+          "effect": "stars",
+          "reactionTr": "Ay Dede pencereden gülümsedi: 'Tatlı rüyalar!'",
+          "reactionEn": "The moon smiles through the window: 'Sweet dreams!'"
+        }
+      ],
+      "artBiblePrompt": "Same cozy 16:9 European storybook bedroom as Scene 1 with gently dimmed warm bedside lamp glow for calm screen-off bedtime transition."
+    }
+  ]
+}

@@ -42,7 +42,7 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 | Komut | Ne | Süre |
 |---|---|---|
 | `npm run test:hizli` | 7 hızlı test, sık kullanım | ~1 dk |
-| `npm run test:paralel` | tam takım (71 test), 4 iş | ~8 dk |
+| `npm run test:paralel` | tam takım (72 test), 4 iş | ~8 dk |
 | `npm test` | tam takım, sıralı | ~13 dk |
 | `node tests/birim.cjs` | saf modüller, tarayıcısız | ~1 sn |
 | `npm run -s build && npm run -s test:dist && npm run -s test:server` | dağıtım paketi + hesap sunucusu | |
@@ -152,6 +152,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-17)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.63` (Paket 01 Bobo 12 poz + 5 eşya yuvası), `main` ile aynı.
-Sıradaki: büyük zip'teki görseller (drop-01 eksikleri, drop-02-uyku-yildizlari) onayla işlenecek; Sprint 2 önerisi HANDOFF.md'de.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: `.64` (büyük zip görselleri) yayına alınıyor; ardından kod paketleri 02–08 sırayla bağlanacak.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

@@ -4251,7 +4251,7 @@ function ptSceneSvg(id,o){const S=window.BDS_STORY_SCENES,V=window.Varlik,k='sce
     <g data-story-bobo-slot transform="translate(${bx}, ${by})">${o.boboSvgDataUrl?`<image href="${o.boboSvgDataUrl}" x="${-bs/2}" y="${-bs/2}" width="${bs}" height="${bs}"/>`:''}</g>
     <g data-story-hero-slot transform="translate(${hx}, ${hy})">${c&&c.svgDataUrl?`<image href="${c.svgDataUrl}" x="${-hs/2}" y="${-hs/2}" width="${hs}" height="${hs}" data-creation-id="${esc(c.id||'')}"/>`:''}</g></svg>`}
 function openPtale(id,o={}){PT.gate=null;PT.got=[];const E=window.BDS_STORY_ENGINE;if(!E)return;
-  PT.s=E.createStorySession(id,{age:age(),paintedCreations:o.hero?[o.hero]:mlLoad()});if(o.hero&&o.hero.id)artTripAdd(o.hero.id,'tale');PT.uid=(PT.uid||0)+1;
+  PT.s=E.createStorySession(id,{age:age(),paintedCreations:o.hero?[o.hero]:mlLoad()});{const V=window.Varlik,k=PT.s.tale.heroFallback;if(!PT.s.heroCreation&&k&&V&&V.has(k))PT.s.heroCreation={svgDataUrl:V.url(k),animType:'float',studio:1}}if(o.hero&&o.hero.id)artTripAdd(o.hero.id,'tale');PT.uid=(PT.uid||0)+1;
   show('ptale');$('ptTitle').textContent=PT.s.tale.titleTr;$('ptDone').hidden=true;
   ptRenderScene();ptRenderPage(true)}
 // sahne: resimli kitap svg + çocuğun eseri (data-story-hero-slot) + Bobo (data-story-bobo-slot)
@@ -4266,7 +4266,7 @@ function ptPose(){const s=PT.s,g=$('ptStage').querySelector('[data-story-bobo-sl
 // sayfa kendi sahnesini seçebilir (stüdyo masalları); sıcak noktalar o sahneye aitse yalnız orada görünür
 function ptSid(){const s=PT.s;if(!s)return null;const pg=s.tale.pages[s.pageIndex]||{};return pg.sceneId||s.tale.sceneId}
 function ptSpots(){const id=ptSid();ptScSpots(id);const s=PT.s,sc=(s.tale.hotspots||[]).some(h=>h._sc&&h.sceneId===id);
-  return window.BDS_STORY_ENGINE.getAgeHotspots(Object.assign({},s.tale,{hotspots:(s.tale.hotspots||[]).filter(h=>h.sceneId===id||(!h.sceneId&&!sc))}),s.age)}
+  return window.BDS_STORY_ENGINE.getAgeHotspots(Object.assign({},s.tale,{hotspots:(s.tale.hotspots||[]).filter(h=>(h.sceneId===id||(!h.sceneId&&!sc))&&(h.page==null||h.page===s.pageIndex))}),s.age)}
 // stüdyo sahne görseli geldiyse (Sprint 3 · adım 4): masalın genel noktaları koddaki çizime göre yerleştirildiği için
 // o sahnede yerine görselin kendi noktaları (drop.json) kullanılır. Masal o sahneye özel nokta taşıyorsa (drop masalları) dokunulmaz.
 function ptScSpots(id){const s=PT.s,V=window.Varlik,k='scene/'+id;if(!s||!id||!(V&&V.has(k)))return;const H=s.tale.hotspots||[];
@@ -4315,7 +4315,7 @@ function ptFinish(){const s=PT.s,L=s.kindnessLeaf;ptPose();$('ptNext').hidden=tr
   $('ptDone').hidden=false;SFX.ok();if(L)say(L.messageEn)}
 
 // =============== Paket 4a: Bobo'yu Uyut (sure.js 'done' → sert kilit yerine 3 adımlı ağlatmayan kapanış) ===============
-function ritIc(id){return {pajamas:'👕',blanket:'🛏️',dim_lamp:'💡'}[id]}
+function ritIc(id){const V=window.Varlik,k={pajamas:'bobo/bedtime_pajama',blanket:'bedtime/star_quilt',dim_lamp:'bedtime/star_lantern'}[id];if(k&&V&&V.has(k))return `<img class="rit-pic" src="${esc(V.url(k))}" alt="">`;return {pajamas:'👕',blanket:'🛏️',dim_lamp:'💡'}[id]}
 function ritStart(){const R=window.BDS_BEDTIME_RITUAL,box=$('stopRit');if(!R||!box||!window.BDS_SCENES)return false;
   if(P.ritD===dk()){box.hidden=true;$('stop').classList.remove('rit-on');return false}
   ritStart.s=R.createBedtimeRitualSession();box.hidden=false;$('stop').classList.add('rit-on');
@@ -4730,10 +4730,14 @@ const TER_DEC=[
 // 3–4 yaşta dokunma alanı: tablette ≈96px (sahne biriminde 116); telefonda sahne küçülür, alan en az ≈60px olacak kadar büyür (en çok 150)
 let TER_HIT=116;
 function terHitFor(sv){const w=sv&&sv.getBoundingClientRect?sv.getBoundingClientRect().width:0;TER_HIT=w>0?Math.round(Math.min(150,Math.max(116,100/(w/800)))):116;return TER_HIT}
-function terDecWords(){const V=window.Varlik,sp=V?V.spots('terrarium/elements_3x2'):[],W={};sp.map(vkSp).forEach(h=>{if(h&&h.id&&h.wordEn)W[h.id]=h});return W}
+function terDecWords(){const V=window.Varlik,W={};['terrarium/elements_3x2','terrarium/night_garden_3x2'].forEach(k=>(V?V.spots(k):[]).map(vkSp).forEach(h=>{if(h&&h.id&&h.wordEn)W[h.id]=h}));return W}
+// gece bahçesi (drop-02 terrarium.night_garden_3x2): akşam sakin saatte gündüz süsleri aynı yerde gece karşılıklarına döner
+const TER_NIGHT={mushroom_cottage:'sleeping_owl',apple_tree:'star_lantern',rainbow_cloud:'firefly_jar',wildflowers:'moonflowers',pond:'moonlit_pond'};
+function terNight(){const V=window.Varlik;return !!(V&&isCalm()&&['sleeping_owl','star_lantern','firefly_jar','moonflowers'].every(id=>V.has('terrarium/'+id)))}
 function terDecor(sv){if(!sv||sv.querySelector('#terrarium-decor-layer'))return;terHitFor(sv);const cr=sv.querySelector('#terrarium-creatures-layer');if(!cr)return;const V=window.Varlik,W=terDecWords();
   const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('id','terrarium-decor-layer');
-  g.innerHTML=TER_DEC.map(d=>{const w=W[d.id]||d,k='terrarium/'+d.id,st=!d.hit&&V&&V.has(k);const [x,y,bw,bh]=d.b;
+  const nt=terNight();if(nt){g.setAttribute('data-night','1');terNightSky(sv)}
+  g.innerHTML=TER_DEC.map(d0=>{const d=nt&&TER_NIGHT[d0.id]?Object.assign({},d0,{id:TER_NIGHT[d0.id]}):d0,w=W[d.id]||d,k='terrarium/'+d.id,st=!d.hit&&V&&V.has(k);const [x,y,bw,bh]=d.b;
     const q=young()?Math.max(0,(TER_HIT-Math.min(bw,bh))/2):0;
     return `<g class="ter-dec" data-dec="${d.id}" data-en="${esc(w.wordEn||d.en)}" data-tr="${esc(w.wordTr||d.tr)}" role="button" tabindex="0" aria-label="${esc(w.wordTr||d.tr)}"${st?' data-studio="1"':''}><rect class="ter-hit" x="${x-q}" y="${y-q}" width="${bw+2*q}" height="${bh+2*q}" fill="#000" fill-opacity="0"/>${st?V.svgImage(k,{x,y,w:bw,h:bh}):d.d}</g>`}).join('');
   cr.parentNode.insertBefore(g,cr)}
@@ -4875,4 +4879,13 @@ $('jrBox').addEventListener('click',e=>{const b=e.target.closest('[data-b01]');i
 // uyku ritüeli: Bobo esner → pijamasını giyer → yorganın altında uyur
 function ritBobo(){const el=byId0('ritBb'),s=ritStart.s;if(!el||!s||!window.BDS_BOBO_PACK01)return;const d=s.completedStepIds||[];
   const pose=s.isAllAsleep?'sleeping_blanket':d.includes('pajamas')?'pajama_ready':'sleepy_yawn';if(el.dataset.pose===pose)return;el.dataset.pose=pose;el.innerHTML=boboCode(pose)}
+
+// gece bahçesinde gök de akşama döner: gökyüzü/tepe renkleri (CSS değişkenleri), güneş → hilal ay, birkaç sakin yıldız
+function terNightSky(sv){if(!sv||sv.classList.contains('ter-night'))return;sv.classList.add('ter-night');
+  [['--bds-sky-top','#2E3270'],['--bds-sky-mid','#5D5A9E'],['--bds-sky-bottom','#B9A6D6'],['--bds-hill-far','#7C9A8E'],['--bds-hill-near','#5D8A6E']].forEach(([k,v])=>sv.style.setProperty(k,v));
+  const disc=sv.querySelector('circle[cx="116"][cy="84"][r="28"]'),glow=sv.querySelector('circle[cx="116"][cy="84"][r="68"]');
+  if(glow)glow.setAttribute('opacity','.55');if(disc){disc.setAttribute('fill','#F6EFD2');disc.setAttribute('mask','url(#terMoonM)');disc.insertAdjacentHTML('beforebegin','<mask id="terMoonM"><circle cx="116" cy="84" r="32" fill="#fff"/><circle cx="130" cy="75" r="24" fill="#000"/></mask>')}
+  const st=document.createElementNS('http://www.w3.org/2000/svg','g');st.setAttribute('class','ter-stars');st.setAttribute('aria-hidden','true');
+  st.innerHTML=[[210,40,4],[380,34,3],[440,120,3.4],[610,40,4.2],[300,150,2.6],[560,150,3]].map(([x,y,r],i)=>`<path d="M${x} ${y-r*2}L${x+r*.6} ${y-r*.6}L${x+r*2} ${y}L${x+r*.6} ${y+r*.6}L${x} ${y+r*2}L${x-r*.6} ${y+r*.6}L${x-r*2} ${y}L${x-r*.6} ${y-r*.6}Z" fill="#FFF3C4" style="animation-delay:${i*.7}s"/>`).join('');
+  (disc||sv.firstElementChild).parentNode.insertBefore(st,(disc&&disc.nextElementSibling)||null)}
 }

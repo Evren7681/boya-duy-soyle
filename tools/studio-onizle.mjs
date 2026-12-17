@@ -23,7 +23,11 @@ export const WHERE={
   
   'scene/rainbow_meadow':'Drop-01 masalı (Kayıp Gökkuşağı) 1. sahne','scene/twilight_rainbow_hill':'Drop-01 masalı (Kayıp Gökkuşağı) son sahne',
   'tailor/accessories_2x2':'Terzi: başlık rafı (4 hücreye kesilir)','garage/firetruck_lineart':'Garaj: itfaiye boyama çıktısı',
-  'garage/firetruck_hero_svg':'Garaj vitrini: itfaiye','terrarium/elements_3x2':'Teraryum süsleri (6 hücreye kesilir)','story/tale_drop_01':'Masallar rafı: yeni masal'};
+  'garage/firetruck_hero_svg':'Garaj vitrini: itfaiye','terrarium/elements_3x2':'Teraryum süsleri (6 hücreye kesilir)','story/tale_drop_01':'Masallar rafı: yeni masal',
+  'bobo/bedtime_pajama':'Uyku ritüeli: 1. adım resmi (pijama)','bedtime/ritual_accessories_2x2':'Uyku ritüeli adım resimleri (yorgan, lamba; ayı ve uyku bandı yer bekliyor)',
+  'scene/starlight_bedroom':'Uyku masalları (Ay Dede + 20 masalın yatak odası sahnesi)','scene/moonlight_hill':'Ay Dede masalı: ay ışığı tepesi',
+  'story/tale_drop_02_bedtime':'Masallar rafı: Bobo ve Uykulu Ay Dede (uyku masalı)','garage/starrocket_hero_svg':'Ay Dede masalında kahraman (çocuğun eseri yoksa)',
+  'garage/starrocket_lineart':'Yer bekliyor (garajda roket aracı yok)','terrarium/night_garden_3x2':'Teraryum: akşam sakin saatte gece süsleri'};
 // sahne → onu kullanan masallar (paket.js'den; okunamazsa yalnız sabit metin)
 const SCN={};try{const W={};const ctx={window:W,self:W,console};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(ROOT,'paket.js'),'utf8'),ctx);
   (W.BDS_PLAYABLE_TALES&&W.BDS_PLAYABLE_TALES.PLAYABLE_TALES_20||[]).forEach(t=>(SCN[t.sceneId]=SCN[t.sceneId]||[]).push(t.titleTr))}catch(e){}

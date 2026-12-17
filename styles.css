@@ -3050,3 +3050,9 @@ html.quiet #garage .tk-again{min-width:96px;min-height:96px;font-size:36px}
 .rit-bb svg{width:100%;height:100%;display:block}
 .rit-bb:empty{display:none}
 .b01g .bacc-pv{width:72px;height:72px}
+/* drop-02: uyku ritüeli adım resimleri */
+.rit-b .rit-pic{width:56px;height:56px;border-radius:14px;object-fit:cover;display:block;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.rit-b.done .rit-pic{opacity:.55}
+.ter-night .ter-stars path{animation:terTw 3.2s ease-in-out infinite}
+@keyframes terTw{0%,100%{opacity:.95}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.ter-night .ter-stars path{animation:none}}

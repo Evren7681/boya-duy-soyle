@@ -6,7 +6,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
   // ---- 1. tarama: gerçek drop-01 klasörü + sahte görseller ----
   const T=fs.mkdtempSync(path.join(os.tmpdir(),'drop01-')),SRC=path.join(T,'drops'),DST=path.join(T,'out'),D=path.join(SRC,'drop-01-bobo-hepsi');
   fs.mkdirSync(D,{recursive:true});fs.mkdirSync(DST);const REPO=path.join(__dirname,'../src/assets-pack/studio-drops/drop-01-bobo-hepsi');
-  for(const f of fs.readdirSync(REPO))fs.copyFileSync(path.join(REPO,f),path.join(D,f));
+  // görseller depoya geldi; tarama sınavı "yalnız drop.json + masal + svg var, resimler eksik" durumunu kurar (eksikler beklenenlerde görünmeli)
+  for(const f of fs.readdirSync(REPO).filter(f=>!/\.(jpe?g|png|webp)$/i.test(f)))fs.copyFileSync(path.join(REPO,f),path.join(D,f));
   const jpg=(w,h,c)=>sharp({create:{width:w,height:h,channels:3,background:c}}).jpeg().toBuffer();
   fs.writeFileSync(path.join(D,'bobo_painter_pose.jpg'),await jpg(1024,1024,'#ffe0b2'));
   fs.writeFileSync(path.join(D,'tailor_dressup_set.jpg'),await jpg(1024,1024,'#f8bbd0'));
@@ -37,8 +38,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
         if(fs.existsSync(f))r.fulfill({body:fs.readFileSync(f),contentType:f.endsWith('.svg')?'image/svg+xml':f.endsWith('.webp')?'image/webp':'image/jpeg'});else r.fulfill({status:404,body:''})})}
     await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${o.age||5}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
     await p.evaluate(()=>document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on')));return p};
-  // a) depodaki dizinle (görseller yok): masal rafta, 5 sahne, 3. sayfada seçim, sahneye göre dokunma noktaları
-  let p=await page();
+  // a) görseller yokken (dizin boş öğelerle): masal rafta, 5 sahne, 3. sayfada seçim, sahneye göre dokunma noktaları
+  let p=await page({items:{}});
   await p.evaluate(()=>__t.show('tales'));await p.waitForTimeout(500);
   if(!(await p.locator('#ptShelf [data-pt-tale="bobo_lost_rainbow"]').count()))fail('yeni masal rafta yok');
   await p.click('#ptShelf [data-pt-tale="bobo_lost_rainbow"]',{force:true});await p.waitForTimeout(600);
@@ -67,7 +68,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
   await p.evaluate(()=>window.__said=[]);await p.$eval('#vTerra [data-dec="mushroom_cottage"]',e=>e.dispatchEvent(new MouseEvent('click',{bubbles:true})));await p.waitForTimeout(300);
   if(!(await p.evaluate(()=>window.__said.some(s=>/mushroom house/i.test(s)))))fail('mantar ev kelimesi söylenmedi');
   await p.evaluate(()=>{__t.renderTerrarium();__t.renderTerrarium()});if(await p.locator('#vTerra #terrarium-decor-layer').count()!==1)fail('süs katmanı tekrarlandı');
-  // e) Garaj: itfaiye kartı SVG kahramanı (depoda var), Evde boya ebeveyn kapısından geçer
+  // e) Garaj: itfaiye kartı SVG kahramanı (depodaki dizinle), Evde boya ebeveyn kapısından geçer
+  await p.close();p=await page();
   await p.evaluate(()=>__t.openGarage());await p.waitForTimeout(400);
   if(!(await p.locator('#gaBody [data-gav="firetruck"] img.ga-hero[data-vk="garage/firetruck_hero_svg"]').count()))fail('itfaiye kartında SVG kahramanı yok');
   await p.evaluate(()=>{const G=__t.GA;G.car=window.Garaj.newCar('firetruck',{seed:1});G.car.c='#e53935';G.stage='hung'});await p.evaluate(()=>__t.gaPrint());await p.waitForTimeout(300);

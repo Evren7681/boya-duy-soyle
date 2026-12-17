@@ -1,0 +1,223 @@
+{
+  "targetFolder": "src/assets-pack/studio-drops/drop-02-uyku-yildizlari/",
+  "note": "CLAUDE_DELIVERY_CARD.json temel alındı; uygulama yuvaları: yatak odası → scene.starlight_bedroom (20 masalın uyku sahnesi), tepe → scene.moonlight_hill",
+  "files": [
+    {
+      "fileName": "bobo_bedtime_pajama.jpg",
+      "assetSlot": "bobo.bedtime_pajama",
+      "aspectRatio": "1:1",
+      "hotspots": [
+        {
+          "id": "nightcap",
+          "xPercent": 52,
+          "yPercent": 24,
+          "wordEn": "sleep cap",
+          "wordTr": "uyku başlığı"
+        },
+        {
+          "id": "star_pillow",
+          "xPercent": 38,
+          "yPercent": 60,
+          "wordEn": "star pillow",
+          "wordTr": "yıldız yastık"
+        }
+      ]
+    },
+    {
+      "fileName": "bedtime_tailor_set.jpg",
+      "assetSlot": "bedtime.ritual_accessories_2x2",
+      "aspectRatio": "1:1",
+      "hotspots": [
+        {
+          "id": "star_quilt",
+          "xPercent": 26,
+          "yPercent": 26,
+          "wordEn": "star quilt",
+          "wordTr": "yıldızlı yorgan"
+        },
+        {
+          "id": "sleepy_teddy",
+          "xPercent": 74,
+          "yPercent": 26,
+          "wordEn": "teddy bear",
+          "wordTr": "peluş ayı"
+        },
+        {
+          "id": "cloud_mask",
+          "xPercent": 26,
+          "yPercent": 74,
+          "wordEn": "sleep mask",
+          "wordTr": "uyku bandı"
+        },
+        {
+          "id": "star_lantern",
+          "xPercent": 74,
+          "yPercent": 74,
+          "wordEn": "star lamp",
+          "wordTr": "yıldız lambası"
+        }
+      ]
+    },
+    {
+      "fileName": "story_starlight_bedroom.jpg",
+      "assetSlot": "scene.starlight_bedroom",
+      "aspectRatio": "16:9",
+      "hotspots": [
+        {
+          "id": "star_lamp",
+          "xPercent": 9,
+          "yPercent": 56,
+          "wordEn": "star lamp",
+          "wordTr": "yıldız lambası"
+        },
+        {
+          "id": "night_window",
+          "xPercent": 34,
+          "yPercent": 28,
+          "wordEn": "window",
+          "wordTr": "pencere"
+        },
+        {
+          "id": "storybooks",
+          "xPercent": 89,
+          "yPercent": 64,
+          "wordEn": "books",
+          "wordTr": "kitaplar"
+        }
+      ]
+    },
+    {
+      "fileName": "story_moonlight_hill.jpg",
+      "assetSlot": "scene.moonlight_hill",
+      "aspectRatio": "16:9",
+      "hotspots": [
+        {
+          "id": "sleepy_moon",
+          "xPercent": 32,
+          "yPercent": 24,
+          "wordEn": "moon",
+          "wordTr": "ay"
+        },
+        {
+          "id": "firefly",
+          "xPercent": 52,
+          "yPercent": 28,
+          "wordEn": "firefly",
+          "wordTr": "ateşböceği"
+        },
+        {
+          "id": "sleepy_trees",
+          "xPercent": 92,
+          "yPercent": 42,
+          "wordEn": "trees",
+          "wordTr": "ağaçlar"
+        }
+      ]
+    },
+    {
+      "fileName": "bobo-uykulu-ay-dede-masali.json",
+      "assetSlot": "story.tale_drop_02_bedtime",
+      "aspectRatio": "16:9",
+      "hotspots": [
+        {
+          "id": "bedtime_choice",
+          "xPercent": 50,
+          "yPercent": 74,
+          "wordEn": "star rocket",
+          "wordTr": "yıldız roketi"
+        }
+      ]
+    },
+    {
+      "fileName": "garage_starrocket_lineart.jpg",
+      "assetSlot": "garage.starrocket_lineart",
+      "aspectRatio": "1:1",
+      "hotspots": [
+        {
+          "id": "porthole",
+          "xPercent": 50,
+          "yPercent": 38,
+          "wordEn": "window",
+          "wordTr": "cam"
+        },
+        {
+          "id": "moon_badge",
+          "xPercent": 50,
+          "yPercent": 60,
+          "wordEn": "moon",
+          "wordTr": "ay"
+        }
+      ]
+    },
+    {
+      "fileName": "garage-starrocket-hero.svg",
+      "assetSlot": "garage.starrocket_hero_svg",
+      "aspectRatio": "1:1",
+      "hotspots": [
+        {
+          "id": "sr_body",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "star rocket",
+          "wordTr": "yıldız roketi"
+        },
+        {
+          "id": "sr_nose",
+          "xPercent": 50,
+          "yPercent": 22,
+          "wordEn": "rocket tip",
+          "wordTr": "roket burnu"
+        }
+      ]
+    },
+    {
+      "fileName": "night_garden_elements.jpg",
+      "assetSlot": "terrarium.night_garden_3x2",
+      "aspectRatio": "16:9",
+      "hotspots": [
+        {
+          "id": "firefly_jar",
+          "xPercent": 17,
+          "yPercent": 27,
+          "wordEn": "firefly jar",
+          "wordTr": "ateşböceği kavanozu"
+        },
+        {
+          "id": "sleeping_owl",
+          "xPercent": 50,
+          "yPercent": 27,
+          "wordEn": "sleeping owl",
+          "wordTr": "uyuyan baykuş"
+        },
+        {
+          "id": "moonlit_pond",
+          "xPercent": 82,
+          "yPercent": 27,
+          "wordEn": "moonlit pond",
+          "wordTr": "ay göleti"
+        },
+        {
+          "id": "star_cushion",
+          "xPercent": 17,
+          "yPercent": 74,
+          "wordEn": "star pillow",
+          "wordTr": "yıldız yastık"
+        },
+        {
+          "id": "moonflowers",
+          "xPercent": 50,
+          "yPercent": 74,
+          "wordEn": "moonflowers",
+          "wordTr": "gece çiçekleri"
+        },
+        {
+          "id": "star_lantern",
+          "xPercent": 82,
+          "yPercent": 74,
+          "wordEn": "star lantern",
+          "wordTr": "yıldız feneri"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Sihirli Garaj Yıldız Roketi">
+  <defs>
+    <linearGradient id="sr_body_grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F5EAD8"/>
+    </linearGradient>
+    <linearGradient id="sr_nose_grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CFC0EA"/>
+      <stop offset="100%" stop-color="#B8A1D9"/>
+    </linearGradient>
+    <linearGradient id="sr_fin_grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EB947C"/>
+      <stop offset="100%" stop-color="#E07A5F"/>
+    </linearGradient>
+    <radialGradient id="sr_win_grad" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#DDF1FA"/>
+      <stop offset="100%" stop-color="#6BA3BE"/>
+    </radialGradient>
+    <radialGradient id="sr_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F2CC8F" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#F2CC8F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft lullaby aura -->
+  <circle cx="200" cy="196" r="145" fill="url(#sr_glow)"/>
+
+  <!-- Companion smiling stars -->
+  <g data-region-id="sr_star_left" data-label-en="left star" data-label-tr="sol yıldız" data-complexity="detail">
+    <path d="M84 102 L92 120 L112 122 L97 136 L101 155 L84 145 L67 155 L71 136 L56 122 L76 120 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="79" cy="129" r="2.3" fill="#3D322C"/><circle cx="89" cy="129" r="2.3" fill="#3D322C"/>
+    <path d="M81 135 Q84 138 87 135" fill="none" stroke="#3D322C" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <g data-region-id="sr_star_right" data-label-en="right star" data-label-tr="sağ yıldız" data-complexity="detail">
+    <path d="M322 142 L329 157 L345 159 L333 170 L336 186 L322 178 L308 186 L311 170 L299 159 L315 157 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="318" cy="165" r="2.1" fill="#3D322C"/><circle cx="326" cy="165" r="2.1" fill="#3D322C"/>
+    <path d="M320 170 Q322 173 324 170" fill="none" stroke="#3D322C" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Soft dreamy cloud puffs underneath -->
+  <g data-region-id="sr_puffs" data-label-en="dream clouds" data-label-tr="rüya bulutları" data-complexity="detail">
+    <circle cx="152" cy="336" r="14" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.5"/>
+    <circle cx="200" cy="346" r="18" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.5"/>
+    <circle cx="248" cy="336" r="14" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.5"/>
+  </g>
+
+  <!-- Left & Right Chunky Fins -->
+  <path data-region-id="sr_fin_left" data-label-en="left fin" data-label-tr="sol kanat" data-complexity="basic"
+    d="M126 196 C84 214 78 268 100 300 C112 314 128 292 144 272 Z"
+    fill="url(#sr_fin_grad)" stroke="#3D322C" stroke-width="6" stroke-linejoin="round"/>
+  <path data-region-id="sr_fin_right" data-label-en="right fin" data-label-tr="sağ kanat" data-complexity="basic"
+    d="M274 196 C316 214 322 268 300 300 C288 314 272 292 256 272 Z"
+    fill="url(#sr_fin_grad)" stroke="#3D322C" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Bottom Thruster -->
+  <path data-region-id="sr_thruster" data-label-en="thruster" data-label-tr="alt motor" data-complexity="detail"
+    d="M158 282 L242 282 L248 310 C248 318 152 318 152 310 Z"
+    fill="#81B29A" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M180 284 L178 313 M200 284 L200 315 M220 284 L222 313" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Chubby Main Rocket Hull -->
+  <path data-region-id="sr_body" data-label-en="rocket body" data-label-tr="roket gövdesi" data-complexity="basic"
+    d="M200 54 C144 88 122 148 122 206 C122 256 146 286 200 286 C254 286 278 256 278 206 C278 148 256 88 200 54 Z"
+    fill="url(#sr_body_grad)" stroke="#3D322C" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Lavender Nose Cone -->
+  <path data-region-id="sr_nose" data-label-en="rocket tip" data-label-tr="roket burnu" data-complexity="basic"
+    d="M200 54 C174 70 156 90 145 108 C172 118 228 118 255 108 C244 90 226 70 200 54 Z"
+    fill="url(#sr_nose_grad)" stroke="#3D322C" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Smiling Porthole Window -->
+  <g data-region-id="sr_window" data-label-en="window" data-label-tr="yuvarlak cam" data-complexity="basic">
+    <circle cx="200" cy="166" r="46" fill="#F2CC8F" stroke="#3D322C" stroke-width="5.5"/>
+    <circle cx="200" cy="166" r="35" fill="url(#sr_win_grad)" stroke="#3D322C" stroke-width="5"/>
+    <circle cx="188" cy="160" r="4.8" fill="#3D322C"/>
+    <circle cx="212" cy="160" r="4.8" fill="#3D322C"/>
+    <circle cx="186" cy="158" r="1.8" fill="#FFFDF7"/>
+    <circle cx="210" cy="158" r="1.8" fill="#FFFDF7"/>
+    <path d="M189 173 Q200 185 211 173" fill="none" stroke="#3D322C" stroke-width="4.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Cute Crescent Moon Emblem -->
+  <path data-region-id="sr_moon_badge" data-label-en="moon badge" data-label-tr="ay rozeti" data-complexity="detail"
+    d="M206 226 C188 226 178 240 182 254 C186 268 206 272 218 262 C204 264 196 254 198 242 C199 234 202 229 206 226 Z"
+    fill="#F2CC8F" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+</svg>

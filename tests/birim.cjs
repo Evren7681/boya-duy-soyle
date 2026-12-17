@@ -54,7 +54,7 @@ const vm=require('vm'),fs=require('fs'),path=require('path'),os=require('os');co
   // ---- drop-02 şartnamesi + önizleme aracı: gerçek klasör, geçici çıktı ----
   {const T=fs.mkdtempSync(path.join(os.tmpdir(),'birim-on-')),out=path.join(T,'on.html');
     const {preview}=await import(path.join(__dirname,'../tools/studio-onizle.mjs'));const P=await preview({out,quiet:true});const H=fs.readFileSync(out,'utf8');
-    ok(P.hatali===0,'önizleme: depodaki drop klasörlerinde hata var');ok(P.bekleyen>=22,'önizleme: drop-02 yuvaları bekleyen görünmedi ('+P.bekleyen+')');
+    ok(P.hatali===0,'önizleme: depodaki drop klasörlerinde hata var');ok(P.bekleyen>=15,'önizleme: drop-02 yuvaları bekleyen görünmedi ('+P.bekleyen+')');
     ['bobo/idle_wave','bobo/sleeping_blanket','scene/ocean_cove','scene/cloud_observatory'].forEach(k=>ok(H.includes('<code>'+k+'</code>'),'önizleme: '+k+' yok'));
     ok(/Masal sahnesi · 4 masal: [^<]*Kırmızı Elması/.test(H),'önizleme: sahnenin masalları yazmıyor');ok((H.match(/class="wh"/g)||[]).length>=P.bekleyen,'önizleme: "nerede" bilgisi eksik');
     const J=JSON.parse(fs.readFileSync(path.join(__dirname,'../src/assets-pack/studio-drops/drop-02-bobo-sahneler/drop.json'),'utf8'));
