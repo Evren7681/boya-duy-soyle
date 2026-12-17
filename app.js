@@ -3114,9 +3114,11 @@ function renderWeek(){const el=$('pWk');if(!el||!P)return;const r=weekReport(),d
   el.innerHTML=`<h3>Haftalık rapor</h3><p style="margin:2px 0 8px"><b>${esc(weekText())}</b></p>
   <div class="wk-g"><div><b>${r.min} dk</b><span>bu hafta${r.pmin||r.min?` · geçen hafta ${r.pmin} dk`:''}${d?` <em class="${d>0?'up':'dn'}">${d>0?'▲':'▼'} ${Math.abs(d)}</em>`:''}</span></div><div><b>${r.words.length}</b><span>yeni kelime${r.pw?` · geçen hafta ${r.pw}`:''}</span></div><div><b>${r.col}</b><span>boyanan resim</span></div><div><b>${r.pr}</b><span>kelimeyi kusursuz söyledi</span></div></div>
   ${ws.length?`<p class="small" style="margin:8px 0 4px">Bu hafta tanıştığı kelimeler:</p><div class="wk-w">${ws.map(p=>`<span lang="en">${esc(p.en)}</span>`).join('')}</div>`:''}
-  <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="wkShare">Raporu paylaş</button><button class="btn sm" id="wkCard">🖼️ Görsel kart</button></div>`;
+  ${wkLoopHtml()}
+  <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="wkShare">Raporu paylaş</button><button class="btn sm" id="wkCard">🖼️ Görsel kart</button>${wkCardIds().length?'<button class="btn sm" id="wkWords">🖨️ Kelime kartları</button>':''}</div>`;
   $('wkShare').onclick=async()=>{const t=`Boya Duy Söyle · haftalık rapor\n${weekText()}\nSüre: ${r.min} dk · Boyanan resim: ${r.col}${ws.length?'\nKelimeler: '+ws.map(p=>p.en).join(', '):''}`;try{if(navigator.share){await navigator.share({text:t});return}}catch(e){}copyText(t)};
   $('wkCard').onclick=()=>{SFX.tap();wkCardOpen()};
+  if($('wkWords'))$('wkWords').onclick=()=>{SFX.tap();wkWordsOpen()};
   P.wkSeen=wkKey();save();const L=$('toParent');if(L)L.classList.remove('dot')}
 function wkBadge(){const L=$('toParent');if(!L||!P)return;const g=new Date().getDay();L.classList.toggle('dot',(g===0||g===1)&&P.wkSeen!==wkKey()&&weekReport().days>0)}
 let wkSched=false;
@@ -4146,14 +4148,18 @@ function mlFromDraw(r){const M=window.BDS_MAGIC_LOOP;if(!M||!pid||!r||r.empty)re
 $('dTerra').onclick=()=>{if(!pic)return;const rec=mlFromPic(pic);SFX.ok();if(rec)guide(rec.praiseEn,rec.praiseTr);P.wmLast='values';save();show('values');
   setTimeout(()=>{const c=$('vTerraC');if(c)c.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'center'});const im=c&&c.querySelector(`.ter-cr[data-ml="${rec&&rec.id}"] image`);if(im){im.classList.add('cr-jump');setTimeout(()=>im.classList.remove('cr-jump'),1300)}},350)};
 // ---- Benim Canlı Teraryumum (terrarium-scene.svg): İyilik Ağacı'nın yanında, 3 bakım öğesiyle ----
-function renderTerrarium(){const box=$('vTerra'),C=window.BDS_TERRARIUM_CONFIG;if(!box||!C||!window.BDS_SCENES)return;
+function renderTerrarium(){const box=$('vTerra'),C=window.BDS_TERRARIUM_CONFIG;if(!box||!C||!window.BDS_SCENES)return;terSayHide();
   box.innerHTML=BDS_SCENES.terrarium.replace('<svg ','<svg class="ter-svg" ').replace(' role="img"',' role="group"');const sv=box.querySelector('svg'),L=sv&&sv.querySelector('#terrarium-creatures-layer');if(!L)return;
   sv.removeAttribute('width');sv.removeAttribute('height');
   terDecor(sv);
+  // telefonda 3–4 yaş: sahne ekrandan geniş (kaydırılır), hedefler 96 px kalır; ilk açılışta ortadan başlar
   const list=mlLoad(),pl=C.placeCreationsInTerrarium(list);renderTerrarium.list=pl;
   L.innerHTML=pl.map(({creation:c,slot},i)=>{const z=Math.round(400*slot.scale),ox=Math.round((c.pivotX||200)/400*z),oy=Math.round((c.pivotY||340)/400*z),a=['fly','float','swim','sway','hop'].includes(c.animType)?c.animType:'hop';
     return `<g class="ter-cr" data-ml="${esc(c.id)}" data-i="${i}" role="button" tabindex="0" aria-label="${esc(c.wordTr)}"><image class="cr-anim cr-${a}" href="${c.svgDataUrl}" x="${slot.x-z/2}" y="${slot.y-z/2}" width="${z}" height="${z}" style="transform-origin:${ox}px ${oy}px;animation-delay:${(i*.41%1.8).toFixed(2)}s"/></g>`}).join('');
   terGifts(L,pl);
+  // telefonda 3–4 yaş: sahne ekrandan geniş (kaydırılır), hedefler 96 px kalır; ilk açılışta en yeni eser ortada
+  if(box.scrollWidth>box.clientWidth+4)requestAnimationFrame(()=>{const c=box.querySelector('.ter-cr'),br=box.getBoundingClientRect();let x=(box.scrollWidth-box.clientWidth)/2;
+    if(c){const r=c.getBoundingClientRect();x=box.scrollLeft+r.left+r.width/2-br.left-box.clientWidth/2}box.scrollLeft=Math.max(0,Math.min(box.scrollWidth-box.clientWidth,x))});
   C.TERRARIUM_CARE_ITEMS.forEach(it=>{const g=sv.querySelector('#'+it.svgId);if(g&&young()&&!g.querySelector('.ter-hit')){try{const bb=g.getBBox(),r=TER_HIT/2;g.insertAdjacentHTML('afterbegin',`<circle class="ter-hit" cx="${(bb.x+bb.width/2).toFixed(1)}" cy="${(bb.y+bb.height/2).toFixed(1)}" r="${r}" fill="#000" fill-opacity="0"/>`)}catch(e){}}if(g){g.classList.add('ter-care');g.setAttribute('role','button');g.setAttribute('tabindex','0');g.setAttribute('aria-label',it.trName);g.dataset.care=it.id}});
   if(!pl.length)box.insertAdjacentHTML('beforeend',`<div class="ter-empty"><p>Boyadığın resimler burada canlanacak!</p><button class="btn sm" data-go="home">🖍️ Boyamaya git</button></div>`)}
 function terCare(id){const C=window.BDS_TERRARIUM_CONFIG,it=C&&C.TERRARIUM_CARE_ITEMS.find(x=>x.id===id),sv=$('vTerra')&&$('vTerra').querySelector('svg');if(!it||!sv)return;
@@ -4248,7 +4254,18 @@ function ptVk(){const V=window.Varlik,s=PT.s,im=$('ptStage')&&$('ptStage').query
 function ptPose(){const s=PT.s,g=$('ptStage').querySelector('[data-story-bobo-slot]');if(!g||!s)return;const u=ptBoboUrl(s.boboPose),im=g.querySelector('image');if(im&&u){im.setAttribute('href',u);ptVk();g.classList.remove('pt-pop');void g.getBoundingClientRect();g.classList.add('pt-pop')}g.dataset.pose=s.boboPose}
 // sayfa kendi sahnesini seçebilir (stüdyo masalları); sıcak noktalar o sahneye aitse yalnız orada görünür
 function ptSid(){const s=PT.s;if(!s)return null;const pg=s.tale.pages[s.pageIndex]||{};return pg.sceneId||s.tale.sceneId}
-function ptSpots(){const s=PT.s,id=ptSid();return window.BDS_STORY_ENGINE.getAgeHotspots(Object.assign({},s.tale,{hotspots:(s.tale.hotspots||[]).filter(h=>!h.sceneId||h.sceneId===id)}),s.age)}
+function ptSpots(){const id=ptSid();ptScSpots(id);const s=PT.s,sc=(s.tale.hotspots||[]).some(h=>h._sc&&h.sceneId===id);
+  return window.BDS_STORY_ENGINE.getAgeHotspots(Object.assign({},s.tale,{hotspots:(s.tale.hotspots||[]).filter(h=>h.sceneId===id||(!h.sceneId&&!sc))}),s.age)}
+// stüdyo sahne görseli geldiyse (Sprint 3 · adım 4): masalın genel noktaları koddaki çizime göre yerleştirildiği için
+// o sahnede yerine görselin kendi noktaları (drop.json) kullanılır. Masal o sahneye özel nokta taşıyorsa (drop masalları) dokunulmaz.
+function ptScSpots(id){const s=PT.s,V=window.Varlik,k='scene/'+id;if(!s||!id||!(V&&V.has(k)))return;const H=s.tale.hotspots||[];
+  if(H.some(h=>h.sceneId===id))return;const sp=V.spots(k).map(vkSp).filter(h=>h&&h.wordEn&&h.xPercent>=0&&h.xPercent<=100&&h.yPercent>=0&&h.yPercent<=100).slice(0,3);if(!sp.length)return;
+  // masalın kendi noktası aynı kelimeyi taşıyorsa (meadow_sun ↔ sun) anlatımı korunur, yalnız yeri görseldekine taşınır
+  const tok=x=>String(x||'').toLowerCase().split(/[_\s-]+/).filter(Boolean),used=new Set();
+  const add=sp.map(h=>{const w=tok(h.wordEn).concat(tok(h.id)),m=H.find(t=>!t.sceneId&&!used.has(t.id)&&tok(t.id).concat(tok(t.wordEn)).some(x=>w.includes(x)));
+    if(m){used.add(m.id);return Object.assign({},m,{id:'sc_'+id+'_'+m.id,sceneId:id,_sc:1,xPct:h.xPercent,yPct:h.yPercent,wordEn:m.wordEn||h.wordEn,wordTr:m.wordTr||h.wordTr})}
+    return {id:'sc_'+id+'_'+h.id,sceneId:id,_sc:1,xPct:h.xPercent,yPct:h.yPercent,wordEn:h.wordEn,wordTr:h.wordTr,trLabel:cap(h.wordTr||h.wordEn),enChunk:`Look! ${cap(h.wordEn)}!`,reactionTr:`Bak, ${h.wordTr||h.wordEn}!`}});
+  PT.s=Object.assign({},s,{tale:Object.assign({},s.tale,{hotspots:H.concat(add)})})}
 function ptText(){const E=window.BDS_STORY_ENGINE,s=PT.s;return E.getAgeText(s.tale.pages[s.pageIndex],s.age)}
 function ptRenderPage(first){const E=window.BDS_STORY_ENGINE,s=PT.s,t=ptText(),young=s.age<=4;
   $('ptDots').innerHTML=s.tale.pages.map((_,i)=>`<i class="${i<s.pageIndex?'ok':i===s.pageIndex?'on':''}"></i>`).join('');
@@ -4299,8 +4316,10 @@ function ritRender(){const R=window.BDS_BEDTIME_RITUAL,s=ritStart.s,next=R.BEDTI
 $('ritSteps').addEventListener('click',e=>{const b=e.target.closest('[data-rit]');if(!b||b.disabled||!ritStart.s)return;const R=window.BDS_BEDTIME_RITUAL;
   ritStart.s=R.completeRitualStep(ritStart.s,b.dataset.rit);R.applyRitualToSvg($('ritSv').querySelector('svg'),ritStart.s);SFX.pop();ritRender();
   if(ritStart.s.isAllAsleep){P.ritD=dk();save();[392,330,262].forEach((f,i)=>tone(f,i*.35,.6,'sine',.08,0,true));
-    say(ritStart.s.lastMessageEn,{end:()=>setTimeout(()=>{if(scr!=='stop')return;$('stop').classList.remove('rit-on');$('stopRit').classList.add('asleep');stopBye()},600)});
-    setTimeout(()=>{if(scr==='stop'&&$('stop').classList.contains('rit-on')){$('stop').classList.remove('rit-on');$('stopRit').classList.add('asleep');stopBye()}},6000)}
+    const fin=()=>{if(scr==='stop'&&$('stop').classList.contains('rit-on')){$('stop').classList.remove('rit-on');$('stopRit').classList.add('asleep');stopBye()}};
+    const W=ritWords(),minT=Date.now()+(W.length?2500+W.length*1800:0),bye=()=>say(ritStart.s.lastMessageEn,{end:()=>setTimeout(fin,Math.max(600,minT-Date.now()))});
+    if(W.length){ritWordsShow(W);setTimeout(()=>say(`Today's words: ${W.map(q=>q.en).join(', ')}.`,{end:()=>setTimeout(bye,500)}),900);setTimeout(fin,6000+W.length*2500)}
+    else{bye();setTimeout(fin,6000)}}
   else say(ritStart.s.lastMessageEn)});
 
 // =============== Paket 4b: Duygu Pusulası (EMOTION_COMPASS) → Nefes Balonu / Öfke Karalama → Gökkuşağı ===============
@@ -4687,7 +4706,7 @@ const TER_DEC=[
  {id:'pond',en:'pond',tr:'gölet',b:[402,358,286,124],d:`<ellipse cx="545" cy="419" rx="140" ry="60" fill="#000" fill-opacity="0"/>`,hit:1}];
 // 3–4 yaşta dokunma alanı: tablette ≈96px (sahne biriminde 116); telefonda sahne küçülür, alan en az ≈60px olacak kadar büyür (en çok 150)
 let TER_HIT=116;
-function terHitFor(sv){const w=sv&&sv.getBoundingClientRect?sv.getBoundingClientRect().width:0;TER_HIT=w>0?Math.round(Math.min(150,Math.max(116,60/(w/800)))):116;return TER_HIT}
+function terHitFor(sv){const w=sv&&sv.getBoundingClientRect?sv.getBoundingClientRect().width:0;TER_HIT=w>0?Math.round(Math.min(150,Math.max(116,100/(w/800)))):116;return TER_HIT}
 function terDecWords(){const V=window.Varlik,sp=V?V.spots('terrarium/elements_3x2'):[],W={};sp.map(vkSp).forEach(h=>{if(h&&h.id&&h.wordEn)W[h.id]=h});return W}
 function terDecor(sv){if(!sv||sv.querySelector('#terrarium-decor-layer'))return;terHitFor(sv);const cr=sv.querySelector('#terrarium-creatures-layer');if(!cr)return;const V=window.Varlik,W=terDecWords();
   const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('id','terrarium-decor-layer');
@@ -4738,5 +4757,52 @@ function ptGift(){try{const s=PT.s,h=s&&s.heroCreation,M=window.BDS_MAGIC_LOOP;i
 function terGifts(L,pl){try{const gs=pl.map(({creation:c,slot},i)=>{const q=c.gift&&byId(c.gift.id);if(!q)return '';const z=Math.round(400*slot.scale),w=Math.round(z*.42);
     return `<g class="ter-gift" data-i="${i}" data-ic="${q.id}" aria-hidden="true">${svgOf(q).replace(/^<svg/,`<svg x="${Math.round(slot.x+z*.18)}" y="${Math.round(slot.y-z*.62)}" width="${w}" height="${w}"`).replace(/ role="img" aria-label="[^"]*"/,'')}</g>`}).join('');
   if(!gs)return;L.insertAdjacentHTML('beforeend',gs);L.querySelectorAll('.ter-gift').forEach(g=>paintWith(g,defaultFill(byId(g.dataset.ic)||PICS[0])))}catch(e){}}
-function terGiftSay(c){const q=c.gift&&byId(c.gift.id);if(!q)return false;guide(`Your ${c.wordEn} found a ${q.en} in the story!`,`${cap(c.wordTr||'Eserin')} masaldan ${q.tr} getirdi!`);heard(q.en,q.tr,'terra',[q.id]);return true}
+function terGiftSay(c){const q=c.gift&&byId(c.gift.id);if(!q)return false;guide(`Your ${c.wordEn} found a ${q.en} in the story!`,`${cap(c.wordTr||'Eserin')} masaldan ${q.tr} getirdi!`);heard(q.en,q.tr,'terra',[q.id]);terSayShow(q);return true}
+
+// ---- Söyle halkası (Sprint 3 · adım 1): hatıra kelimesini çocuk da söyler ----
+// Mikrofon açıksa mevcut sesletim denetimi (yıldız), değilse "birlikte söyleyelim" yankısı. Başarısızlık yok: her deneme övülür.
+const SAID_MAX=60;
+function said(id,st){try{if(!P||!id)return;P.saidT=P.saidT||{};const o=P.saidT[id]||{n:0,st:0};o.n++;o.t=Date.now();o.st=Math.max(o.st||0,st||0);P.saidT[id]=o;
+  const ks=Object.keys(P.saidT);if(ks.length>SAID_MAX)ks.sort((a,b)=>P.saidT[a].t-P.saidT[b].t).slice(0,ks.length-SAID_MAX).forEach(k=>delete P.saidT[k]);save()}catch(e){}}
+function terSayShow(q){const B=$('terSay');if(!B||!q)return;const mic=canMic();terSayShow.q=q;B.hidden=false;
+  B.innerHTML=`<span class="ts-pic" data-ic="${q.id}" aria-hidden="true">${svgOf(q)}</span><div class="ts-t"><b lang="en">${esc(cap(q.en))}</b><small>Sen de söyle!</small><div class="ts-out" id="tsOut" aria-live="polite"></div></div>`+
+    `<button class="btn ts-go${mic?' pr-mic':''}" id="tsGo" aria-label="${mic?'Mikrofona söyle':'Birlikte söyleyelim'}"><span class="qic" aria-hidden="true">${mic?'🎤':'🗣️'}</span><span class="qtx">${mic?'Söyle':'Birlikte'}</span></button>`+
+    `<button class="round ts-x" id="tsX" aria-label="Kapat">✕</button>`;
+  paintWith(B.querySelector('.ts-pic'),defaultFill(q));
+  setTimeout(()=>{if(terSayShow.q===q&&!B.hidden)guide(`Now you! Say: ${q.en}.`,`Şimdi sen söyle: ${q.en}!`)},2600)}
+function terSayGo(){const q=terSayShow.q,out=$('tsOut'),b=$('tsGo');if(!q||!out)return;SFX.tap();
+  if(canMic()){b&&b.classList.add('live');sayCheck(q.en,out,st=>{said(q.id,st);terSayCheer()});return}
+  // yankı: Bobo yavaşça söyler, çocuk birlikte söyler, kısa bir bekleyişten sonra övgü
+  say(q.en);out.innerHTML='<span class="pr-l">Birlikte: <b lang="en">'+esc(q.en)+'</b>!</span>';
+  clearTimeout(terSayGo.t);terSayGo.t=setTimeout(()=>{said(q.id,0);SFX.star();guide('Great saying!','Harika söyledin!');out.innerHTML='<span class="pr-s">★</span>';terSayCheer()},2200)}
+function terSayCheer(){const g=document.querySelector('#vTerra .ter-gift');if(g){g.classList.remove('ter-pop');void g.getBoundingClientRect();g.classList.add('ter-pop');setTimeout(()=>g.classList.remove('ter-pop'),700)}}
+function terSayHide(){const B=$('terSay');if(B){B.hidden=true;B.innerHTML=''}terSayShow.q=null;clearTimeout(terSayGo.t)}
+$('terSay').addEventListener('click',e=>{if(e.target.closest('#tsGo'))terSayGo();else if(e.target.closest('#tsX')){SFX.tap();terSayHide()}});
+
+// ---- Uyku öncesi "bugünün 3 kelimesi" (Sprint 3 · adım 2): o gün duyulan/söylenen/boyanan kelimelerden 3'ü, resimleriyle, sakin ----
+// Soru yok, süre yok; o gün hiç kelime yoksa adım görünmez. Sıra: bugün söylenen, bugün duyulan (en yeni), günün kelimeleri.
+function ritWords(){try{if(!P)return [];const t0=new Date();t0.setHours(0,0,0,0);const from=t0.getTime(),ids=[];const add=id=>{if(id&&!ids.includes(id)&&byId(id))ids.push(id)};
+  const rec=o=>Object.entries(o||{}).map(([k,v])=>[k,typeof v==='number'?v:v&&v.t]).filter(x=>x[1]>=from).sort((a,b)=>b[1]-a[1]).forEach(x=>add(x[0]));
+  rec(P.saidT);rec(P.heardT);const d=P.days&&P.days[dk()];(d&&d.words||[]).slice().reverse().forEach(add);return ids.slice(0,3).map(byId)}catch(e){return []}}
+function ritWordsShow(W){const el=$('ritSteps');if(!el)return;el.innerHTML=`<div class="rit-w" aria-label="Bugünün kelimeleri">${W.map((q,i)=>`<span class="rit-wi" style="--d:${(i*1.1).toFixed(1)}s" data-ic="${q.id}"><span class="rit-wp" aria-hidden="true">${svgOf(q)}</span><b lang="en">${esc(q.en)}</b></span>`).join('')}</div>`;
+  el.querySelectorAll('.rit-wi').forEach(x=>paintWith(x.querySelector('.rit-wp'),defaultFill(byId(x.dataset.ic))));$('ritT').innerHTML=`<b lang="en">Today's words</b><span>Bugün duyduğun kelimeler</span>`}
+
+// ---- Ebeveyn: Boya → Duy → Söyle halkası haftalık özeti + bu haftanın kelime kartları (Sprint 3 · adım 3) ----
+const wkFrom=()=>Date.now()-7*864e5;
+const wkIdsOf=o=>Object.entries(o||{}).map(([k,v])=>[k,typeof v==='number'?v:v&&v.t]).filter(x=>x[1]>=wkFrom()&&byId(x[0])).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+function wkLoop(){const said=wkIdsOf(P&&P.saidT),hrd=wkIdsOf(P&&P.heardT),gifts=mlLoad().filter(c=>c.gift&&c.gift.t>=wkFrom());return {said,hrd,gifts}}
+function wkLoopHtml(){try{const L=wkLoop();if(!L.said.length&&!L.hrd.length&&!L.gifts.length)return '';const nm=x=>esc(byId(x).en);
+  return `<div class="wk-loop"><p class="small" style="margin:10px 0 4px"><b>Boya → Duy → Söyle</b></p><ul class="hw-l">`+
+    (L.hrd.length?`<li><b>${L.hrd.length}</b> kelimeyi masalda ve oyunda dokunup duydu <small lang="en">${L.hrd.slice(0,5).map(nm).join(', ')}</small></li>`:'')+
+    (L.said.length?`<li><b>${L.said.length}</b> kelimeyi kendi söyledi <small lang="en">${L.said.slice(0,5).map(nm).join(', ')}</small></li>`:'')+
+    (L.gifts.length?`<li><b>${L.gifts.length}</b> masal hatırası teraryuma geldi <small>${L.gifts.slice(0,3).map(c=>esc(c.gift.tr||'')).join(', ')}</small></li>`:'')+`</ul></div>`}catch(e){return ''}}
+// kart sırası: söyledikleri, duydukları, haftanın kelimeleri; en çok 6 (A4'te 2×3, büyük resim + yazı)
+function wkCardIds(){if(!P)return [];const L=wkLoop(),r=weekReport(),out=[];[...L.said,...L.hrd,...r.words].forEach(id=>{if(byId(id)&&!out.includes(id))out.push(id)});return out.slice(0,6)}
+function outCards(items,title){const cols=2,rows=Math.ceil(items.length/cols),top=200,cw=(A4W-120)/cols,ch=(A4H-top-90)/Math.max(rows,2),s=Math.min(cw-80,ch-140);
+  return a4Svg(title,T=>items.map((x,i)=>{const cx=60+(i%cols)*cw,cy=top+Math.floor(i/cols)*ch;
+    return `<rect x="${cx+10}" y="${cy+10}" width="${cw-20}" height="${ch-20}" rx="34" fill="none" stroke="#9aa3d8" stroke-width="4" stroke-dasharray="14 10"/>`+picAt(svgOf(x),cx+(cw-s)/2,cy+26,s)+T(cx+cw/2,cy+ch-74,x.en,Math.round(Math.min(72,(cw-60)/(x.en.length*.6))))+T(cx+cw/2,cy+ch-32,x.tr,30,'opacity=".7"')}).join(''))}
+function wkCardsOut(){const items=wkCardIds().map(byId).filter(Boolean),title='Bu haftanın kelimeleri';
+  return {title:'Kelime kartları',name:'kelime-kartlari.png',text:title+'\n'+items.map(x=>`${x.en} - ${x.tr}`).join('\n'),svg:outCards(items,title),
+    html:`<h1 style="margin:4mm 0">${title}</h1><div class="ws">${items.map(x=>`<div>${svgOf(x)}<div class="trc">${x.en}</div><div>${x.tr}</div></div>`).join('')}</div>`}}
+function wkWordsOpen(){if(!wkCardIds().length)return;outOpen(wkCardsOut())}
 }

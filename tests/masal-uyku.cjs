@@ -109,7 +109,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(!(await p.$eval('#ritSteps [data-rit="blanket"]',x=>x.disabled)))fail('adımlar sırasız');
     for(const [id,en] of [['pajamas','My starry pajamas are so soft'],['blanket','So warm and cozy'],['dim_lamp','Bobo is fast asleep! Good night']]){await clr(p);await p.click(`#ritSteps [data-rit="${id}"]`,{force:true});await W(p,250);if(!(await said(p)).includes(en))fail(`ritüel adımı ${id}: `+await said(p))}
     if(await op('#ritual-pajama-layer')!==1||await op('#ritual-blanket-layer')!==1||await op('#ritual-lamp-glow')>.3||await op('#ritual-eyes-asleep')!==1||await op('#ritual-zzz-layer')!==1)fail('uyku sahnesi katmanları güncellenmedi');
-    await W(p,1500);if(!await p.isVisible('#msDone'))fail('ritüel sonrası iyi geceler / görev ekranı açılmadı');
+    const nW=await p.$$eval('#ritSteps .rit-wi',x=>x.length);await W(p,1500+nW*2600);if(!await p.isVisible('#msDone'))fail('ritüel sonrası iyi geceler / görev ekranı açılmadı');
     if(await p.evaluate(()=>__t.P.ritD)!==await p.evaluate(()=>__t.dk()))fail('ritüel bugün için kaydedilmedi');
     // süre dolmuşken uygulama yeniden açılırsa doğrudan ritüel gelir (açılışta hata yok); aynı gün ikinci kez gelmez
     const setRit=v=>p.evaluate(v=>{const id=JSON.parse(localStorage.bds_pid),k='bds_p_'+id,P=JSON.parse(localStorage[k]);const d=new Date();P.ritD=v?d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate():'';localStorage[k]=JSON.stringify(P)},v);

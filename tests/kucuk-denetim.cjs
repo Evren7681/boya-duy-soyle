@@ -23,7 +23,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const W=vp.width+'px';
   for(const s of ['journey','home','tales','atelier','terra','games','album']){await go(s);(await audit('.scr.on',false)).forEach(m=>fail(`${W} ${s}: ${m}`))}
   // Kural 5 (Sprint 2): teraryum sahne öğeleri tablette ≥96px, telefonda ≥56px (sahne ekrana sığmak zorunda)
-  {await go('terra');const lim=vp.width>=768?95.5:55.5;const r=await p.evaluate(()=>[...document.querySelectorAll('#vTerra svg [role=button]')].map(e=>{const h=e.querySelector('.ter-hit')||e,b=h.getBoundingClientRect();return [e.dataset.dec||e.dataset.care||e.id,Math.round(Math.min(b.width,b.height))]}));
+  {await go('terra');const lim=95.5;const r=await p.evaluate(()=>[...document.querySelectorAll('#vTerra svg [role=button]')].map(e=>{const h=e.querySelector('.ter-hit')||e,b=h.getBoundingClientRect();return [e.dataset.dec||e.dataset.care||e.id,Math.round(Math.min(b.width,b.height))]}));
    r.filter(([,v])=>v<lim).forEach(([k,v])=>fail(`${W} teraryum ${k}: ${v}px < ${Math.round(lim)}px`))}
   await go('ptale',()=>__t.openPtale(__t.taPick().id));(await audit('.scr.on',false)).forEach(m=>fail(`${W} masal: ${m}`));
   // Kural 4 (Sprint 2): masal dokunma noktaları her ekranda ≥96px; üst çubuk ≥64px
@@ -38,4 +38,4 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   (await audit('#jrBox .lv-go',true)).forEach(m=>fail(`${W} canlandı kartı: ${m}`));
   await cx.close()}
   await b.close();srv.stop();
-  if(errs.length){console.error('3–4 YAŞ DENETİMİ:\n- '+errs.join('\n- '));process.exit(1)}console.log('kucuk-denetim: tamam (2 ekran boyu, 12 ekran, 48px / yazısız gezinme / yeni oyunlarda ve masal noktalarında 96px / üst çubuk 64px / teraryum tablette 96px)')})().catch(e=>{console.error(e);process.exit(1)});
+  if(errs.length){console.error('3–4 YAŞ DENETİMİ:\n- '+errs.join('\n- '));process.exit(1)}console.log('kucuk-denetim: tamam (2 ekran boyu, 12 ekran, 48px / yazısız gezinme / yeni oyunlarda ve masal noktalarında 96px / üst çubuk 64px / teraryum her ekranda 96px)')})().catch(e=>{console.error(e);process.exit(1)});

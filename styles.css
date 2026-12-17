@@ -2933,3 +2933,28 @@ html.quiet .pt-spot.big.found::before{background:rgba(255,255,255,.35);box-shado
 html.quiet .hdr .round{width:64px;height:64px}
 html.quiet .mapb{width:64px;height:64px;min-width:64px;min-height:64px}
 @media (max-width:480px){html.quiet .hdr h2{font-size:21px;line-height:1.15;overflow-wrap:anywhere;min-width:0}}
+/* Söyle halkası: teraryumda hatıra kelimesi */
+.ter-say{display:grid;grid-template-columns:72px 1fr auto auto;grid-template-areas:"pic t go x";align-items:center;gap:12px;margin-top:10px;padding:10px 12px;border-radius:18px;background:#fffdf6;box-shadow:0 0 0 3px #ffd36a inset}
+.ter-say[hidden]{display:none}
+.ts-pic{grid-area:pic;width:72px;height:72px;display:block}.ts-pic svg{width:100%;height:100%}
+.ts-t{grid-area:t;min-width:0;display:flex;flex-direction:column;gap:2px}.ts-t b{font-size:22px}.ts-t small{opacity:.8}
+.ts-out{min-height:20px}.ts-out .pr-s{font-size:22px;color:#e09400}
+.ter-say .btn.ts-go{grid-area:go;min-height:72px;min-width:96px;font-size:18px}
+.ter-say .round.ts-x{grid-area:x;width:48px;height:48px;min-height:48px;align-self:start}
+html.quiet .ter-say{grid-template-columns:96px 1fr auto auto}html.quiet .ts-pic{width:96px;height:96px}
+html.quiet .ts-t small,html.quiet .ts-go .qtx,html.quiet .ts-out small,html.quiet .ts-out .pr-l{display:none}
+html.quiet .ter-say .btn.ts-go{min-width:112px;min-height:112px;border-radius:50%;font-size:44px;padding:0}
+html.quiet .ter-say .round.ts-x{width:64px;height:64px;min-height:64px}
+@media (max-width:480px){.ter-say,html.quiet .ter-say{grid-template-columns:auto 1fr auto;grid-template-areas:"pic t x" "go go go"}
+  .ts-pic{width:64px;height:64px}html.quiet .ts-pic{width:80px;height:80px}.ter-say .btn.ts-go{justify-self:center}}
+/* uyku öncesi bugünün kelimeleri: sakin, sırayla hafif parlar */
+.rit-w{grid-column:1/-1;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;width:100%}
+.rit-wi{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:18px;background:#ffffff14;opacity:0;animation:ritW 1.2s ease-out var(--d) forwards}
+.rit-wp{width:84px;height:84px;display:block}.rit-wp svg{width:100%;height:100%}.rit-wi b{font-size:18px}
+html.quiet .rit-wp{width:100px;height:100px}
+@keyframes ritW{0%{opacity:0;transform:translateY(8px)}60%{opacity:1;box-shadow:0 0 0 4px #ffe28a66}100%{opacity:1;transform:none;box-shadow:0 0 0 0 #ffe28a00}}
+@media (prefers-reduced-motion:reduce){.rit-wi{animation:none;opacity:1}}
+/* telefonda 3–4 yaş teraryum: sahne geniş, yatay kaydırılır; dokunma hedefleri 96 px'in altına düşmez */
+@media (max-width:600px){html.quiet .ter-box{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  html.quiet .ter-box::-webkit-scrollbar{display:none}html.quiet .ter-svg{width:580px;max-width:none}
+  html.quiet .ter-box{-webkit-mask-image:linear-gradient(90deg,#0004,#000 6%,#000 94%,#0004);mask-image:linear-gradient(90deg,#0004,#000 6%,#000 94%,#0004)}}

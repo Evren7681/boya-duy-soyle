@@ -55,6 +55,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     // sır noktası
     await p.clock.runFor(1200);await p.evaluate(()=>{window.__said.length=0});const spId=await p.$eval('#wMap [data-spot]:not([hidden])',e=>e.dataset.spot);await p.click(`#wMap [data-spot="${spId}"]`,{force:true});await p.clock.runFor(300);
     const rev=await p.evaluate(id=>BDS_TOWN_MAP_CONFIG.TOWN_SECRET_SPOTS.find(x=>x.id===id).enReveal,spId);
+    for(let i=0;i<15&&!(await said(p)).includes(rev);i++){await p.clock.runFor(300);await p.waitForTimeout(50)}
     if(!await p.$('#twIn .tw-pop svg'))fail('sır noktasında sürpriz görsel çıkmadı');if(!(await said(p)).includes(rev))fail('sır cümlesi söylenmedi: '+await said(p));
     // günün gizli buluntusu bir sır noktasına saklanınca o noktanın düğmesi gizlenir, çakışma olmaz
     if(await p.$('#wmSec')&&await p.$$eval('#wMap [data-spot][hidden]',x=>x.length)!==1)fail('gizli buluntu ile sır noktası çakışıyor');

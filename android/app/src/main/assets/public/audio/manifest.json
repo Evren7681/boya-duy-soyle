@@ -1516,6 +1516,7 @@
 {"audio_id":"guide_great_job_you_are_c29c","en_text":"Great job! You are a star!","tr_text":"Aferin sana!","character":"guide","tone":"övgü"},
 {"audio_id":"guide_great_moving_00ec","en_text":"Great moving!","tr_text":"Harika hareket ettin!","character":"guide","tone":"övgü"},
 {"audio_id":"guide_great_reading_f553","en_text":"Great reading!","tr_text":"","character":"guide","tone":"övgü"},
+{"audio_id":"guide_great_saying_9ae9","en_text":"Great saying!","tr_text":"Harika söyledin!","character":"guide","tone":"övgü"},
 {"audio_id":"guide_gunes_batiyor_ce8d","en_text":"","tr_text":"Güneş batıyor!","character":"guide","tone":"neşeli"},
 {"audio_id":"guide_gunun_gizemli_resmi_acildi_4652","en_text":"","tr_text":"Günün gizemli resmi açıldı!","character":"guide","tone":"neşeli"},
 {"audio_id":"guide_guzel_tahmin_e995","en_text":"","tr_text":"Güzel tahmin!","character":"guide","tone":"neşeli"},
