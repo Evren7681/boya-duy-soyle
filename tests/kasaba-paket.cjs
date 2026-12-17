@@ -53,7 +53,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.evaluate(()=>{__t.day().sec=10*60-60});if(await p.evaluate(()=>__t.boboPose())!=='sleepy_yawn')fail('güneş batarken Bobo esnemiyor');
     await p.evaluate(l=>{__t.P.limit=l;__t.day().sec=0;__t.renderWorld()},lim0);
     // sır noktası
-    await p.clock.runFor(1200);await p.evaluate(()=>{window.__said.length=0});const spId=await p.$eval('#wMap [data-spot]:not([hidden])',e=>e.dataset.spot);await p.click(`#wMap [data-spot="${spId}"]`,{force:true});await p.clock.runFor(300);
+    await p.clock.runFor(1200);await p.evaluate(()=>{window.__said.length=0});const spId=await p.$eval('#wMap [data-spot]:not([hidden])',e=>e.dataset.spot);await p.$eval(`#wMap [data-spot="${spId}"]`,e=>e.click());await p.clock.runFor(300);
     const rev=await p.evaluate(id=>BDS_TOWN_MAP_CONFIG.TOWN_SECRET_SPOTS.find(x=>x.id===id).enReveal,spId);
     for(let i=0;i<15&&!(await said(p)).includes(rev);i++){await p.clock.runFor(300);await p.waitForTimeout(50)}
     if(!await p.$('#twIn .tw-pop svg'))fail('sır noktasında sürpriz görsel çıkmadı');if(!(await said(p)).includes(rev))fail('sır cümlesi söylenmedi: '+await said(p));
