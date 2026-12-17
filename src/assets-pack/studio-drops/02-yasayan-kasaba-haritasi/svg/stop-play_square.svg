@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-130 -140 260 240" data-town-stop-card="play_square" role="img" aria-label="Oyun Meydanı">
+    <defs>
+      <linearGradient id="stop02_play_square_coral" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#EB8E74"/><stop offset="100%" stop-color="#D4694D"/></linearGradient>
+      <linearGradient id="stop02_play_square_sage" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#96C5AE"/><stop offset="100%" stop-color="#6F9F87"/></linearGradient>
+      <linearGradient id="stop02_play_square_roof_sky" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#89BCD4"/><stop offset="100%" stop-color="#5B92AD"/></linearGradient>
+      <linearGradient id="stop02_play_square_lavender" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#CBB8E8"/><stop offset="100%" stop-color="#A68DC9"/></linearGradient>
+      <filter id="stop02_play_square_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="n"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.035 0" in="n" result="sn"/>
+        <feComposite in="sn" in2="SourceGraphic" operator="atop" result="t"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+      </filter>
+    </defs>
+    <style>
+        .stop02_play_square_sway{transform-origin:center bottom;animation:stop02_play_square_ks 4.6s ease-in-out infinite}
+        .stop02_play_square_lantern{transform-origin:0 0;animation:stop02_play_square_kl 3.8s ease-in-out infinite}
+        .stop02_play_square_spin{animation:stop02_play_square_ksp 7s linear infinite}
+        .stop02_play_square_twinkle{animation:stop02_play_square_kt 3.4s ease-in-out infinite}
+        .stop02_play_square_puff{animation:stop02_play_square_kp 4.4s ease-in-out infinite}
+        @keyframes stop02_play_square_ks{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+        @keyframes stop02_play_square_kl{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+        @keyframes stop02_play_square_ksp{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        @keyframes stop02_play_square_kt{0%,100%{opacity:.55}50%{opacity:1}}
+        @keyframes stop02_play_square_kp{0%,100%{transform:translateY(0) scale(1);opacity:.9}50%{transform:translateY(-10px) scale(1.06);opacity:.65}}
+        @media(prefers-reduced-motion:reduce){.stop02_play_square_sway,.stop02_play_square_lantern,.stop02_play_square_spin,.stop02_play_square_twinkle,.stop02_play_square_puff{animation:none!important}}
+      </style>
+    <g filter="url(#stop02_play_square_paper)">
+      <ellipse cx="0" cy="64" rx="92" ry="18" fill="#81B29A" opacity="0.28"/>
+      <g data-town-stop="play_square">
+        
+        <!-- Festive poles & waving pastel bunting -->
+        <path d="M-76 54 L-76 -40 M76 54 L76 -40" stroke="#A8744F" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M-76 -34 Q0 -4 76 -34" fill="none" stroke="#3D322C" stroke-width="3.4"/>
+        <g class="stop02_play_square_sway">
+          <path d="M-56 -24 L-40 -20 L-50 -2 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M-24 -16 L-6 -14 L-16 4 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M10 -14 L28 -16 L18 4 Z" fill="#81B29A" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M42 -20 L58 -24 L50 -2 Z" fill="#B8A1D9" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+        </g>
+        <!-- Friendly curved pastel slide -->
+        <path d="M-46 54 L-46 6 L-12 6 L-12 54" fill="none" stroke="#3D322C" stroke-width="5" stroke-linecap="round"/>
+        <path d="M-12 10 C12 12 22 44 54 48" fill="none" stroke="#E07A5F" stroke-width="11" stroke-linecap="round"/>
+        <path d="M-12 10 C12 12 22 44 54 48" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+        <!-- Music xylophone bench -->
+        <rect x="-32" y="34" width="44" height="14" rx="6" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.6"/>
+      </g>
+    </g>
+  </svg>

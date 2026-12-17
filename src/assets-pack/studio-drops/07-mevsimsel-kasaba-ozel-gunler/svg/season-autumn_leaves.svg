@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" data-season-overlay="autumn_leaves" role="img" aria-label="Sonbahar Yaprak Dansı">
+    <defs>
+      <filter id="sn07_autumn_leaves_paper" x="-2%" y="-2%" width="104%" height="104%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="n"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.035 0" in="n" result="sn"/>
+        <feComposite in="sn" in2="SourceGraphic" operator="atop" result="t"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+      </filter>
+    </defs>
+    <style>
+        .sn07_autumn_leaves_fall{animation:sn07_autumn_leaves_kf 5.4s ease-in-out infinite}
+        .sn07_autumn_leaves_float{animation:sn07_autumn_leaves_kfl 4.6s ease-in-out infinite}
+        .sn07_autumn_leaves_sway{transform-origin:center top;animation:sn07_autumn_leaves_ks 4.2s ease-in-out infinite}
+        @keyframes sn07_autumn_leaves_kf{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(16px) translateX(10px)}}
+        @keyframes sn07_autumn_leaves_kfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+        @keyframes sn07_autumn_leaves_ks{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+        @media(prefers-reduced-motion:reduce){.sn07_autumn_leaves_fall,.sn07_autumn_leaves_float,.sn07_autumn_leaves_sway{animation:none!important}}
+      </style>
+    <g filter="url(#sn07_autumn_leaves_paper)">
+      
+        <g data-season-particles="autumn_leaves" class="sn07_autumn_leaves_fall">
+          <g transform="translate(150, 150) rotate(-45)">
+              <path d="M0 -16 C12 -8 14 8 0 16 C-14 8 -12 -8 0 -16 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="2.4"/>
+              <path d="M0 -10 L0 18" stroke="#3D322C" stroke-width="2" stroke-linecap="round"/>
+            </g><g transform="translate(380, 220) rotate(-10)">
+              <path d="M0 -16 C12 -8 14 8 0 16 C-14 8 -12 -8 0 -16 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.4"/>
+              <path d="M0 -10 L0 18" stroke="#3D322C" stroke-width="2" stroke-linecap="round"/>
+            </g><g transform="translate(620, 140) rotate(25)">
+              <path d="M0 -16 C12 -8 14 8 0 16 C-14 8 -12 -8 0 -16 Z" fill="#C98A54" stroke="#3D322C" stroke-width="2.4"/>
+              <path d="M0 -10 L0 18" stroke="#3D322C" stroke-width="2" stroke-linecap="round"/>
+            </g><g transform="translate(860, 210) rotate(-30)">
+              <path d="M0 -16 C12 -8 14 8 0 16 C-14 8 -12 -8 0 -16 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="2.4"/>
+              <path d="M0 -10 L0 18" stroke="#3D322C" stroke-width="2" stroke-linecap="round"/>
+            </g><g transform="translate(1090, 150) rotate(5)">
+              <path d="M0 -16 C12 -8 14 8 0 16 C-14 8 -12 -8 0 -16 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.4"/>
+              <path d="M0 -10 L0 18" stroke="#3D322C" stroke-width="2" stroke-linecap="round"/>
+            </g><g transform="translate(1320, 230) rotate(40)">
+              <path d="M0 -16 C12 -8 14 8 0 16 C-14 8 -12 -8 0 -16 Z" fill="#C98A54" stroke="#3D322C" stroke-width="2.4"/>
+              <path d="M0 -10 L0 18" stroke="#3D322C" stroke-width="2" stroke-linecap="round"/>
+            </g><g transform="translate(1490, 140) rotate(-15)">
+              <path d="M0 -16 C12 -8 14 8 0 16 C-14 8 -12 -8 0 -16 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="2.4"/>
+              <path d="M0 -10 L0 18" stroke="#3D322C" stroke-width="2" stroke-linecap="round"/>
+            </g><g transform="translate(510, 360) rotate(20)">
+              <path d="M0 -16 C12 -8 14 8 0 16 C-14 8 -12 -8 0 -16 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.4"/>
+              <path d="M0 -10 L0 18" stroke="#3D322C" stroke-width="2" stroke-linecap="round"/>
+            </g><g transform="translate(1010, 340) rotate(-35)">
+              <path d="M0 -16 C12 -8 14 8 0 16 C-14 8 -12 -8 0 -16 Z" fill="#C98A54" stroke="#3D322C" stroke-width="2.4"/>
+              <path d="M0 -10 L0 18" stroke="#3D322C" stroke-width="2" stroke-linecap="round"/>
+            </g>
+        </g>
+        <!-- Little Storybook Pumpkin Hotspot -->
+        <g transform="translate(1184, 576)" data-season-hotspot="season_autumn_pumpkin">
+          <ellipse cx="-16" cy="8" rx="18" ry="22" fill="#E07A5F" stroke="#3D322C" stroke-width="3.4"/>
+          <ellipse cx="16" cy="8" rx="18" ry="22" fill="#E07A5F" stroke="#3D322C" stroke-width="3.4"/>
+          <ellipse cx="0" cy="8" rx="18" ry="24" fill="#EB8E74" stroke="#3D322C" stroke-width="3.4"/>
+          <path d="M0 -16 C2 -26 10 -28 14 -24" fill="none" stroke="#81B29A" stroke-width="5" stroke-linecap="round"/>
+        </g>
+      
+    </g>
+  </svg>

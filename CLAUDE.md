@@ -42,7 +42,7 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 | Komut | Ne | Süre |
 |---|---|---|
 | `npm run test:hizli` | 7 hızlı test, sık kullanım | ~1 dk |
-| `npm run test:paralel` | tam takım (72 test), 4 iş | ~8 dk |
+| `npm run test:paralel` | tam takım (73 test), 4 iş | ~8 dk |
 | `npm test` | tam takım, sıralı | ~13 dk |
 | `node tests/birim.cjs` | saf modüller, tarayıcısız | ~1 sn |
 | `npm run -s build && npm run -s test:dist && npm run -s test:server` | dağıtım paketi + hesap sunucusu | |
@@ -137,6 +137,7 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 - `android/app/src/main/assets/public/`: **elle asla değiştirme.** Her web değişikliğinden sonra `npm run -s build` + `npx cap sync android`.
 - `src/assets-pack/studio-drops/`: Android Studio Gemini **yalnız buraya** paket yazar. Claude paketi okur ve çekirdeğe bağlar
   (`tools/studio-tara.mjs` → `studio/` + `studio-manifest.js`; çözücü `varlik.js`, dosya yoksa ya da bozuksa koddaki SVG'ye düşer).
+  Kod paketleri (`NN-*/` + `INTEGRATION_CONTRACT.md`, ES modülleri): `tools/kod-paket-cevir.mjs` metni denetleyip `studio-paketler.js` üretir; kod çalıştırılmaz.
   "Studio paket XX hazır, bağla" denince: önce paketin `INTEGRATION_CONTRACT.md` (yoksa `SARTNAME.md`) ve `manifest.json`/`drop.json`'unu oku,
   `.js` çalıştırma, `npm run studio:onizle` ile kontrol et, test ekle.
 - `src/assets-pack/paket-*`: geçmiş entegrasyon paketleri (referans); `paket.js` bunlardan üretilir (`node tools/paket-cevir.mjs`).
@@ -152,5 +153,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-17)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.64` (büyük zip görselleri). Kod paketleri 02–08 bağlanıyor (sonraki sürüm `.65`, yayından önce sorulacak).
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.64`; `main`'de `.65` (kod paketleri 02–08) yayın onayı bekliyor.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

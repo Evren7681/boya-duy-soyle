@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-130 -140 260 240" data-town-stop-card="magic_garage" role="img" aria-label="Sihirli Garaj">
+    <defs>
+      <linearGradient id="stop02_magic_garage_coral" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#EB8E74"/><stop offset="100%" stop-color="#D4694D"/></linearGradient>
+      <linearGradient id="stop02_magic_garage_sage" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#96C5AE"/><stop offset="100%" stop-color="#6F9F87"/></linearGradient>
+      <linearGradient id="stop02_magic_garage_roof_sky" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#89BCD4"/><stop offset="100%" stop-color="#5B92AD"/></linearGradient>
+      <linearGradient id="stop02_magic_garage_lavender" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#CBB8E8"/><stop offset="100%" stop-color="#A68DC9"/></linearGradient>
+      <filter id="stop02_magic_garage_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="n"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.035 0" in="n" result="sn"/>
+        <feComposite in="sn" in2="SourceGraphic" operator="atop" result="t"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+      </filter>
+    </defs>
+    <style>
+        .stop02_magic_garage_sway{transform-origin:center bottom;animation:stop02_magic_garage_ks 4.6s ease-in-out infinite}
+        .stop02_magic_garage_lantern{transform-origin:0 0;animation:stop02_magic_garage_kl 3.8s ease-in-out infinite}
+        .stop02_magic_garage_spin{animation:stop02_magic_garage_ksp 7s linear infinite}
+        .stop02_magic_garage_twinkle{animation:stop02_magic_garage_kt 3.4s ease-in-out infinite}
+        .stop02_magic_garage_puff{animation:stop02_magic_garage_kp 4.4s ease-in-out infinite}
+        @keyframes stop02_magic_garage_ks{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+        @keyframes stop02_magic_garage_kl{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+        @keyframes stop02_magic_garage_ksp{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        @keyframes stop02_magic_garage_kt{0%,100%{opacity:.55}50%{opacity:1}}
+        @keyframes stop02_magic_garage_kp{0%,100%{transform:translateY(0) scale(1);opacity:.9}50%{transform:translateY(-10px) scale(1.06);opacity:.65}}
+        @media(prefers-reduced-motion:reduce){.stop02_magic_garage_sway,.stop02_magic_garage_lantern,.stop02_magic_garage_spin,.stop02_magic_garage_twinkle,.stop02_magic_garage_puff{animation:none!important}}
+      </style>
+    <g filter="url(#stop02_magic_garage_paper)">
+      <ellipse cx="0" cy="64" rx="92" ry="18" fill="#81B29A" opacity="0.28"/>
+      <g data-town-stop="magic_garage">
+        
+        <!-- Chimney puffing pastel paint-smoke clouds (micro-life!) -->
+        <rect x="34" y="-56" width="18" height="34" rx="5" fill="#C98A54" stroke="#3D322C" stroke-width="4"/>
+        <g class="stop02_magic_garage_puff">
+          <circle cx="44" cy="-68" r="10" fill="#FFFDF7" stroke="#3D322C" stroke-width="3" opacity="0.92"/>
+          <circle cx="56" cy="-84" r="13" fill="#F2CC8F" stroke="#3D322C" stroke-width="3" opacity="0.82"/>
+          <circle cx="44" cy="-102" r="9" fill="#B8A1D9" stroke="#3D322C" stroke-width="2.6" opacity="0.72"/>
+        </g>
+        <!-- Rounded vintage Magic Garage -->
+        <path d="M-76 54 L-74 -14 C-72 -44 72 -44 74 -14 L76 54 Z"
+          fill="#FFF8EA" stroke="#3D322C" stroke-width="4.6" stroke-linejoin="round"/>
+        <path d="M-84 -10 C-72 -50 72 -50 84 -10 Z"
+          fill="url(#stop02_magic_garage_roof_sky)" stroke="#3D322C" stroke-width="4.6" stroke-linejoin="round"/>
+        <!-- Wide arched garage bay with peeking friendly car bumper -->
+        <path d="M-46 54 L-46 8 C-46 -12 46 -12 46 8 L46 54 Z"
+          fill="#5E5048" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M-34 52 C-32 24 32 24 34 52 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="3.6"/>
+        <circle cx="-16" cy="40" r="6" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.6"/>
+        <circle cx="16" cy="40" r="6" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.6"/>
+        <path d="M-6 43 Q0 48 6 43" fill="none" stroke="#3D322C" stroke-width="2.8" stroke-linecap="round"/>
+      </g>
+    </g>
+  </svg>

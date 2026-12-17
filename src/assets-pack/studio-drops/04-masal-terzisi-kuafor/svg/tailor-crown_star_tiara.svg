@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" data-tailor-slot="head" data-tailor-id="crown_star_tiara" data-texture="solid" role="img" aria-label="Yıldızlı Masal Tacı">
+    <defs>
+      
+    <pattern id="tl04_crown_star_tiara_tex_sparkle" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="28" height="28" fill="#F2CC8F"/>
+      <path d="M14 4 L16 11 L23 13 L16 15 L14 22 L12 15 L5 13 L12 11 Z" fill="#FFFDF7" opacity="0.72"/>
+      <circle cx="5" cy="5" r="2" fill="#F2CC8F" opacity="0.88"/>
+      <circle cx="24" cy="23" r="1.8" fill="#F2CC8F" opacity="0.82"/>
+    </pattern>
+    <pattern id="tl04_crown_star_tiara_tex_polka" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#F2CC8F"/>
+      <circle cx="7" cy="7" r="4.2" fill="#FFFDF7" opacity="0.76"/>
+      <circle cx="19" cy="19" r="3.6" fill="#F2CC8F" opacity="0.74"/>
+    </pattern>
+    <pattern id="tl04_crown_star_tiara_tex_rainbow" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+      <rect x="0" y="0" width="48" height="10" fill="#E07A5F" opacity="0.9"/>
+      <rect x="0" y="10" width="48" height="10" fill="#F2CC8F" opacity="0.92"/>
+      <rect x="0" y="20" width="48" height="10" fill="#81B29A" opacity="0.9"/>
+      <rect x="0" y="30" width="48" height="10" fill="#6BA3BE" opacity="0.9"/>
+      <rect x="0" y="40" width="48" height="8" fill="#B8A1D9" opacity="0.92"/>
+    </pattern>
+  
+      <filter id="tl04_crown_star_tiara_paper" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="n"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.035 0" in="n" result="sn"/>
+        <feComposite in="sn" in2="SourceGraphic" operator="atop" result="t"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+      </filter>
+    </defs>
+    <g filter="url(#tl04_crown_star_tiara_paper)">
+      <g data-tailor-item="crown_star_tiara" transform="translate(200, 114)">
+        <path data-dye-region="crown_base" d="M-36 6 L-42 -22 L-16 -6 L0 -32 L16 -6 L42 -22 L36 6 Z"
+          fill="#F2CC8F" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+        <circle data-dye-region="crown_gem" cx="0" cy="-12" r="7.5" fill="#E07A5F" stroke="#3D322C" stroke-width="3"/>
+        <circle cx="-24" cy="-6" r="5" fill="#6BA3BE" stroke="#3D322C" stroke-width="2.6"/>
+        <circle cx="24" cy="-6" r="5" fill="#B8A1D9" stroke="#3D322C" stroke-width="2.6"/>
+      </g>
+    </g>
+  </svg>

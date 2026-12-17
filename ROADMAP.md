@@ -48,6 +48,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - `.61`: Büyük parmaklar (3–4 yaşta 96 px).
 - `.62`: Sprint 1 "Sağlam temel": hak katmanı, görsel yuva kaydı, 3–4 yaş boyama araçları, garaj bakım zinciri, Gölge Parmak, Eserin Yolculuğu.
 - 2026-12-17: kalıcı hafıza (CLAUDE.md, HANDOFF.md, ROADMAP.md).
+- `.65`: stüdyo kod paketleri 02–08 (4 atmosferli kasaba, macera/uyku sahneleri + Dim-to-Sleep, Terzi Bobo 5 yuva, garaj 3 aşama + köprülü pist, büyüyen ağaç, nefes sahnesi, hatıra çerçeveleri, mevsim katmanı, Pipo/Lulu/Toto).
 - `.64`: drop-01 eksik görselleri + drop-02 Uyku Yıldızları (resimli ritüel adımları, Ay Dede uyku masalı, teraryum gece bahçesi).
 - `.63`: Paket 01 Bobo: 12 poz + 5 eşya yuvası (outfit, pouch, neck, head, hand) ekranlara bağlandı; dolapta eşya rafı, kesede çocuğun eseri, uyku ritüelinde Bobo.
 

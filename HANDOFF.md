@@ -7,12 +7,37 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-17.64` (büyük zip görselleri: drop-01 eksikleri + drop-02 Uyku Yıldızları); 2026-12-17'de yayınlandı, 42 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok (kod paketleri 02–08 üzerinde çalışılıyor) |
-| **`main` üzerinde** | `.64` (72 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-17.65` (stüdyo kod paketleri 02–08); deneme yayını hazır, kullanıcı onayı bekleniyor |
+| **`main` üzerinde** | `.65` (73 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.65` Stüdyo kod paketleri 02–08 bağlandı** (zip'ler: `paket-02-03`, `paket-04-05-06`, `paket-07-08`):
+   - **Tek çevirici:** `tools/kod-paket-cevir.mjs` (`npm run paketler`) `studio-drops/NN-*` kod paketlerini okur, kodu çalıştırmadan denetler
+     (ağ, eval, depolama, DOM, zamanlayıcı yok; `window` yalnız `window.BDS_*` ataması), klasör içi import'ları sıralar ve tek düz dosya üretir:
+     **`studio-paketler.js`** (01–08, ~200 KB). Paket 01'in ayrı dosyası (`bobo-pack01.js`) bu dosyaya taşındı.
+   - **02 Yaşayan Kasaba:** harita yeni çizimle; `zaman.js` + `sure.js` → sabah / öğle / gün batımı / gece (20:00 sonrası gece; Oyun Güneşi batarken
+     gün batımı, bitince gece + uyuyan Bobo). 6 durak (garaj durağı dahil, düğmeler ölçülen kutulara oturur), 5 `sir.js` sırrı (dokununca iki dilli).
+   - **03a/03b masal sahneleri:** orman → orman açıklığı, deniz koyu → deniz feneri, çayır → paylaşım pikniği, köy → gökkuşağı köprüsü; 5 uyku masalı
+     masal başına bir uyku sahnesinde. Bobo `bobo-slot`'ta, çocuğun eseri `magic-loop-hero-slot`'ta; sahnenin çift dilli noktaları.
+     **Dim-to-Sleep:** uyku sahnesinde lamba / yıldız noktasına dokununca ışık kısılır (warm → dim → sleep), "Lights down… sleepy time." Stüdyo resmi olan sahne önce gelir.
+   - **04 Terzi:** "Bobo" seçilince Paket 01 Bobo'su; kostümler 5 yuva + ayakkabıya sözleşme sırasıyla oturur (elbise/tunik/tulum, pelerin, cam pabuç/bot,
+     taç/çelenk, buket kesede, saç modelleri boyanır); kumaş dokuları (düz, simli, puantiyeli, gökkuşağı). Kuaförde elde tarak, bitince yıldızlı asa.
+     Kahraman / tavşan / kedi eski çizimle kalır.
+   - **05 Garaj:** 5 araç kartı paketten; yıkarken 3 aşama şeridi (Çamurlu → Köpüklü → Tertemiz); pist köprü + gökkuşağı rampası + kutlama takı,
+     5 çift dilli nokta; pistte çocuğun boyadığı/süslediği araç.
+   - **06:** İyilik Ağacı 4 evrede büyür (fidan → ışıltılı); yaprak/meyve/çiçek/kuş/sakinleşme damlası yerlerine oturur, rozet ve "yeni" açılışı aynı.
+     Nefes Balonu paketin 5,2 sn ritimli sahnesi, Bobo sepette sakin nefes pozunda. Ebeveyn alanında haftalık hatıra kartı 2×2 çerçeveyle,
+     yeni **Kartpostal** (son eser) düğmesi; PNG cihazda üretilir.
+   - **07:** haritanın üstünde tarihe göre mevsim katmanı (Bahar, Yaz, Sonbahar, Kış; 20–25 Nisan Çocuk Şenliği); mevsimin gizli noktası konuşur.
+   - **08:** Pipo (Masal Ağaç Evi), Lulu (Boya Atölyesi), Toto (İyilik Bahçesi) duraklarının yanında; dokununca kısa iki dilli cümleler (her dokunuşta sıradaki),
+     akşam/gece uykulu. Sır bulununca Pipo sevinir. 3–4 yaşta görünmez 96 px dokunma alanı.
+   - Yeni test: `tests/kod-paketleri.cjs`. `yasayan` ve `kasaba-paket` Paket 1 haritasını (Paket 02 yokken yedek) sınamaya devam eder;
+     `masal-uyku` ve `gorsel-gelince` motoru koddaki sahnelerle sınar (paket sahneleri yeni testte). `duvar-agac` yeni ağaçla geçer
+     (1. evrede küçük taç için süsler büyütüldü, en yakın süse 44 px içinde dokunma). Ses listesi paket cümlelerini de toplar.
+   - Testler: 73 test paralel 8:15 dk hepsi geçti; dist, sunucu, birim, axe 0, çevrimdışı tamam.
+   - Bilinen eski durum: geniş ekranda harita kutusunun sağında boşluk (eski haritada da vardı).
 1. **`.64` Büyük zip görselleri (drop-01 eksikleri + drop-02 "Uyku Yıldızları"):**
    - Drop-01'in eksik 6 görseli geldi: Ressam Bobo, terzi başlıkları (4 hücre), gökkuşağı çayırı ve alacakaranlık tepesi (Kayıp Gökkuşağı masalı),
      itfaiye boyama sayfası, teraryum süsleri (6 hücre).
@@ -75,7 +100,7 @@
 
 `npm run studio:durum` ile güncel liste. Özet: `drop-01` bağlı (garaj itfaiye SVG'si + kayıp gökkuşağı masalı), `drop-02` bekliyor
 (10 Bobo pozu, 6 masal sahnesi; `SARTNAME.md`), terzi aksesuarları yedek çizimle. Yeni paket: `SOZLESME-SABLONU.md` → `INTEGRATION_CONTRACT.md`.
-`01-bobo-duygu-ve-pozlar` (kod paketi) bağlı: `bobo-pack01.js`.
+Kod paketleri `01`–`08` bağlı: `studio-paketler.js` (`npm run paketler`).
 
 **Bekleyen (kullanıcının getirdiği büyük zip `tum-paketler_3`, henüz işlenmedi):** `drop-01-bobo-hepsi` içinde eksik 6 görsel
 (ressam Bobo, terzi seti, gökkuşağı çayırı, alacakaranlık koyu, itfaiye çizgisi, teraryum öğeleri), yeni `drop-02-uyku-yildizlari`

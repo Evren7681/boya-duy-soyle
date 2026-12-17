@@ -1,0 +1,180 @@
+{
+  "packageId": "02-yasayan-kasaba-haritasi",
+  "title": "Paket 02 — Bobo'nun Yaşayan Kasabası (4 Atmosfer + 6 Durak + 5 sir.js Sürprizi)",
+  "version": "1.0.0",
+  "artBibleRef": "../ART_BIBLE.md",
+  "modules": [
+    "town-atmospheres.js",
+    "town-landmarks.js"
+  ],
+  "viewBox": "0 0 1600 720",
+  "aspectRatio": "20:9",
+  "atmospheres": [
+    {
+      "id": "morning",
+      "assetSlot": "town.map.morning",
+      "fileName": "svg/town-morning.svg",
+      "aspectRatio": "20:9",
+      "ageMode": "all",
+      "particleKind": "pollen",
+      "boboPose": "bobo.idle_wave",
+      "pivot": { "xPercent": 50, "yPercent": 50 },
+      "hotspots": [
+        { "id": "paint_studio", "kind": "stop", "xPercent": 13, "yPercent": 56, "wordEn": "paint studio", "wordTr": "boya atölyesi", "targetScreen": "boyama" },
+        { "id": "story_treehouse", "kind": "stop", "xPercent": 30, "yPercent": 44, "wordEn": "story treehouse", "wordTr": "masal ağaç evi", "targetScreen": "masal" },
+        { "id": "kindness_terrarium", "kind": "stop", "xPercent": 48, "yPercent": 58, "wordEn": "kindness garden", "wordTr": "iyilik bahçesi", "targetScreen": "teraryum" },
+        { "id": "play_square", "kind": "stop", "xPercent": 65, "yPercent": 47, "wordEn": "play square", "wordTr": "oyun meydanı", "targetScreen": "oyun" },
+        { "id": "art_museum", "kind": "stop", "xPercent": 79, "yPercent": 58, "wordEn": "art museum", "wordTr": "sanat müzesi", "targetScreen": "muze" },
+        { "id": "magic_garage", "kind": "stop", "xPercent": 91, "yPercent": 52, "wordEn": "magic garage", "wordTr": "sihirli garaj", "targetScreen": "garaj" },
+        { "id": "secret_hollow_bunny", "kind": "secret", "xPercent": 26, "yPercent": 60, "wordEn": "little bunny", "wordTr": "minik tavşan" },
+        { "id": "secret_pond_frog", "kind": "secret", "xPercent": 43, "yPercent": 77, "wordEn": "happy frog", "wordTr": "neşeli kurbağa" },
+        { "id": "secret_cloud_rainbow", "kind": "secret", "xPercent": 56, "yPercent": 20, "wordEn": "rainbow cloud", "wordTr": "gökkuşağı bulutu" },
+        { "id": "secret_garden_firefly", "kind": "secret", "xPercent": 72, "yPercent": 76, "wordEn": "firefly", "wordTr": "ateşböceği" },
+        { "id": "secret_garage_horn", "kind": "secret", "xPercent": 92, "yPercent": 68, "wordEn": "horn", "wordTr": "korna" }
+      ]
+    },
+    {
+      "id": "day",
+      "assetSlot": "town.map.day",
+      "fileName": "svg/town-day.svg",
+      "aspectRatio": "20:9",
+      "ageMode": "all",
+      "particleKind": "clouds_birds",
+      "boboPose": "bobo.happy_jump",
+      "pivot": { "xPercent": 50, "yPercent": 50 },
+      "hotspots": [
+        { "id": "paint_studio", "kind": "stop", "xPercent": 13, "yPercent": 56, "wordEn": "paint studio", "wordTr": "boya atölyesi", "targetScreen": "boyama" },
+        { "id": "story_treehouse", "kind": "stop", "xPercent": 30, "yPercent": 44, "wordEn": "story treehouse", "wordTr": "masal ağaç evi", "targetScreen": "masal" },
+        { "id": "kindness_terrarium", "kind": "stop", "xPercent": 48, "yPercent": 58, "wordEn": "kindness garden", "wordTr": "iyilik bahçesi", "targetScreen": "teraryum" },
+        { "id": "play_square", "kind": "stop", "xPercent": 65, "yPercent": 47, "wordEn": "play square", "wordTr": "oyun meydanı", "targetScreen": "oyun" },
+        { "id": "art_museum", "kind": "stop", "xPercent": 79, "yPercent": 58, "wordEn": "art museum", "wordTr": "sanat müzesi", "targetScreen": "muze" },
+        { "id": "magic_garage", "kind": "stop", "xPercent": 91, "yPercent": 52, "wordEn": "magic garage", "wordTr": "sihirli garaj", "targetScreen": "garaj" },
+        { "id": "secret_hollow_bunny", "kind": "secret", "xPercent": 26, "yPercent": 60, "wordEn": "little bunny", "wordTr": "minik tavşan" },
+        { "id": "secret_pond_frog", "kind": "secret", "xPercent": 43, "yPercent": 77, "wordEn": "happy frog", "wordTr": "neşeli kurbağa" },
+        { "id": "secret_cloud_rainbow", "kind": "secret", "xPercent": 56, "yPercent": 20, "wordEn": "rainbow cloud", "wordTr": "gökkuşağı bulutu" },
+        { "id": "secret_garden_firefly", "kind": "secret", "xPercent": 72, "yPercent": 76, "wordEn": "firefly", "wordTr": "ateşböceği" },
+        { "id": "secret_garage_horn", "kind": "secret", "xPercent": 92, "yPercent": 68, "wordEn": "horn", "wordTr": "korna" }
+      ]
+    },
+    {
+      "id": "sunset",
+      "assetSlot": "town.map.sunset",
+      "fileName": "svg/town-sunset.svg",
+      "aspectRatio": "20:9",
+      "ageMode": "all",
+      "particleKind": "lantern_glow",
+      "boboPose": "bobo.sleepy_yawn",
+      "pivot": { "xPercent": 50, "yPercent": 50 },
+      "hotspots": [
+        { "id": "paint_studio", "kind": "stop", "xPercent": 13, "yPercent": 56, "wordEn": "paint studio", "wordTr": "boya atölyesi", "targetScreen": "boyama" },
+        { "id": "story_treehouse", "kind": "stop", "xPercent": 30, "yPercent": 44, "wordEn": "story treehouse", "wordTr": "masal ağaç evi", "targetScreen": "masal" },
+        { "id": "kindness_terrarium", "kind": "stop", "xPercent": 48, "yPercent": 58, "wordEn": "kindness garden", "wordTr": "iyilik bahçesi", "targetScreen": "teraryum" },
+        { "id": "play_square", "kind": "stop", "xPercent": 65, "yPercent": 47, "wordEn": "play square", "wordTr": "oyun meydanı", "targetScreen": "oyun" },
+        { "id": "art_museum", "kind": "stop", "xPercent": 79, "yPercent": 58, "wordEn": "art museum", "wordTr": "sanat müzesi", "targetScreen": "muze" },
+        { "id": "magic_garage", "kind": "stop", "xPercent": 91, "yPercent": 52, "wordEn": "magic garage", "wordTr": "sihirli garaj", "targetScreen": "garaj" },
+        { "id": "secret_hollow_bunny", "kind": "secret", "xPercent": 26, "yPercent": 60, "wordEn": "little bunny", "wordTr": "minik tavşan" },
+        { "id": "secret_pond_frog", "kind": "secret", "xPercent": 43, "yPercent": 77, "wordEn": "happy frog", "wordTr": "neşeli kurbağa" },
+        { "id": "secret_cloud_rainbow", "kind": "secret", "xPercent": 56, "yPercent": 20, "wordEn": "rainbow cloud", "wordTr": "gökkuşağı bulutu" },
+        { "id": "secret_garden_firefly", "kind": "secret", "xPercent": 72, "yPercent": 76, "wordEn": "firefly", "wordTr": "ateşböceği" },
+        { "id": "secret_garage_horn", "kind": "secret", "xPercent": 92, "yPercent": 68, "wordEn": "horn", "wordTr": "korna" }
+      ]
+    },
+    {
+      "id": "night",
+      "assetSlot": "town.map.night",
+      "fileName": "svg/town-night.svg",
+      "aspectRatio": "20:9",
+      "ageMode": "all",
+      "particleKind": "fireflies",
+      "boboPose": "bobo.sleeping_blanket",
+      "pivot": { "xPercent": 50, "yPercent": 50 },
+      "hotspots": [
+        { "id": "paint_studio", "kind": "stop", "xPercent": 13, "yPercent": 56, "wordEn": "paint studio", "wordTr": "boya atölyesi", "targetScreen": "boyama" },
+        { "id": "story_treehouse", "kind": "stop", "xPercent": 30, "yPercent": 44, "wordEn": "story treehouse", "wordTr": "masal ağaç evi", "targetScreen": "masal" },
+        { "id": "kindness_terrarium", "kind": "stop", "xPercent": 48, "yPercent": 58, "wordEn": "kindness garden", "wordTr": "iyilik bahçesi", "targetScreen": "teraryum" },
+        { "id": "play_square", "kind": "stop", "xPercent": 65, "yPercent": 47, "wordEn": "play square", "wordTr": "oyun meydanı", "targetScreen": "oyun" },
+        { "id": "art_museum", "kind": "stop", "xPercent": 79, "yPercent": 58, "wordEn": "art museum", "wordTr": "sanat müzesi", "targetScreen": "muze" },
+        { "id": "magic_garage", "kind": "stop", "xPercent": 91, "yPercent": 52, "wordEn": "magic garage", "wordTr": "sihirli garaj", "targetScreen": "garaj" },
+        { "id": "secret_hollow_bunny", "kind": "secret", "xPercent": 26, "yPercent": 60, "wordEn": "little bunny", "wordTr": "minik tavşan" },
+        { "id": "secret_pond_frog", "kind": "secret", "xPercent": 43, "yPercent": 77, "wordEn": "happy frog", "wordTr": "neşeli kurbağa" },
+        { "id": "secret_cloud_rainbow", "kind": "secret", "xPercent": 56, "yPercent": 20, "wordEn": "rainbow cloud", "wordTr": "gökkuşağı bulutu" },
+        { "id": "secret_garden_firefly", "kind": "secret", "xPercent": 72, "yPercent": 76, "wordEn": "firefly", "wordTr": "ateşböceği" },
+        { "id": "secret_garage_horn", "kind": "secret", "xPercent": 92, "yPercent": 68, "wordEn": "horn", "wordTr": "korna" }
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "paint_studio",
+      "fileName": "svg/stop-paint_studio.svg",
+      "assetSlot": "town.stop.paint_studio",
+      "aspectRatio": "13:12",
+      "ageMode": "all",
+      "targetScreen": "boyama",
+      "pivot": { "xPercent": 50, "yPercent": 38 },
+      "hotspots": [
+        { "id": "paint_palette_sign", "xPercent": 50, "yPercent": 38, "wordEn": "paint palette", "wordTr": "boya paleti" }
+      ]
+    },
+    {
+      "id": "story_treehouse",
+      "fileName": "svg/stop-story_treehouse.svg",
+      "assetSlot": "town.stop.story_treehouse",
+      "aspectRatio": "13:12",
+      "ageMode": "all",
+      "targetScreen": "masal",
+      "pivot": { "xPercent": 75, "yPercent": 52 },
+      "hotspots": [
+        { "id": "treehouse_lantern", "xPercent": 75, "yPercent": 52, "wordEn": "lantern", "wordTr": "fener" }
+      ]
+    },
+    {
+      "id": "kindness_terrarium",
+      "fileName": "svg/stop-kindness_terrarium.svg",
+      "assetSlot": "town.stop.kindness_terrarium",
+      "aspectRatio": "13:12",
+      "ageMode": "all",
+      "targetScreen": "teraryum",
+      "pivot": { "xPercent": 83, "yPercent": 66 },
+      "hotspots": [
+        { "id": "garden_pinwheel", "xPercent": 83, "yPercent": 66, "wordEn": "pinwheel", "wordTr": "rüzgâr gülü" }
+      ]
+    },
+    {
+      "id": "play_square",
+      "fileName": "svg/stop-play_square.svg",
+      "assetSlot": "town.stop.play_square",
+      "aspectRatio": "13:12",
+      "ageMode": "all",
+      "targetScreen": "oyun",
+      "pivot": { "xPercent": 50, "yPercent": 48 },
+      "hotspots": [
+        { "id": "square_slide", "xPercent": 58, "yPercent": 68, "wordEn": "slide", "wordTr": "kaydırak" }
+      ]
+    },
+    {
+      "id": "art_museum",
+      "fileName": "svg/stop-art_museum.svg",
+      "assetSlot": "town.stop.art_museum",
+      "aspectRatio": "13:12",
+      "ageMode": "all",
+      "targetScreen": "muze",
+      "pivot": { "xPercent": 50, "yPercent": 32 },
+      "hotspots": [
+        { "id": "museum_star", "xPercent": 50, "yPercent": 32, "wordEn": "star dome", "wordTr": "yıldız kubbe" }
+      ]
+    },
+    {
+      "id": "magic_garage",
+      "fileName": "svg/stop-magic_garage.svg",
+      "assetSlot": "town.stop.magic_garage",
+      "aspectRatio": "13:12",
+      "ageMode": "all",
+      "targetScreen": "garaj",
+      "pivot": { "xPercent": 67, "yPercent": 24 },
+      "hotspots": [
+        { "id": "garage_chimney", "xPercent": 67, "yPercent": 24, "wordEn": "paint chimney", "wordTr": "boya bacası" }
+      ]
+    }
+  ]
+}

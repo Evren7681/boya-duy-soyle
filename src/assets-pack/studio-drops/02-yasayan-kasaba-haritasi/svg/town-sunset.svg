@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" data-town-atmosphere="sunset" role="img" aria-label="Bobo Yaşayan Kasabası — Gün Batımı — Fenerler Yanıyor (sure.js: set)">
+    <defs>
+      <linearGradient id="town02_sunset_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#B8A1D9"/>
+        <stop offset="56%" stop-color="#E8B7A6"/>
+        <stop offset="100%" stop-color="#F5D69E"/>
+      </linearGradient>
+      <radialGradient id="town02_sunset_sun_glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFF5C4" stop-opacity="0.9"/>
+        <stop offset="60%" stop-color="#F2CC8F" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#F2CC8F" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="town02_sunset_coral" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#EB8E74"/><stop offset="100%" stop-color="#D4694D"/></linearGradient>
+      <linearGradient id="town02_sunset_sage" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#96C5AE"/><stop offset="100%" stop-color="#6F9F87"/></linearGradient>
+      <linearGradient id="town02_sunset_roof_sky" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#89BCD4"/><stop offset="100%" stop-color="#5B92AD"/></linearGradient>
+      <linearGradient id="town02_sunset_lavender" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#CBB8E8"/><stop offset="100%" stop-color="#A68DC9"/></linearGradient>
+      <filter id="town02_sunset_paper" x="-2%" y="-2%" width="104%" height="104%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="n"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.035 0" in="n" result="sn"/>
+        <feComposite in="sn" in2="SourceGraphic" operator="atop" result="t"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+      </filter>
+    </defs>
+    <style>
+        .town02_sunset_drift{animation:town02_sunset_kd 14s ease-in-out infinite}
+        .town02_sunset_float{animation:town02_sunset_kf 4.2s ease-in-out infinite}
+        .town02_sunset_twinkle{animation:town02_sunset_kt 3.4s ease-in-out infinite}
+        .town02_sunset_sway{transform-origin:center bottom;animation:town02_sunset_ks 4.6s ease-in-out infinite}
+        .town02_sunset_lantern{transform-origin:0 0;animation:town02_sunset_kl 3.8s ease-in-out infinite}
+        .town02_sunset_spin{animation:town02_sunset_ksp 7s linear infinite}
+        .town02_sunset_puff{animation:town02_sunset_kp 4.4s ease-in-out infinite}
+        @keyframes town02_sunset_kd{0%,100%{transform:translateX(0)}50%{transform:translateX(26px)}}
+        @keyframes town02_sunset_kf{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        @keyframes town02_sunset_kt{0%,100%{opacity:.55}50%{opacity:1}}
+        @keyframes town02_sunset_ks{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+        @keyframes town02_sunset_kl{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+        @keyframes town02_sunset_ksp{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        @keyframes town02_sunset_kp{0%,100%{transform:translateY(0) scale(1);opacity:.9}50%{transform:translateY(-10px) scale(1.06);opacity:.65}}
+        @media(prefers-reduced-motion:reduce){.town02_sunset_drift,.town02_sunset_float,.town02_sunset_twinkle,.town02_sunset_sway,.town02_sunset_lantern,.town02_sunset_spin,.town02_sunset_puff{animation:none!important}}
+      </style>
+    <g filter="url(#town02_sunset_paper)">
+      <!-- Sky backdrop -->
+      <rect width="1600" height="720" fill="url(#town02_sunset_sky)"/>
+      <g transform="translate(1320, 174)">
+        <circle cx="0" cy="0" r="78" fill="url(#town02_sunset_sun_glow)"/>
+        <circle cx="0" cy="0" r="40" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.2" stroke-opacity="0.45"/>
+      </g>
+
+      <!-- Fluffy storybook clouds -->
+      <g class="town02_sunset_drift" opacity="0.9">
+        <path d="M168 158 C154 158 148 144 158 136 C166 118 194 114 212 126 C228 110 264 116 272 136 C288 138 292 158 276 158 Z" fill="#FFFDF7"/>
+        <path d="M848 154 C832 154 826 138 838 128 C848 106 882 102 904 116 C924 98 966 106 976 128 C996 130 1000 154 980 154 Z" fill="#FFFDF7" data-secret-id="secret_cloud_rainbow"/>
+        <path d="M1370 144 C1358 144 1352 132 1360 124 C1368 110 1392 108 1408 118 C1422 106 1450 112 1456 126 C1468 128 1470 144 1456 144 Z" fill="#FFFDF7"/>
+      </g>
+
+      <!-- Far rolling hills -->
+      <path d="M-20 390 C220 278 440 318 680 356 C940 398 1180 284 1620 352 L1620 740 L-20 740 Z" fill="#8EA89A"/>
+      <!-- Mid hills -->
+      <path d="M-20 448 C280 374 520 434 820 398 C1120 362 1360 412 1620 382 L1620 740 L-20 740 Z" fill="#769888"/>
+      <!-- Near meadow -->
+      <path d="M-20 526 C310 478 620 536 960 494 C1240 462 1440 508 1620 486 L1620 740 L-20 740 Z" fill="#628676"/>
+
+      <!-- Winding warm cream town road linking all 6 stops -->
+      <path d="M80 620 C240 568 380 510 540 548 C720 590 920 520 1120 554 C1290 582 1420 548 1560 566"
+        fill="none" stroke="#F1DEC0" stroke-width="52" stroke-linecap="round"/>
+      <path d="M80 620 C240 568 380 510 540 548 C720 590 920 520 1120 554 C1290 582 1420 548 1560 566"
+        fill="none" stroke="#3D322C" stroke-width="3" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.28"/>
+
+      <!-- Quiet lily-pad pond for secret_pond_frog -->
+      <g transform="translate(690, 560)" data-secret-id="secret_pond_frog">
+        <path d="M-86 8 C-88 -18 -24 -30 34 -24 C86 -18 98 10 66 28 C28 46 -64 42 -86 8 Z"
+          fill="#6BA3BE" opacity="0.85" stroke="#3D322C" stroke-width="3.6"/>
+        <ellipse cx="-24" cy="4" rx="20" ry="9" fill="#81B29A" stroke="#3D322C" stroke-width="2.6"/>
+        <ellipse cx="28" cy="12" rx="16" ry="7" fill="#81B29A" stroke="#3D322C" stroke-width="2.6"/>
+      </g>
+
+      <!-- All 6 Storybook Stops -->
+      <g transform="translate(208, 403)"><g data-town-stop="paint_studio">
+        <circle cx="0" cy="12" r="54" fill="#F2CC8F" opacity="0.22"/>
+        <!-- Cozy terracotta-roofed artist studio -->
+        <path d="M-78 44 L-72 -18 L72 -18 L78 44 C78 52 70 56 60 56 L-60 56 C-70 56 -78 52 -78 44 Z"
+          fill="#FFF8EA" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M-92 -12 C-66 -58 66 -58 92 -12 C94 -4 84 0 74 -4 L-74 -4 C-84 0 -94 -4 -92 -12 Z"
+          fill="url(#town02_sunset_coral)" stroke="#3D322C" stroke-width="4.8" stroke-linejoin="round"/>
+        <!-- Arched wooden door & sunny window -->
+        <path d="M-16 56 L-16 14 C-16 -2 16 -2 16 14 L16 56 Z" fill="#C98A54" stroke="#3D322C" stroke-width="4"/>
+        <circle cx="-46" cy="16" r="15" fill="#F8DC98" stroke="#3D322C" stroke-width="3.8"/>
+        <circle cx="46" cy="16" r="15" fill="#F8DC98" stroke="#3D322C" stroke-width="3.8"/>
+        <!-- Palette roof sign + gently swaying brush micro-life -->
+        <g transform="translate(0, -48)" class="town02_sunset_sway">
+          <path d="M-26 2 C-30 -16 8 -26 26 -10 C34 -2 24 14 6 12 C-2 10 -4 18 -14 16 C-24 14 -24 8 -26 2 Z"
+            fill="#F2CC8F" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round"/>
+          <circle cx="-12" cy="-6" r="4.5" fill="#E07A5F"/>
+          <circle cx="2" cy="-11" r="4.5" fill="#6BA3BE"/>
+          <circle cx="15" cy="-4" r="4.5" fill="#81B29A"/>
+          <circle cx="6" cy="4" r="4" fill="#B8A1D9"/>
+        </g>
+      </g></g><g transform="translate(480, 317)"><g data-town-stop="story_treehouse">
+        <circle cx="0" cy="12" r="54" fill="#F2CC8F" opacity="0.22"/>
+        <!-- Organic storybook oak trunk -->
+        <path d="M-26 68 C-20 26 -18 -4 -24 -34 L24 -34 C18 -4 20 26 30 68 Z"
+          fill="#B37D52" stroke="#3D322C" stroke-width="4.6" stroke-linejoin="round"/>
+        <!-- Lush sage foliage canopy -->
+        <path d="M-86 -34 C-102 -78 -56 -112 -14 -100 C8 -124 58 -118 72 -84 C104 -74 102 -28 68 -16 L-64 -16 C-86 -16 -84 -24 -86 -34 Z"
+          fill="url(#town02_sunset_sage)" stroke="#3D322C" stroke-width="4.8" stroke-linejoin="round"/>
+        <!-- Cozy wooden cabin tucked inside tree -->
+        <path d="M-42 -10 L-38 -58 L38 -58 L42 -10 Z" fill="#F6E2C0" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M-54 -54 L0 -90 L54 -54 Z" fill="url(#town02_sunset_coral)" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+        <circle cx="0" cy="-34" r="14" fill="#F8DC98" stroke="#3D322C" stroke-width="3.8"/>
+        <!-- Wooden rope ladder -->
+        <path d="M-12 -10 L-12 58 M12 -10 L12 58 M-12 6 L12 6 M-12 22 L12 22 M-12 38 L12 38"
+          stroke="#3D322C" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- Hanging glowing lantern micro-life -->
+        <g transform="translate(66, -16)" class="town02_sunset_lantern">
+          <path d="M0 0 L0 16" stroke="#3D322C" stroke-width="3"/>
+          <circle cx="0" cy="24" r="16" fill="#F2CC8F" opacity="0.55"/>
+          <path d="M-8 16 L8 16 L10 30 L-10 30 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+        </g>
+      </g></g><g transform="translate(768, 418)"><g data-town-stop="kindness_terrarium">
+        <circle cx="0" cy="12" r="54" fill="#F2CC8F" opacity="0.22"/>
+        <!-- Warm stone garden base -->
+        <path d="M-86 48 C-86 32 86 32 86 48 L78 62 C30 70 -30 70 -78 62 Z"
+          fill="#EBD6B7" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+        <!-- Glass storybook terrarium dome -->
+        <path d="M-76 42 C-76 -46 76 -46 76 42 Z"
+          fill="#6BA3BE" fill-opacity="0.26" stroke="#3D322C" stroke-width="4.6" stroke-linejoin="round"/>
+        <!-- Mini tree & wildflowers inside dome -->
+        <path d="M-8 40 L-6 12 L6 12 L8 40 Z" fill="#A8744F" stroke="#3D322C" stroke-width="3.4"/>
+        <path d="M-32 14 C-42 -8 -18 -26 0 -20 C22 -26 42 -6 30 14 Z" fill="url(#town02_sunset_sage)" stroke="#3D322C" stroke-width="3.8"/>
+        <circle cx="-12" cy="-2" r="5.5" fill="#E07A5F"/><circle cx="14" cy="0" r="5.5" fill="#F2CC8F"/>
+        <path d="M-48 -2 C-34 -24 -12 -32 12 -30" fill="none" stroke="#FFFDF7" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
+        <!-- Spinning pastel pinwheel (rüzgâr gülü) micro-life -->
+        <g transform="translate(86, 44)">
+          <path d="M0 16 L0 -26" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+          <g transform="translate(0, -26)" class="town02_sunset_spin">
+            <path d="M0 0 C-14 -14 -4 -24 4 -10 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="2.6"/>
+            <path d="M0 0 C14 -14 24 -4 10 4 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.6"/>
+            <path d="M0 0 C14 14 4 24 -4 10 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="2.6"/>
+            <path d="M0 0 C-14 14 -24 4 -10 -4 Z" fill="#B8A1D9" stroke="#3D322C" stroke-width="2.6"/>
+            <circle cx="0" cy="0" r="4" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.4"/>
+          </g>
+        </g>
+      </g></g><g transform="translate(1040, 338)"><g data-town-stop="play_square">
+        <circle cx="0" cy="12" r="54" fill="#F2CC8F" opacity="0.22"/>
+        <!-- Festive poles & waving pastel bunting -->
+        <path d="M-76 54 L-76 -40 M76 54 L76 -40" stroke="#A8744F" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M-76 -34 Q0 -4 76 -34" fill="none" stroke="#3D322C" stroke-width="3.4"/>
+        <g class="town02_sunset_sway">
+          <path d="M-56 -24 L-40 -20 L-50 -2 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M-24 -16 L-6 -14 L-16 4 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M10 -14 L28 -16 L18 4 Z" fill="#81B29A" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M42 -20 L58 -24 L50 -2 Z" fill="#B8A1D9" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+        </g>
+        <!-- Friendly curved pastel slide -->
+        <path d="M-46 54 L-46 6 L-12 6 L-12 54" fill="none" stroke="#3D322C" stroke-width="5" stroke-linecap="round"/>
+        <path d="M-12 10 C12 12 22 44 54 48" fill="none" stroke="#E07A5F" stroke-width="11" stroke-linecap="round"/>
+        <path d="M-12 10 C12 12 22 44 54 48" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+        <!-- Music xylophone bench -->
+        <rect x="-32" y="34" width="44" height="14" rx="6" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.6"/>
+      </g></g><g transform="translate(1264, 418)"><g data-town-stop="art_museum">
+        <circle cx="0" cy="12" r="54" fill="#F2CC8F" opacity="0.22"/>
+        <!-- Storybook domed museum -->
+        <path d="M-62 -16 C-56 -64 56 -64 62 -16 Z" fill="url(#town02_sunset_lavender)" stroke="#3D322C" stroke-width="4.6" stroke-linejoin="round"/>
+        <path d="M-76 52 L-72 -16 L72 -16 L76 52 Z" fill="#FFF8EA" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+        <!-- Soft classical pillars & frame -->
+        <rect x="-56" y="-12" width="14" height="60" rx="5" fill="#F6E2C0" stroke="#3D322C" stroke-width="3.6"/>
+        <rect x="42" y="-12" width="14" height="60" rx="5" fill="#F6E2C0" stroke="#3D322C" stroke-width="3.6"/>
+        <rect x="-24" y="-4" width="48" height="34" rx="8" fill="#F8DC98" stroke="#3D322C" stroke-width="3.8"/>
+        <circle cx="-4" cy="12" r="8" fill="#F2CC8F"/>
+        <path d="M-20 26 Q0 14 20 26" fill="#81B29A"/>
+        <!-- Sparkling star finial -->
+        <g transform="translate(0, -64)" class="town02_sunset_twinkle">
+          <path d="M0 -14 L4 -4 L14 -3 L6 4 L8 14 L0 8 L-8 14 L-6 4 L-14 -3 L-4 -4 Z"
+            fill="#F2CC8F" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+        </g>
+      </g></g><g transform="translate(1456, 374)"><g data-town-stop="magic_garage">
+        <circle cx="0" cy="12" r="54" fill="#F2CC8F" opacity="0.22"/>
+        <!-- Chimney puffing pastel paint-smoke clouds (micro-life!) -->
+        <rect x="34" y="-56" width="18" height="34" rx="5" fill="#C98A54" stroke="#3D322C" stroke-width="4"/>
+        <g class="town02_sunset_puff">
+          <circle cx="44" cy="-68" r="10" fill="#FFFDF7" stroke="#3D322C" stroke-width="3" opacity="0.92"/>
+          <circle cx="56" cy="-84" r="13" fill="#F2CC8F" stroke="#3D322C" stroke-width="3" opacity="0.82"/>
+          <circle cx="44" cy="-102" r="9" fill="#B8A1D9" stroke="#3D322C" stroke-width="2.6" opacity="0.72"/>
+        </g>
+        <!-- Rounded vintage Magic Garage -->
+        <path d="M-76 54 L-74 -14 C-72 -44 72 -44 74 -14 L76 54 Z"
+          fill="#FFF8EA" stroke="#3D322C" stroke-width="4.6" stroke-linejoin="round"/>
+        <path d="M-84 -10 C-72 -50 72 -50 84 -10 Z"
+          fill="url(#town02_sunset_roof_sky)" stroke="#3D322C" stroke-width="4.6" stroke-linejoin="round"/>
+        <!-- Wide arched garage bay with peeking friendly car bumper -->
+        <path d="M-46 54 L-46 8 C-46 -12 46 -12 46 8 L46 54 Z"
+          fill="#5E5048" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M-34 52 C-32 24 32 24 34 52 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="3.6"/>
+        <circle cx="-16" cy="40" r="6" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.6"/>
+        <circle cx="16" cy="40" r="6" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.6"/>
+        <path d="M-6 43 Q0 48 6 43" fill="none" stroke="#3D322C" stroke-width="2.8" stroke-linecap="round"/>
+      </g></g>
+
+      <!-- Additional sir.js Secret Spots -->
+      <g transform="translate(416, 432)" data-secret-id="secret_hollow_bunny">
+        <ellipse cx="0" cy="8" rx="18" ry="11" fill="#5E4534" stroke="#3D322C" stroke-width="3"/>
+        <path d="M-7 4 C-9 -12 -2 -14 0 2 M3 4 C5 -12 12 -10 8 4" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(1152, 547)" data-secret-id="secret_garden_firefly">
+        <circle cx="-12" cy="8" r="7" fill="#E07A5F" stroke="#3D322C" stroke-width="2.4"/>
+        <circle cx="8" cy="10" r="6" fill="#B8A1D9" stroke="#3D322C" stroke-width="2.4"/>
+        <circle cx="0" cy="-6" r="12" fill="#F2CC8F" opacity="0.4"/>
+        <circle cx="0" cy="-6" r="4.5" fill="#FFFDF7" stroke="#3D322C" stroke-width="2"/>
+      </g>
+      <g transform="translate(1472, 490)" data-secret-id="secret_garage_horn">
+        <circle cx="-10" cy="0" r="9" fill="#E07A5F" stroke="#3D322C" stroke-width="2.8"/>
+        <path d="M-2 -3 L14 -9 L14 9 L-2 3 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Atmosphere Living Particles -->
+      <g data-atmosphere-particles="lantern_glow" class="town02_sunset_twinkle">
+      <circle cx="220" cy="420" r="22" fill="#F2CC8F" opacity="0.32"/>
+        <circle cx="220" cy="420" r="6" fill="#FFFDF7" opacity="0.88"/><circle cx="540" cy="390" r="22" fill="#F2CC8F" opacity="0.32"/>
+        <circle cx="540" cy="390" r="6" fill="#FFFDF7" opacity="0.88"/><circle cx="880" cy="410" r="22" fill="#F2CC8F" opacity="0.32"/>
+        <circle cx="880" cy="410" r="6" fill="#FFFDF7" opacity="0.88"/><circle cx="1210" cy="430" r="22" fill="#F2CC8F" opacity="0.32"/>
+        <circle cx="1210" cy="430" r="6" fill="#FFFDF7" opacity="0.88"/><circle cx="1440" cy="390" r="22" fill="#F2CC8F" opacity="0.32"/>
+        <circle cx="1440" cy="390" r="6" fill="#FFFDF7" opacity="0.88"/>
+    </g>
+    </g>
+  </svg>

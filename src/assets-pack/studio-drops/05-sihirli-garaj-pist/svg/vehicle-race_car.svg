@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" data-vehicle-id="race_car" data-wash-stage="muddy" role="img" aria-label="Gökkuşağı Yarış Arabası">
+    <defs>
+      <filter id="gr05_race_car_paper" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="n"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.035 0" in="n" result="sn"/>
+        <feComposite in="sn" in2="SourceGraphic" operator="atop" result="t"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+      </filter>
+    </defs>
+    <style>
+        .gr05_race_car_spin{animation:gr05_race_car_ksp 3.2s linear infinite}
+        .gr05_race_car_float{animation:gr05_race_car_kf 3.6s ease-in-out infinite}
+        .gr05_race_car_pulse{animation:gr05_race_car_kp 2.8s ease-in-out infinite}
+        @keyframes gr05_race_car_ksp{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        @keyframes gr05_race_car_kf{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+        @keyframes gr05_race_car_kp{0%,100%{opacity:.65;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+        @media(prefers-reduced-motion:reduce){.gr05_race_car_spin,.gr05_race_car_float,.gr05_race_car_pulse{animation:none!important}}
+      </style>
+    <g filter="url(#gr05_race_car_paper)">
+      <ellipse cx="264" cy="306" rx="184" ry="18" fill="#3D322C" opacity="0.12"/>
+      <g transform="translate(226, 152)" data-part="addon" data-addon="wings">
+      <path d="M0 0 C-44 -42 -96 -28 -86 6 C-62 0 -46 18 -14 18 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M-16 4 C-46 -12 -64 -4 -66 6" fill="none" stroke="#B8A1D9" stroke-width="4" stroke-linecap="round"/>
+    </g>
+      <g data-paint-region="body">
+        <!-- Rear pastel spoiler -->
+        <path d="M86 196 L72 146 L112 146 L118 192 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M84 252 C84 194 132 164 220 156 C250 124 318 124 348 158 C408 166 450 188 462 224 C464 242 448 252 426 252 Z"
+          fill="#6BA3BE" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M236 160 C254 132 308 132 330 160 Z" fill="#DDF0F8" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="282" cy="206" r="20" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.6"/>
+        <path d="M282 192 L286 202 L296 203 L288 210 L290 220 L282 214 L274 220 L276 210 L268 203 L278 202 Z" fill="#F2CC8F"/>
+      </g>
+      <g data-mud-layer="true">
+      <g data-mud-spot="1" transform="translate(152, 206)">
+          <ellipse cx="0" cy="0" rx="26" ry="16" fill="#8C6245" opacity="0.88" stroke="#3D322C" stroke-width="2.6"/>
+          <circle cx="16.900000000000002" cy="-8.8" r="6" fill="#8C6245" opacity="0.82"/>
+        </g><g data-mud-spot="2" transform="translate(232, 184)">
+          <ellipse cx="0" cy="0" rx="30" ry="18" fill="#8C6245" opacity="0.88" stroke="#3D322C" stroke-width="2.6"/>
+          <circle cx="19.5" cy="-9.9" r="6" fill="#8C6245" opacity="0.82"/>
+        </g><g data-mud-spot="3" transform="translate(308, 214)">
+          <ellipse cx="0" cy="0" rx="28" ry="16" fill="#8C6245" opacity="0.88" stroke="#3D322C" stroke-width="2.6"/>
+          <circle cx="18.2" cy="-8.8" r="6" fill="#8C6245" opacity="0.82"/>
+        </g><g data-mud-spot="4" transform="translate(386, 198)">
+          <ellipse cx="0" cy="0" rx="24" ry="15" fill="#8C6245" opacity="0.88" stroke="#3D322C" stroke-width="2.6"/>
+          <circle cx="15.600000000000001" cy="-8.25" r="6" fill="#8C6245" opacity="0.82"/>
+        </g><g data-mud-spot="5" transform="translate(266, 234)">
+          <ellipse cx="0" cy="0" rx="22" ry="13" fill="#8C6245" opacity="0.88" stroke="#3D322C" stroke-width="2.6"/>
+          <circle cx="14.3" cy="-7.15" r="6" fill="#8C6245" opacity="0.82"/>
+        </g>
+    </g>
+      <g transform="translate(152, 264)" data-part="wheel" data-wheel-style="star">
+    <g class="gr05_race_car_spin">
+      
+      <circle cx="0" cy="0" r="42" fill="#5E524B" stroke="#3D322C" stroke-width="4.6"/>
+      <path d="M0 -16 L5 -5 L16 -4 L7 4 L10 15 L0 9 L-10 15 L-7 4 L-16 -4 L-5 -5 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.6" stroke-linejoin="round"/>
+    </g>
+  </g>
+      <g transform="translate(372, 264)" data-part="wheel" data-wheel-style="star">
+    <g class="gr05_race_car_spin">
+      
+      <circle cx="0" cy="0" r="42" fill="#5E524B" stroke="#3D322C" stroke-width="4.6"/>
+      <path d="M0 -16 L5 -5 L16 -4 L7 4 L10 15 L0 9 L-10 15 L-7 4 L-16 -4 L-5 -5 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.6" stroke-linejoin="round"/>
+    </g>
+  </g>
+    </g>
+  </svg>

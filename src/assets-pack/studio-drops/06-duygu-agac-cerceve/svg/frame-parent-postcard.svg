@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720" data-frame-id="parent_postcard" role="img" aria-label="Ebeveyn Kartpostalı Çerçevesi">
+    <defs>
+      <filter id="pc06_paper" x="-2%" y="-2%" width="104%" height="104%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="n"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.035 0" in="n" result="sn"/>
+        <feComposite in="sn" in2="SourceGraphic" operator="atop" result="t"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+      </filter>
+    </defs>
+    <g filter="url(#pc06_paper)">
+      <rect width="1080" height="720" rx="40" fill="#FFFDF7" stroke="#3D322C" stroke-width="6"/>
+      <rect x="26" y="26" width="1028" height="668" rx="30" fill="#FFF8EC" stroke="#E07A5F" stroke-width="4" stroke-dasharray="14 10"/>
+      <!-- Open Child Artwork Slot (840×460) -->
+      <g data-slot="child-artwork-slot" data-rect="120,86,840,460">
+        <rect x="120" y="86" width="840" height="460" rx="26" fill="#FFFFFF" stroke="#3D322C" stroke-width="4.5"/>
+      </g>
+      <!-- Caption / Stamp Footer Strip -->
+      <g data-slot="postcard-caption-slot" data-rect="120,572,660,92">
+        <rect x="120" y="572" width="660" height="92" rx="20" fill="#FFFDF7" stroke="#EADBC7" stroke-width="3.5"/>
+      </g>
+      <!-- Postage Stamp Crest -->
+      <g transform="translate(888, 616)">
+        <rect x="-66" y="-44" width="132" height="88" rx="14" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.8" stroke-dasharray="8 6"/>
+        <g transform="translate(0,0) scale(1.1)" data-ornament="flower">
+        <circle cx="0" cy="-12" r="9" fill="#E9A5B2" stroke="#3D322C" stroke-width="2.6"/>
+        <circle cx="11" cy="-3" r="9" fill="#E9A5B2" stroke="#3D322C" stroke-width="2.6"/>
+        <circle cx="7" cy="10" r="9" fill="#E9A5B2" stroke="#3D322C" stroke-width="2.6"/>
+        <circle cx="-7" cy="10" r="9" fill="#E9A5B2" stroke="#3D322C" stroke-width="2.6"/>
+        <circle cx="-11" cy="-3" r="9" fill="#E9A5B2" stroke="#3D322C" stroke-width="2.6"/>
+        <circle cx="0" cy="0" r="7" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.6"/>
+      </g>
+      </g>
+      <!-- Corner Botanicals -->
+      <g transform="translate(74,86) scale(1.15)" data-ornament="leaf">
+        <path d="M0 16 C-18 4 -18 -18 0 -24 C18 -18 18 4 0 16 Z" fill="#81B29A" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+        <path d="M0 18 L0 -12" stroke="#3D322C" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(1006,86) scale(1.1)" data-ornament="flower">
+        <circle cx="0" cy="-12" r="9" fill="#E9A5B2" stroke="#3D322C" stroke-width="2.6"/>
+        <circle cx="11" cy="-3" r="9" fill="#E9A5B2" stroke="#3D322C" stroke-width="2.6"/>
+        <circle cx="7" cy="10" r="9" fill="#E9A5B2" stroke="#3D322C" stroke-width="2.6"/>
+        <circle cx="-7" cy="10" r="9" fill="#E9A5B2" stroke="#3D322C" stroke-width="2.6"/>
+        <circle cx="-11" cy="-3" r="9" fill="#E9A5B2" stroke="#3D322C" stroke-width="2.6"/>
+        <circle cx="0" cy="0" r="7" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.6"/>
+      </g>
+      <g transform="translate(78,616) scale(1.05)" data-ornament="bird">
+        <ellipse cx="0" cy="2" rx="18" ry="13" fill="#6BA3BE" stroke="#3D322C" stroke-width="3.2"/>
+        <path d="M-18 2 L-30 -6 L-24 8 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M16 -2 L25 1 L16 5 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.4"/>
+        <circle cx="8" cy="-3" r="2.8" fill="#3D322C"/>
+      </g>
+      <g transform="translate(1008,520) scale(1)" data-ornament="calm_drop">
+        <path d="M0 -22 C14 -2 18 14 0 20 C-18 14 -14 -2 0 -22 Z" fill="#B8A1D9" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+        <circle cx="-4" cy="4" r="3.5" fill="#FFFDF7" opacity="0.85"/>
+      </g>
+    </g>
+  </svg>

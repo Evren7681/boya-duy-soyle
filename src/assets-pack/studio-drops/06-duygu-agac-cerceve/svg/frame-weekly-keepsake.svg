@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" data-frame-id="weekly_keepsake" role="img" aria-label="Haftalık Hatıra Kartı Çerçevesi">
+    <defs>
+      <filter id="wk06_paper" x="-2%" y="-2%" width="104%" height="104%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="n"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.035 0" in="n" result="sn"/>
+        <feComposite in="sn" in2="SourceGraphic" operator="atop" result="t"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+      </filter>
+    </defs>
+    <g filter="url(#wk06_paper)">
+      <rect width="1080" height="1080" rx="46" fill="#FFFDF7" stroke="#3D322C" stroke-width="6"/>
+      <rect x="28" y="28" width="1024" height="1024" rx="34" fill="#FFF8EC" stroke="#81B29A" stroke-width="4.5"/>
+      <!-- Header Banner Crest Slot -->
+      <g data-slot="weekly-header-slot" data-rect="180,66,720,84">
+        <rect x="180" y="66" width="720" height="84" rx="26" fill="#F2CC8F" fill-opacity="0.45" stroke="#3D322C" stroke-width="3.8"/>
+      </g>
+      <!-- 4 Weekly Artwork Gallery Slots -->
+      <g data-slot="weekly-slot-1" data-rect="96,180,420,340">
+          <rect x="96" y="180" width="420" height="340" rx="24" fill="#FFFFFF" stroke="#3D322C" stroke-width="4.2"/>
+        </g><g data-slot="weekly-slot-2" data-rect="564,180,420,340">
+          <rect x="564" y="180" width="420" height="340" rx="24" fill="#FFFFFF" stroke="#3D322C" stroke-width="4.2"/>
+        </g><g data-slot="weekly-slot-3" data-rect="96,560,420,340">
+          <rect x="96" y="560" width="420" height="340" rx="24" fill="#FFFFFF" stroke="#3D322C" stroke-width="4.2"/>
+        </g><g data-slot="weekly-slot-4" data-rect="564,560,420,340">
+          <rect x="564" y="560" width="420" height="340" rx="24" fill="#FFFFFF" stroke="#3D322C" stroke-width="4.2"/>
+        </g>
+      <!-- Footer Kindness Ribbon -->
+      <g data-slot="weekly-footer-slot" data-rect="180,934,720,86">
+        <rect x="180" y="934" width="720" height="86" rx="24" fill="#FFFDF7" stroke="#EADBC7" stroke-width="3.6"/>
+      </g>
+      <!-- Botanical & Kindness Badges -->
+      <g transform="translate(102,108) scale(1.35)" data-ornament="leaf">
+        <path d="M0 16 C-18 4 -18 -18 0 -24 C18 -18 18 4 0 16 Z" fill="#81B29A" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+        <path d="M0 18 L0 -12" stroke="#3D322C" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(978,108) scale(1.35)" data-ornament="flower">
+        <circle cx="0" cy="-12" r="9" fill="#E9A5B2" stroke="#3D322C" stroke-width="2.6"/>
+        <circle cx="11" cy="-3" r="9" fill="#E9A5B2" stroke="#3D322C" stroke-width="2.6"/>
+        <circle cx="7" cy="10" r="9" fill="#E9A5B2" stroke="#3D322C" stroke-width="2.6"/>
+        <circle cx="-7" cy="10" r="9" fill="#E9A5B2" stroke="#3D322C" stroke-width="2.6"/>
+        <circle cx="-11" cy="-3" r="9" fill="#E9A5B2" stroke="#3D322C" stroke-width="2.6"/>
+        <circle cx="0" cy="0" r="7" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.6"/>
+      </g>
+      <g transform="translate(106,976) scale(1.25)" data-ornament="fruit">
+        <path d="M0 -14 C-16 -22 -24 0 -14 14 C-6 22 6 22 14 14 C24 0 16 -22 0 -14 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="3.2"/>
+        <path d="M0 -14 L3 -24" stroke="#3D322C" stroke-width="3" stroke-linecap="round"/>
+        <path d="M3 -20 C12 -24 16 -16 8 -14 Z" fill="#81B29A" stroke="#3D322C" stroke-width="2.2"/>
+      </g>
+      <g transform="translate(972,976) scale(1.25)" data-ornament="bird">
+        <ellipse cx="0" cy="2" rx="18" ry="13" fill="#6BA3BE" stroke="#3D322C" stroke-width="3.2"/>
+        <path d="M-18 2 L-30 -6 L-24 8 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M16 -2 L25 1 L16 5 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.4"/>
+        <circle cx="8" cy="-3" r="2.8" fill="#3D322C"/>
+      </g>
+      <g transform="translate(540,540) scale(1.15)" data-ornament="calm_drop">
+        <path d="M0 -22 C14 -2 18 14 0 20 C-18 14 -14 -2 0 -22 Z" fill="#B8A1D9" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+        <circle cx="-4" cy="4" r="3.5" fill="#FFFDF7" opacity="0.85"/>
+      </g>
+    </g>
+  </svg>

@@ -146,6 +146,17 @@ SRC = 'bobo';
   for (const sp of W.BDS_TOWN_MAP_CONFIG.TOWN_SECRET_SPOTS) both(sp.enReveal, sp.trReveal);
   for (const b of W.BDS_BRUSH_TEXTURES.BRUSH_TEXTURES) both(b.enName, b.trName);
   for (const it of W.BDS_TERRARIUM_CONFIG.TERRARIUM_CARE_ITEMS) both(it.enMessage, it.trMessage); }
+// Stüdyo kod paketleri (studio-paketler.js): kasaba durakları ve sırları, masal sahnesi noktaları, pist, mevsim noktası; dostların cümleleri app.js'te
+{ const c = { window: {}, console }; vm.createContext(c); try { vm.runInContext(fs.readFileSync(path.join(ROOT, 'studio-paketler.js'), 'utf8'), c); } catch (e) {}
+  const W = c.window, cap1 = x => String(x || '').charAt(0).toLocaleUpperCase('tr') + String(x || '').slice(1), an = x => x.replace(/A ([aeiou])/i, 'An $1');
+  if (W.BDS_TOWN_PACK02) { for (const st of W.BDS_TOWN_PACK02.TOWN_STOPS_6) { both(st.enName, st.trName); both(st.lineEn, st.lineTr); }
+    for (const z of W.BDS_TOWN_PACK02.TOWN_SECRETS_5) both(an(`Look! A ${z.wordEn}!`), z.reactionTr); }
+  for (const P of [W.BDS_SCENES_03A && W.BDS_SCENES_03A.ADVENTURE_SCENES_4, W.BDS_SCENES_03B && W.BDS_SCENES_03B.BEDTIME_SCENES_4]) for (const sc of P || []) for (const h of sc.hotspots) both(`Look! The ${h.wordEn}!`, h.reactionTr);
+  if (W.BDS_GARAGE_PACK05) for (const t of W.BDS_GARAGE_PACK05.TRACK_HOTSPOTS_5) both(`Look! The ${t.wordEn}!`, t.reactionTr);
+  if (W.BDS_SEASONS_PACK07) for (const z of W.BDS_SEASONS_PACK07.SEASONS_5) if (z.hotspot) both(an(`Look! A ${z.hotspot.wordEn}!`), z.hotspot.reactionTr);
+  if (W.BDS_BOBO_PACK01) for (const a of W.BDS_BOBO_PACK01.BOBO_ACCESSORIES_12) add('en', cap1(a.wordEn) + '!');
+  for (const name of ['FRIEND_LINES', 'FRIEND_SLEEP']) { const m = app.match(new RegExp(`const ${name}=(\\{[\\s\\S]*?\\}\\});|const ${name}=(\\{[^;]*\\});`)); if (!m) continue;
+    const o = vm.runInNewContext('(' + (m[1] || m[2]) + ')'); for (const v of Object.values(o)) for (const pr of (Array.isArray(v[0]) ? v : [v])) both(pr[0], pr[1]); } }
 // Paket 3 + 4 (paket.js): etkileşimli masallar, uyku ritüeli, duygu pusulası, nefes balonu, karalama gökkuşağı
 { const c = { window: {}, console, document: { documentElement: { dataset: {} } } }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'paket.js'), 'utf8'), c);
   const W = c.window; SRC = 'bobo';

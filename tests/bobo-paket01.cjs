@@ -3,7 +3,7 @@
 // · sır curious_peek · ağaç/görev celebrate_dance · nefes breathing_calm · süre/ritüel sleepy_yawn → pajama_ready → sleeping_blanket
 // dolap: 12 eşya 5 yuvaya oturur, eski dolap eşyası çakışmaz, kesede son eser; hareket azaltılınca animasyon yok.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const path=require('path'),os=require('os');
-(async()=>{const errs=[];const fail=m=>errs.push(m);{const r=require('child_process').spawnSync(process.execPath,[path.join(__dirname,'../tools/bobo01-cevir.mjs'),'--denetle'],{encoding:'utf8'});if(r.status)fail('bobo-pack01.js kaynakla aynı değil: node tools/bobo01-cevir.mjs')}const U=await srv.start();const b=await chromium.launch();
+(async()=>{const errs=[];const fail=m=>errs.push(m);{const r=require('child_process').spawnSync(process.execPath,[path.join(__dirname,'../tools/kod-paket-cevir.mjs'),'--denetle'],{encoding:'utf8'});if(r.status)fail('studio-paketler.js kaynakla aynı değil: node tools/kod-paket-cevir.mjs')}const U=await srv.start();const b=await chromium.launch();
   const ctx=await b.newContext({viewport:{width:820,height:1180},serviceWorkers:'block'});const p=await ctx.newPage();p.on('pageerror',e=>fail('JS: '+e.message));
   await p.addInitScript(()=>{window.__said=[];const ss=window.speechSynthesis;if(ss)ss.speak=u=>{window.__said.push(u.text);setTimeout(()=>{try{u.onend&&u.onend()}catch(e){}},30)}});
   await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,';window.__t={show,day,save,boboHtml,boboCode,boboCheer,vtAdd,wearShop,b01Svg,b01Pouch,ecBobo,ecOpen,get pid(){return pid},get scr(){return scr},get P(){return P}}}')})});

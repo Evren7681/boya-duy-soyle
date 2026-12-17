@@ -2988,7 +2988,7 @@ html.quiet .jr-ic{width:64px;height:64px}html.quiet .jr-me{min-height:64px}html.
 html.quiet .dq-s{width:96px;height:96px}
 /* Harita ve kasaba sahnesindeki nesneler: görünüş aynı kalır, çevresinde görünmez 96px dokunma alanı (hit96 kuralı) */
 html.quiet :is(.jr-bobo,.jr-hear,.jr-ch .round,.garden){position:relative}
-html.quiet :is(.jn,.town .tw-ter,.wm-hanger,.wm-sec,.wm-jar,.tw-sp,.jr-crit,.wm-bobo,.jr-mas,.town .tw-lm,.jr-dbtn,.jr-bobo,.jr-hear,.jr-ch .round,.garden)::before{
+html.quiet :is(.jn,.town .tw-ter,.wm-hanger,.wm-sec,.wm-jar,.tw-sp,.tw-fr,.jr-crit,.wm-bobo,.jr-mas,.town .tw-lm,.jr-dbtn,.jr-bobo,.jr-hear,.jr-ch .round,.garden)::before{
   content:'';position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%}
 /* Günün görevleri, albüm, dinle kartı */
 html.quiet .scr :is([data-qg],.aw-empty .btn,.gn-tb .btn,.gn-add .btn,.mv-card){min-height:96px;min-width:96px}
@@ -3056,3 +3056,24 @@ html.quiet #garage .tk-again{min-width:96px;min-height:96px;font-size:36px}
 .ter-night .ter-stars path{animation:terTw 3.2s ease-in-out infinite}
 @keyframes terTw{0%,100%{opacity:.95}50%{opacity:.45}}
 @media (prefers-reduced-motion:reduce){.ter-night .ter-stars path{animation:none}}
+/* Paket 05: Sihirli Garaj · 3 aşamalı yıkama şeridi, köprülü pist, pist noktaları */
+.ga-w3{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 8px}
+.ga-w3>i{font-style:normal;font-size:22px;opacity:.5}
+.ga-w3i{display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 6px;border-radius:16px;opacity:.55;transition:opacity .3s,transform .3s}
+.ga-w3i svg{width:72px;height:auto;display:block}.ga-w3i b{font-size:12px}.ga-w3i small{font-size:11px}
+.ga-w3i.now{opacity:1;background:#fff7d6;box-shadow:0 0 0 3px #ffd54f;transform:scale(1.06)}.ga-w3i.ok{opacity:.9}
+.ga-track05{height:auto;aspect-ratio:1600/570;background:#bfe3f5}
+.ga-track05 .ga-hill{display:none}
+.ga-trk05{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ga-track05 .ga-runner{bottom:24%}.ga-track05 .ga-stop{bottom:30%}
+.ga-tspot{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:3px solid #fff;background:rgba(255,255,255,.35);box-shadow:0 0 0 3px rgba(242,204,143,.9);font-size:22px;cursor:pointer;z-index:2}
+.ga-tspot.big{width:96px;height:96px;margin:-48px 0 0 -48px}
+.ga-tspot.pop{animation:terPop .6s}.ga05-win{animation:terPop .8s 2}
+@media (prefers-reduced-motion:reduce){.ga-tspot.pop,.ga05-win{animation:none}.ga-w3i{transition:none}}
+/* Paket 07: mevsim katmanı · Paket 08: Bobo'nun dostları */
+.tw-season{position:absolute;inset:0;pointer-events:none}.tw-season svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tw-ssn.pop{animation:terPop .6s}
+.tw-fr{position:absolute;width:7%;aspect-ratio:1;transform:translate(-50%,-85%);padding:0;border:0;background:none;cursor:pointer;z-index:2}
+.tw-fr svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 2px rgba(61,50,44,.18))}
+.tw-fr.hop{animation:terPop .7s}
+@media (prefers-reduced-motion:reduce){.tw-fr.hop,.tw-ssn.pop{animation:none}}

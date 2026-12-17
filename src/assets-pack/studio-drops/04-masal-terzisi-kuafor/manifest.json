@@ -1,0 +1,453 @@
+{
+  "packageId": "04-masal-terzisi-kuafor",
+  "title": "Paket 04 — Masal Terzisi & Kuaför Görsel Seti",
+  "version": "1.0.0",
+  "artBibleRef": "../ART_BIBLE.md",
+  "compatibleWith": [
+    "01-bobo-duygu-ve-pozlar"
+  ],
+  "modules": [
+    "tailor-fabrics-and-hair.js",
+    "tailor-costumes-library.js"
+  ],
+  "viewBox": "0 0 400 400",
+  "aspectRatio": "1:1",
+  "textures": [
+    {
+      "id": "solid",
+      "trName": "Guaj Düz",
+      "enName": "Soft Gouache"
+    },
+    {
+      "id": "sparkle",
+      "trName": "Yıldız Simi",
+      "enName": "Star Sparkle"
+    },
+    {
+      "id": "polka",
+      "trName": "Pastel Puantiye",
+      "enName": "Pastel Polka"
+    },
+    {
+      "id": "rainbow",
+      "trName": "Gökkuşağı Şerit",
+      "enName": "Pastel Rainbow"
+    }
+  ],
+  "assets": [
+    {
+      "id": "hair_wavy_strands",
+      "fileName": "svg/tailor-hair_wavy_strands.svg",
+      "assetSlot": "tailor.hair.wavy_strands",
+      "slot": "head",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "anchor": "200,118",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 29.5
+      },
+      "defaultTexture": "solid",
+      "hotspots": [
+        {
+          "id": "hair_wavy_strands_tap",
+          "xPercent": 50,
+          "yPercent": 29.5,
+          "wordEn": "wavy dyeable locks",
+          "wordTr": "dalgalı boyanabilir tutamlar"
+        }
+      ]
+    },
+    {
+      "id": "hair_curly_puffs",
+      "fileName": "svg/tailor-hair_curly_puffs.svg",
+      "assetSlot": "tailor.hair.curly_puffs",
+      "slot": "head",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "anchor": "200,118",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 29.5
+      },
+      "defaultTexture": "solid",
+      "hotspots": [
+        {
+          "id": "hair_curly_puffs_tap",
+          "xPercent": 50,
+          "yPercent": 29.5,
+          "wordEn": "curly cloud puffs",
+          "wordTr": "kıvırcık bulut bukleler"
+        }
+      ]
+    },
+    {
+      "id": "hair_braid_ribbons",
+      "fileName": "svg/tailor-hair_braid_ribbons.svg",
+      "assetSlot": "tailor.hair.braid_ribbons",
+      "slot": "head",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "anchor": "200,118",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 29.5
+      },
+      "defaultTexture": "solid",
+      "hotspots": [
+        {
+          "id": "hair_braid_ribbons_tap",
+          "xPercent": 50,
+          "yPercent": 29.5,
+          "wordEn": "ribbon story braid",
+          "wordTr": "kurdeleli masal örgüsü"
+        }
+      ]
+    },
+    {
+      "id": "crown_star_tiara",
+      "fileName": "svg/tailor-crown_star_tiara.svg",
+      "assetSlot": "tailor.head.crown_star_tiara",
+      "slot": "head",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "anchor": "200,118",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 29.5
+      },
+      "defaultTexture": "solid",
+      "hotspots": [
+        {
+          "id": "crown_star_tiara_tap",
+          "xPercent": 50,
+          "yPercent": 29.5,
+          "wordEn": "starlight tiara crown",
+          "wordTr": "yıldızlı masal tacı"
+        }
+      ]
+    },
+    {
+      "id": "veil_flower_wreath",
+      "fileName": "svg/tailor-veil_flower_wreath.svg",
+      "assetSlot": "tailor.head.veil_flower_wreath",
+      "slot": "head",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "anchor": "200,118",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 29.5
+      },
+      "defaultTexture": "solid",
+      "hotspots": [
+        {
+          "id": "veil_flower_wreath_tap",
+          "xPercent": 50,
+          "yPercent": 29.5,
+          "wordEn": "blossom story veil",
+          "wordTr": "çiçekli masal duvağı"
+        }
+      ]
+    },
+    {
+      "id": "hat_wizard_stars",
+      "fileName": "svg/tailor-hat_wizard_stars.svg",
+      "assetSlot": "tailor.head.hat_wizard_stars",
+      "slot": "head",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "anchor": "200,118",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 29.5
+      },
+      "defaultTexture": "solid",
+      "hotspots": [
+        {
+          "id": "hat_wizard_stars_tap",
+          "xPercent": 50,
+          "yPercent": 29.5,
+          "wordEn": "starry dreamer hat",
+          "wordTr": "yıldızlı hayal şapkası"
+        }
+      ]
+    },
+    {
+      "id": "outfit_sparkle_gown",
+      "fileName": "svg/tailor-outfit_sparkle_gown.svg",
+      "assetSlot": "tailor.outfit.sparkle_gown",
+      "slot": "outfit",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "anchor": "200,255",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 63.8
+      },
+      "defaultTexture": "sparkle",
+      "hotspots": [
+        {
+          "id": "outfit_sparkle_gown_tap",
+          "xPercent": 50,
+          "yPercent": 63.8,
+          "wordEn": "storybook gala dress",
+          "wordTr": "masal balo elbisesi"
+        }
+      ]
+    },
+    {
+      "id": "outfit_flower_bridal",
+      "fileName": "svg/tailor-outfit_flower_bridal.svg",
+      "assetSlot": "tailor.outfit.flower_bridal",
+      "slot": "outfit",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "anchor": "200,255",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 63.8
+      },
+      "defaultTexture": "solid",
+      "hotspots": [
+        {
+          "id": "outfit_flower_bridal_tap",
+          "xPercent": 50,
+          "yPercent": 63.8,
+          "wordEn": "blossom tulle gown",
+          "wordTr": "çiçekli tül elbise"
+        }
+      ]
+    },
+    {
+      "id": "outfit_hero_tunic",
+      "fileName": "svg/tailor-outfit_hero_tunic.svg",
+      "assetSlot": "tailor.outfit.hero_tunic",
+      "slot": "outfit",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "anchor": "200,255",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 63.8
+      },
+      "defaultTexture": "solid",
+      "hotspots": [
+        {
+          "id": "outfit_hero_tunic_tap",
+          "xPercent": 50,
+          "yPercent": 63.8,
+          "wordEn": "star hero tunic",
+          "wordTr": "yıldızlı kahraman tuniği"
+        }
+      ]
+    },
+    {
+      "id": "outfit_meadow_overalls",
+      "fileName": "svg/tailor-outfit_meadow_overalls.svg",
+      "assetSlot": "tailor.outfit.meadow_overalls",
+      "slot": "outfit",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "anchor": "200,255",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 63.8
+      },
+      "defaultTexture": "polka",
+      "hotspots": [
+        {
+          "id": "outfit_meadow_overalls_tap",
+          "xPercent": 50,
+          "yPercent": 63.8,
+          "wordEn": "garden tailor overalls",
+          "wordTr": "çiçekli terzi tulumu"
+        }
+      ]
+    },
+    {
+      "id": "neck_velvet_cape",
+      "fileName": "svg/tailor-neck_velvet_cape.svg",
+      "assetSlot": "tailor.neck.velvet_cape",
+      "slot": "neck",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "anchor": "200,210",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 52.5
+      },
+      "defaultTexture": "solid",
+      "hotspots": [
+        {
+          "id": "neck_velvet_cape_tap",
+          "xPercent": 50,
+          "yPercent": 52.5,
+          "wordEn": "magic story cape",
+          "wordTr": "sihirli masal pelerini"
+        }
+      ]
+    },
+    {
+      "id": "neck_petal_collar",
+      "fileName": "svg/tailor-neck_petal_collar.svg",
+      "assetSlot": "tailor.neck.petal_collar",
+      "slot": "neck",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "anchor": "200,210",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 52.5
+      },
+      "defaultTexture": "solid",
+      "hotspots": [
+        {
+          "id": "neck_petal_collar_tap",
+          "xPercent": 50,
+          "yPercent": 52.5,
+          "wordEn": "petal ruffle collar",
+          "wordTr": "çiçek yaprağı yaka"
+        }
+      ]
+    },
+    {
+      "id": "shoes_glass_slippers",
+      "fileName": "svg/tailor-shoes_glass_slippers.svg",
+      "assetSlot": "tailor.shoes.glass_slippers",
+      "slot": "shoes",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "anchor": "200,342",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 85.5
+      },
+      "defaultTexture": "solid",
+      "hotspots": [
+        {
+          "id": "shoes_glass_slippers_tap",
+          "xPercent": 50,
+          "yPercent": 85.5,
+          "wordEn": "sparkle story slippers",
+          "wordTr": "parıltılı masal ayakkabısı"
+        }
+      ]
+    },
+    {
+      "id": "shoes_rainbow_boots",
+      "fileName": "svg/tailor-shoes_rainbow_boots.svg",
+      "assetSlot": "tailor.shoes.rainbow_boots",
+      "slot": "shoes",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "anchor": "200,342",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 85.5
+      },
+      "defaultTexture": "rainbow",
+      "hotspots": [
+        {
+          "id": "shoes_rainbow_boots_tap",
+          "xPercent": 50,
+          "yPercent": 85.5,
+          "wordEn": "adventure rainbow boots",
+          "wordTr": "macera yağmur botu"
+        }
+      ]
+    },
+    {
+      "id": "pouch_mini_dragon",
+      "fileName": "svg/tailor-pouch_mini_dragon.svg",
+      "assetSlot": "tailor.pouch.mini_dragon",
+      "slot": "pouch",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "anchor": "200,276",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 69
+      },
+      "defaultTexture": "solid",
+      "hotspots": [
+        {
+          "id": "pouch_mini_dragon_tap",
+          "xPercent": 50,
+          "yPercent": 69,
+          "wordEn": "pouch baby dragon",
+          "wordTr": "kese dostu yavru ejderha"
+        }
+      ]
+    },
+    {
+      "id": "pouch_flower_bouquet",
+      "fileName": "svg/tailor-pouch_flower_bouquet.svg",
+      "assetSlot": "tailor.pouch.flower_bouquet",
+      "slot": "pouch",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "anchor": "200,276",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 69
+      },
+      "defaultTexture": "solid",
+      "hotspots": [
+        {
+          "id": "pouch_flower_bouquet_tap",
+          "xPercent": 50,
+          "yPercent": 69,
+          "wordEn": "pouch wildflower bouquet",
+          "wordTr": "kese sürprizi çiçek buketi"
+        }
+      ]
+    },
+    {
+      "id": "hand_star_wand",
+      "fileName": "svg/tailor-hand_star_wand.svg",
+      "assetSlot": "tailor.hand.star_wand",
+      "slot": "hand",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "anchor": "136,246",
+      "pivot": {
+        "xPercent": 34,
+        "yPercent": 61.5
+      },
+      "defaultTexture": "solid",
+      "hotspots": [
+        {
+          "id": "hand_star_wand_tap",
+          "xPercent": 34,
+          "yPercent": 61.5,
+          "wordEn": "starlight magic wand",
+          "wordTr": "yıldızlı masal asası"
+        }
+      ]
+    },
+    {
+      "id": "hand_tailor_comb",
+      "fileName": "svg/tailor-hand_tailor_comb.svg",
+      "assetSlot": "tailor.hand.tailor_comb",
+      "slot": "hand",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "anchor": "136,246",
+      "pivot": {
+        "xPercent": 34,
+        "yPercent": 61.5
+      },
+      "defaultTexture": "solid",
+      "hotspots": [
+        {
+          "id": "hand_tailor_comb_tap",
+          "xPercent": 34,
+          "yPercent": 61.5,
+          "wordEn": "magic salon brush",
+          "wordTr": "sihirli kuaför tarağı"
+        }
+      ]
+    }
+  ]
+}

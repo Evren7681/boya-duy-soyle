@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-130 -140 260 240" data-town-stop-card="art_museum" role="img" aria-label="Sanat Müzesi">
+    <defs>
+      <linearGradient id="stop02_art_museum_coral" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#EB8E74"/><stop offset="100%" stop-color="#D4694D"/></linearGradient>
+      <linearGradient id="stop02_art_museum_sage" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#96C5AE"/><stop offset="100%" stop-color="#6F9F87"/></linearGradient>
+      <linearGradient id="stop02_art_museum_roof_sky" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#89BCD4"/><stop offset="100%" stop-color="#5B92AD"/></linearGradient>
+      <linearGradient id="stop02_art_museum_lavender" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#CBB8E8"/><stop offset="100%" stop-color="#A68DC9"/></linearGradient>
+      <filter id="stop02_art_museum_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="n"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.035 0" in="n" result="sn"/>
+        <feComposite in="sn" in2="SourceGraphic" operator="atop" result="t"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+      </filter>
+    </defs>
+    <style>
+        .stop02_art_museum_sway{transform-origin:center bottom;animation:stop02_art_museum_ks 4.6s ease-in-out infinite}
+        .stop02_art_museum_lantern{transform-origin:0 0;animation:stop02_art_museum_kl 3.8s ease-in-out infinite}
+        .stop02_art_museum_spin{animation:stop02_art_museum_ksp 7s linear infinite}
+        .stop02_art_museum_twinkle{animation:stop02_art_museum_kt 3.4s ease-in-out infinite}
+        .stop02_art_museum_puff{animation:stop02_art_museum_kp 4.4s ease-in-out infinite}
+        @keyframes stop02_art_museum_ks{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+        @keyframes stop02_art_museum_kl{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+        @keyframes stop02_art_museum_ksp{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        @keyframes stop02_art_museum_kt{0%,100%{opacity:.55}50%{opacity:1}}
+        @keyframes stop02_art_museum_kp{0%,100%{transform:translateY(0) scale(1);opacity:.9}50%{transform:translateY(-10px) scale(1.06);opacity:.65}}
+        @media(prefers-reduced-motion:reduce){.stop02_art_museum_sway,.stop02_art_museum_lantern,.stop02_art_museum_spin,.stop02_art_museum_twinkle,.stop02_art_museum_puff{animation:none!important}}
+      </style>
+    <g filter="url(#stop02_art_museum_paper)">
+      <ellipse cx="0" cy="64" rx="92" ry="18" fill="#81B29A" opacity="0.28"/>
+      <g data-town-stop="art_museum">
+        
+        <!-- Storybook domed museum -->
+        <path d="M-62 -16 C-56 -64 56 -64 62 -16 Z" fill="url(#stop02_art_museum_lavender)" stroke="#3D322C" stroke-width="4.6" stroke-linejoin="round"/>
+        <path d="M-76 52 L-72 -16 L72 -16 L76 52 Z" fill="#FFF8EA" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+        <!-- Soft classical pillars & frame -->
+        <rect x="-56" y="-12" width="14" height="60" rx="5" fill="#F6E2C0" stroke="#3D322C" stroke-width="3.6"/>
+        <rect x="42" y="-12" width="14" height="60" rx="5" fill="#F6E2C0" stroke="#3D322C" stroke-width="3.6"/>
+        <rect x="-24" y="-4" width="48" height="34" rx="8" fill="#DDF0F8" stroke="#3D322C" stroke-width="3.8"/>
+        <circle cx="-4" cy="12" r="8" fill="#F2CC8F"/>
+        <path d="M-20 26 Q0 14 20 26" fill="#81B29A"/>
+        <!-- Sparkling star finial -->
+        <g transform="translate(0, -64)" class="stop02_art_museum_twinkle">
+          <path d="M0 -14 L4 -4 L14 -3 L6 4 L8 14 L0 8 L-8 14 L-6 4 L-14 -3 L-4 -4 Z"
+            fill="#F2CC8F" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </g>
+  </svg>

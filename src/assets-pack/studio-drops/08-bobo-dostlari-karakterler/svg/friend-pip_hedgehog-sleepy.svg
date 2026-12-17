@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" data-friend-id="pip_hedgehog" data-friend-pose="sleepy" role="img" aria-label="Meraklı Kirpi Pipo — sleepy">
+    <defs>
+      <linearGradient id="fr08_pip_hedgehog_sleepy_quill" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#C98A54"/><stop offset="100%" stop-color="#9A623C"/></linearGradient>
+      <linearGradient id="fr08_pip_hedgehog_sleepy_owl" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#C8B6E6"/><stop offset="100%" stop-color="#9E86C4"/></linearGradient>
+      <linearGradient id="fr08_pip_hedgehog_sleepy_shell" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#81B29A"/><stop offset="100%" stop-color="#5E8E78"/></linearGradient>
+      <filter id="fr08_pip_hedgehog_sleepy_paper" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="n"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.035 0" in="n" result="sn"/>
+        <feComposite in="sn" in2="SourceGraphic" operator="atop" result="t"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+      </filter>
+    </defs>
+    <style>
+        .fr08_pip_hedgehog_sleepy_breath{transform-origin:200px 344px;animation:fr08_pip_hedgehog_sleepy_kb 4.4s ease-in-out infinite}
+        @keyframes fr08_pip_hedgehog_sleepy_kb{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.022)}}
+        @media(prefers-reduced-motion:reduce){.fr08_pip_hedgehog_sleepy_breath{animation:none!important}}
+      </style>
+    <g filter="url(#fr08_pip_hedgehog_sleepy_paper)">
+      <ellipse cx="200" cy="352" rx="92" ry="16" fill="#9C87C2" opacity="0.14"/>
+      <g class="fr08_pip_hedgehog_sleepy_breath">
+        <g transform="">
+        <!-- Soft rounded gouache quill crown (cozy, never spiky) -->
+        <path d="M98 258 C78 214 96 156 134 126 C158 92 242 92 266 126 C304 156 322 214 302 258 C288 308 112 308 98 258 Z"
+          fill="url(#fr08_pip_hedgehog_sleepy_quill)" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+        <!-- Soft cream hedgehog face & round belly -->
+        <path d="M126 254 C122 182 154 146 200 146 C246 146 278 182 274 254 C272 316 244 338 200 338 C156 338 128 316 126 254 Z"
+          fill="#FFF4E0" stroke="#3D322C" stroke-width="4.6" stroke-linejoin="round"/>
+        <!-- Round ears -->
+        <circle cx="140" cy="154" r="16" fill="#E6B88A" stroke="#3D322C" stroke-width="4"/>
+        <circle cx="260" cy="154" r="16" fill="#E6B88A" stroke="#3D322C" stroke-width="4"/>
+        <!-- Cheeks & little dark button nose -->
+        <ellipse cx="152" cy="212" rx="14" ry="8" fill="#EE9A82" opacity="0.45"/>
+        <ellipse cx="248" cy="212" rx="14" ry="8" fill="#EE9A82" opacity="0.45"/>
+        
+      <path d="M162 196 Q172 205 182 196" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+      <path d="M218 196 Q228 205 238 196" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+      <path d="M192 222 Q200 228 208 222" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+    
+        <circle cx="200" cy="210" r="7" fill="#3D322C"/>
+        <!-- Cozy sage explorer neckerchief -->
+        <path d="M150 250 Q200 272 250 250 L236 276 Q200 288 164 276 Z" fill="#81B29A" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round"/>
+        <!-- Paws -->
+        <ellipse cx="148" cy="264" rx="18" ry="12" transform="" fill="#E6B88A" stroke="#3D322C" stroke-width="3.8"/>
+        <ellipse cx="252" cy="264" rx="18" ry="12" fill="#E6B88A" stroke="#3D322C" stroke-width="3.8"/>
+        <ellipse cx="168" cy="342" rx="22" ry="12" fill="#C98A54" stroke="#3D322C" stroke-width="4"/>
+        <ellipse cx="232" cy="342" rx="22" ry="12" fill="#C98A54" stroke="#3D322C" stroke-width="4"/>
+      </g>
+        <!-- Compatible Anchor Slots for Paket 01/04 Accessories -->
+        <g data-slot="outfit" data-anchor="200,260"/>
+        <g data-slot="neck" data-anchor="200,218"/>
+        <g data-slot="head" data-anchor="200,126"/>
+        <g data-slot="hand" data-anchor="138,252"/>
+      </g>
+    </g>
+  </svg>

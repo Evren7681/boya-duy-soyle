@@ -15,6 +15,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const T='get PT(){return PT},show,openPic,mlLoad,mlFromPic,byId,applyAgeLook,prof,day,dk,get P(){return P},get scr(){return scr},save';
   const start=async(age,o={})=>{const p=await b.newPage({viewport:o.vp||{width:390,height:844},acceptDownloads:true});p.on('pageerror',e=>fail(`JS (${age}): `+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|Failed to load resource/.test(m.text()))fail(`konsol (${age}): `+m.text())});
     if(o.time)await p.clock.install({time:new Date(o.time)});
+    // masal motoru koddaki sahnelerle sınanır (paket 03a/03b sahneleri tests/kod-paketleri.cjs'te)
+    await p.addInitScript(()=>{Object.defineProperty(window,'BDS_SCENES_03A',{configurable:true,get(){},set(){}});Object.defineProperty(window,'BDS_SCENES_03B',{configurable:true,get(){},set(){}})});
     await p.addInitScript(()=>{window.__said=[];const ss=window.speechSynthesis;if(ss){const sp=ss.speak.bind(ss);ss.speak=u=>{window.__said.push(u.text);try{sp(u)}catch(e){};setTimeout(()=>{try{u.onend&&u.onend()}catch(e){}},30)}}});
     await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,`;window.__t={${T}}}`);r.fulfill({response:res,body:t})});
     await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${age}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');
@@ -84,7 +86,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(await p.$$eval('#pCop details',x=>x.length)!==3)fail('3 birlikte oyna oyunu yok');if(/Paket \d/.test(await p.textContent('#pCop')))fail('ebeveyn metninde iç paket adı kaldı');
     await p.click('#pKeepGo');await p.waitForSelector('#pKeepSave',{timeout:8000}).catch(()=>{});await p.evaluate(()=>{try{Object.defineProperty(navigator,'canShare',{value:undefined,configurable:true})}catch(e){}});const dl=p.waitForEvent('download',{timeout:8000}).catch(()=>null);await p.click('#pKeepSave').catch(()=>{});const d=await dl;
     const png=await p.evaluate(()=>new Promise(r=>{const i=document.querySelector('#pKeepPrev img');if(!i)return r(null);const go=()=>r([i.src.slice(0,22),i.naturalWidth,i.naturalHeight]);i.complete?go():i.onload=go}));
-    if(!png||png[0]!=='data:image/png;base64,'||png[1]!==1080||png[2]!==720)fail('hatıra kartı PNG değil: '+png);
+    // Paket 06 varsa haftalık çerçeve 1080×1080 kare, yoksa eski kart 1080×720
+    if(!png||png[0]!=='data:image/png;base64,'||png[1]!==1080||![720,1080].includes(png[2]))fail('hatıra kartı PNG değil: '+png);
     if(!d||!/^hatira-karti-[\w-]+\.png$/.test(d.suggestedFilename()))fail('PNG indirme başlamadı '+(d?d.suggestedFilename():'yok'));
     await p.close()}
   // ---- 2) 3 yaş, akşam: uyku masalları önde, kısa metin, 2 büyük nokta, karar yok; 2 nefes ----

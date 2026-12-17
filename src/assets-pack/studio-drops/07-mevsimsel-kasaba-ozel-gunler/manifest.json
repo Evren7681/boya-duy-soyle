@@ -1,0 +1,137 @@
+{
+  "packageId": "07-mevsimsel-kasaba-ozel-gunler",
+  "title": "Paket 07 — Mevsimsel Kasaba & Özel Günler Seti",
+  "version": "1.0.0",
+  "artBibleRef": "../ART_BIBLE.md",
+  "compatibleWith": [
+    "02-yasayan-kasaba-haritasi"
+  ],
+  "module": "seasonal-overlays.js",
+  "viewBox": "0 0 1600 720",
+  "aspectRatio": "20:9",
+  "assets": [
+    {
+      "id": "spring_blossoms",
+      "fileName": "svg/season-spring_blossoms.svg",
+      "assetSlot": "town.season.spring_blossoms",
+      "aspectRatio": "20:9",
+      "ageMode": "all",
+      "months": [
+        3,
+        4,
+        5
+      ],
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 50
+      },
+      "hotspots": [
+        {
+          "id": "season_spring_daisy",
+          "xPercent": 34,
+          "yPercent": 78,
+          "wordEn": "spring daisy",
+          "wordTr": "bahar papatyası"
+        }
+      ]
+    },
+    {
+      "id": "summer_festival",
+      "fileName": "svg/season-summer_festival.svg",
+      "assetSlot": "town.season.summer_festival",
+      "aspectRatio": "20:9",
+      "ageMode": "all",
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 50
+      },
+      "hotspots": [
+        {
+          "id": "season_summer_bubble",
+          "xPercent": 58,
+          "yPercent": 30,
+          "wordEn": "soap bubble",
+          "wordTr": "yaz köpüğü"
+        }
+      ]
+    },
+    {
+      "id": "autumn_leaves",
+      "fileName": "svg/season-autumn_leaves.svg",
+      "assetSlot": "town.season.autumn_leaves",
+      "aspectRatio": "20:9",
+      "ageMode": "all",
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 50
+      },
+      "hotspots": [
+        {
+          "id": "season_autumn_pumpkin",
+          "xPercent": 74,
+          "yPercent": 80,
+          "wordEn": "little pumpkin",
+          "wordTr": "minik balkabağı"
+        }
+      ]
+    },
+    {
+      "id": "winter_lanterns",
+      "fileName": "svg/season-winter_lanterns.svg",
+      "assetSlot": "town.season.winter_lanterns",
+      "aspectRatio": "20:9",
+      "ageMode": "all",
+      "months": [
+        12,
+        1,
+        2
+      ],
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 50
+      },
+      "hotspots": [
+        {
+          "id": "season_winter_snowman",
+          "xPercent": 22,
+          "yPercent": 78,
+          "wordEn": "friendly snowman",
+          "wordTr": "güleryüzlü kardan adam"
+        }
+      ]
+    },
+    {
+      "id": "celebration_23_nisan",
+      "fileName": "svg/season-celebration_23_nisan.svg",
+      "assetSlot": "town.season.celebration_23_nisan",
+      "aspectRatio": "20:9",
+      "ageMode": "all",
+      "months": [
+        4
+      ],
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 50
+      },
+      "hotspots": [
+        {
+          "id": "season_festival_balloon",
+          "xPercent": 50,
+          "yPercent": 24,
+          "wordEn": "festival balloon",
+          "wordTr": "şenlik balonu"
+        }
+      ]
+    }
+  ]
+}

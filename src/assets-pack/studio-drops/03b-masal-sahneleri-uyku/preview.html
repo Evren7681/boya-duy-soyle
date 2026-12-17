@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paket 03b — Uyku Kitabı Sahneleri (Akşam Sakin Mod)</title>
+  <style>
+    :root {
+      --bg: #272233;
+      --card: #332C42;
+      --ink: #F6F0E6;
+      --muted: #C7BBD6;
+      --border: #4D4463;
+      --honey: #F2CC8F;
+      --lav: #B8A1D9;
+    }
+    body.cream {
+      --bg: #FFFDF7;
+      --card: #FFF8EC;
+      --ink: #3D322C;
+      --muted: #76665C;
+      --border: #EADBC7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px 16px 56px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--ink);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .shell { max-width: 1080px; margin: 0 auto; transition: max-width 0.3s ease; }
+    body.mobile .shell {
+      max-width: 390px; border: 6px solid var(--border); border-radius: 32px;
+      padding: 16px 12px 24px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 16px; border-bottom: 2px solid var(--border); margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 1.3rem; }
+    .sub { margin: 4px 0 0; font-size: 0.86rem; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      border: 2px solid var(--border); background: var(--card); color: var(--ink);
+      padding: 8px 13px; border-radius: 12px; font-weight: 600; font-size: 0.84rem; cursor: pointer;
+    }
+    button.active { background: var(--lav); border-color: var(--lav); color: #272233; }
+    .stage {
+      position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden;
+      border: 2px solid var(--border); background: var(--card);
+    }
+    .stage img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .dim-veil {
+      position: absolute; inset: 0; background: #2D2542; pointer-events: none;
+      opacity: 0; transition: opacity 0.5s ease;
+    }
+    .slot-badge {
+      position: absolute; transform: translate(-50%, -50%);
+      padding: 6px 10px; border-radius: 12px; font-size: 0.74rem; font-weight: 800;
+      border: 2px dashed #F2CC8F; background: rgba(39, 34, 51, 0.82); color: #F6F0E6;
+      pointer-events: none;
+    }
+    .slot-badge.hero { border-color: #B8A1D9; }
+    .pin {
+      position: absolute; transform: translate(-50%, -50%);
+      width: 28px; height: 28px; border-radius: 50%; padding: 0;
+      border: 2.5px solid #3D322C; background: rgba(242, 204, 143, 0.94); color: #3D322C;
+      font-size: 0.76rem; font-weight: 800; display: grid; place-items: center;
+    }
+    .info-bar {
+      margin-top: 12px; padding: 14px 16px; border-radius: 16px;
+      border: 2px solid var(--border); background: var(--card);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .tr-line { font-weight: 700; font-size: 0.95rem; }
+    .en-line { font-size: 0.83rem; color: var(--muted); margin-top: 2px; }
+    .tag { font-size: 0.78rem; font-weight: 700; padding: 5px 10px; border-radius: 10px; background: var(--honey); color: #3D322C; }
+    .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 20px; }
+    .thumb {
+      border: 2px solid var(--border); border-radius: 16px; padding: 10px; background: var(--card);
+      cursor: pointer; text-align: left;
+    }
+    .thumb.active { border-color: var(--honey); }
+    .thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; display: block; margin-bottom: 8px; }
+    .thumb-title { font-weight: 700; font-size: 0.9rem; color: var(--ink); }
+    .thumb-meta { font-size: 0.78rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div>
+        <h1>Paket 03b — Uyku Kitabı Sahneleri (16:9)</h1>
+        <p class="sub">Akşam Sakin Mod · Dim-to-Sleep Işık Kısıcı · 5.2sn Nefes Ritmi · 16 Uyku Hotspot</p>
+      </div>
+      <div class="controls">
+        <button id="btn-dim" type="button">Işık: Sıcak (1/3)</button>
+        <button id="btn-theme" type="button">Sıcak Krem Zemin</button>
+        <button id="btn-mobile" type="button">Mobil (390px)</button>
+      </div>
+    </header>
+
+    <div class="stage">
+      <img id="scene-img" src="svg/bedtime-moon_cloud_bed.svg" alt="Uyku Masalı Sahnesi" />
+      <div class="dim-veil" id="dim-veil"></div>
+      <div class="slot-badge" id="slot-bobo">bobo-slot</div>
+      <div class="slot-badge hero" id="slot-hero">magic-loop-hero-slot</div>
+      <div id="pins-layer"></div>
+    </div>
+
+    <div class="info-bar">
+      <div>
+        <div class="tr-line" id="info-tr">Işığı kısmak için fener/yıldıza (★) veya üstteki Işık düğmesine dokun.</div>
+        <div class="en-line" id="info-en">5.2s calm breathing sky · Tap any star (★) or dimmer button.</div>
+      </div>
+      <span class="tag" id="info-tag">scene.bedtime.moon_cloud_bed</span>
+    </div>
+
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+
+  <script>
+    const SCENES = [
+      {
+        id: 'moon_cloud_bed', file: 'svg/bedtime-moon_cloud_bed.svg', slot: 'scene.bedtime.moon_cloud_bed',
+        tr: 'Ay Dede Bulut Yatağı', ritual: 'Sakinleşme & Esneme', pose: 'bobo.sleepy_yawn',
+        bobo: [29.4, 73.3], hero: [70.0, 72.2],
+        hotspots: [
+          { x: 80, y: 23, tr: 'Ay Dede usulca göz kırptı: iyi geceler minik dost!', en: 'sleepy moon · uykulu ay dede', dim: true },
+          { x: 50, y: 69, tr: 'Yumuşacık yıldız yastık mışıl mışıl esnedi.', en: 'star pillow · yıldız yastık' },
+          { x: 22, y: 26, tr: 'Ninni yıldızı hafifçe parlayıp dinlenmeye geçti.', en: 'lullaby star · ninni yıldızı', dim: true },
+          { x: 52, y: 83, tr: 'Pamuk bulut sıcak bir yorgan gibi sarıldı.', en: 'soft cloud · pamuk bulut' },
+        ],
+      },
+      {
+        id: 'lantern_tent', file: 'svg/bedtime-lantern_tent.svg', slot: 'scene.bedtime.lantern_tent',
+        tr: 'Fenerli Uyku Çadırı', ritual: 'Güven & Huzur', pose: 'bobo.pajama_ready',
+        bobo: [28.8, 77.8], hero: [70.6, 77.2],
+        hotspots: [
+          { x: 50, y: 45, tr: 'Çadır fenerinin ışığı uyku için biraz daha kısıldı.', en: 'warm lantern · sıcak fener', dim: true },
+          { x: 18, y: 39, tr: 'Huu huu… Minik baykuş dalında gözlerini kapattı.', en: 'sleepy owl · uykulu baykuş' },
+          { x: 76, y: 22, tr: 'Yıldızlar gökyüzünde yavaşça nefes alıyor.', en: 'twinkle stars · uyku yıldızları' },
+          { x: 60, y: 79, tr: 'Ilık süt fincanından huzurlu bir sıcaklık yayıldı.', en: 'warm milk · ılık süt' },
+        ],
+      },
+      {
+        id: 'starry_window', file: 'svg/bedtime-starry_window.svg', slot: 'scene.bedtime.starry_window',
+        tr: 'Yıldızlı Pencere Odası', ritual: 'İyi Geceler Ritüeli', pose: 'bobo.sleeping_blanket',
+        bobo: [28.8, 78.3], hero: [70.0, 77.8],
+        hotspots: [
+          { x: 18, y: 61, tr: 'Gece lambası yumuşak bal ışığına geçti.', en: 'night lamp · gece lambası', dim: true },
+          { x: 50, y: 33, tr: 'Pencereden sakin bir ay ışığı odaya süzüldü.', en: 'night window · yıldızlı pencere' },
+          { x: 83, y: 65, tr: 'Bugünün masalı kapandı, yarın yeni macera var!', en: 'storybook · masal kitabı' },
+          { x: 76, y: 22, tr: 'Yıldız dönence usulca dönüp ninni fısıldadı.', en: 'star mobile · yıldız dönence' },
+        ],
+      },
+      {
+        id: 'firefly_meadow', file: 'svg/bedtime-firefly_meadow.svg', slot: 'scene.bedtime.firefly_meadow',
+        tr: 'Ateşböceği Uyku Çayırı', ritual: 'Tatlı Rüyalar', pose: 'bobo.breathing_calm',
+        bobo: [29.4, 77.2], hero: [70.0, 76.7],
+        hotspots: [
+          { x: 50, y: 52, tr: 'Altın ateşböceği nefes ritmiyle yavaşça parladı.', en: 'firefly · ateşböceği', dim: true },
+          { x: 19, y: 76, tr: 'Lavanta çiçeği yapraklarını gece için nazikçe kapattı.', en: 'sleeping flower · uyuyan çiçek' },
+          { x: 56, y: 79, tr: 'Göletteki ay yansıması dingin bir halka çizdi.', en: 'moon pond · ay göleti' },
+          { x: 84, y: 71, tr: 'Işık kavanozu rüyalara eşlik etmek için hafifçe parladı.', en: 'lantern jar · ışık kavanozu', dim: true },
+        ],
+      },
+    ];
+
+    const DIM_STATES = [
+      { label: 'Işık: Sıcak (1/3)', op: 0 },
+      { label: 'Işık: Loş (2/3)', op: 0.18 },
+      { label: 'Işık: Uyku (3/3)', op: 0.34 },
+    ];
+    let dimIdx = 0;
+
+    const img = document.getElementById('scene-img');
+    const dimVeil = document.getElementById('dim-veil');
+    const btnDim = document.getElementById('btn-dim');
+    const slotBobo = document.getElementById('slot-bobo');
+    const slotHero = document.getElementById('slot-hero');
+    const pinsLayer = document.getElementById('pins-layer');
+    const infoTr = document.getElementById('info-tr');
+    const infoEn = document.getElementById('info-en');
+    const infoTag = document.getElementById('info-tag');
+    const thumbs = document.getElementById('thumbs');
+
+    function cycleDim() {
+      dimIdx = (dimIdx + 1) % DIM_STATES.length;
+      dimVeil.style.opacity = String(DIM_STATES[dimIdx].op);
+      btnDim.textContent = DIM_STATES[dimIdx].label;
+      btnDim.classList.toggle('active', dimIdx > 0);
+    }
+
+    function selectScene(sc) {
+      img.src = sc.file;
+      slotBobo.style.left = sc.bobo[0] + '%';
+      slotBobo.style.top = sc.bobo[1] + '%';
+      slotHero.style.left = sc.hero[0] + '%';
+      slotHero.style.top = sc.hero[1] + '%';
+      infoTr.textContent = sc.tr + ' (' + sc.ritual + ')';
+      infoEn.textContent = 'Önerilen Bobo Pozu: ' + sc.pose + ' · 5.2sn nefes ritmi';
+      infoTag.textContent = sc.slot;
+
+      pinsLayer.innerHTML = '';
+      sc.hotspots.forEach((h) => {
+        const p = document.createElement('button');
+        p.type = 'button';
+        p.className = 'pin';
+        p.style.left = h.x + '%';
+        p.style.top = h.y + '%';
+        p.textContent = h.dim ? '☾' : '★';
+        p.addEventListener('click', () => {
+          infoTr.textContent = h.tr;
+          infoEn.textContent = h.en;
+          if (h.dim) cycleDim();
+        });
+        pinsLayer.appendChild(p);
+      });
+      document.querySelectorAll('.thumb').forEach((el) => el.classList.toggle('active', el.dataset.id === sc.id));
+    }
+
+    SCENES.forEach((sc) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'thumb';
+      btn.dataset.id = sc.id;
+      btn.innerHTML =
+        '<img src="' + sc.file + '" alt="' + sc.tr + '" />' +
+        '<div class="thumb-title">' + sc.tr + '</div>' +
+        '<div class="thumb-meta">' + sc.ritual + ' · ' + sc.pose + '</div>';
+      btn.addEventListener('click', () => selectScene(sc));
+      thumbs.appendChild(btn);
+    });
+
+    btnDim.addEventListener('click', cycleDim);
+    document.getElementById('btn-theme').addEventListener('click', (e) => {
+      const c = document.body.classList.toggle('cream');
+      e.currentTarget.classList.toggle('active', c);
+    });
+    document.getElementById('btn-mobile').addEventListener('click', (e) => {
+      const m = document.body.classList.toggle('mobile');
+      e.currentTarget.classList.toggle('active', m);
+    });
+
+    selectScene(SCENES[0]);
+  </script>
+</body>
+</html>

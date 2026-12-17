@@ -1,0 +1,329 @@
+{
+  "packageId": "05-sihirli-garaj-pist",
+  "title": "Paket 05 — Sihirli Garaj & Macera Pisti Görsel Seti",
+  "version": "1.0.0",
+  "artBibleRef": "../ART_BIBLE.md",
+  "modules": [
+    "garage-vehicles.js",
+    "adventure-track.js"
+  ],
+  "wheelStyles": [
+    {
+      "id": "classic",
+      "trName": "Klasik Tekerlek",
+      "enName": "Classic Wheel"
+    },
+    {
+      "id": "monster",
+      "trName": "Dev Tırtıllı Teker",
+      "enName": "Monster Wheel"
+    },
+    {
+      "id": "star",
+      "trName": "Yıldız Jant",
+      "enName": "Star Rim Wheel"
+    }
+  ],
+  "topAddons": [
+    {
+      "id": "none",
+      "trName": "Sade Tavan",
+      "enName": "Clean Roof"
+    },
+    {
+      "id": "siren",
+      "trName": "Parlayan Siren",
+      "enName": "Glowing Siren"
+    },
+    {
+      "id": "wings",
+      "trName": "Masal Kanadı",
+      "enName": "Story Wings"
+    },
+    {
+      "id": "flag",
+      "trName": "Yıldızlı Bayrak",
+      "enName": "Star Flag"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "firetruck",
+      "fileName": "svg/vehicle-firetruck.svg",
+      "assetSlot": "garage.vehicle.firetruck",
+      "aspectRatio": "13:8.5",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 50
+      },
+      "anchors": {
+        "wheelL": {
+          "x": 148,
+          "y": 262
+        },
+        "wheelR": {
+          "x": 374,
+          "y": 262
+        },
+        "roof": {
+          "x": 258,
+          "y": 94
+        }
+      },
+      "washStages": [
+        "muddy",
+        "soapy",
+        "clean"
+      ],
+      "hotspots": [
+        {
+          "id": "firetruck_mud_1",
+          "xPercent": 29,
+          "yPercent": 60,
+          "wordEn": "mud spot",
+          "wordTr": "çamur lekesi"
+        },
+        {
+          "id": "firetruck_mud_2",
+          "xPercent": 59,
+          "yPercent": 62,
+          "wordEn": "bubble wash",
+          "wordTr": "köpüklü yıkama"
+        }
+      ]
+    },
+    {
+      "id": "excavator",
+      "fileName": "svg/vehicle-excavator.svg",
+      "assetSlot": "garage.vehicle.excavator",
+      "aspectRatio": "13:8.5",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 50
+      },
+      "anchors": {
+        "wheelL": {
+          "x": 162,
+          "y": 264
+        },
+        "wheelR": {
+          "x": 342,
+          "y": 264
+        },
+        "roof": {
+          "x": 242,
+          "y": 98
+        }
+      },
+      "washStages": [
+        "muddy",
+        "soapy",
+        "clean"
+      ],
+      "hotspots": [
+        {
+          "id": "excavator_mud_1",
+          "xPercent": 29,
+          "yPercent": 60,
+          "wordEn": "mud spot",
+          "wordTr": "çamur lekesi"
+        },
+        {
+          "id": "excavator_mud_2",
+          "xPercent": 59,
+          "yPercent": 62,
+          "wordEn": "bubble wash",
+          "wordTr": "köpüklü yıkama"
+        }
+      ]
+    },
+    {
+      "id": "rocket_car",
+      "fileName": "svg/vehicle-rocket_car.svg",
+      "assetSlot": "garage.vehicle.rocket_car",
+      "aspectRatio": "13:8.5",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 50
+      },
+      "anchors": {
+        "wheelL": {
+          "x": 158,
+          "y": 262
+        },
+        "wheelR": {
+          "x": 364,
+          "y": 262
+        },
+        "roof": {
+          "x": 256,
+          "y": 112
+        }
+      },
+      "washStages": [
+        "muddy",
+        "soapy",
+        "clean"
+      ],
+      "hotspots": [
+        {
+          "id": "rocket_car_mud_1",
+          "xPercent": 29,
+          "yPercent": 60,
+          "wordEn": "mud spot",
+          "wordTr": "çamur lekesi"
+        },
+        {
+          "id": "rocket_car_mud_2",
+          "xPercent": 59,
+          "yPercent": 62,
+          "wordEn": "bubble wash",
+          "wordTr": "köpüklü yıkama"
+        }
+      ]
+    },
+    {
+      "id": "monster_truck",
+      "fileName": "svg/vehicle-monster_truck.svg",
+      "assetSlot": "garage.vehicle.monster_truck",
+      "aspectRatio": "13:8.5",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 50
+      },
+      "anchors": {
+        "wheelL": {
+          "x": 146,
+          "y": 252
+        },
+        "wheelR": {
+          "x": 374,
+          "y": 252
+        },
+        "roof": {
+          "x": 260,
+          "y": 88
+        }
+      },
+      "washStages": [
+        "muddy",
+        "soapy",
+        "clean"
+      ],
+      "hotspots": [
+        {
+          "id": "monster_truck_mud_1",
+          "xPercent": 29,
+          "yPercent": 60,
+          "wordEn": "mud spot",
+          "wordTr": "çamur lekesi"
+        },
+        {
+          "id": "monster_truck_mud_2",
+          "xPercent": 59,
+          "yPercent": 62,
+          "wordEn": "bubble wash",
+          "wordTr": "köpüklü yıkama"
+        }
+      ]
+    },
+    {
+      "id": "race_car",
+      "fileName": "svg/vehicle-race_car.svg",
+      "assetSlot": "garage.vehicle.race_car",
+      "aspectRatio": "13:8.5",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 50
+      },
+      "anchors": {
+        "wheelL": {
+          "x": 152,
+          "y": 264
+        },
+        "wheelR": {
+          "x": 372,
+          "y": 264
+        },
+        "roof": {
+          "x": 262,
+          "y": 128
+        }
+      },
+      "washStages": [
+        "muddy",
+        "soapy",
+        "clean"
+      ],
+      "hotspots": [
+        {
+          "id": "race_car_mud_1",
+          "xPercent": 29,
+          "yPercent": 60,
+          "wordEn": "mud spot",
+          "wordTr": "çamur lekesi"
+        },
+        {
+          "id": "race_car_mud_2",
+          "xPercent": 59,
+          "yPercent": 62,
+          "wordEn": "bubble wash",
+          "wordTr": "köpüklü yıkama"
+        }
+      ]
+    }
+  ],
+  "track": {
+    "id": "adventure_bridge",
+    "fileName": "svg/track-adventure_bridge.svg",
+    "assetSlot": "garage.track.adventure_bridge",
+    "aspectRatio": "16:9",
+    "ageMode": "all",
+    "pivot": {
+      "xPercent": 50,
+      "yPercent": 50
+    },
+    "hotspots": [
+      {
+        "id": "track_windmill",
+        "xPercent": 14,
+        "yPercent": 42,
+        "wordEn": "windmill",
+        "wordTr": "yel değirmeni"
+      },
+      {
+        "id": "track_bridge",
+        "xPercent": 39,
+        "yPercent": 66,
+        "wordEn": "wooden bridge",
+        "wordTr": "tahta köprü"
+      },
+      {
+        "id": "track_creek",
+        "xPercent": 41,
+        "yPercent": 84,
+        "wordEn": "sparkling creek",
+        "wordTr": "şırıl şırıl dere"
+      },
+      {
+        "id": "track_rainbow_ramp",
+        "xPercent": 68,
+        "yPercent": 58,
+        "wordEn": "rainbow ramp",
+        "wordTr": "gökkuşağı rampası"
+      },
+      {
+        "id": "track_finish_arch",
+        "xPercent": 89,
+        "yPercent": 52,
+        "wordEn": "finish arch",
+        "wordTr": "kutlama takı"
+      }
+    ]
+  }
+}

@@ -7,6 +7,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const MAN={v:1,items:{'scene/sunny_meadow':{u:'studio/scene/sunny_meadow.aaaa1111.webp',w:1600,h:900,t:'webp'},'bobo/idle_wave':{u:'studio/bobo/idle_wave.bbbb2222.webp',w:640,h:640,t:'webp',pre:1},'bobo/happy_jump':{u:'studio/bobo/happy_jump.cccc3333.webp',w:640,h:640,t:'webp',pre:1}},
     slots:{'scene/sunny_meadow':{hs:[{id:'sun',x:86,y:16,en:'sun',tr:'güneş'},{id:'tree',x:10,y:34,en:'tree',tr:'ağaç'},{id:'butterfly',x:50,y:22,en:'butterfly',tr:'kelebek'}]}},tales:[]};
   async function run(man,ageV){const p=await (await b.newContext({viewport:{width:1024,height:800},serviceWorkers:'block'})).newPage();p.on('pageerror',e=>fail('JS: '+e.message));
+    // stüdyo resmi ↔ koddaki çizim karşılaştırması; paket 03 sahneleri kapalı (tests/kod-paketleri.cjs'te sınanır)
+    await p.addInitScript(()=>{Object.defineProperty(window,'BDS_SCENES_03A',{configurable:true,get(){},set(){}});Object.defineProperty(window,'BDS_SCENES_03B',{configurable:true,get(){},set(){}})});
     await p.addInitScript(()=>{window.__said=[];const ss=window.speechSynthesis;if(ss)ss.speak=u=>{window.__said.push(u.text);setTimeout(()=>{try{u.onend&&u.onend()}catch(e){}},20)}});
     await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,';window.__t={openPtale,get PT(){return PT},get P(){return P}}}')})});
     if(man){await p.route('**/studio-manifest.js',r=>r.fulfill({contentType:'text/javascript',body:`self.BDS_STUDIO=${JSON.stringify(man)};`}));

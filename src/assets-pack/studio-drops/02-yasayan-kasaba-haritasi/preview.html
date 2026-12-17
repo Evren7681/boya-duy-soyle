@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paket 02 — Bobo'nun Yaşayan Kasabası Önizleme</title>
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --card: #FFF8EC;
+      --ink: #3D322C;
+      --muted: #76665C;
+      --border: #EADBC7;
+      --coral: #E07A5F;
+      --sage: #81B29A;
+      --sky: #6BA3BE;
+      --honey: #F2CC8F;
+      --lavender: #B8A1D9;
+    }
+    body.night {
+      --bg: #272233;
+      --card: #332C42;
+      --ink: #F6F0E6;
+      --muted: #C7BBD6;
+      --border: #4D4463;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 56px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      transition: max-width 0.3s ease;
+    }
+    body.mobile .shell {
+      max-width: 390px;
+      border: 6px solid var(--border);
+      border-radius: 32px;
+      padding: 16px 12px 24px;
+      background: var(--bg);
+      box-shadow: 0 20px 50px rgba(61, 50, 44, 0.14);
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 20px;
+    }
+    h1 { margin: 0; font-size: 1.35rem; letter-spacing: -0.02em; }
+    .sub { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    button:hover { transform: translateY(-1px); border-color: var(--coral); }
+    button.active {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #FFFDF7;
+    }
+    .stage-wrap {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: var(--card);
+      box-shadow: 0 10px 30px rgba(61, 50, 44, 0.08);
+    }
+    .map-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .map-canvas {
+      position: relative;
+      width: 100%;
+      min-width: 720px;
+      aspect-ratio: 20 / 9;
+    }
+    .map-canvas img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2.5px solid #3D322C;
+      background: rgba(255, 253, 247, 0.92);
+      color: #3D322C;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      box-shadow: 0 4px 10px rgba(61, 50, 44, 0.2);
+    }
+    .pin.secret {
+      width: 24px;
+      height: 24px;
+      background: rgba(242, 204, 143, 0.94);
+      font-size: 0.7rem;
+    }
+    .speech-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--card);
+    }
+    .speech-tr { font-weight: 700; font-size: 0.96rem; }
+    .speech-en { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+    .meta-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: var(--honey);
+      color: #3D322C;
+    }
+    h2 {
+      margin: 28px 0 12px;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      background: var(--card);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card img {
+      width: 100%;
+      height: 156px;
+      object-fit: contain;
+      background: rgba(255, 253, 247, 0.45);
+      border-radius: 12px;
+      padding: 6px;
+    }
+    body.night .card img { background: rgba(156, 135, 194, 0.16); }
+    .card-title { font-weight: 700; font-size: 0.95rem; }
+    .card-meta { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+    .slot-code {
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.74rem;
+      color: var(--coral);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div>
+        <h1>Paket 02 — Bobo'nun Yaşayan Kasabası</h1>
+        <p class="sub">4 Atmosfer · 6 Mikro-Canlı Durak · 5 sir.js Gizli Sürpriz (Sunucusuz Önizleme)</p>
+      </div>
+      <div class="controls">
+        <button id="btn-theme" type="button">Akşam Sakin Modu</button>
+        <button id="btn-mobile" type="button">Mobil (390px)</button>
+        <button id="btn-pins" type="button" class="active">Hotspot Pinleri Açık</button>
+      </div>
+    </header>
+
+    <div class="controls" style="margin-bottom: 12px;" id="atm-tabs">
+      <button type="button" data-atm="morning">Sabah · Polen</button>
+      <button type="button" data-atm="day" class="active">Öğle · Bulut & Kuş</button>
+      <button type="button" data-atm="sunset">Gün Batımı · Fener</button>
+      <button type="button" data-atm="night">Gece · Ateşböceği</button>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="map-scroll">
+        <div class="map-canvas" id="map-canvas">
+          <img id="map-img" src="svg/town-day.svg" alt="Bobo Yaşayan Kasabası" />
+        </div>
+      </div>
+    </div>
+
+    <div class="speech-bar" id="speech-bar">
+      <div>
+        <div class="speech-tr" id="speech-tr">Haritadaki bir durağa (1–6) veya altın sürpriz noktasına (★) dokun!</div>
+        <div class="speech-en" id="speech-en">Tap any storybook stop (1–6) or golden sir.js secret (★) on the map.</div>
+      </div>
+      <span class="meta-tag" id="speech-tag">town.map.day · bobo.happy_jump</span>
+    </div>
+
+    <h2>6 Ana Durak — Bağımsız Mikro-Canlı Kartlar</h2>
+    <div class="grid" id="stops-grid"></div>
+  </div>
+
+  <script>
+    const ATMOSPHERES = {
+      morning: { file: 'svg/town-morning.svg', tag: 'town.map.morning · bobo.idle_wave', tr: 'Günaydın! Sabah polenleri uçuşuyor, hangi durağa gidelim?', en: 'Good morning! Soft pollen is floating over the hills.' },
+      day: { file: 'svg/town-day.svg', tag: 'town.map.day · bobo.happy_jump', tr: 'Öğle vakti! Kuşlar süzülüyor, Bobo oyuna hazır!', en: 'Daytime! Birds drift overhead and Bobo is ready to play!' },
+      sunset: { file: 'svg/town-sunset.svg', tag: 'town.map.sunset · sure.js: set', tr: 'Gün batımı fenerleri yandı, sakin bir masal vakti yaklaşıyor.', en: 'Warm lanterns glow at sunset—quiet story time is near.' },
+      night: { file: 'svg/town-night.svg', tag: 'town.map.night · sure.js: done', tr: 'Ateşböcekleri parlıyor… Bobo ve kasaba mışıl mışıl dinleniyor.', en: 'Gentle fireflies shimmer while Bobo and the town rest.' },
+    };
+
+    const STOPS = [
+      { n: 1, id: 'paint_studio', slot: 'town.stop.paint_studio', file: 'svg/stop-paint_studio.svg', x: 13, y: 56, tr: 'Boya Atölyesi', en: 'Paint Studio', screen: 'boyama', micro: 'Çatıdaki renkli boya paleti esintide hafifçe sallanır.', lineTr: 'Boya Atölyesi hazır! Bugün hangi rengi seçelim?', lineEn: 'The Paint Studio is open! Which color shall we choose?' },
+      { n: 2, id: 'story_treehouse', slot: 'town.stop.story_treehouse', file: 'svg/stop-story_treehouse.svg', x: 30, y: 44, tr: 'Masal Ağaç Evi', en: 'Story Treehouse', screen: 'masal', micro: 'Daldan sarkan sıcak fener usulca sallanır.', lineTr: 'Ağaç evin feneri yanıyor, yeni bir masal dinleyelim mi?', lineEn: 'The treehouse lantern is glowing—shall we play a story?' },
+      { n: 3, id: 'kindness_terrarium', slot: 'town.stop.kindness_terrarium', file: 'svg/stop-kindness_terrarium.svg', x: 48, y: 58, tr: 'İyilik Bahçesi & Teraryum', en: 'Kindness Terrarium', screen: 'teraryum', micro: 'Bahçedeki pastel rüzgâr gülü yavaşça döner.', lineTr: 'Bak! Boyadığın dostlar İyilik Bahçesi’nde seni bekliyor!', lineEn: 'Look! Your painted friends are waiting in the garden!' },
+      { n: 4, id: 'play_square', slot: 'town.stop.play_square', file: 'svg/stop-play_square.svg', x: 65, y: 47, tr: 'Oyun Meydanı', en: 'Play Square', screen: 'oyun', micro: 'Meydandaki pastel bayraklar esintide dalgalanır.', lineTr: 'Oyun Meydanı’nda renkli sürprizler ve müzik var!', lineEn: 'Playful games and cheerful colors await in the square!' },
+      { n: 5, id: 'art_museum', slot: 'town.stop.art_museum', file: 'svg/stop-art_museum.svg', x: 79, y: 58, tr: 'Sanat Müzesi', en: 'Art Museum', screen: 'muze', micro: 'Kubbe üstündeki yıldız parıldar.', lineTr: 'Senin bütün harika resimlerin Sanat Müzesi’nde parlıyor!', lineEn: 'All your wonderful paintings shine in the Art Museum!' },
+      { n: 6, id: 'magic_garage', slot: 'town.stop.magic_garage', file: 'svg/stop-magic_garage.svg', x: 91, y: 52, tr: 'Sihirli Garaj', en: 'Magic Garage', screen: 'garaj', micro: 'Garaj bacasından minik pastel boya bulutçukları çıkar.', lineTr: 'Düt düüt! Sihirli Garaj’da araç yıkayıp boyayalım mı?', lineEn: 'Beep beep! Ready to wash and paint in the Magic Garage?' },
+    ];
+
+    const SECRETS = [
+      { id: 'secret_hollow_bunny', x: 26, y: 60, tr: 'Ağaç kovuğundan utangaç bir tavşan el salladı!', en: 'Little bunny — waved from the oak hollow!' },
+      { id: 'secret_pond_frog', x: 43, y: 77, tr: 'Vrak! Nilüfer yaprağındaki neşeli kurbağa zıpladı!', en: 'Happy frog — hopped on the lily pad!' },
+      { id: 'secret_cloud_rainbow', x: 56, y: 20, tr: 'Buluta dokundun, gökyüzünde mini gökkuşağı açtı!', en: 'Rainbow cloud — revealed soft pastel colors!' },
+      { id: 'secret_garden_firefly', x: 72, y: 76, tr: 'Altın ateşböceği çiçeklerin üstünde dans etti!', en: 'Firefly — danced softly above the meadow flowers!' },
+      { id: 'secret_garage_horn', x: 92, y: 68, tr: 'Düt düüt! Garajın kapısından neşeli bir korna sesi geldi!', en: 'Horn — friendly beep-beep by the garage bay!' },
+    ];
+
+    const mapCanvas = document.getElementById('map-canvas');
+    const mapImg = document.getElementById('map-img');
+    const speechTr = document.getElementById('speech-tr');
+    const speechEn = document.getElementById('speech-en');
+    const speechTag = document.getElementById('speech-tag');
+    const pinEls = [];
+
+    STOPS.forEach((s) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pin';
+      btn.style.left = s.x + '%';
+      btn.style.top = s.y + '%';
+      btn.title = s.tr;
+      btn.textContent = s.n;
+      btn.addEventListener('click', () => {
+        speechTr.textContent = s.tr + ': ' + s.lineTr;
+        speechEn.textContent = s.en + ' — ' + s.lineEn;
+        speechTag.textContent = s.slot + ' → ' + s.screen;
+      });
+      mapCanvas.appendChild(btn);
+      pinEls.push(btn);
+    });
+
+    SECRETS.forEach((sec) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pin secret';
+      btn.style.left = sec.x + '%';
+      btn.style.top = sec.y + '%';
+      btn.title = sec.id;
+      btn.textContent = '★';
+      btn.addEventListener('click', () => {
+        speechTr.textContent = 'sir.js Sürprizi: ' + sec.tr;
+        speechEn.textContent = sec.en;
+        speechTag.textContent = sec.id;
+      });
+      mapCanvas.appendChild(btn);
+      pinEls.push(btn);
+    });
+
+    const stopsGrid = document.getElementById('stops-grid');
+    STOPS.forEach((s) => {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML =
+        '<img src="' + s.file + '" alt="' + s.tr + '" />' +
+        '<div class="card-title">' + s.n + '. ' + s.tr + '</div>' +
+        '<div class="slot-code">' + s.slot + ' → ' + s.screen + '</div>' +
+        '<div class="card-meta">' + s.micro + '</div>';
+      stopsGrid.appendChild(card);
+    });
+
+    document.getElementById('atm-tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-atm]');
+      if (!btn) return;
+      const key = btn.dataset.atm;
+      const atm = ATMOSPHERES[key];
+      document.querySelectorAll('#atm-tabs button').forEach((b) => b.classList.toggle('active', b === btn));
+      mapImg.src = atm.file;
+      speechTr.textContent = atm.tr;
+      speechEn.textContent = atm.en;
+      speechTag.textContent = atm.tag;
+      document.body.classList.toggle('night', key === 'night');
+      document.getElementById('btn-theme').classList.toggle('active', key === 'night');
+    });
+
+    document.getElementById('btn-theme').addEventListener('click', (e) => {
+      const isNight = document.body.classList.toggle('night');
+      e.currentTarget.classList.toggle('active', isNight);
+    });
+
+    document.getElementById('btn-mobile').addEventListener('click', (e) => {
+      const isMob = document.body.classList.toggle('mobile');
+      e.currentTarget.classList.toggle('active', isMob);
+    });
+
+    let pinsVisible = true;
+    document.getElementById('btn-pins').addEventListener('click', (e) => {
+      pinsVisible = !pinsVisible;
+      e.currentTarget.classList.toggle('active', pinsVisible);
+      e.currentTarget.textContent = pinsVisible ? 'Hotspot Pinleri Açık' : 'Hotspot Pinleri Gizli';
+      pinEls.forEach((p) => { p.style.display = pinsVisible ? 'grid' : 'none'; });
+    });
+  </script>
+</body>
+</html>

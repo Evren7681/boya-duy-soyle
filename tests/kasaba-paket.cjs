@@ -25,6 +25,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const T='show,openPic,openDraw,renderWorld,mlLoad,boboPose,boboHtml,applyAgeLook,prof,day,terList:()=>renderTerrarium.list,get P(){return P},get scr(){return scr}';
   const start=async(age,o={})=>{const p=await b.newPage({viewport:o.vp||{width:390,height:844}});p.on('pageerror',e=>fail(`JS (${age}): `+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|Failed to load resource/.test(m.text()))fail(`konsol (${age}): `+m.text())});
     if(o.time)await p.clock.install({time:new Date(o.time)});
+    // Paket 1 haritası (Paket 02 yokken yedek) sınanır; yeni harita tests/kod-paketleri.cjs'te
+    await p.addInitScript(()=>{Object.defineProperty(window,'BDS_TOWN_PACK02',{configurable:true,get(){},set(){}})});
     await p.addInitScript(()=>{window.__said=[];const ss=window.speechSynthesis;if(ss){const sp=ss.speak.bind(ss);ss.speak=u=>{window.__said.push(u.text);try{sp(u)}catch(e){}}}});
     await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,`;window.__t={${T}}}`);r.fulfill({response:res,body:t})});
     await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${age}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');

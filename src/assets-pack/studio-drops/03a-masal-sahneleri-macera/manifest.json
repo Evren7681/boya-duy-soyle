@@ -1,0 +1,91 @@
+{
+  "packageId": "03a-masal-sahneleri-macera",
+  "title": "Paket 03a — Etkileşimli Masal Sahneleri (Macera & Değer)",
+  "version": "1.0.0",
+  "artBibleRef": "../ART_BIBLE.md",
+  "module": "adventure-scenes.js",
+  "viewBox": "0 0 1600 900",
+  "aspectRatio": "16:9",
+  "scenes": [
+    {
+      "id": "forest_clearing",
+      "fileName": "svg/scene-forest_clearing.svg",
+      "assetSlot": "scene.adventure.forest_clearing",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "valueTr": "Cesaret & Keşif",
+      "recommendedBoboPose": "bobo.curious_peek",
+      "pivot": { "xPercent": 50, "yPercent": 50 },
+      "slots": {
+        "bobo-slot": { "xPercent": 28.8, "yPercent": 76.7, "anchor": "460,690" },
+        "magic-loop-hero-slot": { "xPercent": 70.0, "yPercent": 75.0, "anchor": "1120,675" }
+      },
+      "hotspots": [
+        { "id": "forest_mushroom", "xPercent": 14, "yPercent": 77, "wordEn": "red mushroom", "wordTr": "benekli mantar" },
+        { "id": "forest_birdhouse", "xPercent": 21, "yPercent": 34, "wordEn": "birdhouse", "wordTr": "kuş evi" },
+        { "id": "forest_butterfly", "xPercent": 56, "yPercent": 46, "wordEn": "butterfly", "wordTr": "kelebek" },
+        { "id": "forest_acorn", "xPercent": 86, "yPercent": 79, "wordEn": "golden acorn", "wordTr": "meşe palamudu" }
+      ]
+    },
+    {
+      "id": "rainbow_bridge",
+      "fileName": "svg/scene-rainbow_bridge.svg",
+      "assetSlot": "scene.adventure.rainbow_bridge",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "valueTr": "Yardımlaşma",
+      "recommendedBoboPose": "bobo.gentle_help",
+      "pivot": { "xPercent": 50, "yPercent": 50 },
+      "slots": {
+        "bobo-slot": { "xPercent": 26.9, "yPercent": 75.6, "anchor": "430,680" },
+        "magic-loop-hero-slot": { "xPercent": 72.5, "yPercent": 74.2, "anchor": "1160,668" }
+      },
+      "hotspots": [
+        { "id": "bridge_rainbow", "xPercent": 50, "yPercent": 22, "wordEn": "rainbow", "wordTr": "gökkuşağı" },
+        { "id": "bridge_boat", "xPercent": 52, "yPercent": 79, "wordEn": "paper boat", "wordTr": "kâğıt tekne" },
+        { "id": "bridge_cloud", "xPercent": 18, "yPercent": 22, "wordEn": "fluffy cloud", "wordTr": "pamuk bulut" },
+        { "id": "bridge_lantern", "xPercent": 83, "yPercent": 53, "wordEn": "bridge lantern", "wordTr": "köprü feneri" }
+      ]
+    },
+    {
+      "id": "lighthouse_cove",
+      "fileName": "svg/scene-lighthouse_cove.svg",
+      "assetSlot": "scene.adventure.lighthouse_cove",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "valueTr": "Merak & Sabır",
+      "recommendedBoboPose": "bobo.happy_jump",
+      "pivot": { "xPercent": 50, "yPercent": 50 },
+      "slots": {
+        "bobo-slot": { "xPercent": 28.1, "yPercent": 78.9, "anchor": "450,710" },
+        "magic-loop-hero-slot": { "xPercent": 68.1, "yPercent": 77.2, "anchor": "1090,695" }
+      },
+      "hotspots": [
+        { "id": "cove_lighthouse", "xPercent": 84, "yPercent": 34, "wordEn": "lighthouse", "wordTr": "deniz feneri" },
+        { "id": "cove_sailboat", "xPercent": 48, "yPercent": 48, "wordEn": "sailboat", "wordTr": "yelkenli" },
+        { "id": "cove_starfish", "xPercent": 18, "yPercent": 82, "wordEn": "starfish", "wordTr": "deniz yıldızı" },
+        { "id": "cove_shell", "xPercent": 72, "yPercent": 84, "wordEn": "seashell", "wordTr": "deniz kabuğu" }
+      ]
+    },
+    {
+      "id": "sharing_picnic",
+      "fileName": "svg/scene-sharing_picnic.svg",
+      "assetSlot": "scene.adventure.sharing_picnic",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "valueTr": "Nezaket & Paylaşma",
+      "recommendedBoboPose": "bobo.proud_clap",
+      "pivot": { "xPercent": 50, "yPercent": 50 },
+      "slots": {
+        "bobo-slot": { "xPercent": 28.1, "yPercent": 77.2, "anchor": "450,695" },
+        "magic-loop-hero-slot": { "xPercent": 71.9, "yPercent": 77.2, "anchor": "1150,695" }
+      },
+      "hotspots": [
+        { "id": "picnic_basket", "xPercent": 50, "yPercent": 69, "wordEn": "picnic basket", "wordTr": "piknik sepeti" },
+        { "id": "picnic_kite", "xPercent": 26, "yPercent": 24, "wordEn": "kite", "wordTr": "uçurtma" },
+        { "id": "picnic_apple_tree", "xPercent": 85, "yPercent": 38, "wordEn": "apple tree", "wordTr": "elma ağacı" },
+        { "id": "picnic_teapot", "xPercent": 61, "yPercent": 78, "wordEn": "warm teapot", "wordTr": "çaydanlık" }
+      ]
+    }
+  ]
+}

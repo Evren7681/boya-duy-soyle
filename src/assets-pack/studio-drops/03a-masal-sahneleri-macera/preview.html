@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paket 03a — Macera & Değer Masal Sahneleri Önizleme</title>
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --card: #FFF8EC;
+      --ink: #3D322C;
+      --muted: #76665C;
+      --border: #EADBC7;
+      --coral: #E07A5F;
+      --sky: #6BA3BE;
+      --honey: #F2CC8F;
+    }
+    body.night {
+      --bg: #272233;
+      --card: #332C42;
+      --ink: #F6F0E6;
+      --muted: #C7BBD6;
+      --border: #4D4463;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 56px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .shell { max-width: 1080px; margin: 0 auto; transition: max-width 0.3s ease; }
+    body.mobile .shell {
+      max-width: 390px;
+      border: 6px solid var(--border);
+      border-radius: 32px;
+      padding: 16px 12px 24px;
+      box-shadow: 0 20px 50px rgba(61, 50, 44, 0.14);
+    }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 16px; border-bottom: 2px solid var(--border); margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 1.3rem; }
+    .sub { margin: 4px 0 0; font-size: 0.86rem; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      border: 2px solid var(--border); background: var(--card); color: var(--ink);
+      padding: 8px 13px; border-radius: 12px; font-weight: 600; font-size: 0.84rem; cursor: pointer;
+    }
+    button:hover { border-color: var(--coral); }
+    button.active { background: var(--coral); border-color: var(--coral); color: #FFFDF7; }
+    .stage {
+      position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden;
+      border: 2px solid var(--border); background: var(--card);
+    }
+    .stage img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .slot-badge {
+      position: absolute; transform: translate(-50%, -50%);
+      padding: 6px 10px; border-radius: 12px; font-size: 0.74rem; font-weight: 800;
+      border: 2px dashed #E07A5F; background: rgba(255, 253, 247, 0.88); color: #3D322C;
+      pointer-events: none;
+    }
+    .slot-badge.hero { border-color: #6BA3BE; }
+    .pin {
+      position: absolute; transform: translate(-50%, -50%);
+      width: 28px; height: 28px; border-radius: 50%; padding: 0;
+      border: 2.5px solid #3D322C; background: rgba(242, 204, 143, 0.95); color: #3D322C;
+      font-size: 0.78rem; font-weight: 800; display: grid; place-items: center;
+      box-shadow: 0 4px 12px rgba(61, 50, 44, 0.22);
+    }
+    .info-bar {
+      margin-top: 12px; padding: 14px 16px; border-radius: 16px;
+      border: 2px solid var(--border); background: var(--card);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .tr-line { font-weight: 700; font-size: 0.95rem; }
+    .en-line { font-size: 0.83rem; color: var(--muted); margin-top: 2px; }
+    .tag { font-size: 0.78rem; font-weight: 700; padding: 5px 10px; border-radius: 10px; background: var(--honey); color: #3D322C; }
+    .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 20px; }
+    .thumb {
+      border: 2px solid var(--border); border-radius: 16px; padding: 10px; background: var(--card);
+      cursor: pointer; text-align: left;
+    }
+    .thumb.active { border-color: var(--coral); }
+    .thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; display: block; margin-bottom: 8px; }
+    .thumb-title { font-weight: 700; font-size: 0.9rem; color: var(--ink); }
+    .thumb-meta { font-size: 0.78rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div>
+        <h1>Paket 03a — Macera & Değer Masal Sahneleri (16:9)</h1>
+        <p class="sub">4 Resimli Kitap Sahnesi · Bobo & Magic Loop Yuvaları · 16 Çift Dilli Hotspot</p>
+      </div>
+      <div class="controls">
+        <button id="btn-slots" type="button" class="active">Slot Yuvaları Açık</button>
+        <button id="btn-theme" type="button">Akşam Sakin Modu</button>
+        <button id="btn-mobile" type="button">Mobil (390px)</button>
+      </div>
+    </header>
+
+    <div class="stage" id="stage">
+      <img id="scene-img" src="svg/scene-forest_clearing.svg" alt="Masal Sahnesi" />
+      <div class="slot-badge" id="slot-bobo">bobo-slot</div>
+      <div class="slot-badge hero" id="slot-hero">magic-loop-hero-slot</div>
+      <div id="pins-layer"></div>
+    </div>
+
+    <div class="info-bar">
+      <div>
+        <div class="tr-line" id="info-tr">Bir altın yıldıza (★) dokunarak çift dilli keşif tepkisini gör!</div>
+        <div class="en-line" id="info-en">Tap any golden hotspot star (★) to preview bilingual discovery copy.</div>
+      </div>
+      <span class="tag" id="info-tag">scene.adventure.forest_clearing</span>
+    </div>
+
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+
+  <script>
+    const SCENES = [
+      {
+        id: 'forest_clearing', file: 'svg/scene-forest_clearing.svg', slot: 'scene.adventure.forest_clearing',
+        tr: 'Güneşli Orman Açıklığı', value: 'Cesaret & Keşif', pose: 'bobo.curious_peek',
+        bobo: [28.8, 76.7], hero: [70.0, 75.0],
+        hotspots: [
+          { x: 14, y: 77, tr: 'Benekli mantarın altından minik bir uğurböceği gülümsedi!', en: 'red mushroom · benekli mantar' },
+          { x: 21, y: 34, tr: 'Cik cik! Mavi kuş ağaçtaki evinden şarkı söyledi!', en: 'birdhouse · kuş evi' },
+          { x: 56, y: 46, tr: 'Lavanta kanatlı kelebek çiçeklerin üstünde döndü!', en: 'butterfly · kelebek' },
+          { x: 86, y: 79, tr: 'Sincap dostun için tatlı bir meşe palamudu buldun!', en: 'golden acorn · meşe palamudu' },
+        ],
+      },
+      {
+        id: 'rainbow_bridge', file: 'svg/scene-rainbow_bridge.svg', slot: 'scene.adventure.rainbow_bridge',
+        tr: 'Gökkuşağı Köprüsü Vadisi', value: 'Yardımlaşma', pose: 'bobo.gentle_help',
+        bobo: [26.9, 75.6], hero: [72.5, 74.2],
+        hotspots: [
+          { x: 50, y: 22, tr: 'Pastel gökkuşağı parıldadı ve tüm vadi ısındı!', en: 'rainbow · gökkuşağı' },
+          { x: 52, y: 79, tr: 'Sarı kâğıt tekne nehirde nazikçe süzüldü!', en: 'paper boat · kâğıt tekne' },
+          { x: 18, y: 22, tr: 'Pamuk bulut hafif bir meltem gönderdi!', en: 'fluffy cloud · pamuk bulut' },
+          { x: 83, y: 53, tr: 'Köprü başındaki bal sarısı fener neşeyle parladı!', en: 'bridge lantern · köprü feneri' },
+        ],
+      },
+      {
+        id: 'lighthouse_cove', file: 'svg/scene-lighthouse_cove.svg', slot: 'scene.adventure.lighthouse_cove',
+        tr: 'Deniz Feneri Koyu', value: 'Merak & Sabır', pose: 'bobo.happy_jump',
+        bobo: [28.1, 78.9], hero: [68.1, 77.2],
+        hotspots: [
+          { x: 84, y: 34, tr: 'Deniz feneri gemilere sıcak bir ışık selamı yolladı!', en: 'lighthouse · deniz feneri' },
+          { x: 48, y: 48, tr: 'Mercan yelkenli dalgaların üstünde neşeyle sallandı!', en: 'sailboat · yelkenli' },
+          { x: 18, y: 82, tr: 'Kumsaldaki mercan deniz yıldızı parıldadı!', en: 'starfish · deniz yıldızı' },
+          { x: 72, y: 84, tr: 'Deniz kabuğunu dinledin: şşş, sakin dalga sesi!', en: 'seashell · deniz kabuğu' },
+        ],
+      },
+      {
+        id: 'sharing_picnic', file: 'svg/scene-sharing_picnic.svg', slot: 'scene.adventure.sharing_picnic',
+        tr: 'Paylaşım Pikniği Çayırı', value: 'Nezaket & Paylaşma', pose: 'bobo.proud_clap',
+        bobo: [28.1, 77.2], hero: [71.9, 77.2],
+        hotspots: [
+          { x: 50, y: 69, tr: 'Piknik sepetinden paylaşmalık taze elmalar çıktı!', en: 'picnic basket · piknik sepeti' },
+          { x: 26, y: 24, tr: 'Renkli uçurtma rüzgârla gökyüzünde dans etti!', en: 'kite · uçurtma' },
+          { x: 85, y: 38, tr: 'Ağaçtaki tatlı elmalar güneşle kızardı!', en: 'apple tree · elma ağacı' },
+          { x: 61, y: 78, tr: 'Ihlamur çaydanlığından mis gibi çiçek kokusu yükseldi!', en: 'warm teapot · çaydanlık' },
+        ],
+      },
+    ];
+
+    const img = document.getElementById('scene-img');
+    const slotBobo = document.getElementById('slot-bobo');
+    const slotHero = document.getElementById('slot-hero');
+    const pinsLayer = document.getElementById('pins-layer');
+    const infoTr = document.getElementById('info-tr');
+    const infoEn = document.getElementById('info-en');
+    const infoTag = document.getElementById('info-tag');
+    const thumbs = document.getElementById('thumbs');
+    let showSlots = true;
+
+    function selectScene(sc) {
+      img.src = sc.file;
+      slotBobo.style.left = sc.bobo[0] + '%';
+      slotBobo.style.top = sc.bobo[1] + '%';
+      slotHero.style.left = sc.hero[0] + '%';
+      slotHero.style.top = sc.hero[1] + '%';
+      slotBobo.style.display = showSlots ? 'block' : 'none';
+      slotHero.style.display = showSlots ? 'block' : 'none';
+      infoTr.textContent = sc.tr + ' (' + sc.value + ') — Bir ★ noktasına dokun!';
+      infoEn.textContent = 'Önerilen Bobo Pozu: ' + sc.pose;
+      infoTag.textContent = sc.slot;
+
+      pinsLayer.innerHTML = '';
+      sc.hotspots.forEach((h) => {
+        const p = document.createElement('button');
+        p.type = 'button';
+        p.className = 'pin';
+        p.style.left = h.x + '%';
+        p.style.top = h.y + '%';
+        p.textContent = '★';
+        p.addEventListener('click', () => {
+          infoTr.textContent = h.tr;
+          infoEn.textContent = h.en;
+        });
+        pinsLayer.appendChild(p);
+      });
+
+      document.querySelectorAll('.thumb').forEach((el) => el.classList.toggle('active', el.dataset.id === sc.id));
+    }
+
+    SCENES.forEach((sc) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'thumb';
+      btn.dataset.id = sc.id;
+      btn.innerHTML =
+        '<img src="' + sc.file + '" alt="' + sc.tr + '" />' +
+        '<div class="thumb-title">' + sc.tr + '</div>' +
+        '<div class="thumb-meta">' + sc.value + ' · ' + sc.pose + '</div>';
+      btn.addEventListener('click', () => selectScene(sc));
+      thumbs.appendChild(btn);
+    });
+
+    document.getElementById('btn-slots').addEventListener('click', (e) => {
+      showSlots = !showSlots;
+      e.currentTarget.classList.toggle('active', showSlots);
+      e.currentTarget.textContent = showSlots ? 'Slot Yuvaları Açık' : 'Slot Yuvaları Gizli';
+      slotBobo.style.display = showSlots ? 'block' : 'none';
+      slotHero.style.display = showSlots ? 'block' : 'none';
+    });
+    document.getElementById('btn-theme').addEventListener('click', (e) => {
+      const n = document.body.classList.toggle('night');
+      e.currentTarget.classList.toggle('active', n);
+    });
+    document.getElementById('btn-mobile').addEventListener('click', (e) => {
+      const m = document.body.classList.toggle('mobile');
+      e.currentTarget.classList.toggle('active', m);
+    });
+
+    selectScene(SCENES[0]);
+  </script>
+</body>
+</html>

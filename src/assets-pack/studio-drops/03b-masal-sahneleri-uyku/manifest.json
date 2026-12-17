@@ -1,0 +1,93 @@
+{
+  "packageId": "03b-masal-sahneleri-uyku",
+  "title": "Paket 03b — Uyku Kitabı Sahneleri (Akşam Sakin Mod)",
+  "version": "1.0.0",
+  "artBibleRef": "../ART_BIBLE.md",
+  "module": "bedtime-scenes.js",
+  "viewBox": "0 0 1600 900",
+  "aspectRatio": "16:9",
+  "breathCycleSeconds": 5.2,
+  "dimStages": ["warm", "dim", "sleep"],
+  "scenes": [
+    {
+      "id": "moon_cloud_bed",
+      "fileName": "svg/bedtime-moon_cloud_bed.svg",
+      "assetSlot": "scene.bedtime.moon_cloud_bed",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "ritualTr": "Sakinleşme & Esneme",
+      "recommendedBoboPose": "bobo.sleepy_yawn",
+      "pivot": { "xPercent": 50, "yPercent": 50 },
+      "slots": {
+        "bobo-slot": { "xPercent": 29.4, "yPercent": 73.3, "anchor": "470,660" },
+        "magic-loop-hero-slot": { "xPercent": 70.0, "yPercent": 72.2, "anchor": "1120,650" }
+      },
+      "hotspots": [
+        { "id": "moon_crescent", "xPercent": 80, "yPercent": 23, "wordEn": "sleepy moon", "wordTr": "uykulu ay dede", "dimmable": true },
+        { "id": "moon_star_pillow", "xPercent": 50, "yPercent": 69, "wordEn": "star pillow", "wordTr": "yıldız yastık" },
+        { "id": "moon_bell_star", "xPercent": 22, "yPercent": 26, "wordEn": "lullaby star", "wordTr": "ninni yıldızı", "dimmable": true },
+        { "id": "moon_blanket_cloud", "xPercent": 52, "yPercent": 83, "wordEn": "soft cloud", "wordTr": "pamuk bulut" }
+      ]
+    },
+    {
+      "id": "lantern_tent",
+      "fileName": "svg/bedtime-lantern_tent.svg",
+      "assetSlot": "scene.bedtime.lantern_tent",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "ritualTr": "Güven & Huzur",
+      "recommendedBoboPose": "bobo.pajama_ready",
+      "pivot": { "xPercent": 50, "yPercent": 50 },
+      "slots": {
+        "bobo-slot": { "xPercent": 28.8, "yPercent": 77.8, "anchor": "460,700" },
+        "magic-loop-hero-slot": { "xPercent": 70.6, "yPercent": 77.2, "anchor": "1130,695" }
+      },
+      "hotspots": [
+        { "id": "tent_lantern", "xPercent": 50, "yPercent": 45, "wordEn": "warm lantern", "wordTr": "sıcak fener", "dimmable": true },
+        { "id": "tent_owl", "xPercent": 18, "yPercent": 39, "wordEn": "sleepy owl", "wordTr": "uykulu baykuş" },
+        { "id": "tent_constellation", "xPercent": 76, "yPercent": 22, "wordEn": "twinkle stars", "wordTr": "uyku yıldızları" },
+        { "id": "tent_mug", "xPercent": 60, "yPercent": 79, "wordEn": "warm milk", "wordTr": "ılık süt" }
+      ]
+    },
+    {
+      "id": "starry_window",
+      "fileName": "svg/bedtime-starry_window.svg",
+      "assetSlot": "scene.bedtime.starry_window",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "ritualTr": "İyi Geceler Ritüeli",
+      "recommendedBoboPose": "bobo.sleeping_blanket",
+      "pivot": { "xPercent": 50, "yPercent": 50 },
+      "slots": {
+        "bobo-slot": { "xPercent": 28.8, "yPercent": 78.3, "anchor": "460,705" },
+        "magic-loop-hero-slot": { "xPercent": 70.0, "yPercent": 77.8, "anchor": "1120,700" }
+      },
+      "hotspots": [
+        { "id": "room_lamp", "xPercent": 18, "yPercent": 61, "wordEn": "night lamp", "wordTr": "gece lambası", "dimmable": true },
+        { "id": "room_window_moon", "xPercent": 50, "yPercent": 33, "wordEn": "night window", "wordTr": "yıldızlı pencere" },
+        { "id": "room_book", "xPercent": 83, "yPercent": 65, "wordEn": "storybook", "wordTr": "masal kitabı" },
+        { "id": "room_mobile", "xPercent": 76, "yPercent": 22, "wordEn": "star mobile", "wordTr": "yıldız dönence" }
+      ]
+    },
+    {
+      "id": "firefly_meadow",
+      "fileName": "svg/bedtime-firefly_meadow.svg",
+      "assetSlot": "scene.bedtime.firefly_meadow",
+      "aspectRatio": "16:9",
+      "ageMode": "all",
+      "ritualTr": "Tatlı Rüyalar",
+      "recommendedBoboPose": "bobo.breathing_calm",
+      "pivot": { "xPercent": 50, "yPercent": 50 },
+      "slots": {
+        "bobo-slot": { "xPercent": 29.4, "yPercent": 77.2, "anchor": "470,695" },
+        "magic-loop-hero-slot": { "xPercent": 70.0, "yPercent": 76.7, "anchor": "1120,690" }
+      },
+      "hotspots": [
+        { "id": "meadow_firefly", "xPercent": 50, "yPercent": 52, "wordEn": "firefly", "wordTr": "ateşböceği", "dimmable": true },
+        { "id": "meadow_flower", "xPercent": 19, "yPercent": 76, "wordEn": "sleeping flower", "wordTr": "uyuyan çiçek" },
+        { "id": "meadow_moon_pond", "xPercent": 56, "yPercent": 79, "wordEn": "moon pond", "wordTr": "ay göleti" },
+        { "id": "meadow_star_jar", "xPercent": 84, "yPercent": 71, "wordEn": "lantern jar", "wordTr": "ışık kavanozu", "dimmable": true }
+      ]
+    }
+  ]
+}

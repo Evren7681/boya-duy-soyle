@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" data-season-overlay="spring_blossoms" role="img" aria-label="Bahar Çiçek Yağmuru">
+    <defs>
+      <filter id="sn07_spring_blossoms_paper" x="-2%" y="-2%" width="104%" height="104%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="n"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.035 0" in="n" result="sn"/>
+        <feComposite in="sn" in2="SourceGraphic" operator="atop" result="t"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+      </filter>
+    </defs>
+    <style>
+        .sn07_spring_blossoms_fall{animation:sn07_spring_blossoms_kf 5.4s ease-in-out infinite}
+        .sn07_spring_blossoms_float{animation:sn07_spring_blossoms_kfl 4.6s ease-in-out infinite}
+        .sn07_spring_blossoms_sway{transform-origin:center top;animation:sn07_spring_blossoms_ks 4.2s ease-in-out infinite}
+        @keyframes sn07_spring_blossoms_kf{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(16px) translateX(10px)}}
+        @keyframes sn07_spring_blossoms_kfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+        @keyframes sn07_spring_blossoms_ks{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+        @media(prefers-reduced-motion:reduce){.sn07_spring_blossoms_fall,.sn07_spring_blossoms_float,.sn07_spring_blossoms_sway{animation:none!important}}
+      </style>
+    <g filter="url(#sn07_spring_blossoms_paper)">
+      
+        <g data-season-particles="petals" class="sn07_spring_blossoms_fall">
+          <path d="M160 140 C150 128 172 126 174 140 C170 150 154 150 160 140 Z"
+              fill="#F2B8C6" stroke="#3D322C" stroke-width="2" opacity="0.9"/><path d="M340 210 C330 198 352 196 354 210 C350 220 334 220 340 210 Z"
+              fill="#FFFDF7" stroke="#3D322C" stroke-width="2" opacity="0.9"/><path d="M540 120 C530 108 552 106 554 120 C550 130 534 130 540 120 Z"
+              fill="#F2B8C6" stroke="#3D322C" stroke-width="2" opacity="0.9"/><path d="M780 190 C770 178 792 176 794 190 C790 200 774 200 780 190 Z"
+              fill="#FFFDF7" stroke="#3D322C" stroke-width="2" opacity="0.9"/><path d="M1020 130 C1010 118 1032 116 1034 130 C1030 140 1014 140 1020 130 Z"
+              fill="#F2B8C6" stroke="#3D322C" stroke-width="2" opacity="0.9"/><path d="M1260 220 C1250 208 1272 206 1274 220 C1270 230 1254 230 1260 220 Z"
+              fill="#FFFDF7" stroke="#3D322C" stroke-width="2" opacity="0.9"/><path d="M1460 150 C1450 138 1472 136 1474 150 C1470 160 1454 160 1460 150 Z"
+              fill="#F2B8C6" stroke="#3D322C" stroke-width="2" opacity="0.9"/><path d="M440 340 C430 328 452 326 454 340 C450 350 434 350 440 340 Z"
+              fill="#FFFDF7" stroke="#3D322C" stroke-width="2" opacity="0.9"/><path d="M920 310 C910 298 932 296 934 310 C930 320 914 320 920 310 Z"
+              fill="#F2B8C6" stroke="#3D322C" stroke-width="2" opacity="0.9"/><path d="M1340 360 C1330 348 1352 346 1354 360 C1350 370 1334 370 1340 360 Z"
+              fill="#FFFDF7" stroke="#3D322C" stroke-width="2" opacity="0.9"/>
+        </g>
+        <!-- Spring Daisy Cluster Hotspot -->
+        <g transform="translate(544, 562)" data-season-hotspot="season_spring_daisy" class="sn07_spring_blossoms_sway">
+          <circle cx="-22" cy="10" r="12" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.6"/>
+          <circle cx="-22" cy="10" r="5" fill="#F2CC8F"/>
+          <circle cx="8" cy="0" r="15" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.8"/>
+          <circle cx="8" cy="0" r="6" fill="#F2CC8F"/>
+          <circle cx="34" cy="14" r="11" fill="#F2B8C6" stroke="#3D322C" stroke-width="2.4"/>
+          <circle cx="34" cy="14" r="4.5" fill="#FFFDF7"/>
+        </g>
+      
+    </g>
+  </svg>

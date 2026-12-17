@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-130 -140 260 240" data-town-stop-card="paint_studio" role="img" aria-label="Boya Atölyesi">
+    <defs>
+      <linearGradient id="stop02_paint_studio_coral" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#EB8E74"/><stop offset="100%" stop-color="#D4694D"/></linearGradient>
+      <linearGradient id="stop02_paint_studio_sage" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#96C5AE"/><stop offset="100%" stop-color="#6F9F87"/></linearGradient>
+      <linearGradient id="stop02_paint_studio_roof_sky" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#89BCD4"/><stop offset="100%" stop-color="#5B92AD"/></linearGradient>
+      <linearGradient id="stop02_paint_studio_lavender" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#CBB8E8"/><stop offset="100%" stop-color="#A68DC9"/></linearGradient>
+      <filter id="stop02_paint_studio_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="n"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.035 0" in="n" result="sn"/>
+        <feComposite in="sn" in2="SourceGraphic" operator="atop" result="t"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+      </filter>
+    </defs>
+    <style>
+        .stop02_paint_studio_sway{transform-origin:center bottom;animation:stop02_paint_studio_ks 4.6s ease-in-out infinite}
+        .stop02_paint_studio_lantern{transform-origin:0 0;animation:stop02_paint_studio_kl 3.8s ease-in-out infinite}
+        .stop02_paint_studio_spin{animation:stop02_paint_studio_ksp 7s linear infinite}
+        .stop02_paint_studio_twinkle{animation:stop02_paint_studio_kt 3.4s ease-in-out infinite}
+        .stop02_paint_studio_puff{animation:stop02_paint_studio_kp 4.4s ease-in-out infinite}
+        @keyframes stop02_paint_studio_ks{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+        @keyframes stop02_paint_studio_kl{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+        @keyframes stop02_paint_studio_ksp{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        @keyframes stop02_paint_studio_kt{0%,100%{opacity:.55}50%{opacity:1}}
+        @keyframes stop02_paint_studio_kp{0%,100%{transform:translateY(0) scale(1);opacity:.9}50%{transform:translateY(-10px) scale(1.06);opacity:.65}}
+        @media(prefers-reduced-motion:reduce){.stop02_paint_studio_sway,.stop02_paint_studio_lantern,.stop02_paint_studio_spin,.stop02_paint_studio_twinkle,.stop02_paint_studio_puff{animation:none!important}}
+      </style>
+    <g filter="url(#stop02_paint_studio_paper)">
+      <ellipse cx="0" cy="64" rx="92" ry="18" fill="#81B29A" opacity="0.28"/>
+      <g data-town-stop="paint_studio">
+        
+        <!-- Cozy terracotta-roofed artist studio -->
+        <path d="M-78 44 L-72 -18 L72 -18 L78 44 C78 52 70 56 60 56 L-60 56 C-70 56 -78 52 -78 44 Z"
+          fill="#FFF8EA" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M-92 -12 C-66 -58 66 -58 92 -12 C94 -4 84 0 74 -4 L-74 -4 C-84 0 -94 -4 -92 -12 Z"
+          fill="url(#stop02_paint_studio_coral)" stroke="#3D322C" stroke-width="4.8" stroke-linejoin="round"/>
+        <!-- Arched wooden door & sunny window -->
+        <path d="M-16 56 L-16 14 C-16 -2 16 -2 16 14 L16 56 Z" fill="#C98A54" stroke="#3D322C" stroke-width="4"/>
+        <circle cx="-46" cy="16" r="15" fill="#DDF0F8" stroke="#3D322C" stroke-width="3.8"/>
+        <circle cx="46" cy="16" r="15" fill="#DDF0F8" stroke="#3D322C" stroke-width="3.8"/>
+        <!-- Palette roof sign + gently swaying brush micro-life -->
+        <g transform="translate(0, -48)" class="stop02_paint_studio_sway">
+          <path d="M-26 2 C-30 -16 8 -26 26 -10 C34 -2 24 14 6 12 C-2 10 -4 18 -14 16 C-24 14 -24 8 -26 2 Z"
+            fill="#F2CC8F" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round"/>
+          <circle cx="-12" cy="-6" r="4.5" fill="#E07A5F"/>
+          <circle cx="2" cy="-11" r="4.5" fill="#6BA3BE"/>
+          <circle cx="15" cy="-4" r="4.5" fill="#81B29A"/>
+          <circle cx="6" cy="4" r="4" fill="#B8A1D9"/>
+        </g>
+      </g>
+    </g>
+  </svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" data-friend-id="toto_turtle" data-friend-pose="happy" role="img" aria-label="Neşeli Kaplumbağa Toto — happy">
+    <defs>
+      <linearGradient id="fr08_toto_turtle_happy_quill" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#C98A54"/><stop offset="100%" stop-color="#9A623C"/></linearGradient>
+      <linearGradient id="fr08_toto_turtle_happy_owl" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#C8B6E6"/><stop offset="100%" stop-color="#9E86C4"/></linearGradient>
+      <linearGradient id="fr08_toto_turtle_happy_shell" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#81B29A"/><stop offset="100%" stop-color="#5E8E78"/></linearGradient>
+      <filter id="fr08_toto_turtle_happy_paper" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="n"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.035 0" in="n" result="sn"/>
+        <feComposite in="sn" in2="SourceGraphic" operator="atop" result="t"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+      </filter>
+    </defs>
+    <style>
+        .fr08_toto_turtle_happy_breath{transform-origin:200px 344px;animation:fr08_toto_turtle_happy_kb 4.4s ease-in-out infinite}
+        @keyframes fr08_toto_turtle_happy_kb{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.022)}}
+        @media(prefers-reduced-motion:reduce){.fr08_toto_turtle_happy_breath{animation:none!important}}
+      </style>
+    <g filter="url(#fr08_toto_turtle_happy_paper)">
+      <ellipse cx="200" cy="352" rx="92" ry="16" fill="#3D322C" opacity="0.14"/>
+      <g class="fr08_toto_turtle_happy_breath">
+        <g transform="translate(0, -14)">
+        <!-- Cozy storybook patterned shell behind body -->
+        <path d="M110 264 C104 166 296 166 290 264 C284 316 116 316 110 264 Z"
+          fill="url(#fr08_toto_turtle_happy_shell)" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M150 228 Q200 202 250 228 M136 270 Q200 250 264 270" fill="none" stroke="#F2CC8F" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+        <!-- Friendly round sage head & warm cream tummy -->
+        <ellipse cx="200" cy="274" rx="64" ry="52" fill="#FFF4E0" stroke="#3D322C" stroke-width="4.2"/>
+        <circle cx="200" cy="168" r="54" fill="#96C5AE" stroke="#3D322C" stroke-width="4.8"/>
+        <ellipse cx="164" cy="182" rx="12" ry="7" fill="#EE9A82" opacity="0.45"/>
+        <ellipse cx="236" cy="182" rx="12" ry="7" fill="#EE9A82" opacity="0.45"/>
+        
+    <g>
+      <circle cx="178" cy="166" r="11" fill="#4A3528"/>
+      <circle cx="174.5" cy="162.5" r="3.8" fill="#FFFDF7"/>
+      <circle cx="181.5" cy="169" r="1.8" fill="#FFFDF7"/>
+      <circle cx="222" cy="166" r="11" fill="#4A3528"/>
+      <circle cx="218.5" cy="162.5" r="3.8" fill="#FFFDF7"/>
+      <circle cx="225.5" cy="169" r="1.8" fill="#FFFDF7"/>
+    </g>
+    <path d="M186 188 Q200 206 214 188 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+  
+        <!-- Arms & Sturdy Feet -->
+        <ellipse cx="136" cy="264" rx="22" ry="14" transform="rotate(-26 146 246)" fill="#96C5AE" stroke="#3D322C" stroke-width="4"/>
+        <ellipse cx="264" cy="264" rx="22" ry="14" fill="#96C5AE" stroke="#3D322C" stroke-width="4"/>
+        <ellipse cx="166" cy="340" rx="24" ry="13" fill="#81B29A" stroke="#3D322C" stroke-width="4"/>
+        <ellipse cx="234" cy="340" rx="24" ry="13" fill="#81B29A" stroke="#3D322C" stroke-width="4"/>
+      </g>
+        <!-- Compatible Anchor Slots for Paket 01/04 Accessories -->
+        <g data-slot="outfit" data-anchor="200,260"/>
+        <g data-slot="neck" data-anchor="200,218"/>
+        <g data-slot="head" data-anchor="200,126"/>
+        <g data-slot="hand" data-anchor="138,252"/>
+      </g>
+    </g>
+  </svg>

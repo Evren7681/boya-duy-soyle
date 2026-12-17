@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paket 07 — Mevsimsel Kasaba &amp; Özel Günler Önizleme</title>
+  <style>
+    :root { --bg:#FFFDF7; --card:#FFF8EC; --ink:#3D322C; --muted:#76665C; --border:#EADBC7; --coral:#E07A5F; }
+    body.night { --bg:#272233; --card:#332C42; --ink:#F6F0E6; --muted:#C7BBD6; --border:#4D4463; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px 16px 56px; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); }
+    .shell { max-width:1100px; margin:0 auto; }
+    body.mobile .shell { max-width:390px; border:6px solid var(--border); border-radius:32px; padding:16px 12px 24px; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-bottom:14px; border-bottom:2px solid var(--border); margin-bottom:16px; }
+    h1 { margin:0; font-size:1.3rem; }
+    .sub { margin:4px 0 0; font-size:0.86rem; color:var(--muted); }
+    .controls { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    button { border:2px solid var(--border); background:var(--card); color:var(--ink); padding:8px 13px; border-radius:12px; font-weight:600; font-size:0.82rem; cursor:pointer; }
+    button.active { background:var(--coral); border-color:var(--coral); color:#FFFDF7; }
+    .stage { position:relative; aspect-ratio:20/9; border-radius:22px; overflow:hidden; border:2px solid var(--border); background:var(--card); }
+    .stage img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div>
+        <h1>Paket 07 — Mevsimsel Kasaba &amp; Özel Günler</h1>
+        <p class="sub">Paket 02 Yaşayan Kasaba Haritası Üstüne Tam Oturan 5 Şeffaf Mevsim/Şenlik Katmanı</p>
+      </div>
+      <div class="controls" style="margin:0;">
+        <button id="btn-theme" type="button">Gece Kasabası</button>
+        <button id="btn-mobile" type="button">Mobil (390px)</button>
+      </div>
+    </header>
+    <div class="controls" id="tabs">
+      <button type="button" data-s="svg/season-spring_blossoms.svg" class="active">Bahar Çiçekleri</button>
+      <button type="button" data-s="svg/season-summer_festival.svg">Yaz Şenliği</button>
+      <button type="button" data-s="svg/season-autumn_leaves.svg">Sonbahar Yaprakları</button>
+      <button type="button" data-s="svg/season-winter_lanterns.svg">Kış Kar &amp; Fenerler</button>
+      <button type="button" data-s="svg/season-celebration_23_nisan.svg">Çocuk Şenliği Balonları</button>
+    </div>
+    <div class="stage">
+      <img id="base-map" src="../02-yasayan-kasaba-haritasi/svg/town-day.svg" alt="Yaşayan Kasaba" />
+      <img id="overlay-img" src="svg/season-spring_blossoms.svg" alt="Mevsim Katmanı" />
+    </div>
+  </div>
+  <script>
+    const baseMap = document.getElementById('base-map');
+    const ov = document.getElementById('overlay-img');
+    document.getElementById('tabs').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-s]');
+      if (!b) return;
+      document.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('active', x === b));
+      ov.src = b.dataset.s;
+    });
+    document.getElementById('btn-theme').addEventListener('click', (e) => {
+      const n = document.body.classList.toggle('night');
+      e.currentTarget.classList.toggle('active', n);
+      baseMap.src = n ? '../02-yasayan-kasaba-haritasi/svg/town-night.svg' : '../02-yasayan-kasaba-haritasi/svg/town-day.svg';
+    });
+    document.getElementById('btn-mobile').addEventListener('click', (e) => e.currentTarget.classList.toggle('active', document.body.classList.toggle('mobile')));
+  </script>
+</body>
+</html>

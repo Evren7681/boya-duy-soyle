@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paket 06 — Duygu Araçları, İyilik Ağacı &amp; Hatıra Çerçeveleri</title>
+  <style>
+    :root { --bg:#FFFDF7; --card:#FFF8EC; --ink:#3D322C; --muted:#76665C; --border:#EADBC7; --sage:#81B29A; --coral:#E07A5F; }
+    body.night { --bg:#272233; --card:#332C42; --ink:#F6F0E6; --muted:#C7BBD6; --border:#4D4463; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px 16px 56px; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); }
+    .shell { max-width:1100px; margin:0 auto; }
+    body.mobile .shell { max-width:390px; border:6px solid var(--border); border-radius:32px; padding:16px 12px 24px; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-bottom:14px; border-bottom:2px solid var(--border); margin-bottom:20px; }
+    h1 { margin:0; font-size:1.3rem; }
+    .sub { margin:4px 0 0; font-size:0.86rem; color:var(--muted); }
+    .controls { display:flex; flex-wrap:wrap; gap:8px; }
+    button { border:2px solid var(--border); background:var(--card); color:var(--ink); padding:8px 13px; border-radius:12px; font-weight:600; font-size:0.82rem; cursor:pointer; }
+    button.active { background:var(--sage); border-color:var(--sage); color:#FFFDF7; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin-bottom:22px; }
+    .grid-5 { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:12px; margin-bottom:24px; }
+    .card { border:2px solid var(--border); border-radius:18px; background:var(--card); padding:14px; }
+    .card img { width:100%; height:auto; display:block; border-radius:12px; }
+    .orn img { height:88px; object-fit:contain; }
+    .t { font-weight:700; font-size:0.9rem; margin-top:8px; }
+    .s { font-family:ui-monospace,monospace; font-size:0.74rem; color:var(--coral); }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div>
+        <h1>Paket 06 — İyilik Ağacı, Nefes Balonu &amp; Hatıra Çerçeveleri</h1>
+        <p class="sub">10 Bağımsız SVG · 4 Evreli Büyüyen Ağaç · 5.2sn Nefes Balonu · Kartpostal &amp; Haftalık Hatıra</p>
+      </div>
+      <div class="controls">
+        <button id="btn-theme" type="button">Akşam Sakin Modu</button>
+        <button id="btn-mobile" type="button">Mobil (390px)</button>
+      </div>
+    </header>
+
+    <div class="grid-2">
+      <article class="card"><img src="svg/kindness-tree-sapling.svg" alt="Fidan Evresi" /><div class="t">İyilik Ağacı — Evre 1 (Fidan)</div><div class="s">tree.scene.sapling</div></article>
+      <article class="card"><img src="svg/kindness-tree-radiant.svg" alt="Çiçekli Evre" /><div class="t">İyilik Ağacı — Evre 4 (Tam Çiçekli)</div><div class="s">tree.scene.radiant</div></article>
+      <article class="card"><img src="svg/breath-balloon-scene.svg" alt="Nefes Balonu" /><div class="t">Nefes Balonu Sahnesi (5.2sn)</div><div class="s">calm.breath_balloon</div></article>
+    </div>
+
+    <h2 style="margin:0 0 10px;font-size:1.05rem;">5 Büyüyen İyilik Ağacı Öğesi</h2>
+    <div class="grid-5">
+      <article class="card orn"><img src="svg/tree-leaf.svg" alt="Yaprak" /><div class="t">İyilik Yaprağı</div></article>
+      <article class="card orn"><img src="svg/tree-flower.svg" alt="Çiçek" /><div class="t">Paylaşma Çiçeği</div></article>
+      <article class="card orn"><img src="svg/tree-fruit.svg" alt="Meyve" /><div class="t">Cesaret Meyvesi</div></article>
+      <article class="card orn"><img src="svg/tree-bird.svg" alt="Kuş" /><div class="t">Neşe Kuşu</div></article>
+      <article class="card orn"><img src="svg/tree-calm_drop.svg" alt="Huzur Damlası" /><div class="t">Huzur Damlası</div></article>
+    </div>
+
+    <h2 style="margin:0 0 10px;font-size:1.05rem;">Ebeveyn Kartpostalı &amp; Haftalık Hatıra Çerçeveleri</h2>
+    <div class="grid-2">
+      <article class="card"><img src="svg/frame-parent-postcard.svg" alt="Ebeveyn Kartpostalı" /><div class="t">Ebeveyn Kartpostalı (1080×720)</div><div class="s">keepsake.frame.parent_postcard</div></article>
+      <article class="card"><img src="svg/frame-weekly-keepsake.svg" alt="Haftalık Hatıra" /><div class="t">Haftalık 4 Eserlik Hatıra (1080×1080)</div><div class="s">keepsake.frame.weekly_gallery</div></article>
+    </div>
+  </div>
+  <script>
+    document.getElementById('btn-theme').addEventListener('click', (e) => e.currentTarget.classList.toggle('active', document.body.classList.toggle('night')));
+    document.getElementById('btn-mobile').addEventListener('click', (e) => e.currentTarget.classList.toggle('active', document.body.classList.toggle('mobile')));
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" data-breath-balloon="true" data-breath-phase="inhale" role="img" aria-label="Nefes Balonu Sahnesi">
+    <defs>
+      <linearGradient id="br06_inhale_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#B8A1D9" stop-opacity="0.45"/>
+        <stop offset="55%" stop-color="#DDF0F8"/>
+        <stop offset="100%" stop-color="#FFFDF7"/>
+      </linearGradient>
+      <radialGradient id="br06_inhale_aura" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#F2CC8F" stop-opacity="0.52"/>
+        <stop offset="100%" stop-color="#F2CC8F" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="br06_inhale_paper" x="-3%" y="-3%" width="106%" height="106%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="n"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.035 0" in="n" result="sn"/>
+        <feComposite in="sn" in2="SourceGraphic" operator="atop" result="t"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+      </filter>
+    </defs>
+    <style>
+        .br06_inhale_breath{transform-origin:300px 260px;animation:br06_inhale_kb 5.2s ease-in-out infinite}
+        @keyframes br06_inhale_kb{0%,100%{transform:translateY(8px) scale(.94)}50%{transform:translateY(-14px) scale(1.06)}}
+        @media(prefers-reduced-motion:reduce){.br06_inhale_breath{animation:none!important}}
+      </style>
+    <g filter="url(#br06_inhale_paper)">
+      <rect width="600" height="600" rx="36" fill="url(#br06_inhale_sky)"/>
+      <!-- Soft drifting clouds -->
+      <path d="M56 164 C42 164 38 148 50 140 C58 122 86 118 104 130 C120 116 154 122 162 142 C176 144 178 164 162 164 Z" fill="#FFFDF7" opacity="0.9"/>
+      <path d="M430 434 C416 434 412 418 424 410 C432 392 460 388 478 400 C494 386 528 392 536 412 C550 414 552 434 536 434 Z" fill="#FFFDF7" opacity="0.9"/>
+      <!-- Breathing Hot-Air Balloon -->
+      <g class="br06_inhale_breath" transform="translate(300,260) scale(1) translate(-300,-260)">
+        <circle cx="300" cy="240" r="196" fill="url(#br06_inhale_aura)"/>
+        <path d="M300 94 C392 94 446 166 432 250 C420 318 366 364 334 388 L266 388 C234 364 180 318 168 250 C154 166 208 94 300 94 Z"
+          fill="#E07A5F" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M300 94 C346 106 368 176 356 260 C348 318 326 364 316 388 L284 388 C274 364 252 318 244 260 C232 176 254 106 300 94 Z"
+          fill="#F2CC8F" stroke="#3D322C" stroke-width="4"/>
+        <path d="M276 388 L272 444 M324 388 L328 444" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+        <!-- Bobo Basket Slot -->
+        <g data-slot="bobo-basket-slot" data-anchor="300,446">
+          <path d="M258 444 L342 444 L334 504 C312 512 288 512 266 504 Z" fill="#C98A54" stroke="#3D322C" stroke-width="4.6" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </g>
+  </svg>

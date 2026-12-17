@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" data-vehicle-id="monster_truck" data-wash-stage="muddy" role="img" aria-label="Pastel Canavar Kamyon">
+    <defs>
+      <filter id="gr05_monster_truck_paper" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="n"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.035 0" in="n" result="sn"/>
+        <feComposite in="sn" in2="SourceGraphic" operator="atop" result="t"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+      </filter>
+    </defs>
+    <style>
+        .gr05_monster_truck_spin{animation:gr05_monster_truck_ksp 3.2s linear infinite}
+        .gr05_monster_truck_float{animation:gr05_monster_truck_kf 3.6s ease-in-out infinite}
+        .gr05_monster_truck_pulse{animation:gr05_monster_truck_kp 2.8s ease-in-out infinite}
+        @keyframes gr05_monster_truck_ksp{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        @keyframes gr05_monster_truck_kf{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+        @keyframes gr05_monster_truck_kp{0%,100%{opacity:.65;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+        @media(prefers-reduced-motion:reduce){.gr05_monster_truck_spin,.gr05_monster_truck_float,.gr05_monster_truck_pulse{animation:none!important}}
+      </style>
+    <g filter="url(#gr05_monster_truck_paper)">
+      <ellipse cx="264" cy="306" rx="184" ry="18" fill="#3D322C" opacity="0.12"/>
+      <g transform="translate(260, 88)" data-part="addon" data-addon="flag">
+    <path d="M0 8 L0 -46" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M0 -44 C22 -52 38 -32 54 -40 L50 -16 C34 -8 18 -26 0 -18 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.6" stroke-linejoin="round"/>
+  </g>
+      <g data-paint-region="body">
+        <path d="M90 218 L96 156 C100 138 116 130 144 130 L176 130 L198 92 C210 82 296 82 316 94 L350 132 L416 142 C438 148 448 168 448 218 Z"
+          fill="#81B29A" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M208 102 L306 102 L332 138 L194 138 Z" fill="#DDF0F8" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M116 184 L424 184" stroke="#E07A5F" stroke-width="14" stroke-linecap="round"/>
+      </g>
+      <g data-mud-layer="true">
+      <g data-mud-spot="1" transform="translate(152, 206)">
+          <ellipse cx="0" cy="0" rx="26" ry="16" fill="#8C6245" opacity="0.88" stroke="#3D322C" stroke-width="2.6"/>
+          <circle cx="16.900000000000002" cy="-8.8" r="6" fill="#8C6245" opacity="0.82"/>
+        </g><g data-mud-spot="2" transform="translate(232, 184)">
+          <ellipse cx="0" cy="0" rx="30" ry="18" fill="#8C6245" opacity="0.88" stroke="#3D322C" stroke-width="2.6"/>
+          <circle cx="19.5" cy="-9.9" r="6" fill="#8C6245" opacity="0.82"/>
+        </g><g data-mud-spot="3" transform="translate(308, 214)">
+          <ellipse cx="0" cy="0" rx="28" ry="16" fill="#8C6245" opacity="0.88" stroke="#3D322C" stroke-width="2.6"/>
+          <circle cx="18.2" cy="-8.8" r="6" fill="#8C6245" opacity="0.82"/>
+        </g><g data-mud-spot="4" transform="translate(386, 198)">
+          <ellipse cx="0" cy="0" rx="24" ry="15" fill="#8C6245" opacity="0.88" stroke="#3D322C" stroke-width="2.6"/>
+          <circle cx="15.600000000000001" cy="-8.25" r="6" fill="#8C6245" opacity="0.82"/>
+        </g><g data-mud-spot="5" transform="translate(266, 234)">
+          <ellipse cx="0" cy="0" rx="22" ry="13" fill="#8C6245" opacity="0.88" stroke="#3D322C" stroke-width="2.6"/>
+          <circle cx="14.3" cy="-7.15" r="6" fill="#8C6245" opacity="0.82"/>
+        </g>
+    </g>
+      <g transform="translate(146, 252)" data-part="wheel" data-wheel-style="monster">
+    <g class="gr05_monster_truck_spin">
+      <rect x="-7" y="-60" width="14" height="12" rx="4" transform="rotate(0)" fill="#574B44" stroke="#3D322C" stroke-width="2.4"/><rect x="-7" y="-60" width="14" height="12" rx="4" transform="rotate(45)" fill="#574B44" stroke="#3D322C" stroke-width="2.4"/><rect x="-7" y="-60" width="14" height="12" rx="4" transform="rotate(90)" fill="#574B44" stroke="#3D322C" stroke-width="2.4"/><rect x="-7" y="-60" width="14" height="12" rx="4" transform="rotate(135)" fill="#574B44" stroke="#3D322C" stroke-width="2.4"/><rect x="-7" y="-60" width="14" height="12" rx="4" transform="rotate(180)" fill="#574B44" stroke="#3D322C" stroke-width="2.4"/><rect x="-7" y="-60" width="14" height="12" rx="4" transform="rotate(225)" fill="#574B44" stroke="#3D322C" stroke-width="2.4"/><rect x="-7" y="-60" width="14" height="12" rx="4" transform="rotate(270)" fill="#574B44" stroke="#3D322C" stroke-width="2.4"/><rect x="-7" y="-60" width="14" height="12" rx="4" transform="rotate(315)" fill="#574B44" stroke="#3D322C" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="54" fill="#5E524B" stroke="#3D322C" stroke-width="4.6"/>
+      <circle cx="0" cy="0" r="24" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.6"/>
+       <circle cx="0" cy="0" r="8" fill="#E07A5F" stroke="#3D322C" stroke-width="2.6"/>
+    </g>
+  </g>
+      <g transform="translate(374, 252)" data-part="wheel" data-wheel-style="monster">
+    <g class="gr05_monster_truck_spin">
+      <rect x="-7" y="-60" width="14" height="12" rx="4" transform="rotate(0)" fill="#574B44" stroke="#3D322C" stroke-width="2.4"/><rect x="-7" y="-60" width="14" height="12" rx="4" transform="rotate(45)" fill="#574B44" stroke="#3D322C" stroke-width="2.4"/><rect x="-7" y="-60" width="14" height="12" rx="4" transform="rotate(90)" fill="#574B44" stroke="#3D322C" stroke-width="2.4"/><rect x="-7" y="-60" width="14" height="12" rx="4" transform="rotate(135)" fill="#574B44" stroke="#3D322C" stroke-width="2.4"/><rect x="-7" y="-60" width="14" height="12" rx="4" transform="rotate(180)" fill="#574B44" stroke="#3D322C" stroke-width="2.4"/><rect x="-7" y="-60" width="14" height="12" rx="4" transform="rotate(225)" fill="#574B44" stroke="#3D322C" stroke-width="2.4"/><rect x="-7" y="-60" width="14" height="12" rx="4" transform="rotate(270)" fill="#574B44" stroke="#3D322C" stroke-width="2.4"/><rect x="-7" y="-60" width="14" height="12" rx="4" transform="rotate(315)" fill="#574B44" stroke="#3D322C" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="54" fill="#5E524B" stroke="#3D322C" stroke-width="4.6"/>
+      <circle cx="0" cy="0" r="24" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.6"/>
+       <circle cx="0" cy="0" r="8" fill="#E07A5F" stroke="#3D322C" stroke-width="2.6"/>
+    </g>
+  </g>
+    </g>
+  </svg>

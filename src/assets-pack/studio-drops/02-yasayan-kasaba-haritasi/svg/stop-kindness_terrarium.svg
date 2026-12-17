@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-130 -140 260 240" data-town-stop-card="kindness_terrarium" role="img" aria-label="İyilik Bahçesi & Teraryum">
+    <defs>
+      <linearGradient id="stop02_kindness_terrarium_coral" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#EB8E74"/><stop offset="100%" stop-color="#D4694D"/></linearGradient>
+      <linearGradient id="stop02_kindness_terrarium_sage" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#96C5AE"/><stop offset="100%" stop-color="#6F9F87"/></linearGradient>
+      <linearGradient id="stop02_kindness_terrarium_roof_sky" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#89BCD4"/><stop offset="100%" stop-color="#5B92AD"/></linearGradient>
+      <linearGradient id="stop02_kindness_terrarium_lavender" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#CBB8E8"/><stop offset="100%" stop-color="#A68DC9"/></linearGradient>
+      <filter id="stop02_kindness_terrarium_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="n"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.035 0" in="n" result="sn"/>
+        <feComposite in="sn" in2="SourceGraphic" operator="atop" result="t"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+      </filter>
+    </defs>
+    <style>
+        .stop02_kindness_terrarium_sway{transform-origin:center bottom;animation:stop02_kindness_terrarium_ks 4.6s ease-in-out infinite}
+        .stop02_kindness_terrarium_lantern{transform-origin:0 0;animation:stop02_kindness_terrarium_kl 3.8s ease-in-out infinite}
+        .stop02_kindness_terrarium_spin{animation:stop02_kindness_terrarium_ksp 7s linear infinite}
+        .stop02_kindness_terrarium_twinkle{animation:stop02_kindness_terrarium_kt 3.4s ease-in-out infinite}
+        .stop02_kindness_terrarium_puff{animation:stop02_kindness_terrarium_kp 4.4s ease-in-out infinite}
+        @keyframes stop02_kindness_terrarium_ks{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+        @keyframes stop02_kindness_terrarium_kl{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+        @keyframes stop02_kindness_terrarium_ksp{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        @keyframes stop02_kindness_terrarium_kt{0%,100%{opacity:.55}50%{opacity:1}}
+        @keyframes stop02_kindness_terrarium_kp{0%,100%{transform:translateY(0) scale(1);opacity:.9}50%{transform:translateY(-10px) scale(1.06);opacity:.65}}
+        @media(prefers-reduced-motion:reduce){.stop02_kindness_terrarium_sway,.stop02_kindness_terrarium_lantern,.stop02_kindness_terrarium_spin,.stop02_kindness_terrarium_twinkle,.stop02_kindness_terrarium_puff{animation:none!important}}
+      </style>
+    <g filter="url(#stop02_kindness_terrarium_paper)">
+      <ellipse cx="0" cy="64" rx="92" ry="18" fill="#81B29A" opacity="0.28"/>
+      <g data-town-stop="kindness_terrarium">
+        
+        <!-- Warm stone garden base -->
+        <path d="M-86 48 C-86 32 86 32 86 48 L78 62 C30 70 -30 70 -78 62 Z"
+          fill="#EBD6B7" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+        <!-- Glass storybook terrarium dome -->
+        <path d="M-76 42 C-76 -46 76 -46 76 42 Z"
+          fill="#6BA3BE" fill-opacity="0.18" stroke="#3D322C" stroke-width="4.6" stroke-linejoin="round"/>
+        <!-- Mini tree & wildflowers inside dome -->
+        <path d="M-8 40 L-6 12 L6 12 L8 40 Z" fill="#A8744F" stroke="#3D322C" stroke-width="3.4"/>
+        <path d="M-32 14 C-42 -8 -18 -26 0 -20 C22 -26 42 -6 30 14 Z" fill="url(#stop02_kindness_terrarium_sage)" stroke="#3D322C" stroke-width="3.8"/>
+        <circle cx="-12" cy="-2" r="5.5" fill="#E07A5F"/><circle cx="14" cy="0" r="5.5" fill="#F2CC8F"/>
+        <path d="M-48 -2 C-34 -24 -12 -32 12 -30" fill="none" stroke="#FFFDF7" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
+        <!-- Spinning pastel pinwheel (rüzgâr gülü) micro-life -->
+        <g transform="translate(86, 44)">
+          <path d="M0 16 L0 -26" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+          <g transform="translate(0, -26)" class="stop02_kindness_terrarium_spin">
+            <path d="M0 0 C-14 -14 -4 -24 4 -10 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="2.6"/>
+            <path d="M0 0 C14 -14 24 -4 10 4 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="2.6"/>
+            <path d="M0 0 C14 14 4 24 -4 10 Z" fill="#6BA3BE" stroke="#3D322C" stroke-width="2.6"/>
+            <path d="M0 0 C-14 14 -24 4 -10 -4 Z" fill="#B8A1D9" stroke="#3D322C" stroke-width="2.6"/>
+            <circle cx="0" cy="0" r="4" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.4"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </svg>

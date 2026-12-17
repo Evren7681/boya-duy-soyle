@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-130 -140 260 240" data-town-stop-card="story_treehouse" role="img" aria-label="Masal Ağaç Evi">
+    <defs>
+      <linearGradient id="stop02_story_treehouse_coral" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#EB8E74"/><stop offset="100%" stop-color="#D4694D"/></linearGradient>
+      <linearGradient id="stop02_story_treehouse_sage" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#96C5AE"/><stop offset="100%" stop-color="#6F9F87"/></linearGradient>
+      <linearGradient id="stop02_story_treehouse_roof_sky" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#89BCD4"/><stop offset="100%" stop-color="#5B92AD"/></linearGradient>
+      <linearGradient id="stop02_story_treehouse_lavender" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#CBB8E8"/><stop offset="100%" stop-color="#A68DC9"/></linearGradient>
+      <filter id="stop02_story_treehouse_paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="n"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.035 0" in="n" result="sn"/>
+        <feComposite in="sn" in2="SourceGraphic" operator="atop" result="t"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+      </filter>
+    </defs>
+    <style>
+        .stop02_story_treehouse_sway{transform-origin:center bottom;animation:stop02_story_treehouse_ks 4.6s ease-in-out infinite}
+        .stop02_story_treehouse_lantern{transform-origin:0 0;animation:stop02_story_treehouse_kl 3.8s ease-in-out infinite}
+        .stop02_story_treehouse_spin{animation:stop02_story_treehouse_ksp 7s linear infinite}
+        .stop02_story_treehouse_twinkle{animation:stop02_story_treehouse_kt 3.4s ease-in-out infinite}
+        .stop02_story_treehouse_puff{animation:stop02_story_treehouse_kp 4.4s ease-in-out infinite}
+        @keyframes stop02_story_treehouse_ks{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+        @keyframes stop02_story_treehouse_kl{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+        @keyframes stop02_story_treehouse_ksp{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        @keyframes stop02_story_treehouse_kt{0%,100%{opacity:.55}50%{opacity:1}}
+        @keyframes stop02_story_treehouse_kp{0%,100%{transform:translateY(0) scale(1);opacity:.9}50%{transform:translateY(-10px) scale(1.06);opacity:.65}}
+        @media(prefers-reduced-motion:reduce){.stop02_story_treehouse_sway,.stop02_story_treehouse_lantern,.stop02_story_treehouse_spin,.stop02_story_treehouse_twinkle,.stop02_story_treehouse_puff{animation:none!important}}
+      </style>
+    <g filter="url(#stop02_story_treehouse_paper)">
+      <ellipse cx="0" cy="64" rx="92" ry="18" fill="#81B29A" opacity="0.28"/>
+      <g data-town-stop="story_treehouse">
+        
+        <!-- Organic storybook oak trunk -->
+        <path d="M-26 68 C-20 26 -18 -4 -24 -34 L24 -34 C18 -4 20 26 30 68 Z"
+          fill="#B37D52" stroke="#3D322C" stroke-width="4.6" stroke-linejoin="round"/>
+        <!-- Lush sage foliage canopy -->
+        <path d="M-86 -34 C-102 -78 -56 -112 -14 -100 C8 -124 58 -118 72 -84 C104 -74 102 -28 68 -16 L-64 -16 C-86 -16 -84 -24 -86 -34 Z"
+          fill="url(#stop02_story_treehouse_sage)" stroke="#3D322C" stroke-width="4.8" stroke-linejoin="round"/>
+        <!-- Cozy wooden cabin tucked inside tree -->
+        <path d="M-42 -10 L-38 -58 L38 -58 L42 -10 Z" fill="#F6E2C0" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M-54 -54 L0 -90 L54 -54 Z" fill="url(#stop02_story_treehouse_coral)" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+        <circle cx="0" cy="-34" r="14" fill="#DDF0F8" stroke="#3D322C" stroke-width="3.8"/>
+        <!-- Wooden rope ladder -->
+        <path d="M-12 -10 L-12 58 M12 -10 L12 58 M-12 6 L12 6 M-12 22 L12 22 M-12 38 L12 38"
+          stroke="#3D322C" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- Hanging glowing lantern micro-life -->
+        <g transform="translate(66, -16)" class="stop02_story_treehouse_lantern">
+          <path d="M0 0 L0 16" stroke="#3D322C" stroke-width="3"/>
+          <circle cx="0" cy="24" r="16" fill="#F2CC8F" opacity="0.28"/>
+          <path d="M-8 16 L8 16 L10 30 L-10 30 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </g>
+  </svg>

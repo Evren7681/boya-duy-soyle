@@ -1,0 +1,223 @@
+{
+  "packageId": "06-duygu-agac-cerceve",
+  "title": "Paket 06 — Duygu Araçları, İyilik Ağacı & Paylaşım Çerçeveleri",
+  "version": "1.0.0",
+  "artBibleRef": "../ART_BIBLE.md",
+  "modules": [
+    "kindness-and-breath.js",
+    "keepsake-frames.js"
+  ],
+  "assets": [
+    {
+      "id": "tree_leaf",
+      "fileName": "svg/tree-leaf.svg",
+      "assetSlot": "tree.ornament.leaf",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 50
+      },
+      "hotspots": [
+        {
+          "id": "leaf_tap",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "kindness leaf",
+          "wordTr": "i̇yilik yaprağı"
+        }
+      ]
+    },
+    {
+      "id": "tree_flower",
+      "fileName": "svg/tree-flower.svg",
+      "assetSlot": "tree.ornament.flower",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 50
+      },
+      "hotspots": [
+        {
+          "id": "flower_tap",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "sharing blossom",
+          "wordTr": "paylaşma çiçeği"
+        }
+      ]
+    },
+    {
+      "id": "tree_fruit",
+      "fileName": "svg/tree-fruit.svg",
+      "assetSlot": "tree.ornament.fruit",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 50
+      },
+      "hotspots": [
+        {
+          "id": "fruit_tap",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "courage apple",
+          "wordTr": "cesaret meyvesi"
+        }
+      ]
+    },
+    {
+      "id": "tree_bird",
+      "fileName": "svg/tree-bird.svg",
+      "assetSlot": "tree.ornament.bird",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 50
+      },
+      "hotspots": [
+        {
+          "id": "bird_tap",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "joy songbird",
+          "wordTr": "neşe kuşu"
+        }
+      ]
+    },
+    {
+      "id": "tree_calm_drop",
+      "fileName": "svg/tree-calm_drop.svg",
+      "assetSlot": "tree.ornament.calm_drop",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 50
+      },
+      "hotspots": [
+        {
+          "id": "calm_drop_tap",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "calm dewdrop",
+          "wordTr": "huzur damlası"
+        }
+      ]
+    },
+    {
+      "id": "kindness_tree_sapling",
+      "fileName": "svg/kindness-tree-sapling.svg",
+      "assetSlot": "tree.scene.sapling",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 84
+      },
+      "hotspots": [
+        {
+          "id": "tree_trunk",
+          "xPercent": 50,
+          "yPercent": 68,
+          "wordEn": "kindness tree",
+          "wordTr": "iyilik ağacı"
+        }
+      ]
+    },
+    {
+      "id": "kindness_tree_radiant",
+      "fileName": "svg/kindness-tree-radiant.svg",
+      "assetSlot": "tree.scene.radiant",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 84
+      },
+      "hotspots": [
+        {
+          "id": "tree_canopy",
+          "xPercent": 50,
+          "yPercent": 38,
+          "wordEn": "blooming tree",
+          "wordTr": "çiçekli ağaç"
+        }
+      ]
+    },
+    {
+      "id": "breath_balloon",
+      "fileName": "svg/breath-balloon-scene.svg",
+      "assetSlot": "calm.breath_balloon",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "breathCycleSeconds": 5.2,
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 43
+      },
+      "hotspots": [
+        {
+          "id": "balloon_basket",
+          "xPercent": 50,
+          "yPercent": 74,
+          "wordEn": "breath balloon",
+          "wordTr": "nefes balonu"
+        }
+      ]
+    },
+    {
+      "id": "frame_parent_postcard",
+      "fileName": "svg/frame-parent-postcard.svg",
+      "assetSlot": "keepsake.frame.parent_postcard",
+      "aspectRatio": "3:2",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 50
+      },
+      "slots": {
+        "child-artwork-slot": "120,86,840,460",
+        "postcard-caption-slot": "120,572,660,92"
+      },
+      "hotspots": [
+        {
+          "id": "postcard_stamp",
+          "xPercent": 82,
+          "yPercent": 85,
+          "wordEn": "postcard",
+          "wordTr": "kartpostal"
+        }
+      ]
+    },
+    {
+      "id": "frame_weekly_keepsake",
+      "fileName": "svg/frame-weekly-keepsake.svg",
+      "assetSlot": "keepsake.frame.weekly_gallery",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 50
+      },
+      "slots": {
+        "weekly-slot-1": "96,180,420,340",
+        "weekly-slot-2": "564,180,420,340",
+        "weekly-slot-3": "96,560,420,340",
+        "weekly-slot-4": "564,560,420,340"
+      },
+      "hotspots": [
+        {
+          "id": "weekly_crest",
+          "xPercent": 50,
+          "yPercent": 50,
+          "wordEn": "weekly keepsake",
+          "wordTr": "haftalık hatıra"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" data-friend-id="lulu_owl" data-friend-pose="happy" role="img" aria-label="Ressam Baykuş Lulu — happy">
+    <defs>
+      <linearGradient id="fr08_lulu_owl_happy_quill" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#C98A54"/><stop offset="100%" stop-color="#9A623C"/></linearGradient>
+      <linearGradient id="fr08_lulu_owl_happy_owl" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#C8B6E6"/><stop offset="100%" stop-color="#9E86C4"/></linearGradient>
+      <linearGradient id="fr08_lulu_owl_happy_shell" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#81B29A"/><stop offset="100%" stop-color="#5E8E78"/></linearGradient>
+      <filter id="fr08_lulu_owl_happy_paper" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="n"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.035 0" in="n" result="sn"/>
+        <feComposite in="sn" in2="SourceGraphic" operator="atop" result="t"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+      </filter>
+    </defs>
+    <style>
+        .fr08_lulu_owl_happy_breath{transform-origin:200px 344px;animation:fr08_lulu_owl_happy_kb 4.4s ease-in-out infinite}
+        @keyframes fr08_lulu_owl_happy_kb{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.022)}}
+        @media(prefers-reduced-motion:reduce){.fr08_lulu_owl_happy_breath{animation:none!important}}
+      </style>
+    <g filter="url(#fr08_lulu_owl_happy_paper)">
+      <ellipse cx="200" cy="352" rx="92" ry="16" fill="#3D322C" opacity="0.14"/>
+      <g class="fr08_lulu_owl_happy_breath">
+        <g transform="translate(0, -14)">
+        <!-- Pastel lavender-sage storybook owl body -->
+        <path d="M118 242 C116 144 152 106 200 106 C248 106 284 144 282 242 C280 310 246 338 200 338 C154 338 120 310 118 242 Z"
+          fill="url(#fr08_lulu_owl_happy_owl)" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+        <!-- Little feathery ear tufts -->
+        <path d="M142 126 L128 94 L166 112 M258 126 L272 94 L234 112" fill="#B8A1D9" stroke="#3D322C" stroke-width="4.4" stroke-linejoin="round"/>
+        <!-- Cream belly feathers -->
+        <ellipse cx="200" cy="266" rx="58" ry="56" fill="#FFF4E0" stroke="#3D322C" stroke-width="3.6"/>
+        <path d="M174 252 Q184 260 194 252 M206 252 Q216 260 226 252 M186 278 Q200 288 214 278"
+          fill="none" stroke="#B8A1D9" stroke-width="3.4" stroke-linecap="round"/>
+        <!-- Soft wings -->
+        <path d="M122 204 C90 226 88 276 118 292 C132 272 132 232 122 204 Z" fill="#9E86C4" stroke="#3D322C" stroke-width="4.4" transform="rotate(-26 146 246)"/>
+        <path d="M278 204 C310 226 312 276 282 292 C268 272 268 232 278 204 Z" fill="#9E86C4" stroke="#3D322C" stroke-width="4.4"/>
+        <!-- Friendly owl eye discs -->
+        <circle cx="170" cy="182" r="26" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.6"/>
+        <circle cx="230" cy="182" r="26" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.6"/>
+        
+    <g>
+      <circle cx="170" cy="182" r="11" fill="#4A3528"/>
+      <circle cx="166.5" cy="178.5" r="3.8" fill="#FFFDF7"/>
+      <circle cx="173.5" cy="185" r="1.8" fill="#FFFDF7"/>
+      <circle cx="230" cy="182" r="11" fill="#4A3528"/>
+      <circle cx="226.5" cy="178.5" r="3.8" fill="#FFFDF7"/>
+      <circle cx="233.5" cy="185" r="1.8" fill="#FFFDF7"/>
+    </g>
+    <path d="M186 204 Q200 222 214 204 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+  
+        <!-- Warm honey beak -->
+        <path d="M190 194 L210 194 L200 212 Z" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+        <!-- Little feet -->
+        <ellipse cx="174" cy="342" rx="18" ry="10" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.8"/>
+        <ellipse cx="226" cy="342" rx="18" ry="10" fill="#F2CC8F" stroke="#3D322C" stroke-width="3.8"/>
+      </g>
+        <!-- Compatible Anchor Slots for Paket 01/04 Accessories -->
+        <g data-slot="outfit" data-anchor="200,260"/>
+        <g data-slot="neck" data-anchor="200,218"/>
+        <g data-slot="head" data-anchor="200,126"/>
+        <g data-slot="hand" data-anchor="138,252"/>
+      </g>
+    </g>
+  </svg>

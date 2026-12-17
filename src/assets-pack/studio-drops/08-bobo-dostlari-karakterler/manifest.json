@@ -1,0 +1,402 @@
+{
+  "packageId": "08-bobo-dostlari-karakterler",
+  "title": "Paket 08 — Bobo’nun Dostları (3 Yan Karakter × 3 Poz)",
+  "version": "1.0.0",
+  "artBibleRef": "../ART_BIBLE.md",
+  "compatibleWith": [
+    "01-bobo-duygu-ve-pozlar",
+    "04-masal-terzisi-kuafor"
+  ],
+  "module": "friends-library.js",
+  "viewBox": "0 0 400 400",
+  "aspectRatio": "1:1",
+  "anchors": {
+    "head": {
+      "x": 200,
+      "y": 126
+    },
+    "neck": {
+      "x": 200,
+      "y": 218
+    },
+    "outfit": {
+      "x": 200,
+      "y": 260
+    },
+    "hand": {
+      "x": 138,
+      "y": 252
+    }
+  },
+  "assets": [
+    {
+      "id": "pip_hedgehog_idle",
+      "friendId": "pip_hedgehog",
+      "poseId": "idle",
+      "fileName": "svg/friend-pip_hedgehog-idle.svg",
+      "assetSlot": "friend.pip_hedgehog.idle",
+      "homeStop": "story_treehouse",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 86
+      },
+      "anchors": {
+        "head": {
+          "x": 200,
+          "y": 126
+        },
+        "neck": {
+          "x": 200,
+          "y": 218
+        },
+        "outfit": {
+          "x": 200,
+          "y": 260
+        },
+        "hand": {
+          "x": 138,
+          "y": 252
+        }
+      },
+      "hotspots": [
+        {
+          "id": "pip_hedgehog_wave",
+          "xPercent": 50,
+          "yPercent": 52,
+          "wordEn": "curious hedgehog pip",
+          "wordTr": "meraklı kirpi pipo"
+        }
+      ]
+    },
+    {
+      "id": "pip_hedgehog_happy",
+      "friendId": "pip_hedgehog",
+      "poseId": "happy",
+      "fileName": "svg/friend-pip_hedgehog-happy.svg",
+      "assetSlot": "friend.pip_hedgehog.happy",
+      "homeStop": "story_treehouse",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 86
+      },
+      "anchors": {
+        "head": {
+          "x": 200,
+          "y": 126
+        },
+        "neck": {
+          "x": 200,
+          "y": 218
+        },
+        "outfit": {
+          "x": 200,
+          "y": 260
+        },
+        "hand": {
+          "x": 138,
+          "y": 252
+        }
+      },
+      "hotspots": [
+        {
+          "id": "pip_hedgehog_wave",
+          "xPercent": 50,
+          "yPercent": 52,
+          "wordEn": "curious hedgehog pip",
+          "wordTr": "meraklı kirpi pipo"
+        }
+      ]
+    },
+    {
+      "id": "pip_hedgehog_sleepy",
+      "friendId": "pip_hedgehog",
+      "poseId": "sleepy",
+      "fileName": "svg/friend-pip_hedgehog-sleepy.svg",
+      "assetSlot": "friend.pip_hedgehog.sleepy",
+      "homeStop": "story_treehouse",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 86
+      },
+      "anchors": {
+        "head": {
+          "x": 200,
+          "y": 126
+        },
+        "neck": {
+          "x": 200,
+          "y": 218
+        },
+        "outfit": {
+          "x": 200,
+          "y": 260
+        },
+        "hand": {
+          "x": 138,
+          "y": 252
+        }
+      },
+      "hotspots": [
+        {
+          "id": "pip_hedgehog_wave",
+          "xPercent": 50,
+          "yPercent": 52,
+          "wordEn": "curious hedgehog pip",
+          "wordTr": "meraklı kirpi pipo"
+        }
+      ]
+    },
+    {
+      "id": "lulu_owl_idle",
+      "friendId": "lulu_owl",
+      "poseId": "idle",
+      "fileName": "svg/friend-lulu_owl-idle.svg",
+      "assetSlot": "friend.lulu_owl.idle",
+      "homeStop": "paint_studio",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 86
+      },
+      "anchors": {
+        "head": {
+          "x": 200,
+          "y": 126
+        },
+        "neck": {
+          "x": 200,
+          "y": 218
+        },
+        "outfit": {
+          "x": 200,
+          "y": 260
+        },
+        "hand": {
+          "x": 138,
+          "y": 252
+        }
+      },
+      "hotspots": [
+        {
+          "id": "lulu_owl_wave",
+          "xPercent": 50,
+          "yPercent": 52,
+          "wordEn": "painter owl lulu",
+          "wordTr": "ressam baykuş lulu"
+        }
+      ]
+    },
+    {
+      "id": "lulu_owl_happy",
+      "friendId": "lulu_owl",
+      "poseId": "happy",
+      "fileName": "svg/friend-lulu_owl-happy.svg",
+      "assetSlot": "friend.lulu_owl.happy",
+      "homeStop": "paint_studio",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 86
+      },
+      "anchors": {
+        "head": {
+          "x": 200,
+          "y": 126
+        },
+        "neck": {
+          "x": 200,
+          "y": 218
+        },
+        "outfit": {
+          "x": 200,
+          "y": 260
+        },
+        "hand": {
+          "x": 138,
+          "y": 252
+        }
+      },
+      "hotspots": [
+        {
+          "id": "lulu_owl_wave",
+          "xPercent": 50,
+          "yPercent": 52,
+          "wordEn": "painter owl lulu",
+          "wordTr": "ressam baykuş lulu"
+        }
+      ]
+    },
+    {
+      "id": "lulu_owl_sleepy",
+      "friendId": "lulu_owl",
+      "poseId": "sleepy",
+      "fileName": "svg/friend-lulu_owl-sleepy.svg",
+      "assetSlot": "friend.lulu_owl.sleepy",
+      "homeStop": "paint_studio",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 86
+      },
+      "anchors": {
+        "head": {
+          "x": 200,
+          "y": 126
+        },
+        "neck": {
+          "x": 200,
+          "y": 218
+        },
+        "outfit": {
+          "x": 200,
+          "y": 260
+        },
+        "hand": {
+          "x": 138,
+          "y": 252
+        }
+      },
+      "hotspots": [
+        {
+          "id": "lulu_owl_wave",
+          "xPercent": 50,
+          "yPercent": 52,
+          "wordEn": "painter owl lulu",
+          "wordTr": "ressam baykuş lulu"
+        }
+      ]
+    },
+    {
+      "id": "toto_turtle_idle",
+      "friendId": "toto_turtle",
+      "poseId": "idle",
+      "fileName": "svg/friend-toto_turtle-idle.svg",
+      "assetSlot": "friend.toto_turtle.idle",
+      "homeStop": "kindness_terrarium",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 86
+      },
+      "anchors": {
+        "head": {
+          "x": 200,
+          "y": 126
+        },
+        "neck": {
+          "x": 200,
+          "y": 218
+        },
+        "outfit": {
+          "x": 200,
+          "y": 260
+        },
+        "hand": {
+          "x": 138,
+          "y": 252
+        }
+      },
+      "hotspots": [
+        {
+          "id": "toto_turtle_wave",
+          "xPercent": 50,
+          "yPercent": 52,
+          "wordEn": "cheerful turtle toto",
+          "wordTr": "neşeli kaplumbağa toto"
+        }
+      ]
+    },
+    {
+      "id": "toto_turtle_happy",
+      "friendId": "toto_turtle",
+      "poseId": "happy",
+      "fileName": "svg/friend-toto_turtle-happy.svg",
+      "assetSlot": "friend.toto_turtle.happy",
+      "homeStop": "kindness_terrarium",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 86
+      },
+      "anchors": {
+        "head": {
+          "x": 200,
+          "y": 126
+        },
+        "neck": {
+          "x": 200,
+          "y": 218
+        },
+        "outfit": {
+          "x": 200,
+          "y": 260
+        },
+        "hand": {
+          "x": 138,
+          "y": 252
+        }
+      },
+      "hotspots": [
+        {
+          "id": "toto_turtle_wave",
+          "xPercent": 50,
+          "yPercent": 52,
+          "wordEn": "cheerful turtle toto",
+          "wordTr": "neşeli kaplumbağa toto"
+        }
+      ]
+    },
+    {
+      "id": "toto_turtle_sleepy",
+      "friendId": "toto_turtle",
+      "poseId": "sleepy",
+      "fileName": "svg/friend-toto_turtle-sleepy.svg",
+      "assetSlot": "friend.toto_turtle.sleepy",
+      "homeStop": "kindness_terrarium",
+      "aspectRatio": "1:1",
+      "ageMode": "all",
+      "pivot": {
+        "xPercent": 50,
+        "yPercent": 86
+      },
+      "anchors": {
+        "head": {
+          "x": 200,
+          "y": 126
+        },
+        "neck": {
+          "x": 200,
+          "y": 218
+        },
+        "outfit": {
+          "x": 200,
+          "y": 260
+        },
+        "hand": {
+          "x": 138,
+          "y": 252
+        }
+      },
+      "hotspots": [
+        {
+          "id": "toto_turtle_wave",
+          "xPercent": 50,
+          "yPercent": 52,
+          "wordEn": "cheerful turtle toto",
+          "wordTr": "neşeli kaplumbağa toto"
+        }
+      ]
+    }
+  ]
+}

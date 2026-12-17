@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" data-season-overlay="summer_festival" role="img" aria-label="Yaz Şenliği & Köpükler">
+    <defs>
+      <filter id="sn07_summer_festival_paper" x="-2%" y="-2%" width="104%" height="104%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="n"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.035 0" in="n" result="sn"/>
+        <feComposite in="sn" in2="SourceGraphic" operator="atop" result="t"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+      </filter>
+    </defs>
+    <style>
+        .sn07_summer_festival_fall{animation:sn07_summer_festival_kf 5.4s ease-in-out infinite}
+        .sn07_summer_festival_float{animation:sn07_summer_festival_kfl 4.6s ease-in-out infinite}
+        .sn07_summer_festival_sway{transform-origin:center top;animation:sn07_summer_festival_ks 4.2s ease-in-out infinite}
+        @keyframes sn07_summer_festival_kf{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(16px) translateX(10px)}}
+        @keyframes sn07_summer_festival_kfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+        @keyframes sn07_summer_festival_ks{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+        @media(prefers-reduced-motion:reduce){.sn07_summer_festival_fall,.sn07_summer_festival_float,.sn07_summer_festival_sway{animation:none!important}}
+      </style>
+    <g filter="url(#sn07_summer_festival_paper)">
+      
+        <!-- Festive Overhead Bunting -->
+        <g class="sn07_summer_festival_sway">
+          <path d="M-10 42 Q400 132 800 58 Q1200 132 1610 42" fill="none" stroke="#3D322C" stroke-width="3.6"/>
+          <path d="M142 84 L178 84 L160 124 Z"
+              fill="#E07A5F" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/><path d="M302 92 L338 92 L320 132 Z"
+              fill="#F2CC8F" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/><path d="M462 84 L498 84 L480 124 Z"
+              fill="#81B29A" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/><path d="M622 92 L658 92 L640 132 Z"
+              fill="#6BA3BE" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/><path d="M942 84 L978 84 L960 124 Z"
+              fill="#B8A1D9" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/><path d="M1102 92 L1138 92 L1120 132 Z"
+              fill="#E07A5F" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/><path d="M1262 84 L1298 84 L1280 124 Z"
+              fill="#F2CC8F" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/><path d="M1422 92 L1458 92 L1440 132 Z"
+              fill="#81B29A" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+        </g>
+        <g data-season-particles="bubbles" class="sn07_summer_festival_float">
+          <g >
+              <circle cx="260" cy="240" r="18" fill="#E6F6FA" fill-opacity="0.55" stroke="#6BA3BE" stroke-width="2.8"/>
+              <circle cx="254.6" cy="234.6" r="4.5" fill="#FFFDF7"/>
+            </g><g >
+              <circle cx="480" cy="180" r="22" fill="#E6F6FA" fill-opacity="0.55" stroke="#6BA3BE" stroke-width="2.8"/>
+              <circle cx="473.4" cy="173.4" r="5.5" fill="#FFFDF7"/>
+            </g><g >
+              <circle cx="740" cy="220" r="16" fill="#E6F6FA" fill-opacity="0.55" stroke="#6BA3BE" stroke-width="2.8"/>
+              <circle cx="735.2" cy="215.2" r="4" fill="#FFFDF7"/>
+            </g><g data-season-hotspot="season_summer_bubble">
+              <circle cx="928" cy="216" r="28" fill="#E6F6FA" fill-opacity="0.55" stroke="#6BA3BE" stroke-width="2.8"/>
+              <circle cx="919.6" cy="207.6" r="7" fill="#FFFDF7"/>
+            </g><g >
+              <circle cx="1180" cy="170" r="20" fill="#E6F6FA" fill-opacity="0.55" stroke="#6BA3BE" stroke-width="2.8"/>
+              <circle cx="1174" cy="164" r="5" fill="#FFFDF7"/>
+            </g><g >
+              <circle cx="1410" cy="250" r="18" fill="#E6F6FA" fill-opacity="0.55" stroke="#6BA3BE" stroke-width="2.8"/>
+              <circle cx="1404.6" cy="244.6" r="4.5" fill="#FFFDF7"/>
+            </g>
+        </g>
+      
+    </g>
+  </svg>

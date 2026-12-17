@@ -16,6 +16,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(T.PARTS.morning.en!=='Good morning!'||T.PARTS.evening.en!=='Good evening!')fail('karşılama cümleleri')}
   const U=await srv.start();const b=await chromium.launch();
   const start=async(o={},h)=>{const p=await b.newPage(Object.assign({viewport:{width:390,height:844}},o));p.on('pageerror',e=>fail('JS: '+e.message));
+    // Paket 1 haritasının (Paket 02 yokken yedek) atmosfer katmanları sınanır; yeni harita tests/kod-paketleri.cjs'te
+    await p.addInitScript(()=>{Object.defineProperty(window,'BDS_TOWN_PACK02',{configurable:true,get(){},set(){}})});
     if(h!=null){const t=new Date();t.setHours(h,15,0,0);await p.clock.install({time:t})}
     await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,renderWorld,gnL,get P(){return P},get profiles(){return profiles},get scr(){return scr}}}');r.fulfill({response:res,body:t})});
     await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');
