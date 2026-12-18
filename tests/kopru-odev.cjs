@@ -15,7 +15,7 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
     const c3=K.cell('#1e88e5',false,3),c6=K.cell('#1e88e5',false,6);if(c3.num||!c6.num)fail('piksel rakamı yaşa göre değil');if(!c3.bg||c3.bg==='#fff'||c3.bg==='#ffffff')fail('piksel hücresi renk tonu almıyor');
     if(K.tint('#000000',.5).toLowerCase()!=='#808080')fail('tint: '+K.tint('#000000',.5))}
   for(const f of ['index.html','app.js'])if(/telefona yüklenen uygulamada/.test(R(f)))fail(f+': "telefona yüklenen uygulamada çalışır" metni duruyor');
-  if(!/Mikrofon bu tarayıcıda kapalı; Bobo dinlemeden devam eder/.test(R('app.js')))fail('yeni mikrofon metni yok');
+  if(!/Mikrofon bu tarayıcıda kapalı; Umi dinlemeden devam eder/.test(R('app.js')))fail('yeni mikrofon metni yok');
   // ---- tarayıcı ----
   const U=await srv.start();const b=await chromium.launch();
   const start=async(age,o={})=>{const p=await b.newPage(Object.assign({viewport:{width:390,height:844},acceptDownloads:true},o));p.on('pageerror',e=>fail('JS: '+e.message));

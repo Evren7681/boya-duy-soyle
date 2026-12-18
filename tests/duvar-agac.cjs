@@ -1,6 +1,6 @@
 // Kas hafızası + koleksiyon + canlı ağaç: Bitti her atölyede aynı sağ alt köşede, boyamada erken Bitti eseri duvara asar,
 // Günlüğüm ile Sanat Duvarım tek çatı (N / 100), yarım kalan boyamalar şeridi, İyilik Ağacı'nda her kazanım ayrı öğe
-// (yumuşak açılma, dokununca kaynağını gösteren rozet), ekran dışı görev ağaca kuş kondurur ve ertesi gün Bobo hatırlatır.
+// (yumuşak açılma, dokununca kaynağını gösteren rozet), ekran dışı görev ağaca kuş kondurur ve ertesi gün Umi hatırlatır.
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const R=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
@@ -76,7 +76,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     // ekran dışı görev → kuş
     await p.evaluate(()=>{__t.P.ritD=__t.dk();__t.show('stop')});await p.waitForTimeout(500);await p.click('#msDone');await p.waitForTimeout(300);
     const bird=await p.evaluate(()=>__t.P.vt.filter(x=>x.k==='bird'&&x.src==='mission').length);if(bird!==1)fail('görev ağaca kuş kondurmadı: '+bird);
-    // ertesi gün: Bobo hatırlatır (bir kez)
+    // ertesi gün: Umi hatırlatır (bir kez)
     await p.evaluate(()=>{const P=__t.P,b=P.vt.filter(x=>x.k==='bird').pop();b.d=__t.dkOff(1);P.vtRem=null;__t.save();window.__said=[];__t.show('journey',{tab:1})});await p.waitForTimeout(3400);
     if(!(await p.evaluate(()=>window.__said.some(s=>/Dün ekran dışı görevini yaptın|Yesterday you did your mission/.test(s)))))fail('ertesi gün kuş hatırlatması yok: '+await p.evaluate(()=>window.__said.join(' | ')));
     await p.evaluate(()=>{window.__said=[];__t.renderJourney()});await p.waitForTimeout(3000);if(await p.evaluate(()=>window.__said.some(s=>/Dün ekran dışı/.test(s))))fail('hatırlatma aynı gün tekrarlandı');

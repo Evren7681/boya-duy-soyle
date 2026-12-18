@@ -51,7 +51,7 @@ function png(w,h){const raw=Buffer.alloc((w*3+1)*h);for(let y=0;y<h;y++)for(let 
       const c1=await box(p,'#page');if(!c0||!c1||Math.abs(c1.h-c0.h)>1)fail('özel renk paneli tuvali küçülttü');
       await p.click('#mcX');await p.waitForTimeout(150);if(await box(p,'#mcPanel'))fail('✕ özel renk kartını kapatmadı')}
     await p.evaluate(()=>__t.openDraw('free'));await chk('serbest çiz','#dwWrap','#dwTools');await chk('serbest çiz (palet)','#dwWrap','#dwPal');
-    if(!await box(p,'#dwLook'))fail(`${age} yaş: Bobo Baksın başlıkta görünmüyor`);
+    if(!await box(p,'#dwLook'))fail(`${age} yaş: Umi Baksın başlıkta görünmüyor`);
     await p.evaluate(()=>__t.openDraw('steps'));await chk('ders · bak','#dwWrap','#stNext',false);
     await p.click('#stNext');await chk('ders · birlikte çiz','#dwWrap','#dwTools',false);if(!await box(p,'#stNext'))fail('ders: İleri görünmüyor');
     for(let i=0;i<20&&await p.evaluate(()=>document.getElementById('draw').dataset.st)!=='paint';i++)await p.click('#stNext');
@@ -107,7 +107,7 @@ function png(w,h){const raw=Buffer.alloc((w*3+1)*h);for(let y=0;y<h;y++)for(let 
   // ---- 6) Duygular → Balon Nefesi → Şimdi nasılsın? ----
   {const p=await start(5,{width:360,height:640});await p.evaluate(()=>__t.show('feel'));await p.waitForTimeout(300);
     await p.click('#fCheck [data-fc="happy"]');await p.waitForTimeout(150);if(await box(p,'#fInv'))fail('mutlu seçilince nefes daveti çıkmamalı');
-    for(const k of ['sad','angry','scared']){await p.click(`#fCheck [data-fc="${k}"]`);await p.waitForTimeout(150);const v=await box(p,'#fInv');if(!v)fail(k+': Bobo daveti yok');else if(v.b>640)fail(k+': davet ekran dışında');
+    for(const k of ['sad','angry','scared']){await p.click(`#fCheck [data-fc="${k}"]`);await p.waitForTimeout(150);const v=await box(p,'#fInv');if(!v)fail(k+': Umi daveti yok');else if(v.b>640)fail(k+': davet ekran dışında');
       if(!/3 balon nefesi yapalım mı\?/.test(await p.textContent('#fInv')))fail(k+': davet metni')}
     await p.click('#fInvNo');if(await box(p,'#fInv'))fail('Şimdi değil daveti kapatmadı');
     await p.click('#fCheck [data-fc="angry"]');await p.waitForTimeout(150);

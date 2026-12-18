@@ -1,4 +1,4 @@
-// Kardeş hızlı geçiş, tıklanabilir görevler, okul öncesi yol, haftalık veli raporu, Bobo 2. sezon, telaffuz düğmesi.
+// Kardeş hızlı geçiş, tıklanabilir görevler, okul öncesi yol, haftalık veli raporu, Umi 2. sezon, telaffuz düğmesi.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const SHOT=process.argv[2]||'';
 const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,dokuz:9};
 (async()=>{const U=await srv.start();const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();require('./anasayfa.cjs')(p);
@@ -31,7 +31,7 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   await p.goto(U);await p.waitForTimeout(400);if(await on()==='who')await p.click('#whoList button');await p.waitForTimeout(300);if(await p.isVisible('#awGo'))await p.click('#awGo');
   if(!await p.isVisible('#kidSw'))fail('kardeş şeridi görünmüyor');else{if(SHOT)await p.locator('#kidSw').screenshot({path:SHOT+'/y3-kardes.png'});await p.click('#kidSw [data-pid="pk2"]');await p.waitForTimeout(300);
     const nm=await p.evaluate(()=>JSON.parse(localStorage.bds_pid||'""'));if(nm!=='pk2')fail('kardeşe geçmedi: '+nm)}
-  // Bobo 2. sezon
-  const n=await p.evaluate(()=>BOBO.length);if(n<21)fail('Bobo 2. sezon yok');
+  // Umi 2. sezon
+  const n=await p.evaluate(()=>BOBO.length);if(n<21)fail('Umi 2. sezon yok');
   if(errs.length){console.log('SORUNLAR:\n'+errs.join('\n'));process.exit(1)}
-  console.log('Tamam: kardeş geçişi, tıklanabilir görevler, okul öncesi yol, haftalık rapor ve Bobo 2. sezon çalışıyor.');await b.close();srv.stop&&srv.stop();process.exit(0)})();
+  console.log('Tamam: kardeş geçişi, tıklanabilir görevler, okul öncesi yol, haftalık rapor ve Umi 2. sezon çalışıyor.');await b.close();srv.stop&&srv.stop();process.exit(0)})();

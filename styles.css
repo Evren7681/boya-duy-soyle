@@ -727,7 +727,7 @@ html[data-age="6"] .pic span,html[data-age="7"] .pic span{font-size:12px}
 .eve-q b[lang]{display:block;font-size:19px;margin:2px 0}
 .eve-q span{font-size:14px}
 @media (prefers-reduced-motion:reduce){.bd-av,.wave.sleepy,.wave.sleepy::after,.sp-av,.sp-gift{animation:none}}
-/* Bobo dizisi */
+/* Umi dizisi */
 .bobo-new{display:flex;align-items:center;gap:10px;width:100%;background:var(--card);border-radius:22px;padding:10px 12px;box-shadow:0 5px 0 var(--line);margin-bottom:12px;text-align:left;color:inherit;font:inherit;border:0;position:relative}
 .bobo-new[hidden]{display:none}
 .bobo-new.on{outline:3px solid var(--acc)}
@@ -1822,7 +1822,7 @@ body.calm .jr-crit,body.calm .jr-crit svg,body.calm .jr-mas,body.calm .jr-bobo{a
 .alb-6 i{width:30px;height:30px;border-radius:50%;border:2.5px dashed light-dark(#9aa6d6,#6a70b0);display:grid;place-items:center;font-style:normal;font-size:16px;color:#fff}
 .alb-6 i.on{border:2.5px solid light-dark(#e0a800,#ffd54f);background:light-dark(#ffc928,#c99a00);color:light-dark(#7a4b00,#fff8e1)}
 .alb-lv{color:light-dark(#2e7d32,#a5d6a7);font-weight:700}
-/* Plan 1: Bobo'nun Serüven Haritası */
+/* Plan 1: Umi'nin Serüven Haritası */
 .wmap{position:relative;margin:8px 0 4px}
 .wm-row{position:relative;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 10px;scrollbar-width:none;
   background:linear-gradient(transparent 46%,light-dark(rgba(29,42,107,.0),rgba(0,0,0,0)) 46%)}
@@ -1879,7 +1879,7 @@ html[data-motion="r"] .pp,html[data-motion="r"] .wig{animation:none!important}
 @keyframes dwHop{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.06,.9)}55%{transform:translateY(-14%) scale(.96,1.05)}80%{transform:translateY(0) scale(1.04,.95)}}
 @keyframes dwGo{0%,100%{transform:translateX(0)}12%{transform:translateX(-3%) rotate(1deg)}45%{transform:translateX(18%) rotate(-1deg)}75%{transform:translateX(-10%)}}
 @keyframes dwFly{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(6%,-16%) rotate(-6deg)}60%{transform:translate(-6%,-8%) rotate(5deg)}}
-/* Plan 4: Masalın içine çiz (Bobo ve Nehir) */
+/* Plan 4: Masalın içine çiz (Umi ve Nehir) */
 .dscard{display:flex;align-items:center;gap:12px;width:calc(100% - 24px);margin:0 12px 12px;padding:12px 14px;border:0;border-radius:22px;background:linear-gradient(120deg,#fff3c4,#ffe0ec);box-shadow:0 5px 0 var(--line);font:inherit;color:#1d2a6b;text-align:left;cursor:pointer}
 .dscard .dsc-i{font-size:30px}.dscard span:nth-child(2){flex:1}.dscard b{display:block;font-size:17px}.dscard small{display:block;font-size:13px;opacity:.85}.dscard i{font-style:normal;font-size:22px}
 .ds-prog{display:flex;gap:6px;justify-content:center;margin:4px 0 8px}.ds-prog i{width:38px;height:8px;border-radius:8px;background:var(--line)}.ds-prog i.on{background:var(--acc)}.ds-prog i.now{background:#ffb300}
@@ -2013,7 +2013,7 @@ html[data-age="3"] .wm-p.armed,html[data-age="4"] .wm-p.armed{box-shadow:0 0 0 5
 .aw-sp{position:absolute;inset:0;pointer-events:none}.aw-sp i{position:absolute;font-style:normal;font-size:26px;opacity:0}
 .aw-pop.on .aw-sp i{animation:awSp 1.6s ease-out calc(var(--i)*.12s) both}@keyframes awSp{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:translateY(-30px) scale(.8)}}
 @media (prefers-reduced-motion:reduce){.aw-pop.on img,.aw-pop.on .aw-sp i{animation:none}}
-/* Bobo Baksın! */
+/* Umi Baksın! */
 .bb-row{margin:8px 0 2px}
 .bb-go{display:inline-flex;align-items:center;gap:8px;background:#ffd54f;color:#1d2a6b}
 .bb-go i{font-style:normal;font-size:24px}
@@ -2098,7 +2098,7 @@ html.native .pwa-only{display:none!important}
 .wk-nm{display:flex;align-items:center;gap:8px;justify-content:center;margin:8px 0;font-weight:600}
 .wk-nm input{width:24px;height:24px}
 
-/* ---- yaşayan Bobo: dokunma tepkileri (animasyon svg'de; düğmenin konumu transform ile taşınıyor) ---- */
+/* ---- yaşayan Umi: dokunma tepkileri (animasyon svg'de; düğmenin konumu transform ile taşınıyor) ---- */
 html.kid .scr .wm-bobo{min-width:52px;min-height:52px}
 .wm-bobo svg{transform-origin:50% 90%}
 .wm-bobo.b-giggle svg{animation:bGig .7s ease-in-out}
@@ -2118,16 +2118,16 @@ html.kid .scr .wm-bobo{min-width:52px;min-height:52px}
 @keyframes bSneeze{0%,100%{transform:scale(1)}40%{transform:scale(.92,1.08) rotate(-6deg)}55%{transform:scale(1.15,.9) rotate(6deg)}}
 @keyframes bHug{0%,100%{transform:scale(1)}40%,60%{transform:scale(1.18)}}
 @keyframes bYawn{0%,100%{transform:scale(1)}50%{transform:scale(1.06,.94) translateY(4px) rotate(-4deg)}}
-/* keşif anı: eşya yukarıdan süzülüp Bobo'ya iner */
+/* keşif anı: eşya yukarıdan süzülüp Umi'ye iner */
 .wm-find{position:absolute;left:0;top:0;width:52px;height:52px;z-index:2;pointer-events:none}
 .wm-find svg{width:52px;height:52px;overflow:visible;animation:bFind 1.3s cubic-bezier(.3,1.2,.5,1) both;filter:drop-shadow(0 0 8px #fff59d)}
 @keyframes bFind{0%{transform:translateY(-70px) scale(.4);opacity:0}30%{transform:translateY(-60px) scale(1.2) rotate(-10deg);opacity:1}60%{transform:translateY(-55px) scale(1.1) rotate(8deg)}100%{transform:translateY(-14px) scale(.7);opacity:.2}}
-/* yorulunca Bobo'nun gösterdiği bölge */
+/* yorulunca Umi'nin gösterdiği bölge */
 .wm-p.beck{animation:bBeck .9s ease-in-out 3}
 @keyframes bBeck{0%,100%{box-shadow:0 0 0 0 rgba(255,202,40,0)}50%{box-shadow:0 0 0 8px rgba(255,202,40,.85)}}
 @media (prefers-reduced-motion:reduce){.wm-bobo[class*="b-"] svg,.wm-find svg,.wm-p.beck{animation:none!important}}
 html[data-motion="r"] .wm-bobo[class*="b-"] svg,html[data-motion="r"] .wm-find svg,html[data-motion="r"] .wm-p.beck{animation:none!important}
-/* Bobo'nun Dolabı */
+/* Umi'nin Dolabı */
 #jrDolap.new::after{content:"";position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#ff7043;box-shadow:0 0 0 3px var(--card)}
 .dl-h{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 6px}
 .dl-prev{display:flex;justify-content:center;align-items:flex-end;gap:10px}
@@ -2178,7 +2178,7 @@ html.quiet .seg2 button span{display:none}html.quiet .seg2 button i{font-size:28
 .sfx-top i{font-style:normal;font-size:24px}.sfx-top span{flex:1}.sfx-top b{padding:4px 12px;border-radius:999px;background:#2e7d32;color:#fff;font-size:14px}
 .sfx-top.off b{background:#55608f}
 .sfx-top small{display:block;font-size:13px;color:light-dark(#55608f,#c5cbe8)}
-/* Bobo'nun Dolabı: haritada Bobo'nun yanındaki askı rozeti (Bobo'ya dokunmak gıdıklar, askıya dokunmak dolabı açar) */
+/* Umi'nin Dolabı: haritada Umi'nin yanındaki askı rozeti (Umi'ye dokunmak gıdıklar, askıya dokunmak dolabı açar) */
 .wm-hanger{position:absolute;left:0;top:0;z-index:2;width:44px;height:44px;padding:6px;border:3px solid #fff;border-radius:50%;background:#7b4fe0;color:#fff;box-shadow:0 3px 0 rgba(29,42,107,.3);cursor:pointer;transition:transform .55s cubic-bezier(.4,1.5,.5,1)}
 .wm-hanger svg{width:100%;height:100%;display:block}
 .wm-hanger.new::after{content:'';position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#e53935;border:2px solid #fff}
@@ -2387,7 +2387,7 @@ html[data-motion="r"] .wz-friends button.sel{animation:none}@media (prefers-redu
 @media (prefers-reduced-motion:reduce){.psun .ps-rays{animation:none}}html[data-motion="r"] .psun .ps-rays{animation:none}
 .hl-min{margin:8px 0 0;font-size:14px}.hl-min small{display:block;opacity:.7;font-size:12px}
 
-/* Bobo'nun önerileri: boş arama / boş kategori */
+/* Umi'nin önerileri: boş arama / boş kategori */
 .sug{display:flex;align-items:center;gap:10px;margin:6px 0 12px;padding:10px;border-radius:22px;background:var(--soft)}
 .sug-b{flex:none;width:64px;height:64px;display:grid;place-items:center}.sug-b svg{width:100%;height:100%}
 .sug-g{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -2400,7 +2400,7 @@ html[data-motion="r"] .wz-friends button.sel{animation:none}@media (prefers-redu
 #dwTools.big .pt{min-height:64px;border-radius:20px}#dwTools.big .pt svg{width:34px;height:34px}
 html.quiet #dwTools.big .pt b{display:none}
 @media (max-width:480px){#dwTools .pt{flex-direction:column;gap:2px;padding:6px 3px;min-height:56px}#dwTools .pt b{font-size:12px;line-height:1.1;white-space:nowrap}}
-/* Bitti sonrası iki kart (yol.js): Bir daha + Bobo'nun önerisi */
+/* Bitti sonrası iki kart (yol.js): Bir daha + Umi'nin önerisi */
 .jrdlg .box .nx-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 4px}
 .nx-c{position:relative;display:grid;justify-items:center;gap:6px;padding:14px 8px 12px;border-radius:24px;background:var(--soft);box-shadow:0 5px 0 var(--line);min-height:150px}
 .nx-c .nx-i svg{width:84px;height:84px}
@@ -2576,7 +2576,7 @@ html.quiet .fin{padding:0}html.quiet .fin .fin-c{width:46px;height:46px;font-siz
 .st-on .dw-st img,.st-er .dw-st img{pointer-events:auto;cursor:grab}
 .st-on .dw-st img.sel{filter:drop-shadow(0 0 3px #1e88e5) drop-shadow(0 0 6px #1e88e5)}
 
-/* ===== Paket 1: Bobo'nun Yaşayan Kasabası (town-map.svg) ===== */
+/* ===== Paket 1: Umi'nin Yaşayan Kasabası (town-map.svg) ===== */
 .wmap.town-on[data-tod]{background:linear-gradient(180deg,var(--bds-sky-top,#bde4ff),var(--bds-sky-mid,#e6f5ff));padding:52px 0 0;overflow:hidden}
 .wmap .wm-row.town{display:block;overflow-x:auto;overflow-y:hidden;padding:0;scroll-snap-type:none;-webkit-overflow-scrolling:touch;border-radius:0 0 28px 28px}
 .tw-in{position:relative;height:clamp(250px,44vh,420px);aspect-ratio:1600/720;width:auto}
@@ -2642,7 +2642,7 @@ html[data-motion="r"] .tw-cr,html[data-motion="r"] .cr-anim,html[data-motion="r"
 .tx-ic{display:block;width:26px;height:26px}.tx-ic svg{width:100%;height:100%;display:block}
 #pTex .tx-ic{width:24px;height:24px}
 .pdock.big #pTex .tx-ic{width:34px;height:34px}
-/* Bobo aksesuar seçimi */
+/* Umi aksesuar seçimi */
 .dl-h2{margin:10px 0 4px;font-size:16px}
 .dl-grid.bacc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 14px}
 @media (min-width:600px){.dl-grid.bacc{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
@@ -2690,7 +2690,7 @@ html[data-age="3"] .pt-text b,html[data-age="4"] .pt-text b{font-size:24px}
 .pt-done{max-width:760px;margin:10px auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px}.pt-done .tools{flex-basis:100%;margin:0}
 .pt-leaf svg{width:56px;height:56px;animation:ptPop .7s ease-out}.pt-done small{display:block;opacity:.75}
 @media (prefers-reduced-motion:reduce){.pt-spot,.pt-spot.pop,.pt-leaf svg,[data-story-bobo-slot].pt-pop image{animation:none}}
-/* ===== Paket 4a: Bobo'yu Uyut ===== */
+/* ===== Paket 4a: Umi'yi Uyut ===== */
 .rit{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
 .rit-sv{width:100%;max-width:560px}.rit-sv svg{display:block;width:100%;height:auto;border-radius:22px}
 .rit-sv [id^="ritual-"]{transition:opacity 1.2s ease}
@@ -2731,7 +2731,7 @@ html.quiet .town .tw-ter b{display:none}
 .town .tw-ter:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
 #terra #terraHost .terc{margin-top:6px}
 
-/* Canlı tahmin: Bobo'nun konuşma balonu (çizim alanının üstünde) */
+/* Canlı tahmin: Umi'nin konuşma balonu (çizim alanının üstünde) */
 .lg{display:flex;align-items:center;gap:10px;max-width:520px;margin:0 auto 10px}
 .lg-bb{flex:none;width:64px;height:64px}.lg-bb svg{width:100%;height:100%;overflow:visible}
 .lg-t{position:relative;flex:1;margin:0;padding:10px 14px;border-radius:18px;background:#fff;box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;gap:2px;min-height:52px;justify-content:center}
@@ -2749,7 +2749,7 @@ html.quiet .lg-t span{display:none}
 .tl-cmp figcaption{font-weight:700;font-size:14px;padding:4px 0}
 .tl-ok{text-align:center;margin:12px 0}.tl-ok b{font-size:20px;display:block}
 
-/* Öğrenme-kilitli engel: nehir / yol sahnesi, doğru seçimle araç gelir, Bobo karşıya geçer */
+/* Öğrenme-kilitli engel: nehir / yol sahnesi, doğru seçimle araç gelir, Umi karşıya geçer */
 .ob{position:relative;height:150px;max-width:560px;margin:0 auto 8px;border-radius:20px;overflow:hidden;background:linear-gradient(#bfe3ff 0 55%,#8fd17a 55%);box-shadow:0 4px 0 var(--line)}
 .ob-band{position:absolute;left:30%;right:30%;top:48%;bottom:0;background:#4fa3e8;border-radius:10px 10px 0 0}
 .ob-river .ob-band{background:repeating-linear-gradient(-12deg,#4fa3e8 0 14px,#6bb8f0 14px 22px)}
@@ -2858,7 +2858,7 @@ html.quiet #tailor .tk-tabs{flex-wrap:wrap;overflow:visible}
 .awt.live{box-shadow:0 0 0 4px #66bb6a,0 6px 0 var(--line)}.awt.live i{background:#e8f5e9}
 .aw-live{margin:8px 0 0;text-align:center;font-size:16px}.aw-live span[lang]{color:var(--muted,#5b6787);margin-left:4px}
 
-/* Ressam Bobo kartı (atölye) */
+/* Ressam Umi kartı (atölye) */
 .atpaint{display:flex;gap:14px;align-items:center;background:var(--soft);border-radius:22px;padding:10px 14px;margin-bottom:14px}
 .atpaint .bp-pic{position:relative;width:210px;height:210px;flex:none}
 .atpaint .bp-pic>svg,.atpaint .bp-pic>img{width:100%;height:100%;display:block;object-fit:contain}
@@ -3038,7 +3038,7 @@ html.quiet #garage .tk-again{min-width:96px;min-height:96px;font-size:36px}
 .aw-trip{position:absolute;left:6px;bottom:-8px;display:flex;gap:3px}
 .aw-trip b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;font-size:16px;box-shadow:0 2px 0 var(--line)}
 
-/* Paket 01 Bobo: köşe kutlaması, uyku ritüeli Bobo'su, dolap eşya rafı */
+/* Paket 01 Umi: köşe kutlaması, uyku ritüeli Umi'si, dolap eşya rafı */
 .bb-cheer{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));width:132px;height:132px;z-index:60;pointer-events:none;animation:bbCheerIn .5s cubic-bezier(.3,1.6,.5,1) both}
 .bb-cheer svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 10px rgba(61,50,44,.22))}
 .bb-cheer.out{opacity:0;transform:translateY(24px);transition:opacity .35s,transform .35s}
@@ -3070,7 +3070,7 @@ html.quiet #garage .tk-again{min-width:96px;min-height:96px;font-size:36px}
 .ga-tspot.big{width:96px;height:96px;margin:-48px 0 0 -48px}
 .ga-tspot.pop{animation:terPop .6s}.ga05-win{animation:terPop .8s 2}
 @media (prefers-reduced-motion:reduce){.ga-tspot.pop,.ga05-win{animation:none}.ga-w3i{transition:none}}
-/* Paket 07: mevsim katmanı · Paket 08: Bobo'nun dostları */
+/* Paket 07: mevsim katmanı · Paket 08: Umi'nin dostları */
 .tw-season{position:absolute;inset:0;pointer-events:none}.tw-season svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tw-ssn.pop{animation:terPop .6s}
 .tw-fr{position:absolute;width:7%;aspect-ratio:1;transform:translate(-50%,-85%);padding:0;border:0;background:none;cursor:pointer;z-index:2}
@@ -3092,7 +3092,7 @@ html.quiet #garage .tk-again{min-width:96px;min-height:96px;font-size:36px}
 .tw-ssn-art{position:absolute;width:6%;min-width:56px;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;border:0;background:none;cursor:pointer;z-index:2;filter:drop-shadow(0 3px 3px rgba(61,50,44,.3))}
 .tw-ssn-art img{width:100%;height:100%;object-fit:contain;display:block}.tw-ssn-art.pop{animation:terPop .6s}
 @media (prefers-reduced-motion:reduce){.tw-ssn-go,.tw-ssn-art.pop{animation:none}}
-/* Paket 09: Bobo Renk Zarı */
+/* Paket 09: Umi Renk Zarı */
 .pal-x{display:flex;justify-content:center;margin-top:6px}.pal-x:empty{display:none}.pal-x .pal-dice{width:56px;height:56px;border-radius:50%;border:3px solid #fff;cursor:pointer}.pal-x .pal-dice.sel{box-shadow:0 0 0 4px #2b4fc7,inset 0 0 0 3px #F2CC8F}html.quiet .pal-x .pal-dice{width:96px;height:96px}.pal .pal-dice,.pal-x .pal-dice{background:#FFF9EC!important;padding:2px;box-shadow:inset 0 0 0 3px #F2CC8F}.pal .pal-dice svg,.pal-x .pal-dice svg{width:100%;height:100%;display:block}
 .pal-x .pal-dice.roll,.pal .pal-dice.roll{animation:diceRoll .6s ease-out}@keyframes diceRoll{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(1.15)}100%{transform:rotate(360deg) scale(1)}}
 @media (prefers-reduced-motion:reduce){.pal-x .pal-dice.roll{animation:none}}
@@ -3231,3 +3231,63 @@ html.bds-still .jb-stage :is(.wd-spin svg,.wd-slowspin svg,.wd-rock svg,.wd-up,.
 @keyframes wdSteam{from{transform:translateY(20%) scale(.7);opacity:.9}to{transform:translateY(-40%) scale(1.2);opacity:0}}
 .jb-stage .wd-float svg{animation:wdFloatA 3s ease-in-out infinite}@keyframes wdFloatA{0%,100%{transform:translateX(-6%) rotate(-3deg)}50%{transform:translateX(6%) rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){.jb-stage .wd-steam::after,.jb-stage .wd-float svg{animation:none}}html.bds-still .jb-stage :is(.wd-steam::after,.wd-float svg){animation:none}
+/* Umi & Babi ikiz rehberler */
+svg[data-guide="babi"]{filter:sepia(.22) hue-rotate(-12deg) saturate(.9) brightness(.84)}
+.guide-b{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:6px 8px 10px;min-width:110px;min-height:110px;border:3px solid transparent;border-radius:24px;background:light-dark(rgba(255,255,255,.85),#2b3170);color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 4px 0 rgba(30,40,80,.15)}
+.guide-b.sel{border-color:#E07A5F;background:light-dark(#FFF4E6,#3a3f86)}.guide-b b{font-size:18px}
+.guide-art{width:96px;height:96px;display:block}.guide-art svg{width:100%;height:100%;display:block;overflow:visible}
+/* Paket 40: Sinematik giriş */
+.hero-w.w40{position:relative;overflow:hidden;border-radius:0 0 32px 32px;min-height:260px;padding-top:8px}
+.hero-w.w40 .w40-bg{position:absolute;inset:0;z-index:0}.hero-w.w40 .w40-bg svg{width:100%;height:100%;display:block}
+.hero-w.w40>*:not(.w40-bg){position:relative;z-index:1}
+.hero-w.w40 h1,.hero-w.w40 .lead,.hero-w.w40 #wSky{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.w40-emb{width:min(92%,520px);margin:8px auto 0}.w40-emb svg{width:100%;height:auto;display:block}
+.w40-hi{text-align:center;font-weight:800;color:#1d2a6b;background:rgba(255,253,247,.88);border-radius:16px;padding:6px 14px;margin:6px auto 12px;width:max-content;max-width:90%}
+.w40-twins{display:flex;justify-content:center;gap:14px;margin:-6px 0 8px}
+.w40-go{min-height:72px}
+/* Paket 41 */
+.aw41{display:flex;align-items:center;gap:12px;margin:12px 0 6px;padding:8px;border-radius:20px;background:light-dark(#FFF9EC,#2b3170)}.aw41 svg{width:132px;height:auto;flex:0 0 auto;border-radius:14px}
+.aw41 span{display:flex;flex-direction:column;gap:2px}.aw41 small{opacity:.8}
+.g41{width:120px;margin:0 auto 6px}.g41 svg{width:100%;height:auto;display:block}
+.pd41{max-width:960px;margin:0 auto 10px;height:96px;border-radius:20px;overflow:hidden}.pd41 svg{width:100%;height:100%;display:block}
+.wz-guides{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}.wz-guides .guide-b{min-width:140px}.wz-guides .guide-art{width:120px;height:120px}
+/* Paket 42: Canlı Masal Ana Ekranı */
+#hub{display:none;flex-direction:column;gap:12px;max-width:960px;margin:0 auto;padding-bottom:12px}#hub.on{display:flex}
+.hub-top{display:flex;align-items:center;gap:10px}
+.hub-me{display:flex;align-items:center;gap:8px;min-height:64px;padding:4px 14px 4px 4px;border:0;border-radius:40px;background:light-dark(#fff,#2b3170);color:var(--ink);font:inherit;box-shadow:0 3px 0 rgba(30,40,80,.15);cursor:pointer}
+.hub-me .av{width:56px;height:56px;border-radius:50%;overflow:hidden;background:#FFF4E6;display:block}.hub-me .av svg{width:100%;height:100%}.hub-me b{font-size:18px}
+.hub-atm{display:flex;gap:6px;margin-left:auto}.hub-atm button{width:64px;height:64px;border-radius:50%;border:3px solid transparent;background:light-dark(#fff,#2b3170);font-size:26px;cursor:pointer;box-shadow:0 3px 0 rgba(30,40,80,.15)}.hub-atm button.on{border-color:#E07A5F}
+.hub-par{width:72px;height:72px;padding:0;border:0;border-radius:20px;background:none;cursor:pointer}.hub-par svg{width:100%;height:100%}
+.hub-hero{position:relative;aspect-ratio:16/7;border-radius:28px;overflow:hidden;box-shadow:0 4px 0 rgba(30,40,80,.18)}
+.hub-bg{position:absolute;inset:0}.hub-bg svg{width:100%;height:100%;display:block}
+.hub-twins{position:absolute;left:0;right:0;bottom:6%;display:flex;justify-content:center;gap:18px}
+.hub-twins .guide-b{background:rgba(255,253,247,.86)}.hub-twins .guide-b:not(.sel){transform:scale(.86);opacity:.92}
+.hub-day{position:relative;display:block;width:100%;min-height:96px;padding:0;border:0;border-radius:24px;overflow:hidden;background:#FFF4E6;cursor:pointer;color:#1d2a6b;font:inherit;text-align:left}
+.hub-day-bg{position:absolute;inset:0}.hub-day-bg svg{width:100%;height:100%}
+.hub-day-t{position:relative;display:flex;flex-direction:column;gap:2px;padding:16px 22px 16px 30%;background:linear-gradient(90deg,transparent 22%,rgba(255,253,247,.9) 34%)}.hub-day-t b{font-size:19px}.hub-day-t small{font-weight:800;opacity:.85}
+.hub-portals{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.hub-pt{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:10px 10px 14px;border:3px solid transparent;border-radius:26px;background:var(--sf,#fff);color:#1d2a6b;font:inherit;text-align:left;cursor:pointer;box-shadow:0 4px 0 rgba(30,40,80,.16)}
+.hub-pt:active{border-color:var(--ac)}.hub-pt-i{display:block;aspect-ratio:420/260;border-radius:18px;overflow:hidden}.hub-pt-i svg{width:100%;height:100%;display:block}
+.hub-pt b{font-size:19px;padding:0 6px}.hub-pt small{padding:0 6px;opacity:.85}
+html.quiet .hub-pt b,html.quiet .hub-pt small{display:none}
+.hub-widgets{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hub-w{display:flex;align-items:center;gap:10px;min-height:96px;padding:8px 14px 8px 8px;border:0;border-radius:22px;background:light-dark(#fff,#2b3170);color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 3px 0 rgba(30,40,80,.15)}
+.hub-w svg{width:80px;height:80px;flex:0 0 auto}.hub-w b{font-size:17px}html.quiet .hub-w b{display:none}
+/* alt gezinme çubuğu */
+.navbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;justify-content:space-around;gap:4px;padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom));background:light-dark(rgba(255,253,247,.97),rgba(30,36,90,.97));box-shadow:0 -3px 14px rgba(30,40,80,.14);border-radius:22px 22px 0 0}
+.navbar[hidden]{display:none}
+.navbar button{flex:1 1 0;max-width:150px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:18px;background:none;color:var(--ink);font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.navbar button .qic{font-size:26px;line-height:1}.navbar button.on{background:light-dark(#FFE9D6,#3a3f86)}
+html.quiet .navbar button{min-height:96px}html.quiet .navbar button .qic{font-size:34px}
+body.has-nav{padding-bottom:calc(96px + env(safe-area-inset-bottom))}html.quiet body.has-nav{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+#welcome .w-bobo.w40-twins{position:static;transform:none;animation:none;width:auto;height:auto;margin:-26px auto 10px;display:flex;justify-content:center;gap:14px;z-index:2}
+#welcome .w-bobo.w40-twins .guide-b{transform:none}
+.ages .aw41 b{font-size:18px;color:var(--ink);line-height:1.2}.ages .aw41 small{font-size:13px;color:var(--ink)}
+.hub-top{flex-wrap:wrap}.hub-me b{white-space:nowrap}
+@media (max-width:560px){.hub-atm{order:3;width:100%;justify-content:space-between;margin-left:0}.hub-atm button{width:56px;height:56px;font-size:22px}.hub-par{margin-left:auto}
+  .hub-hero{aspect-ratio:16/10}.hub-twins .guide-b{min-width:92px;min-height:92px;padding:4px 6px 8px}.hub-twins .guide-art{width:68px;height:68px}.hub-twins .guide-b b{font-size:15px}}
+html.quiet .hub-atm{display:none}html.quiet .hub-par{width:96px;height:96px}html.quiet .hub-me{min-height:96px}
+html.quiet .hub-me{min-width:96px;justify-content:center}html.quiet .hub-twins .guide-b{min-width:96px;min-height:96px}
+html.quiet #hub #hubMe{min-height:96px;min-width:96px}html.quiet .hub-twins .guide-b:not(.sel){transform:none}
+body:has(.modal.on,.on[role=dialog],#jrDlg.on,#gate:not([hidden]).on) .navbar{display:none}
+.w40-bg,.hub-bg,.hub-day-bg,.pd41{overflow:hidden}

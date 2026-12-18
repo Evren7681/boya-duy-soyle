@@ -6,7 +6,7 @@
 <title>Boya Duy Söyle</title>
 <meta name="claude:search" content="Boya Duy Söyle: 3–7 yaş çocuklar için boyarken İngilizce öğreten reklamsız uygulama. Her yaşa ayrı dünya; 8 ana başlık ve 37 kategoride 275 boyama sayfası, fotoğraftan boyama, 20 etkileşimli masal, MEB değerleriyle değerler eğitimi, duygular köşesi, mini oyunlar, atölye, sesli karne. Ebeveyn kapısı, süre sınırı, haftalık rapor, bulut hesabıyla çok cihaz eşitleme ve gerçek seslendirme desteği.">
 <meta name="theme-color" content="#ffd84d">
-<meta name="bds-build" content="2026-12-18.71">
+<meta name="bds-build" content="2026-12-18.72">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,6 +16,14 @@
 <div class="app">
 
 <!-- karşılama -->
+<!-- Canlı Masal Ana Ekranı (Paket 42) -->
+<section class="scr" id="hub">
+  <div class="hub-top" id="hubTop"></div>
+  <div class="hub-hero" id="hubHero"></div>
+  <div class="hub-daily" id="hubDaily"></div>
+  <div class="hub-portals" id="hubPortals"></div>
+  <div class="hub-widgets" id="hubWidgets"></div>
+</section>
 <section class="scr" id="welcome">
   <div class="hero-w">
     <div class="sky" id="wSky"></div>
@@ -112,7 +120,7 @@
     <button class="lock jr-ic" id="jrPar" aria-label="Ebeveyn alanı"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></button>
   </div>
   <div class="dq" id="dayQ" aria-label="Bugünün yolculuğu"></div>
-  <nav class="wmap" id="wMap" aria-label="Bobo'nun serüven haritası"></nav>
+  <nav class="wmap" id="wMap" aria-label="Umi'nin serüven haritası"></nav>
   <div class="jr-sub"><button class="jr-bobo" id="jrToday" hidden></button><span class="jr-streak" id="jrStreak" hidden></span></div>
   <div class="jr-ch">
     <button class="round" id="jrPrev" aria-label="Önceki bölüm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -154,7 +162,7 @@
   <div class="search"><input id="picQ" type="search" placeholder="Resim ara: kedi, araba, doktor, pizza…" aria-label="Resim ara" autocomplete="off"></div>
   <div class="groups" id="groups"></div>
   <div class="tabs subtabs" id="tabs"></div>
-  <div class="sug" id="picSug" hidden><span class="sug-b" id="sugBobo" aria-hidden="true"></span><div class="sug-g" id="sugG" role="group" aria-label="Bobo'nun önerileri"></div></div>
+  <div class="sug" id="picSug" hidden><span class="sug-b" id="sugBobo" aria-hidden="true"></span><div class="sug-g" id="sugG" role="group" aria-label="Umi'nin önerileri"></div></div>
   <div class="grid" id="grid"></div>
   <p class="note"><span id="ver"></span></p>
 </section>
@@ -259,7 +267,7 @@
   <div class="hdr">
     <button class="round" data-go="atelier" aria-label="Atölyeye dön"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2 id="dwTitle">Serbest çiz</h2>
-    <button class="round bb-go bb-hd" id="dwLook" disabled aria-label="Bobo baksın"><i aria-hidden="true">👀</i><span>Bobo</span></button>
+    <button class="round bb-go bb-hd" id="dwLook" disabled aria-label="Umi baksın"><i aria-hidden="true">👀</i><span>Umi</span></button>
     <button class="round fav" id="stFav" hidden aria-label="Seçtiklerime ekle" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
     <button class="round" id="dwSave" aria-label="Galeriye kaydet"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button>
   </div>
@@ -321,7 +329,7 @@
 <section class="scr" id="listen">
   <div class="hdr"><h2>Dinle ve söyle</h2></div>
   <div class="seg2" role="group" aria-label="Oyun Adası"><button data-sw="games">🎮 Oyunlar</button><button data-sw="listen" class="on" aria-current="page">🎵 Dinle ve söyle</button></div>
-  <button class="mv-card" id="toMove"><span class="mv-ci" aria-hidden="true">🦘</span><span><small>Ekransız hareket oyunu</small><b>Bobo diyor ki</b><i lang="en">Bobo says!</i></span><em>Oyna</em></button>
+  <button class="mv-card" id="toMove"><span class="mv-ci" aria-hidden="true">🦘</span><span><small>Ekransız hareket oyunu</small><b>Umi diyor ki</b><i lang="en">Umi says!</i></span><em>Oyna</em></button>
   <h3 class="sec">Hareketli şarkılar <small>söyle ve hareket et</small></h3>
   <div class="menu" id="actMenu"></div>
   <h3 class="sec">Şarkılar</h3>
@@ -352,10 +360,10 @@
   <div class="pt-shelf" id="ptShelf"></div>
   <div class="pj-shelf" id="pjShelf"></div>
   <h3 class="ds-shelf">✏️ Sen çiz, masal sürsün!</h3><div class="ds-cards">
-  <button class="dscard" id="toDstory"><span class="dsc-i" aria-hidden="true">🌊</span><span><b>Bobo ve Nehir</b><small>Köprü, ay ve hediye çiz</small></span><i aria-hidden="true">▸</i></button>
-  <button class="dscard ds-sp" id="toDsSpace"><span class="dsc-i" aria-hidden="true">🚀</span><span><b>Bobo'nun Uzay Macerası</b><small>Roket, yıldız ve uzaylıya hediye çiz</small></span><i aria-hidden="true">▸</i></button>
-  <button class="dscard ds-pc" id="toDsPicnic"><span class="dsc-i" aria-hidden="true">🧺</span><span><b>Bobo'nun Pikniği</b><small>Güneş, sepet ve kuşa yuva çiz</small></span><i aria-hidden="true">▸</i></button>
-  <button class="dscard ds-my" id="toMystory"><span class="dsc-i" aria-hidden="true">✨</span><span><b>Kendi masalını yap</b><small>3 resim seç, Bobo masal anlatsın</small></span><i aria-hidden="true">▸</i></button></div>
+  <button class="dscard" id="toDstory"><span class="dsc-i" aria-hidden="true">🌊</span><span><b>Umi ve Nehir</b><small>Köprü, ay ve hediye çiz</small></span><i aria-hidden="true">▸</i></button>
+  <button class="dscard ds-sp" id="toDsSpace"><span class="dsc-i" aria-hidden="true">🚀</span><span><b>Umi'nin Uzay Macerası</b><small>Roket, yıldız ve uzaylıya hediye çiz</small></span><i aria-hidden="true">▸</i></button>
+  <button class="dscard ds-pc" id="toDsPicnic"><span class="dsc-i" aria-hidden="true">🧺</span><span><b>Umi'nin Pikniği</b><small>Güneş, sepet ve kuşa yuva çiz</small></span><i aria-hidden="true">▸</i></button>
+  <button class="dscard ds-my" id="toMystory"><span class="dsc-i" aria-hidden="true">✨</span><span><b>Kendi masalını yap</b><small>3 resim seç, Umi masal anlatsın</small></span><i aria-hidden="true">▸</i></button></div>
   <div class="chips tcats" id="taleCats"></div>
   <div class="bobo-strip" id="boboStrip"></div>
   <div class="tales2" id="taleList"></div>
@@ -412,9 +420,9 @@
   <h3 class="sec">Bugün nasıl hissediyorsun?</h3>
   <div class="fgrid" id="fCheck"></div>
   <p class="intro" id="fToday"></p>
-  <div class="f-inv card" id="fInv" hidden role="group" aria-label="Bobo'nun daveti"><span class="f-bobo" id="fInvAv" aria-hidden="true"></span><div><b id="fInvT">Birlikte 3 balon nefesi yapalım mı?</b><div class="tools"><button class="btn big" id="fInvGo"><span aria-hidden="true">🎈</span> Evet, nefes alalım</button><button class="btn sm" id="fInvNo">Şimdi değil</button></div></div></div>
+  <div class="f-inv card" id="fInv" hidden role="group" aria-label="Umi'nin daveti"><span class="f-bobo" id="fInvAv" aria-hidden="true"></span><div><b id="fInvT">Birlikte 3 balon nefesi yapalım mı?</b><div class="tools"><button class="btn big" id="fInvGo"><span aria-hidden="true">🎈</span> Evet, nefes alalım</button><button class="btn sm" id="fInvNo">Şimdi değil</button></div></div></div>
   <div class="tools"><button class="btn" id="fCalm" data-go="calm">Balon nefesi</button></div>
-  <h3 class="sec">Bobo'nun Duygu Pusulası <small lang="en">Emotion Compass</small></h3>
+  <h3 class="sec">Umi'nin Duygu Pusulası <small lang="en">Emotion Compass</small></h3>
   <div class="ecomp" id="eComp" role="group" aria-label="Duygu pusulası"></div>
   <div class="etool card" id="eTool" hidden></div>
   <h3 class="sec">Duygu oyunu</h3>
@@ -427,7 +435,7 @@
   <div id="mzBody"></div>
 </section>
 <section class="scr" id="dstory">
-  <div class="hdr"><button class="round" data-go="tales" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Bobo ve Nehir</h2></div>
+  <div class="hdr"><button class="round" data-go="tales" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Umi ve Nehir</h2></div>
   <div id="dsBody"></div>
 </section>
 <!-- Masal Terzisi & Kuaför -->
@@ -441,14 +449,14 @@
   <div class="hdr"><button class="round" data-go="games" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="wdTitle">Keşif</h2></div>
   <div id="wdBody"></div>
 </section>
-<!-- Bobo'nun Meslekler Dünyası (Paket 13–15) -->
+<!-- Umi'nin Meslekler Dünyası (Paket 13–15) -->
 <section class="scr" id="jobs">
   <div class="hdr"><button class="round" data-go="games" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="jbTitle">Meslekler</h2></div>
   <div id="jbBody"></div>
 </section>
-<!-- Bobo'nun Sihirli Garajı -->
+<!-- Umi'nin Sihirli Garajı -->
 <section class="scr" id="garage">
-  <div class="hdr"><button class="round" data-go="games" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Bobo'nun Sihirli Garajı</h2></div>
+  <div class="hdr"><button class="round" data-go="games" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Umi'nin Sihirli Garajı</h2></div>
   <div id="gaBody"></div>
   <button class="fin" id="gaDone" aria-label="Bitti" hidden><b>Bitti </b><span class="fin-c" aria-hidden="true">✓</span></button>
 </section>
@@ -465,7 +473,7 @@
   <div id="msBody"></div>
 </section>
 <section class="scr" id="move">
-  <div class="hdr"><button class="round" data-go="listen" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Bobo diyor ki</h2><span class="mv-step" id="mvStep"></span></div>
+  <div class="hdr"><button class="round" data-go="listen" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Umi diyor ki</h2><span class="mv-step" id="mvStep"></span></div>
   <p class="intro" id="mvRule"></p>
   <div class="mv-stage"><div class="mv-av" id="mvAv"></div></div>
   <div class="mv-cmd" id="mvCard" hidden><span class="mv-ic" id="mvIc" aria-hidden="true"></span><b lang="en" id="mvEn"></b><span id="mvTr"></span></div>
@@ -590,7 +598,7 @@
 
 <section class="scr" id="stop">
   <div class="box">
-    <div class="rit" id="stopRit" hidden><div class="rit-top"><div class="rit-sv" id="ritSv"></div><span class="rit-bb" id="ritBb" aria-hidden="true"></span></div><p class="rit-t" id="ritT" aria-live="polite"></p><div class="rit-steps" id="ritSteps" role="group" aria-label="Bobo'yu uyut"></div></div>
+    <div class="rit" id="stopRit" hidden><div class="rit-top"><div class="rit-sv" id="ritSv"></div><span class="rit-bb" id="ritBb" aria-hidden="true"></span></div><p class="rit-t" id="ritT" aria-live="polite"></p><div class="rit-steps" id="ritSteps" role="group" aria-label="Umi'yi uyut"></div></div>
     <div class="wave" id="stopAv"></div>
     <div class="breathe" id="stopBr" hidden><i aria-hidden="true"></i><span id="stopBrT" aria-live="polite">Nefes al…</span></div>
     <h2>Bugünlük bu kadar!</h2>
@@ -907,6 +915,7 @@
   <div class="tools"><button class="btn big" id="legalOk">Tamam</button></div>
 </div></div>
 
+<nav class="navbar" id="navBar" aria-label="Ana gezinme" hidden></nav>
 <script src="config.js"></script>
 <script src="studio-manifest.js"></script>
 <script src="varlik.js"></script>

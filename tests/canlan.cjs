@@ -1,4 +1,4 @@
-// Canlanma büyüsü: Nokta Birleştir ve Adım Adım Çiz bitince çizim canlanır, yıldız yağar, Bobo alkışlar, sonra kutlama gelir;
+// Canlanma büyüsü: Nokta Birleştir ve Adım Adım Çiz bitince çizim canlanır, yıldız yağar, Umi alkışlar, sonra kutlama gelir;
 // dokununca "bir daha" oynar; Sen Çiz, Masal Sürsün'de çizilen nesne sahnede kendi işini yapar ve son hâlinde kalır;
 // albümde Canlandır aynı hareketi oynatır; Hareketler azaltılmışsa hiçbir şey kıpırdamaz.
 const fs=require('fs'),path=require('path'),vm=require('vm');
@@ -12,14 +12,14 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const U=await srv.start();const b=await chromium.launch();
   const start=async(o={})=>{const p=await b.newPage(Object.assign({viewport:{width:390,height:844}},o));p.on('pageerror',e=>fail('JS: '+e.message));
     await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,openDots,openLesson,openDstory,get dw(){return dw},get P(){return P}}}');r.fulfill({response:res,body:t})});
-    await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');return p};
+    await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');await p.evaluate(()=>{if(document.querySelector('#hub.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'journey'}))});await p.waitForTimeout(500);return p};
   const winOn=p=>p.evaluate(()=>['win','cele'].some(id=>document.getElementById(id).classList.contains('on')));
   const dots=async p=>{await p.evaluate(()=>__t.openDots('apple'));await p.waitForTimeout(400);const n=await p.$$eval('#dtPage .dt',x=>x.length);
     for(let i=0;i<n;i++)await p.evaluate(i=>document.querySelector(`#dtPage .dt[data-i="${i}"]`).dispatchEvent(new MouseEvent('click',{bubbles:true})),i)};
   // 1) Nokta Birleştir
   {const p=await start();await dots(p);await p.waitForTimeout(2000);
     const st=await p.evaluate(()=>{const s=document.querySelector('#dtPage svg');return {cls:s.getAttribute('class')||'',bobo:!!document.querySelector('#dtPage .alive-fx .alive-bobo svg'),stars:document.querySelectorAll('#dtPage .alive-fx i').length,anim:getComputedStyle(s).animationName}});
-    if(!/alive-wiggle|alive-grow|alive-hop|alive-shine/.test(st.cls))fail('nokta birleştir: şekil canlanmadı: '+st.cls);if(!st.bobo)fail('nokta birleştir: Bobo alkışlamıyor');if(st.stars<8)fail('yıldız yağmuru yok: '+st.stars);if(st.anim==='none')fail('şekil hareket etmiyor');
+    if(!/alive-wiggle|alive-grow|alive-hop|alive-shine/.test(st.cls))fail('nokta birleştir: şekil canlanmadı: '+st.cls);if(!st.bobo)fail('nokta birleştir: Umi alkışlamıyor');if(st.stars<8)fail('yıldız yağmuru yok: '+st.stars);if(st.anim==='none')fail('şekil hareket etmiyor');
     if(await winOn(p))fail('kutlama canlanmayı beklemedi');await p.waitForTimeout(2600);if(!await winOn(p))fail('canlanmadan sonra kutlama gelmedi');
     await p.waitForTimeout(700);{const fx=await p.$$eval('#dtPage .alive-fx',x=>x.map(e=>e.className+':'+e.children.length));if(fx.length)fail('yıldız katmanı temizlenmedi: '+fx)}
     // bir daha: dokununca yeniden oynar, kutlamayı tekrar açmaz
@@ -31,13 +31,13 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     for(let i=0;i<40&&!(await p.evaluate(()=>__t.dw.stage==='paint'));i++){await p.click('#stNext');await p.waitForTimeout(40)}
     if(await p.evaluate(()=>__t.dw.stage)!=='paint')fail('adım adım: boyama aşamasına gelinemedi');
     else{await p.click('#stNext');await p.waitForTimeout(400);const c=await p.getAttribute('#dwC','class')||'';if(!/alive-hop/.test(c))fail('adım adım: kedi zıplamadı: '+c);
-      if(!await p.$('#dwWrap .alive-fx .alive-bobo'))fail('adım adım: Bobo alkışlamıyor');if(await winOn(p))fail('adım adım: kutlama beklemedi');
+      if(!await p.$('#dwWrap .alive-fx .alive-bobo'))fail('adım adım: Umi alkışlamıyor');if(await winOn(p))fail('adım adım: kutlama beklemedi');
       await p.evaluate(()=>document.getElementById('stNext').click());await p.waitForTimeout(2700);if(!await winOn(p))fail('adım adım: kutlama gelmedi')}
     // 3) Albümde Canlandır
     await p.close()}
   {const p=await start({serviceWorkers:'block'});await p.evaluate(()=>__t.openLesson('cat'));await p.waitForTimeout(300);for(let i=0;i<40&&!(await p.evaluate(()=>__t.dw.stage==='paint'));i++){await p.click('#stNext');await p.waitForTimeout(30)}
-    await p.click('#stNext');await p.waitForTimeout(600);await p.reload();await p.waitForTimeout(1500);if(await p.isVisible('#awGo'))await p.click('#awGo');await p.evaluate(()=>__t.show('album',{tab:1}));await p.waitForTimeout(600);
-    const aw=await p.$('#myArt [data-aw]');if(!aw)fail('albümde çizim yok');else{await aw.click();await p.waitForTimeout(400);const c=await p.getAttribute('#awPop img','class')||'';if(!/alive-hop/.test(c))fail('albümde çizim canlanmadı: '+c);if(!await p.$('#awPop .alive-bobo'))fail('albümde Bobo yok')}
+    await p.click('#stNext');await p.waitForTimeout(600);await p.reload();await p.waitForTimeout(1500);if(await p.isVisible('#awGo'))await p.click('#awGo');await p.evaluate(()=>{if(document.querySelector('#hub.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'journey'}))});await p.waitForTimeout(500);await p.evaluate(()=>__t.show('album',{tab:1}));await p.waitForTimeout(600);
+    const aw=await p.$('#myArt [data-aw]');if(!aw)fail('albümde çizim yok');else{await aw.click();await p.waitForTimeout(400);const c=await p.getAttribute('#awPop img','class')||'';if(!/alive-hop/.test(c))fail('albümde çizim canlanmadı: '+c);if(!await p.$('#awPop .alive-bobo'))fail('albümde Umi yok')}
     await p.close()}
   // 4) Sen Çiz, Masal Sürsün: köprü yerine oturur ve kalır
   {const p=await start();await p.evaluate(()=>__t.openDstory('river'));await p.waitForTimeout(500);
@@ -49,7 +49,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   // 5) Hareketler azaltılmış: kıpırtı yok, süre kısa
   {const p=await start({reducedMotion:'reduce'});await dots(p);await p.waitForTimeout(1900);
     const st=await p.evaluate(()=>{const s=document.querySelector('#dtPage svg'),bo=document.querySelector('#dtPage .alive-bobo');return {cls:s.getAttribute('class')||'',a:getComputedStyle(s).animationName,b:bo?getComputedStyle(bo).animationName:'yok'}});
-    if(!/alive-calm/.test(st.cls))fail('azaltılmış: sakin kip yok');if(st.a!=='none')fail('azaltılmış: şekil hareket ediyor: '+st.a);if(st.b!=='none')fail('azaltılmış: Bobo hareket ediyor: '+st.b);
+    if(!/alive-calm/.test(st.cls))fail('azaltılmış: sakin kip yok');if(st.a!=='none')fail('azaltılmış: şekil hareket ediyor: '+st.a);if(st.b!=='none')fail('azaltılmış: Umi hareket ediyor: '+st.b);
     await p.waitForTimeout(1000);if(!await winOn(p))fail('azaltılmış: kutlama gecikti');await p.close()}
   await b.close();srv.stop();
   if(errs.length){console.log('HATA:\n'+errs.join('\n'));process.exit(1)}console.log('Tamam: canlanma büyüsü (nokta birleştir, adım adım, masal, albüm, bir daha, azaltılmış hareket)')})();

@@ -1,4 +1,4 @@
-// Uyku öncesi "bugünün 3 kelimesi" (Sprint 3 · adım 2): Bobo uyuyunca o gün söylenen/duyulan/öğrenilen 3 kelime
+// Uyku öncesi "bugünün 3 kelimesi" (Sprint 3 · adım 2): Umi uyuyunca o gün söylenen/duyulan/öğrenilen 3 kelime
 // resimleriyle sakince gösterilir ve söylenir, sonra her zamanki iyi geceler. Dünkü kelime gelmez; hiç kelime yoksa adım yok.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const U=await srv.start();const b=await chromium.launch();

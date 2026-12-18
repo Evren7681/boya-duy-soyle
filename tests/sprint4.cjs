@@ -1,4 +1,4 @@
-// Sprint 4 "Derinlik ve sağlamlık": kuaför bakım zinciri + Bobo saç boyama, pistte gerçek yol + konfeti, paket dosyası olmadan yedek çalışma
+// Sprint 4 "Derinlik ve sağlamlık": kuaför bakım zinciri + Umi saç boyama, pistte gerçek yol + konfeti, paket dosyası olmadan yedek çalışma
 // ve açılışa yük getirmeme, ilk 15 saniye kartları + Aile paketi sayfası (bayrak arkasında), Dostların Görevi, mevsim boyaması.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const U=await srv.start();const b=await chromium.launch();
@@ -8,13 +8,13 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.addInitScript(()=>{window.__said=[];const ss=window.speechSynthesis;if(ss)ss.speak=u=>{window.__said.push(u.text);setTimeout(()=>{try{u.onend&&u.onend()}catch(e){}},20)}});
     await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,';window.__t={show,day,dk,save,openTailor,openGarage,gaRender,gaTrackGo,gaFinish,missionToday,missionFriend,renderStop,mlLoad,get TK(){return TK},get GA(){return GA},get P(){return P},get pid(){return pid},get scr(){return scr},get pic(){return pic}}}')})});
     await p.goto(U);if(o.intro)return p;
-    await p.click('#wGuest');await p.click(`#wzBody [data-age="${o.age||5}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+    await p.click('#wGuest');await p.click(`#wzBody [data-age="${o.age||5}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');await p.evaluate(()=>{if(document.querySelector('#hub.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'journey'}))});await p.waitForTimeout(500);
     await p.evaluate(()=>{document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on'));__t.P.bed=null;__t.save()});return p};
   const said=p=>p.evaluate(()=>window.__said.join(' | '));
-  // ---- 1) Kuaför: dinle-bul + Bobo'nun saç tutamını boyama (3–4 yaş: 2 seçenek, dokunmak adımı bitirir) ----
+  // ---- 1) Kuaför: dinle-bul + Umi'nin saç tutamını boyama (3–4 yaş: 2 seçenek, dokunmak adımı bitirir) ----
   let p=await page({age:4});
   await p.evaluate(()=>__t.openTailor());await p.waitForTimeout(300);await p.click('[data-tkh="bobo"]');await p.waitForTimeout(500);
-  if(!/Find the shampoo!/.test(await said(p)))fail('Bobo şampuanı istemedi: '+await said(p));
+  if(!/Find the shampoo!/.test(await said(p)))fail('Umi şampuanı istemedi: '+await said(p));
   if(await p.locator('#tkBody [data-tkt]').count()!==2)fail('4 yaşta 2 alet yok');
   if(await p.$eval('#tkBody .ga-care',e=>/🧴|🚿|💨|🪮/.test(e.textContent)))fail('adım şeridi cevabı gösteriyor');
   for(let k=0;k<4;k++){const id=await p.evaluate(()=>window.Bakim.HAIR[__t.TK.L.hair.step].id);await p.click(`[data-tkt="${id}"]`,{force:true});await p.waitForTimeout(150)}
@@ -23,7 +23,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const st=await p.locator('#tkStage').boundingBox();await p.mouse.click(st.x+st.width/2,st.y+st.height*.3);await p.waitForTimeout(200);
   const dye=await p.evaluate(()=>({d:__t.TK.L.hair.dye||{},svg:document.querySelector('#tkStage').innerHTML}));
   const pinkHex=await p.evaluate(()=>(window.PAL_PINK=([...document.querySelectorAll('[data-tkst="pink"]')][0]||{}).style.getPropertyValue('--c').trim()));
-  if(!Object.values(dye.d).length)fail('saç tutamı boyanmadı');else if(!Object.values(dye.d).every(c=>dye.svg.toLowerCase().includes(c.toLowerCase())))fail('boyanan renk Bobo\'nun saçında yok');
+  if(!Object.values(dye.d).length)fail('saç tutamı boyanmadı');else if(!Object.values(dye.d).every(c=>dye.svg.toLowerCase().includes(c.toLowerCase())))fail('boyanan renk Umi\'nin saçında yok');
   if(!/Pink hair!/.test(await said(p)))fail('saç rengi İngilizce söylenmedi');void pinkHex;
   await p.close();
   // ---- 2) Pist: araç yolu izler, varışta konfeti ----

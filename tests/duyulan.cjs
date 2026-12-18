@@ -1,4 +1,4 @@
-// Duyulan kelimeler (Sprint 2 · adım 1): masal dokunma noktası, Ressam Bobo, teraryum öğesi ve Terzi seçimi
+// Duyulan kelimeler (Sprint 2 · adım 1): masal dokunma noktası, Ressam Umi, teraryum öğesi ve Terzi seçimi
 // tek yoldan deftere işlenir: sözlükte resmi olan kelime aralıklı tekrara ve günün kelimelerine girer, 48 saat içinde
 // oyun turunda öncelikli çıkar; resmi olmayan kelime veli panelinde "duyduğu kelimeler" listesinde görünür.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
@@ -13,7 +13,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   await p.evaluate(()=>__t.openPtale('bobo_lost_rainbow'));await p.waitForTimeout(600);
   await p.click('#ptHs [data-hs="cloud"]',{force:true});await p.waitForTimeout(200);
   let s=await st();if(!s.srs.includes('cloud')||!s.words.includes('cloud')||!s.hT.includes('cloud'))fail('masaldaki "cloud" deftere işlenmedi: '+JSON.stringify(s));
-  // 2) teraryum: mantar ev → mushroom (kimlik parçasından) ; 3) ressam Bobo: beret (sözlükte yok)
+  // 2) teraryum: mantar ev → mushroom (kimlik parçasından) ; 3) ressam Umi: beret (sözlükte yok)
   await p.evaluate(()=>__t.show('terra'));await p.waitForTimeout(500);await p.$eval('#vTerra [data-dec="mushroom_cottage"]',e=>e.dispatchEvent(new MouseEvent('click',{bubbles:true})));
   await p.evaluate(()=>__t.show('atelier'));await p.waitForTimeout(400);await p.click('#atPainter [data-bpw="beret"]',{force:true});await p.waitForTimeout(200);
   s=await st();if(!s.hT.some(x=>/mushroom/.test(x)))fail('teraryumdaki mantar ev "mushroom" olarak işlenmedi: '+s.hT);if(!s.hX.includes('beret'))fail('"beret" duyulan kelimelere yazılmadı: '+s.hX);

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Bahçıvan Toto Avatarı">
+        <defs>
+  <filter id="p41_avatar_toto_gardener_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.74" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.042 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="atop"/>
+  </filter>
+</defs>
+        <circle cx="120" cy="120" r="108" fill="#EDF7FB" stroke="#6FA9C8" stroke-width="6"/>
+        <circle cx="120" cy="120" r="96" fill="none" stroke="#C9E1EE" stroke-width="3" stroke-dasharray="8 7"/>
+        <g filter="url(#p41_avatar_toto_gardener_paper)" stroke="#3D322C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M58 170 C58 112 182 112 182 170 Z" fill="#82B696"/>
+          <path d="M84 146 L120 124 L156 146 M120 124 L120 170" fill="none" stroke="#5D8F72" stroke-width="4"/>
+          <circle cx="120" cy="116" r="42" fill="#A6CFA0"/>
+          <circle cx="104" cy="110" r="7.5" fill="#3D322C" stroke="none"/><circle cx="101" cy="107" r="2.5" fill="#FFFDF8" stroke="none"/>
+          <circle cx="136" cy="110" r="7.5" fill="#3D322C" stroke="none"/><circle cx="133" cy="107" r="2.5" fill="#FFFDF8" stroke="none"/>
+          <ellipse cx="90" cy="124" rx="8" ry="5" fill="#EE9A82" opacity="0.52" stroke="none"/>
+          <ellipse cx="150" cy="124" rx="8" ry="5" fill="#EE9A82" opacity="0.52" stroke="none"/>
+          <path d="M108 130 Q120 142 132 130" fill="none" stroke-width="4.5"/>
+          <path d="M84 82 C102 58 138 58 156 82 Z" fill="#F4C76E"/>
+          <ellipse cx="120" cy="84" rx="44" ry="9" fill="#FBE098"/>
+        </g>
+      </svg>

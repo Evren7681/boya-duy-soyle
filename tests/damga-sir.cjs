@@ -27,7 +27,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     for(const it of S.ITEMS)if(!it.en||!it.tr||!it.svg||!['hop','fly','glow'].includes(it.a))fail('eksik nesne: '+it.id);
     const a=S.today('2026-12-15','p1','morning'),b2=S.today('2026-12-15','p1','morning');if(a.item.id!==b2.item.id||a.x!==b2.x)fail('aynı gün aynı sır olmalı');
     let days=new Set();for(let i=1;i<=20;i++){const t=S.today('2026-12-'+String(i).padStart(2,'0'),'p1','evening');days.add(t.item.id);if(!['any','evening'].includes(t.item.when))fail('akşam sabah nesnesi çıktı: '+t.item.id);if(!S.REGIONS.includes(t.region))fail('bölge yok')}
-    for(let i=1;i<=20;i++){const k='2026-11-'+String(i).padStart(2,'0');for(const r of S.REGIONS)if(S.today(k,'p1','day',r).region===r)fail('sır Bobo\'nun bölgesine düştü')}
+    for(let i=1;i<=20;i++){const k='2026-11-'+String(i).padStart(2,'0');for(const r of S.REGIONS)if(S.today(k,'p1','day',r).region===r)fail('sır Umi\'nin bölgesine düştü')}
     if(days.size<4)fail('sır günler arasında yeterince değişmiyor');
     let j=S.jarAdd(null,'bee');if(!j.fresh||j.jar.ids.length!==1)fail('kavanoz ilk ekleme');j=S.jarAdd(j.jar,'bee');if(j.fresh||j.jar.ids.length!==1||j.jar.n!==2)fail('aynı nesne iki kez sayılmamalı');
     let J=null;for(const it of S.ITEMS)J=S.jarAdd(J&&J.jar,it.id);if(!J.full)fail('14 nesneyle kavanoz dolmalı');

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="splash_night_lullaby">
+    <defs>
+      
+  <filter id="p40_splash_night_lullaby_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.042 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="atop"/>
+  </filter>
+
+      <linearGradient id="p40_splash_night_lullaby_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#354166"/>
+        <stop offset="56%" stop-color="#4E5D8A"/>
+        <stop offset="100%" stop-color="#747FA8"/>
+      </linearGradient>
+      <radialGradient id="p40_splash_night_lullaby_orb" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFF4CC" stop-opacity="0.95"/>
+        <stop offset="52%" stop-color="#F8E7AF" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#F8E7AF" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="p40_splash_night_lullaby_mist" cx="50%" cy="100%" r="72%">
+        <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.08"/>
+        <stop offset="100%" stop-color="#FFFDF8" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <g filter="url(#p40_splash_night_lullaby_paper)" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="1280" height="720" fill="url(#p40_splash_night_lullaby_sky)"/>
+
+      <!-- Göksel ışık halkası -->
+      <circle cx="1010" cy="148" r="185" fill="url(#p40_splash_night_lullaby_orb)"/>
+      <path d="M1020 96 C978 102 958 148 978 184 C996 216 1044 218 1068 186 C1038 194 1006 176 1002 146 C998 122 1006 106 1020 96 Z" fill="#F8E7AF" stroke="#3D322C" stroke-width="4.5"/>
+             <g fill="#FFF5CC">
+               <circle cx="190" cy="106" r="4.5"/><circle cx="318" cy="76" r="3.2"/><circle cx="484" cy="120" r="4"/>
+               <circle cx="712" cy="84" r="3.5"/><circle cx="842" cy="134" r="4.5"/><circle cx="1156" cy="96" r="3.8"/>
+               <path d="M254 148 L259 162 L273 166 L259 170 L254 184 L249 170 L235 166 L249 162 Z"/>
+               <path d="M778 126 L782 138 L794 142 L782 146 L778 158 L774 146 L762 142 L774 138 Z"/>
+             </g>
+
+      
+
+      <!-- Yumuşak guaj bulutlar -->
+      <g fill="#6E7BA3" stroke="#3D322C" stroke-width="4" opacity="0.68">
+        <path d="M106 168 C98 134 138 112 178 122 C202 92 264 96 282 128 C320 124 344 156 328 184 C312 202 134 202 106 168 Z"/>
+        <path d="M518 118 C512 94 542 78 572 86 C590 64 636 66 650 92 C678 88 696 112 684 132 C672 146 538 146 518 118 Z"/>
+        <path d="M1086 246 C1080 220 1112 204 1144 212 C1162 190 1208 194 1222 218 C1248 216 1266 240 1252 260 C1238 274 1104 274 1086 246 Z"/>
+      </g>
+
+      <!-- Uzak tepeler & masal kasabası silüeti -->
+      <path d="M-20 468 C220 356 460 398 710 368 C940 340 1120 392 1300 442 L1300 720 L-20 720 Z" fill="#4E6375" stroke="#3D322C" stroke-width="4.5"/>
+      <rect width="1280" height="500" fill="url(#p40_splash_night_lullaby_mist)"/>
+
+      <!-- Sol masal atölye kulübesi -->
+      <g stroke="#3D322C" stroke-width="4.5">
+        <path d="M148 398 L224 328 L300 398 Z" fill="#8D6982"/>
+        <rect x="166" y="398" width="116" height="92" rx="10" fill="#C8C5D6"/>
+        <rect x="208" y="432" width="32" height="58" rx="14" fill="#81B29A"/>
+        <circle cx="224" cy="374" r="14" fill="#FFE18C"/>
+        <rect x="256" y="338" width="20" height="36" rx="5" fill="#D5A67E"/>
+      </g>
+
+      <!-- Sağ masal kulesi & kitaplık evi -->
+      <g stroke="#3D322C" stroke-width="4.5">
+        <path d="M976 382 L1054 308 L1132 382 Z" fill="#64769E"/>
+        <rect x="996" y="382" width="116" height="104" rx="10" fill="#C5C3D6"/>
+        <rect x="1020" y="408" width="28" height="32" rx="8" fill="#FFE18C"/>
+        <rect x="1062" y="408" width="28" height="32" rx="8" fill="#FFE18C"/>
+        <path d="M1054 274 L1054 310" stroke="#3D322C" stroke-width="4"/>
+        <polygon points="1054,274 1094,286 1054,298" fill="#F4C76E"/>
+      </g>
+
+      <!-- Orta tepe & ağaçlar -->
+      <path d="M-20 524 C280 436 620 462 960 448 C1100 442 1210 472 1300 508 L1300 720 L-20 720 Z" fill="#3F5666" stroke="#3D322C" stroke-width="5"/>
+
+      <!-- Sol & sağ organik masal ağaçları -->
+      <g stroke="#3D322C" stroke-width="4.5">
+        <path d="M94 548 L94 470" stroke-width="9"/>
+        <circle cx="94" cy="442" r="46" fill="#4F7269"/>
+        <circle cx="62" cy="462" r="30" fill="#43655D"/>
+        <circle cx="126" cy="464" r="28" fill="#597C72"/>
+
+        <path d="M1182 544 L1182 464" stroke-width="9"/>
+        <circle cx="1182" cy="436" r="48" fill="#4D6D67"/>
+        <circle cx="1148" cy="458" r="30" fill="#5C7B73"/>
+        <circle cx="1216" cy="460" r="28" fill="#42605A"/>
+      </g>
+
+      <!-- Ön plan çayır & kıvrılan masal patikası -->
+      <path d="M-20 578 C320 510 960 510 1300 578 L1300 720 L-20 720 Z" fill="#334857" stroke="#3D322C" stroke-width="5"/>
+      <path d="M460 720 C510 640 554 584 640 532 C682 532 710 540 732 552 C706 604 756 664 832 720 Z" fill="#7B8B99" stroke="#3D322C" stroke-width="4.5"/>
+
+      <!-- Kıyı çiçekleri -->
+      <g stroke="#3D322C" stroke-width="3">
+        <circle cx="242" cy="618" r="10" fill="#F4A3B3"/><circle cx="242" cy="618" r="4" fill="#FCE08E" stroke="none"/>
+        <circle cx="308" cy="648" r="9" fill="#FFFDF8"/><circle cx="308" cy="648" r="4" fill="#F4C76E" stroke="none"/>
+        <circle cx="968" cy="624" r="10" fill="#F6D082"/><circle cx="968" cy="624" r="4" fill="#E07A5F" stroke="none"/>
+        <circle cx="1044" cy="652" r="9" fill="#C4B1DF"/><circle cx="1044" cy="652" r="4" fill="#FFFDF8" stroke="none"/>
+      </g>
+
+      <g>
+               <path d="M126 426 Q640 520 1154 426" fill="none" stroke="#3D322C" stroke-width="3.5" opacity="0.72"/>
+               <circle cx="290" cy="462" r="16" fill="#FFE38E" opacity="0.35"/>
+               <circle cx="290" cy="462" r="9" fill="#FCE08E" stroke="#3D322C" stroke-width="3"/>
+               <circle cx="480" cy="482" r="16" fill="#F4A3B3" opacity="0.35"/>
+               <circle cx="480" cy="482" r="9" fill="#F7B7C2" stroke="#3D322C" stroke-width="3"/>
+               <circle cx="800" cy="482" r="16" fill="#FFE38E" opacity="0.35"/>
+               <circle cx="800" cy="482" r="9" fill="#FCE08E" stroke="#3D322C" stroke-width="3"/>
+               <circle cx="990" cy="462" r="16" fill="#9BC9B8" opacity="0.35"/>
+               <circle cx="990" cy="462" r="9" fill="#A9D7C7" stroke="#3D322C" stroke-width="3"/>
+             </g>
+    </g>
+  </svg>

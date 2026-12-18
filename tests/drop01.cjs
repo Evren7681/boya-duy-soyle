@@ -1,6 +1,6 @@
-// Drop-01 (Bobo hepsi bir arada): drop.json biçimi (yuva adları, 2x2/3x2 sayfa kesme, dokunma noktaları, masal JSON'u, betik reddi)
+// Drop-01 (Umi hepsi bir arada): drop.json biçimi (yuva adları, 2x2/3x2 sayfa kesme, dokunma noktaları, masal JSON'u, betik reddi)
 // ve uygulamadaki bağlantılar: yeni masal (5 sahne, 3. sayfada seçim, sahneye göre dokunma noktaları), Terzi başlıkları,
-// Atölye'de Ressam Bobo, Garaj itfaiye görseli + Evde boya çıktısı, teraryum kasaba öğeleri. Görseller yokken kodla çizim.
+// Atölye'de Ressam Umi, Garaj itfaiye görseli + Evde boya çıktısı, teraryum kasaba öğeleri. Görseller yokken kodla çizim.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs=require('fs'),path=require('path'),os=require('os');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const sharp=require('sharp');
   // ---- 1. tarama: gerçek drop-01 klasörü + sahte görseller ----
@@ -14,7 +14,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
   fs.writeFileSync(path.join(D,'terrarium_town_elements.jpg'),await jpg(1920,1080,'#c8e6c9'));
   fs.writeFileSync(path.join(D,'kotu.js'),'alert(1)');
   const {scan}=await import(path.join(__dirname,'../tools/studio-tara.mjs'));const R=await scan({src:SRC,dst:DST,log:()=>{}});const I=R.items;
-  if(!I['bobo/painter_wave'])fail('ressam Bobo pozu dizine girmedi');
+  if(!I['bobo/painter_wave'])fail('ressam Umi pozu dizine girmedi');
   for(const k of ['artist_beret','flower_crown','space_helmet','sleep_cap'])if(!I['tailor/'+k])fail('2x2 sayfa kesilmedi: tailor/'+k);
   for(const k of ['mushroom_cottage','rainbow_cloud','apple_tree','wildflowers'])if(!I['terrarium/'+k])fail('3x2 sayfa kesilmedi: terrarium/'+k);
   if(I['tailor/artist_beret']&&I['tailor/artist_beret'].w>520)fail('2x2 hücresi yarım boydan büyük');
@@ -56,10 +56,10 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
   const hats=await p.evaluate(()=>{const T=window.Terzi,ids=T.PARTS.crown.items.map(x=>x.id);const L=T.newLook({seed:2});L.out.crown={id:'beret',c:'#e53935',t:'flat'};const a=T.svg(L,{uid:'a'});
     L.out.crown={id:'helmet',c:'#90caf9',t:'flat'};const h=T.svg(L,{uid:'b'});const ph=T.phrase('crown','beret',{en:'red',tr:'kırmızı'},'flat');return {ids,a:/tk-crown/.test(a)&&!/data-studio/.test(a),h:/tk-crown/.test(h),ph:ph&&ph.en}});
   for(const k of ['beret','helmet','sleepcap','wreath'])if(!hats.ids.includes(k))fail('terzi başlığı yok: '+k);if(!hats.a||!hats.h)fail('başlık kodla çizilmedi');if(hats.ph!=='A red artist beret!')fail('başlık cümlesi: '+hats.ph);
-  // c) Atölye: Ressam Bobo kodla çizim + 2 dokunma noktası, kelime söyler
+  // c) Atölye: Ressam Umi kodla çizim + 2 dokunma noktası, kelime söyler
   await p.evaluate(()=>__t.show('atelier'));await p.waitForTimeout(400);
-  if(!(await p.locator('#atPainter .bp-pic svg').count()))fail('Ressam Bobo kodla çizilmedi');
-  if(await p.locator('#atPainter [data-bpw]').count()!==2)fail('Ressam Bobo dokunma noktaları 2 değil');
+  if(!(await p.locator('#atPainter .bp-pic svg').count()))fail('Ressam Umi kodla çizilmedi');
+  if(await p.locator('#atPainter [data-bpw]').count()!==2)fail('Ressam Umi dokunma noktaları 2 değil');
     await p.evaluate(()=>window.__said=[]);await p.click('#atPainter [data-bpw="paintbrush"]',{force:true});await p.waitForTimeout(300);
   if(!(await p.evaluate(()=>window.__said.some(s=>/paintbrush/i.test(s)))))fail('fırça kelimesi söylenmedi');
   // d) teraryum: kasaba öğeleri, dokununca kelime
@@ -75,19 +75,19 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
   await p.evaluate(()=>{const G=__t.GA;G.car=window.Garaj.newCar('firetruck',{seed:1});G.car.c='#e53935';G.stage='hung'});await p.evaluate(()=>__t.gaPrint());await p.waitForTimeout(300);
   if(await p.locator('#jrBox .out-pv').count())fail('Evde boya ebeveyn kapısı olmadan açıldı');
   await p.close();
-  // f) görseller geldiğinde: Ressam Bobo, Terzi beresi, teraryum mantar evi stüdyo görselini kullanır
+  // f) görseller geldiğinde: Ressam Umi, Terzi beresi, teraryum mantar evi stüdyo görselini kullanır
   p=await page({items:I});
   await p.evaluate(()=>__t.show('atelier'));await p.waitForTimeout(400);
-  if(!(await p.locator('#atPainter img[data-vk="bobo/painter_wave"]').count()))fail('Ressam Bobo stüdyo görselini kullanmadı');
-  if(await p.locator('#atPainter [data-bpw]').count()!==2)fail('stüdyo Ressam Bobo dokunma noktaları yok');
+  if(!(await p.locator('#atPainter img[data-vk="bobo/painter_wave"]').count()))fail('Ressam Umi stüdyo görselini kullanmadı');
+  if(await p.locator('#atPainter [data-bpw]').count()!==2)fail('stüdyo Ressam Umi dokunma noktaları yok');
   const st=await p.evaluate(()=>{const T=window.Terzi,L=T.newLook({seed:2});L.out.crown={id:'beret',c:'#e53935',t:'flat'};return T.svg(L,{uid:'s'})});if(!/data-vk="tailor\/artist_beret"/.test(st))fail('Terzi beresi stüdyo hücresini kullanmadı');
   await p.evaluate(()=>__t.show('terra'));await p.waitForTimeout(500);
   if(!(await p.locator('#vTerra [data-dec="mushroom_cottage"][data-studio] image[data-vk="terrarium/mushroom_cottage"]').count()))fail('teraryum mantar evi stüdyo hücresini kullanmadı');
   await p.close();
-  // g) 3–4 yaş: Ressam Bobo dokunma noktaları 96px, yazı gizli
+  // g) 3–4 yaş: Ressam Umi dokunma noktaları 96px, yazı gizli
   p=await page({age:3});await p.evaluate(()=>__t.show('atelier'));await p.waitForTimeout(400);
-  const sz=await p.$$eval('#atPainter [data-bpw]',x=>x.map(e=>Math.min(e.getBoundingClientRect().width,e.getBoundingClientRect().height)));if(!sz.length||sz.some(v=>v<96))fail('3–4 yaşta Ressam Bobo noktaları küçük: '+sz);
-  if(await p.isVisible('#atPainter .bp-txt'))fail('3–4 yaşta Ressam Bobo yazısı görünüyor');
+  const sz=await p.$$eval('#atPainter [data-bpw]',x=>x.map(e=>Math.min(e.getBoundingClientRect().width,e.getBoundingClientRect().height)));if(!sz.length||sz.some(v=>v<96))fail('3–4 yaşta Ressam Umi noktaları küçük: '+sz);
+  if(await p.isVisible('#atPainter .bp-txt'))fail('3–4 yaşta Ressam Umi yazısı görünüyor');
   await p.close();
   await b.close();await srv.stop();fs.rmSync(T,{recursive:true,force:true});
   if(errs.length){console.error('DROP-01 HATALARI:\n- '+errs.join('\n- '));process.exit(1)}console.log('drop01: tamam')})().catch(e=>{console.error(e);process.exit(1)});

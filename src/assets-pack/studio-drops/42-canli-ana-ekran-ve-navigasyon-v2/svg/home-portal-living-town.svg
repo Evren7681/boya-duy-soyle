@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260" role="img" aria-label="Yaşayan Kasaba Portalı">
+        <defs>
+  <filter id="p42_portal_living_town_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.74" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.042 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="atop"/>
+  </filter>
+</defs>
+        <g filter="url(#p42_portal_living_town_paper)" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="8" width="404" height="244" rx="30" fill="#EFFAF1"/>
+          <path d="M8 176 C120 132 280 144 412 174 L412 222 C412 238 398 252 382 252 L38 252 C22 252 8 238 8 222 Z" fill="#9BC99F" stroke="none"/>
+          <path d="M150 252 C178 214 202 188 236 162 C256 162 272 170 284 180 C266 208 286 232 312 252 Z" fill="#F6E5C8"/>
+          <!-- 3 sevimli kasaba evi -->
+          <path d="M62 132 L110 86 L158 132 Z" fill="#E07A5F"/>
+          <rect x="74" y="132" width="72" height="62" rx="8" fill="#FFFDF8"/>
+          <rect x="98" y="156" width="24" height="38" rx="10" fill="#81B29A"/>
+          <path d="M174 118 L224 68 L274 118 Z" fill="#F4C76E"/>
+          <rect x="186" y="118" width="76" height="66" rx="8" fill="#FFFDF8"/>
+          <circle cx="224" cy="144" r="14" fill="#A6D0E4"/>
+          <path d="M286 136 L332 94 L378 136 Z" fill="#B59AD4"/>
+          <rect x="298" y="136" width="68" height="58" rx="8" fill="#FFFDF8"/>
+          <rect x="320" y="156" width="24" height="38" rx="10" fill="#E07A5F"/>
+        </g>
+      </svg>

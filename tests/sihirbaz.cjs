@@ -27,7 +27,7 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   await p.click('#wzBody [data-lim="30"]');await p.click('#wzBody [data-rem="18:30"]');await snap('s3-sure');await p.click('#wzBody .wz-go');
   // plan
   const pl=await p.textContent('#wzBody');if(!/Günde 30 dakika/.test(pl)||!/Harfler ve sayılar/.test(pl)||!/Reklam yok/.test(pl))fail('plan özeti eksik');await snap('s4-plan');await p.click('#wzBody .wz-go');await p.waitForTimeout(300);
-  if(await on()!=='journey')fail('plan kaydedilince yolculuğa dönmedi');if(await p.isVisible('#jrPlan'))fail('plan daveti kaydedildikten sonra kalktı mı: hayır');
+  if(!['journey','hub'].includes(await on()))fail('plan kaydedilince ana ekrana dönmedi');if(await p.isVisible('#jrPlan'))fail('plan daveti kaydedildikten sonra kalktı mı: hayır');
   if((await p.evaluate(()=>JSON.parse(localStorage.bds_profiles)[0].lv))!==1)fail('plan sihirbazında seviye kaydedilmedi')}
   await p.waitForTimeout(250);await p.evaluate(()=>{if(document.querySelector('#journey.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'home'}))});
   const st=await p.evaluate(()=>{const P=__t.P();return {l:P.limit,g:P.goals,i:P.ints}});

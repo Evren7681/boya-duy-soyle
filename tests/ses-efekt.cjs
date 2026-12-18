@@ -16,7 +16,7 @@ const ROOT=path.join(__dirname,'..');
   if(!F.recipe('paint',F.PENTA[3]).some(s=>s.f===F.PENTA[3]))fail('boyama sesinde rengin notası yok');
   const id=F.slug('bobo','Hehe! That tickles!','Hihi! Gıdıklanıyorum!');if(!/^bobo_hehe_that_tickles_[0-9a-f]{4}$/.test(id))fail('kimlik biçimi: '+id);if(id!==F.slug('bobo','Hehe! That tickles!','Hihi! Gıdıklanıyorum!'))fail('kimlik kararsız');
   if(!/^guide_cocuk_[0-9a-f]{4}$/.test(F.slug('guide','','Çocuk')))fail('Türkçe harfler kimlikte sadeleşmiyor: '+F.slug('guide','','Çocuk'));
-  for(const [t,w] of [['Good night, Bobo.','uykulu'],['Great job!','övgü'],['Breathe in slowly.','sakin'],['What colour is it?','meraklı'],['Let\'s go!','neşeli']])if(F.toneOf(t,'')!==w)fail(`ton: "${t}" → ${F.toneOf(t,'')} (beklenen ${w})`);
+  for(const [t,w] of [['Good night, Umi.','uykulu'],['Great job!','övgü'],['Breathe in slowly.','sakin'],['What colour is it?','meraklı'],['Let\'s go!','neşeli']])if(F.toneOf(t,'')!==w)fail(`ton: "${t}" → ${F.toneOf(t,'')} (beklenen ${w})`);
   const mg=F.merge([F.entry('Hi!','Merhaba!','guide')],['en|Hi!','tr|Yeni cümle.','tr|Yeni cümle.','bozuk']);if(mg.length!==2||mg[1].tr_text!=='Yeni cümle.'||mg[1].source!=='uygulama')fail('eksik cümle birleştirme: '+JSON.stringify(mg));
   // 2) audio/manifest.json
   const man=JSON.parse(fs.readFileSync(path.join(ROOT,'audio','manifest.json'),'utf8'));const keys=new Set(JSON.parse(fs.readFileSync(path.join(ROOT,'audio','ses-listesi.json'),'utf8')));
@@ -26,7 +26,7 @@ const ROOT=path.join(__dirname,'..');
     if(e.en_text&&e.tr_text)paired++;if(e.en_text)cover.add('en|'+e.en_text);if(e.tr_text)cover.add('tr|'+e.tr_text)}
   for(const k of keys)if(!cover.has(k)){fail('listede olup manifestte olmayan: '+k);break}
   if(paired<300)fail('eşli satır az: '+paired);
-  const tk=man.find(e=>e.en_text==='Hehe, that tickles!');if(!tk||tk.character!=='bobo'||!tk.tr_text)fail('Bobo gıdıklama satırı eksik: '+JSON.stringify(tk));
+  const tk=man.find(e=>e.en_text==='Hehe, that tickles!');if(!tk||tk.character!=='bobo'||!tk.tr_text)fail('Umi gıdıklama satırı eksik: '+JSON.stringify(tk));
   if(!man.some(e=>e.character==='mascot'))fail('maskot satırı yok');if(!man.some(e=>e.character==='guide'&&e.en_text&&e.tr_text))fail('yönlendirme eşleri yok');
   // 3) içe aktarma aracı (geçici klasörde)
   {const T=fs.mkdtempSync(path.join(os.tmpdir(),'bds-ses-')),A=path.join(T,'audio'),IN=path.join(T,'in');fs.mkdirSync(A);fs.mkdirSync(IN);

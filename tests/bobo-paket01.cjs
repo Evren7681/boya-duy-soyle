@@ -14,37 +14,37 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const pa
   const all=await p.evaluate(()=>BDS_BOBO_PACK01.BOBO_POSES_12.map(x=>{const d=document.createElement('div');d.innerHTML=__t.boboCode(x.id);const s=d.querySelector('svg');
     return {id:x.id,pose:s&&s.dataset.boboPose,slots:[...d.querySelectorAll('[data-slot]')].map(g=>g.dataset.slot).sort().join(),cls:s&&s.getAttribute('class')}}));
   for(const r of all){if(r.pose!==r.id)fail(`poz çizilmedi: ${r.id} → ${r.pose}`);if(r.slots!=='hand,head,neck,outfit,pouch')fail(`${r.id}: 5 yuva yok (${r.slots})`);if(!/bobo01/.test(r.cls||''))fail(`${r.id}: sınıf yok`)}
-  const ids=await p.evaluate(()=>{const a=__t.boboCode('idle_wave'),b=__t.boboCode('idle_wave'),g=s=>(s.match(/id="([^"]+)"/)||[])[1];return [g(a),g(b)]});if(ids[0]===ids[1])fail('iki Bobo aynı gradyan kimliğini kullanıyor');
-  // 2) karşılama: haritadaki Bobo el sallıyor
+  const ids=await p.evaluate(()=>{const a=__t.boboCode('idle_wave'),b=__t.boboCode('idle_wave'),g=s=>(s.match(/id="([^"]+)"/)||[])[1];return [g(a),g(b)]});if(ids[0]===ids[1])fail('iki Umi aynı gradyan kimliğini kullanıyor');
+  // 2) karşılama: haritadaki Umi el sallıyor
   await p.evaluate(()=>__t.show('journey'));await p.waitForTimeout(900);
   const wm=await p.$eval('#wmBobo svg',s=>s.dataset.boboPose).catch(()=>null);if(wm!=='idle_wave')fail('haritada karşılama pozu yok: '+wm);
   // 3) sır: gizli buluntu → merakla bakar, sonra döner
   const sec=await p.$('#wmSec');if(sec){await sec.evaluate(e=>e.click());await p.waitForTimeout(300);const v=await p.$eval('#wmBobo svg',s=>s.dataset.boboPose);if(v!=='curious_peek')fail('sır bulununca curious_peek yok: '+v);
-    await p.waitForTimeout(2600);const v2=await p.$eval('#wmBobo svg',s=>s.dataset.boboPose);if(v2!=='idle_wave')fail('sır sonrası Bobo dönmedi: '+v2)}
-  // 4) ağaç/görev kutlaması: köşede dans eden Bobo, dokunmayı engellemez, kendiliğinden gider
+    await p.waitForTimeout(2600);const v2=await p.$eval('#wmBobo svg',s=>s.dataset.boboPose);if(v2!=='idle_wave')fail('sır sonrası Umi dönmedi: '+v2)}
+  // 4) ağaç/görev kutlaması: köşede dans eden Umi, dokunmayı engellemez, kendiliğinden gider
   await p.evaluate(()=>__t.vtAdd('leaf','kind','test','deneme'));await p.waitForTimeout(150);
   const ch=await p.evaluate(()=>{const e=document.getElementById('bbCheer');if(!e)return null;const r=e.getBoundingClientRect();return {pose:e.querySelector('svg').dataset.boboPose,pe:getComputedStyle(e).pointerEvents,w:r.width,ah:e.getAttribute('aria-hidden')}});
-  if(!ch)fail('ağaç kutlamasında Bobo çıkmadı');else{if(ch.pose!=='celebrate_dance')fail('ağaç kutlaması pozu: '+ch.pose);if(ch.pe!=='none')fail('kutlama Bobo\'su dokunmayı engelliyor');if(ch.ah!=='true')fail('kutlama aria-hidden değil')}
+  if(!ch)fail('ağaç kutlamasında Umi çıkmadı');else{if(ch.pose!=='celebrate_dance')fail('ağaç kutlaması pozu: '+ch.pose);if(ch.pe!=='none')fail('kutlama Umi\'si dokunmayı engelliyor');if(ch.ah!=='true')fail('kutlama aria-hidden değil')}
   await p.screenshot({path:path.join(os.tmpdir(),'bobo01-kutlama.png')});
-  await p.waitForTimeout(3200);if(await p.$('#bbCheer'))fail('kutlama Bobo\'su gitmedi');
+  await p.waitForTimeout(3200);if(await p.$('#bbCheer'))fail('kutlama Umi\'si gitmedi');
   await p.evaluate(()=>__t.vtAdd('flower','calm','calm','Nefes'));await p.waitForTimeout(100);if(await p.$eval('#bbCheer svg',s=>s.dataset.boboPose).catch(()=>null)!=='breathing_calm')fail('sakinleşme çiçeğinde dans var (sakin poz olmalı)');
   // 5) bağlam eşyaları: alkışta fırça, uykuda başlık, pijamada yastık; nefeste kese boş
   const ctxs=await p.evaluate(()=>{const has=(s,sl,id)=>{const d=document.createElement('div');d.innerHTML=s;const g=d.querySelector(`[data-slot="${sl}"]`);return !!(g&&g.innerHTML.trim())};
     return {clap:has(__t.boboHtml('proud_clap'),'hand'),yawn:has(__t.boboCode('sleepy_yawn'),'head'),pj:has(__t.boboCode('pajama_ready'),'hand'),idleHand:has(__t.boboCode('idle_wave'),'hand')}});
   if(!ctxs.clap)fail('bobo-bak alkışında elde fırça yok');if(!ctxs.yawn)fail('esnerken uyku başlığı yok');if(!ctxs.pj)fail('pijamada yıldız yastık yok');if(ctxs.idleHand)fail('seçilmemiş el yuvası dolu');
-  // 6) dolap: 12 eşya 5 yuvada; seçince Bobo'da görünür, ikinci dokunuş çıkarır; eski şapkayla çakışmaz
+  // 6) dolap: 12 eşya 5 yuvada; seçince Umi'de görünür, ikinci dokunuş çıkarır; eski şapkayla çakışmaz
   await p.evaluate(()=>{const P=__t.P;P.wear={own:['partyhat'],on:{t:'partyhat'}};__t.save();__t.wearShop()});await p.waitForTimeout(300);
   const n=await p.$$eval('#jrBox [data-b01]',x=>x.length);if(n!==14)fail('dolapta 12 paket + 2 eski eşya yok: '+n);
   const small=await p.$$eval('#jrBox [data-b01]',x=>x.map(e=>e.getBoundingClientRect()).filter(r=>r.width<96||r.height<96).length);if(small)fail(`4 yaşta ${small} eşya düğmesi 96px'ten küçük`);
   await p.click('#jrBox [data-b01="artist_beret"]');await p.waitForTimeout(200);
   const st=await p.evaluate(()=>({acc:__t.P.bobo01&&__t.P.bobo01.head,old:__t.P.wear.on.t,head:(document.querySelector('#dlBobo [data-slot="head"]')||{}).innerHTML||''}));
-  if(st.acc!=='artist_beret')fail('bere kaydedilmedi');if(st.old)fail('eski şapka yeni bereyle üst üste kaldı');if(!/C56248/i.test(st.head))fail('bere Bobo\'nun başında görünmüyor');
+  if(st.acc!=='artist_beret')fail('bere kaydedilmedi');if(st.old)fail('eski şapka yeni bereyle üst üste kaldı');if(!/C56248/i.test(st.head))fail('bere Umi\'nin başında görünmüyor');
   if(!(await p.evaluate(()=>window.__said.join('|'))).includes('Beret!'))fail('eşya adı söylenmedi');
   await p.click('#jrBox [data-b01="pouch_star_buddy"]');await p.click('#jrBox [data-b01="hero_cape"]');await p.click('#jrBox [data-b01="star_collar"]');await p.click('#jrBox [data-b01="wooden_paintbrush"]');await p.waitForTimeout(150);
-  const five=await p.evaluate(()=>['head','neck','outfit','hand','pouch'].filter(sl=>{const g=document.querySelector(`#wmBobo [data-slot="${sl}"]`);return g&&g.innerHTML.trim()}).length);if(five!==5)fail('5 yuva haritadaki Bobo\'da dolu değil: '+five);
+  const five=await p.evaluate(()=>['head','neck','outfit','hand','pouch'].filter(sl=>{const g=document.querySelector(`#wmBobo [data-slot="${sl}"]`);return g&&g.innerHTML.trim()}).length);if(five!==5)fail('5 yuva haritadaki Umi\'de dolu değil: '+five);
   await p.screenshot({path:path.join(os.tmpdir(),'bobo01-dolap.png')});
   await p.click('#jrBox [data-b01="artist_beret"]');await p.waitForTimeout(100);if(await p.evaluate(()=>!!(__t.P.bobo01||{}).head))fail('ikinci dokunuş bereyi çıkarmadı');
-  // 7) kese: kese eşyası seçilmemişse çocuğun son eseri Bobo'nun cebinden bakar
+  // 7) kese: kese eşyası seçilmemişse çocuğun son eseri Umi'nin cebinden bakar
   await p.click('#jrBox [data-b01="pouch_star_buddy"]');await p.waitForTimeout(100);
   const px='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
   const pk=await p.evaluate(px=>{const k='bds_paintedCreations_v1_'+__t.pid;const L=JSON.parse(localStorage.getItem(k)||'[]');L.push({id:'pc_t',wordEn:'cat',wordTr:'kedi',svgDataUrl:px,createdAt:Date.now()});localStorage.setItem(k,JSON.stringify(L));
@@ -52,10 +52,10 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const pa
     __t.b01Pouch.c=null;const d2=document.createElement('div');d2.innerHTML=__t.boboCode('sleepy_yawn');return {idle:im&&im.getAttribute('href')===px,sleep:!!d2.querySelector('image.b01-cr')}},px);
   if(!pk.idle)fail('kesede çocuğun son eseri yok');if(pk.sleep)fail('uykuda kesede eser var (sakin olmalı)');
   await p.evaluate(()=>{__t.P.bobo01.pouch='pouch_crayon';__t.b01Pouch.c=null});if(await p.evaluate(()=>/b01-cr/.test(__t.boboCode('idle_wave'))))fail('kese eşyası seçiliyken eser de çizildi');
-  // 7b) eski seçim taşınır: Paket 1'de sihirbaz şapkası / pelerin seçmiş çocuk yeni Bobo'da da onu görür
+  // 7b) eski seçim taşınır: Paket 1'de sihirbaz şapkası / pelerin seçmiş çocuk yeni Umi'de da onu görür
   const mig=await p.evaluate(()=>{const P=__t.P,keep=P.bobo01;delete P.bobo01;P.wear.on.t=null;P.boboAcc='wizard_hat';const a=/bw-wizard/.test(__t.boboCode('idle_wave'));
     P.boboAcc='hero_cape';const d=document.createElement('div');d.innerHTML=__t.boboCode('idle_wave');const c=(d.querySelector('[data-slot="outfit"]')||{}).innerHTML||'';P.bobo01=keep;return a+','+!!c.trim()});
-  if(mig!=='true,true')fail('eski Paket 1 seçimi yeni Bobo\'ya taşınmadı: '+mig);
+  if(mig!=='true,true')fail('eski Paket 1 seçimi yeni Umi\'ye taşınmadı: '+mig);
   // 8) uyku ritüeli: esner → pijama → yorgan
   await p.evaluate(()=>{document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on'));const P=__t.P,d=__t.day();P.limit=10;d.sec=10*60;P.ritD='';__t.save()});
   await p.evaluate(()=>__t.show('journey'));await p.waitForTimeout(1200);
@@ -72,6 +72,6 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const pa
     __t.ecOpen.b={isDone:false};__t.ecBobo('gentle_help');const a=sp.querySelector('svg').dataset.boboPose;__t.ecBobo('proud_clap');const b2=sp.querySelector('svg').dataset.boboPose;sp.remove();__t.ecOpen.b=null;return a+','+b2});
   if(br!=='breathing_calm,proud_clap')fail('nefes balonu pozları: '+br);
   // 10) hareket azaltma: animasyon stili yok
-  await p.emulateMedia({reducedMotion:'reduce'});const anim=await p.evaluate(()=>/@keyframes/.test(__t.boboCode('happy_jump')));if(anim)fail('hareket azaltılmışken Bobo hâlâ animasyonlu');
+  await p.emulateMedia({reducedMotion:'reduce'});const anim=await p.evaluate(()=>/@keyframes/.test(__t.boboCode('happy_jump')));if(anim)fail('hareket azaltılmışken Umi hâlâ animasyonlu');
   await b.close();srv.stop();
   if(errs.length){console.error('BOBO PAKET 01:\n- '+errs.join('\n- '));process.exit(1)}console.log('bobo-paket01: tamam (12 poz, 5 yuva, ekran bağları, dolap, ritüel, hareket azaltma)')})().catch(e=>{console.error(e);process.exit(1)});

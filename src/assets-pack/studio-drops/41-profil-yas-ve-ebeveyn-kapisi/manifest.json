@@ -1,0 +1,70 @@
+{
+  "packId": "41-profil-yas-ve-ebeveyn-kapisi",
+  "title": "Çocuk Profili, Yaş Dünyası & Ebeveyn Kapısı UI Kiti",
+  "version": "2.0.0",
+  "svgCount": 10,
+  "module": "profile-and-parent-gate.js",
+  "globalNamespace": "window.BDS_PROFILE_GATE_PACK41",
+  "assets": [
+    {
+      "id": "avatar_bobo_painter",
+      "category": "avatar",
+      "label": "Ressam Bobo",
+      "file": "svg/profile-avatar-bobo-painter.svg"
+    },
+    {
+      "id": "avatar_pipo_explorer",
+      "category": "avatar",
+      "label": "Kâşif Pipo",
+      "file": "svg/profile-avatar-pipo-explorer.svg"
+    },
+    {
+      "id": "avatar_lulu_reader",
+      "category": "avatar",
+      "label": "Masalcı Lulu",
+      "file": "svg/profile-avatar-lulu-reader.svg"
+    },
+    {
+      "id": "avatar_toto_gardener",
+      "category": "avatar",
+      "label": "Bahçıvan Toto",
+      "file": "svg/profile-avatar-toto-gardener.svg"
+    },
+    {
+      "id": "age_world_3_4_deluxe",
+      "category": "age_world",
+      "label": "3–4 Yaş · Minik Kâşif",
+      "file": "svg/profile-age-world-3-4-deluxe.svg"
+    },
+    {
+      "id": "age_world_5_7_deluxe",
+      "category": "age_world",
+      "label": "5–7 Yaş · Masal Kâşifi",
+      "file": "svg/profile-age-world-5-7-deluxe.svg"
+    },
+    {
+      "id": "parent_gate_lantern_lock",
+      "category": "gate_state",
+      "label": "Ebeveyn Kapısı Fener Kilidi",
+      "file": "svg/parent-gate-lantern-lock.svg"
+    },
+    {
+      "id": "parent_dashboard_banner",
+      "category": "gate_state",
+      "label": "Ebeveyn Köşesi Sakin Başlık",
+      "file": "svg/parent-dashboard-banner.svg"
+    },
+    {
+      "id": "empty_shelf_bobo",
+      "category": "gate_state",
+      "label": "İlk Eserini Bekleyen Raf",
+      "file": "svg/state-empty-shelf-bobo.svg"
+    },
+    {
+      "id": "welcome_back_wreath",
+      "category": "gate_state",
+      "label": "Tekrar Hoş Geldin Çelengi",
+      "file": "svg/state-welcome-back-wreath.svg"
+    }
+  ]
+}

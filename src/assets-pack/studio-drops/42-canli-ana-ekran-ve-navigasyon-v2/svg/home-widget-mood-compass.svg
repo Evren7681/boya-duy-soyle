@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Duygu Pusulası">
+        <defs>
+  <filter id="p42_home_mood_compass_widget_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.74" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.042 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="atop"/>
+  </filter>
+</defs>
+        <rect x="12" y="12" width="216" height="216" rx="44" fill="#FFF9EE" stroke="#EEDBC2" stroke-width="4"/>
+        <g filter="url(#p42_home_mood_compass_widget_paper)" stroke="#3D322C" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="120" cy="120" r="72" fill="#FFFDF8"/>
+          <circle cx="120" cy="68" r="14" fill="#FCE08E"/>
+          <circle cx="172" cy="120" r="14" fill="#8BBBD9"/>
+          <circle cx="120" cy="172" r="14" fill="#81B29A"/>
+          <circle cx="68" cy="120" r="14" fill="#F4A3B3"/>
+          <polygon points="120,84 134,120 120,156 106,120" fill="#E07A5F"/>
+          <circle cx="120" cy="120" r="8" fill="#FFFDF8"/>
+        </g>
+      </svg>

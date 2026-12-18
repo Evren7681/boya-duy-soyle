@@ -1,5 +1,5 @@
 // Odak kartı (Oyun Meydanı + Masallar) ve karşılama ekranındaki 3 kartlık ebeveyn tanıtımı.
-// 3–4 yaş: tek büyük "Bobo'nun önerisi" kartı, liste "Tümünü Gör" ile açılır; 5–7 yaş: liste açık başlar.
+// 3–4 yaş: tek büyük "Umi'nin önerisi" kartı, liste "Tümünü Gör" ile açılır; 5–7 yaş: liste açık başlar.
 // Karşılama: 3 kart + Atla; "Hemen Başla"yı asla engellemez; bir kez gösterilir; ebeveyn panelinde "Neler farklı?" ile tekrar.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
 (async()=>{const errs=[];const fail=m=>errs.push(m);
@@ -31,7 +31,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     // ebeveyn panelinden yeniden: "Neler farklı?"
     await p.evaluate(()=>__t.show('parent'));await W(p,300);
     if(!await p.$('#pNewB'))fail('ebeveyn panelinde "Neler farklı?" yok');else{await p.evaluate(()=>document.getElementById('pNewB').click());await W(p,200);
-      if(await p.$$eval('#jrBox .in-c',x=>x.length)!==3)fail('"Neler farklı?" 3 kart açmadı');{const t2=await p.textContent('#jrBox');for(const k of ['kahraman','Bobo\'yu Uyut','Akşam Sofrası'])if(!t2.includes(k))fail('"Neler farklı?"da yok: '+k)}await p.click('#inOk');if(await p.isVisible('#jrDlg.on'))fail('Tamam diyaloğu kapatmadı')}
+      if(await p.$$eval('#jrBox .in-c',x=>x.length)!==3)fail('"Neler farklı?" 3 kart açmadı');{const t2=await p.textContent('#jrBox');for(const k of ['kahraman','Umi\'yi Uyut','Akşam Sofrası'])if(!t2.includes(k))fail('"Neler farklı?"da yok: '+k)}await p.click('#inOk');if(await p.isVisible('#jrDlg.on'))fail('Tamam diyaloğu kapatmadı')}
     // 6 yaş: liste açık başlar
     await p.evaluate(()=>__t.show('games'));await W(p,300);
     if(!await p.isVisible('#gmFc'))fail('6 yaş: oyunlarda odak kartı yok');if(!await p.isVisible('#gmList [data-gm]'))fail('6 yaş: oyun listesi kapalı başladı');
@@ -43,7 +43,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(!await p.isVisible('#gmFc'))fail('3 yaş: odak kartı yok');
     if(await p.isVisible('#gmList [data-gm]'))fail('3 yaş: oyun listesi açık başladı');
     const r=await p.$eval('#gmFc',e=>{const r=e.getBoundingClientRect();return {w:r.width,h:r.height}});if(r.h<100||r.w<300)fail('3 yaş: odak kartı büyük değil '+JSON.stringify(r));
-    if(!await p.$('#gmFc .fc-bb svg'))fail('odak kartında Bobo yok');
+    if(!await p.$('#gmFc .fc-bb svg'))fail('odak kartında Umi yok');
     const tg=await p.$eval('#gmFcT',e=>({t:e.getAttribute('aria-label'),h:e.getBoundingClientRect().height,a:e.getAttribute('aria-expanded')}));if(tg.t!=='Tümünü Gör'||tg.h<48||tg.a!=='false')fail('Tümünü Gör düğmesi: '+JSON.stringify(tg));
     await p.click('#gmFcT');await W(p,300);if(!await p.isVisible('#gmList [data-gm]'))fail('Tümünü Gör listeyi açmadı');
     if(await p.$eval('#gmFcT',e=>e.getAttribute('aria-expanded'))!=='true')fail('aria-expanded güncellenmedi');

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260" role="img" aria-label="Uyku ve Duygu Bahçesi Portalı">
+        <defs>
+  <filter id="p42_portal_calm_bedtime_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.74" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.042 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="atop"/>
+  </filter>
+</defs>
+        <g filter="url(#p42_portal_calm_bedtime_paper)" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="8" width="404" height="244" rx="30" fill="#46547F"/>
+          <path d="M8 188 C130 156 290 156 412 188 L412 222 C412 238 398 252 382 252 L38 252 C22 252 8 238 8 222 Z" fill="#39496B" stroke="none"/>
+          <!-- Hilal ay & uyuyan bulut -->
+          <path d="M148 58 C102 66 80 116 102 158 C122 194 176 196 202 162 C168 170 132 150 128 116 C124 90 134 72 148 58 Z" fill="#F8E7AF"/>
+          <path d="M196 170 C190 144 218 128 248 134 C266 112 314 114 328 140 C356 138 374 162 362 184 C348 200 214 200 196 170 Z" fill="#FFFDF8"/>
+          <path d="M254 160 Q264 168 274 160 M294 160 Q304 168 314 160" fill="none" stroke-width="3.8"/>
+          <!-- Yıldızlar -->
+          <circle cx="256" cy="70" r="5" fill="#FCE08E" stroke="none"/>
+          <circle cx="328" cy="88" r="6" fill="#FCE08E" stroke="none"/>
+          <path d="M294 52 L299 64 L311 68 L299 72 L294 84 L289 72 L277 68 L289 64 Z" fill="#FCE08E" stroke-width="2.5"/>
+        </g>
+      </svg>

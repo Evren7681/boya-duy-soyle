@@ -1,7 +1,7 @@
 // yol.js: çıkmaz sokaksız yol. Saf yardımcılar; DOM'a dokunmaz.
-// suggest: arama boş dönünce ya da yaş filtresi bir kategoriyi boşaltınca Bobo'nun göstereceği 3 resim
-// next: "Bitti ✓" sonrası iki resimli kart (Bir daha + Bobo'nun önerisi)
-// idleTarget: Bobo'nun İşaret Parmağı için ekran durumuna göre gösterilecek düğme (3–4 yaşta ayrıca Gölge Parmak eli)
+// suggest: arama boş dönünce ya da yaş filtresi bir kategoriyi boşaltınca Umi'nin göstereceği 3 resim
+// next: "Bitti ✓" sonrası iki resimli kart (Bir daha + Umi'nin önerisi)
+// idleTarget: Umi'nin İşaret Parmağı için ekran durumuna göre gösterilecek düğme (3–4 yaşta ayrıca Gölge Parmak eli)
 (function(){
   const IDLE_MS=12000,IDLE_MS_MINI=8000;   // 3–4 yaş (okuma bilmeyen) daha erken, 8 sn'de yardım görür (Gölge Parmak)
   const idleMs=age=>age!=null&&age<=4?IDLE_MS_MINI:IDLE_MS;

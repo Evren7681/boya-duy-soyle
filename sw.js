@@ -8,7 +8,7 @@ const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'studio-manifest.js', 
   'audio/index.json', 'config.js', 'privacy.html', 'fonts/fredoka-latin.woff2', 'fonts/fredoka-latin-ext.woff2',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
-// stüdyo görselleri: dizindeki "pre" işaretli olanlar (Bobo pozları) kurulumda önbelleğe girer; adları içerik özetli olduğu için önce önbellek
+// stüdyo görselleri: dizindeki "pre" işaretli olanlar (Umi pozları) kurulumda önbelleğe girer; adları içerik özetli olduğu için önce önbellek
 try { importScripts('studio-manifest.js'); } catch (e) {}
 const STUDIO = () => { const it = (self.BDS_STUDIO && self.BDS_STUDIO.items) || {}; return Object.keys(it).filter(k => it[k].pre).map(k => it[k].u); };
 self.addEventListener('install', e => {

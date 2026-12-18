@@ -1,4 +1,4 @@
-// Nazik oyun: yanlış kart yumuşakça yalpalar ve solar; aynı soruda 2. yanlışta doğru seçenek parlar (+ Bobo gösterir);
+// Nazik oyun: yanlış kart yumuşakça yalpalar ve solar; aynı soruda 2. yanlışta doğru seçenek parlar (+ Umi gösterir);
 // art arda iki görevde ipucu gerekirse sonraki görevde bir seçenek eksik gelir; 5 görevlik tur bitince yıldız adaya uçar,
 // Oyun Adası'na kalıcı bir parça eklenir ve haritadaki kartta görünür.
 const fs=require('fs'),path=require('path'),vm=require('vm');
@@ -18,7 +18,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');return p};
   const ready=p=>p.waitForFunction(()=>!document.getElementById('fun').classList.contains('listen'),null,{timeout:10000}).catch(()=>{});
   const tap=(p,sel)=>p.evaluate(s=>{const e=document.querySelector(s);if(!e)return false;e.dispatchEvent(new MouseEvent('click',{bubbles:true}));return true},sel);
-  // 1) Bul bakalım: yumuşak yanlış, 2. yanlışta parlama + Bobo, tur sonu ada
+  // 1) Bul bakalım: yumuşak yanlış, 2. yanlışta parlama + Umi, tur sonu ada
   {const p=await start();await p.evaluate(()=>__t.startRun('find'));await p.waitForTimeout(300);await ready(p);
     const right=await p.evaluate(()=>{const q=document.getElementById('fQ').firstChild.textContent;const m=q.match(/is the (.+)\?/);return m?m[1]:''});
     const ids=await p.evaluate(()=>[...document.querySelectorAll('#arena .cd')].map(b=>({id:b.dataset.id,en:b.getAttribute('aria-label')})));
@@ -30,7 +30,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
       if(!s1.nz||!s1.ruled)fail('yanlış kart yalpalayıp solmadı');if(s1.anim!=='nzWob')fail('yanlış kart yumuşak yalpalamıyor: '+s1.anim);if(s1.glow)fail('ilk yanlışta ipucu erken geldi');
       await tap(p,`#arena .cd[data-id="${wr[1]}"]`);await p.waitForTimeout(700);
       const s2=await p.evaluate(a=>{const b=document.querySelector(`#arena .cd[data-id="${a}"]`);const bo=b.querySelector('.gl-bobo');return {g:b.classList.contains('gl-hint'),others:document.querySelectorAll('#arena .gl-hint').length,bobo:!!(bo&&bo.querySelector('svg')),sh:getComputedStyle(b).boxShadow,bv:bo?bo.getBoundingClientRect().width:0}},ans);
-      if(!s2.g)fail('2. yanlışta doğru seçenek parlamadı');if(s2.others!==1)fail('birden fazla seçenek parlıyor');if(!s2.bobo||s2.bv<30)fail('Bobo doğru kartı göstermiyor');if(!/255, 213, 79|rgb\(255, 2/.test(s2.sh))fail('parlama görünmüyor: '+s2.sh);
+      if(!s2.g)fail('2. yanlışta doğru seçenek parlamadı');if(s2.others!==1)fail('birden fazla seçenek parlıyor');if(!s2.bobo||s2.bv<30)fail('Umi doğru kartı göstermiyor');if(!/255, 213, 79|rgb\(255, 2/.test(s2.sh))fail('parlama görünmüyor: '+s2.sh);
       if(!await p.evaluate(()=>__t.run.hinted))fail('tur ipucu almış sayılmadı');
       await tap(p,`#arena .cd[data-id="${ans}"]`);await p.waitForTimeout(1600);if(await p.evaluate(()=>__t.run.n)!==1)fail('doğru seçenekle görev bitmedi')}
     // tur sonu: 5. görev → ada
@@ -52,11 +52,11 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
       const g=document.querySelector('#arena .tile.gl-hint');return {w,dis:wrong.classList.contains('ruled'),g:g?g.textContent:null}});
     if(!r.skip){if(r.dis)fail('kelime yap: yanlış harf kalıcı kapandı (sonra gerekebilir)');if(r.g!==r.w[0])fail('kelime yap: sıradaki harf parlamadı: '+r.g)}
     await p.close()}
-  // 3) Kelime balonları: 2. yanlışta doğru balonlar parlar (Bobo yok, hareketli)
+  // 3) Kelime balonları: 2. yanlışta doğru balonlar parlar (Umi yok, hareketli)
   {const p=await start();await p.evaluate(()=>__t.startRun('bpop'));await p.waitForTimeout(300);await ready(p);
     for(let i=0;i<2;i++){await p.waitForFunction(()=>document.querySelector('#arena .fly:not(.is-t):not(.ruled):not(.pop)'),null,{timeout:8000}).catch(()=>{});await tap(p,'#arena .fly:not(.is-t):not(.ruled):not(.pop)');await p.waitForTimeout(100)}
     const g=await p.evaluate(()=>({g:document.querySelectorAll('#arena .fly.is-t.gl-hint').length,t:document.querySelectorAll('#arena .fly.is-t').length,bo:!!document.querySelector('#arena .gl-bobo')}));
-    if(!g.t)fail('balon: hedef balon yok');else if(g.g<1)fail('balon: doğru balonlar parlamadı');if(g.bo)fail('balon: hareketli balonda Bobo olmamalı');
+    if(!g.t)fail('balon: hedef balon yok');else if(g.g<1)fail('balon: doğru balonlar parlamadı');if(g.bo)fail('balon: hareketli balonda Umi olmamalı');
     await p.close()}
   // 4) Görünmez yastık: art arda iki ipuçlu turdan sonra bir seçenek eksik
   {const p=await start();const r=await p.evaluate(()=>{__t.CUSH.h=2;__t.CUSH.on=true;__t.startRun('find');return document.querySelectorAll('#arena .cd').length});
@@ -69,4 +69,4 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(r.an!=='none')fail('azaltılmış: yanlış kart hareket ediyor');if(!r.g)fail('azaltılmış: ipucu yok');if(r.ga!=='none')fail('azaltılmış: parlama nabız atıyor');
     await p.close()}
   await b.close();srv.stop();
-  if(errs.length){console.log('HATA:\n'+errs.join('\n'));process.exit(1)}console.log('Tamam: nazik oyun (yumuşak yanlış, 2. yanlışta ipucu + Bobo, balon ipucu, kelime yap, yastık, ada büyüyor, azaltılmış hareket)')})();
+  if(errs.length){console.log('HATA:\n'+errs.join('\n'));process.exit(1)}console.log('Tamam: nazik oyun (yumuşak yanlış, 2. yanlışta ipucu + Umi, balon ipucu, kelime yap, yastık, ada büyüyor, azaltılmış hareket)')})();

@@ -21,7 +21,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   if(await p.locator('[data-tkh]').count()<4)fail('karakter seçimi eksik');
   await p.click('[data-tkh="hero"]');await W(p,200);
   if(!(await p.isVisible('#tkStage')))fail('kuaför sahnesi yok');
-  // bakım zinciri (bakim.js): Bobo aleti İngilizce ister, çocuk bulur; 6 yaşta 4 seçenek, yanlış alet adımı ilerletmez
+  // bakım zinciri (bakim.js): Umi aleti İngilizce ister, çocuk bulur; 6 yaşta 4 seçenek, yanlış alet adımı ilerletmez
   const cur=()=>p.evaluate(()=>window.Bakim.HAIR[__t.TK.L.hair.step].id);
   if(await p.locator('#tkBody [data-tkt]').count()!==4)fail('6 yaşta 4 kuaför aleti yok');
   {const wrong=await p.evaluate(()=>[...document.querySelectorAll('#tkBody [data-tkt]')].map(b=>b.dataset.tkt).find(k=>k!=='shampoo'));await p.click(`[data-tkt="${wrong}"]`);await W(p,150);
@@ -57,7 +57,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   p=await start(3);await p.evaluate(()=>__t.openTailor());await W(p,200);
   if(!(await p.evaluate(()=>document.documentElement.classList.contains('quiet'))))fail('3 yaşta sessiz düzen yok');
   await p.click('[data-tkh="bunny"]');await W(p,200);
-  // 3–4 yaş: 2 seçenek; Bobo'nun istediği alete dokunmak adımı bitirir
+  // 3–4 yaş: 2 seçenek; Umi'nin istediği alete dokunmak adımı bitirir
   if(await p.locator('#tkBody [data-tkt]').count()!==2)fail('3 yaşta 2 kuaför aleti yok');
   for(let k=0;k<4;k++){const id=await p.evaluate(()=>window.Bakim.HAIR[__t.TK.L.hair.step].id);await p.click(`[data-tkt="${id}"]`,{force:true});await W(p,120)}
   if(await p.evaluate(()=>__t.TK.L.hair.step)!==4)fail('3 yaşta tek dokunuşla kuaför tamamlanmadı');

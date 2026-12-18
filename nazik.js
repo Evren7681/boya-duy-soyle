@@ -1,5 +1,5 @@
 // nazik.js: Oyun Adası'nda sıfır hayal kırıklığı (saf yardımcılar, DOM'a yalnızca verilen öğeler üzerinden dokunur)
-// - hint: aynı soruda 2. yanlışta doğru seçenek yumuşakça parlar (+ Bobo kenardan gösterir)
+// - hint: aynı soruda 2. yanlışta doğru seçenek yumuşakça parlar (+ Umi kenardan gösterir)
 // - cushion: art arda 2 görevde ipucu gerekirse bir sonraki görevde bir seçenek eksik gelir
 // - isle: her 5 görevlik tur adaya kalıcı bir parça ekler; ilerleme asla geri gitmez
 (function(){

@@ -1,6 +1,6 @@
 // Çıkmaz sokaksız yol + emeği kutlama: çocukta rakamsız Oyun Güneşi (dakika ebeveyn panelinde), boş arama/kategoride
-// Bobo'nun 3 renkli önerisi, Serbest Çiz'de boyamayla aynı araç çubuğu, Renk Karıştır / Çizgi / Masalını Yap / Serbest Çiz
-// sonunda "Bitti ✓" kutlaması + Sanat Duvarı + iki resimli kart, 12 sn boşta Bobo'nun İşaret Parmağı.
+// Umi'nin 3 renkli önerisi, Serbest Çiz'de boyamayla aynı araç çubuğu, Renk Karıştır / Çizgi / Masalını Yap / Serbest Çiz
+// sonunda "Bitti ✓" kutlaması + Sanat Duvarı + iki resimli kart, 12 sn boşta Umi'nin İşaret Parmağı.
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const R=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
@@ -22,7 +22,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const U=await srv.start();const b=await chromium.launch();
   const start=async(age,o={})=>{const p=await b.newPage(Object.assign({viewport:{width:390,height:844}},o));p.on('pageerror',e=>fail('JS: '+e.message));
     await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={THEMES,PICS,ageOK,show,renderHome,renderParent,openDraw,openLines,openMyStory,gnL,day,save,get P(){return P},get scr(){return scr}}}');r.fulfill({response:res,body:t})});
-    await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${age}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+    await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${age}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');await p.evaluate(()=>{if(document.querySelector('#hub.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'journey'}))});await p.waitForTimeout(500);
     await cl(p);return p};
   const cl=p=>p.evaluate(()=>document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on')));
   const waitNext=async(p,what)=>{try{await p.waitForSelector('#jrDlg.on .nx-g',{timeout:9000})}catch(e){fail(what+': Bitti sonrası iki kart çıkmadı')}};
@@ -33,15 +33,15 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(!r.vis)fail('haritada oyun güneşi yok');if(r.txt)fail('güneşte yazı var: '+r.txt);if(r.ph!=='high')fail('başta güneş yüksekte değil: '+r.ph);
     if(await p.evaluate(()=>/\bdk\b/.test(document.querySelector('.scr.on').textContent)))fail('haritada dakika yazısı var');
     await p.evaluate(()=>{__t.day().sec=__t.P.limit*60-100});await p.waitForTimeout(5600);
-    r=await p.evaluate(()=>({ph:document.getElementById('pSun').dataset.ph,w:document.getElementById('warn').textContent}));if(r.ph!=='set')fail('son 2 dakikada güneş batmıyor: '+r.ph);if(/\d/.test(r.w))fail('uyarıda rakam var: '+r.w);
+    r=await p.evaluate(()=>({ph:document.getElementById('pSun').dataset.ph,w:document.getElementById('warn').innerText}));if(r.ph!=='set')fail('son 2 dakikada güneş batmıyor: '+r.ph);if(/\d/.test(r.w))fail('uyarıda rakam var: '+r.w);
     await p.evaluate(()=>{__t.show('settings');__t.renderParent()});await p.waitForTimeout(300);const hl=await p.evaluate(()=>(document.getElementById('hlMin')||{}).textContent||'');if(!/dk oynandı/.test(hl)||!/dk kaldı/.test(hl))fail('ebeveyn panelinde dakika yok: '+hl);
     await p.close()}
-  // 2) Bobo'nun önerileri
+  // 2) Umi'nin önerileri
   {const p=await start(5);await p.evaluate(()=>__t.show('home',{tab:1}));await p.waitForTimeout(300);await cl(p);
     await p.fill('#picQ','zzqx');await p.waitForTimeout(300);if(!await p.isVisible('#picSug'))fail('boş aramada öneri yok');
     const ids=await p.$$eval('#sugG .sug-c',a=>a.map(x=>x.dataset.id));if(ids.length!==3)fail('3 öneri kartı yok: '+ids);
     const filled=await p.$$eval('#sugG .sug-c .r',a=>a.filter(r=>r.getAttribute('fill')&&r.getAttribute('fill')!=='#fff').length);if(filled<3)fail('öneriler renkli değil');
-    if(await p.$('#sugBobo svg')===null)fail('Bobo yok');
+    if(await p.$('#sugBobo svg')===null)fail('Umi yok');
     await p.click('#sugG .sug-c');await p.waitForTimeout(400);if(await p.evaluate(()=>__t.scr)!=='color')fail('öneri kartı boyamayı açmadı');
     await p.evaluate(()=>__t.show('home',{tab:1}));await p.fill('#picQ','');await p.waitForTimeout(200);if(await p.isVisible('#picSug'))fail('normal listede öneri kutusu açık');
     await p.close()}
@@ -84,8 +84,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await cl(p);await p.waitForTimeout(4000);await cl(p);
     // 12 sn boşta işaret
     await p.click('#pots button[data-i="0"]');await p.click('#pots button[data-i="2"]');await p.waitForTimeout(12600);
-    const pt=await p.evaluate(()=>{const e=document.querySelector('.idle-pt');return e?e.id:null});if(pt!=='mixGo')fail('boşta Bobo Karıştır!ı göstermedi: '+pt);
-    if(!await p.$('.idle-pt .gl-bobo'))fail('işaret eden Bobo yok');
+    const pt=await p.evaluate(()=>{const e=document.querySelector('.idle-pt');return e?e.id:null});if(pt!=='mixGo')fail('boşta Umi Karıştır!ı göstermedi: '+pt);
+    if(!await p.$('.idle-pt .gl-bobo'))fail('işaret eden Umi yok');
     await p.mouse.click(5,5);await p.waitForTimeout(100);if(await p.$('.idle-pt,.gl-bobo'))fail('dokununca işaret kaybolmadı');
     await p.close()}
   // 5) Çizgi çalışması: çizgiyi çiz → Bitti ✓ → kutlama + duvar + kartlar
@@ -104,4 +104,4 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     const ic=await p.$$eval('#myArt [data-aw] i',a=>a.map(x=>x.textContent));if(!ic.includes('📖'))fail('duvarda masal simgesi yok: '+ic);
     await p.close()}
   await b.close();srv.stop();
-  if(errs.length){console.log('✗ yol:\n  '+errs.join('\n  '));process.exit(1)}console.log('✓ yol: oyun güneşi, Bobo önerileri, ortak araçlar, Bitti döngüsü, işaret parmağı')})();
+  if(errs.length){console.log('✗ yol:\n  '+errs.join('\n  '));process.exit(1)}console.log('✓ yol: oyun güneşi, Umi önerileri, ortak araçlar, Bitti döngüsü, işaret parmağı')})();

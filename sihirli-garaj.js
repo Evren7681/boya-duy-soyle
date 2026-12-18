@@ -1,4 +1,4 @@
-// Bobo'nun Sihirli Garajı: saf modül (DOM'a dokunmaz). Araç durumu → SVG (yan görünüm), çamur lekeleri, su damlaları, gevşek tekerlek,
+// Umi'nin Sihirli Garajı: saf modül (DOM'a dokunmaz). Araç durumu → SVG (yan görünüm), çamur lekeleri, su damlaları, gevşek tekerlek,
 // bakım zinciri (köpürt → durula → kurula → tamir; her aleti İngilizce adıyla bul),
 // modifiyeler (dev tekerlek, siren, kanat, roket egzozu), damgalar ve test pisti; seçimlerin İngilizce kalıpları.
 (function(){

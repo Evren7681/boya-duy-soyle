@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Ressam Bobo Avatarı">
+        <defs>
+  <filter id="p41_avatar_bobo_painter_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.74" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.042 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="atop"/>
+  </filter>
+</defs>
+        <circle cx="120" cy="120" r="108" fill="#FFF3E4" stroke="#E07A5F" stroke-width="6"/>
+        <circle cx="120" cy="120" r="96" fill="none" stroke="#F4D7BE" stroke-width="3" stroke-dasharray="8 7"/>
+        <g filter="url(#p41_avatar_bobo_painter_paper)" stroke="#3D322C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M80 96 C66 56 88 46 102 82 Z" fill="#E39B5A"/>
+          <path d="M160 96 C174 56 152 46 138 82 Z" fill="#E39B5A"/>
+          <path d="M78 86 C90 54 152 54 162 86 C138 96 102 96 78 86 Z" fill="#E07A5F"/>
+          <path d="M68 136 C68 82 172 82 172 136 C172 178 148 192 120 192 C92 192 68 178 68 136 Z" fill="#E39B5A"/>
+          <path d="M94 152 C100 136 140 136 146 152 C148 172 134 182 120 182 C106 182 92 172 94 152 Z" fill="#FFF4E0" stroke-width="4"/>
+          <circle cx="98" cy="130" r="8" fill="#3D322C" stroke="none"/><circle cx="95" cy="127" r="2.8" fill="#FFFDF8" stroke="none"/>
+          <circle cx="142" cy="130" r="8" fill="#3D322C" stroke="none"/><circle cx="139" cy="127" r="2.8" fill="#FFFDF8" stroke="none"/>
+          <ellipse cx="84" cy="146" rx="9" ry="5.5" fill="#EE9A82" opacity="0.55" stroke="none"/>
+          <ellipse cx="156" cy="146" rx="9" ry="5.5" fill="#EE9A82" opacity="0.55" stroke="none"/>
+          <path d="M114 148 C117 143 123 143 126 148 C123 155 117 155 114 148 Z" fill="#3D322C" stroke="none"/>
+          <path d="M108 162 Q120 174 132 162" fill="none" stroke-width="4.5"/>
+        </g>
+      </svg>

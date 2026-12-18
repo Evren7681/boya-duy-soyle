@@ -108,8 +108,11 @@ Amaç: prototipten **Google Play ve App Store'da öne çıkan, reklamsız, adil 
   Abonelik / tek seferlik paket yalnızca **ebeveyn kapısı arkasında**, şeffaf fiyatla. Kodda yalnız temiz bir
   özellik bayrağı + hak (entitlement) katmanı olarak hazırlanır (`tiers.js`, kapalı). **Çocuk oyunun ortasında asla ödeme duvarına çarpmaz;**
   kilitli içerik çocuğa "kilitli" diye gösterilmez.
-- **İmza omurgası:** Oyun Güneşi (`sure.js`), 3 adımlı Bobo'yu Uyut kapanışı, Duygu Pusulası → Nefes Balonu / Öfke Karalama → Gökkuşağı,
+- **İmza omurgası:** Oyun Güneşi (`sure.js`), 3 adımlı Umi'yi Uyut kapanışı, Duygu Pusulası → Nefes Balonu / Öfke Karalama → Gökkuşağı,
   İyilik Ağacı (`agac.js`), Akşam Sofrası Kartı.
+- **Rehberler (2026-12-18 kararı):** eski Bobo'nun adı artık **Umi** (kız karakter, çiçek tokası); ikiz kardeşi **Babi** (erkek karakter, yıldızlı atkı).
+  Çocuk ikisinden birini "rehberim" seçer; ikisi her zaman birlikte sunulur, yaşa ya da cinsiyete göre süzülmez, renk ayrımı yok.
+  Kod adları (`boboHtml`, `BDS_BOBO_PACK01`, `data-jbch="bobo"`) değişmedi; yeni paket metinlerindeki "Bobo" `tools/ad-umi.mjs` ile Umi'ye çevrilir.
 - **Açık atölyeler:** Masal Terzisi & Kuaför, Sihirli Garaj & Pist: "kız/erkek" etiketi olmadan herkesin.
 
 ## Piyasa kıyası (kopyalama değil, sentez)
@@ -154,5 +157,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-18)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.71` (stüdyo paketleri 37–39), `main` ile aynı. Sıradaki öneriler HANDOFF.md'de.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.71`; `main`'de `.72` hazır (paketler 40–42 uygulama kabuğu + Umi & Babi), canlıya alınma onayı bekliyor.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

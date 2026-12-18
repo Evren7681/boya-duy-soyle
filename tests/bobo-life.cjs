@@ -1,4 +1,4 @@
-// Yaşayan Bobo: dokununca tepki (art arda aynısı yok, 3 hızlı dokunuşta kahkaha, 6'da yorulup bölge gösterir),
+// Yaşayan Umi: dokununca tepki (art arda aynısı yok, 3 hızlı dokunuşta kahkaha, 6'da yorulup bölge gösterir),
 // keşifle açılan dolap (yıldız harcanmaz), haritaya dönünce "buldum" anı, haritada giydirme, ruh hali, renk atkısı.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs=require('fs'),vm=require('vm'),path=require('path');
 (async()=>{const errs=[];const fail=m=>errs.push(m);
@@ -20,7 +20,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
   await p.addInitScript(()=>{window.__said=[];const f=()=>{if(window.speechSynthesis){const o=speechSynthesis.speak.bind(speechSynthesis);speechSynthesis.speak=u=>{window.__said.push(u.text);try{o(u)}catch(e){}}}};f()});
   await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
   await p.evaluate(()=>__t.show('journey',{tab:1}));await p.waitForTimeout(500);
-  const box=await p.$eval('#wmBobo',e=>{const r=e.getBoundingClientRect();return [r.width,r.height]});if(box[0]<50||box[1]<50)fail('haritadaki Bobo küçük: '+box);
+  const box=await p.$eval('#wmBobo',e=>{const r=e.getBoundingClientRect();return [r.width,r.height]});if(box[0]<50||box[1]<50)fail('haritadaki Umi küçük: '+box);
   if(!await p.isVisible('#jrDolap'))fail('dolap düğmesi yok');
   // dokunma: ilk dokunuş ruh hali, sonra farklı tepkiler + sınıf
   const ks=[];for(let i=0;i<4;i++){await p.click('#wmBobo',{force:true});ks.push(await p.$eval('#wmBobo',e=>(e.className.match(/\bb-(\w+)/)||[])[1]||''));await p.waitForTimeout(1700)}
@@ -31,14 +31,14 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
   await p.evaluate(()=>{__t.P.stars=99;__t.save()});await p.click('#jrDolap');await p.waitForTimeout(300);
   const d0=await p.evaluate(()=>({lk:document.querySelectorAll('#jrBox [data-lk]').length,own:document.querySelectorAll('#jrBox [data-wr]').length,txt:document.getElementById('jrBox').textContent}));
   if(d0.own!==0||d0.lk<9)fail('yeni profilde dolap kilitli değil: '+JSON.stringify(d0).slice(0,120));if(/★\s*\d/.test(d0.txt))fail('dolapta yıldız fiyatı var');
-  if(!await p.isVisible('#dlBobo svg'))fail('dolapta Bobo önizlemesi yok');
+  if(!await p.isVisible('#dlBobo svg'))fail('dolapta Umi önizlemesi yok');
   await p.click('#jrBox [data-lk="astro"]');await p.click('#jrBox [data-buy="x"]');
   // masal bitir → astronot kaskı; yıldız harcanmaz; haritaya dönünce takar
   await p.evaluate(()=>{__t.dayDo('story');__t.show('home',{tab:1})});const st=await p.evaluate(()=>__t.P.stars);
   if(!(await p.evaluate(()=>__t.P.wear.own.includes('astro'))))fail('masal bitince kask açılmadı');if(!(await p.evaluate(()=>document.getElementById('jrDolap').classList.contains('new'))))fail('dolapta yeni işareti yok');
   await p.evaluate(()=>{window.__said=[];__t.show('journey',{tab:1})});await p.waitForTimeout(1150);
   if(!await p.$('.wm-find'))fail('keşif anı (süzülen eşya) görünmedi');await p.waitForTimeout(1400);
-  if(await p.evaluate(()=>__t.P.wear.on.t)!=='astro')fail('Bobo kaskı takmadı');if(!(await p.$('#wmBobo g.bw')))fail('haritadaki Bobo giymiyor');
+  if(await p.evaluate(()=>__t.P.wear.on.t)!=='astro')fail('Umi kaskı takmadı');if(!(await p.$('#wmBobo g.bw')))fail('haritadaki Umi giymiyor');
   if(await p.evaluate(()=>__t.P.stars)!==st)fail('keşif yıldız harcadı');if(await p.evaluate(()=>__t.P.life.pend.length))fail('bekleyen eşya kaldı');
   // dolaptan çıkar/tak
   await p.click('#jrDolap');await p.waitForTimeout(200);if(await p.evaluate(()=>document.getElementById('jrDolap').classList.contains('new')))fail('dolap açılınca yeni işareti kalkmadı');
@@ -48,11 +48,11 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
   const col=await p.evaluate(()=>{['#1e88e5','#1e88e5','#e53935'].forEach(c=>__t.boboCol(c));__t.boboCol('#ffffff');return __t.wearCol('scarf')});if(col!=='#1e88e5')fail('atkı en çok seçilen rengi almadı: '+col);
   // eski satın alınmış eşyalar korunur
   await p.evaluate(()=>{const P=__t.P;P.wear.own.push('crown');__t.boboEv('art')});if(!(await p.evaluate(()=>__t.P.wear.own.filter(x=>x==='crown').length===1)))fail('eski eşya kayboldu ya da çiftlendi');
-  // Bobo masalları (P.bobo) ile çakışma yok: masallar ekranı hatasız açılır
+  // Umi masalları (P.bobo) ile çakışma yok: masallar ekranı hatasız açılır
   await p.evaluate(()=>{__t.show('tales',{tab:1});__t.show('journey',{tab:1})});await p.waitForTimeout(300);
   // 3–4 yaş: dolapta kilit ipuçları yazısız (resimli)
   await p.evaluate(()=>document.documentElement.classList.add('quiet'));await p.click('#jrDolap');const vis=await p.$$eval('#jrBox .dl-lk small',x=>x.filter(e=>e.offsetParent).length);if(vis)fail('yazısız ekranda ipucu yazısı görünüyor');
   if(!(await p.$$eval('#jrBox .dl-lk .dl-ic',x=>x.length)))fail('resimli ipucu yok');
   await b.close();await srv.stop();
   if(errs.length){console.error('HATA:\n'+errs.join('\n'));process.exit(1)}
-  console.log('Tamam: yaşayan Bobo dokununca tepki verir (tekrar yok, kahkaha, yorulup bölge gösterir), ilk dokunuşta ruh hali; dolap keşifle açılır (yıldız yok), haritada süzülüp takılır; atkı çocuğun rengini alır.')})();
+  console.log('Tamam: yaşayan Umi dokununca tepki verir (tekrar yok, kahkaha, yorulup bölge gösterir), ilk dokunuşta ruh hali; dolap keşifle açılır (yıldız yok), haritada süzülüp takılır; atkı çocuğun rengini alır.')})();

@@ -1,4 +1,4 @@
-// Gölge Parmak (Sprint 1): 3–4 yaşta 8 sn boşta kalınca Bobo'nun işareti + yarı saydam el sıradaki adımı gösterir (yazı yok).
+// Gölge Parmak (Sprint 1): 3–4 yaşta 8 sn boşta kalınca Umi'nin işareti + yarı saydam el sıradaki adımı gösterir (yazı yok).
 // Garajda aletin cevabını değil "bir daha dinle" düğmesini gösterir. 5 yaş ve üstünde el yok, işaret 12 sn'de gelir. Dokununca kaybolur.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const U=await srv.start();const b=await chromium.launch();

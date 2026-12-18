@@ -3,6 +3,7 @@
 // ve studio-manifest.js dizinini üretir. Klasör boşsa dizin de boş olur: uygulama koddaki SVG çizimleriyle aynen çalışır.
 // Çalıştırma: node tools/studio-tara.mjs   (deneme: --kaynak <klasör> --hedef <klasör>)
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import vm from 'node:vm';import {fileURLToPath} from 'node:url';
+import {umiAd} from './ad-umi.mjs';
 const ROOT=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
 const SRC=path.resolve(arg('--kaynak')||path.join(ROOT,'src/assets-pack/studio-drops'));
@@ -109,7 +110,7 @@ export async function scan({src=SRC,dst=DST,log=console.log}={}){
   // başka bir drop'un doldurduğu yuva artık bekleyen sayılmaz
   pend.splice(0,pend.length,...pend.filter(x=>!out[x.split(' ← ')[0]]));
   const so=o=>Object.fromEntries(Object.keys(o).sort().map(k=>[k,o[k]]));const sorted=so(out);
-  fs.writeFileSync(path.join(dst,'studio-manifest.js'),`// Otomatik üretildi: node tools/studio-tara.mjs (elle değiştirme)\n(typeof self!=='undefined'?self:window).BDS_STUDIO=${JSON.stringify({v:1,items:sorted,slots:so(slots),tales})};\n`);
+  fs.writeFileSync(path.join(dst,'studio-manifest.js'),umiAd(`// Otomatik üretildi: node tools/studio-tara.mjs (elle değiştirme)\n(typeof self!=='undefined'?self:window).BDS_STUDIO=${JSON.stringify({v:1,items:sorted,slots:so(slots),tales})};\n`));
   log(`studio: ${Object.keys(sorted).length} görsel, ${tales.length} masal${pend.length?`, ${pend.length} bekleyen dosya`:''}${warns.length?`, ${warns.length} uyarı`:''}${errs.length?`, ${errs.length} hata`:''}`);
   pend.forEach(x=>log('  bekleniyor: '+x));warns.forEach(x=>log('  uyarı: '+x));errs.forEach(x=>log('  HATA: '+x));
   return {items:sorted,slots:so(slots),tales,pend,errs,warns}}

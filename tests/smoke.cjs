@@ -5,7 +5,7 @@ const {chromium}=require('playwright');
 const srv=require('./serve.cjs');
 const VIEWS=[['telefon-kucuk',320,568],['telefon',390,844],['tablet',820,1180],['yatay',844,390]];
 // yatay kaydırma için tasarlanmış şeritler ve kırpılan arka plan süsleri taşma sayılmaz
-const SCROLLERS='.wm-row,.jr-map>.tbg,.albtabs,.tshelf,.fy-l,.bs-l,.sg-nav,.groups,.subtabs,.tabs,.chips,.tcats,.pal,.dpal,.npal,.stamps,.sizes';
+const SCROLLERS='.wm-row,.jr-map>.tbg,.albtabs,.tshelf,.fy-l,.bs-l,.sg-nav,.groups,.subtabs,.tabs,.chips,.tcats,.pal,.dpal,.npal,.stamps,.sizes,.w40-bg,.hub-bg,.hub-day-bg,.pd41';
 
 (async()=>{
   const URL=await srv.start();

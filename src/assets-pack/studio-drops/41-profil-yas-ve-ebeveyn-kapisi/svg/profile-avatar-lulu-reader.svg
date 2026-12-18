@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Masalcı Lulu Avatarı">
+        <defs>
+  <filter id="p41_avatar_lulu_reader_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.74" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.042 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="atop"/>
+  </filter>
+</defs>
+        <circle cx="120" cy="120" r="108" fill="#F4EFFB" stroke="#9C8CC9" stroke-width="6"/>
+        <circle cx="120" cy="120" r="96" fill="none" stroke="#D9CEEE" stroke-width="3" stroke-dasharray="8 7"/>
+        <g filter="url(#p41_avatar_lulu_reader_paper)" stroke="#3D322C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M74 96 L64 62 L98 80 Z M166 96 L176 62 L142 80 Z" fill="#A592CE"/>
+          <ellipse cx="120" cy="132" rx="56" ry="58" fill="#B5A1DC"/>
+          <ellipse cx="120" cy="152" rx="36" ry="34" fill="#FFF7EB"/>
+          <circle cx="98" cy="122" r="20" fill="#FFFDF8"/>
+          <circle cx="142" cy="122" r="20" fill="#FFFDF8"/>
+          <circle cx="98" cy="122" r="8" fill="#3D322C" stroke="none"/><circle cx="95" cy="119" r="3" fill="#FFFDF8" stroke="none"/>
+          <circle cx="142" cy="122" r="8" fill="#3D322C" stroke="none"/><circle cx="139" cy="119" r="3" fill="#FFFDF8" stroke="none"/>
+          <polygon points="112,138 128,138 120,152" fill="#F4C264"/>
+          <path d="M98 168 Q120 178 142 168" fill="none" stroke="#D8C4EC" stroke-width="4.5"/>
+        </g>
+      </svg>

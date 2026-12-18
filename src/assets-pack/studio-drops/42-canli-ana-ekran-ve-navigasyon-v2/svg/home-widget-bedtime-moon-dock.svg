@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Akşam Sakin Modu">
+        <defs>
+  <filter id="p42_home_bedtime_moon_dock_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.74" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.042 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="atop"/>
+  </filter>
+</defs>
+        <rect x="12" y="12" width="216" height="216" rx="44" fill="#46547F" stroke="#6B79A6" stroke-width="4"/>
+        <g filter="url(#p42_home_bedtime_moon_dock_paper)" stroke="#3D322C" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M132 58 C88 64 66 112 88 152 C108 188 160 190 184 156 C152 164 118 144 114 112 C110 88 120 70 132 58 Z" fill="#F8E7AF"/>
+          <path d="M168 72 L173 84 L185 88 L173 92 L168 104 L163 92 L151 88 L163 84 Z" fill="#FFF5C8" stroke-width="2.5"/>
+        </g>
+      </svg>

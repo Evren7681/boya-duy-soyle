@@ -1,4 +1,4 @@
-// Ortak bakım zinciri (Sihirli Garaj ve Kuaför): Bobo aleti İngilizce ister, çocuk dinleyip doğru aleti bulur.
+// Ortak bakım zinciri (Sihirli Garaj ve Kuaför): Umi aleti İngilizce ister, çocuk dinleyip doğru aleti bulur.
 // Saf modül (DOM'a dokunmaz). Yanlış alet yalnız kıpırdar; kaybetmek yok. 3–4 yaşta 2, büyüklerde 4 seçenek.
 (function(){
   'use strict';

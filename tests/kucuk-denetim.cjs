@@ -1,7 +1,7 @@
 // 3–4 yaş denetimi (sprint 1 · adım 4): sessiz (yazısız) modda çocuk ekranlarını gezer.
 // Kural 1: görünür her düğme en az 48px (svg içindeki sahne öğeleri hariç).
 // Kural 2: yazıya dayalı gezinme yok: görünür yazısı olan düğme simge de taşır (svg / img / emoji / .qic).
-// Kural 3: yeni oyunlarda (Terzi, Garaj, Ressam Bobo, canlandı kartı) içerik düğmeleri en az 96px.
+// Kural 3: yeni oyunlarda (Terzi, Garaj, Ressam Umi, canlandı kartı) içerik düğmeleri en az 96px.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const U=await srv.start();const b=await chromium.launch();
   for(const vp of [{width:1024,height:768},{width:390,height:844}]){
@@ -33,7 +33,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   await go('tailor',()=>__t.openTailor());(await audit('.scr.on',true)).forEach(m=>fail(`${W} terzi: ${m}`));
   await p.evaluate(()=>{const T=__t.TK;T.L=window.Terzi.newLook('bobo');T.stage='dress';window.tkRender&&tkRender()}).catch(()=>{});
   await go('garage',()=>__t.openGarage());(await audit('.scr.on',true)).forEach(m=>fail(`${W} garaj: ${m}`));
-  await go('atelier');(await audit('#atPainter',true)).forEach(m=>fail(`${W} ressam Bobo: ${m}`));
+  await go('atelier');(await audit('#atPainter',true)).forEach(m=>fail(`${W} ressam Umi: ${m}`));
   await p.evaluate(()=>__t.liveCard({id:'x',wordEn:'cat',wordTr:'kedi',svgDataUrl:'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E',animType:'hop'},'free'));await p.waitForTimeout(300);
   (await audit('#jrBox .lv-go',true)).forEach(m=>fail(`${W} canlandı kartı: ${m}`));
   await cx.close()}

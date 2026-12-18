@@ -47,7 +47,7 @@ const gate=async p=>{const q=(await p.textContent('#gQ')).toLowerCase().split(/\
     r=await call('OPTIONS','/api/login');ok(r.s===204,'OPTIONS yanıtı yok');
     // ---- uygulamayla uçtan uca ----
     const b=await chromium.launch();
-    const mk=async()=>{const c=await b.newContext({viewport:{width:390,height:844}});await c.route('**/config.js',rt=>rt.fulfill({contentType:'text/javascript',body:`window.BDS_API='${A}';`}));const p=await c.newPage();p.on('pageerror',e=>errs.push('sayfa hatası: '+e.message));await p.goto(U);return p};
+    const mk=async()=>{const c=await b.newContext({viewport:{width:390,height:844}});await c.route('**/config.js',rt=>rt.fulfill({contentType:'text/javascript',body:`window.BDS_API='${A}';`}));const p=await c.newPage();require('./anasayfa.cjs')(p);p.on('pageerror',e=>errs.push('sayfa hatası: '+e.message));await p.goto(U);return p};
     const p=await mk();ok(await p.isVisible('#wReg'),'hesaplar açıkken kayıt düğmesi görünmüyor');
     await p.click('#wReg');await p.fill('#rName','Mehmet Yılmaz');await p.fill('#rMail','mehmet@ornek.com');await p.fill('#rTel','05329998877');await p.fill('#rPw','parola123');await p.check('#rKvkk');
     await p.click('#regForm button[type=submit]');await p.waitForTimeout(1500);

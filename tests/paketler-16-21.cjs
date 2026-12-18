@@ -37,7 +37,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   if(!/bds-m-giggle_wiggle/.test(await cls(p,`[data-jbch="${guest}"]`)))fail('ekşi tadımda misafir kıkırdamadı');if(!/sour/i.test(await said(p)))fail('tadım cevabı yok: '+await said(p));
   // ---- 3) Kukla Tiyatrosu ----
   await W(p,'theater');if(await p.locator('#wdBody .jb-stage .jb-ch').count())fail('perde kapalıyken karakter görünüyor');
-  await p.click('#wdCurtain');await p.waitForTimeout(200);if(await p.locator('#wdBody .jb-stage .jb-ch').count()!==2)fail('perde açılınca Bobo + dost yok');
+  await p.click('#wdCurtain');await p.waitForTimeout(200);if(await p.locator('#wdBody .jb-stage .jb-ch').count()!==2)fail('perde açılınca Umi + dost yok');
   await clr(p);await p.click('#wdSpin');await p.waitForTimeout(200);if(await p.locator('.wd-wheel .wd-wh').count()!==3||!(await p.$('.wd-propst')))fail('masal çarkı kim/nerede/sürpriz göstermedi');if(!/Surprise!/.test(await said(p)))fail('çark konuşmadı');
   await clr(p);await p.click('#wdTold');await p.waitForTimeout(150);if(!/wonderful story/.test(await said(p)))fail('anlatan çocuk övülmedi');
   // ---- 4) Güneşli Çiftlik ----

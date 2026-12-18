@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160" role="img" aria-label="Günün Macerası Bandı">
+        <defs>
+  <filter id="p42_home_daily_banner_ribbon_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.74" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.042 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="atop"/>
+  </filter>
+</defs>
+        <g filter="url(#p42_home_daily_banner_ribbon_paper)" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="10" y="14" width="620" height="132" rx="30" fill="#FFF5E6"/>
+          <circle cx="88" cy="80" r="42" fill="#FCE08E"/>
+          <polygon points="88,52 96,70 116,72 101,85 105,104 88,94 71,104 75,85 60,72 80,70" fill="#E07A5F"/>
+          <path d="M510 56 C532 42 566 48 576 74 C586 100 564 126 538 122 C512 118 498 84 510 56 Z" fill="#81B29A"/>
+          <circle cx="542" cy="84" r="14" fill="#FFFDF8"/>
+        </g>
+      </svg>

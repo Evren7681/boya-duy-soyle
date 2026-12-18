@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 340" width="320" height="340" role="img" aria-label="Karşılama Bobo">
+        <defs>
+          
+  <filter id="p40_welcome_bobo_wave_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.042 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="atop"/>
+  </filter>
+
+          <linearGradient id="p40_welcome_bobo_wave_fur" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#EAA766"/>
+            <stop offset="100%" stop-color="#D08244"/>
+          </linearGradient>
+        </defs>
+        <g filter="url(#p40_welcome_bobo_wave_paper)" stroke="#3D322C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="160" cy="310" rx="88" ry="16" fill="#3D322C" opacity="0.14" stroke="none"/>
+          <!-- Kulaklar -->
+          <path d="M114 96 C92 38 122 24 142 74 Z" fill="url(#p40_welcome_bobo_wave_fur)"/>
+          <path d="M118 88 C106 54 122 44 134 76 Z" fill="#FFF3DC" stroke-width="4"/>
+          <path d="M206 96 C228 38 198 24 178 74 Z" fill="url(#p40_welcome_bobo_wave_fur)"/>
+          <path d="M202 88 C214 54 198 44 186 76 Z" fill="#FFF3DC" stroke-width="4"/>
+          <!-- Ressam beresi -->
+          <path d="M112 78 C126 36 206 36 216 78 C186 90 138 90 112 78 Z" fill="#E07A5F"/>
+          <path d="M162 46 C164 32 174 30 178 38" fill="none"/>
+          <!-- Gövde & önlük -->
+          <path d="M98 286 C94 214 118 176 160 176 C202 176 226 214 222 286 C192 302 128 302 98 286 Z" fill="url(#p40_welcome_bobo_wave_fur)"/>
+          <path d="M122 288 C122 228 136 202 160 202 C184 202 198 228 198 288 C176 298 144 298 122 288 Z" fill="#85B89E"/>
+          <rect x="142" y="236" width="36" height="28" rx="10" fill="#FFF5E2" stroke-width="4"/>
+          <!-- Sağ el sallayan kol -->
+          <path d="M214 212 C248 188 268 156 260 134 C252 118 232 124 226 144 C222 160 208 182 196 192" fill="url(#p40_welcome_bobo_wave_fur)"/>
+          <!-- Sol elinde fırça -->
+          <path d="M106 216 C76 224 62 246 74 260 C86 270 108 256 116 244" fill="url(#p40_welcome_bobo_wave_fur)"/>
+          <path d="M68 258 L38 198 L48 192 L78 252 Z" fill="#F2CC8F" stroke-width="4.5"/>
+          <path d="M38 198 C28 178 44 166 56 178 C58 186 52 194 48 192 Z" fill="#6FA9C8" stroke-width="4.5"/>
+          <!-- Baş -->
+          <path d="M98 134 C98 76 222 76 222 134 C222 184 194 202 160 202 C126 202 98 184 98 134 Z" fill="url(#p40_welcome_bobo_wave_fur)"/>
+          <path d="M130 156 C138 136 182 136 190 156 C192 180 176 192 160 192 C144 192 128 180 130 156 Z" fill="#FFF4E0" stroke-width="4.5"/>
+          <!-- Gözler, allık ve sıcak gülüş -->
+          <circle cx="134" cy="130" r="10" fill="#3D322C" stroke="none"/>
+          <circle cx="130" cy="126" r="3.5" fill="#FFFDF8" stroke="none"/>
+          <circle cx="186" cy="130" r="10" fill="#3D322C" stroke="none"/>
+          <circle cx="182" cy="126" r="3.5" fill="#FFFDF8" stroke="none"/>
+          <ellipse cx="116" cy="150" rx="11" ry="6.5" fill="#EE9A82" opacity="0.52" stroke="none"/>
+          <ellipse cx="204" cy="150" rx="11" ry="6.5" fill="#EE9A82" opacity="0.52" stroke="none"/>
+          <path d="M152 152 C156 146 164 146 168 152 C164 160 156 160 152 152 Z" fill="#3D322C" stroke="none"/>
+          <path d="M144 168 Q160 184 176 168" fill="none" stroke-width="5.2"/>
+          <!-- Pırıltılar -->
+          <path d="M276 102 L281 114 L293 118 L281 122 L276 134 L271 122 L259 118 L271 114 Z" fill="#FCE08E" stroke-width="3.5"/>
+        </g>
+      </svg>

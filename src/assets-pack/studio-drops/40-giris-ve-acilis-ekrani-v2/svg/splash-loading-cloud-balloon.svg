@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Yükleme Bulut Balonu">
+        <defs>
+  <filter id="p40_loading_cloud_balloon_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.042 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="atop"/>
+  </filter>
+</defs>
+        <rect x="12" y="12" width="216" height="216" rx="46" fill="#F2F9FD" stroke="#D2E5F2" stroke-width="4"/>
+        <g filter="url(#p40_loading_cloud_balloon_paper)" stroke="#3D322C" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M120 40 C158 40 182 68 178 106 C174 136 150 156 136 164 L104 164 C90 156 66 136 62 106 C58 68 82 40 120 40 Z" fill="#F4A3B3"/>
+          <path d="M120 40 C138 56 142 128 130 164 M120 40 C102 56 98 128 110 164" fill="none" stroke="#FFFDF8" stroke-width="5"/>
+          <line x1="108" y1="164" x2="108" y2="180"/><line x1="132" y1="164" x2="132" y2="180"/>
+          <rect x="98" y="180" width="44" height="26" rx="8" fill="#E3AD74"/>
+          <path d="M44 198 C40 184 56 174 72 178 C82 164 108 166 116 180 C132 178 142 192 134 204 Z" fill="#FFFDF8"/>
+        </g>
+      </svg>

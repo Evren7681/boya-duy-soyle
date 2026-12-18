@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const start=async(AGE,vp={width:390,height:844})=>{const p=await b.newPage({viewport:vp});p.on('pageerror',e=>fail('JS: '+e.message));
     await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,openDraw,saveDrawing,dw,winShow,dayDo,renderJourney,get P(){return P}}}');r.fulfill({response:res,body:t})});
     await p.addInitScript(()=>{window.__said=[];const ss=window.speechSynthesis;if(ss){const sp=ss.speak.bind(ss);ss.speak=u=>{window.__said.push(u.text);try{sp(u)}catch(e){}}}});
-    await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${AGE}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');return p};
+    await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${AGE}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');await p.evaluate(()=>{if(document.querySelector('#hub.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'journey'}))});await p.waitForTimeout(500);return p};
   const on=p=>p.evaluate(()=>document.querySelector('.scr.on').id);
   // 1) alt menü yok, harita düğmesi
   {const p=await start('5');
@@ -40,7 +40,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.evaluate(()=>{__t.winShow();document.getElementById('win').classList.remove('on')});
     await p.evaluate(()=>window.__said=[]);await p.evaluate(()=>{__t.dayDo('story');__t.show('journey',{tab:1})});await p.waitForTimeout(500);
     if((await p.$$eval('#dayQ .dq-s.done',x=>x.length))!==3)fail('3 adım dolmadı');
-    if(!await p.evaluate(()=>document.getElementById('dayQ').classList.contains('cele')))fail('3 adım bitince Bobo kutlamadı');
+    if(!await p.evaluate(()=>document.getElementById('dayQ').classList.contains('cele')))fail('3 adım bitince Umi kutlamadı');
     if(!(await p.evaluate(()=>window.__said.some(s=>/all three|tamamladın/.test(s)))))fail('kutlama sesi yok');
     await p.waitForTimeout(3300);await p.evaluate(()=>__t.show('tales',{tab:1}));await p.evaluate(()=>__t.show('journey',{tab:1}));await p.waitForTimeout(300);
     if(await p.evaluate(()=>document.getElementById('dayQ').classList.contains('cele')))fail('kutlama ikinci kez yapıldı');

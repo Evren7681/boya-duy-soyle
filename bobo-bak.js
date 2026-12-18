@@ -1,8 +1,8 @@
-// "Bobo Baksın!" çizim yorumlama hizmeti.
+// "Umi Baksın!" çizim yorumlama hizmeti.
 // Tek giriş noktası: BoboBak.analyzeDrawing(canvasDataUrl) → Promise<{empty, colors, density, coverage, shape, lines:{en,tr}}>
 // Bugün yalnızca çevrimdışı sağlayıcı var: resim cihazdan çıkmaz. İleride bir görüntü modeli (ör. Gemini Vision)
 // BoboBak.use({name, analyze:async (dataUrl, local)=>({lines:{en,tr}})}) ile eklenebilir; uygulamanın geri kalanı değişmez.
-// Kural: Bobo hiçbir zaman not vermez, "yanlış" demez; yalnızca gördüğünü ve emeği över.
+// Kural: Umi hiçbir zaman not vermez, "yanlış" demez; yalnızca gördüğünü ve emeği över.
 (function(){
   'use strict';
   const COLS=[['red','kırmızı',[229,57,53]],['orange','turuncu',[251,140,0]],['yellow','sarı',[253,216,53]],['green','yeşil',[67,160,71]],['blue','mavi',[30,136,229]],['purple','mor',[142,36,170]],['pink','pembe',[244,143,177]],['brown','kahverengi',[141,110,99]],['black','siyah',[40,40,60]]];
@@ -57,7 +57,7 @@
     const c=colorLine(m.colors),o=OTHER[opts[seed%opts.length]];
     return {en:c.en+' '+o.en,tr:c.tr+' '+o.tr}}
 
-  // ses listesi için: Bobo'nun söyleyebileceği bütün cümleler
+  // ses listesi için: Umi'nin söyleyebileceği bütün cümleler
   function allLines(){const out=[{en:"Let's draw something first!",tr:'Önce bir şey çizelim!'},{en:'So many colours! A rainbow picture!',tr:'Ne çok renk! Gökkuşağı gibi!'},...Object.values(OTHER)];
     for(const a of COLS){out.push(colorLine([a[0]]));for(const b of COLS)if(b!==a)out.push(colorLine([a[0],b[0]]))}return out}
 

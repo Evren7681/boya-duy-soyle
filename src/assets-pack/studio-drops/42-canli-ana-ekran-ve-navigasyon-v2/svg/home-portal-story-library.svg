@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260" role="img" aria-label="Masal Kitaplığı Portalı">
+        <defs>
+  <filter id="p42_portal_story_library_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.74" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.042 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="atop"/>
+  </filter>
+</defs>
+        <g filter="url(#p42_portal_story_library_paper)" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="8" width="404" height="244" rx="30" fill="#EDF7FC"/>
+          <circle cx="344" cy="64" r="30" fill="#FCE08E"/>
+          <path d="M8 198 C130 166 290 166 412 198 L412 222 C412 238 398 252 382 252 L38 252 C22 252 8 238 8 222 Z" fill="#A9CEE2" stroke="none"/>
+          <!-- Büyük açık masal kitabı -->
+          <path d="M76 124 C122 106 178 112 210 132 C242 112 298 106 344 124 L344 214 C298 196 242 202 210 222 C178 202 122 196 76 214 Z" fill="#FFFDF8"/>
+          <line x1="210" y1="132" x2="210" y2="222"/>
+          <path d="M104 150 L182 154 M104 172 L176 176 M238 154 L316 150 M244 176 L316 172" stroke="#C8B9A6" stroke-width="4.5"/>
+          <!-- Kitaptan yükselen masal şatosu & yıldızlar -->
+          <path d="M174 114 L174 74 L210 50 L246 74 L246 114 Z" fill="#F4C76E"/>
+          <path d="M196 114 L196 86 C196 76 224 76 224 86 L224 114 Z" fill="#E07A5F"/>
+          <path d="M126 76 L131 88 L143 92 L131 96 L126 108 L121 96 L109 92 L121 88 Z" fill="#FCE08E"/>
+          <path d="M294 64 L298 74 L308 78 L298 82 L294 92 L290 82 L280 78 L290 74 Z" fill="#F4A3B3"/>
+        </g>
+      </svg>

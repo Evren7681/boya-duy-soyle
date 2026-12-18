@@ -1,6 +1,6 @@
-// "Yaşayan Bobo": dokununca verdiği tepkiler, keşifle açılan dolap ve günün saatine göre ruh hali.
+// "Yaşayan Umi": dokununca verdiği tepkiler, keşifle açılan dolap ve günün saatine göre ruh hali.
 // Yalnızca veri ve karar mantığı burada; çizim, ses ve kayıt app.js'te. Para, puan, sayaç yok:
-// her aksesuar çocuğun gerçekten yaptığı bir şeyin ödülü ve Bobo bunu söyleyerek takar.
+// her aksesuar çocuğun gerçekten yaptığı bir şeyin ödülü ve Umi bunu söyleyerek takar.
 (function(){
   'use strict';
   // dokununca: aynı tepki art arda gelmez
@@ -36,7 +36,7 @@
       why:{en:"A painter's beret, because you painted so much!",tr:'Çok güzel boyadın, sana ressam beresi!'}},
     {id:'scarf',s:'n',en:'scarf',tr:'atkı',c:'value',n:1,ic:'💛',hint:'Bir iyilik sayfası bitir',he:'Finish a kindness page',
       why:{en:'A cosy scarf, because you were so kind!',tr:'Çok iyi kalpliydin, sana sıcacık atkı!'}},
-    {id:'wizard',s:'t',en:'wizard hat',tr:'sihirbaz şapkası',c:'look',n:1,ic:'🔍',hint:'Resmini Bobo\'ya göster',he:'Show Bobo your drawing',
+    {id:'wizard',s:'t',en:'wizard hat',tr:'sihirbaz şapkası',c:'look',n:1,ic:'🔍',hint:'Resmini Umi\'ye göster',he:'Show Umi your drawing',
       why:{en:'A wizard hat, because you showed me your drawing!',tr:'Bana resmini gösterdin, sihirbaz şapkası senin!'}},
     {id:'partyhat',s:'t',en:'party hat',tr:'parti şapkası',c:'days',n:2,ic:'👋',hint:'Başka bir gün yine gel',he:'Come back another day',
       why:{en:'A party hat, because you came back to play!',tr:'Yine geldin! Bu parti şapkası senin!'}},
@@ -66,7 +66,7 @@
     return TIME.day}
 
   const allLines=()=>[...TICKLE,LAUGH,TIRED,...ITEMS.map(x=>x.why),...ITEMS.map(x=>({en:x.he,tr:x.hint})),...Object.values(MEM),...Object.values(TIME),
-    {en:'My wardrobe',tr:"Bobo'nun Dolabı"},{en:'Look what I found!',tr:'Bak, cebimde ne var?'}].map(x=>({en:x.en,tr:x.tr}));
+    {en:'My wardrobe',tr:"Umi'nin Dolabı"},{en:'Look what I found!',tr:'Bak, cebimde ne var?'}].map(x=>({en:x.en,tr:x.tr}));
 
   window.BoboLife={TICKLE,LAUGH,TIRED,ITEMS,item,tap,check,mood,allLines,BURST_MS,LAUGH_N,TIRED_N};
 })();

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" width="800" height="220" role="img" aria-label="Ebeveyn Köşesi Başlığı">
+        <defs>
+  <filter id="p41_parent_dashboard_banner_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.74" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.042 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="atop"/>
+  </filter>
+</defs>
+        <g filter="url(#p41_parent_dashboard_banner_paper)" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="10" y="10" width="780" height="200" rx="30" fill="#F4F7F4"/>
+          <path d="M10 154 C240 120 560 124 790 156 L790 180 C790 198 776 210 758 210 L42 210 C24 210 10 198 10 180 Z" fill="#DAE8DF" stroke="none"/>
+          <!-- Sakin zeytin dalı & saat & kitap -->
+          <circle cx="96" cy="110" r="46" fill="#FFFDF8"/>
+          <circle cx="96" cy="110" r="34" fill="#FCE08E"/>
+          <path d="M96 90 L96 110 L112 118" fill="none" stroke-width="5"/>
+          <path d="M648 150 L738 150 L738 90 L648 90 Z" fill="#FFFDF8"/>
+          <line x1="693" y1="90" x2="693" y2="150"/>
+          <path d="M660 110 L682 110 M660 126 L682 126 M704 110 L726 110 M704 126 L726 126" stroke="#81B29A" stroke-width="4"/>
+          <circle cx="606" cy="96" r="18" fill="#E07A5F"/>
+          <circle cx="574" cy="128" r="14" fill="#81B29A"/>
+        </g>
+      </svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320" width="520" height="320" role="img" aria-label="3-4 Yaş Minik Kâşif Dünyası">
+      <defs>
+        
+  <filter id="p41_age_world_3_4_deluxe_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.74" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.042 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="atop"/>
+  </filter>
+
+        <linearGradient id="p41_age_world_3_4_deluxe_sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFE9CC"/>
+          <stop offset="100%" stop-color="#FFF9EF"/>
+        </linearGradient>
+      </defs>
+      <g filter="url(#p41_age_world_3_4_deluxe_paper)" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="8" width="504" height="304" rx="34" fill="url(#p41_age_world_3_4_deluxe_sky)"/>
+        <circle cx="436" cy="74" r="36" fill="#FCE08E"/>
+        <path d="M8 228 C156 184 364 190 512 228 L512 278 C512 298 496 312 476 312 L44 312 C24 312 8 298 8 278 Z" fill="#A9CFA6"/>
+        <!-- Büyük ahşap bloklar & boya damlaları -->
+        <rect x="64" y="182" width="66" height="66" rx="14" fill="#F4A3B3"/>
+        <circle cx="97" cy="215" r="14" fill="#FFFDF8"/>
+        <rect x="140" y="198" width="56" height="50" rx="12" fill="#FCE08E"/>
+        <polygon points="168,144 136,198 200,198" fill="#8BBBD9"/>
+        <!-- Gülümseyen Bobo & büyük papatya -->
+        <path d="M236 112 C222 66 244 56 258 94 M294 112 C308 66 286 56 272 94" fill="#E39B5A"/>
+        <path d="M216 170 C216 108 314 108 314 170 C314 220 288 238 265 238 C242 238 216 220 216 170 Z" fill="#E39B5A"/>
+        <path d="M242 184 C248 168 282 168 288 184 C288 206 242 206 242 184 Z" fill="#FFF4E0"/>
+        <circle cx="246" cy="160" r="6.5" fill="#3D322C" stroke="none"/><circle cx="284" cy="160" r="6.5" fill="#3D322C" stroke="none"/>
+        <path d="M254 192 Q265 202 276 192" fill="none" stroke-width="4"/>
+        <!-- Sağda müzikli ksilofon -->
+        <rect x="356" y="196" width="108" height="44" rx="12" fill="#FFFDF8"/>
+        <rect x="366" y="188" width="16" height="58" rx="6" fill="#E07A5F"/>
+        <rect x="390" y="192" width="16" height="52" rx="6" fill="#F4C76E"/>
+        <rect x="414" y="196" width="16" height="46" rx="6" fill="#81B29A"/>
+        <rect x="438" y="200" width="16" height="40" rx="6" fill="#6FA9C8"/>
+      </g>
+    </svg>

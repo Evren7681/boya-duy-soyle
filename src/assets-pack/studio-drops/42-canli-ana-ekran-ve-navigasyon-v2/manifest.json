@@ -1,0 +1,70 @@
+{
+  "packId": "42-canli-ana-ekran-ve-navigasyon-v2",
+  "title": "Canlı Masal Ana Ekranı & Dokunsal Gezinme UI Kiti v2",
+  "version": "2.0.0",
+  "svgCount": 10,
+  "module": "living-home-hub-kit.js",
+  "globalNamespace": "window.BDS_HOME_HUB_PACK42",
+  "assets": [
+    {
+      "id": "portal_coloring_studio",
+      "category": "portal",
+      "label": "Boyama & Teraryum",
+      "file": "svg/home-portal-coloring-studio.svg"
+    },
+    {
+      "id": "portal_story_library",
+      "category": "portal",
+      "label": "Masal Kitaplığı",
+      "file": "svg/home-portal-story-library.svg"
+    },
+    {
+      "id": "portal_living_town",
+      "category": "portal",
+      "label": "Yaşayan Kasaba",
+      "file": "svg/home-portal-living-town.svg"
+    },
+    {
+      "id": "portal_workshops_play",
+      "category": "portal",
+      "label": "Atölyeler & Meslekler",
+      "file": "svg/home-portal-workshops-play.svg"
+    },
+    {
+      "id": "portal_music_rhythm",
+      "category": "portal",
+      "label": "Müzik & Hareket",
+      "file": "svg/home-portal-music-rhythm.svg"
+    },
+    {
+      "id": "portal_calm_bedtime",
+      "category": "portal",
+      "label": "Uyku & Duygu Bahçesi",
+      "file": "svg/home-portal-calm-bedtime.svg"
+    },
+    {
+      "id": "home_daily_banner_ribbon",
+      "category": "widget",
+      "label": "Günün Macerası Kurdele Kartı",
+      "file": "svg/home-widget-daily-banner-ribbon.svg"
+    },
+    {
+      "id": "home_mood_compass_widget",
+      "category": "widget",
+      "label": "Hızlı Duygu Pusulası Kartı",
+      "file": "svg/home-widget-mood-compass.svg"
+    },
+    {
+      "id": "home_parent_corner_card",
+      "category": "widget",
+      "label": "Ebeveyn Köşesi Giriş Rozeti",
+      "file": "svg/home-widget-parent-corner.svg"
+    },
+    {
+      "id": "home_bedtime_moon_dock",
+      "category": "widget",
+      "label": "Akşam Sakin Modu Ay İkonu",
+      "file": "svg/home-widget-bedtime-moon-dock.svg"
+    }
+  ]
+}

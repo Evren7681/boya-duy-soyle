@@ -1,6 +1,6 @@
 // Stüdyo kod paketleri 02–08 (studio-paketler.js) ekranlara bağlı mı?
 // 02 kasaba 4 atmosfer + 6 durak + 5 sır · 03a/03b masal sahneleri (bobo/kahraman yuvası, çift dilli noktalar, Dim-to-Sleep)
-// 04 Terzi'de Bobo 5 yuva + kumaş · 05 Garaj 5 araç, 3 aşamalı yıkama, köprülü pist · 06 büyüyen ağaç, nefes balonu, hatıra çerçeveleri
+// 04 Terzi'de Umi 5 yuva + kumaş · 05 Garaj 5 araç, 3 aşamalı yıkama, köprülü pist · 06 büyüyen ağaç, nefes balonu, hatıra çerçeveleri
 // 07 mevsim/şenlik katmanı · 08 Pipo, Lulu, Toto. Paket dosyası kaynakla aynı olmalı.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const path=require('path');
 (async()=>{const errs=[];const fail=m=>errs.push(m);
@@ -24,9 +24,9 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const pa
   if(t.sp.length!==5||!t.sp.includes('secret_pond_frog'))fail('5 sır noktası yok: '+t.sp);if(!t.cr)fail('boyalı dostlar katmanı yeni haritada yok');
   await p.evaluate(()=>window.__said.length=0);await p.$eval('#wMap [data-spot="secret_pond_frog"]',e=>e.click());await p.waitForTimeout(300);
   if(!/happy frog/i.test(await said(p))||!/Vrak/.test(await said(p)))fail('sır kurbağası iki dilli söylenmedi: '+await said(p));
-  // atmosfer: Oyun Güneşi bitince gece + uyuyan Bobo
+  // atmosfer: Oyun Güneşi bitince gece + uyuyan Umi
   await p.evaluate(()=>{__t.P.limit=10;__t.day().sec=600;__t.renderWorld()});
-  t=await p.evaluate(()=>({atm:document.getElementById('wMap').dataset.atm,pose:(document.querySelector('#wmBobo svg')||{dataset:{}}).dataset.boboPose}));if(t.atm!=='night'||t.pose!=='sleeping_blanket')fail('güneş bitince gece/uyuyan Bobo değil: '+JSON.stringify(t));
+  t=await p.evaluate(()=>({atm:document.getElementById('wMap').dataset.atm,pose:(document.querySelector('#wmBobo svg')||{dataset:{}}).dataset.boboPose}));if(t.atm!=='night'||t.pose!=='sleeping_blanket')fail('güneş bitince gece/uyuyan Umi değil: '+JSON.stringify(t));
   await p.evaluate(()=>{__t.day().sec=540;__t.renderWorld()});if(await p.evaluate(()=>document.getElementById('wMap').dataset.atm)!=='sunset')fail('güneş batarken gün batımı değil');
   await p.evaluate(()=>{__t.P.limit=0;__t.day().sec=0;__t.renderWorld()});
   // ---- 07: mevsim (Aralık → kış fenerleri) + nokta ----
@@ -60,13 +60,13 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const pa
   await p.evaluate(()=>window.__said.length=0);await p.click('#ptHs [data-hs]',{force:true});await p.waitForTimeout(250);
   if(await p.$eval('#ptStage svg',s=>s.dataset.dim)!=='dim')fail('ışık kısıcı dim yapmadı');if(!/Lights down/.test(await said(p)))fail('ışık kısılınca söylenmedi');
   await p.click('#ptHs [data-hs]',{force:true});await p.waitForTimeout(250);if(await p.$eval('#ptStage svg',s=>s.dataset.dim)!=='sleep')fail('ikinci dokunuşta sleep değil');
-  if(!(await p.$('#ptStage svg [data-story-bobo-slot] image')))fail('kararınca Bobo kayboldu');
+  if(!(await p.$('#ptStage svg [data-story-bobo-slot] image')))fail('kararınca Umi kayboldu');
   // stüdyo resmi olan Ay Dede masalı stüdyo sahnesinde kalır
   await p.evaluate(()=>__t.openPtale('tale_drop_02_sleepy_moon'));await p.waitForTimeout(600);if(await p.$eval('#ptStage svg',s=>s.dataset.scenePack||''))fail('Ay Dede masalı paket sahnesine geçti');
-  // ---- 04: Terzi · Bobo 5 yuva + kumaş ----
+  // ---- 04: Terzi · Umi 5 yuva + kumaş ----
   t=await p.evaluate(()=>{const L=window.Terzi.newLook('bobo');L.hair.len=2;L.out.dress={id:'gown',c:'#B8A1D9',t:'sparkle'};L.out.shoes={id:'slipper',c:'#89BCD4',t:'flat'};L.out.crown={id:'crown',c:'#F2CC8F',t:'flat'};L.out.flower={id:'bouquet',c:'#E07A5F',t:'flat'};L.out.cape={id:'cape',c:'#7e57c2',t:'polka'};
     const s=__t.tkLookSvg(L,{uid:'t'});const k=window.Terzi.newLook('kitty');return {pk:/data-tk04/.test(s),it:[...s.matchAll(/data-tailor-item="([a-z_]+)"/g)].map(m=>m[1]).sort().join(),spk:/_sparkle|sparkle/.test(s),kitty:/data-tk04/.test(__t.tkLookSvg(k,{uid:'k'}))}});
-  if(!t.pk)fail('Terzi Bobo Paket 04 ile çizilmedi');if(t.kitty)fail('Kedi Pati de Bobo çizimine döndü');
+  if(!t.pk)fail('Terzi Umi Paket 04 ile çizilmedi');if(t.kitty)fail('Kedi Pati de Umi çizimine döndü');
   for(const id of ['outfit_sparkle_gown','shoes_glass_slippers','crown_star_tiara','pouch_flower_bouquet','neck_velvet_cape','hair_wavy_strands'])if(!t.it.includes(id))fail('Terzi yuvası eksik: '+id+' ('+t.it+')');
   if(!t.spk)fail('simli kumaş dokusu yok');
   // ---- 05: Garaj ----
@@ -86,7 +86,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const pa
   await p.waitForTimeout(2000);await p.evaluate(()=>{const g=document.querySelector('#vTree .vt-fruit');g.dispatchEvent(new MouseEvent('click',{bubbles:true}))});await p.waitForTimeout(200);
   if(await p.isHidden('#vtBadge'))fail('ağaç öğesine dokununca rozet çıkmadı');
   t=await p.evaluate(()=>{const s=__t.ecBalSvg(true);return {bal:/data-breath-balloon/.test(s),ph:/data-breath-phase="inhale"/.test(s),bobo:/data-slot="bobo-basket-slot"[^>]*><svg[^>]*data-bobo-pose="breathing_calm"/.test(s)}});
-  if(!t.bal||!t.ph||!t.bobo)fail('nefes balonu / sepette sakin Bobo: '+JSON.stringify(t));
+  if(!t.bal||!t.ph||!t.bobo)fail('nefes balonu / sepette sakin Umi: '+JSON.stringify(t));
   const px='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
   t=await p.evaluate(async px=>{const k='bds_paintedCreations_v1_'+__t.pid;localStorage.setItem(k,JSON.stringify([{id:'a',wordEn:'cat',wordTr:'kedi',svgDataUrl:px,createdAt:Date.now()}]));
     const a=await __t.frame06('post'),b2=await __t.frame06();return [a.slice(0,22),b2.slice(0,22)]},px);

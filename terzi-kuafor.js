@@ -7,7 +7,7 @@
   // stüdyo aksesuar görselleri (drop: tailor.accessories_2x2 hücreleri); yoksa kodla çizim
   const STUDIO_HAT={beret:'artist_beret',wreath:'flower_crown',helmet:'space_helmet',sleepcap:'sleep_cap'};const VK=()=>(typeof window!=='undefined'&&window.Varlik)||null;
   const HEADS=[
-    {id:'bobo',tr:'Bobo',en:'Bobo',fur:'#b9783f',light:'#e8c39a'},
+    {id:'bobo',tr:'Umi',en:'Umi',fur:'#b9783f',light:'#e8c39a'},
     {id:'hero',tr:'Masal kahramanı',en:'story hero',fur:'#f3c6a2',light:'#f8dcc4'},
     {id:'bunny',tr:'Tavşan Pıtı',en:'bunny',fur:'#f4f1ec',light:'#ffd6e0'},
     {id:'kitty',tr:'Kedi Pati',en:'kitty',fur:'#f2a65a',light:'#ffe0b8'}];

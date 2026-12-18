@@ -3,6 +3,7 @@
 // sıraya koyar ve import/export sözdizimini söker. Her klasör kendi kapalı işlevinde durur; dışarıya yalnız kendi window.BDS_* adını açar.
 // Çalıştırma: node tools/kod-paket-cevir.mjs   (--denetle: dosya güncel mi diye bak, yazma)
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
+import {umiAd} from './ad-umi.mjs';
 const ROOT=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');
 const SRC=path.join(ROOT,'src/assets-pack/studio-drops');
 const OUT=path.join(ROOT,'studio-paketler.js');
@@ -34,11 +35,11 @@ function cevirPaket(ad){const dir=path.join(SRC,ad),dosyalar=fs.readdirSync(dir)
   return {ad,globaller,kod:`// ---- ${ad} (${sira.join(', ')}) ----\n(function(){'use strict';\n${sira.some(f=>parca[f].includes('__bdsSes()'))?SES_YARDIM:''}${sira.map(f=>parca[f]).join('\n')}\n})();\n`}}
 // Açılış bütçesi: 01–15 açılışta yüklenir (studio-paketler.js); 16 ve sonrası (dünya ekranları, şenlik/keşif hikâyeleri) ayrı dosyada,
 // yalnız Oyunlar / Masallar ekranına girilince yüklenir (studio-paketler-2.js, app.js pk2()).
-const OUT2=path.join(ROOT,'studio-paketler-2.js');export const GEC=ad=>parseInt(ad,10)>=16;
+const OUT2=path.join(ROOT,'studio-paketler-2.js');export const GEC=ad=>{const n=parseInt(ad,10);return n>=16&&!(n>=40&&n<=42)};  // 40–42 uygulama kabuğu: açılışta
 const baslik=L=>`// ÜRETİLDİ: node tools/kod-paket-cevir.mjs; elle değiştirme. Kaynak: src/assets-pack/studio-drops/NN-*/ (${L.map(p=>p.ad.slice(0,3).replace(/-$/,'')).join(', ')})\n${L.map(p=>p.kod).join('')}`;
 export function uret(){const P=paketler().filter(ad=>fs.readdirSync(path.join(SRC,ad)).some(f=>f.endsWith('.js'))).map(cevirPaket),tum=P.flatMap(p=>p.globaller);
   if(new Set(tum).size!==tum.length)throw new Error('iki paket aynı window.BDS_* adını kullanıyor');
-  return {P,kod:baslik(P.filter(p=>!GEC(p.ad))),kod2:baslik(P.filter(p=>GEC(p.ad)))}}
+  return {P,kod:umiAd(baslik(P.filter(p=>!GEC(p.ad)))),kod2:umiAd(baslik(P.filter(p=>GEC(p.ad))))}}
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){const {P,kod,kod2}=uret();
   if(process.argv.includes('--denetle')){for(const [f,k] of [[OUT,kod],[OUT2,kod2]]){const eski=fs.existsSync(f)?fs.readFileSync(f,'utf8'):'';if(eski!==k){console.error(`${path.basename(f)} güncel değil: node tools/kod-paket-cevir.mjs`);process.exit(1)}}console.log('studio-paketler.js + studio-paketler-2.js güncel');}
   else{fs.writeFileSync(OUT,kod);fs.writeFileSync(OUT2,kod2);console.log(`studio-paketler.js (${Math.round(kod.length/1024)} KB) + studio-paketler-2.js (${Math.round(kod2.length/1024)} KB): ${P.map(p=>`${p.ad} → ${p.globaller.join(',')}`).join(' · ')}`)}}

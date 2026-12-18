@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260" role="img" aria-label="Boyama ve Teraryum Portalı">
+        <defs>
+  <filter id="p42_portal_coloring_studio_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.74" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.042 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="atop"/>
+  </filter>
+</defs>
+        <g filter="url(#p42_portal_coloring_studio_paper)" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="8" width="404" height="244" rx="30" fill="#FFF4E6"/>
+          <path d="M8 192 C110 162 310 164 412 192 L412 222 C412 238 398 252 382 252 L38 252 C22 252 8 238 8 222 Z" fill="#B5D8B2" stroke="none"/>
+          <!-- Ressam paleti -->
+          <path d="M82 142 C72 90 124 58 186 64 C236 68 262 104 252 142 C244 172 212 166 202 182 C192 198 164 206 132 196 C96 186 86 168 82 142 Z" fill="#F8E2C2"/>
+          <circle cx="122" cy="108" r="14" fill="#E07A5F"/><circle cx="164" cy="92" r="14" fill="#F4C76E"/>
+          <circle cx="206" cy="108" r="14" fill="#81B29A"/><circle cx="216" cy="146" r="13" fill="#6FA9C8"/>
+          <circle cx="134" cy="158" r="14" fill="#FFF4E6"/>
+          <!-- Fırça -->
+          <path d="M234 196 L320 74 L336 86 L250 208 Z" fill="#DFAA74"/>
+          <path d="M320 74 C334 46 364 46 366 72 C358 88 344 92 336 86 Z" fill="#E07A5F"/>
+          <!-- Mini cam teraryum -->
+          <circle cx="332" cy="176" r="40" fill="#EDF8F2" fill-opacity="0.88"/>
+          <path d="M300 192 C318 180 346 180 364 192 C354 208 310 208 300 192 Z" fill="#85B89E"/>
+          <path d="M332 184 L332 154 M332 164 C320 156 320 144 332 148 C344 144 344 156 332 164 Z" fill="#F4A3B3"/>
+        </g>
+      </svg>

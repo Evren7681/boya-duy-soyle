@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320" width="520" height="320" role="img" aria-label="5-7 Yaş Masal Kâşifi Dünyası">
+    <defs>
+      
+  <filter id="p41_age_world_5_7_deluxe_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.74" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.042 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="atop"/>
+  </filter>
+
+      <linearGradient id="p41_age_world_5_7_deluxe_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#D7EDF8"/>
+        <stop offset="100%" stop-color="#F6FBFE"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p41_age_world_5_7_deluxe_paper)" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8" y="8" width="504" height="304" rx="34" fill="url(#p41_age_world_5_7_deluxe_sky)"/>
+      <path d="M8 228 C156 186 364 186 512 228 L512 278 C512 298 496 312 476 312 L44 312 C24 312 8 298 8 278 Z" fill="#99C2D8"/>
+      <!-- Açık masal kitabı ve uçan yıldızlar -->
+      <path d="M52 212 C86 200 116 206 128 220 C140 206 170 200 204 212 L204 268 C170 256 140 262 128 276 C116 262 86 256 52 268 Z" fill="#FFFDF8"/>
+      <line x1="128" y1="220" x2="128" y2="276"/>
+      <path d="M128 156 L133 170 L147 174 L133 178 L128 192 L123 178 L109 174 L123 170 Z" fill="#FCE08E"/>
+      <!-- Kâşif Bobo atkılı -->
+      <path d="M236 108 C222 62 244 52 258 90 M294 108 C308 62 286 52 272 90" fill="#E39B5A"/>
+      <path d="M216 166 C216 104 314 104 314 166 C314 216 288 234 265 234 C242 234 216 216 216 166 Z" fill="#E39B5A"/>
+      <path d="M242 180 C248 164 282 164 288 180 C288 202 242 202 242 180 Z" fill="#FFF4E0"/>
+      <circle cx="246" cy="156" r="6.5" fill="#3D322C" stroke="none"/><circle cx="284" cy="156" r="6.5" fill="#3D322C" stroke="none"/>
+      <path d="M254 188 Q265 198 276 188" fill="none" stroke-width="4"/>
+      <path d="M226 226 C252 240 278 240 304 226 C304 244 286 254 265 254 C244 254 226 244 226 226 Z" fill="#81B29A"/>
+      <!-- Sağda pusula & yıldız roketi -->
+      <path d="M394 98 C406 68 418 58 426 52 C434 58 446 68 458 98 C462 122 460 144 454 156 L398 156 C392 144 390 122 394 98 Z" fill="#E07A5F"/>
+      <circle cx="426" cy="114" r="12" fill="#FFFDF8"/>
+      <circle cx="384" cy="236" r="28" fill="#FCE08E"/>
+      <polygon points="384,218 392,236 384,254 376,236" fill="#E07A5F"/>
+    </g>
+  </svg>

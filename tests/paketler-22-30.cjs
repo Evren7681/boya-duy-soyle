@@ -21,7 +21,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   await W(p,'routine');await P(p,()=>{__t.WD.per='morning';__t.show('world')});await p.waitForTimeout(200);
   await clr(p);await F(p,'[data-rstep="toothbrush"]');v=await P(p,()=>({b:(__t.P.rtnBadge||{}).sparkle_teeth,s:(__t.P.rtn||{s:{}}).s.toothbrush}));
   if(!v.b||!v.s)fail('rutin adımı / madalyon kaydedilmedi: '+JSON.stringify(v));if(!/Sparkle Brush/.test(await said(p)))fail('rutin adımı söylenmedi');
-  if(!/bds-m-tool_action/.test(await cls(p,'[data-jbch="bobo"]')))fail('Bobo adımın hareketini yapmadı');
+  if(!/bds-m-tool_action/.test(await cls(p,'[data-jbch="bobo"]')))fail('Umi adımın hareketini yapmadı');
   v=await P(p,()=>document.querySelectorAll('#wdBody [data-rstep]').length);await F(p,'#wdPer');if(await P(p,()=>document.querySelectorAll('#wdBody [data-rstep]').length)===0||!(await p.$('[data-rstep="goodnight_pillow"],[data-rstep="warm_towel"]')))fail('sabah/akşam süzgeci çalışmıyor');
   // 2) Oyun Parkı
   await W(p,'park');if(await p.locator('[data-num]').count()!==10)fail('6 yaşta 10 balon yok');

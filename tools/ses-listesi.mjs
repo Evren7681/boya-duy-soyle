@@ -116,6 +116,7 @@ for (const [en, tr] of Object.values(A.DQ_SAY)) both(en, tr);
 for (const v of Object.values(A.JR_TALE)) for (const t of [].concat(v)) if (typeof t === 'string') { add(guess(t), t); sentences(t).forEach(x => add(guess(t), x)); }
 SRC = 'mascot';
 for (const m of ctx.__o.MASCOTS || []) add('tr', `Merhaba! Ben ${m.name}.`);
+for (const g of ['Umi', 'Babi']) { add('tr', `Merhaba! Ben ${g}.`); add('tr', `Merhaba! Ben ${g}, senin rehberin.`); add('tr', `Merhaba! Ben ${g}. Haydi oynayalım!`); add('en', `Hello! I am ${g}.`); add('en', `Hello! I am ${g}. Let us play!`); }
 SRC = 'bobo';
 // Bobo Baksın!: bobo-bak.js'in söyleyebileceği bütün yorumlar
 { const c = { window: {}, document: {}, console }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'bobo-bak.js'), 'utf8'), c);

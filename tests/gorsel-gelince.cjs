@@ -1,6 +1,6 @@
 // Görseller gelince devreye girsin (Sprint 3 · adım 4): stüdyo sahne görseli + drop.json noktaları geldiğinde masalda
 // noktalar görselin üstündeki yerlere taşınır; aynı kelimeyi taşıyan masal noktası anlatımını korur, kalanlar genel cümleyle eklenir.
-// Görsel yokken masal aynen kalır. Bobo pozu gelince masaldaki Bobo stüdyo görseline geçer.
+// Görsel yokken masal aynen kalır. Umi pozu gelince masaldaki Umi stüdyo görseline geçer.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const sharp=require('sharp');const U=await srv.start();const b=await chromium.launch();
   const webp=await sharp({create:{width:1600,height:900,channels:3,background:'#8fd18f'}}).webp().toBuffer(),bobo=await sharp({create:{width:640,height:640,channels:4,background:{r:200,g:150,b:80,alpha:.6}}}).webp().toBuffer();
@@ -20,7 +20,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     return {p,hs,st}}
   // görsel yok: masalın kendi noktaları
   {const {p,hs,st}=await run(null,5);if(st)fail('görsel yokken stüdyo sahnesi');if(hs.map(h=>h.id).join()!=='apple_tree,picnic_mat,meadow_sun')fail('görsel yokken noktalar değişti: '+hs.map(h=>h.id));
-    const bu=await p.$eval('#ptStage [data-story-bobo-slot] image',e=>e.getAttribute('href'));if(/studio\//.test(bu))fail('görsel yokken stüdyo Bobo');await p.close()}
+    const bu=await p.$eval('#ptStage [data-story-bobo-slot] image',e=>e.getAttribute('href'));if(/studio\//.test(bu))fail('görsel yokken stüdyo Umi');await p.close()}
   // görsel var (5 yaş): 3 nokta, görseldeki yerlerde; ağaç ve güneş masalın anlatımını korur, kelebek genel cümle
   {const {p,hs,st}=await run(MAN,5);if(st!=='1')fail('stüdyo sahnesi kullanılmadı');
     const want={'sc_sunny_meadow_meadow_sun':['86%','16%'],'sc_sunny_meadow_apple_tree':['10%','34%'],'sc_sunny_meadow_butterfly':['50%','22%']};
@@ -32,9 +32,9 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(!/Look! Butterfly!/.test(await p.evaluate(()=>window.__said.join('|'))))fail('yeni noktanın cümlesi yok');
     const hd=await p.evaluate(()=>({sun:(__t.P.heardT||{}).sun>0,bf:!!((__t.P.heardX||{}).butterfly||(__t.P.heardT||{}).butterfly)}));if(!hd.sun||!hd.bf)fail('stüdyo noktası deftere işlenmedi: '+JSON.stringify(hd));
     if(await p.evaluate(()=>window.BDS_PLAYABLE_TALES.getTaleById('bobo_shares_apples').hotspots.some(h=>h._sc)))fail('katalogdaki masal kirlendi');
-    const bu=await p.$eval('#ptStage [data-story-bobo-slot] image',e=>e.getAttribute('href'));if(!/studio\/bobo\//.test(bu))fail('stüdyo Bobo pozu kullanılmadı: '+bu.slice(0,60));
+    const bu=await p.$eval('#ptStage [data-story-bobo-slot] image',e=>e.getAttribute('href'));if(!/studio\/bobo\//.test(bu))fail('stüdyo Umi pozu kullanılmadı: '+bu.slice(0,60));
     await p.close()}
   // 3 yaş: 2 büyük nokta
   {const {p,hs}=await run(MAN,3);if(hs.length!==2||!hs.every(h=>/^sc_/.test(h.id)))fail('3 yaşta stüdyo noktaları: '+hs.map(h=>h.id));await p.close()}
   await b.close();srv.stop();
-  if(errs.length){console.error('GÖRSEL GELİNCE:\n- '+errs.join('\n- '));process.exit(1)}console.log('gorsel-gelince: tamam (sahne görseli + noktalar, anlatım korunur, Bobo pozu, görsel yokken aynen)')})().catch(e=>{console.error(e);process.exit(1)});
+  if(errs.length){console.error('GÖRSEL GELİNCE:\n- '+errs.join('\n- '));process.exit(1)}console.log('gorsel-gelince: tamam (sahne görseli + noktalar, anlatım korunur, Umi pozu, görsel yokken aynen)')})().catch(e=>{console.error(e);process.exit(1)});

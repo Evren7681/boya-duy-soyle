@@ -6,7 +6,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,save,renderJourney,moodAsk,isCalm,applyCalm,cfg,adRec,jrKey,UL,startRun,praise,jrStreak,get P(){return P}};}');r.fulfill({response:res,body:t})});
   const on=()=>p.evaluate(()=>document.querySelector('.scr.on').id);const lastDay=()=>p.evaluate(()=>{const k=Object.keys(__t.P.days).sort().pop();return __t.P.days[k]});
   await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');if(await p.$('#wzBody [data-lv]'))await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Ela');await p.click('#wzNext');
-  for(let k=0;k<6&&!(await p.$('#wzBody [data-m]'));k++)await p.click('#wzBody .wz-go');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');
+  for(let k=0;k<6&&!(await p.$('#wzBody [data-m]'));k++)await p.click('#wzBody .wz-go');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');await p.evaluate(()=>{if(document.querySelector('#hub.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'journey'}))});await p.waitForTimeout(500);
   if(await p.isVisible('#jrDlg.on'))fail('duygu sorusu ilk gün sorulmamalı');
   // haftalık seri: hiç sıfırlanmayan "/7"
   if(!/\/7/.test(await p.textContent('#jrStreak')))fail('haftalık seri gösterilmiyor');
@@ -41,6 +41,6 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   await p.evaluate(()=>{const k=Object.keys(__t.P.days).sort().pop();__t.P.days[k].sec=62});await p.waitForTimeout(5600);
   if(await on()!==g)fail('süre dolunca etkinlik yarıda kesildi');if(!(await lastDay()).grace)fail('bitirme payı verilmedi');
   await p.evaluate(()=>{const k=Object.keys(__t.P.days).sort().pop();__t.P.days[k].sec=9999});await p.waitForTimeout(5600);
-  if(await on()!=='stop')fail('pay bitince vedalaşma gelmedi');if(!await p.isVisible('#stopBr')&&!await p.isVisible('#stopRit'))fail('nefes egzersizi / Bobo\'yu Uyut yok');
+  if(await on()!=='stop')fail('pay bitince vedalaşma gelmedi');if(!await p.isVisible('#stopBr')&&!await p.isVisible('#stopRit'))fail('nefes egzersizi / Umi\'yi Uyut yok');
   await b.close();srv.stop&&srv.stop();
   if(errs.length){console.log('SORUNLAR:\n'+errs.join('\n'));process.exit(1)}console.log('Tamam: yumuşak bitiş ve nefes, yanlışın elenmesi, haftalık seri, süreç övgüsü, uyarlanır zorluk, duygu sorusu, sofra kartı, hata kaydı, süsleme, ailecek görev ve akşam sakin modu çalışıyor.')})();

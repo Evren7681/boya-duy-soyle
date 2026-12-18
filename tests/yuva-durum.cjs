@@ -1,11 +1,11 @@
 // Görsel yuva kaydı (tools/studio-durum.mjs): bilinen her yuva tek listede; durum studio / bekliyor / yedek.
-// Bobo'nun 10 pozu ve 6 masal sahnesi listede olmalı; bağlı görsel "studio", drop.json'da bekleyen "bekliyor" görünmeli.
+// Umi'nin 10 pozu ve 6 masal sahnesi listede olmalı; bağlı görsel "studio", drop.json'da bekleyen "bekliyor" görünmeli.
 const path=require('path'),fs=require('fs');
 (async()=>{const errs=[];const fail=m=>errs.push(m);
   const {durum}=await import(path.join(__dirname,'../tools/studio-durum.mjs'));const {satir,ozet}=await durum();
   const by=Object.fromEntries(satir.map(s=>[s.yuva,s]));
   const bobo=satir.filter(s=>s.yuva.startsWith('bobo/')).length,scene=satir.filter(s=>s.yuva.startsWith('scene/')&&s.kaynak.includes('masal sahnesi')).length;
-  if(bobo<10)fail('Bobo pozları eksik: '+bobo);if(scene<6)fail('masal sahneleri eksik: '+scene);
+  if(bobo<10)fail('Umi pozları eksik: '+bobo);if(scene<6)fail('masal sahneleri eksik: '+scene);
   if(!by['garage/firetruck_hero_svg']||by['garage/firetruck_hero_svg'].durum!=='studio')fail('bağlı garaj görseli "studio" değil');
   if(!by['bobo/idle_wave']||by['bobo/idle_wave'].durum!=='bekliyor')fail('drop-02 pozu "bekliyor" değil');
   // terzi aksesuarları drop-01 ile geldi: artık stüdyo; "yedek" durumu boş dizinli geçici kökte denetlenir (görsel yokken kod çizimi)

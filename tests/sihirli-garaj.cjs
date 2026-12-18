@@ -1,4 +1,4 @@
-// Bobo'nun Sihirli Garajı: bakım zinciri köpürt → durula → kurula → tamir (her aleti İngilizce adıyla bul; yanlış alet yalnız kıpırdar), renk/doku/parça/damga, İngilizce ifade (söylenir + yazılır),
+// Umi'nin Sihirli Garajı: bakım zinciri köpürt → durula → kurula → tamir (her aleti İngilizce adıyla bul; yanlış alet yalnız kıpırdar), renk/doku/parça/damga, İngilizce ifade (söylenir + yazılır),
 // test pisti öğrenme kilitli engeller (yanlış soluklaşır, doğru yolu açar; küçük yaşta 2, büyükte 3 engel), Bitti ✓ → Sanat Duvarı, Teraryuma gönder.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const U=await srv.start();const b=await chromium.launch();
@@ -27,7 +27,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   if(await p.locator('[data-gav]').count()<5)fail('araç seçimi eksik');
   await p.click('[data-gav="firetruck"]');await W(p,200);
   if(await p.evaluate(()=>Garaj.dirty(__t.GA.car))!==5)fail('6 yaşta 5 çamur lekesi olmalı');
-  await W(p,1200);if(!(await p.evaluate(()=>__said.some(x=>/Find the sponge/.test(x)))))fail('Bobo süngeri İngilizce sormadı');
+  await W(p,1200);if(!(await p.evaluate(()=>__said.some(x=>/Find the sponge/.test(x)))))fail('Umi süngeri İngilizce sormadı');
   if(await p.locator('[data-gak]').count()!==4)fail('6 yaşta 4 alet seçeneği olmalı');
   {const wr=await p.evaluate(()=>__t.GA.opts.find(k=>k.id!=='sponge').id);await p.click(`[data-gak="${wr}"]`);await W(p,200);
    if(await p.evaluate(()=>__t.GA.key))fail('yanlış alet anahtarı açtı');if(!/not that one/i.test(await p.textContent('#gaSay')))fail('yanlış alette nazik ipucu yok')}

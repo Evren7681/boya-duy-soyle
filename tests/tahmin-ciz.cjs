@@ -1,6 +1,6 @@
 // Canlı çizim tahmini (tahmin.js) + Aile "Anlat-Çiz" oyunu.
 // Saf: şekil sezgisi (daire/üçgen/kare/yıldız) ve aşamalı tahmin (1 çizgi → şekil tarifi, 3+ çizgi → "Yoksa bu bir … mi?").
-// Tarayıcı: "Çiz, tahmin et" çocuk turunda Bobo'nun balonu çizdikçe değişir (süre/sayaç yok); Anlat-Çiz adım adım tarif,
+// Tarayıcı: "Çiz, tahmin et" çocuk turunda Umi'nin balonu çizdikçe değişir (süre/sayaç yok); Anlat-Çiz adım adım tarif,
 // "Göster!" son adımdan önce kapalı, sonra çocuğun çizimi ile hedef şekil yan yana; 3–4 yaşta kısa tarifler.
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
@@ -33,16 +33,16 @@ const rays=[0,1,2,3,4,5].map(i=>{const a=i/6*6.283;return line([100+55*Math.cos(
     await p.evaluate(()=>{__t.openGuess();__t.gs.r=2;document.getElementById('gsBody').innerHTML='<div class="tools"><button class="btn big" id="gsNx">x</button></div>'});await p.click('#gsNx');
     if(await p.evaluate(()=>__t.gs.who)!=='kid')fail('çocuk turu kurulamadı');
     await p.click('#gsPeek');await p.click('#gsGo');await p.waitForTimeout(200);
-    if(!await p.isVisible('#lgBox'))fail('çocuk turunda Bobo tahmin balonu yok');
+    if(!await p.isVisible('#lgBox'))fail('çocuk turunda Umi tahmin balonu yok');
     if(await p.$('#gsBody [class*="timer"],#gsBody .cnt,#gsBody progress'))fail('tahmin oyununda sayaç var');
     await stroke(p,'#gsC',circ(100,100,40));
     if(await p.$eval('#lgBox',e=>e.dataset.stage)!=='1'||!/yuvarlak/.test(await p.textContent('#lgT')))fail('1 çizgi: "Hmm, yuvarlak bir şey…" yok: '+await p.textContent('#lgT'));
     for(const r of rays.slice(0,4))await stroke(p,'#gsC',r);
     const t=await p.textContent('#lgT');if(await p.$eval('#lgBox',e=>e.dataset.word)!=='sun'||!/A yellow sun!/.test(t)||!/güneş m[iı]\?/.test(t))fail('güneş tahmini balonda yok: '+t);
-    if(!(await p.evaluate(()=>__said.join('|'))).includes('Is it a sun? A yellow sun!'))fail('Bobo tahmini söylemedi');
+    if(!(await p.evaluate(()=>__said.join('|'))).includes('Is it a sun? A yellow sun!'))fail('Umi tahmini söylemedi');
     await p.click('#gsClr');if(!/tahmin edeyim/.test(await p.textContent('#lgT')))fail('Sil ile balon sıfırlanmadı');
     // ebeveyn turunda balon yok
-    await p.evaluate(()=>{__t.openGuess()});await p.click('#gsPeek');await p.click('#gsGo');if(await p.$('#lgBox'))fail('ebeveyn turunda Bobo tahmini çıkıyor');
+    await p.evaluate(()=>{__t.openGuess()});await p.click('#gsPeek');await p.click('#gsGo');if(await p.$('#lgBox'))fail('ebeveyn turunda Umi tahmini çıkıyor');
     // ---- Anlat-Çiz: Aileyle Oyna listesinde, adım adım, Göster! yan yana ----
     await p.evaluate(()=>{__t.show('journey');__t.openFamily()});await p.waitForTimeout(200);
     if(!await p.$('#jrBox [data-fg="tell"]'))fail('Aileyle Oyna listesinde Anlat, çiz yok');
@@ -62,7 +62,7 @@ const rays=[0,1,2,3,4,5].map(i=>{const a=i/6*6.283;return line([100+55*Math.cos(
     for(const sel of ['#tcAgain','#tcSwap']){const r=await p.locator(sel).boundingBox();if(r.height<47.5)fail(sel+' 48px altında')}
     await p.click('#tcAgain');if(await p.evaluate(()=>__t.tlx.R.id)===id)fail('Yeni tarif aynı tarifi verdi');
     await p.close()}
-  // ---- 3 yaş: kısa tarifler, Bobo balonunda Türkçe yazı gizli ----
+  // ---- 3 yaş: kısa tarifler, Umi balonunda Türkçe yazı gizli ----
   {const p=await start(3);
     for(let i=0;i<6;i++){await p.evaluate(()=>__t.openTell());if(await p.evaluate(()=>__t.tlx.R.st.length)>3)fail('3 yaşta uzun tarif çıktı')}
     await p.click('#tcGo');const r=await p.locator('#tcC').boundingBox();if(r.width<300)fail('3 yaşta tuval küçük');

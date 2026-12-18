@@ -1,5 +1,5 @@
 // Akıllı Kelime Döngüsü: Gördü → Tanıdı → Öğrendi; aynı gün iki kez ilerlemez, yanlış bir basamak indirir;
-// zamanı gelen kelime oyun turlarına girer, konuşma kartında önce gelir ("dedi" düğmesi), panelde üç sütun, Bobo'nun cebi.
+// zamanı gelen kelime oyun turlarına girer, konuşma kartında önce gelir ("dedi" düğmesi), panelde üç sütun, Umi'nin cebi.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs=require('fs'),vm=require('vm'),path=require('path');
 (async()=>{const errs=[];const fail=m=>errs.push(m);
   {const c={window:{},console};vm.createContext(c);vm.runInContext(fs.readFileSync(path.join(__dirname,'..','kelime-dongu.js'),'utf8'),c);const W=c.window.WordLoop;
@@ -39,10 +39,10 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
   await p.evaluate(()=>{__t.P.srs.sun={b:3,d:99,t:__t.dn()};__t.save();__t.show('parent')});await p.waitForTimeout(300);await p.evaluate(()=>document.querySelector('#pTabs [data-pt="gel"]').click());await p.waitForTimeout(200);
   if(!await p.isVisible('#pLoop'))fail('kelime yolculuğu kartı görünmüyor');const cols=await p.$$eval('#pLoop .wl-n',x=>x.map(e=>e.textContent));
   if(cols.length!==3)fail('üç sütun yok');if(!/sun/.test(await p.textContent('#pLoop')))fail('bu hafta öğrenilen kelime yok');
-  // Bobo'nun cebi: zamanı gelen kelime varsa günün ilk dokunuşunda gösterir, ikinci kez göstermez
+  // Umi'nin cebi: zamanı gelen kelime varsa günün ilk dokunuşunda gösterir, ikinci kez göstermez
   await p.evaluate(()=>{__t.P.srs={cat:{b:0,d:0}};__t.save();__t.show('journey',{tab:1})});await p.waitForTimeout(1200);
-  await p.click('#wmBobo',{force:true});await p.waitForTimeout(200);if(!(await p.$('.wm-pocket')))fail('Bobo cebinden kelime çıkarmadı');
+  await p.click('#wmBobo',{force:true});await p.waitForTimeout(200);if(!(await p.$('.wm-pocket')))fail('Umi cebinden kelime çıkarmadı');
   if(await p.evaluate(()=>__t.P.life.pocket)!==await p.evaluate(()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}))fail('cep günü kaydedilmedi');
   await b.close();await srv.stop();
   if(errs.length){console.error('HATA:\n'+errs.join('\n'));process.exit(1)}
-  console.log('Tamam: kelime döngüsü (Gördü → Tanıdı → Öğrendi, aynı gün atlamaz, yanlış bir basamak), tekrar kelimeleri oyun turlarına girer, konuşma kartında önce gelir ve "dedi" ilerletir, panelde üç sütun, Bobo\'nun cebi.')})();
+  console.log('Tamam: kelime döngüsü (Gördü → Tanıdı → Öğrendi, aynı gün atlamaz, yanlış bir basamak), tekrar kelimeleri oyun turlarına girer, konuşma kartında önce gelir ve "dedi" ilerletir, panelde üç sütun, Umi\'nin cebi.')})();

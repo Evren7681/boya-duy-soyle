@@ -1,6 +1,6 @@
 // Yaşayan dünya 1–2: gizlilik metninde kız/erkek yok ve profilde saklanmıyor; fotoğraftan boyama çocuk ekranında indirme
 // düğmesi olmadan Sanat Duvarı'na kaydolur, indirme ebeveyn kapısı arkasında; harita günün saatine göre sabah/gün/akşam olur,
-// sabah ve akşam Bobo günde bir kez karşılar; hareketler azaltılmışsa bulut ve ateşböceği kıpırdamaz.
+// sabah ve akşam Umi günde bir kez karşılar; hareketler azaltılmışsa bulut ve ateşböceği kıpırdamaz.
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const R=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
@@ -21,7 +21,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(h!=null){const t=new Date();t.setHours(h,15,0,0);await p.clock.install({time:t})}
     await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,renderWorld,gnL,get P(){return P},get profiles(){return profiles},get scr(){return scr}}}');r.fulfill({response:res,body:t})});
     await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');
-    if(h!=null)await p.clock.runFor(1500);else await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');return p};
+    if(h!=null)await p.clock.runFor(1500);else await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');await p.evaluate(()=>{if(document.querySelector('#hub.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'journey'}))});await p.waitForTimeout(500);return p};
   // 1) eski profildeki kız/erkek alanı açılışta silinir
   {const p=await start({serviceWorkers:'block'});await p.evaluate(()=>{const L=JSON.parse(localStorage.getItem('bds_profiles')||'null');if(L){L[0].g='k';localStorage.setItem('bds_profiles',JSON.stringify(L))}});
     const key=await p.evaluate(()=>Object.keys(localStorage).find(k=>/profiles$/.test(k)));
@@ -59,7 +59,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(r.atm!==({morning:'morning',day:'day',evening:'sunset'})[k])fail(`${k}: atmosfer ${r.atm}`);
     if(r.tod!==k)fail(`${h}:00 harita ${r.tod} (beklenen ${k})`);if(!/gradient/.test(r.bg))fail(`${k}: gökyüzü rengi yok`);
     if(k==='morning'&&!r.cl)fail('sabah bulutları yok');if(k==='evening'&&r.ff<3)fail('akşam ateşböcekleri yok');if(k==='day'&&r.sky)fail('gündüz ek katman olmamalı');
-    if(greet&&!r.todG)fail(`${k}: Bobo karşılamadı`);if(!greet&&r.todG)fail('gündüz karşılama olmamalı');
+    if(greet&&!r.todG)fail(`${k}: Umi karşılamadı`);if(!greet&&r.todG)fail('gündüz karşılama olmamalı');
     if(greet){await p.evaluate(()=>{__t.show('album',{tab:1})});await p.clock.runFor(300);const before=await p.evaluate(()=>__t.P.todG);await p.evaluate(()=>{__t.show('journey',{tab:1});__t.renderWorld()});await p.clock.runFor(1200);if(await p.evaluate(()=>__t.P.todG)!==before)fail('karşılama aynı gün tekrarlandı')}
     // kartların yazıları okunur kalır (kart zemini açık)
     const cb=await p.evaluate(()=>getComputedStyle(document.querySelector('#wMap .wm-p b')).color);if(!/rgb\((2[0-9]|3[0-9]|4[0-9]), (3[0-9]|4[0-9]|5[0-9]), 1[0-3][0-9]\)/.test(cb)&&cb!=='rgb(29, 42, 107)')fail(`${k}: kart yazı rengi değişti: `+cb);

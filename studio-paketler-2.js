@@ -3,7 +3,7 @@
 (function(){'use strict';
 const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
 /**
- * Boya · Duy · Söyle — Studio Drop Paket 16: Bobo'nun Orman Müzik Grubu & Enstrüman Atölyesi
+ * Boya · Duy · Söyle — Studio Drop Paket 16: Umi'nin Orman Müzik Grubu & Enstrüman Atölyesi
  * Dosya: src/assets-pack/studio-drops/16-orman-muzik-grubu/forest-band-kit.js
  *
  * "Duy" ayağının en neşeli hali:
@@ -455,7 +455,7 @@ function renderConcertSceneSvg(sceneId = 'day_meadow', { uid = 'p16s' } = {}) {
     <path d="M132 542 C142 502 1138 502 1148 542 L1176 648 C1176 672 104 672 104 648 Z" fill="url(#${u}_stage)" stroke="#3D322C" stroke-width="4.6" stroke-linejoin="round"/>
     <path d="M138 546 C360 518 920 518 1142 546" fill="none" stroke="#FFF4E0" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
 
-    <!-- 4 quiet band mat spots for Bobo, Pipo, Lulu, Toto -->
+    <!-- 4 quiet band mat spots for Umi, Pipo, Lulu, Toto -->
     <g data-slot="band-stage-spots" opacity="0.55">
       <path d="M210 582 C210 568 330 568 330 582 C330 596 210 596 210 582 Z" fill="#FFF4E0"/>
       <path d="M450 584 C450 570 570 570 570 584 C570 598 450 598 450 584 Z" fill="#FFF4E0"/>
@@ -543,7 +543,7 @@ if (typeof window !== 'undefined') {
 // ---- 17-neseli-mutfak-ve-piknik (joyful-kitchen-kit.js) ----
 (function(){'use strict';
 /**
- * Boya · Duy · Söyle — Studio Drop Paket 17: Bobo'nun Neşeli Mutfağı & Piknik Sofrası
+ * Boya · Duy · Söyle — Studio Drop Paket 17: Umi'nin Neşeli Mutfağı & Piknik Sofrası
  * Dosya: src/assets-pack/studio-drops/17-neseli-mutfak-ve-piknik/joyful-kitchen-kit.js
  *
  * 3–7 yaş için kahkaha garantili yemek yapma ve karakterlere yedirme oyunu:
@@ -923,13 +923,13 @@ const CARNIVAL_TALES_6 = Object.freeze([
     propId: 'giant_bubble',
     scenes: [
       {
-        speaker: 'Bobo',
+        speaker: 'Umi',
         boboMotion: 'clap_dance',
         friendMotion: 'curious_lean',
-        age34Tr: 'Orman konseri başlıyor! Bobo ksilofona tın-tın vurdu.',
-        age34En: 'Forest concert begins! Bobo tapped the xylophone ting-ting.',
-        age57Tr: 'Bobo ve Kirpi Pipo güneşli çayırda ilk orman konserlerini vermek için sahneye çıktı.',
-        age57En: 'Bobo and Pipo stepped onto the sunny meadow stage for their very first forest concert.',
+        age34Tr: 'Orman konseri başlıyor! Umi ksilofona tın-tın vurdu.',
+        age34En: 'Forest concert begins! Umi tapped the xylophone ting-ting.',
+        age57Tr: 'Umi ve Kirpi Pipo güneşli çayırda ilk orman konserlerini vermek için sahneye çıktı.',
+        age57En: 'Umi and Pipo stepped onto the sunny meadow stage for their very first forest concert.',
         interactiveActionTr: 'Davula Güm-Güm Vur!',
         funnyTwistTr: 'Pipo hafifçe dokununca davuldan "Hihihi!" diye kahkaha sesi çıktı!',
       },
@@ -937,32 +937,32 @@ const CARNIVAL_TALES_6 = Object.freeze([
         speaker: 'Kirpi Pipo',
         boboMotion: 'giggle_wiggle',
         friendMotion: 'joy_bounce',
-        age34Tr: 'Pipo şaşırdı: "Davul neden gülüyor Bobo?"',
-        age34En: 'Pipo wondered: "Why is the drum giggling, Bobo?"',
+        age34Tr: 'Pipo şaşırdı: "Davul neden gülüyor Umi?"',
+        age34En: 'Pipo wondered: "Why is the drum giggling, Umi?"',
         age57Tr: 'Meğer davulun üstüne minik bir tüy konmuş! Pipo her vurduğunda tüy davulu gıdıklıyormuş.',
         age57En: 'A tiny feather had landed on the drum, tickling it with every beat!',
         interactiveActionTr: 'Tüyü Üfle!',
-        funnyTwistTr: 'Tüy uçup Bobo’nun burnuna konunca bu kez Bobo hapşırıp güldü!',
+        funnyTwistTr: 'Tüy uçup Umi’nin burnuna konunca bu kez Umi hapşırıp güldü!',
       },
       {
-        speaker: 'Bobo',
+        speaker: 'Umi',
         boboMotion: 'tool_action',
         friendMotion: 'clap_dance',
         age34Tr: 'Tın-tın, güm-büm! İkisi birlikte harika şarkı çaldı.',
         age34En: 'Ting-ting, boom-bap! Together they played a happy song.',
-        age57Tr: 'Bobo ksilofonla melodi çaldı, Pipo şeker davulla ritim tuttu; bütün kuşlar dansa katıldı!',
-        age57En: 'Bobo played the melody while Pipo kept the beat, and all the forest birds danced along!',
+        age57Tr: 'Umi ksilofonla melodi çaldı, Pipo şeker davulla ritim tuttu; bütün kuşlar dansa katıldı!',
+        age57En: 'Umi played the melody while Pipo kept the beat, and all the forest birds danced along!',
         interactiveActionTr: 'Büyük Alkış Yap!',
         funnyTwistTr: 'Gökten renkli müzik notaları yağdı ve herkes el çırptı!',
       },
       {
-        speaker: 'Bobo & Pipo',
+        speaker: 'Umi & Pipo',
         boboMotion: 'warm_hug',
         friendMotion: 'joy_bounce',
         age34Tr: 'Yaşasın orman grubu! Şimdi sıra senin şarkında.',
         age34En: 'Hooray for the forest band! Now it is your turn to play.',
-        age57Tr: 'Konser alkışlarla bitti. Bobo "Sen bizimle hangi enstrümanı çalmak istersin?" diye sordu.',
-        age57En: 'The concert ended with cheers. Bobo asked which instrument you want to play next!',
+        age57Tr: 'Konser alkışlarla bitti. Umi "Sen bizimle hangi enstrümanı çalmak istersin?" diye sordu.',
+        age57En: 'The concert ended with cheers. Umi asked which instrument you want to play next!',
         interactiveActionTr: 'Final Şarkısını Çal!',
         funnyTwistTr: 'Şeker davul son kez neşeyle zıplayıp kalp çıkardı!',
       },
@@ -989,13 +989,13 @@ const CARNIVAL_TALES_6 = Object.freeze([
         friendMotion: 'idle_alive',
         age34Tr: 'Akşam oldu, fenerler yandı. Lulu orman flütünü aldı.',
         age34En: 'Evening arrived, lanterns glowed. Lulu picked up her forest flute.',
-        age57Tr: 'Alacakaranlık çökünce Bobo ve Baykuş Lulu kasaba için yumuşak bir ninni sahnesi kurdu.',
-        age57En: 'As twilight settled, Bobo and Lulu set up a gentle lullaby stage for the town.',
+        age57Tr: 'Alacakaranlık çökünce Umi ve Baykuş Lulu kasaba için yumuşak bir ninni sahnesi kurdu.',
+        age57En: 'As twilight settled, Umi and Lulu set up a gentle lullaby stage for the town.',
         interactiveActionTr: 'Fenerleri Yak!',
         funnyTwistTr: 'Üç meraklı ateşböceği flütün deliklerine bakıp ışıl ışıl parladı!',
       },
       {
-        speaker: 'Bobo',
+        speaker: 'Umi',
         boboMotion: 'tool_action',
         friendMotion: 'clap_dance',
         age34Tr: 'Füü-lü-lü! Tatlı müzik duyulunca ateşböcekleri dans etti.',
@@ -1009,15 +1009,15 @@ const CARNIVAL_TALES_6 = Object.freeze([
         speaker: 'Baykuş Lulu',
         boboMotion: 'sleepy_yawn',
         friendMotion: 'sleepy_yawn',
-        age34Tr: 'Bobo tatlı tatlı esnedi: "Bu ninni çok huzurlu!"',
-        age34En: 'Bobo yawned softly: "This lullaby is so peaceful!"',
-        age57Tr: 'Rüzgâr çanları da ninniye katılınca Bobo’nun göz kapakları pamuk gibi ağırlaştı.',
-        age57En: 'When the wind chimes joined in, Bobo’s eyelids grew soft as cotton clouds.',
+        age34Tr: 'Umi tatlı tatlı esnedi: "Bu ninni çok huzurlu!"',
+        age34En: 'Umi yawned softly: "This lullaby is so peaceful!"',
+        age57Tr: 'Rüzgâr çanları da ninniye katılınca Umi’nin göz kapakları pamuk gibi ağırlaştı.',
+        age57En: 'When the wind chimes joined in, Umi’s eyelids grew soft as cotton clouds.',
         interactiveActionTr: 'Yıldızlara İyi Geceler De!',
-        funnyTwistTr: 'Minik bir ateşböceği Bobo’nun başucunda gece lambası oldu!',
+        funnyTwistTr: 'Minik bir ateşböceği Umi’nin başucunda gece lambası oldu!',
       },
       {
-        speaker: 'Bobo & Lulu',
+        speaker: 'Umi & Lulu',
         boboMotion: 'warm_hug',
         friendMotion: 'sleepy_yawn',
         age34Tr: 'Tatlı rüyalar dostum, yarın yine oynayacağız.',
@@ -1045,13 +1045,13 @@ const CARNIVAL_TALES_6 = Object.freeze([
     propId: 'flying_cake',
     scenes: [
       {
-        speaker: 'Bobo',
+        speaker: 'Umi',
         boboMotion: 'tool_action',
         friendMotion: 'idle_alive',
         age34Tr: 'Mutfakta kek yapıyoruz! Un, çilek ve kocaman kâse hazır.',
         age34En: 'Baking a cake! Flour, berries, and a big bowl are ready.',
-        age57Tr: 'Bobo ile Kaplumbağa Toto, kasaba pikniği için dünyanın en kabarık kekini pişirmeye karar verdi.',
-        age57En: 'Bobo and Toto decided to bake the fluffiest cake in town for the garden picnic.',
+        age57Tr: 'Umi ile Kaplumbağa Toto, kasaba pikniği için dünyanın en kabarık kekini pişirmeye karar verdi.',
+        age57En: 'Umi and Toto decided to bake the fluffiest cake in town for the garden picnic.',
         interactiveActionTr: 'Hamuru Karıştır!',
         funnyTwistTr: 'Kâsedeki hamur "Pof!" diye sıçrayıp Toto’nun burnuna beyaz bıyık yaptı!',
       },
@@ -1064,21 +1064,21 @@ const CARNIVAL_TALES_6 = Object.freeze([
         age57Tr: 'Toto tadına bakınca gözleri kısıldı, yanakları büzüldü: "Brrr! Çok ekşi ama çok komik!"',
         age57En: 'When Toto tasted it, his cheeks scrunched right up: "Brrr! So sour and so funny!"',
         interactiveActionTr: 'Ekşi Yüz Yap!',
-        funnyTwistTr: 'Bobo da tadına bakınca ikisi birden kahkahaya boğuldu!',
+        funnyTwistTr: 'Umi da tadına bakınca ikisi birden kahkahaya boğuldu!',
       },
       {
-        speaker: 'Bobo',
+        speaker: 'Umi',
         boboMotion: 'joy_bounce',
         friendMotion: 'clap_dance',
         age34Tr: 'Üstüne tatlı çilek ve bal ekleyelim! Şimdi harika oldu!',
         age34En: 'Let us add sweet berries and honey! Now it is yummy!',
-        age57Tr: 'Bobo "Limon + bal + çilek harika bir takım!" dedi. Fırından mis gibi limonlu çilekli kek çıktı!',
-        age57En: 'Bobo smiled: "Lemon, honey, and berries make a great team!" Out came a delicious sunny cake!',
+        age57Tr: 'Umi "Limon + bal + çilek harika bir takım!" dedi. Fırından mis gibi limonlu çilekli kek çıktı!',
+        age57En: 'Umi smiled: "Lemon, honey, and berries make a great team!" Out came a delicious sunny cake!',
         interactiveActionTr: 'Fırının Kapağını Aç!',
         funnyTwistTr: 'Kek o kadar hafif oldu ki masanın üstünde puf puf zıpladı!',
       },
       {
-        speaker: 'Bobo & Toto',
+        speaker: 'Umi & Toto',
         boboMotion: 'warm_hug',
         friendMotion: 'joy_bounce',
         age34Tr: 'Küçük hatalar bazen en nefis sürpriz olur!',
@@ -1111,13 +1111,13 @@ const CARNIVAL_TALES_6 = Object.freeze([
         friendMotion: 'joy_bounce',
         age34Tr: 'Bahçede piknik var! Sepet meyve ve peynirle dolu.',
         age34En: 'Garden picnic time! The basket is full of fruit and cheese.',
-        age57Tr: 'Bobo ve Kirpi Pipo kareli piknik örtüsünü çiçekli çayıra serip lezzetli ikramları dizdi.',
-        age57En: 'Bobo and Pipo spread the checkered blanket on the meadow and arranged all the treats.',
+        age57Tr: 'Umi ve Kirpi Pipo kareli piknik örtüsünü çiçekli çayıra serip lezzetli ikramları dizdi.',
+        age57En: 'Umi and Pipo spread the checkered blanket on the meadow and arranged all the treats.',
         interactiveActionTr: 'Piknik Sepetini Aç!',
         funnyTwistTr: 'Sepetten tatlı bir kelebek uçup çileklerin etrafında dans etti!',
       },
       {
-        speaker: 'Bobo',
+        speaker: 'Umi',
         boboMotion: 'curious_lean',
         friendMotion: 'giggle_wiggle',
         age34Tr: 'Vuuu! Şakacı rüzgâr örtünün ucunu havalandırdı!',
@@ -1133,13 +1133,13 @@ const CARNIVAL_TALES_6 = Object.freeze([
         friendMotion: 'tool_action',
         age34Tr: 'Herkes el ele verdi, meyvelerden neşeli bir kule yaptık!',
         age34En: 'Everyone helped and built a happy fruit tower!',
-        age57Tr: 'Bobo, Pipo ve gelen kelebekler el ele verip meyve şişlerinden rengârenk bir şölen kurdu.',
-        age57En: 'Bobo, Pipo, and friendly butterflies teamed up to build a colorful fruit feast!',
+        age57Tr: 'Umi, Pipo ve gelen kelebekler el ele verip meyve şişlerinden rengârenk bir şölen kurdu.',
+        age57En: 'Umi, Pipo, and friendly butterflies teamed up to build a colorful fruit feast!',
         interactiveActionTr: 'Meyveleri Paylaş!',
         funnyTwistTr: 'Her paylaşılan çilekte havada sıcacık kalpler parladı!',
       },
       {
-        speaker: 'Bobo & Pipo',
+        speaker: 'Umi & Pipo',
         boboMotion: 'warm_hug',
         friendMotion: 'warm_hug',
         age34Tr: 'Paylaşınca her lokma iki kat lezzetli!',
@@ -1160,20 +1160,20 @@ const CARNIVAL_TALES_6 = Object.freeze([
     fileName: 'cover-theater-flying-sock.svg',
     titleTr: 'Kayıp Çorabın Sahne Gösterisi',
     titleEn: 'The Dancing Sock Show',
-    taglineTr: 'Kadife perde açılınca Bobo’nun çizgili çorabı kukla oldu!',
+    taglineTr: 'Kadife perde açılınca Umi’nin çizgili çorabı kukla oldu!',
     valueTr: 'Hayal Gücü & Özgüven',
     backdropId: 'sugar_cloud',
     coStarFriendId: 'lulu',
     propId: 'missing_sock',
     scenes: [
       {
-        speaker: 'Bobo',
+        speaker: 'Umi',
         boboMotion: 'curious_lean',
         friendMotion: 'idle_alive',
-        age34Tr: 'Perde açılıyor! Ama Bobo’nun çizgili çorabının teki yok!',
-        age34En: 'Curtains up! Wait, Bobo’s striped sock is missing!',
-        age57Tr: 'Kadife kukla tiyatrosunda büyük gösteri başlamak üzereydi ama Bobo tek çorabını bulamıyordu.',
-        age57En: 'The big puppet theater show was about to start, yet Bobo could not find his other striped sock!',
+        age34Tr: 'Perde açılıyor! Ama Umi’nin çizgili çorabının teki yok!',
+        age34En: 'Curtains up! Wait, Umi’s striped sock is missing!',
+        age57Tr: 'Kadife kukla tiyatrosunda büyük gösteri başlamak üzereydi ama Umi tek çorabını bulamıyordu.',
+        age57En: 'The big puppet theater show was about to start, yet Umi could not find her other striped sock!',
         interactiveActionTr: 'Kadife Perdeyi Aç!',
         funnyTwistTr: 'Sahne arkasından çizgili çorap "Merhaba seyirciler!" diye zıplayıp çıktı!',
       },
@@ -1183,24 +1183,24 @@ const CARNIVAL_TALES_6 = Object.freeze([
         friendMotion: 'clap_dance',
         age34Tr: 'Meğer Lulu çoraba düğme göz yapıp sevimli kukla yapmış!',
         age34En: 'Lulu turned the sock into a cute smiling puppet!',
-        age57Tr: 'Baykuş Lulu çorabı eline geçirip komik sesle konuşunca Bobo gülmekten yere oturdu.',
-        age57En: 'Owl Lulu slipped the sock onto her wing and did a silly voice that made Bobo burst out laughing!',
+        age57Tr: 'Baykuş Lulu çorabı eline geçirip komik sesle konuşunca Umi gülmekten yere oturdu.',
+        age57En: 'Owl Lulu slipped the sock onto her wing and did a silly voice that made Umi burst out laughing!',
         interactiveActionTr: 'Kuklayı Konuştur!',
         funnyTwistTr: 'Çorap kukla "Ben Kaptan Çizgi, gökkuşağı arıyorum!" dedi!',
       },
       {
-        speaker: 'Bobo',
+        speaker: 'Umi',
         boboMotion: 'joy_bounce',
         friendMotion: 'joy_bounce',
-        age34Tr: 'Bobo da diğer çorabı kukla yaptı! İkisi birlikte dans etti.',
-        age34En: 'Bobo made a puppet too! Both socks danced together.',
-        age57Tr: 'Bobo hemen hayal gücünü kullandı, bulut dekorunu seçti ve iki çorap kukla uzaya uçtu!',
-        age57En: 'Bobo used his imagination, picked the cloud backdrop, and the two sock puppets flew to the stars!',
+        age34Tr: 'Umi da diğer çorabı kukla yaptı! İkisi birlikte dans etti.',
+        age34En: 'Umi made a puppet too! Both socks danced together.',
+        age57Tr: 'Umi hemen hayal gücünü kullandı, bulut dekorunu seçti ve iki çorap kukla uzaya uçtu!',
+        age57En: 'Umi used her imagination, picked the cloud backdrop, and the two sock puppets flew to the stars!',
         interactiveActionTr: 'Sahne Işıklarını Parlat!',
         funnyTwistTr: 'Seyirciler o kadar güldü ki sahneye kağıt yıldızlar yağdı!',
       },
       {
-        speaker: 'Bobo & Lulu',
+        speaker: 'Umi & Lulu',
         boboMotion: 'warm_hug',
         friendMotion: 'clap_dance',
         age34Tr: 'Harika gösteri! Şimdi kendi masalını anlatma sırası sende.',
@@ -1233,17 +1233,17 @@ const CARNIVAL_TALES_6 = Object.freeze([
         friendMotion: 'curious_lean',
         age34Tr: 'Karlı şatoda minik bir ejderha burnunu kaşıyor!',
         age34En: 'In the snowy castle, a tiny dragon is wiggling its nose!',
-        age57Tr: 'Bobo ve Toto karlı şato dekorunun önünde uyuklayan puf yanaklı minik bir ejderha gördü.',
-        age57En: 'In front of the snowy castle backdrop, Bobo and Toto spotted a puffy-cheeked little dragon.',
+        age57Tr: 'Umi ve Toto karlı şato dekorunun önünde uyuklayan puf yanaklı minik bir ejderha gördü.',
+        age57En: 'In front of the snowy castle backdrop, Umi and Toto spotted a puffy-cheeked little dragon.',
         interactiveActionTr: 'Ejderhaya Merhaba De!',
         funnyTwistTr: 'Minik ejderha "Hapşuuu!" dedi ve etrafa rengârenk sabun köpükleri saçıldı!',
       },
       {
-        speaker: 'Bobo',
+        speaker: 'Umi',
         boboMotion: 'giggle_wiggle',
         friendMotion: 'joy_bounce',
-        age34Tr: 'Köpükler çok komik! Bobo ile Toto köpük yakalıyor.',
-        age34En: 'Bubbles are so funny! Bobo and Toto pop the bubbles.',
+        age34Tr: 'Köpükler çok komik! Umi ile Toto köpük yakalıyor.',
+        age34En: 'Bubbles are so funny! Umi and Toto pop the bubbles.',
         age57Tr: 'Meğer bu dost canlısı ejderha soğuk havada ateş değil mis kokulu çilekli köpük hapşırıyormuş!',
         age57En: 'Turns out this friendly dragon does not breathe fire—it sneezes sweet strawberry bubbles!',
         interactiveActionTr: 'Köpükleri Patlat!',
@@ -1253,15 +1253,15 @@ const CARNIVAL_TALES_6 = Object.freeze([
         speaker: 'Kaplumbağa Toto',
         boboMotion: 'warm_hug',
         friendMotion: 'warm_hug',
-        age34Tr: 'Bobo ejderhaya yumuşak atkı örttü. Artık üşümüyor!',
-        age34En: 'Bobo wrapped a cozy scarf on the dragon. So warm now!',
-        age57Tr: 'Bobo minik ejderhaya sıcak süt ikram edip atkı sarınca ejderha mırıldanarak gülümsedi.',
-        age57En: 'Bobo offered warm milk and a cozy scarf, and the little dragon purred with joy!',
+        age34Tr: 'Umi ejderhaya yumuşak atkı örttü. Artık üşümüyor!',
+        age34En: 'Umi wrapped a cozy scarf on the dragon. So warm now!',
+        age57Tr: 'Umi minik ejderhaya sıcak süt ikram edip atkı sarınca ejderha mırıldanarak gülümsedi.',
+        age57En: 'Umi offered warm milk and a cozy scarf, and the little dragon purred with joy!',
         interactiveActionTr: 'Atkıyı Sar!',
         funnyTwistTr: 'Ejderha teşekkür etmek için havada kocaman kalp şeklinde köpük üfledi!',
       },
       {
-        speaker: 'Bobo & Toto',
+        speaker: 'Umi & Toto',
         boboMotion: 'clap_dance',
         friendMotion: 'clap_dance',
         age34Tr: 'Yeni dostumuzla en güzel oyun başladı!',
@@ -1478,7 +1478,7 @@ if (typeof window !== 'undefined') {
 (function(){'use strict';
 const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
 /**
- * Boya · Duy · Söyle — Studio Drop Paket 19: Bobo'nun Güneşli Çiftliği & 8 Sevimli Hayvan
+ * Boya · Duy · Söyle — Studio Drop Paket 19: Umi'nin Güneşli Çiftliği & 8 Sevimli Hayvan
  * Dosya: src/assets-pack/studio-drops/19-gunesli-ciftlik-ve-hayvanlar/sunny-farm-kit.js
  *
  * Faz 5 (Büyük Keşif Gezisi):
@@ -1777,7 +1777,7 @@ if (typeof window !== 'undefined') {
 (function(){'use strict';
 const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
 /**
- * Boya · Duy · Söyle — Studio Drop Paket 20: Bobo'nun Okyanus Altı Keşif & Hazine Avı
+ * Boya · Duy · Söyle — Studio Drop Paket 20: Umi'nin Okyanus Altı Keşif & Hazine Avı
  * Dosya: src/assets-pack/studio-drops/20-okyanus-alti-kesif/ocean-discovery-kit.js
  *
  * - 8 gülümseyen deniz canlısı (300×300 SVG, sıfır korkutucu unsur, çift dilli ses & bilgi)
@@ -2064,10 +2064,10 @@ const EXPLORER_TALES_6 = Object.freeze([
     realm: 'farm',
     coStarFriendId: 'pipo',
     scenes: [
-      { speaker: 'Bobo', boboMotion: 'joy_bounce', friendMotion: 'curious_lean', age34Tr: 'Günaydın çiftlik! Puf koyunlar çayırda hop-hop zıplıyor.', age34En: 'Good morning farm! Fluffy sheep hop on the meadow.', age57Tr: 'Bobo ve Kirpi Pipo güneşli kırmızı ahıra varınca bulut gibi koyunların dans ettiğini gördü.', age57En: 'When Bobo and Pipo reached the sunny red barn, they saw fluffy sheep dancing!', interactiveActionTr: 'Koyunları Say: 1-2-3!', funnyTwistTr: 'Üçüncü koyun havada takla atıp Pipo’ya göz kırptı!' },
+      { speaker: 'Umi', boboMotion: 'joy_bounce', friendMotion: 'curious_lean', age34Tr: 'Günaydın çiftlik! Puf koyunlar çayırda hop-hop zıplıyor.', age34En: 'Good morning farm! Fluffy sheep hop on the meadow.', age57Tr: 'Umi ve Kirpi Pipo güneşli kırmızı ahıra varınca bulut gibi koyunların dans ettiğini gördü.', age57En: 'When Umi and Pipo reached the sunny red barn, they saw fluffy sheep dancing!', interactiveActionTr: 'Koyunları Say: 1-2-3!', funnyTwistTr: 'Üçüncü koyun havada takla atıp Pipo’ya göz kırptı!' },
       { speaker: 'Kirpi Pipo', boboMotion: 'giggle_wiggle', friendMotion: 'joy_bounce', age34Tr: 'Pipo yumuşak fırçayı aldı, koyunun yününü taradı!', age34En: 'Pipo picked the soft brush to comb the fluffy wool!', age57Tr: 'Pipo koyunun bulut yününü tararken fırçanın ucundan pamuk gibi bir bukle fırladı!', age57En: 'As Pipo brushed the cloud-soft wool, a silly fluffy curl popped right up!', interactiveActionTr: 'Yumuşak Fırçayla Tara!', funnyTwistTr: 'Koyunun başında komik bir yıldız saç modeli oluştu!' },
-      { speaker: 'Bobo', boboMotion: 'tool_action', friendMotion: 'clap_dance', age34Tr: 'Bobo saman balyası getirdi, koyunlar "Meee!" dedi.', age34En: 'Bobo brought golden hay, and the sheep cheered "Baaa!"', age57Tr: 'İki dost altın samanları paylaştırdı; ahırın yel değirmeni bile neşeyle dönmeye başladı.', age57En: 'The friends shared golden hay, and even the barn windmill spun happily!', interactiveActionTr: 'Saman İkram Et!', funnyTwistTr: 'Koyunlar teşekkür etmek için el ele verip çember dansı yaptı!' },
-      { speaker: 'Bobo & Pipo', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Hayvan dostlara iyi bakmak kalbimizi ısıtır!', age34En: 'Caring for animal friends warms our hearts!', age57Tr: 'Çiftlik sabahı kahkahalarla doldu. Şimdi hangi hayvan dostu ziyaret edelim?', age57En: 'The farm morning glowed with laughter. Which animal friend shall we visit next?', interactiveActionTr: 'Meee Diye Selamla!', funnyTwistTr: 'Bütün ahır hep bir ağızdan neşeli bir koro yaptı!' },
+      { speaker: 'Umi', boboMotion: 'tool_action', friendMotion: 'clap_dance', age34Tr: 'Umi saman balyası getirdi, koyunlar "Meee!" dedi.', age34En: 'Umi brought golden hay, and the sheep cheered "Baaa!"', age57Tr: 'İki dost altın samanları paylaştırdı; ahırın yel değirmeni bile neşeyle dönmeye başladı.', age57En: 'The friends shared golden hay, and even the barn windmill spun happily!', interactiveActionTr: 'Saman İkram Et!', funnyTwistTr: 'Koyunlar teşekkür etmek için el ele verip çember dansı yaptı!' },
+      { speaker: 'Umi & Pipo', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Hayvan dostlara iyi bakmak kalbimizi ısıtır!', age34En: 'Caring for animal friends warms our hearts!', age57Tr: 'Çiftlik sabahı kahkahalarla doldu. Şimdi hangi hayvan dostu ziyaret edelim?', age57En: 'The farm morning glowed with laughter. Which animal friend shall we visit next?', interactiveActionTr: 'Meee Diye Selamla!', funnyTwistTr: 'Bütün ahır hep bir ağızdan neşeli bir koro yaptı!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Benekli İneğe Saman Ver', replyTr: 'Mööö! İnek sevinçle kulaklarını salladı!', replyEn: 'Mooo! The cow wiggled her ears happily!' },
@@ -2084,10 +2084,10 @@ const EXPLORER_TALES_6 = Object.freeze([
     realm: 'farm',
     coStarFriendId: 'toto',
     scenes: [
-      { speaker: 'Kaplumbağa Toto', boboMotion: 'idle_alive', friendMotion: 'joy_bounce', age34Tr: 'Vak-vak! Sarı ördekler gölette sıra olmuş yüzüyor.', age34En: 'Quack-quack! Yellow ducks swim in a happy line.', age57Tr: 'Bobo ve Toto elma bahçesinin yanındaki gölette nilüfer şapkalı üç ördek gördü!', age57En: 'At the orchard pond, Bobo and Toto spotted three ducks wearing lily-pad hats!', interactiveActionTr: 'Ördeklerle Vak-Vak De!', funnyTwistTr: 'En küçük ördek şapkasını rüzgârla havalandırıp tekrar kafasına kondurdu!' },
-      { speaker: 'Bobo', boboMotion: 'giggle_wiggle', friendMotion: 'curious_lean', age34Tr: 'Ördekler Toto’yu görünce: "Sen de geçide katıl!" dedi.', age34En: 'The ducks smiled at Toto: "Join our parade!"', age57Tr: 'Toto yavaş ama çok düzenli yüzüyordu; ördekler onun neşeli ritmine bayıldı!', age57En: 'Toto swam slowly and steadily, and the ducks loved his calm rhythm!', interactiveActionTr: 'Suya Şıp-Şıp Dokun!', funnyTwistTr: 'Gölette rengârenk su halkaları kalp şekline dönüştü!' },
-      { speaker: 'Kaplumbağa Toto', boboMotion: 'clap_dance', friendMotion: 'clap_dance', age34Tr: 'Elma ağacından kıtır elmalar düştü, piknik başladı!', age34En: 'Crunchy apples fell from the tree—picnic time!', age57Tr: 'Bobo ağaçtan düşen elmaları sepete topladı; gölet kenarında herkes şarkı söyledi.', age57En: 'Bobo gathered sweet apples in the basket while everyone sang by the pond.', interactiveActionTr: 'Elma Sepetini Salla!', funnyTwistTr: 'İki bal arısı da vızıldayarak şarkıya korodan katıldı!' },
-      { speaker: 'Bobo & Toto', boboMotion: 'warm_hug', friendMotion: 'joy_bounce', age34Tr: 'Herkesin kendi hızı çok özeldir!', age34En: 'Everyone’s own pace is wonderfully special!', age57Tr: 'Gölet geçidi alkışlarla bitti. Sence ördeklere yeni şapka ne olsun?', age57En: 'The pond parade ended with cheers. What new hat should the ducks try?', interactiveActionTr: 'Geçidi Alkışla!', funnyTwistTr: 'Ördekler sırayla suya dalıp neşeli kabarcıklar çıkardı!' },
+      { speaker: 'Kaplumbağa Toto', boboMotion: 'idle_alive', friendMotion: 'joy_bounce', age34Tr: 'Vak-vak! Sarı ördekler gölette sıra olmuş yüzüyor.', age34En: 'Quack-quack! Yellow ducks swim in a happy line.', age57Tr: 'Umi ve Toto elma bahçesinin yanındaki gölette nilüfer şapkalı üç ördek gördü!', age57En: 'At the orchard pond, Umi and Toto spotted three ducks wearing lily-pad hats!', interactiveActionTr: 'Ördeklerle Vak-Vak De!', funnyTwistTr: 'En küçük ördek şapkasını rüzgârla havalandırıp tekrar kafasına kondurdu!' },
+      { speaker: 'Umi', boboMotion: 'giggle_wiggle', friendMotion: 'curious_lean', age34Tr: 'Ördekler Toto’yu görünce: "Sen de geçide katıl!" dedi.', age34En: 'The ducks smiled at Toto: "Join our parade!"', age57Tr: 'Toto yavaş ama çok düzenli yüzüyordu; ördekler onun neşeli ritmine bayıldı!', age57En: 'Toto swam slowly and steadily, and the ducks loved his calm rhythm!', interactiveActionTr: 'Suya Şıp-Şıp Dokun!', funnyTwistTr: 'Gölette rengârenk su halkaları kalp şekline dönüştü!' },
+      { speaker: 'Kaplumbağa Toto', boboMotion: 'clap_dance', friendMotion: 'clap_dance', age34Tr: 'Elma ağacından kıtır elmalar düştü, piknik başladı!', age34En: 'Crunchy apples fell from the tree—picnic time!', age57Tr: 'Umi ağaçtan düşen elmaları sepete topladı; gölet kenarında herkes şarkı söyledi.', age57En: 'Umi gathered sweet apples in the basket while everyone sang by the pond.', interactiveActionTr: 'Elma Sepetini Salla!', funnyTwistTr: 'İki bal arısı da vızıldayarak şarkıya korodan katıldı!' },
+      { speaker: 'Umi & Toto', boboMotion: 'warm_hug', friendMotion: 'joy_bounce', age34Tr: 'Herkesin kendi hızı çok özeldir!', age34En: 'Everyone’s own pace is wonderfully special!', age57Tr: 'Gölet geçidi alkışlarla bitti. Sence ördeklere yeni şapka ne olsun?', age57En: 'The pond parade ended with cheers. What new hat should the ducks try?', interactiveActionTr: 'Geçidi Alkışla!', funnyTwistTr: 'Ördekler sırayla suya dalıp neşeli kabarcıklar çıkardı!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Papatya Tacı Şapka', replyTr: 'Vak-vak! Çiçekli ördekler çok şık oldu!', replyEn: 'Quack! The daisy-crowned ducks look lovely!' },
@@ -2104,10 +2104,10 @@ const EXPLORER_TALES_6 = Object.freeze([
     realm: 'ocean',
     coStarFriendId: 'lulu',
     scenes: [
-      { speaker: 'Bobo', boboMotion: 'curious_lean', friendMotion: 'idle_alive', age34Tr: 'Blup-blup! Sarı denizaltıyla mercan resifine daldık.', age34En: 'Bloop-bloop! We dived to the coral reef in our submarine.', age57Tr: 'Bobo ve Baykuş Lulu mercan bahçesinde dev ama çok sevimli bir mavi balinayla tanıştı.', age57En: 'In the coral garden, Bobo and Lulu met a giant, smiling blue whale!', interactiveActionTr: 'Balinaya El Salla!', funnyTwistTr: 'Balina "Fışşş!" diye su püskürttü ve kocaman bir gökkuşağı köpüğü çıktı!' },
+      { speaker: 'Umi', boboMotion: 'curious_lean', friendMotion: 'idle_alive', age34Tr: 'Blup-blup! Sarı denizaltıyla mercan resifine daldık.', age34En: 'Bloop-bloop! We dived to the coral reef in our submarine.', age57Tr: 'Umi ve Baykuş Lulu mercan bahçesinde dev ama çok sevimli bir mavi balinayla tanıştı.', age57En: 'In the coral garden, Umi and Lulu met a giant, smiling blue whale!', interactiveActionTr: 'Balinaya El Salla!', funnyTwistTr: 'Balina "Fışşş!" diye su püskürttü ve kocaman bir gökkuşağı köpüğü çıktı!' },
       { speaker: 'Baykuş Lulu', boboMotion: 'giggle_wiggle', friendMotion: 'joy_bounce', age34Tr: 'Köpüğün içinde minik palyaço balığı takla atıyor!', age34En: 'A tiny clownfish is flipping inside the bubble!', age57Tr: 'Lulu köpüklerin resmini çizerken dansçı ahtapot sekiz koluyla aynı anda selam verdi!', age57En: 'While Lulu sketched the bubbles, a dancing octopus waved with all eight arms!', interactiveActionTr: 'Köpükleri Patlat!', funnyTwistTr: 'Her patlayan köpükten tatlı bir sualtı melodisi duyuldu!' },
-      { speaker: 'Bobo', boboMotion: 'tool_action', friendMotion: 'clap_dance', age34Tr: 'İncili istiridye açıldı! İçinde parlayan yıldız var.', age34En: 'The pearl shell opened! A shiny pearl glows inside.', age57Tr: 'Mavi balina onlara gizli hazine köşesini gösterdi; herkes incili kabuğa hayran kaldı.', age57En: 'The blue whale showed them the secret treasure cove with a glowing pearl!', interactiveActionTr: 'İstiridyeyi Aç!', funnyTwistTr: 'İnci parlayınca bütün denizyıldızları ışıl ışıl dans etti!' },
-      { speaker: 'Bobo & Lulu', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Okyanus ne kadar renkli ve dostça!', age34En: 'The ocean is so colorful and friendly!', age57Tr: 'Sualtı gezisi tamamlandı. Hazine sandığına hangi deniz hatırasını çizelim?', age57En: 'The ocean trip ended happily. Which sea treasure shall we draw?', interactiveActionTr: 'Fışşş Diye Veda Et!', funnyTwistTr: 'Mavi balina son kez kalp şeklinde dev bir kabarcık üfledi!' },
+      { speaker: 'Umi', boboMotion: 'tool_action', friendMotion: 'clap_dance', age34Tr: 'İncili istiridye açıldı! İçinde parlayan yıldız var.', age34En: 'The pearl shell opened! A shiny pearl glows inside.', age57Tr: 'Mavi balina onlara gizli hazine köşesini gösterdi; herkes incili kabuğa hayran kaldı.', age57En: 'The blue whale showed them the secret treasure cove with a glowing pearl!', interactiveActionTr: 'İstiridyeyi Aç!', funnyTwistTr: 'İnci parlayınca bütün denizyıldızları ışıl ışıl dans etti!' },
+      { speaker: 'Umi & Lulu', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Okyanus ne kadar renkli ve dostça!', age34En: 'The ocean is so colorful and friendly!', age57Tr: 'Sualtı gezisi tamamlandı. Hazine sandığına hangi deniz hatırasını çizelim?', age57En: 'The ocean trip ended happily. Which sea treasure shall we draw?', interactiveActionTr: 'Fışşş Diye Veda Et!', funnyTwistTr: 'Mavi balina son kez kalp şeklinde dev bir kabarcık üfledi!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Parlak İncili Kabuk', replyTr: 'Işıl ışıl inci defterimize eklendi!', replyEn: 'The glowing pearl is in our sketchbook!' },
@@ -2124,10 +2124,10 @@ const EXPLORER_TALES_6 = Object.freeze([
     realm: 'ocean',
     coStarFriendId: 'pipo',
     scenes: [
-      { speaker: 'Kirpi Pipo', boboMotion: 'curious_lean', friendMotion: 'clap_dance', age34Tr: 'Çıt-çıt! Kumsalda neşeli bir yengeç ritim tutuyor!', age34En: 'Click-clack! A happy crab taps a beat on the sand!', age57Tr: 'Bobo ve Pipo akşam lagününde deniz kabuğu borazanlarıyla prova yapan yengeçleri buldu.', age57En: 'In the glowing lagoon, Bobo and Pipo found crabs rehearsing with shell trumpets!', interactiveActionTr: 'Çıt-Çıt Ritim Tut!', funnyTwistTr: 'Yengeç yana doğru yürürken heyecandan kendi gölgesiyle çarpışıp güldü!' },
-      { speaker: 'Bobo', boboMotion: 'clap_dance', friendMotion: 'joy_bounce', age34Tr: 'Fener denizanası sahneye yumuşak ışık verdi!', age34En: 'The lantern jellyfish lit up the stage softly!', age57Tr: 'Fener denizanaları yukarıda renkli lambalar gibi parladı; denizatı da melodiye katıldı!', age57En: 'Lantern jellies glowed overhead like warm lamps as a seahorse joined the tune!', interactiveActionTr: 'Kabuk Borazanı Çal!', funnyTwistTr: 'Tuuu sesi çıkınca kumdaki denizyıldızları yıldız gibi sıçradı!' },
-      { speaker: 'Kirpi Pipo', boboMotion: 'giggle_wiggle', friendMotion: 'giggle_wiggle', age34Tr: 'Bobo ve Pipo yengeç yürüyüşü yapıp kahkaha attı!', age34En: 'Bobo and Pipo did the silly crab walk and giggled!', age57Tr: 'İki dost yana yana yengeç dansı yapınca bütün mercan resifi alkışla çınladı.', age57En: 'Both friends did the sideways crab dance and the whole coral reef cheered!', interactiveActionTr: 'Yengeç Dansı Yap!', funnyTwistTr: 'Bobo’nun kesesinden minik bir su kabarcığı fırlayıp şapka oldu!' },
-      { speaker: 'Bobo & Pipo', boboMotion: 'warm_hug', friendMotion: 'clap_dance', age34Tr: 'Birlikte çalınca okyanus bile dans ediyor!', age34En: 'When we play together, even the ocean dances!', age57Tr: 'Sualtı konseri harika geçti. Şimdi hangi deniz dostuna alkış gönderelim?', age57En: 'The underwater concert was a hit. Which sea friend gets our biggest cheer?', interactiveActionTr: 'Büyük Alkış Gönder!', funnyTwistTr: 'Lagün yüzlerce minik ışıklı kabarcıkla parladı!' },
+      { speaker: 'Kirpi Pipo', boboMotion: 'curious_lean', friendMotion: 'clap_dance', age34Tr: 'Çıt-çıt! Kumsalda neşeli bir yengeç ritim tutuyor!', age34En: 'Click-clack! A happy crab taps a beat on the sand!', age57Tr: 'Umi ve Pipo akşam lagününde deniz kabuğu borazanlarıyla prova yapan yengeçleri buldu.', age57En: 'In the glowing lagoon, Umi and Pipo found crabs rehearsing with shell trumpets!', interactiveActionTr: 'Çıt-Çıt Ritim Tut!', funnyTwistTr: 'Yengeç yana doğru yürürken heyecandan kendi gölgesiyle çarpışıp güldü!' },
+      { speaker: 'Umi', boboMotion: 'clap_dance', friendMotion: 'joy_bounce', age34Tr: 'Fener denizanası sahneye yumuşak ışık verdi!', age34En: 'The lantern jellyfish lit up the stage softly!', age57Tr: 'Fener denizanaları yukarıda renkli lambalar gibi parladı; denizatı da melodiye katıldı!', age57En: 'Lantern jellies glowed overhead like warm lamps as a seahorse joined the tune!', interactiveActionTr: 'Kabuk Borazanı Çal!', funnyTwistTr: 'Tuuu sesi çıkınca kumdaki denizyıldızları yıldız gibi sıçradı!' },
+      { speaker: 'Kirpi Pipo', boboMotion: 'giggle_wiggle', friendMotion: 'giggle_wiggle', age34Tr: 'Umi ve Pipo yengeç yürüyüşü yapıp kahkaha attı!', age34En: 'Umi and Pipo did the silly crab walk and giggled!', age57Tr: 'İki dost yana yana yengeç dansı yapınca bütün mercan resifi alkışla çınladı.', age57En: 'Both friends did the sideways crab dance and the whole coral reef cheered!', interactiveActionTr: 'Yengeç Dansı Yap!', funnyTwistTr: 'Umi’nin kesesinden minik bir su kabarcığı fırlayıp şapka oldu!' },
+      { speaker: 'Umi & Pipo', boboMotion: 'warm_hug', friendMotion: 'clap_dance', age34Tr: 'Birlikte çalınca okyanus bile dans ediyor!', age34En: 'When we play together, even the ocean dances!', age57Tr: 'Sualtı konseri harika geçti. Şimdi hangi deniz dostuna alkış gönderelim?', age57En: 'The underwater concert was a hit. Which sea friend gets our biggest cheer?', interactiveActionTr: 'Büyük Alkış Gönder!', funnyTwistTr: 'Lagün yüzlerce minik ışıklı kabarcıkla parladı!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Dansçı Ahtapota Alkış', replyTr: 'Ahtapot sekiz koluyla eğilip selam verdi!', replyEn: 'The octopus bowed with all eight arms!' },
@@ -2139,15 +2139,15 @@ const EXPLORER_TALES_6 = Object.freeze([
     fileName: 'cover-space-saturn-hula.svg',
     titleTr: 'Satürn’ün Hulahop Halkası',
     titleEn: 'Saturn’s Hula-Hoop Ring',
-    taglineTr: 'Yıldız roketiyle uçan Bobo, Satürn’le hulahop çevirdi!',
+    taglineTr: 'Yıldız roketiyle uçan Umi, Satürn’le hulahop çevirdi!',
     valueTr: 'Cesaret & Hayal Etmek',
     realm: 'space',
     coStarFriendId: 'toto',
     scenes: [
-      { speaker: 'Bobo', boboMotion: 'joy_bounce', friendMotion: 'joy_bounce', age34Tr: '3-2-1 Fırlat! Yıldız roketi gökyüzüne uçtu!', age34En: '3-2-1 Blast off! The star rocket soared into the sky!', age57Tr: 'Bobo ve Kaplumbağa Toto puf koltuklu yıldız roketine binip alacakaranlık uzayına uçtu.', age57En: 'Bobo and Toto hopped into their cozy star rocket and zoomed into twilight space!', interactiveActionTr: 'Roketi Fırlat: 3-2-1!', funnyTwistTr: 'Roketin arkasından duman yerine ışıl ışıl yıldız şekerleri çıktı!' },
-      { speaker: 'Kaplumbağa Toto', boboMotion: 'curious_lean', friendMotion: 'giggle_wiggle', age34Tr: 'Bak Bobo! Satürn belinde parlak hulahop çeviriyor!', age34En: 'Look Bobo! Saturn is spinning a shiny hula hoop!', age57Tr: 'Halkalı Satürn onlara el sallayıp "Halkamda benimle dönmek ister misiniz?" diye sordu.', age57En: 'Ringed Saturn waved and asked if they wanted to twirl along the sparkly ring!', interactiveActionTr: 'Halkada Dön!', funnyTwistTr: 'Toto havada süzülüp yavaş çekimde komik bir takla attı!' },
-      { speaker: 'Bobo', boboMotion: 'clap_dance', friendMotion: 'clap_dance', age34Tr: 'Kuyruklu dilek yıldızı yanlarından vınn geçti!', age34En: 'A wishing comet zoomed right past them!', age57Tr: 'Bobo, Toto ve Satürn birlikte gülerek Mavi Yuvamız Dünya’ya uzaktan el salladı.', age57En: 'Bobo, Toto, and Saturn laughed together and waved back to Blue Earth!', interactiveActionTr: 'Dünyaya El Salla!', funnyTwistTr: 'Kuyruklu yıldız havada kocaman gülen bir yüz çizdi!' },
-      { speaker: 'Bobo & Toto', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Uzay çok büyük ama dostlarla sıcacık!', age34En: 'Space is big, yet cozy with friends!', age57Tr: 'Uzay macerası neşeyle sürdü. Sırada hangi gezegene uğrayalım?', age57En: 'The space voyage was joyful. Which planet shall we visit next?', interactiveActionTr: 'Yıldız Dileği Tut!', funnyTwistTr: 'Roket pırıl pırıl parlayıp neşeli bir melodi çaldı!' },
+      { speaker: 'Umi', boboMotion: 'joy_bounce', friendMotion: 'joy_bounce', age34Tr: '3-2-1 Fırlat! Yıldız roketi gökyüzüne uçtu!', age34En: '3-2-1 Blast off! The star rocket soared into the sky!', age57Tr: 'Umi ve Kaplumbağa Toto puf koltuklu yıldız roketine binip alacakaranlık uzayına uçtu.', age57En: 'Umi and Toto hopped into their cozy star rocket and zoomed into twilight space!', interactiveActionTr: 'Roketi Fırlat: 3-2-1!', funnyTwistTr: 'Roketin arkasından duman yerine ışıl ışıl yıldız şekerleri çıktı!' },
+      { speaker: 'Kaplumbağa Toto', boboMotion: 'curious_lean', friendMotion: 'giggle_wiggle', age34Tr: 'Bak Umi! Satürn belinde parlak hulahop çeviriyor!', age34En: 'Look Umi! Saturn is spinning a shiny hula hoop!', age57Tr: 'Halkalı Satürn onlara el sallayıp "Halkamda benimle dönmek ister misiniz?" diye sordu.', age57En: 'Ringed Saturn waved and asked if they wanted to twirl along the sparkly ring!', interactiveActionTr: 'Halkada Dön!', funnyTwistTr: 'Toto havada süzülüp yavaş çekimde komik bir takla attı!' },
+      { speaker: 'Umi', boboMotion: 'clap_dance', friendMotion: 'clap_dance', age34Tr: 'Kuyruklu dilek yıldızı yanlarından vınn geçti!', age34En: 'A wishing comet zoomed right past them!', age57Tr: 'Umi, Toto ve Satürn birlikte gülerek Mavi Yuvamız Dünya’ya uzaktan el salladı.', age57En: 'Umi, Toto, and Saturn laughed together and waved back to Blue Earth!', interactiveActionTr: 'Dünyaya El Salla!', funnyTwistTr: 'Kuyruklu yıldız havada kocaman gülen bir yüz çizdi!' },
+      { speaker: 'Umi & Toto', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Uzay çok büyük ama dostlarla sıcacık!', age34En: 'Space is big, yet cozy with friends!', age57Tr: 'Uzay macerası neşeyle sürdü. Sırada hangi gezegene uğrayalım?', age57En: 'The space voyage was joyful. Which planet shall we visit next?', interactiveActionTr: 'Yıldız Dileği Tut!', funnyTwistTr: 'Roket pırıl pırıl parlayıp neşeli bir melodi çaldı!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Kızıl Mars’ta Zıplayalım', replyTr: 'Zıp-zıp! Kızıl kumlarda dev sıçrayışlar yapıyoruz!', replyEn: 'Boing! Giant happy jumps on Red Mars!' },
@@ -2159,15 +2159,15 @@ const EXPLORER_TALES_6 = Object.freeze([
     fileName: 'cover-space-moon-cheese.svg',
     titleTr: 'Ay Dede’nin Sütlü Kurabiyesi',
     titleEn: 'Moon’s Cozy Milk & Cookies',
-    taglineTr: 'Ay yüzeyinde zıplayan Bobo ve Lulu, Ay Dede’yle piknik yaptı!',
+    taglineTr: 'Ay yüzeyinde zıplayan Umi ve Lulu, Ay Dede’yle piknik yaptı!',
     valueTr: 'Huzurlu Akşam & Paylaşım',
     realm: 'space',
     coStarFriendId: 'lulu',
     scenes: [
-      { speaker: 'Baykuş Lulu', boboMotion: 'idle_alive', friendMotion: 'curious_lean', age34Tr: 'Ay Dede’ye geldik! Burada adımlarımız pamuk gibi hafif.', age34En: 'We reached the Moon! Our steps feel light as cotton.', age57Tr: 'Bobo ve Baykuş Lulu puf tekerlekli ay arabasıyla Ay Dede’nin ışıklı tepesine çıktı.', age57En: 'Bobo and Lulu drove the fluffy moon rover up to Moon’s glowing hilltop.', interactiveActionTr: 'Ayda Zıpla!', funnyTwistTr: 'Bobo tek zıplayışta havada kelebek gibi yavaşça süzüldü!' },
-      { speaker: 'Bobo', boboMotion: 'joy_bounce', friendMotion: 'giggle_wiggle', age34Tr: 'Ay Dede güldü: "Hoş geldiniz, sıcak süt ister misiniz?"', age34En: 'Moon smiled: "Welcome friends, would you like warm milk?"', age57Tr: 'Meğer Ay Dede’nin kraterlerinden birinde yıldız şeklinde puf kurabiyeler pişiyormuş!', age57En: 'Inside a cozy moon crater, star-shaped fluffy cookies were baking!', interactiveActionTr: 'Yıldız Kurabiye Al!', funnyTwistTr: 'Kurabiye havada uçup Lulu’nun kanadına kondu, ikisi de kıkırdadı!' },
-      { speaker: 'Baykuş Lulu', boboMotion: 'sleepy_yawn', friendMotion: 'sleepy_yawn', age34Tr: 'Yıldızlar parladı, Bobo tatlı tatlı esnedi.', age34En: 'Stars twinkled, and Bobo let out a cozy yawn.', age57Tr: 'Sütlü kurabiye pikniği bitince gökyüzünde yumuşak bir ninni esintisi başladı.', age57En: 'After the cozy cookie picnic, a gentle lullaby breeze floated across the stars.', interactiveActionTr: 'Yıldızlara İyi Geceler De!', funnyTwistTr: 'Ay Dede üstlerine yıldız tozundan sıcacık bir battaniye örttü!' },
-      { speaker: 'Bobo & Lulu', boboMotion: 'warm_hug', friendMotion: 'sleepy_yawn', age34Tr: 'İyi geceler Ay Dede, yarın yine keşfe çıkalım!', age34En: 'Goodnight Moon, let us explore again tomorrow!', age57Tr: 'Ay pikniği huzurla bitti. Yıldız battaniyeni hangi renkte seçersin?', age57En: 'The moon picnic ended peacefully. Which color star blanket do you pick?', interactiveActionTr: 'Ay’a El Salla!', funnyTwistTr: 'Ay Dede tatlı tatlı göz kırpıp iyi geceler diledi!' },
+      { speaker: 'Baykuş Lulu', boboMotion: 'idle_alive', friendMotion: 'curious_lean', age34Tr: 'Ay Dede’ye geldik! Burada adımlarımız pamuk gibi hafif.', age34En: 'We reached the Moon! Our steps feel light as cotton.', age57Tr: 'Umi ve Baykuş Lulu puf tekerlekli ay arabasıyla Ay Dede’nin ışıklı tepesine çıktı.', age57En: 'Umi and Lulu drove the fluffy moon rover up to Moon’s glowing hilltop.', interactiveActionTr: 'Ayda Zıpla!', funnyTwistTr: 'Umi tek zıplayışta havada kelebek gibi yavaşça süzüldü!' },
+      { speaker: 'Umi', boboMotion: 'joy_bounce', friendMotion: 'giggle_wiggle', age34Tr: 'Ay Dede güldü: "Hoş geldiniz, sıcak süt ister misiniz?"', age34En: 'Moon smiled: "Welcome friends, would you like warm milk?"', age57Tr: 'Meğer Ay Dede’nin kraterlerinden birinde yıldız şeklinde puf kurabiyeler pişiyormuş!', age57En: 'Inside a cozy moon crater, star-shaped fluffy cookies were baking!', interactiveActionTr: 'Yıldız Kurabiye Al!', funnyTwistTr: 'Kurabiye havada uçup Lulu’nun kanadına kondu, ikisi de kıkırdadı!' },
+      { speaker: 'Baykuş Lulu', boboMotion: 'sleepy_yawn', friendMotion: 'sleepy_yawn', age34Tr: 'Yıldızlar parladı, Umi tatlı tatlı esnedi.', age34En: 'Stars twinkled, and Umi let out a cozy yawn.', age57Tr: 'Sütlü kurabiye pikniği bitince gökyüzünde yumuşak bir ninni esintisi başladı.', age57En: 'After the cozy cookie picnic, a gentle lullaby breeze floated across the stars.', interactiveActionTr: 'Yıldızlara İyi Geceler De!', funnyTwistTr: 'Ay Dede üstlerine yıldız tozundan sıcacık bir battaniye örttü!' },
+      { speaker: 'Umi & Lulu', boboMotion: 'warm_hug', friendMotion: 'sleepy_yawn', age34Tr: 'İyi geceler Ay Dede, yarın yine keşfe çıkalım!', age34En: 'Goodnight Moon, let us explore again tomorrow!', age57Tr: 'Ay pikniği huzurla bitti. Yıldız battaniyeni hangi renkte seçersin?', age57En: 'The moon picnic ended peacefully. Which color star blanket do you pick?', interactiveActionTr: 'Ay’a El Salla!', funnyTwistTr: 'Ay Dede tatlı tatlı göz kırpıp iyi geceler diledi!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Lavanta Yıldızlı Battaniye', replyTr: 'Yumuşacık lavanta rüyalar seni sarıyor!', replyEn: 'Soft lavender dreams wrap around you!' },
@@ -2392,7 +2392,7 @@ if (typeof window !== 'undefined') {
 (function(){'use strict';
 const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
 /**
- * Boya · Duy · Söyle — Studio Drop Paket 22: Bobo'nun Sabah-Akşam Neşeli Rutinleri
+ * Boya · Duy · Söyle — Studio Drop Paket 22: Umi'nin Sabah-Akşam Neşeli Rutinleri
  * Dosya: src/assets-pack/studio-drops/22-bobo-gunluk-rutin-ve-bakim/daily-routine-kit.js
  *
  * 3–7 yaş için günlük öz-bakımı eğlenceli oyuna çeviren paket:
@@ -2619,7 +2619,7 @@ if (typeof window !== 'undefined') {
 (function(){'use strict';
 const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
 /**
- * Boya · Duy · Söyle — Studio Drop Paket 23: Bobo'nun Eğlenceli Şekil, Sayı & Hafıza Oyun Parkı
+ * Boya · Duy · Söyle — Studio Drop Paket 23: Umi'nin Eğlenceli Şekil, Sayı & Hafıza Oyun Parkı
  * Dosya: src/assets-pack/studio-drops/23-eglenceli-sekil-sayi-zeka-oyunlari/shapes-numbers-play-kit.js
  *
  * - 6 Gülümseyen Şekil Arkadaşı (240×240 SVG — TR/EN şekil eşleştirme oyunu)
@@ -2847,15 +2847,15 @@ const PARTY_ROUTINE_TALES_6 = Object.freeze([
     fileName: 'cover-routine-bubble-beard.svg',
     titleTr: 'Köpük Sakallı Diş Fırçalama',
     titleEn: 'The Bubble-Beard Brushing Fun',
-    taglineTr: 'Bobo ile Pipo diş fırçalarken köpükten komik sakal yaptı!',
+    taglineTr: 'Umi ile Pipo diş fırçalarken köpükten komik sakal yaptı!',
     valueTr: 'Öz-Bakım & Neşe',
     stageType: 'bath',
     coStarFriendId: 'pipo',
     scenes: [
-      { speaker: 'Bobo', boboMotion: 'tool_action', friendMotion: 'curious_lean', age34Tr: 'Günaydın! Köpüklü diş fırçamız göreve hazır.', age34En: 'Good morning! Our bubbly toothbrush is ready.', age57Tr: 'Bobo ve Kirpi Pipo güneşli banyoda ayna karşısına geçip diş fırçalama oyununu başlattı.', age57En: 'Bobo and Pipo stood before the sunny mirror to begin their toothbrushing game.', interactiveActionTr: 'Fırç-Fırç Fırçala!', funnyTwistTr: 'Pipo’nun çenesinde bulut gibi bembeyaz bir köpük sakal oluştu!' },
-      { speaker: 'Kirpi Pipo', boboMotion: 'giggle_wiggle', friendMotion: 'joy_bounce', age34Tr: 'Pipo güldü: "Aynadaki dede kim Bobo? Hihihi!"', age34En: 'Pipo laughed: "Who is that bubble grandpa? Hehehe!"', age57Tr: 'Bobo da yanağına minik köpük bıyık yapınca ikisi birden aynaya bakıp kıkırdadı.', age57En: 'Bobo added a tiny bubble mustache and both friends giggled in the mirror!', interactiveActionTr: 'Ellerini Köpürt!', funnyTwistTr: 'Lavabodan üç parlak sabun baloncuğu uçup tavana kondu!' },
-      { speaker: 'Bobo', boboMotion: 'warm_hug', friendMotion: 'clap_dance', age34Tr: 'Yumuşacık havluyla kurulandık, dişlerimiz parlıyor!', age34En: 'We dried with a cozy towel—sparkly clean teeth!', age57Tr: 'Pırıl pırıl gülümsemeler ortaya çıkınca banyo köşesinde Pırıl Diş Yıldızı parladı!', age57En: 'Their bright smiles unlocked the shiny Sparkle Smile Star!', interactiveActionTr: 'Gülümse & Parla!', funnyTwistTr: 'Ayna kenarından altın gibi iki minik yıldız parladı!' },
-      { speaker: 'Bobo & Pipo', boboMotion: 'joy_bounce', friendMotion: 'joy_bounce', age34Tr: 'Temiz olmak çok keyifli! Şimdi güneşli kahvaltı vakti.', age34En: 'Being clean is so fun! Now sunny breakfast time.', age57Tr: 'Sabah rutini kahkahayla tamamlandı. Kahvaltıda tabağına ne koyalım?', age57En: 'Morning routine complete with giggles. What shall we put on your breakfast plate?', interactiveActionTr: 'Kahvaltıya Koş!', funnyTwistTr: 'Güneş pencereden girip masaya sıcacık ışık serdi!' },
+      { speaker: 'Umi', boboMotion: 'tool_action', friendMotion: 'curious_lean', age34Tr: 'Günaydın! Köpüklü diş fırçamız göreve hazır.', age34En: 'Good morning! Our bubbly toothbrush is ready.', age57Tr: 'Umi ve Kirpi Pipo güneşli banyoda ayna karşısına geçip diş fırçalama oyununu başlattı.', age57En: 'Umi and Pipo stood before the sunny mirror to begin their toothbrushing game.', interactiveActionTr: 'Fırç-Fırç Fırçala!', funnyTwistTr: 'Pipo’nun çenesinde bulut gibi bembeyaz bir köpük sakal oluştu!' },
+      { speaker: 'Kirpi Pipo', boboMotion: 'giggle_wiggle', friendMotion: 'joy_bounce', age34Tr: 'Pipo güldü: "Aynadaki dede kim Umi? Hihihi!"', age34En: 'Pipo laughed: "Who is that bubble grandpa? Hehehe!"', age57Tr: 'Umi da yanağına minik köpük bıyık yapınca ikisi birden aynaya bakıp kıkırdadı.', age57En: 'Umi added a tiny bubble mustache and both friends giggled in the mirror!', interactiveActionTr: 'Ellerini Köpürt!', funnyTwistTr: 'Lavabodan üç parlak sabun baloncuğu uçup tavana kondu!' },
+      { speaker: 'Umi', boboMotion: 'warm_hug', friendMotion: 'clap_dance', age34Tr: 'Yumuşacık havluyla kurulandık, dişlerimiz parlıyor!', age34En: 'We dried with a cozy towel—sparkly clean teeth!', age57Tr: 'Pırıl pırıl gülümsemeler ortaya çıkınca banyo köşesinde Pırıl Diş Yıldızı parladı!', age57En: 'Their bright smiles unlocked the shiny Sparkle Smile Star!', interactiveActionTr: 'Gülümse & Parla!', funnyTwistTr: 'Ayna kenarından altın gibi iki minik yıldız parladı!' },
+      { speaker: 'Umi & Pipo', boboMotion: 'joy_bounce', friendMotion: 'joy_bounce', age34Tr: 'Temiz olmak çok keyifli! Şimdi güneşli kahvaltı vakti.', age34En: 'Being clean is so fun! Now sunny breakfast time.', age57Tr: 'Sabah rutini kahkahayla tamamlandı. Kahvaltıda tabağına ne koyalım?', age57En: 'Morning routine complete with giggles. What shall we put on your breakfast plate?', interactiveActionTr: 'Kahvaltıya Koş!', funnyTwistTr: 'Güneş pencereden girip masaya sıcacık ışık serdi!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Ballı Muzlu Tost', replyTr: 'Mmm! Süper enerjiyle oyuna hazırsın!', replyEn: 'Mmm! Ready to play with happy energy!' },
@@ -2872,10 +2872,10 @@ const PARTY_ROUTINE_TALES_6 = Object.freeze([
     stageType: 'bedroom',
     coStarFriendId: 'toto',
     scenes: [
-      { speaker: 'Kaplumbağa Toto', boboMotion: 'curious_lean', friendMotion: 'idle_alive', age34Tr: 'Oyun bitti, oda rengârenk oyuncaklarla dolu!', age34En: 'Playtime is done, toys are all around the room!', age57Tr: 'Bobo ve Toto gün boyu oynadıktan sonra odalarını toplamak için eğlenceli bir basket oyunu kurdu.', age57En: 'After playing all day, Bobo and Toto turned tidying up into a fun basket game!', interactiveActionTr: 'Topu Sepete At!', funnyTwistTr: 'Kırmızı top sepete girip "Yaşasın!" der gibi zıpladı!' },
-      { speaker: 'Bobo', boboMotion: 'clap_dance', friendMotion: 'joy_bounce', age34Tr: 'Mavi küp de yuvaya! Bir, iki, üç—harika gidiyoruz!', age34En: 'Blue block into the basket! One, two, three—great job!', age57Tr: 'Toto yastığın altında saklanan minik sarı bloğu bulunca ikisi de alkış tuttu.', age57En: 'Toto found a tiny yellow block hiding under the pillow and both cheered!', interactiveActionTr: 'Gizli Bloğu Bul!', funnyTwistTr: 'Oyuncak sepeti dolunca etrafında Düzenli Oda Yıldızı parladı!' },
+      { speaker: 'Kaplumbağa Toto', boboMotion: 'curious_lean', friendMotion: 'idle_alive', age34Tr: 'Oyun bitti, oda rengârenk oyuncaklarla dolu!', age34En: 'Playtime is done, toys are all around the room!', age57Tr: 'Umi ve Toto gün boyu oynadıktan sonra odalarını toplamak için eğlenceli bir basket oyunu kurdu.', age57En: 'After playing all day, Umi and Toto turned tidying up into a fun basket game!', interactiveActionTr: 'Topu Sepete At!', funnyTwistTr: 'Kırmızı top sepete girip "Yaşasın!" der gibi zıpladı!' },
+      { speaker: 'Umi', boboMotion: 'clap_dance', friendMotion: 'joy_bounce', age34Tr: 'Mavi küp de yuvaya! Bir, iki, üç—harika gidiyoruz!', age34En: 'Blue block into the basket! One, two, three—great job!', age57Tr: 'Toto yastığın altında saklanan minik sarı bloğu bulunca ikisi de alkış tuttu.', age57En: 'Toto found a tiny yellow block hiding under the pillow and both cheered!', interactiveActionTr: 'Gizli Bloğu Bul!', funnyTwistTr: 'Oyuncak sepeti dolunca etrafında Düzenli Oda Yıldızı parladı!' },
       { speaker: 'Kaplumbağa Toto', boboMotion: 'warm_hug', friendMotion: 'sleepy_yawn', age34Tr: 'Yıldızlı pijamalar giyildi, gece lambası yandı.', age34En: 'Starry pajamas are on and the night lamp glows.', age57Tr: 'Oda tertemiz olunca gece lambasının yumuşak ışığı altında masal vakti geldi.', age57En: 'With the room tidy and cozy, story time began under the warm lamp glow.', interactiveActionTr: 'Gece Lambasını Yak!', funnyTwistTr: 'Tavanda yıldız ve ay gölgeleri tatlı tatlı dönmeye başladı!' },
-      { speaker: 'Bobo & Toto', boboMotion: 'sleepy_yawn', friendMotion: 'sleepy_yawn', age34Tr: 'Düzenli odada uyumak pamuk gibi rahat!', age34En: 'Sleeping in a tidy room feels soft as cotton!', age57Tr: 'Harika iş çıkardın! Şimdi uyku öncesi hangi sakin adımı seçelim?', age57En: 'Great job! Which calm bedtime step shall we pick now?', interactiveActionTr: 'İyi Geceler De!', funnyTwistTr: 'Bulut yastık puf diye kabarıp iyi geceler fısıldadı!' },
+      { speaker: 'Umi & Toto', boboMotion: 'sleepy_yawn', friendMotion: 'sleepy_yawn', age34Tr: 'Düzenli odada uyumak pamuk gibi rahat!', age34En: 'Sleeping in a tidy room feels soft as cotton!', age57Tr: 'Harika iş çıkardın! Şimdi uyku öncesi hangi sakin adımı seçelim?', age57En: 'Great job! Which calm bedtime step shall we pick now?', interactiveActionTr: 'İyi Geceler De!', funnyTwistTr: 'Bulut yastık puf diye kabarıp iyi geceler fısıldadı!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Derin Nefes & Yıldız Sayma', replyTr: 'Bir, iki, üç yıldız... Tatlı rüyalar!', replyEn: 'One, two, three stars... Sweet dreams!' },
@@ -2892,10 +2892,10 @@ const PARTY_ROUTINE_TALES_6 = Object.freeze([
     stageType: 'park',
     coStarFriendId: 'lulu',
     scenes: [
-      { speaker: 'Baykuş Lulu', boboMotion: 'curious_lean', friendMotion: 'joy_bounce', age34Tr: 'Oyun parkındayız! Kare duvar, üçgen çatı oluyor!', age34En: 'At the play park! Square walls and a triangle roof!', age57Tr: 'Bobo ve Ressam Baykuş Lulu dev ahşap şekillerle ağaç evlerini süslemeye başladı.', age57En: 'Bobo and Owl Lulu decorated their treehouse using giant friendly wooden shapes!', interactiveActionTr: 'Üçgen Çatıyı Koy!', funnyTwistTr: 'Üçgen çatı gülümsedi: "Ben aynı zamanda parti şapkasıyım!"' },
-      { speaker: 'Bobo', boboMotion: 'joy_bounce', friendMotion: 'clap_dance', age34Tr: 'Yuvarlak daire pencere oldu! Bak, güneş gibi!', age34En: 'The round circle became a sunny window!', age57Tr: 'Daire pencereden gökyüzüne bakınca parlak yıldız ve tatlı hilal de oyuna katıldı.', age57En: 'Peeking through the circle window, Star and Crescent joined the fun too!', interactiveActionTr: 'Daire Pencereyi Tak!', funnyTwistTr: 'Pencereden iki neşeli kelebek geçip alkış yaptı!' },
+      { speaker: 'Baykuş Lulu', boboMotion: 'curious_lean', friendMotion: 'joy_bounce', age34Tr: 'Oyun parkındayız! Kare duvar, üçgen çatı oluyor!', age34En: 'At the play park! Square walls and a triangle roof!', age57Tr: 'Umi ve Ressam Baykuş Lulu dev ahşap şekillerle ağaç evlerini süslemeye başladı.', age57En: 'Umi and Owl Lulu decorated their treehouse using giant friendly wooden shapes!', interactiveActionTr: 'Üçgen Çatıyı Koy!', funnyTwistTr: 'Üçgen çatı gülümsedi: "Ben aynı zamanda parti şapkasıyım!"' },
+      { speaker: 'Umi', boboMotion: 'joy_bounce', friendMotion: 'clap_dance', age34Tr: 'Yuvarlak daire pencere oldu! Bak, güneş gibi!', age34En: 'The round circle became a sunny window!', age57Tr: 'Daire pencereden gökyüzüne bakınca parlak yıldız ve tatlı hilal de oyuna katıldı.', age57En: 'Peeking through the circle window, Star and Crescent joined the fun too!', interactiveActionTr: 'Daire Pencereyi Tak!', funnyTwistTr: 'Pencereden iki neşeli kelebek geçip alkış yaptı!' },
       { speaker: 'Baykuş Lulu', boboMotion: 'giggle_wiggle', friendMotion: 'giggle_wiggle', age34Tr: 'Gökkuşağı kaydıraktan vııın diye kaydık!', age34En: 'Wheee! We zoomed down the rainbow slide!', age57Tr: 'Ağaç ev bitince ikisi de rengârenk kaydıraktan kahkahalarla kaydı!', age57En: 'Once the treehouse was done, both zoomed down the rainbow slide laughing!', interactiveActionTr: 'Kaydıraktan Kay!', funnyTwistTr: 'Kaydırağın sonunda kalp şeklinde yumuşak yastık onları karşıladı!' },
-      { speaker: 'Bobo & Lulu', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Şekillerle her şeyi kurabiliriz!', age34En: 'With shapes we can build anything!', age57Tr: 'Ağaç ev şahane oldu. Kapısına hangi şekil arkadaşını asalım?', age57En: 'The treehouse looks awesome. Which shape friend shall we hang on the door?', interactiveActionTr: 'Kapıyı Süsle!', funnyTwistTr: 'Bütün şekil arkadaşları el sallayarak selam verdi!' },
+      { speaker: 'Umi & Lulu', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Şekillerle her şeyi kurabiliriz!', age34En: 'With shapes we can build anything!', age57Tr: 'Ağaç ev şahane oldu. Kapısına hangi şekil arkadaşını asalım?', age57En: 'The treehouse looks awesome. Which shape friend shall we hang on the door?', interactiveActionTr: 'Kapıyı Süsle!', funnyTwistTr: 'Bütün şekil arkadaşları el sallayarak selam verdi!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Parlak Yıldız Asalım', replyTr: 'Yıldız ağaç evin kapısında ışıl ışıl parladı!', replyEn: 'Star sparkled brightly on the treehouse door!' },
@@ -2912,10 +2912,10 @@ const PARTY_ROUTINE_TALES_6 = Object.freeze([
     stageType: 'park',
     coStarFriendId: 'pipo',
     scenes: [
-      { speaker: 'Bobo', boboMotion: 'joy_bounce', friendMotion: 'curious_lean', age34Tr: 'Bir, iki, üç! Rengârenk sayı balonları hazır.', age34En: 'One, two, three! Colorful counting balloons are ready.', age57Tr: 'Bobo oyun masasında üstünde noktalar olan on tane neşeli balon şişirdi.', age57En: 'At the play table, Bobo inflated ten cheerful balloons covered in countable dots.', interactiveActionTr: '5’e Kadar Say!', funnyTwistTr: 'Her balona dokundukça do-re-mi gibi tatlı bir nota çaldı!' },
-      { speaker: 'Kirpi Pipo', boboMotion: 'giggle_wiggle', friendMotion: 'joy_bounce', age34Tr: 'Altı, yedi, sekiz! Balonlar Pipo’nun şapkasını kaldırdı!', age34En: 'Six, seven, eight! Balloons lifted Pipo’s hat!', age57Tr: 'Dokuz ve onuncu balon da eklenince Pipo’nun şapkası havada komikçe süzülmeye başladı!', age57En: 'When balloons nine and ten joined in, Pipo’s hat floated right into the air!', interactiveActionTr: '10’a Kadar Tamamla!', funnyTwistTr: 'Bobo zıplayıp şapkayı yakaladı ve ikisi birden kahkaha attı!' },
-      { speaker: 'Bobo', boboMotion: 'clap_dance', friendMotion: 'clap_dance', age34Tr: 'Yaşasın! On balonu da hep birlikte saydık!', age34En: 'Hooray! We counted all ten balloons together!', age57Tr: 'Bobo ile Pipo her sayıyı alkışla kutladı; gökyüzü notalarla doldu.', age57En: 'Bobo and Pipo celebrated every number with claps and musical notes!', interactiveActionTr: 'Müzikli Sayma Yap!', funnyTwistTr: 'On balon birden gökkuşağı sırasına dizildi!' },
-      { speaker: 'Bobo & Pipo', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Saymak oyun gibi, çok eğlenceli!', age34En: 'Counting feels like a joyful game!', age57Tr: 'Süper saydın! En çok hangi sayı balonunun rengini sevdin?', age57En: 'Super counting! Which balloon color was your favorite?', interactiveActionTr: 'Balonları Selamla!', funnyTwistTr: 'Balonlar neşeyle sallanıp konfeti yağdırdı!' },
+      { speaker: 'Umi', boboMotion: 'joy_bounce', friendMotion: 'curious_lean', age34Tr: 'Bir, iki, üç! Rengârenk sayı balonları hazır.', age34En: 'One, two, three! Colorful counting balloons are ready.', age57Tr: 'Umi oyun masasında üstünde noktalar olan on tane neşeli balon şişirdi.', age57En: 'At the play table, Umi inflated ten cheerful balloons covered in countable dots.', interactiveActionTr: '5’e Kadar Say!', funnyTwistTr: 'Her balona dokundukça do-re-mi gibi tatlı bir nota çaldı!' },
+      { speaker: 'Kirpi Pipo', boboMotion: 'giggle_wiggle', friendMotion: 'joy_bounce', age34Tr: 'Altı, yedi, sekiz! Balonlar Pipo’nun şapkasını kaldırdı!', age34En: 'Six, seven, eight! Balloons lifted Pipo’s hat!', age57Tr: 'Dokuz ve onuncu balon da eklenince Pipo’nun şapkası havada komikçe süzülmeye başladı!', age57En: 'When balloons nine and ten joined in, Pipo’s hat floated right into the air!', interactiveActionTr: '10’a Kadar Tamamla!', funnyTwistTr: 'Umi zıplayıp şapkayı yakaladı ve ikisi birden kahkaha attı!' },
+      { speaker: 'Umi', boboMotion: 'clap_dance', friendMotion: 'clap_dance', age34Tr: 'Yaşasın! On balonu da hep birlikte saydık!', age34En: 'Hooray! We counted all ten balloons together!', age57Tr: 'Umi ile Pipo her sayıyı alkışla kutladı; gökyüzü notalarla doldu.', age57En: 'Umi and Pipo celebrated every number with claps and musical notes!', interactiveActionTr: 'Müzikli Sayma Yap!', funnyTwistTr: 'On balon birden gökkuşağı sırasına dizildi!' },
+      { speaker: 'Umi & Pipo', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Saymak oyun gibi, çok eğlenceli!', age34En: 'Counting feels like a joyful game!', age57Tr: 'Süper saydın! En çok hangi sayı balonunun rengini sevdin?', age57En: 'Super counting! Which balloon color was your favorite?', interactiveActionTr: 'Balonları Selamla!', funnyTwistTr: 'Balonlar neşeyle sallanıp konfeti yağdırdı!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Beş Numaralı Lavanta Balon', replyTr: 'Beş noktalı lavanta balon sana özel parladı!', replyEn: 'The five-dot lavender balloon glowed for you!' },
@@ -2932,14 +2932,14 @@ const PARTY_ROUTINE_TALES_6 = Object.freeze([
     stageType: 'party',
     coStarFriendId: 'toto',
     scenes: [
-      { speaker: 'Bobo', boboMotion: 'curious_lean', friendMotion: 'joy_bounce', age34Tr: 'Şşşt! Bahçede sürpriz parti hazırlıyoruz!', age34En: 'Shhh! We are setting up a surprise garden party!', age57Tr: 'Bobo ve Toto, bahçeyi rengârenk bayraklarla süsleyip en sevimli dostluk pastasını hazırladı.', age57En: 'Bobo and Toto decorated the garden with banners and prepared the happiest berry cake.', interactiveActionTr: 'Bahçeyi Süsle!', funnyTwistTr: 'Toto’nun başına ponponlu parti şapkası konunca ponpon zıp zıp oynadı!' },
+      { speaker: 'Umi', boboMotion: 'curious_lean', friendMotion: 'joy_bounce', age34Tr: 'Şşşt! Bahçede sürpriz parti hazırlıyoruz!', age34En: 'Shhh! We are setting up a surprise garden party!', age57Tr: 'Umi ve Toto, bahçeyi rengârenk bayraklarla süsleyip en sevimli dostluk pastasını hazırladı.', age57En: 'Umi and Toto decorated the garden with banners and prepared the happiest berry cake.', interactiveActionTr: 'Bahçeyi Süsle!', funnyTwistTr: 'Toto’nun başına ponponlu parti şapkası konunca ponpon zıp zıp oynadı!' },
       { speaker: 'Kaplumbağa Toto', boboMotion: 'clap_dance', friendMotion: 'clap_dance', age34Tr: 'Sürpriiiz! Bütün dostlar bahçeye geldi!', age34En: 'Surprise! All the friends arrived in the garden!', age57Tr: 'Kirpi Pipo ve Baykuş Lulu bahçeye adım atınca herkes hep bir ağızdan "Yaşasın!" dedi.', age57En: 'When Pipo and Lulu stepped into the garden, everyone cheered together!', interactiveActionTr: 'Konfeti Patlat!', funnyTwistTr: 'Konfetiler havada süzülüp çilekli limonatanın üstünde dans etti!' },
-      { speaker: 'Bobo', boboMotion: 'joy_bounce', friendMotion: 'giggle_wiggle', age34Tr: 'Bir dilek tut ve mumları püüüf diye üfle!', age34En: 'Make a wish and blow out the candles—poof!', age57Tr: 'Herkes gözlerini kapayıp güzel bir dilek tuttu; tek nefeste tüm mumlar neşeyle söndü!', age57En: 'Everyone made a happy wish and blew out the glowing candles together!', interactiveActionTr: 'Mumları Üfle!', funnyTwistTr: 'Mumların dumanı havada kocaman gülen bir kalp çizdi!' },
-      { speaker: 'Bobo & Toto', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'En güzel hediye dostlarla gülmek!', age34En: 'The best gift is laughing with friends!', age57Tr: 'Parti harika geçti! Şimdi sürpriz hediye kutusundan ne çıksın istersin?', age57En: 'The party was wonderful! What should pop out of the gift box?', interactiveActionTr: 'Hediyeyi Aç!', funnyTwistTr: 'Kutudan rengârenk müzik notaları ve kucak dolusu sevgi çıktı!' },
+      { speaker: 'Umi', boboMotion: 'joy_bounce', friendMotion: 'giggle_wiggle', age34Tr: 'Bir dilek tut ve mumları püüüf diye üfle!', age34En: 'Make a wish and blow out the candles—poof!', age57Tr: 'Herkes gözlerini kapayıp güzel bir dilek tuttu; tek nefeste tüm mumlar neşeyle söndü!', age57En: 'Everyone made a happy wish and blew out the glowing candles together!', interactiveActionTr: 'Mumları Üfle!', funnyTwistTr: 'Mumların dumanı havada kocaman gülen bir kalp çizdi!' },
+      { speaker: 'Umi & Toto', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'En güzel hediye dostlarla gülmek!', age34En: 'The best gift is laughing with friends!', age57Tr: 'Parti harika geçti! Şimdi sürpriz hediye kutusundan ne çıksın istersin?', age57En: 'The party was wonderful! What should pop out of the gift box?', interactiveActionTr: 'Hediyeyi Aç!', funnyTwistTr: 'Kutudan rengârenk müzik notaları ve kucak dolusu sevgi çıktı!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Parlayan Boya Kalemi Seti', replyTr: 'Yeni resimler çizmek için harika bir hediye!', replyEn: 'A wonderful gift for drawing new worlds!' },
-      { id: 'c2', labelTr: 'Kocaman Bir Dostluk Sarılması', replyTr: 'Bobo ve tüm dostlar sana sımsıkı sarıldı!', replyEn: 'Bobo and all friends gave you a giant warm hug!' },
+      { id: 'c2', labelTr: 'Kocaman Bir Dostluk Sarılması', replyTr: 'Umi ve tüm dostlar sana sımsıkı sarıldı!', replyEn: 'Umi and all friends gave you a giant warm hug!' },
     ],
   },
   {
@@ -2952,10 +2952,10 @@ const PARTY_ROUTINE_TALES_6 = Object.freeze([
     stageType: 'party_evening',
     coStarFriendId: 'lulu',
     scenes: [
-      { speaker: 'Baykuş Lulu', boboMotion: 'idle_alive', friendMotion: 'joy_bounce', age34Tr: 'Fenerler yandı! Ağaçta kocaman yıldız pinyata sallanıyor.', age34En: 'Lanterns glow! A big star piñata sways on the tree.', age57Tr: 'Akşam şenliğinde bahçe fenerleri yanınca Bobo ve Lulu parlayan yıldız pinyatayı astı.', age57En: 'As warm lanterns glowed at the evening party, Bobo and Lulu hung the shiny star piñata.', interactiveActionTr: 'Pinyatayı Salla!', funnyTwistTr: 'Pinyata sallandıkça içinden tatlı çıngırak sesleri geldi!' },
-      { speaker: 'Bobo', boboMotion: 'tool_action', friendMotion: 'clap_dance', age34Tr: 'Bir, iki, üç—tık! Pinyata açıldı, yıldızlar yağıyor!', age34En: 'One, two, three—tap! The piñata opened with starry stickers!', age57Tr: 'Bobo yumuşak çubukla nazikçe dokununca pinyatadan şeker yerine parlayan dostluk çıkartmaları yağdı!', age57En: 'With one gentle tap, glowing friendship stickers rained down from the star piñata!', interactiveActionTr: 'Çıkartmaları Topla!', funnyTwistTr: 'Minik bir yıldız çıkartması tam Lulu’nun burnuna yapıştı!' },
-      { speaker: 'Baykuş Lulu', boboMotion: 'giggle_wiggle', friendMotion: 'giggle_wiggle', age34Tr: 'Herkes çıkartmasını dostuyla paylaştı!', age34En: 'Everyone shared their stickers with a friend!', age57Tr: 'Bobo, Lulu, Pipo ve Toto çıkartmalarını değiş tokuş edip albümlerine yapıştırdı.', age57En: 'Bobo, Lulu, Pipo, and Toto traded stickers and placed them in their album.', interactiveActionTr: 'Albüme Yapıştır!', funnyTwistTr: 'Bahçedeki bütün fenerler alkışla parlayıp gökyüzünü aydınlattı!' },
-      { speaker: 'Bobo & Lulu', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Ne güzel bir şenlik oldu, teşekkürler dostum!', age34En: 'What a joyful celebration, thank you friend!', age57Tr: 'Şenlik kahkahalarla bitti. Son olarak bahçede hangi kutlamayı yapalım?', age57En: 'The celebration ended happily. What final cheer shall we do?', interactiveActionTr: 'Şenliği Kutla!', funnyTwistTr: 'Gökten yumuşacık altın yıldız konfetileri yağdı!' },
+      { speaker: 'Baykuş Lulu', boboMotion: 'idle_alive', friendMotion: 'joy_bounce', age34Tr: 'Fenerler yandı! Ağaçta kocaman yıldız pinyata sallanıyor.', age34En: 'Lanterns glow! A big star piñata sways on the tree.', age57Tr: 'Akşam şenliğinde bahçe fenerleri yanınca Umi ve Lulu parlayan yıldız pinyatayı astı.', age57En: 'As warm lanterns glowed at the evening party, Umi and Lulu hung the shiny star piñata.', interactiveActionTr: 'Pinyatayı Salla!', funnyTwistTr: 'Pinyata sallandıkça içinden tatlı çıngırak sesleri geldi!' },
+      { speaker: 'Umi', boboMotion: 'tool_action', friendMotion: 'clap_dance', age34Tr: 'Bir, iki, üç—tık! Pinyata açıldı, yıldızlar yağıyor!', age34En: 'One, two, three—tap! The piñata opened with starry stickers!', age57Tr: 'Umi yumuşak çubukla nazikçe dokununca pinyatadan şeker yerine parlayan dostluk çıkartmaları yağdı!', age57En: 'With one gentle tap, glowing friendship stickers rained down from the star piñata!', interactiveActionTr: 'Çıkartmaları Topla!', funnyTwistTr: 'Minik bir yıldız çıkartması tam Lulu’nun burnuna yapıştı!' },
+      { speaker: 'Baykuş Lulu', boboMotion: 'giggle_wiggle', friendMotion: 'giggle_wiggle', age34Tr: 'Herkes çıkartmasını dostuyla paylaştı!', age34En: 'Everyone shared their stickers with a friend!', age57Tr: 'Umi, Lulu, Pipo ve Toto çıkartmalarını değiş tokuş edip albümlerine yapıştırdı.', age57En: 'Umi, Lulu, Pipo, and Toto traded stickers and placed them in their album.', interactiveActionTr: 'Albüme Yapıştır!', funnyTwistTr: 'Bahçedeki bütün fenerler alkışla parlayıp gökyüzünü aydınlattı!' },
+      { speaker: 'Umi & Lulu', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Ne güzel bir şenlik oldu, teşekkürler dostum!', age34En: 'What a joyful celebration, thank you friend!', age57Tr: 'Şenlik kahkahalarla bitti. Son olarak bahçede hangi kutlamayı yapalım?', age57En: 'The celebration ended happily. What final cheer shall we do?', interactiveActionTr: 'Şenliği Kutla!', funnyTwistTr: 'Gökten yumuşacık altın yıldız konfetileri yağdı!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Birlikte Şarkı Söyleyelim', replyTr: 'La-la-la! Orman şenliği şarkısı gökyüzüne yükseldi!', replyEn: 'La-la-la! The forest celebration song rose to the stars!' },
@@ -3154,7 +3154,7 @@ if (typeof window !== 'undefined') {
 (function(){'use strict';
 const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
 /**
- * Boya · Duy · Söyle — Studio Drop Paket 25: Bobo'nun Doğa Kampı & Yıldızlı Çadırı
+ * Boya · Duy · Söyle — Studio Drop Paket 25: Umi'nin Doğa Kampı & Yıldızlı Çadırı
  * Dosya: src/assets-pack/studio-drops/25-doga-kampi-ve-orman-kesfi/nature-camp-kit.js
  *
  * 3–7 yaş için doğa sevgisi ve orman keşfi paketi:
@@ -3674,15 +3674,15 @@ const NATURE_RAINBOW_TALES_6 = Object.freeze([
     fileName: 'cover-camp-marshmallow-moon.svg',
     titleTr: 'Ay Işığında Çadır & Marshmallow',
     titleEn: 'Moonlight Tent and Marshmallows',
-    taglineTr: 'Bobo ile Pipo yıldızların altında çadır kurup tatlı marshmallow kızarttı!',
+    taglineTr: 'Umi ile Pipo yıldızların altında çadır kurup tatlı marshmallow kızarttı!',
     valueTr: 'Doğa Sevgisi & Yardımlaşma',
     stageType: 'camp_night',
     coStarFriendId: 'pipo',
     scenes: [
-      { speaker: 'Bobo', boboMotion: 'clap_dance', friendMotion: 'joy_bounce', age34Tr: 'Çam ormanına geldik! Haydi kırmızı çadırımızı kuralım.', age34En: 'We reached the pine forest! Let us pitch our cozy tent.', age57Tr: 'Bobo ve Kirpi Pipo güneş batarken çamlık çayırda üçgen çadırlarını el ele kurdu.', age57En: 'As sunset glowed, Bobo and Pipo pitched their triangle tent together in the pine clearing.', interactiveActionTr: 'Çadırı Kur!', funnyTwistTr: 'Çadırın tepesindeki sarı bayrak rüzgârla neşeyle dalgalandı!' },
+      { speaker: 'Umi', boboMotion: 'clap_dance', friendMotion: 'joy_bounce', age34Tr: 'Çam ormanına geldik! Haydi kırmızı çadırımızı kuralım.', age34En: 'We reached the pine forest! Let us pitch our cozy tent.', age57Tr: 'Umi ve Kirpi Pipo güneş batarken çamlık çayırda üçgen çadırlarını el ele kurdu.', age57En: 'As sunset glowed, Umi and Pipo pitched their triangle tent together in the pine clearing.', interactiveActionTr: 'Çadırı Kur!', funnyTwistTr: 'Çadırın tepesindeki sarı bayrak rüzgârla neşeyle dalgalandı!' },
       { speaker: 'Kirpi Pipo', boboMotion: 'curious_lean', friendMotion: 'giggle_wiggle', age34Tr: 'Fener yandı! Bak, kozalaklar çadırın önünde bekliyor.', age34En: 'The lantern is on! Look, pinecones are by the tent.', age57Tr: 'Pipo kamp fenerini yakınca gökyüzünde pırıl pırıl yıldızlar ve gülümseyen Ay Dede belirdi.', age57En: 'When Pipo lit the camp lantern, bright stars and a smiling moon appeared overhead.', interactiveActionTr: 'Feneri Yak!', funnyTwistTr: 'Çadırın gölgesinde iki komik tavşan kulağı şekli çıktı!' },
-      { speaker: 'Bobo', boboMotion: 'joy_bounce', friendMotion: 'clap_dance', age34Tr: 'Çıtır çıtır kamp ateşi! Marshmallow pamuk gibi oldu!', age34En: 'Cozy campfire! The marshmallow is fluffy like a cloud!', age57Tr: 'İki dost sıcak ateşin etrafında oturup birbirine ormanın en neşeli bilmecelerini sordu.', age57En: 'Sitting by the warm fire, both friends shared happy forest riddles and giggles.', interactiveActionTr: 'Marshmallow Kızart!', funnyTwistTr: 'Pipo’nun burnuna minicik beyaz bir marshmallow lekesi bulaştı!' },
-      { speaker: 'Bobo & Pipo', boboMotion: 'warm_hug', friendMotion: 'sleepy_yawn', age34Tr: 'Yıldızların altında kamp yapmak harika! İyi geceler orman.', age34En: 'Camping under the stars is wonderful! Good night forest.', age57Tr: 'Kamp günü huzurla bitti. Çadırda uyumadan önce ne yapalım?', age57En: 'Camp day ended peacefully. What shall we do inside the tent?', interactiveActionTr: 'Yıldızlara El Salla!', funnyTwistTr: 'Kayan bir yıldız çadırın üstünden geçip "İyi geceler!" dedi!' },
+      { speaker: 'Umi', boboMotion: 'joy_bounce', friendMotion: 'clap_dance', age34Tr: 'Çıtır çıtır kamp ateşi! Marshmallow pamuk gibi oldu!', age34En: 'Cozy campfire! The marshmallow is fluffy like a cloud!', age57Tr: 'İki dost sıcak ateşin etrafında oturup birbirine ormanın en neşeli bilmecelerini sordu.', age57En: 'Sitting by the warm fire, both friends shared happy forest riddles and giggles.', interactiveActionTr: 'Marshmallow Kızart!', funnyTwistTr: 'Pipo’nun burnuna minicik beyaz bir marshmallow lekesi bulaştı!' },
+      { speaker: 'Umi & Pipo', boboMotion: 'warm_hug', friendMotion: 'sleepy_yawn', age34Tr: 'Yıldızların altında kamp yapmak harika! İyi geceler orman.', age34En: 'Camping under the stars is wonderful! Good night forest.', age57Tr: 'Kamp günü huzurla bitti. Çadırda uyumadan önce ne yapalım?', age57En: 'Camp day ended peacefully. What shall we do inside the tent?', interactiveActionTr: 'Yıldızlara El Salla!', funnyTwistTr: 'Kayan bir yıldız çadırın üstünden geçip "İyi geceler!" dedi!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Gölge Kuklası Oynayalım', replyTr: 'Fener ışığında tavşan ve kuş gölgeleri dans etti!', replyEn: 'Bunny and bird shadows danced in lantern light!' },
@@ -3694,15 +3694,15 @@ const NATURE_RAINBOW_TALES_6 = Object.freeze([
     fileName: 'cover-camp-firefly-dance.svg',
     titleTr: 'Ateşböceklerinin Özgürlük Dansı',
     titleEn: 'Dance of the Free Fireflies',
-    taglineTr: 'Bobo ile Lulu ateşböceklerine teşekkür edip onları gökyüzüne uğurladı!',
+    taglineTr: 'Umi ile Lulu ateşböceklerine teşekkür edip onları gökyüzüne uğurladı!',
     valueTr: 'Canlılara Saygı',
     stageType: 'camp_day',
     coStarFriendId: 'lulu',
     scenes: [
-      { speaker: 'Baykuş Lulu', boboMotion: 'curious_lean', friendMotion: 'idle_alive', age34Tr: 'Büyüteçle yaprağa bak! Minicik uğur böceği gülümsüyor.', age34En: 'Look through the explorer glass! A tiny ladybug smiles.', age57Tr: 'Bobo ve Baykuş Lulu ormanda büyüteçle kozalakları, benekli mantarları ve yaprakları inceledi.', age57En: 'Bobo and Owl Lulu explored pinecones, spotted mushrooms, and leaves with their explorer glass.', interactiveActionTr: 'Büyüteçle Bak!', funnyTwistTr: 'Uğur böceği kanatlarını açıp Bobo’nun şapkasına kondu!' },
-      { speaker: 'Bobo', boboMotion: 'joy_bounce', friendMotion: 'joy_bounce', age34Tr: 'Akşam olunca minik ışıklar parladı! Ateşböcekleri geldi!', age34En: 'Tiny lights twinkled at dusk! The fireflies arrived!', age57Tr: 'Üç meraklı ateşböceği kamp fenerinin etrafında altın halkalar çizerek dans etmeye başladı.', age57En: 'Three curious fireflies danced in golden rings around the warm camp lantern.', interactiveActionTr: 'Işıkları İzle!', funnyTwistTr: 'Ateşböcekleri havada kocaman bir kalp şekli çizdi!' },
-      { speaker: 'Baykuş Lulu', boboMotion: 'warm_hug', friendMotion: 'clap_dance', age34Tr: 'Onların evi koca orman! Haydi özgürce uçsunlar!', age34En: 'Their home is the big forest! Let them fly free!', age57Tr: 'Bobo kavanozun kapağını sevgiyle açık tuttu; ateşböcekleri pır-pır diye çam ağaçlarına yükseldi.', age57En: 'Bobo kept the jar open with love, and the fireflies floated happily back to the pines.', interactiveActionTr: 'Özgür Bırak!', funnyTwistTr: 'Giderken parlayan minik bir Ateşböceği Dostu pulu bıraktılar!' },
-      { speaker: 'Bobo & Lulu', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Doğadaki her canlıyı sevgiyle koruruz!', age34En: 'We care for every creature in nature!', age57Tr: 'Harika bir kâşif oldun! Doğa defterine hangi orman hazinesini çizelim?', age57En: 'You are a wonderful explorer! Which woodland find shall we sketch?', interactiveActionTr: 'Deftere Çiz!', funnyTwistTr: 'Lulu’nun fırçası defterde altın yıldızlar saçtı!' },
+      { speaker: 'Baykuş Lulu', boboMotion: 'curious_lean', friendMotion: 'idle_alive', age34Tr: 'Büyüteçle yaprağa bak! Minicik uğur böceği gülümsüyor.', age34En: 'Look through the explorer glass! A tiny ladybug smiles.', age57Tr: 'Umi ve Baykuş Lulu ormanda büyüteçle kozalakları, benekli mantarları ve yaprakları inceledi.', age57En: 'Umi and Owl Lulu explored pinecones, spotted mushrooms, and leaves with their explorer glass.', interactiveActionTr: 'Büyüteçle Bak!', funnyTwistTr: 'Uğur böceği kanatlarını açıp Umi’nin şapkasına kondu!' },
+      { speaker: 'Umi', boboMotion: 'joy_bounce', friendMotion: 'joy_bounce', age34Tr: 'Akşam olunca minik ışıklar parladı! Ateşböcekleri geldi!', age34En: 'Tiny lights twinkled at dusk! The fireflies arrived!', age57Tr: 'Üç meraklı ateşböceği kamp fenerinin etrafında altın halkalar çizerek dans etmeye başladı.', age57En: 'Three curious fireflies danced in golden rings around the warm camp lantern.', interactiveActionTr: 'Işıkları İzle!', funnyTwistTr: 'Ateşböcekleri havada kocaman bir kalp şekli çizdi!' },
+      { speaker: 'Baykuş Lulu', boboMotion: 'warm_hug', friendMotion: 'clap_dance', age34Tr: 'Onların evi koca orman! Haydi özgürce uçsunlar!', age34En: 'Their home is the big forest! Let them fly free!', age57Tr: 'Umi kavanozun kapağını sevgiyle açık tuttu; ateşböcekleri pır-pır diye çam ağaçlarına yükseldi.', age57En: 'Umi kept the jar open with love, and the fireflies floated happily back to the pines.', interactiveActionTr: 'Özgür Bırak!', funnyTwistTr: 'Giderken parlayan minik bir Ateşböceği Dostu pulu bıraktılar!' },
+      { speaker: 'Umi & Lulu', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Doğadaki her canlıyı sevgiyle koruruz!', age34En: 'We care for every creature in nature!', age57Tr: 'Harika bir kâşif oldun! Doğa defterine hangi orman hazinesini çizelim?', age57En: 'You are a wonderful explorer! Which woodland find shall we sketch?', interactiveActionTr: 'Deftere Çiz!', funnyTwistTr: 'Lulu’nun fırçası defterde altın yıldızlar saçtı!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Benekli Uğur Böceği', replyTr: 'Kırmızı benekli uğur böceği defterin en neşeli sayfası oldu!', replyEn: 'The spotted ladybug brightened your nature journal!' },
@@ -3714,15 +3714,15 @@ const NATURE_RAINBOW_TALES_6 = Object.freeze([
     fileName: 'cover-weather-rain-puddle.svg',
     titleTr: 'Şemsiyeli Su Birikintisi Zıplaması',
     titleEn: 'Umbrella Puddle Hop',
-    taglineTr: 'Yağmur yağınca Bobo ile Toto gökkuşağı şemsiyeyle şıp-şıp zıpladı!',
+    taglineTr: 'Yağmur yağınca Umi ile Toto gökkuşağı şemsiyeyle şıp-şıp zıpladı!',
     valueTr: 'Her Havada Neşe',
     stageType: 'rainbow',
     coStarFriendId: 'toto',
     scenes: [
-      { speaker: 'Kaplumbağa Toto', boboMotion: 'curious_lean', friendMotion: 'joy_bounce', age34Tr: 'Şıp, şıp, şıp! Pamuk bulut tatlı yağmur damlaları gönderiyor.', age34En: 'Drip, drop! The fluffy cloud sends gentle raindrops.', age57Tr: 'Çayırda minik yağmur damlaları başlayınca Bobo hemen rengârenk gökkuşağı şemsiyesini açtı.', age57En: 'When gentle raindrops started on the meadow, Bobo popped open his rainbow umbrella.', interactiveActionTr: 'Şemsiyeyi Aç!', funnyTwistTr: 'Şemsiye açılınca üstünden komik bir ksilofon sesi çıktı!' },
-      { speaker: 'Bobo', boboMotion: 'joy_bounce', friendMotion: 'giggle_wiggle', age34Tr: 'Bir, iki, üç—şıp! Su birikintisinde halkalar oluştu!', age34En: 'One, two, three—splash! Ripples danced in the puddle!', age57Tr: 'Toto çizmeleriyle zıplayınca su damlaları parlayan küçük boncuklar gibi havaya sıçradı.', age57En: 'Toto hopped in his boots and shiny water droplets sparkled in the air!', interactiveActionTr: 'Şıp-Şıp Zıpla!', funnyTwistTr: 'Minik bir kurbağa da onlara katılıp "Vrak, harika!" dedi!' },
+      { speaker: 'Kaplumbağa Toto', boboMotion: 'curious_lean', friendMotion: 'joy_bounce', age34Tr: 'Şıp, şıp, şıp! Pamuk bulut tatlı yağmur damlaları gönderiyor.', age34En: 'Drip, drop! The fluffy cloud sends gentle raindrops.', age57Tr: 'Çayırda minik yağmur damlaları başlayınca Umi hemen rengârenk gökkuşağı şemsiyesini açtı.', age57En: 'When gentle raindrops started on the meadow, Umi popped open her rainbow umbrella.', interactiveActionTr: 'Şemsiyeyi Aç!', funnyTwistTr: 'Şemsiye açılınca üstünden komik bir ksilofon sesi çıktı!' },
+      { speaker: 'Umi', boboMotion: 'joy_bounce', friendMotion: 'giggle_wiggle', age34Tr: 'Bir, iki, üç—şıp! Su birikintisinde halkalar oluştu!', age34En: 'One, two, three—splash! Ripples danced in the puddle!', age57Tr: 'Toto çizmeleriyle zıplayınca su damlaları parlayan küçük boncuklar gibi havaya sıçradı.', age57En: 'Toto hopped in his boots and shiny water droplets sparkled in the air!', interactiveActionTr: 'Şıp-Şıp Zıpla!', funnyTwistTr: 'Minik bir kurbağa da onlara katılıp "Vrak, harika!" dedi!' },
       { speaker: 'Kaplumbağa Toto', boboMotion: 'clap_dance', friendMotion: 'clap_dance', age34Tr: 'Bak gökyüzüne! Güneş çıktı ve dev gökkuşağı açtı!', age34En: 'Look up! The sun came out and painted a giant rainbow!', age57Tr: 'Yağmur dinip güneş gülümseyince tepenin üstünde yedi renkli kocaman bir gökkuşağı parladı.', age57En: 'As the sun smiled through the rain, a huge rainbow arched across the hill.', interactiveActionTr: 'Gökkuşağını Karşıla!', funnyTwistTr: 'Gökkuşağının ucunda iki pamuk bulut alkış tuttu!' },
-      { speaker: 'Bobo & Toto', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Yağmur da güneş de doğaya çok yakışıyor!', age34En: 'Both rain and sunshine make nature bloom!', age57Tr: 'Yağmur sonrası çayır mis gibi kokuyor. Şimdi hangi oyunu oynayalım?', age57En: 'The meadow smells fresh after the rain. What shall we play now?', interactiveActionTr: 'Gökkuşağını Selamla!', funnyTwistTr: 'Bütün çiçekler su içip neşeyle başlarını kaldırdı!' },
+      { speaker: 'Umi & Toto', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Yağmur da güneş de doğaya çok yakışıyor!', age34En: 'Both rain and sunshine make nature bloom!', age57Tr: 'Yağmur sonrası çayır mis gibi kokuyor. Şimdi hangi oyunu oynayalım?', age57En: 'The meadow smells fresh after the rain. What shall we play now?', interactiveActionTr: 'Gökkuşağını Selamla!', funnyTwistTr: 'Bütün çiçekler su içip neşeyle başlarını kaldırdı!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Kâğıt Gemi Yüzdürelim', replyTr: 'Renkli kâğıt gemimiz su birikintisinde süzüldü!', replyEn: 'Our paper boat sailed happily across the puddle!' },
@@ -3739,10 +3739,10 @@ const NATURE_RAINBOW_TALES_6 = Object.freeze([
     stageType: 'passport',
     coStarFriendId: 'lulu',
     scenes: [
-      { speaker: 'Baykuş Lulu', boboMotion: 'curious_lean', friendMotion: 'joy_bounce', age34Tr: 'Masada üç sihirli boya kavanozu var: Kırmızı, Sarı ve Mavi!', age34En: 'Three magic paint jars sit on the desk: Red, Yellow, and Blue!', age57Tr: 'Ressam Baykuş Lulu ile Bobo gökkuşağı atölyesinde renk karıştırma deneyine başladı.', age57En: 'Artist Owl Lulu and Bobo began a playful color-mixing experiment in their studio.', interactiveActionTr: 'Sarı + Mavi Karıştır!', funnyTwistTr: 'İki kavanoz kucaklaşınca puf diye parlak Yaprak Yeşili doğdu!' },
-      { speaker: 'Bobo', boboMotion: 'giggle_wiggle', friendMotion: 'clap_dance', age34Tr: 'Vay! Şimdi Kırmızı ile Sarı el ele tutuşsun!', age34En: 'Whoa! Now let Red and Yellow hold hands!', age57Tr: 'Kırmızı ve sarı damlalar birlikte dönünce mandalina gibi sıcacık Turuncu ortaya çıktı!', age57En: 'Red and yellow swirled together and blossomed into warm tangerine Orange!', interactiveActionTr: 'Kırmızı + Sarı Karıştır!', funnyTwistTr: 'Turuncu boya kavanozu kıkırdayıp minik güneşler çizdi!' },
+      { speaker: 'Baykuş Lulu', boboMotion: 'curious_lean', friendMotion: 'joy_bounce', age34Tr: 'Masada üç sihirli boya kavanozu var: Kırmızı, Sarı ve Mavi!', age34En: 'Three magic paint jars sit on the desk: Red, Yellow, and Blue!', age57Tr: 'Ressam Baykuş Lulu ile Umi gökkuşağı atölyesinde renk karıştırma deneyine başladı.', age57En: 'Artist Owl Lulu and Umi began a playful color-mixing experiment in their studio.', interactiveActionTr: 'Sarı + Mavi Karıştır!', funnyTwistTr: 'İki kavanoz kucaklaşınca puf diye parlak Yaprak Yeşili doğdu!' },
+      { speaker: 'Umi', boboMotion: 'giggle_wiggle', friendMotion: 'clap_dance', age34Tr: 'Vay! Şimdi Kırmızı ile Sarı el ele tutuşsun!', age34En: 'Whoa! Now let Red and Yellow hold hands!', age57Tr: 'Kırmızı ve sarı damlalar birlikte dönünce mandalina gibi sıcacık Turuncu ortaya çıktı!', age57En: 'Red and yellow swirled together and blossomed into warm tangerine Orange!', interactiveActionTr: 'Kırmızı + Sarı Karıştır!', funnyTwistTr: 'Turuncu boya kavanozu kıkırdayıp minik güneşler çizdi!' },
       { speaker: 'Baykuş Lulu', boboMotion: 'clap_dance', friendMotion: 'joy_bounce', age34Tr: 'Son deney: Kırmızı + Mavi! İşte masal rengi Mor!', age34En: 'Final mix: Red + Blue! Hello storybook Purple!', age57Tr: 'Altı renk kavanozu yan yana dizilince atölyede gerçek bir gökkuşağı şöleni oluştu.', age57En: 'With all six paint jars lined up, the studio glowed like a true rainbow!', interactiveActionTr: 'Kırmızı + Mavi Karıştır!', funnyTwistTr: 'Altı kavanoz birden do-re-mi-fa-sol-la diye şarkı söyledi!' },
-      { speaker: 'Bobo & Lulu', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Harika bir renk sihirbazısın!', age34En: 'You are an amazing color wizard!', age57Tr: 'Renk karışımının sırrını çözdün! Bu yeni renklerle ne boyayalım?', age57En: 'You unlocked color magic! What shall we paint with these new colors?', interactiveActionTr: 'Fırçanı Salla!', funnyTwistTr: 'Kâğıdın üstünde Renk Sihirbazı pasaport pulu belirdi!' },
+      { speaker: 'Umi & Lulu', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Harika bir renk sihirbazısın!', age34En: 'You are an amazing color wizard!', age57Tr: 'Renk karışımının sırrını çözdün! Bu yeni renklerle ne boyayalım?', age57En: 'You unlocked color magic! What shall we paint with these new colors?', interactiveActionTr: 'Fırçanı Salla!', funnyTwistTr: 'Kâğıdın üstünde Renk Sihirbazı pasaport pulu belirdi!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Mor Bir Masal Şatosu', replyTr: 'Kırmızı ve mavi birleşip en tatlı masal şatosunu boyadı!', replyEn: 'Red and blue teamed up for the sweetest storybook castle!' },
@@ -3754,15 +3754,15 @@ const NATURE_RAINBOW_TALES_6 = Object.freeze([
     fileName: 'cover-nature-snow-bunny.svg',
     titleTr: 'Yumuşacık Kar Tavşanı Heykeli',
     titleEn: 'The Fluffy Snow Bunny',
-    taglineTr: 'Kar yağınca Bobo ile Pipo atkılı, gülümseyen bir kar tavşanı yaptı!',
+    taglineTr: 'Kar yağınca Umi ile Pipo atkılı, gülümseyen bir kar tavşanı yaptı!',
     valueTr: 'Yaratıcılık & Paylaşım',
     stageType: 'snow',
     coStarFriendId: 'pipo',
     scenes: [
-      { speaker: 'Bobo', boboMotion: 'joy_bounce', friendMotion: 'curious_lean', age34Tr: 'Lapa lapa kar yağıyor! Yumuşak atkımızı taktık.', age34En: 'Soft snowflakes are falling! Our cozy scarves are on.', age57Tr: 'Çayır bembeyaz kar taneleriyle örtülünce Bobo ve Pipo eldivenlerini giyip dışarı koştu.', age57En: 'When soft snow blanketed the meadow, Bobo and Pipo bundled up and ran outside.', interactiveActionTr: 'Kar Topu Yuvarla!', funnyTwistTr: 'Yuvarlanan kar topu kendi kendine gülümseyen kocaman bir göbeğe dönüştü!' },
-      { speaker: 'Kirpi Pipo', boboMotion: 'tool_action', friendMotion: 'giggle_wiggle', age34Tr: 'Kardan adama uzun iki kulak yaptık—işte Kar Tavşanı!', age34En: 'We added two long ears—meet our Snow Bunny!', age57Tr: 'Bobo kozalaklardan göz, Pipo ise kendi yeşil atkısını kar tavşanının boynuna sardı.', age57En: 'Bobo used pinecones for eyes and Pipo wrapped his cozy green scarf around the snow bunny!', interactiveActionTr: 'Atkıyı Sar!', funnyTwistTr: 'İki minik serçe gelip kar tavşanının kulağına tünedi!' },
-      { speaker: 'Bobo', boboMotion: 'clap_dance', friendMotion: 'joy_bounce', age34Tr: 'Kar taneleri burnumuza kondu, hihihi!', age34En: 'Snowflakes landed on our noses, hehehe!', age57Tr: 'İki dost kar tavşanının etrafında el ele dönüp kış şarkısı söyledi.', age57En: 'Both friends spun happily around their snow bunny singing a cheerful winter song.', interactiveActionTr: 'Kar Dansı Yap!', funnyTwistTr: 'Gökyüzünden yıldız şeklinde dev bir kar tanesi süzüldü!' },
-      { speaker: 'Bobo & Pipo', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Oyun bitti, şimdi sıcak ıhlamur ve sohbet vakti!', age34En: 'Playtime done—time for a warm cozy drink!', age57Tr: 'Kar Heykeltıraşı pulunu kazandın! Kar tavşanına son dokunuş ne olsun?', age57En: 'You earned the Snow Sculptor stamp! What final touch shall we give the snow bunny?', interactiveActionTr: 'Heykeli Alkışla!', funnyTwistTr: 'Kar tavşanı kış güneşinde inci gibi parladı!' },
+      { speaker: 'Umi', boboMotion: 'joy_bounce', friendMotion: 'curious_lean', age34Tr: 'Lapa lapa kar yağıyor! Yumuşak atkımızı taktık.', age34En: 'Soft snowflakes are falling! Our cozy scarves are on.', age57Tr: 'Çayır bembeyaz kar taneleriyle örtülünce Umi ve Pipo eldivenlerini giyip dışarı koştu.', age57En: 'When soft snow blanketed the meadow, Umi and Pipo bundled up and ran outside.', interactiveActionTr: 'Kar Topu Yuvarla!', funnyTwistTr: 'Yuvarlanan kar topu kendi kendine gülümseyen kocaman bir göbeğe dönüştü!' },
+      { speaker: 'Kirpi Pipo', boboMotion: 'tool_action', friendMotion: 'giggle_wiggle', age34Tr: 'Kardan adama uzun iki kulak yaptık—işte Kar Tavşanı!', age34En: 'We added two long ears—meet our Snow Bunny!', age57Tr: 'Umi kozalaklardan göz, Pipo ise kendi yeşil atkısını kar tavşanının boynuna sardı.', age57En: 'Umi used pinecones for eyes and Pipo wrapped his cozy green scarf around the snow bunny!', interactiveActionTr: 'Atkıyı Sar!', funnyTwistTr: 'İki minik serçe gelip kar tavşanının kulağına tünedi!' },
+      { speaker: 'Umi', boboMotion: 'clap_dance', friendMotion: 'joy_bounce', age34Tr: 'Kar taneleri burnumuza kondu, hihihi!', age34En: 'Snowflakes landed on our noses, hehehe!', age57Tr: 'İki dost kar tavşanının etrafında el ele dönüp kış şarkısı söyledi.', age57En: 'Both friends spun happily around their snow bunny singing a cheerful winter song.', interactiveActionTr: 'Kar Dansı Yap!', funnyTwistTr: 'Gökyüzünden yıldız şeklinde dev bir kar tanesi süzüldü!' },
+      { speaker: 'Umi & Pipo', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Oyun bitti, şimdi sıcak ıhlamur ve sohbet vakti!', age34En: 'Playtime done—time for a warm cozy drink!', age57Tr: 'Kar Heykeltıraşı pulunu kazandın! Kar tavşanına son dokunuş ne olsun?', age57En: 'You earned the Snow Sculptor stamp! What final touch shall we give the snow bunny?', interactiveActionTr: 'Heykeli Alkışla!', funnyTwistTr: 'Kar tavşanı kış güneşinde inci gibi parladı!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Altın Yapraktan Papyon', replyTr: 'Çok şık bir kar tavşanı oldu!', replyEn: 'What a dapper snow bunny!' },
@@ -3779,10 +3779,10 @@ const NATURE_RAINBOW_TALES_6 = Object.freeze([
     stageType: 'kite',
     coStarFriendId: 'toto',
     scenes: [
-      { speaker: 'Kaplumbağa Toto', boboMotion: 'curious_lean', friendMotion: 'joy_bounce', age34Tr: 'Fiuuu! Rüzgâr tepede tatlı tatlı esiyor!', age34En: 'Whoosh! A playful breeze blows across the hill!', age57Tr: 'Bobo ve Toto rengârenk kuyruklu gökkuşağı uçurtmasını alıp rüzgârlı tepeye çıktı.', age57En: 'Bobo and Toto carried their rainbow-tailed kite up to the breezy hilltop.', interactiveActionTr: 'Rüzgârı Hisset!', funnyTwistTr: 'Rüzgâr Bobo’nun kulaklarını komikçe gıdıkladı!' },
-      { speaker: 'Bobo', boboMotion: 'tool_action', friendMotion: 'clap_dance', age34Tr: 'Koşuyoruz... Bir, iki, üç! Uçurtma havalandı!', age34En: 'Running... One, two, three! The kite is flying!', age57Tr: 'İlk denemede uçurtma yere konsa da pes etmediler; ikinci denemede bulutlara yükseldi!', age57En: 'After one gentle dip, they tried again—and up, up it soared toward the clouds!', interactiveActionTr: 'Uçurtmayı Uçur!', funnyTwistTr: 'Uçurtmanın kurdeleli kuyruğu havada sekiz çizdi!' },
-      { speaker: 'Kaplumbağa Toto', boboMotion: 'joy_bounce', friendMotion: 'giggle_wiggle', age34Tr: 'Bak Bobo, uçurtma bulutla selamlaşıyor!', age34En: 'Look Bobo, the kite is waving at the cloud!', age57Tr: 'Toto ipi tutarken iki renkli kelebek de uçurtmayla yarış yapıp onları güldürdü.', age57En: 'While Toto held the spool, two butterflies raced the kite and made everyone laugh.', interactiveActionTr: 'İpi Salla!', funnyTwistTr: 'Uçurtma gökyüzünde "Yaşasın!" der gibi takla attı!' },
-      { speaker: 'Bobo & Toto', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Denemekten vazgeçmeyince uçurtmamız göklere çıktı!', age34En: 'Trying again helped our kite reach the sky!', age57Tr: 'Uçurtma Kaptanı oldun! Doğa Pasaportundaki son pulu hangi macera için yapıştıralım?', age57En: 'You are a Kite Captain! Which adventure stamp shall we place next?', interactiveActionTr: 'Pulu Yapıştır!', funnyTwistTr: 'Pasaportun bütün pulları yıldız gibi parladı!' },
+      { speaker: 'Kaplumbağa Toto', boboMotion: 'curious_lean', friendMotion: 'joy_bounce', age34Tr: 'Fiuuu! Rüzgâr tepede tatlı tatlı esiyor!', age34En: 'Whoosh! A playful breeze blows across the hill!', age57Tr: 'Umi ve Toto rengârenk kuyruklu gökkuşağı uçurtmasını alıp rüzgârlı tepeye çıktı.', age57En: 'Umi and Toto carried their rainbow-tailed kite up to the breezy hilltop.', interactiveActionTr: 'Rüzgârı Hisset!', funnyTwistTr: 'Rüzgâr Umi’nin kulaklarını komikçe gıdıkladı!' },
+      { speaker: 'Umi', boboMotion: 'tool_action', friendMotion: 'clap_dance', age34Tr: 'Koşuyoruz... Bir, iki, üç! Uçurtma havalandı!', age34En: 'Running... One, two, three! The kite is flying!', age57Tr: 'İlk denemede uçurtma yere konsa da pes etmediler; ikinci denemede bulutlara yükseldi!', age57En: 'After one gentle dip, they tried again—and up, up it soared toward the clouds!', interactiveActionTr: 'Uçurtmayı Uçur!', funnyTwistTr: 'Uçurtmanın kurdeleli kuyruğu havada sekiz çizdi!' },
+      { speaker: 'Kaplumbağa Toto', boboMotion: 'joy_bounce', friendMotion: 'giggle_wiggle', age34Tr: 'Bak Umi, uçurtma bulutla selamlaşıyor!', age34En: 'Look Umi, the kite is waving at the cloud!', age57Tr: 'Toto ipi tutarken iki renkli kelebek de uçurtmayla yarış yapıp onları güldürdü.', age57En: 'While Toto held the spool, two butterflies raced the kite and made everyone laugh.', interactiveActionTr: 'İpi Salla!', funnyTwistTr: 'Uçurtma gökyüzünde "Yaşasın!" der gibi takla attı!' },
+      { speaker: 'Umi & Toto', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Denemekten vazgeçmeyince uçurtmamız göklere çıktı!', age34En: 'Trying again helped our kite reach the sky!', age57Tr: 'Uçurtma Kaptanı oldun! Doğa Pasaportundaki son pulu hangi macera için yapıştıralım?', age57En: 'You are a Kite Captain! Which adventure stamp shall we place next?', interactiveActionTr: 'Pulu Yapıştır!', funnyTwistTr: 'Pasaportun bütün pulları yıldız gibi parladı!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Uçurtma Kaptanı Pulu', replyTr: 'Rüzgâr seni alkışladı, harika kaptan!', replyEn: 'The breeze cheered for you, awesome captain!' },
@@ -3957,7 +3957,7 @@ if (typeof window !== 'undefined') {
 (function(){'use strict';
 const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
 /**
- * Boya · Duy · Söyle — Studio Drop Paket 28: Bobo'nun Dost Dinozorlar Vadisi
+ * Boya · Duy · Söyle — Studio Drop Paket 28: Umi'nin Dost Dinozorlar Vadisi
  * Dosya: src/assets-pack/studio-drops/28-dost-dinozorlar-vadisi/friendly-dino-valley.js
  *
  * 3–7 yaş için yumuşak, gülümseyen ve korkusuz masal dinozorları:
@@ -4219,7 +4219,7 @@ if (typeof window !== 'undefined') {
 (function(){'use strict';
 const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
 /**
- * Boya · Duy · Söyle — Studio Drop Paket 29: Bobo'nun Renkli Masal Treni & Ulaşım Dünyası
+ * Boya · Duy · Söyle — Studio Drop Paket 29: Umi'nin Renkli Masal Treni & Ulaşım Dünyası
  * Dosya: src/assets-pack/studio-drops/29-masal-treni-ve-dunya-gezisi/storybook-train-travel.js
  *
  * - 6 Birleştirilebilir Masal Treni Vagonu (260×200 SVG — Lokomotif, Dostlar, Müzik, Bahçe, Piknik, Yıldızlı Son Vagon)
@@ -4487,15 +4487,15 @@ const GRAND_DISCOVERY_TALES_6 = Object.freeze([
     fileName: 'cover-dino-egg-surprise.svg',
     titleTr: 'Benekli Yumurtadan Çıkan Minik Pıtır',
     titleEn: 'Baby Dino from the Spotted Egg',
-    taglineTr: 'Bobo ile Pipo dinozor vadisinde kıpırdayan benekli bir yumurta buldu!',
+    taglineTr: 'Umi ile Pipo dinozor vadisinde kıpırdayan benekli bir yumurta buldu!',
     valueTr: 'Şefkat & Dostluk',
     stageType: 'dino_valley',
     coStarFriendId: 'pipo',
     scenes: [
-      { speaker: 'Bobo', boboMotion: 'curious_lean', friendMotion: 'curious_lean', age34Tr: 'Bak Pipo! Eğrelti yapraklarının arasında benekli bir yumurta var!', age34En: 'Look Pipo! A spotted egg sits among the ferns!', age57Tr: 'Bobo ve Kirpi Pipo güneşli dinozor vadisinde dolaşırken tık-tık diye sallanan kocaman bir yumurta gördü.', age57En: 'Walking in Sunny Dino Valley, Bobo and Pipo spotted a big speckled egg gently wobbling.', interactiveActionTr: 'Yumurtaya Dinle!', funnyTwistTr: 'Yumurtanın içinden "Hihihi!" diye minicik bir kıkırtı geldi!' },
-      { speaker: 'Kirpi Pipo', boboMotion: 'joy_bounce', friendMotion: 'clap_dance', age34Tr: 'Çıt! Kabuk açıldı ve Minik Pıtır el salladı!', age34En: 'Pop! The shell opened and Baby Dino waved hello!', age57Tr: 'Yeşil, gülümseyen Minik Pıtır yumurtadan çıkıp Bobo’nun burnuna tatlı bir öpücük kondurdu.', age57En: 'Smiling green Baby Dino popped out and gave Bobo a cheerful greeting!', interactiveActionTr: 'Merhaba De!', funnyTwistTr: 'Pıtır sevinçten zıplayıp küçük bir takla attı!' },
-      { speaker: 'Bobo', boboMotion: 'warm_hug', friendMotion: 'joy_bounce', age34Tr: 'Pıtır’a taze orman meyveleri ikram ettik!', age34En: 'We shared fresh forest berries with Baby Dino!', age57Tr: 'Pıtır meyveleri yiyip güçlenince Bobo ve Pipo ile eğreltilerin arasında saklambaç oynadı.', age57En: 'After enjoying sweet berries, Baby Dino played hide-and-seek among the ferns.', interactiveActionTr: 'Meyve İkram Et!', funnyTwistTr: 'Pıtır’ın kuyruğu yaprakların arasından sallanıp yerini ele verdi!' },
-      { speaker: 'Bobo & Pipo', boboMotion: 'clap_dance', friendMotion: 'warm_hug', age34Tr: 'Hoş geldin Minik Pıtır, artık en yakın dostumuzsun!', age34En: 'Welcome Baby Dino, you are our new best friend!', age57Tr: 'Vadide harika bir dost kazandık. Şimdi Pıtır’a hangi oyunu öğretelim?', age57En: 'We made a wonderful new friend. Which game shall we teach Baby Dino?', interactiveActionTr: 'Kutlama Alkışı!', funnyTwistTr: 'Uzun Boyun Bronto da gelip hep birlikte alkış tuttu!' },
+      { speaker: 'Umi', boboMotion: 'curious_lean', friendMotion: 'curious_lean', age34Tr: 'Bak Pipo! Eğrelti yapraklarının arasında benekli bir yumurta var!', age34En: 'Look Pipo! A spotted egg sits among the ferns!', age57Tr: 'Umi ve Kirpi Pipo güneşli dinozor vadisinde dolaşırken tık-tık diye sallanan kocaman bir yumurta gördü.', age57En: 'Walking in Sunny Dino Valley, Umi and Pipo spotted a big speckled egg gently wobbling.', interactiveActionTr: 'Yumurtaya Dinle!', funnyTwistTr: 'Yumurtanın içinden "Hihihi!" diye minicik bir kıkırtı geldi!' },
+      { speaker: 'Kirpi Pipo', boboMotion: 'joy_bounce', friendMotion: 'clap_dance', age34Tr: 'Çıt! Kabuk açıldı ve Minik Pıtır el salladı!', age34En: 'Pop! The shell opened and Baby Dino waved hello!', age57Tr: 'Yeşil, gülümseyen Minik Pıtır yumurtadan çıkıp Umi’nin burnuna tatlı bir öpücük kondurdu.', age57En: 'Smiling green Baby Dino popped out and gave Umi a cheerful greeting!', interactiveActionTr: 'Merhaba De!', funnyTwistTr: 'Pıtır sevinçten zıplayıp küçük bir takla attı!' },
+      { speaker: 'Umi', boboMotion: 'warm_hug', friendMotion: 'joy_bounce', age34Tr: 'Pıtır’a taze orman meyveleri ikram ettik!', age34En: 'We shared fresh forest berries with Baby Dino!', age57Tr: 'Pıtır meyveleri yiyip güçlenince Umi ve Pipo ile eğreltilerin arasında saklambaç oynadı.', age57En: 'After enjoying sweet berries, Baby Dino played hide-and-seek among the ferns.', interactiveActionTr: 'Meyve İkram Et!', funnyTwistTr: 'Pıtır’ın kuyruğu yaprakların arasından sallanıp yerini ele verdi!' },
+      { speaker: 'Umi & Pipo', boboMotion: 'clap_dance', friendMotion: 'warm_hug', age34Tr: 'Hoş geldin Minik Pıtır, artık en yakın dostumuzsun!', age34En: 'Welcome Baby Dino, you are our new best friend!', age57Tr: 'Vadide harika bir dost kazandık. Şimdi Pıtır’a hangi oyunu öğretelim?', age57En: 'We made a wonderful new friend. Which game shall we teach Baby Dino?', interactiveActionTr: 'Kutlama Alkışı!', funnyTwistTr: 'Uzun Boyun Bronto da gelip hep birlikte alkış tuttu!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Fosil Fırçasıyla Hazine Avı', replyTr: 'Pıtır kumlardan sarmal bir deniz fosili buldu!', replyEn: 'Baby Dino brushed away sand to find a spiral fossil!' },
@@ -4512,10 +4512,10 @@ const GRAND_DISCOVERY_TALES_6 = Object.freeze([
     stageType: 'dino_camp',
     coStarFriendId: 'toto',
     scenes: [
-      { speaker: 'Kaplumbağa Toto', boboMotion: 'curious_lean', friendMotion: 'idle_alive', age34Tr: 'Ağaç tepesindeki tatlı yapraklara ulaşamıyoruz!', age34En: 'We cannot reach the sweet leaves at the treetop!', age57Tr: 'Bobo ve Toto dinozor vadisinde piknik örtüsünü serdi ama en taze meyveler yüksek daldaydı.', age57En: 'Bobo and Toto laid out their picnic blanket, but the freshest treats hung high above.', interactiveActionTr: 'Bronto’yu Çağır!', funnyTwistTr: 'Uzun Boyun Bronto gülümseyerek başını bulutların arasından uzattı!' },
-      { speaker: 'Bobo', boboMotion: 'joy_bounce', friendMotion: 'clap_dance', age34Tr: 'Teşekkürler Bronto! Sepetimiz taze yaprakla doldu!', age34En: 'Thank you Bronto! Our basket is full of fresh leaves!', age57Tr: 'Bronto nazikçe uzanıp hem yaprakları hem de bal rengi meyveleri sepete indirdi.', age57En: 'Bronto gently reached up and filled their basket with leaves and sweet berries.', interactiveActionTr: 'Sepeti Doldur!', funnyTwistTr: 'Stego ve Tiri de pikniğe katılıp neşeli bir şarkı söyledi!' },
+      { speaker: 'Kaplumbağa Toto', boboMotion: 'curious_lean', friendMotion: 'idle_alive', age34Tr: 'Ağaç tepesindeki tatlı yapraklara ulaşamıyoruz!', age34En: 'We cannot reach the sweet leaves at the treetop!', age57Tr: 'Umi ve Toto dinozor vadisinde piknik örtüsünü serdi ama en taze meyveler yüksek daldaydı.', age57En: 'Umi and Toto laid out their picnic blanket, but the freshest treats hung high above.', interactiveActionTr: 'Bronto’yu Çağır!', funnyTwistTr: 'Uzun Boyun Bronto gülümseyerek başını bulutların arasından uzattı!' },
+      { speaker: 'Umi', boboMotion: 'joy_bounce', friendMotion: 'clap_dance', age34Tr: 'Teşekkürler Bronto! Sepetimiz taze yaprakla doldu!', age34En: 'Thank you Bronto! Our basket is full of fresh leaves!', age57Tr: 'Bronto nazikçe uzanıp hem yaprakları hem de bal rengi meyveleri sepete indirdi.', age57En: 'Bronto gently reached up and filled their basket with leaves and sweet berries.', interactiveActionTr: 'Sepeti Doldur!', funnyTwistTr: 'Stego ve Tiri de pikniğe katılıp neşeli bir şarkı söyledi!' },
       { speaker: 'Kaplumbağa Toto', boboMotion: 'giggle_wiggle', friendMotion: 'giggle_wiggle', age34Tr: 'Herkes paylaşarak yedi, çok lezzetli!', age34En: 'Everyone shared together, so yummy!', age57Tr: 'Büyük küçük tüm dinozorlar ve dostlar birlikte gülerken gökyüzünden Kanatlı Piter el salladı.', age57En: 'While all the dinos laughed together, Soaring Ptero waved from the sunny sky.', interactiveActionTr: 'Piter’e El Salla!', funnyTwistTr: 'Piter havada kalp şeklinde küçük bir dönüş yaptı!' },
-      { speaker: 'Bobo & Toto', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Birlikte olunca her zorluk kolaylaşır!', age34En: 'Together, every challenge becomes easy!', age57Tr: 'Muhteşem bir vadi pikniği oldu. Eve dönerken yanımıza hangi hatırayı alalım?', age57En: 'What a grand valley picnic! Which keepsake shall we bring home?', interactiveActionTr: 'Hatıra Seç!', funnyTwistTr: 'Bronto’nun ayak izi altın güneş ışığında parladı!' },
+      { speaker: 'Umi & Toto', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Birlikte olunca her zorluk kolaylaşır!', age34En: 'Together, every challenge becomes easy!', age57Tr: 'Muhteşem bir vadi pikniği oldu. Eve dönerken yanımıza hangi hatırayı alalım?', age57En: 'What a grand valley picnic! Which keepsake shall we bring home?', interactiveActionTr: 'Hatıra Seç!', funnyTwistTr: 'Bronto’nun ayak izi altın güneş ışığında parladı!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Bal Rengi Kehribar Taşı', replyTr: 'Güneş gibi parlayan sıcacık bir hatıra!', replyEn: 'A warm keepsake glowing like sunshine!' },
@@ -4532,10 +4532,10 @@ const GRAND_DISCOVERY_TALES_6 = Object.freeze([
     stageType: 'train_bridge',
     coStarFriendId: 'lulu',
     scenes: [
-      { speaker: 'Bobo', boboMotion: 'tool_action', friendMotion: 'joy_bounce', age34Tr: 'Çın-çın! İstasyon zili çaldı, altın biletler hazır!', age34En: 'Ding-ding! Station bell rings, golden tickets ready!', age57Tr: 'Bobo makinist şapkasını taktı, Baykuş Lulu ise rengârenk altı vagonu tek tek lokomotife bağladı.', age57En: 'Bobo wore his conductor cap while Owl Lulu coupled all six colorful train cars.', interactiveActionTr: 'Düdüğü Çal!', funnyTwistTr: 'Lokomotifin bacasından kalp şeklinde bembeyaz bulut çıktı!' },
+      { speaker: 'Umi', boboMotion: 'tool_action', friendMotion: 'joy_bounce', age34Tr: 'Çın-çın! İstasyon zili çaldı, altın biletler hazır!', age34En: 'Ding-ding! Station bell rings, golden tickets ready!', age57Tr: 'Umi makinist şapkasını taktı, Baykuş Lulu ise rengârenk altı vagonu tek tek lokomotife bağladı.', age57En: 'Umi wore her conductor cap while Owl Lulu coupled all six colorful train cars.', interactiveActionTr: 'Düdüğü Çal!', funnyTwistTr: 'Lokomotifin bacasından kalp şeklinde bembeyaz bulut çıktı!' },
       { speaker: 'Baykuş Lulu', boboMotion: 'clap_dance', friendMotion: 'clap_dance', age34Tr: 'Çuf-çuf! Çiçek ve müzik vagonu raylarda dans ediyor!', age34En: 'Choo-choo! The flower and music cars dance along!', age57Tr: 'Tren taş köprüden geçerken müzik vagonundan tatlı ksilofon notaları bütün çayırda yankılandı.', age57En: 'Crossing the stone bridge, cheerful xylophone notes floated from the music car.', interactiveActionTr: 'Köprüden Geç!', funnyTwistTr: 'Köprünün altındaki ördekler ritme uyup kanat çırptı!' },
-      { speaker: 'Bobo', boboMotion: 'joy_bounce', friendMotion: 'giggle_wiggle', age34Tr: 'Piknik vagonunda sıcak kurabiye molası!', age34En: 'Warm cookie break in the picnic car!', age57Tr: 'Güneşli liman istasyonunda durduklarında Pipo ve Toto da el sallayıp yolculuğa katıldı.', age57En: 'At Sunny Harbor Station, Pipo and Toto hopped aboard waving happily.', interactiveActionTr: 'Dostları Karşıla!', funnyTwistTr: 'Yıldızlı son vagonun feneri gökkuşağı gibi parladı!' },
-      { speaker: 'Bobo & Lulu', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Ne keyifli bir tren yolculuğu oldu!', age34En: 'What a joyful train ride!', age57Tr: 'Masal treni yeni durağa hazır. Bir sonraki vagon hangisi olsun?', age57En: 'The Story Train is ready for the next stop. Which car shall we visit?', interactiveActionTr: 'Yeni Durağa Git!', funnyTwistTr: 'İstasyon zili neşeyle iki kez çınladı!' },
+      { speaker: 'Umi', boboMotion: 'joy_bounce', friendMotion: 'giggle_wiggle', age34Tr: 'Piknik vagonunda sıcak kurabiye molası!', age34En: 'Warm cookie break in the picnic car!', age57Tr: 'Güneşli liman istasyonunda durduklarında Pipo ve Toto da el sallayıp yolculuğa katıldı.', age57En: 'At Sunny Harbor Station, Pipo and Toto hopped aboard waving happily.', interactiveActionTr: 'Dostları Karşıla!', funnyTwistTr: 'Yıldızlı son vagonun feneri gökkuşağı gibi parladı!' },
+      { speaker: 'Umi & Lulu', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Ne keyifli bir tren yolculuğu oldu!', age34En: 'What a joyful train ride!', age57Tr: 'Masal treni yeni durağa hazır. Bir sonraki vagon hangisi olsun?', age57En: 'The Story Train is ready for the next stop. Which car shall we visit?', interactiveActionTr: 'Yeni Durağa Git!', funnyTwistTr: 'İstasyon zili neşeyle iki kez çınladı!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Müzik Vagonunda Konser', replyTr: 'Raylar üzerinde harika bir orman konseri başladı!', replyEn: 'A joyful forest concert rolled along the tracks!' },
@@ -4547,15 +4547,15 @@ const GRAND_DISCOVERY_TALES_6 = Object.freeze([
     fileName: 'cover-travel-balloon-clouds.svg',
     titleTr: 'Gökkuşağı Balonuyla Bulutlara Merhaba',
     titleEn: 'Hello Clouds by Rainbow Balloon',
-    taglineTr: 'Bobo ile Pipo sıcak hava balonuna binip kasabayı kuşbakışı izledi!',
+    taglineTr: 'Umi ile Pipo sıcak hava balonuna binip kasabayı kuşbakışı izledi!',
     valueTr: 'Hayal Gücü & Cesaret',
     stageType: 'harbor',
     coStarFriendId: 'pipo',
     scenes: [
-      { speaker: 'Kirpi Pipo', boboMotion: 'joy_bounce', friendMotion: 'curious_lean', age34Tr: 'Fııış! Gökkuşağı balonumuz puf diye şişti!', age34En: 'Whoosh! Our rainbow balloon puffed right up!', age57Tr: 'Bobo ve Pipo hasır sepete bindi; renkli sıcak hava balonu yavaşça limandan yükseldi.', age57En: 'Bobo and Pipo stepped into the woven basket as the colorful balloon rose gently.', interactiveActionTr: 'Balonu Yükselt!', funnyTwistTr: 'Aşağıdaki yelkenli tekne oyuncak kadar minik göründü!' },
-      { speaker: 'Bobo', boboMotion: 'curious_lean', friendMotion: 'joy_bounce', age34Tr: 'Bak Pipo, pamuk bulut tam yanımızda gülümsüyor!', age34En: 'Look Pipo, a fluffy cloud smiles right beside us!', age57Tr: 'Gökyüzünde süzülürken pervaneli masal uçağı ve mavi kuşlar onlara selam verdi.', age57En: 'Drifting through the breeze, the storybook plane and bluebirds waved hello.', interactiveActionTr: 'Buluta El Salla!', funnyTwistTr: 'Bulut gülümseyip sepete iki minik gökkuşağı damlası bıraktı!' },
-      { speaker: 'Kirpi Pipo', boboMotion: 'giggle_wiggle', friendMotion: 'clap_dance', age34Tr: 'Yukarıdan tüm kasabamız masal haritası gibi!', age34En: 'From up here our town looks like a storybook map!', age57Tr: 'Bobo dürbünüyle hem ağaç evli parkı hem de güneşli çiftliği bulup Pipo’ya gösterdi.', age57En: 'With binoculars, Bobo spotted the treehouse park and sunny farm below.', interactiveActionTr: 'Dürbünle Bak!', funnyTwistTr: 'Çayırda bekleyen Toto kocaman bir bez sallayıp "Hoş geldiniz!" dedi!' },
-      { speaker: 'Bobo & Pipo', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Yumuşacık iniş yaptık! Gökyüzü harikaydı!', age34En: 'Soft landing! The sky was amazing!', age57Tr: 'Büyük gökyüzü gezisi tamamlandı. Şimdi hangi araçla eve dönelim?', age57En: 'Our sky adventure is complete. Which vehicle shall we take home?', interactiveActionTr: 'Eve Dönelim!', funnyTwistTr: 'Sepetli bisikletin zili zırr-zırr diye neşeyle çaldı!' },
+      { speaker: 'Kirpi Pipo', boboMotion: 'joy_bounce', friendMotion: 'curious_lean', age34Tr: 'Fııış! Gökkuşağı balonumuz puf diye şişti!', age34En: 'Whoosh! Our rainbow balloon puffed right up!', age57Tr: 'Umi ve Pipo hasır sepete bindi; renkli sıcak hava balonu yavaşça limandan yükseldi.', age57En: 'Umi and Pipo stepped into the woven basket as the colorful balloon rose gently.', interactiveActionTr: 'Balonu Yükselt!', funnyTwistTr: 'Aşağıdaki yelkenli tekne oyuncak kadar minik göründü!' },
+      { speaker: 'Umi', boboMotion: 'curious_lean', friendMotion: 'joy_bounce', age34Tr: 'Bak Pipo, pamuk bulut tam yanımızda gülümsüyor!', age34En: 'Look Pipo, a fluffy cloud smiles right beside us!', age57Tr: 'Gökyüzünde süzülürken pervaneli masal uçağı ve mavi kuşlar onlara selam verdi.', age57En: 'Drifting through the breeze, the storybook plane and bluebirds waved hello.', interactiveActionTr: 'Buluta El Salla!', funnyTwistTr: 'Bulut gülümseyip sepete iki minik gökkuşağı damlası bıraktı!' },
+      { speaker: 'Kirpi Pipo', boboMotion: 'giggle_wiggle', friendMotion: 'clap_dance', age34Tr: 'Yukarıdan tüm kasabamız masal haritası gibi!', age34En: 'From up here our town looks like a storybook map!', age57Tr: 'Umi dürbünüyle hem ağaç evli parkı hem de güneşli çiftliği bulup Pipo’ya gösterdi.', age57En: 'With binoculars, Umi spotted the treehouse park and sunny farm below.', interactiveActionTr: 'Dürbünle Bak!', funnyTwistTr: 'Çayırda bekleyen Toto kocaman bir bez sallayıp "Hoş geldiniz!" dedi!' },
+      { speaker: 'Umi & Pipo', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Yumuşacık iniş yaptık! Gökyüzü harikaydı!', age34En: 'Soft landing! The sky was amazing!', age57Tr: 'Büyük gökyüzü gezisi tamamlandı. Şimdi hangi araçla eve dönelim?', age57En: 'Our sky adventure is complete. Which vehicle shall we take home?', interactiveActionTr: 'Eve Dönelim!', funnyTwistTr: 'Sepetli bisikletin zili zırr-zırr diye neşeyle çaldı!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Zilli Sepetli Bisiklet', replyTr: 'Zırr-zırr! Park yolundan neşeyle eve vardık!', replyEn: 'Ring-ring! Riding happily home through the park!' },
@@ -4567,15 +4567,15 @@ const GRAND_DISCOVERY_TALES_6 = Object.freeze([
     fileName: 'cover-sci-sunflower-seed.svg',
     titleTr: 'Minicik Tohumun Büyük Güneş Çiçeği',
     titleEn: 'The Tiny Seed’s Big Sunflower',
-    taglineTr: 'Bobo ile Toto bir tohumu sulayıp her gün büyümesini izledi!',
+    taglineTr: 'Umi ile Toto bir tohumu sulayıp her gün büyümesini izledi!',
     valueTr: 'Sabır & Bilim Merakı',
     stageType: 'greenhouse',
     coStarFriendId: 'toto',
     scenes: [
-      { speaker: 'Bobo', boboMotion: 'tool_action', friendMotion: 'curious_lean', age34Tr: 'Güneşli seradayız! Minik tohumu yumuşak toprağa ektik.', age34En: 'In the sunny greenhouse! We planted a tiny seed.', age57Tr: 'Bobo ve Toto cam serada saksıyı hazırlayıp tohumu bahçe süzgeciyle nazikçe suladı.', age57En: 'Inside the glass greenhouse, Bobo and Toto watered their tiny seed with care.', interactiveActionTr: 'Tohumu Sula!', funnyTwistTr: 'Su damlaları toprakta "Teşekkürler!" der gibi parladı!' },
-      { speaker: 'Kaplumbağa Toto', boboMotion: 'joy_bounce', friendMotion: 'joy_bounce', age34Tr: 'Bak Bobo! Topraktan yeşil bir filiz çıktı!', age34En: 'Look Bobo! A green sprout peeked from the soil!', age57Tr: 'Birkaç güneşli gün sonra iki taze yaprak uzayıp tomurcuk oluşturmaya başladı.', age57En: 'After sunny days, two fresh leaves stretched upward into a round flower bud.', interactiveActionTr: 'Güneş Işığı Ver!', funnyTwistTr: 'Filiz güneşe doğru dönüp hafifçe esnedi!' },
-      { speaker: 'Bobo', boboMotion: 'clap_dance', friendMotion: 'clap_dance', age34Tr: 'Yaşasın! Kocaman sarı Güneş Çiçeği açtı!', age34En: 'Hooray! A big golden Sunflower bloomed!', age57Tr: 'Tomurcuk altın yapraklarını açınca tüm sera güneş gibi aydınlandı; minik bir arı selam verdi.', age57En: 'Golden petals unfolded across the greenhouse and a friendly bee buzzed hello.', interactiveActionTr: 'Çiçeği Alkışla!', funnyTwistTr: 'Güneş çiçeğinin ortasında gülümseyen bir yüz belirdi!' },
-      { speaker: 'Bobo & Toto', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Sabırla bakınca minicik tohum kocaman çiçek olur!', age34En: 'With patience and care, tiny seeds bloom big!', age57Tr: 'Harika bir bahçe bilimcisiyiz! Şimdi keşif masasında hangi deneyi yapalım?', age57En: 'We are great garden scientists! Which experiment shall we try next?', interactiveActionTr: 'Yeni Deney Seç!', funnyTwistTr: 'Keşif defterine parlak bir çiçek rozeti eklendi!' },
+      { speaker: 'Umi', boboMotion: 'tool_action', friendMotion: 'curious_lean', age34Tr: 'Güneşli seradayız! Minik tohumu yumuşak toprağa ektik.', age34En: 'In the sunny greenhouse! We planted a tiny seed.', age57Tr: 'Umi ve Toto cam serada saksıyı hazırlayıp tohumu bahçe süzgeciyle nazikçe suladı.', age57En: 'Inside the glass greenhouse, Umi and Toto watered their tiny seed with care.', interactiveActionTr: 'Tohumu Sula!', funnyTwistTr: 'Su damlaları toprakta "Teşekkürler!" der gibi parladı!' },
+      { speaker: 'Kaplumbağa Toto', boboMotion: 'joy_bounce', friendMotion: 'joy_bounce', age34Tr: 'Bak Umi! Topraktan yeşil bir filiz çıktı!', age34En: 'Look Umi! A green sprout peeked from the soil!', age57Tr: 'Birkaç güneşli gün sonra iki taze yaprak uzayıp tomurcuk oluşturmaya başladı.', age57En: 'After sunny days, two fresh leaves stretched upward into a round flower bud.', interactiveActionTr: 'Güneş Işığı Ver!', funnyTwistTr: 'Filiz güneşe doğru dönüp hafifçe esnedi!' },
+      { speaker: 'Umi', boboMotion: 'clap_dance', friendMotion: 'clap_dance', age34Tr: 'Yaşasın! Kocaman sarı Güneş Çiçeği açtı!', age34En: 'Hooray! A big golden Sunflower bloomed!', age57Tr: 'Tomurcuk altın yapraklarını açınca tüm sera güneş gibi aydınlandı; minik bir arı selam verdi.', age57En: 'Golden petals unfolded across the greenhouse and a friendly bee buzzed hello.', interactiveActionTr: 'Çiçeği Alkışla!', funnyTwistTr: 'Güneş çiçeğinin ortasında gülümseyen bir yüz belirdi!' },
+      { speaker: 'Umi & Toto', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Sabırla bakınca minicik tohum kocaman çiçek olur!', age34En: 'With patience and care, tiny seeds bloom big!', age57Tr: 'Harika bir bahçe bilimcisiyiz! Şimdi keşif masasında hangi deneyi yapalım?', age57En: 'We are great garden scientists! Which experiment shall we try next?', interactiveActionTr: 'Yeni Deney Seç!', funnyTwistTr: 'Keşif defterine parlak bir çiçek rozeti eklendi!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Ahşap Terazide Kozalak Tartalım', replyTr: 'İki kefe tam dengede, süper gözlem!', replyEn: 'Both pans balanced perfectly—super observation!' },
@@ -4592,14 +4592,14 @@ const GRAND_DISCOVERY_TALES_6 = Object.freeze([
     stageType: 'science_bench',
     coStarFriendId: 'lulu',
     scenes: [
-      { speaker: 'Baykuş Lulu', boboMotion: 'curious_lean', friendMotion: 'joy_bounce', age34Tr: 'Keşif masasında parlayan üçgen cam prizma var!', age34En: 'A sparkling triangle prism sits on the discovery bench!', age57Tr: 'Bobo ve Baykuş Lulu pencereden giren güneş ışığını cam prizmaya tutmaya hazırlandı.', age57En: 'Bobo and Owl Lulu held the clear glass prism right in a beam of sunshine.', interactiveActionTr: 'Prizmaya Işık Tut!', funnyTwistTr: 'Duvarda bir anda yedi renkli pırıl pırıl bir gökkuşağı belirdi!' },
-      { speaker: 'Bobo', boboMotion: 'giggle_wiggle', friendMotion: 'clap_dance', age34Tr: 'Vay! Beyaz ışığın içinde bütün renkler saklıymış!', age34En: 'Whoa! Every rainbow color hides inside white sunlight!', age57Tr: 'Bobo prizmayı hafifçe çevirdikçe gökkuşağı masada kelebek gibi dans etmeye başladı.', age57En: 'As Bobo tilted the prism, the rainbow danced across the wooden desk like a butterfly.', interactiveActionTr: 'Gökkuşağını Dans Ettir!', funnyTwistTr: 'Mıknatıs da oyuna katılıp metal yıldızları tık-tık topladı!' },
-      { speaker: 'Baykuş Lulu', boboMotion: 'joy_bounce', friendMotion: 'joy_bounce', age34Tr: 'Bilim oyun gibi, her gün yeni bir sürpriz!', age34En: 'Science feels like a joyful game of surprises!', age57Tr: 'Bobo, Lulu, Pipo ve Toto keşif masasında hem terazi hem mıknatısla neşeli deneyler yaptı.', age57En: 'Bobo, Lulu, Pipo, and Toto tried balanced scales and magnets together with giggles.', interactiveActionTr: 'Mıknatısı Dene!', funnyTwistTr: 'Üç metal yıldız havada süzülüp mıknatısa gülümseyerek yapıştı!' },
-      { speaker: 'Bobo & Lulu', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Merak eden çocuk dünyayı neşeyle keşfeder!', age34En: 'A curious heart discovers the world with joy!', age57Tr: '30 paketlik büyük Bobo dünyasının en parlak kâşifi sensin! Kutlamayı nasıl yapalım?', age57En: 'You are the brightest explorer in Bobo’s world! How shall we celebrate?', interactiveActionTr: 'Büyük Şenlik!', funnyTwistTr: 'Tüm dostlar gökkuşağı ışığında alkış tuttu!' },
+      { speaker: 'Baykuş Lulu', boboMotion: 'curious_lean', friendMotion: 'joy_bounce', age34Tr: 'Keşif masasında parlayan üçgen cam prizma var!', age34En: 'A sparkling triangle prism sits on the discovery bench!', age57Tr: 'Umi ve Baykuş Lulu pencereden giren güneş ışığını cam prizmaya tutmaya hazırlandı.', age57En: 'Umi and Owl Lulu held the clear glass prism right in a beam of sunshine.', interactiveActionTr: 'Prizmaya Işık Tut!', funnyTwistTr: 'Duvarda bir anda yedi renkli pırıl pırıl bir gökkuşağı belirdi!' },
+      { speaker: 'Umi', boboMotion: 'giggle_wiggle', friendMotion: 'clap_dance', age34Tr: 'Vay! Beyaz ışığın içinde bütün renkler saklıymış!', age34En: 'Whoa! Every rainbow color hides inside white sunlight!', age57Tr: 'Umi prizmayı hafifçe çevirdikçe gökkuşağı masada kelebek gibi dans etmeye başladı.', age57En: 'As Umi tilted the prism, the rainbow danced across the wooden desk like a butterfly.', interactiveActionTr: 'Gökkuşağını Dans Ettir!', funnyTwistTr: 'Mıknatıs da oyuna katılıp metal yıldızları tık-tık topladı!' },
+      { speaker: 'Baykuş Lulu', boboMotion: 'joy_bounce', friendMotion: 'joy_bounce', age34Tr: 'Bilim oyun gibi, her gün yeni bir sürpriz!', age34En: 'Science feels like a joyful game of surprises!', age57Tr: 'Umi, Lulu, Pipo ve Toto keşif masasında hem terazi hem mıknatısla neşeli deneyler yaptı.', age57En: 'Umi, Lulu, Pipo, and Toto tried balanced scales and magnets together with giggles.', interactiveActionTr: 'Mıknatısı Dene!', funnyTwistTr: 'Üç metal yıldız havada süzülüp mıknatısa gülümseyerek yapıştı!' },
+      { speaker: 'Umi & Lulu', boboMotion: 'warm_hug', friendMotion: 'warm_hug', age34Tr: 'Merak eden çocuk dünyayı neşeyle keşfeder!', age34En: 'A curious heart discovers the world with joy!', age57Tr: '30 paketlik büyük Umi dünyasının en parlak kâşifi sensin! Kutlamayı nasıl yapalım?', age57En: 'You are the brightest explorer in Umi’s world! How shall we celebrate?', interactiveActionTr: 'Büyük Şenlik!', funnyTwistTr: 'Tüm dostlar gökkuşağı ışığında alkış tuttu!' },
     ],
     choices: [
       { id: 'c1', labelTr: 'Gökkuşağı Resmi Çizelim', replyTr: 'Prizmanın tüm renkleri tuvalde canlandı!', replyEn: 'Every prism color came alive on the canvas!' },
-      { id: 'c2', labelTr: 'Tüm Dostlarla Büyük Alkış', replyTr: 'Yaşasın! Bobo ve dostları seni ayakta alkışladı!', replyEn: 'Hooray! Bobo and all friends cheered for you!' },
+      { id: 'c2', labelTr: 'Tüm Dostlarla Büyük Alkış', replyTr: 'Yaşasın! Umi ve dostları seni ayakta alkışladı!', replyEn: 'Hooray! Umi and all friends cheered for you!' },
     ],
   },
 ]);
@@ -4802,7 +4802,7 @@ if (typeof window !== 'undefined') {
 (function(){'use strict';
 const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
 /**
- * Paket 31 — Bobo'nun Kış Harikalar Diyarı & Kardan Adam Atölyesi (16 SVG)
+ * Paket 31 — Umi'nin Kış Harikalar Diyarı & Kardan Adam Atölyesi (16 SVG)
  * Art Bible uyumlu: #3D322C yumuşak kontur, organik bezier eğriler, kâğıt dokusu filtresi.
  */
 
@@ -5395,7 +5395,7 @@ if (typeof window !== 'undefined') {
 (function(){'use strict';
 const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
 /**
- * Paket 32 — Bobo'nun Çayır Böcekleri & Kelebek Bahçesi (16 SVG)
+ * Paket 32 — Umi'nin Çayır Böcekleri & Kelebek Bahçesi (16 SVG)
  * Art Bible uyumlu: #3D322C yumuşak kontur, organik bezier eğriler, kâğıt dokusu filtresi.
  */
 
@@ -5975,7 +5975,7 @@ if (typeof window !== 'undefined') {
 (function(){'use strict';
 const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
 /**
- * Paket 33 — Bobo'nun Oyuncakçı Dükkânı, Masal Şatosu & 6 Yeni Hikâye (16 SVG)
+ * Paket 33 — Umi'nin Oyuncakçı Dükkânı, Masal Şatosu & 6 Yeni Hikâye (16 SVG)
  * 4 klasik oyuncak + 4 masal şatosu öğesi + 2 adet 16:9 sahne + 6 yeni 4-sahneli hikâye kapağı.
  */
 
@@ -6101,7 +6101,7 @@ const WONDERLAND_TALES_6 = [
     titleEn: 'The Snowman’s Smiling Carrot',
     theme: 'winter',
     accent: '#6FA9DC',
-    heroCue: 'Bobo, Pipo ve Yavru Penguen',
+    heroCue: 'Umi, Pipo ve Yavru Penguen',
     coverMotif: 'snowman',
     choices: [
       { id: 'scarf_warm', labelTr: 'Kırmızı Atkıyı Sar', rewardTr: 'Kardan adam sıcacık gülümsedi!' },
@@ -6110,9 +6110,9 @@ const WONDERLAND_TALES_6 = [
     scenes: [
       {
         title: 'Karlı Sabah',
-        age34: 'Pencereden bembeyaz kar yağıyor! Bobo hemen eldivenlerini giydi.',
-        age57: 'Sabah kasaba pamuk gibi karla kaplanmıştı. Bobo ve Pipo bahçede dev bir kardan adam yapmaya karar verdi.',
-        dialogue: 'Bobo: "Yuvarlayalım Pipo! Kocaman bir kartopu geliyor!"',
+        age34: 'Pencereden bembeyaz kar yağıyor! Umi hemen eldivenlerini giydi.',
+        age57: 'Sabah kasaba pamuk gibi karla kaplanmıştı. Umi ve Pipo bahçede dev bir kardan adam yapmaya karar verdi.',
+        dialogue: 'Umi: "Yuvarlayalım Pipo! Kocaman bir kartopu geliyor!"',
         actionHint: 'Kartopuna dokun ve büyüt',
       },
       {
@@ -6144,7 +6144,7 @@ const WONDERLAND_TALES_6 = [
     titleEn: 'Skating Under the Northern Lights',
     theme: 'winter',
     accent: '#86BFE0',
-    heroCue: 'Bobo, Toto ve Kar Baykuşu',
+    heroCue: 'Umi, Toto ve Kar Baykuşu',
     coverMotif: 'aurora',
     choices: [
       { id: 'slow_glide', labelTr: 'Yavaşça El Ele Kay', rewardTr: 'Buz üstünde yıldız izi çıktı!' },
@@ -6160,15 +6160,15 @@ const WONDERLAND_TALES_6 = [
       },
       {
         title: 'Toto’nun İlk Adımı',
-        age34: 'Toto paten giydi ama biraz çekindi. Bobo elini tuttu.',
-        age57: 'Kaplumbağa Toto buzda kaymaktan biraz çekiniyordu. Bobo gülümseyip kırmızı ahşap kızağı getirdi.',
-        dialogue: 'Bobo: "Önce kızakla ısınalım, sonra el ele kayarız Toto!"',
+        age34: 'Toto paten giydi ama biraz çekindi. Umi elini tuttu.',
+        age57: 'Kaplumbağa Toto buzda kaymaktan biraz çekiniyordu. Umi gülümseyip kırmızı ahşap kızağı getirdi.',
+        dialogue: 'Umi: "Önce kızakla ısınalım, sonra el ele kayarız Toto!"',
         actionHint: 'Kızağı yumuşakça it',
       },
       {
         title: 'Buzda Çiçek Deseni',
-        age34: 'Sııızz! Bobo ve Toto buzun üstünde büyük bir kalp çizdi.',
-        age57: 'Toto cesaretini toplayıp Bobo’nun elini tuttu; birlikte yavaşça dönerek buzda kocaman bir yıldız çizdiler.',
+        age34: 'Sııızz! Umi ve Toto buzun üstünde büyük bir kalp çizdi.',
+        age57: 'Toto cesaretini toplayıp Umi’nin elini tuttu; birlikte yavaşça dönerek buzda kocaman bir yıldız çizdiler.',
         dialogue: 'Toto: "Vay canına! Yavaşça denemek çok keyifliymiş!"',
         actionHint: 'Patenle yıldız çiz',
       },
@@ -6176,7 +6176,7 @@ const WONDERLAND_TALES_6 = [
         title: 'Yıldız Kurabiye Ödülü',
         age34: 'Herkes tarçınlı yıldız kurabiyesini paylaşıp gülümsedi.',
         age57: 'Paten keyfi bitince kar küresini sallayıp sıcacık tarçınlı kurabiyelerini paylaştılar.',
-        dialogue: 'Bobo: "Yeni bir şey denediğin için alkışlar Toto’ya!"',
+        dialogue: 'Umi: "Yeni bir şey denediğin için alkışlar Toto’ya!"',
         actionHint: 'Yıldız kurabiyeyi paylaş',
       },
     ],
@@ -6187,7 +6187,7 @@ const WONDERLAND_TALES_6 = [
     titleEn: 'Ladybug’s Lost Spots',
     theme: 'meadow',
     accent: '#E46A5D',
-    heroCue: 'Bobo, Pipo ve Uğur Böceği',
+    heroCue: 'Umi, Pipo ve Uğur Böceği',
     coverMotif: 'ladybug',
     choices: [
       { id: 'count_daisy', labelTr: 'Papatyada Ara', rewardTr: 'İki minik benek papatyada gülümsedi!' },
@@ -6204,15 +6204,15 @@ const WONDERLAND_TALES_6 = [
       {
         title: 'Papatya & Bal Arısı',
         age34: 'Bal arısı vızıldayıp geldi: "Çiçeklere birlikte bakalım!"',
-        age57: 'Çizgili Bal Arısı ve Bobo çiçeklerin arasına bakıp neşeyle saymaya başladılar.',
+        age57: 'Çizgili Bal Arısı ve Umi çiçeklerin arasına bakıp neşeyle saymaya başladılar.',
         dialogue: 'Bal Arısı: "Vızzz! Sırtındaki tüm benekler yerli yerinde!"',
         actionHint: 'Papatyayı salla',
       },
       {
         title: 'Çiğ Damlası Aynası',
         age34: 'Parlak su damlasına baktılar! Bütün benekler parlıyordu.',
-        age57: 'Bobo parlak bir çiğ damlasını ayna gibi tutunca uğur böceği tüm sevimli beneklerini görüp kıkırdadı.',
-        dialogue: 'Bobo: "Bak! Hiçbiri kaybolmamış, hepsi ışıl ışıl!"',
+        age57: 'Umi parlak bir çiğ damlasını ayna gibi tutunca uğur böceği tüm sevimli beneklerini görüp kıkırdadı.',
+        dialogue: 'Umi: "Bak! Hiçbiri kaybolmamış, hepsi ışıl ışıl!"',
         actionHint: 'Çiğ damlasına dokun',
       },
       {
@@ -6230,7 +6230,7 @@ const WONDERLAND_TALES_6 = [
     titleEn: 'The Firefly Lantern Parade',
     theme: 'meadow',
     accent: '#78B979',
-    heroCue: 'Bobo, Lulu ve Altın Ateşböceği',
+    heroCue: 'Umi, Lulu ve Altın Ateşböceği',
     coverMotif: 'firefly',
     choices: [
       { id: 'butterfly_dance', labelTr: 'Kelebekle Süzül', rewardTr: 'Kelebekler ışıklı halkalar çizdi!' },
@@ -6253,9 +6253,9 @@ const WONDERLAND_TALES_6 = [
       },
       {
         title: 'Gözlemle ve Özgür Bırak',
-        age34: 'Bobo büyüteçle kelebeğe baktı, sonra ona el salladı!',
-        age57: 'Bobo gözlem kavanozunu açıp ateşböceğine yakından hayranlıkla baktıktan sonra gökyüzüne uğurladı.',
-        dialogue: 'Bobo: "Doğadaki tüm dostlar özgür olunca en mutlu!"',
+        age34: 'Umi büyüteçle kelebeğe baktı, sonra ona el salladı!',
+        age57: 'Umi gözlem kavanozunu açıp ateşböceğine yakından hayranlıkla baktıktan sonra gökyüzüne uğurladı.',
+        dialogue: 'Umi: "Doğadaki tüm dostlar özgür olunca en mutlu!"',
         actionHint: 'Kavanoz kapağını aç',
       },
       {
@@ -6273,7 +6273,7 @@ const WONDERLAND_TALES_6 = [
     titleEn: 'The Music Box in the Toyshop',
     theme: 'toyshop',
     accent: '#C98E62',
-    heroCue: 'Bobo, Pipo ve Peluş Ayı',
+    heroCue: 'Umi, Pipo ve Peluş Ayı',
     coverMotif: 'toyshop',
     choices: [
       { id: 'spin_top', labelTr: 'Renkli Topacı Çevir', rewardTr: 'Topaç gökkuşağı halkası çizdi!' },
@@ -6283,8 +6283,8 @@ const WONDERLAND_TALES_6 = [
       {
         title: 'Sıcak Vitrin',
         age34: 'Oyuncakçı dükkânında ahşap at, topaç ve yumuşak ayı var!',
-        age57: 'Kasabanın en sıcak ışıklı ahşap oyuncakçısında Bobo ve Pipo kurmalı müzik kutusunu keşfetti.',
-        dialogue: 'Bobo: "Bak Pipo! Anahtarı çevirince ne çalacak acaba?"',
+        age57: 'Kasabanın en sıcak ışıklı ahşap oyuncakçısında Umi ve Pipo kurmalı müzik kutusunu keşfetti.',
+        dialogue: 'Umi: "Bak Pipo! Anahtarı çevirince ne çalacak acaba?"',
         actionHint: 'Müzik kutusunu kur',
       },
       {
@@ -6296,9 +6296,9 @@ const WONDERLAND_TALES_6 = [
       },
       {
         title: 'Paylaşma Sırası',
-        age34: 'Bobo peluş ayıyı Toto’ya verdi, sonra sırayla oynadılar.',
-        age57: 'Herkes aynı anda peluş ayıya sarılmak isteyince Bobo neşeli bir "sıra bende, sıra sende" oyunu başlattı.',
-        dialogue: 'Bobo: "Paylaşınca oyuncaklar iki kat eğlenceli oluyor!"',
+        age34: 'Umi peluş ayıyı Toto’ya verdi, sonra sırayla oynadılar.',
+        age57: 'Herkes aynı anda peluş ayıya sarılmak isteyince Umi neşeli bir "sıra bende, sıra sende" oyunu başlattı.',
+        dialogue: 'Umi: "Paylaşınca oyuncaklar iki kat eğlenceli oluyor!"',
         actionHint: 'Peluş ayıya sarıl',
       },
       {
@@ -6316,7 +6316,7 @@ const WONDERLAND_TALES_6 = [
     titleEn: 'The Bubble-Blowing Friendly Dragon',
     theme: 'castle',
     accent: '#9D88D6',
-    heroCue: 'Bobo, Lulu ve Minik Ejderha',
+    heroCue: 'Umi, Lulu ve Minik Ejderha',
     coverMotif: 'dragon',
     choices: [
       { id: 'wear_crown', labelTr: 'Yıldızlı Tacı Tak', rewardTr: 'Avluda yıldız köpükleri uçtu!' },
@@ -6326,7 +6326,7 @@ const WONDERLAND_TALES_6 = [
       {
         title: 'Bulutlu Şato Kapısı',
         age34: 'Pastel renkli masal şatosunda yeşil, sevimli bir ejderha yaşıyor!',
-        age57: 'Bulutların üstündeki masal şatosuna gelen Bobo ve dostları, utangaç ama çok tatlı yeşil ejderhayla tanıştı.',
+        age57: 'Bulutların üstündeki masal şatosuna gelen Umi ve dostları, utangaç ama çok tatlı yeşil ejderhayla tanıştı.',
         dialogue: 'Ejderha: "Merhaba! Ben ateş değil, sabun köpüğü üflüyorum!"',
         actionHint: 'Dost ejderhaya el salla',
       },
@@ -6339,8 +6339,8 @@ const WONDERLAND_TALES_6 = [
       },
       {
         title: 'İyilik Pelerini & Taç',
-        age34: 'Bobo kâğıt tacını ejderhayla paylaştı. Ejderha çok sevindi!',
-        age57: 'Bobo kendi yaptığı yıldızlı kâğıt tacı ve bulut pelerinini paylaşarak ejderhayı şatonun "Neşe Şövalyesi" ilan etti.',
+        age34: 'Umi kâğıt tacını ejderhayla paylaştı. Ejderha çok sevindi!',
+        age57: 'Umi kendi yaptığı yıldızlı kâğıt tacı ve bulut pelerinini paylaşarak ejderhayı şatonun "Neşe Şövalyesi" ilan etti.',
         dialogue: 'Ejderha: "Farklı olmak meğer ne kadar güzelmiş!"',
         actionHint: 'Yıldızlı tacı tak',
       },
@@ -6348,7 +6348,7 @@ const WONDERLAND_TALES_6 = [
         title: 'Dilek Feneri Akşamı',
         age34: 'Sıcak dilek feneri gökyüzüne yükseldi. Herkes mutlu uyudu!',
         age57: 'Masal şatosunun avlusundan yükselen dilek fenerleri tüm kasabaya sevgi ve huzur ışığı gönderdi.',
-        dialogue: 'Bobo: "Hayal kurdukça her yer bir masal şatosu!"',
+        dialogue: 'Umi: "Hayal kurdukça her yer bir masal şatosu!"',
         actionHint: 'Dilek fenerini göğe bırak',
       },
     ],
@@ -6739,7 +6739,7 @@ if (typeof window !== 'undefined') {
 (function(){'use strict';
 const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
 /**
- * Paket 34 — Bobo'nun Güneşli Plajı & Kumdan Kale Atölyesi (16 SVG)
+ * Paket 34 — Umi'nin Güneşli Plajı & Kumdan Kale Atölyesi (16 SVG)
  * Art Bible uyumlu: #3D322C yumuşak kontur, organik bezier eğriler, kâğıt dokusu filtresi.
  */
 
@@ -7219,7 +7219,7 @@ if (typeof window !== 'undefined') {
 (function(){'use strict';
 const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
 /**
- * Paket 35 — Bobo'nun Renkli Sirki & Neşeli Lunaparkı (16 SVG)
+ * Paket 35 — Umi'nin Renkli Sirki & Neşeli Lunaparkı (16 SVG)
  * Art Bible uyumlu: #3D322C yumuşak kontur, organik bezier eğriler, kâğıt dokusu filtresi.
  */
 
@@ -7712,7 +7712,7 @@ if (typeof window !== 'undefined') {
 (function(){'use strict';
 const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
 /**
- * Paket 36 — Bobo'nun Kütüphane Ağaç Evi, Dünya Kültürleri & 6 Yeni Hikâye (16 SVG)
+ * Paket 36 — Umi'nin Kütüphane Ağaç Evi, Dünya Kültürleri & 6 Yeni Hikâye (16 SVG)
  * 4 kütüphane öğesi + 4 dünya dostluk öğesi + 2 adet 16:9 sahne + 6 yeni 4-sahneli hikâye kapağı.
  */
 
@@ -7832,7 +7832,7 @@ const FESTIVAL_WORLD_TALES_6 = [
     titleEn: 'The Sandcastle’s Crab Guest',
     theme: 'beach',
     accent: '#F29B59',
-    heroCue: 'Bobo, Pipo ve Pembe Yengeç',
+    heroCue: 'Umi, Pipo ve Pembe Yengeç',
     coverMotif: 'sandcastle',
     choices: [
       { id: 'build_bridge', labelTr: 'Ahşap Köprü Kur', rewardTr: 'Yengeç köprüden neşeyle geçti!' },
@@ -7841,9 +7841,9 @@ const FESTIVAL_WORLD_TALES_6 = [
     scenes: [
       {
         title: 'Altın Kumlar',
-        age34: 'Bobo sarı kovasıyla kumu doldurdu. Kocaman bir kale yapıyor!',
-        age57: 'Güneşli kum koyunda Bobo ve Pipo kova ile küreklerini alıp en güzel kumdan kaleyi kurmaya başladı.',
-        dialogue: 'Bobo: "İşte orta kule! Üstüne de kırmızı bayrağımızı dikelim!"',
+        age34: 'Umi sarı kovasıyla kumu doldurdu. Kocaman bir kale yapıyor!',
+        age57: 'Güneşli kum koyunda Umi ve Pipo kova ile küreklerini alıp en güzel kumdan kaleyi kurmaya başladı.',
+        dialogue: 'Umi: "İşte orta kule! Üstüne de kırmızı bayrağımızı dikelim!"',
         actionHint: 'Bayrağı kulenin tepesine dik',
       },
       {
@@ -7863,7 +7863,7 @@ const FESTIVAL_WORLD_TALES_6 = [
       {
         title: 'Dalgalara Hoşça Kal',
         age34: 'Gün batımında plajı temiz bıraktılar, denize el salladılar.',
-        age57: 'Gün batımı feneri yanarken Bobo ve dostları kova küreklerini toplayıp plajı tertemiz bırakarak eve döndü.',
+        age57: 'Gün batımı feneri yanarken Umi ve dostları kova küreklerini toplayıp plajı tertemiz bırakarak eve döndü.',
         dialogue: 'Pipo: "Temiz plaj, tüm deniz dostları için mutlu bir ev!"',
         actionHint: 'Karpuz dilimini paylaş',
       },
@@ -7875,7 +7875,7 @@ const FESTIVAL_WORLD_TALES_6 = [
     titleEn: 'The Seagull and the Bouncing Beach Ball',
     theme: 'beach',
     accent: '#6FA9DC',
-    heroCue: 'Bobo, Toto ve Neşeli Martı',
+    heroCue: 'Umi, Toto ve Neşeli Martı',
     coverMotif: 'beachball',
     choices: [
       { id: 'shade_water', labelTr: 'Şemsiye Altında Su İç', rewardTr: 'Herkes serinledi ve enerjisi doldu!' },
@@ -7885,22 +7885,22 @@ const FESTIVAL_WORLD_TALES_6 = [
       {
         title: 'Rüzgârlı Top',
         age34: 'Çizgili plaj topu zıpladı, rüzgârla kumda yuvarlandı!',
-        age57: 'Bobo ve Toto paslaşırken neşeli bir yaz rüzgârı çizgili plaj topunu kıyıya doğru yuvarladı.',
+        age57: 'Umi ve Toto paslaşırken neşeli bir yaz rüzgârı çizgili plaj topunu kıyıya doğru yuvarladı.',
         dialogue: 'Toto: "Hop! Topumuz maceraya çıktı, yakalayalım!"',
         actionHint: 'Plaj topuna dokun ve zıplat',
       },
       {
         title: 'Martının Yardımı',
         age34: 'Şapkalı martı geldi, topu yumuşacık geri itti!',
-        age57: 'Denizci şapkalı Neşeli Martı süzülerek kondu ve topu gagasıyla nazikçe Bobo’nun önüne yuvarladı.',
+        age57: 'Denizci şapkalı Neşeli Martı süzülerek kondu ve topu gagasıyla nazikçe Umi’nin önüne yuvarladı.',
         dialogue: 'Martı: "Viiik! İşte topunuz geldi, birlikte oynayalım mı?"',
         actionHint: 'Martıya teşekkür et',
       },
       {
         title: 'Gölge Molası',
         age34: 'Güneş sıcacık! Şemsiyenin altında serin su içtiler.',
-        age57: 'Çok koşunca Bobo çizgili plaj şemsiyesinin altında serinleme molası verip güneş kremi ve su hatırlatması yaptı.',
-        dialogue: 'Bobo: "Gölge ve su bizi oyun boyunca zinde tutar!"',
+        age57: 'Çok koşunca Umi çizgili plaj şemsiyesinin altında serinleme molası verip güneş kremi ve su hatırlatması yaptı.',
+        dialogue: 'Umi: "Gölge ve su bizi oyun boyunca zinde tutar!"',
         actionHint: 'Plaj şemsiyesini aç',
       },
       {
@@ -7918,7 +7918,7 @@ const FESTIVAL_WORLD_TALES_6 = [
     titleEn: 'Town View from the Ferris Wheel',
     theme: 'carnival',
     accent: '#EC8BA4',
-    heroCue: 'Bobo, Lulu ve Ayıcık',
+    heroCue: 'Umi, Lulu ve Ayıcık',
     coverMotif: 'ferris',
     choices: [
       { id: 'wave_town', labelTr: 'Yukarıdan Kasabaya El Salla', rewardTr: 'Aşağıdaki herkes geri el salladı!' },
@@ -7927,23 +7927,23 @@ const FESTIVAL_WORLD_TALES_6 = [
     scenes: [
       {
         title: 'Altın Bilet',
-        age34: 'Lunapark açıldı! Bobo altın biletini gösterip içeri girdi.',
-        age57: 'Renkli bayrakların dalgalandığı pastel lunaparkta Bobo ve Lulu altın şenlik biletleriyle ilk durağa geldi.',
-        dialogue: 'Bobo: "Bak Lulu! Dönme dolabın kabinleri şeker gibi renkli!"',
+        age34: 'Lunapark açıldı! Umi altın biletini gösterip içeri girdi.',
+        age57: 'Renkli bayrakların dalgalandığı pastel lunaparkta Umi ve Lulu altın şenlik biletleriyle ilk durağa geldi.',
+        dialogue: 'Umi: "Bak Lulu! Dönme dolabın kabinleri şeker gibi renkli!"',
         actionHint: 'Altın bileti göster',
       },
       {
         title: 'Yavaşça Gökyüzüne',
         age34: 'Kabin yavaşça yükseldi. Bütün ağaçlar minik görünüyor!',
-        age57: 'Kabin nazikçe yukarı çıkarken Lulu biraz heyecanlandı ama Bobo ile derin nefes alınca manzaraya hayran kaldı.',
+        age57: 'Kabin nazikçe yukarı çıkarken Lulu biraz heyecanlandı ama Umi ile derin nefes alınca manzaraya hayran kaldı.',
         dialogue: 'Lulu: "Vay canına! İyilik Ağacı ve kasaba buradan harika görünüyor!"',
         actionHint: 'Dönme dolabı çevir',
       },
       {
         title: 'Halka Oyunu & Patlamış Mısır',
-        age34: 'Bobo renkli halkayı attı! Patlamış mısırlar pat pat açıldı.',
+        age34: 'Umi renkli halkayı attı! Patlamış mısırlar pat pat açıldı.',
         age57: 'Aşağı inince halka atma oyununda birbirlerini alkışladılar ve patlamış mısır arabasından sıcacık mısır paylaştılar.',
-        dialogue: 'Bobo: "Önemli olan hep birlikte kahkaha atmak!"',
+        dialogue: 'Umi: "Önemli olan hep birlikte kahkaha atmak!"',
         actionHint: 'Renkli halkayı fırlat',
       },
       {
@@ -7961,7 +7961,7 @@ const FESTIVAL_WORLD_TALES_6 = [
     titleEn: 'The Unicycle Bear’s Joy Show',
     theme: 'carnival',
     accent: '#E86F5C',
-    heroCue: 'Bobo, Pipo ve Bisikletli Ayıcık',
+    heroCue: 'Umi, Pipo ve Bisikletli Ayıcık',
     coverMotif: 'circus',
     choices: [
       { id: 'clap_rhythm', labelTr: 'Alkışla Ritim Tut', rewardTr: 'Ayıcık üç topu havada yakaladı!' },
@@ -7993,7 +7993,7 @@ const FESTIVAL_WORLD_TALES_6 = [
         title: 'Pamuk Şeker & Fırıldak',
         age34: 'Sürpriz konfeti kutusu açıldı, herkes neşeyle dans etti!',
         age57: 'Gösteri bitince sürpriz konfeti kutusundan yıldızlar uçuştu; herkes altın neşe kurdelesini taktı.',
-        dialogue: 'Bobo: "Pes etmemek en büyük süper güç!"',
+        dialogue: 'Umi: "Pes etmemek en büyük süper güç!"',
         actionHint: 'Konfeti kutusunu aç',
       },
     ],
@@ -8004,7 +8004,7 @@ const FESTIVAL_WORLD_TALES_6 = [
     titleEn: 'The Magic Pop-Up Book in the Treehouse',
     theme: 'library',
     accent: '#78B979',
-    heroCue: 'Bobo, Pipo, Lulu ve Toto',
+    heroCue: 'Umi, Pipo, Lulu ve Toto',
     coverMotif: 'library',
     choices: [
       { id: 'turn_page', labelTr: 'Yeni Sayfayı Çevir', rewardTr: 'Kitaptan yıldızlı bir orman açıldı!' },
@@ -8013,9 +8013,9 @@ const FESTIVAL_WORLD_TALES_6 = [
     scenes: [
       {
         title: 'Yapraklı Ağaç Ev',
-        age34: 'Bobo pofuduk pembe mindere oturdu. Elinde büyük bir kitap var!',
+        age34: 'Umi pofuduk pembe mindere oturdu. Elinde büyük bir kitap var!',
         age57: 'Yeşil yaprakların arasındaki ağaç ev kütüphanesinde dört dost yağmurlu bir öğleden sonra bir araya geldi.',
-        dialogue: 'Bobo: "Bugün açılır masal kitabımızı birlikte okuyalım mı?"',
+        dialogue: 'Umi: "Bugün açılır masal kitabımızı birlikte okuyalım mı?"',
         actionHint: 'Okuma minderine otur',
       },
       {
@@ -8036,7 +8036,7 @@ const FESTIVAL_WORLD_TALES_6 = [
         title: 'Kitaplara Sevgi',
         age34: 'Kitabı dikkatlice kapatıp rafa koydular. Yarın yine okuyacaklar!',
         age57: 'Masal bitince açılır kitabı nazikçe kapatıp ağaç evin ahşap rafına yerleştirdiler ve birbirlerine sarıldılar.',
-        dialogue: 'Bobo: "Okumak hayal gücümüzü kanatlandırır!"',
+        dialogue: 'Umi: "Okumak hayal gücümüzü kanatlandırır!"',
         actionHint: 'Kitabı rafa yerleştir',
       },
     ],
@@ -8047,7 +8047,7 @@ const FESTIVAL_WORLD_TALES_6 = [
     titleEn: 'The Friendship Festival Around the Globe',
     theme: 'world',
     accent: '#9D88D6',
-    heroCue: 'Bobo ve Dünya Dostları',
+    heroCue: 'Umi ve Dünya Dostları',
     coverMotif: 'world',
     choices: [
       { id: 'shake_maraca', labelTr: 'Renkli Marakayı Salla', rewardTr: 'Meydanda neşeli dans ritmi başladı!' },
@@ -8056,9 +8056,9 @@ const FESTIVAL_WORLD_TALES_6 = [
     scenes: [
       {
         title: 'Dönen Yerküre',
-        age34: 'Bobo renkli yerküreyi çevirdi! Dünyada pek çok güzel ülke var!',
-        age57: 'Ağaç evde dönen renkli yerküreye bakan Bobo, dünyanın dört bir yanındaki çocukların oyunlarını merak etti.',
-        dialogue: 'Bobo: "Merhaba, Hello, Konnichiwa, Hola! Ne çok güzel selam var!"',
+        age34: 'Umi renkli yerküreyi çevirdi! Dünyada pek çok güzel ülke var!',
+        age57: 'Ağaç evde dönen renkli yerküreye bakan Umi, dünyanın dört bir yanındaki çocukların oyunlarını merak etti.',
+        dialogue: 'Umi: "Merhaba, Hello, Konnichiwa, Hola! Ne çok güzel selam var!"',
         actionHint: 'Renkli yerküreyi döndür',
       },
       {
@@ -8079,7 +8079,7 @@ const FESTIVAL_WORLD_TALES_6 = [
         title: 'El Ele Dünya Şarkısı',
         age34: 'Bütün çocuklar gökyüzünün altında el ele şarkı söyledi!',
         age57: 'Gün batımında fenerlerin ışığında tüm dostlar el ele tutuşup barış, sevgi ve arkadaşlık şarkısı söyledi.',
-        dialogue: 'Bobo: "Dünya hep birlikte paylaştıkça daha güzel!"',
+        dialogue: 'Umi: "Dünya hep birlikte paylaştıkça daha güzel!"',
         actionHint: 'Dostluk fenerini parlat',
       },
     ],
@@ -8416,7 +8416,7 @@ if (typeof window !== 'undefined') {
 const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
 /**
  * Boya · Duy · Söyle — Studio Drop Paket 37
- * Bobo'nun Sıcak Fırını & Masal Pastanesi (16 SVG)
+ * Umi'nin Sıcak Fırını & Masal Pastanesi (16 SVG)
  * Modern Avrupa çocuk kitabı estetiği · #3D322C kontur · Calm Tech pastel palet
  */
 
@@ -8605,8 +8605,8 @@ const BAKERY_EXTRAS_2 = [
 const BAKERY_SCENES_2 = [
   {
     id: 'warm_morning_bakery',
-    tr: 'Bobo’nun Sabah Fırını',
-    en: 'Bobo Warm Morning Bakery',
+    tr: 'Umi’nin Sabah Fırını',
+    en: 'Umi Warm Morning Bakery',
     mood: 'Sabah Güneşi & Taş Fırın',
     svgFile: 'bakery-scene-warm-morning-bakery.svg',
   },
@@ -8995,7 +8995,7 @@ if (typeof window !== 'undefined') {
 const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
 /**
  * Boya · Duy · Söyle — Studio Drop Paket 38
- * Bobo'nun Güneşli Spor & Hareket Olimpiyatları (16 SVG)
+ * Umi'nin Güneşli Spor & Hareket Olimpiyatları (16 SVG)
  * Modern Avrupa çocuk kitabı estetiği · #3D322C kontur · Calm Tech pastel palet
  */
 
@@ -9519,7 +9519,7 @@ if (typeof window !== 'undefined') {
 const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
 /**
  * Boya · Duy · Söyle — Studio Drop Paket 39
- * Bobo'nun El Sanatları, Origami Atölyesi & 6 Yeni Hikâye (16 SVG)
+ * Umi'nin El Sanatları, Origami Atölyesi & 6 Yeni Hikâye (16 SVG)
  * Modern Avrupa çocuk kitabı estetiği · #3D322C kontur · Calm Tech pastel palet
  */
 
@@ -9675,19 +9675,19 @@ const MAKER_PLAY_TALES_6 = [
     id: 'tale_warm_simit_morning',
     packTheme: 'bakery',
     themeLabel: 'Sıcak Fırın',
-    tr: 'Bobo ve Susamlı Simit Sabahı',
-    en: 'Bobo and the Warm Simit Morning',
+    tr: 'Umi ve Susamlı Simit Sabahı',
+    en: 'Umi and the Warm Simit Morning',
     coverFile: 'story-cover-warm-simit-morning.svg',
     accent: '#E3A45B',
     summary: {
-      age34: 'Bobo sabah erkenden fırını açtı ve sıcacık simitler pişirdi.',
-      age57: 'Sabah güneşi kasabayı ısıtırken Bobo çıtır susamlı simitlerin sırrını arkadaşlarıyla paylaştı.',
+      age34: 'Umi sabah erkenden fırını açtı ve sıcacık simitler pişirdi.',
+      age57: 'Sabah güneşi kasabayı ısıtırken Umi çıtır susamlı simitlerin sırrını arkadaşlarıyla paylaştı.',
     },
     scenes: [
       {
         title: 'Sıcak Taş Fırın Uyanıyor',
-        text34: 'Fırından mis gibi ekmek kokusu yayıldı. Bobo önlüğünü giydi.',
-        text57: 'Bobo un eleğini salladı; kar taneleri gibi düşen unlarla yumuşacık hamur yoğurdu.',
+        text34: 'Fırından mis gibi ekmek kokusu yayıldı. Umi önlüğünü giydi.',
+        text57: 'Umi un eleğini salladı; kar taneleri gibi düşen unlarla yumuşacık hamur yoğurdu.',
         choices: [
           { label: 'Susam serpelim', feedback: 'Harika! Çıtır susamlar halka hamuru altın gibi süsledi.' },
           { label: 'Fırın eldiveni giyelim', feedback: 'Çok akıllıca! Önce minik ellerimizi güvenle koruduk.' },
@@ -9696,7 +9696,7 @@ const MAKER_PLAY_TALES_6 = [
       {
         title: 'Altın Halka Simitler',
         text34: 'Merdane yuvarlandı, hamur kocaman bir halka oldu.',
-        text57: 'Bobo ve Pırıl iki hamur şeridini örgü gibi sarıp sabırla fırın küreğine dizdi.',
+        text57: 'Umi ve Pırıl iki hamur şeridini örgü gibi sarıp sabırla fırın küreğine dizdi.',
         choices: [
           { label: 'Büyük simit yapalım', feedback: 'Kocaman paylaşmalık bir sabah simidi hazırlandı!' },
           { label: 'Minik simitler yapalım', feedback: 'Her arkadaşa tam eline göre minik simitler çıktı!' },
@@ -9705,7 +9705,7 @@ const MAKER_PLAY_TALES_6 = [
       {
         title: 'Çın Çın Fırın Zili',
         text34: 'Çın çın! Simitler çıtır çıtır pişti, sıcacık buhar çıktı.',
-        text57: 'Fırın zili neşeyle çaldı; Bobo fırın küreğiyle altın rengi simitleri tezgâha indirdi.',
+        text57: 'Fırın zili neşeyle çaldı; Umi fırın küreğiyle altın rengi simitleri tezgâha indirdi.',
         choices: [
           { label: 'Biraz soğumasını bekleyelim', feedback: 'Sabırlı bekleyiş! Ilık simitler şimdi güvenle yenebilir.' },
           { label: 'Süt sürahisini hazırlayalım', feedback: 'Sıcacık süt ve çıtır simit harika bir sabah ikilisi!' },
@@ -9714,10 +9714,10 @@ const MAKER_PLAY_TALES_6 = [
       {
         title: 'Komşularla Kahvaltı Şöleni',
         text34: 'Tüm dostlar terasta toplandı, simitlerini bölüşüp gülümsedi.',
-        text57: 'Paylaşılan her lokma masal kasabasını biraz daha ısıttı; Bobo neşeyle el salladı.',
+        text57: 'Paylaşılan her lokma masal kasabasını biraz daha ısıttı; Umi neşeyle el salladı.',
         choices: [
           { label: 'Kuşlara kırıntı bırakalım', feedback: 'Minik serçeler cıvıldayarak teşekkür etti!' },
-          { label: 'Yarın için tarif yazalım', feedback: 'Bobo tarif defterine gülümseyen bir simit çizdi!' },
+          { label: 'Yarın için tarif yazalım', feedback: 'Umi tarif defterine gülümseyen bir simit çizdi!' },
         ],
       },
     ],
@@ -9731,14 +9731,14 @@ const MAKER_PLAY_TALES_6 = [
     coverFile: 'story-cover-berry-cupcake-box.svg',
     accent: '#F09BA8',
     summary: {
-      age34: 'Bobo arkadaşı için pembe kremalı çilekli kapkek hazırladı.',
-      age57: 'Pastane terasında kurdeleli bir hediye kutusu hazırlayan Bobo, özenli süslemenin mutluluğunu keşfetti.',
+      age34: 'Umi arkadaşı için pembe kremalı çilekli kapkek hazırladı.',
+      age57: 'Pastane terasında kurdeleli bir hediye kutusu hazırlayan Umi, özenli süslemenin mutluluğunu keşfetti.',
     },
     scenes: [
       {
         title: 'Köpük Köpük Krema',
         text34: 'Çırpıcı tel döndü, kâsede pembe bulut gibi krema oldu.',
-        text57: 'Bobo çilek püresini kremaya ekledi ve ritmik hareketlerle yumuşacık bir köpük çırptı.',
+        text57: 'Umi çilek püresini kremaya ekledi ve ritmik hareketlerle yumuşacık bir köpük çırptı.',
         choices: [
           { label: 'Yavaşça karıştıralım', feedback: 'Pürüzsüz ve ipek gibi pembe bir krema oldu!' },
           { label: 'Çilek koklayalım', feedback: 'Mmm! Yaz bahçesi gibi mis kokuyor.' },
@@ -9747,7 +9747,7 @@ const MAKER_PLAY_TALES_6 = [
       {
         title: 'Yıldız Krema Süslemesi',
         text34: 'Krema torbasından pembe yıldızlar kapkekin üstüne kondu.',
-        text57: 'Bobo krema torbasını nazikçe sıktı, her kapkekin tepesine spiral bir taç kondurdu.',
+        text57: 'Umi krema torbasını nazikçe sıktı, her kapkekin tepesine spiral bir taç kondurdu.',
         choices: [
           { label: 'Üstüne çilek koyalım', feedback: 'Kırmızı minik çilek kapkeke taç gibi yakıştı!' },
           { label: 'Renkli şeker serpelim', feedback: 'Minik pastel tanecikler gökkuşağı gibi parladı!' },
@@ -9756,7 +9756,7 @@ const MAKER_PLAY_TALES_6 = [
       {
         title: 'Kurdeleli Hediye Kutusu',
         text34: 'Kapkekler pembe kutuya yerleşti, üstüne fiyonk bağlandı.',
-        text57: 'Bobo pasta kutusunu dikkatlice kapattı ve kurdeleyi kelebek kanadı gibi bağladı.',
+        text57: 'Umi pasta kutusunu dikkatlice kapattı ve kurdeleyi kelebek kanadı gibi bağladı.',
         choices: [
           { label: 'Kalp çizili kart ekleyelim', feedback: 'Kendi çizdiğin kart hediyeyi çok daha özel yaptı!' },
           { label: 'Kutuyu iki elle taşıyalım', feedback: 'Dengeli ve özenli adımlarla tek bir krema bile bozulmadı.' },
@@ -9764,7 +9764,7 @@ const MAKER_PLAY_TALES_6 = [
       },
       {
         title: 'Bahçede Tatlı Teşekkür',
-        text34: 'Arkadaşı kutuyu açınca çok sevindi ve Bobo’ya sarıldı.',
+        text34: 'Arkadaşı kutuyu açınca çok sevindi ve Umi’ye sarıldı.',
         text57: 'Terastaki çiçeklerin arasında kapkekler paylaşıldı; emek verip hediye etmenin neşesi kalpleri doldurdu.',
         choices: [
           { label: 'Birlikte çay-süt içelim', feedback: 'Sıcak süt eşliğinde neşeli sohbet başladı!' },
@@ -9782,14 +9782,14 @@ const MAKER_PLAY_TALES_6 = [
     coverFile: 'story-cover-friendship-cup.svg',
     accent: '#82B98C',
     summary: {
-      age34: 'Bobo ve arkadaşları çim sahada paslaştı, herkes birlikte kazandı.',
-      age57: 'Güneşli çim sahadaki dostluk maçında Bobo, gol atmaktan daha güzel olanın takımca paslaşmak olduğunu gördü.',
+      age34: 'Umi ve arkadaşları çim sahada paslaştı, herkes birlikte kazandı.',
+      age57: 'Güneşli çim sahadaki dostluk maçında Umi, gol atmaktan daha güzel olanın takımca paslaşmak olduğunu gördü.',
     },
     scenes: [
       {
         title: 'Isınma ve Esneme',
         text34: 'Oyun başlamadan kollar yukarı uzandı, bacaklar esnedi.',
-        text57: 'Bobo düdüğü çalmadan önce tüm arkadaşlarına kedi-kuş esnemesi yaptırdı.',
+        text57: 'Umi düdüğü çalmadan önce tüm arkadaşlarına kedi-kuş esnemesi yaptırdı.',
         choices: [
           { label: 'Güneş şapkamızı takalım', feedback: 'Süper! Güneşli sahada gözlerimiz çok rahat.' },
           { label: 'Su mataramızı yanımıza alalım', feedback: 'Oyun molasında serin suyumuz hazır olacak!' },
@@ -9797,8 +9797,8 @@ const MAKER_PLAY_TALES_6 = [
       },
       {
         title: 'Paslaşan Takım',
-        text34: 'Top bir Bobo’da, bir Pırıl’da! Herkes topa dokunup güldü.',
-        text57: 'Bobo kaleye yakınken topu bekleyen küçük dostunu gördü ve ona yumuşak bir pas uzattı.',
+        text34: 'Top bir Umi’de, bir Pırıl’da! Herkes topa dokunup güldü.',
+        text57: 'Umi kaleye yakınken topu bekleyen küçük dostunu gördü ve ona yumuşak bir pas uzattı.',
         choices: [
           { label: 'Arkadaşına pas ver', feedback: 'Harika takım ruhu! Arkadaşın sevinçle golü attı!' },
           { label: 'Hep birlikte alkışla', feedback: 'Alkışlar çim sahada neşe dalgası gibi yayıldı!' },
@@ -9806,7 +9806,7 @@ const MAKER_PLAY_TALES_6 = [
       },
       {
         title: 'Düşen Dostu Kaldırmak',
-        text34: 'Minik kirpi çime yumuşakça düştü, Bobo hemen elini uzattı.',
+        text34: 'Minik kirpi çime yumuşakça düştü, Umi hemen elini uzattı.',
         text57: 'Oyun bir an durdu; tüm oyuncular gelip kirpinin iyi olduğunu sordu ve gülümsedi.',
         choices: [
           { label: 'El uzatıp kaldıralım', feedback: 'Gerçek centilmenlik! Kirpi teşekkür edip oyuna döndü.' },
@@ -9833,14 +9833,14 @@ const MAKER_PLAY_TALES_6 = [
     coverFile: 'story-cover-rainbow-parkour.svg',
     accent: '#8BB9D9',
     summary: {
-      age34: 'Bobo zıpzıp trambolinden atladı, scooterla dengede kaydı.',
-      age57: 'Gökkuşağı Hareket Parkuru’nda her engeli kendi hızında aşan Bobo, denemenin ve nefes almanın gücünü keşfetti.',
+      age34: 'Umi zıpzıp trambolinden atladı, scooterla dengede kaydı.',
+      age57: 'Gökkuşağı Hareket Parkuru’nda her engeli kendi hızında aşan Umi, denemenin ve nefes almanın gücünü keşfetti.',
     },
     scenes: [
       {
         title: 'Atlama İpi Ritmi',
-        text34: 'Bir, iki, üç! Bobo renkli ipin üstünden neşeyle zıpladı.',
-        text57: 'Bobo önce yavaş ritim tuttu, sonra arkadaşlarıyla şarkı söyleyerek ip atladı.',
+        text34: 'Bir, iki, üç! Umi renkli ipin üstünden neşeyle zıpladı.',
+        text57: 'Umi önce yavaş ritim tuttu, sonra arkadaşlarıyla şarkı söyleyerek ip atladı.',
         choices: [
           { label: 'Yavaş ritimle başla', feedback: 'Harika denge! Her sıçrayış daha kolay geliyor.' },
           { label: 'Şarkıyla zıpla', feedback: 'Ritim tutunca ayaklar bulut gibi hafifledi!' },
@@ -9849,7 +9849,7 @@ const MAKER_PLAY_TALES_6 = [
       {
         title: 'Denge Scooterı Virajı',
         text34: 'Scooter kıvrımlı yoldan nazikçe süzüldü.',
-        text57: 'Bobo kaskını kontrol etti, iki ayağını sırayla kullanarak rengârenk kukaların arasından geçti.',
+        text57: 'Umi kaskını kontrol etti, iki ayağını sırayla kullanarak rengârenk kukaların arasından geçti.',
         choices: [
           { label: 'Kukaların etrafından kıvrıl', feedback: 'Usta denge! Hiçbir kuka devrilmedi.' },
           { label: 'Fren yapmayı dene', feedback: 'Güvenli duruş! Kontrol hep sende.' },
@@ -9857,8 +9857,8 @@ const MAKER_PLAY_TALES_6 = [
       },
       {
         title: 'Zıpzıp Trambolin ve Nefes',
-        text34: 'Zıp zıp! Bobo bulutlara el sallayıp yoga matında dinlendi.',
-        text57: 'Üç yumuşak sıçrayıştan sonra Bobo yoga matına oturdu, derin bir çiçek nefesi aldı.',
+        text34: 'Zıp zıp! Umi bulutlara el sallayıp yoga matında dinlendi.',
+        text57: 'Üç yumuşak sıçrayıştan sonra Umi yoga matına oturdu, derin bir çiçek nefesi aldı.',
         choices: [
           { label: 'Çiçek kokla, mum üfle', feedback: 'Kalp atışları sakinleşti, beden tazelendi.' },
           { label: 'Ağaç pozu yap', feedback: 'Köklerin güçlü, dalların gökyüzüne uzanıyor!' },
@@ -9867,7 +9867,7 @@ const MAKER_PLAY_TALES_6 = [
       {
         title: 'Parkur Bayrağında Kucaklaşma',
         text34: 'Bitiş bayrağı dalgalandı, tüm dostlar birbirini alkışladı.',
-        text57: 'Hızlı olmak değil keyifle tamamlamak önemliydi; Bobo parkur bayrağının altında gökkuşağı madalyasını aldı.',
+        text57: 'Hızlı olmak değil keyifle tamamlamak önemliydi; Umi parkur bayrağının altında gökkuşağı madalyasını aldı.',
         choices: [
           { label: 'Frizbi atarak kutlayalım', feedback: 'Sarı frizbi gökyüzünde yumuşak bir yay çizdi!' },
           { label: 'Parkuru dostlarla baştan kuralım', feedback: 'Yeni yaratıcı parkur için herkes çok heyecanlı!' },
@@ -9884,14 +9884,14 @@ const MAKER_PLAY_TALES_6 = [
     coverFile: 'story-cover-origami-paper-boat.svg',
     accent: '#8CBAD8',
     summary: {
-      age34: 'Bobo mavi kağıttan tekne katladı ve derede yüzdürdü.',
-      age57: 'Düz bir kare kağıdı sabırla katlayıp yelkenliye dönüştüren Bobo, çayır deresinde minik bir masal yolculuğu başlattı.',
+      age34: 'Umi mavi kağıttan tekne katladı ve derede yüzdürdü.',
+      age57: 'Düz bir kare kağıdı sabırla katlayıp yelkenliye dönüştüren Umi, çayır deresinde minik bir masal yolculuğu başlattı.',
     },
     scenes: [
       {
         title: 'Kare Kağıdın Sırrı',
         text34: 'Masanın üstünde mavi, sarı ve pembe kağıtlar parladı.',
-        text57: 'Bobo gökyüzü mavisi kağıdı seçti, kenarlarını özenle eşleştirip ilk kat izini bastırdı.',
+        text57: 'Umi gökyüzü mavisi kağıdı seçti, kenarlarını özenle eşleştirip ilk kat izini bastırdı.',
         choices: [
           { label: 'İkiye düzgün katlayalım', feedback: 'Köşeler tam öpüştü, harika bir başlangıç!' },
           { label: 'Kenarlara yıldız çizelim', feedback: 'Teknenin yelkeninde minik yıldızlar parlayacak!' },
@@ -9900,7 +9900,7 @@ const MAKER_PLAY_TALES_6 = [
       {
         title: 'Şapkadan Tekneye Dönüşüm',
         text34: 'Kağıt önce şapka oldu, sonra açınca tekneye dönüştü!',
-        text57: 'Katlar nazikçe açılıp çekilince sihir gibi bir yelkenli ortaya çıktı; Bobo hayranlıkla baktı.',
+        text57: 'Katlar nazikçe açılıp çekilince sihir gibi bir yelkenli ortaya çıktı; Umi hayranlıkla baktı.',
         choices: [
           { label: 'Yelkeni düzeltelim', feedback: 'Dimdik duran yelken rüzgârı yakalamaya hazır!' },
           { label: 'Minik kağıt bayrak yapıştıralım', feedback: 'Yapıştırıcıyla minik sarı bayrak tepeye kondu!' },
@@ -9909,7 +9909,7 @@ const MAKER_PLAY_TALES_6 = [
       {
         title: 'Çayır Deresinde Süzülüş',
         text34: 'Tekne suya kondu, dalgalar onu nazikçe ileri taşıdı.',
-        text57: 'Bobo dere kenarında yürüyerek teknesini izledi; nilüfer yaprakları arasından süzülen tekneye kelebekler eşlik etti.',
+        text57: 'Umi dere kenarında yürüyerek teknesini izledi; nilüfer yaprakları arasından süzülen tekneye kelebekler eşlik etti.',
         choices: [
           { label: 'Hafifçe üfleyip rüzgâr olalım', feedback: 'Fuuu! Kağıt tekne neşeyle hızlandı!' },
           { label: 'Kıyıdaki kurbağaya el sallayalım', feedback: 'Vrak vrak! Kurbağa kaptana selam verdi.' },
@@ -9917,8 +9917,8 @@ const MAKER_PLAY_TALES_6 = [
       },
       {
         title: 'Tekne Limana Ulaştı',
-        text34: 'Tekne çiçekli kıyıya vardı, Bobo onu güvenle kuruttu.',
-        text57: 'Bobo kağıt teknesini sudan alıp güneşli bir taşın üstünde kuruttu; ertesi gün arkadaşlarına katlamayı öğretecekti.',
+        text34: 'Tekne çiçekli kıyıya vardı, Umi onu güvenle kuruttu.',
+        text57: 'Umi kağıt teknesini sudan alıp güneşli bir taşın üstünde kuruttu; ertesi gün arkadaşlarına katlamayı öğretecekti.',
         choices: [
           { label: 'Şimdi kağıt uçak katlayalım', feedback: 'Suda tekne, gökyüzünde kağıt uçak!' },
           { label: 'Anı rafına koyalım', feedback: 'Origami tekne atölyenin en güzel hatırası oldu.' },
@@ -9935,14 +9935,14 @@ const MAKER_PLAY_TALES_6 = [
     coverFile: 'story-cover-pompom-crane.svg',
     accent: '#C4B1DF',
     summary: {
-      age34: 'Bobo masada ponpon, hamur ve origami kuşla harika süs yaptı.',
-      age57: 'Yağmurlu bir öğleden sonra el sanatları masasında buluşan Bobo ve dostları, sabırla katladıkları turna kuşuyla odayı bahara çevirdi.',
+      age34: 'Umi masada ponpon, hamur ve origami kuşla harika süs yaptı.',
+      age57: 'Yağmurlu bir öğleden sonra el sanatları masasında buluşan Umi ve dostları, sabırla katladıkları turna kuşuyla odayı bahara çevirdi.',
     },
     scenes: [
       {
         title: 'Yaratıcı Masa Hazır',
         text34: 'Güvenli makas, yapıştırıcı ve ponpon kavanozu masaya dizildi.',
-        text57: 'Bobo renkli kağıtları, doğal oyun hamurunu ve yumuşacık ponponları düzenli bir yarım daire şeklinde yerleştirdi.',
+        text57: 'Umi renkli kağıtları, doğal oyun hamurunu ve yumuşacık ponponları düzenli bir yarım daire şeklinde yerleştirdi.',
         choices: [
           { label: 'Önce hamurdan çiçek yapalım', feedback: 'Sarı ve lila hamurlardan harika bir çiçek açtı!' },
           { label: 'Pembe kağıt seçelim', feedback: 'Origami turna kuşu için yumuşacık bahar rengi!' },
@@ -9951,7 +9951,7 @@ const MAKER_PLAY_TALES_6 = [
       {
         title: 'Kanat Çırpan Origami Turna',
         text34: 'Kat kat kağıtlar birleşti, pembe bir kuş kanat açtı!',
-        text57: 'Zor görünen bir katta Bobo derin nefes aldı, adım adım tekrar denedi ve turnanın zarif kanatlarını açtı.',
+        text57: 'Zor görünen bir katta Umi derin nefes aldı, adım adım tekrar denedi ve turnanın zarif kanatlarını açtı.',
         choices: [
           { label: 'Sabırla tekrar deneyelim', feedback: 'Aferin! Denemek ellerimizi her seferinde ustalaştırır.' },
           { label: 'Kanatlara minik kalp çizelim', feedback: 'Turna kuşu sevgi mesajı taşır gibi görünüyor!' },
@@ -9969,7 +9969,7 @@ const MAKER_PLAY_TALES_6 = [
       {
         title: 'Küçük Sanat Galerisi',
         text34: 'Tüm eserler pencere önüne dizildi, güneş onları parlattı.',
-        text57: 'Bobo ve dostları atölye köşesinde küçük bir sergi açtı; her çocuk kendi hayal gücünü gururla anlattı.',
+        text57: 'Umi ve dostları atölye köşesinde küçük bir sergi açtı; her çocuk kendi hayal gücünü gururla anlattı.',
         choices: [
           { label: 'Sergiyi alkışlayalım', feedback: 'Yaşasın! Her minik el harika bir sanatçı!' },
           { label: 'Bir eseri arkadaşına hediye et', feedback: 'Paylaşılan el emeği yüzlerde kocaman gülümseme açtı!' },

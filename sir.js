@@ -1,4 +1,4 @@
-// sir.js: Bobo ile Bugünün Mini Sırrı + Keşif Kavanozu + Haritada benim izim (saf hesap ve küçük SVG'ler)
+// sir.js: Umi ile Bugünün Mini Sırrı + Keşif Kavanozu + Haritada benim izim (saf hesap ve küçük SVG'ler)
 // Seri yok, geri sayım yok: bulunmayan sır ertesi gün sessizce yenilenir; kavanoz yalnızca dolar.
 (function(){
   const S='stroke="#1d2a6b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
@@ -25,7 +25,7 @@
   const hash=str=>{let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
   const fits=(it,tod)=>it.when==='any'||it.when===tod;
   // günün sırrı: gün + profil + dönem; aynı dönemde hep aynı yer ve nesne
-  // avoid: Bobo'nun durduğu bölge; sır Bobo'nun altında kalmasın diye bir sonraki bölgeye geçer
+  // avoid: Umi'nin durduğu bölge; sır Umi'nin altında kalmasın diye bir sonraki bölgeye geçer
   function today(dayKey,pid,tod,avoid){const h=hash(dayKey+'|'+pid+'|'+tod),L=ITEMS.filter(it=>fits(it,tod));
     let ri=(h>>>8)%REGIONS.length;if(REGIONS[ri]===avoid)ri=(ri+1)%REGIONS.length;
     const item=L[h%L.length],region=REGIONS[ri],sl=SLOTS[region],slot=sl[(h>>>16)%sl.length];return {item,region,x:slot[0],y:slot[1]}}

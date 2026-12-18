@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Ebeveyn Köşesi Rozeti">
+        <defs>
+  <filter id="p42_home_parent_corner_card_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.74" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.042 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="atop"/>
+  </filter>
+</defs>
+        <rect x="12" y="12" width="216" height="216" rx="44" fill="#F2F7F3" stroke="#CFE0D3" stroke-width="4"/>
+        <g filter="url(#p42_home_parent_corner_card_paper)" stroke="#3D322C" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="96" cy="96" r="30" fill="#FCE08E"/>
+          <circle cx="96" cy="96" r="12" fill="#FFFDF8"/>
+          <path d="M118 118 L174 174 M156 156 L172 140 M144 168 L160 152" fill="none" stroke-width="7"/>
+        </g>
+      </svg>

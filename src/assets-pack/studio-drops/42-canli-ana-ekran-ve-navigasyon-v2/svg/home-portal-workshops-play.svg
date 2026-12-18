@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260" role="img" aria-label="Atölyeler ve Meslekler Portalı">
+        <defs>
+  <filter id="p42_portal_workshops_play_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.74" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.042 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="atop"/>
+  </filter>
+</defs>
+        <g filter="url(#p42_portal_workshops_play_paper)" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="8" width="404" height="244" rx="30" fill="#FFF8EB"/>
+          <rect x="34" y="176" width="352" height="56" rx="18" fill="#E6BC8E"/>
+          <!-- Fırın simidi (sol) -->
+          <path d="M108 106 C132 106 150 124 150 148 C150 172 132 190 108 190 C84 190 66 172 66 148 C66 124 84 106 108 106 Z M108 128 C96 128 88 136 88 148 C88 160 96 168 108 168 C120 168 128 160 128 148 C128 136 120 128 108 128 Z" fill="#E3A154" fill-rule="evenodd"/>
+          <!-- Origami kağıt tekne (orta) -->
+          <polygon points="214,66 180,136 248,136" fill="#FFFDF8"/>
+          <polygon points="154,132 274,132 252,172 176,172" fill="#8BBBD9"/>
+          <!-- Ahşap oyuncak kamyon (sağ) -->
+          <rect x="286" y="122" width="76" height="54" rx="12" fill="#E07A5F"/>
+          <rect x="334" y="134" width="20" height="18" rx="4" fill="#FFFDF8"/>
+          <circle cx="304" cy="180" r="14" fill="#6F808F"/><circle cx="346" cy="180" r="14" fill="#6F808F"/>
+        </g>
+      </svg>

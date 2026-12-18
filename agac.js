@@ -43,7 +43,7 @@
     if(it.src==='calm')return {emo:'🫧',kind:KTR[it.k],name:'🫧 Sakinleşme',color:'#80deea',icon:'',text:`${SRC.calm} açan ${KTR[it.k]}`,day,t:it.t||'',calm:1};
     return {emo:EMO[it.k],kind:KTR[it.k],name:v?v.tr:(it.k==='bird'?'Görev kuşu':'İyilik'),color:v&&v.color||(it.k==='bird'?'#4fc3f7':'#66bb6a'),icon:v&&v.icon||'',
       text:`${v?v.tr+' · ':''}${SRC[it.src]||''} büyüyen ${KTR[it.k]}`.trim(),day,t:it.t||''}}
-  // dünden kalan görev kuşu: ertesi gün Bobo hatırlatır
+  // dünden kalan görev kuşu: ertesi gün Umi hatırlatır
   function lastBird(L,day){for(let i=L.length-1;i>=0;i--){const x=L[i];if(x.k==='bird'&&x.d===day)return {i,it:x}}return null}
   window.Agac={MAX,KINDS,KTR,SRC,EMO,migrate,add,geo,place,layer,nearest,badge,lastBird,shape,count,hash};
 })();

@@ -1,4 +1,4 @@
-// Stüdyo paketleri 09–15: 12 organik şablon (yaşa göre), Bobo Renk Zarı, Teraryum 2.0 (gündüz/akşam + 3 bakım aracı), duygu hava madalyonları,
+// Stüdyo paketleri 09–15: 12 organik şablon (yaşa göre), Umi Renk Zarı, Teraryum 2.0 (gündüz/akşam + 3 bakım aracı), duygu hava madalyonları,
 // sofra kart çerçevesi, kitap ikonları, 24 çıkartmalı albüm + masal noktasından Resimli Sözlük, açılış sahnesi / yaş kartları / ebeveyn kapısı çerçevesi,
 // uygulama ikonu dosyaları, Meslekler ekranı (8 kostüm, 4 atölye, alet, gıdıklama), hareket kiti, 8 meslek hikâyesi, paketsiz yedek.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs=require('fs');const path=require('path');
@@ -11,12 +11,13 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
     await p.click('#wGuest');await p.click(`#wzBody [data-age="${o.age||6}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
     await p.evaluate(()=>{document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on'));__t.P.bed=null;__t.save()});return p};
   const said=p=>p.evaluate(()=>window.__said.join(' | '));const clr=p=>p.evaluate(()=>window.__said.length=0);
+  // .72: paket 40–41 bu sahneleri devraldı (sinematik giriş, yaş dünya kartları, fener kilidi); ikisinden biri yeterli
   // ---- 1) açılış: splash sahnesi, yaş kartı resimleri, ebeveyn kapısı çerçevesi ----
   let p=await page({intro:true,tag:'açılış'});
-  if(!(await p.$('#welcome .w-splash svg')))fail('karşılamada açılış sahnesi yok');
-  await p.click('#wGuest');await p.waitForTimeout(200);if(await p.locator('#wzBody .age-art').count()<5)fail('yaş kartlarında resim yok');
+  if(!(await p.$('#welcome :is(.w-splash,.w40-bg) svg')))fail('karşılamada açılış sahnesi yok');
+  await p.click('#wGuest');await p.waitForTimeout(200);if(await p.locator('#wzBody :is(.age-art,.aw41)').count()<2)fail('yaş kartlarında resim yok');
   await p.evaluate(()=>{document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));document.getElementById('gate').classList.add('on')});
-  if(!(await p.$('#gate .box.g-framed .g-frame')))fail('ebeveyn kapısı çerçevesi yok');
+  if(!(await p.$('#gate .box :is(.g-frame,.g41) svg')))fail('ebeveyn kapısı çerçevesi yok');
   await p.close();
   // ---- 2) uygulama ikonu dosyaları (PWA + Android) ----
   {const sharp=require('sharp');for(const [f,s] of [['icon-192.png',192],['icon-512.png',512],['icon-maskable-512.png',512],['android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png',192],['android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png',432]]){
@@ -31,7 +32,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
   p=await page({age:6,tag:'6 yaş'});
   v=await p.evaluate(()=>__t.PICS.filter(x=>x.th==='magic').filter(__t.ageOK).length);if(v!==12)fail('6 yaşta 12 şablon açık değil: '+v);
   await p.evaluate(()=>__t.openPic('v2_elephant_balloon'));await p.waitForTimeout(400);await clr(p);await p.click('#pDice');await p.waitForTimeout(200);
-  v=await p.evaluate(()=>__t.cur);if(!v||!v.mine||!/^#/.test(v.c))fail('zar renk seçmedi: '+JSON.stringify(v));if(!/Bobo/.test(await said(p)))fail('zar konuşmadı: '+await said(p));
+  v=await p.evaluate(()=>__t.cur);if(!v||!v.mine||!/^#/.test(v.c))fail('zar renk seçmedi: '+JSON.stringify(v));if(!/Umi/.test(await said(p)))fail('zar konuşmadı: '+await said(p));
   await p.evaluate(()=>__t.show('terra'));await p.waitForTimeout(700);
   v=await p.evaluate(()=>{const s=document.querySelector('#vTerra svg.ter-v2');return s&&{mode:s.dataset.mode,care:s.querySelectorAll('[data-care-v2]').length}});
   if(!v||v.care!==3||!/day|twilight/.test(v.mode))fail('Teraryum 2.0 yok: '+JSON.stringify(v));
@@ -59,10 +60,10 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
   await p.evaluate(()=>__t.show('games'));await p.waitForTimeout(400);if(!(await p.$('#gmList [data-gm="jobs"]')))fail('oyun listesinde Meslekler yok');
   await p.click('#gmList [data-gm="jobs"]');await p.waitForTimeout(500);
   if(await p.locator('#jbBody .jb-pk').count()!==8)fail('8 meslek yok');
-  if(!(await p.$('#jbBody .jb-stage [data-jbch="bobo"] svg[data-rigged]'))||!(await p.$('#jbBody .jb-stage [data-jbch="pipo"]')))fail('atölyede Bobo kostümü / dost yok');
+  if(!(await p.$('#jbBody .jb-stage [data-jbch="bobo"] svg[data-rigged]'))||!(await p.$('#jbBody .jb-stage [data-jbch="pipo"]')))fail('atölyede Umi kostümü / dost yok');
   await clr(p);await p.click('[data-jbp="astronaut"]');await p.waitForTimeout(300);
   v=await p.evaluate(()=>({prof:__t.JB.prof,ws:document.querySelector('.jb-stage').dataset.ws}));if(v.prof!=='astronaut'||v.ws!=='star_station')fail('meslek seçimi atölyeyi değiştirmedi: '+JSON.stringify(v));
-  if(!/Astronaut Bobo/.test(await said(p)))fail('meslek adı söylenmedi: '+await said(p));
+  if(!/Astronaut Umi/.test(await said(p)))fail('meslek adı söylenmedi: '+await said(p));
   await clr(p);await p.click('#jbTool');await p.waitForTimeout(200);if(!(await p.$eval('[data-jbch="bobo"]',e=>e.classList.contains('bds-m-tool_action'))))fail('alet tool_action oynatmadı');if(!(await p.$('.jb-bub')))fail('konuşma balonu yok');
   await clr(p);const bb=await p.locator('[data-jbch="bobo"]').boundingBox();await p.mouse.click(bb.x+bb.width/2,bb.y+bb.height*.8);await p.waitForTimeout(200);
   if(!(await p.$eval('[data-jbch="bobo"]',e=>e.classList.contains('bds-m-giggle_wiggle'))))fail('karın gıdıklaması kıkırdatmadı');if(!/tickles/.test(await said(p)))fail('gıdıklama sesi yok: '+await said(p));
@@ -87,7 +88,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
   p=await page({age:3,rm:true,tag:'3 yaş'});
   await p.evaluate(()=>__t.openJobs());await p.waitForTimeout(400);
   v=await p.evaluate(()=>[...document.querySelectorAll('.jb-pk,#jbBody [data-jbhs]')].map(e=>{const r=e.getBoundingClientRect();return [e.className,Math.round(r.width),Math.round(r.height)]}));if(Math.min(...v.map(x=>Math.min(x[1],x[2])))<96)fail('3 yaşta meslek hedefleri 96px altında: '+JSON.stringify(v.filter(x=>Math.min(x[1],x[2])<96)));
-  await p.click('#jbTool');await p.waitForTimeout(100);if(await p.$eval('[data-jbch="bobo"]',e=>/bds-m-/.test(e.className)))fail('azaltılmış harekette Bobo oynuyor');
+  await p.click('#jbTool');await p.waitForTimeout(100);if(await p.$eval('[data-jbch="bobo"]',e=>/bds-m-/.test(e.className)))fail('azaltılmış harekette Umi oynuyor');
   await p.evaluate(()=>__t.openPjTale('chef_bouncing_cake'));await p.waitForTimeout(300);for(let i=0;i<3;i++){await p.click('#jbNext');await p.waitForTimeout(120)}
   if(await p.$('[data-jbc]'))fail('3 yaşta okuma isteyen seçim gösterildi');await p.close();
   // ---- 7) paket dosyası yoksa: Meslekler yok, raf boş, hata yok ----

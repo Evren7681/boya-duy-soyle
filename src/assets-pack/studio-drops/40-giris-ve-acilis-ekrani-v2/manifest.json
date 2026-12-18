@@ -1,0 +1,70 @@
+{
+  "packId": "40-giris-ve-acilis-ekrani-v2",
+  "title": "Sinematik Giriş (Splash) & Karşılama Sahnesi UI Kiti v2",
+  "version": "2.0.0",
+  "svgCount": 10,
+  "module": "splash-storybook-hero.js",
+  "globalNamespace": "window.BDS_SPLASH_V2_PACK40",
+  "assets": [
+    {
+      "id": "splash_morning_meadow",
+      "category": "backdrop",
+      "label": "Sabah Güneşi Açılış",
+      "file": "svg/splash-backdrop-morning-meadow.svg"
+    },
+    {
+      "id": "splash_day_rainbow",
+      "category": "backdrop",
+      "label": "Gökkuşağı Gündüz Açılış",
+      "file": "svg/splash-backdrop-day-rainbow.svg"
+    },
+    {
+      "id": "splash_sunset_lanterns",
+      "category": "backdrop",
+      "label": "Altın Akşam Fenerleri",
+      "file": "svg/splash-backdrop-sunset-lanterns.svg"
+    },
+    {
+      "id": "splash_night_lullaby",
+      "category": "backdrop",
+      "label": "Yıldızlı Ninni Açılış",
+      "file": "svg/splash-backdrop-night-lullaby.svg"
+    },
+    {
+      "id": "brand_wordmark_emblem",
+      "category": "header_emblem",
+      "label": "Boya · Duy · Söyle Masal Amblemi",
+      "file": "svg/splash-brand-wordmark-emblem.svg"
+    },
+    {
+      "id": "welcome_bobo_wave",
+      "category": "hero_mascot",
+      "label": "El Sallayan Karşılama Bobo",
+      "file": "svg/splash-welcome-bobo-wave.svg"
+    },
+    {
+      "id": "welcome_friends_arch",
+      "category": "welcome_vignette",
+      "label": "Bobo & Dostlar Karşılama Kemeri",
+      "file": "svg/splash-welcome-friends-arch.svg"
+    },
+    {
+      "id": "welcome_cta_ribbon",
+      "category": "cta_ornament",
+      "label": "Dokunsal Başla Kurdele Çerçevesi",
+      "file": "svg/splash-welcome-cta-ribbon.svg"
+    },
+    {
+      "id": "loading_cloud_balloon",
+      "category": "loading_state",
+      "label": "Yumuşak Yükleme Bulut Balonu",
+      "file": "svg/splash-loading-cloud-balloon.svg"
+    },
+    {
+      "id": "sound_chime_crest",
+      "category": "audio_hint",
+      "label": "Ses & Müzik Hoş Geldin Rozeti",
+      "file": "svg/splash-sound-chime-crest.svg"
+    }
+  ]
+}

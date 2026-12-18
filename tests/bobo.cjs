@@ -1,4 +1,4 @@
-// Bobo dizisi: ana sayfa bandı, bölümü boyayarak izleme, yarına tahmin, ertesi gün yeni bölüm.
+// Umi dizisi: ana sayfa bandı, bölümü boyayarak izleme, yarına tahmin, ertesi gün yeni bölüm.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const SHOT=process.argv[2]||'';
 (async()=>{const U=await srv.start();const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});require('./anasayfa.cjs')(p);
   const errs=[];p.on('pageerror',e=>errs.push(e.message));const fail=m=>errs.push(m);const snap=async n=>{if(SHOT)await p.screenshot({path:`${SHOT}/${n}.png`})};
@@ -28,4 +28,4 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const SH
   await p.evaluate(()=>document.dispatchEvent(new CustomEvent('bds-go',{detail:'tales'})));await p.waitForTimeout(300);
   if(await on()!=='tales')fail('masallar açılmadı');else{const n=await p.$$eval('#boboStrip button',x=>x.length);if(n!==21)fail('bölüm şeridi eksik: '+n);await snap('b4-serit')}
   await b.close();srv.stop();
-  if(errs.length){console.log('SORUNLAR:\n'+errs.join('\n'));process.exit(1)}console.log('Tamam: Bobo dizisi (yeni bölüm, boyayarak izleme, tahmin, ertesi gün açılma) çalışıyor.')})();
+  if(errs.length){console.log('SORUNLAR:\n'+errs.join('\n'));process.exit(1)}console.log('Tamam: Umi dizisi (yeni bölüm, boyayarak izleme, tahmin, ertesi gün açılma) çalışıyor.')})();

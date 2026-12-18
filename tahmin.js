@@ -1,5 +1,5 @@
-// Bobo'nun canlı tahmini: çocuk çizdikçe (süre baskısı yok) çizgilerin sayısı ve temel şekil oranlarına bakıp
-// aşamalı, sevecen bir tahmin üretir. Saf modül: DOM'a dokunmaz; app.js çizgi noktalarını verir, metni Bobo'nun balonunda gösterir.
+// Umi'nin canlı tahmini: çocuk çizdikçe (süre baskısı yok) çizgilerin sayısı ve temel şekil oranlarına bakıp
+// aşamalı, sevecen bir tahmin üretir. Saf modül: DOM'a dokunmaz; app.js çizgi noktalarını verir, metni Umi'nin balonunda gösterir.
 // Çizgi = [[x,y],...] (herhangi bir ölçekte). Tahmin hiçbir zaman "yanlış" denmez: "Hmm…" → "Yoksa bu bir … mi?"
 (function(){
   const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);

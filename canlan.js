@@ -1,5 +1,5 @@
 'use strict';
-// Canlanma büyüsü (window.Alive): çocuk bir çizimi bitirince çizim 2–3 saniye canlanır, yıldızlar yağar, Bobo alkışlar.
+// Canlanma büyüsü (window.Alive): çocuk bir çizimi bitirince çizim 2–3 saniye canlanır, yıldızlar yağar, Umi alkışlar.
 // Hareket türü resmin konusuna göre seçilir; "Hareketler: Azaltılmış" ayarında hiçbir şey kıpırdamaz, yalnız yumuşak parlama.
 // Bitince çizime dokunmak canlanmayı yeniden oynatır ("Bir daha!").
 (function () {

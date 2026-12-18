@@ -7,12 +7,25 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-18.71` (stüdyo paketleri 37–39); 2026-12-18'de yayınlandı, 45 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.71` (79 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-18.72` (paketler 40–42 uygulama kabuğu + Umi & Babi ikiz rehber) |
+| **`main` üzerinde** | `.72` (80 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.72` Yeni uygulama kabuğu (paketler 40–42) + Bobo → Umi, ikiz kardeşi Babi** (zip: `paket-40-41-42`):
+   - **Ad değişikliği:** bütün metinlerde, seslerde ve paket çıktılarında "Bobo" artık **Umi** (Türkçe ekler ünlü uyumuyla: Bobo'yu → Umi'yi; İngilizce he/his yalnız Umi'yi
+     anlatan cümlelerde she/her). Araç: `tools/ad-umi.mjs` (`paket-cevir`, `studio-tara`, `kod-paket-cevir` çıktılarına kendiliğinden uygulanır). Kod adları değişmedi.
+   - **Umi & Babi ikiz rehber:** Umi'ye çiçek tokası, Babi'ye (aynı çizimden, biraz koyu tüy) yıldızlı yeşil atkı. Sihirbazın son adımı "Rehberini seç!" (ikisi birlikte; süzme yok),
+     ana ekranda da değiştirilebilir. Sesler `guideName()` ile seçilen rehberin adını söyler.
+   - **Sinematik giriş (40):** saate göre 4 zaman dilimi (sabah/gündüz/gün batımı/gece) arka planı + amblem + selam, önde Umi & Babi; "Maceraya Başla". Eski Paket 12 açılışı atlanır.
+   - **Profil ve kapı (41):** yaş adımında 3–4 ve 5–7 dünya kartları; ebeveyn kapısında fener kilidi (matematik sorusu aynı), ebeveyn panelinde karşılama şeridi; profil avatarları da tanınır.
+   - **Canlı Masal Ana Ekranı (42):** yeni açılış ekranı (`#hub`): profil, 4 atmosfer düğmesi, ikiz rehberli kahraman sahnesi, "Günün Macerası", 6 dünya portalı
+     (Boyama → Boya, Masallar, Kasaba → harita, Atölyeler, Müzik → Dinle, Uyku → sakin köşe), duygu ve ay widget'ları.
+     **Sabit alt çubuk** (Keşfet · Boya · Masallar · Oyunlar · Uyku) yalnız bu 5 ekranda, pencere açıkken gizli. Harita artık Kasaba portalından (ve `#map` bağlantısından) açılır.
+   - 3–4 yaşta ana ekran: atmosfer düğmeleri gizli, bütün hedefler ≥ 96 px; süre dolunca ana ekrandan da "Umi'yi Uyut"a geçer (açılışta da).
+   - Yeni test `tests/kabuk-40-42.cjs`. Eski testler haritayla açılışı varsayıyordu: ortak yardımcı `tests/anasayfa.cjs` gerektiğinde haritaya/Boya'ya geçer,
+     haritayı doğrudan kullanan testlere "Kasaba portalına dokun" adımı eklendi; amaçları değişmedi. 80 test paralel hepsi geçti (`TZ=America/Los_Angeles`), dist + sunucu geçti.
 1. **`.71` Stüdyo kod paketleri 37–39 bağlandı** (zip: `paket-37-38-39`), dünya ekranında, Paket 14 karakterleriyle:
    - **Sıcak Fırın ve Pastane (37):** 6 ürün (fırın zili + ürünün hikâye cümlesi), 6 fırıncı aracı; ürün seçiliyken **fırın küreği** "Çın çın! Taze çıktı!" (buhar), kurdeleli kutu arkadaşa hediye, süt sürahisi.
    - **Spor ve Hareket (38):** 6 hareket oyunu (her biri çocuğu hareket etmeye çağırır: pas ver, zıpla, ağaç gibi uza…), 6 güvenli ekipman (su şişesi = "Water break!").
@@ -202,7 +215,9 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
+- **Yeni (.72 sonrası):** ana ekran portallarını çocuğun son oynadığı yere göre canlandır ("Umi seni bekliyor" ışığı); Babi için kendi 2–3 pozu (stüdyo paketi isteği);
+  ebeveyn ayarı "Açılış ekranı: Ana ekran / Kasaba haritası".
 0. **Testlerde saati sabitle** (`page.clock`): akşam düşen 3 test gündüz/gece iki kez koşsun.
 1. **app.js'i bölme 1. adım:** ekran kayıt defteri + paylaşılan durum için küçük bir köprü (`P`, `guide`, `say`…); ardından paket bağlama işlevleri `studio-baglar.js`'e.
 2. **Yaşa göre otomatik zorluk:** kuaför/garaj/pist seçenek sayısı ve ipucu sıklığı çocuğun başarısına göre sessizce ayarlansın (`bakim.js` üzerinden).
-3. **Akşam ritüeli tek akış:** Bobo'yu Uyut + Sofra Kartı + bugünün kelimeleri + dostların uykulu iyi geceleri.
+3. **Akşam ritüeli tek akış:** Umi'yi Uyut + Sofra Kartı + bugünün kelimeleri + dostların uykulu iyi geceleri.

@@ -1,4 +1,4 @@
-// Sade çocuk ekranı ve kapsayıcı profil: haritada dolap Bobo'nun yanındaki askıda ("Bobo diyor ki" satırı yok),
+// Sade çocuk ekranı ve kapsayıcı profil: haritada dolap Umi'nin yanındaki askıda ("Umi diyor ki" satırı yok),
 // 3–4 yaşta 10 büyük renk + Geri al/Silgi/basılı tutunca Baştan, yazdırma yalnız ebeveyn alanında, parmağı gezdirince boyama,
 // çizgiye yakın dokunuş da boyar, palet sabit; sihirbazda cinsiyet sorusu yok, o yaşın bütün oyun arkadaşları renkli kartlarda.
 const fs=require('fs'),path=require('path'),vm=require('vm');
@@ -16,18 +16,21 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.goto(U);await p.click('#wGuest');
     if(await p.$('#wzBody [data-g]'))fail(A+': sihirbazda kız/erkek sorusu var');if(!await p.$(`#wzBody [data-age="${A}"]`))fail(A+': sihirbaz yaşla başlamıyor');
     await p.click(`#wzBody [data-age="${A}"]`);await p.click('#wzSkip');
-    const ms=await p.$$eval('#wzBody .wz-friends [data-m]',x=>x.map(e=>[e.dataset.m,getComputedStyle(e).backgroundColor,e.getAttribute('aria-label')]));
-    if(ms.length!==4)fail(A+': oyun arkadaşı sayısı '+ms.length);if(!(ms.some(m=>/k\d$/.test(m[0]))&&ms.some(m=>/e\d$/.test(m[0]))))fail(A+': arkadaşlar cinsiyete göre süzülüyor: '+ms.map(m=>m[0]));
-    if(new Set(ms.map(m=>m[1])).size<4)fail(A+': kartlar renkli değil');if(ms.some(m=>!m[2]))fail(A+': kartta erişilebilir ad yok');
-    await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+    // .72: kullanıcı kararıyla arkadaş adımı "Rehberini seç": ikiz rehber Umi + Babi her zaman birlikte (yaş ya da cinsiyete göre süzülmez)
+    const gd=await p.$$eval('#wzBody .wz-guides [data-m]',x=>x.map(e=>[e.dataset.m,e.querySelector('[data-guide]')?1:0,e.getAttribute('aria-label')||e.textContent.trim()]));
+    if(gd.length){if(gd.map(g=>g[0]).join()!=='umi,babi')fail(A+': rehber adımı Umi + Babi değil: '+gd.map(g=>g[0]));if(gd.some(g=>!g[2]))fail(A+': rehberde erişilebilir ad yok')}
+    const ms=gd.length?[]:await p.$$eval('#wzBody .wz-friends [data-m]',x=>x.map(e=>[e.dataset.m,getComputedStyle(e).backgroundColor,e.getAttribute('aria-label')]));
+    if(!gd.length){if(ms.length!==4)fail(A+': oyun arkadaşı sayısı '+ms.length);if(!(ms.some(m=>/k\d$/.test(m[0]))&&ms.some(m=>/e\d$/.test(m[0]))))fail(A+': arkadaşlar cinsiyete göre süzülüyor: '+ms.map(m=>m[0]));
+    if(new Set(ms.map(m=>m[1])).size<4)fail(A+': kartlar renkli değil');if(ms.some(m=>!m[2]))fail(A+': kartta erişilebilir ad yok')}
+    await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');await p.evaluate(()=>{if(document.querySelector('#hub.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'journey'}))});await p.waitForTimeout(500);
     if(await p.evaluate(()=>'g' in __t.prof()))fail(A+': profile cinsiyet yazıldı');return p};
   // 3 yaş
   {const p=await start('3');
     await p.evaluate(()=>__t.show('journey',{tab:1}));await p.waitForTimeout(500);
-    if(await p.$('#jrMore'))fail('haritada "Bobo diyor ki" satırı duruyor');if(await p.$('.jr-sub #jrDolap'))fail('dolap hâlâ ayrı satırda');
+    if(await p.$('#jrMore'))fail('haritada "Umi diyor ki" satırı duruyor');if(await p.$('.jr-sub #jrDolap'))fail('dolap hâlâ ayrı satırda');
     const hg=await p.evaluate(()=>{const h=document.querySelector('#wMap #jrDolap'),bo=document.getElementById('wmBobo');if(!h)return null;const a=h.getBoundingClientRect(),c=bo.getBoundingClientRect();return {w:a.width,d:Math.hypot(a.x-c.x,a.y-c.y)}});
-    if(!hg)fail('haritada askı rozeti yok');else{if(hg.w<44)fail('askı rozeti küçük: '+hg.w);if(hg.d>70)fail('askı Bobo\'nun yanında değil: '+hg.d)}
-    await p.click('#wmBobo',{force:true});await p.waitForTimeout(300);if(await p.isVisible('#jrDlg'))fail('Bobo\'ya dokununca dolap açıldı (gıdıklama olmalı)');
+    if(!hg)fail('haritada askı rozeti yok');else{if(hg.w<44)fail('askı rozeti küçük: '+hg.w);if(hg.d>70)fail('askı Umi\'nin yanında değil: '+hg.d)}
+    await p.click('#wmBobo',{force:true});await p.waitForTimeout(300);if(await p.isVisible('#jrDlg'))fail('Umi\'ye dokununca dolap açıldı (gıdıklama olmalı)');
     await p.click('#wMap #jrDolap');await p.waitForTimeout(300);if(!/Dolab/.test(await p.textContent('#jrBox')))fail('askıya dokununca dolap açılmadı');
     await p.evaluate(()=>{const d=document.getElementById('jrDlg');d.classList.remove('on');d.hidden=true});
     // boyama

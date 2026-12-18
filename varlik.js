@@ -20,7 +20,7 @@
   // svg içine gömülü <image> (masal sahnesi gibi); yoksa ''
   function svgImage(k,o={}){const a=get(k);if(!a)return '';const w=o.w||a.w,h=o.h||a.h;
     return `<image class="vk" href="${esc(a.u)}" x="${o.x||0}" y="${o.y||0}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid ${o.fit||'meet'}" data-vk="${esc(k)}"/>`}
-  // tek başına svg sarmalı (Bobo gibi): koddaki çizimle aynı viewBox, üstüne ek katman (aksesuar) eklenebilir
+  // tek başına svg sarmalı (Umi gibi): koddaki çizimle aynı viewBox, üstüne ek katman (aksesuar) eklenebilir
   function svgWrap(k,o={}){const a=get(k);if(!a)return yHtml(o.yedek);const id='vk'+(++n);yed(o,id);const vb=o.vb||`0 0 ${a.w} ${a.h}`,[,,W,H]=vb.split(/\s+/).map(Number);
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"${o.cls?` class="${esc(o.cls)}"`:''} role="img" aria-label="${esc(o.label||'')}" data-vk-host="${id}">${svgImage(k,{w:W,h:H})}${o.extra||''}</svg>`}
   // bozuk dosya bildirimi (app.js yeniden çizer)

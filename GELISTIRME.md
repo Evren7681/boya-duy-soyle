@@ -11,7 +11,7 @@
 | Dal | `main` |
 | Canlı site | https://billowing-art-1395.evren-zak.workers.dev |
 | Android uygulama kimliği | `com.boyaduysoyle.app` (Capacitor 7) |
-| Sürüm numarası | `index.html` içindeki `bds-build` (ör. `2026-12-18.71`) |
+| Sürüm numarası | `index.html` içindeki `bds-build` (ör. `2026-12-18.72`) |
 
 ## Nerede ne var
 - `index.html`: tüm ekranlar (`<section class="scr" id="...">`).
@@ -32,6 +32,9 @@
 - Stüdyo görselleri: `npm run studio` (tara), `npm run studio:onizle` (`studio-onizleme.html`: gelen / bekleyen / hatalı yuvalar) ve `npm run studio:durum` (tüm görsel yuvaları: stüdyo / bekliyor / yedek çizim). Yeni paket sözleşmesi: `studio-drops/SOZLESME-SABLONU.md`. Sıradaki görsel siparişi: `src/assets-pack/studio-drops/drop-02-bobo-sahneler/SARTNAME.md`.
 
 ## Yeni bir `.js` dosyası eklersen
+Karakter adı: eski "Bobo" artık **Umi** (ikiz kardeşi **Babi**). Yeni paket metinleri `tools/ad-umi.mjs` ile çevrilir (Türkçe ekler + she/her);
+çeviri araçları bunu kendiliğinden yapar, elle: `node tools/ad-umi.mjs --kaynak` / `--testler`. Kabuk: `#hub` (ana ekran), `homeScr()`, `navSync()` (alt çubuk).
+
 Dosyayı şu üç yere de ekle: `index.html` (script satırı), `sw.js` (`CORE` listesi), `tools/build.mjs` (`JS` listesi).
 
 ## Uygulamanın ilkeleri (lütfen koru)

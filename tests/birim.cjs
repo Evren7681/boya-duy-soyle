@@ -58,7 +58,7 @@ const vm=require('vm'),fs=require('fs'),path=require('path'),os=require('os');co
     ['bobo/idle_wave','bobo/sleeping_blanket','scene/ocean_cove','scene/cloud_observatory'].forEach(k=>ok(H.includes('<code>'+k+'</code>'),'önizleme: '+k+' yok'));
     ok(/Masal sahnesi · 4 masal: [^<]*Kırmızı Elması/.test(H),'önizleme: sahnenin masalları yazmıyor');ok((H.match(/class="wh"/g)||[]).length>=P.bekleyen,'önizleme: "nerede" bilgisi eksik');
     const J=JSON.parse(fs.readFileSync(path.join(__dirname,'../src/assets-pack/studio-drops/drop-02-bobo-sahneler/drop.json'),'utf8'));
-    for(const F of J.files.filter(f=>/^scene\./.test(f.assetSlot)))for(const h of F.hotspots){const inHero=h.yPercent>50&&h.xPercent>18&&h.xPercent<82;ok(!inHero,`drop-02: ${F.assetSlot}/${h.id} Bobo/kahraman alanında`)}
+    for(const F of J.files.filter(f=>/^scene\./.test(f.assetSlot)))for(const h of F.hotspots){const inHero=h.yPercent>50&&h.xPercent>18&&h.xPercent<82;ok(!inHero,`drop-02: ${F.assetSlot}/${h.id} Umi/kahraman alanında`)}
     fs.rmSync(T,{recursive:true,force:true})}
   const ms=Date.now()-t0;ok(ms<15000,'birim testleri yavaş: '+ms+'ms');
   if(errs.length){console.error('BİRİM HATALARI:\n- '+errs.join('\n- '));process.exit(1)}console.log(`birim: tamam (${ms} ms)`)})().catch(e=>{console.error(e);process.exit(1)});
