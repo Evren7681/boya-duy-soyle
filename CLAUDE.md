@@ -154,5 +154,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-18)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.70`; `main`'de `.71` (stüdyo paketleri 37–39) canlıya alınmak için kullanıcı onayı bekliyor. Sıradaki öneriler HANDOFF.md'de.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.71` (stüdyo paketleri 37–39), `main` ile aynı. Sıradaki öneriler HANDOFF.md'de.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.
