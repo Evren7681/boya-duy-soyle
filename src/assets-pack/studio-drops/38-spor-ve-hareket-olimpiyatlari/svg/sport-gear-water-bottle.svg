@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="p38_bottle">
+  <defs>
+    
+  <filter id="p38_bottle_paper" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"/>
+    <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply"/>
+  </filter>
+
+    <radialGradient id="p38_bottle_glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F2FAF8" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect x="12" y="12" width="216" height="216" rx="46" fill="url(#p38_bottle_glow)" stroke="#CBE6DE" stroke-width="4"/>
+  <g filter="url(#p38_bottle_paper)" stroke-linecap="round" stroke-linejoin="round">
+    
+        <ellipse cx="120" cy="194" rx="44" ry="10" fill="#CFE6DF"/>
+        <rect x="104" y="42" width="32" height="18" rx="7" fill="#F29E8B" stroke="#3D322C" stroke-width="4.5"/>
+        <rect x="94" y="58" width="52" height="18" rx="8" fill="#FFF8EE" stroke="#3D322C" stroke-width="4.5"/>
+        <rect x="82" y="76" width="76" height="114" rx="24" fill="#92CFC0" stroke="#3D322C" stroke-width="5.2"/>
+        <path d="M84 122 C102 114 138 130 156 122 L156 168 C156 180 146 188 134 188 L106 188 C94 188 84 180 84 168 Z" fill="#BCE4D9" opacity="0.65"/>
+        <path d="M120 100 C128 112 132 120 132 126 C132 134 126 140 120 140 C114 140 108 134 108 126 C108 120 112 112 120 100 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.5"/>
+        
+  </g>
+</svg>

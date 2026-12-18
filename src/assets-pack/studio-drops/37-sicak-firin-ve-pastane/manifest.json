@@ -1,0 +1,106 @@
+{
+  "packId": "37-sicak-firin-ve-pastane",
+  "title": "Bobo'nun Sıcak Fırını & Masal Pastanesi",
+  "version": "1.0.0",
+  "svgCount": 16,
+  "module": "warm-bakery-patisserie.js",
+  "globalNamespace": "window.BDS_BAKERY_PACK37",
+  "assets": [
+    {
+      "id": "sesame_simit",
+      "category": "treat",
+      "label": "Susamlı Simit",
+      "file": "svg/bakery-treat-sesame-simit.svg"
+    },
+    {
+      "id": "berry_cupcake",
+      "category": "treat",
+      "label": "Çilekli Kapkek",
+      "file": "svg/bakery-treat-berry-cupcake.svg"
+    },
+    {
+      "id": "smiling_croissant",
+      "category": "treat",
+      "label": "Gülümseyen Kruvasan",
+      "file": "svg/bakery-treat-smiling-croissant.svg"
+    },
+    {
+      "id": "cookie_friend",
+      "category": "treat",
+      "label": "Tarçınlı Kurabiye",
+      "file": "svg/bakery-treat-cookie-friend.svg"
+    },
+    {
+      "id": "warm_bread_loaf",
+      "category": "treat",
+      "label": "Köy Ekmeği",
+      "file": "svg/bakery-treat-warm-bread-loaf.svg"
+    },
+    {
+      "id": "fruit_tart",
+      "category": "treat",
+      "label": "Meyveli Tartolet",
+      "file": "svg/bakery-treat-fruit-tart.svg"
+    },
+    {
+      "id": "rolling_pin",
+      "category": "tool",
+      "label": "Ahşap Merdane",
+      "file": "svg/bakery-tool-rolling-pin.svg"
+    },
+    {
+      "id": "balloon_whisk",
+      "category": "tool",
+      "label": "Çırpıcı Tel",
+      "file": "svg/bakery-tool-balloon-whisk.svg"
+    },
+    {
+      "id": "piping_bag",
+      "category": "tool",
+      "label": "Krema Torbası",
+      "file": "svg/bakery-tool-piping-bag.svg"
+    },
+    {
+      "id": "oven_peel",
+      "category": "tool",
+      "label": "Fırın Küreği",
+      "file": "svg/bakery-tool-oven-peel.svg"
+    },
+    {
+      "id": "oven_mitt",
+      "category": "tool",
+      "label": "Fırın Eldiveni",
+      "file": "svg/bakery-tool-oven-mitt.svg"
+    },
+    {
+      "id": "flour_sifter",
+      "category": "tool",
+      "label": "Un Eleği",
+      "file": "svg/bakery-tool-flour-sifter.svg"
+    },
+    {
+      "id": "ribbon_pastry_box",
+      "category": "extra",
+      "label": "Kurdeleli Pasta Kutusu",
+      "file": "svg/bakery-extra-ribbon-pastry-box.svg"
+    },
+    {
+      "id": "milk_pitcher",
+      "category": "extra",
+      "label": "Sıcak Süt Sürahisi",
+      "file": "svg/bakery-extra-milk-pitcher.svg"
+    },
+    {
+      "id": "warm_morning_bakery",
+      "category": "scene",
+      "label": "Bobo’nun Sabah Fırını",
+      "file": "svg/bakery-scene-warm-morning-bakery.svg"
+    },
+    {
+      "id": "garden_pastry_terrace",
+      "category": "scene",
+      "label": "Çiçekli Pastane Terası",
+      "file": "svg/bakery-scene-garden-pastry-terrace.svg"
+    }
+  ]
+}

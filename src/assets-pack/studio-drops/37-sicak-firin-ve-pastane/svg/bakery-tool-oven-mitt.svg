@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="p37_mitt">
+  <defs>
+    
+  <filter id="p37_mitt_paper" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"/>
+    <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply"/>
+  </filter>
+
+    <radialGradient id="p37_mitt_glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFF5F2" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect x="12" y="12" width="216" height="216" rx="46" fill="url(#p37_mitt_glow)" stroke="#F4D5CC" stroke-width="4"/>
+  <g filter="url(#p37_mitt_paper)" stroke-linecap="round" stroke-linejoin="round">
+    
+        <path d="M84 188 L156 188 L156 108 C156 72 138 52 114 52 C88 52 72 72 72 106 L72 118 C58 114 48 124 52 138 C56 150 68 156 84 158 Z" fill="#EE9686" stroke="#3D322C" stroke-width="5.2"/>
+        <rect x="78" y="170" width="84" height="22" rx="9" fill="#FFF2DC" stroke="#3D322C" stroke-width="4.8"/>
+        <path d="M86 84 L144 126 M84 114 L146 156 M142 82 L84 124 M144 112 L94 152" stroke="#D97C6C" stroke-width="3.2" opacity="0.7"/>
+        <path d="M156 176 C168 170 176 178 170 188 C166 194 158 190 156 186" fill="none" stroke="#3D322C" stroke-width="4"/>
+        
+  </g>
+</svg>

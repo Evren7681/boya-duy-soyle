@@ -3226,3 +3226,8 @@ html.bds-still .jb-stage :is(.wd-kite.go,.wd-train.go,.wd-veh.go){animation:none
 .wd-pulse{animation:wdHintB .7s ease 3}@keyframes wdHintB{50%{transform:scale(1.08);box-shadow:0 0 0 8px rgba(255,216,77,.6)}}
 @media (prefers-reduced-motion:reduce){.jb-stage :is(.wd-spin svg,.wd-slowspin svg,.wd-rock svg,.wd-up,.wd-pin.go svg,.wd-free,.wd-bubble),.wd-pulse{animation:none}}
 html.bds-still .jb-stage :is(.wd-spin svg,.wd-slowspin svg,.wd-rock svg,.wd-up,.wd-pin.go svg,.wd-free){animation:none}
+/* Paket 37–39 */
+.jb-stage .wd-steam::after{content:"";position:absolute;left:30%;right:30%;top:-30%;height:40%;border-radius:50%;background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.85),transparent 70%);animation:wdSteam 1.6s ease-out infinite;pointer-events:none}
+@keyframes wdSteam{from{transform:translateY(20%) scale(.7);opacity:.9}to{transform:translateY(-40%) scale(1.2);opacity:0}}
+.jb-stage .wd-float svg{animation:wdFloatA 3s ease-in-out infinite}@keyframes wdFloatA{0%,100%{transform:translateX(-6%) rotate(-3deg)}50%{transform:translateX(6%) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.jb-stage .wd-steam::after,.jb-stage .wd-float svg{animation:none}}html.bds-still .jb-stage :is(.wd-steam::after,.wd-float svg){animation:none}

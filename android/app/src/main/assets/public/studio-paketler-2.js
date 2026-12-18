@@ -2721,4 +2721,623 @@
       <rect x="40" y="40" width="320" height="320" rx="28" fill="#FFFDF8" stroke="${C}" stroke-width="3.5"/>
       ${motif}
     </g>
-  </svg>`}typeof window<"u"&&(window.BDS_FESTIVAL_WORLD_PACK36={LIBRARY_ITEMS_4,WORLD_FRIENDS_4,WORLD_SCENES_2,FESTIVAL_WORLD_TALES_6,getFestivalWorldTaleById,playStoryChimeCue,renderLibraryItemSvg,renderWorldFriendSvg,renderWorldSceneSvg,renderFestivalWorldCoverSvg})})();
+  </svg>`}typeof window<"u"&&(window.BDS_FESTIVAL_WORLD_PACK36={LIBRARY_ITEMS_4,WORLD_FRIENDS_4,WORLD_SCENES_2,FESTIVAL_WORLD_TALES_6,getFestivalWorldTaleById,playStoryChimeCue,renderLibraryItemSvg,renderWorldFriendSvg,renderWorldSceneSvg,renderFestivalWorldCoverSvg})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},PAPER_FILTER=id=>`
+  <filter id="${id}_paper" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"/>
+    <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply"/>
+  </filter>
+`,WRAP_ICON=(id,inner,bgFill="#FFF6EA",ringFill="#F3DFC5")=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${id}">
+  <defs>
+    ${PAPER_FILTER(id)}
+    <radialGradient id="${id}_glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="${bgFill}" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect x="12" y="12" width="216" height="216" rx="46" fill="url(#${id}_glow)" stroke="${ringFill}" stroke-width="4"/>
+  <g filter="url(#${id}_paper)" stroke-linecap="round" stroke-linejoin="round">
+    ${inner}
+  </g>
+</svg>`,WRAP_SCENE=(id,inner)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="${id}">
+  <defs>
+    ${PAPER_FILTER(id)}
+    <linearGradient id="${id}_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE9C8"/>
+      <stop offset="55%" stop-color="#FFF5E6"/>
+      <stop offset="100%" stop-color="#F6DFC2"/>
+    </linearGradient>
+    <linearGradient id="${id}_wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E7BA8A"/>
+      <stop offset="100%" stop-color="#CFA06F"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#${id}_paper)" stroke-linecap="round" stroke-linejoin="round">
+    ${inner}
+  </g>
+</svg>`,BAKERY_TREATS_6=[{id:"sesame_simit",tr:"Susaml\u0131 Simit",en:"Sesame Simit",aroma:"\xC7\u0131t\u0131r & S\u0131cak",accent:"#E3A45B",noteFreq:523.25,storyCue:"F\u0131r\u0131ndan taze \xE7\u0131kt\u0131, \xE7\u0131t\u0131r susamlar dans ediyor!",svgFile:"bakery-treat-sesame-simit.svg"},{id:"berry_cupcake",tr:"\xC7ilekli Kapkek",en:"Berry Cupcake",aroma:"Tatl\u0131 & Yumu\u015Fak",accent:"#F09BA8",noteFreq:587.33,storyCue:"Pembe krema tepesinde minik bir \xE7ilek g\xFCl\xFCms\xFCyor!",svgFile:"bakery-treat-berry-cupcake.svg"},{id:"smiling_croissant",tr:"G\xFCl\xFCmseyen Kruvasan",en:"Smiling Croissant",aroma:"Tereya\u011Fl\u0131 & Kat Kat",accent:"#E9B168",noteFreq:659.25,storyCue:"Hilal gibi k\u0131vr\u0131lm\u0131\u015F, sabah g\xFCne\u015Fi kadar s\u0131cac\u0131k!",svgFile:"bakery-treat-smiling-croissant.svg"},{id:"cookie_friend",tr:"Tar\xE7\u0131nl\u0131 Kurabiye",en:"Cinnamon Cookie",aroma:"Tar\xE7\u0131nl\u0131 & Ne\u015Feli",accent:"#D69964",noteFreq:698.46,storyCue:"K\xFC\xE7\xFCk kakao damlalar\u0131yla payla\u015Fmaya haz\u0131r!",svgFile:"bakery-treat-cookie-friend.svg"},{id:"warm_bread_loaf",tr:"K\xF6y Ekme\u011Fi",en:"Warm Bread Loaf",aroma:"Doyurucu & Mis",accent:"#D89E63",noteFreq:783.99,storyCue:"\xDCst\xFCnden incecik s\u0131cak buhar y\xFCkseliyor.",svgFile:"bakery-treat-warm-bread-loaf.svg"},{id:"fruit_tart",tr:"Meyveli Tartolet",en:"Fruit Tart",aroma:"Meyveli & Ferah",accent:"#F3B46C",noteFreq:880,storyCue:"Yaban mersini, \u015Feftali ve kivi renk \u015F\xF6leni!",svgFile:"bakery-treat-fruit-tart.svg"}],BAKERY_TOOLS_6=[{id:"rolling_pin",tr:"Ah\u015Fap Merdane",en:"Wooden Rolling Pin",action:"Hamuru Nazik\xE7e A\xE7",accent:"#D7A474",noteFreq:440,svgFile:"bakery-tool-rolling-pin.svg"},{id:"balloon_whisk",tr:"\xC7\u0131rp\u0131c\u0131 Tel",en:"Balloon Whisk",action:"Kremay\u0131 K\xF6p\xFCrt",accent:"#9AB8C2",noteFreq:493.88,svgFile:"bakery-tool-balloon-whisk.svg"},{id:"piping_bag",tr:"Krema Torbas\u0131",en:"Piping Bag",action:"Y\u0131ld\u0131z S\xFCsleme Yap",accent:"#F1A4B4",noteFreq:554.37,svgFile:"bakery-tool-piping-bag.svg"},{id:"oven_peel",tr:"F\u0131r\u0131n K\xFCre\u011Fi",en:"Wooden Oven Peel",action:"Ekme\u011Fi G\xFCvenle \xC7\u0131kar",accent:"#C99663",noteFreq:622.25,svgFile:"bakery-tool-oven-peel.svg"},{id:"oven_mitt",tr:"F\u0131r\u0131n Eldiveni",en:"Quilted Oven Mitt",action:"Minik Elleri Koru",accent:"#E88C7D",noteFreq:659.25,svgFile:"bakery-tool-oven-mitt.svg"},{id:"flour_sifter",tr:"Un Ele\u011Fi",en:"Flour Sifter",action:"Kar Gibi Un Ele",accent:"#9FC4B5",noteFreq:739.99,svgFile:"bakery-tool-flour-sifter.svg"}],BAKERY_EXTRAS_2=[{id:"ribbon_pastry_box",tr:"Kurdeleli Pasta Kutusu",en:"Ribbon Pastry Box",subtitle:"Arkada\u015F\u0131na Hediye Paketi",accent:"#F4A9B8",noteFreq:783.99,svgFile:"bakery-extra-ribbon-pastry-box.svg"},{id:"milk_pitcher",tr:"S\u0131cak S\xFCt S\xFCrahisi",en:"Warm Milk Pitcher",subtitle:"Kurabiyenin En \u0130yi Dostu",accent:"#9BC1D8",noteFreq:880,svgFile:"bakery-extra-milk-pitcher.svg"}],BAKERY_SCENES_2=[{id:"warm_morning_bakery",tr:"Bobo\u2019nun Sabah F\u0131r\u0131n\u0131",en:"Bobo Warm Morning Bakery",mood:"Sabah G\xFCne\u015Fi & Ta\u015F F\u0131r\u0131n",svgFile:"bakery-scene-warm-morning-bakery.svg"},{id:"garden_pastry_terrace",tr:"\xC7i\xE7ekli Pastane Teras\u0131",en:"Flower Pastry Terrace",mood:"Bah\xE7ede Payla\u015F\u0131m Sofras\u0131",svgFile:"bakery-scene-garden-pastry-terrace.svg"}];function renderBakeryTreatSvg(id){switch(id){case"sesame_simit":return WRAP_ICON("p37_simit",`
+        <ellipse cx="120" cy="186" rx="64" ry="12" fill="#E9D2B5"/>
+        <path d="M120 50 C162 50 192 80 192 122 C192 164 162 192 120 192 C78 192 48 164 48 122 C48 80 78 50 120 50 Z M120 84 C98 84 82 100 82 122 C82 144 98 158 120 158 C142 158 158 144 158 122 C158 100 142 84 120 84 Z" fill="#E3A154" stroke="#3D322C" stroke-width="5.5" fill-rule="evenodd"/>
+        <path d="M72 86 C86 68 106 60 126 62" fill="none" stroke="#F6CE8E" stroke-width="7"/>
+        <path d="M158 76 C174 92 180 112 178 134" fill="none" stroke="#C8813B" stroke-width="5"/>
+        <path d="M62 134 C66 156 84 174 106 178" fill="none" stroke="#C8813B" stroke-width="5"/>
+        <path d="M90 68 L98 78 M124 58 L128 70 M156 72 L148 82 M174 102 L164 108 M174 140 L162 138 M148 172 L142 162 M114 182 L116 170 M80 166 L88 158 M62 132 L72 130 M64 96 L76 102" stroke="#3D322C" stroke-width="3.5" opacity="0.45"/>
+        <g fill="#FFF5DA" stroke="#3D322C" stroke-width="1.8">
+          <ellipse cx="104" cy="68" rx="4.5" ry="2.4" transform="rotate(-24 104 68)"/>
+          <ellipse cx="138" cy="67" rx="4.5" ry="2.4" transform="rotate(18 138 67)"/>
+          <ellipse cx="166" cy="92" rx="4.5" ry="2.4" transform="rotate(52 166 92)"/>
+          <ellipse cx="172" cy="126" rx="4.5" ry="2.4" transform="rotate(86 172 126)"/>
+          <ellipse cx="154" cy="160" rx="4.5" ry="2.4" transform="rotate(-40 154 160)"/>
+          <ellipse cx="122" cy="174" rx="4.5" ry="2.4"/>
+          <ellipse cx="88" cy="162" rx="4.5" ry="2.4" transform="rotate(35 88 162)"/>
+          <ellipse cx="66" cy="126" rx="4.5" ry="2.4" transform="rotate(80 66 126)"/>
+          <ellipse cx="74" cy="90" rx="4.5" ry="2.4" transform="rotate(-48 74 90)"/>
+        </g>
+        <path d="M98 38 C94 30 100 24 96 18 M122 34 C118 26 124 20 120 14 M144 40 C140 32 146 26 142 20" fill="none" stroke="#D89B63" stroke-width="3.2" opacity="0.7"/>
+        `,"#FFF6E8","#F2D9B8");case"berry_cupcake":return WRAP_ICON("p37_cupcake",`
+        <ellipse cx="120" cy="192" rx="58" ry="11" fill="#EBD0D5"/>
+        <path d="M74 132 L166 132 L154 186 C152 192 146 194 120 194 C94 194 88 192 86 186 Z" fill="#A9D3C7" stroke="#3D322C" stroke-width="5"/>
+        <path d="M94 134 L100 190 M120 134 L120 192 M146 134 L140 190" stroke="#7FB1A4" stroke-width="4"/>
+        <path d="M62 132 C58 108 78 96 96 98 C90 80 106 66 126 68 C144 70 154 84 150 96 C168 96 182 110 176 132 C170 142 70 142 62 132 Z" fill="#F9B8C6" stroke="#3D322C" stroke-width="5"/>
+        <path d="M78 122 C96 112 144 112 162 122" fill="none" stroke="#FFE0E7" stroke-width="6"/>
+        <path d="M120 44 C132 44 140 54 136 66 C132 76 125 82 120 82 C115 82 108 76 104 66 C100 54 108 44 120 44 Z" fill="#E86E78" stroke="#3D322C" stroke-width="4.5"/>
+        <path d="M110 46 C116 38 124 38 130 46" fill="#7DB584" stroke="#3D322C" stroke-width="3.5"/>
+        <circle cx="104" cy="156" r="3.5" fill="#3D322C"/>
+        <circle cx="136" cy="156" r="3.5" fill="#3D322C"/>
+        <path d="M112 164 C116 170 124 170 128 164" fill="none" stroke="#3D322C" stroke-width="3.8"/>
+        <circle cx="94" cy="162" r="5" fill="#F29EB0" opacity="0.65"/>
+        <circle cx="146" cy="162" r="5" fill="#F29EB0" opacity="0.65"/>
+        <circle cx="88" cy="108" r="3.2" fill="#FFF3B8"/>
+        <circle cx="152" cy="106" r="3.2" fill="#BCE3D4"/>
+        <circle cx="122" cy="94" r="3.2" fill="#FFF3B8"/>
+        `,"#FFF3F5","#F5D2DA");case"smiling_croissant":return WRAP_ICON("p37_croissant",`
+        <ellipse cx="120" cy="182" rx="68" ry="12" fill="#ECD8BE"/>
+        <path d="M52 152 C44 128 58 98 84 86 C104 76 136 76 156 86 C182 98 196 128 188 152 C182 164 166 164 156 152 C142 138 98 138 84 152 C74 164 58 164 52 152 Z" fill="#EDB464" stroke="#3D322C" stroke-width="5.5"/>
+        <path d="M88 86 C80 106 80 128 88 146 M152 86 C160 106 160 128 152 146" fill="none" stroke="#3D322C" stroke-width="4.5"/>
+        <path d="M64 114 C62 128 66 142 74 152 M176 114 C178 128 174 142 166 152" fill="none" stroke="#C9873E" stroke-width="4"/>
+        <path d="M98 92 C110 86 130 86 142 92" fill="none" stroke="#FCE0A6" stroke-width="6"/>
+        <circle cx="108" cy="112" r="3.8" fill="#3D322C"/>
+        <circle cx="132" cy="112" r="3.8" fill="#3D322C"/>
+        <path d="M113 122 C117 128 123 128 127 122" fill="none" stroke="#3D322C" stroke-width="3.8"/>
+        <circle cx="98" cy="118" r="5" fill="#F09E8E" opacity="0.55"/>
+        <circle cx="142" cy="118" r="5" fill="#F09E8E" opacity="0.55"/>
+        `,"#FFF8EC","#F2DCB8");case"cookie_friend":return WRAP_ICON("p37_cookie",`
+        <ellipse cx="120" cy="190" rx="58" ry="11" fill="#EBD7C2"/>
+        <path d="M120 52 C146 50 176 66 184 96 C192 124 182 160 158 176 C132 192 94 190 72 170 C50 150 48 112 62 86 C74 62 96 54 120 52 Z" fill="#DCA068" stroke="#3D322C" stroke-width="5.5"/>
+        <path d="M78 76 C94 64 118 60 140 66" fill="none" stroke="#F4C795" stroke-width="6"/>
+        <circle cx="88" cy="86" r="7" fill="#6D4B3A" stroke="#3D322C" stroke-width="3"/>
+        <circle cx="152" cy="84" r="6.5" fill="#6D4B3A" stroke="#3D322C" stroke-width="3"/>
+        <circle cx="164" cy="134" r="7.5" fill="#6D4B3A" stroke="#3D322C" stroke-width="3"/>
+        <circle cx="82" cy="144" r="6.5" fill="#6D4B3A" stroke="#3D322C" stroke-width="3"/>
+        <circle cx="122" cy="166" r="6" fill="#6D4B3A" stroke="#3D322C" stroke-width="3"/>
+        <circle cx="105" cy="114" r="4.2" fill="#3D322C"/>
+        <circle cx="135" cy="114" r="4.2" fill="#3D322C"/>
+        <path d="M111 128 C116 135 124 135 129 128" fill="none" stroke="#3D322C" stroke-width="4"/>
+        <circle cx="94" cy="122" r="5.5" fill="#F09A8E" opacity="0.6"/>
+        <circle cx="146" cy="122" r="5.5" fill="#F09A8E" opacity="0.6"/>
+        `,"#FFF6ED","#EED5BE");case"warm_bread_loaf":return WRAP_ICON("p37_bread",`
+        <ellipse cx="120" cy="186" rx="70" ry="12" fill="#EBD6BD"/>
+        <path d="M52 146 C50 100 78 76 120 76 C162 76 190 100 188 146 C188 166 172 176 120 176 C68 176 52 166 52 146 Z" fill="#DDA063" stroke="#3D322C" stroke-width="5.5"/>
+        <path d="M58 144 C78 156 162 156 182 144" fill="none" stroke="#B97B42" stroke-width="4.5"/>
+        <path d="M84 96 C92 108 102 114 114 116" fill="none" stroke="#F7D8A8" stroke-width="7"/>
+        <path d="M112 88 C122 100 132 106 144 108" fill="none" stroke="#F7D8A8" stroke-width="7"/>
+        <path d="M140 94 C148 104 156 110 166 112" fill="none" stroke="#F7D8A8" stroke-width="6"/>
+        <path d="M86 98 C94 108 102 112 112 114 M114 90 C122 100 130 104 140 106 M142 96 C150 104 156 108 164 110" fill="none" stroke="#3D322C" stroke-width="3.2"/>
+        <path d="M96 60 C92 50 100 42 96 34 M120 56 C116 46 124 38 120 30 M144 60 C140 50 148 42 144 34" fill="none" stroke="#D9A06B" stroke-width="3.5" opacity="0.75"/>
+        `,"#FFF7EC","#EFD8BC");default:return WRAP_ICON("p37_tart",`
+        <ellipse cx="120" cy="186" rx="68" ry="12" fill="#EBD8C3"/>
+        <path d="M56 130 L184 130 L170 174 C166 182 154 184 120 184 C86 184 74 182 70 174 Z" fill="#E3AA6B" stroke="#3D322C" stroke-width="5.2"/>
+        <path d="M54 130 C54 118 66 116 74 124 C82 116 94 116 102 124 C110 116 122 116 130 124 C138 116 150 116 158 124 C166 116 178 118 186 130 Z" fill="#F4C586" stroke="#3D322C" stroke-width="4.5"/>
+        <ellipse cx="120" cy="118" rx="54" ry="16" fill="#FFF2CA" stroke="#3D322C" stroke-width="4"/>
+        <circle cx="92" cy="108" r="14" fill="#90C78B" stroke="#3D322C" stroke-width="4"/>
+        <circle cx="92" cy="108" r="5" fill="#E8F6DF"/>
+        <path d="M110 92 C122 80 142 86 144 104 C134 116 112 114 110 92 Z" fill="#F29B6B" stroke="#3D322C" stroke-width="4"/>
+        <circle cx="148" cy="108" r="12" fill="#7D8EC4" stroke="#3D322C" stroke-width="4"/>
+        <circle cx="118" cy="116" r="11" fill="#E97582" stroke="#3D322C" stroke-width="4"/>
+        <path d="M126 76 C136 66 148 70 144 82 C136 86 128 84 126 76 Z" fill="#78B27E" stroke="#3D322C" stroke-width="3.5"/>
+        `,"#FFF8EE","#F0DAC0")}}function renderBakeryToolSvg(id){switch(id){case"rolling_pin":return WRAP_ICON("p37_pin",`
+        <g transform="rotate(-28 120 120)">
+          <rect x="28" y="108" width="28" height="24" rx="11" fill="#C48F5C" stroke="#3D322C" stroke-width="4.8"/>
+          <rect x="184" y="108" width="28" height="24" rx="11" fill="#C48F5C" stroke="#3D322C" stroke-width="4.8"/>
+          <rect x="52" y="94" width="136" height="52" rx="18" fill="#E5B480" stroke="#3D322C" stroke-width="5.2"/>
+          <path d="M68 108 L172 108" stroke="#F8DCBA" stroke-width="6"/>
+          <path d="M74 128 C98 122 142 134 166 126" fill="none" stroke="#C5905D" stroke-width="3.5"/>
+        </g>
+        <circle cx="176" cy="176" r="8" fill="#FFFFFF" stroke="#E5D5C0" stroke-width="2.5"/>
+        <circle cx="160" cy="186" r="5" fill="#FFFFFF" stroke="#E5D5C0" stroke-width="2"/>
+        `,"#FFF7EE","#EED9C0");case"balloon_whisk":return WRAP_ICON("p37_whisk",`
+        <g transform="rotate(-34 120 120)">
+          <rect x="108" y="138" width="24" height="66" rx="12" fill="#9BC3B5" stroke="#3D322C" stroke-width="5"/>
+          <circle cx="120" cy="190" r="4.5" fill="#FFF7EE" stroke="#3D322C" stroke-width="3"/>
+          <rect x="106" y="128" width="28" height="14" rx="6" fill="#D2DCE2" stroke="#3D322C" stroke-width="4"/>
+          <path d="M120 128 C84 114 78 52 120 38 C162 52 156 114 120 128 Z" fill="none" stroke="#3D322C" stroke-width="4.5"/>
+          <path d="M120 128 C96 108 94 56 120 40 C146 56 144 108 120 128 Z" fill="none" stroke="#6E828E" stroke-width="3.8"/>
+          <path d="M120 128 L120 40" stroke="#3D322C" stroke-width="3.5"/>
+        </g>
+        <circle cx="72" cy="74" r="6" fill="#FCE6B4"/>
+        <circle cx="174" cy="164" r="5" fill="#FCE6B4"/>
+        `,"#F4FAF8","#D2E7DF");case"piping_bag":return WRAP_ICON("p37_piping",`
+        <g transform="rotate(-24 120 120)">
+          <path d="M76 58 L164 58 L128 164 L112 164 Z" fill="#F9C5D2" stroke="#3D322C" stroke-width="5"/>
+          <path d="M84 82 L154 82 M94 108 L146 108 M102 134 L138 134" stroke="#FFFFFF" stroke-width="5" opacity="0.65"/>
+          <path d="M110 162 L130 162 L126 184 L114 184 Z" fill="#D5DFE6" stroke="#3D322C" stroke-width="4.2"/>
+          <path d="M76 58 C88 42 152 42 164 58" fill="#F29EB4" stroke="#3D322C" stroke-width="4.8"/>
+        </g>
+        <path d="M156 168 C164 156 184 160 184 174 C184 188 164 194 154 184 C148 178 152 172 156 168 Z" fill="#FFF0C8" stroke="#3D322C" stroke-width="4"/>
+        `,"#FFF4F7","#F4D2DD");case"oven_peel":return WRAP_ICON("p37_peel",`
+        <g transform="rotate(-32 120 120)">
+          <rect x="111" y="138" width="18" height="72" rx="9" fill="#C99664" stroke="#3D322C" stroke-width="4.8"/>
+          <path d="M70 54 C70 40 170 40 170 54 L164 134 C162 142 152 146 120 146 C88 146 78 142 76 134 Z" fill="#E6B885" stroke="#3D322C" stroke-width="5.2"/>
+          <path d="M86 64 L86 128 M120 56 L120 132 M154 64 L154 128" stroke="#CFA06E" stroke-width="3.5"/>
+          <circle cx="120" cy="196" r="4" fill="#FFF7EE" stroke="#3D322C" stroke-width="2.8"/>
+        </g>
+        `,"#FFF8EE","#EEDAC0");case"oven_mitt":return WRAP_ICON("p37_mitt",`
+        <path d="M84 188 L156 188 L156 108 C156 72 138 52 114 52 C88 52 72 72 72 106 L72 118 C58 114 48 124 52 138 C56 150 68 156 84 158 Z" fill="#EE9686" stroke="#3D322C" stroke-width="5.2"/>
+        <rect x="78" y="170" width="84" height="22" rx="9" fill="#FFF2DC" stroke="#3D322C" stroke-width="4.8"/>
+        <path d="M86 84 L144 126 M84 114 L146 156 M142 82 L84 124 M144 112 L94 152" stroke="#D97C6C" stroke-width="3.2" opacity="0.7"/>
+        <path d="M156 176 C168 170 176 178 170 188 C166 194 158 190 156 186" fill="none" stroke="#3D322C" stroke-width="4"/>
+        `,"#FFF5F2","#F4D5CC");default:return WRAP_ICON("p37_sifter",`
+        <path d="M74 74 L160 74 L152 152 L82 152 Z" fill="#A8CFC0" stroke="#3D322C" stroke-width="5.2"/>
+        <ellipse cx="117" cy="74" rx="43" ry="11" fill="#FFF7EB" stroke="#3D322C" stroke-width="4.5"/>
+        <path d="M158 92 C182 92 186 134 154 136" fill="none" stroke="#3D322C" stroke-width="5.5"/>
+        <path d="M88 152 L146 152" stroke="#3D322C" stroke-width="4"/>
+        <path d="M90 112 L144 112" stroke="#7BA796" stroke-width="4"/>
+        <g fill="#FFFFFF" stroke="#D8C8B4" stroke-width="2">
+          <circle cx="96" cy="170" r="4"/>
+          <circle cx="116" cy="176" r="4.5"/>
+          <circle cx="136" cy="168" r="4"/>
+          <circle cx="106" cy="190" r="3.8"/>
+          <circle cx="128" cy="192" r="4"/>
+        </g>
+        `,"#F4FAF7","#D2E6DC")}}function renderBakeryExtraSvg(id){return id==="ribbon_pastry_box"?WRAP_ICON("p37_box",`
+      <ellipse cx="120" cy="190" rx="70" ry="12" fill="#EBD5DC"/>
+      <rect x="54" y="102" width="132" height="82" rx="14" fill="#FFF3E4" stroke="#3D322C" stroke-width="5.2"/>
+      <rect x="46" y="84" width="148" height="26" rx="10" fill="#FAD0DC" stroke="#3D322C" stroke-width="5"/>
+      <rect x="108" y="84" width="24" height="100" fill="#EA8FA8" stroke="#3D322C" stroke-width="4"/>
+      <path d="M120 84 C98 54 74 68 88 84 Z M120 84 C142 54 166 68 152 84 Z" fill="#F29DB4" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="120" cy="84" r="8" fill="#E47E9A" stroke="#3D322C" stroke-width="4"/>
+      `,"#FFF4F7","#F3D4DE"):WRAP_ICON("p37_pitcher",`
+    <ellipse cx="120" cy="190" rx="56" ry="11" fill="#D7E5EE"/>
+    <path d="M84 72 C76 72 72 64 80 60 L152 60 C158 60 158 72 148 76 L156 172 C156 184 146 190 118 190 C90 190 80 184 80 172 Z" fill="#FDFBF7" stroke="#3D322C" stroke-width="5.2"/>
+    <path d="M150 92 C180 94 182 148 154 154" fill="none" stroke="#3D322C" stroke-width="5.5"/>
+    <path d="M84 114 C102 108 134 120 152 114 L154 170 C154 182 144 186 118 186 C92 186 82 182 82 170 Z" fill="#B9D9EA" opacity="0.55"/>
+    <path d="M84 142 L152 142 M84 158 L152 158" stroke="#8FB7D0" stroke-width="4"/>
+    `,"#F3F9FC","#D0E3EF")}function renderBakerySceneSvg(id){return id==="warm_morning_bakery"?WRAP_SCENE("p37_scene_morning",`
+      <rect width="1280" height="720" fill="url(#p37_scene_morning_sky)"/>
+      <rect x="0" y="0" width="1280" height="470" fill="#FFF3E0"/>
+      <rect x="0" y="468" width="1280" height="252" fill="#F0D7BA"/>
+      <rect x="92" y="76" width="276" height="240" rx="28" fill="#DDF0F8" stroke="#3D322C" stroke-width="6"/>
+      <circle cx="176" cy="146" r="38" fill="#FCE094"/>
+      <path d="M94 268 C158 240 232 246 366 266 L366 314 L94 314 Z" fill="#BBD8A4"/>
+      <line x1="230" y1="76" x2="230" y2="316" stroke="#3D322C" stroke-width="5"/>
+      <line x1="92" y1="196" x2="368" y2="196" stroke="#3D322C" stroke-width="5"/>
+      <path d="M446 470 L446 250 C446 138 526 88 640 88 C754 88 834 138 834 250 L834 470 Z" fill="#E8C9AE" stroke="#3D322C" stroke-width="6.5"/>
+      <path d="M518 470 L518 292 C518 220 570 184 640 184 C710 184 762 220 762 292 L762 470 Z" fill="#6F4C3E" stroke="#3D322C" stroke-width="6"/>
+      <path d="M542 468 C552 384 596 350 640 350 C684 350 728 384 738 468 Z" fill="#F4A261"/>
+      <path d="M582 468 C592 414 618 394 640 394 C662 394 688 414 698 468 Z" fill="#FFE08C"/>
+      <rect x="910" y="148" width="290" height="22" rx="10" fill="#CFA06F" stroke="#3D322C" stroke-width="5"/>
+      <rect x="910" y="280" width="290" height="22" rx="10" fill="#CFA06F" stroke="#3D322C" stroke-width="5"/>
+      <ellipse cx="976" cy="126" rx="44" ry="24" fill="#DDA063" stroke="#3D322C" stroke-width="4.5"/>
+      <ellipse cx="1084" cy="126" rx="44" ry="24" fill="#E5AE6E" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="964" cy="252" r="26" fill="#E3A154" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="964" cy="252" r="10" fill="#FFF3E0" stroke="#3D322C" stroke-width="3.5"/>
+      <circle cx="1050" cy="252" r="26" fill="#E3A154" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="1050" cy="252" r="10" fill="#FFF3E0" stroke="#3D322C" stroke-width="3.5"/>
+      <path d="M1110 278 L1158 278 L1152 246 L1116 246 Z" fill="#A9D3C7" stroke="#3D322C" stroke-width="4"/>
+      <path d="M1108 248 C1114 224 1154 224 1160 248 Z" fill="#F9B8C6" stroke="#3D322C" stroke-width="4"/>
+      <rect x="52" y="458" width="1176" height="44" rx="16" fill="url(#p37_scene_morning_wood)" stroke="#3D322C" stroke-width="6"/>
+      <rect x="78" y="502" width="1124" height="180" rx="18" fill="#F7E4CC" stroke="#3D322C" stroke-width="5.5"/>
+      <path d="M260 504 L260 680 M450 504 L450 680 M640 504 L640 680 M830 504 L830 680 M1020 504 L1020 680" stroke="#E2C4A2" stroke-width="4"/>
+      <path d="M36 44 Q640 112 1244 44" fill="none" stroke="#3D322C" stroke-width="4"/>
+      <polygon points="150,58 190,62 168,104" fill="#F4A9B8" stroke="#3D322C" stroke-width="3.5"/>
+      <polygon points="310,72 352,74 330,116" fill="#FCE094" stroke="#3D322C" stroke-width="3.5"/>
+      <polygon points="928,74 970,72 950,116" fill="#A9D3C7" stroke="#3D322C" stroke-width="3.5"/>
+      <polygon points="1090,62 1130,58 1112,104" fill="#F4A9B8" stroke="#3D322C" stroke-width="3.5"/>
+      `):WRAP_SCENE("p37_scene_terrace",`
+    <rect width="1280" height="720" fill="#E4F4FA"/>
+    <circle cx="1090" cy="128" r="56" fill="#FCE397"/>
+    <path d="M0 440 C260 390 520 404 780 424 C980 440 1140 412 1280 430 L1280 720 L0 720 Z" fill="#C7DFA9"/>
+    <rect x="0" y="514" width="1280" height="206" fill="#EBDAC2" stroke="#3D322C" stroke-width="5"/>
+    <path d="M60 80 L1220 80 L1254 220 L26 220 Z" fill="#FFF5EA" stroke="#3D322C" stroke-width="6"/>
+    <path d="M180 80 L280 80 L268 220 L164 220 Z M420 80 L520 80 L516 220 L412 220 Z M660 80 L760 80 L764 220 L660 220 Z M900 80 L1000 80 L1012 220 L908 220 Z" fill="#F3A6B6" opacity="0.82"/>
+    <path d="M26 220 Q92 256 158 220 Q224 256 290 220 Q356 256 422 220 Q488 256 554 220 Q620 256 686 220 Q752 256 818 220 Q884 256 950 220 Q1016 256 1082 220 Q1148 256 1214 220 Q1234 236 1254 220" fill="#FFF5EA" stroke="#3D322C" stroke-width="5.5"/>
+    <path d="M120 490 L196 490 L184 556 L132 556 Z" fill="#DF9C76" stroke="#3D322C" stroke-width="5"/>
+    <circle cx="158" cy="456" r="24" fill="#F4A9B8" stroke="#3D322C" stroke-width="4"/>
+    <circle cx="158" cy="456" r="8" fill="#FCE094"/>
+    <path d="M1084 490 L1160 490 L1148 556 L1096 556 Z" fill="#DF9C76" stroke="#3D322C" stroke-width="5"/>
+    <circle cx="1122" cy="456" r="24" fill="#A9D3C7" stroke="#3D322C" stroke-width="4"/>
+    <circle cx="1122" cy="456" r="8" fill="#FCE094"/>
+    <ellipse cx="640" cy="542" rx="280" ry="52" fill="#FFF6EC" stroke="#3D322C" stroke-width="6"/>
+    <path d="M406 560 L406 672 M874 560 L874 672 M640 594 L640 688" stroke="#3D322C" stroke-width="9"/>
+    <ellipse cx="640" cy="526" rx="112" ry="22" fill="#FAD2DD" stroke="#3D322C" stroke-width="4.5"/>
+    <path d="M582 518 C590 486 690 486 698 518 Z" fill="#F2B86A" stroke="#3D322C" stroke-width="4.5"/>
+    `)}function playBakeryDingCue(freq=659.25){if(typeof window>"u")return;const AudioCtx=__bdsSes();if(AudioCtx)try{const ctx=new AudioCtx,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle",osc.frequency.setValueAtTime(freq,ctx.currentTime),osc.frequency.exponentialRampToValueAtTime(freq*1.25,ctx.currentTime+.14),gain.gain.setValueAtTime(.001,ctx.currentTime),gain.gain.exponentialRampToValueAtTime(.14,ctx.currentTime+.025),gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.36),osc.connect(gain),gain.connect(ctx.destination),osc.start(),osc.stop(ctx.currentTime+.38)}catch{}}typeof window<"u"&&(window.BDS_BAKERY_PACK37={BAKERY_TREATS_6,BAKERY_TOOLS_6,BAKERY_EXTRAS_2,BAKERY_SCENES_2,renderBakeryTreatSvg,renderBakeryToolSvg,renderBakeryExtraSvg,renderBakerySceneSvg,playBakeryDingCue})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},PAPER_FILTER=id=>`
+  <filter id="${id}_paper" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"/>
+    <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply"/>
+  </filter>
+`,WRAP_ICON=(id,inner,bgFill="#F3FAF4",ringFill="#CFE6D4")=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${id}">
+  <defs>
+    ${PAPER_FILTER(id)}
+    <radialGradient id="${id}_glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="${bgFill}" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect x="12" y="12" width="216" height="216" rx="46" fill="url(#${id}_glow)" stroke="${ringFill}" stroke-width="4"/>
+  <g filter="url(#${id}_paper)" stroke-linecap="round" stroke-linejoin="round">
+    ${inner}
+  </g>
+</svg>`,WRAP_SCENE=(id,inner)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="${id}">
+  <defs>
+    ${PAPER_FILTER(id)}
+    <linearGradient id="${id}_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CBEBFA"/>
+      <stop offset="65%" stop-color="#EDF8FD"/>
+      <stop offset="100%" stop-color="#FFF5DF"/>
+    </linearGradient>
+    <linearGradient id="${id}_grass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B9DCA0"/>
+      <stop offset="100%" stop-color="#96C47E"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#${id}_paper)" stroke-linecap="round" stroke-linejoin="round">
+    ${inner}
+  </g>
+</svg>`,SPORTS_GAMES_6=[{id:"soccer_ball",tr:"Dostluk Futbol Topu",en:"Friendship Soccer Ball",moveCue:"Pas ver, tak\u0131mca g\xFCl\xFCmse!",accent:"#82B98C",noteFreq:523.25,svgFile:"sport-game-soccer-ball.svg"},{id:"basketball_hoop",tr:"Minik Basket Potas\u0131",en:"Mini Basketball Hoop",moveCue:"Z\u0131pla, at, alk\u0131\u015Fla!",accent:"#EE9E6C",noteFreq:587.33,svgFile:"sport-game-basketball-hoop.svg"},{id:"jump_rope",tr:"Renkli Atlama \u0130pi",en:"Colorful Jump Rope",moveCue:"Bir-iki-\xFC\xE7, ritimle z\u0131pla!",accent:"#F09AA8",noteFreq:659.25,svgFile:"sport-game-jump-rope.svg"},{id:"balance_scooter",tr:"Denge Scooter\u0131",en:"Balance Scooter",moveCue:"Kask\u0131n\u0131 tak, r\xFCzg\xE2rla s\xFCz\xFCl!",accent:"#8BB9D9",noteFreq:698.46,svgFile:"sport-game-balance-scooter.svg"},{id:"yoga_mat",tr:"Kedi-Ku\u015F Yoga Mat\u0131",en:"Stretchy Yoga Mat",moveCue:"Derin nefes al, a\u011Fa\xE7 gibi uza!",accent:"#B4A1D6",noteFreq:783.99,svgFile:"sport-game-yoga-mat.svg"},{id:"flying_frisbee",tr:"U\xE7an Frizbi",en:"Flying Frisbee",moveCue:"Yumu\u015Fak\xE7a at, birlikte yakala!",accent:"#F2C166",noteFreq:880,svgFile:"sport-game-flying-frisbee.svg"}],SPORTS_GEAR_6=[{id:"comfy_sneaker",tr:"Ko\u015Fu Ayakkab\u0131s\u0131",en:"Comfy Running Sneaker",tip:"H\u0131zl\u0131 ve g\xFCvenli ad\u0131mlar!",accent:"#8AB8D8",noteFreq:440,svgFile:"sport-gear-comfy-sneaker.svg"},{id:"water_bottle",tr:"Su Mataras\u0131",en:"Water Bottle",tip:"Oyun molas\u0131nda su i\xE7!",accent:"#8AC9BA",noteFreq:493.88,svgFile:"sport-gear-water-bottle.svg"},{id:"sun_cap",tr:"G\xFCne\u015F \u015Eapkas\u0131",en:"Sunny Sport Cap",tip:"G\xFCne\u015Fli g\xFCnde ba\u015F\u0131n\u0131 koru!",accent:"#F2C572",noteFreq:554.37,svgFile:"sport-gear-sun-cap.svg"},{id:"cheer_whistle",tr:"Oyun D\xFCd\xFC\u011F\xFC",en:"Fair-Play Whistle",tip:"Adil oyun ba\u015Flas\u0131n: Fiiiuu!",accent:"#E99488",noteFreq:622.25,svgFile:"sport-gear-cheer-whistle.svg"},{id:"mini_trampoline",tr:"Z\u0131pz\u0131p Trambolin",en:"Mini Trampoline",tip:"Bulutlara kadar yumu\u015Fak s\u0131\xE7ra!",accent:"#98C496",noteFreq:659.25,svgFile:"sport-gear-mini-trampoline.svg"},{id:"course_flag",tr:"Parkur Bayra\u011F\u0131",en:"Course Finish Flag",tip:"Herkes biti\u015Fte kucakla\u015F\u0131r!",accent:"#F2A3B2",noteFreq:739.99,svgFile:"sport-gear-course-flag.svg"}],SPORTS_MEDALS_2=[{id:"friendship_trophy",tr:"Dostluk Kupas\u0131",en:"Friendship Trophy",subtitle:"Centilmenlik & Payla\u015F\u0131m \xD6d\xFCl\xFC",accent:"#F2C464",noteFreq:783.99,svgFile:"sport-medal-friendship-trophy.svg"},{id:"rainbow_medal",tr:"G\xF6kku\u015Fa\u011F\u0131 Madalyas\u0131",en:"Rainbow Medal",subtitle:"Deneyen Her \xC7ocuk \u015Eampiyon!",accent:"#F09CA8",noteFreq:880,svgFile:"sport-medal-rainbow-medal.svg"}],SPORTS_SCENES_2=[{id:"sunny_grass_field",tr:"G\xFCne\u015Fli \xC7im Saha",en:"Sunny Grass Field",mood:"Tak\u0131m Oyunu & Ne\u015Feli Trib\xFCn",svgFile:"sport-scene-sunny-grass-field.svg"},{id:"rainbow_obstacle_park",tr:"G\xF6kku\u015Fa\u011F\u0131 Hareket Parkuru",en:"Rainbow Obstacle Park",mood:"Denge, S\u0131\xE7rama & Dostluk Biti\u015Fi",svgFile:"sport-scene-rainbow-obstacle-park.svg"}];function renderSportGameSvg(id){switch(id){case"soccer_ball":return WRAP_ICON("p38_soccer",`
+        <ellipse cx="120" cy="192" rx="56" ry="11" fill="#CDE1C6"/>
+        <circle cx="120" cy="120" r="68" fill="#FFFDF8" stroke="#3D322C" stroke-width="5.5"/>
+        <polygon points="120,96 142,112 134,138 106,138 98,112" fill="#6F8C9B" stroke="#3D322C" stroke-width="4.2"/>
+        <path d="M120 96 L120 62 M142 112 L176 98 M134 138 L156 172 M106 138 L84 172 M98 112 L64 98" stroke="#3D322C" stroke-width="4"/>
+        <path d="M104 54 L120 64 L136 54" fill="#6F8C9B" stroke="#3D322C" stroke-width="3.8"/>
+        <path d="M174 84 L174 102 L188 114" fill="#6F8C9B" stroke="#3D322C" stroke-width="3.8"/>
+        <path d="M66 84 L66 102 L52 114" fill="#6F8C9B" stroke="#3D322C" stroke-width="3.8"/>
+        <path d="M88 74 C98 66 112 62 126 62" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.7"/>
+        `,"#F2FAF2","#CBE4CD");case"basketball_hoop":return WRAP_ICON("p38_hoop",`
+        <rect x="44" y="42" width="152" height="96" rx="16" fill="#FFF8EE" stroke="#3D322C" stroke-width="5.2"/>
+        <rect x="78" y="72" width="84" height="52" rx="8" fill="none" stroke="#EA8B78" stroke-width="5"/>
+        <ellipse cx="120" cy="126" rx="42" ry="10" fill="none" stroke="#E57A63" stroke-width="7"/>
+        <path d="M82 128 L96 188 L144 188 L158 128" fill="none" stroke="#3D322C" stroke-width="4.2"/>
+        <path d="M96 130 L108 188 M120 132 L120 188 M144 130 L132 188 M88 152 L152 152 M92 170 L148 170" stroke="#A7B8C2" stroke-width="3.2"/>
+        <circle cx="164" cy="96" r="24" fill="#F29E63" stroke="#3D322C" stroke-width="4.5"/>
+        <path d="M142 96 L186 96 M164 74 C156 86 156 106 164 118" fill="none" stroke="#3D322C" stroke-width="3"/>
+        `,"#FFF6EE","#F2D6BE");case"jump_rope":return WRAP_ICON("p38_rope",`
+        <path d="M74 128 C64 184 96 198 120 198 C144 198 176 184 166 128" fill="none" stroke="#F198A8" stroke-width="8"/>
+        <path d="M74 128 C64 184 96 198 120 198 C144 198 176 184 166 128" fill="none" stroke="#3D322C" stroke-width="2.5" stroke-dasharray="10 10"/>
+        <g transform="rotate(-18 74 96)">
+          <rect x="60" y="54" width="26" height="72" rx="13" fill="#9BC8B7" stroke="#3D322C" stroke-width="5"/>
+          <path d="M64 76 L82 76 M64 96 L82 96" stroke="#FFFFFF" stroke-width="4"/>
+        </g>
+        <g transform="rotate(18 166 96)">
+          <rect x="154" y="54" width="26" height="72" rx="13" fill="#F5C76E" stroke="#3D322C" stroke-width="5"/>
+          <path d="M158 76 L176 76 M158 96 L176 96" stroke="#FFFFFF" stroke-width="4"/>
+        </g>
+        <path d="M108 66 L120 52 L132 66 M120 52 L120 84" fill="none" stroke="#8AB7D4" stroke-width="4.5"/>
+        `,"#FFF4F7","#F2D1DC");case"balance_scooter":return WRAP_ICON("p38_scooter",`
+        <ellipse cx="120" cy="192" rx="72" ry="10" fill="#D5E4EE"/>
+        <circle cx="70" cy="172" r="20" fill="#7D96A8" stroke="#3D322C" stroke-width="5"/>
+        <circle cx="70" cy="172" r="7" fill="#FFF8EC"/>
+        <circle cx="172" cy="172" r="20" fill="#7D96A8" stroke="#3D322C" stroke-width="5"/>
+        <circle cx="172" cy="172" r="7" fill="#FFF8EC"/>
+        <rect x="66" y="156" width="106" height="16" rx="8" fill="#8CC0DF" stroke="#3D322C" stroke-width="4.8"/>
+        <path d="M154 158 L142 66" stroke="#3D322C" stroke-width="7"/>
+        <path d="M122 66 L166 62" stroke="#F09A84" stroke-width="11"/>
+        <path d="M122 66 L166 62" stroke="#3D322C" stroke-width="4"/>
+        <circle cx="144" cy="96" r="10" fill="#FCE08E" stroke="#3D322C" stroke-width="3.8"/>
+        `,"#F2F9FD","#CEE2F0");case"yoga_mat":return WRAP_ICON("p38_yoga",`
+        <ellipse cx="120" cy="186" rx="76" ry="12" fill="#DFD7EC"/>
+        <path d="M44 154 L148 118 C164 114 184 128 192 146 L94 184 C74 188 52 174 44 154 Z" fill="#C4B4E3" stroke="#3D322C" stroke-width="5"/>
+        <ellipse cx="72" cy="158" rx="22" ry="28" transform="rotate(-18 72 158)" fill="#A895CE" stroke="#3D322C" stroke-width="5"/>
+        <ellipse cx="72" cy="158" rx="11" ry="15" transform="rotate(-18 72 158)" fill="#E9E0F7" stroke="#3D322C" stroke-width="3.5"/>
+        <circle cx="128" cy="78" r="18" fill="#FCE29C" stroke="#3D322C" stroke-width="4"/>
+        <path d="M128 52 L128 42 M152 78 L162 78 M104 78 L94 78 M146 60 L153 53 M110 60 L103 53" stroke="#E5AF56" stroke-width="4"/>
+        <path d="M114 152 L152 138" stroke="#EFE8FA" stroke-width="5"/>
+        `,"#F8F5FD","#DFD4F0");default:return WRAP_ICON("p38_frisbee",`
+        <path d="M36 96 C54 88 72 86 90 90 M32 118 C54 112 72 112 88 116" fill="none" stroke="#9AC4DD" stroke-width="4.5"/>
+        <g transform="rotate(-14 128 122)">
+          <ellipse cx="128" cy="128" rx="74" ry="30" fill="#F4C266" stroke="#3D322C" stroke-width="5.2"/>
+          <ellipse cx="128" cy="122" rx="56" ry="20" fill="#FBE09F" stroke="#3D322C" stroke-width="4"/>
+          <ellipse cx="128" cy="120" rx="28" ry="10" fill="#F29EA8" stroke="#3D322C" stroke-width="3.5"/>
+        </g>
+        <path d="M168 68 L174 80 L186 84 L174 90 L168 102 L162 90 L150 84 L162 80 Z" fill="#FCE08B" stroke="#3D322C" stroke-width="3"/>
+        `,"#FFF9EC","#F2E0BA")}}function renderSportGearSvg(id){switch(id){case"comfy_sneaker":return WRAP_ICON("p38_sneaker",`
+        <ellipse cx="120" cy="186" rx="74" ry="11" fill="#D4E4EE"/>
+        <path d="M46 154 L46 106 C58 104 70 116 82 116 C96 116 104 94 114 90 L146 122 C172 126 192 138 194 156 L194 174 L46 174 Z" fill="#8BBAD9" stroke="#3D322C" stroke-width="5.2"/>
+        <rect x="44" y="160" width="152" height="18" rx="8" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.8"/>
+        <path d="M114 106 L128 100 M124 116 L138 110 M134 126 L148 120" stroke="#FFFDF8" stroke-width="4.5"/>
+        <path d="M72 146 L112 136" stroke="#FCE08F" stroke-width="7"/>
+        `,"#F3F9FD","#CFE2EF");case"water_bottle":return WRAP_ICON("p38_bottle",`
+        <ellipse cx="120" cy="194" rx="44" ry="10" fill="#CFE6DF"/>
+        <rect x="104" y="42" width="32" height="18" rx="7" fill="#F29E8B" stroke="#3D322C" stroke-width="4.5"/>
+        <rect x="94" y="58" width="52" height="18" rx="8" fill="#FFF8EE" stroke="#3D322C" stroke-width="4.5"/>
+        <rect x="82" y="76" width="76" height="114" rx="24" fill="#92CFC0" stroke="#3D322C" stroke-width="5.2"/>
+        <path d="M84 122 C102 114 138 130 156 122 L156 168 C156 180 146 188 134 188 L106 188 C94 188 84 180 84 168 Z" fill="#BCE4D9" opacity="0.65"/>
+        <path d="M120 100 C128 112 132 120 132 126 C132 134 126 140 120 140 C114 140 108 134 108 126 C108 120 112 112 120 100 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.5"/>
+        `,"#F2FAF8","#CBE6DE");case"sun_cap":return WRAP_ICON("p38_cap",`
+        <ellipse cx="120" cy="176" rx="76" ry="12" fill="#F1E0C4"/>
+        <path d="M56 144 C56 88 90 66 124 66 C158 66 184 94 184 144 Z" fill="#F5C972" stroke="#3D322C" stroke-width="5.2"/>
+        <path d="M124 66 C112 92 108 118 108 144" fill="none" stroke="#E0A84C" stroke-width="4"/>
+        <path d="M44 144 C78 134 156 136 200 152 C194 166 154 168 112 162 C74 158 48 156 44 144 Z" fill="#8BBAD9" stroke="#3D322C" stroke-width="5"/>
+        <circle cx="124" cy="62" r="9" fill="#EE9686" stroke="#3D322C" stroke-width="4"/>
+        `,"#FFF9EE","#F2E1BE");case"cheer_whistle":return WRAP_ICON("p38_whistle",`
+        <path d="M58 128 C58 96 86 78 122 86 L184 86 L184 114 L152 124 C150 156 126 176 96 174 C72 172 58 152 58 128 Z" fill="#EE998B" stroke="#3D322C" stroke-width="5.2"/>
+        <circle cx="96" cy="130" r="18" fill="#FBD1C8" stroke="#3D322C" stroke-width="4"/>
+        <circle cx="54" cy="110" r="12" fill="none" stroke="#3D322C" stroke-width="4.5"/>
+        <path d="M158 60 L170 46 M178 70 L194 62 M186 96 L202 96" stroke="#E5B058" stroke-width="4.5"/>
+        `,"#FFF5F3","#F4D4CE");case"mini_trampoline":return WRAP_ICON("p38_trampoline",`
+        <path d="M62 156 L54 188 M100 162 L98 192 M140 162 L142 192 M178 156 L186 188" stroke="#3D322C" stroke-width="6"/>
+        <ellipse cx="120" cy="142" rx="78" ry="26" fill="#9BC899" stroke="#3D322C" stroke-width="5.2"/>
+        <ellipse cx="120" cy="140" rx="58" ry="17" fill="#6D7D8C" stroke="#3D322C" stroke-width="4.2"/>
+        <path d="M120 112 L120 68 M104 82 L120 66 L136 82" fill="none" stroke="#F0A16A" stroke-width="5.5"/>
+        <circle cx="92" cy="94" r="5" fill="#FCE08B"/>
+        <circle cx="148" cy="94" r="5" fill="#F29EB0"/>
+        `,"#F3FAF2","#D0E6CE");default:return WRAP_ICON("p38_flag",`
+        <ellipse cx="96" cy="194" rx="44" ry="10" fill="#EBD4DC"/>
+        <line x1="84" y1="48" x2="84" y2="192" stroke="#3D322C" stroke-width="7"/>
+        <circle cx="84" cy="46" r="10" fill="#FCE08E" stroke="#3D322C" stroke-width="4"/>
+        <path d="M88 58 C118 48 148 70 182 60 L170 114 C140 124 114 102 88 112 Z" fill="#F4A3B3" stroke="#3D322C" stroke-width="5"/>
+        <polygon points="134,72 138,83 150,83 140,90 144,101 134,94 124,101 128,90 118,83 130,83" fill="#FFF4B8" stroke="#3D322C" stroke-width="2.5"/>
+        `,"#FFF4F7","#F2D2DC")}}function renderSportMedalSvg(id){return id==="friendship_trophy"?WRAP_ICON("p38_trophy",`
+      <ellipse cx="120" cy="196" rx="56" ry="10" fill="#EEDCB8"/>
+      <path d="M74 68 C50 68 48 112 78 116 M166 68 C190 68 192 112 162 116" fill="none" stroke="#3D322C" stroke-width="5.5"/>
+      <path d="M74 56 L166 56 L156 116 C152 136 138 148 120 148 C102 148 88 136 84 116 Z" fill="#F6C96A" stroke="#3D322C" stroke-width="5.2"/>
+      <rect x="110" y="148" width="20" height="24" fill="#E5B150" stroke="#3D322C" stroke-width="4.5"/>
+      <rect x="84" y="170" width="72" height="22" rx="8" fill="#8C6B54" stroke="#3D322C" stroke-width="4.8"/>
+      <path d="M120 82 C126 74 138 78 136 88 C134 98 120 108 120 108 C120 108 106 98 104 88 C102 78 114 74 120 82 Z" fill="#F08D9C" stroke="#3D322C" stroke-width="3.5"/>
+      `,"#FFF9EC","#F3DFB8"):WRAP_ICON("p38_medal",`
+    <path d="M78 44 L108 112 L132 112 L162 44 L138 44 L120 86 L102 44 Z" fill="#8BB9D9" stroke="#3D322C" stroke-width="4.8"/>
+    <path d="M90 44 L114 98 L126 98 L150 44" fill="none" stroke="#F4A3B3" stroke-width="8"/>
+    <circle cx="120" cy="144" r="46" fill="#F7CC6D" stroke="#3D322C" stroke-width="5.2"/>
+    <circle cx="120" cy="144" r="34" fill="#FCE39D" stroke="#3D322C" stroke-width="3.5"/>
+    <polygon points="120,118 128,134 146,136 133,148 136,166 120,157 104,166 107,148 94,136 112,134" fill="#F098A6" stroke="#3D322C" stroke-width="3.5"/>
+    `,"#FFF6F0","#F2D9C8")}function renderSportSceneSvg(id){return id==="sunny_grass_field"?WRAP_SCENE("p38_scene_field",`
+      <rect width="1280" height="720" fill="url(#p38_scene_field_sky)"/>
+      <circle cx="196" cy="128" r="56" fill="#FCE190"/>
+      <g fill="#FFFFFF" opacity="0.9">
+        <ellipse cx="440" cy="120" rx="70" ry="26"/>
+        <ellipse cx="490" cy="112" rx="48" ry="22"/>
+        <ellipse cx="940" cy="142" rx="76" ry="28"/>
+      </g>
+      <path d="M0 390 C280 340 540 364 820 356 C1040 350 1160 368 1280 384 L1280 720 L0 720 Z" fill="url(#p38_scene_field_grass)"/>
+      <path d="M0 510 L1280 510" stroke="#FFFFFF" stroke-width="7" opacity="0.72"/>
+      <ellipse cx="640" cy="590" rx="180" ry="52" fill="none" stroke="#FFFFFF" stroke-width="7" opacity="0.72"/>
+      <rect x="86" y="340" width="210" height="150" rx="12" fill="none" stroke="#FFFDF8" stroke-width="8"/>
+      <path d="M86 340 L296 340 L270 490 L112 490 Z" fill="#FFFFFF" opacity="0.22" stroke="#3D322C" stroke-width="5"/>
+      <rect x="984" y="340" width="210" height="150" rx="12" fill="none" stroke="#FFFDF8" stroke-width="8"/>
+      <path d="M984 340 L1194 340 L1168 490 L1010 490 Z" fill="#FFFFFF" opacity="0.22" stroke="#3D322C" stroke-width="5"/>
+      <path d="M40 72 Q640 162 1240 72" fill="none" stroke="#3D322C" stroke-width="4.5"/>
+      <polygon points="240,98 286,104 260,152" fill="#F4A3B3" stroke="#3D322C" stroke-width="4"/>
+      <polygon points="440,118 486,120 462,168" fill="#FCE08E" stroke="#3D322C" stroke-width="4"/>
+      <polygon points="620,124 666,124 644,172" fill="#8BBAD9" stroke="#3D322C" stroke-width="4"/>
+      <polygon points="800,120 846,118 824,168" fill="#A9D49E" stroke="#3D322C" stroke-width="4"/>
+      <polygon points="994,104 1040,98 1020,152" fill="#F4A3B3" stroke="#3D322C" stroke-width="4"/>
+      `):WRAP_SCENE("p38_scene_park",`
+    <rect width="1280" height="720" fill="url(#p38_scene_park_sky)"/>
+    <path d="M220 410 A420 260 0 0 1 1060 410" fill="none" stroke="#F4A6B4" stroke-width="24" opacity="0.72"/>
+    <path d="M244 410 A396 238 0 0 1 1036 410" fill="none" stroke="#FCE08E" stroke-width="24" opacity="0.75"/>
+    <path d="M268 410 A372 216 0 0 1 1012 410" fill="none" stroke="#A8D8A0" stroke-width="24" opacity="0.75"/>
+    <path d="M292 410 A348 194 0 0 1 988 410" fill="none" stroke="#9ACCE6" stroke-width="24" opacity="0.75"/>
+    <path d="M0 400 C320 374 960 374 1280 400 L1280 720 L0 720 Z" fill="url(#p38_scene_park_grass)"/>
+    <path d="M40 640 C260 540 500 660 760 550 C960 470 1120 560 1240 520" fill="none" stroke="#F6E5C8" stroke-width="74"/>
+    <path d="M40 640 C260 540 500 660 760 550 C960 470 1120 560 1240 520" fill="none" stroke="#3D322C" stroke-width="4" stroke-dasharray="16 14" opacity="0.45"/>
+    <polygon points="310,590 342,508 374,590" fill="#F29E63" stroke="#3D322C" stroke-width="5"/>
+    <polygon points="610,582 642,500 674,582" fill="#8BBAD9" stroke="#3D322C" stroke-width="5"/>
+    <polygon points="910,540 942,458 974,540" fill="#F4A3B3" stroke="#3D322C" stroke-width="5"/>
+    <line x1="1080" y1="360" x2="1080" y2="540" stroke="#3D322C" stroke-width="8"/>
+    <line x1="1210" y1="360" x2="1210" y2="540" stroke="#3D322C" stroke-width="8"/>
+    <rect x="1080" y="370" width="130" height="44" rx="10" fill="#FFF7EA" stroke="#3D322C" stroke-width="5"/>
+    <circle cx="1145" cy="392" r="12" fill="#FCE08E" stroke="#3D322C" stroke-width="3.5"/>
+    `)}function playSportCheerCue(freq=587.33){if(typeof window>"u")return;const AudioCtx=__bdsSes();if(AudioCtx)try{const ctx=new AudioCtx;[freq,freq*1.25,freq*1.5].forEach((n,idx)=>{const osc=ctx.createOscillator(),gain=ctx.createGain(),start=ctx.currentTime+idx*.07;osc.type="sine",osc.frequency.setValueAtTime(n,start),gain.gain.setValueAtTime(.001,start),gain.gain.exponentialRampToValueAtTime(.11,start+.02),gain.gain.exponentialRampToValueAtTime(.001,start+.22),osc.connect(gain),gain.connect(ctx.destination),osc.start(start),osc.stop(start+.24)})}catch{}}typeof window<"u"&&(window.BDS_SPORTS_PACK38={SPORTS_GAMES_6,SPORTS_GEAR_6,SPORTS_MEDALS_2,SPORTS_SCENES_2,renderSportGameSvg,renderSportGearSvg,renderSportMedalSvg,renderSportSceneSvg,playSportCheerCue})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},PAPER_FILTER=id=>`
+  <filter id="${id}_paper" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"/>
+    <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply"/>
+  </filter>
+`,WRAP_ICON=(id,inner,bgFill="#FFF6F8",ringFill="#F0D6DF")=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${id}">
+  <defs>
+    ${PAPER_FILTER(id)}
+    <radialGradient id="${id}_glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="${bgFill}" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect x="12" y="12" width="216" height="216" rx="46" fill="url(#${id}_glow)" stroke="${ringFill}" stroke-width="4"/>
+  <g filter="url(#${id}_paper)" stroke-linecap="round" stroke-linejoin="round">
+    ${inner}
+  </g>
+</svg>`,WRAP_SCENE=(id,inner)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="${id}">
+  <defs>
+    ${PAPER_FILTER(id)}
+    <linearGradient id="${id}_bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5E6"/>
+      <stop offset="60%" stop-color="#FDF0F3"/>
+      <stop offset="100%" stop-color="#EBF5EE"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#${id}_paper)" stroke-linecap="round" stroke-linejoin="round">
+    ${inner}
+  </g>
+</svg>`,WRAP_COVER=(id,skyTop,skyBot,inner)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" width="360" height="440" role="img" aria-label="${id}">
+  <defs>
+    ${PAPER_FILTER(id)}
+    <linearGradient id="${id}_cov" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="${skyTop}"/>
+      <stop offset="100%" stop-color="${skyBot}"/>
+    </linearGradient>
+  </defs>
+  <rect x="14" y="14" width="332" height="412" rx="34" fill="url(#${id}_cov)" stroke="#3D322C" stroke-width="6"/>
+  <rect x="28" y="28" width="304" height="384" rx="24" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.65"/>
+  <g filter="url(#${id}_paper)" stroke-linecap="round" stroke-linejoin="round">
+    ${inner}
+  </g>
+</svg>`,ORIGAMI_CRAFTS_4=[{id:"paper_crane",tr:"Origami Turna Ku\u015Fu",en:"Origami Paper Crane",foldTip:"Kanatlar\u0131n\u0131 nazik\xE7e a\xE7, g\xF6ky\xFCz\xFCne selam ver!",accent:"#F1A4B4",noteFreq:523.25,svgFile:"craft-origami-paper-crane.svg"},{id:"paper_boat",tr:"Ka\u011F\u0131t Yelkenli Tekne",en:"Origami Paper Boat",foldTip:"Serin derede s\xFCz\xFClerek yolculu\u011Fa \xE7\u0131kar!",accent:"#8CBAD8",noteFreq:587.33,svgFile:"craft-origami-paper-boat.svg"},{id:"paper_plane",tr:"Ka\u011F\u0131t U\xE7ak",en:"Origami Paper Plane",foldTip:"Kanatlar\u0131 dengeli katla, r\xFCzg\xE2rla u\xE7sun!",accent:"#F4C572",noteFreq:659.25,svgFile:"craft-origami-paper-plane.svg"},{id:"paper_tulip",tr:"Origami Lale \xC7i\xE7e\u011Fi",en:"Origami Paper Tulip",foldTip:"Bahar gibi a\xE7an reng\xE2renk ka\u011F\u0131t \xE7i\xE7ek!",accent:"#A4CFA0",noteFreq:783.99,svgFile:"craft-origami-paper-tulip.svg"}],CRAFT_TOOLS_4=[{id:"safe_scissors",tr:"K\xFCt U\xE7lu G\xFCvenli Makas",en:"Child-Safe Scissors",tip:"Ka\u011F\u0131d\u0131 yava\u015F ve dikkatli kes!",accent:"#F09AA8",noteFreq:440,svgFile:"craft-tool-safe-scissors.svg"},{id:"glue_stick",tr:"Pratik Yap\u0131\u015Ft\u0131r\u0131c\u0131",en:"Craft Glue Stick",tip:"\u0130ncecik s\xFCr, par\xE7alar\u0131 dost\xE7a bulu\u015Ftur!",accent:"#8CBAD8",noteFreq:493.88,svgFile:"craft-tool-glue-stick.svg"},{id:"pompom_jar",tr:"Renkli Ponpon Kavanozu",en:"Colorful Pompom Jar",tip:"Yumu\u015Fac\u0131k ponponlarla s\xFCsle!",accent:"#C4B1DF",noteFreq:554.37,svgFile:"craft-tool-pompom-jar.svg"},{id:"play_clay",tr:"Do\u011Fal Oyun Hamuru",en:"Natural Play Clay",tip:"Yo\u011Fur, yuvarla, yeni \u015Fekiller yarat!",accent:"#F3BE6E",noteFreq:622.25,svgFile:"craft-tool-play-clay.svg"}],CRAFT_SCENES_2=[{id:"sunny_craft_table",tr:"G\xFCne\u015Fli El Sanatlar\u0131 Masas\u0131",en:"Sunny Craft Workshop Table",mood:"Renkli Ka\u011F\u0131tlar & Yarat\u0131c\u0131 Masa",svgFile:"craft-scene-sunny-craft-table.svg"},{id:"paper_boat_stream",tr:"Ka\u011F\u0131t Tekne Deresi",en:"Paper Boat Meadow Stream",mood:"Dere Boyu & Origami Yolculu\u011Fu",svgFile:"craft-scene-paper-boat-stream.svg"}],MAKER_PLAY_TALES_6=[{id:"tale_warm_simit_morning",packTheme:"bakery",themeLabel:"S\u0131cak F\u0131r\u0131n",tr:"Bobo ve Susaml\u0131 Simit Sabah\u0131",en:"Bobo and the Warm Simit Morning",coverFile:"story-cover-warm-simit-morning.svg",accent:"#E3A45B",summary:{age34:"Bobo sabah erkenden f\u0131r\u0131n\u0131 a\xE7t\u0131 ve s\u0131cac\u0131k simitler pi\u015Firdi.",age57:"Sabah g\xFCne\u015Fi kasabay\u0131 \u0131s\u0131t\u0131rken Bobo \xE7\u0131t\u0131r susaml\u0131 simitlerin s\u0131rr\u0131n\u0131 arkada\u015Flar\u0131yla payla\u015Ft\u0131."},scenes:[{title:"S\u0131cak Ta\u015F F\u0131r\u0131n Uyan\u0131yor",text34:"F\u0131r\u0131ndan mis gibi ekmek kokusu yay\u0131ld\u0131. Bobo \xF6nl\xFC\u011F\xFCn\xFC giydi.",text57:"Bobo un ele\u011Fini sallad\u0131; kar taneleri gibi d\xFC\u015Fen unlarla yumu\u015Fac\u0131k hamur yo\u011Furdu.",choices:[{label:"Susam serpelim",feedback:"Harika! \xC7\u0131t\u0131r susamlar halka hamuru alt\u0131n gibi s\xFCsledi."},{label:"F\u0131r\u0131n eldiveni giyelim",feedback:"\xC7ok ak\u0131ll\u0131ca! \xD6nce minik ellerimizi g\xFCvenle koruduk."}]},{title:"Alt\u0131n Halka Simitler",text34:"Merdane yuvarland\u0131, hamur kocaman bir halka oldu.",text57:"Bobo ve P\u0131r\u0131l iki hamur \u015Feridini \xF6rg\xFC gibi sar\u0131p sab\u0131rla f\u0131r\u0131n k\xFCre\u011Fine dizdi.",choices:[{label:"B\xFCy\xFCk simit yapal\u0131m",feedback:"Kocaman payla\u015Fmal\u0131k bir sabah simidi haz\u0131rland\u0131!"},{label:"Minik simitler yapal\u0131m",feedback:"Her arkada\u015Fa tam eline g\xF6re minik simitler \xE7\u0131kt\u0131!"}]},{title:"\xC7\u0131n \xC7\u0131n F\u0131r\u0131n Zili",text34:"\xC7\u0131n \xE7\u0131n! Simitler \xE7\u0131t\u0131r \xE7\u0131t\u0131r pi\u015Fti, s\u0131cac\u0131k buhar \xE7\u0131kt\u0131.",text57:"F\u0131r\u0131n zili ne\u015Feyle \xE7ald\u0131; Bobo f\u0131r\u0131n k\xFCre\u011Fiyle alt\u0131n rengi simitleri tezg\xE2ha indirdi.",choices:[{label:"Biraz so\u011Fumas\u0131n\u0131 bekleyelim",feedback:"Sab\u0131rl\u0131 bekleyi\u015F! Il\u0131k simitler \u015Fimdi g\xFCvenle yenebilir."},{label:"S\xFCt s\xFCrahisini haz\u0131rlayal\u0131m",feedback:"S\u0131cac\u0131k s\xFCt ve \xE7\u0131t\u0131r simit harika bir sabah ikilisi!"}]},{title:"Kom\u015Fularla Kahvalt\u0131 \u015E\xF6leni",text34:"T\xFCm dostlar terasta topland\u0131, simitlerini b\xF6l\xFC\u015F\xFCp g\xFCl\xFCmsedi.",text57:"Payla\u015F\u0131lan her lokma masal kasabas\u0131n\u0131 biraz daha \u0131s\u0131tt\u0131; Bobo ne\u015Feyle el sallad\u0131.",choices:[{label:"Ku\u015Flara k\u0131r\u0131nt\u0131 b\u0131rakal\u0131m",feedback:"Minik ser\xE7eler c\u0131v\u0131ldayarak te\u015Fekk\xFCr etti!"},{label:"Yar\u0131n i\xE7in tarif yazal\u0131m",feedback:"Bobo tarif defterine g\xFCl\xFCmseyen bir simit \xE7izdi!"}]}]},{id:"tale_berry_cupcake_box",packTheme:"bakery",themeLabel:"Masal Pastanesi",tr:"\xC7ilekli Kapkek S\xFCrprizi",en:"The Berry Cupcake Surprise",coverFile:"story-cover-berry-cupcake-box.svg",accent:"#F09BA8",summary:{age34:"Bobo arkada\u015F\u0131 i\xE7in pembe kremal\u0131 \xE7ilekli kapkek haz\u0131rlad\u0131.",age57:"Pastane teras\u0131nda kurdeleli bir hediye kutusu haz\u0131rlayan Bobo, \xF6zenli s\xFCslemenin mutlulu\u011Funu ke\u015Ffetti."},scenes:[{title:"K\xF6p\xFCk K\xF6p\xFCk Krema",text34:"\xC7\u0131rp\u0131c\u0131 tel d\xF6nd\xFC, k\xE2sede pembe bulut gibi krema oldu.",text57:"Bobo \xE7ilek p\xFCresini kremaya ekledi ve ritmik hareketlerle yumu\u015Fac\u0131k bir k\xF6p\xFCk \xE7\u0131rpt\u0131.",choices:[{label:"Yava\u015F\xE7a kar\u0131\u015Ft\u0131ral\u0131m",feedback:"P\xFCr\xFCzs\xFCz ve ipek gibi pembe bir krema oldu!"},{label:"\xC7ilek koklayal\u0131m",feedback:"Mmm! Yaz bah\xE7esi gibi mis kokuyor."}]},{title:"Y\u0131ld\u0131z Krema S\xFCslemesi",text34:"Krema torbas\u0131ndan pembe y\u0131ld\u0131zlar kapkekin \xFCst\xFCne kondu.",text57:"Bobo krema torbas\u0131n\u0131 nazik\xE7e s\u0131kt\u0131, her kapkekin tepesine spiral bir ta\xE7 kondurdu.",choices:[{label:"\xDCst\xFCne \xE7ilek koyal\u0131m",feedback:"K\u0131rm\u0131z\u0131 minik \xE7ilek kapkeke ta\xE7 gibi yak\u0131\u015Ft\u0131!"},{label:"Renkli \u015Feker serpelim",feedback:"Minik pastel tanecikler g\xF6kku\u015Fa\u011F\u0131 gibi parlad\u0131!"}]},{title:"Kurdeleli Hediye Kutusu",text34:"Kapkekler pembe kutuya yerle\u015Fti, \xFCst\xFCne fiyonk ba\u011Fland\u0131.",text57:"Bobo pasta kutusunu dikkatlice kapatt\u0131 ve kurdeleyi kelebek kanad\u0131 gibi ba\u011Flad\u0131.",choices:[{label:"Kalp \xE7izili kart ekleyelim",feedback:"Kendi \xE7izdi\u011Fin kart hediyeyi \xE7ok daha \xF6zel yapt\u0131!"},{label:"Kutuyu iki elle ta\u015F\u0131yal\u0131m",feedback:"Dengeli ve \xF6zenli ad\u0131mlarla tek bir krema bile bozulmad\u0131."}]},{title:"Bah\xE7ede Tatl\u0131 Te\u015Fekk\xFCr",text34:"Arkada\u015F\u0131 kutuyu a\xE7\u0131nca \xE7ok sevindi ve Bobo\u2019ya sar\u0131ld\u0131.",text57:"Terastaki \xE7i\xE7eklerin aras\u0131nda kapkekler payla\u015F\u0131ld\u0131; emek verip hediye etmenin ne\u015Fesi kalpleri doldurdu.",choices:[{label:"Birlikte \xE7ay-s\xFCt i\xE7elim",feedback:"S\u0131cak s\xFCt e\u015Fli\u011Finde ne\u015Feli sohbet ba\u015Flad\u0131!"},{label:"Yeni meyveli tart deneyelim",feedback:"S\u0131radaki pastane maceras\u0131 \u015Fimdiden haz\u0131r!"}]}]},{id:"tale_friendship_cup",packTheme:"sports",themeLabel:"Spor Olimpiyat\u0131",tr:"G\xFCne\u015Fli Saha ve Dostluk Kupas\u0131",en:"Sunny Field and the Friendship Cup",coverFile:"story-cover-friendship-cup.svg",accent:"#82B98C",summary:{age34:"Bobo ve arkada\u015Flar\u0131 \xE7im sahada pasla\u015Ft\u0131, herkes birlikte kazand\u0131.",age57:"G\xFCne\u015Fli \xE7im sahadaki dostluk ma\xE7\u0131nda Bobo, gol atmaktan daha g\xFCzel olan\u0131n tak\u0131mca pasla\u015Fmak oldu\u011Funu g\xF6rd\xFC."},scenes:[{title:"Is\u0131nma ve Esneme",text34:"Oyun ba\u015Flamadan kollar yukar\u0131 uzand\u0131, bacaklar esnedi.",text57:"Bobo d\xFCd\xFC\u011F\xFC \xE7almadan \xF6nce t\xFCm arkada\u015Flar\u0131na kedi-ku\u015F esnemesi yapt\u0131rd\u0131.",choices:[{label:"G\xFCne\u015F \u015Fapkam\u0131z\u0131 takal\u0131m",feedback:"S\xFCper! G\xFCne\u015Fli sahada g\xF6zlerimiz \xE7ok rahat."},{label:"Su mataram\u0131z\u0131 yan\u0131m\u0131za alal\u0131m",feedback:"Oyun molas\u0131nda serin suyumuz haz\u0131r olacak!"}]},{title:"Pasla\u015Fan Tak\u0131m",text34:"Top bir Bobo\u2019da, bir P\u0131r\u0131l\u2019da! Herkes topa dokunup g\xFCld\xFC.",text57:"Bobo kaleye yak\u0131nken topu bekleyen k\xFC\xE7\xFCk dostunu g\xF6rd\xFC ve ona yumu\u015Fak bir pas uzatt\u0131.",choices:[{label:"Arkada\u015F\u0131na pas ver",feedback:"Harika tak\u0131m ruhu! Arkada\u015F\u0131n sevin\xE7le gol\xFC att\u0131!"},{label:"Hep birlikte alk\u0131\u015Fla",feedback:"Alk\u0131\u015Flar \xE7im sahada ne\u015Fe dalgas\u0131 gibi yay\u0131ld\u0131!"}]},{title:"D\xFC\u015Fen Dostu Kald\u0131rmak",text34:"Minik kirpi \xE7ime yumu\u015Fak\xE7a d\xFC\u015Ft\xFC, Bobo hemen elini uzatt\u0131.",text57:"Oyun bir an durdu; t\xFCm oyuncular gelip kirpinin iyi oldu\u011Funu sordu ve g\xFCl\xFCmsedi.",choices:[{label:"El uzat\u0131p kald\u0131ral\u0131m",feedback:"Ger\xE7ek centilmenlik! Kirpi te\u015Fekk\xFCr edip oyuna d\xF6nd\xFC."},{label:"K\u0131sa su molas\u0131 verelim",feedback:"Herkes suyundan bir yudum al\u0131p tazelendi!"}]},{title:"Herkese Dostluk Kupas\u0131",text34:"Ma\xE7 bitince herkes el ele tutu\u015Ftu, Dostluk Kupas\u0131 parlad\u0131!",text57:"G\xFCn\xFCn sonunda skor de\u011Fil kahkahalar say\u0131ld\u0131; alt\u0131n Dostluk Kupas\u0131 elden ele dola\u015Ft\u0131.",choices:[{label:"G\xF6kku\u015Fa\u011F\u0131 madalyas\u0131 takal\u0131m",feedback:"Deneyen ve g\xFCl\xFCmseyen her \xE7ocuk \u015Fampiyon!"},{label:"Tak\u0131m foto\u011Fraf\u0131 \xE7ekelim",feedback:"Peynir! \xC7im sahada unutulmaz bir dostluk an\u0131s\u0131."}]}]},{id:"tale_rainbow_parkour",packTheme:"sports",themeLabel:"Hareket Parkuru",tr:"G\xF6kku\u015Fa\u011F\u0131 Parkurunda Denge",en:"Balance at the Rainbow Parkour",coverFile:"story-cover-rainbow-parkour.svg",accent:"#8BB9D9",summary:{age34:"Bobo z\u0131pz\u0131p trambolinden atlad\u0131, scooterla dengede kayd\u0131.",age57:"G\xF6kku\u015Fa\u011F\u0131 Hareket Parkuru\u2019nda her engeli kendi h\u0131z\u0131nda a\u015Fan Bobo, denemenin ve nefes alman\u0131n g\xFCc\xFCn\xFC ke\u015Ffetti."},scenes:[{title:"Atlama \u0130pi Ritmi",text34:"Bir, iki, \xFC\xE7! Bobo renkli ipin \xFCst\xFCnden ne\u015Feyle z\u0131plad\u0131.",text57:"Bobo \xF6nce yava\u015F ritim tuttu, sonra arkada\u015Flar\u0131yla \u015Fark\u0131 s\xF6yleyerek ip atlad\u0131.",choices:[{label:"Yava\u015F ritimle ba\u015Fla",feedback:"Harika denge! Her s\u0131\xE7ray\u0131\u015F daha kolay geliyor."},{label:"\u015Eark\u0131yla z\u0131pla",feedback:"Ritim tutunca ayaklar bulut gibi hafifledi!"}]},{title:"Denge Scooter\u0131 Viraj\u0131",text34:"Scooter k\u0131vr\u0131ml\u0131 yoldan nazik\xE7e s\xFCz\xFCld\xFC.",text57:"Bobo kask\u0131n\u0131 kontrol etti, iki aya\u011F\u0131n\u0131 s\u0131rayla kullanarak reng\xE2renk kukalar\u0131n aras\u0131ndan ge\xE7ti.",choices:[{label:"Kukalar\u0131n etraf\u0131ndan k\u0131vr\u0131l",feedback:"Usta denge! Hi\xE7bir kuka devrilmedi."},{label:"Fren yapmay\u0131 dene",feedback:"G\xFCvenli duru\u015F! Kontrol hep sende."}]},{title:"Z\u0131pz\u0131p Trambolin ve Nefes",text34:"Z\u0131p z\u0131p! Bobo bulutlara el sallay\u0131p yoga mat\u0131nda dinlendi.",text57:"\xDC\xE7 yumu\u015Fak s\u0131\xE7ray\u0131\u015Ftan sonra Bobo yoga mat\u0131na oturdu, derin bir \xE7i\xE7ek nefesi ald\u0131.",choices:[{label:"\xC7i\xE7ek kokla, mum \xFCfle",feedback:"Kalp at\u0131\u015Flar\u0131 sakinle\u015Fti, beden tazelendi."},{label:"A\u011Fa\xE7 pozu yap",feedback:"K\xF6klerin g\xFC\xE7l\xFC, dallar\u0131n g\xF6ky\xFCz\xFCne uzan\u0131yor!"}]},{title:"Parkur Bayra\u011F\u0131nda Kucakla\u015Fma",text34:"Biti\u015F bayra\u011F\u0131 dalgaland\u0131, t\xFCm dostlar birbirini alk\u0131\u015Flad\u0131.",text57:"H\u0131zl\u0131 olmak de\u011Fil keyifle tamamlamak \xF6nemliydi; Bobo parkur bayra\u011F\u0131n\u0131n alt\u0131nda g\xF6kku\u015Fa\u011F\u0131 madalyas\u0131n\u0131 ald\u0131.",choices:[{label:"Frizbi atarak kutlayal\u0131m",feedback:"Sar\u0131 frizbi g\xF6ky\xFCz\xFCnde yumu\u015Fak bir yay \xE7izdi!"},{label:"Parkuru dostlarla ba\u015Ftan kural\u0131m",feedback:"Yeni yarat\u0131c\u0131 parkur i\xE7in herkes \xE7ok heyecanl\u0131!"}]}]},{id:"tale_origami_paper_boat",packTheme:"crafts",themeLabel:"Origami At\xF6lyesi",tr:"Ka\u011F\u0131t Tekne ve Dere Yolculu\u011Fu",en:"The Paper Boat Stream Journey",coverFile:"story-cover-origami-paper-boat.svg",accent:"#8CBAD8",summary:{age34:"Bobo mavi ka\u011F\u0131ttan tekne katlad\u0131 ve derede y\xFCzd\xFCrd\xFC.",age57:"D\xFCz bir kare ka\u011F\u0131d\u0131 sab\u0131rla katlay\u0131p yelkenliye d\xF6n\xFC\u015Ft\xFCren Bobo, \xE7ay\u0131r deresinde minik bir masal yolculu\u011Fu ba\u015Flatt\u0131."},scenes:[{title:"Kare Ka\u011F\u0131d\u0131n S\u0131rr\u0131",text34:"Masan\u0131n \xFCst\xFCnde mavi, sar\u0131 ve pembe ka\u011F\u0131tlar parlad\u0131.",text57:"Bobo g\xF6ky\xFCz\xFC mavisi ka\u011F\u0131d\u0131 se\xE7ti, kenarlar\u0131n\u0131 \xF6zenle e\u015Fle\u015Ftirip ilk kat izini bast\u0131rd\u0131.",choices:[{label:"\u0130kiye d\xFCzg\xFCn katlayal\u0131m",feedback:"K\xF6\u015Feler tam \xF6p\xFC\u015Ft\xFC, harika bir ba\u015Flang\u0131\xE7!"},{label:"Kenarlara y\u0131ld\u0131z \xE7izelim",feedback:"Teknenin yelkeninde minik y\u0131ld\u0131zlar parlayacak!"}]},{title:"\u015Eapkadan Tekneye D\xF6n\xFC\u015F\xFCm",text34:"Ka\u011F\u0131t \xF6nce \u015Fapka oldu, sonra a\xE7\u0131nca tekneye d\xF6n\xFC\u015Ft\xFC!",text57:"Katlar nazik\xE7e a\xE7\u0131l\u0131p \xE7ekilince sihir gibi bir yelkenli ortaya \xE7\u0131kt\u0131; Bobo hayranl\u0131kla bakt\u0131.",choices:[{label:"Yelkeni d\xFCzeltelim",feedback:"Dimdik duran yelken r\xFCzg\xE2r\u0131 yakalamaya haz\u0131r!"},{label:"Minik ka\u011F\u0131t bayrak yap\u0131\u015Ft\u0131ral\u0131m",feedback:"Yap\u0131\u015Ft\u0131r\u0131c\u0131yla minik sar\u0131 bayrak tepeye kondu!"}]},{title:"\xC7ay\u0131r Deresinde S\xFCz\xFCl\xFC\u015F",text34:"Tekne suya kondu, dalgalar onu nazik\xE7e ileri ta\u015F\u0131d\u0131.",text57:"Bobo dere kenar\u0131nda y\xFCr\xFCyerek teknesini izledi; nil\xFCfer yapraklar\u0131 aras\u0131ndan s\xFCz\xFClen tekneye kelebekler e\u015Flik etti.",choices:[{label:"Hafif\xE7e \xFCfleyip r\xFCzg\xE2r olal\u0131m",feedback:"Fuuu! Ka\u011F\u0131t tekne ne\u015Feyle h\u0131zland\u0131!"},{label:"K\u0131y\u0131daki kurba\u011Faya el sallayal\u0131m",feedback:"Vrak vrak! Kurba\u011Fa kaptana selam verdi."}]},{title:"Tekne Limana Ula\u015Ft\u0131",text34:"Tekne \xE7i\xE7ekli k\u0131y\u0131ya vard\u0131, Bobo onu g\xFCvenle kuruttu.",text57:"Bobo ka\u011F\u0131t teknesini sudan al\u0131p g\xFCne\u015Fli bir ta\u015F\u0131n \xFCst\xFCnde kuruttu; ertesi g\xFCn arkada\u015Flar\u0131na katlamay\u0131 \xF6\u011Fretecekti.",choices:[{label:"\u015Eimdi ka\u011F\u0131t u\xE7ak katlayal\u0131m",feedback:"Suda tekne, g\xF6ky\xFCz\xFCnde ka\u011F\u0131t u\xE7ak!"},{label:"An\u0131 raf\u0131na koyal\u0131m",feedback:"Origami tekne at\xF6lyenin en g\xFCzel hat\u0131ras\u0131 oldu."}]}]},{id:"tale_pompom_crane_workshop",packTheme:"crafts",themeLabel:"El Sanatlar\u0131",tr:"Renkli Ponponlar ve Origami Turna",en:"Colorful Pompoms and the Paper Crane",coverFile:"story-cover-pompom-crane.svg",accent:"#C4B1DF",summary:{age34:"Bobo masada ponpon, hamur ve origami ku\u015Fla harika s\xFCs yapt\u0131.",age57:"Ya\u011Fmurlu bir \xF6\u011Fleden sonra el sanatlar\u0131 masas\u0131nda bulu\u015Fan Bobo ve dostlar\u0131, sab\u0131rla katlad\u0131klar\u0131 turna ku\u015Fuyla oday\u0131 bahara \xE7evirdi."},scenes:[{title:"Yarat\u0131c\u0131 Masa Haz\u0131r",text34:"G\xFCvenli makas, yap\u0131\u015Ft\u0131r\u0131c\u0131 ve ponpon kavanozu masaya dizildi.",text57:"Bobo renkli ka\u011F\u0131tlar\u0131, do\u011Fal oyun hamurunu ve yumu\u015Fac\u0131k ponponlar\u0131 d\xFCzenli bir yar\u0131m daire \u015Feklinde yerle\u015Ftirdi.",choices:[{label:"\xD6nce hamurdan \xE7i\xE7ek yapal\u0131m",feedback:"Sar\u0131 ve lila hamurlardan harika bir \xE7i\xE7ek a\xE7t\u0131!"},{label:"Pembe ka\u011F\u0131t se\xE7elim",feedback:"Origami turna ku\u015Fu i\xE7in yumu\u015Fac\u0131k bahar rengi!"}]},{title:"Kanat \xC7\u0131rpan Origami Turna",text34:"Kat kat ka\u011F\u0131tlar birle\u015Fti, pembe bir ku\u015F kanat a\xE7t\u0131!",text57:"Zor g\xF6r\xFCnen bir katta Bobo derin nefes ald\u0131, ad\u0131m ad\u0131m tekrar denedi ve turnan\u0131n zarif kanatlar\u0131n\u0131 a\xE7t\u0131.",choices:[{label:"Sab\u0131rla tekrar deneyelim",feedback:"Aferin! Denemek ellerimizi her seferinde ustala\u015Ft\u0131r\u0131r."},{label:"Kanatlara minik kalp \xE7izelim",feedback:"Turna ku\u015Fu sevgi mesaj\u0131 ta\u015F\u0131r gibi g\xF6r\xFCn\xFCyor!"}]},{title:"Ponpon G\xF6kku\u015Fa\u011F\u0131",text34:"Renkli ponponlar karton buluta yap\u0131\u015Ft\u0131, pofuduk oldu.",text57:"K\xFCt u\xE7lu g\xFCvenli makasla kesilen ka\u011F\u0131t \u015Feritler ve ponponlar birle\u015Fip masaya reng\xE2renk bir g\xF6kku\u015Fa\u011F\u0131 kurdu.",choices:[{label:"Origami lale de ekleyelim",feedback:"Ka\u011F\u0131t lale g\xF6kku\u015Fa\u011F\u0131n\u0131n alt\u0131na bahar getirdi!"},{label:"Masay\u0131 birlikte toplayal\u0131m",feedback:"Ka\u011F\u0131t k\u0131rp\u0131nt\u0131lar\u0131 geri d\xF6n\xFC\u015F\xFCm kutusuna gitti, tertemiz!"}]},{title:"K\xFC\xE7\xFCk Sanat Galerisi",text34:"T\xFCm eserler pencere \xF6n\xFCne dizildi, g\xFCne\u015F onlar\u0131 parlatt\u0131.",text57:"Bobo ve dostlar\u0131 at\xF6lye k\xF6\u015Fesinde k\xFC\xE7\xFCk bir sergi a\xE7t\u0131; her \xE7ocuk kendi hayal g\xFCc\xFCn\xFC gururla anlatt\u0131.",choices:[{label:"Sergiyi alk\u0131\u015Flayal\u0131m",feedback:"Ya\u015Fas\u0131n! Her minik el harika bir sanat\xE7\u0131!"},{label:"Bir eseri arkada\u015F\u0131na hediye et",feedback:"Payla\u015F\u0131lan el eme\u011Fi y\xFCzlerde kocaman g\xFCl\xFCmseme a\xE7t\u0131!"}]}]}];function renderOrigamiCraftSvg(id){switch(id){case"paper_crane":return WRAP_ICON("p39_crane",`
+        <ellipse cx="120" cy="192" rx="58" ry="10" fill="#EBD3DC"/>
+        <polygon points="120,118 44,74 96,138" fill="#F7BAC7" stroke="#3D322C" stroke-width="4.8"/>
+        <polygon points="120,118 196,68 148,136" fill="#F19EAE" stroke="#3D322C" stroke-width="4.8"/>
+        <polygon points="88,136 120,112 152,136 120,168" fill="#FAD2DC" stroke="#3D322C" stroke-width="4.8"/>
+        <polygon points="88,136 66,92 52,100 76,144" fill="#F19EAE" stroke="#3D322C" stroke-width="4.5"/>
+        <polygon points="152,136 184,96 174,146" fill="#E88B9E" stroke="#3D322C" stroke-width="4.5"/>
+        <path d="M96 138 L120 118 L148 136" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.65"/>
+        `,"#FFF4F7","#F2D2DC");case"paper_boat":return WRAP_ICON("p39_boat",`
+        <path d="M40 176 Q74 164 108 176 T176 176 T204 176" fill="none" stroke="#9ACAE3" stroke-width="6"/>
+        <path d="M54 190 Q94 180 134 190 T192 190" fill="none" stroke="#BCE0F2" stroke-width="4.5"/>
+        <polygon points="120,56 78,132 162,132" fill="#FFFDF8" stroke="#3D322C" stroke-width="5"/>
+        <polygon points="120,56 120,132 162,132" fill="#DCEFF8" stroke="#3D322C" stroke-width="4"/>
+        <polygon points="46,126 194,126 168,166 72,166" fill="#8BBBD9" stroke="#3D322C" stroke-width="5.2"/>
+        <polygon points="72,166 120,136 168,166" fill="#A9D1E8" stroke="#3D322C" stroke-width="4"/>
+        `,"#F2F9FD","#CDE2F0");case"paper_plane":return WRAP_ICON("p39_plane",`
+        <path d="M44 174 C66 164 82 156 96 146" fill="none" stroke="#A6C8DC" stroke-width="4.5" stroke-dasharray="8 8"/>
+        <polygon points="196,62 46,112 104,132" fill="#FCE094" stroke="#3D322C" stroke-width="5"/>
+        <polygon points="196,62 104,132 142,174" fill="#F4C264" stroke="#3D322C" stroke-width="5"/>
+        <polygon points="104,132 108,168 128,148" fill="#E3A54A" stroke="#3D322C" stroke-width="4.5"/>
+        <line x1="196" y1="62" x2="104" y2="132" stroke="#3D322C" stroke-width="4"/>
+        `,"#FFF9EC","#F2E0BA");default:return WRAP_ICON("p39_tulip",`
+        <line x1="120" y1="126" x2="120" y2="194" stroke="#7AB383" stroke-width="8"/>
+        <line x1="120" y1="126" x2="120" y2="194" stroke="#3D322C" stroke-width="3"/>
+        <polygon points="120,174 72,146 92,190" fill="#9BC896" stroke="#3D322C" stroke-width="4.5"/>
+        <polygon points="120,174 168,146 148,190" fill="#82B680" stroke="#3D322C" stroke-width="4.5"/>
+        <polygon points="120,52 92,98 120,132 148,98" fill="#F49CAE" stroke="#3D322C" stroke-width="4.8"/>
+        <polygon points="78,72 96,128 120,132 102,94" fill="#F8BAC7" stroke="#3D322C" stroke-width="4.8"/>
+        <polygon points="162,72 144,128 120,132 138,94" fill="#EB879C" stroke="#3D322C" stroke-width="4.8"/>
+        `,"#F4FAF4","#D0E6D1")}}function renderCraftToolSvg(id){switch(id){case"safe_scissors":return WRAP_ICON("p39_scissors",`
+        <g transform="rotate(-18 120 120)">
+          <path d="M116 122 L176 58 C184 52 192 60 186 70 L130 132 Z" fill="#D5DFE6" stroke="#3D322C" stroke-width="4.8"/>
+          <path d="M116 122 L182 146 C192 150 188 162 176 160 L114 136 Z" fill="#C4D1DB" stroke="#3D322C" stroke-width="4.8"/>
+          <circle cx="80" cy="96" r="24" fill="none" stroke="#F09AA8" stroke-width="14"/>
+          <circle cx="80" cy="96" r="24" fill="none" stroke="#3D322C" stroke-width="4.2"/>
+          <circle cx="80" cy="152" r="24" fill="none" stroke="#F09AA8" stroke-width="14"/>
+          <circle cx="80" cy="152" r="24" fill="none" stroke="#3D322C" stroke-width="4.2"/>
+          <circle cx="122" cy="126" r="6" fill="#FCE08E" stroke="#3D322C" stroke-width="3.5"/>
+        </g>
+        `,"#FFF4F7","#F2D2DC");case"glue_stick":return WRAP_ICON("p39_glue",`
+        <g transform="rotate(-16 120 120)">
+          <rect x="92" y="46" width="56" height="28" rx="10" fill="#F2F7FA" stroke="#3D322C" stroke-width="4.8"/>
+          <rect x="86" y="72" width="68" height="98" rx="14" fill="#8BBBD9" stroke="#3D322C" stroke-width="5.2"/>
+          <rect x="96" y="96" width="48" height="48" rx="10" fill="#FFF8EC" stroke="#3D322C" stroke-width="3.8"/>
+          <polygon points="120,104 125,115 137,116 128,124 131,136 120,129 109,136 112,124 103,116 115,115" fill="#FCE08E" stroke="#3D322C" stroke-width="2.5"/>
+          <rect x="84" y="166" width="72" height="26" rx="9" fill="#F4C266" stroke="#3D322C" stroke-width="4.8"/>
+        </g>
+        `,"#F3F9FD","#CEE2F0");case"pompom_jar":return WRAP_ICON("p39_pompom",`
+        <ellipse cx="120" cy="194" rx="56" ry="10" fill="#E3D9F0"/>
+        <rect x="78" y="48" width="84" height="22" rx="9" fill="#C4B1DF" stroke="#3D322C" stroke-width="4.8"/>
+        <rect x="66" y="70" width="108" height="120" rx="26" fill="#FFFFFF" fill-opacity="0.78" stroke="#3D322C" stroke-width="5.2"/>
+        <circle cx="96" cy="164" r="18" fill="#F4A3B3" stroke="#3D322C" stroke-width="3.8"/>
+        <circle cx="136" cy="166" r="18" fill="#FCE08E" stroke="#3D322C" stroke-width="3.8"/>
+        <circle cx="116" cy="136" r="18" fill="#9BC9B8" stroke="#3D322C" stroke-width="3.8"/>
+        <circle cx="92" cy="112" r="16" fill="#95C2DE" stroke="#3D322C" stroke-width="3.8"/>
+        <circle cx="144" cy="118" r="17" fill="#C8B4E3" stroke="#3D322C" stroke-width="3.8"/>
+        <circle cx="120" cy="96" r="14" fill="#F5B482" stroke="#3D322C" stroke-width="3.8"/>
+        `,"#F9F5FD","#E1D5F2");default:return WRAP_ICON("p39_clay",`
+        <ellipse cx="120" cy="188" rx="74" ry="12" fill="#EEDCC2"/>
+        <path d="M56 154 C54 114 82 94 114 102 C142 108 156 134 150 162 C144 180 62 182 56 154 Z" fill="#F4C266" stroke="#3D322C" stroke-width="5"/>
+        <path d="M118 118 C126 88 158 76 178 96 C194 114 188 154 166 168 C144 180 112 152 118 118 Z" fill="#F19EAE" stroke="#3D322C" stroke-width="5"/>
+        <circle cx="102" cy="84" r="24" fill="#9BC8B6" stroke="#3D322C" stroke-width="4.8"/>
+        <circle cx="102" cy="84" r="7" fill="#DDF0E7"/>
+        <circle cx="94" cy="144" r="4" fill="#3D322C"/>
+        <circle cx="114" cy="144" r="4" fill="#3D322C"/>
+        <path d="M98 154 C102 159 108 159 112 154" fill="none" stroke="#3D322C" stroke-width="3.5"/>
+        `,"#FFF8EE","#F0DCBE")}}function renderCraftSceneSvg(id){return id==="sunny_craft_table"?WRAP_SCENE("p39_scene_table",`
+      <rect width="1280" height="720" fill="url(#p39_scene_table_bg)"/>
+      <rect x="86" y="64" width="320" height="230" rx="28" fill="#DCF1FA" stroke="#3D322C" stroke-width="6"/>
+      <circle cx="176" cy="136" r="40" fill="#FCE294"/>
+      <line x1="246" y1="64" x2="246" y2="294" stroke="#3D322C" stroke-width="5"/>
+      <line x1="86" y1="178" x2="406" y2="178" stroke="#3D322C" stroke-width="5"/>
+      <!-- Duvar panosu ve ka\u011F\u0131t bayraklar -->
+      <rect x="490" y="76" width="696" height="234" rx="24" fill="#F2DEC6" stroke="#3D322C" stroke-width="5.5"/>
+      <polygon points="560,114 640,114 640,210 560,210" fill="#F9C5D2" stroke="#3D322C" stroke-width="4"/>
+      <polygon points="680,126 768,126 768,220 680,220" fill="#FCE39A" stroke="#3D322C" stroke-width="4"/>
+      <polygon points="810,114 900,114 900,208 810,208" fill="#B6DDCF" stroke="#3D322C" stroke-width="4"/>
+      <polygon points="944,126 1034,126 1034,224 944,224" fill="#CBE2F4" stroke="#3D322C" stroke-width="4"/>
+      <polygon points="1070,118 1148,118 1148,204 1070,204" fill="#DACBF0" stroke="#3D322C" stroke-width="4"/>
+      <!-- Geni\u015F ah\u015Fap at\xF6lye masas\u0131 -->
+      <rect x="52" y="424" width="1176" height="248" rx="30" fill="#E8C297" stroke="#3D322C" stroke-width="6"/>
+      <rect x="82" y="446" width="1116" height="200" rx="20" fill="#FFF8EE" stroke="#3D322C" stroke-width="4.5"/>
+      <!-- Masadaki renkli ka\u011F\u0131tlar ve origami -->
+      <rect x="148" y="486" width="144" height="114" rx="10" transform="rotate(-7 220 543)" fill="#F9C2D0" stroke="#3D322C" stroke-width="4"/>
+      <rect x="284" y="492" width="144" height="114" rx="10" transform="rotate(6 356 549)" fill="#FCE294" stroke="#3D322C" stroke-width="4"/>
+      <rect x="860" y="484" width="146" height="112" rx="10" transform="rotate(-5 933 540)" fill="#B6DDCF" stroke="#3D322C" stroke-width="4"/>
+      <polygon points="640,486 588,566 692,566" fill="#9BC8E4" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="1072" cy="542" r="22" fill="#F4A3B3" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="1114" cy="554" r="18" fill="#C4B1DF" stroke="#3D322C" stroke-width="4"/>
+      `):WRAP_SCENE("p39_scene_stream",`
+    <rect width="1280" height="720" fill="#DAF0FA"/>
+    <circle cx="1060" cy="126" r="54" fill="#FCE292"/>
+    <path d="M0 368 C290 318 620 338 940 326 C1100 320 1200 336 1280 350 L1280 720 L0 720 Z" fill="#BEDBA1"/>
+    <path d="M-20 510 C220 450 430 578 700 500 C940 430 1120 526 1300 472 L1300 660 C1060 704 860 612 610 662 C340 714 160 622 -20 668 Z" fill="#9BD0EA" stroke="#3D322C" stroke-width="5"/>
+    <path d="M90 564 Q190 544 290 564 M560 554 Q660 534 760 554 M960 540 Q1060 520 1160 540" fill="none" stroke="#E4F6FD" stroke-width="6"/>
+    <!-- Dere \xFCzerindeki ka\u011F\u0131t tekneler -->
+    <g transform="translate(360 492)">
+      <polygon points="60,0 26,56 94,56" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+      <polygon points="8,52 112,52 94,80 26,80" fill="#F4A3B3" stroke="#3D322C" stroke-width="4.5"/>
+    </g>
+    <g transform="translate(760 468)">
+      <polygon points="56,0 24,52 88,52" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+      <polygon points="8,48 104,48 88,74 24,74" fill="#FCE08E" stroke="#3D322C" stroke-width="4.5"/>
+    </g>
+    <!-- K\u0131y\u0131 \xE7i\xE7ekleri -->
+    <circle cx="196" cy="436" r="18" fill="#F4A3B3" stroke="#3D322C" stroke-width="3.5"/>
+    <circle cx="196" cy="436" r="6" fill="#FCE08E"/>
+    <circle cx="1086" cy="416" r="18" fill="#C4B1DF" stroke="#3D322C" stroke-width="3.5"/>
+    <circle cx="1086" cy="416" r="6" fill="#FCE08E"/>
+    `)}function renderMakerPlayCoverSvg(taleId){switch(taleId){case"tale_warm_simit_morning":return WRAP_COVER("p39_cov_simit","#FFE9C8","#F7D5AE",`
+        <circle cx="180" cy="186" r="96" fill="#FFF7EB" opacity="0.72"/>
+        <path d="M180 118 C222 118 252 148 252 190 C252 232 222 260 180 260 C138 260 108 232 108 190 C108 148 138 118 180 118 Z M180 152 C158 152 142 168 142 190 C142 212 158 226 180 226 C202 226 218 212 218 190 C218 168 202 152 180 152 Z" fill="#E3A154" stroke="#3D322C" stroke-width="6" fill-rule="evenodd"/>
+        <circle cx="152" cy="138" r="4" fill="#FFF5DA"/>
+        <circle cx="208" cy="142" r="4" fill="#FFF5DA"/>
+        <circle cx="232" cy="196" r="4" fill="#FFF5DA"/>
+        <circle cx="132" cy="204" r="4" fill="#FFF5DA"/>
+        <path d="M156 102 C150 90 158 80 154 70 M182 96 C176 84 184 74 180 64 M208 102 C202 90 210 80 206 70" fill="none" stroke="#D9985A" stroke-width="4.5"/>
+        <rect x="64" y="308" width="232" height="64" rx="20" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+        <circle cx="102" cy="340" r="14" fill="#FCE08E" stroke="#3D322C" stroke-width="3.5"/>
+        <path d="M132 332 L262 332 M132 350 L236 350" stroke="#D5A678" stroke-width="6"/>
+        `);case"tale_berry_cupcake_box":return WRAP_COVER("p39_cov_cupcake","#FFEBF0","#F6CBD6",`
+        <circle cx="180" cy="184" r="96" fill="#FFF9FA" opacity="0.78"/>
+        <path d="M126 196 L234 196 L220 256 L140 256 Z" fill="#A9D3C7" stroke="#3D322C" stroke-width="5.5"/>
+        <path d="M114 196 C110 168 134 156 152 158 C148 136 168 122 188 124 C208 126 218 142 214 156 C234 158 248 172 242 196 Z" fill="#F9B8C6" stroke="#3D322C" stroke-width="5.5"/>
+        <circle cx="180" cy="108" r="18" fill="#E86E78" stroke="#3D322C" stroke-width="4.8"/>
+        <path d="M168 92 C176 82 184 82 192 92" fill="#7DB584" stroke="#3D322C" stroke-width="3.8"/>
+        <rect x="64" y="308" width="232" height="64" rx="20" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+        <circle cx="102" cy="340" r="14" fill="#F4A3B3" stroke="#3D322C" stroke-width="3.5"/>
+        <path d="M132 332 L262 332 M132 350 L236 350" stroke="#E09EAE" stroke-width="6"/>
+        `);case"tale_friendship_cup":return WRAP_COVER("p39_cov_cup","#DFF4E2","#BFE2C4",`
+        <circle cx="180" cy="184" r="96" fill="#F6FCF6" opacity="0.78"/>
+        <path d="M126 130 C98 130 98 178 130 182 M234 130 C262 130 262 178 230 182" fill="none" stroke="#3D322C" stroke-width="6"/>
+        <path d="M126 116 L234 116 L222 186 C218 208 202 222 180 222 C158 222 142 208 138 186 Z" fill="#F6C96A" stroke="#3D322C" stroke-width="5.5"/>
+        <rect x="168" y="222" width="24" height="24" fill="#E5B150" stroke="#3D322C" stroke-width="4.8"/>
+        <rect x="138" y="244" width="84" height="22" rx="8" fill="#8C6B54" stroke="#3D322C" stroke-width="4.8"/>
+        <path d="M180 148 C188 138 202 144 198 156 C194 168 180 178 180 178 C180 178 166 168 162 156 C158 144 172 138 180 148 Z" fill="#F08D9C" stroke="#3D322C" stroke-width="3.8"/>
+        <rect x="64" y="308" width="232" height="64" rx="20" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+        <circle cx="102" cy="340" r="14" fill="#8CC494" stroke="#3D322C" stroke-width="3.5"/>
+        <path d="M132 332 L262 332 M132 350 L236 350" stroke="#85B98E" stroke-width="6"/>
+        `);case"tale_rainbow_parkour":return WRAP_COVER("p39_cov_parkour","#DCF0FA","#C3E2F4",`
+        <path d="M74 236 A106 106 0 0 1 286 236" fill="none" stroke="#F4A3B3" stroke-width="18"/>
+        <path d="M92 236 A88 88 0 0 1 268 236" fill="none" stroke="#FCE08E" stroke-width="18"/>
+        <path d="M110 236 A70 70 0 0 1 250 236" fill="none" stroke="#A6D6A0" stroke-width="18"/>
+        <circle cx="180" cy="212" r="34" fill="#FFFDF8" stroke="#3D322C" stroke-width="5"/>
+        <polygon points="180,192 186,205 200,206 190,215 192,228 180,221 168,228 170,215 160,206 174,205" fill="#F6C96A" stroke="#3D322C" stroke-width="3"/>
+        <rect x="64" y="308" width="232" height="64" rx="20" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+        <circle cx="102" cy="340" r="14" fill="#8BB9D9" stroke="#3D322C" stroke-width="3.5"/>
+        <path d="M132 332 L262 332 M132 350 L236 350" stroke="#8BB9D9" stroke-width="6"/>
+        `);case"tale_origami_paper_boat":return WRAP_COVER("p39_cov_boat","#E1F3FC","#BFE1F2",`
+        <circle cx="180" cy="178" r="94" fill="#FFFFFF" opacity="0.72"/>
+        <polygon points="180,104 134,186 226,186" fill="#FFFDF8" stroke="#3D322C" stroke-width="5.5"/>
+        <polygon points="94,180 266,180 236,226 124,226" fill="#8BBBD9" stroke="#3D322C" stroke-width="5.5"/>
+        <path d="M74 246 Q128 232 180 246 T286 246" fill="none" stroke="#6FAAD0" stroke-width="7"/>
+        <rect x="64" y="308" width="232" height="64" rx="20" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+        <circle cx="102" cy="340" r="14" fill="#9BC9E3" stroke="#3D322C" stroke-width="3.5"/>
+        <path d="M132 332 L262 332 M132 350 L236 350" stroke="#88B9D6" stroke-width="6"/>
+        `);default:return WRAP_COVER("p39_cov_crane","#F4ECFC","#DFCFF3",`
+        <circle cx="180" cy="182" r="96" fill="#FFFFFF" opacity="0.76"/>
+        <polygon points="180,174 96,124 152,196" fill="#F7BAC7" stroke="#3D322C" stroke-width="5"/>
+        <polygon points="180,174 264,120 210,196" fill="#F19EAE" stroke="#3D322C" stroke-width="5"/>
+        <polygon points="146,196 180,168 214,196 180,234" fill="#FAD2DC" stroke="#3D322C" stroke-width="5"/>
+        <circle cx="108" cy="236" r="16" fill="#FCE08E" stroke="#3D322C" stroke-width="4"/>
+        <circle cx="252" cy="236" r="16" fill="#9BC9B8" stroke="#3D322C" stroke-width="4"/>
+        <rect x="64" y="308" width="232" height="64" rx="20" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+        <circle cx="102" cy="340" r="14" fill="#C4B1DF" stroke="#3D322C" stroke-width="3.5"/>
+        <path d="M132 332 L262 332 M132 350 L236 350" stroke="#B6A0D4" stroke-width="6"/>
+        `)}}function getMakerPlayTaleById(id){return MAKER_PLAY_TALES_6.find(t=>t.id===id)||MAKER_PLAY_TALES_6[0]}function playCraftSparkleCue(freq=659.25){if(typeof window>"u")return;const AudioCtx=__bdsSes();if(AudioCtx)try{const ctx=new AudioCtx;[freq,freq*1.33].forEach((n,idx)=>{const osc=ctx.createOscillator(),gain=ctx.createGain(),start=ctx.currentTime+idx*.08;osc.type="triangle",osc.frequency.setValueAtTime(n,start),gain.gain.setValueAtTime(.001,start),gain.gain.exponentialRampToValueAtTime(.12,start+.02),gain.gain.exponentialRampToValueAtTime(.001,start+.28),osc.connect(gain),gain.connect(ctx.destination),osc.start(start),osc.stop(start+.3)})}catch{}}typeof window<"u"&&(window.BDS_MAKER_PLAY_PACK39={ORIGAMI_CRAFTS_4,CRAFT_TOOLS_4,CRAFT_SCENES_2,MAKER_PLAY_TALES_6,renderOrigamiCraftSvg,renderCraftToolSvg,renderCraftSceneSvg,renderMakerPlayCoverSvg,getMakerPlayTaleById,playCraftSparkleCue})})();

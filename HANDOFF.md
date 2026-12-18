@@ -7,12 +7,21 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-18.70` (stüdyo paketleri 31–36); 2026-12-18'de yayınlandı, 45 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.70` (78 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-18.71` (stüdyo paketleri 37–39); deneme yayını yapıldı, kullanıcı onayı bekleniyor |
+| **`main` üzerinde** | `.71` (79 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.71` Stüdyo kod paketleri 37–39 bağlandı** (zip: `paket-37-38-39`), dünya ekranında, Paket 14 karakterleriyle:
+   - **Sıcak Fırın ve Pastane (37):** 6 ürün (fırın zili + ürünün hikâye cümlesi), 6 fırıncı aracı; ürün seçiliyken **fırın küreği** "Çın çın! Taze çıktı!" (buhar), kurdeleli kutu arkadaşa hediye, süt sürahisi.
+   - **Spor ve Hareket (38):** 6 hareket oyunu (her biri çocuğu hareket etmeye çağırır: pas ver, zıpla, ağaç gibi uza…), 6 güvenli ekipman (su şişesi = "Water break!").
+     **Puan ve yarış yok:** 6 oyunun hepsi denenince Dostluk Kupası / Gökkuşağı Madalyası (sırayla), "Everyone played together!".
+   - **El Sanatları Masası (39):** origami 3 adımda sesli katlanır (ikiye katla → köşeleri katla → aç), sonunda paketin origami çizimi + katlama ipucu; kağıt tekne deresinde tekne yüzer; 4 güvenli atölye aracı.
+   - **6 yeni hikâye** ("Fırın, Spor ve El Sanatları" rafı; toplam 56). Paket metinleri yine **yalnız Türkçe** ve her sayfada 2 seçenek vardı:
+     sayfanın ilk seçeneği mini eylem (ve geri bildirimi sürpriz), son sayfanın iki seçeneği karar olarak gösterilir; her sayfaya içerikten kısa İngilizce cümle yazıldı (`W_TALE`).
+   - Yeni test: `tests/paketler-37-39.cjs` (79 test; paralelde yalnız bilinen aralıklı `nazik` hatası, `.70` kodunda da 5'te 1 düşüyor). Gündüz saat dilimi: bu tur `TZ=America/Los_Angeles`.
+   - `studio-paketler-2.js` 571 KB (gecikmeli). Akşam saatinde açılış testi bir kez 1263 KB ölçtü (masal/oyun ekranı açılışta gecikmeli dosyayı yükletmiş olabilir); tek başına iki saatte de 827 KB. İzlenmeli.
 1. **`.70` Stüdyo kod paketleri 31–36 bağlandı** (zip'ler: `paket-31-32-33`, `paket-34-35-36`), hepsi dünya ekranında, Paket 14 karakterleriyle:
    - **Kış Harikalar Diyarı (31):** Kardan Adam Atölyesi: gövde kodda çizildi (paket yalnız aksesuar veriyor), 6 parça tek dokunuşla takılır/çıkar (başta tek parça: bere ya da silindir şapka); 6 kış dostu, 2 ikram, kuzey ışıkları pisti.
    - **Kelebek Çayırı (32):** 6 böcek uçuşur; dokununca Gözlemle & Bırak kavanozuna girer (bilgi + İngilizce adı), "Özgür bırak" ile çayıra döner; akşam sahnesinde ateşböceği parlar; 6 bahçe keşfi.
@@ -185,7 +194,7 @@
 
 `npm run studio:durum` ile güncel liste. Özet: `drop-01` bağlı (garaj itfaiye SVG'si + kayıp gökkuşağı masalı), `drop-02` bekliyor
 (10 Bobo pozu, 6 masal sahnesi; `SARTNAME.md`), terzi aksesuarları yedek çizimle. Yeni paket: `SOZLESME-SABLONU.md` → `INTEGRATION_CONTRACT.md`.
-Kod paketleri `01`–`36` bağlı: `studio-paketler.js` (01–15) + `studio-paketler-2.js` (16–36, gecikmeli) (`npm run paketler`); uygulama ikonu `npm run ikon`.
+Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-paketler-2.js` (16–39, gecikmeli) (`npm run paketler`); uygulama ikonu `npm run ikon`.
 
 **Bekleyen (kullanıcının getirdiği büyük zip `tum-paketler_3`, henüz işlenmedi):** `drop-01-bobo-hepsi` içinde eksik 6 görsel
 (ressam Bobo, terzi seti, gökkuşağı çayırı, alacakaranlık koyu, itfaiye çizgisi, teraryum öğeleri), yeni `drop-02-uyku-yildizlari`

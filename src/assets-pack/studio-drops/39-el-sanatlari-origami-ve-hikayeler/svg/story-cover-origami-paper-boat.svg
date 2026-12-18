@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" width="360" height="440" role="img" aria-label="p39_cov_boat">
+  <defs>
+    
+  <filter id="p39_cov_boat_paper" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"/>
+    <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply"/>
+  </filter>
+
+    <linearGradient id="p39_cov_boat_cov" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E1F3FC"/>
+      <stop offset="100%" stop-color="#BFE1F2"/>
+    </linearGradient>
+  </defs>
+  <rect x="14" y="14" width="332" height="412" rx="34" fill="url(#p39_cov_boat_cov)" stroke="#3D322C" stroke-width="6"/>
+  <rect x="28" y="28" width="304" height="384" rx="24" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.65"/>
+  <g filter="url(#p39_cov_boat_paper)" stroke-linecap="round" stroke-linejoin="round">
+    
+        <circle cx="180" cy="178" r="94" fill="#FFFFFF" opacity="0.72"/>
+        <polygon points="180,104 134,186 226,186" fill="#FFFDF8" stroke="#3D322C" stroke-width="5.5"/>
+        <polygon points="94,180 266,180 236,226 124,226" fill="#8BBBD9" stroke="#3D322C" stroke-width="5.5"/>
+        <path d="M74 246 Q128 232 180 246 T286 246" fill="none" stroke="#6FAAD0" stroke-width="7"/>
+        <rect x="64" y="308" width="232" height="64" rx="20" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+        <circle cx="102" cy="340" r="14" fill="#9BC9E3" stroke="#3D322C" stroke-width="3.5"/>
+        <path d="M132 332 L262 332 M132 350 L236 350" stroke="#88B9D6" stroke-width="6"/>
+        
+  </g>
+</svg>

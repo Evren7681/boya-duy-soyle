@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="p38_scooter">
+  <defs>
+    
+  <filter id="p38_scooter_paper" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"/>
+    <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply"/>
+  </filter>
+
+    <radialGradient id="p38_scooter_glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F2F9FD" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect x="12" y="12" width="216" height="216" rx="46" fill="url(#p38_scooter_glow)" stroke="#CEE2F0" stroke-width="4"/>
+  <g filter="url(#p38_scooter_paper)" stroke-linecap="round" stroke-linejoin="round">
+    
+        <ellipse cx="120" cy="192" rx="72" ry="10" fill="#D5E4EE"/>
+        <circle cx="70" cy="172" r="20" fill="#7D96A8" stroke="#3D322C" stroke-width="5"/>
+        <circle cx="70" cy="172" r="7" fill="#FFF8EC"/>
+        <circle cx="172" cy="172" r="20" fill="#7D96A8" stroke="#3D322C" stroke-width="5"/>
+        <circle cx="172" cy="172" r="7" fill="#FFF8EC"/>
+        <rect x="66" y="156" width="106" height="16" rx="8" fill="#8CC0DF" stroke="#3D322C" stroke-width="4.8"/>
+        <path d="M154 158 L142 66" stroke="#3D322C" stroke-width="7"/>
+        <path d="M122 66 L166 62" stroke="#F09A84" stroke-width="11"/>
+        <path d="M122 66 L166 62" stroke="#3D322C" stroke-width="4"/>
+        <circle cx="144" cy="96" r="10" fill="#FCE08E" stroke="#3D322C" stroke-width="3.8"/>
+        
+  </g>
+</svg>

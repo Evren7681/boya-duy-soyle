@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="p38_soccer">
+  <defs>
+    
+  <filter id="p38_soccer_paper" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"/>
+    <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply"/>
+  </filter>
+
+    <radialGradient id="p38_soccer_glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F2FAF2" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect x="12" y="12" width="216" height="216" rx="46" fill="url(#p38_soccer_glow)" stroke="#CBE4CD" stroke-width="4"/>
+  <g filter="url(#p38_soccer_paper)" stroke-linecap="round" stroke-linejoin="round">
+    
+        <ellipse cx="120" cy="192" rx="56" ry="11" fill="#CDE1C6"/>
+        <circle cx="120" cy="120" r="68" fill="#FFFDF8" stroke="#3D322C" stroke-width="5.5"/>
+        <polygon points="120,96 142,112 134,138 106,138 98,112" fill="#6F8C9B" stroke="#3D322C" stroke-width="4.2"/>
+        <path d="M120 96 L120 62 M142 112 L176 98 M134 138 L156 172 M106 138 L84 172 M98 112 L64 98" stroke="#3D322C" stroke-width="4"/>
+        <path d="M104 54 L120 64 L136 54" fill="#6F8C9B" stroke="#3D322C" stroke-width="3.8"/>
+        <path d="M174 84 L174 102 L188 114" fill="#6F8C9B" stroke="#3D322C" stroke-width="3.8"/>
+        <path d="M66 84 L66 102 L52 114" fill="#6F8C9B" stroke="#3D322C" stroke-width="3.8"/>
+        <path d="M88 74 C98 66 112 62 126 62" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.7"/>
+        
+  </g>
+</svg>

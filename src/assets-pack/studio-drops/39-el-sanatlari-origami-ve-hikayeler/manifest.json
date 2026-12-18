@@ -1,0 +1,107 @@
+{
+  "packId": "39-el-sanatlari-origami-ve-hikayeler",
+  "title": "Bobo'nun El Sanatları, Origami Atölyesi & 6 Yeni Hikâye",
+  "version": "1.0.0",
+  "svgCount": 16,
+  "talesCount": 6,
+  "module": "crafts-origami-tales.js",
+  "globalNamespace": "window.BDS_MAKER_PLAY_PACK39",
+  "assets": [
+    {
+      "id": "paper_crane",
+      "category": "origami",
+      "label": "Origami Turna Kuşu",
+      "file": "svg/craft-origami-paper-crane.svg"
+    },
+    {
+      "id": "paper_boat",
+      "category": "origami",
+      "label": "Kağıt Yelkenli Tekne",
+      "file": "svg/craft-origami-paper-boat.svg"
+    },
+    {
+      "id": "paper_plane",
+      "category": "origami",
+      "label": "Kağıt Uçak",
+      "file": "svg/craft-origami-paper-plane.svg"
+    },
+    {
+      "id": "paper_tulip",
+      "category": "origami",
+      "label": "Origami Lale Çiçeği",
+      "file": "svg/craft-origami-paper-tulip.svg"
+    },
+    {
+      "id": "safe_scissors",
+      "category": "tool",
+      "label": "Küt Uçlu Güvenli Makas",
+      "file": "svg/craft-tool-safe-scissors.svg"
+    },
+    {
+      "id": "glue_stick",
+      "category": "tool",
+      "label": "Pratik Yapıştırıcı",
+      "file": "svg/craft-tool-glue-stick.svg"
+    },
+    {
+      "id": "pompom_jar",
+      "category": "tool",
+      "label": "Renkli Ponpon Kavanozu",
+      "file": "svg/craft-tool-pompom-jar.svg"
+    },
+    {
+      "id": "play_clay",
+      "category": "tool",
+      "label": "Doğal Oyun Hamuru",
+      "file": "svg/craft-tool-play-clay.svg"
+    },
+    {
+      "id": "sunny_craft_table",
+      "category": "scene",
+      "label": "Güneşli El Sanatları Masası",
+      "file": "svg/craft-scene-sunny-craft-table.svg"
+    },
+    {
+      "id": "paper_boat_stream",
+      "category": "scene",
+      "label": "Kağıt Tekne Deresi",
+      "file": "svg/craft-scene-paper-boat-stream.svg"
+    },
+    {
+      "id": "tale_warm_simit_morning",
+      "category": "story_cover",
+      "label": "Bobo ve Susamlı Simit Sabahı",
+      "file": "svg/story-cover-warm-simit-morning.svg"
+    },
+    {
+      "id": "tale_berry_cupcake_box",
+      "category": "story_cover",
+      "label": "Çilekli Kapkek Sürprizi",
+      "file": "svg/story-cover-berry-cupcake-box.svg"
+    },
+    {
+      "id": "tale_friendship_cup",
+      "category": "story_cover",
+      "label": "Güneşli Saha ve Dostluk Kupası",
+      "file": "svg/story-cover-friendship-cup.svg"
+    },
+    {
+      "id": "tale_rainbow_parkour",
+      "category": "story_cover",
+      "label": "Gökkuşağı Parkurunda Denge",
+      "file": "svg/story-cover-rainbow-parkour.svg"
+    },
+    {
+      "id": "tale_origami_paper_boat",
+      "category": "story_cover",
+      "label": "Kağıt Tekne ve Dere Yolculuğu",
+      "file": "svg/story-cover-origami-paper-boat.svg"
+    },
+    {
+      "id": "tale_pompom_crane_workshop",
+      "category": "story_cover",
+      "label": "Renkli Ponponlar ve Origami Turna",
+      "file": "svg/story-cover-pompom-crane.svg"
+    }
+  ]
+}

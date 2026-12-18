@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="p37_tart">
+  <defs>
+    
+  <filter id="p37_tart_paper" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"/>
+    <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply"/>
+  </filter>
+
+    <radialGradient id="p37_tart_glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFF8EE" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect x="12" y="12" width="216" height="216" rx="46" fill="url(#p37_tart_glow)" stroke="#F0DAC0" stroke-width="4"/>
+  <g filter="url(#p37_tart_paper)" stroke-linecap="round" stroke-linejoin="round">
+    
+        <ellipse cx="120" cy="186" rx="68" ry="12" fill="#EBD8C3"/>
+        <path d="M56 130 L184 130 L170 174 C166 182 154 184 120 184 C86 184 74 182 70 174 Z" fill="#E3AA6B" stroke="#3D322C" stroke-width="5.2"/>
+        <path d="M54 130 C54 118 66 116 74 124 C82 116 94 116 102 124 C110 116 122 116 130 124 C138 116 150 116 158 124 C166 116 178 118 186 130 Z" fill="#F4C586" stroke="#3D322C" stroke-width="4.5"/>
+        <ellipse cx="120" cy="118" rx="54" ry="16" fill="#FFF2CA" stroke="#3D322C" stroke-width="4"/>
+        <circle cx="92" cy="108" r="14" fill="#90C78B" stroke="#3D322C" stroke-width="4"/>
+        <circle cx="92" cy="108" r="5" fill="#E8F6DF"/>
+        <path d="M110 92 C122 80 142 86 144 104 C134 116 112 114 110 92 Z" fill="#F29B6B" stroke="#3D322C" stroke-width="4"/>
+        <circle cx="148" cy="108" r="12" fill="#7D8EC4" stroke="#3D322C" stroke-width="4"/>
+        <circle cx="118" cy="116" r="11" fill="#E97582" stroke="#3D322C" stroke-width="4"/>
+        <path d="M126 76 C136 66 148 70 144 82 C136 86 128 84 126 76 Z" fill="#78B27E" stroke="#3D322C" stroke-width="3.5"/>
+        
+  </g>
+</svg>

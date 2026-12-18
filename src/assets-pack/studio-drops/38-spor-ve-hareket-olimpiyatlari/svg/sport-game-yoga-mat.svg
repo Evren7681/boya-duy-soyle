@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="p38_yoga">
+  <defs>
+    
+  <filter id="p38_yoga_paper" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"/>
+    <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply"/>
+  </filter>
+
+    <radialGradient id="p38_yoga_glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F8F5FD" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect x="12" y="12" width="216" height="216" rx="46" fill="url(#p38_yoga_glow)" stroke="#DFD4F0" stroke-width="4"/>
+  <g filter="url(#p38_yoga_paper)" stroke-linecap="round" stroke-linejoin="round">
+    
+        <ellipse cx="120" cy="186" rx="76" ry="12" fill="#DFD7EC"/>
+        <path d="M44 154 L148 118 C164 114 184 128 192 146 L94 184 C74 188 52 174 44 154 Z" fill="#C4B4E3" stroke="#3D322C" stroke-width="5"/>
+        <ellipse cx="72" cy="158" rx="22" ry="28" transform="rotate(-18 72 158)" fill="#A895CE" stroke="#3D322C" stroke-width="5"/>
+        <ellipse cx="72" cy="158" rx="11" ry="15" transform="rotate(-18 72 158)" fill="#E9E0F7" stroke="#3D322C" stroke-width="3.5"/>
+        <circle cx="128" cy="78" r="18" fill="#FCE29C" stroke="#3D322C" stroke-width="4"/>
+        <path d="M128 52 L128 42 M152 78 L162 78 M104 78 L94 78 M146 60 L153 53 M110 60 L103 53" stroke="#E5AF56" stroke-width="4"/>
+        <path d="M114 152 L152 138" stroke="#EFE8FA" stroke-width="5"/>
+        
+  </g>
+</svg>

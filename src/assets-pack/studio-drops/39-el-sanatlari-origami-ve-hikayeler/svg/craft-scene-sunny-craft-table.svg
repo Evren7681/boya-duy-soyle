@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="p39_scene_table">
+  <defs>
+    
+  <filter id="p39_scene_table_paper" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"/>
+    <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply"/>
+  </filter>
+
+    <linearGradient id="p39_scene_table_bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5E6"/>
+      <stop offset="60%" stop-color="#FDF0F3"/>
+      <stop offset="100%" stop-color="#EBF5EE"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p39_scene_table_paper)" stroke-linecap="round" stroke-linejoin="round">
+    
+      <rect width="1280" height="720" fill="url(#p39_scene_table_bg)"/>
+      <rect x="86" y="64" width="320" height="230" rx="28" fill="#DCF1FA" stroke="#3D322C" stroke-width="6"/>
+      <circle cx="176" cy="136" r="40" fill="#FCE294"/>
+      <line x1="246" y1="64" x2="246" y2="294" stroke="#3D322C" stroke-width="5"/>
+      <line x1="86" y1="178" x2="406" y2="178" stroke="#3D322C" stroke-width="5"/>
+      <!-- Duvar panosu ve kağıt bayraklar -->
+      <rect x="490" y="76" width="696" height="234" rx="24" fill="#F2DEC6" stroke="#3D322C" stroke-width="5.5"/>
+      <polygon points="560,114 640,114 640,210 560,210" fill="#F9C5D2" stroke="#3D322C" stroke-width="4"/>
+      <polygon points="680,126 768,126 768,220 680,220" fill="#FCE39A" stroke="#3D322C" stroke-width="4"/>
+      <polygon points="810,114 900,114 900,208 810,208" fill="#B6DDCF" stroke="#3D322C" stroke-width="4"/>
+      <polygon points="944,126 1034,126 1034,224 944,224" fill="#CBE2F4" stroke="#3D322C" stroke-width="4"/>
+      <polygon points="1070,118 1148,118 1148,204 1070,204" fill="#DACBF0" stroke="#3D322C" stroke-width="4"/>
+      <!-- Geniş ahşap atölye masası -->
+      <rect x="52" y="424" width="1176" height="248" rx="30" fill="#E8C297" stroke="#3D322C" stroke-width="6"/>
+      <rect x="82" y="446" width="1116" height="200" rx="20" fill="#FFF8EE" stroke="#3D322C" stroke-width="4.5"/>
+      <!-- Masadaki renkli kağıtlar ve origami -->
+      <rect x="148" y="486" width="144" height="114" rx="10" transform="rotate(-7 220 543)" fill="#F9C2D0" stroke="#3D322C" stroke-width="4"/>
+      <rect x="284" y="492" width="144" height="114" rx="10" transform="rotate(6 356 549)" fill="#FCE294" stroke="#3D322C" stroke-width="4"/>
+      <rect x="860" y="484" width="146" height="112" rx="10" transform="rotate(-5 933 540)" fill="#B6DDCF" stroke="#3D322C" stroke-width="4"/>
+      <polygon points="640,486 588,566 692,566" fill="#9BC8E4" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="1072" cy="542" r="22" fill="#F4A3B3" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="1114" cy="554" r="18" fill="#C4B1DF" stroke="#3D322C" stroke-width="4"/>
+      
+  </g>
+</svg>

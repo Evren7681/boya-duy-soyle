@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="p38_frisbee">
+  <defs>
+    
+  <filter id="p38_frisbee_paper" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"/>
+    <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply"/>
+  </filter>
+
+    <radialGradient id="p38_frisbee_glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFF9EC" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect x="12" y="12" width="216" height="216" rx="46" fill="url(#p38_frisbee_glow)" stroke="#F2E0BA" stroke-width="4"/>
+  <g filter="url(#p38_frisbee_paper)" stroke-linecap="round" stroke-linejoin="round">
+    
+        <path d="M36 96 C54 88 72 86 90 90 M32 118 C54 112 72 112 88 116" fill="none" stroke="#9AC4DD" stroke-width="4.5"/>
+        <g transform="rotate(-14 128 122)">
+          <ellipse cx="128" cy="128" rx="74" ry="30" fill="#F4C266" stroke="#3D322C" stroke-width="5.2"/>
+          <ellipse cx="128" cy="122" rx="56" ry="20" fill="#FBE09F" stroke="#3D322C" stroke-width="4"/>
+          <ellipse cx="128" cy="120" rx="28" ry="10" fill="#F29EA8" stroke="#3D322C" stroke-width="3.5"/>
+        </g>
+        <path d="M168 68 L174 80 L186 84 L174 90 L168 102 L162 90 L150 84 L162 80 Z" fill="#FCE08B" stroke="#3D322C" stroke-width="3"/>
+        
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="p37_simit">
+  <defs>
+    
+  <filter id="p37_simit_paper" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"/>
+    <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply"/>
+  </filter>
+
+    <radialGradient id="p37_simit_glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFF6E8" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect x="12" y="12" width="216" height="216" rx="46" fill="url(#p37_simit_glow)" stroke="#F2D9B8" stroke-width="4"/>
+  <g filter="url(#p37_simit_paper)" stroke-linecap="round" stroke-linejoin="round">
+    
+        <ellipse cx="120" cy="186" rx="64" ry="12" fill="#E9D2B5"/>
+        <path d="M120 50 C162 50 192 80 192 122 C192 164 162 192 120 192 C78 192 48 164 48 122 C48 80 78 50 120 50 Z M120 84 C98 84 82 100 82 122 C82 144 98 158 120 158 C142 158 158 144 158 122 C158 100 142 84 120 84 Z" fill="#E3A154" stroke="#3D322C" stroke-width="5.5" fill-rule="evenodd"/>
+        <path d="M72 86 C86 68 106 60 126 62" fill="none" stroke="#F6CE8E" stroke-width="7"/>
+        <path d="M158 76 C174 92 180 112 178 134" fill="none" stroke="#C8813B" stroke-width="5"/>
+        <path d="M62 134 C66 156 84 174 106 178" fill="none" stroke="#C8813B" stroke-width="5"/>
+        <path d="M90 68 L98 78 M124 58 L128 70 M156 72 L148 82 M174 102 L164 108 M174 140 L162 138 M148 172 L142 162 M114 182 L116 170 M80 166 L88 158 M62 132 L72 130 M64 96 L76 102" stroke="#3D322C" stroke-width="3.5" opacity="0.45"/>
+        <g fill="#FFF5DA" stroke="#3D322C" stroke-width="1.8">
+          <ellipse cx="104" cy="68" rx="4.5" ry="2.4" transform="rotate(-24 104 68)"/>
+          <ellipse cx="138" cy="67" rx="4.5" ry="2.4" transform="rotate(18 138 67)"/>
+          <ellipse cx="166" cy="92" rx="4.5" ry="2.4" transform="rotate(52 166 92)"/>
+          <ellipse cx="172" cy="126" rx="4.5" ry="2.4" transform="rotate(86 172 126)"/>
+          <ellipse cx="154" cy="160" rx="4.5" ry="2.4" transform="rotate(-40 154 160)"/>
+          <ellipse cx="122" cy="174" rx="4.5" ry="2.4"/>
+          <ellipse cx="88" cy="162" rx="4.5" ry="2.4" transform="rotate(35 88 162)"/>
+          <ellipse cx="66" cy="126" rx="4.5" ry="2.4" transform="rotate(80 66 126)"/>
+          <ellipse cx="74" cy="90" rx="4.5" ry="2.4" transform="rotate(-48 74 90)"/>
+        </g>
+        <path d="M98 38 C94 30 100 24 96 18 M122 34 C118 26 124 20 120 14 M144 40 C140 32 146 26 142 20" fill="none" stroke="#D89B63" stroke-width="3.2" opacity="0.7"/>
+        
+  </g>
+</svg>

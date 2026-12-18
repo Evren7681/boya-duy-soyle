@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="p39_crane">
+  <defs>
+    
+  <filter id="p39_crane_paper" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"/>
+    <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply"/>
+  </filter>
+
+    <radialGradient id="p39_crane_glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFF4F7" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect x="12" y="12" width="216" height="216" rx="46" fill="url(#p39_crane_glow)" stroke="#F2D2DC" stroke-width="4"/>
+  <g filter="url(#p39_crane_paper)" stroke-linecap="round" stroke-linejoin="round">
+    
+        <ellipse cx="120" cy="192" rx="58" ry="10" fill="#EBD3DC"/>
+        <polygon points="120,118 44,74 96,138" fill="#F7BAC7" stroke="#3D322C" stroke-width="4.8"/>
+        <polygon points="120,118 196,68 148,136" fill="#F19EAE" stroke="#3D322C" stroke-width="4.8"/>
+        <polygon points="88,136 120,112 152,136 120,168" fill="#FAD2DC" stroke="#3D322C" stroke-width="4.8"/>
+        <polygon points="88,136 66,92 52,100 76,144" fill="#F19EAE" stroke="#3D322C" stroke-width="4.5"/>
+        <polygon points="152,136 184,96 174,146" fill="#E88B9E" stroke="#3D322C" stroke-width="4.5"/>
+        <path d="M96 138 L120 118 L148 136" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.65"/>
+        
+  </g>
+</svg>

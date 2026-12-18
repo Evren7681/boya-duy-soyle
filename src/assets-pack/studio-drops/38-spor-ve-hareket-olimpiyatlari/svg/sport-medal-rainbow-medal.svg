@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="p38_medal">
+  <defs>
+    
+  <filter id="p38_medal_paper" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"/>
+    <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply"/>
+  </filter>
+
+    <radialGradient id="p38_medal_glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFF6F0" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect x="12" y="12" width="216" height="216" rx="46" fill="url(#p38_medal_glow)" stroke="#F2D9C8" stroke-width="4"/>
+  <g filter="url(#p38_medal_paper)" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M78 44 L108 112 L132 112 L162 44 L138 44 L120 86 L102 44 Z" fill="#8BB9D9" stroke="#3D322C" stroke-width="4.8"/>
+    <path d="M90 44 L114 98 L126 98 L150 44" fill="none" stroke="#F4A3B3" stroke-width="8"/>
+    <circle cx="120" cy="144" r="46" fill="#F7CC6D" stroke="#3D322C" stroke-width="5.2"/>
+    <circle cx="120" cy="144" r="34" fill="#FCE39D" stroke="#3D322C" stroke-width="3.5"/>
+    <polygon points="120,118 128,134 146,136 133,148 136,166 120,157 104,166 107,148 94,136 112,134" fill="#F098A6" stroke="#3D322C" stroke-width="3.5"/>
+    
+  </g>
+</svg>

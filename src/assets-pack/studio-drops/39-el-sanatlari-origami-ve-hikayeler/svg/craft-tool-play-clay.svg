@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="p39_clay">
+  <defs>
+    
+  <filter id="p39_clay_paper" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"/>
+    <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply"/>
+  </filter>
+
+    <radialGradient id="p39_clay_glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFF8EE" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect x="12" y="12" width="216" height="216" rx="46" fill="url(#p39_clay_glow)" stroke="#F0DCBE" stroke-width="4"/>
+  <g filter="url(#p39_clay_paper)" stroke-linecap="round" stroke-linejoin="round">
+    
+        <ellipse cx="120" cy="188" rx="74" ry="12" fill="#EEDCC2"/>
+        <path d="M56 154 C54 114 82 94 114 102 C142 108 156 134 150 162 C144 180 62 182 56 154 Z" fill="#F4C266" stroke="#3D322C" stroke-width="5"/>
+        <path d="M118 118 C126 88 158 76 178 96 C194 114 188 154 166 168 C144 180 112 152 118 118 Z" fill="#F19EAE" stroke="#3D322C" stroke-width="5"/>
+        <circle cx="102" cy="84" r="24" fill="#9BC8B6" stroke="#3D322C" stroke-width="4.8"/>
+        <circle cx="102" cy="84" r="7" fill="#DDF0E7"/>
+        <circle cx="94" cy="144" r="4" fill="#3D322C"/>
+        <circle cx="114" cy="144" r="4" fill="#3D322C"/>
+        <path d="M98 154 C102 159 108 159 112 154" fill="none" stroke="#3D322C" stroke-width="3.5"/>
+        
+  </g>
+</svg>

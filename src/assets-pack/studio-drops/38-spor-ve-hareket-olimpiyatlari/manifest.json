@@ -1,0 +1,106 @@
+{
+  "packId": "38-spor-ve-hareket-olimpiyatlari",
+  "title": "Bobo'nun Güneşli Spor & Hareket Olimpiyatları",
+  "version": "1.0.0",
+  "svgCount": 16,
+  "module": "sunny-sports-movement.js",
+  "globalNamespace": "window.BDS_SPORTS_PACK38",
+  "assets": [
+    {
+      "id": "soccer_ball",
+      "category": "game",
+      "label": "Dostluk Futbol Topu",
+      "file": "svg/sport-game-soccer-ball.svg"
+    },
+    {
+      "id": "basketball_hoop",
+      "category": "game",
+      "label": "Minik Basket Potası",
+      "file": "svg/sport-game-basketball-hoop.svg"
+    },
+    {
+      "id": "jump_rope",
+      "category": "game",
+      "label": "Renkli Atlama İpi",
+      "file": "svg/sport-game-jump-rope.svg"
+    },
+    {
+      "id": "balance_scooter",
+      "category": "game",
+      "label": "Denge Scooterı",
+      "file": "svg/sport-game-balance-scooter.svg"
+    },
+    {
+      "id": "yoga_mat",
+      "category": "game",
+      "label": "Kedi-Kuş Yoga Matı",
+      "file": "svg/sport-game-yoga-mat.svg"
+    },
+    {
+      "id": "flying_frisbee",
+      "category": "game",
+      "label": "Uçan Frizbi",
+      "file": "svg/sport-game-flying-frisbee.svg"
+    },
+    {
+      "id": "comfy_sneaker",
+      "category": "gear",
+      "label": "Koşu Ayakkabısı",
+      "file": "svg/sport-gear-comfy-sneaker.svg"
+    },
+    {
+      "id": "water_bottle",
+      "category": "gear",
+      "label": "Su Matarası",
+      "file": "svg/sport-gear-water-bottle.svg"
+    },
+    {
+      "id": "sun_cap",
+      "category": "gear",
+      "label": "Güneş Şapkası",
+      "file": "svg/sport-gear-sun-cap.svg"
+    },
+    {
+      "id": "cheer_whistle",
+      "category": "gear",
+      "label": "Oyun Düdüğü",
+      "file": "svg/sport-gear-cheer-whistle.svg"
+    },
+    {
+      "id": "mini_trampoline",
+      "category": "gear",
+      "label": "Zıpzıp Trambolin",
+      "file": "svg/sport-gear-mini-trampoline.svg"
+    },
+    {
+      "id": "course_flag",
+      "category": "gear",
+      "label": "Parkur Bayrağı",
+      "file": "svg/sport-gear-course-flag.svg"
+    },
+    {
+      "id": "friendship_trophy",
+      "category": "medal",
+      "label": "Dostluk Kupası",
+      "file": "svg/sport-medal-friendship-trophy.svg"
+    },
+    {
+      "id": "rainbow_medal",
+      "category": "medal",
+      "label": "Gökkuşağı Madalyası",
+      "file": "svg/sport-medal-rainbow-medal.svg"
+    },
+    {
+      "id": "sunny_grass_field",
+      "category": "scene",
+      "label": "Güneşli Çim Saha",
+      "file": "svg/sport-scene-sunny-grass-field.svg"
+    },
+    {
+      "id": "rainbow_obstacle_park",
+      "category": "scene",
+      "label": "Gökkuşağı Hareket Parkuru",
+      "file": "svg/sport-scene-rainbow-obstacle-park.svg"
+    }
+  ]
+}

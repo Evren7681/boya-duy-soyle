@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" width="360" height="440" role="img" aria-label="p39_cov_simit">
+  <defs>
+    
+  <filter id="p39_cov_simit_paper" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"/>
+    <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply"/>
+  </filter>
+
+    <linearGradient id="p39_cov_simit_cov" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE9C8"/>
+      <stop offset="100%" stop-color="#F7D5AE"/>
+    </linearGradient>
+  </defs>
+  <rect x="14" y="14" width="332" height="412" rx="34" fill="url(#p39_cov_simit_cov)" stroke="#3D322C" stroke-width="6"/>
+  <rect x="28" y="28" width="304" height="384" rx="24" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.65"/>
+  <g filter="url(#p39_cov_simit_paper)" stroke-linecap="round" stroke-linejoin="round">
+    
+        <circle cx="180" cy="186" r="96" fill="#FFF7EB" opacity="0.72"/>
+        <path d="M180 118 C222 118 252 148 252 190 C252 232 222 260 180 260 C138 260 108 232 108 190 C108 148 138 118 180 118 Z M180 152 C158 152 142 168 142 190 C142 212 158 226 180 226 C202 226 218 212 218 190 C218 168 202 152 180 152 Z" fill="#E3A154" stroke="#3D322C" stroke-width="6" fill-rule="evenodd"/>
+        <circle cx="152" cy="138" r="4" fill="#FFF5DA"/>
+        <circle cx="208" cy="142" r="4" fill="#FFF5DA"/>
+        <circle cx="232" cy="196" r="4" fill="#FFF5DA"/>
+        <circle cx="132" cy="204" r="4" fill="#FFF5DA"/>
+        <path d="M156 102 C150 90 158 80 154 70 M182 96 C176 84 184 74 180 64 M208 102 C202 90 210 80 206 70" fill="none" stroke="#D9985A" stroke-width="4.5"/>
+        <rect x="64" y="308" width="232" height="64" rx="20" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+        <circle cx="102" cy="340" r="14" fill="#FCE08E" stroke="#3D322C" stroke-width="3.5"/>
+        <path d="M132 332 L262 332 M132 350 L236 350" stroke="#D5A678" stroke-width="6"/>
+        
+  </g>
+</svg>

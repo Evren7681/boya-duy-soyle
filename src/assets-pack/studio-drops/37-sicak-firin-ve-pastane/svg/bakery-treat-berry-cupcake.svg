@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="p37_cupcake">
+  <defs>
+    
+  <filter id="p37_cupcake_paper" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"/>
+    <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply"/>
+  </filter>
+
+    <radialGradient id="p37_cupcake_glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFF3F5" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect x="12" y="12" width="216" height="216" rx="46" fill="url(#p37_cupcake_glow)" stroke="#F5D2DA" stroke-width="4"/>
+  <g filter="url(#p37_cupcake_paper)" stroke-linecap="round" stroke-linejoin="round">
+    
+        <ellipse cx="120" cy="192" rx="58" ry="11" fill="#EBD0D5"/>
+        <path d="M74 132 L166 132 L154 186 C152 192 146 194 120 194 C94 194 88 192 86 186 Z" fill="#A9D3C7" stroke="#3D322C" stroke-width="5"/>
+        <path d="M94 134 L100 190 M120 134 L120 192 M146 134 L140 190" stroke="#7FB1A4" stroke-width="4"/>
+        <path d="M62 132 C58 108 78 96 96 98 C90 80 106 66 126 68 C144 70 154 84 150 96 C168 96 182 110 176 132 C170 142 70 142 62 132 Z" fill="#F9B8C6" stroke="#3D322C" stroke-width="5"/>
+        <path d="M78 122 C96 112 144 112 162 122" fill="none" stroke="#FFE0E7" stroke-width="6"/>
+        <path d="M120 44 C132 44 140 54 136 66 C132 76 125 82 120 82 C115 82 108 76 104 66 C100 54 108 44 120 44 Z" fill="#E86E78" stroke="#3D322C" stroke-width="4.5"/>
+        <path d="M110 46 C116 38 124 38 130 46" fill="#7DB584" stroke="#3D322C" stroke-width="3.5"/>
+        <circle cx="104" cy="156" r="3.5" fill="#3D322C"/>
+        <circle cx="136" cy="156" r="3.5" fill="#3D322C"/>
+        <path d="M112 164 C116 170 124 170 128 164" fill="none" stroke="#3D322C" stroke-width="3.8"/>
+        <circle cx="94" cy="162" r="5" fill="#F29EB0" opacity="0.65"/>
+        <circle cx="146" cy="162" r="5" fill="#F29EB0" opacity="0.65"/>
+        <circle cx="88" cy="108" r="3.2" fill="#FFF3B8"/>
+        <circle cx="152" cy="106" r="3.2" fill="#BCE3D4"/>
+        <circle cx="122" cy="94" r="3.2" fill="#FFF3B8"/>
+        
+  </g>
+</svg>

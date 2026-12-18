@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="p37_pitcher">
+  <defs>
+    
+  <filter id="p37_pitcher_paper" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"/>
+    <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply"/>
+  </filter>
+
+    <radialGradient id="p37_pitcher_glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F3F9FC" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect x="12" y="12" width="216" height="216" rx="46" fill="url(#p37_pitcher_glow)" stroke="#D0E3EF" stroke-width="4"/>
+  <g filter="url(#p37_pitcher_paper)" stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="120" cy="190" rx="56" ry="11" fill="#D7E5EE"/>
+    <path d="M84 72 C76 72 72 64 80 60 L152 60 C158 60 158 72 148 76 L156 172 C156 184 146 190 118 190 C90 190 80 184 80 172 Z" fill="#FDFBF7" stroke="#3D322C" stroke-width="5.2"/>
+    <path d="M150 92 C180 94 182 148 154 154" fill="none" stroke="#3D322C" stroke-width="5.5"/>
+    <path d="M84 114 C102 108 134 120 152 114 L154 170 C154 182 144 186 118 186 C92 186 82 182 82 170 Z" fill="#B9D9EA" opacity="0.55"/>
+    <path d="M84 142 L152 142 M84 158 L152 158" stroke="#8FB7D0" stroke-width="4"/>
+    
+  </g>
+</svg>

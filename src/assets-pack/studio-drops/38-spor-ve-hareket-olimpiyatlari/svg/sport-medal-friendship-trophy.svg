@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="p38_trophy">
+  <defs>
+    
+  <filter id="p38_trophy_paper" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"/>
+    <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply"/>
+  </filter>
+
+    <radialGradient id="p38_trophy_glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFF9EC" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect x="12" y="12" width="216" height="216" rx="46" fill="url(#p38_trophy_glow)" stroke="#F3DFB8" stroke-width="4"/>
+  <g filter="url(#p38_trophy_paper)" stroke-linecap="round" stroke-linejoin="round">
+    
+      <ellipse cx="120" cy="196" rx="56" ry="10" fill="#EEDCB8"/>
+      <path d="M74 68 C50 68 48 112 78 116 M166 68 C190 68 192 112 162 116" fill="none" stroke="#3D322C" stroke-width="5.5"/>
+      <path d="M74 56 L166 56 L156 116 C152 136 138 148 120 148 C102 148 88 136 84 116 Z" fill="#F6C96A" stroke="#3D322C" stroke-width="5.2"/>
+      <rect x="110" y="148" width="20" height="24" fill="#E5B150" stroke="#3D322C" stroke-width="4.5"/>
+      <rect x="84" y="170" width="72" height="22" rx="8" fill="#8C6B54" stroke="#3D322C" stroke-width="4.8"/>
+      <path d="M120 82 C126 74 138 78 136 88 C134 98 120 108 120 108 C120 108 106 98 104 88 C102 78 114 74 120 82 Z" fill="#F08D9C" stroke="#3D322C" stroke-width="3.5"/>
+      
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="p37_whisk">
+  <defs>
+    
+  <filter id="p37_whisk_paper" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+    <feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"/>
+    <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply"/>
+  </filter>
+
+    <radialGradient id="p37_whisk_glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F4FAF8" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect x="12" y="12" width="216" height="216" rx="46" fill="url(#p37_whisk_glow)" stroke="#D2E7DF" stroke-width="4"/>
+  <g filter="url(#p37_whisk_paper)" stroke-linecap="round" stroke-linejoin="round">
+    
+        <g transform="rotate(-34 120 120)">
+          <rect x="108" y="138" width="24" height="66" rx="12" fill="#9BC3B5" stroke="#3D322C" stroke-width="5"/>
+          <circle cx="120" cy="190" r="4.5" fill="#FFF7EE" stroke="#3D322C" stroke-width="3"/>
+          <rect x="106" y="128" width="28" height="14" rx="6" fill="#D2DCE2" stroke="#3D322C" stroke-width="4"/>
+          <path d="M120 128 C84 114 78 52 120 38 C162 52 156 114 120 128 Z" fill="none" stroke="#3D322C" stroke-width="4.5"/>
+          <path d="M120 128 C96 108 94 56 120 40 C146 56 144 108 120 128 Z" fill="none" stroke="#6E828E" stroke-width="3.8"/>
+          <path d="M120 128 L120 40" stroke="#3D322C" stroke-width="3.5"/>
+        </g>
+        <circle cx="72" cy="74" r="6" fill="#FCE6B4"/>
+        <circle cx="174" cy="164" r="5" fill="#FCE6B4"/>
+        
+  </g>
+</svg>

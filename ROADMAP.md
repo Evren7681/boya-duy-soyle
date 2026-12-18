@@ -48,6 +48,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - `.61`: Büyük parmaklar (3–4 yaşta 96 px).
 - `.62`: Sprint 1 "Sağlam temel": hak katmanı, görsel yuva kaydı, 3–4 yaş boyama araçları, garaj bakım zinciri, Gölge Parmak, Eserin Yolculuğu.
 - 2026-12-17: kalıcı hafıza (CLAUDE.md, HANDOFF.md, ROADMAP.md).
+- `.71`: stüdyo paketleri 37–39: Sıcak Fırın ve Pastane (fırın küreği, hediye kutusu), Spor ve Hareket (puansız, 6 oyun → Dostluk Kupası, su molası), El Sanatları (3 adımda sesli origami); 6 yeni hikâye (toplam 56).
 - `.70`: stüdyo paketleri 31–36: Kardan Adam Atölyesi + kış dostları, Kelebek Çayırı (Gözlemle & Bırak), Oyuncakçı & Masal Şatosu (köpük üfleyen ejderha), Kumdan Kale Atölyesi, Pastel Lunapark (Altın Bilet + ödül + fırıldak nefesi), Ağaç Ev Kütüphanesi & Dünya Meydanı; 12 yeni hikâye İngilizce sayfa cümleleriyle (toplam 50).
 - `.69`: stüdyo paketleri 22–30: Sabah-Akşam Rutini (madalyon), Oyun Parkı (noktalı sayma + şekil), Doğum Günü (mum üfleme), Doğa Kampı, Gökkuşağı Laboratuvarı (renk karıştırma), Doğa Pasaportu (8 pul) + Uçurtma Tepesi, Dinozor Vadisi, Masal Treni, Bilim Bahçesi; 18 yeni hikâye (toplam 38); oyunlarda Keşif dünyaları başlığı.
 - `.68`: stüdyo paketleri 16–21: tek dünya ekranında Orman Müzik Grubu + Bu Kimin Sesi?, Neşeli Mutfak, Kukla Tiyatrosu + Masal Çarkı, Güneşli Çiftlik, Okyanus Altı (6 hazine), Uzay Yolculuğu; 6 şenlik + 6 keşif hikâyesi (toplam 20 canlı hikâye); paket sesleri uygulamanın ses ayarına bağlı; 16–21 gecikmeli yüklenir.
