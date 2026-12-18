@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Fenerli Akşam Sirk Çadırı">
+    <defs>
+      <filter id="p35_ex_lantern_circus_evening_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter>
+      <linearGradient id="p35_ex_lantern_circus_evening_eve" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#35446B"/>
+        <stop offset="60%" stop-color="#596696"/>
+        <stop offset="100%" stop-color="#8B8BB4"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p35_ex_lantern_circus_evening_paper)">
+      <rect width="1280" height="720" fill="url(#p35_ex_lantern_circus_evening_eve)"/>
+      <circle cx="1080" cy="118" r="46" fill="#FCE7A2" stroke="#3D322C" stroke-width="4"/>
+      <path d="M 0 480 Q 380 436 760 486 T 1280 474 L 1280 720 L 0 720 Z" fill="#567C65" stroke="#3D322C" stroke-width="4.5"/>
+      <!-- Işıklı Sirk Çadırı -->
+      <polygon points="400,492 640,192 880,492" fill="#E86F5C" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <polygon points="520,492 640,192 760,492" fill="#FFF5DF" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M 588 492 L 588 386 C 588 352 692 352 692 386 L 692 492 Z" fill="#FFE69A" stroke="#3D322C" stroke-width="4.5"/>
+      <!-- Sıcak ışık dizisi -->
+      <path d="M 100 220 Q 640 310 1180 220" fill="none" stroke="#3D322C" stroke-width="3.5"/>
+      <circle cx="240" cy="252" r="12" fill="#FCE29C" stroke="#3D322C" stroke-width="3"/>
+      <circle cx="440" cy="274" r="12" fill="#F4A5AE" stroke="#3D322C" stroke-width="3"/>
+      <circle cx="640" cy="282" r="12" fill="#FCE29C" stroke="#3D322C" stroke-width="3"/>
+      <circle cx="840" cy="274" r="12" fill="#8CE2C4" stroke="#3D322C" stroke-width="3"/>
+      <circle cx="1040" cy="252" r="12" fill="#FCE29C" stroke="#3D322C" stroke-width="3"/>
+    </g>
+  </svg>

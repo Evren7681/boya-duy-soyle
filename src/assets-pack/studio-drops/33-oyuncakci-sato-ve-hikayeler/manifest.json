@@ -1,0 +1,139 @@
+{
+  "packageCode": "33",
+  "packageName": "Bobo’nun Oyuncakçı Dükkânı, Masal Şatosu & 6 Yeni Hikâye",
+  "artBibleVersion": "2026-CalmTech-Storybook",
+  "contourHex": "#3D322C",
+  "moduleFile": "toyshop-castle-tales.js",
+  "globalNamespace": "window.BDS_WONDERLAND_PACK33",
+  "totalSvgs": 16,
+  "assets": [
+    {
+      "id": "rocking_horse",
+      "file": "svg/toy_rocking_horse.svg",
+      "category": "classic_toy",
+      "titleTr": "Ahşap Sallanan At",
+      "titleEn": "Wooden Rocking Horse",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "plush_teddy",
+      "file": "svg/toy_plush_teddy.svg",
+      "category": "classic_toy",
+      "titleTr": "Yumuşacık Peluş Ayı",
+      "titleEn": "Cuddly Teddy Bear",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "spinning_top",
+      "file": "svg/toy_spinning_top.svg",
+      "category": "classic_toy",
+      "titleTr": "Renkli Ahşap Topaç",
+      "titleEn": "Rainbow Spinning Top",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "music_box",
+      "file": "svg/toy_music_box.svg",
+      "category": "classic_toy",
+      "titleTr": "Kurmalı Müzik Kutusu",
+      "titleEn": "Wind-Up Music Box",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "friendly_dragon",
+      "file": "svg/castle_friendly_dragon.svg",
+      "category": "castle_item",
+      "titleTr": "Dost Minik Ejderha",
+      "titleEn": "Friendly Little Dragon",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "star_paper_crown",
+      "file": "svg/castle_star_paper_crown.svg",
+      "category": "castle_item",
+      "titleTr": "Yıldızlı Kâğıt Taç",
+      "titleEn": "Starry Paper Crown",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "cloud_cape",
+      "file": "svg/castle_cloud_cape.svg",
+      "category": "castle_item",
+      "titleTr": "Sihirli Bulut Pelerini",
+      "titleEn": "Magic Cloud Cape",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "wish_lantern",
+      "file": "svg/castle_wish_lantern.svg",
+      "category": "castle_item",
+      "titleTr": "Parlayan Dilek Feneri",
+      "titleEn": "Glowing Wish Lantern",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "wooden_toyshop_window",
+      "file": "svg/scene_wooden_toyshop_window.svg",
+      "category": "scene_16x9",
+      "titleTr": "Ahşap Oyuncakçı Vitrini",
+      "titleEn": "Wooden Toyshop Window",
+      "viewBox": "0 0 1280 720"
+    },
+    {
+      "id": "cloud_castle_courtyard",
+      "file": "svg/scene_cloud_castle_courtyard.svg",
+      "category": "scene_16x9",
+      "titleTr": "Bulutlu Masal Şatosu Avlusu",
+      "titleEn": "Cloud Castle Courtyard",
+      "viewBox": "0 0 1280 720"
+    },
+    {
+      "id": "snowman_missing_carrot",
+      "file": "svg/cover_snowman_missing_carrot.svg",
+      "category": "story_cover",
+      "titleTr": "Kardan Adamın Gülümseyen Havucu",
+      "titleEn": "The Snowman’s Smiling Carrot",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "aurora_skating_night",
+      "file": "svg/cover_aurora_skating_night.svg",
+      "category": "story_cover",
+      "titleTr": "Kuzey Işıkları Altında Paten",
+      "titleEn": "Skating Under the Northern Lights",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "ladybug_seven_spots",
+      "file": "svg/cover_ladybug_seven_spots.svg",
+      "category": "story_cover",
+      "titleTr": "Uğur Böceğinin Kayıp Benekleri",
+      "titleEn": "Ladybug’s Lost Spots",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "firefly_lantern_parade",
+      "file": "svg/cover_firefly_lantern_parade.svg",
+      "category": "story_cover",
+      "titleTr": "Ateşböceğinin Işıklı Geçidi",
+      "titleEn": "The Firefly Lantern Parade",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "wooden_toyshop_symphony",
+      "file": "svg/cover_wooden_toyshop_symphony.svg",
+      "category": "story_cover",
+      "titleTr": "Oyuncakçı Dükkânında Müzik Kutusu",
+      "titleEn": "The Music Box in the Toyshop",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "bubble_dragon_castle",
+      "file": "svg/cover_bubble_dragon_castle.svg",
+      "category": "story_cover",
+      "titleTr": "Köpük Üfleyen Dost Ejderha",
+      "titleEn": "The Bubble-Blowing Friendly Dragon",
+      "viewBox": "0 0 400 400"
+    }
+  ]
+}

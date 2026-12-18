@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="friendly_crab">
+    <defs><filter id="p34_ex_friendly_crab_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p34_ex_friendly_crab_paper)">
+      <ellipse cx="200" cy="330" rx="124" ry="18" fill="#EFE1C8" opacity="0.8"/>
+      <!-- Kıskaçlar -->
+      <path d="M 124 206 L 94 166" stroke="#3D322C" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 94 168 C 66 154 68 114 98 114 C 104 128 96 138 110 144 C 118 134 112 120 122 114 C 140 124 132 162 94 168 Z" fill="#EA7D7B" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M 276 206 L 306 166" stroke="#3D322C" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 306 168 C 334 154 332 114 302 114 C 296 128 304 138 290 144 C 282 134 288 120 278 114 C 260 124 268 162 306 168 Z" fill="#EA7D7B" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Ayaklar -->
+      <path d="M 118 264 L 84 286 M 134 286 L 106 312 M 282 264 L 316 286 M 266 286 L 294 312" stroke="#3D322C" stroke-width="7" stroke-linecap="round"/>
+      <!-- Göz sapları -->
+      <line x1="168" y1="184" x2="162" y2="144" stroke="#3D322C" stroke-width="6" stroke-linecap="round"/>
+      <line x1="232" y1="184" x2="238" y2="144" stroke="#3D322C" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="162" cy="138" r="16" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="164" cy="138" r="6" fill="#3D322C"/>
+      <circle cx="238" cy="138" r="16" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="236" cy="138" r="6" fill="#3D322C"/>
+      <!-- Gövde -->
+      <ellipse cx="200" cy="242" rx="92" ry="64" fill="#EA7D7B" stroke="#3D322C" stroke-width="5"/>
+      <ellipse cx="152" cy="248" rx="9" ry="5" fill="#F8BDC4" opacity="0.7"/>
+      <ellipse cx="248" cy="248" rx="9" ry="5" fill="#F8BDC4" opacity="0.7"/>
+      <path d="M 180 250 Q 200 268 220 250" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </svg>

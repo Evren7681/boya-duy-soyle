@@ -3206,3 +3206,23 @@ html.bds-still .jb-stage :is(.wd-swim,.wd-orb){animation:none}
 @media (prefers-reduced-motion:reduce){.jb-stage :is(.wd-kite.go,.wd-train.go,.wd-veh.go,.wd-mixres,.wd-it.hint){animation:none}}
 html.bds-still .jb-stage :is(.wd-kite.go,.wd-train.go,.wd-veh.go){animation:none}
 .jb-stage .wd-it.wd-tr{z-index:4}
+/* Paket 31–36 */
+.jb-stage .wd-build{position:absolute}.jb-stage .wd-build>svg{width:100%;height:100%;display:block}
+.jb-stage .wd-build .wd-sp{position:absolute;transform:translateX(-50%);aspect-ratio:1;pointer-events:none}.jb-stage .wd-build .wd-sp svg{width:100%;height:100%;display:block}
+.jb-stage .wd-castle{background:none}.jb-stage .wd-sandpile{position:absolute;left:10%;right:10%;bottom:6%;height:26%;border-radius:50% 50% 12% 12%;background:#E8C58E;border:4px solid #3D322C}
+.jb-stage .wd-glow{filter:drop-shadow(0 0 12px #FFE58A) drop-shadow(0 0 22px #FFD84D)}
+.jb-stage .wd-free{animation:wdFree 1.6s ease-out}@keyframes wdFree{0%{transform:translate(-50%,-50%) scale(.4) translateY(40px);opacity:0}100%{transform:translate(-50%,-50%);opacity:1}}
+.wd-jar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-radius:20px;background:light-dark(#EEF7FB,#2b3170);box-shadow:inset 0 0 0 3px #82C0DD}
+.wd-jar .jb-text{flex:1 1 220px;box-shadow:none}.wd-jar-i{position:relative;width:96px;height:96px;display:block}.wd-jar-i>svg{width:100%;height:100%}
+.wd-jar-bug{position:absolute;left:28%;top:36%;width:44%;height:44%}.wd-jar-bug svg{width:100%;height:100%}
+.jb-stage .wd-bubble{position:absolute;z-index:5;width:calc(34px*var(--s,1));aspect-ratio:1;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 30% 30%,#fff,rgba(255,255,255,.2) 40%,rgba(179,136,216,.35) 70%,rgba(107,163,190,.5));border:2px solid rgba(255,255,255,.9);animation:wdBub 2.4s ease-out forwards}
+@keyframes wdBub{0%{transform:scale(.2);opacity:0}20%{opacity:1}100%{transform:translate(-40px,-200px) scale(1.1);opacity:0}}
+.jb-stage .wd-spin svg{animation:wdSpinA 1.2s linear 3}.jb-stage .wd-slowspin svg{animation:wdSpinA 8s linear infinite}@keyframes wdSpinA{to{transform:rotate(360deg)}}
+.jb-stage .wd-rock svg{transform-origin:50% 90%;animation:wdRockA 1s ease-in-out 3}@keyframes wdRockA{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+.jb-stage .wd-up{animation:wdUpA 3.5s ease-out forwards}@keyframes wdUpA{to{transform:translate(-50%,-150%);opacity:.2}}
+.jb-stage .wd-pin{position:absolute;z-index:4;left:44%;top:12%;width:16%;aspect-ratio:1;pointer-events:none}.jb-stage .wd-pin svg{width:100%;height:100%}
+.jb-stage .wd-pin.go svg{animation:wdSpinA 1.4s cubic-bezier(.3,.1,.3,1) 3 1.2s}
+.wd-tki{width:44px;height:44px;display:inline-block}.wd-tki svg{width:100%;height:100%}
+.wd-pulse{animation:wdHintB .7s ease 3}@keyframes wdHintB{50%{transform:scale(1.08);box-shadow:0 0 0 8px rgba(255,216,77,.6)}}
+@media (prefers-reduced-motion:reduce){.jb-stage :is(.wd-spin svg,.wd-slowspin svg,.wd-rock svg,.wd-up,.wd-pin.go svg,.wd-free,.wd-bubble),.wd-pulse{animation:none}}
+html.bds-still .jb-stage :is(.wd-spin svg,.wd-slowspin svg,.wd-rock svg,.wd-up,.wd-pin.go svg,.wd-free){animation:none}

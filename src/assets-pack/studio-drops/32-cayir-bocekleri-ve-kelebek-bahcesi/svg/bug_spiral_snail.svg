@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="spiral_snail">
+    <defs><filter id="p32_ex_spiral_snail_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p32_ex_spiral_snail_paper)">
+      <ellipse cx="200" cy="328" rx="126" ry="18" fill="#DDEBD6" opacity="0.8"/>
+      <!-- Yumuşak gövde -->
+      <path d="M 76 286 C 76 254 114 246 164 252 L 298 256 C 326 256 330 296 292 302 L 106 302 C 84 302 76 296 76 286 Z" fill="#F5D7A4" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Baş & Göz sapları -->
+      <path d="M 106 226 L 94 176 M 136 224 L 146 176" stroke="#3D322C" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="94" cy="172" r="14" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="96" cy="172" r="5" fill="#3D322C"/>
+      <circle cx="146" cy="172" r="14" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="144" cy="172" r="5" fill="#3D322C"/>
+      <circle cx="118" cy="252" r="36" fill="#F5D7A4" stroke="#3D322C" stroke-width="5"/>
+      <ellipse cx="96" cy="260" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+      <path d="M 104 264 Q 116 274 128 264" fill="none" stroke="#3D322C" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Spiral kabuk -->
+      <circle cx="228" cy="204" r="78" fill="#D29A6D" stroke="#3D322C" stroke-width="5"/>
+      <path d="M 228 144 A 60 60 0 1 1 174 224 A 40 40 0 1 1 242 232 A 22 22 0 1 1 214 198" fill="none" stroke="#FFF4DF" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 228 144 A 60 60 0 1 1 174 224 A 40 40 0 1 1 242 232 A 22 22 0 1 1 214 198" fill="none" stroke="#3D322C" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+  </svg>

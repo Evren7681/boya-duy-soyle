@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="golden_honeycomb">
+    <defs><filter id="p32_ex_golden_honeycomb_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p32_ex_golden_honeycomb_paper)">
+      <ellipse cx="200" cy="336" rx="112" ry="18" fill="#F2E7CF" opacity="0.8"/>
+      <polygon points="198.9,135.0 198.9,173.0 166.0,192.0 133.1,173.0 133.1,135.0 166.0,116.0" fill="#F4C152" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <polygon points="266.9,135.0 266.9,173.0 234.0,192.0 201.1,173.0 201.1,135.0 234.0,116.0" fill="#F4C152" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <polygon points="164.9,193.0 164.9,231.0 132.0,250.0 99.1,231.0 99.1,193.0 132.0,174.0" fill="#F4C152" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <polygon points="232.9,193.0 232.9,231.0 200.0,250.0 167.1,231.0 167.1,193.0 200.0,174.0" fill="#F4C152" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <polygon points="300.9,193.0 300.9,231.0 268.0,250.0 235.1,231.0 235.1,193.0 268.0,174.0" fill="#F4C152" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <polygon points="198.9,251.0 198.9,289.0 166.0,308.0 133.1,289.0 133.1,251.0 166.0,232.0" fill="#F4C152" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <polygon points="266.9,251.0 266.9,289.0 234.0,308.0 201.1,289.0 201.1,251.0 234.0,232.0" fill="#F4C152" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M 192 288 C 192 314 214 328 214 304 C 214 294 206 286 192 288 Z" fill="#F6D575" stroke="#3D322C" stroke-width="4"/>
+    </g>
+  </svg>

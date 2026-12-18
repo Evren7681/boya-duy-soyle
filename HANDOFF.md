@@ -7,12 +7,26 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-17.69` (stüdyo paketleri 22–30); 2026-12-17'de yayınlandı, 45 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.69` (77 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-18.70` (stüdyo paketleri 31–36); deneme yayını yapıldı, kullanıcı onayı bekleniyor |
+| **`main` üzerinde** | `.70` (78 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.70` Stüdyo kod paketleri 31–36 bağlandı** (zip'ler: `paket-31-32-33`, `paket-34-35-36`), hepsi dünya ekranında, Paket 14 karakterleriyle:
+   - **Kış Harikalar Diyarı (31):** Kardan Adam Atölyesi: gövde kodda çizildi (paket yalnız aksesuar veriyor), 6 parça tek dokunuşla takılır/çıkar (başta tek parça: bere ya da silindir şapka); 6 kış dostu, 2 ikram, kuzey ışıkları pisti.
+   - **Kelebek Çayırı (32):** 6 böcek uçuşur; dokununca Gözlemle & Bırak kavanozuna girer (bilgi + İngilizce adı), "Özgür bırak" ile çayıra döner; akşam sahnesinde ateşböceği parlar; 6 bahçe keşfi.
+   - **Oyuncakçı & Masal Şatosu (33):** 4 klasik oyuncak (topaç döner, sallanan at sallanır) + 4 şato öğesi (dost ejderha sabun köpüğü üfler, dilek feneri yükselir), müzik kutusu tınısı.
+   - **Güneşli Plaj (34):** Kumdan Kale Atölyesi: 6 parça kale düzenine oturur, tamamlanınca kutlama, "Dalgalar düzlesin" ile yeniden; 6 plaj dostu, 2 ikram.
+   - **Pastel Lunapark (35):** önce Altın Bilet, sonra 6 oyun; hepsi denenince peluş yıldız / kurdele ödülü (sırayla). Rüzgâr fırıldağı: "Burnundan yavaşça nefes al... ve üfle!" (fırıldak döner).
+   - **Ağaç Ev Kütüphanesi & Dünya Meydanı (36):** kitap, minder, lamba; dönen yerküre sırayla Merhaba / Hello / Konnichiwa / Hola der; 4 dünya dostu.
+   - **12 yeni hikâye** ("Kış, Çayır ve Şato" + "Plaj, Lunapark ve Dünya" rafları; toplam 50). Bu paketlerin hikâyeleri **yalnız Türkçe** geldi ve hareket/dost bilgisi yoktu:
+     her sayfaya sayfa içeriğinden kısa İngilizce cümle yazıldı (`app.js` `W_TALE`), dost kahraman satırından, hareketler sırayla atanır; seçimlerde "Great choice!" + paketin Türkçe ödül cümlesi.
+   - **Ses güvenliği:** bu paketler her seste yeni ses bağlamı açıp 0,7 sn sonra kapatıyordu; ortak bağlama yönlendirildiği için kapatma satırı dönüştürücüde kaldırılır,
+     başka bir kapatma kalırsa dönüştürme durur. Test ortak bağlamın açık kaldığını denetler.
+   - Yerleşim düzeltmesi: büyük öğe (kardan adam, dönme dolap, oyuncak) olan sahnelerde karakterler sola alındı (öğenin önüne geçmiyorlar).
+   - Yeni test: `tests/paketler-31-36.cjs` (78 test paralel hepsi geçti). **Not:** gündüz saat dilimi artık `TZ=Europe/Istanbul` (Honolulu akşama girdi); kalıcı çözüm testlerde saati sabitlemek.
+   - `studio-paketler-2.js` 485 KB oldu (gecikmeli). Bir sonraki paket turunda 31+ paketleri üçüncü bir gecikmeli dosyaya ayırmak iyi olur.
 1. **`.69` Stüdyo kod paketleri 22–30 bağlandı** (zip'ler: `paket-22-23-24`, `paket-25-26-27`, `paket-28-29-30`), hepsi aynı dünya ekranında, Paket 14 karakterleriyle:
    - **Sabah-Akşam Rutini (22):** saate göre sabah/akşam adımları (banyo / yatak odası sahnesi), her adımda tını + Bobo'nun hareketi + 4 madalyondan ilgilisi; gün içinde yapılan adım işaretli.
    - **Oyun Parkı (23):** noktalı sayı balonları (3–4 yaşta 5, büyüklerde 10) sırayla sayılır; yanlışta "Bu üç. Biri bul!" ve doğru balon parlar. **Şekil bul:** 3–4 yaşta 3, büyüklerde 6 seçenek.
@@ -171,7 +185,7 @@
 
 `npm run studio:durum` ile güncel liste. Özet: `drop-01` bağlı (garaj itfaiye SVG'si + kayıp gökkuşağı masalı), `drop-02` bekliyor
 (10 Bobo pozu, 6 masal sahnesi; `SARTNAME.md`), terzi aksesuarları yedek çizimle. Yeni paket: `SOZLESME-SABLONU.md` → `INTEGRATION_CONTRACT.md`.
-Kod paketleri `01`–`30` bağlı: `studio-paketler.js` (01–15) + `studio-paketler-2.js` (16–30, gecikmeli) (`npm run paketler`); uygulama ikonu `npm run ikon`.
+Kod paketleri `01`–`36` bağlı: `studio-paketler.js` (01–15) + `studio-paketler-2.js` (16–36, gecikmeli) (`npm run paketler`); uygulama ikonu `npm run ikon`.
 
 **Bekleyen (kullanıcının getirdiği büyük zip `tum-paketler_3`, henüz işlenmedi):** `drop-01-bobo-hepsi` içinde eksik 6 görsel
 (ressam Bobo, terzi seti, gökkuşağı çayırı, alacakaranlık koyu, itfaiye çizgisi, teraryum öğeleri), yeni `drop-02-uyku-yildizlari`

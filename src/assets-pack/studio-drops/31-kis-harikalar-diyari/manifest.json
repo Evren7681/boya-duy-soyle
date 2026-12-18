@@ -1,0 +1,139 @@
+{
+  "packageCode": "31",
+  "packageName": "Bobo’nun Kış Harikalar Diyarı & Kardan Adam Atölyesi",
+  "artBibleVersion": "2026-CalmTech-Storybook",
+  "contourHex": "#3D322C",
+  "moduleFile": "winter-wonderland.js",
+  "globalNamespace": "window.BDS_WINTER_PACK31",
+  "totalSvgs": 16,
+  "assets": [
+    {
+      "id": "carrot_scarf",
+      "file": "svg/snowman_carrot_scarf.svg",
+      "category": "snowman_part",
+      "titleTr": "Havuç Burun & Atkı",
+      "titleEn": "Carrot Nose & Scarf",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "cozy_beanie",
+      "file": "svg/snowman_cozy_beanie.svg",
+      "category": "snowman_part",
+      "titleTr": "Ponponlu Mavi Bere",
+      "titleEn": "Pom-Pom Beanie",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "star_tophat",
+      "file": "svg/snowman_star_tophat.svg",
+      "category": "snowman_part",
+      "titleTr": "Yıldızlı Silindir Şapka",
+      "titleEn": "Starry Top Hat",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "twig_mittens",
+      "file": "svg/snowman_twig_mittens.svg",
+      "category": "snowman_part",
+      "titleTr": "Dal Kollar & Eldivenler",
+      "titleEn": "Twig Arms & Mittens",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "heart_sweater",
+      "file": "svg/snowman_heart_sweater.svg",
+      "category": "snowman_part",
+      "titleTr": "Kalpli Yün Süveter",
+      "titleEn": "Heart Wool Sweater",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "star_buttons",
+      "file": "svg/snowman_star_buttons.svg",
+      "category": "snowman_part",
+      "titleTr": "Yıldız Düğmeler & Fener",
+      "titleEn": "Star Buttons & Lantern",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "baby_penguin",
+      "file": "svg/winter_baby_penguin.svg",
+      "category": "winter_friend",
+      "titleTr": "Yavru Penguen Pingu",
+      "titleEn": "Baby Penguin",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "snowy_owl",
+      "file": "svg/winter_snowy_owl.svg",
+      "category": "winter_friend",
+      "titleTr": "Pofuduk Kar Baykuşu",
+      "titleEn": "Snowy Owl",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "red_sled",
+      "file": "svg/winter_red_sled.svg",
+      "category": "winter_friend",
+      "titleTr": "Kırmızı Ahşap Kızak",
+      "titleEn": "Red Wooden Sled",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "hot_cocoa",
+      "file": "svg/winter_hot_cocoa.svg",
+      "category": "winter_friend",
+      "titleTr": "Marşmelovlu Sıcak Kakao",
+      "titleEn": "Hot Cocoa Mug",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "snow_globe",
+      "file": "svg/winter_snow_globe.svg",
+      "category": "winter_friend",
+      "titleTr": "Sihirli Kar Küresi",
+      "titleEn": "Magic Snow Globe",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "ice_skates",
+      "file": "svg/winter_ice_skates.svg",
+      "category": "winter_friend",
+      "titleTr": "Kurdeleli Buz Pateni",
+      "titleEn": "Ribbon Ice Skates",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "crystal_snowflake",
+      "file": "svg/treat_crystal_snowflake.svg",
+      "category": "winter_treat",
+      "titleTr": "Kristal Kar Tanesi",
+      "titleEn": "Crystal Snowflake",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "star_cookie",
+      "file": "svg/treat_star_cookie.svg",
+      "category": "winter_treat",
+      "titleTr": "Tarçınlı Yıldız Kurabiye",
+      "titleEn": "Cinnamon Star Cookie",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "snowy_cabin_meadow",
+      "file": "svg/scene_snowy_cabin_meadow.svg",
+      "category": "scene_16x9",
+      "titleTr": "Sıcacık Kulübe & Kar Çayırı",
+      "titleEn": "Cozy Cabin Snow Meadow",
+      "viewBox": "0 0 1280 720"
+    },
+    {
+      "id": "aurora_ice_rink",
+      "file": "svg/scene_aurora_ice_rink.svg",
+      "category": "scene_16x9",
+      "titleTr": "Kuzey Işıkları Buz Pisti",
+      "titleEn": "Aurora Glow Ice Rink",
+      "viewBox": "0 0 1280 720"
+    }
+  ]
+}

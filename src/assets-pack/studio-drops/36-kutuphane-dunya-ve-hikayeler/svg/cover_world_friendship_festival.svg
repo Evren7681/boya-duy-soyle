@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Yerküredeki Dostluk Bayramı">
+    <defs><filter id="p36_ex_world_friendship_festival_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p36_ex_world_friendship_festival_paper)">
+      <rect x="24" y="24" width="352" height="352" rx="38" fill="#9D88D6" opacity="0.22" stroke="#3D322C" stroke-width="5"/>
+      <rect x="40" y="40" width="320" height="320" rx="28" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.5"/>
+      
+      <circle cx="200" cy="196" r="82" fill="#78BEE0" stroke="#3D322C" stroke-width="5"/>
+      <path d="M 148 164 C 170 148 196 164 188 188 C 180 206 152 206 144 188 Z" fill="#78B979" stroke="#3D322C" stroke-width="4"/>
+      <path d="M 214 176 C 238 164 264 182 252 212 C 240 236 210 224 214 198 Z" fill="#F7CE68" stroke="#3D322C" stroke-width="4"/>
+      <path d="M 114 298 L 286 298" stroke="#E86F5C" stroke-width="8" stroke-linecap="round"/>
+    
+    </g>
+  </svg>

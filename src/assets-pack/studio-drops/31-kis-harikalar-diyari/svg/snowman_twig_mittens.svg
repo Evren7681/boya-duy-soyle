@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="twig_mittens">
+    <defs><filter id="p31_ex_twig_mittens_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p31_ex_twig_mittens_paper)">
+      <ellipse cx="200" cy="330" rx="115" ry="20" fill="#DDEAF4" opacity="0.7"/>
+      <!-- Sol dal kol & turuncu eldiven -->
+      <path d="M 62 244 L 154 202" stroke="#8A6146" stroke-width="14" stroke-linecap="round"/>
+      <path d="M 62 244 L 154 202" stroke="#3D322C" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M 136 174 C 136 146 174 144 182 172 L 186 210 C 188 228 160 238 144 228 C 128 218 126 196 136 174 Z" fill="#E99B58" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 122 184 C 110 176 116 160 132 168 L 144 180" fill="#E99B58" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="132" y="214" width="54" height="22" rx="10" fill="#FFF6E8" stroke="#3D322C" stroke-width="4.5"/>
+      <!-- Sağ dal kol & yeşil eldiven -->
+      <path d="M 338 244 L 246 202" stroke="#8A6146" stroke-width="14" stroke-linecap="round"/>
+      <path d="M 264 174 C 264 146 226 144 218 172 L 214 210 C 212 228 240 238 256 228 C 272 218 274 196 264 174 Z" fill="#7AB88A" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 278 184 C 290 176 284 160 268 168 L 256 180" fill="#7AB88A" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="214" y="214" width="54" height="22" rx="10" fill="#FFF6E8" stroke="#3D322C" stroke-width="4.5"/>
+      <!-- Minik kar tanesi süsü -->
+      <circle cx="158" cy="186" r="6" fill="#FFF8EE"/>
+      <circle cx="242" cy="186" r="6" fill="#FFF8EE"/>
+    </g>
+  </svg>

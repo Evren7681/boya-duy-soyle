@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="baby_penguin">
+    <defs><filter id="p31_ex_baby_penguin_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p31_ex_baby_penguin_paper)">
+      <ellipse cx="200" cy="340" rx="95" ry="18" fill="#D5E6F3" opacity="0.8"/>
+      <!-- Ayaklar -->
+      <ellipse cx="166" cy="328" rx="26" ry="14" fill="#F2A44F" stroke="#3D322C" stroke-width="5"/>
+      <ellipse cx="234" cy="328" rx="26" ry="14" fill="#F2A44F" stroke="#3D322C" stroke-width="5"/>
+      <!-- Kanatlar -->
+      <path d="M 118 202 C 80 214 78 266 112 276 C 126 280 132 252 132 224 Z" fill="#5B7DA6" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 282 202 C 320 214 322 266 288 276 C 274 280 268 252 268 224 Z" fill="#5B7DA6" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Gövde -->
+      <path d="M 118 238 C 118 136 146 92 200 92 C 254 92 282 136 282 238 C 282 308 252 330 200 330 C 148 330 118 308 118 238 Z" fill="#5B7DA6" stroke="#3D322C" stroke-width="5"/>
+      <!-- Krem göbek -->
+      <path d="M 142 238 C 142 184 166 154 200 154 C 234 154 258 184 258 238 C 258 292 234 316 200 316 C 166 316 142 292 142 238 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4"/>
+      <!-- Kırmızı atkı -->
+      <path d="M 134 188 Q 200 208 266 188 L 262 212 Q 200 232 138 212 Z" fill="#E86F5C" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M 224 208 L 248 208 L 256 254 L 230 250 Z" fill="#D95B4A" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Yüz & Gaga -->
+      <circle cx="174" cy="144" r="6" fill="#3D322C"/>
+      <circle cx="176" cy="142" r="2.2" fill="#FFFDF8"/>
+      <circle cx="226" cy="144" r="6" fill="#3D322C"/>
+      <circle cx="228" cy="142" r="2.2" fill="#FFFDF8"/>
+      <ellipse cx="156" cy="158" rx="9" ry="5" fill="#F4A5AE" opacity="0.6"/>
+      <ellipse cx="244" cy="158" rx="9" ry="5" fill="#F4A5AE" opacity="0.6"/>
+      <path d="M 186 156 Q 200 148 214 156 Q 200 176 186 156 Z" fill="#F2A44F" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+  </svg>

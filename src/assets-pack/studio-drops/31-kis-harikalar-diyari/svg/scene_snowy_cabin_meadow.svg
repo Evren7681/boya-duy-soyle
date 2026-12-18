@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Sıcacık Kulübe ve Kar Çayırı">
+      <defs>
+        <filter id="p31_ex_snowy_cabin_meadow_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter>
+        <linearGradient id="p31_ex_snowy_cabin_meadow_sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#CBE4F7"/>
+          <stop offset="65%" stop-color="#EBF5FC"/>
+          <stop offset="100%" stop-color="#FFF7EA"/>
+        </linearGradient>
+      </defs>
+      <g filter="url(#p31_ex_snowy_cabin_meadow_paper)">
+        <rect width="1280" height="720" fill="url(#p31_ex_snowy_cabin_meadow_sky)"/>
+        <!-- Yumuşak kış güneşi -->
+        <circle cx="206" cy="136" r="56" fill="#FCE29C" stroke="#3D322C" stroke-width="4"/>
+        <!-- Uzak karlı tepeler -->
+        <path d="M 0 440 Q 260 310 560 410 T 1280 390 L 1280 720 L 0 720 Z" fill="#DFEEF8" stroke="#3D322C" stroke-width="4"/>
+        <path d="M 0 510 Q 340 430 720 500 T 1280 480 L 1280 720 L 0 720 Z" fill="#F9FCFF" stroke="#3D322C" stroke-width="4.5"/>
+        <!-- Çam ağaçları -->
+        <g stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round">
+          <path d="M 164 260 L 228 380 L 198 380 L 246 468 L 82 468 L 130 380 L 100 380 Z" fill="#6CA57D"/>
+          <path d="M 164 260 L 196 318 Q 164 334 132 318 Z" fill="#FFFDF8"/>
+          <path d="M 1110 270 L 1168 386 L 1142 386 L 1184 468 L 1036 468 L 1078 386 L 1052 386 Z" fill="#6CA57D"/>
+          <path d="M 1110 270 L 1138 326 Q 1110 340 1082 326 Z" fill="#FFFDF8"/>
+        </g>
+        <!-- Sıcacık ahşap kulübe -->
+        <rect x="780" y="348" width="220" height="156" rx="12" fill="#C98E63" stroke="#3D322C" stroke-width="5"/>
+        <rect x="936" y="254" width="34" height="72" rx="6" fill="#B56553" stroke="#3D322C" stroke-width="4.5"/>
+        <!-- Kalp duman -->
+        <circle cx="956" cy="222" r="16" fill="#FFFDF8" opacity="0.85"/>
+        <circle cx="976" cy="192" r="22" fill="#FFFDF8" opacity="0.75"/>
+        <path d="M 746 364 L 890 256 L 1034 364 Z" fill="#E86F5C" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M 754 364 Q 890 276 1026 364" fill="none" stroke="#FFFDF8" stroke-width="14" stroke-linecap="round"/>
+        <!-- Işıklı pencere & kapı -->
+        <rect x="810" y="388" width="64" height="58" rx="10" fill="#FFE69A" stroke="#3D322C" stroke-width="4.5"/>
+        <line x1="842" y1="388" x2="842" y2="446" stroke="#3D322C" stroke-width="3.5"/>
+        <line x1="810" y1="417" x2="874" y2="417" stroke="#3D322C" stroke-width="3.5"/>
+        <path d="M 902 504 L 902 406 C 902 386 966 386 966 406 L 966 504 Z" fill="#8C593B" stroke="#3D322C" stroke-width="4.5"/>
+        <circle cx="950" cy="456" r="5" fill="#F8D16C"/>
+        <!-- Kardan adam sahne yuvası -->
+        <ellipse cx="480" cy="596" rx="150" ry="30" fill="#E3F0FA" stroke="#3D322C" stroke-width="3.5" stroke-dasharray="10 10"/>
+        <!-- Uçuşan kar taneleri -->
+        <circle cx="340" cy="160" r="7" fill="#FFFDF8"/>
+        <circle cx="540" cy="120" r="6" fill="#FFFDF8"/>
+        <circle cx="690" cy="200" r="8" fill="#FFFDF8"/>
+        <circle cx="1040" cy="148" r="7" fill="#FFFDF8"/>
+        <circle cx="430" cy="250" r="5" fill="#FFFDF8"/>
+      </g>
+    </svg>

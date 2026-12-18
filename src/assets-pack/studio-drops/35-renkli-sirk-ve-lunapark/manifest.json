@@ -1,0 +1,139 @@
+{
+  "packageCode": "35",
+  "packageName": "Bobo’nun Renkli Sirki & Neşeli Lunaparkı",
+  "artBibleVersion": "2026-CalmTech-Storybook",
+  "contourHex": "#3D322C",
+  "moduleFile": "pastel-carnival-fair.js",
+  "globalNamespace": "window.BDS_CARNIVAL_PACK35",
+  "totalSvgs": 16,
+  "assets": [
+    {
+      "id": "ferris_wheel",
+      "file": "svg/ride_ferris_wheel.svg",
+      "category": "carnival_ride",
+      "titleTr": "Pastel Dönme Dolap",
+      "titleEn": "Pastel Ferris Wheel",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "carousel_pony",
+      "file": "svg/ride_carousel_pony.svg",
+      "category": "carnival_ride",
+      "titleTr": "Müzikli Atlıkarınca",
+      "titleEn": "Musical Carousel",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "ring_toss",
+      "file": "svg/ride_ring_toss.svg",
+      "category": "carnival_ride",
+      "titleTr": "Renkli Halka Oyunu",
+      "titleEn": "Ring Toss Game",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "balloon_bunch",
+      "file": "svg/ride_balloon_bunch.svg",
+      "category": "carnival_ride",
+      "titleTr": "Uçan Balon Demeti",
+      "titleEn": "Flying Balloon Bunch",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "juggling_balls",
+      "file": "svg/ride_juggling_balls.svg",
+      "category": "carnival_ride",
+      "titleTr": "Jonglör Renkli Toplar",
+      "titleEn": "Juggling Balls",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "popcorn_cart",
+      "file": "svg/ride_popcorn_cart.svg",
+      "category": "carnival_ride",
+      "titleTr": "Patlamış Mısır Arabası",
+      "titleEn": "Popcorn Cart",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "unicycle_bear",
+      "file": "svg/prop_unicycle_bear.svg",
+      "category": "carnival_prop",
+      "titleTr": "Bisikletli Neşeli Ayıcık",
+      "titleEn": "Unicycle Bear",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "cotton_candy",
+      "file": "svg/prop_cotton_candy.svg",
+      "category": "carnival_prop",
+      "titleTr": "Pofuduk Pamuk Şeker",
+      "titleEn": "Fluffy Cotton Candy",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "golden_ticket",
+      "file": "svg/prop_golden_ticket.svg",
+      "category": "carnival_prop",
+      "titleTr": "Altın Şenlik Bileti",
+      "titleEn": "Golden Fair Ticket",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "star_megaphone",
+      "file": "svg/prop_star_megaphone.svg",
+      "category": "carnival_prop",
+      "titleTr": "Yıldızlı Anons Megafonu",
+      "titleEn": "Starry Megaphone",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "paper_pinwheel",
+      "file": "svg/prop_paper_pinwheel.svg",
+      "category": "carnival_prop",
+      "titleTr": "Rüzgâr Fırıldağı",
+      "titleEn": "Paper Pinwheel",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "confetti_box",
+      "file": "svg/prop_confetti_box.svg",
+      "category": "carnival_prop",
+      "titleTr": "Sürpriz Konfeti Kutusu",
+      "titleEn": "Surprise Confetti Box",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "plush_star_prize",
+      "file": "svg/prize_plush_star_prize.svg",
+      "category": "carnival_prize",
+      "titleTr": "Gülümseyen Peluş Yıldız",
+      "titleEn": "Smiling Plush Star",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "fair_ribbon",
+      "file": "svg/prize_fair_ribbon.svg",
+      "category": "carnival_prize",
+      "titleTr": "Altın Neşe Kurdelesi",
+      "titleEn": "Golden Joy Ribbon",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "pastel_fairground_day",
+      "file": "svg/scene_pastel_fairground_day.svg",
+      "category": "scene_16x9",
+      "titleTr": "Güneşli Pastel Lunapark",
+      "titleEn": "Sunny Pastel Fairground",
+      "viewBox": "0 0 1280 720"
+    },
+    {
+      "id": "lantern_circus_evening",
+      "file": "svg/scene_lantern_circus_evening.svg",
+      "category": "scene_16x9",
+      "titleTr": "Fenerli Akşam Sirk Çadırı",
+      "titleEn": "Lantern Circus Evening",
+      "viewBox": "0 0 1280 720"
+    }
+  ]
+}

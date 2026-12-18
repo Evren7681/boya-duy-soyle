@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="nesting_doll">
+    <defs><filter id="p36_ex_nesting_doll_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p36_ex_nesting_doll_paper)">
+      <ellipse cx="200" cy="342" rx="102" ry="16" fill="#EAE0D1" opacity="0.8"/>
+      <!-- Ahşap gövde -->
+      <path d="M 122 254 C 122 196 144 172 152 146 C 156 102 174 86 200 86 C 226 86 244 102 248 146 C 256 172 278 196 278 254 C 278 312 246 336 200 336 C 154 336 122 312 122 254 Z" fill="#EC8BA4" stroke="#3D322C" stroke-width="5"/>
+      <!-- Başörtüsü içi yüz -->
+      <circle cx="200" cy="144" r="34" fill="#FFF3E0" stroke="#3D322C" stroke-width="4"/>
+      <path d="M 170 130 Q 200 110 230 130" fill="#8C5B3E" stroke="#3D322C" stroke-width="3.5"/>
+      
+    <circle cx="189" cy="144" r="5" fill="#3D322C"/>
+    <circle cx="190.5" cy="142.5" r="1.8" fill="#FFFDF8"/>
+    <circle cx="211" cy="144" r="5" fill="#3D322C"/>
+    <circle cx="212.5" cy="142.5" r="1.8" fill="#FFFDF8"/>
+    <ellipse cx="181" cy="153" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+    <ellipse cx="219" cy="153" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+    <path d="M 192 154 Q 200 163 208 154" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+  
+      <!-- Önlük & Çiçek -->
+      <ellipse cx="200" cy="258" rx="48" ry="52" fill="#FFFDF8" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="200" cy="258" r="18" fill="#F7CE68" stroke="#3D322C" stroke-width="3.5"/>
+      <circle cx="200" cy="236" r="10" fill="#6FA9DC"/>
+      <circle cx="200" cy="280" r="10" fill="#6FA9DC"/>
+      <circle cx="178" cy="258" r="10" fill="#78B979"/>
+      <circle cx="222" cy="258" r="10" fill="#78B979"/>
+    </g>
+  </svg>

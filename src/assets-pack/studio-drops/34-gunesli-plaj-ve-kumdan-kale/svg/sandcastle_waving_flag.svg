@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="waving_flag">
+    <defs><filter id="p34_ex_waving_flag_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p34_ex_waving_flag_paper)">
+      <ellipse cx="200" cy="336" rx="96" ry="16" fill="#EFE1C8" opacity="0.8"/>
+      <line x1="142" y1="88" x2="142" y2="328" stroke="#8C6245" stroke-width="12" stroke-linecap="round"/>
+      <line x1="142" y1="88" x2="142" y2="328" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="142" cy="84" r="12" fill="#F7CE68" stroke="#3D322C" stroke-width="4"/>
+      <path d="M 148 98 C 204 82 246 126 306 106 L 284 152 L 306 196 C 246 216 204 172 148 188 Z" fill="#E46F61" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 218 124 L 225 142 L 244 144 L 230 156 L 234 174 L 218 164 L 202 174 L 206 156 L 192 144 L 211 142 Z" fill="#FFF7DF" stroke="#3D322C" stroke-width="3.5" stroke-linejoin="round"/>
+    </g>
+  </svg>

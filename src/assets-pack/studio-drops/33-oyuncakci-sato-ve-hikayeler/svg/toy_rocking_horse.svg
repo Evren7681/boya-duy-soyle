@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="rocking_horse">
+    <defs><filter id="p33_ex_rocking_horse_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p33_ex_rocking_horse_paper)">
+      <ellipse cx="200" cy="340" rx="132" ry="16" fill="#EFE4D6" opacity="0.8"/>
+      <!-- Sallanan kavisli taban -->
+      <path d="M 68 292 Q 200 356 332 292" fill="none" stroke="#B67C52" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 68 292 Q 200 356 332 292" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Bacaklar -->
+      <path d="M 140 242 L 122 308 M 256 242 L 274 308" stroke="#C98E62" stroke-width="20" stroke-linecap="round"/>
+      <path d="M 140 242 L 122 308 M 256 242 L 274 308" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Kuyruk -->
+      <path d="M 276 206 C 316 196 322 240 296 258 C 282 246 276 226 276 206 Z" fill="#F2E2C4" stroke="#3D322C" stroke-width="4.5"/>
+      <!-- At gövdesi & boynu -->
+      <path d="M 116 202 C 116 176 276 176 276 208 C 276 246 254 256 198 256 C 140 256 116 240 116 202 Z" fill="#D59B6D" stroke="#3D322C" stroke-width="5"/>
+      <!-- Kırmızı eyer -->
+      <path d="M 164 182 Q 198 214 234 182 L 228 220 Q 198 232 170 220 Z" fill="#E46F61" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Baş & Yele -->
+      <path d="M 120 198 L 106 116 C 102 96 144 86 164 114 L 180 186 Z" fill="#D59B6D" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 110 116 C 74 126 70 154 98 162 L 126 156 Z" fill="#E3B387" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 148 106 Q 174 116 168 142 Q 186 154 176 178" fill="none" stroke="#F2E2C4" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="116" cy="126" r="5" fill="#3D322C"/>
+      <circle cx="104" cy="144" r="6" fill="#F4A5AE" opacity="0.6"/>
+    </g>
+  </svg>

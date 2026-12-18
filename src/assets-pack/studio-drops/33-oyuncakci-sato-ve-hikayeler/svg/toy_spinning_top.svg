@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="spinning_top">
+    <defs><filter id="p33_ex_spinning_top_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p33_ex_spinning_top_paper)">
+      <ellipse cx="200" cy="340" rx="88" ry="15" fill="#EFE4D6" opacity="0.8"/>
+      <!-- Tutamak -->
+      <rect x="184" y="76" width="32" height="58" rx="14" fill="#D59B6D" stroke="#3D322C" stroke-width="5"/>
+      <!-- Alt uç -->
+      <path d="M 164 276 L 200 332 L 236 276 Z" fill="#D59B6D" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Gökkuşağı gövde -->
+      <path d="M 88 188 C 88 134 312 134 312 188 C 312 246 254 294 200 294 C 146 294 88 246 88 188 Z" fill="#E86F5C" stroke="#3D322C" stroke-width="5"/>
+      <path d="M 94 190 Q 200 214 306 190 L 296 226 Q 200 250 104 226 Z" fill="#F7CE68" stroke="#3D322C" stroke-width="4.5"/>
+      <path d="M 116 244 Q 200 264 284 244 L 266 270 Q 200 286 134 270 Z" fill="#78B7DC" stroke="#3D322C" stroke-width="4.5"/>
+      <!-- Dönüş hareket çizgileri -->
+      <path d="M 64 172 Q 52 192 66 212 M 336 172 Q 348 192 334 212" fill="none" stroke="#9BB4C9" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+  </svg>

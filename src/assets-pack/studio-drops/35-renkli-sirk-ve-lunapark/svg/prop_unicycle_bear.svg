@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="unicycle_bear">
+    <defs><filter id="p35_ex_unicycle_bear_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p35_ex_unicycle_bear_paper)">
+      <ellipse cx="200" cy="348" rx="94" ry="15" fill="#EDE4D8" opacity="0.8"/>
+      <!-- Tek tekerlek -->
+      <circle cx="200" cy="306" r="38" fill="#6FA9DC" stroke="#3D322C" stroke-width="5"/>
+      <circle cx="200" cy="306" r="14" fill="#FFFDF8" stroke="#3D322C" stroke-width="4"/>
+      <line x1="200" y1="246" x2="200" y2="306" stroke="#3D322C" stroke-width="6" stroke-linecap="round"/>
+      <!-- Ayıcık gövdesi & dengedeki kolları -->
+      <ellipse cx="200" cy="212" rx="46" ry="50" fill="#C98E62" stroke="#3D322C" stroke-width="5"/>
+      <path d="M 156 198 L 100 184 M 244 198 L 300 184" stroke="#C98E62" stroke-width="20" stroke-linecap="round"/>
+      <path d="M 156 198 L 100 184 M 244 198 L 300 184" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Baş & minik parti şapkası -->
+      <circle cx="164" cy="108" r="18" fill="#C98E62" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="236" cy="108" r="18" fill="#C98E62" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="200" cy="134" r="42" fill="#C98E62" stroke="#3D322C" stroke-width="5"/>
+      <polygon points="180,96 200,56 220,96" fill="#E86F5C" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+      
+    <circle cx="187" cy="134" r="5" fill="#3D322C"/>
+    <circle cx="188.5" cy="132.5" r="1.8" fill="#FFFDF8"/>
+    <circle cx="213" cy="134" r="5" fill="#3D322C"/>
+    <circle cx="214.5" cy="132.5" r="1.8" fill="#FFFDF8"/>
+    <ellipse cx="179" cy="143" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+    <ellipse cx="221" cy="143" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+    <path d="M 192 144 Q 200 153 208 144" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+  
+    </g>
+  </svg>

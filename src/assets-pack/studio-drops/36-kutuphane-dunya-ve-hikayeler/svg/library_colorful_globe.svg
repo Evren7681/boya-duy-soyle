@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="colorful_globe">
+    <defs><filter id="p36_ex_colorful_globe_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p36_ex_colorful_globe_paper)">
+      <ellipse cx="200" cy="346" rx="102" ry="15" fill="#EAE0D1" opacity="0.8"/>
+      <!-- Ahşap ayak -->
+      <path d="M 142 336 L 258 336 L 236 306 L 164 306 Z" fill="#C98E62" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <line x1="200" y1="274" x2="200" y2="306" stroke="#3D322C" stroke-width="7"/>
+      <path d="M 118 96 A 104 104 0 0 0 264 258" fill="none" stroke="#C98E62" stroke-width="10" stroke-linecap="round"/>
+      <!-- Yerküre -->
+      <circle cx="200" cy="176" r="88" fill="#78BEE0" stroke="#3D322C" stroke-width="5"/>
+      <!-- Kıtalar -->
+      <path d="M 140 138 C 164 120 194 134 186 164 C 178 186 146 190 136 168 Z" fill="#78B979" stroke="#3D322C" stroke-width="4"/>
+      <path d="M 214 146 C 242 132 272 154 260 186 C 246 214 210 202 214 176 Z" fill="#92C98A" stroke="#3D322C" stroke-width="4"/>
+      <path d="M 170 218 C 194 206 226 220 212 246 C 196 258 164 242 170 218 Z" fill="#F7CE68" stroke="#3D322C" stroke-width="4"/>
+    </g>
+  </svg>

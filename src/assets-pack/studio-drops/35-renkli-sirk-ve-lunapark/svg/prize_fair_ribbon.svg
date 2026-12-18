@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="fair_ribbon">
+    <defs><filter id="p35_ex_fair_ribbon_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p35_ex_fair_ribbon_paper)">
+      <ellipse cx="200" cy="342" rx="96" ry="14" fill="#EDE4D8" opacity="0.8"/>
+      <path d="M 164 238 L 138 334 L 178 312 L 196 338 L 202 240 Z" fill="#E86F5C" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M 236 238 L 262 334 L 222 312 L 204 338 L 198 240 Z" fill="#E86F5C" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <circle cx="200" cy="176" r="78" fill="#F5C451" stroke="#3D322C" stroke-width="5"/>
+      <circle cx="200" cy="176" r="56" fill="#FFFDF8" stroke="#3D322C" stroke-width="4"/>
+      <path d="M 200 138 L 210 162 L 236 165 L 216 182 L 222 208 L 200 194 L 178 208 L 184 182 L 164 165 L 190 162 Z" fill="#F5C451" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+  </svg>

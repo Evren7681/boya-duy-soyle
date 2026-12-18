@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="bucket_spade">
+    <defs><filter id="p34_ex_bucket_spade_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p34_ex_bucket_spade_paper)">
+      <ellipse cx="200" cy="340" rx="118" ry="16" fill="#EFE1C8" opacity="0.8"/>
+      <!-- Kürek -->
+      <path d="M 262 114 L 296 294" stroke="#6FA9DC" stroke-width="14" stroke-linecap="round"/>
+      <path d="M 262 114 L 296 294" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="258" cy="100" r="20" fill="none" stroke="#3D322C" stroke-width="6"/>
+      <path d="M 272 268 L 326 260 L 320 320 C 316 336 286 340 278 324 Z" fill="#6FA9DC" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Kova sapı -->
+      <path d="M 102 182 C 102 104 254 104 254 182" fill="none" stroke="#3D322C" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Kova gövdesi -->
+      <path d="M 96 176 L 260 176 L 238 322 C 236 334 120 334 118 322 Z" fill="#F5C451" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="88" y="162" width="180" height="24" rx="12" fill="#E86F5C" stroke="#3D322C" stroke-width="5"/>
+      <path d="M 178 224 L 186 244 L 206 246 L 190 260 L 194 280 L 178 270 L 162 280 L 166 260 L 150 246 L 170 244 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+  </svg>

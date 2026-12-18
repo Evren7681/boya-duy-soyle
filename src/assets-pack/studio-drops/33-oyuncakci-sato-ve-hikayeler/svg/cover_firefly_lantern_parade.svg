@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Ateşböceğinin Işıklı Geçidi">
+    <defs><filter id="p33_ex_firefly_lantern_parade_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p33_ex_firefly_lantern_parade_paper)">
+      <rect x="24" y="24" width="352" height="352" rx="38" fill="#78B979" opacity="0.22" stroke="#3D322C" stroke-width="5"/>
+      <rect x="40" y="40" width="320" height="320" rx="28" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.5"/>
+      
+      <circle cx="236" cy="228" r="64" fill="#FCE588" opacity="0.45"/>
+      <ellipse cx="188" cy="152" rx="38" ry="22" transform="rotate(-22 188 152)" fill="#DCEEF9" stroke="#3D322C" stroke-width="4"/>
+      <ellipse cx="204" cy="216" rx="68" ry="42" fill="#6C627A" stroke="#3D322C" stroke-width="5"/>
+      <circle cx="242" cy="224" r="28" fill="#FBE075" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="144" cy="198" r="32" fill="#827792" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="136" cy="194" r="4.5" fill="#FFFDF8"/>
+      <circle cx="154" cy="194" r="4.5" fill="#FFFDF8"/>
+    
+    </g>
+  </svg>

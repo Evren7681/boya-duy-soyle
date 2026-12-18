@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Ahşap Oyuncakçı Vitrini">
+      <defs>
+        <filter id="p33_ex_wooden_toyshop_window_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter>
+        <linearGradient id="p33_ex_wooden_toyshop_window_bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFF5DF"/>
+          <stop offset="100%" stop-color="#F6E3C3"/>
+        </linearGradient>
+      </defs>
+      <g filter="url(#p33_ex_wooden_toyshop_window_paper)">
+        <rect width="1280" height="720" fill="url(#p33_ex_wooden_toyshop_window_bg)"/>
+        <!-- Kırmızı-krem tente -->
+        <path d="M 0 0 L 1280 0 L 1280 118 Q 1180 148 1080 118 T 880 118 T 680 118 T 480 118 T 280 118 T 80 118 L 0 118 Z" fill="#E46F61" stroke="#3D322C" stroke-width="5"/>
+        <rect x="160" y="0" width="120" height="122" fill="#FFF8EA" opacity="0.85"/>
+        <rect x="440" y="0" width="120" height="122" fill="#FFF8EA" opacity="0.85"/>
+        <rect x="720" y="0" width="120" height="122" fill="#FFF8EA" opacity="0.85"/>
+        <rect x="1000" y="0" width="120" height="122" fill="#FFF8EA" opacity="0.85"/>
+        <!-- Ahşap vitrin rafları -->
+        <rect x="96" y="294" width="1088" height="24" rx="10" fill="#C98E62" stroke="#3D322C" stroke-width="4.5"/>
+        <rect x="96" y="512" width="1088" height="28" rx="10" fill="#B87A4E" stroke="#3D322C" stroke-width="5"/>
+        <!-- Raf üstü minik dekor bloklar -->
+        <rect x="150" y="236" width="56" height="56" rx="8" fill="#78B7DC" stroke="#3D322C" stroke-width="4"/>
+        <rect x="214" y="246" width="46" height="46" rx="8" fill="#F7CE68" stroke="#3D322C" stroke-width="4"/>
+        <rect x="1030" y="236" width="58" height="56" rx="8" fill="#EC8BA4" stroke="#3D322C" stroke-width="4"/>
+        <!-- Sıcak ışık dizisi -->
+        <path d="M 110 156 Q 640 210 1170 156" fill="none" stroke="#3D322C" stroke-width="3.5"/>
+        <circle cx="280" cy="174" r="11" fill="#FCE29C" stroke="#3D322C" stroke-width="3"/>
+        <circle cx="520" cy="186" r="11" fill="#FCE29C" stroke="#3D322C" stroke-width="3"/>
+        <circle cx="760" cy="186" r="11" fill="#FCE29C" stroke="#3D322C" stroke-width="3"/>
+        <circle cx="1000" cy="174" r="11" fill="#FCE29C" stroke="#3D322C" stroke-width="3"/>
+        <!-- Zemin halısı -->
+        <ellipse cx="640" cy="634" rx="340" ry="44" fill="#E8C69B" stroke="#3D322C" stroke-width="4" stroke-dasharray="10 10"/>
+      </g>
+    </svg>

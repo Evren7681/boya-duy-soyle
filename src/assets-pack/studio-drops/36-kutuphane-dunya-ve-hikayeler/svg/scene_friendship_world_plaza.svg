@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Dünya Dostluk Meydanı">
+    <defs>
+      <filter id="p36_ex_friendship_world_plaza_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter>
+      <linearGradient id="p36_ex_friendship_world_plaza_plaza" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#D4C7F5"/>
+        <stop offset="55%" stop-color="#F8DCE4"/>
+        <stop offset="100%" stop-color="#FFF5DE"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p36_ex_friendship_world_plaza_paper)">
+      <rect width="1280" height="720" fill="url(#p36_ex_friendship_world_plaza_plaza)"/>
+      <circle cx="640" cy="214" r="78" fill="#FCE59B" stroke="#3D322C" stroke-width="4"/>
+      <!-- Renkli dostluk kemeri -->
+      <path d="M 220 480 A 420 340 0 0 1 1060 480" fill="none" stroke="#E86F5C" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 250 480 A 390 310 0 0 1 1030 480" fill="none" stroke="#F7CE68" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 280 480 A 360 280 0 0 1 1000 480" fill="none" stroke="#78B979" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 310 480 A 330 250 0 0 1 970 480" fill="none" stroke="#6FA9DC" stroke-width="18" stroke-linecap="round"/>
+      <!-- Meydan zemini -->
+      <path d="M 0 476 Q 360 444 720 482 T 1280 472 L 1280 720 L 0 720 Z" fill="#F6E6CA" stroke="#3D322C" stroke-width="4.5"/>
+      <ellipse cx="640" cy="602" rx="280" ry="44" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.5" stroke-dasharray="10 10"/>
+    </g>
+  </svg>

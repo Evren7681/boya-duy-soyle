@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="observation_jar">
+    <defs><filter id="p32_ex_observation_jar_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p32_ex_observation_jar_paper)">
+      <ellipse cx="200" cy="340" rx="102" ry="16" fill="#DDEBD6" opacity="0.8"/>
+      <!-- Cam kavanoz -->
+      <rect x="114" y="138" width="172" height="192" rx="34" fill="#E3F4FC" stroke="#3D322C" stroke-width="5"/>
+      <!-- Hava delikli kapak -->
+      <rect x="130" y="102" width="140" height="38" rx="14" fill="#E8A25C" stroke="#3D322C" stroke-width="5"/>
+      <circle cx="166" cy="120" r="4" fill="#3D322C"/>
+      <circle cx="200" cy="120" r="4" fill="#3D322C"/>
+      <circle cx="234" cy="120" r="4" fill="#3D322C"/>
+      <!-- İçindeki yeşil yaprak & minik uğur böceği -->
+      <path d="M 136 300 Q 200 260 264 294" fill="none" stroke="#6DB378" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="200" cy="252" rx="22" ry="18" fill="#E46A5D" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="192" cy="250" r="3" fill="#3D322C"/>
+      <circle cx="208" cy="252" r="3" fill="#3D322C"/>
+      <!-- Büyüteç camı parlaklığı -->
+      <path d="M 136 174 L 136 254" stroke="#FFFDF8" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+    </g>
+  </svg>

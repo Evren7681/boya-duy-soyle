@@ -1,0 +1,139 @@
+{
+  "packageCode": "34",
+  "packageName": "Bobo’nun Güneşli Plajı & Kumdan Kale Atölyesi",
+  "artBibleVersion": "2026-CalmTech-Storybook",
+  "contourHex": "#3D322C",
+  "moduleFile": "sunny-beach-sandcastle.js",
+  "globalNamespace": "window.BDS_BEACH_PACK34",
+  "totalSvgs": 16,
+  "assets": [
+    {
+      "id": "main_tower",
+      "file": "svg/sandcastle_main_tower.svg",
+      "category": "sandcastle_part",
+      "titleTr": "Orta Kum Kulesi",
+      "titleEn": "Center Sand Tower",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "shell_gate",
+      "file": "svg/sandcastle_shell_gate.svg",
+      "category": "sandcastle_part",
+      "titleTr": "Deniz Kabuğu Kapı",
+      "titleEn": "Seashell Gate",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "waving_flag",
+      "file": "svg/sandcastle_waving_flag.svg",
+      "category": "sandcastle_part",
+      "titleTr": "Dalgalanan Plaj Bayrağı",
+      "titleEn": "Waving Beach Flag",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "star_turret",
+      "file": "svg/sandcastle_star_turret.svg",
+      "category": "sandcastle_part",
+      "titleTr": "Yıldızlı Kule Başlığı",
+      "titleEn": "Starry Turret Cap",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "wood_bridge",
+      "file": "svg/sandcastle_wood_bridge.svg",
+      "category": "sandcastle_part",
+      "titleTr": "Minik Ahşap Köprü",
+      "titleEn": "Little Wood Bridge",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "starfish_badge",
+      "file": "svg/sandcastle_starfish_badge.svg",
+      "category": "sandcastle_part",
+      "titleTr": "Denizyıldızı Süsü",
+      "titleEn": "Starfish Ornament",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "beach_ball",
+      "file": "svg/beach_beach_ball.svg",
+      "category": "beach_item",
+      "titleTr": "Çizgili Plaj Topu",
+      "titleEn": "Striped Beach Ball",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "bucket_spade",
+      "file": "svg/beach_bucket_spade.svg",
+      "category": "beach_item",
+      "titleTr": "Kova & Kürek Takımı",
+      "titleEn": "Bucket & Spade",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "friendly_crab",
+      "file": "svg/beach_friendly_crab.svg",
+      "category": "beach_item",
+      "titleTr": "Gülümseyen Pembe Yengeç",
+      "titleEn": "Friendly Pink Crab",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "happy_seagull",
+      "file": "svg/beach_happy_seagull.svg",
+      "category": "beach_item",
+      "titleTr": "Neşeli Martı",
+      "titleEn": "Happy Seagull",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "beach_umbrella",
+      "file": "svg/beach_beach_umbrella.svg",
+      "category": "beach_item",
+      "titleTr": "Çizgili Plaj Şemsiyesi",
+      "titleEn": "Striped Beach Umbrella",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "duck_floatie",
+      "file": "svg/beach_duck_floatie.svg",
+      "category": "beach_item",
+      "titleTr": "Ördekli Yüzme Simidi",
+      "titleEn": "Duck Swim Ring",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "watermelon_slice",
+      "file": "svg/treat_watermelon_slice.svg",
+      "category": "beach_treat",
+      "titleTr": "Tatlı Karpuz Dilimi",
+      "titleEn": "Sweet Watermelon Slice",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "spiral_seashell",
+      "file": "svg/treat_spiral_seashell.svg",
+      "category": "beach_treat",
+      "titleTr": "Sarmal Deniz Kabuğu",
+      "titleEn": "Spiral Seashell",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "sunny_sand_bay",
+      "file": "svg/scene_sunny_sand_bay.svg",
+      "category": "scene_16x9",
+      "titleTr": "Güneşli Kum Koyu",
+      "titleEn": "Sunny Sand Bay",
+      "viewBox": "0 0 1280 720"
+    },
+    {
+      "id": "sunset_lighthouse_beach",
+      "file": "svg/scene_sunset_lighthouse_beach.svg",
+      "category": "scene_16x9",
+      "titleTr": "Gün Batımı Fener Plajı",
+      "titleEn": "Sunset Lighthouse Beach",
+      "viewBox": "0 0 1280 720"
+    }
+  ]
+}

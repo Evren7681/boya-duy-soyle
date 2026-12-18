@@ -1,0 +1,139 @@
+{
+  "packageCode": "36",
+  "packageName": "Bobo’nun Kütüphane Ağaç Evi, Dünya Kültürleri & 6 Yeni Hikâye",
+  "artBibleVersion": "2026-CalmTech-Storybook",
+  "contourHex": "#3D322C",
+  "moduleFile": "library-world-tales.js",
+  "globalNamespace": "window.BDS_FESTIVAL_WORLD_PACK36",
+  "totalSvgs": 16,
+  "assets": [
+    {
+      "id": "popup_storybook",
+      "file": "svg/library_popup_storybook.svg",
+      "category": "library_item",
+      "titleTr": "Açılır Masal Kitabı",
+      "titleEn": "Pop-Up Storybook",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "reading_cushion",
+      "file": "svg/library_reading_cushion.svg",
+      "category": "library_item",
+      "titleTr": "Yumuşak Okuma Minderi",
+      "titleEn": "Cozy Reading Cushion",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "colorful_globe",
+      "file": "svg/library_colorful_globe.svg",
+      "category": "library_item",
+      "titleTr": "Dönen Renkli Yerküre",
+      "titleEn": "Spinning World Globe",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "warm_book_lamp",
+      "file": "svg/library_warm_book_lamp.svg",
+      "category": "library_item",
+      "titleTr": "Sıcacık Okuma Lambası",
+      "titleEn": "Warm Reading Lamp",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "paper_lantern",
+      "file": "svg/world_paper_lantern.svg",
+      "category": "world_friend",
+      "titleTr": "Kırmızı Dilek Feneri",
+      "titleEn": "Red Paper Lantern",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "nesting_doll",
+      "file": "svg/world_nesting_doll.svg",
+      "category": "world_friend",
+      "titleTr": "Sevimli Minik Matruşka",
+      "titleEn": "Friendly Nesting Doll",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "festive_maraca",
+      "file": "svg/world_festive_maraca.svg",
+      "category": "world_friend",
+      "titleTr": "Renkli Ritim Marakası",
+      "titleEn": "Colorful Maraca",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "ceramic_teapot",
+      "file": "svg/world_ceramic_teapot.svg",
+      "category": "world_friend",
+      "titleTr": "Çini Desenli Çaydanlık",
+      "titleEn": "Tile-Pattern Teapot",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "treehouse_book_nook",
+      "file": "svg/scene_treehouse_book_nook.svg",
+      "category": "scene_16x9",
+      "titleTr": "Ağaç Ev Okuma Köşesi",
+      "titleEn": "Treehouse Book Nook",
+      "viewBox": "0 0 1280 720"
+    },
+    {
+      "id": "friendship_world_plaza",
+      "file": "svg/scene_friendship_world_plaza.svg",
+      "category": "scene_16x9",
+      "titleTr": "Dünya Dostluk Meydanı",
+      "titleEn": "World Friendship Plaza",
+      "viewBox": "0 0 1280 720"
+    },
+    {
+      "id": "sandcastle_crab_king",
+      "file": "svg/cover_sandcastle_crab_king.svg",
+      "category": "story_cover",
+      "titleTr": "Kumdan Kalenin Yengeç Misafiri",
+      "titleEn": "The Sandcastle’s Crab Guest",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "seagull_striped_ball",
+      "file": "svg/cover_seagull_striped_ball.svg",
+      "category": "story_cover",
+      "titleTr": "Martı ile Zıplayan Plaj Topu",
+      "titleEn": "The Seagull and the Bouncing Beach Ball",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "pastel_ferris_view",
+      "file": "svg/cover_pastel_ferris_view.svg",
+      "category": "story_cover",
+      "titleTr": "Dönme Dolaptan Kasaba Manzarası",
+      "titleEn": "Town View from the Ferris Wheel",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "unicycle_bear_circus",
+      "file": "svg/cover_unicycle_bear_circus.svg",
+      "category": "story_cover",
+      "titleTr": "Bisikletli Ayıcığın Neşe Gösterisi",
+      "titleEn": "The Unicycle Bear’s Joy Show",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "treehouse_popup_book",
+      "file": "svg/cover_treehouse_popup_book.svg",
+      "category": "story_cover",
+      "titleTr": "Ağaç Evdeki Sihirli Açılır Kitap",
+      "titleEn": "The Magic Pop-Up Book in the Treehouse",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "world_friendship_festival",
+      "file": "svg/cover_world_friendship_festival.svg",
+      "category": "story_cover",
+      "titleTr": "Yerküredeki Dostluk Bayramı",
+      "titleEn": "The Friendship Festival Around the Globe",
+      "viewBox": "0 0 400 400"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="ceramic_teapot">
+    <defs><filter id="p36_ex_ceramic_teapot_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p36_ex_ceramic_teapot_paper)">
+      <ellipse cx="200" cy="338" rx="116" ry="16" fill="#EAE0D1" opacity="0.8"/>
+      <!-- Emzik & Kulp -->
+      <path d="M 122 224 C 76 218 68 176 86 152 C 96 172 108 192 128 196" fill="#FFFDF8" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 276 196 C 328 196 328 282 274 282" fill="none" stroke="#6FA9DC" stroke-width="16" stroke-linecap="round"/>
+      <path d="M 276 196 C 328 196 328 282 274 282" fill="none" stroke="#3D322C" stroke-width="5" stroke-linecap="round"/>
+      <!-- Gövde -->
+      <ellipse cx="200" cy="246" rx="84" ry="74" fill="#FFFDF8" stroke="#3D322C" stroke-width="5"/>
+      <!-- Çini lale deseni -->
+      <path d="M 174 246 C 174 214 200 206 200 226 C 200 206 226 214 226 246 C 226 274 212 284 200 284 C 188 284 174 274 174 246 Z" fill="#6FA9DC" stroke="#3D322C" stroke-width="4"/>
+      <!-- Kapak -->
+      <ellipse cx="200" cy="176" rx="54" ry="18" fill="#6FA9DC" stroke="#3D322C" stroke-width="5"/>
+      <circle cx="200" cy="152" r="14" fill="#E86F5C" stroke="#3D322C" stroke-width="4.5"/>
+    </g>
+  </svg>

@@ -1,0 +1,139 @@
+{
+  "packageCode": "32",
+  "packageName": "Bobo’nun Çayır Böcekleri & Kelebek Bahçesi",
+  "artBibleVersion": "2026-CalmTech-Storybook",
+  "contourHex": "#3D322C",
+  "moduleFile": "meadow-bugs-garden.js",
+  "globalNamespace": "window.BDS_MEADOW_PACK32",
+  "totalSvgs": 16,
+  "assets": [
+    {
+      "id": "ladybug",
+      "file": "svg/bug_ladybug.svg",
+      "category": "meadow_bug",
+      "titleTr": "Benekli Uğur Böceği",
+      "titleEn": "Spotted Ladybug",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "honeybee",
+      "file": "svg/bug_honeybee.svg",
+      "category": "meadow_bug",
+      "titleTr": "Çizgili Bal Arısı",
+      "titleEn": "Friendly Honeybee",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "monarch_butterfly",
+      "file": "svg/bug_monarch_butterfly.svg",
+      "category": "meadow_bug",
+      "titleTr": "Renkli Kral Kelebek",
+      "titleEn": "Garden Butterfly",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "grasshopper",
+      "file": "svg/bug_grasshopper.svg",
+      "category": "meadow_bug",
+      "titleTr": "Zıplayan Çekirge",
+      "titleEn": "Bouncy Grasshopper",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "spiral_snail",
+      "file": "svg/bug_spiral_snail.svg",
+      "category": "meadow_bug",
+      "titleTr": "Spiralli Salyangoz",
+      "titleEn": "Spiral Snail",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "glow_firefly",
+      "file": "svg/bug_glow_firefly.svg",
+      "category": "meadow_bug",
+      "titleTr": "Altın Ateşböceği",
+      "titleEn": "Golden Firefly",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "smiling_daisy",
+      "file": "svg/find_smiling_daisy.svg",
+      "category": "garden_find",
+      "titleTr": "Gülümseyen Papatya",
+      "titleEn": "Smiling Daisy",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "spring_tulip",
+      "file": "svg/find_spring_tulip.svg",
+      "category": "garden_find",
+      "titleTr": "Pembe Bahar Lalesi",
+      "titleEn": "Spring Tulip",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "leaf_umbrella",
+      "file": "svg/find_leaf_umbrella.svg",
+      "category": "garden_find",
+      "titleTr": "Dev Yaprak Şemsiyesi",
+      "titleEn": "Leaf Umbrella",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "golden_honeycomb",
+      "file": "svg/find_golden_honeycomb.svg",
+      "category": "garden_find",
+      "titleTr": "Altın Bal Peteği",
+      "titleEn": "Golden Honeycomb",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "mushroom_house",
+      "file": "svg/find_mushroom_house.svg",
+      "category": "garden_find",
+      "titleTr": "Benekli Mantar Ev",
+      "titleEn": "Spotted Mushroom House",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "morning_dewdrop",
+      "file": "svg/find_morning_dewdrop.svg",
+      "category": "garden_find",
+      "titleTr": "Parlak Çiğ Damlası",
+      "titleEn": "Morning Dewdrop",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "observation_jar",
+      "file": "svg/tool_observation_jar.svg",
+      "category": "garden_tool",
+      "titleTr": "Gözlemle & Bırak Kavanozu",
+      "titleEn": "Look & Release Jar",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "flower_basket",
+      "file": "svg/tool_flower_basket.svg",
+      "category": "garden_tool",
+      "titleTr": "Kelebek Çiçek Sepeti",
+      "titleEn": "Butterfly Flower Basket",
+      "viewBox": "0 0 400 400"
+    },
+    {
+      "id": "butterfly_flower_meadow",
+      "file": "svg/scene_butterfly_flower_meadow.svg",
+      "category": "scene_16x9",
+      "titleTr": "Güneşli Kelebek Çayırı",
+      "titleEn": "Sunny Butterfly Meadow",
+      "viewBox": "0 0 1280 720"
+    },
+    {
+      "id": "firefly_clover_twilight",
+      "file": "svg/scene_firefly_clover_twilight.svg",
+      "category": "scene_16x9",
+      "titleTr": "Ateşböceği Yonca Akşamı",
+      "titleEn": "Firefly Clover Twilight",
+      "viewBox": "0 0 1280 720"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="ring_toss">
+    <defs><filter id="p35_ex_ring_toss_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p35_ex_ring_toss_paper)">
+      <ellipse cx="200" cy="336" rx="124" ry="18" fill="#EDE4D8" opacity="0.8"/>
+      <rect x="82" y="294" width="236" height="34" rx="14" fill="#D59B6D" stroke="#3D322C" stroke-width="5"/>
+      <!-- 3 ahşap çubuk -->
+      <rect x="122" y="164" width="20" height="132" rx="9" fill="#E8C58E" stroke="#3D322C" stroke-width="4.5"/>
+      <rect x="190" y="138" width="20" height="158" rx="9" fill="#E8C58E" stroke="#3D322C" stroke-width="4.5"/>
+      <rect x="258" y="164" width="20" height="132" rx="9" fill="#E8C58E" stroke="#3D322C" stroke-width="4.5"/>
+      <!-- Renkli halkalar -->
+      <ellipse cx="132" cy="272" rx="34" ry="14" fill="none" stroke="#E86F5C" stroke-width="11"/>
+      <ellipse cx="200" cy="244" rx="36" ry="14" fill="none" stroke="#6FA9DC" stroke-width="11"/>
+      <ellipse cx="200" cy="274" rx="38" ry="14" fill="none" stroke="#78B979" stroke-width="11"/>
+      <ellipse cx="268" cy="128" rx="34" ry="14" transform="rotate(-14 268 128)" fill="none" stroke="#F7CE68" stroke-width="11"/>
+    </g>
+  </svg>

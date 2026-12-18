@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="festive_maraca">
+    <defs><filter id="p36_ex_festive_maraca_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p36_ex_festive_maraca_paper)">
+      <ellipse cx="200" cy="338" rx="108" ry="16" fill="#EAE0D1" opacity="0.8"/>
+      <!-- Sap -->
+      <path d="M 192 222 L 130 318 C 122 330 104 318 112 306 L 174 210 Z" fill="#C98E62" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Maraka başı -->
+      <ellipse cx="224" cy="166" rx="76" ry="64" transform="rotate(-32 224 166)" fill="#F5C451" stroke="#3D322C" stroke-width="5"/>
+      <path d="M 164 146 Q 224 176 286 154" fill="none" stroke="#E86F5C" stroke-width="12" stroke-linecap="round"/>
+      <path d="M 180 182 Q 232 204 282 186" fill="none" stroke="#6FA9DC" stroke-width="10" stroke-linecap="round"/>
+      <!-- Ritim çizgileri -->
+      <path d="M 118 122 Q 108 140 120 158 M 304 114 Q 320 134 308 156" fill="none" stroke="#78B979" stroke-width="5.5" stroke-linecap="round"/>
+    </g>
+  </svg>

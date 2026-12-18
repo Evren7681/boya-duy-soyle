@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Kardan Adamın Gülümseyen Havucu">
+    <defs><filter id="p33_ex_snowman_missing_carrot_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p33_ex_snowman_missing_carrot_paper)">
+      <rect x="24" y="24" width="352" height="352" rx="38" fill="#6FA9DC" opacity="0.22" stroke="#3D322C" stroke-width="5"/>
+      <rect x="40" y="40" width="320" height="320" rx="28" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.5"/>
+      
+      <circle cx="200" cy="264" r="64" fill="#FFFDF8" stroke="#3D322C" stroke-width="5"/>
+      <circle cx="200" cy="176" r="46" fill="#FFFDF8" stroke="#3D322C" stroke-width="5"/>
+      <path d="M 156 212 Q 200 228 244 212 L 240 232 Q 200 248 160 232 Z" fill="#E86F5C" stroke="#3D322C" stroke-width="4"/>
+      <path d="M 200 176 L 238 184 L 200 192 Z" fill="#F2944B" stroke="#3D322C" stroke-width="3.5"/>
+      <circle cx="186" cy="164" r="5" fill="#3D322C"/>
+      <circle cx="214" cy="164" r="5" fill="#3D322C"/>
+      <path d="M 164 138 L 236 138 L 228 96 L 172 96 Z" fill="#6FA9DC" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+    
+    </g>
+  </svg>

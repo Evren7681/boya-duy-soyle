@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Ateşböceği Yonca Akşamı">
+    <defs>
+      <filter id="p32_ex_firefly_clover_twilight_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter>
+      <linearGradient id="p32_ex_firefly_clover_twilight_twi" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#35456D"/>
+        <stop offset="58%" stop-color="#586996"/>
+        <stop offset="100%" stop-color="#8A9AC0"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p32_ex_firefly_clover_twilight_paper)">
+      <rect width="1280" height="720" fill="url(#p32_ex_firefly_clover_twilight_twi)"/>
+      <circle cx="1040" cy="136" r="46" fill="#FCE7A2" stroke="#3D322C" stroke-width="4"/>
+      <path d="M 0 440 Q 320 370 660 430 T 1280 410 L 1280 720 L 0 720 Z" fill="#517A66" stroke="#3D322C" stroke-width="4.5"/>
+      <path d="M 0 530 Q 400 470 840 530 T 1280 510 L 1280 720 L 0 720 Z" fill="#3E6454" stroke="#3D322C" stroke-width="4.5"/>
+      <!-- Parlayan ateşböceği ışıkları -->
+      <g>
+        <circle cx="240" cy="310" r="24" fill="#FBE075" opacity="0.32"/>
+        <circle cx="240" cy="310" r="8" fill="#FFF4B8"/>
+        <circle cx="480" cy="240" r="28" fill="#FBE075" opacity="0.32"/>
+        <circle cx="480" cy="240" r="9" fill="#FFF4B8"/>
+        <circle cx="760" cy="296" r="26" fill="#FBE075" opacity="0.32"/>
+        <circle cx="760" cy="296" r="8" fill="#FFF4B8"/>
+        <circle cx="960" cy="350" r="22" fill="#FBE075" opacity="0.32"/>
+        <circle cx="960" cy="350" r="7" fill="#FFF4B8"/>
+        <circle cx="620" cy="410" r="26" fill="#FBE075" opacity="0.34"/>
+        <circle cx="620" cy="410" r="8" fill="#FFF4B8"/>
+      </g>
+      <!-- Yoncalar -->
+      <g fill="#6AA57B" stroke="#3D322C" stroke-width="4">
+        <circle cx="184" cy="548" r="22"/>
+        <circle cx="218" cy="548" r="22"/>
+        <circle cx="201" cy="522" r="22"/>
+        <circle cx="1050" cy="546" r="22"/>
+        <circle cx="1084" cy="546" r="22"/>
+        <circle cx="1067" cy="520" r="22"/>
+      </g>
+    </g>
+  </svg>

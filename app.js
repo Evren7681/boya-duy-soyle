@@ -5290,14 +5290,15 @@ function jbTales(){if(!jbOn())return [];const L=[],a=(arr,fam)=>(arr||[]).forEac
   a(window.BDS_PROFESSION_TALES_PACK15&&BDS_PROFESSION_TALES_PACK15.PROFESSION_TALES_8,'job');
   a(window.BDS_PUPPET_THEATER_PACK18&&BDS_PUPPET_THEATER_PACK18.CARNIVAL_TALES_6,'fest');
   a(window.BDS_SPACE_EXPLORER_PACK21&&BDS_SPACE_EXPLORER_PACK21.EXPLORER_TALES_6,'explore');
-  a(window.BDS_PARTY_PACK24&&BDS_PARTY_PACK24.PARTY_ROUTINE_TALES_6,'party');a(window.BDS_NATURE_PASSPORT_PACK27&&BDS_NATURE_PASSPORT_PACK27.NATURE_RAINBOW_TALES_6,'nature');a(window.BDS_SCIENCE_PACK30&&BDS_SCIENCE_PACK30.GRAND_DISCOVERY_TALES_6,'grand');return L}
+  a(window.BDS_PARTY_PACK24&&BDS_PARTY_PACK24.PARTY_ROUTINE_TALES_6,'party');a(window.BDS_NATURE_PASSPORT_PACK27&&BDS_NATURE_PASSPORT_PACK27.NATURE_RAINBOW_TALES_6,'nature');a(window.BDS_SCIENCE_PACK30&&BDS_SCIENCE_PACK30.GRAND_DISCOVERY_TALES_6,'grand');
+  if(typeof wtNorm==='function'){(window.BDS_WONDERLAND_PACK33?BDS_WONDERLAND_PACK33.WONDERLAND_TALES_6:[]).forEach(t=>L.push(wtNorm(t,'wonder')));(window.BDS_FESTIVAL_WORLD_PACK36?BDS_FESTIVAL_WORLD_PACK36.FESTIVAL_WORLD_TALES_6:[]).forEach(t=>L.push(wtNorm(t,'festw')))}return L}
 // Paket 24 / 27 / 30 hikâyelerinin stageType'ı → [dünya, sahne]
 const PJ_ST={bath:['routine','bubble_bath'],bedroom:['routine','cozy_bedroom'],park:['park','treehouse_park'],party:['party','party_garden'],party_evening:['party','party_evening'],
   camp_night:['camp','starlight_fire'],camp_day:['camp','pine_clearing'],rainbow:['weather','rainbow_hill'],snow:['weather','snowy_meadow'],passport:['passport','passport_desk'],kite:['passport','kite_hill'],
   dino_valley:['dino','sunny_valley'],dino_camp:['dino','fossil_camp'],train_bridge:['train','bridge_meadow'],harbor:['train','harbor_station'],greenhouse:['science','glass_greenhouse'],science_bench:['science','discovery_bench']};
 const PJ_FAM={job:['🧑‍🚒 Meslek Maceraları','Job adventures','#E07A5F'],fest:['🎭 Şenlik Masalları','Carnival tales','#B388D8'],explore:['🔭 Keşif Masalları','Explorer tales','#6BA3BE'],
-  party:['🎂 Rutin ve Parti Masalları','Routine and party tales','#F2CC8F'],nature:['🏕️ Doğa Masalları','Nature tales','#81B29A'],grand:['🦕 Büyük Keşif Masalları','Grand discovery tales','#E0A458']};
-function pjCover(t){const u={uid:'pjc'};if(t.fam==='party')return BDS_PARTY_PACK24.renderPartyRoutineCoverSvg(t.id,u);if(t.fam==='nature')return BDS_NATURE_PASSPORT_PACK27.renderNatureRainbowCoverSvg(t.id,u);if(t.fam==='grand')return BDS_SCIENCE_PACK30.renderGrandDiscoveryCoverSvg(t.id,u);if(t.fam==='fest')return BDS_PUPPET_THEATER_PACK18.renderCarnivalTaleCoverSvg(t.id,u);if(t.fam==='explore')return BDS_SPACE_EXPLORER_PACK21.renderExplorerTaleCoverSvg(t.id,u);return BDS_PROFESSION_TALES_PACK15.renderTaleIllustrationBadgeSvg(t.id,u)}
+  party:['🎂 Rutin ve Parti Masalları','Routine and party tales','#F2CC8F'],wonder:['❄️ Kış, Çayır ve Şato Masalları','Winter, meadow and castle tales','#6FA9DC'],festw:['🏖️ Plaj, Lunapark ve Dünya Masalları','Beach, fair and world tales','#F29B59'],nature:['🏕️ Doğa Masalları','Nature tales','#81B29A'],grand:['🦕 Büyük Keşif Masalları','Grand discovery tales','#E0A458']};
+function pjCover(t){const u={uid:'pjc'};if(t.fam==='wonder')return BDS_WONDERLAND_PACK33.renderWonderlandCoverSvg(t.id,'pjc');if(t.fam==='festw')return BDS_FESTIVAL_WORLD_PACK36.renderFestivalWorldCoverSvg(t.id,'pjc');if(t.fam==='party')return BDS_PARTY_PACK24.renderPartyRoutineCoverSvg(t.id,u);if(t.fam==='nature')return BDS_NATURE_PASSPORT_PACK27.renderNatureRainbowCoverSvg(t.id,u);if(t.fam==='grand')return BDS_SCIENCE_PACK30.renderGrandDiscoveryCoverSvg(t.id,u);if(t.fam==='fest')return BDS_PUPPET_THEATER_PACK18.renderCarnivalTaleCoverSvg(t.id,u);if(t.fam==='explore')return BDS_SPACE_EXPLORER_PACK21.renderExplorerTaleCoverSvg(t.id,u);return BDS_PROFESSION_TALES_PACK15.renderTaleIllustrationBadgeSvg(t.id,u)}
 // keşif hikâyesinin sahnesi: aynı diyarın 1. hikâyesi 1. sahnede, 2. hikâyesi 2. sahnede
 function pjRealmScene(t){const L=jbTales().filter(x=>x.fam==='explore'&&x.realm===t.realm),i=Math.max(0,L.findIndex(x=>x.id===t.id))%2,u={uid:'pjs'};
   if(t.realm==='farm'&&window.BDS_FARM_PACK19){const S=BDS_FARM_PACK19.FARM_SCENES_2[i];return {scene:BDS_FARM_PACK19.renderFarmSceneSvg(S.id,u),hs:S.hotspots}}
@@ -5307,6 +5308,7 @@ function pjStage(t,s){const o={friend:t.coStarFriendId,boboMotion:s.boboMotion,f
   if(t.fam==='job')return Object.assign(o,{ws:t.workshopId,prof:t.professionId});
   if(t.fam==='fest'){const P18=BDS_PUPPET_THEATER_PACK18;return Object.assign(o,{scene:P18.renderPuppetStageSvg(t.backdropId,{uid:'pjp',curtainsOpen:true}),cls:'jb-theater',
     extra:t.propId?`<div class="jb-prop${JB.acted[JB.pg]?' on':''}" aria-hidden="true">${jbClean(P18.renderStorySurpriseSvg(t.propId,{uid:'pjq'}))}</div>`:''})}
+  if(t.wd&&t.sc&&wdPk(t.wd))return Object.assign(o,{scene:wdSc2(t.wd,t.sc)});
   {const st=PJ_ST[t.stageType];if(st&&wdPk(st[0]))return Object.assign(o,{scene:wdSc(st[0],st[1])})}
   return Object.assign(o,pjRealmScene(t))}
 function pjCard(t,done){return `<button class="pt-card pj-card${done[t.id]?' done':''}" data-pj="${t.id}" data-pj-fam="${t.fam}" style="--lc:${t.accent||PJ_FAM[t.fam][2]}" aria-label="${esc(t.titleTr)}"><span class="pj-cv" aria-hidden="true">${jbClean(pjCover(t))}</span><b>${esc(t.titleTr)}</b><small lang="en">${esc(t.titleEn)}</small>${done[t.id]?'<i aria-hidden="true">✓</i>':''}</button>`}
@@ -5321,7 +5323,7 @@ function jbTaleRender(first){const t=JB.tale,{s,en,tr}=jbPage(),y=young(),last=J
   $('jbBody').innerHTML=`${jbStage(pjStage(t,s))}
     <div class="pt-dots jb-dots">${t.scenes.map((_,i)=>`<i class="${i<JB.pg||JB.fin?'ok':i===JB.pg?'on':''}"></i>`).join('')}</div>
     <div class="jb-text" id="jbText">${JB.fin?`<b lang="en">${esc(JB.fin.en)}</b><span>${esc(JB.fin.tr)}</span>`:`<b lang="en">${esc(en)}</b><span>${esc(tr)}</span>`}</div>
-    ${JB.fin?`<div class="jb-fin"><div><b>${esc(t.valueTr)} yaprağı</b><small>${JB.fin.again?'Bu hikâyenin yaprağı bugün zaten açtı.':'İyilik Ağacına eklendi.'}</small></div><div class="tools"><button class="btn" data-go="values">🌳 Ağaca bak</button><button class="btn" data-go="tales">📚 Başka masal</button>${t.fam==='job'?`<button class="btn" data-jbp="${t.professionId}">🎭 Atölyede oyna</button>`:`<button class="btn" data-wdgo="${t.fam==='fest'?'theater':t.fam==='explore'?t.realm:(PJ_ST[t.stageType]||['games'])[0]}">${t.fam==='fest'?'🎭 Tiyatroya git':'🔭 Oyuna git'}</button>`}</div></div>`:
+    ${JB.fin?`<div class="jb-fin"><div><b>${esc(t.valueTr)} yaprağı</b><small>${JB.fin.again?'Bu hikâyenin yaprağı bugün zaten açtı.':'İyilik Ağacına eklendi.'}</small></div><div class="tools"><button class="btn" data-go="values">🌳 Ağaca bak</button><button class="btn" data-go="tales">📚 Başka masal</button>${t.fam==='job'?`<button class="btn" data-jbp="${t.professionId}">🎭 Atölyede oyna</button>`:`<button class="btn" data-wdgo="${t.wd?t.wd:t.fam==='fest'?'theater':t.fam==='explore'?t.realm:(PJ_ST[t.stageType]||['games'])[0]}">${t.fam==='fest'?'🎭 Tiyatroya git':'🔭 Oyuna git'}</button>`}</div></div>`:
     `<button class="btn jb-act${JB.acted[JB.pg]?' done':''}" id="jbAct">${qBtn('✨',s.interactiveActionTr)}</button>
     ${ask?`<div class="pt-choices jb-cho"><p class="small">Sence ne yapalım?</p>${t.choices.map(c=>`<button class="pt-cho${JB.choice===c.id?' sel':''}" data-jbc="${c.id}"><b>${esc(c.labelTr)}</b>${c.labelEn?`<small lang="en">${esc(c.labelEn)}</small>`:''}</button>`).join('')}</div>`:''}
     <div class="jb-nav"><button class="round" id="jbSay" aria-label="Tekrar dinle">${uiIc('sound')||'🔊'}</button><button class="btn jb-next" id="jbNext" aria-label="${last?'Hikâyeyi bitir':'İleri'}"${ask&&!JB.choice?' disabled':''}>${qBtn(last?'✅':'➡️',last?'Hikâyeyi bitir':'İleri')}</button></div>`}`;
@@ -5658,6 +5660,148 @@ function wdScienceClick(e){const M=wdPk('science'),t=e.target;
   if(t.closest('#wdReplant')){SFX.tap();P.plant=1;save();wdRender();wdSay('A tiny new seed!','Minicik yeni bir tohum ektik!');return}
   if(t.closest('#wdScene')){SFX.tap();WD.sc=WD.sc==='glass_greenhouse'?'discovery_bench':'glass_greenhouse';wdRender();const S=M.SCIENCE_SCENES_2.find(x=>x.id===WD.sc);wdSay(S.enName,S.trName);return}}
 Object.assign(WD_FN,{routine:[wdRoutine,wdRoutineClick],park:[wdPark,wdParkClick],party:[wdParty,wdPartyClick],camp:[wdCamp,wdCampClick],weather:[wdWeather,wdWeatherClick],passport:[wdPassport,wdPassportClick],dino:[wdDino,wdDinoClick],train:[wdTrain,wdTrainClick],science:[wdScience,wdScienceClick]});
+
+// =============== Paket 31–36: Kış Harikalar Diyarı, Kelebek Çayırı, Oyuncakçı & Masal Şatosu, Güneşli Plaj, Pastel Lunapark, Ağaç Ev Kütüphanesi & Dünya Meydanı ===============
+// Bu paketlerin çizim işlevleri uid'i dize olarak alır (renderX(id, 'uid')).
+Object.assign(WD_DEF,{winter:['BDS_WINTER_PACK31','Kış Harikalar Diyarı','Winter wonderland','star'],meadow:['BDS_MEADOW_PACK32','Kelebek Çayırı','Butterfly meadow','apple'],toyshop:['BDS_WONDERLAND_PACK33','Oyuncakçı ve Masal Şatosu','Toy shop and castle','bear'],
+  beach:['BDS_BEACH_PACK34','Güneşli Plaj','Sunny beach','fish'],carnival:['BDS_CARNIVAL_PACK35','Pastel Lunapark','Pastel fair','balloon'],library:['BDS_FESTIVAL_WORLD_PACK36','Ağaç Ev Kütüphanesi','Treehouse library','sun']});
+Object.assign(WD_GDESC,{winter:'Kardan adamı giydir, kış dostlarıyla oyna',meadow:'Böcekleri gözlemle, sonra özgür bırak',toyshop:'Oyuncaklar ve köpük üfleyen dost ejderha',beach:'Kumdan kale kur, plajda oyna',carnival:'Altın biletle 6 oyun ve ödül',library:'Kitaplar ve dünya dostluk meydanı'});
+Object.assign(WD_ICO,{winter:()=>wdPk('winter').renderWinterFriendSvg('baby_penguin','gi16'),meadow:()=>wdPk('meadow').renderMeadowBugSvg('monarch_butterfly','gi17'),toyshop:()=>wdPk('toyshop').renderCastleItemSvg('friendly_dragon','gi18'),
+  beach:()=>wdPk('beach').renderSandcastlePartSvg('main_tower','gi19'),carnival:()=>wdPk('carnival').renderCarnivalRideSvg('ferris_wheel','gi20'),library:()=>wdPk('library').renderLibraryItemSvg('popup_storybook','gi21')});
+const WD_SC2={winter:'renderWinterSceneSvg',meadow:'renderMeadowSceneSvg',toyshop:'renderWonderlandSceneSvg',beach:'renderBeachSceneSvg',carnival:'renderCarnivalSceneSvg',library:'renderWorldSceneSvg'};
+const wdSc2=(k,id)=>wdPk(k)[WD_SC2[k]](id,'s'+k);
+const wdTr=x=>x.tr,wdEn=x=>x.en;
+// sahnede büyük gösterilen öğe (dokununca tekrar konuşur)
+const wdBig=(attr,sv,lab,st,cls)=>`<button class="wd-it wd-star${cls?' '+cls:''}" ${attr} style="${st}" aria-label="${esc(lab)}">${jbClean(sv)}</button>`;
+
+// ---- Paket 31: Kış Harikalar Diyarı (Kardan Adam Atölyesi: 6 parça aç/kapat) ----
+// kardan adam gövdesi koddadır; parçalar baş / boyun / gövde / kollar yuvalarına oturur (başta tek parça)
+const SNOW_BASE='<svg viewBox="0 0 400 400" aria-hidden="true"><ellipse cx="200" cy="384" rx="120" ry="12" fill="#3D322C" opacity=".12"/><g fill="#FFFDF7" stroke="#3D322C" stroke-width="6"><circle cx="200" cy="300" r="88"/><circle cx="200" cy="186" r="66"/><circle cx="200" cy="96" r="50"/></g><circle cx="182" cy="88" r="6" fill="#3D322C"/><circle cx="218" cy="88" r="6" fill="#3D322C"/><path d="M182 112 q18 14 36 0" fill="none" stroke="#3D322C" stroke-width="5" stroke-linecap="round"/></svg>';
+const SNOW_AT={cozy_beanie:[50,3,38],star_tophat:[50,-4,40],carrot_scarf:[50,24,44],heart_sweater:[50,34,46],star_buttons:[50,62,28],twig_mittens:[50,30,92]};
+function wdWinter(b){const M=wdPk('winter');WD.sc=WD.sc||(isCalm()?'aurora_ice_rink':'snowy_cabin_meadow');WD.on=WD.on||{};
+  const parts=M.SNOWMAN_PARTS_6.filter(p=>WD.on[p.id]).map(p=>{const a=SNOW_AT[p.id]||[50,50,30];return `<span class="wd-sp" style="left:${a[0]}%;top:${a[1]}%;width:${a[2]}%">${jbClean(M.renderSnowmanPartSvg(p.id,'sm'+p.id))}</span>`}).join('');
+  const snowman=`<button class="wd-it wd-build wd-snowman" data-snowman style="left:74%;top:50%;width:30%" aria-label="Kardan adam">${SNOW_BASE}${parts}</button>`+(WD.fr?wdBig(`data-wfr="${WD.fr}"`,M.renderWinterFriendSvg(WD.fr,'wfb'),M.WINTER_FRIENDS_6.find(x=>x.id===WD.fr).tr,'left:10%;top:64%;width:14%'):'');
+  b.innerHTML=jbStage({scene:wdSc2('winter',WD.sc),chars:[{id:'bobo',x:30,y:72,w:17},{id:'toto',x:48,y:76,w:13}],extra:snowman})+
+    `<h3 class="tsh">⛄ Kardan adamı giydir<small lang="en">Dress the snowman</small></h3>
+    <div class="wd-row${wdY()}" role="group" aria-label="Kardan adam parçaları">${M.SNOWMAN_PARTS_6.map(p=>wdBtn(`data-spart="${p.id}"`,M.renderSnowmanPartSvg(p.id,'sb'+p.id),p.tr,p.en,WD.on[p.id])).join('')}</div>
+    <div class="wd-row wd-tools${wdY()}" role="group" aria-label="Kış dostları">${M.WINTER_FRIENDS_6.map(x=>wdBtn(`data-wfr="${x.id}"`,M.renderWinterFriendSvg(x.id,'wf'+x.id),x.tr,x.en,WD.fr===x.id)).join('')}${M.WINTER_TREATS_2.map(x=>wdBtn(`data-wtr="${x.id}"`,M.renderWinterTreatSvg(x.id,'wt'+x.id),x.tr,x.en)).join('')}</div>
+    <div class="jb-acts"><button class="btn wd-act" id="wdScene">${WD.sc==='snowy_cabin_meadow'?qBtn('⛸️','Kuzey ışıkları pisti'):qBtn('🏡','Kar çayırı')}</button></div>`+wdTalesRow(t=>t.wd==='winter')}
+function wdWinterClick(e){const M=wdPk('winter'),t=e.target;
+  {const pb=t.closest('[data-spart]');if(pb){const p=M.SNOWMAN_PARTS_6.find(x=>x.id===pb.dataset.spart),on=!WD.on[p.id];if(on&&p.slot==='head')M.SNOWMAN_PARTS_6.forEach(x=>{if(x.slot==='head')delete WD.on[x.id]});
+    if(on)WD.on[p.id]=1;else delete WD.on[p.id];wdRender();wdCue(M.playWinterBellCue,p.noteFreq);const sm=$('wdBody').querySelector('.wd-snowman');wdAnim(sm,on?'joy_bounce':'curious_lean',900);
+    if(on){jbBubble(sm,p.cheerTr);wdSay(`${p.en}!`,p.cheerTr);try{heard(p.en,p.tr,'winter',[p.id])}catch(x){}if(M.SNOWMAN_PARTS_6.every(x=>x.slot==='head'||WD.on[x.id])){wdChars('clap_dance');wdHearts(sm,'❄')}}return}}
+  {const fb=t.closest('[data-wfr]');if(fb){const x=M.WINTER_FRIENDS_6.find(q=>q.id===fb.dataset.wfr);WD.fr=x.id;wdRender();wdCue(M.playWinterBellCue,x.noteFreq);const st=$('wdBody').querySelector(`.wd-star[data-wfr]`);wdAnim(st,'joy_bounce',1000);jbBubble(st,x.soundTr);wdSay(`${x.en}!`,x.soundTr);try{heard(x.en,x.tr,'winter',[x.id])}catch(q){}return}}
+  {const tb=t.closest('[data-wtr]');if(tb){const x=M.WINTER_TREATS_2.find(q=>q.id===tb.dataset.wtr);wdCue(M.playWinterBellCue,880);wdChars('warm_hug');wdHearts(null,'❄');jbBubble(wdBo(),x.cheerTr);wdSay(`${x.en}!`,x.cheerTr);return}}
+  if(t.closest('[data-snowman]')){const sm=t.closest('[data-snowman]');wdAnim(sm,'giggle_wiggle',900);wdSay('Hello, snowman!','Merhaba kardan adam!');return}
+  if(t.closest('#wdScene')){SFX.tap();WD.sc=WD.sc==='snowy_cabin_meadow'?'aurora_ice_rink':'snowy_cabin_meadow';wdRender();const S=M.WINTER_SCENES_2.find(x=>x.id===WD.sc);wdSay(S.en,S.tr);return}}
+
+// ---- Paket 32: Kelebek Çayırı (6 böcek, Gözlemle & Bırak kavanozu, 6 bahçe keşfi) ----
+const MB_AT=[[16,34],[34,22],[54,30],[74,24],[26,62],[82,58]];
+function wdMeadow(b){const M=wdPk('meadow');WD.sc=WD.sc||(isCalm()?'firefly_clover_twilight':'butterfly_flower_meadow');const night=WD.sc==='firefly_clover_twilight';
+  const bugs=M.MEADOW_BUGS_6.map((x,i)=>x.id===WD.jar?'':`<button class="wd-it wd-swim${night&&x.id==='glow_firefly'?' wd-glow':''}${WD.free===x.id?' wd-free':''}" data-bug="${x.id}" style="left:${MB_AT[i][0]}%;top:${MB_AT[i][1]}%;width:11%;animation-delay:${(i*.4).toFixed(1)}s" aria-label="${esc(x.tr)}">${jbClean(M.renderMeadowBugSvg(x.id,'mb'+x.id))}</button>`).join('');
+  const jb=WD.jar&&M.MEADOW_BUGS_6.find(x=>x.id===WD.jar);
+  b.innerHTML=jbStage({scene:wdSc2('meadow',WD.sc),friend:'lulu',extra:bugs+(WD.find?wdBig(`data-gfind="${WD.find}"`,M.renderGardenFindSvg(WD.find,'gfb'),M.GARDEN_FINDS_6.find(x=>x.id===WD.find).tr,'left:52%;top:72%;width:13%'):'')})+
+    (jb?`<div class="wd-jar"><span class="wd-jar-i" aria-hidden="true">${jbClean(M.renderGardenToolSvg('observation_jar','oj'))}<span class="wd-jar-bug">${jbClean(M.renderMeadowBugSvg(jb.id,'ojb'))}</span></span>
+      <div class="jb-text"><b lang="en">${esc(jb.en)}</b><span>${esc(jb.factTr)}</span></div><button class="btn wd-act" id="wdFree">${qBtn('🦋','Özgür bırak')}</button></div>`:
+      `<div class="jb-text"><b lang="en">Look closely!</b><span>Bir böceğe dokun: kavanozda yakından bak, sonra çayıra geri bırak.</span></div>`)+
+    `<div class="wd-row wd-tools${wdY()}" role="group" aria-label="Bahçe keşifleri">${M.GARDEN_FINDS_6.map(x=>wdBtn(`data-gfind="${x.id}"`,M.renderGardenFindSvg(x.id,'gf'+x.id),x.tr,x.en,WD.find===x.id)).join('')}${wdBtn('data-basket="1"',M.renderGardenToolSvg('flower_basket','fb'),M.GARDEN_TOOLS_2[1].tr,M.GARDEN_TOOLS_2[1].en)}</div>
+    <div class="jb-acts"><button class="btn wd-act" id="wdScene">${night?qBtn('🌼','Güneşli çayır'):qBtn('✨','Ateşböceği akşamı')}</button></div>`+wdTalesRow(t=>t.wd==='meadow')}
+function wdMeadowClick(e){const M=wdPk('meadow'),t=e.target;
+  {const bb=t.closest('[data-bug]');if(bb){const x=M.MEADOW_BUGS_6.find(q=>q.id===bb.dataset.bug);wdCue(M.playMeadowFlutterCue,x.noteFreq);if(x.id==='glow_firefly'&&WD.sc==='firefly_clover_twilight'){wdAnim(bb,'warm_hug',1200);wdHearts(bb,'✦')}
+    WD.jar=x.id;WD.free=null;wdRender();wdAnim(wdBo(),'curious_lean');wdSay(`${x.en}!`,x.factTr);try{heard(x.en,x.tr,'meadow',[x.id])}catch(q){}P.bugsSeen=P.bugsSeen||[];if(!P.bugsSeen.includes(x.id)){P.bugsSeen.push(x.id);save()}return}}
+  if(t.closest('#wdFree')){const x=M.MEADOW_BUGS_6.find(q=>q.id===WD.jar);WD.free=WD.jar;WD.jar=null;SFX.ok();wdRender();wdChars('joy_bounce');wdSay('Bye-bye! Fly free!',M.GARDEN_TOOLS_2[0].cheerTr);P.bugsFreed=(P.bugsFreed||0)+1;save();return}
+  {const fb=t.closest('[data-gfind]');if(fb){const x=M.GARDEN_FINDS_6.find(q=>q.id===fb.dataset.gfind);WD.find=x.id;wdRender();wdCue(M.playMeadowFlutterCue,784);const st=$('wdBody').querySelector('.wd-star[data-gfind]');wdAnim(st,'joy_bounce',900);jbBubble(st,x.cheerTr);wdSay(`${x.en}!`,x.cheerTr);try{heard(x.en,x.tr,'meadow',[x.id])}catch(q){}return}}
+  if(t.closest('[data-basket]')){wdAnim(wdBo(),'clap_dance');wdHearts(null,'✿');wdSay('A basket of flowers!',M.GARDEN_TOOLS_2[1].cheerTr);return}
+  if(t.closest('#wdScene')){SFX.tap();WD.sc=WD.sc==='butterfly_flower_meadow'?'firefly_clover_twilight':'butterfly_flower_meadow';WD.jar=null;wdRender();const S=M.MEADOW_SCENES_2.find(x=>x.id===WD.sc);wdSay(S.en,S.tr);return}}
+
+// ---- Paket 33: Oyuncakçı Dükkânı & Masal Şatosu (köpük üfleyen dost ejderha) ----
+const TOY_FX={spinning_top:'wd-spin',rocking_horse:'wd-rock',music_box:'wd-rock',wish_lantern:'wd-up'};
+function wdToyshop(b){const M=wdPk('toyshop');WD.sc=WD.sc||'wooden_toyshop_window';const all=M.CLASSIC_TOYS_4.concat(M.CASTLE_ITEMS_4),it=WD.it&&all.find(x=>x.id===WD.it);
+  const big=it?wdBig(`data-toy="${it.id}"`,M.CLASSIC_TOYS_4.includes(it)?M.renderClassicToySvg(it.id,'tyb'):M.renderCastleItemSvg(it.id,'cib'),it.tr,'left:72%;top:54%;width:24%',TOY_FX[it.id]||''):'';
+  b.innerHTML=jbStage({scene:wdSc2('toyshop',WD.sc),chars:[{id:'bobo',x:24,y:72,w:17},{id:'pipo',x:43,y:76,w:13}],extra:big})+
+    `<div class="wd-row${wdY()}" role="group" aria-label="Oyuncaklar">${M.CLASSIC_TOYS_4.map(x=>wdBtn(`data-toy="${x.id}"`,M.renderClassicToySvg(x.id,'ty'+x.id),x.tr,x.en,WD.it===x.id)).join('')}${M.CASTLE_ITEMS_4.map(x=>wdBtn(`data-toy="${x.id}"`,M.renderCastleItemSvg(x.id,'ci'+x.id),x.tr,x.en,WD.it===x.id)).join('')}</div>
+    <div class="jb-acts"><button class="btn wd-act" id="wdScene">${WD.sc==='wooden_toyshop_window'?qBtn('🏰','Bulut şatoya git'):qBtn('🧸','Oyuncakçıya dön')}</button></div>`+wdTalesRow(t=>t.wd==='toyshop')}
+function wdBubbles(n){const st=$('wdBody').querySelector('.jb-stage');if(!st||moStill())return;for(let i=0;i<(n||8);i++){const d=document.createElement('span');d.className='wd-bubble';d.style.left=(50+Math.random()*30)+'%';d.style.top=(40+Math.random()*25)+'%';d.style.animationDelay=(i*.12)+'s';d.style.setProperty('--s',(.6+Math.random()*.9).toFixed(2));st.appendChild(d);setTimeout(()=>d.remove(),2600)}}
+function wdToyshopClick(e){const M=wdPk('toyshop'),t=e.target,all=M.CLASSIC_TOYS_4.concat(M.CASTLE_ITEMS_4);
+  {const tb=t.closest('[data-toy]');if(tb){const x=all.find(q=>q.id===tb.dataset.toy);WD.it=x.id;wdRender();wdCue(M.playMusicBoxCue,x.noteFreq);const st=$('wdBody').querySelector('.wd-star');if(!TOY_FX[x.id])wdAnim(st,'joy_bounce',1000);
+    if(x.id==='friendly_dragon')wdBubbles(10);if(x.id==='star_paper_crown'||x.id==='cloud_cape')wdAnim(wdBo(),'clap_dance');jbBubble(st,x.cheerTr);wdSay(`${x.en}!`,x.cheerTr);try{heard(x.en,x.tr,'toyshop',[x.id])}catch(q){}return}}
+  if(t.closest('#wdScene')){SFX.tap();WD.sc=WD.sc==='wooden_toyshop_window'?'cloud_castle_courtyard':'wooden_toyshop_window';WD.it=null;wdRender();const S=M.WONDERLAND_SCENES_2.find(x=>x.id===WD.sc);wdSay(S.en,S.tr);return}}
+
+// ---- Paket 34: Güneşli Plaj & Kumdan Kale Atölyesi (6 parça birleşir) ----
+const SAND_AT={star_turret:[[16,30,36],[84,30,36]],main_tower:[[50,8,66]],shell_gate:[[50,44,32]],starfish_badge:[[50,22,20]],waving_flag:[[50,-22,32]],wood_bridge:[[50,64,84]]};
+const SAND_Z=['star_turret','main_tower','shell_gate','starfish_badge','waving_flag','wood_bridge'];
+function wdBeach(b){const M=wdPk('beach');WD.sc=WD.sc||(isCalm()?'sunset_lighthouse_beach':'sunny_sand_bay');WD.on=WD.on||{};const n=Object.keys(WD.on).length;
+  const castle=`<button class="wd-it wd-build wd-castle" data-castle style="left:38%;top:50%;width:38%" aria-label="Kumdan kale: ${n} / 6">${n?'':'<span class="wd-sandpile" aria-hidden="true"></span>'}${SAND_Z.filter(id=>WD.on[id]).map(id=>SAND_AT[id].map(a=>`<span class="wd-sp" style="left:${a[0]}%;top:${a[1]}%;width:${a[2]}%">${jbClean(M.renderSandcastlePartSvg(id,'sc'+id+a[0]))}</span>`).join('')).join('')}</button>`+
+    (WD.it?wdBig(`data-bitem="${WD.it}"`,M.renderBeachItemSvg(WD.it,'bib'),M.BEACH_ITEMS_6.find(x=>x.id===WD.it).tr,'left:86%;top:76%;width:13%'):'');
+  b.innerHTML=jbStage({scene:wdSc2('beach',WD.sc),chars:[{id:'bobo',x:70,y:74,w:15},{id:'pipo',x:92,y:42,w:9}],extra:castle})+
+    `<h3 class="tsh">🏰 Kumdan kale atölyesi<small>${n} / 6</small></h3>
+    <div class="wd-row${wdY()}" role="group" aria-label="Kale parçaları">${M.SANDCASTLE_PARTS_6.map(p=>wdBtn(`data-sand="${p.id}"`,M.renderSandcastlePartSvg(p.id,'sb'+p.id),p.tr,p.en,WD.on[p.id])).join('')}</div>
+    <div class="wd-row wd-tools${wdY()}" role="group" aria-label="Plaj">${M.BEACH_ITEMS_6.map(x=>wdBtn(`data-bitem="${x.id}"`,M.renderBeachItemSvg(x.id,'bi'+x.id),x.tr,x.en,WD.it===x.id)).join('')}${M.BEACH_TREATS_2.map(x=>wdBtn(`data-btreat="${x.id}"`,M.renderBeachTreatSvg(x.id,'bt'+x.id),x.tr,x.en)).join('')}</div>
+    <div class="jb-acts">${n?`<button class="btn wd-act" id="wdWave">${qBtn('🌊','Dalgalar düzlesin')}</button>`:''}<button class="btn wd-act" id="wdScene">${WD.sc==='sunny_sand_bay'?qBtn('🌅','Deniz feneri plajı'):qBtn('☀️','Güneşli koy')}</button></div>`+wdTalesRow(t=>t.wd==='beach')}
+function wdBeachClick(e){const M=wdPk('beach'),t=e.target;
+  {const sb=t.closest('[data-sand]');if(sb){const p=M.SANDCASTLE_PARTS_6.find(x=>x.id===sb.dataset.sand),on=!WD.on[p.id];if(on)WD.on[p.id]=1;else delete WD.on[p.id];wdRender();wdCue(M.playBeachWaveCue,p.noteFreq);
+    const c=$('wdBody').querySelector('.wd-castle');wdAnim(c,on?'joy_bounce':'curious_lean',900);if(on){jbBubble(c,p.cheerTr);wdSay(`${p.en}!`,p.cheerTr);try{heard(p.en,p.tr,'beach',[p.id])}catch(x){}
+      if(Object.keys(WD.on).length===6){wdChars('clap_dance');wdHearts(c,'★');P.castles=(P.castles||0)+1;save();setTimeout(()=>wdSay('What a beautiful sandcastle!','Ne güzel bir kumdan kale!'),1600)}}return}}
+  {const ib=t.closest('[data-bitem]');if(ib){const x=M.BEACH_ITEMS_6.find(q=>q.id===ib.dataset.bitem);WD.it=x.id;wdRender();wdCue(M.playBeachWaveCue,x.noteFreq);const st=$('wdBody').querySelector('.wd-star[data-bitem]');wdAnim(st,'joy_bounce',1000);jbBubble(st,x.soundTr);wdSay(`${x.en}!`,x.soundTr);try{heard(x.en,x.tr,'beach',[x.id])}catch(q){}return}}
+  {const tb=t.closest('[data-btreat]');if(tb){const x=M.BEACH_TREATS_2.find(q=>q.id===tb.dataset.btreat);wdChars('warm_hug');jbBubble(wdBo(),x.cheerTr);wdSay(`${x.en}!`,x.cheerTr);return}}
+  if(t.closest('#wdWave')){wdCue(M.playBeachWaveCue,392);WD.on={};wdRender();wdSay('Swoosh! The waves came. Let us build again!','Dalgalar geldi, kumu düzledi. Yeniden kuralım!');return}
+  if(t.closest('[data-castle]')){wdAnim(t.closest('[data-castle]'),'giggle_wiggle',900);return}
+  if(t.closest('#wdScene')){SFX.tap();WD.sc=WD.sc==='sunny_sand_bay'?'sunset_lighthouse_beach':'sunny_sand_bay';wdRender();const S=M.BEACH_SCENES_2.find(x=>x.id===WD.sc);wdSay(S.en,S.tr);return}}
+
+// ---- Paket 35: Pastel Lunapark & Sirk (Altın Bilet → 6 oyun → ödül; fırıldakla nefes) ----
+function wdCarnival(b){const M=wdPk('carnival');WD.sc=WD.sc||(isCalm()?'lantern_circus_evening':'pastel_fairground_day');WD.rides=WD.rides||{};const n=Object.keys(WD.rides).length,R=WD.ride&&M.CARNIVAL_RIDES_6.find(x=>x.id===WD.ride);
+  const big=(R?wdBig(`data-ride="${R.id}"`,M.renderCarnivalRideSvg(R.id,'crb'),R.tr,'left:72%;top:50%;width:26%',R.id==='ferris_wheel'?'wd-slowspin':''):'')+
+    (WD.pin?`<div class="wd-pin go" aria-hidden="true">${jbClean(M.renderCarnivalPropSvg('paper_pinwheel','pw'))}</div>`:'')+(WD.prize?wdBig(`data-prize="${WD.prize}"`,M.renderCarnivalPrizeSvg(WD.prize,'pz'),M.CARNIVAL_PRIZES_2.find(x=>x.id===WD.prize).tr,'left:50%;top:26%;width:14%'):'');
+  b.innerHTML=jbStage({scene:wdSc2('carnival',WD.sc),chars:[{id:'bobo',x:24,y:72,w:17},{id:'toto',x:43,y:76,w:13}],extra:big})+
+    (WD.tk?`<h3 class="tsh">🎡 Şenlik oyunları<small>${n} / 6</small></h3>`:`<div class="jb-acts"><button class="btn wd-act wd-curtain${WD.tkHint?' wd-pulse':''}" id="wdTicket">${wdSvg(M.renderCarnivalPropSvg('golden_ticket','gt'),'wd-tki')}<span class="qtx">Altın bileti göster</span></button></div>`)+
+    `<div class="wd-row${wdY()}" role="group" aria-label="Lunapark oyunları">${M.CARNIVAL_RIDES_6.map(x=>wdBtn(`data-ride="${x.id}"`,M.renderCarnivalRideSvg(x.id,'cr'+x.id),x.tr,x.en,WD.rides[x.id])).join('')}</div>
+    <div class="wd-row wd-tools${wdY()}" role="group" aria-label="Şenlik">${M.CARNIVAL_PROPS_6.filter(x=>x.id!=='golden_ticket').map(x=>wdBtn(`data-cprop="${x.id}"`,M.renderCarnivalPropSvg(x.id,'cp'+x.id),x.tr,x.en)).join('')}</div>
+    <div class="jb-acts">${n>=6?`<button class="btn wd-act" id="wdTkAgain">${qBtn('🎟️','Yeni bilet')}</button>`:''}<button class="btn wd-act" id="wdScene">${WD.sc==='pastel_fairground_day'?qBtn('🎪','Fenerli sirk akşamı'):qBtn('🎠','Güneşli lunapark')}</button></div>`+wdTalesRow(t=>t.wd==='carnival')}
+function wdCarnivalClick(e){const M=wdPk('carnival'),t=e.target;
+  if(t.closest('#wdTicket')){WD.tk=true;WD.tkHint=false;SFX.ok();wdCue(M.playCarouselCue,659.25);wdRender();wdChars('joy_bounce');wdSay('Here is my golden ticket!',M.CARNIVAL_PROPS_6.find(x=>x.id==='golden_ticket').cheerTr);return}
+  {const rb=t.closest('[data-ride]');if(rb){const x=M.CARNIVAL_RIDES_6.find(q=>q.id===rb.dataset.ride);if(!WD.tk){WD.tkHint=true;wdRender();wdSay('Show your golden ticket first!','Önce altın biletini göster!');return}
+    WD.ride=x.id;WD.rides[x.id]=1;WD.prize=null;wdRender();wdCue(M.playCarouselCue,x.noteFreq);const st=$('wdBody').querySelector('.wd-star[data-ride]');if(x.id!=='ferris_wheel')wdAnim(st,'joy_bounce',1000);jbBubble(st,x.cheerTr);wdSay(`${x.en}!`,x.cheerTr);try{heard(x.en,x.tr,'carnival',[x.id])}catch(q){}
+    if(Object.keys(WD.rides).length===6){const pz=M.CARNIVAL_PRIZES_2[(P.carnPrizes||0)%2];setTimeout(()=>{if(!WD||WD.k!=='carnival')return;WD.prize=pz.id;P.carnPrizes=(P.carnPrizes||0)+1;save();wdRender();wdChars('clap_dance');wdHearts(null,'★');wdSay('You won a prize!',pz.cheerTr)},1800)}return}}
+  {const pb=t.closest('[data-cprop]');if(pb){const x=M.CARNIVAL_PROPS_6.find(q=>q.id===pb.dataset.cprop);wdCue(M.playCarouselCue,x.noteFreq);
+    if(x.id==='paper_pinwheel'){WD.pin=true;wdRender();wdAnim(wdBo(),'warm_hug',3000);wdSay('Breathe in slowly... and blow!','Burnundan yavaşça nefes al... ve fırıldağa üfle!');setTimeout(()=>{if(WD&&WD.k==='carnival'){WD.pin=false;const p2=$('wdBody').querySelector('.wd-pin');if(p2)p2.remove()}},5200);return}
+    if(x.id==='confetti_box')wdHearts(null,'✦');wdChars(x.id==='unicycle_bear'?'clap_dance':'joy_bounce');jbBubble(wdBo(),x.cheerTr);wdSay(`${x.en}!`,x.cheerTr);try{heard(x.en,x.tr,'carnival',[x.id])}catch(q){}return}}
+  {const zb=t.closest('[data-prize]');if(zb){const x=M.CARNIVAL_PRIZES_2.find(q=>q.id===zb.dataset.prize);wdAnim(zb,'joy_bounce',900);wdSay(`${x.en}!`,x.cheerTr);return}}
+  if(t.closest('#wdTkAgain')){SFX.tap();WD.rides={};WD.tk=false;WD.ride=null;WD.prize=null;wdRender();wdSay('A new golden ticket!','Yeni bir altın bilet!');return}
+  if(t.closest('#wdScene')){SFX.tap();WD.sc=WD.sc==='pastel_fairground_day'?'lantern_circus_evening':'pastel_fairground_day';wdRender();const S=M.CARNIVAL_SCENES_2.find(x=>x.id===WD.sc);wdSay(S.en,S.tr);return}}
+
+// ---- Paket 36: Ağaç Ev Kütüphanesi & Dünya Dostluk Meydanı (dönen yerküre selamları) ----
+const GLOBE_HI=[['Merhaba!','Türkçe'],['Hello!','İngilizce'],['Konnichiwa!','Japonca'],['Hola!','İspanyolca']];
+function wdLibrary(b){const M=wdPk('library');WD.sc=WD.sc||'treehouse_book_nook';const all=M.LIBRARY_ITEMS_4.concat(M.WORLD_FRIENDS_4),it=WD.it&&all.find(x=>x.id===WD.it);
+  const big=it?wdBig(`data-lib="${it.id}"`,M.LIBRARY_ITEMS_4.includes(it)?M.renderLibraryItemSvg(it.id,'lib'):M.renderWorldFriendSvg(it.id,'wfb'),it.tr,'left:66%;top:56%;width:20%',it.id==='colorful_globe'?'wd-slowspin':''):'';
+  b.innerHTML=jbStage({scene:wdSc2('library',WD.sc),chars:[{id:'bobo',x:30,y:70,w:16},{id:'pipo',x:46,y:74,w:11},{id:'lulu',x:86,y:66,w:11}],extra:big})+
+    `<div class="wd-row${wdY()}" role="group" aria-label="Kütüphane">${M.LIBRARY_ITEMS_4.map(x=>wdBtn(`data-lib="${x.id}"`,M.renderLibraryItemSvg(x.id,'li'+x.id),x.tr,x.en,WD.it===x.id)).join('')}</div>
+    <div class="wd-row wd-tools${wdY()}" role="group" aria-label="Dünya dostları">${M.WORLD_FRIENDS_4.map(x=>wdBtn(`data-lib="${x.id}"`,M.renderWorldFriendSvg(x.id,'wo'+x.id),x.tr,x.en,WD.it===x.id)).join('')}</div>
+    <div class="jb-acts"><button class="btn wd-act" id="wdScene">${WD.sc==='treehouse_book_nook'?qBtn('🌍','Dünya meydanı'):qBtn('📚','Ağaç ev kütüphanesi')}</button></div>`+wdTalesRow(t=>t.wd==='library')}
+function wdLibraryClick(e){const M=wdPk('library'),t=e.target,all=M.LIBRARY_ITEMS_4.concat(M.WORLD_FRIENDS_4);
+  {const lb=t.closest('[data-lib]');if(lb){const x=all.find(q=>q.id===lb.dataset.lib);WD.it=x.id;wdRender();wdCue(M.playStoryChimeCue,x.noteFreq);const st=$('wdBody').querySelector('.wd-star');
+    if(x.id==='colorful_globe'){const g=GLOBE_HI[WD.gi=((WD.gi==null?-1:WD.gi)+1)%GLOBE_HI.length];jbBubble(st,`${g[0]} (${g[1]})`);wdChars('joy_bounce');wdSay(g[0]==='Merhaba!'?'Hello in Turkish: Merhaba!':g[0]==='Hello!'?'Hello!':`${g[0]} That means hello!`,`${g[1]} "merhaba": ${g[0]}`);return}
+    if(x.id!=='colorful_globe')wdAnim(st,'joy_bounce',1000);jbBubble(st,x.cheerTr);wdSay(`${x.en}!`,x.cheerTr);try{heard(x.en,x.tr,'library',[x.id])}catch(q){}return}}
+  if(t.closest('#wdScene')){SFX.tap();WD.sc=WD.sc==='treehouse_book_nook'?'friendship_world_plaza':'treehouse_book_nook';WD.it=null;wdRender();const S=M.WORLD_SCENES_2.find(x=>x.id===WD.sc);wdSay(S.en,S.tr);return}}
+Object.assign(WD_FN,{winter:[wdWinter,wdWinterClick],meadow:[wdMeadow,wdMeadowClick],toyshop:[wdToyshop,wdToyshopClick],beach:[wdBeach,wdBeachClick],carnival:[wdCarnival,wdCarnivalClick],library:[wdLibrary,wdLibraryClick]});
+
+// ---- Paket 33 + 36 hikâyeleri: metinleri yalnız Türkçe gelir; her sayfaya kısa İngilizce cümle (sayfa içeriğinden) eklenir ----
+const W_TALE={snowman_missing_carrot:['winter','snowy_cabin_meadow','Paylaşma ve Sıcaklık',['It is snowing! Let us roll a snowball!','The snowman needs a carrot nose!','Hot cocoa for everyone!','Let us dance in the snow!']],
+  aurora_skating_night:['winter','aurora_ice_rink','Cesaret ve Yardım',['Look at the bright lights in the sky!','Toto is skating. Hold my hand!','We drew a heart on the ice!','Let us share the star cookies!']],
+  ladybug_seven_spots:['meadow','butterfly_flower_meadow','Doğaya Sevgi',['Hello, little ladybug! Let us count the spots.','A bee and a daisy!','Look at the shiny dewdrop!','A party at the mushroom house!']],
+  firefly_lantern_parade:['meadow','firefly_clover_twilight','Sabır ve Doğaya Saygı',['Look! Little fireflies are glowing!','Slow and happy snail!','Look at the butterfly, then let it go!','Good night, fireflies!']],
+  wooden_toyshop_symphony:['toyshop','wooden_toyshop_window','Paylaşma ve Düzen',['Welcome to the toy shop!','The top is spinning!','Let us share the teddy bear!','Time to tidy up the toys!']],
+  bubble_dragon_castle:['toyshop','cloud_castle_courtyard','İyilik ve Paylaşma',['Hello, friendly dragon!','Big rainbow bubbles!','A star crown for my friend!','Up goes the wish lantern!']],
+  sandcastle_crab_king:['beach','sunny_sand_bay','Doğayı Korumak',['Let us build a sandcastle!','Hello, little crab!','Listen to the seashell!','Goodbye, waves! See you soon!']],
+  seagull_striped_ball:['beach','sunset_lighthouse_beach','Teşekkür Etmek',['Bounce, beach ball, bounce!','Thank you, seagull!','Let us sit under the umbrella!','Bye-bye, starfish!']],
+  pastel_ferris_view:['carnival','pastel_fairground_day','Sabır ve Sıra',['Here is my golden ticket!','Up, up on the Ferris wheel!','Throw the ring! Pop, pop, popcorn!','A hug for the plush star!']],
+  unicycle_bear_circus:['carnival','lantern_circus_evening','Cesaret ve Alkış',['The circus is starting!','The bear is juggling balls!','One, two, three! Hooray!','Confetti party! Let us dance!']],
+  treehouse_popup_book:['library','treehouse_book_nook','Kitap Sevgisi',['Let us read in the treehouse!','The pop-up book opens!','Let us tell a story together!','Put the book back on the shelf.']],
+  world_friendship_festival:['library','friendship_world_plaza','Dünya Dostluğu',['Spin the colorful globe!','A lantern and a nesting doll!','Shake, shake the maracas!','Hand in hand, we sing together!']]};
+const WT_BM=['curious_lean','joy_bounce','warm_hug','clap_dance'],WT_FM=['idle_alive','giggle_wiggle','curious_lean','joy_bounce'];
+function wtNorm(t,fam){const m=W_TALE[t.id]||['library','treehouse_book_nook','Dostluk',[]],fr=(/Toto/.test(t.heroCue)?'toto':/Lulu/.test(t.heroCue)?'lulu':'pipo');
+  return Object.assign({},t,{fam,wd:m[0],sc:m[1],valueTr:m[2],coStarFriendId:fr,accent:t.accent,
+    scenes:t.scenes.map((s,i)=>({speaker:'',boboMotion:WT_BM[i%4],friendMotion:WT_FM[i%4],age34Tr:s.age34,age57Tr:s.age57,age34En:m[3][i]||t.titleEn,age57En:m[3][i]||t.titleEn,interactiveActionTr:s.actionHint,funnyTwistTr:s.dialogue})),
+    choices:(t.choices||[]).map(c=>({id:c.id,labelTr:c.labelTr,replyTr:c.rewardTr,replyEn:'Great choice!'}))})}
 
 function wdRegister(){Object.keys(WD_DEF).forEach(k=>{if(!wdOn(k)||GDEF[k])return;const d=WD_DEF[k];GDEF[k]={cat:'dunya',tr:d[1],en:d[2],ic:d[3],ico:WD_ICO[k]&&(()=>{try{return WD_ICO[k]()}catch(e){return ''}}),nw:1,scr:1,d:WD_GDESC[k]};GAMES[k]=()=>{run=null;runBar();openWorld(k)};
   Object.values(AGE).forEach(a=>{if(a.g&&!a.g.includes(k)){const j=a.g.indexOf('jobs');a.g.splice(j>=0?j+1:a.g.length,0,k)}})})}

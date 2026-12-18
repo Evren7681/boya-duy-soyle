@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="mushroom_house">
+    <defs><filter id="p32_ex_mushroom_house_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p32_ex_mushroom_house_paper)">
+      <ellipse cx="200" cy="336" rx="118" ry="18" fill="#DDEBD6" opacity="0.8"/>
+      <!-- Gövde -->
+      <path d="M 134 216 L 266 216 L 278 320 C 278 332 122 332 122 320 Z" fill="#FFF5E4" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Kapı & Pencere -->
+      <path d="M 168 326 L 168 262 C 168 238 232 238 232 262 L 232 326 Z" fill="#B67C52" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="218" cy="288" r="5" fill="#F7CE68"/>
+      <!-- Kırmızı benekli şapka -->
+      <path d="M 76 220 C 78 106 322 106 324 220 C 266 238 134 238 76 220 Z" fill="#E27467" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="142" cy="166" r="18" fill="#FFFDF8"/>
+      <circle cx="206" cy="138" r="15" fill="#FFFDF8"/>
+      <circle cx="264" cy="176" r="17" fill="#FFFDF8"/>
+    </g>
+  </svg>

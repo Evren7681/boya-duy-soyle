@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Ağaç Evdeki Sihirli Açılır Kitap">
+    <defs><filter id="p36_ex_treehouse_popup_book_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p36_ex_treehouse_popup_book_paper)">
+      <rect x="24" y="24" width="352" height="352" rx="38" fill="#78B979" opacity="0.22" stroke="#3D322C" stroke-width="5"/>
+      <rect x="40" y="40" width="320" height="320" rx="28" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.5"/>
+      
+      <path d="M 96 228 Q 148 206 200 232 Q 252 206 304 228 L 292 296 Q 246 276 200 296 Q 154 276 108 296 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 136 214 A 64 64 0 0 1 264 214" fill="none" stroke="#78B979" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 152 214 A 48 48 0 0 1 248 214" fill="none" stroke="#F7CE68" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="200" cy="126" r="16" fill="#F7CE68" stroke="#3D322C" stroke-width="4"/>
+    
+    </g>
+  </svg>

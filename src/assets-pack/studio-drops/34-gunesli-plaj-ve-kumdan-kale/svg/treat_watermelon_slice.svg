@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="watermelon_slice">
+    <defs><filter id="p34_ex_watermelon_slice_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p34_ex_watermelon_slice_paper)">
+      <ellipse cx="200" cy="322" rx="124" ry="18" fill="#EFE1C8" opacity="0.8"/>
+      <path d="M 68 184 A 136 136 0 0 0 332 184 Z" fill="#6DB378" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 86 184 A 118 118 0 0 0 314 184 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="4"/>
+      <path d="M 98 184 A 104 104 0 0 0 302 184 Z" fill="#E86F6A" stroke="#3D322C" stroke-width="4.5"/>
+      <ellipse cx="144" cy="218" rx="5" ry="9" transform="rotate(-20 144 218)" fill="#3D322C"/>
+      <ellipse cx="256" cy="218" rx="5" ry="9" transform="rotate(20 256 218)" fill="#3D322C"/>
+      <ellipse cx="170" cy="256" rx="5" ry="8" fill="#3D322C"/>
+      <ellipse cx="230" cy="256" rx="5" ry="8" fill="#3D322C"/>
+      
+    <circle cx="184" cy="214" r="5" fill="#3D322C"/>
+    <circle cx="185.5" cy="212.5" r="1.8" fill="#FFFDF8"/>
+    <circle cx="216" cy="214" r="5" fill="#3D322C"/>
+    <circle cx="217.5" cy="212.5" r="1.8" fill="#FFFDF8"/>
+    <ellipse cx="176" cy="223" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+    <ellipse cx="224" cy="223" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+    <path d="M 192 224 Q 200 233 208 224" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+  
+    </g>
+  </svg>

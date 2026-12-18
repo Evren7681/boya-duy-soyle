@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="morning_dewdrop">
+    <defs><filter id="p32_ex_morning_dewdrop_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p32_ex_morning_dewdrop_paper)">
+      <ellipse cx="200" cy="336" rx="100" ry="16" fill="#D5ECF7" opacity="0.8"/>
+      <path d="M 200 78 C 254 156 292 204 292 252 C 292 302 250 332 200 332 C 150 332 108 302 108 252 C 108 204 146 156 200 78 Z" fill="#8CD0EE" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 148 214 C 142 184 162 152 178 136" fill="none" stroke="#FFFDF8" stroke-width="9" stroke-linecap="round" opacity="0.8"/>
+      <circle cx="144" cy="238" r="6" fill="#FFFDF8" opacity="0.85"/>
+      
+    <circle cx="184" cy="250" r="5" fill="#3D322C"/>
+    <circle cx="185.6" cy="248.4" r="1.8" fill="#FFFDF8"/>
+    <circle cx="216" cy="250" r="5" fill="#3D322C"/>
+    <circle cx="217.6" cy="248.4" r="1.8" fill="#FFFDF8"/>
+    <ellipse cx="176" cy="259" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+    <ellipse cx="224" cy="259" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+    <path d="M 192 260 Q 200 269 208 260" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+  
+    </g>
+  </svg>

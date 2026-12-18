@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="flower_basket">
+    <defs><filter id="p32_ex_flower_basket_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p32_ex_flower_basket_paper)">
+      <ellipse cx="200" cy="336" rx="120" ry="18" fill="#DDEBD6" opacity="0.8"/>
+      <!-- Sepet sapı -->
+      <path d="M 116 206 C 116 96 284 96 284 206" fill="none" stroke="#C58B55" stroke-width="16" stroke-linecap="round"/>
+      <path d="M 116 206 C 116 96 284 96 284 206" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Çiçekler -->
+      <circle cx="152" cy="190" r="24" fill="#EC8BA4" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="152" cy="190" r="9" fill="#F7CE68"/>
+      <circle cx="200" cy="176" r="26" fill="#FFFDF8" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="200" cy="176" r="10" fill="#F7CE68"/>
+      <circle cx="248" cy="190" r="24" fill="#9AC5EA" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="248" cy="190" r="9" fill="#F7CE68"/>
+      <!-- Örgü sepet gövdesi -->
+      <path d="M 88 206 L 312 206 L 284 316 C 280 328 120 328 116 316 Z" fill="#D89E64" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <line x1="100" y1="244" x2="300" y2="244" stroke="#3D322C" stroke-width="3.5" opacity="0.5"/>
+      <line x1="108" y1="282" x2="292" y2="282" stroke="#3D322C" stroke-width="3.5" opacity="0.5"/>
+      <line x1="154" y1="206" x2="162" y2="322" stroke="#3D322C" stroke-width="3.5" opacity="0.5"/>
+      <line x1="200" y1="206" x2="200" y2="324" stroke="#3D322C" stroke-width="3.5" opacity="0.5"/>
+      <line x1="246" y1="206" x2="238" y2="322" stroke="#3D322C" stroke-width="3.5" opacity="0.5"/>
+    </g>
+  </svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="red_sled">
+    <defs><filter id="p31_ex_red_sled_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p31_ex_red_sled_paper)">
+      <ellipse cx="200" cy="316" rx="142" ry="20" fill="#D5E6F3" opacity="0.8"/>
+      <!-- Kızak ayakları -->
+      <path d="M 74 246 C 54 246 48 278 72 292 L 328 292 C 344 292 346 276 332 274" fill="none" stroke="#B6C6D6" stroke-width="11" stroke-linecap="round"/>
+      <path d="M 74 246 C 54 246 48 278 72 292 L 328 292 C 344 292 346 276 332 274" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+      <!-- Destekler -->
+      <path d="M 122 246 L 122 288 M 200 246 L 200 288 M 280 246 L 280 288" stroke="#3D322C" stroke-width="7" stroke-linecap="round"/>
+      <!-- Kırmızı gövde -->
+      <path d="M 88 214 L 314 214 C 330 214 334 246 314 246 L 88 246 C 72 246 72 214 88 214 Z" fill="#E06B5E" stroke="#3D322C" stroke-width="5"/>
+      <path d="M 244 214 C 244 164 294 146 318 164 L 306 214 Z" fill="#F2944B" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Altın yıldız & şerit -->
+      <line x1="102" y1="230" x2="296" y2="230" stroke="#F8D16C" stroke-width="5" stroke-linecap="round"/>
+      <!-- Çekme ipi -->
+      <path d="M 64 246 Q 94 192 128 214" fill="none" stroke="#C89B62" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+  </svg>

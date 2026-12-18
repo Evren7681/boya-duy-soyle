@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="heart_sweater">
+    <defs><filter id="p31_ex_heart_sweater_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p31_ex_heart_sweater_paper)">
+      <ellipse cx="200" cy="332" rx="115" ry="20" fill="#DDEAF4" opacity="0.7"/>
+      <path d="M 134 114 L 266 114 L 322 178 L 290 210 L 266 186 L 266 300 C 266 312 134 312 134 300 L 134 186 L 110 210 L 78 178 Z" fill="#E48BA4" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="148" y="102" width="104" height="28" rx="14" fill="#FFF5E8" stroke="#3D322C" stroke-width="4.5"/>
+      <rect x="134" y="280" width="132" height="26" rx="10" fill="#FFF5E8" stroke="#3D322C" stroke-width="4.5"/>
+      <!-- Büyük pastel krem kalp -->
+      <path d="M 200 248 C 166 224 154 202 162 184 C 170 168 190 170 200 184 C 210 170 230 168 238 184 C 246 202 234 224 200 248 Z" fill="#FFF5E8" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <circle cx="164" cy="152" r="5" fill="#F8D16C"/>
+      <circle cx="236" cy="152" r="5" fill="#F8D16C"/>
+    </g>
+  </svg>

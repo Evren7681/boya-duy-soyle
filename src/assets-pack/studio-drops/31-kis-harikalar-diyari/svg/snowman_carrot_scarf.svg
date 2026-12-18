@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="carrot_scarf">
+    <defs><filter id="p31_ex_carrot_scarf_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p31_ex_carrot_scarf_paper)">
+      <ellipse cx="200" cy="332" rx="115" ry="20" fill="#DDEAF4" opacity="0.7"/>
+      <!-- Kırmızı örgü atkı -->
+      <path d="M 92 198 C 115 170 285 170 308 198 C 322 216 312 248 286 254 C 242 264 158 264 114 254 C 88 248 78 216 92 198 Z" fill="#E86F5C" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 135 186 L 142 256 M 185 182 L 188 260 M 235 184 L 232 258 M 275 190 L 270 254" stroke="#FFF4E6" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+      <path d="M 244 238 L 278 242 L 296 318 C 282 326 258 326 244 316 Z" fill="#D95B4A" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 250 318 L 246 334 M 264 322 L 263 338 M 278 322 L 280 338 M 290 318 L 294 334" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+      <!-- Gülümseyen havuç burun -->
+      <path d="M 118 124 C 118 104 142 94 166 102 L 284 126 C 296 129 296 141 284 144 L 166 164 C 142 172 118 160 118 140 Z" fill="#F2944B" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 178 112 Q 174 134 178 154 M 214 118 Q 210 134 214 149 M 248 124 Q 246 134 248 144" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round" opacity="0.6"/>
+      <path d="M 122 124 C 102 114 96 100 108 94 C 116 90 124 106 126 116 C 110 106 94 114 98 126 C 102 134 116 132 122 130" fill="#7DB57E" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="148" cy="126" r="4" fill="#3D322C"/>
+      <circle cx="164" cy="128" r="4" fill="#3D322C"/>
+      <path d="M 148 140 Q 156 148 164 140" fill="none" stroke="#3D322C" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </svg>

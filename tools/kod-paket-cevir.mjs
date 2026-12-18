@@ -12,11 +12,15 @@ const temizle=s=>s.replace(/https?:\/\/www\.w3\.org\/(2000\/svg|1999\/xlink)/g,'
 // Web Audio: paketin yazdığı tek ifade "window.AudioContext || window.webkitAudioContext" uygulamanın kendi ses bağlamına yönlendirilir
 // (__bdsSes: ses kapalıysa null döner, açıksa app.js'in tek AudioContext'ini veren kurucu). Paket tarayıcının ses API'sine doğrudan dokunmaz.
 const SES_RE=/\bwindow\.AudioContext\s*\|\|\s*window\.webkitAudioContext\b/g;
+const SES_KAPAT=/setTimeout\(\s*\(\)\s*=>\s*ctx\.close\(\)\.catch\(\(\)\s*=>\s*\{\s*\}\)\s*,\s*\d+\s*\);?/g;
 const SES_YARDIM="const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};\n";
 const windowOk=s=>(s.match(/\bwindow\s*[.[]/g)||[]).length===(s.match(/\bwindow\.BDS_[A-Z0-9_]+\s*=/g)||[]).length;
 export function paketler(){return fs.readdirSync(SRC,{withFileTypes:true}).filter(d=>d.isDirectory()&&/^\d\d[a-z]?-/.test(d.name)&&fs.existsSync(path.join(SRC,d.name,'INTEGRATION_CONTRACT.md'))).map(d=>d.name).sort()}
 function cevirPaket(ad){const dir=path.join(SRC,ad),dosyalar=fs.readdirSync(dir).filter(f=>f.endsWith('.js')).sort(),parca={},bag={},globaller=[];
-  for(const f of dosyalar){let s=fs.readFileSync(path.join(dir,f),'utf8').replace(SES_RE,'__bdsSes()');const t=temizle(s);
+  for(const f of dosyalar){let s=fs.readFileSync(path.join(dir,f),'utf8').replace(SES_RE,'__bdsSes()');
+    // ortak ses bağlamı kapatılmaz: paketin "her seste yeni bağlam aç, sonra kapat" kalıbı yalnız bu biçimiyle kaldırılır
+    if(s.includes('__bdsSes()'))s=s.replace(SES_KAPAT,'/* ortak ses bağlamı kapatılmaz */');const t=temizle(s);
+    if(t.includes('__bdsSes()')&&/\.close\s*\(/.test(t))throw new Error(`${ad}/${f}: ortak ses bağlamını kapatan kod var`);
     t.split('\n').forEach((l,i)=>{if(YASAK.test(l))throw new Error(`${ad}/${f}:${i+1}: izin verilmeyen ifade: ${l.trim().slice(0,100)}`)});
     if(!windowOk(t))throw new Error(`${ad}/${f}: window yalnız window.BDS_* ataması için kullanılabilir`);
     bag[f]=[];

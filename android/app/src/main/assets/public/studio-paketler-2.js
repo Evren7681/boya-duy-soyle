@@ -1252,4 +1252,1473 @@
     <path d="M160 36 C204 36 226 68 226 108 C226 150 198 180 160 180 C122 180 94 150 94 108 C94 68 116 36 160 36 Z" fill="#FFFDF7" stroke="#3D322C" stroke-width="4"/>
     <path d="M160 56 L172 86 L204 88 L178 108 L188 140 L160 120 L132 140 L142 108 L116 88 L148 86 Z" fill="${c.star}" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
   </g>
-</svg>`}typeof window<"u"&&(window.BDS_SCIENCE_PACK30={PLANT_STAGES_4,SCIENCE_TOOLS_4,SCIENCE_SCENES_2,GRAND_DISCOVERY_TALES_6,getGrandDiscoveryTaleById,playScienceSparkCue,renderPlantStageSvg,renderScienceToolSvg,renderScienceSceneSvg,renderGrandDiscoveryCoverSvg})})();
+</svg>`}typeof window<"u"&&(window.BDS_SCIENCE_PACK30={PLANT_STAGES_4,SCIENCE_TOOLS_4,SCIENCE_SCENES_2,GRAND_DISCOVERY_TALES_6,getGrandDiscoveryTaleById,playScienceSparkCue,renderPlantStageSvg,renderScienceToolSvg,renderScienceSceneSvg,renderGrandDiscoveryCoverSvg})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},C="#3D322C";function paperFilter(uid){return`<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter>`}function softFace(cx,cy,r=4,smileW=14){return`
+    <circle cx="${cx-smileW}" cy="${cy-4}" r="${r}" fill="${C}"/>
+    <circle cx="${cx-smileW+1.4}" cy="${cy-5.4}" r="${r*.35}" fill="#FFFDF8"/>
+    <circle cx="${cx+smileW}" cy="${cy-4}" r="${r}" fill="${C}"/>
+    <circle cx="${cx+smileW+1.4}" cy="${cy-5.4}" r="${r*.35}" fill="#FFFDF8"/>
+    <ellipse cx="${cx-smileW-7}" cy="${cy+5}" rx="7" ry="4" fill="#F4A5AE" opacity="0.55"/>
+    <ellipse cx="${cx+smileW+7}" cy="${cy+5}" rx="7" ry="4" fill="#F4A5AE" opacity="0.55"/>
+    <path d="M ${cx-8} ${cy+5} Q ${cx} ${cy+14} ${cx+8} ${cy+5}" fill="none" stroke="${C}" stroke-width="3.2" stroke-linecap="round"/>
+  `}const SNOWMAN_PARTS_6=[{id:"carrot_scarf",tr:"Havu\xE7 Burun & Atk\u0131",en:"Carrot Nose & Scarf",slot:"neck",cheerTr:"Havu\xE7 burun tak\u0131ld\u0131, s\u0131cac\u0131k k\u0131rm\u0131z\u0131 atk\u0131 sar\u0131ld\u0131!",accent:"#E86F5C",noteFreq:523.25},{id:"cozy_beanie",tr:"Ponponlu Mavi Bere",en:"Pom-Pom Beanie",slot:"head",cheerTr:"Yumu\u015Fac\u0131k ponponlu bere kulaklar\u0131 s\u0131cac\u0131k tutuyor!",accent:"#6FA9DC",noteFreq:587.33},{id:"star_tophat",tr:"Y\u0131ld\u0131zl\u0131 Silindir \u015Eapka",en:"Starry Top Hat",slot:"head",cheerTr:"Masal \u015Fapkas\u0131yla kardan adam\u0131m\u0131z tam bir beyefendi oldu!",accent:"#59688A",noteFreq:659.25},{id:"twig_mittens",tr:"Dal Kollar & Eldivenler",en:"Twig Arms & Mittens",slot:"arms",cheerTr:"El sallayan ne\u015Feli dal kollar ve y\xFCn eldivenler haz\u0131r!",accent:"#E99B58",noteFreq:698.46},{id:"heart_sweater",tr:"Kalpli Y\xFCn S\xFCveter",en:"Heart Wool Sweater",slot:"body",cheerTr:"\xD6rg\xFC kalpli kazak kardan adama \xE7ok yak\u0131\u015Ft\u0131!",accent:"#E48BA4",noteFreq:783.99},{id:"star_buttons",tr:"Y\u0131ld\u0131z D\xFC\u011Fmeler & Fener",en:"Star Buttons & Lantern",slot:"body",cheerTr:"Alt\u0131n y\u0131ld\u0131z d\xFC\u011Fmeler kar alt\u0131nda \u0131\u015F\u0131l \u0131\u015F\u0131l parl\u0131yor!",accent:"#F5C451",noteFreq:880}],WINTER_FRIENDS_6=[{id:"baby_penguin",tr:"Yavru Penguen Pingu",en:"Baby Penguin",soundTr:"Paytak paytak kay\u0131yorum, merhaba!",accent:"#6389B5",noteFreq:523.25},{id:"snowy_owl",tr:"Pofuduk Kar Bayku\u015Fu",en:"Snowy Owl",soundTr:"Hu-huu! Kar taneleri dans ediyor!",accent:"#B4C8DC",noteFreq:587.33},{id:"red_sled",tr:"K\u0131rm\u0131z\u0131 Ah\u015Fap K\u0131zak",en:"Red Wooden Sled",soundTr:"V\u0131\u0131\u0131\u0131jjj! Tepeden a\u015Fa\u011F\u0131 ne\u015Feyle kayal\u0131m!",accent:"#E06B5E",noteFreq:659.25},{id:"hot_cocoa",tr:"Mar\u015Fmelovlu S\u0131cak Kakao",en:"Hot Cocoa Mug",soundTr:"Mmm! Tar\xE7\u0131nl\u0131 s\u0131cak kakao ellerimizi \u0131s\u0131t\u0131yor!",accent:"#B37A55",noteFreq:698.46},{id:"snow_globe",tr:"Sihirli Kar K\xFCresi",en:"Magic Snow Globe",soundTr:"Salla bakal\u0131m! Minik \xE7am a\u011Fac\u0131na kar ya\u011F\u0131yor!",accent:"#78B7D8",noteFreq:783.99},{id:"ice_skates",tr:"Kurdeleli Buz Pateni",en:"Ribbon Ice Skates",soundTr:"S\u0131\u0131\u0131zz! Buz \xFCst\xFCnde y\u0131ld\u0131z gibi d\xF6n\xFCyoruz!",accent:"#86BFE0",noteFreq:880}],WINTER_TREATS_2=[{id:"crystal_snowflake",tr:"Kristal Kar Tanesi",en:"Crystal Snowflake",cheerTr:"Her kar tanesi t\u0131pk\u0131 senin gibi e\u015Fsiz ve harika!",accent:"#7CC0E6"},{id:"star_cookie",tr:"Tar\xE7\u0131nl\u0131 Y\u0131ld\u0131z Kurabiye",en:"Cinnamon Star Cookie",cheerTr:"F\u0131r\u0131ndan yeni \xE7\u0131km\u0131\u015F s\u0131cac\u0131k y\u0131ld\u0131z kurabiye!",accent:"#D89A5B"}],WINTER_SCENES_2=[{id:"snowy_cabin_meadow",tr:"S\u0131cac\u0131k Kul\xFCbe & Kar \xC7ay\u0131r\u0131",en:"Cozy Cabin Snow Meadow",mood:"day",descTr:"Bacas\u0131ndan kalp \u015Feklinde duman t\xFCten ah\u015Fap kul\xFCbenin \xF6n\xFCnde kardan adam yapma zaman\u0131."},{id:"aurora_ice_rink",tr:"Kuzey I\u015F\u0131klar\u0131 Buz Pisti",en:"Aurora Glow Ice Rink",mood:"twilight",descTr:"G\xF6ky\xFCz\xFCnde pastel ye\u015Fil ve mor \u0131\u015F\u0131klar dans ederken buz \xFCst\xFCnde keyifli bir ak\u015Fam."}];function playWinterBellCue(freq=659.25){if(typeof window>"u")return;const AudioCtx=__bdsSes();if(AudioCtx)try{const ctx=new AudioCtx,now=ctx.currentTime;[1,1.5,2].forEach((mult,idx)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=idx===0?"sine":"triangle",osc.frequency.setValueAtTime(freq*mult,now+idx*.06),gain.gain.setValueAtTime(.001,now+idx*.06),gain.gain.exponentialRampToValueAtTime(.09/(idx+1),now+idx*.06+.02),gain.gain.exponentialRampToValueAtTime(1e-4,now+idx*.06+.42),osc.connect(gain),gain.connect(ctx.destination),osc.start(now+idx*.06),osc.stop(now+idx*.06+.45)})}catch{}}function renderSnowmanPartSvg(partId,uid="p31_sp"){const id=`${uid}_${partId}`;let art="";return partId==="carrot_scarf"?art=`
+      <ellipse cx="200" cy="332" rx="115" ry="20" fill="#DDEAF4" opacity="0.7"/>
+      <!-- K\u0131rm\u0131z\u0131 \xF6rg\xFC atk\u0131 -->
+      <path d="M 92 198 C 115 170 285 170 308 198 C 322 216 312 248 286 254 C 242 264 158 264 114 254 C 88 248 78 216 92 198 Z" fill="#E86F5C" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 135 186 L 142 256 M 185 182 L 188 260 M 235 184 L 232 258 M 275 190 L 270 254" stroke="#FFF4E6" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+      <path d="M 244 238 L 278 242 L 296 318 C 282 326 258 326 244 316 Z" fill="#D95B4A" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 250 318 L 246 334 M 264 322 L 263 338 M 278 322 L 280 338 M 290 318 L 294 334" stroke="${C}" stroke-width="4" stroke-linecap="round"/>
+      <!-- G\xFCl\xFCmseyen havu\xE7 burun -->
+      <path d="M 118 124 C 118 104 142 94 166 102 L 284 126 C 296 129 296 141 284 144 L 166 164 C 142 172 118 160 118 140 Z" fill="#F2944B" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 178 112 Q 174 134 178 154 M 214 118 Q 210 134 214 149 M 248 124 Q 246 134 248 144" fill="none" stroke="${C}" stroke-width="3.2" stroke-linecap="round" opacity="0.6"/>
+      <path d="M 122 124 C 102 114 96 100 108 94 C 116 90 124 106 126 116 C 110 106 94 114 98 126 C 102 134 116 132 122 130" fill="#7DB57E" stroke="${C}" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="148" cy="126" r="4" fill="${C}"/>
+      <circle cx="164" cy="128" r="4" fill="${C}"/>
+      <path d="M 148 140 Q 156 148 164 140" fill="none" stroke="${C}" stroke-width="3" stroke-linecap="round"/>
+    `:partId==="cozy_beanie"?art=`
+      <ellipse cx="200" cy="326" rx="115" ry="20" fill="#DDEAF4" opacity="0.7"/>
+      <circle cx="200" cy="96" r="30" fill="#FFF8EE" stroke="${C}" stroke-width="5"/>
+      <path d="M 184 86 Q 198 78 214 88 M 182 104 Q 200 112 218 102" fill="none" stroke="#C5D5E4" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M 94 252 C 94 146 144 110 200 110 C 256 110 306 146 306 252 Z" fill="#6FA9DC" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 110 198 Q 140 180 170 198 T 230 198 T 290 198" fill="none" stroke="#FFF8EE" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="140" cy="158" r="7" fill="#F8D16C"/>
+      <circle cx="200" cy="146" r="8" fill="#F8D16C"/>
+      <circle cx="260" cy="158" r="7" fill="#F8D16C"/>
+      <rect x="78" y="236" width="244" height="58" rx="26" fill="#E9F2FA" stroke="${C}" stroke-width="5"/>
+      <path d="M 118 242 L 118 288 M 158 242 L 158 288 M 200 242 L 200 288 M 242 242 L 242 288 M 282 242 L 282 288" stroke="#9BBCD9" stroke-width="4.5" stroke-linecap="round"/>
+    `:partId==="star_tophat"?art=`
+      <ellipse cx="200" cy="322" rx="128" ry="20" fill="#DDEAF4" opacity="0.7"/>
+      <path d="M 118 264 L 132 102 C 134 86 266 86 268 102 L 282 264 Z" fill="#59688A" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 121 224 L 279 224 L 282 262 L 118 262 Z" fill="#E86F5C" stroke="${C}" stroke-width="4.5"/>
+      <ellipse cx="200" cy="272" rx="134" ry="28" fill="#4B5978" stroke="${C}" stroke-width="5"/>
+      <ellipse cx="200" cy="264" rx="84" ry="12" fill="#59688A"/>
+      <path d="M 200 132 L 210 154 L 234 157 L 216 173 L 221 196 L 200 184 L 179 196 L 184 173 L 166 157 L 190 154 Z" fill="#F7CE68" stroke="${C}" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="152" cy="134" r="6" fill="#FFF4C2"/>
+      <circle cx="248" cy="144" r="5" fill="#FFF4C2"/>
+    `:partId==="twig_mittens"?art=`
+      <ellipse cx="200" cy="330" rx="115" ry="20" fill="#DDEAF4" opacity="0.7"/>
+      <!-- Sol dal kol & turuncu eldiven -->
+      <path d="M 62 244 L 154 202" stroke="#8A6146" stroke-width="14" stroke-linecap="round"/>
+      <path d="M 62 244 L 154 202" stroke="${C}" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M 136 174 C 136 146 174 144 182 172 L 186 210 C 188 228 160 238 144 228 C 128 218 126 196 136 174 Z" fill="#E99B58" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 122 184 C 110 176 116 160 132 168 L 144 180" fill="#E99B58" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="132" y="214" width="54" height="22" rx="10" fill="#FFF6E8" stroke="${C}" stroke-width="4.5"/>
+      <!-- Sa\u011F dal kol & ye\u015Fil eldiven -->
+      <path d="M 338 244 L 246 202" stroke="#8A6146" stroke-width="14" stroke-linecap="round"/>
+      <path d="M 264 174 C 264 146 226 144 218 172 L 214 210 C 212 228 240 238 256 228 C 272 218 274 196 264 174 Z" fill="#7AB88A" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 278 184 C 290 176 284 160 268 168 L 256 180" fill="#7AB88A" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="214" y="214" width="54" height="22" rx="10" fill="#FFF6E8" stroke="${C}" stroke-width="4.5"/>
+      <!-- Minik kar tanesi s\xFCs\xFC -->
+      <circle cx="158" cy="186" r="6" fill="#FFF8EE"/>
+      <circle cx="242" cy="186" r="6" fill="#FFF8EE"/>
+    `:partId==="heart_sweater"?art=`
+      <ellipse cx="200" cy="332" rx="115" ry="20" fill="#DDEAF4" opacity="0.7"/>
+      <path d="M 134 114 L 266 114 L 322 178 L 290 210 L 266 186 L 266 300 C 266 312 134 312 134 300 L 134 186 L 110 210 L 78 178 Z" fill="#E48BA4" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="148" y="102" width="104" height="28" rx="14" fill="#FFF5E8" stroke="${C}" stroke-width="4.5"/>
+      <rect x="134" y="280" width="132" height="26" rx="10" fill="#FFF5E8" stroke="${C}" stroke-width="4.5"/>
+      <!-- B\xFCy\xFCk pastel krem kalp -->
+      <path d="M 200 248 C 166 224 154 202 162 184 C 170 168 190 170 200 184 C 210 170 230 168 238 184 C 246 202 234 224 200 248 Z" fill="#FFF5E8" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <circle cx="164" cy="152" r="5" fill="#F8D16C"/>
+      <circle cx="236" cy="152" r="5" fill="#F8D16C"/>
+    `:art=`
+      <ellipse cx="200" cy="334" rx="115" ry="20" fill="#DDEAF4" opacity="0.7"/>
+      <!-- 3 Alt\u0131n Y\u0131ld\u0131z D\xFC\u011Fme -->
+      <g>
+        <path d="M 134 110 L 144 132 L 168 135 L 150 151 L 155 174 L 134 162 L 113 174 L 118 151 L 100 135 L 124 132 Z" fill="#F5C451" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M 134 190 L 144 212 L 168 215 L 150 231 L 155 254 L 134 242 L 113 254 L 118 231 L 100 215 L 124 212 Z" fill="#F5C451" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+        <circle cx="134" cy="144" r="3" fill="${C}"/>
+        <circle cx="134" cy="224" r="3" fill="${C}"/>
+      </g>
+      <!-- S\u0131cac\u0131k K\u0131\u015F Feneri -->
+      <path d="M 232 128 C 232 102 288 102 288 128" fill="none" stroke="${C}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 218 152 L 302 152 L 288 128 L 232 128 Z" fill="#59688A" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="224" y="152" width="72" height="106" rx="14" fill="#FFF0B8" stroke="${C}" stroke-width="5"/>
+      <ellipse cx="260" cy="204" rx="22" ry="30" fill="#FAD266" opacity="0.85"/>
+      <path d="M 260 182 C 270 198 270 214 260 222 C 250 214 250 198 260 182 Z" fill="#F2944B" stroke="${C}" stroke-width="3.5"/>
+      <rect x="216" y="258" width="88" height="22" rx="10" fill="#59688A" stroke="${C}" stroke-width="5"/>
+    `,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="${partId}">
+    <defs>${paperFilter(id)}</defs>
+    <g filter="url(#${id}_paper)">${art}</g>
+  </svg>`}function renderWinterFriendSvg(friendId,uid="p31_wf"){const id=`${uid}_${friendId}`;let art="";return friendId==="baby_penguin"?art=`
+      <ellipse cx="200" cy="340" rx="95" ry="18" fill="#D5E6F3" opacity="0.8"/>
+      <!-- Ayaklar -->
+      <ellipse cx="166" cy="328" rx="26" ry="14" fill="#F2A44F" stroke="${C}" stroke-width="5"/>
+      <ellipse cx="234" cy="328" rx="26" ry="14" fill="#F2A44F" stroke="${C}" stroke-width="5"/>
+      <!-- Kanatlar -->
+      <path d="M 118 202 C 80 214 78 266 112 276 C 126 280 132 252 132 224 Z" fill="#5B7DA6" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 282 202 C 320 214 322 266 288 276 C 274 280 268 252 268 224 Z" fill="#5B7DA6" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <!-- G\xF6vde -->
+      <path d="M 118 238 C 118 136 146 92 200 92 C 254 92 282 136 282 238 C 282 308 252 330 200 330 C 148 330 118 308 118 238 Z" fill="#5B7DA6" stroke="${C}" stroke-width="5"/>
+      <!-- Krem g\xF6bek -->
+      <path d="M 142 238 C 142 184 166 154 200 154 C 234 154 258 184 258 238 C 258 292 234 316 200 316 C 166 316 142 292 142 238 Z" fill="#FFFDF7" stroke="${C}" stroke-width="4"/>
+      <!-- K\u0131rm\u0131z\u0131 atk\u0131 -->
+      <path d="M 134 188 Q 200 208 266 188 L 262 212 Q 200 232 138 212 Z" fill="#E86F5C" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M 224 208 L 248 208 L 256 254 L 230 250 Z" fill="#D95B4A" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Y\xFCz & Gaga -->
+      <circle cx="174" cy="144" r="6" fill="${C}"/>
+      <circle cx="176" cy="142" r="2.2" fill="#FFFDF8"/>
+      <circle cx="226" cy="144" r="6" fill="${C}"/>
+      <circle cx="228" cy="142" r="2.2" fill="#FFFDF8"/>
+      <ellipse cx="156" cy="158" rx="9" ry="5" fill="#F4A5AE" opacity="0.6"/>
+      <ellipse cx="244" cy="158" rx="9" ry="5" fill="#F4A5AE" opacity="0.6"/>
+      <path d="M 186 156 Q 200 148 214 156 Q 200 176 186 156 Z" fill="#F2A44F" stroke="${C}" stroke-width="4" stroke-linejoin="round"/>
+    `:friendId==="snowy_owl"?art=`
+      <ellipse cx="200" cy="340" rx="95" ry="18" fill="#D5E6F3" opacity="0.8"/>
+      <!-- Dal -->
+      <path d="M 88 318 Q 200 304 312 320" fill="none" stroke="#8C6449" stroke-width="14" stroke-linecap="round"/>
+      <path d="M 88 318 Q 200 304 312 320" fill="none" stroke="${C}" stroke-width="4" stroke-linecap="round"/>
+      <!-- G\xF6vde -->
+      <path d="M 116 214 C 116 122 150 90 200 90 C 250 90 284 122 284 214 C 284 282 250 314 200 314 C 150 314 116 282 116 214 Z" fill="#F5F8FC" stroke="${C}" stroke-width="5"/>
+      <!-- Kulak t\xFCyleri -->
+      <path d="M 136 118 L 122 84 L 164 102 Z" fill="#E3EDF6" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M 264 118 L 278 84 L 236 102 Z" fill="#E3EDF6" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Kanatlar & benekler -->
+      <path d="M 116 206 C 96 226 98 268 130 280 C 138 258 136 226 116 206 Z" fill="#DCE8F4" stroke="${C}" stroke-width="4.5"/>
+      <path d="M 284 206 C 304 226 302 268 270 280 C 262 258 264 226 284 206 Z" fill="#DCE8F4" stroke="${C}" stroke-width="4.5"/>
+      <path d="M 164 236 Q 174 246 184 236 M 216 236 Q 226 246 236 236 M 188 264 Q 200 274 212 264" fill="none" stroke="#9DB4CA" stroke-width="4" stroke-linecap="round"/>
+      <!-- G\xF6z halkalar\u0131 -->
+      <circle cx="172" cy="156" r="24" fill="#FFFDF8" stroke="${C}" stroke-width="4"/>
+      <circle cx="228" cy="156" r="24" fill="#FFFDF8" stroke="${C}" stroke-width="4"/>
+      <circle cx="174" cy="156" r="8" fill="${C}"/>
+      <circle cx="177" cy="153" r="3" fill="#FFFDF8"/>
+      <circle cx="226" cy="156" r="8" fill="${C}"/>
+      <circle cx="229" cy="153" r="3" fill="#FFFDF8"/>
+      <path d="M 192 168 L 208 168 L 200 184 Z" fill="#F2B450" stroke="${C}" stroke-width="4" stroke-linejoin="round"/>
+      <!-- Pen\xE7eler -->
+      <path d="M 176 308 L 170 322 M 184 310 L 184 324 M 216 310 L 216 324 M 224 308 L 230 322" stroke="#E8A14B" stroke-width="6" stroke-linecap="round"/>
+    `:friendId==="red_sled"?art=`
+      <ellipse cx="200" cy="316" rx="142" ry="20" fill="#D5E6F3" opacity="0.8"/>
+      <!-- K\u0131zak ayaklar\u0131 -->
+      <path d="M 74 246 C 54 246 48 278 72 292 L 328 292 C 344 292 346 276 332 274" fill="none" stroke="#B6C6D6" stroke-width="11" stroke-linecap="round"/>
+      <path d="M 74 246 C 54 246 48 278 72 292 L 328 292 C 344 292 346 276 332 274" fill="none" stroke="${C}" stroke-width="4" stroke-linecap="round"/>
+      <!-- Destekler -->
+      <path d="M 122 246 L 122 288 M 200 246 L 200 288 M 280 246 L 280 288" stroke="${C}" stroke-width="7" stroke-linecap="round"/>
+      <!-- K\u0131rm\u0131z\u0131 g\xF6vde -->
+      <path d="M 88 214 L 314 214 C 330 214 334 246 314 246 L 88 246 C 72 246 72 214 88 214 Z" fill="#E06B5E" stroke="${C}" stroke-width="5"/>
+      <path d="M 244 214 C 244 164 294 146 318 164 L 306 214 Z" fill="#F2944B" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Alt\u0131n y\u0131ld\u0131z & \u015Ferit -->
+      <line x1="102" y1="230" x2="296" y2="230" stroke="#F8D16C" stroke-width="5" stroke-linecap="round"/>
+      <!-- \xC7ekme ipi -->
+      <path d="M 64 246 Q 94 192 128 214" fill="none" stroke="#C89B62" stroke-width="4.5" stroke-linecap="round"/>
+    `:friendId==="hot_cocoa"?art=`
+      <ellipse cx="200" cy="336" rx="108" ry="18" fill="#D5E6F3" opacity="0.8"/>
+      <!-- Buhar -->
+      <path d="M 164 114 Q 152 94 166 78 T 164 50" fill="none" stroke="#A6C4DC" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 204 106 Q 192 86 206 70 T 204 42" fill="none" stroke="#A6C4DC" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 244 116 Q 232 98 246 82" fill="none" stroke="#A6C4DC" stroke-width="5" stroke-linecap="round"/>
+      <!-- Kulp -->
+      <path d="M 278 184 C 332 184 332 276 278 276" fill="none" stroke="#E86F5C" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 278 184 C 332 184 332 276 278 276" fill="none" stroke="${C}" stroke-width="5" stroke-linecap="round"/>
+      <!-- Kupa -->
+      <path d="M 114 164 L 286 164 L 274 304 C 272 322 128 322 126 304 Z" fill="#E86F5C" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Kakao & Mar\u015Fmelovlar -->
+      <ellipse cx="200" cy="164" rx="86" ry="22" fill="#8D5A3C" stroke="${C}" stroke-width="5"/>
+      <rect x="150" y="140" width="28" height="24" rx="9" fill="#FFFDF8" stroke="${C}" stroke-width="4"/>
+      <rect x="188" y="132" width="30" height="26" rx="9" fill="#FFF2F6" stroke="${C}" stroke-width="4"/>
+      <rect x="226" y="142" width="26" height="22" rx="8" fill="#FFFDF8" stroke="${C}" stroke-width="4"/>
+      <!-- Kupa \xFCst\xFC g\xFClen y\xFCz -->
+      ${softFace(200,246,5,18)}
+    `:friendId==="snow_globe"?art=`
+      <ellipse cx="200" cy="346" rx="112" ry="18" fill="#D5E6F3" opacity="0.8"/>
+      <!-- K\xFCre cam\u0131 -->
+      <circle cx="200" cy="184" r="114" fill="#D9F0FC" stroke="${C}" stroke-width="5"/>
+      <!-- \u0130\xE7indeki \xE7am & kar tepesi -->
+      <path d="M 102 238 Q 200 206 298 238 C 276 278 240 294 200 294 C 160 294 124 278 102 238 Z" fill="#FFFDF8" stroke="${C}" stroke-width="4"/>
+      <path d="M 200 112 L 240 168 L 222 168 L 252 214 L 148 214 L 178 168 L 160 168 Z" fill="#6AA87B" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect x="190" y="214" width="20" height="22" rx="4" fill="#8C6143" stroke="${C}" stroke-width="4"/>
+      <circle cx="200" cy="108" r="9" fill="#F7CE68" stroke="${C}" stroke-width="3.5"/>
+      <!-- U\xE7u\u015Fan kar taneleri -->
+      <circle cx="140" cy="144" r="6" fill="#FFFDF8"/>
+      <circle cx="256" cy="140" r="7" fill="#FFFDF8"/>
+      <circle cx="126" cy="192" r="5" fill="#FFFDF8"/>
+      <circle cx="268" cy="186" r="6" fill="#FFFDF8"/>
+      <circle cx="168" cy="116" r="5" fill="#FFFDF8"/>
+      <path d="M 122 132 A 86 86 0 0 1 166 98" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.7"/>
+      <!-- Ah\u015Fap taban -->
+      <path d="M 116 280 L 284 280 L 298 332 C 298 340 102 340 102 332 Z" fill="#B67C52" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="156" y="298" width="88" height="20" rx="8" fill="#F7CE68" stroke="${C}" stroke-width="3.5"/>
+    `:art=`
+      <ellipse cx="200" cy="340" rx="120" ry="18" fill="#D5E6F3" opacity="0.8"/>
+      <!-- B\u0131\xE7ak -->
+      <path d="M 96 312 L 294 312 C 314 312 324 294 314 282" fill="none" stroke="#B6C8D8" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 96 312 L 294 312 C 314 312 324 294 314 282" fill="none" stroke="${C}" stroke-width="4" stroke-linecap="round"/>
+      <line x1="138" y1="274" x2="138" y2="310" stroke="${C}" stroke-width="7" stroke-linecap="round"/>
+      <line x1="252" y1="274" x2="252" y2="310" stroke="${C}" stroke-width="7" stroke-linecap="round"/>
+      <!-- Paten botu -->
+      <path d="M 112 114 L 194 114 L 204 202 C 234 202 292 214 294 252 C 296 270 282 278 260 278 L 116 278 C 102 278 98 264 102 246 Z" fill="#86BFE0" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Beyaz k\xFCrk yaka -->
+      <rect x="102" y="96" width="102" height="30" rx="14" fill="#FFFDF8" stroke="${C}" stroke-width="4.5"/>
+      <!-- Ba\u011Fc\u0131klar & pembe kurdele -->
+      <path d="M 190 144 L 210 144 M 194 166 L 214 166 M 198 188 L 218 188" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 206 138 C 228 120 248 134 224 150 C 246 154 236 174 208 152 Z" fill="#F094AA" stroke="${C}" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="152" cy="236" r="12" fill="#FFFDF8" opacity="0.65"/>
+    `,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="${friendId}">
+    <defs>${paperFilter(id)}</defs>
+    <g filter="url(#${id}_paper)">${art}</g>
+  </svg>`}function renderWinterTreatSvg(treatId,uid="p31_wt"){const id=`${uid}_${treatId}`,art=treatId==="crystal_snowflake"?`
+      <circle cx="200" cy="200" r="134" fill="#E6F4FC" opacity="0.65"/>
+      <g stroke="${C}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 200 72 L 200 328 M 88 136 L 312 264 M 312 136 L 88 264" stroke="#7CC0E6" stroke-width="14"/>
+        <path d="M 200 72 L 200 328 M 88 136 L 312 264 M 312 136 L 88 264" stroke="${C}" stroke-width="4"/>
+        <path d="M 176 108 L 200 132 L 224 108 M 176 292 L 200 268 L 224 292" fill="none" stroke="#7CC0E6" stroke-width="10"/>
+        <path d="M 176 108 L 200 132 L 224 108 M 176 292 L 200 268 L 224 292" fill="none" stroke="${C}" stroke-width="3.5"/>
+      </g>
+      <circle cx="200" cy="200" r="44" fill="#FFFDF8" stroke="${C}" stroke-width="5"/>
+      ${softFace(200,202,4.2,13)}
+    `:`
+      <ellipse cx="200" cy="328" rx="112" ry="18" fill="#EADCCF" opacity="0.75"/>
+      <path d="M 200 76 L 236 150 L 318 162 L 258 218 L 272 298 L 200 260 L 128 298 L 142 218 L 82 162 L 164 150 Z" fill="#D89A5B" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 200 98 L 228 156 L 292 166 L 244 210 L 256 274 L 200 244 L 144 274 L 156 210 L 108 166 L 172 156 Z" fill="none" stroke="#FFF7EB" stroke-width="6" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle cx="200" cy="136" r="6" fill="#E86F5C"/>
+      <circle cx="146" cy="182" r="6" fill="#7AB88A"/>
+      <circle cx="254" cy="182" r="6" fill="#6FA9DC"/>
+      ${softFace(200,206,4.5,14)}
+    `;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="${treatId}">
+    <defs>${paperFilter(id)}</defs>
+    <g filter="url(#${id}_paper)">${art}</g>
+  </svg>`}function renderWinterSceneSvg(sceneId,uid="p31_sc"){const id=`${uid}_${sceneId}`;return sceneId==="snowy_cabin_meadow"?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="S\u0131cac\u0131k Kul\xFCbe ve Kar \xC7ay\u0131r\u0131">
+      <defs>
+        ${paperFilter(id)}
+        <linearGradient id="${id}_sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#CBE4F7"/>
+          <stop offset="65%" stop-color="#EBF5FC"/>
+          <stop offset="100%" stop-color="#FFF7EA"/>
+        </linearGradient>
+      </defs>
+      <g filter="url(#${id}_paper)">
+        <rect width="1280" height="720" fill="url(#${id}_sky)"/>
+        <!-- Yumu\u015Fak k\u0131\u015F g\xFCne\u015Fi -->
+        <circle cx="206" cy="136" r="56" fill="#FCE29C" stroke="${C}" stroke-width="4"/>
+        <!-- Uzak karl\u0131 tepeler -->
+        <path d="M 0 440 Q 260 310 560 410 T 1280 390 L 1280 720 L 0 720 Z" fill="#DFEEF8" stroke="${C}" stroke-width="4"/>
+        <path d="M 0 510 Q 340 430 720 500 T 1280 480 L 1280 720 L 0 720 Z" fill="#F9FCFF" stroke="${C}" stroke-width="4.5"/>
+        <!-- \xC7am a\u011Fa\xE7lar\u0131 -->
+        <g stroke="${C}" stroke-width="4.5" stroke-linejoin="round">
+          <path d="M 164 260 L 228 380 L 198 380 L 246 468 L 82 468 L 130 380 L 100 380 Z" fill="#6CA57D"/>
+          <path d="M 164 260 L 196 318 Q 164 334 132 318 Z" fill="#FFFDF8"/>
+          <path d="M 1110 270 L 1168 386 L 1142 386 L 1184 468 L 1036 468 L 1078 386 L 1052 386 Z" fill="#6CA57D"/>
+          <path d="M 1110 270 L 1138 326 Q 1110 340 1082 326 Z" fill="#FFFDF8"/>
+        </g>
+        <!-- S\u0131cac\u0131k ah\u015Fap kul\xFCbe -->
+        <rect x="780" y="348" width="220" height="156" rx="12" fill="#C98E63" stroke="${C}" stroke-width="5"/>
+        <rect x="936" y="254" width="34" height="72" rx="6" fill="#B56553" stroke="${C}" stroke-width="4.5"/>
+        <!-- Kalp duman -->
+        <circle cx="956" cy="222" r="16" fill="#FFFDF8" opacity="0.85"/>
+        <circle cx="976" cy="192" r="22" fill="#FFFDF8" opacity="0.75"/>
+        <path d="M 746 364 L 890 256 L 1034 364 Z" fill="#E86F5C" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M 754 364 Q 890 276 1026 364" fill="none" stroke="#FFFDF8" stroke-width="14" stroke-linecap="round"/>
+        <!-- I\u015F\u0131kl\u0131 pencere & kap\u0131 -->
+        <rect x="810" y="388" width="64" height="58" rx="10" fill="#FFE69A" stroke="${C}" stroke-width="4.5"/>
+        <line x1="842" y1="388" x2="842" y2="446" stroke="${C}" stroke-width="3.5"/>
+        <line x1="810" y1="417" x2="874" y2="417" stroke="${C}" stroke-width="3.5"/>
+        <path d="M 902 504 L 902 406 C 902 386 966 386 966 406 L 966 504 Z" fill="#8C593B" stroke="${C}" stroke-width="4.5"/>
+        <circle cx="950" cy="456" r="5" fill="#F8D16C"/>
+        <!-- Kardan adam sahne yuvas\u0131 -->
+        <ellipse cx="480" cy="596" rx="150" ry="30" fill="#E3F0FA" stroke="${C}" stroke-width="3.5" stroke-dasharray="10 10"/>
+        <!-- U\xE7u\u015Fan kar taneleri -->
+        <circle cx="340" cy="160" r="7" fill="#FFFDF8"/>
+        <circle cx="540" cy="120" r="6" fill="#FFFDF8"/>
+        <circle cx="690" cy="200" r="8" fill="#FFFDF8"/>
+        <circle cx="1040" cy="148" r="7" fill="#FFFDF8"/>
+        <circle cx="430" cy="250" r="5" fill="#FFFDF8"/>
+      </g>
+    </svg>`:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Kuzey I\u015F\u0131klar\u0131 Buz Pisti">
+    <defs>
+      ${paperFilter(id)}
+      <linearGradient id="${id}_night" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#2D3D63"/>
+        <stop offset="55%" stop-color="#4A6491"/>
+        <stop offset="100%" stop-color="#87AED0"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${id}_paper)">
+      <rect width="1280" height="720" fill="url(#${id}_night)"/>
+      <!-- Pastel Kuzey I\u015F\u0131klar\u0131 kurdeleleri -->
+      <path d="M 0 190 Q 260 90 540 170 T 1280 120 L 1280 230 Q 940 270 620 220 T 0 260 Z" fill="#8CE2C4" opacity="0.34"/>
+      <path d="M 80 140 Q 420 50 760 150 T 1280 90 L 1280 180 Q 860 220 500 170 T 80 210 Z" fill="#C9A8F0" opacity="0.28"/>
+      <!-- Y\u0131ld\u0131zlar & Hilal -->
+      <path d="M 1060 96 A 42 42 0 1 0 1114 148 A 34 34 0 1 1 1060 96 Z" fill="#FCE7A2" stroke="${C}" stroke-width="3.5"/>
+      <circle cx="210" cy="96" r="5" fill="#FFF8D8"/>
+      <circle cx="380" cy="74" r="4" fill="#FFF8D8"/>
+      <circle cx="660" cy="88" r="5" fill="#FFF8D8"/>
+      <circle cx="880" cy="110" r="4" fill="#FFF8D8"/>
+      <!-- Karl\u0131 k\u0131y\u0131lar & parlayan buz pisti -->
+      <path d="M 0 430 Q 320 370 640 420 T 1280 400 L 1280 720 L 0 720 Z" fill="#E9F4FC" stroke="${C}" stroke-width="4.5"/>
+      <ellipse cx="640" cy="566" rx="460" ry="110" fill="#BDE3F7" stroke="${C}" stroke-width="5"/>
+      <ellipse cx="640" cy="558" rx="390" ry="82" fill="#D7F0FC" opacity="0.8"/>
+      <!-- S\u0131cak \u0131\u015F\u0131k dizisi direkleri -->
+      <line x1="164" y1="340" x2="164" y2="510" stroke="${C}" stroke-width="7" stroke-linecap="round"/>
+      <line x1="1116" y1="340" x2="1116" y2="510" stroke="${C}" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 164 356 Q 640 426 1116 356" fill="none" stroke="${C}" stroke-width="3.5"/>
+      <circle cx="310" cy="382" r="10" fill="#FCE29C" stroke="${C}" stroke-width="3"/>
+      <circle cx="480" cy="396" r="10" fill="#F4A5AE" stroke="${C}" stroke-width="3"/>
+      <circle cx="640" cy="402" r="10" fill="#FCE29C" stroke="${C}" stroke-width="3"/>
+      <circle cx="800" cy="396" r="10" fill="#8CE2C4" stroke="${C}" stroke-width="3"/>
+      <circle cx="970" cy="382" r="10" fill="#FCE29C" stroke="${C}" stroke-width="3"/>
+    </g>
+  </svg>`}typeof window<"u"&&(window.BDS_WINTER_PACK31={SNOWMAN_PARTS_6,WINTER_FRIENDS_6,WINTER_TREATS_2,WINTER_SCENES_2,playWinterBellCue,renderSnowmanPartSvg,renderWinterFriendSvg,renderWinterTreatSvg,renderWinterSceneSvg})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},C="#3D322C";function paperFilter(uid){return`<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter>`}function happyEyes(cx,cy,sep=14){return`
+    <circle cx="${cx-sep}" cy="${cy}" r="5" fill="${C}"/>
+    <circle cx="${cx-sep+1.6}" cy="${cy-1.6}" r="1.8" fill="#FFFDF8"/>
+    <circle cx="${cx+sep}" cy="${cy}" r="5" fill="${C}"/>
+    <circle cx="${cx+sep+1.6}" cy="${cy-1.6}" r="1.8" fill="#FFFDF8"/>
+    <ellipse cx="${cx-sep-8}" cy="${cy+9}" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+    <ellipse cx="${cx+sep+8}" cy="${cy+9}" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+    <path d="M ${cx-8} ${cy+10} Q ${cx} ${cy+19} ${cx+8} ${cy+10}" fill="none" stroke="${C}" stroke-width="3.2" stroke-linecap="round"/>
+  `}const MEADOW_BUGS_6=[{id:"ladybug",tr:"Benekli U\u011Fur B\xF6ce\u011Fi",en:"Spotted Ladybug",factTr:"K\u0131rm\u0131z\u0131 kanatlar\u0131mda beneklerimi sayabilir misin?",accent:"#E46A5D",noteFreq:523.25},{id:"honeybee",tr:"\xC7izgili Bal Ar\u0131s\u0131",en:"Friendly Honeybee",factTr:"V\u0131zzz! \xC7i\xE7eklerden \xE7i\xE7eklere tatl\u0131 nektar ta\u015F\u0131yorum!",accent:"#F5C451",noteFreq:587.33},{id:"monarch_butterfly",tr:"Renkli Kral Kelebek",en:"Garden Butterfly",factTr:"Kanatlar\u0131m\u0131 \xE7\u0131rp\u0131nca \xE7ay\u0131rda renkler u\xE7u\u015Fur!",accent:"#F19B55",noteFreq:659.25},{id:"grasshopper",tr:"Z\u0131playan \xC7ekirge",en:"Bouncy Grasshopper",factTr:"Hop hop! Uzun bacaklar\u0131mla yapraktan yapra\u011Fa z\u0131plar\u0131m!",accent:"#78B979",noteFreq:698.46},{id:"spiral_snail",tr:"Spiralli Salyangoz",en:"Spiral Snail",factTr:"Evimi s\u0131rt\u0131mda ta\u015F\u0131r\u0131m, hi\xE7 acelem yok!",accent:"#C9966B",noteFreq:783.99},{id:"glow_firefly",tr:"Alt\u0131n Ate\u015Fb\xF6ce\u011Fi",en:"Golden Firefly",factTr:"Ak\u015Fam olunca minik fenerimle yolu ayd\u0131nlat\u0131r\u0131m!",accent:"#F7D76E",noteFreq:880}],GARDEN_FINDS_6=[{id:"smiling_daisy",tr:"G\xFCl\xFCmseyen Papatya",en:"Smiling Daisy",cheerTr:"Bembeyaz yapraklar\u0131m g\xFCne\u015Fe g\xFCl\xFCms\xFCyor!",accent:"#F7CE68"},{id:"spring_tulip",tr:"Pembe Bahar Lalesi",en:"Spring Tulip",cheerTr:"Lale kadehi kelebekler i\xE7in yumu\u015Fak bir durak!",accent:"#EC8BA4"},{id:"leaf_umbrella",tr:"Dev Yaprak \u015Eemsiyesi",en:"Leaf Umbrella",cheerTr:"Ya\u011Fmur damlalar\u0131nda u\u011Fur b\xF6ce\u011Finin \u015Femsiyesi!",accent:"#6DB378"},{id:"golden_honeycomb",tr:"Alt\u0131n Bal Pete\u011Fi",en:"Golden Honeycomb",cheerTr:"Alt\u0131gen odac\u0131klarda mis gibi \xE7i\xE7ek bal\u0131 var!",accent:"#F0B64C"},{id:"mushroom_house",tr:"Benekli Mantar Ev",en:"Spotted Mushroom House",cheerTr:"Minik \xE7ay\u0131r dostlar\u0131n\u0131n s\u0131cac\u0131k oyun evi!",accent:"#E27467"},{id:"morning_dewdrop",tr:"Parlak \xC7i\u011F Damlas\u0131",en:"Morning Dewdrop",cheerTr:"Sabah g\xFCne\u015Finde ayna gibi parlayan su damlas\u0131!",accent:"#78BEE0"}],GARDEN_TOOLS_2=[{id:"observation_jar",tr:"G\xF6zlemle & B\u0131rak Kavanozu",en:"Look & Release Jar",cheerTr:"B\xF6cek dostumuza yak\u0131ndan bak\u0131p tekrar \xE7ay\u0131ra b\u0131rak\u0131yoruz!",accent:"#82C0DD"},{id:"flower_basket",tr:"Kelebek \xC7i\xE7ek Sepeti",en:"Butterfly Flower Basket",cheerTr:"\xC7i\xE7ek kokusu kelebek dostlar\u0131m\u0131z\u0131 hemen \xE7a\u011F\u0131r\u0131r!",accent:"#D29B67"}],MEADOW_SCENES_2=[{id:"butterfly_flower_meadow",tr:"G\xFCne\u015Fli Kelebek \xC7ay\u0131r\u0131",en:"Sunny Butterfly Meadow",mood:"day",descTr:"Papatyalar ve laleler aras\u0131nda minik b\xF6cek dostlar\u0131yla ke\u015Fif zaman\u0131."},{id:"firefly_clover_twilight",tr:"Ate\u015Fb\xF6ce\u011Fi Yonca Ak\u015Fam\u0131",en:"Firefly Clover Twilight",mood:"twilight",descTr:"Ak\u015Fam r\xFCzg\xE2r\u0131nda alt\u0131n fenerli ate\u015Fb\xF6cekleri yoncalar\u0131n \xFCst\xFCnde s\xFCz\xFCl\xFCyor."}];function playMeadowFlutterCue(freq=659.25){if(typeof window>"u")return;const AudioCtx=__bdsSes();if(AudioCtx)try{const ctx=new AudioCtx,now=ctx.currentTime;[freq,freq*1.25,freq*1.5].forEach((f,idx)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.setValueAtTime(f,now+idx*.055),gain.gain.setValueAtTime(.001,now+idx*.055),gain.gain.exponentialRampToValueAtTime(.08,now+idx*.055+.02),gain.gain.exponentialRampToValueAtTime(1e-4,now+idx*.055+.34),osc.connect(gain),gain.connect(ctx.destination),osc.start(now+idx*.055),osc.stop(now+idx*.055+.36)})}catch{}}function renderMeadowBugSvg(bugId,uid="p32_mb"){const id=`${uid}_${bugId}`;let art="";return bugId==="ladybug"?art=`
+      <ellipse cx="200" cy="330" rx="110" ry="18" fill="#DDEBD6" opacity="0.8"/>
+      <!-- Antenler -->
+      <path d="M 176 116 Q 158 84 140 94" fill="none" stroke="${C}" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="138" cy="94" r="6" fill="${C}"/>
+      <path d="M 224 116 Q 242 84 260 94" fill="none" stroke="${C}" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="262" cy="94" r="6" fill="${C}"/>
+      <!-- Ayaklar -->
+      <path d="M 114 206 L 86 196 M 106 244 L 80 250 M 120 282 L 96 298" stroke="${C}" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 286 206 L 314 196 M 294 244 L 320 250 M 280 282 L 304 298" stroke="${C}" stroke-width="6" stroke-linecap="round"/>
+      <!-- K\u0131rm\u0131z\u0131 kabuk -->
+      <ellipse cx="200" cy="236" rx="94" ry="84" fill="#E46A5D" stroke="${C}" stroke-width="5"/>
+      <line x1="200" y1="158" x2="200" y2="318" stroke="${C}" stroke-width="5"/>
+      <!-- Benekler -->
+      <circle cx="152" cy="214" r="14" fill="${C}"/>
+      <circle cx="164" cy="268" r="12" fill="${C}"/>
+      <circle cx="248" cy="214" r="14" fill="${C}"/>
+      <circle cx="236" cy="268" r="12" fill="${C}"/>
+      <!-- G\xFCl\xFCmseyen ba\u015F -->
+      <ellipse cx="200" cy="144" rx="58" ry="42" fill="#5A4C46" stroke="${C}" stroke-width="5"/>
+      <circle cx="182" cy="140" r="6" fill="#FFFDF8"/>
+      <circle cx="183" cy="140" r="3" fill="${C}"/>
+      <circle cx="218" cy="140" r="6" fill="#FFFDF8"/>
+      <circle cx="219" cy="140" r="3" fill="${C}"/>
+      <path d="M 188 156 Q 200 166 212 156" fill="none" stroke="#FFFDF8" stroke-width="3.5" stroke-linecap="round"/>
+    `:bugId==="honeybee"?art=`
+      <ellipse cx="200" cy="332" rx="98" ry="16" fill="#DDEBD6" opacity="0.75"/>
+      <!-- \u015Eeffaf kanatlar -->
+      <ellipse cx="164" cy="138" rx="44" ry="28" transform="rotate(-24 164 138)" fill="#E3F4FC" stroke="${C}" stroke-width="4.5"/>
+      <ellipse cx="236" cy="138" rx="44" ry="28" transform="rotate(24 236 138)" fill="#E3F4FC" stroke="${C}" stroke-width="4.5"/>
+      <!-- Antenler -->
+      <path d="M 116 172 Q 94 140 82 148" fill="none" stroke="${C}" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="80" cy="148" r="5" fill="${C}"/>
+      <path d="M 142 162 Q 130 130 116 134" fill="none" stroke="${C}" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="114" cy="134" r="5" fill="${C}"/>
+      <!-- Tombul sar\u0131 g\xF6vde -->
+      <ellipse cx="204" cy="224" rx="100" ry="70" fill="#F5C451" stroke="${C}" stroke-width="5"/>
+      <!-- \xC7izgiler -->
+      <path d="M 188 156 Q 178 224 188 292" fill="none" stroke="${C}" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 236 160 Q 226 224 236 288" fill="none" stroke="${C}" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 278 182 Q 272 224 278 266" fill="none" stroke="${C}" stroke-width="14" stroke-linecap="round"/>
+      <!-- G\xFCl\xFCmseyen y\xFCz -->
+      ${happyEyes(142,214,15)}
+    `:bugId==="monarch_butterfly"?art=`
+      <ellipse cx="200" cy="340" rx="108" ry="16" fill="#DDEBD6" opacity="0.75"/>
+      <!-- \xDCst kanatlar -->
+      <path d="M 190 198 C 142 96 66 98 68 166 C 70 212 132 230 188 222 Z" fill="#F19B55" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 210 198 C 258 96 334 98 332 166 C 330 212 268 230 212 222 Z" fill="#F19B55" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Alt kanatlar -->
+      <path d="M 190 226 C 122 224 88 278 124 306 C 156 328 188 286 194 248 Z" fill="#F6C465" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 210 226 C 278 224 312 278 276 306 C 244 328 212 286 206 248 Z" fill="#F6C465" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Kanat benekleri -->
+      <circle cx="116" cy="158" r="14" fill="#FFF7DF"/>
+      <circle cx="284" cy="158" r="14" fill="#FFF7DF"/>
+      <circle cx="144" cy="272" r="10" fill="#FFF7DF"/>
+      <circle cx="256" cy="272" r="10" fill="#FFF7DF"/>
+      <!-- Antenler -->
+      <path d="M 192 146 Q 174 108 156 114" fill="none" stroke="${C}" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="154" cy="114" r="5" fill="${C}"/>
+      <path d="M 208 146 Q 226 108 244 114" fill="none" stroke="${C}" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="246" cy="114" r="5" fill="${C}"/>
+      <!-- G\xF6vde & Ba\u015F -->
+      <rect x="184" y="168" width="32" height="122" rx="16" fill="#6F5B52" stroke="${C}" stroke-width="5"/>
+      <circle cx="200" cy="154" r="24" fill="#8C7468" stroke="${C}" stroke-width="5"/>
+      <circle cx="192" cy="152" r="4" fill="#FFFDF8"/>
+      <circle cx="208" cy="152" r="4" fill="#FFFDF8"/>
+      <path d="M 194 162 Q 200 168 206 162" fill="none" stroke="#FFFDF8" stroke-width="3" stroke-linecap="round"/>
+    `:bugId==="grasshopper"?art=`
+      <ellipse cx="200" cy="330" rx="120" ry="18" fill="#DDEBD6" opacity="0.8"/>
+      <!-- Z\u0131playan arka bacak -->
+      <path d="M 214 236 L 268 158 L 314 294 L 336 296" fill="none" stroke="#65A367" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 214 236 L 268 158 L 314 294 L 336 296" fill="none" stroke="${C}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- \xD6n bacaklar -->
+      <path d="M 142 258 L 128 302 M 182 262 L 180 302" stroke="${C}" stroke-width="6" stroke-linecap="round"/>
+      <!-- G\xF6vde -->
+      <ellipse cx="206" cy="236" rx="88" ry="42" transform="rotate(-10 206 236)" fill="#78B979" stroke="${C}" stroke-width="5"/>
+      <ellipse cx="222" cy="222" rx="56" ry="22" transform="rotate(-12 222 222)" fill="#9BD19A" stroke="${C}" stroke-width="4"/>
+      <!-- Ba\u015F & Antenler -->
+      <path d="M 118 164 Q 96 112 72 118" fill="none" stroke="${C}" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M 138 156 Q 130 108 108 106" fill="none" stroke="${C}" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="122" cy="202" r="46" fill="#88C789" stroke="${C}" stroke-width="5"/>
+      ${happyEyes(118,198,13)}
+    `:bugId==="spiral_snail"?art=`
+      <ellipse cx="200" cy="328" rx="126" ry="18" fill="#DDEBD6" opacity="0.8"/>
+      <!-- Yumu\u015Fak g\xF6vde -->
+      <path d="M 76 286 C 76 254 114 246 164 252 L 298 256 C 326 256 330 296 292 302 L 106 302 C 84 302 76 296 76 286 Z" fill="#F5D7A4" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Ba\u015F & G\xF6z saplar\u0131 -->
+      <path d="M 106 226 L 94 176 M 136 224 L 146 176" stroke="${C}" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="94" cy="172" r="14" fill="#FFFDF8" stroke="${C}" stroke-width="4.5"/>
+      <circle cx="96" cy="172" r="5" fill="${C}"/>
+      <circle cx="146" cy="172" r="14" fill="#FFFDF8" stroke="${C}" stroke-width="4.5"/>
+      <circle cx="144" cy="172" r="5" fill="${C}"/>
+      <circle cx="118" cy="252" r="36" fill="#F5D7A4" stroke="${C}" stroke-width="5"/>
+      <ellipse cx="96" cy="260" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+      <path d="M 104 264 Q 116 274 128 264" fill="none" stroke="${C}" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Spiral kabuk -->
+      <circle cx="228" cy="204" r="78" fill="#D29A6D" stroke="${C}" stroke-width="5"/>
+      <path d="M 228 144 A 60 60 0 1 1 174 224 A 40 40 0 1 1 242 232 A 22 22 0 1 1 214 198" fill="none" stroke="#FFF4DF" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 228 144 A 60 60 0 1 1 174 224 A 40 40 0 1 1 242 232 A 22 22 0 1 1 214 198" fill="none" stroke="${C}" stroke-width="3.5" stroke-linecap="round"/>
+    `:art=`
+      <!-- Alt\u0131n \u0131\u015F\u0131k halesi -->
+      <circle cx="256" cy="248" r="76" fill="#FCE588" opacity="0.45"/>
+      <circle cx="256" cy="248" r="50" fill="#FFF4B8" opacity="0.7"/>
+      <!-- Kanatlar -->
+      <ellipse cx="184" cy="144" rx="48" ry="26" transform="rotate(-24 184 144)" fill="#DCEEF9" stroke="${C}" stroke-width="4.5"/>
+      <ellipse cx="242" cy="152" rx="44" ry="24" transform="rotate(20 242 152)" fill="#DCEEF9" stroke="${C}" stroke-width="4.5"/>
+      <!-- G\xF6vde & Parlayan Fener kuyruk -->
+      <ellipse cx="212" cy="228" rx="84" ry="52" transform="rotate(14 212 228)" fill="#6C627A" stroke="${C}" stroke-width="5"/>
+      <path d="M 228 192 C 266 196 296 226 286 256 C 276 284 238 286 214 268 Z" fill="#FBE075" stroke="${C}" stroke-width="4.5"/>
+      <!-- Ba\u015F -->
+      <path d="M 116 172 Q 96 142 82 150 M 142 162 Q 130 132 116 138" fill="none" stroke="${C}" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="136" cy="206" r="42" fill="#827792" stroke="${C}" stroke-width="5"/>
+      <circle cx="122" cy="200" r="6" fill="#FFFDF8"/>
+      <circle cx="123" cy="200" r="3" fill="${C}"/>
+      <circle cx="148" cy="200" r="6" fill="#FFFDF8"/>
+      <circle cx="149" cy="200" r="3" fill="${C}"/>
+      <path d="M 126 218 Q 136 228 146 218" fill="none" stroke="#FFFDF8" stroke-width="3.5" stroke-linecap="round"/>
+    `,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="${bugId}">
+    <defs>${paperFilter(id)}</defs>
+    <g filter="url(#${id}_paper)">${art}</g>
+  </svg>`}function renderGardenFindSvg(findId,uid="p32_gf"){const id=`${uid}_${findId}`;let art="";if(findId==="smiling_daisy"){const petals=Array.from({length:10},(_,idx)=>`<ellipse cx="200" cy="108" rx="22" ry="44" transform="rotate(${idx*36} 200 180)" fill="#FFFDF8" stroke="${C}" stroke-width="4.5"/>`).join("");art=`
+      <path d="M 200 220 Q 196 286 202 338" fill="none" stroke="#6DB378" stroke-width="12" stroke-linecap="round"/>
+      <path d="M 200 296 C 154 274 142 308 176 320 Z" fill="#7CC087" stroke="${C}" stroke-width="4"/>
+      <path d="M 202 284 C 248 262 260 296 226 308 Z" fill="#7CC087" stroke="${C}" stroke-width="4"/>
+      ${petals}
+      <circle cx="200" cy="180" r="46" fill="#F7CE68" stroke="${C}" stroke-width="5"/>
+      ${happyEyes(200,174,14)}
+    `}else if(findId==="spring_tulip")art=`
+      <ellipse cx="200" cy="342" rx="88" ry="15" fill="#DDEBD6" opacity="0.8"/>
+      <path d="M 200 224 L 200 338" stroke="#6DB378" stroke-width="12" stroke-linecap="round"/>
+      <path d="M 198 326 C 138 290 124 236 154 226 C 176 220 190 272 198 312 Z" fill="#7CC087" stroke="${C}" stroke-width="4.5"/>
+      <path d="M 202 326 C 262 290 276 236 246 226 C 224 220 210 272 202 312 Z" fill="#7CC087" stroke="${C}" stroke-width="4.5"/>
+      <!-- Lale yapraklar\u0131 -->
+      <path d="M 134 156 C 134 92 174 88 200 132 C 226 88 266 92 266 156 C 266 218 238 238 200 238 C 162 238 134 218 134 156 Z" fill="#EC8BA4" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 164 152 C 164 106 200 84 200 84 C 200 84 236 106 236 152 C 236 204 220 234 200 234 C 180 234 164 204 164 152 Z" fill="#F5A6BA" stroke="${C}" stroke-width="4.5"/>
+      ${happyEyes(200,168,13)}
+    `;else if(findId==="leaf_umbrella")art=`
+      <ellipse cx="200" cy="336" rx="108" ry="18" fill="#DDEBD6" opacity="0.8"/>
+      <path d="M 200 176 L 200 314 C 200 334 172 334 172 314" fill="none" stroke="#8C6447" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 74 212 C 84 106 316 106 326 212 C 284 196 242 200 200 212 C 158 200 116 196 74 212 Z" fill="#6DB378" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 200 116 L 200 210 M 200 144 L 138 178 M 200 144 L 262 178" fill="none" stroke="#9BD5A2" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Su damlac\u0131klar\u0131 -->
+      <path d="M 118 96 Q 126 112 118 118 Q 110 112 118 96 Z" fill="#7CC0E6" stroke="${C}" stroke-width="3"/>
+      <path d="M 278 104 Q 286 120 278 126 Q 270 120 278 104 Z" fill="#7CC0E6" stroke="${C}" stroke-width="3"/>
+    `;else if(findId==="golden_honeycomb"){const hex=(cx,cy,r=38)=>`<polygon points="${Array.from({length:6},(_,i)=>{const a=Math.PI/3*i-Math.PI/6;return`${(cx+r*Math.cos(a)).toFixed(1)},${(cy+r*Math.sin(a)).toFixed(1)}`}).join(" ")}" fill="#F4C152" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>`;art=`
+      <ellipse cx="200" cy="336" rx="112" ry="18" fill="#F2E7CF" opacity="0.8"/>
+      ${hex(166,154)}
+      ${hex(234,154)}
+      ${hex(132,212)}
+      ${hex(200,212)}
+      ${hex(268,212)}
+      ${hex(166,270)}
+      ${hex(234,270)}
+      <path d="M 192 288 C 192 314 214 328 214 304 C 214 294 206 286 192 288 Z" fill="#F6D575" stroke="${C}" stroke-width="4"/>
+    `}else findId==="mushroom_house"?art=`
+      <ellipse cx="200" cy="336" rx="118" ry="18" fill="#DDEBD6" opacity="0.8"/>
+      <!-- G\xF6vde -->
+      <path d="M 134 216 L 266 216 L 278 320 C 278 332 122 332 122 320 Z" fill="#FFF5E4" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Kap\u0131 & Pencere -->
+      <path d="M 168 326 L 168 262 C 168 238 232 238 232 262 L 232 326 Z" fill="#B67C52" stroke="${C}" stroke-width="4.5"/>
+      <circle cx="218" cy="288" r="5" fill="#F7CE68"/>
+      <!-- K\u0131rm\u0131z\u0131 benekli \u015Fapka -->
+      <path d="M 76 220 C 78 106 322 106 324 220 C 266 238 134 238 76 220 Z" fill="#E27467" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="142" cy="166" r="18" fill="#FFFDF8"/>
+      <circle cx="206" cy="138" r="15" fill="#FFFDF8"/>
+      <circle cx="264" cy="176" r="17" fill="#FFFDF8"/>
+    `:art=`
+      <ellipse cx="200" cy="336" rx="100" ry="16" fill="#D5ECF7" opacity="0.8"/>
+      <path d="M 200 78 C 254 156 292 204 292 252 C 292 302 250 332 200 332 C 150 332 108 302 108 252 C 108 204 146 156 200 78 Z" fill="#8CD0EE" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 148 214 C 142 184 162 152 178 136" fill="none" stroke="#FFFDF8" stroke-width="9" stroke-linecap="round" opacity="0.8"/>
+      <circle cx="144" cy="238" r="6" fill="#FFFDF8" opacity="0.85"/>
+      ${happyEyes(200,250,16)}
+    `;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="${findId}">
+    <defs>${paperFilter(id)}</defs>
+    <g filter="url(#${id}_paper)">${art}</g>
+  </svg>`}function renderGardenToolSvg(toolId,uid="p32_gt"){const id=`${uid}_${toolId}`,art=toolId==="observation_jar"?`
+      <ellipse cx="200" cy="340" rx="102" ry="16" fill="#DDEBD6" opacity="0.8"/>
+      <!-- Cam kavanoz -->
+      <rect x="114" y="138" width="172" height="192" rx="34" fill="#E3F4FC" stroke="${C}" stroke-width="5"/>
+      <!-- Hava delikli kapak -->
+      <rect x="130" y="102" width="140" height="38" rx="14" fill="#E8A25C" stroke="${C}" stroke-width="5"/>
+      <circle cx="166" cy="120" r="4" fill="${C}"/>
+      <circle cx="200" cy="120" r="4" fill="${C}"/>
+      <circle cx="234" cy="120" r="4" fill="${C}"/>
+      <!-- \u0130\xE7indeki ye\u015Fil yaprak & minik u\u011Fur b\xF6ce\u011Fi -->
+      <path d="M 136 300 Q 200 260 264 294" fill="none" stroke="#6DB378" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="200" cy="252" rx="22" ry="18" fill="#E46A5D" stroke="${C}" stroke-width="4"/>
+      <circle cx="192" cy="250" r="3" fill="${C}"/>
+      <circle cx="208" cy="252" r="3" fill="${C}"/>
+      <!-- B\xFCy\xFCte\xE7 cam\u0131 parlakl\u0131\u011F\u0131 -->
+      <path d="M 136 174 L 136 254" stroke="#FFFDF8" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+    `:`
+      <ellipse cx="200" cy="336" rx="120" ry="18" fill="#DDEBD6" opacity="0.8"/>
+      <!-- Sepet sap\u0131 -->
+      <path d="M 116 206 C 116 96 284 96 284 206" fill="none" stroke="#C58B55" stroke-width="16" stroke-linecap="round"/>
+      <path d="M 116 206 C 116 96 284 96 284 206" fill="none" stroke="${C}" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- \xC7i\xE7ekler -->
+      <circle cx="152" cy="190" r="24" fill="#EC8BA4" stroke="${C}" stroke-width="4"/>
+      <circle cx="152" cy="190" r="9" fill="#F7CE68"/>
+      <circle cx="200" cy="176" r="26" fill="#FFFDF8" stroke="${C}" stroke-width="4"/>
+      <circle cx="200" cy="176" r="10" fill="#F7CE68"/>
+      <circle cx="248" cy="190" r="24" fill="#9AC5EA" stroke="${C}" stroke-width="4"/>
+      <circle cx="248" cy="190" r="9" fill="#F7CE68"/>
+      <!-- \xD6rg\xFC sepet g\xF6vdesi -->
+      <path d="M 88 206 L 312 206 L 284 316 C 280 328 120 328 116 316 Z" fill="#D89E64" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <line x1="100" y1="244" x2="300" y2="244" stroke="${C}" stroke-width="3.5" opacity="0.5"/>
+      <line x1="108" y1="282" x2="292" y2="282" stroke="${C}" stroke-width="3.5" opacity="0.5"/>
+      <line x1="154" y1="206" x2="162" y2="322" stroke="${C}" stroke-width="3.5" opacity="0.5"/>
+      <line x1="200" y1="206" x2="200" y2="324" stroke="${C}" stroke-width="3.5" opacity="0.5"/>
+      <line x1="246" y1="206" x2="238" y2="322" stroke="${C}" stroke-width="3.5" opacity="0.5"/>
+    `;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="${toolId}">
+    <defs>${paperFilter(id)}</defs>
+    <g filter="url(#${id}_paper)">${art}</g>
+  </svg>`}function renderMeadowSceneSvg(sceneId,uid="p32_sc"){const id=`${uid}_${sceneId}`;return sceneId==="butterfly_flower_meadow"?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="G\xFCne\u015Fli Kelebek \xC7ay\u0131r\u0131">
+      <defs>
+        ${paperFilter(id)}
+        <linearGradient id="${id}_sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#BDE4F9"/>
+          <stop offset="62%" stop-color="#E7F6FD"/>
+          <stop offset="100%" stop-color="#FFF9E8"/>
+        </linearGradient>
+      </defs>
+      <g filter="url(#${id}_paper)">
+        <rect width="1280" height="720" fill="url(#${id}_sky)"/>
+        <circle cx="1080" cy="128" r="58" fill="#FCE29C" stroke="${C}" stroke-width="4.5"/>
+        <!-- Bulutlar -->
+        <path d="M 160 154 C 160 124 198 112 222 128 C 242 104 294 110 302 142 C 324 146 326 180 296 182 L 176 182 C 154 182 150 164 160 154 Z" fill="#FFFDF8" stroke="${C}" stroke-width="3.5"/>
+        <path d="M 620 122 C 620 96 654 88 674 102 C 694 82 742 88 748 116 C 768 120 770 148 744 150 L 634 150 C 614 150 612 132 620 122 Z" fill="#FFFDF8" stroke="${C}" stroke-width="3.5"/>
+        <!-- Yumu\u015Fak ye\u015Fil \xE7ay\u0131r tepeleri -->
+        <path d="M 0 430 Q 340 330 680 410 T 1280 380 L 1280 720 L 0 720 Z" fill="#A9D69A" stroke="${C}" stroke-width="4.5"/>
+        <path d="M 0 510 Q 380 440 780 510 T 1280 490 L 1280 720 L 0 720 Z" fill="#8CC57D" stroke="${C}" stroke-width="4.5"/>
+        <!-- Dev k\u0131r \xE7i\xE7ekleri -->
+        <g stroke="${C}" stroke-width="4">
+          <line x1="210" y1="450" x2="210" y2="570" stroke="#5D9A62" stroke-width="9"/>
+          <circle cx="210" cy="442" r="28" fill="#FFFDF8"/>
+          <circle cx="210" cy="442" r="12" fill="#F7CE68"/>
+          <line x1="1040" y1="436" x2="1040" y2="564" stroke="#5D9A62" stroke-width="9"/>
+          <circle cx="1040" cy="428" r="28" fill="#EC8BA4"/>
+          <circle cx="1040" cy="428" r="12" fill="#F7CE68"/>
+          <line x1="340" y1="530" x2="340" y2="620" stroke="#5D9A62" stroke-width="8"/>
+          <circle cx="340" cy="522" r="22" fill="#9AC5EA"/>
+          <circle cx="340" cy="522" r="9" fill="#F7CE68"/>
+        </g>
+        <!-- Ke\u015Fif alan\u0131 -->
+        <ellipse cx="640" cy="596" rx="190" ry="34" fill="#B9E1A8" stroke="${C}" stroke-width="3.5" stroke-dasharray="10 10"/>
+      </g>
+    </svg>`:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Ate\u015Fb\xF6ce\u011Fi Yonca Ak\u015Fam\u0131">
+    <defs>
+      ${paperFilter(id)}
+      <linearGradient id="${id}_twi" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#35456D"/>
+        <stop offset="58%" stop-color="#586996"/>
+        <stop offset="100%" stop-color="#8A9AC0"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${id}_paper)">
+      <rect width="1280" height="720" fill="url(#${id}_twi)"/>
+      <circle cx="1040" cy="136" r="46" fill="#FCE7A2" stroke="${C}" stroke-width="4"/>
+      <path d="M 0 440 Q 320 370 660 430 T 1280 410 L 1280 720 L 0 720 Z" fill="#517A66" stroke="${C}" stroke-width="4.5"/>
+      <path d="M 0 530 Q 400 470 840 530 T 1280 510 L 1280 720 L 0 720 Z" fill="#3E6454" stroke="${C}" stroke-width="4.5"/>
+      <!-- Parlayan ate\u015Fb\xF6ce\u011Fi \u0131\u015F\u0131klar\u0131 -->
+      <g>
+        <circle cx="240" cy="310" r="24" fill="#FBE075" opacity="0.32"/>
+        <circle cx="240" cy="310" r="8" fill="#FFF4B8"/>
+        <circle cx="480" cy="240" r="28" fill="#FBE075" opacity="0.32"/>
+        <circle cx="480" cy="240" r="9" fill="#FFF4B8"/>
+        <circle cx="760" cy="296" r="26" fill="#FBE075" opacity="0.32"/>
+        <circle cx="760" cy="296" r="8" fill="#FFF4B8"/>
+        <circle cx="960" cy="350" r="22" fill="#FBE075" opacity="0.32"/>
+        <circle cx="960" cy="350" r="7" fill="#FFF4B8"/>
+        <circle cx="620" cy="410" r="26" fill="#FBE075" opacity="0.34"/>
+        <circle cx="620" cy="410" r="8" fill="#FFF4B8"/>
+      </g>
+      <!-- Yoncalar -->
+      <g fill="#6AA57B" stroke="${C}" stroke-width="4">
+        <circle cx="184" cy="548" r="22"/>
+        <circle cx="218" cy="548" r="22"/>
+        <circle cx="201" cy="522" r="22"/>
+        <circle cx="1050" cy="546" r="22"/>
+        <circle cx="1084" cy="546" r="22"/>
+        <circle cx="1067" cy="520" r="22"/>
+      </g>
+    </g>
+  </svg>`}typeof window<"u"&&(window.BDS_MEADOW_PACK32={MEADOW_BUGS_6,GARDEN_FINDS_6,GARDEN_TOOLS_2,MEADOW_SCENES_2,playMeadowFlutterCue,renderMeadowBugSvg,renderGardenFindSvg,renderGardenToolSvg,renderMeadowSceneSvg})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},C="#3D322C";function paperFilter(uid){return`<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter>`}function softFace(cx,cy,sep=14){return`
+    <circle cx="${cx-sep}" cy="${cy}" r="5" fill="${C}"/>
+    <circle cx="${cx-sep+1.5}" cy="${cy-1.5}" r="1.8" fill="#FFFDF8"/>
+    <circle cx="${cx+sep}" cy="${cy}" r="5" fill="${C}"/>
+    <circle cx="${cx+sep+1.5}" cy="${cy-1.5}" r="1.8" fill="#FFFDF8"/>
+    <ellipse cx="${cx-sep-8}" cy="${cy+9}" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+    <ellipse cx="${cx+sep+8}" cy="${cy+9}" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+    <path d="M ${cx-8} ${cy+10} Q ${cx} ${cy+19} ${cx+8} ${cy+10}" fill="none" stroke="${C}" stroke-width="3.2" stroke-linecap="round"/>
+  `}const CLASSIC_TOYS_4=[{id:"rocking_horse",tr:"Ah\u015Fap Sallanan At",en:"Wooden Rocking Horse",cheerTr:"T\u0131k\u0131r t\u0131k\u0131r \xF6ne arkaya sallanal\u0131m, d\u0131g\u0131d\u0131k!",accent:"#C98E62",noteFreq:523.25},{id:"plush_teddy",tr:"Yumu\u015Fac\u0131k Pelu\u015F Ay\u0131",en:"Cuddly Teddy Bear",cheerTr:"Kocaman s\u0131cac\u0131k bir pelu\u015F sar\u0131lmas\u0131!",accent:"#C28A5B",noteFreq:587.33},{id:"spinning_top",tr:"Renkli Ah\u015Fap Topa\xE7",en:"Rainbow Spinning Top",cheerTr:"V\u0131\u0131\u0131zzz! Topa\xE7 g\xF6kku\u015Fa\u011F\u0131 gibi d\xF6n\xFCyor!",accent:"#E86F5C",noteFreq:659.25},{id:"music_box",tr:"Kurmal\u0131 M\xFCzik Kutusu",en:"Wind-Up Music Box",cheerTr:"Anahtar\u0131 \xE7evir, tatl\u0131 ninni melodisi ba\u015Flas\u0131n!",accent:"#9D88D6",noteFreq:783.99}],CASTLE_ITEMS_4=[{id:"friendly_dragon",tr:"Dost Minik Ejderha",en:"Friendly Little Dragon",cheerTr:"Ate\u015F de\u011Fil, reng\xE2renk sabun k\xF6p\xFC\u011F\xFC \xFCfl\xFCyorum!",accent:"#78B979",noteFreq:659.25},{id:"star_paper_crown",tr:"Y\u0131ld\u0131zl\u0131 K\xE2\u011F\u0131t Ta\xE7",en:"Starry Paper Crown",cheerTr:"Hayal g\xFCc\xFCn\xFCn kral\u0131 ve krali\xE7esi sensin!",accent:"#F5C451",noteFreq:698.46},{id:"cloud_cape",tr:"Sihirli Bulut Pelerini",en:"Magic Cloud Cape",cheerTr:"Pelerini tak\u0131nca iyilik kahraman\u0131na d\xF6n\xFC\u015F\xFCr\xFCz!",accent:"#78B7DC",noteFreq:783.99},{id:"wish_lantern",tr:"Parlayan Dilek Feneri",en:"Glowing Wish Lantern",cheerTr:"G\xFCzel bir dilek tut, fener y\u0131ld\u0131zlara u\xE7sun!",accent:"#F2A459",noteFreq:880}],WONDERLAND_SCENES_2=[{id:"wooden_toyshop_window",tr:"Ah\u015Fap Oyuncak\xE7\u0131 Vitrini",en:"Wooden Toyshop Window",mood:"day",descTr:"S\u0131cak \u0131\u015F\u0131kl\u0131 ah\u015Fap raflarda sallanan at, topa\xE7 ve m\xFCzik kutusu seni bekliyor."},{id:"cloud_castle_courtyard",tr:"Bulutlu Masal \u015Eatosu Avlusu",en:"Cloud Castle Courtyard",mood:"twilight",descTr:"Pastel kuleler ve dost ejderhayla bar\u0131\u015F\xE7\u0131l masal \u015Fatosu avlusu."}],WONDERLAND_TALES_6=[{id:"snowman_missing_carrot",titleTr:"Kardan Adam\u0131n G\xFCl\xFCmseyen Havucu",titleEn:"The Snowman\u2019s Smiling Carrot",theme:"winter",accent:"#6FA9DC",heroCue:"Bobo, Pipo ve Yavru Penguen",coverMotif:"snowman",choices:[{id:"scarf_warm",labelTr:"K\u0131rm\u0131z\u0131 Atk\u0131y\u0131 Sar",rewardTr:"Kardan adam s\u0131cac\u0131k g\xFCl\xFCmsedi!"},{id:"beanie_hop",labelTr:"Ponponlu Bereyi Tak",rewardTr:"Ponpon kar alt\u0131nda z\u0131plad\u0131!"}],scenes:[{title:"Karl\u0131 Sabah",age34:"Pencereden bembeyaz kar ya\u011F\u0131yor! Bobo hemen eldivenlerini giydi.",age57:"Sabah kasaba pamuk gibi karla kaplanm\u0131\u015Ft\u0131. Bobo ve Pipo bah\xE7ede dev bir kardan adam yapmaya karar verdi.",dialogue:'Bobo: "Yuvarlayal\u0131m Pipo! Kocaman bir kartopu geliyor!"',actionHint:"Kartopuna dokun ve b\xFCy\xFCt"},{title:"Havu\xE7 Nerede?",age34:"Kardan adam haz\u0131r ama burnu yok! Penguen Pingu minik bir havu\xE7 getirdi.",age57:"\u0130ki beyaz k\xFCre \xFCst \xFCste kondu ama havu\xE7 burun kay\u0131pt\u0131. Tam o s\u0131rada paytak ad\u0131mlarla Penguen Pingu \xE7\u0131kageldi.",dialogue:'Pingu: "Mutfaktan en turuncu havucu ben getirdim!"',actionHint:"Havu\xE7 burnu yerine yerle\u015Ftir"},{title:"S\u0131cak Kakao Molas\u0131",age34:"Lulu herkese mar\u015Fmelovlu s\u0131cak kakao getirdi. Elleri hemen \u0131s\u0131nd\u0131.",age57:"Kardan adam\u0131n atk\u0131s\u0131 ve beresi tak\u0131l\u0131nca Lulu buhar\u0131 t\xFCten tar\xE7\u0131nl\u0131 s\u0131cak kakao kupalar\u0131n\u0131 da\u011F\u0131tt\u0131.",dialogue:'Lulu: "\xD6nce \xFCfle, sonra yudumla! Mmm, harika!"',actionHint:"Kakao kupas\u0131na dokun ve buhar \xE7\u0131kar"},{title:"Kar Dans\u0131",age34:"Kardan adam g\xFCl\xFCms\xFCyor, herkes kar alt\u0131nda ne\u015Feyle z\u0131pl\u0131yor!",age57:"Ak\u015Fam fenerleri yanarken d\xF6rt dost kardan adam\u0131n etraf\u0131nda el ele d\xF6n\xFCp ne\u015Feli bir k\u0131\u015F \u015Fark\u0131s\u0131 s\xF6yledi.",dialogue:'Pipo: "K\u0131\u015F mevsimi arkada\u015Flarla \xE7ok s\u0131cac\u0131k!"',actionHint:"Kristal kar tanesini parlat"}]},{id:"aurora_skating_night",titleTr:"Kuzey I\u015F\u0131klar\u0131 Alt\u0131nda Paten",titleEn:"Skating Under the Northern Lights",theme:"winter",accent:"#86BFE0",heroCue:"Bobo, Toto ve Kar Bayku\u015Fu",coverMotif:"aurora",choices:[{id:"slow_glide",labelTr:"Yava\u015F\xE7a El Ele Kay",rewardTr:"Buz \xFCst\xFCnde y\u0131ld\u0131z izi \xE7\u0131kt\u0131!"},{id:"sled_ride",labelTr:"K\u0131rm\u0131z\u0131 K\u0131zakla S\xFCz\xFCl",rewardTr:"Toto kahkahalarla kayd\u0131!"}],scenes:[{title:"Parlayan G\xF6ky\xFCz\xFC",age34:"G\xF6ky\xFCz\xFCnde ye\u015Fil ve mor \u0131\u015F\u0131klar dans ediyor! \xC7ok g\xFCzel!",age57:"Ak\u015Fam g\xF6ky\xFCz\xFCnde pastel ye\u015Fil ve lila kuzey \u0131\u015F\u0131klar\u0131 belirince Kar Bayku\u015Fu dostlar\u0131n\u0131 buz pistine davet etti.",dialogue:'Kar Bayku\u015Fu: "Hu-huu! G\xF6ky\xFCz\xFC bug\xFCn resim defteri gibi!"',actionHint:"Kuzey \u0131\u015F\u0131klar\u0131na dokun"},{title:"Toto\u2019nun \u0130lk Ad\u0131m\u0131",age34:"Toto paten giydi ama biraz \xE7ekindi. Bobo elini tuttu.",age57:"Kaplumba\u011Fa Toto buzda kaymaktan biraz \xE7ekiniyordu. Bobo g\xFCl\xFCmseyip k\u0131rm\u0131z\u0131 ah\u015Fap k\u0131za\u011F\u0131 getirdi.",dialogue:'Bobo: "\xD6nce k\u0131zakla \u0131s\u0131nal\u0131m, sonra el ele kayar\u0131z Toto!"',actionHint:"K\u0131za\u011F\u0131 yumu\u015Fak\xE7a it"},{title:"Buzda \xC7i\xE7ek Deseni",age34:"S\u0131\u0131\u0131zz! Bobo ve Toto buzun \xFCst\xFCnde b\xFCy\xFCk bir kalp \xE7izdi.",age57:"Toto cesaretini toplay\u0131p Bobo\u2019nun elini tuttu; birlikte yava\u015F\xE7a d\xF6nerek buzda kocaman bir y\u0131ld\u0131z \xE7izdiler.",dialogue:'Toto: "Vay can\u0131na! Yava\u015F\xE7a denemek \xE7ok keyifliymi\u015F!"',actionHint:"Patenle y\u0131ld\u0131z \xE7iz"},{title:"Y\u0131ld\u0131z Kurabiye \xD6d\xFCl\xFC",age34:"Herkes tar\xE7\u0131nl\u0131 y\u0131ld\u0131z kurabiyesini payla\u015F\u0131p g\xFCl\xFCmsedi.",age57:"Paten keyfi bitince kar k\xFCresini sallay\u0131p s\u0131cac\u0131k tar\xE7\u0131nl\u0131 kurabiyelerini payla\u015Ft\u0131lar.",dialogue:'Bobo: "Yeni bir \u015Fey denedi\u011Fin i\xE7in alk\u0131\u015Flar Toto\u2019ya!"',actionHint:"Y\u0131ld\u0131z kurabiyeyi payla\u015F"}]},{id:"ladybug_seven_spots",titleTr:"U\u011Fur B\xF6ce\u011Finin Kay\u0131p Benekleri",titleEn:"Ladybug\u2019s Lost Spots",theme:"meadow",accent:"#E46A5D",heroCue:"Bobo, Pipo ve U\u011Fur B\xF6ce\u011Fi",coverMotif:"ladybug",choices:[{id:"count_daisy",labelTr:"Papatyada Ara",rewardTr:"\u0130ki minik benek papatyada g\xFCl\xFCmsedi!"},{id:"count_leaf",labelTr:"Yaprak \u015Eemsiyeye Bak",rewardTr:"\xC7i\u011F damlas\u0131 benekleri parlatt\u0131!"}],scenes:[{title:"Sabah \xC7ay\u0131r\u0131",age34:'U\u011Fur b\xF6ce\u011Fi yaprakta oturuyor. "Beneklerimi sayal\u0131m m\u0131?" dedi.',age57:"G\xFCne\u015Fli papatya \xE7ay\u0131r\u0131nda minik u\u011Fur b\xF6ce\u011Fi sabah \xE7i\u011Finde y\u0131kan\u0131rken beneklerinin say\u0131s\u0131n\u0131 kar\u0131\u015Ft\u0131rd\u0131.",dialogue:'U\u011Fur B\xF6ce\u011Fi: "Bir, iki, \xFC\xE7... Acaba di\u011Fer beneklerim nerede?"',actionHint:"U\u011Fur b\xF6ce\u011Fine dokun"},{title:"Papatya & Bal Ar\u0131s\u0131",age34:'Bal ar\u0131s\u0131 v\u0131z\u0131lday\u0131p geldi: "\xC7i\xE7eklere birlikte bakal\u0131m!"',age57:"\xC7izgili Bal Ar\u0131s\u0131 ve Bobo \xE7i\xE7eklerin aras\u0131na bak\u0131p ne\u015Feyle saymaya ba\u015Flad\u0131lar.",dialogue:'Bal Ar\u0131s\u0131: "V\u0131zzz! S\u0131rt\u0131ndaki t\xFCm benekler yerli yerinde!"',actionHint:"Papatyay\u0131 salla"},{title:"\xC7i\u011F Damlas\u0131 Aynas\u0131",age34:"Parlak su damlas\u0131na bakt\u0131lar! B\xFCt\xFCn benekler parl\u0131yordu.",age57:"Bobo parlak bir \xE7i\u011F damlas\u0131n\u0131 ayna gibi tutunca u\u011Fur b\xF6ce\u011Fi t\xFCm sevimli beneklerini g\xF6r\xFCp k\u0131k\u0131rdad\u0131.",dialogue:'Bobo: "Bak! Hi\xE7biri kaybolmam\u0131\u015F, hepsi \u0131\u015F\u0131l \u0131\u015F\u0131l!"',actionHint:"\xC7i\u011F damlas\u0131na dokun"},{title:"Mantar Evde \u015Eenlik",age34:"T\xFCm \xE7ay\u0131r dostlar\u0131 mantar evin \xF6n\xFCnde oyun oynad\u0131!",age57:"U\u011Fur b\xF6ce\u011Fi, ar\u0131 ve salyangoz mantar evin \xF6n\xFCnde bal pete\u011Fi ikram\u0131yla ne\u015Feli bir bah\xE7e \u015Fenli\u011Fi yapt\u0131.",dialogue:'Pipo: "Do\u011Fadaki her minik dost \xE7ok de\u011Ferli!"',actionHint:"Mantar evin kap\u0131s\u0131n\u0131 \xE7al"}]},{id:"firefly_lantern_parade",titleTr:"Ate\u015Fb\xF6ce\u011Finin I\u015F\u0131kl\u0131 Ge\xE7idi",titleEn:"The Firefly Lantern Parade",theme:"meadow",accent:"#78B979",heroCue:"Bobo, Lulu ve Alt\u0131n Ate\u015Fb\xF6ce\u011Fi",coverMotif:"firefly",choices:[{id:"butterfly_dance",labelTr:"Kelebekle S\xFCz\xFCl",rewardTr:"Kelebekler \u0131\u015F\u0131kl\u0131 halkalar \xE7izdi!"},{id:"snail_song",labelTr:"Salyangozla Yava\u015F Y\xFCr\xFC",rewardTr:"Salyangoz alk\u0131\u015Fla g\xFCl\xFCmsedi!"}],scenes:[{title:"Yonca Ak\u015Fam\u0131",age34:"G\xFCne\u015F uyudu, \xE7ay\u0131rda minik sar\u0131 \u0131\u015F\u0131klar yanmaya ba\u015Flad\u0131!",age57:"Ak\u015Fam serinli\u011Finde yonca tarlas\u0131nda alt\u0131n fenerli ate\u015Fb\xF6ce\u011Fi yolu g\xF6stermek i\xE7in \u0131\u015F\u0131k yakt\u0131.",dialogue:'Ate\u015Fb\xF6ce\u011Fi: "Karanl\u0131ktan korkma, minik \u0131\u015F\u0131\u011F\u0131m burada!"',actionHint:"Ate\u015Fb\xF6ce\u011Fini parlat"},{title:"Salyangozun H\u0131z\u0131",age34:'Salyangoz yava\u015F\xE7a geliyor. "Beni bekledi\u011Finiz i\xE7in te\u015Fekk\xFCrler!"',age57:"Z\u0131playan \xC7ekirge hemen \xF6ne f\u0131rlam\u0131\u015Ft\u0131 ama Lulu durup spiralli salyangozu beklemeyi \xF6nerdi.",dialogue:'Lulu: "Hep birlikte ayn\u0131 ritimde y\xFCr\xFCrsek daha e\u011Flenceli!"',actionHint:"Salyangozu alk\u0131\u015Fla"},{title:"G\xF6zlemle ve \xD6zg\xFCr B\u0131rak",age34:"Bobo b\xFCy\xFCte\xE7le kelebe\u011Fe bakt\u0131, sonra ona el sallad\u0131!",age57:"Bobo g\xF6zlem kavanozunu a\xE7\u0131p ate\u015Fb\xF6ce\u011Fine yak\u0131ndan hayranl\u0131kla bakt\u0131ktan sonra g\xF6ky\xFCz\xFCne u\u011Furlad\u0131.",dialogue:'Bobo: "Do\u011Fadaki t\xFCm dostlar \xF6zg\xFCr olunca en mutlu!"',actionHint:"Kavanoz kapa\u011F\u0131n\u0131 a\xE7"},{title:"I\u015F\u0131kl\u0131 Ninni",age34:"Ate\u015Fb\xF6cekleri g\xF6ky\xFCz\xFCnde kalp \xE7izip herkese iyi geceler diledi.",age57:"Y\xFCzlerce minik alt\u0131n \u0131\u015F\u0131k yoncalar\u0131n \xFCst\xFCnde s\xFCz\xFClerek ormana huzurlu bir iyi geceler selam\u0131 verdi.",dialogue:'Toto: "\u0130yi geceler minik \u0131\u015F\u0131k dostlar\u0131!"',actionHint:"Y\u0131ld\u0131z \u0131\u015F\u0131klar\u0131n\u0131 yak"}]},{id:"wooden_toyshop_symphony",titleTr:"Oyuncak\xE7\u0131 D\xFCkk\xE2n\u0131nda M\xFCzik Kutusu",titleEn:"The Music Box in the Toyshop",theme:"toyshop",accent:"#C98E62",heroCue:"Bobo, Pipo ve Pelu\u015F Ay\u0131",coverMotif:"toyshop",choices:[{id:"spin_top",labelTr:"Renkli Topac\u0131 \xC7evir",rewardTr:"Topa\xE7 g\xF6kku\u015Fa\u011F\u0131 halkas\u0131 \xE7izdi!"},{id:"rock_horse",labelTr:"Sallanan Ata Bin",rewardTr:"T\u0131k\u0131r t\u0131k\u0131r ne\u015Feli ritim ba\u015Flad\u0131!"}],scenes:[{title:"S\u0131cak Vitrin",age34:"Oyuncak\xE7\u0131 d\xFCkk\xE2n\u0131nda ah\u015Fap at, topa\xE7 ve yumu\u015Fak ay\u0131 var!",age57:"Kasaban\u0131n en s\u0131cak \u0131\u015F\u0131kl\u0131 ah\u015Fap oyuncak\xE7\u0131s\u0131nda Bobo ve Pipo kurmal\u0131 m\xFCzik kutusunu ke\u015Ffetti.",dialogue:'Bobo: "Bak Pipo! Anahtar\u0131 \xE7evirince ne \xE7alacak acaba?"',actionHint:"M\xFCzik kutusunu kur"},{title:"Topa\xE7 & Sallanan At",age34:"Topa\xE7 v\u0131\u0131\u0131zz diye d\xF6nd\xFC! Sallanan at t\u0131k\u0131r t\u0131k\u0131r e\u015Flik etti.",age57:"M\xFCzik kutusundan kristal notalar y\xFCkselirken renkli topa\xE7 d\xF6nmeye, sallanan at ritim tutmaya ba\u015Flad\u0131.",dialogue:'Pipo: "B\xFCt\xFCn oyuncaklar birlikte konser veriyor!"',actionHint:"Topac\u0131 d\xF6nd\xFCr"},{title:"Payla\u015Fma S\u0131ras\u0131",age34:"Bobo pelu\u015F ay\u0131y\u0131 Toto\u2019ya verdi, sonra s\u0131rayla oynad\u0131lar.",age57:'Herkes ayn\u0131 anda pelu\u015F ay\u0131ya sar\u0131lmak isteyince Bobo ne\u015Feli bir "s\u0131ra bende, s\u0131ra sende" oyunu ba\u015Flatt\u0131.',dialogue:'Bobo: "Payla\u015F\u0131nca oyuncaklar iki kat e\u011Flenceli oluyor!"',actionHint:"Pelu\u015F ay\u0131ya sar\u0131l"},{title:"Oyuncaklar\u0131 Toplama Dans\u0131",age34:"Oyun bitti! \u015Eark\u0131 s\xF6yleyerek her oyunca\u011F\u0131 raf\u0131na koydular.",age57:"M\xFCzik kutusu son notas\u0131n\u0131 \xE7alarken d\xF6rt dost g\xFCle oynaya t\xFCm oyuncaklar\u0131 ah\u015Fap raflar\u0131na yerle\u015Ftirdi.",dialogue:'Lulu: "D\xFCzenli raf, yar\u0131nki oyun i\xE7in haz\u0131r demek!"',actionHint:"Oyuncaklar\u0131 rafa diz"}]},{id:"bubble_dragon_castle",titleTr:"K\xF6p\xFCk \xDCfleyen Dost Ejderha",titleEn:"The Bubble-Blowing Friendly Dragon",theme:"castle",accent:"#9D88D6",heroCue:"Bobo, Lulu ve Minik Ejderha",coverMotif:"dragon",choices:[{id:"wear_crown",labelTr:"Y\u0131ld\u0131zl\u0131 Tac\u0131 Tak",rewardTr:"Avluda y\u0131ld\u0131z k\xF6p\xFCkleri u\xE7tu!"},{id:"fly_lantern",labelTr:"Dilek Fenerini U\xE7ur",rewardTr:"\u015Eato kuleleri alt\u0131n gibi parlad\u0131!"}],scenes:[{title:"Bulutlu \u015Eato Kap\u0131s\u0131",age34:"Pastel renkli masal \u015Fatosunda ye\u015Fil, sevimli bir ejderha ya\u015F\u0131yor!",age57:"Bulutlar\u0131n \xFCst\xFCndeki masal \u015Fatosuna gelen Bobo ve dostlar\u0131, utanga\xE7 ama \xE7ok tatl\u0131 ye\u015Fil ejderhayla tan\u0131\u015Ft\u0131.",dialogue:'Ejderha: "Merhaba! Ben ate\u015F de\u011Fil, sabun k\xF6p\xFC\u011F\xFC \xFCfl\xFCyorum!"',actionHint:"Dost ejderhaya el salla"},{title:"Dev G\xF6kku\u015Fa\u011F\u0131 K\xF6p\xFCkleri",age34:"P\xFC\xFC\xFCff! Ejderha kocaman renkli k\xF6p\xFCkler \xFCfledi, hepsi z\u0131plad\u0131!",age57:"Minik ejderha derin bir nefes al\u0131p \xFCfleyince \u015Fato avlusunu g\xF6kku\u015Fa\u011F\u0131 par\u0131lt\u0131l\u0131 dev k\xF6p\xFCkler kaplad\u0131.",dialogue:'Lulu: "Vay can\u0131na! Bu k\xF6p\xFCkler bulut gibi s\xFCz\xFCl\xFCyor!"',actionHint:"K\xF6p\xFCklere dokun ve patlat"},{title:"\u0130yilik Pelerini & Ta\xE7",age34:"Bobo k\xE2\u011F\u0131t tac\u0131n\u0131 ejderhayla payla\u015Ft\u0131. Ejderha \xE7ok sevindi!",age57:'Bobo kendi yapt\u0131\u011F\u0131 y\u0131ld\u0131zl\u0131 k\xE2\u011F\u0131t tac\u0131 ve bulut pelerinini payla\u015Farak ejderhay\u0131 \u015Fatonun "Ne\u015Fe \u015E\xF6valyesi" ilan etti.',dialogue:'Ejderha: "Farkl\u0131 olmak me\u011Fer ne kadar g\xFCzelmi\u015F!"',actionHint:"Y\u0131ld\u0131zl\u0131 tac\u0131 tak"},{title:"Dilek Feneri Ak\u015Fam\u0131",age34:"S\u0131cak dilek feneri g\xF6ky\xFCz\xFCne y\xFCkseldi. Herkes mutlu uyudu!",age57:"Masal \u015Fatosunun avlusundan y\xFCkselen dilek fenerleri t\xFCm kasabaya sevgi ve huzur \u0131\u015F\u0131\u011F\u0131 g\xF6nderdi.",dialogue:'Bobo: "Hayal kurduk\xE7a her yer bir masal \u015Fatosu!"',actionHint:"Dilek fenerini g\xF6\u011Fe b\u0131rak"}]}];function getWonderlandTaleById(id){return WONDERLAND_TALES_6.find(t=>t.id===id)||WONDERLAND_TALES_6[0]}function playMusicBoxCue(freq=659.25){if(typeof window>"u")return;const AudioCtx=__bdsSes();if(AudioCtx)try{const ctx=new AudioCtx,now=ctx.currentTime;[freq,freq*1.25,freq*1.5,freq*2].forEach((f,idx)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.setValueAtTime(f,now+idx*.08),gain.gain.setValueAtTime(.001,now+idx*.08),gain.gain.exponentialRampToValueAtTime(.085,now+idx*.08+.015),gain.gain.exponentialRampToValueAtTime(1e-4,now+idx*.08+.42),osc.connect(gain),gain.connect(ctx.destination),osc.start(now+idx*.08),osc.stop(now+idx*.08+.45)})}catch{}}function renderClassicToySvg(toyId,uid="p33_toy"){const id=`${uid}_${toyId}`;let art="";return toyId==="rocking_horse"?art=`
+      <ellipse cx="200" cy="340" rx="132" ry="16" fill="#EFE4D6" opacity="0.8"/>
+      <!-- Sallanan kavisli taban -->
+      <path d="M 68 292 Q 200 356 332 292" fill="none" stroke="#B67C52" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 68 292 Q 200 356 332 292" fill="none" stroke="${C}" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Bacaklar -->
+      <path d="M 140 242 L 122 308 M 256 242 L 274 308" stroke="#C98E62" stroke-width="20" stroke-linecap="round"/>
+      <path d="M 140 242 L 122 308 M 256 242 L 274 308" stroke="${C}" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Kuyruk -->
+      <path d="M 276 206 C 316 196 322 240 296 258 C 282 246 276 226 276 206 Z" fill="#F2E2C4" stroke="${C}" stroke-width="4.5"/>
+      <!-- At g\xF6vdesi & boynu -->
+      <path d="M 116 202 C 116 176 276 176 276 208 C 276 246 254 256 198 256 C 140 256 116 240 116 202 Z" fill="#D59B6D" stroke="${C}" stroke-width="5"/>
+      <!-- K\u0131rm\u0131z\u0131 eyer -->
+      <path d="M 164 182 Q 198 214 234 182 L 228 220 Q 198 232 170 220 Z" fill="#E46F61" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Ba\u015F & Yele -->
+      <path d="M 120 198 L 106 116 C 102 96 144 86 164 114 L 180 186 Z" fill="#D59B6D" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 110 116 C 74 126 70 154 98 162 L 126 156 Z" fill="#E3B387" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 148 106 Q 174 116 168 142 Q 186 154 176 178" fill="none" stroke="#F2E2C4" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="116" cy="126" r="5" fill="${C}"/>
+      <circle cx="104" cy="144" r="6" fill="#F4A5AE" opacity="0.6"/>
+    `:toyId==="plush_teddy"?art=`
+      <ellipse cx="200" cy="342" rx="108" ry="18" fill="#EFE4D6" opacity="0.8"/>
+      <!-- Kulaklar -->
+      <circle cx="136" cy="108" r="28" fill="#C98E5E" stroke="${C}" stroke-width="5"/>
+      <circle cx="136" cy="108" r="14" fill="#E9C39D"/>
+      <circle cx="264" cy="108" r="28" fill="#C98E5E" stroke="${C}" stroke-width="5"/>
+      <circle cx="264" cy="108" r="14" fill="#E9C39D"/>
+      <!-- Kollar & Bacaklar -->
+      <ellipse cx="116" cy="228" rx="28" ry="42" transform="rotate(24 116 228)" fill="#C98E5E" stroke="${C}" stroke-width="5"/>
+      <ellipse cx="284" cy="228" rx="28" ry="42" transform="rotate(-24 284 228)" fill="#C98E5E" stroke="${C}" stroke-width="5"/>
+      <ellipse cx="152" cy="312" rx="34" ry="26" fill="#C98E5E" stroke="${C}" stroke-width="5"/>
+      <ellipse cx="152" cy="314" rx="18" ry="14" fill="#E9C39D"/>
+      <ellipse cx="248" cy="312" rx="34" ry="26" fill="#C98E5E" stroke="${C}" stroke-width="5"/>
+      <ellipse cx="248" cy="314" rx="18" ry="14" fill="#E9C39D"/>
+      <!-- G\xF6vde -->
+      <ellipse cx="200" cy="254" rx="74" ry="70" fill="#C98E5E" stroke="${C}" stroke-width="5"/>
+      <ellipse cx="200" cy="260" rx="44" ry="42" fill="#E9C39D"/>
+      <!-- K\u0131rm\u0131z\u0131 papyon -->
+      <path d="M 168 196 L 200 212 L 168 228 Z M 232 196 L 200 212 L 232 228 Z" fill="#E46F61" stroke="${C}" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="200" cy="212" r="9" fill="#F2944B" stroke="${C}" stroke-width="4"/>
+      <!-- Ba\u015F -->
+      <circle cx="200" cy="146" r="64" fill="#C98E5E" stroke="${C}" stroke-width="5"/>
+      <ellipse cx="200" cy="166" rx="28" ry="22" fill="#F3D9BA"/>
+      <ellipse cx="200" cy="158" rx="9" ry="6" fill="${C}"/>
+      <path d="M 190 170 Q 200 180 210 170" fill="none" stroke="${C}" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="176" cy="138" r="5.5" fill="${C}"/>
+      <circle cx="224" cy="138" r="5.5" fill="${C}"/>
+      <ellipse cx="156" cy="154" rx="8" ry="4.5" fill="#F4A5AE" opacity="0.6"/>
+      <ellipse cx="244" cy="154" rx="8" ry="4.5" fill="#F4A5AE" opacity="0.6"/>
+    `:toyId==="spinning_top"?art=`
+      <ellipse cx="200" cy="340" rx="88" ry="15" fill="#EFE4D6" opacity="0.8"/>
+      <!-- Tutamak -->
+      <rect x="184" y="76" width="32" height="58" rx="14" fill="#D59B6D" stroke="${C}" stroke-width="5"/>
+      <!-- Alt u\xE7 -->
+      <path d="M 164 276 L 200 332 L 236 276 Z" fill="#D59B6D" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <!-- G\xF6kku\u015Fa\u011F\u0131 g\xF6vde -->
+      <path d="M 88 188 C 88 134 312 134 312 188 C 312 246 254 294 200 294 C 146 294 88 246 88 188 Z" fill="#E86F5C" stroke="${C}" stroke-width="5"/>
+      <path d="M 94 190 Q 200 214 306 190 L 296 226 Q 200 250 104 226 Z" fill="#F7CE68" stroke="${C}" stroke-width="4.5"/>
+      <path d="M 116 244 Q 200 264 284 244 L 266 270 Q 200 286 134 270 Z" fill="#78B7DC" stroke="${C}" stroke-width="4.5"/>
+      <!-- D\xF6n\xFC\u015F hareket \xE7izgileri -->
+      <path d="M 64 172 Q 52 192 66 212 M 336 172 Q 348 192 334 212" fill="none" stroke="#9BB4C9" stroke-width="4.5" stroke-linecap="round"/>
+    `:art=`
+      <ellipse cx="200" cy="340" rx="118" ry="18" fill="#EAE3F5" opacity="0.8"/>
+      <!-- Kurma anahtar\u0131 -->
+      <line x1="286" y1="244" x2="326" y2="244" stroke="${C}" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="336" cy="230" r="14" fill="#F7CE68" stroke="${C}" stroke-width="4.5"/>
+      <circle cx="336" cy="258" r="14" fill="#F7CE68" stroke="${C}" stroke-width="4.5"/>
+      <!-- M\xFCzik kutusu g\xF6vdesi -->
+      <rect x="96" y="176" width="194" height="148" rx="22" fill="#9D88D6" stroke="${C}" stroke-width="5"/>
+      <rect x="116" y="196" width="154" height="108" rx="14" fill="#C4B5EC" stroke="${C}" stroke-width="4"/>
+      <!-- \xDCst\xFCnde d\xF6nen alt\u0131n y\u0131ld\u0131z & notalar -->
+      <line x1="193" y1="138" x2="193" y2="176" stroke="${C}" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 193 74 L 204 100 L 232 103 L 211 121 L 217 148 L 193 134 L 169 148 L 175 121 L 154 103 L 182 100 Z" fill="#F7CE68" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <circle cx="130" cy="116" r="8" fill="#EC8BA4" stroke="${C}" stroke-width="3.5"/>
+      <line x1="138" y1="116" x2="138" y2="82" stroke="${C}" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="256" cy="122" r="8" fill="#78B7DC" stroke="${C}" stroke-width="3.5"/>
+      <line x1="264" y1="122" x2="264" y2="88" stroke="${C}" stroke-width="4" stroke-linecap="round"/>
+      ${softFace(193,246,16)}
+    `,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="${toyId}">
+    <defs>${paperFilter(id)}</defs>
+    <g filter="url(#${id}_paper)">${art}</g>
+  </svg>`}function renderCastleItemSvg(itemId,uid="p33_ci"){const id=`${uid}_${itemId}`;let art="";return itemId==="friendly_dragon"?art=`
+      <ellipse cx="200" cy="340" rx="114" ry="18" fill="#DDEBD6" opacity="0.8"/>
+      <!-- Kanatlar -->
+      <path d="M 128 214 C 72 152 62 212 96 244 C 110 256 128 242 136 232 Z" fill="#F7CE68" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M 272 214 C 328 152 338 212 304 244 C 290 256 272 242 264 232 Z" fill="#F7CE68" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Kuyruk -->
+      <path d="M 256 284 C 306 296 334 274 328 250 C 312 266 286 266 264 260 Z" fill="#78B979" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- G\xF6vde -->
+      <ellipse cx="200" cy="252" rx="74" ry="74" fill="#78B979" stroke="${C}" stroke-width="5"/>
+      <ellipse cx="200" cy="264" rx="44" ry="48" fill="#DCEEC8"/>
+      <path d="M 166 254 Q 200 264 234 254 M 168 280 Q 200 290 232 280" fill="none" stroke="#9AC894" stroke-width="4" stroke-linecap="round"/>
+      <!-- Ba\u015F & minik boynuzlar -->
+      <path d="M 166 96 L 154 70 L 182 88 Z M 234 96 L 246 70 L 218 88 Z" fill="#F7CE68" stroke="${C}" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="200" cy="144" r="58" fill="#88C789" stroke="${C}" stroke-width="5"/>
+      ${softFace(200,140,16)}
+      <!-- Sabun k\xF6p\xFCkleri -->
+      <circle cx="98" cy="118" r="16" fill="#DDF3FC" stroke="#78B7DC" stroke-width="3.5"/>
+      <circle cx="122" cy="90" r="10" fill="#FDE6F0" stroke="#EC8BA4" stroke-width="3"/>
+    `:itemId==="star_paper_crown"?art=`
+      <ellipse cx="200" cy="316" rx="122" ry="18" fill="#F5EBD6" opacity="0.8"/>
+      <path d="M 78 274 L 94 126 L 150 186 L 200 100 L 250 186 L 306 126 L 322 274 C 242 296 158 296 78 274 Z" fill="#F5C451" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 86 248 Q 200 272 314 248" fill="none" stroke="#FFF4CE" stroke-width="9" stroke-linecap="round"/>
+      <!-- Ta\u015Flar -->
+      <circle cx="94" cy="118" r="11" fill="#EC8BA4" stroke="${C}" stroke-width="4"/>
+      <circle cx="200" cy="92" r="13" fill="#78B7DC" stroke="${C}" stroke-width="4"/>
+      <circle cx="306" cy="118" r="11" fill="#78B979" stroke="${C}" stroke-width="4"/>
+      <path d="M 200 176 L 208 196 L 228 198 L 212 212 L 216 232 L 200 222 L 184 232 L 188 212 L 172 198 L 192 196 Z" fill="#FFFDF8" stroke="${C}" stroke-width="3.5" stroke-linejoin="round"/>
+    `:itemId==="cloud_cape"?art=`
+      <ellipse cx="200" cy="340" rx="124" ry="18" fill="#DFEFF9" opacity="0.8"/>
+      <!-- Pelerin kuma\u015F\u0131 -->
+      <path d="M 146 116 L 254 116 L 318 308 C 254 328 146 328 82 308 Z" fill="#78B7DC" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Bulut & y\u0131ld\u0131z desenleri -->
+      <path d="M 156 226 C 156 206 184 200 198 212 C 212 196 248 202 252 224 C 266 226 266 248 246 248 L 166 248 C 152 248 150 234 156 226 Z" fill="#FFFDF8" stroke="${C}" stroke-width="3.5"/>
+      <circle cx="152" cy="172" r="8" fill="#FCE29C"/>
+      <circle cx="250" cy="178" r="7" fill="#FCE29C"/>
+      <circle cx="204" cy="284" r="9" fill="#FCE29C"/>
+      <!-- Yaka & y\u0131ld\u0131z toka -->
+      <path d="M 134 104 Q 200 134 266 104 L 256 132 Q 200 160 144 132 Z" fill="#FFFDF8" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <circle cx="200" cy="136" r="14" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+    `:art=`
+      <!-- I\u015F\u0131k halesi -->
+      <circle cx="200" cy="186" r="118" fill="#FCE59B" opacity="0.4"/>
+      <path d="M 122 174 C 122 92 278 92 278 174 L 252 272 C 234 282 166 282 148 272 Z" fill="#F5AC62" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse cx="200" cy="184" rx="54" ry="70" fill="#FFE8A3" opacity="0.8"/>
+      <ellipse cx="200" cy="272" rx="52" ry="12" fill="#D47E44" stroke="${C}" stroke-width="4.5"/>
+      <!-- Y\u0131ld\u0131z kesikleri & p\xFCsk\xFCl -->
+      <path d="M 200 140 L 208 160 L 228 162 L 212 176 L 216 196 L 200 186 L 184 196 L 188 176 L 172 162 L 192 160 Z" fill="#FFFDF8" stroke="${C}" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M 200 284 L 200 326 M 188 300 L 182 332 M 212 300 L 218 332" stroke="#E86F5C" stroke-width="5" stroke-linecap="round"/>
+    `,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="${itemId}">
+    <defs>${paperFilter(id)}</defs>
+    <g filter="url(#${id}_paper)">${art}</g>
+  </svg>`}function renderWonderlandSceneSvg(sceneId,uid="p33_sc"){const id=`${uid}_${sceneId}`;return sceneId==="wooden_toyshop_window"?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Ah\u015Fap Oyuncak\xE7\u0131 Vitrini">
+      <defs>
+        ${paperFilter(id)}
+        <linearGradient id="${id}_bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFF5DF"/>
+          <stop offset="100%" stop-color="#F6E3C3"/>
+        </linearGradient>
+      </defs>
+      <g filter="url(#${id}_paper)">
+        <rect width="1280" height="720" fill="url(#${id}_bg)"/>
+        <!-- K\u0131rm\u0131z\u0131-krem tente -->
+        <path d="M 0 0 L 1280 0 L 1280 118 Q 1180 148 1080 118 T 880 118 T 680 118 T 480 118 T 280 118 T 80 118 L 0 118 Z" fill="#E46F61" stroke="${C}" stroke-width="5"/>
+        <rect x="160" y="0" width="120" height="122" fill="#FFF8EA" opacity="0.85"/>
+        <rect x="440" y="0" width="120" height="122" fill="#FFF8EA" opacity="0.85"/>
+        <rect x="720" y="0" width="120" height="122" fill="#FFF8EA" opacity="0.85"/>
+        <rect x="1000" y="0" width="120" height="122" fill="#FFF8EA" opacity="0.85"/>
+        <!-- Ah\u015Fap vitrin raflar\u0131 -->
+        <rect x="96" y="294" width="1088" height="24" rx="10" fill="#C98E62" stroke="${C}" stroke-width="4.5"/>
+        <rect x="96" y="512" width="1088" height="28" rx="10" fill="#B87A4E" stroke="${C}" stroke-width="5"/>
+        <!-- Raf \xFCst\xFC minik dekor bloklar -->
+        <rect x="150" y="236" width="56" height="56" rx="8" fill="#78B7DC" stroke="${C}" stroke-width="4"/>
+        <rect x="214" y="246" width="46" height="46" rx="8" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+        <rect x="1030" y="236" width="58" height="56" rx="8" fill="#EC8BA4" stroke="${C}" stroke-width="4"/>
+        <!-- S\u0131cak \u0131\u015F\u0131k dizisi -->
+        <path d="M 110 156 Q 640 210 1170 156" fill="none" stroke="${C}" stroke-width="3.5"/>
+        <circle cx="280" cy="174" r="11" fill="#FCE29C" stroke="${C}" stroke-width="3"/>
+        <circle cx="520" cy="186" r="11" fill="#FCE29C" stroke="${C}" stroke-width="3"/>
+        <circle cx="760" cy="186" r="11" fill="#FCE29C" stroke="${C}" stroke-width="3"/>
+        <circle cx="1000" cy="174" r="11" fill="#FCE29C" stroke="${C}" stroke-width="3"/>
+        <!-- Zemin hal\u0131s\u0131 -->
+        <ellipse cx="640" cy="634" rx="340" ry="44" fill="#E8C69B" stroke="${C}" stroke-width="4" stroke-dasharray="10 10"/>
+      </g>
+    </svg>`:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Bulutlu Masal \u015Eatosu Avlusu">
+    <defs>
+      ${paperFilter(id)}
+      <linearGradient id="${id}_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#D7C8F5"/>
+        <stop offset="55%" stop-color="#F6DCEB"/>
+        <stop offset="100%" stop-color="#FFF5DF"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${id}_paper)">
+      <rect width="1280" height="720" fill="url(#${id}_sky)"/>
+      <!-- Pastel Masal \u015Eatosu Kuleleri -->
+      <g stroke="${C}" stroke-width="4.5" stroke-linejoin="round">
+        <rect x="350" y="256" width="96" height="236" fill="#FFFDF8"/>
+        <polygon points="338,258 398,158 458,258" fill="#8BC4E6"/>
+        <rect x="834" y="256" width="96" height="236" fill="#FFFDF8"/>
+        <polygon points="822,258 882,158 942,258" fill="#EC9DB4"/>
+        <rect x="572" y="196" width="136" height="296" fill="#FFF8EE"/>
+        <polygon points="554,198 640,78 726,198" fill="#A995DE"/>
+        <rect x="446" y="320" width="388" height="172" fill="#FFFDF8"/>
+        <!-- \u015Eato kap\u0131s\u0131 -->
+        <path d="M 592 492 L 592 402 C 592 368 688 368 688 402 L 688 492 Z" fill="#C98E62"/>
+      </g>
+      <!-- Bayraklar -->
+      <path d="M 640 78 L 640 42 L 678 54 L 640 66" fill="#F7CE68" stroke="${C}" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- Bulutlu avlu zemini -->
+      <path d="M 0 514 Q 210 462 420 508 T 860 508 T 1280 496 L 1280 720 L 0 720 Z" fill="#FFFDF8" stroke="${C}" stroke-width="4.5"/>
+      <ellipse cx="640" cy="604" rx="220" ry="34" fill="#EFE7FA" stroke="${C}" stroke-width="3.5" stroke-dasharray="10 10"/>
+    </g>
+  </svg>`}function renderWonderlandCoverSvg(taleId,uid="p33_cov"){const tale=getWonderlandTaleById(taleId),id=`${uid}_${tale.id}`;let motif="";return tale.coverMotif==="snowman"?motif=`
+      <circle cx="200" cy="264" r="64" fill="#FFFDF8" stroke="${C}" stroke-width="5"/>
+      <circle cx="200" cy="176" r="46" fill="#FFFDF8" stroke="${C}" stroke-width="5"/>
+      <path d="M 156 212 Q 200 228 244 212 L 240 232 Q 200 248 160 232 Z" fill="#E86F5C" stroke="${C}" stroke-width="4"/>
+      <path d="M 200 176 L 238 184 L 200 192 Z" fill="#F2944B" stroke="${C}" stroke-width="3.5"/>
+      <circle cx="186" cy="164" r="5" fill="${C}"/>
+      <circle cx="214" cy="164" r="5" fill="${C}"/>
+      <path d="M 164 138 L 236 138 L 228 96 L 172 96 Z" fill="#6FA9DC" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+    `:tale.coverMotif==="aurora"?motif=`
+      <path d="M 54 156 Q 154 90 250 144 T 346 116 L 346 184 Q 246 210 150 176 T 54 204 Z" fill="#8CE2C4" opacity="0.6"/>
+      <path d="M 70 280 Q 200 246 330 280" fill="none" stroke="#FFFDF8" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 134 268 L 266 268" stroke="#E06B5E" stroke-width="16" stroke-linecap="round"/>
+      <circle cx="290" cy="108" r="24" fill="#FCE7A2" stroke="${C}" stroke-width="4"/>
+      <path d="M 160 206 L 194 206 L 200 244 L 154 244 Z" fill="#86BFE0" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+    `:tale.coverMotif==="ladybug"?motif=`
+      <ellipse cx="200" cy="236" rx="76" ry="66" fill="#E46A5D" stroke="${C}" stroke-width="5"/>
+      <line x1="200" y1="172" x2="200" y2="300" stroke="${C}" stroke-width="4.5"/>
+      <circle cx="164" cy="220" r="11" fill="${C}"/>
+      <circle cx="236" cy="220" r="11" fill="${C}"/>
+      <circle cx="174" cy="264" r="9" fill="${C}"/>
+      <circle cx="226" cy="264" r="9" fill="${C}"/>
+      <ellipse cx="200" cy="162" rx="46" ry="32" fill="#5A4C46" stroke="${C}" stroke-width="4.5"/>
+      <circle cx="186" cy="158" r="5" fill="#FFFDF8"/>
+      <circle cx="214" cy="158" r="5" fill="#FFFDF8"/>
+    `:tale.coverMotif==="firefly"?motif=`
+      <circle cx="236" cy="228" r="64" fill="#FCE588" opacity="0.45"/>
+      <ellipse cx="188" cy="152" rx="38" ry="22" transform="rotate(-22 188 152)" fill="#DCEEF9" stroke="${C}" stroke-width="4"/>
+      <ellipse cx="204" cy="216" rx="68" ry="42" fill="#6C627A" stroke="${C}" stroke-width="5"/>
+      <circle cx="242" cy="224" r="28" fill="#FBE075" stroke="${C}" stroke-width="4"/>
+      <circle cx="144" cy="198" r="32" fill="#827792" stroke="${C}" stroke-width="4.5"/>
+      <circle cx="136" cy="194" r="4.5" fill="#FFFDF8"/>
+      <circle cx="154" cy="194" r="4.5" fill="#FFFDF8"/>
+    `:tale.coverMotif==="toyshop"?motif=`
+      <rect x="116" y="182" width="168" height="122" rx="20" fill="#9D88D6" stroke="${C}" stroke-width="5"/>
+      <path d="M 200 92 L 212 120 L 242 124 L 220 144 L 226 174 L 200 158 L 174 174 L 180 144 L 158 124 L 188 120 Z" fill="#F7CE68" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      ${softFace(200,240,15)}
+    `:motif=`
+      <circle cx="118" cy="130" r="18" fill="#DDF3FC" stroke="#78B7DC" stroke-width="3.5"/>
+      <circle cx="290" cy="136" r="14" fill="#FDE6F0" stroke="#EC8BA4" stroke-width="3.5"/>
+      <ellipse cx="200" cy="252" rx="62" ry="58" fill="#78B979" stroke="${C}" stroke-width="5"/>
+      <ellipse cx="200" cy="260" rx="34" ry="36" fill="#DCEEC8"/>
+      <circle cx="200" cy="160" r="48" fill="#88C789" stroke="${C}" stroke-width="5"/>
+      ${softFace(200,156,14)}
+      <path d="M 164 116 L 178 96 L 200 112 L 222 96 L 236 116 Z" fill="#F5C451" stroke="${C}" stroke-width="4" stroke-linejoin="round"/>
+    `,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="${tale.titleTr}">
+    <defs>${paperFilter(id)}</defs>
+    <g filter="url(#${id}_paper)">
+      <rect x="24" y="24" width="352" height="352" rx="38" fill="${tale.accent}" opacity="0.22" stroke="${C}" stroke-width="5"/>
+      <rect x="40" y="40" width="320" height="320" rx="28" fill="#FFFDF8" stroke="${C}" stroke-width="3.5"/>
+      ${motif}
+    </g>
+  </svg>`}typeof window<"u"&&(window.BDS_WONDERLAND_PACK33={CLASSIC_TOYS_4,CASTLE_ITEMS_4,WONDERLAND_SCENES_2,WONDERLAND_TALES_6,getWonderlandTaleById,playMusicBoxCue,renderClassicToySvg,renderCastleItemSvg,renderWonderlandSceneSvg,renderWonderlandCoverSvg})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},C="#3D322C";function paperFilter(uid){return`<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter>`}function happyFace(cx,cy,sep=14){return`
+    <circle cx="${cx-sep}" cy="${cy}" r="5" fill="${C}"/>
+    <circle cx="${cx-sep+1.5}" cy="${cy-1.5}" r="1.8" fill="#FFFDF8"/>
+    <circle cx="${cx+sep}" cy="${cy}" r="5" fill="${C}"/>
+    <circle cx="${cx+sep+1.5}" cy="${cy-1.5}" r="1.8" fill="#FFFDF8"/>
+    <ellipse cx="${cx-sep-8}" cy="${cy+9}" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+    <ellipse cx="${cx+sep+8}" cy="${cy+9}" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+    <path d="M ${cx-8} ${cy+10} Q ${cx} ${cy+19} ${cx+8} ${cy+10}" fill="none" stroke="${C}" stroke-width="3.2" stroke-linecap="round"/>
+  `}const SANDCASTLE_PARTS_6=[{id:"main_tower",tr:"Orta Kum Kulesi",en:"Center Sand Tower",cheerTr:"Kocaman yumu\u015Fac\u0131k orta kum kulemiz y\xFCkseldi!",accent:"#E8C58E",noteFreq:523.25},{id:"shell_gate",tr:"Deniz Kabu\u011Fu Kap\u0131",en:"Seashell Gate",cheerTr:"Sedef kabuklu kap\u0131 kalemize \xE7ok yak\u0131\u015Ft\u0131!",accent:"#EC9DB4",noteFreq:587.33},{id:"waving_flag",tr:"Dalgalanan Plaj Bayra\u011F\u0131",en:"Waving Beach Flag",cheerTr:"R\xFCzg\xE2rda ne\u015Feyle dalgalanan bayrak en tepeye dikildi!",accent:"#E46F61",noteFreq:659.25},{id:"star_turret",tr:"Y\u0131ld\u0131zl\u0131 Kule Ba\u015Fl\u0131\u011F\u0131",en:"Starry Turret Cap",cheerTr:"G\xFCne\u015F \u0131\u015F\u0131\u011F\u0131nda parlayan kule \xE7at\u0131s\u0131 haz\u0131r!",accent:"#78B7DC",noteFreq:698.46},{id:"wood_bridge",tr:"Minik Ah\u015Fap K\xF6pr\xFC",en:"Little Wood Bridge",cheerTr:"Yenge\xE7 dostumuz bu minik k\xF6pr\xFCden ge\xE7ebilir!",accent:"#C98E62",noteFreq:783.99},{id:"starfish_badge",tr:"Denizy\u0131ld\u0131z\u0131 S\xFCs\xFC",en:"Starfish Ornament",cheerTr:"G\xFCl\xFCmseyen denizy\u0131ld\u0131z\u0131 kalemizin u\u011Fur rozeti oldu!",accent:"#F29B59",noteFreq:880}],BEACH_ITEMS_6=[{id:"beach_ball",tr:"\xC7izgili Plaj Topu",en:"Striped Beach Ball",soundTr:"Z\u0131p z\u0131p! Reng\xE2renk top kumda z\u0131pl\u0131yor!",accent:"#E86F5C",noteFreq:523.25},{id:"bucket_spade",tr:"Kova & K\xFCrek Tak\u0131m\u0131",en:"Bucket & Spade",soundTr:"Kumu doldur, ters \xE7evir, i\u015Fte harika bir kule!",accent:"#F5C451",noteFreq:587.33},{id:"friendly_crab",tr:"G\xFCl\xFCmseyen Pembe Yenge\xE7",en:"Friendly Pink Crab",soundTr:"T\u0131k t\u0131k yan yan y\xFCr\xFCyorum, merhaba arkada\u015F\u0131m!",accent:"#EA7D7B",noteFreq:659.25},{id:"happy_seagull",tr:"Ne\u015Feli Mart\u0131",en:"Happy Seagull",soundTr:"Viiik viik! Deniz r\xFCzg\xE2r\u0131nda s\xFCz\xFCl\xFCyorum!",accent:"#82B8DC",noteFreq:698.46},{id:"beach_umbrella",tr:"\xC7izgili Plaj \u015Eemsiyesi",en:"Striped Beach Umbrella",soundTr:"G\xF6lgede dinlenip su i\xE7mek harika hissettiriyor!",accent:"#6FA9DC",noteFreq:783.99},{id:"duck_floatie",tr:"\xD6rdekli Y\xFCzme Simidi",en:"Duck Swim Ring",soundTr:"Vak vak! S\u0131\u011F sularda g\xFCvenle y\xFCz\xFCyoruz!",accent:"#F7CE68",noteFreq:880}],BEACH_TREATS_2=[{id:"watermelon_slice",tr:"Tatl\u0131 Karpuz Dilimi",en:"Sweet Watermelon Slice",cheerTr:"Serin ve sulu yaz karpuzu hepimizi ferahlatt\u0131!",accent:"#E46A6A"},{id:"spiral_seashell",tr:"Sarmal Deniz Kabu\u011Fu",en:"Spiral Seashell",cheerTr:"Kula\u011F\u0131na yakla\u015Ft\u0131r, denizin f\u0131s\u0131lt\u0131s\u0131n\u0131 duyacaks\u0131n!",accent:"#F2B9A5"}],BEACH_SCENES_2=[{id:"sunny_sand_bay",tr:"G\xFCne\u015Fli Kum Koyu",en:"Sunny Sand Bay",mood:"day",descTr:"Yumu\u015Fak alt\u0131n kumlar ve turkuaz dalgalarla kumdan kale kurma sahnesi."},{id:"sunset_lighthouse_beach",tr:"G\xFCn Bat\u0131m\u0131 Fener Plaj\u0131",en:"Sunset Lighthouse Beach",mood:"sunset",descTr:"Pembe-turuncu g\xF6ky\xFCz\xFCnde deniz feneri \u0131\u015F\u0131\u011F\u0131yla huzurlu ak\u015Fam plaj\u0131."}];function playBeachWaveCue(freq=587.33){if(typeof window>"u")return;const AudioCtx=__bdsSes();if(AudioCtx)try{const ctx=new AudioCtx,now=ctx.currentTime;[freq,freq*1.25,freq*1.5].forEach((f,idx)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle",osc.frequency.setValueAtTime(f,now+idx*.065),gain.gain.setValueAtTime(.001,now+idx*.065),gain.gain.exponentialRampToValueAtTime(.09,now+idx*.065+.02),gain.gain.exponentialRampToValueAtTime(1e-4,now+idx*.065+.38),osc.connect(gain),gain.connect(ctx.destination),osc.start(now+idx*.065),osc.stop(now+idx*.065+.4)})}catch{}}function renderSandcastlePartSvg(partId,uid="p34_sc"){const id=`${uid}_${partId}`;let art="";return partId==="main_tower"?art=`
+      <ellipse cx="200" cy="336" rx="124" ry="18" fill="#EFE1C8" opacity="0.8"/>
+      <path d="M 106 324 L 122 146 L 278 146 L 294 324 Z" fill="#E8C58E" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Kale bur\xE7lar\u0131 -->
+      <path d="M 110 146 L 110 108 L 146 108 L 146 130 L 182 130 L 182 108 L 218 108 L 218 130 L 254 130 L 254 108 L 290 108 L 290 146 Z" fill="#F0D2A2" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Pencere kemeri -->
+      <path d="M 176 238 L 176 196 C 176 176 224 176 224 196 L 224 238 Z" fill="#8A6C52" stroke="${C}" stroke-width="4.5"/>
+      <circle cx="148" cy="276" r="5" fill="#C49A62"/>
+      <circle cx="252" cy="264" r="6" fill="#C49A62"/>
+      <circle cx="238" cy="296" r="4" fill="#C49A62"/>
+    `:partId==="shell_gate"?art=`
+      <ellipse cx="200" cy="336" rx="124" ry="18" fill="#EFE1C8" opacity="0.8"/>
+      <path d="M 104 324 L 104 192 C 104 104 296 104 296 192 L 296 324 Z" fill="#F2B9A5" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 134 324 L 134 214 C 134 150 266 150 266 214 L 266 324 Z" fill="#FFF2E6" stroke="${C}" stroke-width="4.5"/>
+      <!-- Deniz kabu\u011Fu yelpazesi \xFCstte -->
+      <path d="M 154 148 C 154 106 246 106 246 148 Z" fill="#EC8BA4" stroke="${C}" stroke-width="4.5"/>
+      <path d="M 200 116 L 200 148 M 176 122 L 188 148 M 224 122 L 212 148" stroke="#FFFDF8" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="200" cy="256" r="14" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+    `:partId==="waving_flag"?art=`
+      <ellipse cx="200" cy="336" rx="96" ry="16" fill="#EFE1C8" opacity="0.8"/>
+      <line x1="142" y1="88" x2="142" y2="328" stroke="#8C6245" stroke-width="12" stroke-linecap="round"/>
+      <line x1="142" y1="88" x2="142" y2="328" stroke="${C}" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="142" cy="84" r="12" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+      <path d="M 148 98 C 204 82 246 126 306 106 L 284 152 L 306 196 C 246 216 204 172 148 188 Z" fill="#E46F61" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 218 124 L 225 142 L 244 144 L 230 156 L 234 174 L 218 164 L 202 174 L 206 156 L 192 144 L 211 142 Z" fill="#FFF7DF" stroke="${C}" stroke-width="3.5" stroke-linejoin="round"/>
+    `:partId==="star_turret"?art=`
+      <ellipse cx="200" cy="334" rx="118" ry="18" fill="#EFE1C8" opacity="0.8"/>
+      <path d="M 122 320 L 122 222 L 278 222 L 278 320 Z" fill="#E8C58E" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <polygon points="94,228 200,82 306,228" fill="#78B7DC" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="200" cy="76" r="14" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+      <circle cx="174" cy="176" r="9" fill="#FFF7DF"/>
+      <circle cx="224" cy="186" r="8" fill="#FFF7DF"/>
+      <circle cx="200" cy="144" r="7" fill="#FFF7DF"/>
+    `:partId==="wood_bridge"?art=`
+      <ellipse cx="200" cy="326" rx="142" ry="18" fill="#D5ECF7" opacity="0.8"/>
+      <path d="M 64 268 Q 200 184 336 268 L 336 300 Q 200 226 64 300 Z" fill="#C98E62" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 80 206 Q 200 132 320 206" fill="none" stroke="#B67A4F" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 80 206 Q 200 132 320 206" fill="none" stroke="${C}" stroke-width="4" stroke-linecap="round"/>
+      <line x1="94" y1="204" x2="94" y2="274" stroke="${C}" stroke-width="6" stroke-linecap="round"/>
+      <line x1="164" y1="176" x2="164" y2="242" stroke="${C}" stroke-width="6" stroke-linecap="round"/>
+      <line x1="236" y1="176" x2="236" y2="242" stroke="${C}" stroke-width="6" stroke-linecap="round"/>
+      <line x1="306" y1="204" x2="306" y2="274" stroke="${C}" stroke-width="6" stroke-linecap="round"/>
+    `:art=`
+      <ellipse cx="200" cy="336" rx="112" ry="18" fill="#EFE1C8" opacity="0.8"/>
+      <path d="M 200 72 C 216 72 228 134 242 152 C 258 164 322 154 326 172 C 330 190 272 216 264 234 C 258 252 288 308 272 320 C 256 332 216 286 200 286 C 184 286 144 332 128 320 C 112 308 142 252 136 234 C 128 216 70 190 74 172 C 78 154 142 164 158 152 C 172 134 184 72 200 72 Z" fill="#F29B59" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="200" cy="126" r="6" fill="#FCE29C"/>
+      <circle cx="136" cy="186" r="6" fill="#FCE29C"/>
+      <circle cx="264" cy="186" r="6" fill="#FCE29C"/>
+      ${happyFace(200,206,15)}
+    `,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="${partId}">
+    <defs>${paperFilter(id)}</defs>
+    <g filter="url(#${id}_paper)">${art}</g>
+  </svg>`}function renderBeachItemSvg(itemId,uid="p34_bi"){const id=`${uid}_${itemId}`;let art="";return itemId==="beach_ball"?art=`
+      <ellipse cx="200" cy="336" rx="104" ry="16" fill="#EFE1C8" opacity="0.8"/>
+      <circle cx="200" cy="200" r="118" fill="#FFFDF8" stroke="${C}" stroke-width="5"/>
+      <path d="M 200 82 C 142 124 142 276 200 318 C 122 318 82 262 82 200 C 82 138 122 82 200 82 Z" fill="#E86F5C" stroke="${C}" stroke-width="4.5"/>
+      <path d="M 200 82 C 258 124 258 276 200 318 C 278 318 318 262 318 200 C 318 138 278 82 200 82 Z" fill="#6FA9DC" stroke="${C}" stroke-width="4.5"/>
+      <path d="M 200 82 C 166 138 166 262 200 318 C 234 262 234 138 200 82 Z" fill="#F7CE68" stroke="${C}" stroke-width="4.5"/>
+      <circle cx="200" cy="196" r="24" fill="#FFFDF8" stroke="${C}" stroke-width="4.5"/>
+    `:itemId==="bucket_spade"?art=`
+      <ellipse cx="200" cy="340" rx="118" ry="16" fill="#EFE1C8" opacity="0.8"/>
+      <!-- K\xFCrek -->
+      <path d="M 262 114 L 296 294" stroke="#6FA9DC" stroke-width="14" stroke-linecap="round"/>
+      <path d="M 262 114 L 296 294" stroke="${C}" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="258" cy="100" r="20" fill="none" stroke="${C}" stroke-width="6"/>
+      <path d="M 272 268 L 326 260 L 320 320 C 316 336 286 340 278 324 Z" fill="#6FA9DC" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Kova sap\u0131 -->
+      <path d="M 102 182 C 102 104 254 104 254 182" fill="none" stroke="${C}" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Kova g\xF6vdesi -->
+      <path d="M 96 176 L 260 176 L 238 322 C 236 334 120 334 118 322 Z" fill="#F5C451" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="88" y="162" width="180" height="24" rx="12" fill="#E86F5C" stroke="${C}" stroke-width="5"/>
+      <path d="M 178 224 L 186 244 L 206 246 L 190 260 L 194 280 L 178 270 L 162 280 L 166 260 L 150 246 L 170 244 Z" fill="#FFFDF8" stroke="${C}" stroke-width="4" stroke-linejoin="round"/>
+    `:itemId==="friendly_crab"?art=`
+      <ellipse cx="200" cy="330" rx="124" ry="18" fill="#EFE1C8" opacity="0.8"/>
+      <!-- K\u0131ska\xE7lar -->
+      <path d="M 124 206 L 94 166" stroke="${C}" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 94 168 C 66 154 68 114 98 114 C 104 128 96 138 110 144 C 118 134 112 120 122 114 C 140 124 132 162 94 168 Z" fill="#EA7D7B" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M 276 206 L 306 166" stroke="${C}" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 306 168 C 334 154 332 114 302 114 C 296 128 304 138 290 144 C 282 134 288 120 278 114 C 260 124 268 162 306 168 Z" fill="#EA7D7B" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Ayaklar -->
+      <path d="M 118 264 L 84 286 M 134 286 L 106 312 M 282 264 L 316 286 M 266 286 L 294 312" stroke="${C}" stroke-width="7" stroke-linecap="round"/>
+      <!-- G\xF6z saplar\u0131 -->
+      <line x1="168" y1="184" x2="162" y2="144" stroke="${C}" stroke-width="6" stroke-linecap="round"/>
+      <line x1="232" y1="184" x2="238" y2="144" stroke="${C}" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="162" cy="138" r="16" fill="#FFFDF8" stroke="${C}" stroke-width="4.5"/>
+      <circle cx="164" cy="138" r="6" fill="${C}"/>
+      <circle cx="238" cy="138" r="16" fill="#FFFDF8" stroke="${C}" stroke-width="4.5"/>
+      <circle cx="236" cy="138" r="6" fill="${C}"/>
+      <!-- G\xF6vde -->
+      <ellipse cx="200" cy="242" rx="92" ry="64" fill="#EA7D7B" stroke="${C}" stroke-width="5"/>
+      <ellipse cx="152" cy="248" rx="9" ry="5" fill="#F8BDC4" opacity="0.7"/>
+      <ellipse cx="248" cy="248" rx="9" ry="5" fill="#F8BDC4" opacity="0.7"/>
+      <path d="M 180 250 Q 200 268 220 250" fill="none" stroke="${C}" stroke-width="4" stroke-linecap="round"/>
+    `:itemId==="happy_seagull"?art=`
+      <ellipse cx="200" cy="340" rx="94" ry="16" fill="#EFE1C8" opacity="0.8"/>
+      <!-- Bacaklar -->
+      <path d="M 180 278 L 180 326 L 164 330 M 222 278 L 222 326 L 238 330" fill="none" stroke="#F2A44F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- G\xF6vde -->
+      <path d="M 114 234 C 114 186 156 172 214 176 C 266 180 306 206 314 234 C 284 274 232 288 182 284 C 138 280 114 260 114 234 Z" fill="#FFFDF8" stroke="${C}" stroke-width="5"/>
+      <!-- Gri kanat -->
+      <path d="M 164 218 C 206 196 266 206 290 236 C 254 256 200 258 164 242 Z" fill="#A6BFD4" stroke="${C}" stroke-width="4.5"/>
+      <!-- Ba\u015F & Denizci \u015Fapkas\u0131 -->
+      <circle cx="156" cy="154" r="46" fill="#FFFDF8" stroke="${C}" stroke-width="5"/>
+      <path d="M 122 120 Q 156 96 190 120 L 184 134 L 128 134 Z" fill="#6FA9DC" stroke="${C}" stroke-width="4"/>
+      <path d="M 112 152 L 76 164 L 114 172 Z" fill="#F2A44F" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <circle cx="144" cy="150" r="5.5" fill="${C}"/>
+      <ellipse cx="156" cy="166" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+    `:itemId==="beach_umbrella"?art=`
+      <ellipse cx="200" cy="342" rx="108" ry="16" fill="#EFE1C8" opacity="0.8"/>
+      <line x1="200" y1="96" x2="200" y2="338" stroke="#C98E62" stroke-width="12" stroke-linecap="round"/>
+      <line x1="200" y1="96" x2="200" y2="338" stroke="${C}" stroke-width="4" stroke-linecap="round"/>
+      <!-- \u015Eemsiye kubbesi -->
+      <path d="M 64 222 C 74 102 326 102 336 222 Q 290 202 254 222 Q 200 200 146 222 Q 110 202 64 222 Z" fill="#6FA9DC" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 146 222 C 156 128 184 108 200 108 C 216 108 244 128 254 222 Q 200 200 146 222 Z" fill="#FFFDF8" stroke="${C}" stroke-width="4.5"/>
+      <circle cx="200" cy="96" r="10" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+    `:art=`
+      <ellipse cx="200" cy="336" rx="122" ry="18" fill="#D5ECF7" opacity="0.8"/>
+      <!-- Simit halkas\u0131 -->
+      <ellipse cx="200" cy="254" rx="118" ry="62" fill="#F7CE68" stroke="${C}" stroke-width="5"/>
+      <ellipse cx="200" cy="252" rx="58" ry="26" fill="#DDF3FC" stroke="${C}" stroke-width="4.5"/>
+      <!-- \xD6rdek ba\u015F\u0131 & g\xFCne\u015F g\xF6zl\xFC\u011F\xFC -->
+      <circle cx="132" cy="156" r="46" fill="#F7CE68" stroke="${C}" stroke-width="5"/>
+      <path d="M 88 158 C 64 156 64 180 94 178 Z" fill="#F2944B" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect x="104" y="138" width="26" height="18" rx="7" fill="#5D7FA3" stroke="${C}" stroke-width="4"/>
+      <rect x="138" y="138" width="26" height="18" rx="7" fill="#5D7FA3" stroke="${C}" stroke-width="4"/>
+      <line x1="130" y1="146" x2="138" y2="146" stroke="${C}" stroke-width="4"/>
+      <path d="M 122 174 Q 134 184 146 174" fill="none" stroke="${C}" stroke-width="3.5" stroke-linecap="round"/>
+    `,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="${itemId}">
+    <defs>${paperFilter(id)}</defs>
+    <g filter="url(#${id}_paper)">${art}</g>
+  </svg>`}function renderBeachTreatSvg(treatId,uid="p34_bt"){const id=`${uid}_${treatId}`,art=treatId==="watermelon_slice"?`
+      <ellipse cx="200" cy="322" rx="124" ry="18" fill="#EFE1C8" opacity="0.8"/>
+      <path d="M 68 184 A 136 136 0 0 0 332 184 Z" fill="#6DB378" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 86 184 A 118 118 0 0 0 314 184 Z" fill="#FFFDF8" stroke="${C}" stroke-width="4"/>
+      <path d="M 98 184 A 104 104 0 0 0 302 184 Z" fill="#E86F6A" stroke="${C}" stroke-width="4.5"/>
+      <ellipse cx="144" cy="218" rx="5" ry="9" transform="rotate(-20 144 218)" fill="${C}"/>
+      <ellipse cx="256" cy="218" rx="5" ry="9" transform="rotate(20 256 218)" fill="${C}"/>
+      <ellipse cx="170" cy="256" rx="5" ry="8" fill="${C}"/>
+      <ellipse cx="230" cy="256" rx="5" ry="8" fill="${C}"/>
+      ${happyFace(200,214,16)}
+    `:`
+      <ellipse cx="200" cy="330" rx="112" ry="18" fill="#EFE1C8" opacity="0.8"/>
+      <path d="M 96 220 C 96 124 304 124 304 220 C 304 282 252 316 200 316 C 148 316 96 282 96 220 Z" fill="#F5C3B3" stroke="${C}" stroke-width="5"/>
+      <path d="M 200 132 L 200 314 M 154 146 L 180 312 M 246 146 L 220 312 M 118 178 L 164 306 M 282 178 L 236 306" stroke="${C}" stroke-width="3.5" opacity="0.55" stroke-linecap="round"/>
+      <circle cx="200" cy="224" r="34" fill="#FFF4EC" stroke="${C}" stroke-width="4"/>
+      ${happyFace(200,222,12)}
+    `;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="${treatId}">
+    <defs>${paperFilter(id)}</defs>
+    <g filter="url(#${id}_paper)">${art}</g>
+  </svg>`}function renderBeachSceneSvg(sceneId,uid="p34_sc"){const id=`${uid}_${sceneId}`;return sceneId==="sunny_sand_bay"?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="G\xFCne\u015Fli Kum Koyu">
+      <defs>
+        ${paperFilter(id)}
+        <linearGradient id="${id}_sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#AEE0F8"/>
+          <stop offset="100%" stop-color="#EBF8FD"/>
+        </linearGradient>
+      </defs>
+      <g filter="url(#${id}_paper)">
+        <rect width="1280" height="720" fill="url(#${id}_sky)"/>
+        <circle cx="1090" cy="126" r="62" fill="#FCE29C" stroke="${C}" stroke-width="4.5"/>
+        <!-- Turkuaz deniz -->
+        <rect x="0" y="344" width="1280" height="190" fill="#74C4DC" stroke="${C}" stroke-width="4"/>
+        <path d="M 0 468 Q 160 440 320 468 T 640 468 T 960 468 T 1280 468 L 1280 540 L 0 540 Z" fill="#A5DFEE"/>
+        <!-- Minik yelkenli -->
+        <path d="M 210 356 L 310 356 L 292 384 L 228 384 Z" fill="#E86F5C" stroke="${C}" stroke-width="4" stroke-linejoin="round"/>
+        <polygon points="260,264 260,350 306,350" fill="#FFFDF8" stroke="${C}" stroke-width="4" stroke-linejoin="round"/>
+        <!-- Alt\u0131n kum plaj\u0131 -->
+        <path d="M 0 486 Q 360 442 740 494 T 1280 476 L 1280 720 L 0 720 Z" fill="#F4DCAD" stroke="${C}" stroke-width="4.5"/>
+        <!-- Kumdan kale sahne yuvas\u0131 -->
+        <ellipse cx="640" cy="604" rx="210" ry="38" fill="#E9CB92" stroke="${C}" stroke-width="3.5" stroke-dasharray="10 10"/>
+      </g>
+    </svg>`:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="G\xFCn Bat\u0131m\u0131 Fener Plaj\u0131">
+    <defs>
+      ${paperFilter(id)}
+      <linearGradient id="${id}_sun" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#D4B5E8"/>
+        <stop offset="48%" stop-color="#F8C6B8"/>
+        <stop offset="100%" stop-color="#FCE5A6"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${id}_paper)">
+      <rect width="1280" height="720" fill="url(#${id}_sun)"/>
+      <circle cx="640" cy="340" r="88" fill="#FFE69A" stroke="${C}" stroke-width="4"/>
+      <rect x="0" y="366" width="1280" height="170" fill="#86B4D4" stroke="${C}" stroke-width="4"/>
+      <!-- Kayal\u0131k & Deniz Feneri -->
+      <path d="M 940 440 Q 1080 340 1280 380 L 1280 540 L 900 540 Z" fill="#9E8F84" stroke="${C}" stroke-width="4.5"/>
+      <path d="M 1046 392 L 1062 210 L 1118 210 L 1134 392 Z" fill="#FFFDF8" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect x="1055" y="264" width="70" height="36" fill="#E46F61" stroke="${C}" stroke-width="3.5"/>
+      <rect x="1058" y="176" width="64" height="34" rx="6" fill="#FFE69A" stroke="${C}" stroke-width="4"/>
+      <polygon points="1048,176 1090,136 1132,176" fill="#E46F61" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M 0 492 Q 360 456 760 502 T 1280 486 L 1280 720 L 0 720 Z" fill="#EED0A2" stroke="${C}" stroke-width="4.5"/>
+    </g>
+  </svg>`}typeof window<"u"&&(window.BDS_BEACH_PACK34={SANDCASTLE_PARTS_6,BEACH_ITEMS_6,BEACH_TREATS_2,BEACH_SCENES_2,playBeachWaveCue,renderSandcastlePartSvg,renderBeachItemSvg,renderBeachTreatSvg,renderBeachSceneSvg})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},C="#3D322C";function paperFilter(uid){return`<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter>`}function happyFace(cx,cy,sep=14){return`
+    <circle cx="${cx-sep}" cy="${cy}" r="5" fill="${C}"/>
+    <circle cx="${cx-sep+1.5}" cy="${cy-1.5}" r="1.8" fill="#FFFDF8"/>
+    <circle cx="${cx+sep}" cy="${cy}" r="5" fill="${C}"/>
+    <circle cx="${cx+sep+1.5}" cy="${cy-1.5}" r="1.8" fill="#FFFDF8"/>
+    <ellipse cx="${cx-sep-8}" cy="${cy+9}" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+    <ellipse cx="${cx+sep+8}" cy="${cy+9}" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+    <path d="M ${cx-8} ${cy+10} Q ${cx} ${cy+19} ${cx+8} ${cy+10}" fill="none" stroke="${C}" stroke-width="3.2" stroke-linecap="round"/>
+  `}const CARNIVAL_RIDES_6=[{id:"ferris_wheel",tr:"Pastel D\xF6nme Dolap",en:"Pastel Ferris Wheel",cheerTr:"Yava\u015F\xE7a yukar\u0131 \xE7\u0131k\u0131p b\xFCt\xFCn kasabaya el sall\u0131yoruz!",accent:"#6FA9DC",noteFreq:523.25},{id:"carousel_pony",tr:"M\xFCzikli Atl\u0131kar\u0131nca",en:"Musical Carousel",cheerTr:"Tatl\u0131 bir melodiyle yukar\u0131 a\u015Fa\u011F\u0131 d\xF6n\xFCyoruz!",accent:"#EC8BA4",noteFreq:587.33},{id:"ring_toss",tr:"Renkli Halka Oyunu",en:"Ring Toss Game",cheerTr:"Halkay\u0131 at, alk\u0131\u015Flar y\xFCkselsin! Harika deneme!",accent:"#78B979",noteFreq:659.25},{id:"balloon_bunch",tr:"U\xE7an Balon Demeti",en:"Flying Balloon Bunch",cheerTr:"Reng\xE2renk balonlar g\xF6ky\xFCz\xFCnde ne\u015Feyle s\xFCz\xFCl\xFCyor!",accent:"#F5C451",noteFreq:698.46},{id:"juggling_balls",tr:"Jongl\xF6r Renkli Toplar",en:"Juggling Balls",cheerTr:"Hop bir, hop iki, hop \xFC\xE7! Ritmi yakalad\u0131k!",accent:"#E86F5C",noteFreq:783.99},{id:"popcorn_cart",tr:"Patlam\u0131\u015F M\u0131s\u0131r Arabas\u0131",en:"Popcorn Cart",cheerTr:"Pat pat pat! S\u0131cac\u0131k m\u0131s\u0131r kokusu her yeri sard\u0131!",accent:"#E46F61",noteFreq:880}],CARNIVAL_PROPS_6=[{id:"unicycle_bear",tr:"Bisikletli Ne\u015Feli Ay\u0131c\u0131k",en:"Unicycle Bear",cheerTr:"Dengede duruyorum, alk\u0131\u015Flar\u0131n\u0131z bana g\xFC\xE7 veriyor!",accent:"#C98E62",noteFreq:523.25},{id:"cotton_candy",tr:"Pofuduk Pamuk \u015Eeker",en:"Fluffy Cotton Candy",cheerTr:"Pembe bulut gibi yumu\u015Fac\u0131k \u015Fenlik ikram\u0131!",accent:"#F29EB8",noteFreq:587.33},{id:"golden_ticket",tr:"Alt\u0131n \u015Eenlik Bileti",en:"Golden Fair Ticket",cheerTr:"Biletin haz\u0131r! S\u0131rada hangi oyun var?",accent:"#F5C451",noteFreq:659.25},{id:"star_megaphone",tr:"Y\u0131ld\u0131zl\u0131 Anons Megafonu",en:"Starry Megaphone",cheerTr:"Duyduk duymad\u0131k demeyin, ne\u015Fe \u015Fenli\u011Fi ba\u015Fl\u0131yor!",accent:"#78B7DC",noteFreq:698.46},{id:"paper_pinwheel",tr:"R\xFCzg\xE2r F\u0131r\u0131lda\u011F\u0131",en:"Paper Pinwheel",cheerTr:"Derin nefes al ve \xFCfle! F\u0131r\u0131ldak f\u0131r\u0131l f\u0131r\u0131l d\xF6ns\xFCn!",accent:"#9D88D6",noteFreq:783.99},{id:"confetti_box",tr:"S\xFCrpriz Konfeti Kutusu",en:"Surprise Confetti Box",cheerTr:"S\xFCrpriz! Kutudan reng\xE2renk y\u0131ld\u0131zlar f\u0131rlad\u0131!",accent:"#78B979",noteFreq:880}],CARNIVAL_PRIZES_2=[{id:"plush_star_prize",tr:"G\xFCl\xFCmseyen Pelu\u015F Y\u0131ld\u0131z",en:"Smiling Plush Star",cheerTr:"\u015Eenlik oyunundan s\u0131cac\u0131k pelu\u015F y\u0131ld\u0131z kazand\u0131n!",accent:"#F7CE68"},{id:"fair_ribbon",tr:"Alt\u0131n Ne\u015Fe Kurdelesi",en:"Golden Joy Ribbon",cheerTr:"Kat\u0131lmak ve e\u011Flenmek en b\xFCy\xFCk \xF6d\xFCl!",accent:"#E86F5C"}],CARNIVAL_SCENES_2=[{id:"pastel_fairground_day",tr:"G\xFCne\u015Fli Pastel Lunapark",en:"Sunny Pastel Fairground",mood:"day",descTr:"\xDC\xE7gen bayraklar ve ne\u015Feli oyun stantlar\u0131yla \u0131\u015F\u0131l \u0131\u015F\u0131l g\xFCnd\xFCz lunapark\u0131."},{id:"lantern_circus_evening",tr:"Fenerli Ak\u015Fam Sirk \xC7ad\u0131r\u0131",en:"Lantern Circus Evening",mood:"twilight",descTr:"S\u0131cak ampullerle ayd\u0131nlanan \xE7izgili sirk \xE7ad\u0131r\u0131 ve ak\u015Fam g\xF6sterisi."}];function playCarouselCue(freq=587.33){if(typeof window>"u")return;const AudioCtx=__bdsSes();if(AudioCtx)try{const ctx=new AudioCtx,now=ctx.currentTime;[freq,freq*1.125,freq*1.25,freq*1.5].forEach((f,idx)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle",osc.frequency.setValueAtTime(f,now+idx*.07),gain.gain.setValueAtTime(.001,now+idx*.07),gain.gain.exponentialRampToValueAtTime(.085,now+idx*.07+.02),gain.gain.exponentialRampToValueAtTime(1e-4,now+idx*.07+.34),osc.connect(gain),gain.connect(ctx.destination),osc.start(now+idx*.07),osc.stop(now+idx*.07+.36)})}catch{}}function renderCarnivalRideSvg(rideId,uid="p35_cr"){const id=`${uid}_${rideId}`;let art="";if(rideId==="ferris_wheel"){const cabins=[{x:200,y:78,fill:"#E86F5C"},{x:292,y:132,fill:"#F7CE68"},{x:292,y:238,fill:"#78B979"},{x:200,y:292,fill:"#6FA9DC"},{x:108,y:238,fill:"#EC8BA4"},{x:108,y:132,fill:"#A894DB"}].map(c=>`
+      <line x1="200" y1="185" x2="${c.x}" y2="${c.y}" stroke="${C}" stroke-width="4"/>
+      <rect x="${c.x-18}" y="${c.y-12}" width="36" height="28" rx="10" fill="${c.fill}" stroke="${C}" stroke-width="4"/>
+    `).join("");art=`
+      <ellipse cx="200" cy="348" rx="116" ry="15" fill="#EDE4D8" opacity="0.8"/>
+      <path d="M 122 342 L 200 185 L 278 342" fill="none" stroke="#8C6A54" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="200" cy="185" r="106" fill="none" stroke="${C}" stroke-width="6"/>
+      ${cabins}
+      <circle cx="200" cy="185" r="22" fill="#F7CE68" stroke="${C}" stroke-width="4.5"/>
+    `}else rideId==="carousel_pony"?art=`
+      <ellipse cx="200" cy="344" rx="124" ry="16" fill="#EDE4D8" opacity="0.8"/>
+      <!-- Taban -->
+      <rect x="86" y="308" width="228" height="32" rx="14" fill="#F7CE68" stroke="${C}" stroke-width="5"/>
+      <!-- Direkler -->
+      <line x1="138" y1="168" x2="138" y2="308" stroke="#E86F5C" stroke-width="8"/>
+      <line x1="200" y1="168" x2="200" y2="308" stroke="#6FA9DC" stroke-width="8"/>
+      <line x1="262" y1="168" x2="262" y2="308" stroke="#78B979" stroke-width="8"/>
+      <!-- \xC7izgili tente -->
+      <polygon points="74,168 200,72 326,168" fill="#EC8BA4" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <polygon points="148,168 200,72 252,168" fill="#FFFDF8" stroke="${C}" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="200" cy="68" r="12" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+      <!-- Minik atl\u0131kar\u0131nca at\u0131 -->
+      <ellipse cx="200" cy="248" rx="46" ry="24" fill="#FFFDF8" stroke="${C}" stroke-width="4.5"/>
+      <circle cx="164" cy="222" r="20" fill="#FFFDF8" stroke="${C}" stroke-width="4.5"/>
+      <path d="M 184 236 Q 200 256 216 236" fill="#E86F5C" stroke="${C}" stroke-width="4"/>
+    `:rideId==="ring_toss"?art=`
+      <ellipse cx="200" cy="336" rx="124" ry="18" fill="#EDE4D8" opacity="0.8"/>
+      <rect x="82" y="294" width="236" height="34" rx="14" fill="#D59B6D" stroke="${C}" stroke-width="5"/>
+      <!-- 3 ah\u015Fap \xE7ubuk -->
+      <rect x="122" y="164" width="20" height="132" rx="9" fill="#E8C58E" stroke="${C}" stroke-width="4.5"/>
+      <rect x="190" y="138" width="20" height="158" rx="9" fill="#E8C58E" stroke="${C}" stroke-width="4.5"/>
+      <rect x="258" y="164" width="20" height="132" rx="9" fill="#E8C58E" stroke="${C}" stroke-width="4.5"/>
+      <!-- Renkli halkalar -->
+      <ellipse cx="132" cy="272" rx="34" ry="14" fill="none" stroke="#E86F5C" stroke-width="11"/>
+      <ellipse cx="200" cy="244" rx="36" ry="14" fill="none" stroke="#6FA9DC" stroke-width="11"/>
+      <ellipse cx="200" cy="274" rx="38" ry="14" fill="none" stroke="#78B979" stroke-width="11"/>
+      <ellipse cx="268" cy="128" rx="34" ry="14" transform="rotate(-14 268 128)" fill="none" stroke="#F7CE68" stroke-width="11"/>
+    `:rideId==="balloon_bunch"?art=`
+      <path d="M 134 218 Q 168 276 200 338 M 200 184 L 200 338 M 266 218 Q 232 276 200 338" fill="none" stroke="${C}" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="134" cy="158" rx="46" ry="58" fill="#EC8BA4" stroke="${C}" stroke-width="5"/>
+      <ellipse cx="266" cy="158" rx="46" ry="58" fill="#6FA9DC" stroke="${C}" stroke-width="5"/>
+      <ellipse cx="200" cy="126" rx="50" ry="62" fill="#F7CE68" stroke="${C}" stroke-width="5"/>
+      <path d="M 180 100 Q 174 114 180 126" fill="none" stroke="#FFFDF8" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+      <circle cx="200" cy="336" r="10" fill="#E86F5C" stroke="${C}" stroke-width="4"/>
+    `:rideId==="juggling_balls"?art=`
+      <path d="M 106 236 A 104 104 0 0 1 294 236" fill="none" stroke="#B6C6D6" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle cx="200" cy="124" r="46" fill="#F7CE68" stroke="${C}" stroke-width="5"/>
+      <path d="M 164 114 Q 200 140 236 114" fill="none" stroke="#FFFDF8" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="114" cy="244" r="46" fill="#E86F5C" stroke="${C}" stroke-width="5"/>
+      <circle cx="114" cy="244" r="14" fill="#FFFDF8"/>
+      <circle cx="286" cy="244" r="46" fill="#6FA9DC" stroke="${C}" stroke-width="5"/>
+      <path d="M 286 220 L 292 238 L 310 240 L 296 252 L 300 268 L 286 258 L 272 268 L 276 252 L 262 240 L 280 238 Z" fill="#FFFDF8"/>
+    `:art=`
+      <ellipse cx="200" cy="346" rx="124" ry="15" fill="#EDE4D8" opacity="0.8"/>
+      <!-- Tekerlekler -->
+      <circle cx="132" cy="316" r="28" fill="#F7CE68" stroke="${C}" stroke-width="5"/>
+      <circle cx="132" cy="316" r="8" fill="${C}"/>
+      <circle cx="268" cy="316" r="28" fill="#F7CE68" stroke="${C}" stroke-width="5"/>
+      <circle cx="268" cy="316" r="8" fill="${C}"/>
+      <!-- K\u0131rm\u0131z\u0131-beyaz \xE7izgili g\xF6vde -->
+      <rect x="108" y="196" width="184" height="114" rx="16" fill="#E46F61" stroke="${C}" stroke-width="5"/>
+      <rect x="148" y="198" width="26" height="110" fill="#FFFDF8"/>
+      <rect x="226" y="198" width="26" height="110" fill="#FFFDF8"/>
+      <!-- Patlam\u0131\u015F m\u0131s\u0131r bulutlar\u0131 -->
+      <circle cx="152" cy="172" r="26" fill="#FFF6D6" stroke="${C}" stroke-width="4.5"/>
+      <circle cx="200" cy="154" r="30" fill="#FFF9E6" stroke="${C}" stroke-width="4.5"/>
+      <circle cx="248" cy="172" r="26" fill="#FFF6D6" stroke="${C}" stroke-width="4.5"/>
+      <circle cx="184" cy="184" r="22" fill="#FCE59B" stroke="${C}" stroke-width="4"/>
+      <circle cx="222" cy="184" r="22" fill="#FCE59B" stroke="${C}" stroke-width="4"/>
+    `;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="${rideId}">
+    <defs>${paperFilter(id)}</defs>
+    <g filter="url(#${id}_paper)">${art}</g>
+  </svg>`}function renderCarnivalPropSvg(propId,uid="p35_cp"){const id=`${uid}_${propId}`;let art="";return propId==="unicycle_bear"?art=`
+      <ellipse cx="200" cy="348" rx="94" ry="15" fill="#EDE4D8" opacity="0.8"/>
+      <!-- Tek tekerlek -->
+      <circle cx="200" cy="306" r="38" fill="#6FA9DC" stroke="${C}" stroke-width="5"/>
+      <circle cx="200" cy="306" r="14" fill="#FFFDF8" stroke="${C}" stroke-width="4"/>
+      <line x1="200" y1="246" x2="200" y2="306" stroke="${C}" stroke-width="6" stroke-linecap="round"/>
+      <!-- Ay\u0131c\u0131k g\xF6vdesi & dengedeki kollar\u0131 -->
+      <ellipse cx="200" cy="212" rx="46" ry="50" fill="#C98E62" stroke="${C}" stroke-width="5"/>
+      <path d="M 156 198 L 100 184 M 244 198 L 300 184" stroke="#C98E62" stroke-width="20" stroke-linecap="round"/>
+      <path d="M 156 198 L 100 184 M 244 198 L 300 184" stroke="${C}" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Ba\u015F & minik parti \u015Fapkas\u0131 -->
+      <circle cx="164" cy="108" r="18" fill="#C98E62" stroke="${C}" stroke-width="4.5"/>
+      <circle cx="236" cy="108" r="18" fill="#C98E62" stroke="${C}" stroke-width="4.5"/>
+      <circle cx="200" cy="134" r="42" fill="#C98E62" stroke="${C}" stroke-width="5"/>
+      <polygon points="180,96 200,56 220,96" fill="#E86F5C" stroke="${C}" stroke-width="4" stroke-linejoin="round"/>
+      ${happyFace(200,134,13)}
+    `:propId==="cotton_candy"?art=`
+      <ellipse cx="200" cy="346" rx="82" ry="14" fill="#EDE4D8" opacity="0.8"/>
+      <polygon points="184,236 216,236 206,338 194,338" fill="#FFFDF8" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <circle cx="152" cy="186" r="48" fill="#F4A7C1" stroke="${C}" stroke-width="5"/>
+      <circle cx="248" cy="186" r="48" fill="#F4A7C1" stroke="${C}" stroke-width="5"/>
+      <circle cx="200" cy="136" r="56" fill="#F8BCD0" stroke="${C}" stroke-width="5"/>
+      <circle cx="200" cy="196" r="52" fill="#F8BCD0"/>
+      ${happyFace(200,174,16)}
+    `:propId==="golden_ticket"?art=`
+      <ellipse cx="200" cy="310" rx="134" ry="18" fill="#EDE4D8" opacity="0.8"/>
+      <path d="M 68 140 L 332 140 L 332 182 A 22 22 0 0 0 332 226 L 332 268 L 68 268 L 68 226 A 22 22 0 0 0 68 182 Z" fill="#F5C451" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="92" y="160" width="216" height="88" rx="12" fill="none" stroke="#FFF6D6" stroke-width="5" stroke-dasharray="10 8"/>
+      <path d="M 200 172 L 210 194 L 234 196 L 216 212 L 220 234 L 200 222 L 180 234 L 184 212 L 166 196 L 190 194 Z" fill="#FFFDF8" stroke="${C}" stroke-width="4" stroke-linejoin="round"/>
+    `:propId==="star_megaphone"?art=`
+      <ellipse cx="200" cy="336" rx="112" ry="16" fill="#EDE4D8" opacity="0.8"/>
+      <path d="M 142 232 L 164 316 C 168 326 192 324 190 310 L 176 232 Z" fill="#E86F5C" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 96 176 L 284 108 L 284 276 L 96 220 Z" fill="#78B7DC" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse cx="284" cy="192" rx="20" ry="84" fill="#F7CE68" stroke="${C}" stroke-width="5"/>
+      <path d="M 322 152 L 348 138 M 328 192 L 356 192 M 322 232 L 348 246" stroke="#E86F5C" stroke-width="6" stroke-linecap="round"/>
+    `:propId==="paper_pinwheel"?art=`
+      <line x1="200" y1="184" x2="200" y2="340" stroke="#C98E62" stroke-width="12" stroke-linecap="round"/>
+      <line x1="200" y1="184" x2="200" y2="340" stroke="${C}" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 200 184 L 200 76 C 248 76 266 132 200 184 Z" fill="#E86F5C" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M 200 184 L 308 184 C 308 232 252 250 200 184 Z" fill="#F7CE68" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M 200 184 L 200 292 C 152 292 134 236 200 184 Z" fill="#6FA9DC" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M 200 184 L 92 184 C 92 136 148 118 200 184 Z" fill="#78B979" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <circle cx="200" cy="184" r="18" fill="#FFFDF8" stroke="${C}" stroke-width="4.5"/>
+    `:art=`
+      <ellipse cx="200" cy="340" rx="112" ry="16" fill="#EDE4D8" opacity="0.8"/>
+      <rect x="114" y="196" width="172" height="134" rx="18" fill="#78B979" stroke="${C}" stroke-width="5"/>
+      <rect x="184" y="196" width="32" height="134" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+      <rect x="100" y="156" width="200" height="44" rx="14" transform="rotate(-8 200 178)" fill="#E86F5C" stroke="${C}" stroke-width="5"/>
+      <!-- U\xE7u\u015Fan y\u0131ld\u0131z & konfetiler -->
+      <circle cx="146" cy="108" r="10" fill="#F7CE68" stroke="${C}" stroke-width="3"/>
+      <circle cx="202" cy="84" r="12" fill="#EC8BA4" stroke="${C}" stroke-width="3"/>
+      <circle cx="258" cy="112" r="10" fill="#6FA9DC" stroke="${C}" stroke-width="3"/>
+    `,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="${propId}">
+    <defs>${paperFilter(id)}</defs>
+    <g filter="url(#${id}_paper)">${art}</g>
+  </svg>`}function renderCarnivalPrizeSvg(prizeId,uid="p35_pr"){const id=`${uid}_${prizeId}`,art=prizeId==="plush_star_prize"?`
+      <ellipse cx="200" cy="336" rx="108" ry="16" fill="#EDE4D8" opacity="0.8"/>
+      <path d="M 200 72 L 238 150 L 324 162 L 262 222 L 276 308 L 200 268 L 124 308 L 138 222 L 76 162 L 162 150 Z" fill="#F7CE68" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      ${happyFace(200,198,16)}
+    `:`
+      <ellipse cx="200" cy="342" rx="96" ry="14" fill="#EDE4D8" opacity="0.8"/>
+      <path d="M 164 238 L 138 334 L 178 312 L 196 338 L 202 240 Z" fill="#E86F5C" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M 236 238 L 262 334 L 222 312 L 204 338 L 198 240 Z" fill="#E86F5C" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <circle cx="200" cy="176" r="78" fill="#F5C451" stroke="${C}" stroke-width="5"/>
+      <circle cx="200" cy="176" r="56" fill="#FFFDF8" stroke="${C}" stroke-width="4"/>
+      <path d="M 200 138 L 210 162 L 236 165 L 216 182 L 222 208 L 200 194 L 178 208 L 184 182 L 164 165 L 190 162 Z" fill="#F5C451" stroke="${C}" stroke-width="4" stroke-linejoin="round"/>
+    `;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="${prizeId}">
+    <defs>${paperFilter(id)}</defs>
+    <g filter="url(#${id}_paper)">${art}</g>
+  </svg>`}function renderCarnivalSceneSvg(sceneId,uid="p35_sc"){const id=`${uid}_${sceneId}`;return sceneId==="pastel_fairground_day"?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="G\xFCne\u015Fli Pastel Lunapark">
+      <defs>
+        ${paperFilter(id)}
+        <linearGradient id="${id}_sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#BDE4F9"/>
+          <stop offset="100%" stop-color="#FFF7E6"/>
+        </linearGradient>
+      </defs>
+      <g filter="url(#${id}_paper)">
+        <rect width="1280" height="720" fill="url(#${id}_sky)"/>
+        <!-- \xDC\xE7gen \u015Fenlik bayraklar\u0131 -->
+        <path d="M 0 110 Q 320 180 640 110 T 1280 110" fill="none" stroke="${C}" stroke-width="4"/>
+        <polygon points="140,136 184,142 158,184" fill="#E86F5C" stroke="${C}" stroke-width="3.5"/>
+        <polygon points="310,148 354,148 332,190" fill="#F7CE68" stroke="${C}" stroke-width="3.5"/>
+        <polygon points="480,136 524,126 508,172" fill="#78B979" stroke="${C}" stroke-width="3.5"/>
+        <polygon points="760,126 804,136 774,174" fill="#6FA9DC" stroke="${C}" stroke-width="3.5"/>
+        <polygon points="940,148 984,148 962,190" fill="#EC8BA4" stroke="${C}" stroke-width="3.5"/>
+        <polygon points="1110,136 1154,124 1138,170" fill="#A894DB" stroke="${C}" stroke-width="3.5"/>
+        <!-- \xC7ay\u0131r zemini -->
+        <path d="M 0 470 Q 340 420 680 476 T 1280 460 L 1280 720 L 0 720 Z" fill="#A7D698" stroke="${C}" stroke-width="4.5"/>
+        <!-- \xC7izgili Sirk \xC7ad\u0131r\u0131 -->
+        <polygon points="820,478 1000,224 1180,478" fill="#E86F5C" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+        <polygon points="920,478 1000,224 1080,478" fill="#FFFDF8" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M 964 478 L 964 388 C 964 362 1036 362 1036 388 L 1036 478 Z" fill="#5B4B44" stroke="${C}" stroke-width="4"/>
+        <!-- Oyun alan\u0131 yuvas\u0131 -->
+        <ellipse cx="460" cy="596" rx="220" ry="38" fill="#FFF3D6" stroke="${C}" stroke-width="3.5" stroke-dasharray="10 10"/>
+      </g>
+    </svg>`:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Fenerli Ak\u015Fam Sirk \xC7ad\u0131r\u0131">
+    <defs>
+      ${paperFilter(id)}
+      <linearGradient id="${id}_eve" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#35446B"/>
+        <stop offset="60%" stop-color="#596696"/>
+        <stop offset="100%" stop-color="#8B8BB4"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${id}_paper)">
+      <rect width="1280" height="720" fill="url(#${id}_eve)"/>
+      <circle cx="1080" cy="118" r="46" fill="#FCE7A2" stroke="${C}" stroke-width="4"/>
+      <path d="M 0 480 Q 380 436 760 486 T 1280 474 L 1280 720 L 0 720 Z" fill="#567C65" stroke="${C}" stroke-width="4.5"/>
+      <!-- I\u015F\u0131kl\u0131 Sirk \xC7ad\u0131r\u0131 -->
+      <polygon points="400,492 640,192 880,492" fill="#E86F5C" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <polygon points="520,492 640,192 760,492" fill="#FFF5DF" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M 588 492 L 588 386 C 588 352 692 352 692 386 L 692 492 Z" fill="#FFE69A" stroke="${C}" stroke-width="4.5"/>
+      <!-- S\u0131cak \u0131\u015F\u0131k dizisi -->
+      <path d="M 100 220 Q 640 310 1180 220" fill="none" stroke="${C}" stroke-width="3.5"/>
+      <circle cx="240" cy="252" r="12" fill="#FCE29C" stroke="${C}" stroke-width="3"/>
+      <circle cx="440" cy="274" r="12" fill="#F4A5AE" stroke="${C}" stroke-width="3"/>
+      <circle cx="640" cy="282" r="12" fill="#FCE29C" stroke="${C}" stroke-width="3"/>
+      <circle cx="840" cy="274" r="12" fill="#8CE2C4" stroke="${C}" stroke-width="3"/>
+      <circle cx="1040" cy="252" r="12" fill="#FCE29C" stroke="${C}" stroke-width="3"/>
+    </g>
+  </svg>`}typeof window<"u"&&(window.BDS_CARNIVAL_PACK35={CARNIVAL_RIDES_6,CARNIVAL_PROPS_6,CARNIVAL_PRIZES_2,CARNIVAL_SCENES_2,playCarouselCue,renderCarnivalRideSvg,renderCarnivalPropSvg,renderCarnivalPrizeSvg,renderCarnivalSceneSvg})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},C="#3D322C";function paperFilter(uid){return`<filter id="${uid}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter>`}function happyFace(cx,cy,sep=14){return`
+    <circle cx="${cx-sep}" cy="${cy}" r="5" fill="${C}"/>
+    <circle cx="${cx-sep+1.5}" cy="${cy-1.5}" r="1.8" fill="#FFFDF8"/>
+    <circle cx="${cx+sep}" cy="${cy}" r="5" fill="${C}"/>
+    <circle cx="${cx+sep+1.5}" cy="${cy-1.5}" r="1.8" fill="#FFFDF8"/>
+    <ellipse cx="${cx-sep-8}" cy="${cy+9}" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+    <ellipse cx="${cx+sep+8}" cy="${cy+9}" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+    <path d="M ${cx-8} ${cy+10} Q ${cx} ${cy+19} ${cx+8} ${cy+10}" fill="none" stroke="${C}" stroke-width="3.2" stroke-linecap="round"/>
+  `}const LIBRARY_ITEMS_4=[{id:"popup_storybook",tr:"A\xE7\u0131l\u0131r Masal Kitab\u0131",en:"Pop-Up Storybook",cheerTr:"Sayfay\u0131 \xE7evirince masal d\xFCnyas\u0131 canlan\u0131yor!",accent:"#6FA9DC",noteFreq:523.25},{id:"reading_cushion",tr:"Yumu\u015Fak Okuma Minderi",en:"Cozy Reading Cushion",cheerTr:"Pofuduk mindere kurul, hik\xE2ye zaman\u0131 ba\u015Fl\u0131yor!",accent:"#EC8BA4",noteFreq:587.33},{id:"colorful_globe",tr:"D\xF6nen Renkli Yerk\xFCre",en:"Spinning World Globe",cheerTr:"Parma\u011F\u0131n\u0131 koy, d\xFCnyam\u0131zda yeni bir \xFClke ke\u015Ffet!",accent:"#78B979",noteFreq:659.25},{id:"warm_book_lamp",tr:"S\u0131cac\u0131k Okuma Lambas\u0131",en:"Warm Reading Lamp",cheerTr:"Yumu\u015Fak alt\u0131n \u0131\u015F\u0131k sayfalar\u0131 s\u0131cac\u0131k ayd\u0131nlat\u0131yor!",accent:"#F5C451",noteFreq:698.46}],WORLD_FRIENDS_4=[{id:"paper_lantern",tr:"K\u0131rm\u0131z\u0131 Dilek Feneri",en:"Red Paper Lantern",cheerTr:"Uzak Do\u011Fu\u2019dan s\u0131cac\u0131k selamlar: Konnichiwa!",accent:"#E46F61",noteFreq:659.25},{id:"nesting_doll",tr:"Sevimli Minik Matru\u015Fka",en:"Friendly Nesting Doll",cheerTr:"\u0130\xE7inden minik s\xFCrpriz karde\u015Fler \xE7\u0131k\u0131yor, g\xFCl\xFCmse!",accent:"#EC8BA4",noteFreq:698.46},{id:"festive_maraca",tr:"Renkli Ritim Marakas\u0131",en:"Colorful Maraca",cheerTr:"\u015E\u0131k\u0131r \u015F\u0131k\u0131r! B\xFCt\xFCn d\xFCnya dostlar\u0131yla ritim tutal\u0131m!",accent:"#F5C451",noteFreq:783.99},{id:"ceramic_teapot",tr:"\xC7ini Desenli \xC7aydanl\u0131k",en:"Tile-Pattern Teapot",cheerTr:"Anadolu\u2019dan mis gibi \u0131hlamur ve dostluk selam\u0131!",accent:"#6FA9DC",noteFreq:880}],WORLD_SCENES_2=[{id:"treehouse_book_nook",tr:"A\u011Fa\xE7 Ev Okuma K\xF6\u015Fesi",en:"Treehouse Book Nook",mood:"day",descTr:"Ye\u015Fil yapraklar\u0131n aras\u0131nda kitap raflar\u0131 ve pofuduk minderlerle dolu a\u011Fa\xE7 ev."},{id:"friendship_world_plaza",tr:"D\xFCnya Dostluk Meydan\u0131",en:"World Friendship Plaza",mood:"sunset",descTr:"Reng\xE2renk bayraklar ve m\xFCzikle b\xFCt\xFCn \xE7ocuklar\u0131n el ele bulu\u015Ftu\u011Fu meydan."}],FESTIVAL_WORLD_TALES_6=[{id:"sandcastle_crab_king",titleTr:"Kumdan Kalenin Yenge\xE7 Misafiri",titleEn:"The Sandcastle\u2019s Crab Guest",theme:"beach",accent:"#F29B59",heroCue:"Bobo, Pipo ve Pembe Yenge\xE7",coverMotif:"sandcastle",choices:[{id:"build_bridge",labelTr:"Ah\u015Fap K\xF6pr\xFC Kur",rewardTr:"Yenge\xE7 k\xF6pr\xFCden ne\u015Feyle ge\xE7ti!"},{id:"shell_door",labelTr:"Kabuklu Kap\u0131 Yap",rewardTr:"Kap\u0131 g\xFCne\u015Fte sedef gibi parlad\u0131!"}],scenes:[{title:"Alt\u0131n Kumlar",age34:"Bobo sar\u0131 kovas\u0131yla kumu doldurdu. Kocaman bir kale yap\u0131yor!",age57:"G\xFCne\u015Fli kum koyunda Bobo ve Pipo kova ile k\xFCreklerini al\u0131p en g\xFCzel kumdan kaleyi kurmaya ba\u015Flad\u0131.",dialogue:'Bobo: "\u0130\u015Fte orta kule! \xDCst\xFCne de k\u0131rm\u0131z\u0131 bayra\u011F\u0131m\u0131z\u0131 dikelim!"',actionHint:"Bayra\u011F\u0131 kulenin tepesine dik"},{title:"Yan Yan Gelen Dost",age34:"Pembe bir yenge\xE7 yan yan geldi ve kaleye g\xFCl\xFCmsedi!",age57:"Tam kabuklu kap\u0131y\u0131 s\xFCslerken sevimli pembe bir yenge\xE7 t\u0131k\u0131r t\u0131k\u0131r y\xFCr\xFCyerek kalenin \xF6n\xFCne geldi.",dialogue:'Yenge\xE7: "Merhaba! Bu harika kalede saklamba\xE7 oynayabilir miyim?"',actionHint:"Yengece el salla"},{title:"Deniz Kabu\u011Fu F\u0131s\u0131lt\u0131s\u0131",age34:'Lulu sarmal deniz kabu\u011Funu kula\u011F\u0131na tuttu: "\u015Euuu! Dalga sesi!"',age57:"G\xF6lgede karpuz dilimlerini yerken Lulu herkese sarmal deniz kabu\u011Fundan okyanusun huzurlu sesini dinletti.",dialogue:'Lulu: "Dinle! Deniz bize tatl\u0131 bir yaz \u015Fark\u0131s\u0131 s\xF6yl\xFCyor!"',actionHint:"Deniz kabu\u011Funa dokun ve dinle"},{title:"Dalgalara Ho\u015F\xE7a Kal",age34:"G\xFCn bat\u0131m\u0131nda plaj\u0131 temiz b\u0131rakt\u0131lar, denize el sallad\u0131lar.",age57:"G\xFCn bat\u0131m\u0131 feneri yanarken Bobo ve dostlar\u0131 kova k\xFCreklerini toplay\u0131p plaj\u0131 tertemiz b\u0131rakarak eve d\xF6nd\xFC.",dialogue:'Pipo: "Temiz plaj, t\xFCm deniz dostlar\u0131 i\xE7in mutlu bir ev!"',actionHint:"Karpuz dilimini payla\u015F"}]},{id:"seagull_striped_ball",titleTr:"Mart\u0131 ile Z\u0131playan Plaj Topu",titleEn:"The Seagull and the Bouncing Beach Ball",theme:"beach",accent:"#6FA9DC",heroCue:"Bobo, Toto ve Ne\u015Feli Mart\u0131",coverMotif:"beachball",choices:[{id:"shade_water",labelTr:"\u015Eemsiye Alt\u0131nda Su \u0130\xE7",rewardTr:"Herkes serinledi ve enerjisi doldu!"},{id:"duck_splash",labelTr:"\xD6rdek Simitle S\u0131\u011F Suda Oyna",rewardTr:"Ne\u015Feli su damlalar\u0131 s\u0131\xE7rad\u0131!"}],scenes:[{title:"R\xFCzg\xE2rl\u0131 Top",age34:"\xC7izgili plaj topu z\u0131plad\u0131, r\xFCzg\xE2rla kumda yuvarland\u0131!",age57:"Bobo ve Toto pasla\u015F\u0131rken ne\u015Feli bir yaz r\xFCzg\xE2r\u0131 \xE7izgili plaj topunu k\u0131y\u0131ya do\u011Fru yuvarlad\u0131.",dialogue:'Toto: "Hop! Topumuz maceraya \xE7\u0131kt\u0131, yakalayal\u0131m!"',actionHint:"Plaj topuna dokun ve z\u0131plat"},{title:"Mart\u0131n\u0131n Yard\u0131m\u0131",age34:"\u015Eapkal\u0131 mart\u0131 geldi, topu yumu\u015Fac\u0131k geri itti!",age57:"Denizci \u015Fapkal\u0131 Ne\u015Feli Mart\u0131 s\xFCz\xFClerek kondu ve topu gagas\u0131yla nazik\xE7e Bobo\u2019nun \xF6n\xFCne yuvarlad\u0131.",dialogue:'Mart\u0131: "Viiik! \u0130\u015Fte topunuz geldi, birlikte oynayal\u0131m m\u0131?"',actionHint:"Mart\u0131ya te\u015Fekk\xFCr et"},{title:"G\xF6lge Molas\u0131",age34:"G\xFCne\u015F s\u0131cac\u0131k! \u015Eemsiyenin alt\u0131nda serin su i\xE7tiler.",age57:"\xC7ok ko\u015Funca Bobo \xE7izgili plaj \u015Femsiyesinin alt\u0131nda serinleme molas\u0131 verip g\xFCne\u015F kremi ve su hat\u0131rlatmas\u0131 yapt\u0131.",dialogue:'Bobo: "G\xF6lge ve su bizi oyun boyunca zinde tutar!"',actionHint:"Plaj \u015Femsiyesini a\xE7"},{title:"Denizy\u0131ld\u0131z\u0131 Hat\u0131ras\u0131",age34:"G\xFCl\xFCmseyen denizy\u0131ld\u0131z\u0131na el sallay\u0131p g\xFCn\xFC alk\u0131\u015Flad\u0131lar!",age57:"S\u0131\u011F suda \xF6rdek simidiyle oynad\u0131ktan sonra denizy\u0131ld\u0131z\u0131na dokunmadan sevgiyle selam verip g\xFCl\xFCmsediler.",dialogue:'Toto: "Bug\xFCn deniz kenar\u0131nda harika bir g\xFCn ge\xE7irdik!"',actionHint:"Denizy\u0131ld\u0131z\u0131na el salla"}]},{id:"pastel_ferris_view",titleTr:"D\xF6nme Dolaptan Kasaba Manzaras\u0131",titleEn:"Town View from the Ferris Wheel",theme:"carnival",accent:"#EC8BA4",heroCue:"Bobo, Lulu ve Ay\u0131c\u0131k",coverMotif:"ferris",choices:[{id:"wave_town",labelTr:"Yukar\u0131dan Kasabaya El Salla",rewardTr:"A\u015Fa\u011F\u0131daki herkes geri el sallad\u0131!"},{id:"spin_pinwheel",labelTr:"R\xFCzg\xE2r F\u0131r\u0131lda\u011F\u0131na \xDCfle",rewardTr:"F\u0131r\u0131ldak g\xF6kku\u015Fa\u011F\u0131 gibi d\xF6nd\xFC!"}],scenes:[{title:"Alt\u0131n Bilet",age34:"Lunapark a\xE7\u0131ld\u0131! Bobo alt\u0131n biletini g\xF6sterip i\xE7eri girdi.",age57:"Renkli bayraklar\u0131n dalgaland\u0131\u011F\u0131 pastel lunaparkta Bobo ve Lulu alt\u0131n \u015Fenlik biletleriyle ilk dura\u011Fa geldi.",dialogue:'Bobo: "Bak Lulu! D\xF6nme dolab\u0131n kabinleri \u015Feker gibi renkli!"',actionHint:"Alt\u0131n bileti g\xF6ster"},{title:"Yava\u015F\xE7a G\xF6ky\xFCz\xFCne",age34:"Kabin yava\u015F\xE7a y\xFCkseldi. B\xFCt\xFCn a\u011Fa\xE7lar minik g\xF6r\xFCn\xFCyor!",age57:"Kabin nazik\xE7e yukar\u0131 \xE7\u0131karken Lulu biraz heyecanland\u0131 ama Bobo ile derin nefes al\u0131nca manzaraya hayran kald\u0131.",dialogue:'Lulu: "Vay can\u0131na! \u0130yilik A\u011Fac\u0131 ve kasaba buradan harika g\xF6r\xFCn\xFCyor!"',actionHint:"D\xF6nme dolab\u0131 \xE7evir"},{title:"Halka Oyunu & Patlam\u0131\u015F M\u0131s\u0131r",age34:"Bobo renkli halkay\u0131 att\u0131! Patlam\u0131\u015F m\u0131s\u0131rlar pat pat a\xE7\u0131ld\u0131.",age57:"A\u015Fa\u011F\u0131 inince halka atma oyununda birbirlerini alk\u0131\u015Flad\u0131lar ve patlam\u0131\u015F m\u0131s\u0131r arabas\u0131ndan s\u0131cac\u0131k m\u0131s\u0131r payla\u015Ft\u0131lar.",dialogue:'Bobo: "\xD6nemli olan hep birlikte kahkaha atmak!"',actionHint:"Renkli halkay\u0131 f\u0131rlat"},{title:"Pelu\u015F Y\u0131ld\u0131z \xD6d\xFCl\xFC",age34:"G\xFCl\xFCmseyen pelu\u015F y\u0131ld\u0131z\u0131 s\u0131rayla kucaklay\u0131p mutlu oldular!",age57:"G\xFCn\xFCn sonunda kazand\u0131klar\u0131 pelu\u015F y\u0131ld\u0131z\u0131 a\u011Fa\xE7 evin okuma k\xF6\u015Fesine koymaya karar verdiler.",dialogue:'Lulu: "Bu lunaparkta her oyun sevgi dolu!"',actionHint:"Pelu\u015F y\u0131ld\u0131za sar\u0131l"}]},{id:"unicycle_bear_circus",titleTr:"Bisikletli Ay\u0131c\u0131\u011F\u0131n Ne\u015Fe G\xF6sterisi",titleEn:"The Unicycle Bear\u2019s Joy Show",theme:"carnival",accent:"#E86F5C",heroCue:"Bobo, Pipo ve Bisikletli Ay\u0131c\u0131k",coverMotif:"circus",choices:[{id:"clap_rhythm",labelTr:"Alk\u0131\u015Fla Ritim Tut",rewardTr:"Ay\u0131c\u0131k \xFC\xE7 topu havada yakalad\u0131!"},{id:"open_confetti",labelTr:"Konfeti Kutusunu A\xE7",rewardTr:"\xC7ad\u0131r y\u0131ld\u0131zlarla doldu!"}],scenes:[{title:"Fenerli Sirk \xC7ad\u0131r\u0131",age34:"Ak\u015Fam \u0131\u015F\u0131klar\u0131 yand\u0131! \xC7izgili \xE7ad\u0131rda m\xFCzik ba\u015Flad\u0131.",age57:"S\u0131cak ampullerle s\xFCsl\xFC sirk \xE7ad\u0131r\u0131nda y\u0131ld\u0131zl\u0131 megafondan ne\u015Feli bir anons duyuldu: G\xF6steri ba\u015Fl\u0131yor!",dialogue:'Megafon: "Ho\u015F geldiniz minik dostlar! Alk\u0131\u015Flar\u0131n\u0131z haz\u0131r m\u0131?"',actionHint:"Megafona dokun ve anons yap"},{title:"Jongl\xF6r Toplar",age34:"Ay\u0131c\u0131k tek tekerlekli bisiklette! Bir top d\xFC\u015Ft\xFC, herkes g\xFCl\xFCmsedi.",age57:"Bisikletli Ay\u0131c\u0131k \xFC\xE7 renkli topla jongl\xF6rl\xFCk yaparken bir top yuvarland\u0131 ama Pipo hemen alk\u0131\u015Flay\u0131p moral verdi.",dialogue:'Pipo: "Hi\xE7 sorun de\u011Fil ay\u0131c\u0131k! Tekrar dene, yapabilirsin!"',actionHint:"Jongl\xF6r toplar\u0131n\u0131 havaya at"},{title:"B\xFCy\xFCk Ba\u015Far\u0131!",age34:"Hop bir, hop iki, hop \xFC\xE7! Ay\u0131c\u0131k b\xFCt\xFCn toplar\u0131 yakalad\u0131!",age57:"Dostlar\u0131n\u0131n deste\u011Fiyle g\xFCl\xFCmseyen ay\u0131c\u0131k \xFC\xE7 topu da havada dans ettirerek harika bir g\xF6steri yapt\u0131.",dialogue:'Ay\u0131c\u0131k: "Bana inand\u0131\u011F\u0131n\u0131z i\xE7in te\u015Fekk\xFCrler arkada\u015Flar!"',actionHint:"Alk\u0131\u015Fla ve y\u0131ld\u0131z \xE7\u0131kar"},{title:"Pamuk \u015Eeker & F\u0131r\u0131ldak",age34:"S\xFCrpriz konfeti kutusu a\xE7\u0131ld\u0131, herkes ne\u015Feyle dans etti!",age57:"G\xF6steri bitince s\xFCrpriz konfeti kutusundan y\u0131ld\u0131zlar u\xE7u\u015Ftu; herkes alt\u0131n ne\u015Fe kurdelesini takt\u0131.",dialogue:'Bobo: "Pes etmemek en b\xFCy\xFCk s\xFCper g\xFC\xE7!"',actionHint:"Konfeti kutusunu a\xE7"}]},{id:"treehouse_popup_book",titleTr:"A\u011Fa\xE7 Evdeki Sihirli A\xE7\u0131l\u0131r Kitap",titleEn:"The Magic Pop-Up Book in the Treehouse",theme:"library",accent:"#78B979",heroCue:"Bobo, Pipo, Lulu ve Toto",coverMotif:"library",choices:[{id:"turn_page",labelTr:"Yeni Sayfay\u0131 \xC7evir",rewardTr:"Kitaptan y\u0131ld\u0131zl\u0131 bir orman a\xE7\u0131ld\u0131!"},{id:"lamp_glow",labelTr:"Okuma Lambas\u0131n\u0131 Yak",rewardTr:"A\u011Fa\xE7 ev s\u0131cac\u0131k alt\u0131n \u0131\u015F\u0131kla doldu!"}],scenes:[{title:"Yaprakl\u0131 A\u011Fa\xE7 Ev",age34:"Bobo pofuduk pembe mindere oturdu. Elinde b\xFCy\xFCk bir kitap var!",age57:"Ye\u015Fil yapraklar\u0131n aras\u0131ndaki a\u011Fa\xE7 ev k\xFCt\xFCphanesinde d\xF6rt dost ya\u011Fmurlu bir \xF6\u011Fleden sonra bir araya geldi.",dialogue:'Bobo: "Bug\xFCn a\xE7\u0131l\u0131r masal kitab\u0131m\u0131z\u0131 birlikte okuyal\u0131m m\u0131?"',actionHint:"Okuma minderine otur"},{title:"Canlanan Sayfalar",age34:"Sayfa a\xE7\u0131ld\u0131! \u0130\xE7inden ka\u011F\u0131t da\u011Flar ve bulutlar y\xFCkseldi!",age57:"\u0130lk sayfay\u0131 \xE7evirdiklerinde k\xE2\u011F\u0131ttan minik bir \u015Fato ve g\xF6kku\u015Fa\u011F\u0131 k\xF6pr\xFCs\xFC havaya y\xFCkseldi; herkes hayran kald\u0131.",dialogue:'Lulu: "Her kitap yeni bir maceraya a\xE7\u0131lan kap\u0131 gibi!"',actionHint:"A\xE7\u0131l\u0131r kitaba dokun"},{title:"S\u0131rayla Hik\xE2ye Anlatma",age34:"Toto bir c\xFCmle s\xF6yledi, Pipo devam ettirdi! \xC7ok komik oldu!",age57:"Okuma lambas\u0131n\u0131n s\u0131cak \u0131\u015F\u0131\u011F\u0131nda her arkada\u015F hik\xE2yeye kendi hayalinden bir c\xFCmle ekleyerek yeni bir masal uydurdu.",dialogue:'Toto: "Ve sonra u\xE7an kaplumba\u011Fa bulutlardan \xE7ilek toplad\u0131!"',actionHint:"Okuma lambas\u0131n\u0131 parlat"},{title:"Kitaplara Sevgi",age34:"Kitab\u0131 dikkatlice kapat\u0131p rafa koydular. Yar\u0131n yine okuyacaklar!",age57:"Masal bitince a\xE7\u0131l\u0131r kitab\u0131 nazik\xE7e kapat\u0131p a\u011Fa\xE7 evin ah\u015Fap raf\u0131na yerle\u015Ftirdiler ve birbirlerine sar\u0131ld\u0131lar.",dialogue:'Bobo: "Okumak hayal g\xFCc\xFCm\xFCz\xFC kanatland\u0131r\u0131r!"',actionHint:"Kitab\u0131 rafa yerle\u015Ftir"}]},{id:"world_friendship_festival",titleTr:"Yerk\xFCredeki Dostluk Bayram\u0131",titleEn:"The Friendship Festival Around the Globe",theme:"world",accent:"#9D88D6",heroCue:"Bobo ve D\xFCnya Dostlar\u0131",coverMotif:"world",choices:[{id:"shake_maraca",labelTr:"Renkli Marakay\u0131 Salla",rewardTr:"Meydanda ne\u015Feli dans ritmi ba\u015Flad\u0131!"},{id:"light_lantern",labelTr:"K\u0131rm\u0131z\u0131 Feneri Yak",rewardTr:"S\u0131cak dostluk \u0131\u015F\u0131\u011F\u0131 her yeri sard\u0131!"}],scenes:[{title:"D\xF6nen Yerk\xFCre",age34:"Bobo renkli yerk\xFCreyi \xE7evirdi! D\xFCnyada pek \xE7ok g\xFCzel \xFClke var!",age57:"A\u011Fa\xE7 evde d\xF6nen renkli yerk\xFCreye bakan Bobo, d\xFCnyan\u0131n d\xF6rt bir yan\u0131ndaki \xE7ocuklar\u0131n oyunlar\u0131n\u0131 merak etti.",dialogue:'Bobo: "Merhaba, Hello, Konnichiwa, Hola! Ne \xE7ok g\xFCzel selam var!"',actionHint:"Renkli yerk\xFCreyi d\xF6nd\xFCr"},{title:"Fener & Matru\u015Fka",age34:"K\u0131rm\u0131z\u0131 fener parlad\u0131, matru\u015Fkan\u0131n i\xE7inden minik karde\u015Fi \xE7\u0131kt\u0131!",age57:"D\xFCnya Dostluk Meydan\u0131nda k\u0131rm\u0131z\u0131 k\xE2\u011F\u0131t fenerler as\u0131ld\u0131; sevimli matru\u015Fka bebe\u011Fi a\xE7\u0131l\u0131nca i\xE7inden minik g\xFCl\xFCmseyen karde\u015Fleri \xE7\u0131kt\u0131.",dialogue:'Pipo: "Farkl\u0131 k\xFClt\xFCrlerin hepsi birbirinden renkli ve g\xFCzel!"',actionHint:"Matru\u015Fkaya dokun"},{title:"Maraka & \xC7ini \xC7aydanl\u0131k",age34:"\u015E\u0131k\u0131r \u015F\u0131k\u0131r maraka \xE7al\u0131yor! \xC7ini \xE7aydanl\u0131ktan \u0131hlamur ikram\u0131 var!",age57:"Renkli marakalarla ne\u015Feli bir ritim tutulurken \xE7ini desenli \xE7aydanl\u0131ktan s\u0131cac\u0131k meyve \xE7ay\u0131 ikram edildi.",dialogue:'Lulu: "M\xFCzik ve g\xFCl\xFCmseme b\xFCt\xFCn d\xFCnyan\u0131n ortak dili!"',actionHint:"Marakay\u0131 salla"},{title:"El Ele D\xFCnya \u015Eark\u0131s\u0131",age34:"B\xFCt\xFCn \xE7ocuklar g\xF6ky\xFCz\xFCn\xFCn alt\u0131nda el ele \u015Fark\u0131 s\xF6yledi!",age57:"G\xFCn bat\u0131m\u0131nda fenerlerin \u0131\u015F\u0131\u011F\u0131nda t\xFCm dostlar el ele tutu\u015Fup bar\u0131\u015F, sevgi ve arkada\u015Fl\u0131k \u015Fark\u0131s\u0131 s\xF6yledi.",dialogue:'Bobo: "D\xFCnya hep birlikte payla\u015Ft\u0131k\xE7a daha g\xFCzel!"',actionHint:"Dostluk fenerini parlat"}]}];function getFestivalWorldTaleById(id){return FESTIVAL_WORLD_TALES_6.find(t=>t.id===id)||FESTIVAL_WORLD_TALES_6[0]}function playStoryChimeCue(freq=587.33){if(typeof window>"u")return;const AudioCtx=__bdsSes();if(AudioCtx)try{const ctx=new AudioCtx,now=ctx.currentTime;[freq,freq*1.2,freq*1.5].forEach((f,idx)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.setValueAtTime(f,now+idx*.085),gain.gain.setValueAtTime(.001,now+idx*.085),gain.gain.exponentialRampToValueAtTime(.085,now+idx*.085+.02),gain.gain.exponentialRampToValueAtTime(1e-4,now+idx*.085+.44),osc.connect(gain),gain.connect(ctx.destination),osc.start(now+idx*.085),osc.stop(now+idx*.085+.46)})}catch{}}function renderLibraryItemSvg(itemId,uid="p36_li"){const id=`${uid}_${itemId}`;let art="";return itemId==="popup_storybook"?art=`
+      <ellipse cx="200" cy="330" rx="134" ry="18" fill="#EAE0D1" opacity="0.8"/>
+      <!-- A\xE7\u0131k kitap sayfalar\u0131 -->
+      <path d="M 68 232 Q 134 206 200 236 Q 266 206 332 232 L 318 314 Q 260 290 200 314 Q 140 290 82 314 Z" fill="#FFFDF8" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <line x1="200" y1="236" x2="200" y2="314" stroke="${C}" stroke-width="4.5"/>
+      <!-- Kitaptan y\xFCkselen k\xE2\u011F\u0131t g\xF6kku\u015Fa\u011F\u0131 & \u015Fato -->
+      <path d="M 122 216 A 78 78 0 0 1 278 216" fill="none" stroke="#E86F5C" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 136 216 A 64 64 0 0 1 264 216" fill="none" stroke="#F7CE68" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 150 216 A 50 50 0 0 1 250 216" fill="none" stroke="#6FA9DC" stroke-width="10" stroke-linecap="round"/>
+      <polygon points="172,226 200,164 228,226" fill="#A894DB" stroke="${C}" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="200" cy="116" r="14" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+    `:itemId==="reading_cushion"?art=`
+      <ellipse cx="200" cy="328" rx="132" ry="18" fill="#EAE0D1" opacity="0.8"/>
+      <path d="M 88 134 C 144 114 256 114 312 134 C 330 186 330 246 312 296 C 256 318 144 318 88 296 C 70 246 70 186 88 134 Z" fill="#EC8BA4" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="84" cy="130" r="14" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+      <circle cx="316" cy="130" r="14" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+      <circle cx="84" cy="300" r="14" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+      <circle cx="316" cy="300" r="14" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+      <path d="M 200 170 L 210 194 L 236 196 L 216 214 L 222 238 L 200 226 L 178 238 L 184 214 L 164 196 L 190 194 Z" fill="#FFFDF8" stroke="${C}" stroke-width="4" stroke-linejoin="round"/>
+    `:itemId==="colorful_globe"?art=`
+      <ellipse cx="200" cy="346" rx="102" ry="15" fill="#EAE0D1" opacity="0.8"/>
+      <!-- Ah\u015Fap ayak -->
+      <path d="M 142 336 L 258 336 L 236 306 L 164 306 Z" fill="#C98E62" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <line x1="200" y1="274" x2="200" y2="306" stroke="${C}" stroke-width="7"/>
+      <path d="M 118 96 A 104 104 0 0 0 264 258" fill="none" stroke="#C98E62" stroke-width="10" stroke-linecap="round"/>
+      <!-- Yerk\xFCre -->
+      <circle cx="200" cy="176" r="88" fill="#78BEE0" stroke="${C}" stroke-width="5"/>
+      <!-- K\u0131talar -->
+      <path d="M 140 138 C 164 120 194 134 186 164 C 178 186 146 190 136 168 Z" fill="#78B979" stroke="${C}" stroke-width="4"/>
+      <path d="M 214 146 C 242 132 272 154 260 186 C 246 214 210 202 214 176 Z" fill="#92C98A" stroke="${C}" stroke-width="4"/>
+      <path d="M 170 218 C 194 206 226 220 212 246 C 196 258 164 242 170 218 Z" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+    `:art=`
+      <ellipse cx="200" cy="346" rx="96" ry="15" fill="#EAE0D1" opacity="0.8"/>
+      <!-- S\u0131cak \u0131\u015F\u0131k halesi -->
+      <polygon points="104,226 296,226 332,336 68,336" fill="#FCE59B" opacity="0.32"/>
+      <!-- Lamba aya\u011F\u0131 -->
+      <rect x="148" y="314" width="104" height="24" rx="12" fill="#C98E62" stroke="${C}" stroke-width="5"/>
+      <line x1="200" y1="216" x2="200" y2="314" stroke="#8C6245" stroke-width="12" stroke-linecap="round"/>
+      <!-- Abajur -->
+      <path d="M 134 108 L 266 108 L 298 226 L 102 226 Z" fill="#F7CE68" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 114 202 Q 200 216 286 202" fill="none" stroke="#FFFDF8" stroke-width="6" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <line x1="242" y1="226" x2="242" y2="262" stroke="${C}" stroke-width="4"/>
+      <circle cx="242" cy="268" r="8" fill="#E86F5C" stroke="${C}" stroke-width="3.5"/>
+    `,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="${itemId}">
+    <defs>${paperFilter(id)}</defs>
+    <g filter="url(#${id}_paper)">${art}</g>
+  </svg>`}function renderWorldFriendSvg(friendId,uid="p36_wf"){const id=`${uid}_${friendId}`;let art="";return friendId==="paper_lantern"?art=`
+      <circle cx="200" cy="196" r="118" fill="#FCE29C" opacity="0.34"/>
+      <line x1="200" y1="64" x2="200" y2="104" stroke="${C}" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="200" cy="196" rx="92" ry="82" fill="#E46F61" stroke="${C}" stroke-width="5"/>
+      <ellipse cx="200" cy="196" rx="54" ry="82" fill="none" stroke="${C}" stroke-width="3.5" opacity="0.5"/>
+      <rect x="156" y="102" width="88" height="22" rx="8" fill="#F5C451" stroke="${C}" stroke-width="4.5"/>
+      <rect x="156" y="268" width="88" height="22" rx="8" fill="#F5C451" stroke="${C}" stroke-width="4.5"/>
+      <path d="M 200 290 L 200 340 M 188 304 L 182 338 M 212 304 L 218 338" stroke="#F5C451" stroke-width="5.5" stroke-linecap="round"/>
+      <circle cx="200" cy="196" r="24" fill="#FCE59B" stroke="${C}" stroke-width="3.5"/>
+    `:friendId==="nesting_doll"?art=`
+      <ellipse cx="200" cy="342" rx="102" ry="16" fill="#EAE0D1" opacity="0.8"/>
+      <!-- Ah\u015Fap g\xF6vde -->
+      <path d="M 122 254 C 122 196 144 172 152 146 C 156 102 174 86 200 86 C 226 86 244 102 248 146 C 256 172 278 196 278 254 C 278 312 246 336 200 336 C 154 336 122 312 122 254 Z" fill="#EC8BA4" stroke="${C}" stroke-width="5"/>
+      <!-- Ba\u015F\xF6rt\xFCs\xFC i\xE7i y\xFCz -->
+      <circle cx="200" cy="144" r="34" fill="#FFF3E0" stroke="${C}" stroke-width="4"/>
+      <path d="M 170 130 Q 200 110 230 130" fill="#8C5B3E" stroke="${C}" stroke-width="3.5"/>
+      ${happyFace(200,144,11)}
+      <!-- \xD6nl\xFCk & \xC7i\xE7ek -->
+      <ellipse cx="200" cy="258" rx="48" ry="52" fill="#FFFDF8" stroke="${C}" stroke-width="4"/>
+      <circle cx="200" cy="258" r="18" fill="#F7CE68" stroke="${C}" stroke-width="3.5"/>
+      <circle cx="200" cy="236" r="10" fill="#6FA9DC"/>
+      <circle cx="200" cy="280" r="10" fill="#6FA9DC"/>
+      <circle cx="178" cy="258" r="10" fill="#78B979"/>
+      <circle cx="222" cy="258" r="10" fill="#78B979"/>
+    `:friendId==="festive_maraca"?art=`
+      <ellipse cx="200" cy="338" rx="108" ry="16" fill="#EAE0D1" opacity="0.8"/>
+      <!-- Sap -->
+      <path d="M 192 222 L 130 318 C 122 330 104 318 112 306 L 174 210 Z" fill="#C98E62" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Maraka ba\u015F\u0131 -->
+      <ellipse cx="224" cy="166" rx="76" ry="64" transform="rotate(-32 224 166)" fill="#F5C451" stroke="${C}" stroke-width="5"/>
+      <path d="M 164 146 Q 224 176 286 154" fill="none" stroke="#E86F5C" stroke-width="12" stroke-linecap="round"/>
+      <path d="M 180 182 Q 232 204 282 186" fill="none" stroke="#6FA9DC" stroke-width="10" stroke-linecap="round"/>
+      <!-- Ritim \xE7izgileri -->
+      <path d="M 118 122 Q 108 140 120 158 M 304 114 Q 320 134 308 156" fill="none" stroke="#78B979" stroke-width="5.5" stroke-linecap="round"/>
+    `:art=`
+      <ellipse cx="200" cy="338" rx="116" ry="16" fill="#EAE0D1" opacity="0.8"/>
+      <!-- Emzik & Kulp -->
+      <path d="M 122 224 C 76 218 68 176 86 152 C 96 172 108 192 128 196" fill="#FFFDF8" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 276 196 C 328 196 328 282 274 282" fill="none" stroke="#6FA9DC" stroke-width="16" stroke-linecap="round"/>
+      <path d="M 276 196 C 328 196 328 282 274 282" fill="none" stroke="${C}" stroke-width="5" stroke-linecap="round"/>
+      <!-- G\xF6vde -->
+      <ellipse cx="200" cy="246" rx="84" ry="74" fill="#FFFDF8" stroke="${C}" stroke-width="5"/>
+      <!-- \xC7ini lale deseni -->
+      <path d="M 174 246 C 174 214 200 206 200 226 C 200 206 226 214 226 246 C 226 274 212 284 200 284 C 188 284 174 274 174 246 Z" fill="#6FA9DC" stroke="${C}" stroke-width="4"/>
+      <!-- Kapak -->
+      <ellipse cx="200" cy="176" rx="54" ry="18" fill="#6FA9DC" stroke="${C}" stroke-width="5"/>
+      <circle cx="200" cy="152" r="14" fill="#E86F5C" stroke="${C}" stroke-width="4.5"/>
+    `,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="${friendId}">
+    <defs>${paperFilter(id)}</defs>
+    <g filter="url(#${id}_paper)">${art}</g>
+  </svg>`}function renderWorldSceneSvg(sceneId,uid="p36_sc"){const id=`${uid}_${sceneId}`;return sceneId==="treehouse_book_nook"?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="A\u011Fa\xE7 Ev Okuma K\xF6\u015Fesi">
+      <defs>
+        ${paperFilter(id)}
+        <linearGradient id="${id}_bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFF5DF"/>
+          <stop offset="100%" stop-color="#F2DFBE"/>
+        </linearGradient>
+      </defs>
+      <g filter="url(#${id}_paper)">
+        <rect width="1280" height="720" fill="url(#${id}_bg)"/>
+        <!-- Ah\u015Fap duvar \xE7izgileri -->
+        <line x1="0" y1="160" x2="1280" y2="160" stroke="#DFC6A1" stroke-width="3"/>
+        <line x1="0" y1="320" x2="1280" y2="320" stroke="#DFC6A1" stroke-width="3"/>
+        <!-- Yuvarlak a\u011Fa\xE7 penceresi -->
+        <circle cx="640" cy="258" r="146" fill="#BDE4F9" stroke="#B67C52" stroke-width="18"/>
+        <circle cx="640" cy="258" r="146" fill="none" stroke="${C}" stroke-width="5"/>
+        <circle cx="574" cy="214" r="36" fill="#8CC57D" stroke="${C}" stroke-width="4"/>
+        <circle cx="716" cy="224" r="40" fill="#78B979" stroke="${C}" stroke-width="4"/>
+        <!-- Sol ve sa\u011F kitap raflar\u0131 -->
+        <rect x="86" y="184" width="260" height="24" rx="8" fill="#C98E62" stroke="${C}" stroke-width="4.5"/>
+        <rect x="114" y="114" width="34" height="68" rx="6" fill="#E86F5C" stroke="${C}" stroke-width="4"/>
+        <rect x="154" y="124" width="32" height="58" rx="6" fill="#6FA9DC" stroke="${C}" stroke-width="4"/>
+        <rect x="192" y="108" width="36" height="74" rx="6" fill="#78B979" stroke="${C}" stroke-width="4"/>
+        <rect x="934" y="184" width="260" height="24" rx="8" fill="#C98E62" stroke="${C}" stroke-width="4.5"/>
+        <rect x="974" y="118" width="36" height="64" rx="6" fill="#A894DB" stroke="${C}" stroke-width="4"/>
+        <rect x="1016" y="108" width="34" height="74" rx="6" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+        <!-- Zemin & okuma hal\u0131s\u0131 -->
+        <rect x="0" y="514" width="1280" height="206" fill="#D5A678" stroke="${C}" stroke-width="4.5"/>
+        <ellipse cx="640" cy="614" rx="340" ry="54" fill="#F2D7B4" stroke="${C}" stroke-width="4" stroke-dasharray="10 10"/>
+      </g>
+    </svg>`:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="D\xFCnya Dostluk Meydan\u0131">
+    <defs>
+      ${paperFilter(id)}
+      <linearGradient id="${id}_plaza" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#D4C7F5"/>
+        <stop offset="55%" stop-color="#F8DCE4"/>
+        <stop offset="100%" stop-color="#FFF5DE"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${id}_paper)">
+      <rect width="1280" height="720" fill="url(#${id}_plaza)"/>
+      <circle cx="640" cy="214" r="78" fill="#FCE59B" stroke="${C}" stroke-width="4"/>
+      <!-- Renkli dostluk kemeri -->
+      <path d="M 220 480 A 420 340 0 0 1 1060 480" fill="none" stroke="#E86F5C" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 250 480 A 390 310 0 0 1 1030 480" fill="none" stroke="#F7CE68" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 280 480 A 360 280 0 0 1 1000 480" fill="none" stroke="#78B979" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 310 480 A 330 250 0 0 1 970 480" fill="none" stroke="#6FA9DC" stroke-width="18" stroke-linecap="round"/>
+      <!-- Meydan zemini -->
+      <path d="M 0 476 Q 360 444 720 482 T 1280 472 L 1280 720 L 0 720 Z" fill="#F6E6CA" stroke="${C}" stroke-width="4.5"/>
+      <ellipse cx="640" cy="602" rx="280" ry="44" fill="#FFFDF8" stroke="${C}" stroke-width="3.5" stroke-dasharray="10 10"/>
+    </g>
+  </svg>`}function renderFestivalWorldCoverSvg(taleId,uid="p36_cov"){const tale=getFestivalWorldTaleById(taleId),id=`${uid}_${tale.id}`;let motif="";return tale.coverMotif==="sandcastle"?motif=`
+      <path d="M 122 294 L 136 164 L 264 164 L 278 294 Z" fill="#E8C58E" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 126 164 L 126 134 L 160 134 L 160 150 L 184 150 L 184 134 L 216 134 L 216 150 L 240 150 L 240 134 L 274 134 L 274 164 Z" fill="#F0D2A2" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M 176 294 L 176 238 C 176 218 224 218 224 238 L 224 294 Z" fill="#EC8BA4" stroke="${C}" stroke-width="4.5"/>
+      <line x1="200" y1="92" x2="200" y2="134" stroke="${C}" stroke-width="5"/>
+      <polygon points="200,92 248,108 200,124" fill="#E86F5C" stroke="${C}" stroke-width="4" stroke-linejoin="round"/>
+    `:tale.coverMotif==="beachball"?motif=`
+      <circle cx="200" cy="200" r="88" fill="#FFFDF8" stroke="${C}" stroke-width="5"/>
+      <path d="M 200 112 C 156 144 156 256 200 288 C 142 288 112 246 112 200 C 112 154 142 112 200 112 Z" fill="#E86F5C" stroke="${C}" stroke-width="4.5"/>
+      <path d="M 200 112 C 244 144 244 256 200 288 C 258 288 288 246 288 200 C 288 154 258 112 200 112 Z" fill="#6FA9DC" stroke="${C}" stroke-width="4.5"/>
+      <circle cx="200" cy="200" r="22" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+    `:tale.coverMotif==="ferris"?motif=`
+      <path d="M 146 306 L 200 190 L 254 306" fill="none" stroke="#8C6A54" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="200" cy="190" r="78" fill="none" stroke="${C}" stroke-width="5"/>
+      <circle cx="200" cy="112" r="14" fill="#E86F5C" stroke="${C}" stroke-width="4"/>
+      <circle cx="268" cy="152" r="14" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+      <circle cx="268" cy="228" r="14" fill="#78B979" stroke="${C}" stroke-width="4"/>
+      <circle cx="200" cy="268" r="14" fill="#6FA9DC" stroke="${C}" stroke-width="4"/>
+      <circle cx="132" cy="228" r="14" fill="#EC8BA4" stroke="${C}" stroke-width="4"/>
+      <circle cx="132" cy="152" r="14" fill="#A894DB" stroke="${C}" stroke-width="4"/>
+      <circle cx="200" cy="190" r="16" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+    `:tale.coverMotif==="circus"?motif=`
+      <polygon points="104,292 200,114 296,292" fill="#E86F5C" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <polygon points="156,292 200,114 244,292" fill="#FFFDF8" stroke="${C}" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M 178 292 L 178 238 C 178 220 222 220 222 238 L 222 292 Z" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+      <circle cx="200" cy="108" r="12" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+    `:tale.coverMotif==="library"?motif=`
+      <path d="M 96 228 Q 148 206 200 232 Q 252 206 304 228 L 292 296 Q 246 276 200 296 Q 154 276 108 296 Z" fill="#FFFDF8" stroke="${C}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 136 214 A 64 64 0 0 1 264 214" fill="none" stroke="#78B979" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 152 214 A 48 48 0 0 1 248 214" fill="none" stroke="#F7CE68" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="200" cy="126" r="16" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+    `:motif=`
+      <circle cx="200" cy="196" r="82" fill="#78BEE0" stroke="${C}" stroke-width="5"/>
+      <path d="M 148 164 C 170 148 196 164 188 188 C 180 206 152 206 144 188 Z" fill="#78B979" stroke="${C}" stroke-width="4"/>
+      <path d="M 214 176 C 238 164 264 182 252 212 C 240 236 210 224 214 198 Z" fill="#F7CE68" stroke="${C}" stroke-width="4"/>
+      <path d="M 114 298 L 286 298" stroke="#E86F5C" stroke-width="8" stroke-linecap="round"/>
+    `,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="${tale.titleTr}">
+    <defs>${paperFilter(id)}</defs>
+    <g filter="url(#${id}_paper)">
+      <rect x="24" y="24" width="352" height="352" rx="38" fill="${tale.accent}" opacity="0.22" stroke="${C}" stroke-width="5"/>
+      <rect x="40" y="40" width="320" height="320" rx="28" fill="#FFFDF8" stroke="${C}" stroke-width="3.5"/>
+      ${motif}
+    </g>
+  </svg>`}typeof window<"u"&&(window.BDS_FESTIVAL_WORLD_PACK36={LIBRARY_ITEMS_4,WORLD_FRIENDS_4,WORLD_SCENES_2,FESTIVAL_WORLD_TALES_6,getFestivalWorldTaleById,playStoryChimeCue,renderLibraryItemSvg,renderWorldFriendSvg,renderWorldSceneSvg,renderFestivalWorldCoverSvg})})();

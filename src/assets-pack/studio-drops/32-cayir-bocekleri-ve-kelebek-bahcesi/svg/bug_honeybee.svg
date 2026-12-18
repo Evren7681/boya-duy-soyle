@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="honeybee">
+    <defs><filter id="p32_ex_honeybee_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p32_ex_honeybee_paper)">
+      <ellipse cx="200" cy="332" rx="98" ry="16" fill="#DDEBD6" opacity="0.75"/>
+      <!-- Şeffaf kanatlar -->
+      <ellipse cx="164" cy="138" rx="44" ry="28" transform="rotate(-24 164 138)" fill="#E3F4FC" stroke="#3D322C" stroke-width="4.5"/>
+      <ellipse cx="236" cy="138" rx="44" ry="28" transform="rotate(24 236 138)" fill="#E3F4FC" stroke="#3D322C" stroke-width="4.5"/>
+      <!-- Antenler -->
+      <path d="M 116 172 Q 94 140 82 148" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="80" cy="148" r="5" fill="#3D322C"/>
+      <path d="M 142 162 Q 130 130 116 134" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="114" cy="134" r="5" fill="#3D322C"/>
+      <!-- Tombul sarı gövde -->
+      <ellipse cx="204" cy="224" rx="100" ry="70" fill="#F5C451" stroke="#3D322C" stroke-width="5"/>
+      <!-- Çizgiler -->
+      <path d="M 188 156 Q 178 224 188 292" fill="none" stroke="#3D322C" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 236 160 Q 226 224 236 288" fill="none" stroke="#3D322C" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 278 182 Q 272 224 278 266" fill="none" stroke="#3D322C" stroke-width="14" stroke-linecap="round"/>
+      <!-- Gülümseyen yüz -->
+      
+    <circle cx="127" cy="214" r="5" fill="#3D322C"/>
+    <circle cx="128.6" cy="212.4" r="1.8" fill="#FFFDF8"/>
+    <circle cx="157" cy="214" r="5" fill="#3D322C"/>
+    <circle cx="158.6" cy="212.4" r="1.8" fill="#FFFDF8"/>
+    <ellipse cx="119" cy="223" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+    <ellipse cx="165" cy="223" rx="7" ry="4" fill="#F4A5AE" opacity="0.6"/>
+    <path d="M 134 224 Q 142 233 150 224" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+  
+    </g>
+  </svg>

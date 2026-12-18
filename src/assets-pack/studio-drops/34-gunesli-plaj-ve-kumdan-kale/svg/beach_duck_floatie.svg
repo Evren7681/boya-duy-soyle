@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="duck_floatie">
+    <defs><filter id="p34_ex_duck_floatie_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p34_ex_duck_floatie_paper)">
+      <ellipse cx="200" cy="336" rx="122" ry="18" fill="#D5ECF7" opacity="0.8"/>
+      <!-- Simit halkası -->
+      <ellipse cx="200" cy="254" rx="118" ry="62" fill="#F7CE68" stroke="#3D322C" stroke-width="5"/>
+      <ellipse cx="200" cy="252" rx="58" ry="26" fill="#DDF3FC" stroke="#3D322C" stroke-width="4.5"/>
+      <!-- Ördek başı & güneş gözlüğü -->
+      <circle cx="132" cy="156" r="46" fill="#F7CE68" stroke="#3D322C" stroke-width="5"/>
+      <path d="M 88 158 C 64 156 64 180 94 178 Z" fill="#F2944B" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect x="104" y="138" width="26" height="18" rx="7" fill="#5D7FA3" stroke="#3D322C" stroke-width="4"/>
+      <rect x="138" y="138" width="26" height="18" rx="7" fill="#5D7FA3" stroke="#3D322C" stroke-width="4"/>
+      <line x1="130" y1="146" x2="138" y2="146" stroke="#3D322C" stroke-width="4"/>
+      <path d="M 122 174 Q 134 184 146 174" fill="none" stroke="#3D322C" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+  </svg>

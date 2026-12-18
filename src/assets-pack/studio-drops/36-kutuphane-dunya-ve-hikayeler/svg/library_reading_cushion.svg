@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="reading_cushion">
+    <defs><filter id="p36_ex_reading_cushion_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p36_ex_reading_cushion_paper)">
+      <ellipse cx="200" cy="328" rx="132" ry="18" fill="#EAE0D1" opacity="0.8"/>
+      <path d="M 88 134 C 144 114 256 114 312 134 C 330 186 330 246 312 296 C 256 318 144 318 88 296 C 70 246 70 186 88 134 Z" fill="#EC8BA4" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="84" cy="130" r="14" fill="#F7CE68" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="316" cy="130" r="14" fill="#F7CE68" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="84" cy="300" r="14" fill="#F7CE68" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="316" cy="300" r="14" fill="#F7CE68" stroke="#3D322C" stroke-width="4"/>
+      <path d="M 200 170 L 210 194 L 236 196 L 216 214 L 222 238 L 200 226 L 178 238 L 184 214 L 164 196 L 190 194 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+  </svg>

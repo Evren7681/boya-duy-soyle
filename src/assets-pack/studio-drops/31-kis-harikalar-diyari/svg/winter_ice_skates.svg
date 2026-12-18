@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="ice_skates">
+    <defs><filter id="p31_ex_ice_skates_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p31_ex_ice_skates_paper)">
+      <ellipse cx="200" cy="340" rx="120" ry="18" fill="#D5E6F3" opacity="0.8"/>
+      <!-- Bıçak -->
+      <path d="M 96 312 L 294 312 C 314 312 324 294 314 282" fill="none" stroke="#B6C8D8" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 96 312 L 294 312 C 314 312 324 294 314 282" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+      <line x1="138" y1="274" x2="138" y2="310" stroke="#3D322C" stroke-width="7" stroke-linecap="round"/>
+      <line x1="252" y1="274" x2="252" y2="310" stroke="#3D322C" stroke-width="7" stroke-linecap="round"/>
+      <!-- Paten botu -->
+      <path d="M 112 114 L 194 114 L 204 202 C 234 202 292 214 294 252 C 296 270 282 278 260 278 L 116 278 C 102 278 98 264 102 246 Z" fill="#86BFE0" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Beyaz kürk yaka -->
+      <rect x="102" y="96" width="102" height="30" rx="14" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+      <!-- Bağcıklar & pembe kurdele -->
+      <path d="M 190 144 L 210 144 M 194 166 L 214 166 M 198 188 L 218 188" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 206 138 C 228 120 248 134 224 150 C 246 154 236 174 208 152 Z" fill="#F094AA" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="152" cy="236" r="12" fill="#FFFDF8" opacity="0.65"/>
+    </g>
+  </svg>

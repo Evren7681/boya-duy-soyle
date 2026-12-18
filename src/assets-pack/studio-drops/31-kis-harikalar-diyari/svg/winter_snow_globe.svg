@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="snow_globe">
+    <defs><filter id="p31_ex_snow_globe_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter></defs>
+    <g filter="url(#p31_ex_snow_globe_paper)">
+      <ellipse cx="200" cy="346" rx="112" ry="18" fill="#D5E6F3" opacity="0.8"/>
+      <!-- Küre camı -->
+      <circle cx="200" cy="184" r="114" fill="#D9F0FC" stroke="#3D322C" stroke-width="5"/>
+      <!-- İçindeki çam & kar tepesi -->
+      <path d="M 102 238 Q 200 206 298 238 C 276 278 240 294 200 294 C 160 294 124 278 102 238 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="4"/>
+      <path d="M 200 112 L 240 168 L 222 168 L 252 214 L 148 214 L 178 168 L 160 168 Z" fill="#6AA87B" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect x="190" y="214" width="20" height="22" rx="4" fill="#8C6143" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="200" cy="108" r="9" fill="#F7CE68" stroke="#3D322C" stroke-width="3.5"/>
+      <!-- Uçuşan kar taneleri -->
+      <circle cx="140" cy="144" r="6" fill="#FFFDF8"/>
+      <circle cx="256" cy="140" r="7" fill="#FFFDF8"/>
+      <circle cx="126" cy="192" r="5" fill="#FFFDF8"/>
+      <circle cx="268" cy="186" r="6" fill="#FFFDF8"/>
+      <circle cx="168" cy="116" r="5" fill="#FFFDF8"/>
+      <path d="M 122 132 A 86 86 0 0 1 166 98" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.7"/>
+      <!-- Ahşap taban -->
+      <path d="M 116 280 L 284 280 L 298 332 C 298 340 102 340 102 332 Z" fill="#B67C52" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="156" y="298" width="88" height="20" rx="8" fill="#F7CE68" stroke="#3D322C" stroke-width="3.5"/>
+    </g>
+  </svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Güneşli Kelebek Çayırı">
+      <defs>
+        <filter id="p32_ex_butterfly_flower_meadow_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 0.06 0" in="n" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="atop"/>
+  </filter>
+        <linearGradient id="p32_ex_butterfly_flower_meadow_sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#BDE4F9"/>
+          <stop offset="62%" stop-color="#E7F6FD"/>
+          <stop offset="100%" stop-color="#FFF9E8"/>
+        </linearGradient>
+      </defs>
+      <g filter="url(#p32_ex_butterfly_flower_meadow_paper)">
+        <rect width="1280" height="720" fill="url(#p32_ex_butterfly_flower_meadow_sky)"/>
+        <circle cx="1080" cy="128" r="58" fill="#FCE29C" stroke="#3D322C" stroke-width="4.5"/>
+        <!-- Bulutlar -->
+        <path d="M 160 154 C 160 124 198 112 222 128 C 242 104 294 110 302 142 C 324 146 326 180 296 182 L 176 182 C 154 182 150 164 160 154 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.5"/>
+        <path d="M 620 122 C 620 96 654 88 674 102 C 694 82 742 88 748 116 C 768 120 770 148 744 150 L 634 150 C 614 150 612 132 620 122 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.5"/>
+        <!-- Yumuşak yeşil çayır tepeleri -->
+        <path d="M 0 430 Q 340 330 680 410 T 1280 380 L 1280 720 L 0 720 Z" fill="#A9D69A" stroke="#3D322C" stroke-width="4.5"/>
+        <path d="M 0 510 Q 380 440 780 510 T 1280 490 L 1280 720 L 0 720 Z" fill="#8CC57D" stroke="#3D322C" stroke-width="4.5"/>
+        <!-- Dev kır çiçekleri -->
+        <g stroke="#3D322C" stroke-width="4">
+          <line x1="210" y1="450" x2="210" y2="570" stroke="#5D9A62" stroke-width="9"/>
+          <circle cx="210" cy="442" r="28" fill="#FFFDF8"/>
+          <circle cx="210" cy="442" r="12" fill="#F7CE68"/>
+          <line x1="1040" y1="436" x2="1040" y2="564" stroke="#5D9A62" stroke-width="9"/>
+          <circle cx="1040" cy="428" r="28" fill="#EC8BA4"/>
+          <circle cx="1040" cy="428" r="12" fill="#F7CE68"/>
+          <line x1="340" y1="530" x2="340" y2="620" stroke="#5D9A62" stroke-width="8"/>
+          <circle cx="340" cy="522" r="22" fill="#9AC5EA"/>
+          <circle cx="340" cy="522" r="9" fill="#F7CE68"/>
+        </g>
+        <!-- Keşif alanı -->
+        <ellipse cx="640" cy="596" rx="190" ry="34" fill="#B9E1A8" stroke="#3D322C" stroke-width="3.5" stroke-dasharray="10 10"/>
+      </g>
+    </svg>
