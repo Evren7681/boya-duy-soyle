@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-18.71` (stüdyo paketleri 37–39); 2026-12-18'de yayınlandı, 45 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-18.72` (paketler 40–42 uygulama kabuğu + Umi & Babi ikiz rehber) |
+| **Canlıda** | `2026-12-18.72` (paketler 40–42 uygulama kabuğu + Umi & Babi); 2026-12-18'de yayınlandı, 45 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
 | **`main` üzerinde** | `.72` (80 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
