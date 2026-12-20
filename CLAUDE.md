@@ -159,5 +159,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-20)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.73`; `main`'de `.74` hazır (Sprint 6: uyarlanır zorluk, Usta Görevleri, Fener Avı, Aile Kartpostalı), canlıya alınma onayı bekliyor.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.74` (Sprint 6: uyarlanır zorluk, Usta Görevleri, Fener Avı, Aile Kartpostalı), `main` ile aynı. Sıradaki öneriler HANDOFF.md'de.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

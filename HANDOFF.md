@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-20.73` (Sprint 5: canlı ana ekran, akşam akışı, Zaman Kapısı, Saklambaç, kabuk.js); 2026-12-20'de yayınlandı, 46 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-20.74` (Sprint 6: uyarlanır zorluk, Usta Görevleri, Fener Avı, Aile Kartpostalı, teraryum.js) |
+| **Canlıda** | `2026-12-20.74` (Sprint 6: uyarlanır zorluk, Usta Görevleri, Fener Avı, Aile Kartpostalı); 2026-12-20'de yayınlandı, 47 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
 | **`main` üzerinde** | `.74` (87 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
