@@ -159,5 +159,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-20)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.72`; `main`'de `.73` hazır (Sprint 5: canlı ana ekran, akşam akışı, Zaman Kapısı, Saklambaç, kabuk.js), canlıya alınma onayı bekliyor.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.73` (Sprint 5: canlı ana ekran, akşam akışı, Zaman Kapısı, Saklambaç, kabuk.js), `main` ile aynı. Sıradaki öneriler HANDOFF.md'de.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.
