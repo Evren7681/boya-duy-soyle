@@ -14,7 +14,7 @@ Amaç: sonraki her özelliğin üstüne güvenle kurulacağı zemin; ebeveyn gü
 - [x] **Görsel yuva kayıt defteri** (`.62`, `npm run studio:durum`): tüm görsel yuvaları (anahtar, boyut, yedek SVG) tek listede; `npm run studio:durum` hangi yuvanın
       stüdyo görseliyle, hangisinin yedekle çalıştığını raporlar. Her drop için `INTEGRATION_CONTRACT.md` şablonu.
 - [x] **Boyama araç çubuğu 3–4 yaş** (`.62`): Geri al, Silgi, Baştan × 96 px (telefonda Geri al + Silgi).
-- [ ] **app.js'i bölme:** ekran kayıt defteri (`ekran.js`: aç/kapat/geri), sonra ekranlar tek tek modüle (önce Garaj, Terzi, Teraryum).
+- [~] **app.js'i bölme:** 1. adım `.73`: kabuk (`kabuk.js` + `BDS_APP` köprüsü). Sonra: ekran kayıt defteri (`ekran.js`: aç/kapat/geri), sonra ekranlar tek tek modüle (önce Garaj, Terzi, Teraryum).
       Her taşımada davranış aynı kalır; testler kanıtlar.
 - [ ] **Performans bütçesi:** düşük güç modu (eski telefonda doku/parçacık azalır), açılış süresi ve çizim karesi testte izlenir.
 - [ ] **Gizlilik ve veri sayfası:** mağaza "veri güvenliği" formuna birebir uyan sade metin (hiç veri toplamıyoruz → bunu kanıtlayan test).
@@ -34,7 +34,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 ## Faz 3: Hikâye ve ebeveyn deneyimi, sonra mağaza
 
 - [ ] **Etkileşimli masal kalitesi:** dallanan seçimler, çocuğun eseri masalda kahraman olur, değer kazanımı masal sonunda sorusuz pekişir.
-- [ ] **Akşam ritüeli:** Bobo'yu Uyut + Sofra Kartı + bugünün kelimeleri tek akışta; ebeveyne 15 saniyelik "bugün ne öğrendi" özeti.
+- [x] **Akşam ritüeli** (`.73`): Umi'yi Uyut + bugünün kelimeleri + dostların iyi geceleri + Sofra Kartı tek akışta; ebeveyne 15 saniyelik "bugün ne öğrendi" özeti.
 - [x] **Ebeveyn ilk 15 saniye** (`.66`): ilk açılışta değer önerisi (reklamsız, takipsiz, sakin) 3 kartta.
 - [ ] **Ücret açılışı:** hak katmanı açılır, mağaza abonelik/tek seferlik paket, yalnız ebeveyn kapısı arkasında.
 - [ ] **En son:** seslendirme / ses dosyaları, TTS ince ayarı, APK/AAB, mağaza görselleri ve metinleri.
@@ -48,6 +48,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - `.61`: Büyük parmaklar (3–4 yaşta 96 px).
 - `.62`: Sprint 1 "Sağlam temel": hak katmanı, görsel yuva kaydı, 3–4 yaş boyama araçları, garaj bakım zinciri, Gölge Parmak, Eserin Yolculuğu.
 - 2026-12-17: kalıcı hafıza (CLAUDE.md, HANDOFF.md, ROADMAP.md).
+- `.73`: Sprint 5: çocuğu hatırlayan ana ekran (öneri + parlayan kapı + izler), akşam tek akış (dostlara iyi geceler, sofra kartı), Zaman Kapısı, Saklambaç Kardeşler (behind/under/in), açılış ekranı ayarı, kabuk.js (app.js bölmenin 1. adımı), testlerde saat sabit.
 - `.72`: uygulama kabuğu (paketler 40–42): 4 zaman dilimli sinematik giriş, yaş dünya kartları, fener kilitli ebeveyn kapısı, 6 portallı Canlı Masal Ana Ekranı + sabit alt çubuk; Bobo → Umi, ikiz kardeş Babi (rehber seçimi).
 - `.71`: stüdyo paketleri 37–39: Sıcak Fırın ve Pastane (fırın küreği, hediye kutusu), Spor ve Hareket (puansız, 6 oyun → Dostluk Kupası, su molası), El Sanatları (3 adımda sesli origami); 6 yeni hikâye (toplam 56).
 - `.70`: stüdyo paketleri 31–36: Kardan Adam Atölyesi + kış dostları, Kelebek Çayırı (Gözlemle & Bırak), Oyuncakçı & Masal Şatosu (köpük üfleyen ejderha), Kumdan Kale Atölyesi, Pastel Lunapark (Altın Bilet + ödül + fırıldak nefesi), Ağaç Ev Kütüphanesi & Dünya Meydanı; 12 yeni hikâye İngilizce sayfa cümleleriyle (toplam 50).

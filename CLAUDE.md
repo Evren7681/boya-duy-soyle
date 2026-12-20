@@ -29,7 +29,8 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 
 ## Kodlama notları
 
-- `app.js` tek büyük bloktur; yeni kod dosyanın sonundaki `}` işaretinin **içine** eklenir.
+- `app.js` tek büyük bloktur; yeni kod dosyanın sonundaki `}` işaretinin **içine** eklenir. Kabuk (giriş, ana ekran `#hub`, alt çubuk, akşam akışı, saklambaç)
+  `kabuk.js`'tedir ve app.js'e yalnız `window.BDS_APP` köprüsüyle erişir; yeni ekran modülleri de bu deseni izler. Kabuğun konuştuğu cümleler `KABUK_SES` dizisine yazılır.
 - Testler iç fonksiyonlara `app.js`'in son `}` işaretini `;window.__t={...}}` ile değiştirerek erişir
   (`p.route('**/app.js', ...)`); testlerde `serviceWorkers:'block'` kullan.
 - Global `.win{display:none}` kuralı var: bu sınıf adını kullanma.
@@ -42,11 +43,12 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 | Komut | Ne | Süre |
 |---|---|---|
 | `npm run test:hizli` | 7 hızlı test, sık kullanım | ~1 dk |
-| `npm run test:paralel` | tam takım (79 test), 4 iş | ~8 dk |
+| `npm run test:paralel` | tam takım (83 test), 4 iş | ~9 dk |
 | `npm test` | tam takım, sıralı | ~13 dk |
 | `node tests/birim.cjs` | saf modüller, tarayıcısız | ~1 sn |
 | `npm run -s build && npm run -s test:dist && npm run -s test:server` | dağıtım paketi + hesap sunucusu | |
 
+Testler saat diliminden bağımsızdır (`tests/serve.cjs` öğlen saatine alır; belirli saat için `page.clock`, bkz. `tests/s5-ortak.cjs`).
 Yeni özellik = yeni `tests/<ad>.cjs` + `package.json` `scripts.test` listesine ekle. Ses metni değiştiyse `node tools/ses-listesi.mjs`.
 
 ## Sürüm ve yayın
@@ -155,7 +157,7 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 5. Gönder (push ya da zip devri) → deneme yayını → **"canlıya alayım mı?"** diye sor.
 6. Sonda **en yüksek etkili 2–3 sonraki adım** önerisini HANDOFF.md'ye yaz.
 
-## Kaldığımız yer (2026-12-18)
+## Kaldığımız yer (2026-12-20)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.72` (paketler 40–42 uygulama kabuğu + Umi & Babi), `main` ile aynı. Sıradaki öneriler HANDOFF.md'de.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.72`; `main`'de `.73` hazır (Sprint 5: canlı ana ekran, akşam akışı, Zaman Kapısı, Saklambaç, kabuk.js), canlıya alınma onayı bekliyor.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

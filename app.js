@@ -4336,13 +4336,18 @@ function ritStart(){const R=window.BDS_BEDTIME_RITUAL,box=$('stopRit');if(!R||!b
   ritStart.s=R.createBedtimeRitualSession();box.hidden=false;$('stop').classList.add('rit-on');
   $('ritSv').innerHTML=BDS_SCENES.bedtime.replace(' role="img"',' role="img" class="rit-svg"');R.applyRitualToSvg($('ritSv').querySelector('svg'),ritStart.s);ritRender();
   setTimeout(()=>guide(ritStart.s.lastMessageEn,ritStart.s.lastMessageTr),700);return true}
+// Sprint 5: kelimelerden sonra dostlar da uyur: Pipo, Lulu ve Toto'ya "iyi geceler" (Paket 14 karakterleri; yoksa adım atlanır)
+function ritFriends(done){let ok=false;const go=()=>{if(!ok){ok=true;done()}};const el=$('ritSteps');if(!el||!mo14())return go();
+  try{el.innerHTML=`<div class="rit-fr" aria-label="Dostlar uyuyor">${['pipo','lulu','toto'].map((id,i)=>`<span class="rit-fri">${jbCharHtml('fr',id,'idle_alive','rf'+i).replace(/^<button/,'<span').replace(/<\/button>$/,'</span>')}</span>`).join('')}</div>`}catch(e){return go()}
+  $('ritT').innerHTML='<b lang="en">Good night, friends!</b><span>İyi geceler, dostlar!</span>';
+  say('Good night, Pipo! Good night, Lulu! Good night, Toto!',{end:()=>setTimeout(go,700)});setTimeout(go,8000)}
 function ritRender(){const R=window.BDS_BEDTIME_RITUAL,s=ritStart.s,next=R.BEDTIME_RITUAL_STEPS.find(x=>!s.completedStepIds.includes(x.id));ritBobo();
   $('ritT').innerHTML=`<b lang="en">${esc(s.lastMessageEn)}</b><span>${esc(s.lastMessageTr)}</span>`;
   $('ritSteps').innerHTML=R.BEDTIME_RITUAL_STEPS.map(x=>{const d=s.completedStepIds.includes(x.id),on=next&&next.id===x.id;return `<button class="rit-b${d?' done':''}${on?' next':''}" data-rit="${x.id}"${!on?' disabled':''} aria-label="${esc(x.actionTr)}"><span aria-hidden="true">${d?'✓':ritIc(x.id)||x.stepNo}</span><b>${esc(x.actionTr)}</b><small lang="en">${esc(x.actionEn)}</small></button>`}).join('')}
 $('ritSteps').addEventListener('click',e=>{const b=e.target.closest('[data-rit]');if(!b||b.disabled||!ritStart.s)return;const R=window.BDS_BEDTIME_RITUAL;
   ritStart.s=R.completeRitualStep(ritStart.s,b.dataset.rit);R.applyRitualToSvg($('ritSv').querySelector('svg'),ritStart.s);SFX.pop();ritRender();
   if(ritStart.s.isAllAsleep){P.ritD=dk();save();[392,330,262].forEach((f,i)=>tone(f,i*.35,.6,'sine',.08,0,true));
-    const fin=()=>{if(scr==='stop'&&$('stop').classList.contains('rit-on')){$('stop').classList.remove('rit-on');$('stopRit').classList.add('asleep');stopBye()}};
+    const fin=()=>{if(fin.d)return;fin.d=1;if(scr==='stop'&&$('stop').classList.contains('rit-on'))ritFriends(()=>{if(scr==='stop'&&$('stop').classList.contains('rit-on')){$('stop').classList.remove('rit-on');$('stopRit').classList.add('asleep');stopBye()}})};
     const W=ritWords(),minT=Date.now()+(W.length?2500+W.length*1800:0),bye=()=>say(ritStart.s.lastMessageEn,{end:()=>setTimeout(fin,Math.max(600,minT-Date.now()))});
     if(W.length){ritWordsShow(W);setTimeout(()=>say(`Today's words: ${W.map(q=>q.en).join(', ')}.`,{end:()=>setTimeout(bye,500)}),900);setTimeout(fin,6000+W.length*2500)}
     else{bye();setTimeout(fin,6000)}}
@@ -5918,65 +5923,13 @@ function guideBtn(g,attr,cls){const pose=g==='babi'?'happy_jump':'idle_wave';let
   return `<button class="guide-b ${cls||''} g-${g}" ${attr||''} aria-label="${guideName(g)}"><span class="guide-art" aria-hidden="true">${jbClean(sv)}</span><b>${guideName(g)}</b></button>`}
 
 
-// =============== Paket 40–42: uygulama kabuğu (giriş sahnesi, profil/yaş, ebeveyn kapısı, Canlı Masal Ana Ekranı + alt çubuk) ===============
-const SP40=()=>window.BDS_SPLASH_V2_PACK40,PG41=()=>window.BDS_PROFILE_GATE_PACK41,HH42=()=>window.BDS_HOME_HUB_PACK42;
-function homeScr(){return window.BDS_HOME_HUB_PACK42&&document.getElementById('hub')?'hub':'journey'}
-function atmNow(){if(P&&P.atm&&P.atm.d===dk())return P.atm.t;const h=new Date().getHours();if(isCalm())return 'night';return h<11?'morning':h<17?'day':h<20?'sunset':'night'}
-const ATM=[['morning','🌅','Sabah'],['day','🌈','Gündüz'],['sunset','🏮','Akşam'],['night','🌙','Gece']];
-const atmB=t=>{const S=SP40();return S&&(S.SPLASH_BACKDROPS_4.find(x=>x.timeOfDay===t)||S.SPLASH_BACKDROPS_4[1])};
-const cl42=sv=>jbClean(String(sv||'')).replace(/<svg\b/,'<svg preserveAspectRatio="xMidYMid slice"');
-
-// ---- Paket 40: Sinematik Giriş (ilk açılış = karşılama ekranı) ----
-function renderSplash40(){const S=SP40(),hw=document.querySelector('#welcome .hero-w');if(!S||!hw)return;const B=atmB(atmNow());
-  hw.classList.add('w40');let bg=hw.querySelector('.w40-bg');if(!bg){hw.insertAdjacentHTML('afterbegin','<div class="w40-bg" aria-hidden="true"></div><div class="w40-emb" aria-hidden="true"></div><p class="w40-hi"></p>');bg=hw.querySelector('.w40-bg')}
-  bg.innerHTML=cl42(S.renderSplashBackdropSvg(B.id,'w40'));hw.querySelector('.w40-emb').innerHTML=jbClean(S.renderSplashBrandElementSvg('brand_wordmark_emblem','w40e'));hw.querySelector('.w40-hi').textContent=B.greetingTr;
-  const tw=$('wBobo');if(tw){tw.classList.add('w40-twins');tw.innerHTML=['umi','babi'].map(g=>guideBtn(g,`data-wguide="${g}"`)).join('');tw.removeAttribute('aria-hidden')}
-  const g=$('wGuest');if(g&&!g.dataset.w40){g.dataset.w40=1;g.classList.add('w40-go');g.innerHTML=`<span>Maceraya Başla</span><small>Kayıtsız dene · 15 saniyede oyunda</small>`}}
-{const _w=RENDER.welcome;RENDER.welcome=()=>{_w();try{renderSplash40()}catch(e){}}}
-$('wBobo')&&$('wBobo').addEventListener('click',e=>{const b=e.target.closest('[data-wguide]');if(!b)return;SFX.pop();const g=b.dataset.wguide;wdAnim(b,'joy_bounce',900);guide(`Hello! I am ${guideName(g)}.`,`Merhaba! Ben ${guideName(g)}.`)});
-{const g=$('wGuest');if(g)g.addEventListener('click',()=>{try{const S=SP40();if(S)wdCue(S.playWelcomeArpeggio)}catch(e){}},true)}
-
-// ---- Paket 41: yaş dünyası kartları (sihirbaz), profil resimleri, ebeveyn kapısı fener kilidi ----
-function wzAgeCards(){const G=PG41(),b=$('wzBody');if(!G||!b||!b.querySelector('[data-age]')||b.querySelector('.aw41'))return;b.querySelectorAll('.age-art').forEach(x=>x.remove());
-  const card=(id,first)=>{const c=G.AGE_WORLD_CARDS_2.find(x=>x.id===id),f=b.querySelector(`[data-age="${first}"]`);if(c&&f)f.insertAdjacentHTML('beforebegin',`<div class="aw41" aria-hidden="true">${jbClean(G.renderAgeWorldCardSvg(c.id,'aw'+first))}<span><b>${esc(c.titleTr)}</b><small>${esc(c.subtitleTr)}</small></span></div>`)};
-  card('age_world_3_4_deluxe',3);card('age_world_5_7_deluxe',5)}
-{const _r=wzRender;wzRender=function(){_r();try{wzAgeCards()}catch(e){}}}
-{const gb=document.querySelector('#gate .box');if(gb&&PG41()&&!gb.querySelector('.g41')){gb.querySelectorAll('.g-frame').forEach(x=>x.remove());gb.classList.remove('g-framed');
-  gb.insertAdjacentHTML('afterbegin',`<div class="g41" aria-hidden="true">${jbClean(PG41().renderGateStateSvg('parent_gate_lantern_lock','g41'))}</div>`)}}
-{const pb=$('parent');if(pb&&PG41()&&!pb.querySelector('.pd41')){const h=pb.querySelector('.hdr');if(h)h.insertAdjacentHTML('afterend',`<div class="pd41" aria-hidden="true">${cl42(PG41().renderGateStateSvg('parent_dashboard_banner','pd41'))}</div>`)}}
-
-// ---- Paket 42: Canlı Masal Ana Ekranı ----
-const PORTAL_GO={coloring:'home',stories:'tales',town:'journey',workshops:'atelier',music:'listen',bedtime:'calm'};
-function hubDaily(){const L=[['tales','Bugün yeni bir masal dinleyelim!','A new story today!'],['home','Bugün bir resim boyayalım!','Let us paint a picture!'],['games','Bugün bir keşif dünyasına gidelim!','Let us explore a new world!'],['journey','Bugün kasabayı gezelim!','Let us visit the town!'],['listen','Bugün bir şarkı söyleyelim!','Let us sing a song!']];
-  const n=[...dk()].reduce((a,c)=>a+c.charCodeAt(0),0);return L[n%L.length]}
-function renderHub(){const H=HH42(),S=SP40();if(!H||!P)return;applyAgeLook();const p=prof()||{},t=atmNow(),B=atmB(t),g=guideId(),D=hubDaily(),y=young();
-  $('hubTop').innerHTML=`<button class="hub-me" id="hubMe" aria-label="Profil: ${esc(p.name||'')}"><span class="av">${avHtml(p.av)}</span><b>${esc(p.name||'')}</b></button>
-    <div class="hub-atm" role="group" aria-label="Zaman atmosferi">${ATM.map(([k,ic,tr])=>`<button data-atm="${k}"${k===t?' class="on" aria-current="true"':''} aria-label="${tr}"><span aria-hidden="true">${ic}</span></button>`).join('')}</div>
-    <button class="hub-par" id="hubPar" aria-label="Ebeveyn Köşesi">${jbClean(H.renderHomeWidgetSvg('home_parent_corner_card','hp'))}</button>`;
-  $('hubHero').innerHTML=`<div class="hub-bg" aria-hidden="true">${B?cl42(S.renderSplashBackdropSvg(B.id,'hb')):''}</div><div class="hub-twins">${['umi','babi'].map(x=>guideBtn(x,`data-hguide="${x}"`,x===g?'sel':'')).join('')}</div>`;
-  $('hubDaily').innerHTML=`<button class="hub-day" data-go2="${D[0]}"><span class="hub-day-bg" aria-hidden="true">${cl42(H.renderHomeWidgetSvg('home_daily_banner_ribbon','hd'))}</span><span class="hub-day-t"><small>Günün Macerası</small><b>${esc(D[1])}</b></span></button>`;
-  $('hubPortals').innerHTML=H.HOME_PORTALS_6.map(x=>`<button class="hub-pt" data-portal="${x.id}" data-route="${x.routeHint}" style="--ac:${x.accent};--sf:${x.surface}" aria-label="${esc(x.tr)}"><span class="hub-pt-i" aria-hidden="true">${jbClean(H.renderHomePortalSvg(x.id,'p'+x.id))}</span><b>${esc(x.tr)}</b>${y?'':`<small>${esc(x.subtitleTr)}</small>`}</button>`).join('');
-  $('hubWidgets').innerHTML=`<button class="hub-w" id="hubMood" aria-label="Duygu Pusulası">${jbClean(H.renderHomeWidgetSvg('home_mood_compass_widget','hm'))}<b>Bugün nasılsın?</b></button><button class="hub-w" id="hubMoon" aria-label="Akşam sakin modu">${jbClean(H.renderHomeWidgetSvg('home_bedtime_moon_dock','hn'))}<b>Sakin mod</b></button>`}
-RENDER.hub=()=>{renderHub();const g=guideId(),h=new Date().getHours();if(!renderHub.said||renderHub.said!==dk()){renderHub.said=dk();setTimeout(()=>{if(scr==='hub')guide(`Hello! I am ${guideName(g)}. Let us play!`,`Merhaba! Ben ${guideName(g)}. Haydi oynayalım!`)},500)}};
-$('hub')&&$('hub').addEventListener('click',e=>{const t=e.target;
-  {const pb=t.closest('[data-portal]');if(pb){const x=HH42().HOME_PORTALS_6.find(q=>q.id===pb.dataset.portal);wdCue(HH42().playPortalTapCue,x.noteFreq);wdAnim(pb,'joy_bounce',600);try{guide(x.en,x.tr)}catch(q){}setTimeout(()=>show(PORTAL_GO[x.routeHint]||'journey'),250);return}}
-  {const db=t.closest('[data-go2]');if(db){SFX.tap();show(db.dataset.go2);return}}
-  {const gb=t.closest('[data-hguide]');if(gb){const g=gb.dataset.hguide,pf=prof();SFX.pop();if(pf&&pf.m!==g&&MSC(g)){pf.m=g;if(!pf.av||GUIDE_M[pf.av]||MSC(pf.av))pf.av=g;S.set('profiles',profiles)}renderHub();const b2=$('hub').querySelector(`[data-hguide="${g}"]`);wdAnim(b2,'joy_bounce',900);guide(`Hello! I am ${guideName(g)}.`,`Merhaba! Ben ${guideName(g)}, senin rehberin.`);return}}
-  {const ab=t.closest('[data-atm]');if(ab){SFX.tap();P.atm={d:dk(),t:ab.dataset.atm};save();renderHub();return}}
-  if(t.closest('#hubPar')){SFX.tap();openGate('parent');return}
-  if(t.closest('#hubMe')){SFX.tap();show((profiles||[]).length>1?'who':'album');return}
-  if(t.closest('#hubMood')){SFX.tap();show('feel');return}
-  if(t.closest('#hubMoon')){SFX.tap();show('calm');return}});
-
-
-// ---- alt gezinme çubuğu: Keşfet · Boya · Masallar · Oyunlar · Uyku (başparmak bölgesi, sabit) ----
-const NAV=[['hub','🧭','Keşfet'],['home','🖍️','Boya'],['tales','📚','Masallar'],['games','🎮','Oyunlar'],['calm','🌙','Uyku']];
-const NAV_ON=['hub','home','tales','games','calm'];
-function navSync(){const n=$('navBar');if(!n)return;const on=!!(P&&HH42()&&NAV_ON.includes(scr));n.hidden=!on;document.body.classList.toggle('has-nav',on);
-  n.querySelectorAll('[data-nav]').forEach(b=>{const a=b.dataset.nav===scr||(b.dataset.nav==='hub'&&scr==='journey');b.classList.toggle('on',a);if(a)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
-{const n=$('navBar');if(n){n.innerHTML=NAV.map(([k,ic,tr])=>`<button data-nav="${k}" aria-label="${tr}">${qBtn(ic,tr)}</button>`).join('');
-  n.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;SFX.tap();if(b.dataset.nav===scr&&scr!=='hub')return;show(b.dataset.nav==='hub'?homeScr():b.dataset.nav)})}}
-{const _sh=show;show=function(id,o){const r=_sh(id,o);try{navSync()}catch(e){}return r}}
-navSync();if(scr==='welcome')try{renderSplash40()}catch(e){}if(scr==='hub')try{RENDER.hub()}catch(e){}
-
+// =============== Uygulama kabuğu köprüsü: giriş sahnesi, ana ekran (#hub), alt çubuk ve akşam akışı kabuk.js'te ===============
+// kabuk.js app.js'ten sonra yüklenir; iç işlevlere yalnız bu köprü ve iki kanca (ekran açılınca, sihirbaz çizilince) üzerinden erişir.
+function homeScr(){return window.BDS_HOME_HUB_PACK42&&document.getElementById('hub')&&!(P&&P.home0==='map')?'hub':'journey'}
+const SHOW_HOOKS=[],WZ_HOOKS=[];
+{const _sh=show;show=function(id,o){const r=_sh(id,o);for(const h of SHOW_HOOKS)try{h(scr)}catch(e){}return r}}
+{const _r=wzRender;wzRender=function(){_r();for(const h of WZ_HOOKS)try{h()}catch(e){}}}
+window.BDS_APP={get P(){return P},get scr(){return scr},get profiles(){return profiles},hooks:{show:SHOW_HOOKS,wz:WZ_HOOKS},RENDER,S,SFX,
+  show:(i,o)=>show(i,o),prof,save,dk,isCalm,age,young,jbClean,esc,avHtml,guide,say,tone,wdCue,wdAnim,openGate,openPic,qBtn,applyAgeLook,
+  MSC,GUIDE_M,guideId,guideName,guideBtn,byId,svgOf,openWorld,overLimit,homeScr,paintWith,defaultFill,halfList,loopDue,ritWords,todayWords,heard,jbCharHtml,FR_NAME,mo14};
 }

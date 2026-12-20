@@ -7,12 +7,27 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-18.72` (paketler 40–42 uygulama kabuğu + Umi & Babi); 2026-12-18'de yayınlandı, 45 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.72` (80 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-20.73` (Sprint 5: canlı ana ekran, akşam akışı, Zaman Kapısı, Saklambaç, kabuk.js) |
+| **`main` üzerinde** | `.73` (83 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.73` Sprint 5: "Ana ekran canlansın, akşam tek akış"**
+   - **Canlı ana ekran:** "Günün Macerası" artık çocuğun gerçek sıradaki adımı: akşam uyku → (Zaman Kapısı sabahsa) sabah rutini → yarım kalan resim → tekrar zamanı gelen kelimenin resmi
+     → en az gidilen kapı. Önerilen kapı parlar, köşesinde rehberin yüzü; kapılarda iz (3–4 yaş ★, 5–7 yaş "2 masal"). Resim önerisinde şeritte resmin kendisi görünür.
+   - **Akşam akışı:** 19:00'dan sonra (ya da sakin modda) ana ekran koyulaşır, ay ve uyku kapısı parlar, şerit "Uyku zamanı! Umi'yi / Babi'yi uyutalım."; tek dokunuşla kapanış:
+     rehberi uyut (3 adım) → bugünün kelimeleri → **yeni:** Pipo, Lulu, Toto'ya iyi geceler → görev. Kapanışta ebeveyne "🍽️ Sofra kartı" (ebeveyn kapısı → panel),
+     süre dolmadıysa 🏠 ana ekrana dönüş (süre dolduysa görünmez).
+   - **Zaman Kapısı (öneri B):** 4 zaman düğmesi sahneyi değiştirir + ikizler selam verir (Good morning / Hello / Good evening / Good night); sabah rutin, gece uyku önerilir.
+   - **Saklambaç Kardeşler (öneri A):** günün ilk ana ekranında öbür ikiz ağacın arkasına / bankın altına / kutunun içine saklanır (ucundan görünür). Yanlış yer: "Not here! Look again."
+     (puan yok), doğru yer: "Babi is behind the tree!" + kelime deftere (behind/under/in); iki yanlışta ikiz kendisi çıkar; seçili rehbere dokununca yeni tur. Hedefler ≥ 96 px.
+   - **Ebeveyn ayarı:** Ayarlar → Çocuk → "Açılış ekranı: Ana ekran / Kasaba haritası" (`P.home0`).
+   - **Mimari:** Paket 40–42 kabuğu `app.js`'ten **`kabuk.js`**'e taşındı (ilk bölme adımı). `app.js` sonunda `window.BDS_APP` köprüsü + iki kanca (`hooks.show`, `hooks.wz`);
+     kabuk iç işlevlere yalnız bunlarla erişir. Ses listesi `kabuk.js`'teki `KABUK_SES` dizisini okur.
+   - **Saat sabitleme:** `tests/serve.cjs` test sürecini ve tarayıcıyı yerel saatin öğlen olduğu saat dilimine alır (TZ ayarı gerekmez; `BDS_SAAT=gercek` ile kapanır);
+     belirli saat isteyen testler `page.clock` kullanır (`tests/s5-ortak.cjs`). Tam takım gece saatinde TZ'siz koştu: 83 testten 82'si geçti, `nazik` bilinen aralıklı hata (tek başına 3'te 2 geçti).
+   - Yeni testler: `ana-canli`, `aksam-akis`, `saklambac`.
 1. **`.72` Yeni uygulama kabuğu (paketler 40–42) + Bobo → Umi, ikiz kardeşi Babi** (zip: `paket-40-41-42`):
    - **Ad değişikliği:** bütün metinlerde, seslerde ve paket çıktılarında "Bobo" artık **Umi** (Türkçe ekler ünlü uyumuyla: Bobo'yu → Umi'yi; İngilizce he/his yalnız Umi'yi
      anlatan cümlelerde she/her). Araç: `tools/ad-umi.mjs` (`paket-cevir`, `studio-tara`, `kod-paket-cevir` çıktılarına kendiliğinden uygulanır). Kod adları değişmedi.
@@ -215,9 +230,8 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
-- **Yeni (.72 sonrası):** ana ekran portallarını çocuğun son oynadığı yere göre canlandır ("Umi seni bekliyor" ışığı); Babi için kendi 2–3 pozu (stüdyo paketi isteği);
-  ebeveyn ayarı "Açılış ekranı: Ana ekran / Kasaba haritası".
-0. **Testlerde saati sabitle** (`page.clock`): akşam düşen 3 test gündüz/gece iki kez koşsun.
+- **Yeni (.73 sonrası):** (1) `nazik` testindeki balon aralıklı hatasını kökünden çöz; (2) `app.js` bölmenin 2. adımı: Garaj / Terzi / Teraryum ekranlarını kabuk.js deseniyle ayrı dosyalara;
+  (3) Saklambaç'ı kasaba haritası ve masal sahnelerine taşı (yeni yer kelimeleri: next to, on, in front of); Babi için kendi 2–3 pozu (stüdyo paketi isteği).
 1. **app.js'i bölme 1. adım:** ekran kayıt defteri + paylaşılan durum için küçük bir köprü (`P`, `guide`, `say`…); ardından paket bağlama işlevleri `studio-baglar.js`'e.
 2. **Yaşa göre otomatik zorluk:** kuaför/garaj/pist seçenek sayısı ve ipucu sıklığı çocuğun başarısına göre sessizce ayarlansın (`bakim.js` üzerinden).
 3. **Akşam ritüeli tek akış:** Umi'yi Uyut + Sofra Kartı + bugünün kelimeleri + dostların uykulu iyi geceleri.

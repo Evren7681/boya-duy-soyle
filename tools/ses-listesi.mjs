@@ -231,6 +231,10 @@ SRC = 'bobo';
 SRC = 'guide';
 both('Mystery picture!', 'Merhaba! Günün gizemli resmi açıldı!');
 
+// 2c) kabuk.js (ana ekran, akşam akışı, Zaman Kapısı, Saklambaç): bütün cümleler KABUK_SES dizisinde
+{ SRC = 'guide'; const kab = fs.readFileSync(path.join(ROOT, 'kabuk.js'), 'utf8');
+  for (const [en, tr] of vm.runInContext(`(()=>{const L=(a,b)=>[a,b];return ${grab(kab, 'KABUK_SES')}})()`, appCtx)) both(en, tr);
+  for (const [en] of vm.runInContext(`(()=>{const L=(a,b)=>[a,b];return ${grab(kab, 'KABUK_SES')}})()`, appCtx).filter(x => /^(Umi|Babi) is /.test(x[0]))) both('Here I am! ' + en, null); }
 // 3) uygulamadan indirilen eksik cümle listeleri
 SRC = 'guide';
 for (const f of args.filter(a => !a.startsWith('--'))) {

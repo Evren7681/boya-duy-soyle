@@ -2,9 +2,9 @@
 // Canlı Masal Ana Ekranı (6 portal, sabit alt çubuk), fener kilitli ebeveyn kapısı; ekranda "Bobo" adı kalmadı; 3–4 yaşta büyük hedefler.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const U=await srv.start();const b=await chromium.launch();
-  const page=async(o={})=>{const cx=await b.newContext({viewport:o.vp||{width:1024,height:768},serviceWorkers:'block'});const p=await cx.newPage();p.on('pageerror',e=>fail('JS'+(o.tag?' ('+o.tag+')':'')+': '+e.message));
+  const page=async(o={})=>{const cx=await b.newContext({viewport:o.vp||{width:1024,height:768},serviceWorkers:'block'});const p=await cx.newPage();await p.clock.install({time:new Date(2026,11,20,10,15)});p.on('pageerror',e=>fail('JS'+(o.tag?' ('+o.tag+')':'')+': '+e.message));
     await p.addInitScript(()=>{window.__said=[];const ss=window.speechSynthesis;if(ss)ss.speak=u=>{window.__said.push(u.text);setTimeout(()=>{try{u.onend&&u.onend()}catch(e){}},20)}});
-    await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,';window.__t={show,save,get scr(){return scr},get P(){return P},prof}}')})});
+    await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,';window.__t={show,save,dk,get scr(){return scr},get P(){return P},prof}}')})});
     await p.goto(U);return p};
   const P=(p,f,a)=>p.evaluate(f,a);const said=p=>P(p,()=>window.__said.join(' | '));
   const noBobo=async(p,w)=>{const t=await P(p,()=>document.body.innerText+' '+window.__said.join(' '));if(/\bBobo/.test(t))fail(w+': ekranda / seste "Bobo" geçiyor')};
@@ -37,7 +37,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if((await P(p,()=>__t.scr))!==v)fail('alt çubuk '+k);if(!(await p.isVisible('#navBar')))fail('alt çubuk kayboldu: '+k)}
   // zaman dilimi
   await p.click('#hubTop [data-atm="night"]',{force:true});await p.waitForTimeout(150);if(!(await p.$('#hubTop [data-atm="night"].on')))fail('gece atmosferi seçilmedi');
-  // rehber değiştir: Umi
+  // rehber değiştir: Umi (.73: günün ilk ana ekranında Umi saklambaçta saklanır: önce bulunur, ayrıntısı saklambac.cjs'te)
+  if(await p.$('#hubHero .hs-peek')){await P(p,()=>document.querySelector('#hubHero .hs-peek').closest('[data-hs]').click());await p.waitForTimeout(1600)}
   await p.click('#hubHero [data-hguide="umi"]',{force:true});await p.waitForTimeout(200);if((await P(p,()=>__t.prof().m))!=='umi'||!/Umi/.test(await said(p)))fail('ana ekranda Umi seçilmedi');
   // 4) Ebeveyn kapısı: fener + matematik
   await p.click('#hubPar');await p.waitForTimeout(250);if(!(await p.isVisible('#gate'))||!(await p.$('#gate .g41 svg')))fail('fener kilitli ebeveyn kapısı yok');

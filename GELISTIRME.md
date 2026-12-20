@@ -11,7 +11,7 @@
 | Dal | `main` |
 | Canlı site | https://billowing-art-1395.evren-zak.workers.dev |
 | Android uygulama kimliği | `com.boyaduysoyle.app` (Capacitor 7) |
-| Sürüm numarası | `index.html` içindeki `bds-build` (ör. `2026-12-18.72`) |
+| Sürüm numarası | `index.html` içindeki `bds-build` (ör. `2026-12-20.73`) |
 
 ## Nerede ne var
 - `index.html`: tüm ekranlar (`<section class="scr" id="...">`).
@@ -33,7 +33,8 @@
 
 ## Yeni bir `.js` dosyası eklersen
 Karakter adı: eski "Bobo" artık **Umi** (ikiz kardeşi **Babi**). Yeni paket metinleri `tools/ad-umi.mjs` ile çevrilir (Türkçe ekler + she/her);
-çeviri araçları bunu kendiliğinden yapar, elle: `node tools/ad-umi.mjs --kaynak` / `--testler`. Kabuk: `#hub` (ana ekran), `homeScr()`, `navSync()` (alt çubuk).
+çeviri araçları bunu kendiliğinden yapar, elle: `node tools/ad-umi.mjs --kaynak` / `--testler`. Kabuk: `kabuk.js` (giriş, `#hub` ana ekran, alt çubuk, akşam akışı, Zaman Kapısı, Saklambaç); app.js'e `window.BDS_APP` köprüsü ve
+`hooks.show` / `hooks.wz` kancalarıyla bağlanır, konuştuğu cümleler `KABUK_SES` dizisinde. Testlerde saat: `tests/serve.cjs` (öğlen), `page.clock` (`tests/s5-ortak.cjs`).
 
 Dosyayı şu üç yere de ekle: `index.html` (script satırı), `sw.js` (`CORE` listesi), `tools/build.mjs` (`JS` listesi).
 
