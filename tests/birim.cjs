@@ -3,7 +3,7 @@
 const vm=require('vm'),fs=require('fs'),path=require('path'),os=require('os');const R=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 (async()=>{const errs=[];const ok=(c,m)=>{if(!c)errs.push(m)};const t0=Date.now();
   const W={console,Math,Date,JSON,setTimeout,clearTimeout};W.window=W;W.self=W;vm.createContext(W);
-  for(const f of ['paket.js','terzi-kuafor.js','sihirli-garaj.js','tahmin.js','yol.js'])vm.runInContext(R(f),W,{filename:f});
+  for(const f of ['paket.js','terzi-kuafor.js','sihirli-garaj.js','tahmin.js','yol.js','bakim.js','teraryum.js'])vm.runInContext(R(f),W,{filename:f});
   const noNaN=(s,m)=>ok(typeof s==='string'&&s.length>50&&!/NaN|undefined/.test(s),m+': SVG bozuk');
   // ---- Terzi ----
   {const T=W.Terzi,ids=T.PARTS.crown.items.map(x=>x.id);
@@ -14,6 +14,14 @@ const vm=require('vm'),fs=require('fs'),path=require('path'),os=require('os');co
     ok(T.phrase('crown','none').tr==='Başlık yok, tamam!','terzi: "yok" cümlesi: '+T.phrase('crown','none').tr);
     for(const k of ids){const L=T.newLook('bobo');L.out.crown={id:k,c:'#e53935',t:'flat'};const s=T.svg(L,{uid:'u'+k});noNaN(s,'terzi '+k);if(k!=='none')ok(/tk-crown/.test(s),'terzi: '+k+' çizilmedi')}
     ok(T.shade('#808080',0.5)==='#c0c0c0'&&T.shade('#808080',-0.5)==='#404040','terzi: shade')}
+  // ---- Uyarlanır zorluk (bakim.js, Sprint 6) ----
+  {const B=W.Bakim;let r=null;for(let i=0;i<4;i++)r=B.zorluk(r,false);ok(r.lv===-1,'zorluk: 4 yanlışta kolaylaşmadı '+r.lv);
+    let q=null;for(let i=0;i<6;i++)q=B.zorluk(q,true);ok(q.lv===1,'zorluk: 6 doğruda zorlaşmadı '+q.lv);
+    ok(B.secenek(true,0)===2&&B.secenek(true,1)===3&&B.secenek(true,-1)===2,'zorluk: 3–4 yaş seçenek 2–3');ok(B.secenek(false,-1)===3&&B.secenek(false,1,4)===4,'zorluk: büyük seçenek');
+    ok(B.ipucu(-1)===1&&B.ipucu(0)===2&&B.ipucu(1)===3,'zorluk: ipucu eşiği');ok(B.choices(B.HAIR,'comb',{n:3,seed:4}).length===3&&B.choices(B.HAIR,'comb',{n:3,seed:4}).some(c=>c.id==='comb'),'zorluk: n seçenek / doğru alet yok')}
+  // ---- Teraryum saf modülü ----
+  {const T=W.Teraryum;ok(T&&T.DEC.length>=5&&T.DEC.every(d=>d.id&&d.en&&d.tr&&d.b.length===4),'teraryum: süs verisi');
+    const sc={terrarium:'<svg viewBox="0 0 800 500" role="img"><g id="terrarium-creatures-layer"></g></svg>'};ok(/ter-svg/.test(T.sahne({scenes:sc})),'teraryum: eski sahne')}
   // ---- Garaj ----
   {const G=W.Garaj,a=G.newCar('firetruck',{seed:7}),b=G.newCar('firetruck',{seed:7});
     ok(JSON.stringify(a)===JSON.stringify(b),'garaj: aynı tohum aynı araç değil');ok(G.dirty(a)===5&&G.newCar('digger',{seed:2,young:1}).mud.length===3,'garaj: çamur sayısı');

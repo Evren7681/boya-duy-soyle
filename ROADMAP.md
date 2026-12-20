@@ -26,10 +26,10 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - [x] **Garaj bakım zinciri** (`.62`): köpürt → durula → kurula → tamir, her aleti İngilizce adıyla bul.
 - [x] **Terzi & Kuaför bakım zinciri** (`.66`): yıka → kurut → tara → giydir; garajdaki kalıp ortak modüle taşınır.
 - [ ] **Kelime = anahtar:** atölyelerde ve pistte engeli İngilizce kelime açar (masal kapısındaki `gatePlan` deseni yaygınlaşır).
-- [ ] **Yaşa göre otomatik zorluk:** seçenek sayısı, kelime kalıbı uzunluğu, ipucu sıklığı çocuğun başarısına göre sessizce ayarlanır.
+- [x] **Yaşa göre otomatik zorluk** (`.74`: Kuaför, Garaj, Pist; oyunlarda `.48`'den beri): seçenek sayısı, kelime kalıbı uzunluğu, ipucu sıklığı çocuğun başarısına göre sessizce ayarlanır.
 - [ ] **Pist:** garajda yapılan araç pistte koşar; engelleri kelimeyle açar; kaybetmek yok, varış her zaman kutlanır.
 - [ ] **İçerik dengesi:** şarkı (5), dinleme hikâyesi (6), konuşma kartı (11) sayıları artar: metin + `say()`, yeni ses dosyası yok.
-- [ ] **5–7 yaş meydan okuması:** "Usta görevleri" (çok adımlı tasarım, kendi masalını dallandırma), bebeksi hissi azaltan görünüm.
+- [~] **5–7 yaş meydan okuması:** `.74` Usta Görevleri (3 görev). Sırada: "Usta görevleri" (çok adımlı tasarım, kendi masalını dallandırma), bebeksi hissi azaltan görünüm.
 
 ## Faz 3: Hikâye ve ebeveyn deneyimi, sonra mağaza
 
@@ -48,6 +48,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - `.61`: Büyük parmaklar (3–4 yaşta 96 px).
 - `.62`: Sprint 1 "Sağlam temel": hak katmanı, görsel yuva kaydı, 3–4 yaş boyama araçları, garaj bakım zinciri, Gölge Parmak, Eserin Yolculuğu.
 - 2026-12-17: kalıcı hafıza (CLAUDE.md, HANDOFF.md, ROADMAP.md).
+- `.74`: Sprint 6: uyarlanır zorluk (Kuaför/Garaj/Pist), Usta Görevleri (5–7), Fener Avı (next to/on/in front of), Aile Kartpostalı, balon ipucu hatası kökten, teraryum.js.
 - `.73`: Sprint 5: çocuğu hatırlayan ana ekran (öneri + parlayan kapı + izler), akşam tek akış (dostlara iyi geceler, sofra kartı), Zaman Kapısı, Saklambaç Kardeşler (behind/under/in), açılış ekranı ayarı, kabuk.js (app.js bölmenin 1. adımı), testlerde saat sabit.
 - `.72`: uygulama kabuğu (paketler 40–42): 4 zaman dilimli sinematik giriş, yaş dünya kartları, fener kilitli ebeveyn kapısı, 6 portallı Canlı Masal Ana Ekranı + sabit alt çubuk; Bobo → Umi, ikiz kardeş Babi (rehber seçimi).
 - `.71`: stüdyo paketleri 37–39: Sıcak Fırın ve Pastane (fırın küreği, hediye kutusu), Spor ve Hareket (puansız, 6 oyun → Dostluk Kupası, su molası), El Sanatları (3 adımda sesli origami); 6 yeni hikâye (toplam 56).

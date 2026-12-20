@@ -25,7 +25,15 @@ const KABUK_SES=[
   ['Where is Babi? Can you find him?','Babi nerede? Bulabilir misin?'],['Where is Umi? Can you find her?','Umi nerede? Bulabilir misin?'],
   ['Babi is behind the tree!',"Babi ağacın arkasında!"],['Babi is under the bench!',"Babi bankın altında!"],['Babi is in the box!',"Babi kutunun içinde!"],
   ['Umi is behind the tree!',"Umi ağacın arkasında!"],['Umi is under the bench!',"Umi bankın altında!"],['Umi is in the box!',"Umi kutunun içinde!"],
-  ['Not here! Look again.','Burada değil! Bir daha bak.'],['Here I am!','İşte buradayım!'],['Let us play hide and seek!','Haydi saklambaç oynayalım!']];
+  ['Not here! Look again.','Burada değil! Bir daha bak.'],['Here I am!','İşte buradayım!'],['Let us play hide and seek!','Haydi saklambaç oynayalım!'],
+  // Usta Görevleri (5–7 yaş)
+  ['A master quest for you!','Sana bir usta görevi var!'],['Great! Next step!','Harika! Sıradaki adım!'],['You are a master now!','Artık bir ustasın!'],
+  // Fener Avı (akşam akışının başı)
+  ['It is dark. Let us use the torch!','Hava karardı. Feneri yakalım!'],['Find the moon!','Ayı bul!'],['There is the moon!','İşte ay!'],
+  ['Where is the cat? It is next to the house!','Kedi nerede? Evin yanında!'],['Yes! The cat is next to the house!','Evet! Kedi evin yanında!'],
+  ['Where is the owl? It is on the tree!','Baykuş nerede? Ağacın üstünde!'],['Yes! The owl is on the tree!','Evet! Baykuş ağacın üstünde!'],
+  ['Where is the dog? It is in front of the door!','Köpek nerede? Kapının önünde!'],['Yes! The dog is in front of the door!','Evet! Köpek kapının önünde!'],
+  ['Good job! Now it is time to sleep.','Aferin! Şimdi uyku zamanı.'],['This is the moon.',''],['This is the cat.',''],['This is the owl.',''],['This is the dog.','']];
 const L=(en,tr)=>[en,tr];
 
 // ---- saat ve atmosfer ----
@@ -92,8 +100,8 @@ const HS_PROP={
 let HS=null;
 const other=g=>g==='babi'?'umi':'babi';
 function hsSeed(){const p=P()||{};return [...dk()+(p.name||'')].reduce((a,c)=>a+c.charCodeAt(0),0)}
-function hsActive(){const p=P();return !!(p&&HS&&HS.on&&HS.d===dk())}
-function hsStart(force){const p=P();if(!p)return;HS={on:true,d:dk(),at:HS_SPOTS[(hsSeed()+(force?(p.hsN||0)+1:0))%HS_SPOTS.length],miss:0,o:other(G())};if(force){p.hsN=(p.hsN||0)+1;A.save()}}
+function hsActive(){const p=P();return !!(p&&HS&&HS.on&&HS.d===dk()&&!(HS.auto&&p.hideD===dk()))}
+function hsStart(force){const p=P();if(!p)return;HS={on:true,auto:!force,d:dk(),at:HS_SPOTS[(hsSeed()+(force?(p.hsN||0)+1:0))%HS_SPOTS.length],miss:0,o:other(G())};if(force){p.hsN=(p.hsN||0)+1;A.save()}}
 function hsHtml(){if(!hsActive())return '';const o=HS.o,peek=A.avHtml(o);
   return `<div class="hs-props" role="group" aria-label="Saklambaç">${HS_SPOTS.map(k=>`<button class="hs-p hs-${k}" data-hs="${k}" aria-label="${k==='tree'?'Ağaç':k==='bench'?'Bank':'Kutu'}">${k===HS.at?`<span class="hs-peek" aria-hidden="true">${peek}</span>`:''}<span class="hs-prop" aria-hidden="true">${HS_PROP[k]}</span></button>`).join('')}</div>`}
 function hsFound(k,self){const p=P(),o=HS.o,b=$('hubHero').querySelector(`[data-hs="${k}"]`);HS.on=false;p.hideD=dk();p.hsFound=(p.hsFound||0)+1;A.save();
@@ -118,10 +126,11 @@ function renderHub(){const H=HH42(),S=SP40(),p0=P();if(!H||!p0)return;A.applyAge
     const tr=n?(y?`<span class="hub-trail" aria-hidden="true">${'★'.repeat(Math.min(3,n))}</span>`:`<span class="hub-trail">${n} ${NOUN[x.routeHint]||''}</span>`):'';
     return `<button class="hub-pt${on?' hub-next':''}" data-portal="${x.id}" data-route="${x.routeHint}" style="--ac:${x.accent};--sf:${x.surface}" aria-label="${esc(x.tr)}"><span class="hub-pt-i" aria-hidden="true">${jbClean(H.renderHomePortalSvg(x.id,'p'+x.id))}</span><b>${esc(x.tr)}</b>${y?'':`<small>${esc(x.subtitleTr)}</small>`}${tr}${on?wait:''}</button>`}).join('');
   $('hubWidgets').innerHTML=`<button class="hub-w" id="hubMood" aria-label="Duygu Pusulası">${jbClean(H.renderHomeWidgetSvg('home_mood_compass_widget','hm'))}<b>Bugün nasılsın?</b></button><button class="hub-w${eve?' hub-glow':''}" id="hubMoon" aria-label="${eve?'Uyku zamanı':'Akşam sakin modu'}">${jbClean(H.renderHomeWidgetSvg('home_bedtime_moon_dock','hn'))}<b>${eve?'Uyku zamanı':'Sakin mod'}</b></button>`;
+  try{ustaRender()}catch(e){}
   renderHub.nx=nx}
 RENDER.hub=()=>{renderHub();const g=G();if(renderHub.said!==dk()){renderHub.said=dk();setTimeout(()=>{if(A.scr!=='hub')return;if(hsActive())sayG(HS_WHERE[HS.o]);else sayG(HELLO_PLAY[g])},500)}};
 // akşam akışı: bugünün kelimeleri → rehberi uyut → dostlara iyi geceler → (ebeveyn) Akşam Sofrası Kartı; hepsi kapanış ekranında (#stop)
-function bedFlow(){SFX.tap();A.show('stop')}
+function bedFlow(){SFX.tap();if(fenerOk())return fenerStart();A.show('stop')}
 function doAct(a){if(!a)return;if(a==='bed')return bedFlow();if(a.startsWith('pic:')){SFX.tap();return A.openPic(a.slice(4))}if(a.startsWith('world:')){SFX.tap();return A.openWorld(a.slice(6))}
   if(a.startsWith('go:')){SFX.tap();return A.show(PORTAL_GO[a.slice(3)]||'journey')}}
 $('hub')&&$('hub').addEventListener('click',e=>{const t=e.target;
@@ -155,6 +164,87 @@ document.addEventListener('click',e=>{const t=e.target;
   $('pHome0').addEventListener('click',e=>{const b=e.target.closest('[data-h0]'),p=P();if(!b||!p)return;SFX.tap();p.home0=b.dataset.h0==='map'?'map':'';A.save();sync()});
   A.hooks.show.push(id=>{if(id==='settings')sync()})}}
 
+// ---- Sprint 6 · Usta Görevleri (5–7 yaş): dünyaları bağlayan çok adımlı görev; süre yok, yarım kalırsa ertesi gün devam; bitince Sanat Duvarı'na usta damgası ----
+const USTA=[
+  {id:'race',ic:'🏎️',t:'Yarış Ustası',steps:[{ev:'wash',ic:'🧽',tr:'Garajda bir araba yıka',go:'garage'},{ev:'track',ic:'🏁',tr:'Pistte yarışı bitir',go:'garage'},{ev:'story',ic:'📖',tr:'Bir masal dinle',go:'tales'}]},
+  {id:'fashion',ic:'👗',t:'Moda Ustası',steps:[{ev:'art:tailor',ic:'🧵',tr:'Terzide bir kıyafet tasarla',go:'tailor'},{ev:'art',ic:'🖍️',tr:'Bir resim boya',go:'home'},{ev:'terra',ic:'🌿',tr:'Teraryumu ziyaret et',go:'terra'}]},
+  {id:'painter',ic:'🎨',t:'Ressam Ustası',steps:[{ev:'art',ic:'🖍️',tr:'Bir resim boya',go:'home'},{ev:'terra',ic:'🌿',tr:'Resmini teraryumda gör',go:'terra'},{ev:'story',ic:'📖',tr:'Bir masal dinle',go:'tales'}]}];
+const ustaOn=()=>{const p=P();return !!(p&&!A.young())};
+function ustaCur(){const p=P();if(!p)return null;const done=p.ustaDone||[];if(!p.usta||done.includes(p.usta.id)){const nx=USTA.find(u=>!done.includes(u.id))||USTA[(done.length)%USTA.length];p.usta={id:nx.id,i:0,d:dk()}}
+  return {q:USTA.find(u=>u.id===p.usta.id),i:p.usta.i}}
+function ustaEv(n){if(!ustaOn())return;const c=ustaCur();if(!c||!c.q)return;const st=c.q.steps[c.i];if(!st)return;
+  if(!(n===st.ev||(st.ev==='art'&&n.startsWith('art'))))return;const p=P();p.usta.i++;
+  if(p.usta.i>=c.q.steps.length){p.ustaDone=(p.ustaDone||[]).concat(c.q.id).slice(-30);p.ustaStamp=(p.ustaStamp||[]).concat({id:c.q.id,d:dk()}).slice(-30);A.save();try{A.stkGet('golden_star')}catch(e){}
+    setTimeout(()=>sayG(L('You are a master now!','Artık bir ustasın!')),900)}
+  else{A.save();setTimeout(()=>sayG(L('Great! Next step!','Harika! Sıradaki adım!')),900)}}
+A.hooks.ev.push(ustaEv);A.hooks.show.push(id=>{if(id==='terra')ustaEv('terra')});
+function ustaRender(){let el=$('hubUsta');if(!ustaOn()){if(el)el.remove();return}if(!el){$('hubDaily').insertAdjacentHTML('afterend','<div id="hubUsta" class="hub-usta"></div>');el=$('hubUsta')}
+  const c=ustaCur(),q=c.q,st=q.steps[c.i]||q.steps[q.steps.length-1];
+  el.innerHTML=`<button class="usta-c" data-usta="${esc(st.go)}" aria-label="Usta görevi: ${esc(q.t)}. Sıradaki: ${esc(st.tr)}"><span class="usta-ic" aria-hidden="true">${q.ic}</span><span class="usta-t"><small>Usta görevi · ${esc(q.t)}</small><b>${esc(st.tr)}</b></span><span class="usta-st" aria-hidden="true">${q.steps.map((x,i)=>`<i class="${i<c.i?'ok':i===c.i?'now':''}">${i<c.i?'✓':x.ic}</i>`).join('')}</span></button>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-usta]');if(!b)return;SFX.tap();const g=b.dataset.usta;if(g==='garage')A.openGarage();else if(g==='tailor')A.openTailor();else A.show(g)});
+// Sanat Duvarı: usta damgaları (albümün üstünde küçük rozet şeridi)
+A.hooks.show.push(id=>{if(id!=='album')return;const p=P(),box=document.querySelector('#album');if(!p||!box)return;let r=$('ustaRow');const L2=p.ustaStamp||[];
+  if(!L2.length){if(r)r.remove();return}if(!r){const h=box.querySelector('.hdr');(h||box.firstElementChild).insertAdjacentHTML('afterend','<div id="ustaRow" class="usta-row" aria-label="Usta damgaları"></div>');r=$('ustaRow')}
+  r.innerHTML=L2.slice(-8).map(x=>{const q=USTA.find(u=>u.id===x.id)||{ic:'🏅',t:'Usta'};return `<span class="usta-dm"><span aria-hidden="true">${q.ic}</span>${esc(q.t)}</span>`}).join('')});
+
+// ---- Sprint 6 · Ebeveyn panelinde uyarlanır zorluk özeti (çocuğa gösterilmez) ----
+A.hooks.show.push(id=>{if(id!=='settings')return;const g=$('pGames'),p=P();if(!g||!p||!window.Bakim)return;let z=$('pZor');if(!z){g.insertAdjacentHTML('afterend','<p class="small" id="pZor"></p>');z=$('pZor')}
+  const y=A.young(),d=lv=>lv<0?' (kolaylaştırıldı)':lv>0?' (zorlaştırıldı)':'';
+  z.textContent=`Uyarlanır zorluk: Kuaför ${Bakim.secenek(y,A.zorLv('hair'),4)} seçenek${d(A.zorLv('hair'))} · Garaj ${Bakim.secenek(y,A.zorLv('garage'),4)} seçenek${d(A.zorLv('garage'))} · Pist ${Math.max(2,Math.min(4,(y?2:3)+A.zorLv('track')))} seçenek${d(A.zorLv('track'))}. Çocuğa seviye ya da puan gösterilmez.`});
+
+// ---- Sprint 6 · Fener Avı: akşam akışının başında kısa, sakin bir arama (3 şey, yer bildiren kelimeler: next to / on / in front of) ----
+const FN_ITEMS=[{k:'moon',pic:'moon',x:80,y:16,ask:L('Find the moon!','Ayı bul!'),got:L('There is the moon!','İşte ay!')},
+  {k:'cat',pic:'cat',x:63,y:70,w:['next to','yanında'],ask:L('Where is the cat? It is next to the house!','Kedi nerede? Evin yanında!'),got:L('Yes! The cat is next to the house!','Evet! Kedi evin yanında!')},
+  {k:'owl',pic:'owl',x:20,y:33,w:['on','üstünde'],ask:L('Where is the owl? It is on the tree!','Baykuş nerede? Ağacın üstünde!'),got:L('Yes! The owl is on the tree!','Evet! Baykuş ağacın üstünde!')},
+  {k:'dog',pic:'dog',x:44,y:82,w:['in front of','önünde'],ask:L('Where is the dog? It is in front of the door!','Köpek nerede? Kapının önünde!'),got:L('Yes! The dog is in front of the door!','Evet! Köpek kapının önünde!')}];
+const FN_SCENE='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="100" fill="#1c2257"/><path d="M0 74 Q30 66 60 72 T100 70 V100 H0Z" fill="#2f5d3a"/>'+
+  '<rect x="16" y="40" width="5" height="36" fill="#6b4a2e"/><circle cx="18" cy="34" r="13" fill="#2f7a44"/><circle cx="11" cy="42" r="8" fill="#2f7a44"/><circle cx="26" cy="42" r="8" fill="#2f7a44"/>'+
+  '<path d="M34 54 L48 42 L62 54 Z" fill="#a8483c"/><rect x="36" y="54" width="24" height="22" fill="#e8c48a"/><rect x="45" y="62" width="7" height="14" fill="#7a5236"/><rect x="38" y="57" width="5" height="5" fill="#ffd36b"/><rect x="54" y="57" width="5" height="5" fill="#ffd36b"/></svg>';
+let FN=null;
+const fenerOk=()=>{const p=P();return !!(p&&p.fenerD!==dk()&&p.ritD!==dk()&&!A.overLimit())};
+function fenerStart(){const p=P(),order=['moon',...['cat','owl','dog'].sort(()=>Math.random()-.5).slice(0,2)];FN={order,i:0,y:A.young()};
+  let o=$('fener');if(!o){document.body.insertAdjacentHTML('beforeend','<div id="fener" class="fener" role="dialog" aria-modal="true" aria-label="Fener Avı"></div>');o=$('fener')}
+  o.innerHTML=`<div class="fn-scene">${FN_SCENE}${FN_ITEMS.map(it=>{const q=A.byId(it.pic);return `<button class="fn-it" data-fn="${it.k}" style="left:${it.x}%;top:${it.y}%" aria-label="${esc(q?q.tr:it.k)}"><span aria-hidden="true">${q?A.svgOf(q):''}</span></button>`}).join('')}<div class="fn-dark" aria-hidden="true"></div></div>
+    <button class="btn fn-skip" id="fnSkip" aria-label="Uyumaya geç">${A.qBtn('🌙','Uyumaya geç')}</button>`;
+  o.querySelectorAll('.fn-it').forEach(b=>{const q=A.byId(FN_ITEMS.find(x=>x.k===b.dataset.fn).pic);try{A.paintWith(b,A.defaultFill(q))}catch(e){}});
+  o.classList.add('on');o.style.setProperty('--r',(FN.y?130:95)+'px');fnLight(o.clientWidth/2,o.clientHeight*.55);
+  sayG(L('It is dark. Let us use the torch!','Hava karardı. Feneri yakalım!'));setTimeout(fnAsk,2200)}
+function fnLight(x,y){const o=$('fener');if(!o)return;const r=o.querySelector('.fn-scene').getBoundingClientRect();o.style.setProperty('--x',(x-r.left)+'px');o.style.setProperty('--y',(y-r.top)+'px')}
+function fnAsk(){if(!FN)return;const it=FN_ITEMS.find(x=>x.k===FN.order[FN.i]);if(!it)return;sayG(it.ask);clearTimeout(FN.ht);
+  // ipucu: bir süre bulunamazsa aranan şey hafifçe parlar (süre gösterilmez, baskı yok)
+  FN.ht=setTimeout(()=>{const b=document.querySelector(`#fener [data-fn="${it.k}"]`);if(b)b.classList.add('fn-hint')},FN.y?9000:14000)}
+function fenerEnd(){const p=P();if(FN)clearTimeout(FN.ht);FN=null;if(p){p.fenerD=dk();A.save()}const o=$('fener');if(o){o.classList.remove('on');o.innerHTML=''}A.show('stop')}
+document.addEventListener('pointermove',e=>{if(FN&&e.target.closest&&e.target.closest('#fener'))fnLight(e.clientX,e.clientY)});
+document.addEventListener('pointerdown',e=>{if(FN&&e.target.closest&&e.target.closest('#fener'))fnLight(e.clientX,e.clientY)});
+document.addEventListener('click',e=>{if(!FN||!e.target.closest)return;if(e.target.closest('#fnSkip')){SFX.tap();return fenerEnd()}
+  const b=e.target.closest('[data-fn]');if(!b)return;const it=FN_ITEMS.find(x=>x.k===b.dataset.fn),want=FN.order[FN.i];
+  if(it.k!==want){SFX.tap();const q=A.byId(it.pic);try{A.say(q?'This is the '+q.en+'.':'')}catch(x){}return}
+  b.classList.remove('fn-hint');b.classList.add('fn-found');SFX.pop();sayG(it.got);if(it.w)try{A.heard(it.w[0],it.w[1],'fener')}catch(x){}try{A.heard(it.pic,null,'fener')}catch(x){}
+  FN.i++;clearTimeout(FN.ht);if(FN.i>=FN.order.length){setTimeout(()=>{sayG(L('Good job! Now it is time to sleep.','Aferin! Şimdi uyku zamanı.'));setTimeout(()=>{if(FN)fenerEnd()},2600)},1400)}else setTimeout(fnAsk,1900)});
+
+// ---- Sprint 6 · Aile Kartpostalı (ebeveyn panelinde): günün resmi + bugünün kelimesi + rehber; telefonun kendi paylaşımıyla, sunucuya bir şey gitmez ----
+A.hooks.show.push(id=>{if(id!=='parent')return;const pb=$('parent');if(!pb||$('pPost'))return;const at=pb.querySelector('.pd41')||pb.querySelector('.hdr');if(!at)return;
+  at.insertAdjacentHTML('afterend','<div class="card" id="pPost"><h3>Aile Kartpostalı</h3><p class="small">Çocuğunuzun son resmi, bugünün İngilizce kelimesi ve rehberi tek kartta. Büyükanneye gönderin, sorsun: "Bu ne?" Paylaşım telefonunuzun kendi menüsüyle yapılır; uygulama hiçbir şeyi sunucuya göndermez.</p><div class="tools" style="justify-content:flex-start"><button class="btn sm" id="pPostGo">🖼️ Kartpostal hazırla</button></div><div id="pPostOut"></div></div>')});
+const svgImg=sv=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv)});
+const rawImg=u=>new Promise(r=>{if(!u)return r(null);const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=u});
+async function postMake(){const p=A.prof()||{},W=900,H=1125,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#FFF4E6';x.fillRect(0,0,W,H);x.fillStyle='#FFD36B';x.fillRect(0,0,W,16);x.fillRect(0,H-16,W,16);
+  x.fillStyle='#1d2a6b';x.font='bold 40px sans-serif';x.textAlign='center';x.fillText((p.name?p.name+' · ':'')+'Boya · Duy · Söyle',W/2,72);
+  const art=await A.lastArt();const ai=art&&await rawImg(art.img);x.fillStyle='#fff';x.fillRect(80,110,740,560);
+  if(ai){const k=Math.min(720/ai.width,540/ai.height),w=ai.width*k,h=ai.height*k;x.drawImage(ai,450-w/2,390-h/2,w,h)}else{x.fillStyle='#8a8f9e';x.font='32px sans-serif';x.fillText('Henüz resim yok',W/2,400)}
+  const w0=(A.todayWords()||[])[0]||null;
+  if(w0){const sv=A.svgOf(w0).replace(/<svg\b/,'<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220"');const d=document.createElement('div');d.innerHTML=sv;try{A.paintWith(d,A.defaultFill(w0))}catch(e){}
+    const wi=await svgImg(d.innerHTML);if(wi)x.drawImage(wi,90,720,220,220);x.textAlign='left';x.fillStyle='#1d2a6b';x.font='bold 64px sans-serif';x.fillText(w0.en,340,810);x.font='36px sans-serif';x.fillStyle='#5b3a00';x.fillText('Bugünün kelimesi · '+w0.tr,340,870)}
+  try{const gs=window.guideSvg300&&window.guideSvg300(A.guideId());if(gs){const gi=await svgImg(gs.replace(/<svg\b/,'<svg xmlns="http://www.w3.org/2000/svg"'));if(gi)x.drawImage(gi,650,880,210,210)}}catch(e){}
+  x.textAlign='left';x.fillStyle='#1d2a6b';x.font='bold 36px sans-serif';x.fillText(`${A.guideName()}: "Hello!"`,90,1050);
+  return c}
+document.addEventListener('click',async e=>{if(!e.target.closest)return;
+  if(e.target.closest('#pPostGo')){SFX.tap();const out=$('pPostOut');out.innerHTML='<p class="small">Hazırlanıyor…</p>';const c=await postMake();const url=c.toDataURL('image/jpeg',.86);
+    out.innerHTML=`<img class="post-prev" alt="Aile kartpostalı önizleme" src="${url}"><div class="tools" style="justify-content:flex-start"><button class="btn sm" id="pPostShare">Paylaş</button><a class="btn sm" id="pPostDl" download="kartpostal.jpg" href="${url}">İndir</a></div>`;return}
+  if(e.target.closest('#pPostShare')){SFX.tap();const im=document.querySelector('#pPostOut .post-prev');if(!im)return;try{const bl=await (await fetch(im.src)).blob(),f=new File([bl],'kartpostal.jpg',{type:'image/jpeg'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Aile Kartpostalı'});return}}catch(x){if(x&&x.name==='AbortError')return}
+    $('pPostDl').click()}});
+
 // ---- alt gezinme çubuğu: Keşfet · Boya · Masallar · Oyunlar · Uyku (başparmak bölgesi, sabit) ----
 const NAV=[['hub','🧭','Keşfet'],['home','🖍️','Boya'],['tales','📚','Masallar'],['games','🎮','Oyunlar'],['calm','🌙','Uyku']];
 const NAV_ON=['hub','home','tales','games','calm'];
@@ -164,6 +254,6 @@ function navSync(){const n=$('navBar');if(!n)return;const s=A.scr,on=!!(P()&&HH4
   n.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;SFX.tap();if(b.dataset.nav===A.scr&&A.scr!=='hub')return;A.show(b.dataset.nav==='hub'?A.homeScr():b.dataset.nav)})}}
 A.hooks.show.push(()=>navSync());
 
-window.BDS_KABUK={renderHub,hubNext,hsStart,hsActive,isEve,atmNow,get HS(){return HS},KABUK_SES};
+window.BDS_KABUK={renderHub,hubNext,hsStart,hsActive,isEve,atmNow,get HS(){return HS},KABUK_SES,ustaCur,fenerStart,fenerEnd,get FN(){return FN},postMake};
 navSync();if(A.scr==='welcome')try{renderSplash40()}catch(e){}if(A.scr==='hub')try{RENDER.hub()}catch(e){}if(A.scr==='stop')A.hooks.show.forEach(h=>{try{h('stop')}catch(e){}});
 })();

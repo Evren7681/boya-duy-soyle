@@ -7,12 +7,26 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-20.73` (Sprint 5: canlı ana ekran, akşam akışı, Zaman Kapısı, Saklambaç, kabuk.js); 2026-12-20'de yayınlandı, 46 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.73` (83 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-20.74` (Sprint 6: uyarlanır zorluk, Usta Görevleri, Fener Avı, Aile Kartpostalı, teraryum.js) |
+| **`main` üzerinde** | `.74` (87 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.74` Sprint 6: "Büyüyen meydan okuma"**
+   - **Kendiliğinden ayarlanan zorluk** (`bakim.js` `zorluk/secenek/ipucu`): Kuaför, Garaj ve Pist'te her adımın ilk denemesi kaydedilir (`P.zor`). Son 8 denemede
+     ≤ %50 → bir basamak kolay (daha az seçenek, ilk yanlışta doğru alet parlar), ≥ %90 → bir basamak zor (3–4 yaşta 3 seçenek, ipucu 3. yanlışta). Çocuğa seviye/puan yok;
+     Ayarlar → Çocuk'ta tek satır özet ("Kuaför 3 seçenek (kolaylaştırıldı) …").
+   - **Usta Görevleri (5–7 yaş):** ana ekranda kart: Yarış Ustası (garajda yıka → pistte bitir → masal), Moda Ustası (terzide tasarla → resim boya → teraryum),
+     Ressam Ustası (resim → teraryum → masal). Adım izleri, ertesi gün kaldığı yerden; bitince "Artık bir ustasın!", altın yıldız çıkartması, albümde usta damgası.
+     Olaylar app.js'ten kanca ile (`hooks.ev`: dayDo, finishArt, garaj yıkama, pist bitişi; teraryum ziyareti ekran kancası). 3–4 yaşta kart yok.
+   - **Fener Avı (öneri A):** akşam uyku kapısı / ay önce kısa bir fener avı açar: karanlık kasabada parmak fener; ay + iki şey (kedi evin yanında / baykuş ağacın
+     üstünde / köpek kapının önünde); yanlış şeyde yalnız adı; bulunamazsa bir süre sonra hafif parlar; günde bir kez, "Uyumaya geç" ile atlanabilir; yer kelimeleri deftere.
+   - **Aile Kartpostalı (öneri B):** ebeveyn panelinde son resim + bugünün kelimesi + rehber tek görsel (900×1125 JPEG); telefonun kendi paylaşımı, yoksa indir. Sunucuya bir şey gitmez.
+   - **Aralıklı test hatasının kökü** (`nazik`): balon oyunlarında ekranda bazen hiç doğru balon kalmıyordu (çocuk ipucu alamıyordu). `mover` artık doğru balon yoksa sıradakini doğru yapar.
+   - **Mimari:** `teraryum.js` (saf modül: süs verisi + sahne SVG'si). Teraryum ekranının davranışı ~36 KB ve çok sayıda iç işleve bağlı olduğu için bu sprintte taşınmadı;
+     daha güvenli yol önerisi aşağıda. Kuaför/Garaj/Pist olayları için `bdsEv` + `hooks.ev`.
+   - Yeni testler: `zorluk`, `usta-gorev`, `fener-avi`, `kartpostal` (+ birim testte zorluk ve teraryum). Tam takım: 87 test geçti (`aksam-akis` Fener Avı'na uyarlandı).
 1. **`.73` Sprint 5: "Ana ekran canlansın, akşam tek akış"**
    - **Canlı ana ekran:** "Günün Macerası" artık çocuğun gerçek sıradaki adımı: akşam uyku → (Zaman Kapısı sabahsa) sabah rutini → yarım kalan resim → tekrar zamanı gelen kelimenin resmi
      → en az gidilen kapı. Önerilen kapı parlar, köşesinde rehberin yüzü; kapılarda iz (3–4 yaş ★, 5–7 yaş "2 masal"). Resim önerisinde şeritte resmin kendisi görünür.
@@ -230,8 +244,9 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
-- **Yeni (.73 sonrası):** (1) `nazik` testindeki balon aralıklı hatasını kökünden çöz; (2) `app.js` bölmenin 2. adımı: Garaj / Terzi / Teraryum ekranlarını kabuk.js deseniyle ayrı dosyalara;
-  (3) Saklambaç'ı kasaba haritası ve masal sahnelerine taşı (yeni yer kelimeleri: next to, on, in front of); Babi için kendi 2–3 pozu (stüdyo paketi isteği).
+- **Yeni (.74 sonrası):** (1) **app.js bölme için güvenli yol:** dış `{…}` bloğu kaldırılırsa üst düzey `const`/`function`lar sıradan betikler arasında paylaşılır;
+  o zaman ekranlar köprü yazmadan dosyalara bölünebilir (testlerin `}` değiştirme kalıbı `window.__t` için ayrıca uyarlanmalı). Önce bunu küçük bir denemeyle doğrula.
+  (2) Usta Görevlerine yeni görevler (Müzik Ustası, Masal Ustası) ve ebeveyn panelinde "bu hafta tamamlanan görevler"; (3) Saklambaç'ı kasaba haritası ve masal sahnelerine taşı; Babi için 2–3 poz (stüdyo paketi isteği).
 1. **app.js'i bölme 1. adım:** ekran kayıt defteri + paylaşılan durum için küçük bir köprü (`P`, `guide`, `say`…); ardından paket bağlama işlevleri `studio-baglar.js`'e.
 2. **Yaşa göre otomatik zorluk:** kuaför/garaj/pist seçenek sayısı ve ipucu sıklığı çocuğun başarısına göre sessizce ayarlansın (`bakim.js` üzerinden).
 3. **Akşam ritüeli tek akış:** Umi'yi Uyut + Sofra Kartı + bugünün kelimeleri + dostların uykulu iyi geceleri.

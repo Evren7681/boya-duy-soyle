@@ -43,7 +43,7 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 | Komut | Ne | Süre |
 |---|---|---|
 | `npm run test:hizli` | 7 hızlı test, sık kullanım | ~1 dk |
-| `npm run test:paralel` | tam takım (83 test), 4 iş | ~9 dk |
+| `npm run test:paralel` | tam takım (87 test), 4 iş | ~10 dk |
 | `npm test` | tam takım, sıralı | ~13 dk |
 | `node tests/birim.cjs` | saf modüller, tarayıcısız | ~1 sn |
 | `npm run -s build && npm run -s test:dist && npm run -s test:server` | dağıtım paketi + hesap sunucusu | |
@@ -159,5 +159,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-20)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.73` (Sprint 5: canlı ana ekran, akşam akışı, Zaman Kapısı, Saklambaç, kabuk.js), `main` ile aynı. Sıradaki öneriler HANDOFF.md'de.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.73`; `main`'de `.74` hazır (Sprint 6: uyarlanır zorluk, Usta Görevleri, Fener Avı, Aile Kartpostalı), canlıya alınma onayı bekliyor.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

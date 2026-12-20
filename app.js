@@ -659,8 +659,9 @@ const starSvg='<svg viewBox="0 0 74 96"><path d="'+starP(37,48,34,15)+'" fill="#
 function mover(dir,make,onTap){
   const A=arena('');A.innerHTML='<div class="score" id="sc"></div>';
   const items=[],sp=cfg().sp;let prev=performance.now();
+  // make(force): ekranda hiç doğru balon kalmadıysa sıradaki doğru olur (2. yanlıştaki ipucu her zaman parlayacak bir hedef bulur)
   // y0: açılışta alan boş kalmasın diye ilk balonlar ekranın farklı yüksekliklerinden başlar; lane: üst üste binmesinler
-  let lane=0;const spawn=y0=>{const W=A.clientWidth,H=A.clientHeight,o=make(),el=document.createElement('button');el.className='fly';el.innerHTML=o.html;if(o.after)o.after(el);el.setAttribute('aria-label',o.label);
+  let lane=0;const spawn=y0=>{const W=A.clientWidth,H=A.clientHeight,o=make(!items.some(i=>i.el.classList.contains('is-t'))),el=document.createElement('button');el.className='fly';el.innerHTML=o.html;if(o.after)o.after(el);el.setAttribute('aria-label',o.label);
     const fw=el.offsetWidth||94,L=Math.max(1,Math.floor((W-20)/(fw+6)));lane=(lane+1+Math.floor(Math.random()*Math.max(1,L-1)))%L;
     const it={el,o,x:10+lane*((W-20-fw)/Math.max(1,L-1||1))+Math.random()*6,y:y0!==undefined?y0:(dir<0?H:-fw*1.3),v:(55+Math.random()*45)*sp*(dir<0?-1:1),ph:Math.random()*6.3};
     el.onclick=()=>onTap(it,items);items.push(it);A.appendChild(el)};
@@ -673,7 +674,7 @@ const zap=(it,items)=>{it.el.classList.add('pop');const i=items.indexOf(it);if(i
 function balloonGame(){
   const set=shuf(PAL).slice(0,age()===3?2:4),t=set[0];let n=0;const need=cfg().need;
   setQ('Balon patlat!',`Pop the ${t.en} balloons!`,`${cap(t.tr)} balonları patlat!`);
-  mover(-1,()=>{const c=Math.random()<.45?t:set[1+Math.floor(Math.random()*(set.length-1))];return{html:balloonSvg(c.c),label:c.en+' balloon',c,after:el=>{if(c===t)hintMark(el,t)}}},(it,items)=>{
+  mover(-1,force=>{const c=force||Math.random()<.45?t:set[1+Math.floor(Math.random()*(set.length-1))];return{html:balloonSvg(c.c),label:c.en+' balloon',c,after:el=>{if(c===t)hintMark(el,t)}}},(it,items)=>{
     if(n>=need)return;
     if(it.o.c===t){zap(it,items);SFX.pop();n++;$('sc').textContent=`${n} / ${need}`;n>=need?say(t.en+'! Well done!'):sayColor(t);if(n>=need)setTimeout(win,700)}
     else{nope(it.el);SFX.no();say(`This is ${it.o.c.en}.`);gHint(t,()=>[...$('arena').querySelectorAll('.fly.is-t:not(.pop)')],{bobo:false})}
@@ -858,7 +859,7 @@ const pickN=(pool,n,ex)=>shuf(pool.filter(p=>p!==ex&&(!ex||p.en!==ex.en))).slice
 function bpopGame(){const lv=glv('bpop'),pool=gPool(),k=ez(adK([2,3,4][lv-1])),need=[3,4,4][lv-1],words=lv>=3&&age()>=6;
   const t=shuf(pool)[0],set=[t,...pickN(pool,k-1,t)];let n=0,wrong=false;
   setQ('Kelime balonları',words?`Pop the word: ${t.en}!`:`Pop the ${t.en}!`,words?`"${t.en}" yazan balonları patlat!`:`${cap(t.tr)} balonlarını patlat!`);
-  mover(-1,()=>{const p=Math.random()<.45?t:set[1+Math.floor(Math.random()*(set.length-1))],c=shuf(PAL.slice(0,7))[0].c;
+  mover(-1,force=>{const p=force||Math.random()<.45?t:set[1+Math.floor(Math.random()*(set.length-1))],c=shuf(PAL.slice(0,7))[0].c;
     return{html:`<div class="pball">${balloonSvg(c)}${words?`<b>${p.en}</b>`:`<span>${svgOf(p)}</span>`}</div>`,label:p.en,p,after:el=>{if(!words)paintC(el.querySelector('span'),p);if(p===t)hintMark(el,t)}}},(it,items)=>{
     if(n>=need)return;
     if(it.o.p===t){zap(it,items);SFX.pop();n++;$('sc').textContent=`${n} / ${need}`;sayWord(t);if(n>=need){wordHit(t.id,wrong);setTimeout(win,900)}}
@@ -922,7 +923,7 @@ function oddGame(){const lv=glv('odd'),o=ez(lv===1?3:4,3),AP2=agePics().filter(p
 function bubbleGame(){const lv=glv('bubble'),need=[3,4,4][lv-1],pics=lv>=3;const pool=agePics().filter(p=>/^[a-z]/.test(p.en)&&p.th!=='numbers'&&p.th!=='shapes');
   const tp=tgt(pool),L=first(tp),others=shuf([...new Set(pool.map(first))].filter(x=>x!==L)).slice(0,lv===1?1:2);let n=0,wrong=false;
   setQ('Harf baloncukları',pics?`Pop the pictures that start with ${L}!`:`Pop the letter ${L}! ${L} is for ${tp.en}.`,pics?`${L} harfiyle başlayan resimleri patlat!`:`${L} harfli baloncukları patlat!`);
-  mover(-1,()=>{const good=Math.random()<.45;let html,ok,p;
+  mover(-1,force=>{const good=force||Math.random()<.45;let html,ok,p;
     if(pics){p=good?shuf(pool.filter(x=>first(x)===L))[0]:(shuf(pool.filter(x=>others.includes(first(x))))[0]||shuf(pool.filter(x=>first(x)!==L))[0]);ok=first(p)===L;html=`<div class="bub"><span>${svgOf(p)}</span></div>`}
     else{const l=good?L:shuf(others)[0];ok=l===L;p={l};html=`<div class="bub"><b>${l}</b></div>`}
     return{html,label:'bubble',ok,p,after:el=>{if(pics)paintC(el.querySelector('span'),p);if(ok)hintMark(el,tp)}}},(it,items)=>{
@@ -3625,7 +3626,7 @@ function dqGo(i){const q=dqPlan(),s=q.s[i];if(!s)return;try{guide(DQ_SAY[s.k][0]
   if(s.o==='value')return tabGo('values');
   const t=nextTale(null);if(t)openTale(t.id);else tabGo('tales')}
 // tamamlanma: o türden bir etkinlik bitince ilgili adım dolar (sıra zorunlu değil)
-function dayDo(k){try{if(!P)return;boboEv(k);const q=dqPlan(),i=DQ_KINDS.indexOf(k);if(i<0||q.done[i])return;q.done[i]=1;save()}catch(e){}}
+function dayDo(k){try{if(!P)return;bdsEv(k);boboEv(k);const q=dqPlan(),i=DQ_KINDS.indexOf(k);if(i<0||q.done[i])return;q.done[i]=1;save()}catch(e){}}
 $('dayQ').addEventListener('click',e=>{const b=e.target.closest('[data-dq]');if(!b)return;SFX.tap();dqGo(+b.dataset.dq)});
 function renderJourney(){if(!P)return;applyAgeLook();renderDayQ();vtRemind();JR.back=false;JR.pend=null;const L=UL(),ci=jrIdx(),u=L[ci];JR.view=ci;const O=jrOrder(ci);
   const p=prof();setAv($('jrAv'),p.av);$('jrName').textContent=(p.auto?'':p.name)||'Merhaba!';$('jrStars').textContent=P.stars;meBadge(p);
@@ -3864,7 +3865,7 @@ function gnMig(){const g=gnL();g.filter(x=>x.img&&x.t).forEach(x=>{const im=x.im
 // ---- Bitti ✓ döngüsü: emeği kutla, Sanat Duvarı'na as, sonra iki resimli kart (yol.js) ----
 function artPut(img,meta,prev){if(prev&&gnL().some(z=>z.t===prev)){gnS(gnL().filter(z=>z.t!==prev));gnDrop(pid,prev);delete GN_C[prev]}return addDiary(img,meta||{})}
 // o.live: eser teraryumda canlandıysa (Magic Loop kaydı) iki kart yerine tek büyük "Masala götür" kartı açılır
-function finishArt(kind,img,meta,o={}){const t=o.t||artPut(img,meta,o.prev),lv=o.live||null;SFX.ok();toast('Sanat Duvarına asıldı! ★');
+function finishArt(kind,img,meta,o={}){bdsEv('art:'+kind);const t=o.t||artPut(img,meta,o.prev),lv=o.live||null;SFX.ok();toast('Sanat Duvarına asıldı! ★');
   if(lv&&t){try{const g=gnL(),x=g.find(z=>z.t===t);if(x&&x.ml!==lv.id){x.ml=lv.id;gnS(g)}}catch(e){}}
   celebrate(()=>{try{if(o.after)o.after()}catch(e){}setTimeout(()=>lv?liveCard(lv,kind):nextCards(kind),reducedMotion()?200:700)});return t}
 // Kesintisiz döngü: Bitti → eser teraryumda canlandı → Masala götür (3–4 yaş tek seçenek, 5–7 yaş iki)
@@ -4557,6 +4558,12 @@ let TK=null;
 const TK_COL=()=>PAL.filter(c=>(young()?['red','yellow','green','blue','purple','pink']:['red','orange','yellow','green','blue','purple','pink','sky blue']).includes(c.en));
 const TK_TEX=()=>young()?Terzi.TEX.filter(t=>t.id==='flat'||t.id==='sparkle'):Terzi.TEX;
 const TK_HAIR=['#6d4c41','#263238','#fdd835','#fb8c00','#f06292','#8e24aa'];
+// ---- Sprint 6: kendiliğinden ayarlanan zorluk (Kuaför 'hair', Garaj 'garage', Pist 'track'): her adımın ilk denemesi kaydedilir (bakim.js zorluk) ----
+const zorLv=a=>(P&&P.zor&&P.zor[a]&&P.zor[a].lv)||0;
+function zorRec(a,ok){if(!P||!window.Bakim||!Bakim.zorluk)return;P.zor=P.zor||{};P.zor[a]=Bakim.zorluk(P.zor[a],ok);save()}
+// yanlış dokunuşta: adımın ilk yanlışı kaydedilir; eşik kadar yanlıştan sonra doğru alet yumuşakça parlar
+function zorMiss(o,a,box,sel){o.mis=(o.mis||0)+1;if(o.mis===1)zorRec(a,false);if(o.mis>=Bakim.ipucu(zorLv(a))){const t=box&&box.querySelector(sel);if(t)t.classList.add('gl-hint')}}
+function zorHit(o,a){if(!o.mis)zorRec(a,true)}
 function openTailor(){TK={stage:'pick',L:null,part:'dress',rub:0,said:''};show('tailor');tkRender()}
 function tkSay(ph){if(!ph)return;TK.said=ph.en;const el=$('tkSay');if(el){el.innerHTML=`<b lang="en">${esc(ph.en)}</b><span>${esc(ph.tr)}</span>`;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}try{say(ph.en)}catch(e){}}
 function tkSvg(){return tkLookSvg(TK.L,{uid:'tks',cls:'tk-svg',label:'Senin karakterin',hand:TK.stage==='hair'?'hand_tailor_comb':TK.stage==='done'?'hand_star_wand':null,anim:!reducedMotion()})}
@@ -4604,9 +4611,9 @@ $('tkBody').addEventListener('click',e=>{if(!TK)return;const b=e.target.closest(
   if(b.dataset.tkh){SFX.tap();TK.L=Terzi.newLook(b.dataset.tkh);TK.stage='hair';TK.said='';tkRender();guide('Welcome to the salon! Shampoo first!','Kuaföre hoş geldin! Önce şampuan!');return}
   if(b.id==='tkAsk'){SFX.tap();const cur=Bakim.HAIR[TK.L.hair.step];if(cur)guide(cur.ask.en,cur.ask.tr);return}
   if(b.dataset.tkt){const H=TK.L.hair,cur=Bakim.HAIR[H.step],k=b.dataset.tkt;if(!cur)return;
-    if(k!==cur.id){SFX.tap();b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');tkSay(Bakim.NOPE);setTimeout(()=>{if(TK&&!TK.key&&TK.L.hair.step===H.step)guide(cur.ask.en,cur.ask.tr)},900);return}
+    if(k!==cur.id){SFX.tap();b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');tkSay(Bakim.NOPE);zorMiss(TK,'hair',$('tkBody'),`[data-tkt="${cur.id}"]`);setTimeout(()=>{if(TK&&!TK.key&&TK.L.hair.step===H.step)guide(cur.ask.en,cur.ask.tr)},900);return}
     if(TK.key===k){if(young())tkStepDone();return}
-    TK.key=k;SFX.ok();try{heard(cur.en,cur.tr,'tailor')}catch(x){}if(young()){tkStepDone();return}tkRender();tkSay(cur.got);return}
+    zorHit(TK,'hair');TK.key=k;SFX.ok();try{heard(cur.en,cur.tr,'tailor')}catch(x){}if(young()){tkStepDone();return}tkRender();tkSay(cur.got);return}
   if(b.dataset.tkl){const H=TK.L.hair,n=Math.max(0,Math.min(3,H.len+(+b.dataset.tkl)));if(n===H.len){nope(b);return}H.len=n;SFX.tap();tkStageUpd();tkSay(Terzi.hairPhrase('len',n));return}
   if(b.dataset.tkhc){TK.L.hair.col=b.dataset.tkhc;SFX.tap();tkRender();tkSay({en:'New hair colour!',tr:'Yeni saç rengi!'});return}
   if(b.dataset.tkst&&tk04On(TK.L)){const c=PAL.find(x=>x.en===b.dataset.tkst);if(!c)return;TK.dyeC=c.c;SFX.tap();$('tkBody').querySelectorAll('[data-tkst]').forEach(x=>x.classList.toggle('sel',x===b));tkSay({en:`${cap(c.en)}! Now tap the hair!`,tr:`${cap(c.tr)}! Şimdi saça dokun!`});return}
@@ -4673,7 +4680,7 @@ function gaTurn(){const c=GA.car;if(!Garaj.turn(c))return;GA.spin+=120;SFX.tap()
 // ---- bakım zinciri (Sprint 1): köpürt → durula → kurula → tamir; her adımın aleti İngilizce adıyla bulunur (kelime = anahtar) ----
 // sıradaki adım; yeni adıma geçilince seçenekler bir kez karıştırılır ve Umi aleti İngilizce sorar
 function gaStep(){const c=GA.car;let st=Garaj.step(c);if(st==='towel'&&!c.soaked){Garaj.soak(c,{young:young()});st=Garaj.step(c)}
-  if(st!==GA.st){GA.st=st;GA.key=null;GA.opts=st==='done'?[]:Garaj.choices(st,{young:young()});if(st!=='done')setTimeout(gaAskNow,GA.said?900:250)}return st}
+  if(st!==GA.st){GA.st=st;GA.key=null;GA.mis=0;GA.opts=st==='done'?[]:Garaj.choices(st,{young:young(),n:Bakim.secenek(young(),zorLv('garage'),Garaj.CARE.length)});if(st!=='done')setTimeout(gaAskNow,GA.said?900:250)}return st}
 function gaAskNow(){if(!GA||GA.stage!=='wash'||GA.key)return;const T=Garaj.CARE.find(k=>k.id===GA.st);if(T)gaSay(T.ask)}
 // sahnede bir noktaya alet uygula (x,y araç koordinatı; null → sıradaki ilk leke/damla)
 function gaApply(st,x,y){const c=GA.car,L=Garaj.LINES;if(x==null){const q=st==='towel'?(c.drops||[]).find(d=>d.s==='wet'):c.mud.find(m=>m.s===(st==='sponge'?'mud':'foam'));if(!q)return;x=q.x;y=q.y}
@@ -4686,10 +4693,10 @@ $('gaBody').addEventListener('click',e=>{if(!GA)return;const b=e.target.closest(
   if(b.dataset.gav){SFX.tap();GA.car=Garaj.newCar(b.dataset.gav,{young:young()});GA.stage='wash';GA.tool='sponge';GA.said='';GA.st=null;GA.key=null;gaRender();gaSay(Garaj.LINES.wash);return}
   if(b.id==='gaAsk'){SFX.tap();const T=Garaj.CARE.find(k=>k.id===GA.st);if(T)guide(T.ask.en,T.ask.tr);return}
   if(b.dataset.gak){const k=b.dataset.gak,st=Garaj.step(c),T=Garaj.CARE.find(x=>x.id===st);if(!T)return;
-    if(k!==st){SFX.tap();b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');gaSay(Garaj.LINES.nope);setTimeout(()=>{if(GA&&!GA.key)guide(T.ask.en,T.ask.tr)},900);return}
+    if(k!==st){SFX.tap();b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');gaSay(Garaj.LINES.nope);zorMiss(GA,'garage',$('gaBody'),`[data-gak="${st}"]`);setTimeout(()=>{if(GA&&!GA.key)guide(T.ask.en,T.ask.tr)},900);return}
     if(GA.key===k){if(k==='wrench'){gaTurn();return}if(young())gaApply(k,null,null);return}  // 3–4 yaş: alete yeniden dokunmak sıradaki lekeyi temizler
-    GA.key=k;GA.tool=k;SFX.ok();gaRender();gaSay(T.got);try{heard(T.en,T.tr,'garage')}catch(e){}return}
-  if(b.id==='gaToMod'){SFX.tap();GA.stage='mod';gaRender();guide('Now make it cool! Pick a colour and big wheels!','Şimdi süsle! Renk seç, dev tekerlek tak!');return}
+    zorHit(GA,'garage');GA.key=k;GA.tool=k;SFX.ok();gaRender();gaSay(T.got);try{heard(T.en,T.tr,'garage')}catch(e){}return}
+  if(b.id==='gaToMod'){SFX.tap();bdsEv('wash');GA.stage='mod';gaRender();guide('Now make it cool! Pick a colour and big wheels!','Şimdi süsle! Renk seç, dev tekerlek tak!');return}
   if(b.dataset.gac){const k=PAL.find(x=>x.en===b.dataset.gac);c.c=k.c;SFX.tap();gaRender();gaSay(Garaj.colorPhrase(c,k));return}
   if(b.dataset.gax){c.t=b.dataset.gax;SFX.ok();gaRender();gaSay(Garaj.colorPhrase(c,PAL.find(x=>x.c===c.c)||{en:'',tr:''}));return}
   if(b.dataset.gam){const m=Garaj.MODS.find(x=>x.id===b.dataset.gam);c.mods[m.id]=!c.mods[m.id];SFX.tap();gaRender();if(c.mods[m.id])gaSay({en:m.en,tr:m.say});return}
@@ -4706,9 +4713,9 @@ function gaTrackGo(){const r=$('gaRun');if(!r||!GA)return;if(GA.stage==='done'||
   requestAnimationFrame(()=>{r.style.transition=reducedMotion()?'none':'left 1.6s ease-in-out, bottom 1.6s ease-in-out';r.style.left=i<T.stops.length?`max(0px,calc(${T.stops[i]}% - 128px))`:'calc(100% - 130px)';
     {const yb=ga05Bottom(i<T.stops.length?Math.max(4,T.stops[i]-6):92);if(yb)r.style.bottom=yb}});GA.pos=to;SFX.tap();
   clearTimeout(GA.tt);GA.tt=setTimeout(()=>{if(!GA||scr!=='garage')return;if(i>=T.stops.length){gaFinish();return}
-    const G=gatePlan({kind:i%2?'river':'road',young:young(),n:young()?2:3});GA.G=G;const gh=$('gaGate');gh.hidden=false;
-    gateMount(gh,G,{onMiss:x=>{const a=G.opts.find(z=>z.ok);missed(a.p.id)},onDone:r2=>{wordHit(r2.p.id,r2.wrong>0);GA.ti++;gh.hidden=true;gh.innerHTML='';const st=$('gaTrack').querySelectorAll('.ga-stop')[i];if(st){st.classList.add('open');st.textContent='✓'}gaTrackGo()}})},reducedMotion()?200:1700)}
-function gaFinish(){GA.stage='done';SFX.win&&SFX.win();gaSay(Garaj.LINES.finish);{const a=document.querySelector('#gaTrack [data-trk="track_finish_arch"]');if(a){a.classList.add('ga05-win');ga05Confetti()}}$('gaDone').hidden=false;const r=$('gaRun');if(r)r.classList.add('ga-win');try{giveStar(1)}catch(e){}}
+    const G=gatePlan({kind:i%2?'river':'road',young:young(),n:Math.max(2,Math.min(4,(young()?2:3)+zorLv('track')))});GA.G=G;const gh=$('gaGate');gh.hidden=false;
+    gateMount(gh,G,{onMiss:x=>{const a=G.opts.find(z=>z.ok);missed(a.p.id)},onDone:r2=>{wordHit(r2.p.id,r2.wrong>0);zorRec('track',!(r2.wrong>0));GA.ti++;gh.hidden=true;gh.innerHTML='';const st=$('gaTrack').querySelectorAll('.ga-stop')[i];if(st){st.classList.add('open');st.textContent='✓'}gaTrackGo()}})},reducedMotion()?200:1700)}
+function gaFinish(){GA.stage='done';bdsEv('track');SFX.win&&SFX.win();gaSay(Garaj.LINES.finish);{const a=document.querySelector('#gaTrack [data-trk="track_finish_arch"]');if(a){a.classList.add('ga05-win');ga05Confetti()}}$('gaDone').hidden=false;const r=$('gaRun');if(r)r.classList.add('ga-win');try{giveStar(1)}catch(e){}}
 $('gaDone').onclick=async()=>{if(!GA||GA.stage!=='done')return;const b=$('gaDone');b.disabled=true;SFX.tap();
   try{const inner=Garaj.svg(GA.car,{uid:'gap',noMud:1}).replace('<svg ','<svg x="10" y="120" width="400" height="210" ');const sv=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420"><rect width="420" height="420" fill="#e3f2fd"/><circle cx="350" cy="70" r="34" fill="#ffd54f"/><path d="M0 318 H420 V420 H0Z" fill="#9ccc65"/>${inner}</svg>`;
     const img=await svgJpeg(sv,600);P.gaN=(P.gaN||0)+1;save();dayDo('art');$('gaDone').hidden=true;GA.stage='hung';gaRender();
@@ -4753,12 +4760,7 @@ function gaPrint(){if(!GA||!GA.car)return;const car=GA.car,V=Garaj.vehOf(car),W=
   withGate('print','Boyama sayfasını yazdırmak ya da paylaşmak için lütfen bir ebeveyn onaylasın.',()=>outOpen({title:'Evde boya',name:`garaj-${car.type}.png`,text:title,svg:a4Svg(title,body),html}))}
 
 // ---- Teraryum kasaba öğeleri (drop-01 terrarium.elements_3x2): kodla çizilir, stüdyo hücresi gelirse o görünür; dokununca kelime ----
-const TER_DEC=[
- {id:'mushroom_cottage',en:'mushroom house',tr:'mantar ev',b:[22,196,84,84],d:`<path d="M30 236 Q64 186 98 236Z" fill="#e8574c" stroke="#3D322C" stroke-width="3"/><circle cx="50" cy="222" r="6" fill="#fff"/><circle cx="72" cy="212" r="5" fill="#fff"/><circle cx="86" cy="228" r="4" fill="#fff"/><rect x="44" y="236" width="40" height="40" rx="8" fill="#fff3e0" stroke="#3D322C" stroke-width="3"/><path d="M58 276 V258 a6 6 0 0 1 12 0 V276" fill="#a1683a" stroke="#3D322C" stroke-width="2.5"/><circle cx="76" cy="250" r="4" fill="#90caf9" stroke="#3D322C" stroke-width="2"/>`},
- {id:'apple_tree',en:'apple tree',tr:'elma ağacı',b:[352,150,96,116],d:`<rect x="392" y="214" width="16" height="50" rx="5" fill="#8C5E3C" stroke="#3D322C" stroke-width="3"/><circle cx="400" cy="192" r="40" fill="#7fb685" stroke="#3D322C" stroke-width="3"/><circle cx="384" cy="184" r="6" fill="#e53935" stroke="#3D322C" stroke-width="2"/><circle cx="412" cy="176" r="6" fill="#e53935" stroke="#3D322C" stroke-width="2"/><circle cx="404" cy="206" r="6" fill="#e53935" stroke="#3D322C" stroke-width="2"/>`},
- {id:'rainbow_cloud',en:'rainbow cloud',tr:'gökkuşağı bulutu',b:[420,150,110,90],d:`${['#F07468','#F8C957','#7FB685','#68B5E8','#A68CE0'].map((c,i)=>`<path d="M${434+i*6} 228 A${42-i*6} ${42-i*6} 0 0 1 ${518-i*6} 228" fill="none" stroke="${c}" stroke-width="6"/>`).join('')}<path d="M424 236 a14 14 0 0 1 16 -18 a18 18 0 0 1 32 4 a12 12 0 0 1 8 18 Z" fill="#fff" stroke="#3D322C" stroke-width="2.6"/><path d="M490 236 a12 12 0 0 1 14 -14 a14 14 0 0 1 24 6 a10 10 0 0 1 2 8 Z" fill="#fff" stroke="#3D322C" stroke-width="2.6"/>`},
- {id:'wildflowers',en:'wildflowers',tr:'kır çiçekleri',b:[722,430,74,62],d:`${[[736,462,'#E77AA4'],[756,450,'#F8C957'],[776,466,'#A68CE0'],[748,478,'#68B5E8']].map(([x,y,c])=>`<path d="M${x} ${y+6} V492" stroke="#589361" stroke-width="3"/>${[0,72,144,216,288].map(a=>`<circle cx="${(x+Math.cos(a*Math.PI/180)*6).toFixed(1)}" cy="${(y+Math.sin(a*Math.PI/180)*6).toFixed(1)}" r="5" fill="${c}" stroke="#3D322C" stroke-width="1.6"/>`).join('')}<circle cx="${x}" cy="${y}" r="3.5" fill="#fff59d"/>`).join('')}`},
- {id:'pond',en:'pond',tr:'gölet',b:[402,358,286,124],d:`<ellipse cx="545" cy="419" rx="140" ry="60" fill="#000" fill-opacity="0"/>`,hit:1}];
+const TER_DEC=window.Teraryum.DEC;
 // 3–4 yaşta dokunma alanı: tablette ≈96px (sahne biriminde 116); telefonda sahne küçülür, alan en az ≈60px olacak kadar büyür (en çok 150)
 let TER_HIT=116;
 function terHitFor(sv){const w=sv&&sv.getBoundingClientRect?sv.getBoundingClientRect().width:0;TER_HIT=w>0?Math.round(Math.min(150,Math.max(116,100/(w/800)))):116;return TER_HIT}
@@ -5085,7 +5087,7 @@ function vt06Near(sv,e){let best=null,bd=44;sv.querySelectorAll('.vt-it').forEac
 // Garajdaki gibi Umi aleti İngilizce ister (şampuan, duş, saç kurutma makinesi, tarak); çocuk dinleyip bulur, sonra saçı ovalar.
 // 3–4 yaşta 2 seçenek ve doğru alete dokunmak adımı bitirir. Adım şeridi cevabı göstermez (yalnız 👂 ve bitenler).
 function tkCareHtml(st,y){const H4=Bakim.HAIR,cur=H4[st];
-  if(TK.optSt!==st){TK.optSt=st;TK.key=null;TK.opts=Bakim.choices(H4,cur.id,{young:y});setTimeout(()=>{if(TK&&TK.stage==='hair'&&TK.L.hair.step===st&&!TK.key)guide(cur.ask.en,cur.ask.tr)},st?1300:350)}
+  if(TK.optSt!==st){TK.optSt=st;TK.key=null;TK.mis=0;TK.opts=Bakim.choices(H4,cur.id,{young:y,n:Bakim.secenek(y,zorLv('hair'),H4.length)});setTimeout(()=>{if(TK&&TK.stage==='hair'&&TK.L.hair.step===st&&!TK.key)guide(cur.ask.en,cur.ask.tr)},st?1300:350)}
   return `<ol class="ga-care tk-care" aria-label="Kuaför adımları">${H4.map((k,n)=>`<li class="${n<st?'ok':n===st?'now':''}" aria-label="${n<st?esc(cap(k.tr))+' (bitti)':(n+1)+'. adım'}"><span aria-hidden="true">${n<st?k.ic:n===st?'👂':''}</span></li>`).join('')}</ol>
     <div class="tk-tools ga-keys" role="group" aria-label="Kuaför araçları">${TK.opts.map(k=>`<button class="tk-t${TK.key===k.id?' on':''}" data-tkt="${k.id}" aria-label="${esc(cap(k.tr))}"><span aria-hidden="true">${k.ic}</span>${TK.key===k.id?`<b lang="en">${esc(k.en)}</b>`:''}</button>`).join('')}</div>
     <button class="tk-again" id="tkAsk" aria-label="Umi ne istedi? Bir daha dinle"><span aria-hidden="true">${uiIc('sound')||'🔊'}</span></button>
@@ -5140,13 +5142,7 @@ function ssnArtTap(b){const z=townSeason(),a=z&&ssnArt(z);if(!a)return;SFX.pop()
 // =============== Paket 09 (BDS_TERRARIUM_V2_PACK09): Canlı Teraryum 2.0 (gündüz / akşam) + 3 bakım aracı ===============
 // Paketin 16:9 sahnesi eski 800×500 sahnenin arka planı olur (aynı bölge mantığı); canlılar, süsler, çiçek açma katmanı ve bakım tepkileri
 // (water_bloom / feed_bounce / chime_dance) eski kimliklerle çalışmaya devam eder. Akşam sakin saatte sahne "twilight" olur.
-function terSceneSvg(){const old=BDS_SCENES.terrarium,T=window.BDS_TERRARIUM_V2_PACK09;
-  if(!T)return old.replace('<svg ','<svg class="ter-svg" ').replace(' role="img"',' role="group"');
-  const doc=new DOMParser().parseFromString(old,'image/svg+xml'),pick=q=>{const n=doc.querySelector(q);return n?n.outerHTML:''},mode=isCalm()?'twilight':'day';
-  const v2=T.renderTerrariumV2Svg(mode,{animated:!reducedMotion(),uid:'tv2'}).replace(/^<svg[^>]*>/,'<svg x="0" y="0" width="800" height="500" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">');
-  const care=T.CARE_PROPS_3.map(c=>{const s=104,x=Math.round(c.xPct*8-s/2),y=Math.round(c.yPct*5-s/2);
-    return `<g id="care-${c.id.replace(/_/g,'-')}" data-care-v2="${c.id}"><rect class="care-hit" x="${x}" y="${y}" width="${s}" height="${s}" rx="22" fill="#000" fill-opacity="0"/>${T.renderCarePropSvg(c.id,{uid:'cp'}).replace(/^<svg/,`<svg x="${x}" y="${y}" width="${s}" height="${s}"`).replace(/ role="img"/,'').replace(/ aria-label="[^"]*"/,' aria-hidden="true"')}</g>`}).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" class="ter-svg ter-v2" data-mode="${mode}" viewBox="0 0 800 500" role="group" aria-label="Benim canlı teraryumum">${pick('defs')}${v2}${pick('#terrarium-bloom-layer')}${care}${pick('#terrarium-creatures-layer')}</svg>`}
+function terSceneSvg(){return Teraryum.sahne({scenes:BDS_SCENES,v2:window.BDS_TERRARIUM_V2_PACK09,calm:isCalm(),still:reducedMotion()})}  // teraryum.js
 
 // Umi Renk Zarı (Paket 09): uyumlu bir renk önerir, paletteki rengi seçer ve İngilizcesini söyler
 function diceRoll(b){const C=window.BDS_COLORING_V2_PACK09;if(!C)return;const r=C.pickBoboColorDiceRoll();cur={c:r.hex,en:r.nameEn,tr:r.nameTr,mine:1};SFX.pop();
@@ -5926,10 +5922,12 @@ function guideBtn(g,attr,cls){const pose=g==='babi'?'happy_jump':'idle_wave';let
 // =============== Uygulama kabuğu köprüsü: giriş sahnesi, ana ekran (#hub), alt çubuk ve akşam akışı kabuk.js'te ===============
 // kabuk.js app.js'ten sonra yüklenir; iç işlevlere yalnız bu köprü ve iki kanca (ekran açılınca, sihirbaz çizilince) üzerinden erişir.
 function homeScr(){return window.BDS_HOME_HUB_PACK42&&document.getElementById('hub')&&!(P&&P.home0==='map')?'hub':'journey'}
-const SHOW_HOOKS=[],WZ_HOOKS=[];
+const SHOW_HOOKS=[],WZ_HOOKS=[],EV_HOOKS=[];
+// olaylar (Usta Görevleri): 'art' 'story' 'game' (dayDo), 'art:<tür>' (Sanat Duvarı), 'wash' (garaj yıkandı), 'track' (pist bitti)
+function bdsEv(n){try{for(const h of EV_HOOKS)try{h(n)}catch(e){}}catch(e){}}
 {const _sh=show;show=function(id,o){const r=_sh(id,o);for(const h of SHOW_HOOKS)try{h(scr)}catch(e){}return r}}
 {const _r=wzRender;wzRender=function(){_r();for(const h of WZ_HOOKS)try{h()}catch(e){}}}
-window.BDS_APP={get P(){return P},get scr(){return scr},get profiles(){return profiles},hooks:{show:SHOW_HOOKS,wz:WZ_HOOKS},RENDER,S,SFX,
+window.BDS_APP={get P(){return P},get scr(){return scr},get profiles(){return profiles},hooks:{show:SHOW_HOOKS,wz:WZ_HOOKS,ev:EV_HOOKS},openGarage,openTailor,stkGet,lastArt:()=>{const x=gnL()[0];return x?gnImg(x).then(im=>im?{img:im,d:x.d}:null):Promise.resolve(null)},RENDER,S,SFX,
   show:(i,o)=>show(i,o),prof,save,dk,isCalm,age,young,jbClean,esc,avHtml,guide,say,tone,wdCue,wdAnim,openGate,openPic,qBtn,applyAgeLook,
-  MSC,GUIDE_M,guideId,guideName,guideBtn,byId,svgOf,openWorld,overLimit,homeScr,paintWith,defaultFill,halfList,loopDue,ritWords,todayWords,heard,jbCharHtml,FR_NAME,mo14};
+  MSC,GUIDE_M,guideId,guideName,guideBtn,byId,svgOf,openWorld,overLimit,homeScr,zorLv,paintWith,defaultFill,halfList,loopDue,ritWords,todayWords,heard,jbCharHtml,FR_NAME,mo14};
 }

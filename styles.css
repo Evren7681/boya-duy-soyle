@@ -3324,3 +3324,22 @@ body:has(.modal.on,.on[role=dialog],#jrDlg.on,#gate:not([hidden]).on) .navbar{di
 #stop .st-home{min-height:56px}
 html.quiet #stop .st-home{min-height:96px;min-width:96px}
 .hub-twins{pointer-events:none}.hub-twins>*{pointer-events:auto}
+/* ---- Sprint 6: Usta Görevleri, Fener Avı, Aile Kartpostalı ---- */
+.hub-usta{margin:0}
+.usta-c{display:flex;align-items:center;gap:12px;width:100%;min-height:96px;padding:10px 14px;border:3px solid #FFD36B;border-radius:24px;background:#FFFBEF;color:#1d2a6b;font:inherit;text-align:left;cursor:pointer;box-shadow:0 4px 0 rgba(30,40,80,.14)}
+.usta-ic{font-size:40px;line-height:1}.usta-t{flex:1;display:flex;flex-direction:column}.usta-t small{font-size:14px;color:#5b3a00;font-weight:700}.usta-t b{font-size:19px}
+.usta-st{display:flex;gap:6px}.usta-st i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#eef0f6;font-size:20px;opacity:.55}
+.usta-st i.now{opacity:1;background:#fff;box-shadow:0 0 0 3px #FFD36B}.usta-st i.ok{opacity:1;background:#c8ecd0;color:#1b5e20;font-weight:700}
+.usta-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.usta-dm{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:16px;background:#FFF4D6;border:2px solid #E8B44A;color:#5b3a00;font-weight:700;font-size:15px}
+.fener{display:none;position:fixed;inset:0;z-index:70;background:#0e1233;touch-action:none}
+.fener.on{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+.fn-scene{position:relative;width:min(96vw,760px);aspect-ratio:4/3;border-radius:24px;overflow:hidden}
+.fn-scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.fn-dark{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle var(--r,95px) at var(--x,50%) var(--y,55%),rgba(10,12,40,0) 0,rgba(10,12,40,0) 70%,rgba(10,12,40,.93) 100%);z-index:3}
+.fn-it{position:absolute;z-index:2;width:96px;height:96px;transform:translate(-50%,-50%);padding:6px;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.fn-it>span,.fn-it svg{display:block;width:100%;height:100%}
+.fn-it.fn-hint{z-index:4;filter:drop-shadow(0 0 10px #ffd36b)}.fn-it.fn-found{z-index:4;filter:drop-shadow(0 0 14px #ffe9a8)}
+.fn-skip{min-height:64px;background:#2b3170;color:#fff}
+html.quiet .fn-skip{min-height:96px;min-width:96px}
+.post-prev{display:block;max-width:min(100%,320px);border-radius:12px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+@media (prefers-reduced-motion:reduce){.fn-it{transition:none}}
