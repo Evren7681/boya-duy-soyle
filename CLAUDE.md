@@ -161,5 +161,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-21)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.76`; `main`'de `.77` hazır (Sprint 8: Hazinem, ayarlar katlanır, Aile Masal Sesi, Haftalık Mektup, mağaza öncesi kontrol), canlıya alınma onayı bekliyor. Gizlilik metnindeki yer tutucular kullanıcıdan bekleniyor.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.77` (Sprint 8: Hazinem, ayarlar katlanır, Aile Masal Sesi, Haftalık Mektup, mağaza öncesi kontrol), `main` ile aynı. Gizlilik metnindeki yer tutucular kullanıcıdan bekleniyor.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.
