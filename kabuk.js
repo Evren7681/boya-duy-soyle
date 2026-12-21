@@ -33,7 +33,9 @@ const KABUK_SES=[
   ['Where is the cat? It is next to the house!','Kedi nerede? Evin yanında!'],['Yes! The cat is next to the house!','Evet! Kedi evin yanında!'],
   ['Where is the owl? It is on the tree!','Baykuş nerede? Ağacın üstünde!'],['Yes! The owl is on the tree!','Evet! Baykuş ağacın üstünde!'],
   ['Where is the dog? It is in front of the door!','Köpek nerede? Kapının önünde!'],['Yes! The dog is in front of the door!','Evet! Köpek kapının önünde!'],
-  ['Good job! Now it is time to sleep.','Aferin! Şimdi uyku zamanı.'],['This is the moon.',''],['This is the cat.',''],['This is the owl.',''],['This is the dog.','']];
+  ['Good job! Now it is time to sleep.','Aferin! Şimdi uyku zamanı.'],
+  // Haftalık Mektup (pazar)
+  ['Dear friend! Here is your week!','Sevgili dostum! İşte senin haftan!'],['These are your words this week.','Bu hafta öğrendiğin kelimeler bunlar.'],['See you next week!','Haftaya görüşürüz!'],['This is the moon.',''],['This is the cat.',''],['This is the owl.',''],['This is the dog.','']];
 const L=(en,tr)=>[en,tr];
 
 // ---- saat ve atmosfer ----
@@ -182,10 +184,24 @@ function ustaRender(){let el=$('hubUsta');if(!ustaOn()){if(el)el.remove();return
   const c=ustaCur(),q=c.q,st=q.steps[c.i]||q.steps[q.steps.length-1];
   el.innerHTML=`<button class="usta-c" data-usta="${esc(st.go)}" aria-label="Usta görevi: ${esc(q.t)}. Sıradaki: ${esc(st.tr)}"><span class="usta-ic" aria-hidden="true">${q.ic}</span><span class="usta-t"><small>Usta görevi · ${esc(q.t)}</small><b>${esc(st.tr)}</b></span><span class="usta-st" aria-hidden="true">${q.steps.map((x,i)=>`<i class="${i<c.i?'ok':i===c.i?'now':''}">${i<c.i?'✓':x.ic}</i>`).join('')}</span></button>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-usta]');if(!b)return;SFX.tap();const g=b.dataset.usta;if(g==='garage')A.openGarage();else if(g==='tailor')A.openTailor();else A.show(g)});
-// Sanat Duvarı: usta damgaları (albümün üstünde küçük rozet şeridi)
-A.hooks.show.push(id=>{if(id!=='album')return;const p=P(),box=document.querySelector('#album');if(!p||!box)return;let r=$('ustaRow');const L2=p.ustaStamp||[];
-  if(!L2.length){if(r)r.remove();return}if(!r){const h=box.querySelector('.hdr');(h||box.firstElementChild).insertAdjacentHTML('afterend','<div id="ustaRow" class="usta-row" aria-label="Usta damgaları"></div>');r=$('ustaRow')}
-  r.innerHTML=L2.slice(-8).map(x=>{const q=USTA.find(u=>u.id===x.id)||{ic:'🏅',t:'Usta'};return `<span class="usta-dm"><span aria-hidden="true">${q.ic}</span>${esc(q.t)}</span>`}).join('')});
+// ---- Sprint 8 · Hazinem: bütün ödüller tek yerde (Sanat Duvarı'nın "Hazinem" sekmesi): yıldızlar, iyilik ağacı, sandıklar, saklambaç, usta damgaları;
+// çıkartma panosu hemen altında. 3–4 yaşta rakam yok (simge tekrarı, en çok 8); 5–7 yaşta simge + sayı. "Kaç tane kaldı" sayacı yok.
+function hzRow(ic,tr,en,n){const y=A.young();if(!n)return '';const v=y?`<span class="hz-ics" aria-hidden="true">${ic.repeat(Math.min(8,n))}</span>`:`<span class="hz-ics" aria-hidden="true">${ic}</span><b class="hz-n">${n}</b>`;
+  return `<div class="hz-r" role="listitem" aria-label="${esc(tr)}: ${n}"><span class="hz-t">${esc(tr)}<small lang="en">${esc(en)}</small></span>${v}</div>`}
+function hazineRender(){const box=$('album'),wrap=$('stkWrap'),p=P();if(!box||!wrap||!p)return;let h=$('hazine');
+  if(!h){wrap.insertAdjacentHTML('beforebegin','<section class="hazine" id="hazine" aria-label="Hazinem"></section>');h=$('hazine')}
+  const st=(p.albTop||'art')==='st';h.hidden=!st;
+  const AG=window.Agac,VT=p.vt||[],c=k=>{try{return AG?AG.count(VT,k):0}catch(e){return 0}};
+  const rows=[hzRow('⭐','Yıldızlarım','My stars',p.stars||0),hzRow('🍃','İyilik yaprakları','Kindness leaves',c('leaf')),hzRow('🍎','İyilik meyveleri','Kindness fruits',c('fruit')),
+    hzRow('🌸','Sakinlik çiçekleri','Calm flowers',c('flower')),hzRow('🐦','Ağaçtaki kuşlar','Birds',c('bird')),hzRow('🎁','Açtığım sandıklar','Chests',A.chestN()),hzRow('🙈','Saklambaçta bulduklarım','Hide and seek',p.hsFound||0)].join('');
+  const L2=p.ustaStamp||[];
+  h.innerHTML=`<h3 class="hz-h"><span aria-hidden="true">💎</span> Hazinem <small lang="en">My treasures</small></h3>
+    ${rows?`<div class="hz-l" role="list">${rows}</div>`:`<p class="small hz-empty">Oynadıkça hazinen burada büyür.</p>`}
+    ${L2.length?`<div id="ustaRow" class="usta-row" aria-label="Usta damgaları">${L2.slice(-8).map(x=>{const q=USTA.find(u=>u.id===x.id)||{ic:'🏅',t:'Usta'};return `<span class="usta-dm"><span aria-hidden="true">${q.ic}</span>${esc(q.t)}</span>`}).join('')}</div>`:''}`}
+A.hooks.show.push(id=>{if(id==='album')hazineRender()});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#albTop [data-at]'))setTimeout(()=>{try{hazineRender()}catch(x){}},0)});
+// sekme adı: Çıkartmalarım → Hazinem (çıkartma panosu Hazinem'in içinde)
+{const b=document.querySelector('#albTop [data-at="st"]');if(b){b.setAttribute('aria-label','Hazinem');const sp=b.querySelector('span');if(sp)sp.textContent='Hazinem';const ic=b.querySelector('i');if(ic)ic.textContent='💎'}}
 
 // ---- Sprint 6 · Ebeveyn panelinde uyarlanır zorluk özeti (çocuğa gösterilmez) ----
 A.hooks.show.push(id=>{if(id!=='settings')return;const g=$('pGames'),p=P();if(!g||!p||!window.Bakim)return;let z=$('pZor');if(!z){g.insertAdjacentHTML('afterend','<p class="small" id="pZor"></p>');z=$('pZor')}
@@ -245,6 +261,49 @@ document.addEventListener('click',async e=>{if(!e.target.closest)return;
       if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Aile Kartpostalı'});return}}catch(x){if(x&&x.name==='AbortError')return}
     $('pPostDl').click()}});
 
+// ---- Sprint 8 · Ebeveyn ayarları katlanır: her bölüm başlığa dokununca açılır; en sık kullanılanlar (Çocuk, Ekran süresi) açık başlar ----
+{const st=$('settings');if(st&&!st.querySelector('.sg-body')){const OPEN=['sg-child','sg-time'];const hs=[...st.querySelectorAll('h2.sg-h')];
+  hs.forEach(h=>{const body=document.createElement('div');body.className='sg-body';body.id=h.id+'-b';let n=h.nextElementSibling;
+    while(n&&!(n.matches&&n.matches('h2.sg-h'))){const nx=n.nextElementSibling;body.appendChild(n);n=nx}h.after(body);
+    const open=OPEN.includes(h.id);if(!open)body.classList.add('kapali');h.classList.add('sg-tg');h.setAttribute('role','button');h.setAttribute('tabindex','0');
+    h.setAttribute('aria-controls',body.id);h.setAttribute('aria-expanded',String(open))});
+  const tog=(h,v)=>{const b=$(h.id+'-b');if(!b)return;const open=v==null?b.classList.contains('kapali'):v;b.classList.toggle('kapali',!open);h.setAttribute('aria-expanded',String(open))};
+  st.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('h2.sg-tg');if(h){SFX.tap();tog(h);return}
+    const c=e.target.closest&&e.target.closest('[data-sg]');if(c){const h2=$('sg-'+c.dataset.sg);if(h2)tog(h2,true)}},true);
+  st.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('h2.sg-tg');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tog(h)}});
+  window.BDS_AYAR={ac:id=>{const h=$(id);if(h)tog(h,true)}}}}
+
+// ---- Sprint 8 · İkizlerin Haftalık Mektubu: pazar günü (ya da pazartesi, mektup okunmadıysa) geçen haftanın resimli, sesli özeti ----
+// Yalnız geçen hafta (bugün hariç son 7 gün) etkinlik varsa çıkar; haftada bir kez. Rakam yalnız 5–7 yaşta; kelimeler İngilizce söylenir.
+const dOff=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function weekKey(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function mektupData(){const p=P();if(!p)return null;const words=[],seen=new Set();let col=0,act=0;
+  for(let i=1;i<=7;i++){const d=(p.days||{})[dOff(i)];if(!d)continue;const w=[...(d.words||[]),...(d.pics||[])];if(w.length||d.col)act++;col+=d.col||0;
+    for(const id of w)if(!seen.has(id)&&A.byId(id)){seen.add(id);words.push(id)}}
+  return act?{words:words.slice(0,4),col,act,found:p.hsFound||0,usta:(p.ustaStamp||[]).length}:null}
+function mektupHtml(M,forParent){const y=A.young()&&!forParent,g=A.guideName();
+  const n=(ic,k,tr)=>k?`<li><span aria-hidden="true">${y?ic.repeat(Math.min(6,k)):ic}</span>${y?'':`<b>${k}</b> ${esc(tr)}`}</li>`:'';
+  return `<div class="mk-paper"><p class="mk-from">${esc(g)} ve ${esc(g==='Umi'?'Babi':'Umi')}'den</p><h2>Sevgili dostum!</h2>
+    <ul class="mk-l">${n('🖍️',M.col,'resim boyadın')}${n('📅',M.act,'gün oynadın')}${n('🙈',M.found,'kez saklambaçta buldun')}${n('🏅',M.usta,'usta damgası')}</ul>
+    ${M.words.length?`<div class="mk-w">${M.words.map(id=>{const q=A.byId(id);return `<button class="mk-wi" data-mkw="${esc(id)}" aria-label="${esc(q.en)}"><span aria-hidden="true">${A.svgOf(q)}</span><b lang="en">${esc(q.en)}</b></button>`}).join('')}</div>`:''}
+    <p class="mk-end">Haftaya görüşürüz! <span lang="en">See you next week!</span></p></div>`}
+function mektupPaint(root){root.querySelectorAll('[data-mkw]').forEach(b=>{const q=A.byId(b.dataset.mkw);try{A.paintWith(b,A.defaultFill(q))}catch(e){}})}
+function mektupShow(force){const p=P(),M=mektupData();if(!p||!M)return false;const day=new Date().getDay(),wk=weekKey();
+  if(!force&&(p.mektupW===wk||!(day===0||day===1)))return false;p.mektupW=wk;A.save();
+  let o=$('mektup');if(!o){document.body.insertAdjacentHTML('beforeend','<div id="mektup" class="mektup" role="dialog" aria-modal="true" aria-label="Haftalık mektup"></div>');o=$('mektup')}
+  o.innerHTML=mektupHtml(M,false)+`<button class="btn big mk-ok" id="mkOk" aria-label="Kapat">${A.qBtn('💌','Teşekkürler!')}</button>`;mektupPaint(o);o.classList.add('on');SFX.pop();
+  sayG(L('Dear friend! Here is your week!','Sevgili dostum! İşte senin haftan!'));
+  if(M.words.length)setTimeout(()=>{if(!o.classList.contains('on'))return;sayG(L('These are your words this week.','Bu hafta öğrendiğin kelimeler bunlar.'));
+    M.words.forEach((id,i)=>setTimeout(()=>{if(o.classList.contains('on')){const q=A.byId(id);if(q)A.say(q.en)}},2600+i*1500))},2600);
+  setTimeout(()=>{if(o.classList.contains('on'))sayG(L('See you next week!','Haftaya görüşürüz!'))},6000+M.words.length*1500);return true}
+A.hooks.show.push(id=>{if(id==='hub')setTimeout(()=>{if(A.scr==='hub'&&!document.querySelector('.modal.on,#fener.on'))try{mektupShow(false)}catch(e){}},1200)});
+document.addEventListener('click',e=>{if(!e.target.closest)return;if(e.target.closest('#mkOk')){SFX.tap();const o=$('mektup');if(o){o.classList.remove('on');o.innerHTML=''}return}
+  const w=e.target.closest('[data-mkw]');if(w){const q=A.byId(w.dataset.mkw);if(q){SFX.tap();A.say(q.en)}}});
+// ebeveyn panelinde aynı mektup
+A.hooks.show.push(id=>{if(id!=='parent')return;const pb=$('parent'),M=mektupData();let c=$('pMektup');if(!pb)return;if(!M){if(c)c.remove();return}
+  if(!c){const at=$('pPost')||pb.querySelector('.pd41');if(!at)return;at.insertAdjacentHTML('afterend','<div class="card" id="pMektup"></div>');c=$('pMektup')}
+  c.innerHTML='<h3>Bu haftanın mektubu <small>Umi ve Babi çocuğunuza pazar günü okur</small></h3>'+mektupHtml(M,true);mektupPaint(c)});
+
 // ---- alt gezinme çubuğu: Keşfet · Boya · Masallar · Oyunlar · Uyku (başparmak bölgesi, sabit) ----
 const NAV=[['hub','🧭','Keşfet'],['home','🖍️','Boya'],['tales','📚','Masallar'],['games','🎮','Oyunlar'],['calm','🌙','Uyku']];
 const NAV_ON=['hub','home','tales','games','calm'];
@@ -254,6 +313,6 @@ function navSync(){const n=$('navBar');if(!n)return;const s=A.scr,on=!!(P()&&HH4
   n.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;SFX.tap();if(b.dataset.nav===A.scr&&A.scr!=='hub')return;A.show(b.dataset.nav==='hub'?A.homeScr():b.dataset.nav)})}}
 A.hooks.show.push(()=>navSync());
 
-window.BDS_KABUK={renderHub,hubNext,hsStart,hsActive,isEve,atmNow,get HS(){return HS},KABUK_SES,ustaCur,fenerStart,fenerEnd,get FN(){return FN},postMake};
+window.BDS_KABUK={mektupShow,mektupData,weekKey,hazineRender,renderHub,hubNext,hsStart,hsActive,isEve,atmNow,get HS(){return HS},KABUK_SES,ustaCur,fenerStart,fenerEnd,get FN(){return FN},postMake};
 navSync();if(A.scr==='welcome')try{renderSplash40()}catch(e){}if(A.scr==='hub')try{RENDER.hub()}catch(e){}if(A.scr==='stop')A.hooks.show.forEach(h=>{try{h('stop')}catch(e){}});
 })();

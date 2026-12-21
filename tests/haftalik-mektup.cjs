@@ -1,0 +1,25 @@
+// Sprint 8 · İkizlerin Haftalık Mektubu: pazar günü (saat sabit 2026-12-20 Pazar) geçen hafta etkinlik varsa ana ekranda resimli, sesli mektup;
+// haftada bir kez; etkinlik yoksa ya da hafta içiyse çıkmaz; ebeveyn panelinde aynı mektup; 3–4 yaşta rakamsız.
+const {chromium}=require('playwright');const srv=require('./serve.cjs');const open=require('./s5-ortak.cjs'),{said,clr}=open;
+(async()=>{const errs=[];const fail=m=>errs.push(m);const U=await srv.start();const b=await chromium.launch();const P=(p,f,a)=>p.evaluate(f,a);const W=(p,ms)=>p.waitForTimeout(ms);
+  const SUN=new Date(2026,11,20,10,15),WED=new Date(2026,11,23,10,15);
+  const seed=p=>P(p,()=>{for(const [i,w] of [[1,['cat','dog']],[2,['sun']],[3,['tree']]]){const d=new Date();d.setDate(d.getDate()-i);const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();__t.P.days[k]={sec:300,col:2,words:w,pics:[]}}__t.P.hsFound=2;__t.save()});
+  let p=await open({b,U,errs,age:6,noHide:true,time:SUN,tag:'pazar'});
+  await W(p,1600);if(await p.isVisible('#mektup.on'))fail('etkinlik yokken mektup çıktı');
+  await seed(p);await clr(p);await P(p,()=>{__t.show('home')});await P(p,()=>{__t.show('hub')});await W(p,1700);
+  if(!(await p.isVisible('#mektup.on')))fail('pazar mektubu çıkmadı');
+  if(await p.locator('#mektup [data-mkw]').count()!==4)fail('mektupta 4 kelime yok');if(!/Dear friend! Here is your week!/.test(await said(p)))fail('mektup sesli okunmadı');
+  if(!/4 resim|6 resim/.test(await p.textContent('#mektup')))fail('5–7 yaşta resim sayısı yok: '+await p.textContent('#mektup'));
+  await clr(p);await p.click('#mektup [data-mkw="cat"]');await W(p,200);if(!/\bcat\b/.test(await said(p)))fail('kelimeye dokununca söylenmedi');
+  await p.click('#mkOk');await W(p,200);if(await p.isVisible('#mektup.on'))fail('mektup kapanmadı');
+  await P(p,()=>{__t.show('home')});await P(p,()=>{__t.show('hub')});await W(p,1700);if(await p.isVisible('#mektup.on'))fail('aynı hafta ikinci mektup');
+  await P(p,()=>__t.show('parent'));await W(p,300);if(!(await p.$('#pMektup [data-mkw]')))fail('ebeveyn panelinde mektup yok');
+  await p.close();
+  p=await open({b,U,errs,age:3,noHide:true,time:SUN,tag:'3 yaş'});await seed(p);await P(p,()=>{__t.show('home')});await P(p,()=>{__t.show('hub')});await W(p,1700);
+  if(!(await p.isVisible('#mektup.on')))fail('3 yaş mektup çıkmadı');else if(/\d/.test(await P(p,()=>document.querySelector('#mektup .mk-l').innerText)))fail('3 yaşta mektupta rakam');
+  const ok=await P(p,()=>{const r=document.getElementById('mkOk').getBoundingClientRect();return Math.min(r.width,r.height)});if(ok<96)fail('3 yaş kapat düğmesi küçük: '+ok);
+  await p.close();
+  p=await open({b,U,errs,age:6,noHide:true,time:WED,tag:'çarşamba'});await seed(p);await P(p,()=>{__t.show('home')});await P(p,()=>{__t.show('hub')});await W(p,1700);
+  if(await p.isVisible('#mektup.on'))fail('hafta içi mektup çıktı');
+  await p.close();await b.close();srv.stop();
+  if(errs.length){console.error('haftalik-mektup: '+errs.length+' sorun\n - '+errs.join('\n - '));process.exit(1)}console.log('haftalik-mektup: tamam');process.exit(0)})().catch(e=>{console.error(e);process.exit(1)});

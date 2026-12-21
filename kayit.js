@@ -10,11 +10,15 @@ const P=()=>A.P;
 
 // ---------------- 1) Kayıt Stüdyosu ----------------
 // öncelik: çocuğun en sık duyduğu sesler önce (rehber, övgü, uyku), sonra kısa cümleler
-const GROUPS=[['oncelik','Öncelikli'],['ovgu','Övgüler'],['uyku','Uyku'],['tum','Tümü']];
+const GROUPS=[['oncelik','Öncelikli'],['ovgu','Övgüler'],['uyku','Uyku'],['masal','📖 Masal oku'],['tum','Tümü']];
+// Sprint 8 · Aile Masal Sesi: bir masalı sayfa sayfa kendi sesinizle okuyun; masal açılınca o sayfalar sizin sesinizle okunur (klasik masallar sayfa metnini sayTr ile okur)
+const TALE_L=()=>{try{return (typeof TALES!=='undefined'?TALES:[]).concat(typeof BOBO!=='undefined'?BOBO:[]).filter(t=>t.scenes&&t.scenes.length)}catch(e){return []}};
 const RANK=e=>(e.character==='guide'?0:e.tone==='övgü'?1:e.tone==='uykulu'?2:e.character==='mascot'?3:e.character==='bobo'?4:5);
 let MAN=null,ST={g:'oncelik',lang:'tr',i:0,rec:null,list:[]};
 async function manLoad(){if(MAN)return MAN;try{const r=await fetch('audio/manifest.json',{cache:'force-cache'});MAN=r.ok?await r.json():[]}catch(e){MAN=[]}return MAN}
-function listFor(g,lang){const tx=e=>lang==='en'?e.en_text:e.tr_text;let L=(MAN||[]).filter(e=>tx(e));
+function listFor(g,lang){if(g==='masal'){const t=TALE_L().find(x=>x.id===ST.tale);if(!t)return [];const byTr=new Map((MAN||[]).filter(e=>e.tr_text).map(e=>[e.tr_text,e.audio_id]));
+    return t.scenes.map((sc,i)=>({id:byTr.get(String(sc.n).trim().replace(/\s+/g,' '))||`masal_${t.id}_${i+1}`,lang:'tr',t:sc.n,k:A.vKey('tr',sc.n),ch:'narrator',tone:`${t.title} · ${i+1}. sayfa`,r:0})).filter(x=>x.t)}
+  const tx=e=>lang==='en'?e.en_text:e.tr_text;let L=(MAN||[]).filter(e=>tx(e));
   if(g==='ovgu')L=L.filter(e=>e.tone==='övgü');else if(g==='uyku')L=L.filter(e=>e.tone==='uykulu');else if(g==='oncelik')L=L.filter(e=>RANK(e)<=3);
   return L.map(e=>({id:e.audio_id,lang,t:tx(e),k:A.vKey(lang,tx(e)),ch:e.character,tone:e.tone,r:RANK(e)})).sort((a,b)=>a.r-b.r||a.t.length-b.t.length)}
 const CH={guide:'Rehber (Umi / Babi)',bobo:'Umi',mascot:'Oyun arkadaşı',narrator:'Anlatıcı'};
@@ -24,6 +28,7 @@ function stRender(){const o=$('kayit');if(!o)return;const L=ST.list,done=L.filte
     <div class="seg ky-g" role="group" aria-label="Liste">${GROUPS.map(([k,t])=>`<button data-kyg="${k}"${k===ST.g?' class="on"':''}>${t}</button>`).join('')}</div>
     <div class="seg ky-l" role="group" aria-label="Dil"><button data-kyl="tr"${ST.lang==='tr'?' class="on"':''}>Türkçe</button><button data-kyl="en"${ST.lang==='en'?' class="on"':''}>İngilizce</button></div>
     <p class="ky-prog" id="kyProg"><b>${done}</b> / ${L.length} kayıtlı <span class="ky-bar"><i style="width:${L.length?Math.round(done/L.length*100):0}%"></i></span></p>
+    ${ST.g==='masal'?`<div class="ky-tales" role="group" aria-label="Masal seç">${TALE_L().map(t=>`<button class="btn sm${t.id===ST.tale?' on':''}" data-kyt="${esc(t.id)}">${esc(t.title)}</button>`).join('')}</div>${ST.tale?'':'<p>Okumak istediğiniz masalı seçin. Kayıtlar yalnız bu cihazda kalır; masal açılınca sayfalar sizin sesinizle okunur.</p>'}`:''}
     ${cur?`<div class="ky-card${A.vrec.has(cur.k)?' ok':''}"><small>${esc(CH[cur.ch]||cur.ch)} · ${esc(cur.tone||'')} · ${ST.i+1}. cümle</small><p class="ky-t" lang="${cur.lang}">${esc(cur.t)}</p>
       <div class="ky-act"><button class="btn big ky-rec${ST.rec?' on':''}" id="kyRec">${ST.rec?'⏹️ Durdur':'🎙️ Kaydet'}</button><button class="btn" id="kyPlay"${A.vrec.has(cur.k)?'':' disabled'}>▶ Dinle</button><button class="btn" id="kyDel"${A.vrec.has(cur.k)?'':' disabled'}>↺ Sil</button></div>
       <div class="ky-nav"><button class="btn sm" id="kyPrev"${ST.i?'':' disabled'}>◀ Önceki</button><button class="btn sm" id="kyNext">Sonraki ▶</button><button class="btn sm" id="kySkipDone">Kaydedilmemiş ilk cümle</button></div></div>`:'<p>Bu listede cümle yok.</p>'}
@@ -62,6 +67,7 @@ async function stZip(){const all=A.vrec.all(),ks=Object.keys(all);if(!ks.length)
   msg(`${files.length} kayıt indirildi.`);window.__kyZip=files.map(f=>f.name)}
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#kayit'))return;const b=t.closest('button');if(!b||b.disabled)return;
   if(b.id==='kyClose')return stClose();
+  if(b.dataset.kyt){if(ST.rec)return;ST.tale=b.dataset.kyt;ST.list=listFor('masal','tr');ST.i=Math.max(0,ST.list.findIndex(x=>!A.vrec.has(x.k)));SFX.tap();return stRender()}
   if(b.dataset.kyg||b.dataset.kyl){if(ST.rec)return;if(b.dataset.kyg)ST.g=b.dataset.kyg;if(b.dataset.kyl)ST.lang=b.dataset.kyl;ST.list=listFor(ST.g,ST.lang);ST.i=Math.max(0,ST.list.findIndex(x=>!A.vrec.has(x.k)));SFX.tap();return stRender()}
   if(b.id==='kyRec')return ST.rec?stStop():stStart();
   if(b.id==='kyPlay')return stPlay();

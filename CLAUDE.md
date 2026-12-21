@@ -44,7 +44,7 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 | Komut | Ne | Süre |
 |---|---|---|
 | `npm run test:hizli` | 7 hızlı test, sık kullanım | ~1 dk |
-| `npm run test:paralel` | tam takım (89 test), 4 iş | ~10 dk |
+| `npm run test:paralel` | tam takım (93 test), 4 iş | ~10 dk |
 | `npm test` | tam takım, sıralı | ~13 dk |
 | `node tests/birim.cjs` | saf modüller, tarayıcısız | ~1 sn |
 | `npm run -s build && npm run -s test:dist && npm run -s test:server` | dağıtım paketi + hesap sunucusu | |
@@ -161,5 +161,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-21)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.76` (Duygular ekranı tek seçici: Duygu Pusulası), `main` ile aynı. Sıradaki öneriler HANDOFF.md'de.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.76`; `main`'de `.77` hazır (Sprint 8: Hazinem, ayarlar katlanır, Aile Masal Sesi, Haftalık Mektup, mağaza öncesi kontrol), canlıya alınma onayı bekliyor. Gizlilik metnindeki yer tutucular kullanıcıdan bekleniyor.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

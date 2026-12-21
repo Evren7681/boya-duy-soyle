@@ -26,7 +26,7 @@ function png(w,h){const raw=Buffer.alloc((w*3+1)*h);for(let y=0;y<h;y++)for(let 
   // ---- 1) isim birliği ----
   {const p=await start(6,{width:390,height:844});
     await p.evaluate(()=>__t.show('album'));await p.waitForTimeout(300);
-    const tabs=await p.$$eval('#albTop [data-at]',x=>x.map(b=>b.textContent.trim()));if(tabs.join('|')!=='⭐Çıkartmalarım|🖼️Çizimlerim')fail('sekme adları: '+tabs.join('|'));
+    const tabs=await p.$$eval('#albTop [data-at]',x=>x.map(b=>b.textContent.trim()));if(tabs.join('|')!=='💎Hazinem|🖼️Çizimlerim')fail('sekme adları: '+tabs.join('|'));
     if(await p.textContent('#albH')!=='Sanat Duvarım')fail('başlık Sanat Duvarım değil');
     await p.click('#albTop [data-at="st"]');await p.waitForTimeout(200);if(await p.textContent('#albH')!=='Sanat Duvarım')fail('Çıkartmalarım sekmesinde başlık değişti (isim tekrarı)');
     const vis=await p.evaluate(()=>document.querySelector('.scr.on').innerText);if(/Albüm/i.test(vis))fail('Sanat Duvarı ekranında eski "Albüm" metni var');

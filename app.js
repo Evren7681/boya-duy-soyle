@@ -5945,8 +5945,8 @@ function bdsEv(n){try{for(const h of EV_HOOKS)try{h(n)}catch(e){}}catch(e){}}
 {const _sh=show;show=function(id,o){const r=_sh(id,o);for(const h of SHOW_HOOKS)try{h(scr)}catch(e){}return r}}
 {const _r=wzRender;wzRender=function(){_r();for(const h of WZ_HOOKS)try{h()}catch(e){}}}
 window.BDS_APP={get P(){return P},get scr(){return scr},get profiles(){return profiles},hooks:{show:SHOW_HOOKS,wz:WZ_HOOKS,ev:EV_HOOKS},openGarage,openTailor,stkGet,lastArt:()=>{const x=gnL()[0];return x?gnImg(x).then(im=>im?{img:im,d:x.d}:null):Promise.resolve(null)},RENDER,S,SFX,
-  show:(i,o)=>show(i,o),prof,save,dk,isCalm,age,young,jbClean,esc,avHtml,guide,say,tone,wdCue,wdAnim,openGate,openPic,qBtn,applyAgeLook,
-  MSC,GUIDE_M,guideId,guideName,guideBtn,byId,svgOf,openWorld,overLimit,homeScr,zorLv,vKey,DB,
+  show:(i,o)=>show(i,o),prof,save,dk,isCalm,age,young,jbClean,esc,avHtml,guide,say,sayTr,tone,wdCue,wdAnim,openGate,openPic,qBtn,applyAgeLook,
+  MSC,GUIDE_M,guideId,guideName,guideBtn,byId,svgOf,openWorld,overLimit,homeScr,zorLv,vKey,DB,chestN:()=>{try{return Object.keys(jrSt().ch||{}).length}catch(e){return 0}},
   vrec:{has:k=>VOXL.has(k),add:(k,meta,blob)=>DB.put('vr|'+k,blob).then(()=>{VOXL.add(k);const u=voxUrl.get(k);if(u){URL.revokeObjectURL(u);voxUrl.delete(k)}const m=JSON.parse(localStorage.getItem('bds_vrec')||'{}');m[k]=meta;localStorage.setItem('bds_vrec',JSON.stringify(m))}),
     del:k=>DB.del('vr|'+k).then(()=>{VOXL.delete(k);voxUrl.delete(k);const m=JSON.parse(localStorage.getItem('bds_vrec')||'{}');delete m[k];localStorage.setItem('bds_vrec',JSON.stringify(m))}),
     all:()=>JSON.parse(localStorage.getItem('bds_vrec')||'{}'),get:k=>DB.get('vr|'+k)},paintWith,defaultFill,halfList,loopDue,ritWords,todayWords,heard,jbCharHtml,FR_NAME,mo14};

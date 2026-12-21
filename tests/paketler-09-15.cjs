@@ -42,7 +42,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
   await p.evaluate(()=>__t.show('parent'));await p.waitForTimeout(500);if(!(await p.$('#pDin .din-fr')))fail('sofra kartı çerçevesi yok');
   await p.evaluate(()=>__t.show('journey'));await p.waitForTimeout(500);if(!(await p.$('#jrPar .ui-ic')))fail('ebeveyn ikonu Paket 10 setinden değil');
   await p.evaluate(()=>__t.stkGet('pipo_berry'));await p.evaluate(()=>{__t.show('album')});await p.waitForTimeout(500);
-  await p.evaluate(()=>{const b=[...document.querySelectorAll('#album [data-sw],#album .seg2 button,#album button')].find(x=>/Çıkartma/.test(x.textContent));b&&b.click()});await p.waitForTimeout(400);
+  await p.evaluate(()=>{const b=[...document.querySelectorAll('#album [data-sw],#album .seg2 button,#album button')].find(x=>/Çıkartma|Hazinem/.test(x.textContent));b&&b.click()});await p.waitForTimeout(400);
   v=await p.evaluate(()=>({all:document.querySelectorAll('#stkWrap .stk-slot').length,lock:document.querySelectorAll('#stkWrap .stk-slot .stk-lock').length,wc:document.querySelectorAll('#stkWrap [data-wc]').length,pipo:!!document.querySelector('#stkWrap .stk-slot[data-stk="pipo_berry"] .stk-art:not(.stk-lock)')}));
   if(v.all!==24||v.wc!==12)fail('albüm 24 çıkartma / 12 sözlük kartı göstermiyor: '+JSON.stringify(v));if(!v.pipo||v.lock<1)fail('açılan / kilitli çıkartma ayrımı yok: '+JSON.stringify(v));
   await clr(p);await p.$eval('#stkWrap .stk-slot .stk-lock',e=>e.closest('.stk-slot').dispatchEvent(new MouseEvent('click',{bubbles:true})));await p.waitForTimeout(150);

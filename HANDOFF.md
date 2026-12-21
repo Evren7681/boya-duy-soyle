@@ -7,12 +7,28 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-21.76` (Duygular ekranı tek seçici: Duygu Pusulası); 2026-12-21'de yayınlandı, 48 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.76` (89 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-21.77` (Sprint 8: Hazinem, ayarlar katlanır, Aile Masal Sesi, Haftalık Mektup, mağaza öncesi kontrol) |
+| **`main` üzerinde** | `.77` (93 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.77` Sprint 8: "Toparla ve hafiflet"**
+   - **Hazinem:** Sanat Duvarı'nın "Çıkartmalarım" sekmesi artık "💎 Hazinem": yıldızlar, iyilik yaprakları/meyveleri/sakinlik çiçekleri/kuşlar, açılan sandıklar,
+     saklambaçta bulunanlar ve usta damgaları tek yerde, çıkartma panosu hemen altında. 3–4 yaşta rakam yok (simge tekrarı), "kaç kaldı" sayacı yok.
+   - **Ebeveyn ayarları katlanır:** bölüm başlığına dokununca açılır; Çocuk ve Ekran süresi açık başlar; bölüm kısayolu (sgNav) bölümü açar.
+     Testler için `tests/anasayfa.cjs` kapalı bölümdeki öğeye dokunmadan önce başlığı açar (ebeveynin yapacağı gibi).
+   - **Aile Masal Sesi (öneri A):** Kayıt Stüdyosu'nda "📖 Masal oku": masal seç → sayfa sayfa kaydet; masal açılınca o sayfalar aile sesiyle okunur
+     (klasik masallar sayfa metnini `sayTr` ile okuyor, kayıt aynı anahtarla eşleşiyor).
+   - **İkizlerin Haftalık Mektubu (öneri B):** pazar (mektup okunmadıysa pazartesi) ana ekranda, geçen hafta etkinlik varsa: kaç gün oynadı, kaç resim,
+     saklambaç, usta damgası ve haftanın 4 kelimesi (dokununca İngilizcesi); sesli; haftada bir kez; ebeveyn panelinde de var. 3–4 yaşta rakamsız.
+   - **Mağaza öncesi:** `docs/MAGAZA-HAZIRLIK.md` (Google Play Veri güvenliği + Aileler, App Store Kids yanıt taslağı); `tests/magaza-hazir.cjs`
+     (dış kaynak / analitik / reklam izi yok, bulut kapalı, gizlilik metni mikrofon + cihazı anlatıyor, çocuk ekranında dış bağlantı yok).
+     Gizlilik metninde **8 yer tutucu** duruyor (ad/unvan, adres, e-posta, e-posta hizmeti, tarih, süre, KVKK adresi): kullanıcı verecek; `MAGAZA=1` ile test hata verir.
+   - **İlk açılış hafifletme yapılamadı:** değişken adı kısaltma yalnız %4 kazandırdı ve dağıtım testinin iç işlevlere erişimini bozduğu için geri alındı;
+     Meslek paketlerini (13, 15) gecikmeli yüklemek Masallar rafı ve oyun listesinin açılış kaydına bağlı. Dosyaların çoğu SVG çizim ve metin; gerçek kazanç
+     ancak app.js'in bölünmesi ve paket verilerinin ekran ekran ayrılmasıyla gelir (sıradaki önerilerde). Sıkıştırılmış ilk indirme ≈ 640 KB.
+   - Yeni testler: `hazinem-ayar`, `aile-masal-sesi`, `haftalik-mektup`, `magaza-hazir` (93 test).
 1. **`.76` Duygular ekranı tek seçici (kullanıcı kararı: Duygu Pusulası kalsın)**
    - Eski 6 yüzlü "Bugün nasıl hissediyorsun?" seçicisi, nefes daveti kartı ve "Balon nefesi" düğmesi gizlendi; başlık artık pusulanın üstünde.
    - Pusula seçimi günlük duygu kaydını da yapıyor (`EC2F`: mutlu/üzgün/kızgın/korkmuş/heyecanlı → happy/sad/angry/scared/surprised).

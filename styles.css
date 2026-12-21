@@ -3378,3 +3378,29 @@ html:not(.quiet) #games .gm-g>button{flex:0 0 150px;scroll-snap-align:start}
 .ky-act,.ky-nav{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
 .ky-rec.on{background:#c62828;color:#fff}
 .ad-l{margin:6px 0 8px;padding-left:22px}.ad-l li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed #e6e8f0}
+/* Sprint 8 · Hazinem */
+.hazine{background:var(--card,#fff);border-radius:22px;padding:12px 14px;margin:0 0 12px;box-shadow:0 4px 0 var(--line)}
+.hz-h{margin:0 0 8px;font-size:20px}.hz-h small{font-size:13px;opacity:.75;margin-left:6px}
+.hz-l{display:grid;gap:6px}
+.hz-r{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:14px;background:#FFF8E1}
+.hz-t{flex:1;display:flex;flex-direction:column;font-weight:700}.hz-t small{font-weight:400;font-size:12px;opacity:.75}
+.hz-ics{font-size:22px;letter-spacing:2px}.hz-n{font-size:20px;min-width:2ch;text-align:right}
+html.quiet .hz-t{display:none}html.quiet .hz-r{justify-content:center;min-height:56px}html.quiet .hz-ics{font-size:28px}
+/* Sprint 8 · ayarlar katlanır */
+#settings h2.sg-tg{cursor:pointer;display:flex;align-items:center;gap:8px;min-height:48px;user-select:none}
+#settings h2.sg-tg::after{content:'▾';margin-left:auto;font-size:20px;transition:transform .2s}
+#settings h2.sg-tg[aria-expanded="false"]::after{transform:rotate(-90deg)}
+#settings .sg-body.kapali{display:none}
+.ky-tales{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;max-height:180px;overflow:auto}.ky-tales .on{background:#3fa796;color:#fff}
+/* Sprint 8 · Haftalık Mektup */
+.mektup{display:none;position:fixed;inset:0;z-index:68;background:rgba(21,26,61,.55);padding:16px;overflow:auto}
+.mektup.on{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.mk-paper{width:min(560px,100%);background:#FFFBEF;border-radius:24px;padding:18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.25);border:3px dashed #E8B44A;color:#1d2a6b}
+.mk-from{margin:0;font-size:14px;color:#5b3a00;font-weight:700}.mk-paper h2{margin:4px 0 10px}
+.mk-l{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px}.mk-l li{display:flex;align-items:center;gap:8px;font-size:18px}.mk-l li span{font-size:24px}
+.mk-w{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0}
+.mk-wi{width:110px;min-height:110px;border:0;border-radius:20px;background:#fff;box-shadow:0 3px 0 rgba(30,40,80,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:#1d2a6b;font:inherit}
+.mk-wi>span{width:64px;height:64px;display:block}.mk-wi svg{width:100%;height:100%}
+.mk-end{margin:8px 0 0;font-weight:700}.mk-end span{display:block;font-weight:400;font-size:14px}
+.mk-ok{min-height:72px}html.quiet .mk-ok{min-height:96px;min-width:96px}
+#pMektup .mk-paper{box-shadow:none;width:100%}
