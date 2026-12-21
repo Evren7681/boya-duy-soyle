@@ -161,5 +161,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-21)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.77`; `main`'de `.78` hazır (Sprint 9: Masallar raf çipleri, Hazinem sayaçsız, Deneme haftası + `docs/DENEME-AILELERI.md`, Rehberin Rüyası, Aile Telsizi), canlıya alınmak için kullanıcı onayı bekliyor. Gizlilik metnindeki yer tutucular kullanıcıdan bekleniyor.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.78` (Sprint 9: Masallar raf çipleri, Hazinem sayaçsız, Deneme haftası + `docs/DENEME-AILELERI.md`, Rehberin Rüyası, Aile Telsizi), `main` ile aynı. Gizlilik metnindeki yer tutucular kullanıcıdan bekleniyor.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

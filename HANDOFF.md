@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-21.77` (Sprint 8: Hazinem, ayarlar katlanır, Aile Masal Sesi, Haftalık Mektup, mağaza öncesi kontrol); 2026-12-21'de yayınlandı, 48 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-21.78` (Sprint 9: "Gerçek ailelere hazır") |
+| **Canlıda** | `2026-12-21.78` (Sprint 9: Masallar raf çipleri, Hazinem sayaçsız, Deneme haftası, Rehberin Rüyası, Aile Telsizi); 2026-12-21'de yayınlandı, 48 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
 | **`main` üzerinde** | `.78` (97 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
