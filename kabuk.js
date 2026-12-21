@@ -38,7 +38,11 @@ const KABUK_SES=[
   ['Dear friend! Here is your week!','Sevgili dostum! İşte senin haftan!'],
   // Rehberin Rüyası + Aile Telsizi
   ['I dreamed about you last night!','Dün gece rüyamda seni gördüm!'],['In my dream, there were these things.','Rüyamda bunlar vardı.'],['What a lovely dream!','Ne güzel bir rüyaydı!'],
-  ['You have a message!','Sana bir mesaj var!'],['These are your words this week.','Bu hafta öğrendiğin kelimeler bunlar.'],['See you next week!','Haftaya görüşürüz!'],['This is the moon.',''],['This is the cat.',''],['This is the owl.',''],['This is the dog.','']];
+  ['You have a message!','Sana bir mesaj var!'],
+  // Uyuyan Teraryum + Hediye Cizim
+  ['Shh! Your friends are sleeping.','Şşş! Dostların uyuyor.'],['Good night!','İyi geceler!'],['Good morning, friends! Wake up!','Günaydın dostlar! Uyanın!'],
+  ['Which picture is your gift?','Hangi resmini hediye edeceksin?'],['Who is it for?','Kime vereceksin?'],['You made a gift! That is so kind!','Bir hediye hazırladın! Ne kadar naziksin!'],
+  ['You have a gift!','Sana bir hediye var!'],['Thank you!','Teşekkür ederim!'],['These are your words this week.','Bu hafta öğrendiğin kelimeler bunlar.'],['See you next week!','Haftaya görüşürüz!'],['This is the moon.',''],['This is the cat.',''],['This is the owl.',''],['This is the dog.','']];
 const L=(en,tr)=>[en,tr];
 
 // ---- saat ve atmosfer ----
@@ -131,7 +135,7 @@ function renderHub(){const H=HH42(),S=SP40(),p0=P();if(!H||!p0)return;A.applyAge
     const tr=n?(y?`<span class="hub-trail" aria-hidden="true">${'★'.repeat(Math.min(3,n))}</span>`:`<span class="hub-trail">${n} ${NOUN[x.routeHint]||''}</span>`):'';
     return `<button class="hub-pt${on?' hub-next':''}" data-portal="${x.id}" data-route="${x.routeHint}" style="--ac:${x.accent};--sf:${x.surface}" aria-label="${esc(x.tr)}"><span class="hub-pt-i" aria-hidden="true">${jbClean(H.renderHomePortalSvg(x.id,'p'+x.id))}</span><b>${esc(x.tr)}</b>${y?'':`<small>${esc(x.subtitleTr)}</small>`}${tr}${on?wait:''}</button>`}).join('');
   $('hubWidgets').innerHTML=`<button class="hub-w" id="hubMood" aria-label="Duygu Pusulası">${jbClean(H.renderHomeWidgetSvg('home_mood_compass_widget','hm'))}<b>Bugün nasılsın?</b></button><button class="hub-w${eve?' hub-glow':''}" id="hubMoon" aria-label="${eve?'Uyku zamanı':'Akşam sakin modu'}">${jbClean(H.renderHomeWidgetSvg('home_bedtime_moon_dock','hn'))}<b>${eve?'Uyku zamanı':'Sakin mod'}</b></button>`;
-  try{ustaRender()}catch(e){}try{telsizBtn()}catch(e){}
+  try{ustaRender()}catch(e){}try{telsizBtn()}catch(e){}try{hdBtn()}catch(e){}
   renderHub.nx=nx}
 RENDER.hub=()=>{renderHub();const g=G();if(renderHub.said!==dk()){renderHub.said=dk();setTimeout(()=>{if(A.scr!=='hub')return;if(hsActive())sayG(HS_WHERE[HS.o]);else sayG(HELLO_PLAY[g])},500)}};
 // akşam akışı: bugünün kelimeleri → rehberi uyut → dostlara iyi geceler → (ebeveyn) Akşam Sofrası Kartı; hepsi kapanış ekranında (#stop)
@@ -200,7 +204,7 @@ function hazineRender(){const box=$('album'),wrap=$('stkWrap'),p=P();if(!box||!w
   const L2=p.ustaStamp||[];
   h.innerHTML=`<h3 class="hz-h"><span aria-hidden="true">💎</span> Hazinem <small lang="en">My treasures</small></h3>
     ${rows?`<div class="hz-l" role="list">${rows}</div>`:`<p class="small hz-empty">Oynadıkça hazinen burada büyür.</p>`}
-    ${L2.length?`<div id="ustaRow" class="usta-row" aria-label="Usta damgaları">${L2.slice(-8).map(x=>{const q=USTA.find(u=>u.id===x.id)||{ic:'🏅',t:'Usta'};return `<span class="usta-dm"><span aria-hidden="true">${q.ic}</span>${esc(q.t)}</span>`}).join('')}</div>`:''}`}
+    ${L2.length?`<div id="ustaRow" class="usta-row" aria-label="Usta damgaları">${L2.slice(-8).map(x=>{const q=USTA.find(u=>u.id===x.id)||{ic:'🏅',t:'Usta'};return `<span class="usta-dm"><span aria-hidden="true">${q.ic}</span>${esc(q.t)}</span>`}).join('')}</div>`:''}`;try{hdSec(h)}catch(e){}}
 A.hooks.show.push(id=>{if(id==='album')hazineRender()});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#albTop [data-at]'))setTimeout(()=>{try{hazineRender()}catch(x){}},0)});
 // sekme adı: Çıkartmalarım → Hazinem (çıkartma panosu Hazinem'in içinde)
@@ -345,6 +349,65 @@ function navSync(){const n=$('navBar');if(!n)return;const s=A.scr,on=!!(P()&&HH4
   n.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;SFX.tap();if(b.dataset.nav===A.scr&&A.scr!=='hub')return;A.show(b.dataset.nav==='hub'?A.homeScr():b.dataset.nav)})}}
 A.hooks.show.push(()=>navSync());
 
-window.BDS_KABUK={ruyaShow,ruyaData,telsizBtn,mektupShow,mektupData,weekKey,hazineRender,renderHub,hubNext,hsStart,hsActive,isEve,atmNow,get HS(){return HS},KABUK_SES,ustaCur,fenerStart,fenerEnd,get FN(){return FN},postMake};
+// ---------------- Sprint 10 · A) Uyuyan Teraryum: akşam ritüeli yapıldıysa teraryumdaki eserler uyur (💤, ateşböcekleri); ertesi sabah esneyerek uyanır ----------------
+const terUyku=()=>{const p=P();return !!(p&&p.ritD===dk())};
+const terUyan=()=>{const p=P();return !!(p&&p.ritD===dOff(1)&&p.terWakeD!==dk())};
+function terraNight(){const box=$('vTerra');if(!box||A.scr!=='terra')return;const sv=box.querySelector('svg');if(!sv)return;box.classList.remove('ter-uyku','ter-uyan');
+  const vb=sv.viewBox&&sv.viewBox.baseVal,W=vb&&vb.width||800,H=vb&&vb.height||500,Ly=sv.querySelector('#terrarium-creatures-layer'),ML=A.mlLoad();
+  if(terUyku()){box.classList.add('ter-uyku');
+    if(Ly&&!sv.querySelector('.ter-gece'))Ly.insertAdjacentHTML('beforebegin',`<rect class="ter-gece" x="${vb?vb.x:0}" y="${vb?vb.y:0}" width="${W}" height="${H}" fill="#1a1f5e" opacity=".42" pointer-events="none"/>`+
+      [0,1,2,3,4,5,6].map(i=>`<circle class="ter-ff" cx="${((vb?vb.x:0)+W*(.08+i*.13)).toFixed(0)}" cy="${((vb?vb.y:0)+H*(.18+(i*37%5)*.11)).toFixed(0)}" r="5" fill="#fff59d" style="animation-delay:${(i*.37).toFixed(2)}s" pointer-events="none"/>`).join(''));
+    sv.querySelectorAll('.ter-cr').forEach(g=>{if(g.querySelector('.ter-z'))return;const im=g.querySelector('image');if(!im)return;const x=+im.getAttribute('x')+(+im.getAttribute('width'))*.72,y=+im.getAttribute('y')+(+im.getAttribute('height'))*.22;
+      g.insertAdjacentHTML('beforeend',`<text class="ter-z" x="${x.toFixed(0)}" y="${y.toFixed(0)}" font-size="34" aria-hidden="true">💤</text>`)});
+    if(ML.length){sayG(L('Shh! Your friends are sleeping.','Şşş! Dostların uyuyor.'));const c=ML[0];setTimeout(()=>{if(A.scr==='terra'&&box.classList.contains('ter-uyku'))A.say('Good night, '+c.wordEn+'!')},2600)}return}
+  if(terUyan()&&ML.length){const p=P();p.terWakeD=dk();A.save();box.classList.add('ter-uyan');sayG(L('Good morning, friends! Wake up!','Günaydın dostlar! Uyanın!'));setTimeout(()=>box.classList.remove('ter-uyan'),2600)}}
+A.hooks.show.push(id=>{if(id==='terra')setTimeout(()=>{try{terraNight()}catch(e){}},150)});
+// uyurken esere dokununca övgü yerine fısıltıyla "iyi geceler" (app.js'in tıklama işleyicisinden önce yakalanır)
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('#vTerra.ter-uyku .ter-cr');if(!g)return;e.stopPropagation();e.preventDefault();SFX.tap();
+  const c=A.mlLoad().find(x=>x.id===g.dataset.ml);sayG(L('Good night!','İyi geceler!'));if(c)setTimeout(()=>A.say('Good night, '+c.wordEn+'!'),900);
+  const im=g.querySelector('image');if(im){im.classList.remove('ter-kip');void im.getBoundingClientRect();im.classList.add('ter-kip')}},true);
+
+// ---------------- Sprint 10 · B) Hediye Çizim: çocuk bir resmini kardeşine (aynı cihazdaki başka profil) ya da ailesine hediye eder; her şey cihazda ----------------
+const HD_K='bds_hediye';const hdL=()=>{try{return JSON.parse(localStorage.getItem(HD_K)||'[]')}catch(e){return []}};const hdS=l=>{try{localStorage.setItem(HD_K,JSON.stringify(l.slice(-30)))}catch(e){}};
+const hdNew=()=>hdL().filter(g=>g.to===A.pid&&!g.op);
+function hdOv(){let o=$('hediye');if(!o){document.body.insertAdjacentHTML('beforeend','<div id="hediye" class="ruya hd-ov" role="dialog" aria-modal="true" aria-label="Hediye"></div>');o=$('hediye')}return o}
+function hdClose(){const o=$('hediye');if(o){o.classList.remove('on');o.innerHTML=''}HD=null}
+let HD=null;
+async function hdStart(){const arts=(A.gnL()||[]).slice(0,6);if(!arts.length)return;HD={arts};const o=hdOv();
+  o.innerHTML=`<div class="hd-box"><h3 class="hd-h"><span aria-hidden="true">🎁</span> <span>Hediye et</span></h3><div class="hd-grid">${arts.map((x,i)=>`<button class="hd-art" data-hda="${i}" aria-label="Resim ${i+1}"><img alt=""></button>`).join('')}</div>
+    <button class="btn hd-x" id="hdX" aria-label="Vazgeç">${A.qBtn('✖️','Vazgeç')}</button></div>`;o.classList.add('on');
+  arts.forEach((x,i)=>A.gnImg(x).then(u=>{const im=o.querySelector(`[data-hda="${i}"] img`);if(im&&u)im.src=u}));sayG(L('Which picture is your gift?','Hangi resmini hediye edeceksin?'))}
+function hdWho(i){if(!HD)return;HD.i=i;const o=hdOv(),me=A.pid,sib=(A.profiles||[]).filter(x=>x.id!==me).slice(0,3);
+  o.querySelector('.hd-box').innerHTML=`<h3 class="hd-h"><span aria-hidden="true">🎁</span> <span>Kime?</span></h3><div class="hd-grid hd-who">${sib.map(x=>`<button class="hd-to" data-hdt="${esc(x.id)}" aria-label="${esc(x.name||'Kardeşim')}">${A.avHtml(x.av)}<b>${esc(x.name||'Kardeşim')}</b></button>`).join('')}
+    <button class="hd-to" data-hdt="aile" aria-label="Ailem"><span class="hd-em" aria-hidden="true">👨‍👩‍👧</span><b>Ailem</b></button></div><button class="btn hd-x" id="hdX" aria-label="Vazgeç">${A.qBtn('✖️','Vazgeç')}</button>`;
+  sayG(L('Who is it for?','Kime vereceksin?'))}
+async function hdSend(to){if(!HD||HD.i==null)return;const x=HD.arts[HD.i];let img=null;try{img=await A.gnImg(x)}catch(e){}if(!img){hdClose();return}
+  const id='hd'+Date.now(),me=(A.profiles||[]).find(p=>p.id===A.pid)||{};try{await A.DB.put('hd|'+id,img)}catch(e){hdClose();return}
+  const l=hdL();l.push({id,from:A.pid,fromName:me.name||'',fromAv:me.av||'',to,t:Date.now()});hdS(l);SFX.ok();
+  const o=hdOv();o.querySelector('.hd-box').innerHTML=`<div class="hd-done"><span class="hd-big" aria-hidden="true">🎁💖</span><img src="${img}" alt="Hediye ettiğin resim"></div>`;
+  sayG(L('You made a gift! That is so kind!','Bir hediye hazırladın! Ne kadar naziksin!'));setTimeout(hdClose,2600)}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+  if(t.closest('#hdGive')){SFX.tap();hdStart();return}if(t.closest('#hdX')){SFX.tap();hdClose();return}
+  const a=t.closest('[data-hda]');if(a){SFX.pop();hdWho(+a.dataset.hda);return}const w=t.closest('[data-hdt]');if(w){hdSend(w.dataset.hdt);return}});
+// alan çocuk: ana ekranda 🎁 kutu → açınca resim + kimden; "Teşekkürler" ile Hazinem'e geçer
+function hdBtn(){const hero=$('hubHero');if(!hero)return;let b=$('hdKutu');const n=hdNew().length;if(!n){if(b)b.remove();return}
+  if(!b)hero.insertAdjacentHTML('beforeend',`<button class="tel-zarf hd-kutu" id="hdKutu" aria-label="Hediye"><span aria-hidden="true">🎁</span></button>`)}
+A.hooks.show.push(id=>{if(id!=='hub')return;setTimeout(()=>{try{hdBtn();const g=hdNew()[0];if(g&&!g.said){const l=hdL(),x=l.find(z=>z.id===g.id);x.said=1;hdS(l);if(!(P().telsiz&&!P().telsiz.heard))sayG(L('You have a gift!','Sana bir hediye var!'))}}catch(e){}},450)});
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#hdKutu');if(!b)return;const g=hdNew()[0];if(!g)return;SFX.pop();let img=null;try{img=await A.DB.get('hd|'+g.id)}catch(x){}
+  const o=hdOv();o.innerHTML=`<div class="hd-box"><div class="hd-from">${g.fromAv?A.avHtml(g.fromAv):''}<b>${esc(g.fromName||'')}</b></div>${img?`<img class="hd-img" src="${img}" alt="Hediye resim">`:''}
+    <button class="btn big mk-ok" id="hdOk" data-hdg="${esc(g.id)}" aria-label="Teşekkürler">${A.qBtn('💖','Teşekkürler!')}</button></div>`;o.classList.add('on');sayG(L('You have a gift!','Sana bir hediye var!'))});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#hdOk');if(!b)return;const l=hdL(),x=l.find(z=>z.id===b.dataset.hdg);if(x){x.op=Date.now();hdS(l)}SFX.ok();sayG(L('Thank you!','Teşekkür ederim!'));hdClose();hdBtn()});
+// Hazinem: aldığım hediyeler + "Hediye et" düğmesi
+function hdSec(h){const got=hdL().filter(g=>g.to===A.pid&&g.op).slice(-6).reverse(),has=(A.gnL()||[]).length>0;if(!got.length&&!has)return;
+  h.insertAdjacentHTML('beforeend',`<div class="hd-sec" id="hdSec"><h4><span aria-hidden="true">🎁</span> Hediyeler <small lang="en">Gifts</small></h4>${got.length?`<div class="hd-got">${got.map(g=>`<figure data-hdi="${esc(g.id)}"><img alt="Hediye"><figcaption>${esc(g.fromName||'')}</figcaption></figure>`).join('')}</div>`:''}
+    ${has?`<button class="btn hd-give" id="hdGive" aria-label="Bir resmini hediye et">${A.qBtn('🎁','Bir resmini hediye et')}</button>`:''}</div>`);
+  got.forEach(g=>A.DB.get('hd|'+g.id).then(u=>{const im=h.querySelector(`[data-hdi="${g.id}"] img`);if(im&&u)im.src=u}).catch(()=>{}))}
+// ebeveyn paneli: aileye gelen hediyeler
+A.hooks.show.push(id=>{if(id!=='parent')return;const pb=$('parent');if(!pb)return;const gs=hdL().filter(g=>g.to==='aile').slice(-8).reverse();let c=$('pHediye');if(!gs.length){if(c)c.remove();return}
+  if(!c){pb.insertAdjacentHTML('beforeend','<div class="card" id="pHediye"></div>');c=$('pHediye')}
+  c.innerHTML=`<h3>🎁 Çocuğunuzdan hediye</h3><p class="small">Çocuğunuz bu resimleri size hediye etti. Hediyeler yalnız bu cihazda durur.</p><div class="hd-got">${gs.map(g=>`<figure data-hdi="${esc(g.id)}"><img alt="Hediye resim"><figcaption>${esc(g.fromName||'')} · ${new Date(g.t).toLocaleDateString('tr-TR')}</figcaption></figure>`).join('')}</div>`;
+  gs.forEach(g=>A.DB.get('hd|'+g.id).then(u=>{const im=c.querySelector(`[data-hdi="${g.id}"] img`);if(im&&u)im.src=u}).catch(()=>{}));const l=hdL();let ch=0;l.forEach(g=>{if(g.to==='aile'&&!g.op){g.op=Date.now();ch=1}});if(ch)hdS(l)});
+
+window.BDS_KABUK={terraNight,hdStart,hdL,ruyaShow,ruyaData,telsizBtn,mektupShow,mektupData,weekKey,hazineRender,renderHub,hubNext,hsStart,hsActive,isEve,atmNow,get HS(){return HS},KABUK_SES,ustaCur,fenerStart,fenerEnd,get FN(){return FN},postMake};
 navSync();if(A.scr==='welcome')try{renderSplash40()}catch(e){}if(A.scr==='hub')try{RENDER.hub()}catch(e){}if(A.scr==='stop')A.hooks.show.forEach(h=>{try{h('stop')}catch(e){}});
 })();

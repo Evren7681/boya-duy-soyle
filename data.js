@@ -266,6 +266,70 @@ TALK.push(
  {en:'Thank you, grandma!',pr:'Tenk yu, grenma!',tr:'Teşekkürler büyükanne!',when:'Büyükanne ya da dede ziyaretinde'}
 );
 MISSIONS.push({t:'Büyükanneni ya da dedeni ara, "I love you, grandma!" de!',en:'Call grandma!'});
+// ---- Sprint 10 · içerik dengesi: 4 şarkı, 4 dinleme hikâyesi, 9 konuşma kartı (yalnız metin; telefon sesiyle okunur) ----
+SONGS.push(
+ {id:'goodnight',title:'Good Night Song',tr:'İyi geceler şarkısı',pic:'moon',lines:[
+  {t:'The moon is up, up, up!',tr:'Ay yukarıda!',pic:'moon',fill:'#fdd835'},
+  {t:'The stars say: twinkle, twinkle!',tr:'Yıldızlar parıl parıl!',pic:'star',fill:'#fdd835'},
+  {t:'The owl says: hoo, good night!',tr:'Baykuş: hu, iyi geceler!',pic:'owl',fill:'#8d5a3b'},
+  {t:'Close your eyes and go to bed.',tr:'Gözlerini kapat, yatağa git.',pic:'bed',fill:'#7e57c2'},
+  {t:'Good night, good night, sleep tight!',tr:'İyi geceler, tatlı uykular!',pic:'heart',fill:'#e53935'}]},
+ {id:'weather',title:'Weather Song',tr:'Hava durumu şarkısı',pic:'cloud',lines:[
+  {t:'Sunny, sunny, hello sun!',tr:'Güneşli, merhaba güneş!',pic:'sun',fill:'#fdd835'},
+  {t:'Cloudy, cloudy, here comes a cloud!',tr:'Bulutlu, işte bir bulut!',pic:'cloud',fill:'#90a4ae'},
+  {t:'Rainy, rainy, drip, drop, drip!',tr:'Yağmurlu, damla damla!',pic:'rain',fill:'#1e88e5'},
+  {t:'Open the umbrella, one, two, three!',tr:'Şemsiyeyi aç, bir, iki, üç!',pic:'umbrella',fill:'#e53935'},
+  {t:'Look! A rainbow for you and me!',tr:'Bak! Senin ve benim için gökkuşağı!',pic:'rainbow'}]},
+ {id:'wheels',title:'Go, Go, Go!',tr:'Hadi gidelim şarkısı',pic:'bus',lines:[
+  {t:'The car goes beep, beep, beep!',tr:'Araba düt düt yapar!',pic:'car',fill:'#e53935'},
+  {t:'The bus goes round and round!',tr:'Otobüs döne döne gider!',pic:'bus',fill:'#fdd835'},
+  {t:'The train goes choo, choo, choo!',tr:'Tren çuf çuf yapar!',pic:'train',fill:'#43a047'},
+  {t:'The boat goes on the water!',tr:'Tekne suyun üstünde gider!',pic:'boat',fill:'#1e88e5'},
+  {t:'The plane goes up in the sky!',tr:'Uçak gökyüzüne çıkar!',pic:'plane',fill:'#90a4ae'}]},
+ {id:'fruits',title:'Fruit Salad',tr:'Meyve salatası şarkısı',pic:'apple',lines:[
+  {t:'An apple, red and round!',tr:'Kırmızı, yuvarlak bir elma!',pic:'apple',fill:'#e53935'},
+  {t:'A banana, long and yellow!',tr:'Uzun, sarı bir muz!',pic:'banana',fill:'#fdd835'},
+  {t:'Grapes, grapes, so many grapes!',tr:'Üzüm, ne çok üzüm!',pic:'grapes',fill:'#7e57c2'},
+  {t:'A strawberry, sweet and red!',tr:'Tatlı, kırmızı bir çilek!',pic:'strawberry',fill:'#e53935'},
+  {t:'Mix them all! Yum, yum, yum!',tr:'Hepsini karıştır! Nefis!',pic:'heart'}]}
+);
+STORIES.push(
+ {id:'rainyday',title:'A Rainy Day',tr:'Yağmurlu bir gün',cover:'umbrella',pages:[
+  {pics:['cloud'],t:'Look at the sky. A big gray cloud!',tr:'Gökyüzüne bak. Kocaman gri bir bulut!'},
+  {pics:['rain'],t:'Drip, drop! It is raining.',tr:'Damla damla! Yağmur yağıyor.'},
+  {pics:['umbrella'],t:'I open my red umbrella.',tr:'Kırmızı şemsiyemi açıyorum.'},
+  {pics:['frog'],t:'The frog jumps in the rain. Splash!',tr:'Kurbağa yağmurda zıplıyor. Şap!'},
+  {pics:['rainbow','sun'],t:'The sun is back. Hello, rainbow!',tr:'Güneş geri geldi. Merhaba gökkuşağı!'}]},
+ {id:'kite',title:'The Lost Kite',tr:'Kaybolan uçurtma',cover:'kite',pages:[
+  {pics:['kite'],t:'I have a kite. It flies up high.',tr:'Bir uçurtmam var. Yükseklere uçuyor.'},
+  {pics:['kite','tree'],t:'Oh no! The kite is in the tree.',tr:'Eyvah! Uçurtma ağaca takıldı.'},
+  {pics:['bird'],t:'A little bird comes to help.',tr:'Küçük bir kuş yardıma geliyor.'},
+  {pics:['bird','kite'],t:'Pull, pull! The kite is free!',tr:'Çek, çek! Uçurtma kurtuldu!'},
+  {pics:['heart'],t:'Thank you, little bird!',tr:'Teşekkürler küçük kuş!'}]},
+ {id:'farm',title:'At the Farm',tr:'Çiftlikte',cover:'cow',pages:[
+  {pics:['house','tree'],t:'Welcome to the farm!',tr:'Çiftliğe hoş geldin!'},
+  {pics:['cow'],t:'The cow says moo. She gives us milk.',tr:'İnek möö der. Bize süt verir.'},
+  {pics:['sheep'],t:'The sheep is soft and white.',tr:'Koyun yumuşacık ve beyaz.'},
+  {pics:['pig','horse'],t:'The pig is pink. The horse is tall.',tr:'Domuz pembe. At uzun boylu.'},
+  {pics:['chick'],t:'And the little chick says: peep, peep!',tr:'Minik civciv de cik cik der!'}]},
+ {id:'bathbed',title:'Bath and Bed',tr:'Banyo ve yatak',cover:'bed',pages:[
+  {pics:['soap'],t:'It is bath time. Bubbles, bubbles!',tr:'Banyo zamanı. Köpük köpük!'},
+  {pics:['towel'],t:'Dry, dry, with a soft towel.',tr:'Yumuşak havluyla kurulan.'},
+  {pics:['toothbrush'],t:'Brush, brush, my little teeth.',tr:'Fırçala, fırçala minik dişlerini.'},
+  {pics:['book'],t:'One more story, please!',tr:'Bir masal daha lütfen!'},
+  {pics:['bed','moon'],t:'Good night! Sweet dreams!',tr:'İyi geceler! Tatlı rüyalar!'}]}
+);
+TALK.push(
+ {en:'Please!',pr:'Pliiz!',tr:'Lütfen!',when:'Bir şey isterken'},
+ {en:'Can I have some water, please?',pr:'Ken ay hev sam votır, pliiz?',tr:'Biraz su alabilir miyim lütfen?',when:'Sofrada'},
+ {en:'Wash your hands!',pr:'Voş yor hends!',tr:'Ellerini yıka!',when:'Yemekten önce'},
+ {en:'Time to brush your teeth!',pr:'Taym tu braş yor tiiz!',tr:'Diş fırçalama zamanı!',when:'Akşam banyoda'},
+ {en:'Let\'s go outside!',pr:'Lets gou autsayd!',tr:'Hadi dışarı çıkalım!',when:'Parka giderken'},
+ {en:'Put on your shoes!',pr:'Put on yor şuuz!',tr:'Ayakkabılarını giy!',when:'Kapıdan çıkarken'},
+ {en:'Is it sunny or rainy?',pr:'İz it sanı or reyni?',tr:'Hava güneşli mi yağmurlu mu?',when:'Pencereden bakarken'},
+ {en:'I am sorry.',pr:'Ay em sori.',tr:'Özür dilerim.',when:'Kardeşiyle küsüştüğünde'},
+ {en:'Sweet dreams!',pr:'Suiit driims!',tr:'Tatlı rüyalar!',when:'Işıkları kapatırken'}
+);
 
 // ---- Ev avı görevleri ----
 const HUNT_THINGS=[{en:'a toy',tr:'bir oyuncak'},{en:'a book',tr:'bir kitap'},{en:'a spoon',tr:'bir kaşık'},{en:'a shoe',tr:'bir ayakkabı'},{en:'a cup',tr:'bir bardak'},{en:'something soft',tr:'yumuşak bir şey'},{en:'a pillow',tr:'bir yastık'},{en:'a sock',tr:'bir çorap'}];

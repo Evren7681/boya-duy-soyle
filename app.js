@@ -1530,12 +1530,12 @@ function taleRecall(t){const sc=(t.scenes||[]).filter(x=>byId(x.p));if(sc.length
 document.addEventListener('click',e=>{if(e.target.closest('#tlRecall')&&tl&&tl.t){SFX.tap();taleRecall(tl.t)}});
 
 // =============== Umi diyor ki: komutu duy, bedeninle yap (ekransız hareket) ===============
-const MOVES=[['jump','Jump!','Zıpla!','🦘','mv-jump'],['clap','Clap your hands!','Ellerini çırp!','👏','mv-shake'],['nose','Touch your nose!','Burnuna dokun!','👃','mv-pulse'],['turn','Turn around!','Kendi etrafında dön!','🔄','mv-turn'],
+const MV_GAME=[['jump','Jump!','Zıpla!','🦘','mv-jump'],['clap','Clap your hands!','Ellerini çırp!','👏','mv-shake'],['nose','Touch your nose!','Burnuna dokun!','👃','mv-pulse'],['turn','Turn around!','Kendi etrafında dön!','🔄','mv-turn'],
   ['stomp','Stomp your feet!','Ayaklarını yere vur!','🦶','mv-jump'],['wave','Wave hello!','El salla!','👋','mv-wave'],['head','Touch your head!','Başına dokun!','🙆','mv-pulse'],['sit','Sit down!','Otur!','🪑','mv-down'],
   ['stand','Stand up!','Ayağa kalk!','🧍','mv-up'],['arms','Arms up!','Kollarını kaldır!','🙌','mv-up'],['toes','Touch your toes!','Ayak parmaklarına dokun!','🦶','mv-down'],['freeze','Freeze!','Donup kal!','❄️','mv-freeze']];
 let mv=null;
 function openMove(){stopSpeech();mv={i:0,n:age()<=4?6:8,list:[],tok:(mv&&mv.tok||0)+1};const tricky=age()>=5;
-  const pool=shuf(MOVES);for(let i=0;i<mv.n;i++)mv.list.push({m:pool[i%pool.length],says:!tricky||i<2||Math.random()>.3});show('move');
+  const pool=shuf(MV_GAME);for(let i=0;i<mv.n;i++)mv.list.push({m:pool[i%pool.length],says:!tricky||i<2||Math.random()>.3});show('move');
   const av=$('mvAv');av.innerHTML='';budAv(av);$('mvGo').hidden=false;$('mvCard').hidden=true;$('mvRule').textContent=tricky?'"Umi says" derse yap! Demezse kıpırdama!':'Umi ne derse yap!';
   setTimeout(()=>guide(tricky?'Umi says... Listen carefully!':'Do what Umi says!',tricky?'Umi "Umi says" derse yap, demezse kıpırdama!':'Umi ne derse bedeninle yap!'),300)}
 function moveStep(){if(!mv||scr!=='move')return;const tok=mv.tok;if(mv.i>=mv.list.length){const first=!(P.mvd===dk());P.mvd=dk();if(first)giveStar();save();SFX.win();$('mvCard').hidden=false;$('mvIc').textContent='⭐';$('mvEn').textContent='Great moving!';$('mvTr').textContent='Harika hareket ettin!'+(first?' +1 yıldız':'');$('mvAv').className='mv-av mv-jump';$('mvGo').hidden=false;$('mvGo').textContent='Bir daha ▸';guide('Great moving!','Harika hareket ettin!');mv.i=0;mv.list=shuf(mv.list);return}
@@ -5949,5 +5949,5 @@ window.BDS_APP={get P(){return P},get scr(){return scr},get profiles(){return pr
   MSC,GUIDE_M,guideId,guideName,guideBtn,byId,svgOf,openWorld,overLimit,homeScr,zorLv,vKey,DB,chestN:()=>{try{return Object.keys(jrSt().ch||{}).length}catch(e){return 0}},
   vrec:{has:k=>VOXL.has(k),add:(k,meta,blob)=>DB.put('vr|'+k,blob).then(()=>{VOXL.add(k);const u=voxUrl.get(k);if(u){URL.revokeObjectURL(u);voxUrl.delete(k)}const m=JSON.parse(localStorage.getItem('bds_vrec')||'{}');m[k]=meta;localStorage.setItem('bds_vrec',JSON.stringify(m))}),
     del:k=>DB.del('vr|'+k).then(()=>{VOXL.delete(k);voxUrl.delete(k);const m=JSON.parse(localStorage.getItem('bds_vrec')||'{}');delete m[k];localStorage.setItem('bds_vrec',JSON.stringify(m))}),
-    all:()=>JSON.parse(localStorage.getItem('bds_vrec')||'{}'),get:k=>DB.get('vr|'+k)},paintWith,defaultFill,halfList,loopDue,ritWords,todayWords,heard,jbCharHtml,FR_NAME,mo14};
+    all:()=>JSON.parse(localStorage.getItem('bds_vrec')||'{}'),get:k=>DB.get('vr|'+k)},paintWith,defaultFill,halfList,loopDue,ritWords,todayWords,heard,jbCharHtml,FR_NAME,mo14,mlLoad,gnL:()=>gnL(),gnImg,get pid(){return pid}};
 }

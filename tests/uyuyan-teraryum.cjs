@@ -1,0 +1,24 @@
+// Sprint 10 · Uyuyan Teraryum: akşam ritüeli yapıldıysa teraryumdaki eserler uyur (💤, gece örtüsü, ateşböcekleri), dokununca "Good night";
+// ertesi sabah bir kez esneyerek uyanır ("Good morning, friends!"); ritüel yoksa ikisi de olmaz.
+const {chromium}=require('playwright');const srv=require('./serve.cjs');const open=require('./s5-ortak.cjs'),{said,clr}=open;
+(async()=>{const errs=[];const fail=m=>errs.push(m);const U=await srv.start();const b=await chromium.launch();const P=(p,f,a)=>p.evaluate(f,a);const W=(p,ms)=>p.waitForTimeout(ms);
+  const SV='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><circle cx="200" cy="200" r="150" fill="orange"/></svg>');
+  const seed=(p,rit)=>P(p,([sv,rit])=>{const n=Date.now();window.BDS_MAGIC_LOOP.savePaintedCreation(window.BDS_APP.pid,{id:'pc_fish',wordEn:'fish',wordTr:'balık',svgDataUrl:sv,createdAt:n,animType:'swim',pivotX:200,pivotY:340});
+    const d=new Date();if(rit==='dun')d.setDate(d.getDate()-1);const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(rit)__t.P.ritD=k;__t.save()},[SV,rit]);
+  const terra=async p=>{await P(p,()=>__t.show('hub'));await P(p,()=>__t.show('terra'));await W(p,700)};
+  let p=await open({b,U,errs,age:5,noHide:true,time:new Date(2026,11,22,19,40),tag:'akşam'});await seed(p,'bugun');await clr(p);await terra(p);
+  if(!(await p.$('#vTerra.ter-uyku')))fail('ritüelden sonra teraryum uyumadı');
+  if(await p.locator('#vTerra .ter-z').count()<1)fail('💤 yok');if(await p.locator('#vTerra .ter-ff').count()<3)fail('ateşböceği yok');
+  await W(p,2800);const s1=await said(p);if(!/Shh! Your friends are sleeping\./.test(s1))fail('uyku cümlesi yok: '+s1);if(!/Good night, fish!/.test(s1))fail('esere iyi geceler yok');
+  await clr(p);await P(p,()=>document.querySelector('#vTerra .ter-cr').dispatchEvent(new MouseEvent('click',{bubbles:true})));await W(p,1300);
+  const s2=await said(p);if(!/Good night/.test(s2))fail('uyurken dokununca iyi geceler yok: '+s2);if(/Look! Your|Bak! Senin/.test(s2))fail('uyurken övgü söylendi');
+  await p.close();
+  p=await open({b,U,errs,age:4,noHide:true,time:new Date(2026,11,23,8,40),tag:'sabah'});await seed(p,'dun');await clr(p);await terra(p);
+  if(!(await p.$('#vTerra.ter-uyan')))fail('sabah uyanma yok');if(await p.$('#vTerra.ter-uyku'))fail('sabah hâlâ uyuyor');
+  if(!/Good morning, friends! Wake up!/.test(await said(p)))fail('günaydın cümlesi yok');
+  await clr(p);await terra(p);if(/Good morning, friends/.test(await said(p)))fail('aynı gün ikinci uyanma');
+  await p.close();
+  p=await open({b,U,errs,age:5,noHide:true,time:new Date(2026,11,22,19,40),tag:'ritüelsiz'});await seed(p,null);await clr(p);await terra(p);
+  if(await p.$('#vTerra.ter-uyku,#vTerra.ter-uyan'))fail('ritüel yokken uyku/uyanma');if(/Shh!|Good morning, friends/.test(await said(p)))fail('ritüel yokken cümle');
+  await p.close();await b.close();srv.stop();
+  if(errs.length){console.error('uyuyan-teraryum: '+errs.length+' sorun\n - '+errs.join('\n - '));process.exit(1)}console.log('uyuyan-teraryum: tamam');process.exit(0)})().catch(e=>{console.error(e);process.exit(1)});

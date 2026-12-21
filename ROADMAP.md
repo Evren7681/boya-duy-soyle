@@ -25,10 +25,10 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 
 - [x] **Garaj bakım zinciri** (`.62`): köpürt → durula → kurula → tamir, her aleti İngilizce adıyla bul.
 - [x] **Terzi & Kuaför bakım zinciri** (`.66`): yıka → kurut → tara → giydir; garajdaki kalıp ortak modüle taşınır.
-- [ ] **Kelime = anahtar:** atölyelerde ve pistte engeli İngilizce kelime açar (masal kapısındaki `gatePlan` deseni yaygınlaşır).
+- [x] **Kelime = anahtar** (pistte `.55`'ten beri; atölyelere yaygınlaştırma açık): atölyelerde ve pistte engeli İngilizce kelime açar (masal kapısındaki `gatePlan` deseni yaygınlaşır).
 - [x] **Yaşa göre otomatik zorluk** (`.74`: Kuaför, Garaj, Pist; oyunlarda `.48`'den beri): seçenek sayısı, kelime kalıbı uzunluğu, ipucu sıklığı çocuğun başarısına göre sessizce ayarlanır.
 - [ ] **Pist:** garajda yapılan araç pistte koşar; engelleri kelimeyle açar; kaybetmek yok, varış her zaman kutlanır.
-- [ ] **İçerik dengesi:** şarkı (5), dinleme hikâyesi (6), konuşma kartı (11) sayıları artar: metin + `say()`, yeni ses dosyası yok.
+- [x] **İçerik dengesi** (`.79`: 9 / 10 / 20): şarkı, dinleme hikâyesi, konuşma kartı sayıları artar: metin + `say()`, yeni ses dosyası yok.
 - [~] **5–7 yaş meydan okuması:** `.74` Usta Görevleri (3 görev). Sırada: "Usta görevleri" (çok adımlı tasarım, kendi masalını dallandırma), bebeksi hissi azaltan görünüm.
 
 ## Faz 3: Hikâye ve ebeveyn deneyimi, sonra mağaza
@@ -50,6 +50,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - 2026-12-17: kalıcı hafıza (CLAUDE.md, HANDOFF.md, ROADMAP.md).
 - `.77`: Sprint 8: Hazinem (ödüller tek yerde), ayarlar katlanır, Aile Masal Sesi, İkizlerin Haftalık Mektubu, mağaza öncesi taslak + test.
 - `.78`: Sprint 9: Masallar raf çipleri, Hazinem sayaçsız, Deneme haftası + `docs/DENEME-AILELERI.md`, Rehberin Rüyası, Aile Telsizi.
+- `.79`: Sprint 10: içerik dengesi (9 şarkı, 10 hikâye, 20 konuşma kartı), hareketli şarkı yazı hatası, Uyuyan Teraryum, Hediye Çizim, bölmeye hazırlık testi.
 - `.76`: Duygular ekranında tek seçici (Duygu Pusulası) + "Şimdi nasılsın?" döngüsü pusulada.
 - `.75`: Sprint 7 sadeleştirme: tek ev düğmesi, 3–4 yaş temizliği (taşma, kilit, ebeveyn düğmeleri, yazı), Oyunlar tek sıra raflar, resimli çıkartma rozeti, Kayıt Stüdyosu (aile sesi + zip + ffmpeg içe aktarma), Aile Deneme Kartı.
 - `.74`: Sprint 6: uyarlanır zorluk (Kuaför/Garaj/Pist), Usta Görevleri (5–7), Fener Avı (next to/on/in front of), Aile Kartpostalı, balon ipucu hatası kökten, teraryum.js.
@@ -70,6 +71,6 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - ~~Eserin Yolculuğu~~ (`.62`'de yapıldı: duvarda 🏁 🌿 📖 izleri). Sonraki adım: izlere dokununca o yere gitmek.
 - ~~Gölge Parmak~~ (`.62`'de yapıldı). Sonraki adım: harita, terzi ve masal ekranlarına hedef eklemek.
 - Aile anlat-çiz için iki kişilik "sıra sende" geçişi; ebeveyn telefonunu ikinci tuval yapma.
-- Kardeş profili arası "hediye çizim" gönderme (cihaz içi).
+- ~~Kardeş profili arası "hediye çizim" gönderme~~ (`.79`'da yapıldı).
 - Mevsim ve bayramlara göre haritada sakin süslemeler (geri sayım olmadan).
-- Teraryumda çocuğun boyadığı canlıların gece uyuması (akşam ritüeline bağlanır).
+- ~~Teraryumda canlıların gece uyuması~~ (`.79`'da yapıldı: Uyuyan Teraryum).

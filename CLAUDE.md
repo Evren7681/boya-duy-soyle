@@ -35,6 +35,7 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 - Testler iç fonksiyonlara `app.js`'in son `}` işaretini `;window.__t={...}}` ile değiştirerek erişir
   (`p.route('**/app.js', ...)`); testlerde `serviceWorkers:'block'` kullan.
 - Global `.win{display:none}` kuralı var: bu sınıf adını kullanma.
+- app.js'in üst düzey adları diğer betiklerin (data*.js vb.) adlarıyla çakışmamalı: `tests/blok-acik.cjs` dış blok kaldırılmış hâlini dener.
 - `paket.js`, `studio/`, `studio-manifest.js`, `android/app/src/main/assets/public/` üretilen dosyalardır, elle değiştirme
   (`node tools/paket-cevir.mjs`, `npm run studio`, `npx cap sync android`).
 - Kelime defteri: `heard(en,tr,src,alt)` duyulan, `said(id,st)` söylenen kelimeyi işler; öncelik `WordLoop` (48 saat).
@@ -44,7 +45,7 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 | Komut | Ne | Süre |
 |---|---|---|
 | `npm run test:hizli` | 7 hızlı test, sık kullanım | ~1 dk |
-| `npm run test:paralel` | tam takım (97 test), 4 iş | ~10 dk |
+| `npm run test:paralel` | tam takım (101 test), 4 iş | ~10 dk |
 | `npm test` | tam takım, sıralı | ~13 dk |
 | `node tests/birim.cjs` | saf modüller, tarayıcısız | ~1 sn |
 | `npm run -s build && npm run -s test:dist && npm run -s test:server` | dağıtım paketi + hesap sunucusu | |
@@ -161,5 +162,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-21)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.78` (Sprint 9: Masallar raf çipleri, Hazinem sayaçsız, Deneme haftası + `docs/DENEME-AILELERI.md`, Rehberin Rüyası, Aile Telsizi), `main` ile aynı. Gizlilik metnindeki yer tutucular kullanıcıdan bekleniyor.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.78`; `main`'de `.79` hazır (Sprint 10: içerik dengesi, hareketli şarkı yazı hatası, Uyuyan Teraryum, Hediye Çizim, bölmeye hazırlık testi `blok-acik`), canlıya alınmak için kullanıcı onayı bekliyor. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

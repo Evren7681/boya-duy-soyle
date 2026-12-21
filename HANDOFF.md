@@ -7,12 +7,26 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-21.78` (Sprint 9: Masallar raf çipleri, Hazinem sayaçsız, Deneme haftası, Rehberin Rüyası, Aile Telsizi); 2026-12-21'de yayınlandı, 48 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.78` (97 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-21.79` (Sprint 10: "Oyun derinliği") |
+| **`main` üzerinde** | `.79` (101 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.79` Sprint 10: "Oyun derinliği"** (mağaza, ses kaydı ve uygunluk işleri kullanıcı kararıyla en sona)
+   - **Plandaki 1 ve 2 zaten vardı (dürüst not):** pistte engeller kelimeyle açılıyor (`gatePlan`, 3–4 yaşta 2 seçenek, 5–7 yaşta "a red car" kalıbı, zorluk ayarlı);
+     etkileşimli masallarda 5–7 yaşta seçim (`ptChoices`) ve çocuğun boyadığı eser masal kahramanı (`heroCreation`). Bu turda bunlara ek iş yapılmadı.
+   - **İçerik dengesi:** şarkı 5 → 9 (İyi geceler, Hava durumu, Hadi gidelim, Meyve salatası), dinleme hikâyesi 6 → 10 (Yağmurlu gün, Kaybolan uçurtma,
+     Çiftlikte, Banyo ve yatak), konuşma kartı 11 → 20. Yalnız metin; telefonun sesiyle okunur.
+   - **Hata düzeltmesi:** hareketli şarkılarda hareket yazısı "Sen de: undefined" çıkıyordu (app.js'teki `MOVES` dizisi data4.js'teki `MOVES` sözlüğünü gölgeliyordu);
+     app.js'teki ad `MV_GAME` oldu.
+   - **Uyuyan Teraryum (öneri A):** akşam "Umi'yi Uyut" yapıldıysa teraryum gece örtüsü, ateşböcekleri ve 💤 ile uyur; "Shh! Your friends are sleeping." +
+     "Good night, fish!"; uyurken esere dokununca övgü yerine "Good night!". Ertesi sabah bir kez esneyerek uyanırlar ("Good morning, friends! Wake up!").
+   - **Hediye Çizim (öneri B):** Hazinem → "🎁 Bir resmini hediye et" → resim seç → kardeş (aynı cihazdaki profil) ya da "Ailem". Kardeşin ana ekranında 🎁 kutu,
+     açınca resim + kimden + "Teşekkürler!"; Hazinem'de "Hediyeler". Aileye gidenler ebeveyn panelinde "🎁 Çocuğunuzdan hediye". Resimler IndexedDB'de (`hd|…`), liste `bds_hediye`.
+   - **Kod bölme denemesi:** app.js'in dış bloğu kaldırıldığında tek engel yukarıdaki `MOVES` çakışmasıydı; düzeltmeden sonra 12 ekran hatasız açılıyor.
+     Asıl bölme yapılmadı (testlerin `}` değiştirme kalıbı 90+ dosyada değişmeli); yolu açık tutmak için `tests/blok-acik.cjs` eklendi.
+   - Yeni testler: `icerik-denge`, `uyuyan-teraryum`, `hediye-cizim`, `blok-acik` → 101 test.
 1. **`.78` Sprint 9: "Gerçek ailelere hazır"**
    - **Masallar sade:** 5–7 yaşta en üstte raf çipleri (`#taRafs`, yapışkan): dokununca o rafa kayar; kartlar biraz küçüldü (ekran ~%14 kısaldı).
      Raflar gizlenmedi (16 test raf içindeki masallara dokunuyor). 3–4 yaşta çip yok.
@@ -49,20 +63,6 @@
    - Nefes balonu ya da gökkuşağı bitince "Şimdi nasılsın? Pusulaya dokun." (`ecAfter`); sonraki seçim önce → sonra kaydı (`P.feelLoop`):
      iyi hissediyorsa "Nefes iyi geldi! Önce …, şimdi …", değilse şefkatli cümle ve araç yeniden açılır.
    - `ergonomi-duygu` testinin duygu bölümü pusulaya göre yeniden yazıldı (amaç aynı).
-1. **`.75` Sprint 7: "Sadeleştir ve birleştir"** (6 gözlü tarama sonrası, yeni oyun özelliği yok)
-   - **Tek ev:** her çocuk ekranının sol üstündeki düğme artık "🏠 Ana ekran" (`data-go="home0"` → `homeScr()`); eskiden "Harita" yazıp haritaya götürüyordu.
-     Harita yalnız Kasaba kapısından (ya da ebeveyn "açılış: harita" seçtiyse) açılır.
-   - **3–4 yaş:** sayfa yana taşmıyor (`.scr{overflow-x:clip}`), haritada kilit simgesi yok (durak yalnız soluk), Boya ekranında ⚙️ / 🔒 / ★ sayacı yok
-     (ebeveyn köşesi ana ekranda), Atölye ipucu paragrafı ve Değerler açıklamaları gizli, Duygular düğmeleri 96 px, Dinle kartındaki yapışık yazı düzeldi.
-   - **5–7 yaş:** Oyunlar grupları tek sıra, yana kayan raf (ekran ~4 telefon boyundan kısaldı); uzun masal başlıkları 2 satırda kısalır.
-   - **Yeni çıkartma:** yazılı baloncuk yerine sağ üstte resimli rozet + yıldız sesi (ekran okuyucuya adı).
-   - **Kayıt Stüdyosu (öneri A, ebeveyn paneli):** `audio/manifest.json`'dan öncelik sırasıyla cümleler (rehber → övgü → uyku → oyun arkadaşı); Türkçe / İngilizce;
-     Kaydet (en çok 20 sn) → Dinle → Sil; ilerleme çubuğu. Kayıt IndexedDB'de (`vr|<anahtar>`) ve uygulama o cümleyi hemen kayıttan çalar (`VOXL`, `voxHas`).
-     "Kayıtları indir (.zip)" → `<audio_id>.<dil>.webm`; `tools/ses-ice-aktar.mjs` artık webm / m4a / ogg / wav alır ve ffmpeg ile mp3'e çevirir (sessizlik kırpılır).
-   - **Aile Deneme Kartı (öneri B, ebeveyn paneli):** son 7 günde ekranlarda geçen süre ve açılış sayısı, hiç açılmayan kapılar, son oturumun bittiği ekran; yalnız cihazda.
-   - `kayit.js` yeni modül (BDS_APP köprüsü). Yeni testler: `kayit-studyo` (sahte mikrofonla gerçek kayıt, çalma, zip, ffmpeg içe aktarma), `sadelik`.
-   - **Yapılmayanlar (bilerek):** ebeveyn ayarlarının katlanır yapılması (20+ test ayarlara doğrudan erişiyor; ayrı bir turda testlerle birlikte);
-     app.js bölme denemesi; gizlilik metnindeki `[iletişim adresi]` (adresi kullanıcı verecek).
 ## Testler (`.67`)
 
 - **Saate bağlı testler:** akşam 19:30'dan sonra (sakin saat) `duyulan`, `bobo-paket01`, `kasaba-paket` gece görünümünü gördüğü için düşer
@@ -95,6 +95,8 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
+- **Yeni (.79 sonrası):** (1) **app.js'i dosyalara bölme:** dış blok kaldırılır, testlerin `window.__t` enjeksiyonu tek bir yardımcıya (`tests/enjekte.cjs`) taşınır; sonra dünya oyunları ve paket bağlamaları ayrı dosyalara.
+  (2) Deneme ailelerinden gelen özetlere göre düzeltme sprinti. (3) En sonda: mağaza, seslendirme, gizlilik yer tutucuları.
 - **Yeni (.78 sonrası):** (1) **Gerçek deneme:** 3–5 aileye `docs/DENEME-AILELERI.md` + bağlantı; 7 gün sonra gelen özetlere göre sprint.
   (2) Gizlilik metnindeki 8 yer tutucunun doldurulması (kullanıcıdan) → `MAGAZA=1` testi yeşil. (3) app.js dış bloğunu kaldırma denemesi (bölmenin güvenli yolu).
 - **Yeni (.74 sonrası):** (1) **app.js bölme için güvenli yol:** dış `{…}` bloğu kaldırılırsa üst düzey `const`/`function`lar sıradan betikler arasında paylaşılır;

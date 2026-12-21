@@ -3423,3 +3423,29 @@ html:not(.quiet) #tales .tshelf{padding-bottom:8px}
 @keyframes telBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.tel-zarf{animation:none}}
 .dn-m button{font-size:15px}#pDeneme7 textarea{width:100%;margin:8px 0;border-radius:12px;padding:8px;font:inherit;border:2px solid #e6e8f0}
+/* Sprint 10 · Uyuyan Teraryum */
+#vTerra.ter-uyku .ter-cr image{animation:terNefes 3.4s ease-in-out infinite!important}
+@keyframes terNefes{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,.96)}}
+#vTerra .ter-z{animation:terZ 2.6s ease-in-out infinite}
+@keyframes terZ{0%,100%{opacity:.5;transform:translateY(0)}50%{opacity:1;transform:translateY(-8px)}}
+#vTerra .ter-ff{animation:terFf 2.2s ease-in-out infinite}
+@keyframes terFf{0%,100%{opacity:.15}50%{opacity:1}}
+#vTerra.ter-uyku .ter-cr image.ter-kip{animation:terKip .7s ease-in-out 1!important}
+@keyframes terKip{50%{transform:rotate(-4deg)}}
+#vTerra.ter-uyan .ter-cr image{animation:terEsne 1.2s ease-in-out 2!important}
+@keyframes terEsne{0%,100%{transform:scale(1)}40%{transform:scale(1.08,.9)}70%{transform:scale(.96,1.08)}}
+@media (prefers-reduced-motion:reduce){#vTerra .ter-z,#vTerra .ter-ff,#vTerra.ter-uyku .ter-cr image,#vTerra.ter-uyan .ter-cr image{animation:none!important}}
+/* Sprint 10 · Hediye Çizim */
+.hd-kutu{left:6%!important;top:6%!important}
+.hd-ov .hd-box{background:var(--card,#fff);border-radius:24px;padding:16px;max-width:520px;width:calc(100% - 24px);display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--ink,#1d2a6b)}
+.hd-h{margin:0;font-size:22px;display:flex;gap:8px;align-items:center}
+.hd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;width:100%}
+.hd-art,.hd-to{min-height:96px;border-radius:18px;background:#fff;border:3px solid #e3e8f5;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.hd-art img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.hd-to svg,.hd-to img{width:64px;height:64px}.hd-to b{font-size:15px}.hd-em{font-size:48px;line-height:1}
+.hd-done{display:flex;flex-direction:column;align-items:center;gap:10px}.hd-big{font-size:56px}.hd-done img,.hd-img{max-width:240px;width:70vw;border-radius:18px;border:4px solid #fff;box-shadow:0 6px 0 #e3e8f5}
+.hd-from{display:flex;align-items:center;gap:8px;font-size:18px}.hd-from svg,.hd-from img{width:56px;height:56px}
+.hd-sec{margin-top:14px}.hd-sec h4{margin:0 0 8px;display:flex;gap:6px;align-items:center}
+.hd-got{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.hd-got figure{margin:0;flex:none;width:110px;text-align:center}.hd-got img{width:110px;height:110px;object-fit:cover;border-radius:14px;background:#fff}
+.hd-got figcaption{font-size:13px}.hd-give{min-height:64px;margin-top:6px}
+html.quiet .hd-give{min-height:96px}
