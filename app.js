@@ -1625,7 +1625,7 @@ function renderParent(){
   const miss=Object.entries(P.miss).sort((a,b)=>b[1]-a[1]).slice(0,6);
   $('pMiss').innerHTML=miss.length?miss.map(([id,n])=>{const x=byId(id);return x?`<li><b>${x.en}</b> · ${x.tr} (${n})</li>`:''}).join(''):'<li>Şimdilik zorlandığı kelime yok.</li>';
   $('pAge').innerHTML=Object.keys(AGE).map(k=>`<button data-a="${k}"${+k===p.age?' class="sel"':''}>${AGE[k].label}</button>`).join('');
-  $('pGames').textContent=`${cfg().desc}. Sürpriz oyunlar: ${cfg().g.map(x=>GNAME[x]).join(', ')}.`;
+  $('pGames').textContent=`${cfg().desc}. Sürpriz oyunlar: ${cfg().g.map(x=>GNAME[x]||(GDEF[x]&&GDEF[x].tr)).filter(Boolean).join(', ')}.`;
   const recL=AGE_LIMIT[p.age];$('seg').innerHTML=[15,20,30,40,50,60].map(m=>`<button data-m="${m}"${m===P.limit?' class="sel"':''}>${m} dk${m===recL?' ✓':''}</button>`).join('')+`<span class="small" style="margin:0">✓ = yaşına önerilen</span>`;
   $('pSfx').innerHTML=`<span style="min-width:7.5em">Oyun efektleri</span><button data-s="1"${sfxOn?' class="sel"':''}>Açık</button><button data-s="0"${sfxOn?'':' class="sel"'}>Kapalı</button>`;
   $('pMic').innerHTML=`<span style="min-width:7.5em">Mikrofon</span><button data-mc="1"${micOn?' class="sel"':''}>Açık</button><button data-mc="0"${micOn?'':' class="sel"'}>Kapalı</button>`;

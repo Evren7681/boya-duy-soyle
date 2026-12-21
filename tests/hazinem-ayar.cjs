@@ -14,6 +14,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   await P(p,()=>__t.show('settings'));await W(p,300);
   const st=await P(p,()=>['child','time','sound','data'].map(k=>!document.getElementById('sg-'+k+'-b').classList.contains('kapali')));
   if(st.join()!=='true,true,false,false')fail('açık/kapalı bölümler: '+st);
+  if(/,\s*,|undefined/.test(await p.textContent('#pGames')))fail('Sürpriz oyunlar listesinde boş ad: '+await p.textContent('#pGames'));
   await p.click('#sg-sound');await W(p,150);if(await P(p,()=>document.getElementById('sg-sound-b').classList.contains('kapali')))fail('başlığa dokununca bölüm açılmadı');
   if(await p.getAttribute('#sg-sound','aria-expanded')!=='true')fail('aria-expanded güncellenmedi');
   await p.click('#sgNav [data-sg="data"]');await W(p,300);if(await P(p,()=>document.getElementById('sg-data-b').classList.contains('kapali')))fail('bölüm kısayolu bölümü açmadı');
