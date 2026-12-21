@@ -161,5 +161,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-21)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.75`; `main`'de `.76` hazır (Duygular ekranı tek seçici: Duygu Pusulası), canlıya alınma onayı bekliyor.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.76` (Duygular ekranı tek seçici: Duygu Pusulası), `main` ile aynı. Sıradaki öneriler HANDOFF.md'de.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

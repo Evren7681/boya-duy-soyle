@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-21.75` (Sprint 7: sadeleştir ve birleştir + Kayıt Stüdyosu + Aile Deneme Kartı); 2026-12-21'de yayınlandı, 48 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-21.76` (Duygular ekranı: tek seçici Duygu Pusulası) |
+| **Canlıda** | `2026-12-21.76` (Duygular ekranı tek seçici: Duygu Pusulası); 2026-12-21'de yayınlandı, 48 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
 | **`main` üzerinde** | `.76` (89 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
