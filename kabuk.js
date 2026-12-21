@@ -35,7 +35,10 @@ const KABUK_SES=[
   ['Where is the dog? It is in front of the door!','Köpek nerede? Kapının önünde!'],['Yes! The dog is in front of the door!','Evet! Köpek kapının önünde!'],
   ['Good job! Now it is time to sleep.','Aferin! Şimdi uyku zamanı.'],
   // Haftalık Mektup (pazar)
-  ['Dear friend! Here is your week!','Sevgili dostum! İşte senin haftan!'],['These are your words this week.','Bu hafta öğrendiğin kelimeler bunlar.'],['See you next week!','Haftaya görüşürüz!'],['This is the moon.',''],['This is the cat.',''],['This is the owl.',''],['This is the dog.','']];
+  ['Dear friend! Here is your week!','Sevgili dostum! İşte senin haftan!'],
+  // Rehberin Rüyası + Aile Telsizi
+  ['I dreamed about you last night!','Dün gece rüyamda seni gördüm!'],['In my dream, there were these things.','Rüyamda bunlar vardı.'],['What a lovely dream!','Ne güzel bir rüyaydı!'],
+  ['You have a message!','Sana bir mesaj var!'],['These are your words this week.','Bu hafta öğrendiğin kelimeler bunlar.'],['See you next week!','Haftaya görüşürüz!'],['This is the moon.',''],['This is the cat.',''],['This is the owl.',''],['This is the dog.','']];
 const L=(en,tr)=>[en,tr];
 
 // ---- saat ve atmosfer ----
@@ -128,7 +131,7 @@ function renderHub(){const H=HH42(),S=SP40(),p0=P();if(!H||!p0)return;A.applyAge
     const tr=n?(y?`<span class="hub-trail" aria-hidden="true">${'★'.repeat(Math.min(3,n))}</span>`:`<span class="hub-trail">${n} ${NOUN[x.routeHint]||''}</span>`):'';
     return `<button class="hub-pt${on?' hub-next':''}" data-portal="${x.id}" data-route="${x.routeHint}" style="--ac:${x.accent};--sf:${x.surface}" aria-label="${esc(x.tr)}"><span class="hub-pt-i" aria-hidden="true">${jbClean(H.renderHomePortalSvg(x.id,'p'+x.id))}</span><b>${esc(x.tr)}</b>${y?'':`<small>${esc(x.subtitleTr)}</small>`}${tr}${on?wait:''}</button>`}).join('');
   $('hubWidgets').innerHTML=`<button class="hub-w" id="hubMood" aria-label="Duygu Pusulası">${jbClean(H.renderHomeWidgetSvg('home_mood_compass_widget','hm'))}<b>Bugün nasılsın?</b></button><button class="hub-w${eve?' hub-glow':''}" id="hubMoon" aria-label="${eve?'Uyku zamanı':'Akşam sakin modu'}">${jbClean(H.renderHomeWidgetSvg('home_bedtime_moon_dock','hn'))}<b>${eve?'Uyku zamanı':'Sakin mod'}</b></button>`;
-  try{ustaRender()}catch(e){}
+  try{ustaRender()}catch(e){}try{telsizBtn()}catch(e){}
   renderHub.nx=nx}
 RENDER.hub=()=>{renderHub();const g=G();if(renderHub.said!==dk()){renderHub.said=dk();setTimeout(()=>{if(A.scr!=='hub')return;if(hsActive())sayG(HS_WHERE[HS.o]);else sayG(HELLO_PLAY[g])},500)}};
 // akşam akışı: bugünün kelimeleri → rehberi uyut → dostlara iyi geceler → (ebeveyn) Akşam Sofrası Kartı; hepsi kapanış ekranında (#stop)
@@ -296,13 +299,42 @@ function mektupShow(force){const p=P(),M=mektupData();if(!p||!M)return false;con
   if(M.words.length)setTimeout(()=>{if(!o.classList.contains('on'))return;sayG(L('These are your words this week.','Bu hafta öğrendiğin kelimeler bunlar.'));
     M.words.forEach((id,i)=>setTimeout(()=>{if(o.classList.contains('on')){const q=A.byId(id);if(q)A.say(q.en)}},2600+i*1500))},2600);
   setTimeout(()=>{if(o.classList.contains('on'))sayG(L('See you next week!','Haftaya görüşürüz!'))},6000+M.words.length*1500);return true}
-A.hooks.show.push(id=>{if(id==='hub')setTimeout(()=>{if(A.scr==='hub'&&!document.querySelector('.modal.on,#fener.on'))try{mektupShow(false)}catch(e){}},1200)});
+A.hooks.show.push(id=>{if(id==='hub')setTimeout(()=>{if(A.scr==='hub'&&!document.querySelector('.modal.on,#fener.on,#ruya.on'))try{mektupShow(false)}catch(e){}},1200)});
+// ---- Sprint 9 · Umi'nin Rüyası: dün akşam uyku ritüeli yapıldıysa bugünün ilk ana ekranında rehber rüyasını anlatır: dünkü resim + dünkü kelimeler ----
+function ruyaData(){const p=P();if(!p||p.ritD!==dOff(1)||p.ruyaD===dk())return null;const d=(p.days||{})[dOff(1)]||{},ids=[...new Set([...(d.words||[]),...(d.pics||[])])].filter(id=>A.byId(id)).slice(0,3);
+  return {ids}}
+async function ruyaShow(){const R=ruyaData();if(!R)return false;const p=P();p.ruyaD=dk();A.save();let art=null;try{art=await A.lastArt()}catch(e){}
+  let o=$('ruya');if(!o){document.body.insertAdjacentHTML('beforeend','<div id="ruya" class="ruya" role="dialog" aria-modal="true" aria-label="Rehberin rüyası"></div>');o=$('ruya')}
+  const g=A.guideId();o.innerHTML=`<div class="ry-sky"><div class="ry-k ry-k1"><span class="ry-g" aria-hidden="true">${A.avHtml(g)}</span><span class="ry-z" aria-hidden="true">💤</span></div>
+    ${art&&art.img?`<div class="ry-k ry-k2"><img src="${art.img}" alt="Dünkü resmin"></div>`:''}
+    ${R.ids.length?`<div class="ry-k ry-k3">${R.ids.map(id=>{const q=A.byId(id);return `<button class="ry-w" data-mkw="${esc(id)}" aria-label="${esc(q.en)}"><span aria-hidden="true">${A.svgOf(q)}</span><b lang="en">${esc(q.en)}</b></button>`}).join('')}</div>`:''}</div>
+    <button class="btn big mk-ok" id="ryOk" aria-label="Günaydın">${A.qBtn('☀️','Günaydın!')}</button>`;
+  mektupPaint(o);o.classList.add('on');sayG(L('I dreamed about you last night!','Dün gece rüyamda seni gördüm!'));
+  setTimeout(()=>{if(!o.classList.contains('on'))return;sayG(L('In my dream, there were these things.','Rüyamda bunlar vardı.'));R.ids.forEach((id,i)=>setTimeout(()=>{if(o.classList.contains('on')){const q=A.byId(id);if(q)A.say(q.en)}},2400+i*1400))},2600);
+  setTimeout(()=>{if(o.classList.contains('on'))sayG(L('What a lovely dream!','Ne güzel bir rüyaydı!'))},5600+R.ids.length*1400);return true}
+A.hooks.show.push(id=>{if(id==='hub')setTimeout(()=>{if(A.scr==='hub'&&!document.querySelector('.modal.on,#fener.on,#mektup.on'))try{ruyaShow()}catch(e){}},700)});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#ryOk')){SFX.tap();const o=$('ruya');if(o){o.classList.remove('on');o.innerHTML=''}}});
+// ---- Sprint 9 · Aile Telsizi: ebeveynin bıraktığı sesli mesaj ana ekranda zarf olarak bekler; dokununca çalar ----
+function telsizBtn(){const p=P(),hero=$('hubHero');if(!hero)return;let b=$('telZarf');const has=!!(p&&p.telsiz&&!p.telsiz.heard);
+  if(!has){if(b)b.remove();return}if(!b){hero.insertAdjacentHTML('beforeend',`<button class="tel-zarf" id="telZarf" aria-label="Aile mesajı"><span aria-hidden="true">💌</span></button>`)}}
+A.hooks.show.push(id=>{if(id!=='hub')return;setTimeout(()=>{try{telsizBtn();const p=P();if(p&&p.telsiz&&!p.telsiz.heard&&!p.telsiz.said){p.telsiz.said=1;A.save();sayG(L('You have a message!','Sana bir mesaj var!'))}}catch(e){}},400)});
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#telZarf');if(!b)return;SFX.pop();A.wdAnim(b,'joy_bounce',600);
+  try{const bl=await A.DB.get('tel|'+(P().telsiz.k||''));if(!bl)return;const u=URL.createObjectURL(bl),a=new Audio(u);a.onended=()=>{URL.revokeObjectURL(u);const p=P();if(p&&p.telsiz){p.telsiz.heard=Date.now();A.save()}telsizBtn()};a.play().catch(()=>{})}catch(x){}});
 document.addEventListener('click',e=>{if(!e.target.closest)return;if(e.target.closest('#mkOk')){SFX.tap();const o=$('mektup');if(o){o.classList.remove('on');o.innerHTML=''}return}
   const w=e.target.closest('[data-mkw]');if(w){const q=A.byId(w.dataset.mkw);if(q){SFX.tap();A.say(q.en)}}});
 // ebeveyn panelinde aynı mektup
 A.hooks.show.push(id=>{if(id!=='parent')return;const pb=$('parent'),M=mektupData();let c=$('pMektup');if(!pb)return;if(!M){if(c)c.remove();return}
   if(!c){const at=$('pPost')||pb.querySelector('.pd41');if(!at)return;at.insertAdjacentHTML('afterend','<div class="card" id="pMektup"></div>');c=$('pMektup')}
   c.innerHTML='<h3>Bu haftanın mektubu <small>Umi ve Babi çocuğunuza pazar günü okur</small></h3>'+mektupHtml(M,true);mektupPaint(c)});
+
+// ---- Sprint 9 · Masallar: raf kısayolları (5–7 yaş). Uzun ekranda kaybolmadan doğrudan rafa atlanır; raflar gizlenmez. ----
+function rafNav(){const all=$('taAll'),foc=$('taFocus');if(!all||!foc||A.young()){const n=$('taRafs');if(n)n.remove();return}
+  const hs=[...all.querySelectorAll('h3.tsh')].filter(h=>h.offsetParent!==null||true);if(hs.length<3)return;let n=$('taRafs');
+  if(!n){foc.insertAdjacentHTML('afterend','<nav class="chips ta-rafs" id="taRafs" aria-label="Raflar"></nav>');n=$('taRafs')}
+  n.innerHTML=hs.map((h,i)=>{h.id=h.id||'taR'+i;const c=h.cloneNode(true);c.querySelectorAll('small,[lang="en"]').forEach(x=>x.remove());const t=c.textContent.replace(/\s+/g,' ').trim();return `<button data-raf="${h.id}">${esc(t.length>26?t.slice(0,24)+'…':t)}</button>`}).join('')}
+A.hooks.show.push(id=>{if(id!=='tales')return;setTimeout(()=>{try{rafNav()}catch(e){}},50)});
+{const mo=new MutationObserver(()=>{if(A.scr==='tales')try{rafNav()}catch(e){}});['pjShelf','taleList','ptShelf'].forEach(i=>{const e=$(i);if(e)mo.observe(e,{childList:true})})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-raf]');if(!b)return;const h=$(b.dataset.raf);if(!h)return;SFX.tap();const all=$('taAll');if(all&&all.hidden){const t=$('taFocusT');if(t)t.click()}h.scrollIntoView({behavior:'smooth',block:'start'})});
 
 // ---- alt gezinme çubuğu: Keşfet · Boya · Masallar · Oyunlar · Uyku (başparmak bölgesi, sabit) ----
 const NAV=[['hub','🧭','Keşfet'],['home','🖍️','Boya'],['tales','📚','Masallar'],['games','🎮','Oyunlar'],['calm','🌙','Uyku']];
@@ -313,6 +345,6 @@ function navSync(){const n=$('navBar');if(!n)return;const s=A.scr,on=!!(P()&&HH4
   n.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;SFX.tap();if(b.dataset.nav===A.scr&&A.scr!=='hub')return;A.show(b.dataset.nav==='hub'?A.homeScr():b.dataset.nav)})}}
 A.hooks.show.push(()=>navSync());
 
-window.BDS_KABUK={mektupShow,mektupData,weekKey,hazineRender,renderHub,hubNext,hsStart,hsActive,isEve,atmNow,get HS(){return HS},KABUK_SES,ustaCur,fenerStart,fenerEnd,get FN(){return FN},postMake};
+window.BDS_KABUK={ruyaShow,ruyaData,telsizBtn,mektupShow,mektupData,weekKey,hazineRender,renderHub,hubNext,hsStart,hsActive,isEve,atmNow,get HS(){return HS},KABUK_SES,ustaCur,fenerStart,fenerEnd,get FN(){return FN},postMake};
 navSync();if(A.scr==='welcome')try{renderSplash40()}catch(e){}if(A.scr==='hub')try{RENDER.hub()}catch(e){}if(A.scr==='stop')A.hooks.show.forEach(h=>{try{h('stop')}catch(e){}});
 })();

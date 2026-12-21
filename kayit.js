@@ -106,5 +106,49 @@ A.hooks.show.push(id=>{if(id!=='parent')return;const pb=$('parent');if(!pb)retur
   c.innerHTML=cardHtml();const k=$('pKayit');if(k){const n=Object.keys(A.vrec.all()).length;const s=k.querySelector('.ky-n');if(s)s.remove();if(n)k.querySelector('h3').insertAdjacentHTML('beforeend',`<small class="ky-n"> · ${n} kayıt</small>`)}});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#pKayitGo')){SFX.tap();stOpen()}});
 
-window.BDS_KAYIT={open:stOpen,close:stClose,listFor,get ST(){return ST},zipStore,crc32,week,flush};
+// ---------------- 3) Aile Telsizi (Sprint 9): ebeveyn kısa sesli mesaj bırakır; çocuk ana ekranda 💌 zarfa dokununca dinler. Mesaj cihazda kalır. ----------------
+let TEL=null;
+async function telStart(){if(TEL)return;let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){telMsg('Mikrofon izni verilmedi ya da mikrofon yok.');return}
+  const type=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
+  let mr;try{mr=new MediaRecorder(stream,type?{mimeType:type}:undefined)}catch(e){stream.getTracks().forEach(t=>t.stop());telMsg('Bu cihaz ses kaydını desteklemiyor.');return}
+  const parts=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
+  mr.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());TEL=null;if(!parts.length){telRender();return}const p=P(),k=String(A.dk()+'|'+Date.now());
+    try{const old=p.telsiz&&p.telsiz.k;await A.DB.put('tel|'+k,new Blob(parts,{type:mr.mimeType||type||'audio/webm'}));if(old)A.DB.del('tel|'+old).catch(()=>{});p.telsiz={k,t:Date.now()};A.save();SFX.ok();telRender();telMsg('Mesaj hazır! Çocuğunuz ana ekranda 💌 zarfa dokununca dinleyecek.')}catch(e){telRender();telMsg('Mesaj saklanamadı.')}};
+  TEL={mr};mr.start();SFX.tap();telRender();telMsg('Kaydediyor… (en çok 30 sn)');TEL.to=setTimeout(()=>telStop(),30000)}
+function telStop(){if(!TEL)return;clearTimeout(TEL.to);try{TEL.mr.state!=='inactive'&&TEL.mr.stop()}catch(e){}}
+function telMsg(t){const m=$('telMsg');if(m)m.textContent=t}
+function telRender(){const c=$('pTelsiz');if(!c)return;const p=P()||{},T=p.telsiz;
+  c.innerHTML=`<h3>📻 Aile Telsizi</h3><p class="small">Çocuğunuza kısa bir sesli mesaj bırakın ("Seni seviyorum, akşam görüşürüz!"). Uygulamayı bir sonraki açışında ana ekranda 💌 zarf belirir. Mesaj bu cihazda kalır.</p>
+    <div class="tools" style="justify-content:flex-start"><button class="btn sm${TEL?' ky-rec on':''}" id="telRec">${TEL?'⏹️ Durdur':'🎙️ Mesaj kaydet'}</button>${T?`<button class="btn sm" id="telPlay">▶ Dinle</button><button class="btn sm" id="telDel">Sil</button>`:''}</div>
+    <p class="small" id="telMsg" aria-live="polite">${T?(T.heard?'Çocuğunuz mesajı dinledi ✓':'Mesaj bekliyor: çocuğunuz henüz dinlemedi.'):''}</p>`}
+document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)return;
+  if(t.closest('#telRec'))return TEL?telStop():telStart();
+  if(t.closest('#telPlay')){const p=P();try{const bl=await A.DB.get('tel|'+p.telsiz.k);if(bl){const u=URL.createObjectURL(bl),a=new Audio(u);a.onended=()=>URL.revokeObjectURL(u);a.play().catch(()=>{})}}catch(x){}return}
+  if(t.closest('#telDel')){const p=P();if(p.telsiz){A.DB.del('tel|'+p.telsiz.k).catch(()=>{});delete p.telsiz;A.save();telRender()}return}});
+
+// ---------------- 4) Deneme haftası (Sprint 9): deneme aileleri için 7 gün, günde tek dokunuşluk soru + isteğe bağlı not; "Özeti kopyala" düz metin ----------------
+const DN_M=[['😕','Pek değil'],['🙂','İyiydi'],['😍','Çok sevdi']];
+function dnRender(){const c=$('pDeneme7');if(!c)return;const p=P()||{},D=p.deneme,today=A.dk();
+  if(!D){c.innerHTML='<h3>🧪 Deneme haftası</h3><p class="small">Uygulamayı deneyen bir aileyseniz 7 gün boyunca her gün tek bir soruyu yanıtlayın; sonunda özeti kopyalayıp geliştiriciye iletin. Hiçbir şey otomatik gönderilmez.</p><div class="tools" style="justify-content:flex-start"><button class="btn sm" id="dnStart">Deneme haftasını başlat</button></div>';return}
+  const days=Object.keys(D.days||{}),t=D.days[today]||{};
+  c.innerHTML=`<h3>🧪 Deneme haftası <small>${Math.min(7,days.length)} / 7 gün</small></h3><p class="small">Bugün çocuğunuz ne kadar keyif aldı?</p>
+    <div class="seg dn-m" role="group" aria-label="Bugünün keyfi">${DN_M.map((m,i)=>`<button data-dnm="${i+1}"${t.m===i+1?' class="on" aria-pressed="true"':''}><span aria-hidden="true">${m[0]}</span> ${m[1]}</button>`).join('')}</div>
+    <textarea id="dnNot" rows="2" maxlength="300" placeholder="İsteğe bağlı kısa not: ne sevdi, nerede takıldı?">${esc(t.n||'')}</textarea>
+    <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="dnSave">Notu kaydet</button><button class="btn sm" id="dnCopy"${days.length?'':' disabled'}>📋 Özeti kopyala</button></div>
+    <textarea id="dnOut" rows="6" readonly hidden></textarea><p class="small" id="dnMsg" aria-live="polite"></p>`}
+function dnText(){const p=P()||{},D=p.deneme||{days:{}},ks=Object.keys(D.days).sort();flush();const W=week();
+  const L=[`Boya · Duy · Söyle deneme özeti (${ks[0]||'-'} → ${ks[ks.length-1]||'-'}), çocuk ${A.age()} yaş`];
+  for(const k of ks){const d=D.days[k];L.push(`${k}: ${d.m?DN_M[d.m-1][0]+' '+DN_M[d.m-1][1]:'-'}${d.n?' · '+d.n.replace(/\s+/g,' '):''}`)}
+  const top=Object.entries(W).filter(([s])=>SCR_TR[s]).sort((a,b)=>b[1][1]-a[1][1]).slice(0,5).map(([s,[n,sec]])=>`${SCR_TR[s]} ${fmt(sec)}`);
+  if(top.length)L.push('En çok vakit: '+top.join(', '));const portals={home:'Boya',tales:'Masallar',journey:'Kasaba',atelier:'Atölyeler',listen:'Müzik',calm:'Uyku'},never=Object.keys(portals).filter(s=>!W[s]).map(s=>portals[s]);
+  if(never.length)L.push('Hiç açılmayan: '+never.join(', '));return L.join('\n')}
+document.addEventListener('click',async e=>{const t=e.target;if(!t.closest||!t.closest('#pDeneme7'))return;const p=P();if(!p)return;
+  if(t.closest('#dnStart')){SFX.tap();p.deneme={start:A.dk(),days:{}};A.save();return dnRender()}
+  const m=t.closest('[data-dnm]');if(m){SFX.tap();const d=p.deneme.days[A.dk()]=p.deneme.days[A.dk()]||{};d.m=+m.dataset.dnm;A.save();return dnRender()}
+  if(t.closest('#dnSave')){const d=p.deneme.days[A.dk()]=p.deneme.days[A.dk()]||{};d.n=($('dnNot').value||'').slice(0,300);A.save();SFX.ok();dnRender();const g=$('dnMsg');if(g)g.textContent='Kaydedildi.';return}
+  if(t.closest('#dnCopy')){const tx=dnText(),o=$('dnOut');o.hidden=false;o.value=tx;let ok=false;try{await navigator.clipboard.writeText(tx);ok=true}catch(x){}o.select();const g=$('dnMsg');if(g)g.textContent=ok?'Özet kopyalandı; mesaj uygulamasına yapıştırabilirsiniz.':'Özeti seçip kopyalayabilirsiniz.'}});
+A.hooks.show.push(id=>{if(id!=='parent')return;const pb=$('parent');if(!pb)return;
+  if(!$('pTelsiz'))pb.insertAdjacentHTML('beforeend','<div class="card" id="pTelsiz"></div>');if(!$('pDeneme7'))pb.insertAdjacentHTML('beforeend','<div class="card" id="pDeneme7"></div>');telRender();dnRender()});
+
+window.BDS_KAYIT={dnText,telStop,open:stOpen,close:stClose,listFor,get ST(){return ST},zipStore,crc32,week,flush};
 })();

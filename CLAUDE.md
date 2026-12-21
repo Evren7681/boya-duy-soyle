@@ -30,8 +30,8 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 ## Kodlama notları
 
 - `app.js` tek büyük bloktur; yeni kod dosyanın sonundaki `}` işaretinin **içine** eklenir. Kabuk (giriş, ana ekran `#hub`, alt çubuk, akşam akışı, saklambaç)
-  `kabuk.js`'tedir ve app.js'e yalnız `window.BDS_APP` köprüsüyle erişir; yeni ekran modülleri de bu deseni izler. Kabuğun konuştuğu cümleler `KABUK_SES` dizisine yazılır.
-  Ebeveyn araçları (Kayıt Stüdyosu, Aile Deneme Kartı) `kayit.js`'te. Profil verisini sayfa gizlenirken kaydetme: testler veriyi doğrudan değiştirip yeniden yükler.
+  `kabuk.js`'tedir ve app.js'e yalnız `window.BDS_APP` köprüsüyle erişir; yeni ekran modülleri de bu deseni izler. Kabuğun konuştuğu cümleler `KABUK_SES` dizisine yazılır (dizinin içindeki yorumlarda kesme işareti kullanma: `tools/ses-listesi.mjs` okuyamaz).
+  Ebeveyn araçları (Kayıt Stüdyosu, Aile Deneme Kartı, Aile Telsizi, Deneme haftası) `kayit.js`'te. Profil verisini sayfa gizlenirken kaydetme: testler veriyi doğrudan değiştirip yeniden yükler.
 - Testler iç fonksiyonlara `app.js`'in son `}` işaretini `;window.__t={...}}` ile değiştirerek erişir
   (`p.route('**/app.js', ...)`); testlerde `serviceWorkers:'block'` kullan.
 - Global `.win{display:none}` kuralı var: bu sınıf adını kullanma.
@@ -44,7 +44,7 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 | Komut | Ne | Süre |
 |---|---|---|
 | `npm run test:hizli` | 7 hızlı test, sık kullanım | ~1 dk |
-| `npm run test:paralel` | tam takım (93 test), 4 iş | ~10 dk |
+| `npm run test:paralel` | tam takım (97 test), 4 iş | ~10 dk |
 | `npm test` | tam takım, sıralı | ~13 dk |
 | `node tests/birim.cjs` | saf modüller, tarayıcısız | ~1 sn |
 | `npm run -s build && npm run -s test:dist && npm run -s test:server` | dağıtım paketi + hesap sunucusu | |
@@ -161,5 +161,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-21)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.77` (Sprint 8: Hazinem, ayarlar katlanır, Aile Masal Sesi, Haftalık Mektup, mağaza öncesi kontrol), `main` ile aynı. Gizlilik metnindeki yer tutucular kullanıcıdan bekleniyor.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.77`; `main`'de `.78` hazır (Sprint 9: Masallar raf çipleri, Hazinem sayaçsız, Deneme haftası + `docs/DENEME-AILELERI.md`, Rehberin Rüyası, Aile Telsizi), canlıya alınmak için kullanıcı onayı bekliyor. Gizlilik metnindeki yer tutucular kullanıcıdan bekleniyor.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

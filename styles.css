@@ -3404,3 +3404,22 @@ html.quiet .hz-t{display:none}html.quiet .hz-r{justify-content:center;min-height
 .mk-end{margin:8px 0 0;font-weight:700}.mk-end span{display:block;font-weight:400;font-size:14px}
 .mk-ok{min-height:72px}html.quiet .mk-ok{min-height:96px;min-width:96px}
 #pMektup .mk-paper{box-shadow:none;width:100%}
+/* Sprint 9 · Masallar: raf kısayolları + kompakt raflar (5–7 yaş) */
+.ta-rafs{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 2px 10px;margin:0 0 6px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+.ta-rafs button{white-space:nowrap;width:auto;min-height:44px;padding:8px 14px;font-size:14px;font-weight:700}
+html:not(.quiet) #tales .pj-card{width:144px}
+html:not(.quiet) #tales h3.tsh{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not(.quiet) #tales .tshelf{padding-bottom:8px}
+/* Sprint 9 · Umi'nin Rüyası + Aile Telsizi */
+.ruya{display:none;position:fixed;inset:0;z-index:69;background:radial-gradient(circle at 50% 30%,#3d4590,#151a3d);padding:16px;overflow:auto}
+.ruya.on{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.ry-sky{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:640px}
+.ry-k{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);border-radius:24px;padding:10px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:120px}
+.ry-k1{position:relative;width:130px}.ry-g{width:96px;height:96px;display:block;border-radius:50%;overflow:hidden;background:#FFF4E6}.ry-g svg{width:100%;height:100%}.ry-z{position:absolute;top:4px;right:6px;font-size:28px}
+.ry-k2 img{max-width:180px;max-height:150px;border-radius:14px;background:#fff}
+.ry-w{width:100px;min-height:110px;border:0;border-radius:18px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#1d2a6b;font:inherit;cursor:pointer}
+.ry-w>span{width:60px;height:60px;display:block}.ry-w svg{width:100%;height:100%}
+.tel-zarf{position:absolute;left:calc(50% - 48px);top:4%;z-index:4;width:96px;height:96px;border-radius:50%;border:4px solid #fff;background:#FFD36B;font-size:48px;box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer;animation:telBob 2.4s ease-in-out infinite}
+@keyframes telBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.tel-zarf{animation:none}}
+.dn-m button{font-size:15px}#pDeneme7 textarea{width:100%;margin:8px 0;border-radius:12px;padding:8px;font:inherit;border:2px solid #e6e8f0}
