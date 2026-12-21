@@ -7,12 +7,18 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-21.75` (Sprint 7: sadeleştir ve birleştir + Kayıt Stüdyosu + Aile Deneme Kartı); 2026-12-21'de yayınlandı, 48 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.75` (89 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-21.76` (Duygular ekranı: tek seçici Duygu Pusulası) |
+| **`main` üzerinde** | `.76` (89 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.76` Duygular ekranı tek seçici (kullanıcı kararı: Duygu Pusulası kalsın)**
+   - Eski 6 yüzlü "Bugün nasıl hissediyorsun?" seçicisi, nefes daveti kartı ve "Balon nefesi" düğmesi gizlendi; başlık artık pusulanın üstünde.
+   - Pusula seçimi günlük duygu kaydını da yapıyor (`EC2F`: mutlu/üzgün/kızgın/korkmuş/heyecanlı → happy/sad/angry/scared/surprised).
+   - Nefes balonu ya da gökkuşağı bitince "Şimdi nasılsın? Pusulaya dokun." (`ecAfter`); sonraki seçim önce → sonra kaydı (`P.feelLoop`):
+     iyi hissediyorsa "Nefes iyi geldi! Önce …, şimdi …", değilse şefkatli cümle ve araç yeniden açılır.
+   - `ergonomi-duygu` testinin duygu bölümü pusulaya göre yeniden yazıldı (amaç aynı).
 1. **`.75` Sprint 7: "Sadeleştir ve birleştir"** (6 gözlü tarama sonrası, yeni oyun özelliği yok)
    - **Tek ev:** her çocuk ekranının sol üstündeki düğme artık "🏠 Ana ekran" (`data-go="home0"` → `homeScr()`); eskiden "Harita" yazıp haritaya götürüyordu.
      Harita yalnız Kasaba kapısından (ya da ebeveyn "açılış: harita" seçtiyse) açılır.
@@ -25,8 +31,7 @@
      "Kayıtları indir (.zip)" → `<audio_id>.<dil>.webm`; `tools/ses-ice-aktar.mjs` artık webm / m4a / ogg / wav alır ve ffmpeg ile mp3'e çevirir (sessizlik kırpılır).
    - **Aile Deneme Kartı (öneri B, ebeveyn paneli):** son 7 günde ekranlarda geçen süre ve açılış sayısı, hiç açılmayan kapılar, son oturumun bittiği ekran; yalnız cihazda.
    - `kayit.js` yeni modül (BDS_APP köprüsü). Yeni testler: `kayit-studyo` (sahte mikrofonla gerçek kayıt, çalma, zip, ffmpeg içe aktarma), `sadelik`.
-   - **Yapılmayanlar (bilerek):** Duygular ekranındaki iki seçicinin birleştirilmesi (biri günlük duygu kaydı + nefes daveti, diğeri duygu araçları; hangisinin
-     kalacağı ürün kararı, kullanıcıya soruldu); ebeveyn ayarlarının katlanır yapılması (20+ test ayarlara doğrudan erişiyor; ayrı bir turda testlerle birlikte);
+   - **Yapılmayanlar (bilerek):** ebeveyn ayarlarının katlanır yapılması (20+ test ayarlara doğrudan erişiyor; ayrı bir turda testlerle birlikte);
      app.js bölme denemesi; gizlilik metnindeki `[iletişim adresi]` (adresi kullanıcı verecek).
 1. **`.74` Sprint 6: "Büyüyen meydan okuma"**
    - **Kendiliğinden ayarlanan zorluk** (`bakim.js` `zorluk/secenek/ipucu`): Kuaför, Garaj ve Pist'te her adımın ilk denemesi kaydedilir (`P.zor`). Son 8 denemede

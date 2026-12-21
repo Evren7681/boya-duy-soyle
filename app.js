@@ -4362,7 +4362,16 @@ $('ritSteps').addEventListener('click',e=>{const b=e.target.closest('[data-rit]'
 function renderCompass(){const R=window.BDS_EMOTION_REGULATION,el=$('eComp');if(!R||!el)return;$('eTool').hidden=true;$('eTool').innerHTML='';
   el.innerHTML=R.EMOTION_COMPASS.map(x=>`<button class="ec-b" data-ec="${x.id}" style="--ec:${x.colorHex}" aria-label="${esc(x.trName)}"><span class="ec-dot${ecWx(x.id)?' ec-wx':''}" aria-hidden="true">${ecWx(x.id)}</span><b>${esc(x.trName)}</b><small lang="en">${esc(x.enName)}</small></button>`).join('')}
 $('eComp').addEventListener('click',e=>{const b=e.target.closest('[data-ec]');if(!b)return;const R=window.BDS_EMOTION_REGULATION,x=R.EMOTION_COMPASS.find(q=>q.id===b.dataset.ec);if(!x)return;
-  SFX.tap();$('eComp').querySelectorAll('[data-ec]').forEach(q=>q.classList.toggle('sel',q===b));ecOpen(x)});
+  SFX.tap();$('eComp').querySelectorAll('[data-ec]').forEach(q=>q.classList.toggle('sel',q===b));if(ecCheck(x.id))return;ecOpen(x)});
+// Sprint 7 (kullanıcı kararı): Duygular ekranında tek seçici = Duygu Pusulası. Seçim günlük duygu kaydını da yapar (eski 6 yüzlü seçicinin işi);
+// nefes balonu ya da gökkuşağı bitince "Şimdi nasılsın?" sorulur, sonraki seçim önce → sonra olarak kaydedilir (P.feelLoop).
+const EC2F={mutlu:'happy',uzgun:'sad',kizgin:'angry',korkmus:'scared',heyecanli:'surprised'};
+function ecCheck(id){const f=EC2F[id];if(!f||!P)return false;vstate();P.feel[dk()]=f;
+  if(feelAfter){const b4=feelAfter;feelAfter=null;feelLoopSave(b4,f);const ok=['happy','surprised','sleepy'].includes(f),tr=k=>(FEELS.find(x=>x.id===k)||{tr:k}).tr;
+    const t=ok?`Nefes iyi geldi! Önce ${tr(b4)}, şimdi ${tr(f)}.`:'Bazen duygular yavaş geçer, bu normal. Bir büyüğüne sarılıp anlatabilirsin.';
+    $('fToday').textContent=t;save();guide(ok?'You feel better!':`I feel ${f}.`,t,'');return ok}
+  $('fToday').textContent='';save();return false}
+function ecAfter(){if(scr!=='feel'||!P)return;feelAfter=P.feel[dk()]||'sad';setTimeout(()=>{if(scr!=='feel'||!feelAfter)return;$('fToday').textContent='Şimdi nasılsın? Pusulaya dokun.';guide('How do you feel now?','Şimdi nasılsın? Pusulaya dokun.')},1800)}
 function ecBobo(pose){const el=$('eTool').querySelector('.ec-bobo');if(!el)return;if(pose==='gentle_help'&&ecOpen.b&&!ecOpen.b.isDone&&window.BDS_BOBO_PACK01)pose='breathing_calm';el.innerHTML=boboPainted(pose)}
 function ecOpen(x){const R=window.BDS_EMOTION_REGULATION,T=$('eTool');T.hidden=false;clearTimeout(ecOpen.t);
   const head=`<div class="ec-hd"><span class="ec-bobo" aria-hidden="true"></span><p><b lang="en">${esc(x.boboEn)}</b><span>${esc(x.boboTr)}</span></p></div>`;
@@ -4382,7 +4391,7 @@ function ecBal(){const R=window.BDS_EMOTION_REGULATION,C=R.BREATH_BALLOON_CONFIG
   const up=()=>{if(!t0||ecOpen.b.isDone)return;const held=Date.now()-t0;t0=0;b.classList.remove('in');b.innerHTML=ecBalSvg(false);
     if(held<600){$('ecCue').textContent=C.cues.idleTr;return}
     ecOpen.b=R.advanceBreathCycle(ecOpen.b);$('ecN').querySelectorAll('i').forEach((i,k)=>i.classList.toggle('ok',k<ecOpen.b.completedCycles));ecBobo(ecOpen.b.boboPose);
-    if(ecOpen.b.isDone){SFX.ok();$('ecCue').textContent=C.cues.doneTr;say(C.cues.doneEn);b.classList.add('done');calmFlower('bal')}else cue(C.cues.exhaleEn,C.cues.exhaleTr)};
+    if(ecOpen.b.isDone){SFX.ok();$('ecCue').textContent=C.cues.doneTr;say(C.cues.doneEn);b.classList.add('done');calmFlower('bal');ecAfter()}else cue(C.cues.exhaleEn,C.cues.exhaleTr)};
   b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up);
   b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat&&!t0)down(e)});b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')up()})}
 // öfke karalama: fırtına renkleriyle özgürce karala, Sihirli Süpürge tuvali gökkuşağına çevirir
@@ -4392,7 +4401,7 @@ function ecScribble(){const R=window.BDS_EMOTION_REGULATION,C=R.SCRIBBLE_RAINBOW
   c.addEventListener('pointerdown',e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(_){}last=pt(e);col=(col+1)%C.stormColors.length});
   c.addEventListener('pointermove',e=>{if(!last)return;const p=pt(e);x.strokeStyle=C.stormColors[col];x.lineWidth=10;x.lineCap='round';x.beginPath();x.moveTo(...last);x.lineTo(...p);x.stroke();last=p;if(++n%25===0)SFX.tap()});
   const end=()=>{last=null};c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
-  $('ecBroom').onclick=()=>{if(!R.sweepCanvasToRainbow(c))return;c.classList.add('swept');SFX.ok();ecBobo('proud_clap');$('ecCue').textContent=C.afterSweepTr;say(C.afterSweepEn);calmFlower('rain')}}
+  $('ecBroom').onclick=()=>{if(!R.sweepCanvasToRainbow(c))return;c.classList.add('swept');SFX.ok();ecBobo('proud_clap');$('ecCue').textContent=C.afterSweepTr;say(C.afterSweepEn);ecAfter();calmFlower('rain')}}
 
 // =============== Paket 4c: ebeveyn kapısı arkası: akşam sohbet kartı, birlikte oyunlar, haftalık hatıra kartı (PNG) ===============
 function renderP4(){const D=window.BDS_DINNER_CARDS,K=window.BDS_COPLAY_KEEPSAKE;if(!P)return;

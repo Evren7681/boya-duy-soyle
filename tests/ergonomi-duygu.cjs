@@ -104,22 +104,20 @@ function png(w,h){const raw=Buffer.alloc((w*3+1)*h);for(let y=0;y<h;y++)for(let 
     const t=await p.textContent('#suAgePv').catch(()=>'');if(!/5 yaşında/.test(t))fail('profil düzenlemede yaş önizlemesi yok: '+t);
     await p.click('#suAges [data-age="6"]');await p.waitForTimeout(150);if(!/Okul Yolum, adım adım çizim ve sayıyla boya/.test(await p.textContent('#suAgePv')))fail('profil düzenlemede önizleme güncellenmedi');
     await p.close()}
-  // ---- 6) Duygular → Balon Nefesi → Şimdi nasılsın? ----
+  // ---- 6) Duygular (.75 kullanıcı kararı: tek seçici Duygu Pusulası) → sakinleşme aracı → Şimdi nasılsın? → önce/sonra kaydı ----
   {const p=await start(5,{width:360,height:640});await p.evaluate(()=>__t.show('feel'));await p.waitForTimeout(300);
-    await p.click('#fCheck [data-fc="happy"]');await p.waitForTimeout(150);if(await box(p,'#fInv'))fail('mutlu seçilince nefes daveti çıkmamalı');
-    for(const k of ['sad','angry','scared']){await p.click(`#fCheck [data-fc="${k}"]`);await p.waitForTimeout(150);const v=await box(p,'#fInv');if(!v)fail(k+': Umi daveti yok');else if(v.b>640)fail(k+': davet ekran dışında');
-      if(!/3 balon nefesi yapalım mı\?/.test(await p.textContent('#fInv')))fail(k+': davet metni')}
-    await p.click('#fInvNo');if(await box(p,'#fInv'))fail('Şimdi değil daveti kapatmadı');
-    await p.click('#fCheck [data-fc="angry"]');await p.waitForTimeout(150);
-    await p.evaluate(()=>{const o=window.setTimeout;window.setTimeout=(f,d,...a)=>o(f,d>=4000?20:d,...a)});
-    await p.click('#fInvGo');await p.waitForTimeout(700);if(await p.evaluate(()=>__t.scr)!=='calm')fail('davet Balon Nefesi\'ni açmadı');
-    if(await p.isVisible('#cGo')&&!/Tekrar/.test(await p.textContent('#cGo')))fail('nefes tek dokunuşla başlamadı');
-    await p.waitForSelector('#cAfter:not([hidden])',{timeout:5000}).catch(()=>fail('nefes bitince "Şimdi nasılsın?" çıkmadı'));
-    await p.click('#cAfter');await p.waitForTimeout(250);if(await p.evaluate(()=>__t.scr)!=='feel')fail('Şimdi nasılsın Duygular köşesine dönmedi');
-    if(!/Nefesten önce kızgın/.test(await p.textContent('#fToday')))fail('önce duygusu hatırlatılmadı: '+await p.textContent('#fToday'));
-    await p.click('#fCheck [data-fc="happy"]');await p.waitForTimeout(150);if(!/Nefes iyi geldi/.test(await p.textContent('#fToday')))fail('sonra cevabı yok');
-    if(await box(p,'#fInv'))fail('döngü sonunda tekrar davet açılmamalı');
-    const L=await p.evaluate(()=>__t.P.feelLoop);if(!L||!L.length||L[L.length-1].b!=='angry'||L[L.length-1].a!=='happy')fail('önce → sonra kaydı: '+JSON.stringify(L));
+    if(await p.isVisible('#fCheck'))fail('eski 6 yüzlü seçici hâlâ görünüyor (tek seçici olmalı)');
+    await p.click('#eComp [data-ec="mutlu"]');await p.waitForTimeout(150);if(await p.evaluate(()=>__t.P.feel[Object.keys(__t.P.feel).pop()])!=='happy')fail('pusula seçimi günlük duyguyu kaydetmedi');
+    for(const k of ['uzgun','korkmus']){await p.click(`#eComp [data-ec="${k}"]`);await p.waitForTimeout(200);const v=await box(p,'#eTool');if(!v)fail(k+': sakinleşme aracı açılmadı');else if(v.t>640)fail(k+': araç ekran dışında')}
+    // nefes balonu (3 nefes) → "Şimdi nasılsın?"
+    await p.click('#eComp [data-ec="kizgin"]');await p.waitForTimeout(200);const bal=await p.evaluate(()=>window.BDS_EMOTION_REGULATION.EMOTION_COMPASS.find(x=>x.toolId==='breath_balloon').id);
+    await p.click(`#eComp [data-ec="${bal}"]`);await p.waitForTimeout(200);
+    for(let i=0;i<4;i++){if(await p.evaluate(()=>document.getElementById('ecBal').classList.contains('done')))break;await p.locator('#ecBal').scrollIntoViewIfNeeded();const bb=await p.locator('#ecBal').boundingBox();
+      await p.mouse.move(bb.x+bb.width/2,bb.y+bb.height/2);await p.mouse.down();await p.waitForTimeout(750);await p.mouse.up();await p.waitForTimeout(150)}
+    await p.waitForTimeout(2100);if(!/Şimdi nasılsın/.test(await p.textContent('#fToday')))fail('nefes bitince "Şimdi nasılsın?" çıkmadı: '+await p.textContent('#fToday'));
+    await p.click('#eComp [data-ec="mutlu"]');await p.waitForTimeout(200);if(!/Nefes iyi geldi/.test(await p.textContent('#fToday')))fail('sonra cevabı yok: '+await p.textContent('#fToday'));
+    if(await p.isVisible('#fInv'))fail('eski davet kartı görünmemeli');
+    const L=await p.evaluate(()=>__t.P.feelLoop);if(!L||!L.length||L[L.length-1].a!=='happy')fail('önce → sonra kaydı: '+JSON.stringify(L));
     await p.close()}
   await b.close();srv.stop&&srv.stop();
   if(errs.length){console.log('HATA:\n'+errs.join('\n'));process.exit(1)}

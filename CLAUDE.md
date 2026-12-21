@@ -49,6 +49,7 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 | `node tests/birim.cjs` | saf modüller, tarayıcısız | ~1 sn |
 | `npm run -s build && npm run -s test:dist && npm run -s test:server` | dağıtım paketi + hesap sunucusu | |
 
+Testler çalışırken `bds-build` sürümünü değiştirme: uygulama "yeni sürüm" şeridini açar ve düğmelerin önüne geçer (sahte test hatası).
 Testler saat diliminden bağımsızdır (`tests/serve.cjs` öğlen saatine alır; belirli saat için `page.clock`, bkz. `tests/s5-ortak.cjs`).
 Yeni özellik = yeni `tests/<ad>.cjs` + `package.json` `scripts.test` listesine ekle. Ses metni değiştiyse `node tools/ses-listesi.mjs`.
 
@@ -160,5 +161,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-21)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.75` (Sprint 7: sadeleştir ve birleştir + Kayıt Stüdyosu + Aile Deneme Kartı), `main` ile aynı. Sıradaki öneriler HANDOFF.md'de.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.75`; `main`'de `.76` hazır (Duygular ekranı tek seçici: Duygu Pusulası), canlıya alınma onayı bekliyor.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

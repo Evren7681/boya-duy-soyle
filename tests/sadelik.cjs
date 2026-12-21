@@ -13,7 +13,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   if(await P(p,()=>[...document.querySelectorAll('#journey .jn-lk')].some(e=>e.offsetParent)))fail('3 yaşta kilit simgesi görünüyor');
   await P(p,()=>__t.show('home'));await W(p,300);for(const q of ['#home .top #toSet','#home .top #toParent','#home .top .stars'])if(await vis(p,q))fail('3 yaş Boya ekranında ebeveyn öğesi: '+q);
   await P(p,()=>__t.show('atelier'));await W(p,300);if(await vis(p,'#atelier #tip'))fail('3 yaş atölyede yazılı ipucu');
-  await P(p,()=>__t.show('feel'));await W(p,300);const fz=await P(p,()=>['fCalm','fStart'].map(i=>{const r=document.getElementById(i).getBoundingClientRect();return Math.round(Math.min(r.width,r.height))}));if(fz.some(x=>x<96))fail('3 yaş duygular düğmesi küçük: '+fz);
+  await P(p,()=>__t.show('feel'));await W(p,300);const fz=await P(p,()=>['fStart'].map(i=>{const r=document.getElementById(i).getBoundingClientRect();return Math.round(Math.min(r.width,r.height))}));if(fz.some(x=>x<96))fail('3 yaş duygular düğmesi küçük: '+fz);
   // çıkartma rozeti
   await P(p,()=>__t.show('hub'));await W(p,200);await P(p,()=>window.BDS_APP.stkGet('smiling_sun'));await W(p,900);
   if(!(await p.$('#stkBadge.on .stk-art svg')))fail('çıkartma rozeti resimli değil');if(/Yeni çıkartma/.test(await p.textContent('#toast').catch(()=>'')))fail('çıkartma hâlâ yazılı baloncukla');
