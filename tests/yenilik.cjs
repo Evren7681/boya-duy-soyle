@@ -23,7 +23,10 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   const t=await p.textContent('#path');if(!/Colours|Renkler/.test(t))fail('okul öncesi üniteler yok');await snap('y1-yol');
   // haftalık rapor
   await p.goto(U);await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');
-  await p.evaluate(()=>{if(!document.querySelector('#home.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'home'}))});await p.waitForTimeout(200);await p.click('#toParent');await p.waitForTimeout(200);await gate();
+  await p.evaluate(()=>{if(!document.querySelector('#home.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'home'}))});await p.waitForTimeout(200);
+  // .75: 3–4 yaşta Boya ekranında ebeveyn düğmesi yok; ebeveyn köşesi ana ekranda
+  if(await p.isVisible('#toParent'))await p.click('#toParent');else{await p.evaluate(()=>document.dispatchEvent(new CustomEvent('bds-go',{detail:'hub'})));await p.waitForTimeout(300);await p.click('#hubPar')}
+  await p.waitForTimeout(200);await gate();
   if(await on()!=='parent')fail('ebeveyn paneli açılmadı');if(!await p.isVisible('#pWk'))fail('haftalık rapor kartı yok');
   else{if(SHOT)await p.locator('#pWk').screenshot({path:SHOT+'/y2-hafta.png'})}
   // ikinci profil ekle → kardeş şeridi

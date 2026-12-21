@@ -15,7 +15,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
       const m=await p.evaluate(i=>{const b=document.querySelector('#'+i+' .mapb');if(!b||!b.offsetParent)return null;const r=b.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height}},id);
       if(!m){fail(id+': Harita düğmesi yok');continue}
       if(m.x>60||m.y>120)fail(id+': Harita düğmesi sol üstte değil '+JSON.stringify(m));if(m.w<55.5||m.h<55.5)fail(id+': Harita düğmesi küçük '+JSON.stringify(m));
-      await p.click(`#${id} .mapb`);await p.waitForTimeout(250);if(await on(p)!=='journey')fail(id+': Harita düğmesi haritaya dönmedi')}
+      await p.click(`#${id} .mapb`);await p.waitForTimeout(250);if(await on(p)!=='hub')fail(id+': ev düğmesi ana ekrana dönmedi (.75: tek ev = ana ekran)')}
+    await p.evaluate(()=>__t.show('journey'));await p.waitForTimeout(250);  // .75: ev düğmesi ana ekrana gider; aile penceresi haritada
     // aile kartları yalnız 👨‍👩‍👧 penceresinde
     if(await p.evaluate(()=>!!document.querySelector('#toTalk,#toVoice,#toHunt,#toDuel,#toGuess,#home .fam')))fail('aile kartları ana ekranda duruyor');
     await p.click('#jrFamily');await p.waitForTimeout(200);const fg=await p.$$eval('#jrBox [data-fg]',x=>x.map(b=>b.dataset.fg));
@@ -54,7 +55,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(await p.isVisible('#dayQ .dq-h'))fail('3 yaşta şerit başlığı yazılı');
     const sz=await p.evaluate(()=>{const r=document.querySelector('#dayQ [data-dq]').getBoundingClientRect();return Math.min(r.width,r.height)});if(sz<64)fail('3 yaşta adım düğmeleri küçük: '+sz);
     await p.evaluate(()=>__t.show('tales',{tab:1}));if(await p.isVisible('#tales .mapb b'))fail('3 yaşta Harita yazısı görünüyor');
-    await p.evaluate(()=>window.__said=[]);await p.click('#tales .mapb');await p.waitForTimeout(200);if(!(await p.evaluate(()=>window.__said.some(s=>/Map|Harita/.test(s)))))fail('3 yaşta Harita sesli söylenmedi');
+    await p.evaluate(()=>window.__said=[]);await p.click('#tales .mapb');await p.waitForTimeout(200);if(!(await p.evaluate(()=>window.__said.some(s=>/Home|Ana ekran/.test(s)))))fail('3 yaşta ev düğmesi sesli söylenmedi');
     await p.close()}
   // tablet: menü yok, sol boşluk yok
   {const p=await start('5',{width:1180,height:820});if(await p.evaluate(()=>getComputedStyle(document.body).paddingLeft)!=='0px')fail('tablette sol menü boşluğu var');await p.close()}

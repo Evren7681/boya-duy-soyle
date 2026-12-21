@@ -152,6 +152,9 @@ let curAudio=null;const noFiles=/claude/.test(location.hostname)||location.proto
 const RF=()=>VS.rate==='slow'?.82:1;
 // ---- gerçek ses kayıtları: audio/index.json {"en|cat":"en-xxxx.mp3"} ----
 let VOX={},voxReady=false;const vKey=(lang,t)=>lang+'|'+String(t).trim().replace(/\s+/g,' ');
+// Sprint 7 · Kayıt Stüdyosu: ailenin cihazda kaydettiği sesler (IndexedDB 'vr|<anahtar>'); varsa telefonun sesinden önce çalar
+const VOXL=new Set();try{const m=JSON.parse(localStorage.getItem('bds_vrec')||'{}');Object.keys(m).forEach(k=>VOXL.add(k))}catch(e){}
+const voxHas=k=>!!(VOX[k]||VOXL.has(k));
 if(!noFiles){fetch('audio/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{VOX=j||{};voxReady=true}).catch(()=>{voxReady=true})}
 const HARVEST=/harvest=1/.test(location.search);window._spoken=window._spoken||new Set();
 function voxMiss(k){try{if(HARVEST)window._spoken.add(k);if(!voxReady||VOX[k]||noFiles)return;const m=S.get('voxMiss',[]);if(m.length<800&&!m.includes(k)){m.push(k);S.set('voxMiss',m)}}catch(e){}}
@@ -166,7 +169,7 @@ async function voxBytes(k,e){if(typeof e==='string'){const r=await fetch('audio/
     if(r.status===206)b=await r.arrayBuffer();else if(r.ok){const all=await r.arrayBuffer();packBuf.set(p,all);if(packBuf.size>3)packBuf.delete(packBuf.keys().next().value);b=all.slice(o,o+l)}}
   if(b&&b.byteLength===l&&voxCache){try{voxCache.put(ck,new Response(b.slice(0),{headers:{'Content-Type':'audio/mpeg'}}))}catch(x){}}
   return b&&b.byteLength?b:null}
-async function voxSrc(k){if(voxUrl.has(k))return voxUrl.get(k);const b=await voxBytes(k,VOX[k]);if(!b)return null;const u=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));voxUrl.set(k,u);if(voxUrl.size>250){const [k0,u0]=voxUrl.entries().next().value;voxUrl.delete(k0);URL.revokeObjectURL(u0)}return u}
+async function voxSrc(k){if(voxUrl.has(k))return voxUrl.get(k);if(VOXL.has(k)){try{const bl=await DB.get('vr|'+k);if(bl){const u=URL.createObjectURL(bl);voxUrl.set(k,u);return u}}catch(e){}}const b=await voxBytes(k,VOX[k]);if(!b)return null;const u=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));voxUrl.set(k,u);if(voxUrl.size>250){const [k0,u0]=voxUrl.entries().next().value;voxUrl.delete(k0);URL.revokeObjectURL(u0)}return u}
 let voxTok=0;
 // Mağaza sürümü (Capacitor): Android'in uygulama içi tarayıcısında speechSynthesis yoktur;
 // orada @capacitor-community/text-to-speech eklentisi telefonun okuma motorunu kullanır.
@@ -184,9 +187,9 @@ function playVox(keys,o,fallback){try{speechSynthesis.cancel()}catch(e){}if(curA
     a.onended=()=>{i++;next()};a.onerror=()=>{if(tok===voxTok)fallback()};a.play().catch(()=>{if(tok===voxTok)fallback()})};
   next();return true}
 // tam cümle kaydı yoksa: cümleleri ayrı ayrı kayıtlardan birleştir ("Great job!" + "A red cat!")
-function voxKeys(lang,t){const k=vKey(lang,t);if(VOX[k])return [k];const parts=String(t).trim().split(/(?<=[!.?])\s+/);if(parts.length<2)return null;const ks=parts.map(x=>vKey(lang,x));return ks.every(x=>VOX[x])?ks:null}
-const say=(t,o={})=>{const k=vKey('en',t);if(HARVEST)window._spoken.add(k);const ks=!noFiles&&voxKeys('en',t);if(ks){voxTok++;return playVox(ks,o,()=>ttsEn(t,o))}voxMiss(k);voxTok++;return ttsEn(t,o)};
-const sayTr=(t,o={})=>{const k=vKey('tr',t);if(HARVEST)window._spoken.add(k);const ks=!noFiles&&voxKeys('tr',t);if(ks){voxTok++;return playVox(ks,o,()=>ttsTr(t,o))}voxMiss(k);voxTok++;return ttsTr(t,o)};
+function voxKeys(lang,t){const k=vKey(lang,t);if(voxHas(k))return [k];const parts=String(t).trim().split(/(?<=[!.?])\s+/);if(parts.length<2)return null;const ks=parts.map(x=>vKey(lang,x));return ks.every(x=>voxHas(x))?ks:null}
+const say=(t,o={})=>{const k=vKey('en',t);if(HARVEST)window._spoken.add(k);const ks=(!noFiles||VOXL.size)&&voxKeys('en',t);if(ks){voxTok++;return playVox(ks,o,()=>ttsEn(t,o))}voxMiss(k);voxTok++;return ttsEn(t,o)};
+const sayTr=(t,o={})=>{const k=vKey('tr',t);if(HARVEST)window._spoken.add(k);const ks=(!noFiles||VOXL.size)&&voxKeys('tr',t);if(ks){voxTok++;return playVox(ks,o,()=>ttsTr(t,o))}voxMiss(k);voxTok++;return ttsTr(t,o)};
 const ttsEn=(t,o={})=>{if(NTTS){if(curAudio){curAudio.pause();curAudio=null}return nativeSay(t,'en-US',(o.rate||(age()<=4?.72:.82))*RF(),o.pitch||1.15,o)}try{if(curAudio){curAudio.pause();curAudio=null}if(!o.keep)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=(o.rate||(age()<=4?.72:.82))*RF();u.pitch=o.pitch||1.15;if(voice)u.voice=voice;if(o.end){u.onend=o.end;u.onerror=o.end}speechSynthesis.speak(u);return true}catch(e){if(o.end)setTimeout(o.end,300);return false}};
 const ttsTr=(t,o={})=>{if(NTTS){if(curAudio){curAudio.pause();curAudio=null}return nativeSay(t,'tr-TR',.95*RF(),1.05,o)}try{if(curAudio){curAudio.pause();curAudio=null}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=.95*RF();u.pitch=1.05;if(trVoice)u.voice=trVoice;if(o.end){u.onend=o.end;u.onerror=o.end}speechSynthesis.speak(u);return true}catch(e){if(o.end)setTimeout(o.end,300);return false}};
 // yönlendirme: ayara göre Türkçe, İngilizce ya da ikisi; hedef İngilizce kelime/cümle her zaman İngilizce
@@ -274,7 +277,7 @@ try{history.replaceState({bds:0},'')}catch(e){}
 document.addEventListener('click',e=>{
   actx();
   const bk=e.target.closest('.bk');if(bk){SFX.tap();goBack(bk.dataset.go);return}
-  const g=e.target.closest('[data-go]');if(g){SFX.tap();show(g.dataset.go);return}
+  const g=e.target.closest('[data-go]');if(g){SFX.tap();show(g.dataset.go==='home0'?homeScr():g.dataset.go);return}
   const p=e.target.closest('.pic');if(p&&p.dataset.id)openPic(p.dataset.id);
 });
 
@@ -1903,10 +1906,11 @@ function renderAccount(){
 }
 
 // =============== her alt ekranda ana sayfa düğmesi ===============
-const MAPB='<button class="mapb" data-go="journey" aria-label="Haritaya dön"><span aria-hidden="true">🗺️</span><b>Harita</b></button>';
+// Sprint 7: tek "ev": her çocuk ekranının sol üstündeki düğme ana ekrana (#hub; ebeveyn "Kasaba haritası" seçtiyse haritaya) götürür
+const MAPB='<button class="mapb" data-go="home0" aria-label="Ana ekran"><span aria-hidden="true">🏠</span><b>Ana ekran</b></button>';
 // bölge ekranlarında geri oku gereksiz: harita düğmesi zaten bir üst seviye
 const REGION_SCR=['home','atelier','mtrace','tales','values','listen','album','games','path'];
-const HOMEB='<button class="round homeb" data-go="journey" aria-label="Ana sayfa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M6 9v11h12V9"/></svg></button>';
+const HOMEB='<button class="round homeb" data-go="home0" aria-label="Ana sayfa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M6 9v11h12V9"/></svg></button>';
 const BACKB=go=>`<button class="round bk" data-go="${go}" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;
 {const t=document.querySelector('#home .top');if(t)t.insertAdjacentHTML('afterbegin',MAPB)}
 document.querySelectorAll('.scr').forEach(sec=>{if(['home','journey','hub','welcome','setup','wiz','who','gate','stop','night','duel'].includes(sec.id))return;
@@ -1915,7 +1919,7 @@ document.querySelectorAll('.scr').forEach(sec=>{if(['home','journey','hub','welc
   if(f&&f.matches('.round[data-go]'))f.classList.add('bk');else h.insertAdjacentHTML('afterbegin',BACKB(TABS.includes(sec.id)?'home':'home'));
   if(KIDS.includes(sec.id)){h.insertAdjacentHTML('afterbegin',MAPB);if(REGION_SCR.includes(sec.id))h.querySelectorAll('.bk').forEach(b=>b.hidden=true)}
   else if(!h.querySelector('.homeb'))h.insertAdjacentHTML('beforeend',HOMEB)});
-document.addEventListener('click',e=>{if(e.target.closest('.mapb')&&P&&young())try{guide('Map!','Harita')}catch(x){}},true);
+document.addEventListener('click',e=>{if(e.target.closest('.mapb')&&P&&young())try{guide('Home!','Ana ekran')}catch(x){}},true);
 
 // =============== yardımcı: tohumlu rastgele ===============
 const seeded=str=>{let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}};
@@ -5166,7 +5170,11 @@ function dinFrame(c){const E=window.BDS_EMOTION_DINNER_PACK10;if(!E||!c)return n
 // Çıkartmalar oyunun doğal anlarında kendiliğinden açılır (sayaç, sıralama, baskı yok); açılmayanlar silik siluet, dokununca nasıl açılacağı söylenir.
 function stkHas(id){return !!(P&&P.stk&&P.stk[id])}
 function stkGet(id){try{const S=window.BDS_STICKERS_PACK11;if(!S||!P||stkHas(id))return;const st=S.STICKER_ALBUM_24.find(x=>x.id===id);if(!st)return;
-  P.stk=P.stk||{};P.stk[id]=Date.now();save();setTimeout(()=>{try{toast(`Yeni çıkartma: ${st.trName} ✨`)}catch(e){}},600)}catch(e){}}
+  P.stk=P.stk||{};P.stk[id]=Date.now();save();setTimeout(()=>{try{stkBadge(S,st)}catch(e){}},600)}catch(e){}}
+// Sprint 7: yeni çıkartma = köşede resmiyle küçük rozet + yıldız sesi (okuma gerekmez, içeriğin üstüne binmez); ekran okuyucuya adı
+function stkBadge(S,st){let b=$('stkBadge');if(!b){document.body.insertAdjacentHTML('beforeend','<div id="stkBadge" class="stk-badge" role="status" aria-live="polite"></div>');b=$('stkBadge')}
+  let art='';try{art=jbClean(S.renderStickerSvg(st.id,{uid:'sb'+st.id}))}catch(e){}b.innerHTML=`<span class="stk-art" aria-hidden="true">${art||'✨'}</span><span class="stk-sr">Yeni çıkartma: ${esc(st.trName)}</span>`;
+  b.classList.remove('on');void b.offsetWidth;b.classList.add('on');try{SFX.star()}catch(e){}clearTimeout(stkBadge.t);stkBadge.t=setTimeout(()=>b.classList.remove('on'),2600)}
 function stkPic(p){if(!p||!P)return;stkGet('bobo_wave');const f=P.fills&&P.fills[p.id];if(f&&new Set(Object.values(f).filter(Boolean)).size>=3)stkGet('lulu_brush');if(/rocket/.test(p.id))stkGet('star_rocket')}
 // diğer anlar: teraryum ziyareti / uçan canlı / sulama / çan, uyku masalı, sahneler, sofra kartı, terzi kıyafeti, garaj itfaiye, sabah / akşam kasaba
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!P)return;const c=t.closest('[data-care]');if(c){if(c.dataset.care==='watering_can'||/water/.test(c.dataset.care))stkGet('clover_leaf');if(/chime/.test(c.dataset.care))stkGet('music_note')}
@@ -5929,5 +5937,8 @@ function bdsEv(n){try{for(const h of EV_HOOKS)try{h(n)}catch(e){}}catch(e){}}
 {const _r=wzRender;wzRender=function(){_r();for(const h of WZ_HOOKS)try{h()}catch(e){}}}
 window.BDS_APP={get P(){return P},get scr(){return scr},get profiles(){return profiles},hooks:{show:SHOW_HOOKS,wz:WZ_HOOKS,ev:EV_HOOKS},openGarage,openTailor,stkGet,lastArt:()=>{const x=gnL()[0];return x?gnImg(x).then(im=>im?{img:im,d:x.d}:null):Promise.resolve(null)},RENDER,S,SFX,
   show:(i,o)=>show(i,o),prof,save,dk,isCalm,age,young,jbClean,esc,avHtml,guide,say,tone,wdCue,wdAnim,openGate,openPic,qBtn,applyAgeLook,
-  MSC,GUIDE_M,guideId,guideName,guideBtn,byId,svgOf,openWorld,overLimit,homeScr,zorLv,paintWith,defaultFill,halfList,loopDue,ritWords,todayWords,heard,jbCharHtml,FR_NAME,mo14};
+  MSC,GUIDE_M,guideId,guideName,guideBtn,byId,svgOf,openWorld,overLimit,homeScr,zorLv,vKey,DB,
+  vrec:{has:k=>VOXL.has(k),add:(k,meta,blob)=>DB.put('vr|'+k,blob).then(()=>{VOXL.add(k);const u=voxUrl.get(k);if(u){URL.revokeObjectURL(u);voxUrl.delete(k)}const m=JSON.parse(localStorage.getItem('bds_vrec')||'{}');m[k]=meta;localStorage.setItem('bds_vrec',JSON.stringify(m))}),
+    del:k=>DB.del('vr|'+k).then(()=>{VOXL.delete(k);voxUrl.delete(k);const m=JSON.parse(localStorage.getItem('bds_vrec')||'{}');delete m[k];localStorage.setItem('bds_vrec',JSON.stringify(m))}),
+    all:()=>JSON.parse(localStorage.getItem('bds_vrec')||'{}'),get:k=>DB.get('vr|'+k)},paintWith,defaultFill,halfList,loopDue,ritWords,todayWords,heard,jbCharHtml,FR_NAME,mo14};
 }

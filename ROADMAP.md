@@ -48,6 +48,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - `.61`: Büyük parmaklar (3–4 yaşta 96 px).
 - `.62`: Sprint 1 "Sağlam temel": hak katmanı, görsel yuva kaydı, 3–4 yaş boyama araçları, garaj bakım zinciri, Gölge Parmak, Eserin Yolculuğu.
 - 2026-12-17: kalıcı hafıza (CLAUDE.md, HANDOFF.md, ROADMAP.md).
+- `.75`: Sprint 7 sadeleştirme: tek ev düğmesi, 3–4 yaş temizliği (taşma, kilit, ebeveyn düğmeleri, yazı), Oyunlar tek sıra raflar, resimli çıkartma rozeti, Kayıt Stüdyosu (aile sesi + zip + ffmpeg içe aktarma), Aile Deneme Kartı.
 - `.74`: Sprint 6: uyarlanır zorluk (Kuaför/Garaj/Pist), Usta Görevleri (5–7), Fener Avı (next to/on/in front of), Aile Kartpostalı, balon ipucu hatası kökten, teraryum.js.
 - `.73`: Sprint 5: çocuğu hatırlayan ana ekran (öneri + parlayan kapı + izler), akşam tek akış (dostlara iyi geceler, sofra kartı), Zaman Kapısı, Saklambaç Kardeşler (behind/under/in), açılış ekranı ayarı, kabuk.js (app.js bölmenin 1. adımı), testlerde saat sabit.
 - `.72`: uygulama kabuğu (paketler 40–42): 4 zaman dilimli sinematik giriş, yaş dünya kartları, fener kilitli ebeveyn kapısı, 6 portallı Canlı Masal Ana Ekranı + sabit alt çubuk; Bobo → Umi, ikiz kardeş Babi (rehber seçimi).

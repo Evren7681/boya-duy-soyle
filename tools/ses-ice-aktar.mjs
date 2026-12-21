@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -26,13 +27,20 @@ const man = new Map(JSON.parse(fs.readFileSync(MAN, 'utf8')).map(e => [e.audio_i
 const idxFile = path.join(AUD, 'index.json');
 const index = fs.existsSync(idxFile) ? JSON.parse(fs.readFileSync(idxFile, 'utf8')) : {};
 
+// mp3'e çevir (mono, 44.1 kHz, ~64 kbps; baştaki/sondaki sessizlik kırpılır). ffmpeg yoksa null.
+function toMp3(file) {
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-ac', '1', '-ar', '44100', '-af', 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse', '-b:a', '64k', '-f', 'mp3', 'pipe:1'], { maxBuffer: 64 * 1024 * 1024 });
+  return r.status === 0 && r.stdout && r.stdout.length ? r.stdout : null;
+}
 const take = [], unknown = [], empty = [];
 for (const f of fs.readdirSync(SRC).sort()) {
-  const m = f.match(/^(.+)\.(en|tr)\.mp3$/i); if (!m) continue;
+  // Sprint 7: uygulamadaki Kayıt Stüdyosu .webm / .m4a / .ogg verir (ya da .wav kayıtlar); bunlar ffmpeg ile mp3'e çevrilir
+  const m = f.match(/^(.+)\.(en|tr)\.(mp3|webm|m4a|ogg|wav)$/i); if (!m) continue;
   const e = man.get(m[1]), lang = m[2].toLowerCase(), text = e && (lang === 'en' ? e.en_text : e.tr_text);
   if (!e) { unknown.push(f); continue; }
   if (!text) { empty.push(f); continue; }
-  const b = fs.readFileSync(path.join(SRC, f)); if (!b.length) { empty.push(f); continue; }
+  let b = fs.readFileSync(path.join(SRC, f)); if (!b.length) { empty.push(f); continue; }
+  if (m[3].toLowerCase() !== 'mp3') { b = toMp3(path.join(SRC, f)); if (!b) { empty.push(f + ' (mp3\'e çevrilemedi: ffmpeg kurulu mu?)'); continue; } }
   take.push({ k: lang + '|' + text, b, f });
 }
 console.log(`${take.length} ses alınacak` + (unknown.length ? `, ${unknown.length} dosyanın kimliği listede yok: ${unknown.slice(0, 5).join(', ')}${unknown.length > 5 ? ' …' : ''}` : '') + (empty.length ? `, ${empty.length} dosya boş ya da o dilde metni yok` : ''));

@@ -3343,3 +3343,38 @@ html.quiet #stop .st-home{min-height:96px;min-width:96px}
 html.quiet .fn-skip{min-height:96px;min-width:96px}
 .post-prev{display:block;max-width:min(100%,320px);border-radius:12px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 @media (prefers-reduced-motion:reduce){.fn-it{transition:none}}
+/* ---- Sprint 7: sadeleştir ve birleştir ---- */
+/* yana taşma yok: yatay şeritler kendi içinde kayar, sayfa kaymaz */
+.scr{overflow-x:clip}
+/* 3–4 yaş: kilit simgesi yok (durak yalnız soluk görünür); çocuk ekranında ebeveyn düğmeleri yok (ebeveyn köşesi ana ekranda) */
+html.quiet .jn-lk{display:none}
+html.quiet #home .top #toSet,html.quiet #home .top #toParent,html.quiet #home .top .stars{display:none}
+/* 3–4 yaş: okumaya dayalı uzun açıklamalar gizli (rehber sesli söyler) */
+html.quiet #atelier #tip,html.quiet #values .vt-h,html.quiet #values>p.small,html.quiet #values .vtreec>p{display:none}
+html.quiet #feel #fCalm,html.quiet #feel #fStart{min-height:96px;min-width:96px}
+#listen .mv-card>span:nth-child(2){display:flex;flex-direction:column}
+html.quiet #listen .mv-card small,html.quiet #listen .mv-card i{display:none}
+/* 5–7 yaş seçim yükü: Oyunlar grupları tek sıra, yana kayar (masal rafları gibi); ekran 4 telefon boyundan ~1,5'e iner */
+html:not(.quiet) #games .gm-g{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 12px}
+html:not(.quiet) #games .gm-g::-webkit-scrollbar{display:none}
+html:not(.quiet) #games .gm-g>button{flex:0 0 150px;scroll-snap-align:start}
+/* uzun masal başlıkları iki satırda kısalır */
+#tales .tshelf b,#tales .pt-row b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* yeni çıkartma rozeti: sağ üst köşe, resimli, yazısız */
+.stk-badge{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:65;width:84px;height:84px;border-radius:50%;background:#FFF8E1;border:4px solid #FFD36B;box-shadow:0 6px 16px rgba(30,40,80,.25);display:grid;place-items:center;opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.6,1)}
+.stk-badge.on{opacity:1;transform:scale(1)}
+.stk-art{width:64px;height:64px;display:block}.stk-art svg{width:100%;height:100%;display:block}
+.stk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.stk-badge{transition:opacity .2s}}
+/* Kayıt Stüdyosu (ebeveyn) */
+.kayit{display:none;position:fixed;inset:0;z-index:72;background:rgba(21,26,61,.6);overflow:auto;padding:16px}
+.kayit.on{display:block}
+.ky-box{max-width:640px;margin:0 auto;background:var(--card,#fff);color:var(--ink);border-radius:24px;padding:16px 18px 20px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.ky-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.ky-top h2{margin:0;font-size:22px}
+.ky-g,.ky-l{margin:8px 0}.ky-prog{display:flex;align-items:center;gap:8px;margin:8px 0}
+.ky-bar{flex:1;height:10px;border-radius:6px;background:#e6e8f0;overflow:hidden;display:block}.ky-bar i{display:block;height:100%;background:#3fa796}
+.ky-card{border:3px solid #e6e8f0;border-radius:20px;padding:12px 14px;margin:8px 0}.ky-card.ok{border-color:#3fa796}
+.ky-t{font-size:24px;line-height:1.35;font-weight:700;margin:8px 0 12px}
+.ky-act,.ky-nav{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.ky-rec.on{background:#c62828;color:#fff}
+.ad-l{margin:6px 0 8px;padding-left:22px}.ad-l li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed #e6e8f0}

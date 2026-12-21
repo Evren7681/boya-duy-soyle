@@ -7,12 +7,27 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-20.74` (Sprint 6: uyarlanır zorluk, Usta Görevleri, Fener Avı, Aile Kartpostalı); 2026-12-20'de yayınlandı, 47 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.74` (87 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-21.75` (Sprint 7: sadeleştir ve birleştir + Kayıt Stüdyosu + Aile Deneme Kartı) |
+| **`main` üzerinde** | `.75` (89 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.75` Sprint 7: "Sadeleştir ve birleştir"** (6 gözlü tarama sonrası, yeni oyun özelliği yok)
+   - **Tek ev:** her çocuk ekranının sol üstündeki düğme artık "🏠 Ana ekran" (`data-go="home0"` → `homeScr()`); eskiden "Harita" yazıp haritaya götürüyordu.
+     Harita yalnız Kasaba kapısından (ya da ebeveyn "açılış: harita" seçtiyse) açılır.
+   - **3–4 yaş:** sayfa yana taşmıyor (`.scr{overflow-x:clip}`), haritada kilit simgesi yok (durak yalnız soluk), Boya ekranında ⚙️ / 🔒 / ★ sayacı yok
+     (ebeveyn köşesi ana ekranda), Atölye ipucu paragrafı ve Değerler açıklamaları gizli, Duygular düğmeleri 96 px, Dinle kartındaki yapışık yazı düzeldi.
+   - **5–7 yaş:** Oyunlar grupları tek sıra, yana kayan raf (ekran ~4 telefon boyundan kısaldı); uzun masal başlıkları 2 satırda kısalır.
+   - **Yeni çıkartma:** yazılı baloncuk yerine sağ üstte resimli rozet + yıldız sesi (ekran okuyucuya adı).
+   - **Kayıt Stüdyosu (öneri A, ebeveyn paneli):** `audio/manifest.json`'dan öncelik sırasıyla cümleler (rehber → övgü → uyku → oyun arkadaşı); Türkçe / İngilizce;
+     Kaydet (en çok 20 sn) → Dinle → Sil; ilerleme çubuğu. Kayıt IndexedDB'de (`vr|<anahtar>`) ve uygulama o cümleyi hemen kayıttan çalar (`VOXL`, `voxHas`).
+     "Kayıtları indir (.zip)" → `<audio_id>.<dil>.webm`; `tools/ses-ice-aktar.mjs` artık webm / m4a / ogg / wav alır ve ffmpeg ile mp3'e çevirir (sessizlik kırpılır).
+   - **Aile Deneme Kartı (öneri B, ebeveyn paneli):** son 7 günde ekranlarda geçen süre ve açılış sayısı, hiç açılmayan kapılar, son oturumun bittiği ekran; yalnız cihazda.
+   - `kayit.js` yeni modül (BDS_APP köprüsü). Yeni testler: `kayit-studyo` (sahte mikrofonla gerçek kayıt, çalma, zip, ffmpeg içe aktarma), `sadelik`.
+   - **Yapılmayanlar (bilerek):** Duygular ekranındaki iki seçicinin birleştirilmesi (biri günlük duygu kaydı + nefes daveti, diğeri duygu araçları; hangisinin
+     kalacağı ürün kararı, kullanıcıya soruldu); ebeveyn ayarlarının katlanır yapılması (20+ test ayarlara doğrudan erişiyor; ayrı bir turda testlerle birlikte);
+     app.js bölme denemesi; gizlilik metnindeki `[iletişim adresi]` (adresi kullanıcı verecek).
 1. **`.74` Sprint 6: "Büyüyen meydan okuma"**
    - **Kendiliğinden ayarlanan zorluk** (`bakim.js` `zorluk/secenek/ipucu`): Kuaför, Garaj ve Pist'te her adımın ilk denemesi kaydedilir (`P.zor`). Son 8 denemede
      ≤ %50 → bir basamak kolay (daha az seçenek, ilk yanlışta doğru alet parlar), ≥ %90 → bir basamak zor (3–4 yaşta 3 seçenek, ipucu 3. yanlışta). Çocuğa seviye/puan yok;
