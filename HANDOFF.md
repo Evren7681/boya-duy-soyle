@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-20.74` (Sprint 6: uyarlanır zorluk, Usta Görevleri, Fener Avı, Aile Kartpostalı); 2026-12-20'de yayınlandı, 47 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-21.75` (Sprint 7: sadeleştir ve birleştir + Kayıt Stüdyosu + Aile Deneme Kartı) |
+| **Canlıda** | `2026-12-21.75` (Sprint 7: sadeleştir ve birleştir + Kayıt Stüdyosu + Aile Deneme Kartı); 2026-12-21'de yayınlandı, 48 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
 | **`main` üzerinde** | `.75` (89 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
