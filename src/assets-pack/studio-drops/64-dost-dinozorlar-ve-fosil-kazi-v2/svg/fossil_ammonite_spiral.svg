@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Ammonit Kabuğu">
+  <defs><filter id="p64f_fossil_ammonite_spiral_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p64f_fossil_ammonite_spiral_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FAF0E0" stroke="#3D322C" stroke-width="6"/>
+    
+      <circle cx="160" cy="160" r="78" fill="#FFFDF8" stroke="#3D322C" stroke-width="6.5"/>
+      <path d="M160 160 m-6 0 a6 6 0 1 0 12 0 a16 16 0 1 0 -32 0 a28 28 0 1 0 56 0 a42 42 0 1 0 -84 0 a56 56 0 1 0 112 0" fill="none" stroke="#3D322C" stroke-width="6.5" stroke-linecap="round"/>
+    <polygon points="246,72 254,88 272,90 258,102 262,118 246,110 230,118 234,102 220,90 238,88" fill="#F2CC6B" stroke="#3D322C" stroke-width="3.5"/>
+  </g>
+</svg>

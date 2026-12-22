@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Kaptan Lulu">
+  <defs><filter id="p62_actor_captain_lulu_actor_captain_lulu_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p62_actor_captain_lulu_actor_captain_lulu_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FCEEE9" stroke="#3D322C" stroke-width="6"/>
+    
+      <rect x="152" y="246" width="16" height="54" rx="7" fill="#D8B38E" stroke="#3D322C" stroke-width="4.5"/>
+      <!-- Striped Sailor Coat -->
+      <rect x="108" y="186" width="104" height="68" rx="26" fill="#73AECF" stroke="#3D322C" stroke-width="6"/>
+      <line x1="112" y1="212" x2="208" y2="212" stroke="#FFFDF8" stroke-width="8"/>
+      <line x1="112" y1="232" x2="208" y2="232" stroke="#FFFDF8" stroke-width="8"/>
+      <!-- Fox Ears & Captain Cap -->
+      <polygon points="108,118 118,68 148,104" fill="#D9824C" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+      <polygon points="212,118 202,68 172,104" fill="#D9824C" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+      <circle cx="160" cy="142" r="48" fill="#D9824C" stroke="#3D322C" stroke-width="6"/>
+      <path d="M124 148 Q160 182 196 148 L190 176 Q160 192 130 176 Z" fill="#FFFDF8"/>
+      <!-- Captain Cap -->
+      <path d="M120 100 Q160 72 200 100 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="5.5"/>
+      <rect x="122" y="96" width="76" height="14" rx="6" fill="#2A395D" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="160" cy="88" r="6" fill="#F2CC6B" stroke="#3D322C" stroke-width="3"/>
+      <circle cx="143" cy="136" r="5.5" fill="#3D322C"/>
+      <circle cx="177" cy="136" r="5.5" fill="#3D322C"/>
+      <circle cx="160" cy="149" r="5.5" fill="#3D322C"/>
+      <path d="M148 160 Q160 169 172 160" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

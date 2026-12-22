@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Kelime Kâşifi">
+  <defs><filter id="p60s_stamp_word_explorer_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.042" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.12" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p60s_stamp_word_explorer_paper)">
+    <circle cx="160" cy="160" r="140" fill="#EAF4FA" stroke="#3D322C" stroke-width="7"/>
+    <circle cx="160" cy="160" r="120" fill="none" stroke="#73AECF" stroke-width="5" stroke-dasharray="12 8"/>
+    <circle cx="160" cy="160" r="64" fill="#73AECF" stroke="#3D322C" stroke-width="6"/>
+      <ellipse cx="160" cy="160" rx="30" ry="64" fill="none" stroke="#3D322C" stroke-width="4.5"/>
+      <line x1="96" y1="160" x2="224" y2="160" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="212" cy="108" r="14" fill="#F2CC6B" stroke="#3D322C" stroke-width="4"/>
+  </g>
+</svg>

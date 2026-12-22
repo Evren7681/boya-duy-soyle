@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Bayraklı Büyük Kale">
+  <defs><filter id="p68c_castle_3_grand_flagged_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p68c_castle_3_grand_flagged_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FFF8E3" stroke="#3D322C" stroke-width="6"/>
+    
+      <ellipse cx="160" cy="260" rx="116" ry="18" fill="#DFB676" opacity="0.6"/>
+      <!-- Tall Central Spire -->
+      <rect x="132" y="96" width="56" height="84" rx="8" fill="#F0D3A0" stroke="#3D322C" stroke-width="6"/>
+      <line x1="160" y1="96" x2="160" y2="44" stroke="#3D322C" stroke-width="5" stroke-linecap="round"/>
+      <polygon points="160,46 206,60 160,74" fill="#D96B52" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="104" y="152" width="112" height="104" rx="8" fill="#F0D3A0" stroke="#3D322C" stroke-width="6"/>
+      <rect x="62" y="118" width="52" height="138" rx="10" fill="#DFB676" stroke="#3D322C" stroke-width="6"/>
+      <rect x="206" y="118" width="52" height="138" rx="10" fill="#DFB676" stroke="#3D322C" stroke-width="6"/>
+      <polygon points="56,122 88,78 120,122" fill="#EC9A5B" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+      <polygon points="200,122 232,78 264,122" fill="#EC9A5B" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M132 256 L132 208 A28 28 0 0 1 188 208 L188 256 Z" fill="#8C5E3C" stroke="#3D322C" stroke-width="5.5"/>
+      <circle cx="160" cy="172" r="12" fill="#F2CC6B" stroke="#3D322C" stroke-width="3.5"/>
+  </g>
+</svg>

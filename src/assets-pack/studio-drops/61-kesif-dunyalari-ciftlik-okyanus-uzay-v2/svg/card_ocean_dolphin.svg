@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Yunus">
+  <defs><filter id="p61_card_ocean_dolphin_card_ocean_dolphin_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p61_card_ocean_dolphin_card_ocean_dolphin_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#EAF4FA" stroke="#3D322C" stroke-width="6"/>
+    
+      <!-- Joyful Leaping Dolphin -->
+      <path d="M62 204 Q88 106 178 108 C222 108 250 138 258 164 C236 168 220 176 204 186 C182 168 142 174 114 214 L84 236 L92 202 Z" fill="#73AECF" stroke="#3D322C" stroke-width="6.5" stroke-linejoin="round"/>
+      <path d="M138 112 Q150 74 176 106" fill="#73AECF" stroke="#3D322C" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M126 174 Q166 150 212 164" fill="none" stroke="#EAF6FC" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="206" cy="136" r="6" fill="#3D322C"/>
+      <path d="M214 152 Q228 158 238 150" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Water Splash Arc -->
+      <path d="M66 248 Q112 228 160 248 Q208 268 254 248" fill="none" stroke="#56A3A6" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="96" cy="112" r="10" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.5"/>
+      <circle cx="242" cy="102" r="8" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.5"/>
+  </g>
+</svg>

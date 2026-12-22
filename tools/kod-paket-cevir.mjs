@@ -15,20 +15,23 @@ const temizle=s=>s.replace(/https?:\/\/www\.w3\.org\/(2000\/svg|1999\/xlink)/g,'
 const SES_RE=/\bwindow\.AudioContext\s*\|\|\s*window\.webkitAudioContext\b/g;
 const SES_KAPAT=/setTimeout\(\s*\(\)\s*=>\s*ctx\.close\(\)\.catch\(\(\)\s*=>\s*\{\s*\}\)\s*,\s*\d+\s*\);?/g;
 const SES_YARDIM="const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};\n";
-const windowOk=s=>(s.match(/\bwindow\s*[.[]/g)||[]).length===(s.match(/\bwindow\.BDS_[A-Z0-9_]+\s*=/g)||[]).length;
+// tırnak içindeki metin (ör. masal cümlesindeki "from the window.") kod sayılmaz; yalnız gerçek window erişimleri sayılır
+const metinsiz=s=>s.replace(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g,"''");
+const windowOk=s0=>{const s=metinsiz(s0);return (s.match(/\bwindow\s*[.[]/g)||[]).length===(s.match(/\bwindow\.BDS_[A-Z0-9_]+\s*=/g)||[]).length};
 // 43 ve sonrası (v2 kitleri) INTEGRATION_CONTRACT.md yerine manifest.json'da "module" alanıyla gelir; aynı metin denetiminden geçer
-const v2Kit=ad=>{try{const m=JSON.parse(fs.readFileSync(path.join(SRC,ad,'manifest.json'),'utf8'));return parseInt(ad,10)>=43&&typeof m.module==='string'&&fs.existsSync(path.join(SRC,ad,m.module))}catch(e){return false}};
+const v2Kit=ad=>{try{const m=JSON.parse(fs.readFileSync(path.join(SRC,ad,'manifest.json'),'utf8'));const md=m.module||m.moduleFile;return parseInt(ad,10)>=43&&typeof md==='string'&&fs.existsSync(path.join(SRC,ad,md))}catch(e){return false}};
 export function paketler(){return fs.readdirSync(SRC,{withFileTypes:true}).filter(d=>d.isDirectory()&&/^\d\d[a-z]?-/.test(d.name)&&(fs.existsSync(path.join(SRC,d.name,'INTEGRATION_CONTRACT.md'))||v2Kit(d.name))).map(d=>d.name).sort()}
 // Denetimden geçmeyen ve uygulamanın zaten kendisi yaptığı işlevler okunmadan önce metinden çıkarılır (paket kodu çalıştırılmaz):
 // 46 playMelodySequence (zamanlayıcıyla nota dizisi; uygulama tone() ile çalar), 56 speakBilingualText / stopStorySpeech (tarayıcı konuşmasına
 // doğrudan erişir; uygulama say() / sayTr() ve aile kayıtlarını kullanır). İşlev gövdesi süslü ayraç sayılarak silinir, nesnedeki adı da kaldırılır.
-const CIKAR={'46':['playMelodySequence'],'56':['speakBilingualText','stopStorySpeech']};
+const CIKAR={'46':['playMelodySequence'],'56':['speakBilingualText','stopStorySpeech'],'69':['speakWorldGreeting']};
 function cikarIslev(s,ad,n){const i=s.indexOf(`export function ${n}(`);if(i<0)throw new Error(`${ad}: çıkarılacak işlev yok: ${n}`);
   let j=s.indexOf('{',s.indexOf(')',i)),d=0;for(;j<s.length;j++){if(s[j]==='{')d++;else if(s[j]==='}'){d--;if(!d)break}}
   s=s.slice(0,i)+`/* ${n}: dönüştürmede çıkarıldı (tools/kod-paket-cevir.mjs CIKAR) */`+s.slice(j+1);
   return s.replace(new RegExp(`^\\s*${n},?[ \\t]*\\n`,'m'),'')}
 function cevirPaket(ad){const dir=path.join(SRC,ad),dosyalar=fs.readdirSync(dir).filter(f=>f.endsWith('.js')).sort(),parca={},bag={},globaller=[];
-  for(const f of dosyalar){let s=fs.readFileSync(path.join(dir,f),'utf8');for(const n of CIKAR[ad.slice(0,2)]||[])if(s.includes(`export function ${n}(`))s=cikarIslev(s,ad,n);s=s.replace(SES_RE,'__bdsSes()');
+  const disari=[];
+  for(const f of dosyalar){let s=fs.readFileSync(path.join(dir,f),'utf8');for(const n of CIKAR[ad.slice(0,2)]||[])if(s.includes(`export function ${n}(`))s=cikarIslev(s,ad,n);const ihr=[...s.matchAll(/^export\s+(?:const|function|let|class)\s+([A-Za-z_$][\w$]*)/gm)].map(m=>m[1]);s=s.replace(SES_RE,'__bdsSes()');
     // ortak ses bağlamı kapatılmaz: paketin "her seste yeni bağlam aç, sonra kapat" kalıbı yalnız bu biçimiyle kaldırılır
     if(s.includes('__bdsSes()'))s=s.replace(SES_KAPAT,'/* ortak ses bağlamı kapatılmaz */');const t=temizle(s);
     if(t.includes('__bdsSes()')&&/\.close\s*\(/.test(t))throw new Error(`${ad}/${f}: ortak ses bağlamını kapatan kod var`);
@@ -39,19 +42,28 @@ function cevirPaket(ad){const dir=path.join(SRC,ad),dosyalar=fs.readdirSync(dir)
     if(/^\s*import\b/m.test(s))throw new Error(`${ad}/${f}: çözülemeyen import`);
     s=s.replace(/^\s*export\s*\{[\s\S]*?\};?[ \t]*$/gm,'').replace(/^export\s+(const|function|let|class)\s/gm,'$1 ');
     if(/^\s*export\b/m.test(s))throw new Error(`${ad}/${f}: çözülemeyen export`);
-    (s.match(/window\.(BDS_[A-Z0-9_]+)\s*=/g)||[]).forEach(g=>globaller.push(g.replace(/^window\.|\s*=$/g,'')));parca[f]=s}
+    (s.match(/window\.(BDS_[A-Z0-9_]+)\s*=/g)||[]).forEach(g=>globaller.push(g.replace(/^window\.|\s*=$/g,'')));parca[f]=s;disari.push(...ihr)}
   const sira=[],ziyaret=new Set(),git=(f,yol=[])=>{if(yol.includes(f))throw new Error(`${ad}: döngüsel import ${yol.concat(f).join(' → ')}`);if(ziyaret.has(f))return;bag[f].forEach(d=>git(d,yol.concat(f)));ziyaret.add(f);sira.push(f)};
-  dosyalar.forEach(f=>git(f));if(!globaller.length)throw new Error(`${ad}: window.BDS_* bulunamadı`);
+  dosyalar.forEach(f=>git(f));
+  // 58+ kitleri kendini window'a yazmaz (yalnız export eder): dışa açtığı adlar dönüştürmede tek bir window.BDS_PACKNN nesnesinde toplanır
+  if(!globaller.length&&parseInt(ad,10)>=58&&disari.length){const g='BDS_PACK'+parseInt(ad,10),son=sira.length?sira[sira.length-1]:dosyalar[dosyalar.length-1];
+    parca[son]+=`\nif(typeof window!=='undefined')window.${g}={${[...new Set(disari)].join(',')}};\n`;globaller.push(g)}
+  if(!globaller.length)throw new Error(`${ad}: window.BDS_* bulunamadı`);
   return {ad,globaller,kod:`// ---- ${ad} (${sira.join(', ')}) ----\n(function(){'use strict';\n${sira.some(f=>parca[f].includes('__bdsSes()'))?SES_YARDIM:''}${sira.map(f=>parca[f]).join('\n')}\n})();\n`}}
 // Açılış bütçesi: 01–15 açılışta yüklenir (studio-paketler.js); 16 ve sonrası (dünya ekranları, şenlik/keşif hikâyeleri) ayrı dosyada,
 // yalnız Oyunlar / Masallar ekranına girilince yüklenir (studio-paketler-2.js, app.js pk2()).
 const OUT2=path.join(ROOT,'studio-paketler-2.js');export const GEC=ad=>{const n=parseInt(ad,10);return n>=16&&n<43&&!(n>=40&&n<=42)};
 // 43 ve sonrası (v2 ekran kitleri): studio-paketler-3.js, açılışı bekletmez; uygulama ilk çizimden sonra boşta yükler (app.js pk3()).
-const OUT3=path.join(ROOT,'studio-paketler-3.js');export const UC=ad=>parseInt(ad,10)>=43;  // 40–42 uygulama kabuğu: açılışta
+const OUT3=path.join(ROOT,'studio-paketler-3.js');export const UC=ad=>{const n=parseInt(ad,10);return n>=43&&n<58};
+// 58+ (dünya kitleri): studio-paketler-4.js, dünyalarla birlikte (pk2) ya da ebeveyn paneli / Kim oynuyor açılınca yüklenir
+const OUT4=path.join(ROOT,'studio-paketler-4.js');export const DORT=ad=>parseInt(ad,10)>=58;
+// Sprint 13: açılış dosyasındaki ekran-özel paketler (masal sahneleri 03a/03b, terzi 04, garaj 05, iyilik ağacı ve nefes 06, meslek hikâyeleri 15)
+// studio-paketler-1b.js'e; açılıştan hemen sonra boşta yüklenir, o ekranlar açılmadan önce app.js pk1b() bekler.
+const OUT1B=path.join(ROOT,'studio-paketler-1b.js');export const B1=ad=>/^(03a|03b|04|05|06|15)-/.test(ad);  // 40–42 uygulama kabuğu: açılışta
 const baslik=L=>`// ÜRETİLDİ: node tools/kod-paket-cevir.mjs; elle değiştirme. Kaynak: src/assets-pack/studio-drops/NN-*/ (${L.map(p=>p.ad.slice(0,3).replace(/-$/,'')).join(', ')})\n${L.map(p=>p.kod).join('')}`;
 export function uret(){const P=paketler().filter(ad=>fs.readdirSync(path.join(SRC,ad)).some(f=>f.endsWith('.js'))).map(cevirPaket),tum=P.flatMap(p=>p.globaller);
   if(new Set(tum).size!==tum.length)throw new Error('iki paket aynı window.BDS_* adını kullanıyor');
-  return {P,kod:umiAd(baslik(P.filter(p=>!GEC(p.ad)&&!UC(p.ad)))),kod2:umiAd(baslik(P.filter(p=>GEC(p.ad)))),kod3:umiAd(baslik(P.filter(p=>UC(p.ad))))}}
-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){const {P,kod,kod2,kod3}=uret();
-  if(process.argv.includes('--denetle')){for(const [f,k] of [[OUT,kod],[OUT2,kod2],[OUT3,kod3]]){const eski=fs.existsSync(f)?fs.readFileSync(f,'utf8'):'';if(eski!==k){console.error(`${path.basename(f)} güncel değil: node tools/kod-paket-cevir.mjs`);process.exit(1)}}console.log('studio-paketler.js + -2 + -3 güncel');}
-  else{fs.writeFileSync(OUT,kod);fs.writeFileSync(OUT2,kod2);fs.writeFileSync(OUT3,kod3);console.log(`studio-paketler.js (${Math.round(kod.length/1024)} KB) + studio-paketler-2.js (${Math.round(kod2.length/1024)} KB) + studio-paketler-3.js (${Math.round(kod3.length/1024)} KB): ${P.map(p=>`${p.ad} → ${p.globaller.join(',')}`).join(' · ')}`)}}
+  return {P,kod:umiAd(baslik(P.filter(p=>!GEC(p.ad)&&!UC(p.ad)&&!B1(p.ad)&&!DORT(p.ad)))),kod1b:umiAd(baslik(P.filter(p=>B1(p.ad)))),kod2:umiAd(baslik(P.filter(p=>GEC(p.ad)))),kod3:umiAd(baslik(P.filter(p=>UC(p.ad)))),kod4:umiAd(baslik(P.filter(p=>DORT(p.ad))))}}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){const {P,kod,kod1b,kod2,kod3,kod4}=uret();
+  if(process.argv.includes('--denetle')){for(const [f,k] of [[OUT,kod],[OUT1B,kod1b],[OUT2,kod2],[OUT3,kod3],[OUT4,kod4]]){const eski=fs.existsSync(f)?fs.readFileSync(f,'utf8'):'';if(eski!==k){console.error(`${path.basename(f)} güncel değil: node tools/kod-paket-cevir.mjs`);process.exit(1)}}console.log('studio-paketler.js + -2 + -3 güncel');}
+  else{fs.writeFileSync(OUT,kod);fs.writeFileSync(OUT1B,kod1b);fs.writeFileSync(OUT2,kod2);fs.writeFileSync(OUT3,kod3);fs.writeFileSync(OUT4,kod4);console.log(`studio-paketler.js (${Math.round(kod.length/1024)} KB) + -1b (${Math.round(kod1b.length/1024)} KB) + studio-paketler-2.js (${Math.round(kod2.length/1024)} KB) + studio-paketler-3.js (${Math.round(kod3.length/1024)} KB) + -4 (${Math.round(kod4.length/1024)} KB): ${P.map(p=>`${p.ad} → ${p.globaller.join(',')}`).join(' · ')}`)}}

@@ -1,0 +1,59 @@
+{
+  "packNo": 70,
+  "folder": "70-cayir-bocekleri-ve-kelebek-bahcesi-v2",
+  "title": "Paket 70 — Çayır Böcekleri & Kelebek Gözlem Bahçesi UI Seti v2",
+  "module": "meadow-butterfly-garden-v2.js",
+  "svgCount": 10,
+  "files": [
+    {
+      "file": "scene_sunny_meadow_garden.svg",
+      "label": "Güneşli Çayır & Kelebek Bahçesi",
+      "kind": "scene-16x9"
+    },
+    {
+      "file": "scene_twilight_firefly_garden.svg",
+      "label": "Alacakaranlık Ateşböceği Bahçesi",
+      "kind": "scene-16x9"
+    },
+    {
+      "file": "bug_ladybug.svg",
+      "label": "Uğur Böceği (Ladybug)",
+      "kind": "bug-320"
+    },
+    {
+      "file": "bug_blue_butterfly.svg",
+      "label": "Mavi Kelebek (Blue Butterfly)",
+      "kind": "bug-320"
+    },
+    {
+      "file": "bug_honeybee.svg",
+      "label": "Bal Arısı (Honeybee)",
+      "kind": "bug-320"
+    },
+    {
+      "file": "bug_firefly.svg",
+      "label": "Ateşböceği (Firefly)",
+      "kind": "bug-320"
+    },
+    {
+      "file": "tool_magnifying_glass.svg",
+      "label": "Ahşap Büyüteç (Magnifying Glass)",
+      "kind": "tool-320"
+    },
+    {
+      "file": "tool_daisy_flower.svg",
+      "label": "Beyaz Papatya (Daisy Flower)",
+      "kind": "tool-320"
+    },
+    {
+      "file": "tool_clover_leaf.svg",
+      "label": "Dört Yapraklı Yonca (Four-Leaf Clover)",
+      "kind": "tool-320"
+    },
+    {
+      "file": "tool_meadow_jar.svg",
+      "label": "Açık Gözlem Feneri (Open Meadow Lantern)",
+      "kind": "tool-320"
+    }
+  ]
+}

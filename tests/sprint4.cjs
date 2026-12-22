@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const U=await srv.start();const b=await chromium.launch();
   const page=async(o={})=>{const cx=await b.newContext({viewport:{width:1024,height:768},serviceWorkers:'block'});const p=await cx.newPage();p.on('pageerror',e=>fail('JS'+(o.tag?' ('+o.tag+')':'')+': '+e.message));
     if(o.time)await p.clock.setFixedTime(new Date(o.time));if(o.flags)await p.addInitScript(f=>{window.BDS_FLAGS=f},o.flags);
-    if(o.noPack)await p.route('**/studio-paketler.js',r=>r.fulfill({contentType:'text/javascript',body:''}));
+    if(o.noPack){await p.route('**/studio-paketler.js',r=>r.fulfill({contentType:'text/javascript',body:''}));await p.route('**/studio-paketler-1b.js',r=>r.fulfill({contentType:'text/javascript',body:''}))}
     await p.addInitScript(()=>{window.__said=[];const ss=window.speechSynthesis;if(ss)ss.speak=u=>{window.__said.push(u.text);setTimeout(()=>{try{u.onend&&u.onend()}catch(e){}},20)}});
     await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,';window.__t={show,day,dk,save,openTailor,openGarage,gaRender,gaTrackGo,gaFinish,missionToday,missionFriend,renderStop,mlLoad,get TK(){return TK},get GA(){return GA},get P(){return P},get pid(){return pid},get scr(){return scr},get pic(){return pic}}}')})});
     await p.goto(U);if(o.intro)return p;
@@ -40,7 +40,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   await p.close();
   // ---- 4) açılış: paket dosyası açılışı belirgin yavaşlatmaz (CPU 4×) ----
   const tOpen=async noPack=>{const cx=await b.newContext({viewport:{width:1024,height:768},serviceWorkers:'block'});const q=await cx.newPage();const c=await cx.newCDPSession(q);await c.send('Emulation.setCPUThrottlingRate',{rate:4});
-    if(noPack)await q.route('**/studio-paketler.js',r=>r.fulfill({contentType:'text/javascript',body:''}));const t0=Date.now();await q.goto(U);await q.waitForSelector('#wGuest',{state:'visible'});const t=Date.now()-t0;await cx.close();return t};
+    if(noPack){await q.route('**/studio-paketler.js',r=>r.fulfill({contentType:'text/javascript',body:''}));await q.route('**/studio-paketler-1b.js',r=>r.fulfill({contentType:'text/javascript',body:''}))}const t0=Date.now();await q.goto(U);await q.waitForSelector('#wGuest',{state:'visible'});const t=Date.now()-t0;await cx.close();return t};
   {const a=[],n=[];for(let k=0;k<2;k++){a.push(await tOpen(false));n.push(await tOpen(true))}const d=Math.min(...a)-Math.min(...n);if(d>350)fail(`paket dosyası açılışı ${d} ms yavaşlatıyor`)}
   // ---- 5) ilk 15 saniye: güven kartları; Aile paketi yalnız bayrak açıkken, satın alma düğmesi yok ----
   p=await page({intro:true});await p.waitForTimeout(400);

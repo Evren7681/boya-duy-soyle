@@ -1,0 +1,59 @@
+{
+  "packNo": 71,
+  "folder": "71-gunesli-spor-ve-hareket-olimpiyatlari-v2",
+  "title": "Paket 71 — Güneşli Spor & Hareket Olimpiyatları UI Seti v2",
+  "module": "sunny-sports-movement-v2.js",
+  "svgCount": 10,
+  "files": [
+    {
+      "file": "scene_sunny_sports_field.svg",
+      "label": "Güneşli Çimen Spor Alanı",
+      "kind": "scene-16x9"
+    },
+    {
+      "file": "scene_friendship_podium.svg",
+      "label": "Dostluk Kürsüsü & Madalya Şenliği",
+      "kind": "scene-16x9"
+    },
+    {
+      "file": "move_frog_jump.svg",
+      "label": "Kurbağa Zıplayışı (Frog Jump)",
+      "kind": "move-320"
+    },
+    {
+      "file": "move_tree_balance.svg",
+      "label": "Ağaç Duruşu Dengesi (Tree Balance)",
+      "kind": "move-320"
+    },
+    {
+      "file": "move_rainbow_stretch.svg",
+      "label": "Gökkuşağı Esnemesi (Rainbow Stretch)",
+      "kind": "move-320"
+    },
+    {
+      "file": "move_circle_jog.svg",
+      "label": "Çember Koşusu (Circle Jog)",
+      "kind": "move-320"
+    },
+    {
+      "file": "reward_friendship_cup.svg",
+      "label": "Dostluk Kupası (Friendship Cup)",
+      "kind": "reward-320"
+    },
+    {
+      "file": "reward_rainbow_medal.svg",
+      "label": "Gökkuşağı Madalyası (Rainbow Medal)",
+      "kind": "reward-320"
+    },
+    {
+      "file": "equip_pastel_hoop.svg",
+      "label": "Pastel Oyun Çemberi (Play Hoop)",
+      "kind": "reward-320"
+    },
+    {
+      "file": "equip_water_bottle.svg",
+      "label": "Su Matarası (Water Bottle)",
+      "kind": "reward-320"
+    }
+  ]
+}

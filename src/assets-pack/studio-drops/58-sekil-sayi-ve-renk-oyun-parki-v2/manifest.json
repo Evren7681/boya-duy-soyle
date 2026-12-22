@@ -1,0 +1,79 @@
+{
+  "packageId": "58-sekil-sayi-ve-renk-oyun-parki-v2",
+  "title": "Paket 58 — Şekil, Sayı & Renk Karışım Oyun Parkı UI Seti v2",
+  "artBibleVersion": "2.0",
+  "module": "shapes-colors-playground-v2.js",
+  "svgCount": 10,
+  "assets": [
+    {
+      "id": "scene_playground_counting_meadow",
+      "file": "svg/scene_playground_counting_meadow.svg",
+      "category": "scene",
+      "label": "Güneşli Şekil & Sayı Parkı",
+      "dimensions": "1280x720"
+    },
+    {
+      "id": "scene_color_mixing_atelier",
+      "file": "svg/scene_color_mixing_atelier.svg",
+      "category": "scene",
+      "label": "Sihirli Renk Karışım Masası",
+      "dimensions": "1280x720"
+    },
+    {
+      "id": "friend_circle_sun",
+      "file": "svg/friend_circle_sun.svg",
+      "category": "shape_friend",
+      "label": "Daire (1)",
+      "dimensions": "320x320"
+    },
+    {
+      "id": "friend_triangle_tent",
+      "file": "svg/friend_triangle_tent.svg",
+      "category": "shape_friend",
+      "label": "Üçgen (3)",
+      "dimensions": "320x320"
+    },
+    {
+      "id": "friend_square_gift",
+      "file": "svg/friend_square_gift.svg",
+      "category": "shape_friend",
+      "label": "Kare (4)",
+      "dimensions": "320x320"
+    },
+    {
+      "id": "friend_star_kite",
+      "file": "svg/friend_star_kite.svg",
+      "category": "shape_friend",
+      "label": "Yıldız (5)",
+      "dimensions": "320x320"
+    },
+    {
+      "id": "jar_red_berry",
+      "file": "svg/jar_red_berry.svg",
+      "category": "color_jar",
+      "label": "Kırmızı",
+      "dimensions": "320x320"
+    },
+    {
+      "id": "jar_yellow_sun",
+      "file": "svg/jar_yellow_sun.svg",
+      "category": "color_jar",
+      "label": "Sarı",
+      "dimensions": "320x320"
+    },
+    {
+      "id": "jar_blue_sky",
+      "file": "svg/jar_blue_sky.svg",
+      "category": "color_jar",
+      "label": "Mavi",
+      "dimensions": "320x320"
+    },
+    {
+      "id": "jar_rainbow_mix",
+      "file": "svg/jar_rainbow_mix.svg",
+      "category": "color_jar",
+      "label": "Karışım Kâsesi",
+      "dimensions": "320x320"
+    }
+  ]
+}

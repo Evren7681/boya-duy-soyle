@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Tahta Lokomotif">
+  <defs><filter id="exp72_toy_wooden_train_toy_wooden_train_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#exp72_toy_wooden_train_toy_wooden_train_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FCEEE9" stroke="#3D322C" stroke-width="6"/>
+    
+      <rect x="78" y="130" width="164" height="78" rx="18" fill="#D96B52" stroke="#3D322C" stroke-width="6.5"/>
+      <rect x="164" y="88" width="70" height="54" rx="12" fill="#7AB0D8" stroke="#3D322C" stroke-width="6"/>
+      <rect x="96" y="96" width="28" height="38" rx="8" fill="#F2CC6B" stroke="#3D322C" stroke-width="5.5"/>
+      <circle cx="114" cy="218" r="24" fill="#9E6E46" stroke="#3D322C" stroke-width="6"/>
+      <circle cx="204" cy="218" r="24" fill="#9E6E46" stroke="#3D322C" stroke-width="6"/>
+      <circle cx="114" cy="218" r="8" fill="#F2CC6B"/><circle cx="204" cy="218" r="8" fill="#F2CC6B"/>
+  </g>
+</svg>

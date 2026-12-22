@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Kadife Kukla Tiyatrosu Sahnesi">
+  <defs>
+    <filter id="p62_scene_velvet_puppet_stage_scene_velvet_puppet_stage_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="p62_scene_velvet_puppet_stage_stagebg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2A3356"/>
+      <stop offset="100%" stop-color="#484C7A"/>
+    </linearGradient>
+    <linearGradient id="p62_scene_velvet_puppet_stage_woodstage" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D9B186"/>
+      <stop offset="100%" stop-color="#B07D56"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p62_scene_velvet_puppet_stage_scene_velvet_puppet_stage_paper)">
+    <!-- Starry Night Backdrop inside Theater -->
+    <rect width="1280" height="720" fill="url(#p62_scene_velvet_puppet_stage_stagebg)"/>
+    <circle cx="640" cy="250" r="180" fill="#F2CC6B" opacity="0.14"/>
+    <polygon points="460,180 468,198 488,200 473,212 478,230 460,220 442,230 447,212 432,200 452,198" fill="#FFF4C2" stroke="#3D322C" stroke-width="3"/>
+    <polygon points="820,170 828,188 848,190 833,202 838,220 820,210 802,220 807,202 792,190 812,188" fill="#FFF4C2" stroke="#3D322C" stroke-width="3"/>
+    <circle cx="640" cy="150" r="7" fill="#FFFDF8"/>
+    <!-- Warm Wooden Puppet Stage Floor -->
+    <rect x="0" y="515" width="1280" height="205" fill="url(#p62_scene_velvet_puppet_stage_woodstage)" stroke="#3D322C" stroke-width="6"/>
+    <line x1="0" y1="560" x2="1280" y2="560" stroke="#3D322C" stroke-width="4" opacity="0.35"/>
+    <!-- Left & Right Velvet Terracotta Curtains -->
+    <path d="M0 0 L285 0 C255 180 215 360 155 520 L0 520 Z" fill="#B85443" stroke="#3D322C" stroke-width="6"/>
+    <path d="M1280 0 L995 0 C1025 180 1065 360 1125 520 L1280 520 Z" fill="#B85443" stroke="#3D322C" stroke-width="6"/>
+    <!-- Golden Curtain Ties -->
+    <path d="M105 335 Q185 360 220 320" fill="none" stroke="#F2CC6B" stroke-width="14" stroke-linecap="round"/>
+    <path d="M1175 335 Q1095 360 1060 320" fill="none" stroke="#F2CC6B" stroke-width="14" stroke-linecap="round"/>
+    <!-- Top Scalloped Velvet Valance -->
+    <path d="M0 0 L1280 0 L1280 95 Q1170 150 1060 95 Q950 150 840 95 Q740 150 640 95 Q540 150 440 95 Q330 150 220 95 Q110 150 0 95 Z" fill="#C86D4A" stroke="#3D322C" stroke-width="6"/>
+    <!-- Golden Stage Arch Rim -->
+    <circle cx="640" cy="82" r="22" fill="#F2CC6B" stroke="#3D322C" stroke-width="5"/>
+  </g>
+</svg>

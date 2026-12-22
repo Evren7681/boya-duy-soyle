@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Keşif & Mantık">
+  <defs><filter id="p63_medal_weekly_chart_medal_weekly_chart_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p63_medal_weekly_chart_medal_weekly_chart_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#EEF5FA" stroke="#3D322C" stroke-width="6"/>
+    
+      <rect x="78" y="182" width="38" height="68" rx="12" fill="#81B29A" stroke="#3D322C" stroke-width="5.5"/>
+      <rect x="141" y="138" width="38" height="112" rx="12" fill="#F2CC6B" stroke="#3D322C" stroke-width="5.5"/>
+      <rect x="204" y="96" width="38" height="154" rx="12" fill="#73AECF" stroke="#3D322C" stroke-width="5.5"/>
+      <line x1="62" y1="252" x2="258" y2="252" stroke="#3D322C" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

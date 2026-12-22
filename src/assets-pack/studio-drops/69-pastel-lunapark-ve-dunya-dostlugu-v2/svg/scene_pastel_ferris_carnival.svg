@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Pastel Lunapark ve Dönme Dolap">
+  <defs>
+    <filter id="p69_scene_pastel_ferris_carnival_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="p69_csky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DDF0FA"/>
+      <stop offset="65%" stop-color="#FCEFE6"/>
+      <stop offset="100%" stop-color="#FBE3D3"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p69_scene_pastel_ferris_carnival_paper)">
+    <rect width="1280" height="720" fill="url(#p69_csky)"/>
+    <!-- Circus Tent Left -->
+    <polygon points="88,525 224,296 360,525" fill="#E5989B" stroke="#3D322C" stroke-width="6" stroke-linejoin="round"/>
+    <polygon points="160,525 224,296 288,525" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+    <!-- Rotating Pastel Ferris Wheel Right-Center -->
+    <line x1="780" y1="310" x2="660" y2="545" stroke="#3D322C" stroke-width="10" stroke-linecap="round"/>
+    <line x1="780" y1="310" x2="900" y2="545" stroke="#3D322C" stroke-width="10" stroke-linecap="round"/>
+    <g transform="rotate(15 780 310)">
+      <circle cx="780" cy="310" r="185" fill="none" stroke="#3D322C" stroke-width="7"/>
+      <line x1="595" y1="310" x2="965" y2="310" stroke="#3D322C" stroke-width="4.5"/>
+      <line x1="780" y1="125" x2="780" y2="495" stroke="#3D322C" stroke-width="4.5"/>
+      <line x1="650" y1="180" x2="910" y2="440" stroke="#3D322C" stroke-width="4.5"/>
+      <line x1="910" y1="180" x2="650" y2="440" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="780" cy="125" r="24" fill="#D96B52" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="965" cy="310" r="24" fill="#F2CC6B" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="780" cy="495" r="24" fill="#81B29A" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="595" cy="310" r="24" fill="#73AECF" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="910" cy="180" r="22" fill="#9F86C0" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="650" cy="440" r="22" fill="#EC9A5B" stroke="#3D322C" stroke-width="4.5"/>
+    </g>
+    <circle cx="780" cy="310" r="26" fill="#F2CC6B" stroke="#3D322C" stroke-width="5.5"/>
+    <!-- Meadow Festival Ground -->
+    <path d="M0 515 Q420 475 840 520 T1280 495 L1280 720 L0 720 Z" fill="#A6CE9C" stroke="#3D322C" stroke-width="6"/>
+  </g>
+</svg>

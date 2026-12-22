@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Su İç">
+  <defs><filter id="p59r_routine_drink_water_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.042" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.12" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p59r_routine_drink_water_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#ECF6FA" stroke="#3D322C" stroke-width="6"/>
+    <path d="M104 92 L216 92 L200 248 L120 248 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M112 146 Q160 134 208 146 L198 242 L122 242 Z" fill="#73AECF" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="144" cy="194" r="5.5" fill="#3D322C"/>
+      <circle cx="176" cy="194" r="5.5" fill="#3D322C"/>
+      <path d="M150 208 Q160 218 170 208" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Masal Dinle">
+  <defs><filter id="p59r_routine_read_book_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.042" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.12" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p59r_routine_read_book_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#F8EFF6" stroke="#3D322C" stroke-width="6"/>
+    <path d="M72 108 Q116 92 160 112 L160 232 Q116 214 72 228 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M248 108 Q204 92 160 112 L160 232 Q204 214 248 228 Z" fill="#FFF7E6" stroke="#3D322C" stroke-width="6" stroke-linejoin="round"/>
+      <polygon points="204,132 212,152 232,154 216,168 222,188 204,176 186,188 192,168 176,154 196,152" fill="#F2CC6B" stroke="#3D322C" stroke-width="4"/>
+  </g>
+</svg>

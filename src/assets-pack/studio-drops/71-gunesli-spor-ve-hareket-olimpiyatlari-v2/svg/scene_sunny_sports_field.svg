@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Güneşli Çimen Spor Alanı">
+  <defs>
+    <filter id="exp71_scene_sunny_sports_field_scene_sunny_sports_field_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="exp71_scene_sunny_sports_field_spsky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CBE8F8"/>
+      <stop offset="100%" stop-color="#FFF8EB"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#exp71_scene_sunny_sports_field_scene_sunny_sports_field_paper)">
+    <rect width="1280" height="720" fill="url(#exp71_scene_sunny_sports_field_spsky)"/>
+    <!-- Cheerful Sun -->
+    <circle cx="1090" cy="116" r="56" fill="#F2C95D" stroke="#3D322C" stroke-width="6"/>
+    <!-- Festival Bunting -->
+    <path d="M40 120 Q420 205 840 115" fill="none" stroke="#3D322C" stroke-width="4.5"/>
+    <polygon points="150,148 182,202 214,160" fill="#D96B52" stroke="#3D322C" stroke-width="4"/>
+    <polygon points="340,174 372,228 404,178" fill="#F2C95D" stroke="#3D322C" stroke-width="4"/>
+    <polygon points="540,164 572,218 604,156" fill="#5B98C8" stroke="#3D322C" stroke-width="4"/>
+    <!-- Green Meadow & Running Track -->
+    <path d="M0 420 Q360 365 720 415 T1280 400 L1280 720 L0 720 Z" fill="#88BC7D" stroke="#3D322C" stroke-width="6"/>
+    <ellipse cx="640" cy="595" rx="520" ry="96" fill="#E5A37B" stroke="#3D322C" stroke-width="6"/>
+    <ellipse cx="640" cy="595" rx="400" ry="56" fill="#88BC7D" stroke="#FFFDF8" stroke-width="5" stroke-dasharray="18 14"/>
+    <!-- Soft Cones -->
+    <polygon points="165,570 192,510 219,570" fill="#E59A3B" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+    <polygon points="1060,570 1087,510 1114,570" fill="#5B98C8" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+  </g>
+</svg>

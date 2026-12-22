@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Yıldızlı Çamlık Doğa Kampı">
+  <defs>
+    <filter id="p65_scene_starry_pine_camp_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="p65_campsky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1F2644"/>
+      <stop offset="100%" stop-color="#38416E"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p65_scene_starry_pine_camp_paper)">
+    <rect width="1280" height="720" fill="url(#p65_campsky)"/>
+    <path d="M180 96 A74 74 0 1 0 264 202 A58 58 0 1 1 180 96 Z" fill="#F2CC6B" stroke="#3D322C" stroke-width="5"/>
+           <circle cx="480" cy="110" r="6" fill="#FFF4C2"/><circle cx="710" cy="86" r="5" fill="#FFFDF8"/><circle cx="960" cy="134" r="6.5" fill="#FFF4C2"/>
+    <!-- Layered Pine Trees -->
+    <polygon points="110,490 190,260 270,490" fill="#4D7D5B" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+    <polygon points="990,490 1075,245 1160,490" fill="#4D7D5B" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+    <polygon points="880,505 950,310 1020,505" fill="#81B29A" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Forest Clearing Ground -->
+    <path d="M0 485 Q340 435 640 480 T1280 465 L1280 720 L0 720 Z" fill="#466B57" stroke="#3D322C" stroke-width="6"/>
+    <!-- Cozy Striped Camping Tent -->
+    <polygon points="270,550 450,320 630,550" fill="#F2CC6B" stroke="#3D322C" stroke-width="6.5" stroke-linejoin="round"/>
+    <polygon points="392,550 450,412 508,550" fill="#2A2F4A" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Warm Campfire Glow -->
+    <circle cx="775" cy="536" r="85" fill="#F2CC6B" opacity="0.22"/>
+    <rect x="724" y="556" width="102" height="18" rx="8" fill="#A97852" stroke="#3D322C" stroke-width="4.5" transform="rotate(-12 775 565)"/>
+    <rect x="724" y="556" width="102" height="18" rx="8" fill="#A97852" stroke="#3D322C" stroke-width="4.5" transform="rotate(12 775 565)"/>
+    <path d="M775 462 C812 504 806 552 775 556 C744 552 738 504 775 462 Z" fill="#EC9A5B" stroke="#3D322C" stroke-width="5"/>
+    <path d="M775 496 C792 520 790 546 775 550 C760 546 758 520 775 496 Z" fill="#F2CC6B"/>
+  </g>
+</svg>

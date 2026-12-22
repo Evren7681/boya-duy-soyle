@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Günün Yıldızı Kutlama Sahnesi">
+  <defs>
+    <filter id="p59_scene_star_reward_celebration_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.042" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.12" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="p59_cel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4D4"/>
+      <stop offset="100%" stop-color="#F7DEC1"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p59_scene_star_reward_celebration_paper)">
+    <rect width="1280" height="720" fill="url(#p59_cel)"/>
+    <!-- Golden Celebration Rays -->
+    <circle cx="640" cy="340" r="245" fill="#FFFDF8" opacity="0.65"/>
+    <circle cx="640" cy="340" r="185" fill="#F2CC6B" opacity="0.32"/>
+    <!-- Big Storybook Star -->
+    <polygon points="640,120 698,255 842,268 732,364 766,506 640,432 514,506 548,364 438,268 582,255" fill="#F2CC6B" stroke="#3D322C" stroke-width="8" stroke-linejoin="round"/>
+    <circle cx="606" cy="322" r="9" fill="#3D322C"/>
+    <circle cx="674" cy="322" r="9" fill="#3D322C"/>
+    <path d="M616 356 Q640 378 664 356" fill="none" stroke="#3D322C" stroke-width="6.5" stroke-linecap="round"/>
+    <!-- Floating Confetti Stars & Hearts -->
+    <circle cx="240" cy="195" r="20" fill="#E07A5F" stroke="#3D322C" stroke-width="4.5"/>
+    <circle cx="1040" cy="185" r="22" fill="#73AECF" stroke="#3D322C" stroke-width="4.5"/>
+    <circle cx="285" cy="485" r="18" fill="#81B29A" stroke="#3D322C" stroke-width="4.5"/>
+    <circle cx="995" cy="475" r="20" fill="#9F86C0" stroke="#3D322C" stroke-width="4.5"/>
+    <path d="M120 610 Q640 530 1160 610 L1280 720 L0 720 Z" fill="#A5CBA8" stroke="#3D322C" stroke-width="6"/>
+  </g>
+</svg>

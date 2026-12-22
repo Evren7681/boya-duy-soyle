@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Çember Koşusu">
+  <defs><filter id="exp71_move_circle_jog_move_circle_jog_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#exp71_move_circle_jog_move_circle_jog_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FCEEEB" stroke="#3D322C" stroke-width="6"/>
+    
+      <!-- Circle Jogging Shoes & Dotted Loop -->
+      <ellipse cx="160" cy="164" rx="84" ry="62" fill="none" stroke="#D96B52" stroke-width="8" stroke-dasharray="14 12"/>
+      <path d="M110 156 L154 156 L166 178 C172 188 164 198 150 198 L104 198 Z" fill="#D96B52" stroke="#3D322C" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M174 120 L218 120 L230 142 C236 152 228 162 214 162 L168 162 Z" fill="#5B98C8" stroke="#3D322C" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="122" cy="176" r="6" fill="#FFFDF8"/><circle cx="186" cy="140" r="6" fill="#FFFDF8"/>
+  </g>
+</svg>

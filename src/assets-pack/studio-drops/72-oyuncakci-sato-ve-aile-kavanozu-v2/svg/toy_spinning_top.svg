@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Renkli Topaç">
+  <defs><filter id="exp72_toy_spinning_top_toy_spinning_top_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#exp72_toy_spinning_top_toy_spinning_top_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#EEF5FB" stroke="#3D322C" stroke-width="6"/>
+    
+      <rect x="150" y="68" width="20" height="44" rx="8" fill="#C7966B" stroke="#3D322C" stroke-width="5.5"/>
+      <polygon points="82,148 238,148 160,256" fill="#7AB0D8" stroke="#3D322C" stroke-width="6.5" stroke-linejoin="round"/>
+      <ellipse cx="160" cy="148" rx="78" ry="26" fill="#F2CC6B" stroke="#3D322C" stroke-width="6"/>
+      <line x1="112" y1="188" x2="208" y2="188" stroke="#D96B52" stroke-width="12" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Gün Batımı Fener Plajı">
+  <defs>
+    <filter id="p68_scene_sunset_lighthouse_beach_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="p68_sunsky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F6C29F"/>
+      <stop offset="55%" stop-color="#FCE3B9"/>
+      <stop offset="100%" stop-color="#FAF2DC"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p68_scene_sunset_lighthouse_beach_paper)">
+    <rect width="1280" height="720" fill="url(#p68_sunsky)"/>
+    <circle cx="640" cy="340" r="88" fill="#F2CC6B" stroke="#3D322C" stroke-width="5.5"/>
+    <!-- Calm Sea Horizon -->
+    <rect x="0" y="360" width="1280" height="145" fill="#73B8D4" stroke="#3D322C" stroke-width="5.5"/>
+    <path d="M120 420 Q175 402 230 420 M560 440 Q625 422 690 440 M940 415 Q1000 398 1060 415" fill="none" stroke="#FFFDF8" stroke-width="5.5" stroke-linecap="round"/>
+    <!-- Striped Lighthouse Left -->
+    <polygon points="150,485 182,210 242,210 274,485" fill="#FFFDF8" stroke="#3D322C" stroke-width="6"/>
+    <polygon points="166,350 258,350 264,408 160,408" fill="#D96B52" stroke="#3D322C" stroke-width="4.5"/>
+    <polygon points="175,260 249,260 253,308 171,308" fill="#D96B52" stroke="#3D322C" stroke-width="4.5"/>
+    <rect x="174" y="168" width="76" height="44" rx="10" fill="#F2CC6B" stroke="#3D322C" stroke-width="5.5"/>
+    <polygon points="166,170 212,126 258,170" fill="#D96B52" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Golden Sand Beach -->
+    <path d="M0 485 Q380 450 760 492 T1280 475 L1280 720 L0 720 Z" fill="#F0D3A0" stroke="#3D322C" stroke-width="6"/>
+  </g>
+</svg>

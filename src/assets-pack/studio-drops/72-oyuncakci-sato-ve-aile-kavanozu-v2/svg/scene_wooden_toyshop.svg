@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Sıcak Ahşap Oyuncakçı Dükkânı">
+  <defs>
+    <filter id="exp72_scene_wooden_toyshop_scene_wooden_toyshop_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="exp72_scene_wooden_toyshop_shopwall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAF0DC"/>
+      <stop offset="100%" stop-color="#EFD9B8"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#exp72_scene_wooden_toyshop_scene_wooden_toyshop_paper)">
+    <rect width="1280" height="720" fill="url(#exp72_scene_wooden_toyshop_shopwall)"/>
+    <!-- Striped Awning Top -->
+    <path d="M0 0 L1280 0 L1280 76 Q1200 104 1120 76 Q1040 104 960 76 Q880 104 800 76 Q720 104 640 76 Q560 104 480 76 Q400 104 320 76 Q240 104 160 76 Q80 104 0 76 Z" fill="#D96B52" stroke="#3D322C" stroke-width="5.5"/>
+    <!-- Left Wooden Toy Shelves -->
+    <rect x="78" y="168" width="290" height="22" rx="8" fill="#C7966B" stroke="#3D322C" stroke-width="5"/>
+    <rect x="78" y="302" width="290" height="22" rx="8" fill="#C7966B" stroke="#3D322C" stroke-width="5"/>
+    <!-- Right Sunny Shop Window -->
+    <rect x="910" y="148" width="292" height="230" rx="26" fill="#D5EDF8" stroke="#3D322C" stroke-width="6"/>
+    <circle cx="1120" cy="204" r="32" fill="#F2CC6B" stroke="#3D322C" stroke-width="4.5"/>
+    <line x1="1056" y1="148" x2="1056" y2="378" stroke="#9E6E46" stroke-width="10"/>
+    <line x1="910" y1="263" x2="1202" y2="263" stroke="#9E6E46" stroke-width="10"/>
+    <!-- Play Table Surface -->
+    <rect x="0" y="495" width="1280" height="225" fill="#C7966B" stroke="#3D322C" stroke-width="6"/>
+    <rect x="190" y="535" width="900" height="145" rx="28" fill="#F8EBD6" stroke="#3D322C" stroke-width="5" stroke-dasharray="14 10"/>
+  </g>
+</svg>

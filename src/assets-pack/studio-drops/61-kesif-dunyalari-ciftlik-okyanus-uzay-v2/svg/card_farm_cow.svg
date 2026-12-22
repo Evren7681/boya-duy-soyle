@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="İnek">
+  <defs><filter id="p61_card_farm_cow_card_farm_cow_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p61_card_farm_cow_card_farm_cow_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FDF5E6" stroke="#3D322C" stroke-width="6"/>
+    
+      <!-- Cute Cream & Spot Storybook Cow -->
+      <ellipse cx="160" cy="186" rx="78" ry="62" fill="#FFFDF8" stroke="#3D322C" stroke-width="6.5"/>
+      <ellipse cx="122" cy="176" rx="22" ry="16" fill="#6F574A"/>
+      <ellipse cx="200" cy="202" rx="18" ry="14" fill="#6F574A"/>
+      <!-- Ears & Horns -->
+      <ellipse cx="94" cy="108" rx="24" ry="13" fill="#FFFDF8" stroke="#3D322C" stroke-width="5.5" transform="rotate(-22 94 108)"/>
+      <ellipse cx="226" cy="108" rx="24" ry="13" fill="#FFFDF8" stroke="#3D322C" stroke-width="5.5" transform="rotate(22 226 108)"/>
+      <path d="M124 88 Q116 62 134 66" fill="none" stroke="#F2CC6B" stroke-width="11" stroke-linecap="round"/>
+      <path d="M196 88 Q204 62 186 66" fill="none" stroke="#F2CC6B" stroke-width="11" stroke-linecap="round"/>
+      <!-- Cow Head & Warm Pink Snout -->
+      <circle cx="160" cy="128" r="54" fill="#FFFDF8" stroke="#3D322C" stroke-width="6.5"/>
+      <ellipse cx="160" cy="152" rx="44" ry="28" fill="#F7C7C0" stroke="#3D322C" stroke-width="5.5"/>
+      <circle cx="140" cy="116" r="6.5" fill="#3D322C"/>
+      <circle cx="180" cy="116" r="6.5" fill="#3D322C"/>
+      <circle cx="146" cy="148" r="4.5" fill="#3D322C"/>
+      <circle cx="174" cy="148" r="4.5" fill="#3D322C"/>
+      <path d="M148 164 Q160 174 172 164" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Bell -->
+      <circle cx="160" cy="196" r="13" fill="#F2CC6B" stroke="#3D322C" stroke-width="4.5"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Turuncu Havuç Burun">
+  <defs><filter id="p67a_acc_carrot_nose_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p67a_acc_carrot_nose_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FFF6E6" stroke="#3D322C" stroke-width="6"/>
+    
+      <polygon points="80,126 250,162 80,198" fill="#EC9A5B" stroke="#3D322C" stroke-width="6.5" stroke-linejoin="round"/>
+      <path d="M80 150 Q56 124 64 106 M80 162 Q48 162 52 146 M80 176 Q54 198 66 212" fill="none" stroke="#4D7D5B" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

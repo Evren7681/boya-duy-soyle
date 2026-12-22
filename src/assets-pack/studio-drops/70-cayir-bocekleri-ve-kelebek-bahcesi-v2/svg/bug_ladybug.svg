@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Uğur Böceği">
+  <defs><filter id="exp70_bug_ladybug_bug_ladybug_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#exp70_bug_ladybug_bug_ladybug_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FCEEE9" stroke="#3D322C" stroke-width="6"/>
+    
+      <!-- Cute Ladybug -->
+      <path d="M134 106 Q118 76 100 84 M186 106 Q202 76 220 84" fill="none" stroke="#3D322C" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="160" cy="118" r="32" fill="#3D322C"/>
+      <circle cx="149" cy="112" r="5" fill="#FFFDF8"/>
+      <circle cx="171" cy="112" r="5" fill="#FFFDF8"/>
+      <ellipse cx="160" cy="186" rx="66" ry="62" fill="#D96B52" stroke="#3D322C" stroke-width="7"/>
+      <line x1="160" y1="126" x2="160" y2="246" stroke="#3D322C" stroke-width="6.5"/>
+      <circle cx="128" cy="166" r="11" fill="#3D322C"/>
+      <circle cx="192" cy="166" r="11" fill="#3D322C"/>
+      <circle cx="132" cy="208" r="10" fill="#3D322C"/>
+      <circle cx="188" cy="208" r="10" fill="#3D322C"/>
+      <circle cx="160" cy="150" r="6" fill="#3D322C"/>
+  </g>
+</svg>

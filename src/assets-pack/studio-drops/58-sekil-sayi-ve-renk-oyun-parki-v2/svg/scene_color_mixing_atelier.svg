@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Sihirli Renk Karışım Masası">
+  <defs>
+    <filter id="p58_scene_color_mixing_atelier_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="p58_wall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7EA"/>
+      <stop offset="100%" stop-color="#F2E4CE"/>
+    </linearGradient>
+    <linearGradient id="p58_desk" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E2BF96"/>
+      <stop offset="100%" stop-color="#C89B6E"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p58_scene_color_mixing_atelier_paper)">
+    <rect width="1280" height="720" fill="url(#p58_wall)"/>
+    <!-- Arched Atelier Window -->
+    <path d="M440 430 L440 160 A200 130 0 0 1 840 160 L840 430 Z" fill="#DDF0F9" stroke="#3D322C" stroke-width="6"/>
+    <circle cx="740" cy="180" r="46" fill="#F2CC6B" stroke="#3D322C" stroke-width="5"/>
+    <path d="M490 250 Q550 215 610 245 Q660 220 715 255" fill="none" stroke="#FFFDF8" stroke-width="18" stroke-linecap="round"/>
+    <line x1="640" y1="30" x2="640" y2="430" stroke="#3D322C" stroke-width="5"/>
+    <line x1="440" y1="260" x2="840" y2="260" stroke="#3D322C" stroke-width="5"/>
+    <!-- Pastel Bunting Pennants -->
+    <path d="M70 85 Q640 165 1210 85" fill="none" stroke="#3D322C" stroke-width="4"/>
+    <polygon points="160,96 205,152 240,104" fill="#E07A5F" stroke="#3D322C" stroke-width="4"/>
+    <polygon points="295,112 340,168 378,120" fill="#F2CC6B" stroke="#3D322C" stroke-width="4"/>
+    <polygon points="905,120 945,168 990,112" fill="#73AECF" stroke="#3D322C" stroke-width="4"/>
+    <polygon points="1038,104 1075,152 1120,96" fill="#81B29A" stroke="#3D322C" stroke-width="4"/>
+    <!-- Wooden Paint Shelf Left & Right -->
+    <rect x="90" y="290" width="230" height="22" rx="10" fill="#D8B38E" stroke="#3D322C" stroke-width="5"/>
+    <rect x="122" y="220" width="46" height="70" rx="12" fill="#E07A5F" stroke="#3D322C" stroke-width="4.5"/>
+    <rect x="184" y="210" width="46" height="80" rx="12" fill="#F2CC6B" stroke="#3D322C" stroke-width="4.5"/>
+    <rect x="246" y="225" width="46" height="65" rx="12" fill="#73AECF" stroke="#3D322C" stroke-width="4.5"/>
+    <rect x="960" y="290" width="230" height="22" rx="10" fill="#D8B38E" stroke="#3D322C" stroke-width="5"/>
+    <circle cx="1025" cy="252" r="36" fill="#9F86C0" stroke="#3D322C" stroke-width="4.5"/>
+    <circle cx="1115" cy="252" r="36" fill="#81B29A" stroke="#3D322C" stroke-width="4.5"/>
+    <!-- Large Wooden Craft Table -->
+    <path d="M0 445 L1280 445 L1280 720 L0 720 Z" fill="url(#p58_desk)" stroke="#3D322C" stroke-width="6"/>
+    <ellipse cx="640" cy="565" rx="220" ry="62" fill="#FFFDF8" opacity="0.55" stroke="#3D322C" stroke-width="4" stroke-dasharray="10 8"/>
+    <!-- Soft Splashes on Table -->
+    <circle cx="240" cy="555" r="22" fill="#E07A5F" opacity="0.45"/>
+    <circle cx="285" cy="590" r="14" fill="#F2CC6B" opacity="0.6"/>
+    <circle cx="1020" cy="560" r="24" fill="#73AECF" opacity="0.45"/>
+    <circle cx="980" cy="595" r="15" fill="#81B29A" opacity="0.55"/>
+  </g>
+</svg>

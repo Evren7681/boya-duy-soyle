@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Ağaç Duruşu Dengesi">
+  <defs><filter id="exp71_move_tree_balance_move_tree_balance_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#exp71_move_tree_balance_move_tree_balance_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#EEF5FB" stroke="#3D322C" stroke-width="6"/>
+    
+      <!-- Calm Tree Pose Silhouette & Canopy -->
+      <circle cx="160" cy="98" r="46" fill="#88BC7D" stroke="#3D322C" stroke-width="6"/>
+      <circle cx="122" cy="118" r="30" fill="#9ECA92" stroke="#3D322C" stroke-width="5.5"/>
+      <circle cx="198" cy="118" r="30" fill="#9ECA92" stroke="#3D322C" stroke-width="5.5"/>
+      <line x1="160" y1="142" x2="160" y2="256" stroke="#9F6F49" stroke-width="18" stroke-linecap="round"/>
+      <path d="M160 176 L116 142 M160 176 L204 142" stroke="#9F6F49" stroke-width="12" stroke-linecap="round"/>
+      <ellipse cx="160" cy="260" rx="54" ry="12" fill="#568E5B" opacity="0.35"/>
+  </g>
+</svg>

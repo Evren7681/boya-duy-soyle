@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Bobo Kâşif Pasaportu Masası">
+  <defs><filter id="p60_scene_explorer_passport_desk_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.042" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.12" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p60_scene_explorer_passport_desk_paper)">
+    <rect width="1280" height="720" fill="#F5EBDC"/>
+    <!-- Open Storybook Passport Book -->
+    <rect x="190" y="110" width="900" height="500" rx="34" fill="#B48256" stroke="#3D322C" stroke-width="8"/>
+    <rect x="218" y="136" width="414" height="448" rx="18" fill="#FFFDF8" stroke="#3D322C" stroke-width="5"/>
+    <rect x="648" y="136" width="414" height="448" rx="18" fill="#FFF9EE" stroke="#3D322C" stroke-width="5"/>
+    <line x1="640" y1="132" x2="640" y2="588" stroke="#3D322C" stroke-width="6"/>
+    <!-- Left Page Compass Rose -->
+    <circle cx="425" cy="340" r="105" fill="#EDF5FA" stroke="#3D322C" stroke-width="5" stroke-dasharray="10 8"/>
+    <polygon points="425,250 448,325 515,340 448,355 425,430 402,355 335,340 402,325" fill="#F2CC6B" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Right Page 4 Stamp Slots -->
+    <circle cx="760" cy="260" r="56" fill="none" stroke="#E07A5F" stroke-width="4" stroke-dasharray="8 8"/>
+    <circle cx="945" cy="260" r="56" fill="none" stroke="#73AECF" stroke-width="4" stroke-dasharray="8 8"/>
+    <circle cx="760" cy="445" r="56" fill="none" stroke="#81B29A" stroke-width="4" stroke-dasharray="8 8"/>
+    <circle cx="945" cy="445" r="56" fill="none" stroke="#9F86C0" stroke-width="4" stroke-dasharray="8 8"/>
+  </g>
+</svg>

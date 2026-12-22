@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Turuncu Denizyıldızı">
+  <defs><filter id="p68f_beach_orange_starfish_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p68f_beach_orange_starfish_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FFF6E5" stroke="#3D322C" stroke-width="6"/>
+    
+      <polygon points="160,62 188,128 258,136 204,182 220,252 160,214 100,252 116,182 62,136 132,128" fill="#EC9A5B" stroke="#3D322C" stroke-width="6.5" stroke-linejoin="round"/>
+      <circle cx="144" cy="154" r="6" fill="#3D322C"/>
+      <circle cx="176" cy="154" r="6" fill="#3D322C"/>
+      <path d="M146 174 Q160 186 174 174" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</svg>

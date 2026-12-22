@@ -1,0 +1,79 @@
+{
+  "packageId": "59-gunluk-rutin-ve-gorev-panosu-v2",
+  "title": "Paket 59 — Bobo’nun Sabah–Akşam Rutin Panosu & Yıldız Ödülleri UI Seti v2",
+  "artBibleVersion": "2.0",
+  "module": "daily-routines-board-v2.js",
+  "svgCount": 10,
+  "assets": [
+    {
+      "id": "scene_morning_routine_board",
+      "file": "svg/scene_morning_routine_board.svg",
+      "category": "scene",
+      "label": "Güneşli Sabah & Gün İçi Rutin Panosu",
+      "dimensions": "1280x720"
+    },
+    {
+      "id": "scene_star_reward_celebration",
+      "file": "svg/scene_star_reward_celebration.svg",
+      "category": "scene",
+      "label": "Günün Yıldızı Kutlama Sahnesi",
+      "dimensions": "1280x720"
+    },
+    {
+      "id": "routine_brush_teeth",
+      "file": "svg/routine_brush_teeth.svg",
+      "category": "routine_step",
+      "label": "Diş Fırçala",
+      "dimensions": "320x320"
+    },
+    {
+      "id": "routine_wash_hands",
+      "file": "svg/routine_wash_hands.svg",
+      "category": "routine_step",
+      "label": "Ellerini Yıka",
+      "dimensions": "320x320"
+    },
+    {
+      "id": "routine_tidy_toys",
+      "file": "svg/routine_tidy_toys.svg",
+      "category": "routine_step",
+      "label": "Oyuncakları Topla",
+      "dimensions": "320x320"
+    },
+    {
+      "id": "routine_drink_water",
+      "file": "svg/routine_drink_water.svg",
+      "category": "routine_step",
+      "label": "Su İç",
+      "dimensions": "320x320"
+    },
+    {
+      "id": "routine_read_book",
+      "file": "svg/routine_read_book.svg",
+      "category": "routine_step",
+      "label": "Masal Dinle",
+      "dimensions": "320x320"
+    },
+    {
+      "id": "routine_say_thanks",
+      "file": "svg/routine_say_thanks.svg",
+      "category": "routine_step",
+      "label": "Teşekkür Et",
+      "dimensions": "320x320"
+    },
+    {
+      "id": "badge_daily_star_crown",
+      "file": "svg/badge_daily_star_crown.svg",
+      "category": "badge",
+      "label": "Günün Yıldız Tacı",
+      "dimensions": "320x320"
+    },
+    {
+      "id": "badge_habit_helper_ribbon",
+      "file": "svg/badge_habit_helper_ribbon.svg",
+      "category": "badge",
+      "label": "Bobo’nun Minik Yardımcısı",
+      "dimensions": "320x320"
+    }
+  ]
+}

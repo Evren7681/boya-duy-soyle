@@ -81,10 +81,48 @@ function deco57(){const K=window.BDS_LIVING_TERRARIUM_PACK57,C=window.BDS_TERRAR
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-k3care]');if(!b)return;cue('LIVING_TERRARIUM_PACK57','playTerrariumCareCue',b.dataset.k3e);
   if(b.dataset.k3care&&typeof terCare==='function')try{terCare(b.dataset.k3care)}catch(x){}b.classList.remove('k3-hop');void b.offsetWidth;b.classList.add('k3-hop')});
 
+// ---- Sprint 13 · Paket 58–72 (v2b kitleri; dönüştürmede window.BDS_PACKNN): dünyalarda kelime rafları + birkaç ekrana özel bağlantı ----
+// [paket, dizi, çizim işlevi, ek argümanlar, raf başlığı, süzgeç]: her öğenin en / tr adı kitin kendi verisinden
+const WSH={park:[[58,'SHAPE_FRIENDS_4','renderShapeFriendSvg',[],'Şekil dostları'],[58,'COLOR_JARS_4','renderColorJarSvg',[null],'Renk kavanozları']],
+  routine:[[59,'DAILY_ROUTINES_6','renderRoutineStepSvg',[],'Günlük işler']],library:[[60,'STORYBOOKS_4','renderStorybookCoverSvg',[],'Raftaki kitaplar']],
+  farm:[[61,'EXPLORER_CARDS_6','renderExplorerCardSvg',[],'Çiftlikte neler var?',x=>x.worldKey==='farm']],ocean:[[61,'EXPLORER_CARDS_6','renderExplorerCardSvg',[],'Denizde neler var?',x=>x.worldKey==='ocean']],
+  space:[[61,'EXPLORER_CARDS_6','renderExplorerCardSvg',[],'Uzayda neler var?',x=>x.worldKey==='space']],theater:[[62,'PUPPET_ACTORS_4','renderPuppetActorSvg',[],'Kuklalar']],
+  party:[[62,'PARTY_STAGE_ITEMS_4','renderPartyStageItemSvg',[3],'Parti masası']],dino:[[64,'DINO_FRIENDS_3','renderDinoFriendSvg',[],'Dost dinozorlar'],[64,'FOSSIL_TILES_3','renderFossilTileSvg',[3],'Fosiller']],
+  train:[[65,'TRAIN_WAGONS_4','renderTrainWagonSvg',[],'Vagonlar']],camp:[[65,'CAMP_TREASURES_4','renderCampTreasureSvg',[],'Kamp hazineleri']],
+  science:[[66,'PLANT_STAGES_4','renderPlantStageSvg',[],'Tohumdan çiçeğe']],weather:[[66,'WEATHER_FRIENDS_4','renderWeatherFriendSvg',[],'Hava dostları']],
+  winter:[[67,'WINTER_TREATS_4','renderWinterTreatSvg',[],'Kış kelimeleri']],beach:[[68,'BEACH_FRIENDS_4','renderBeachFriendSvg',[],'Kumsalda neler var?'],[68,'SANDCASTLE_STAGES_4','renderSandcastleStageSvg',[],'Kumdan kale']],
+  carnival:[[69,'CARNIVAL_GAMES_4','renderCarnivalGameSvg',[],'Lunapark']],meadow:[[70,'MEADOW_BUGS_4','renderMeadowBugSvg',[],'Çayır böcekleri'],[70,'MEADOW_TOOLS_4','renderMeadowToolSvg',[],'Kâşif çantası']],
+  sports:[[71,'SPORTS_MOVES_4','renderSportsMoveSvg',[],'Hareketler'],[71,'SPORTS_REWARDS_4','renderSportsRewardSvg',[],'Spor eşyaları']],
+  toyshop:[[72,'SHOP_TOYS_4','renderShopToySvg',[],'Oyuncakçı rafı'],[72,'CASTLE_BLOCKS_4','renderCastleBlockSvg',[],'Şato blokları']]};
+const enOf=x=>x.en||x.titleEn||'',trOf=x=>x.tr||x.titleTr||x.nameTr||x.title||'';
+function decoWorldV2(){if(typeof WD==='undefined'||!WD)return;const L=WSH[WD.k],host=$('wdBody');if(!L||!host)return;
+  L.forEach(([n,arr,fn,ex,title,ok],i)=>{const K=window['BDS_PACK'+n];if(!K||!Array.isArray(K[arr]))return;const g='PACK'+n;
+    shelf(`k3V${n}_${WD.k}_${i}`,host,title,K[arr].filter(ok||(()=>true)).map(x=>({en:enOf(x),tr:trOf(x),sv:pkv(g,fn,x.id,...ex,uid('v'))})).filter(x=>x.sv&&x.en),g)});
+  if(WD.k==='winter')snowman()}
+// 67 Kardan adamı giydir: aksesuara dokununca kardan adam onu takar ve adı söylenir
+let SM=[];
+function snowman(){const K=window.BDS_PACK67,host=$('wdBody');if(!K||!host)return;let el=$('k3Snow');if(el)el.remove();SM=SM.filter(id=>K.SNOWMAN_ACCESSORIES_4.some(a=>a.id===id));
+  host.insertAdjacentHTML('beforeend',`<section class="k3-shelf" id="k3Snow" aria-label="Kardan adamı giydir"><h3 class="sec">Kardan adamı giydir</h3><div class="k3-snow" id="k3SnowFig" aria-hidden="true">${pkv('PACK67','renderDressableSnowmanSvg',SM,uid('sm'))}</div>
+    <div class="k3-row">${K.SNOWMAN_ACCESSORIES_4.map(a=>`<button class="k3-w${SM.includes(a.id)?' on':''}" data-k3sm="${a.id}" aria-label="${esc(a.en)}">${box(pkv('PACK67','renderSnowmanAccessorySvg',a.id,uid('sa')),'k3-wi')}<b lang="en">${esc(a.en)}</b><small>${esc(a.tr)}</small></button>`).join('')}</div></section>`)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-k3sm]');if(!b)return;const K=window.BDS_PACK67,a=K&&K.SNOWMAN_ACCESSORIES_4.find(x=>x.id===b.dataset.k3sm);if(!a)return;SFX.pop();
+  SM=SM.includes(a.id)?SM.filter(x=>x!==a.id):SM.concat(a.id);cue('PACK67','playWinterCue','dress');const f=$('k3SnowFig');if(f)f.innerHTML=pkv('PACK67','renderDressableSnowmanSvg',SM,uid('sm'));b.classList.toggle('on',SM.includes(a.id));
+  try{say(a.en)}catch(x){}try{heard(a.en.toLowerCase(),a.tr,'kit')}catch(x){}});
+// 63 Kardeş panosu: "Kim oynuyor?" ekranının üstünde; 72 Aile yıldız kavanozu + 66 başarı belgesi: ebeveyn panelinde
+function deco63(){const w=$('who');if(!w||$('k3Who')||!window.BDS_PACK63)return;const sv=pkv('PACK63','renderFreedrawProfileSceneSvg','scene_sibling_profiles_board',uid('wb'));const h=w.querySelector('.hdr')||w.firstElementChild;
+  if(sv&&h)h.insertAdjacentHTML('afterend',`<div class="k3-banner k3-who" id="k3Who" aria-hidden="true">${sv}</div>`)}
+function deco72(){const pb=$('parent');if(!pb||!window.BDS_PACK72)return;let c=$('k3Jar');const pr=(typeof profiles!=='undefined'&&profiles)||[];
+  const tot=pr.reduce((n,x)=>{try{return n+((S.get('p_'+x.id,null)||{}).stars||0)}catch(e){return n}},0);
+  const sv=pkv('PACK72','renderFamilyStarJarSvg',tot,Math.max(1,pr.length),uid('jar'));if(!sv)return;if(!c){pb.insertAdjacentHTML('beforeend','<div class="card k3-jar" id="k3Jar"></div>');c=$('k3Jar')}
+  c.innerHTML=`<h3>🫙 Aile yıldız kavanozu</h3><div class="k3-jarw">${box(sv,'k3-jarsv')}<p class="small">Bu cihazdaki ${pr.length>1?pr.length+' çocuğun':'çocuğunuzun'} topladığı yıldızlar tek kavanozda: <b>${tot}</b> ★. Yarış yok; kavanoz birlikte dolar.</p></div>`}
+function deco66(){const pb=$('parent');if(!pb||!window.BDS_PACK66||$('k3Cert'))return;const pr=(()=>{try{return prof()||{}}catch(e){return {}}})();let n=0,st=0;try{n=(gnL()||[]).length}catch(e){}try{st=Object.keys(P.pjDone||{}).length+((P.done||[]).length)}catch(e){}
+  pb.insertAdjacentHTML('beforeend',`<div class="card k3-cert" id="k3Cert"><h3>🏅 Başarı belgesi</h3><p class="small">Çocuğunuzun bu cihazdaki emeklerinden bir belge. İsterseniz ekran görüntüsünü alıp saklayabilirsiniz; hiçbir yere gönderilmez.</p><button class="btn sm" id="k3CertGo">Belgeyi göster</button><div id="k3CertBox" hidden></div></div>`)}
+document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#k3CertGo')))return;const b=$('k3CertBox');if(!b)return;const pr=(()=>{try{return prof()||{}}catch(x){return {}}})();let n=0,st=0;
+  try{n=(gnL()||[]).length}catch(x){}try{st=Object.keys(P.pjDone||{}).length+((P.done||[]).length)}catch(x){}
+  const sv=pkv('PACK66','buildAchievementCertificateSvg',{childName:pr.name||'Minik Kâşif',ageBand:(pr.age||5)<=4?'3–4':'5–7',artworksCount:n,storiesCount:st,fossilsCount:0,wagonsCount:0,plantStage:0,rainbowsCount:0,routinesCount:0});b.innerHTML=box(sv,'k3-certsv');b.hidden=!sv;SFX.ok()});
 // ---- ekran açılınca ve kitler yüklenince süsle ----
 function deco(id){if(!pk3On('PAINT_STUDIO_PACK43'))return;
-  try{({home:deco43,color:deco43c,story:deco44,listen:deco46,calm:deco47,atelier:deco48,tailor:()=>deco49('tailor'),garage:()=>deco49('garage'),world:decoWorld,album:decoAlbum,journey:deco55,talk:deco56,terra:deco57,
-    parent:()=>{deco45();deco54()}}[id]||(()=>{}))()}catch(e){}}
+  try{({home:deco43,color:deco43c,story:deco44,listen:deco46,calm:deco47,atelier:deco48,tailor:()=>deco49('tailor'),garage:()=>deco49('garage'),world:()=>{decoWorld();decoWorldV2()},who:deco63,album:decoAlbum,journey:deco55,talk:deco56,terra:deco57,
+    parent:()=>{deco45();deco54();deco72();deco66()}}[id]||(()=>{}))()}catch(e){}}
 SHOW_HOOKS.push(id=>setTimeout(()=>deco(id),90));
 document.addEventListener('bds-pk3',()=>{setTimeout(()=>{deco(scr);try{if(scr==='parent'){renderSkills();renderSofra()}}catch(e){}},60)});
 window.BDS_KITLER={deco,shelf};

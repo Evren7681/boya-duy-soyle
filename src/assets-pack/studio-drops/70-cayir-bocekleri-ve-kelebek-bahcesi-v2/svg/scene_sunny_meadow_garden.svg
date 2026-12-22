@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Güneşli Çayır ve Kelebek Bahçesi">
+  <defs>
+    <filter id="exp70_scene_sunny_meadow_garden_scene_sunny_meadow_garden_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="exp70_scene_sunny_meadow_garden_daysky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C9E9F8"/>
+      <stop offset="100%" stop-color="#F6FBF4"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#exp70_scene_sunny_meadow_garden_scene_sunny_meadow_garden_paper)">
+    <rect width="1280" height="720" fill="url(#exp70_scene_sunny_meadow_garden_daysky)"/>
+    <!-- Gentle Sun & Fluffy Clouds -->
+    <circle cx="1090" cy="118" r="56" fill="#F2CC6B" stroke="#3D322C" stroke-width="6"/>
+    <path d="M170 150 Q190 105 245 112 Q278 82 325 112 Q368 112 372 150 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M740 132 Q760 95 808 102 Q836 78 876 102 Q910 104 912 132 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Rolling Meadow Hills -->
+    <path d="M0 430 Q310 340 650 420 T1280 395 L1280 720 L0 720 Z" fill="#D9EED4" stroke="#3D322C" stroke-width="6"/>
+    <path d="M0 515 Q420 445 860 515 T1280 495 L1280 720 L0 720 Z" fill="#81B87A" stroke="#3D322C" stroke-width="6"/>
+    <!-- Wooden Garden Fence Left -->
+    <g stroke="#3D322C" stroke-width="5" fill="#D5B28C">
+      <rect x="74" y="395" width="24" height="115" rx="8"/>
+      <rect x="136" y="390" width="24" height="120" rx="8"/>
+      <rect x="198" y="398" width="24" height="112" rx="8"/>
+      <rect x="62" y="432" width="174" height="16" rx="6"/>
+    </g>
+    <!-- Meadow Daisies & Butterflies -->
+    <g stroke="#3D322C" stroke-width="4.5">
+      <line x1="210" y1="670" x2="210" y2="560" stroke="#4F8B5C" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="210" cy="548" r="24" fill="#FFFDF8"/>
+      <circle cx="210" cy="548" r="10" fill="#F2CC6B"/>
+      <line x1="1045" y1="675" x2="1045" y2="555" stroke="#4F8B5C" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="1045" cy="544" r="26" fill="#FCE4EC"/>
+      <circle cx="1045" cy="544" r="11" fill="#F2CC6B"/>
+      <line x1="965" y1="680" x2="965" y2="590" stroke="#4F8B5C" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="965" cy="580" r="19" fill="#FFFDF8"/>
+      <circle cx="965" cy="580" r="8" fill="#E8A849"/>
+    </g>
+  </g>
+</svg>

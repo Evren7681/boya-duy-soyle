@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Yaprak & Çilek İkramı">
+  <defs><filter id="p64i_item_dino_berry_leaf_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p64i_item_dino_berry_leaf_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#EDF7EE" stroke="#3D322C" stroke-width="6"/>
+    
+      <!-- Fresh Leaf & Strawberry Snack -->
+      <path d="M84 224 C74 146 132 76 234 78 C236 176 172 242 84 224 Z" fill="#81B29A" stroke="#3D322C" stroke-width="6.5" stroke-linejoin="round"/>
+      <path d="M86 224 Q152 156 224 88" fill="none" stroke="#3D322C" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="126" cy="212" r="28" fill="#D96B52" stroke="#3D322C" stroke-width="5.5"/>
+      <circle cx="118" cy="206" r="3" fill="#F2CC6B"/>
+      <circle cx="134" cy="214" r="3" fill="#F2CC6B"/>
+      <circle cx="124" cy="222" r="3" fill="#F2CC6B"/>
+  </g>
+</svg>

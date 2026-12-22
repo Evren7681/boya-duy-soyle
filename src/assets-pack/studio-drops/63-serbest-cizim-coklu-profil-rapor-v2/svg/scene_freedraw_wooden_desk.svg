@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Serbest Çizim Ahşap Masası">
+  <defs>
+    <filter id="p63_scene_freedraw_wooden_desk_scene_freedraw_wooden_desk_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="p63_scene_freedraw_wooden_desk_oak" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8CAA6"/>
+      <stop offset="100%" stop-color="#CFA57A"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p63_scene_freedraw_wooden_desk_scene_freedraw_wooden_desk_paper)">
+    <rect width="1280" height="720" fill="url(#p63_scene_freedraw_wooden_desk_oak)"/>
+    <!-- Soft Wood Grain Lines -->
+    <path d="M0 140 Q420 118 860 148 T1280 132" fill="none" stroke="#B07D56" stroke-width="4" opacity="0.28"/>
+    <path d="M0 595 Q460 572 910 605 T1280 588" fill="none" stroke="#B07D56" stroke-width="4" opacity="0.28"/>
+    <!-- Pinned Watercolor Paper Sheet -->
+    <rect x="240" y="88" width="800" height="544" rx="22" fill="#FFFDF8" stroke="#3D322C" stroke-width="6"/>
+    <!-- Corner Washi Tape Strips -->
+    <rect x="212" y="96" width="96" height="28" rx="6" fill="#F2CC6B" opacity="0.85" stroke="#3D322C" stroke-width="3.5" transform="rotate(-24 260 110)"/>
+    <rect x="972" y="96" width="96" height="28" rx="6" fill="#81B29A" opacity="0.85" stroke="#3D322C" stroke-width="3.5" transform="rotate(24 1020 110)"/>
+    <!-- Pastel Pencils Cup Left -->
+    <rect x="64" y="340" width="112" height="145" rx="24" fill="#FFFDF8" stroke="#3D322C" stroke-width="5.5"/>
+    <rect x="84" y="248" width="18" height="94" rx="6" fill="#C86D4A" stroke="#3D322C" stroke-width="4"/>
+    <rect x="110" y="232" width="18" height="110" rx="6" fill="#F2CC6B" stroke="#3D322C" stroke-width="4"/>
+    <rect x="136" y="252" width="18" height="90" rx="6" fill="#73AECF" stroke="#3D322C" stroke-width="4"/>
+    <!-- Stamp Palette Right -->
+    <circle cx="1160" cy="400" r="64" fill="#FFFDF8" stroke="#3D322C" stroke-width="5.5"/>
+    <circle cx="1142" cy="378" r="14" fill="#E5989B" stroke="#3D322C" stroke-width="3.5"/>
+    <circle cx="1182" cy="382" r="14" fill="#F2CC6B" stroke="#3D322C" stroke-width="3.5"/>
+    <circle cx="1158" cy="422" r="14" fill="#81B29A" stroke="#3D322C" stroke-width="3.5"/>
+  </g>
+</svg>

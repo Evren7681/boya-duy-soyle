@@ -1,0 +1,85 @@
+{
+  "packNumber": 67,
+  "id": "67-kis-harikalar-diyari-ve-kardan-adam-v2",
+  "title": "Kış Harikalar Diyarı & Kardan Adam Giydirme Atölyesi UI Seti v2",
+  "subtitle": "2 kuzey ışıkları/kış kulübesi sahnesi, 4 giydirilebilir kardan adam aksesuarı ve 4 sıcak kış ikramı.",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperFilter": true,
+    "warmCream": "#FAF7F2"
+  },
+  "svgCount": 10,
+  "moduleFile": "winter-snowman-v2.js",
+  "assets": [
+    {
+      "id": "scene_aurora_ice_rink",
+      "file": "svg/scene_aurora_ice_rink.svg",
+      "title": "Kuzey Işıkları & Karlı Buz Pisti",
+      "category": "scene",
+      "viewBox": "0 0 1280 720"
+    },
+    {
+      "id": "scene_cozy_winter_cabin",
+      "file": "svg/scene_cozy_winter_cabin.svg",
+      "title": "Sıcacık Kış Kulübesi & Şömine Köşesi",
+      "category": "scene",
+      "viewBox": "0 0 1280 720"
+    },
+    {
+      "id": "acc_red_beanie",
+      "file": "svg/acc_red_beanie.svg",
+      "title": "Kırmızı Ponponlu Bere (Red Beanie)",
+      "category": "accessory",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "acc_striped_scarf",
+      "file": "svg/acc_striped_scarf.svg",
+      "title": "Çizgili Kış Atkısı (Striped Scarf)",
+      "category": "accessory",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "acc_carrot_nose",
+      "file": "svg/acc_carrot_nose.svg",
+      "title": "Turuncu Havuç Burun (Carrot Nose)",
+      "category": "accessory",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "acc_twig_buttons",
+      "file": "svg/acc_twig_buttons.svg",
+      "title": "Düğme & Dal Kollar (Buttons & Twig Arms)",
+      "category": "accessory",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "treat_hot_cocoa",
+      "file": "svg/treat_hot_cocoa.svg",
+      "title": "Sıcak Kakao Fincanı (Hot Cocoa)",
+      "category": "treat",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "treat_gingerbread_cookie",
+      "file": "svg/treat_gingerbread_cookie.svg",
+      "title": "Zencefilli Kurabiye (Gingerbread Cookie)",
+      "category": "treat",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "treat_snow_globe",
+      "file": "svg/treat_snow_globe.svg",
+      "title": "Sihirli Kar Küresi (Snow Globe)",
+      "category": "treat",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "treat_ice_skates",
+      "file": "svg/treat_ice_skates.svg",
+      "title": "Mavi Buz Pateni (Ice Skates)",
+      "category": "treat",
+      "viewBox": "0 0 320 320"
+    }
+  ]
+}

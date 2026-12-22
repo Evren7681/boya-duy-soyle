@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Beyaz Papatya">
+  <defs><filter id="exp70_tool_daisy_flower_tool_daisy_flower_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#exp70_tool_daisy_flower_tool_daisy_flower_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#F2F9F1" stroke="#3D322C" stroke-width="6"/>
+    
+      <line x1="160" y1="184" x2="160" y2="268" stroke="#4F8B5C" stroke-width="12" stroke-linecap="round"/>
+      <ellipse cx="160" cy="96" rx="22" ry="38" fill="#FFFDF8" stroke="#3D322C" stroke-width="5.5"/>
+      <ellipse cx="160" cy="204" rx="22" ry="38" fill="#FFFDF8" stroke="#3D322C" stroke-width="5.5"/>
+      <ellipse cx="106" cy="150" rx="38" ry="22" fill="#FFFDF8" stroke="#3D322C" stroke-width="5.5"/>
+      <ellipse cx="214" cy="150" rx="38" ry="22" fill="#FFFDF8" stroke="#3D322C" stroke-width="5.5"/>
+      <circle cx="160" cy="150" r="32" fill="#F2CC6B" stroke="#3D322C" stroke-width="6"/>
+  </g>
+</svg>

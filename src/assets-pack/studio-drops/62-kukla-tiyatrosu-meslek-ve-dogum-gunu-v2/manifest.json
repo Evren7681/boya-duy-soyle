@@ -1,0 +1,84 @@
+{
+  "package": "62-kukla-tiyatrosu-meslek-ve-dogum-gunu-v2",
+  "title": "Paket 62 — Kukla Tiyatrosu, Meslekler & Doğum Günü Şenliği UI Seti v2",
+  "version": "2.0.0",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperFilter": true,
+    "palette": "warm-pastel-storybook"
+  },
+  "module": "puppet-theater-party-v2.js",
+  "svgCount": 10,
+  "assets": [
+    {
+      "id": "scene_velvet_puppet_stage",
+      "file": "svg/scene_velvet_puppet_stage.svg",
+      "kind": "scene",
+      "viewBox": "0 0 1280 720",
+      "label": "Kadife Kukla Tiyatrosu Sahnesi"
+    },
+    {
+      "id": "scene_birthday_garden_party",
+      "file": "svg/scene_birthday_garden_party.svg",
+      "kind": "scene",
+      "viewBox": "0 0 1280 720",
+      "label": "Bahçe Doğum Günü Şenliği"
+    },
+    {
+      "id": "actor_astronaut_bobo",
+      "file": "svg/actor_astronaut_bobo.svg",
+      "kind": "actor",
+      "viewBox": "0 0 320 320",
+      "label": "Astronot Bobo (Uzay Kâşifi)"
+    },
+    {
+      "id": "actor_chef_bobo",
+      "file": "svg/actor_chef_bobo.svg",
+      "kind": "actor",
+      "viewBox": "0 0 320 320",
+      "label": "Şef Bobo (Pastacı Şef)"
+    },
+    {
+      "id": "actor_vet_pipo",
+      "file": "svg/actor_vet_pipo.svg",
+      "kind": "actor",
+      "viewBox": "0 0 320 320",
+      "label": "Veteriner Pipo (Hayvan Dostu)"
+    },
+    {
+      "id": "actor_captain_lulu",
+      "file": "svg/actor_captain_lulu.svg",
+      "kind": "actor",
+      "viewBox": "0 0 320 320",
+      "label": "Kaptan Lulu (Deniz Kaptanı)"
+    },
+    {
+      "id": "item_birthday_cake_candles",
+      "file": "svg/item_birthday_cake_candles.svg",
+      "kind": "item",
+      "viewBox": "0 0 320 320",
+      "label": "Doğum Günü Pastası (Birthday Cake)"
+    },
+    {
+      "id": "item_party_balloon_bunch",
+      "file": "svg/item_party_balloon_bunch.svg",
+      "kind": "item",
+      "viewBox": "0 0 320 320",
+      "label": "Şenlik Balonları (Party Balloons)"
+    },
+    {
+      "id": "item_story_wheel_spinner",
+      "file": "svg/item_story_wheel_spinner.svg",
+      "kind": "item",
+      "viewBox": "0 0 320 320",
+      "label": "Masal Çarkı (Story Wheel)"
+    },
+    {
+      "id": "item_celebration_confetti",
+      "file": "svg/item_celebration_confetti.svg",
+      "kind": "item",
+      "viewBox": "0 0 320 320",
+      "label": "Kutlama Konfetisi (Celebration Confetti)"
+    }
+  ]
+}

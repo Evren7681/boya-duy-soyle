@@ -1,0 +1,85 @@
+{
+  "packNumber": 69,
+  "id": "69-pastel-lunapark-ve-dunya-dostlugu-v2",
+  "title": "Pastel Lunapark & Çok Dilli Dünya Dostluk Meydanı UI Seti v2",
+  "subtitle": "2 lunapark/dostluk meydanı sahnesi, 4 pastel lunapark oyunu ve 4 çok dilli (TR/EN/ES/JP) selamlama kartı.",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperFilter": true,
+    "warmCream": "#FAF7F2"
+  },
+  "svgCount": 10,
+  "moduleFile": "carnival-world-friends-v2.js",
+  "assets": [
+    {
+      "id": "scene_pastel_ferris_carnival",
+      "file": "svg/scene_pastel_ferris_carnival.svg",
+      "title": "Pastel Lunapark & Dönme Dolap",
+      "category": "scene",
+      "viewBox": "0 0 1280 720"
+    },
+    {
+      "id": "scene_world_friendship_square",
+      "file": "svg/scene_world_friendship_square.svg",
+      "title": "Dünya Dostluk Meydanı",
+      "category": "scene",
+      "viewBox": "0 0 1280 720"
+    },
+    {
+      "id": "carnival_ferris_wheel",
+      "file": "svg/carnival_ferris_wheel.svg",
+      "title": "Dönme Dolap (Ferris Wheel)",
+      "category": "carnival",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "carnival_bubble_pop",
+      "file": "svg/carnival_bubble_pop.svg",
+      "title": "Köpük Balonlar (Soap Bubbles)",
+      "category": "carnival",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "carnival_carousel_pony",
+      "file": "svg/carnival_carousel_pony.svg",
+      "title": "Atlıkarınca (Carousel)",
+      "category": "carnival",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "carnival_flying_balloons",
+      "file": "svg/carnival_flying_balloons.svg",
+      "title": "Uçan Balonlar (Party Balloons)",
+      "category": "carnival",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "world_tr_merhaba",
+      "file": "svg/world_tr_merhaba.svg",
+      "title": "Türkiye — Merhaba!",
+      "category": "world",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "world_en_hello",
+      "file": "svg/world_en_hello.svg",
+      "title": "İngiltere — Hello!",
+      "category": "world",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "world_es_hola",
+      "file": "svg/world_es_hola.svg",
+      "title": "İspanya — ¡Hola!",
+      "category": "world",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "world_jp_konnichiwa",
+      "file": "svg/world_jp_konnichiwa.svg",
+      "title": "Japonya — Konnichiwa!",
+      "category": "world",
+      "viewBox": "0 0 320 320"
+    }
+  ]
+}

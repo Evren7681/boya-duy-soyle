@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Dil & Masal Sesi">
+  <defs><filter id="p63_medal_story_voice_medal_story_voice_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p63_medal_story_voice_medal_story_voice_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#F4EFFA" stroke="#3D322C" stroke-width="6"/>
+    
+      <path d="M72 108 C108 94 140 100 160 116 C180 100 212 94 248 108 L248 228 C212 214 180 220 160 236 C140 220 108 214 72 228 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="6.5" stroke-linejoin="round"/>
+      <line x1="160" y1="116" x2="160" y2="236" stroke="#3D322C" stroke-width="5"/>
+      <path d="M138 78 Q160 56 182 78" fill="none" stroke="#9F86C0" stroke-width="7" stroke-linecap="round"/>
+      <path d="M122 60 Q160 32 198 60" fill="none" stroke="#9F86C0" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

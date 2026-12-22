@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Güneşli Şekil ve Sayı Parkı">
+  <defs>
+    <filter id="p58_scene_playground_counting_meadow_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="p58_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D7EEFA"/>
+      <stop offset="65%" stop-color="#FAF4E6"/>
+      <stop offset="100%" stop-color="#F7EBD5"/>
+    </linearGradient>
+    <linearGradient id="p58_hill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A8D0A9"/>
+      <stop offset="100%" stop-color="#7EA985"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p58_scene_playground_counting_meadow_paper)">
+    <rect width="1280" height="720" fill="url(#p58_sky)"/>
+    <!-- Warm Smiling Sun -->
+    <circle cx="1080" cy="135" r="68" fill="#F2CC6B" stroke="#3D322C" stroke-width="6"/>
+    <circle cx="1062" cy="128" r="5" fill="#3D322C"/>
+    <circle cx="1098" cy="128" r="5" fill="#3D322C"/>
+    <path d="M1066 148 Q1080 162 1094 148" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Fluffy Storybook Clouds -->
+    <path d="M135 165 Q160 120 210 132 Q245 102 292 132 Q335 130 342 168 Q342 195 300 195 L155 195 Q122 195 135 165 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="5"/>
+    <path d="M590 125 Q615 90 658 100 Q690 78 730 105 Q765 105 768 135 Q768 156 730 156 L610 156 Q580 156 590 125 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="5"/>
+    <!-- Soft Rainbow Arch -->
+    <path d="M220 430 A420 260 0 0 1 1060 430" fill="none" stroke="#E07A5F" stroke-width="22" opacity="0.55"/>
+    <path d="M242 430 A398 242 0 0 1 1038 430" fill="none" stroke="#F2CC6B" stroke-width="22" opacity="0.65"/>
+    <path d="M264 430 A376 224 0 0 1 1016 430" fill="none" stroke="#73AECF" stroke-width="22" opacity="0.55"/>
+    <!-- Rolling Meadow Hills -->
+    <path d="M0 445 Q310 355 640 430 Q970 505 1280 395 L1280 720 L0 720 Z" fill="#C7DEC0" stroke="#3D322C" stroke-width="5"/>
+    <path d="M0 500 Q410 435 820 515 Q1060 555 1280 480 L1280 720 L0 720 Z" fill="url(#p58_hill)" stroke="#3D322C" stroke-width="6"/>
+    <!-- Wooden Number Stepping Stones -->
+    <ellipse cx="260" cy="610" rx="76" ry="34" fill="#F6E8D0" stroke="#3D322C" stroke-width="5"/>
+    <ellipse cx="510" cy="590" rx="76" ry="34" fill="#F6E8D0" stroke="#3D322C" stroke-width="5"/>
+    <ellipse cx="770" cy="605" rx="76" ry="34" fill="#F6E8D0" stroke="#3D322C" stroke-width="5"/>
+    <ellipse cx="1020" cy="585" rx="76" ry="34" fill="#F6E8D0" stroke="#3D322C" stroke-width="5"/>
+    <!-- Playground Treehouse Left -->
+    <rect x="82" y="340" width="46" height="165" rx="14" fill="#B07D56" stroke="#3D322C" stroke-width="5"/>
+    <circle cx="105" cy="300" r="78" fill="#81B29A" stroke="#3D322C" stroke-width="5"/>
+    <circle cx="165" cy="322" r="54" fill="#95C2A9" stroke="#3D322C" stroke-width="5"/>
+  </g>
+</svg>

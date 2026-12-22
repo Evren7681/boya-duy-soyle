@@ -11,7 +11,7 @@
 | Dal | `main` |
 | Canlı site | https://billowing-art-1395.evren-zak.workers.dev |
 | Android uygulama kimliği | `com.boyaduysoyle.app` (Capacitor 7) |
-| Sürüm numarası | `index.html` içindeki `bds-build` (ör. `2026-12-22.81`) |
+| Sürüm numarası | `index.html` içindeki `bds-build` (ör. `2026-12-22.82`) |
 
 ## Nerede ne var
 - `index.html`: tüm ekranlar (`<section class="scr" id="...">`).

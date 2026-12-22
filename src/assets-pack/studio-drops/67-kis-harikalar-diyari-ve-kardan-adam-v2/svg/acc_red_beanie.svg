@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Kırmızı Ponponlu Bere">
+  <defs><filter id="p67a_acc_red_beanie_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p67a_acc_red_beanie_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FCEEE9" stroke="#3D322C" stroke-width="6"/>
+    
+      <path d="M84 206 C84 108 236 108 236 206 Z" fill="#D96B52" stroke="#3D322C" stroke-width="7"/>
+      <rect x="74" y="190" width="172" height="34" rx="14" fill="#FFFDF8" stroke="#3D322C" stroke-width="6"/>
+      <circle cx="160" cy="96" r="26" fill="#F2CC6B" stroke="#3D322C" stroke-width="6"/>
+  </g>
+</svg>

@@ -4,7 +4,7 @@
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs=require('fs');const path=require('path');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const U=await srv.start();const b=await chromium.launch();const R=path.join(__dirname,'..');
   const page=async(o={})=>{const cx=await b.newContext({viewport:o.vp||{width:1024,height:768},serviceWorkers:'block',reducedMotion:o.rm?'reduce':'no-preference'});const p=await cx.newPage();p.on('pageerror',e=>fail('JS'+(o.tag?' ('+o.tag+')':'')+': '+e.message));
-    if(o.noPack)await p.route('**/studio-paketler.js',r=>r.fulfill({contentType:'text/javascript',body:''}));
+    if(o.noPack){await p.route('**/studio-paketler.js',r=>r.fulfill({contentType:'text/javascript',body:''}));await p.route('**/studio-paketler-1b.js',r=>r.fulfill({contentType:'text/javascript',body:''}))}
     await p.addInitScript(()=>{window.__said=[];const ss=window.speechSynthesis;if(ss)ss.speak=u=>{window.__said.push(u.text);setTimeout(()=>{try{u.onend&&u.onend()}catch(e){}},20)}});
     await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,';window.__t={show,save,ageOK,openPic,openPtale,openJobs,openPjTale,stkGet,friendTap,get P(){return P},get JB(){return JB},get cur(){return cur},GDEF,PICS}}')})});
     await p.goto(U);if(o.intro)return p;

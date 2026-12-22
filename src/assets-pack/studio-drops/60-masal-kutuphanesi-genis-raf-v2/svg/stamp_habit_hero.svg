@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Rutin Kahramanı">
+  <defs><filter id="p60s_stamp_habit_hero_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.042" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.12" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p60s_stamp_habit_hero_paper)">
+    <circle cx="160" cy="160" r="140" fill="#EEF7F0" stroke="#3D322C" stroke-width="7"/>
+    <circle cx="160" cy="160" r="120" fill="none" stroke="#81B29A" stroke-width="5" stroke-dasharray="12 8"/>
+    <polygon points="160,88 182,138 236,144 196,180 208,234 160,206 112,234 124,180 84,144 138,138" fill="#F2CC6B" stroke="#3D322C" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M138 164 L154 180 L186 146" fill="none" stroke="#3D322C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

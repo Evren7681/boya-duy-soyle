@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Şef Bobo">
+  <defs><filter id="p62_actor_chef_bobo_actor_chef_bobo_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p62_actor_chef_bobo_actor_chef_bobo_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FDF5E6" stroke="#3D322C" stroke-width="6"/>
+    
+      <rect x="152" y="246" width="16" height="54" rx="7" fill="#D8B38E" stroke="#3D322C" stroke-width="4.5"/>
+      <!-- Chef Apron & Scarf -->
+      <rect x="108" y="184" width="104" height="70" rx="26" fill="#FFFDF8" stroke="#3D322C" stroke-width="6"/>
+      <path d="M126 186 L160 206 L194 186" fill="#C86D4A" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Wooden Spoon -->
+      <line x1="226" y1="150" x2="210" y2="226" stroke="#A97852" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="228" cy="144" rx="14" ry="19" fill="#D8B38E" stroke="#3D322C" stroke-width="4.5"/>
+      <!-- Bobo Head -->
+      <circle cx="114" cy="110" r="19" fill="#C68B59" stroke="#3D322C" stroke-width="5.5"/>
+      <circle cx="206" cy="110" r="19" fill="#C68B59" stroke="#3D322C" stroke-width="5.5"/>
+      <circle cx="160" cy="138" r="48" fill="#C68B59" stroke="#3D322C" stroke-width="6"/>
+      <!-- Puffy Chef Hat -->
+      <path d="M118 96 Q104 62 134 62 Q146 42 174 56 Q204 52 204 82 Q212 96 198 104 L122 104 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+      <ellipse cx="160" cy="152" rx="20" ry="14" fill="#F2D7B6"/>
+      <circle cx="144" cy="132" r="5.5" fill="#3D322C"/>
+      <circle cx="176" cy="132" r="5.5" fill="#3D322C"/>
+      <ellipse cx="160" cy="146" rx="6" ry="4.5" fill="#3D322C"/>
+      <path d="M150 158 Q160 166 170 158" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

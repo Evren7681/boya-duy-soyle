@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Güneşli Çayır Demiryolu">
+  <defs>
+    <filter id="p65_scene_meadow_railway_bridge_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="p65_rails" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D5EEFA"/>
+      <stop offset="70%" stop-color="#FCF4E4"/>
+      <stop offset="100%" stop-color="#F7E9CE"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p65_scene_meadow_railway_bridge_paper)">
+    <rect width="1280" height="720" fill="url(#p65_rails)"/>
+    <circle cx="1070" cy="128" r="62" fill="#F2CC6B" stroke="#3D322C" stroke-width="6"/>
+    <!-- Clouds -->
+    <path d="M160 154 Q188 110 236 122 Q270 92 316 122 Q358 122 362 158 Q362 184 322 184 L182 184 Q148 184 160 154 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="5"/>
+    <!-- Rolling Hills -->
+    <path d="M0 430 Q320 345 640 420 Q960 495 1280 390 L1280 720 L0 720 Z" fill="#C6DEB8" stroke="#3D322C" stroke-width="5"/>
+    <path d="M0 515 Q420 465 840 520 T1280 495 L1280 720 L0 720 Z" fill="#92BE8E" stroke="#3D322C" stroke-width="6"/>
+    <!-- Wooden Railway Track -->
+    <rect x="0" y="555" width="1280" height="16" fill="#B8B0A6" stroke="#3D322C" stroke-width="4.5"/>
+    <rect x="0" y="592" width="1280" height="16" fill="#B8B0A6" stroke="#3D322C" stroke-width="4.5"/>
+    <g fill="#A97852" stroke="#3D322C" stroke-width="4">
+      <rect x="70" y="546" width="24" height="72" rx="6"/>
+      <rect x="210" y="546" width="24" height="72" rx="6"/>
+      <rect x="350" y="546" width="24" height="72" rx="6"/>
+      <rect x="490" y="546" width="24" height="72" rx="6"/>
+      <rect x="630" y="546" width="24" height="72" rx="6"/>
+      <rect x="770" y="546" width="24" height="72" rx="6"/>
+      <rect x="910" y="546" width="24" height="72" rx="6"/>
+      <rect x="1050" y="546" width="24" height="72" rx="6"/>
+      <rect x="1190" y="546" width="24" height="72" rx="6"/>
+    </g>
+    <!-- Little Station Signpost -->
+    <rect x="118" y="370" width="16" height="150" rx="6" fill="#A97852" stroke="#3D322C" stroke-width="4.5"/>
+    <rect x="64" y="348" width="126" height="44" rx="12" fill="#FFFDF8" stroke="#3D322C" stroke-width="5"/>
+  </g>
+</svg>

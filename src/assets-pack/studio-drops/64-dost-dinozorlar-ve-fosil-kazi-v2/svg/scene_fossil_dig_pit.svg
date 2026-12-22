@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Altın Kum Fosil Kazı Alanı">
+  <defs>
+    <filter id="p64_scene_fossil_dig_pit_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="p64_digsky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DDF0F9"/>
+      <stop offset="100%" stop-color="#FAF1DE"/>
+    </linearGradient>
+    <linearGradient id="p64_sandpit" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F2DEC0"/>
+      <stop offset="100%" stop-color="#DCBC90"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p64_scene_fossil_dig_pit_paper)">
+    <rect width="1280" height="720" fill="url(#p64_digsky)"/>
+    <!-- Gentle Terracotta Mesas in Background -->
+    <path d="M0 370 L180 230 L390 230 L510 370 Z" fill="#E3B391" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M760 375 L920 215 L1120 215 L1280 375 Z" fill="#D9A482" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Expedition Tent Canopy Top Left -->
+    <polygon points="72,380 225,248 378,380" fill="#FFFDF8" stroke="#3D322C" stroke-width="6" stroke-linejoin="round"/>
+    <polygon points="150,380 225,248 300,380" fill="#D96B52" opacity="0.75" stroke="#3D322C" stroke-width="4.5"/>
+    <!-- Wooden Framed Golden Sand Dig Pit -->
+    <rect x="0" y="370" width="1280" height="350" fill="url(#p64_sandpit)" stroke="#3D322C" stroke-width="6"/>
+    <rect x="95" y="425" width="1090" height="245" rx="34" fill="#F6E6CB" stroke="#B07D56" stroke-width="14"/>
+    <rect x="95" y="425" width="1090" height="245" rx="34" fill="none" stroke="#3D322C" stroke-width="5"/>
+    <!-- Subtle Excavation Grid Rope -->
+    <line x1="460" y1="432" x2="460" y2="664" stroke="#3D322C" stroke-width="3.5" stroke-dasharray="10 10" opacity="0.4"/>
+    <line x1="820" y1="432" x2="820" y2="664" stroke="#3D322C" stroke-width="3.5" stroke-dasharray="10 10" opacity="0.4"/>
+    <!-- Explorer Brush & Magnifying Glass Rest -->
+    <circle cx="1115" cy="330" r="36" fill="#DCEFF9" stroke="#3D322C" stroke-width="5.5"/>
+    <line x1="1142" y1="358" x2="1186" y2="402" stroke="#B07D56" stroke-width="12" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Bobo’nun Minik Yardımcısı">
+  <defs><filter id="p59b_badge_habit_helper_ribbon_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.042" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.12" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p59b_badge_habit_helper_ribbon_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#EEF7F0" stroke="#3D322C" stroke-width="6"/>
+    <polygon points="116,184 96,268 142,244 156,274 160,188" fill="#E07A5F" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+    <polygon points="204,184 224,268 178,244 164,274 160,188" fill="#E07A5F" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+    <circle cx="160" cy="138" r="74" fill="#81B29A" stroke="#3D322C" stroke-width="7"/>
+    <circle cx="160" cy="138" r="54" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+    <path d="M132 138 L152 158 L192 118" fill="none" stroke="#3D322C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

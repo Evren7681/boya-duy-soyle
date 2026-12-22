@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Gökkuşağı Madalyası">
+  <defs><filter id="exp71_reward_rainbow_medal_reward_rainbow_medal_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#exp71_reward_rainbow_medal_reward_rainbow_medal_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#F4EFFA" stroke="#3D322C" stroke-width="6"/>
+    
+      <polygon points="116,66 160,156 132,162 88,72" fill="#D96B52" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+      <polygon points="204,66 160,156 188,162 232,72" fill="#5B98C8" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+      <circle cx="160" cy="196" r="56" fill="#F2C95D" stroke="#3D322C" stroke-width="6.5"/>
+      <circle cx="160" cy="196" r="38" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+      <path d="M138 204 A22 22 0 0 1 182 204" fill="none" stroke="#D96B52" stroke-width="8" stroke-linecap="round"/>
+      <path d="M146 204 A14 14 0 0 1 174 204" fill="none" stroke="#5B98C8" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

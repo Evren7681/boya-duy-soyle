@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Bulutlu Masal Şatosu">
+  <defs>
+    <filter id="exp72_scene_cloud_fairy_castle_scene_cloud_fairy_castle_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="exp72_scene_cloud_fairy_castle_csky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C8DCF5"/>
+      <stop offset="55%" stop-color="#E6E1F6"/>
+      <stop offset="100%" stop-color="#FDF4E8"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#exp72_scene_cloud_fairy_castle_scene_cloud_fairy_castle_paper)">
+    <rect width="1280" height="720" fill="url(#exp72_scene_cloud_fairy_castle_csky)"/>
+    <!-- Pastel Sky Rainbow & Stars -->
+    <path d="M180 430 A460 320 0 0 1 1100 430" fill="none" stroke="#F2CC6B" stroke-width="22" opacity="0.5"/>
+    <path d="M210 430 A430 295 0 0 1 1070 430" fill="none" stroke="#7AB0D8" stroke-width="22" opacity="0.45"/>
+    <circle cx="240" cy="128" r="7" fill="#F2CC6B" stroke="#3D322C" stroke-width="2.5"/>
+    <circle cx="1040" cy="112" r="8" fill="#F2CC6B" stroke="#3D322C" stroke-width="2.5"/>
+    <!-- Fluffy Cloud Kingdom Base -->
+    <path d="M-20 560 Q110 465 245 520 Q365 440 520 505 Q645 450 785 510 Q940 440 1075 515 Q1200 470 1300 545 L1300 720 L-20 720 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="6"/>
+    <!-- Distant Pastel Spires Left & Right -->
+    <rect x="135" y="340" width="76" height="175" rx="12" fill="#E8E1F4" stroke="#3D322C" stroke-width="5"/>
+    <polygon points="124,340 173,262 222,340" fill="#A08BC7" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="1065" y="348" width="76" height="168" rx="12" fill="#E2F0FA" stroke="#3D322C" stroke-width="5"/>
+    <polygon points="1054,348 1103,270 1152,348" fill="#7AB0D8" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+</svg>

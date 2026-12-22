@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Uykulu Peluş Ayı">
+  <defs><filter id="exp72_toy_plush_bear_toy_plush_bear_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#exp72_toy_plush_bear_toy_plush_bear_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FAF2E6" stroke="#3D322C" stroke-width="6"/>
+    
+      <circle cx="114" cy="96" r="24" fill="#C7966B" stroke="#3D322C" stroke-width="6"/>
+      <circle cx="206" cy="96" r="24" fill="#C7966B" stroke="#3D322C" stroke-width="6"/>
+      <circle cx="160" cy="132" r="50" fill="#C7966B" stroke="#3D322C" stroke-width="6.5"/>
+      <ellipse cx="160" cy="214" rx="54" ry="44" fill="#C7966B" stroke="#3D322C" stroke-width="6.5"/>
+      <ellipse cx="160" cy="144" rx="22" ry="16" fill="#F6E5CE"/>
+      <circle cx="144" cy="124" r="5" fill="#3D322C"/><circle cx="176" cy="124" r="5" fill="#3D322C"/>
+      <circle cx="160" cy="138" r="6" fill="#3D322C"/>
+  </g>
+</svg>

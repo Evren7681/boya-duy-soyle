@@ -1,0 +1,84 @@
+{
+  "package": "63-serbest-cizim-coklu-profil-rapor-v2",
+  "title": "Paket 63 — Serbest Çizim, Çoklu Çocuk Profili & Gelişim Raporu UI Seti v2",
+  "version": "2.0.0",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperFilter": true,
+    "palette": "warm-pastel-storybook"
+  },
+  "module": "freedraw-multiprofile-report-v2.js",
+  "svgCount": 10,
+  "assets": [
+    {
+      "id": "scene_freedraw_wooden_desk",
+      "file": "svg/scene_freedraw_wooden_desk.svg",
+      "kind": "scene",
+      "viewBox": "0 0 1280 720",
+      "label": "Serbest Çizim Ahşap Masası"
+    },
+    {
+      "id": "scene_sibling_profiles_board",
+      "file": "svg/scene_sibling_profiles_board.svg",
+      "kind": "scene",
+      "viewBox": "0 0 1280 720",
+      "label": "Kardeş Profilleri & Gelişim Panosu"
+    },
+    {
+      "id": "stamp_star_magic",
+      "file": "svg/stamp_star_magic.svg",
+      "kind": "tool",
+      "viewBox": "0 0 320 320",
+      "label": "Yıldız Damgası (Star Stamp)"
+    },
+    {
+      "id": "stamp_warm_heart",
+      "file": "svg/stamp_warm_heart.svg",
+      "kind": "tool",
+      "viewBox": "0 0 320 320",
+      "label": "Kalp Damgası (Heart Stamp)"
+    },
+    {
+      "id": "stamp_daisy_flower",
+      "file": "svg/stamp_daisy_flower.svg",
+      "kind": "tool",
+      "viewBox": "0 0 320 320",
+      "label": "Papatya Damgası (Daisy Stamp)"
+    },
+    {
+      "id": "tool_rainbow_pencil",
+      "file": "svg/tool_rainbow_pencil.svg",
+      "kind": "tool",
+      "viewBox": "0 0 320 320",
+      "label": "Gökkuşağı Fırçası (Soft Brush)"
+    },
+    {
+      "id": "medal_sibling_stars",
+      "file": "svg/medal_sibling_stars.svg",
+      "kind": "medal",
+      "viewBox": "0 0 320 320",
+      "label": "Kardeş Yıldızları (Sibling Profiles)"
+    },
+    {
+      "id": "medal_weekly_chart",
+      "file": "svg/medal_weekly_chart.svg",
+      "kind": "medal",
+      "viewBox": "0 0 320 320",
+      "label": "Keşif & Mantık (Explorer & Logic)"
+    },
+    {
+      "id": "medal_story_voice",
+      "file": "svg/medal_story_voice.svg",
+      "kind": "medal",
+      "viewBox": "0 0 320 320",
+      "label": "Dil & Masal Sesi (Story & Voice)"
+    },
+    {
+      "id": "medal_art_gallery",
+      "file": "svg/medal_art_gallery.svg",
+      "kind": "medal",
+      "viewBox": "0 0 320 320",
+      "label": "Sanat & Yaratıcılık (Art & Creativity)"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Yıldız Damgası">
+  <defs><filter id="p63_stamp_star_magic_stamp_star_magic_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p63_stamp_star_magic_stamp_star_magic_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FFF8E5" stroke="#3D322C" stroke-width="6"/>
+    
+      <polygon points="160,58 190,122 260,130 208,178 222,248 160,214 98,248 112,178 60,130 130,122" fill="#F2CC6B" stroke="#3D322C" stroke-width="7" stroke-linejoin="round"/>
+      <circle cx="142" cy="150" r="6" fill="#3D322C"/>
+      <circle cx="178" cy="150" r="6" fill="#3D322C"/>
+      <path d="M148 168 Q160 180 172 168" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -47,7 +47,7 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 | Komut | Ne | Süre |
 |---|---|---|
 | `npm run test:hizli` | 7 hızlı test, sık kullanım | ~1 dk |
-| `npm run test:paralel` | tam takım (107 test), 4 iş | ~10 dk |
+| `npm run test:paralel` | tam takım (109 test), 4 iş | ~10 dk |
 | `npm test` | tam takım, sıralı | ~13 dk |
 | `node tests/birim.cjs` | saf modüller, tarayıcısız | ~1 sn |
 | `npm run -s build && npm run -s test:dist && npm run -s test:server` | dağıtım paketi + hesap sunucusu | |
@@ -147,9 +147,9 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 - `android/app/src/main/assets/public/`: **elle asla değiştirme.** Her web değişikliğinden sonra `npm run -s build` + `npx cap sync android`.
 - `src/assets-pack/studio-drops/`: Android Studio Gemini **yalnız buraya** paket yazar. Claude paketi okur ve çekirdeğe bağlar
   (`tools/studio-tara.mjs` → `studio/` + `studio-manifest.js`; çözücü `varlik.js`, dosya yoksa ya da bozuksa koddaki SVG'ye düşer).
-  Kod paketleri (`NN-*/` + `INTEGRATION_CONTRACT.md`, ES modülleri): `tools/kod-paket-cevir.mjs` metni denetleyip `studio-paketler.js` (01–15, açılışta)
+  Kod paketleri (`NN-*/` + `INTEGRATION_CONTRACT.md`, ES modülleri): `tools/kod-paket-cevir.mjs` metni denetleyip `studio-paketler.js` (01–15 + 40–42, açılışta; ekran-özel 03a/03b/04/05/06/15 `studio-paketler-1b.js`'te, sayfa açıldıktan hemen sonra; `show()` ve `openTailor/openGarage/openPtale/openPjTale` bekler)
   ve `studio-paketler-2.js` (16–39, Oyunlar/Masallar'da gecikmeli) ve `studio-paketler-3.js` (43+, açılıştan sonra boşta) üretir; kod çalıştırılmaz.
-  43+ paketler sözleşme yerine `manifest.json` → `module` ile gelir; denetimden geçmeyen işlevler `CIKAR` listesiyle açıkça çıkarılır. Paket Web Audio'su uygulamanın ses bağlamına yönlendirilir.
+  43+ paketler sözleşme yerine `manifest.json` → `module` (ya da `moduleFile`) ile gelir; 58+ kitler kendini window'a yazmaz, dönüştürücü dışa açılan adları `window.BDS_PACKNN`'de toplar ve `studio-paketler-4.js`'e yazar (Oyunlar/ebeveyn paneli açılınca); denetimden geçmeyen işlevler `CIKAR` listesiyle açıkça çıkarılır. Paket Web Audio'su uygulamanın ses bağlamına yönlendirilir.
   "Studio paket XX hazır, bağla" denince: önce paketin `INTEGRATION_CONTRACT.md` (yoksa `SARTNAME.md`) ve `manifest.json`/`drop.json`'unu oku,
   `.js` çalıştırma, `npm run studio:onizle` ile kontrol et, test ekle.
 - `src/assets-pack/paket-*`: geçmiş entegrasyon paketleri (referans); `paket.js` bunlardan üretilir (`node tools/paket-cevir.mjs`).
@@ -165,5 +165,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-22)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.81` (Sprint 12 + Stüdyo 43–57: v2 kitler boşta yüklenir ve `kitler.js` ile ekranlara bağlı; `meydan.js`: Kelime Sandığı, iz kapıları, Gölge Tiyatrosu, Hikâye Zarı; iki yeni ustalık), `main` ile aynı. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.81`; `main`'de `.82` hazır (açılış hafifletme: ekran-özel paketler `studio-paketler-1b.js`'te; Stüdyo 58–72 kelime rafları, kardan adam, aile yıldız kavanozu, başarı belgesi), canlıya alınmak için kullanıcı onayı bekliyor. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

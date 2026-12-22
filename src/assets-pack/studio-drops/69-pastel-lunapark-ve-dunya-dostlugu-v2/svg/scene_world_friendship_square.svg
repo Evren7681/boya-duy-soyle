@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Dünya Dostluk Meydanı">
+  <defs>
+    <filter id="p69_scene_world_friendship_square_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="p69_fsky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D7EEFA"/>
+      <stop offset="100%" stop-color="#FCF3E4"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p69_scene_world_friendship_square_paper)">
+    <rect width="1280" height="720" fill="url(#p69_fsky)"/>
+    <!-- Festive Pennant Garland Across Sky -->
+    <path d="M0 108 Q640 210 1280 108" fill="none" stroke="#3D322C" stroke-width="4.5"/>
+    <polygon points="180,140 218,196 248,148" fill="#D96B52" stroke="#3D322C" stroke-width="4"/>
+    <polygon points="390,164 426,220 460,168" fill="#F2CC6B" stroke="#3D322C" stroke-width="4"/>
+    <polygon points="605,174 640,232 675,174" fill="#81B29A" stroke="#3D322C" stroke-width="4"/>
+    <polygon points="820,168 854,220 890,164" fill="#73AECF" stroke="#3D322C" stroke-width="4"/>
+    <polygon points="1032,148 1062,196 1100,140" fill="#9F86C0" stroke="#3D322C" stroke-width="4"/>
+    <!-- Friendly Smiling Earth Globe Center -->
+    <circle cx="640" cy="405" r="148" fill="#73AECF" stroke="#3D322C" stroke-width="7"/>
+    <path d="M542 355 Q585 320 622 365 Q610 420 562 430 Z" fill="#81B29A" stroke="#3D322C" stroke-width="4.5"/>
+    <path d="M676 335 Q730 340 742 395 Q700 445 668 410 Z" fill="#81B29A" stroke="#3D322C" stroke-width="4.5"/>
+    <circle cx="614" cy="400" r="6" fill="#3D322C"/>
+    <circle cx="666" cy="400" r="6" fill="#3D322C"/>
+    <path d="M622 424 Q640 440 658 424" fill="none" stroke="#3D322C" stroke-width="5" stroke-linecap="round"/>
+    <!-- Cobblestone Friendship Plaza -->
+    <path d="M0 535 Q640 475 1280 535 L1280 720 L0 720 Z" fill="#F2DEC2" stroke="#3D322C" stroke-width="6"/>
+  </g>
+</svg>

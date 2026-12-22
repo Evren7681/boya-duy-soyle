@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Alacakaranlık Ateşböceği Bahçesi">
+  <defs>
+    <filter id="exp70_scene_twilight_firefly_garden_scene_twilight_firefly_garden_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="exp70_scene_twilight_firefly_garden_dusksky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#243054"/>
+      <stop offset="100%" stop-color="#465884"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#exp70_scene_twilight_firefly_garden_scene_twilight_firefly_garden_paper)">
+    <rect width="1280" height="720" fill="url(#exp70_scene_twilight_firefly_garden_dusksky)"/>
+    <!-- Crescent Moon & Soft Stars -->
+    <path d="M1045 86 A56 56 0 1 0 1110 165 A44 44 0 1 1 1045 86 Z" fill="#F2CC6B" stroke="#3D322C" stroke-width="5"/>
+    <circle cx="220" cy="112" r="5" fill="#FFF8D6"/>
+    <circle cx="430" cy="86" r="6" fill="#FFF8D6"/>
+    <circle cx="780" cy="120" r="5" fill="#FFF8D6"/>
+    <!-- Rolling Twilight Hills -->
+    <path d="M0 435 Q330 355 660 430 T1280 410 L1280 720 L0 720 Z" fill="#3B6352" stroke="#3D322C" stroke-width="6"/>
+    <path d="M0 520 Q420 450 860 520 T1280 500 L1280 720 L0 720 Z" fill="#2E5142" stroke="#3D322C" stroke-width="6"/>
+    <!-- Warm Glowing Fireflies -->
+    <g opacity="0.92">
+      <circle cx="270" cy="340" r="22" fill="#F2CC6B" opacity="0.28"/>
+      <circle cx="270" cy="340" r="8" fill="#F2CC6B" stroke="#3D322C" stroke-width="3"/>
+      <circle cx="540" cy="275" r="26" fill="#F2CC6B" opacity="0.28"/>
+      <circle cx="540" cy="275" r="9" fill="#F2CC6B" stroke="#3D322C" stroke-width="3"/>
+      <circle cx="890" cy="315" r="24" fill="#F2CC6B" opacity="0.28"/>
+      <circle cx="890" cy="315" r="8" fill="#F2CC6B" stroke="#3D322C" stroke-width="3"/>
+      <circle cx="1055" cy="405" r="20" fill="#F2CC6B" opacity="0.28"/>
+      <circle cx="1055" cy="405" r="7" fill="#F2CC6B" stroke="#3D322C" stroke-width="3"/>
+    </g>
+    <!-- Night Daisies & Grass Blades -->
+    <path d="M160 660 Q175 560 155 510 M195 665 Q215 575 225 535 M1080 665 Q1065 565 1090 520" fill="none" stroke="#81B87A" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="155" cy="505" r="20" fill="#FFFDF8" stroke="#3D322C" stroke-width="4"/>
+    <circle cx="155" cy="505" r="8" fill="#F2CC6B"/>
+    <circle cx="1090" cy="515" r="20" fill="#A996D1" stroke="#3D322C" stroke-width="4"/>
+    <circle cx="1090" cy="515" r="8" fill="#F2CC6B"/>
+  </g>
+</svg>

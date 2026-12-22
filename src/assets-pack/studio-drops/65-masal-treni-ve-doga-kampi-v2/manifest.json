@@ -1,0 +1,85 @@
+{
+  "packNumber": 65,
+  "id": "65-masal-treni-ve-doga-kampi-v2",
+  "title": "Renkli Masal Treni & Yıldızlı Doğa Kampı UI Seti v2",
+  "subtitle": "2 demiryolu/kamp sahnesi, 4 birleştirilebilir vagon ve 4 orman keşif hazinesi.",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperFilter": true,
+    "warmCream": "#FAF7F2"
+  },
+  "svgCount": 10,
+  "moduleFile": "train-camp-adventure-v2.js",
+  "assets": [
+    {
+      "id": "scene_meadow_railway_bridge",
+      "file": "svg/scene_meadow_railway_bridge.svg",
+      "title": "Güneşli Çayır Demiryolu",
+      "category": "scene",
+      "viewBox": "0 0 1280 720"
+    },
+    {
+      "id": "scene_starry_pine_camp",
+      "file": "svg/scene_starry_pine_camp.svg",
+      "title": "Yıldızlı Çamlık Doğa Kampı",
+      "category": "scene",
+      "viewBox": "0 0 1280 720"
+    },
+    {
+      "id": "wagon_red_locomotive",
+      "file": "svg/wagon_red_locomotive.svg",
+      "title": "Kırmızı Lokomotif (Locomotive)",
+      "category": "wagon",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "wagon_sun_music",
+      "file": "svg/wagon_sun_music.svg",
+      "title": "Müzik Vagonu (Music Wagon)",
+      "category": "wagon",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "wagon_book_library",
+      "file": "svg/wagon_book_library.svg",
+      "title": "Masal Vagonu (Story Wagon)",
+      "category": "wagon",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "wagon_flower_garden",
+      "file": "svg/wagon_flower_garden.svg",
+      "title": "Çiçek Vagonu (Garden Wagon)",
+      "category": "wagon",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "camp_golden_pinecone",
+      "file": "svg/camp_golden_pinecone.svg",
+      "title": "Altın Kozalak (Pinecone)",
+      "category": "treasure",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "camp_firefly_jar",
+      "file": "svg/camp_firefly_jar.svg",
+      "title": "Ateşböceği Feneri (Firefly Lantern)",
+      "category": "treasure",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "camp_explorer_compass",
+      "file": "svg/camp_explorer_compass.svg",
+      "title": "Orman Pusulası (Forest Compass)",
+      "category": "treasure",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "camp_spotted_mushroom",
+      "file": "svg/camp_spotted_mushroom.svg",
+      "title": "Benekli Mantar (Spotted Mushroom)",
+      "category": "treasure",
+      "viewBox": "0 0 320 320"
+    }
+  ]
+}

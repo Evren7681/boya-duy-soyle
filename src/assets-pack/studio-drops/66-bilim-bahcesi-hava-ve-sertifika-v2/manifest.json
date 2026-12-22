@@ -1,0 +1,85 @@
+{
+  "packNumber": 66,
+  "id": "66-bilim-bahcesi-hava-ve-sertifika-v2",
+  "title": "Küçük Bilim Bahçesi, Gökkuşağı Hava Atölyesi & Başarı Sertifikası UI Seti v2",
+  "subtitle": "2 sera/hava sahnesi, 4 bitki büyüme aşaması, 4 hava arkadaşı ve dinamik Başarı Sertifikası.",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperFilter": true,
+    "warmCream": "#FAF7F2"
+  },
+  "svgCount": 10,
+  "moduleFile": "science-weather-certificate-v2.js",
+  "assets": [
+    {
+      "id": "scene_sunlit_greenhouse_pot",
+      "file": "svg/scene_sunlit_greenhouse_pot.svg",
+      "title": "Güneşli Cam Sera & Bilim Bahçesi",
+      "category": "scene",
+      "viewBox": "0 0 1280 720"
+    },
+    {
+      "id": "scene_rainbow_weather_hill",
+      "file": "svg/scene_rainbow_weather_hill.svg",
+      "title": "Gökkuşağı Hava Durumu Tepesi",
+      "category": "scene",
+      "viewBox": "0 0 1280 720"
+    },
+    {
+      "id": "stage_0_seed",
+      "file": "svg/stage_0_seed.svg",
+      "title": "Minik Tohum (Tiny Seed)",
+      "category": "plant",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "stage_1_sprout",
+      "file": "svg/stage_1_sprout.svg",
+      "title": "Yeşil Filiz (Green Sprout)",
+      "category": "plant",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "stage_2_bud",
+      "file": "svg/stage_2_bud.svg",
+      "title": "Büyüyen Tomurcuk (Growing Bud)",
+      "category": "plant",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "stage_3_sunflower",
+      "file": "svg/stage_3_sunflower.svg",
+      "title": "Güneş Çiçeği (Sunflower)",
+      "category": "plant",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "weather_smiling_sun",
+      "file": "svg/weather_smiling_sun.svg",
+      "title": "Güneş (Sun)",
+      "category": "weather",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "weather_fluffy_cloud",
+      "file": "svg/weather_fluffy_cloud.svg",
+      "title": "Bulut (Cloud)",
+      "category": "weather",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "weather_gentle_rain",
+      "file": "svg/weather_gentle_rain.svg",
+      "title": "Yağmur (Rain)",
+      "category": "weather",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "weather_breezy_wind",
+      "file": "svg/weather_breezy_wind.svg",
+      "title": "Rüzgâr (Wind)",
+      "category": "weather",
+      "viewBox": "0 0 320 320"
+    }
+  ]
+}

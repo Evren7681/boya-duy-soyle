@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Stego">
+  <defs><filter id="p64d_dino_stego_plates_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p64d_dino_stego_plates_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#F3EFFA" stroke="#3D322C" stroke-width="6"/>
+    
+      <!-- Back Plates -->
+      <polygon points="104,132 122,94 140,132" fill="#E5989B" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <polygon points="140,126 162,82 184,126" fill="#F2CC6B" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <polygon points="182,136 202,98 220,136" fill="#E5989B" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Stego Body & Head -->
+      <ellipse cx="162" cy="184" rx="72" ry="48" fill="#9F86C0" stroke="#3D322C" stroke-width="6.5"/>
+      <circle cx="236" cy="176" r="28" fill="#9F86C0" stroke="#3D322C" stroke-width="6"/>
+      <rect x="116" y="216" width="24" height="44" rx="10" fill="#9F86C0" stroke="#3D322C" stroke-width="5.5"/>
+      <rect x="178" y="216" width="24" height="44" rx="10" fill="#9F86C0" stroke="#3D322C" stroke-width="5.5"/>
+      <circle cx="244" cy="170" r="5" fill="#3D322C"/>
+      <path d="M236 186 Q248 194 256 186" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

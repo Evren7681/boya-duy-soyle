@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Su Matarası">
+  <defs><filter id="exp71_equip_water_bottle_equip_water_bottle_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#exp71_equip_water_bottle_equip_water_bottle_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#EAF5FA" stroke="#3D322C" stroke-width="6"/>
+    
+      <rect x="134" y="64" width="52" height="28" rx="10" fill="#D96B52" stroke="#3D322C" stroke-width="6"/>
+      <rect x="108" y="94" width="104" height="162" rx="30" fill="#5B98C8" stroke="#3D322C" stroke-width="6.5"/>
+      <rect x="116" y="138" width="88" height="44" rx="12" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+      <path d="M160 148 C170 162 170 172 160 174 C150 172 150 162 160 148 Z" fill="#5B98C8"/>
+  </g>
+</svg>

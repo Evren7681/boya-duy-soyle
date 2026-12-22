@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Çizgili Kış Atkısı">
+  <defs><filter id="p67a_acc_striped_scarf_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p67a_acc_striped_scarf_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#EEF7F1" stroke="#3D322C" stroke-width="6"/>
+    
+      <rect x="64" y="106" width="192" height="48" rx="20" fill="#81B29A" stroke="#3D322C" stroke-width="6.5"/>
+      <rect x="110" y="108" width="22" height="44" fill="#F2CC6B"/>
+      <rect x="166" y="108" width="22" height="44" fill="#D96B52"/>
+      <path d="M180 150 L216 244 L170 250 L144 152 Z" fill="#D96B52" stroke="#3D322C" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+</svg>

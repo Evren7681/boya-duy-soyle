@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Bronti">
+  <defs><filter id="p64d_dino_bronti_leaf_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p64d_dino_bronti_leaf_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#EDF6F0" stroke="#3D322C" stroke-width="6"/>
+    
+      <!-- Long-neck Bronti -->
+      <path d="M88 228 Q56 232 54 208 Q74 202 104 198" fill="#81B29A" stroke="#3D322C" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="148" cy="196" rx="64" ry="44" fill="#81B29A" stroke="#3D322C" stroke-width="6.5"/>
+      <rect x="106" y="218" width="24" height="44" rx="10" fill="#81B29A" stroke="#3D322C" stroke-width="5.5"/>
+      <rect x="168" y="218" width="24" height="44" rx="10" fill="#81B29A" stroke="#3D322C" stroke-width="5.5"/>
+      <!-- Graceful Curved Neck & Head -->
+      <path d="M188 186 Q210 132 198 86" fill="none" stroke="#81B29A" stroke-width="34" stroke-linecap="round"/>
+      <path d="M188 186 Q210 132 198 86" fill="none" stroke="#3D322C" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="212" cy="84" rx="38" ry="28" fill="#81B29A" stroke="#3D322C" stroke-width="6"/>
+      <circle cx="222" cy="78" r="5.5" fill="#3D322C"/>
+      <path d="M214 94 Q228 102 238 92" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Yellow Spots -->
+      <circle cx="132" cy="184" r="11" fill="#F2CC6B" stroke="#3D322C" stroke-width="3.5"/>
+      <circle cx="162" cy="176" r="8" fill="#F2CC6B" stroke="#3D322C" stroke-width="3.5"/>
+  </g>
+</svg>

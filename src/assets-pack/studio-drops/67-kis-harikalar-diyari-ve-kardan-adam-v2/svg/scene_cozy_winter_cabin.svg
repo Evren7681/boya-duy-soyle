@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Sıcacık Kış Kulübesi">
+  <defs>
+    <filter id="p67_scene_cozy_winter_cabin_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="p67_cabwall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F6E6CF"/>
+      <stop offset="100%" stop-color="#E5C8A2"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p67_scene_cozy_winter_cabin_paper)">
+    <rect width="1280" height="720" fill="url(#p67_cabwall)"/>
+    <!-- Snowy Pine Window Left -->
+    <rect x="96" y="102" width="330" height="250" rx="28" fill="#CBE7F7" stroke="#3D322C" stroke-width="7"/>
+    <polygon points="155,352 215,215 275,352" fill="#4D7D5B" stroke="#3D322C" stroke-width="4.5"/>
+    <circle cx="170" cy="158" r="7" fill="#FFFDF8"/><circle cx="320" cy="186" r="6" fill="#FFFDF8"/>
+    <line x1="261" y1="102" x2="261" y2="352" stroke="#B07D56" stroke-width="12"/>
+    <line x1="96" y1="227" x2="426" y2="227" stroke="#B07D56" stroke-width="12"/>
+    <!-- Warm Stone Fireplace Right -->
+    <rect x="820" y="130" width="350" height="390" rx="28" fill="#D9C5B2" stroke="#3D322C" stroke-width="6.5"/>
+    <path d="M895 520 L895 320 A100 95 0 0 1 1095 320 L1095 520 Z" fill="#3A2F2A" stroke="#3D322C" stroke-width="6"/>
+    <path d="M995 365 C1038 415 1030 478 995 485 C960 478 952 415 995 365 Z" fill="#EC9A5B" stroke="#3D322C" stroke-width="4.5"/>
+    <path d="M995 408 C1016 436 1012 472 995 478 C978 472 974 436 995 408 Z" fill="#F2CC6B"/>
+    <!-- Cozy Wooden Table Floor -->
+    <rect x="0" y="510" width="1280" height="210" fill="#C9986E" stroke="#3D322C" stroke-width="6"/>
+    <ellipse cx="590" cy="618" rx="240" ry="58" fill="#D96B52" opacity="0.22" stroke="#3D322C" stroke-width="4" stroke-dasharray="12 10"/>
+  </g>
+</svg>

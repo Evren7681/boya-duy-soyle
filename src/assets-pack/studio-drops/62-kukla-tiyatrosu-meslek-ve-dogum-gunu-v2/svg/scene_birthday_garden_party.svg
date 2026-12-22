@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Bahçe Doğum Günü Şenliği">
+  <defs>
+    <filter id="p62_scene_birthday_garden_party_scene_birthday_garden_party_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="p62_scene_birthday_garden_party_gardensky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D9EEF8"/>
+      <stop offset="68%" stop-color="#FFF7E8"/>
+      <stop offset="100%" stop-color="#F8EBD4"/>
+    </linearGradient>
+    <linearGradient id="p62_scene_birthday_garden_party_lawn" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A8CFA1"/>
+      <stop offset="100%" stop-color="#7EA97E"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p62_scene_birthday_garden_party_scene_birthday_garden_party_paper)">
+    <rect width="1280" height="720" fill="url(#p62_scene_birthday_garden_party_gardensky)"/>
+    <!-- Garden Bunting Garlands -->
+    <path d="M40 86 Q340 170 640 94 Q940 170 1240 86" fill="none" stroke="#3D322C" stroke-width="4.5"/>
+    <polygon points="150,108 190,164 226,118" fill="#E5989B" stroke="#3D322C" stroke-width="4"/>
+    <polygon points="285,124 325,180 362,128" fill="#F2CC6B" stroke="#3D322C" stroke-width="4"/>
+    <polygon points="430,126 468,180 508,118" fill="#73AECF" stroke="#3D322C" stroke-width="4"/>
+    <polygon points="772,118 812,180 850,126" fill="#81B29A" stroke="#3D322C" stroke-width="4"/>
+    <polygon points="918,128 955,180 995,124" fill="#EC9A5B" stroke="#3D322C" stroke-width="4"/>
+    <polygon points="1054,118 1090,164 1130,108" fill="#9F86C0" stroke="#3D322C" stroke-width="4"/>
+    <!-- Floating Pastel Balloons -->
+    <line x1="155" y1="305" x2="170" y2="480" stroke="#3D322C" stroke-width="3.5"/>
+    <ellipse cx="155" cy="250" rx="46" ry="56" fill="#E5989B" stroke="#3D322C" stroke-width="5"/>
+    <line x1="1125" y1="305" x2="1110" y2="480" stroke="#3D322C" stroke-width="3.5"/>
+    <ellipse cx="1125" cy="250" rx="46" ry="56" fill="#73AECF" stroke="#3D322C" stroke-width="5"/>
+    <line x1="1045" y1="265" x2="1068" y2="480" stroke="#3D322C" stroke-width="3.5"/>
+    <ellipse cx="1045" cy="215" rx="38" ry="48" fill="#F2CC6B" stroke="#3D322C" stroke-width="5"/>
+    <!-- Garden Meadow -->
+    <path d="M0 440 Q320 385 640 435 T1280 420 L1280 720 L0 720 Z" fill="url(#p62_scene_birthday_garden_party_lawn)" stroke="#3D322C" stroke-width="6"/>
+    <!-- Warm Festive Picnic Table -->
+    <rect x="260" y="510" width="760" height="210" rx="22" fill="#FFFDF8" stroke="#3D322C" stroke-width="6"/>
+    <path d="M260 555 Q315 588 370 555 T480 555 T590 555 T700 555 T810 555 T920 555 T1020 555 L1020 510 L260 510 Z" fill="#E5989B" stroke="#3D322C" stroke-width="5"/>
+    <!-- Soft Confetti Dots -->
+    <circle cx="470" cy="260" r="9" fill="#F2CC6B" stroke="#3D322C" stroke-width="2.5"/>
+    <circle cx="790" cy="245" r="8" fill="#C86D4A" stroke="#3D322C" stroke-width="2.5"/>
+    <circle cx="640" cy="215" r="10" fill="#81B29A" stroke="#3D322C" stroke-width="2.5"/>
+  </g>
+</svg>

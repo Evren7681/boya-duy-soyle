@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Güneşli Çiftlik Bahçesi">
+  <defs>
+    <filter id="p61_scene_sunny_farm_barn_scene_sunny_farm_barn_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="p61_scene_sunny_farm_barn_farmsky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D5EEFA"/>
+      <stop offset="68%" stop-color="#FBF3E2"/>
+      <stop offset="100%" stop-color="#F6E5C5"/>
+    </linearGradient>
+    <linearGradient id="p61_scene_sunny_farm_barn_meadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A8CE9A"/>
+      <stop offset="100%" stop-color="#7CA67B"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p61_scene_sunny_farm_barn_scene_sunny_farm_barn_paper)">
+    <rect width="1280" height="720" fill="url(#p61_scene_sunny_farm_barn_farmsky)"/>
+    <!-- Warm Farm Sun -->
+    <circle cx="1075" cy="135" r="66" fill="#F2CC6B" stroke="#3D322C" stroke-width="6"/>
+    <circle cx="1058" cy="128" r="5" fill="#3D322C"/>
+    <circle cx="1092" cy="128" r="5" fill="#3D322C"/>
+    <path d="M1062 148 Q1075 162 1088 148" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Soft Clouds -->
+    <path d="M140 150 Q168 106 218 118 Q254 88 302 120 Q346 118 352 154 Q352 182 308 182 L162 182 Q128 182 140 150 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="5"/>
+    <path d="M620 124 Q648 92 688 102 Q720 80 756 108 Q790 108 794 138 Q794 158 756 158 L640 158 Q610 158 620 124 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="5"/>
+    <!-- Rolling Farm Hills -->
+    <path d="M0 440 Q320 355 660 425 Q980 495 1280 390 L1280 720 L0 720 Z" fill="#CBE0B8" stroke="#3D322C" stroke-width="5"/>
+    <path d="M0 505 Q390 445 780 515 Q1060 555 1280 485 L1280 720 L0 720 Z" fill="url(#p61_scene_sunny_farm_barn_meadow)" stroke="#3D322C" stroke-width="6"/>
+    <!-- Classic Storybook Red Barn -->
+    <polygon points="150,315 295,215 440,315 440,485 150,485" fill="#D96B52" stroke="#3D322C" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M136 322 L295 206 L454 322" fill="none" stroke="#FFFDF8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M136 322 L295 206 L454 322" fill="none" stroke="#3D322C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Barn X-Door & Loft Window -->
+    <rect x="235" y="365" width="120" height="120" rx="8" fill="#B5523D" stroke="#FFFDF8" stroke-width="7"/>
+    <line x1="235" y1="365" x2="355" y2="485" stroke="#FFFDF8" stroke-width="6"/>
+    <line x1="355" y1="365" x2="235" y2="485" stroke="#FFFDF8" stroke-width="6"/>
+    <rect x="235" y="365" width="120" height="120" rx="8" fill="none" stroke="#3D322C" stroke-width="5"/>
+    <rect x="268" y="275" width="54" height="54" rx="10" fill="#FFF4D6" stroke="#3D322C" stroke-width="5"/>
+    <!-- Wooden Pasture Fence -->
+    <rect x="490" y="455" width="660" height="16" rx="6" fill="#D8B38E" stroke="#3D322C" stroke-width="4.5"/>
+    <rect x="490" y="492" width="660" height="16" rx="6" fill="#D8B38E" stroke="#3D322C" stroke-width="4.5"/>
+    <rect x="520" y="435" width="22" height="92" rx="6" fill="#B07D56" stroke="#3D322C" stroke-width="4.5"/>
+    <rect x="690" y="435" width="22" height="92" rx="6" fill="#B07D56" stroke="#3D322C" stroke-width="4.5"/>
+    <rect x="860" y="435" width="22" height="92" rx="6" fill="#B07D56" stroke="#3D322C" stroke-width="4.5"/>
+    <rect x="1030" y="435" width="22" height="92" rx="6" fill="#B07D56" stroke="#3D322C" stroke-width="4.5"/>
+    <!-- Golden Haystack -->
+    <ellipse cx="965" cy="595" rx="76" ry="52" fill="#F2CC6B" stroke="#3D322C" stroke-width="5.5"/>
+    <path d="M920 582 Q965 568 1010 582 M912 606 Q965 592 1018 606" fill="none" stroke="#B07D56" stroke-width="4" stroke-linecap="round"/>
+    <!-- Meadow Daisies -->
+    <circle cx="240" cy="605" r="10" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.5"/>
+    <circle cx="240" cy="605" r="4.5" fill="#F2CC6B"/>
+    <circle cx="620" cy="625" r="10" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.5"/>
+    <circle cx="620" cy="625" r="4.5" fill="#F2CC6B"/>
+  </g>
+</svg>

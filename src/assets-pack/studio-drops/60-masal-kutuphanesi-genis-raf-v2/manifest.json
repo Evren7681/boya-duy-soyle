@@ -1,0 +1,79 @@
+{
+  "packageId": "60-masal-kutuphanesi-genis-raf-v2",
+  "title": "Paket 60 — Geniş Masal Rafı: 4 Etkileşimli Kitap & Kâşif Pasaportu UI Seti v2",
+  "artBibleVersion": "2.0",
+  "module": "story-library-passport-v2.js",
+  "svgCount": 10,
+  "assets": [
+    {
+      "id": "scene_cozy_library_bookshelf",
+      "file": "svg/scene_cozy_library_bookshelf.svg",
+      "category": "scene",
+      "label": "Ağaç Ev Masal Rafı",
+      "dimensions": "1280x720"
+    },
+    {
+      "id": "scene_explorer_passport_desk",
+      "file": "svg/scene_explorer_passport_desk.svg",
+      "category": "scene",
+      "label": "Bobo’nun Kâşif Pasaportu Masası",
+      "dimensions": "1280x720"
+    },
+    {
+      "id": "cover_rainbow_bridge",
+      "file": "svg/cover_rainbow_bridge.svg",
+      "category": "book_cover",
+      "label": "Gökkuşağı Köprüsü",
+      "dimensions": "320x400"
+    },
+    {
+      "id": "cover_sparkle_firetruck",
+      "file": "svg/cover_sparkle_firetruck.svg",
+      "category": "book_cover",
+      "label": "Köpüklü İtfaiye",
+      "dimensions": "320x400"
+    },
+    {
+      "id": "cover_star_train",
+      "file": "svg/cover_star_train.svg",
+      "category": "book_cover",
+      "label": "Yıldız Treni",
+      "dimensions": "320x400"
+    },
+    {
+      "id": "cover_sleepy_moon",
+      "file": "svg/cover_sleepy_moon.svg",
+      "category": "book_cover",
+      "label": "Uykulu Ay Dede",
+      "dimensions": "320x400"
+    },
+    {
+      "id": "stamp_artist_palette",
+      "file": "svg/stamp_artist_palette.svg",
+      "category": "passport_stamp",
+      "label": "Minik Ressam",
+      "dimensions": "320x320"
+    },
+    {
+      "id": "stamp_word_explorer",
+      "file": "svg/stamp_word_explorer.svg",
+      "category": "passport_stamp",
+      "label": "Kelime Kâşifi",
+      "dimensions": "320x320"
+    },
+    {
+      "id": "stamp_habit_hero",
+      "file": "svg/stamp_habit_hero.svg",
+      "category": "passport_stamp",
+      "label": "Rutin Kahramanı",
+      "dimensions": "320x320"
+    },
+    {
+      "id": "stamp_color_scientist",
+      "file": "svg/stamp_color_scientist.svg",
+      "category": "passport_stamp",
+      "label": "Renk Bilgini",
+      "dimensions": "320x320"
+    }
+  ]
+}

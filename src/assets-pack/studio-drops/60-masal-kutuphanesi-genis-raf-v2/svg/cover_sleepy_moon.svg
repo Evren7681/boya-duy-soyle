@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" role="img" aria-label="Uykulu Ay Dede">
+  <defs><filter id="p60c_cover_sleepy_moon_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.042" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.12" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p60c_cover_sleepy_moon_paper)">
+    <!-- Hardcover Book Spine & Board -->
+    <rect x="18" y="16" width="284" height="368" rx="34" fill="#2A2F4F" stroke="#3D322C" stroke-width="7"/>
+    <rect x="18" y="16" width="32" height="368" rx="14" fill="#F2CC6B" stroke="#3D322C" stroke-width="6"/>
+    <!-- Illustrated Medallion Frame -->
+    <rect x="64" y="48" width="214" height="270" rx="26" fill="#383E66" stroke="#3D322C" stroke-width="5"/>
+    <path d="M188 106 A74 74 0 1 0 188 250 A56 56 0 1 1 188 106 Z" fill="#F2CC6B" stroke="#3D322C" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="222" cy="126" r="10" fill="#FFF7D6"/>
+      <circle cx="242" cy="176" r="7" fill="#FFF7D6"/>
+      <path d="M62 284 Q112 246 164 268 Q216 248 258 284 Z" fill="#4C5280" stroke="#3D322C" stroke-width="5"/>
+    <!-- Gold Ribbon Bookmark -->
+    <polygon points="228,16 258,16 258,64 243,52 228,64" fill="#F2CC6B" stroke="#3D322C" stroke-width="4"/>
+  </g>
+</svg>

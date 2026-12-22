@@ -5377,7 +5377,7 @@ const wdHas=()=>typeof wdRegister==='function';
 let PK2=null;
 const ldScript=src=>new Promise(res=>{const sc=document.createElement('script');sc.src=src;sc.onload=sc.onerror=()=>res();document.head.appendChild(sc)});
 function pk2(){if(PK2)return PK2;
-  PK2=(wdHas()?Promise.resolve():ldScript('dunyalar.js')).then(()=>window.BDS_MUSIC_BAND_PACK16||window.BDS_SPACE_EXPLORER_PACK21?null:ldScript('studio-paketler-2.js')).then(()=>{if(!wdHas())return;wdRegister();
+  PK2=(wdHas()?Promise.resolve():ldScript('dunyalar.js')).then(()=>window.BDS_MUSIC_BAND_PACK16||window.BDS_SPACE_EXPLORER_PACK21?null:ldScript('studio-paketler-2.js')).then(()=>{pk4();if(!wdHas())return;wdRegister();
     if(scr==='games')renderGames();if(scr==='tales')try{renderPjShelf()}catch(e){}});return PK2}
 RENDER.world=()=>show('games');
 {const _g=RENDER.games;RENDER.games=()=>{_g();pk2()};const _t=RENDER.tales;RENDER.tales=()=>{_t();pk2()};const _j=RENDER.jobs;RENDER.jobs=()=>{_j();pk2()}}
@@ -5392,6 +5392,8 @@ function pk3(){if(PK3)return PK3;PK3=(window.BDS_PAINT_STUDIO_PACK43?Promise.res
 // pkv('PAINT_STUDIO_PACK43','renderPaintToolSvg','tool_wax_crayon') → SVG metni ya da '' (kit yoksa / hata verirse)
 function pkv(g,fn,...a){const K=window['BDS_'+g];if(!K||typeof K[fn]!=='function')return '';try{return K[fn](...a)||''}catch(e){return ''}}
 const pk3On=g=>!!window['BDS_'+g];
+// Paket 58–72 (dünya kitleri) studio-paketler-4.js'te: dünyalarla birlikte (pk2) ya da ebeveyn paneli / Kim oynuyor açılınca; yüklenince 'bds-pk3' olayı (kitler.js süsler)
+let PK4=null;function pk4(){if(PK4)return PK4;PK4=(window.BDS_PACK72?Promise.resolve():ldScript('studio-paketler-4.js')).then(()=>{try{document.dispatchEvent(new Event('bds-pk3'))}catch(e){}});return PK4}
 setTimeout(()=>{(window.requestIdleCallback||(f=>setTimeout(f,1)))(()=>pk3())},2000);
 
 
@@ -5428,12 +5430,23 @@ const SHOW_HOOKS=[],WZ_HOOKS=[],EV_HOOKS=[];
 // olaylar (Usta Görevleri): 'art' 'story' 'game' (dayDo), 'art:<tür>' (Sanat Duvarı), 'wash' (garaj yıkandı), 'track' (pist bitti)
 function bdsEv(n){try{for(const h of EV_HOOKS)try{h(n)}catch(e){}}catch(e){}}
 {const _sh=show;show=function(id,o){const r=_sh(id,o);for(const h of SHOW_HOOKS)try{h(scr)}catch(e){}return r}}
+// Sprint 13 · açılışı hafiflet: ekran-özel stüdyo paketleri (03a/03b masal sahneleri, 04 terzi, 05 garaj, 06 iyilik ağacı ve nefes, 15 meslek hikâyeleri)
+// studio-paketler-1b.js'te. Sayfa açıldıktan hemen sonra yüklenir; bu ekranlardan biri daha önce açılırsa ekran, dosya gelince açılır (bir anlık bekleme).
+let PK1B=null;const PK1B_SCR=new Set(['tales','ptale','tale','jobs','tailor','garage','values','calm','feel','parent']);
+const pk1bOn=()=>!!window.BDS_TAILOR_PACK04;
+function pk1b(){if(PK1B)return PK1B;PK1B=(pk1bOn()?Promise.resolve():ldScript('studio-paketler-1b.js')).then(()=>{try{document.dispatchEvent(new Event('bds-pk1b'))}catch(e){}});return PK1B}
+{const _s1=show;show=function(id,o){if(!pk1bOn()&&PK1B_SCR.has(id)){pk1b().then(()=>_s1(id,o));return}return _s1(id,o)}}
+SHOW_HOOKS.push(id=>{if(id==='parent'||id==='who')pk4()});  // 58–72: ebeveyn paneli / Kim oynuyor açılınca
+// ekranı kuran işlevler de paket gelmeden çalışmasın (yoksa ekran paketsiz düzenle kurulur): dosya gelince aynı çağrıyı yapar
+for(const n of ['openTailor','openGarage','openPtale','openPjTale']){const f=globalThis[n];if(typeof f!=='function')continue;globalThis[n]=function(...a){if(!pk1bOn()){pk1b().then(()=>globalThis[n](...a));return}return f.apply(this,a)}}
+// sayfa açıldıktan (load) kısa süre sonra indirilir: ilk ekranın indirme ve çizim bütçesine girmez; daha erken dokunuşta ekranlar dosyayı bekler
+if(document.readyState==='complete')setTimeout(pk1b,200);else addEventListener('load',()=>setTimeout(pk1b,200),{once:true});
 {const _r=wzRender;wzRender=function(){_r();for(const h of WZ_HOOKS)try{h()}catch(e){}}}
 window.BDS_APP={get P(){return P},get scr(){return scr},get profiles(){return profiles},hooks:{show:SHOW_HOOKS,wz:WZ_HOOKS,ev:EV_HOOKS},openGarage,openTailor,stkGet,lastArt:()=>{const x=gnL()[0];return x?gnImg(x).then(im=>im?{img:im,d:x.d}:null):Promise.resolve(null)},RENDER,S,SFX,
   show:(i,o)=>show(i,o),prof,save,dk,isCalm,age,young,jbClean,esc,avHtml,guide,say,sayTr,tone,wdCue,wdAnim,openGate,openPic,qBtn,applyAgeLook,
   MSC,GUIDE_M,guideId,guideName,guideBtn,byId,svgOf,openWorld:(...a)=>pk2().then(()=>{if(wdHas())openWorld(...a)}),overLimit,homeScr,zorLv,vKey,DB,chestN:()=>{try{return Object.keys(jrSt().ch||{}).length}catch(e){return 0}},
   vrec:{has:k=>VOXL.has(k),add:(k,meta,blob)=>DB.put('vr|'+k,blob).then(()=>{VOXL.add(k);const u=voxUrl.get(k);if(u){URL.revokeObjectURL(u);voxUrl.delete(k)}const m=JSON.parse(localStorage.getItem('bds_vrec')||'{}');m[k]=meta;localStorage.setItem('bds_vrec',JSON.stringify(m))}),
     del:k=>DB.del('vr|'+k).then(()=>{VOXL.delete(k);voxUrl.delete(k);const m=JSON.parse(localStorage.getItem('bds_vrec')||'{}');delete m[k];localStorage.setItem('bds_vrec',JSON.stringify(m))}),
-    all:()=>JSON.parse(localStorage.getItem('bds_vrec')||'{}'),get:k=>DB.get('vr|'+k)},paintWith,defaultFill,halfList,loopDue,ritWords,todayWords,heard,jbCharHtml,FR_NAME,mo14,mlLoad,gnL:()=>gnL(),gnImg,get pid(){return pid},pk3,pkv,pk3On};
+    all:()=>JSON.parse(localStorage.getItem('bds_vrec')||'{}'),get:k=>DB.get('vr|'+k)},paintWith,defaultFill,halfList,loopDue,ritWords,todayWords,heard,jbCharHtml,FR_NAME,mo14,mlLoad,gnL:()=>gnL(),gnImg,get pid(){return pid},pk3,pkv,pk3On,pk1b,pk4};
 // Testler için uç: testler bu boş bloğun kapanışını `;window.__t={…}}` ile değiştirir (iç işlevlere erişim). Silme.
 {}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Yıldız">
+  <defs><filter id="p58s_friend_star_kite_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p58s_friend_star_kite_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#F8EFF6" stroke="#3D322C" stroke-width="6"/>
+    <polygon points="160,48 188,112 256,118 204,164 220,232 160,196 100,232 116,164 64,118 132,112" fill="#E5989B" stroke="#3D322C" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Smiling Storybook Face -->
+    <circle cx="136" cy="142" r="7.5" fill="#3D322C"/>
+    <circle cx="133" cy="139" r="2.5" fill="#FFFDF8"/>
+    <circle cx="184" cy="142" r="7.5" fill="#3D322C"/>
+    <circle cx="181" cy="139" r="2.5" fill="#FFFDF8"/>
+    <ellipse cx="118" cy="156" rx="11" ry="6.5" fill="#F29F95" opacity="0.72"/>
+    <ellipse cx="202" cy="156" rx="11" ry="6.5" fill="#F29F95" opacity="0.72"/>
+    <path d="M144 162 Q160 178 176 162" fill="none" stroke="#3D322C" stroke-width="5.5" stroke-linecap="round"/>
+    <!-- Countable Tactile Dots -->
+    <circle cx="104" cy="272" r="10" fill="#C86D4A" stroke="#3D322C" stroke-width="4"/><circle cx="132" cy="272" r="10" fill="#C86D4A" stroke="#3D322C" stroke-width="4"/><circle cx="160" cy="272" r="10" fill="#C86D4A" stroke="#3D322C" stroke-width="4"/><circle cx="188" cy="272" r="10" fill="#C86D4A" stroke="#3D322C" stroke-width="4"/><circle cx="216" cy="272" r="10" fill="#C86D4A" stroke="#3D322C" stroke-width="4"/>
+  </g>
+</svg>

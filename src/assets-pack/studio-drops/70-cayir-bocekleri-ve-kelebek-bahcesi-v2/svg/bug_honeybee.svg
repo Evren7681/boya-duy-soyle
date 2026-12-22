@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Bal Arısı">
+  <defs><filter id="exp70_bug_honeybee_bug_honeybee_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#exp70_bug_honeybee_bug_honeybee_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FDF6E2" stroke="#3D322C" stroke-width="6"/>
+    
+      <!-- Friendly Honeybee -->
+      <ellipse cx="136" cy="112" rx="34" ry="26" fill="#E6F4FC" stroke="#3D322C" stroke-width="5.5"/>
+      <ellipse cx="184" cy="112" rx="34" ry="26" fill="#E6F4FC" stroke="#3D322C" stroke-width="5.5"/>
+      <ellipse cx="162" cy="176" rx="70" ry="50" fill="#F2CC6B" stroke="#3D322C" stroke-width="7"/>
+      <path d="M136 128 L136 224 M168 126 L168 226 M198 134 L198 218" stroke="#3D322C" stroke-width="13"/>
+      <circle cx="108" cy="166" r="5.5" fill="#3D322C"/>
+      <path d="M98 184 Q112 195 124 184" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M104 134 Q90 108 78 114" fill="none" stroke="#3D322C" stroke-width="5.5" stroke-linecap="round"/>
+  </g>
+</svg>

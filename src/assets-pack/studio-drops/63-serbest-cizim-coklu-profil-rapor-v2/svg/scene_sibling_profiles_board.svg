@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Kardeş Profilleri ve Gelişim Panosu">
+  <defs>
+    <filter id="p63_scene_sibling_profiles_board_scene_sibling_profiles_board_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="p63_scene_sibling_profiles_board_cork" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7ECDC"/>
+      <stop offset="100%" stop-color="#EAD8BE"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p63_scene_sibling_profiles_board_scene_sibling_profiles_board_paper)">
+    <rect width="1280" height="720" fill="#FAF7F2"/>
+    <!-- Wooden Framed Family Board -->
+    <rect x="82" y="62" width="1116" height="596" rx="40" fill="#B07D56" stroke="#3D322C" stroke-width="7"/>
+    <rect x="114" y="94" width="1052" height="532" rx="28" fill="url(#p63_scene_sibling_profiles_board_cork)" stroke="#3D322C" stroke-width="5"/>
+    <!-- Three Hanging Sibling Portrait Frames -->
+    <rect x="195" y="170" width="230" height="270" rx="28" fill="#FFFDF8" stroke="#3D322C" stroke-width="5.5"/>
+    <circle cx="310" cy="170" r="14" fill="#C86D4A" stroke="#3D322C" stroke-width="4"/>
+    <circle cx="310" cy="276" r="56" fill="#FCEEE9" stroke="#3D322C" stroke-width="4.5"/>
+    <rect x="525" y="156" width="230" height="270" rx="28" fill="#FFFDF8" stroke="#3D322C" stroke-width="5.5"/>
+    <circle cx="640" cy="156" r="14" fill="#81B29A" stroke="#3D322C" stroke-width="4"/>
+    <circle cx="640" cy="262" r="56" fill="#EDF6F0" stroke="#3D322C" stroke-width="4.5"/>
+    <rect x="855" y="170" width="230" height="270" rx="28" fill="#FFFDF8" stroke="#3D322C" stroke-width="5.5"/>
+    <circle cx="970" cy="170" r="14" fill="#73AECF" stroke="#3D322C" stroke-width="4"/>
+    <circle cx="970" cy="276" r="56" fill="#EEF5FA" stroke="#3D322C" stroke-width="4.5"/>
+    <!-- Growth Ribbon & Stars -->
+    <rect x="250" y="505" width="780" height="58" rx="29" fill="#FFFDF8" stroke="#3D322C" stroke-width="5"/>
+    <rect x="272" y="521" width="520" height="26" rx="13" fill="#81B29A" stroke="#3D322C" stroke-width="3.5"/>
+    <polygon points="860,514 868,530 886,532 872,544 876,560 860,552 844,560 848,544 834,532 852,530" fill="#F2CC6B" stroke="#3D322C" stroke-width="3.5"/>
+    <polygon points="930,514 938,530 956,532 942,544 946,560 930,552 914,560 918,544 904,532 922,530" fill="#F2CC6B" stroke="#3D322C" stroke-width="3.5"/>
+  </g>
+</svg>

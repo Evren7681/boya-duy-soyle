@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Güneşli Dost Dinozorlar Vadisi">
+  <defs>
+    <filter id="p64_scene_sunny_dino_valley_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="p64_valsky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D7EEFA"/>
+      <stop offset="70%" stop-color="#FBF3E2"/>
+      <stop offset="100%" stop-color="#F5E5C6"/>
+    </linearGradient>
+    <linearGradient id="p64_valhill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A6CE9C"/>
+      <stop offset="100%" stop-color="#76A47B"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p64_scene_sunny_dino_valley_paper)">
+    <rect width="1280" height="720" fill="url(#p64_valsky)"/>
+    <!-- Warm Smiling Sun -->
+    <circle cx="1065" cy="135" r="64" fill="#F2CC6B" stroke="#3D322C" stroke-width="6"/>
+    <circle cx="1048" cy="128" r="5" fill="#3D322C"/>
+    <circle cx="1082" cy="128" r="5" fill="#3D322C"/>
+    <path d="M1052 148 Q1065 162 1078 148" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Gentle Storybook Volcano (Puffing Heart Cloud!) -->
+    <polygon points="730,450 855,210 925,210 1050,450" fill="#B89B86" stroke="#3D322C" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="888" cy="158" r="30" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+    <circle cx="928" cy="126" r="22" fill="#FFFDF8" stroke="#3D322C" stroke-width="4"/>
+    <!-- Rolling Prehistoric Meadow -->
+    <path d="M0 435 Q330 365 650 430 Q970 495 1280 410 L1280 720 L0 720 Z" fill="#C5DFB8" stroke="#3D322C" stroke-width="5"/>
+    <path d="M0 510 Q380 455 770 520 Q1050 560 1280 490 L1280 720 L0 720 Z" fill="url(#p64_valhill)" stroke="#3D322C" stroke-width="6"/>
+    <!-- Winding Lagoon Stream -->
+    <path d="M470 720 Q560 615 655 585 Q755 555 830 505" fill="none" stroke="#9BD3E6" stroke-width="58" stroke-linecap="round"/>
+    <path d="M470 720 Q560 615 655 585 Q755 555 830 505" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round" opacity="0.4"/>
+    <!-- Palm Trees Left -->
+    <path d="M150 545 Q132 420 165 300" fill="none" stroke="#B07D56" stroke-width="28" stroke-linecap="round"/>
+    <path d="M150 545 Q132 420 165 300" fill="none" stroke="#3D322C" stroke-width="5" stroke-linecap="round"/>
+    <path d="M165 300 Q80 250 55 315 Q115 322 165 300 Z" fill="#81B29A" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M165 300 Q245 245 280 305 Q220 322 165 300 Z" fill="#81B29A" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M165 300 Q145 215 205 225 Q205 268 165 300 Z" fill="#9AC7A9" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+</svg>

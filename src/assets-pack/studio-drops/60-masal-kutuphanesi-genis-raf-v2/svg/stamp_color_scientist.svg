@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Renk Bilgini">
+  <defs><filter id="p60s_stamp_color_scientist_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.042" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.12" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p60s_stamp_color_scientist_paper)">
+    <circle cx="160" cy="160" r="140" fill="#FDF7E3" stroke="#3D322C" stroke-width="7"/>
+    <circle cx="160" cy="160" r="120" fill="none" stroke="#C86D4A" stroke-width="5" stroke-dasharray="12 8"/>
+    <path d="M136 92 L184 92 L184 138 L226 218 A20 20 0 0 1 208 244 L112 244 A20 20 0 0 1 94 218 L136 138 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M116 186 L204 186 L220 218 A14 14 0 0 1 206 236 L114 236 A14 14 0 0 1 100 218 Z" fill="#9F86C0" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="152" cy="152" r="10" fill="#F2CC6B" stroke="#3D322C" stroke-width="3.5"/>
+  </g>
+</svg>

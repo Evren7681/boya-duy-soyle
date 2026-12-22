@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Kırmızı Lokomotif">
+  <defs><filter id="p65w_wagon_red_locomotive_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p65w_wagon_red_locomotive_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FCEEE9" stroke="#3D322C" stroke-width="6"/>
+    
+      <!-- Puffing Steam Clouds -->
+      <circle cx="96" cy="78" r="18" fill="#FFFDF8" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="122" cy="60" r="13" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.5"/>
+      <!-- Chimney & Boiler -->
+      <rect x="82" y="106" width="28" height="48" rx="8" fill="#4E4641" stroke="#3D322C" stroke-width="5"/>
+      <rect x="64" y="148" width="126" height="74" rx="18" fill="#D96B52" stroke="#3D322C" stroke-width="6.5"/>
+      <!-- Cabin -->
+      <rect x="168" y="96" width="84" height="126" rx="16" fill="#D96B52" stroke="#3D322C" stroke-width="6.5"/>
+      <rect x="184" y="114" width="52" height="44" rx="10" fill="#DCEFF9" stroke="#3D322C" stroke-width="5"/>
+      <!-- Yellow Bumper & Wheels -->
+      <circle cx="102" cy="232" r="26" fill="#4E4641" stroke="#3D322C" stroke-width="5.5"/>
+      <circle cx="102" cy="232" r="10" fill="#F2CC6B"/>
+      <circle cx="206" cy="228" r="32" fill="#4E4641" stroke="#3D322C" stroke-width="5.5"/>
+      <circle cx="206" cy="228" r="13" fill="#F2CC6B"/>
+  </g>
+</svg>

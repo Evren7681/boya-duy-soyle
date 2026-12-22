@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Açık Gözlem Feneri">
+  <defs><filter id="exp70_tool_meadow_jar_tool_meadow_jar_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#exp70_tool_meadow_jar_tool_meadow_jar_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#F4F1FA" stroke="#3D322C" stroke-width="6"/>
+    
+      <path d="M116 96 Q160 56 204 96" fill="none" stroke="#3D322C" stroke-width="7" stroke-linecap="round"/>
+      <rect x="96" y="102" width="128" height="156" rx="30" fill="#E8F4FA" stroke="#3D322C" stroke-width="6.5"/>
+      <rect x="108" y="88" width="104" height="22" rx="10" fill="#B4825A" stroke="#3D322C" stroke-width="5.5"/>
+      <circle cx="145" cy="172" r="18" fill="#F2CC6B" opacity="0.5"/>
+      <circle cx="145" cy="172" r="8" fill="#F2CC6B" stroke="#3D322C" stroke-width="3.5"/>
+      <circle cx="182" cy="144" r="6" fill="#F2CC6B" stroke="#3D322C" stroke-width="3"/>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="İngiltere Hello!">
+  <defs><filter id="p69w_world_en_hello_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p69w_world_en_hello_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#EEF5FA" stroke="#3D322C" stroke-width="6"/>
+    
+      <!-- Friendly Red Double-Decker Bus -->
+      <rect x="74" y="106" width="172" height="108" rx="20" fill="#D96B52" stroke="#3D322C" stroke-width="6.5"/>
+      <rect x="92" y="122" width="44" height="32" rx="6" fill="#DCEFF9" stroke="#3D322C" stroke-width="4"/>
+      <rect x="148" y="122" width="44" height="32" rx="6" fill="#DCEFF9" stroke="#3D322C" stroke-width="4"/>
+      <rect x="92" y="168" width="98" height="28" rx="6" fill="#DCEFF9" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="114" cy="222" r="22" fill="#4E4641" stroke="#3D322C" stroke-width="5.5"/>
+      <circle cx="206" cy="222" r="22" fill="#4E4641" stroke="#3D322C" stroke-width="5.5"/>
+  </g>
+</svg>

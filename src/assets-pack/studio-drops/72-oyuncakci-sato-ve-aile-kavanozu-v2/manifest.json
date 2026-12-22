@@ -1,0 +1,59 @@
+{
+  "packNo": 72,
+  "folder": "72-oyuncakci-sato-ve-aile-kavanozu-v2",
+  "title": "Paket 72 — Oyuncakçı Dükkânı, Bulutlu Masal Şatosu & Aile Ortak Yıldız Kavanozu UI Seti v2",
+  "module": "toyshop-castle-starjar-v2.js",
+  "svgCount": 10,
+  "files": [
+    {
+      "file": "scene_wooden_toyshop.svg",
+      "label": "Sıcak Ahşap Oyuncakçı Dükkânı",
+      "kind": "scene-16x9"
+    },
+    {
+      "file": "scene_cloud_fairy_castle.svg",
+      "label": "Bulutlu Masal Şatosu & Dost Ejderha",
+      "kind": "scene-16x9"
+    },
+    {
+      "file": "castle_block_arch.svg",
+      "label": "1. Temel Kemer Bloğu (Castle Arch Block)",
+      "kind": "block-320"
+    },
+    {
+      "file": "castle_block_tower.svg",
+      "label": "2. Orta Kule Bloğu (Middle Tower Block)",
+      "kind": "block-320"
+    },
+    {
+      "file": "castle_block_starwall.svg",
+      "label": "3. Yıldızlı Duvar Bloğu (Star Wall Block)",
+      "kind": "block-320"
+    },
+    {
+      "file": "castle_block_roof.svg",
+      "label": "4. Şato Çatısı & Bayrak (Castle Roof & Flag)",
+      "kind": "block-320"
+    },
+    {
+      "file": "toy_bubble_dragon.svg",
+      "label": "Köpük Üfleyen Ejderha (Bubble Dragon)",
+      "kind": "toy-320"
+    },
+    {
+      "file": "toy_wooden_train.svg",
+      "label": "Tahta Lokomotif (Wooden Train)",
+      "kind": "toy-320"
+    },
+    {
+      "file": "toy_plush_bear.svg",
+      "label": "Uykulu Peluş Ayı (Sleepy Teddy)",
+      "kind": "toy-320"
+    },
+    {
+      "file": "toy_spinning_top.svg",
+      "label": "Renkli Topaç (Spinning Top)",
+      "kind": "toy-320"
+    }
+  ]
+}

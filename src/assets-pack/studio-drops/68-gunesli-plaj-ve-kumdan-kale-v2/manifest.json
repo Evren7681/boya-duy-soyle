@@ -1,0 +1,85 @@
+{
+  "packNumber": 68,
+  "id": "68-gunesli-plaj-ve-kumdan-kale-v2",
+  "title": "Güneşli Plaj & Kumdan Kale Atölyesi UI Seti v2",
+  "subtitle": "2 kum koyu/gün batımı fener sahnesi, 4 aşamalı kumdan kale inşası ve 4 kıyı dostu.",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperFilter": true,
+    "warmCream": "#FAF7F2"
+  },
+  "svgCount": 10,
+  "moduleFile": "beach-sandcastle-v2.js",
+  "assets": [
+    {
+      "id": "scene_sunny_sand_cove",
+      "file": "svg/scene_sunny_sand_cove.svg",
+      "title": "Güneşli Altın Kum Koyu",
+      "category": "scene",
+      "viewBox": "0 0 1280 720"
+    },
+    {
+      "id": "scene_sunset_lighthouse_beach",
+      "file": "svg/scene_sunset_lighthouse_beach.svg",
+      "title": "Gün Batımı Fener Plajı",
+      "category": "scene",
+      "viewBox": "0 0 1280 720"
+    },
+    {
+      "id": "castle_0_bucket_base",
+      "file": "svg/castle_0_bucket_base.svg",
+      "title": "Kum Kovası Temeli (Sand Bucket Base)",
+      "category": "sandcastle",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "castle_1_twin_towers",
+      "file": "svg/castle_1_twin_towers.svg",
+      "title": "İkiz Kum Kuleleri (Twin Sand Towers)",
+      "category": "sandcastle",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "castle_2_arch_bridge",
+      "file": "svg/castle_2_arch_bridge.svg",
+      "title": "Kemerli Kapı & Köprü (Arch Gate & Bridge)",
+      "category": "sandcastle",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "castle_3_grand_flagged",
+      "file": "svg/castle_3_grand_flagged.svg",
+      "title": "Bayraklı Büyük Kale (Grand Flagged Castle)",
+      "category": "sandcastle",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "beach_smiling_crab",
+      "file": "svg/beach_smiling_crab.svg",
+      "title": "Gülümseyen Yengeç (Friendly Crab)",
+      "category": "beach",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "beach_orange_starfish",
+      "file": "svg/beach_orange_starfish.svg",
+      "title": "Turuncu Denizyıldızı (Orange Starfish)",
+      "category": "beach",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "beach_pearl_shell",
+      "file": "svg/beach_pearl_shell.svg",
+      "title": "Sedef Deniz Kabuğu (Sea Shell)",
+      "category": "beach",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "beach_striped_umbrella",
+      "file": "svg/beach_striped_umbrella.svg",
+      "title": "Renkli Plaj Şemsiyesi (Beach Umbrella)",
+      "category": "beach",
+      "viewBox": "0 0 320 320"
+    }
+  ]
+}

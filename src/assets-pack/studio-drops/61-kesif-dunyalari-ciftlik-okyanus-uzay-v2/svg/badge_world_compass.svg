@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Üç Dünya Kâşifi Pusulası">
+  <defs><filter id="p61_badge_badge_world_compass_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p61_badge_badge_world_compass_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FFF7E6" stroke="#3D322C" stroke-width="6"/>
+    <!-- Ribbon Tails -->
+    <polygon points="104,224 84,284 128,266 146,284 148,226" fill="#D96B52" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="216,224 236,284 192,266 174,284 172,226" fill="#73AECF" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Golden Compass Ring -->
+    <circle cx="160" cy="148" r="88" fill="#F2CC6B" stroke="#3D322C" stroke-width="7"/>
+    <circle cx="160" cy="148" r="68" fill="#FFFDF8" stroke="#3D322C" stroke-width="5.5"/>
+    <!-- Compass Star Needle -->
+    <polygon points="160,92 176,148 160,162 144,148" fill="#D96B52" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+    <polygon points="160,204 176,148 160,134 144,148" fill="#73AECF" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="160" cy="148" r="11" fill="#F2CC6B" stroke="#3D322C" stroke-width="4.5"/>
+    <!-- Top Loop -->
+    <circle cx="160" cy="48" r="14" fill="none" stroke="#3D322C" stroke-width="6"/>
+  </g>
+</svg>

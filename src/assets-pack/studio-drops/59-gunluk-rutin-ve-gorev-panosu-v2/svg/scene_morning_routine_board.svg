@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Güneşli Sabah Rutin Panosu">
+  <defs>
+    <filter id="p59_scene_morning_routine_board_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.042" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.12" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="p59_bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDF4E3"/>
+      <stop offset="100%" stop-color="#EFE2CB"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p59_scene_morning_routine_board_paper)">
+    <rect width="1280" height="720" fill="url(#p59_bg)"/>
+    <!-- Wooden Storybook Bulletin Frame -->
+    <rect x="70" y="64" width="1140" height="592" rx="46" fill="#D5AE82" stroke="#3D322C" stroke-width="8"/>
+    <rect x="104" y="98" width="1072" height="524" rx="34" fill="#FAF6EE" stroke="#3D322C" stroke-width="5"/>
+    <!-- Morning Sun & Evening Moon Header Medallions -->
+    <circle cx="220" cy="210" r="54" fill="#F2CC6B" stroke="#3D322C" stroke-width="5.5"/>
+    <path d="M1070 165 A48 48 0 1 0 1070 255 A36 36 0 1 1 1070 165 Z" fill="#E8D8A0" stroke="#3D322C" stroke-width="5.5"/>
+    <!-- Ribbon Path connecting 6 Routine Spots -->
+    <path d="M220 390 Q430 300 640 390 Q850 480 1060 390" fill="none" stroke="#81B29A" stroke-width="14" stroke-linecap="round" stroke-dasharray="22 18" opacity="0.65"/>
+    <circle cx="260" cy="390" r="24" fill="#73AECF" stroke="#3D322C" stroke-width="4.5"/>
+    <circle cx="450" cy="348" r="24" fill="#81B29A" stroke="#3D322C" stroke-width="4.5"/>
+    <circle cx="640" cy="390" r="24" fill="#E07A5F" stroke="#3D322C" stroke-width="4.5"/>
+    <circle cx="830" cy="432" r="24" fill="#F2CC6B" stroke="#3D322C" stroke-width="4.5"/>
+    <circle cx="1020" cy="390" r="24" fill="#9F86C0" stroke="#3D322C" stroke-width="4.5"/>
+  </g>
+</svg>

@@ -1,0 +1,84 @@
+{
+  "package": "61-kesif-dunyalari-ciftlik-okyanus-uzay-v2",
+  "title": "Paket 61 — Keşif Dünyaları: Çiftlik, Okyanus & Uzay UI Seti v2",
+  "version": "2.0.0",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperFilter": true,
+    "palette": "warm-pastel-storybook"
+  },
+  "module": "explorer-worlds-v2.js",
+  "svgCount": 10,
+  "assets": [
+    {
+      "id": "scene_sunny_farm_barn",
+      "file": "svg/scene_sunny_farm_barn.svg",
+      "kind": "scene",
+      "viewBox": "0 0 1280 720",
+      "label": "Güneşli Çiftlik Bahçesi"
+    },
+    {
+      "id": "scene_coral_ocean_reef",
+      "file": "svg/scene_coral_ocean_reef.svg",
+      "kind": "scene",
+      "viewBox": "0 0 1280 720",
+      "label": "Mercan Okyanusu Koyu"
+    },
+    {
+      "id": "scene_twilight_space_sky",
+      "file": "svg/scene_twilight_space_sky.svg",
+      "kind": "scene",
+      "viewBox": "0 0 1280 720",
+      "label": "Yıldızlı Uzay Yolculuğu"
+    },
+    {
+      "id": "card_farm_cow",
+      "file": "svg/card_farm_cow.svg",
+      "kind": "card",
+      "viewBox": "0 0 320 320",
+      "label": "İnek (Cow)"
+    },
+    {
+      "id": "card_farm_tractor",
+      "file": "svg/card_farm_tractor.svg",
+      "kind": "card",
+      "viewBox": "0 0 320 320",
+      "label": "Traktör (Tractor)"
+    },
+    {
+      "id": "card_ocean_dolphin",
+      "file": "svg/card_ocean_dolphin.svg",
+      "kind": "card",
+      "viewBox": "0 0 320 320",
+      "label": "Yunus (Dolphin)"
+    },
+    {
+      "id": "card_ocean_turtle",
+      "file": "svg/card_ocean_turtle.svg",
+      "kind": "card",
+      "viewBox": "0 0 320 320",
+      "label": "Deniz Kaplumbağası (Sea Turtle)"
+    },
+    {
+      "id": "card_space_rocket",
+      "file": "svg/card_space_rocket.svg",
+      "kind": "card",
+      "viewBox": "0 0 320 320",
+      "label": "Roket (Rocket)"
+    },
+    {
+      "id": "card_space_saturn",
+      "file": "svg/card_space_saturn.svg",
+      "kind": "card",
+      "viewBox": "0 0 320 320",
+      "label": "Satürn (Saturn)"
+    },
+    {
+      "id": "badge_world_compass",
+      "file": "svg/badge_world_compass.svg",
+      "kind": "badge",
+      "viewBox": "0 0 320 320",
+      "label": "Üç Dünya Kâşifi Pusulası"
+    }
+  ]
+}

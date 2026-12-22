@@ -3506,3 +3506,9 @@ html.quiet .hd-give{min-height:96px}
 .zar-d.roll{animation:zarRoll .6s ease}@keyframes zarRoll{30%{transform:rotate(-14deg) scale(.9)}70%{transform:rotate(10deg) scale(1.06)}}
 .zar-tip{text-align:center;max-width:420px}
 @media (prefers-reduced-motion:reduce){.zar-d.roll,.md-no,.gg-sh,.gg-lamp{animation:none;transition:none}}
+/* Sprint 13 · Paket 58–72 (kitler.js) */
+.k3-snow{width:min(70vw,260px);margin:0 auto;line-height:0}.k3-snow svg{width:100%;height:auto}
+.k3-w.on{border-color:#ffd36b;box-shadow:0 0 0 3px #ffe9a8}
+.k3-jarw{display:flex;gap:12px;align-items:center}.k3-jarsv{flex:none;width:110px;line-height:0}.k3-jarsv svg{width:100%;height:auto}
+.k3-certsv{display:block;margin-top:10px;line-height:0}.k3-certsv svg{width:100%;height:auto;border-radius:12px}
+.k3-who svg{max-height:120px}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Köpük Balonlar">
+  <defs><filter id="p69g_carnival_bubble_pop_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p69g_carnival_bubble_pop_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#EEF6FA" stroke="#3D322C" stroke-width="6"/>
+    
+      <circle cx="128" cy="140" r="46" fill="#DCEFF9" opacity="0.85" stroke="#3D322C" stroke-width="5.5"/>
+      <circle cx="112" cy="124" r="10" fill="#FFFDF8"/>
+      <circle cx="206" cy="120" r="30" fill="#FCE6EC" opacity="0.85" stroke="#3D322C" stroke-width="5"/>
+      <circle cx="192" cy="206" r="38" fill="#E9F7EE" opacity="0.85" stroke="#3D322C" stroke-width="5.5"/>
+      <circle cx="180" cy="192" r="8" fill="#FFFDF8"/>
+  </g>
+</svg>

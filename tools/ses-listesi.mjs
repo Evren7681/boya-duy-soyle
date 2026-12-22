@@ -157,7 +157,7 @@ SRC = 'bobo';
   if (m) for (const id of Object.values(vm.runInNewContext('(' + m[1] + ')'))) { const p = PICx.find(x => x.id === id); if (!p) continue;
     both(`Let's paint a ${p.en}!`.replace(/a ([aeiou])/i, 'an $1'), `Bir ${p.tr} boyayalım mı?`); both(`My ${p.en}!`, `Benim ${p.tr} resmim!`); } }
 // Stüdyo kod paketleri (studio-paketler.js): kasaba durakları ve sırları, masal sahnesi noktaları, pist, mevsim noktası; dostların cümleleri app.js'te
-{ const c = { window: {}, console }; vm.createContext(c); for (const f of ['studio-paketler.js', 'studio-paketler-2.js']) try { vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), c); } catch (e) {}
+{ const c = { window: {}, console }; vm.createContext(c); for (const f of ['studio-paketler.js', 'studio-paketler-1b.js', 'studio-paketler-2.js']) try { vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), c); } catch (e) {}
   const W = c.window, cap1 = x => String(x || '').charAt(0).toLocaleUpperCase('tr') + String(x || '').slice(1), an = x => x.replace(/A ([aeiou])/i, 'An $1');
   if (W.BDS_TOWN_PACK02) { for (const st of W.BDS_TOWN_PACK02.TOWN_STOPS_6) { both(st.enName, st.trName); both(st.lineEn, st.lineTr); }
     for (const z of W.BDS_TOWN_PACK02.TOWN_SECRETS_5) both(an(`Look! A ${z.wordEn}!`), z.reactionTr); }

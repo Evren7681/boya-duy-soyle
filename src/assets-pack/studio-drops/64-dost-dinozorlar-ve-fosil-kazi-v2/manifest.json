@@ -1,0 +1,85 @@
+{
+  "packNumber": 64,
+  "id": "64-dost-dinozorlar-ve-fosil-kazi-v2",
+  "title": "Dost Dinozorlar Vadisi & Fosil Kazı Odası UI Seti v2",
+  "subtitle": "2 vadi/kazı sahnesi, 3 dost dinozor, 3 katmanlı fosil ve 2 sürpriz etkileşim öğesi.",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperFilter": true,
+    "warmCream": "#FAF7F2"
+  },
+  "svgCount": 10,
+  "moduleFile": "dino-valley-fossil-v2.js",
+  "assets": [
+    {
+      "id": "scene_sunny_dino_valley",
+      "file": "svg/scene_sunny_dino_valley.svg",
+      "title": "Güneşli Dost Dinozorlar Vadisi",
+      "category": "scene",
+      "viewBox": "0 0 1280 720"
+    },
+    {
+      "id": "scene_fossil_dig_pit",
+      "file": "svg/scene_fossil_dig_pit.svg",
+      "title": "Altın Kum Fosil Kazı Alanı",
+      "category": "scene",
+      "viewBox": "0 0 1280 720"
+    },
+    {
+      "id": "dino_bronti_leaf",
+      "file": "svg/dino_bronti_leaf.svg",
+      "title": "Bronti (Brontosaurus)",
+      "category": "dino",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "dino_triki_horn",
+      "file": "svg/dino_triki_horn.svg",
+      "title": "Triki (Triceratops)",
+      "category": "dino",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "dino_stego_plates",
+      "file": "svg/dino_stego_plates.svg",
+      "title": "Stego (Stegosaurus)",
+      "category": "dino",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "fossil_ammonite_spiral",
+      "file": "svg/fossil_ammonite_spiral.svg",
+      "title": "Ammonit Kabuğu (Ammonite Shell)",
+      "category": "fossil",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "fossil_dino_footprint",
+      "file": "svg/fossil_dino_footprint.svg",
+      "title": "Dinozor Ayak İzi (Dino Footprint)",
+      "category": "fossil",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "fossil_fern_leaf",
+      "file": "svg/fossil_fern_leaf.svg",
+      "title": "Eski Eğrelti Yaprağı (Ancient Fern)",
+      "category": "fossil",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "item_hatching_dino_egg",
+      "file": "svg/item_hatching_dino_egg.svg",
+      "title": "Sürpriz Dinozor Yumurtası (Hatching Dino Egg)",
+      "category": "item",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "item_dino_berry_leaf",
+      "file": "svg/item_dino_berry_leaf.svg",
+      "title": "Yaprak & Çilek İkramı (Leaf & Berry Treat)",
+      "category": "item",
+      "viewBox": "0 0 320 320"
+    }
+  ]
+}

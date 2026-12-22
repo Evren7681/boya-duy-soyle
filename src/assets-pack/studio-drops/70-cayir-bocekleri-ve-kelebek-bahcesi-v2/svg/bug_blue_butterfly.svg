@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Mavi Kelebek">
+  <defs><filter id="exp70_bug_blue_butterfly_bug_blue_butterfly_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#exp70_bug_blue_butterfly_bug_blue_butterfly_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#EAF4FB" stroke="#3D322C" stroke-width="6"/>
+    
+      <!-- Blue Butterfly -->
+      <path d="M150 110 Q132 76 116 84 M170 110 Q188 76 204 84" fill="none" stroke="#3D322C" stroke-width="5.5" stroke-linecap="round"/>
+      <ellipse cx="106" cy="144" rx="54" ry="44" fill="#6BAAD8" stroke="#3D322C" stroke-width="6.5"/>
+      <ellipse cx="214" cy="144" rx="54" ry="44" fill="#6BAAD8" stroke="#3D322C" stroke-width="6.5"/>
+      <ellipse cx="118" cy="206" rx="40" ry="34" fill="#9BC8E8" stroke="#3D322C" stroke-width="6"/>
+      <ellipse cx="202" cy="206" rx="40" ry="34" fill="#9BC8E8" stroke="#3D322C" stroke-width="6"/>
+      <circle cx="96" cy="140" r="12" fill="#F2CC6B" stroke="#3D322C" stroke-width="3.5"/>
+      <circle cx="224" cy="140" r="12" fill="#F2CC6B" stroke="#3D322C" stroke-width="3.5"/>
+      <rect x="148" y="106" width="24" height="122" rx="12" fill="#3D322C"/>
+      <circle cx="155" cy="122" r="3.5" fill="#FFFDF8"/>
+      <circle cx="165" cy="122" r="3.5" fill="#FFFDF8"/>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Roket">
+  <defs><filter id="p61_card_space_rocket_card_space_rocket_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p61_card_space_rocket_card_space_rocket_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#F3EFFA" stroke="#3D322C" stroke-width="6"/>
+    
+      <!-- Storybook Space Rocket -->
+      <path d="M116 218 L76 238 L104 174 Z" fill="#D96B52" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M204 218 L244 238 L216 174 Z" fill="#D96B52" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+      <!-- Warm Rocket Flame -->
+      <path d="M138 226 Q160 278 182 226 Z" fill="#EC9A5B" stroke="#3D322C" stroke-width="5"/>
+      <path d="M148 226 Q160 256 172 226 Z" fill="#F2CC6B"/>
+      <!-- Rocket Fuselage -->
+      <path d="M160 54 C202 88 214 152 204 224 L116 224 C106 152 118 88 160 54 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="6.5" stroke-linejoin="round"/>
+      <path d="M160 54 C180 72 192 92 198 112 L122 112 C128 92 140 72 160 54 Z" fill="#D96B52" stroke="#3D322C" stroke-width="5.5"/>
+      <!-- Round Porthole Window -->
+      <circle cx="160" cy="156" r="28" fill="#A9DCF0" stroke="#3D322C" stroke-width="6"/>
+      <circle cx="151" cy="152" r="4.5" fill="#3D322C"/>
+      <circle cx="169" cy="152" r="4.5" fill="#3D322C"/>
+      <path d="M152 166 Q160 174 168 166" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="78" cy="94" r="7" fill="#F2CC6B" stroke="#3D322C" stroke-width="3"/>
+      <circle cx="244" cy="108" r="6" fill="#F2CC6B" stroke="#3D322C" stroke-width="3"/>
+  </g>
+</svg>

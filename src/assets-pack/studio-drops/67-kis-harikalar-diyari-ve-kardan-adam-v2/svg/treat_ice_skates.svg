@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Mavi Buz Pateni">
+  <defs><filter id="p67t_treat_ice_skates_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p67t_treat_ice_skates_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#F2EFFA" stroke="#3D322C" stroke-width="6"/>
+    
+      <path d="M104 82 L164 82 L164 166 L228 182 C244 188 244 220 220 220 L104 220 Z" fill="#73AECF" stroke="#3D322C" stroke-width="6.5" stroke-linejoin="round"/>
+      <line x1="88" y1="246" x2="246" y2="246" stroke="#3D322C" stroke-width="8" stroke-linecap="round"/>
+      <line x1="126" y1="220" x2="126" y2="246" stroke="#3D322C" stroke-width="7"/>
+      <line x1="208" y1="220" x2="208" y2="246" stroke="#3D322C" stroke-width="7"/>
+      <circle cx="134" cy="126" r="8" fill="#F2CC6B" stroke="#3D322C" stroke-width="3"/>
+  </g>
+</svg>

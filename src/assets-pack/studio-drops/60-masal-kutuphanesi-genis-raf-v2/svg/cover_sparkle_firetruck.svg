@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" role="img" aria-label="Köpüklü İtfaiye">
+  <defs><filter id="p60c_cover_sparkle_firetruck_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.042" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.12" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p60c_cover_sparkle_firetruck_paper)">
+    <!-- Hardcover Book Spine & Board -->
+    <rect x="18" y="16" width="284" height="368" rx="34" fill="#FCEEE9" stroke="#3D322C" stroke-width="7"/>
+    <rect x="18" y="16" width="32" height="368" rx="14" fill="#E07A5F" stroke="#3D322C" stroke-width="6"/>
+    <!-- Illustrated Medallion Frame -->
+    <rect x="64" y="48" width="214" height="270" rx="26" fill="#FFFDF8" stroke="#3D322C" stroke-width="5"/>
+    <rect x="64" y="168" width="192" height="86" rx="22" fill="#E07A5F" stroke="#3D322C" stroke-width="6"/>
+      <rect x="176" y="182" width="56" height="38" rx="10" fill="#DDF0F9" stroke="#3D322C" stroke-width="5"/>
+      <rect x="86" y="144" width="110" height="24" rx="10" fill="#F2CC6B" stroke="#3D322C" stroke-width="5"/>
+      <circle cx="108" cy="258" r="24" fill="#3D322C" stroke="#FFFDF8" stroke-width="5"/>
+      <circle cx="212" cy="258" r="24" fill="#3D322C" stroke="#FFFDF8" stroke-width="5"/>
+      <circle cx="242" cy="118" r="16" fill="#E1F4FC" stroke="#3D322C" stroke-width="4"/>
+    <!-- Gold Ribbon Bookmark -->
+    <polygon points="228,16 258,16 258,64 243,52 228,64" fill="#F2CC6B" stroke="#3D322C" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Gökkuşağı Fırçası">
+  <defs><filter id="p63_tool_rainbow_pencil_tool_rainbow_pencil_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p63_tool_rainbow_pencil_tool_rainbow_pencil_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#EEF5FA" stroke="#3D322C" stroke-width="6"/>
+    
+      <!-- Soft Storybook Paintbrush -->
+      <path d="M84 236 C74 206 96 184 126 190 L138 202 C142 230 112 248 84 236 Z" fill="#C86D4A" stroke="#3D322C" stroke-width="6"/>
+      <rect x="122" y="168" width="28" height="34" rx="6" fill="#F2CC6B" stroke="#3D322C" stroke-width="5.5" transform="rotate(-45 136 185)"/>
+      <path d="M144 156 L222 78 C232 68 248 84 238 94 L160 172 Z" fill="#73AECF" stroke="#3D322C" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="96" cy="116" r="14" fill="#F2CC6B" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="222" cy="212" r="16" fill="#81B29A" stroke="#3D322C" stroke-width="4"/>
+  </g>
+</svg>

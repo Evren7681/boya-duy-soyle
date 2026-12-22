@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Minik Ressam">
+  <defs><filter id="p60s_stamp_artist_palette_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.042" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.12" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#p60s_stamp_artist_palette_paper)">
+    <circle cx="160" cy="160" r="140" fill="#FCEEE9" stroke="#3D322C" stroke-width="7"/>
+    <circle cx="160" cy="160" r="120" fill="none" stroke="#E07A5F" stroke-width="5" stroke-dasharray="12 8"/>
+    <ellipse cx="160" cy="164" rx="74" ry="56" fill="#EED0A8" stroke="#3D322C" stroke-width="6"/>
+      <circle cx="128" cy="144" r="12" fill="#E07A5F" stroke="#3D322C" stroke-width="3.5"/>
+      <circle cx="164" cy="134" r="12" fill="#F2CC6B" stroke="#3D322C" stroke-width="3.5"/>
+      <circle cx="198" cy="150" r="12" fill="#73AECF" stroke="#3D322C" stroke-width="3.5"/>
+      <circle cx="186" cy="186" r="13" fill="#FFFDF8" stroke="#3D322C" stroke-width="4"/>
+  </g>
+</svg>
