@@ -169,5 +169,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-22)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.87` (yeni plan Sprint 1: temizlik, tek görsel dil, tek veri kaynağı SAYAC, TR/EN düğmesi); `main`'de `.88` hazır (Studio ZIP S3–S6 içe aktarıldı, S6 boyama sayfaları uygulamada), canlıya alınmak için onay bekliyor. Sırada Sprint 2 (S1/S2 ZIP bekleniyor). Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.88` (Studio ZIP S3–S6 içe aktarıldı, S6 boyama sayfaları uygulamada), `main` ile aynı. Sırada Sprint 2 (S1/S2 ZIP bekleniyor). Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.
