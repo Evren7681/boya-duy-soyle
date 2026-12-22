@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562" width="1000" height="562" role="img" aria-label="Bambu Rüzgâr Çanı Sahnesi">
+    <defs>
+      <filter id="p108_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>
+      <linearGradient id="p108_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#D9F0E6"/>
+        <stop offset="100%" stop-color="#FFF8E8"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p108_paper)">
+      <rect width="1000" height="562" fill="url(#p108_sky)"/>
+      <circle cx="836" cy="108" r="46" fill="#FBE082" stroke="#3D322C" stroke-width="3.4"/>
+      <!-- Bamboo Stalks on Left & Right -->
+      <rect x="64" y="40" width="24" height="522" rx="10" fill="#8DBB82" stroke="#3D322C" stroke-width="3.4"/>
+      <rect x="104" y="90" width="20" height="472" rx="9" fill="#A8CE9A" stroke="#3D322C" stroke-width="3.2"/>
+      <rect x="896" y="54" width="24" height="508" rx="10" fill="#8DBB82" stroke="#3D322C" stroke-width="3.4"/>
+      <!-- Garden Hill -->
+      <path d="M0,458 Q280,418 520,446 T1000,438 L1000,562 L0,562 Z" fill="#A9CFA0" stroke="#3D322C" stroke-width="3.4"/>
+      <!-- Horizontal Wooden Pergola Beam -->
+      <rect x="180" y="52" width="640" height="28" rx="12" fill="#C48F59" stroke="#3D322C" stroke-width="3.8"/>
+      <!-- Hanging Wind Chime Assembly -->
+      <g transform="translate(500,80)">
+        <line x1="0" y1="0" x2="0" y2="44" stroke="#3D322C" stroke-width="3.4"/>
+        <ellipse cx="0" cy="54" rx="134" ry="22" fill="#B68952" stroke="#3D322C" stroke-width="3.8"/>
+        <g transform="translate(0,68)">
+          <g transform="translate(-96,0) rotate(4)">
+      <line x1="0" y1="0" x2="0" y2="34" stroke="#3D322C" stroke-width="2.6"/>
+      <rect x="-15" y="34" width="30" height="158" rx="12" fill="#E5C67E" stroke="#3D322C" stroke-width="3.4"/>
+      <line x1="-14" y1="109.84" x2="14" y2="109.84" stroke="#CCA656" stroke-width="4"/>
+      <text x="0" y="178" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="14" font-weight="800" fill="#3D322C">Do</text>
+    </g><g transform="translate(-32,0) rotate(11)">
+      <line x1="0" y1="0" x2="0" y2="34" stroke="#3D322C" stroke-width="2.6"/>
+      <rect x="-15" y="34" width="30" height="140" rx="12" fill="#FFF5C4" stroke="#3D322C" stroke-width="3.4"/>
+      <line x1="-14" y1="101.2" x2="14" y2="101.2" stroke="#CCA656" stroke-width="4"/>
+      <text x="0" y="160" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="14" font-weight="800" fill="#3D322C">Re</text>
+    </g><g transform="translate(32,0) rotate(4)">
+      <line x1="0" y1="0" x2="0" y2="34" stroke="#3D322C" stroke-width="2.6"/>
+      <rect x="-15" y="34" width="30" height="124" rx="12" fill="#E5C67E" stroke="#3D322C" stroke-width="3.4"/>
+      <line x1="-14" y1="93.52" x2="14" y2="93.52" stroke="#CCA656" stroke-width="4"/>
+      <text x="0" y="144" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="14" font-weight="800" fill="#3D322C">Mi</text>
+    </g><g transform="translate(96,0) rotate(4)">
+      <line x1="0" y1="0" x2="0" y2="34" stroke="#3D322C" stroke-width="2.6"/>
+      <rect x="-15" y="34" width="30" height="106" rx="12" fill="#E5C67E" stroke="#3D322C" stroke-width="3.4"/>
+      <line x1="-14" y1="84.88" x2="14" y2="84.88" stroke="#CCA656" stroke-width="4"/>
+      <text x="0" y="126" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="14" font-weight="800" fill="#3D322C">Sol</text>
+    </g>
+          <!-- Center Striker & Wind Catcher Tag -->
+          <g transform="rotate(5.6)">
+            <line x1="0" y1="0" x2="0" y2="194" stroke="#3D322C" stroke-width="2.8"/>
+            <circle cx="0" cy="112" r="14" fill="#E8B872" stroke="#3D322C" stroke-width="3"/>
+            <g transform="translate(0,224) scale(1.08)"><path d="M0,-30 C24,-12 24,18 0,34 C-24,18 -24,-12 0,-30 Z" fill="#A7D39C" stroke="#3D322C" stroke-width="3"/>
+      <line x1="0" y1="-22" x2="0" y2="30" stroke="#3D322C" stroke-width="2.2"/></g>
+          </g>
+        </g>
+      </g>
+      <!-- Soft Breeze Ribbons -->
+      <path d="M210,238 Q266,222 314,238" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.78"/>
+      <path d="M686,274 Q746,258 798,274" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.78"/>
+      <!-- Quiet Counter Plaque -->
+      <rect x="352" y="486" width="296" height="48" rx="15" fill="#FFF9EE" stroke="#3D322C" stroke-width="3.2"/>
+      <text x="500" y="516" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="18" font-weight="800" fill="#3D322C">ALTIN BAMBU · 5 MELODİ</text>
+    </g>
+  </svg>

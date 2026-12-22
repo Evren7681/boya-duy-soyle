@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Papatya Bandı">
+    <defs><filter id="p109_st_daisy_tape_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p109_st_daisy_tape_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFFDF7" stroke="#3D322C" stroke-width="4"/>
+      <g transform="translate(120,120) scale(1.65)">
+    <circle cx="0" cy="0" r="38" fill="#F3D37A" stroke="#3D322C" stroke-width="3.2"/>
+    <circle cx="0" cy="0" r="28" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.2" stroke-dasharray="5 4"/>
+    <polygon points="0,-16 5,-5 17,-5 7,3 11,15 0,8 -11,15 -7,3 -17,-5 -5,-5" fill="#F3D37A" stroke="#3D322C" stroke-width="2"/>
+  </g>
+    </g>
+  </svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Gece Yıldız Treni Sahnesi">
+    <defs><filter id="p103_stage_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p103_stage_paper)">
+      <!-- Calm Indigo Starlight Sky -->
+      <rect width="1280" height="720" fill="#3B4B72"/>
+
+      <!-- Crescent Moon & Twinkling Stars -->
+      <path d="M1070,96 A58,58 0 1,0 1120,188 A44,44 0 1,1 1070,96 Z" fill="#FCE591" stroke="#3D322C" stroke-width="3.4"/>
+      <circle cx="195" cy="110" r="6" fill="#FCE591"/>
+      <circle cx="385" cy="86" r="5" fill="#FFFDF8"/>
+      <circle cx="620" cy="118" r="7" fill="#FCE591"/>
+      <circle cx="835" cy="92" r="5" fill="#FFFDF8"/>
+      <circle cx="940" cy="175" r="6" fill="#FCE591"/>
+      <circle cx="290" cy="215" r="5" fill="#FFFDF8"/>
+
+      <!-- Soft Cloud Pillows Below Viaduct -->
+      <circle cx="180" cy="595" r="90" fill="#DCE6F2" opacity="0.88"/>
+      <circle cx="360" cy="610" r="100" fill="#EAEFF7" opacity="0.9"/>
+      <circle cx="640" cy="620" r="115" fill="#DCE6F2" opacity="0.88"/>
+      <circle cx="920" cy="605" r="102" fill="#EAEFF7" opacity="0.9"/>
+      <circle cx="1120" cy="595" r="95" fill="#DCE6F2" opacity="0.88"/>
+
+      <!-- Arched Stone Cloud Viaduct -->
+      <rect x="0" y="480" width="1280" height="28" fill="#B59B7D" stroke="#3D322C" stroke-width="3.6"/>
+      <path d="M0,508 L1280,508 L1280,720 L1140,720 L1140,610 A80,80 0 0,0 980,610 L980,720 L820,720 L820,610 A80,80 0 0,0 660,610 L660,720 L500,720 L500,610 A80,80 0 0,0 340,610 L340,720 L180,720 L180,610 A80,80 0 0,0 20,610 L20,720 L0,720 Z" fill="#9E846B" stroke="#3D322C" stroke-width="3.6"/>
+
+      <!-- Station Lantern on Right -->
+      <g transform="translate(1110,405) scale(1.15)">
+    <circle cx="0" cy="-28" r="46" fill="#F8D86A" opacity="0.32"/>
+    <rect x="-6" y="4" width="12" height="72" rx="5" fill="#7D5A44" stroke="#3D322C" stroke-width="3"/>
+    <rect x="-24" y="-56" width="48" height="60" rx="16" fill="#F8D86A" stroke="#3D322C" stroke-width="3.4"/>
+    <polygon points="-28,-54 0,-78 28,-54" fill="#C86D4A" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+
+      <!-- Starlight Train: Locomotive + Active Story Car -->
+      <g transform="translate(0,0)">
+        <!-- Puffing Star Steam Clouds -->
+        <circle cx="810" cy="245" r="24" fill="#FFFDF8" opacity="0.72"/>
+        <circle cx="760" cy="210" r="32" fill="#FFFDF8" opacity="0.58"/>
+        <circle cx="695" cy="185" r="22" fill="#FCE591" opacity="0.52"/>
+
+        <!-- Connecting Coupling -->
+        <rect x="575" y="420" width="54" height="12" rx="5" fill="#D9A234" stroke="#3D322C" stroke-width="2.6"/>
+
+        <!-- Active Passenger Car -->
+        <g transform="translate(470,412) scale(1.05)">
+    <!-- Roof -->
+    <rect x="-98" y="-58" width="196" height="22" rx="11" fill="#D9A234" stroke="#3D322C" stroke-width="3.6"/>
+    <!-- Car Body -->
+    <rect x="-92" y="-42" width="184" height="86" rx="16" fill="#5B749E" stroke="#3D322C" stroke-width="3.8"/>
+    <!-- Warm Lit Windows -->
+    <rect x="-72" y="-22" width="42" height="36" rx="10" fill="#FCE591" stroke="#3D322C" stroke-width="2.8"/>
+    <rect x="-21" y="-22" width="42" height="36" rx="10" fill="#FCE591" stroke="#3D322C" stroke-width="2.8"/>
+    <rect x="30" y="-22" width="42" height="36" rx="10" fill="#FCE591" stroke="#3D322C" stroke-width="2.8"/>
+    <!-- Decorative Gold Stripe -->
+    <rect x="-90" y="24" width="180" height="10" fill="#F2C85B" stroke="#3D322C" stroke-width="2"/>
+    <!-- Wheels -->
+    <circle cx="-54" cy="52" r="18" fill="#5A4A42" stroke="#3D322C" stroke-width="3.4"/>
+    <circle cx="-54" cy="52" r="7" fill="#F2C85B"/>
+    <circle cx="54" cy="52" r="18" fill="#5A4A42" stroke="#3D322C" stroke-width="3.4"/>
+    <circle cx="54" cy="52" r="7" fill="#F2C85B"/>
+  </g>
+
+        <!-- Cozy Golden Star Locomotive -->
+        <g transform="translate(745,412)">
+          <rect x="-112" y="-36" width="150" height="80" rx="18" fill="#465E8A" stroke="#3D322C" stroke-width="3.8"/>
+          <rect x="-118" y="-82" width="84" height="126" rx="14" fill="#C86D4A" stroke="#3D322C" stroke-width="3.8"/>
+          <rect x="-126" y="-96" width="100" height="18" rx="9" fill="#E6B64E" stroke="#3D322C" stroke-width="3.4"/>
+          <rect x="-100" y="-62" width="48" height="38" rx="10" fill="#FCE591" stroke="#3D322C" stroke-width="2.8"/>
+          <!-- Smokestack -->
+          <rect x="44" y="-84" width="28" height="54" rx="8" fill="#D9A234" stroke="#3D322C" stroke-width="3.4"/>
+          <!-- Warm Front Headlight -->
+          <circle cx="52" cy="4" r="16" fill="#FCE591" stroke="#3D322C" stroke-width="3"/>
+          <polygon points="68,-6 205,-42 205,46 68,16" fill="#FCE591" opacity="0.24"/>
+          <!-- Wheels -->
+          <circle cx="-74" cy="52" r="22" fill="#5A4A42" stroke="#3D322C" stroke-width="3.6"/>
+          <circle cx="-74" cy="52" r="8" fill="#F2C85B"/>
+          <circle cx="6" cy="52" r="18" fill="#5A4A42" stroke="#3D322C" stroke-width="3.4"/>
+          <circle cx="6" cy="52" r="7" fill="#F2C85B"/>
+        </g>
+      </g>
+
+      <!-- Station Info Plaque -->
+      <g transform="translate(46,44)">
+        <rect x="0" y="0" width="388" height="86" rx="20" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.4"/>
+        <text x="24" y="36" font-family="'Fredoka','Nunito',sans-serif" font-size="20" font-weight="700" fill="#3D322C">Hilal Tepesi</text>
+        <text x="24" y="64" font-family="'Nunito',sans-serif" font-size="15" font-weight="700" fill="#6A5B50">Yataklı Uyku Vagonu · Durak 1/4</text>
+      </g>
+    </g>
+  </svg>

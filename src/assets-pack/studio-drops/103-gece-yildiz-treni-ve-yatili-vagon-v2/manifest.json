@@ -1,0 +1,67 @@
+{
+  "packageId": "103-gece-yildiz-treni-ve-yatili-vagon-v2",
+  "packageNumber": 103,
+  "season": 2,
+  "title": "Gece Yıldız Treni & Yatılı Masal Vagonu UI Seti v2",
+  "version": "2.0.0",
+  "milestone": "103/103 Paket · 1.241 SVG · 53 Canlı Oda",
+  "artBible": {
+    "inkContour": "#3D322C",
+    "paperGrainFilter": "_paper"
+  },
+  "counts": {
+    "totalSvgs": 10
+  },
+  "assets": [
+    {
+      "filename": "svg/scene_starlight_cloud_viaduct.svg",
+      "category": "scene",
+      "label": "Yıldızlı Bulut Viyadüğü Treni"
+    },
+    {
+      "filename": "svg/scene_moonlit_dream_station.svg",
+      "category": "scene",
+      "label": "Ay Işıklı Tatlı Rüyalar İstasyonu"
+    },
+    {
+      "filename": "svg/car_cozy_sleeper.svg",
+      "category": "train_car",
+      "label": "Yataklı Uyku Vagonu"
+    },
+    {
+      "filename": "svg/car_milk_book_car.svg",
+      "category": "train_car",
+      "label": "Sıcak Süt & Kitap Vagonu"
+    },
+    {
+      "filename": "svg/car_star_dome_car.svg",
+      "category": "train_car",
+      "label": "Cam Tavanlı Yıldız Vagonu"
+    },
+    {
+      "filename": "svg/car_lullaby_music_car.svg",
+      "category": "train_car",
+      "label": "Müzikli Ninni Vagonu"
+    },
+    {
+      "filename": "svg/stop_crescent_hill.svg",
+      "category": "night_stop",
+      "label": "Hilal Tepesi"
+    },
+    {
+      "filename": "svg/stop_lantern_bridge.svg",
+      "category": "night_stop",
+      "label": "Fener Köprüsü"
+    },
+    {
+      "filename": "svg/stop_cloud_pillow_valley.svg",
+      "category": "night_stop",
+      "label": "Bulut Yastık Vadisi"
+    },
+    {
+      "filename": "svg/stop_sweet_dreams_station.svg",
+      "category": "night_stop",
+      "label": "Tatlı Rüyalar İstasyonu"
+    }
+  ]
+}

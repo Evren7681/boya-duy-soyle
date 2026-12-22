@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Güneş Altını">
+    <defs><filter id="p105_pal_sun_gold_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p105_pal_sun_gold_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFFDF7" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="88" cy="92" r="38" fill="#F7D57E" stroke="#3D322C" stroke-width="3.2"/>
+      <circle cx="152" cy="92" r="38" fill="#F4A688" stroke="#3D322C" stroke-width="3.2"/>
+      <circle cx="88" cy="152" r="38" fill="#FCEBB6" stroke="#3D322C" stroke-width="3.2"/>
+      <circle cx="152" cy="152" r="38" fill="#8FC9A3" stroke="#3D322C" stroke-width="3.2"/>
+      <circle cx="120" cy="122" r="18" fill="#FFFDF7" stroke="#3D322C" stroke-width="3"/>
+    </g>
+  </svg>

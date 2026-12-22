@@ -3544,3 +3544,7 @@ html.quiet .hd-give{min-height:96px}
 .k3-nota{min-height:96px;border-radius:20px;border:4px solid #3d322c;color:#1d1d1d;font-size:24px;cursor:pointer}
 .k3-notalar{grid-template-columns:repeat(2,1fr)}@media (min-width:600px){.k3-notalar{grid-template-columns:repeat(4,1fr)}}
 .k3-hedef .btn{min-height:96px;min-width:120px}
+/* Sprint 17 · Kâğıt gemi şemsiyeleri */
+.k3-semsiye{display:flex;align-items:center;justify-content:center;padding:4px}.k3-semsiye .k3-wi{width:72px;height:72px}.k3-semsiye .k3-wi svg{width:100%;height:100%}
+.k3-ipucu{box-shadow:0 0 0 6px #fff,0 0 0 11px #f2ca5e;animation:k3ip 1.2s ease-in-out infinite}
+@keyframes k3ip{50%{transform:scale(1.05)}}@media (prefers-reduced-motion:reduce){.k3-ipucu{animation:none}}

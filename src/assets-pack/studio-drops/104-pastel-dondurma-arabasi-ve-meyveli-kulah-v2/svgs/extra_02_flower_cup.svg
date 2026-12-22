@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Çiçekli Pastel Kâse">
+    <defs><filter id="p104_ex_flower_cup_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p104_ex_flower_cup_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFF9F0" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="120" cy="120" r="78" fill="#9EC9E2" opacity="0.22"/>
+      <g transform="translate(120,84) scale(0.92)">
+      <path d="M-68,0 L-52,82 Q0,96 52,82 L68,0 Z" fill="#A9D3EA" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round"/>
+      <rect x="-74" y="-12" width="148" height="18" rx="9" fill="#F9E3A6" stroke="#3D322C" stroke-width="3.4"/>
+      <circle cx="0" cy="44" r="14" fill="#FFF8E8" stroke="#3D322C" stroke-width="2.6"/>
+      <circle cx="0" cy="44" r="5" fill="#F29B8E"/>
+      <circle cx="-36" cy="42" r="7" fill="#F4C7D2" stroke="#3D322C" stroke-width="2"/>
+      <circle cx="36" cy="42" r="7" fill="#F4C7D2" stroke="#3D322C" stroke-width="2"/>
+    </g>
+    </g>
+  </svg>

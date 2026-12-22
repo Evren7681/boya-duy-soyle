@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Gökkuşağı Hamak">
+    <defs><filter id="p101_st_rainbow_hammock_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p101_st_rainbow_hammock_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="#FAF4E8" stroke="#3D322C" stroke-width="3.6"/>
+      <line x1="74" y1="22" x2="74" y2="124" stroke="#3D322C" stroke-width="3.6"/>
+      <line x1="146" y1="22" x2="146" y2="124" stroke="#3D322C" stroke-width="3.6"/>
+      <g transform="translate(110,132) scale(1.15)">
+      <path d="M-58,-18 Q0,44 58,-18 L48,8 Q0,48 -48,8 Z" fill="#D96B52" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M-48,-8 Q0,34 48,-8" fill="none" stroke="#F2C85B" stroke-width="9" stroke-linecap="round"/>
+      <path d="M-40,2 Q0,36 40,2" fill="none" stroke="#6FA6CE" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    </g>
+  </svg>

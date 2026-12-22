@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Akçaağaç Yaprağı">
+    <defs><filter id="p109_lf_maple_leaf_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p109_lf_maple_leaf_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFFDF7" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="120" cy="120" r="76" fill="#E58E65" opacity="0.22"/>
+      <g transform="translate(120,122) rotate(0) scale(1.32)">
+      <path d="M0,56 L0,28 L-34,34 L-24,14 L-50,0 L-22,-10 L-32,-34 L-10,-24 L0,-56 L10,-24 L32,-34 L22,-10 L50,0 L24,14 L34,34 L0,28 Z" fill="#E58E65" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <line x1="0" y1="52" x2="0" y2="-42" stroke="#A55132" stroke-width="2.4"/>
+      <line x1="0" y1="8" x2="-34" y2="-4" stroke="#A55132" stroke-width="2"/>
+      <line x1="0" y1="8" x2="34" y2="-4" stroke="#A55132" stroke-width="2"/>
+    </g>
+    </g>
+  </svg>

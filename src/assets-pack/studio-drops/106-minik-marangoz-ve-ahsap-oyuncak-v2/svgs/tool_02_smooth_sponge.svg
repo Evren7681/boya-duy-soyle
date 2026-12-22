@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Yumuşak Zımpara Süngeri">
+    <defs><filter id="p106_tool_smooth_sponge_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p106_tool_smooth_sponge_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFF9F0" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="120" cy="120" r="76" fill="#F3D999" opacity="0.24"/>
+      <g transform="translate(120,122) scale(1.15)">
+      <rect x="-56" y="-28" width="112" height="56" rx="18" fill="#F5DE9B" stroke="#3D322C" stroke-width="3.6"/>
+      <rect x="-56" y="4" width="112" height="24" rx="12" fill="#D9B07C" stroke="#3D322C" stroke-width="3"/>
+      <circle cx="-26" cy="-10" r="4" fill="#D5B265"/><circle cx="8" cy="-12" r="3.5" fill="#D5B265"/><circle cx="32" cy="-6" r="4" fill="#D5B265"/>
+    </g>
+    </g>
+  </svg>

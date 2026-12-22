@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Sedef Deniz Kabuğu">
+    <defs><filter id="p108_m_sea_shell_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p108_m_sea_shell_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFFDF7" stroke="#3D322C" stroke-width="4"/>
+      <ellipse cx="120" cy="54" rx="68" ry="14" fill="#E7C58B" stroke="#3D322C" stroke-width="3.4"/>
+      <rect x="68" y="72" width="24" height="114" rx="10" fill="#F7D6DE" stroke="#3D322C" stroke-width="3.2"/>
+      <rect x="108" y="72" width="24" height="96" rx="10" fill="#F7D6DE" stroke="#3D322C" stroke-width="3.2"/>
+      <rect x="148" y="72" width="24" height="78" rx="10" fill="#F7D6DE" stroke="#3D322C" stroke-width="3.2"/>
+    </g>
+  </svg>

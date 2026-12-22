@@ -1,0 +1,25 @@
+{
+  "packId": 104,
+  "slug": "104-pastel-dondurma-arabasi-ve-meyveli-kulah-v2",
+  "title": "Pastel Dondurma Arabası & Meyveli Külah Atölyesi UI Seti v2",
+  "room": "Oda 54 — Pastel Dondurma Arabası & Meyveli Külah Atölyesi",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperGrain": true,
+    "calmTech": true,
+    "ageRange": "3-7"
+  },
+  "svgCount": 10,
+  "files": [
+    "svgs/scene_01_sunny_ice_cream_cart.svg",
+    "svgs/scene_02_evening_lantern_sorbet_stand.svg",
+    "svgs/flavor_01_strawberry.svg",
+    "svgs/flavor_02_vanilla.svg",
+    "svgs/flavor_03_pistachio.svg",
+    "svgs/flavor_04_blueberry.svg",
+    "svgs/extra_01_waffle_cone.svg",
+    "svgs/extra_02_flower_cup.svg",
+    "svgs/extra_03_rainbow_sprinkles.svg",
+    "svgs/extra_04_berry_wafer.svg"
+  ]
+}

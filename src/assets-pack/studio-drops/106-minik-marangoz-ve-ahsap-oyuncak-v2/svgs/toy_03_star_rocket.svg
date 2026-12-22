@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Yıldızlı Ahşap Roket">
+    <defs><filter id="p106_toy_star_rocket_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p106_toy_star_rocket_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFF9F0" stroke="#3D322C" stroke-width="4"/>
+      <g transform="translate(120,126) scale(0.84)">
+    
+      <path d="M0,-88 C38,-50 46,6 42,46 L-42,46 C-46,6 -38,-50 0,-88 Z" fill="#F0A6B4" stroke="#3D322C" stroke-width="3.8"/>
+      <path d="M-42,10 L-70,52 L-36,46 Z" fill="#FAD4DC" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M42,10 L70,52 L36,46 Z" fill="#FAD4DC" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+      <circle cx="0" cy="-14" r="21" fill="#FFF8E8" stroke="#3D322C" stroke-width="3.2"/>
+      <polygon points="0,-24 4,-16 12,-16 6,-10 8,-2 0,-7 -8,-2 -6,-10 -12,-16 -4,-16" fill="#F2C85B" stroke="#3D322C" stroke-width="1.8"/>
+    
+    <circle cx="-86" cy="-54" r="6" fill="#F6D574" stroke="#3D322C" stroke-width="2"/>
+         <circle cx="88" cy="-42" r="5" fill="#F6D574" stroke="#3D322C" stroke-width="2"/>
+  </g>
+    </g>
+  </svg>

@@ -5811,4 +5811,912 @@
       <text x="600" y="716" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="24" font-weight="700" fill="#5E9A74">Merakla boya, sevgiyle dinle, elli odal\u0131k masal d\xFCnyas\u0131nda \xF6zg\xFCrce ke\u015Ffet!</text>
       <text x="600" y="756" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="16" font-weight="700" fill="#8C745B">100 Paket \xB7 1.211 Resimli Kitap SVG \xB7 50 Canl\u0131 Oda \xB7 Umi, Pipo, Lulu &amp; Toto</text>
     </g>
-  </svg>`}function playJubileeBellCue(bellIdx=0,soundOn=!0){if(!soundOn||typeof window>"u")return;const AudioCtx=__bdsSes();if(AudioCtx)try{const ctx=new AudioCtx,base=(JUBILEE_MEMORIES_4[bellIdx%JUBILEE_MEMORIES_4.length]||JUBILEE_MEMORIES_4[0]).freq,now=ctx.currentTime;[base,base*1.5,base*2].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=i===0?"triangle":"sine",osc.frequency.setValueAtTime(freq,now+i*.04),gain.gain.setValueAtTime(.001,now+i*.04),gain.gain.linearRampToValueAtTime(i===0?.11:.055,now+i*.04+.02),gain.gain.exponentialRampToValueAtTime(.001,now+i*.04+.55),osc.connect(gain),gain.connect(ctx.destination),osc.start(now+i*.04),osc.stop(now+i*.04+.58)})}catch{}}function playGrandJubileeFanfare(soundOn=!0){if(!soundOn||typeof window>"u")return;const AudioCtx=__bdsSes();if(AudioCtx)try{const ctx=new AudioCtx,now=ctx.currentTime,notes=[523.25,587.33,659.25,783.99,1046.5];notes.forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle";const t=now+i*.1;osc.frequency.setValueAtTime(freq,t),gain.gain.setValueAtTime(.001,t),gain.gain.linearRampToValueAtTime(.1,t+.02),gain.gain.exponentialRampToValueAtTime(.001,t+(i===notes.length-1?.6:.3)),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.65)})}catch{}}function exportAllCenturyJubileeSvgs(){const items=[];for(const s of JUBILEE_SCENES_2)items.push({filename:`scene_${s.id}.svg`,category:"scene",label:s.titleTr,svg:renderJubileeSceneSvg(s.id)});for(const m of CENTURY_MEDALLIONS_4)items.push({filename:`medallion_${m.id}.svg`,category:"century_medallion",label:m.titleTr,svg:renderCenturyMedallionCardSvg(m.id)});for(const mem of JUBILEE_MEMORIES_4)items.push({filename:`memory_bell_${mem.id}.svg`,category:"jubilee_memory_bell",label:mem.titleTr,svg:renderJubileeMemoryBellCardSvg(mem.id)});return items}typeof window<"u"&&(window.BDS_PACK100={JUBILEE_SCENES_2,CENTURY_MEDALLIONS_4,JUBILEE_MEMORIES_4,renderCenturyJubileeStageSvg,renderJubileeSceneSvg,renderCenturyMedallionCardSvg,renderJubileeMemoryBellCardSvg,buildCenturyGoldDiplomaSvg,playJubileeBellCue,playGrandJubileeFanfare,exportAllCenturyJubileeSvgs})})();
+  </svg>`}function playJubileeBellCue(bellIdx=0,soundOn=!0){if(!soundOn||typeof window>"u")return;const AudioCtx=__bdsSes();if(AudioCtx)try{const ctx=new AudioCtx,base=(JUBILEE_MEMORIES_4[bellIdx%JUBILEE_MEMORIES_4.length]||JUBILEE_MEMORIES_4[0]).freq,now=ctx.currentTime;[base,base*1.5,base*2].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=i===0?"triangle":"sine",osc.frequency.setValueAtTime(freq,now+i*.04),gain.gain.setValueAtTime(.001,now+i*.04),gain.gain.linearRampToValueAtTime(i===0?.11:.055,now+i*.04+.02),gain.gain.exponentialRampToValueAtTime(.001,now+i*.04+.55),osc.connect(gain),gain.connect(ctx.destination),osc.start(now+i*.04),osc.stop(now+i*.04+.58)})}catch{}}function playGrandJubileeFanfare(soundOn=!0){if(!soundOn||typeof window>"u")return;const AudioCtx=__bdsSes();if(AudioCtx)try{const ctx=new AudioCtx,now=ctx.currentTime,notes=[523.25,587.33,659.25,783.99,1046.5];notes.forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle";const t=now+i*.1;osc.frequency.setValueAtTime(freq,t),gain.gain.setValueAtTime(.001,t),gain.gain.linearRampToValueAtTime(.1,t+.02),gain.gain.exponentialRampToValueAtTime(.001,t+(i===notes.length-1?.6:.3)),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.65)})}catch{}}function exportAllCenturyJubileeSvgs(){const items=[];for(const s of JUBILEE_SCENES_2)items.push({filename:`scene_${s.id}.svg`,category:"scene",label:s.titleTr,svg:renderJubileeSceneSvg(s.id)});for(const m of CENTURY_MEDALLIONS_4)items.push({filename:`medallion_${m.id}.svg`,category:"century_medallion",label:m.titleTr,svg:renderCenturyMedallionCardSvg(m.id)});for(const mem of JUBILEE_MEMORIES_4)items.push({filename:`memory_bell_${mem.id}.svg`,category:"jubilee_memory_bell",label:mem.titleTr,svg:renderJubileeMemoryBellCardSvg(mem.id)});return items}typeof window<"u"&&(window.BDS_PACK100={JUBILEE_SCENES_2,CENTURY_MEDALLIONS_4,JUBILEE_MEMORIES_4,renderCenturyJubileeStageSvg,renderJubileeSceneSvg,renderCenturyMedallionCardSvg,renderJubileeMemoryBellCardSvg,buildCenturyGoldDiplomaSvg,playJubileeBellCue,playGrandJubileeFanfare,exportAllCenturyJubileeSvgs})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}function escapeXml(str){return String(str||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;")}const SWING_SCENES_2=[{id:"sunny_oak_treehouse",titleTr:"G\xFCne\u015Fli Me\u015Fe A\u011Fa\xE7 Evi Sal\u0131nca\u011F\u0131",titleEn:"Sunny Oak Treehouse Swing",subtitleTr:"Sal\u0131nca\u011F\u0131n\u0131 se\xE7, r\xFCzg\xE2rla y\xFCksel ve y\xFCksek dallardaki dostlara el salla!"},{id:"golden_leaf_afternoon",titleTr:"Alt\u0131n Yaprakl\u0131 \u0130kindi Sal\u0131nca\u011F\u0131",titleEn:"Golden Leaf Afternoon Swing",subtitleTr:"S\u0131cak ikindi g\xFCne\u015Finde yapraklar\u0131n aras\u0131ndan bah\xE7eye ku\u015F bak\u0131\u015F\u0131 bak!"}],SWING_STYLES_4=[{id:"wood_rope",nameTr:"Ah\u015Fap \u0130p Sal\u0131ncak",nameEn:"Wooden Rope Swing",color:"#C98A5B",accent:"#E6B64E",lineTr:"Ah\u015Fap sal\u0131ncakla me\u015Fe dallar\u0131n\u0131n alt\u0131nda s\xFCz\xFClmek ne kadar keyifli!",lineEn:"Gliding under the oak branches on the wooden rope swing feels wonderful!"},{id:"daisy_wicker",nameTr:"Papatyal\u0131 Has\u0131r Koltuk",nameEn:"Daisy Wicker Seat",color:"#E9CFA0",accent:"#5E9A74",lineTr:"Papatyal\u0131 has\u0131r koltuk yumu\u015Fac\u0131k esintiyle ku\u015Flara kadar \xE7\u0131k\u0131yor!",lineEn:"The daisy wicker seat rises on a gentle breeze right up to the birds!"},{id:"rainbow_hammock",nameTr:"G\xF6kku\u015Fa\u011F\u0131 Hamak",nameEn:"Rainbow Hammock",color:"#D96B52",accent:"#6FA6CE",lineTr:"Renkli g\xF6kku\u015Fa\u011F\u0131 hamak yapraklar\u0131n aras\u0131nda usulca sallan\u0131yor!",lineEn:"The pastel rainbow hammock sways gently among the green leaves!"},{id:"star_tire",nameTr:"Y\u0131ld\u0131zl\u0131 Tekerlek",nameEn:"Starry Garden Swing",color:"#6B86B8",accent:"#F2C85B",lineTr:"Y\u0131ld\u0131zl\u0131 bah\xE7e sal\u0131nca\u011F\u0131yla bulutlara do\u011Fru ne\u015Feyle y\xFCkseliyoruz!",lineEn:"Up toward the cotton clouds we soar on the starry garden swing!"}],TREE_SIGHTS_4=[{id:"squirrel_nest",nameTr:"Sincap Yuvas\u0131",nameEn:"Squirrel Nest",color:"#C87E4F",noteTr:"Pofuduk kuyruklu sincap sana f\u0131nd\u0131k sall\u0131yor!",noteEn:"A fluffy little squirrel waves a hazelnut at you!"},{id:"kite_cloud",nameTr:"U\xE7urtma Bulutu",nameEn:"Kite Cloud",color:"#73AECF",noteTr:"Pamuk bulutlar\u0131n yan\u0131nda reng\xE2renk bir u\xE7urtma s\xFCz\xFCl\xFCyor!",noteEn:"A colorful kite drifts right beside the fluffy clouds!"},{id:"robin_branch",nameTr:"K\u0131z\u0131lgerdan Dal\u0131",nameEn:"Robin Branch",color:"#D96B52",noteTr:"Minik k\u0131z\u0131lgerdan y\xFCksek daldan ne\u015Feli bir \u015Fark\u0131 s\xF6yl\xFCyor!",noteEn:"A tiny robin sings a cheerful melody from the high branch!"},{id:"apple_basket",nameTr:"Elma Sepeti",nameEn:"Apple Basket",color:"#5E9A74",noteTr:"A\u011Fa\xE7 evinin sepetinde mis kokulu k\u0131rm\u0131z\u0131 elmalar var!",noteEn:"Sweet red apples wait inside the cozy treehouse basket!"}],SWING_HEIGHTS_3=[{level:1,nameTr:"Yumu\u015Fak Esinti",nameEn:"Gentle Breeze",angle:-8,liftY:0},{level:2,nameTr:"Yapraklara Kadar",nameEn:"Up to the Leaves",angle:-20,liftY:-26},{level:3,nameTr:"Bulutlara Do\u011Fru",nameEn:"Toward the Clouds",angle:-32,liftY:-54}];function drawSwingSeat(styleId,cx,cy,scale=1){const st=SWING_STYLES_4.find(x=>x.id===styleId)||SWING_STYLES_4[0];return styleId==="daisy_wicker"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <path d="M-46,-26 C-46,32 46,32 46,-26 Z" fill="${st.color}" stroke="${INK}" stroke-width="3.6" stroke-linejoin="round"/>
+      <line x1="-26" y1="-24" x2="-18" y2="16" stroke="${INK}" stroke-width="2.2"/>
+      <line x1="0" y1="-24" x2="0" y2="20" stroke="${INK}" stroke-width="2.2"/>
+      <line x1="26" y1="-24" x2="18" y2="16" stroke="${INK}" stroke-width="2.2"/>
+      <circle cx="-32" cy="-22" r="9" fill="#FFFDF7" stroke="${INK}" stroke-width="2"/>
+      <circle cx="-32" cy="-22" r="4" fill="#F2C85B"/>
+      <circle cx="32" cy="-22" r="9" fill="#FFFDF7" stroke="${INK}" stroke-width="2"/>
+      <circle cx="32" cy="-22" r="4" fill="#F2C85B"/>
+    </g>`:styleId==="rainbow_hammock"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <path d="M-58,-18 Q0,44 58,-18 L48,8 Q0,48 -48,8 Z" fill="#D96B52" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M-48,-8 Q0,34 48,-8" fill="none" stroke="#F2C85B" stroke-width="9" stroke-linecap="round"/>
+      <path d="M-40,2 Q0,36 40,2" fill="none" stroke="#6FA6CE" stroke-width="8" stroke-linecap="round"/>
+    </g>`:styleId==="star_tire"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <circle cx="0" cy="0" r="38" fill="${st.color}" stroke="${INK}" stroke-width="3.8"/>
+      <circle cx="0" cy="0" r="18" fill="#FAF4E8" stroke="${INK}" stroke-width="3"/>
+      <polygon points="0,-32 4,-24 12,-24 6,-19 8,-11 0,-16 -8,-11 -6,-19 -12,-24 -4,-24" fill="${st.accent}" stroke="${INK}" stroke-width="1.6"/>
+    </g>`:`<g transform="translate(${cx},${cy}) scale(${scale})">
+    <rect x="-52" y="-12" width="104" height="24" rx="10" fill="${st.color}" stroke="${INK}" stroke-width="3.6"/>
+    <circle cx="-36" cy="0" r="5" fill="${st.accent}" stroke="${INK}" stroke-width="2"/>
+    <circle cx="36" cy="0" r="5" fill="${st.accent}" stroke="${INK}" stroke-width="2"/>
+  </g>`}function drawTreeSight(sightId,cx,cy,scale=1){return sightId==="kite_cloud"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <circle cx="-26" cy="14" r="24" fill="#FFFDF8" stroke="${INK}" stroke-width="3"/>
+      <circle cx="8" cy="4" r="30" fill="#FFFDF8" stroke="${INK}" stroke-width="3"/>
+      <circle cx="36" cy="16" r="22" fill="#FFFDF8" stroke="${INK}" stroke-width="3"/>
+      <polygon points="10,-52 34,-26 10,0 -14,-26" fill="#E07A5F" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M10,0 Q26,24 44,32" fill="none" stroke="${INK}" stroke-width="2.6"/>
+    </g>`:sightId==="robin_branch"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <path d="M-56,28 Q0,18 58,24" fill="none" stroke="#8C5D3C" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="0" cy="0" rx="28" ry="22" fill="#7D6252" stroke="${INK}" stroke-width="3.2"/>
+      <ellipse cx="8" cy="6" rx="16" ry="14" fill="#D96B52"/>
+      <circle cx="14" cy="-6" r="3.4" fill="${INK}"/>
+      <polygon points="26,-4 38,0 26,4" fill="#E6B64E" stroke="${INK}" stroke-width="2"/>
+    </g>`:sightId==="apple_basket"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <circle cx="-18" cy="-14" r="16" fill="#D96B52" stroke="${INK}" stroke-width="2.8"/>
+      <circle cx="16" cy="-14" r="16" fill="#E07A5F" stroke="${INK}" stroke-width="2.8"/>
+      <circle cx="0" cy="-24" r="16" fill="#D96B52" stroke="${INK}" stroke-width="2.8"/>
+      <path d="M-40,-8 L40,-8 L30,36 L-30,36 Z" fill="#D9A76A" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M-32,-8 A32,32 0 0,1 32,-8" fill="none" stroke="${INK}" stroke-width="3.4"/>
+    </g>`:`<g transform="translate(${cx},${cy}) scale(${scale})">
+    <ellipse cx="0" cy="24" rx="44" ry="18" fill="#B68352" stroke="${INK}" stroke-width="3.2"/>
+    <circle cx="-6" cy="-4" r="20" fill="#C87E4F" stroke="${INK}" stroke-width="3.2"/>
+    <path d="M-24,14 C-48,-8 -40,-38 -18,-26" fill="#C87E4F" stroke="${INK}" stroke-width="3.2"/>
+    <circle cx="2" cy="-8" r="3.2" fill="${INK}"/>
+    <circle cx="18" cy="6" r="9" fill="#9E6A45" stroke="${INK}" stroke-width="2.4"/>
+  </g>`}function renderTreehouseSwingStageSvg(opts={}){const style=SWING_STYLES_4.find(s=>s.id===opts.styleId)||SWING_STYLES_4[0],height=SWING_HEIGHTS_3.find(h=>h.level===opts.heightLevel)||SWING_HEIGHTS_3[0],sight=TREE_SIGHTS_4.find(s=>s.id===opts.sightId)||TREE_SIGHTS_4[0],pushedCount=typeof opts.pushedCount=="number"?opts.pushedCount:0,afternoon=!!opts.afternoon,skyFill=afternoon?"#FBEAD1":"#DDF0FA",sunColor=afternoon?"#F2B85B":"#F8DA70";return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="A\u011Fa\xE7 Evi Sal\u0131nca\u011F\u0131 Sahnesi">
+    <defs>${paperFilterDef("p101_stage_paper")}</defs>
+    <g filter="url(#p101_stage_paper)">
+      <rect width="1280" height="720" fill="${skyFill}"/>
+      <circle cx="1070" cy="126" r="64" fill="${sunColor}" stroke="${INK}" stroke-width="3.6"/>
+
+      <!-- Soft Rolling Garden Hills -->
+      <path d="M0,560 Q320,490 640,545 T1280,520 L1280,720 L0,720 Z" fill="#A9CB9E" stroke="${INK}" stroke-width="3.8"/>
+      <path d="M0,620 Q420,575 840,620 T1280,600 L1280,720 L0,720 Z" fill="#8BB883" stroke="${INK}" stroke-width="3.4"/>
+
+      <!-- Great Oak Trunk & High Branch -->
+      <path d="M125,720 L155,210 L275,210 L310,720 Z" fill="#9E6A45" stroke="${INK}" stroke-width="4.2"/>
+      <path d="M235,235 Q540,170 860,215 L855,255 Q540,215 245,280 Z" fill="#9E6A45" stroke="${INK}" stroke-width="4.2" stroke-linejoin="round"/>
+
+      <!-- Cozy Wooden Treehouse -->
+      <g transform="translate(215,180)">
+        <rect x="-86" y="-42" width="172" height="114" rx="14" fill="#C98A5B" stroke="${INK}" stroke-width="4"/>
+        <polygon points="-108,-38 0,-116 108,-38" fill="#D96B52" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="0" cy="12" r="28" fill="#FCE283" stroke="${INK}" stroke-width="3.4"/>
+        <line x1="-28" y1="12" x2="28" y2="12" stroke="${INK}" stroke-width="2.6"/>
+        <line x1="0" y1="-16" x2="0" y2="40" stroke="${INK}" stroke-width="2.6"/>
+      </g>
+
+      <!-- Leafy Oak Canopy -->
+      <circle cx="155" cy="95" r="88" fill="#6D9F71" stroke="${INK}" stroke-width="3.8"/>
+      <circle cx="325" cy="84" r="96" fill="#5E9A74" stroke="${INK}" stroke-width="3.8"/>
+      <circle cx="495" cy="98" r="84" fill="#7AB083" stroke="${INK}" stroke-width="3.8"/>
+      <circle cx="670" cy="112" r="78" fill="#6D9F71" stroke="${INK}" stroke-width="3.8"/>
+
+      <!-- Pivoting Swing Assembly with Umi -->
+      <g transform="rotate(${height.angle} 615 228)">
+        <line x1="572" y1="228" x2="572" y2="${478+height.liftY}" stroke="${INK}" stroke-width="4.4" stroke-linecap="round"/>
+        <line x1="658" y1="228" x2="658" y2="${478+height.liftY}" stroke="${INK}" stroke-width="4.4" stroke-linecap="round"/>
+
+        <!-- Smiling Umi Riding the Swing -->
+        <g transform="translate(615,${425+height.liftY})">
+          <circle cx="-22" cy="-32" r="12" fill="#C98A5B" stroke="${INK}" stroke-width="3"/>
+          <circle cx="22" cy="-32" r="12" fill="#C98A5B" stroke="${INK}" stroke-width="3"/>
+          <ellipse cx="0" cy="24" rx="28" ry="30" fill="#C98A5B" stroke="${INK}" stroke-width="3.2"/>
+          <circle cx="0" cy="-12" r="28" fill="#C98A5B" stroke="${INK}" stroke-width="3.2"/>
+          <ellipse cx="0" cy="-5" rx="13" ry="10" fill="#F6E5CB"/>
+          <circle cx="-9" cy="-16" r="3.4" fill="${INK}"/>
+          <circle cx="9" cy="-16" r="3.4" fill="${INK}"/>
+          <circle cx="0" cy="-8" r="3.8" fill="${INK}"/>
+          <path d="M-7,0 Q0,7 7,0" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M-24,14 L-42,6" stroke="#C98A5B" stroke-width="11" stroke-linecap="round"/>
+          <path d="M24,14 L42,6" stroke="#C98A5B" stroke-width="11" stroke-linecap="round"/>
+        </g>
+
+        ${drawSwingSeat(style.id,615,480+height.liftY,1.08)}
+      </g>
+
+      <!-- Treetop Nature Sight Card Floating on Right -->
+      <g transform="translate(960,315)">
+        <circle cx="0" cy="0" r="112" fill="#FFFDF8" stroke="${INK}" stroke-width="4"/>
+        ${drawTreeSight(sight.id,0,-6,1.15)}
+        <rect x="-108" y="88" width="216" height="44" rx="14" fill="#FAF2E0" stroke="${INK}" stroke-width="3"/>
+        <text x="0" y="116" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="18" font-weight="700" fill="${INK}">${escapeXml(sight.nameTr)}</text>
+      </g>
+
+      <!-- Info Plaque -->
+      <g transform="translate(46,590)">
+        <rect x="0" y="0" width="380" height="86" rx="20" fill="#FFFDF8" stroke="${INK}" stroke-width="3.4"/>
+        <text x="24" y="36" font-family="'Fredoka','Nunito',sans-serif" font-size="20" font-weight="700" fill="${INK}">${escapeXml(style.nameTr)}</text>
+        <text x="24" y="64" font-family="'Nunito',sans-serif" font-size="15" font-weight="700" fill="#6A5B50">${escapeXml(height.nameTr)} \xB7 Sallama ${pushedCount}</text>
+      </g>
+    </g>
+  </svg>`}function renderSwingSceneSvg(sceneId){return renderTreehouseSwingStageSvg(sceneId==="golden_leaf_afternoon"?{styleId:"rainbow_hammock",heightLevel:3,sightId:"kite_cloud",pushedCount:3,afternoon:!0}:{styleId:"wood_rope",heightLevel:2,sightId:"squirrel_nest",pushedCount:1,afternoon:!1})}function renderSwingStyleCardSvg(styleId){const st=SWING_STYLES_4.find(x=>x.id===styleId)||SWING_STYLES_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="${escapeXml(st.nameTr)}">
+    <defs>${paperFilterDef(`p101_st_${st.id}_paper`)}</defs>
+    <g filter="url(#p101_st_${st.id}_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="#FAF4E8" stroke="${INK}" stroke-width="3.6"/>
+      <line x1="74" y1="22" x2="74" y2="124" stroke="${INK}" stroke-width="3.6"/>
+      <line x1="146" y1="22" x2="146" y2="124" stroke="${INK}" stroke-width="3.6"/>
+      ${drawSwingSeat(st.id,110,132,1.15)}
+    </g>
+  </svg>`}function renderTreeSightCardSvg(sightId){const sg=TREE_SIGHTS_4.find(x=>x.id===sightId)||TREE_SIGHTS_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="${escapeXml(sg.nameTr)}">
+    <defs>${paperFilterDef(`p101_sg_${sg.id}_paper`)}</defs>
+    <g filter="url(#p101_sg_${sg.id}_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="#E9F3EC" stroke="${INK}" stroke-width="3.6"/>
+      ${drawTreeSight(sg.id,110,112,1.2)}
+    </g>
+  </svg>`}function playSwingBreezeCue(heightLevel=1,soundOn=!0){if(!soundOn||typeof window>"u")return;const AudioCtx=__bdsSes();if(AudioCtx)try{const ctx=new AudioCtx,base=heightLevel===3?587.33:heightLevel===2?523.25:440;[base,base*1.25,base*1.5].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";const t=ctx.currentTime+i*.09;osc.frequency.setValueAtTime(freq,t),gain.gain.setValueAtTime(.001,t),gain.gain.linearRampToValueAtTime(.08,t+.02),gain.gain.exponentialRampToValueAtTime(.001,t+.35),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.38)})}catch{}}function exportAllTreehouseSwingSvgs(){const items=[];for(const s of SWING_SCENES_2)items.push({filename:`scene_${s.id}.svg`,category:"scene",label:s.titleTr,svg:renderSwingSceneSvg(s.id)});for(const st of SWING_STYLES_4)items.push({filename:`swing_${st.id}.svg`,category:"swing_style",label:st.nameTr,svg:renderSwingStyleCardSvg(st.id)});for(const sg of TREE_SIGHTS_4)items.push({filename:`sight_${sg.id}.svg`,category:"treetop_sight",label:sg.nameTr,svg:renderTreeSightCardSvg(sg.id)});return items}typeof window<"u"&&(window.BDS_PACK101={SWING_SCENES_2,SWING_STYLES_4,TREE_SIGHTS_4,SWING_HEIGHTS_3,renderTreehouseSwingStageSvg,renderSwingSceneSvg,renderSwingStyleCardSvg,renderTreeSightCardSvg,playSwingBreezeCue,exportAllTreehouseSwingSvgs})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}function escapeXml(str){return String(str||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;")}const BUBBLE_SCENES_2=[{id:"daisy_bubble_lawn",titleTr:"G\xFCne\u015Fli Papatya Baloncuk Bah\xE7esi",titleEn:"Sunny Daisy Bubble Garden",subtitleTr:"Baloncuk \xE7ubu\u011Funu se\xE7, \xFCfle ve g\xF6ky\xFCz\xFCnde s\xFCz\xFClen baloncuklar\u0131 p\u0131t diye patlat!"},{id:"pastel_twilight_bubbles",titleTr:"Pastel Ak\u015Fam\xFCst\xFC Baloncuk \xC7ay\u0131r\u0131",titleEn:"Pastel Twilight Bubble Lawn",subtitleTr:"G\xF6kku\u015Fa\u011F\u0131 par\u0131lt\u0131l\u0131 sabun baloncuklar\u0131 bah\xE7ede sessizce dans ediyor!"}],BUBBLE_WANDS_4=[{id:"star_wand",nameTr:"Y\u0131ld\u0131z \xC7ubu\u011Fu",nameEn:"Star Wand",handleColor:"#E6B64E",lineTr:"Y\u0131ld\u0131z \xE7ubu\u011Fundan g\xF6ky\xFCz\xFCne par\u0131ldayan baloncuklar u\xE7uyor!",lineEn:"Sparkling soap bubbles float into the sky from the star wand!"},{id:"heart_wand",nameTr:"Kalp \xC7ubu\u011Fu",nameEn:"Heart Wand",handleColor:"#DC847C",lineTr:"Sevgi dolu kalp \xE7ubu\u011Fu s\u0131cac\u0131k pembe baloncuklar \xFCfl\xFCyor!",lineEn:"The sweet heart wand blows gentle rosy bubbles across the lawn!"},{id:"flower_wand",nameTr:"\xC7i\xE7ek \xC7ubu\u011Fu",nameEn:"Flower Wand",handleColor:"#79AD83",lineTr:"Papatya \xE7i\xE7ek \xE7ubu\u011Fundan bahar kokulu baloncuklar y\xFCkseliyor!",lineEn:"Spring bubbles drift upward from the daisy flower wand!"},{id:"giant_hoop",nameTr:"Dev Halka",nameEn:"Giant Hoop",handleColor:"#5E9EB8",lineTr:"Dev halkadan kocaman, reng\xE2renk g\xF6kku\u015Fa\u011F\u0131 baloncuklar\u0131 \xE7\u0131kt\u0131!",lineEn:"Huge rainbow bubbles float gently out of the giant hoop!"}],BUBBLE_TINTS_4=[{id:"pearl_rainbow",nameTr:"\u0130nci G\xF6kku\u015Fa\u011F\u0131",nameEn:"Pearl Rainbow",fill:"#DDF1FA",rim:"#F2B8B5"},{id:"lavender_mist",nameTr:"Lavanta Esintisi",nameEn:"Lavender Mist",fill:"#EAE2F8",rim:"#A58CD4"},{id:"lemon_glow",nameTr:"Limon I\u015F\u0131lt\u0131s\u0131",nameEn:"Lemon Glow",fill:"#FDF6CC",rim:"#EAB84A"},{id:"coral_shimmer",nameTr:"Mercan P\u0131r\u0131lt\u0131s\u0131",nameEn:"Coral Shimmer",fill:"#FCE7E2",rim:"#DC847C"}];function drawWand(wandId,cx,cy,scale=1){const w=BUBBLE_WANDS_4.find(x=>x.id===wandId)||BUBBLE_WANDS_4[0];let head=`<circle cx="0" cy="-26" r="34" fill="none" stroke="${w.handleColor}" stroke-width="11"/>
+              <circle cx="0" cy="-26" r="34" fill="none" stroke="${INK}" stroke-width="3.2"/>`;return wandId==="star_wand"?head=`<polygon points="0,-64 11,-38 38,-36 17,-18 24,8 0,-7 -24,8 -17,-18 -38,-36 -11,-38" fill="#FFFDF8" stroke="${w.handleColor}" stroke-width="8" stroke-linejoin="round"/>
+            <polygon points="0,-64 11,-38 38,-36 17,-18 24,8 0,-7 -24,8 -17,-18 -38,-36 -11,-38" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`:wandId==="heart_wand"?head=`<path d="M0,4 C-44,-22 -44,-60 -16,-60 C-4,-60 0,-46 0,-46 C0,-46 4,-60 16,-60 C44,-60 44,-22 0,4 Z" fill="#FFFDF8" stroke="${w.handleColor}" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M0,4 C-44,-22 -44,-60 -16,-60 C-4,-60 0,-46 0,-46 C0,-46 4,-60 16,-60 C44,-60 44,-22 0,4 Z" fill="none" stroke="${INK}" stroke-width="2.6"/>`:wandId==="flower_wand"&&(head=`<circle cx="0" cy="-54" r="14" fill="#FFFDF8" stroke="${INK}" stroke-width="2.8"/>
+            <circle cx="24" cy="-34" r="14" fill="#FFFDF8" stroke="${INK}" stroke-width="2.8"/>
+            <circle cx="16" cy="-8" r="14" fill="#FFFDF8" stroke="${INK}" stroke-width="2.8"/>
+            <circle cx="-16" cy="-8" r="14" fill="#FFFDF8" stroke="${INK}" stroke-width="2.8"/>
+            <circle cx="-24" cy="-34" r="14" fill="#FFFDF8" stroke="${INK}" stroke-width="2.8"/>
+            <circle cx="0" cy="-28" r="16" fill="${w.handleColor}" stroke="${INK}" stroke-width="2.8"/>`),`<g transform="translate(${cx},${cy}) scale(${scale})">
+    <rect x="-7" y="4" width="14" height="68" rx="7" fill="${w.handleColor}" stroke="${INK}" stroke-width="3.2"/>
+    ${head}
+  </g>`}function drawBubbleCluster(tintId,wandId,bubbleTick=0,popped=!1){const tint=BUBBLE_TINTS_4.find(t=>t.id===tintId)||BUBBLE_TINTS_4[0];return[[435,310,44],[545,225,62],[685,265,52],[790,175,74],[930,240,56],[1045,165,48],[615,130,40],[875,350,38]].map(([x,y,r],i)=>{const dx=((i+bubbleTick)%3-1)*14,dy=((i*2+bubbleTick)%3-1)*12,bx=x+dx,by=y+dy,br=wandId==="giant_hoop"?r*1.15:r;return popped&&i%2===0?`<g transform="translate(${bx},${by})">
+          <circle cx="0" cy="0" r="${(br*.65).toFixed(1)}" fill="none" stroke="${tint.rim}" stroke-width="3" stroke-dasharray="7 7"/>
+          <circle cx="-16" cy="-14" r="5" fill="#FFFFFF" stroke="${INK}" stroke-width="1.4"/>
+          <circle cx="18" cy="10" r="4" fill="#FFFFFF" stroke="${INK}" stroke-width="1.4"/>
+        </g>`:`<g transform="translate(${bx},${by})">
+        <circle cx="0" cy="0" r="${br.toFixed(1)}" fill="${tint.fill}" fill-opacity="0.72" stroke="${INK}" stroke-width="2.8"/>
+        <circle cx="0" cy="0" r="${(br-5).toFixed(1)}" fill="none" stroke="${tint.rim}" stroke-width="3.2" opacity="0.8"/>
+        <path d="M${(-br*.52).toFixed(1)},${(-br*.2).toFixed(1)} A${(br*.56).toFixed(1)},${(br*.56).toFixed(1)} 0 0,1 ${(-br*.1).toFixed(1)},${(-br*.56).toFixed(1)}" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+      </g>`}).join("")}function renderBubbleGardenStageSvg(opts={}){const wand=BUBBLE_WANDS_4.find(w=>w.id===opts.wandId)||BUBBLE_WANDS_4[0],tint=BUBBLE_TINTS_4.find(t=>t.id===opts.tintId)||BUBBLE_TINTS_4[0],bubbleTick=typeof opts.bubbleTick=="number"?opts.bubbleTick:0,popped=!!opts.popped,blownCount=typeof opts.blownCount=="number"?opts.blownCount:0,twilight=!!opts.twilight;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Sabun Baloncu\u011Fu Bah\xE7esi Sahnesi">
+    <defs>${paperFilterDef("p102_stage_paper")}</defs>
+    <g filter="url(#p102_stage_paper)">
+      <rect width="1280" height="720" fill="${twilight?"#F5E4EC":"#E3F3FB"}"/>
+
+      <!-- Soft Garden Meadow & Daisies -->
+      <path d="M0,520 Q340,468 680,515 T1280,492 L1280,720 L0,720 Z" fill="#A3C997" stroke="${INK}" stroke-width="3.8"/>
+      <path d="M0,600 Q440,560 880,605 T1280,588 L1280,720 L0,720 Z" fill="#89B67F" stroke="${INK}" stroke-width="3.4"/>
+
+      <!-- Meadow Daisies -->
+      <g transform="translate(860,605)">
+        <circle cx="0" cy="0" r="14" fill="#FFFDF8" stroke="${INK}" stroke-width="2.4"/>
+        <circle cx="0" cy="0" r="6" fill="#F2C85B"/>
+      </g>
+      <g transform="translate(1030,575)">
+        <circle cx="0" cy="0" r="16" fill="#FFFDF8" stroke="${INK}" stroke-width="2.4"/>
+        <circle cx="0" cy="0" r="7" fill="#F2C85B"/>
+      </g>
+      <g transform="translate(1150,625)">
+        <circle cx="0" cy="0" r="13" fill="#FFFDF8" stroke="${INK}" stroke-width="2.4"/>
+        <circle cx="0" cy="0" r="5.5" fill="#F2C85B"/>
+      </g>
+
+      <!-- Umi Blowing Bubbles on Left -->
+      <g transform="translate(215,495)">
+        <circle cx="-26" cy="-58" r="14" fill="#C98A5B" stroke="${INK}" stroke-width="3.2"/>
+        <circle cx="26" cy="-58" r="14" fill="#C98A5B" stroke="${INK}" stroke-width="3.2"/>
+        <ellipse cx="0" cy="24" rx="42" ry="48" fill="#C98A5B" stroke="${INK}" stroke-width="3.6"/>
+        <ellipse cx="0" cy="30" rx="26" ry="30" fill="#F6E5CB"/>
+        <circle cx="0" cy="-28" r="36" fill="#C98A5B" stroke="${INK}" stroke-width="3.6"/>
+        <ellipse cx="0" cy="-18" rx="16" ry="12" fill="#F6E5CB"/>
+        <circle cx="-11" cy="-34" r="3.8" fill="${INK}"/>
+        <circle cx="11" cy="-34" r="3.8" fill="${INK}"/>
+        <circle cx="0" cy="-22" r="4.5" fill="${INK}"/>
+        <circle cx="8" cy="-12" r="4.5" fill="#DC847C" stroke="${INK}" stroke-width="2"/>
+        <!-- Bubble Jar Beside Umi -->
+        <rect x="-112" y="12" width="54" height="62" rx="14" fill="#5E9EB8" stroke="${INK}" stroke-width="3.2"/>
+        <rect x="-104" y="28" width="38" height="24" rx="8" fill="#FFFDF8" stroke="${INK}" stroke-width="2"/>
+      </g>
+
+      <!-- Active Bubble Wand Held by Umi -->
+      ${drawWand(wand.id,330,445,1.05)}
+
+      <!-- Floating Iridescent Soap Bubbles -->
+      ${drawBubbleCluster(tint.id,wand.id,bubbleTick,popped)}
+
+      <!-- Info Plaque -->
+      <g transform="translate(46,44)">
+        <rect x="0" y="0" width="356" height="86" rx="20" fill="#FFFDF8" stroke="${INK}" stroke-width="3.4"/>
+        <text x="24" y="36" font-family="'Fredoka','Nunito',sans-serif" font-size="20" font-weight="700" fill="${INK}">${escapeXml(wand.nameTr)}</text>
+        <text x="24" y="64" font-family="'Nunito',sans-serif" font-size="15" font-weight="700" fill="#6A5B50">${escapeXml(tint.nameTr)} \xB7 \xDCfleme ${blownCount}</text>
+      </g>
+    </g>
+  </svg>`}function renderBubbleSceneSvg(sceneId){return renderBubbleGardenStageSvg(sceneId==="pastel_twilight_bubbles"?{wandId:"giant_hoop",tintId:"lavender_mist",bubbleTick:2,popped:!1,blownCount:4,twilight:!0}:{wandId:"star_wand",tintId:"pearl_rainbow",bubbleTick:1,popped:!1,blownCount:2,twilight:!1})}function renderBubbleWandCardSvg(wandId){const w=BUBBLE_WANDS_4.find(x=>x.id===wandId)||BUBBLE_WANDS_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="${escapeXml(w.nameTr)}">
+    <defs>${paperFilterDef(`p102_w_${w.id}_paper`)}</defs>
+    <g filter="url(#p102_w_${w.id}_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="#FAF4E8" stroke="${INK}" stroke-width="3.6"/>
+      ${drawWand(w.id,110,126,1.15)}
+    </g>
+  </svg>`}function renderBubbleTintCardSvg(tintId){const t=BUBBLE_TINTS_4.find(x=>x.id===tintId)||BUBBLE_TINTS_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="${escapeXml(t.nameTr)}">
+    <defs>${paperFilterDef(`p102_t_${t.id}_paper`)}</defs>
+    <g filter="url(#p102_t_${t.id}_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="#FAF4E8" stroke="${INK}" stroke-width="3.6"/>
+      <circle cx="96" cy="116" r="56" fill="${t.fill}" stroke="${INK}" stroke-width="3.4"/>
+      <circle cx="96" cy="116" r="48" fill="none" stroke="${t.rim}" stroke-width="4.5"/>
+      <circle cx="154" cy="70" r="24" fill="${t.fill}" stroke="${INK}" stroke-width="3"/>
+      <path d="M68,94 A38,38 0 0,1 96,74" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </svg>`}function playBubblePopCue(isPop=!1,soundOn=!0){if(!soundOn||typeof window>"u")return;const AudioCtx=__bdsSes();if(AudioCtx)try{const ctx=new AudioCtx,now=ctx.currentTime;(isPop?[680,920]:[440,554.37,659.25,880]).forEach((f,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";const t=now+i*.065;osc.frequency.setValueAtTime(f,t),isPop&&osc.frequency.exponentialRampToValueAtTime(f*1.35,t+.08),gain.gain.setValueAtTime(.001,t),gain.gain.linearRampToValueAtTime(.08,t+.015),gain.gain.exponentialRampToValueAtTime(.001,t+.2),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.22)})}catch{}}function exportAllBubbleGardenSvgs(){const items=[];for(const s of BUBBLE_SCENES_2)items.push({filename:`scene_${s.id}.svg`,category:"scene",label:s.titleTr,svg:renderBubbleSceneSvg(s.id)});for(const w of BUBBLE_WANDS_4)items.push({filename:`wand_${w.id}.svg`,category:"bubble_wand",label:w.nameTr,svg:renderBubbleWandCardSvg(w.id)});for(const t of BUBBLE_TINTS_4)items.push({filename:`tint_${t.id}.svg`,category:"bubble_tint",label:t.nameTr,svg:renderBubbleTintCardSvg(t.id)});return items}typeof window<"u"&&(window.BDS_PACK102={BUBBLE_SCENES_2,BUBBLE_WANDS_4,BUBBLE_TINTS_4,renderBubbleGardenStageSvg,renderBubbleSceneSvg,renderBubbleWandCardSvg,renderBubbleTintCardSvg,playBubblePopCue,exportAllBubbleGardenSvgs})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}function escapeXml(str){return String(str||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;")}const STAR_TRAIN_SCENES_2=[{id:"starlight_cloud_viaduct",titleTr:"Y\u0131ld\u0131zl\u0131 Bulut Viyad\xFC\u011F\xFC Treni",titleEn:"Starlight Cloud Viaduct Train",subtitleTr:"Masal vagonunu se\xE7, sakin gece duraklar\u0131n\u0131 gez ve Y\u0131ld\u0131z Treni biletini indir!"},{id:"moonlit_dream_station",titleTr:"Ay I\u015F\u0131kl\u0131 Tatl\u0131 R\xFCyalar \u0130stasyonu",titleEn:"Moonlit Sweet Dreams Station",subtitleTr:"S\u0131cak fenerler e\u015Fli\u011Finde tatl\u0131 r\xFCyalara do\u011Fru huzurlu bir yolculuk ba\u015Flas\u0131n."}],TRAIN_CARS_4=[{id:"cozy_sleeper",nameTr:"Yatakl\u0131 Uyku Vagonu",nameEn:"Cozy Sleeper Car",bodyColor:"#5B749E",roofColor:"#D9A234",lineTr:"Yumu\u015Fac\u0131k yorganl\u0131 uyku vagonunda y\u0131ld\u0131zlar bize iyi geceler f\u0131s\u0131ld\u0131yor.",lineEn:"Inside the cozy sleeper car, soft stars whisper sweet dreams to us."},{id:"milk_book_car",nameTr:"S\u0131cak S\xFCt & Kitap Vagonu",nameEn:"Warm Milk & Story Car",bodyColor:"#C97A57",roofColor:"#E6B64E",lineTr:"Il\u0131k s\xFCt\xFCm\xFCz ve resimli masal kitab\u0131m\u0131zla huzurlu vagon yolculu\u011Fu ba\u015Fl\u0131yor.",lineEn:"With warm milk and a picture book, our gentle train ride glides along."},{id:"star_dome_car",nameTr:"Cam Tavanl\u0131 Y\u0131ld\u0131z Vagonu",nameEn:"Stargazer Dome Car",bodyColor:"#5E8A78",roofColor:"#A9CBE0",lineTr:"Cam tavan\u0131n \xFCst\xFCnden s\xFCz\xFClen par\u0131lt\u0131l\u0131 tak\u0131my\u0131ld\u0131zlar\u0131n\u0131 izliyoruz!",lineEn:"Through the glass dome roof, we watch twinkling constellations drift by!"},{id:"lullaby_music_car",nameTr:"M\xFCzikli Ninni Vagonu",nameEn:"Lullaby Music Car",bodyColor:"#8A73A6",roofColor:"#F2C85B",lineTr:"Ninni vagonundan y\xFCkselen sakin zil notalar\u0131 bulutlara yay\u0131l\u0131yor.",lineEn:"Gentle lullaby chime notes float out from the music car into the clouds."}],NIGHT_STOPS_4=[{id:"crescent_hill",nameTr:"Hilal Tepesi",nameEn:"Crescent Hill",freq:440,lantern:"#F8D86A"},{id:"lantern_bridge",nameTr:"Fener K\xF6pr\xFCs\xFC",nameEn:"Lantern Bridge",freq:493.88,lantern:"#F2B86B"},{id:"cloud_pillow_valley",nameTr:"Bulut Yast\u0131k Vadisi",nameEn:"Cloud Pillow Valley",freq:523.25,lantern:"#DCEAF7"},{id:"sweet_dreams_station",nameTr:"Tatl\u0131 R\xFCyalar \u0130stasyonu",nameEn:"Sweet Dreams Station",freq:587.33,lantern:"#FCE283"}];function drawTrainCar(carId,cx,cy,scale=1){const c=TRAIN_CARS_4.find(x=>x.id===carId)||TRAIN_CARS_4[0];return`<g transform="translate(${cx},${cy}) scale(${scale})">
+    <!-- Roof -->
+    ${carId==="star_dome_car"?`<path d="M-86,-42 C-72,-84 72,-84 86,-42 Z" fill="${c.roofColor}" stroke="${INK}" stroke-width="3.6"/>`:`<rect x="-98" y="-58" width="196" height="22" rx="11" fill="${c.roofColor}" stroke="${INK}" stroke-width="3.6"/>`}
+    <!-- Car Body -->
+    <rect x="-92" y="-42" width="184" height="86" rx="16" fill="${c.bodyColor}" stroke="${INK}" stroke-width="3.8"/>
+    <!-- Warm Lit Windows -->
+    <rect x="-72" y="-22" width="42" height="36" rx="10" fill="#FCE591" stroke="${INK}" stroke-width="2.8"/>
+    <rect x="-21" y="-22" width="42" height="36" rx="10" fill="#FCE591" stroke="${INK}" stroke-width="2.8"/>
+    <rect x="30" y="-22" width="42" height="36" rx="10" fill="#FCE591" stroke="${INK}" stroke-width="2.8"/>
+    <!-- Decorative Gold Stripe -->
+    <rect x="-90" y="24" width="180" height="10" fill="#F2C85B" stroke="${INK}" stroke-width="2"/>
+    <!-- Wheels -->
+    <circle cx="-54" cy="52" r="18" fill="#5A4A42" stroke="${INK}" stroke-width="3.4"/>
+    <circle cx="-54" cy="52" r="7" fill="#F2C85B"/>
+    <circle cx="54" cy="52" r="18" fill="#5A4A42" stroke="${INK}" stroke-width="3.4"/>
+    <circle cx="54" cy="52" r="7" fill="#F2C85B"/>
+  </g>`}function drawStopLantern(stopId,cx,cy,scale=1){const st=NIGHT_STOPS_4.find(x=>x.id===stopId)||NIGHT_STOPS_4[0];return`<g transform="translate(${cx},${cy}) scale(${scale})">
+    <circle cx="0" cy="-28" r="46" fill="${st.lantern}" opacity="0.32"/>
+    <rect x="-6" y="4" width="12" height="72" rx="5" fill="#7D5A44" stroke="${INK}" stroke-width="3"/>
+    <rect x="-24" y="-56" width="48" height="60" rx="16" fill="${st.lantern}" stroke="${INK}" stroke-width="3.4"/>
+    <polygon points="-28,-54 0,-78 28,-54" fill="#C86D4A" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+  </g>`}function renderNightStarTrainStageSvg(opts={}){const car=TRAIN_CARS_4.find(c=>c.id===opts.carId)||TRAIN_CARS_4[0],stop=NIGHT_STOPS_4.find(s=>s.id===opts.stopId)||NIGHT_STOPS_4[0],visitedCount=typeof opts.visitedCount=="number"?opts.visitedCount:1,shiftX=((typeof opts.trainTick=="number"?opts.trainTick:0)%3-1)*18;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Gece Y\u0131ld\u0131z Treni Sahnesi">
+    <defs>${paperFilterDef("p103_stage_paper")}</defs>
+    <g filter="url(#p103_stage_paper)">
+      <!-- Calm Indigo Starlight Sky -->
+      <rect width="1280" height="720" fill="#3B4B72"/>
+
+      <!-- Crescent Moon & Twinkling Stars -->
+      <path d="M1070,96 A58,58 0 1,0 1120,188 A44,44 0 1,1 1070,96 Z" fill="#FCE591" stroke="${INK}" stroke-width="3.4"/>
+      <circle cx="195" cy="110" r="6" fill="#FCE591"/>
+      <circle cx="385" cy="86" r="5" fill="#FFFDF8"/>
+      <circle cx="620" cy="118" r="7" fill="#FCE591"/>
+      <circle cx="835" cy="92" r="5" fill="#FFFDF8"/>
+      <circle cx="940" cy="175" r="6" fill="#FCE591"/>
+      <circle cx="290" cy="215" r="5" fill="#FFFDF8"/>
+
+      <!-- Soft Cloud Pillows Below Viaduct -->
+      <circle cx="180" cy="595" r="90" fill="#DCE6F2" opacity="0.88"/>
+      <circle cx="360" cy="610" r="100" fill="#EAEFF7" opacity="0.9"/>
+      <circle cx="640" cy="620" r="115" fill="#DCE6F2" opacity="0.88"/>
+      <circle cx="920" cy="605" r="102" fill="#EAEFF7" opacity="0.9"/>
+      <circle cx="1120" cy="595" r="95" fill="#DCE6F2" opacity="0.88"/>
+
+      <!-- Arched Stone Cloud Viaduct -->
+      <rect x="0" y="480" width="1280" height="28" fill="#B59B7D" stroke="${INK}" stroke-width="3.6"/>
+      <path d="M0,508 L1280,508 L1280,720 L1140,720 L1140,610 A80,80 0 0,0 980,610 L980,720 L820,720 L820,610 A80,80 0 0,0 660,610 L660,720 L500,720 L500,610 A80,80 0 0,0 340,610 L340,720 L180,720 L180,610 A80,80 0 0,0 20,610 L20,720 L0,720 Z" fill="#9E846B" stroke="${INK}" stroke-width="3.6"/>
+
+      <!-- Station Lantern on Right -->
+      ${drawStopLantern(stop.id,1110,405,1.15)}
+
+      <!-- Starlight Train: Locomotive + Active Story Car -->
+      <g transform="translate(${shiftX},0)">
+        <!-- Puffing Star Steam Clouds -->
+        <circle cx="810" cy="245" r="24" fill="#FFFDF8" opacity="0.72"/>
+        <circle cx="760" cy="210" r="32" fill="#FFFDF8" opacity="0.58"/>
+        <circle cx="695" cy="185" r="22" fill="#FCE591" opacity="0.52"/>
+
+        <!-- Connecting Coupling -->
+        <rect x="575" y="420" width="54" height="12" rx="5" fill="#D9A234" stroke="${INK}" stroke-width="2.6"/>
+
+        <!-- Active Passenger Car -->
+        ${drawTrainCar(car.id,470,412,1.05)}
+
+        <!-- Cozy Golden Star Locomotive -->
+        <g transform="translate(745,412)">
+          <rect x="-112" y="-36" width="150" height="80" rx="18" fill="#465E8A" stroke="${INK}" stroke-width="3.8"/>
+          <rect x="-118" y="-82" width="84" height="126" rx="14" fill="#C86D4A" stroke="${INK}" stroke-width="3.8"/>
+          <rect x="-126" y="-96" width="100" height="18" rx="9" fill="#E6B64E" stroke="${INK}" stroke-width="3.4"/>
+          <rect x="-100" y="-62" width="48" height="38" rx="10" fill="#FCE591" stroke="${INK}" stroke-width="2.8"/>
+          <!-- Smokestack -->
+          <rect x="44" y="-84" width="28" height="54" rx="8" fill="#D9A234" stroke="${INK}" stroke-width="3.4"/>
+          <!-- Warm Front Headlight -->
+          <circle cx="52" cy="4" r="16" fill="#FCE591" stroke="${INK}" stroke-width="3"/>
+          <polygon points="68,-6 205,-42 205,46 68,16" fill="#FCE591" opacity="0.24"/>
+          <!-- Wheels -->
+          <circle cx="-74" cy="52" r="22" fill="#5A4A42" stroke="${INK}" stroke-width="3.6"/>
+          <circle cx="-74" cy="52" r="8" fill="#F2C85B"/>
+          <circle cx="6" cy="52" r="18" fill="#5A4A42" stroke="${INK}" stroke-width="3.4"/>
+          <circle cx="6" cy="52" r="7" fill="#F2C85B"/>
+        </g>
+      </g>
+
+      <!-- Station Info Plaque -->
+      <g transform="translate(46,44)">
+        <rect x="0" y="0" width="388" height="86" rx="20" fill="#FFFDF8" stroke="${INK}" stroke-width="3.4"/>
+        <text x="24" y="36" font-family="'Fredoka','Nunito',sans-serif" font-size="20" font-weight="700" fill="${INK}">${escapeXml(stop.nameTr)}</text>
+        <text x="24" y="64" font-family="'Nunito',sans-serif" font-size="15" font-weight="700" fill="#6A5B50">${escapeXml(car.nameTr)} \xB7 Durak ${visitedCount}/4</text>
+      </g>
+    </g>
+  </svg>`}function renderStarTrainSceneSvg(sceneId){return renderNightStarTrainStageSvg(sceneId==="moonlit_dream_station"?{carId:"lullaby_music_car",stopId:"sweet_dreams_station",visitedCount:4,trainTick:2}:{carId:"cozy_sleeper",stopId:"crescent_hill",visitedCount:1,trainTick:1})}function renderTrainCarCardSvg(carId){const c=TRAIN_CARS_4.find(x=>x.id===carId)||TRAIN_CARS_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="${escapeXml(c.nameTr)}">
+    <defs>${paperFilterDef(`p103_car_${c.id}_paper`)}</defs>
+    <g filter="url(#p103_car_${c.id}_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="#3B4B72" stroke="${INK}" stroke-width="3.6"/>
+      ${drawTrainCar(c.id,110,114,.78)}
+    </g>
+  </svg>`}function renderNightStopCardSvg(stopId){const st=NIGHT_STOPS_4.find(x=>x.id===stopId)||NIGHT_STOPS_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="${escapeXml(st.nameTr)}">
+    <defs>${paperFilterDef(`p103_st_${st.id}_paper`)}</defs>
+    <g filter="url(#p103_st_${st.id}_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="#3B4B72" stroke="${INK}" stroke-width="3.6"/>
+      ${drawStopLantern(st.id,110,126,1.15)}
+    </g>
+  </svg>`}function buildStarTrainTicketSvg(opts={}){const childName=escapeXml((opts.childName||"Minik Ka\u015Fif").trim()||"Minik Ka\u015Fif"),car=TRAIN_CARS_4.find(c=>c.id===opts.carId)||TRAIN_CARS_4[0],stop=NIGHT_STOPS_4.find(s=>s.id===opts.stopId)||NIGHT_STOPS_4[0],visitedCount=typeof opts.visitedCount=="number"?opts.visitedCount:1;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Gece Y\u0131ld\u0131z Treni Hat\u0131ra Bileti">
+    <defs>${paperFilterDef("p103_ticket_paper")}</defs>
+    <g filter="url(#p103_ticket_paper)">
+      <rect width="1200" height="800" fill="#3B4B72"/>
+      <!-- Ticket Card Body -->
+      <rect x="44" y="54" width="1112" height="692" rx="36" fill="#FAF4E6" stroke="${INK}" stroke-width="5.5"/>
+      <rect x="66" y="76" width="1068" height="648" rx="26" fill="none" stroke="#D9A234" stroke-width="3.5" stroke-dasharray="12 10"/>
+      <!-- Ticket Stub Divider -->
+      <line x1="820" y1="76" x2="820" y2="724" stroke="#C8B49B" stroke-width="3" stroke-dasharray="10 10"/>
+
+      <!-- Left Main Ticket Area -->
+      <text x="112" y="140" font-family="'Fredoka','Nunito',sans-serif" font-size="22" font-weight="700" fill="#8C745B">BOYA \xB7 DUY \xB7 S\xD6YLE \xB7 SEZON 2 \xB7 PAKET 103</text>
+      <text x="112" y="200" font-family="'Fredoka','Nunito',sans-serif" font-size="44" font-weight="800" fill="${INK}">Gece Y\u0131ld\u0131z Treni Hat\u0131ra Bileti</text>
+
+      <rect x="112" y="236" width="664" height="104" rx="22" fill="#FFFDF8" stroke="${INK}" stroke-width="3.6"/>
+      <text x="144" y="274" font-family="'Nunito',sans-serif" font-size="16" font-weight="700" fill="#7A6A5F">YOLCU ADI</text>
+      <text x="144" y="320" font-family="'Fredoka','Nunito',sans-serif" font-size="40" font-weight="800" fill="#C86D4A">${childName}</text>
+
+      <!-- Mini Train Art Preview -->
+      <rect x="112" y="366" width="664" height="214" rx="24" fill="#3B4B72" stroke="${INK}" stroke-width="3.6"/>
+      ${drawTrainCar(car.id,444,478,1.1)}
+
+      <text x="112" y="636" font-family="'Nunito',sans-serif" font-size="20" font-weight="700" fill="${INK}">Vagon: ${escapeXml(car.nameTr)} \xB7 Durak: ${escapeXml(stop.nameTr)}</text>
+      <text x="112" y="676" font-family="'Fredoka','Nunito',sans-serif" font-size="22" font-weight="700" fill="#5E9A74">Tatl\u0131 r\xFCyalar ve huzurlu y\u0131ld\u0131z yolculuklar\u0131!</text>
+
+      <!-- Right Ticket Stub Seal -->
+      <g transform="translate(978,295)">
+        <circle cx="0" cy="0" r="96" fill="#F4CC5C" stroke="${INK}" stroke-width="4.2"/>
+        <circle cx="0" cy="0" r="76" fill="#FFFDF8" stroke="#D9A234" stroke-width="3"/>
+        <text x="0" y="-12" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="34" font-weight="800" fill="${INK}">103 / 53</text>
+        <text x="0" y="22" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="15" font-weight="800" fill="#C86D4A">1.241 SVG</text>
+        <text x="0" y="48" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="14" font-weight="700" fill="#6A5B50">SEZON 2</text>
+      </g>
+      <text x="978" y="468" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="22" font-weight="700" fill="${INK}">Gezilen Durak</text>
+      <text x="978" y="514" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="40" font-weight="800" fill="#4A5C82">${visitedCount} / 4</text>
+      <text x="978" y="654" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="16" font-weight="700" fill="#7A6A5F">Oda 53 \xB7 Y\u0131ld\u0131z Treni</text>
+    </g>
+  </svg>`}function playStarTrainBellCue(stopIdx=0,soundOn=!0){if(!soundOn||typeof window>"u")return;const AudioCtx=__bdsSes();if(AudioCtx)try{const ctx=new AudioCtx,b=(NIGHT_STOPS_4[stopIdx%NIGHT_STOPS_4.length]||NIGHT_STOPS_4[0]).freq,now=ctx.currentTime;[b,b*1.25,b*1.5].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";const t=now+i*.14;osc.frequency.setValueAtTime(freq,t),gain.gain.setValueAtTime(.001,t),gain.gain.linearRampToValueAtTime(.075,t+.03),gain.gain.exponentialRampToValueAtTime(.001,t+.52),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.55)})}catch{}}function exportAllStarTrainSvgs(){const items=[];for(const s of STAR_TRAIN_SCENES_2)items.push({filename:`scene_${s.id}.svg`,category:"scene",label:s.titleTr,svg:renderStarTrainSceneSvg(s.id)});for(const c of TRAIN_CARS_4)items.push({filename:`car_${c.id}.svg`,category:"train_car",label:c.nameTr,svg:renderTrainCarCardSvg(c.id)});for(const st of NIGHT_STOPS_4)items.push({filename:`stop_${st.id}.svg`,category:"night_stop",label:st.nameTr,svg:renderNightStopCardSvg(st.id)});return items}typeof window<"u"&&(window.BDS_PACK103={STAR_TRAIN_SCENES_2,TRAIN_CARS_4,NIGHT_STOPS_4,renderNightStarTrainStageSvg,renderStarTrainSceneSvg,renderTrainCarCardSvg,renderNightStopCardSvg,buildStarTrainTicketSvg,playStarTrainBellCue,exportAllStarTrainSvgs})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}const ICE_CREAM_SCENES_2=[{id:"sunny_ice_cream_cart",titleTr:"G\xFCne\u015Fli Pastel Dondurma Arabas\u0131",titleEn:"Sunny Pastel Ice Cream Cart",subtitleTr:"K\xFClah\u0131n\u0131 se\xE7, meyveli toplar\u0131 \xFCst \xFCste diz ve zilini \xE7al\u0131p ikram et!"},{id:"evening_lantern_sorbet_stand",titleTr:"Fenerli Ak\u015Fam \u015Eerbet Tezg\xE2h\u0131",titleEn:"Lantern Evening Sorbet Stand",subtitleTr:"Il\u0131k yaz ak\u015Fam\u0131nda y\u0131ld\u0131z fenerlerinin alt\u0131nda meyveli dondurma payla\u015Fal\u0131m."}],ICE_CREAM_FLAVORS_4=[{id:"strawberry",nameTr:"\xC7ilek Bah\xE7esi",nameEn:"Strawberry Garden",fill:"#F4A3B4",highlight:"#FCD6DF",speck:"#C84E68",freq:523.25,noteTr:"Mis kokulu \xE7ilekli top pembe bir bulut gibi k\xFClaha kondu!",noteEn:"A sweet strawberry scoop landed on the cone like a pink cloud!"},{id:"vanilla",nameTr:"S\xFCtl\xFC Vanilya",nameEn:"Creamy Vanilla",fill:"#FFF4D8",highlight:"#FFFDF6",speck:"#C59A5A",freq:587.33,noteTr:"S\u0131cac\u0131k s\xFCtl\xFC vanilya topu yumu\u015Fac\u0131k tad\u0131yla g\xFCl\xFCms\xFCyor.",noteEn:"The creamy vanilla scoop smiles softly with a sweet warm flavor."},{id:"pistachio",nameTr:"Ye\u015Fil F\u0131st\u0131k",nameEn:"Sweet Pistachio",fill:"#B6DDA8",highlight:"#E2F4DA",speck:"#5C8D52",freq:659.25,noteTr:"Bahar ye\u015Fili f\u0131st\u0131kl\u0131 top dondurma kulesine ne\u015Fe katt\u0131!",noteEn:"The spring-green pistachio scoop brought joy to our ice cream tower!"},{id:"blueberry",nameTr:"Yaban Mersini",nameEn:"Wild Blueberry",fill:"#B9B6E8",highlight:"#E1DFF8",speck:"#5F5B9E",freq:698.46,noteTr:"Lavanta moru yaban mersini topu g\xF6ky\xFCz\xFC gibi parl\u0131yor!",noteEn:"The lavender-blue wild berry scoop shines like a twilight sky!"}],ICE_CREAM_EXTRAS_4=[{id:"waffle_cone",kind:"vessel",nameTr:"\xC7\u0131t\u0131r Waffle K\xFClah",nameEn:"Crispy Waffle Cone",accent:"#E3B275"},{id:"flower_cup",kind:"vessel",nameTr:"\xC7i\xE7ekli Pastel K\xE2se",nameEn:"Floral Pastel Cup",accent:"#9EC9E2"},{id:"rainbow_sprinkles",kind:"topping",nameTr:"G\xF6kku\u015Fa\u011F\u0131 S\xFCs\xFC",nameEn:"Rainbow Sprinkles",accent:"#F08C7D"},{id:"berry_wafer",kind:"topping",nameTr:"\xC7ilek & Gofret \xC7ubuk",nameEn:"Berry & Wafer Stick",accent:"#E69F52"}];function drawScoop(flavorId,cx,cy,r=54){const fl=ICE_CREAM_FLAVORS_4.find(f=>f.id===flavorId)||ICE_CREAM_FLAVORS_4[0];return`<g transform="translate(${cx},${cy})">
+    <path d="M-${r},10 C-${r+6},-40 -${r*.45},-${r+8} 0,-${r+6} C${r*.45},-${r+8} ${r+6},-40 ${r},10 C${r*.85},24 ${r*.55},24 ${r*.35},14 C${r*.18},26 -${r*.18},26 -${r*.35},14 C-${r*.55},24 -${r*.85},24 -${r},10 Z" fill="${fl.fill}" stroke="${INK}" stroke-width="3.6" stroke-linejoin="round"/>
+    <ellipse cx="-${r*.32}" cy="-${r*.34}" rx="${r*.22}" ry="${r*.14}" fill="${fl.highlight}" opacity="0.85" transform="rotate(-18 -${r*.32} -${r*.34})"/>
+    <circle cx="${r*.28}" cy="-${r*.18}" r="3.4" fill="${fl.speck}" opacity="0.72"/>
+    <circle cx="-${r*.12}" cy="-${r*.04}" r="2.8" fill="${fl.speck}" opacity="0.68"/>
+    <circle cx="${r*.08}" cy="-${r*.46}" r="2.6" fill="${fl.speck}" opacity="0.65"/>
+    <circle cx="-13" cy="-8" r="3.2" fill="${INK}"/>
+    <circle cx="13" cy="-8" r="3.2" fill="${INK}"/>
+    <path d="M-8,2 Q0,10 8,2" fill="none" stroke="${INK}" stroke-width="2.8" stroke-linecap="round"/>
+  </g>`}function drawVessel(vesselId,cx,cy,scale=1){return vesselId==="flower_cup"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <path d="M-68,0 L-52,82 Q0,96 52,82 L68,0 Z" fill="#A9D3EA" stroke="${INK}" stroke-width="3.8" stroke-linejoin="round"/>
+      <rect x="-74" y="-12" width="148" height="18" rx="9" fill="#F9E3A6" stroke="${INK}" stroke-width="3.4"/>
+      <circle cx="0" cy="44" r="14" fill="#FFF8E8" stroke="${INK}" stroke-width="2.6"/>
+      <circle cx="0" cy="44" r="5" fill="#F29B8E"/>
+      <circle cx="-36" cy="42" r="7" fill="#F4C7D2" stroke="${INK}" stroke-width="2"/>
+      <circle cx="36" cy="42" r="7" fill="#F4C7D2" stroke="${INK}" stroke-width="2"/>
+    </g>`:`<g transform="translate(${cx},${cy}) scale(${scale})">
+    <path d="M-60,0 L0,136 L60,0 Z" fill="#E6B67A" stroke="${INK}" stroke-width="3.8" stroke-linejoin="round"/>
+    <line x1="-42" y1="22" x2="26" y2="62" stroke="#B98247" stroke-width="2.6" opacity="0.72"/>
+    <line x1="-28" y1="54" x2="18" y2="86" stroke="#B98247" stroke-width="2.6" opacity="0.72"/>
+    <line x1="42" y1="22" x2="-26" y2="62" stroke="#B98247" stroke-width="2.6" opacity="0.72"/>
+    <line x1="28" y1="54" x2="-18" y2="86" stroke="#B98247" stroke-width="2.6" opacity="0.72"/>
+    <rect x="-66" y="-12" width="132" height="18" rx="9" fill="#F0C78E" stroke="${INK}" stroke-width="3.4"/>
+  </g>`}function drawTopping(toppingId,cx,cy){return toppingId==="berry_wafer"?`<g transform="translate(${cx},${cy})">
+      <rect x="18" y="-76" width="18" height="72" rx="7" fill="#E6AD63" stroke="${INK}" stroke-width="3" transform="rotate(24 27 -40)"/>
+      <path d="M-24,-34 C-28,-54 -8,-68 0,-56 C8,-68 28,-54 24,-34 C20,-16 6,-8 0,-6 C-6,-8 -20,-16 -24,-34 Z" fill="#E76A7B" stroke="${INK}" stroke-width="3.2"/>
+      <path d="M-12,-56 Q0,-66 12,-56" fill="#77AD6E" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>
+    </g>`:`<g transform="translate(${cx},${cy})">
+    <rect x="-34" y="-36" width="14" height="6" rx="3" fill="#F27C88" stroke="${INK}" stroke-width="1.6" transform="rotate(-24 -27 -33)"/>
+    <rect x="-6" y="-48" width="14" height="6" rx="3" fill="#F4CA64" stroke="${INK}" stroke-width="1.6" transform="rotate(14 1 -45)"/>
+    <rect x="20" y="-34" width="14" height="6" rx="3" fill="#7AC0A4" stroke="${INK}" stroke-width="1.6" transform="rotate(32 27 -31)"/>
+    <rect x="-22" y="-18" width="14" height="6" rx="3" fill="#88B5E2" stroke="${INK}" stroke-width="1.6" transform="rotate(18 -15 -15)"/>
+    <rect x="10" y="-16" width="14" height="6" rx="3" fill="#B59AD8" stroke="${INK}" stroke-width="1.6" transform="rotate(-20 17 -13)"/>
+  </g>`}function renderIceCreamCartStageSvg(opts={}){const vesselId=opts.vesselId||"waffle_cone",scoops=Array.isArray(opts.scoops)&&opts.scoops.length>0?opts.scoops.slice(0,3):["strawberry","vanilla"],toppingId=opts.toppingId||"rainbow_sprinkles",evening=!!opts.evening,servedCount=Number(opts.servedCount||0),skyTop=evening?"#3B486B":"#DCEEFB",skyBot=evening?"#6D7A9C":"#FFF7E4",groundFill=evening?"#6D8C6D":"#CBE2B8",awningA=evening?"#E69F7C":"#F49EA7",awningB="#FFF8EE",baseY=vesselId==="flower_cup"?404:384,scoopMarkup=scoops.map((fid,idx)=>drawScoop(fid,500,baseY-22-idx*66,56-idx*3)).join(`
+`),topY=baseY-22-(scoops.length-1)*66;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562" width="1000" height="562" role="img" aria-label="Pastel Dondurma Arabas\u0131 Sahnesi">
+    <defs>
+      ${paperFilterDef("p104_paper")}
+      <linearGradient id="p104_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${skyTop}"/>
+        <stop offset="100%" stop-color="${skyBot}"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p104_paper)">
+      <rect width="1000" height="562" fill="url(#p104_sky)"/>
+      ${evening?`<circle cx="842" cy="96" r="42" fill="#FCE59B" stroke="${INK}" stroke-width="3.2"/>
+             <circle cx="156" cy="92" r="5" fill="#FFF7D6"/><circle cx="242" cy="64" r="4" fill="#FFF7D6"/><circle cx="722" cy="76" r="4.5" fill="#FFF7D6"/>`:`<circle cx="844" cy="94" r="46" fill="#FBE082" stroke="${INK}" stroke-width="3.4"/>
+             <ellipse cx="192" cy="96" rx="68" ry="26" fill="#FFFFFF" opacity="0.92" stroke="${INK}" stroke-width="2.4"/>
+             <ellipse cx="236" cy="84" rx="44" ry="22" fill="#FFFFFF" opacity="0.92" stroke="${INK}" stroke-width="2.4"/>`}
+      <!-- Soft meadow hill -->
+      <path d="M0,432 Q250,396 500,420 T1000,418 L1000,562 L0,562 Z" fill="${groundFill}" stroke="${INK}" stroke-width="3.4"/>
+      <!-- Cart Awning & Poles -->
+      <rect x="196" y="132" width="14" height="278" rx="6" fill="#C99663" stroke="${INK}" stroke-width="3"/>
+      <rect x="790" y="132" width="14" height="278" rx="6" fill="#C99663" stroke="${INK}" stroke-width="3"/>
+      <path d="M168,142 Q500,98 832,142 L842,188 Q798,214 756,188 Q712,214 668,188 Q624,214 580,188 Q536,214 492,188 Q448,214 404,188 Q360,214 316,188 Q272,214 228,188 Q186,214 158,188 Z" fill="${awningA}" stroke="${INK}" stroke-width="3.8" stroke-linejoin="round"/>
+      <path d="M242,135 L242,190 M328,128 L328,192 M414,122 L414,192 M500,120 L500,192 M586,122 L586,192 M672,128 L672,192 M758,135 L758,190" stroke="${awningB}" stroke-width="20" opacity="0.82"/>
+      <path d="M168,142 Q500,98 832,142" fill="none" stroke="${INK}" stroke-width="3.8"/>
+      <!-- Cart Counter Body -->
+      <rect x="218" y="396" width="564" height="122" rx="24" fill="#FFF4DE" stroke="${INK}" stroke-width="3.8"/>
+      <rect x="204" y="384" width="592" height="26" rx="13" fill="#F2C88B" stroke="${INK}" stroke-width="3.6"/>
+      <!-- Cart Wheels -->
+      <circle cx="294" cy="516" r="36" fill="#F6D7A7" stroke="${INK}" stroke-width="3.8"/>
+      <circle cx="294" cy="516" r="12" fill="#E78A92" stroke="${INK}" stroke-width="3"/>
+      <circle cx="706" cy="516" r="36" fill="#F6D7A7" stroke="${INK}" stroke-width="3.8"/>
+      <circle cx="706" cy="516" r="12" fill="#E78A92" stroke="${INK}" stroke-width="3"/>
+      <!-- Brass Cart Bell on Counter Left -->
+      <g transform="translate(292,366)">
+        <path d="M-24,18 C-24,-10 24,-10 24,18 Z" fill="#F5CC62" stroke="${INK}" stroke-width="3.2"/>
+        <circle cx="0" cy="-10" r="6" fill="#E59852" stroke="${INK}" stroke-width="2.6"/>
+        <rect x="-28" y="16" width="56" height="8" rx="4" fill="#C98842" stroke="${INK}" stroke-width="2.8"/>
+      </g>
+      <!-- Umi Ice Cream Helper on Right -->
+      <g transform="translate(716,326)">
+        <ellipse cx="0" cy="40" rx="42" ry="38" fill="#E79C63" stroke="${INK}" stroke-width="3.6"/>
+        <circle cx="0" cy="-6" r="36" fill="#F0B17E" stroke="${INK}" stroke-width="3.6"/>
+        <circle cx="-24" cy="-34" r="12" fill="#E79C63" stroke="${INK}" stroke-width="3.2"/>
+        <circle cx="24" cy="-34" r="12" fill="#E79C63" stroke="${INK}" stroke-width="3.2"/>
+        <path d="M-24,-34 L-18,-56 L18,-56 L24,-34 Z" fill="#FFF9EE" stroke="${INK}" stroke-width="3"/>
+        <circle cx="-11" cy="-8" r="3.4" fill="${INK}"/>
+        <circle cx="11" cy="-8" r="3.4" fill="${INK}"/>
+        <path d="M-7,4 Q0,11 7,4" fill="none" stroke="${INK}" stroke-width="2.8" stroke-linecap="round"/>
+      </g>
+      <!-- Centerpiece Interactive Cone/Cup + Stacked Scoops + Topping -->
+      <g transform="translate(0,-10)">
+        ${drawVessel(vesselId,500,baseY,.96)}
+        ${scoopMarkup}
+        ${drawTopping(toppingId,500,topY)}
+      </g>
+      <!-- Small served counter wooden plaque -->
+      <g transform="translate(500,468)">
+        <rect x="-98" y="-22" width="196" height="44" rx="14" fill="#FCE6EC" stroke="${INK}" stroke-width="3"/>
+        <text x="0" y="6" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="18" font-weight="800" fill="${INK}">${scoops.length} TOP \xB7 ${servedCount} \u0130KRAM</text>
+      </g>
+    </g>
+  </svg>`}function renderIceCreamScoopCardSvg(flavorId){const fl=ICE_CREAM_FLAVORS_4.find(f=>f.id===flavorId)||ICE_CREAM_FLAVORS_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${fl.nameTr}">
+    <defs>${paperFilterDef(`p104_fl_${fl.id}_paper`)}</defs>
+    <g filter="url(#p104_fl_${fl.id}_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFF9F0" stroke="${INK}" stroke-width="4"/>
+      <circle cx="120" cy="118" r="78" fill="${fl.highlight}" opacity="0.65"/>
+      ${drawScoop(fl.id,120,140,62)}
+    </g>
+  </svg>`}function renderIceCreamExtraCardSvg(extraId){const ex=ICE_CREAM_EXTRAS_4.find(e=>e.id===extraId)||ICE_CREAM_EXTRAS_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${ex.nameTr}">
+    <defs>${paperFilterDef(`p104_ex_${ex.id}_paper`)}</defs>
+    <g filter="url(#p104_ex_${ex.id}_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFF9F0" stroke="${INK}" stroke-width="4"/>
+      <circle cx="120" cy="120" r="78" fill="${ex.accent}" opacity="0.22"/>
+      ${ex.kind==="vessel"?drawVessel(ex.id,120,ex.id==="flower_cup"?84:62,.92):drawTopping(ex.id,120,148)}
+    </g>
+  </svg>`}function playIceCreamBellCue(scoopCount=2,soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[523.25,659.25,783.99,scoopCount>=3?1046.5:880].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle",osc.frequency.value=freq;const t0=ctx.currentTime+i*.11;gain.gain.setValueAtTime(.001,t0),gain.gain.exponentialRampToValueAtTime(.11,t0+.02),gain.gain.exponentialRampToValueAtTime(.001,t0+.34),osc.connect(gain),gain.connect(ctx.destination),osc.start(t0),osc.stop(t0+.36)})}catch{}}function exportPack104Bundle(){return{packId:104,slug:"104-pastel-dondurma-arabasi-ve-meyveli-kulah-v2",titleTr:"Pastel Dondurma Arabas\u0131 & Meyveli K\xFClah At\xF6lyesi UI Seti v2",assets:[{filename:"scene_01_sunny_ice_cream_cart.svg",svg:renderIceCreamCartStageSvg({vesselId:"waffle_cone",scoops:["strawberry","vanilla","pistachio"],toppingId:"rainbow_sprinkles",evening:!1,servedCount:3})},{filename:"scene_02_evening_lantern_sorbet_stand.svg",svg:renderIceCreamCartStageSvg({vesselId:"flower_cup",scoops:["blueberry","strawberry"],toppingId:"berry_wafer",evening:!0,servedCount:5})},...ICE_CREAM_FLAVORS_4.map((f,i)=>({filename:`flavor_0${i+1}_${f.id}.svg`,svg:renderIceCreamScoopCardSvg(f.id)})),...ICE_CREAM_EXTRAS_4.map((e,i)=>({filename:`extra_0${i+1}_${e.id}.svg`,svg:renderIceCreamExtraCardSvg(e.id)}))]}}typeof window<"u"&&(window.BDS_PACK104={ICE_CREAM_SCENES_2,ICE_CREAM_FLAVORS_4,ICE_CREAM_EXTRAS_4,renderIceCreamCartStageSvg,renderIceCreamScoopCardSvg,renderIceCreamExtraCardSvg,playIceCreamBellCue,exportPack104Bundle})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}const KALEIDOSCOPE_SCENES_2=[{id:"sunlit_prism_atelier",titleTr:"G\xFCne\u015Fli Prizma & Kaleydoskop At\xF6lyesi",titleEn:"Sunlit Prism & Kaleidoscope Atelier",subtitleTr:"Kristal \u015Feklini ve \u0131\u015F\u0131k paletini se\xE7, halkay\u0131 \xE7evir ve simetri \xE7i\xE7e\u011Finin a\xE7\u0131l\u0131\u015F\u0131n\u0131 izle!"},{id:"starry_kaleidoscope_dome",titleTr:"Y\u0131ld\u0131zl\u0131 Kaleydoskop Kubbesi",titleEn:"Starry Kaleidoscope Dome",subtitleTr:"Ak\u015Fam \u0131\u015F\u0131\u011F\u0131nda yumu\u015Fak pastel kristaller sakin bir masal \xE7i\xE7e\u011Fine d\xF6n\xFC\u015F\xFCyor."}],PRISM_CRYSTALS_4=[{id:"triangle",nameTr:"\xDC\xE7gen Prizma",nameEn:"Triangle Prism",noteTr:"\xDC\xE7gen prizmalar d\xF6n\xFCnce g\xFCne\u015F \u0131\u015F\u0131\u011F\u0131ndan y\u0131ld\u0131zl\u0131 bir \xE7ark \xF6rd\xFC!",noteEn:"Spinning triangle prisms wove a sunlit pinwheel of symmetry!"},{id:"star",nameTr:"Y\u0131ld\u0131z Kristali",nameEn:"Star Crystal",noteTr:"Parlak y\u0131ld\u0131z kristalleri aynada \xE7o\u011Fal\u0131p \xE7i\xE7ek gibi a\xE7t\u0131!",noteEn:"Bright star crystals multiplied in the mirror and bloomed!"},{id:"flower",nameTr:"Papatya Cam\u0131",nameEn:"Daisy Glass",noteTr:"Yumu\u015Fak papatya yapraklar\u0131 kaleydoskobun i\xE7inde dans ediyor!",noteEn:"Soft daisy petals dance in perfect harmony inside the kaleidoscope!"},{id:"droplet",nameTr:"Ya\u011Fmur Damlas\u0131",nameEn:"Raindrop Gem",noteTr:"Berrak ya\u011Fmur damlalar\u0131 g\xF6kku\u015Fa\u011F\u0131 \xE7emberi kurdu!",noteEn:"Clear raindrop gems formed a calm rainbow ring!"}],LIGHT_PALETTES_4=[{id:"sun_gold",nameTr:"G\xFCne\u015F Alt\u0131n\u0131",nameEn:"Sunlit Gold",colors:["#F7D57E","#F4A688","#FCEBB6","#8FC9A3"],freq:523.25},{id:"lavender_breeze",nameTr:"Lavanta Esintisi",nameEn:"Lavender Breeze",colors:["#C5B4E8","#9EC8EA","#F4C5D6","#EAE1FB"],freq:587.33},{id:"mint_spring",nameTr:"Nane Bahar\u0131",nameEn:"Mint Spring",colors:["#9FD8BE","#C9E7B6","#A7D6EC","#F9E59D"],freq:659.25},{id:"coral_sunset",nameTr:"Mercan G\xFCn Bat\u0131m\u0131",nameEn:"Coral Sunset",colors:["#F29E95","#F7C78C","#D8B4DE","#FDE5C6"],freq:698.46}];function drawCrystalGlyph(crystalId,fill,scale=1){return crystalId==="star"?`<polygon points="0,-34 9,-11 33,-11 14,4 21,28 0,14 -21,28 -14,4 -33,-11 -9,-11" fill="${fill}" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round" transform="scale(${scale})"/>`:crystalId==="flower"?`<g transform="scale(${scale})">
+      <circle cx="0" cy="-18" r="14" fill="${fill}" stroke="${INK}" stroke-width="2.6"/>
+      <circle cx="17" cy="-5" r="14" fill="${fill}" stroke="${INK}" stroke-width="2.6"/>
+      <circle cx="11" cy="15" r="14" fill="${fill}" stroke="${INK}" stroke-width="2.6"/>
+      <circle cx="-11" cy="15" r="14" fill="${fill}" stroke="${INK}" stroke-width="2.6"/>
+      <circle cx="-17" cy="-5" r="14" fill="${fill}" stroke="${INK}" stroke-width="2.6"/>
+      <circle cx="0" cy="0" r="10" fill="#FFF6D6" stroke="${INK}" stroke-width="2.4"/>
+    </g>`:crystalId==="droplet"?`<path d="M0,-36 C16,-12 24,6 24,16 A24,24 0 1,1 -24,16 C-24,6 -16,-12 0,-36 Z" fill="${fill}" stroke="${INK}" stroke-width="2.8" transform="scale(${scale})"/>`:`<polygon points="0,-36 32,24 -32,24" fill="${fill}" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round" transform="scale(${scale})"/>`}function renderKaleidoscopeStageSvg(opts={}){const crystalId=opts.crystalId||"star",palette=LIGHT_PALETTES_4.find(p=>p.id===opts.paletteId)||LIGHT_PALETTES_4[0],symmetry=opts.symmetry===8?8:6,angleDeg=Number(opts.angleDeg||0),nightMode=!!opts.nightMode,turnsCount=Number(opts.turnsCount||0),bgTop=nightMode?"#2E3654":"#FAF3E7",bgBot=nightMode?"#47537A":"#EFE3CF",petals=[];for(let i=0;i<symmetry;i++){const deg=360/symmetry*i+angleDeg,cOuter=palette.colors[i%palette.colors.length],cInner=palette.colors[(i+1)%palette.colors.length];petals.push(`
+      <g transform="rotate(${deg})">
+        <path d="M0,-28 Q32,-92 0,-168 Q-32,-92 0,-28 Z" fill="${cOuter}" opacity="0.82" stroke="${INK}" stroke-width="2.6"/>
+        <g transform="translate(0,-124)">${drawCrystalGlyph(crystalId,cInner,.72)}</g>
+        <circle cx="0" cy="-64" r="11" fill="#FFFBF0" stroke="${INK}" stroke-width="2.2"/>
+      </g>
+    `)}return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562" width="1000" height="562" role="img" aria-label="G\xF6kku\u015Fa\u011F\u0131 Kaleydoskop Sahnesi">
+    <defs>
+      ${paperFilterDef("p105_paper")}
+      <linearGradient id="p105_bg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${bgTop}"/>
+        <stop offset="100%" stop-color="${bgBot}"/>
+      </linearGradient>
+      <clipPath id="p105_lens_clip">
+        <circle cx="500" cy="281" r="196"/>
+      </clipPath>
+    </defs>
+    <g filter="url(#p105_paper)">
+      <rect width="1000" height="562" fill="url(#p105_bg)"/>
+      <!-- Soft pastel sunbeam arcs -->
+      <path d="M40,510 Q180,320 310,281" fill="none" stroke="${palette.colors[0]}" stroke-width="18" stroke-linecap="round" opacity="0.45"/>
+      <path d="M960,510 Q820,320 690,281" fill="none" stroke="${palette.colors[1]}" stroke-width="18" stroke-linecap="round" opacity="0.45"/>
+      <!-- Wooden brass kaleidoscope outer ring -->
+      <circle cx="500" cy="281" r="228" fill="#E9C88D" stroke="${INK}" stroke-width="4.4"/>
+      <circle cx="500" cy="281" r="210" fill="#FFF9EE" stroke="${INK}" stroke-width="3.2"/>
+      <!-- Inner kaleidoscope lens -->
+      <circle cx="500" cy="281" r="196" fill="${nightMode?"#242C47":"#FFFDF8"}" stroke="${INK}" stroke-width="3.4"/>
+      <g clip-path="url(#p105_lens_clip)">
+        <g transform="translate(500,281)">
+          ${petals.join("")}
+          <circle cx="0" cy="0" r="32" fill="${palette.colors[2]}" stroke="${INK}" stroke-width="3.2"/>
+          <circle cx="0" cy="0" r="14" fill="#FFFDF5" stroke="${INK}" stroke-width="2.4"/>
+        </g>
+      </g>
+      <!-- Decorative turning notches around brass ring -->
+      ${[0,45,90,135,180,225,270,315].map(d=>{const rad=(d+angleDeg)*Math.PI/180,x=Math.round(500+Math.cos(rad)*219),y=Math.round(281+Math.sin(rad)*219);return`<circle cx="${x}" cy="${y}" r="6.5" fill="#C97F52" stroke="${INK}" stroke-width="2.2"/>`}).join("")}
+      <!-- Left & Right quiet brass plaques -->
+      <rect x="34" y="42" width="194" height="52" rx="16" fill="#FFF9EE" stroke="${INK}" stroke-width="3"/>
+      <text x="131" y="74" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="18" font-weight="800" fill="${INK}">${symmetry}\xD7 S\u0130METR\u0130 \xB7 ${angleDeg%360}\xB0</text>
+      <rect x="772" y="42" width="194" height="52" rx="16" fill="#FFF9EE" stroke="${INK}" stroke-width="3"/>
+      <text x="869" y="74" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="18" font-weight="800" fill="${INK}">${turnsCount} \xC7EV\u0130RME</text>
+    </g>
+  </svg>`}function renderPrismCrystalCardSvg(crystalId){const cr=PRISM_CRYSTALS_4.find(c=>c.id===crystalId)||PRISM_CRYSTALS_4[0],colorMap={triangle:"#F7D57E",star:"#C5B4E8",flower:"#F4A6B8",droplet:"#9EC8EA"};return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${cr.nameTr}">
+    <defs>${paperFilterDef(`p105_cr_${cr.id}_paper`)}</defs>
+    <g filter="url(#p105_cr_${cr.id}_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFFDF7" stroke="${INK}" stroke-width="4"/>
+      <circle cx="120" cy="120" r="74" fill="${colorMap[cr.id]||"#F7D57E"}" opacity="0.22"/>
+      <g transform="translate(120,122)">${drawCrystalGlyph(cr.id,colorMap[cr.id]||"#F7D57E",1.65)}</g>
+    </g>
+  </svg>`}function renderLightPaletteCardSvg(paletteId){const pal=LIGHT_PALETTES_4.find(p=>p.id===paletteId)||LIGHT_PALETTES_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${pal.nameTr}">
+    <defs>${paperFilterDef(`p105_pal_${pal.id}_paper`)}</defs>
+    <g filter="url(#p105_pal_${pal.id}_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFFDF7" stroke="${INK}" stroke-width="4"/>
+      <circle cx="88" cy="92" r="38" fill="${pal.colors[0]}" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="152" cy="92" r="38" fill="${pal.colors[1]}" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="88" cy="152" r="38" fill="${pal.colors[2]}" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="152" cy="152" r="38" fill="${pal.colors[3]}" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="120" cy="122" r="18" fill="#FFFDF7" stroke="${INK}" stroke-width="3"/>
+    </g>
+  </svg>`}function playKaleidoscopeChimeCue(stepIndex=0,soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx,scale=[523.25,587.33,659.25,783.99,880,1046.5],base=scale[Math.abs(stepIndex)%scale.length];[base,base*1.25].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.value=freq;const t0=ctx.currentTime+i*.08;gain.gain.setValueAtTime(.001,t0),gain.gain.exponentialRampToValueAtTime(.1,t0+.02),gain.gain.exponentialRampToValueAtTime(.001,t0+.42),osc.connect(gain),gain.connect(ctx.destination),osc.start(t0),osc.stop(t0+.44)})}catch{}}function exportPack105Bundle(){return{packId:105,slug:"105-gokkusagi-kaleydoskop-ve-gunes-prizmasi-v2",titleTr:"G\xF6kku\u015Fa\u011F\u0131 Kaleydoskop & G\xFCne\u015F Prizmas\u0131 Odas\u0131 UI Seti v2",assets:[{filename:"scene_01_sunlit_prism_atelier.svg",svg:renderKaleidoscopeStageSvg({crystalId:"star",paletteId:"sun_gold",symmetry:6,angleDeg:30,nightMode:!1,turnsCount:4})},{filename:"scene_02_starry_kaleidoscope_dome.svg",svg:renderKaleidoscopeStageSvg({crystalId:"flower",paletteId:"lavender_breeze",symmetry:8,angleDeg:60,nightMode:!0,turnsCount:8})},...PRISM_CRYSTALS_4.map((c,i)=>({filename:`crystal_0${i+1}_${c.id}.svg`,svg:renderPrismCrystalCardSvg(c.id)})),...LIGHT_PALETTES_4.map((p,i)=>({filename:`palette_0${i+1}_${p.id}.svg`,svg:renderLightPaletteCardSvg(p.id)}))]}}typeof window<"u"&&(window.BDS_PACK105={KALEIDOSCOPE_SCENES_2,PRISM_CRYSTALS_4,LIGHT_PALETTES_4,renderKaleidoscopeStageSvg,renderPrismCrystalCardSvg,renderLightPaletteCardSvg,playKaleidoscopeChimeCue,exportPack105Bundle})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}function escapeXml(str){return String(str||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;")}const CARPENTER_SCENES_2=[{id:"sunny_wood_workbench",titleTr:"G\xFCne\u015Fli Ah\u015Fap Oyuncak Tezg\xE2h\u0131",titleEn:"Sunny Wooden Toy Workbench",subtitleTr:"Oyunca\u011F\u0131n\u0131 se\xE7, 3 sakin ad\u0131mda birle\u015Ftirip boya ve Minik Usta kart\u0131n\u0131 indir!"},{id:"pastel_toy_display_shelf",titleTr:"Pastel Sergi Raf\u0131 K\xF6\u015Fesi",titleEn:"Pastel Toy Display Shelf",subtitleTr:"Kendi ellerinle yapt\u0131\u011F\u0131n yumu\u015Fac\u0131k ah\u015Fap oyuncaklar\u0131 sergi raf\u0131nda kutlayal\u0131m."}],WOODEN_TOYS_4=[{id:"wooden_duck",nameTr:"Tekerlekli Ah\u015Fap \xD6rdek",nameEn:"Rolling Wooden Duck",noteTr:"Yuvarlak tekerlekli ah\u015Fap \xF6rde\u011Fimiz g\xFCle oynaya yola \xE7\u0131kt\u0131!",noteEn:"Our smooth rolling wooden duck is ready to waddle along!"},{id:"mini_locomotive",nameTr:"Minik Ah\u015Fap Lokomotif",nameEn:"Tiny Wooden Train",noteTr:"Ah\u015Fap lokomotifimizin t\xFCm par\xE7alar\u0131 s\u0131ms\u0131k\u0131 birle\u015Fti, \xE7uf \xE7uf!",noteEn:"All smooth blocks of our tiny wooden train snapped together!"},{id:"star_rocket",nameTr:"Y\u0131ld\u0131zl\u0131 Ah\u015Fap Roket",nameEn:"Starry Wooden Rocket",noteTr:"P\xFCr\xFCzs\xFCz ah\u015Fap roketimiz bulutlara do\u011Fru hayal yolculu\u011Funa haz\u0131r!",noteEn:"Our sanded wooden rocket is ready for a calm cloud journey!"},{id:"bird_nest_house",nameTr:"S\u0131cac\u0131k Ku\u015F Yuvas\u0131",nameEn:"Cozy Birdhouse Toy",noteTr:"Bah\xE7edeki minik ku\u015Flar i\xE7in s\u0131cac\u0131k bir ah\u015Fap yuva yapt\u0131n!",noteEn:"You crafted a cozy pastel wooden birdhouse for garden friends!"}],CRAFT_TOOLS_4=[{id:"soft_mallet",step:1,nameTr:"Yuvarlak Ah\u015Fap \xC7eki\xE7",nameEn:"Rounded Wooden Mallet",verbTr:"Par\xE7alar\u0131 Birle\u015Ftir",verbEn:"Join Pieces",color:"#E6B778"},{id:"smooth_sponge",step:2,nameTr:"Yumu\u015Fak Z\u0131mpara S\xFCngeri",nameEn:"Soft Sanding Sponge",verbTr:"P\xFCr\xFCzs\xFCzle\u015Ftir",verbEn:"Smooth Surface",color:"#F3D999"},{id:"pastel_brush",step:3,nameTr:"Su Bazl\u0131 Pastel F\u0131r\xE7a",nameEn:"Pastel Paint Brush",verbTr:"Pastel Boya S\xFCr",verbEn:"Paint Pastel",color:"#9EC9E2"},{id:"master_stamp",step:4,nameTr:"Alt\u0131n Usta Damgas\u0131",nameEn:"Golden Craft Stamp",verbTr:"Kart\u0131 Damgala",verbEn:"Stamp Keepsake",color:"#F2C96B"}],WOOD_GLAZES_4=[{id:"honey_oak",nameTr:"Bal Me\u015Fesi",nameEn:"Honey Oak",body:"#EAB875",accent:"#F7DC9F"},{id:"sky_mint",nameTr:"Nane G\xF6ky\xFCz\xFC",nameEn:"Mint Sky",body:"#9ED4BE",accent:"#CDECE0"},{id:"berry_blush",nameTr:"\xC7ilek Pembesi",nameEn:"Berry Blush",body:"#F0A6B4",accent:"#FAD4DC"},{id:"lavender_sky",nameTr:"Lavanta Bulutu",nameEn:"Lavender Cloud",body:"#B9B0E3",accent:"#E0DAF6"}];function drawWoodenToy(toyId,glazeId,buildStep=3,cx=0,cy=0,scale=1){const gl=WOOD_GLAZES_4.find(g=>g.id===glazeId)||WOOD_GLAZES_4[0],fillBody=buildStep>=3?gl.body:buildStep===2?"#F1D9B5":"#E8CAA0",fillAccent=buildStep>=3?gl.accent:"#DFBA88",sep=buildStep===0?14:0;let shape="";toyId==="mini_locomotive"?shape=`
+      <rect x="-78" y="${-20-sep}" width="92" height="56" rx="14" fill="${fillBody}" stroke="${INK}" stroke-width="3.6"/>
+      <rect x="6" y="${-54-sep}" width="66" height="90" rx="14" fill="${fillAccent}" stroke="${INK}" stroke-width="3.6"/>
+      <rect x="-62" y="${-56-sep}" width="24" height="38" rx="8" fill="${fillAccent}" stroke="${INK}" stroke-width="3.2"/>
+      <rect x="20" y="${-38-sep}" width="36" height="28" rx="8" fill="#FFF8E8" stroke="${INK}" stroke-width="2.8"/>
+      <circle cx="-46" cy="48" r="19" fill="#C98D59" stroke="${INK}" stroke-width="3.4"/>
+      <circle cx="34" cy="48" r="22" fill="#C98D59" stroke="${INK}" stroke-width="3.4"/>
+      <circle cx="-46" cy="48" r="7" fill="#FFF7E4"/>
+      <circle cx="34" cy="48" r="8" fill="#FFF7E4"/>
+    `:toyId==="star_rocket"?shape=`
+      <path d="M0,${-88-sep} C38,-50 46,6 42,46 L-42,46 C-46,6 -38,-50 0,${-88-sep} Z" fill="${fillBody}" stroke="${INK}" stroke-width="3.8"/>
+      <path d="M-42,10 L-70,52 L-36,46 Z" fill="${fillAccent}" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M42,10 L70,52 L36,46 Z" fill="${fillAccent}" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
+      <circle cx="0" cy="-14" r="21" fill="#FFF8E8" stroke="${INK}" stroke-width="3.2"/>
+      <polygon points="0,-24 4,-16 12,-16 6,-10 8,-2 0,-7 -8,-2 -6,-10 -12,-16 -4,-16" fill="#F2C85B" stroke="${INK}" stroke-width="1.8"/>
+    `:toyId==="bird_nest_house"?shape=`
+      <rect x="-56" y="-16" width="112" height="84" rx="14" fill="${fillBody}" stroke="${INK}" stroke-width="3.8"/>
+      <polygon points="-76,${-12-sep} 0,${-76-sep} 76,${-12-sep}" fill="${fillAccent}" stroke="${INK}" stroke-width="3.8" stroke-linejoin="round"/>
+      <circle cx="0" cy="18" r="20" fill="#6F5444" stroke="${INK}" stroke-width="3.2"/>
+      <rect x="-18" y="44" width="36" height="10" rx="5" fill="#C98D59" stroke="${INK}" stroke-width="2.6"/>
+    `:shape=`
+      <ellipse cx="-6" cy="12" rx="68" ry="40" fill="${fillBody}" stroke="${INK}" stroke-width="3.8"/>
+      <circle cx="42" cy="${-34-sep}" r="32" fill="${fillBody}" stroke="${INK}" stroke-width="3.8"/>
+      <path d="M68,${-34-sep} Q92,${-30-sep} 84,${-18-sep} Q70,${-18-sep} 64,${-24-sep} Z" fill="#F2A75C" stroke="${INK}" stroke-width="3"/>
+      <ellipse cx="-12" cy="10" rx="28" ry="16" fill="${fillAccent}" stroke="${INK}" stroke-width="2.8"/>
+      <circle cx="48" cy="${-40-sep}" r="4" fill="${INK}"/>
+      <circle cx="-32" cy="54" r="18" fill="#C98D59" stroke="${INK}" stroke-width="3.4"/>
+      <circle cx="30" cy="54" r="18" fill="#C98D59" stroke="${INK}" stroke-width="3.4"/>
+      <circle cx="-32" cy="54" r="6" fill="#FFF7E4"/>
+      <circle cx="30" cy="54" r="6" fill="#FFF7E4"/>
+    `;const sparkles=buildStep>=2?`<circle cx="-86" cy="-54" r="6" fill="#F6D574" stroke="${INK}" stroke-width="2"/>
+         <circle cx="88" cy="-42" r="5" fill="#F6D574" stroke="${INK}" stroke-width="2"/>`:"";return`<g transform="translate(${cx},${cy}) scale(${scale})">
+    ${shape}
+    ${sparkles}
+  </g>`}function drawCraftTool(toolId,cx,cy,scale=1){return toolId==="smooth_sponge"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <rect x="-56" y="-28" width="112" height="56" rx="18" fill="#F5DE9B" stroke="${INK}" stroke-width="3.6"/>
+      <rect x="-56" y="4" width="112" height="24" rx="12" fill="#D9B07C" stroke="${INK}" stroke-width="3"/>
+      <circle cx="-26" cy="-10" r="4" fill="#D5B265"/><circle cx="8" cy="-12" r="3.5" fill="#D5B265"/><circle cx="32" cy="-6" r="4" fill="#D5B265"/>
+    </g>`:toolId==="pastel_brush"?`<g transform="translate(${cx},${cy}) scale(${scale}) rotate(-28)">
+      <rect x="-12" y="-56" width="24" height="72" rx="10" fill="#E3B37B" stroke="${INK}" stroke-width="3.4"/>
+      <rect x="-16" y="10" width="32" height="14" rx="5" fill="#D8D2C8" stroke="${INK}" stroke-width="3"/>
+      <path d="M-16,24 L16,24 L20,54 Q0,66 -20,54 Z" fill="#9EC9E2" stroke="${INK}" stroke-width="3.4"/>
+    </g>`:toolId==="master_stamp"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <circle cx="0" cy="0" r="44" fill="#F6D16C" stroke="${INK}" stroke-width="3.6"/>
+      <circle cx="0" cy="0" r="32" fill="#FFF7DF" stroke="${INK}" stroke-width="2.6"/>
+      <polygon points="0,-20 6,-6 21,-6 9,3 14,18 0,9 -14,18 -9,3 -21,-6 -6,-6" fill="#E59B52" stroke="${INK}" stroke-width="2.2"/>
+    </g>`:`<g transform="translate(${cx},${cy}) scale(${scale}) rotate(-22)">
+    <rect x="-10" y="-8" width="20" height="74" rx="10" fill="#E6B778" stroke="${INK}" stroke-width="3.4"/>
+    <rect x="-46" y="-44" width="92" height="44" rx="18" fill="#D49A62" stroke="${INK}" stroke-width="3.6"/>
+    <rect x="-36" y="-36" width="72" height="12" rx="6" fill="#EAC18C" opacity="0.65"/>
+  </g>`}function renderCarpenterWorkbenchStageSvg(opts={}){const toyId=opts.toyId||"wooden_duck",glazeId=opts.glazeId||"honey_oak",buildStep=Math.max(0,Math.min(3,Number(opts.buildStep??0))),shelfView=!!opts.shelfView,toysBuiltCount=Number(opts.toysBuiltCount||0),stepLabels=["0/3 Par\xE7alar Haz\u0131r","1/3 Birle\u015Ftirildi","2/3 P\xFCr\xFCzs\xFCzle\u015Fti","3/3 Pastel Boyand\u0131!"];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562" width="1000" height="562" role="img" aria-label="Minik Marangoz Ah\u015Fap Oyuncak At\xF6lyesi">
+    <defs>
+      ${paperFilterDef("p106_paper")}
+      <linearGradient id="p106_wall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${shelfView?"#F3ECE0":"#FAF3E4"}"/>
+        <stop offset="100%" stop-color="${shelfView?"#E6DAC6":"#EFE2CB"}"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p106_paper)">
+      <rect width="1000" height="562" fill="url(#p106_wall)"/>
+      <!-- Sunlit Atelier Window on Left -->
+      <rect x="64" y="54" width="174" height="196" rx="22" fill="#DCEEFB" stroke="${INK}" stroke-width="3.8"/>
+      <line x1="151" y1="54" x2="151" y2="250" stroke="${INK}" stroke-width="3.2"/>
+      <line x1="64" y1="152" x2="238" y2="152" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="110" cy="102" r="20" fill="#FBE082" stroke="${INK}" stroke-width="2.4"/>
+      <!-- Pegboard with Rounded Safe Tools on Top Right -->
+      <rect x="744" y="58" width="194" height="184" rx="20" fill="#F6E8D0" stroke="${INK}" stroke-width="3.4"/>
+      ${drawCraftTool("soft_mallet",804,148,.56)}
+      ${drawCraftTool("pastel_brush",882,148,.56)}
+      <!-- Warm Wooden Workbench -->
+      <rect x="86" y="378" width="828" height="44" rx="16" fill="#D9A36B" stroke="${INK}" stroke-width="4"/>
+      <rect x="136" y="422" width="32" height="140" fill="#C28A54" stroke="${INK}" stroke-width="3.6"/>
+      <rect x="832" y="422" width="32" height="140" fill="#C28A54" stroke="${INK}" stroke-width="3.6"/>
+      <!-- Wooden Shavings / Cute Chips -->
+      <path d="M236,374 Q248,360 262,374" fill="none" stroke="#EBC998" stroke-width="6" stroke-linecap="round"/>
+      <path d="M726,374 Q742,358 756,374" fill="none" stroke="#EBC998" stroke-width="6" stroke-linecap="round"/>
+      <!-- Active Wooden Toy in Center -->
+      ${drawWoodenToy(toyId,glazeId,buildStep,500,304,1.18)}
+      <!-- Status Plaque -->
+      <rect x="336" y="454" width="328" height="52" rx="16" fill="#FFF9EE" stroke="${INK}" stroke-width="3.2"/>
+      <text x="500" y="486" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="19" font-weight="800" fill="${INK}">${stepLabels[buildStep]} \xB7 ${toysBuiltCount} OYUNCAK</text>
+    </g>
+  </svg>`}function renderWoodenToyCardSvg(toyId){const t=WOODEN_TOYS_4.find(x=>x.id===toyId)||WOODEN_TOYS_4[0],glazeMap={wooden_duck:"honey_oak",mini_locomotive:"sky_mint",star_rocket:"berry_blush",bird_nest_house:"lavender_sky"};return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${t.nameTr}">
+    <defs>${paperFilterDef(`p106_toy_${t.id}_paper`)}</defs>
+    <g filter="url(#p106_toy_${t.id}_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFF9F0" stroke="${INK}" stroke-width="4"/>
+      ${drawWoodenToy(t.id,glazeMap[t.id]||"honey_oak",3,120,126,.84)}
+    </g>
+  </svg>`}function renderCraftToolCardSvg(toolId){const tl=CRAFT_TOOLS_4.find(x=>x.id===toolId)||CRAFT_TOOLS_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${tl.nameTr}">
+    <defs>${paperFilterDef(`p106_tool_${tl.id}_paper`)}</defs>
+    <g filter="url(#p106_tool_${tl.id}_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFF9F0" stroke="${INK}" stroke-width="4"/>
+      <circle cx="120" cy="120" r="76" fill="${tl.color}" opacity="0.24"/>
+      ${drawCraftTool(tl.id,120,122,1.15)}
+    </g>
+  </svg>`}function buildTinyCarpenterCardSvg(opts={}){const childName=escapeXml((opts.childName||"Minik K\xE2\u015Fif").trim()),toy=WOODEN_TOYS_4.find(t=>t.id===opts.toyId)||WOODEN_TOYS_4[0],glaze=WOOD_GLAZES_4.find(g=>g.id===opts.glazeId)||WOOD_GLAZES_4[0],toysBuiltCount=Number(opts.toysBuiltCount||1),totalStars=Number(opts.totalStars||10),dateLabel=escapeXml(opts.dateLabel||new Date().toLocaleDateString("tr-TR"));return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Minik Usta At\xF6lye Hat\u0131ra Kart\u0131">
+    <defs>
+      ${paperFilterDef("p106_card_paper")}
+      <linearGradient id="p106_card_bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FFFDF7"/>
+        <stop offset="100%" stop-color="#F6EBD7"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p106_card_paper)">
+      <rect width="1200" height="800" fill="url(#p106_card_bg)"/>
+      <rect x="34" y="34" width="1132" height="732" rx="36" fill="none" stroke="${INK}" stroke-width="5"/>
+      <rect x="54" y="54" width="1092" height="692" rx="26" fill="none" stroke="#D9A36B" stroke-width="3" stroke-dasharray="14 10"/>
+      <!-- Header -->
+      <text x="600" y="128" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="22" font-weight="800" fill="#9A6B3F" letter-spacing="2">BOYA \xB7 DUY \xB7 S\xD6YLE \xB7 SEZON 2 \xB7 ODA 56</text>
+      <text x="600" y="190" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="48" font-weight="900" fill="${INK}">Minik Usta At\xF6lye Hat\u0131ra Kart\u0131</text>
+      <!-- Child Name Banner -->
+      <rect x="310" y="218" width="580" height="66" rx="20" fill="${glaze.accent}" stroke="${INK}" stroke-width="3.6"/>
+      <text x="600" y="262" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="34" font-weight="900" fill="${INK}">${childName}</text>
+      <!-- Centerpiece Crafted Wooden Toy -->
+      <rect x="370" y="310" width="460" height="256" rx="28" fill="#FFFDF9" stroke="${INK}" stroke-width="3.6"/>
+      ${drawWoodenToy(toy.id,glaze.id,3,600,442,1.15)}
+      <!-- Golden Stamp Seal on Right -->
+      ${drawCraftTool("master_stamp",972,438,1.32)}
+      <!-- Rounded Mallet on Left -->
+      ${drawCraftTool("soft_mallet",228,438,1.2)}
+      <!-- Bottom Details -->
+      <text x="600" y="622" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="26" font-weight="800" fill="${INK}">Eser: ${escapeXml(toy.nameTr)} \xB7 Renk: ${escapeXml(glaze.nameTr)}</text>
+      <text x="600" y="668" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="21" font-weight="700" fill="#6B584A">Tamamlanan Oyuncak: ${toysBuiltCount} \xB7 Toplam Y\u0131ld\u0131z: ${totalStars} \xB7 Tarih: ${dateLabel}</text>
+      <text x="600" y="714" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="18" font-weight="700" fill="#8C735F">Sab\u0131rla birle\u015Ftirdi\u011Fin ve sevgiyle boyad\u0131\u011F\u0131n her ah\u015Fap oyuncak bir masal ta\u015F\u0131r.</text>
+    </g>
+  </svg>`}function playCarpenterChimeCue(step=1,soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[[392,493.88],[440,554.37],[523.25,659.25,783.99]][Math.max(0,Math.min(2,step-1))].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle",osc.frequency.value=freq;const t0=ctx.currentTime+i*.09;gain.gain.setValueAtTime(.001,t0),gain.gain.exponentialRampToValueAtTime(.12,t0+.02),gain.gain.exponentialRampToValueAtTime(.001,t0+.32),osc.connect(gain),gain.connect(ctx.destination),osc.start(t0),osc.stop(t0+.34)})}catch{}}function exportPack106Bundle(){return{packId:106,slug:"106-minik-marangoz-ve-ahsap-oyuncak-v2",titleTr:"Minik Marangoz & Ah\u015Fap Oyuncak At\xF6lyesi UI Seti v2",assets:[{filename:"scene_01_sunny_wood_workbench.svg",svg:renderCarpenterWorkbenchStageSvg({toyId:"wooden_duck",glazeId:"honey_oak",buildStep:3,shelfView:!1,toysBuiltCount:2})},{filename:"scene_02_pastel_toy_display_shelf.svg",svg:renderCarpenterWorkbenchStageSvg({toyId:"star_rocket",glazeId:"sky_mint",buildStep:3,shelfView:!0,toysBuiltCount:4})},...WOODEN_TOYS_4.map((t,i)=>({filename:`toy_0${i+1}_${t.id}.svg`,svg:renderWoodenToyCardSvg(t.id)})),...CRAFT_TOOLS_4.map((tl,i)=>({filename:`tool_0${i+1}_${tl.id}.svg`,svg:renderCraftToolCardSvg(tl.id)}))]}}typeof window<"u"&&(window.BDS_PACK106={CARPENTER_SCENES_2,WOODEN_TOYS_4,CRAFT_TOOLS_4,WOOD_GLAZES_4,renderCarpenterWorkbenchStageSvg,renderWoodenToyCardSvg,renderCraftToolCardSvg,buildTinyCarpenterCardSvg,playCarpenterChimeCue,exportPack106Bundle})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}const WATERWHEEL_SCENES_2=[{id:"sunny_brook_waterwheel",titleTr:"G\xFCne\u015Fli \u015Eelale & Su \xC7ark\u0131 Bah\xE7esi",titleEn:"Sunny Waterfall & Waterwheel Garden",subtitleTr:"Su ak\u0131\u015F\u0131n\u0131 se\xE7, ah\u015Fap \xE7ark\u0131 d\xF6nd\xFCr ve berrak derenin sakin \u015Fark\u0131s\u0131n\u0131 dinle!"},{id:"misty_lantern_creek",titleTr:"Ak\u015Fam Fenerli Nil\xFCfer Deresi",titleEn:"Evening Lantern Lily Creek",subtitleTr:"Yumu\u015Fak ak\u015Fam \u0131\u015F\u0131\u011F\u0131nda su damlac\u0131klar\u0131 \xE7ark\u0131n kep\xE7elerinde par\u0131ld\u0131yor."}],WATERWHEEL_STYLES_4=[{id:"oak_wheel",nameTr:"S\u0131cak Me\u015Fe \xC7ark\u0131",nameEn:"Warm Oak Wheel",rim:"#C88D55",paddle:"#E6B982",hub:"#F3D27A",noteTr:"S\u0131cak me\u015Fe \xE7ark\u0131 berrak suyun g\xFCc\xFCyle usulca d\xF6n\xFCyor!",noteEn:"The warm oak waterwheel turns gently with clear brook energy!"},{id:"blossom_wheel",nameTr:"\xC7i\xE7ekli Bahar \xC7ark\u0131",nameEn:"Blossom Spring Wheel",rim:"#D98692",paddle:"#F6C5CE",hub:"#FCE18D",noteTr:"Pembe bahar \xE7i\xE7ekli \xE7ark dereye ne\u015Feli damlac\u0131klar serpiyor!",noteEn:"The spring blossom wheel splashes gentle sparkles across the stream!"},{id:"moss_mill",nameTr:"Yosunlu Orman De\u011Firmeni",nameEn:"Mossy Forest Mill",rim:"#7AA37D",paddle:"#B7D7B2",hub:"#E9C679",noteTr:"Yosunlu orman \xE7ark\u0131 temiz suyla do\u011Faya dost bir g\xFC\xE7 \xFCretiyor.",noteEn:"The mossy forest wheel creates clean, nature-friendly motion."},{id:"rainbow_bucket",nameTr:"G\xF6kku\u015Fa\u011F\u0131 Kep\xE7e \xC7ark\u0131",nameEn:"Rainbow Bucket Wheel",rim:"#6D9DC5",paddle:"#F2CC6B",hub:"#F29A8C",noteTr:"Renkli kep\xE7eler suyu g\xF6ky\xFCz\xFCne kald\u0131r\u0131p \u015Felale gibi b\u0131rak\u0131yor!",noteEn:"Colorful buckets lift the brook water and pour a playful cascade!"}],WATER_FLOWS_4=[{id:"gentle_droplet",level:1,nameTr:"Sakin Damlac\u0131k",nameEn:"Gentle Droplet",streamWidth:32,accent:"#9ED2E6",freq:440},{id:"clear_brook",level:2,nameTr:"Berrak Dere",nameEn:"Clear Brook",streamWidth:48,accent:"#78BAD8",freq:523.25},{id:"joyful_cascade",level:3,nameTr:"Ne\u015Feli \u015Eelale",nameEn:"Joyful Cascade",streamWidth:66,accent:"#549EC6",freq:659.25},{id:"lily_pebble",level:2,nameTr:"Nil\xFCfer & \xC7ak\u0131l",nameEn:"Lily & River Pebbles",streamWidth:50,accent:"#84B889",freq:587.33}];function drawWaterwheel(styleId,cx,cy,angleDeg=0,scale=1){const st=WATERWHEEL_STYLES_4.find(w=>w.id===styleId)||WATERWHEEL_STYLES_4[0],spokes=[0,45,90,135,180,225,270,315].map(deg=>`<g transform="rotate(${deg})">
+        <rect x="-7" y="-114" width="14" height="114" rx="5" fill="${st.rim}" stroke="${INK}" stroke-width="2.6"/>
+        <rect x="-22" y="-134" width="44" height="24" rx="9" fill="${st.paddle}" stroke="${INK}" stroke-width="3"/>
+      </g>`).join("");return`<g transform="translate(${cx},${cy}) scale(${scale})">
+    <g transform="rotate(${angleDeg})">
+      ${spokes}
+      <circle cx="0" cy="0" r="96" fill="none" stroke="${st.rim}" stroke-width="18"/>
+      <circle cx="0" cy="0" r="105" fill="none" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="0" cy="0" r="87" fill="none" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="0" cy="0" r="26" fill="${st.hub}" stroke="${INK}" stroke-width="3.6"/>
+      <circle cx="0" cy="0" r="9" fill="#FFF8E8" stroke="${INK}" stroke-width="2.4"/>
+    </g>
+  </g>`}function renderWaterwheelStageSvg(opts={}){const wheelStyleId=opts.wheelStyleId||"oak_wheel",flow=WATER_FLOWS_4.find(f=>f.id===opts.flowId)||WATER_FLOWS_4[1],angleDeg=Number(opts.angleDeg||0),evening=!!opts.evening,spunCount=Number(opts.spunCount||0),skyTop=evening?"#3A4A6B":"#D9EFFC",skyBot=evening?"#6D7FA1":"#FFF7E4",hillBack=evening?"#5B7C65":"#A9CF9E",hillFront=evening?"#4A6B56":"#8FBF86";return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562" width="1000" height="562" role="img" aria-label="\u015Eelale ve Ah\u015Fap Su \xC7ark\u0131 Bah\xE7esi Sahnesi">
+    <defs>
+      ${paperFilterDef("p107_paper")}
+      <linearGradient id="p107_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${skyTop}"/>
+        <stop offset="100%" stop-color="${skyBot}"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p107_paper)">
+      <rect width="1000" height="562" fill="url(#p107_sky)"/>
+      ${evening?`<circle cx="848" cy="96" r="40" fill="#FCE59B" stroke="${INK}" stroke-width="3.2"/>
+             <circle cx="712" cy="74" r="4.5" fill="#FFF7D6"/><circle cx="776" cy="126" r="4" fill="#FFF7D6"/>`:`<circle cx="848" cy="92" r="44" fill="#FBE082" stroke="${INK}" stroke-width="3.4"/>
+             <ellipse cx="640" cy="96" rx="68" ry="24" fill="#FFFFFF" opacity="0.9" stroke="${INK}" stroke-width="2.4"/>`}
+      <!-- Layered Hills & Mossy Waterfall Cliff on Left -->
+      <path d="M0,340 Q280,270 540,330 T1000,320 L1000,562 L0,562 Z" fill="${hillBack}" stroke="${INK}" stroke-width="3.4"/>
+      <path d="M0,154 L268,154 Q306,154 316,204 L344,412 L0,412 Z" fill="#C4B5A0" stroke="${INK}" stroke-width="3.8"/>
+      <path d="M0,154 Q134,126 276,156 Q244,186 154,180 Q68,192 0,174 Z" fill="${hillFront}" stroke="${INK}" stroke-width="3.2"/>
+      <!-- Wooden Water Chute & Flowing Cascade -->
+      <path d="M210,164 L424,184 L424,210 L210,192 Z" fill="#B9824E" stroke="${INK}" stroke-width="3.4"/>
+      <path d="M216,170 L416,188 C452,194 468,232 468,396 L${468-flow.streamWidth},396 C${468-flow.streamWidth},248 430,206 406,200 L216,184 Z" fill="${flow.accent}" opacity="0.86" stroke="${INK}" stroke-width="2.8"/>
+      <!-- Calm Brook Pool -->
+      <path d="M0,412 Q260,388 520,408 T1000,404 L1000,562 L0,562 Z" fill="#7AC0DC" stroke="${INK}" stroke-width="3.6"/>
+      <path d="M180,466 Q260,454 340,466" fill="none" stroke="#E4F5FC" stroke-width="5" stroke-linecap="round"/>
+      <path d="M620,458 Q720,444 820,458" fill="none" stroke="#E4F5FC" stroke-width="5" stroke-linecap="round"/>
+      <!-- Smooth River Pebbles & Lily Pad -->
+      <ellipse cx="148" cy="494" rx="34" ry="18" fill="#D5C8B8" stroke="${INK}" stroke-width="3"/>
+      <ellipse cx="148" cy="466" rx="24" ry="14" fill="#E6D9C7" stroke="${INK}" stroke-width="2.8"/>
+      <ellipse cx="148" cy="444" rx="15" ry="10" fill="#F2E7D8" stroke="${INK}" stroke-width="2.6"/>
+      <ellipse cx="792" cy="488" rx="46" ry="20" fill="#82B67B" stroke="${INK}" stroke-width="3"/>
+      <circle cx="796" cy="480" r="11" fill="#F7C7D4" stroke="${INK}" stroke-width="2.4"/>
+      <!-- Wooden Mill Support A-Frame & Rotating Waterwheel -->
+      <path d="M510,414 L568,284 L626,414" fill="none" stroke="#8C5F3B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M510,414 L568,284 L626,414" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      ${drawWaterwheel(wheelStyleId,568,286,angleDeg,1.02)}
+      <!-- Splash Droplets -->
+      <circle cx="448" cy="382" r="9" fill="#E9F8FE" stroke="${INK}" stroke-width="2.2"/>
+      <circle cx="486" cy="396" r="7" fill="#E9F8FE" stroke="${INK}" stroke-width="2"/>
+      <circle cx="426" cy="398" r="6" fill="#E9F8FE" stroke="${INK}" stroke-width="2"/>
+      <!-- Quiet Wooden Counter Plaque -->
+      <rect x="356" y="486" width="288" height="48" rx="15" fill="#FFF9EE" stroke="${INK}" stroke-width="3.2"/>
+      <text x="500" y="516" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="18" font-weight="800" fill="${INK}">${flow.nameTr.toUpperCase()} \xB7 ${spunCount} D\xD6N\xDC\u015E</text>
+    </g>
+  </svg>`}function renderWaterwheelCardSvg(styleId){const st=WATERWHEEL_STYLES_4.find(w=>w.id===styleId)||WATERWHEEL_STYLES_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${st.nameTr}">
+    <defs>${paperFilterDef(`p107_w_${st.id}_paper`)}</defs>
+    <g filter="url(#p107_w_${st.id}_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFFDF7" stroke="${INK}" stroke-width="4"/>
+      <circle cx="120" cy="120" r="78" fill="${st.paddle}" opacity="0.22"/>
+      ${drawWaterwheel(st.id,120,120,15,.62)}
+    </g>
+  </svg>`}function renderWaterFlowCardSvg(flowId){const fl=WATER_FLOWS_4.find(f=>f.id===flowId)||WATER_FLOWS_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${fl.nameTr}">
+    <defs>${paperFilterDef(`p107_fl_${fl.id}_paper`)}</defs>
+    <g filter="url(#p107_fl_${fl.id}_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFFDF7" stroke="${INK}" stroke-width="4"/>
+      <path d="M120,44 C154,92 172,124 172,146 A52,52 0 1,1 68,146 C68,124 86,92 120,44 Z" fill="${fl.accent}" stroke="${INK}" stroke-width="3.8"/>
+      <ellipse cx="102" cy="134" rx="10" ry="18" fill="#FFFFFF" opacity="0.72" transform="rotate(-18 102 134)"/>
+    </g>
+  </svg>`}function playWaterwheelCue(level=2,soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;(level>=3?[440,523.25,659.25,783.99]:level===2?[392,493.88,587.33]:[392,440]).forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.value=freq;const t0=ctx.currentTime+i*.09;gain.gain.setValueAtTime(.001,t0),gain.gain.exponentialRampToValueAtTime(.11,t0+.02),gain.gain.exponentialRampToValueAtTime(.001,t0+.34),osc.connect(gain),gain.connect(ctx.destination),osc.start(t0),osc.stop(t0+.36)})}catch{}}function exportPack107Bundle(){return{packId:107,slug:"107-selale-ve-ahsap-su-carki-bahcesi-v2",titleTr:"\u015Eelale & Ah\u015Fap Su \xC7ark\u0131 Bah\xE7esi UI Seti v2",assets:[{filename:"scene_01_sunny_brook_waterwheel.svg",svg:renderWaterwheelStageSvg({wheelStyleId:"oak_wheel",flowId:"clear_brook",angleDeg:30,evening:!1,spunCount:4})},{filename:"scene_02_misty_lantern_creek.svg",svg:renderWaterwheelStageSvg({wheelStyleId:"blossom_wheel",flowId:"joyful_cascade",angleDeg:60,evening:!0,spunCount:7})},...WATERWHEEL_STYLES_4.map((w,i)=>({filename:`wheel_0${i+1}_${w.id}.svg`,svg:renderWaterwheelCardSvg(w.id)})),...WATER_FLOWS_4.map((f,i)=>({filename:`flow_0${i+1}_${f.id}.svg`,svg:renderWaterFlowCardSvg(f.id)}))]}}typeof window<"u"&&(window.BDS_PACK107={WATERWHEEL_SCENES_2,WATERWHEEL_STYLES_4,WATER_FLOWS_4,renderWaterwheelStageSvg,renderWaterwheelCardSvg,renderWaterFlowCardSvg,playWaterwheelCue,exportPack107Bundle})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}const WIND_CHIME_SCENES_2=[{id:"sunny_bamboo_courtyard",titleTr:"G\xFCne\u015Fli Bambu R\xFCzg\xE2r \xC7an\u0131 Bah\xE7esi",titleEn:"Sunny Bamboo Wind Chime Garden",subtitleTr:"\xC7an borular\u0131na tek tek dokun ya da sakin bir esinti g\xF6nderip r\xFCzg\xE2r melodisini dinle!"},{id:"golden_sunset_breeze",titleTr:"Alt\u0131n G\xFCn Bat\u0131m\u0131 Ses K\xF6\u015Fesi",titleEn:"Golden Sunset Sound Corner",subtitleTr:"Ak\u015Fam melteminde sallanan bambu \xE7anlar\u0131 bah\xE7eye huzurlu notalar f\u0131s\u0131ld\u0131yor."}],CHIME_MATERIALS_4=[{id:"golden_bamboo",nameTr:"Alt\u0131n Bambu",nameEn:"Golden Bamboo",tubeFill:"#E5C67E",tubeShade:"#CCA656",topFill:"#B68952",noteTr:"Alt\u0131n bambu borular esintiyle yumu\u015Fac\u0131k bir orman melodisi \xE7ald\u0131!",noteEn:"Golden bamboo tubes played a warm forest breeze melody!"},{id:"pastel_ceramic",nameTr:"Pastel Seramik",nameEn:"Pastel Ceramic",tubeFill:"#A7D0E4",tubeShade:"#7FB2CC",topFill:"#F2B8B0",noteTr:"Pastel seramik \xE7anlar g\xF6ky\xFCz\xFC gibi berrak ve sakin \xE7\u0131nlad\u0131!",noteEn:"Pastel ceramic chimes rang clear and calm like the morning sky!"},{id:"sea_shell",nameTr:"Sedef Deniz Kabu\u011Fu",nameEn:"Pearl Seashell",tubeFill:"#F7D6DE",tubeShade:"#E6AEBD",topFill:"#E7C58B",noteTr:"Deniz kabu\u011Fu \xE7anlar\u0131 k\u0131y\u0131n\u0131n \u0131l\u0131k meltemini bah\xE7eye ta\u015F\u0131d\u0131!",noteEn:"Seashell chimes brought a soft seaside breeze into our garden!"},{id:"wood_star",nameTr:"Y\u0131ld\u0131zl\u0131 Ah\u015Fap",nameEn:"Starry Wood",tubeFill:"#B9D6B0",tubeShade:"#8FB585",topFill:"#D49A64",noteTr:"Y\u0131ld\u0131zl\u0131 ah\u015Fap \xE7anlar ksilofon gibi ne\u015Feli notalar s\xF6yledi!",noteEn:"Starry wooden chimes sang cheerful xylophone notes in the wind!"}],WIND_TAGS_4=[{id:"paper_crane",nameTr:"K\xE2\u011F\u0131t Turna",nameEn:"Paper Crane",fill:"#FFF4DA"},{id:"green_leaf",nameTr:"Ye\u015Fil Yaprak",nameEn:"Green Leaf",fill:"#A7D39C"},{id:"cloud_heart",nameTr:"Bulut Kalp",nameEn:"Cloud Heart",fill:"#F4B8C4"},{id:"sun_ribbon",nameTr:"G\xFCne\u015F Kurdelesi",nameEn:"Sun Ribbon",fill:"#F7D57E"}],CHIME_TUBES_4=[{idx:0,labelTr:"Do",freq:523.25,height:158},{idx:1,labelTr:"Re",freq:587.33,height:140},{idx:2,labelTr:"Mi",freq:659.25,height:124},{idx:3,labelTr:"Sol",freq:783.99,height:106}];function drawWindTag(tagId,cx,cy,scale=1){const tg=WIND_TAGS_4.find(t=>t.id===tagId)||WIND_TAGS_4[0];let glyph="";return tagId==="green_leaf"?glyph=`<path d="M0,-30 C24,-12 24,18 0,34 C-24,18 -24,-12 0,-30 Z" fill="${tg.fill}" stroke="${INK}" stroke-width="3"/>
+      <line x1="0" y1="-22" x2="0" y2="30" stroke="${INK}" stroke-width="2.2"/>`:tagId==="cloud_heart"?glyph=`<path d="M0,28 C-30,8 -32,-18 -14,-24 C-4,-27 0,-18 0,-12 C0,-18 4,-27 14,-24 C32,-18 30,8 0,28 Z" fill="${tg.fill}" stroke="${INK}" stroke-width="3"/>`:tagId==="sun_ribbon"?glyph=`<circle cx="0" cy="-4" r="22" fill="${tg.fill}" stroke="${INK}" stroke-width="3"/>
+      <path d="M-10,16 L-16,44 L0,36 L16,44 L10,16" fill="#F29E8E" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`:glyph=`<polygon points="0,-28 28,4 0,16 -28,4" fill="${tg.fill}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+      <polygon points="0,4 16,32 0,22 -16,32" fill="#F6D585" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`,`<g transform="translate(${cx},${cy}) scale(${scale})">${glyph}</g>`}function renderWindChimeStageSvg(opts={}){const mat=CHIME_MATERIALS_4.find(m=>m.id===opts.materialId)||CHIME_MATERIALS_4[0],tagId=opts.tagId||"green_leaf",activeTube=typeof opts.activeTube=="number"?opts.activeTube:-1,swayDeg=Number(opts.swayDeg||0),sunset=!!opts.sunset,playedCount=Number(opts.playedCount||0),skyTop=sunset?"#F3B88C":"#D9F0E6",skyBot=sunset?"#FCE6B8":"#FFF8E8",tubesMarkup=CHIME_TUBES_4.map((t,i)=>{const x=-96+i*64,isHit=activeTube===i,tilt=swayDeg+(isHit?i%2===0?-7:7:0);return`<g transform="translate(${x},0) rotate(${tilt})">
+      <line x1="0" y1="0" x2="0" y2="34" stroke="${INK}" stroke-width="2.6"/>
+      <rect x="-15" y="34" width="30" height="${t.height}" rx="12" fill="${isHit?"#FFF5C4":mat.tubeFill}" stroke="${INK}" stroke-width="3.4"/>
+      <line x1="-14" y1="${34+t.height*.48}" x2="14" y2="${34+t.height*.48}" stroke="${mat.tubeShade}" stroke-width="4"/>
+      <text x="0" y="${34+t.height-14}" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="14" font-weight="800" fill="${INK}">${t.labelTr}</text>
+    </g>`}).join("");return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562" width="1000" height="562" role="img" aria-label="Bambu R\xFCzg\xE2r \xC7an\u0131 Sahnesi">
+    <defs>
+      ${paperFilterDef("p108_paper")}
+      <linearGradient id="p108_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${skyTop}"/>
+        <stop offset="100%" stop-color="${skyBot}"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p108_paper)">
+      <rect width="1000" height="562" fill="url(#p108_sky)"/>
+      <circle cx="836" cy="108" r="46" fill="${sunset?"#F5A66E":"#FBE082"}" stroke="${INK}" stroke-width="3.4"/>
+      <!-- Bamboo Stalks on Left & Right -->
+      <rect x="64" y="40" width="24" height="522" rx="10" fill="#8DBB82" stroke="${INK}" stroke-width="3.4"/>
+      <rect x="104" y="90" width="20" height="472" rx="9" fill="#A8CE9A" stroke="${INK}" stroke-width="3.2"/>
+      <rect x="896" y="54" width="24" height="508" rx="10" fill="#8DBB82" stroke="${INK}" stroke-width="3.4"/>
+      <!-- Garden Hill -->
+      <path d="M0,458 Q280,418 520,446 T1000,438 L1000,562 L0,562 Z" fill="#A9CFA0" stroke="${INK}" stroke-width="3.4"/>
+      <!-- Horizontal Wooden Pergola Beam -->
+      <rect x="180" y="52" width="640" height="28" rx="12" fill="#C48F59" stroke="${INK}" stroke-width="3.8"/>
+      <!-- Hanging Wind Chime Assembly -->
+      <g transform="translate(500,80)">
+        <line x1="0" y1="0" x2="0" y2="44" stroke="${INK}" stroke-width="3.4"/>
+        <ellipse cx="0" cy="54" rx="134" ry="22" fill="${mat.topFill}" stroke="${INK}" stroke-width="3.8"/>
+        <g transform="translate(0,68)">
+          ${tubesMarkup}
+          <!-- Center Striker & Wind Catcher Tag -->
+          <g transform="rotate(${swayDeg*1.4})">
+            <line x1="0" y1="0" x2="0" y2="194" stroke="${INK}" stroke-width="2.8"/>
+            <circle cx="0" cy="112" r="14" fill="#E8B872" stroke="${INK}" stroke-width="3"/>
+            ${drawWindTag(tagId,0,224,1.08)}
+          </g>
+        </g>
+      </g>
+      <!-- Soft Breeze Ribbons -->
+      <path d="M210,238 Q266,222 314,238" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.78"/>
+      <path d="M686,274 Q746,258 798,274" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.78"/>
+      <!-- Quiet Counter Plaque -->
+      <rect x="352" y="486" width="296" height="48" rx="15" fill="#FFF9EE" stroke="${INK}" stroke-width="3.2"/>
+      <text x="500" y="516" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="18" font-weight="800" fill="${INK}">${mat.nameTr.toUpperCase()} \xB7 ${playedCount} MELOD\u0130</text>
+    </g>
+  </svg>`}function renderChimeMaterialCardSvg(materialId){const mat=CHIME_MATERIALS_4.find(m=>m.id===materialId)||CHIME_MATERIALS_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${mat.nameTr}">
+    <defs>${paperFilterDef(`p108_m_${mat.id}_paper`)}</defs>
+    <g filter="url(#p108_m_${mat.id}_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFFDF7" stroke="${INK}" stroke-width="4"/>
+      <ellipse cx="120" cy="54" rx="68" ry="14" fill="${mat.topFill}" stroke="${INK}" stroke-width="3.4"/>
+      <rect x="68" y="72" width="24" height="114" rx="10" fill="${mat.tubeFill}" stroke="${INK}" stroke-width="3.2"/>
+      <rect x="108" y="72" width="24" height="96" rx="10" fill="${mat.tubeFill}" stroke="${INK}" stroke-width="3.2"/>
+      <rect x="148" y="72" width="24" height="78" rx="10" fill="${mat.tubeFill}" stroke="${INK}" stroke-width="3.2"/>
+    </g>
+  </svg>`}function renderWindTagCardSvg(tagId){const tg=WIND_TAGS_4.find(t=>t.id===tagId)||WIND_TAGS_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${tg.nameTr}">
+    <defs>${paperFilterDef(`p108_t_${tg.id}_paper`)}</defs>
+    <g filter="url(#p108_t_${tg.id}_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFFDF7" stroke="${INK}" stroke-width="4"/>
+      <line x1="120" y1="30" x2="120" y2="86" stroke="${INK}" stroke-width="3"/>
+      ${drawWindTag(tg.id,120,126,1.55)}
+    </g>
+  </svg>`}function playWindChimeCue(tubeIdx=-1,soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;(tubeIdx>=0&&tubeIdx<CHIME_TUBES_4.length?[CHIME_TUBES_4[tubeIdx].freq]:CHIME_TUBES_4.map(t=>t.freq)).forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.value=freq;const t0=ctx.currentTime+i*.13;gain.gain.setValueAtTime(.001,t0),gain.gain.exponentialRampToValueAtTime(.11,t0+.02),gain.gain.exponentialRampToValueAtTime(.001,t0+.55),osc.connect(gain),gain.connect(ctx.destination),osc.start(t0),osc.stop(t0+.58)})}catch{}}function exportPack108Bundle(){return{packId:108,slug:"108-bambu-ruzgar-cani-ve-ses-bahcesi-v2",titleTr:"Bambu R\xFCzg\xE2r \xC7an\u0131 & Ses Bah\xE7esi UI Seti v2",assets:[{filename:"scene_01_sunny_bamboo_courtyard.svg",svg:renderWindChimeStageSvg({materialId:"golden_bamboo",tagId:"green_leaf",activeTube:1,swayDeg:4,sunset:!1,playedCount:5})},{filename:"scene_02_golden_sunset_breeze.svg",svg:renderWindChimeStageSvg({materialId:"pastel_ceramic",tagId:"paper_crane",activeTube:2,swayDeg:-5,sunset:!0,playedCount:8})},...CHIME_MATERIALS_4.map((m,i)=>({filename:`chime_0${i+1}_${m.id}.svg`,svg:renderChimeMaterialCardSvg(m.id)})),...WIND_TAGS_4.map((t,i)=>({filename:`tag_0${i+1}_${t.id}.svg`,svg:renderWindTagCardSvg(t.id)}))]}}typeof window<"u"&&(window.BDS_PACK108={WIND_CHIME_SCENES_2,CHIME_MATERIALS_4,WIND_TAGS_4,CHIME_TUBES_4,renderWindChimeStageSvg,renderChimeMaterialCardSvg,renderWindTagCardSvg,playWindChimeCue,exportPack108Bundle})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}function escapeXml(str){return String(str||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;")}const HERBARIUM_SCENES_2=[{id:"sunny_botany_desk",titleTr:"G\xFCne\u015Fli Do\u011Fa Herbaryumu Masas\u0131",titleEn:"Sunny Nature Herbarium Desk",subtitleTr:"Yapraklar\u0131n\u0131 se\xE7ip a\xE7\u0131k defterine presle, damgan\u0131 bas ve 1200\xD7800 herbaryum sayfan\u0131 indir!"},{id:"autumn_leaf_press_corner",titleTr:"Sonbahar Yaprak Presi K\xF6\u015Fesi",titleEn:"Autumn Leaf Press Corner",subtitleTr:"Her kurutulmu\u015F yaprak ormandaki bir mevsimin s\u0131cac\u0131k hat\u0131ras\u0131n\u0131 saklar."}],BOTANICAL_LEAVES_4=[{id:"maple_leaf",nameTr:"Ak\xE7aa\u011Fa\xE7 Yapra\u011F\u0131",nameEn:"Maple Leaf",fill:"#E58E65",vein:"#A55132",noteTr:"Tar\xE7\u0131n rengi ak\xE7aa\u011Fa\xE7 yapra\u011F\u0131 defterine y\u0131ld\u0131z gibi yerle\u015Fti!",noteEn:"The cinnamon maple leaf pressed onto your page like an autumn star!"},{id:"oak_leaf",nameTr:"Me\u015Fe Yapra\u011F\u0131",nameEn:"Oak Leaf",fill:"#D8A85B",vein:"#94682A",noteTr:"Dalgal\u0131 kenarl\u0131 alt\u0131n me\u015Fe yapra\u011F\u0131 g\xFC\xE7l\xFC ormanlar\u0131n sembol\xFCd\xFCr.",noteEn:"The wavy golden oak leaf is a gentle symbol of strong forests."},{id:"ginkgo_leaf",nameTr:"Ginkgo Yelpaze Yapra\u011F\u0131",nameEn:"Ginkgo Fan Leaf",fill:"#F2D16B",vein:"#AE8B2D",noteTr:"Alt\u0131n yelpaze bi\xE7imli ginkgo yapra\u011F\u0131 g\xFCne\u015F \u0131\u015F\u0131\u011F\u0131 gibi parl\u0131yor!",noteEn:"The golden fan-shaped ginkgo leaf glows like warm afternoon sun!"},{id:"fern_leaf",nameTr:"Ye\u015Fil E\u011Frelti Otu",nameEn:"Forest Fern Frond",fill:"#89B882",vein:"#4A7545",noteTr:"Dantel gibi ye\u015Fil e\u011Frelti otu yapra\u011F\u0131 herbaryumuna bahar getirdi!",noteEn:"The lacy green fern frond brought fresh spring calm to your book!"}],BOTANICAL_STAMPS_4=[{id:"autumn_seal",nameTr:"Sonbahar M\xFChr\xFC",nameEn:"Autumn Seal",color:"#D97B59"},{id:"daisy_tape",nameTr:"Papatya Band\u0131",nameEn:"Daisy Washi Tape",color:"#F3D37A"},{id:"gold_pinecone",nameTr:"Alt\u0131n Kozalak",nameEn:"Golden Pinecone",color:"#C48F59"},{id:"butterfly_tag",nameTr:"Kelebek Etiketi",nameEn:"Butterfly Tag",color:"#9AC5DF"}];function drawBotanicalLeaf(leafId,cx,cy,scale=1,rot=0){const lf=BOTANICAL_LEAVES_4.find(l=>l.id===leafId)||BOTANICAL_LEAVES_4[0];let shape="";return leafId==="ginkgo_leaf"?shape=`
+      <path d="M0,48 L0,16 C-48,4 -56,-34 -34,-50 C-18,-58 -6,-42 0,-30 C6,-42 18,-58 34,-50 C56,-34 48,4 0,16 Z" fill="${lf.fill}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <line x1="0" y1="16" x2="-22" y2="-36" stroke="${lf.vein}" stroke-width="2"/>
+      <line x1="0" y1="16" x2="22" y2="-36" stroke="${lf.vein}" stroke-width="2"/>
+      <line x1="0" y1="16" x2="0" y2="-28" stroke="${lf.vein}" stroke-width="2"/>
+    `:leafId==="oak_leaf"?shape=`
+      <path d="M0,54 L0,36 C-26,34 -36,16 -22,6 C-38,-2 -34,-24 -16,-24 C-22,-42 -8,-58 0,-58 C8,-58 22,-42 16,-24 C34,-24 38,-2 22,6 C36,16 26,34 0,36 Z" fill="${lf.fill}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <line x1="0" y1="52" x2="0" y2="-46" stroke="${lf.vein}" stroke-width="2.4"/>
+      <line x1="0" y1="12" x2="-18" y2="-4" stroke="${lf.vein}" stroke-width="2"/>
+      <line x1="0" y1="12" x2="18" y2="-4" stroke="${lf.vein}" stroke-width="2"/>
+    `:leafId==="fern_leaf"?shape=`
+      <line x1="0" y1="54" x2="0" y2="-54" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>
+      ${[-38,-20,-2,16,32].map((y,idx)=>{const w=14+(4-Math.abs(idx-2))*8;return`<ellipse cx="-${w*.72}" cy="${y}" rx="${w*.72}" ry="7.5" fill="${lf.fill}" stroke="${INK}" stroke-width="2.2" transform="rotate(-16 -${w*.72} ${y})"/>
+            <ellipse cx="${w*.72}" cy="${y}" rx="${w*.72}" ry="7.5" fill="${lf.fill}" stroke="${INK}" stroke-width="2.2" transform="rotate(16 ${w*.72} ${y})"/>`}).join("")}
+    `:shape=`
+      <path d="M0,56 L0,28 L-34,34 L-24,14 L-50,0 L-22,-10 L-32,-34 L-10,-24 L0,-56 L10,-24 L32,-34 L22,-10 L50,0 L24,14 L34,34 L0,28 Z" fill="${lf.fill}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <line x1="0" y1="52" x2="0" y2="-42" stroke="${lf.vein}" stroke-width="2.4"/>
+      <line x1="0" y1="8" x2="-34" y2="-4" stroke="${lf.vein}" stroke-width="2"/>
+      <line x1="0" y1="8" x2="34" y2="-4" stroke="${lf.vein}" stroke-width="2"/>
+    `,`<g transform="translate(${cx},${cy}) rotate(${rot}) scale(${scale})">${shape}</g>`}function drawBotanicalStamp(stampId,cx,cy,scale=1){const st=BOTANICAL_STAMPS_4.find(s=>s.id===stampId)||BOTANICAL_STAMPS_4[0];return`<g transform="translate(${cx},${cy}) scale(${scale})">
+    <circle cx="0" cy="0" r="38" fill="${st.color}" stroke="${INK}" stroke-width="3.2"/>
+    <circle cx="0" cy="0" r="28" fill="#FFFDF7" stroke="${INK}" stroke-width="2.2" stroke-dasharray="5 4"/>
+    <polygon points="0,-16 5,-5 17,-5 7,3 11,15 0,8 -11,15 -7,3 -17,-5 -5,-5" fill="${st.color}" stroke="${INK}" stroke-width="2"/>
+  </g>`}function renderHerbariumDeskStageSvg(opts={}){const pressedLeaves=Array.isArray(opts.pressedLeaves)&&opts.pressedLeaves.length>0?opts.pressedLeaves.slice(0,4):["maple_leaf","ginkgo_leaf"],stampId=opts.stampId||"autumn_seal",autumnDesk=!!opts.autumnDesk,pagesDownloaded=Number(opts.pagesDownloaded||0),slots=[{x:300,y:210,rot:-10},{x:430,y:344,rot:8},{x:602,y:214,rot:12},{x:710,y:348,rot:-8}],leafMarkup=pressedLeaves.map((lid,idx)=>{const sl=slots[idx%slots.length];return`<g>
+        <rect x="${sl.x-42}" y="${sl.y+30}" width="84" height="16" rx="5" fill="#F3D999" opacity="0.88" stroke="${INK}" stroke-width="2" transform="rotate(${sl.rot*.4} ${sl.x} ${sl.y+38})"/>
+        ${drawBotanicalLeaf(lid,sl.x,sl.y,1.05,sl.rot)}
+      </g>`}).join("");return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562" width="1000" height="562" role="img" aria-label="Kuru Yaprak Defteri ve Do\u011Fa Herbaryumu">
+    <defs>
+      ${paperFilterDef("p109_paper")}
+      <linearGradient id="p109_desk" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${autumnDesk?"#E9D4B5":"#EFE3CE"}"/>
+        <stop offset="100%" stop-color="${autumnDesk?"#D9BA92":"#E2D0B4"}"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p109_paper)">
+      <rect width="1000" height="562" fill="url(#p109_desk)"/>
+      <!-- Open Herbarium Book Cover & Cream Pages -->
+      <rect x="134" y="54" width="732" height="444" rx="28" fill="#8C6245" stroke="${INK}" stroke-width="4.2"/>
+      <rect x="156" y="72" width="340" height="408" rx="14" fill="#FFFDF6" stroke="${INK}" stroke-width="3.2"/>
+      <rect x="504" y="72" width="340" height="408" rx="14" fill="#FFFDF6" stroke="${INK}" stroke-width="3.2"/>
+      <line x1="500" y1="72" x2="500" y2="480" stroke="${INK}" stroke-width="3.4"/>
+      <!-- Soft Notebook Lines -->
+      <line x1="184" y1="430" x2="464" y2="430" stroke="#DDD2C0" stroke-width="2.4"/>
+      <line x1="534" y1="430" x2="814" y2="430" stroke="#DDD2C0" stroke-width="2.4"/>
+      <!-- Pressed Leaves on Open Pages -->
+      ${leafMarkup}
+      <!-- Chosen Botanical Stamp -->
+      ${drawBotanicalStamp(stampId,774,146,.96)}
+      <!-- Bottom Notebook Label -->
+      <rect x="336" y="498" width="328" height="44" rx="14" fill="#FFF9EE" stroke="${INK}" stroke-width="3"/>
+      <text x="500" y="526" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="18" font-weight="800" fill="${INK}">${pressedLeaves.length}/4 YAPRAK \xB7 ${pagesDownloaded} HERBARYUM SAYFASI</text>
+    </g>
+  </svg>`}function renderBotanicalLeafCardSvg(leafId){const lf=BOTANICAL_LEAVES_4.find(l=>l.id===leafId)||BOTANICAL_LEAVES_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${lf.nameTr}">
+    <defs>${paperFilterDef(`p109_lf_${lf.id}_paper`)}</defs>
+    <g filter="url(#p109_lf_${lf.id}_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFFDF7" stroke="${INK}" stroke-width="4"/>
+      <circle cx="120" cy="120" r="76" fill="${lf.fill}" opacity="0.22"/>
+      ${drawBotanicalLeaf(lf.id,120,122,1.32,0)}
+    </g>
+  </svg>`}function renderBotanicalStampCardSvg(stampId){const st=BOTANICAL_STAMPS_4.find(s=>s.id===stampId)||BOTANICAL_STAMPS_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${st.nameTr}">
+    <defs>${paperFilterDef(`p109_st_${st.id}_paper`)}</defs>
+    <g filter="url(#p109_st_${st.id}_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFFDF7" stroke="${INK}" stroke-width="4"/>
+      ${drawBotanicalStamp(st.id,120,120,1.65)}
+    </g>
+  </svg>`}function buildHerbariumPageSvg(opts={}){const childName=escapeXml((opts.childName||"Minik Do\u011Fa K\xE2\u015Fifi").trim()),leaves=Array.isArray(opts.pressedLeaves)&&opts.pressedLeaves.length>0?opts.pressedLeaves.slice(0,4):["maple_leaf","oak_leaf","ginkgo_leaf","fern_leaf"],stamp=BOTANICAL_STAMPS_4.find(s=>s.id===opts.stampId)||BOTANICAL_STAMPS_4[0],totalStars=Number(opts.totalStars||10),dateLabel=escapeXml(opts.dateLabel||new Date().toLocaleDateString("tr-TR")),leafSlots=[240,480,720,960],leafCards=leaves.map((lid,idx)=>{const lf=BOTANICAL_LEAVES_4.find(l=>l.id===lid)||BOTANICAL_LEAVES_4[0],cx=leafSlots[idx%leafSlots.length];return`<g>
+        <rect x="${cx-94}" y="308" width="188" height="244" rx="24" fill="#FFFDF8" stroke="${INK}" stroke-width="3.2"/>
+        ${drawBotanicalLeaf(lf.id,cx,412,1.15,idx%2===0?-6:6)}
+        <text x="${cx}" y="528" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="16" font-weight="800" fill="${INK}">${escapeXml(lf.nameTr)}</text>
+      </g>`}).join("");return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Do\u011Fa Herbaryumu Hat\u0131ra Sayfas\u0131">
+    <defs>
+      ${paperFilterDef("p109_page_paper")}
+      <linearGradient id="p109_page_bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FFFDF7"/>
+        <stop offset="100%" stop-color="#F4EAD7"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p109_page_paper)">
+      <rect width="1200" height="800" fill="url(#p109_page_bg)"/>
+      <rect x="34" y="34" width="1132" height="732" rx="34" fill="none" stroke="${INK}" stroke-width="4.8"/>
+      <rect x="54" y="54" width="1092" height="692" rx="24" fill="none" stroke="#B68952" stroke-width="2.6" stroke-dasharray="12 8"/>
+      <text x="600" y="124" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="21" font-weight="800" fill="#8C6245" letter-spacing="2">BOYA \xB7 DUY \xB7 S\xD6YLE \xB7 SEZON 2 \xB7 ODA 59 \xB7 1.300+ SVG</text>
+      <text x="600" y="186" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="46" font-weight="900" fill="${INK}">Do\u011Fa Herbaryumu Hat\u0131ra Sayfas\u0131</text>
+      <rect x="320" y="214" width="560" height="62" rx="18" fill="#F6E5C6" stroke="${INK}" stroke-width="3.4"/>
+      <text x="600" y="255" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="32" font-weight="900" fill="${INK}">${childName}</text>
+      ${leafCards}
+      ${drawBotanicalStamp(stamp.id,1054,152,1.18)}
+      <text x="600" y="624" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="24" font-weight="800" fill="${INK}">Preslenen Yaprak: ${leaves.length}/4 \xB7 Damga: ${escapeXml(stamp.nameTr)}</text>
+      <text x="600" y="670" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="20" font-weight="700" fill="#6B584A">Toplam Y\u0131ld\u0131z: ${totalStars} \xB7 Tarih: ${dateLabel}</text>
+      <text x="600" y="714" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="18" font-weight="700" fill="#8C735F">Do\u011Fan\u0131n her yapra\u011F\u0131 merakla bakan g\xF6zlere sakin bir hik\xE2ye anlat\u0131r.</text>
+    </g>
+  </svg>`}function playHerbariumPressCue(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[493.88,659.25,783.99].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle",osc.frequency.value=freq;const t0=ctx.currentTime+i*.09;gain.gain.setValueAtTime(.001,t0),gain.gain.exponentialRampToValueAtTime(.1,t0+.02),gain.gain.exponentialRampToValueAtTime(.001,t0+.36),osc.connect(gain),gain.connect(ctx.destination),osc.start(t0),osc.stop(t0+.38)})}catch{}}function exportPack109Bundle(){return{packId:109,slug:"109-kuru-yaprak-defteri-ve-doga-herbaryumu-v2",titleTr:"Kuru Yaprak Defteri & Do\u011Fa Herbaryumu UI Seti v2",assets:[{filename:"scene_01_sunny_botany_desk.svg",svg:renderHerbariumDeskStageSvg({pressedLeaves:["maple_leaf","oak_leaf","ginkgo_leaf"],stampId:"autumn_seal",autumnDesk:!1,pagesDownloaded:2})},{filename:"scene_02_autumn_leaf_press_corner.svg",svg:renderHerbariumDeskStageSvg({pressedLeaves:["maple_leaf","oak_leaf","ginkgo_leaf","fern_leaf"],stampId:"gold_pinecone",autumnDesk:!0,pagesDownloaded:4})},...BOTANICAL_LEAVES_4.map((l,i)=>({filename:`leaf_0${i+1}_${l.id}.svg`,svg:renderBotanicalLeafCardSvg(l.id)})),...BOTANICAL_STAMPS_4.map((s,i)=>({filename:`stamp_0${i+1}_${s.id}.svg`,svg:renderBotanicalStampCardSvg(s.id)}))]}}typeof window<"u"&&(window.BDS_PACK109={HERBARIUM_SCENES_2,BOTANICAL_LEAVES_4,BOTANICAL_STAMPS_4,renderHerbariumDeskStageSvg,renderBotanicalLeafCardSvg,renderBotanicalStampCardSvg,buildHerbariumPageSvg,playHerbariumPressCue,exportPack109Bundle})})();

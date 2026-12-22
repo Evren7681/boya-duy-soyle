@@ -149,19 +149,29 @@ const ODA=[[73,'🍓','Masal Mutfağı',[['KITCHEN_INGREDIENTS_4','renderKitchen
   // Sprint 16 · Paket 97–99
   [97,'⛵','Kâğıt Gemi Deresi',[['PAPER_BOATS_4','renderPaperBoatCardSvg',[],'Kâğıt gemiler'],['RAIN_UMBRELLAS_4','renderRainUmbrellaSvg',[],'Müzikli şemsiyeler']]],
   [98,'🍪','Kurabiye Çay Saati',[['COOKIE_SHAPES_4','renderCookieShapeSvg',[],'Kurabiyeler'],['COOKIE_ICINGS_4','renderIcingSwirlSvg',[],'Kremalar']]],
-  [99,'🔮','Büyülü Kar Küresi',[['GLOBE_WORLDS_4','renderGlobeWorldCardSvg',[],'Minik dünyalar'],['GLOBE_PARTICLES_4','renderGlobeParticleCardSvg',[],'Kar küresi süsleri']]]];
+  [99,'🔮','Büyülü Kar Küresi',[['GLOBE_WORLDS_4','renderGlobeWorldCardSvg',[],'Minik dünyalar'],['GLOBE_PARTICLES_4','renderGlobeParticleCardSvg',[],'Kar küresi süsleri']]],
+  // Sprint 17 · Paket 101–109 (Sezon 2)
+  [101,'🌳','Ağaç Evi Salıncağı',[['SWING_STYLES_4','renderSwingStyleCardSvg',[],'Salıncaklar'],['TREE_SIGHTS_4','renderTreeSightCardSvg',[],'Ağaçtan neler görünüyor?']]],
+  [102,'🫧','Baloncuk Bahçesi',[['BUBBLE_WANDS_4','renderBubbleWandCardSvg',[],'Baloncuk çubukları'],['BUBBLE_TINTS_4','renderBubbleTintCardSvg',[],'Baloncuk renkleri']]],
+  [103,'🚂','Yıldız Treni',[['TRAIN_CARS_4','renderTrainCarCardSvg',[],'Vagonlar'],['NIGHT_STOPS_4','renderNightStopCardSvg',[],'Gece durakları']]],
+  [104,'🍦','Dondurma Arabası',[['ICE_CREAM_FLAVORS_4','renderIceCreamScoopCardSvg',[],'Tatlar'],['ICE_CREAM_EXTRAS_4','renderIceCreamExtraCardSvg',[],'Külah ve süsler']]],
+  [105,'🌈','Kaleydoskop',[['PRISM_CRYSTALS_4','renderPrismCrystalCardSvg',[],'Kristaller'],['LIGHT_PALETTES_4','renderLightPaletteCardSvg',[],'Işık renkleri']]],
+  [106,'🪚','Minik Marangoz',[['WOODEN_TOYS_4','renderWoodenToyCardSvg',[],'Ahşap oyuncaklar'],['CRAFT_TOOLS_4','renderCraftToolCardSvg',[],'Aletler']]],
+  [107,'💧','Su Çarkı',[['WATERWHEEL_STYLES_4','renderWaterwheelCardSvg',[],'Su çarkları'],['WATER_FLOWS_4','renderWaterFlowCardSvg',[],'Su akışları']]],
+  [108,'🎐','Rüzgâr Çanı',[['CHIME_MATERIALS_4','renderChimeMaterialCardSvg',[],'Çanlar'],['WIND_TAGS_4','renderWindTagCardSvg',[],'Rüzgâr kartları']]],
+  [109,'🍁','Yaprak Defteri',[['BOTANICAL_LEAVES_4','renderBotanicalLeafCardSvg',[],'Yapraklar'],['BOTANICAL_STAMPS_4','renderBotanicalStampCardSvg',[],'Damgalar']]]];
 // Sprint 16 · 27 oda 4 temada (küçük yaş için önce 4 seçenek). Tema adları ve zil kartları Paket 100'ün 4 "anı" temasından; paketin
 // "100 paket / 1211 çizim" madalyonları ve diploması çocuğun kendi yaptıklarını göstermediği için kullanılmıyor.
-const GRUP=[['art_colors','🎨','Sanat ve Renkler','Art and colors',[79,83,84,87,91,92,95]],
-  ['nature_science','🌿','Doğa ve Bilim','Nature and science',[77,78,80,86,89,97,99]],
-  ['story_language','📖','Masal ve Dil','Stories and words',[74,75,81,90,93,96]],
-  ['care_routines','🧺','Şefkat ve Rutin','Care and routines',[73,76,82,85,88,94,98]]];
+const GRUP=[['art_colors','🎨','Sanat ve Renkler','Art and colors',[79,83,84,87,91,92,95,102,105,108]],
+  ['nature_science','🌿','Doğa ve Bilim','Nature and science',[77,78,80,86,89,97,99,101,107,109]],
+  ['story_language','📖','Masal ve Dil','Stories and words',[74,75,81,90,93,96,103]],
+  ['care_routines','🧺','Şefkat ve Rutin','Care and routines',[73,76,82,85,88,94,98,104,106]]];
 let ODA_G=null;
 // aynı çizim birden çok kez sayfaya girince iç kimlikler çakışmasın (82–87 kitleri uid almıyor)
 const tekil=sv=>{if(!sv)return sv;const k='u'+(++U);return sv.replace(/id="([^"]+)"/g,`id="$1_${k}"`).replace(/url\(#([^)]+)\)/g,`url(#$1_${k})`).replace(/href="#([^"]+)"/g,`href="#$1_${k}"`)};
 const odaK=n=>window['BDS_PACK'+n];
 function odaSahne(n){const K=odaK(n);if(!K)return '';const sc=Object.entries(K).find(([a,v])=>Array.isArray(v)&&/SCENES/.test(a)&&v[0]&&v[0].id),fn=Object.keys(K).find(k=>/^render.*Scene/.test(k)&&!/Stage/.test(k)&&typeof K[k]==='function');
-  return sc&&fn?tekil(pkv('PACK'+n,fn,sc[1][0].id,uid('os'))):''}
+  if(sc&&fn)return tekil(pkv('PACK'+n,fn,sc[1][0].id,uid('os')));const st=Object.keys(K).find(k=>/^render.*Stage/.test(k)&&typeof K[k]==='function');return st?tekil(pkv('PACK'+n,st,{})):''}
 function odaAc(g){const L=ODA.filter(([n])=>odaK(n));if(!L.length)return;const G=GRUP.find(x=>x[0]===g);ODA_G=G?g:null;let o=$('k3Oda');if(!o){document.body.insertAdjacentHTML('beforeend','<div id="k3Oda" class="ruya md-ov k3-oda" role="dialog" aria-modal="true" aria-label="Keşif Odaları"></div>');o=$('k3Oda')}
   if(!G){const P100=odaK(100);o.innerHTML=`<div class="md-box k3-odabox"><h3 class="md-h"><span aria-hidden="true">🧭</span> Keşif Odaları</h3><div class="k3-odalar k3-gruplar">${GRUP.map(([id,em,t,en,ns])=>{const v=ns.filter(n=>L.some(x=>x[0]===n));if(!v.length)return '';
       const sv=P100?tekil(pkv('PACK100','renderJubileeMemoryBellCardSvg',id)):'';return `<button class="k3-odab k3-grupb" data-k3grup="${id}" data-k3odalar=",${v.join(',')}," aria-label="${esc(t)}"><span class="k3-odasv" aria-hidden="true">${sv||em}</span><b><span aria-hidden="true">${em}</span> ${esc(t)}</b><small lang="en">${esc(en)}</small></button>`}).join('')}</div>
@@ -273,6 +283,41 @@ Object.assign(MINI,{
         if(v!==G.hedef){G.cik=false;say(S.shortEn+'? Let us find '+H.shortEn.toLowerCase()+'!');return}
         G.cik=true;G.ogr=Math.min(4,G.ogr+1);cue('PACK94','playCuckooChimeCue',H.hour);say(H.lineEn);
         const yeni=K.CLOCK_TIMES_4.filter(x=>x.id!==G.hedef);G.hedef=yeni[rnd(0,yeni.length-1)].id;return 'win'}}}});
+// Sprint 17 · 97 Kâğıt Gemi (Umi'nin notasını çalan şemsiyeyi bul, gemi bir durak ilerler; 2 yanlıştan sonra doğru şemsiye parlar),
+// 98 Kurabiye (kalıp + krema, çayı koy, 3 dosta ikram et), 99 Kar Küresi (dünya + süs seç, salla; 4 dünyanın hepsini salla)
+Object.assign(MINI,{
+  97:{baslik:'Oyna: Şemsiye notalarıyla dereyi geç',ilk:K=>({boat:K.PAPER_BOATS_4[0].id,dur:1,hedef:rnd(0,3),umb:0,ripple:false,yanlis:0,bitti:false}),
+    sahne:(K,G)=>pkv('PACK97','renderPaperBoatStageSvg',{boatId:G.boat,stopLevel:G.dur,activeUmbrellaIdx:G.umb,rainRipple:G.ripple}),
+    kontrol:(K,G)=>`<div class="k3-hedef" aria-hidden="true">${[1,2,3].map(i=>i<=G.dur?'⛵':'〰️').join(' ')}</div><div class="k3-mgbar"><button class="btn big" data-mg="dinle" aria-label="Notayı dinle">${qBtn('👂','Dinle')}</button>${G.bitti?`<button class="btn big" data-mg="yeni" aria-label="Yeniden">${qBtn('🔄','Yeniden')}</button>`:''}</div>`
+      +`<div class="k3-notalar">${K.RAIN_UMBRELLAS_4.map((x,i)=>`<button class="k3-nota k3-semsiye${G.yanlis>=2&&i===G.hedef&&!G.bitti?' k3-ipucu':''}" data-mg="umb" data-v="${i}" style="background:${esc(x.color)}" aria-label="${esc(x.nameTr)}">${box(tekil(pkv('PACK97','renderRainUmbrellaSvg',x.id)),'k3-wi')}</button>`).join('')}</div>`
+      +mgRow('Gemini seç',K.PAPER_BOATS_4.map(x=>mgBtn(`data-mg="boat" data-v="${x.id}"`,pkv('PACK97','renderPaperBoatCardSvg',x.id),x.nameEn,x.nameTr,G.boat===x.id)).join('')),
+    eylem:(K,G,a,v)=>{if(a==='boat'){G.boat=v;say(K.PAPER_BOATS_4.find(x=>x.id===v).nameEn);return}
+      if(a==='yeni'){Object.assign(G,{dur:1,hedef:rnd(0,3),ripple:false,yanlis:0,bitti:false});cue('PACK97','playRainMarimbaCue',G.hedef);return}
+      if(a==='dinle'){cue('PACK97','playRainMarimbaCue',G.hedef);return}
+      if(a==='umb'){if(G.bitti)return;const i=+v;G.umb=i;cue('PACK97','playRainMarimbaCue',i);
+        if(i!==G.hedef){G.yanlis++;G.ripple=false;say('Listen again!');setTimeout(()=>cue('PACK97','playRainMarimbaCue',G.hedef),700);return}
+        G.ripple=true;G.yanlis=0;G.dur++;if(G.dur>=3){G.bitti=true;const B=K.PAPER_BOATS_4.find(x=>x.id===G.boat);say('We reached the Rainbow Pond! '+B.lineEn);return 'win'}
+        G.hedef=rnd(0,3);say('The boat sails on!');setTimeout(()=>cue('PACK97','playRainMarimbaCue',G.hedef),900)}}},
+  98:{baslik:'Oyna: Kurabiye ve çay saati',ilk:K=>({shape:K.COOKIE_SHAPES_4[0].id,icing:K.COOKIE_ICINGS_4[0].id,tea:false,served:0}),
+    sahne:(K,G)=>pkv('PACK98','renderCookieTeaStageSvg',{shapeId:G.shape,icingId:G.icing,teaPoured:G.tea,servedCount:G.served}),
+    kontrol:(K,G)=>`<div class="k3-hedef" aria-hidden="true">${[0,1,2].map(i=>i<G.served?'🍪':'⚪').join(' ')}</div>`
+      +mgRow('Kurabiye kalıbı',K.COOKIE_SHAPES_4.map(x=>mgBtn(`data-mg="shape" data-v="${x.id}"`,pkv('PACK98','renderCookieShapeSvg',x.id,G.icing),x.nameEn,x.nameTr,G.shape===x.id)).join(''))
+      +mgRow('Krema',K.COOKIE_ICINGS_4.map(x=>mgBtn(`data-mg="icing" data-v="${x.id}"`,pkv('PACK98','renderIcingSwirlSvg',x.id),x.nameEn,x.nameTr,G.icing===x.id)).join(''))
+      +`<div class="k3-mgbar"><button class="btn big" data-mg="tea" aria-label="Çayı koy">${qBtn('🫖','Çayı koy')}</button><button class="btn big" data-mg="serve" aria-label="İkram et">${qBtn('🍪','İkram et')}</button></div>`,
+    eylem:(K,G,a,v)=>{if(a==='shape'||a==='icing'){G[a]=v;say((a==='shape'?K.COOKIE_SHAPES_4:K.COOKIE_ICINGS_4).find(x=>x.id===v).nameEn);return}
+      if(a==='tea'){G.tea=true;cue('PACK98','playTeacupChimeCue');say('Pour the tea, nice and warm!');return}
+      if(a==='serve'){if(!G.tea){say('Let us pour the tea first!');return}G.served++;cue('PACK98','playTeacupChimeCue');const S=K.COOKIE_SHAPES_4.find(x=>x.id===G.shape);
+        if(G.served>=3){say('Every friend has a cookie! '+S.lineEn);G.served=0;G.tea=false;return 'win'}say(['One','Two'][G.served-1]+' cookie for a friend!')}}},
+  99:{baslik:'Oyna: Kar küresini salla',ilk:K=>({world:K.GLOBE_WORLDS_4[0].id,part:K.GLOBE_PARTICLES_4[0].id,tick:0,count:0,gezilen:[]}),
+    sahne:(K,G)=>pkv('PACK99','renderSnowglobeStageSvg',{worldId:G.world,particleId:G.part,shakeTick:G.tick,shakenCount:G.count}),
+    kontrol:(K,G)=>`<div class="k3-hedef" aria-hidden="true">${K.GLOBE_WORLDS_4.map(x=>G.gezilen.includes(x.id)?'🔮':'⚪').join(' ')}</div>`
+      +mgRow('Minik dünya',K.GLOBE_WORLDS_4.map(x=>mgBtn(`data-mg="world" data-v="${x.id}"`,pkv('PACK99','renderGlobeWorldCardSvg',x.id),x.nameEn,x.nameTr,G.world===x.id)).join(''))
+      +mgRow('Süs',K.GLOBE_PARTICLES_4.map(x=>mgBtn(`data-mg="part" data-v="${x.id}"`,pkv('PACK99','renderGlobeParticleCardSvg',x.id),x.nameEn,x.nameTr,G.part===x.id)).join(''))
+      +`<div class="k3-mgbar"><button class="btn big" data-mg="shake" aria-label="Salla">${qBtn('🫨','Salla')}</button></div>`,
+    eylem:(K,G,a,v)=>{if(a==='world'||a==='part'){G[a]=v;say((a==='world'?K.GLOBE_WORLDS_4:K.GLOBE_PARTICLES_4).find(x=>x.id===v).nameEn);return}
+      if(a==='shake'){G.tick++;G.count++;const wi=K.GLOBE_WORLDS_4.findIndex(x=>x.id===G.world),W=K.GLOBE_WORLDS_4[wi];cue('PACK99','playCrystalGlobeCue',wi);
+        const yeni=!G.gezilen.includes(G.world);if(yeni)G.gezilen=G.gezilen.concat(G.world);
+        if(yeni&&G.gezilen.length>=K.GLOBE_WORLDS_4.length){say('You visited all four little worlds! '+W.lineEn);G.gezilen=[];return 'win'}say(W.lineEn)}}}});
 function mgCiz(){if(!MG)return;const K=odaK(MG.n),D=MINI[MG.n],st=$('k3MgSahne'),ct=$('k3MgCtl');if(!K||!st||!ct)return;st.innerHTML=tekil(D.sahne(K,MG.G))||'';ct.innerHTML=D.kontrol(K,MG.G)}
 function mgKur(n,host){const D=MINI[n],K=odaK(n);if(!D||!K||!host)return;MG={n,G:D.ilk(K)};
   host.insertAdjacentHTML('afterbegin',`<section class="k3-shelf k3-oyun" id="k3Oyun"><h3 class="sec">${esc(D.baslik)}</h3><div class="k3-mgstage" id="k3MgSahne" aria-hidden="true"></div><div id="k3MgCtl"></div></section>`);mgCiz()}
@@ -281,7 +326,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(r==='win'){SFX.win&&SFX.win();try{giveStar(1)}catch(x){}}
   const v=b.dataset.v&&(()=>{for(const a of Object.values(K))if(Array.isArray(a)){const x=a.find(q=>q&&q.id===b.dataset.v);if(x)return x}})();if(v&&enOf(v))try{heard(enOf(v).toLowerCase(),trOf(v),'oda')}catch(x){}
   mgCiz()},true);
-function decoGames(){const L=$('gmList');if(!L||$('k3OdaGo')||!odaK(73))return;L.insertAdjacentHTML('beforebegin',`<button class="mv-card md-card" id="k3OdaGo"><span class="mv-ci" aria-hidden="true">🧭</span><span><small>4 köşe, 27 oda, 7 mini oyun</small><b>Keşif Odaları</b><i lang="en">Discovery rooms</i></span><em>Gir</em></button>`)}
+function decoGames(){const L=$('gmList');if(!L||$('k3OdaGo')||!odaK(73))return;L.insertAdjacentHTML('beforebegin',`<button class="mv-card md-card" id="k3OdaGo"><span class="mv-ci" aria-hidden="true">🧭</span><span><small>4 köşe, 36 oda, 10 mini oyun</small><b>Keşif Odaları</b><i lang="en">Discovery rooms</i></span><em>Gir</em></button>`)}
 // ---- ekran açılınca ve kitler yüklenince süsle ----
 function deco(id){if(!pk3On('PAINT_STUDIO_PACK43'))return;
   try{({home:deco43,color:deco43c,story:deco44,listen:deco46,calm:deco47,atelier:deco48,tailor:()=>deco49('tailor'),garage:()=>deco49('garage'),world:()=>{decoWorld();decoWorldV2()},who:deco63,games:decoGames,album:decoAlbum,journey:deco55,talk:deco56,terra:deco57,

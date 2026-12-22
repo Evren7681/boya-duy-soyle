@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Uçurtma Bulutu">
+    <defs><filter id="p101_sg_kite_cloud_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p101_sg_kite_cloud_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="#E9F3EC" stroke="#3D322C" stroke-width="3.6"/>
+      <g transform="translate(110,112) scale(1.2)">
+      <circle cx="-26" cy="14" r="24" fill="#FFFDF8" stroke="#3D322C" stroke-width="3"/>
+      <circle cx="8" cy="4" r="30" fill="#FFFDF8" stroke="#3D322C" stroke-width="3"/>
+      <circle cx="36" cy="16" r="22" fill="#FFFDF8" stroke="#3D322C" stroke-width="3"/>
+      <polygon points="10,-52 34,-26 10,0 -14,-26" fill="#E07A5F" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M10,0 Q26,24 44,32" fill="none" stroke="#3D322C" stroke-width="2.6"/>
+    </g>
+    </g>
+  </svg>

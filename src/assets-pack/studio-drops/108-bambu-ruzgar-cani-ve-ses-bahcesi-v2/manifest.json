@@ -1,0 +1,25 @@
+{
+  "packId": 108,
+  "slug": "108-bambu-ruzgar-cani-ve-ses-bahcesi-v2",
+  "title": "Bambu Rüzgâr Çanı & Ses Bahçesi UI Seti v2",
+  "room": "Oda 58 — Bambu Rüzgâr Çanı & Ses Bahçesi",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperGrain": true,
+    "calmTech": true,
+    "ageRange": "3-7"
+  },
+  "svgCount": 10,
+  "files": [
+    "svgs/scene_01_sunny_bamboo_courtyard.svg",
+    "svgs/scene_02_golden_sunset_breeze.svg",
+    "svgs/chime_01_golden_bamboo.svg",
+    "svgs/chime_02_pastel_ceramic.svg",
+    "svgs/chime_03_sea_shell.svg",
+    "svgs/chime_04_wood_star.svg",
+    "svgs/tag_01_paper_crane.svg",
+    "svgs/tag_02_green_leaf.svg",
+    "svgs/tag_03_cloud_heart.svg",
+    "svgs/tag_04_sun_ribbon.svg"
+  ]
+}

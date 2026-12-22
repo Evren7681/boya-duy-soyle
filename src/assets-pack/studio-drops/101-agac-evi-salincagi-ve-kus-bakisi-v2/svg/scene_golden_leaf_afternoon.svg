@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Ağaç Evi Salıncağı Sahnesi">
+    <defs><filter id="p101_stage_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p101_stage_paper)">
+      <rect width="1280" height="720" fill="#FBEAD1"/>
+      <circle cx="1070" cy="126" r="64" fill="#F2B85B" stroke="#3D322C" stroke-width="3.6"/>
+
+      <!-- Soft Rolling Garden Hills -->
+      <path d="M0,560 Q320,490 640,545 T1280,520 L1280,720 L0,720 Z" fill="#A9CB9E" stroke="#3D322C" stroke-width="3.8"/>
+      <path d="M0,620 Q420,575 840,620 T1280,600 L1280,720 L0,720 Z" fill="#8BB883" stroke="#3D322C" stroke-width="3.4"/>
+
+      <!-- Great Oak Trunk & High Branch -->
+      <path d="M125,720 L155,210 L275,210 L310,720 Z" fill="#9E6A45" stroke="#3D322C" stroke-width="4.2"/>
+      <path d="M235,235 Q540,170 860,215 L855,255 Q540,215 245,280 Z" fill="#9E6A45" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+
+      <!-- Cozy Wooden Treehouse -->
+      <g transform="translate(215,180)">
+        <rect x="-86" y="-42" width="172" height="114" rx="14" fill="#C98A5B" stroke="#3D322C" stroke-width="4"/>
+        <polygon points="-108,-38 0,-116 108,-38" fill="#D96B52" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="0" cy="12" r="28" fill="#FCE283" stroke="#3D322C" stroke-width="3.4"/>
+        <line x1="-28" y1="12" x2="28" y2="12" stroke="#3D322C" stroke-width="2.6"/>
+        <line x1="0" y1="-16" x2="0" y2="40" stroke="#3D322C" stroke-width="2.6"/>
+      </g>
+
+      <!-- Leafy Oak Canopy -->
+      <circle cx="155" cy="95" r="88" fill="#6D9F71" stroke="#3D322C" stroke-width="3.8"/>
+      <circle cx="325" cy="84" r="96" fill="#5E9A74" stroke="#3D322C" stroke-width="3.8"/>
+      <circle cx="495" cy="98" r="84" fill="#7AB083" stroke="#3D322C" stroke-width="3.8"/>
+      <circle cx="670" cy="112" r="78" fill="#6D9F71" stroke="#3D322C" stroke-width="3.8"/>
+
+      <!-- Pivoting Swing Assembly with Bobo -->
+      <g transform="rotate(-32 615 228)">
+        <line x1="572" y1="228" x2="572" y2="424" stroke="#3D322C" stroke-width="4.4" stroke-linecap="round"/>
+        <line x1="658" y1="228" x2="658" y2="424" stroke="#3D322C" stroke-width="4.4" stroke-linecap="round"/>
+
+        <!-- Smiling Bobo Riding the Swing -->
+        <g transform="translate(615,371)">
+          <circle cx="-22" cy="-32" r="12" fill="#C98A5B" stroke="#3D322C" stroke-width="3"/>
+          <circle cx="22" cy="-32" r="12" fill="#C98A5B" stroke="#3D322C" stroke-width="3"/>
+          <ellipse cx="0" cy="24" rx="28" ry="30" fill="#C98A5B" stroke="#3D322C" stroke-width="3.2"/>
+          <circle cx="0" cy="-12" r="28" fill="#C98A5B" stroke="#3D322C" stroke-width="3.2"/>
+          <ellipse cx="0" cy="-5" rx="13" ry="10" fill="#F6E5CB"/>
+          <circle cx="-9" cy="-16" r="3.4" fill="#3D322C"/>
+          <circle cx="9" cy="-16" r="3.4" fill="#3D322C"/>
+          <circle cx="0" cy="-8" r="3.8" fill="#3D322C"/>
+          <path d="M-7,0 Q0,7 7,0" fill="none" stroke="#3D322C" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M-24,14 L-42,6" stroke="#C98A5B" stroke-width="11" stroke-linecap="round"/>
+          <path d="M24,14 L42,6" stroke="#C98A5B" stroke-width="11" stroke-linecap="round"/>
+        </g>
+
+        <g transform="translate(615,426) scale(1.08)">
+      <path d="M-58,-18 Q0,44 58,-18 L48,8 Q0,48 -48,8 Z" fill="#D96B52" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M-48,-8 Q0,34 48,-8" fill="none" stroke="#F2C85B" stroke-width="9" stroke-linecap="round"/>
+      <path d="M-40,2 Q0,36 40,2" fill="none" stroke="#6FA6CE" stroke-width="8" stroke-linecap="round"/>
+    </g>
+      </g>
+
+      <!-- Treetop Nature Sight Card Floating on Right -->
+      <g transform="translate(960,315)">
+        <circle cx="0" cy="0" r="112" fill="#FFFDF8" stroke="#3D322C" stroke-width="4"/>
+        <g transform="translate(0,-6) scale(1.15)">
+      <circle cx="-26" cy="14" r="24" fill="#FFFDF8" stroke="#3D322C" stroke-width="3"/>
+      <circle cx="8" cy="4" r="30" fill="#FFFDF8" stroke="#3D322C" stroke-width="3"/>
+      <circle cx="36" cy="16" r="22" fill="#FFFDF8" stroke="#3D322C" stroke-width="3"/>
+      <polygon points="10,-52 34,-26 10,0 -14,-26" fill="#E07A5F" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M10,0 Q26,24 44,32" fill="none" stroke="#3D322C" stroke-width="2.6"/>
+    </g>
+        <rect x="-108" y="88" width="216" height="44" rx="14" fill="#FAF2E0" stroke="#3D322C" stroke-width="3"/>
+        <text x="0" y="116" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="18" font-weight="700" fill="#3D322C">Uçurtma Bulutu</text>
+      </g>
+
+      <!-- Info Plaque -->
+      <g transform="translate(46,590)">
+        <rect x="0" y="0" width="380" height="86" rx="20" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.4"/>
+        <text x="24" y="36" font-family="'Fredoka','Nunito',sans-serif" font-size="20" font-weight="700" fill="#3D322C">Gökkuşağı Hamak</text>
+        <text x="24" y="64" font-family="'Nunito',sans-serif" font-size="15" font-weight="700" fill="#6A5B50">Bulutlara Doğru · Sallama 3</text>
+      </g>
+    </g>
+  </svg>

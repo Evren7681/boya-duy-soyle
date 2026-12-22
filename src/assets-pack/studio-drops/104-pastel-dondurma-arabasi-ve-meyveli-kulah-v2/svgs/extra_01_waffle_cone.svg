@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Çıtır Waffle Külah">
+    <defs><filter id="p104_ex_waffle_cone_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p104_ex_waffle_cone_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFF9F0" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="120" cy="120" r="78" fill="#E3B275" opacity="0.22"/>
+      <g transform="translate(120,62) scale(0.92)">
+    <path d="M-60,0 L0,136 L60,0 Z" fill="#E6B67A" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round"/>
+    <line x1="-42" y1="22" x2="26" y2="62" stroke="#B98247" stroke-width="2.6" opacity="0.72"/>
+    <line x1="-28" y1="54" x2="18" y2="86" stroke="#B98247" stroke-width="2.6" opacity="0.72"/>
+    <line x1="42" y1="22" x2="-26" y2="62" stroke="#B98247" stroke-width="2.6" opacity="0.72"/>
+    <line x1="28" y1="54" x2="-18" y2="86" stroke="#B98247" stroke-width="2.6" opacity="0.72"/>
+    <rect x="-66" y="-12" width="132" height="18" rx="9" fill="#F0C78E" stroke="#3D322C" stroke-width="3.4"/>
+  </g>
+    </g>
+  </svg>

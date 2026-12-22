@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Gökkuşağı Süsü">
+    <defs><filter id="p104_ex_rainbow_sprinkles_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p104_ex_rainbow_sprinkles_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFF9F0" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="120" cy="120" r="78" fill="#F08C7D" opacity="0.22"/>
+      <g transform="translate(120,148)">
+    <rect x="-34" y="-36" width="14" height="6" rx="3" fill="#F27C88" stroke="#3D322C" stroke-width="1.6" transform="rotate(-24 -27 -33)"/>
+    <rect x="-6" y="-48" width="14" height="6" rx="3" fill="#F4CA64" stroke="#3D322C" stroke-width="1.6" transform="rotate(14 1 -45)"/>
+    <rect x="20" y="-34" width="14" height="6" rx="3" fill="#7AC0A4" stroke="#3D322C" stroke-width="1.6" transform="rotate(32 27 -31)"/>
+    <rect x="-22" y="-18" width="14" height="6" rx="3" fill="#88B5E2" stroke="#3D322C" stroke-width="1.6" transform="rotate(18 -15 -15)"/>
+    <rect x="10" y="-16" width="14" height="6" rx="3" fill="#B59AD8" stroke="#3D322C" stroke-width="1.6" transform="rotate(-20 17 -13)"/>
+  </g>
+    </g>
+  </svg>

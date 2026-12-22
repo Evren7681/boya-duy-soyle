@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Sabun Baloncuğu Bahçesi Sahnesi">
+    <defs><filter id="p102_stage_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p102_stage_paper)">
+      <rect width="1280" height="720" fill="#F5E4EC"/>
+
+      <!-- Soft Garden Meadow & Daisies -->
+      <path d="M0,520 Q340,468 680,515 T1280,492 L1280,720 L0,720 Z" fill="#A3C997" stroke="#3D322C" stroke-width="3.8"/>
+      <path d="M0,600 Q440,560 880,605 T1280,588 L1280,720 L0,720 Z" fill="#89B67F" stroke="#3D322C" stroke-width="3.4"/>
+
+      <!-- Meadow Daisies -->
+      <g transform="translate(860,605)">
+        <circle cx="0" cy="0" r="14" fill="#FFFDF8" stroke="#3D322C" stroke-width="2.4"/>
+        <circle cx="0" cy="0" r="6" fill="#F2C85B"/>
+      </g>
+      <g transform="translate(1030,575)">
+        <circle cx="0" cy="0" r="16" fill="#FFFDF8" stroke="#3D322C" stroke-width="2.4"/>
+        <circle cx="0" cy="0" r="7" fill="#F2C85B"/>
+      </g>
+      <g transform="translate(1150,625)">
+        <circle cx="0" cy="0" r="13" fill="#FFFDF8" stroke="#3D322C" stroke-width="2.4"/>
+        <circle cx="0" cy="0" r="5.5" fill="#F2C85B"/>
+      </g>
+
+      <!-- Bobo Blowing Bubbles on Left -->
+      <g transform="translate(215,495)">
+        <circle cx="-26" cy="-58" r="14" fill="#C98A5B" stroke="#3D322C" stroke-width="3.2"/>
+        <circle cx="26" cy="-58" r="14" fill="#C98A5B" stroke="#3D322C" stroke-width="3.2"/>
+        <ellipse cx="0" cy="24" rx="42" ry="48" fill="#C98A5B" stroke="#3D322C" stroke-width="3.6"/>
+        <ellipse cx="0" cy="30" rx="26" ry="30" fill="#F6E5CB"/>
+        <circle cx="0" cy="-28" r="36" fill="#C98A5B" stroke="#3D322C" stroke-width="3.6"/>
+        <ellipse cx="0" cy="-18" rx="16" ry="12" fill="#F6E5CB"/>
+        <circle cx="-11" cy="-34" r="3.8" fill="#3D322C"/>
+        <circle cx="11" cy="-34" r="3.8" fill="#3D322C"/>
+        <circle cx="0" cy="-22" r="4.5" fill="#3D322C"/>
+        <circle cx="8" cy="-12" r="4.5" fill="#DC847C" stroke="#3D322C" stroke-width="2"/>
+        <!-- Bubble Jar Beside Bobo -->
+        <rect x="-112" y="12" width="54" height="62" rx="14" fill="#5E9EB8" stroke="#3D322C" stroke-width="3.2"/>
+        <rect x="-104" y="28" width="38" height="24" rx="8" fill="#FFFDF8" stroke="#3D322C" stroke-width="2"/>
+      </g>
+
+      <!-- Active Bubble Wand Held by Bobo -->
+      <g transform="translate(330,445) scale(1.05)">
+    <rect x="-7" y="4" width="14" height="68" rx="7" fill="#5E9EB8" stroke="#3D322C" stroke-width="3.2"/>
+    <circle cx="0" cy="-26" r="34" fill="none" stroke="#5E9EB8" stroke-width="11"/>
+              <circle cx="0" cy="-26" r="34" fill="none" stroke="#3D322C" stroke-width="3.2"/>
+  </g>
+
+      <!-- Floating Iridescent Soap Bubbles -->
+      <g transform="translate(449,322)">
+        <circle cx="0" cy="0" r="50.6" fill="#EAE2F8" fill-opacity="0.72" stroke="#3D322C" stroke-width="2.8"/>
+        <circle cx="0" cy="0" r="45.6" fill="none" stroke="#A58CD4" stroke-width="3.2" opacity="0.8"/>
+        <path d="M-26.3,-10.1 A28.3,28.3 0 0,1 -5.1,-28.3" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+      </g><g transform="translate(531,225)">
+        <circle cx="0" cy="0" r="71.3" fill="#EAE2F8" fill-opacity="0.72" stroke="#3D322C" stroke-width="2.8"/>
+        <circle cx="0" cy="0" r="66.3" fill="none" stroke="#A58CD4" stroke-width="3.2" opacity="0.8"/>
+        <path d="M-37.1,-14.3 A39.9,39.9 0 0,1 -7.1,-39.9" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+      </g><g transform="translate(685,253)">
+        <circle cx="0" cy="0" r="59.8" fill="#EAE2F8" fill-opacity="0.72" stroke="#3D322C" stroke-width="2.8"/>
+        <circle cx="0" cy="0" r="54.8" fill="none" stroke="#A58CD4" stroke-width="3.2" opacity="0.8"/>
+        <path d="M-31.1,-12.0 A33.5,33.5 0 0,1 -6.0,-33.5" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+      </g><g transform="translate(804,187)">
+        <circle cx="0" cy="0" r="85.1" fill="#EAE2F8" fill-opacity="0.72" stroke="#3D322C" stroke-width="2.8"/>
+        <circle cx="0" cy="0" r="80.1" fill="none" stroke="#A58CD4" stroke-width="3.2" opacity="0.8"/>
+        <path d="M-44.3,-17.0 A47.7,47.7 0 0,1 -8.5,-47.7" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+      </g><g transform="translate(916,240)">
+        <circle cx="0" cy="0" r="64.4" fill="#EAE2F8" fill-opacity="0.72" stroke="#3D322C" stroke-width="2.8"/>
+        <circle cx="0" cy="0" r="59.4" fill="none" stroke="#A58CD4" stroke-width="3.2" opacity="0.8"/>
+        <path d="M-33.5,-12.9 A36.1,36.1 0 0,1 -6.4,-36.1" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+      </g><g transform="translate(1045,153)">
+        <circle cx="0" cy="0" r="55.2" fill="#EAE2F8" fill-opacity="0.72" stroke="#3D322C" stroke-width="2.8"/>
+        <circle cx="0" cy="0" r="50.2" fill="none" stroke="#A58CD4" stroke-width="3.2" opacity="0.8"/>
+        <path d="M-28.7,-11.0 A30.9,30.9 0 0,1 -5.5,-30.9" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+      </g><g transform="translate(629,142)">
+        <circle cx="0" cy="0" r="46.0" fill="#EAE2F8" fill-opacity="0.72" stroke="#3D322C" stroke-width="2.8"/>
+        <circle cx="0" cy="0" r="41.0" fill="none" stroke="#A58CD4" stroke-width="3.2" opacity="0.8"/>
+        <path d="M-23.9,-9.2 A25.8,25.8 0 0,1 -4.6,-25.8" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+      </g><g transform="translate(861,350)">
+        <circle cx="0" cy="0" r="43.7" fill="#EAE2F8" fill-opacity="0.72" stroke="#3D322C" stroke-width="2.8"/>
+        <circle cx="0" cy="0" r="38.7" fill="none" stroke="#A58CD4" stroke-width="3.2" opacity="0.8"/>
+        <path d="M-22.7,-8.7 A24.5,24.5 0 0,1 -4.4,-24.5" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+      </g>
+
+      <!-- Info Plaque -->
+      <g transform="translate(46,44)">
+        <rect x="0" y="0" width="356" height="86" rx="20" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.4"/>
+        <text x="24" y="36" font-family="'Fredoka','Nunito',sans-serif" font-size="20" font-weight="700" fill="#3D322C">Dev Halka</text>
+        <text x="24" y="64" font-family="'Nunito',sans-serif" font-size="15" font-weight="700" fill="#6A5B50">Lavanta Esintisi · Üfleme 4</text>
+      </g>
+    </g>
+  </svg>

@@ -1,0 +1,67 @@
+{
+  "packageId": "101-agac-evi-salincagi-ve-kus-bakisi-v2",
+  "packageNumber": 101,
+  "season": 2,
+  "title": "Ağaç Evi Salıncağı & Kuş Bakışı Bahçe UI Seti v2",
+  "version": "2.0.0",
+  "milestone": "103/103 Paket · 1.241 SVG · 53 Canlı Oda",
+  "artBible": {
+    "inkContour": "#3D322C",
+    "paperGrainFilter": "_paper"
+  },
+  "counts": {
+    "totalSvgs": 10
+  },
+  "assets": [
+    {
+      "filename": "svg/scene_sunny_oak_treehouse.svg",
+      "category": "scene",
+      "label": "Güneşli Meşe Ağaç Evi Salıncağı"
+    },
+    {
+      "filename": "svg/scene_golden_leaf_afternoon.svg",
+      "category": "scene",
+      "label": "Altın Yapraklı İkindi Salıncağı"
+    },
+    {
+      "filename": "svg/swing_wood_rope.svg",
+      "category": "swing_style",
+      "label": "Ahşap İp Salıncak"
+    },
+    {
+      "filename": "svg/swing_daisy_wicker.svg",
+      "category": "swing_style",
+      "label": "Papatyalı Hasır Koltuk"
+    },
+    {
+      "filename": "svg/swing_rainbow_hammock.svg",
+      "category": "swing_style",
+      "label": "Gökkuşağı Hamak"
+    },
+    {
+      "filename": "svg/swing_star_tire.svg",
+      "category": "swing_style",
+      "label": "Yıldızlı Tekerlek"
+    },
+    {
+      "filename": "svg/sight_squirrel_nest.svg",
+      "category": "treetop_sight",
+      "label": "Sincap Yuvası"
+    },
+    {
+      "filename": "svg/sight_kite_cloud.svg",
+      "category": "treetop_sight",
+      "label": "Uçurtma Bulutu"
+    },
+    {
+      "filename": "svg/sight_robin_branch.svg",
+      "category": "treetop_sight",
+      "label": "Kızılgerdan Dalı"
+    },
+    {
+      "filename": "svg/sight_apple_basket.svg",
+      "category": "treetop_sight",
+      "label": "Elma Sepeti"
+    }
+  ]
+}

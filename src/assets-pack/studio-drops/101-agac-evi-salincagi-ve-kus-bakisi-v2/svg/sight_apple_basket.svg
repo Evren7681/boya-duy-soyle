@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Elma Sepeti">
+    <defs><filter id="p101_sg_apple_basket_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p101_sg_apple_basket_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="#E9F3EC" stroke="#3D322C" stroke-width="3.6"/>
+      <g transform="translate(110,112) scale(1.2)">
+      <circle cx="-18" cy="-14" r="16" fill="#D96B52" stroke="#3D322C" stroke-width="2.8"/>
+      <circle cx="16" cy="-14" r="16" fill="#E07A5F" stroke="#3D322C" stroke-width="2.8"/>
+      <circle cx="0" cy="-24" r="16" fill="#D96B52" stroke="#3D322C" stroke-width="2.8"/>
+      <path d="M-40,-8 L40,-8 L30,36 L-30,36 Z" fill="#D9A76A" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M-32,-8 A32,32 0 0,1 32,-8" fill="none" stroke="#3D322C" stroke-width="3.4"/>
+    </g>
+    </g>
+  </svg>

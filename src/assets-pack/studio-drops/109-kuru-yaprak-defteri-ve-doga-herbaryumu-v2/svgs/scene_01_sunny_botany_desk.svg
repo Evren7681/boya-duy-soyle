@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562" width="1000" height="562" role="img" aria-label="Kuru Yaprak Defteri ve Doğa Herbaryumu">
+    <defs>
+      <filter id="p109_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>
+      <linearGradient id="p109_desk" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#EFE3CE"/>
+        <stop offset="100%" stop-color="#E2D0B4"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p109_paper)">
+      <rect width="1000" height="562" fill="url(#p109_desk)"/>
+      <!-- Open Herbarium Book Cover & Cream Pages -->
+      <rect x="134" y="54" width="732" height="444" rx="28" fill="#8C6245" stroke="#3D322C" stroke-width="4.2"/>
+      <rect x="156" y="72" width="340" height="408" rx="14" fill="#FFFDF6" stroke="#3D322C" stroke-width="3.2"/>
+      <rect x="504" y="72" width="340" height="408" rx="14" fill="#FFFDF6" stroke="#3D322C" stroke-width="3.2"/>
+      <line x1="500" y1="72" x2="500" y2="480" stroke="#3D322C" stroke-width="3.4"/>
+      <!-- Soft Notebook Lines -->
+      <line x1="184" y1="430" x2="464" y2="430" stroke="#DDD2C0" stroke-width="2.4"/>
+      <line x1="534" y1="430" x2="814" y2="430" stroke="#DDD2C0" stroke-width="2.4"/>
+      <!-- Pressed Leaves on Open Pages -->
+      <g>
+        <rect x="258" y="240" width="84" height="16" rx="5" fill="#F3D999" opacity="0.88" stroke="#3D322C" stroke-width="2" transform="rotate(-4 300 248)"/>
+        <g transform="translate(300,210) rotate(-10) scale(1.05)">
+      <path d="M0,56 L0,28 L-34,34 L-24,14 L-50,0 L-22,-10 L-32,-34 L-10,-24 L0,-56 L10,-24 L32,-34 L22,-10 L50,0 L24,14 L34,34 L0,28 Z" fill="#E58E65" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <line x1="0" y1="52" x2="0" y2="-42" stroke="#A55132" stroke-width="2.4"/>
+      <line x1="0" y1="8" x2="-34" y2="-4" stroke="#A55132" stroke-width="2"/>
+      <line x1="0" y1="8" x2="34" y2="-4" stroke="#A55132" stroke-width="2"/>
+    </g>
+      </g><g>
+        <rect x="388" y="374" width="84" height="16" rx="5" fill="#F3D999" opacity="0.88" stroke="#3D322C" stroke-width="2" transform="rotate(3.2 430 382)"/>
+        <g transform="translate(430,344) rotate(8) scale(1.05)">
+      <path d="M0,54 L0,36 C-26,34 -36,16 -22,6 C-38,-2 -34,-24 -16,-24 C-22,-42 -8,-58 0,-58 C8,-58 22,-42 16,-24 C34,-24 38,-2 22,6 C36,16 26,34 0,36 Z" fill="#D8A85B" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <line x1="0" y1="52" x2="0" y2="-46" stroke="#94682A" stroke-width="2.4"/>
+      <line x1="0" y1="12" x2="-18" y2="-4" stroke="#94682A" stroke-width="2"/>
+      <line x1="0" y1="12" x2="18" y2="-4" stroke="#94682A" stroke-width="2"/>
+    </g>
+      </g><g>
+        <rect x="560" y="244" width="84" height="16" rx="5" fill="#F3D999" opacity="0.88" stroke="#3D322C" stroke-width="2" transform="rotate(4.800000000000001 602 252)"/>
+        <g transform="translate(602,214) rotate(12) scale(1.05)">
+      <path d="M0,48 L0,16 C-48,4 -56,-34 -34,-50 C-18,-58 -6,-42 0,-30 C6,-42 18,-58 34,-50 C56,-34 48,4 0,16 Z" fill="#F2D16B" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <line x1="0" y1="16" x2="-22" y2="-36" stroke="#AE8B2D" stroke-width="2"/>
+      <line x1="0" y1="16" x2="22" y2="-36" stroke="#AE8B2D" stroke-width="2"/>
+      <line x1="0" y1="16" x2="0" y2="-28" stroke="#AE8B2D" stroke-width="2"/>
+    </g>
+      </g>
+      <!-- Chosen Botanical Stamp -->
+      <g transform="translate(774,146) scale(0.96)">
+    <circle cx="0" cy="0" r="38" fill="#D97B59" stroke="#3D322C" stroke-width="3.2"/>
+    <circle cx="0" cy="0" r="28" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.2" stroke-dasharray="5 4"/>
+    <polygon points="0,-16 5,-5 17,-5 7,3 11,15 0,8 -11,15 -7,3 -17,-5 -5,-5" fill="#D97B59" stroke="#3D322C" stroke-width="2"/>
+  </g>
+      <!-- Bottom Notebook Label -->
+      <rect x="336" y="498" width="328" height="44" rx="14" fill="#FFF9EE" stroke="#3D322C" stroke-width="3"/>
+      <text x="500" y="526" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="18" font-weight="800" fill="#3D322C">3/4 YAPRAK · 2 HERBARYUM SAYFASI</text>
+    </g>
+  </svg>

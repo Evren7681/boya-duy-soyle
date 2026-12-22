@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Tekerlekli Ahşap Ördek">
+    <defs><filter id="p106_toy_wooden_duck_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p106_toy_wooden_duck_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFF9F0" stroke="#3D322C" stroke-width="4"/>
+      <g transform="translate(120,126) scale(0.84)">
+    
+      <ellipse cx="-6" cy="12" rx="68" ry="40" fill="#EAB875" stroke="#3D322C" stroke-width="3.8"/>
+      <circle cx="42" cy="-34" r="32" fill="#EAB875" stroke="#3D322C" stroke-width="3.8"/>
+      <path d="M68,-34 Q92,-30 84,-18 Q70,-18 64,-24 Z" fill="#F2A75C" stroke="#3D322C" stroke-width="3"/>
+      <ellipse cx="-12" cy="10" rx="28" ry="16" fill="#F7DC9F" stroke="#3D322C" stroke-width="2.8"/>
+      <circle cx="48" cy="-40" r="4" fill="#3D322C"/>
+      <circle cx="-32" cy="54" r="18" fill="#C98D59" stroke="#3D322C" stroke-width="3.4"/>
+      <circle cx="30" cy="54" r="18" fill="#C98D59" stroke="#3D322C" stroke-width="3.4"/>
+      <circle cx="-32" cy="54" r="6" fill="#FFF7E4"/>
+      <circle cx="30" cy="54" r="6" fill="#FFF7E4"/>
+    
+    <circle cx="-86" cy="-54" r="6" fill="#F6D574" stroke="#3D322C" stroke-width="2"/>
+         <circle cx="88" cy="-42" r="5" fill="#F6D574" stroke="#3D322C" stroke-width="2"/>
+  </g>
+    </g>
+  </svg>

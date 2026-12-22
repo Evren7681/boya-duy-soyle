@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Meşe Yaprağı">
+    <defs><filter id="p109_lf_oak_leaf_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p109_lf_oak_leaf_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFFDF7" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="120" cy="120" r="76" fill="#D8A85B" opacity="0.22"/>
+      <g transform="translate(120,122) rotate(0) scale(1.32)">
+      <path d="M0,54 L0,36 C-26,34 -36,16 -22,6 C-38,-2 -34,-24 -16,-24 C-22,-42 -8,-58 0,-58 C8,-58 22,-42 16,-24 C34,-24 38,-2 22,6 C36,16 26,34 0,36 Z" fill="#D8A85B" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <line x1="0" y1="52" x2="0" y2="-46" stroke="#94682A" stroke-width="2.4"/>
+      <line x1="0" y1="12" x2="-18" y2="-4" stroke="#94682A" stroke-width="2"/>
+      <line x1="0" y1="12" x2="18" y2="-4" stroke="#94682A" stroke-width="2"/>
+    </g>
+    </g>
+  </svg>

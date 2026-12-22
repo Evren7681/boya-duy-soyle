@@ -7,12 +7,21 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-22.85` (Keşif Odaları 4 köşede, 3 yeni oyun, Stüdyo 97–100); 2026-12-22'de yayınlandı, 55 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.85` (110 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-22.86` (3 yeni oyun + Stüdyo 101–109, 36 oda) |
+| **`main` üzerinde** | `.86` (110 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.86` 3 yeni oyun + Stüdyo paketleri 101–109 (Sezon 2)**
+   - **Yeni oyunlar (toplam 10):** 97 Kâğıt Gemi (Umi bir nota çalar, aynı notayı çalan şemsiye bulunur, gemi 3 duraklık derede ilerler; her şemsiye kendi notasını çalar,
+     2 yanlıştan sonra doğru şemsiye parlar), 98 Kurabiye Çay Saati (kalıp + krema, çayı koy, 3 dosta ikram; çaysız ikramda "önce çay" uyarısı),
+     99 Büyülü Kar Küresi (dünya + süs seç, salla; 4 dünyanın hepsi sallanınca yıldız).
+   - **Paket 101–109 (3 yeni zip; 100'ün tekrar gelen kopyası öncekiyle birebir aynı):** 9 yeni oda: Ağaç Evi Salıncağı, Baloncuk Bahçesi, Yıldız Treni, Dondurma Arabası,
+     Kaleydoskop, Minik Marangoz, Su Çarkı, Rüzgâr Çanı, Yaprak Defteri → 36 oda (Sanat 10, Doğa 10, Masal 7, Şefkat 9). 104–109'da ayrı sahne çizimi yok; odanın üst resmi paketin oyun sahnesinin varsayılan hâli.
+   - Dönüştürücü: ses bağlamı satırının `/** ... */ (window).webkitAudioContext` yazımı da tanınıyor (104); dokuz paketin tarayıcı konuşma işlevleri CIKAR ile çıkarıldı. Eski çıktılar birebir aynı.
+   - Kullanılmayanlar: 103 tren bileti, 106 usta kartı, 109 herbaryum sayfası (yazdırılabilir kartlar) ve 101–109 "Stage" etkileşimleri: sonraki turda oyun adayı.
+   - `kesif-odalari` testi 36 oda ve 10 oyunu denetliyor.
 1. **`.85` Keşif Odaları 4 köşede + 3 yeni oyun + Stüdyo paketleri 97–100**
    - **4 köşe (`kitler.js` GRUP):** Keşif Odaları açılınca önce 4 seçenek: Sanat ve Renkler, Doğa ve Bilim, Masal ve Dil, Şefkat ve Rutin; her köşede 6–7 oda (toplam 27).
      Köşe adları ve zil kartı resimleri Paket 100'ün 4 "anı" temasından. Odadan "Odalar" düğmesi kendi köşesine, "Köşeler" düğmesi köşe seçimine döner.
@@ -32,19 +41,6 @@
      Her pakette tarayıcı konuşma işlevi vardı; dönüştürücüde CIKAR ile çıkarıldı. Kitler `nameEn/labelEn` alanlarını kullandığı için raflar bu adları da okuyor.
      Kullanılmayanlar: 90 "90 paket / 1111 SVG" rozetleri (çocuğun gerçek sayıları değil), "Stage" sahneleri (88 terazi, 89 kuş evi, 91 melodi, 92 fırıldak, 93 mektup, 94 saat, 95 uçurtma, 96 fener yürüyüşü): sonraki turda mini oyun adayı.
    - `kesif-odalari` testi 24 oda ve 4 oyunu (yanlış araçta ipucu, yıldızlar, boş buket uyarısı, bal kavanozu) denetliyor.
-1. **`.83` Masal motoru gecikmeli + Stüdyo paketleri 73–87 (Keşif Odaları)**
-   - **Masal motoru:** `tools/paket-cevir.mjs` artık `paket.js`'i (araçlar/testler için bütün hâliyle) ve uygulamanın yüklediği iki parçayı üretiyor:
-     `paket-acilis.js` (açılışta: tema, Umi çizimi, kasaba, fırçalar, şablonlar, Magic Loop, teraryum, duygu, uyku ritüeli, sahneler) ve
-     `paket-masal.js` (oynanabilir masallar, masal sahneleri, masal motoru, sofra kartları, hatıra kartı). `paket-masal.js` `pk1b()` ile
-     `studio-paketler-1b.js`'le birlikte sayfa açıldıktan sonra geliyor; Masallar / masal / ebeveyn ekranları onu bekliyor (`pk1bOn` iki dosyayı da arıyor);
-     stüdyo masallarının kaydı (`ptRegister`) dosya gelince yapılıyor. Açılış JS (gzip) 546 → 520 KB; .81'e göre toplam ~%10 hafif.
-   - **Paket 73–87 (5 zip):** dönüştürücü `window.setTimeout(() => ctx.close())` yazımını da ses kapatma kalıbı sayıyor; 82/85/86/87'nin tarayıcı konuşma işlevleri çıkarıldı (CIKAR).
-     Hepsi `studio-paketler-4.js`'te (502 KB; Oyunlar/Masallar ya da ebeveyn paneli açılınca).
-   - **Keşif Odaları (`kitler.js` ODA):** Oyunlar ekranında kart → 15 oda (Masal Mutfağı, Masal Kurucu, Büyük Atlas, Minik Veteriner, Yıldız Gözlemevi, Bulut Postanesi,
-     Gölge Tiyatrosu, Minik Denizaltı, Macera Çarkı, Minik İtfaiye, Sihirli Çömlekçi, Çiçekçi, Deniz Feneri, Arı Kovanı, Masal Sineması); her odada sahne resmi
-     ve kelime rafları (dokununca İngilizcesi, deftere). **Masal Kurucu:** kahraman + yer + eşya seçilir, paket kısa masalı kurar, İngilizcesi okunur.
-     Kullanılmayanlar: 75 diploma, 81 altın rozetler (çocuğun gerçek sayılarıyla eşleşmiyor), 82–87 "sahne" etkileşimleri (sonraki turda oyun olabilir).
-   - Yeni test: `kesif-odalari` → 110 test.
 1. **`.79` Sprint 10: "Oyun derinliği"** (mağaza, ses kaydı ve uygunluk işleri kullanıcı kararıyla en sona)
    - **Plandaki 1 ve 2 zaten vardı (dürüst not):** pistte engeller kelimeyle açılıyor (`gatePlan`, 3–4 yaşta 2 seçenek, 5–7 yaşta "a red car" kalıbı, zorluk ayarlı);
      etkileşimli masallarda 5–7 yaşta seçim (`ptChoices`) ve çocuğun boyadığı eser masal kahramanı (`heroCreation`). Bu turda bunlara ek iş yapılmadı.
@@ -93,7 +89,8 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
-- **Yeni (.85 sonrası):** (1) Kalan sahnelerden oyun: 97 Kâğıt Gemi (şemsiye notalarıyla dereyi geç), 98 Kurabiye (kalıp + krema), 99 Kar Küresi (dünya + süs, salla); (2) 3–4 yaş için Keşif köşelerinde yazısız gezinme denetimi (`kucuk-denetim`) genişletilmeli; (3) açılışta en büyük parça hâlâ `app.js`.
+- **Yeni (.86 sonrası):** (1) Sezon 2 odalarından oyun: 104 Dondurma (sipariş edilen tatları külaha diz), 106 Marangoz (4 aletle sırayla oyuncak yap), 102 Baloncuk (baloncuk üfle, patlat, say); (2) köşelerde 9–10 oda oldu: 3–4 yaşta her köşede ilk 6 odayı gösterip "Daha fazla" ile açmak; (3) açılışta en büyük parça hâlâ `app.js`.
+- **Önceki (.85 sonrası):** (1) Kalan sahnelerden oyun: 97 Kâğıt Gemi (şemsiye notalarıyla dereyi geç), 98 Kurabiye (kalıp + krema), 99 Kar Küresi (dünya + süs, salla); (2) 3–4 yaş için Keşif köşelerinde yazısız gezinme denetimi (`kucuk-denetim`) genişletilmeli; (3) açılışta en büyük parça hâlâ `app.js`.
 - **Önceki (.84 sonrası):** (1) Kalan "Stage" sahnelerinden mini oyunlar: Guguklu Saat (günün saatini kur), Çiftçi Pazarı (terazide 1–4 say), Müzik Kutusu (4 notalık melodi); (2) Keşif Odaları 24 odaya çıktı: odaları temaya göre 3–4 kümede toplamak (3–4 yaş için daha az seçenek); (3) açılışta en büyük parça hâlâ `app.js`.
 - **Önceki (.83 sonrası):** (1) Keşif Odaları'ndaki "sahne" çizimlerinden (itfaiye kurtarma, çömlek tezgâhı, buket, deniz feneri, arı kovanı, sinema) küçük oyunlar; (2) açılışta kalan en büyük parça `app.js` (237 KB gzip): ekran ekran bölme sürmeli.
 - **Önceki (.82 sonrası):** (1) Açılışta kalan en büyük parçalar `app.js` (237 KB gzip) ve `paket.js` (65 KB gzip, paket 1–4): masal motoru ve oynanabilir masallar Masallar ekranına ertelenebilir; (2) 58–72'nin kullanılmayan parçaları (pasaport damgaları, madalyalar) Hazinem'e; (3) deneme ailelerinin özetleri.
