@@ -1,0 +1,83 @@
+{
+  "packNumber": 87,
+  "title": "Açık Hava Masal Sineması & Hatıra Bileti UI Seti v2",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperGrainFilter": true,
+    "calmTech": true
+  },
+  "module": "open-air-story-cinema-v2.js",
+  "totalSvgs": 10,
+  "assets": [
+    {
+      "id": "scene_starlit_meadow_screen",
+      "file": "svg/scene-starlit-meadow-screen.svg",
+      "title": "Yıldızlı Açık Hava Masal Sineması",
+      "category": "scene-16x9",
+      "viewBox": "0 0 960 540"
+    },
+    {
+      "id": "scene_ticket_booth_lanterns",
+      "file": "svg/scene-ticket-booth-lanterns.svg",
+      "title": "Sıcak Bilet Gişesi & Mısır Tezgâhı",
+      "category": "scene-16x9",
+      "viewBox": "0 0 960 540"
+    },
+    {
+      "id": "film_flying_turtle",
+      "file": "svg/film-flying-turtle.svg",
+      "title": "Uçan Kaplumbağa",
+      "category": "film-poster",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "film_cloud_kitten",
+      "file": "svg/film-cloud-kitten.svg",
+      "title": "Bulutlu Kedi",
+      "category": "film-poster",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "film_dancing_bear",
+      "file": "svg/film-dancing-bear.svg",
+      "title": "Dans Eden Ayı",
+      "category": "film-poster",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "film_glow_firefly",
+      "file": "svg/film-glow-firefly.svg",
+      "title": "Işıltılı Ateşböceği",
+      "category": "film-poster",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "snack_warm_popcorn",
+      "file": "svg/snack-warm-popcorn.svg",
+      "title": "Patlamış Mısır",
+      "category": "cinema-snack",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "snack_apple_slices",
+      "file": "svg/snack-apple-slices.svg",
+      "title": "Elma Dilimleri",
+      "category": "cinema-snack",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "snack_berry_juice",
+      "file": "svg/snack-berry-juice.svg",
+      "title": "Meyve Suyu",
+      "category": "cinema-snack",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "snack_cozy_blanket",
+      "file": "svg/snack-cozy-blanket.svg",
+      "title": "Yıldızlı Battaniye",
+      "category": "cinema-snack",
+      "viewBox": "0 0 320 320"
+    }
+  ]
+}

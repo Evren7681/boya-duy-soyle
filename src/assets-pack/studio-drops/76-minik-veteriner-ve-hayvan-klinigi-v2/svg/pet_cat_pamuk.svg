@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Kedi Pamuk">
+    <defs>
+    <filter id="exp76_pet_cat_pamuk_paper" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="76" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.20  0 0 0 0 0.17  0 0 0 0.045 0" in="n" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>
+    <g filter="url(#exp76_pet_cat_pamuk_paper)">
+      <circle cx="100" cy="104" r="82" fill="#FFFDF9" stroke="#3D322C" stroke-width="3.2"/>
+      <circle cx="100" cy="104" r="72" fill="#E07A5F" opacity="0.13"/>
+      
+      <path d="M58 84 L52 44 L86 64 Z" fill="#F7E7D4" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M142 84 L148 44 L114 64 Z" fill="#F7E7D4" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M62 76 L58 54 L78 65 Z" fill="#F2B8A6"/>
+      <path d="M138 76 L142 54 L122 65 Z" fill="#F2B8A6"/>
+      <ellipse cx="100" cy="148" rx="42" ry="32" fill="#F7E7D4" stroke="#3D322C" stroke-width="3.4"/>
+      <path d="M140 154 C166 152 172 126 156 118" fill="none" stroke="#3D322C" stroke-width="7" stroke-linecap="round"/>
+      <path d="M140 154 C166 152 172 126 156 118" fill="none" stroke="#F7E7D4" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="100" cy="100" r="42" fill="#F7E7D4" stroke="#3D322C" stroke-width="3.4"/>
+      <polygon points="95,108 105,108 100,114" fill="#E07A5F" stroke="#3D322C" stroke-width="2"/>
+      <line x1="56" y1="106" x2="72" y2="108" stroke="#3D322C" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="58" y1="115" x2="73" y2="114" stroke="#3D322C" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="144" y1="106" x2="128" y2="108" stroke="#3D322C" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="142" y1="115" x2="127" y2="114" stroke="#3D322C" stroke-width="2.2" stroke-linecap="round"/>
+    
+      <path d="M74 96 Q81 88 88 96" fill="none" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round"/>
+       <path d="M112 96 Q119 88 126 96" fill="none" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="72" cy="110" r="6" fill="#F0A393" opacity="0.55"/>
+      <circle cx="128" cy="110" r="6" fill="#F0A393" opacity="0.55"/>
+      <path d="M88 118 Q100 130 112 118" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M158 58 C151 52 147 47 147 43 C147 39 150 37 153 37 C155 37 157 39 158 41 C159 39 161 37 163 37 C166 37 169 39 169 43 C169 47 165 52 158 58 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="2"/>
+       <circle cx="44" cy="64" r="5" fill="#F2C864" stroke="#3D322C" stroke-width="2"/>
+    </g>
+  </svg>

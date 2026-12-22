@@ -119,9 +119,55 @@ function deco66(){const pb=$('parent');if(!pb||!window.BDS_PACK66||$('k3Cert'))r
 document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#k3CertGo')))return;const b=$('k3CertBox');if(!b)return;const pr=(()=>{try{return prof()||{}}catch(x){return {}}})();let n=0,st=0;
   try{n=(gnL()||[]).length}catch(x){}try{st=Object.keys(P.pjDone||{}).length+((P.done||[]).length)}catch(x){}
   const sv=pkv('PACK66','buildAchievementCertificateSvg',{childName:pr.name||'Minik Kâşif',ageBand:(pr.age||5)<=4?'3–4':'5–7',artworksCount:n,storiesCount:st,fossilsCount:0,wagonsCount:0,plantStage:0,rainbowsCount:0,routinesCount:0});b.innerHTML=box(sv,'k3-certsv');b.hidden=!sv;SFX.ok()});
+// ---- Sprint 14 · Paket 73–87: Keşif Odaları (Oyunlar ekranında kart → 15 oda → sahne + kelime rafları; Masal Kurucu'da kendi masalını kur) ----
+// [paket, emoji, başlık, [[dizi, çizim işlevi, ek argümanlar, raf başlığı]]]; sahne: paketin *_SCENES dizisinin ilk öğesi, adı "Scene" geçen ilk çizim işleviyle
+const ODA=[[73,'🍓','Masal Mutfağı',[['KITCHEN_INGREDIENTS_4','renderKitchenIngredientSvg',[],'Malzemeler'],['PICNIC_TREATS_4','renderPicnicTreatSvg',[],'Piknik sepeti']]],
+  [74,'📚','Masal Kurucu',[['STORY_HEROES_4','renderStoryHeroSvg',[],'Kahramanlar'],['STORY_OBJECTS_4','renderStoryObjectSvg',[],'Sihirli eşyalar']]],
+  [75,'🗺️','Büyük Kâşif Atlası',[['PRAISE_STAMPS_4','renderPraiseStampSvg',[],'Aferin damgaları']]],
+  [76,'🐾','Minik Veteriner',[['VET_PATIENTS_4','renderVetPatientSvg',[true],'Dostlarımız'],['VET_TOOLS_4','renderVetToolSvg',[],'Veteriner çantası']]],
+  [77,'🔭','Yıldız Gözlemevi',[['CONSTELLATIONS_4','renderConstellationCardSvg',[],'Takımyıldızlar'],['MOON_PHASES_4','renderMoonPhaseSvg',[],'Ayın halleri']]],
+  [78,'🎈','Bulut Postanesi',[['BALLOON_STYLES_4','renderBalloonStyleSvg',[],'Sıcak hava balonları'],['CLOUD_ISLANDS_4','renderCloudStampSvg',[],'Bulut adaları']]],
+  [79,'🔦','Gölge Tiyatrosu',[['SHADOW_FIGURES_4','renderShadowFigureSvg',[],'Gölge figürleri'],['LANTERN_FILTERS_4','renderLanternFilterSvg',[],'Fener ışıkları']]],
+  [80,'🐠','Minik Denizaltı',[['OCEAN_WONDERS_4','renderOceanWonderSvg',[],'Deniz canlıları'],['SUB_DEPTHS_4','renderDepthBadgeSvg',[],'Derinlikler']]],
+  [81,'🎡','Macera Çarkı',[['WHEEL_SLICES_4','renderWheelSliceSvg',[],'Çarkın dilimleri']]],
+  [82,'🚒','Minik İtfaiye',[['RESCUE_MISSIONS_4','renderRescueMissionSvg',[],'Yardım görevleri'],['RESCUE_TOOLS_4','renderRescueToolSvg',[],'İtfaiye araçları']]],
+  [83,'🏺','Sihirli Çömlekçi',[['POTTERY_SHAPES_4','renderPotteryShapeSvg',[],'Kilden neler yaptık?'],['POTTERY_STAMPS_4','renderPotteryStampBadgeSvg',[],'Damgalar']]],
+  [84,'💐','Çiçekçi Dükkânı',[['SEASONAL_FLOWERS_4','renderFlowerStemSvg',[],'Çiçekler'],['BOUQUET_VASES_4','renderVaseOptionSvg',[],'Vazolar']]],
+  [85,'⛵','Deniz Feneri',[['HARBOR_BOATS_4','renderHarborBoatSvg',[],'Limandaki tekneler'],['HARBOR_STAMPS_4','renderHarborStampSvg',[],'Liman damgaları']]],
+  [86,'🐝','Arı Kovanı',[['MEADOW_BLOSSOMS_4','renderMeadowBlossomSvg',[],'Çiçekler'],['BEE_HONEY_ITEMS_4','renderBeeItemSvg',[],'Arı ve bal']]],
+  [87,'🎬','Masal Sineması',[['MINI_FILMS_4','renderFilmPosterSvg',[],'Minik filmler'],['CINEMA_SNACKS_4','renderCinemaSnackSvg',[],'Sinema atıştırmalıkları']]]];
+// aynı çizim birden çok kez sayfaya girince iç kimlikler çakışmasın (82–87 kitleri uid almıyor)
+const tekil=sv=>{if(!sv)return sv;const k='u'+(++U);return sv.replace(/id="([^"]+)"/g,`id="$1_${k}"`).replace(/url\(#([^)]+)\)/g,`url(#$1_${k})`).replace(/href="#([^"]+)"/g,`href="#$1_${k}"`)};
+const odaK=n=>window['BDS_PACK'+n];
+function odaSahne(n){const K=odaK(n);if(!K)return '';const sc=Object.entries(K).find(([a,v])=>Array.isArray(v)&&/SCENES/.test(a)&&v[0]&&v[0].id),fn=Object.keys(K).find(k=>/^render.*Scene/.test(k)&&!/Stage/.test(k)&&typeof K[k]==='function');
+  return sc&&fn?tekil(pkv('PACK'+n,fn,sc[1][0].id,uid('os'))):''}
+function odaAc(){const L=ODA.filter(([n])=>odaK(n));if(!L.length)return;let o=$('k3Oda');if(!o){document.body.insertAdjacentHTML('beforeend','<div id="k3Oda" class="ruya md-ov k3-oda" role="dialog" aria-modal="true" aria-label="Keşif Odaları"></div>');o=$('k3Oda')}
+  o.innerHTML=`<div class="md-box k3-odabox"><h3 class="md-h"><span aria-hidden="true">🧭</span> Keşif Odaları</h3><div class="k3-odalar">${L.map(([n,em,t])=>`<button class="k3-odab" data-k3oda="${n}" aria-label="${esc(t)}"><span class="k3-odasv" aria-hidden="true">${odaSahne(n)||em}</span><b><span aria-hidden="true">${em}</span> ${esc(t)}</b></button>`).join('')}</div>
+    <button class="btn md-x" data-k3odax aria-label="Kapat">${qBtn('✖️','Kapat')}</button></div>`;o.classList.add('on');o.scrollTop=0;try{guide('Which room shall we visit?','Hangi odaya gidelim?')}catch(e){}}
+let MK=null;
+function odaGir(n){const R=ODA.find(x=>x[0]===n),K=odaK(n),o=$('k3Oda');if(!R||!K||!o)return;const [,em,t,raflar]=R;
+  o.innerHTML=`<div class="md-box k3-odabox"><h3 class="md-h"><span aria-hidden="true">${em}</span> ${esc(t)}</h3><div class="k3-banner" aria-hidden="true">${odaSahne(n)}</div><div id="k3OdaIc"></div>
+    ${n===74?`<section class="k3-shelf" id="k3Kur"><h3 class="sec">Kendi masalını kur</h3><p class="small">Bir kahraman, bir yer ve bir eşya seç; Umi masalını anlatsın.</p>
+      <div class="k3-row">${K.STORY_PLACES_4.map(x=>`<button class="k3-w" data-k3kur="p" data-id="${x.id}" aria-label="${esc(x.en)}"><span class="k3-em" aria-hidden="true">${{place_cloud_castle:'🏰',place_coral_cove:'🐚',place_star_forest:'🌲',place_dino_valley:'🦕'}[x.id]||'📍'}</span><b lang="en">${esc(x.en)}</b><small>${esc(x.tr)}</small></button>`).join('')}</div>
+      <button class="btn big" id="k3KurGo" aria-label="Masalı anlat">${qBtn('📖','Masalı anlat')}</button><div id="k3KurOut" aria-live="polite"></div></section>`:''}
+    <div class="k3-odanav"><button class="btn md-x" data-k3odageri aria-label="Odalar">${qBtn('🧭','Odalar')}</button><button class="btn md-x" data-k3odax aria-label="Kapat">${qBtn('✖️','Kapat')}</button></div></div>`;
+  const ic=$('k3OdaIc');raflar.forEach(([arr,fn,ex,title],i)=>{const g='PACK'+n;if(!Array.isArray(K[arr]))return;
+    shelf(`k3O${n}_${i}`,ic,title,K[arr].map(x=>({en:enOf(x),tr:trOf(x),sv:tekil(pkv(g,fn,x.id,...ex,uid('o'))),id:x.id})).filter(x=>x.sv&&x.en),g)});
+  if(n===74){MK={h:K.STORY_HEROES_4[0].id,p:K.STORY_PLACES_4[0].id,o:K.STORY_OBJECTS_4[0].id};ic.querySelectorAll('#k3O74_0 .k3-w,#k3O74_1 .k3-w').forEach((b,i)=>{const sec=b.closest('section').id;b.dataset.k3kur=sec==='k3O74_0'?'h':'o';b.dataset.id=sec==='k3O74_0'?K.STORY_HEROES_4[[...b.parentNode.children].indexOf(b)].id:K.STORY_OBJECTS_4[[...b.parentNode.children].indexOf(b)].id})}
+  o.scrollTop=0;try{guide('Welcome to the '+(R[2]==='Masal Kurucu'?'story builder':'room')+'!',t+' odasına hoş geldin!')}catch(e){}}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+  if(t.closest('#k3OdaGo')){SFX.tap();odaAc();return}
+  const r=t.closest('[data-k3oda]');if(r){SFX.pop();odaGir(+r.dataset.k3oda);return}
+  if(t.closest('[data-k3odageri]')){SFX.tap();odaAc();return}
+  if(t.closest('[data-k3odax]')){SFX.tap();const o=$('k3Oda');if(o){o.classList.remove('on');o.innerHTML=''}MK=null;return}
+  const k=t.closest('[data-k3kur]');if(k&&MK){MK[k.dataset.k3kur]=k.dataset.id;k.parentNode.querySelectorAll('.k3-w').forEach(x=>x.classList.toggle('on',x===k));return}
+  if(t.closest('#k3KurGo')&&MK){const K=odaK(74);let st=null;try{st=K.buildCustomStory(MK.h,MK.p,MK.o)}catch(x){}const out=$('k3KurOut');if(!st||!out)return;SFX.ok();
+    out.innerHTML=`<div class="k3-masal"><b lang="en">${esc(st.titleEn)}</b><small>${esc(st.titleTr)}</small>${st.pages.map(pg=>`<p><span lang="en">${esc(pg.en)}</span><br><small>${esc(pg.tr)}</small></p>`).join('')}</div>`;
+    try{say([st.titleEn].concat(st.pages.map(pg=>pg.en)).join(' '))}catch(x){}}});
+function decoGames(){const L=$('gmList');if(!L||$('k3OdaGo')||!odaK(73))return;L.insertAdjacentHTML('beforebegin',`<button class="mv-card md-card" id="k3OdaGo"><span class="mv-ci" aria-hidden="true">🧭</span><span><small>15 yeni oda</small><b>Keşif Odaları</b><i lang="en">Discovery rooms</i></span><em>Gir</em></button>`)}
 // ---- ekran açılınca ve kitler yüklenince süsle ----
 function deco(id){if(!pk3On('PAINT_STUDIO_PACK43'))return;
-  try{({home:deco43,color:deco43c,story:deco44,listen:deco46,calm:deco47,atelier:deco48,tailor:()=>deco49('tailor'),garage:()=>deco49('garage'),world:()=>{decoWorld();decoWorldV2()},who:deco63,album:decoAlbum,journey:deco55,talk:deco56,terra:deco57,
+  try{({home:deco43,color:deco43c,story:deco44,listen:deco46,calm:deco47,atelier:deco48,tailor:()=>deco49('tailor'),garage:()=>deco49('garage'),world:()=>{decoWorld();decoWorldV2()},who:deco63,games:decoGames,album:decoAlbum,journey:deco55,talk:deco56,terra:deco57,
     parent:()=>{deco45();deco54();deco72();deco66()}}[id]||(()=>{}))()}catch(e){}}
 SHOW_HOOKS.push(id=>setTimeout(()=>deco(id),90));
 document.addEventListener('bds-pk3',()=>{setTimeout(()=>{deco(scr);try{if(scr==='parent'){renderSkills();renderSofra()}}catch(e){}},60)});

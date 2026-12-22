@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="cream_pitcher">
+    <defs><filter id="p84_vs_cream_pitcher_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p84_vs_cream_pitcher_paper)">
+      <rect width="320" height="320" rx="36" fill="#F8F2E8"/>
+      <g transform="translate(160,174) scale(1.25)" stroke="#3D322C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M54 -28 Q92 -28 92 8 Q92 44 52 44" fill="none" stroke="#F4EAE0" stroke-width="14"/>
+      <path d="M54 -28 Q92 -28 92 8 Q92 44 52 44" fill="none" stroke="#3D322C" stroke-width="4"/>
+      <path d="M-50 -48 H50 L62 46 Q62 80 0 80 Q-62 80 -62 46 Z" fill="#FAF2E8"/>
+      <path d="M-48 16 H48" stroke="#E57A6B" stroke-width="8"/></g>
+    </g>
+  </svg>

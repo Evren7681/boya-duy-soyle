@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Çiçekli Gökkuşağı Piknik Örtüsü">
+  <defs>
+    <filter id="exp73_scene_rainbow_picnic_blanket_scene_rainbow_picnic_blanket_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="exp73_scene_rainbow_picnic_blanket_psky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CBE8F8"/>
+      <stop offset="100%" stop-color="#F6FBF2"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#exp73_scene_rainbow_picnic_blanket_scene_rainbow_picnic_blanket_paper)">
+    <rect width="1280" height="720" fill="url(#exp73_scene_rainbow_picnic_blanket_psky)"/>
+    <circle cx="1080" cy="116" r="54" fill="#F2C95D" stroke="#3D322C" stroke-width="6"/>
+    <!-- Rolling Meadow -->
+    <path d="M0 365 Q360 310 720 365 T1280 350 L1280 720 L0 720 Z" fill="#9ECA92" stroke="#3D322C" stroke-width="6"/>
+    <!-- Checkered Warm Picnic Blanket -->
+    <polygon points="220,455 1060,455 1170,675 110,675" fill="#FFFDF8" stroke="#3D322C" stroke-width="6.5" stroke-linejoin="round"/>
+    <polygon points="220,455 430,455 375,675 110,675" fill="#D96B52" opacity="0.22"/>
+    <polygon points="640,455 850,455 905,675 640,675" fill="#D96B52" opacity="0.22"/>
+    <line x1="168" y1="560" x2="1112" y2="560" stroke="#D96B52" stroke-width="26" opacity="0.22"/>
+    <!-- Meadow Daisies -->
+    <circle cx="148" cy="422" r="20" fill="#FFFDF8" stroke="#3D322C" stroke-width="4"/>
+    <circle cx="148" cy="422" r="8" fill="#F2C95D"/>
+    <circle cx="1142" cy="432" r="22" fill="#FCE4EC" stroke="#3D322C" stroke-width="4"/>
+    <circle cx="1142" cy="432" r="9" fill="#F2C95D"/>
+  </g>
+</svg>

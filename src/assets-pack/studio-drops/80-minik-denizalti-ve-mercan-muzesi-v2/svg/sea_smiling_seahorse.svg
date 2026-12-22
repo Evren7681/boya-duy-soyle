@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Gülümseyen Denizatı">
+    <defs>
+    <filter id="exp80_sea_smiling_seahorse_paper" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="80" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.20  0 0 0 0 0.17  0 0 0 0.045 0" in="n" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>
+    <g filter="url(#exp80_sea_smiling_seahorse_paper)">
+      <circle cx="100" cy="100" r="82" fill="#E3F2F8" stroke="#3D322C" stroke-width="3.2"/>
+      <circle cx="100" cy="100" r="68" fill="#E08B5A" opacity="0.14"/>
+      
+      <path d="M108 54 C84 54 74 74 84 96 C92 114 114 122 108 146 C104 162 84 164 82 150 C80 140 92 138 94 146" fill="none" stroke="#3D322C" stroke-width="18" stroke-linecap="round"/>
+      <path d="M108 54 C84 54 74 74 84 96 C92 114 114 122 108 146 C104 162 84 164 82 150 C80 140 92 138 94 146" fill="none" stroke="#E89C68" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="102" cy="72" r="18" fill="#E89C68" stroke="#3D322C" stroke-width="3.2"/>
+      <rect x="114" y="70" width="22" height="10" rx="5" fill="#E89C68" stroke="#3D322C" stroke-width="2.8"/>
+      <circle cx="104" cy="68" r="3.5" fill="#3D322C"/>
+    
+    </g>
+  </svg>

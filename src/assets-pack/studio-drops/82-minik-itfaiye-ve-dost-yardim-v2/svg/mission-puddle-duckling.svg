@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="puddle_duckling">
+    <defs><filter id="p82_m_puddle_duckling_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p82_m_puddle_duckling_paper)">
+      <rect width="320" height="320" rx="36" fill="#EBF6FC"/>
+      <ellipse cx="160" cy="248" rx="116" ry="32" fill="#9FD6EF" stroke="#3D322C" stroke-width="4"/>
+      <!-- Cute yellow duckling -->
+      <g transform="translate(92,98)" stroke="#3D322C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="70" cy="108" rx="52" ry="36" fill="#FAD968"/>
+        <circle cx="52" cy="56" r="34" fill="#FBE182"/>
+        <path d="M18 58 Q4 62 18 70 Z" fill="#EE8D4E"/>
+        <circle cx="42" cy="50" r="4.5" fill="#3D322C" stroke="none"/>
+        <path d="M62 102 Q86 92 102 108 Q82 122 62 102 Z" fill="#F4C74B"/>
+        <circle cx="52" cy="64" r="6" fill="#F49A8E" opacity="0.5" stroke="none"/>
+      </g></g>
+  </svg>

@@ -4255,7 +4255,9 @@ function ptSun(){let sun='high';try{if(P&&P.limit)sun=PlaySun.phase(day().sec,P.
 function ptTimePart(){try{return TimeOfDay.part()}catch(e){return 'day'}}
 function ptBedFirst(){const s=ptSun();return s==='set'||s==='done'||ptTimePart()==='evening'}
 // stüdyo masalları (studio-drops/<drop>/*.json → studio-manifest.js) rafa eklenir
-try{if(window.BDS_STUDIO&&BDS_STUDIO.tales&&window.BDS_PLAYABLE_TALES&&BDS_PLAYABLE_TALES.registerTales)BDS_PLAYABLE_TALES.registerTales(BDS_STUDIO.tales)}catch(e){}
+// (Sprint 14: masallar paket-masal.js'te ve sonradan yüklenir; kayıt pk1b() içinde, dosya gelince yapılır)
+function ptRegister(){try{if(!ptRegister.ok&&window.BDS_STUDIO&&BDS_STUDIO.tales&&window.BDS_PLAYABLE_TALES&&BDS_PLAYABLE_TALES.registerTales){BDS_PLAYABLE_TALES.registerTales(BDS_STUDIO.tales);ptRegister.ok=1}}catch(e){}}
+ptRegister();
 function ptList(){const E=window.BDS_STORY_ENGINE;return E?E.getRecommendedTales({sunPhase:ptSun(),timePart:ptTimePart()}):[]}
 function renderPtShelf(){const el=$('ptShelf');if(!el)return;const L=ptList();if(!L.length){el.innerHTML='';return}const bed=ptBedFirst(),done=P.ptDone||{};
   el.innerHTML=`<h3 class="tsh">${bed?'🌙 Uyku vakti masalları':'🎭 Oyna-dinle masalları'}<small lang="en">${bed?'Calm bedtime tales':'Tap, choose, play!'}</small></h3>
@@ -5433,8 +5435,9 @@ function bdsEv(n){try{for(const h of EV_HOOKS)try{h(n)}catch(e){}}catch(e){}}
 // Sprint 13 · açılışı hafiflet: ekran-özel stüdyo paketleri (03a/03b masal sahneleri, 04 terzi, 05 garaj, 06 iyilik ağacı ve nefes, 15 meslek hikâyeleri)
 // studio-paketler-1b.js'te. Sayfa açıldıktan hemen sonra yüklenir; bu ekranlardan biri daha önce açılırsa ekran, dosya gelince açılır (bir anlık bekleme).
 let PK1B=null;const PK1B_SCR=new Set(['tales','ptale','tale','jobs','tailor','garage','values','calm','feel','parent']);
-const pk1bOn=()=>!!window.BDS_TAILOR_PACK04;
-function pk1b(){if(PK1B)return PK1B;PK1B=(pk1bOn()?Promise.resolve():ldScript('studio-paketler-1b.js')).then(()=>{try{document.dispatchEvent(new Event('bds-pk1b'))}catch(e){}});return PK1B}
+// Sprint 14: masal motoru, oynanabilir masallar, sofra ve hatıra kartları da (paket-masal.js) aynı kapının arkasında
+const pk1bOn=()=>!!(window.BDS_TAILOR_PACK04&&window.BDS_STORY_ENGINE);
+function pk1b(){if(PK1B)return PK1B;PK1B=Promise.all([window.BDS_TAILOR_PACK04?null:ldScript('studio-paketler-1b.js'),window.BDS_STORY_ENGINE?null:ldScript('paket-masal.js')]).then(()=>{ptRegister();try{document.dispatchEvent(new Event('bds-pk1b'))}catch(e){}});return PK1B}
 {const _s1=show;show=function(id,o){if(!pk1bOn()&&PK1B_SCR.has(id)){pk1b().then(()=>_s1(id,o));return}return _s1(id,o)}}
 SHOW_HOOKS.push(id=>{if(id==='parent'||id==='who')pk4()});  // 58–72: ebeveyn paneli / Kim oynuyor açılınca
 // ekranı kuran işlevler de paket gelmeden çalışmasın (yoksa ekran paketsiz düzenle kurulur): dosya gelince aynı çağrıyı yapar

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Minik Yazar Masa Lambası">
+  <defs>
+    <filter id="exp74_scene_author_lamp_desk_scene_author_lamp_desk_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="exp74_scene_author_lamp_desk_dwall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2D3554"/>
+      <stop offset="100%" stop-color="#4A4E74"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#exp74_scene_author_lamp_desk_scene_author_lamp_desk_paper)">
+    <rect width="1280" height="720" fill="url(#exp74_scene_author_lamp_desk_dwall)"/>
+    <!-- Warm Lamp Glow Cone -->
+    <polygon points="1030,235 840,560 1220,560" fill="#F2CC6B" opacity="0.22"/>
+    <!-- Starry Window Left -->
+    <rect x="92" y="98" width="290" height="240" rx="26" fill="#202844" stroke="#3D322C" stroke-width="6.5"/>
+    <circle cx="176" cy="176" r="24" fill="#F2CC6B"/>
+    <circle cx="298" cy="148" r="6" fill="#FFFDF8"/><circle cx="268" cy="236" r="5" fill="#FFFDF8"/>
+    <!-- Cozy Desk Lamp Right -->
+    <rect x="975" y="450" width="110" height="30" rx="12" fill="#D96B52" stroke="#3D322C" stroke-width="5.5"/>
+    <line x1="1030" y1="245" x2="1030" y2="450" stroke="#3D322C" stroke-width="10"/>
+    <path d="M956 248 L1104 248 L1076 176 L984 176 Z" fill="#F2CC6B" stroke="#3D322C" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Writing Desk -->
+    <rect x="0" y="475" width="1280" height="245" fill="#B9855C" stroke="#3D322C" stroke-width="6"/>
+  </g>
+</svg>

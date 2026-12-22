@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="kite_squirrel">
+    <defs><filter id="p82_m_kite_squirrel_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p82_m_kite_squirrel_paper)">
+      <rect width="320" height="320" rx="36" fill="#FBF0EC"/>
+      <!-- Pastel kite -->
+      <g transform="translate(184,48)" stroke="#3D322C" stroke-width="4" stroke-linejoin="round">
+        <polygon points="44,0 82,42 44,88 6,42" fill="#F29B7E"/>
+        <line x1="44" y1="0" x2="44" y2="88" stroke-width="3"/>
+        <line x1="6" y1="42" x2="82" y2="42" stroke-width="3"/>
+        <path d="M44 88 Q28 122 52 146" fill="none" stroke-width="3"/>
+      </g>
+      <!-- Cozy squirrel -->
+      <g transform="translate(56,126)" stroke="#3D322C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M98 118 Q154 96 144 46 Q134 12 102 32 Q84 44 92 84 Z" fill="#D08C5C"/>
+        <ellipse cx="64" cy="108" rx="36" ry="38" fill="#DC9A6B"/>
+        <circle cx="64" cy="58" r="32" fill="#E3A77C"/>
+        <ellipse cx="44" cy="30" rx="9" ry="15" fill="#E3A77C"/>
+        <ellipse cx="82" cy="30" rx="9" ry="15" fill="#E3A77C"/>
+        <circle cx="54" cy="56" r="4.2" fill="#3D322C" stroke="none"/>
+        <circle cx="74" cy="56" r="4.2" fill="#3D322C" stroke="none"/>
+        <path d="M58 68 Q64 74 70 68" fill="none" stroke-width="3"/>
+      </g></g>
+  </svg>

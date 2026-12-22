@@ -1,0 +1,74 @@
+{
+  "code": "81",
+  "title": "1.000+ SVG Altın Festival Köşkü & Sürpriz Macera Çarkı UI Seti v2",
+  "version": "2.0.0",
+  "artBible": {
+    "contourInk": "#3D322C",
+    "paperGrain": true,
+    "calmTech": true
+  },
+  "totalSvg": 10,
+  "module": "thousand-svg-golden-festival-v2.js",
+  "assets": [
+    {
+      "id": "scene_golden_thousand_pavilion",
+      "titleTr": "1.000+ Altın Festival Köşkü",
+      "category": "scene",
+      "file": "svg/scene_golden_thousand_pavilion.svg"
+    },
+    {
+      "id": "scene_adventure_wheel_square",
+      "titleTr": "Sürpriz Macera Çarkı Meydanı",
+      "category": "scene",
+      "file": "svg/scene_adventure_wheel_square.svg"
+    },
+    {
+      "id": "gold_badge_1000_art",
+      "titleTr": "1.000+ Sanat Çizimi",
+      "category": "badge",
+      "file": "svg/gold_badge_1000_art.svg"
+    },
+    {
+      "id": "gold_badge_31_rooms",
+      "titleTr": "31 Canlı Keşif Odası",
+      "category": "badge",
+      "file": "svg/gold_badge_31_rooms.svg"
+    },
+    {
+      "id": "gold_badge_story_heart",
+      "titleTr": "Masal & Şefkat Kalbi",
+      "category": "badge",
+      "file": "svg/gold_badge_story_heart.svg"
+    },
+    {
+      "id": "gold_badge_family_stars",
+      "titleTr": "Aile Yıldız Kavanozu",
+      "category": "badge",
+      "file": "svg/gold_badge_family_stars.svg"
+    },
+    {
+      "id": "slice_art_stories",
+      "titleTr": "Sanat & Masal",
+      "category": "slice",
+      "file": "svg/slice_art_stories.svg"
+    },
+    {
+      "id": "slice_nature_ocean",
+      "titleTr": "Doğa & Denizaltı",
+      "category": "slice",
+      "file": "svg/slice_nature_ocean.svg"
+    },
+    {
+      "id": "slice_care_sky",
+      "titleTr": "Şefkat & Gökyüzü",
+      "category": "slice",
+      "file": "svg/slice_care_sky.svg"
+    },
+    {
+      "id": "slice_kitchen_play",
+      "titleTr": "Mutfak & Gölge",
+      "category": "slice",
+      "file": "svg/slice_kitchen_play.svg"
+    }
+  ]
+}

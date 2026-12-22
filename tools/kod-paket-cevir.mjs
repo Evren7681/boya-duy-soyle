@@ -13,7 +13,7 @@ const temizle=s=>s.replace(/https?:\/\/www\.w3\.org\/(2000\/svg|1999\/xlink)/g,'
 // Web Audio: paketin yazdığı tek ifade "window.AudioContext || window.webkitAudioContext" uygulamanın kendi ses bağlamına yönlendirilir
 // (__bdsSes: ses kapalıysa null döner, açıksa app.js'in tek AudioContext'ini veren kurucu). Paket tarayıcının ses API'sine doğrudan dokunmaz.
 const SES_RE=/\bwindow\.AudioContext\s*\|\|\s*window\.webkitAudioContext\b/g;
-const SES_KAPAT=/setTimeout\(\s*\(\)\s*=>\s*ctx\.close\(\)\.catch\(\(\)\s*=>\s*\{\s*\}\)\s*,\s*\d+\s*\);?/g;
+const SES_KAPAT=/(?:window\.)?setTimeout\(\s*\(\)\s*=>\s*ctx\.close\(\)\.catch\(\(\)\s*=>\s*\{\s*\}\)\s*,\s*\d+\s*\);?/g;  // 76+ "window.setTimeout" yazımı da
 const SES_YARDIM="const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};\n";
 // tırnak içindeki metin (ör. masal cümlesindeki "from the window.") kod sayılmaz; yalnız gerçek window erişimleri sayılır
 const metinsiz=s=>s.replace(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g,"''");
@@ -24,7 +24,7 @@ export function paketler(){return fs.readdirSync(SRC,{withFileTypes:true}).filte
 // Denetimden geçmeyen ve uygulamanın zaten kendisi yaptığı işlevler okunmadan önce metinden çıkarılır (paket kodu çalıştırılmaz):
 // 46 playMelodySequence (zamanlayıcıyla nota dizisi; uygulama tone() ile çalar), 56 speakBilingualText / stopStorySpeech (tarayıcı konuşmasına
 // doğrudan erişir; uygulama say() / sayTr() ve aile kayıtlarını kullanır). İşlev gövdesi süslü ayraç sayılarak silinir, nesnedeki adı da kaldırılır.
-const CIKAR={'46':['playMelodySequence'],'56':['speakBilingualText','stopStorySpeech'],'69':['speakWorldGreeting']};
+const CIKAR={'46':['playMelodySequence'],'56':['speakBilingualText','stopStorySpeech'],'69':['speakWorldGreeting'],'82':['speakRescueLine'],'85':['speakHarborLine'],'86':['speakBeeFact'],'87':['speakCinemaFrame']};
 function cikarIslev(s,ad,n){const i=s.indexOf(`export function ${n}(`);if(i<0)throw new Error(`${ad}: çıkarılacak işlev yok: ${n}`);
   let j=s.indexOf('{',s.indexOf(')',i)),d=0;for(;j<s.length;j++){if(s[j]==='{')d++;else if(s[j]==='}'){d--;if(!d)break}}
   s=s.slice(0,i)+`/* ${n}: dönüştürmede çıkarıldı (tools/kod-paket-cevir.mjs CIKAR) */`+s.slice(j+1);

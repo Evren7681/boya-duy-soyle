@@ -1,0 +1,74 @@
+{
+  "code": "76",
+  "title": "Minik Veteriner & Hayvan Bakım Kliniği UI Seti v2",
+  "version": "2.0.0",
+  "artBible": {
+    "contourInk": "#3D322C",
+    "paperGrain": true,
+    "calmTech": true
+  },
+  "totalSvg": 10,
+  "module": "mini-vet-clinic-v2.js",
+  "assets": [
+    {
+      "id": "scene_sunny_vet_clinic",
+      "titleTr": "Güneşli Minik Veteriner Kliniği",
+      "category": "scene",
+      "file": "svg/scene_sunny_vet_clinic.svg"
+    },
+    {
+      "id": "scene_cozy_pet_corner",
+      "titleTr": "Sıcak Pati Dinlenme Köşesi",
+      "category": "scene",
+      "file": "svg/scene_cozy_pet_corner.svg"
+    },
+    {
+      "id": "pet_cat_pamuk",
+      "titleTr": "Kedi Pamuk",
+      "category": "patient",
+      "file": "svg/pet_cat_pamuk.svg"
+    },
+    {
+      "id": "pet_dog_findik",
+      "titleTr": "Köpek Fındık",
+      "category": "patient",
+      "file": "svg/pet_dog_findik.svg"
+    },
+    {
+      "id": "pet_bird_citir",
+      "titleTr": "Kuş Çıtır",
+      "category": "patient",
+      "file": "svg/pet_bird_citir.svg"
+    },
+    {
+      "id": "pet_bunny_karamel",
+      "titleTr": "Tavşan Karamel",
+      "category": "patient",
+      "file": "svg/pet_bunny_karamel.svg"
+    },
+    {
+      "id": "tool_stethoscope",
+      "titleTr": "Stetoskop",
+      "category": "tool",
+      "file": "svg/tool_stethoscope.svg"
+    },
+    {
+      "id": "tool_soft_brush",
+      "titleTr": "Yumuşak Tarak",
+      "category": "tool",
+      "file": "svg/tool_soft_brush.svg"
+    },
+    {
+      "id": "tool_star_bandage",
+      "titleTr": "Yıldız Yara Bandı",
+      "category": "tool",
+      "file": "svg/tool_star_bandage.svg"
+    },
+    {
+      "id": "tool_warm_treat",
+      "titleTr": "Ilık İkram",
+      "category": "tool",
+      "file": "svg/tool_warm_treat.svg"
+    }
+  ]
+}

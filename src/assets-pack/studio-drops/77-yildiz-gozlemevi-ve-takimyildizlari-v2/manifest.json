@@ -1,0 +1,74 @@
+{
+  "code": "77",
+  "title": "Yıldız Gözlemevi & Gece Takımyıldızları UI Seti v2",
+  "version": "2.0.0",
+  "artBible": {
+    "contourInk": "#3D322C",
+    "paperGrain": true,
+    "calmTech": true
+  },
+  "totalSvg": 10,
+  "module": "star-observatory-constellations-v2.js",
+  "assets": [
+    {
+      "id": "scene_brass_telescope_dome",
+      "titleTr": "Pirinç Teleskop Kubbesi",
+      "category": "scene",
+      "file": "svg/scene_brass_telescope_dome.svg"
+    },
+    {
+      "id": "scene_velvet_star_meadow",
+      "titleTr": "Kadife Yıldız Çayırı",
+      "category": "scene",
+      "file": "svg/scene_velvet_star_meadow.svg"
+    },
+    {
+      "id": "const_bear",
+      "titleTr": "Büyük Ayı",
+      "category": "constellation",
+      "file": "svg/const_bear.svg"
+    },
+    {
+      "id": "const_whale",
+      "titleTr": "Mavi Balina",
+      "category": "constellation",
+      "file": "svg/const_whale.svg"
+    },
+    {
+      "id": "const_rocket",
+      "titleTr": "Yıldız Roketi",
+      "category": "constellation",
+      "file": "svg/const_rocket.svg"
+    },
+    {
+      "id": "const_kite",
+      "titleTr": "Uçan Uçurtma",
+      "category": "constellation",
+      "file": "svg/const_kite.svg"
+    },
+    {
+      "id": "moon_crescent",
+      "titleTr": "Hilal Ay",
+      "category": "moon",
+      "file": "svg/moon_crescent.svg"
+    },
+    {
+      "id": "moon_half",
+      "titleTr": "Yarım Ay",
+      "category": "moon",
+      "file": "svg/moon_half.svg"
+    },
+    {
+      "id": "moon_full",
+      "titleTr": "Dolunay",
+      "category": "moon",
+      "file": "svg/moon_full.svg"
+    },
+    {
+      "id": "moon_new",
+      "titleTr": "Yeni Ay",
+      "category": "moon",
+      "file": "svg/moon_new.svg"
+    }
+  ]
+}

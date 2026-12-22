@@ -1,0 +1,59 @@
+{
+  "packNo": 75,
+  "folder": "75-buyuk-kasif-atlasi-ve-aferin-zarfi-v2",
+  "title": "Paket 75 — 75. Paket Büyük Kâşif Atlası, Ebeveyn Aferin Zarfı & Büyük Diploma UI Seti v2",
+  "module": "grand-explorer-atlas-praise-v2.js",
+  "svgCount": 10,
+  "files": [
+    {
+      "file": "scene_milestone75_festival.svg",
+      "label": "75. Paket Yıldız Şenliği Meydanı",
+      "kind": "scene-16x9"
+    },
+    {
+      "file": "scene_grand_explorer_atlas.svg",
+      "label": "Büyük Kâşif Atlası Masası",
+      "kind": "scene-16x9"
+    },
+    {
+      "file": "stamp_star_cheer.svg",
+      "label": "Yıldız Aferin (Star Cheer)",
+      "kind": "stamp-320"
+    },
+    {
+      "file": "stamp_warm_hug.svg",
+      "label": "Kalp Sarılması (Warm Hug)",
+      "kind": "stamp-320"
+    },
+    {
+      "file": "stamp_golden_explorer.svg",
+      "label": "Altın Kâşif (Golden Explorer)",
+      "kind": "stamp-320"
+    },
+    {
+      "file": "stamp_happy_rainbow.svg",
+      "label": "Neşeli Gökkuşağı (Happy Rainbow)",
+      "kind": "stamp-320"
+    },
+    {
+      "file": "atlas_art_stories.svg",
+      "label": "Sanat & Masal (Art & Stories)",
+      "kind": "badge-320"
+    },
+    {
+      "file": "atlas_nature_science.svg",
+      "label": "Doğa & Bilim (Nature & Science)",
+      "kind": "badge-320"
+    },
+    {
+      "file": "atlas_seasons_world.svg",
+      "label": "Mevsim & Dostluk (Seasons & World)",
+      "kind": "badge-320"
+    },
+    {
+      "file": "atlas_kitchen_play.svg",
+      "label": "Mutfak & Hareket (Kitchen & Play)",
+      "kind": "badge-320"
+    }
+  ]
+}

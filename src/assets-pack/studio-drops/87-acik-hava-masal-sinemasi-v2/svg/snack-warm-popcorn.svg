@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="warm_popcorn">
+    <defs><filter id="p87_sn_warm_popcorn_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p87_sn_warm_popcorn_paper)">
+      <rect width="320" height="320" rx="36" fill="#FAF4E8"/>
+      <g stroke="#3D322C" stroke-width="4" stroke-linejoin="round">
+      <circle cx="130" cy="116" r="22" fill="#FFF6D6"/><circle cx="160" cy="102" r="24" fill="#FCE59B"/><circle cx="192" cy="116" r="22" fill="#FFF6D6"/>
+      <polygon points="104,132 216,132 198,250 122,250" fill="#FFFDF8"/>
+      <polygon points="124,132 146,132 142,250 128,250" fill="#E06D58"/>
+      <polygon points="174,132 196,132 190,250 176,250" fill="#E06D58"/>
+    </g>
+    </g>
+  </svg>

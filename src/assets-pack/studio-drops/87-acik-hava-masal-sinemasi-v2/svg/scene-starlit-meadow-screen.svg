@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Yıldızlı Açık Hava Masal Sineması">
+    <defs><filter id="p87_sc_starlit_meadow_screen_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p87_sc_starlit_meadow_screen_paper)">
+      <rect width="960" height="540" fill="#2E364E"/>
+      <circle cx="116" cy="86" r="34" fill="#FCE49C" stroke="#3D322C" stroke-width="3.5"/>
+      <circle cx="842" cy="76" r="5" fill="#FFFDF8"/><circle cx="776" cy="112" r="4" fill="#FFFDF8"/><circle cx="242" cy="64" r="4" fill="#FFFDF8"/>
+      <!-- Meadow hills -->
+      <path d="M0 398 Q240 364 480 394 Q720 424 960 384 V540 H0 Z" fill="#6D8E66" stroke="#3D322C" stroke-width="4"/>
+      <!-- Wooden outdoor cinema screen -->
+      <g stroke="#3D322C" stroke-width="4" stroke-linejoin="round">
+        <rect x="206" y="346" width="20" height="74" fill="#9E7147"/>
+        <rect x="734" y="346" width="20" height="74" fill="#9E7147"/>
+        <rect x="176" y="84" width="608" height="278" rx="22" fill="#C99663"/>
+        <rect x="198" y="106" width="564" height="234" rx="14" fill="#FAF4E6"/>
+      </g>
+      <g transform="translate(480,232) scale(0.95)"><g transform="translate(0,-18)" stroke="#3D322C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Balloons -->
+      <line x1="0" y1="-22" x2="-22" y2="-76"/><circle cx="-24" cy="-86" r="18" fill="#EB7E6E"/>
+      <line x1="0" y1="-22" x2="0" y2="-86"/><circle cx="0" cy="-98" r="19" fill="#F6D058"/>
+      <line x1="0" y1="-22" x2="24" y2="-76"/><circle cx="26" cy="-86" r="18" fill="#77BBE0"/>
+      <!-- Cozy turtle -->
+      <path d="M-46 14 Q-46 -32 0 -32 Q46 -32 46 14 Z" fill="#76AC82"/>
+      <ellipse cx="0" cy="18" rx="52" ry="14" fill="#A6CF98"/>
+      <circle cx="56" cy="8" r="16" fill="#A6CF98"/>
+      <circle cx="62" cy="4" r="3" fill="#3D322C" stroke="none"/>
+      <path d="M54 14 Q60 18 66 13" fill="none" stroke-width="2.5"/>
+    </g></g>
+    </g>
+  </svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="thirsty_sunflowers">
+    <defs><filter id="p82_m_thirsty_sunflowers_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p82_m_thirsty_sunflowers_paper)">
+      <rect width="320" height="320" rx="36" fill="#FBF5DF"/>
+      <path d="M24 268 Q160 242 296 268 V320 H24 Z" fill="#B8D89E" stroke="#3D322C" stroke-width="4"/>
+      <!-- Two cute sunflowers -->
+      <g stroke="#3D322C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M116 264 Q112 204 126 154" fill="none" stroke="#629B59" stroke-width="8"/>
+        <path d="M204 264 Q212 198 196 138" fill="none" stroke="#629B59" stroke-width="8"/>
+        <!-- Flower 1 -->
+        <g transform="translate(126,138)">
+          <circle cx="0" cy="-28" r="14" fill="#F9CE5C"/>
+          <circle cx="26" cy="-10" r="14" fill="#F9CE5C"/>
+          <circle cx="18" cy="22" r="14" fill="#F9CE5C"/>
+          <circle cx="-18" cy="22" r="14" fill="#F9CE5C"/>
+          <circle cx="-26" cy="-10" r="14" fill="#F9CE5C"/>
+          <circle cx="0" cy="0" r="24" fill="#9E6A46"/>
+          <circle cx="-8" cy="-3" r="3.5" fill="#FFFDF9" stroke="none"/>
+          <circle cx="8" cy="-3" r="3.5" fill="#FFFDF9" stroke="none"/>
+          <path d="M-7 8 Q0 14 7 8" fill="none" stroke="#FFFDF9" stroke-width="3"/>
+        </g>
+        <!-- Flower 2 -->
+        <g transform="translate(198,118)">
+          <circle cx="0" cy="-28" r="14" fill="#FAD771"/>
+          <circle cx="26" cy="-10" r="14" fill="#FAD771"/>
+          <circle cx="18" cy="22" r="14" fill="#FAD771"/>
+          <circle cx="-18" cy="22" r="14" fill="#FAD771"/>
+          <circle cx="-26" cy="-10" r="14" fill="#FAD771"/>
+          <circle cx="0" cy="0" r="24" fill="#9E6A46"/>
+          <circle cx="-8" cy="-3" r="3.5" fill="#FFFDF9" stroke="none"/>
+          <circle cx="8" cy="-3" r="3.5" fill="#FFFDF9" stroke="none"/>
+          <path d="M-7 8 Q0 14 7 8" fill="none" stroke="#FFFDF9" stroke-width="3"/>
+        </g>
+        <!-- Little blue droplet wish -->
+        <path d="M160 44 Q176 66 160 76 Q144 66 160 44 Z" fill="#8CD0F0"/>
+      </g></g>
+  </svg>

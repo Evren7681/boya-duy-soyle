@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="scene_cozy_pet_corner">
+    <defs>
+    <filter id="exp76_scene_cozy_pet_corner_paper" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="76" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.20  0 0 0 0 0.17  0 0 0 0.045 0" in="n" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>
+    <g filter="url(#exp76_scene_cozy_pet_corner_paper)">
+      <rect width="640" height="360" fill="#F5E8D5"/>
+      <rect y="220" width="640" height="140" fill="#E8D5BA"/>
+      <line x1="0" y1="220" x2="640" y2="220" stroke="#3D322C" stroke-width="3"/>
+      <!-- Arched sunny clinic window -->
+      <path d="M70 190 V95 A65 65 0 0 1 200 95 V190 Z" fill="#D9EAF2" stroke="#3D322C" stroke-width="3.5"/>
+      <circle cx="156" cy="84" r="20" fill="#F6D472" stroke="#3D322C" stroke-width="2.5"/>
+      <path d="M84 150 Q112 125 144 148 T196 144 V190 H70 V155 Z" fill="#A6C89B" stroke="#3D322C" stroke-width="2.5"/>
+      <line x1="135" y1="30" x2="135" y2="190" stroke="#3D322C" stroke-width="3"/>
+      <line x1="70" y1="125" x2="200" y2="125" stroke="#3D322C" stroke-width="3"/>
+      <!-- Clinic heart-paw wall plaque -->
+      <rect x="260" y="44" width="124" height="72" rx="18" fill="#FFFDF9" stroke="#3D322C" stroke-width="3.2"/>
+      <path d="M322 96 C304 82 296 72 296 64 C296 56 303 52 310 52 C316 52 320 56 322 60 C324 56 328 52 334 52 C341 52 348 56 348 64 C348 72 340 82 322 96 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="2.6"/>
+      <circle cx="322" cy="74" r="5" fill="#FFFDF9"/>
+      <!-- Wooden shelf with jars & folded towels -->
+      <rect x="435" y="106" width="150" height="12" rx="6" fill="#C99A6B" stroke="#3D322C" stroke-width="3"/>
+      <rect x="452" y="64" width="32" height="42" rx="8" fill="#CFE7D5" stroke="#3D322C" stroke-width="2.6"/>
+      <rect x="458" y="54" width="20" height="10" rx="4" fill="#E6B64E" stroke="#3D322C" stroke-width="2.4"/>
+      <rect x="498" y="76" width="68" height="30" rx="8" fill="#F2C6B6" stroke="#3D322C" stroke-width="2.6"/>
+      <line x1="498" y1="91" x2="566" y2="91" stroke="#3D322C" stroke-width="2.2"/>
+      <!-- Examination / cozy wooden table -->
+      <rect x="148" y="218" width="344" height="24" rx="10" fill="#D5A678" stroke="#3D322C" stroke-width="3.5"/>
+      <rect x="176" y="242" width="24" height="96" rx="8" fill="#B8875A" stroke="#3D322C" stroke-width="3.2"/>
+      <rect x="440" y="242" width="24" height="96" rx="8" fill="#B8875A" stroke="#3D322C" stroke-width="3.2"/>
+      <!-- Soft pastel cushion on table -->
+      <ellipse cx="320" cy="214" rx="116" ry="20" fill="#F6D48A" stroke="#3D322C" stroke-width="3.2"/>
+      <!-- Potted leaf plant -->
+      <path d="M540 278 H592 L584 328 H548 Z" fill="#D47E5B" stroke="#3D322C" stroke-width="3"/>
+      <path d="M566 278 C550 245 538 232 544 218 C556 226 566 248 566 278 Z" fill="#7AB083" stroke="#3D322C" stroke-width="2.6"/>
+      <path d="M566 278 C582 242 598 228 594 212 C578 224 568 248 566 278 Z" fill="#5D9669" stroke="#3D322C" stroke-width="2.6"/>
+      <!-- Warm woven rug -->
+      <ellipse cx="320" cy="326" rx="180" ry="22" fill="#E8C69C" stroke="#3D322C" stroke-width="2.8"/>
+      <ellipse cx="320" cy="326" rx="132" ry="12" fill="none" stroke="#C86D4A" stroke-width="2.4" stroke-dasharray="10 8"/>
+    </g>
+  </svg>

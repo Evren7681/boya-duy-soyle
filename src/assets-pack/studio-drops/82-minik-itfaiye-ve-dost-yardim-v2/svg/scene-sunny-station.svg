@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Güneşli Minik İtfaiye İstasyonu">
+    <defs>
+      <filter id="p82_scene_sunny_station_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>
+      <linearGradient id="p82_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#DCEEFB"/>
+        <stop offset="100%" stop-color="#FDF7EB"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p82_scene_sunny_station_paper)">
+      <rect width="960" height="540" fill="url(#p82_sky)"/>
+      <circle cx="122" cy="92" r="44" fill="#FBE08A" stroke="#3D322C" stroke-width="4"/>
+      <path d="M620 94 Q640 70 676 78 Q704 60 732 82 Q756 84 752 108 H632 Q612 108 620 94 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.5"/>
+      <!-- Ground -->
+      <rect x="0" y="395" width="960" height="145" fill="#E9DEC9" stroke="#3D322C" stroke-width="4"/>
+      <path d="M0 395 Q240 368 480 395 Q720 420 960 390 V425 H0 Z" fill="#B6D59E" stroke="#3D322C" stroke-width="3.5"/>
+      <!-- Warm brick fire station house -->
+      <g stroke="#3D322C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="145" y="168" width="380" height="248" rx="18" fill="#F4D7B9"/>
+        <path d="M122 180 L335 92 L548 180 Z" fill="#D96B52"/>
+        <!-- Bell tower -->
+        <rect x="292" y="64" width="86" height="56" rx="12" fill="#F7E5CE"/>
+        <path d="M282 68 L335 34 L388 68 Z" fill="#C85D46"/>
+        <path d="M322 108 Q322 86 335 86 Q348 86 348 108 Z" fill="#F4C75C"/>
+        <!-- Wide arched garage bay -->
+        <path d="M210 416 V268 Q210 218 265 218 H405 Q460 218 460 268 V416 Z" fill="#6B584C"/>
+        <path d="M225 416 V272 Q225 234 268 234 H402 Q445 234 445 272 V416 Z" fill="#FAF0DE"/>
+        <!-- Round station emblem -->
+        <circle cx="335" cy="156" r="24" fill="#F9DB82"/>
+        <path d="M335 141 L340 151 L351 153 L343 160 L345 171 L335 165 L325 171 L327 160 L319 153 L330 151 Z" fill="#E36552" stroke-width="2.5"/>
+      </g>
+      <!-- Cozy bush & flowers -->
+      <g stroke="#3D322C" stroke-width="3.5">
+        <circle cx="96" cy="406" r="34" fill="#8CC080"/>
+        <circle cx="132" cy="414" r="26" fill="#A1CE93"/>
+        <circle cx="566" cy="408" r="30" fill="#8CC080"/>
+      </g>
+      <g transform="translate(548,286) scale(1.05)" stroke="#3D322C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Shadow -->
+    <ellipse cx="145" cy="148" rx="132" ry="16" fill="#C9B79E" opacity="0.45" stroke="none"/>
+    <!-- Body -->
+    <rect x="20" y="34" width="165" height="96" rx="22" fill="#E36552"/>
+    <path d="M180 48 H242 Q262 48 268 70 L276 105 Q278 128 256 130 H180 Z" fill="#EB7764"/>
+    <!-- Cream stripe -->
+    <rect x="24" y="88" width="246" height="16" rx="8" fill="#FAF2E4" stroke-width="3"/>
+    <!-- Cabin window -->
+    <path d="M196 60 H238 Q250 60 254 74 L257 84 H196 Z" fill="#C7E6F5"/>
+    <!-- Friendly smiling headlight eyes -->
+    <circle cx="264" cy="108" r="9" fill="#FBE18B"/>
+    <path d="M242 117 Q252 125 262 118" fill="none" stroke-width="3"/>
+    <!-- Ladder rack on roof -->
+    <rect x="34" y="18" width="136" height="14" rx="7" fill="#F2C86B"/>
+    <line x1="56" y1="18" x2="56" y2="32" stroke-width="3"/>
+    <line x1="84" y1="18" x2="84" y2="32" stroke-width="3"/>
+    <line x1="112" y1="18" x2="112" y2="32" stroke-width="3"/>
+    <line x1="140" y1="18" x2="140" y2="32" stroke-width="3"/>
+    <!-- Brass friendly bell on roof -->
+    <path d="M206 46 Q206 24 220 24 Q234 24 234 46 Z" fill="#F4C75C"/>
+    <circle cx="220" cy="48" r="5" fill="#D59A32"/>
+    <g stroke="#F2B84B" stroke-width="4">
+      <path d="M192 22 L180 14"/>
+      <path d="M220 12 L220 2"/>
+      <path d="M248 22 L260 14"/>
+    </g>
+    <!-- Cozy star emblem -->
+    <path d="M98 54 L103 65 L115 66 L106 74 L109 85 L98 79 L87 85 L90 74 L81 66 L93 65 Z" fill="#F9DB82" stroke-width="3"/>
+    <!-- Wheels -->
+    <circle cx="78" cy="132" r="24" fill="#50443D"/>
+    <circle cx="78" cy="132" r="11" fill="#F7EFE2"/>
+    <circle cx="222" cy="132" r="24" fill="#50443D"/>
+    <circle cx="222" cy="132" r="11" fill="#F7EFE2"/>
+  </g>
+    </g>
+  </svg>

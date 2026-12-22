@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="water_hose">
+    <defs><filter id="p82_t_water_hose_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p82_t_water_hose_paper)">
+      <rect width="320" height="320" rx="36" fill="#EDF7FC"/>
+      <g stroke="#3D322C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M56 248 Q64 152 152 154 Q212 156 226 112" fill="none" stroke="#E06D58" stroke-width="22"/>
+        <path d="M56 248 Q64 152 152 154 Q212 156 226 112" fill="none" stroke="#3D322C" stroke-width="4"/>
+        <rect x="212" y="86" width="44" height="26" rx="8" transform="rotate(-24 234 99)" fill="#F3C962"/>
+        <!-- Rainbow water droplets -->
+        <path d="M268 72 Q284 86 270 96 Q256 86 268 72 Z" fill="#77C3EC"/>
+        <path d="M286 108 Q302 122 288 132 Q274 122 286 108 Z" fill="#9BD79B"/>
+        <path d="M250 48 Q264 60 252 70 Q238 60 250 48 Z" fill="#F8CE6E"/>
+      </g></g>
+  </svg>

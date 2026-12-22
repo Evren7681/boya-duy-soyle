@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="soft_cushion">
+    <defs><filter id="p82_t_soft_cushion_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p82_t_soft_cushion_paper)">
+      <rect width="320" height="320" rx="36" fill="#FCF0ED"/>
+      <g stroke="#3D322C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="44" y="132" width="232" height="106" rx="44" fill="#EB7B68"/>
+        <ellipse cx="160" cy="148" rx="92" ry="26" fill="#F9DF92"/>
+        <path d="M160 126 L166 140 L182 142 L170 152 L173 166 L160 158 L147 166 L150 152 L138 142 L154 140 Z" fill="#FFFDF8" stroke-width="3"/>
+      </g></g>
+  </svg>

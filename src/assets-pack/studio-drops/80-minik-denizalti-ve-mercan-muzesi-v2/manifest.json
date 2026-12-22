@@ -1,0 +1,74 @@
+{
+  "code": "80",
+  "title": "Minik Denizaltı & Mercan Müzesi UI Seti v2",
+  "version": "2.0.0",
+  "artBible": {
+    "contourInk": "#3D322C",
+    "paperGrain": true,
+    "calmTech": true
+  },
+  "totalSvg": 10,
+  "module": "mini-submarine-coral-v2.js",
+  "assets": [
+    {
+      "id": "scene_coral_porthole_sub",
+      "titleTr": "Sarı Denizaltı Mercan Bahçesi",
+      "category": "scene",
+      "file": "svg/scene_coral_porthole_sub.svg"
+    },
+    {
+      "id": "scene_glowing_deep_lagoon",
+      "titleTr": "Işıltılı Derin Lagün",
+      "category": "scene",
+      "file": "svg/scene_glowing_deep_lagoon.svg"
+    },
+    {
+      "id": "sea_glowing_jelly",
+      "titleTr": "Işıltılı Denizanası",
+      "category": "creature",
+      "file": "svg/sea_glowing_jelly.svg"
+    },
+    {
+      "id": "sea_smiling_seahorse",
+      "titleTr": "Gülümseyen Denizatı",
+      "category": "creature",
+      "file": "svg/sea_smiling_seahorse.svg"
+    },
+    {
+      "id": "sea_pearl_clam",
+      "titleTr": "İncili İstiridye",
+      "category": "creature",
+      "file": "svg/sea_pearl_clam.svg"
+    },
+    {
+      "id": "sea_gentle_turtle",
+      "titleTr": "Dost Deniz Kaplumbağası",
+      "category": "creature",
+      "file": "svg/sea_gentle_turtle.svg"
+    },
+    {
+      "id": "depth_sunny_surface",
+      "titleTr": "Güneşli Yüzey",
+      "category": "depth",
+      "file": "svg/depth_sunny_surface.svg"
+    },
+    {
+      "id": "depth_coral_garden",
+      "titleTr": "Mercan Bahçesi",
+      "category": "depth",
+      "file": "svg/depth_coral_garden.svg"
+    },
+    {
+      "id": "depth_twilight_glow",
+      "titleTr": "Işıltılı Derinlik",
+      "category": "depth",
+      "file": "svg/depth_twilight_glow.svg"
+    },
+    {
+      "id": "depth_museum_log",
+      "titleTr": "Mercan Müzesi",
+      "category": "depth",
+      "file": "svg/depth_museum_log.svg"
+    }
+  ]
+}

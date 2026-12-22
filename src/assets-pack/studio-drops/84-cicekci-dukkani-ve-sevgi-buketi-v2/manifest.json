@@ -1,0 +1,83 @@
+{
+  "packNumber": 84,
+  "title": "Çiçekçi Dükkânı & Sevgi Buketi Atölyesi UI Seti v2",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperGrainFilter": true,
+    "calmTech": true
+  },
+  "module": "florist-bouquet-studio-v2.js",
+  "totalSvgs": 10,
+  "assets": [
+    {
+      "id": "scene_sunny_florist_shop",
+      "file": "svg/scene-sunny-florist-shop.svg",
+      "title": "Güneşli Çiçekçi Dükkânı",
+      "category": "scene-16x9",
+      "viewBox": "0 0 960 540"
+    },
+    {
+      "id": "scene_ribbon_wrapping_desk",
+      "file": "svg/scene-ribbon-wrapping-desk.svg",
+      "title": "Kurdeleli Buket Masası",
+      "category": "scene-16x9",
+      "viewBox": "0 0 960 540"
+    },
+    {
+      "id": "flower_tulip",
+      "file": "svg/flower-tulip.svg",
+      "title": "Pembe Lale",
+      "category": "seasonal-flower",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "flower_daisy",
+      "file": "svg/flower-daisy.svg",
+      "title": "Güneş Papatyası",
+      "category": "seasonal-flower",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "flower_lavender",
+      "file": "svg/flower-lavender.svg",
+      "title": "Mis Lavanta",
+      "category": "seasonal-flower",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "flower_sunflower",
+      "file": "svg/flower-sunflower.svg",
+      "title": "Neşeli Ayçiçeği",
+      "category": "seasonal-flower",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "vase_wicker_basket",
+      "file": "svg/vase-wicker-basket.svg",
+      "title": "Hasır Sepet",
+      "category": "bouquet-vase",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "vase_cream_pitcher",
+      "file": "svg/vase-cream-pitcher.svg",
+      "title": "Krem Sürahi",
+      "category": "bouquet-vase",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "vase_kraft_wrap",
+      "file": "svg/vase-kraft-wrap.svg",
+      "title": "Kurdeleli Kâğıt",
+      "category": "bouquet-vase",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "vase_glass_jar",
+      "file": "svg/vase-glass-jar.svg",
+      "title": "Pırıltılı Kavanoz",
+      "category": "bouquet-vase",
+      "viewBox": "0 0 320 320"
+    }
+  ]
+}

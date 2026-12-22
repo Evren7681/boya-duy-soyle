@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Uçan Şemsiye">
+  <defs><filter id="exp74_obj_flying_umbrella_obj_flying_umbrella_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#exp74_obj_flying_umbrella_obj_flying_umbrella_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#EAF4FB" stroke="#3D322C" stroke-width="6"/>
+    
+      <path d="M74 162 C88 86 232 86 246 162 Z" fill="#7AB0D8" stroke="#3D322C" stroke-width="6.5" stroke-linejoin="round"/>
+      <line x1="160" y1="162" x2="160" y2="236" stroke="#3D322C" stroke-width="8" stroke-linecap="round"/>
+      <path d="M160 236 C160 256 188 256 188 238" fill="none" stroke="#D96B52" stroke-width="9" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Ilık İkram">
+    <defs>
+    <filter id="exp76_tool_warm_treat_paper" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="76" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.20  0 0 0 0 0.17  0 0 0 0.045 0" in="n" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>
+    <g filter="url(#exp76_tool_warm_treat_paper)">
+      <rect x="14" y="14" width="172" height="172" rx="34" fill="#FFFDF9" stroke="#3D322C" stroke-width="3.2"/>
+      <circle cx="100" cy="100" r="66" fill="#558B65" opacity="0.12"/>
+      
+      <path d="M52 114 H148 L138 152 H62 Z" fill="#81B29A" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+      <ellipse cx="100" cy="114" rx="48" ry="12" fill="#FFFDF9" stroke="#3D322C" stroke-width="3.2"/>
+      <path d="M74 96 L124 78 L116 112 Z" fill="#E68A47" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M124 78 C134 64 148 64 146 76 C138 80 132 82 124 78 Z" fill="#5D9669" stroke="#3D322C" stroke-width="2.6"/>
+      <path d="M84 62 Q88 52 84 44" fill="none" stroke="#C86D4A" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M100 58 Q104 48 100 40" fill="none" stroke="#C86D4A" stroke-width="2.6" stroke-linecap="round"/>
+    
+    </g>
+  </svg>

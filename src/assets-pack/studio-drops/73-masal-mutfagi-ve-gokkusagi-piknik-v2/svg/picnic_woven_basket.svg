@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Hasır Piknik Sepeti">
+  <defs><filter id="exp73_picnic_woven_basket_picnic_woven_basket_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#exp73_picnic_woven_basket_picnic_woven_basket_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FAF1E4" stroke="#3D322C" stroke-width="6"/>
+    
+      <path d="M104 148 A56 56 0 0 1 216 148" fill="none" stroke="#9B6C45" stroke-width="14" stroke-linecap="round"/>
+      <path d="M74 148 L246 148 L226 248 L94 248 Z" fill="#C7966B" stroke="#3D322C" stroke-width="6.5" stroke-linejoin="round"/>
+      <line x1="88" y1="184" x2="232" y2="184" stroke="#3D322C" stroke-width="5"/>
+      <line x1="94" y1="216" x2="226" y2="216" stroke="#3D322C" stroke-width="5"/>
+      <rect x="70" y="138" width="180" height="22" rx="10" fill="#D96B52" stroke="#3D322C" stroke-width="5.5"/>
+  </g>
+</svg>

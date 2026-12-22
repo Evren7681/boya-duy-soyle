@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Tatlı Muz Dilimi">
+  <defs><filter id="exp73_ing_banana_slice_ing_banana_slice_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#exp73_ing_banana_slice_ing_banana_slice_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FEF9E7" stroke="#3D322C" stroke-width="6"/>
+    
+      <path d="M92 206 C126 248 226 212 238 110 C216 144 164 176 92 206 Z" fill="#F2C95D" stroke="#3D322C" stroke-width="6.5" stroke-linejoin="round"/>
+      <circle cx="116" cy="126" r="32" fill="#FFF3BD" stroke="#F2C95D" stroke-width="10"/>
+      <circle cx="116" cy="126" r="37" fill="none" stroke="#3D322C" stroke-width="5"/>
+      <circle cx="110" cy="122" r="3.5" fill="#3D322C"/><circle cx="122" cy="122" r="3.5" fill="#3D322C"/><circle cx="116" cy="133" r="3.5" fill="#3D322C"/>
+  </g>
+</svg>

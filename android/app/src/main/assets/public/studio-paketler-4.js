@@ -2177,4 +2177,1862 @@
     <rect x="218" y="218" width="66" height="44" rx="14" fill="${C.coral}" stroke="${C.ink}" stroke-width="4.5"/>
     <text x="251" y="246" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="${C.paper}">${siblingCount}\u2665</text>
   </g>
-</svg>`}function playToyCastleCue(kind="stack"){if(!(typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx,now=ctx.currentTime;(kind==="fanfare"?[523.25,659.25,783.99,1046.5]:kind==="bubble"?[740,987.77,1174.66]:kind==="tidy"?[440,554.37,659.25]:[392,523.25]).forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=kind==="bubble"?"sine":"triangle",osc.frequency.setValueAtTime(freq,now+i*.08),gain.gain.setValueAtTime(.001,now+i*.08),gain.gain.linearRampToValueAtTime(.12,now+i*.08+.02),gain.gain.exponentialRampToValueAtTime(.001,now+i*.08+.28),osc.connect(gain),gain.connect(ctx.destination),osc.start(now+i*.08),osc.stop(now+i*.08+.3)})}catch{}}const PACK72_TOYSHOP_CASTLE_STARJAR={id:"72-oyuncakci-sato-ve-aile-kavanozu-v2",title:"Oyuncak\xE7\u0131 D\xFCkk\xE2n\u0131, Bulutlu Masal \u015Eatosu & Aile Ortak Y\u0131ld\u0131z Kavanozu UI Seti v2",scenes:TOYCASTLE_SCENES_2,blocks:CASTLE_BLOCKS_4,toys:SHOP_TOYS_4};typeof window<"u"&&(window.BDS_PACK72={TOYCASTLE_SCENES_2,CASTLE_BLOCKS_4,SHOP_TOYS_4,renderToyCastleSceneSvg,renderCastleBlockSvg,renderShopToySvg,renderCastleBlockTowerSvg,renderFamilyStarJarSvg,playToyCastleCue,PACK72_TOYSHOP_CASTLE_STARJAR})})();
+</svg>`}function playToyCastleCue(kind="stack"){if(!(typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx,now=ctx.currentTime;(kind==="fanfare"?[523.25,659.25,783.99,1046.5]:kind==="bubble"?[740,987.77,1174.66]:kind==="tidy"?[440,554.37,659.25]:[392,523.25]).forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=kind==="bubble"?"sine":"triangle",osc.frequency.setValueAtTime(freq,now+i*.08),gain.gain.setValueAtTime(.001,now+i*.08),gain.gain.linearRampToValueAtTime(.12,now+i*.08+.02),gain.gain.exponentialRampToValueAtTime(.001,now+i*.08+.28),osc.connect(gain),gain.connect(ctx.destination),osc.start(now+i*.08),osc.stop(now+i*.08+.3)})}catch{}}const PACK72_TOYSHOP_CASTLE_STARJAR={id:"72-oyuncakci-sato-ve-aile-kavanozu-v2",title:"Oyuncak\xE7\u0131 D\xFCkk\xE2n\u0131, Bulutlu Masal \u015Eatosu & Aile Ortak Y\u0131ld\u0131z Kavanozu UI Seti v2",scenes:TOYCASTLE_SCENES_2,blocks:CASTLE_BLOCKS_4,toys:SHOP_TOYS_4};typeof window<"u"&&(window.BDS_PACK72={TOYCASTLE_SCENES_2,CASTLE_BLOCKS_4,SHOP_TOYS_4,renderToyCastleSceneSvg,renderCastleBlockSvg,renderShopToySvg,renderCastleBlockTowerSvg,renderFamilyStarJarSvg,playToyCastleCue,PACK72_TOYSHOP_CASTLE_STARJAR})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},C={ink:"#3D322C",paper:"#FFFDF8",cream:"#FAF4E8",wood:"#C7966B",woodDeep:"#9B6C45",coral:"#D96B52",berry:"#C95462",gold:"#F2C95D",honey:"#E5A13E",blue:"#6D8EC9",sage:"#78AD7A",sageDeep:"#4F8457",sky:"#CBE8F8"};function paperFilter(id){return`<filter id="${id}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>`}const KITCHEN_SCENES_2=[{id:"scene_sunny_story_kitchen",title:"G\xFCne\u015Fli Masal Mutfa\u011F\u0131",subtitle:"Taze malzemeleri k\xE2seye at, kar\u0131\u015Ft\u0131r ve ne\u015Feli tad\u0131m s\xFCrprizini ke\u015Ffet!"},{id:"scene_rainbow_picnic_blanket",title:"\xC7i\xE7ekli G\xF6kku\u015Fa\u011F\u0131 Piknik \xD6rt\xFCs\xFC",subtitle:"4 lezzetli piknik ikram\u0131n\u0131 has\u0131r sepetten \xE7\u0131kar\u0131p \xF6rt\xFCye yerle\u015Ftir!"}],KITCHEN_INGREDIENTS_4=[{id:"ing_strawberry",tr:"Taze \xC7ilek",en:"Fresh Strawberry",noteTr:"Mis kokulu k\u0131rm\u0131z\u0131 \xE7ilekler k\xE2seye tatl\u0131 bir renk katt\u0131!",color:"#D9626E",bg:"#FCEEF0"},{id:"ing_golden_honey",tr:"Alt\u0131n \xC7i\xE7ek Bal\u0131",en:"Golden Honey",noteTr:"Ar\u0131 dostlar\u0131m\u0131z\u0131n alt\u0131n bal\u0131 tarifi yumu\u015Fac\u0131k yapt\u0131!",color:"#E8A842",bg:"#FDF5E2"},{id:"ing_banana_slice",tr:"Tatl\u0131 Muz Dilimi",en:"Banana Slice",noteTr:"G\xFCne\u015F sar\u0131s\u0131 muz dilimleri k\xE2seye enerji doldurdu!",color:"#F2D26B",bg:"#FEF9E7"},{id:"ing_blueberry",tr:"Yaban Mersini",en:"Blueberry",noteTr:"Minik mavi yaban mersinleri k\xE2sede ne\u015Feyle z\u0131plad\u0131!",color:"#6D8EC9",bg:"#EDF3FB"}],PICNIC_TREATS_4=[{id:"picnic_chamomile_tea",tr:"Il\u0131k Papatya \xC7ay\u0131",en:"Chamomile Tea",factTr:"\xC7ay\u0131r \xE7i\xE7eklerinin kokusunu ta\u015F\u0131yan s\u0131cac\u0131k papatya \xE7ay\u0131!",bg:"#FDF6E6"},{id:"picnic_fruit_sandwich",tr:"Y\u0131ld\u0131zl\u0131 Sandvi\xE7",en:"Star Sandwich",factTr:"Peynirli ve taze ye\u015Fillikli g\xFCl\xFCmseyen piknik sandvi\xE7i!",bg:"#EEF7EE"},{id:"picnic_berry_cupcake",tr:"\xC7ilekli Minik Kek",en:"Berry Cupcake",factTr:"\xDCst\xFCnde tek bir taze \xE7ilek duran yumu\u015Fac\u0131k ev keki!",bg:"#FCEEEB"},{id:"picnic_woven_basket",tr:"Has\u0131r Piknik Sepeti",en:"Picnic Basket",factTr:"T\xFCm dostlarla payla\u015F\u0131lacak ikramlar\u0131 ta\u015F\u0131yan ne\u015Feli sepet!",bg:"#FAF1E4"}];function evaluateKitchenMix(selectedIds=[]){const count=selectedIds.length;return count===0?{titleTr:"K\xE2se Seni Bekliyor",reactionTr:"\xD6nce en az bir taze malzemeye dokunup k\xE2seye ekle!",enTitle:"Empty Bowl"}:count===4?{titleTr:"G\xF6kku\u015Fa\u011F\u0131 \u015Eef P\xFCresi!",reactionTr:"Vay can\u0131na! D\xF6rt meyve ve alt\u0131n bal birle\u015Fti; Umi sevin\xE7ten z\u0131plad\u0131!",enTitle:"Rainbow Chef Mix"}:selectedIds.includes("ing_strawberry")&&selectedIds.includes("ing_blueberry")?{titleTr:"Mor Orman \u015E\xF6leni!",reactionTr:"\xC7ilek ve yaban mersini harika bir mor kar\u0131\u015F\u0131m oldu, mis gibi kokuyor!",enTitle:"Berry Forest Bowl"}:selectedIds.includes("ing_golden_honey")&&selectedIds.includes("ing_banana_slice")?{titleTr:"G\xFCne\u015Fli Bal Tatl\u0131s\u0131!",reactionTr:"Bal ve muz dilimleri yumu\u015Fac\u0131k bir g\xFCne\u015F tatl\u0131s\u0131na d\xF6n\xFC\u015Ft\xFC!",enTitle:"Sunny Honey Treat"}:{titleTr:"Ne\u015Feli Meyve S\xFCrprizi!",reactionTr:"Mmmm! Hafif ek\u015Fi, bol tatl\u0131 ve \xE7ok e\u011Flenceli bir masal tarifi oldu!",enTitle:"Happy Fruit Surprise"}}function renderKitchenPicnicSceneSvg(sceneId,uid="p73"){const f=paperFilter(`${uid}_${sceneId}`);return sceneId==="scene_rainbow_picnic_blanket"?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="\xC7i\xE7ekli G\xF6kku\u015Fa\u011F\u0131 Piknik \xD6rt\xFCs\xFC">
+  <defs>
+    ${f}
+    <linearGradient id="${uid}_psky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="${C.sky}"/>
+      <stop offset="100%" stop-color="#F6FBF2"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#${uid}_${sceneId}_paper)">
+    <rect width="1280" height="720" fill="url(#${uid}_psky)"/>
+    <circle cx="1080" cy="116" r="54" fill="${C.gold}" stroke="${C.ink}" stroke-width="6"/>
+    <!-- Rolling Meadow -->
+    <path d="M0 365 Q360 310 720 365 T1280 350 L1280 720 L0 720 Z" fill="#9ECA92" stroke="${C.ink}" stroke-width="6"/>
+    <!-- Checkered Warm Picnic Blanket -->
+    <polygon points="220,455 1060,455 1170,675 110,675" fill="${C.paper}" stroke="${C.ink}" stroke-width="6.5" stroke-linejoin="round"/>
+    <polygon points="220,455 430,455 375,675 110,675" fill="${C.coral}" opacity="0.22"/>
+    <polygon points="640,455 850,455 905,675 640,675" fill="${C.coral}" opacity="0.22"/>
+    <line x1="168" y1="560" x2="1112" y2="560" stroke="${C.coral}" stroke-width="26" opacity="0.22"/>
+    <!-- Meadow Daisies -->
+    <circle cx="148" cy="422" r="20" fill="${C.paper}" stroke="${C.ink}" stroke-width="4"/>
+    <circle cx="148" cy="422" r="8" fill="${C.gold}"/>
+    <circle cx="1142" cy="432" r="22" fill="#FCE4EC" stroke="${C.ink}" stroke-width="4"/>
+    <circle cx="1142" cy="432" r="9" fill="${C.gold}"/>
+  </g>
+</svg>`:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="G\xFCne\u015Fli Masal Mutfa\u011F\u0131">
+  <defs>
+    ${f}
+    <linearGradient id="${uid}_kwall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDF5E4"/>
+      <stop offset="100%" stop-color="#F2DFBE"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#${uid}_${sceneId}_paper)">
+    <rect width="1280" height="720" fill="url(#${uid}_kwall)"/>
+    <!-- Kitchen Window -->
+    <rect x="440" y="96" width="400" height="250" rx="28" fill="${C.sky}" stroke="${C.ink}" stroke-width="6.5"/>
+    <circle cx="748" cy="156" r="34" fill="${C.gold}" stroke="${C.ink}" stroke-width="4.5"/>
+    <line x1="640" y1="96" x2="640" y2="346" stroke="${C.woodDeep}" stroke-width="10"/>
+    <line x1="440" y1="221" x2="840" y2="221" stroke="${C.woodDeep}" stroke-width="10"/>
+    <!-- Hanging Wooden Utensils Left & Shelf Right -->
+    <rect x="86" y="182" width="260" height="20" rx="8" fill="${C.wood}" stroke="${C.ink}" stroke-width="5"/>
+    <rect x="934" y="182" width="260" height="20" rx="8" fill="${C.wood}" stroke="${C.ink}" stroke-width="5"/>
+    <rect x="980" y="114" width="52" height="68" rx="14" fill="${C.coral}" stroke="${C.ink}" stroke-width="5"/>
+    <rect x="1064" y="122" width="52" height="60" rx="14" fill="${C.sage}" stroke="${C.ink}" stroke-width="5"/>
+    <!-- Warm Wooden Countertop -->
+    <rect x="0" y="475" width="1280" height="245" fill="${C.wood}" stroke="${C.ink}" stroke-width="6"/>
+    <rect x="0" y="475" width="1280" height="32" fill="#DCAC80" stroke="${C.ink}" stroke-width="5"/>
+  </g>
+</svg>`}function renderKitchenIngredientSvg(ingId,uid="p73i"){const item=KITCHEN_INGREDIENTS_4.find(i=>i.id===ingId)||KITCHEN_INGREDIENTS_4[0],f=paperFilter(`${uid}_${item.id}`);let art="";return item.id==="ing_strawberry"?art=`
+      <path d="M160 250 C102 222 86 146 116 106 C140 88 180 88 204 106 C234 146 218 222 160 250 Z" fill="${C.berry}" stroke="${C.ink}" stroke-width="6.5"/>
+      <path d="M126 104 L160 74 L194 104 L172 114 L160 98 L148 114 Z" fill="${C.sage}" stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="136" cy="148" r="5" fill="${C.gold}"/><circle cx="182" cy="148" r="5" fill="${C.gold}"/>
+      <circle cx="158" cy="182" r="5" fill="${C.gold}"/><circle cx="144" cy="212" r="5" fill="${C.gold}"/><circle cx="176" cy="210" r="5" fill="${C.gold}"/>`:item.id==="ing_golden_honey"?art=`
+      <rect x="106" y="72" width="108" height="28" rx="10" fill="${C.coral}" stroke="${C.ink}" stroke-width="6"/>
+      <rect x="88" y="100" width="144" height="154" rx="44" fill="${C.honey}" stroke="${C.ink}" stroke-width="6.5"/>
+      <path d="M98 116 Q130 144 160 120 Q190 146 222 118 L222 100 L98 100 Z" fill="${C.gold}" stroke="${C.ink}" stroke-width="4.5"/>
+      <circle cx="160" cy="184" r="28" fill="${C.paper}" stroke="${C.ink}" stroke-width="4.5"/>
+      <circle cx="160" cy="184" r="12" fill="${C.gold}"/>`:item.id==="ing_banana_slice"?art=`
+      <path d="M92 206 C126 248 226 212 238 110 C216 144 164 176 92 206 Z" fill="${C.gold}" stroke="${C.ink}" stroke-width="6.5" stroke-linejoin="round"/>
+      <circle cx="116" cy="126" r="32" fill="#FFF3BD" stroke="${C.gold}" stroke-width="10"/>
+      <circle cx="116" cy="126" r="37" fill="none" stroke="${C.ink}" stroke-width="5"/>
+      <circle cx="110" cy="122" r="3.5" fill="${C.ink}"/><circle cx="122" cy="122" r="3.5" fill="${C.ink}"/><circle cx="116" cy="133" r="3.5" fill="${C.ink}"/>`:art=`
+      <circle cx="126" cy="176" r="46" fill="${C.blue}" stroke="${C.ink}" stroke-width="6.5"/>
+      <circle cx="192" cy="184" r="44" fill="#5B7DBB" stroke="${C.ink}" stroke-width="6.5"/>
+      <circle cx="160" cy="124" r="44" fill="${C.blue}" stroke="${C.ink}" stroke-width="6.5"/>
+      <path d="M148 92 L160 80 L172 92" fill="none" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="146" cy="116" r="7" fill="#C9DCF8"/>`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="${item.tr}">
+  <defs>${f}</defs>
+  <g filter="url(#${uid}_${item.id}_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="${item.bg}" stroke="${C.ink}" stroke-width="6"/>
+    ${art}
+  </g>
+</svg>`}function renderPicnicTreatSvg(treatId,uid="p73p"){const item=PICNIC_TREATS_4.find(t=>t.id===treatId)||PICNIC_TREATS_4[0],f=paperFilter(`${uid}_${item.id}`);let art="";return item.id==="picnic_chamomile_tea"?art=`
+      <path d="M128 96 Q118 72 132 58 M168 92 Q158 68 172 54" fill="none" stroke="${C.ink}" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+      <path d="M214 146 C252 146 252 208 214 208" fill="none" stroke="${C.ink}" stroke-width="11" stroke-linecap="round"/>
+      <rect x="86" y="122" width="132" height="118" rx="28" fill="${C.paper}" stroke="${C.ink}" stroke-width="6.5"/>
+      <ellipse cx="152" cy="128" rx="54" ry="14" fill="${C.gold}" stroke="${C.ink}" stroke-width="4.5"/>
+      <circle cx="152" cy="184" r="18" fill="${C.gold}" stroke="${C.ink}" stroke-width="4"/>`:item.id==="picnic_fruit_sandwich"?art=`
+      <polygon points="78,220 160,96 242,220" fill="#F2D7A8" stroke="${C.ink}" stroke-width="6.5" stroke-linejoin="round"/>
+      <line x1="92" y1="200" x2="228" y2="200" stroke="${C.sage}" stroke-width="14" stroke-linecap="round"/>
+      <line x1="104" y1="184" x2="216" y2="184" stroke="${C.coral}" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="160" cy="144" r="14" fill="${C.gold}" stroke="${C.ink}" stroke-width="4"/>`:item.id==="picnic_berry_cupcake"?art=`
+      <polygon points="104,174 216,174 200,254 120,254" fill="${C.coral}" stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M88 174 C88 118 232 118 232 174 Z" fill="#FCE5EA" stroke="${C.ink}" stroke-width="6.5"/>
+      <circle cx="160" cy="108" r="24" fill="${C.berry}" stroke="${C.ink}" stroke-width="5.5"/>
+      <path d="M148 88 L160 76 L172 88" fill="${C.sage}" stroke="${C.ink}" stroke-width="4"/>`:art=`
+      <path d="M104 148 A56 56 0 0 1 216 148" fill="none" stroke="${C.woodDeep}" stroke-width="14" stroke-linecap="round"/>
+      <path d="M74 148 L246 148 L226 248 L94 248 Z" fill="${C.wood}" stroke="${C.ink}" stroke-width="6.5" stroke-linejoin="round"/>
+      <line x1="88" y1="184" x2="232" y2="184" stroke="${C.ink}" stroke-width="5"/>
+      <line x1="94" y1="216" x2="226" y2="216" stroke="${C.ink}" stroke-width="5"/>
+      <rect x="70" y="138" width="180" height="22" rx="10" fill="${C.coral}" stroke="${C.ink}" stroke-width="5.5"/>`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="${item.tr}">
+  <defs>${f}</defs>
+  <g filter="url(#${uid}_${item.id}_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="${item.bg}" stroke="${C.ink}" stroke-width="6"/>
+    ${art}
+  </g>
+</svg>`}function renderRecipeBowlSvg(selectedIds=[],mixed=!1,uid="bwl73"){const f=paperFilter(`${uid}_bowl`),dots=selectedIds.map((id,idx)=>{const meta=KITCHEN_INGREDIENTS_4.find(i=>i.id===id),cx=112+idx*34,cy=idx%2===0?156:144;return`<circle cx="${cx}" cy="${cy}" r="20" fill="${meta?meta.color:C.gold}" stroke="${C.ink}" stroke-width="4.5"/>`}).join("");return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 280" role="img" aria-label="Masal Mutfa\u011F\u0131 Kar\u0131\u015Ft\u0131rma K\xE2sesi">
+  <defs>${f}</defs>
+  <g filter="url(#${uid}_bowl_paper)">
+    <!-- Wooden Spoon -->
+    <line x1="230" y1="158" x2="294" y2="54" stroke="${C.woodDeep}" stroke-width="16" stroke-linecap="round"/>
+    <ellipse cx="298" cy="48" rx="18" ry="24" transform="rotate(30 298 48)" fill="${C.wood}" stroke="${C.ink}" stroke-width="5"/>
+    <!-- Sparkle Stars When Mixed -->
+    ${mixed?`<polygon points="102,70 108,84 122,86 111,95 114,108 102,101 90,108 93,95 82,86 96,84" fill="${C.gold}" stroke="${C.ink}" stroke-width="3"/>
+           <polygon points="184,50 190,64 204,66 193,75 196,88 184,81 172,88 175,75 164,66 178,64" fill="${C.coral}" stroke="${C.ink}" stroke-width="3"/>`:""}
+    <!-- Ingredients Inside Bowl -->
+    ${dots}
+    <!-- Pastel Mixing Bowl -->
+    <path d="M62 162 L278 162 C270 236 226 256 170 256 C114 256 70 236 62 162 Z" fill="#88B9DC" stroke="${C.ink}" stroke-width="6.5" stroke-linejoin="round"/>
+    <rect x="52" y="148" width="236" height="22" rx="11" fill="${C.paper}" stroke="${C.ink}" stroke-width="6"/>
+    <circle cx="170" cy="208" r="14" fill="${C.gold}" stroke="${C.ink}" stroke-width="4"/>
+  </g>
+</svg>`}function playKitchenPicnicCue(kind="add"){if(!(typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx,now=ctx.currentTime;(kind==="mix"?[523.25,659.25,783.99,1046.5]:kind==="picnic"?[587.33,739.99,880]:[659.25,783.99]).forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle",osc.frequency.setValueAtTime(freq,now+i*.08),gain.gain.setValueAtTime(.001,now+i*.08),gain.gain.linearRampToValueAtTime(.12,now+i*.08+.02),gain.gain.exponentialRampToValueAtTime(.001,now+i*.08+.28),osc.connect(gain),gain.connect(ctx.destination),osc.start(now+i*.08),osc.stop(now+i*.08+.3)})}catch{}}const PACK73_STORY_KITCHEN_PICNIC={id:"73-masal-mutfagi-ve-gokkusagi-piknik-v2",title:"Masal Mutfa\u011F\u0131 & G\xF6kku\u015Fa\u011F\u0131 Piknik Sepeti UI Seti v2",scenes:KITCHEN_SCENES_2,ingredients:KITCHEN_INGREDIENTS_4,treats:PICNIC_TREATS_4};typeof window<"u"&&(window.BDS_PACK73={KITCHEN_SCENES_2,KITCHEN_INGREDIENTS_4,PICNIC_TREATS_4,evaluateKitchenMix,renderKitchenPicnicSceneSvg,renderKitchenIngredientSvg,renderPicnicTreatSvg,renderRecipeBowlSvg,playKitchenPicnicCue,PACK73_STORY_KITCHEN_PICNIC})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},C={ink:"#3D322C",paper:"#FFFDF8",wood:"#B9855C",woodDeep:"#8D5E3C",leaf:"#6CA26E",leafDeep:"#4B7D54",gold:"#F2CC6B",coral:"#D96B52",sky:"#7AB0D8",lavender:"#9B86C4"};function paperFilter(id){return`<filter id="${id}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>`}const STORYBUILDER_SCENES_2=[{id:"scene_treehouse_library",title:"S\u0131cak A\u011Fa\xE7 Ev K\xFCt\xFCphanesi",subtitle:"Kahraman, mek\xE2n ve sihirli e\u015Fya se\xE7 \u2014 kendi 3 sayfal\u0131k masal\u0131n\u0131 hemen kur!"},{id:"scene_author_lamp_desk",title:"Minik Yazar Masa Lambas\u0131",subtitle:"Yazd\u0131\u011F\u0131n masal\u0131 T\xFCrk\xE7e veya \u0130ngilizce sesli dinle ve kitap raf\u0131na kaydet!"}],STORY_HEROES_4=[{id:"hero_bobo",tr:"Ressam Umi",en:"Umi the Painter",bg:"#FCEEE9",color:"#D96B52"},{id:"hero_pipo",tr:"Kirpi Pipo",en:"Pipo the Hedgehog",bg:"#FAF2E6",color:"#B4825A"},{id:"hero_lulu",tr:"Bayku\u015F Lulu",en:"Lulu the Owl",bg:"#F2EEFA",color:"#8E78B8"},{id:"hero_toto",tr:"Kaplumba\u011Fa Toto",en:"Toto the Turtle",bg:"#EDF7EE",color:"#5A9666"}],STORY_PLACES_4=[{id:"place_cloud_castle",tr:"Bulutlu \u015Eato",en:"Cloud Castle"},{id:"place_coral_cove",tr:"Mercan Koyu",en:"Coral Cove"},{id:"place_star_forest",tr:"Y\u0131ld\u0131z Orman\u0131",en:"Star Forest"},{id:"place_dino_valley",tr:"Dinozor Vadisi",en:"Dino Valley"}],STORY_OBJECTS_4=[{id:"obj_golden_brush",tr:"Alt\u0131n F\u0131r\xE7a",en:"Golden Brush",bg:"#FDF5E2",color:"#E8A842"},{id:"obj_flying_umbrella",tr:"U\xE7an \u015Eemsiye",en:"Flying Umbrella",bg:"#EAF4FB",color:"#5C98C8"},{id:"obj_bubble_lantern",tr:"K\xF6p\xFCk Feneri",en:"Bubble Lantern",bg:"#F4EFFA",color:"#9B86C4"},{id:"obj_rainbow_compass",tr:"Renkli Pusula",en:"Rainbow Compass",bg:"#EDF7EE",color:"#568E5B"}];function buildCustomStory(heroId,placeId,objectId){const hero=STORY_HEROES_4.find(h=>h.id===heroId)||STORY_HEROES_4[0],place=STORY_PLACES_4.find(p=>p.id===placeId)||STORY_PLACES_4[0],obj=STORY_OBJECTS_4.find(o=>o.id===objectId)||STORY_OBJECTS_4[0];return{titleTr:`${hero.tr} ve ${obj.tr}`,titleEn:`${hero.en} and the ${obj.en}`,pages:[{labelTr:"1. Ba\u015Flang\u0131\xE7",tr:`G\xFCne\u015Fli bir sabah ${hero.tr}, \xE7antas\u0131na ${obj.tr} koyup ne\u015Feyle ${place.tr} yoluna \xE7\u0131kt\u0131.`,en:`One sunny morning, ${hero.en} packed the ${obj.en} and set off toward ${place.en}.`},{labelTr:"2. S\xFCrpriz Macera",tr:`${place.tr} giri\u015Finde minik bir bulut g\xFCl\xFCmsedi; ${hero.tr} hemen ${obj.tr} ile reng\xE2renk bir \u0131\u015F\u0131k \xE7izdi!`,en:`At the gate of ${place.en}, a friendly cloud smiled, and ${hero.en} waved the ${obj.en} to paint a bright rainbow!`},{labelTr:"3. Mutlu Son",tr:`B\xFCt\xFCn dostlar alk\u0131\u015Flad\u0131; ${hero.tr} payla\u015Fman\u0131n mutlulu\u011Fuyla ${place.tr} hat\u0131ras\u0131n\u0131 kalbine saklad\u0131.`,en:`All the friends cheered together, and ${hero.en} carried the joyful memory of ${place.en} home.`}]}}function renderStoryBuilderSceneSvg(sceneId,uid="p74"){const f=paperFilter(`${uid}_${sceneId}`);return sceneId==="scene_author_lamp_desk"?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Minik Yazar Masa Lambas\u0131">
+  <defs>
+    ${f}
+    <linearGradient id="${uid}_dwall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2D3554"/>
+      <stop offset="100%" stop-color="#4A4E74"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#${uid}_${sceneId}_paper)">
+    <rect width="1280" height="720" fill="url(#${uid}_dwall)"/>
+    <!-- Warm Lamp Glow Cone -->
+    <polygon points="1030,235 840,560 1220,560" fill="${C.gold}" opacity="0.22"/>
+    <!-- Starry Window Left -->
+    <rect x="92" y="98" width="290" height="240" rx="26" fill="#202844" stroke="${C.ink}" stroke-width="6.5"/>
+    <circle cx="176" cy="176" r="24" fill="${C.gold}"/>
+    <circle cx="298" cy="148" r="6" fill="#FFFDF8"/><circle cx="268" cy="236" r="5" fill="#FFFDF8"/>
+    <!-- Cozy Desk Lamp Right -->
+    <rect x="975" y="450" width="110" height="30" rx="12" fill="${C.coral}" stroke="${C.ink}" stroke-width="5.5"/>
+    <line x1="1030" y1="245" x2="1030" y2="450" stroke="${C.ink}" stroke-width="10"/>
+    <path d="M956 248 L1104 248 L1076 176 L984 176 Z" fill="${C.gold}" stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Writing Desk -->
+    <rect x="0" y="475" width="1280" height="245" fill="${C.wood}" stroke="${C.ink}" stroke-width="6"/>
+  </g>
+</svg>`:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="S\u0131cak A\u011Fa\xE7 Ev K\xFCt\xFCphanesi">
+  <defs>
+    ${f}
+    <linearGradient id="${uid}_twall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7EAD2"/>
+      <stop offset="100%" stop-color="#E8CFA8"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#${uid}_${sceneId}_paper)">
+    <rect width="1280" height="720" fill="url(#${uid}_twall)"/>
+    <!-- Round Treehouse Window -->
+    <circle cx="640" cy="240" r="142" fill="#CFEAF8" stroke="${C.woodDeep}" stroke-width="16"/>
+    <circle cx="640" cy="240" r="150" fill="none" stroke="${C.ink}" stroke-width="6"/>
+    <circle cx="565" cy="180" r="46" fill="${C.leaf}" opacity="0.85"/>
+    <circle cx="718" cy="196" r="52" fill="${C.leaf}" opacity="0.85"/>
+    <!-- Left & Right Bookshelves -->
+    <rect x="76" y="132" width="290" height="330" rx="22" fill="${C.wood}" stroke="${C.ink}" stroke-width="6"/>
+    <rect x="104" y="168" width="44" height="106" rx="8" fill="${C.coral}" stroke="${C.ink}" stroke-width="4.5"/>
+    <rect x="156" y="182" width="42" height="92" rx="8" fill="${C.sky}" stroke="${C.ink}" stroke-width="4.5"/>
+    <rect x="206" y="162" width="46" height="112" rx="8" fill="${C.gold}" stroke="${C.ink}" stroke-width="4.5"/>
+    <rect x="260" y="178" width="44" height="96" rx="8" fill="${C.leaf}" stroke="${C.ink}" stroke-width="4.5"/>
+    <rect x="914" y="132" width="290" height="330" rx="22" fill="${C.wood}" stroke="${C.ink}" stroke-width="6"/>
+    <rect x="944" y="170" width="48" height="104" rx="8" fill="${C.lavender}" stroke="${C.ink}" stroke-width="4.5"/>
+    <rect x="1000" y="160" width="44" height="114" rx="8" fill="${C.gold}" stroke="${C.ink}" stroke-width="4.5"/>
+    <rect x="1052" y="182" width="46" height="92" rx="8" fill="${C.coral}" stroke="${C.ink}" stroke-width="4.5"/>
+    <!-- Reading Cushion Floor -->
+    <rect x="0" y="486" width="1280" height="234" fill="#CFA174" stroke="${C.ink}" stroke-width="6"/>
+    <ellipse cx="640" cy="596" rx="290" ry="62" fill="${C.lavender}" opacity="0.32" stroke="${C.ink}" stroke-width="4.5"/>
+  </g>
+</svg>`}function renderStoryHeroSvg(heroId,uid="p74h"){const item=STORY_HEROES_4.find(h=>h.id===heroId)||STORY_HEROES_4[0],f=paperFilter(`${uid}_${item.id}`);let art="";return item.id==="hero_bobo"?art=`
+      <circle cx="116" cy="108" r="24" fill="#F2D0A4" stroke="${C.ink}" stroke-width="6"/>
+      <circle cx="204" cy="108" r="24" fill="#F2D0A4" stroke="${C.ink}" stroke-width="6"/>
+      <circle cx="160" cy="156" r="64" fill="#F6D9B2" stroke="${C.ink}" stroke-width="6.5"/>
+      <path d="M104 114 C118 76 206 76 218 114 Z" fill="${C.coral}" stroke="${C.ink}" stroke-width="6"/>
+      <circle cx="140" cy="152" r="6" fill="${C.ink}"/><circle cx="180" cy="152" r="6" fill="${C.ink}"/>
+      <path d="M144 176 Q160 190 176 176" fill="none" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/>`:item.id==="hero_pipo"?art=`
+      <circle cx="160" cy="166" r="76" fill="${C.woodDeep}" stroke="${C.ink}" stroke-width="6.5"/>
+      <ellipse cx="160" cy="186" rx="56" ry="48" fill="#F5DFC2" stroke="${C.ink}" stroke-width="6"/>
+      <circle cx="142" cy="176" r="5.5" fill="${C.ink}"/><circle cx="178" cy="176" r="5.5" fill="${C.ink}"/>
+      <circle cx="160" cy="192" r="8" fill="${C.ink}"/>`:item.id==="hero_lulu"?art=`
+      <ellipse cx="160" cy="172" rx="68" ry="74" fill="${C.lavender}" stroke="${C.ink}" stroke-width="6.5"/>
+      <circle cx="136" cy="150" r="24" fill="${C.paper}" stroke="${C.ink}" stroke-width="5.5"/>
+      <circle cx="184" cy="150" r="24" fill="${C.paper}" stroke="${C.ink}" stroke-width="5.5"/>
+      <circle cx="136" cy="150" r="8" fill="${C.ink}"/><circle cx="184" cy="150" r="8" fill="${C.ink}"/>
+      <polygon points="150,170 170,170 160,188" fill="${C.gold}" stroke="${C.ink}" stroke-width="4.5" stroke-linejoin="round"/>`:art=`
+      <path d="M84 206 C84 126 236 126 236 206 Z" fill="${C.leaf}" stroke="${C.ink}" stroke-width="6.5"/>
+      <circle cx="232" cy="178" r="28" fill="#9ECA92" stroke="${C.ink}" stroke-width="6"/>
+      <circle cx="240" cy="172" r="5" fill="${C.ink}"/>
+      <rect x="80" y="202" width="160" height="24" rx="12" fill="${C.gold}" stroke="${C.ink}" stroke-width="5.5"/>`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="${item.tr}">
+  <defs>${f}</defs>
+  <g filter="url(#${uid}_${item.id}_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="${item.bg}" stroke="${C.ink}" stroke-width="6"/>
+    ${art}
+  </g>
+</svg>`}function renderStoryObjectSvg(objectId,uid="p74o"){const item=STORY_OBJECTS_4.find(o=>o.id===objectId)||STORY_OBJECTS_4[0],f=paperFilter(`${uid}_${item.id}`);let art="";return item.id==="obj_golden_brush"?art=`
+      <line x1="94" y1="230" x2="196" y2="128" stroke="${C.gold}" stroke-width="24" stroke-linecap="round"/>
+      <line x1="94" y1="230" x2="196" y2="128" stroke="${C.ink}" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M190 120 C212 90 244 88 242 114 C240 134 214 146 196 138 Z" fill="${C.coral}" stroke="${C.ink}" stroke-width="6"/>`:item.id==="obj_flying_umbrella"?art=`
+      <path d="M74 162 C88 86 232 86 246 162 Z" fill="${C.sky}" stroke="${C.ink}" stroke-width="6.5" stroke-linejoin="round"/>
+      <line x1="160" y1="162" x2="160" y2="236" stroke="${C.ink}" stroke-width="8" stroke-linecap="round"/>
+      <path d="M160 236 C160 256 188 256 188 238" fill="none" stroke="${C.coral}" stroke-width="9" stroke-linecap="round"/>`:item.id==="obj_bubble_lantern"?art=`
+      <path d="M126 96 Q160 64 194 96" fill="none" stroke="${C.ink}" stroke-width="6" stroke-linecap="round"/>
+      <rect x="102" y="102" width="116" height="146" rx="34" fill="#EFEAF9" stroke="${C.ink}" stroke-width="6.5"/>
+      <circle cx="160" cy="176" r="32" fill="${C.gold}" opacity="0.65"/>
+      <circle cx="160" cy="176" r="14" fill="${C.gold}" stroke="${C.ink}" stroke-width="4"/>`:art=`
+      <circle cx="160" cy="164" r="82" fill="${C.paper}" stroke="${C.ink}" stroke-width="6.5"/>
+      <polygon points="160,104 178,164 160,224 142,164" fill="${C.coral}" stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="160" cy="164" r="14" fill="${C.gold}" stroke="${C.ink}" stroke-width="4.5"/>`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="${item.tr}">
+  <defs>${f}</defs>
+  <g filter="url(#${uid}_${item.id}_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="${item.bg}" stroke="${C.ink}" stroke-width="6"/>
+    ${art}
+  </g>
+</svg>`}function playStoryBuilderCue(kind="pick"){if(!(typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx,now=ctx.currentTime;(kind==="save"?[523.25,659.25,783.99,1046.5]:[440,587.33]).forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.setValueAtTime(freq,now+i*.085),gain.gain.setValueAtTime(.001,now+i*.085),gain.gain.linearRampToValueAtTime(.11,now+i*.085+.02),gain.gain.exponentialRampToValueAtTime(.001,now+i*.085+.3),osc.connect(gain),gain.connect(ctx.destination),osc.start(now+i*.085),osc.stop(now+i*.085+.32)})}catch{}}const PACK74_TREEHOUSE_STORY_BUILDER={id:"74-agac-ev-kutuphanesi-ve-masal-kurucu-v2",title:"A\u011Fa\xE7 Ev K\xFCt\xFCphanesi & 3 Se\xE7imli Kendi Masal\u0131n\u0131 Kur At\xF6lyesi UI Seti v2",scenes:STORYBUILDER_SCENES_2,heroes:STORY_HEROES_4,places:STORY_PLACES_4,objects:STORY_OBJECTS_4};typeof window<"u"&&(window.BDS_PACK74={STORYBUILDER_SCENES_2,STORY_HEROES_4,STORY_PLACES_4,STORY_OBJECTS_4,buildCustomStory,renderStoryBuilderSceneSvg,renderStoryHeroSvg,renderStoryObjectSvg,playStoryBuilderCue,PACK74_TREEHOUSE_STORY_BUILDER})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},C={ink:"#3D322C",paper:"#FFFDF8",cream:"#FAF4E8",gold:"#F2C95D",amber:"#DF9B3A",coral:"#D96B52",sage:"#5E9669",sky:"#6BAAD8",lavender:"#9B86C4"};function paperFilter(id){return`<filter id="${id}_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>`}const ATLAS_SCENES_2=[{id:"scene_milestone75_festival",title:"75. Paket Y\u0131ld\u0131z \u015Eenli\u011Fi Meydan\u0131",subtitle:"T\xFCm d\xFCnyalar\u0131 ke\u015Ffet, ebeveyninin Aferin Zarf\u0131n\u0131 a\xE7 ve B\xFCy\xFCk K\xE2\u015Fif Diploman\u0131 al!"},{id:"scene_grand_explorer_atlas",title:"B\xFCy\xFCk K\xE2\u015Fif Atlas\u0131 Masas\u0131",subtitle:"Sanat, do\u011Fa, mevsim, hareket ve yazarl\u0131k rozetlerinin hepsi tek atlasta!"}],PRAISE_STAMPS_4=[{id:"stamp_star_cheer",tr:"Y\u0131ld\u0131z Aferin",en:"Star Cheer",presetTr:"Bug\xFCn merakla ke\u015Ffetti\u011Fin i\xE7in seninle \xE7ok gurur duyuyorum!",bg:"#FDF6E2",color:"#E5A13E"},{id:"stamp_warm_hug",tr:"Kalp Sar\u0131lmas\u0131",en:"Warm Hug",presetTr:"Nezaketin ve g\xFCzel kalbin evimizi g\xFCne\u015F gibi ayd\u0131nlat\u0131yor!",bg:"#FCEEEB",color:"#D96B52"},{id:"stamp_golden_explorer",tr:"Alt\u0131n K\xE2\u015Fif",en:"Golden Explorer",presetTr:"Yeni d\xFCnyalar ke\u015Ffeden cesur minik k\xE2\u015Fifim, harikas\u0131n!",bg:"#EDF7EE",color:"#5E9669"},{id:"stamp_happy_rainbow",tr:"Ne\u015Feli G\xF6kku\u015Fa\u011F\u0131",en:"Happy Rainbow",presetTr:"Renkli hayal g\xFCc\xFCn ve kurdu\u011Fun masallara bay\u0131ld\u0131m!",bg:"#F3EEFA",color:"#8E78B8"}],ATLAS_BADGES_4=[{id:"atlas_art_stories",tr:"Sanat & Masal",en:"Art & Stories",bg:"#FCEEE9",accent:"#D96B52"},{id:"atlas_nature_science",tr:"Do\u011Fa & Bilim",en:"Nature & Science",bg:"#EDF7EE",accent:"#5E9669"},{id:"atlas_seasons_world",tr:"Mevsim & Dostluk",en:"Seasons & World",bg:"#EAF4FB",accent:"#5C98C8"},{id:"atlas_kitchen_play",tr:"Mutfak & Hareket",en:"Kitchen & Play",bg:"#FDF5E2",accent:"#E5A13E"}];function renderAtlasSceneSvg(sceneId,uid="p75"){const f=paperFilter(`${uid}_${sceneId}`);return sceneId==="scene_grand_explorer_atlas"?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="B\xFCy\xFCk K\xE2\u015Fif Atlas\u0131 Masas\u0131">
+  <defs>
+    ${f}
+    <linearGradient id="${uid}_adesk" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F6E8D0"/>
+      <stop offset="100%" stop-color="#E3C7A0"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#${uid}_${sceneId}_paper)">
+    <rect width="1280" height="720" fill="url(#${uid}_adesk)"/>
+    <!-- Open Storybook World Atlas -->
+    <rect x="130" y="96" width="1020" height="530" rx="34" fill="${C.paper}" stroke="${C.ink}" stroke-width="7"/>
+    <line x1="640" y1="96" x2="640" y2="626" stroke="${C.ink}" stroke-width="5" opacity="0.35"/>
+    <!-- Illustrated Continents / Discovery Paths -->
+    <path d="M230 250 Q380 170 530 265 T830 255 T1045 390" fill="none" stroke="${C.coral}" stroke-width="7" stroke-dasharray="14 12" stroke-linecap="round"/>
+    <circle cx="240" cy="252" r="34" fill="#EDF7EE" stroke="${C.ink}" stroke-width="5"/>
+    <circle cx="525" cy="264" r="34" fill="#EAF4FB" stroke="${C.ink}" stroke-width="5"/>
+    <circle cx="825" cy="258" r="34" fill="#FDF5E2" stroke="${C.ink}" stroke-width="5"/>
+    <circle cx="1040" cy="390" r="38" fill="${C.gold}" stroke="${C.ink}" stroke-width="5.5"/>
+    <!-- Compass Rose Corner -->
+    <circle cx="230" cy="512" r="54" fill="#FAF4E8" stroke="${C.ink}" stroke-width="5"/>
+    <polygon points="230,470 242,512 230,554 218,512" fill="${C.coral}" stroke="${C.ink}" stroke-width="3.5"/>
+  </g>
+</svg>`:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="75. Paket Y\u0131ld\u0131z \u015Eenli\u011Fi Meydan\u0131">
+  <defs>
+    ${f}
+    <linearGradient id="${uid}_fsky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CBE6F8"/>
+      <stop offset="60%" stop-color="#F6EFF8"/>
+      <stop offset="100%" stop-color="#FFF7E8"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#${uid}_${sceneId}_paper)">
+    <rect width="1280" height="720" fill="url(#${uid}_fsky)"/>
+    <!-- Grand Rainbow Arch -->
+    <path d="M160 510 A480 370 0 0 1 1120 510" fill="none" stroke="${C.coral}" stroke-width="26" opacity="0.72"/>
+    <path d="M190 510 A450 340 0 0 1 1090 510" fill="none" stroke="${C.gold}" stroke-width="26" opacity="0.78"/>
+    <path d="M220 510 A420 310 0 0 1 1060 510" fill="none" stroke="${C.sage}" stroke-width="26" opacity="0.72"/>
+    <path d="M250 510 A390 280 0 0 1 1030 510" fill="none" stroke="${C.sky}" stroke-width="26" opacity="0.72"/>
+    <!-- Starry Festival Meadow -->
+    <path d="M0 490 Q360 440 720 490 T1280 475 L1280 720 L0 720 Z" fill="#8CC084" stroke="${C.ink}" stroke-width="6"/>
+    <!-- Floating Celebration Stars & Balloons -->
+    <circle cx="215" cy="182" r="40" fill="${C.coral}" stroke="${C.ink}" stroke-width="5"/>
+    <line x1="215" y1="222" x2="215" y2="305" stroke="${C.ink}" stroke-width="4"/>
+    <circle cx="1065" cy="176" r="42" fill="${C.lavender}" stroke="${C.ink}" stroke-width="5"/>
+    <line x1="1065" y1="218" x2="1065" y2="302" stroke="${C.ink}" stroke-width="4"/>
+    <polygon points="640,126 654,158 688,160 662,182 670,216 640,198 610,216 618,182 592,160 626,158" fill="${C.gold}" stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+</svg>`}function renderPraiseStampSvg(stampId,uid="p75s"){const item=PRAISE_STAMPS_4.find(s=>s.id===stampId)||PRAISE_STAMPS_4[0],f=paperFilter(`${uid}_${item.id}`);let art="";return item.id==="stamp_star_cheer"?art=`<polygon points="160,72 184,126 244,132 198,172 212,232 160,200 108,232 122,172 76,132 136,126" fill="${C.gold}" stroke="${C.ink}" stroke-width="6.5" stroke-linejoin="round"/>`:item.id==="stamp_warm_hug"?art=`<path d="M160 238 C160 238 78 184 78 128 C78 92 108 76 134 86 C148 92 156 106 160 116 C164 106 172 92 186 86 C212 76 242 92 242 128 C242 184 160 238 160 238 Z" fill="${C.coral}" stroke="${C.ink}" stroke-width="6.5" stroke-linejoin="round"/>`:item.id==="stamp_golden_explorer"?art=`
+      <circle cx="160" cy="160" r="76" fill="${C.sage}" stroke="${C.ink}" stroke-width="6.5"/>
+      <polygon points="160,104 176,160 160,216 144,160" fill="${C.gold}" stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"/>`:art=`
+      <path d="M84 210 A76 76 0 0 1 236 210" fill="none" stroke="${C.coral}" stroke-width="20" stroke-linecap="round"/>
+      <path d="M106 210 A54 54 0 0 1 214 210" fill="none" stroke="${C.gold}" stroke-width="20" stroke-linecap="round"/>
+      <path d="M128 210 A32 32 0 0 1 192 210" fill="none" stroke="${C.sky}" stroke-width="20" stroke-linecap="round"/>`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="${item.tr}">
+  <defs>${f}</defs>
+  <g filter="url(#${uid}_${item.id}_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="${item.bg}" stroke="${C.ink}" stroke-width="6"/>
+    ${art}
+  </g>
+</svg>`}function renderAtlasBadgeSvg(badgeId,uid="p75b"){const item=ATLAS_BADGES_4.find(b=>b.id===badgeId)||ATLAS_BADGES_4[0],f=paperFilter(`${uid}_${item.id}`);let glyph="";return item.id==="atlas_art_stories"?glyph=`<rect x="96" y="102" width="128" height="116" rx="18" fill="${C.paper}" stroke="${C.ink}" stroke-width="6"/>
+      <line x1="160" y1="102" x2="160" y2="218" stroke="${C.ink}" stroke-width="5"/>
+      <circle cx="128" cy="158" r="14" fill="${C.coral}"/><circle cx="192" cy="158" r="14" fill="${C.gold}"/>`:item.id==="atlas_nature_science"?glyph=`<path d="M160 226 Q160 156 160 110" stroke="${C.sage}" stroke-width="12" stroke-linecap="round"/>
+      <ellipse cx="124" cy="158" rx="34" ry="20" transform="rotate(-24 124 158)" fill="${C.sage}" stroke="${C.ink}" stroke-width="5"/>
+      <ellipse cx="196" cy="158" rx="34" ry="20" transform="rotate(24 196 158)" fill="${C.sage}" stroke="${C.ink}" stroke-width="5"/>
+      <circle cx="160" cy="108" r="24" fill="${C.gold}" stroke="${C.ink}" stroke-width="5"/>`:item.id==="atlas_seasons_world"?glyph=`<circle cx="160" cy="160" r="72" fill="${C.sky}" stroke="${C.ink}" stroke-width="6.5"/>
+      <path d="M108 144 Q146 122 178 152 T218 176" fill="none" stroke="${C.sage}" stroke-width="22" stroke-linecap="round"/>`:glyph=`<path d="M96 164 L224 164 C216 218 192 232 160 232 C128 232 104 218 96 164 Z" fill="${C.amber}" stroke="${C.ink}" stroke-width="6"/>
+      <circle cx="160" cy="116" r="28" fill="${C.coral}" stroke="${C.ink}" stroke-width="5.5"/>`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="${item.tr}">
+  <defs>${f}</defs>
+  <g filter="url(#${uid}_${item.id}_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="${item.bg}" stroke="${C.ink}" stroke-width="6"/>
+    ${glyph}
+  </g>
+</svg>`}function renderPraiseEnvelopeSvg(isOpen=!1,stampColor="#D96B52",uid="env75"){return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Ebeveyn Aferin Zarf\u0131">
+  <defs>${paperFilter(`${uid}_env`)}</defs>
+  <g filter="url(#${uid}_env_paper)">
+    ${isOpen?`<rect x="52" y="34" width="216" height="128" rx="18" fill="${C.paper}" stroke="${C.ink}" stroke-width="5.5"/>
+           <line x1="88" y1="74" x2="232" y2="74" stroke="${C.amber}" stroke-width="8" stroke-linecap="round"/>
+           <line x1="104" y1="102" x2="216" y2="102" stroke="${C.ink}" stroke-width="5" opacity="0.35" stroke-linecap="round"/>`:""}
+    <rect x="34" y="76" width="252" height="140" rx="22" fill="#FDF3DF" stroke="${C.ink}" stroke-width="6.5"/>
+    <polygon points="38,80 160,158 282,80" fill="${isOpen?"#F5E4C3":"#F8E7C8"}" stroke="${C.ink}" stroke-width="5.5" stroke-linejoin="round"/>
+    <circle cx="160" cy="152" r="24" fill="${stampColor}" stroke="${C.ink}" stroke-width="5"/>
+    <polygon points="160,136 165,147 177,148 168,156 170,167 160,161 150,167 152,156 143,148 155,147" fill="${C.paper}"/>
+  </g>
+</svg>`}function buildGrandExplorerDiplomaSvg({childName="Minik K\xE2\u015Fif",familyStars=12,storiesCount=1,recipesCount=0,customStoriesCount=0,praiseNote="Merakla \xF6\u011Frenen harika bir k\xE2\u015Fifsin!"}={},uid="dip75"){const safeName=String(childName).replace(/[<>&"]/g,""),safePraise=String(praiseNote).slice(0,74).replace(/[<>&"]/g,"");return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" role="img" aria-label="75. Paket B\xFCy\xFCk K\xE2\u015Fif Diplomas\u0131">
+  <defs>${paperFilter(`${uid}_dip`)}</defs>
+  <g filter="url(#${uid}_dip_paper)">
+    <rect width="1200" height="850" fill="#FAF4E8"/>
+    <rect x="36" y="36" width="1128" height="778" rx="36" fill="${C.paper}" stroke="${C.ink}" stroke-width="8"/>
+    <rect x="58" y="58" width="1084" height="734" rx="26" fill="none" stroke="${C.gold}" stroke-width="6" stroke-dasharray="16 10"/>
+    <!-- Top Ribbon -->
+    <rect x="330" y="98" width="540" height="58" rx="29" fill="${C.coral}" stroke="${C.ink}" stroke-width="5"/>
+    <text x="600" y="135" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="${C.paper}">BOYA \xB7 DUY \xB7 S\xD6YLE \xB7 75. PAKET B\xDCY\xDCK D\u0130PLOMASI</text>
+    <!-- Main Title -->
+    <text x="600" y="246" text-anchor="middle" font-family="sans-serif" font-size="52" font-weight="800" fill="${C.ink}">B\xFCy\xFCk K\xE2\u015Fif Diplomas\u0131</text>
+    <text x="600" y="346" text-anchor="middle" font-family="sans-serif" font-size="60" font-weight="800" fill="${C.coral}">${safeName}</text>
+    <line x1="290" y1="376" x2="910" y2="376" stroke="${C.ink}" stroke-width="4" opacity="0.25"/>
+    <!-- Praise Quote -->
+    <text x="600" y="446" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="600" fill="#5E5147">\u201C${safePraise}\u201D</text>
+    <!-- Milestone Counters -->
+    <rect x="130" y="510" width="940" height="106" rx="24" fill="#FAF4E8" stroke="${C.ink}" stroke-width="4.5"/>
+    <text x="275" y="556" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="800" fill="${C.ink}">${familyStars} \u2605</text>
+    <text x="275" y="592" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#6B5B51">Aile Y\u0131ld\u0131z\u0131</text>
+    <text x="495" y="556" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="800" fill="${C.ink}">${storiesCount}</text>
+    <text x="495" y="592" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#6B5B51">Masal Okundu</text>
+    <text x="715" y="556" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="800" fill="${C.ink}">${customStoriesCount}</text>
+    <text x="715" y="592" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#6B5B51">Kurulan Masal</text>
+    <text x="925" y="556" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="800" fill="${C.ink}">${recipesCount}</text>
+    <text x="925" y="592" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#6B5B51">Mutfak Tarifi</text>
+    <!-- Gold Seal -->
+    <circle cx="600" cy="706" r="56" fill="${C.gold}" stroke="${C.ink}" stroke-width="6"/>
+    <polygon points="600,668 612,693 639,696 619,715 624,742 600,728 576,742 581,715 561,696 588,693" fill="${C.paper}" stroke="${C.ink}" stroke-width="3.5"/>
+  </g>
+</svg>`}function playAtlasMilestoneCue(kind="envelope"){if(!(typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx,now=ctx.currentTime;(kind==="diploma"?[523.25,659.25,783.99,1046.5,1318.5]:[587.33,739.99,880,1174.66]).forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.setValueAtTime(freq,now+i*.08),gain.gain.setValueAtTime(.001,now+i*.08),gain.gain.linearRampToValueAtTime(.13,now+i*.08+.02),gain.gain.exponentialRampToValueAtTime(.001,now+i*.08+.34),osc.connect(gain),gain.connect(ctx.destination),osc.start(now+i*.08),osc.stop(now+i*.08+.36)})}catch{}}const PACK75_GRAND_ATLAS_PRAISE={id:"75-buyuk-kasif-atlasi-ve-aferin-zarfi-v2",title:"75. Paket B\xFCy\xFCk K\xE2\u015Fif Atlas\u0131, Ebeveyn Aferin Zarf\u0131 & B\xFCy\xFCk Diploma UI Seti v2",scenes:ATLAS_SCENES_2,stamps:PRAISE_STAMPS_4,badges:ATLAS_BADGES_4};typeof window<"u"&&(window.BDS_PACK75={ATLAS_SCENES_2,PRAISE_STAMPS_4,ATLAS_BADGES_4,renderAtlasSceneSvg,renderPraiseStampSvg,renderAtlasBadgeSvg,renderPraiseEnvelopeSvg,buildGrandExplorerDiplomaSvg,playAtlasMilestoneCue,PACK75_GRAND_ATLAS_PRAISE})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperDefs(uid){return`<defs>
+    <filter id="${uid}_paper" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="76" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.20  0 0 0 0 0.17  0 0 0 0.045 0" in="n" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>`}const VET_SCENES_2=[{id:"scene_sunny_vet_clinic",tr:"G\xFCne\u015Fli Minik Veteriner Klini\u011Fi",en:"Sunny Little Vet Clinic"},{id:"scene_cozy_pet_corner",tr:"S\u0131cak Pati Dinlenme K\xF6\u015Fesi",en:"Cozy Paw Rest Corner"}],VET_PATIENTS_4=[{id:"pet_cat_pamuk",tr:"Kedi Pamuk",en:"Cotton the Kitten",moodNeedTr:"Pamuk biraz \xFC\u015F\xFCm\xFC\u015F; kalbini dinleyip t\xFCylerini tarayal\u0131m!",healedTr:"Miyav! \xC7ok rahatlad\u0131m, te\u015Fekk\xFCrler minik veteriner!",healedEn:"Meow! I feel so cozy now, thank you little vet!",coat:"#F7E7D4",accent:"#E07A5F"},{id:"pet_dog_findik",tr:"K\xF6pek F\u0131nd\u0131k",en:"Hazelnut the Puppy",moodNeedTr:"F\u0131nd\u0131k parkta ko\u015Farken patisini incitmi\u015F; y\u0131ld\u0131zl\u0131 yara band\u0131 verelim!",healedTr:"Hav hav! Patim iyile\u015Fti, kuyru\u011Fum mutlulukla sallan\u0131yor!",healedEn:"Woof! My paw feels all better, my tail is wagging!",coat:"#D9A773",accent:"#558B65"},{id:"pet_bird_citir",tr:"Ku\u015F \xC7\u0131t\u0131r",en:"Chirp the Little Bird",moodNeedTr:"\xC7\u0131t\u0131r \xE7ok uzun u\xE7mu\u015F; \u0131l\u0131k ikram ve yumu\u015Fak bak\u0131ma ihtiyac\u0131 var!",healedTr:"Cik cik! Kanatlar\u0131m g\xFC\xE7lendi, \u015Fimdi \u015Fark\u0131 s\xF6yleyebilirim!",healedEn:"Chirp chirp! My wings feel strong and happy again!",coat:"#89BED4",accent:"#E6B64E"},{id:"pet_bunny_karamel",tr:"Tav\u015Fan Karamel",en:"Caramel the Bunny",moodNeedTr:"Karamel\u2019in uzun kulaklar\u0131 taranmak ve \xE7\u0131t\u0131r havu\xE7 istiyor!",healedTr:"Z\u0131p z\u0131p! Kulaklar\u0131m yumu\u015Fac\u0131k oldu, harika bir bak\u0131md\u0131!",healedEn:"Hop hop! My ears feel so soft, what a gentle checkup!",coat:"#EBC8A4",accent:"#9A7BB8"}],VET_TOOLS_4=[{id:"tool_stethoscope",tr:"Stetoskop",en:"Stethoscope",actionTr:"G\xFCm-g\xFCm! Kalbi \xE7ok sa\u011Fl\u0131kl\u0131 ve sakin at\u0131yor.",accent:"#5B84B1",cue:"heartbeat"},{id:"tool_soft_brush",tr:"Yumu\u015Fak Tarak",en:"Soft Brush",actionTr:"F\u0131r\xE7-f\u0131r\xE7! T\xFCyleri bulut gibi yumu\u015Fac\u0131k oldu.",accent:"#D98A4E",cue:"brush"},{id:"tool_star_bandage",tr:"Y\u0131ld\u0131z Yara Band\u0131",en:"Star Bandage",actionTr:"P\u0131t! Alt\u0131n y\u0131ld\u0131zl\u0131 bant patisini s\u0131cac\u0131k sard\u0131.",accent:"#E07A5F",cue:"bandage"},{id:"tool_warm_treat",tr:"Il\u0131k \u0130kram",en:"Warm Treat",actionTr:"Nefis! Il\u0131k s\xFCt ve \xE7\u0131t\u0131r havu\xE7la enerjisi yerine geldi.",accent:"#558B65",cue:"treat"}];function renderVetClinicSceneSvg(sceneId="scene_sunny_vet_clinic",uid="vet76_sc"){const isCorner=sceneId==="scene_cozy_pet_corner",wallTop=isCorner?"#F5E8D5":"#FAF3E6",wallBot=isCorner?"#E8D5BA":"#EFE2CE",windowSky=isCorner?"#D9EAF2":"#CFE7F5";return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="${sceneId}">
+    ${paperDefs(uid)}
+    <g filter="url(#${uid}_paper)">
+      <rect width="640" height="360" fill="${wallTop}"/>
+      <rect y="220" width="640" height="140" fill="${wallBot}"/>
+      <line x1="0" y1="220" x2="640" y2="220" stroke="${INK}" stroke-width="3"/>
+      <!-- Arched sunny clinic window -->
+      <path d="M70 190 V95 A65 65 0 0 1 200 95 V190 Z" fill="${windowSky}" stroke="${INK}" stroke-width="3.5"/>
+      <circle cx="156" cy="84" r="20" fill="#F6D472" stroke="${INK}" stroke-width="2.5"/>
+      <path d="M84 150 Q112 125 144 148 T196 144 V190 H70 V155 Z" fill="#A6C89B" stroke="${INK}" stroke-width="2.5"/>
+      <line x1="135" y1="30" x2="135" y2="190" stroke="${INK}" stroke-width="3"/>
+      <line x1="70" y1="125" x2="200" y2="125" stroke="${INK}" stroke-width="3"/>
+      <!-- Clinic heart-paw wall plaque -->
+      <rect x="260" y="44" width="124" height="72" rx="18" fill="#FFFDF9" stroke="${INK}" stroke-width="3.2"/>
+      <path d="M322 96 C304 82 296 72 296 64 C296 56 303 52 310 52 C316 52 320 56 322 60 C324 56 328 52 334 52 C341 52 348 56 348 64 C348 72 340 82 322 96 Z" fill="#E07A5F" stroke="${INK}" stroke-width="2.6"/>
+      <circle cx="322" cy="74" r="5" fill="#FFFDF9"/>
+      <!-- Wooden shelf with jars & folded towels -->
+      <rect x="435" y="106" width="150" height="12" rx="6" fill="#C99A6B" stroke="${INK}" stroke-width="3"/>
+      <rect x="452" y="64" width="32" height="42" rx="8" fill="#CFE7D5" stroke="${INK}" stroke-width="2.6"/>
+      <rect x="458" y="54" width="20" height="10" rx="4" fill="#E6B64E" stroke="${INK}" stroke-width="2.4"/>
+      <rect x="498" y="76" width="68" height="30" rx="8" fill="#F2C6B6" stroke="${INK}" stroke-width="2.6"/>
+      <line x1="498" y1="91" x2="566" y2="91" stroke="${INK}" stroke-width="2.2"/>
+      <!-- Examination / cozy wooden table -->
+      <rect x="148" y="218" width="344" height="24" rx="10" fill="#D5A678" stroke="${INK}" stroke-width="3.5"/>
+      <rect x="176" y="242" width="24" height="96" rx="8" fill="#B8875A" stroke="${INK}" stroke-width="3.2"/>
+      <rect x="440" y="242" width="24" height="96" rx="8" fill="#B8875A" stroke="${INK}" stroke-width="3.2"/>
+      <!-- Soft pastel cushion on table -->
+      <ellipse cx="320" cy="214" rx="116" ry="20" fill="${isCorner?"#F6D48A":"#D9ECE2"}" stroke="${INK}" stroke-width="3.2"/>
+      <!-- Potted leaf plant -->
+      <path d="M540 278 H592 L584 328 H548 Z" fill="#D47E5B" stroke="${INK}" stroke-width="3"/>
+      <path d="M566 278 C550 245 538 232 544 218 C556 226 566 248 566 278 Z" fill="#7AB083" stroke="${INK}" stroke-width="2.6"/>
+      <path d="M566 278 C582 242 598 228 594 212 C578 224 568 248 566 278 Z" fill="#5D9669" stroke="${INK}" stroke-width="2.6"/>
+      <!-- Warm woven rug -->
+      <ellipse cx="320" cy="326" rx="180" ry="22" fill="#E8C69C" stroke="${INK}" stroke-width="2.8"/>
+      <ellipse cx="320" cy="326" rx="132" ry="12" fill="none" stroke="#C86D4A" stroke-width="2.4" stroke-dasharray="10 8"/>
+    </g>
+  </svg>`}function renderVetPatientSvg(petId="pet_cat_pamuk",healed=!0,uid="vet76_pet"){const pet=VET_PATIENTS_4.find(p=>p.id===petId)||VET_PATIENTS_4[0],mouth=healed?`<path d="M88 118 Q100 130 112 118" fill="none" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>`:`<path d="M90 124 Q100 117 110 124" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`,eyes=healed?`<path d="M74 96 Q81 88 88 96" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>
+       <path d="M112 96 Q119 88 126 96" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>`:`<circle cx="81" cy="96" r="5" fill="${INK}"/><circle cx="119" cy="96" r="5" fill="${INK}"/>
+       <circle cx="83" cy="94" r="1.7" fill="#FFFDF9"/><circle cx="121" cy="94" r="1.7" fill="#FFFDF9"/>`;let animalBody="";pet.id==="pet_cat_pamuk"?animalBody=`
+      <path d="M58 84 L52 44 L86 64 Z" fill="${pet.coat}" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M142 84 L148 44 L114 64 Z" fill="${pet.coat}" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M62 76 L58 54 L78 65 Z" fill="#F2B8A6"/>
+      <path d="M138 76 L142 54 L122 65 Z" fill="#F2B8A6"/>
+      <ellipse cx="100" cy="148" rx="42" ry="32" fill="${pet.coat}" stroke="${INK}" stroke-width="3.4"/>
+      <path d="M140 154 C166 152 172 126 156 118" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>
+      <path d="M140 154 C166 152 172 126 156 118" fill="none" stroke="${pet.coat}" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="100" cy="100" r="42" fill="${pet.coat}" stroke="${INK}" stroke-width="3.4"/>
+      <polygon points="95,108 105,108 100,114" fill="#E07A5F" stroke="${INK}" stroke-width="2"/>
+      <line x1="56" y1="106" x2="72" y2="108" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="58" y1="115" x2="73" y2="114" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="144" y1="106" x2="128" y2="108" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="142" y1="115" x2="127" y2="114" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>
+    `:pet.id==="pet_dog_findik"?animalBody=`
+      <ellipse cx="56" cy="98" rx="16" ry="30" transform="rotate(14 56 98)" fill="#A87449" stroke="${INK}" stroke-width="3.4"/>
+      <ellipse cx="144" cy="98" rx="16" ry="30" transform="rotate(-14 144 98)" fill="#A87449" stroke="${INK}" stroke-width="3.4"/>
+      <ellipse cx="100" cy="148" rx="44" ry="32" fill="${pet.coat}" stroke="${INK}" stroke-width="3.4"/>
+      <circle cx="100" cy="98" r="42" fill="${pet.coat}" stroke="${INK}" stroke-width="3.4"/>
+      <ellipse cx="100" cy="114" rx="22" ry="15" fill="#F8E7D2" stroke="${INK}" stroke-width="2.4"/>
+      <ellipse cx="100" cy="107" rx="7" ry="5" fill="${INK}"/>
+    `:pet.id==="pet_bird_citir"?animalBody=`
+      <path d="M94 56 Q102 36 112 52 Q118 40 122 58" fill="#E6B64E" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="100" cy="118" rx="48" ry="50" fill="${pet.coat}" stroke="${INK}" stroke-width="3.4"/>
+      <ellipse cx="100" cy="134" rx="30" ry="26" fill="#F8EEDB"/>
+      <path d="M52 114 C36 124 38 148 58 144" fill="#6AA5BD" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M148 114 C164 124 162 148 142 144" fill="#6AA5BD" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>
+      <polygon points="92,108 108,108 100,120" fill="#E69D45" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
+      <line x1="88" y1="168" x2="88" y2="182" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="112" y1="168" x2="112" y2="182" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>
+    `:animalBody=`
+      <ellipse cx="78" cy="48" rx="13" ry="34" transform="rotate(-10 78 48)" fill="${pet.coat}" stroke="${INK}" stroke-width="3.4"/>
+      <ellipse cx="122" cy="48" rx="13" ry="34" transform="rotate(10 122 48)" fill="${pet.coat}" stroke="${INK}" stroke-width="3.4"/>
+      <ellipse cx="78" cy="50" rx="6" ry="22" transform="rotate(-10 78 50)" fill="#F3C2B4"/>
+      <ellipse cx="122" cy="50" rx="6" ry="22" transform="rotate(10 122 50)" fill="#F3C2B4"/>
+      <ellipse cx="100" cy="148" rx="42" ry="30" fill="${pet.coat}" stroke="${INK}" stroke-width="3.4"/>
+      <circle cx="100" cy="102" r="40" fill="${pet.coat}" stroke="${INK}" stroke-width="3.4"/>
+      <ellipse cx="100" cy="110" rx="5.5" ry="4" fill="#E07A5F" stroke="${INK}" stroke-width="2"/>
+    `;const hearts=healed?`<path d="M158 58 C151 52 147 47 147 43 C147 39 150 37 153 37 C155 37 157 39 158 41 C159 39 161 37 163 37 C166 37 169 39 169 43 C169 47 165 52 158 58 Z" fill="#E07A5F" stroke="${INK}" stroke-width="2"/>
+       <circle cx="44" cy="64" r="5" fill="#F2C864" stroke="${INK}" stroke-width="2"/>`:`<rect x="116" y="136" width="26" height="11" rx="5" transform="rotate(-18 129 141)" fill="#F5D98E" stroke="${INK}" stroke-width="2.2"/>`;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="${pet.tr}">
+    ${paperDefs(uid)}
+    <g filter="url(#${uid}_paper)">
+      <circle cx="100" cy="104" r="82" fill="#FFFDF9" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="100" cy="104" r="72" fill="${pet.accent}" opacity="0.13"/>
+      ${animalBody}
+      ${eyes}
+      <circle cx="72" cy="110" r="6" fill="#F0A393" opacity="0.55"/>
+      <circle cx="128" cy="110" r="6" fill="#F0A393" opacity="0.55"/>
+      ${pet.id==="pet_bird_citir"?"":mouth}
+      ${hearts}
+    </g>
+  </svg>`}function renderVetToolSvg(toolId="tool_stethoscope",uid="vet76_tool"){const tool=VET_TOOLS_4.find(t=>t.id===toolId)||VET_TOOLS_4[0];let glyph="";return tool.id==="tool_stethoscope"?glyph=`
+      <path d="M56 54 V92 A34 34 0 0 0 124 92 V54" fill="none" stroke="${INK}" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M56 54 V92 A34 34 0 0 0 124 92 V54" fill="none" stroke="#6B98C7" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="56" cy="52" r="7" fill="#FFFDF9" stroke="${INK}" stroke-width="3"/>
+      <circle cx="124" cy="52" r="7" fill="#FFFDF9" stroke="${INK}" stroke-width="3"/>
+      <path d="M90 126 V142 C90 156 128 158 136 140" fill="none" stroke="${INK}" stroke-width="5.5" stroke-linecap="round"/>
+      <circle cx="140" cy="134" r="18" fill="#E6B64E" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="140" cy="134" r="9" fill="#FFFDF9" stroke="${INK}" stroke-width="2.4"/>
+    `:tool.id==="tool_soft_brush"?glyph=`
+      <rect x="88" y="106" width="24" height="58" rx="11" fill="#D59E6A" stroke="${INK}" stroke-width="3.2"/>
+      <ellipse cx="100" cy="76" rx="38" ry="30" fill="#E07A5F" stroke="${INK}" stroke-width="3.4"/>
+      <ellipse cx="100" cy="76" rx="26" ry="19" fill="#F8E7D2" stroke="${INK}" stroke-width="2.6"/>
+      <circle cx="88" cy="72" r="3" fill="${INK}"/><circle cx="100" cy="68" r="3" fill="${INK}"/><circle cx="112" cy="72" r="3" fill="${INK}"/>
+      <circle cx="92" cy="82" r="3" fill="${INK}"/><circle cx="108" cy="82" r="3" fill="${INK}"/>
+    `:tool.id==="tool_star_bandage"?glyph=`
+      <rect x="38" y="76" width="124" height="48" rx="24" transform="rotate(-18 100 100)" fill="#F3C79B" stroke="${INK}" stroke-width="3.4"/>
+      <rect x="76" y="79" width="48" height="42" rx="8" transform="rotate(-18 100 100)" fill="#FFFDF9" stroke="${INK}" stroke-width="2.6"/>
+      <polygon points="100,84 104,94 115,94 106,101 109,112 100,105 91,112 94,101 85,94 96,94" fill="#E6B64E" stroke="${INK}" stroke-width="2.2"/>
+    `:glyph=`
+      <path d="M52 114 H148 L138 152 H62 Z" fill="#81B29A" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
+      <ellipse cx="100" cy="114" rx="48" ry="12" fill="#FFFDF9" stroke="${INK}" stroke-width="3.2"/>
+      <path d="M74 96 L124 78 L116 112 Z" fill="#E68A47" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M124 78 C134 64 148 64 146 76 C138 80 132 82 124 78 Z" fill="#5D9669" stroke="${INK}" stroke-width="2.6"/>
+      <path d="M84 62 Q88 52 84 44" fill="none" stroke="#C86D4A" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M100 58 Q104 48 100 40" fill="none" stroke="#C86D4A" stroke-width="2.6" stroke-linecap="round"/>
+    `,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="${tool.tr}">
+    ${paperDefs(uid)}
+    <g filter="url(#${uid}_paper)">
+      <rect x="14" y="14" width="172" height="172" rx="34" fill="#FFFDF9" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="100" cy="100" r="66" fill="${tool.accent}" opacity="0.12"/>
+      ${glyph}
+    </g>
+  </svg>`}function renderVetCareStageSvg(petId="pet_cat_pamuk",careSteps=0,uid="vet76_stage"){const healed=careSteps>=3,baseScene=renderVetClinicSceneSvg("scene_sunny_vet_clinic",`${uid}_bg`),innerPet=renderVetPatientSvg(petId,healed,`${uid}_pet`).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,""),progressStars=[0,1,2].map(idx=>{const filled=idx<careSteps,cx=278+idx*42;return`<polygon points="${cx},132 ${cx+5},144 ${cx+18},144 ${cx+8},152 ${cx+12},164 ${cx},156 ${cx-12},164 ${cx-8},152 ${cx-18},144 ${cx-5},144" fill="${filled?"#F2C864":"#EDE4D6"}" stroke="${INK}" stroke-width="2.4"/>`}).join("");return baseScene.replace("</svg>",`<g transform="translate(232, 124) scale(0.88)">${innerPet}</g>
+     <g>${progressStars}</g>
+    </svg>`)}function playVetClinicCue(kind="heartbeat"){try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx,now=ctx.currentTime;(kind==="heartbeat"?[{f:164.81,t:0,d:.14},{f:196,t:.18,d:.16}]:kind==="healed"?[{f:523.25,t:0,d:.18},{f:659.25,t:.14,d:.18},{f:783.99,t:.28,d:.28},{f:1046.5,t:.44,d:.36}]:[{f:440,t:0,d:.16},{f:587.33,t:.13,d:.22}]).forEach(n=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=kind==="heartbeat"?"sine":"triangle",osc.frequency.setValueAtTime(n.f,now+n.t),gain.gain.setValueAtTime(.001,now+n.t),gain.gain.exponentialRampToValueAtTime(.11,now+n.t+.025),gain.gain.exponentialRampToValueAtTime(.001,now+n.t+n.d),osc.connect(gain),gain.connect(ctx.destination),osc.start(now+n.t),osc.stop(now+n.t+n.d+.04)})}catch{}}typeof window<"u"&&(window.BDS_PACK76={VET_SCENES_2,VET_PATIENTS_4,VET_TOOLS_4,renderVetClinicSceneSvg,renderVetPatientSvg,renderVetToolSvg,renderVetCareStageSvg,playVetClinicCue})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperDefs(uid){return`<defs>
+    <filter id="${uid}_paper" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.76" numOctaves="2" seed="77" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.20  0 0 0 0 0.17  0 0 0 0.04 0" in="n" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>`}const OBSERVATORY_SCENES_2=[{id:"scene_brass_telescope_dome",tr:"Pirin\xE7 Teleskop Kubbesi",en:"Brass Telescope Dome"},{id:"scene_velvet_star_meadow",tr:"Kadife Y\u0131ld\u0131z \xC7ay\u0131r\u0131",en:"Velvet Star Meadow"}],CONSTELLATIONS_4=[{id:"const_bear",tr:"B\xFCy\xFCk Ay\u0131",en:"Great Bear",storyTr:"D\xF6rt alt\u0131n y\u0131ld\u0131z birle\u015Fti; dost ay\u0131 g\xF6ky\xFCz\xFCnde bize el sall\u0131yor!",storyEn:"Four golden stars connect; the friendly bear waves from the sky!",accent:"#E6B64E",points:[{x:170,y:126},{x:245,y:94},{x:325,y:112},{x:392,y:80}]},{id:"const_whale",tr:"Mavi Balina",en:"Sky Whale",storyTr:"Y\u0131ld\u0131zl\u0131 Mavi Balina bulut denizinde huzurla y\xFCz\xFCyor!",storyEn:"The starry blue whale swims gently across the cloud sea!",accent:"#73AECF",points:[{x:158,y:144},{x:236,y:96},{x:328,y:102},{x:406,y:146}]},{id:"const_rocket",tr:"Y\u0131ld\u0131z Roketi",en:"Star Rocket",storyTr:"\xDC\xE7, iki, bir! Y\u0131ld\u0131z Roketi ay \u0131\u015F\u0131\u011F\u0131na do\u011Fru s\xFCz\xFCl\xFCyor!",storyEn:"Three, two, one! The Star Rocket glides toward the moonlight!",accent:"#E07A5F",points:[{x:200,y:162},{x:266,y:112},{x:332,y:74},{x:374,y:138}]},{id:"const_kite",tr:"U\xE7an U\xE7urtma",en:"Night Kite",storyTr:"I\u015F\u0131lt\u0131l\u0131 u\xE7urtma gece r\xFCzg\xE2r\u0131nda tatl\u0131 tatl\u0131 dans ediyor!",storyEn:"The glowing kite dances gently in the evening breeze!",accent:"#9A84C6",points:[{x:280,y:66},{x:356,y:114},{x:280,y:168},{x:204,y:114}]}],MOON_PHASES_4=[{id:"moon_crescent",tr:"Hilal Ay",en:"Crescent Moon",factTr:"\u0130ncecik g\xFCl\xFCmseyen bir ay dilimi!"},{id:"moon_half",tr:"Yar\u0131m Ay",en:"Half Moon",factTr:"G\xF6ky\xFCz\xFCnde tam yar\u0131s\u0131 ayd\u0131nlanan parlak ay!"},{id:"moon_full",tr:"Dolunay",en:"Full Moon",factTr:"Yusyuvarlak alt\u0131n bir fener gibi parlayan dolunay!"},{id:"moon_new",tr:"Yeni Ay",en:"New Moon",factTr:"Ay dinlenirken y\u0131ld\u0131zlar daha da parlak g\xF6r\xFCn\xFCr!"}];function renderObservatorySceneSvg(sceneId="scene_brass_telescope_dome",uid="obs77_sc"){const isMeadow=sceneId==="scene_velvet_star_meadow";return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="${sceneId}">
+    ${paperDefs(uid)}
+    <g filter="url(#${uid}_paper)">
+      <rect width="640" height="360" fill="${isMeadow?"#26294B":"#222444"}"/>
+      <!-- Soft nebula glow -->
+      <ellipse cx="320" cy="128" rx="220" ry="94" fill="#3D4178" opacity="0.45"/>
+      <!-- Twinkling background stars -->
+      <circle cx="88" cy="54" r="3" fill="#F8E39A"/><circle cx="152" cy="84" r="2.2" fill="#FFFDF9"/>
+      <circle cx="496" cy="64" r="3.4" fill="#F8E39A"/><circle cx="564" cy="112" r="2.5" fill="#FFFDF9"/>
+      <circle cx="118" cy="166" r="2.4" fill="#F8E39A"/><circle cx="448" cy="144" r="2.4" fill="#FFFDF9"/>
+      <!-- Rolling midnight hills -->
+      <path d="M0 282 Q160 232 330 278 T640 264 V360 H0 Z" fill="#323862" stroke="${INK}" stroke-width="3"/>
+      <path d="M0 306 Q200 268 410 308 T640 292 V360 H0 Z" fill="#2A3054" stroke="${INK}" stroke-width="3"/>
+      ${isMeadow?`<!-- Cozy blanket & lantern on meadow -->
+             <ellipse cx="320" cy="318" rx="140" ry="26" fill="#C86D4A" stroke="${INK}" stroke-width="3.2"/>
+             <ellipse cx="320" cy="318" rx="108" ry="15" fill="#F5E1C0" stroke="${INK}" stroke-width="2.2"/>
+             <rect x="466" y="254" width="32" height="44" rx="10" fill="#F6D472" stroke="${INK}" stroke-width="3"/>
+             <path d="M472 254 Q482 238 492 254" fill="none" stroke="${INK}" stroke-width="3"/>`:`<!-- Brass telescope silhouette on left -->
+             <rect x="64" y="230" width="96" height="24" rx="10" transform="rotate(-26 112 242)" fill="#D9A756" stroke="${INK}" stroke-width="3.2"/>
+             <rect x="144" y="210" width="22" height="32" rx="6" transform="rotate(-26 155 226)" fill="#F3D07E" stroke="${INK}" stroke-width="3"/>
+             <line x1="112" y1="256" x2="88" y2="334" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
+             <line x1="112" y1="256" x2="136" y2="334" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
+             <line x1="112" y1="256" x2="112" y2="334" stroke="#B88744" stroke-width="4" stroke-linecap="round"/>`}
+      <!-- Crescent moon perched at top right -->
+      <path d="M542 54 A28 28 0 1 0 568 94 A22 22 0 1 1 542 54 Z" fill="#F6D884" stroke="${INK}" stroke-width="2.8"/>
+    </g>
+  </svg>`}function renderConstellationCardSvg(constId="const_bear",uid="obs77_con"){const c=CONSTELLATIONS_4.find(item=>item.id===constId)||CONSTELLATIONS_4[0],scaled=c.points.map(p=>({x:Math.round((p.x-130)/310*140+30),y:Math.round((p.y-50)/140*100+50)})),poly=scaled.map(p=>`${p.x},${p.y}`).join(" "),stars=scaled.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="8" fill="#F8DD82" stroke="${INK}" stroke-width="2.4"/><circle cx="${p.x}" cy="${p.y}" r="3" fill="#FFFDF9"/>`).join("");return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="${c.tr}">
+    ${paperDefs(uid)}
+    <g filter="url(#${uid}_paper)">
+      <rect x="14" y="14" width="172" height="172" rx="34" fill="#282B52" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="100" cy="100" r="68" fill="${c.accent}" opacity="0.14"/>
+      <polyline points="${poly}" fill="none" stroke="${c.accent}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+      ${stars}
+    </g>
+  </svg>`}function renderMoonPhaseSvg(phaseId="moon_crescent",uid="obs77_moon"){const phase=MOON_PHASES_4.find(m=>m.id===phaseId)||MOON_PHASES_4[0];let moonArt="";return phase.id==="moon_crescent"?moonArt=`<path d="M108 46 A54 54 0 1 0 144 134 A42 42 0 1 1 108 46 Z" fill="#F6D884" stroke="${INK}" stroke-width="3.2"/>`:phase.id==="moon_half"?moonArt=`<circle cx="100" cy="100" r="52" fill="#3B3F6E" stroke="${INK}" stroke-width="3.2"/>
+               <path d="M100 48 A52 52 0 0 0 100 152 Z" fill="#F6D884" stroke="${INK}" stroke-width="3.2"/>`:phase.id==="moon_full"?moonArt=`<circle cx="100" cy="100" r="52" fill="#F6D884" stroke="${INK}" stroke-width="3.2"/>
+               <circle cx="82" cy="86" r="9" fill="#E6C265"/><circle cx="118" cy="112" r="12" fill="#E6C265"/>
+               <circle cx="112" cy="78" r="6" fill="#E6C265"/>`:moonArt=`<circle cx="100" cy="100" r="52" fill="#353963" stroke="#F6D884" stroke-width="3.2" stroke-dasharray="7 6"/>
+               <circle cx="62" cy="58" r="4" fill="#F8E39A"/><circle cx="144" cy="68" r="4.5" fill="#F8E39A"/>
+               <circle cx="136" cy="142" r="3.5" fill="#FFFDF9"/>`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="${phase.tr}">
+    ${paperDefs(uid)}
+    <g filter="url(#${uid}_paper)">
+      <circle cx="100" cy="100" r="82" fill="#25284B" stroke="${INK}" stroke-width="3.2"/>
+      ${moonArt}
+    </g>
+  </svg>`}function renderInteractiveSkyCanvasSvg(constId="const_bear",connectedCount=0,moonPhaseId="moon_crescent",uid="obs77_live"){const c=CONSTELLATIONS_4.find(item=>item.id===constId)||CONSTELLATIONS_4[0],base=renderObservatorySceneSvg("scene_brass_telescope_dome",`${uid}_bg`),activePts=c.points.slice(0,Math.max(0,Math.min(4,connectedCount))),lines=activePts.length>=2?`<polyline points="${activePts.map(p=>`${p.x},${p.y}`).join(" ")}" fill="none" stroke="${c.accent}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`:"",closedHalo=connectedCount>=4?`<polygon points="${c.points.map(p=>`${p.x},${p.y}`).join(" ")}" fill="${c.accent}" opacity="0.22" stroke="${c.accent}" stroke-width="3" stroke-dasharray="8 6"/>`:"",stars=c.points.map((p,idx)=>{const lit=idx<connectedCount;return`<g>
+        ${lit?`<circle cx="${p.x}" cy="${p.y}" r="18" fill="${c.accent}" opacity="0.28"/>`:""}
+        <circle cx="${p.x}" cy="${p.y}" r="${lit?11:8}" fill="${lit?"#F8DE7E":"#8C92BD"}" stroke="${INK}" stroke-width="2.6"/>
+        <circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#FFFDF9"/>
+      </g>`}).join(""),moonMini=renderMoonPhaseSvg(moonPhaseId,`${uid}_m`).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"");return base.replace("</svg>",`${closedHalo}${lines}${stars}
+     <g transform="translate(500, 20) scale(0.46)">${moonMini}</g>
+    </svg>`)}function playObservatoryCue(kind="star",stepIdx=0){try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx,now=ctx.currentTime,pentatonic=[523.25,587.33,659.25,783.99,880];(kind==="complete"?[{f:523.25,t:0,d:.24},{f:659.25,t:.14,d:.24},{f:783.99,t:.28,d:.28},{f:1046.5,t:.44,d:.45}]:kind==="moon"?[{f:392,t:0,d:.28},{f:493.88,t:.16,d:.32}]:[{f:pentatonic[stepIdx%pentatonic.length],t:0,d:.28}]).forEach(n=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.setValueAtTime(n.f,now+n.t),gain.gain.setValueAtTime(.001,now+n.t),gain.gain.exponentialRampToValueAtTime(.11,now+n.t+.03),gain.gain.exponentialRampToValueAtTime(.001,now+n.t+n.d),osc.connect(gain),gain.connect(ctx.destination),osc.start(now+n.t),osc.stop(now+n.t+n.d+.05)})}catch{}}typeof window<"u"&&(window.BDS_PACK77={OBSERVATORY_SCENES_2,CONSTELLATIONS_4,MOON_PHASES_4,renderObservatorySceneSvg,renderConstellationCardSvg,renderMoonPhaseSvg,renderInteractiveSkyCanvasSvg,playObservatoryCue})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperDefs(uid){return`<defs>
+    <filter id="${uid}_paper" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="78" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.20  0 0 0 0 0.17  0 0 0 0.045 0" in="n" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>`}const BALLOON_SCENES_2=[{id:"scene_pastel_cloud_harbor",tr:"Pastel Bulut Liman\u0131",en:"Pastel Cloud Harbor"},{id:"scene_sunset_balloon_sky",tr:"G\xFCn Bat\u0131m\u0131 Balon G\xF6ky\xFCz\xFC",en:"Sunset Balloon Sky"}],BALLOON_STYLES_4=[{id:"balloon_coral_stripe",tr:"Mercan \xC7izgili",en:"Coral Stripe",primary:"#E07A5F",secondary:"#F7E7CE"},{id:"balloon_mint_star",tr:"Nane Y\u0131ld\u0131zl\u0131",en:"Mint Star",primary:"#7AB08B",secondary:"#F6D884"},{id:"balloon_honey_sun",tr:"Bal G\xFCne\u015Fli",en:"Honey Sun",primary:"#E6B64E",secondary:"#F5DFC2"},{id:"balloon_lavender_cloud",tr:"Lavanta Bulutlu",en:"Lavender Cloud",primary:"#9882BE",secondary:"#EFE7F8"}],CLOUD_ISLANDS_4=[{id:"island_pipo_pine",tr:"Pipo\u2019nun \xC7am Tepesi",en:"Pipo\u2019s Pine Cloud",friendTr:"Kirpi Pipo",letterTr:"Sevgili Pipo, orman kadar kocaman sevgiler!",letterEn:"Dear Pipo, sending pine-forest hugs to you!",stampTitleTr:"\xC7am Kozala\u011F\u0131 Pulu",accent:"#558B65"},{id:"island_lulu_lantern",tr:"Lulu\u2019nun Fener Kulesi",en:"Lulu\u2019s Lantern Cloud",friendTr:"Bayku\u015F Lulu",letterTr:"Sevgili Lulu, bu ak\u015Fam masal\u0131n y\u0131ld\u0131z gibi parlas\u0131n!",letterEn:"Dear Lulu, may tonight\u2019s story shine like a star!",stampTitleTr:"Alt\u0131n Fener Pulu",accent:"#D98A4E"},{id:"island_toto_pond",tr:"Toto\u2019nun G\xF6let Adas\u0131",en:"Toto\u2019s Pond Cloud",friendTr:"Kaplumba\u011Fa Toto",letterTr:"Sevgili Toto, sakin ad\u0131mlarla harika bir g\xFCn olsun!",letterEn:"Dear Toto, wishing you a calm and sunny day!",stampTitleTr:"Nil\xFCfer \xC7i\xE7e\u011Fi Pulu",accent:"#5B8BB1"},{id:"island_bobo_rainbow",tr:"Umi\u2019nin G\xF6kku\u015Fa\u011F\u0131 \xC7ay\u0131r\u0131",en:"Umi\u2019s Rainbow Meadow",friendTr:"Ressam Umi",letterTr:"Sevgili Umi, t\xFCm renklerinle g\xFCl\xFCmsemeye devam et!",letterEn:"Dear Umi, keep painting the world with joy!",stampTitleTr:"G\xF6kku\u015Fa\u011F\u0131 Mektup Pulu",accent:"#C86D4A"}];function renderBalloonSceneSvg(sceneId="scene_pastel_cloud_harbor",uid="bal78_sc"){const isSunset=sceneId==="scene_sunset_balloon_sky",skyTop=isSunset?"#F3CFA6":"#CFE6F4",skyBot=isSunset?"#F9E6CD":"#EEF5F9";return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="${sceneId}">
+    ${paperDefs(uid)}
+    <g filter="url(#${uid}_paper)">
+      <rect width="640" height="360" fill="${skyTop}"/>
+      <rect y="180" width="640" height="180" fill="${skyBot}"/>
+      <!-- Warm sun -->
+      <circle cx="546" cy="76" r="34" fill="${isSunset?"#E89B5B":"#F6D884"}" stroke="${INK}" stroke-width="3"/>
+      <!-- Soft pastel rainbow arc -->
+      <path d="M96 250 A224 190 0 0 1 544 250" fill="none" stroke="#E07A5F" stroke-width="8" opacity="0.35"/>
+      <path d="M108 250 A212 178 0 0 1 532 250" fill="none" stroke="#E6B64E" stroke-width="8" opacity="0.38"/>
+      <path d="M120 250 A200 166 0 0 1 520 250" fill="none" stroke="#81B29A" stroke-width="8" opacity="0.38"/>
+      <!-- Fluffy cloud islands -->
+      <path d="M40 278 Q62 246 102 254 Q134 226 178 248 Q214 248 220 278 Z" fill="#FFFDF9" stroke="${INK}" stroke-width="3.2"/>
+      <path d="M394 282 Q420 242 468 250 Q506 218 554 246 Q594 248 604 282 Z" fill="#FFFDF9" stroke="${INK}" stroke-width="3.2"/>
+      <!-- Wooden cloud postbox on right cloud -->
+      <rect x="498" y="218" width="12" height="44" rx="4" fill="#B8875A" stroke="${INK}" stroke-width="2.6"/>
+      <rect x="478" y="192" width="52" height="32" rx="10" fill="#C86D4A" stroke="${INK}" stroke-width="3"/>
+      <line x1="488" y1="206" x2="518" y2="206" stroke="#FFFDF9" stroke-width="3.4" stroke-linecap="round"/>
+      <!-- Tiny distant cloud birds -->
+      <path d="M236 92 Q244 82 252 92 Q260 82 268 92" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M372 118 Q378 110 384 118 Q390 110 396 118" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Bottom rolling cloud deck -->
+      <path d="M0 322 Q90 292 180 318 T380 314 T580 318 L640 308 V360 H0 Z" fill="#FFFDF9" stroke="${INK}" stroke-width="3"/>
+    </g>
+  </svg>`}function renderBalloonStyleSvg(balloonId="balloon_coral_stripe",uid="bal78_b"){const b=BALLOON_STYLES_4.find(item=>item.id===balloonId)||BALLOON_STYLES_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="${b.tr}">
+    ${paperDefs(uid)}
+    <g filter="url(#${uid}_paper)">
+      <circle cx="100" cy="100" r="82" fill="#FFFDF9" stroke="${INK}" stroke-width="3.2"/>
+      <!-- Envelope ropes -->
+      <line x1="84" y1="128" x2="86" y2="148" stroke="${INK}" stroke-width="2.8"/>
+      <line x1="116" y1="128" x2="114" y2="148" stroke="${INK}" stroke-width="2.8"/>
+      <!-- Wicker basket -->
+      <rect x="80" y="146" width="40" height="24" rx="7" fill="#C99663" stroke="${INK}" stroke-width="3.2"/>
+      <line x1="80" y1="158" x2="120" y2="158" stroke="${INK}" stroke-width="2.2"/>
+      <!-- Balloon canopy -->
+      <path d="M100 32 C62 32 48 64 56 96 C62 114 78 126 84 132 H116 C122 126 138 114 144 96 C152 64 138 32 100 32 Z" fill="${b.primary}" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
+      <!-- Center decorative stripe -->
+      <path d="M100 32 C84 44 80 86 90 132 H110 C120 86 116 44 100 32 Z" fill="${b.secondary}" stroke="${INK}" stroke-width="2.6"/>
+      <circle cx="100" cy="78" r="10" fill="${b.primary}" stroke="${INK}" stroke-width="2.2"/>
+    </g>
+  </svg>`}function renderCloudStampSvg(islandId="island_pipo_pine",uid="bal78_st"){const isl=CLOUD_ISLANDS_4.find(item=>item.id===islandId)||CLOUD_ISLANDS_4[0];let icon="";return isl.id==="island_pipo_pine"?icon=`<polygon points="100,48 70,110 130,110" fill="#558B65" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="100,72 64,132 136,132" fill="#6AA579" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="92" y="132" width="16" height="20" rx="4" fill="#A87449" stroke="${INK}" stroke-width="2.8"/>`:isl.id==="island_lulu_lantern"?icon=`<rect x="74" y="70" width="52" height="68" rx="16" fill="#F6D884" stroke="${INK}" stroke-width="3.2"/>
+            <rect x="82" y="54" width="36" height="16" rx="6" fill="#D98A4E" stroke="${INK}" stroke-width="3"/>
+            <circle cx="100" cy="104" r="14" fill="#FFFDF9" stroke="${INK}" stroke-width="2.4"/>`:isl.id==="island_toto_pond"?icon=`<ellipse cx="100" cy="126" rx="48" ry="20" fill="#73AECF" stroke="${INK}" stroke-width="3"/>
+            <path d="M100 72 C84 94 78 112 100 120 C122 112 116 94 100 72 Z" fill="#F2B8A6" stroke="${INK}" stroke-width="2.8"/>
+            <path d="M72 96 C78 114 90 120 100 120 C90 104 82 96 72 96 Z" fill="#E89A88" stroke="${INK}" stroke-width="2.6"/>
+            <path d="M128 96 C122 114 110 120 100 120 C110 104 118 96 128 96 Z" fill="#E89A88" stroke="${INK}" stroke-width="2.6"/>`:icon=`<path d="M58 124 A42 42 0 0 1 142 124" fill="none" stroke="#E07A5F" stroke-width="9" stroke-linecap="round"/>
+            <path d="M70 124 A30 30 0 0 1 130 124" fill="none" stroke="#E6B64E" stroke-width="8" stroke-linecap="round"/>
+            <path d="M82 124 A18 18 0 0 1 118 124" fill="none" stroke="#81B29A" stroke-width="8" stroke-linecap="round"/>
+            <rect x="78" y="120" width="44" height="28" rx="6" fill="#FFFDF9" stroke="${INK}" stroke-width="2.8"/>
+            <polyline points="78,122 100,136 122,122" fill="none" stroke="${INK}" stroke-width="2.6"/>`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="${isl.stampTitleTr}">
+    ${paperDefs(uid)}
+    <g filter="url(#${uid}_paper)">
+      <rect x="20" y="20" width="160" height="160" rx="22" fill="#FFFDF9" stroke="${INK}" stroke-width="3.2" stroke-dasharray="10 6"/>
+      <rect x="32" y="32" width="136" height="136" rx="16" fill="${isl.accent}" opacity="0.14" stroke="${INK}" stroke-width="2.2"/>
+      ${icon}
+    </g>
+  </svg>`}function renderBalloonDeliveryStageSvg(balloonId="balloon_coral_stripe",delivered=!1,uid="bal78_live"){const base=renderBalloonSceneSvg("scene_pastel_cloud_harbor",`${uid}_bg`),balloonInner=renderBalloonStyleSvg(balloonId,`${uid}_bl`).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,""),bx=delivered?324:112,by=delivered?56:92,envelopeSpark=delivered?`<g transform="translate(476, 152)">
+         <rect x="0" y="0" width="50" height="32" rx="7" fill="#FFF7E2" stroke="${INK}" stroke-width="2.8"/>
+         <polyline points="2,4 25,20 48,4" fill="none" stroke="${INK}" stroke-width="2.6"/>
+         <circle cx="25" cy="18" r="5" fill="#E07A5F"/>
+       </g>`:"";return base.replace("</svg>",`<g transform="translate(${bx}, ${by}) scale(0.84)">${balloonInner}</g>
+     ${envelopeSpark}
+    </svg>`)}function playBalloonPostCue(kind="fly"){try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx,now=ctx.currentTime;(kind==="deliver"?[{f:587.33,t:0,d:.18},{f:739.99,t:.14,d:.18},{f:880,t:.28,d:.24},{f:1174.66,t:.44,d:.36}]:[{f:440,t:0,d:.2},{f:554.37,t:.14,d:.24}]).forEach(n=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle",osc.frequency.setValueAtTime(n.f,now+n.t),gain.gain.setValueAtTime(.001,now+n.t),gain.gain.exponentialRampToValueAtTime(.11,now+n.t+.03),gain.gain.exponentialRampToValueAtTime(.001,now+n.t+n.d),osc.connect(gain),gain.connect(ctx.destination),osc.start(now+n.t),osc.stop(now+n.t+n.d+.05)})}catch{}}typeof window<"u"&&(window.BDS_PACK78={BALLOON_SCENES_2,BALLOON_STYLES_4,CLOUD_ISLANDS_4,renderBalloonSceneSvg,renderBalloonStyleSvg,renderCloudStampSvg,renderBalloonDeliveryStageSvg,playBalloonPostCue})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperDefs(uid){return`<defs>
+    <filter id="${uid}_paper" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="79" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.20  0 0 0 0 0.17  0 0 0 0.045 0" in="n" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>`}const SHADOW_SCENES_2=[{id:"scene_amber_shadow_screen",tr:"Kehribar G\xF6lge Tiyatro Perdesi",en:"Amber Shadow Theater Screen"},{id:"scene_moonlight_tent_stage",tr:"Ay I\u015F\u0131\u011F\u0131 \xC7ad\u0131r G\xF6lge Sahnesi",en:"Moonlight Tent Shadow Stage"}],SHADOW_FIGURES_4=[{id:"fig_hopping_bunny",tr:"Z\u0131playan Tav\u015Fan",en:"Hopping Bunny",rhymeTr:"Uzun kulak p\u0131t\u0131 p\u0131t\u0131, perde \xFCst\xFCnde ne\u015Feli z\u0131play\u0131\u015F!",rhymeEn:"Long ears bounce softly across the glowing paper screen!",accent:"#D98A3C"},{id:"fig_flutter_butterfly",tr:"U\xE7an Kelebek",en:"Flutter Butterfly",rhymeTr:"\u0130ki kanat a\xE7\u0131l\u0131p kapan\u0131r, s\u0131cak \u0131\u015F\u0131kta sessizce dans eder!",rhymeEn:"Two gentle wings open and dance in the warm lantern glow!",accent:"#7C66A6"},{id:"fig_smiling_elephant",tr:"G\xFCl\xFCmseyen Fil",en:"Smiling Elephant",rhymeTr:"Minik fil hortumunu kald\u0131r\u0131r, dostlar\u0131na y\u0131ld\u0131zl\u0131 selam verir!",rhymeEn:"The little elephant lifts its trunk to wave hello in the light!",accent:"#5B84B1"},{id:"fig_gliding_swan",tr:"S\xFCz\xFClen Ku\u011Fu",en:"Gliding Swan",rhymeTr:"Zarif ku\u011Fu ay \u0131\u015F\u0131\u011F\u0131 g\xF6letinde huzurla s\xFCz\xFCl\xFCr!",rhymeEn:"The graceful swan glides calmly across the moonlit pond!",accent:"#558B65"}],LANTERN_FILTERS_4=[{id:"lamp_warm_amber",tr:"S\u0131cak Kehribar",en:"Warm Amber",screenFill:"#FAE4B4",glowFill:"#F4C973"},{id:"lamp_cool_moonlight",tr:"Ay I\u015F\u0131\u011F\u0131",en:"Moonlight",screenFill:"#DCEAF7",glowFill:"#A9CBE8"},{id:"lamp_peach_sunset",tr:"G\xFCn Bat\u0131m\u0131",en:"Peach Sunset",screenFill:"#F8D5C4",glowFill:"#EDA78A"},{id:"lamp_star_spark",tr:"Y\u0131ld\u0131z Par\u0131lt\u0131s\u0131",en:"Starlight Glow",screenFill:"#EFE7FA",glowFill:"#CBB8EA"}];function silhouettePath(figureId){return figureId==="fig_hopping_bunny"?`<g fill="${INK}">
+      <ellipse cx="86" cy="54" rx="10" ry="30" transform="rotate(-12 86 54)"/>
+      <ellipse cx="108" cy="52" rx="10" ry="30" transform="rotate(8 108 52)"/>
+      <circle cx="98" cy="96" r="24"/>
+      <ellipse cx="110" cy="136" rx="32" ry="24"/>
+      <circle cx="144" cy="136" r="11"/>
+      <circle cx="88" cy="92" r="3.5" fill="#FFF7E2"/>
+    </g>`:figureId==="fig_flutter_butterfly"?`<g fill="${INK}">
+      <ellipse cx="66" cy="86" rx="34" ry="26" transform="rotate(-22 66 86)"/>
+      <ellipse cx="134" cy="86" rx="34" ry="26" transform="rotate(22 134 86)"/>
+      <ellipse cx="74" cy="128" rx="24" ry="20" transform="rotate(18 74 128)"/>
+      <ellipse cx="126" cy="128" rx="24" ry="20" transform="rotate(-18 126 128)"/>
+      <rect x="94" y="68" width="12" height="76" rx="6"/>
+      <path d="M97 70 Q86 48 76 50" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M103 70 Q114 48 124 50" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="64" cy="86" r="7" fill="#FFF7E2" opacity="0.65"/>
+      <circle cx="136" cy="86" r="7" fill="#FFF7E2" opacity="0.65"/>
+    </g>`:figureId==="fig_smiling_elephant"?`<g fill="${INK}">
+      <ellipse cx="116" cy="116" rx="40" ry="32"/>
+      <circle cx="76" cy="96" r="26"/>
+      <ellipse cx="96" cy="94" rx="18" ry="24" fill="#52443C"/>
+      <path d="M54 96 C38 98 34 124 52 130" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/>
+      <rect x="86" y="138" width="14" height="24" rx="6"/>
+      <rect x="124" y="138" width="14" height="24" rx="6"/>
+      <circle cx="68" cy="90" r="3.5" fill="#FFF7E2"/>
+    </g>`:`<g fill="${INK}">
+    <ellipse cx="108" cy="130" rx="44" ry="24"/>
+    <path d="M74 124 C66 96 72 60 92 56 C106 54 108 66 98 72" fill="none" stroke="${INK}" stroke-width="14" stroke-linecap="round"/>
+    <polygon points="104,64 118,68 104,74"/>
+    <path d="M98 118 C114 96 142 96 150 116 Z"/>
+    <circle cx="94" cy="64" r="3" fill="#FFF7E2"/>
+  </g>`}function renderShadowSceneSvg(sceneId="scene_amber_shadow_screen",uid="shd79_sc"){const isMoon=sceneId==="scene_moonlight_tent_stage",curtain=isMoon?"#555A8A":"#B95E45",screen=isMoon?"#DCEAF7":"#FAE4B4",glow=isMoon?"#A9CBE8":"#F4C973";return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="${sceneId}">
+    ${paperDefs(uid)}
+    <g filter="url(#${uid}_paper)">
+      <rect width="640" height="360" fill="#2F2938"/>
+      <!-- Glowing paper theater screen -->
+      <rect x="76" y="34" width="488" height="270" rx="22" fill="${screen}" stroke="${INK}" stroke-width="4"/>
+      <circle cx="320" cy="168" r="118" fill="${glow}" opacity="0.55"/>
+      <!-- Wooden theater frame & scalloped top valance -->
+      <path d="M0 0 H640 V54 Q580 74 520 54 T400 54 T280 54 T160 54 T40 54 L0 54 Z" fill="${curtain}" stroke="${INK}" stroke-width="3.2"/>
+      <!-- Left & right theater curtains -->
+      <path d="M0 54 H92 C82 140 84 220 74 304 H0 Z" fill="${curtain}" stroke="${INK}" stroke-width="3.2"/>
+      <path d="M640 54 H548 C558 140 556 220 566 304 H640 Z" fill="${curtain}" stroke="${INK}" stroke-width="3.2"/>
+      <!-- Wooden stage apron & little brass lantern -->
+      <rect x="0" y="302" width="640" height="58" fill="#8C6244" stroke="${INK}" stroke-width="3.4"/>
+      <rect x="294" y="274" width="52" height="36" rx="12" fill="#E6B64E" stroke="${INK}" stroke-width="3"/>
+      <circle cx="320" cy="292" r="9" fill="#FFFDF9"/>
+    </g>
+  </svg>`}function renderShadowFigureSvg(figureId="fig_hopping_bunny",uid="shd79_fig"){const fig=SHADOW_FIGURES_4.find(f=>f.id===figureId)||SHADOW_FIGURES_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="${fig.tr}">
+    ${paperDefs(uid)}
+    <g filter="url(#${uid}_paper)">
+      <circle cx="100" cy="100" r="82" fill="#FAE4B4" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="100" cy="100" r="64" fill="${fig.accent}" opacity="0.22"/>
+      ${silhouettePath(fig.id)}
+    </g>
+  </svg>`}function renderLanternFilterSvg(filterId="lamp_warm_amber",uid="shd79_lamp"){const flt=LANTERN_FILTERS_4.find(l=>l.id===filterId)||LANTERN_FILTERS_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="${flt.tr}">
+    ${paperDefs(uid)}
+    <g filter="url(#${uid}_paper)">
+      <rect x="16" y="16" width="168" height="168" rx="34" fill="#FFFDF9" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="100" cy="102" r="58" fill="${flt.screenFill}" stroke="${INK}" stroke-width="2.6"/>
+      <rect x="74" y="68" width="52" height="68" rx="16" fill="${flt.glowFill}" stroke="${INK}" stroke-width="3.2"/>
+      <rect x="82" y="52" width="36" height="16" rx="6" fill="#B8875A" stroke="${INK}" stroke-width="2.8"/>
+      <circle cx="100" cy="102" r="14" fill="#FFFDF9" opacity="0.85"/>
+    </g>
+  </svg>`}function renderLiveShadowStageSvg(figureId="fig_hopping_bunny",filterId="lamp_warm_amber",distanceMode="near",uid="shd79_live"){const flt=LANTERN_FILTERS_4.find(l=>l.id===filterId)||LANTERN_FILTERS_4[0],scale=distanceMode==="near"?1.18:.72,tx=Math.round(320-100*scale),ty=Math.round(166-100*scale);return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="${figureId}">
+    ${paperDefs(uid)}
+    <g filter="url(#${uid}_paper)">
+      <rect width="640" height="360" fill="#2F2938"/>
+      <rect x="76" y="34" width="488" height="270" rx="22" fill="${flt.screenFill}" stroke="${INK}" stroke-width="4"/>
+      <circle cx="320" cy="168" r="${distanceMode==="near"?136:92}" fill="${flt.glowFill}" opacity="0.62"/>
+      <g transform="translate(${tx}, ${ty}) scale(${scale})" opacity="0.92">${silhouettePath(figureId)}</g>
+      <path d="M0 0 H640 V54 Q580 74 520 54 T400 54 T280 54 T160 54 T40 54 L0 54 Z" fill="#B95E45" stroke="${INK}" stroke-width="3.2"/>
+      <path d="M0 54 H92 C82 140 84 220 74 304 H0 Z" fill="#B95E45" stroke="${INK}" stroke-width="3.2"/>
+      <path d="M640 54 H548 C558 140 556 220 566 304 H640 Z" fill="#B95E45" stroke="${INK}" stroke-width="3.2"/>
+      <rect x="0" y="302" width="640" height="58" fill="#8C6244" stroke="${INK}" stroke-width="3.4"/>
+      <rect x="294" y="274" width="52" height="36" rx="12" fill="${flt.glowFill}" stroke="${INK}" stroke-width="3"/>
+      <circle cx="320" cy="292" r="9" fill="#FFFDF9"/>
+    </g>
+  </svg>`}function playShadowTheaterCue(kind="play"){try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx,now=ctx.currentTime;(kind==="play"?[{f:440,t:0,d:.22},{f:523.25,t:.14,d:.22},{f:659.25,t:.28,d:.3}]:[{f:392,t:0,d:.18},{f:523.25,t:.12,d:.22}]).forEach(n=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.setValueAtTime(n.f,now+n.t),gain.gain.setValueAtTime(.001,now+n.t),gain.gain.exponentialRampToValueAtTime(.11,now+n.t+.025),gain.gain.exponentialRampToValueAtTime(.001,now+n.t+n.d),osc.connect(gain),gain.connect(ctx.destination),osc.start(now+n.t),osc.stop(now+n.t+n.d+.04)})}catch{}}typeof window<"u"&&(window.BDS_PACK79={SHADOW_SCENES_2,SHADOW_FIGURES_4,LANTERN_FILTERS_4,renderShadowSceneSvg,renderShadowFigureSvg,renderLanternFilterSvg,renderLiveShadowStageSvg,playShadowTheaterCue})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperDefs(uid){return`<defs>
+    <filter id="${uid}_paper" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="80" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.20  0 0 0 0 0.17  0 0 0 0.045 0" in="n" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>`}const SUB_SCENES_2=[{id:"scene_coral_porthole_sub",tr:"Sar\u0131 Denizalt\u0131 Mercan Bah\xE7esi",en:"Yellow Submarine Coral Garden"},{id:"scene_glowing_deep_lagoon",tr:"I\u015F\u0131lt\u0131l\u0131 Derin Lag\xFCn",en:"Glowing Deep Lagoon"}],OCEAN_WONDERS_4=[{id:"sea_glowing_jelly",tr:"I\u015F\u0131lt\u0131l\u0131 Denizanas\u0131",en:"Glowing Jellyfish",depthId:"depth_twilight_glow",factTr:"I\u015F\u0131lt\u0131l\u0131 denizanas\u0131 derin sularda yumu\u015Fak bir fener gibi parlar!",factEn:"The glowing jellyfish floats like a soft lantern in the deep sea!",accent:"#9B82C4"},{id:"sea_smiling_seahorse",tr:"G\xFCl\xFCmseyen Denizat\u0131",en:"Smiling Seahorse",depthId:"depth_coral_garden",factTr:"Minik denizat\u0131 k\u0131vr\u0131k kuyru\u011Fuyla mercan dallar\u0131na nazik\xE7e tutunur!",factEn:"The tiny seahorse curls its tail gently around coral branches!",accent:"#E08B5A"},{id:"sea_pearl_clam",tr:"\u0130ncili \u0130stiridye",en:"Pearl Clam",depthId:"depth_coral_garden",factTr:"\u0130stiridye kabu\u011Funun i\xE7inde ay \u0131\u015F\u0131\u011F\u0131 gibi parlak bir inci saklar!",factEn:"Inside the seashell rests a shiny pearl glowing like moonlight!",accent:"#D9A756"},{id:"sea_gentle_turtle",tr:"Dost Deniz Kaplumba\u011Fas\u0131",en:"Gentle Sea Turtle",depthId:"depth_sunny_surface",factTr:"Deniz kaplumba\u011Fas\u0131 g\xFCne\u015Fli dalgalarda sakin sakin y\xFCzer!",factEn:"The friendly sea turtle swims calmly through sunny ocean waves!",accent:"#558B65"}],SUB_DEPTHS_4=[{id:"depth_sunny_surface",tr:"G\xFCne\u015Fli Y\xFCzey",en:"Sunny Surface",waterTop:"#8BC4DC",waterBot:"#68AAC8"},{id:"depth_coral_garden",tr:"Mercan Bah\xE7esi",en:"Coral Garden",waterTop:"#5E9EBD",waterBot:"#467FA0"},{id:"depth_twilight_glow",tr:"I\u015F\u0131lt\u0131l\u0131 Derinlik",en:"Glowing Deep",waterTop:"#3B5F88",waterBot:"#294266"},{id:"depth_museum_log",tr:"Mercan M\xFCzesi",en:"Coral Museum",waterTop:"#6BA7BE",waterBot:"#4D869E"}];function renderSubmarineSceneSvg(sceneId="scene_coral_porthole_sub",uid="sub80_sc"){const isDeep=sceneId==="scene_glowing_deep_lagoon",top=isDeep?"#3B5F88":"#7DBBD6",bot=isDeep?"#284163":"#5394B5";return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="${sceneId}">
+    ${paperDefs(uid)}
+    <g filter="url(#${uid}_paper)">
+      <rect width="640" height="360" fill="${top}"/>
+      <rect y="180" width="640" height="180" fill="${bot}"/>
+      <!-- Soft bubbles -->
+      <circle cx="118" cy="96" r="10" fill="#FFFDF9" opacity="0.45" stroke="${INK}" stroke-width="2"/>
+      <circle cx="140" cy="70" r="6" fill="#FFFDF9" opacity="0.55" stroke="${INK}" stroke-width="1.8"/>
+      <circle cx="516" cy="88" r="11" fill="#FFFDF9" opacity="0.45" stroke="${INK}" stroke-width="2"/>
+      <!-- Sandy sea floor & gentle corals -->
+      <path d="M0 296 Q170 264 340 296 T640 282 V360 H0 Z" fill="#E8CFA7" stroke="${INK}" stroke-width="3.2"/>
+      <path d="M72 296 C64 258 46 244 54 226 C66 234 74 252 78 272 C84 246 98 232 108 242 C100 260 92 276 92 296 Z" fill="#E07A5F" stroke="${INK}" stroke-width="2.8"/>
+      <path d="M530 294 C520 256 508 236 520 222 C532 234 538 254 540 272 C550 244 568 234 574 246 C564 264 556 278 556 294 Z" fill="#7AB08B" stroke="${INK}" stroke-width="2.8"/>
+      <!-- Cute yellow wooden-porthole submarine -->
+      <rect x="260" y="102" width="44" height="36" rx="12" fill="#E6B64E" stroke="${INK}" stroke-width="3.2"/>
+      <path d="M282 102 V80 H304" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="290" cy="176" rx="116" ry="54" fill="#F2C864" stroke="${INK}" stroke-width="3.6"/>
+      <circle cx="250" cy="176" r="22" fill="#CFE7F5" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="316" cy="176" r="22" fill="#CFE7F5" stroke="${INK}" stroke-width="3.2"/>
+      <rect x="156" y="160" width="20" height="32" rx="8" fill="#C86D4A" stroke="${INK}" stroke-width="3"/>
+      <!-- Warm headlamp cone -->
+      <polygon points="404,168 560,118 560,234" fill="#FCE7A2" opacity="${isDeep?"0.45":"0.28"}"/>
+    </g>
+  </svg>`}function renderOceanWonderSvg(wonderId="sea_glowing_jelly",uid="sub80_w"){const w=OCEAN_WONDERS_4.find(item=>item.id===wonderId)||OCEAN_WONDERS_4[0];let body="";return w.id==="sea_glowing_jelly"?body=`
+      <path d="M58 104 A42 40 0 0 1 142 104 Z" fill="#C5B0E6" stroke="${INK}" stroke-width="3.4"/>
+      <path d="M72 104 Q66 132 74 156" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M92 104 Q98 134 90 162" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M110 104 Q104 134 112 162" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M128 104 Q134 130 126 156" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="86" cy="86" r="4" fill="${INK}"/><circle cx="114" cy="86" r="4" fill="${INK}"/>
+      <path d="M94 94 Q100 100 106 94" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>
+    `:w.id==="sea_smiling_seahorse"?body=`
+      <path d="M108 54 C84 54 74 74 84 96 C92 114 114 122 108 146 C104 162 84 164 82 150 C80 140 92 138 94 146" fill="none" stroke="${INK}" stroke-width="18" stroke-linecap="round"/>
+      <path d="M108 54 C84 54 74 74 84 96 C92 114 114 122 108 146 C104 162 84 164 82 150 C80 140 92 138 94 146" fill="none" stroke="#E89C68" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="102" cy="72" r="18" fill="#E89C68" stroke="${INK}" stroke-width="3.2"/>
+      <rect x="114" y="70" width="22" height="10" rx="5" fill="#E89C68" stroke="${INK}" stroke-width="2.8"/>
+      <circle cx="104" cy="68" r="3.5" fill="${INK}"/>
+    `:w.id==="sea_pearl_clam"?body=`
+      <path d="M46 116 C54 68 146 68 154 116 Z" fill="#F2C8B6" stroke="${INK}" stroke-width="3.4"/>
+      <path d="M46 116 C56 152 144 152 154 116 Z" fill="#E6B29E" stroke="${INK}" stroke-width="3.4"/>
+      <circle cx="100" cy="112" r="20" fill="#FFFDF9" stroke="${INK}" stroke-width="3"/>
+      <circle cx="94" cy="106" r="5" fill="#F6D884" opacity="0.7"/>
+    `:body=`
+      <ellipse cx="100" cy="112" rx="44" ry="30" fill="#6DA67B" stroke="${INK}" stroke-width="3.4"/>
+      <circle cx="150" cy="104" r="18" fill="#8CC299" stroke="${INK}" stroke-width="3.2"/>
+      <ellipse cx="74" cy="138" rx="18" ry="10" transform="rotate(24 74 138)" fill="#8CC299" stroke="${INK}" stroke-width="3"/>
+      <ellipse cx="126" cy="138" rx="18" ry="10" transform="rotate(-24 126 138)" fill="#8CC299" stroke="${INK}" stroke-width="3"/>
+      <circle cx="156" cy="100" r="3.5" fill="${INK}"/>
+      <path d="M152 110 Q158 114 162 108" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>
+    `,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="${w.tr}">
+    ${paperDefs(uid)}
+    <g filter="url(#${uid}_paper)">
+      <circle cx="100" cy="100" r="82" fill="#E3F2F8" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="100" cy="100" r="68" fill="${w.accent}" opacity="0.14"/>
+      ${body}
+    </g>
+  </svg>`}function renderDepthBadgeSvg(depthId="depth_sunny_surface",uid="sub80_d"){const d=SUB_DEPTHS_4.find(item=>item.id===depthId)||SUB_DEPTHS_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="${d.tr}">
+    ${paperDefs(uid)}
+    <g filter="url(#${uid}_paper)">
+      <rect x="16" y="16" width="168" height="168" rx="34" fill="${d.waterTop}" stroke="${INK}" stroke-width="3.2"/>
+      <path d="M16 108 Q60 92 100 108 T184 108 V150 A34 34 0 0 1 150 184 H50 A34 34 0 0 1 16 150 Z" fill="${d.waterBot}" stroke="${INK}" stroke-width="2.6"/>
+      <circle cx="100" cy="96" r="36" fill="#F2C864" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="100" cy="96" r="22" fill="#CFE7F5" stroke="${INK}" stroke-width="2.8"/>
+    </g>
+  </svg>`}function renderLiveSubmarinePortholeSvg(depthId="depth_coral_garden",lampOn=!0,wonderId="sea_smiling_seahorse",uid="sub80_live"){const d=SUB_DEPTHS_4.find(item=>item.id===depthId)||SUB_DEPTHS_4[1],wonderInner=renderOceanWonderSvg(wonderId,`${uid}_w`).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"");return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="${d.tr}">
+    ${paperDefs(uid)}
+    <g filter="url(#${uid}_paper)">
+      <rect width="640" height="360" fill="${d.waterTop}"/>
+      <rect y="180" width="640" height="180" fill="${d.waterBot}"/>
+      <path d="M0 302 Q180 272 340 302 T640 288 V360 H0 Z" fill="#E6CEA7" stroke="${INK}" stroke-width="3"/>
+      <!-- Yellow submarine left side -->
+      <ellipse cx="186" cy="184" rx="108" ry="52" fill="#F2C864" stroke="${INK}" stroke-width="3.6"/>
+      <rect x="164" y="106" width="42" height="34" rx="10" fill="#E6B64E" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="162" cy="184" r="20" fill="#CFE7F5" stroke="${INK}" stroke-width="3"/>
+      <circle cx="222" cy="184" r="20" fill="#CFE7F5" stroke="${INK}" stroke-width="3"/>
+      ${lampOn?'<polygon points="292,172 574,84 574,274" fill="#FCE7A2" opacity="0.34"/>':""}
+      <g transform="translate(384, 88) scale(0.92)" opacity="${lampOn?"1":"0.42"}">${wonderInner}</g>
+    </g>
+  </svg>`}function playSubmarineCue(kind="bubble"){try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx,now=ctx.currentTime;(kind==="discover"?[{f:493.88,t:0,d:.18},{f:659.25,t:.14,d:.2},{f:880,t:.28,d:.3}]:[{f:349.23,t:0,d:.14},{f:523.25,t:.11,d:.18}]).forEach(n=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.setValueAtTime(n.f,now+n.t),gain.gain.setValueAtTime(.001,now+n.t),gain.gain.exponentialRampToValueAtTime(.11,now+n.t+.025),gain.gain.exponentialRampToValueAtTime(.001,now+n.t+n.d),osc.connect(gain),gain.connect(ctx.destination),osc.start(now+n.t),osc.stop(now+n.t+n.d+.04)})}catch{}}typeof window<"u"&&(window.BDS_PACK80={SUB_SCENES_2,OCEAN_WONDERS_4,SUB_DEPTHS_4,renderSubmarineSceneSvg,renderOceanWonderSvg,renderDepthBadgeSvg,renderLiveSubmarinePortholeSvg,playSubmarineCue})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperDefs(uid){return`<defs>
+    <filter id="${uid}_paper" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="81" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.20  0 0 0 0 0.17  0 0 0 0.045 0" in="n" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>`}const FESTIVAL_SCENES_2=[{id:"scene_golden_thousand_pavilion",tr:"1.000+ Alt\u0131n Festival K\xF6\u015Fk\xFC",en:"1000+ Golden Festival Pavilion"},{id:"scene_adventure_wheel_square",tr:"S\xFCrpriz Macera \xC7ark\u0131 Meydan\u0131",en:"Surprise Adventure Wheel Square"}],GOLDEN_BADGES_4=[{id:"gold_badge_1000_art",tr:"1.000+ Sanat \xC7izimi",en:"1000+ Artworks",accent:"#D9A234"},{id:"gold_badge_31_rooms",tr:"31 Canl\u0131 Ke\u015Fif Odas\u0131",en:"31 Live Rooms",accent:"#C86D4A"},{id:"gold_badge_story_heart",tr:"Masal & \u015Eefkat Kalbi",en:"Story & Kindness",accent:"#558B65"},{id:"gold_badge_family_stars",tr:"Aile Y\u0131ld\u0131z Kavanozu",en:"Family Star Jar",accent:"#7C66A6"}],WHEEL_SLICES_4=[{id:"slice_art_stories",tr:"Sanat & Masal",en:"Art & Stories",color:"#E07A5F"},{id:"slice_nature_ocean",tr:"Do\u011Fa & Denizalt\u0131",en:"Nature & Ocean",color:"#5E9EBD"},{id:"slice_care_sky",tr:"\u015Eefkat & G\xF6ky\xFCz\xFC",en:"Care & Sky",color:"#7AB08B"},{id:"slice_kitchen_play",tr:"Mutfak & G\xF6lge",en:"Kitchen & Shadow",color:"#E6B64E"}],ADVENTURE_DESTINATIONS=[{viewId:"vetclinic",titleTr:"Minik Veteriner Klini\u011Fi",subtitleTr:"Bir hayvan dostunu iyile\u015Ftir!",accent:"#C86D4A"},{viewId:"observatory",titleTr:"Y\u0131ld\u0131z G\xF6zlemevi",subtitleTr:"4 y\u0131ld\u0131z\u0131 birle\u015Ftirip g\xF6ky\xFCz\xFCn\xFC ayd\u0131nlat!",accent:"#5B7FC7"},{viewId:"balloonpost",titleTr:"Balon & Bulut Postanesi",subtitleTr:"Bir bulut adas\u0131na sevgi mektubu u\xE7ur!",accent:"#7C66A6"},{viewId:"shadowtheater",titleTr:"G\xF6lge Tiyatrosu",subtitleTr:"Feneri a\xE7 ve g\xF6lge tekerlemesi oyna!",accent:"#D98A3C"},{viewId:"submarine",titleTr:"Minik Denizalt\u0131",subtitleTr:"Mercan bah\xE7esinde yeni bir deniz dostu bul!",accent:"#4B8EA8"},{viewId:"storybuilder",titleTr:"Kendi Masal\u0131n\u0131 Kur",subtitleTr:"3 se\xE7imle yepyeni bir masal yaz!",accent:"#558B65"},{viewId:"kitchen",titleTr:"Masal Mutfa\u011F\u0131 & Piknik",subtitleTr:"Meyveli bir tarif kar\u0131\u015Ft\u0131r\u0131p piknik sepeti haz\u0131rla!",accent:"#C86D4A"},{viewId:"paint",titleTr:"Canl\u0131 Boyama At\xF6lyesi",subtitleTr:"Renkli f\u0131r\xE7alarla yeni bir eser boya!",accent:"#D99B38"}];function renderFestivalSceneSvg(sceneId="scene_golden_thousand_pavilion",uid="fest81_sc"){const isSquare=sceneId==="scene_adventure_wheel_square";return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="${sceneId}">
+    ${paperDefs(uid)}
+    <g filter="url(#${uid}_paper)">
+      <rect width="640" height="360" fill="${isSquare?"#F8EFE0":"#FAF3E4"}"/>
+      <!-- Festive bunting garland -->
+      <path d="M0 44 Q160 98 320 56 T640 44" fill="none" stroke="${INK}" stroke-width="3"/>
+      <polygon points="84,64 114,68 98,96" fill="#E07A5F" stroke="${INK}" stroke-width="2.4"/>
+      <polygon points="184,74 214,72 200,102" fill="#E6B64E" stroke="${INK}" stroke-width="2.4"/>
+      <polygon points="296,60 326,56 312,88" fill="#81B29A" stroke="${INK}" stroke-width="2.4"/>
+      <polygon points="414,68 444,72 428,100" fill="#73AECF" stroke="${INK}" stroke-width="2.4"/>
+      <polygon points="524,62 554,56 540,86" fill="#9A84C6" stroke="${INK}" stroke-width="2.4"/>
+      <!-- Warm meadow ground -->
+      <path d="M0 278 Q180 248 360 278 T640 264 V360 H0 Z" fill="#A9CB9E" stroke="${INK}" stroke-width="3.2"/>
+      <!-- Golden pavilion arch -->
+      <path d="M180 276 V154 C180 96 460 96 460 154 V276 Z" fill="#FFFDF9" stroke="${INK}" stroke-width="3.6"/>
+      <path d="M164 156 L320 82 L476 156 Z" fill="#E6B64E" stroke="${INK}" stroke-width="3.6" stroke-linejoin="round"/>
+      <!-- Big 1000+ golden sun seal -->
+      <circle cx="320" cy="204" r="48" fill="#F6D884" stroke="${INK}" stroke-width="3.4"/>
+      <text x="320" y="214" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="24" fill="${INK}">1000+</text>
+    </g>
+  </svg>`}function renderGoldenBadgeSvg(badgeId="gold_badge_1000_art",uid="fest81_b"){const b=GOLDEN_BADGES_4.find(item=>item.id===badgeId)||GOLDEN_BADGES_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="${b.tr}">
+    ${paperDefs(uid)}
+    <g filter="url(#${uid}_paper)">
+      <path d="M74 134 L62 182 L100 166 L138 182 L126 134 Z" fill="${b.accent}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <circle cx="100" cy="92" r="62" fill="#F6D884" stroke="${INK}" stroke-width="3.4"/>
+      <circle cx="100" cy="92" r="48" fill="#FFFDF9" stroke="${INK}" stroke-width="2.6"/>
+      <polygon points="100,56 109,80 135,80 114,95 122,120 100,105 78,120 86,95 65,80 91,80" fill="${b.accent}" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+    </g>
+  </svg>`}function renderWheelSliceSvg(sliceId="slice_art_stories",uid="fest81_sl"){const sl=WHEEL_SLICES_4.find(item=>item.id===sliceId)||WHEEL_SLICES_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="${sl.tr}">
+    ${paperDefs(uid)}
+    <g filter="url(#${uid}_paper)">
+      <rect x="18" y="18" width="164" height="164" rx="34" fill="#FFFDF9" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="100" cy="100" r="58" fill="${sl.color}" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="100" cy="100" r="20" fill="#FFFDF9" stroke="${INK}" stroke-width="2.8"/>
+    </g>
+  </svg>`}function renderAdventureWheelSvg(rotationDeg=0,uid="fest81_wheel"){return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="S\xFCrpriz Macera \xC7ark\u0131">
+    ${paperDefs(uid)}
+    <g filter="url(#${uid}_paper)">
+      <!-- Stand -->
+      <path d="M126 276 L160 220 L194 276 Z" fill="#C99663" stroke="${INK}" stroke-width="3.2"/>
+      <rect x="100" y="274" width="120" height="22" rx="10" fill="#B8875A" stroke="${INK}" stroke-width="3.2"/>
+      <!-- Rotating 8-slice wheel -->
+      <g transform="rotate(${rotationDeg} 160 154)">
+        <circle cx="160" cy="154" r="112" fill="#FFFDF9" stroke="${INK}" stroke-width="4"/>
+        <path d="M160 154 L160 42 A112 112 0 0 1 239 75 Z" fill="#E07A5F" stroke="${INK}" stroke-width="2.4"/>
+        <path d="M160 154 L239 75 A112 112 0 0 1 272 154 Z" fill="#73AECF" stroke="${INK}" stroke-width="2.4"/>
+        <path d="M160 154 L272 154 A112 112 0 0 1 239 233 Z" fill="#9A84C6" stroke="${INK}" stroke-width="2.4"/>
+        <path d="M160 154 L239 233 A112 112 0 0 1 160 266 Z" fill="#E6B64E" stroke="${INK}" stroke-width="2.4"/>
+        <path d="M160 154 L160 266 A112 112 0 0 1 81 233 Z" fill="#5E9EBD" stroke="${INK}" stroke-width="2.4"/>
+        <path d="M160 154 L81 233 A112 112 0 0 1 48 154 Z" fill="#81B29A" stroke="${INK}" stroke-width="2.4"/>
+        <path d="M160 154 L48 154 A112 112 0 0 1 81 75 Z" fill="#D98A4E" stroke="${INK}" stroke-width="2.4"/>
+        <path d="M160 154 L81 75 A112 112 0 0 1 160 42 Z" fill="#F2C864" stroke="${INK}" stroke-width="2.4"/>
+        <circle cx="160" cy="154" r="24" fill="#FFFDF9" stroke="${INK}" stroke-width="3.6"/>
+        <circle cx="160" cy="154" r="9" fill="#C86D4A"/>
+      </g>
+      <!-- Top pointer -->
+      <polygon points="160,54 146,24 174,24" fill="#C86D4A" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+  </svg>`}function buildGoldenMilestonePosterSvg({childName="Minik K\xE2\u015Fif",familyStarTotal=12,totalDiscoveries=8,wheelSpins=1}){const safeName=String(childName||"Minik K\xE2\u015Fif").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="1200" height="850">
+    ${paperDefs("poster81")}
+    <g filter="url(#poster81_paper)">
+      <rect width="1200" height="850" fill="#FAF3E4"/>
+      <rect x="34" y="34" width="1132" height="782" rx="36" fill="#FFFDF9" stroke="${INK}" stroke-width="5"/>
+      <rect x="54" y="54" width="1092" height="742" rx="26" fill="none" stroke="#D9A234" stroke-width="3.5" stroke-dasharray="14 10"/>
+      <circle cx="600" cy="186" r="88" fill="#F6D884" stroke="${INK}" stroke-width="4.5"/>
+      <text x="600" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="40" fill="${INK}">1.021</text>
+      <text x="600" y="232" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="${INK}">ART BIBLE SVG</text>
+      <text x="600" y="340" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="48" fill="${INK}">1.000+ Masal Sanat\u0131 Alt\u0131n K\xE2\u015Fif Posteri</text>
+      <text x="600" y="424" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="60" fill="#C86D4A">${safeName}</text>
+      <text x="600" y="492" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="26" fill="#6B5B51">Boya \xB7 Duy \xB7 S\xF6yle \xB7 81 Paket ve 31 Canl\u0131 Ke\u015Fif Odas\u0131 Yolculu\u011Fu</text>
+      <rect x="170" y="554" width="860" height="122" rx="26" fill="#FAF3E4" stroke="${INK}" stroke-width="3.5"/>
+      <text x="320" y="610" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="34" fill="${INK}">${familyStarTotal} \u2605</text>
+      <text x="320" y="646" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="19" fill="#6B5B51">Aile Y\u0131ld\u0131z\u0131</text>
+      <text x="600" y="610" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="34" fill="${INK}">${totalDiscoveries}</text>
+      <text x="600" y="646" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="19" fill="#6B5B51">Ke\u015Fif &amp; \u015Eefkat G\xF6revi</text>
+      <text x="880" y="610" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="34" fill="${INK}">${wheelSpins}</text>
+      <text x="880" y="646" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="19" fill="#6B5B51">S\xFCrpriz Macera</text>
+      <text x="600" y="746" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="22" fill="#558B65">Merakla boya, sevgiyle dinle, \xF6zg\xFCrce ke\u015Ffet!</text>
+    </g>
+  </svg>`}function playGoldenFestivalCue(kind="spin"){try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx,now=ctx.currentTime;(kind==="poster"?[{f:523.25,t:0,d:.18},{f:659.25,t:.13,d:.18},{f:783.99,t:.26,d:.22},{f:1046.5,t:.4,d:.4}]:[{f:440,t:0,d:.12},{f:523.25,t:.1,d:.12},{f:659.25,t:.2,d:.14},{f:783.99,t:.3,d:.22}]).forEach(n=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle",osc.frequency.setValueAtTime(n.f,now+n.t),gain.gain.setValueAtTime(.001,now+n.t),gain.gain.exponentialRampToValueAtTime(.11,now+n.t+.025),gain.gain.exponentialRampToValueAtTime(.001,now+n.t+n.d),osc.connect(gain),gain.connect(ctx.destination),osc.start(now+n.t),osc.stop(now+n.t+n.d+.04)})}catch{}}typeof window<"u"&&(window.BDS_PACK81={FESTIVAL_SCENES_2,GOLDEN_BADGES_4,WHEEL_SLICES_4,ADVENTURE_DESTINATIONS,renderFestivalSceneSvg,renderGoldenBadgeSvg,renderWheelSliceSvg,renderAdventureWheelSvg,buildGoldenMilestonePosterSvg,playGoldenFestivalCue})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}const FIRE_STATION_SCENES_2=[{id:"sunny_station",titleTr:"G\xFCne\u015Fli Minik \u0130tfaiye \u0130stasyonu",titleEn:"Sunny Little Fire Station",subtitleTr:"Parlak k\u0131rm\u0131z\u0131 itfaiye arac\u0131 ve dost\xE7a yard\u0131m zili haz\u0131r!"},{id:"meadow_rescue",titleTr:"\xC7ay\u0131r Dostluk Kurtarma Alan\u0131",titleEn:"Meadow Friendship Rescue Spot",subtitleTr:"Kedi, \xF6rdek ve \xE7i\xE7ekler dost yard\u0131m ekibini bekliyor."}],RESCUE_MISSIONS_4=[{id:"kitten_tree",titleTr:"A\u011Fa\xE7taki Minik Kedi",titleEn:"Little Kitten in the Tree",requiredTool:"ladder",hintTr:"Y\xFCksek dala uzanmak i\xE7in Uzayan Merdiven harika olur!",hintEn:"The Extendable Ladder helps reach the high branch!",successTr:"Miyav! Minik kedi merdivenden g\xFCvenle kuca\u011F\u0131m\u0131za indi!",successEn:"Meow! The little kitten climbed safely down the ladder!",badgeColor:"#F5C4A0"},{id:"thirsty_sunflowers",titleTr:"Susam\u0131\u015F Ay\xE7i\xE7ekleri",titleEn:"Thirsty Sunflowers",requiredTool:"water_hose",hintTr:"Ay\xE7i\xE7eklerine serin su serpmek i\xE7in G\xF6kku\u015Fa\u011F\u0131 Su Hortumunu se\xE7!",hintEn:"Pick the Rainbow Water Hose to shower the thirsty sunflowers!",successTr:"Ya\u015Fas\u0131n! G\xF6kku\u015Fa\u011F\u0131 damlalar\u0131yla ay\xE7i\xE7ekleri yeniden g\xFCl\xFCmsedi!",successEn:"Hooray! The sunflowers smiled bright under rainbow water drops!",badgeColor:"#F6DB8B"},{id:"puddle_duckling",titleTr:"Su Birikintisindeki \xD6rdek",titleEn:"Duckling by the Puddle",requiredTool:"bridge_plank",hintTr:"Yavru \xF6rde\u011Fin kar\u015F\u0131ya ge\xE7mesi i\xE7in Dostluk K\xF6pr\xFC Tahtas\u0131n\u0131 koy!",hintEn:"Place the Friendship Bridge Plank so the duckling can cross!",successTr:"Vak vak! Minik \xF6rdek k\xF6pr\xFCden ne\u015Feyle annesine kavu\u015Ftu!",successEn:"Quack quack! The little duckling crossed safely to mama duck!",badgeColor:"#B5DFEB"},{id:"kite_squirrel",titleTr:"U\xE7urtmas\u0131 Tak\u0131lan Sincap",titleEn:"Squirrel\u2019s Stuck Kite",requiredTool:"soft_cushion",hintTr:"Sincab\u0131n g\xFCvenle atlay\u0131p u\xE7urtmas\u0131n\u0131 almas\u0131 i\xE7in Yumu\u015Fak Minderi a\xE7!",hintEn:"Open the Soft Rescue Cushion so the squirrel lands safely!",successTr:"Harika! Sincap pofuduk mindere z\u0131play\u0131p u\xE7urtmas\u0131n\u0131 kapt\u0131!",successEn:"Awesome! The squirrel bounced on the puffy cushion with its kite!",badgeColor:"#F1C6C2"}],RESCUE_TOOLS_4=[{id:"ladder",titleTr:"Uzayan Merdiven",titleEn:"Extendable Ladder",accent:"#E5A94C"},{id:"water_hose",titleTr:"G\xF6kku\u015Fa\u011F\u0131 Su Hortumu",titleEn:"Rainbow Water Hose",accent:"#5DA9D6"},{id:"bridge_plank",titleTr:"Dostluk K\xF6pr\xFC Tahtas\u0131",titleEn:"Friendship Bridge Plank",accent:"#9E7855"},{id:"soft_cushion",titleTr:"Yumu\u015Fak Kurtarma Minderi",titleEn:"Soft Rescue Cushion",accent:"#E07460"}];function drawCozyFireTruck(x=90,y=265,scale=1,bellRung=!1){return`<g transform="translate(${x},${y}) scale(${scale})" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Shadow -->
+    <ellipse cx="145" cy="148" rx="132" ry="16" fill="#C9B79E" opacity="0.45" stroke="none"/>
+    <!-- Body -->
+    <rect x="20" y="34" width="165" height="96" rx="22" fill="#E36552"/>
+    <path d="M180 48 H242 Q262 48 268 70 L276 105 Q278 128 256 130 H180 Z" fill="#EB7764"/>
+    <!-- Cream stripe -->
+    <rect x="24" y="88" width="246" height="16" rx="8" fill="#FAF2E4" stroke-width="3"/>
+    <!-- Cabin window -->
+    <path d="M196 60 H238 Q250 60 254 74 L257 84 H196 Z" fill="#C7E6F5"/>
+    <!-- Friendly smiling headlight eyes -->
+    <circle cx="264" cy="108" r="9" fill="#FBE18B"/>
+    <path d="M242 117 Q252 125 262 118" fill="none" stroke-width="3"/>
+    <!-- Ladder rack on roof -->
+    <rect x="34" y="18" width="136" height="14" rx="7" fill="#F2C86B"/>
+    <line x1="56" y1="18" x2="56" y2="32" stroke-width="3"/>
+    <line x1="84" y1="18" x2="84" y2="32" stroke-width="3"/>
+    <line x1="112" y1="18" x2="112" y2="32" stroke-width="3"/>
+    <line x1="140" y1="18" x2="140" y2="32" stroke-width="3"/>
+    <!-- Brass friendly bell on roof -->
+    <path d="M206 46 Q206 24 220 24 Q234 24 234 46 Z" fill="#F4C75C"/>
+    <circle cx="220" cy="48" r="5" fill="#D59A32"/>
+    ${bellRung?`<g stroke="#F2B84B" stroke-width="4">
+      <path d="M192 22 L180 14"/>
+      <path d="M220 12 L220 2"/>
+      <path d="M248 22 L260 14"/>
+    </g>`:""}
+    <!-- Cozy star emblem -->
+    <path d="M98 54 L103 65 L115 66 L106 74 L109 85 L98 79 L87 85 L90 74 L81 66 L93 65 Z" fill="#F9DB82" stroke-width="3"/>
+    <!-- Wheels -->
+    <circle cx="78" cy="132" r="24" fill="#50443D"/>
+    <circle cx="78" cy="132" r="11" fill="#F7EFE2"/>
+    <circle cx="222" cy="132" r="24" fill="#50443D"/>
+    <circle cx="222" cy="132" r="11" fill="#F7EFE2"/>
+  </g>`}function renderFireStationSceneSvg(sceneId="sunny_station"){const fId=`p82_scene_${sceneId}_paper`;return sceneId==="meadow_rescue"?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="\xC7ay\u0131r Dostluk Kurtarma Alan\u0131">
+      <defs>
+        ${paperFilterDef(fId)}
+        <linearGradient id="p82_msky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#D7EEFA"/>
+          <stop offset="100%" stop-color="#FAF6EA"/>
+        </linearGradient>
+      </defs>
+      <g filter="url(#${fId})">
+        <rect width="960" height="540" fill="url(#p82_msky)"/>
+        <!-- Sun -->
+        <circle cx="835" cy="92" r="46" fill="#FBE08A" stroke="${INK}" stroke-width="4"/>
+        <!-- Clouds -->
+        <path d="M120 112 Q140 82 176 92 Q205 72 236 96 Q262 96 260 122 Q260 138 232 138 H134 Q112 138 120 112 Z" fill="#FFFDF8" stroke="${INK}" stroke-width="3.5"/>
+        <path d="M510 88 Q528 66 558 74 Q584 58 608 78 Q630 82 624 106 H518 Q502 106 510 88 Z" fill="#FFFDF8" stroke="${INK}" stroke-width="3.5"/>
+        <!-- Rolling hills -->
+        <path d="M0 365 Q240 310 490 355 Q740 398 960 336 V540 H0 Z" fill="#B9D9A4" stroke="${INK}" stroke-width="4"/>
+        <path d="M0 420 Q310 385 620 425 Q810 448 960 412 V540 H0 Z" fill="#9BC688" stroke="${INK}" stroke-width="4"/>
+        <!-- Cozy rescue tree -->
+        <g stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M712 418 Q724 320 718 232 L762 232 Q756 322 770 418 Z" fill="#A97B55"/>
+          <circle cx="742" cy="186" r="78" fill="#82B676"/>
+          <circle cx="678" cy="216" r="56" fill="#94C585"/>
+          <circle cx="806" cy="218" r="54" fill="#94C585"/>
+        </g>
+        <!-- Meadow puddle -->
+        <ellipse cx="520" cy="466" rx="108" ry="28" fill="#A9DCF2" stroke="${INK}" stroke-width="3.5"/>
+        <!-- Sunflowers -->
+        <g transform="translate(820,382)" stroke="${INK}" stroke-width="3.5">
+          <line x1="0" y1="0" x2="0" y2="62" stroke="#5A8F52" stroke-width="5"/>
+          <circle cx="0" cy="-6" r="24" fill="#F8CD5C"/>
+          <circle cx="0" cy="-6" r="11" fill="#8B5A3C"/>
+        </g>
+        ${drawCozyFireTruck(75,290,.96,!0)}
+      </g>
+    </svg>`:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="G\xFCne\u015Fli Minik \u0130tfaiye \u0130stasyonu">
+    <defs>
+      ${paperFilterDef(fId)}
+      <linearGradient id="p82_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#DCEEFB"/>
+        <stop offset="100%" stop-color="#FDF7EB"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${fId})">
+      <rect width="960" height="540" fill="url(#p82_sky)"/>
+      <circle cx="122" cy="92" r="44" fill="#FBE08A" stroke="${INK}" stroke-width="4"/>
+      <path d="M620 94 Q640 70 676 78 Q704 60 732 82 Q756 84 752 108 H632 Q612 108 620 94 Z" fill="#FFFDF8" stroke="${INK}" stroke-width="3.5"/>
+      <!-- Ground -->
+      <rect x="0" y="395" width="960" height="145" fill="#E9DEC9" stroke="${INK}" stroke-width="4"/>
+      <path d="M0 395 Q240 368 480 395 Q720 420 960 390 V425 H0 Z" fill="#B6D59E" stroke="${INK}" stroke-width="3.5"/>
+      <!-- Warm brick fire station house -->
+      <g stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="145" y="168" width="380" height="248" rx="18" fill="#F4D7B9"/>
+        <path d="M122 180 L335 92 L548 180 Z" fill="#D96B52"/>
+        <!-- Bell tower -->
+        <rect x="292" y="64" width="86" height="56" rx="12" fill="#F7E5CE"/>
+        <path d="M282 68 L335 34 L388 68 Z" fill="#C85D46"/>
+        <path d="M322 108 Q322 86 335 86 Q348 86 348 108 Z" fill="#F4C75C"/>
+        <!-- Wide arched garage bay -->
+        <path d="M210 416 V268 Q210 218 265 218 H405 Q460 218 460 268 V416 Z" fill="#6B584C"/>
+        <path d="M225 416 V272 Q225 234 268 234 H402 Q445 234 445 272 V416 Z" fill="#FAF0DE"/>
+        <!-- Round station emblem -->
+        <circle cx="335" cy="156" r="24" fill="#F9DB82"/>
+        <path d="M335 141 L340 151 L351 153 L343 160 L345 171 L335 165 L325 171 L327 160 L319 153 L330 151 Z" fill="#E36552" stroke-width="2.5"/>
+      </g>
+      <!-- Cozy bush & flowers -->
+      <g stroke="${INK}" stroke-width="3.5">
+        <circle cx="96" cy="406" r="34" fill="#8CC080"/>
+        <circle cx="132" cy="414" r="26" fill="#A1CE93"/>
+        <circle cx="566" cy="408" r="30" fill="#8CC080"/>
+      </g>
+      ${drawCozyFireTruck(548,286,1.05,!0)}
+    </g>
+  </svg>`}function renderRescueMissionSvg(missionId="kitten_tree"){const fId=`p82_m_${missionId}_paper`,inner={kitten_tree:`
+      <rect width="320" height="320" rx="36" fill="#FAF2E4"/>
+      <!-- Tree branch -->
+      <path d="M30 236 Q140 202 285 216" fill="none" stroke="#9C714D" stroke-width="20" stroke-linecap="round"/>
+      <path d="M30 236 Q140 202 285 216" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="78" cy="180" r="42" fill="#9BC88C" stroke="${INK}" stroke-width="4"/>
+      <circle cx="246" cy="176" r="38" fill="#8BBF7E" stroke="${INK}" stroke-width="4"/>
+      <!-- Friendly peach kitten -->
+      <g transform="translate(106,96)" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="56" cy="96" rx="38" ry="30" fill="#F5B984"/>
+        <circle cx="56" cy="54" r="36" fill="#F7C596"/>
+        <path d="M28 32 L22 6 L48 22 Z" fill="#F7C596"/>
+        <path d="M84 32 L90 6 L64 22 Z" fill="#F7C596"/>
+        <circle cx="42" cy="52" r="4.5" fill="${INK}" stroke="none"/>
+        <circle cx="70" cy="52" r="4.5" fill="${INK}" stroke="none"/>
+        <path d="M51 62 Q56 68 61 62" fill="none" stroke-width="3.5"/>
+        <circle cx="32" cy="62" r="6" fill="#F2938B" opacity="0.55" stroke="none"/>
+        <circle cx="80" cy="62" r="6" fill="#F2938B" opacity="0.55" stroke="none"/>
+        <path d="M92 98 Q114 82 106 60" fill="none" stroke-width="7"/>
+      </g>`,thirsty_sunflowers:`
+      <rect width="320" height="320" rx="36" fill="#FBF5DF"/>
+      <path d="M24 268 Q160 242 296 268 V320 H24 Z" fill="#B8D89E" stroke="${INK}" stroke-width="4"/>
+      <!-- Two cute sunflowers -->
+      <g stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M116 264 Q112 204 126 154" fill="none" stroke="#629B59" stroke-width="8"/>
+        <path d="M204 264 Q212 198 196 138" fill="none" stroke="#629B59" stroke-width="8"/>
+        <!-- Flower 1 -->
+        <g transform="translate(126,138)">
+          <circle cx="0" cy="-28" r="14" fill="#F9CE5C"/>
+          <circle cx="26" cy="-10" r="14" fill="#F9CE5C"/>
+          <circle cx="18" cy="22" r="14" fill="#F9CE5C"/>
+          <circle cx="-18" cy="22" r="14" fill="#F9CE5C"/>
+          <circle cx="-26" cy="-10" r="14" fill="#F9CE5C"/>
+          <circle cx="0" cy="0" r="24" fill="#9E6A46"/>
+          <circle cx="-8" cy="-3" r="3.5" fill="#FFFDF9" stroke="none"/>
+          <circle cx="8" cy="-3" r="3.5" fill="#FFFDF9" stroke="none"/>
+          <path d="M-7 8 Q0 14 7 8" fill="none" stroke="#FFFDF9" stroke-width="3"/>
+        </g>
+        <!-- Flower 2 -->
+        <g transform="translate(198,118)">
+          <circle cx="0" cy="-28" r="14" fill="#FAD771"/>
+          <circle cx="26" cy="-10" r="14" fill="#FAD771"/>
+          <circle cx="18" cy="22" r="14" fill="#FAD771"/>
+          <circle cx="-18" cy="22" r="14" fill="#FAD771"/>
+          <circle cx="-26" cy="-10" r="14" fill="#FAD771"/>
+          <circle cx="0" cy="0" r="24" fill="#9E6A46"/>
+          <circle cx="-8" cy="-3" r="3.5" fill="#FFFDF9" stroke="none"/>
+          <circle cx="8" cy="-3" r="3.5" fill="#FFFDF9" stroke="none"/>
+          <path d="M-7 8 Q0 14 7 8" fill="none" stroke="#FFFDF9" stroke-width="3"/>
+        </g>
+        <!-- Little blue droplet wish -->
+        <path d="M160 44 Q176 66 160 76 Q144 66 160 44 Z" fill="#8CD0F0"/>
+      </g>`,puddle_duckling:`
+      <rect width="320" height="320" rx="36" fill="#EBF6FC"/>
+      <ellipse cx="160" cy="248" rx="116" ry="32" fill="#9FD6EF" stroke="${INK}" stroke-width="4"/>
+      <!-- Cute yellow duckling -->
+      <g transform="translate(92,98)" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="70" cy="108" rx="52" ry="36" fill="#FAD968"/>
+        <circle cx="52" cy="56" r="34" fill="#FBE182"/>
+        <path d="M18 58 Q4 62 18 70 Z" fill="#EE8D4E"/>
+        <circle cx="42" cy="50" r="4.5" fill="${INK}" stroke="none"/>
+        <path d="M62 102 Q86 92 102 108 Q82 122 62 102 Z" fill="#F4C74B"/>
+        <circle cx="52" cy="64" r="6" fill="#F49A8E" opacity="0.5" stroke="none"/>
+      </g>`,kite_squirrel:`
+      <rect width="320" height="320" rx="36" fill="#FBF0EC"/>
+      <!-- Pastel kite -->
+      <g transform="translate(184,48)" stroke="${INK}" stroke-width="4" stroke-linejoin="round">
+        <polygon points="44,0 82,42 44,88 6,42" fill="#F29B7E"/>
+        <line x1="44" y1="0" x2="44" y2="88" stroke-width="3"/>
+        <line x1="6" y1="42" x2="82" y2="42" stroke-width="3"/>
+        <path d="M44 88 Q28 122 52 146" fill="none" stroke-width="3"/>
+      </g>
+      <!-- Cozy squirrel -->
+      <g transform="translate(56,126)" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M98 118 Q154 96 144 46 Q134 12 102 32 Q84 44 92 84 Z" fill="#D08C5C"/>
+        <ellipse cx="64" cy="108" rx="36" ry="38" fill="#DC9A6B"/>
+        <circle cx="64" cy="58" r="32" fill="#E3A77C"/>
+        <ellipse cx="44" cy="30" rx="9" ry="15" fill="#E3A77C"/>
+        <ellipse cx="82" cy="30" rx="9" ry="15" fill="#E3A77C"/>
+        <circle cx="54" cy="56" r="4.2" fill="${INK}" stroke="none"/>
+        <circle cx="74" cy="56" r="4.2" fill="${INK}" stroke="none"/>
+        <path d="M58 68 Q64 74 70 68" fill="none" stroke-width="3"/>
+      </g>`}[missionId]||"";return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="${missionId}">
+    <defs>${paperFilterDef(fId)}</defs>
+    <g filter="url(#${fId})">${inner}</g>
+  </svg>`}function renderRescueToolSvg(toolId="ladder"){const fId=`p82_t_${toolId}_paper`,inner={ladder:`
+      <rect width="320" height="320" rx="36" fill="#FDF6E7"/>
+      <g transform="translate(106,36) rotate(8 54 124)" stroke="${INK}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="12" y="10" width="18" height="228" rx="9" fill="#F2C663"/>
+        <rect x="78" y="10" width="18" height="228" rx="9" fill="#F2C663"/>
+        <rect x="26" y="42" width="56" height="14" rx="6" fill="#F9DF9B"/>
+        <rect x="26" y="88" width="56" height="14" rx="6" fill="#F9DF9B"/>
+        <rect x="26" y="134" width="56" height="14" rx="6" fill="#F9DF9B"/>
+        <rect x="26" y="180" width="56" height="14" rx="6" fill="#F9DF9B"/>
+      </g>`,water_hose:`
+      <rect width="320" height="320" rx="36" fill="#EDF7FC"/>
+      <g stroke="${INK}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M56 248 Q64 152 152 154 Q212 156 226 112" fill="none" stroke="#E06D58" stroke-width="22"/>
+        <path d="M56 248 Q64 152 152 154 Q212 156 226 112" fill="none" stroke="${INK}" stroke-width="4"/>
+        <rect x="212" y="86" width="44" height="26" rx="8" transform="rotate(-24 234 99)" fill="#F3C962"/>
+        <!-- Rainbow water droplets -->
+        <path d="M268 72 Q284 86 270 96 Q256 86 268 72 Z" fill="#77C3EC"/>
+        <path d="M286 108 Q302 122 288 132 Q274 122 286 108 Z" fill="#9BD79B"/>
+        <path d="M250 48 Q264 60 252 70 Q238 60 250 48 Z" fill="#F8CE6E"/>
+      </g>`,bridge_plank:`
+      <rect width="320" height="320" rx="36" fill="#F8F1E7"/>
+      <g stroke="${INK}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M36 196 Q160 128 284 196 L274 232 Q160 170 46 232 Z" fill="#C9986B"/>
+        <line x1="88" y1="168" x2="96" y2="208"/>
+        <line x1="160" y1="154" x2="160" y2="196"/>
+        <line x1="232" y1="168" x2="224" y2="208"/>
+        <path d="M56 154 Q160 98 264 154" fill="none" stroke="#E36552" stroke-width="6"/>
+      </g>`,soft_cushion:`
+      <rect width="320" height="320" rx="36" fill="#FCF0ED"/>
+      <g stroke="${INK}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="44" y="132" width="232" height="106" rx="44" fill="#EB7B68"/>
+        <ellipse cx="160" cy="148" rx="92" ry="26" fill="#F9DF92"/>
+        <path d="M160 126 L166 140 L182 142 L170 152 L173 166 L160 158 L147 166 L150 152 L138 142 L154 140 Z" fill="#FFFDF8" stroke-width="3"/>
+      </g>`}[toolId]||"";return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="${toolId}">
+    <defs>${paperFilterDef(fId)}</defs>
+    <g filter="url(#${fId})">${inner}</g>
+  </svg>`}function renderFireRescueStageSvg({missionId="kitten_tree",selectedToolId=null,bellRung=!1,completed=!1}={}){const fId=`p82_stage_${missionId}_paper`,toolVisual=selectedToolId?selectedToolId==="ladder"?`<g transform="translate(460,210) rotate(26)" stroke="${INK}" stroke-width="4" stroke-linecap="round">
+          <rect x="0" y="0" width="14" height="190" rx="7" fill="#F2C663"/>
+          <rect x="42" y="0" width="14" height="190" rx="7" fill="#F2C663"/>
+          <line x1="14" y1="30" x2="42" y2="30" stroke-width="6" stroke="#F8DD95"/>
+          <line x1="14" y1="68" x2="42" y2="68" stroke-width="6" stroke="#F8DD95"/>
+          <line x1="14" y1="106" x2="42" y2="106" stroke-width="6" stroke="#F8DD95"/>
+          <line x1="14" y1="144" x2="42" y2="144" stroke-width="6" stroke="#F8DD95"/>
+        </g>`:selectedToolId==="water_hose"?`<g stroke-linecap="round">
+            <path d="M368 356 Q490 240 690 330" fill="none" stroke="#7AC6ED" stroke-width="16" opacity="0.85"/>
+            <path d="M368 356 Q500 264 695 348" fill="none" stroke="#F9D56E" stroke-width="8" opacity="0.8"/>
+            <circle cx="675" cy="316" r="9" fill="#8CD4F4" stroke="${INK}" stroke-width="3"/>
+            <circle cx="715" cy="330" r="8" fill="#8CD4F4" stroke="${INK}" stroke-width="3"/>
+          </g>`:selectedToolId==="bridge_plank"?`<g transform="translate(485,392)" stroke="${INK}" stroke-width="4" stroke-linejoin="round">
+              <path d="M0 34 Q95 -12 190 34 L182 54 Q95 14 8 54 Z" fill="#C9986B"/>
+              <line x1="56" y1="14" x2="60" y2="38"/>
+              <line x1="130" y1="14" x2="126" y2="38"/>
+            </g>`:`<g transform="translate(555,368)" stroke="${INK}" stroke-width="4">
+              <rect x="0" y="0" width="164" height="66" rx="30" fill="#EB7B68"/>
+              <ellipse cx="82" cy="14" rx="58" ry="14" fill="#F9DF92"/>
+            </g>`:"",targetVisual=missionId==="kitten_tree"?`<g transform="translate(${completed?520:665},${completed?350:178})" stroke="${INK}" stroke-width="3.5" stroke-linecap="round">
+          <ellipse cx="28" cy="48" rx="22" ry="18" fill="#F5B984"/>
+          <circle cx="28" cy="24" r="20" fill="#F7C596"/>
+          <path d="M12 12 L10 -2 L24 8 Z" fill="#F7C596"/>
+          <path d="M44 12 L46 -2 L32 8 Z" fill="#F7C596"/>
+          <circle cx="21" cy="23" r="3" fill="${INK}" stroke="none"/>
+          <circle cx="35" cy="23" r="3" fill="${INK}" stroke="none"/>
+          <path d="M23 30 Q28 35 33 30" fill="none"/>
+        </g>`:missionId==="thirsty_sunflowers"?`<g transform="translate(705,342)" stroke="${INK}" stroke-width="3.5">
+            <line x1="0" y1="22" x2="0" y2="96" stroke="#5A8F52" stroke-width="7"/>
+            <line x1="64" y1="16" x2="64" y2="96" stroke="#5A8F52" stroke-width="7"/>
+            <circle cx="0" cy="${completed?8:26}" r="26" fill="#F8CD5C"/>
+            <circle cx="0" cy="${completed?8:26}" r="12" fill="#8B5A3C"/>
+            <circle cx="64" cy="${completed?0:20}" r="28" fill="#FAD771"/>
+            <circle cx="64" cy="${completed?0:20}" r="13" fill="#8B5A3C"/>
+          </g>`:missionId==="puddle_duckling"?`<g>
+              <ellipse cx="585" cy="444" rx="108" ry="26" fill="#A6DCF4" stroke="${INK}" stroke-width="3.5"/>
+              <g transform="translate(${completed?690:482},${completed?372:386})" stroke="${INK}" stroke-width="3.5">
+                <ellipse cx="32" cy="42" rx="24" ry="17" fill="#FAD968"/>
+                <circle cx="44" cy="20" r="16" fill="#FBE182"/>
+                <polygon points="58,18 70,22 58,26" fill="#EE8D4E"/>
+                <circle cx="48" cy="17" r="2.8" fill="${INK}" stroke="none"/>
+              </g>
+            </g>`:`<g>
+              <g transform="translate(740,124)" stroke="${INK}" stroke-width="3.5">
+                <polygon points="24,0 46,24 24,52 2,24" fill="#F29B7E"/>
+              </g>
+              <g transform="translate(${completed?610:684},${completed?330:210})" stroke="${INK}" stroke-width="3.5">
+                <ellipse cx="26" cy="44" rx="18" ry="20" fill="#DC9A6B"/>
+                <circle cx="26" cy="20" r="16" fill="#E3A77C"/>
+                <circle cx="21" cy="18" r="2.8" fill="${INK}" stroke="none"/>
+                <circle cx="31" cy="18" r="2.8" fill="${INK}" stroke="none"/>
+              </g>
+            </g>`,celebration=completed?`<g stroke="${INK}" stroke-width="3" fill="#F9DA72">
+        <path d="M476 116 L484 134 L504 136 L489 148 L493 168 L476 157 L459 168 L463 148 L448 136 L468 134 Z"/>
+        <path d="M560 92 L566 104 L579 106 L569 115 L572 128 L560 121 L548 128 L551 115 L541 106 L554 104 Z"/>
+        <path d="M402 142 Q402 126 416 126 Q426 126 426 138 Q426 126 436 126 Q450 126 450 142 Q450 158 426 172 Q402 158 402 142 Z" fill="#F2938B"/>
+      </g>`:"";return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Minik \u0130tfaiye Canl\u0131 G\xF6rev Sahnesi">
+    <defs>
+      ${paperFilterDef(fId)}
+      <linearGradient id="p82_st_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#D9EFFC"/>
+        <stop offset="100%" stop-color="#FBF6EA"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${fId})">
+      <rect width="960" height="540" fill="url(#p82_st_sky)"/>
+      <circle cx="848" cy="86" r="42" fill="#FBE08A" stroke="${INK}" stroke-width="4"/>
+      <path d="M108 98 Q128 72 162 80 Q188 64 214 84 Q238 86 234 110 H116 Q98 110 108 98 Z" fill="#FFFDF8" stroke="${INK}" stroke-width="3.5"/>
+      <path d="M0 375 Q260 330 520 368 Q750 402 960 352 V540 H0 Z" fill="#BBDAA4" stroke="${INK}" stroke-width="4"/>
+      <path d="M0 432 Q310 402 640 434 Q820 452 960 422 V540 H0 Z" fill="#9EC78A" stroke="${INK}" stroke-width="4"/>
+      <!-- Friendly Meadow Tree -->
+      <g stroke="${INK}" stroke-width="4" stroke-linecap="round">
+        <path d="M726 420 Q736 320 732 238 H774 Q768 320 780 420 Z" fill="#A97B55"/>
+        <circle cx="754" cy="192" r="76" fill="#82B676"/>
+        <circle cx="690" cy="222" r="52" fill="#94C585"/>
+        <circle cx="814" cy="222" r="50" fill="#94C585"/>
+      </g>
+      ${drawCozyFireTruck(78,286,1,bellRung)}
+      ${toolVisual}
+      ${targetVisual}
+      ${celebration}
+    </g>
+  </svg>`}function playFireBellCue(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[880,1174.66,880].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle",osc.frequency.value=freq,gain.gain.setValueAtTime(.001,ctx.currentTime+i*.14),gain.gain.exponentialRampToValueAtTime(.14,ctx.currentTime+i*.14+.02),gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.14+.24),osc.connect(gain),gain.connect(ctx.destination),osc.start(ctx.currentTime+i*.14),osc.stop(ctx.currentTime+i*.14+.26)})}catch{}}function playRescueSuccessCue(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[523.25,659.25,783.99,1046.5].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.value=freq;const t=ctx.currentTime+i*.11;gain.gain.setValueAtTime(.001,t),gain.gain.exponentialRampToValueAtTime(.14,t+.02),gain.gain.exponentialRampToValueAtTime(.001,t+.3),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.32)})}catch{}}function getMiniFireRescueAssets(){return[...FIRE_STATION_SCENES_2.map(s=>({id:`scene_${s.id}`,filename:`scene-${s.id.replace(/_/g,"-")}.svg`,title:s.titleTr,category:"scene-16x9",viewBox:"0 0 960 540",svg:renderFireStationSceneSvg(s.id)})),...RESCUE_MISSIONS_4.map(m=>({id:`mission_${m.id}`,filename:`mission-${m.id.replace(/_/g,"-")}.svg`,title:m.titleTr,category:"mission-card",viewBox:"0 0 320 320",svg:renderRescueMissionSvg(m.id)})),...RESCUE_TOOLS_4.map(t=>({id:`tool_${t.id}`,filename:`tool-${t.id.replace(/_/g,"-")}.svg`,title:t.titleTr,category:"rescue-tool",viewBox:"0 0 320 320",svg:renderRescueToolSvg(t.id)}))]}typeof window<"u"&&(window.BDS_PACK82={FIRE_STATION_SCENES_2,RESCUE_MISSIONS_4,RESCUE_TOOLS_4,renderFireStationSceneSvg,renderRescueMissionSvg,renderRescueToolSvg,renderFireRescueStageSvg,playFireBellCue,playRescueSuccessCue,getMiniFireRescueAssets})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}const POTTERY_SCENES_2=[{id:"pottery_workshop",titleTr:"G\xFCne\u015Fli Kil & \xC7\xF6mlek At\xF6lyesi",titleEn:"Sunny Clay & Pottery Studio",subtitleTr:"Ah\u015Fap \xE7ark d\xF6ner, yumu\u015Fak kil \u015Fekil al\u0131r!"},{id:"warm_kiln_shelf",titleTr:"S\u0131cak Seramik F\u0131r\u0131n\u0131 & Sergi Raf\u0131",titleEn:"Cozy Ceramic Kiln & Display Shelf",subtitleTr:"Pi\u015Fen kupalar ve k\xE2seler p\u0131r\u0131l p\u0131r\u0131l parlar."}],POTTERY_SHAPES_4=[{id:"cozy_mug",titleTr:"S\u0131cak Kupa",titleEn:"Cozy Mug",defaultGlaze:"terracotta",defaultStamp:"heart"},{id:"story_bowl",titleTr:"Masal K\xE2sesi",titleEn:"Story Bowl",defaultGlaze:"sage",defaultStamp:"leaf"},{id:"flower_pot",titleTr:"\xC7i\xE7ek Saks\u0131s\u0131",titleEn:"Flower Pot",defaultGlaze:"honey",defaultStamp:"polka"},{id:"bird_house",titleTr:"Minik Ku\u015F Evi",titleEn:"Tiny Birdhouse",defaultGlaze:"lavender",defaultStamp:"star"}],POTTERY_GLAZES_4=[{id:"terracotta",titleTr:"S\u0131cak Terrakota",titleEn:"Warm Terracotta",hex:"#DA7F5A",light:"#EEAA8B"},{id:"sage",titleTr:"Ada\xE7ay\u0131 Ye\u015Fili",titleEn:"Sage Green",hex:"#7FA985",light:"#A8CCA9"},{id:"lavender",titleTr:"Pastel Lavanta",titleEn:"Pastel Lavender",hex:"#A790C8",light:"#CAB8E3"},{id:"honey",titleTr:"Alt\u0131n Bal",titleEn:"Golden Honey",hex:"#E8B852",light:"#F6D888"}],POTTERY_STAMPS_4=[{id:"star",titleTr:"Y\u0131ld\u0131z Damgas\u0131",titleEn:"Star Stamp"},{id:"heart",titleTr:"Kalp Damgas\u0131",titleEn:"Heart Stamp"},{id:"polka",titleTr:"Puantiye Damgas\u0131",titleEn:"Polka Dot Stamp"},{id:"leaf",titleTr:"Yaprak Damgas\u0131",titleEn:"Leaf Stamp"}];function getGlazePalette(glazeId){return POTTERY_GLAZES_4.find(g=>g.id===glazeId)||POTTERY_GLAZES_4[0]}function drawStampOverlay(stampId,cx,cy,scale=1){const s=scale;return stampId==="star"?`<g transform="translate(${cx},${cy}) scale(${s})" fill="#FFF8E8" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M0 -18 L5 -6 L18 -5 L8 4 L11 17 L0 10 L-11 17 L-8 4 L-18 -5 L-5 -6 Z"/>
+    </g>`:stampId==="heart"?`<g transform="translate(${cx},${cy}) scale(${s})" fill="#FFF5F0" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M0 16 C-22 2 -22 -16 -8 -16 C-2 -16 0 -10 0 -8 C0 -10 2 -16 8 -16 C22 -16 22 2 0 16 Z"/>
+    </g>`:stampId==="polka"?`<g transform="translate(${cx},${cy}) scale(${s})" fill="#FFF8E8" stroke="${INK}" stroke-width="2">
+      <circle cx="-20" cy="-6" r="6"/>
+      <circle cx="0" cy="8" r="7"/>
+      <circle cx="20" cy="-6" r="6"/>
+    </g>`:`<g transform="translate(${cx},${cy}) scale(${s})" fill="#EFF7EC" stroke="${INK}" stroke-width="2.5" stroke-linecap="round">
+    <path d="M0 16 Q-18 0 0 -18 Q18 0 0 16 Z"/>
+    <line x1="0" y1="14" x2="0" y2="-10"/>
+  </g>`}function drawCeramicVessel(shapeId,glazeId,stampId,cx,cy,scale=1,fired=!0){const g=getGlazePalette(glazeId),fillMain=g.hex,fillRim=g.light,shine=fired?'<path d="M-28 -24 Q-22 -42 -12 -46" fill="none" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round" opacity="0.85"/>':"";let body="";return shapeId==="cozy_mug"?body=`
+      <path d="M46 -32 Q80 -32 80 0 Q80 32 46 32" fill="none" stroke="${fillMain}" stroke-width="14" stroke-linecap="round"/>
+      <path d="M46 -32 Q80 -32 80 0 Q80 32 46 32" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-52 -48 H52 V24 Q52 56 0 56 Q-52 56 -52 24 Z" fill="${fillMain}"/>
+      <ellipse cx="0" cy="-48" rx="52" ry="14" fill="${fillRim}"/>
+      ${drawStampOverlay(stampId,0,6,1)}
+      ${shine}`:shapeId==="story_bowl"?body=`
+      <path d="M-74 -24 H74 Q68 54 0 54 Q-68 54 -74 -24 Z" fill="${fillMain}"/>
+      <ellipse cx="0" cy="-24" rx="74" ry="16" fill="${fillRim}"/>
+      <rect x="-32" y="48" width="64" height="12" rx="6" fill="${fillRim}"/>
+      ${drawStampOverlay(stampId,0,14,.95)}
+      ${shine}`:shapeId==="flower_pot"?body=`
+      <path d="M-56 -32 H56 L42 56 H-42 Z" fill="${fillMain}"/>
+      <rect x="-64" y="-52" width="128" height="24" rx="10" fill="${fillRim}"/>
+      ${drawStampOverlay(stampId,0,14,.95)}
+      ${shine}`:body=`
+      <path d="M-54 -16 Q-54 -66 0 -72 Q54 -66 54 -16 L46 56 H-46 Z" fill="${fillMain}"/>
+      <path d="M-64 -18 Q0 -76 64 -18" fill="none" stroke="${fillRim}" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="0" cy="-6" r="16" fill="#52433B"/>
+      <rect x="-16" y="18" width="32" height="8" rx="4" fill="#F4DCAA"/>
+      ${drawStampOverlay(stampId,0,38,.72)}
+      ${shine}`,`<g transform="translate(${cx},${cy}) scale(${scale})" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${body}</g>`}function renderPotterySceneSvg(sceneId="pottery_workshop"){const fId=`p83_sc_${sceneId}_paper`;return sceneId==="warm_kiln_shelf"?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="S\u0131cak Seramik F\u0131r\u0131n\u0131 ve Sergi Raf\u0131">
+      <defs>${paperFilterDef(fId)}</defs>
+      <g filter="url(#${fId})">
+        <rect width="960" height="540" fill="#F7EFE2"/>
+        <rect x="0" y="424" width="960" height="116" fill="#DEC8AB" stroke="${INK}" stroke-width="4"/>
+        <!-- Wooden display shelves -->
+        <g stroke="${INK}" stroke-width="4" stroke-linejoin="round">
+          <rect x="64" y="176" width="440" height="22" rx="8" fill="#C79667"/>
+          <rect x="64" y="324" width="440" height="22" rx="8" fill="#C79667"/>
+        </g>
+        ${drawCeramicVessel("cozy_mug","terracotta","heart",148,134,.72,!0)}
+        ${drawCeramicVessel("story_bowl","sage","leaf",284,136,.72,!0)}
+        ${drawCeramicVessel("bird_house","lavender","star",422,134,.72,!0)}
+        ${drawCeramicVessel("flower_pot","honey","polka",214,282,.74,!0)}
+        ${drawCeramicVessel("cozy_mug","sage","star",368,282,.72,!0)}
+        <!-- Cozy arched brick kiln -->
+        <g transform="translate(570,118)" stroke="${INK}" stroke-width="4" stroke-linejoin="round">
+          <path d="M24 306 V136 Q24 22 158 22 Q292 22 292 136 V306 Z" fill="#D57B5A"/>
+          <path d="M74 306 V164 Q74 96 158 96 Q242 96 242 164 V306 Z" fill="#FFF3D1"/>
+          <ellipse cx="158" cy="242" rx="64" ry="44" fill="#F9BE62" opacity="0.65" stroke="none"/>
+          <rect x="128" y="0" width="60" height="36" rx="8" fill="#C46B4C"/>
+        </g>
+      </g>
+    </svg>`:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="G\xFCne\u015Fli Kil ve \xC7\xF6mlek At\xF6lyesi">
+    <defs>${paperFilterDef(fId)}</defs>
+    <g filter="url(#${fId})">
+      <rect width="960" height="540" fill="#FAF2E4"/>
+      <!-- Sunlit window -->
+      <g stroke="${INK}" stroke-width="4" stroke-linejoin="round">
+        <rect x="78" y="54" width="236" height="214" rx="18" fill="#DDF0FB"/>
+        <line x1="196" y1="54" x2="196" y2="268"/>
+        <line x1="78" y1="162" x2="314" y2="162"/>
+        <circle cx="132" cy="108" r="24" fill="#FBE08A"/>
+      </g>
+      <!-- Studio table -->
+      <rect x="0" y="388" width="960" height="152" fill="#D8BC98" stroke="${INK}" stroke-width="4"/>
+      <!-- Pottery wheel -->
+      <g transform="translate(480,368)" stroke="${INK}" stroke-width="4">
+        <rect x="-120" y="22" width="240" height="58" rx="16" fill="#B58559"/>
+        <ellipse cx="0" cy="16" rx="134" ry="26" fill="#E3C39C"/>
+        <ellipse cx="0" cy="8" rx="112" ry="18" fill="#F0D8B8"/>
+      </g>
+      ${drawCeramicVessel("cozy_mug","terracotta","heart",480,314,1.05,!1)}
+      <!-- Glaze jars on right -->
+      <g transform="translate(724,334)" stroke="${INK}" stroke-width="3.5">
+        <rect x="0" y="0" width="42" height="54" rx="10" fill="#DA7F5A"/>
+        <rect x="54" y="6" width="42" height="48" rx="10" fill="#7FA985"/>
+        <rect x="108" y="2" width="42" height="52" rx="10" fill="#A790C8"/>
+        <rect x="162" y="8" width="42" height="46" rx="10" fill="#E8B852"/>
+      </g>
+    </g>
+  </svg>`}function renderPotteryShapeSvg(shapeId="cozy_mug",glazeId="terracotta",stampId="heart",fired=!0){const fId=`p83_sh_${shapeId}_paper`;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="${shapeId}">
+    <defs>${paperFilterDef(fId)}</defs>
+    <g filter="url(#${fId})">
+      <rect width="320" height="320" rx="36" fill="#FAF3E8"/>
+      <ellipse cx="160" cy="244" rx="82" ry="18" fill="#DFCEB7"/>
+      ${drawCeramicVessel(shapeId,glazeId,stampId,160,162,1.25,fired)}
+    </g>
+  </svg>`}function renderPotteryStampBadgeSvg(stampId="star"){const fId=`p83_st_${stampId}_paper`,bg={star:"#FBF2DC",heart:"#FCEEEB",polka:"#EEF5EC",leaf:"#F1ECF9"}[stampId]||"#FAF3E8";return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="${stampId}">
+    <defs>${paperFilterDef(fId)}</defs>
+    <g filter="url(#${fId})">
+      <rect width="320" height="320" rx="36" fill="${bg}"/>
+      <circle cx="160" cy="160" r="88" fill="#D99870" stroke="${INK}" stroke-width="5"/>
+      <circle cx="160" cy="160" r="70" fill="#E8B490" stroke="${INK}" stroke-width="3"/>
+      ${drawStampOverlay(stampId,160,160,2.1)}
+    </g>
+  </svg>`}function renderPotteryWheelStageSvg({shapeId="cozy_mug",glazeId="terracotta",stampId="star",wheelSpinning=!1,kilnFired=!1,shelfItems=[]}={}){const fId=`p83_stage_${shapeId}_${glazeId}_paper`,shelfMarkup=shelfItems.slice(0,4).map((item,idx)=>drawCeramicVessel(item.shapeId,item.glazeId,item.stampId,118+idx*96,134,.54,!0)).join("");return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Sihirli \xC7\xF6mlek\xE7i \xC7ark\u0131 Canl\u0131 Sahnesi">
+    <defs>${paperFilterDef(fId)}</defs>
+    <g filter="url(#${fId})">
+      <rect width="960" height="540" fill="#FAF2E4"/>
+      <!-- Top display shelf -->
+      <rect x="52" y="166" width="420" height="18" rx="8" fill="#C79667" stroke="${INK}" stroke-width="3.5"/>
+      ${shelfMarkup||'<text x="262" y="148" text-anchor="middle" fill="#8B7A6C" font-size="16" font-family="sans-serif">Pi\u015Fen seramikler bu rafa dizilir</text>'}
+      <!-- Warm kiln on right -->
+      <g transform="translate(658,136)" stroke="${INK}" stroke-width="4" stroke-linejoin="round">
+        <path d="M18 264 V116 Q18 22 126 22 Q234 22 234 116 V264 Z" fill="#D57B5A"/>
+        <path d="M56 264 V142 Q56 84 126 84 Q196 84 196 142 V264 Z" fill="${kilnFired?"#FFE699":"#6A584C"}"/>
+        ${kilnFired?'<circle cx="126" cy="184" r="44" fill="#F8B44B" opacity="0.6" stroke="none"/>':""}
+        <text x="126" y="64" text-anchor="middle" fill="#FFFDF8" stroke="none" font-size="15" font-weight="bold" font-family="sans-serif">${kilnFired?"SICAK FIRIN A\xC7IK":"SERAM\u0130K FIRINI"}</text>
+      </g>
+      <!-- Bench -->
+      <rect x="0" y="396" width="960" height="144" fill="#DEC4A2" stroke="${INK}" stroke-width="4"/>
+      <!-- Pottery wheel -->
+      <g transform="translate(362,388)" stroke="${INK}" stroke-width="4">
+        <rect x="-126" y="18" width="252" height="56" rx="16" fill="#B58559"/>
+        <ellipse cx="0" cy="14" rx="142" ry="26" fill="#E6C7A0"/>
+        <ellipse cx="0" cy="6" rx="116" ry="18" fill="#F4DFC2"/>
+        ${wheelSpinning?`<path d="M-158 6 Q-140 -16 -110 -12" fill="none" stroke="#C86D4A" stroke-width="4" stroke-linecap="round"/>
+          <path d="M158 6 Q140 -16 110 -12" fill="none" stroke="#C86D4A" stroke-width="4" stroke-linecap="round"/>`:""}
+      </g>
+      <!-- Active clay piece on wheel -->
+      ${drawCeramicVessel(shapeId,glazeId,stampId,362,324,1.15,kilnFired)}
+      ${kilnFired?`<g fill="#F8D264" stroke="${INK}" stroke-width="2.5">
+        <path d="M262 240 L268 252 L280 254 L270 262 L273 274 L262 268 L251 274 L254 262 L244 254 L256 252 Z"/>
+        <path d="M466 232 L471 242 L482 244 L474 251 L476 262 L466 256 L456 262 L458 251 L450 244 L461 242 Z"/>
+      </g>`:""}
+    </g>
+  </svg>`}function playClaySpinCue(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[293.66,349.23,440].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.value=freq;const t=ctx.currentTime+i*.08;gain.gain.setValueAtTime(.001,t),gain.gain.exponentialRampToValueAtTime(.11,t+.02),gain.gain.exponentialRampToValueAtTime(.001,t+.22),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.24)})}catch{}}function playStampTapCue(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle",osc.frequency.setValueAtTime(520,ctx.currentTime),osc.frequency.exponentialRampToValueAtTime(340,ctx.currentTime+.12),gain.gain.setValueAtTime(.13,ctx.currentTime),gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.14),osc.connect(gain),gain.connect(ctx.destination),osc.start(),osc.stop(ctx.currentTime+.15)}catch{}}function playKilnChimeCue(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[587.33,739.99,880,1174.66].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle",osc.frequency.value=freq;const t=ctx.currentTime+i*.1;gain.gain.setValueAtTime(.001,t),gain.gain.exponentialRampToValueAtTime(.13,t+.02),gain.gain.exponentialRampToValueAtTime(.001,t+.34),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.36)})}catch{}}function getMagicPotteryAssets(){return[...POTTERY_SCENES_2.map(s=>({id:`scene_${s.id}`,filename:`scene-${s.id.replace(/_/g,"-")}.svg`,title:s.titleTr,category:"scene-16x9",viewBox:"0 0 960 540",svg:renderPotterySceneSvg(s.id)})),...POTTERY_SHAPES_4.map(sh=>({id:`shape_${sh.id}`,filename:`shape-${sh.id.replace(/_/g,"-")}.svg`,title:sh.titleTr,category:"pottery-shape",viewBox:"0 0 320 320",svg:renderPotteryShapeSvg(sh.id,sh.defaultGlaze,sh.defaultStamp,!0)})),...POTTERY_STAMPS_4.map(st=>({id:`stamp_${st.id}`,filename:`stamp-${st.id.replace(/_/g,"-")}.svg`,title:st.titleTr,category:"pottery-stamp",viewBox:"0 0 320 320",svg:renderPotteryStampBadgeSvg(st.id)}))]}typeof window<"u"&&(window.BDS_PACK83={POTTERY_SCENES_2,POTTERY_SHAPES_4,POTTERY_GLAZES_4,POTTERY_STAMPS_4,renderPotterySceneSvg,renderPotteryShapeSvg,renderPotteryStampBadgeSvg,renderPotteryWheelStageSvg,playClaySpinCue,playStampTapCue,playKilnChimeCue,getMagicPotteryAssets})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}function escapeXml(str){return String(str||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;")}const FLORIST_SCENES_2=[{id:"sunny_florist_shop",titleTr:"G\xFCne\u015Fli \xC7i\xE7ek\xE7i D\xFCkk\xE2n\u0131",titleEn:"Sunny Florist Shop",subtitleTr:"Taze mevsim \xE7i\xE7ekleri ve kurdeleler masada haz\u0131r!"},{id:"ribbon_wrapping_desk",titleTr:"Kurdeleli Buket Masas\u0131",titleEn:"Ribbon Bouquet Wrapping Desk",subtitleTr:"Sevdiklerine \xF6zel sevgi buketi ve hediye kart\u0131 haz\u0131rla."}],SEASONAL_FLOWERS_4=[{id:"tulip",titleTr:"Pembe Lale",titleEn:"Pink Tulip",color:"#E97D90"},{id:"daisy",titleTr:"G\xFCne\u015F Papatyas\u0131",titleEn:"Sunny Daisy",color:"#F6D258"},{id:"lavender",titleTr:"Mis Lavanta",titleEn:"Sweet Lavender",color:"#9F86C9"},{id:"sunflower",titleTr:"Ne\u015Feli Ay\xE7i\xE7e\u011Fi",titleEn:"Happy Sunflower",color:"#EDA73B"}],BOUQUET_VASES_4=[{id:"wicker_basket",titleTr:"Has\u0131r Sepet",titleEn:"Wicker Basket",color:"#D8A972"},{id:"cream_pitcher",titleTr:"Krem S\xFCrahi",titleEn:"Cream Pitcher",color:"#F4EAE0"},{id:"kraft_wrap",titleTr:"Kurdeleli K\xE2\u011F\u0131t",titleEn:"Ribboned Paper",color:"#E3C39C"},{id:"glass_jar",titleTr:"P\u0131r\u0131lt\u0131l\u0131 Kavanoz",titleEn:"Sparkle Jar",color:"#CBE7F4"}],GIFT_RECIPIENTS_4=[{id:"mom",titleTr:"Anneci\u011Fime",titleEn:"For Mom",noteTr:"Sana bah\xE7emin en g\xFCzel \xE7i\xE7eklerini toplad\u0131m!",noteEn:"I picked my prettiest garden flowers for you!"},{id:"dad",titleTr:"Babac\u0131\u011F\u0131ma",titleEn:"For Dad",noteTr:"Seninle her g\xFCn g\xFCne\u015F gibi s\u0131cac\u0131k!",noteEn:"Every day with you feels warm like sunshine!"},{id:"grandparents",titleTr:"B\xFCy\xFCkanneme & Dedeme",titleEn:"For Grandma & Grandpa",noteTr:"Sizi kocaman seviyorum, mis kokulu buketim sizin!",noteEn:"I love you so much, this fragrant bouquet is for you!"},{id:"friend",titleTr:"En \u0130yi Arkada\u015F\u0131ma",titleEn:"For My Best Friend",noteTr:"Birlikte oyun oynamak d\xFCnyan\u0131n en g\xFCzel \u015Feyi!",noteEn:"Playing together is the happiest thing in the world!"}];function drawFlowerHead(flowerId,x,y,scale=1,angle=0){let head="";return flowerId==="tulip"?head=`
+      <path d="M0 0 C-24 -6 -28 -36 -14 -50 L0 -34 L14 -50 C28 -36 24 -6 0 0 Z" fill="#E97D90"/>
+      <path d="M-12 -36 Q0 -56 12 -36" fill="#F4A0AE"/>`:flowerId==="daisy"?head=`
+      <g fill="#FFFDF8">
+        <ellipse cx="0" cy="-22" rx="9" ry="16"/>
+        <ellipse cx="20" cy="-8" rx="9" ry="16" transform="rotate(72 20 -8)"/>
+        <ellipse cx="13" cy="18" rx="9" ry="16" transform="rotate(144 13 18)"/>
+        <ellipse cx="-13" cy="18" rx="9" ry="16" transform="rotate(216 -13 18)"/>
+        <ellipse cx="-20" cy="-8" rx="9" ry="16" transform="rotate(288 -20 -8)"/>
+      </g>
+      <circle cx="0" cy="0" r="14" fill="#F6D258"/>`:flowerId==="lavender"?head=`
+      <g fill="#A288CC">
+        <ellipse cx="0" cy="-42" rx="8" ry="11"/>
+        <ellipse cx="-10" cy="-26" rx="8" ry="10"/>
+        <ellipse cx="10" cy="-26" rx="8" ry="10"/>
+        <ellipse cx="-11" cy="-10" rx="8" ry="10"/>
+        <ellipse cx="11" cy="-10" rx="8" ry="10"/>
+        <ellipse cx="0" cy="4" rx="9" ry="10"/>
+      </g>`:head=`
+      <g fill="#F6C851">
+        <circle cx="0" cy="-24" r="12"/>
+        <circle cx="22" cy="-12" r="12"/>
+        <circle cx="22" cy="12" r="12"/>
+        <circle cx="0" cy="24" r="12"/>
+        <circle cx="-22" cy="12" r="12"/>
+        <circle cx="-22" cy="-12" r="12"/>
+      </g>
+      <circle cx="0" cy="0" r="18" fill="#8C593B"/>`,`<g transform="translate(${x},${y}) rotate(${angle}) scale(${scale})" stroke="${INK}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="0" y1="0" x2="0" y2="112" stroke="#629B59" stroke-width="7"/>
+    <path d="M0 64 Q-26 50 -20 34 Q-4 40 0 64 Z" fill="#88BC7B"/>
+    <path d="M0 78 Q26 66 20 50 Q4 54 0 78 Z" fill="#7AB06E"/>
+    ${head}
+  </g>`}function drawVaseVessel(vaseId,cx,cy,scale=1){let body="";return vaseId==="wicker_basket"?body=`
+      <path d="M-76 -16 H76 L60 66 Q56 80 0 80 Q-56 80 -60 66 Z" fill="#D8A972"/>
+      <rect x="-82" y="-30" width="164" height="20" rx="10" fill="#E6BE8A"/>
+      <line x1="-54" y1="8" x2="54" y2="8" stroke-width="3"/>
+      <line x1="-48" y1="36" x2="48" y2="36" stroke-width="3"/>
+      <line x1="-26" y1="-10" x2="-22" y2="74" stroke-width="3"/>
+      <line x1="26" y1="-10" x2="22" y2="74" stroke-width="3"/>`:vaseId==="cream_pitcher"?body=`
+      <path d="M54 -28 Q92 -28 92 8 Q92 44 52 44" fill="none" stroke="#F4EAE0" stroke-width="14"/>
+      <path d="M54 -28 Q92 -28 92 8 Q92 44 52 44" fill="none" stroke="${INK}" stroke-width="4"/>
+      <path d="M-50 -48 H50 L62 46 Q62 80 0 80 Q-62 80 -62 46 Z" fill="#FAF2E8"/>
+      <path d="M-48 16 H48" stroke="#E57A6B" stroke-width="8"/>`:vaseId==="kraft_wrap"?body=`
+      <polygon points="-78,-36 78,-36 26,82 -26,82" fill="#E3C39C"/>
+      <path d="M-38 22 H38" stroke="#E57A6B" stroke-width="12"/>
+      <ellipse cx="-16" cy="22" rx="16" ry="10" fill="#EB8C7D"/>
+      <ellipse cx="16" cy="22" rx="16" ry="10" fill="#EB8C7D"/>
+      <circle cx="0" cy="22" r="8" fill="#F8D87B"/>`:body=`
+      <rect x="-58" y="-32" width="116" height="112" rx="28" fill="#D5EDF8" opacity="0.9"/>
+      <rect x="-46" y="-48" width="92" height="18" rx="8" fill="#E6F5FC"/>
+      <path d="M-34 -8 V56" stroke="#FFFDF8" stroke-width="6" opacity="0.8"/>
+      <path d="M-54 12 H54" stroke="#E89D72" stroke-width="8"/>`,`<g transform="translate(${cx},${cy}) scale(${scale})" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${body}</g>`}function renderFloristSceneSvg(sceneId="sunny_florist_shop"){const fId=`p84_sc_${sceneId}_paper`;return sceneId==="ribbon_wrapping_desk"?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Kurdeleli Buket Masas\u0131">
+      <defs>${paperFilterDef(fId)}</defs>
+      <g filter="url(#${fId})">
+        <rect width="960" height="540" fill="#FAF4EA"/>
+        <rect x="0" y="346" width="960" height="194" fill="#DFC5A4" stroke="${INK}" stroke-width="4"/>
+        <!-- Ribbon spools -->
+        <g transform="translate(112,286)" stroke="${INK}" stroke-width="3.5">
+          <rect x="0" y="0" width="44" height="60" rx="8" fill="#EB887A"/>
+          <rect x="64" y="8" width="44" height="52" rx="8" fill="#8BBF88"/>
+          <rect x="128" y="4" width="44" height="56" rx="8" fill="#F3CC68"/>
+        </g>
+        <!-- Sample bouquet -->
+        ${drawFlowerHead("tulip",450,210,.9,-18)}
+        ${drawFlowerHead("daisy",482,186,.95,0)}
+        ${drawFlowerHead("sunflower",518,212,.9,18)}
+        ${drawVaseVessel("kraft_wrap",484,336,1)}
+        <!-- Gift note card -->
+        <g transform="translate(692,286) rotate(6)" stroke="${INK}" stroke-width="3.5">
+          <rect x="0" y="0" width="154" height="106" rx="14" fill="#FFFDF8"/>
+          <path d="M77 44 C64 32 64 20 72 20 C75 20 77 24 77 25 C77 24 79 20 82 20 C90 20 90 32 77 44 Z" fill="#EB8277"/>
+          <line x1="28" y1="68" x2="126" y2="68"/>
+          <line x1="42" y1="84" x2="112" y2="84"/>
+        </g>
+      </g>
+    </svg>`:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="G\xFCne\u015Fli \xC7i\xE7ek\xE7i D\xFCkk\xE2n\u0131">
+    <defs>${paperFilterDef(fId)}</defs>
+    <g filter="url(#${fId})">
+      <rect width="960" height="540" fill="#EFF7EC"/>
+      <!-- Striped pastel awning -->
+      <g stroke="${INK}" stroke-width="4" stroke-linejoin="round">
+        <path d="M0 0 H960 V86 Q912 114 864 86 Q816 114 768 86 Q720 114 672 86 Q624 114 576 86 Q528 114 480 86 Q432 114 384 86 Q336 114 288 86 Q240 114 192 86 Q144 114 96 86 Q48 114 0 86 Z" fill="#F29587"/>
+        <rect x="96" y="0" width="96" height="86" fill="#FFFDF8"/>
+        <rect x="288" y="0" width="96" height="86" fill="#FFFDF8"/>
+        <rect x="480" y="0" width="96" height="86" fill="#FFFDF8"/>
+        <rect x="672" y="0" width="96" height="86" fill="#FFFDF8"/>
+        <rect x="864" y="0" width="96" height="86" fill="#FFFDF8"/>
+      </g>
+      <!-- Counter -->
+      <rect x="0" y="388" width="960" height="152" fill="#DFC39F" stroke="${INK}" stroke-width="4"/>
+      ${drawFlowerHead("tulip",210,260,.9,-10)}
+      ${drawFlowerHead("daisy",260,252,.9,10)}
+      ${drawVaseVessel("wicker_basket",235,368,.92)}
+      ${drawFlowerHead("lavender",690,250,.9,-12)}
+      ${drawFlowerHead("sunflower",742,254,.9,12)}
+      ${drawVaseVessel("cream_pitcher",716,368,.92)}
+    </g>
+  </svg>`}function renderFlowerStemSvg(flowerId="tulip"){const fId=`p84_fl_${flowerId}_paper`;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="${flowerId}">
+    <defs>${paperFilterDef(fId)}</defs>
+    <g filter="url(#${fId})">
+      <rect width="320" height="320" rx="36" fill="#FAF5EA"/>
+      ${drawFlowerHead(flowerId,160,134,1.45,0)}
+    </g>
+  </svg>`}function renderVaseOptionSvg(vaseId="wicker_basket"){const fId=`p84_vs_${vaseId}_paper`;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="${vaseId}">
+    <defs>${paperFilterDef(fId)}</defs>
+    <g filter="url(#${fId})">
+      <rect width="320" height="320" rx="36" fill="#F8F2E8"/>
+      ${drawVaseVessel(vaseId,160,174,1.25)}
+    </g>
+  </svg>`}const BOUQUET_SLOTS=[{x:480,y:174,angle:0},{x:422,y:194,angle:-18},{x:538,y:194,angle:18},{x:374,y:224,angle:-30},{x:586,y:224,angle:30},{x:480,y:136,angle:4}];function renderBouquetStageSvg({vaseId="wicker_basket",flowerIds=["tulip","daisy","sunflower"],watered=!1,recipientId="mom"}={}){const fId=`p84_stage_${vaseId}_paper`,rec=GIFT_RECIPIENTS_4.find(r=>r.id===recipientId)||GIFT_RECIPIENTS_4[0],flowersMarkup=flowerIds.slice(0,6).map((fl,idx)=>{const slot=BOUQUET_SLOTS[idx%BOUQUET_SLOTS.length];return drawFlowerHead(fl,slot.x,slot.y,1,slot.angle)}).join(""),dropsMarkup=watered?`<g fill="#8AD0F2" stroke="${INK}" stroke-width="2.5">
+        <path d="M352 138 Q362 154 352 162 Q342 154 352 138 Z"/>
+        <path d="M446 96 Q456 112 446 120 Q436 112 446 96 Z"/>
+        <path d="M562 114 Q572 130 562 138 Q552 130 562 114 Z"/>
+        <path d="M624 166 Q634 182 624 190 Q614 182 624 166 Z"/>
+      </g>`:"";return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Sevgi Buketi Canl\u0131 Sahnesi">
+    <defs>${paperFilterDef(fId)}</defs>
+    <g filter="url(#${fId})">
+      <rect width="960" height="540" fill="#F4F8EF"/>
+      <!-- Soft pastel wall arch -->
+      <path d="M180 410 V210 Q180 62 480 62 Q780 62 780 210 V410 Z" fill="#FFFDF8" stroke="${INK}" stroke-width="3.5"/>
+      <!-- Florist wooden bench -->
+      <rect x="0" y="402" width="960" height="138" fill="#DFC39F" stroke="${INK}" stroke-width="4"/>
+      ${flowersMarkup||'<text x="480" y="250" text-anchor="middle" fill="#8B7A6C" font-size="20" font-family="sans-serif">Buketine \xE7i\xE7ek eklemek i\xE7in a\u015Fa\u011F\u0131dan se\xE7</text>'}
+      ${drawVaseVessel(vaseId,480,356,1.18)}
+      ${dropsMarkup}
+      <!-- Attached hanging gift tag -->
+      <g transform="translate(652,324) rotate(-5)" stroke="${INK}" stroke-width="3.5">
+        <rect x="0" y="0" width="218" height="92" rx="16" fill="#FFFDF8"/>
+        <circle cx="18" cy="46" r="6" fill="#E57A6B"/>
+        <text x="116" y="40" text-anchor="middle" fill="${INK}" stroke="none" font-size="16" font-weight="bold" font-family="sans-serif">${escapeXml(rec.titleTr)}</text>
+        <text x="116" y="66" text-anchor="middle" fill="#78685D" stroke="none" font-size="12" font-family="sans-serif">Sevgi Buketi Notu</text>
+      </g>
+    </g>
+  </svg>`}function buildLoveBouquetCardSvg({childName="Minik K\xE2\u015Fif",vaseId="wicker_basket",flowerIds=["tulip","daisy","lavender","sunflower"],recipientId="mom",lang="tr"}={}){const rec=GIFT_RECIPIENTS_4.find(r=>r.id===recipientId)||GIFT_RECIPIENTS_4[0],recipientTitle=lang==="en"?rec.titleEn:rec.titleTr,noteText=lang==="en"?rec.noteEn:rec.noteTr,safeName=escapeXml(childName||"Minik K\xE2\u015Fif"),subtitle=lang==="en"?`Handmade with love by ${safeName}`:`${safeName} taraf\u0131ndan sevgiyle haz\u0131rland\u0131`,footerLine=lang==="en"?"Boya \xB7 Duy \xB7 S\xF6yle \xB7 Love Bouquet Keepsake Card":"Boya \xB7 Duy \xB7 S\xF6yle \xB7 Sevgi Buketi Hat\u0131ra Kart\u0131",cardSlots=[{x:350,y:344,angle:0},{x:292,y:364,angle:-18},{x:408,y:364,angle:18},{x:248,y:394,angle:-28},{x:452,y:394,angle:28},{x:350,y:304,angle:4}],flowersMarkup=(flowerIds.length?flowerIds:["tulip","daisy","sunflower"]).slice(0,6).map((fl,idx)=>{const slot=cardSlots[idx%cardSlots.length];return drawFlowerHead(fl,slot.x,slot.y,1.15,slot.angle)}).join("");return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="1200" height="850" role="img" aria-label="Sevgi Buketi Hediye Kart\u0131">
+    <defs>${paperFilterDef("p84_giftcard_paper")}</defs>
+    <g filter="url(#p84_giftcard_paper)">
+      <rect width="1200" height="850" fill="#FAF5EA"/>
+      <rect x="34" y="34" width="1132" height="782" rx="36" fill="#FFFDF8" stroke="${INK}" stroke-width="5"/>
+      <rect x="54" y="54" width="1092" height="742" rx="26" fill="none" stroke="#DFC8A8" stroke-width="4" stroke-dasharray="14 10"/>
+      <!-- Left floral medallion stage -->
+      <circle cx="350" cy="435" r="244" fill="#F2F7EE" stroke="#DCE8D6" stroke-width="4"/>
+      ${flowersMarkup}
+      ${drawVaseVessel(vaseId,350,548,1.38)}
+      <!-- Right editorial greeting message -->
+      <text x="858" y="210" text-anchor="middle" fill="#6FA07A" font-size="22" font-weight="700" font-family="sans-serif">${lang==="en"?"SEASONAL FLOWER GIFT":"MEVS\u0130M \xC7\u0130\xC7EKLER\u0130 HED\u0130YES\u0130"}</text>
+      <text x="858" y="294" text-anchor="middle" fill="${INK}" font-size="50" font-weight="800" font-family="Georgia, serif">${escapeXml(recipientTitle)}</text>
+      <line x1="690" y1="330" x2="1026" y2="330" stroke="#E5D5BE" stroke-width="4" stroke-linecap="round"/>
+      <text x="858" y="408" text-anchor="middle" fill="#5A4B42" font-size="26" font-family="sans-serif">${escapeXml(noteText)}</text>
+      <!-- Heart seal -->
+      <g transform="translate(858,522)" stroke="${INK}" stroke-width="4">
+        <circle cx="0" cy="0" r="54" fill="#FBE5A4"/>
+        <path d="M0 24 C-30 4 -30 -20 -11 -20 C-3 -20 0 -12 0 -10 C0 -12 3 -20 11 -20 C30 -20 30 4 0 24 Z" fill="#E97D90"/>
+      </g>
+      <text x="858" y="636" text-anchor="middle" fill="${INK}" font-size="28" font-weight="700" font-family="sans-serif">${subtitle}</text>
+      <text x="600" y="756" text-anchor="middle" fill="#8C7B6E" font-size="18" font-family="sans-serif">${footerLine}</text>
+    </g>
+  </svg>`}function playFlowerPickCue(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.setValueAtTime(659.25,ctx.currentTime),osc.frequency.exponentialRampToValueAtTime(880,ctx.currentTime+.12),gain.gain.setValueAtTime(.12,ctx.currentTime),gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.16),osc.connect(gain),gain.connect(ctx.destination),osc.start(),osc.stop(ctx.currentTime+.18)}catch{}}function playWaterSprinkleCue(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[784,987.77,1174.66,1318.5].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.value=freq;const t=ctx.currentTime+i*.065;gain.gain.setValueAtTime(.001,t),gain.gain.exponentialRampToValueAtTime(.09,t+.015),gain.gain.exponentialRampToValueAtTime(.001,t+.16),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.18)})}catch{}}function playBouquetGiftChime(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[523.25,659.25,783.99,1046.5,1318.5].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle",osc.frequency.value=freq;const t=ctx.currentTime+i*.09;gain.gain.setValueAtTime(.001,t),gain.gain.exponentialRampToValueAtTime(.12,t+.02),gain.gain.exponentialRampToValueAtTime(.001,t+.32),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.34)})}catch{}}function getFloristBouquetAssets(){return[...FLORIST_SCENES_2.map(s=>({id:`scene_${s.id}`,filename:`scene-${s.id.replace(/_/g,"-")}.svg`,title:s.titleTr,category:"scene-16x9",viewBox:"0 0 960 540",svg:renderFloristSceneSvg(s.id)})),...SEASONAL_FLOWERS_4.map(f=>({id:`flower_${f.id}`,filename:`flower-${f.id.replace(/_/g,"-")}.svg`,title:f.titleTr,category:"seasonal-flower",viewBox:"0 0 320 320",svg:renderFlowerStemSvg(f.id)})),...BOUQUET_VASES_4.map(v=>({id:`vase_${v.id}`,filename:`vase-${v.id.replace(/_/g,"-")}.svg`,title:v.titleTr,category:"bouquet-vase",viewBox:"0 0 320 320",svg:renderVaseOptionSvg(v.id)}))]}typeof window<"u"&&(window.BDS_PACK84={FLORIST_SCENES_2,SEASONAL_FLOWERS_4,BOUQUET_VASES_4,GIFT_RECIPIENTS_4,renderFloristSceneSvg,renderFlowerStemSvg,renderVaseOptionSvg,renderBouquetStageSvg,buildLoveBouquetCardSvg,playFlowerPickCue,playWaterSprinkleCue,playBouquetGiftChime,getFloristBouquetAssets})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}const LIGHTHOUSE_SCENES_2=[{id:"golden_harbor",titleTr:"G\xFCn Bat\u0131m\u0131 Deniz Feneri Liman\u0131",titleEn:"Sunset Lighthouse Harbor",subtitleTr:"S\u0131cak fener \u0131\u015F\u0131\u011F\u0131 k\xFC\xE7\xFCk teknelere g\xFCvenle yol g\xF6sterir!"},{id:"starlit_beacon_bay",titleTr:"Y\u0131ld\u0131zl\u0131 Sakin Kaptan Koyu",titleEn:"Starlit Calm Captain Bay",subtitleTr:"Dost yelkenliler dalgalar \xFCzerinde ne\u015Feyle s\xFCz\xFCl\xFCr."}],HARBOR_BOATS_4=[{id:"blue_sailboat",titleTr:"Mavi Yelkenli",titleEn:"Blue Sailboat",hullColor:"#5B98BD",sailColor:"#FFFDF8",stampId:"seagull",lineTr:"Mavi Yelkenli fener \u0131\u015F\u0131\u011F\u0131n\u0131 g\xF6rd\xFC ve g\xFCvenle iskeleye yana\u015Ft\u0131!",lineEn:"The Blue Sailboat saw the beacon and docked safely at the pier!"},{id:"yellow_fisher",titleTr:"Sar\u0131 Bal\u0131k\xE7\u0131",titleEn:"Sunny Fisher Boat",hullColor:"#EAB952",sailColor:"#FCE8B2",stampId:"lighthouse",lineTr:"Sar\u0131 Bal\u0131k\xE7\u0131 sakin dalgalarla limana ula\u015Ft\u0131, aferin kaptan!",lineEn:"The Sunny Fisher Boat sailed gently into harbor, well done captain!"},{id:"red_tugboat",titleTr:"K\u0131rm\u0131z\u0131 R\xF6mork\xF6r",titleEn:"Friendly Red Tugboat",hullColor:"#DF6F59",sailColor:"#FAD7CC",stampId:"compass",lineTr:"K\u0131rm\u0131z\u0131 R\xF6mork\xF6r d\xFCd\xFC\u011F\xFCn\xFC \xF6tt\xFCrd\xFC ve dost\xE7a selam verdi!",lineEn:"The Friendly Red Tugboat tooted its horn and waved hello!"},{id:"green_explorer",titleTr:"Ye\u015Fil K\xE2\u015Fif",titleEn:"Green Explorer Boat",hullColor:"#6EA37D",sailColor:"#E1F0E4",stampId:"anchor",lineTr:"Ye\u015Fil K\xE2\u015Fif pusulas\u0131yla yolunu buldu ve liman damgas\u0131n\u0131 kazand\u0131!",lineEn:"The Green Explorer found its way with the compass and earned a stamp!"}],SAIL_EMBLEMS_4=[{id:"star",titleTr:"Y\u0131ld\u0131z Armas\u0131",titleEn:"Star Emblem"},{id:"whale",titleTr:"Balina Armas\u0131",titleEn:"Whale Emblem"},{id:"sun",titleTr:"G\xFCne\u015F Armas\u0131",titleEn:"Sun Emblem"},{id:"heart",titleTr:"Kalp Armas\u0131",titleEn:"Heart Emblem"}],HARBOR_STAMPS_4=[{id:"seagull",titleTr:"Mart\u0131 Damgas\u0131",titleEn:"Seagull Stamp",accent:"#69A4C7"},{id:"lighthouse",titleTr:"Deniz Feneri Damgas\u0131",titleEn:"Lighthouse Stamp",accent:"#DF6F59"},{id:"compass",titleTr:"Pusula Damgas\u0131",titleEn:"Compass Stamp",accent:"#E4B24B"},{id:"anchor",titleTr:"\xC7apa Damgas\u0131",titleEn:"Anchor Stamp",accent:"#6FA07A"}];function drawSailEmblem(emblemId,cx,cy,scale=1){return emblemId==="star"?`<g transform="translate(${cx},${cy}) scale(${scale})" fill="#F6CA58" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M0 -14 L4 -4 L14 -4 L6 3 L9 13 L0 7 L-9 13 L-6 3 L-14 -4 L-4 -4 Z"/>
+    </g>`:emblemId==="whale"?`<g transform="translate(${cx},${cy}) scale(${scale})" fill="#78B4D6" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M-16 4 Q-16 -10 2 -10 Q14 -10 16 2 Q16 10 -4 10 Q-14 10 -16 4 Z"/>
+      <path d="M14 2 L22 -6 L20 6 Z"/>
+    </g>`:emblemId==="sun"?`<g transform="translate(${cx},${cy}) scale(${scale})" fill="#F6C851" stroke="${INK}" stroke-width="2.5">
+      <circle cx="0" cy="0" r="10"/>
+    </g>`:`<g transform="translate(${cx},${cy}) scale(${scale})" fill="#EB8277" stroke="${INK}" stroke-width="2.5">
+    <path d="M0 12 C-16 1 -16 -12 -6 -12 C-2 -12 0 -7 0 -6 C0 -7 2 -12 6 -12 C16 -12 16 1 0 12 Z"/>
+  </g>`}function drawBoatFigure(boatId,cx,cy,scale=1,emblemId="star"){const b=HARBOR_BOATS_4.find(item=>item.id===boatId)||HARBOR_BOATS_4[0];return`<g transform="translate(${cx},${cy}) scale(${scale})" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Mast -->
+    <line x1="0" y1="0" x2="0" y2="-104" stroke="#8C623D" stroke-width="6"/>
+    <!-- Main sail -->
+    <path d="M4 -98 Q64 -62 56 -12 H4 Z" fill="${b.sailColor}"/>
+    <!-- Front jib sail -->
+    <path d="M-4 -86 L-44 -14 H-4 Z" fill="#FFFDF8"/>
+    ${drawSailEmblem(emblemId,26,-44,.9)}
+    <!-- Hull -->
+    <path d="M-68 -6 H68 L50 32 Q42 40 0 40 Q-42 40 -50 32 Z" fill="${b.hullColor}"/>
+    <line x1="-54" y1="12" x2="54" y2="12" stroke="#FAF2E4" stroke-width="5"/>
+    <!-- Cozy porthole -->
+    <circle cx="-18" cy="22" r="6" fill="#FBE18B" stroke-width="2.5"/>
+    <circle cx="18" cy="22" r="6" fill="#FBE18B" stroke-width="2.5"/>
+  </g>`}function drawLighthouseTower(x,y,scale=1,beaconOn=!0){return`<g transform="translate(${x},${y}) scale(${scale})" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    ${beaconOn?`<polygon points="56,74 440,8 440,142" fill="#FBE18B" opacity="0.34" stroke="none"/>
+      <polygon points="56,74 360,36 360,114" fill="#FFF3B8" opacity="0.4" stroke="none"/>`:""}
+    <!-- Rocky headland -->
+    <path d="M-38 286 Q10 236 58 242 Q108 238 148 286 Z" fill="#9E9489"/>
+    <!-- Striped tower -->
+    <polygon points="18,248 34,92 78,92 94,248" fill="#FFFDF8"/>
+    <polygon points="24,196 29,154 83,154 88,196" fill="#E06D58"/>
+    <polygon points="31,126 34,92 78,92 81,126" fill="#E06D58"/>
+    <!-- Lantern balcony -->
+    <rect x="24" y="84" width="64" height="12" rx="5" fill="#5E524B"/>
+    <rect x="34" y="48" width="44" height="36" rx="6" fill="${beaconOn?"#FCE07E":"#DCE7EE"}"/>
+    <!-- Red dome roof -->
+    <path d="M28 50 Q56 16 84 50 Z" fill="#D96B52"/>
+    <circle cx="56" cy="22" r="6" fill="#F4C75C"/>
+    <!-- Little wooden door -->
+    <path d="M44 248 V214 Q44 204 56 204 Q68 204 68 214 V248 Z" fill="#B58152"/>
+  </g>`}function renderLighthouseSceneSvg(sceneId="golden_harbor"){const fId=`p85_sc_${sceneId}_paper`,isNight=sceneId==="starlit_beacon_bay";return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="${sceneId}">
+    <defs>
+      ${paperFilterDef(fId)}
+      <linearGradient id="p85_sky_${sceneId}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${isNight?"#354361":"#FCE0B8"}"/>
+        <stop offset="100%" stop-color="${isNight?"#576C8F":"#FAF1DE"}"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${fId})">
+      <rect width="960" height="540" fill="url(#p85_sky_${sceneId})"/>
+      ${isNight?`<circle cx="788" cy="96" r="36" fill="#FCE59B" stroke="${INK}" stroke-width="3.5"/>
+           <circle cx="420" cy="84" r="5" fill="#FFFDF8"/><circle cx="540" cy="64" r="4" fill="#FFFDF8"/><circle cx="640" cy="110" r="5" fill="#FFFDF8"/>`:`<circle cx="776" cy="114" r="46" fill="#FBE08A" stroke="${INK}" stroke-width="4"/>`}
+      <!-- Calm sea -->
+      <rect x="0" y="346" width="960" height="194" fill="${isNight?"#4E7D9E":"#85C0DC"}" stroke="${INK}" stroke-width="4"/>
+      <path d="M0 398 Q120 378 240 398 T480 398 T720 398 T960 398" fill="none" stroke="#FFFDF8" stroke-width="4" opacity="0.55" stroke-linecap="round"/>
+      <path d="M60 462 Q180 442 300 462 T540 462 T780 462 T960 462" fill="none" stroke="#FFFDF8" stroke-width="4" opacity="0.45" stroke-linecap="round"/>
+      ${drawLighthouseTower(96,108,1.05,!0)}
+      ${drawBoatFigure("blue_sailboat",590,386,1.05,"star")}
+      ${drawBoatFigure("yellow_fisher",790,412,.85,"sun")}
+    </g>
+  </svg>`}function renderHarborBoatSvg(boatId="blue_sailboat",emblemId="star"){const fId=`p85_bt_${boatId}_paper`;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="${boatId}">
+    <defs>${paperFilterDef(fId)}</defs>
+    <g filter="url(#${fId})">
+      <rect width="320" height="320" rx="36" fill="#ECF6FB"/>
+      <path d="M0 228 Q80 210 160 228 T320 228 V320 H0 Z" fill="#9FD0E8" stroke="${INK}" stroke-width="4"/>
+      ${drawBoatFigure(boatId,160,206,1.25,emblemId)}
+    </g>
+  </svg>`}function renderHarborStampSvg(stampId="seagull"){const fId=`p85_st_${stampId}_paper`,st=HARBOR_STAMPS_4.find(s=>s.id===stampId)||HARBOR_STAMPS_4[0],motif={seagull:`<path d="M92 162 Q126 120 160 154 Q194 120 228 162" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>
+              <path d="M118 198 Q140 174 160 192 Q180 174 202 198" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`,lighthouse:`<polygon points="140,218 148,128 172,128 180,218" fill="#FFFDF8" stroke="${INK}" stroke-width="4"/>
+                 <rect x="145" y="156" width="30" height="22" fill="#DF6F59" stroke="${INK}" stroke-width="3.5"/>
+                 <path d="M142 128 Q160 100 178 128 Z" fill="#DF6F59" stroke="${INK}" stroke-width="4"/>`,compass:`<circle cx="160" cy="160" r="54" fill="#FFFDF8" stroke="${INK}" stroke-width="4"/>
+              <polygon points="160,116 172,160 160,204 148,160" fill="#DF6F59" stroke="${INK}" stroke-width="3.5"/>
+              <circle cx="160" cy="160" r="8" fill="#F4C75C" stroke="${INK}" stroke-width="3"/>`,anchor:`<g stroke="${INK}" stroke-width="7" stroke-linecap="round" fill="none">
+              <circle cx="160" cy="116" r="12"/>
+              <line x1="160" y1="128" x2="160" y2="206"/>
+              <line x1="132" y1="150" x2="188" y2="150"/>
+              <path d="M118 184 Q160 228 202 184"/>
+            </g>`}[stampId]||"";return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="${st.titleTr}">
+    <defs>${paperFilterDef(fId)}</defs>
+    <g filter="url(#${fId})">
+      <rect width="320" height="320" rx="36" fill="#FAF4E8"/>
+      <circle cx="160" cy="160" r="106" fill="${st.accent}" opacity="0.22" stroke="${INK}" stroke-width="4" stroke-dasharray="10 8"/>
+      <circle cx="160" cy="160" r="84" fill="#FFFDF8" stroke="${INK}" stroke-width="4"/>
+      ${motif}
+    </g>
+  </svg>`}function renderLighthouseHarborStageSvg({beaconOn=!0,selectedBoatId="blue_sailboat",sailEmblemId="star",dockedBoats=[]}={}){const fId=`p85_stage_${selectedBoatId}_paper`,isDocked=dockedBoats.includes(selectedBoatId),boatX=isDocked?378:698,boatY=isDocked?396:386;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Deniz Feneri Canl\u0131 Liman Sahnesi">
+    <defs>
+      ${paperFilterDef(fId)}
+      <linearGradient id="p85_st_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${beaconOn?"#3C4D6E":"#DCEEFB"}"/>
+        <stop offset="100%" stop-color="${beaconOn?"#6D85A8":"#FAF3E4"}"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${fId})">
+      <rect width="960" height="540" fill="url(#p85_st_sky)"/>
+      ${beaconOn?`<circle cx="826" cy="92" r="34" fill="#FCE59B" stroke="${INK}" stroke-width="3.5"/>
+           <circle cx="490" cy="72" r="4.5" fill="#FFFDF8"/><circle cx="628" cy="112" r="5" fill="#FFFDF8"/><circle cx="712" cy="68" r="4" fill="#FFFDF8"/>`:`<circle cx="826" cy="96" r="42" fill="#FBE08A" stroke="${INK}" stroke-width="4"/>`}
+      <!-- Sea -->
+      <rect x="0" y="346" width="960" height="194" fill="${beaconOn?"#4B7D9E":"#85C0DC"}" stroke="${INK}" stroke-width="4"/>
+      <!-- Wooden pier -->
+      <g stroke="${INK}" stroke-width="4" stroke-linejoin="round">
+        <rect x="210" y="392" width="128" height="20" rx="6" fill="#C49263"/>
+        <rect x="234" y="412" width="14" height="56" fill="#9E7147"/>
+        <rect x="302" y="412" width="14" height="56" fill="#9E7147"/>
+      </g>
+      <path d="M0 448 Q120 428 240 448 T480 448 T720 448 T960 448" fill="none" stroke="#FFFDF8" stroke-width="4" opacity="0.5" stroke-linecap="round"/>
+      ${drawLighthouseTower(78,108,1.04,beaconOn)}
+      ${drawBoatFigure(selectedBoatId,boatX,boatY,1.08,sailEmblemId)}
+      ${isDocked?`<g fill="#F9DB76" stroke="${INK}" stroke-width="3">
+        <path d="M378 232 L385 246 L400 248 L389 258 L392 272 L378 264 L364 272 L367 258 L356 248 L371 246 Z"/>
+      </g>`:""}
+    </g>
+  </svg>`}function playHarborBellCue(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[659.25,987.77].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.value=freq;const t=ctx.currentTime+i*.16;gain.gain.setValueAtTime(.001,t),gain.gain.exponentialRampToValueAtTime(.14,t+.02),gain.gain.exponentialRampToValueAtTime(.001,t+.34),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.36)})}catch{}}function playWaveDockCue(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[523.25,659.25,783.99,1046.5].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle",osc.frequency.value=freq;const t=ctx.currentTime+i*.1;gain.gain.setValueAtTime(.001,t),gain.gain.exponentialRampToValueAtTime(.13,t+.02),gain.gain.exponentialRampToValueAtTime(.001,t+.28),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.3)})}catch{}}function getLighthouseHarborAssets(){return[...LIGHTHOUSE_SCENES_2.map(s=>({id:`scene_${s.id}`,filename:`scene-${s.id.replace(/_/g,"-")}.svg`,title:s.titleTr,category:"scene-16x9",viewBox:"0 0 960 540",svg:renderLighthouseSceneSvg(s.id)})),...HARBOR_BOATS_4.map(b=>({id:`boat_${b.id}`,filename:`boat-${b.id.replace(/_/g,"-")}.svg`,title:b.titleTr,category:"harbor-boat",viewBox:"0 0 320 320",svg:renderHarborBoatSvg(b.id,"star")})),...HARBOR_STAMPS_4.map(st=>({id:`stamp_${st.id}`,filename:`stamp-${st.id.replace(/_/g,"-")}.svg`,title:st.titleTr,category:"harbor-stamp",viewBox:"0 0 320 320",svg:renderHarborStampSvg(st.id)}))]}typeof window<"u"&&(window.BDS_PACK85={LIGHTHOUSE_SCENES_2,HARBOR_BOATS_4,SAIL_EMBLEMS_4,HARBOR_STAMPS_4,renderLighthouseSceneSvg,renderHarborBoatSvg,renderHarborStampSvg,renderLighthouseHarborStageSvg,playHarborBellCue,playWaveDockCue,getLighthouseHarborAssets})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}const BEEHIVE_SCENES_2=[{id:"sunny_clover_meadow",titleTr:"G\xFCne\u015Fli K\u0131r \xC7i\xE7e\u011Fi & Ar\u0131 Bah\xE7esi",titleEn:"Sunny Clover & Bee Meadow",subtitleTr:"G\xFCl\xFCmseyen t\xFCyl\xFC ar\u0131 \xE7i\xE7eklerin a\xE7mas\u0131na yard\u0131m eder!"},{id:"golden_honey_corner",titleTr:"Alt\u0131n \xC7i\xE7ek Bal\u0131 Kovan K\xF6\u015Fesi",titleEn:"Golden Flower Honey Hive Corner",subtitleTr:"Toplanan nektarlar mis kokulu alt\u0131n bala d\xF6n\xFC\u015F\xFCr."}],MEADOW_BLOSSOMS_4=[{id:"daisy",titleTr:"Beyaz Papatya",titleEn:"White Daisy",x:184,y:344,factTr:"Papatya nektar\u0131 topland\u0131! Ar\u0131lar polen ta\u015F\u0131d\u0131k\xE7a yeni papatyalar a\xE7ar.",factEn:"Daisy nectar collected! As bees carry pollen, new daisies bloom."},{id:"lavender",titleTr:"Mor Lavanta",titleEn:"Purple Lavender",x:342,y:326,factTr:"Mis kokulu lavanta ziyaret edildi! Lavanta bal\u0131 sakinle\u015Ftirici kokar.",factEn:"Sweet lavender visited! Lavender honey smells wonderfully calm."},{id:"linden",titleTr:"Ihlamur \xC7i\xE7e\u011Fi",titleEn:"Linden Blossom",x:496,y:342,factTr:"Ihlamur \xE7i\xE7ekleri g\xFCl\xFCmsedi! Minik ar\u0131m\u0131z kovana alt\u0131n damlalar ta\u015F\u0131yor.",factEn:"Linden blossoms smiled! Our little bee brings golden drops to the hive."},{id:"clover",titleTr:"Pembe Yonca",titleEn:"Pink Clover",x:644,y:354,factTr:"Pembe yonca en tatl\u0131 nektarlardan biridir! Do\u011Fa birlikte b\xFCy\xFCr.",factEn:"Pink clover holds sweet nectar! Nature grows happily together."}],BEE_HONEY_ITEMS_4=[{id:"fluffy_bee",titleTr:"Dost Bal Ar\u0131s\u0131",titleEn:"Friendly Honeybee"},{id:"wooden_hive",titleTr:"Ah\u015Fap Ar\u0131 Kovan\u0131",titleEn:"Wooden Beehive"},{id:"golden_jar",titleTr:"Alt\u0131n Bal Kavanozu",titleEn:"Golden Honey Jar"},{id:"honey_dipper",titleTr:"Ah\u015Fap Bal Ka\u015F\u0131\u011F\u0131",titleEn:"Wooden Honey Dipper"}];function drawFriendlyBee(cx,cy,scale=1){return`<g transform="translate(${cx},${cy}) scale(${scale})" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Soft translucent wings -->
+    <ellipse cx="-12" cy="-26" rx="18" ry="13" transform="rotate(-18 -12 -26)" fill="#FFFDF8" opacity="0.9"/>
+    <ellipse cx="14" cy="-26" rx="18" ry="13" transform="rotate(18 14 -26)" fill="#FFFDF8" opacity="0.9"/>
+    <!-- Fluffy oval body -->
+    <ellipse cx="0" cy="0" rx="34" ry="24" fill="#F8CD56"/>
+    <!-- Cozy stripes -->
+    <path d="M-10 -22 V22" stroke="${INK}" stroke-width="8"/>
+    <path d="M8 -22 V22" stroke="${INK}" stroke-width="8"/>
+    <!-- Smiling face -->
+    <circle cx="-18" cy="-4" r="3.5" fill="${INK}" stroke="none"/>
+    <circle cx="-22" cy="5" r="5" fill="#F29489" opacity="0.6" stroke="none"/>
+    <path d="M-24 6 Q-18 12 -12 6" fill="none" stroke-width="3"/>
+    <!-- Cute antennae -->
+    <path d="M-26 -16 Q-34 -32 -24 -34" fill="none" stroke-width="3"/>
+    <circle cx="-24" cy="-34" r="3" fill="${INK}"/>
+  </g>`}function drawBlossom(blossomId,cx,cy,scale=1,bloomed=!0){const s=bloomed?scale*1.08:scale;let head="";return blossomId==="daisy"?head=`<g fill="#FFFDF8">
+      <ellipse cx="0" cy="-22" rx="9" ry="15"/>
+      <ellipse cx="20" cy="-8" rx="9" ry="15" transform="rotate(72 20 -8)"/>
+      <ellipse cx="13" cy="18" rx="9" ry="15" transform="rotate(144 13 18)"/>
+      <ellipse cx="-13" cy="18" rx="9" ry="15" transform="rotate(216 -13 18)"/>
+      <ellipse cx="-20" cy="-8" rx="9" ry="15" transform="rotate(288 -20 -8)"/>
+    </g>
+    <circle cx="0" cy="0" r="13" fill="#F6D052"/>`:blossomId==="lavender"?head=`<g fill="#A288CC">
+      <ellipse cx="0" cy="-38" rx="8" ry="11"/>
+      <ellipse cx="-10" cy="-22" rx="8" ry="10"/>
+      <ellipse cx="10" cy="-22" rx="8" ry="10"/>
+      <ellipse cx="-10" cy="-6" rx="8" ry="10"/>
+      <ellipse cx="10" cy="-6" rx="8" ry="10"/>
+    </g>`:blossomId==="linden"?head=`<g fill="#F8E28C">
+      <circle cx="-14" cy="-6" r="14"/>
+      <circle cx="14" cy="-6" r="14"/>
+      <circle cx="0" cy="-22" r="14"/>
+      <circle cx="0" cy="8" r="14"/>
+    </g>
+    <circle cx="0" cy="-6" r="9" fill="#9BC98C"/>`:head=`<g fill="#EA8FA4">
+      <circle cx="0" cy="-20" r="12"/>
+      <circle cx="-16" cy="-8" r="12"/>
+      <circle cx="16" cy="-8" r="12"/>
+      <circle cx="-10" cy="8" r="12"/>
+      <circle cx="10" cy="8" r="12"/>
+      <circle cx="0" cy="-4" r="12" fill="#F5B2C1"/>
+    </g>`,`<g transform="translate(${cx},${cy}) scale(${s})" stroke="${INK}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="0" y1="6" x2="0" y2="92" stroke="#629B59" stroke-width="7"/>
+    <path d="M0 54 Q-24 44 -18 30 Q-4 36 0 54 Z" fill="#88BC7B"/>
+    ${head}
+  </g>`}function drawWoodenHive(cx,cy,scale=1){return`<g transform="translate(${cx},${cy}) scale(${scale})" stroke="${INK}" stroke-width="4" stroke-linejoin="round">
+    <ellipse cx="0" cy="64" rx="68" ry="26" fill="#EBBF5A"/>
+    <ellipse cx="0" cy="34" rx="74" ry="28" fill="#F3CD6D"/>
+    <ellipse cx="0" cy="4" rx="66" ry="26" fill="#F8D882"/>
+    <ellipse cx="0" cy="-26" rx="48" ry="22" fill="#FBE29B"/>
+    <path d="M-16 64 V32 Q-16 18 0 18 Q16 18 16 32 V64 Z" fill="#5A463B"/>
+  </g>`}function drawHoneyJar(cx,cy,scale=1,fillLevel=4){const pct=Math.max(0,Math.min(4,fillLevel))/4,fillH=Math.round(78*pct),fillY=46-fillH;return`<g transform="translate(${cx},${cy}) scale(${scale})" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-46" y="-42" width="92" height="96" rx="28" fill="#FFFDF8"/>
+    ${fillH>0?`<rect x="-40" y="${fillY}" width="80" height="${fillH+4}" rx="18" fill="#F2B844" stroke="none"/>`:""}
+    <rect x="-46" y="-42" width="92" height="96" rx="28" fill="none"/>
+    <rect x="-38" y="-60" width="76" height="22" rx="9" fill="#E37B67"/>
+    <path d="M-26 -24 V22" stroke="#FFFDF8" stroke-width="5" opacity="0.75"/>
+  </g>`}function renderBeehiveSceneSvg(sceneId="sunny_clover_meadow"){const fId=`p86_sc_${sceneId}_paper`;return sceneId==="golden_honey_corner"?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Alt\u0131n \xC7i\xE7ek Bal\u0131 Kovan K\xF6\u015Fesi">
+      <defs>${paperFilterDef(fId)}</defs>
+      <g filter="url(#${fId})">
+        <rect width="960" height="540" fill="#FBF3DF"/>
+        <rect x="0" y="388" width="960" height="152" fill="#DFC39B" stroke="${INK}" stroke-width="4"/>
+        ${drawWoodenHive(290,314,1.3)}
+        ${drawHoneyJar(652,344,1.3,4)}
+        ${drawFriendlyBee(478,174,1.25)}
+      </g>
+    </svg>`:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="G\xFCne\u015Fli K\u0131r \xC7i\xE7e\u011Fi ve Ar\u0131 Bah\xE7esi">
+    <defs>
+      ${paperFilterDef(fId)}
+      <linearGradient id="p86_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#D9EFFC"/>
+        <stop offset="100%" stop-color="#FBF6E8"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${fId})">
+      <rect width="960" height="540" fill="url(#p86_sky)"/>
+      <circle cx="122" cy="88" r="44" fill="#FBE08A" stroke="${INK}" stroke-width="4"/>
+      <path d="M0 374 Q240 330 480 366 Q720 402 960 350 V540 H0 Z" fill="#B8D99F" stroke="${INK}" stroke-width="4"/>
+      ${drawBlossom("daisy",180,346,.95,!0)}
+      ${drawBlossom("lavender",330,336,.95,!0)}
+      ${drawBlossom("linden",480,348,.95,!0)}
+      ${drawWoodenHive(770,306,1.15)}
+      ${drawFriendlyBee(396,186,1.15)}
+    </g>
+  </svg>`}function renderMeadowBlossomSvg(blossomId="daisy"){const fId=`p86_bl_${blossomId}_paper`;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="${blossomId}">
+    <defs>${paperFilterDef(fId)}</defs>
+    <g filter="url(#${fId})">
+      <rect width="320" height="320" rx="36" fill="#FAF5E8"/>
+      ${drawBlossom(blossomId,160,146,1.4,!0)}
+    </g>
+  </svg>`}function renderBeeItemSvg(itemId="fluffy_bee"){const fId=`p86_it_${itemId}_paper`,inner={fluffy_bee:drawFriendlyBee(160,164,1.85),wooden_hive:drawWoodenHive(160,160,1.3),golden_jar:drawHoneyJar(160,174,1.4,4),honey_dipper:`<g transform="translate(160,160) rotate(-32)" stroke="${INK}" stroke-width="4.5" stroke-linecap="round">
+      <rect x="-8" y="-12" width="16" height="122" rx="8" fill="#D4A16A"/>
+      <ellipse cx="0" cy="-36" rx="32" ry="38" fill="#E5B46C"/>
+      <line x1="-26" y1="-50" x2="26" y2="-50"/>
+      <line x1="-30" y1="-36" x2="30" y2="-36"/>
+      <line x1="-26" y1="-22" x2="26" y2="-22"/>
+      <path d="M0 -82 Q12 -64 0 -54 Q-12 -64 0 -82 Z" fill="#F2B844"/>
+    </g>`}[itemId]||"";return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="${itemId}">
+    <defs>${paperFilterDef(fId)}</defs>
+    <g filter="url(#${fId})">
+      <rect width="320" height="320" rx="36" fill="#FBF3DF"/>
+      ${inner}
+    </g>
+  </svg>`}function renderBeehiveMeadowStageSvg({activeFlowerId=null,nectarSteps=0,visitedFlowers=[],jarFilled=!1}={}){const fId=`p86_stage_${activeFlowerId||"idle"}_paper`,targetFlower=MEADOW_BLOSSOMS_4.find(f=>f.id===activeFlowerId),beeX=targetFlower?targetFlower.x:744,beeY=targetFlower?targetFlower.y-98:196;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Minik Ar\u0131 Kovan\u0131 Canl\u0131 Bah\xE7e Sahnesi">
+    <defs>
+      ${paperFilterDef(fId)}
+      <linearGradient id="p86_st_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#D9EFFC"/>
+        <stop offset="100%" stop-color="#FBF6E8"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${fId})">
+      <rect width="960" height="540" fill="url(#p86_st_sky)"/>
+      <circle cx="110" cy="86" r="42" fill="#FBE08A" stroke="${INK}" stroke-width="4"/>
+      <path d="M0 378 Q240 338 480 372 Q720 406 960 356 V540 H0 Z" fill="#B8D99F" stroke="${INK}" stroke-width="4"/>
+      <!-- Dotted flight path -->
+      <path d="M744 210 Q560 110 ${beeX} ${beeY}" fill="none" stroke="#E2A83B" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round"/>
+      ${MEADOW_BLOSSOMS_4.map(fl=>drawBlossom(fl.id,fl.x,fl.y,.96,visitedFlowers.includes(fl.id)||activeFlowerId===fl.id)).join("")}
+      ${drawWoodenHive(770,314,1.04)}
+      ${drawHoneyJar(886,376,.88,nectarSteps)}
+      ${drawFriendlyBee(beeX,beeY,1.15)}
+      ${jarFilled?`<g fill="#F9DB76" stroke="${INK}" stroke-width="3">
+        <path d="M886 244 L893 258 L908 260 L897 270 L900 284 L886 276 L872 284 L875 270 L864 260 L879 258 Z"/>
+      </g>`:""}
+    </g>
+  </svg>`}function playBeeHumChime(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[523.25,587.33,659.25].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.value=freq;const t=ctx.currentTime+i*.07;gain.gain.setValueAtTime(.001,t),gain.gain.exponentialRampToValueAtTime(.11,t+.02),gain.gain.exponentialRampToValueAtTime(.001,t+.2),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.22)})}catch{}}function playHoneyHarvestCue(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[587.33,739.99,880,1174.66].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle",osc.frequency.value=freq;const t=ctx.currentTime+i*.1;gain.gain.setValueAtTime(.001,t),gain.gain.exponentialRampToValueAtTime(.13,t+.02),gain.gain.exponentialRampToValueAtTime(.001,t+.32),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.34)})}catch{}}function getHoneybeeHiveAssets(){return[...BEEHIVE_SCENES_2.map(s=>({id:`scene_${s.id}`,filename:`scene-${s.id.replace(/_/g,"-")}.svg`,title:s.titleTr,category:"scene-16x9",viewBox:"0 0 960 540",svg:renderBeehiveSceneSvg(s.id)})),...MEADOW_BLOSSOMS_4.map(b=>({id:`blossom_${b.id}`,filename:`blossom-${b.id.replace(/_/g,"-")}.svg`,title:b.titleTr,category:"meadow-blossom",viewBox:"0 0 320 320",svg:renderMeadowBlossomSvg(b.id)})),...BEE_HONEY_ITEMS_4.map(it=>({id:`item_${it.id}`,filename:`item-${it.id.replace(/_/g,"-")}.svg`,title:it.titleTr,category:"beehive-item",viewBox:"0 0 320 320",svg:renderBeeItemSvg(it.id)}))]}typeof window<"u"&&(window.BDS_PACK86={BEEHIVE_SCENES_2,MEADOW_BLOSSOMS_4,BEE_HONEY_ITEMS_4,renderBeehiveSceneSvg,renderMeadowBlossomSvg,renderBeeItemSvg,renderBeehiveMeadowStageSvg,playBeeHumChime,playHoneyHarvestCue,getHoneybeeHiveAssets})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}function escapeXml(str){return String(str||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;")}const CINEMA_SCENES_2=[{id:"starlit_meadow_screen",titleTr:"Y\u0131ld\u0131zl\u0131 A\xE7\u0131k Hava Masal Sinemas\u0131",titleEn:"Starlit Open-Air Story Cinema",subtitleTr:"Fenerler k\u0131s\u0131l\u0131r, masal perdesinde k\u0131sa filmler ba\u015Flar!"},{id:"ticket_booth_lanterns",titleTr:"S\u0131cak Bilet Gi\u015Fesi & M\u0131s\u0131r Tezg\xE2h\u0131",titleEn:"Cozy Ticket Booth & Popcorn Stand",subtitleTr:"Hat\u0131ra biletini al ve y\u0131ld\u0131zl\u0131 battaniyeni ser."}],MINI_FILMS_4=[{id:"flying_turtle",titleTr:"U\xE7an Kaplumba\u011Fa",titleEn:"The Flying Turtle",accent:"#76AC82",frames:[{tr:"Kare 1: Minik kaplumba\u011Fa Tospik, reng\xE2renk balonlar\u0131 s\u0131rt\u0131na ba\u011Flad\u0131.",en:"Frame 1: Little turtle Tospik tied colorful balloons to its cozy shell."},{tr:"Kare 2: Yumu\u015Fak r\xFCzg\xE2rla papatya \xE7ay\u0131r\u0131n\u0131n \xFCst\xFCnde s\xFCz\xFClmeye ba\u015Flad\u0131!",en:"Frame 2: A gentle breeze lifted it smoothly above the daisy meadow!"},{tr:"Kare 3: Ku\u015Flara el sallay\u0131p ak\u015Fam yeme\u011Fine tam zaman\u0131nda d\xF6nd\xFC!",en:"Frame 3: It waved to the birds and landed right in time for dinner!"}]},{id:"cloud_kitten",titleTr:"Bulutlu Kedi",titleEn:"The Cloud Kitten",accent:"#E9947A",frames:[{tr:"Kare 1: Pamuk kedi g\xF6ky\xFCz\xFCndeki pofuduk bir buluta t\u0131rmand\u0131.",en:"Frame 1: Cotton kitten climbed onto a fluffy white cloud."},{tr:"Kare 2: Bulutun \xFCst\xFCnde s\xFCt rengi y\u0131ld\u0131zlarla saklamba\xE7 oynad\u0131.",en:"Frame 2: It played hide-and-seek with milky stars on the cloud."},{tr:"Kare 3: G\xF6kku\u015Fa\u011F\u0131 kayd\u0131ra\u011F\u0131ndan kayarak yumu\u015Fak yast\u0131\u011F\u0131na kondu!",en:"Frame 3: It slid down a rainbow right onto its soft pillow!"}]},{id:"dancing_bear",titleTr:"Dans Eden Ay\u0131",titleEn:"The Dancing Bear",accent:"#C98A5B",frames:[{tr:"Kare 1: Koca ay\u0131 M\u0131r\u0131l ormanda ne\u015Feli bir ksilofon sesi duydu.",en:"Frame 1: Gentle bear Miril heard a cheerful xylophone in the woods."},{tr:"Kare 2: Papatya tac\u0131n\u0131 tak\u0131p sincaplarla birlikte vals yapt\u0131!",en:"Frame 2: It wore a daisy crown and danced happily with the squirrels!"},{tr:"Kare 3: B\xFCt\xFCn orman alk\u0131\u015Flad\u0131 ve birlikte bal \xE7ay\u0131 i\xE7tiler.",en:"Frame 3: The whole forest cheered and shared warm honey tea."}]},{id:"glow_firefly",titleTr:"I\u015F\u0131lt\u0131l\u0131 Ate\u015Fb\xF6ce\u011Fi",titleEn:"The Glowing Firefly",accent:"#E5B44B",frames:[{tr:"Kare 1: Minik ate\u015Fb\xF6ce\u011Fi P\u0131r\u0131l ak\u015Fam olunca k\xFC\xE7\xFCk fenerini yakt\u0131.",en:"Frame 1: Little firefly Piril lit its tiny lantern at dusk."},{tr:"Kare 2: Yolunu \u015Fa\u015F\u0131ran kirpi dostuna \xE7am a\u011Fa\xE7lar\u0131n\u0131n aras\u0131ndan yol g\xF6sterdi.",en:"Frame 2: It guided a friendly hedgehog through the pine trees."},{tr:"Kare 3: Kirpi s\u0131cak yuvas\u0131na ula\u015Ft\u0131, P\u0131r\u0131l g\xF6ky\xFCz\xFCnde bir y\u0131ld\u0131z gibi parlad\u0131!",en:"Frame 3: The hedgehog reached home safely as Piril twinkled bright!"}]}],CINEMA_SNACKS_4=[{id:"warm_popcorn",titleTr:"Patlam\u0131\u015F M\u0131s\u0131r",titleEn:"Warm Popcorn"},{id:"apple_slices",titleTr:"Elma Dilimleri",titleEn:"Apple Slices"},{id:"berry_juice",titleTr:"Meyve Suyu",titleEn:"Berry Juice"},{id:"cozy_blanket",titleTr:"Y\u0131ld\u0131zl\u0131 Battaniye",titleEn:"Starry Blanket"}];function drawFilmArtwork(filmId,frameIdx=0,cx=480,cy=228,scale=1){const offsetX=frameIdx===0?-42:frameIdx===1?0:42,offsetY=frameIdx===1?-18:0;let subject="";return filmId==="flying_turtle"?subject=`<g transform="translate(${offsetX},${offsetY})" stroke="${INK}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Balloons -->
+      <line x1="0" y1="-22" x2="-22" y2="-76"/><circle cx="-24" cy="-86" r="18" fill="#EB7E6E"/>
+      <line x1="0" y1="-22" x2="0" y2="-86"/><circle cx="0" cy="-98" r="19" fill="#F6D058"/>
+      <line x1="0" y1="-22" x2="24" y2="-76"/><circle cx="26" cy="-86" r="18" fill="#77BBE0"/>
+      <!-- Cozy turtle -->
+      <path d="M-46 14 Q-46 -32 0 -32 Q46 -32 46 14 Z" fill="#76AC82"/>
+      <ellipse cx="0" cy="18" rx="52" ry="14" fill="#A6CF98"/>
+      <circle cx="56" cy="8" r="16" fill="#A6CF98"/>
+      <circle cx="62" cy="4" r="3" fill="${INK}" stroke="none"/>
+      <path d="M54 14 Q60 18 66 13" fill="none" stroke-width="2.5"/>
+    </g>`:filmId==="cloud_kitten"?subject=`<g transform="translate(${offsetX},${offsetY})" stroke="${INK}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-66 28 Q-54 -4 -22 6 Q0 -16 30 4 Q62 -2 68 28 Q68 46 42 46 H-44 Q-68 46 -66 28 Z" fill="#FFFDF8"/>
+      <circle cx="0" cy="-20" r="28" fill="#F5BE90"/>
+      <path d="M-22 -36 L-26 -58 L-4 -42 Z" fill="#F5BE90"/>
+      <path d="M22 -36 L26 -58 L4 -42 Z" fill="#F5BE90"/>
+      <circle cx="-10" cy="-22" r="3.5" fill="${INK}" stroke="none"/>
+      <circle cx="10" cy="-22" r="3.5" fill="${INK}" stroke="none"/>
+      <path d="M-5 -12 Q0 -7 5 -12" fill="none"/>
+    </g>`:filmId==="dancing_bear"?subject=`<g transform="translate(${offsetX},${offsetY})" stroke="${INK}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="0" cy="24" rx="44" ry="42" fill="#C98A5B"/>
+      <circle cx="0" cy="-28" r="32" fill="#D59A6C"/>
+      <circle cx="-24" cy="-52" r="11" fill="#D59A6C"/>
+      <circle cx="24" cy="-52" r="11" fill="#D59A6C"/>
+      <ellipse cx="0" cy="-20" rx="14" ry="10" fill="#F6E2CA"/>
+      <circle cx="-11" cy="-32" r="3.5" fill="${INK}" stroke="none"/>
+      <circle cx="11" cy="-32" r="3.5" fill="${INK}" stroke="none"/>
+      <path d="M-42 6 Q-64 -10 -54 -28" fill="none" stroke-width="12" stroke="#C98A5B"/>
+      <path d="M42 6 Q64 -10 54 -28" fill="none" stroke-width="12" stroke="#C98A5B"/>
+      <circle cx="-14" cy="-58" r="7" fill="#FFFDF8"/><circle cx="0" cy="-62" r="7" fill="#F8D25C"/><circle cx="14" cy="-58" r="7" fill="#FFFDF8"/>
+    </g>`:subject=`<g transform="translate(${offsetX},${offsetY})" stroke="${INK}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="26" cy="8" r="34" fill="#FBE07D" opacity="0.45" stroke="none"/>
+      <ellipse cx="-14" cy="-24" rx="22" ry="12" transform="rotate(-18 -14 -24)" fill="#FFFDF8"/>
+      <ellipse cx="12" cy="-24" rx="22" ry="12" transform="rotate(18 12 -24)" fill="#FFFDF8"/>
+      <ellipse cx="0" cy="4" rx="36" ry="22" fill="#6F8C78"/>
+      <circle cx="26" cy="6" r="16" fill="#FCE072"/>
+      <circle cx="-20" cy="0" r="3.5" fill="#FFFDF8" stroke="none"/>
+      <path d="M-24 10 Q-16 16 -10 10" fill="none" stroke="#FFFDF8" stroke-width="2.5"/>
+    </g>`,`<g transform="translate(${cx},${cy}) scale(${scale})">${subject}</g>`}function renderCinemaSceneSvg(sceneId="starlit_meadow_screen"){const fId=`p87_sc_${sceneId}_paper`;return sceneId==="ticket_booth_lanterns"?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="S\u0131cak Bilet Gi\u015Fesi ve M\u0131s\u0131r Tezg\xE2h\u0131">
+      <defs>${paperFilterDef(fId)}</defs>
+      <g filter="url(#${fId})">
+        <rect width="960" height="540" fill="#323C56"/>
+        <circle cx="140" cy="86" r="36" fill="#FCE49C" stroke="${INK}" stroke-width="3.5"/>
+        <rect x="0" y="396" width="960" height="144" fill="#708C69" stroke="${INK}" stroke-width="4"/>
+        <!-- Striped cozy ticket booth -->
+        <g transform="translate(278,128)" stroke="${INK}" stroke-width="4" stroke-linejoin="round">
+          <rect x="44" y="80" width="316" height="224" rx="16" fill="#F5E5CC"/>
+          <path d="M24 88 L202 18 L380 88 Z" fill="#D96B52"/>
+          <rect x="86" y="114" width="232" height="118" rx="14" fill="#FFFDF8"/>
+          <rect x="74" y="230" width="256" height="18" rx="8" fill="#C99663"/>
+          <text x="202" y="180" text-anchor="middle" fill="${INK}" stroke="none" font-size="26" font-weight="bold" font-family="Georgia, serif">MASAL S\u0130NEMASI</text>
+        </g>
+      </g>
+    </svg>`:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Y\u0131ld\u0131zl\u0131 A\xE7\u0131k Hava Masal Sinemas\u0131">
+    <defs>${paperFilterDef(fId)}</defs>
+    <g filter="url(#${fId})">
+      <rect width="960" height="540" fill="#2E364E"/>
+      <circle cx="116" cy="86" r="34" fill="#FCE49C" stroke="${INK}" stroke-width="3.5"/>
+      <circle cx="842" cy="76" r="5" fill="#FFFDF8"/><circle cx="776" cy="112" r="4" fill="#FFFDF8"/><circle cx="242" cy="64" r="4" fill="#FFFDF8"/>
+      <!-- Meadow hills -->
+      <path d="M0 398 Q240 364 480 394 Q720 424 960 384 V540 H0 Z" fill="#6D8E66" stroke="${INK}" stroke-width="4"/>
+      <!-- Wooden outdoor cinema screen -->
+      <g stroke="${INK}" stroke-width="4" stroke-linejoin="round">
+        <rect x="206" y="346" width="20" height="74" fill="#9E7147"/>
+        <rect x="734" y="346" width="20" height="74" fill="#9E7147"/>
+        <rect x="176" y="84" width="608" height="278" rx="22" fill="#C99663"/>
+        <rect x="198" y="106" width="564" height="234" rx="14" fill="#FAF4E6"/>
+      </g>
+      ${drawFilmArtwork("flying_turtle",1,480,232,.95)}
+    </g>
+  </svg>`}function renderFilmPosterSvg(filmId="flying_turtle"){const fId=`p87_fp_${filmId}_paper`,film=MINI_FILMS_4.find(f=>f.id===filmId)||MINI_FILMS_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="${film.titleTr}">
+    <defs>${paperFilterDef(fId)}</defs>
+    <g filter="url(#${fId})">
+      <rect width="320" height="320" rx="36" fill="#FAF3E5"/>
+      <rect x="20" y="20" width="280" height="280" rx="26" fill="${film.accent}" opacity="0.18" stroke="${INK}" stroke-width="4"/>
+      ${drawFilmArtwork(filmId,1,160,174,1.02)}
+    </g>
+  </svg>`}function renderCinemaSnackSvg(snackId="warm_popcorn"){const fId=`p87_sn_${snackId}_paper`,inner={warm_popcorn:`<g stroke="${INK}" stroke-width="4" stroke-linejoin="round">
+      <circle cx="130" cy="116" r="22" fill="#FFF6D6"/><circle cx="160" cy="102" r="24" fill="#FCE59B"/><circle cx="192" cy="116" r="22" fill="#FFF6D6"/>
+      <polygon points="104,132 216,132 198,250 122,250" fill="#FFFDF8"/>
+      <polygon points="124,132 146,132 142,250 128,250" fill="#E06D58"/>
+      <polygon points="174,132 196,132 190,250 176,250" fill="#E06D58"/>
+    </g>`,apple_slices:`<g stroke="${INK}" stroke-width="4" stroke-linejoin="round">
+      <path d="M84 184 Q160 256 236 184 Q160 202 84 184 Z" fill="#E26D5A"/>
+      <path d="M98 176 Q160 232 222 176 Q160 190 98 176 Z" fill="#FFF8E6"/>
+      <path d="M104 128 Q160 184 216 128 Q160 144 104 128 Z" fill="#82B676"/>
+      <path d="M114 122 Q160 166 206 122 Q160 134 114 122 Z" fill="#FFF8E6"/>
+    </g>`,berry_juice:`<g stroke="${INK}" stroke-width="4" stroke-linejoin="round">
+      <line x1="176" y1="68" x2="160" y2="128" stroke="#E06D58" stroke-width="8"/>
+      <polygon points="116,120 204,120 192,248 128,248" fill="#E98A9C"/>
+      <rect x="110" y="108" width="100" height="18" rx="9" fill="#FFFDF8"/>
+    </g>`,cozy_blanket:`<g stroke="${INK}" stroke-width="4" stroke-linejoin="round">
+      <rect x="66" y="104" width="188" height="128" rx="22" fill="#86A4C8"/>
+      <line x1="66" y1="168" x2="254" y2="168" stroke="#FAF2E4" stroke-width="8"/>
+      <line x1="160" y1="104" x2="160" y2="232" stroke="#FAF2E4" stroke-width="8"/>
+      <path d="M160 144 L165 158 L180 160 L169 169 L172 183 L160 175 L148 183 L151 169 L140 160 L155 158 Z" fill="#FBE08A" stroke-width="3"/>
+    </g>`}[snackId]||"";return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="${snackId}">
+    <defs>${paperFilterDef(fId)}</defs>
+    <g filter="url(#${fId})">
+      <rect width="320" height="320" rx="36" fill="#FAF4E8"/>
+      ${inner}
+    </g>
+  </svg>`}function renderCinemaScreenStageSvg({filmId="flying_turtle",frameIdx=0,lightsDimmed=!0,snackId="warm_popcorn"}={}){const fId=`p87_stage_${filmId}_${frameIdx}_paper`,film=MINI_FILMS_4.find(f=>f.id===filmId)||MINI_FILMS_4[0],skyFill=lightsDimmed?"#2B334A":"#4C5B7C";return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="A\xE7\u0131k Hava Masal Sinemas\u0131 Canl\u0131 Perde">
+    <defs>${paperFilterDef(fId)}</defs>
+    <g filter="url(#${fId})">
+      <rect width="960" height="540" fill="${skyFill}"/>
+      <!-- String lanterns -->
+      <path d="M0 44 Q240 88 480 48 Q720 88 960 44" fill="none" stroke="${INK}" stroke-width="3"/>
+      <circle cx="140" cy="64" r="12" fill="${lightsDimmed?"#F5C45B":"#FFF4C2"}" stroke="${INK}" stroke-width="2.5"/>
+      <circle cx="320" cy="68" r="12" fill="${lightsDimmed?"#EB8A78":"#FFD5CC"}" stroke="${INK}" stroke-width="2.5"/>
+      <circle cx="640" cy="68" r="12" fill="${lightsDimmed?"#9AD19A":"#DFF5DF"}" stroke="${INK}" stroke-width="2.5"/>
+      <circle cx="820" cy="64" r="12" fill="${lightsDimmed?"#F5C45B":"#FFF4C2"}" stroke="${INK}" stroke-width="2.5"/>
+      <!-- Meadow -->
+      <path d="M0 404 Q240 374 480 402 Q720 430 960 392 V540 H0 Z" fill="#698B63" stroke="${INK}" stroke-width="4"/>
+      <!-- Outdoor wooden movie screen -->
+      <g stroke="${INK}" stroke-width="4" stroke-linejoin="round">
+        <rect x="196" y="344" width="22" height="78" fill="#9E7147"/>
+        <rect x="742" y="344" width="22" height="78" fill="#9E7147"/>
+        <rect x="166" y="88" width="628" height="274" rx="22" fill="#C99663"/>
+        <rect x="188" y="108" width="584" height="234" rx="14" fill="#FAF4E6"/>
+      </g>
+      <!-- Active film frame -->
+      ${drawFilmArtwork(filmId,frameIdx,480,232,1.05)}
+      <!-- Frame indicator text inside screen corner -->
+      <text x="748" y="136" text-anchor="end" fill="#78685D" font-size="14" font-weight="700" font-family="sans-serif">${escapeXml(film.titleTr)} \xB7 ${frameIdx+1}/3</text>
+      <!-- Cozy meadow blanket & snack corner -->
+      <rect x="330" y="428" width="300" height="84" rx="18" fill="#89A7CB" stroke="${INK}" stroke-width="3.5"/>
+      <text x="480" y="476" text-anchor="middle" fill="#FFFDF8" font-size="16" font-weight="700" font-family="sans-serif">
+        \u0130kram: ${escapeXml(CINEMA_SNACKS_4.find(s=>s.id===snackId)?.titleTr||"Patlam\u0131\u015F M\u0131s\u0131r")}
+      </text>
+    </g>
+  </svg>`}function buildCinemaTicketSvg({childName="Minik K\xE2\u015Fif",filmId="flying_turtle",snackId="warm_popcorn",seatNo="A-1",lang="tr"}={}){const film=MINI_FILMS_4.find(f=>f.id===filmId)||MINI_FILMS_4[0],snack=CINEMA_SNACKS_4.find(s=>s.id===snackId)||CINEMA_SNACKS_4[0],safeName=escapeXml(childName||"Minik K\xE2\u015Fif"),filmTitle=escapeXml(lang==="en"?film.titleEn:film.titleTr),snackTitle=escapeXml(lang==="en"?snack.titleEn:snack.titleTr);return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="Masal Sinemas\u0131 Hat\u0131ra Bileti">
+    <defs>${paperFilterDef("p87_ticket_paper")}</defs>
+    <g filter="url(#p87_ticket_paper)">
+      <rect width="1200" height="640" fill="#2E364E"/>
+      <!-- Ticket body with notched cutouts -->
+      <path d="M56 56 H860 A36 36 0 0 0 932 56 H1144 V584 H932 A36 36 0 0 0 860 584 H56 Z" fill="#FAF4E6" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+      <line x1="896" y1="104" x2="896" y2="536" stroke="#C8B69E" stroke-width="4" stroke-dasharray="14 12"/>
+      <!-- Left artwork circle -->
+      <circle cx="246" cy="320" r="148" fill="${film.accent}" opacity="0.22" stroke="${INK}" stroke-width="4"/>
+      ${drawFilmArtwork(filmId,1,246,336,1.1)}
+      <!-- Center info -->
+      <text x="438" y="152" fill="#C86D4A" font-size="22" font-weight="700" font-family="sans-serif">${lang==="en"?"OPEN-AIR STORY CINEMA TICKET":"A\xC7IK HAVA MASAL S\u0130NEMASI B\u0130LET\u0130"}</text>
+      <text x="438" y="232" fill="${INK}" font-size="48" font-weight="800" font-family="Georgia, serif">${filmTitle}</text>
+      <line x1="438" y1="264" x2="836" y2="264" stroke="#E2D5C2" stroke-width="4"/>
+      <text x="438" y="330" fill="#5A4B42" font-size="26" font-weight="700" font-family="sans-serif">${lang==="en"?"VIP Guest":"\xD6zel \u0130zleyici"}: ${safeName}</text>
+      <text x="438" y="386" fill="#6B5B51" font-size="22" font-family="sans-serif">${lang==="en"?"Cozy Treat":"Sinema \u0130kram\u0131"}: ${snackTitle}</text>
+      <text x="438" y="514" fill="#8C7B6E" font-size="18" font-family="sans-serif">Boya \xB7 Duy \xB7 S\xF6yle \xB7 Paket 87 Hat\u0131ra Bileti</text>
+      <!-- Right stub -->
+      <text x="1020" y="220" text-anchor="middle" fill="#78685D" font-size="20" font-weight="700" font-family="sans-serif">${lang==="en"?"SEAT":"KOLTUK"}</text>
+      <text x="1020" y="294" text-anchor="middle" fill="${INK}" font-size="54" font-weight="800" font-family="monospace">${escapeXml(seatNo)}</text>
+      <path d="M1020 356 L1030 384 L1060 386 L1037 404 L1044 432 L1020 416 L996 432 L1003 404 L980 386 L1010 384 Z" fill="#F6CD58" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+      <text x="1020" y="492" text-anchor="middle" fill="#C86D4A" font-size="18" font-weight="700" font-family="sans-serif">${lang==="en"?"ADMIT ONE":"\u0130Y\u0130 SEY\u0130RLER"}</text>
+    </g>
+  </svg>`}function playCinemaProjectorCue(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[392,493.88,587.33].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.value=freq;const t=ctx.currentTime+i*.1;gain.gain.setValueAtTime(.001,t),gain.gain.exponentialRampToValueAtTime(.11,t+.02),gain.gain.exponentialRampToValueAtTime(.001,t+.24),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.26)})}catch{}}function playTicketChimeCue(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[523.25,659.25,783.99,1046.5,1318.5].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle",osc.frequency.value=freq;const t=ctx.currentTime+i*.085;gain.gain.setValueAtTime(.001,t),gain.gain.exponentialRampToValueAtTime(.12,t+.02),gain.gain.exponentialRampToValueAtTime(.001,t+.3),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.32)})}catch{}}function getOpenAirCinemaAssets(){return[...CINEMA_SCENES_2.map(s=>({id:`scene_${s.id}`,filename:`scene-${s.id.replace(/_/g,"-")}.svg`,title:s.titleTr,category:"scene-16x9",viewBox:"0 0 960 540",svg:renderCinemaSceneSvg(s.id)})),...MINI_FILMS_4.map(f=>({id:`film_${f.id}`,filename:`film-${f.id.replace(/_/g,"-")}.svg`,title:f.titleTr,category:"film-poster",viewBox:"0 0 320 320",svg:renderFilmPosterSvg(f.id)})),...CINEMA_SNACKS_4.map(sn=>({id:`snack_${sn.id}`,filename:`snack-${sn.id.replace(/_/g,"-")}.svg`,title:sn.titleTr,category:"cinema-snack",viewBox:"0 0 320 320",svg:renderCinemaSnackSvg(sn.id)}))]}typeof window<"u"&&(window.BDS_PACK87={CINEMA_SCENES_2,MINI_FILMS_4,CINEMA_SNACKS_4,renderCinemaSceneSvg,renderFilmPosterSvg,renderCinemaSnackSvg,renderCinemaScreenStageSvg,buildCinemaTicketSvg,playCinemaProjectorCue,playTicketChimeCue,getOpenAirCinemaAssets})})();

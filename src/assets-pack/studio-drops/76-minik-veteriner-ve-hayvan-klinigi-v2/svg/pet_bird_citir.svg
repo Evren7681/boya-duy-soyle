@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Kuş Çıtır">
+    <defs>
+    <filter id="exp76_pet_bird_citir_paper" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="76" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.20  0 0 0 0 0.17  0 0 0 0.045 0" in="n" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>
+    <g filter="url(#exp76_pet_bird_citir_paper)">
+      <circle cx="100" cy="104" r="82" fill="#FFFDF9" stroke="#3D322C" stroke-width="3.2"/>
+      <circle cx="100" cy="104" r="72" fill="#E6B64E" opacity="0.13"/>
+      
+      <path d="M94 56 Q102 36 112 52 Q118 40 122 58" fill="#E6B64E" stroke="#3D322C" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="100" cy="118" rx="48" ry="50" fill="#89BED4" stroke="#3D322C" stroke-width="3.4"/>
+      <ellipse cx="100" cy="134" rx="30" ry="26" fill="#F8EEDB"/>
+      <path d="M52 114 C36 124 38 148 58 144" fill="#6AA5BD" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M148 114 C164 124 162 148 142 144" fill="#6AA5BD" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+      <polygon points="92,108 108,108 100,120" fill="#E69D45" stroke="#3D322C" stroke-width="2.6" stroke-linejoin="round"/>
+      <line x1="88" y1="168" x2="88" y2="182" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="112" y1="168" x2="112" y2="182" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+    
+      <path d="M74 96 Q81 88 88 96" fill="none" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round"/>
+       <path d="M112 96 Q119 88 126 96" fill="none" stroke="#3D322C" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="72" cy="110" r="6" fill="#F0A393" opacity="0.55"/>
+      <circle cx="128" cy="110" r="6" fill="#F0A393" opacity="0.55"/>
+      
+      <path d="M158 58 C151 52 147 47 147 43 C147 39 150 37 153 37 C155 37 157 39 158 41 C159 39 161 37 163 37 C166 37 169 39 169 43 C169 47 165 52 158 58 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="2"/>
+       <circle cx="44" cy="64" r="5" fill="#F2C864" stroke="#3D322C" stroke-width="2"/>
+    </g>
+  </svg>

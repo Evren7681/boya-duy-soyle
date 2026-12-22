@@ -1,0 +1,83 @@
+{
+  "packNumber": 82,
+  "title": "Minik İtfaiye & Dost Yardım Ekibi UI Seti v2",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperGrainFilter": true,
+    "calmTech": true
+  },
+  "module": "mini-fire-rescue-v2.js",
+  "totalSvgs": 10,
+  "assets": [
+    {
+      "id": "scene_sunny_station",
+      "file": "svg/scene-sunny-station.svg",
+      "title": "Güneşli Minik İtfaiye İstasyonu",
+      "category": "scene-16x9",
+      "viewBox": "0 0 960 540"
+    },
+    {
+      "id": "scene_meadow_rescue",
+      "file": "svg/scene-meadow-rescue.svg",
+      "title": "Çayır Dostluk Kurtarma Alanı",
+      "category": "scene-16x9",
+      "viewBox": "0 0 960 540"
+    },
+    {
+      "id": "mission_kitten_tree",
+      "file": "svg/mission-kitten-tree.svg",
+      "title": "Ağaçtaki Minik Kedi",
+      "category": "mission-card",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "mission_thirsty_sunflowers",
+      "file": "svg/mission-thirsty-sunflowers.svg",
+      "title": "Susamış Ayçiçekleri",
+      "category": "mission-card",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "mission_puddle_duckling",
+      "file": "svg/mission-puddle-duckling.svg",
+      "title": "Su Birikintisindeki Ördek",
+      "category": "mission-card",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "mission_kite_squirrel",
+      "file": "svg/mission-kite-squirrel.svg",
+      "title": "Uçurtması Takılan Sincap",
+      "category": "mission-card",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "tool_ladder",
+      "file": "svg/tool-ladder.svg",
+      "title": "Uzayan Merdiven",
+      "category": "rescue-tool",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "tool_water_hose",
+      "file": "svg/tool-water-hose.svg",
+      "title": "Gökkuşağı Su Hortumu",
+      "category": "rescue-tool",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "tool_bridge_plank",
+      "file": "svg/tool-bridge-plank.svg",
+      "title": "Dostluk Köprü Tahtası",
+      "category": "rescue-tool",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "tool_soft_cushion",
+      "file": "svg/tool-soft-cushion.svg",
+      "title": "Yumuşak Kurtarma Minderi",
+      "category": "rescue-tool",
+      "viewBox": "0 0 320 320"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Kurdeleli Buket Masası">
+      <defs><filter id="p84_sc_ribbon_wrapping_desk_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+      <g filter="url(#p84_sc_ribbon_wrapping_desk_paper)">
+        <rect width="960" height="540" fill="#FAF4EA"/>
+        <rect x="0" y="346" width="960" height="194" fill="#DFC5A4" stroke="#3D322C" stroke-width="4"/>
+        <!-- Ribbon spools -->
+        <g transform="translate(112,286)" stroke="#3D322C" stroke-width="3.5">
+          <rect x="0" y="0" width="44" height="60" rx="8" fill="#EB887A"/>
+          <rect x="64" y="8" width="44" height="52" rx="8" fill="#8BBF88"/>
+          <rect x="128" y="4" width="44" height="56" rx="8" fill="#F3CC68"/>
+        </g>
+        <!-- Sample bouquet -->
+        <g transform="translate(450,210) rotate(-18) scale(0.9)" stroke="#3D322C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="0" y1="0" x2="0" y2="112" stroke="#629B59" stroke-width="7"/>
+    <path d="M0 64 Q-26 50 -20 34 Q-4 40 0 64 Z" fill="#88BC7B"/>
+    <path d="M0 78 Q26 66 20 50 Q4 54 0 78 Z" fill="#7AB06E"/>
+    
+      <path d="M0 0 C-24 -6 -28 -36 -14 -50 L0 -34 L14 -50 C28 -36 24 -6 0 0 Z" fill="#E97D90"/>
+      <path d="M-12 -36 Q0 -56 12 -36" fill="#F4A0AE"/>
+  </g>
+        <g transform="translate(482,186) rotate(0) scale(0.95)" stroke="#3D322C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="0" y1="0" x2="0" y2="112" stroke="#629B59" stroke-width="7"/>
+    <path d="M0 64 Q-26 50 -20 34 Q-4 40 0 64 Z" fill="#88BC7B"/>
+    <path d="M0 78 Q26 66 20 50 Q4 54 0 78 Z" fill="#7AB06E"/>
+    
+      <g fill="#FFFDF8">
+        <ellipse cx="0" cy="-22" rx="9" ry="16"/>
+        <ellipse cx="20" cy="-8" rx="9" ry="16" transform="rotate(72 20 -8)"/>
+        <ellipse cx="13" cy="18" rx="9" ry="16" transform="rotate(144 13 18)"/>
+        <ellipse cx="-13" cy="18" rx="9" ry="16" transform="rotate(216 -13 18)"/>
+        <ellipse cx="-20" cy="-8" rx="9" ry="16" transform="rotate(288 -20 -8)"/>
+      </g>
+      <circle cx="0" cy="0" r="14" fill="#F6D258"/>
+  </g>
+        <g transform="translate(518,212) rotate(18) scale(0.9)" stroke="#3D322C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="0" y1="0" x2="0" y2="112" stroke="#629B59" stroke-width="7"/>
+    <path d="M0 64 Q-26 50 -20 34 Q-4 40 0 64 Z" fill="#88BC7B"/>
+    <path d="M0 78 Q26 66 20 50 Q4 54 0 78 Z" fill="#7AB06E"/>
+    
+      <g fill="#F6C851">
+        <circle cx="0" cy="-24" r="12"/>
+        <circle cx="22" cy="-12" r="12"/>
+        <circle cx="22" cy="12" r="12"/>
+        <circle cx="0" cy="24" r="12"/>
+        <circle cx="-22" cy="12" r="12"/>
+        <circle cx="-22" cy="-12" r="12"/>
+      </g>
+      <circle cx="0" cy="0" r="18" fill="#8C593B"/>
+  </g>
+        <g transform="translate(484,336) scale(1)" stroke="#3D322C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="-78,-36 78,-36 26,82 -26,82" fill="#E3C39C"/>
+      <path d="M-38 22 H38" stroke="#E57A6B" stroke-width="12"/>
+      <ellipse cx="-16" cy="22" rx="16" ry="10" fill="#EB8C7D"/>
+      <ellipse cx="16" cy="22" rx="16" ry="10" fill="#EB8C7D"/>
+      <circle cx="0" cy="22" r="8" fill="#F8D87B"/></g>
+        <!-- Gift note card -->
+        <g transform="translate(692,286) rotate(6)" stroke="#3D322C" stroke-width="3.5">
+          <rect x="0" y="0" width="154" height="106" rx="14" fill="#FFFDF8"/>
+          <path d="M77 44 C64 32 64 20 72 20 C75 20 77 24 77 25 C77 24 79 20 82 20 C90 20 90 32 77 44 Z" fill="#EB8277"/>
+          <line x1="28" y1="68" x2="126" y2="68"/>
+          <line x1="42" y1="84" x2="112" y2="84"/>
+        </g>
+      </g>
+    </svg>

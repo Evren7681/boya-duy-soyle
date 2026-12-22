@@ -1,0 +1,83 @@
+{
+  "packNumber": 85,
+  "title": "Deniz Feneri & Minik Kaptan Limanı UI Seti v2",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperGrainFilter": true,
+    "calmTech": true
+  },
+  "module": "lighthouse-harbor-captain-v2.js",
+  "totalSvgs": 10,
+  "assets": [
+    {
+      "id": "scene_golden_harbor",
+      "file": "svg/scene-golden-harbor.svg",
+      "title": "Gün Batımı Deniz Feneri Limanı",
+      "category": "scene-16x9",
+      "viewBox": "0 0 960 540"
+    },
+    {
+      "id": "scene_starlit_beacon_bay",
+      "file": "svg/scene-starlit-beacon-bay.svg",
+      "title": "Yıldızlı Sakin Kaptan Koyu",
+      "category": "scene-16x9",
+      "viewBox": "0 0 960 540"
+    },
+    {
+      "id": "boat_blue_sailboat",
+      "file": "svg/boat-blue-sailboat.svg",
+      "title": "Mavi Yelkenli",
+      "category": "harbor-boat",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "boat_yellow_fisher",
+      "file": "svg/boat-yellow-fisher.svg",
+      "title": "Sarı Balıkçı",
+      "category": "harbor-boat",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "boat_red_tugboat",
+      "file": "svg/boat-red-tugboat.svg",
+      "title": "Kırmızı Römorkör",
+      "category": "harbor-boat",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "boat_green_explorer",
+      "file": "svg/boat-green-explorer.svg",
+      "title": "Yeşil Kâşif",
+      "category": "harbor-boat",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "stamp_seagull",
+      "file": "svg/stamp-seagull.svg",
+      "title": "Martı Damgası",
+      "category": "harbor-stamp",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "stamp_lighthouse",
+      "file": "svg/stamp-lighthouse.svg",
+      "title": "Deniz Feneri Damgası",
+      "category": "harbor-stamp",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "stamp_compass",
+      "file": "svg/stamp-compass.svg",
+      "title": "Pusula Damgası",
+      "category": "harbor-stamp",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "stamp_anchor",
+      "file": "svg/stamp-anchor.svg",
+      "title": "Çapa Damgası",
+      "category": "harbor-stamp",
+      "viewBox": "0 0 320 320"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "code": "78",
+  "title": "Sıcak Hava Balonu & Bulut Postanesi UI Seti v2",
+  "version": "2.0.0",
+  "artBible": {
+    "contourInk": "#3D322C",
+    "paperGrain": true,
+    "calmTech": true
+  },
+  "totalSvg": 10,
+  "module": "balloon-cloud-post-v2.js",
+  "assets": [
+    {
+      "id": "scene_pastel_cloud_harbor",
+      "titleTr": "Pastel Bulut Limanı",
+      "category": "scene",
+      "file": "svg/scene_pastel_cloud_harbor.svg"
+    },
+    {
+      "id": "scene_sunset_balloon_sky",
+      "titleTr": "Gün Batımı Balon Gökyüzü",
+      "category": "scene",
+      "file": "svg/scene_sunset_balloon_sky.svg"
+    },
+    {
+      "id": "balloon_coral_stripe",
+      "titleTr": "Mercan Çizgili",
+      "category": "balloon",
+      "file": "svg/balloon_coral_stripe.svg"
+    },
+    {
+      "id": "balloon_mint_star",
+      "titleTr": "Nane Yıldızlı",
+      "category": "balloon",
+      "file": "svg/balloon_mint_star.svg"
+    },
+    {
+      "id": "balloon_honey_sun",
+      "titleTr": "Bal Güneşli",
+      "category": "balloon",
+      "file": "svg/balloon_honey_sun.svg"
+    },
+    {
+      "id": "balloon_lavender_cloud",
+      "titleTr": "Lavanta Bulutlu",
+      "category": "balloon",
+      "file": "svg/balloon_lavender_cloud.svg"
+    },
+    {
+      "id": "island_pipo_pine",
+      "titleTr": "Çam Kozalağı Pulu",
+      "category": "stamp",
+      "file": "svg/island_pipo_pine.svg"
+    },
+    {
+      "id": "island_lulu_lantern",
+      "titleTr": "Altın Fener Pulu",
+      "category": "stamp",
+      "file": "svg/island_lulu_lantern.svg"
+    },
+    {
+      "id": "island_toto_pond",
+      "titleTr": "Nilüfer Çiçeği Pulu",
+      "category": "stamp",
+      "file": "svg/island_toto_pond.svg"
+    },
+    {
+      "id": "island_bobo_rainbow",
+      "titleTr": "Gökkuşağı Mektup Pulu",
+      "category": "stamp",
+      "file": "svg/island_bobo_rainbow.svg"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Sanat & Masal">
+  <defs><filter id="exp75_atlas_art_stories_atlas_art_stories_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#exp75_atlas_art_stories_atlas_art_stories_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FCEEE9" stroke="#3D322C" stroke-width="6"/>
+    <rect x="96" y="102" width="128" height="116" rx="18" fill="#FFFDF8" stroke="#3D322C" stroke-width="6"/>
+      <line x1="160" y1="102" x2="160" y2="218" stroke="#3D322C" stroke-width="5"/>
+      <circle cx="128" cy="158" r="14" fill="#D96B52"/><circle cx="192" cy="158" r="14" fill="#F2C95D"/>
+  </g>
+</svg>

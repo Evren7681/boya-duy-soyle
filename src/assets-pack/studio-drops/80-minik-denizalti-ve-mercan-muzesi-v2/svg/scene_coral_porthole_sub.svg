@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="scene_coral_porthole_sub">
+    <defs>
+    <filter id="exp80_scene_coral_porthole_sub_paper" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="80" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.20  0 0 0 0 0.17  0 0 0 0.045 0" in="n" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>
+    <g filter="url(#exp80_scene_coral_porthole_sub_paper)">
+      <rect width="640" height="360" fill="#7DBBD6"/>
+      <rect y="180" width="640" height="180" fill="#5394B5"/>
+      <!-- Soft bubbles -->
+      <circle cx="118" cy="96" r="10" fill="#FFFDF9" opacity="0.45" stroke="#3D322C" stroke-width="2"/>
+      <circle cx="140" cy="70" r="6" fill="#FFFDF9" opacity="0.55" stroke="#3D322C" stroke-width="1.8"/>
+      <circle cx="516" cy="88" r="11" fill="#FFFDF9" opacity="0.45" stroke="#3D322C" stroke-width="2"/>
+      <!-- Sandy sea floor & gentle corals -->
+      <path d="M0 296 Q170 264 340 296 T640 282 V360 H0 Z" fill="#E8CFA7" stroke="#3D322C" stroke-width="3.2"/>
+      <path d="M72 296 C64 258 46 244 54 226 C66 234 74 252 78 272 C84 246 98 232 108 242 C100 260 92 276 92 296 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="2.8"/>
+      <path d="M530 294 C520 256 508 236 520 222 C532 234 538 254 540 272 C550 244 568 234 574 246 C564 264 556 278 556 294 Z" fill="#7AB08B" stroke="#3D322C" stroke-width="2.8"/>
+      <!-- Cute yellow wooden-porthole submarine -->
+      <rect x="260" y="102" width="44" height="36" rx="12" fill="#E6B64E" stroke="#3D322C" stroke-width="3.2"/>
+      <path d="M282 102 V80 H304" fill="none" stroke="#3D322C" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="290" cy="176" rx="116" ry="54" fill="#F2C864" stroke="#3D322C" stroke-width="3.6"/>
+      <circle cx="250" cy="176" r="22" fill="#CFE7F5" stroke="#3D322C" stroke-width="3.2"/>
+      <circle cx="316" cy="176" r="22" fill="#CFE7F5" stroke="#3D322C" stroke-width="3.2"/>
+      <rect x="156" y="160" width="20" height="32" rx="8" fill="#C86D4A" stroke="#3D322C" stroke-width="3"/>
+      <!-- Warm headlamp cone -->
+      <polygon points="404,168 560,118 560,234" fill="#FCE7A2" opacity="0.28"/>
+    </g>
+  </svg>

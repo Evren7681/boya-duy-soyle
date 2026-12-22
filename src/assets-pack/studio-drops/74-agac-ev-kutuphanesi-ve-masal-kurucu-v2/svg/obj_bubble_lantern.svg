@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Köpük Feneri">
+  <defs><filter id="exp74_obj_bubble_lantern_obj_bubble_lantern_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#exp74_obj_bubble_lantern_obj_bubble_lantern_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#F4EFFA" stroke="#3D322C" stroke-width="6"/>
+    
+      <path d="M126 96 Q160 64 194 96" fill="none" stroke="#3D322C" stroke-width="6" stroke-linecap="round"/>
+      <rect x="102" y="102" width="116" height="146" rx="34" fill="#EFEAF9" stroke="#3D322C" stroke-width="6.5"/>
+      <circle cx="160" cy="176" r="32" fill="#F2CC6B" opacity="0.65"/>
+      <circle cx="160" cy="176" r="14" fill="#F2CC6B" stroke="#3D322C" stroke-width="4"/>
+  </g>
+</svg>

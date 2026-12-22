@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Taze Çilek">
+  <defs><filter id="exp73_ing_strawberry_ing_strawberry_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#exp73_ing_strawberry_ing_strawberry_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FCEEF0" stroke="#3D322C" stroke-width="6"/>
+    
+      <path d="M160 250 C102 222 86 146 116 106 C140 88 180 88 204 106 C234 146 218 222 160 250 Z" fill="#C95462" stroke="#3D322C" stroke-width="6.5"/>
+      <path d="M126 104 L160 74 L194 104 L172 114 L160 98 L148 114 Z" fill="#78AD7A" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="136" cy="148" r="5" fill="#F2C95D"/><circle cx="182" cy="148" r="5" fill="#F2C95D"/>
+      <circle cx="158" cy="182" r="5" fill="#F2C95D"/><circle cx="144" cy="212" r="5" fill="#F2C95D"/><circle cx="176" cy="210" r="5" fill="#F2C95D"/>
+  </g>
+</svg>

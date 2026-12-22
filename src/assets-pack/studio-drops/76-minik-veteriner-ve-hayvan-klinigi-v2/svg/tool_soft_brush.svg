@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Yumuşak Tarak">
+    <defs>
+    <filter id="exp76_tool_soft_brush_paper" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="76" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.20  0 0 0 0 0.17  0 0 0 0.045 0" in="n" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>
+    <g filter="url(#exp76_tool_soft_brush_paper)">
+      <rect x="14" y="14" width="172" height="172" rx="34" fill="#FFFDF9" stroke="#3D322C" stroke-width="3.2"/>
+      <circle cx="100" cy="100" r="66" fill="#D98A4E" opacity="0.12"/>
+      
+      <rect x="88" y="106" width="24" height="58" rx="11" fill="#D59E6A" stroke="#3D322C" stroke-width="3.2"/>
+      <ellipse cx="100" cy="76" rx="38" ry="30" fill="#E07A5F" stroke="#3D322C" stroke-width="3.4"/>
+      <ellipse cx="100" cy="76" rx="26" ry="19" fill="#F8E7D2" stroke="#3D322C" stroke-width="2.6"/>
+      <circle cx="88" cy="72" r="3" fill="#3D322C"/><circle cx="100" cy="68" r="3" fill="#3D322C"/><circle cx="112" cy="72" r="3" fill="#3D322C"/>
+      <circle cx="92" cy="82" r="3" fill="#3D322C"/><circle cx="108" cy="82" r="3" fill="#3D322C"/>
+    
+    </g>
+  </svg>

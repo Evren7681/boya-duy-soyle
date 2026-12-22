@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Ay Işığı">
+    <defs>
+    <filter id="exp79_lamp_cool_moonlight_paper" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="79" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.20  0 0 0 0 0.17  0 0 0 0.045 0" in="n" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>
+    <g filter="url(#exp79_lamp_cool_moonlight_paper)">
+      <rect x="16" y="16" width="168" height="168" rx="34" fill="#FFFDF9" stroke="#3D322C" stroke-width="3.2"/>
+      <circle cx="100" cy="102" r="58" fill="#DCEAF7" stroke="#3D322C" stroke-width="2.6"/>
+      <rect x="74" y="68" width="52" height="68" rx="16" fill="#A9CBE8" stroke="#3D322C" stroke-width="3.2"/>
+      <rect x="82" y="52" width="36" height="16" rx="6" fill="#B8875A" stroke="#3D322C" stroke-width="2.8"/>
+      <circle cx="100" cy="102" r="14" fill="#FFFDF9" opacity="0.85"/>
+    </g>
+  </svg>

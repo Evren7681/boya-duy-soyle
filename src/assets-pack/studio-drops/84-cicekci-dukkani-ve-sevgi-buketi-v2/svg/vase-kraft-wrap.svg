@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="kraft_wrap">
+    <defs><filter id="p84_vs_kraft_wrap_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p84_vs_kraft_wrap_paper)">
+      <rect width="320" height="320" rx="36" fill="#F8F2E8"/>
+      <g transform="translate(160,174) scale(1.25)" stroke="#3D322C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="-78,-36 78,-36 26,82 -26,82" fill="#E3C39C"/>
+      <path d="M-38 22 H38" stroke="#E57A6B" stroke-width="12"/>
+      <ellipse cx="-16" cy="22" rx="16" ry="10" fill="#EB8C7D"/>
+      <ellipse cx="16" cy="22" rx="16" ry="10" fill="#EB8C7D"/>
+      <circle cx="0" cy="22" r="8" fill="#F8D87B"/></g>
+    </g>
+  </svg>

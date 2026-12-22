@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="cozy_blanket">
+    <defs><filter id="p87_sn_cozy_blanket_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p87_sn_cozy_blanket_paper)">
+      <rect width="320" height="320" rx="36" fill="#FAF4E8"/>
+      <g stroke="#3D322C" stroke-width="4" stroke-linejoin="round">
+      <rect x="66" y="104" width="188" height="128" rx="22" fill="#86A4C8"/>
+      <line x1="66" y1="168" x2="254" y2="168" stroke="#FAF2E4" stroke-width="8"/>
+      <line x1="160" y1="104" x2="160" y2="232" stroke="#FAF2E4" stroke-width="8"/>
+      <path d="M160 144 L165 158 L180 160 L169 169 L172 183 L160 175 L148 183 L151 169 L140 160 L155 158 Z" fill="#FBE08A" stroke-width="3"/>
+    </g>
+    </g>
+  </svg>

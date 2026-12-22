@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Altın Çiçek Balı">
+  <defs><filter id="exp73_ing_golden_honey_ing_golden_honey_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#exp73_ing_golden_honey_ing_golden_honey_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FDF5E2" stroke="#3D322C" stroke-width="6"/>
+    
+      <rect x="106" y="72" width="108" height="28" rx="10" fill="#D96B52" stroke="#3D322C" stroke-width="6"/>
+      <rect x="88" y="100" width="144" height="154" rx="44" fill="#E5A13E" stroke="#3D322C" stroke-width="6.5"/>
+      <path d="M98 116 Q130 144 160 120 Q190 146 222 118 L222 100 L98 100 Z" fill="#F2C95D" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="160" cy="184" r="28" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="160" cy="184" r="12" fill="#F2C95D"/>
+  </g>
+</svg>

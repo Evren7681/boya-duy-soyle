@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="İncili İstiridye">
+    <defs>
+    <filter id="exp80_sea_pearl_clam_paper" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="80" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.20  0 0 0 0 0.17  0 0 0 0.045 0" in="n" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>
+    <g filter="url(#exp80_sea_pearl_clam_paper)">
+      <circle cx="100" cy="100" r="82" fill="#E3F2F8" stroke="#3D322C" stroke-width="3.2"/>
+      <circle cx="100" cy="100" r="68" fill="#D9A756" opacity="0.14"/>
+      
+      <path d="M46 116 C54 68 146 68 154 116 Z" fill="#F2C8B6" stroke="#3D322C" stroke-width="3.4"/>
+      <path d="M46 116 C56 152 144 152 154 116 Z" fill="#E6B29E" stroke="#3D322C" stroke-width="3.4"/>
+      <circle cx="100" cy="112" r="20" fill="#FFFDF9" stroke="#3D322C" stroke-width="3"/>
+      <circle cx="94" cy="106" r="5" fill="#F6D884" opacity="0.7"/>
+    
+    </g>
+  </svg>

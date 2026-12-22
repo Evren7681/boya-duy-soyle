@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="apple_slices">
+    <defs><filter id="p87_sn_apple_slices_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p87_sn_apple_slices_paper)">
+      <rect width="320" height="320" rx="36" fill="#FAF4E8"/>
+      <g stroke="#3D322C" stroke-width="4" stroke-linejoin="round">
+      <path d="M84 184 Q160 256 236 184 Q160 202 84 184 Z" fill="#E26D5A"/>
+      <path d="M98 176 Q160 232 222 176 Q160 190 98 176 Z" fill="#FFF8E6"/>
+      <path d="M104 128 Q160 184 216 128 Q160 144 104 128 Z" fill="#82B676"/>
+      <path d="M114 122 Q160 166 206 122 Q160 134 114 122 Z" fill="#FFF8E6"/>
+    </g>
+    </g>
+  </svg>

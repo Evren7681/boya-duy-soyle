@@ -3512,3 +3512,22 @@ html.quiet .hd-give{min-height:96px}
 .k3-jarw{display:flex;gap:12px;align-items:center}.k3-jarsv{flex:none;width:110px;line-height:0}.k3-jarsv svg{width:100%;height:auto}
 .k3-certsv{display:block;margin-top:10px;line-height:0}.k3-certsv svg{width:100%;height:auto;border-radius:12px}
 .k3-who svg{max-height:120px}
+/* Sprint 14 · Keşif Odaları (Paket 73–87, kitler.js) */
+.k3-oda{align-items:flex-start;overflow-y:auto;padding:16px 0}
+.k3-odabox{max-width:680px}
+.k3-odalar{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;width:100%}
+.k3-odab{min-height:120px;border-radius:18px;background:#fff;border:3px solid #e3e8f5;padding:6px;display:flex;flex-direction:column;gap:4px;align-items:center;cursor:pointer;color:var(--ink,#1d2a6b)}
+.k3-odasv{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;line-height:0;font-size:40px;text-align:center}.k3-odasv svg{width:100%;height:100%}
+.k3-odab b{font-size:14px}
+.k3-odanav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.k3-em{font-size:52px;line-height:1.3}
+.k3-masal{background:#fff8ec;border-radius:16px;padding:12px;margin-top:10px;text-align:left}.k3-masal p{margin:8px 0}.k3-masal small{opacity:.85}
+#k3Oda .k3-banner svg{max-height:200px}
+/* Sprint 14: kartlar Oyunlar / Atölye ekranında da (mv-card kuralı orada geçerli değil) */
+.md-card{display:flex;align-items:center;gap:12px;width:100%;background:linear-gradient(135deg,#7cd992,#3fb6a8);color:#10332e;border-radius:24px;padding:14px;margin:10px 0 14px;box-shadow:0 5px 0 var(--line);text-align:left;cursor:pointer}
+.md-card .mv-ci{font-size:44px}.md-card>span:nth-child(2){flex:1;display:flex;flex-direction:column}
+.md-card small{font-weight:700;opacity:.8}.md-card b{font-size:22px}.md-card i{font-style:normal;opacity:.85}
+.md-card em{font-style:normal;font-weight:800;background:#10332e;color:#fff;border-radius:999px;padding:8px 16px}
+#k3OdaGo{background:linear-gradient(135deg,#ffd36b,#ff9e7a)}
+.k3-odabox{align-items:stretch}.k3-odabox>.md-h,.k3-odabox>.md-x{align-self:center}.k3-odabox .k3-shelf{width:100%}
+.k3-odabox>*{min-width:0;max-width:100%}#k3OdaIc{width:100%}

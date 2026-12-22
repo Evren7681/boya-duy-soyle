@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="scene_pastel_cloud_harbor">
+    <defs>
+    <filter id="exp78_scene_pastel_cloud_harbor_paper" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="78" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.20  0 0 0 0 0.17  0 0 0 0.045 0" in="n" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>
+    <g filter="url(#exp78_scene_pastel_cloud_harbor_paper)">
+      <rect width="640" height="360" fill="#CFE6F4"/>
+      <rect y="180" width="640" height="180" fill="#EEF5F9"/>
+      <!-- Warm sun -->
+      <circle cx="546" cy="76" r="34" fill="#F6D884" stroke="#3D322C" stroke-width="3"/>
+      <!-- Soft pastel rainbow arc -->
+      <path d="M96 250 A224 190 0 0 1 544 250" fill="none" stroke="#E07A5F" stroke-width="8" opacity="0.35"/>
+      <path d="M108 250 A212 178 0 0 1 532 250" fill="none" stroke="#E6B64E" stroke-width="8" opacity="0.38"/>
+      <path d="M120 250 A200 166 0 0 1 520 250" fill="none" stroke="#81B29A" stroke-width="8" opacity="0.38"/>
+      <!-- Fluffy cloud islands -->
+      <path d="M40 278 Q62 246 102 254 Q134 226 178 248 Q214 248 220 278 Z" fill="#FFFDF9" stroke="#3D322C" stroke-width="3.2"/>
+      <path d="M394 282 Q420 242 468 250 Q506 218 554 246 Q594 248 604 282 Z" fill="#FFFDF9" stroke="#3D322C" stroke-width="3.2"/>
+      <!-- Wooden cloud postbox on right cloud -->
+      <rect x="498" y="218" width="12" height="44" rx="4" fill="#B8875A" stroke="#3D322C" stroke-width="2.6"/>
+      <rect x="478" y="192" width="52" height="32" rx="10" fill="#C86D4A" stroke="#3D322C" stroke-width="3"/>
+      <line x1="488" y1="206" x2="518" y2="206" stroke="#FFFDF9" stroke-width="3.4" stroke-linecap="round"/>
+      <!-- Tiny distant cloud birds -->
+      <path d="M236 92 Q244 82 252 92 Q260 82 268 92" fill="none" stroke="#3D322C" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M372 118 Q378 110 384 118 Q390 110 396 118" fill="none" stroke="#3D322C" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Bottom rolling cloud deck -->
+      <path d="M0 322 Q90 292 180 318 T380 314 T580 318 L640 308 V360 H0 Z" fill="#FFFDF9" stroke="#3D322C" stroke-width="3"/>
+    </g>
+  </svg>

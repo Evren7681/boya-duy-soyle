@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="wicker_basket">
+    <defs><filter id="p84_vs_wicker_basket_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p84_vs_wicker_basket_paper)">
+      <rect width="320" height="320" rx="36" fill="#F8F2E8"/>
+      <g transform="translate(160,174) scale(1.25)" stroke="#3D322C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-76 -16 H76 L60 66 Q56 80 0 80 Q-56 80 -60 66 Z" fill="#D8A972"/>
+      <rect x="-82" y="-30" width="164" height="20" rx="10" fill="#E6BE8A"/>
+      <line x1="-54" y1="8" x2="54" y2="8" stroke-width="3"/>
+      <line x1="-48" y1="36" x2="48" y2="36" stroke-width="3"/>
+      <line x1="-26" y1="-10" x2="-22" y2="74" stroke-width="3"/>
+      <line x1="26" y1="-10" x2="22" y2="74" stroke-width="3"/></g>
+    </g>
+  </svg>

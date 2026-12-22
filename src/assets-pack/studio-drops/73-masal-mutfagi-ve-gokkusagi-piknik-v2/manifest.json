@@ -1,0 +1,59 @@
+{
+  "packNo": 73,
+  "folder": "73-masal-mutfagi-ve-gokkusagi-piknik-v2",
+  "title": "Paket 73 — Masal Mutfağı & Gökkuşağı Piknik Sepeti UI Seti v2",
+  "module": "story-kitchen-picnic-v2.js",
+  "svgCount": 10,
+  "files": [
+    {
+      "file": "scene_sunny_story_kitchen.svg",
+      "label": "Güneşli Masal Mutfağı",
+      "kind": "scene-16x9"
+    },
+    {
+      "file": "scene_rainbow_picnic_blanket.svg",
+      "label": "Çiçekli Gökkuşağı Piknik Örtüsü",
+      "kind": "scene-16x9"
+    },
+    {
+      "file": "ing_strawberry.svg",
+      "label": "Taze Çilek (Fresh Strawberry)",
+      "kind": "ingredient-320"
+    },
+    {
+      "file": "ing_golden_honey.svg",
+      "label": "Altın Çiçek Balı (Golden Honey)",
+      "kind": "ingredient-320"
+    },
+    {
+      "file": "ing_banana_slice.svg",
+      "label": "Tatlı Muz Dilimi (Banana Slice)",
+      "kind": "ingredient-320"
+    },
+    {
+      "file": "ing_blueberry.svg",
+      "label": "Yaban Mersini (Blueberry)",
+      "kind": "ingredient-320"
+    },
+    {
+      "file": "picnic_chamomile_tea.svg",
+      "label": "Ilık Papatya Çayı (Chamomile Tea)",
+      "kind": "picnic-320"
+    },
+    {
+      "file": "picnic_fruit_sandwich.svg",
+      "label": "Yıldızlı Sandviç (Star Sandwich)",
+      "kind": "picnic-320"
+    },
+    {
+      "file": "picnic_berry_cupcake.svg",
+      "label": "Çilekli Minik Kek (Berry Cupcake)",
+      "kind": "picnic-320"
+    },
+    {
+      "file": "picnic_woven_basket.svg",
+      "label": "Hasır Piknik Sepeti (Picnic Basket)",
+      "kind": "picnic-320"
+    }
+  ]
+}

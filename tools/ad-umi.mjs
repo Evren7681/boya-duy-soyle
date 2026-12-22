@@ -20,7 +20,7 @@ export function umiAd(s){
   s=s.replace(/\bBobo(\\?['’])([a-zçğıöşü]+)/g,(m,ap,ek)=>'Umi'+ap+(ek==='s'?'s':uyum(ek))).replace(/\bBobo\b/g,'Umi');
   for(const [a,b] of UMI_ZAMIR)s=s.split(a).join(b);return s}
 // el yazımı kaynaklar (üretilen dosyalar kendi üreticisinden geçer)
-export const KAYNAK=()=>['app.js','index.html','styles.css','privacy.html',...fs.readdirSync(ROOT).filter(f=>f.endsWith('.js')&&!['app.js','paket.js','studio-manifest.js','studio-paketler.js','studio-paketler-2.js'].includes(f))];
+export const KAYNAK=()=>['app.js','index.html','styles.css','privacy.html',...fs.readdirSync(ROOT).filter(f=>f.endsWith('.js')&&!['app.js','paket.js','paket-acilis.js','paket-masal.js','studio-manifest.js','studio-paketler.js','studio-paketler-2.js'].includes(f))];
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const arg=process.argv.slice(2),list=arg.includes('--testler')?fs.readdirSync(path.join(ROOT,'tests')).filter(f=>f.endsWith('.cjs')).map(f=>'tests/'+f):KAYNAK();let n=0;
   for(const f of list){const p=path.join(ROOT,f);if(!fs.existsSync(p))continue;const a=fs.readFileSync(p,'utf8'),b=umiAd(a);if(a!==b){fs.writeFileSync(p,b);n++;console.log('  '+f)}}

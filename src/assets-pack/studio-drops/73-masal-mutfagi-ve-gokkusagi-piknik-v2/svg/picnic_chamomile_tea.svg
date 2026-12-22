@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Ilık Papatya Çayı">
+  <defs><filter id="exp73_picnic_chamomile_tea_picnic_chamomile_tea_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#exp73_picnic_chamomile_tea_picnic_chamomile_tea_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FDF6E6" stroke="#3D322C" stroke-width="6"/>
+    
+      <path d="M128 96 Q118 72 132 58 M168 92 Q158 68 172 54" fill="none" stroke="#3D322C" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+      <path d="M214 146 C252 146 252 208 214 208" fill="none" stroke="#3D322C" stroke-width="11" stroke-linecap="round"/>
+      <rect x="86" y="122" width="132" height="118" rx="28" fill="#FFFDF8" stroke="#3D322C" stroke-width="6.5"/>
+      <ellipse cx="152" cy="128" rx="54" ry="14" fill="#F2C95D" stroke="#3D322C" stroke-width="4.5"/>
+      <circle cx="152" cy="184" r="18" fill="#F2C95D" stroke="#3D322C" stroke-width="4"/>
+  </g>
+</svg>

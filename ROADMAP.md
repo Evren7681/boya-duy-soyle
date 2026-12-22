@@ -54,6 +54,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - `.80`: Sprint 11: app.js dış bloğu kaldırıldı; oyun dünyaları `dunyalar.js`'e ayrıldı ve gecikmeli yükleniyor.
 - `.81`: Sprint 12 + Stüdyo 43–57: 15 v2 kit (boşta yüklenir, `kitler.js`), Kelime Sandığı, Müzik/Masal Ustası, iz kapıları, Gölge Tiyatrosu, Hikâye Zarı.
 - `.82`: Açılış hafifletme (ekran-özel paketler `studio-paketler-1b.js`'e, açılış ~%5 hafif) + Stüdyo 58–72: 19 dünyada kelime rafları, kardan adam giydirme, aile yıldız kavanozu, başarı belgesi.
+- `.83`: Masal motoru ve ebeveyn kart modülleri `paket-masal.js`'e (açılışta değil); Stüdyo 73–87: Oyunlar'da 15 Keşif Odası + Masal Kurucu.
 - `.76`: Duygular ekranında tek seçici (Duygu Pusulası) + "Şimdi nasılsın?" döngüsü pusulada.
 - `.75`: Sprint 7 sadeleştirme: tek ev düğmesi, 3–4 yaş temizliği (taşma, kilit, ebeveyn düğmeleri, yazı), Oyunlar tek sıra raflar, resimli çıkartma rozeti, Kayıt Stüdyosu (aile sesi + zip + ffmpeg içe aktarma), Aile Deneme Kartı.
 - `.74`: Sprint 6: uyarlanır zorluk (Kuaför/Garaj/Pist), Usta Görevleri (5–7), Fener Avı (next to/on/in front of), Aile Kartpostalı, balon ipucu hatası kökten, teraryum.js.

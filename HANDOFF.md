@@ -7,12 +7,25 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-22.82` (açılış hafifletme + Stüdyo paketleri 58–72); 2026-12-22'de yayınlandı, 54 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.82` (109 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-22.83` (masal motoru gecikmeli + Keşif Odaları 73–87) |
+| **`main` üzerinde** | `.83` (110 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.83` Masal motoru gecikmeli + Stüdyo paketleri 73–87 (Keşif Odaları)**
+   - **Masal motoru:** `tools/paket-cevir.mjs` artık `paket.js`'i (araçlar/testler için bütün hâliyle) ve uygulamanın yüklediği iki parçayı üretiyor:
+     `paket-acilis.js` (açılışta: tema, Umi çizimi, kasaba, fırçalar, şablonlar, Magic Loop, teraryum, duygu, uyku ritüeli, sahneler) ve
+     `paket-masal.js` (oynanabilir masallar, masal sahneleri, masal motoru, sofra kartları, hatıra kartı). `paket-masal.js` `pk1b()` ile
+     `studio-paketler-1b.js`'le birlikte sayfa açıldıktan sonra geliyor; Masallar / masal / ebeveyn ekranları onu bekliyor (`pk1bOn` iki dosyayı da arıyor);
+     stüdyo masallarının kaydı (`ptRegister`) dosya gelince yapılıyor. Açılış JS (gzip) 546 → 520 KB; .81'e göre toplam ~%10 hafif.
+   - **Paket 73–87 (5 zip):** dönüştürücü `window.setTimeout(() => ctx.close())` yazımını da ses kapatma kalıbı sayıyor; 82/85/86/87'nin tarayıcı konuşma işlevleri çıkarıldı (CIKAR).
+     Hepsi `studio-paketler-4.js`'te (502 KB; Oyunlar/Masallar ya da ebeveyn paneli açılınca).
+   - **Keşif Odaları (`kitler.js` ODA):** Oyunlar ekranında kart → 15 oda (Masal Mutfağı, Masal Kurucu, Büyük Atlas, Minik Veteriner, Yıldız Gözlemevi, Bulut Postanesi,
+     Gölge Tiyatrosu, Minik Denizaltı, Macera Çarkı, Minik İtfaiye, Sihirli Çömlekçi, Çiçekçi, Deniz Feneri, Arı Kovanı, Masal Sineması); her odada sahne resmi
+     ve kelime rafları (dokununca İngilizcesi, deftere). **Masal Kurucu:** kahraman + yer + eşya seçilir, paket kısa masalı kurar, İngilizcesi okunur.
+     Kullanılmayanlar: 75 diploma, 81 altın rozetler (çocuğun gerçek sayılarıyla eşleşmiyor), 82–87 "sahne" etkileşimleri (sonraki turda oyun olabilir).
+   - Yeni test: `kesif-odalari` → 110 test.
 1. **`.82` Açılışı hafiflet + Stüdyo paketleri 58–72**
    - **Açılış:** `studio-paketler.js`'teki ekran-özel paketler (03a/03b masal sahneleri, 04 terzi, 05 garaj, 06 iyilik ağacı ve nefes, 15 meslek hikâyeleri)
      `studio-paketler-1b.js`'e ayrıldı: sayfa açıldıktan (load) 0,2 sn sonra yükleniyor, açılış bütçesine girmiyor (`acilis` testi); bu ekranlardan biri (tales, ptale, tale, jobs, tailor, garage,
@@ -52,17 +65,6 @@
    - **Yapılmayan (dürüst not):** Meslekler kodunu gecikmeli yükleme: yalnız ~8 KB (gzip) ve çok yere bağlı; kazanç %1'in altında olduğu için bırakıldı.
      Açılıştaki asıl büyük parça `studio-paketler.js` (441 KB, paket 01–15 + 40–42 verisi); sıradaki öneri o.
    - Yeni testler: `paketler-43-57`, `kelime-sandigi`, `usta-yeni`, `iz-kapi`, `golge-tiyatro`, `hikaye-zari` → 107 test.
-1. **`.80` Sprint 11: "Kodu böl" (çocuk için görünür değişiklik yok)**
-   - **app.js'in dış `{ … }` bloğu kaldırıldı:** üst düzey adlar artık diğer betiklerle paylaşılıyor; yeni ekran dosyaları köprü yazmadan app.js'in
-     işlevlerini (show, GDEF, RENDER, say, guide…) doğrudan kullanabilir. Testlerin `}` değiştirme kalıbı bozulmasın diye app.js'in sonunda boş bir uç blok
-     (`{}`) var; `tools/build.mjs` küçültmede silinen bu ucu geri koyar. Silinmemeli.
-   - **Oyun dünyaları ayrı dosyada:** `dunyalar.js` (Paket 16–39, ~93 KB). Açılışta yüklenmiyor: Oyunlar / Masallar / Meslekler ekranına girilince `pk2()`
-     önce `dunyalar.js`'i, sonra `studio-paketler-2.js`'i yükleyip `wdRegister()` çağırıyor. app.js'te kalan çağrılar (`openWorld`, `wdPk`, `wdSc`)
-     `wdHas()` ile korunuyor; köprüdeki `openWorld` önce yükler. Genel yardımcılar (`wdCue`, `wdAnim`, `BDS_SES`) app.js'te kaldı (kabuk kullanıyor).
-   - **Kazanç:** açılışta indirilen kod ~25 KB (gzip) azaldı (~%4). Asıl fark kod düzeninde: app.js 851 → 760 KB.
-   - Küçük düzeltme: ana ekrandaki 💌 / 🎁 zarf 96 → 104 px (zıplama sırasında 96 px sınırının altına düşüyordu; tam takımda yakalandı).
-   - `tests/blok-acik.cjs`: app.js dış bloksuz, `dunyalar.js` açılışta yüklenmiyor, Oyunlar'da yükleniyor, köprüden dünya açılıyor.
-     4 dünya testi (`paketler-16…39`) `__t.openWorld`'ü sarmalayıcıyla alıyor (dosya geç yüklendiği için); `ses-efekt` iki dosyayı da tarıyor; `tools/ses-listesi.mjs` iki dosyayı birlikte okuyor.
 1. **`.79` Sprint 10: "Oyun derinliği"** (mağaza, ses kaydı ve uygunluk işleri kullanıcı kararıyla en sona)
    - **Plandaki 1 ve 2 zaten vardı (dürüst not):** pistte engeller kelimeyle açılıyor (`gatePlan`, 3–4 yaşta 2 seçenek, 5–7 yaşta "a red car" kalıbı, zorluk ayarlı);
      etkileşimli masallarda 5–7 yaşta seçim (`ptChoices`) ve çocuğun boyadığı eser masal kahramanı (`heroCreation`). Bu turda bunlara ek iş yapılmadı.
@@ -111,7 +113,8 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
-- **Yeni (.82 sonrası):** (1) Açılışta kalan en büyük parçalar `app.js` (237 KB gzip) ve `paket.js` (65 KB gzip, paket 1–4): masal motoru ve oynanabilir masallar Masallar ekranına ertelenebilir; (2) 58–72'nin kullanılmayan parçaları (pasaport damgaları, madalyalar) Hazinem'e; (3) deneme ailelerinin özetleri.
+- **Yeni (.83 sonrası):** (1) Keşif Odaları'ndaki "sahne" çizimlerinden (itfaiye kurtarma, çömlek tezgâhı, buket, deniz feneri, arı kovanı, sinema) küçük oyunlar; (2) açılışta kalan en büyük parça `app.js` (237 KB gzip): ekran ekran bölme sürmeli.
+- **Önceki (.82 sonrası):** (1) Açılışta kalan en büyük parçalar `app.js` (237 KB gzip) ve `paket.js` (65 KB gzip, paket 1–4): masal motoru ve oynanabilir masallar Masallar ekranına ertelenebilir; (2) 58–72'nin kullanılmayan parçaları (pasaport damgaları, madalyalar) Hazinem'e; (3) deneme ailelerinin özetleri.
 - **Önceki (.81 sonrası):** (1) `studio-paketler.js`'i ekran ekran bölmek (.82'de kısmen yapıldı); (2) kitlerin ses tınılarını (playXCue) ilgili dokunuşlara bağlamak; (3) deneme ailelerinden gelen özetlere göre düzeltme.
 - **Yeni (.80 sonrası):** (1) **Bölmeye devam:** Meslekler (Paket 13–15) ve etkileşimli masal oynatıcısı aynı desenle ayrı, gecikmeli dosyalara; (2) testlerdeki `__t` enjeksiyonunu tek yardımcıya toplamak.
 - **Önceki (.79 sonrası):**   (2) Deneme ailelerinden gelen özetlere göre düzeltme sprinti. (3) En sonda: mağaza, seslendirme, gizlilik yer tutucuları.

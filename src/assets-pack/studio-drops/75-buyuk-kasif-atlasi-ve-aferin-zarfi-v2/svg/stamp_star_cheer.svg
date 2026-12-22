@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Yıldız Aferin">
+  <defs><filter id="exp75_stamp_star_cheer_stamp_star_cheer_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#exp75_stamp_star_cheer_stamp_star_cheer_paper)">
+    <rect x="14" y="14" width="292" height="292" rx="44" fill="#FDF6E2" stroke="#3D322C" stroke-width="6"/>
+    <polygon points="160,72 184,126 244,132 198,172 212,232 160,200 108,232 122,172 76,132 136,126" fill="#F2C95D" stroke="#3D322C" stroke-width="6.5" stroke-linejoin="round"/>
+  </g>
+</svg>

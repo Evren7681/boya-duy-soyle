@@ -1,0 +1,74 @@
+{
+  "code": "79",
+  "title": "Gölge Tiyatrosu & El Feneri Masalları UI Seti v2",
+  "version": "2.0.0",
+  "artBible": {
+    "contourInk": "#3D322C",
+    "paperGrain": true,
+    "calmTech": true
+  },
+  "totalSvg": 10,
+  "module": "shadow-lantern-theater-v2.js",
+  "assets": [
+    {
+      "id": "scene_amber_shadow_screen",
+      "titleTr": "Kehribar Gölge Tiyatro Perdesi",
+      "category": "scene",
+      "file": "svg/scene_amber_shadow_screen.svg"
+    },
+    {
+      "id": "scene_moonlight_tent_stage",
+      "titleTr": "Ay Işığı Çadır Gölge Sahnesi",
+      "category": "scene",
+      "file": "svg/scene_moonlight_tent_stage.svg"
+    },
+    {
+      "id": "fig_hopping_bunny",
+      "titleTr": "Zıplayan Tavşan",
+      "category": "figure",
+      "file": "svg/fig_hopping_bunny.svg"
+    },
+    {
+      "id": "fig_flutter_butterfly",
+      "titleTr": "Uçan Kelebek",
+      "category": "figure",
+      "file": "svg/fig_flutter_butterfly.svg"
+    },
+    {
+      "id": "fig_smiling_elephant",
+      "titleTr": "Gülümseyen Fil",
+      "category": "figure",
+      "file": "svg/fig_smiling_elephant.svg"
+    },
+    {
+      "id": "fig_gliding_swan",
+      "titleTr": "Süzülen Kuğu",
+      "category": "figure",
+      "file": "svg/fig_gliding_swan.svg"
+    },
+    {
+      "id": "lamp_warm_amber",
+      "titleTr": "Sıcak Kehribar",
+      "category": "lantern",
+      "file": "svg/lamp_warm_amber.svg"
+    },
+    {
+      "id": "lamp_cool_moonlight",
+      "titleTr": "Ay Işığı",
+      "category": "lantern",
+      "file": "svg/lamp_cool_moonlight.svg"
+    },
+    {
+      "id": "lamp_peach_sunset",
+      "titleTr": "Gün Batımı",
+      "category": "lantern",
+      "file": "svg/lamp_peach_sunset.svg"
+    },
+    {
+      "id": "lamp_star_spark",
+      "titleTr": "Yıldız Parıltısı",
+      "category": "lantern",
+      "file": "svg/lamp_star_spark.svg"
+    }
+  ]
+}

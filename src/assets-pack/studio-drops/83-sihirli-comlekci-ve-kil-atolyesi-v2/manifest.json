@@ -1,0 +1,83 @@
+{
+  "packNumber": 83,
+  "title": "Sihirli Çömlekçi & Kil Atölyesi UI Seti v2",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperGrainFilter": true,
+    "calmTech": true
+  },
+  "module": "magic-pottery-wheel-v2.js",
+  "totalSvgs": 10,
+  "assets": [
+    {
+      "id": "scene_pottery_workshop",
+      "file": "svg/scene-pottery-workshop.svg",
+      "title": "Güneşli Kil & Çömlek Atölyesi",
+      "category": "scene-16x9",
+      "viewBox": "0 0 960 540"
+    },
+    {
+      "id": "scene_warm_kiln_shelf",
+      "file": "svg/scene-warm-kiln-shelf.svg",
+      "title": "Sıcak Seramik Fırını & Sergi Rafı",
+      "category": "scene-16x9",
+      "viewBox": "0 0 960 540"
+    },
+    {
+      "id": "shape_cozy_mug",
+      "file": "svg/shape-cozy-mug.svg",
+      "title": "Sıcak Kupa",
+      "category": "pottery-shape",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "shape_story_bowl",
+      "file": "svg/shape-story-bowl.svg",
+      "title": "Masal Kâsesi",
+      "category": "pottery-shape",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "shape_flower_pot",
+      "file": "svg/shape-flower-pot.svg",
+      "title": "Çiçek Saksısı",
+      "category": "pottery-shape",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "shape_bird_house",
+      "file": "svg/shape-bird-house.svg",
+      "title": "Minik Kuş Evi",
+      "category": "pottery-shape",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "stamp_star",
+      "file": "svg/stamp-star.svg",
+      "title": "Yıldız Damgası",
+      "category": "pottery-stamp",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "stamp_heart",
+      "file": "svg/stamp-heart.svg",
+      "title": "Kalp Damgası",
+      "category": "pottery-stamp",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "stamp_polka",
+      "file": "svg/stamp-polka.svg",
+      "title": "Puantiye Damgası",
+      "category": "pottery-stamp",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "stamp_leaf",
+      "file": "svg/stamp-leaf.svg",
+      "title": "Yaprak Damgası",
+      "category": "pottery-stamp",
+      "viewBox": "0 0 320 320"
+    }
+  ]
+}

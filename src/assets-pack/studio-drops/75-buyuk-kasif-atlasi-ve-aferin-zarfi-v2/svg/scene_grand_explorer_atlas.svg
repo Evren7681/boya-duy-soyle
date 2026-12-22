@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Büyük Kâşif Atlası Masası">
+  <defs>
+    <filter id="exp75_scene_grand_explorer_atlas_scene_grand_explorer_atlas_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="exp75_scene_grand_explorer_atlas_adesk" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F6E8D0"/>
+      <stop offset="100%" stop-color="#E3C7A0"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#exp75_scene_grand_explorer_atlas_scene_grand_explorer_atlas_paper)">
+    <rect width="1280" height="720" fill="url(#exp75_scene_grand_explorer_atlas_adesk)"/>
+    <!-- Open Storybook World Atlas -->
+    <rect x="130" y="96" width="1020" height="530" rx="34" fill="#FFFDF8" stroke="#3D322C" stroke-width="7"/>
+    <line x1="640" y1="96" x2="640" y2="626" stroke="#3D322C" stroke-width="5" opacity="0.35"/>
+    <!-- Illustrated Continents / Discovery Paths -->
+    <path d="M230 250 Q380 170 530 265 T830 255 T1045 390" fill="none" stroke="#D96B52" stroke-width="7" stroke-dasharray="14 12" stroke-linecap="round"/>
+    <circle cx="240" cy="252" r="34" fill="#EDF7EE" stroke="#3D322C" stroke-width="5"/>
+    <circle cx="525" cy="264" r="34" fill="#EAF4FB" stroke="#3D322C" stroke-width="5"/>
+    <circle cx="825" cy="258" r="34" fill="#FDF5E2" stroke="#3D322C" stroke-width="5"/>
+    <circle cx="1040" cy="390" r="38" fill="#F2C95D" stroke="#3D322C" stroke-width="5.5"/>
+    <!-- Compass Rose Corner -->
+    <circle cx="230" cy="512" r="54" fill="#FAF4E8" stroke="#3D322C" stroke-width="5"/>
+    <polygon points="230,470 242,512 230,554 218,512" fill="#D96B52" stroke="#3D322C" stroke-width="3.5"/>
+  </g>
+</svg>

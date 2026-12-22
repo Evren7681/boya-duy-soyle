@@ -1,0 +1,59 @@
+{
+  "packNo": 74,
+  "folder": "74-agac-ev-kutuphanesi-ve-masal-kurucu-v2",
+  "title": "Paket 74 — Ağaç Ev Kütüphanesi & 3 Seçimli Kendi Masalını Kur Atölyesi UI Seti v2",
+  "module": "treehouse-story-builder-v2.js",
+  "svgCount": 10,
+  "files": [
+    {
+      "file": "scene_treehouse_library.svg",
+      "label": "Sıcak Ağaç Ev Kütüphanesi",
+      "kind": "scene-16x9"
+    },
+    {
+      "file": "scene_author_lamp_desk.svg",
+      "label": "Minik Yazar Masa Lambası",
+      "kind": "scene-16x9"
+    },
+    {
+      "file": "hero_bobo.svg",
+      "label": "Ressam Bobo (Bobo the Painter)",
+      "kind": "hero-320"
+    },
+    {
+      "file": "hero_pipo.svg",
+      "label": "Kirpi Pipo (Pipo the Hedgehog)",
+      "kind": "hero-320"
+    },
+    {
+      "file": "hero_lulu.svg",
+      "label": "Baykuş Lulu (Lulu the Owl)",
+      "kind": "hero-320"
+    },
+    {
+      "file": "hero_toto.svg",
+      "label": "Kaplumbağa Toto (Toto the Turtle)",
+      "kind": "hero-320"
+    },
+    {
+      "file": "obj_golden_brush.svg",
+      "label": "Altın Fırça (Golden Brush)",
+      "kind": "object-320"
+    },
+    {
+      "file": "obj_flying_umbrella.svg",
+      "label": "Uçan Şemsiye (Flying Umbrella)",
+      "kind": "object-320"
+    },
+    {
+      "file": "obj_bubble_lantern.svg",
+      "label": "Köpük Feneri (Bubble Lantern)",
+      "kind": "object-320"
+    },
+    {
+      "file": "obj_rainbow_compass.svg",
+      "label": "Renkli Pusula (Rainbow Compass)",
+      "kind": "object-320"
+    }
+  ]
+}

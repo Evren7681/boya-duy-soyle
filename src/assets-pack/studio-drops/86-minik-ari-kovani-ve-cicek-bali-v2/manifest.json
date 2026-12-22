@@ -1,0 +1,83 @@
+{
+  "packNumber": 86,
+  "title": "Minik Arı Kovanı & Çiçek Balı Bahçesi UI Seti v2",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperGrainFilter": true,
+    "calmTech": true
+  },
+  "module": "honeybee-hive-meadow-v2.js",
+  "totalSvgs": 10,
+  "assets": [
+    {
+      "id": "scene_sunny_clover_meadow",
+      "file": "svg/scene-sunny-clover-meadow.svg",
+      "title": "Güneşli Kır Çiçeği & Arı Bahçesi",
+      "category": "scene-16x9",
+      "viewBox": "0 0 960 540"
+    },
+    {
+      "id": "scene_golden_honey_corner",
+      "file": "svg/scene-golden-honey-corner.svg",
+      "title": "Altın Çiçek Balı Kovan Köşesi",
+      "category": "scene-16x9",
+      "viewBox": "0 0 960 540"
+    },
+    {
+      "id": "blossom_daisy",
+      "file": "svg/blossom-daisy.svg",
+      "title": "Beyaz Papatya",
+      "category": "meadow-blossom",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "blossom_lavender",
+      "file": "svg/blossom-lavender.svg",
+      "title": "Mor Lavanta",
+      "category": "meadow-blossom",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "blossom_linden",
+      "file": "svg/blossom-linden.svg",
+      "title": "Ihlamur Çiçeği",
+      "category": "meadow-blossom",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "blossom_clover",
+      "file": "svg/blossom-clover.svg",
+      "title": "Pembe Yonca",
+      "category": "meadow-blossom",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "item_fluffy_bee",
+      "file": "svg/item-fluffy-bee.svg",
+      "title": "Dost Bal Arısı",
+      "category": "beehive-item",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "item_wooden_hive",
+      "file": "svg/item-wooden-hive.svg",
+      "title": "Ahşap Arı Kovanı",
+      "category": "beehive-item",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "item_golden_jar",
+      "file": "svg/item-golden-jar.svg",
+      "title": "Altın Bal Kavanozu",
+      "category": "beehive-item",
+      "viewBox": "0 0 320 320"
+    },
+    {
+      "id": "item_honey_dipper",
+      "file": "svg/item-honey-dipper.svg",
+      "title": "Ahşap Bal Kaşığı",
+      "category": "beehive-item",
+      "viewBox": "0 0 320 320"
+    }
+  ]
+}

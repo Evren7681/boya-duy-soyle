@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Güneşli Masal Mutfağı">
+  <defs>
+    <filter id="exp73_scene_sunny_story_kitchen_scene_sunny_story_kitchen_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
+    <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="1.15" result="light">
+      <feDistantLight azimuth="45" elevation="62"/>
+    </feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+  </filter>
+    <linearGradient id="exp73_scene_sunny_story_kitchen_kwall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDF5E4"/>
+      <stop offset="100%" stop-color="#F2DFBE"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#exp73_scene_sunny_story_kitchen_scene_sunny_story_kitchen_paper)">
+    <rect width="1280" height="720" fill="url(#exp73_scene_sunny_story_kitchen_kwall)"/>
+    <!-- Kitchen Window -->
+    <rect x="440" y="96" width="400" height="250" rx="28" fill="#CBE8F8" stroke="#3D322C" stroke-width="6.5"/>
+    <circle cx="748" cy="156" r="34" fill="#F2C95D" stroke="#3D322C" stroke-width="4.5"/>
+    <line x1="640" y1="96" x2="640" y2="346" stroke="#9B6C45" stroke-width="10"/>
+    <line x1="440" y1="221" x2="840" y2="221" stroke="#9B6C45" stroke-width="10"/>
+    <!-- Hanging Wooden Utensils Left & Shelf Right -->
+    <rect x="86" y="182" width="260" height="20" rx="8" fill="#C7966B" stroke="#3D322C" stroke-width="5"/>
+    <rect x="934" y="182" width="260" height="20" rx="8" fill="#C7966B" stroke="#3D322C" stroke-width="5"/>
+    <rect x="980" y="114" width="52" height="68" rx="14" fill="#D96B52" stroke="#3D322C" stroke-width="5"/>
+    <rect x="1064" y="122" width="52" height="60" rx="14" fill="#78AD7A" stroke="#3D322C" stroke-width="5"/>
+    <!-- Warm Wooden Countertop -->
+    <rect x="0" y="475" width="1280" height="245" fill="#C7966B" stroke="#3D322C" stroke-width="6"/>
+    <rect x="0" y="475" width="1280" height="32" fill="#DCAC80" stroke="#3D322C" stroke-width="5"/>
+  </g>
+</svg>
