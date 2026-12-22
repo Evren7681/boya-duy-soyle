@@ -165,5 +165,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-22)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.81`; `main`'de `.82` hazır (açılış hafifletme: ekran-özel paketler `studio-paketler-1b.js`'te; Stüdyo 58–72 kelime rafları, kardan adam, aile yıldız kavanozu, başarı belgesi), canlıya alınmak için kullanıcı onayı bekliyor. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.82` (açılış hafifletme: ekran-özel paketler `studio-paketler-1b.js`'te; Stüdyo 58–72 kelime rafları, kardan adam, aile yıldız kavanozu, başarı belgesi), `main` ile aynı. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

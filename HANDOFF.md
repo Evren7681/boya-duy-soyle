@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-22.81` (Sprint 12 + Stüdyo paketleri 43–57); 2026-12-22'de yayınlandı, 52 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-22.82` (açılış hafifletme + Stüdyo paketleri 58–72) |
+| **Canlıda** | `2026-12-22.82` (açılış hafifletme + Stüdyo paketleri 58–72); 2026-12-22'de yayınlandı, 54 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
 | **`main` üzerinde** | `.82` (109 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
