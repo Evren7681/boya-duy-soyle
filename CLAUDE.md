@@ -165,5 +165,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-22)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.80`; `main`'de `.81` hazır (Sprint 12 + Stüdyo 43–57: v2 kitler boşta yüklenir ve `kitler.js` ile ekranlara bağlı; `meydan.js`: Kelime Sandığı, iz kapıları, Gölge Tiyatrosu, Hikâye Zarı; iki yeni ustalık), canlıya alınmak için kullanıcı onayı bekliyor. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.81` (Sprint 12 + Stüdyo 43–57: v2 kitler boşta yüklenir ve `kitler.js` ile ekranlara bağlı; `meydan.js`: Kelime Sandığı, iz kapıları, Gölge Tiyatrosu, Hikâye Zarı; iki yeni ustalık), `main` ile aynı. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.
