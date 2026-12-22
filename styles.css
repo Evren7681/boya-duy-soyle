@@ -3566,3 +3566,27 @@ html.quiet .hd-give{min-height:96px}
 /* 4) Dar telefonda (≤380 px) boyama araç çubuğu: araçlar sıkılaşır, etiket kesilmez */
 @media (max-width:380px){#pTools{gap:4px}#pTools .pt{padding:6px 2px;min-width:0}#pTools .pt b{font-size:11px;letter-spacing:-.1px}
   #dwTools{gap:4px}#dwTools .pt{padding:6px 2px;min-width:0}#dwTools .pt b{font-size:11px}}
+/* Sprint 1 (yeni) · Bitti araç çubuğuna / palete binmesin: telefonda araç satırı Bitti kadar yüksek, düğmeler satırın altında */
+@media (max-width:600px){
+  .scr.has-fin .pdock .ptools,.scr.has-fin .dwtools{min-height:80px;align-items:flex-end}
+  html.quiet .scr.has-fin .pdock .ptools,html.quiet .scr.has-fin .dwtools{min-height:106px}
+}
+/* Sprint 1 (yeni) · Pasif düğmeler her yerde aynı görünür: soluk, gölgesiz, basılı efekt yok (özel kurallar — ör. cevaplanmış seçenekler — daha özgül olduğu için korunur) */
+button:disabled,.btn:disabled,.btn.big:disabled,.btn.sm:disabled,[aria-disabled="true"]{opacity:.45;filter:grayscale(.6);box-shadow:none;cursor:not-allowed;animation:none;transform:none}
+/* Sprint 1 (yeni) · Ortak 🔊 TR / 🔊 EN düğme çifti (bilPair) */
+.bil{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;vertical-align:middle}
+.bil-b{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:76px;padding:6px 14px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform .15s}
+.bil-b .bil-i{font-size:17px;line-height:1}
+.bil-tr{background:#f08a3c;color:#2a1600}.bil-en{background:#3d7be0;color:#fff}
+.bil-b.on{transform:scale(1.06);box-shadow:0 0 0 4px #fff,0 0 0 7px #f6c94a}
+.bil.sm .bil-b{min-height:38px;min-width:64px;padding:4px 10px;font-size:13px}
+html.quiet .bil-b,html.quiet .bil.sm .bil-b{min-height:64px;min-width:96px;font-size:18px}
+@media (prefers-reduced-motion:reduce){.bil-b{transition:none}.bil-b.on{transform:none}}
+.hub-hi{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fffbe9;border-radius:22px;padding:10px 14px;margin:8px 0;box-shadow:0 4px 0 var(--line)}
+.hub-hi-t{display:flex;flex-direction:column;min-width:0}.hub-hi-t b{font-size:19px}.hub-hi-t small{font-size:14px;opacity:.8}
+.d-bil{display:flex;justify-content:center;margin:6px 0 10px}
+.narr .en .bil{margin-left:4px}
+.narr .en .bil-b{width:auto;min-height:40px;border-radius:999px;display:inline-flex}.narr .en .bil-tr{background:#f08a3c;color:#2a1600}.narr .en .bil-en{background:#3d7be0;color:#fff}html.quiet .narr .en .bil-b{min-height:64px}
+.hub-hi{position:relative;z-index:3}
+html.quiet .scr .bil-b,html.quiet .scr .bil.sm .bil-b{min-height:64px;min-width:96px;font-size:18px}
+html.quiet .scr .bil-b,html.quiet .scr .bil.sm .bil-b,html.quiet .bil-b{min-height:96px;min-width:96px;font-size:20px;padding:6px 16px}html.quiet .scr .bil-b .bil-i{font-size:24px} /* 3–4 yaş: dokunma hedefi ≥ 96 px (proje kuralı) */

@@ -626,7 +626,7 @@ function finish(){
    else if(m==='letter')tr+=` · ${F} is for ${pic.en}!`;
    else if(m==='spell')tr+=` · ${pic.en.toUpperCase().replace(/[^A-Z]/g,'').split('').join('-')}`;
    else if(m==='sentence'){const s=sentenceOf(pic);en=`I colored it! ${s.en}`;tr=`Boyadım! ${s.tr}`}}
-  $('dWord').textContent=en;$('dTr').textContent=tr+(pic.note?' · '+pic.note:'');
+  $('dWord').textContent=en;$('dTr').textContent=tr+(pic.note?' · '+pic.note:'');{let bx=$('dBil');if(!bx){$('dTr').insertAdjacentHTML('afterend','<div class="d-bil" id="dBil"></div>');bx=$('dBil')}bx.innerHTML=bilPair(en,tr.split(' = ')[0].split(' · ')[0])}
   $('page').classList.add('yay');SFX.ok();
   celebrate(()=>{$('done').classList.add('on');setTimeout(()=>guide(ml?ml.praiseEn:'Great job!',mysNow?'Gizemli resmi çözdün! Yarın yenisi açılacak.':ml?ml.praiseTr:'Harika!',ml?'':en),300);setTimeout(()=>maybeGift(mysNow),mysNow?3200:2600);setTimeout(()=>$('done').scrollIntoView({behavior:'smooth',block:'center'}),400)});
 }
@@ -1494,7 +1494,7 @@ function renderSofra(){const el=$('pSof');if(!el||!P)return;const sd=sofraData()
   const w=sd.ws[0],when=['Bugün','Dün','Geçen gün'][sd.i],md=P.mood&&P.mood[dk()];
   el.innerHTML=`<h3>Sofra kartı <small>${when} öğrendikleri</small></h3>
    <div class="sof-w">${sd.ws.map(p=>`<button data-sof="${p.id}"><b lang="en">${esc(p.en)}</b><small>${esc(p.tr)}</small></button>`).join('')}</div>
-   <p class="sof-q"><b>Sorun:</b> "${esc(cap(w.tr))} İngilizce nasıl söyleniyordu?" <small>(cevap: <span lang="en">${esc(w.en)}</span>)</small></p>
+   <p class="sof-q"><b>Sorun:</b> "${esc(cap(w.tr))} İngilizce nasıl söyleniyordu?" <small>(cevap: <span lang="en">${esc(w.en)}</span>)</small> ${bilPair(w.en,cap(w.tr)+' İngilizce nasıl söyleniyordu?',{cls:'sm'})}</p>
    <p class="sof-q"><b>Sohbet:</b> ${esc(oq)}</p>
    ${md?`<p class="small" style="margin:4px 0 0">Bugün kendini <b>${moodTxt(md)}</b> hissettiğini söyledi.</p>`:''}
    ${(()=>{const L=(P.feelLoop||[]).filter(x=>x.d===dk());const x=L[L.length-1];if(!x)return '';const F=id=>{const f=FEELS.find(z=>z.id===id);return f?f.tr:id};return `<p class="small fl-loop" style="margin:4px 0 0">Duygu döngüsü: <b>${esc(F(x.b))}</b> → 🎈 balon nefesi → <b>${esc(F(x.a))}</b></p>`})()}
@@ -2383,7 +2383,7 @@ function taleScene(){
   $('tlStage').querySelectorAll('.side').forEach(d=>paintWith(d,tFill(tpic(d.dataset.s))));
   const w=sc.w,wt=wordTr(w);
   const gs=t.ser&&i===0&&boSt().guess[t.id];
-  $('tlNarr').innerHTML=`<span class="nbadge" id="tlBadge" hidden><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> Anne/baba sesiyle</span>${gs?`<span class="guess">Dünkü tahminin: “${esc(gs)}”. Bakalım!</span>`:''}<p>${esc(sc.n)}</p><div class="en"><span class="kws" lang="en">${sc.en.split(' ').map(w=>`<span class="kw">${esc(w)}</span>`).join(' ')}</span><button id="tlEn" aria-label="İngilizcesini dinle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/></svg></button><button class="btn sm" id="tlYou">Sen oku</button></div><span class="w">Yeni kelime: <b>${esc(w)}</b>${wt?' = '+esc(wt):''}${PRON[w]?' · okunuşu: '+esc(PRON[w]):''}</span>`;
+  $('tlNarr').innerHTML=`<span class="nbadge" id="tlBadge" hidden><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> Anne/baba sesiyle</span>${gs?`<span class="guess">Dünkü tahminin: “${esc(gs)}”. Bakalım!</span>`:''}<p>${esc(sc.n)}</p><div class="en"><span class="kws" lang="en">${sc.en.split(' ').map(w=>`<span class="kw">${esc(w)}</span>`).join(' ')}</span>${bilPair(sc.en,sc.n,{enId:'tlEn'})}<button class="btn sm" id="tlYou">Sen oku</button></div><span class="w">Yeni kelime: <b>${esc(w)}</b>${wt?' = '+esc(wt):''}${PRON[w]?' · okunuşu: '+esc(PRON[w]):''}</span>`;
   $('tlEn').onclick=()=>{stopRec();readAlong(sc)};
   $('tlQ').hidden=true;$('tlQ').innerHTML='';$('tlNext').hidden=true;$('tlPal').hidden=false;$('tlHint').textContent='Şimdi resmi boya! Boyayınca masal devam edecek.';$('tlSkip').hidden=false;
   if(!$('tlPal').querySelector('.sel')){const b=$('tlPal').querySelector(`[data-i="${PAL.indexOf(cur)}"]`)||$('tlPal').firstChild;b.classList.add('sel')}
@@ -5450,6 +5450,15 @@ window.BDS_APP={get P(){return P},get scr(){return scr},get profiles(){return pr
   MSC,GUIDE_M,guideId,guideName,guideBtn,byId,svgOf,openWorld:(...a)=>pk2().then(()=>{if(wdHas())openWorld(...a)}),overLimit,homeScr,zorLv,vKey,DB,chestN:()=>{try{return Object.keys(jrSt().ch||{}).length}catch(e){return 0}},
   vrec:{has:k=>VOXL.has(k),add:(k,meta,blob)=>DB.put('vr|'+k,blob).then(()=>{VOXL.add(k);const u=voxUrl.get(k);if(u){URL.revokeObjectURL(u);voxUrl.delete(k)}const m=JSON.parse(localStorage.getItem('bds_vrec')||'{}');m[k]=meta;localStorage.setItem('bds_vrec',JSON.stringify(m))}),
     del:k=>DB.del('vr|'+k).then(()=>{VOXL.delete(k);voxUrl.delete(k);const m=JSON.parse(localStorage.getItem('bds_vrec')||'{}');delete m[k];localStorage.setItem('bds_vrec',JSON.stringify(m))}),
-    all:()=>JSON.parse(localStorage.getItem('bds_vrec')||'{}'),get:k=>DB.get('vr|'+k)},paintWith,defaultFill,halfList,loopDue,ritWords,todayWords,heard,jbCharHtml,FR_NAME,mo14,mlLoad,gnL:()=>gnL(),gnImg,get pid(){return pid},pk3,pkv,pk3On,pk1b,pk4};
+    all:()=>JSON.parse(localStorage.getItem('bds_vrec')||'{}'),get:k=>DB.get('vr|'+k)},paintWith,defaultFill,halfList,loopDue,ritWords,todayWords,heard,jbCharHtml,FR_NAME,mo14,mlLoad,gnL:()=>gnL(),gnImg,get pid(){return pid},pk3,pkv,pk3On,pk1b,pk4,bilPair};
+// ---- Sprint 1 (yeni) · Ortak 🔊 TR / 🔊 EN düğme çifti: iki dilli her metinde aynı görünüm ve davranış ----
+// bilPair(en,tr,o): o.enId verilirse EN düğmesi o kimliği taşır ve kendi onclick'i çalışır (ör. masalda kelime kelime okuma).
+// Yeni ses dosyası yok: Türkçe sayTr, İngilizce say (cihazın sesi ya da varsa kayıtlı ses). Basılan düğme konuşurken parlar; aynı anda iki ses çalmaz.
+function bilPair(en,tr,o={}){const b=(l,t,lab,id)=>`<button type="button" class="bil-b bil-${l}"${id?` id="${id}"`:` data-bil="${l}" data-t="${esc(t)}"`} aria-label="${lab}"><span class="bil-i" aria-hidden="true">🔊</span><b>${l.toUpperCase()}</b></button>`;
+  return `<span class="bil${o.cls?' '+o.cls:''}" role="group" aria-label="Dinle">${tr?b('tr',tr,'Türkçesini dinle'):''}${en||o.enId?b('en',en,'İngilizcesini dinle',o.enId):''}</span>`}
+function bilOn(btn){document.querySelectorAll('.bil-b.on').forEach(x=>x.classList.remove('on'));if(!btn)return;btn.classList.add('on');clearTimeout(bilOn.t);bilOn.t=setTimeout(()=>btn.classList.remove('on'),9000)}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const b=t.closest('.bil-b');if(!b)return;
+  bilOn(b);if(!b.dataset.bil)return;e.stopPropagation();e.preventDefault();try{SFX.tap()}catch(x){}stopSpeech();const end=()=>b.classList.remove('on');
+  if(b.dataset.bil==='tr')sayTr(b.dataset.t,{end});else{say(b.dataset.t,{end});try{const w=b.dataset.t.toLowerCase().replace(/[^a-z ]/g,'').trim();if(w&&w.split(' ').length<=2)heard(w,'','bil')}catch(x){}}},true);
 // Testler için uç: testler bu boş bloğun kapanışını `;window.__t={…}}` ile değiştirir (iç işlevlere erişim). Silme.
 {}

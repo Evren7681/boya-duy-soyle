@@ -199,7 +199,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
   if(t.closest('[data-k3odax]')){SFX.tap();const o=$('k3Oda');if(o){o.classList.remove('on');o.innerHTML=''}MK=null;return}
   const k=t.closest('[data-k3kur]');if(k&&MK){MK[k.dataset.k3kur]=k.dataset.id;k.parentNode.querySelectorAll('.k3-w').forEach(x=>x.classList.toggle('on',x===k));return}
   if(t.closest('#k3KurGo')&&MK){const K=odaK(74);let st=null;try{st=K.buildCustomStory(MK.h,MK.p,MK.o)}catch(x){}const out=$('k3KurOut');if(!st||!out)return;SFX.ok();
-    out.innerHTML=`<div class="k3-masal"><b lang="en">${esc(st.titleEn)}</b><small>${esc(st.titleTr)}</small>${st.pages.map(pg=>`<p><span lang="en">${esc(pg.en)}</span><br><small>${esc(pg.tr)}</small></p>`).join('')}</div>`;
+    out.innerHTML=`<div class="k3-masal"><b lang="en">${esc(st.titleEn)}</b><small>${esc(st.titleTr)}</small>${st.pages.map(pg=>`<p><span lang="en">${esc(pg.en)}</span><br><small>${esc(pg.tr)}</small> ${bilPair(pg.en,pg.tr,{cls:'sm'})}</p>`).join('')}</div>`;
     try{say([st.titleEn].concat(st.pages.map(pg=>pg.en)).join(' '))}catch(x){}}});
 // ---- Sprint 15 · Keşif Odalarında mini oyunlar (paketin kendi sahne çizimi oyunun durumunu çizer): 82 İtfaiye, 83 Çömlekçi, 84 Çiçekçi, 86 Arı Kovanı ----
 // Kaybetmek yok: yanlış seçimde paketin nazik ipucu söylenir; bitince yıldız ve kutlama cümlesi. Düğmeler ≥ 96 px.

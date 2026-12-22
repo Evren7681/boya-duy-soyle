@@ -36,6 +36,12 @@ function olc(hedef){const root=hedef.startsWith('#')?document.querySelector(hede
       for(const tn of [...e.childNodes].filter(n=>n.nodeType===3)){const txt=tn.textContent;const re=/[^\s\-‐–]+/g;let m;while((m=re.exec(txt))){if(m[0].length<3)continue;const rg=document.createRange();rg.setStart(tn,m.index);rg.setEnd(tn,m.index+m[0].length);
         const ys=new Set([...rg.getClientRects()].filter(x=>x.width>0).map(x=>Math.round(x.top)));if(ys.size>1){kes='kelime bölündü: '+m[0];break}}if(kes)break}}
     if(kes)out.push({t:t.slice(0,40),neden:kes,sinif:(e.className&&e.className.baseVal===undefined?e.className:'')||e.tagName})}
+  // Bitti düğmesi (ekrana sabit .fin) başka bir dokunma hedefinin ya da paletin üstüne biniyor mu?
+  const fin=[...document.querySelectorAll('.scr.on .fin')].find(f=>f.offsetWidth&&!f.hidden&&getComputedStyle(f).display!=='none');
+  if(fin){const a=fin.getBoundingClientRect();const ust=(x)=>{const q=x.getBoundingClientRect();return q.width>4&&q.height>4&&!(q.right<=a.left+1||q.left>=a.right-1||q.bottom<=a.top+1||q.top>=a.bottom-1)};
+    for(const x of root.querySelectorAll('button,[role=button],.pal>*,.npal>*,input'))if(x!==fin&&!fin.contains(x)&&!x.contains(fin)&&vis(x)&&ust(x)&&(()=>{// örtüşen bölgede Bitti'nin hemen altında gerçekten bu öğe mi görünüyor?
+        const q=x.getBoundingClientRect();const L=Math.max(a.left,q.left),R=Math.min(a.right,q.right),T=Math.max(a.top,q.top),B=Math.min(a.bottom,q.bottom);
+        for(const [px,py] of [[(L+R)/2,(T+B)/2],[L+2,T+2],[R-2,B-2]]){const st=document.elementsFromPoint(px,py).filter(el=>el!==fin&&!fin.contains(el));if(st[0]&&(st[0]===x||x.contains(st[0])))return true}return false})()){out.push({t:(x.getAttribute('aria-label')||x.textContent||'').trim().slice(0,30),neden:'Bitti üstüne biniyor',sinif:x.className||x.tagName});break}}
   const img=[...root.querySelectorAll('img')].filter(i=>i.complete&&i.naturalWidth===0&&vis(i)).map(i=>i.getAttribute('src'));
   return {kirp:out,img}}
 (async()=>{const U=await srv.start();const b=await chromium.launch();const bul=[];const sure=[];let n=0;

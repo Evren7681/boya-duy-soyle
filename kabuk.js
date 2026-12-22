@@ -126,7 +126,11 @@ function renderHub(){const H=HH42(),S=SP40(),p0=P();if(!H||!p0)return;A.applyAge
     <div class="hub-atm" role="group" aria-label="Zaman Kapısı">${ATM.map(([k,ic,tr])=>`<button data-atm="${k}"${k===t?' class="on" aria-current="true"':''} aria-label="${tr}"><span aria-hidden="true">${ic}</span></button>`).join('')}</div>
     <button class="hub-par" id="hubPar" aria-label="Ebeveyn Köşesi">${jbClean(H.renderHomeWidgetSvg('home_parent_corner_card','hp'))}</button>`;
   const hide=hsActive(),tw=hide?[g]:['umi','babi'];
+  // Sprint 1 (yeni): selam kartı, iki dilde dinlenir (ortak 🔊 TR / 🔊 EN çifti)
+  const hi=ATM_SAY[t]||ATM_SAY.day;
   $('hubHero').innerHTML=`<div class="hub-bg" aria-hidden="true">${B?cl42(S.renderSplashBackdropSvg(B.id,'hb')):''}</div>${hsHtml()}<div class="hub-twins${hide?' hs-on':''}">${tw.map(x=>A.guideBtn(x,`data-hguide="${x}"`,x===g?'sel':'')).join('')}</div>`;
+  {let hh=$('hubHi');if(!hh){$('hubDaily').insertAdjacentHTML('beforebegin','<div id="hubHi"></div>');hh=$('hubHi')}
+   hh.innerHTML=`<div class="hub-hi"><span class="hub-hi-t"><b lang="en">${esc(hi[0])}</b><small>${esc(hi[1])}</small></span>${A.bilPair?A.bilPair(hi[0],hi[1]):''}</div>`}
   let pic='';if(nx.pic){const q=A.byId(nx.pic);if(q)pic=`<span class="hub-day-pic" aria-hidden="true">${A.svgOf(q)}</span>`}
   $('hubDaily').innerHTML=`<button class="hub-day${eve?' eve':''}" data-nx="${esc(nx.act)}"><span class="hub-day-bg" aria-hidden="true">${cl42(H.renderHomeWidgetSvg('home_daily_banner_ribbon','hd'))}</span><span class="hub-day-t"><small>${eve?'Akşam':'Günün Macerası'}</small><b>${esc(nx.s[1])}</b></span>${pic}</button>`;
   {const pp=$('hubDaily').querySelector('.hub-day-pic');if(pp){const q=A.byId(nx.pic);try{A.paintWith(pp,A.defaultFill(q))}catch(e){}}}
