@@ -3419,7 +3419,7 @@ html:not(.quiet) #tales .tshelf{padding-bottom:8px}
 .ry-k2 img{max-width:180px;max-height:150px;border-radius:14px;background:#fff}
 .ry-w{width:100px;min-height:110px;border:0;border-radius:18px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#1d2a6b;font:inherit;cursor:pointer}
 .ry-w>span{width:60px;height:60px;display:block}.ry-w svg{width:100%;height:100%}
-.tel-zarf{position:absolute;left:calc(50% - 48px);top:4%;z-index:4;width:96px;height:96px;border-radius:50%;border:4px solid #fff;background:#FFD36B;font-size:48px;box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer;animation:telBob 2.4s ease-in-out infinite}
+.tel-zarf{position:absolute;left:calc(50% - 52px);top:4%;z-index:4;width:104px;height:104px;border-radius:50%;border:4px solid #fff;background:#FFD36B;font-size:48px;box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer;animation:telBob 2.4s ease-in-out infinite}
 @keyframes telBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.tel-zarf{animation:none}}
 .dn-m button{font-size:15px}#pDeneme7 textarea{width:100%;margin:8px 0;border-radius:12px;padding:8px;font:inherit;border:2px solid #e6e8f0}

@@ -29,7 +29,8 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 
 ## Kodlama notları
 
-- `app.js` tek büyük bloktur; yeni kod dosyanın sonundaki `}` işaretinin **içine** eklenir. Kabuk (giriş, ana ekran `#hub`, alt çubuk, akşam akışı, saklambaç)
+- `app.js` artık dış blok içinde değil (Sprint 11): üst düzey adlar diğer betiklerle paylaşılır. Yeni kod dosyanın sonundaki boş test ucunun (`{}`) **önüne** eklenir; o uç silinmez.
+  Oyun dünyaları `dunyalar.js`'te ve gecikmeli yüklenir (`pk2()`); app.js oradaki adları yalnız `wdHas()` doğruysa çağırır. Kabuk (giriş, ana ekran `#hub`, alt çubuk, akşam akışı, saklambaç)
   `kabuk.js`'tedir ve app.js'e yalnız `window.BDS_APP` köprüsüyle erişir; yeni ekran modülleri de bu deseni izler. Kabuğun konuştuğu cümleler `KABUK_SES` dizisine yazılır (dizinin içindeki yorumlarda kesme işareti kullanma: `tools/ses-listesi.mjs` okuyamaz).
   Ebeveyn araçları (Kayıt Stüdyosu, Aile Deneme Kartı, Aile Telsizi, Deneme haftası) `kayit.js`'te. Profil verisini sayfa gizlenirken kaydetme: testler veriyi doğrudan değiştirip yeniden yükler.
 - Testler iç fonksiyonlara `app.js`'in son `}` işaretini `;window.__t={...}}` ile değiştirerek erişir
@@ -162,5 +163,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-22)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.79` (Sprint 10: içerik dengesi, hareketli şarkı yazı hatası, Uyuyan Teraryum, Hediye Çizim, bölmeye hazırlık testi `blok-acik`), `main` ile aynı. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.79`; `main`'de `.80` hazır (Sprint 11: app.js dış bloğu kaldırıldı, oyun dünyaları `dunyalar.js`'te gecikmeli yükleniyor), canlıya alınmak için kullanıcı onayı bekliyor. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

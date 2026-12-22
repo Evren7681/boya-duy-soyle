@@ -51,7 +51,7 @@ const ROOT=path.join(__dirname,'..');
   await p.evaluate(()=>{__t.P.noCalm=true;__t.save();window.__fx.length=0;for(const k of ['tap','paint','pop','ok','no','win','gift','flip','star','stamp','mix','page'])__t.SFX[k]('#e53935')});
   const types=await p.evaluate(()=>[...new Set(window.__fx)]);if(types.some(t=>t==='square'||t==='sawtooth'))fail('sert dalga çalındı: '+types);if(!types.includes('sine'))fail('efekt çalmadı: '+types);
   // eski tone() çağrıları da yumuşak (kare/testere dalga kalmadı)
-  if(/'square'|'sawtooth'/.test(fs.readFileSync(path.join(ROOT,'app.js'),'utf8')))fail('app.js içinde kare/testere dalga kaldı');
+  for(const f of ['app.js','dunyalar.js'])if(/'square'|'sawtooth'/.test(fs.readFileSync(path.join(ROOT,f),'utf8')))fail(f+' içinde kare/testere dalga kaldı');
   // harita bölgesi kendi sesini çalar
   await p.evaluate(()=>{__t.show('journey',{tab:1});window.__fx.length=0});await p.waitForTimeout(300);await p.click('#wMap [data-wm="values"]');await p.waitForTimeout(100);if(!(await fx()))fail('harita bölgesi ses çalmadı');
   // ayarların başındaki tek dokunuş

@@ -59,7 +59,7 @@ SRC = 'narrator';
 for (const n of ctx.__o.NUMEN || []) add('en', n);
 
 // 2) app.js'teki sabit cümleler: say('…'), sayTr('…'), praise('…','…') gibi çağrılar
-const app = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
+const app = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'dunyalar.js'), 'utf8'); // Sprint 11: dünyalar ayrı dosyada
 SRC = 'guide';
 const STR = `'((?:[^'\\\\]|\\\\.)+)'|"((?:[^"\\\\]|\\\\.)+)"`;
 for (const m of app.matchAll(new RegExp(`\\b(say|sayTr|\\w*[Ss]ay\\w*|praise\\w*|cheer\\w*|guide|jrBubble)\\(\\s*(?:${STR})(?:\\s*,\\s*(?:${STR}))?`, 'g'))) {

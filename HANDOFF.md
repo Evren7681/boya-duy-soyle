@@ -7,12 +7,23 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-21.79` (Sprint 10: içerik dengesi, hareketli şarkı yazı hatası, Uyuyan Teraryum, Hediye Çizim); 2026-12-22'de yayınlandı, 48 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.79` (101 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-22.80` (Sprint 11: kod bölme) |
+| **`main` üzerinde** | `.80` (101 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.80` Sprint 11: "Kodu böl" (çocuk için görünür değişiklik yok)**
+   - **app.js'in dış `{ … }` bloğu kaldırıldı:** üst düzey adlar artık diğer betiklerle paylaşılıyor; yeni ekran dosyaları köprü yazmadan app.js'in
+     işlevlerini (show, GDEF, RENDER, say, guide…) doğrudan kullanabilir. Testlerin `}` değiştirme kalıbı bozulmasın diye app.js'in sonunda boş bir uç blok
+     (`{}`) var; `tools/build.mjs` küçültmede silinen bu ucu geri koyar. Silinmemeli.
+   - **Oyun dünyaları ayrı dosyada:** `dunyalar.js` (Paket 16–39, ~93 KB). Açılışta yüklenmiyor: Oyunlar / Masallar / Meslekler ekranına girilince `pk2()`
+     önce `dunyalar.js`'i, sonra `studio-paketler-2.js`'i yükleyip `wdRegister()` çağırıyor. app.js'te kalan çağrılar (`openWorld`, `wdPk`, `wdSc`)
+     `wdHas()` ile korunuyor; köprüdeki `openWorld` önce yükler. Genel yardımcılar (`wdCue`, `wdAnim`, `BDS_SES`) app.js'te kaldı (kabuk kullanıyor).
+   - **Kazanç:** açılışta indirilen kod ~25 KB (gzip) azaldı (~%4). Asıl fark kod düzeninde: app.js 851 → 760 KB.
+   - Küçük düzeltme: ana ekrandaki 💌 / 🎁 zarf 96 → 104 px (zıplama sırasında 96 px sınırının altına düşüyordu; tam takımda yakalandı).
+   - `tests/blok-acik.cjs`: app.js dış bloksuz, `dunyalar.js` açılışta yüklenmiyor, Oyunlar'da yükleniyor, köprüden dünya açılıyor.
+     4 dünya testi (`paketler-16…39`) `__t.openWorld`'ü sarmalayıcıyla alıyor (dosya geç yüklendiği için); `ses-efekt` iki dosyayı da tarıyor; `tools/ses-listesi.mjs` iki dosyayı birlikte okuyor.
 1. **`.79` Sprint 10: "Oyun derinliği"** (mağaza, ses kaydı ve uygunluk işleri kullanıcı kararıyla en sona)
    - **Plandaki 1 ve 2 zaten vardı (dürüst not):** pistte engeller kelimeyle açılıyor (`gatePlan`, 3–4 yaşta 2 seçenek, 5–7 yaşta "a red car" kalıbı, zorluk ayarlı);
      etkileşimli masallarda 5–7 yaşta seçim (`ptChoices`) ve çocuğun boyadığı eser masal kahramanı (`heroCreation`). Bu turda bunlara ek iş yapılmadı.
@@ -57,12 +68,6 @@
      Meslek paketlerini (13, 15) gecikmeli yüklemek Masallar rafı ve oyun listesinin açılış kaydına bağlı. Dosyaların çoğu SVG çizim ve metin; gerçek kazanç
      ancak app.js'in bölünmesi ve paket verilerinin ekran ekran ayrılmasıyla gelir (sıradaki önerilerde). Sıkıştırılmış ilk indirme ≈ 640 KB.
    - Yeni testler: `hazinem-ayar`, `aile-masal-sesi`, `haftalik-mektup`, `magaza-hazir` (93 test).
-1. **`.76` Duygular ekranı tek seçici (kullanıcı kararı: Duygu Pusulası kalsın)**
-   - Eski 6 yüzlü "Bugün nasıl hissediyorsun?" seçicisi, nefes daveti kartı ve "Balon nefesi" düğmesi gizlendi; başlık artık pusulanın üstünde.
-   - Pusula seçimi günlük duygu kaydını da yapıyor (`EC2F`: mutlu/üzgün/kızgın/korkmuş/heyecanlı → happy/sad/angry/scared/surprised).
-   - Nefes balonu ya da gökkuşağı bitince "Şimdi nasılsın? Pusulaya dokun." (`ecAfter`); sonraki seçim önce → sonra kaydı (`P.feelLoop`):
-     iyi hissediyorsa "Nefes iyi geldi! Önce …, şimdi …", değilse şefkatli cümle ve araç yeniden açılır.
-   - `ergonomi-duygu` testinin duygu bölümü pusulaya göre yeniden yazıldı (amaç aynı).
 ## Testler (`.67`)
 
 - **Saate bağlı testler:** akşam 19:30'dan sonra (sakin saat) `duyulan`, `bobo-paket01`, `kasaba-paket` gece görünümünü gördüğü için düşer
@@ -95,8 +100,8 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
-- **Yeni (.79 sonrası):** (1) **app.js'i dosyalara bölme:** dış blok kaldırılır, testlerin `window.__t` enjeksiyonu tek bir yardımcıya (`tests/enjekte.cjs`) taşınır; sonra dünya oyunları ve paket bağlamaları ayrı dosyalara.
-  (2) Deneme ailelerinden gelen özetlere göre düzeltme sprinti. (3) En sonda: mağaza, seslendirme, gizlilik yer tutucuları.
+- **Yeni (.80 sonrası):** (1) **Bölmeye devam:** Meslekler (Paket 13–15) ve etkileşimli masal oynatıcısı aynı desenle ayrı, gecikmeli dosyalara; (2) testlerdeki `__t` enjeksiyonunu tek yardımcıya toplamak.
+- **Önceki (.79 sonrası):**   (2) Deneme ailelerinden gelen özetlere göre düzeltme sprinti. (3) En sonda: mağaza, seslendirme, gizlilik yer tutucuları.
 - **Yeni (.78 sonrası):** (1) **Gerçek deneme:** 3–5 aileye `docs/DENEME-AILELERI.md` + bağlantı; 7 gün sonra gelen özetlere göre sprint.
   (2) Gizlilik metnindeki 8 yer tutucunun doldurulması (kullanıcıdan) → `MAGAZA=1` testi yeşil. (3) app.js dış bloğunu kaldırma denemesi (bölmenin güvenli yolu).
 - **Yeni (.74 sonrası):** (1) **app.js bölme için güvenli yol:** dış `{…}` bloğu kaldırılırsa üst düzey `const`/`function`lar sıradan betikler arasında paylaşılır;
