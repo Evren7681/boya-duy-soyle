@@ -3408,7 +3408,7 @@ html.quiet .hz-t{display:none}html.quiet .hz-r{justify-content:center;min-height
 .ta-rafs{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 2px 10px;margin:0 0 6px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
 .ta-rafs button{white-space:nowrap;width:auto;min-height:44px;padding:8px 14px;font-size:14px;font-weight:700}
 html:not(.quiet) #tales .pj-card{width:144px}
-html:not(.quiet) #tales h3.tsh{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not(.quiet) #tales h3.tsh{white-space:normal;overflow:visible;text-overflow:clip;font-size:19px;line-height:1.2} /* Sprint 1 (yeni): kesilmesin, satır atlasın */
 html:not(.quiet) #tales .tshelf{padding-bottom:8px}
 /* Sprint 9 · Umi'nin Rüyası + Aile Telsizi */
 .ruya{display:none;position:fixed;inset:0;z-index:69;background:radial-gradient(circle at 50% 30%,#3d4590,#151a3d);padding:16px;overflow:auto}
@@ -3548,3 +3548,21 @@ html.quiet .hd-give{min-height:96px}
 .k3-semsiye{display:flex;align-items:center;justify-content:center;padding:4px}.k3-semsiye .k3-wi{width:72px;height:72px}.k3-semsiye .k3-wi svg{width:100%;height:100%}
 .k3-ipucu{box-shadow:0 0 0 6px #fff,0 0 0 11px #f2ca5e;animation:k3ip 1.2s ease-in-out infinite}
 @keyframes k3ip{50%{transform:scale(1.05)}}@media (prefers-reduced-motion:reduce){.k3-ipucu{animation:none}}
+/* Sprint 1 (yeni plan) · kırpılan yazılar: gezinti testi (tests/gezinti.cjs) bulguları */
+/* 1) Telefonda ekran başlığı üst çubuğun altındaki kendi satırında; kelime harf harf bölünmez */
+@media (max-width:600px){
+  .hdr{flex-wrap:wrap;row-gap:4px}
+  .hdr>h2{order:9;flex:1 0 100%;font-size:24px;line-height:1.15;overflow:visible;white-space:normal;overflow-wrap:normal;word-break:normal}
+  .hdr>h2 small{font-size:15px}
+  .hdr>h2+*{margin-left:auto}
+  html.quiet .hdr>h2{font-size:24px;overflow-wrap:normal}
+}
+/* 2) Resim seçici: ad iki satıra kadar kelime kelime kırılır, "…" ile kesilmez */
+.chips.pick button{width:80px;white-space:normal;text-overflow:clip;line-height:1.15;font-size:11.5px;overflow-wrap:normal}
+#draw .chips.pick button{width:72px}
+@media (max-width:480px){#lines .chips.pick button{width:72px}}
+/* 3) Masal rafı başlıkları satır atlayabilir */
+#tales .tsh{white-space:normal;text-overflow:clip;overflow:visible;flex-wrap:wrap;gap:2px 8px}
+/* 4) Dar telefonda (≤380 px) boyama araç çubuğu: araçlar sıkılaşır, etiket kesilmez */
+@media (max-width:380px){#pTools{gap:4px}#pTools .pt{padding:6px 2px;min-width:0}#pTools .pt b{font-size:11px;letter-spacing:-.1px}
+  #dwTools{gap:4px}#dwTools .pt{padding:6px 2px;min-width:0}#dwTools .pt b{font-size:11px}}
