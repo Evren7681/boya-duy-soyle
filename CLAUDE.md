@@ -165,5 +165,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-22)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.85` (Keşif Odaları 4 köşede, 27 oda, 7 mini oyun; Stüdyo 97–100); `main`'de `.86` hazır (3 yeni oyun, Stüdyo 101–109, 36 oda, 10 mini oyun), canlıya alınmak için kullanıcı onayı bekliyor. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.86` (3 yeni oyun, Stüdyo 101–109, 36 oda, 10 mini oyun), `main` ile aynı. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.
