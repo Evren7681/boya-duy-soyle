@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#4A90E2"/>
+  <!-- Winter Crescent Moon & Snowflakes -->
+  <path d="M 240 120 A 68 68 0 1 0 302 222 A 52 52 0 1 1 240 120 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="520" cy="180" r="14" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="820" cy="145" r="16" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1080" cy="215" r="14" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1360" cy="165" r="16" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="670" cy="295" r="12" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Snowy Hills -->
+  <path d="M 0 560 Q 420 440 860 540 Q 1260 460 1600 525 L 1600 1000 L 0 1000 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 0 680 Q 520 590 1040 665 Q 1340 700 1600 650 L 1600 1000 L 0 1000 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Snowy Pine Trees -->
+  <polygon points="180,640 285,375 390,640" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="235,500 285,375 335,500" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="260" y="640" width="50" height="90" rx="14" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="1220,645 1325,380 1430,645" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="1275,505 1325,380 1375,505" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1300" y="645" width="50" height="90" rx="14" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cheerful Snowman -->
+  <circle cx="800" cy="790" r="118" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="800" cy="625" r="86" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="800" cy="495" r="64" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Scarf & Hat -->
+  <rect x="742" y="542" width="116" height="32" rx="14" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="815" y="564" width="32" height="72" rx="12" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="744" y="424" width="112" height="22" rx="10" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="762" y="366" width="76" height="62" rx="16" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Snowman Face & Buttons -->
+  <circle cx="778" cy="482" r="9" fill="#2B2A4C"/>
+  <circle cx="822" cy="482" r="9" fill="#2B2A4C"/>
+  <polygon points="800,494 844,506 800,516" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="800" cy="616" r="10" fill="#2B2A4C"/>
+  <circle cx="800" cy="654" r="10" fill="#2B2A4C"/>
+  <line x1="714" y1="620" x2="646" y2="570" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="886" y1="620" x2="954" y2="570" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

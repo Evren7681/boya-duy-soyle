@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Ear Tufts -->
+  <path d="M 358 308 L 325 182 L 442 252 Z" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 666 308 L 699 182 L 582 252 Z" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Owl Body & Belly -->
+  <ellipse cx="299" cy="595" rx="76" ry="142" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="725" cy="595" rx="76" ry="142" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="512" cy="555" rx="228" ry="282" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="512" cy="645" rx="145" ry="158" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mint Bowtie -->
+  <polygon points="445,512 512,542 445,572" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="579,512 512,542 579,572" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="512" cy="542" r="20" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Talons -->
+  <ellipse cx="432" cy="848" rx="58" ry="34" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="592" cy="848" rx="58" ry="34" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Big Round Spectacles & Friendly Eyes -->
+  <circle cx="428" cy="402" r="76" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="596" cy="402" r="76" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="428" cy="402" r="76" fill="none" stroke="#FFD45C" stroke-width="6"/>
+  <circle cx="596" cy="402" r="76" fill="none" stroke="#FFD45C" stroke-width="6"/>
+  <path d="M 504 402 L 520 402" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="428" cy="402" r="26" fill="#2B2A4C"/>
+  <circle cx="436" cy="394" r="8" fill="#FFFFFF"/>
+  <circle cx="596" cy="402" r="26" fill="#2B2A4C"/>
+  <circle cx="604" cy="394" r="8" fill="#FFFFFF"/>
+  <!-- Beak -->
+  <polygon points="482,455 542,455 512,508" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  
+</svg>

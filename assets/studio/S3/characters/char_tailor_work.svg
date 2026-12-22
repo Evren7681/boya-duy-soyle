@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Long Bunny Ears -->
+  <ellipse cx="432" cy="195" rx="52" ry="135" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="432" cy="205" rx="24" ry="95" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="592" cy="195" rx="52" ry="135" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="592" cy="205" rx="24" ry="95" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Body & Tailor Dress -->
+  <ellipse cx="338" cy="635" rx="52" ry="90" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="695" cy="595" rx="56" ry="92" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+           <rect x="705" y="455" width="96" height="125" rx="22" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+           <rect x="692" y="445" width="122" height="28" rx="12" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+           <rect x="692" y="565" width="122" height="28" rx="12" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 382 535 H 642 L 705 845 Q 512 885 319 845 Z" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="382" y="535" width="260" height="58" rx="26" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="512" cy="655" r="24" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="512" cy="735" r="24" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Feet -->
+  <ellipse cx="430" cy="875" rx="64" ry="40" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="594" cy="875" rx="64" ry="40" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <circle cx="512" cy="405" r="152" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eyes & Smile -->
+  <circle cx="448" cy="392" r="18" fill="#2B2A4C"/>
+  <circle cx="454" cy="386" r="6" fill="#FFFFFF"/>
+  <circle cx="576" cy="392" r="18" fill="#2B2A4C"/>
+  <circle cx="582" cy="386" r="6" fill="#FFFFFF"/>
+  <circle cx="408" cy="438" r="22" fill="#F48FB1"/>
+  <circle cx="616" cy="438" r="22" fill="#F48FB1"/>
+  <ellipse cx="512" cy="432" rx="18" ry="13" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 484 468 Q 512 492 540 468" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pincushion Wristband -->
+  <circle cx="335" cy="655" r="28" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="322" cy="624" r="9" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="352" cy="624" r="9" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

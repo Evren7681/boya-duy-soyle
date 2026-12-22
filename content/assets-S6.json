@@ -1,0 +1,475 @@
+{
+ "version": 1,
+ "source": "48d024ed-BDS_assets_S6.zip",
+ "sprint": "S6",
+ "items": [
+  {
+   "path": "assets/studio/S6/scenes/scene_kindness_garden.svg",
+   "type": "scene",
+   "theme": "kindness",
+   "word_en": "kindness garden",
+   "word_tr": "iyilik bahçesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/scenes/scene_routine_home.svg",
+   "type": "scene",
+   "theme": "routines",
+   "word_en": "daily routine home",
+   "word_tr": "günlük rutin evi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/scenes/scene_counting_meadow.svg",
+   "type": "scene",
+   "theme": "numbers",
+   "word_en": "counting meadow",
+   "word_tr": "sayma çayırı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/scenes/scene_diploma_frame.svg",
+   "type": "scene",
+   "theme": "awards",
+   "word_en": "achievement frame",
+   "word_tr": "başarı sertifikası çerçevesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/stickers/stk_num_01.svg",
+   "type": "sticker",
+   "theme": "numbers",
+   "word_en": "one",
+   "word_tr": "bir",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/stickers/stk_num_02.svg",
+   "type": "sticker",
+   "theme": "numbers",
+   "word_en": "two",
+   "word_tr": "iki",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/stickers/stk_num_03.svg",
+   "type": "sticker",
+   "theme": "numbers",
+   "word_en": "three",
+   "word_tr": "üç",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/stickers/stk_num_04.svg",
+   "type": "sticker",
+   "theme": "numbers",
+   "word_en": "four",
+   "word_tr": "dört",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/stickers/stk_num_05.svg",
+   "type": "sticker",
+   "theme": "numbers",
+   "word_en": "five",
+   "word_tr": "beş",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/stickers/stk_num_06.svg",
+   "type": "sticker",
+   "theme": "numbers",
+   "word_en": "six",
+   "word_tr": "altı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/stickers/stk_num_07.svg",
+   "type": "sticker",
+   "theme": "numbers",
+   "word_en": "seven",
+   "word_tr": "yedi",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/stickers/stk_num_08.svg",
+   "type": "sticker",
+   "theme": "numbers",
+   "word_en": "eight",
+   "word_tr": "sekiz",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/stickers/stk_num_09.svg",
+   "type": "sticker",
+   "theme": "numbers",
+   "word_en": "nine",
+   "word_tr": "dokuz",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/stickers/stk_num_10.svg",
+   "type": "sticker",
+   "theme": "numbers",
+   "word_en": "ten",
+   "word_tr": "on",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/stickers/stk_routine_wakeup.svg",
+   "type": "sticker",
+   "theme": "routines",
+   "word_en": "wake up",
+   "word_tr": "uyanmak",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/stickers/stk_routine_brush_teeth.svg",
+   "type": "sticker",
+   "theme": "routines",
+   "word_en": "brush teeth",
+   "word_tr": "diş fırçalamak",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/stickers/stk_routine_wash_hands.svg",
+   "type": "sticker",
+   "theme": "routines",
+   "word_en": "wash hands",
+   "word_tr": "el yıkamak",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/stickers/stk_routine_healthy_meal.svg",
+   "type": "sticker",
+   "theme": "routines",
+   "word_en": "healthy meal",
+   "word_tr": "sağlıklı kahvaltı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/stickers/stk_routine_tidy_toys.svg",
+   "type": "sticker",
+   "theme": "routines",
+   "word_en": "tidy toys",
+   "word_tr": "oyuncak toplamak",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/stickers/stk_routine_share_kindness.svg",
+   "type": "sticker",
+   "theme": "routines",
+   "word_en": "share kindness",
+   "word_tr": "paylaşmak",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/stickers/stk_routine_read_story.svg",
+   "type": "sticker",
+   "theme": "routines",
+   "word_en": "story time",
+   "word_tr": "kitap vakti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/stickers/stk_routine_bedtime.svg",
+   "type": "sticker",
+   "theme": "routines",
+   "word_en": "bedtime",
+   "word_tr": "uyku vakti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/coloring/space/easy/col_space_planet_easy.svg",
+   "type": "coloring",
+   "theme": "space",
+   "word_en": "planet",
+   "word_tr": "gezegen",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/coloring/space/medium/col_space_planet_medium.svg",
+   "type": "coloring",
+   "theme": "space",
+   "word_en": "planet",
+   "word_tr": "gezegen",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/coloring/space/easy/col_space_astronaut_easy.svg",
+   "type": "coloring",
+   "theme": "space",
+   "word_en": "astronaut",
+   "word_tr": "astronot",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/coloring/space/medium/col_space_astronaut_medium.svg",
+   "type": "coloring",
+   "theme": "space",
+   "word_en": "astronaut",
+   "word_tr": "astronot",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/coloring/music/easy/col_music_drum_easy.svg",
+   "type": "coloring",
+   "theme": "music",
+   "word_en": "drum",
+   "word_tr": "davul",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/coloring/music/medium/col_music_drum_medium.svg",
+   "type": "coloring",
+   "theme": "music",
+   "word_en": "drum",
+   "word_tr": "davul",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/coloring/music/easy/col_music_guitar_easy.svg",
+   "type": "coloring",
+   "theme": "music",
+   "word_en": "guitar",
+   "word_tr": "gitar",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/coloring/music/medium/col_music_guitar_medium.svg",
+   "type": "coloring",
+   "theme": "music",
+   "word_en": "guitar",
+   "word_tr": "gitar",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/ui/icons/ui_icon_count.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "counting",
+   "word_tr": "sayma",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/ui/icons/ui_icon_routine.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "routine",
+   "word_tr": "rutin",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/ui/icons/ui_icon_kindness.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "kindness",
+   "word_tr": "iyilik",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/ui/icons/ui_icon_diploma.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "certificate",
+   "word_tr": "sertifika",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/ui/icons/ui_icon_toothbrush.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "toothbrush",
+   "word_tr": "diş fırçası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S6/ui/icons/ui_icon_soap.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "soap",
+   "word_tr": "sabun",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#1F2A6B"/>
+  <!-- Flat Stage Spotlight Cones (No gradients) -->
+  <polygon points="400,110 180,760 620,760" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="800,90 540,760 1060,760" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="1200,110 980,760 1420,760" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rainbow Sound Arch (Filled flat arcs with #2B2A4C stroke-width 6) -->
+  <path d="M 310 740 A 490 450 0 0 1 1290 740 L 1246 740 A 446 406 0 0 0 354 740 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 354 740 A 446 406 0 0 1 1246 740 L 1204 740 A 404 364 0 0 0 396 740 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 396 740 A 404 364 0 0 1 1204 740 L 1162 740 A 362 322 0 0 0 438 740 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Floating Musical Notes & Stars -->
+  <g>
+    <circle cx="485" cy="245" r="24" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 509 245 L 509 155 L 575 140 L 575 225" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="551" cy="225" r="24" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g>
+    <circle cx="1075" cy="240" r="24" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1099 240 L 1099 155 L 1142 175" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M 800 131 L 811.8 158.8 L 841.8 161.4 L 819 181.2 L 825.9 210.6 L 800 195 L 774.1 210.6 L 781 181.2 L 758.2 161.4 L 788.2 158.8 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Velvet Side Curtains -->
+  <path d="M 0 0 L 250 0 C 215 240 165 520 225 760 L 0 760 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 1600 0 L 1350 0 C 1385 240 1435 520 1375 760 L 1600 760 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top Curtain Valance -->
+  <path d="M 0 0 L 1600 0 L 1600 108 Q 1400 168 1200 108 Q 1000 168 800 108 Q 600 168 400 108 Q 200 168 0 108 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Warm Wooden Stage Floor -->
+  <rect x="0" y="740" width="1600" height="260" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="0" y="740" width="1600" height="44" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stage Footlights -->
+  <circle cx="280" cy="915" r="24" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="540" cy="915" r="24" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="800" cy="915" r="24" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1060" cy="915" r="24" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1320" cy="915" r="24" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

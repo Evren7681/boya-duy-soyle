@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#BFE3F5"/>
+  <!-- Outer Book Cover -->
+  <rect x="95" y="95" width="1410" height="810" rx="54" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Left & Right Cream Storybook Pages -->
+  <rect x="135" y="130" width="665" height="740" rx="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="800" y="130" width="665" height="740" rx="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Book Spine Ribbon -->
+  <rect x="782" y="130" width="36" height="740" rx="16" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 6 Sticker Slots (slot_01 .. slot_06) -->
+  <g id="slot_01">
+    <circle cx="325" cy="340" r="122" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="slot_02">
+    <circle cx="615" cy="340" r="122" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="slot_03">
+    <circle cx="470" cy="655" r="122" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="slot_04">
+    <circle cx="985" cy="340" r="122" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="slot_05">
+    <circle cx="1275" cy="340" r="122" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="slot_06">
+    <circle cx="1130" cy="655" r="122" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Cute Decorative Corner Stars -->
+  <path d="M 205 764 L 212.1 780.3 L 229.7 782 L 216.4 793.7 L 220.3 811 L 205 802 L 189.7 811 L 193.6 793.7 L 180.3 782 L 197.9 780.3 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 1395 764 L 1402.1 780.3 L 1419.7 782 L 1406.4 793.7 L 1410.3 811 L 1395 802 L 1379.7 811 L 1383.6 793.7 L 1370.3 782 L 1387.9 780.3 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" rx="220" fill="#FFF4CC"/>
+  <!-- Rainbow Halo Behind Umi -->
+  <path d="M 140 690 A 372 372 0 0 1 884 690 L 810 690 A 298 298 0 0 0 214 690 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 214 690 A 298 298 0 0 1 810 690 L 740 690 A 228 228 0 0 0 284 690 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 284 690 A 228 228 0 0 1 740 690 L 675 690 A 163 163 0 0 0 349 690 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Smiling Umi Kangaroo Portrait -->
+  <ellipse cx="408" cy="275" rx="56" ry="138" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="408" cy="285" rx="26" ry="92" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="616" cy="275" rx="56" ry="138" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="616" cy="285" rx="26" ry="92" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny Red Flower on Ear -->
+  <circle cx="658" cy="235" r="24" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="696" cy="255" r="24" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="668" cy="288" r="24" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="668" cy="258" r="16" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Umi Shoulders & Green Scarf -->
+  <path d="M 255 920 C 275 705 749 705 769 920 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="335" y="695" width="354" height="82" rx="38" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="575" y="735" width="82" height="145" rx="34" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Umi Head -->
+  <circle cx="512" cy="525" r="205" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="512" cy="585" rx="115" ry="78" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="435" cy="495" r="24" fill="#2B2A4C"/>
+  <circle cx="443" cy="487" r="8" fill="#FFFFFF"/>
+  <circle cx="589" cy="495" r="24" fill="#2B2A4C"/>
+  <circle cx="597" cy="487" r="8" fill="#FFFFFF"/>
+  <ellipse cx="512" cy="555" rx="28" ry="18" fill="#2B2A4C"/>
+  <circle cx="385" cy="565" r="28" fill="#F48FB1"/>
+  <circle cx="639" cy="565" r="28" fill="#F48FB1"/>
+  <path d="M 465 612 Q 512 652 559 612" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

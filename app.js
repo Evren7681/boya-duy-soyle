@@ -472,7 +472,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('groups').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=GROUPS.find(x=>x.id===b.dataset.gr);P.lastSub=P.lastSub||{};const cur0=THEMES.find(t=>t.id===P.theme);if(cur0)P.lastSub[cur0.g]=P.theme;const subs=ageSubs(g);P.theme=(subs.find(s=>s.id===P.lastSub[g.id])||subs[0]).id;save();SFX.tap();renderHome();say(g.en)});
 const AP=()=>AGEP[age()]||AGEP[5];
 const nKeys=p=>new Set(keysOf(p)).size;
-const ageOK=p=>{if(isLocked(p))return false;if(p.minAge&&age()<p.minAge)return false;const A=AP();if(p.th==='numbers')return +p.id.slice(3)<=A.maxNum;return (!A.subs||A.subs.includes(p.th))&&nKeys(p)<=A.maxR};
+const ageOK=p=>{if(isLocked(p))return false;if(p.minAge&&age()<p.minAge)return false;if(p.maxAge&&age()>p.maxAge)return false;const A=AP();if(p.th==='numbers')return +p.id.slice(3)<=A.maxNum;return (!A.subs||A.subs.includes(p.th))&&nKeys(p)<=A.maxR};
 const agePics=()=>PICS.filter(ageOK);
 const ageSubs=g=>g.subs.filter(s=>PICS.some(p=>p.th===s.id&&ageOK(p)));
 function fixTheme(){if(!PICS.some(p=>p.th===P.theme&&ageOK(p))){const s=THEMES.find(t=>PICS.some(p=>p.th===t.id&&ageOK(p)));if(s)P.theme=s.id}}

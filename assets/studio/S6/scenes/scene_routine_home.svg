@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <!-- Warm Cozy Nursery Wall -->
+  <rect width="1600" height="715" fill="#FFF4CC"/>
+  <!-- Wooden Floor -->
+  <rect x="0" y="715" width="1600" height="285" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Soft Oval Play Rug -->
+  <ellipse cx="800" cy="855" rx="520" ry="96" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="800" cy="855" rx="430" ry="68" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sunny Window Left -->
+  <rect x="165" y="135" width="335" height="315" rx="34" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="275" cy="240" r="54" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 330 335 C 302 335 300 296 334 294 C 346 264 396 262 412 290 C 442 282 464 310 446 335 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="332" y1="135" x2="332" y2="450" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="165" y1="292" x2="500" y2="292" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="145" y="445" width="375" height="36" rx="16" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Friendly Wall Clock Center -->
+  <circle cx="800" cy="245" r="108" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="800" cy="245" r="88" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="800" cy="245" r="14" fill="#2B2A4C"/>
+  <line x1="800" y1="245" x2="800" y2="185" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="800" y1="245" x2="848" y2="265" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Toy & Book Shelf Right -->
+  <rect x="1085" y="210" width="355" height="465" rx="28" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1115" y="245" width="295" height="120" rx="16" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1115" y="390" width="295" height="120" rx="16" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1115" y="535" width="295" height="110" rx="16" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Colorful Books & Toy Ball on Shelf -->
+  <rect x="1140" y="275" width="42" height="90" rx="10" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1188" y="285" width="42" height="80" rx="10" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1236" y="270" width="42" height="95" rx="10" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1340" cy="322" r="42" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1150" y="435" width="84" height="74" rx="16" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 1320 416 L 1330.6 441.4 L 1358 443.6 L 1337.1 461.6 L 1343.5 488.4 L 1320 474 L 1296.5 488.4 L 1302.9 461.6 L 1282 443.6 L 1309.4 441.4 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cozy Toy Basket Left -->
+  <rect x="200" y="575" width="225" height="145" rx="34" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="265" cy="565" r="36" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="345" cy="565" r="34" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

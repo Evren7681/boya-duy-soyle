@@ -494,6 +494,20 @@
    ]
   },
   {
+   "en": "drum",
+   "tr": "davul",
+   "band": "3-4",
+   "freq": 6,
+   "activities": [
+    "pic_drum",
+    "pic_st6_music_drum_easy",
+    "pic_st6_music_drum_medium",
+    "act_a_toys",
+    "unit_p4",
+    "game_band"
+   ]
+  },
+  {
    "en": "hand",
    "tr": "el",
    "band": "3-4",
@@ -724,18 +738,6 @@
     "game_count",
     "game_stars",
     "ws_dots"
-   ]
-  },
-  {
-   "en": "drum",
-   "tr": "davul",
-   "band": "3-4",
-   "freq": 4,
-   "activities": [
-    "pic_drum",
-    "act_a_toys",
-    "unit_p4",
-    "game_band"
    ]
   },
   {
@@ -1137,6 +1139,18 @@
    ]
   },
   {
+   "en": "guitar",
+   "tr": "gitar",
+   "band": "3-4",
+   "freq": 4,
+   "activities": [
+    "pic_guitar",
+    "pic_st6_music_guitar_easy",
+    "pic_st6_music_guitar_medium",
+    "unit_u1"
+   ]
+  },
+  {
    "en": "scooter",
    "tr": "scooter",
    "band": "3-4",
@@ -1173,7 +1187,7 @@
   {
    "en": "piano",
    "tr": "piyano",
-   "band": "3-4",
+   "band": "5",
    "freq": 3,
    "activities": [
     "pic_piano",
@@ -1365,16 +1379,6 @@
    "activities": [
     "pic_cherry",
     "unit_u9"
-   ]
-  },
-  {
-   "en": "guitar",
-   "tr": "gitar",
-   "band": "5",
-   "freq": 2,
-   "activities": [
-    "pic_guitar",
-    "unit_u1"
    ]
   },
   {
@@ -1879,6 +1883,17 @@
    ]
   },
   {
+   "en": "planet",
+   "tr": "gezegen",
+   "band": "5",
+   "freq": 3,
+   "activities": [
+    "pic_planet",
+    "pic_st6_space_planet_easy",
+    "pic_st6_space_planet_medium"
+   ]
+  },
+  {
    "en": "octopus",
    "tr": "ahtapot",
    "band": "5",
@@ -1887,6 +1902,17 @@
     "pic_octopus",
     "act_a_sea",
     "game_ocean"
+   ]
+  },
+  {
+   "en": "astronaut",
+   "tr": "astronot",
+   "band": "5",
+   "freq": 3,
+   "activities": [
+    "pic_astronaut",
+    "pic_st6_space_astronaut_easy",
+    "pic_st6_space_astronaut_medium"
    ]
   },
   {
@@ -2109,9 +2135,18 @@
    ]
   },
   {
+   "en": "brown",
+   "tr": "kahverengi",
+   "band": "6-7",
+   "freq": 1,
+   "activities": [
+    "unit_u5"
+   ]
+  },
+  {
    "en": "soup",
    "tr": "çorba",
-   "band": "5",
+   "band": "6-7",
    "freq": 1,
    "activities": [
     "pic_soup"
@@ -2120,19 +2155,10 @@
   {
    "en": "ayran",
    "tr": "ayran",
-   "band": "5",
-   "freq": 1,
-   "activities": [
-    "pic_ayran"
-   ]
-  },
-  {
-   "en": "brown",
-   "tr": "kahverengi",
    "band": "6-7",
    "freq": 1,
    "activities": [
-    "unit_u5"
+    "pic_ayran"
    ]
   },
   {
@@ -2223,15 +2249,6 @@
    "freq": 1,
    "activities": [
     "pic_farmer"
-   ]
-  },
-  {
-   "en": "planet",
-   "tr": "gezegen",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_planet"
    ]
   },
   {
@@ -2331,15 +2348,6 @@
    "freq": 1,
    "activities": [
     "pic_ambulance"
-   ]
-  },
-  {
-   "en": "astronaut",
-   "tr": "astronot",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_astronaut"
    ]
   },
   {

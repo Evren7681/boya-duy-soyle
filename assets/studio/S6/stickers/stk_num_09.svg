@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <circle cx="512" cy="512" r="420" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="512" cy="512" r="372" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="345" cy="355" rx="56.3" ry="35.8" transform="rotate(-28 345 355)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="313" y1="372.9" x2="377" y2="337.1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="512" cy="355" rx="56.3" ry="35.8" transform="rotate(-28 512 355)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="480" y1="372.9" x2="544" y2="337.1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="679" cy="355" rx="56.3" ry="35.8" transform="rotate(-28 679 355)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="647" y1="372.9" x2="711" y2="337.1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="345" cy="512" rx="56.3" ry="35.8" transform="rotate(-28 345 512)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="313" y1="529.9" x2="377" y2="494.1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="512" cy="512" rx="56.3" ry="35.8" transform="rotate(-28 512 512)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="480" y1="529.9" x2="544" y2="494.1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="679" cy="512" rx="56.3" ry="35.8" transform="rotate(-28 679 512)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="647" y1="529.9" x2="711" y2="494.1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="345" cy="668" rx="56.3" ry="35.8" transform="rotate(-28 345 668)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="313" y1="685.9" x2="377" y2="650.1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="512" cy="668" rx="56.3" ry="35.8" transform="rotate(-28 512 668)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="480" y1="685.9" x2="544" y2="650.1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="679" cy="668" rx="56.3" ry="35.8" transform="rotate(-28 679 668)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="647" y1="685.9" x2="711" y2="650.1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#FFF4CC"/>
+  <circle cx="1325" cy="180" r="76" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Breezy Wind Swirls -->
+  <path d="M 480 220 C 570 220 620 165 575 140 C 540 120 520 160 550 175" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 880 285 C 980 285 1030 230 985 205" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Warm Autumn Hills -->
+  <path d="M 0 560 Q 420 450 860 545 Q 1260 470 1600 535 L 1600 1000 L 0 1000 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 0 690 Q 520 610 1040 675 Q 1340 705 1600 660 L 1600 1000 L 0 1000 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Autumn Trees -->
+  <rect x="215" y="470" width="96" height="295" rx="28" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="265" cy="375" r="145" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="170" cy="420" r="88" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="365" cy="420" r="92" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1245" y="500" width="90" height="260" rx="26" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1290" cy="410" r="136" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1205" cy="450" r="82" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1380" cy="450" r="84" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Park Bench -->
+  <rect x="610" y="695" width="380" height="44" rx="14" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="595" y="755" width="410" height="36" rx="14" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="640" y="791" width="28" height="72" rx="10" fill="#2B2A4C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="932" y="791" width="28" height="72" rx="10" fill="#2B2A4C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Falling Leaves & Mushrooms -->
+  <ellipse cx="520" cy="460" rx="30" ry="16" transform="rotate(-30 520 460)" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="1050" cy="420" rx="30" ry="16" transform="rotate(28 1050 420)" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="810" cy="520" rx="28" ry="15" transform="rotate(-18 810 520)" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="385" y="810" width="36" height="58" rx="12" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 345 815 C 345 755 460 755 460 815 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="385" cy="788" r="10" fill="#FFFFFF"/>
+  <circle cx="422" cy="792" r="8" fill="#FFFFFF"/>
+</svg>

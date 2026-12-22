@@ -7,12 +7,22 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-22.87` (yeni plan Sprint 1: temizlik, tek görsel dil, tek veri kaynağı, TR/EN düğmesi); 2026-12-22'de yayınlandı, 55 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.87` (117 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-22.88` (Studio ZIP S3–S6 içe aktarıldı; S6'nın 8 boyama sayfası uygulamada) |
+| **`main` üzerinde** | `.88` (118 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.88` Studio ZIP S3–S6 içe aktarma (yeni plan varlık paketleri)**
+   - `tools/import-assets.mjs` ile 4 ZIP: 129 dosya, 0 kural ihlali (manifest dışı tek dosya her ZIP'teki README.md: okundu, alınmadı) → `assets/studio/S3..S6/` (672 KB),
+     kataloglar `content/assets-S<n>.json` (tüm varlıklar), `content/coloring-S<n>.json`, raporlar `content/import-S<n>-rapor.md`.
+   - **Uygulamada:** S6'nın 8 boyama sayfası (gezegen, astronot, davul, gitar; kolay + orta) `tools/studio-boyama.mjs` → `studio-boyama.js` (PICS; r01… → dokun-doldur bölgesi,
+     1024 → 300 ölçek, çizgi kalınlığı uygulamaya denk). Yaş: kolay ≤5, orta ≥6 (`ageOK` artık `maxAge` da tanıyor); temalar: uzay → "Gökyüzü ve uzay", müzik → "Müzik" (`tests/studio-boyama.cjs`).
+   - **Sprintlerini bekleyenler:** S3 kasaba haritası (6 bina, `bld_*` / `spot_*`) + 4 esnaf atölyesi + 4 esnaf karakteri (12 poz) + 8 çıkartma → Sprint 3;
+     S4 5 masal/uyku sahnesi + albüm sayfası (slot_01–06) + 24 çıkartma → Sprint 4 (tema / albüm); S4 marka (uygulama ikonu, açılış, ebeveyn kapısı rozeti) → kullanıcı kararı;
+     S5 oyun parkı, müzik sahnesi, 4 mevsim, 6 Umi/Babi hareket pozu, 16 çıkartma, 6 ikon → Sprint 4–5 (hareket komutları, ikonlar);
+     S6 4 sahne (iyilik bahçesi, rutin evi, sayma çayırı, diploma), 1–10 sayı + 8 rutin kartı, 6 ikon → Sprint 4/6.
+   - Not: S5 manifestinde Türkçe kelimeler Türkçe harfsiz ("oyun parki", "ziplayan umi", "sarki soyleyen umi"); uygulamada gösterilirken düzeltilecek.
 1. **`.87` Sprint 1 (yeni plan) · Temizlik ve tek görsel dil**
    - **Ölçüm aracı `tests/gezinti.cjs`:** 4 görünüm (390, 360, 820×1180, 1180×820) × 4 ve 6 yaş × 44 ekran = 352 açılış; kırpılan / harf harf bölünen yazı, Bitti çakışması
      (gerçekten görünen öğe), konsol, kırık görsel, 500 ms üstü boş ekran; görüntüler `.test-cikti/gezinti/`. İlk ölçüm 706 kırpılan yazı → 0.
@@ -37,15 +47,6 @@
    - Onay bekleyenler: İngilizce kelime öğrenimi MEB alanlarından "türkçe"ye (dil) yazıldı; 4 oyun dünyasının alanı tahmin (Masal Treni, Oyuncakçı, Lunapark, Fırın).
    - Yeni test `tests/katalog.cjs` (araç `--denetle`: dosyalar uygulamayla güncel mi, etiketsiz etkinlik var mı, kelime sayıları hedefte mi) → 111 test.
    - Kullanıcının yeni sprint planı (Sprint 0–7) ve ona göre açılan kararlar: hesap sunucusu kodu var ama kapalı (`config.js` boş); "abla/ağabey" hitabı ve tek gezinme Sprint 3'te sorulacak.
-1. **`.86` 3 yeni oyun + Stüdyo paketleri 101–109 (Sezon 2)**
-   - **Yeni oyunlar (toplam 10):** 97 Kâğıt Gemi (Umi bir nota çalar, aynı notayı çalan şemsiye bulunur, gemi 3 duraklık derede ilerler; her şemsiye kendi notasını çalar,
-     2 yanlıştan sonra doğru şemsiye parlar), 98 Kurabiye Çay Saati (kalıp + krema, çayı koy, 3 dosta ikram; çaysız ikramda "önce çay" uyarısı),
-     99 Büyülü Kar Küresi (dünya + süs seç, salla; 4 dünyanın hepsi sallanınca yıldız).
-   - **Paket 101–109 (3 yeni zip; 100'ün tekrar gelen kopyası öncekiyle birebir aynı):** 9 yeni oda: Ağaç Evi Salıncağı, Baloncuk Bahçesi, Yıldız Treni, Dondurma Arabası,
-     Kaleydoskop, Minik Marangoz, Su Çarkı, Rüzgâr Çanı, Yaprak Defteri → 36 oda (Sanat 10, Doğa 10, Masal 7, Şefkat 9). 104–109'da ayrı sahne çizimi yok; odanın üst resmi paketin oyun sahnesinin varsayılan hâli.
-   - Dönüştürücü: ses bağlamı satırının `/** ... */ (window).webkitAudioContext` yazımı da tanınıyor (104); dokuz paketin tarayıcı konuşma işlevleri CIKAR ile çıkarıldı. Eski çıktılar birebir aynı.
-   - Kullanılmayanlar: 103 tren bileti, 106 usta kartı, 109 herbaryum sayfası (yazdırılabilir kartlar) ve 101–109 "Stage" etkileşimleri: sonraki turda oyun adayı.
-   - `kesif-odalari` testi 36 oda ve 10 oyunu denetliyor.
 1. **`.79` Sprint 10: "Oyun derinliği"** (mağaza, ses kaydı ve uygunluk işleri kullanıcı kararıyla en sona)
    - **Plandaki 1 ve 2 zaten vardı (dürüst not):** pistte engeller kelimeyle açılıyor (`gatePlan`, 3–4 yaşta 2 seçenek, 5–7 yaşta "a red car" kalıbı, zorluk ayarlı);
      etkileşimli masallarda 5–7 yaşta seçim (`ptChoices`) ve çocuğun boyadığı eser masal kahramanı (`heroCreation`). Bu turda bunlara ek iş yapılmadı.

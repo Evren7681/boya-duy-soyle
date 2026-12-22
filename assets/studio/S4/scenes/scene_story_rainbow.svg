@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#BFE3F5"/>
+  <!-- 5-Band Rainbow Arch -->
+  <path d="M 190 730 A 610 610 0 0 1 1410 730 L 1330 730 A 530 530 0 0 0 270 730 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 270 730 A 530 530 0 0 1 1330 730 L 1250 730 A 450 450 0 0 0 350 730 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 350 730 A 450 450 0 0 1 1250 730 L 1170 730 A 370 370 0 0 0 430 730 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 430 730 A 370 370 0 0 1 1170 730 L 1090 730 A 290 290 0 0 0 510 730 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 510 730 A 290 290 0 0 1 1090 730 L 1010 730 A 210 210 0 0 0 590 730 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Puffy Clouds Holding Rainbow Ends -->
+  <path d="M 110 770 C 60 770 55 690 120 684 C 142 622 238 618 268 672 C 326 658 368 708 338 770 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 1250 770 C 1200 770 1195 690 1260 684 C 1282 622 1378 618 1408 672 C 1466 658 1508 708 1478 770 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rolling Green Meadow -->
+  <path d="M 0 775 Q 420 695 820 770 Q 1240 835 1600 755 L 1600 1000 L 0 1000 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 0 855 Q 520 790 1040 865 Q 1340 895 1600 845 L 1600 1000 L 0 1000 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Happy Stars & Flowers -->
+  <path d="M 800 103 L 810.6 130.4 L 839.9 132 L 817.1 150.6 L 824.7 179 L 800 163 L 775.3 179 L 782.9 150.6 L 760.1 132 L 789.4 130.4 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="485" cy="905" r="24" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="795" cy="915" r="24" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1115" cy="905" r="24" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

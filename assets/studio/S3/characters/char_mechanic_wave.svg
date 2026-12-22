@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Fluffy Fox Tail -->
+  <path d="M 645 775 C 835 815 915 645 835 555 C 785 500 705 565 655 695 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 835 555 C 865 590 865 655 820 688 C 785 655 785 595 835 555 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pointed Rounded Fox Ears -->
+  <path d="M 372 340 L 348 165 L 480 265 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 652 340 L 676 165 L 544 265 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 382 315 L 368 205 L 452 272 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 642 315 L 656 205 L 572 272 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Body & Blue Overalls -->
+  <ellipse cx="336" cy="635" rx="52" ry="92" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 648 585 C 742 520 796 425 768 358 C 740 296 664 338 652 418" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="512" cy="675" rx="178" ry="188" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 365 585 H 659 L 678 835 Q 512 872 346 835 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="405" y="510" width="44" height="92" rx="16" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="575" y="510" width="44" height="92" rx="16" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 512 653 L 522.6 680.4 L 551.9 682 L 529.1 700.6 L 536.7 729 L 512 713 L 487.3 729 L 494.9 700.6 L 472.1 682 L 501.4 680.4 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Boots -->
+  <ellipse cx="425" cy="872" rx="66" ry="42" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="599" cy="872" rx="66" ry="42" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head & Cream Cheeks -->
+  <ellipse cx="512" cy="395" rx="165" ry="142" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 358 430 Q 512 375 666 430 Q 630 538 512 538 Q 394 538 358 430 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="512" cy="438" rx="22" ry="15" fill="#2B2A4C"/>
+  <!-- Eyes & Smile -->
+  <circle cx="445" cy="382" r="18" fill="#2B2A4C"/>
+  <circle cx="451" cy="376" r="6" fill="#FFFFFF"/>
+  <circle cx="579" cy="382" r="18" fill="#2B2A4C"/>
+  <circle cx="585" cy="376" r="6" fill="#FFFFFF"/>
+  <path d="M 484 474 Q 512 498 540 474" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Red Mechanic Cap -->
+  <path d="M 390 278 C 415 198 609 198 634 278 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="372" y="264" width="295" height="34" rx="16" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

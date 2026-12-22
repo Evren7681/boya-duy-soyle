@@ -49,7 +49,7 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 | Komut | Ne | Süre |
 |---|---|---|
 | `npm run test:hizli` | 7 hızlı test, sık kullanım | ~1 dk |
-| `npm run test:paralel` | tam takım (117 test), 4 iş | ~12 dk |
+| `npm run test:paralel` | tam takım (118 test), 4 iş | ~12 dk |
 | `npm test` | tam takım, sıralı | ~13 dk |
 | `node tests/birim.cjs` | saf modüller, tarayıcısız | ~1 sn |
 | `npm run -s build && npm run -s test:dist && npm run -s test:server` | dağıtım paketi + hesap sunucusu | |
@@ -154,6 +154,7 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
   43+ paketler sözleşme yerine `manifest.json` → `module` (ya da `moduleFile`) ile gelir; 58+ kitler kendini window'a yazmaz, dönüştürücü dışa açılan adları `window.BDS_PACKNN`'de toplar ve `studio-paketler-4.js`'e yazar (Oyunlar/ebeveyn paneli açılınca); denetimden geçmeyen işlevler `CIKAR` listesiyle açıkça çıkarılır. Paket Web Audio'su uygulamanın ses bağlamına yönlendirilir.
   "Studio paket XX hazır, bağla" denince: önce paketin `INTEGRATION_CONTRACT.md` (yoksa `SARTNAME.md`) ve `manifest.json`/`drop.json`'unu oku,
   `.js` çalıştırma, `npm run studio:onizle` ile kontrol et, test ekle.
+- **Yeni plan Studio ZIP'leri** (`BDS_assets_S<n>.zip`, kökte `manifest.json`): `npm run import-assets -- <zip>` → `assets/studio/S<n>/` + `content/assets-S<n>.json`, `coloring-S<n>.json`, rapor. Boyama sayfaları `npm run studio-boyama` ile `studio-boyama.js`'e (elle değiştirme; `tests/studio-boyama.cjs` güncelliği denetler).
 - `content/`: `node tools/katalog-cikar.mjs` üretir (etkinlik kataloğu, kelime listesi, CSV, rapor); elle değiştirme, düzeltmeler `content/catalog-overrides.json`'a. Yeni etkinlik eklenince aracı yeniden çalıştır (`tests/katalog.cjs` güncel değilse düşer).
 - `src/assets-pack/paket-*`: geçmiş entegrasyon paketleri (referans); `node tools/paket-cevir.mjs` bunlardan `paket.js` (araçlar ve testler için bütün hâli) ile uygulamanın yüklediği `paket-acilis.js` (açılışta) + `paket-masal.js` (masal motoru, sofra/hatıra kartları; `pk1b()` ile sonradan) üretir.
 
@@ -168,5 +169,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-22)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.87` (yeni plan Sprint 1: temizlik, tek görsel dil, tek veri kaynağı SAYAC, TR/EN düğmesi), `main` ile aynı. Sırada Sprint 2 (S1/S2 ZIP bekleniyor). Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.87` (yeni plan Sprint 1: temizlik, tek görsel dil, tek veri kaynağı SAYAC, TR/EN düğmesi); `main`'de `.88` hazır (Studio ZIP S3–S6 içe aktarıldı, S6 boyama sayfaları uygulamada), canlıya alınmak için onay bekliyor. Sırada Sprint 2 (S1/S2 ZIP bekleniyor). Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

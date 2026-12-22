@@ -1,0 +1,127 @@
+{
+ "version": 1,
+ "source": "48d024ed-BDS_assets_S6.zip",
+ "sprint": "S6",
+ "pages": [
+  {
+   "id": "col_space_planet_easy",
+   "path": "assets/studio/S6/coloring/space/easy/col_space_planet_easy.svg",
+   "theme": "space",
+   "difficulty": "easy",
+   "word_en": "planet",
+   "word_tr": "gezegen",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "col_space_planet_medium",
+   "path": "assets/studio/S6/coloring/space/medium/col_space_planet_medium.svg",
+   "theme": "space",
+   "difficulty": "medium",
+   "word_en": "planet",
+   "word_tr": "gezegen",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "col_space_astronaut_easy",
+   "path": "assets/studio/S6/coloring/space/easy/col_space_astronaut_easy.svg",
+   "theme": "space",
+   "difficulty": "easy",
+   "word_en": "astronaut",
+   "word_tr": "astronot",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "col_space_astronaut_medium",
+   "path": "assets/studio/S6/coloring/space/medium/col_space_astronaut_medium.svg",
+   "theme": "space",
+   "difficulty": "medium",
+   "word_en": "astronaut",
+   "word_tr": "astronot",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "col_music_drum_easy",
+   "path": "assets/studio/S6/coloring/music/easy/col_music_drum_easy.svg",
+   "theme": "music",
+   "difficulty": "easy",
+   "word_en": "drum",
+   "word_tr": "davul",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "id": "col_music_drum_medium",
+   "path": "assets/studio/S6/coloring/music/medium/col_music_drum_medium.svg",
+   "theme": "music",
+   "difficulty": "medium",
+   "word_en": "drum",
+   "word_tr": "davul",
+   "regions": 10,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "id": "col_music_guitar_easy",
+   "path": "assets/studio/S6/coloring/music/easy/col_music_guitar_easy.svg",
+   "theme": "music",
+   "difficulty": "easy",
+   "word_en": "guitar",
+   "word_tr": "gitar",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "id": "col_music_guitar_medium",
+   "path": "assets/studio/S6/coloring/music/medium/col_music_guitar_medium.svg",
+   "theme": "music",
+   "difficulty": "medium",
+   "word_en": "guitar",
+   "word_tr": "gitar",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  }
+ ]
+}

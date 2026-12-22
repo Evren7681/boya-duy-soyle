@@ -1,0 +1,332 @@
+{
+ "version": 1,
+ "source": "902c3e88-BDS_assets_S3.zip",
+ "sprint": "S3",
+ "items": [
+  {
+   "path": "assets/studio/S3/scenes/scene_town_map.svg",
+   "type": "scene",
+   "theme": "town",
+   "word_en": "town map",
+   "word_tr": "kasaba haritası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/scenes/scene_workshop_bakery.svg",
+   "type": "scene",
+   "theme": "workshops",
+   "word_en": "bakery",
+   "word_tr": "fırın",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/scenes/scene_workshop_tailor.svg",
+   "type": "scene",
+   "theme": "workshops",
+   "word_en": "tailor shop",
+   "word_tr": "terzi atölyesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/scenes/scene_workshop_garage.svg",
+   "type": "scene",
+   "theme": "workshops",
+   "word_en": "garage",
+   "word_tr": "garaj",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/scenes/scene_workshop_library.svg",
+   "type": "scene",
+   "theme": "workshops",
+   "word_en": "library",
+   "word_tr": "kütüphane",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/characters/char_baker_idle.svg",
+   "type": "character",
+   "theme": "merchants",
+   "word_en": "baker bear idle",
+   "word_tr": "fırıncı ayı bekleme",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/characters/char_baker_wave.svg",
+   "type": "character",
+   "theme": "merchants",
+   "word_en": "baker bear wave",
+   "word_tr": "fırıncı ayı el sallama",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/characters/char_baker_work.svg",
+   "type": "character",
+   "theme": "merchants",
+   "word_en": "baker bear work",
+   "word_tr": "fırıncı ayı çalışma",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/characters/char_tailor_idle.svg",
+   "type": "character",
+   "theme": "merchants",
+   "word_en": "tailor rabbit idle",
+   "word_tr": "terzi tavşan bekleme",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/characters/char_tailor_wave.svg",
+   "type": "character",
+   "theme": "merchants",
+   "word_en": "tailor rabbit wave",
+   "word_tr": "terzi tavşan el sallama",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/characters/char_tailor_work.svg",
+   "type": "character",
+   "theme": "merchants",
+   "word_en": "tailor rabbit work",
+   "word_tr": "terzi tavşan çalışma",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/characters/char_mechanic_idle.svg",
+   "type": "character",
+   "theme": "merchants",
+   "word_en": "mechanic fox idle",
+   "word_tr": "garajcı tilki bekleme",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/characters/char_mechanic_wave.svg",
+   "type": "character",
+   "theme": "merchants",
+   "word_en": "mechanic fox wave",
+   "word_tr": "garajcı tilki el sallama",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/characters/char_mechanic_work.svg",
+   "type": "character",
+   "theme": "merchants",
+   "word_en": "mechanic fox work",
+   "word_tr": "garajcı tilki çalışma",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/characters/char_librarian_idle.svg",
+   "type": "character",
+   "theme": "merchants",
+   "word_en": "librarian owl idle",
+   "word_tr": "kütüphaneci baykuş bekleme",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/characters/char_librarian_wave.svg",
+   "type": "character",
+   "theme": "merchants",
+   "word_en": "librarian owl wave",
+   "word_tr": "kütüphaneci baykuş el sallama",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/characters/char_librarian_work.svg",
+   "type": "character",
+   "theme": "merchants",
+   "word_en": "librarian owl work",
+   "word_tr": "kütüphaneci baykuş çalışma",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/stickers/stk_town_bread.svg",
+   "type": "sticker",
+   "theme": "town",
+   "word_en": "warm bread",
+   "word_tr": "sıcak ekmek",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/stickers/stk_town_cupcake.svg",
+   "type": "sticker",
+   "theme": "town",
+   "word_en": "cupcake",
+   "word_tr": "kapkek",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/stickers/stk_town_spool.svg",
+   "type": "sticker",
+   "theme": "town",
+   "word_en": "thread spool",
+   "word_tr": "iplik makarası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/stickers/stk_town_crown.svg",
+   "type": "sticker",
+   "theme": "town",
+   "word_en": "tailor crown",
+   "word_tr": "masal tacı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/stickers/stk_town_wrench.svg",
+   "type": "sticker",
+   "theme": "town",
+   "word_en": "toy wrench",
+   "word_tr": "tamir anahtarı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/stickers/stk_town_car.svg",
+   "type": "sticker",
+   "theme": "town",
+   "word_en": "happy car",
+   "word_tr": "neşeli araba",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/stickers/stk_town_book.svg",
+   "type": "sticker",
+   "theme": "town",
+   "word_en": "story book",
+   "word_tr": "masal kitabı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S3/stickers/stk_town_lantern.svg",
+   "type": "sticker",
+   "theme": "town",
+   "word_en": "night lantern",
+   "word_tr": "gece feneri",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  }
+ ]
+}

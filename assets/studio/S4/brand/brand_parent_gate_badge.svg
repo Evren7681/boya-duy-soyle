@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <circle cx="512" cy="512" r="420" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rounded Padlock Shackle -->
+  <path d="M 372 475 V 345 C 372 225 652 225 652 345 V 475" fill="none" stroke="#2B2A4C" stroke-width="6"/>
+  <path d="M 332 475 V 345 C 332 175 692 175 692 345 V 475 L 622 475 V 345 C 622 265 402 265 402 345 V 475 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Friendly Padlock Body -->
+  <rect x="275" y="455" width="474" height="365" rx="78" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 512 716.6 C 401.6 649.4 411.2 553.4 512 611 C 612.8 553.4 622.4 649.4 512 716.6 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

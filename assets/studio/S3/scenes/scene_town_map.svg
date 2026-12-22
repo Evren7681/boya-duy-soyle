@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <!-- Sky & Sun -->
+  <rect width="1600" height="1000" fill="#BFE3F5"/>
+  <circle cx="1410" cy="145" r="78" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 1410 38 L 1410 56 M 1410 234 L 1410 252 M 1303 145 L 1321 145 M 1499 145 L 1517 145 M 1335 70 L 1348 83 M 1472 207 L 1485 220 M 1485 70 L 1472 83 M 1348 207 L 1335 220" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Fluffy Clouds -->
+  <path d="M 155 180 C 110 180 106 122 158 118 C 172 72 248 68 272 108 C 314 96 346 134 322 180 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 705 148 C 662 148 658 96 708 92 C 724 48 802 46 824 88 C 866 78 896 114 874 148 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 1085 190 C 1052 190 1048 150 1086 146 C 1098 116 1152 114 1168 144 C 1198 136 1220 164 1204 190 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Rolling Hills -->
+  <path d="M 0 420 Q 420 280 840 385 Q 1240 295 1600 375 L 1600 1000 L 0 1000 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 0 510 Q 500 385 1020 475 Q 1350 520 1600 465 L 1600 1000 L 0 1000 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Gentle Brook & Little Wooden Bridge (bottom-right scenic touch) -->
+  <path d="M 1110 1000 C 1160 890 1280 855 1375 815 C 1470 775 1535 710 1600 660 L 1600 795 C 1525 845 1465 895 1365 935 C 1300 960 1255 985 1235 1000 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Looping Cream Town Pathway (double-path for crisp 6px border) -->
+  <path d="M 325 570 C 520 470 1080 470 1265 570 C 1405 648 1360 825 1195 838 C 920 860 675 860 405 838 C 235 825 195 645 325 570 Z" fill="none" stroke="#FFF4CC" stroke-width="6"/>
+  <path d="M 310 542 C 510 438 1090 438 1280 542 C 1455 638 1400 862 1200 878 C 920 902 675 902 400 878 C 195 862 145 634 310 542 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 365 602 C 535 516 1065 516 1225 602 C 1320 654 1295 780 1180 790 C 920 812 680 812 420 790 C 300 780 278 650 365 602 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Trees & Bushes -->
+  <g id="town_trees">
+    <rect x="92" y="495" width="32" height="72" rx="12" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="108" cy="458" r="56" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1474" y="492" width="32" height="72" rx="12" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1490" cy="456" r="56" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1365" cy="518" r="38" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="228" cy="518" r="36" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="578" cy="692" r="24" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1015" cy="692" r="24" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Little Meadow Flowers -->
+    <circle cx="482" cy="684" r="14" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1110" cy="686" r="14" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="800" cy="705" r="16" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="800" cy="705" r="7" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 1. BOYA ATÖLYESİ (bld_paint) -->
+  <g id="bld_paint">
+    <rect x="208" y="346" width="234" height="152" rx="26" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 184 354 L 325 236 L 466 354 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="290" y="410" width="70" height="88" rx="34" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="344" cy="458" r="6" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="248" cy="404" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="402" cy="404" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Painter Palette Emblem on Gable -->
+    <ellipse cx="325" cy="308" rx="44" ry="26" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="305" cy="308" r="8" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="325" cy="298" r="8" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="345" cy="308" r="8" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 2. MASAL KÜTÜPHANESİ (bld_library) -->
+  <g id="bld_library">
+    <rect x="668" y="276" width="264" height="156" rx="26" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 652 284 C 652 178 948 178 948 284 Z" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="758" y="338" width="84" height="94" rx="40" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="696" y="324" width="40" height="52" rx="14" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="864" y="324" width="40" height="52" rx="14" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Star Emblem on Dome -->
+    <path d="M 800 210 L 807.1 226.3 L 824.7 228 L 811.4 239.7 L 815.3 257 L 800 248 L 784.7 257 L 788.6 239.7 L 775.3 228 L 792.9 226.3 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 3. OYUN PARKI (bld_playground) -->
+  <g id="bld_playground">
+    <rect x="1165" y="346" width="168" height="152" rx="24" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1142 354 L 1249 242 L 1356 354 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1216" y="416" width="66" height="82" rx="30" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1249" cy="378" r="18" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Fun Blue Slide -->
+    <path d="M 1332 400 Q 1396 408 1422 494 L 1384 502 Q 1364 438 1332 434 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Little Flag on Top -->
+    <path d="M 1249 242 L 1249 202" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1249 202 L 1292 216 L 1249 230 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 4. ATÖLYELER VE MESLEKLER (bld_workshop) -->
+  <g id="bld_workshop">
+    <rect x="226" y="680" width="248" height="148" rx="26" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 206 688 L 252 592 L 448 592 L 494 688 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="308" y="734" width="84" height="94" rx="18" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="248" y="726" width="44" height="44" rx="12" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="408" y="726" width="44" height="44" rx="12" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Gear/Sun Emblem -->
+    <circle cx="350" cy="640" r="24" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="350" cy="640" r="9" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 5. MÜZİK VE HAREKET (bld_music) -->
+  <g id="bld_music">
+    <rect x="684" y="694" width="232" height="134" rx="26" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 662 702 C 686 598 914 598 938 702 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="762" y="746" width="76" height="82" rx="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="722" cy="762" r="18" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="878" cy="762" r="18" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Musical Note Emblem -->
+    <circle cx="792" cy="662" r="14" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 806 662 L 806 616 L 832 624" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 6. UYKU VE DUYGU BAHÇESİ (bld_sleep) -->
+  <g id="bld_sleep">
+    <rect x="1124" y="686" width="240" height="142" rx="26" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1104 694 C 1130 584 1358 584 1384 694 Z" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1206" y="740" width="76" height="88" rx="36" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1164" cy="756" r="18" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1324" cy="756" r="18" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Crescent Moon Emblem -->
+    <path d="M 1254 614 A 24 24 0 1 0 1254 662 A 18 18 0 1 1 1254 614 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 6 UMİ STANDING SPOTS (spot_paint .. spot_sleep) -->
+  <g id="spot_paint">
+    <circle cx="325" cy="542" r="26" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="325" cy="542" r="10" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="spot_library">
+    <circle cx="800" cy="472" r="26" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="800" cy="472" r="10" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="spot_playground">
+    <circle cx="1249" cy="542" r="26" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1249" cy="542" r="10" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="spot_workshop">
+    <circle cx="350" cy="872" r="26" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="350" cy="872" r="10" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="spot_music">
+    <circle cx="800" cy="872" r="26" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="800" cy="872" r="10" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="spot_sleep">
+    <circle cx="1244" cy="872" r="26" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1244" cy="872" r="10" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

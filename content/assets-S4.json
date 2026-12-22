@@ -1,0 +1,449 @@
+{
+ "version": 1,
+ "source": "3d59acea-BDS_assets_S4.zip",
+ "sprint": "S4",
+ "items": [
+  {
+   "path": "assets/studio/S4/scenes/scene_story_ocean.svg",
+   "type": "scene",
+   "theme": "stories",
+   "word_en": "ocean story",
+   "word_tr": "okyanus masalı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/scenes/scene_story_forest.svg",
+   "type": "scene",
+   "theme": "stories",
+   "word_en": "forest picnic",
+   "word_tr": "orman pikniği",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/scenes/scene_story_space.svg",
+   "type": "scene",
+   "theme": "stories",
+   "word_en": "space voyage",
+   "word_tr": "uzay yolculuğu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/scenes/scene_story_rainbow.svg",
+   "type": "scene",
+   "theme": "stories",
+   "word_en": "rainbow bridge",
+   "word_tr": "gökkuşağı köprüsü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/scenes/scene_sleep_garden.svg",
+   "type": "scene",
+   "theme": "stories",
+   "word_en": "sleep garden",
+   "word_tr": "uyku bahçesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/scenes/scene_album_spread.svg",
+   "type": "scene",
+   "theme": "stories",
+   "word_en": "sticker album",
+   "word_tr": "çıkartma albümü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_ocean_fish.svg",
+   "type": "sticker",
+   "theme": "ocean",
+   "word_en": "fish",
+   "word_tr": "balık",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_ocean_whale.svg",
+   "type": "sticker",
+   "theme": "ocean",
+   "word_en": "whale",
+   "word_tr": "balina",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_ocean_starfish.svg",
+   "type": "sticker",
+   "theme": "ocean",
+   "word_en": "starfish",
+   "word_tr": "denizyıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_ocean_shell.svg",
+   "type": "sticker",
+   "theme": "ocean",
+   "word_en": "seashell",
+   "word_tr": "deniz kabuğu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_ocean_octopus.svg",
+   "type": "sticker",
+   "theme": "ocean",
+   "word_en": "octopus",
+   "word_tr": "ahtapot",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_ocean_crab.svg",
+   "type": "sticker",
+   "theme": "ocean",
+   "word_en": "crab",
+   "word_tr": "yengeç",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_forest_acorn.svg",
+   "type": "sticker",
+   "theme": "forest",
+   "word_en": "acorn",
+   "word_tr": "palamut",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_forest_mushroom.svg",
+   "type": "sticker",
+   "theme": "forest",
+   "word_en": "mushroom",
+   "word_tr": "mantar",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_forest_leaf.svg",
+   "type": "sticker",
+   "theme": "forest",
+   "word_en": "leaf",
+   "word_tr": "yaprak",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_forest_berry.svg",
+   "type": "sticker",
+   "theme": "forest",
+   "word_en": "forest berry",
+   "word_tr": "böğürtlen",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_forest_butterfly.svg",
+   "type": "sticker",
+   "theme": "forest",
+   "word_en": "butterfly",
+   "word_tr": "kelebek",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_forest_pine.svg",
+   "type": "sticker",
+   "theme": "forest",
+   "word_en": "pine tree",
+   "word_tr": "çam ağacı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_space_planet.svg",
+   "type": "sticker",
+   "theme": "space",
+   "word_en": "planet",
+   "word_tr": "gezegen",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_space_star.svg",
+   "type": "sticker",
+   "theme": "space",
+   "word_en": "happy star",
+   "word_tr": "neşeli yıldız",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_space_moon.svg",
+   "type": "sticker",
+   "theme": "space",
+   "word_en": "sleepy moon",
+   "word_tr": "uykulu ay",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_space_rocket.svg",
+   "type": "sticker",
+   "theme": "space",
+   "word_en": "space rocket",
+   "word_tr": "uzay roketi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_space_comet.svg",
+   "type": "sticker",
+   "theme": "space",
+   "word_en": "comet",
+   "word_tr": "kuyruklu yıldız",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_space_ufo.svg",
+   "type": "sticker",
+   "theme": "space",
+   "word_en": "friendly ufo",
+   "word_tr": "uzay gemisi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_award_sun.svg",
+   "type": "sticker",
+   "theme": "awards",
+   "word_en": "sunny badge",
+   "word_tr": "güneş rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_award_heart.svg",
+   "type": "sticker",
+   "theme": "awards",
+   "word_en": "kindness heart",
+   "word_tr": "iyilik kalbi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_award_rainbow.svg",
+   "type": "sticker",
+   "theme": "awards",
+   "word_en": "rainbow ribbon",
+   "word_tr": "gökkuşağı ödülü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_award_trophy.svg",
+   "type": "sticker",
+   "theme": "awards",
+   "word_en": "star cup",
+   "word_tr": "yıldız kupası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_award_music.svg",
+   "type": "sticker",
+   "theme": "awards",
+   "word_en": "music note",
+   "word_tr": "müzik notası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/stickers/stk_award_flower.svg",
+   "type": "sticker",
+   "theme": "awards",
+   "word_en": "smile flower",
+   "word_tr": "gülümseyen çiçek",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/brand/brand_app_icon.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "app icon",
+   "word_tr": "uygulama ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/brand/brand_splash_portrait.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "portrait splash",
+   "word_tr": "dikey açılış ekranı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/brand/brand_splash_landscape.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "landscape splash",
+   "word_tr": "yatay açılış ekranı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S4/brand/brand_parent_gate_badge.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "parent gate badge",
+   "word_tr": "ebeveyn kapısı rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  }
+ ]
+}

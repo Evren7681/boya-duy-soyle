@@ -1,0 +1,449 @@
+{
+ "version": 1,
+ "source": "bcda72a6-BDS_assets_S5.zip",
+ "sprint": "S5",
+ "items": [
+  {
+   "path": "assets/studio/S5/scenes/scene_playground.svg",
+   "type": "scene",
+   "theme": "playground",
+   "word_en": "playground",
+   "word_tr": "oyun parki",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/scenes/scene_music_stage.svg",
+   "type": "scene",
+   "theme": "music",
+   "word_en": "music stage",
+   "word_tr": "muzik sahnesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/scenes/scene_season_spring.svg",
+   "type": "scene",
+   "theme": "seasons",
+   "word_en": "spring garden",
+   "word_tr": "ilkbahar bahcesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/scenes/scene_season_summer.svg",
+   "type": "scene",
+   "theme": "seasons",
+   "word_en": "summer beach",
+   "word_tr": "yaz sahili",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/scenes/scene_season_autumn.svg",
+   "type": "scene",
+   "theme": "seasons",
+   "word_en": "autumn park",
+   "word_tr": "sonbahar parki",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/scenes/scene_season_winter.svg",
+   "type": "scene",
+   "theme": "seasons",
+   "word_en": "winter square",
+   "word_tr": "kis meydani",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/characters/char_umi_dance.svg",
+   "type": "character",
+   "theme": "movement",
+   "word_en": "umi dancing",
+   "word_tr": "dans eden umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/characters/char_umi_jump.svg",
+   "type": "character",
+   "theme": "movement",
+   "word_en": "umi jumping",
+   "word_tr": "ziplayan umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/characters/char_umi_sing.svg",
+   "type": "character",
+   "theme": "movement",
+   "word_en": "umi singing",
+   "word_tr": "sarki soyleyen umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/characters/char_babi_dance.svg",
+   "type": "character",
+   "theme": "movement",
+   "word_en": "babi dancing",
+   "word_tr": "dans eden babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/characters/char_babi_jump.svg",
+   "type": "character",
+   "theme": "movement",
+   "word_en": "babi jumping",
+   "word_tr": "ziplayan babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/characters/char_babi_stretch.svg",
+   "type": "character",
+   "theme": "movement",
+   "word_en": "babi stretching",
+   "word_tr": "esneyen babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/stickers/stk_music_drum.svg",
+   "type": "sticker",
+   "theme": "music",
+   "word_en": "drum",
+   "word_tr": "davul",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/stickers/stk_music_xylophone.svg",
+   "type": "sticker",
+   "theme": "music",
+   "word_en": "xylophone",
+   "word_tr": "ksilofon",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/stickers/stk_music_guitar.svg",
+   "type": "sticker",
+   "theme": "music",
+   "word_en": "guitar",
+   "word_tr": "gitar",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/stickers/stk_music_flute.svg",
+   "type": "sticker",
+   "theme": "music",
+   "word_en": "flute",
+   "word_tr": "flüt",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/stickers/stk_music_tambourine.svg",
+   "type": "sticker",
+   "theme": "music",
+   "word_en": "tambourine",
+   "word_tr": "tef",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/stickers/stk_music_maraca.svg",
+   "type": "sticker",
+   "theme": "music",
+   "word_en": "maraca",
+   "word_tr": "marakas",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/stickers/stk_music_piano.svg",
+   "type": "sticker",
+   "theme": "music",
+   "word_en": "piano",
+   "word_tr": "piyano",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/stickers/stk_music_bell.svg",
+   "type": "sticker",
+   "theme": "music",
+   "word_en": "bell",
+   "word_tr": "zil",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/stickers/stk_shape_circle.svg",
+   "type": "sticker",
+   "theme": "shapes",
+   "word_en": "circle",
+   "word_tr": "daire",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/stickers/stk_shape_square.svg",
+   "type": "sticker",
+   "theme": "shapes",
+   "word_en": "square",
+   "word_tr": "kare",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/stickers/stk_shape_triangle.svg",
+   "type": "sticker",
+   "theme": "shapes",
+   "word_en": "triangle",
+   "word_tr": "üçgen",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/stickers/stk_shape_star.svg",
+   "type": "sticker",
+   "theme": "shapes",
+   "word_en": "star",
+   "word_tr": "yıldız",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/stickers/stk_shape_heart.svg",
+   "type": "sticker",
+   "theme": "shapes",
+   "word_en": "heart",
+   "word_tr": "kalp",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/stickers/stk_shape_diamond.svg",
+   "type": "sticker",
+   "theme": "shapes",
+   "word_en": "diamond",
+   "word_tr": "elmas",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/stickers/stk_shape_oval.svg",
+   "type": "sticker",
+   "theme": "shapes",
+   "word_en": "oval",
+   "word_tr": "oval",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/stickers/stk_shape_crescent.svg",
+   "type": "sticker",
+   "theme": "shapes",
+   "word_en": "crescent",
+   "word_tr": "hilal",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/ui/icons/ui_icon_music.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "music",
+   "word_tr": "müzik",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/ui/icons/ui_icon_drum.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "drum",
+   "word_tr": "davul",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/ui/icons/ui_icon_shapes.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "shapes",
+   "word_tr": "şekiller",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/ui/icons/ui_icon_spring.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "spring",
+   "word_tr": "ilkbahar",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/ui/icons/ui_icon_sun_summer.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "summer",
+   "word_tr": "yaz",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S5/ui/icons/ui_icon_snow_winter.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "winter",
+   "word_tr": "kış",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  }
+ ]
+}

@@ -16,7 +16,7 @@
   "müzik"
  ],
  "counts": {
-  "coloring": 328,
+  "coloring": 336,
   "step_drawing": 15,
   "tale": 46,
   "picture_book": 10,
@@ -29,7 +29,7 @@
   "discovery_room": 36,
   "mini_game": 10
  },
- "total": 582,
+ "total": 590,
  "activities": [
   {
    "id": "pic_cat",
@@ -6055,6 +6055,178 @@
    ],
    "words_en": [
     "ten"
+   ]
+  },
+  {
+   "id": "pic_st6_space_planet_easy",
+   "type": "coloring",
+   "title_tr": "gezegen",
+   "title_en": "planet",
+   "source": "data.js PICS",
+   "theme": "sky",
+   "premium": false,
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "fen"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "planet"
+   ]
+  },
+  {
+   "id": "pic_st6_space_planet_medium",
+   "type": "coloring",
+   "title_tr": "gezegen",
+   "title_en": "planet",
+   "source": "data.js PICS",
+   "theme": "sky",
+   "premium": false,
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "fen"
+   ],
+   "age_band": [
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "planet"
+   ]
+  },
+  {
+   "id": "pic_st6_space_astronaut_easy",
+   "type": "coloring",
+   "title_tr": "astronot",
+   "title_en": "astronaut",
+   "source": "data.js PICS",
+   "theme": "sky",
+   "premium": false,
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "fen"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "astronaut"
+   ]
+  },
+  {
+   "id": "pic_st6_space_astronaut_medium",
+   "type": "coloring",
+   "title_tr": "astronot",
+   "title_en": "astronaut",
+   "source": "data.js PICS",
+   "theme": "sky",
+   "premium": false,
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "fen"
+   ],
+   "age_band": [
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "astronaut"
+   ]
+  },
+  {
+   "id": "pic_st6_music_drum_easy",
+   "type": "coloring",
+   "title_tr": "davul",
+   "title_en": "drum",
+   "source": "data.js PICS",
+   "theme": "music",
+   "premium": false,
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "müzik"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "drum"
+   ]
+  },
+  {
+   "id": "pic_st6_music_drum_medium",
+   "type": "coloring",
+   "title_tr": "davul",
+   "title_en": "drum",
+   "source": "data.js PICS",
+   "theme": "music",
+   "premium": false,
+   "regions": 10,
+   "meb_skill": [
+    "sanat",
+    "müzik"
+   ],
+   "age_band": [
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "drum"
+   ]
+  },
+  {
+   "id": "pic_st6_music_guitar_easy",
+   "type": "coloring",
+   "title_tr": "gitar",
+   "title_en": "guitar",
+   "source": "data.js PICS",
+   "theme": "music",
+   "premium": false,
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "müzik"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "pic_st6_music_guitar_medium",
+   "type": "coloring",
+   "title_tr": "gitar",
+   "title_en": "guitar",
+   "source": "data.js PICS",
+   "theme": "music",
+   "premium": false,
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "müzik"
+   ],
+   "age_band": [
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "guitar"
    ]
   },
   {

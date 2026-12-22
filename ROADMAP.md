@@ -60,6 +60,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - `.86`: 3 yeni oyun (Kâğıt Gemi notaları, Kurabiye ikramı, Kar Küresi); Stüdyo 101–109 ile 36 oda.
 - Sprint 0 (yeni plan): `content/catalog.json` (582 etkinlik, MEB alanı + yaş + kelime etiketli), yaşa göre çekirdek kelime listesi (`words.json` / `words.csv`).
 - `.87` Sprint 1 (yeni plan): gezinti testi (352 açılış, 0 bulgu), kırpılma 706→0, Bitti/pasif düğme, ortak 🔊 TR/EN, tek veri kaynağı (SAYAC), geçişler <300 ms (4× CPU), sürümlü çevrimdışı önbellek, Studio ZIP içe aktarma aracı.
+- `.88`: Studio ZIP S3–S6 içe aktarıldı (129 dosya, kataloglar); S6'nın 8 boyama sayfası uygulamada (yaşa göre kolay/orta).
 - `.76`: Duygular ekranında tek seçici (Duygu Pusulası) + "Şimdi nasılsın?" döngüsü pusulada.
 - `.75`: Sprint 7 sadeleştirme: tek ev düğmesi, 3–4 yaş temizliği (taşma, kilit, ebeveyn düğmeleri, yazı), Oyunlar tek sıra raflar, resimli çıkartma rozeti, Kayıt Stüdyosu (aile sesi + zip + ffmpeg içe aktarma), Aile Deneme Kartı.
 - `.74`: Sprint 6: uyarlanır zorluk (Kuaför/Garaj/Pist), Usta Görevleri (5–7), Fener Avı (next to/on/in front of), Aile Kartpostalı, balon ipucu hatası kökten, teraryum.js.

@@ -3,7 +3,7 @@
 // Girdi: ZIP dosyası ya da açılmış klasör; kökte BDS_assets_S<sprint>/ ve içinde manifest.json, style/, characters/, coloring/<tema>/<zorluk>/, scenes/, ui/icons/, stickers/, brand/.
 // manifest.json: her dosya için { path, type, theme, difficulty, word_en, word_tr, regions, age_band, meb_skill }.
 // Yapar: manifest'i okur; SVG'leri denetler (betik, olay öznitelikleri, dış bağlantı, gömülü görüntü YASAK; boyama sayfasında r01… kapalı alanlar
-// ve manifest'teki regions sayısıyla eşleşme); geçenleri assets/studio/S<n>/ altına AYNI YAPIYLA kopyalar; content/coloring-S<n>.json kataloğunu üretir.
+// ve manifest'teki regions sayısıyla eşleşme); geçenleri assets/studio/S<n>/ altına AYNI YAPIYLA kopyalar; content/coloring-S<n>.json (boyama) ve content/assets-S<n>.json (tüm varlıklar) kataloglarını üretir.
 // Manifest'te olmayan ya da kurala uymayan dosyalar kullanılmaz, content/import-S<n>-rapor.md'de listelenir (sessizce atlanmaz).
 // Güvenlik: ZIP içeriği güvenilmez veridir; hiçbir .js çalıştırılmaz, yalnız SVG/JSON/CSS metni okunur.
 // Kullanım: node tools/import-assets.mjs <zip|klasör> [--kuru]   (--kuru: yalnız rapor, dosya yazmaz)
@@ -38,7 +38,7 @@ function svgDenetle(txt,kay){const s=[];
       const n=Array.isArray(kay.regions)?kay.regions.length:+kay.regions;if(n&&n!==uniq.size)s.push(`manifest ${n} bölge diyor, dosyada ${uniq.size}`)}}
   return s}
 // --- manifest kayıtlarını denetle ---
-const katalog=[];const gorulen=new Set();
+const katalog=[];const tumKatalog=[];const gorulen=new Set();
 for(const k of kayitlar){const p=String(k.path||'').replace(/^\.?\//,'');const e=[];
   if(!p)e.push('path yok');if(p.includes('..'))e.push('path klasör dışına çıkıyor');if(gorulen.has(p))e.push('aynı path iki kez');gorulen.add(p);
   if(!TYPES.includes(k.type))e.push(`type "${k.type}" bilinmiyor (${TYPES.join(', ')})`);
@@ -49,7 +49,7 @@ for(const k of kayitlar){const p=String(k.path||'').replace(/^\.?\//,'');const e
   const tam=path.join(kok,p);if(p&&!fs.existsSync(tam))e.push('dosya ZIP içinde yok');
   if(!e.length&&path.extname(p).toLowerCase()==='.svg'){const t=fs.readFileSync(tam,'utf8');e.push(...svgDenetle(t,k))}
   if(e.length){hatalar.push({path:p||'(boş)',sorun:e});continue}
-  ok.push(p);if(k.type==='coloring')katalog.push({id:path.basename(p,'.svg'),path:`assets/studio/${SPR}/${p}`,theme:k.theme,difficulty:k.difficulty,word_en:k.word_en,word_tr:k.word_tr,
+  ok.push(p);tumKatalog.push({path:`assets/studio/${SPR}/${p}`,type:k.type,theme:k.theme||'',word_en:k.word_en||'',word_tr:k.word_tr||'',age_band:ab,meb_skill:ms});if(k.type==='coloring')katalog.push({id:path.basename(p,'.svg'),path:`assets/studio/${SPR}/${p}`,theme:k.theme,difficulty:k.difficulty,word_en:k.word_en,word_tr:k.word_tr,
     regions:Array.isArray(k.regions)?k.regions:+k.regions||null,age_band:ab,meb_skill:ms})}
 // manifest'te olmayan dosyalar
 for(const f of tumu)if(!gorulen.has(f))uyari.push({path:f,sorun:[IZINLI_UZANTI.has(path.extname(f).toLowerCase())?'manifest\'te yok (kullanılmadı)':'izinli olmayan dosya türü (kullanılmadı)']});
@@ -60,6 +60,7 @@ if(!KURU){const hedef=path.join(OUT_ROOT,'assets','studio',SPR);fs.rmSync(hedef,
   for(const p of ok){const d=path.join(hedef,p);fs.mkdirSync(path.dirname(d),{recursive:true});fs.copyFileSync(path.join(kok,p),d)}
   fs.mkdirSync(path.join(OUT_ROOT,'content'),{recursive:true});
   fs.writeFileSync(path.join(OUT_ROOT,'content',`coloring-${SPR}.json`),JSON.stringify({version:1,source:path.basename(GIRDI),sprint:SPR,pages:katalog},null,1)+'\n');
+  fs.writeFileSync(path.join(OUT_ROOT,'content',`assets-${SPR}.json`),JSON.stringify({version:1,source:path.basename(GIRDI),sprint:SPR,items:tumKatalog},null,1)+'\n');
   fs.writeFileSync(path.join(OUT_ROOT,'content',`import-${SPR}-rapor.md`),rapor)}
 if(tmp)fs.rmSync(tmp,{recursive:true,force:true});
 console.log(`import ${SPR}: ${ok.length} alındı (${katalog.length} boyama), ${hatalar.length} kurala uymayan, ${uyari.length} manifest dışı${KURU?' · kuru çalıştırma':''}`);
