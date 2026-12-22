@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Minik Saatçi Guguklu Saat Sahnesi">
+    <defs>
+      <filter id="p94_stage_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>
+    </defs>
+    <g filter="url(#p94_stage_paper)">
+      <rect width="1280" height="720" fill="#FAF3E6"/>
+      <rect x="0" y="545" width="1280" height="175" fill="#DFC8A6" stroke="#3D322C" stroke-width="3.6"/>
+      <line x1="0" y1="560" x2="1280" y2="560" stroke="#C7AC84" stroke-width="3"/>
+
+      <!-- Left Storybook Window -->
+      <g>
+    <rect x="95" y="115" width="290" height="290" rx="18" fill="#F3C59B" stroke="#3D322C" stroke-width="3.6"/>
+    <rect x="99" y="245.5" width="282" height="150.8" rx="12" fill="#FDECD8" opacity="0.65"/>
+    <clipPath id="winClip_afternoon_95"><rect x="97" y="117" width="286" height="286" rx="16"/></clipPath>
+    <g clip-path="url(#winClip_afternoon_95)"><circle cx="303.79999999999995" cy="277.4" r="26" fill="#EB955B" stroke="#3D322C" stroke-width="2.6"/>
+      <ellipse cx="187.8" cy="216.5" rx="30" ry="13" fill="#FCE7CC" stroke="#3D322C" stroke-width="2.2"/>
+      <path d="M95,335.4 Q225.5,300.6 385,335.4 L385,405 L95,405 Z" fill="#93A870" stroke="#3D322C" stroke-width="2.4"/></g>
+    <line x1="240" y1="115" x2="240" y2="405" stroke="#3D322C" stroke-width="3.2"/>
+    <line x1="95" y1="260" x2="385" y2="260" stroke="#3D322C" stroke-width="3.2"/>
+    <rect x="85" y="401" width="310" height="16" rx="8" fill="#D4A373" stroke="#3D322C" stroke-width="3"/>
+  </g>
+
+      <!-- Center Wooden Cuckoo Clock -->
+      <g transform="translate(640,340)">
+        <!-- Chains & Pinecone Weights -->
+        <line x1="-58" y1="145" x2="-58" y2="270" stroke="#3D322C" stroke-width="4" stroke-dasharray="7 5"/>
+        <line x1="58" y1="145" x2="58" y2="250" stroke="#3D322C" stroke-width="4" stroke-dasharray="7 5"/>
+        <line x1="0" y1="145" x2="14" y2="265" stroke="#3D322C" stroke-width="4.2"/>
+        <circle cx="16" cy="276" r="24" fill="#F2CA5E" stroke="#3D322C" stroke-width="3.4"/>
+        <ellipse cx="-58" cy="285" rx="18" ry="26" fill="#A46B43" stroke="#3D322C" stroke-width="3.2"/>
+        <ellipse cx="58" cy="265" rx="18" ry="26" fill="#A46B43" stroke="#3D322C" stroke-width="3.2"/>
+
+        <!-- Chalet Body -->
+        <rect x="-150" y="-135" width="300" height="295" rx="22" fill="#7EAED0" stroke="#3D322C" stroke-width="4.4"/>
+        <polygon points="-192,-120 0,-260 192,-120 165,-96 0,-218 -165,-96" fill="#D97C54" stroke="#3D322C" stroke-width="4.4" stroke-linejoin="round"/>
+        <circle cx="0" cy="-196" r="14" fill="#F6E09E" stroke="#3D322C" stroke-width="3"/>
+
+        <!-- Cuckoo Door -->
+        <g transform="translate(0,-110)">
+    <rect x="-24" y="-22" width="48" height="44" rx="10" fill="#51382A" stroke="#3D322C" stroke-width="3"/>
+    <rect x="-44" y="-22" width="20" height="44" rx="6" fill="#9E6A45" stroke="#3D322C" stroke-width="2.8"/>
+    <rect x="24" y="-22" width="20" height="44" rx="6" fill="#9E6A45" stroke="#3D322C" stroke-width="2.8"/>
+    <ellipse cx="0" cy="4" rx="16" ry="13" fill="#6FA6CE" stroke="#3D322C" stroke-width="2.8"/>
+    <circle cx="0" cy="-8" r="11" fill="#6FA6CE" stroke="#3D322C" stroke-width="2.8"/>
+    <polygon points="8,-8 20,-4 8,0" fill="#F2CA5E" stroke="#3D322C" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="3" cy="-10" r="2.4" fill="#3D322C"/>
+    <path d="M-14,2 Q-26,-8 -20,8" fill="#9AC5E2" stroke="#3D322C" stroke-width="2.4"/>
+    <path d="M24,-22 Q34,-34 44,-28" fill="none" stroke="#F2CA5E" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="48" cy="-32" r="5" fill="#F2CA5E" stroke="#3D322C" stroke-width="2"/>
+  </g>
+
+        <!-- Main Dial -->
+        <g>
+    <circle cx="0" cy="42" r="92" fill="#FFFDF6" stroke="#3D322C" stroke-width="4.2"/>
+    <circle cx="0" cy="42" r="82" fill="none" stroke="#E8DAC3" stroke-width="2.5" stroke-dasharray="6 6"/>
+    <text x="4.281365209819147e-15" y="-20.92" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="22" font-weight="700" fill="#3D322C">12</text><text x="69.92" y="49" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="22" font-weight="700" fill="#3D322C">3</text><text x="4.281365209819147e-15" y="118.92" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="22" font-weight="700" fill="#3D322C">6</text><text x="-69.92" y="49.00000000000001" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="22" font-weight="700" fill="#3D322C">9</text>
+    <line x1="0" y1="42" x2="0" y2="-26.08" stroke="#6FA6CE" stroke-width="6.5" stroke-linecap="round"/>
+    <line x1="0" y1="42" x2="41.43065531704755" y2="65.92" stroke="#D96B52" stroke-width="8.5" stroke-linecap="round"/>
+    <circle cx="0" cy="42" r="9" fill="#F2CA5E" stroke="#3D322C" stroke-width="3"/>
+  </g>
+      </g>
+
+      <!-- Right Shelf & Daily Routine Plaque -->
+      <g transform="translate(915,140)">
+        <rect x="0" y="0" width="270" height="215" rx="24" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.8"/>
+        <text x="135" y="56" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="42" font-weight="700" fill="#3D322C">16:00</text>
+        <rect x="30" y="76" width="210" height="44" rx="14" fill="#D97C54" stroke="#3D322C" stroke-width="2.8"/>
+        <text x="135" y="105" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="21" font-weight="700" fill="#FFFDF8">İkindi · Masal</text>
+        <text x="135" y="154" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="18" font-weight="700" fill="#6A5B50">Afternoon · Storytime</text>
+        <text x="135" y="190" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="16" font-weight="700" fill="#8A7666">Keşfedilen Saat: 3 / 4</text>
+      </g>
+
+      <!-- Friendly Bobo Cub Listening Below -->
+      <g transform="translate(1045,515)">
+        <ellipse cx="0" cy="48" rx="48" ry="42" fill="#D38C5A" stroke="#3D322C" stroke-width="3.6"/>
+        <ellipse cx="0" cy="54" rx="28" ry="26" fill="#F8E7CF"/>
+        <circle cx="-32" cy="-24" r="14" fill="#D38C5A" stroke="#3D322C" stroke-width="3.4"/>
+        <circle cx="32" cy="-24" r="14" fill="#D38C5A" stroke="#3D322C" stroke-width="3.4"/>
+        <circle cx="0" cy="-2" r="38" fill="#D38C5A" stroke="#3D322C" stroke-width="3.6"/>
+        <ellipse cx="0" cy="8" rx="18" ry="13" fill="#F8E7CF"/>
+        <circle cx="-13" cy="-8" r="3.8" fill="#3D322C"/>
+        <circle cx="13" cy="-8" r="3.8" fill="#3D322C"/>
+        <circle cx="0" cy="3" r="4.5" fill="#3D322C"/>
+        <path d="M-7,12 Q0,18 7,12" fill="none" stroke="#3D322C" stroke-width="2.8" stroke-linecap="round"/>
+      </g>
+    </g>
+  </svg>

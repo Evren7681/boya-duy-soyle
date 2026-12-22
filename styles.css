@@ -3531,3 +3531,9 @@ html.quiet .hd-give{min-height:96px}
 #k3OdaGo{background:linear-gradient(135deg,#ffd36b,#ff9e7a)}
 .k3-odabox{align-items:stretch}.k3-odabox>.md-h,.k3-odabox>.md-x{align-self:center}.k3-odabox .k3-shelf{width:100%}
 .k3-odabox>*{min-width:0;max-width:100%}#k3OdaIc{width:100%}
+/* Sprint 15 · Keşif Odaları mini oyunları */
+.k3-oyun{background:#fff8ec;border-radius:20px;padding:10px}
+.k3-mgstage{line-height:0;border-radius:16px;overflow:hidden;margin-bottom:8px}.k3-mgstage svg{width:100%;height:auto;max-height:300px}
+.k3-mgh{margin:10px 0 4px;font-size:16px}
+.k3-mgbar{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.k3-mgbar .btn{min-height:96px;min-width:140px}
+.k3-dot{display:block;width:64px;height:64px;border-radius:50%;border:4px solid #3d322c;margin:6px auto}

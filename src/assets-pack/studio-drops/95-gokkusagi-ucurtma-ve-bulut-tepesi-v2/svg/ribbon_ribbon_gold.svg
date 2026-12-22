@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Güneş Kurdele">
+    <defs><filter id="p95_r_ribbon_gold_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p95_r_ribbon_gold_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="#FAF4E8" stroke="#3D322C" stroke-width="3.6"/>
+      <path d="M40,152 Q105,60 180,92" fill="none" stroke="#3D322C" stroke-width="4" stroke-dasharray="7 5"/>
+      <g transform="translate(110,104) rotate(-14)">
+        <polygon points="-46,-26 0,0 -46,26" fill="#F2CA5E" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round"/>
+        <polygon points="46,-26 0,0 46,26" fill="#F2CA5E" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round"/>
+        <circle cx="0" cy="0" r="12" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.4"/>
+      </g>
+    </g>
+  </svg>

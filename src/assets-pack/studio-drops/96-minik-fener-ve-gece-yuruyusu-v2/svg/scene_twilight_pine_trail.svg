@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Yıldızlı Gece Feneri Yürüyüşü Sahnesi">
+    <defs>
+      <filter id="p96_stage_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>
+      <linearGradient id="p96_twilight" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#3B4D70"/>
+        <stop offset="58%" stop-color="#5A6E94"/>
+        <stop offset="100%" stop-color="#8A9BB8"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p96_stage_paper)">
+      <rect width="1280" height="720" fill="url(#p96_twilight)"/>
+
+      <!-- Crescent Moon & Soft Stars -->
+      <path d="M1070,84 A44,44 0 1,0 1104,154 A34,34 0 1,1 1070,84 Z" fill="#FBE18C" stroke="#3D322C" stroke-width="3.2"/>
+      <g fill="#FFF5C8">
+        <circle cx="195" cy="96" r="5"/>
+        <circle cx="380" cy="72" r="4"/>
+        <circle cx="565" cy="112" r="5.5"/>
+        <circle cx="775" cy="80" r="4.5"/>
+        <circle cx="925" cy="126" r="4"/>
+        <circle cx="290" cy="168" r="3.5"/>
+      </g>
+
+      <!-- Gentle Pine Silhouette Hills -->
+      <polygon points="555,215 628,410 482,410" fill="#46665C" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+      <polygon points="105,270 185,480 25,480" fill="#4D6E62" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+      <polygon points="1165,245 1255,480 1075,480" fill="#46665C" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+
+      <!-- Meadow & Cozy Winding Trail -->
+      <path d="M0,475 Q390,415 790,470 T1280,455 L1280,720 L0,720 Z" fill="#527564" stroke="#3D322C" stroke-width="3.6"/>
+      <path d="M120,720 Q410,575 720,585 T1175,520 L1245,575 Q850,655 510,650 T250,720 Z" fill="#D5BC96" stroke="#3D322C" stroke-width="3.2"/>
+
+      <!-- Warm Lantern Halo Around Active Friend -->
+      <circle cx="590" cy="355" r="185" fill="#FFF3BD" opacity="0.28"/>
+      <circle cx="590" cy="355" r="104" fill="#F4CE6A" opacity="0.22"/>
+
+      <!-- All 4 Gentle Night Friends -->
+      <g transform="translate(350,540) scale(0.92)" opacity="1">
+      <ellipse cx="0" cy="14" rx="44" ry="26" fill="#9E765B" stroke="#3D322C" stroke-width="3.4"/>
+      <ellipse cx="16" cy="20" rx="24" ry="18" fill="#F2DEC4" stroke="#3D322C" stroke-width="3"/>
+      <path d="M12,16 Q18,22 24,16" fill="none" stroke="#3D322C" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="38" cy="20" r="4.5" fill="#3D322C"/>
+      <path d="M-24,-10 L-16,-18 L-6,-10 L4,-18 L12,-10" fill="none" stroke="#3D322C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g><g transform="translate(590,355) scale(1.12)" opacity="1">
+      <ellipse cx="0" cy="10" rx="34" ry="38" fill="#A67E65" stroke="#3D322C" stroke-width="3.4"/>
+      <ellipse cx="0" cy="18" rx="20" ry="22" fill="#F5E5CE"/>
+      <circle cx="-12" cy="-4" r="11" fill="#FFFDF8" stroke="#3D322C" stroke-width="2.8"/>
+      <circle cx="12" cy="-4" r="11" fill="#FFFDF8" stroke="#3D322C" stroke-width="2.8"/>
+      <circle cx="-12" cy="-4" r="4" fill="#3D322C"/>
+      <circle cx="12" cy="-4" r="4" fill="#3D322C"/>
+      <polygon points="-5,6 5,6 0,14" fill="#F2CA5E" stroke="#3D322C" stroke-width="2.4" stroke-linejoin="round"/>
+      <polygon points="-24,-22 -14,-34 -6,-20" fill="#A67E65" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+      <polygon points="24,-22 14,-34 6,-20" fill="#A67E65" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+    </g><g transform="translate(845,425) scale(0.92)" opacity="0.72">
+      <circle cx="0" cy="12" r="22" fill="#FCE588" opacity="0.2"/>
+      <ellipse cx="-16" cy="-12" rx="18" ry="11" fill="#E3F2FA" stroke="#3D322C" stroke-width="2.6" transform="rotate(-24 -16 -12)"/>
+      <ellipse cx="16" cy="-12" rx="18" ry="11" fill="#E3F2FA" stroke="#3D322C" stroke-width="2.6" transform="rotate(24 16 -12)"/>
+      <ellipse cx="0" cy="6" rx="14" ry="22" fill="#F6D565" stroke="#3D322C" stroke-width="3"/>
+      <circle cx="0" cy="-14" r="11" fill="#6E5A50" stroke="#3D322C" stroke-width="2.8"/>
+      <circle cx="-4" cy="-15" r="2.2" fill="#FFFDF8"/>
+      <circle cx="4" cy="-15" r="2.2" fill="#FFFDF8"/>
+    </g><g transform="translate(1055,535) scale(0.92)" opacity="0.72">
+    <path d="M0,42 L0,8" stroke="#6E9E76" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="-14" cy="24" rx="14" ry="7" fill="#79AD83" stroke="#3D322C" stroke-width="2.4" transform="rotate(-22 -14 24)"/>
+    <circle cx="0" cy="-20" r="15" fill="#EDE4FA" stroke="#3D322C" stroke-width="2.8"/>
+    <circle cx="18" cy="-4" r="15" fill="#EDE4FA" stroke="#3D322C" stroke-width="2.8"/>
+    <circle cx="-18" cy="-4" r="15" fill="#EDE4FA" stroke="#3D322C" stroke-width="2.8"/>
+    <circle cx="0" cy="8" r="15" fill="#EDE4FA" stroke="#3D322C" stroke-width="2.8"/>
+    <circle cx="0" cy="-4" r="13" fill="#F6D565" stroke="#3D322C" stroke-width="2.8"/>
+  </g>
+
+      <!-- Child's Warm Paper Lantern Hanging in Foreground -->
+      <g transform="translate(175,455)">
+        <line x1="-18" y1="-120" x2="48" y2="-80" stroke="#A46B43" stroke-width="8" stroke-linecap="round"/>
+        <line x1="48" y1="-80" x2="48" y2="-44" stroke="#3D322C" stroke-width="3"/>
+        <g transform="translate(48,8) scale(1.05)">
+    <circle cx="0" cy="4" r="56" fill="#FFF3BD" opacity="0.32"/>
+    <path d="M-16,-44 Q0,-64 16,-44" fill="none" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+    <rect x="-20" y="-44" width="40" height="10" rx="5" fill="#D98C45" stroke="#3D322C" stroke-width="3"/>
+    <ellipse cx="0" cy="4" rx="34" ry="42" fill="#F4CE6A" stroke="#3D322C" stroke-width="3.6"/>
+    <path d="M-14,-36 Q-24,4 -14,44 M14,-36 Q24,4 14,44" fill="none" stroke="#3D322C" stroke-width="2.2" opacity="0.55"/>
+    <rect x="-18" y="42" width="36" height="10" rx="5" fill="#D98C45" stroke="#3D322C" stroke-width="3"/>
+    <path d="M0,52 L0,68 M-6,62 L0,70 L6,62" fill="none" stroke="#D98C45" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+      </g>
+
+      <!-- Warm Story Plaque -->
+      <g transform="translate(32,34)">
+        <rect x="0" y="0" width="335" height="82" rx="20" fill="#FFFDF6" fill-opacity="0.92" stroke="#3D322C" stroke-width="3.2"/>
+        <text x="22" y="36" font-family="'Fredoka','Nunito',sans-serif" font-size="21" font-weight="700" fill="#3D322C">Gülümseyen Baykuş</text>
+        <text x="22" y="63" font-family="'Nunito',sans-serif" font-size="16" font-weight="700" fill="#6A5B50">Fener: Bal Sarısı · 2/4 Dost</text>
+      </g>
+    </g>
+  </svg>

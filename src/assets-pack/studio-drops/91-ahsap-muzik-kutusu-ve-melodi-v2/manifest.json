@@ -1,0 +1,23 @@
+{
+  "packageCode": "91",
+  "title": "Ahşap Müzik Kutusu & Kurmalı Melodi Atölyesi UI Seti v2",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperGrain": true,
+    "calmTech": true
+  },
+  "entryModule": "wooden-music-box-studio-v2.js",
+  "svgCount": 10,
+  "files": [
+    "svg/scene-cozy_musicbox_bench.svg",
+    "svg/scene-starlight_lullaby_shelf.svg",
+    "svg/figurine-dancing_fox.svg",
+    "svg/figurine-star_bunny.svg",
+    "svg/figurine-floating_whale.svg",
+    "svg/figurine-paper_bird.svg",
+    "svg/finish-walnut.svg",
+    "svg/finish-cherry.svg",
+    "svg/finish-sky_pastel.svg",
+    "svg/finish-mint_cream.svg"
+  ]
+}

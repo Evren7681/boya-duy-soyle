@@ -1,0 +1,23 @@
+{
+  "packageCode": "93",
+  "title": "Minik Posta Pul Atölyesi & Mektup Zarfı Stüdyosu UI Seti v2",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperGrain": true,
+    "calmTech": true
+  },
+  "entryModule": "mini-post-stamp-letter-v2.js",
+  "svgCount": 10,
+  "files": [
+    "svg/scene-pastel_letter_desk.svg",
+    "svg/scene-sunny_mailbox_corner.svg",
+    "svg/stamp-post_butterfly.svg",
+    "svg/stamp-post_rainbow.svg",
+    "svg/stamp-post_sailboat.svg",
+    "svg/stamp-post_sunflower.svg",
+    "svg/seal-seal_berry.svg",
+    "svg/seal-seal_gold.svg",
+    "svg/seal-seal_sage.svg",
+    "svg/seal-seal_sky.svg"
+  ]
+}

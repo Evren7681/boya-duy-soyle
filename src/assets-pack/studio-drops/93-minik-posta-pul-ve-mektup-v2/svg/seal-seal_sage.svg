@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="Orman Yeşili">
+    <defs><filter id="p93_sl_seal_sage_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p93_sl_seal_sage_paper)">
+      <rect x="14" y="14" width="192" height="192" rx="34" fill="#FAF4E8" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="110" cy="110" r="60" fill="#79AD83" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="110" cy="110" r="44" fill="none" stroke="#FAF4E8" stroke-width="3.2" opacity="0.8"/>
+      <path d="M110,136 C82,116 78,92 94,82 C102,77 108,82 110,90 C112,82 118,77 126,82 C142,92 138,116 110,136 Z" fill="#FAF4E8" stroke="#3D322C" stroke-width="2.6"/>
+    </g>
+  </svg>

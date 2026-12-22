@@ -1,0 +1,23 @@
+{
+  "packageCode": "92",
+  "title": "Gökkuşağı Rüzgâr Değirmeni & Fırıldak Tepesi UI Seti v2",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperGrain": true,
+    "calmTech": true
+  },
+  "entryModule": "rainbow-windmill-pinwheel-v2.js",
+  "svgCount": 10,
+  "files": [
+    "svg/scene-breezy_pinwheel_hill.svg",
+    "svg/scene-golden_breeze_meadow.svg",
+    "svg/pinwheel-rainbow.svg",
+    "svg/pinwheel-sunset.svg",
+    "svg/pinwheel-meadow.svg",
+    "svg/pinwheel-sky_cloud.svg",
+    "svg/center-sun.svg",
+    "svg/center-daisy.svg",
+    "svg/center-star.svg",
+    "svg/center-heart.svg"
+  ]
+}

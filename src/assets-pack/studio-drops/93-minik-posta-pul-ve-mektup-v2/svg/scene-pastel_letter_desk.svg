@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Minik Posta Pul Atölyesi Sahnesi">
+    <defs>
+      <filter id="p93_stage_pastel_letter_desk_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>
+      <linearGradient id="p93_desk" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F6ECDC"/>
+        <stop offset="100%" stop-color="#E7D4BA"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p93_stage_pastel_letter_desk_paper)">
+      <rect width="960" height="540" fill="url(#p93_desk)"/>
+
+      <!-- Warm Stationery Desk Accent Mat -->
+      <rect x="44" y="40" width="872" height="460" rx="34" fill="#FAF5EB" stroke="#3D322C" stroke-width="3.6"/>
+
+      <!-- Large Tactile Envelope Centerpiece -->
+      <g transform="translate(480, 276)">
+        <rect x="-320" y="-178" width="640" height="356" rx="26" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.2"/>
+        <!-- Airmail Trim Bar -->
+        <rect x="-302" y="-160" width="604" height="10" rx="5" fill="#7BAED0" opacity="0.55"/>
+        <rect x="-302" y="150" width="604" height="10" rx="5" fill="#D96B52" opacity="0.55"/>
+
+        <!-- Envelope Top Flap Lines -->
+        <path d="M-312,-168 L0,18 L312,-168" fill="none" stroke="#3D322C" stroke-width="3" opacity="0.32"/>
+
+        <!-- Postage Stamp Top Right -->
+        <g transform="translate(232,-88) scale(1.02)">
+    <rect x="-42" y="-48" width="84" height="96" rx="8" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.2" stroke-dasharray="6 4"/>
+    <rect x="-34" y="-40" width="68" height="80" rx="5" fill="#E3F1FA" stroke="#3D322C" stroke-width="2.4"/>
+    <g>
+      <ellipse cx="-16" cy="-8" rx="16" ry="14" fill="#6FA6CE" stroke="#3D322C" stroke-width="2.8"/>
+      <ellipse cx="16" cy="-8" rx="16" ry="14" fill="#6FA6CE" stroke="#3D322C" stroke-width="2.8"/>
+      <ellipse cx="-13" cy="12" rx="12" ry="11" fill="#9AC5E2" stroke="#3D322C" stroke-width="2.6"/>
+      <ellipse cx="13" cy="12" rx="12" ry="11" fill="#9AC5E2" stroke="#3D322C" stroke-width="2.6"/>
+      <rect x="-4" y="-16" width="8" height="36" rx="4" fill="#3D322C"/>
+    </g>
+  </g>
+
+        <!-- Gentle Postmark Waves if Stamped -->
+        <g stroke="#8C623F" stroke-width="2.6" fill="none" opacity="0.72">
+          <circle cx="144" cy="-90" r="28"/>
+          <text x="144" y="-85" text-anchor="middle" font-size="11" font-weight="800" fill="#8C623F" stroke="none" font-family="ui-rounded, system-ui, sans-serif">MASAL POSTA</text>
+          <path d="M174,-104 Q194,-112 214,-104"/>
+          <path d="M174,-90 Q194,-98 214,-90"/>
+          <path d="M174,-76 Q194,-84 214,-76"/>
+        </g>
+
+        <!-- Address & Warm Message Lines -->
+        <text x="-272" y="-76" font-size="18" font-weight="700" fill="#8C6D53" font-family="ui-rounded, system-ui, sans-serif">Kime:</text>
+        <text x="-272" y="-36" font-size="30" font-weight="900" fill="#3D322C" font-family="ui-rounded, system-ui, sans-serif">Canım Annem</text>
+        <line x1="-272" y1="-20" x2="72" y2="-20" stroke="#DFD3C3" stroke-width="3"/>
+
+        <text x="-272" y="44" font-size="20" font-weight="700" fill="#5D4E44" font-family="ui-rounded, system-ui, sans-serif">Seni kocaman seviyorum, iyi ki varsın!</text>
+        <line x1="-272" y1="62" x2="260" y2="62" stroke="#DFD3C3" stroke-width="2.5"/>
+
+        <text x="-272" y="114" font-size="18" font-weight="800" fill="#8C623F" font-family="ui-rounded, system-ui, sans-serif">Sevgilerle, Defne</text>
+
+        <!-- Center Wax Seal -->
+        <g transform="translate(220, 102)">
+          <circle cx="0" cy="0" r="34" fill="#D96B52" stroke="#3D322C" stroke-width="3.6"/>
+          <circle cx="0" cy="0" r="24" fill="none" stroke="#FAF4E8" stroke-width="2.4" opacity="0.85"/>
+          <path d="M0,14 C-14,4 -16,-8 -8,-13 C-4,-15 -1,-12 0,-8 C1,-12 4,-15 8,-13 C16,-8 14,4 0,14 Z" fill="#FAF4E8"/>
+        </g>
+      </g>
+    </g>
+  </svg>

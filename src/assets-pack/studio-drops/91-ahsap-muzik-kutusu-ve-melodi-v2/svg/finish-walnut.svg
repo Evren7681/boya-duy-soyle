@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="Sıcak Ceviz">
+    <defs><filter id="p91_fin_walnut_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p91_fin_walnut_paper)">
+      <rect x="14" y="14" width="192" height="192" rx="34" fill="#FAF4E8" stroke="#3D322C" stroke-width="4"/>
+      <rect x="46" y="78" width="128" height="84" rx="18" fill="#B67D52" stroke="#3D322C" stroke-width="4"/>
+      <rect x="58" y="92" width="104" height="56" rx="10" fill="none" stroke="#E5B44B" stroke-width="3.5"/>
+      <circle cx="110" cy="120" r="14" fill="#E5B44B" stroke="#3D322C" stroke-width="3"/>
+      <path d="M174,116 L194,116 M194,104 C202,104 202,128 194,128" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </svg>

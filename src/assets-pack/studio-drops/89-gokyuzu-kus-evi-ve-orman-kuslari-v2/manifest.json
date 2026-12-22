@@ -1,0 +1,23 @@
+{
+  "packageCode": "89",
+  "title": "Gökyüzü Kuş Evi & Orman Kuşları UI Seti v2",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperGrain": true,
+    "calmTech": true
+  },
+  "entryModule": "sky-birdhouse-forest-birds-v2.js",
+  "svgCount": 10,
+  "files": [
+    "svg/scene-pine_branch_sanctuary.svg",
+    "svg/scene-morning_bird_choir.svg",
+    "svg/bird-robin.svg",
+    "svg/bird-blue_tit.svg",
+    "svg/bird-goldfinch.svg",
+    "svg/bird-little_owl.svg",
+    "svg/decor-star_crest.svg",
+    "svg/decor-flower_wreath.svg",
+    "svg/decor-heart_window.svg",
+    "svg/decor-rainbow_perch.svg"
+  ]
+}

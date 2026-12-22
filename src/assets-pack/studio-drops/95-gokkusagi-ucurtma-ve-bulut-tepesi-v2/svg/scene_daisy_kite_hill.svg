@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Gökkuşağı Uçurtma Tepesi Sahnesi">
+    <defs>
+      <filter id="p95_stage_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>
+      <linearGradient id="p95_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#9BCBE8"/>
+        <stop offset="68%" stop-color="#E7F4FB"/>
+        <stop offset="100%" stop-color="#FFF7E6"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p95_stage_paper)">
+      <rect width="1280" height="720" fill="url(#p95_sky)"/>
+
+      <!-- Soft Rainbow Arc -->
+      <g fill="none" stroke-linecap="round" opacity="0.65">
+        <path d="M520,510 A360,360 0 0,1 1240,510" stroke="#E07A5F" stroke-width="18"/>
+        <path d="M538,510 A342,342 0 0,1 1222,510" stroke="#F2CA5E" stroke-width="18"/>
+        <path d="M556,510 A324,324 0 0,1 1204,510" stroke="#79AD83" stroke-width="18"/>
+        <path d="M574,510 A306,306 0 0,1 1186,510" stroke="#6FA6CE" stroke-width="16"/>
+      </g>
+
+      <!-- Warm Sun & Fluffy Clouds -->
+      <circle cx="148" cy="118" r="54" fill="#F6CF65" stroke="#3D322C" stroke-width="3.6"/>
+      <g fill="#FFFDF8" stroke="#3D322C" stroke-width="3.2">
+        <path d="M250,185 C250,158 292,148 314,168 C332,144 380,152 384,182 C406,186 406,216 378,218 L266,218 C242,218 238,194 250,185 Z"/>
+        <path d="M895,198 C895,172 934,162 956,180 C974,158 1020,166 1024,194 C1044,198 1044,228 1018,230 L910,230 C888,230 884,206 895,198 Z"/>
+      </g>
+
+      <!-- Gentle Breeze Swirls -->
+      <path d="M360,315 Q430,295 470,320" fill="none" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+      <path d="M920,300 Q1000,275 1065,295" fill="none" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+
+      <!-- Daisy Meadow Hills -->
+      <path d="M0,520 Q340,420 710,515 T1280,490 L1280,720 L0,720 Z" fill="#9BC48D" stroke="#3D322C" stroke-width="3.8"/>
+      <path d="M0,580 Q440,510 880,585 T1280,565 L1280,720 L0,720 Z" fill="#7FB176" stroke="#3D322C" stroke-width="3.8"/>
+
+      <!-- Daisies -->
+      <g>
+        <circle cx="150" cy="618" r="10" fill="#FFFDF8" stroke="#3D322C" stroke-width="2.2"/><circle cx="150" cy="618" r="4" fill="#F2CA5E"/>
+        <circle cx="485" cy="634" r="10" fill="#FFFDF8" stroke="#3D322C" stroke-width="2.2"/><circle cx="485" cy="634" r="4" fill="#F2CA5E"/>
+        <circle cx="1015" cy="620" r="10" fill="#FFFDF8" stroke="#3D322C" stroke-width="2.2"/><circle cx="1015" cy="620" r="4" fill="#F2CA5E"/>
+        <circle cx="1145" cy="648" r="10" fill="#FFFDF8" stroke="#3D322C" stroke-width="2.2"/><circle cx="1145" cy="648" r="4" fill="#F2CA5E"/>
+      </g>
+
+      <!-- Kite String from Bobo's Wooden Spool to Kite -->
+      <path d="M292,512 Q443.5,428.5 675,247" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-dasharray="8 6"/>
+
+      <!-- Kite Tail Line & Ribbons -->
+      <path d="M675,281 Q590,330 525,375" fill="none" stroke="#3D322C" stroke-width="3"/>
+      <g transform="translate(637,305) rotate(-8)">
+        <polygon points="-14,-8 0,0 -14,8" fill="#E07A5F" stroke="#3D322C" stroke-width="2.4" stroke-linejoin="round"/>
+        <polygon points="14,-8 0,0 14,8" fill="#E07A5F" stroke="#3D322C" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="0" cy="0" r="4" fill="#FFFDF8" stroke="#3D322C" stroke-width="2"/>
+      </g><g transform="translate(603,313) rotate(-8)">
+        <polygon points="-14,-8 0,0 -14,8" fill="#F2CA5E" stroke="#3D322C" stroke-width="2.4" stroke-linejoin="round"/>
+        <polygon points="14,-8 0,0 14,8" fill="#F2CA5E" stroke="#3D322C" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="0" cy="0" r="4" fill="#FFFDF8" stroke="#3D322C" stroke-width="2"/>
+      </g><g transform="translate(569,353) rotate(-8)">
+        <polygon points="-14,-8 0,0 -14,8" fill="#79AD83" stroke="#3D322C" stroke-width="2.4" stroke-linejoin="round"/>
+        <polygon points="14,-8 0,0 14,8" fill="#79AD83" stroke="#3D322C" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="0" cy="0" r="4" fill="#FFFDF8" stroke="#3D322C" stroke-width="2"/>
+      </g>
+
+      <!-- Active Kite -->
+      <g transform="translate(675,235) scale(1)">
+    <polygon points="0,-60 48,-6 0,62 -48,-6" fill="#E5B44B" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round"/>
+    <polygon points="0,-60 48,-6 0,-6" fill="#E07A5F" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="0,62 -48,-6 0,-6" fill="#6FA6CE" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+    <line x1="0" y1="-60" x2="0" y2="62" stroke="#3D322C" stroke-width="3.2"/>
+    <line x1="-48" y1="-6" x2="48" y2="-6" stroke="#3D322C" stroke-width="3.2"/>
+  </g>
+
+      <!-- Bobo Holding Wooden Spool -->
+      <g transform="translate(245,545)">
+        <ellipse cx="0" cy="42" rx="44" ry="40" fill="#D38C5A" stroke="#3D322C" stroke-width="3.6"/>
+        <ellipse cx="0" cy="48" rx="26" ry="24" fill="#F8E7CF"/>
+        <circle cx="-28" cy="-24" r="13" fill="#D38C5A" stroke="#3D322C" stroke-width="3.4"/>
+        <circle cx="28" cy="-24" r="13" fill="#D38C5A" stroke="#3D322C" stroke-width="3.4"/>
+        <circle cx="0" cy="-4" r="34" fill="#D38C5A" stroke="#3D322C" stroke-width="3.6"/>
+        <circle cx="-11" cy="-9" r="3.4" fill="#3D322C"/>
+        <circle cx="11" cy="-9" r="3.4" fill="#3D322C"/>
+        <path d="M-6,8 Q0,14 6,8" fill="none" stroke="#3D322C" stroke-width="2.6" stroke-linecap="round"/>
+        <rect x="34" y="-44" width="22" height="34" rx="6" fill="#C98A5B" stroke="#3D322C" stroke-width="3"/>
+      </g>
+
+      <!-- Altitude Tag on Wooden Signpost -->
+      <g transform="translate(970,510)">
+        <rect x="74" y="64" width="16" height="86" rx="6" fill="#B67D52" stroke="#3D322C" stroke-width="3"/>
+        <rect x="0" y="0" width="195" height="72" rx="16" fill="#FFFDF6" stroke="#3D322C" stroke-width="3.4"/>
+        <text x="98" y="30" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="18" font-weight="700" fill="#3D322C">Pamuk Bulutlar</text>
+        <text x="98" y="54" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="15" font-weight="700" fill="#6A5B50">3 Kurdele · İrtifa 2/3</text>
+      </g>
+    </g>
+  </svg>

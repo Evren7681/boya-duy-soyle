@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Elmas Uçurtma">
+    <defs><filter id="p95_k_diamond_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p95_k_diamond_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="#EBF5FC" stroke="#3D322C" stroke-width="3.6"/>
+      <g transform="translate(110,108) scale(1.08)">
+    <polygon points="0,-60 48,-6 0,62 -48,-6" fill="#E5B44B" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round"/>
+    <polygon points="0,-60 48,-6 0,-6" fill="#E07A5F" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="0,62 -48,-6 0,-6" fill="#6FA6CE" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+    <line x1="0" y1="-60" x2="0" y2="62" stroke="#3D322C" stroke-width="3.2"/>
+    <line x1="-48" y1="-6" x2="48" y2="-6" stroke="#3D322C" stroke-width="3.2"/>
+  </g>
+    </g>
+  </svg>

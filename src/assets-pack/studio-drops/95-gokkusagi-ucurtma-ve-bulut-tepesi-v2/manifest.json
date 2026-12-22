@@ -1,0 +1,64 @@
+{
+  "packageNumber": 95,
+  "id": "95-gokkusagi-ucurtma-ve-bulut-tepesi-v2",
+  "title": "Gökkuşağı Uçurtma Atölyesi & Bulut Tepesi UI Seti v2",
+  "room": "Oda 45 · Uçurtma Tepesi",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperFilter": true,
+    "zeroFear": true
+  },
+  "totalSvgCount": 10,
+  "files": [
+    {
+      "filename": "scene_daisy_kite_hill.svg",
+      "category": "scene",
+      "label": "Papatyalı Uçurtma Tepesi"
+    },
+    {
+      "filename": "scene_cotton_cloud_ridge.svg",
+      "category": "scene",
+      "label": "Pamuk Bulutlu Gökkuşağı Tepesi"
+    },
+    {
+      "filename": "kite_diamond.svg",
+      "category": "kite_shape",
+      "label": "Elmas Uçurtma"
+    },
+    {
+      "filename": "kite_butterfly.svg",
+      "category": "kite_shape",
+      "label": "Kelebek Uçurtma"
+    },
+    {
+      "filename": "kite_fish.svg",
+      "category": "kite_shape",
+      "label": "Balık Uçurtma"
+    },
+    {
+      "filename": "kite_star.svg",
+      "category": "kite_shape",
+      "label": "Yıldız Uçurtma"
+    },
+    {
+      "filename": "ribbon_ribbon_coral.svg",
+      "category": "ribbon",
+      "label": "Mercan Kurdele"
+    },
+    {
+      "filename": "ribbon_ribbon_gold.svg",
+      "category": "ribbon",
+      "label": "Güneş Kurdele"
+    },
+    {
+      "filename": "ribbon_ribbon_mint.svg",
+      "category": "ribbon",
+      "label": "Nane Kurdele"
+    },
+    {
+      "filename": "ribbon_ribbon_sky.svg",
+      "category": "ribbon",
+      "label": "Gökyüzü Kurdele"
+    }
+  ]
+}

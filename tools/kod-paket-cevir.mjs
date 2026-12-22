@@ -24,7 +24,7 @@ export function paketler(){return fs.readdirSync(SRC,{withFileTypes:true}).filte
 // Denetimden geçmeyen ve uygulamanın zaten kendisi yaptığı işlevler okunmadan önce metinden çıkarılır (paket kodu çalıştırılmaz):
 // 46 playMelodySequence (zamanlayıcıyla nota dizisi; uygulama tone() ile çalar), 56 speakBilingualText / stopStorySpeech (tarayıcı konuşmasına
 // doğrudan erişir; uygulama say() / sayTr() ve aile kayıtlarını kullanır). İşlev gövdesi süslü ayraç sayılarak silinir, nesnedeki adı da kaldırılır.
-const CIKAR={'46':['playMelodySequence'],'56':['speakBilingualText','stopStorySpeech'],'69':['speakWorldGreeting'],'82':['speakRescueLine'],'85':['speakHarborLine'],'86':['speakBeeFact'],'87':['speakCinemaFrame']};
+const CIKAR={'46':['playMelodySequence'],'56':['speakBilingualText','stopStorySpeech'],'69':['speakWorldGreeting'],'82':['speakRescueLine'],'85':['speakHarborLine'],'86':['speakBeeFact'],'87':['speakCinemaFrame'],'88':['speakMarketDialogue'],'89':['speakBirdFact'],'90':['speakMuseumGuide'],'91':['speakMusicBoxLine'],'92':['speakWindmillFact'],'93':['speakPostLetterLine'],'94':['speakClockTimeLine'],'95':['speakKiteSkyLine'],'96':['speakLanternFriendLine']};
 function cikarIslev(s,ad,n){const i=s.indexOf(`export function ${n}(`);if(i<0)throw new Error(`${ad}: çıkarılacak işlev yok: ${n}`);
   let j=s.indexOf('{',s.indexOf(')',i)),d=0;for(;j<s.length;j++){if(s[j]==='{')d++;else if(s[j]==='}'){d--;if(!d)break}}
   s=s.slice(0,i)+`/* ${n}: dönüştürmede çıkarıldı (tools/kod-paket-cevir.mjs CIKAR) */`+s.slice(j+1);

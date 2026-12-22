@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="Saka Kuşu">
+    <defs><filter id="p89_bird_goldfinch_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p89_bird_goldfinch_paper)">
+      <rect x="14" y="14" width="192" height="192" rx="34" fill="#FAF5EB" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="110" cy="112" r="68" fill="#EAF3E8"/>
+      <g transform="translate(108,114) scale(1.55)">
+    <!-- Tail -->
+    <polygon points="-24,8 -44,-2 -40,14 -22,16" fill="#C59A6B" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Body -->
+    <ellipse cx="0" cy="8" rx="28" ry="22" fill="#C59A6B" stroke="#3D322C" stroke-width="3.2"/>
+    <!-- Warm Belly -->
+    <path d="M-4,-6 C16,-6 28,6 22,22 C8,28 -10,24 -12,12 C-14,0 -10,-6 -4,-6 Z" fill="#F2C94C"/>
+    <!-- Head -->
+    <circle cx="14" cy="-12" r="16" fill="#C59A6B" stroke="#3D322C" stroke-width="3.2"/>
+    <circle cx="22" cy="-12" r="7" fill="#E06D58"/>
+    <circle cx="19" cy="-14" r="3.2" fill="#3D322C"/>
+    <circle cx="20.2" cy="-15.2" r="1" fill="#FFFFFF"/>
+    <polygon points="28,-13 40,-9 28,-4" fill="#E8A94B" stroke="#3D322C" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Wing -->
+    <path d="M-16,4 C-2,-4 10,4 6,16 C-6,20 -18,16 -16,4 Z" fill="#F2C94C" stroke="#3D322C" stroke-width="2.8"/>
+    <!-- Tiny Feet -->
+    <line x1="-2" y1="28" x2="-4" y2="38" stroke="#3D322C" stroke-width="2.8" stroke-linecap="round"/>
+    <line x1="10" y1="28" x2="12" y2="38" stroke="#3D322C" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+    </g>
+  </svg>

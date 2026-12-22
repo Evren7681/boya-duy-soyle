@@ -1,0 +1,64 @@
+{
+  "packageNumber": 94,
+  "id": "94-minik-saatci-ve-gunun-saatleri-v2",
+  "title": "Minik Saatçi & Günün Neşeli Saatleri UI Seti v2",
+  "room": "Oda 44 · Minik Saatçi",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperFilter": true,
+    "zeroFear": true
+  },
+  "totalSvgCount": 10,
+  "files": [
+    {
+      "filename": "scene_warm_clockmaker_wall.svg",
+      "category": "scene",
+      "label": "Sıcak Ahşap Saatçi Duvarı"
+    },
+    {
+      "filename": "scene_storybook_cuckoo_nook.svg",
+      "category": "scene",
+      "label": "Masal Evinin Guguklu Köşesi"
+    },
+    {
+      "filename": "time_morning.svg",
+      "category": "time_card",
+      "label": "08:00 Sabah · Kahvaltı"
+    },
+    {
+      "filename": "time_noon.svg",
+      "category": "time_card",
+      "label": "12:00 Öğle · Oyun"
+    },
+    {
+      "filename": "time_afternoon.svg",
+      "category": "time_card",
+      "label": "16:00 İkindi · Masal"
+    },
+    {
+      "filename": "time_evening.svg",
+      "category": "time_card",
+      "label": "20:00 Akşam · Uyku"
+    },
+    {
+      "filename": "frame_oak_cuckoo.svg",
+      "category": "clock_frame",
+      "label": "Sıcak Meşe"
+    },
+    {
+      "filename": "frame_honey_pine.svg",
+      "category": "clock_frame",
+      "label": "Bal Çamı"
+    },
+    {
+      "filename": "frame_sky_chalet.svg",
+      "category": "clock_frame",
+      "label": "Gökyüzü Dağ Evi"
+    },
+    {
+      "filename": "frame_sage_cottage.svg",
+      "category": "clock_frame",
+      "label": "Adaçayı Kulübesi"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="Büyük Küratör">
+    <defs><filter id="p90_mile_badge_grand_curator_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p90_mile_badge_grand_curator_paper)">
+      <rect x="14" y="14" width="192" height="192" rx="34" fill="#FAF4E8" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="110" cy="108" r="68" fill="#D97B59" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="110" cy="108" r="54" fill="#FAF4E8" stroke="#3D322C" stroke-width="3" stroke-dasharray="6 5"/>
+      <path d="M110,66 L118,84 L138,87 L123,100 L127,120 L110,110 L93,120 L97,100 L82,87 L102,84 Z" fill="#D97B59" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+      <text x="110" y="144" text-anchor="middle" font-size="18" font-weight="800" fill="#3D322C" font-family="ui-rounded, system-ui, sans-serif">Büyük Küratör</text>
+    </g>
+  </svg>

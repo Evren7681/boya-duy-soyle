@@ -1,0 +1,64 @@
+{
+  "packageNumber": 96,
+  "id": "96-minik-fener-ve-gece-yuruyusu-v2",
+  "title": "Minik Fener & Yıldızlı Gece Yürüyüşü UI Seti v2",
+  "room": "Oda 46 · Gece Feneri",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperFilter": true,
+    "zeroFear": true
+  },
+  "totalSvgCount": 10,
+  "files": [
+    {
+      "filename": "scene_twilight_pine_trail.svg",
+      "category": "scene",
+      "label": "Sıcak Alacakaranlık Çam Patikası"
+    },
+    {
+      "filename": "scene_moonlight_meadow_path.svg",
+      "category": "scene",
+      "label": "Ay Işıklı Huzurlu Gece Yolu"
+    },
+    {
+      "filename": "friend_sleeping_hedgehog.svg",
+      "category": "night_friend",
+      "label": "Uyuyan Kirpi"
+    },
+    {
+      "filename": "friend_smiling_owl.svg",
+      "category": "night_friend",
+      "label": "Gülümseyen Baykuş"
+    },
+    {
+      "filename": "friend_glowing_firefly.svg",
+      "category": "night_friend",
+      "label": "Işıltılı Ateşböceği"
+    },
+    {
+      "filename": "friend_moonflower.svg",
+      "category": "night_friend",
+      "label": "Ay Çiçeği"
+    },
+    {
+      "filename": "lantern_honey_gold.svg",
+      "category": "paper_lantern",
+      "label": "Bal Sarısı"
+    },
+    {
+      "filename": "lantern_peach_blush.svg",
+      "category": "paper_lantern",
+      "label": "Şeftali Işığı"
+    },
+    {
+      "filename": "lantern_lavender_mist.svg",
+      "category": "paper_lantern",
+      "label": "Lavanta"
+    },
+    {
+      "filename": "lantern_sea_mint.svg",
+      "category": "paper_lantern",
+      "label": "Deniz Nanesi"
+    }
+  ]
+}

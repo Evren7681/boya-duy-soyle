@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="Kırmızı Elma">
+    <defs><filter id="p88_prod_red_apple_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p88_prod_red_apple_paper)">
+      <rect x="14" y="14" width="192" height="192" rx="34" fill="#FAF4E8" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="110" cy="112" r="68" fill="#F2E7D3"/>
+      <g transform="translate(110,114) scale(1.85)">
+      <path d="M-22,-4 C-26,-24 -6,-30 0,-18 C6,-30 26,-24 22,-4 C20,18 8,26 0,22 C-8,26 -20,18 -22,-4 Z" fill="#D96B52" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M0,-18 C2,-29 8,-33 12,-33" fill="none" stroke="#6E4C36" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M2,-25 C12,-34 22,-30 18,-20 C12,-18 5,-20 2,-25 Z" fill="#76AC82" stroke="#3D322C" stroke-width="2.6"/>
+      <ellipse cx="-8" cy="-8" rx="4.5" ry="7.5" fill="#F8D9CC" opacity="0.55" transform="rotate(-18 -8 -8)"/>
+      <circle cx="-6" cy="2" r="2.2" fill="#3D322C"/>
+      <circle cx="6" cy="2" r="2.2" fill="#3D322C"/>
+      <path d="M-4,8 Q0,13 4,8" fill="none" stroke="#3D322C" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    </g>
+  </svg>

@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Gökyüzü Kuş Evi Sahnesi">
+    <defs>
+      <filter id="p89_stage_morning_bird_choir_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>
+      <linearGradient id="p89_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#DDF0F8"/>
+        <stop offset="65%" stop-color="#F4F9F0"/>
+        <stop offset="100%" stop-color="#E7F1DC"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p89_stage_morning_bird_choir_paper)">
+      <rect width="960" height="540" fill="url(#p89_sky)"/>
+      <!-- Soft Morning Clouds & Sun -->
+      <circle cx="132" cy="96" r="46" fill="#F9DE8A" stroke="#3D322C" stroke-width="3.2"/>
+      <g fill="#FFFFFF" stroke="#3D322C" stroke-width="2.6" opacity="0.92">
+        <path d="M640,98 C640,78 668,74 680,86 C692,68 726,72 732,90 C752,92 756,118 734,120 L646,120 C630,120 628,100 640,98 Z"/>
+        <path d="M268,78 C268,62 290,58 300,68 C312,54 338,58 342,74 C358,76 360,96 342,98 L272,98 C258,98 258,80 268,78 Z"/>
+      </g>
+
+      <!-- Distant Soft Forest Pines -->
+      <path d="M0,432 Q220,374 470,414 T960,398 L960,540 L0,540 Z" fill="#BCD6AC" stroke="#3D322C" stroke-width="3.2"/>
+      <polygon points="84,424 134,296 184,424" fill="#8BB284" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+      <polygon points="790,418 848,284 906,418" fill="#8BB284" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+
+      <!-- Sturdy Pine Branch Across Upper Stage -->
+      <path d="M-10,126 C180,152 380,136 590,128 C740,122 860,152 970,132" fill="none" stroke="#8C623F" stroke-width="26" stroke-linecap="round"/>
+      <path d="M-10,126 C180,152 380,136 590,128 C740,122 860,152 970,132" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+      <!-- Pine Needles -->
+      <g fill="#73A378" stroke="#3D322C" stroke-width="2.6">
+        <ellipse cx="96" cy="116" rx="34" ry="14" transform="rotate(-14 96 116)"/>
+        <ellipse cx="294" cy="136" rx="36" ry="14" transform="rotate(10 294 136)"/>
+        <ellipse cx="670" cy="118" rx="38" ry="14" transform="rotate(-10 670 118)"/>
+        <ellipse cx="860" cy="128" rx="34" ry="14" transform="rotate(14 860 128)"/>
+      </g>
+
+      <!-- Rope Holding Birdhouse -->
+      <line x1="480" y1="126" x2="480" y2="176" stroke="#C59A5B" stroke-width="7" stroke-linecap="round"/>
+      <line x1="480" y1="126" x2="480" y2="176" stroke="#3D322C" stroke-width="2.8" stroke-linecap="round"/>
+
+      <!-- Cozy Wooden Birdhouse -->
+      <g>
+        <polygon points="402,226 480,156 558,226 558,382 402,382" fill="#EED7B4" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+        <!-- Roof -->
+        <path d="M366,232 L480,138 L594,232 L572,248 L480,172 L388,248 Z" fill="#6FA6CE" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+        <!-- Doorway Circle -->
+        <circle cx="480" cy="264" r="32" fill="#4C3B31" stroke="#3D322C" stroke-width="4"/>
+        <circle cx="480" cy="264" r="24" fill="#3B2D25"/>
+        <!-- Decorative Crest -->
+        <g>
+      <circle cx="446" cy="252" r="10" fill="#FAF5EA" stroke="#3D322C" stroke-width="2.2"/>
+      <circle cx="514" cy="252" r="10" fill="#FAF5EA" stroke="#3D322C" stroke-width="2.2"/>
+      <circle cx="480" cy="218" r="10" fill="#FAF5EA" stroke="#3D322C" stroke-width="2.2"/>
+      <circle cx="446" cy="252" r="4.5" fill="#F2CA5E"/>
+      <circle cx="514" cy="252" r="4.5" fill="#F2CA5E"/>
+      <circle cx="480" cy="218" r="4.5" fill="#F2CA5E"/>
+    </g>
+        <!-- Wooden Perch Stick -->
+        <rect x="444" y="306" width="72" height="12" rx="6" fill="#B57E4E" stroke="#3D322C" stroke-width="3"/>
+        <!-- Seed & Water Tray at Base -->
+        <rect x="378" y="378" width="204" height="22" rx="10" fill="#C48F5C" stroke="#3D322C" stroke-width="3.6"/>
+        <g>
+          <path d="M398,378 Q432,354 468,378 Z" fill="#F2CA5E" stroke="#3D322C" stroke-width="2.6"/>
+          <circle cx="420" cy="368" r="3" fill="#8C623F"/>
+          <circle cx="436" cy="364" r="3" fill="#8C623F"/>
+          <circle cx="448" cy="371" r="3" fill="#8C623F"/>
+          <ellipse cx="526" cy="375" rx="30" ry="8" fill="#8CC5E3" stroke="#3D322C" stroke-width="2.6"/>
+        </g>
+      </g>
+
+      <!-- Active Perched Forest Bird -->
+      <g transform="translate(536,286) scale(1.15)">
+    <!-- Tail -->
+    <polygon points="-24,8 -44,-2 -40,14 -22,16" fill="#C59A6B" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Body -->
+    <ellipse cx="0" cy="8" rx="28" ry="22" fill="#C59A6B" stroke="#3D322C" stroke-width="3.2"/>
+    <!-- Warm Belly -->
+    <path d="M-4,-6 C16,-6 28,6 22,22 C8,28 -10,24 -12,12 C-14,0 -10,-6 -4,-6 Z" fill="#F2C94C"/>
+    <!-- Head -->
+    <circle cx="14" cy="-12" r="16" fill="#C59A6B" stroke="#3D322C" stroke-width="3.2"/>
+    <circle cx="22" cy="-12" r="7" fill="#E06D58"/>
+    <circle cx="19" cy="-14" r="3.2" fill="#3D322C"/>
+    <circle cx="20.2" cy="-15.2" r="1" fill="#FFFFFF"/>
+    <polygon points="28,-13 40,-9 28,-4" fill="#E8A94B" stroke="#3D322C" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Wing -->
+    <path d="M-16,4 C-2,-4 10,4 6,16 C-6,20 -18,16 -16,4 Z" fill="#F2C94C" stroke="#3D322C" stroke-width="2.8"/>
+    <!-- Tiny Feet -->
+    <line x1="-2" y1="28" x2="-4" y2="38" stroke="#3D322C" stroke-width="2.8" stroke-linecap="round"/>
+    <line x1="10" y1="28" x2="12" y2="38" stroke="#3D322C" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+
+      <!-- Gentle Music Notes When Bird Sings -->
+      <g fill="#E27A53" stroke="#3D322C" stroke-width="2">
+        <circle cx="604" cy="232" r="6"/>
+        <line x1="610" y1="232" x2="610" y2="206" stroke="#3D322C" stroke-width="2.8"/>
+        <path d="M610,206 Q622,202 624,212" fill="none" stroke="#3D322C" stroke-width="2.8"/>
+        <circle cx="640" cy="196" r="5"/>
+        <line x1="645" y1="196" x2="645" y2="174" stroke="#3D322C" stroke-width="2.6"/>
+      </g>
+
+      <!-- Other Met Forest Birds on Branches -->
+      <g transform="translate(204,186) scale(0.85)">
+    <!-- Tail -->
+    <polygon points="-24,8 -44,-2 -40,14 -22,16" fill="#A67C5B" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Body -->
+    <ellipse cx="0" cy="8" rx="28" ry="22" fill="#A67C5B" stroke="#3D322C" stroke-width="3.2"/>
+    <!-- Warm Belly -->
+    <path d="M-4,-6 C16,-6 28,6 22,22 C8,28 -10,24 -12,12 C-14,0 -10,-6 -4,-6 Z" fill="#E27A53"/>
+    <!-- Head -->
+    <circle cx="14" cy="-12" r="16" fill="#A67C5B" stroke="#3D322C" stroke-width="3.2"/>
+    
+    <circle cx="19" cy="-14" r="3.2" fill="#3D322C"/>
+    <circle cx="20.2" cy="-15.2" r="1" fill="#FFFFFF"/>
+    <polygon points="28,-13 40,-9 28,-4" fill="#E8A94B" stroke="#3D322C" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Wing -->
+    <path d="M-16,4 C-2,-4 10,4 6,16 C-6,20 -18,16 -16,4 Z" fill="#A67C5B" stroke="#3D322C" stroke-width="2.8"/>
+    <!-- Tiny Feet -->
+    <line x1="-2" y1="28" x2="-4" y2="38" stroke="#3D322C" stroke-width="2.8" stroke-linecap="round"/>
+    <line x1="10" y1="28" x2="12" y2="38" stroke="#3D322C" stroke-width="2.8" stroke-linecap="round"/>
+  </g><g transform="translate(756,178) scale(0.85)">
+    <!-- Tail -->
+    <polygon points="-24,8 -44,-2 -40,14 -22,16" fill="#6BA4CE" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Body -->
+    <ellipse cx="0" cy="8" rx="28" ry="22" fill="#6BA4CE" stroke="#3D322C" stroke-width="3.2"/>
+    <!-- Warm Belly -->
+    <path d="M-4,-6 C16,-6 28,6 22,22 C8,28 -10,24 -12,12 C-14,0 -10,-6 -4,-6 Z" fill="#F4D573"/>
+    <!-- Head -->
+    <circle cx="14" cy="-12" r="16" fill="#6BA4CE" stroke="#3D322C" stroke-width="3.2"/>
+    
+    <circle cx="19" cy="-14" r="3.2" fill="#3D322C"/>
+    <circle cx="20.2" cy="-15.2" r="1" fill="#FFFFFF"/>
+    <polygon points="28,-13 40,-9 28,-4" fill="#E8A94B" stroke="#3D322C" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Wing -->
+    <path d="M-16,4 C-2,-4 10,4 6,16 C-6,20 -18,16 -16,4 Z" fill="#6BA4CE" stroke="#3D322C" stroke-width="2.8"/>
+    <!-- Tiny Feet -->
+    <line x1="-2" y1="28" x2="-4" y2="38" stroke="#3D322C" stroke-width="2.8" stroke-linecap="round"/>
+    <line x1="10" y1="28" x2="12" y2="38" stroke="#3D322C" stroke-width="2.8" stroke-linecap="round"/>
+  </g><g transform="translate(824,248) scale(0.85)">
+      <ellipse cx="0" cy="6" rx="28" ry="30" fill="#9B7D63" stroke="#3D322C" stroke-width="3.2"/>
+      <ellipse cx="0" cy="14" rx="18" ry="18" fill="#EFE2CB" stroke="#3D322C" stroke-width="2.4"/>
+      <path d="M-20,-18 L-10,-28 L-4,-18 Z" fill="#9B7D63" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M20,-18 L10,-28 L4,-18 Z" fill="#9B7D63" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+      <circle cx="-10" cy="-4" r="9" fill="#FAF5EA" stroke="#3D322C" stroke-width="2.6"/>
+      <circle cx="10" cy="-4" r="9" fill="#FAF5EA" stroke="#3D322C" stroke-width="2.6"/>
+      <circle cx="-10" cy="-4" r="3.6" fill="#3D322C"/>
+      <circle cx="10" cy="-4" r="3.6" fill="#3D322C"/>
+      <polygon points="0,0 -5,8 5,8" fill="#E8A94B" stroke="#3D322C" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M-26,6 Q-34,14 -24,22" fill="#9B7D63" stroke="#3D322C" stroke-width="2.8"/>
+      <path d="M26,6 Q34,14 24,22" fill="#9B7D63" stroke="#3D322C" stroke-width="2.8"/>
+    </g>
+
+      <!-- Wooden Post Below Sanctuary -->
+      <rect x="466" y="400" width="28" height="140" fill="#A6764C" stroke="#3D322C" stroke-width="3.6"/>
+    </g>
+  </svg>

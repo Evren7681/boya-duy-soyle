@@ -1,0 +1,23 @@
+{
+  "packageCode": "90",
+  "title": "40. Oda Büyük Masal Müzesi & Kişisel Yıllık Kapağı UI Seti v2",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperGrain": true,
+    "calmTech": true
+  },
+  "entryModule": "forty-room-story-museum-v2.js",
+  "svgCount": 10,
+  "files": [
+    "svg/scene-sunlit_museum_hall.svg",
+    "svg/scene-golden_evening_gallery.svg",
+    "svg/milestone-badge_90_packs.svg",
+    "svg/milestone-badge_40_rooms.svg",
+    "svg/milestone-badge_1111_svgs.svg",
+    "svg/milestone-badge_grand_curator.svg",
+    "svg/exhibit-palette.svg",
+    "svg/exhibit-dinosaur.svg",
+    "svg/exhibit-rocket.svg",
+    "svg/exhibit-pottery.svg"
+  ]
+}

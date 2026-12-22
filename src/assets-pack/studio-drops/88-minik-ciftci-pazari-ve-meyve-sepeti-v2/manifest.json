@@ -1,0 +1,23 @@
+{
+  "packageCode": "88",
+  "title": "Minik Çiftçi Pazarı & Mevsim Meyveleri Sepeti UI Seti v2",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperGrain": true,
+    "calmTech": true
+  },
+  "entryModule": "mini-farmers-market-v2.js",
+  "svgCount": 10,
+  "files": [
+    "svg/scene-sunny_market_stand.svg",
+    "svg/scene-woven_basket_counter.svg",
+    "svg/produce-red_apple.svg",
+    "svg/produce-sunny_strawberry.svg",
+    "svg/produce-golden_pumpkin.svg",
+    "svg/produce-sweet_carrot.svg",
+    "svg/tool-brass_scale.svg",
+    "svg/tool-woven_basket.svg",
+    "svg/tool-wood_crate.svg",
+    "svg/tool-thank_you_ribbon.svg"
+  ]
+}

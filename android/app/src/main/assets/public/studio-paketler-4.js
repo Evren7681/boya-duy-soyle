@@ -4035,4 +4035,1237 @@
       <path d="M1020 356 L1030 384 L1060 386 L1037 404 L1044 432 L1020 416 L996 432 L1003 404 L980 386 L1010 384 Z" fill="#F6CD58" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
       <text x="1020" y="492" text-anchor="middle" fill="#C86D4A" font-size="18" font-weight="700" font-family="sans-serif">${lang==="en"?"ADMIT ONE":"\u0130Y\u0130 SEY\u0130RLER"}</text>
     </g>
-  </svg>`}function playCinemaProjectorCue(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[392,493.88,587.33].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.value=freq;const t=ctx.currentTime+i*.1;gain.gain.setValueAtTime(.001,t),gain.gain.exponentialRampToValueAtTime(.11,t+.02),gain.gain.exponentialRampToValueAtTime(.001,t+.24),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.26)})}catch{}}function playTicketChimeCue(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[523.25,659.25,783.99,1046.5,1318.5].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle",osc.frequency.value=freq;const t=ctx.currentTime+i*.085;gain.gain.setValueAtTime(.001,t),gain.gain.exponentialRampToValueAtTime(.12,t+.02),gain.gain.exponentialRampToValueAtTime(.001,t+.3),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.32)})}catch{}}function getOpenAirCinemaAssets(){return[...CINEMA_SCENES_2.map(s=>({id:`scene_${s.id}`,filename:`scene-${s.id.replace(/_/g,"-")}.svg`,title:s.titleTr,category:"scene-16x9",viewBox:"0 0 960 540",svg:renderCinemaSceneSvg(s.id)})),...MINI_FILMS_4.map(f=>({id:`film_${f.id}`,filename:`film-${f.id.replace(/_/g,"-")}.svg`,title:f.titleTr,category:"film-poster",viewBox:"0 0 320 320",svg:renderFilmPosterSvg(f.id)})),...CINEMA_SNACKS_4.map(sn=>({id:`snack_${sn.id}`,filename:`snack-${sn.id.replace(/_/g,"-")}.svg`,title:sn.titleTr,category:"cinema-snack",viewBox:"0 0 320 320",svg:renderCinemaSnackSvg(sn.id)}))]}typeof window<"u"&&(window.BDS_PACK87={CINEMA_SCENES_2,MINI_FILMS_4,CINEMA_SNACKS_4,renderCinemaSceneSvg,renderFilmPosterSvg,renderCinemaSnackSvg,renderCinemaScreenStageSvg,buildCinemaTicketSvg,playCinemaProjectorCue,playTicketChimeCue,getOpenAirCinemaAssets})})();
+  </svg>`}function playCinemaProjectorCue(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[392,493.88,587.33].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.value=freq;const t=ctx.currentTime+i*.1;gain.gain.setValueAtTime(.001,t),gain.gain.exponentialRampToValueAtTime(.11,t+.02),gain.gain.exponentialRampToValueAtTime(.001,t+.24),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.26)})}catch{}}function playTicketChimeCue(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[523.25,659.25,783.99,1046.5,1318.5].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle",osc.frequency.value=freq;const t=ctx.currentTime+i*.085;gain.gain.setValueAtTime(.001,t),gain.gain.exponentialRampToValueAtTime(.12,t+.02),gain.gain.exponentialRampToValueAtTime(.001,t+.3),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.32)})}catch{}}function getOpenAirCinemaAssets(){return[...CINEMA_SCENES_2.map(s=>({id:`scene_${s.id}`,filename:`scene-${s.id.replace(/_/g,"-")}.svg`,title:s.titleTr,category:"scene-16x9",viewBox:"0 0 960 540",svg:renderCinemaSceneSvg(s.id)})),...MINI_FILMS_4.map(f=>({id:`film_${f.id}`,filename:`film-${f.id.replace(/_/g,"-")}.svg`,title:f.titleTr,category:"film-poster",viewBox:"0 0 320 320",svg:renderFilmPosterSvg(f.id)})),...CINEMA_SNACKS_4.map(sn=>({id:`snack_${sn.id}`,filename:`snack-${sn.id.replace(/_/g,"-")}.svg`,title:sn.titleTr,category:"cinema-snack",viewBox:"0 0 320 320",svg:renderCinemaSnackSvg(sn.id)}))]}typeof window<"u"&&(window.BDS_PACK87={CINEMA_SCENES_2,MINI_FILMS_4,CINEMA_SNACKS_4,renderCinemaSceneSvg,renderFilmPosterSvg,renderCinemaSnackSvg,renderCinemaScreenStageSvg,buildCinemaTicketSvg,playCinemaProjectorCue,playTicketChimeCue,getOpenAirCinemaAssets})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}const MARKET_SCENES_2=[{id:"sunny_market_stand",titleTr:"G\xFCne\u015Fli Ah\u015Fap Pazar Tezg\xE2h\u0131",titleEn:"Sunny Wooden Farmers Stand",subtitleTr:"Mevsim meyvelerini teraziye koy, 1\u2019den 4\u2019e kadar say ve sepeti doldur!"},{id:"woven_basket_counter",titleTr:"Has\u0131r Sepet & Nezaket K\xF6\u015Fesi",titleEn:"Woven Basket & Kindness Counter",subtitleTr:"Her al\u0131\u015Fveri\u015F g\xFCler y\xFCz ve te\u015Fekk\xFCrle biter."}],MARKET_PRODUCE_4=[{id:"red_apple",nameTr:"K\u0131rm\u0131z\u0131 Elma",nameEn:"Crisp Red Apple",seasonTr:"Sonbahar",seasonEn:"Autumn",fill:"#D96B52",accent:"#76AC82",politeTr:"G\xFCnayd\u0131n! Taze k\u0131rm\u0131z\u0131 elmalardan sepetime koyabilir miyim? Te\u015Fekk\xFCrler!",politeEn:"Good morning! May I put fresh red apples in my basket? Thank you!"},{id:"sunny_strawberry",nameTr:"G\xFCne\u015Fli \xC7ilek",nameEn:"Sunny Strawberry",seasonTr:"\u0130lkbahar",seasonEn:"Spring",fill:"#E57A73",accent:"#6FA374",politeTr:"Merhaba! Mis kokulu \xE7ileklerden se\xE7tim, ellerinize sa\u011Fl\u0131k!",politeEn:"Hello! I picked sweet strawberries, thank you so much!"},{id:"golden_pumpkin",nameTr:"Alt\u0131n Bal Kaba\u011F\u0131",nameEn:"Golden Pumpkin",seasonTr:"Sonbahar",seasonEn:"Autumn",fill:"#E39A46",accent:"#7D9E63",politeTr:"Ne g\xFCzel alt\u0131n bal kabaklar\u0131! Ailemle \xE7orba yapaca\u011F\u0131m, te\u015Fekk\xFCr ederim!",politeEn:"What lovely golden pumpkins! I will cook soup with my family, thank you!"},{id:"sweet_carrot",nameTr:"Tatl\u0131 Havu\xE7",nameEn:"Sweet Carrot",seasonTr:"Yaz",seasonEn:"Summer",fill:"#E88A48",accent:"#6AA26C",politeTr:"\xC7\u0131t\u0131r \xE7\u0131t\u0131r taze havu\xE7lar i\xE7in \xE7ok te\u015Fekk\xFCr ederim, iyi g\xFCnler!",politeEn:"Thank you very much for the crunchy fresh carrots, have a lovely day!"}],MARKET_TOOLS_4=[{id:"brass_scale",nameTr:"Pirin\xE7 Terazi",nameEn:"Brass Balance Scale",fill:"#E2B459"},{id:"woven_basket",nameTr:"Has\u0131r Pazar Sepeti",nameEn:"Woven Market Basket",fill:"#C99661"},{id:"wood_crate",nameTr:"Ah\u015Fap Meyve Kasas\u0131",nameEn:"Wooden Produce Crate",fill:"#B98454"},{id:"thank_you_ribbon",nameTr:"Nezaket Kurdelesi",nameEn:"Kindness Ribbon",fill:"#76AC82"}];function drawProduceGlyph(produceId,cx,cy,scale=1){const s=scale;return produceId==="red_apple"?`<g transform="translate(${cx},${cy}) scale(${s})">
+      <path d="M-22,-4 C-26,-24 -6,-30 0,-18 C6,-30 26,-24 22,-4 C20,18 8,26 0,22 C-8,26 -20,18 -22,-4 Z" fill="#D96B52" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M0,-18 C2,-29 8,-33 12,-33" fill="none" stroke="#6E4C36" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M2,-25 C12,-34 22,-30 18,-20 C12,-18 5,-20 2,-25 Z" fill="#76AC82" stroke="${INK}" stroke-width="2.6"/>
+      <ellipse cx="-8" cy="-8" rx="4.5" ry="7.5" fill="#F8D9CC" opacity="0.55" transform="rotate(-18 -8 -8)"/>
+      <circle cx="-6" cy="2" r="2.2" fill="${INK}"/>
+      <circle cx="6" cy="2" r="2.2" fill="${INK}"/>
+      <path d="M-4,8 Q0,13 4,8" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>
+    </g>`:produceId==="sunny_strawberry"?`<g transform="translate(${cx},${cy}) scale(${s})">
+      <path d="M-20,-12 C-24,4 -10,25 0,26 C10,25 24,4 20,-12 C16,-22 -16,-22 -20,-12 Z" fill="#E57A73" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M-16,-16 L-6,-10 L0,-22 L6,-10 L16,-16 L10,-25 L-10,-25 Z" fill="#6FA374" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
+      <circle cx="-9" cy="-2" r="1.8" fill="#FCE6B4"/>
+      <circle cx="9" cy="-2" r="1.8" fill="#FCE6B4"/>
+      <circle cx="0" cy="14" r="1.8" fill="#FCE6B4"/>
+      <circle cx="-6" cy="4" r="2.2" fill="${INK}"/>
+      <circle cx="6" cy="4" r="2.2" fill="${INK}"/>
+      <path d="M-4,10 Q0,14 4,10" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>
+    </g>`:produceId==="golden_pumpkin"?`<g transform="translate(${cx},${cy}) scale(${s})">
+      <ellipse cx="-12" cy="4" rx="14" ry="19" fill="#DA8938" stroke="${INK}" stroke-width="3"/>
+      <ellipse cx="12" cy="4" rx="14" ry="19" fill="#DA8938" stroke="${INK}" stroke-width="3"/>
+      <ellipse cx="0" cy="4" rx="15" ry="21" fill="#E8A24D" stroke="${INK}" stroke-width="3.2"/>
+      <path d="M-3,-16 C-3,-26 4,-31 10,-28" fill="none" stroke="#6E7C4B" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="-6" cy="2" r="2.2" fill="${INK}"/>
+      <circle cx="6" cy="2" r="2.2" fill="${INK}"/>
+      <path d="M-4,9 Q0,13 4,9" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>
+    </g>`:`<g transform="translate(${cx},${cy}) scale(${s})">
+    <path d="M-15,-12 C-16,-20 16,-20 15,-12 L4,24 C2,29 -2,29 -4,24 Z" fill="#E88A48" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M-4,-17 C-12,-28 -18,-28 -12,-33 C-6,-32 -2,-25 0,-18 C2,-26 8,-33 14,-31 C16,-25 8,-22 4,-17 Z" fill="#6AA26C" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
+    <line x1="-8" y1="-4" x2="-2" y2="-4" stroke="#B55F2A" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="2" y1="8" x2="7" y2="8" stroke="#B55F2A" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="-5" cy="-1" r="2.1" fill="${INK}"/>
+    <circle cx="5" cy="-1" r="2.1" fill="${INK}"/>
+    <path d="M-3,5 Q0,9 3,5" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>
+  </g>`}function renderMarketProduceSvg(produceId){const item=MARKET_PRODUCE_4.find(p=>p.id===produceId)||MARKET_PRODUCE_4[0],fid=`p88_prod_${item.id}_paper`;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="${item.nameTr}">
+    <defs>${paperFilterDef(fid)}</defs>
+    <g filter="url(#${fid})">
+      <rect x="14" y="14" width="192" height="192" rx="34" fill="#FAF4E8" stroke="${INK}" stroke-width="4"/>
+      <circle cx="110" cy="112" r="68" fill="#F2E7D3"/>
+      ${drawProduceGlyph(item.id,110,114,1.85)}
+    </g>
+  </svg>`}function renderMarketToolSvg(toolId){const tool=MARKET_TOOLS_4.find(t=>t.id===toolId)||MARKET_TOOLS_4[0],fid=`p88_tool_${tool.id}_paper`;let body="";return tool.id==="brass_scale"?body=`
+      <rect x="74" y="156" width="72" height="16" rx="8" fill="#C48F47" stroke="${INK}" stroke-width="3.5"/>
+      <line x1="110" y1="74" x2="110" y2="156" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+      <line x1="56" y1="82" x2="164" y2="82" stroke="#D9A84F" stroke-width="7" stroke-linecap="round"/>
+      <line x1="56" y1="82" x2="164" y2="82" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="110" cy="82" r="9" fill="#EED08B" stroke="${INK}" stroke-width="3"/>
+      <line x1="62" y1="82" x2="52" y2="122" stroke="${INK}" stroke-width="2.6"/>
+      <line x1="62" y1="82" x2="74" y2="122" stroke="${INK}" stroke-width="2.6"/>
+      <path d="M44,122 Q63,138 82,122 Z" fill="#E2B459" stroke="${INK}" stroke-width="3"/>
+      <line x1="158" y1="82" x2="146" y2="122" stroke="${INK}" stroke-width="2.6"/>
+      <line x1="158" y1="82" x2="170" y2="122" stroke="${INK}" stroke-width="2.6"/>
+      <path d="M138,122 Q157,138 176,122 Z" fill="#E2B459" stroke="${INK}" stroke-width="3"/>`:tool.id==="woven_basket"?body=`
+      <path d="M68,104 C68,54 152,54 152,104" fill="none" stroke="#9D6B3B" stroke-width="8" stroke-linecap="round"/>
+      <path d="M68,104 C68,54 152,54 152,104" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M46,104 L174,104 L158,168 C156,174 64,174 62,168 Z" fill="#D4A16B" stroke="${INK}" stroke-width="3.6" stroke-linejoin="round"/>
+      <line x1="54" y1="126" x2="166" y2="126" stroke="${INK}" stroke-width="2.6" opacity="0.65"/>
+      <line x1="58" y1="148" x2="162" y2="148" stroke="${INK}" stroke-width="2.6" opacity="0.65"/>
+      <line x1="84" y1="104" x2="90" y2="170" stroke="${INK}" stroke-width="2.6" opacity="0.65"/>
+      <line x1="110" y1="104" x2="110" y2="170" stroke="${INK}" stroke-width="2.6" opacity="0.65"/>
+      <line x1="136" y1="104" x2="130" y2="170" stroke="${INK}" stroke-width="2.6" opacity="0.65"/>`:tool.id==="wood_crate"?body=`
+      <rect x="48" y="88" width="124" height="84" rx="12" fill="#C99664" stroke="${INK}" stroke-width="3.8"/>
+      <line x1="48" y1="116" x2="172" y2="116" stroke="${INK}" stroke-width="3"/>
+      <line x1="48" y1="144" x2="172" y2="144" stroke="${INK}" stroke-width="3"/>
+      <rect x="64" y="88" width="16" height="84" fill="#B17D4D" stroke="${INK}" stroke-width="3"/>
+      <rect x="140" y="88" width="16" height="84" fill="#B17D4D" stroke="${INK}" stroke-width="3"/>`:body=`
+      <circle cx="110" cy="96" r="42" fill="#76AC82" stroke="${INK}" stroke-width="3.8"/>
+      <circle cx="110" cy="96" r="30" fill="#FAF4E8" stroke="${INK}" stroke-width="2.6"/>
+      <path d="M90,134 L78,178 L104,164 L110,178" fill="#E39A46" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M130,134 L142,178 L116,164 L110,178" fill="#E39A46" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M110,76 L116,89 L130,91 L120,100 L122,114 L110,107 L98,114 L100,100 L90,91 L104,89 Z" fill="#F2C85B" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="${tool.nameTr}">
+    <defs>${paperFilterDef(fid)}</defs>
+    <g filter="url(#${fid})">
+      <rect x="14" y="14" width="192" height="192" rx="34" fill="#FAF4E8" stroke="${INK}" stroke-width="4"/>
+      <circle cx="110" cy="112" r="68" fill="#F2E7D3"/>
+      ${body}
+    </g>
+  </svg>`}function renderFarmersMarketStageSvg(opts={}){const{selectedProduceId="red_apple",scaleCount=2,basketItems=["red_apple","sunny_strawberry"],basketPacked=!1,sceneId="sunny_market_stand"}=opts,fid=`p88_stage_${sceneId}_paper`,count=Math.max(0,Math.min(4,Number(scaleCount)||0)),tiltDeg=count===0?0:Math.min(12,count*3),leftDropY=count*5.5,rightLiftY=-count*4.5,scaleProduceMarkup=Array.from({length:count}).map((_,idx)=>{const dx=(idx-(count-1)/2)*32,dy=idx%2===0?-4:-14;return drawProduceGlyph(selectedProduceId,312+dx,316+leftDropY+dy,.72)}).join(""),basketMarkup=(basketItems||[]).slice(0,6).map((pid,idx)=>{const col=idx%3,row=Math.floor(idx/3);return drawProduceGlyph(pid,718+(col-1)*34,344-row*18,.66)}).join(""),warmBg=sceneId==="woven_basket_counter"?"#F7EAD7":"#EAF4F7";return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Minik \xC7ift\xE7i Pazar\u0131 Sahnesi">
+    <defs>
+      ${paperFilterDef(fid)}
+      <linearGradient id="p88_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${warmBg}"/>
+        <stop offset="100%" stop-color="#FDF7EB"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${fid})">
+      <rect width="960" height="540" fill="url(#p88_sky)"/>
+      <!-- Soft Sun & Meadow Hills -->
+      <circle cx="840" cy="86" r="46" fill="#F9DB83" stroke="${INK}" stroke-width="3.5"/>
+      <path d="M0,360 Q240,295 490,348 T960,335 L960,540 L0,540 Z" fill="#C7DFB2" stroke="${INK}" stroke-width="3.5"/>
+      <path d="M0,410 Q320,378 640,408 T960,398 L960,540 L0,540 Z" fill="#A9CB93" stroke="${INK}" stroke-width="3.2"/>
+
+      <!-- Wooden Stand Pillars -->
+      <rect x="112" y="132" width="24" height="270" rx="6" fill="#B98454" stroke="${INK}" stroke-width="3.5"/>
+      <rect x="824" y="132" width="24" height="270" rx="6" fill="#B98454" stroke="${INK}" stroke-width="3.5"/>
+
+      <!-- Striped Market Awning -->
+      <g>
+        <path d="M78,136 L112,68 L848,68 L882,136 Z" fill="#FAF2E4" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M168,68 L152,136 L232,136 L242,68 Z" fill="#D96B52" opacity="0.88"/>
+        <path d="M322,68 L314,136 L394,136 L398,68 Z" fill="#76AC82" opacity="0.88"/>
+        <path d="M478,68 L478,136 L558,136 L554,68 Z" fill="#D96B52" opacity="0.88"/>
+        <path d="M634,68 L642,136 L722,136 L712,68 Z" fill="#76AC82" opacity="0.88"/>
+        <path d="M786,68 L802,136 L882,136 L848,68 Z" fill="#E39A46" opacity="0.85"/>
+        <path d="M78,136 Q118,162 158,136 Q198,162 238,136 Q278,162 318,136 Q358,162 398,136 Q438,162 478,136 Q518,162 558,136 Q598,162 638,136 Q678,162 718,136 Q758,162 798,136 Q840,162 882,136" fill="#FAF2E4" stroke="${INK}" stroke-width="3.6"/>
+      </g>
+
+      <!-- Wooden Counter Table -->
+      <rect x="86" y="388" width="788" height="32" rx="10" fill="#D29E6B" stroke="${INK}" stroke-width="3.8"/>
+      <rect x="108" y="420" width="744" height="106" rx="10" fill="#BC8755" stroke="${INK}" stroke-width="3.8"/>
+      <line x1="108" y1="456" x2="852" y2="456" stroke="${INK}" stroke-width="2.6" opacity="0.45"/>
+      <line x1="108" y1="490" x2="852" y2="490" stroke="${INK}" stroke-width="2.6" opacity="0.45"/>
+
+      <!-- Produce Crates Under Display -->
+      <g transform="translate(152, 434)">
+        <rect x="0" y="0" width="124" height="70" rx="12" fill="#EEDCC0" stroke="${INK}" stroke-width="3"/>
+        ${drawProduceGlyph("red_apple",36,36,.56)}
+        ${drawProduceGlyph("red_apple",88,36,.56)}
+      </g>
+      <g transform="translate(302, 434)">
+        <rect x="0" y="0" width="124" height="70" rx="12" fill="#EEDCC0" stroke="${INK}" stroke-width="3"/>
+        ${drawProduceGlyph("sunny_strawberry",36,36,.56)}
+        ${drawProduceGlyph("sunny_strawberry",88,36,.56)}
+      </g>
+      <g transform="translate(452, 434)">
+        <rect x="0" y="0" width="124" height="70" rx="12" fill="#EEDCC0" stroke="${INK}" stroke-width="3"/>
+        ${drawProduceGlyph("golden_pumpkin",36,36,.54)}
+        ${drawProduceGlyph("golden_pumpkin",88,36,.54)}
+      </g>
+      <g transform="translate(602, 434)">
+        <rect x="0" y="0" width="124" height="70" rx="12" fill="#EEDCC0" stroke="${INK}" stroke-width="3"/>
+        ${drawProduceGlyph("sweet_carrot",36,36,.56)}
+        ${drawProduceGlyph("sweet_carrot",88,36,.56)}
+      </g>
+
+      <!-- Brass Balance Scale on Left Counter -->
+      <g>
+        <rect x="336" y="366" width="112" height="22" rx="10" fill="#C99242" stroke="${INK}" stroke-width="3.5"/>
+        <line x1="392" y1="226" x2="392" y2="366" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="392" cy="224" r="14" fill="#F2CE74" stroke="${INK}" stroke-width="3.4"/>
+        <!-- Tilting Beam -->
+        <g transform="rotate(${-tiltDeg} 392 240)">
+          <line x1="296" y1="240" x2="488" y2="240" stroke="#E2B459" stroke-width="10" stroke-linecap="round"/>
+          <line x1="296" y1="240" x2="488" y2="240" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>
+        </g>
+        <!-- Left Pan with Produce -->
+        <line x1="312" y1="${244+leftDropY*.4}" x2="268" y2="${326+leftDropY}" stroke="${INK}" stroke-width="2.6"/>
+        <line x1="312" y1="${244+leftDropY*.4}" x2="356" y2="${326+leftDropY}" stroke="${INK}" stroke-width="2.6"/>
+        ${scaleProduceMarkup}
+        <path d="M254,${324+leftDropY} Q312,${352+leftDropY} 370,${324+leftDropY} Z" fill="#E5B75B" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
+        <!-- Right Counterweight Pan -->
+        <line x1="472" y1="${238+rightLiftY*.4}" x2="438" y2="${314+rightLiftY}" stroke="${INK}" stroke-width="2.6"/>
+        <line x1="472" y1="${238+rightLiftY*.4}" x2="506" y2="${314+rightLiftY}" stroke="${INK}" stroke-width="2.6"/>
+        <rect x="456" y="${294+rightLiftY}" width="32" height="22" rx="6" fill="#8C6D4D" stroke="${INK}" stroke-width="2.8"/>
+        <path d="M430,${314+rightLiftY} Q472,${338+rightLiftY} 514,${314+rightLiftY} Z" fill="#E5B75B" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
+        <!-- Scale Count Chalkboard -->
+        <rect x="148" y="210" width="84" height="66" rx="14" fill="#46584D" stroke="${INK}" stroke-width="3.4"/>
+        <text x="190" y="253" text-anchor="middle" font-size="34" font-weight="800" fill="#FAF4E8" font-family="ui-rounded, system-ui, sans-serif">${count}/4</text>
+      </g>
+
+      <!-- Umi Friendly Market Keeper Behind Counter -->
+      <g transform="translate(572, 266)">
+        <ellipse cx="0" cy="72" rx="46" ry="52" fill="#E8C299" stroke="${INK}" stroke-width="3.6"/>
+        <path d="M-38,66 L38,66 L44,122 L-44,122 Z" fill="#76AC82" stroke="${INK}" stroke-width="3.4"/>
+        <circle cx="-30" cy="-28" r="14" fill="#D5A679" stroke="${INK}" stroke-width="3.4"/>
+        <circle cx="30" cy="-28" r="14" fill="#D5A679" stroke="${INK}" stroke-width="3.4"/>
+        <circle cx="0" cy="0" r="40" fill="#E8C299" stroke="${INK}" stroke-width="3.6"/>
+        <ellipse cx="0" cy="10" rx="18" ry="13" fill="#FAF1E2"/>
+        <circle cx="-13" cy="-5" r="4" fill="${INK}"/>
+        <circle cx="13" cy="-5" r="4" fill="${INK}"/>
+        <ellipse cx="0" cy="6" rx="5.5" ry="4" fill="${INK}"/>
+        <path d="M-8,15 Q0,22 8,15" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+        <!-- Straw Market Hat -->
+        <ellipse cx="0" cy="-32" rx="46" ry="11" fill="#F2CE74" stroke="${INK}" stroke-width="3.2"/>
+        <path d="M-24,-34 C-24,-58 24,-58 24,-34 Z" fill="#E6B956" stroke="${INK}" stroke-width="3.2"/>
+      </g>
+
+      <!-- Woven Market Basket on Right Counter -->
+      <g>
+        <path d="M666,336 C666,264 770,264 770,336" fill="none" stroke="#9D6B3B" stroke-width="10" stroke-linecap="round"/>
+        <path d="M666,336 C666,264 770,264 770,336" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>
+        ${basketMarkup}
+        <path d="M640,334 L796,334 L778,392 L658,392 Z" fill="#D4A16B" stroke="${INK}" stroke-width="3.6" stroke-linejoin="round"/>
+        <line x1="648" y1="354" x2="788" y2="354" stroke="${INK}" stroke-width="2.4" opacity="0.6"/>
+        <line x1="654" y1="374" x2="782" y2="374" stroke="${INK}" stroke-width="2.4" opacity="0.6"/>
+        ${basketPacked?`<g transform="translate(718, 250)">
+          <circle cx="0" cy="0" r="22" fill="#F9DB83" stroke="${INK}" stroke-width="3"/>
+          <path d="M0,-12 L3.8,-3.5 L13,-2.5 L6,3.8 L8,13 L0,8.2 L-8,13 L-6,3.8 L-13,-2.5 L-3.8,-3.5 Z" fill="#D96B52" stroke="${INK}" stroke-width="2"/>
+        </g>`:""}
+      </g>
+    </g>
+  </svg>`}function renderMarketSceneSvg(sceneId){return renderFarmersMarketStageSvg(sceneId==="woven_basket_counter"?{sceneId:"woven_basket_counter",selectedProduceId:"sunny_strawberry",scaleCount:4,basketItems:["red_apple","sunny_strawberry","golden_pumpkin","sweet_carrot"],basketPacked:!0}:{sceneId:"sunny_market_stand",selectedProduceId:"red_apple",scaleCount:2,basketItems:["red_apple","sweet_carrot"],basketPacked:!1})}function playScaleCountCue(count=1,soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx,freq=[392,440,523.25,587.33][Math.max(0,Math.min(3,(count||1)-1))],osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle",osc.frequency.setValueAtTime(freq,ctx.currentTime),gain.gain.setValueAtTime(.001,ctx.currentTime),gain.gain.exponentialRampToValueAtTime(.14,ctx.currentTime+.02),gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.28),osc.connect(gain),gain.connect(ctx.destination),osc.start(),osc.stop(ctx.currentTime+.3)}catch{}}function playBasketPackCue(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[523.25,659.25,783.99].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.setValueAtTime(freq,ctx.currentTime+i*.09),gain.gain.setValueAtTime(.001,ctx.currentTime+i*.09),gain.gain.exponentialRampToValueAtTime(.13,ctx.currentTime+i*.09+.02),gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.09+.32),osc.connect(gain),gain.connect(ctx.destination),osc.start(ctx.currentTime+i*.09),osc.stop(ctx.currentTime+i*.09+.34)})}catch{}}function exportAllPack88Svgs(){const out={};for(const sc of MARKET_SCENES_2)out[`scene-${sc.id}.svg`]=renderMarketSceneSvg(sc.id);for(const prod of MARKET_PRODUCE_4)out[`produce-${prod.id}.svg`]=renderMarketProduceSvg(prod.id);for(const tool of MARKET_TOOLS_4)out[`tool-${tool.id}.svg`]=renderMarketToolSvg(tool.id);return out}typeof window<"u"&&(window.BDS_PACK88={MARKET_SCENES_2,MARKET_PRODUCE_4,MARKET_TOOLS_4,renderMarketProduceSvg,renderMarketToolSvg,renderFarmersMarketStageSvg,renderMarketSceneSvg,playScaleCountCue,playBasketPackCue,exportAllPack88Svgs})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}const BIRDHOUSE_SCENES_2=[{id:"pine_branch_sanctuary",titleTr:"\xC7am Dal\u0131nda Ku\u015F Evi At\xF6lyesi",titleEn:"Pine Branch Birdhouse Sanctuary",subtitleTr:"Ku\u015F evini boya, yemli\u011Fi doldur ve orman ku\u015Flar\u0131n\u0131 t\xFCne\u011Fe davet et!"},{id:"morning_bird_choir",titleTr:"Sabah Orman\u0131 Ku\u015F Korosu",titleEn:"Morning Forest Bird Choir",subtitleTr:"Her ku\u015Fun kendine \xF6zg\xFC ne\u015Feli bir c\u0131v\u0131lt\u0131s\u0131 vard\u0131r."}],BIRDHOUSE_ROOFS_4=[{id:"terracotta",nameTr:"S\u0131cak Kiremit",nameEn:"Warm Terracotta",fill:"#D97B59"},{id:"sky_blue",nameTr:"G\xF6ky\xFCz\xFC Mavisi",nameEn:"Sky Blue",fill:"#6FA6CE"},{id:"sun_gold",nameTr:"G\xFCne\u015F Sar\u0131s\u0131",nameEn:"Sun Gold",fill:"#E7BC5B"},{id:"sage_green",nameTr:"\xC7am Ye\u015Fili",nameEn:"Pine Sage",fill:"#79AD83"}],BIRDHOUSE_DECORS_4=[{id:"star_crest",nameTr:"Alt\u0131n Y\u0131ld\u0131z",nameEn:"Golden Star",fill:"#F2CA5E"},{id:"flower_wreath",nameTr:"Papatya \xC7elengi",nameEn:"Daisy Wreath",fill:"#F7E7C8"},{id:"heart_window",nameTr:"Sevgi Kalbi",nameEn:"Kind Heart",fill:"#E5857C"},{id:"rainbow_perch",nameTr:"G\xF6kku\u015Fa\u011F\u0131 \u015Eeridi",nameEn:"Rainbow Trim",fill:"#88B9D6"}],FOREST_BIRDS_4=[{id:"robin",nameTr:"K\u0131z\u0131lgerdan",nameEn:"Friendly Robin",bodyFill:"#A67C5B",bellyFill:"#E27A53",factTr:"K\u0131z\u0131lgerdan sabah\u0131n ilk \u0131\u015F\u0131\u011F\u0131nda yumu\u015Fak fl\xFCt gibi \xF6terek bah\xE7eye merhaba der!",factEn:"The friendly robin greets the morning garden with a soft flute-like song!",chirpNotes:[880,1046.5,987.77,1174.66]},{id:"blue_tit",nameTr:"Mavi Ba\u015Ftankara",nameEn:"Blue Tit",bodyFill:"#6BA4CE",bellyFill:"#F4D573",factTr:"Mavi Ba\u015Ftankara minik dallarda akrobat gibi sallan\u0131p tohumlar\u0131 \xE7ok sever!",factEn:"The Blue Tit swings like a tiny acrobat on branches and loves garden seeds!",chirpNotes:[1174.66,1318.51,1567.98]},{id:"goldfinch",nameTr:"Saka Ku\u015Fu",nameEn:"Goldfinch",bodyFill:"#C59A6B",bellyFill:"#F2C94C",factTr:"Saka Ku\u015Fu sar\u0131 kanatlar\u0131yla g\xFCne\u015F gibi parlar ve \xE7\u0131ng\u0131rak gibi \u015Fak\u0131r!",factEn:"The Goldfinch shines with golden wings and sings like tiny garden bells!",chirpNotes:[987.77,1174.66,1318.51,1046.5]},{id:"little_owl",nameTr:"Minik Bayku\u015F",nameEn:"Little Owl",bodyFill:"#9B7D63",bellyFill:"#EFE2CB",factTr:"Minik Bayku\u015F kocaman merakl\u0131 g\xF6zleriyle y\u0131ld\u0131zlar\u0131 izler ve usulca huu der!",factEn:"The Little Owl watches the stars with curious eyes and hoots gently!",chirpNotes:[523.25,440,523.25]}];function drawBirdGlyph(birdId,cx,cy,scale=1){const b=FOREST_BIRDS_4.find(item=>item.id===birdId)||FOREST_BIRDS_4[0];return b.id==="little_owl"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <ellipse cx="0" cy="6" rx="28" ry="30" fill="${b.bodyFill}" stroke="${INK}" stroke-width="3.2"/>
+      <ellipse cx="0" cy="14" rx="18" ry="18" fill="${b.bellyFill}" stroke="${INK}" stroke-width="2.4"/>
+      <path d="M-20,-18 L-10,-28 L-4,-18 Z" fill="${b.bodyFill}" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M20,-18 L10,-28 L4,-18 Z" fill="${b.bodyFill}" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+      <circle cx="-10" cy="-4" r="9" fill="#FAF5EA" stroke="${INK}" stroke-width="2.6"/>
+      <circle cx="10" cy="-4" r="9" fill="#FAF5EA" stroke="${INK}" stroke-width="2.6"/>
+      <circle cx="-10" cy="-4" r="3.6" fill="${INK}"/>
+      <circle cx="10" cy="-4" r="3.6" fill="${INK}"/>
+      <polygon points="0,0 -5,8 5,8" fill="#E8A94B" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M-26,6 Q-34,14 -24,22" fill="${b.bodyFill}" stroke="${INK}" stroke-width="2.8"/>
+      <path d="M26,6 Q34,14 24,22" fill="${b.bodyFill}" stroke="${INK}" stroke-width="2.8"/>
+    </g>`:`<g transform="translate(${cx},${cy}) scale(${scale})">
+    <!-- Tail -->
+    <polygon points="-24,8 -44,-2 -40,14 -22,16" fill="${b.bodyFill}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Body -->
+    <ellipse cx="0" cy="8" rx="28" ry="22" fill="${b.bodyFill}" stroke="${INK}" stroke-width="3.2"/>
+    <!-- Warm Belly -->
+    <path d="M-4,-6 C16,-6 28,6 22,22 C8,28 -10,24 -12,12 C-14,0 -10,-6 -4,-6 Z" fill="${b.bellyFill}"/>
+    <!-- Head -->
+    <circle cx="14" cy="-12" r="16" fill="${b.bodyFill}" stroke="${INK}" stroke-width="3.2"/>
+    ${b.id==="goldfinch"?'<circle cx="22" cy="-12" r="7" fill="#E06D58"/>':""}
+    <circle cx="19" cy="-14" r="3.2" fill="${INK}"/>
+    <circle cx="20.2" cy="-15.2" r="1" fill="#FFFFFF"/>
+    <polygon points="28,-13 40,-9 28,-4" fill="#E8A94B" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Wing -->
+    <path d="M-16,4 C-2,-4 10,4 6,16 C-6,20 -18,16 -16,4 Z" fill="${b.id==="goldfinch"?"#F2C94C":b.bodyFill}" stroke="${INK}" stroke-width="2.8"/>
+    <!-- Tiny Feet -->
+    <line x1="-2" y1="28" x2="-4" y2="38" stroke="${INK}" stroke-width="2.8" stroke-linecap="round"/>
+    <line x1="10" y1="28" x2="12" y2="38" stroke="${INK}" stroke-width="2.8" stroke-linecap="round"/>
+  </g>`}function renderForestBirdSvg(birdId){const b=FOREST_BIRDS_4.find(item=>item.id===birdId)||FOREST_BIRDS_4[0],fid=`p89_bird_${b.id}_paper`;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="${b.nameTr}">
+    <defs>${paperFilterDef(fid)}</defs>
+    <g filter="url(#${fid})">
+      <rect x="14" y="14" width="192" height="192" rx="34" fill="#FAF5EB" stroke="${INK}" stroke-width="4"/>
+      <circle cx="110" cy="112" r="68" fill="#EAF3E8"/>
+      ${drawBirdGlyph(b.id,108,114,1.55)}
+    </g>
+  </svg>`}function renderBirdhouseDecorSvg(decorId){const d=BIRDHOUSE_DECORS_4.find(item=>item.id===decorId)||BIRDHOUSE_DECORS_4[0],fid=`p89_dec_${d.id}_paper`;let icon="";return d.id==="star_crest"?icon=`<path d="M110,56 L124,90 L160,94 L132,118 L140,154 L110,136 L80,154 L88,118 L60,94 L96,90 Z" fill="#F2CA5E" stroke="${INK}" stroke-width="3.8" stroke-linejoin="round"/>`:d.id==="flower_wreath"?icon=`<g>
+      <circle cx="110" cy="72" r="18" fill="#FAF5EA" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="144" cy="106" r="18" fill="#FAF5EA" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="110" cy="140" r="18" fill="#FAF5EA" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="76" cy="106" r="18" fill="#FAF5EA" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="110" cy="106" r="20" fill="#F2CA5E" stroke="${INK}" stroke-width="3.5"/>
+    </g>`:d.id==="heart_window"?icon=`<path d="M110,154 C64,124 54,84 80,68 C94,60 105,68 110,80 C115,68 126,60 140,68 C166,84 156,124 110,154 Z" fill="#E5857C" stroke="${INK}" stroke-width="3.8" stroke-linejoin="round"/>`:icon=`<g fill="none" stroke-linecap="round">
+      <path d="M56,142 A54,54 0 0,1 164,142" stroke="#E27A66" stroke-width="12"/>
+      <path d="M68,142 A42,42 0 0,1 152,142" stroke="#F2CA5E" stroke-width="12"/>
+      <path d="M80,142 A30,30 0 0,1 140,142" stroke="#79AD83" stroke-width="12"/>
+      <path d="M92,142 A18,18 0 0,1 128,142" stroke="#6FA6CE" stroke-width="12"/>
+    </g>`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="${d.nameTr}">
+    <defs>${paperFilterDef(fid)}</defs>
+    <g filter="url(#${fid})">
+      <rect x="14" y="14" width="192" height="192" rx="34" fill="#FAF5EB" stroke="${INK}" stroke-width="4"/>
+      <circle cx="110" cy="110" r="68" fill="#F2E8D5"/>
+      ${icon}
+    </g>
+  </svg>`}function renderBirdhouseStageSvg(opts={}){const{roofColorId="terracotta",decorId="star_crest",feederFilled=!0,activeBirdId="robin",metBirds=["robin"],sceneId="pine_branch_sanctuary"}=opts,fid=`p89_stage_${sceneId}_paper`,roof=BIRDHOUSE_ROOFS_4.find(r=>r.id===roofColorId)||BIRDHOUSE_ROOFS_4[0];let decorOnHouse="";decorId==="star_crest"?decorOnHouse=`<path d="M480,164 L487,178 L502,180 L491,190 L494,205 L480,197 L466,205 L469,190 L458,180 L473,178 Z" fill="#F2CA5E" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`:decorId==="flower_wreath"?decorOnHouse=`<g>
+      <circle cx="446" cy="252" r="10" fill="#FAF5EA" stroke="${INK}" stroke-width="2.2"/>
+      <circle cx="514" cy="252" r="10" fill="#FAF5EA" stroke="${INK}" stroke-width="2.2"/>
+      <circle cx="480" cy="218" r="10" fill="#FAF5EA" stroke="${INK}" stroke-width="2.2"/>
+      <circle cx="446" cy="252" r="4.5" fill="#F2CA5E"/>
+      <circle cx="514" cy="252" r="4.5" fill="#F2CA5E"/>
+      <circle cx="480" cy="218" r="4.5" fill="#F2CA5E"/>
+    </g>`:decorId==="heart_window"?decorOnHouse=`<path d="M480,204 C466,194 462,180 471,175 C476,172 479,176 480,180 C481,176 484,172 489,175 C498,180 494,194 480,204 Z" fill="#E5857C" stroke="${INK}" stroke-width="2.4"/>`:decorOnHouse=`<g>
+      <rect x="404" y="346" width="152" height="8" rx="4" fill="#E27A66"/>
+      <rect x="404" y="354" width="152" height="8" rx="4" fill="#F2CA5E"/>
+      <rect x="404" y="362" width="152" height="8" rx="4" fill="#79AD83"/>
+    </g>`;const branchVisitors=(metBirds||[]).filter(id=>id!==activeBirdId).slice(0,3).map((id,idx)=>{const positions=[[204,186],[756,178],[824,248]],[bx,by]=positions[idx]||[204,186];return drawBirdGlyph(id,bx,by,.85)}).join("");return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="G\xF6ky\xFCz\xFC Ku\u015F Evi Sahnesi">
+    <defs>
+      ${paperFilterDef(fid)}
+      <linearGradient id="p89_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#DDF0F8"/>
+        <stop offset="65%" stop-color="#F4F9F0"/>
+        <stop offset="100%" stop-color="#E7F1DC"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${fid})">
+      <rect width="960" height="540" fill="url(#p89_sky)"/>
+      <!-- Soft Morning Clouds & Sun -->
+      <circle cx="132" cy="96" r="46" fill="#F9DE8A" stroke="${INK}" stroke-width="3.2"/>
+      <g fill="#FFFFFF" stroke="${INK}" stroke-width="2.6" opacity="0.92">
+        <path d="M640,98 C640,78 668,74 680,86 C692,68 726,72 732,90 C752,92 756,118 734,120 L646,120 C630,120 628,100 640,98 Z"/>
+        <path d="M268,78 C268,62 290,58 300,68 C312,54 338,58 342,74 C358,76 360,96 342,98 L272,98 C258,98 258,80 268,78 Z"/>
+      </g>
+
+      <!-- Distant Soft Forest Pines -->
+      <path d="M0,432 Q220,374 470,414 T960,398 L960,540 L0,540 Z" fill="#BCD6AC" stroke="${INK}" stroke-width="3.2"/>
+      <polygon points="84,424 134,296 184,424" fill="#8BB284" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+      <polygon points="790,418 848,284 906,418" fill="#8BB284" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+
+      <!-- Sturdy Pine Branch Across Upper Stage -->
+      <path d="M-10,126 C180,152 380,136 590,128 C740,122 860,152 970,132" fill="none" stroke="#8C623F" stroke-width="26" stroke-linecap="round"/>
+      <path d="M-10,126 C180,152 380,136 590,128 C740,122 860,152 970,132" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+      <!-- Pine Needles -->
+      <g fill="#73A378" stroke="${INK}" stroke-width="2.6">
+        <ellipse cx="96" cy="116" rx="34" ry="14" transform="rotate(-14 96 116)"/>
+        <ellipse cx="294" cy="136" rx="36" ry="14" transform="rotate(10 294 136)"/>
+        <ellipse cx="670" cy="118" rx="38" ry="14" transform="rotate(-10 670 118)"/>
+        <ellipse cx="860" cy="128" rx="34" ry="14" transform="rotate(14 860 128)"/>
+      </g>
+
+      <!-- Rope Holding Birdhouse -->
+      <line x1="480" y1="126" x2="480" y2="176" stroke="#C59A5B" stroke-width="7" stroke-linecap="round"/>
+      <line x1="480" y1="126" x2="480" y2="176" stroke="${INK}" stroke-width="2.8" stroke-linecap="round"/>
+
+      <!-- Cozy Wooden Birdhouse -->
+      <g>
+        <polygon points="402,226 480,156 558,226 558,382 402,382" fill="#EED7B4" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+        <!-- Roof -->
+        <path d="M366,232 L480,138 L594,232 L572,248 L480,172 L388,248 Z" fill="${roof.fill}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+        <!-- Doorway Circle -->
+        <circle cx="480" cy="264" r="32" fill="#4C3B31" stroke="${INK}" stroke-width="4"/>
+        <circle cx="480" cy="264" r="24" fill="#3B2D25"/>
+        <!-- Decorative Crest -->
+        ${decorOnHouse}
+        <!-- Wooden Perch Stick -->
+        <rect x="444" y="306" width="72" height="12" rx="6" fill="#B57E4E" stroke="${INK}" stroke-width="3"/>
+        <!-- Seed & Water Tray at Base -->
+        <rect x="378" y="378" width="204" height="22" rx="10" fill="#C48F5C" stroke="${INK}" stroke-width="3.6"/>
+        ${feederFilled?`<g>
+          <path d="M398,378 Q432,354 468,378 Z" fill="#F2CA5E" stroke="${INK}" stroke-width="2.6"/>
+          <circle cx="420" cy="368" r="3" fill="#8C623F"/>
+          <circle cx="436" cy="364" r="3" fill="#8C623F"/>
+          <circle cx="448" cy="371" r="3" fill="#8C623F"/>
+          <ellipse cx="526" cy="375" rx="30" ry="8" fill="#8CC5E3" stroke="${INK}" stroke-width="2.6"/>
+        </g>`:""}
+      </g>
+
+      <!-- Active Perched Forest Bird -->
+      ${activeBirdId?drawBirdGlyph(activeBirdId,536,286,1.15):""}
+
+      <!-- Gentle Music Notes When Bird Sings -->
+      ${activeBirdId?`<g fill="#E27A53" stroke="${INK}" stroke-width="2">
+        <circle cx="604" cy="232" r="6"/>
+        <line x1="610" y1="232" x2="610" y2="206" stroke="${INK}" stroke-width="2.8"/>
+        <path d="M610,206 Q622,202 624,212" fill="none" stroke="${INK}" stroke-width="2.8"/>
+        <circle cx="640" cy="196" r="5"/>
+        <line x1="645" y1="196" x2="645" y2="174" stroke="${INK}" stroke-width="2.6"/>
+      </g>`:""}
+
+      <!-- Other Met Forest Birds on Branches -->
+      ${branchVisitors}
+
+      <!-- Wooden Post Below Sanctuary -->
+      <rect x="466" y="400" width="28" height="140" fill="#A6764C" stroke="${INK}" stroke-width="3.6"/>
+    </g>
+  </svg>`}function renderBirdhouseSceneSvg(sceneId){return renderBirdhouseStageSvg(sceneId==="morning_bird_choir"?{sceneId:"morning_bird_choir",roofColorId:"sky_blue",decorId:"flower_wreath",feederFilled:!0,activeBirdId:"goldfinch",metBirds:["robin","blue_tit","goldfinch","little_owl"]}:{sceneId:"pine_branch_sanctuary",roofColorId:"terracotta",decorId:"star_crest",feederFilled:!0,activeBirdId:"robin",metBirds:["robin","blue_tit"]})}function playBirdChirpCue(birdId="robin",soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx,bird=FOREST_BIRDS_4.find(b=>b.id===birdId)||FOREST_BIRDS_4[0],isOwl=bird.id==="little_owl";bird.chirpNotes.forEach((freq,i)=>{const t=ctx.currentTime+i*(isOwl?.18:.09),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.setValueAtTime(freq,t),isOwl||osc.frequency.exponentialRampToValueAtTime(freq*1.12,t+.07),gain.gain.setValueAtTime(.001,t),gain.gain.exponentialRampToValueAtTime(.11,t+.02),gain.gain.exponentialRampToValueAtTime(.001,t+(isOwl?.22:.1)),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+(isOwl?.24:.12))})}catch{}}function playSeedPourCue(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[523.25,587.33,659.25,783.99].forEach((freq,i)=>{const t=ctx.currentTime+i*.05,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle",osc.frequency.setValueAtTime(freq,t),gain.gain.setValueAtTime(.001,t),gain.gain.exponentialRampToValueAtTime(.09,t+.015),gain.gain.exponentialRampToValueAtTime(.001,t+.14),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.16)})}catch{}}function exportAllPack89Svgs(){const out={};for(const sc of BIRDHOUSE_SCENES_2)out[`scene-${sc.id}.svg`]=renderBirdhouseSceneSvg(sc.id);for(const b of FOREST_BIRDS_4)out[`bird-${b.id}.svg`]=renderForestBirdSvg(b.id);for(const d of BIRDHOUSE_DECORS_4)out[`decor-${d.id}.svg`]=renderBirdhouseDecorSvg(d.id);return out}typeof window<"u"&&(window.BDS_PACK89={BIRDHOUSE_SCENES_2,BIRDHOUSE_ROOFS_4,BIRDHOUSE_DECORS_4,FOREST_BIRDS_4,renderForestBirdSvg,renderBirdhouseDecorSvg,renderBirdhouseStageSvg,renderBirdhouseSceneSvg,playBirdChirpCue,playSeedPourCue,exportAllPack89Svgs})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}function escapeXml(str){return String(str||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;")}const MUSEUM_SCENES_2=[{id:"sunlit_museum_hall",titleTr:"G\xFCne\u015Fli 40. Oda B\xFCy\xFCk Masal M\xFCzesi",titleEn:"Sunlit 40-Room Grand Story Museum",subtitleTr:"40 odal\u0131k ser\xFCveninden 4 favori eserini se\xE7ip \u0131\u015F\u0131kl\u0131 kaidelere yerle\u015Ftir!"},{id:"golden_evening_gallery",titleTr:"Alt\u0131n Ak\u015Fam Sergisi & Y\u0131ll\u0131k K\xF6\u015Fesi",titleEn:"Golden Evening Gallery & Yearbook",subtitleTr:"90 Paket ve 1.111 SVG hat\u0131ran\u0131 ki\u015Fisel y\u0131ll\u0131k kapa\u011F\u0131 olarak indir."}],MUSEUM_MILESTONES_4=[{id:"badge_90_packs",labelTr:"90 Paket",labelEn:"90 Packs",fill:"#E5B44B"},{id:"badge_40_rooms",labelTr:"40 Canl\u0131 Oda",labelEn:"40 Live Rooms",fill:"#6FA6CE"},{id:"badge_1111_svgs",labelTr:"1.111 SVG",labelEn:"1,111 SVGs",fill:"#79AD83"},{id:"badge_grand_curator",labelTr:"B\xFCy\xFCk K\xFCrat\xF6r",labelEn:"Grand Curator",fill:"#D97B59"}],MUSEUM_EXHIBIT_POOL_8=[{id:"palette",nameTr:"Boya Paleti",nameEn:"Color Palette",fill:"#E27A66"},{id:"dinosaur",nameTr:"Dost Dinozor",nameEn:"Friendly Dino",fill:"#79AD83"},{id:"rocket",nameTr:"Y\u0131ld\u0131z Roketi",nameEn:"Star Rocket",fill:"#6FA6CE"},{id:"pottery",nameTr:"Kil Kupa",nameEn:"Ceramic Mug",fill:"#C98A5B"},{id:"bouquet",nameTr:"Sevgi Buketi",nameEn:"Love Bouquet",fill:"#E58C9E"},{id:"lighthouse",nameTr:"Deniz Feneri",nameEn:"Lighthouse",fill:"#D96B52"},{id:"honeyjar",nameTr:"Alt\u0131n Bal",nameEn:"Golden Honey",fill:"#E8B84B"},{id:"cinema",nameTr:"Masal Sinemas\u0131",nameEn:"Story Cinema",fill:"#6978A8"}],MUSEUM_EXHIBITS_4=MUSEUM_EXHIBIT_POOL_8.slice(0,4);function drawExhibitGlyph(exhibitId,cx,cy,scale=1){return exhibitId==="palette"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <path d="M-28,0 C-30,-22 -4,-30 16,-24 C32,-18 34,6 22,18 C12,26 4,14 -2,18 C-10,24 -26,18 -28,0 Z" fill="#F0D8B2" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="-12" cy="-10" r="5" fill="#D96B52" stroke="${INK}" stroke-width="1.8"/>
+      <circle cx="4" cy="-14" r="5" fill="#F2CA5E" stroke="${INK}" stroke-width="1.8"/>
+      <circle cx="16" cy="-4" r="5" fill="#6FA6CE" stroke="${INK}" stroke-width="1.8"/>
+      <circle cx="10" cy="8" r="5" fill="#79AD83" stroke="${INK}" stroke-width="1.8"/>
+      <circle cx="-10" cy="8" r="5.5" fill="#FAF4E8" stroke="${INK}" stroke-width="2"/>
+    </g>`:exhibitId==="dinosaur"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <path d="M-24,18 C-26,-2 -8,-6 -4,-18 C-2,-28 14,-28 16,-16 C16,-8 8,-4 8,4 C20,4 28,12 24,22 L-24,22 Z" fill="#79AD83" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <circle cx="8" cy="-18" r="2.4" fill="${INK}"/>
+      <path d="M4,-11 Q8,-8 12,-11" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="-4" cy="10" r="4" fill="#A5CFA8"/>
+      <circle cx="8" cy="12" r="3.5" fill="#A5CFA8"/>
+    </g>`:exhibitId==="rocket"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <path d="M0,-30 C14,-16 16,6 12,20 L-12,20 C-16,6 -14,-16 0,-30 Z" fill="#FAF4E8" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M-10,-12 L10,-12 L0,-30 Z" fill="#D96B52" stroke="${INK}" stroke-width="2.6"/>
+      <circle cx="0" cy="0" r="7" fill="#7FB5D9" stroke="${INK}" stroke-width="2.6"/>
+      <path d="M-12,10 L-22,22 L-10,20 Z" fill="#E8B84B" stroke="${INK}" stroke-width="2.4"/>
+      <path d="M12,10 L22,22 L10,20 Z" fill="#E8B84B" stroke="${INK}" stroke-width="2.4"/>
+    </g>`:exhibitId==="pottery"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <path d="M-18,-14 L18,-14 L15,20 C14,26 -14,26 -15,20 Z" fill="#D4956B" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M18,-6 C30,-6 30,12 16,12" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="0" cy="-14" rx="18" ry="5" fill="#FAF1E2" stroke="${INK}" stroke-width="2.8"/>
+      <path d="M-12,4 Q0,11 12,4" fill="none" stroke="#FAF1E2" stroke-width="3" stroke-linecap="round"/>
+    </g>`:exhibitId==="bouquet"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <polygon points="-14,4 14,4 8,26 -8,26" fill="#EED7B4" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="-12" cy="-8" r="10" fill="#E58C9E" stroke="${INK}" stroke-width="2.8"/>
+      <circle cx="12" cy="-8" r="10" fill="#F2CA5E" stroke="${INK}" stroke-width="2.8"/>
+      <circle cx="0" cy="-18" r="11" fill="#A68CC8" stroke="${INK}" stroke-width="2.8"/>
+      <circle cx="0" cy="-18" r="4" fill="#FAF4E8"/>
+    </g>`:exhibitId==="lighthouse"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <polygon points="-12,-14 12,-14 18,24 -18,24" fill="#FAF4E8" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <polygon points="-14,0 14,0 16,10 -16,10" fill="#D96B52"/>
+      <rect x="-10" y="-24" width="20" height="10" rx="3" fill="#F9DB83" stroke="${INK}" stroke-width="2.6"/>
+      <polygon points="-14,-24 0,-34 14,-24" fill="#D96B52" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+    </g>`:exhibitId==="honeyjar"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <rect x="-18" y="-12" width="36" height="36" rx="12" fill="#E8B84B" stroke="${INK}" stroke-width="3.2"/>
+      <rect x="-15" y="-22" width="30" height="10" rx="4" fill="#FAF1E2" stroke="${INK}" stroke-width="3"/>
+      <ellipse cx="0" cy="6" rx="11" ry="8" fill="#FAF4E8" stroke="${INK}" stroke-width="2.2"/>
+      <circle cx="0" cy="6" r="3" fill="#E8B84B"/>
+    </g>`:`<g transform="translate(${cx},${cy}) scale(${scale})">
+    <rect x="-24" y="-16" width="48" height="34" rx="8" fill="#596A96" stroke="${INK}" stroke-width="3.2"/>
+    <rect x="-18" y="-10" width="36" height="22" rx="4" fill="#FAF4E8" stroke="${INK}" stroke-width="2.2"/>
+    <polygon points="-4,-4 8,1 -4,6" fill="#E5B44B" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="-12" cy="-22" r="7" fill="#E5B44B" stroke="${INK}" stroke-width="2.6"/>
+    <circle cx="12" cy="-22" r="7" fill="#E5B44B" stroke="${INK}" stroke-width="2.6"/>
+  </g>`}function renderMuseumMilestoneSvg(milestoneId){const m=MUSEUM_MILESTONES_4.find(item=>item.id===milestoneId)||MUSEUM_MILESTONES_4[0],fid=`p90_mile_${m.id}_paper`;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="${m.labelTr}">
+    <defs>${paperFilterDef(fid)}</defs>
+    <g filter="url(#${fid})">
+      <rect x="14" y="14" width="192" height="192" rx="34" fill="#FAF4E8" stroke="${INK}" stroke-width="4"/>
+      <circle cx="110" cy="108" r="68" fill="${m.fill}" stroke="${INK}" stroke-width="4"/>
+      <circle cx="110" cy="108" r="54" fill="#FAF4E8" stroke="${INK}" stroke-width="3" stroke-dasharray="6 5"/>
+      <path d="M110,66 L118,84 L138,87 L123,100 L127,120 L110,110 L93,120 L97,100 L82,87 L102,84 Z" fill="${m.fill}" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+      <text x="110" y="144" text-anchor="middle" font-size="18" font-weight="800" fill="${INK}" font-family="ui-rounded, system-ui, sans-serif">${escapeXml(m.labelTr)}</text>
+    </g>
+  </svg>`}function renderMuseumExhibitSvg(exhibitId){const ex=MUSEUM_EXHIBIT_POOL_8.find(e=>e.id===exhibitId)||MUSEUM_EXHIBIT_POOL_8[0],fid=`p90_ex_${ex.id}_paper`;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="${ex.nameTr}">
+    <defs>${paperFilterDef(fid)}</defs>
+    <g filter="url(#${fid})">
+      <rect x="14" y="14" width="192" height="192" rx="34" fill="#FAF4E8" stroke="${INK}" stroke-width="4"/>
+      <circle cx="110" cy="102" r="62" fill="#F2E7D3"/>
+      <rect x="58" y="146" width="104" height="32" rx="8" fill="#E3D2B8" stroke="${INK}" stroke-width="3.4"/>
+      ${drawExhibitGlyph(ex.id,110,102,1.45)}
+    </g>
+  </svg>`}function renderMuseumHallStageSvg(opts={}){const{curatedExhibitIds=["palette","dinosaur","rocket","lighthouse"],eveningMode=!1,childName="Defne",totalStars=40,sceneId="sunlit_museum_hall"}=opts,fid=`p90_stage_${sceneId}_${eveningMode?"eve":"day"}_paper`,wallTop=eveningMode?"#354566":"#F6ECDC",wallBot=eveningMode?"#4A5B7C":"#FAF5EB",archSky=eveningMode?"#273552":"#DCEEF7",floorFill=eveningMode?"#8C7055":"#D9BC98",pedestals=[180,380,580,780].map((px,i)=>{const exId=(curatedExhibitIds||[])[i],ex=MUSEUM_EXHIBIT_POOL_8.find(e=>e.id===exId);return`<g>
+        <!-- Spotlight Glow -->
+        <polygon points="${px-18},158 ${px+18},158 ${px+66},372 ${px-66},372" fill="#FBE6A2" opacity="${eveningMode?"0.26":"0.18"}"/>
+        <!-- Glass Dome Rim -->
+        <path d="M${px-52},364 L${px-52},284 A52,52 0 0,1 ${px+52},284 L${px+52},364 Z" fill="#FFFFFF" opacity="0.22" stroke="${INK}" stroke-width="2.6"/>
+        <!-- Pedestal Base -->
+        <rect x="${px-58}" y="364" width="116" height="118" rx="10" fill="#EFE4D2" stroke="${INK}" stroke-width="3.6"/>
+        <rect x="${px-66}" y="354" width="132" height="18" rx="6" fill="#E3CEAE" stroke="${INK}" stroke-width="3.2"/>
+        <rect x="${px-42}" y="402" width="84" height="28" rx="8" fill="#E5B44B" stroke="${INK}" stroke-width="2.4"/>
+        <text x="${px}" y="421" text-anchor="middle" font-size="13" font-weight="800" fill="${INK}" font-family="ui-rounded, system-ui, sans-serif">${ex?escapeXml(ex.nameTr):"Bo\u015F Kaide"}</text>
+        ${ex?drawExhibitGlyph(ex.id,px,314,1.15):`<circle cx="${px}" cy="314" r="18" fill="none" stroke="${INK}" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.5"/>`}
+      </g>`}).join("");return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="40. Oda B\xFCy\xFCk Masal M\xFCzesi">
+    <defs>
+      ${paperFilterDef(fid)}
+      <linearGradient id="p90_wall_${eveningMode?"e":"d"}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${wallTop}"/>
+        <stop offset="100%" stop-color="${wallBot}"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${fid})">
+      <rect width="960" height="540" fill="url(#p90_wall_${eveningMode?"e":"d"})"/>
+
+      <!-- Grand Skylight Arches -->
+      <path d="M120,250 A120,120 0 0,1 360,250 L360,360 L120,360 Z" fill="${archSky}" stroke="${INK}" stroke-width="3.6"/>
+      <path d="M360,250 A120,120 0 0,1 600,250 L600,360 L360,360 Z" fill="${archSky}" stroke="${INK}" stroke-width="3.6"/>
+      <path d="M600,250 A120,120 0 0,1 840,250 L840,360 L600,360 Z" fill="${archSky}" stroke="${INK}" stroke-width="3.6"/>
+
+      ${eveningMode?`<g fill="#FBE6A2">
+        <circle cx="210" cy="182" r="4"/>
+        <circle cx="290" cy="212" r="3"/>
+        <circle cx="480" cy="172" r="5"/>
+        <circle cx="690" cy="192" r="4"/>
+        <circle cx="760" cy="224" r="3"/>
+      </g>`:`<circle cx="748" cy="196" r="28" fill="#F9DB83" stroke="${INK}" stroke-width="2.6"/>`}
+
+      <!-- Museum Floor & Velvet Runner -->
+      <rect x="0" y="454" width="960" height="86" fill="${floorFill}" stroke="${INK}" stroke-width="3.6"/>
+      <polygon points="84,540 160,468 800,468 876,540" fill="#C96453" stroke="${INK}" stroke-width="3"/>
+
+      <!-- 90 Paket / 40 Oda Celebration Banner -->
+      <g transform="translate(480, 74)">
+        <rect x="-252" y="-38" width="504" height="72" rx="22" fill="#FAF4E8" stroke="${INK}" stroke-width="4"/>
+        <rect x="-240" y="-28" width="480" height="52" rx="14" fill="#F6E5BE" stroke="#D4A23A" stroke-width="2.4"/>
+        <text x="0" y="-2" text-anchor="middle" font-size="22" font-weight="800" fill="${INK}" font-family="ui-rounded, system-ui, sans-serif">${escapeXml(childName)}\u2019nin 40. Oda Masal M\xFCzesi</text>
+        <text x="0" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#7D5B34" font-family="ui-rounded, system-ui, sans-serif">90 Paket \xB7 40 Oda \xB7 1.111 SVG \xB7 ${Number(totalStars)||0} Y\u0131ld\u0131z</text>
+      </g>
+
+      <!-- 4 Curated Pedestals -->
+      ${pedestals}
+    </g>
+  </svg>`}function renderMuseumSceneSvg(sceneId){return renderMuseumHallStageSvg(sceneId==="golden_evening_gallery"?{sceneId:"golden_evening_gallery",curatedExhibitIds:["pottery","bouquet","honeyjar","cinema"],eveningMode:!0,childName:"Defne",totalStars:90}:{sceneId:"sunlit_museum_hall",curatedExhibitIds:["palette","dinosaur","rocket","lighthouse"],eveningMode:!1,childName:"Defne",totalStars:40})}function buildMuseumYearbookCoverSvg(opts={}){const{childName="Defne",curatedExhibitIds=["palette","dinosaur","rocket","lighthouse"],totalStars=40,totalRooms=40,totalSvgs=1111}=opts,fid="p90_yearbook_cover_paper",safeName=escapeXml(childName||"Minik K\xE2\u015Fif"),exhibitCards=(curatedExhibitIds&&curatedExhibitIds.length>0?curatedExhibitIds:["palette","dinosaur","rocket","lighthouse"]).slice(0,4).map((id,idx)=>{const ex=MUSEUM_EXHIBIT_POOL_8.find(e=>e.id===id)||MUSEUM_EXHIBIT_POOL_8[idx],cx=240+idx*240;return`<g>
+        <rect x="${cx-94}" y="454" width="188" height="214" rx="24" fill="#FAF4E8" stroke="${INK}" stroke-width="4"/>
+        <circle cx="${cx}" cy="534" r="56" fill="#F2E6D0"/>
+        ${drawExhibitGlyph(ex.id,cx,534,1.35)}
+        <text x="${cx}" y="636" text-anchor="middle" font-size="20" font-weight="800" fill="${INK}" font-family="ui-rounded, system-ui, sans-serif">${escapeXml(ex.nameTr)}</text>
+      </g>`}).join("");return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="1200" height="850" role="img" aria-label="${safeName} Masal Y\u0131ll\u0131\u011F\u0131 Kapa\u011F\u0131">
+    <defs>
+      ${paperFilterDef(fid)}
+      <linearGradient id="p90_yb_bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FBF5E8"/>
+        <stop offset="100%" stop-color="#F1E4CC"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${fid})">
+      <rect width="1200" height="850" fill="url(#p90_yb_bg)"/>
+      <!-- Storybook Gold Frame -->
+      <rect x="34" y="34" width="1132" height="782" rx="42" fill="#FFFDF8" stroke="${INK}" stroke-width="5"/>
+      <rect x="54" y="54" width="1092" height="742" rx="30" fill="none" stroke="#D4A23A" stroke-width="3.5" stroke-dasharray="10 8"/>
+
+      <!-- Top Gold Seal -->
+      <g transform="translate(600, 128)">
+        <rect x="-250" y="-34" width="500" height="68" rx="34" fill="#F4DC9A" stroke="${INK}" stroke-width="3.6"/>
+        <text x="0" y="9" text-anchor="middle" font-size="24" font-weight="800" fill="${INK}" font-family="ui-rounded, system-ui, sans-serif">BOYA \xB7 DUY \xB7 S\xD6YLE \xB7 MASAL YILLI\u011EI</text>
+      </g>
+
+      <!-- Child Name Headline -->
+      <text x="600" y="256" text-anchor="middle" font-size="56" font-weight="900" fill="${INK}" font-family="ui-rounded, system-ui, sans-serif">${safeName}</text>
+      <text x="600" y="310" text-anchor="middle" font-size="28" font-weight="700" fill="#8C6239" font-family="ui-rounded, system-ui, sans-serif">40. Oda B\xFCy\xFCk Masal M\xFCzesi Ba\u015F K\xFCrat\xF6r\xFC</text>
+
+      <!-- Milestone Summary Line -->
+      <rect x="190" y="346" width="820" height="66" rx="20" fill="#F4ECDC" stroke="${INK}" stroke-width="3"/>
+      <text x="600" y="388" text-anchor="middle" font-size="24" font-weight="800" fill="${INK}" font-family="ui-rounded, system-ui, sans-serif">90 Paket  \xB7  ${Number(totalRooms)||40} Canl\u0131 Oda  \xB7  ${Number(totalSvgs)||1111} Resimli Kitap SVG  \xB7  ${Number(totalStars)||0} Y\u0131ld\u0131z</text>
+
+      <!-- 4 Curated Favorite Exhibits -->
+      ${exhibitCards}
+
+      <!-- Footer Signature -->
+      <text x="600" y="746" text-anchor="middle" font-size="21" font-weight="700" fill="#6B5B4F" font-family="ui-rounded, system-ui, sans-serif">Sevgi, merak ve hayal g\xFCc\xFCyle b\xFCy\xFCyen masal yolculu\u011Fumuzun hat\u0131ras\u0131</text>
+    </g>
+  </svg>`}function playExhibitPlaceCue(index=0,soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx,notes=[440,523.25,659.25,783.99],freq=notes[Math.abs(index)%notes.length],osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.setValueAtTime(freq,ctx.currentTime),gain.gain.setValueAtTime(.001,ctx.currentTime),gain.gain.exponentialRampToValueAtTime(.13,ctx.currentTime+.02),gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.32),osc.connect(gain),gain.connect(ctx.destination),osc.start(),osc.stop(ctx.currentTime+.34)}catch{}}function playYearbookFanfareCue(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[523.25,659.25,783.99,1046.5].forEach((freq,i)=>{const t=ctx.currentTime+i*.1,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle",osc.frequency.setValueAtTime(freq,t),gain.gain.setValueAtTime(.001,t),gain.gain.exponentialRampToValueAtTime(.14,t+.02),gain.gain.exponentialRampToValueAtTime(.001,t+.42),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.45)})}catch{}}function exportAllPack90Svgs(){const out={};for(const sc of MUSEUM_SCENES_2)out[`scene-${sc.id}.svg`]=renderMuseumSceneSvg(sc.id);for(const m of MUSEUM_MILESTONES_4)out[`milestone-${m.id}.svg`]=renderMuseumMilestoneSvg(m.id);for(const ex of MUSEUM_EXHIBITS_4)out[`exhibit-${ex.id}.svg`]=renderMuseumExhibitSvg(ex.id);return out}typeof window<"u"&&(window.BDS_PACK90={MUSEUM_SCENES_2,MUSEUM_MILESTONES_4,MUSEUM_EXHIBIT_POOL_8,MUSEUM_EXHIBITS_4,renderMuseumMilestoneSvg,renderMuseumExhibitSvg,renderMuseumHallStageSvg,renderMuseumSceneSvg,buildMuseumYearbookCoverSvg,playExhibitPlaceCue,playYearbookFanfareCue,exportAllPack90Svgs})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}const MUSICBOX_SCENES_2=[{id:"cozy_musicbox_bench",titleTr:"S\u0131cak Ah\u015Fap M\xFCzik Kutusu Tezg\xE2h\u0131",titleEn:"Cozy Wooden Music Box Bench",subtitleTr:"Fig\xFCr\xFCn\xFC se\xE7, notalar\u0131 diz ve alt\u0131n anahtar\u0131 kurup ninniyi dinle!"},{id:"starlight_lullaby_shelf",titleTr:"Y\u0131ld\u0131zl\u0131 Ak\u015Fam Melodi Raf\u0131",titleEn:"Starlight Evening Melody Shelf",subtitleTr:"Yumu\u015Fak \xE7an t\u0131n\u0131lar\u0131yla huzurlu bir masal melodisi kur."}],MUSICBOX_FINISHES_4=[{id:"walnut",nameTr:"S\u0131cak Ceviz",nameEn:"Warm Walnut",fill:"#B67D52",trim:"#E5B44B"},{id:"cherry",nameTr:"Kiraz Ah\u015Fab\u0131",nameEn:"Cherry Wood",fill:"#CC7A62",trim:"#F4D58D"},{id:"sky_pastel",nameTr:"G\xF6ky\xFCz\xFC Mavisi",nameEn:"Sky Pastel",fill:"#7BAED0",trim:"#F8DF95"},{id:"mint_cream",nameTr:"Ada\xE7ay\u0131 Ye\u015Fili",nameEn:"Sage Mint",fill:"#84B48E",trim:"#F6E09E"}],MUSICBOX_FIGURINES_4=[{id:"dancing_fox",nameTr:"Dans Eden Tilki",nameEn:"Dancing Fox",fill:"#E08253",lineTr:"Minik tilki alt\u0131n anahtar d\xF6n\xFCnce y\u0131ld\u0131zlar\u0131n alt\u0131nda ne\u015Feyle vals yap\u0131yor!",lineEn:"The little fox waltzes happily beneath the stars as the golden key turns!"},{id:"star_bunny",nameTr:"Y\u0131ld\u0131zl\u0131 Tav\u015Fan",nameEn:"Star Bunny",fill:"#F5E7D3",lineTr:"Yumu\u015Fak kulakl\u0131 tav\u015Fan, m\xFCzik kutusunun sakin t\u0131n\u0131s\u0131yla bulutlara selam veriyor!",lineEn:"The soft-eared bunny waves to the clouds with the gentle music box chime!"},{id:"floating_whale",nameTr:"S\xFCz\xFClen Balina",nameEn:"Floating Whale",fill:"#6FA6CE",lineTr:"Mavi balina g\xF6ky\xFCz\xFC dalgalar\u0131nda usulca s\xFCz\xFCl\xFCrken tatl\u0131 \xE7anlar \xE7al\u0131yor!",lineEn:"The blue whale glides gently across sky waves as sweet bells ring!"},{id:"paper_bird",nameTr:"K\xE2\u011F\u0131t Ku\u015F",nameEn:"Paper Bird",fill:"#E8B84B",lineTr:"Alt\u0131n k\xE2\u011F\u0131t ku\u015F her notada kanatlar\u0131n\u0131 \xE7\u0131rp\u0131p odaya huzur ta\u015F\u0131yor!",lineEn:"The golden paper bird flutters on every note and brings calm joy!"}],MUSICBOX_NOTES_4=[{id:"do",labelTr:"Do",freq:523.25,color:"#E07A5F"},{id:"re",labelTr:"Re",freq:587.33,color:"#E8B84B"},{id:"mi",labelTr:"Mi",freq:659.25,color:"#79AD83"},{id:"sol",labelTr:"Sol",freq:783.99,color:"#6FA6CE"}];function drawFigurineGlyph(figId,cx,cy,scale=1){return figId==="dancing_fox"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <ellipse cx="0" cy="18" rx="22" ry="20" fill="#E08253" stroke="${INK}" stroke-width="3.2"/>
+      <ellipse cx="0" cy="22" rx="12" ry="12" fill="#FAF4E8"/>
+      <path d="M18,22 C36,24 42,6 28,0 C20,4 18,14 18,22 Z" fill="#E08253" stroke="${INK}" stroke-width="3"/>
+      <circle cx="31" cy="5" r="5" fill="#FAF4E8"/>
+      <polygon points="-18,-10 -12,-32 -2,-16" fill="#E08253" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+      <polygon points="18,-10 12,-32 2,-16" fill="#E08253" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="0" cy="-6" r="20" fill="#E08253" stroke="${INK}" stroke-width="3.2"/>
+      <path d="M-16,0 Q0,14 16,0 Q0,4 -16,0 Z" fill="#FAF4E8"/>
+      <circle cx="-7" cy="-8" r="2.6" fill="${INK}"/>
+      <circle cx="7" cy="-8" r="2.6" fill="${INK}"/>
+      <circle cx="0" cy="-1" r="3" fill="${INK}"/>
+    </g>`:figId==="star_bunny"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <ellipse cx="-9" cy="-32" rx="7" ry="18" fill="#FAF4E8" stroke="${INK}" stroke-width="3"/>
+      <ellipse cx="9" cy="-32" rx="7" ry="18" fill="#FAF4E8" stroke="${INK}" stroke-width="3"/>
+      <ellipse cx="-9" cy="-32" rx="3.2" ry="11" fill="#F0B5A8"/>
+      <ellipse cx="9" cy="-32" rx="3.2" ry="11" fill="#F0B5A8"/>
+      <ellipse cx="0" cy="18" rx="20" ry="19" fill="#FAF4E8" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="0" cy="-6" r="19" fill="#FAF4E8" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="-7" cy="-8" r="2.5" fill="${INK}"/>
+      <circle cx="7" cy="-8" r="2.5" fill="${INK}"/>
+      <circle cx="0" cy="-2" r="2.6" fill="#E08276"/>
+      <path d="M-5,3 Q0,8 5,3" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M22,-14 L25,-7 L32,-6 L27,-1 L28,6 L22,3 L16,6 L17,-1 L12,-6 L19,-7 Z" fill="#F2CA5E" stroke="${INK}" stroke-width="2"/>
+    </g>`:figId==="floating_whale"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <path d="M-30,6 C-30,-16 14,-20 26,-4 C34,6 32,20 18,22 L-18,22 C-28,22 -30,14 -30,6 Z" fill="#6FA6CE" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M-24,14 C-10,8 8,8 22,14 L18,22 L-18,22 Z" fill="#EAF4FA"/>
+      <path d="M-28,8 L-42,-4 L-38,10 L-44,18 L-26,14 Z" fill="#6FA6CE" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+      <circle cx="12" cy="0" r="2.8" fill="${INK}"/>
+      <path d="M4,8 Q10,13 16,8" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M2,-18 C0,-28 -8,-30 -10,-24 M2,-18 C4,-28 12,-30 14,-24" fill="none" stroke="#8CC5E3" stroke-width="3" stroke-linecap="round"/>
+    </g>`:`<g transform="translate(${cx},${cy}) scale(${scale})">
+    <polygon points="-28,6 0,-12 28,2 8,20 -18,20" fill="#E8B84B" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+    <polygon points="-6,-4 -20,-28 10,-12" fill="#F6D77B" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="24,2 38,-2 26,10" fill="#D96B52" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="15" cy="1" r="2.6" fill="${INK}"/>
+  </g>`}function renderMusicBoxFigurineSvg(figId){const fig=MUSICBOX_FIGURINES_4.find(f=>f.id===figId)||MUSICBOX_FIGURINES_4[0],fid=`p91_fig_${fig.id}_paper`;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="${fig.nameTr}">
+    <defs>${paperFilterDef(fid)}</defs>
+    <g filter="url(#${fid})">
+      <rect x="14" y="14" width="192" height="192" rx="34" fill="#FAF4E8" stroke="${INK}" stroke-width="4"/>
+      <circle cx="110" cy="112" r="68" fill="#F1E7D5"/>
+      ${drawFigurineGlyph(fig.id,110,118,1.65)}
+    </g>
+  </svg>`}function renderMusicBoxFinishSvg(finishId){const fin=MUSICBOX_FINISHES_4.find(f=>f.id===finishId)||MUSICBOX_FINISHES_4[0],fid=`p91_fin_${fin.id}_paper`;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="${fin.nameTr}">
+    <defs>${paperFilterDef(fid)}</defs>
+    <g filter="url(#${fid})">
+      <rect x="14" y="14" width="192" height="192" rx="34" fill="#FAF4E8" stroke="${INK}" stroke-width="4"/>
+      <rect x="46" y="78" width="128" height="84" rx="18" fill="${fin.fill}" stroke="${INK}" stroke-width="4"/>
+      <rect x="58" y="92" width="104" height="56" rx="10" fill="none" stroke="${fin.trim}" stroke-width="3.5"/>
+      <circle cx="110" cy="120" r="14" fill="${fin.trim}" stroke="${INK}" stroke-width="3"/>
+      <path d="M174,116 L194,116 M194,104 C202,104 202,128 194,128" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </svg>`}function renderMusicBoxStageSvg(opts={}){const{finishId="walnut",figurineId="dancing_fox",activeStep=-1,melodySteps=[0,2,3,1],isPlaying=!1,eveningMode=!1,sceneId="cozy_musicbox_bench"}=opts,fid=`p91_stage_${sceneId}_${eveningMode?"e":"d"}_paper`,fin=MUSICBOX_FINISHES_4.find(f=>f.id===finishId)||MUSICBOX_FINISHES_4[0],bgTop=eveningMode?"#303F5E":"#F4ECDF",bgBot=eveningMode?"#435578":"#FAF5EB",figTilt=isPlaying&&activeStep>=0?activeStep%2===0?-7:7:0,pinMarkup=(melodySteps||[0,2,3,1]).slice(0,4).map((noteIdx,stepIdx)=>{const note=MUSICBOX_NOTES_4[noteIdx%MUSICBOX_NOTES_4.length],cx=366+stepIdx*76,isHit=activeStep===stepIdx;return`<g>
+      <circle cx="${cx}" cy="356" r="${isHit?22:18}" fill="${note.color}" stroke="${INK}" stroke-width="3.4"/>
+      <text x="${cx}" y="362" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFDF8" font-family="ui-rounded, system-ui, sans-serif">${note.labelTr}</text>
+      ${isHit?`<circle cx="${cx}" cy="356" r="28" fill="none" stroke="#F9DB83" stroke-width="3.5"/>`:""}
+    </g>`}).join("");return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Ah\u015Fap M\xFCzik Kutusu Sahnesi">
+    <defs>
+      ${paperFilterDef(fid)}
+      <linearGradient id="p91_bg_${eveningMode?"e":"d"}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${bgTop}"/>
+        <stop offset="100%" stop-color="${bgBot}"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${fid})">
+      <rect width="960" height="540" fill="url(#p91_bg_${eveningMode?"e":"d"})"/>
+
+      <!-- Soft Window / Starlight Backdrop -->
+      <rect x="86" y="48" width="210" height="220" rx="28" fill="${eveningMode?"#222F4A":"#DCEEF7"}" stroke="${INK}" stroke-width="3.8"/>
+      <line x1="191" y1="48" x2="191" y2="268" stroke="${INK}" stroke-width="3.4"/>
+      <line x1="86" y1="158" x2="296" y2="158" stroke="${INK}" stroke-width="3.4"/>
+      ${eveningMode?'<circle cx="144" cy="102" r="22" fill="#F9DB83"/><circle cx="242" cy="96" r="4" fill="#FFFDF8"/><circle cx="256" cy="134" r="3" fill="#FFFDF8"/>':`<circle cx="238" cy="102" r="24" fill="#F9DB83" stroke="${INK}" stroke-width="2.6"/>`}
+
+      <!-- Warm Wooden Workbench -->
+      <rect x="0" y="424" width="960" height="116" fill="#D5B28B" stroke="${INK}" stroke-width="4"/>
+      <line x1="0" y1="464" x2="960" y2="464" stroke="${INK}" stroke-width="2.4" opacity="0.35"/>
+
+      <!-- Floating Music Notes When Playing -->
+      ${isPlaying?`<g stroke="${INK}" stroke-width="2.6">
+        <circle cx="352" cy="134" r="8" fill="#E07A5F"/>
+        <line x1="360" y1="134" x2="360" y2="96"/>
+        <circle cx="614" cy="118" r="8" fill="#F2CA5E"/>
+        <line x1="622" y1="118" x2="622" y2="80"/>
+        <circle cx="672" cy="164" r="7" fill="#79AD83"/>
+        <line x1="679" y1="164" x2="679" y2="132"/>
+      </g>`:""}
+
+      <!-- Open Wooden Music Box Body -->
+      <g>
+        <!-- Open Lid -->
+        <path d="M312,248 L352,138 L608,138 L648,248 Z" fill="${fin.fill}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M342,238 L372,158 L588,158 L618,238 Z" fill="#FAF2E3" stroke="${fin.trim}" stroke-width="3.2"/>
+        <!-- Spinning Turntable Disc -->
+        <ellipse cx="480" cy="248" rx="94" ry="22" fill="#F4DC9A" stroke="${INK}" stroke-width="3.6"/>
+        <!-- Figurine On Turntable -->
+        <g transform="rotate(${figTilt} 480 230)">
+          ${drawFigurineGlyph(figurineId,480,198,1.32)}
+        </g>
+
+        <!-- Front Box Body -->
+        <rect x="292" y="256" width="376" height="186" rx="26" fill="${fin.fill}" stroke="${INK}" stroke-width="4.2"/>
+        <rect x="316" y="280" width="328" height="138" rx="18" fill="#FAF4E8" stroke="${fin.trim}" stroke-width="3.6"/>
+        <!-- Brass Melody Cylinder Window -->
+        <rect x="334" y="324" width="292" height="64" rx="16" fill="#EED9B4" stroke="${INK}" stroke-width="3.2"/>
+        ${pinMarkup}
+
+        <!-- Golden Wind-Up Key on Right Side -->
+        <g transform="translate(668, 348)">
+          <rect x="0" y="-8" width="42" height="16" rx="6" fill="#E5B44B" stroke="${INK}" stroke-width="3.2"/>
+          <ellipse cx="56" cy="-18" rx="18" ry="14" fill="#F4D378" stroke="${INK}" stroke-width="3.4"/>
+          <ellipse cx="56" cy="18" rx="18" ry="14" fill="#F4D378" stroke="${INK}" stroke-width="3.4"/>
+          <circle cx="56" cy="0" r="10" fill="#E5B44B" stroke="${INK}" stroke-width="3"/>
+        </g>
+      </g>
+    </g>
+  </svg>`}function renderMusicBoxSceneSvg(sceneId){return renderMusicBoxStageSvg(sceneId==="starlight_lullaby_shelf"?{sceneId:"starlight_lullaby_shelf",finishId:"sky_pastel",figurineId:"floating_whale",activeStep:2,melodySteps:[0,2,3,1],isPlaying:!0,eveningMode:!0}:{sceneId:"cozy_musicbox_bench",finishId:"walnut",figurineId:"dancing_fox",activeStep:0,melodySteps:[0,2,3,1],isPlaying:!0,eveningMode:!1})}function playMusicBoxNote(noteIdx=0,soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx,note=MUSICBOX_NOTES_4[Math.abs(noteIdx)%MUSICBOX_NOTES_4.length],osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.setValueAtTime(note.freq,ctx.currentTime),gain.gain.setValueAtTime(.001,ctx.currentTime),gain.gain.exponentialRampToValueAtTime(.13,ctx.currentTime+.015),gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.45),osc.connect(gain),gain.connect(ctx.destination),osc.start(),osc.stop(ctx.currentTime+.48)}catch{}}function playMusicBoxMelody(steps=[0,2,3,1],soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;steps.slice(0,4).forEach((noteIdx,i)=>{const note=MUSICBOX_NOTES_4[Math.abs(noteIdx)%MUSICBOX_NOTES_4.length],t=ctx.currentTime+i*.34,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.setValueAtTime(note.freq,t),gain.gain.setValueAtTime(.001,t),gain.gain.exponentialRampToValueAtTime(.13,t+.015),gain.gain.exponentialRampToValueAtTime(.001,t+.42),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.45)})}catch{}}function exportAllPack91Svgs(){const out={};for(const sc of MUSICBOX_SCENES_2)out[`scene-${sc.id}.svg`]=renderMusicBoxSceneSvg(sc.id);for(const fig of MUSICBOX_FIGURINES_4)out[`figurine-${fig.id}.svg`]=renderMusicBoxFigurineSvg(fig.id);for(const fin of MUSICBOX_FINISHES_4)out[`finish-${fin.id}.svg`]=renderMusicBoxFinishSvg(fin.id);return out}typeof window<"u"&&(window.BDS_PACK91={MUSICBOX_SCENES_2,MUSICBOX_FINISHES_4,MUSICBOX_FIGURINES_4,MUSICBOX_NOTES_4,renderMusicBoxFigurineSvg,renderMusicBoxFinishSvg,renderMusicBoxStageSvg,renderMusicBoxSceneSvg,playMusicBoxNote,playMusicBoxMelody,exportAllPack91Svgs})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}const WINDMILL_SCENES_2=[{id:"breezy_pinwheel_hill",titleTr:"G\xFCne\u015Fli R\xFCzg\xE2r De\u011Firmeni Tepesi",titleEn:"Sunny Windmill & Pinwheel Hill",subtitleTr:"K\xE2\u011F\u0131t f\u0131r\u0131lda\u011F\u0131n\u0131 tasarla, esintiyi ayarla ve yel de\u011Firmenini d\xF6nd\xFCr!"},{id:"golden_breeze_meadow",titleTr:"Alt\u0131n Meltem & R\xFCzg\xE2r \xC7an\u0131 \xC7ay\u0131r\u0131",titleEn:"Golden Breeze & Wind Chime Meadow",subtitleTr:"Temiz r\xFCzg\xE2r enerjisi de\u011Firmenleri ve f\u0131r\u0131ldaklar\u0131 usulca d\xF6nd\xFCr\xFCr."}],PINWHEEL_PALETTES_4=[{id:"rainbow",nameTr:"G\xF6kku\u015Fa\u011F\u0131",nameEn:"Rainbow",colors:["#E07A5F","#F2CA5E","#79AD83","#6FA6CE"]},{id:"sunset",nameTr:"G\xFCn Bat\u0131m\u0131",nameEn:"Sunset",colors:["#E58C7C","#F4B860","#E8995E","#D87A88"]},{id:"meadow",nameTr:"Bahar \xC7ay\u0131r\u0131",nameEn:"Spring Meadow",colors:["#79AD83","#B4D48E","#F2CA5E","#88BFC9"]},{id:"sky_cloud",nameTr:"Bulut Mavisi",nameEn:"Cloud Sky",colors:["#6FA6CE","#9AC5E2","#F7D98C","#A695CC"]}],PINWHEEL_CENTERS_4=[{id:"sun",nameTr:"G\xFCne\u015F D\xFC\u011Fmesi",nameEn:"Sun Button",fill:"#F2CA5E"},{id:"daisy",nameTr:"Papatya D\xFC\u011Fmesi",nameEn:"Daisy Button",fill:"#FAF4E8"},{id:"star",nameTr:"Y\u0131ld\u0131z D\xFC\u011Fmesi",nameEn:"Star Button",fill:"#E5B44B"},{id:"heart",nameTr:"Kalp D\xFC\u011Fmesi",nameEn:"Heart Button",fill:"#E5857C"}],BREEZE_LEVELS_3=[{level:1,nameTr:"Hafif Meltem",nameEn:"Gentle Breeze",factTr:"Hafif meltem papatyalar\u0131 sallar ve k\xE2\u011F\u0131t f\u0131r\u0131lda\u011F\u0131 usulca d\xF6nd\xFCr\xFCr!",factEn:"A gentle breeze sways the daisies and turns the paper pinwheel softly!"},{level:2,nameTr:"Ne\u015Feli R\xFCzg\xE2r",nameEn:"Cheerful Wind",factTr:"R\xFCzg\xE2r de\u011Firmenleri temiz r\xFCzg\xE2r g\xFCc\xFCyle do\u011Fay\u0131 koruyarak elektrik \xFCretir!",factEn:"Windmills turn clean wind power into friendly energy for our planet!"},{level:3,nameTr:"G\xF6kku\u015Fa\u011F\u0131 Esintisi",nameEn:"Rainbow Gust",factTr:"G\xF6kku\u015Fa\u011F\u0131 esintisiyle hem f\u0131r\u0131ldak hem de\u011Firmen kanatlar\u0131 r\xFCzg\xE2r \xE7anlar\u0131yla dans eder!",factEn:"With a rainbow gust, both pinwheel and windmill blades dance with wind chimes!"}];function drawPinwheelGlyph(paletteId,centerId,cx,cy,scale=1,angleDeg=0){const pal=PINWHEEL_PALETTES_4.find(p=>p.id===paletteId)||PINWHEEL_PALETTES_4[0],ctr=PINWHEEL_CENTERS_4.find(c=>c.id===centerId)||PINWHEEL_CENTERS_4[0],blades=[0,90,180,270].map((rot,i)=>`<g transform="rotate(${rot})">
+      <path d="M0,0 L-12,-46 C4,-54 28,-38 22,-16 Z" fill="${pal.colors[i]}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+    </g>`).join("");return`<g transform="translate(${cx},${cy}) scale(${scale})">
+    <rect x="-5" y="0" width="10" height="84" rx="5" fill="#C48F5C" stroke="${INK}" stroke-width="3"/>
+    <g transform="rotate(${angleDeg})">
+      ${blades}
+      <circle cx="0" cy="0" r="14" fill="${ctr.fill}" stroke="${INK}" stroke-width="3"/>
+      <circle cx="0" cy="0" r="4.5" fill="${INK}"/>
+    </g>
+  </g>`}function renderPinwheelDesignSvg(paletteId){const pal=PINWHEEL_PALETTES_4.find(p=>p.id===paletteId)||PINWHEEL_PALETTES_4[0],fid=`p92_pin_${pal.id}_paper`;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="${pal.nameTr}">
+    <defs>${paperFilterDef(fid)}</defs>
+    <g filter="url(#${fid})">
+      <rect x="14" y="14" width="192" height="192" rx="34" fill="#FAF4E8" stroke="${INK}" stroke-width="4"/>
+      <circle cx="110" cy="100" r="64" fill="#EBF4F8"/>
+      ${drawPinwheelGlyph(pal.id,"sun",110,96,1.15,18)}
+    </g>
+  </svg>`}function renderPinwheelCenterSvg(centerId){const ctr=PINWHEEL_CENTERS_4.find(c=>c.id===centerId)||PINWHEEL_CENTERS_4[0],fid=`p92_ctr_${ctr.id}_paper`;let shape=`<circle cx="110" cy="110" r="42" fill="${ctr.fill}" stroke="${INK}" stroke-width="4"/>`;return ctr.id==="star"?shape=`<path d="M110,58 L124,90 L160,94 L132,118 L140,152 L110,134 L80,152 L88,118 L60,94 L96,90 Z" fill="${ctr.fill}" stroke="${INK}" stroke-width="3.8" stroke-linejoin="round"/>`:ctr.id==="heart"?shape=`<path d="M110,152 C66,122 58,84 82,70 C95,62 105,70 110,82 C115,70 125,62 138,70 C162,84 154,122 110,152 Z" fill="${ctr.fill}" stroke="${INK}" stroke-width="3.8" stroke-linejoin="round"/>`:ctr.id==="daisy"&&(shape=`<g>
+      <circle cx="110" cy="74" r="18" fill="#FAF4E8" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="146" cy="110" r="18" fill="#FAF4E8" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="110" cy="146" r="18" fill="#FAF4E8" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="74" cy="110" r="18" fill="#FAF4E8" stroke="${INK}" stroke-width="3.2"/>
+      <circle cx="110" cy="110" r="20" fill="#F2CA5E" stroke="${INK}" stroke-width="3.4"/>
+    </g>`),`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="${ctr.nameTr}">
+    <defs>${paperFilterDef(fid)}</defs>
+    <g filter="url(#${fid})">
+      <rect x="14" y="14" width="192" height="192" rx="34" fill="#FAF4E8" stroke="${INK}" stroke-width="4"/>
+      <circle cx="110" cy="110" r="66" fill="#F2E8D5"/>
+      ${shape}
+    </g>
+  </svg>`}function renderWindmillHillStageSvg(opts={}){const{paletteId="rainbow",centerId="sun",breezeLevel=2,spinStep=0,sceneId="breezy_pinwheel_hill"}=opts,fid=`p92_stage_${sceneId}_paper`,lvl=Math.max(1,Math.min(3,Number(breezeLevel)||1)),bladeAngle=(Number(spinStep)||0)*(25+lvl*18)%360,skyTop=sceneId==="golden_breeze_meadow"?"#FBE8C5":"#D5EEF8",windSwirls=Array.from({length:lvl}).map((_,i)=>{const y=108+i*52,x=110+i*44;return`<path d="M${x},${y} C${x+65},${y-14} ${x+125},${y+12} ${x+184},${y-4} C${x+206},${y-10} ${x+206},${y-30} ${x+186},${y-28}" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.88"/>`}).join("");return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="R\xFCzg\xE2r De\u011Firmeni ve F\u0131r\u0131ldak Tepesi">
+    <defs>
+      ${paperFilterDef(fid)}
+      <linearGradient id="p92_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${skyTop}"/>
+        <stop offset="100%" stop-color="#FAF6EC"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${fid})">
+      <rect width="960" height="540" fill="url(#p92_sky)"/>
+      <circle cx="144" cy="94" r="46" fill="#F9DB83" stroke="${INK}" stroke-width="3.5"/>
+      ${windSwirls}
+
+      <!-- Rolling Green Hills -->
+      <path d="M0,360 Q260,268 540,340 T960,316 L960,540 L0,540 Z" fill="#C4DEB0" stroke="${INK}" stroke-width="3.5"/>
+      <path d="M0,418 Q360,368 680,418 T960,404 L960,540 L0,540 Z" fill="#9FC589" stroke="${INK}" stroke-width="3.5"/>
+
+      <!-- Storybook Windmill on Left-Center Hill -->
+      <g transform="translate(330, 312)">
+        <polygon points="-58,86 -36,-116 36,-116 58,86" fill="#FAF2E4" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M-48,-112 C-48,-168 48,-168 48,-112 Z" fill="#D96B52" stroke="${INK}" stroke-width="4"/>
+        <path d="M-20,86 L-20,28 A20,20 0 0,1 20,28 L20,86 Z" fill="#B98454" stroke="${INK}" stroke-width="3.4"/>
+        <circle cx="0" cy="-36" r="16" fill="#8CC5E3" stroke="${INK}" stroke-width="3.2"/>
+        <!-- Spinning Windmill Sails -->
+        <g transform="translate(0, -104) rotate(${bladeAngle})">
+          <g>
+            <line x1="-138" y1="0" x2="138" y2="0" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
+            <line x1="0" y1="-138" x2="0" y2="138" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
+            <rect x="26" y="-26" width="102" height="24" rx="6" fill="#F2CA5E" stroke="${INK}" stroke-width="3"/>
+            <rect x="-128" y="2" width="102" height="24" rx="6" fill="#79AD83" stroke="${INK}" stroke-width="3"/>
+            <rect x="2" y="26" width="24" height="102" rx="6" fill="#6FA6CE" stroke="${INK}" stroke-width="3"/>
+            <rect x="-26" y="-128" width="24" height="102" rx="6" fill="#E07A5F" stroke="${INK}" stroke-width="3"/>
+            <circle cx="0" cy="0" r="16" fill="#FAF4E8" stroke="${INK}" stroke-width="3.6"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- Child's Crafted Pinwheel Standing Tall on Right Meadow -->
+      ${drawPinwheelGlyph(paletteId,centerId,682,294,1.85,bladeAngle*1.4)}
+
+      <!-- Meadow Daisies -->
+      <g>
+        <circle cx="152" cy="462" r="10" fill="#FAF4E8" stroke="${INK}" stroke-width="2.2"/>
+        <circle cx="152" cy="462" r="4" fill="#F2CA5E"/>
+        <circle cx="524" cy="474" r="10" fill="#FAF4E8" stroke="${INK}" stroke-width="2.2"/>
+        <circle cx="524" cy="474" r="4" fill="#F2CA5E"/>
+        <circle cx="834" cy="456" r="10" fill="#FAF4E8" stroke="${INK}" stroke-width="2.2"/>
+        <circle cx="834" cy="456" r="4" fill="#F2CA5E"/>
+      </g>
+    </g>
+  </svg>`}function renderWindmillSceneSvg(sceneId){return renderWindmillHillStageSvg(sceneId==="golden_breeze_meadow"?{sceneId:"golden_breeze_meadow",paletteId:"sunset",centerId:"star",breezeLevel:3,spinStep:2}:{sceneId:"breezy_pinwheel_hill",paletteId:"rainbow",centerId:"sun",breezeLevel:2,spinStep:1})}function playWindmillBreezeCue(breezeLevel=2,soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[[523.25,659.25],[587.33,783.99,880],[659.25,783.99,1046.5,1174.66]][Math.max(0,Math.min(2,(breezeLevel||1)-1))].forEach((freq,i)=>{const t=ctx.currentTime+i*.08,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine",osc.frequency.setValueAtTime(freq,t),gain.gain.setValueAtTime(.001,t),gain.gain.exponentialRampToValueAtTime(.11,t+.02),gain.gain.exponentialRampToValueAtTime(.001,t+.34),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.36)})}catch{}}function exportAllPack92Svgs(){const out={};for(const sc of WINDMILL_SCENES_2)out[`scene-${sc.id}.svg`]=renderWindmillSceneSvg(sc.id);for(const pal of PINWHEEL_PALETTES_4)out[`pinwheel-${pal.id}.svg`]=renderPinwheelDesignSvg(pal.id);for(const ctr of PINWHEEL_CENTERS_4)out[`center-${ctr.id}.svg`]=renderPinwheelCenterSvg(ctr.id);return out}typeof window<"u"&&(window.BDS_PACK92={WINDMILL_SCENES_2,PINWHEEL_PALETTES_4,PINWHEEL_CENTERS_4,BREEZE_LEVELS_3,renderPinwheelDesignSvg,renderPinwheelCenterSvg,renderWindmillHillStageSvg,renderWindmillSceneSvg,playWindmillBreezeCue,exportAllPack92Svgs})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}function escapeXml(str){return String(str||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;")}const POSTOFFICE_SCENES_2=[{id:"pastel_letter_desk",titleTr:"S\u0131cak Posta Pulu & Mektup Masas\u0131",titleEn:"Cozy Postage Stamp & Letter Desk",subtitleTr:"Sevdi\u011Fin birine \xF6zel pul ve m\xFCh\xFCrle mektup haz\u0131rla ve indir!"},{id:"sunny_mailbox_corner",titleTr:"G\xFCne\u015Fli Posta Kutusu K\xF6\u015Fesi",titleEn:"Sunny Storybook Mailbox Corner",subtitleTr:"Sevgi dolu her mektup kalpleri s\u0131cac\u0131k yapar."}],LETTER_RECIPIENTS_4=[{id:"mom",nameTr:"Can\u0131m Annem",nameEn:"Dear Mom",noteTr:"Seni kocaman seviyorum, iyi ki vars\u0131n!",noteEn:"I love you so much, thank you for everything!"},{id:"dad",nameTr:"Can\u0131m Babam",nameEn:"Dear Dad",noteTr:"Seninle oyun oynamak en g\xFCzel macera!",noteEn:"Playing together with you is the best adventure!"},{id:"grandparent",nameTr:"Sevgili B\xFCy\xFCkanne & B\xFCy\xFCkbaba",nameEn:"Dear Grandparents",noteTr:"S\u0131cac\u0131k masallar\u0131n\u0131z ve sar\u0131lman\u0131z i\xE7in te\u015Fekk\xFCrler!",noteEn:"Thank you for your warm stories and cozy hugs!"},{id:"friend",nameTr:"En \u0130yi Arkada\u015F\u0131m",nameEn:"My Best Friend",noteTr:"Birlikte g\xFClmek ve payla\u015Fmak harika!",noteEn:"Laughing and sharing together is wonderful!"}],POSTAGE_STAMPS_4=[{id:"post_butterfly",nameTr:"Mavi Kelebek Pulu",nameEn:"Blue Butterfly Stamp",bg:"#E3F1FA",fill:"#6FA6CE"},{id:"post_rainbow",nameTr:"G\xF6kku\u015Fa\u011F\u0131 Pulu",nameEn:"Rainbow Stamp",bg:"#FDF3E1",fill:"#E07A5F"},{id:"post_sailboat",nameTr:"Yelkenli Pulu",nameEn:"Sailboat Stamp",bg:"#E5F3EC",fill:"#5C9E6E"},{id:"post_sunflower",nameTr:"Ay\xE7i\xE7e\u011Fi Pulu",nameEn:"Sunflower Stamp",bg:"#FCF2D9",fill:"#E8B84B"}],WAX_SEALS_4=[{id:"seal_berry",nameTr:"\xC7ilek K\u0131rm\u0131z\u0131s\u0131",nameEn:"Berry Red",fill:"#D96B52"},{id:"seal_gold",nameTr:"Bal Alt\u0131n\u0131",nameEn:"Honey Gold",fill:"#E5B44B"},{id:"seal_sage",nameTr:"Orman Ye\u015Fili",nameEn:"Forest Sage",fill:"#79AD83"},{id:"seal_sky",nameTr:"G\xF6ky\xFCz\xFC Mavisi",nameEn:"Sky Blue",fill:"#6FA6CE"}];function drawStampArt(stampId,cx,cy,scale=1){const st=POSTAGE_STAMPS_4.find(s=>s.id===stampId)||POSTAGE_STAMPS_4[0];let motif="";return st.id==="post_butterfly"?motif=`<g>
+      <ellipse cx="-16" cy="-8" rx="16" ry="14" fill="#6FA6CE" stroke="${INK}" stroke-width="2.8"/>
+      <ellipse cx="16" cy="-8" rx="16" ry="14" fill="#6FA6CE" stroke="${INK}" stroke-width="2.8"/>
+      <ellipse cx="-13" cy="12" rx="12" ry="11" fill="#9AC5E2" stroke="${INK}" stroke-width="2.6"/>
+      <ellipse cx="13" cy="12" rx="12" ry="11" fill="#9AC5E2" stroke="${INK}" stroke-width="2.6"/>
+      <rect x="-4" y="-16" width="8" height="36" rx="4" fill="${INK}"/>
+    </g>`:st.id==="post_rainbow"?motif=`<g fill="none" stroke-linecap="round">
+      <path d="M-28,16 A28,28 0 0,1 28,16" stroke="#E07A5F" stroke-width="7"/>
+      <path d="M-21,16 A21,21 0 0,1 21,16" stroke="#F2CA5E" stroke-width="7"/>
+      <path d="M-14,16 A14,14 0 0,1 14,16" stroke="#79AD83" stroke-width="7"/>
+      <path d="M-7,16 A7,7 0 0,1 7,16" stroke="#6FA6CE" stroke-width="6"/>
+    </g>`:st.id==="post_sailboat"?motif=`<g>
+      <polygon points="-24,10 24,10 16,24 -16,24" fill="#C98A5B" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+      <line x1="0" y1="10" x2="0" y2="-24" stroke="${INK}" stroke-width="3.2"/>
+      <polygon points="2,-22 24,4 2,4" fill="#FAF4E8" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
+      <polygon points="-2,-16 -20,4 -2,4" fill="#79AD83" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
+    </g>`:motif=`<g>
+      <circle cx="0" cy="-16" r="10" fill="#F2CA5E" stroke="${INK}" stroke-width="2.4"/>
+      <circle cx="16" cy="0" r="10" fill="#F2CA5E" stroke="${INK}" stroke-width="2.4"/>
+      <circle cx="0" cy="16" r="10" fill="#F2CA5E" stroke="${INK}" stroke-width="2.4"/>
+      <circle cx="-16" cy="0" r="10" fill="#F2CA5E" stroke="${INK}" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="12" fill="#8C623F" stroke="${INK}" stroke-width="2.8"/>
+    </g>`,`<g transform="translate(${cx},${cy}) scale(${scale})">
+    <rect x="-42" y="-48" width="84" height="96" rx="8" fill="#FFFDF8" stroke="${INK}" stroke-width="3.2" stroke-dasharray="6 4"/>
+    <rect x="-34" y="-40" width="68" height="80" rx="5" fill="${st.bg}" stroke="${INK}" stroke-width="2.4"/>
+    ${motif}
+  </g>`}function renderPostageStampSvg(stampId){const st=POSTAGE_STAMPS_4.find(s=>s.id===stampId)||POSTAGE_STAMPS_4[0],fid=`p93_st_${st.id}_paper`;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="${st.nameTr}">
+    <defs>${paperFilterDef(fid)}</defs>
+    <g filter="url(#${fid})">
+      <rect x="14" y="14" width="192" height="192" rx="34" fill="#FAF4E8" stroke="${INK}" stroke-width="4"/>
+      ${drawStampArt(st.id,110,110,1.48)}
+    </g>
+  </svg>`}function renderWaxSealSvg(sealId){const sl=WAX_SEALS_4.find(s=>s.id===sealId)||WAX_SEALS_4[0],fid=`p93_sl_${sl.id}_paper`;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="${sl.nameTr}">
+    <defs>${paperFilterDef(fid)}</defs>
+    <g filter="url(#${fid})">
+      <rect x="14" y="14" width="192" height="192" rx="34" fill="#FAF4E8" stroke="${INK}" stroke-width="4"/>
+      <circle cx="110" cy="110" r="60" fill="${sl.fill}" stroke="${INK}" stroke-width="4"/>
+      <circle cx="110" cy="110" r="44" fill="none" stroke="#FAF4E8" stroke-width="3.2" opacity="0.8"/>
+      <path d="M110,136 C82,116 78,92 94,82 C102,77 108,82 110,90 C112,82 118,77 126,82 C142,92 138,116 110,136 Z" fill="#FAF4E8" stroke="${INK}" stroke-width="2.6"/>
+    </g>
+  </svg>`}function renderPostOfficeDeskStageSvg(opts={}){const{recipientId="mom",stampId="post_butterfly",sealId="seal_berry",childName="Defne",stamped=!0,sceneId="pastel_letter_desk"}=opts,fid=`p93_stage_${sceneId}_paper`,rec=LETTER_RECIPIENTS_4.find(r=>r.id===recipientId)||LETTER_RECIPIENTS_4[0],seal=WAX_SEALS_4.find(s=>s.id===sealId)||WAX_SEALS_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Minik Posta Pul At\xF6lyesi Sahnesi">
+    <defs>
+      ${paperFilterDef(fid)}
+      <linearGradient id="p93_desk" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F6ECDC"/>
+        <stop offset="100%" stop-color="#E7D4BA"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#${fid})">
+      <rect width="960" height="540" fill="url(#p93_desk)"/>
+
+      <!-- Warm Stationery Desk Accent Mat -->
+      <rect x="44" y="40" width="872" height="460" rx="34" fill="#FAF5EB" stroke="${INK}" stroke-width="3.6"/>
+
+      <!-- Large Tactile Envelope Centerpiece -->
+      <g transform="translate(480, 276)">
+        <rect x="-320" y="-178" width="640" height="356" rx="26" fill="#FFFDF8" stroke="${INK}" stroke-width="4.2"/>
+        <!-- Airmail Trim Bar -->
+        <rect x="-302" y="-160" width="604" height="10" rx="5" fill="#7BAED0" opacity="0.55"/>
+        <rect x="-302" y="150" width="604" height="10" rx="5" fill="#D96B52" opacity="0.55"/>
+
+        <!-- Envelope Top Flap Lines -->
+        <path d="M-312,-168 L0,18 L312,-168" fill="none" stroke="${INK}" stroke-width="3" opacity="0.32"/>
+
+        <!-- Postage Stamp Top Right -->
+        ${drawStampArt(stampId,232,-88,1.02)}
+
+        <!-- Gentle Postmark Waves if Stamped -->
+        ${stamped?`<g stroke="#8C623F" stroke-width="2.6" fill="none" opacity="0.72">
+          <circle cx="144" cy="-90" r="28"/>
+          <text x="144" y="-85" text-anchor="middle" font-size="11" font-weight="800" fill="#8C623F" stroke="none" font-family="ui-rounded, system-ui, sans-serif">MASAL POSTA</text>
+          <path d="M174,-104 Q194,-112 214,-104"/>
+          <path d="M174,-90 Q194,-98 214,-90"/>
+          <path d="M174,-76 Q194,-84 214,-76"/>
+        </g>`:""}
+
+        <!-- Address & Warm Message Lines -->
+        <text x="-272" y="-76" font-size="18" font-weight="700" fill="#8C6D53" font-family="ui-rounded, system-ui, sans-serif">Kime:</text>
+        <text x="-272" y="-36" font-size="30" font-weight="900" fill="${INK}" font-family="ui-rounded, system-ui, sans-serif">${escapeXml(rec.nameTr)}</text>
+        <line x1="-272" y1="-20" x2="72" y2="-20" stroke="#DFD3C3" stroke-width="3"/>
+
+        <text x="-272" y="44" font-size="20" font-weight="700" fill="#5D4E44" font-family="ui-rounded, system-ui, sans-serif">${escapeXml(rec.noteTr)}</text>
+        <line x1="-272" y1="62" x2="260" y2="62" stroke="#DFD3C3" stroke-width="2.5"/>
+
+        <text x="-272" y="114" font-size="18" font-weight="800" fill="#8C623F" font-family="ui-rounded, system-ui, sans-serif">Sevgilerle, ${escapeXml(childName)}</text>
+
+        <!-- Center Wax Seal -->
+        <g transform="translate(220, 102)">
+          <circle cx="0" cy="0" r="34" fill="${seal.fill}" stroke="${INK}" stroke-width="3.6"/>
+          <circle cx="0" cy="0" r="24" fill="none" stroke="#FAF4E8" stroke-width="2.4" opacity="0.85"/>
+          <path d="M0,14 C-14,4 -16,-8 -8,-13 C-4,-15 -1,-12 0,-8 C1,-12 4,-15 8,-13 C16,-8 14,4 0,14 Z" fill="#FAF4E8"/>
+        </g>
+      </g>
+    </g>
+  </svg>`}function renderPostOfficeSceneSvg(sceneId){return renderPostOfficeDeskStageSvg(sceneId==="sunny_mailbox_corner"?{sceneId:"sunny_mailbox_corner",recipientId:"grandparent",stampId:"post_sunflower",sealId:"seal_gold",childName:"Defne",stamped:!0}:{sceneId:"pastel_letter_desk",recipientId:"mom",stampId:"post_butterfly",sealId:"seal_berry",childName:"Defne",stamped:!0})}function buildLoveLetterCardSvg(opts={}){const{childName="Defne",recipientId="mom",stampId="post_butterfly",sealId="seal_berry"}=opts,fid="p93_letter_card_paper",rec=LETTER_RECIPIENTS_4.find(r=>r.id===recipientId)||LETTER_RECIPIENTS_4[0],seal=WAX_SEALS_4.find(s=>s.id===sealId)||WAX_SEALS_4[0],safeName=escapeXml(childName||"Minik K\xE2\u015Fif");return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="${safeName} Sevgi Mektubu">
+    <defs>${paperFilterDef(fid)}</defs>
+    <g filter="url(#${fid})">
+      <rect width="1200" height="800" fill="#F5EBDC"/>
+      <rect x="44" y="44" width="1112" height="712" rx="40" fill="#FFFDF8" stroke="${INK}" stroke-width="5"/>
+      <rect x="70" y="70" width="1060" height="660" rx="28" fill="none" stroke="#E0C9A6" stroke-width="3.5" stroke-dasharray="10 8"/>
+
+      <!-- Postage Stamp & Postmark -->
+      ${drawStampArt(stampId,996,198,1.45)}
+      <g stroke="#8C623F" stroke-width="3" fill="none" opacity="0.72">
+        <circle cx="844" cy="198" r="42"/>
+        <text x="844" y="194" text-anchor="middle" font-size="14" font-weight="800" fill="#8C623F" stroke="none" font-family="ui-rounded, system-ui, sans-serif">MASAL</text>
+        <text x="844" y="212" text-anchor="middle" font-size="14" font-weight="800" fill="#8C623F" stroke="none" font-family="ui-rounded, system-ui, sans-serif">POSTA</text>
+      </g>
+
+      <text x="120" y="158" font-size="24" font-weight="800" fill="#8C6D53" font-family="ui-rounded, system-ui, sans-serif">BOYA \xB7 DUY \xB7 S\xD6YLE \xB7 SEVG\u0130 MEKTUBU</text>
+      <text x="120" y="256" font-size="48" font-weight="900" fill="${INK}" font-family="ui-rounded, system-ui, sans-serif">${escapeXml(rec.nameTr)},</text>
+      <line x1="120" y1="286" x2="730" y2="286" stroke="#E2D5C3" stroke-width="4"/>
+
+      <text x="120" y="392" font-size="32" font-weight="700" fill="#4B3E36" font-family="ui-rounded, system-ui, sans-serif">${escapeXml(rec.noteTr)}</text>
+      <text x="120" y="454" font-size="24" font-weight="600" fill="#78685D" font-family="ui-rounded, system-ui, sans-serif">${escapeXml(rec.noteEn)}</text>
+
+      <line x1="120" y1="534" x2="960" y2="534" stroke="#E2D5C3" stroke-width="3"/>
+      <text x="120" y="624" font-size="34" font-weight="900" fill="#8C623F" font-family="ui-rounded, system-ui, sans-serif">Kocaman sevgilerle, ${safeName}</text>
+
+      <!-- Wax Seal Bottom Right -->
+      <g transform="translate(980, 608)">
+        <circle cx="0" cy="0" r="62" fill="${seal.fill}" stroke="${INK}" stroke-width="4.5"/>
+        <circle cx="0" cy="0" r="46" fill="none" stroke="#FAF4E8" stroke-width="3.2" opacity="0.85"/>
+        <path d="M0,26 C-26,8 -30,-14 -14,-24 C-6,-28 -1,-22 0,-14 C1,-22 6,-28 14,-24 C30,-14 26,8 0,26 Z" fill="#FAF4E8"/>
+      </g>
+    </g>
+  </svg>`}function playStampThumpCue(soundOn=!0){if(!(!soundOn||typeof window>"u"))try{const AudioCtx=__bdsSes();if(!AudioCtx)return;const ctx=new AudioCtx;[330,523.25].forEach((freq,i)=>{const t=ctx.currentTime+i*.08,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=i===0?"triangle":"sine",osc.frequency.setValueAtTime(freq,t),gain.gain.setValueAtTime(.001,t),gain.gain.exponentialRampToValueAtTime(.14,t+.015),gain.gain.exponentialRampToValueAtTime(.001,t+.24),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.26)})}catch{}}function exportAllPack93Svgs(){const out={};for(const sc of POSTOFFICE_SCENES_2)out[`scene-${sc.id}.svg`]=renderPostOfficeSceneSvg(sc.id);for(const st of POSTAGE_STAMPS_4)out[`stamp-${st.id}.svg`]=renderPostageStampSvg(st.id);for(const sl of WAX_SEALS_4)out[`seal-${sl.id}.svg`]=renderWaxSealSvg(sl.id);return out}typeof window<"u"&&(window.BDS_PACK93={POSTOFFICE_SCENES_2,LETTER_RECIPIENTS_4,POSTAGE_STAMPS_4,WAX_SEALS_4,renderPostageStampSvg,renderWaxSealSvg,renderPostOfficeDeskStageSvg,renderPostOfficeSceneSvg,buildLoveLetterCardSvg,playStampThumpCue,exportAllPack93Svgs})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}const CLOCK_SCENES_2=[{id:"warm_clockmaker_wall",titleTr:"S\u0131cak Ah\u015Fap Saat\xE7i Duvar\u0131",titleEn:"Warm Wooden Clockmaker Wall",subtitleTr:"Saat kollar\u0131n\u0131 \xE7evir, penceredeki g\xFCn \u0131\u015F\u0131\u011F\u0131n\u0131 ve ne\u015Feli guguk ku\u015Funu izle!"},{id:"storybook_cuckoo_nook",titleTr:"Masal Evinin Guguklu K\xF6\u015Fesi",titleEn:"Storybook Cuckoo Clock Nook",subtitleTr:"Sabah, \xF6\u011Fle, ikindi ve ak\u015Fam saatlerini tatl\u0131 \xE7anlarla ke\u015Ffet."}],CLOCK_TIMES_4=[{id:"morning",hour:8,clockText:"08:00",hourAngle:240,nameTr:"Sabah \xB7 Kahvalt\u0131",nameEn:"Morning \xB7 Breakfast",shortTr:"Sabah",shortEn:"Morning",skyTop:"#FBE5B8",skyBottom:"#FFF6E3",accent:"#E8A849",lineTr:"Saat sekiz! G\xFCne\u015F g\xFCl\xFCms\xFCyor, s\xFCtl\xFC ve ball\u0131 kahvalt\u0131 vakti geldi!",lineEn:"It is eight o\u2019clock! The sun is smiling and it is breakfast time!"},{id:"noon",hour:12,clockText:"12:00",hourAngle:0,nameTr:"\xD6\u011Fle \xB7 Oyun",nameEn:"Noon \xB7 Playtime",shortTr:"\xD6\u011Fle",shortEn:"Noon",skyTop:"#A8D5EE",skyBottom:"#E9F5FB",accent:"#6FA6CE",lineTr:"Saat on iki! G\xF6ky\xFCz\xFC masmavi, bah\xE7ede ne\u015Feli oyun zaman\u0131!",lineEn:"It is twelve o\u2019clock! The sky is bright blue for happy playtime!"},{id:"afternoon",hour:16,clockText:"16:00",hourAngle:120,nameTr:"\u0130kindi \xB7 Masal",nameEn:"Afternoon \xB7 Storytime",shortTr:"\u0130kindi",shortEn:"Afternoon",skyTop:"#F3C59B",skyBottom:"#FDECD8",accent:"#D97C54",lineTr:"Saat d\xF6rt! Alt\u0131n \u0131\u015F\u0131k pencerede, s\u0131cac\u0131k resimli kitap okuma vakti!",lineEn:"It is four o\u2019clock! Golden light glows at the window for storytime!"},{id:"evening",hour:20,clockText:"20:00",hourAngle:240,nameTr:"Ak\u015Fam \xB7 Uyku",nameEn:"Evening \xB7 Bedtime",shortTr:"Ak\u015Fam",shortEn:"Evening",skyTop:"#4A5C82",skyBottom:"#7E8FB3",accent:"#F2CA5E",lineTr:"Saat sekiz, ak\u015Fam oldu! Y\u0131ld\u0131zlar parl\u0131yor, tatl\u0131 r\xFCyalara haz\u0131rlanma vakti!",lineEn:"It is eight in the evening! Stars are shining and bedtime is near!"}],CLOCK_FRAMES_4=[{id:"oak_cuckoo",nameTr:"S\u0131cak Me\u015Fe",nameEn:"Warm Oak",wood:"#B97C4F",roof:"#D96B52",trim:"#F2CA5E"},{id:"honey_pine",nameTr:"Bal \xC7am\u0131",nameEn:"Honey Pine",wood:"#D49E5A",roof:"#79AD83",trim:"#FFF5DC"},{id:"sky_chalet",nameTr:"G\xF6ky\xFCz\xFC Da\u011F Evi",nameEn:"Sky Chalet",wood:"#7EAED0",roof:"#D97C54",trim:"#F6E09E"},{id:"sage_cottage",nameTr:"Ada\xE7ay\u0131 Kul\xFCbesi",nameEn:"Sage Cottage",wood:"#84B48E",roof:"#C46D5E",trim:"#F7E7C4"}];function drawWindowSky(timeObj,x,y,w,h){let celestial="";return timeObj.id==="morning"?celestial=`<circle cx="${x+w*.35}" cy="${y+h*.52}" r="26" fill="#F4C553" stroke="${INK}" stroke-width="2.6"/>
+      <path d="M${x+w*.14},${y+h*.72} Q${x+w*.5},${y+h*.54} ${x+w*.88},${y+h*.74} L${x+w},${y+h} L${x},${y+h} Z" fill="#9BC38D" stroke="${INK}" stroke-width="2.4"/>`:timeObj.id==="noon"?celestial=`<circle cx="${x+w*.5}" cy="${y+h*.28}" r="24" fill="#F7D15C" stroke="${INK}" stroke-width="2.6"/>
+      <ellipse cx="${x+w*.25}" cy="${y+h*.5}" rx="28" ry="13" fill="#FFFDF8" stroke="${INK}" stroke-width="2.2"/>
+      <ellipse cx="${x+w*.74}" cy="${y+h*.44}" rx="24" ry="12" fill="#FFFDF8" stroke="${INK}" stroke-width="2.2"/>
+      <path d="M${x},${y+h*.78} Q${x+w*.5},${y+h*.65} ${x+w},${y+h*.78} L${x+w},${y+h} L${x},${y+h} Z" fill="#82B67C" stroke="${INK}" stroke-width="2.4"/>`:timeObj.id==="afternoon"?celestial=`<circle cx="${x+w*.72}" cy="${y+h*.56}" r="26" fill="#EB955B" stroke="${INK}" stroke-width="2.6"/>
+      <ellipse cx="${x+w*.32}" cy="${y+h*.35}" rx="30" ry="13" fill="#FCE7CC" stroke="${INK}" stroke-width="2.2"/>
+      <path d="M${x},${y+h*.76} Q${x+w*.45},${y+h*.64} ${x+w},${y+h*.76} L${x+w},${y+h} L${x},${y+h} Z" fill="#93A870" stroke="${INK}" stroke-width="2.4"/>`:celestial=`<path d="M${x+w*.66},${y+h*.24} A24,24 0 1,0 ${x+w*.78},${y+h*.48} A18,18 0 1,1 ${x+w*.66},${y+h*.24} Z" fill="#F8DE84" stroke="${INK}" stroke-width="2.4"/>
+      <circle cx="${x+w*.26}" cy="${y+h*.28}" r="4" fill="#FFF5C2"/>
+      <circle cx="${x+w*.44}" cy="${y+h*.2}" r="3.2" fill="#FFF5C2"/>
+      <circle cx="${x+w*.36}" cy="${y+h*.44}" r="3.4" fill="#FFF5C2"/>
+      <path d="M${x},${y+h*.76} Q${x+w*.5},${y+h*.64} ${x+w},${y+h*.76} L${x+w},${y+h} L${x},${y+h} Z" fill="#4E685C" stroke="${INK}" stroke-width="2.4"/>`,`<g>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="${timeObj.skyTop}" stroke="${INK}" stroke-width="3.6"/>
+    <rect x="${x+4}" y="${y+h*.45}" width="${w-8}" height="${h*.52}" rx="12" fill="${timeObj.skyBottom}" opacity="0.65"/>
+    <clipPath id="winClip_${timeObj.id}_${x}"><rect x="${x+2}" y="${y+2}" width="${w-4}" height="${h-4}" rx="16"/></clipPath>
+    <g clip-path="url(#winClip_${timeObj.id}_${x})">${celestial}</g>
+    <line x1="${x+w/2}" y1="${y}" x2="${x+w/2}" y2="${y+h}" stroke="${INK}" stroke-width="3.2"/>
+    <line x1="${x}" y1="${y+h/2}" x2="${x+w}" y2="${y+h/2}" stroke="${INK}" stroke-width="3.2"/>
+    <rect x="${x-10}" y="${y+h-4}" width="${w+20}" height="16" rx="8" fill="#D4A373" stroke="${INK}" stroke-width="3"/>
+  </g>`}function drawCuckooBird(cx,cy,open=!0){return open?`<g transform="translate(${cx},${cy})">
+    <rect x="-24" y="-22" width="48" height="44" rx="10" fill="#51382A" stroke="${INK}" stroke-width="3"/>
+    <rect x="-44" y="-22" width="20" height="44" rx="6" fill="#9E6A45" stroke="${INK}" stroke-width="2.8"/>
+    <rect x="24" y="-22" width="20" height="44" rx="6" fill="#9E6A45" stroke="${INK}" stroke-width="2.8"/>
+    <ellipse cx="0" cy="4" rx="16" ry="13" fill="#6FA6CE" stroke="${INK}" stroke-width="2.8"/>
+    <circle cx="0" cy="-8" r="11" fill="#6FA6CE" stroke="${INK}" stroke-width="2.8"/>
+    <polygon points="8,-8 20,-4 8,0" fill="#F2CA5E" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="3" cy="-10" r="2.4" fill="${INK}"/>
+    <path d="M-14,2 Q-26,-8 -20,8" fill="#9AC5E2" stroke="${INK}" stroke-width="2.4"/>
+    <path d="M24,-22 Q34,-34 44,-28" fill="none" stroke="#F2CA5E" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="48" cy="-32" r="5" fill="#F2CA5E" stroke="${INK}" stroke-width="2"/>
+  </g>`:`<g transform="translate(${cx},${cy})">
+      <rect x="-24" y="-22" width="48" height="44" rx="10" fill="#7D5236" stroke="${INK}" stroke-width="3"/>
+      <line x1="0" y1="-22" x2="0" y2="22" stroke="${INK}" stroke-width="2.8"/>
+      <circle cx="-7" cy="2" r="3" fill="#F2CA5E"/>
+      <circle cx="7" cy="2" r="3" fill="#F2CA5E"/>
+    </g>`}function drawClockDial(cx,cy,radius,hourAngle){const rad=(hourAngle-90)*Math.PI/180,hx=cx+Math.cos(rad)*(radius*.52),hy=cy+Math.sin(rad)*(radius*.52),mx=cx,my=cy-radius*.74,marks=[12,3,6,9].map((num,idx)=>{const a=(idx*90-90)*Math.PI/180,tx=cx+Math.cos(a)*(radius*.76),ty=cy+Math.sin(a)*(radius*.76)+7;return`<text x="${tx}" y="${ty}" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="22" font-weight="700" fill="${INK}">${num}</text>`}).join("");return`<g>
+    <circle cx="${cx}" cy="${cy}" r="${radius}" fill="#FFFDF6" stroke="${INK}" stroke-width="4.2"/>
+    <circle cx="${cx}" cy="${cy}" r="${radius-10}" fill="none" stroke="#E8DAC3" stroke-width="2.5" stroke-dasharray="6 6"/>
+    ${marks}
+    <line x1="${cx}" y1="${cy}" x2="${mx}" y2="${my}" stroke="#6FA6CE" stroke-width="6.5" stroke-linecap="round"/>
+    <line x1="${cx}" y1="${cy}" x2="${hx}" y2="${hy}" stroke="#D96B52" stroke-width="8.5" stroke-linecap="round"/>
+    <circle cx="${cx}" cy="${cy}" r="9" fill="#F2CA5E" stroke="${INK}" stroke-width="3"/>
+  </g>`}function renderCuckooClockStageSvg(opts={}){const frame=CLOCK_FRAMES_4.find(f=>f.id===opts.frameId)||CLOCK_FRAMES_4[0],timeObj=CLOCK_TIMES_4.find(t=>t.id===opts.timeId)||CLOCK_TIMES_4[0],cuckooOut=opts.cuckooOut!==!1,learnedCount=typeof opts.learnedCount=="number"?opts.learnedCount:1,wallBg=timeObj.id==="evening"||opts.eveningGlow?"#ECE3D3":"#FAF3E6";return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Minik Saat\xE7i Guguklu Saat Sahnesi">
+    <defs>
+      ${paperFilterDef("p94_stage_paper")}
+    </defs>
+    <g filter="url(#p94_stage_paper)">
+      <rect width="1280" height="720" fill="${wallBg}"/>
+      <rect x="0" y="545" width="1280" height="175" fill="#DFC8A6" stroke="${INK}" stroke-width="3.6"/>
+      <line x1="0" y1="560" x2="1280" y2="560" stroke="#C7AC84" stroke-width="3"/>
+
+      <!-- Left Storybook Window -->
+      ${drawWindowSky(timeObj,95,115,290,290)}
+
+      <!-- Center Wooden Cuckoo Clock -->
+      <g transform="translate(640,340)">
+        <!-- Chains & Pinecone Weights -->
+        <line x1="-58" y1="145" x2="-58" y2="270" stroke="${INK}" stroke-width="4" stroke-dasharray="7 5"/>
+        <line x1="58" y1="145" x2="58" y2="250" stroke="${INK}" stroke-width="4" stroke-dasharray="7 5"/>
+        <line x1="0" y1="145" x2="14" y2="265" stroke="${INK}" stroke-width="4.2"/>
+        <circle cx="16" cy="276" r="24" fill="#F2CA5E" stroke="${INK}" stroke-width="3.4"/>
+        <ellipse cx="-58" cy="285" rx="18" ry="26" fill="#A46B43" stroke="${INK}" stroke-width="3.2"/>
+        <ellipse cx="58" cy="265" rx="18" ry="26" fill="#A46B43" stroke="${INK}" stroke-width="3.2"/>
+
+        <!-- Chalet Body -->
+        <rect x="-150" y="-135" width="300" height="295" rx="22" fill="${frame.wood}" stroke="${INK}" stroke-width="4.4"/>
+        <polygon points="-192,-120 0,-260 192,-120 165,-96 0,-218 -165,-96" fill="${frame.roof}" stroke="${INK}" stroke-width="4.4" stroke-linejoin="round"/>
+        <circle cx="0" cy="-196" r="14" fill="${frame.trim}" stroke="${INK}" stroke-width="3"/>
+
+        <!-- Cuckoo Door -->
+        ${drawCuckooBird(0,-110,cuckooOut)}
+
+        <!-- Main Dial -->
+        ${drawClockDial(0,42,92,timeObj.hourAngle)}
+      </g>
+
+      <!-- Right Shelf & Daily Routine Plaque -->
+      <g transform="translate(915,140)">
+        <rect x="0" y="0" width="270" height="215" rx="24" fill="#FFFDF7" stroke="${INK}" stroke-width="3.8"/>
+        <text x="135" y="56" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="42" font-weight="700" fill="${INK}">${timeObj.clockText}</text>
+        <rect x="30" y="76" width="210" height="44" rx="14" fill="${timeObj.accent}" stroke="${INK}" stroke-width="2.8"/>
+        <text x="135" y="105" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="21" font-weight="700" fill="#FFFDF8">${timeObj.nameTr}</text>
+        <text x="135" y="154" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="18" font-weight="700" fill="#6A5B50">${timeObj.nameEn}</text>
+        <text x="135" y="190" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="16" font-weight="700" fill="#8A7666">Ke\u015Ffedilen Saat: ${Math.min(4,learnedCount)} / 4</text>
+      </g>
+
+      <!-- Friendly Umi Cub Listening Below -->
+      <g transform="translate(1045,515)">
+        <ellipse cx="0" cy="48" rx="48" ry="42" fill="#D38C5A" stroke="${INK}" stroke-width="3.6"/>
+        <ellipse cx="0" cy="54" rx="28" ry="26" fill="#F8E7CF"/>
+        <circle cx="-32" cy="-24" r="14" fill="#D38C5A" stroke="${INK}" stroke-width="3.4"/>
+        <circle cx="32" cy="-24" r="14" fill="#D38C5A" stroke="${INK}" stroke-width="3.4"/>
+        <circle cx="0" cy="-2" r="38" fill="#D38C5A" stroke="${INK}" stroke-width="3.6"/>
+        <ellipse cx="0" cy="8" rx="18" ry="13" fill="#F8E7CF"/>
+        <circle cx="-13" cy="-8" r="3.8" fill="${INK}"/>
+        <circle cx="13" cy="-8" r="3.8" fill="${INK}"/>
+        <circle cx="0" cy="3" r="4.5" fill="${INK}"/>
+        <path d="M-7,12 Q0,18 7,12" fill="none" stroke="${INK}" stroke-width="2.8" stroke-linecap="round"/>
+      </g>
+    </g>
+  </svg>`}function renderClockSceneSvg(sceneId){return renderCuckooClockStageSvg(sceneId==="storybook_cuckoo_nook"?{frameId:"sky_chalet",timeId:"afternoon",cuckooOut:!0,learnedCount:3}:{frameId:"oak_cuckoo",timeId:"morning",cuckooOut:!0,learnedCount:1})}function renderClockTimeCardSvg(timeId){const timeObj=CLOCK_TIMES_4.find(t=>t.id===timeId)||CLOCK_TIMES_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="${timeObj.nameTr}">
+    <defs>${paperFilterDef(`p94_t_${timeObj.id}_paper`)}</defs>
+    <g filter="url(#p94_t_${timeObj.id}_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="${timeObj.skyBottom}" stroke="${INK}" stroke-width="3.6"/>
+      ${drawClockDial(110,92,62,timeObj.hourAngle)}
+      <rect x="34" y="168" width="152" height="32" rx="12" fill="${timeObj.accent}" stroke="${INK}" stroke-width="2.6"/>
+      <text x="110" y="190" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="16" font-weight="700" fill="#FFFDF8">${timeObj.clockText} \xB7 ${timeObj.shortTr}</text>
+    </g>
+  </svg>`}function renderClockFrameEmblemSvg(frameId){const frame=CLOCK_FRAMES_4.find(f=>f.id===frameId)||CLOCK_FRAMES_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="${frame.nameTr}">
+    <defs>${paperFilterDef(`p94_f_${frame.id}_paper`)}</defs>
+    <g filter="url(#p94_f_${frame.id}_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="#FAF4E8" stroke="${INK}" stroke-width="3.6"/>
+      <g transform="translate(110,122) scale(0.42)">
+        <rect x="-130" y="-120" width="260" height="240" rx="20" fill="${frame.wood}" stroke="${INK}" stroke-width="7"/>
+        <polygon points="-168,-105 0,-225 168,-105 140,-80 0,-185 -140,-80" fill="${frame.roof}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+        ${drawCuckooBird(0,-90,!0)}
+        ${drawClockDial(0,32,68,240)}
+      </g>
+    </g>
+  </svg>`}function playCuckooChimeCue(hour=8,soundOn=!0){if(!soundOn||typeof window>"u")return;const AudioCtx=__bdsSes();if(AudioCtx)try{const ctx=new AudioCtx,base=hour===20?523.25:hour===16?587.33:hour===12?659.25:698.46;[base,base*.8,base,base*.8].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle";const t=ctx.currentTime+i*.19;osc.frequency.setValueAtTime(freq,t),gain.gain.setValueAtTime(.001,t),gain.gain.linearRampToValueAtTime(.11,t+.03),gain.gain.exponentialRampToValueAtTime(.001,t+.17),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.18)})}catch{}}function exportAllClockmakerSvgs(){const items=[];for(const s of CLOCK_SCENES_2)items.push({filename:`scene_${s.id}.svg`,category:"scene",label:s.titleTr,svg:renderClockSceneSvg(s.id)});for(const t of CLOCK_TIMES_4)items.push({filename:`time_${t.id}.svg`,category:"time_card",label:`${t.clockText} ${t.nameTr}`,svg:renderClockTimeCardSvg(t.id)});for(const f of CLOCK_FRAMES_4)items.push({filename:`frame_${f.id}.svg`,category:"clock_frame",label:f.nameTr,svg:renderClockFrameEmblemSvg(f.id)});return items}typeof window<"u"&&(window.BDS_PACK94={CLOCK_SCENES_2,CLOCK_TIMES_4,CLOCK_FRAMES_4,renderCuckooClockStageSvg,renderClockSceneSvg,renderClockTimeCardSvg,renderClockFrameEmblemSvg,playCuckooChimeCue,exportAllClockmakerSvgs})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}const KITE_SCENES_2=[{id:"daisy_kite_hill",titleTr:"Papatyal\u0131 U\xE7urtma Tepesi",titleEn:"Daisy Kite Meadow Hill",subtitleTr:"U\xE7urtman\u0131 se\xE7, kurdeleleri ba\u011Fla ve bulutlar\u0131n \xFCst\xFCne y\xFCkselt!"},{id:"cotton_cloud_ridge",titleTr:"Pamuk Bulutlu G\xF6kku\u015Fa\u011F\u0131 Tepesi",titleEn:"Cotton Cloud Rainbow Ridge",subtitleTr:"Tatl\u0131 esintiyle g\xF6ky\xFCz\xFCnde ne\u015Feyle s\xFCz\xFClen renkli u\xE7urtmalar."}],KITE_SHAPES_4=[{id:"diamond",nameTr:"Elmas U\xE7urtma",nameEn:"Diamond Kite",fill:"#E5B44B",accent:"#E07A5F",lineTr:"Elmas u\xE7urtma r\xFCzg\xE2r\u0131 yakalad\u0131, kurdeleleri g\xF6ky\xFCz\xFCnde dans ediyor!",lineEn:"The diamond kite caught the breeze and its ribbons dance in the sky!"},{id:"butterfly",nameTr:"Kelebek U\xE7urtma",nameEn:"Butterfly Kite",fill:"#8ABCE0",accent:"#F2CA5E",lineTr:"Kelebek u\xE7urtma pembe ve mavi kanatlar\u0131yla pamuk bulutlara selam veriyor!",lineEn:"The butterfly kite waves to the cotton clouds with soft blue wings!"},{id:"fish",nameTr:"Bal\u0131k U\xE7urtma",nameEn:"Sky Fish Kite",fill:"#E08253",accent:"#79AD83",lineTr:"G\xF6ky\xFCz\xFC bal\u0131\u011F\u0131 bulut denizinde usulca y\xFCz\xFCp kuyru\u011Funu sall\u0131yor!",lineEn:"The sky fish swims gently across the sea of clouds waving its tail!"},{id:"star",nameTr:"Y\u0131ld\u0131z U\xE7urtma",nameEn:"Star Kite",fill:"#F2CA5E",accent:"#9C88C4",lineTr:"Alt\u0131n y\u0131ld\u0131z u\xE7urtma g\xF6kku\u015Fa\u011F\u0131n\u0131n tam \xFCst\xFCnde \u0131\u015F\u0131l \u0131\u015F\u0131l s\xFCz\xFCl\xFCyor!",lineEn:"The golden star kite glides brightly right above the rainbow!"}],KITE_RIBBONS_4=[{id:"ribbon_coral",nameTr:"Mercan Kurdele",nameEn:"Coral Ribbon",color:"#E07A5F"},{id:"ribbon_gold",nameTr:"G\xFCne\u015F Kurdele",nameEn:"Sun Gold Ribbon",color:"#F2CA5E"},{id:"ribbon_mint",nameTr:"Nane Kurdele",nameEn:"Mint Ribbon",color:"#79AD83"},{id:"ribbon_sky",nameTr:"G\xF6ky\xFCz\xFC Kurdele",nameEn:"Sky Blue Ribbon",color:"#6FA6CE"}],KITE_ALTITUDES_3=[{level:1,nameTr:"\xC7ay\u0131r \xDCst\xFC",nameEn:"Over the Meadow",kiteX:540,kiteY:360,scale:.94},{level:2,nameTr:"Pamuk Bulutlar",nameEn:"Cotton Clouds",kiteX:675,kiteY:235,scale:1},{level:3,nameTr:"G\xF6kku\u015Fa\u011F\u0131 Tepesi",nameEn:"Rainbow Crest",kiteX:810,kiteY:138,scale:1.06}];function drawKiteBody(shapeId,cx,cy,scale=1){const shape=KITE_SHAPES_4.find(s=>s.id===shapeId)||KITE_SHAPES_4[0];return shape.id==="butterfly"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <ellipse cx="-32" cy="-16" rx="34" ry="26" fill="${shape.fill}" stroke="${INK}" stroke-width="3.6"/>
+      <ellipse cx="32" cy="-16" rx="34" ry="26" fill="${shape.fill}" stroke="${INK}" stroke-width="3.6"/>
+      <ellipse cx="-24" cy="20" rx="24" ry="20" fill="${shape.accent}" stroke="${INK}" stroke-width="3.4"/>
+      <ellipse cx="24" cy="20" rx="24" ry="20" fill="${shape.accent}" stroke="${INK}" stroke-width="3.4"/>
+      <circle cx="-32" cy="-18" r="10" fill="#FFFDF8" stroke="${INK}" stroke-width="2.4"/>
+      <circle cx="32" cy="-18" r="10" fill="#FFFDF8" stroke="${INK}" stroke-width="2.4"/>
+      <rect x="-7" y="-34" width="14" height="68" rx="7" fill="${INK}"/>
+    </g>`:shape.id==="fish"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <polygon points="-44,4 -74,-22 -64,4 -74,28" fill="${shape.accent}" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
+      <ellipse cx="2" cy="4" rx="52" ry="32" fill="${shape.fill}" stroke="${INK}" stroke-width="3.8"/>
+      <path d="M-12,-24 Q6,4 -12,32" fill="none" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round"/>
+      <path d="M12,-24 Q28,4 12,32" fill="none" stroke="${shape.accent}" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="30" cy="-4" r="5" fill="#FFFDF8" stroke="${INK}" stroke-width="2.4"/>
+      <circle cx="31" cy="-4" r="2.2" fill="${INK}"/>
+      <path d="M36,10 Q42,16 48,10" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>
+    </g>`:shape.id==="star"?`<g transform="translate(${cx},${cy}) scale(${scale})">
+      <polygon points="0,-58 17,-18 60,-14 26,12 37,54 0,30 -37,54 -26,12 -60,-14 -17,-18" fill="${shape.fill}" stroke="${INK}" stroke-width="3.8" stroke-linejoin="round"/>
+      <circle cx="0" cy="0" r="18" fill="${shape.accent}" stroke="${INK}" stroke-width="2.8"/>
+      <circle cx="-6" cy="-3" r="2.6" fill="#FFFDF8"/>
+      <circle cx="6" cy="-3" r="2.6" fill="#FFFDF8"/>
+      <path d="M-5,5 Q0,10 5,5" fill="none" stroke="#FFFDF8" stroke-width="2.4" stroke-linecap="round"/>
+    </g>`:`<g transform="translate(${cx},${cy}) scale(${scale})">
+    <polygon points="0,-60 48,-6 0,62 -48,-6" fill="${shape.fill}" stroke="${INK}" stroke-width="3.8" stroke-linejoin="round"/>
+    <polygon points="0,-60 48,-6 0,-6" fill="${shape.accent}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="0,62 -48,-6 0,-6" fill="#6FA6CE" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    <line x1="0" y1="-60" x2="0" y2="62" stroke="${INK}" stroke-width="3.2"/>
+    <line x1="-48" y1="-6" x2="48" y2="-6" stroke="${INK}" stroke-width="3.2"/>
+  </g>`}function renderKiteHillStageSvg(opts={}){const shape=KITE_SHAPES_4.find(s=>s.id===opts.shapeId)||KITE_SHAPES_4[0],ribbonCount=Math.max(1,Math.min(4,typeof opts.ribbonCount=="number"?opts.ribbonCount:3)),altitudeLevel=Math.max(1,Math.min(3,typeof opts.altitudeLevel=="number"?opts.altitudeLevel:2)),alt=KITE_ALTITUDES_3[altitudeLevel-1]||KITE_ALTITUDES_3[1],breezy=!!opts.breezyMode,tailNodes=KITE_RIBBONS_4.slice(0,ribbonCount).map((rib,idx)=>{const tx=alt.kiteX-38-idx*34,ty=alt.kiteY+62+idx*24+(idx%2===0?8:-8);return`<g transform="translate(${tx},${ty}) rotate(${breezy?-18:-8})">
+        <polygon points="-14,-8 0,0 -14,8" fill="${rib.color}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>
+        <polygon points="14,-8 0,0 14,8" fill="${rib.color}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="0" cy="0" r="4" fill="#FFFDF8" stroke="${INK}" stroke-width="2"/>
+      </g>`}).join("");return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="G\xF6kku\u015Fa\u011F\u0131 U\xE7urtma Tepesi Sahnesi">
+    <defs>
+      ${paperFilterDef("p95_stage_paper")}
+      <linearGradient id="p95_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#9BCBE8"/>
+        <stop offset="68%" stop-color="#E7F4FB"/>
+        <stop offset="100%" stop-color="#FFF7E6"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p95_stage_paper)">
+      <rect width="1280" height="720" fill="url(#p95_sky)"/>
+
+      <!-- Soft Rainbow Arc -->
+      <g fill="none" stroke-linecap="round" opacity="${altitudeLevel===3?.92:.65}">
+        <path d="M520,510 A360,360 0 0,1 1240,510" stroke="#E07A5F" stroke-width="18"/>
+        <path d="M538,510 A342,342 0 0,1 1222,510" stroke="#F2CA5E" stroke-width="18"/>
+        <path d="M556,510 A324,324 0 0,1 1204,510" stroke="#79AD83" stroke-width="18"/>
+        <path d="M574,510 A306,306 0 0,1 1186,510" stroke="#6FA6CE" stroke-width="16"/>
+      </g>
+
+      <!-- Warm Sun & Fluffy Clouds -->
+      <circle cx="148" cy="118" r="54" fill="#F6CF65" stroke="${INK}" stroke-width="3.6"/>
+      <g fill="#FFFDF8" stroke="${INK}" stroke-width="3.2">
+        <path d="M250,185 C250,158 292,148 314,168 C332,144 380,152 384,182 C406,186 406,216 378,218 L266,218 C242,218 238,194 250,185 Z"/>
+        <path d="M895,198 C895,172 934,162 956,180 C974,158 1020,166 1024,194 C1044,198 1044,228 1018,230 L910,230 C888,230 884,206 895,198 Z"/>
+      </g>
+
+      <!-- Gentle Breeze Swirls -->
+      <path d="M360,315 Q430,295 470,320" fill="none" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round" opacity="${breezy?.95:.65}"/>
+      <path d="M920,300 Q1000,275 1065,295" fill="none" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round" opacity="${breezy?.95:.65}"/>
+
+      <!-- Daisy Meadow Hills -->
+      <path d="M0,520 Q340,420 710,515 T1280,490 L1280,720 L0,720 Z" fill="#9BC48D" stroke="${INK}" stroke-width="3.8"/>
+      <path d="M0,580 Q440,510 880,585 T1280,565 L1280,720 L0,720 Z" fill="#7FB176" stroke="${INK}" stroke-width="3.8"/>
+
+      <!-- Daisies -->
+      <g>
+        <circle cx="150" cy="618" r="10" fill="#FFFDF8" stroke="${INK}" stroke-width="2.2"/><circle cx="150" cy="618" r="4" fill="#F2CA5E"/>
+        <circle cx="485" cy="634" r="10" fill="#FFFDF8" stroke="${INK}" stroke-width="2.2"/><circle cx="485" cy="634" r="4" fill="#F2CA5E"/>
+        <circle cx="1015" cy="620" r="10" fill="#FFFDF8" stroke="${INK}" stroke-width="2.2"/><circle cx="1015" cy="620" r="4" fill="#F2CA5E"/>
+        <circle cx="1145" cy="648" r="10" fill="#FFFDF8" stroke="${INK}" stroke-width="2.2"/><circle cx="1145" cy="648" r="4" fill="#F2CA5E"/>
+      </g>
+
+      <!-- Kite String from Umi's Wooden Spool to Kite -->
+      <path d="M292,512 Q${(292+alt.kiteX)/2-40},${(512+alt.kiteY)/2+55} ${alt.kiteX},${alt.kiteY+12}" fill="none" stroke="${INK}" stroke-width="3.2" stroke-dasharray="8 6"/>
+
+      <!-- Kite Tail Line & Ribbons -->
+      <path d="M${alt.kiteX},${alt.kiteY+46} Q${alt.kiteX-85},${alt.kiteY+95} ${alt.kiteX-150},${alt.kiteY+140}" fill="none" stroke="${INK}" stroke-width="3"/>
+      ${tailNodes}
+
+      <!-- Active Kite -->
+      ${drawKiteBody(shape.id,alt.kiteX,alt.kiteY,alt.scale)}
+
+      <!-- Umi Holding Wooden Spool -->
+      <g transform="translate(245,545)">
+        <ellipse cx="0" cy="42" rx="44" ry="40" fill="#D38C5A" stroke="${INK}" stroke-width="3.6"/>
+        <ellipse cx="0" cy="48" rx="26" ry="24" fill="#F8E7CF"/>
+        <circle cx="-28" cy="-24" r="13" fill="#D38C5A" stroke="${INK}" stroke-width="3.4"/>
+        <circle cx="28" cy="-24" r="13" fill="#D38C5A" stroke="${INK}" stroke-width="3.4"/>
+        <circle cx="0" cy="-4" r="34" fill="#D38C5A" stroke="${INK}" stroke-width="3.6"/>
+        <circle cx="-11" cy="-9" r="3.4" fill="${INK}"/>
+        <circle cx="11" cy="-9" r="3.4" fill="${INK}"/>
+        <path d="M-6,8 Q0,14 6,8" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>
+        <rect x="34" y="-44" width="22" height="34" rx="6" fill="#C98A5B" stroke="${INK}" stroke-width="3"/>
+      </g>
+
+      <!-- Altitude Tag on Wooden Signpost -->
+      <g transform="translate(970,510)">
+        <rect x="74" y="64" width="16" height="86" rx="6" fill="#B67D52" stroke="${INK}" stroke-width="3"/>
+        <rect x="0" y="0" width="195" height="72" rx="16" fill="#FFFDF6" stroke="${INK}" stroke-width="3.4"/>
+        <text x="98" y="30" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="18" font-weight="700" fill="${INK}">${alt.nameTr}</text>
+        <text x="98" y="54" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="15" font-weight="700" fill="#6A5B50">${ribbonCount} Kurdele \xB7 \u0130rtifa ${altitudeLevel}/3</text>
+      </g>
+    </g>
+  </svg>`}function renderKiteSceneSvg(sceneId){return renderKiteHillStageSvg(sceneId==="cotton_cloud_ridge"?{shapeId:"star",ribbonCount:4,altitudeLevel:3,breezyMode:!0}:{shapeId:"diamond",ribbonCount:3,altitudeLevel:2,breezyMode:!1})}function renderKiteShapeSvg(shapeId){const shape=KITE_SHAPES_4.find(s=>s.id===shapeId)||KITE_SHAPES_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="${shape.nameTr}">
+    <defs>${paperFilterDef(`p95_k_${shape.id}_paper`)}</defs>
+    <g filter="url(#p95_k_${shape.id}_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="#EBF5FC" stroke="${INK}" stroke-width="3.6"/>
+      ${drawKiteBody(shape.id,110,108,1.08)}
+    </g>
+  </svg>`}function renderKiteRibbonSvg(ribbonId){const rib=KITE_RIBBONS_4.find(r=>r.id===ribbonId)||KITE_RIBBONS_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="${rib.nameTr}">
+    <defs>${paperFilterDef(`p95_r_${rib.id}_paper`)}</defs>
+    <g filter="url(#p95_r_${rib.id}_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="#FAF4E8" stroke="${INK}" stroke-width="3.6"/>
+      <path d="M40,152 Q105,60 180,92" fill="none" stroke="${INK}" stroke-width="4" stroke-dasharray="7 5"/>
+      <g transform="translate(110,104) rotate(-14)">
+        <polygon points="-46,-26 0,0 -46,26" fill="${rib.color}" stroke="${INK}" stroke-width="3.8" stroke-linejoin="round"/>
+        <polygon points="46,-26 0,0 46,26" fill="${rib.color}" stroke="${INK}" stroke-width="3.8" stroke-linejoin="round"/>
+        <circle cx="0" cy="0" r="12" fill="#FFFDF8" stroke="${INK}" stroke-width="3.4"/>
+      </g>
+    </g>
+  </svg>`}function playKiteHarpBreezeCue(altitudeLevel=2,soundOn=!0){if(!soundOn||typeof window>"u")return;const AudioCtx=__bdsSes();if(AudioCtx)try{const ctx=new AudioCtx;(altitudeLevel===3?[523.25,659.25,783.99,1046.5]:altitudeLevel===2?[440,523.25,659.25,783.99]:[392,440,523.25,587.33]).forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";const t=ctx.currentTime+i*.11;osc.frequency.setValueAtTime(freq,t),gain.gain.setValueAtTime(.001,t),gain.gain.linearRampToValueAtTime(.09,t+.03),gain.gain.exponentialRampToValueAtTime(.001,t+.28),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.3)})}catch{}}function exportAllKiteHillSvgs(){const items=[];for(const s of KITE_SCENES_2)items.push({filename:`scene_${s.id}.svg`,category:"scene",label:s.titleTr,svg:renderKiteSceneSvg(s.id)});for(const k of KITE_SHAPES_4)items.push({filename:`kite_${k.id}.svg`,category:"kite_shape",label:k.nameTr,svg:renderKiteShapeSvg(k.id)});for(const r of KITE_RIBBONS_4)items.push({filename:`ribbon_${r.id}.svg`,category:"ribbon",label:r.nameTr,svg:renderKiteRibbonSvg(r.id)});return items}typeof window<"u"&&(window.BDS_PACK95={KITE_SCENES_2,KITE_SHAPES_4,KITE_RIBBONS_4,KITE_ALTITUDES_3,renderKiteHillStageSvg,renderKiteSceneSvg,renderKiteShapeSvg,renderKiteRibbonSvg,playKiteHarpBreezeCue,exportAllKiteHillSvgs})})(),(function(){"use strict";const __bdsSes=()=>{const S=typeof window<"u"&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null},INK="#3D322C";function paperFilterDef(id){return`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`}function escapeXml(str){return String(str||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;")}const LANTERN_SCENES_2=[{id:"twilight_pine_trail",titleTr:"S\u0131cak Alacakaranl\u0131k \xC7am Patikas\u0131",titleEn:"Warm Twilight Pine Trail",subtitleTr:"S\u0131cak k\xE2\u011F\u0131t fenerinle gece dostlar\u0131na iyi geceler de ve hat\u0131ra kart\u0131n\u0131 indir!"},{id:"moonlight_meadow_path",titleTr:"Ay I\u015F\u0131kl\u0131 Huzurlu Gece Yolu",titleEn:"Moonlight Peaceful Night Path",subtitleTr:"Y\u0131ld\u0131zl\u0131 g\xF6ky\xFCz\xFC alt\u0131nda g\xFCven veren yumu\u015Fak fener \u0131\u015F\u0131\u011F\u0131."}],LANTERN_COLORS_4=[{id:"honey_gold",nameTr:"Bal Sar\u0131s\u0131",nameEn:"Honey Gold",fill:"#F4CE6A",glow:"#FFF3BD",trim:"#D98C45"},{id:"peach_blush",nameTr:"\u015Eeftali I\u015F\u0131\u011F\u0131",nameEn:"Peach Glow",fill:"#F2A98E",glow:"#FFE5D9",trim:"#C96D56"},{id:"lavender_mist",nameTr:"Lavanta",nameEn:"Lavender Mist",fill:"#BCA6E0",glow:"#EFE7FC",trim:"#7D6AA6"},{id:"sea_mint",nameTr:"Deniz Nanesi",nameEn:"Sea Mint",fill:"#94CEB4",glow:"#E2F8EE",trim:"#5B987D"}],NIGHT_FRIENDS_4=[{id:"sleeping_hedgehog",nameTr:"Uyuyan Kirpi",nameEn:"Sleeping Hedgehog",x:350,y:540,lineTr:"\u0130yi geceler minik kirpi! Yumu\u015Fak yaprak yata\u011F\u0131nda tatl\u0131 r\xFCyalar g\xF6r.",lineEn:"Goodnight little hedgehog! Have sweet dreams in your leafy bed."},{id:"smiling_owl",nameTr:"G\xFCl\xFCmseyen Bayku\u015F",nameEn:"Smiling Owl",x:590,y:355,lineTr:"\u0130yi geceler g\xFCler y\xFCzl\xFC bayku\u015F! \xC7am dal\u0131ndan y\u0131ld\u0131zlara ninni s\xF6yl\xFCyorsun.",lineEn:"Goodnight smiling owl! You sing soft lullabies to the stars from the pine branch."},{id:"glowing_firefly",nameTr:"I\u015F\u0131lt\u0131l\u0131 Ate\u015Fb\xF6ce\u011Fi",nameEn:"Glowing Firefly",x:845,y:425,lineTr:"\u0130yi geceler minik ate\u015Fb\xF6ce\u011Fi! Alt\u0131n \u0131\u015F\u0131\u011F\u0131n patikay\u0131 ne kadar s\u0131cak yap\u0131yor.",lineEn:"Goodnight glowing firefly! Your warm golden light makes the trail so cozy."},{id:"moonflower",nameTr:"Ay \xC7i\xE7e\u011Fi",nameEn:"Moonflower",x:1055,y:535,lineTr:"\u0130yi geceler ay \xE7i\xE7e\u011Fi! Yapraklar\u0131n ay \u0131\u015F\u0131\u011F\u0131nda huzurla dinleniyor.",lineEn:"Goodnight moonflower! Your petals rest peacefully in the soft moonlight."}];function drawNightFriendGlyph(friendId,cx,cy,scale=1,lit=!0){const op=lit?1:.72;return friendId==="sleeping_hedgehog"?`<g transform="translate(${cx},${cy}) scale(${scale})" opacity="${op}">
+      <ellipse cx="0" cy="14" rx="44" ry="26" fill="#9E765B" stroke="${INK}" stroke-width="3.4"/>
+      <ellipse cx="16" cy="20" rx="24" ry="18" fill="#F2DEC4" stroke="${INK}" stroke-width="3"/>
+      <path d="M12,16 Q18,22 24,16" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="38" cy="20" r="4.5" fill="${INK}"/>
+      <path d="M-24,-10 L-16,-18 L-6,-10 L4,-18 L12,-10" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>`:friendId==="smiling_owl"?`<g transform="translate(${cx},${cy}) scale(${scale})" opacity="${op}">
+      <ellipse cx="0" cy="10" rx="34" ry="38" fill="#A67E65" stroke="${INK}" stroke-width="3.4"/>
+      <ellipse cx="0" cy="18" rx="20" ry="22" fill="#F5E5CE"/>
+      <circle cx="-12" cy="-4" r="11" fill="#FFFDF8" stroke="${INK}" stroke-width="2.8"/>
+      <circle cx="12" cy="-4" r="11" fill="#FFFDF8" stroke="${INK}" stroke-width="2.8"/>
+      <circle cx="-12" cy="-4" r="4" fill="${INK}"/>
+      <circle cx="12" cy="-4" r="4" fill="${INK}"/>
+      <polygon points="-5,6 5,6 0,14" fill="#F2CA5E" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>
+      <polygon points="-24,-22 -14,-34 -6,-20" fill="#A67E65" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+      <polygon points="24,-22 14,-34 6,-20" fill="#A67E65" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+    </g>`:friendId==="glowing_firefly"?`<g transform="translate(${cx},${cy}) scale(${scale})" opacity="${op}">
+      <circle cx="0" cy="12" r="${lit?38:22}" fill="#FCE588" opacity="${lit?.42:.2}"/>
+      <ellipse cx="-16" cy="-12" rx="18" ry="11" fill="#E3F2FA" stroke="${INK}" stroke-width="2.6" transform="rotate(-24 -16 -12)"/>
+      <ellipse cx="16" cy="-12" rx="18" ry="11" fill="#E3F2FA" stroke="${INK}" stroke-width="2.6" transform="rotate(24 16 -12)"/>
+      <ellipse cx="0" cy="6" rx="14" ry="22" fill="#F6D565" stroke="${INK}" stroke-width="3"/>
+      <circle cx="0" cy="-14" r="11" fill="#6E5A50" stroke="${INK}" stroke-width="2.8"/>
+      <circle cx="-4" cy="-15" r="2.2" fill="#FFFDF8"/>
+      <circle cx="4" cy="-15" r="2.2" fill="#FFFDF8"/>
+    </g>`:`<g transform="translate(${cx},${cy}) scale(${scale})" opacity="${op}">
+    <path d="M0,42 L0,8" stroke="#6E9E76" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="-14" cy="24" rx="14" ry="7" fill="#79AD83" stroke="${INK}" stroke-width="2.4" transform="rotate(-22 -14 24)"/>
+    <circle cx="0" cy="-20" r="15" fill="#EDE4FA" stroke="${INK}" stroke-width="2.8"/>
+    <circle cx="18" cy="-4" r="15" fill="#EDE4FA" stroke="${INK}" stroke-width="2.8"/>
+    <circle cx="-18" cy="-4" r="15" fill="#EDE4FA" stroke="${INK}" stroke-width="2.8"/>
+    <circle cx="0" cy="8" r="15" fill="#EDE4FA" stroke="${INK}" stroke-width="2.8"/>
+    <circle cx="0" cy="-4" r="13" fill="#F6D565" stroke="${INK}" stroke-width="2.8"/>
+  </g>`}function drawPaperLanternGlyph(lanternId,cx,cy,scale=1){const lan=LANTERN_COLORS_4.find(l=>l.id===lanternId)||LANTERN_COLORS_4[0];return`<g transform="translate(${cx},${cy}) scale(${scale})">
+    <circle cx="0" cy="4" r="56" fill="${lan.glow}" opacity="0.32"/>
+    <path d="M-16,-44 Q0,-64 16,-44" fill="none" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"/>
+    <rect x="-20" y="-44" width="40" height="10" rx="5" fill="${lan.trim}" stroke="${INK}" stroke-width="3"/>
+    <ellipse cx="0" cy="4" rx="34" ry="42" fill="${lan.fill}" stroke="${INK}" stroke-width="3.6"/>
+    <path d="M-14,-36 Q-24,4 -14,44 M14,-36 Q24,4 14,44" fill="none" stroke="${INK}" stroke-width="2.2" opacity="0.55"/>
+    <rect x="-18" y="42" width="36" height="10" rx="5" fill="${lan.trim}" stroke="${INK}" stroke-width="3"/>
+    <path d="M0,52 L0,68 M-6,62 L0,70 L6,62" fill="none" stroke="${lan.trim}" stroke-width="3.2" stroke-linecap="round"/>
+  </g>`}function renderLanternTrailStageSvg(opts={}){const lan=LANTERN_COLORS_4.find(l=>l.id===opts.lanternId)||LANTERN_COLORS_4[0],activeFriend=NIGHT_FRIENDS_4.find(f=>f.id===opts.activeFriendId)||NIGHT_FRIENDS_4[0],visitedSet=new Set(Array.isArray(opts.visitedFriendIds)?opts.visitedFriendIds:[activeFriend.id]),glowR=opts.warmGlowBoost?235:185;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Y\u0131ld\u0131zl\u0131 Gece Feneri Y\xFCr\xFCy\xFC\u015F\xFC Sahnesi">
+    <defs>
+      ${paperFilterDef("p96_stage_paper")}
+      <linearGradient id="p96_twilight" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#3B4D70"/>
+        <stop offset="58%" stop-color="#5A6E94"/>
+        <stop offset="100%" stop-color="#8A9BB8"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p96_stage_paper)">
+      <rect width="1280" height="720" fill="url(#p96_twilight)"/>
+
+      <!-- Crescent Moon & Soft Stars -->
+      <path d="M1070,84 A44,44 0 1,0 1104,154 A34,34 0 1,1 1070,84 Z" fill="#FBE18C" stroke="${INK}" stroke-width="3.2"/>
+      <g fill="#FFF5C8">
+        <circle cx="195" cy="96" r="5"/>
+        <circle cx="380" cy="72" r="4"/>
+        <circle cx="565" cy="112" r="5.5"/>
+        <circle cx="775" cy="80" r="4.5"/>
+        <circle cx="925" cy="126" r="4"/>
+        <circle cx="290" cy="168" r="3.5"/>
+      </g>
+
+      <!-- Gentle Pine Silhouette Hills -->
+      <polygon points="555,215 628,410 482,410" fill="#46665C" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
+      <polygon points="105,270 185,480 25,480" fill="#4D6E62" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
+      <polygon points="1165,245 1255,480 1075,480" fill="#46665C" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
+
+      <!-- Meadow & Cozy Winding Trail -->
+      <path d="M0,475 Q390,415 790,470 T1280,455 L1280,720 L0,720 Z" fill="#527564" stroke="${INK}" stroke-width="3.6"/>
+      <path d="M120,720 Q410,575 720,585 T1175,520 L1245,575 Q850,655 510,650 T250,720 Z" fill="#D5BC96" stroke="${INK}" stroke-width="3.2"/>
+
+      <!-- Warm Lantern Halo Around Active Friend -->
+      <circle cx="${activeFriend.x}" cy="${activeFriend.y}" r="${glowR}" fill="${lan.glow}" opacity="0.28"/>
+      <circle cx="${activeFriend.x}" cy="${activeFriend.y}" r="${Math.round(glowR*.56)}" fill="${lan.fill}" opacity="0.22"/>
+
+      <!-- All 4 Gentle Night Friends -->
+      ${NIGHT_FRIENDS_4.map(f=>{const isLit=f.id===activeFriend.id||visitedSet.has(f.id);return drawNightFriendGlyph(f.id,f.x,f.y,f.id===activeFriend.id?1.12:.92,isLit)}).join("")}
+
+      <!-- Child's Warm Paper Lantern Hanging in Foreground -->
+      <g transform="translate(175,455)">
+        <line x1="-18" y1="-120" x2="48" y2="-80" stroke="#A46B43" stroke-width="8" stroke-linecap="round"/>
+        <line x1="48" y1="-80" x2="48" y2="-44" stroke="${INK}" stroke-width="3"/>
+        ${drawPaperLanternGlyph(lan.id,48,8,1.05)}
+      </g>
+
+      <!-- Warm Story Plaque -->
+      <g transform="translate(32,34)">
+        <rect x="0" y="0" width="335" height="82" rx="20" fill="#FFFDF6" fill-opacity="0.92" stroke="${INK}" stroke-width="3.2"/>
+        <text x="22" y="36" font-family="'Fredoka','Nunito',sans-serif" font-size="21" font-weight="700" fill="${INK}">${activeFriend.nameTr}</text>
+        <text x="22" y="63" font-family="'Nunito',sans-serif" font-size="16" font-weight="700" fill="#6A5B50">Fener: ${lan.nameTr} \xB7 ${visitedSet.size}/4 Dost</text>
+      </g>
+    </g>
+  </svg>`}function renderLanternSceneSvg(sceneId){return renderLanternTrailStageSvg(sceneId==="moonlight_meadow_path"?{lanternId:"lavender_mist",activeFriendId:"glowing_firefly",visitedFriendIds:["sleeping_hedgehog","smiling_owl","glowing_firefly","moonflower"],warmGlowBoost:!0}:{lanternId:"honey_gold",activeFriendId:"smiling_owl",visitedFriendIds:["sleeping_hedgehog","smiling_owl"],warmGlowBoost:!1})}function renderNightFriendSvg(friendId){const f=NIGHT_FRIENDS_4.find(n=>n.id===friendId)||NIGHT_FRIENDS_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="${f.nameTr}">
+    <defs>${paperFilterDef(`p96_nf_${f.id}_paper`)}</defs>
+    <g filter="url(#p96_nf_${f.id}_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="#4D6085" stroke="${INK}" stroke-width="3.6"/>
+      <circle cx="110" cy="110" r="68" fill="#FFF3BD" opacity="0.24"/>
+      ${drawNightFriendGlyph(f.id,110,108,1.25,!0)}
+    </g>
+  </svg>`}function renderPaperLanternSvg(lanternId){const lan=LANTERN_COLORS_4.find(l=>l.id===lanternId)||LANTERN_COLORS_4[0];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="${lan.nameTr}">
+    <defs>${paperFilterDef(`p96_lan_${lan.id}_paper`)}</defs>
+    <g filter="url(#p96_lan_${lan.id}_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="#46597E" stroke="${INK}" stroke-width="3.6"/>
+      ${drawPaperLanternGlyph(lan.id,110,106,1.18)}
+    </g>
+  </svg>`}function buildGoodnightLanternCardSvg(opts={}){const childName=escapeXml((opts.childName||"Minik Ka\u015Fif").trim()||"Minik Ka\u015Fif"),lan=LANTERN_COLORS_4.find(l=>l.id===opts.lanternId)||LANTERN_COLORS_4[0],visitedIds=Array.isArray(opts.visitedFriendIds)&&opts.visitedFriendIds.length>0?opts.visitedFriendIds:["sleeping_hedgehog","smiling_owl"],visitedFriends=NIGHT_FRIENDS_4.filter(f=>visitedIds.includes(f.id)),badgeNum=typeof opts.cardsDownloaded=="number"?opts.cardsDownloaded+1:1;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="\u0130yi Geceler Fener Kart\u0131">
+    <defs>
+      ${paperFilterDef("p96_card_paper")}
+      <linearGradient id="p96_card_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#3D4E73"/>
+        <stop offset="100%" stop-color="#61759C"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p96_card_paper)">
+      <rect width="1200" height="800" fill="#FAF5EA"/>
+      <rect x="34" y="34" width="1132" height="732" rx="34" fill="url(#p96_card_sky)" stroke="${INK}" stroke-width="5"/>
+      <rect x="54" y="54" width="1092" height="692" rx="24" fill="none" stroke="${lan.glow}" stroke-width="2.5" stroke-dasharray="10 8" opacity="0.7"/>
+
+      <!-- Stars & Moon -->
+      <path d="M1035,112 A42,42 0 1,0 1068,180 A32,32 0 1,1 1035,112 Z" fill="#FBE18C" stroke="${INK}" stroke-width="3"/>
+      <circle cx="155" cy="128" r="5" fill="#FFF5C8"/>
+      <circle cx="240" cy="100" r="4" fill="#FFF5C8"/>
+      <circle cx="910" cy="116" r="5" fill="#FFF5C8"/>
+
+      <!-- Center Paper Lantern -->
+      ${drawPaperLanternGlyph(lan.id,200,390,1.65)}
+
+      <!-- Text Card Block -->
+      <g transform="translate(370,130)">
+        <rect x="0" y="0" width="710" height="445" rx="28" fill="#FFFDF7" stroke="${INK}" stroke-width="4"/>
+        <text x="355" y="72" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="22" font-weight="700" fill="#8A745E">BOYA \xB7 DUY \xB7 S\xD6YLE \xB7 GECE HATIRASI #${badgeNum}</text>
+        <text x="355" y="138" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="48" font-weight="700" fill="${INK}">\u0130yi Geceler, ${childName}!</text>
+        <text x="355" y="186" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="23" font-weight="700" fill="#5D4D42">${escapeXml(lan.nameTr)} fenerin y\u0131ld\u0131zl\u0131 patikay\u0131 s\u0131cac\u0131k ayd\u0131nlatt\u0131.</text>
+        <text x="355" y="222" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="20" font-weight="600" fill="#7B6B5F">Sweet dreams under a calm starry sky!</text>
+
+        <!-- Visited Friends Row -->
+        <g transform="translate(45,260)">
+          <rect x="0" y="0" width="620" height="145" rx="20" fill="#F6EFE2" stroke="#E0D2BD" stroke-width="2.6"/>
+          <text x="310" y="34" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="18" font-weight="700" fill="${INK}">\u0130yi Geceler Dedi\u011Fin Dostlar (${visitedFriends.length} / 4)</text>
+          ${visitedFriends.map((f,idx)=>`<g transform="translate(${105+idx*140}, 92)">
+                  ${drawNightFriendGlyph(f.id,0,-6,.56,!0)}
+                  <text x="0" y="38" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="13" font-weight="700" fill="${INK}">${escapeXml(f.nameTr)}</text>
+                </g>`).join("")}
+        </g>
+      </g>
+
+      <text x="600" y="704" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="22" font-weight="700" fill="#FFF7DC">Tatl\u0131 r\xFCyalar ve huzurlu uykular dileriz \xB7 Paket 96</text>
+    </g>
+  </svg>`}function playLanternKalimbaCue(stopIndex=0,soundOn=!0){if(!soundOn||typeof window>"u")return;const AudioCtx=__bdsSes();if(AudioCtx)try{const ctx=new AudioCtx,notes=[392,440,523.25,587.33],startFreq=notes[stopIndex%notes.length];[startFreq,startFreq*1.25].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";const t=ctx.currentTime+i*.16;osc.frequency.setValueAtTime(freq,t),gain.gain.setValueAtTime(.001,t),gain.gain.linearRampToValueAtTime(.085,t+.04),gain.gain.exponentialRampToValueAtTime(.001,t+.42),osc.connect(gain),gain.connect(ctx.destination),osc.start(t),osc.stop(t+.45)})}catch{}}function exportAllLanternWalkSvgs(){const items=[];for(const s of LANTERN_SCENES_2)items.push({filename:`scene_${s.id}.svg`,category:"scene",label:s.titleTr,svg:renderLanternSceneSvg(s.id)});for(const f of NIGHT_FRIENDS_4)items.push({filename:`friend_${f.id}.svg`,category:"night_friend",label:f.nameTr,svg:renderNightFriendSvg(f.id)});for(const l of LANTERN_COLORS_4)items.push({filename:`lantern_${l.id}.svg`,category:"paper_lantern",label:l.nameTr,svg:renderPaperLanternSvg(l.id)});return items}typeof window<"u"&&(window.BDS_PACK96={LANTERN_SCENES_2,LANTERN_COLORS_4,NIGHT_FRIENDS_4,renderLanternTrailStageSvg,renderLanternSceneSvg,renderNightFriendSvg,renderPaperLanternSvg,buildGoodnightLanternCardSvg,playLanternKalimbaCue,exportAllLanternWalkSvgs})})();
