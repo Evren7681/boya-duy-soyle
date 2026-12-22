@@ -3564,15 +3564,15 @@ html.quiet .hd-give{min-height:96px}
 /* 3) Masal rafı başlıkları satır atlayabilir */
 #tales .tsh{white-space:normal;text-overflow:clip;overflow:visible;flex-wrap:wrap;gap:2px 8px}
 /* 4) Dar telefonda (≤380 px) boyama araç çubuğu: araçlar sıkılaşır, etiket kesilmez */
-@media (max-width:380px){#pTools{gap:4px}#pTools .pt{padding:6px 2px;min-width:0}#pTools .pt b{font-size:11px;letter-spacing:-.1px}
-  #dwTools{gap:4px}#dwTools .pt{padding:6px 2px;min-width:0}#dwTools .pt b{font-size:11px}}
+@media (max-width:380px){html:not(.quiet) #pTools{gap:4px}html:not(.quiet) #pTools .pt{padding:6px 2px;min-width:0}html:not(.quiet) #pTools .pt b{font-size:11px;letter-spacing:-.1px}
+  html:not(.quiet) #dwTools{gap:4px}html:not(.quiet) #dwTools .pt{padding:6px 2px;min-width:0}html:not(.quiet) #dwTools .pt b{font-size:11px}} /* 3–4 yaşın büyük hedeflerine dokunmaz */
 /* Sprint 1 (yeni) · Bitti araç çubuğuna / palete binmesin: telefonda araç satırı Bitti kadar yüksek, düğmeler satırın altında */
-@media (max-width:600px){
+@media (max-width:600px) and (min-height:700px){ /* kısa ekranda tuvale yer kalsın (ergonomi testi) */
   .scr.has-fin .pdock .ptools,.scr.has-fin .dwtools{min-height:80px;align-items:flex-end}
   html.quiet .scr.has-fin .pdock .ptools,html.quiet .scr.has-fin .dwtools{min-height:106px}
 }
 /* Sprint 1 (yeni) · Pasif düğmeler her yerde aynı görünür: soluk, gölgesiz, basılı efekt yok (özel kurallar — ör. cevaplanmış seçenekler — daha özgül olduğu için korunur) */
-button:disabled,.btn:disabled,.btn.big:disabled,.btn.sm:disabled,[aria-disabled="true"]{opacity:.45;filter:grayscale(.6);box-shadow:none;cursor:not-allowed;animation:none;transform:none}
+button:disabled,.btn:disabled,.btn.big:disabled,.btn.sm:disabled,[aria-disabled="true"]{opacity:.45;filter:grayscale(.6);box-shadow:none;cursor:not-allowed} /* animasyonlara dokunmaz (yanlış kartın yumuşak sallanması) */
 /* Sprint 1 (yeni) · Ortak 🔊 TR / 🔊 EN düğme çifti (bilPair) */
 .bil{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;vertical-align:middle}
 .bil-b{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:76px;padding:6px 14px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform .15s}
@@ -3591,3 +3591,13 @@ html.quiet .bil-b,html.quiet .bil.sm .bil-b{min-height:64px;min-width:96px;font-
 html.quiet .scr .bil-b,html.quiet .scr .bil.sm .bil-b{min-height:64px;min-width:96px;font-size:18px}
 html.quiet .scr .bil-b,html.quiet .scr .bil.sm .bil-b,html.quiet .bil-b{min-height:96px;min-width:96px;font-size:20px;padding:6px 16px}html.quiet .scr .bil-b .bil-i{font-size:24px} /* 3–4 yaş: dokunma hedefi ≥ 96 px (proje kuralı) */
 .gm-sk{height:120px;border-radius:22px;background:linear-gradient(90deg,#eef2fb 0%,#f8faff 50%,#eef2fb 100%);background-size:200% 100%;animation:gmSk 1.2s linear infinite}@keyframes gmSk{to{background-position:-200% 0}}@media (prefers-reduced-motion:reduce){.gm-sk{animation:none}}
+/* Sprint 1 (yeni) · var olan 260 ms ekran geçişi (scrIn) uygulamanın kendi "hareketi azalt" ayarına da uysun */
+html[data-motion="r"] .scr.on{animation:none}
+/* Sprint 1 (yeni) · bekleme göstergesi (bekle()) */
+.bds-wait{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:200;display:none;align-items:center;gap:12px;background:#fff;border-radius:24px;padding:14px 20px;box-shadow:0 8px 30px rgba(20,30,70,.25)}
+.bds-wait.on{display:flex}.bds-wait .bw-umi{width:56px;height:56px;display:block}.bds-wait .bw-umi svg,.bds-wait .bw-umi img{width:100%;height:100%}
+.bw-dots{display:flex;gap:6px}.bw-dots i{width:10px;height:10px;border-radius:50%;background:#3d7be0;animation:bwDot 1s ease-in-out infinite}.bw-dots i:nth-child(2){animation-delay:.15s}.bw-dots i:nth-child(3){animation-delay:.3s}
+@keyframes bwDot{50%{transform:translateY(-6px);opacity:.5}}@media (prefers-reduced-motion:reduce){.bw-dots i{animation:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:600px){html:not(.quiet) #color #page{width:min(100%,max(240px,calc(100dvh - 326px)));margin-left:auto;margin-right:auto}} /* Sprint 1: başlık kendi satırında; kısa telefonda tuval palete binmesin (ergonomi testi) */
+@media (max-width:380px){html.quiet .scr.has-fin .dwtools{flex-wrap:wrap;justify-content:flex-start;padding-right:110px;row-gap:6px}html.quiet .scr.has-fin .dwtools .pt{min-width:56px;flex:0 1 64px}} /* 3–4 yaş dar telefon: Bitti için yer ayrılır, araçlar ≥ 48 px kalır (dokunma testi), gerekirse 2. satıra iner */

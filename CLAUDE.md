@@ -40,6 +40,8 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 - app.js'in üst düzey adları diğer betiklerin (data*.js vb.) adlarıyla çakışmamalı: `tests/blok-acik.cjs` dış blok kaldırılmış hâlini dener.
 - `paket.js`, `studio/`, `studio-manifest.js`, `android/app/src/main/assets/public/` üretilen dosyalardır, elle değiştirme
   (`node tools/paket-cevir.mjs`, `npm run studio`, `npx cap sync android`).
+- **Sayılar tek yerden:** çocuğa / ebeveyne gösterilen oyun, seviye yıldızı, resim, "bugün oynadı", dakika `SAYAC`'tan (app.js başı) okunur; yeni ekranda kendi sayımını yapma. İki dilli metin dinletmek için `bilPair(en,tr)`; dosya beklerken `bekle(promise)`.
+- Çevrimdışı önbellek adı derlemede sürümle yazılır (`tools/build.mjs` → `bds-<sürüm>`); `sw.js`'te elle sürüm değiştirme.
 - Kelime defteri: `heard(en,tr,src,alt)` duyulan, `said(id,st)` söylenen kelimeyi işler; öncelik `WordLoop` (48 saat).
 
 ## Testler
@@ -47,7 +49,7 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 | Komut | Ne | Süre |
 |---|---|---|
 | `npm run test:hizli` | 7 hızlı test, sık kullanım | ~1 dk |
-| `npm run test:paralel` | tam takım (111 test), 4 iş | ~10 dk |
+| `npm run test:paralel` | tam takım (117 test), 4 iş | ~12 dk |
 | `npm test` | tam takım, sıralı | ~13 dk |
 | `node tests/birim.cjs` | saf modüller, tarayıcısız | ~1 sn |
 | `npm run -s build && npm run -s test:dist && npm run -s test:server` | dağıtım paketi + hesap sunucusu | |
@@ -166,5 +168,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-22)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.86` (3 yeni oyun, Stüdyo 101–109, 36 oda, 10 mini oyun). Yeni sprint planı (Sprint 0–7) başladı: Sprint 0 bitti (`content/` kataloğu ve kelime listesi; uygulama değişmedi), kullanıcı onayı ve Sprint 1 planı bekleniyor. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.86` (3 yeni oyun, Stüdyo 101–109, 36 oda, 10 mini oyun); `main`'de `.87` hazır (yeni plan Sprint 1: temizlik, tek görsel dil, tek veri kaynağı SAYAC, TR/EN düğmesi), canlıya alınmak için kullanıcı onayı bekliyor. Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

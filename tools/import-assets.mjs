@@ -1,0 +1,67 @@
+#!/usr/bin/env node
+// tools/import-assets.mjs — Studio ZIP içe aktarma (yeni sprint planı, "STUDIO ZIP'İ NASIL KULLANILIR")
+// Girdi: ZIP dosyası ya da açılmış klasör; kökte BDS_assets_S<sprint>/ ve içinde manifest.json, style/, characters/, coloring/<tema>/<zorluk>/, scenes/, ui/icons/, stickers/, brand/.
+// manifest.json: her dosya için { path, type, theme, difficulty, word_en, word_tr, regions, age_band, meb_skill }.
+// Yapar: manifest'i okur; SVG'leri denetler (betik, olay öznitelikleri, dış bağlantı, gömülü görüntü YASAK; boyama sayfasında r01… kapalı alanlar
+// ve manifest'teki regions sayısıyla eşleşme); geçenleri assets/studio/S<n>/ altına AYNI YAPIYLA kopyalar; content/coloring-S<n>.json kataloğunu üretir.
+// Manifest'te olmayan ya da kurala uymayan dosyalar kullanılmaz, content/import-S<n>-rapor.md'de listelenir (sessizce atlanmaz).
+// Güvenlik: ZIP içeriği güvenilmez veridir; hiçbir .js çalıştırılmaz, yalnız SVG/JSON/CSS metni okunur.
+// Kullanım: node tools/import-assets.mjs <zip|klasör> [--kuru]   (--kuru: yalnız rapor, dosya yazmaz)
+import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import {execFileSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
+const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const ARG=process.argv.slice(2);const KURU=ARG.includes('--kuru');const GIRDI=ARG.find(a=>!a.startsWith('--'));
+const OUT_ROOT=process.env.IMPORT_OUT||ROOT; // testler geçici klasöre yazar
+if(!GIRDI){console.error('kullanım: node tools/import-assets.mjs <zip|klasör> [--kuru]');process.exit(2)}
+const TYPES=['coloring','character','scene','icon','sticker','brand','style'];const DIFF=['easy','medium','hard'];const BANDS=['3-4','5','6-7'];
+const SK=['türkçe','matematik','fen','sosyal','hareket ve sağlık','sanat','müzik'];
+const IZINLI_UZANTI=new Set(['.svg','.json','.css','.png','.webp','.md','.txt']);
+// --- girdi: ZIP ise geçici klasöre aç (unzip), değilse klasörü kullan ---
+let kaynak=path.resolve(GIRDI),tmp=null;
+if(fs.statSync(kaynak).isFile()){tmp=fs.mkdtempSync(path.join(os.tmpdir(),'bds-import-'));execFileSync('unzip',['-q','-o',kaynak,'-d',tmp]);kaynak=tmp}
+const kok=(()=>{const d=fs.readdirSync(kaynak).find(x=>/^BDS_assets_S\d+$/.test(x)&&fs.statSync(path.join(kaynak,x)).isDirectory());if(d)return path.join(kaynak,d);if(/^BDS_assets_S\d+$/.test(path.basename(kaynak)))return kaynak;return null})();
+if(!kok){console.error('BDS_assets_S<n>/ kök klasörü bulunamadı');process.exit(1)}
+const SPR=path.basename(kok).replace('BDS_assets_','');
+const hatalar=[],uyari=[],ok=[];const rel=p=>path.relative(kok,p).split(path.sep).join('/');
+const yuru=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?yuru(path.join(d,e.name)):[path.join(d,e.name)]);
+const tumu=yuru(kok).map(rel).filter(p=>p!=='manifest.json');
+let M;try{M=JSON.parse(fs.readFileSync(path.join(kok,'manifest.json'),'utf8'))}catch(e){console.error('manifest.json okunamadı: '+e.message);process.exit(1)}
+const kayitlar=Array.isArray(M)?M:(M.files||M.assets||[]);if(!Array.isArray(kayitlar)||!kayitlar.length){console.error('manifest.json içinde dosya listesi yok');process.exit(1)}
+// --- SVG denetimi (metin olarak; çalıştırılmaz) ---
+function svgDenetle(txt,kay){const s=[];
+  if(!/^\s*(<\?xml[^>]*>\s*)?(<!--[\s\S]*?-->\s*)*<svg[\s>]/i.test(txt))s.push('SVG ile başlamıyor');
+  if(/<script[\s>]/i.test(txt))s.push('<script> var');if(/\son[a-z]+\s*=/i.test(txt))s.push('olay özniteliği (onclick vb.) var');
+  if(/(?:xlink:)?href\s*=\s*["'](?!#)/i.test(txt))s.push('dış bağlantı (href) var');if(/<foreignObject/i.test(txt))s.push('<foreignObject> var');
+  if(/<image[\s>]/i.test(txt))s.push('gömülü görüntü (<image>) var');if(/url\(\s*["']?(?!#)/i.test(txt))s.push('dış url() var');
+  if(kay.type==='coloring'){const ids=[...txt.matchAll(/\sid\s*=\s*["'](r\d{2,3})["']/g)].map(m=>m[1]);const uniq=new Set(ids);
+    if(!ids.length)s.push('boyama sayfasında r01… bölgesi yok');else{if(uniq.size!==ids.length)s.push('aynı bölge kimliği iki kez');
+      const beklenen=Array.from({length:uniq.size},(_,i)=>'r'+String(i+1).padStart(2,'0'));if(beklenen.some(x=>!uniq.has(x)))s.push('bölge kimlikleri r01’den sırayla değil');
+      const n=Array.isArray(kay.regions)?kay.regions.length:+kay.regions;if(n&&n!==uniq.size)s.push(`manifest ${n} bölge diyor, dosyada ${uniq.size}`)}}
+  return s}
+// --- manifest kayıtlarını denetle ---
+const katalog=[];const gorulen=new Set();
+for(const k of kayitlar){const p=String(k.path||'').replace(/^\.?\//,'');const e=[];
+  if(!p)e.push('path yok');if(p.includes('..'))e.push('path klasör dışına çıkıyor');if(gorulen.has(p))e.push('aynı path iki kez');gorulen.add(p);
+  if(!TYPES.includes(k.type))e.push(`type "${k.type}" bilinmiyor (${TYPES.join(', ')})`);
+  if(k.type==='coloring'){if(!DIFF.includes(k.difficulty))e.push(`difficulty "${k.difficulty}" (easy/medium/hard)`);if(!k.theme)e.push('theme yok');
+    if(!k.word_en||!k.word_tr)e.push('word_en / word_tr yok');if(!p.startsWith(`coloring/${k.theme}/${k.difficulty}/`))e.push(`yol coloring/${k.theme}/${k.difficulty}/ altında değil`)}
+  const ab=[].concat(k.age_band||[]);if(k.type==='coloring'&&(!ab.length||ab.some(a=>!BANDS.includes(a))))e.push(`age_band "${ab}" (3-4, 5, 6-7)`);
+  const ms=[].concat(k.meb_skill||[]);if(ms.some(x=>!SK.includes(x)))e.push(`meb_skill "${ms}" bilinmiyor`);
+  const tam=path.join(kok,p);if(p&&!fs.existsSync(tam))e.push('dosya ZIP içinde yok');
+  if(!e.length&&path.extname(p).toLowerCase()==='.svg'){const t=fs.readFileSync(tam,'utf8');e.push(...svgDenetle(t,k))}
+  if(e.length){hatalar.push({path:p||'(boş)',sorun:e});continue}
+  ok.push(p);if(k.type==='coloring')katalog.push({id:path.basename(p,'.svg'),path:`assets/studio/${SPR}/${p}`,theme:k.theme,difficulty:k.difficulty,word_en:k.word_en,word_tr:k.word_tr,
+    regions:Array.isArray(k.regions)?k.regions:+k.regions||null,age_band:ab,meb_skill:ms})}
+// manifest'te olmayan dosyalar
+for(const f of tumu)if(!gorulen.has(f))uyari.push({path:f,sorun:[IZINLI_UZANTI.has(path.extname(f).toLowerCase())?'manifest\'te yok (kullanılmadı)':'izinli olmayan dosya türü (kullanılmadı)']});
+// --- yaz ---
+const zorluk={};for(const c of katalog)zorluk[c.difficulty]=(zorluk[c.difficulty]||0)+1;
+const rapor=`# Studio ${SPR} içe aktarma raporu\n\nKaynak: \`${path.basename(GIRDI)}\`\n\n- Manifest kaydı: ${kayitlar.length}\n- Alınan: ${ok.length} (boyama sayfası: ${katalog.length}; ${Object.entries(zorluk).map(([k,v])=>k+' '+v).join(', ')||'-'})\n- Kurala uymayan (alınmadı): ${hatalar.length}\n- Manifest'te olmayan (alınmadı): ${uyari.length}\n\n## Kurala uymayanlar\n\n${hatalar.map(h=>`- \`${h.path}\`: ${h.sorun.join('; ')}`).join('\n')||'- yok'}\n\n## Manifest'te olmayan dosyalar\n\n${uyari.map(h=>`- \`${h.path}\`: ${h.sorun.join('; ')}`).join('\n')||'- yok'}\n`;
+if(!KURU){const hedef=path.join(OUT_ROOT,'assets','studio',SPR);fs.rmSync(hedef,{recursive:true,force:true});
+  for(const p of ok){const d=path.join(hedef,p);fs.mkdirSync(path.dirname(d),{recursive:true});fs.copyFileSync(path.join(kok,p),d)}
+  fs.mkdirSync(path.join(OUT_ROOT,'content'),{recursive:true});
+  fs.writeFileSync(path.join(OUT_ROOT,'content',`coloring-${SPR}.json`),JSON.stringify({version:1,source:path.basename(GIRDI),sprint:SPR,pages:katalog},null,1)+'\n');
+  fs.writeFileSync(path.join(OUT_ROOT,'content',`import-${SPR}-rapor.md`),rapor)}
+if(tmp)fs.rmSync(tmp,{recursive:true,force:true});
+console.log(`import ${SPR}: ${ok.length} alındı (${katalog.length} boyama), ${hatalar.length} kurala uymayan, ${uyari.length} manifest dışı${KURU?' · kuru çalıştırma':''}`);
+if(hatalar.length||uyari.length)console.log((KURU?rapor:'ayrıntı: content/import-'+SPR+'-rapor.md'));
+process.exit(0);

@@ -2,7 +2,8 @@
 // Kurulumda uygulamanın tüm dosyaları önbelleğe alınır: ilk açılıştan sonra internetsiz çalışır.
 // Kendi dosyalarımız: önce ağ (her yüklemede en yeni sürüm gelir), internet yoksa önbellek.
 // Ses kayıtları (audio/*.mp3): önce önbellek, çünkü içerikleri değişmez.
-// Bu dosyada sürüm değiştirmeye gerek yok.
+// Sürüm: tools/build.mjs önbellek adına index.html'deki bds-build sürümünü yazar (her yayında yeni önbellek, tüm dosyalar yeniden alınır);
+// yeni önbellek gerçekten dolunca (index.html içinde) eski bds* önbellekleri silinir; kurulum yarıda kalırsa eski önbellek korunur (internetsiz açılış bozulmaz).
 const CACHE = 'bds';
 const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'dunyalar.js', 'studio-paketler-1b.js', 'studio-paketler-3.js', 'studio-paketler-4.js', 'kitler.js', 'meydan.js', 'kabuk.js', 'kayit.js', 'teraryum.js', 'studio-manifest.js', 'varlik.js', 'data.js', 'data2.js', 'data3.js', 'data4.js', 'chars.js','haklar.js','tiers.js','bobo-bak.js','bobo-life.js','kelime-dongu.js','yas-uyum.js','ses-efekt.js','boya-arac.js','canlan.js','nazik.js','ozet.js','zaman.js','damga.js','sir.js','sure.js','yol.js','renk-kopru.js','agac.js','gorev.js','sozluk.js','tahmin.js','bakim.js','terzi-kuafor.js','sihirli-garaj.js','paket-acilis.js', 'paket-masal.js','studio-paketler.js','studio-paketler-2.js','studio-baglar.js','kitap.js','platform.js',
   'audio/index.json', 'config.js', 'privacy.html', 'fonts/fredoka-latin.woff2', 'fonts/fredoka-latin-ext.woff2',
@@ -14,7 +15,7 @@ const STUDIO = () => { const it = (self.BDS_STUDIO && self.BDS_STUDIO.items) || 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.concat(STUDIO()).map(u => new Request(u, { cache: 'reload' })))).catch(() => {}).then(() => self.skipWaiting()));
 });
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+self.addEventListener('activate', e => e.waitUntil(caches.open(CACHE).then(c => c.match('index.html')).then(hit => hit ? caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && /^bds/.test(k)).map(k => caches.delete(k)))) : null).catch(() => {}).then(() => self.clients.claim())));
 
 self.addEventListener('fetch', e => {
   const req = e.request;

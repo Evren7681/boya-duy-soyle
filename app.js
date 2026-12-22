@@ -2357,7 +2357,9 @@ function renderTales(){P.talesDone=P.talesDone||[];renderBoboStrip();try{renderP
   else h+=`<h3 class="tsh">${TCAT.find(x=>x.id===c).tr}<small>${nd?nd+' yeni':'hepsini okudun'}</small></h3><div class="tgrid">${mine.map(t=>taleCard(t,false)).join('')}</div>`;
   if(later.length&&!(a<=3&&ageBand()==='mini'))h+=`<h3 class="tsh">Biraz büyüyünce<small>daha uzun masallar</small></h3><div class="tshelf">${later.map(t=>taleCard(t,true)).join('')}</div>`;
   $('taleList').innerHTML=h;
-  $('taleList').querySelectorAll('[data-tale]').forEach(b=>paintWith(b.classList.contains('th-c')?b:b.querySelector('.tp-c'),tFill(tpic(TALES.find(t=>t.id===b.dataset.tale).cover))));
+  // Sprint 1 (yeni) · ekran hızlı görünsün: ilk 6 kapak hemen, kalanlar sonraki karelerde 6'şar boyanır (sonuç aynı)
+  {const bs=[...$('taleList').querySelectorAll('[data-tale]')],tok=renderTales.tok=(renderTales.tok||0)+1;const pt=b=>{try{paintWith(b.classList.contains('th-c')?b:b.querySelector('.tp-c'),tFill(tpic(TALES.find(t=>t.id===b.dataset.tale).cover)))}catch(e){}};
+   bs.slice(0,6).forEach(pt);let i=6;const dev=()=>{if(tok!==renderTales.tok)return;bs.slice(i,i+6).forEach(pt);i+=6;if(i<bs.length)requestAnimationFrame(dev)};if(i<bs.length)requestAnimationFrame(dev)}
   try{AgeFit.arrange($('taAll')||$('tales'),layOf('tales',ageBand()))}catch(e){}
 }
 $('taleCats').addEventListener('click',e=>{const b=e.target.closest('[data-tc]');if(!b)return;SFX.tap();P.tcat=b.dataset.tc;save();renderTales()});
@@ -5457,10 +5459,13 @@ let PK1B=null;const PK1B_SCR=new Set(['tales','ptale','tale','jobs','tailor','ga
 // Sprint 14: masal motoru, oynanabilir masallar, sofra ve hatıra kartları da (paket-masal.js) aynı kapının arkasında
 const pk1bOn=()=>!!(window.BDS_TAILOR_PACK04&&window.BDS_STORY_ENGINE);
 function pk1b(){if(PK1B)return PK1B;PK1B=Promise.all([window.BDS_TAILOR_PACK04?null:ldScript('studio-paketler-1b.js'),window.BDS_STORY_ENGINE?null:ldScript('paket-masal.js')]).then(()=>{ptRegister();try{document.dispatchEvent(new Event('bds-pk1b'))}catch(e){}});return PK1B}
-{const _s1=show;show=function(id,o){if(!pk1bOn()&&PK1B_SCR.has(id)){pk1b().then(()=>_s1(id,o));return}return _s1(id,o)}}
+// Sprint 1 (yeni) · bekle(): bir dosya beklenirken 150 ms'den sonra Umi'li küçük gösterge (dokunuş "boşa gitmedi" hissi); iş bitince kalkar
+function bekle(pr){let t=setTimeout(()=>{t=0;let w=$('bdsWait');if(!w){document.body.insertAdjacentHTML('beforeend',`<div id="bdsWait" class="bds-wait" role="status" aria-live="polite"><span class="bw-umi" aria-hidden="true">${(()=>{try{return avHtml(P&&P.prof?'umi':'umi')}catch(e){return '🦘'}})()}</span><span class="bw-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr">Yükleniyor</span></div>`);w=$('bdsWait')}w.classList.add('on')},150);
+  const son=()=>{if(t)clearTimeout(t);const w=$('bdsWait');if(w)w.classList.remove('on')};return Promise.resolve(pr).then(v=>{son();return v},e=>{son();throw e})}
+{const _s1=show;show=function(id,o){if(!pk1bOn()&&PK1B_SCR.has(id)){bekle(pk1b()).then(()=>_s1(id,o));return}return _s1(id,o)}}
 SHOW_HOOKS.push(id=>{if(id==='parent'||id==='who')pk4()});  // 58–72: ebeveyn paneli / Kim oynuyor açılınca
 // ekranı kuran işlevler de paket gelmeden çalışmasın (yoksa ekran paketsiz düzenle kurulur): dosya gelince aynı çağrıyı yapar
-for(const n of ['openTailor','openGarage','openPtale','openPjTale']){const f=globalThis[n];if(typeof f!=='function')continue;globalThis[n]=function(...a){if(!pk1bOn()){pk1b().then(()=>globalThis[n](...a));return}return f.apply(this,a)}}
+for(const n of ['openTailor','openGarage','openPtale','openPjTale']){const f=globalThis[n];if(typeof f!=='function')continue;globalThis[n]=function(...a){if(!pk1bOn()){bekle(pk1b()).then(()=>globalThis[n](...a));return}return f.apply(this,a)}}
 // sayfa açıldıktan (load) kısa süre sonra indirilir: ilk ekranın indirme ve çizim bütçesine girmez; daha erken dokunuşta ekranlar dosyayı bekler
 if(document.readyState==='complete')setTimeout(pk1b,200);else addEventListener('load',()=>setTimeout(pk1b,200),{once:true});
 {const _r=wzRender;wzRender=function(){_r();for(const h of WZ_HOOKS)try{h()}catch(e){}}}

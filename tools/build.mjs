@@ -10,7 +10,9 @@ const CSS=['styles.css'];
 const COPY=['index.html','privacy.html','audio/index.json','audio/manifest.json','manifest.webmanifest','_headers','icon-192.png','icon-512.png','icon-maskable-512.png','fonts/fredoka-latin.woff2','fonts/fredoka-latin-ext.woff2','fonts/OFL.txt','shots/ss-1.png','shots/ss-2.png','shots/ss-3.png'];
 const put=(rel,data)=>{const f=path.join(OUT,rel);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,data)};
 let before=0,after=0;
-for(const f of JS){const src=fs.readFileSync(path.join(ROOT,f),'utf8');const r=await transform(src,{loader:'js',minifyWhitespace:true,minifySyntax:true,target:'es2020',legalComments:'none'});
+const BUILD=(fs.readFileSync(path.join(ROOT,'index.html'),'utf8').match(/name="bds-build" content="([^"]+)"/)||[])[1]||'dev';
+for(const f of JS){let src=fs.readFileSync(path.join(ROOT,f),'utf8');if(f==='sw.js')src=src.replace("const CACHE = 'bds';",`const CACHE = 'bds-${BUILD}';`); // her yayında yeni önbellek
+ const r=await transform(src,{loader:'js',minifyWhitespace:true,minifySyntax:true,target:'es2020',legalComments:'none'});
   // app.js sonundaki boş test ucu ({}) küçültmede silinir; testler son } işaretine iç işlev erişimi eklediği için geri konur
   if(f==='app.js'&&!/\{\}\s*$/.test(r.code))r.code=r.code.trimEnd()+'\n{}\n';put(f,r.code);before+=src.length;after+=r.code.length}
 for(const f of CSS){const src=fs.readFileSync(path.join(ROOT,f),'utf8');const r=await transform(src,{loader:'css',minify:true,target:['safari15','chrome90']});put(f,r.code);before+=src.length;after+=r.code.length}

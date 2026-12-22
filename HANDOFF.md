@@ -7,12 +7,27 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-22.86` (3 yeni oyun + Stüdyo 101–109, 36 oda); 2026-12-22'de yayınlandı, 55 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.86` + Sprint 0 içerik kataloğu (uygulama aynı; 111 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-22.87` (yeni plan Sprint 1: temizlik, tek görsel dil, tek veri kaynağı, TR/EN düğmesi) |
+| **`main` üzerinde** | `.87` (117 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.87` Sprint 1 (yeni plan) · Temizlik ve tek görsel dil**
+   - **Ölçüm aracı `tests/gezinti.cjs`:** 4 görünüm (390, 360, 820×1180, 1180×820) × 4 ve 6 yaş × 44 ekran = 352 açılış; kırpılan / harf harf bölünen yazı, Bitti çakışması
+     (gerçekten görünen öğe), konsol, kırık görsel, 500 ms üstü boş ekran; görüntüler `.test-cikti/gezinti/`. İlk ölçüm 706 kırpılan yazı → 0.
+   - **Kırpılan yazılar:** telefonda (≤600 px) ekran başlığı üst çubuğun altında kendi satırında, harf harf bölünmüyor; resim seçici adları 2 satır; masal raf başlıkları satır atlar; 360 px'te araç etiketleri.
+   - **Bitti:** telefonda araç satırı Bitti kadar yüksek; Bitti palete / araçlara binmiyor. **Pasif düğmeler:** ortak soluk görünüm (`tests/pasif-dugme.cjs`).
+   - **Ortak 🔊 TR / 🔊 EN (`bilPair`):** ana ekran selam kartı, boyama bitti kartı (TR yalnız Türkçe kısmı), masal sayfası (EN kelime kelime okumayı korur), Masal Kurucu, Sofra kartı; 3–4 yaşta 96 px (`tests/iki-dil.cjs`).
+   - **Tek veri kaynağı `SAYAC` (app.js başı):** oyun sayısı (dünyalar dosyası gelmeden de doğru: `WD_N=24`, Oyunlar ekranında yer tutucu), kazanılan seviye yıldızı (yeni profilde 0),
+     resim = Sanat Duvarı eseri (rapor / panel / haftalık kart / mektup aynı), "bugün oynadı mı" (`Ozet.played`), dakika; Günün Macerası gün içinde sabit
+     (istisna: akşam uyku kartı, "sabah" seçimi, yarım kalan resim) (`tests/tek-kaynak.cjs`). "21 / 45 oyun" kaynağı: dünyalar yüklenmeden önce 21–22, sonra 45–46 sayılıyordu.
+   - **Geçişler:** dosya beklenirken 150 ms sonra Umi'li gösterge (`bekle()`); masal kapakları parça parça; var olan 260 ms geçiş uygulamanın "hareketi azalt" ayarına uyuyor;
+     4× yavaş işlemcide ölçülen ekranlar 66–286 ms (`tests/gecis.cjs`).
+   - **Çevrimdışı önbellek:** derleme her sürümde önbellek adına sürümü yazıyor (`bds-<sürüm>`); eski önbellek yalnız yenisi dolunca siliniyor (`tests/sw-surum.cjs`, test:dist).
+   - **Studio ZIP aracı `tools/import-assets.mjs`** (`npm run import-assets -- <zip>`): `BDS_assets_S<n>/manifest.json`; SVG denetimi (betik / olay / dış bağlantı yok, r01… bölgeler, manifest bölge sayısı),
+     aynı yapıyla `assets/studio/S<n>/`, katalog `content/coloring-S<n>.json`, rapor `content/import-S<n>-rapor.md` (`tests/import-assets.cjs`, örnek paketle). S1 ZIP gelmedi: renkler, ikonlar, pozlar Sprint 2'ye devretti.
+   - Ek: 3 yaş profilinde açılışı durduran bir sıra hatası (sayaç tanımlanmadan kullanılma) testte yakalanıp düzeltildi.
 1. **Sprint 0 · Kazanım ve kelime haritası (yeni sprint planının ilki; uygulama değişmedi, sürüm artmadı)**
    - `tools/katalog-cikar.mjs`: uygulamayı tarayıcıda açıp içerik listelerini okur (kitler.js / meydan.js kapalı bloklarda olduğu için oda ve mini oyunlar dosya metninden);
      `content/catalog.json` (582 etkinlik: 328 boyama, 15 adım adım, 46 masal, 10 resimli kitap, 21 şarkı, 20 ünite, 20 değer, 24 oyun + 25 oyun dünyası, 27 atölye, 36 oda, 10 mini oyun),
@@ -31,16 +46,6 @@
    - Dönüştürücü: ses bağlamı satırının `/** ... */ (window).webkitAudioContext` yazımı da tanınıyor (104); dokuz paketin tarayıcı konuşma işlevleri CIKAR ile çıkarıldı. Eski çıktılar birebir aynı.
    - Kullanılmayanlar: 103 tren bileti, 106 usta kartı, 109 herbaryum sayfası (yazdırılabilir kartlar) ve 101–109 "Stage" etkileşimleri: sonraki turda oyun adayı.
    - `kesif-odalari` testi 36 oda ve 10 oyunu denetliyor.
-1. **`.85` Keşif Odaları 4 köşede + 3 yeni oyun + Stüdyo paketleri 97–100**
-   - **4 köşe (`kitler.js` GRUP):** Keşif Odaları açılınca önce 4 seçenek: Sanat ve Renkler, Doğa ve Bilim, Masal ve Dil, Şefkat ve Rutin; her köşede 6–7 oda (toplam 27).
-     Köşe adları ve zil kartı resimleri Paket 100'ün 4 "anı" temasından. Odadan "Odalar" düğmesi kendi köşesine, "Köşeler" düğmesi köşe seçimine döner.
-   - **Yeni oyunlar:** 88 Çiftçi Pazarı (Umi 1–4 arası bir sayı ister; ➕/➖ ile terazide sayılır, "Sepete koy"; eksik/fazlada "We need three!" gibi nazik uyarı),
-     91 Müzik Kutusu (3 notalık ezgiyi dinle, Do–Re–Mi–Sol ile tekrar çal; yanlış notada ezgi yeniden çalınır), 94 Guguklu Saat (günün işi söylenir, örneğin "Time for breakfast!"; doğru saatte guguk kuşu çıkar ve saat çalar).
-     Toplam 7 mini oyun; her doğru sonuçta 1 yıldız, kaybetmek yok.
-   - **Paket 97–100 (2 zip):** 97 Kâğıt Gemi Deresi, 98 Kurabiye Çay Saati, 99 Büyülü Kar Küresi odaları. 100: yalnız 4 tema zil kartı kullanıldı;
-     "100 paket / 50 oda / 1211 çizim" madalyonları ve altın diploma çocuğun kendi yaptıklarını göstermediği için kullanılmadı.
-     Dört paketin tarayıcı konuşma işlevleri CIKAR ile çıkarıldı. Dönüştürücü artık 3 haneli paket numaralarını tanıyor ve paketleri sayı sırasıyla diziyor (eski çıktılar birebir aynı kaldı).
-   - `kesif-odalari` testi 4 köşe, 27 oda ve 7 oyunu denetliyor.
 1. **`.79` Sprint 10: "Oyun derinliği"** (mağaza, ses kaydı ve uygunluk işleri kullanıcı kararıyla en sona)
    - **Plandaki 1 ve 2 zaten vardı (dürüst not):** pistte engeller kelimeyle açılıyor (`gatePlan`, 3–4 yaşta 2 seçenek, 5–7 yaşta "a red car" kalıbı, zorluk ayarlı);
      etkileşimli masallarda 5–7 yaşta seçim (`ptChoices`) ve çocuğun boyadığı eser masal kahramanı (`heroCreation`). Bu turda bunlara ek iş yapılmadı.
@@ -89,7 +94,8 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
-- **Yeni (.86 sonrası):** (1) Sezon 2 odalarından oyun: 104 Dondurma (sipariş edilen tatları külaha diz), 106 Marangoz (4 aletle sırayla oyuncak yap), 102 Baloncuk (baloncuk üfle, patlat, say); (2) köşelerde 9–10 oda oldu: 3–4 yaşta her köşede ilk 6 odayı gösterip "Daha fazla" ile açmak; (3) açılışta en büyük parça hâlâ `app.js`.
+- **Yeni (.87 sonrası, yeni plan):** (1) Sprint 2 Premium boyama (S2 ZIP: 120 sayfa, `tools/import-assets.mjs` hazır) + S1 ZIP gelince renkler/ikonlar/Umi-Babi pozları; (2) Sprint 3 öncesi karar: "abla/ağabey" hitabı (cinsiyet etiketi kuralı) ve tek gezinme (🏠 düğmesi kararı); (3) kapalı hesap sunucusu kodu kalsın mı.
+- **Önceki (.86 sonrası):** (1) Sezon 2 odalarından oyun: 104 Dondurma (sipariş edilen tatları külaha diz), 106 Marangoz (4 aletle sırayla oyuncak yap), 102 Baloncuk (baloncuk üfle, patlat, say); (2) köşelerde 9–10 oda oldu: 3–4 yaşta her köşede ilk 6 odayı gösterip "Daha fazla" ile açmak; (3) açılışta en büyük parça hâlâ `app.js`.
 - **Önceki (.85 sonrası):** (1) Kalan sahnelerden oyun: 97 Kâğıt Gemi (şemsiye notalarıyla dereyi geç), 98 Kurabiye (kalıp + krema), 99 Kar Küresi (dünya + süs, salla); (2) 3–4 yaş için Keşif köşelerinde yazısız gezinme denetimi (`kucuk-denetim`) genişletilmeli; (3) açılışta en büyük parça hâlâ `app.js`.
 - **Önceki (.84 sonrası):** (1) Kalan "Stage" sahnelerinden mini oyunlar: Guguklu Saat (günün saatini kur), Çiftçi Pazarı (terazide 1–4 say), Müzik Kutusu (4 notalık melodi); (2) Keşif Odaları 24 odaya çıktı: odaları temaya göre 3–4 kümede toplamak (3–4 yaş için daha az seçenek); (3) açılışta en büyük parça hâlâ `app.js`.
 - **Önceki (.83 sonrası):** (1) Keşif Odaları'ndaki "sahne" çizimlerinden (itfaiye kurtarma, çömlek tezgâhı, buket, deniz feneri, arı kovanı, sinema) küçük oyunlar; (2) açılışta kalan en büyük parça `app.js` (237 KB gzip): ekran ekran bölme sürmeli.
