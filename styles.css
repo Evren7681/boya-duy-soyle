@@ -3537,3 +3537,10 @@ html.quiet .hd-give{min-height:96px}
 .k3-mgh{margin:10px 0 4px;font-size:16px}
 .k3-mgbar{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.k3-mgbar .btn{min-height:96px;min-width:140px}
 .k3-dot{display:block;width:64px;height:64px;border-radius:50%;border:4px solid #3d322c;margin:6px auto}
+/* Sprint 16 · Keşif köşeleri + yeni oyunlar */
+.k3-gruplar{grid-template-columns:repeat(2,1fr)}.k3-grupb{min-height:170px}.k3-grupb small{font-size:13px;opacity:.85}
+.k3-hedef{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:28px;margin:6px 0}.k3-hedef b{font-size:22px}
+.k3-notalar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.k3-nota{min-height:96px;border-radius:20px;border:4px solid #3d322c;color:#1d1d1d;font-size:24px;cursor:pointer}
+.k3-notalar{grid-template-columns:repeat(2,1fr)}@media (min-width:600px){.k3-notalar{grid-template-columns:repeat(4,1fr)}}
+.k3-hedef .btn{min-height:96px;min-width:120px}

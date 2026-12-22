@@ -20,18 +20,18 @@ const metinsiz=s=>s.replace(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g,"''");
 const windowOk=s0=>{const s=metinsiz(s0);return (s.match(/\bwindow\s*[.[]/g)||[]).length===(s.match(/\bwindow\.BDS_[A-Z0-9_]+\s*=/g)||[]).length};
 // 43 ve sonrası (v2 kitleri) INTEGRATION_CONTRACT.md yerine manifest.json'da "module" alanıyla gelir; aynı metin denetiminden geçer
 const v2Kit=ad=>{try{const m=JSON.parse(fs.readFileSync(path.join(SRC,ad,'manifest.json'),'utf8'));const md=m.module||m.moduleFile;return parseInt(ad,10)>=43&&typeof md==='string'&&fs.existsSync(path.join(SRC,ad,md))}catch(e){return false}};
-export function paketler(){return fs.readdirSync(SRC,{withFileTypes:true}).filter(d=>d.isDirectory()&&/^\d\d[a-z]?-/.test(d.name)&&(fs.existsSync(path.join(SRC,d.name,'INTEGRATION_CONTRACT.md'))||v2Kit(d.name))).map(d=>d.name).sort()}
+export function paketler(){return fs.readdirSync(SRC,{withFileTypes:true}).filter(d=>d.isDirectory()&&/^\d{2,3}[a-z]?-/.test(d.name)&&(fs.existsSync(path.join(SRC,d.name,'INTEGRATION_CONTRACT.md'))||v2Kit(d.name))).map(d=>d.name).sort((a,b)=>parseInt(a,10)-parseInt(b,10)||(a<b?-1:a>b?1:0))}
 // Denetimden geçmeyen ve uygulamanın zaten kendisi yaptığı işlevler okunmadan önce metinden çıkarılır (paket kodu çalıştırılmaz):
 // 46 playMelodySequence (zamanlayıcıyla nota dizisi; uygulama tone() ile çalar), 56 speakBilingualText / stopStorySpeech (tarayıcı konuşmasına
 // doğrudan erişir; uygulama say() / sayTr() ve aile kayıtlarını kullanır). İşlev gövdesi süslü ayraç sayılarak silinir, nesnedeki adı da kaldırılır.
-const CIKAR={'46':['playMelodySequence'],'56':['speakBilingualText','stopStorySpeech'],'69':['speakWorldGreeting'],'82':['speakRescueLine'],'85':['speakHarborLine'],'86':['speakBeeFact'],'87':['speakCinemaFrame'],'88':['speakMarketDialogue'],'89':['speakBirdFact'],'90':['speakMuseumGuide'],'91':['speakMusicBoxLine'],'92':['speakWindmillFact'],'93':['speakPostLetterLine'],'94':['speakClockTimeLine'],'95':['speakKiteSkyLine'],'96':['speakLanternFriendLine']};
+const CIKAR={'46':['playMelodySequence'],'56':['speakBilingualText','stopStorySpeech'],'69':['speakWorldGreeting'],'82':['speakRescueLine'],'85':['speakHarborLine'],'86':['speakBeeFact'],'87':['speakCinemaFrame'],'88':['speakMarketDialogue'],'89':['speakBirdFact'],'90':['speakMuseumGuide'],'91':['speakMusicBoxLine'],'92':['speakWindmillFact'],'93':['speakPostLetterLine'],'94':['speakClockTimeLine'],'95':['speakKiteSkyLine'],'96':['speakLanternFriendLine'],'97':['speakBrookBoatLine'],'98':['speakCookieTeaLine'],'99':['speakSnowglobeLine'],'100':['speakJubileeMemoryLine']};
 function cikarIslev(s,ad,n){const i=s.indexOf(`export function ${n}(`);if(i<0)throw new Error(`${ad}: çıkarılacak işlev yok: ${n}`);
   let j=s.indexOf('{',s.indexOf(')',i)),d=0;for(;j<s.length;j++){if(s[j]==='{')d++;else if(s[j]==='}'){d--;if(!d)break}}
   s=s.slice(0,i)+`/* ${n}: dönüştürmede çıkarıldı (tools/kod-paket-cevir.mjs CIKAR) */`+s.slice(j+1);
   return s.replace(new RegExp(`^\\s*${n},?[ \\t]*\\n`,'m'),'')}
 function cevirPaket(ad){const dir=path.join(SRC,ad),dosyalar=fs.readdirSync(dir).filter(f=>f.endsWith('.js')).sort(),parca={},bag={},globaller=[];
   const disari=[];
-  for(const f of dosyalar){let s=fs.readFileSync(path.join(dir,f),'utf8');for(const n of CIKAR[ad.slice(0,2)]||[])if(s.includes(`export function ${n}(`))s=cikarIslev(s,ad,n);const ihr=[...s.matchAll(/^export\s+(?:const|function|let|class)\s+([A-Za-z_$][\w$]*)/gm)].map(m=>m[1]);s=s.replace(SES_RE,'__bdsSes()');
+  for(const f of dosyalar){let s=fs.readFileSync(path.join(dir,f),'utf8');for(const n of CIKAR[ad.match(/^\d+/)[0]]||[])if(s.includes(`export function ${n}(`))s=cikarIslev(s,ad,n);const ihr=[...s.matchAll(/^export\s+(?:const|function|let|class)\s+([A-Za-z_$][\w$]*)/gm)].map(m=>m[1]);s=s.replace(SES_RE,'__bdsSes()');
     // ortak ses bağlamı kapatılmaz: paketin "her seste yeni bağlam aç, sonra kapat" kalıbı yalnız bu biçimiyle kaldırılır
     if(s.includes('__bdsSes()'))s=s.replace(SES_KAPAT,'/* ortak ses bağlamı kapatılmaz */');const t=temizle(s);
     if(t.includes('__bdsSes()')&&/\.close\s*\(/.test(t))throw new Error(`${ad}/${f}: ortak ses bağlamını kapatan kod var`);

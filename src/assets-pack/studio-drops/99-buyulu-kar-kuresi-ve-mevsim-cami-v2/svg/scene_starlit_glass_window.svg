@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Büyülü Kar Küresi Sahnesi">
+    <defs>
+      <filter id="p99_stage_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>
+      <clipPath id="p99_globe_clip">
+        <circle cx="640" cy="315" r="228"/>
+      </clipPath>
+    </defs>
+    <g filter="url(#p99_stage_paper)">
+      <rect width="1280" height="720" fill="#F6EFE3"/>
+      <rect x="0" y="575" width="1280" height="145" fill="#D9BC96" stroke="#3D322C" stroke-width="3.8"/>
+
+      <!-- Soft Halo Behind Globe -->
+      <circle cx="640" cy="315" r="268" fill="#FFFDF8" opacity="0.55"/>
+
+      <!-- Inside Glass Globe -->
+      <g clip-path="url(#p99_globe_clip)">
+        <rect x="400" y="75" width="480" height="480" fill="#4D6188"/>
+        <ellipse cx="640" cy="485" rx="240" ry="74" fill="#708A7A" stroke="#3D322C" stroke-width="3.4"/>
+        <g transform="translate(640,380) scale(1.05)">
+      <path d="M44,-95 A34,34 0 1,0 72,-40 A26,26 0 1,1 44,-95 Z" fill="#FBE18C" stroke="#3D322C" stroke-width="3"/>
+      <polygon points="-78,56 -44,-24 -10,56" fill="#4E7567" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+      <polygon points="18,56 54,-16 90,56" fill="#466B5E" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+      <rect x="-26" y="10" width="52" height="46" rx="8" fill="#F5E5CE" stroke="#3D322C" stroke-width="3.4"/>
+      <polygon points="-36,12 0,-22 36,12" fill="#D96B52" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+      <rect x="-10" y="24" width="20" height="20" rx="5" fill="#F8D86A" stroke="#3D322C" stroke-width="2.6"/>
+    </g>
+        <circle cx="542.7" cy="240.3" r="7" fill="#F8D86A" stroke="#3D322C" stroke-width="1.4" opacity="0.92"/><circle cx="589.3" cy="187.9" r="5" fill="#F8D86A" stroke="#3D322C" stroke-width="1.4" opacity="0.92"/><circle cx="691.8" cy="194.7" r="7" fill="#F8D86A" stroke="#3D322C" stroke-width="1.4" opacity="0.92"/><circle cx="764.7" cy="271.8" r="5" fill="#F8D86A" stroke="#3D322C" stroke-width="1.4" opacity="0.92"/><circle cx="541.2" cy="319.3" r="7" fill="#F8D86A" stroke="#3D322C" stroke-width="1.4" opacity="0.92"/><circle cx="649.3" cy="257.6" r="5" fill="#F8D86A" stroke="#3D322C" stroke-width="1.4" opacity="0.92"/><circle cx="735.1" cy="340.2" r="7" fill="#F8D86A" stroke="#3D322C" stroke-width="1.4" opacity="0.92"/><circle cx="596.7" cy="354.4" r="5" fill="#F8D86A" stroke="#3D322C" stroke-width="1.4" opacity="0.92"/><circle cx="684.4" cy="292.8" r="7" fill="#F8D86A" stroke="#3D322C" stroke-width="1.4" opacity="0.92"/><circle cx="524.2" cy="292.1" r="5" fill="#F8D86A" stroke="#3D322C" stroke-width="1.4" opacity="0.92"/><circle cx="729.9" cy="221.2" r="7" fill="#F8D86A" stroke="#3D322C" stroke-width="1.4" opacity="0.92"/><circle cx="640.0" cy="157.7" r="5" fill="#F8D86A" stroke="#3D322C" stroke-width="1.4" opacity="0.92"/>
+      </g>
+
+      <!-- Glass Rim & Specular Highlight -->
+      <circle cx="640" cy="315" r="228" fill="none" stroke="#3D322C" stroke-width="4.6"/>
+      <path d="M475,215 A190,190 0 0,1 575,125" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.65"/>
+
+      <!-- Carved Wooden Base -->
+      <path d="M470,515 L810,515 L842,605 L438,605 Z" fill="#9E6A45" stroke="#3D322C" stroke-width="4.2" stroke-linejoin="round"/>
+      <rect x="545" y="538" width="190" height="46" rx="12" fill="#F2CA5E" stroke="#3D322C" stroke-width="3"/>
+      <text x="640" y="568" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="18" font-weight="700" fill="#3D322C">Uyuyan Ay Tepesi</text>
+
+      <!-- Side Info Plaque -->
+      <g transform="translate(46,46)">
+        <rect x="0" y="0" width="320" height="86" rx="20" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.4"/>
+        <text x="24" y="36" font-family="'Fredoka','Nunito',sans-serif" font-size="20" font-weight="700" fill="#3D322C">Uyuyan Ay Tepesi</text>
+        <text x="24" y="64" font-family="'Nunito',sans-serif" font-size="15" font-weight="700" fill="#6A5B50">Altın Yıldızlar · Çalkalama 3</text>
+      </g>
+    </g>
+  </svg>

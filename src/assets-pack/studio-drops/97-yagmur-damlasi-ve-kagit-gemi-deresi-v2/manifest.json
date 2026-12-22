@@ -1,0 +1,64 @@
+{
+  "packageNumber": 97,
+  "id": "97-yagmur-damlasi-ve-kagit-gemi-deresi-v2",
+  "title": "Yağmur Damlası & Kâğıt Gemi Deresi UI Seti v2",
+  "room": "Oda 47 · Kâğıt Gemi Deresi",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperFilter": true,
+    "zeroFear": true
+  },
+  "totalSvgCount": 10,
+  "files": [
+    {
+      "filename": "scene_lily_pad_brook.svg",
+      "category": "scene",
+      "label": "Nilüferli Kâğıt Gemi Deresi"
+    },
+    {
+      "filename": "scene_rainbow_puddle_bridge.svg",
+      "category": "scene",
+      "label": "Yağmur Sonrası Gökkuşağı Köprüsü"
+    },
+    {
+      "filename": "boat_sun_yellow.svg",
+      "category": "paper_boat",
+      "label": "Sarı Güneş Gemisi"
+    },
+    {
+      "filename": "boat_coral_red.svg",
+      "category": "paper_boat",
+      "label": "Mercan Kırmızı Gemi"
+    },
+    {
+      "filename": "boat_sky_blue.svg",
+      "category": "paper_boat",
+      "label": "Gökyüzü Mavisi Gemi"
+    },
+    {
+      "filename": "boat_mint_green.svg",
+      "category": "paper_boat",
+      "label": "Nane Yeşili Gemi"
+    },
+    {
+      "filename": "umbrella_umb_do.svg",
+      "category": "umbrella",
+      "label": "Do · Sarı Şemsiye"
+    },
+    {
+      "filename": "umbrella_umb_re.svg",
+      "category": "umbrella",
+      "label": "Re · Mercan Şemsiye"
+    },
+    {
+      "filename": "umbrella_umb_mi.svg",
+      "category": "umbrella",
+      "label": "Mi · Nane Şemsiye"
+    },
+    {
+      "filename": "umbrella_umb_sol.svg",
+      "category": "umbrella",
+      "label": "Sol · Mavi Şemsiye"
+    }
+  ]
+}

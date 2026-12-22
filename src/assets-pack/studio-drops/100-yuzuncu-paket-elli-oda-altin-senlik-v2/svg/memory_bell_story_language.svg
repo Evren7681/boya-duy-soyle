@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Masal &amp; Dil">
+    <defs><filter id="p100_bell_story_language_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p100_bell_story_language_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="#E7EEF9" stroke="#3D322C" stroke-width="3.6"/>
+      <g transform="translate(110,100) scale(1.38)">
+    <circle cx="0" cy="6" r="46" fill="#FCE79D" opacity="0.48"/>
+    <line x1="0" y1="-44" x2="0" y2="-22" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="0" cy="-22" r="7" fill="#6B86B8" stroke="#3D322C" stroke-width="2.8"/>
+    <path d="M-24,18 C-24,-10 -14,-20 0,-20 C14,-20 24,-10 24,18 L32,30 L-32,30 Z" fill="#F6D162" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+    <rect x="-26" y="14" width="52" height="9" rx="4" fill="#6B86B8" stroke="#3D322C" stroke-width="2.2"/>
+    <circle cx="0" cy="36" r="8" fill="#C86D4A" stroke="#3D322C" stroke-width="2.8"/>
+  </g>
+      <text x="110" y="188" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="18" font-weight="700" fill="#3D322C">Masal &amp; Dil</text>
+    </g>
+  </svg>

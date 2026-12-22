@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Çam Ormanı Kulübesi">
+    <defs>
+      <filter id="p99_w_pine_cabin_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>
+      <clipPath id="p99_wc_pine_cabin"><circle cx="110" cy="102" r="76"/></clipPath>
+    </defs>
+    <g filter="url(#p99_w_pine_cabin_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="#FAF4E8" stroke="#3D322C" stroke-width="3.6"/>
+      <g clip-path="url(#p99_wc_pine_cabin)">
+        <rect x="30" y="22" width="160" height="160" fill="#CBE0F2"/>
+        <ellipse cx="110" cy="158" rx="84" ry="26" fill="#F5F7FA" stroke="#3D322C" stroke-width="2.4"/>
+        <g transform="translate(110,122) scale(0.42)">
+    <polygon points="-86,58 -52,-32 -18,58" fill="#639671" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+    <polygon points="36,58 68,-22 100,58" fill="#639671" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+    <rect x="-42" y="-6" width="84" height="64" rx="8" fill="#C98A5B" stroke="#3D322C" stroke-width="3.8"/>
+    <polygon points="-56,-4 0,-52 56,-4" fill="#D96B52" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round"/>
+    <rect x="-14" y="14" width="28" height="26" rx="6" fill="#FCE283" stroke="#3D322C" stroke-width="2.8"/>
+  </g>
+      </g>
+      <circle cx="110" cy="102" r="76" fill="none" stroke="#3D322C" stroke-width="3.4"/>
+      <path d="M58,166 L162,166 L172,194 L48,194 Z" fill="#9E6A45" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+    </g>
+  </svg>

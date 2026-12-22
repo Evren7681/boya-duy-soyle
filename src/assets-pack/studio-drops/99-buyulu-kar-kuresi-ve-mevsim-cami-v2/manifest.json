@@ -1,0 +1,64 @@
+{
+  "packageNumber": 99,
+  "id": "99-buyulu-kar-kuresi-ve-mevsim-cami-v2",
+  "title": "Büyülü Kar Küresi & Mevsim Camı UI Seti v2",
+  "room": "Oda 49 · Büyülü Kar Küresi",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperFilter": true,
+    "zeroFear": true
+  },
+  "totalSvgCount": 10,
+  "files": [
+    {
+      "filename": "scene_cozy_globe_shelf.svg",
+      "category": "scene",
+      "label": "Sıcak Ahşap Kar Küresi Rafı"
+    },
+    {
+      "filename": "scene_starlit_glass_window.svg",
+      "category": "scene",
+      "label": "Yıldızlı Pencere Cam Küresi"
+    },
+    {
+      "filename": "world_pine_cabin.svg",
+      "category": "globe_world",
+      "label": "Çam Ormanı Kulübesi"
+    },
+    {
+      "filename": "world_rainbow_mill.svg",
+      "category": "globe_world",
+      "label": "Gökkuşağı Değirmeni"
+    },
+    {
+      "filename": "world_moon_hill.svg",
+      "category": "globe_world",
+      "label": "Uyuyan Ay Tepesi"
+    },
+    {
+      "filename": "world_spring_bridge.svg",
+      "category": "globe_world",
+      "label": "Çiçekli Bahar Köprüsü"
+    },
+    {
+      "filename": "particle_snowflakes.svg",
+      "category": "globe_particle",
+      "label": "Kar Taneleri"
+    },
+    {
+      "filename": "particle_petals.svg",
+      "category": "globe_particle",
+      "label": "Bahar Yaprakları"
+    },
+    {
+      "filename": "particle_gold_stars.svg",
+      "category": "globe_particle",
+      "label": "Altın Yıldızlar"
+    },
+    {
+      "filename": "particle_daisy_sparkle.svg",
+      "category": "globe_particle",
+      "label": "Papatya Tozları"
+    }
+  ]
+}

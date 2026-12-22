@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="100. Paket ve 50. Oda Büyük Altın Şenlik Salonu">
+    <defs>
+      <filter id="p100_stage_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>
+    </defs>
+    <g filter="url(#p100_stage_paper)">
+      <!-- Backdrop Sky -->
+      <rect width="1280" height="720" fill="#FAF3E4"/>
+
+      <!-- Soft Warm Halo -->
+      <circle cx="640" cy="330" r="320" fill="#FFFDF7" opacity="0.65"/>
+
+      <!-- Festive Bunting Garland -->
+      <path d="M0,74 Q320,165 640,94 T1280,74" fill="none" stroke="#3D322C" stroke-width="3.6"/>
+      <polygon points="110,98 152,106 128,148" fill="#D96B52" stroke="#3D322C" stroke-width="2.8"/>
+      <polygon points="225,116 267,120 245,162" fill="#E6B64E" stroke="#3D322C" stroke-width="2.8"/>
+      <polygon points="340,118 382,116 362,158" fill="#5E9A74" stroke="#3D322C" stroke-width="2.8"/>
+      <polygon points="898,116 940,118 918,158" fill="#6B86B8" stroke="#3D322C" stroke-width="2.8"/>
+      <polygon points="1013,120 1055,116 1035,162" fill="#E6B64E" stroke="#3D322C" stroke-width="2.8"/>
+      <polygon points="1128,106 1170,98 1152,148" fill="#D96B52" stroke="#3D322C" stroke-width="2.8"/>
+
+      <!-- Confetti Stars -->
+      <g transform="translate(150,145)">
+        <polygon points="0,-11 3.8,-3.8 11,0 3.8,3.8 0,11 -3.8,3.8 -11,0 -3.8,-3.8" fill="#F2C85B" stroke="#3D322C" stroke-width="1.6"/>
+      </g><g transform="translate(269,103)">
+        <polygon points="0,-8 2.8,-2.8 8,0 2.8,2.8 0,8 -2.8,2.8 -8,0 -2.8,-2.8" fill="#E07A5F" stroke="#3D322C" stroke-width="1.6"/>
+      </g><g transform="translate(401,99)">
+        <polygon points="0,-11 3.8,-3.8 11,0 3.8,3.8 0,11 -3.8,3.8 -11,0 -3.8,-3.8" fill="#79AD83" stroke="#3D322C" stroke-width="1.6"/>
+      </g><g transform="translate(870,96)">
+        <polygon points="0,-8 2.8,-2.8 8,0 2.8,2.8 0,8 -2.8,2.8 -8,0 -2.8,-2.8" fill="#73AECF" stroke="#3D322C" stroke-width="1.6"/>
+      </g><g transform="translate(1024,111)">
+        <polygon points="0,-11 3.8,-3.8 11,0 3.8,3.8 0,11 -3.8,3.8 -11,0 -3.8,-3.8" fill="#F2C85B" stroke="#3D322C" stroke-width="1.6"/>
+      </g><g transform="translate(1116,159)">
+        <polygon points="0,-8 2.8,-2.8 8,0 2.8,2.8 0,8 -2.8,2.8 -8,0 -2.8,-2.8" fill="#E07A5F" stroke="#3D322C" stroke-width="1.6"/>
+      </g><g transform="translate(220,260)">
+        <polygon points="0,-11 3.8,-3.8 11,0 3.8,3.8 0,11 -3.8,3.8 -11,0 -3.8,-3.8" fill="#9A84C6" stroke="#3D322C" stroke-width="1.6"/>
+      </g><g transform="translate(1069,248)">
+        <polygon points="0,-8 2.8,-2.8 8,0 2.8,2.8 0,8 -2.8,2.8 -8,0 -2.8,-2.8" fill="#79AD83" stroke="#3D322C" stroke-width="1.6"/>
+      </g><g transform="translate(331,197)">
+        <polygon points="0,-11 3.8,-3.8 11,0 3.8,3.8 0,11 -3.8,3.8 -11,0 -3.8,-3.8" fill="#F6D884" stroke="#3D322C" stroke-width="1.6"/>
+      </g><g transform="translate(940,188)">
+        <polygon points="0,-8 2.8,-2.8 8,0 2.8,2.8 0,8 -2.8,2.8 -8,0 -2.8,-2.8" fill="#F6D884" stroke="#3D322C" stroke-width="1.6"/>
+      </g>
+
+      <!-- Meadow & Festival Stage Floor -->
+      <path d="M0,535 Q320,480 640,520 T1280,508 L1280,720 L0,720 Z" fill="#A9CB9E" stroke="#3D322C" stroke-width="3.8"/>
+      <rect x="130" y="555" width="1020" height="165" rx="34" fill="#EFE2CC" stroke="#3D322C" stroke-width="4.2"/>
+      <rect x="180" y="578" width="920" height="18" rx="9" fill="#D9A234" stroke="#3D322C" stroke-width="2.6"/>
+
+      <!-- Grand 50-Room Golden Arch -->
+      <path d="M275,555 L275,270 C275,86 1005,86 1005,270 L1005,555" fill="#FFFDF7" stroke="#3D322C" stroke-width="4.6"/>
+      <path d="M304,555 L304,274 C304,118 976,118 976,274 L976,555" fill="#FBE8E1" stroke="#D9A234" stroke-width="8"/>
+
+      <!-- Top 100 / 50 Milestone Emblem Crest -->
+      <circle cx="640" cy="110" r="64" fill="#F4CC5C" stroke="#3D322C" stroke-width="4.2"/>
+      <circle cx="640" cy="110" r="50" fill="#FFFDF7" stroke="#D9A234" stroke-width="3"/>
+      <text x="640" y="106" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="30" font-weight="800" fill="#3D322C">100</text>
+      <text x="640" y="132" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="14" font-weight="800" fill="#C86D4A">50 ODA</text>
+
+      <!-- Four Tuned Jubilee Bells Hanging Inside Arch -->
+      <g transform="translate(425,178) scale(1.08)">
+    <circle cx="0" cy="6" r="46" fill="#FCE79D" opacity="0.48"/>
+    <line x1="0" y1="-44" x2="0" y2="-22" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="0" cy="-22" r="7" fill="#D96B52" stroke="#3D322C" stroke-width="2.8"/>
+    <path d="M-24,18 C-24,-10 -14,-20 0,-20 C14,-20 24,-10 24,18 L32,30 L-32,30 Z" fill="#F6D162" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+    <rect x="-26" y="14" width="52" height="9" rx="4" fill="#D96B52" stroke="#3D322C" stroke-width="2.2"/>
+    <circle cx="0" cy="36" r="8" fill="#C86D4A" stroke="#3D322C" stroke-width="2.8"/>
+  </g><g transform="translate(565,152) scale(0.96)">
+    <circle cx="0" cy="6" r="46" fill="#FCE79D" opacity="0.48"/>
+    <line x1="0" y1="-44" x2="0" y2="-22" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="0" cy="-22" r="7" fill="#5E9A74" stroke="#3D322C" stroke-width="2.8"/>
+    <path d="M-24,18 C-24,-10 -14,-20 0,-20 C14,-20 24,-10 24,18 L32,30 L-32,30 Z" fill="#F6D162" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+    <rect x="-26" y="14" width="52" height="9" rx="4" fill="#5E9A74" stroke="#3D322C" stroke-width="2.2"/>
+    <circle cx="0" cy="36" r="8" fill="#C86D4A" stroke="#3D322C" stroke-width="2.8"/>
+  </g><g transform="translate(715,152) scale(0.96)">
+    
+    <line x1="0" y1="-44" x2="0" y2="-22" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="0" cy="-22" r="7" fill="#6B86B8" stroke="#3D322C" stroke-width="2.8"/>
+    <path d="M-24,18 C-24,-10 -14,-20 0,-20 C14,-20 24,-10 24,18 L32,30 L-32,30 Z" fill="#E9C358" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+    <rect x="-26" y="14" width="52" height="9" rx="4" fill="#6B86B8" stroke="#3D322C" stroke-width="2.2"/>
+    <circle cx="0" cy="36" r="8" fill="#C86D4A" stroke="#3D322C" stroke-width="2.8"/>
+  </g><g transform="translate(855,178) scale(0.96)">
+    
+    <line x1="0" y1="-44" x2="0" y2="-22" stroke="#3D322C" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="0" cy="-22" r="7" fill="#D9A234" stroke="#3D322C" stroke-width="2.8"/>
+    <path d="M-24,18 C-24,-10 -14,-20 0,-20 C14,-20 24,-10 24,18 L32,30 L-32,30 Z" fill="#E9C358" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+    <rect x="-26" y="14" width="52" height="9" rx="4" fill="#D9A234" stroke="#3D322C" stroke-width="2.2"/>
+    <circle cx="0" cy="36" r="8" fill="#C86D4A" stroke="#3D322C" stroke-width="2.8"/>
+  </g>
+
+      <!-- Active Memory Banner Plaque -->
+      <rect x="405" y="246" width="470" height="92" rx="22" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.6"/>
+      <rect x="419" y="260" width="14" height="64" rx="7" fill="#D96B52"/>
+      <text x="450" y="287" font-family="'Fredoka','Nunito',sans-serif" font-size="24" font-weight="700" fill="#3D322C">Sanat &amp; Renkler</text>
+      <text x="450" y="317" font-family="'Nunito',sans-serif" font-size="16" font-weight="700" fill="#6B5B51">Boyama, Çömlekçi, Terzi &amp; Masal Müzesi</text>
+
+      <!-- Warm Lantern Posts Left & Right -->
+      <g transform="translate(185,405)">
+        <rect x="-8" y="25" width="16" height="130" rx="6" fill="#9E6A45" stroke="#3D322C" stroke-width="3"/>
+        <circle cx="0" cy="-6" r="44" fill="#FCE79D" opacity="0.45"/>
+        <rect x="-24" y="-34" width="48" height="58" rx="16" fill="#F8D86A" stroke="#3D322C" stroke-width="3.4"/>
+        <path d="M-28,-32 L0,-54 L28,-32 Z" fill="#C86D4A" stroke="#3D322C" stroke-width="3"/>
+      </g>
+      <g transform="translate(1095,405)">
+        <rect x="-8" y="25" width="16" height="130" rx="6" fill="#9E6A45" stroke="#3D322C" stroke-width="3"/>
+        <circle cx="0" cy="-6" r="44" fill="#FCE79D" opacity="0.45"/>
+        <rect x="-24" y="-34" width="48" height="58" rx="16" fill="#F8D86A" stroke="#3D322C" stroke-width="3.4"/>
+        <path d="M-28,-32 L0,-54 L28,-32 Z" fill="#C86D4A" stroke="#3D322C" stroke-width="3"/>
+      </g>
+
+      <!-- Celebrating Cast: Pipo, Lulu, Bobo (Center), Toto -->
+      <g transform="translate(410,502) scale(1.05)">
+      <ellipse cx="0" cy="24" rx="34" ry="26" fill="#9A7456" stroke="#3D322C" stroke-width="3.2"/>
+      <ellipse cx="4" cy="28" rx="22" ry="18" fill="#E9D6BE" stroke="#3D322C" stroke-width="2.6"/>
+      <circle cx="-4" cy="22" r="3" fill="#3D322C"/>
+      <circle cx="12" cy="22" r="3" fill="#3D322C"/>
+      <circle cx="4" cy="29" r="3.2" fill="#3D322C"/>
+      <path d="M-2,35 Q4,40 10,35" fill="none" stroke="#3D322C" stroke-width="2.4" stroke-linecap="round"/>
+      <polygon points="-14,-4 4,-32 22,-4" fill="#D96B52" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+      <circle cx="4" cy="-34" r="5" fill="#F8D86A" stroke="#3D322C" stroke-width="2"/>
+    </g>
+      <g transform="translate(515,492) scale(1.02)">
+      <ellipse cx="0" cy="18" rx="30" ry="34" fill="#8C74A3" stroke="#3D322C" stroke-width="3.2"/>
+      <ellipse cx="0" cy="26" rx="18" ry="20" fill="#F3E8D8" stroke="#3D322C" stroke-width="2.4"/>
+      <circle cx="-11" cy="6" r="10" fill="#FFFDF8" stroke="#3D322C" stroke-width="2.6"/>
+      <circle cx="11" cy="6" r="10" fill="#FFFDF8" stroke="#3D322C" stroke-width="2.6"/>
+      <circle cx="-11" cy="6" r="3.6" fill="#3D322C"/>
+      <circle cx="11" cy="6" r="3.6" fill="#3D322C"/>
+      <polygon points="-5,14 5,14 0,22" fill="#E6A93B" stroke="#3D322C" stroke-width="2.2" stroke-linejoin="round"/>
+      <polygon points="-16,-16 0,-42 16,-16" fill="#5E9A74" stroke="#3D322C" stroke-width="2.8" stroke-linejoin="round"/>
+      <circle cx="0" cy="-44" r="5" fill="#F8D86A" stroke="#3D322C" stroke-width="2"/>
+    </g>
+      <g transform="translate(640,478) scale(1.05)">
+    <circle cx="-30" cy="-34" r="16" fill="#C98A5B" stroke="#3D322C" stroke-width="3.4"/>
+    <circle cx="30" cy="-34" r="16" fill="#C98A5B" stroke="#3D322C" stroke-width="3.4"/>
+    <circle cx="-30" cy="-34" r="8" fill="#F2D7B6"/>
+    <circle cx="30" cy="-34" r="8" fill="#F2D7B6"/>
+    <ellipse cx="0" cy="48" rx="44" ry="46" fill="#C98A5B" stroke="#3D322C" stroke-width="3.6"/>
+    <ellipse cx="0" cy="54" rx="28" ry="30" fill="#F6E5CB" stroke="#3D322C" stroke-width="2.4"/>
+    <circle cx="0" cy="-6" r="38" fill="#C98A5B" stroke="#3D322C" stroke-width="3.6"/>
+    <ellipse cx="0" cy="4" rx="18" ry="14" fill="#F6E5CB" stroke="#3D322C" stroke-width="2.2"/>
+    <circle cx="-13" cy="-12" r="4" fill="#3D322C"/>
+    <circle cx="13" cy="-12" r="4" fill="#3D322C"/>
+    <circle cx="-23" cy="-2" r="6" fill="#F1A7A0" opacity="0.72"/>
+    <circle cx="23" cy="-2" r="6" fill="#F1A7A0" opacity="0.72"/>
+    <ellipse cx="0" cy="0" rx="5.5" ry="4" fill="#3D322C"/>
+    <path d="M-8,8 Q0,16 8,8" fill="none" stroke="#3D322C" stroke-width="2.8" stroke-linecap="round"/>
+    <!-- Golden Crown -->
+    <polygon points="-24,-40 -28,-66 -10,-52 0,-72 10,-52 28,-66 24,-40" fill="#F2C85B" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Red Jubilee Scarf -->
+    <path d="M-28,28 Q0,42 28,28 L24,42 Q0,54 -24,42 Z" fill="#D96B52" stroke="#3D322C" stroke-width="2.6"/>
+    <!-- Celebrating Raised Paws -->
+    <ellipse cx="-48" cy="24" rx="12" ry="16" transform="rotate(-30 -48 24)" fill="#C98A5B" stroke="#3D322C" stroke-width="3.2"/>
+    <ellipse cx="48" cy="24" rx="12" ry="16" transform="rotate(30 48 24)" fill="#C98A5B" stroke="#3D322C" stroke-width="3.2"/>
+  </g>
+      <g transform="translate(810,512) scale(1.08)">
+      <path d="M-34,34 A34,30 0 0,1 34,34 Z" fill="#639671" stroke="#3D322C" stroke-width="3.2"/>
+      <circle cx="34" cy="22" r="16" fill="#9BC28F" stroke="#3D322C" stroke-width="3"/>
+      <circle cx="38" cy="19" r="3" fill="#3D322C"/>
+      <path d="M32,27 Q37,32 43,27" fill="none" stroke="#3D322C" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="-26" y="34" width="12" height="14" rx="5" fill="#9BC28F" stroke="#3D322C" stroke-width="2.6"/>
+      <rect x="14" y="34" width="12" height="14" rx="5" fill="#9BC28F" stroke="#3D322C" stroke-width="2.6"/>
+      <polygon points="24,6 34,-18 44,6" fill="#E6B64E" stroke="#3D322C" stroke-width="2.4" stroke-linejoin="round"/>
+    </g>
+
+      <!-- Bottom Ribbon Plaque -->
+      <rect x="330" y="614" width="620" height="66" rx="20" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.4"/>
+      <text x="640" y="646" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="22" font-weight="700" fill="#3D322C">Minik Kâşif · 100 Paket · 50 Oda Altın Şenliği</text>
+      <text x="640" y="670" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="15" font-weight="700" fill="#6A5B50">100 Yıldız · 2/4 Anı Işığı · 2 Şenlik Zili</text>
+    </g>
+  </svg>

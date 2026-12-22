@@ -4,22 +4,30 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
 (async()=>{const errs=[];const fail=m=>errs.push(m);const U=await srv.start();const b=await chromium.launch();const P=(p,f,a)=>p.evaluate(f,a);const W=(p,ms)=>p.waitForTimeout(ms);
   {const s=require('fs').readFileSync(require('path').join(__dirname,'..','studio-paketler-4.js'),'utf8');if(/speechSynthesis/.test(s))fail('kit dosyasında tarayıcı konuşma erişimi kaldı');}
   const p=await open({b,U,errs,age:6,noHide:true});
-  await P(p,()=>window.BDS_APP.show('games'));await p.waitForFunction(()=>!!window.BDS_PACK96,null,{timeout:9000}).catch(()=>fail('73–96 kitleri yüklenmedi'));await W(p,600);
-  const bad=await P(p,()=>{const out=[];for(let n=73;n<=96;n++){const K=window['BDS_PACK'+n];if(!K){out.push(n+' yok');continue}const fns=Object.keys(K).filter(k=>/^render/.test(k)&&!/Stage|Canvas|Porthole|Wheel(?!Slice)/.test(k));let ok=0;
+  await P(p,()=>window.BDS_APP.show('games'));await p.waitForFunction(()=>!!window.BDS_PACK100,null,{timeout:9000}).catch(()=>fail('73–100 kitleri yüklenmedi'));await W(p,600);
+  const bad=await P(p,()=>{const out=[];for(let n=73;n<=99;n++){const K=window['BDS_PACK'+n];if(!K){out.push(n+' yok');continue}const fns=Object.keys(K).filter(k=>/^render/.test(k)&&!/Stage|Canvas|Porthole|Wheel(?!Slice)/.test(k));let ok=0;
     for(const f of fns)for(const a of Object.values(K).filter(v=>Array.isArray(v)&&v[0]&&v[0].id))for(const x of a){let s='';try{s=K[f](x.id)}catch(e){}if(typeof s==='string'&&/^\s*<svg[\s>]/.test(s))ok++}if(ok<6)out.push(n+': '+ok)}return out});
   if(bad.length)fail('kit çizimleri: '+bad.join(', '));
   if(!(await p.$('#k3OdaGo'))){fail('Oyunlar ekranında Keşif Odaları kartı yok')}else{
-    await p.click('#k3OdaGo');await W(p,400);const n=await p.locator('#k3Oda.on [data-k3oda]').count();if(n!==24)fail('oda sayısı: '+n);
-    const sz=await P(p,()=>Math.min(...[...document.querySelectorAll('#k3Oda [data-k3oda]')].map(x=>{const r=x.getBoundingClientRect();return Math.min(r.width,r.height)})));if(sz<96)fail('oda düğmesi küçük: '+sz);
-    for(let k=73;k<=96;k++){await P(p,k=>document.querySelector(`#k3Oda [data-k3oda="${k}"]`).click(),k);await W(p,250);
+    await p.click('#k3OdaGo');await W(p,400);const ng=await p.locator('#k3Oda.on [data-k3grup]').count();if(ng!==4)fail('köşe sayısı: '+ng);
+    if(!(await p.$('#k3Oda [data-k3grup] .k3-odasv svg')))fail('köşelerde zil kartı resmi yok');
+    const gsz=await P(p,()=>Math.min(...[...document.querySelectorAll('#k3Oda [data-k3grup]')].map(x=>{const r=x.getBoundingClientRect();return Math.min(r.width,r.height)})));if(gsz<96)fail('köşe düğmesi küçük: '+gsz);
+    const gruplar=await P(p,()=>[...document.querySelectorAll('#k3Oda [data-k3grup]')].map(x=>x.dataset.k3grup));let n=0,sz=999;
+    for(const g of gruplar){await P(p,g=>document.querySelector(`#k3Oda [data-k3grup="${g}"]`).click(),g);await W(p,200);n+=await p.locator('#k3Oda.on [data-k3oda]').count();
+      sz=Math.min(sz,await P(p,()=>Math.min(...[...document.querySelectorAll('#k3Oda [data-k3oda]')].map(x=>{const r=x.getBoundingClientRect();return Math.min(r.width,r.height)}))));
+      await P(p,()=>document.querySelector('[data-k3grupgeri]').click());await W(p,150)}
+    if(n!==27)fail('oda sayısı: '+n);if(sz<96)fail('oda düğmesi küçük: '+sz);
+    // odaya köşesinden gir (oda içindeyken önce köşesine döner)
+    const odaya=async k=>{await P(p,k=>{const q=s=>document.querySelector(s);const bk=q('[data-k3odageri]');if(bk)bk.click();if(!q(`#k3Oda [data-k3oda="${k}"]`)){const gb=q('[data-k3grupgeri]');if(gb)gb.click();q(`#k3Oda [data-k3odalar*=",${k},"]`).click()}q(`#k3Oda [data-k3oda="${k}"]`).click()},k);await W(p,300)};
+    for(let k=73;k<=99;k++){await odaya(k);
       if(!(await p.$('#k3Oda .k3-banner svg')))fail(k+': sahne yok');if(!(await p.$('#k3OdaIc .k3-w')))fail(k+': kelime rafı yok');
-      await P(p,()=>document.querySelector('[data-k3odageri]').click());await W(p,150)}
-    await P(p,()=>document.querySelector('#k3Oda [data-k3oda="76"]').click());await W(p,300);await clr(p);await p.click('#k3OdaIc .k3-w');await W(p,300);if(!(await said(p)))fail('veteriner kelimesi söylenmedi');
-    await P(p,()=>document.querySelector('[data-k3odageri]').click());await W(p,150);await P(p,()=>document.querySelector('#k3Oda [data-k3oda="74"]').click());await W(p,300);
+      }
+    await odaya(76);await clr(p);await p.click('#k3OdaIc .k3-w');await W(p,300);if(!(await said(p)))fail('veteriner kelimesi söylenmedi');
+    await odaya(74);
     await p.click('#k3Kur [data-k3kur="p"][data-id="place_star_forest"]');await clr(p);await p.click('#k3KurGo');await W(p,400);
     const t=await p.textContent('#k3KurOut');if(!/Star Forest/.test(t))fail('masal seçilen yerle kurulmadı: '+t.slice(0,80));if(!/Star Forest/.test(await said(p)))fail('masal okunmadı');
     // Sprint 15 · mini oyunlar: yanlışta ipucu, doğru ya da tamamlanınca yıldız; sahne her adımda yeniden çizilir
-    const oyna=async(n)=>{await P(p,()=>document.querySelector('[data-k3odageri]').click());await W(p,150);await P(p,n=>document.querySelector(`#k3Oda [data-k3oda="${n}"]`).click(),n);await W(p,300);
+    const oyna=async(n)=>{await odaya(n);
       if(!(await p.$('#k3Oyun #k3MgSahne svg')))fail(n+': oyun sahnesi yok')};
     const tik=async(sel)=>{await P(p,s=>document.querySelector(s).click(),sel);await W(p,120)};
     const yildiz=()=>P(p,()=>window.BDS_APP.P.stars);
@@ -33,7 +41,21 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
     await tik('#k3Oyun [data-mg="fl"][data-v="tulip"]');await tik('#k3Oyun [data-mg="water"]');await tik('#k3Oyun [data-mg="gift"]');if(await yildiz()!==y0+1)fail('çiçekçi: hediyede yıldız yok');
     await oyna(86);await mgSz(86);y0=await yildiz();const fl=await P(p,()=>[...document.querySelectorAll('#k3Oyun [data-mg="fl"]')].map(x=>x.dataset.v));for(const v of fl)await tik(`#k3Oyun [data-mg="fl"][data-v="${v}"]`);
     if(await yildiz()!==y0+1)fail('arı: bal kavanozu dolunca yıldız yok');
-    await P(p,()=>document.querySelector('[data-k3odageri]').click());await W(p,150);await P(p,()=>document.querySelector('#k3Oda [data-k3oda="89"]').click());await W(p,300);if(await p.$('#k3Oyun'))fail('kuş evinde beklenmeyen oyun');
+    // Sprint 16: Çiftçi Pazarı (eksik sayıda nazik uyarı, doğru sayıda yıldız), Müzik Kutusu (yanlış notada yeniden dinlet, doğru ezgide yıldız), Guguklu Saat
+    await oyna(88);await mgSz(88);y0=await yildiz();const hd=await P(p,()=>+document.querySelector('#k3Oyun .k3-hedef b').textContent.split('/')[1]);
+    await clr(p);await tik('#k3Oyun [data-mg="sepet"]');if(!/We need/i.test(await said(p)))fail('pazar: eksik sayıda uyarı yok');if(await yildiz()!==y0)fail('pazar: eksik sayıda yıldız verildi');
+    for(let i=0;i<hd;i++)await tik('#k3Oyun [data-mg="art"]');await tik('#k3Oyun [data-mg="sepet"]');if(await yildiz()!==y0+1)fail('pazar: doğru sayıda yıldız yok ('+hd+')');
+    await oyna(91);await mgSz(91);y0=await yildiz();
+    // ezgiyi oyunun kendi durumundan değil, yanlış notanın sıfırlamasıyla dene: önce yanlış bir nota (ilk notadan farklı) bulunur
+    let ok91=false;for(let a=0;a<4&&!ok91;a++){await clr(p);await tik(`#k3Oyun [data-mg="nota"][data-v="${a}"]`);const ss=await said(p);if(/Listen again/i.test(ss))continue;
+      for(let b2=0;b2<4&&!ok91;b2++){await tik(`#k3Oyun [data-mg="nota"][data-v="${b2}"]`);const dots=await P(p,()=>(document.querySelector('#k3Oyun .k3-hedef').textContent.match(/🎵/g)||[]).length);
+        if(dots===2){for(let c=0;c<4&&!ok91;c++){const y1=await yildiz();await tik(`#k3Oyun [data-mg="nota"][data-v="${c}"]`);if(await yildiz()===y1+1)ok91=true;else{await tik(`#k3Oyun [data-mg="nota"][data-v="${a}"]`);await tik(`#k3Oyun [data-mg="nota"][data-v="${b2}"]`)}}}
+        else if(dots===0){await tik(`#k3Oyun [data-mg="nota"][data-v="${a}"]`)}}}
+    if(!ok91)fail('müzik kutusu: doğru ezgide yıldız yok');
+    await oyna(94);await mgSz(94);y0=await yildiz();const opts=await P(p,()=>[...document.querySelectorAll('#k3Oyun [data-mg="saat"]')].map(x=>x.dataset.v));let yanlis=0;
+    for(const v of opts){const y1=await yildiz();await clr(p);await tik(`#k3Oyun [data-mg="saat"][data-v="${v}"]`);if(await yildiz()===y1+1)break;yanlis++;if(!/Let us find/i.test(await said(p)))fail('saat: yanlışta ipucu yok')}
+    if(await yildiz()!==y0+1)fail('saat: doğru saatte yıldız yok');
+    await odaya(89);if(await p.$('#k3Oyun'))fail('kuş evinde beklenmeyen oyun');
     await p.click('[data-k3odax]');await W(p,200);if(await p.isVisible('#k3Oda.on'))fail('kapanmadı')}
   await p.close();await b.close();srv.stop();
   if(errs.length){console.error('kesif-odalari: '+errs.length+' sorun\n - '+errs.join('\n - '));process.exit(1)}console.log('kesif-odalari: tamam');process.exit(0)})().catch(e=>{console.error(e);process.exit(1)});

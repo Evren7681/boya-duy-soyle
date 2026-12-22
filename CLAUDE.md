@@ -147,7 +147,7 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 - `android/app/src/main/assets/public/`: **elle asla değiştirme.** Her web değişikliğinden sonra `npm run -s build` + `npx cap sync android`.
 - `src/assets-pack/studio-drops/`: Android Studio Gemini **yalnız buraya** paket yazar. Claude paketi okur ve çekirdeğe bağlar
   (`tools/studio-tara.mjs` → `studio/` + `studio-manifest.js`; çözücü `varlik.js`, dosya yoksa ya da bozuksa koddaki SVG'ye düşer).
-  Kod paketleri (`NN-*/` + `INTEGRATION_CONTRACT.md`, ES modülleri): `tools/kod-paket-cevir.mjs` metni denetleyip `studio-paketler.js` (01–15 + 40–42, açılışta; ekran-özel 03a/03b/04/05/06/15 `studio-paketler-1b.js`'te, sayfa açıldıktan hemen sonra; `show()` ve `openTailor/openGarage/openPtale/openPjTale` bekler)
+  Kod paketleri (`NN-*/` ya da `NNN-*/` + `INTEGRATION_CONTRACT.md`, ES modülleri): `tools/kod-paket-cevir.mjs` metni denetleyip `studio-paketler.js` (01–15 + 40–42, açılışta; ekran-özel 03a/03b/04/05/06/15 `studio-paketler-1b.js`'te, sayfa açıldıktan hemen sonra; `show()` ve `openTailor/openGarage/openPtale/openPjTale` bekler)
   ve `studio-paketler-2.js` (16–39, Oyunlar/Masallar'da gecikmeli) ve `studio-paketler-3.js` (43+, açılıştan sonra boşta) üretir; kod çalıştırılmaz.
   43+ paketler sözleşme yerine `manifest.json` → `module` (ya da `moduleFile`) ile gelir; 58+ kitler kendini window'a yazmaz, dönüştürücü dışa açılan adları `window.BDS_PACKNN`'de toplar ve `studio-paketler-4.js`'e yazar (Oyunlar/ebeveyn paneli açılınca); denetimden geçmeyen işlevler `CIKAR` listesiyle açıkça çıkarılır. Paket Web Audio'su uygulamanın ses bağlamına yönlendirilir.
   "Studio paket XX hazır, bağla" denince: önce paketin `INTEGRATION_CONTRACT.md` (yoksa `SARTNAME.md`) ve `manifest.json`/`drop.json`'unu oku,
@@ -165,5 +165,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-22)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.84` (Keşif Odaları'nda 4 mini oyun + Stüdyo 88–96, 24 oda), `main` ile aynı. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.84` (Keşif Odaları'nda 4 mini oyun + Stüdyo 88–96, 24 oda); `main`'de `.85` hazır (Keşif Odaları 4 köşede, 27 oda, 7 mini oyun; Stüdyo 97–100), canlıya alınmak için kullanıcı onayı bekliyor. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

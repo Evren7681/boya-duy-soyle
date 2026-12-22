@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Uyuyan Ay Tepesi">
+    <defs>
+      <filter id="p99_w_moon_hill_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>
+      <clipPath id="p99_wc_moon_hill"><circle cx="110" cy="102" r="76"/></clipPath>
+    </defs>
+    <g filter="url(#p99_w_moon_hill_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="#FAF4E8" stroke="#3D322C" stroke-width="3.6"/>
+      <g clip-path="url(#p99_wc_moon_hill)">
+        <rect x="30" y="22" width="160" height="160" fill="#4D6188"/>
+        <ellipse cx="110" cy="158" rx="84" ry="26" fill="#708A7A" stroke="#3D322C" stroke-width="2.4"/>
+        <g transform="translate(110,122) scale(0.42)">
+      <path d="M44,-95 A34,34 0 1,0 72,-40 A26,26 0 1,1 44,-95 Z" fill="#FBE18C" stroke="#3D322C" stroke-width="3"/>
+      <polygon points="-78,56 -44,-24 -10,56" fill="#4E7567" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+      <polygon points="18,56 54,-16 90,56" fill="#466B5E" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+      <rect x="-26" y="10" width="52" height="46" rx="8" fill="#F5E5CE" stroke="#3D322C" stroke-width="3.4"/>
+      <polygon points="-36,12 0,-22 36,12" fill="#D96B52" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+      <rect x="-10" y="24" width="20" height="20" rx="5" fill="#F8D86A" stroke="#3D322C" stroke-width="2.6"/>
+    </g>
+      </g>
+      <circle cx="110" cy="102" r="76" fill="none" stroke="#3D322C" stroke-width="3.4"/>
+      <path d="M58,166 L162,166 L172,194 L48,194 Z" fill="#9E6A45" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+    </g>
+  </svg>

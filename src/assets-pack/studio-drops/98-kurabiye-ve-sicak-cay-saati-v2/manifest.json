@@ -1,0 +1,64 @@
+{
+  "packageNumber": 98,
+  "id": "98-kurabiye-ve-sicak-cay-saati-v2",
+  "title": "Kurabiye & Sıcak Çay Saati UI Seti v2",
+  "room": "Oda 48 · Kurabiye Çay Saati",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperFilter": true,
+    "zeroFear": true
+  },
+  "totalSvgCount": 10,
+  "files": [
+    {
+      "filename": "scene_gingham_tea_table.svg",
+      "category": "scene",
+      "label": "Pötikareli Kurabiye & Çay Masası"
+    },
+    {
+      "filename": "scene_sunlit_bakery_porch.svg",
+      "category": "scene",
+      "label": "Güneşli Veranda Çay Saati"
+    },
+    {
+      "filename": "cookie_star.svg",
+      "category": "cookie_shape",
+      "label": "Yıldız Kurabiye"
+    },
+    {
+      "filename": "cookie_bear.svg",
+      "category": "cookie_shape",
+      "label": "Ayıcık Kurabiye"
+    },
+    {
+      "filename": "cookie_heart.svg",
+      "category": "cookie_shape",
+      "label": "Kalp Kurabiye"
+    },
+    {
+      "filename": "cookie_leaf.svg",
+      "category": "cookie_shape",
+      "label": "Yaprak Kurabiye"
+    },
+    {
+      "filename": "icing_vanilla.svg",
+      "category": "icing",
+      "label": "Vanilya Kreması"
+    },
+    {
+      "filename": "icing_strawberry.svg",
+      "category": "icing",
+      "label": "Çilek Kreması"
+    },
+    {
+      "filename": "icing_pistachio.svg",
+      "category": "icing",
+      "label": "Fıstık Yeşili"
+    },
+    {
+      "filename": "icing_caramel.svg",
+      "category": "icing",
+      "label": "Bal Karamel"
+    }
+  ]
+}

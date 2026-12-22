@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Mercan Kırmızı Gemi">
+    <defs><filter id="p97_b_coral_red_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p97_b_coral_red_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="#E6F4FA" stroke="#3D322C" stroke-width="3.6"/>
+      <g transform="translate(110,112) scale(1.18)">
+    <polygon points="0,-54 -28,6 28,6" fill="#FDECE5" stroke="#3D322C" stroke-width="3.6" stroke-linejoin="round"/>
+    <polygon points="-64,6 64,6 42,38 -42,38" fill="#E07A5F" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round"/>
+    <line x1="0" y1="-54" x2="0" y2="38" stroke="#3D322C" stroke-width="2.6"/>
+    <path d="M-54,46 Q-26,38 0,46 T54,46" fill="none" stroke="#FFFDF8" stroke-width="4" stroke-linecap="round"/>
+  </g>
+    </g>
+  </svg>

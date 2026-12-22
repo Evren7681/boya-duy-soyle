@@ -71,7 +71,7 @@ export async function scan({src=SRC,dst=DST,log=console.log}={}){
       return {data,t:'webp',w:m2.width,h:m2.height,src:buf}}catch(e){errs.push(`${key}: okunamadı (${e.message})`);return null}};
   fs.rmSync(outDir,{recursive:true,force:true});
   const dirs=fs.existsSync(src)?fs.readdirSync(src,{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name).sort():[];
-  for(const alan of dirs.filter(d=>!d.startsWith('drop-'))){const R=RULES[alan];if(!R&&/^\d\d[a-z]?-/.test(alan)&&fs.existsSync(path.join(src,alan,'INTEGRATION_CONTRACT.md'))){log(`  kod paketi: ${alan}/ (görsel değil; tools/kod-paket-cevir.mjs ile çevrilir)`);continue}if(!R){errs.push(`${alan}/: bilinmeyen klasör (izinli: ${Object.keys(RULES).join(', ')}, drop-*)`);continue}
+  for(const alan of dirs.filter(d=>!d.startsWith('drop-'))){const R=RULES[alan];if(!R&&/^\d{2,3}[a-z]?-/.test(alan)&&fs.existsSync(path.join(src,alan,'INTEGRATION_CONTRACT.md'))){log(`  kod paketi: ${alan}/ (görsel değil; tools/kod-paket-cevir.mjs ile çevrilir)`);continue}if(!R){errs.push(`${alan}/: bilinmeyen klasör (izinli: ${Object.keys(RULES).join(', ')}, drop-*)`);continue}
     for(const f of fs.readdirSync(path.join(src,alan)).sort()){if(f.startsWith('.')||/\.(md|txt)$/i.test(f))continue;
       const ext=path.extname(f).toLowerCase(),id=path.basename(f,path.extname(f)),key=alan+'/'+id,full=path.join(src,alan,f);
       if(!EXT.includes(ext)){errs.push(`${key}${ext}: desteklenmeyen tür (png, jpg, webp, svg)`);continue}

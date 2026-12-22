@@ -1,0 +1,81 @@
+{
+  "packageId": "100-yuzuncu-paket-elli-oda-altin-senlik-v2",
+  "packageNumber": 100,
+  "title": "100. Paket & 50. Oda Büyük Altın Şenlik Salonu",
+  "version": "2.0.0",
+  "milestone": "100/100 Paket · 1.211 SVG · 50 Canlı Oda",
+  "artBible": {
+    "inkContour": "#3D322C",
+    "paperGrainFilter": "_paper",
+    "palette": [
+      "#FAF3E4",
+      "#D9A234",
+      "#C86D4A",
+      "#5E9A74",
+      "#6B86B8"
+    ]
+  },
+  "counts": {
+    "totalSvgs": 10,
+    "scenes": 2,
+    "centuryMedallions": 4,
+    "jubileeMemoryBells": 4
+  },
+  "diplomaBuilder": {
+    "exportName": "buildCenturyGoldDiplomaSvg",
+    "dimensions": "1200x850",
+    "format": "image/svg+xml"
+  },
+  "assets": [
+    {
+      "filename": "svg/scene_grand_century_hall.svg",
+      "category": "scene",
+      "label": "100. Paket Büyük Altın Şenlik Salonu"
+    },
+    {
+      "filename": "svg/scene_starlight_fifty_arch.svg",
+      "category": "scene",
+      "label": "50. Oda Yıldızlı Altın Kemer Meydanı"
+    },
+    {
+      "filename": "svg/medallion_med_100_packs.svg",
+      "category": "century_medallion",
+      "label": "100 Studio Drop"
+    },
+    {
+      "filename": "svg/medallion_med_50_rooms.svg",
+      "category": "century_medallion",
+      "label": "50 Canlı Oda"
+    },
+    {
+      "filename": "svg/medallion_med_1211_svgs.svg",
+      "category": "century_medallion",
+      "label": "1.211 Masal Çizimi"
+    },
+    {
+      "filename": "svg/medallion_med_master_explorer.svg",
+      "category": "century_medallion",
+      "label": "Büyük Altın Kâşif"
+    },
+    {
+      "filename": "svg/memory_bell_art_colors.svg",
+      "category": "jubilee_memory_bell",
+      "label": "Sanat & Renkler"
+    },
+    {
+      "filename": "svg/memory_bell_nature_science.svg",
+      "category": "jubilee_memory_bell",
+      "label": "Doğa & Bilim"
+    },
+    {
+      "filename": "svg/memory_bell_story_language.svg",
+      "category": "jubilee_memory_bell",
+      "label": "Masal & Dil"
+    },
+    {
+      "filename": "svg/memory_bell_care_routines.svg",
+      "category": "jubilee_memory_bell",
+      "label": "Şefkat & Rutin"
+    }
+  ]
+}

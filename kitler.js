@@ -145,17 +145,32 @@ const ODA=[[73,'🍓','Masal Mutfağı',[['KITCHEN_INGREDIENTS_4','renderKitchen
   [93,'✉️','Minik Postane',[['POSTAGE_STAMPS_4','renderPostageStampSvg',[],'Pullar'],['WAX_SEALS_4','renderWaxSealSvg',[],'Mühürler']]],
   [94,'🕰️','Guguklu Saat',[['CLOCK_TIMES_4','renderClockTimeCardSvg',[],'Günün saatleri'],['CLOCK_FRAMES_4','renderClockFrameEmblemSvg',[],'Saat çerçeveleri']]],
   [95,'🪁','Uçurtma Tepesi',[['KITE_SHAPES_4','renderKiteShapeSvg',[],'Uçurtmalar'],['KITE_RIBBONS_4','renderKiteRibbonSvg',[],'Kurdeleler']]],
-  [96,'🏮','Gece Feneri',[['NIGHT_FRIENDS_4','renderNightFriendSvg',[],'Gece dostları'],['LANTERN_COLORS_4','renderPaperLanternSvg',[],'Fenerler']]]];
+  [96,'🏮','Gece Feneri',[['NIGHT_FRIENDS_4','renderNightFriendSvg',[],'Gece dostları'],['LANTERN_COLORS_4','renderPaperLanternSvg',[],'Fenerler']]],
+  // Sprint 16 · Paket 97–99
+  [97,'⛵','Kâğıt Gemi Deresi',[['PAPER_BOATS_4','renderPaperBoatCardSvg',[],'Kâğıt gemiler'],['RAIN_UMBRELLAS_4','renderRainUmbrellaSvg',[],'Müzikli şemsiyeler']]],
+  [98,'🍪','Kurabiye Çay Saati',[['COOKIE_SHAPES_4','renderCookieShapeSvg',[],'Kurabiyeler'],['COOKIE_ICINGS_4','renderIcingSwirlSvg',[],'Kremalar']]],
+  [99,'🔮','Büyülü Kar Küresi',[['GLOBE_WORLDS_4','renderGlobeWorldCardSvg',[],'Minik dünyalar'],['GLOBE_PARTICLES_4','renderGlobeParticleCardSvg',[],'Kar küresi süsleri']]]];
+// Sprint 16 · 27 oda 4 temada (küçük yaş için önce 4 seçenek). Tema adları ve zil kartları Paket 100'ün 4 "anı" temasından; paketin
+// "100 paket / 1211 çizim" madalyonları ve diploması çocuğun kendi yaptıklarını göstermediği için kullanılmıyor.
+const GRUP=[['art_colors','🎨','Sanat ve Renkler','Art and colors',[79,83,84,87,91,92,95]],
+  ['nature_science','🌿','Doğa ve Bilim','Nature and science',[77,78,80,86,89,97,99]],
+  ['story_language','📖','Masal ve Dil','Stories and words',[74,75,81,90,93,96]],
+  ['care_routines','🧺','Şefkat ve Rutin','Care and routines',[73,76,82,85,88,94,98]]];
+let ODA_G=null;
 // aynı çizim birden çok kez sayfaya girince iç kimlikler çakışmasın (82–87 kitleri uid almıyor)
 const tekil=sv=>{if(!sv)return sv;const k='u'+(++U);return sv.replace(/id="([^"]+)"/g,`id="$1_${k}"`).replace(/url\(#([^)]+)\)/g,`url(#$1_${k})`).replace(/href="#([^"]+)"/g,`href="#$1_${k}"`)};
 const odaK=n=>window['BDS_PACK'+n];
 function odaSahne(n){const K=odaK(n);if(!K)return '';const sc=Object.entries(K).find(([a,v])=>Array.isArray(v)&&/SCENES/.test(a)&&v[0]&&v[0].id),fn=Object.keys(K).find(k=>/^render.*Scene/.test(k)&&!/Stage/.test(k)&&typeof K[k]==='function');
   return sc&&fn?tekil(pkv('PACK'+n,fn,sc[1][0].id,uid('os'))):''}
-function odaAc(){const L=ODA.filter(([n])=>odaK(n));if(!L.length)return;let o=$('k3Oda');if(!o){document.body.insertAdjacentHTML('beforeend','<div id="k3Oda" class="ruya md-ov k3-oda" role="dialog" aria-modal="true" aria-label="Keşif Odaları"></div>');o=$('k3Oda')}
-  o.innerHTML=`<div class="md-box k3-odabox"><h3 class="md-h"><span aria-hidden="true">🧭</span> Keşif Odaları</h3><div class="k3-odalar">${L.map(([n,em,t])=>`<button class="k3-odab" data-k3oda="${n}" aria-label="${esc(t)}"><span class="k3-odasv" aria-hidden="true">${odaSahne(n)||em}</span><b><span aria-hidden="true">${em}</span> ${esc(t)}</b></button>`).join('')}</div>
-    <button class="btn md-x" data-k3odax aria-label="Kapat">${qBtn('✖️','Kapat')}</button></div>`;o.classList.add('on');o.scrollTop=0;try{guide('Which room shall we visit?','Hangi odaya gidelim?')}catch(e){}}
+function odaAc(g){const L=ODA.filter(([n])=>odaK(n));if(!L.length)return;const G=GRUP.find(x=>x[0]===g);ODA_G=G?g:null;let o=$('k3Oda');if(!o){document.body.insertAdjacentHTML('beforeend','<div id="k3Oda" class="ruya md-ov k3-oda" role="dialog" aria-modal="true" aria-label="Keşif Odaları"></div>');o=$('k3Oda')}
+  if(!G){const P100=odaK(100);o.innerHTML=`<div class="md-box k3-odabox"><h3 class="md-h"><span aria-hidden="true">🧭</span> Keşif Odaları</h3><div class="k3-odalar k3-gruplar">${GRUP.map(([id,em,t,en,ns])=>{const v=ns.filter(n=>L.some(x=>x[0]===n));if(!v.length)return '';
+      const sv=P100?tekil(pkv('PACK100','renderJubileeMemoryBellCardSvg',id)):'';return `<button class="k3-odab k3-grupb" data-k3grup="${id}" data-k3odalar=",${v.join(',')}," aria-label="${esc(t)}"><span class="k3-odasv" aria-hidden="true">${sv||em}</span><b><span aria-hidden="true">${em}</span> ${esc(t)}</b><small lang="en">${esc(en)}</small></button>`}).join('')}</div>
+    <button class="btn md-x" data-k3odax aria-label="Kapat">${qBtn('✖️','Kapat')}</button></div>`;o.classList.add('on');o.scrollTop=0;try{guide('Pick a corner to explore!','Hangi köşeyi keşfedelim?')}catch(e){}return}
+  const LG=L.filter(([n])=>G[4].includes(n));
+  o.innerHTML=`<div class="md-box k3-odabox"><h3 class="md-h"><span aria-hidden="true">${G[1]}</span> ${esc(G[2])}</h3><div class="k3-odalar">${LG.map(([n,em,t])=>`<button class="k3-odab" data-k3oda="${n}" aria-label="${esc(t)}"><span class="k3-odasv" aria-hidden="true">${odaSahne(n)||em}</span><b><span aria-hidden="true">${em}</span> ${esc(t)}</b></button>`).join('')}</div>
+    <div class="k3-odanav"><button class="btn md-x" data-k3grupgeri aria-label="Köşeler">${qBtn('🧭','Köşeler')}</button><button class="btn md-x" data-k3odax aria-label="Kapat">${qBtn('✖️','Kapat')}</button></div></div>`;o.classList.add('on');o.scrollTop=0;try{guide('Which room shall we visit?','Hangi odaya gidelim?')}catch(e){}}
 let MK=null;
-function odaGir(n){const R=ODA.find(x=>x[0]===n),K=odaK(n),o=$('k3Oda');if(!R||!K||!o)return;const [,em,t,raflar]=R;
+function odaGir(n){const R=ODA.find(x=>x[0]===n),K=odaK(n),o=$('k3Oda');if(!R||!K||!o)return;o.dataset.oda=n;if(!ODA_G){const g=GRUP.find(x=>x[4].includes(n));if(g)ODA_G=g[0]}const [,em,t,raflar]=R;
   o.innerHTML=`<div class="md-box k3-odabox"><h3 class="md-h"><span aria-hidden="true">${em}</span> ${esc(t)}</h3><div class="k3-banner" aria-hidden="true">${odaSahne(n)}</div><div id="k3OdaIc"></div>
     ${n===74?`<section class="k3-shelf" id="k3Kur"><h3 class="sec">Kendi masalını kur</h3><p class="small">Bir kahraman, bir yer ve bir eşya seç; Umi masalını anlatsın.</p>
       <div class="k3-row">${K.STORY_PLACES_4.map(x=>`<button class="k3-w" data-k3kur="p" data-id="${x.id}" aria-label="${esc(x.en)}"><span class="k3-em" aria-hidden="true">${{place_cloud_castle:'🏰',place_coral_cove:'🐚',place_star_forest:'🌲',place_dino_valley:'🦕'}[x.id]||'📍'}</span><b lang="en">${esc(x.en)}</b><small>${esc(x.tr)}</small></button>`).join('')}</div>
@@ -168,7 +183,9 @@ function odaGir(n){const R=ODA.find(x=>x[0]===n),K=odaK(n),o=$('k3Oda');if(!R||!
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
   if(t.closest('#k3OdaGo')){SFX.tap();odaAc();return}
   const r=t.closest('[data-k3oda]');if(r){SFX.pop();odaGir(+r.dataset.k3oda);return}
-  if(t.closest('[data-k3odageri]')){SFX.tap();odaAc();return}
+  if(t.closest('[data-k3odageri]')){SFX.tap();MG=null;odaAc(ODA_G||(GRUP.find(g=>g[4].includes(+(($('k3Oda')||{}).dataset||{}).oda))||[])[0]);return}
+  if(t.closest('[data-k3grupgeri]')){SFX.tap();odaAc();return}
+  const gr=t.closest('[data-k3grup]');if(gr){SFX.pop();odaAc(gr.dataset.k3grup);return}
   if(t.closest('[data-k3odax]')){SFX.tap();const o=$('k3Oda');if(o){o.classList.remove('on');o.innerHTML=''}MK=null;return}
   const k=t.closest('[data-k3kur]');if(k&&MK){MK[k.dataset.k3kur]=k.dataset.id;k.parentNode.querySelectorAll('.k3-w').forEach(x=>x.classList.toggle('on',x===k));return}
   if(t.closest('#k3KurGo')&&MK){const K=odaK(74);let st=null;try{st=K.buildCustomStory(MK.h,MK.p,MK.o)}catch(x){}const out=$('k3KurOut');if(!st||!out)return;SFX.ok();
@@ -216,6 +233,46 @@ const MINI={
     eylem:(K,G,a,v)=>{if(a==='yeni'){Object.assign(G,{active:null,steps:0,visited:[],jar:false});return}if(G.jar)return;const F=K.MEADOW_BLOSSOMS_4.find(x=>x.id===v);
       G.active=v;G.steps++;if(!G.visited.includes(v))G.visited=G.visited.concat(v);cue('PACK86','playBeeHumChime');
       if(G.visited.length>=K.MEADOW_BLOSSOMS_4.length){G.jar=true;cue('PACK86','playHoneyHarvestCue');say('Buzz buzz! The honey jar is full!');return 'win'}say(F.factEn)}}};
+// Sprint 16 · üç oyun daha: 88 Çiftçi Pazarı (terazide 1–4 say), 91 Müzik Kutusu (3 notalık ezgiyi dinle, tekrar çal), 94 Guguklu Saat (günün işine uygun saati bul)
+const SAYI=['zero','one','two','three','four'];const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const yeniHedef=(eski,n)=>{let h;do{h=rnd(1,n)}while(h===eski&&n>1);return h};
+Object.assign(MINI,{
+  88:{baslik:'Oyna: Terazide say',ilk:K=>({prod:K.MARKET_PRODUCE_4[0].id,hedef:rnd(1,4),say:0,sepet:[]}),
+    sahne:(K,G)=>pkv('PACK88','renderFarmersMarketStageSvg',{selectedProduceId:G.prod,scaleCount:G.say,basketItems:G.sepet,basketPacked:G.sepet.length>=4}),
+    kontrol:(K,G)=>`<div class="k3-hedef" aria-label="${G.hedef} tane"><span aria-hidden="true">${'🍎'.repeat(G.hedef)}</span><b>${G.say} / ${G.hedef}</b></div>`
+      +mgRow('Ne tartalım?',K.MARKET_PRODUCE_4.map(x=>mgBtn(`data-mg="prod" data-v="${x.id}"`,pkv('PACK88','renderMarketProduceSvg',x.id),x.nameEn,x.nameTr,G.prod===x.id)).join(''))
+      +`<div class="k3-mgbar"><button class="btn big" data-mg="art" aria-label="Bir tane ekle">${qBtn('➕','Bir tane')}</button><button class="btn big" data-mg="eksi" aria-label="Bir tane çıkar">${qBtn('➖','Çıkar')}</button><button class="btn big" data-mg="sepet" aria-label="Sepete koy">${qBtn('🧺','Sepete koy')}</button></div>`,
+    eylem:(K,G,a,v)=>{const Pr=K.MARKET_PRODUCE_4.find(x=>x.id===G.prod);
+      if(a==='prod'){G.prod=v;G.say=0;say(K.MARKET_PRODUCE_4.find(x=>x.id===v).nameEn+'. Let us count to '+SAYI[G.hedef]+'!');return}
+      if(a==='art'){if(G.say>=4)return;G.say++;cue('PACK88','playScaleCountCue',G.say);say(SAYI[G.say]);return}
+      if(a==='eksi'){if(G.say>0)G.say--;say(SAYI[G.say]);return}
+      if(a==='sepet'){if(G.say!==G.hedef){say('We have '+SAYI[G.say]+'. We need '+SAYI[G.hedef]+'!');return}
+        G.sepet=G.sepet.concat(G.prod).slice(-4);cue('PACK88','playBasketPackCue');say(Pr.politeEn);G.hedef=yeniHedef(G.hedef,4);G.say=0;return 'win'}}},
+  91:{baslik:'Oyna: Ezgiyi tekrar çal',ilk:K=>({fin:K.MUSICBOX_FINISHES_4[0].id,fig:K.MUSICBOX_FIGURINES_4[0].id,ezgi:[rnd(0,3),rnd(0,3),rnd(0,3)],gir:[],cal:false}),
+    sahne:(K,G)=>pkv('PACK91','renderMusicBoxStageSvg',{finishId:G.fin,figurineId:G.fig,melodySteps:G.ezgi,activeStep:G.gir.length-1,isPlaying:G.cal}),
+    kontrol:(K,G)=>`<div class="k3-mgbar"><button class="btn big" data-mg="dinle" aria-label="Ezgiyi dinle">${qBtn('👂','Dinle')}</button><button class="btn big" data-mg="yeni" aria-label="Yeni ezgi">${qBtn('🔄','Yeni ezgi')}</button></div>`
+      +`<div class="k3-notalar">${K.MUSICBOX_NOTES_4.map((x,i)=>`<button class="k3-nota" data-mg="nota" data-v="${i}" style="background:${esc(x.color)}" aria-label="${esc(x.labelTr)}"><b>${esc(x.labelTr)}</b></button>`).join('')}</div>`
+      +`<div class="k3-hedef" aria-hidden="true">${G.ezgi.map((_,i)=>i<G.gir.length?'🎵':'⚪').join(' ')}</div>`
+      +mgRow('Dans eden figür',K.MUSICBOX_FIGURINES_4.map(x=>mgBtn(`data-mg="fig" data-v="${x.id}"`,pkv('PACK91','renderMusicBoxFigurineSvg',x.id),x.nameEn,x.nameTr,G.fig===x.id)).join('')),
+    eylem:(K,G,a,v)=>{if(a==='fig'){G.fig=v;say(K.MUSICBOX_FIGURINES_4.find(x=>x.id===v).nameEn);return}
+      if(a==='dinle'){G.gir=[];G.cal=false;cue('PACK91','playMusicBoxMelody',G.ezgi);return}
+      if(a==='yeni'){G.ezgi=[rnd(0,3),rnd(0,3),rnd(0,3)];G.gir=[];G.cal=false;cue('PACK91','playMusicBoxMelody',G.ezgi);return}
+      if(a==='nota'){const i=+v;cue('PACK91','playMusicBoxNote',i);G.cal=false;
+        if(i!==G.ezgi[G.gir.length]){G.gir=[];say('Almost! Listen again.');setTimeout(()=>cue('PACK91','playMusicBoxMelody',G.ezgi),700);return}
+        G.gir=G.gir.concat(i);if(G.gir.length===G.ezgi.length){G.cal=true;const F=K.MUSICBOX_FIGURINES_4.find(x=>x.id===G.fig);setTimeout(()=>cue('PACK91','playMusicBoxMelody',G.ezgi),500);say('Beautiful! '+F.lineEn);G.ezgi=[rnd(0,3),rnd(0,3),rnd(0,3)];G.gir=[];return 'win'}}}},
+  94:{baslik:'Oyna: Saat kaç?',ilk:K=>({frame:K.CLOCK_FRAMES_4[0].id,hedef:K.CLOCK_TIMES_4[rnd(0,3)].id,zaman:null,cik:false,ogr:0}),
+    sahne:(K,G)=>pkv('PACK94','renderCuckooClockStageSvg',{frameId:G.frame,timeId:G.zaman||G.hedef,cuckooOut:G.cik,learnedCount:G.ogr}),
+    kontrol:(K,G)=>{const H=K.CLOCK_TIMES_4.find(x=>x.id===G.hedef);const is=(H.nameEn.split('·')[1]||H.shortEn).trim();
+      return `<div class="k3-hedef"><b lang="en">${esc(is)}</b> <small>${esc((H.nameTr.split('·')[1]||H.shortTr).trim())}</small> <button class="btn" data-mg="sor" aria-label="Soruyu dinle">${qBtn('🔊','Dinle')}</button></div>`
+      +mgRow('Hangi saat?',K.CLOCK_TIMES_4.map(x=>mgBtn(`data-mg="saat" data-v="${x.id}"`,pkv('PACK94','renderClockTimeCardSvg',x.id),x.shortEn+' · '+x.clockText,x.shortTr,G.zaman===x.id)).join(''))
+      +mgRow('Saat çerçevesi',K.CLOCK_FRAMES_4.map(x=>mgBtn(`data-mg="frame" data-v="${x.id}"`,pkv('PACK94','renderClockFrameEmblemSvg',x.id),x.nameEn,x.nameTr,G.frame===x.id)).join(''))},
+    eylem:(K,G,a,v)=>{const H=K.CLOCK_TIMES_4.find(x=>x.id===G.hedef),is=(H.nameEn.split('·')[1]||H.shortEn).trim().toLowerCase();
+      if(a==='sor'){say('Time for '+is+'! Which clock is it?');return}
+      if(a==='frame'){G.frame=v;say(K.CLOCK_FRAMES_4.find(x=>x.id===v).nameEn);return}
+      if(a==='saat'){const S=K.CLOCK_TIMES_4.find(x=>x.id===v);G.zaman=v;
+        if(v!==G.hedef){G.cik=false;say(S.shortEn+'? Let us find '+H.shortEn.toLowerCase()+'!');return}
+        G.cik=true;G.ogr=Math.min(4,G.ogr+1);cue('PACK94','playCuckooChimeCue',H.hour);say(H.lineEn);
+        const yeni=K.CLOCK_TIMES_4.filter(x=>x.id!==G.hedef);G.hedef=yeni[rnd(0,yeni.length-1)].id;return 'win'}}}});
 function mgCiz(){if(!MG)return;const K=odaK(MG.n),D=MINI[MG.n],st=$('k3MgSahne'),ct=$('k3MgCtl');if(!K||!st||!ct)return;st.innerHTML=tekil(D.sahne(K,MG.G))||'';ct.innerHTML=D.kontrol(K,MG.G)}
 function mgKur(n,host){const D=MINI[n],K=odaK(n);if(!D||!K||!host)return;MG={n,G:D.ilk(K)};
   host.insertAdjacentHTML('afterbegin',`<section class="k3-shelf k3-oyun" id="k3Oyun"><h3 class="sec">${esc(D.baslik)}</h3><div class="k3-mgstage" id="k3MgSahne" aria-hidden="true"></div><div id="k3MgCtl"></div></section>`);mgCiz()}
@@ -224,7 +281,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(r==='win'){SFX.win&&SFX.win();try{giveStar(1)}catch(x){}}
   const v=b.dataset.v&&(()=>{for(const a of Object.values(K))if(Array.isArray(a)){const x=a.find(q=>q&&q.id===b.dataset.v);if(x)return x}})();if(v&&enOf(v))try{heard(enOf(v).toLowerCase(),trOf(v),'oda')}catch(x){}
   mgCiz()},true);
-function decoGames(){const L=$('gmList');if(!L||$('k3OdaGo')||!odaK(73))return;L.insertAdjacentHTML('beforebegin',`<button class="mv-card md-card" id="k3OdaGo"><span class="mv-ci" aria-hidden="true">🧭</span><span><small>24 oda, 4 mini oyun</small><b>Keşif Odaları</b><i lang="en">Discovery rooms</i></span><em>Gir</em></button>`)}
+function decoGames(){const L=$('gmList');if(!L||$('k3OdaGo')||!odaK(73))return;L.insertAdjacentHTML('beforebegin',`<button class="mv-card md-card" id="k3OdaGo"><span class="mv-ci" aria-hidden="true">🧭</span><span><small>4 köşe, 27 oda, 7 mini oyun</small><b>Keşif Odaları</b><i lang="en">Discovery rooms</i></span><em>Gir</em></button>`)}
 // ---- ekran açılınca ve kitler yüklenince süsle ----
 function deco(id){if(!pk3On('PAINT_STUDIO_PACK43'))return;
   try{({home:deco43,color:deco43c,story:deco44,listen:deco46,calm:deco47,atelier:deco48,tailor:()=>deco49('tailor'),garage:()=>deco49('garage'),world:()=>{decoWorld();decoWorldV2()},who:deco63,games:decoGames,album:decoAlbum,journey:deco55,talk:deco56,terra:deco57,

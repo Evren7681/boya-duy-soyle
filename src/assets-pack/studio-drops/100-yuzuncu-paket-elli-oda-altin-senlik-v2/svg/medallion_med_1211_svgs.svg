@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="1.211 Masal Çizimi">
+    <defs><filter id="p100_med_med_1211_svgs_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p100_med_med_1211_svgs_paper)">
+      <rect x="8" y="8" width="204" height="204" rx="28" fill="#FAF4E8" stroke="#3D322C" stroke-width="3.6"/>
+      <path d="M82,138 L66,196 L110,178 L154,196 L138,138 Z" fill="#D9A234" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+      <circle cx="110" cy="96" r="62" fill="#F4CC5C" stroke="#3D322C" stroke-width="3.8"/>
+      <circle cx="110" cy="96" r="48" fill="#FFFDF7" stroke="#5E9A74" stroke-width="4"/>
+      <text x="110" y="109" text-anchor="middle" font-family="'Fredoka','Nunito',sans-serif" font-size="28" font-weight="800" fill="#3D322C">1.211</text>
+    </g>
+  </svg>
