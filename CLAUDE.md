@@ -163,5 +163,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-22)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.79`; `main`'de `.80` hazır (Sprint 11: app.js dış bloğu kaldırıldı, oyun dünyaları `dunyalar.js`'te gecikmeli yükleniyor), canlıya alınmak için kullanıcı onayı bekliyor. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.80` (Sprint 11: app.js dış bloğu kaldırıldı, oyun dünyaları `dunyalar.js`'te gecikmeli yükleniyor), `main` ile aynı. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.
