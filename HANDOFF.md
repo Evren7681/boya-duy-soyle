@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-22.83` (masal motoru gecikmeli + Keşif Odaları 73–87); 2026-12-22'de yayınlandı, 55 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-22.84` (Keşif Odaları mini oyunları + Stüdyo 88–96) |
+| **Canlıda** | `2026-12-22.84` (Keşif Odaları'nda 4 mini oyun + Stüdyo 88–96); 2026-12-22'de yayınlandı, 55 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
 | **`main` üzerinde** | `.84` (110 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 

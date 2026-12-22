@@ -165,5 +165,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-22)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.83` (masal motoru `paket-masal.js`'te gecikmeli; Stüdyo 73–87 Keşif Odaları + Masal Kurucu); `main`'de `.84` hazır (Keşif Odaları'nda 4 mini oyun + Stüdyo 88–96, 24 oda), canlıya alınmak için kullanıcı onayı bekliyor. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.84` (Keşif Odaları'nda 4 mini oyun + Stüdyo 88–96, 24 oda), `main` ile aynı. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.
