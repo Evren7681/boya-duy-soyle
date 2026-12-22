@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Yıldız / Star">
+  <defs>
+    <filter id="exp56_word_star_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="56" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter></defs>
+  <g filter="url(#exp56_word_star_paper)">
+    <rect x="18" y="18" width="204" height="204" rx="34" fill="#FFFDF8" stroke="#3D322C" stroke-width="5.5"/>
+    <rect x="30" y="30" width="180" height="180" rx="24" fill="#F4EEFA" stroke="#8E77B8" stroke-width="3.5"/>
+    <path d="M 120 52 L 138 96 L 186 100 L 149 131 L 160 178 L 120 153 L 80 178 L 91 131 L 54 100 L 102 96 Z" fill="#FCE08B" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+      <circle cx="108" cy="116" r="4.5" fill="#3D322C"/><circle cx="132" cy="116" r="4.5" fill="#3D322C"/>
+  </g>
+</svg>

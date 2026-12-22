@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Kadife Çıkartma Albümü">
+  <defs>
+    
+    <filter id="p51_scene_velvet_sticker_album_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="29" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter>
+    <linearGradient id="p51_scene_velvet_sticker_album_desk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8F1E4"/>
+      <stop offset="100%" stop-color="#EDE0CC"/>
+    </linearGradient>
+    <linearGradient id="p51_scene_velvet_sticker_album_cover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D68767"/>
+      <stop offset="100%" stop-color="#B96545"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p51_scene_velvet_sticker_album_paper)">
+    <rect width="1280" height="720" fill="url(#p51_scene_velvet_sticker_album_desk)"/>
+    <!-- Soft outer book cover -->
+    <rect x="92" y="68" width="1096" height="584" rx="40" fill="url(#p51_scene_velvet_sticker_album_cover)" stroke="#3D322C" stroke-width="5.5"/>
+    <!-- Left open cream page -->
+    <path d="M 124 98 L 628 98 Q 640 98 640 116 L 640 618 Q 640 604 612 604 L 124 604 Z" fill="#FCF9F2" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Right open cream page -->
+    <path d="M 1156 98 L 652 98 Q 640 98 640 116 L 640 618 Q 640 604 668 604 L 1156 604 Z" fill="#FAF6EC" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Center velvet bookmark ribbon -->
+    <path d="M 622 98 L 658 98 L 658 666 L 640 644 L 622 666 Z" fill="#E8B86B" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Decorative stitch lines on pages -->
+    <rect x="160" y="136" width="440" height="432" rx="24" fill="none" stroke="#DCCAB2" stroke-width="3.5" stroke-dasharray="10 10"/>
+    <rect x="680" y="136" width="440" height="432" rx="24" fill="none" stroke="#DCCAB2" stroke-width="3.5" stroke-dasharray="10 10"/>
+    <!-- Corner sparkle accents -->
+    <circle cx="192" cy="168" r="8" fill="#F2BE6B"/>
+    <circle cx="1088" cy="168" r="8" fill="#F2BE6B"/>
+    <circle cx="192" cy="536" r="8" fill="#B9DFC4"/>
+    <circle cx="1088" cy="536" r="8" fill="#E9B2B8"/>
+  </g>
+</svg>

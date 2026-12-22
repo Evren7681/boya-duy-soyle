@@ -20,7 +20,7 @@ function wdChars(m){document.querySelectorAll('#wdBody .jb-ch').forEach(c=>wdAni
 function wdHearts(host,ch){const st=$('wdBody').querySelector('.jb-stage');if(!st||moStill())return;const r=(host||st).getBoundingClientRect(),s=st.getBoundingClientRect();
   for(let i=0;i<5;i++){const d=document.createElement('span');d.className='wd-heart';d.textContent=ch||'♥';d.style.left=((r.left-s.left+r.width*(.2+.15*i))/s.width*100).toFixed(1)+'%';d.style.top=((r.top-s.top+r.height*.2)/s.height*100).toFixed(1)+'%';d.style.animationDelay=(i*.08)+'s';st.appendChild(d);setTimeout(()=>d.remove(),1400)}}
 function wdSay(en,tr){try{guide(en,tr)}catch(e){}}
-function openWorld(k){if(!wdPk(k)&&mo14()){pk2().then(()=>{if(wdPk(k))openWorld(k)});return}if(!wdOn(k))return;WD={k,uid:0};show('world');const d=WD_DEF[k];wdSay(d[2]+'!',d[1])}
+function openWorld(k){if(!wdPk(k)&&mo14()){pk2().then(()=>{if(wdPk(k))openWorld(k)});return}if(!wdOn(k))return;WD={k,uid:0};show('world');bdsEv('world:'+k);const d=WD_DEF[k];wdSay(d[2]+'!',d[1])}
 function wdRender(){const b=$('wdBody');if(!b||!WD)return;moStill();$('wdTitle').textContent=WD_DEF[WD.k][1];WD_FN[WD.k][0](b)}
 function wdTalesRow(filter){const L=jbTales().filter(filter),done=P.pjDone||{};return L.length?`<div class="wd-tales"><h3 class="tsh">📖 Masalları<small lang="en">Stories</small></h3><div class="tshelf pt-row">${L.map(t=>pjCard(t,done)).join('')}</div></div>`:''}
 const wdY=()=>young()?' big':'';

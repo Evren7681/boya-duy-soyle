@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Sıcak Akşam Sofrası">
+  <defs>
+    
+    <filter id="p54_scene_evening_dinner_table_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="54" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter>
+    <linearGradient id="p54_scene_evening_dinner_table_room" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBF2E4"/>
+      <stop offset="100%" stop-color="#F0DEC5"/>
+    </linearGradient>
+    <radialGradient id="p54_scene_evening_dinner_table_lamp" cx="0.5" cy="0.22" r="0.52">
+      <stop offset="0%" stop-color="#FFF5C8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FFF5C8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p54_scene_evening_dinner_table_paper)">
+    <rect width="1280" height="720" fill="url(#p54_scene_evening_dinner_table_room)"/>
+    <circle cx="640" cy="180" r="380" fill="url(#p54_scene_evening_dinner_table_lamp)"/>
+    <!-- Hanging warm pendant lamp -->
+    <line x1="640" y1="0" x2="640" y2="128" stroke="#3D322C" stroke-width="5"/>
+    <path d="M 552 178 Q 640 98 728 178 Z" fill="#D98A68" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="640" cy="184" r="20" fill="#FFF2B8" stroke="#3D322C" stroke-width="3.8"/>
+    <!-- Cozy round dining table -->
+    <ellipse cx="640" cy="548" rx="520" ry="156" fill="#E3BC93" stroke="#3D322C" stroke-width="5.5"/>
+    <ellipse cx="640" cy="540" rx="466" ry="126" fill="#FAF4E9" stroke="#D9C6AF" stroke-width="4" stroke-dasharray="14 10"/>
+    <!-- Teapot & mugs -->
+    <circle cx="310" cy="512" r="46" fill="#9BC2A2" stroke="#3D322C" stroke-width="4.5"/>
+    <path d="M 264 510 L 236 492" stroke="#3D322C" stroke-width="6" stroke-linecap="round"/>
+    <rect x="920" y="492" width="54" height="58" rx="14" fill="#F2B8B5" stroke="#3D322C" stroke-width="4.2"/>
+    <rect x="992" y="510" width="52" height="54" rx="14" fill="#FCE08B" stroke="#3D322C" stroke-width="4.2"/>
+  </g>
+</svg>

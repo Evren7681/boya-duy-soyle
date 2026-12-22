@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="gallery_wall_banner">
+      <defs>
+        
+    <filter id="p48exp_gallery_wall_banner_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="48" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="noise" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="atop"/>
+    </filter>
+        <linearGradient id="p48exp_gallery_wall_banner_bg" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#FDF7EC"/>
+          <stop offset="100%" stop-color="#F2E4D0"/>
+        </linearGradient>
+      </defs>
+      <rect x="8" y="8" width="1184" height="304" rx="34" fill="url(#p48exp_gallery_wall_banner_bg)" stroke="#3D322C" stroke-width="5"/>
+      <g filter="url(#p48exp_gallery_wall_banner_paper)">
+        <path d="M44 74 Q600 132 1156 74" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+        <rect x="148" y="92" width="136" height="156" rx="16" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5" transform="rotate(-4 216 170)"/>
+        <circle cx="216" cy="158" r="30" fill="#F2CC6B" stroke="#3D322C" stroke-width="3.5"/>
+        <rect x="532" y="106" width="136" height="156" rx="16" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+        <path d="M562 214 Q600 156 638 214 Z" fill="#81B29A" stroke="#3D322C" stroke-width="3.5"/>
+        <rect x="916" y="92" width="136" height="156" rx="16" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5" transform="rotate(4 984 170)"/>
+        <path d="M956 176 A28 28 0 0 1 1012 176" fill="none" stroke="#E07A5F" stroke-width="9" stroke-linecap="round"/>
+      </g>
+    </svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Kış Mevsimi Katmanı">
+  <defs>
+    <filter id="exp55_season_winter_snowfall_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="55" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter></defs>
+  <g filter="url(#exp55_season_winter_snowfall_paper)">
+    <rect width="1280" height="720" fill="#BBD9EC" opacity="0.22"/>
+    <g fill="#FFFDF9" stroke="#3D322C" stroke-width="3">
+      <circle cx="164" cy="120" r="10"/>
+      <circle cx="352" cy="184" r="12"/>
+      <circle cx="548" cy="108" r="9"/>
+      <circle cx="764" cy="168" r="13"/>
+      <circle cx="984" cy="118" r="10"/>
+      <circle cx="1136" cy="212" r="11"/>
+      <circle cx="248" cy="340" r="9"/>
+      <circle cx="640" cy="290" r="11"/>
+      <circle cx="888" cy="340" r="9"/>
+      <circle cx="1076" cy="420" r="12"/>
+    </g>
+    <g stroke="#FFFDF9" stroke-width="4" stroke-linecap="round">
+      <path d="M 442 132 V 164 M 426 148 H 458 M 431 137 L 453 159 M 453 137 L 431 159"/>
+      <path d="M 862 212 V 244 M 846 228 H 878 M 851 217 L 873 239 M 873 217 L 851 239"/>
+    </g>
+  </g>
+</svg>

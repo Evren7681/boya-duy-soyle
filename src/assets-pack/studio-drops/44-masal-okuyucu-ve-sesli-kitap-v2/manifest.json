@@ -1,0 +1,80 @@
+{
+  "code": "44",
+  "title": "Sinematik Masal Okuyucu, Sesli Kitap & Gece Okuma UI Seti v2",
+  "artBibleVersion": "2.0",
+  "contourColor": "#3D322C",
+  "module": "story-reader-ui-kit.js",
+  "assetCount": 10,
+  "assets": [
+    {
+      "id": "spread_day_storybook",
+      "file": "svg/spread_day_storybook.svg",
+      "category": "spread",
+      "tr": "Gündüz Açık Masal Kitabı",
+      "en": "Daytime Open Storybook Spread"
+    },
+    {
+      "id": "spread_night_lullaby_book",
+      "file": "svg/spread_night_lullaby_book.svg",
+      "category": "spread",
+      "tr": "Akşam Fenerli Uyku Kitabı",
+      "en": "Evening Lantern Bedtime Book"
+    },
+    {
+      "id": "ctrl_audio_play_orb",
+      "file": "svg/ctrl_audio_play_orb.svg",
+      "category": "control",
+      "tr": "Sesli Dinle",
+      "en": "Audio Play Orb"
+    },
+    {
+      "id": "ctrl_narrator_voice_wave",
+      "file": "svg/ctrl_narrator_voice_wave.svg",
+      "category": "control",
+      "tr": "Masalcı Dalgası",
+      "en": "Narrator Voice Wave"
+    },
+    {
+      "id": "ctrl_bilingual_globe",
+      "file": "svg/ctrl_bilingual_globe.svg",
+      "category": "control",
+      "tr": "TR / EN Dil Küresi",
+      "en": "Bilingual Globe"
+    },
+    {
+      "id": "ctrl_age_font_lens",
+      "file": "svg/ctrl_age_font_lens.svg",
+      "category": "control",
+      "tr": "3–4 / 5–7 Yazı Boyutu",
+      "en": "Age Text Lens"
+    },
+    {
+      "id": "ctrl_bedtime_dimmer_moon",
+      "file": "svg/ctrl_bedtime_dimmer_moon.svg",
+      "category": "control",
+      "tr": "Uyku Işık Kısıcı",
+      "en": "Bedtime Moon Dimmer"
+    },
+    {
+      "id": "ctrl_page_curl_arrow",
+      "file": "svg/ctrl_page_curl_arrow.svg",
+      "category": "control",
+      "tr": "Sayfa Çevir",
+      "en": "Page Curl Turn"
+    },
+    {
+      "id": "badge_chapter_star",
+      "file": "svg/badge_chapter_star.svg",
+      "category": "badge",
+      "tr": "Masal Tamamlandı Yıldızı",
+      "en": "Story Complete Star Badge"
+    },
+    {
+      "id": "badge_goodnight_cloud",
+      "file": "svg/badge_goodnight_cloud.svg",
+      "category": "badge",
+      "tr": "İyi Geceler Uyku Bulutu",
+      "en": "Goodnight Lullaby Cloud Badge"
+    }
+  ]
+}

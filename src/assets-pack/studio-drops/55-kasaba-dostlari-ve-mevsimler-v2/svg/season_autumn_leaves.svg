@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Sonbahar Mevsimi Katmanı">
+  <defs>
+    <filter id="exp55_season_autumn_leaves_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="55" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter></defs>
+  <g filter="url(#exp55_season_autumn_leaves_paper)">
+    <rect width="1280" height="720" fill="#F2B880" opacity="0.14"/>
+    <path d="M 120 176 Q 280 130 430 184" fill="none" stroke="#C86D4A" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="14 12" opacity="0.6"/>
+    <path d="M 780 144 Q 960 112 1140 166" fill="none" stroke="#C86D4A" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="14 12" opacity="0.6"/>
+    <path d="M 210 140 Q 246 112 252 158 Q 222 178 210 140 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="3.8"/>
+    <path d="M 480 218 Q 518 196 516 238 Q 486 254 480 218 Z" fill="#E8A955" stroke="#3D322C" stroke-width="3.8"/>
+    <path d="M 740 124 Q 778 102 782 146 Q 752 162 740 124 Z" fill="#D5734E" stroke="#3D322C" stroke-width="3.8"/>
+    <path d="M 1030 226 Q 1068 202 1066 248 Q 1034 260 1030 226 Z" fill="#E8A955" stroke="#3D322C" stroke-width="3.8"/>
+    <path d="M 330 560 Q 368 542 362 582 Q 332 592 330 560 Z" fill="#C86D4A" stroke="#3D322C" stroke-width="3.8"/>
+    <path d="M 910 580 Q 946 556 948 598 Q 918 612 910 580 Z" fill="#E0944D" stroke="#3D322C" stroke-width="3.8"/>
+  </g>
+</svg>

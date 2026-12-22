@@ -1,0 +1,80 @@
+{
+  "code": "45",
+  "title": "Ebeveyn Gelişim Panosu, Haftalık Takvim & Çocuk Başarı Köşesi UI Seti v2",
+  "artBibleVersion": "2.0",
+  "contourColor": "#3D322C",
+  "module": "parent-insights-and-rewards.js",
+  "assetCount": 10,
+  "assets": [
+    {
+      "id": "banner_weekly_growth_garden",
+      "file": "svg/banner_weekly_growth_garden.svg",
+      "category": "banner",
+      "tr": "Haftalık Gelişim Bahçesi",
+      "en": "Weekly Growth Garden Banner"
+    },
+    {
+      "id": "banner_calm_timer_shield",
+      "file": "svg/banner_calm_timer_shield.svg",
+      "category": "banner",
+      "tr": "Sakin Ekran Zamanlayıcı Kalkanı",
+      "en": "Calm Screen Timer Shield Banner"
+    },
+    {
+      "id": "skill_language_stories",
+      "file": "svg/skill_language_stories.svg",
+      "category": "skill",
+      "tr": "Dil & Hikâye",
+      "en": "Language & Stories"
+    },
+    {
+      "id": "skill_creativity_color",
+      "file": "svg/skill_creativity_color.svg",
+      "category": "skill",
+      "tr": "Yaratıcılık & Boyama",
+      "en": "Creativity & Painting"
+    },
+    {
+      "id": "skill_empathy_feelings",
+      "file": "svg/skill_empathy_feelings.svg",
+      "category": "skill",
+      "tr": "Duygu & Empati",
+      "en": "Empathy & Feelings"
+    },
+    {
+      "id": "skill_nature_curiosity",
+      "file": "svg/skill_nature_curiosity.svg",
+      "category": "skill",
+      "tr": "Doğa & Merak",
+      "en": "Nature & Curiosity"
+    },
+    {
+      "id": "widget_weekly_star_calendar",
+      "file": "svg/widget_weekly_star_calendar.svg",
+      "category": "widget",
+      "tr": "Haftalık Yıldız Takvimi",
+      "en": "Weekly Star Calendar Board"
+    },
+    {
+      "id": "widget_sticker_celebration",
+      "file": "svg/widget_sticker_celebration.svg",
+      "category": "widget",
+      "tr": "Altın Çıkartma Kurdelesi",
+      "en": "Golden Sticker Celebration Rosette"
+    },
+    {
+      "id": "widget_parent_voice_note",
+      "file": "svg/widget_parent_voice_note.svg",
+      "category": "widget",
+      "tr": "Ebeveyn Sesli Mesaj Kartı",
+      "en": "Parent Voice Note Envelope"
+    },
+    {
+      "id": "widget_screen_time_rest_cloud",
+      "file": "svg/widget_screen_time_rest_cloud.svg",
+      "category": "widget",
+      "tr": "Sakin Mola & Dinlenme Bulutu",
+      "en": "Screen Time Gentle Rest Cloud"
+    }
+  ]
+}

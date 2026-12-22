@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Büyüyen İyilik Ağacı">
+  <defs>
+    
+    <filter id="p53_scene_growing_kindness_tree_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="53" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter>
+    <linearGradient id="p53_scene_growing_kindness_tree_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EDF7F2"/>
+      <stop offset="100%" stop-color="#FDF7EA"/>
+    </linearGradient>
+    <radialGradient id="p53_scene_growing_kindness_tree_sun" cx="0.82" cy="0.18" r="0.35">
+      <stop offset="0%" stop-color="#FFF5C4"/>
+      <stop offset="100%" stop-color="#FFF5C4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p53_scene_growing_kindness_tree_paper)">
+    <rect width="1280" height="720" fill="url(#p53_scene_growing_kindness_tree_sky)"/>
+    <circle cx="1050" cy="130" r="240" fill="url(#p53_scene_growing_kindness_tree_sun)"/>
+    <circle cx="1050" cy="130" r="52" fill="#FCE59C" stroke="#3D322C" stroke-width="4.5"/>
+    <!-- Gentle clouds -->
+    <path d="M 110 174 C 86 174 82 146 106 138 C 110 114 146 104 170 116 C 194 102 232 114 234 140 C 260 144 264 174 238 174 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Meadow hill -->
+    <path d="M 0 560 Q 640 475 1280 560 L 1280 720 L 0 720 Z" fill="#C7E1BE" stroke="#3D322C" stroke-width="5"/>
+    <!-- Tree trunk & warm roots -->
+    <path d="M 556 598 Q 594 500 594 374 L 686 374 Q 686 500 726 598 Q 640 618 556 598 Z" fill="#BC8960" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Cozy heart hollow in trunk -->
+    <path d="M 640 508 C 618 492 612 470 624 460 C 632 452 640 462 640 466 C 640 462 648 452 656 460 C 668 470 662 492 640 508 Z" fill="#7D583E" stroke="#3D322C" stroke-width="3.8" stroke-linejoin="round"/>
+    <!-- Lush watercolor tree canopy -->
+    <path d="M 416 408 C 334 396 322 280 398 242 C 398 144 510 92 598 134 C 646 74 776 86 806 168 C 896 166 942 260 886 328 C 928 386 856 456 778 432 C 718 458 556 458 498 430 C 466 436 434 426 416 408 Z" fill="#9BC89D" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Soft inner canopy highlight -->
+    <ellipse cx="556" cy="240" rx="112" ry="74" fill="#B6DCB4" opacity="0.55"/>
+    <ellipse cx="734" cy="264" rx="104" ry="68" fill="#8AB88E" opacity="0.45"/>
+    <!-- Little wooden watering can near base -->
+    <rect x="852" y="536" width="82" height="62" rx="14" fill="#73AECF" stroke="#3D322C" stroke-width="4.2"/>
+    <path d="M 852 556 L 814 532" stroke="#3D322C" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 934 548 C 962 548 962 586 934 586" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</svg>

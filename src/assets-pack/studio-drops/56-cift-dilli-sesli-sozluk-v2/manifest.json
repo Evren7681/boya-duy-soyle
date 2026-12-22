@@ -1,0 +1,93 @@
+{
+  "id": "56-cift-dilli-sesli-sozluk-v2",
+  "title": "Paket 56 — Çift Dilli Sesli Resimli Sözlük UI Kiti v2",
+  "module": "bilingual-speech-dictionary-v2.js",
+  "artBible": {
+    "ink": "#3D322C",
+    "paper": "#FAF7F2",
+    "paperFilter": true
+  },
+  "count": 10,
+  "assets": [
+    {
+      "id": "scene_dictionary_oak_desk",
+      "title": "Güneşli Kelime Masası",
+      "category": "scene",
+      "width": 1280,
+      "height": 720,
+      "file": "svg/scene_dictionary_oak_desk.svg"
+    },
+    {
+      "id": "scene_dictionary_star_shelf",
+      "title": "Yıldızlı Gece Sözlük Rafı",
+      "category": "scene",
+      "width": 1280,
+      "height": 720,
+      "file": "svg/scene_dictionary_star_shelf.svg"
+    },
+    {
+      "id": "word_sun",
+      "title": "Güneş / Sun",
+      "category": "word",
+      "width": 240,
+      "height": 240,
+      "file": "svg/word_sun.svg"
+    },
+    {
+      "id": "word_cloud",
+      "title": "Bulut / Cloud",
+      "category": "word",
+      "width": 240,
+      "height": 240,
+      "file": "svg/word_cloud.svg"
+    },
+    {
+      "id": "word_star",
+      "title": "Yıldız / Star",
+      "category": "word",
+      "width": 240,
+      "height": 240,
+      "file": "svg/word_star.svg"
+    },
+    {
+      "id": "word_butterfly",
+      "title": "Kelebek / Butterfly",
+      "category": "word",
+      "width": 240,
+      "height": 240,
+      "file": "svg/word_butterfly.svg"
+    },
+    {
+      "id": "word_tree",
+      "title": "Ağaç / Tree",
+      "category": "word",
+      "width": 240,
+      "height": 240,
+      "file": "svg/word_tree.svg"
+    },
+    {
+      "id": "word_boat",
+      "title": "Tekne / Boat",
+      "category": "word",
+      "width": 240,
+      "height": 240,
+      "file": "svg/word_boat.svg"
+    },
+    {
+      "id": "word_book",
+      "title": "Kitap / Book",
+      "category": "word",
+      "width": 240,
+      "height": 240,
+      "file": "svg/word_book.svg"
+    },
+    {
+      "id": "word_rainbow",
+      "title": "Gökkuşağı / Rainbow",
+      "category": "word",
+      "width": 240,
+      "height": 240,
+      "file": "svg/word_rainbow.svg"
+    }
+  ]
+}

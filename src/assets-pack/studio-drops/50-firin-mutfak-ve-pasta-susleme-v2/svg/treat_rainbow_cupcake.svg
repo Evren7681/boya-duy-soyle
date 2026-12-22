@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Gökkuşağı Kapkek">
+  <defs>
+    <filter id="p50_treat_rainbow_cupcake_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.038" numOctaves="3" seed="17" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter></defs>
+  <g filter="url(#p50_treat_rainbow_cupcake_paper)">
+    <ellipse cx="110" cy="186" rx="68" ry="16" fill="#E5D5C0" opacity="0.7"/>
+    <path d="M 60 118 L 74 180 Q 110 190 146 180 L 160 118 Z" fill="#F2BE86" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+       <line x1="88" y1="122" x2="94" y2="181" stroke="#3D322C" stroke-width="3.5" stroke-linecap="round"/>
+       <line x1="110" y1="122" x2="110" y2="184" stroke="#3D322C" stroke-width="3.5" stroke-linecap="round"/>
+       <line x1="132" y1="122" x2="126" y2="181" stroke="#3D322C" stroke-width="3.5" stroke-linecap="round"/>
+       <path d="M 48 116 C 48 84 74 74 90 76 C 90 52 132 48 136 74 C 158 72 174 88 172 116 C 170 132 50 132 48 116 Z" fill="#E7D8F6" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+       <circle cx="110" cy="48" r="14" fill="#D96B72" stroke="#3D322C" stroke-width="4"/>
+       <circle cx="84" cy="96" r="5" fill="#F2BE6B"/>
+       <circle cx="114" cy="88" r="5" fill="#88B994"/>
+       <circle cx="140" cy="98" r="5" fill="#E58B94"/>
+  </g>
+</svg>

@@ -1,0 +1,80 @@
+{
+  "code": "46",
+  "title": "Canlı Müzik & Ritim Sahnesi UI Seti v2",
+  "artBibleVersion": "2.0",
+  "contourColor": "#3D322C",
+  "module": "music-rhythm-stage-kit.js",
+  "assetCount": 10,
+  "assets": [
+    {
+      "id": "stage_sunny_glade_concert",
+      "file": "svg/stage_sunny_glade_concert.svg",
+      "category": "stage",
+      "tr": "Güneşli Orman Konser Sahnesi",
+      "en": "Sunny Forest Glade Concert Stage"
+    },
+    {
+      "id": "stage_firefly_lullaby_concert",
+      "file": "svg/stage_firefly_lullaby_concert.svg",
+      "category": "stage",
+      "tr": "Ateşböcekli Akşam Ninni Sahnesi",
+      "en": "Firefly Evening Lullaby Stage"
+    },
+    {
+      "id": "inst_wood_xylophone",
+      "file": "svg/inst_wood_xylophone.svg",
+      "category": "instrument",
+      "tr": "Ahşap Ksilofon",
+      "en": "Wooden Xylophone"
+    },
+    {
+      "id": "inst_forest_drum",
+      "file": "svg/inst_forest_drum.svg",
+      "category": "instrument",
+      "tr": "Orman Davulu",
+      "en": "Forest Drum"
+    },
+    {
+      "id": "inst_leaf_harp",
+      "file": "svg/inst_leaf_harp.svg",
+      "category": "instrument",
+      "tr": "Yaprak Arpı",
+      "en": "Leaf Harp"
+    },
+    {
+      "id": "inst_sun_tambourine",
+      "file": "svg/inst_sun_tambourine.svg",
+      "category": "instrument",
+      "tr": "Güneş Tefi",
+      "en": "Sun Tambourine"
+    },
+    {
+      "id": "inst_bird_flute",
+      "file": "svg/inst_bird_flute.svg",
+      "category": "instrument",
+      "tr": "Kuş Flütü",
+      "en": "Bird Flute"
+    },
+    {
+      "id": "inst_star_kalimba",
+      "file": "svg/inst_star_kalimba.svg",
+      "category": "instrument",
+      "tr": "Yıldız Kalimba",
+      "en": "Star Kalimba"
+    },
+    {
+      "id": "card_happy_rhythm_loop",
+      "file": "svg/card_happy_rhythm_loop.svg",
+      "category": "card",
+      "tr": "Neşeli Orman Ritmi",
+      "en": "Happy Forest Rhythm Card"
+    },
+    {
+      "id": "card_sleepy_lullaby_box",
+      "file": "svg/card_sleepy_lullaby_box.svg",
+      "category": "card",
+      "tr": "Yıldızlı Ninni Melodisi",
+      "en": "Starry Lullaby Melody Card"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "packageId": "52-origami-ve-kagit-sanati-v2",
+  "version": "2.0.0",
+  "artBible": {
+    "ink": "#3D322C",
+    "paper": "#FAF7F2",
+    "style": "Storybook Watercolor Calm Tech"
+  },
+  "title": "Paket 52 — Origami & Kâğıt Sanatı Atölyesi UI Kiti v2",
+  "subtitle": "2 Origami & Dere Sahnesi (16:9) + 4 Katlanabilir Origami Modeli + 4 Desenli Kâğıt",
+  "totalSvgs": 10,
+  "module": "origami-craft-studio-v2.js",
+  "assets": [
+    {
+      "id": "scene_craft_folding_desk",
+      "file": "svg/scene_craft_folding_desk.svg",
+      "title": "Güneşli Origami Masası",
+      "category": "scene",
+      "size": "1280x720"
+    },
+    {
+      "id": "scene_paper_boat_stream",
+      "file": "svg/scene_paper_boat_stream.svg",
+      "title": "Kâğıt Tekne Deresi",
+      "category": "scene",
+      "size": "1280x720"
+    },
+    {
+      "id": "origami_paper_boat",
+      "file": "svg/origami_paper_boat.svg",
+      "title": "Kâğıt Tekne",
+      "category": "model",
+      "size": "220x220"
+    },
+    {
+      "id": "origami_flutter_butterfly",
+      "file": "svg/origami_flutter_butterfly.svg",
+      "title": "Kâğıt Kelebek",
+      "category": "model",
+      "size": "220x220"
+    },
+    {
+      "id": "origami_star_crown",
+      "file": "svg/origami_star_crown.svg",
+      "title": "Kâğıt Yıldız Taç",
+      "category": "model",
+      "size": "220x220"
+    },
+    {
+      "id": "origami_friendly_fox",
+      "file": "svg/origami_friendly_fox.svg",
+      "title": "Sevimli Kâğıt Tilki",
+      "category": "model",
+      "size": "220x220"
+    },
+    {
+      "id": "paper_peach_polka",
+      "file": "svg/paper_peach_polka.svg",
+      "title": "Şeftali Puantiye",
+      "category": "paper",
+      "size": "220x220"
+    },
+    {
+      "id": "paper_mint_leaves",
+      "file": "svg/paper_mint_leaves.svg",
+      "title": "Nane Yaprak",
+      "category": "paper",
+      "size": "220x220"
+    },
+    {
+      "id": "paper_sunny_stripes",
+      "file": "svg/paper_sunny_stripes.svg",
+      "title": "Güneş Çizgili",
+      "category": "paper",
+      "size": "220x220"
+    },
+    {
+      "id": "paper_lavender_stars",
+      "file": "svg/paper_lavender_stars.svg",
+      "title": "Lavanta Yıldız",
+      "category": "paper",
+      "size": "220x220"
+    }
+  ]
+}

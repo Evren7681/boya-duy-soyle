@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Şeftali Puantiye">
+  <defs>
+    <filter id="p52_paper_peach_polka_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="52" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter></defs>
+  <g filter="url(#p52_paper_peach_polka_paper)">
+    <path d="M 32 32 L 146 32 L 188 74 L 188 188 L 32 188 Z" fill="#F7C9B6" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="72" cy="76" r="10" fill="#E07A5F" opacity="0.55"/>
+      <circle cx="136" cy="76" r="10" fill="#E07A5F" opacity="0.55"/>
+      <circle cx="104" cy="114" r="10" fill="#E07A5F" opacity="0.55"/>
+      <circle cx="72" cy="152" r="10" fill="#E07A5F" opacity="0.55"/>
+      <circle cx="136" cy="152" r="10" fill="#E07A5F" opacity="0.55"/>
+    <!-- Folded paper corner -->
+    <polygon points="146,32 146,74 188,74" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+  </g>
+</svg>

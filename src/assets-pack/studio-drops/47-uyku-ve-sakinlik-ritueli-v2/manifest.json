@@ -1,0 +1,80 @@
+{
+  "code": "47",
+  "title": "Uyku, Nefes & Akşam Sakinlik Köşesi UI Seti v2",
+  "artBibleVersion": "2.0",
+  "contourColor": "#3D322C",
+  "module": "bedtime-calm-sanctuary-kit.js",
+  "assetCount": 10,
+  "assets": [
+    {
+      "id": "calm_starry_bedroom",
+      "file": "svg/calm_starry_bedroom.svg",
+      "category": "backdrop",
+      "tr": "Yıldızlı Masal Yatak Odası",
+      "en": "Starry Storybook Bedroom"
+    },
+    {
+      "id": "calm_cloud_sanctuary",
+      "file": "svg/calm_cloud_sanctuary.svg",
+      "category": "backdrop",
+      "tr": "Bulutlu Nefes Bahçesi",
+      "en": "Cloud Breathing Sanctuary"
+    },
+    {
+      "id": "step_cozy_pajama",
+      "file": "svg/step_cozy_pajama.svg",
+      "category": "step",
+      "tr": "Pijamaları Giy",
+      "en": "Cozy Pajamas"
+    },
+    {
+      "id": "step_brush_sparkle",
+      "file": "svg/step_brush_sparkle.svg",
+      "category": "step",
+      "tr": "Dişleri Fırçala",
+      "en": "Brush Teeth"
+    },
+    {
+      "id": "step_dim_lantern",
+      "file": "svg/step_dim_lantern.svg",
+      "category": "step",
+      "tr": "Işığı Kıs",
+      "en": "Dim the Lantern"
+    },
+    {
+      "id": "step_goodnight_hug",
+      "file": "svg/step_goodnight_hug.svg",
+      "category": "step",
+      "tr": "İyi Geceler Sarılması",
+      "en": "Goodnight Hug"
+    },
+    {
+      "id": "breath_moon_balloon",
+      "file": "svg/breath_moon_balloon.svg",
+      "category": "breath",
+      "tr": "5.2sn Nefes Balonu",
+      "en": "5.2s Breathing Moon Balloon"
+    },
+    {
+      "id": "breath_warm_lantern",
+      "file": "svg/breath_warm_lantern.svg",
+      "category": "breath",
+      "tr": "Sakin Nefes Feneri",
+      "en": "Calm Breathing Lantern"
+    },
+    {
+      "id": "widget_lullaby_music_box",
+      "file": "svg/widget_lullaby_music_box.svg",
+      "category": "widget",
+      "tr": "Ninni Müzik Kutusu",
+      "en": "Lullaby Music Box"
+    },
+    {
+      "id": "widget_firefly_sleep_jar",
+      "file": "svg/widget_firefly_sleep_jar.svg",
+      "category": "widget",
+      "tr": "Ateşböceği Uyku Kavanozu",
+      "en": "Firefly Sleep Jar"
+    }
+  ]
+}

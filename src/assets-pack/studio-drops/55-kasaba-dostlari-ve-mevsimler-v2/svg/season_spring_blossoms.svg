@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Bahar Mevsimi Katmanı">
+  <defs>
+    <filter id="exp55_season_spring_blossoms_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="55" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter></defs>
+  <g filter="url(#exp55_season_spring_blossoms_paper)">
+    <g stroke="#3D322C" stroke-width="3.5" stroke-linejoin="round">
+      <circle cx="212" cy="146" r="14" fill="#F8C6D0"/>
+      <circle cx="232" cy="146" r="14" fill="#F8C6D0"/>
+      <circle cx="222" cy="130" r="14" fill="#F8C6D0"/>
+      <circle cx="222" cy="142" r="7" fill="#FCE08B"/>
+
+      <circle cx="964" cy="154" r="13" fill="#F8C6D0"/>
+      <circle cx="982" cy="154" r="13" fill="#F8C6D0"/>
+      <circle cx="973" cy="138" r="13" fill="#F8C6D0"/>
+      <circle cx="973" cy="150" r="6" fill="#FCE08B"/>
+    </g>
+    <path d="M 476 196 Q 498 184 502 208 Q 480 218 476 196 Z" fill="#F8C6D0" stroke="#3D322C" stroke-width="3"/>
+    <path d="M 730 142 Q 752 130 756 154 Q 734 164 730 142 Z" fill="#CDE6D3" stroke="#3D322C" stroke-width="3"/>
+    <path d="M 1094 274 Q 1116 262 1120 286 Q 1098 296 1094 274 Z" fill="#F8C6D0" stroke="#3D322C" stroke-width="3"/>
+    <path d="M 326 266 Q 312 246 334 252 Q 356 246 342 266 Q 354 282 334 274 Q 314 282 326 266 Z" fill="#FCE08B" stroke="#3D322C" stroke-width="3.5"/>
+  </g>
+</svg>

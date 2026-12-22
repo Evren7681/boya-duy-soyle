@@ -1,0 +1,93 @@
+{
+  "id": "55-kasaba-dostlari-ve-mevsimler-v2",
+  "title": "Paket 55 — Kasaba Dostları & Mevsimler UI Kiti v2",
+  "module": "town-friends-seasons-v2.js",
+  "artBible": {
+    "ink": "#3D322C",
+    "paper": "#FAF7F2",
+    "paperFilter": true
+  },
+  "count": 10,
+  "assets": [
+    {
+      "id": "season_spring_blossoms",
+      "title": "Bahar",
+      "category": "season",
+      "width": 1280,
+      "height": 720,
+      "file": "svg/season_spring_blossoms.svg"
+    },
+    {
+      "id": "season_summer_sunbeams",
+      "title": "Yaz",
+      "category": "season",
+      "width": 1280,
+      "height": 720,
+      "file": "svg/season_summer_sunbeams.svg"
+    },
+    {
+      "id": "season_autumn_leaves",
+      "title": "Sonbahar",
+      "category": "season",
+      "width": 1280,
+      "height": 720,
+      "file": "svg/season_autumn_leaves.svg"
+    },
+    {
+      "id": "season_winter_snowfall",
+      "title": "Kış",
+      "category": "season",
+      "width": 1280,
+      "height": 720,
+      "file": "svg/season_winter_snowfall.svg"
+    },
+    {
+      "id": "friend_pipo_hedgehog",
+      "title": "Kirpi Pipo",
+      "category": "friend",
+      "width": 240,
+      "height": 240,
+      "file": "svg/friend_pipo_hedgehog.svg"
+    },
+    {
+      "id": "friend_lulu_owl",
+      "title": "Baykuş Lulu",
+      "category": "friend",
+      "width": 240,
+      "height": 240,
+      "file": "svg/friend_lulu_owl.svg"
+    },
+    {
+      "id": "friend_toto_turtle",
+      "title": "Kaplumbağa Toto",
+      "category": "friend",
+      "width": 240,
+      "height": 240,
+      "file": "svg/friend_toto_turtle.svg"
+    },
+    {
+      "id": "badge_season_explorer",
+      "title": "Dört Mevsim Kâşifi",
+      "category": "badge",
+      "width": 220,
+      "height": 220,
+      "file": "svg/badge_season_explorer.svg"
+    },
+    {
+      "id": "badge_town_friendship",
+      "title": "Kasaba Dostluk Rozeti",
+      "category": "badge",
+      "width": 220,
+      "height": 220,
+      "file": "svg/badge_town_friendship.svg"
+    },
+    {
+      "id": "badge_meadow_greeting",
+      "title": "Çayır Selamı Madalyonu",
+      "category": "badge",
+      "width": 220,
+      "height": 220,
+      "file": "svg/badge_meadow_greeting.svg"
+    }
+  ]
+}

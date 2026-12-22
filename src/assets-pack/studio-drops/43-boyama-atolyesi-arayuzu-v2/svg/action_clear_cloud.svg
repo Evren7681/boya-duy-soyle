@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="action_clear_cloud">
+      <defs>
+        
+    <filter id="p43exp_action_clear_cloud_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="17" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="noise" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="atop"/>
+    </filter>
+        <radialGradient id="p43exp_action_clear_cloud_bg" cx="50%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="#FFF8F5"/>
+          <stop offset="100%" stop-color="#F4DFD8"/>
+        </radialGradient>
+      </defs>
+      <circle cx="110" cy="110" r="94" fill="url(#p43exp_action_clear_cloud_bg)" stroke="#3D322C" stroke-width="5.5"/>
+      <g filter="url(#p43exp_action_clear_cloud_paper)">
+        <path d="M54 134 C42 134 38 114 52 106 C50 82 76 70 96 82 C108 64 142 66 150 88 C170 90 176 116 160 132 C154 136 66 136 54 134 Z" fill="#FFFFFF" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="94" cy="108" r="4" fill="#3D322C"/>
+        <circle cx="126" cy="108" r="4" fill="#3D322C"/>
+        <path d="M104 116 Q110 123 116 116" fill="none" stroke="#3D322C" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="84" cy="116" r="5" fill="#EA9AB2" opacity="0.65"/>
+        <circle cx="136" cy="116" r="5" fill="#EA9AB2" opacity="0.65"/>
+        <path d="M74 156 L146 156" stroke="#E07A5F" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 10"/>
+      </g></svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Sihirli Fırça">
+  <defs>
+    <filter id="exp57_care_gentle_brush_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="57" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter></defs>
+  <g filter="url(#exp57_care_gentle_brush_paper)">
+    <rect x="20" y="20" width="180" height="180" rx="34" fill="#FFFDF8" stroke="#3D322C" stroke-width="5"/>
+    <rect x="32" y="32" width="156" height="156" rx="24" fill="#FFF6E4" stroke="#E2A343" stroke-width="3.5"/>
+    <rect x="64" y="102" width="92" height="28" rx="14" fill="#CFA178" stroke="#3D322C" stroke-width="5"/>
+      <path d="M 74 130 V 158 M 92 130 V 162 M 110 130 V 164 M 128 130 V 162 M 146 130 V 158" stroke="#3D322C" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="146" cy="76" r="10" fill="#FCE08B" stroke="#3D322C" stroke-width="3.5"/>
+  </g>
+</svg>

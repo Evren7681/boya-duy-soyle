@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Kelebek / Butterfly">
+  <defs>
+    <filter id="exp56_word_butterfly_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="56" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter></defs>
+  <g filter="url(#exp56_word_butterfly_paper)">
+    <rect x="18" y="18" width="204" height="204" rx="34" fill="#FFFDF8" stroke="#3D322C" stroke-width="5.5"/>
+    <rect x="30" y="30" width="180" height="180" rx="24" fill="#FCEEF1" stroke="#D87D8F" stroke-width="3.5"/>
+    <ellipse cx="86" cy="102" rx="34" ry="26" fill="#F2A4B4" stroke="#3D322C" stroke-width="5"/>
+      <ellipse cx="154" cy="102" rx="34" ry="26" fill="#F2A4B4" stroke="#3D322C" stroke-width="5"/>
+      <ellipse cx="94" cy="144" rx="24" ry="20" fill="#FCE08B" stroke="#3D322C" stroke-width="5"/>
+      <ellipse cx="146" cy="144" rx="24" ry="20" fill="#FCE08B" stroke="#3D322C" stroke-width="5"/>
+      <rect x="112" y="84" width="16" height="84" rx="8" fill="#6F5647" stroke="#3D322C" stroke-width="4.5"/>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+// Sprint 12 · Yeni ustalıklar: Müzik Ustası (şarkı → hareketli şarkı → Orman Müzik Grubu) ve Masal Ustası (masal → kendi masalını yap → Sanat Duvarı);
+// olaylar gerçekten atılıyor; tamamlananlar ebeveyn panelindeki "Bu hafta öne çıkanlar"da.
+const {chromium}=require('playwright');const srv=require('./serve.cjs');const open=require('./s5-ortak.cjs');
+(async()=>{const errs=[];const fail=m=>errs.push(m);const U=await srv.start();const b=await chromium.launch();const P=(p,f,a)=>p.evaluate(f,a);const W=(p,ms)=>p.waitForTimeout(ms);
+  const p=await open({b,U,errs,age:6,noHide:true});
+  await P(p,()=>{__t.P.ustaDone=['race','fashion','painter'];__t.P.usta=null;__t.save()});
+  const cur=()=>P(p,()=>{const c=window.BDS_KABUK.ustaCur();return c&&c.q?c.q.id+':'+c.i:null});
+  if((await cur())!=='music:0')fail('sıradaki ustalık Müzik değil: '+await cur());
+  await P(p,()=>window.BDS_APP.show('listen'));await W(p,300);await P(p,()=>document.querySelector('#songMenu [data-song="colors"]').click());await W(p,300);await p.click('#sgPlay');await W(p,300);
+  if((await cur())!=='music:1')fail('şarkı adımı sayılmadı: '+await cur());
+  await P(p,()=>window.BDS_APP.show('listen'));await W(p,300);await P(p,()=>document.querySelector('#actMenu [data-song]').click());await W(p,300);await p.click('#sgPlay');await W(p,300);
+  if((await cur())!=='music:2')fail('hareketli şarkı adımı sayılmadı: '+await cur());
+  await P(p,()=>window.BDS_APP.show('games'));await p.waitForFunction(()=>!!window.BDS_MUSIC_BAND_PACK16,null,{timeout:8000}).catch(()=>{});await W(p,400);
+  await P(p,()=>window.BDS_APP.openWorld('band'));await W(p,1500);
+  const st=await P(p,()=>(__t.P.ustaStamp||[]).map(x=>x.id));if(!st.includes('music'))fail('Müzik Ustası tamamlanmadı: '+await cur());
+  if((await cur())!=='teller:0')fail('sıradaki Masal Ustası değil: '+await cur());
+  await P(p,()=>{for(const h of window.BDS_APP.hooks.ev)h('story')});await P(p,()=>{for(const h of window.BDS_APP.hooks.ev)h('art:story')});
+  await P(p,()=>window.BDS_APP.show('album'));await W(p,300);
+  if(!(await P(p,()=>(__t.P.ustaStamp||[]).some(x=>x.id==='teller'))))fail('Masal Ustası tamamlanmadı: '+await cur());
+  await P(p,()=>window.BDS_APP.show('parent'));await W(p,600);const t=await P(p,()=>{const e=document.querySelector('#parent .hl-usta');return e?e.textContent:''});
+  if(!/Müzik Ustası/.test(t)||!/Masal Ustası/.test(t))fail('ebeveyn özetinde görevler yok: '+t);
+  await p.close();await b.close();srv.stop();
+  if(errs.length){console.error('usta-yeni: '+errs.length+' sorun\n - '+errs.join('\n - '));process.exit(1)}console.log('usta-yeni: tamam');process.exit(0)})().catch(e=>{console.error(e);process.exit(1)});

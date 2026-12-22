@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Sakin Gökkuşağı Köprüsü">
+  <defs>
+    
+    <filter id="p53_scene_calm_rainbow_bridge_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="53" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter>
+    <linearGradient id="p53_scene_calm_rainbow_bridge_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7F2FA"/>
+      <stop offset="100%" stop-color="#FDF7EB"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#p53_scene_calm_rainbow_bridge_paper)">
+    <rect width="1280" height="720" fill="url(#p53_scene_calm_rainbow_bridge_sky)"/>
+    <!-- Pastel Rainbow Arc -->
+    <path d="M 160 540 A 480 420 0 0 1 1120 540" fill="none" stroke="#F0A89E" stroke-width="34" stroke-linecap="round"/>
+    <path d="M 196 540 A 444 384 0 0 1 1084 540" fill="none" stroke="#F8DC94" stroke-width="34" stroke-linecap="round"/>
+    <path d="M 232 540 A 408 348 0 0 1 1048 540" fill="none" stroke="#BFE0C4" stroke-width="34" stroke-linecap="round"/>
+    <path d="M 268 540 A 372 312 0 0 1 1012 540" fill="none" stroke="#B7D9EC" stroke-width="34" stroke-linecap="round"/>
+    <path d="M 142 540 A 498 438 0 0 1 1138 540" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Left & Right soft clouds -->
+    <path d="M 96 558 C 66 558 60 518 88 504 C 90 472 132 454 166 468 C 194 446 250 456 260 492 C 296 496 306 546 276 558 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M 992 558 C 962 558 956 518 984 504 C 986 472 1028 454 1062 468 C 1090 446 1146 456 1156 492 C 1192 496 1202 546 1172 558 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Rolling meadow floor -->
+    <path d="M 0 564 Q 640 508 1280 564 L 1280 720 L 0 720 Z" fill="#C9E1C2" stroke="#3D322C" stroke-width="5"/>
+  </g>
+</svg>

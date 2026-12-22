@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Fırın Eldiveni">
+  <defs>
+    <filter id="p50_btool_oven_mitt_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.038" numOctaves="3" seed="17" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter></defs>
+  <g filter="url(#p50_btool_oven_mitt_paper)">
+    <rect x="18" y="18" width="184" height="184" rx="44" fill="#FBEFE8" stroke="#3D322C" stroke-width="5"/>
+    <path d="M 74 176 L 74 96 C 74 64 100 50 124 54 C 148 58 158 78 156 106 L 166 102 C 178 98 184 114 174 126 L 152 146 L 150 176 Z" fill="#D98365" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+       <rect x="68" y="156" width="88" height="22" rx="9" fill="#FAF3E6" stroke="#3D322C" stroke-width="4.5"/>
+       <circle cx="114" cy="96" r="8" fill="#FCE59C"/>
+       <circle cx="102" cy="124" r="6" fill="#FCE59C"/>
+       <circle cx="132" cy="122" r="6" fill="#FCE59C"/>
+  </g>
+</svg>

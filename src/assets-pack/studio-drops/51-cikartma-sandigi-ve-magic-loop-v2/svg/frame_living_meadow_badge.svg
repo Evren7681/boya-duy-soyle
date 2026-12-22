@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" role="img" aria-label="Yaşayan Kasaba Rozeti">
+  <defs>
+    <filter id="p51_frame_living_meadow_badge_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="29" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter></defs>
+  <g filter="url(#p51_frame_living_meadow_badge_paper)">
+    <path d="M 56 220 C 26 220 18 184 44 166 C 42 126 84 96 124 110 C 148 64 234 58 268 102 C 318 88 378 122 372 172 C 398 188 386 226 352 226 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 74 206 L 346 206" stroke="#8FB597" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="96" cy="96" r="14" fill="#FCE08B" stroke="#3D322C" stroke-width="3.8"/>
+    <circle cx="332" cy="86" r="10" fill="#F2B8B5" stroke="#3D322C" stroke-width="3.5"/>
+  </g>
+</svg>

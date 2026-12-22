@@ -1,0 +1,85 @@
+{
+  "packageId": "51-cikartma-sandigi-ve-magic-loop-v2",
+  "version": "2.0.0",
+  "artBible": {
+    "ink": "#3D322C",
+    "paper": "#FAF7F2",
+    "style": "Storybook Watercolor Calm Tech"
+  },
+  "title": "Paket 51 — Çıkartma Sandığı & Magic Loop UI Kiti v2",
+  "subtitle": "2 Albüm & Hazine Sahnesi (16:9) + 6 Die-Cut Ödül Çıkartması + 2 Canlandır! Çerçevesi",
+  "totalSvgs": 10,
+  "module": "sticker-chest-magic-loop-v2.js",
+  "assets": [
+    {
+      "id": "scene_velvet_sticker_album",
+      "file": "svg/scene_velvet_sticker_album.svg",
+      "title": "Kadife Çıkartma Albümü",
+      "category": "scene",
+      "size": "1280x720"
+    },
+    {
+      "id": "scene_glowing_treasure_chest",
+      "file": "svg/scene_glowing_treasure_chest.svg",
+      "title": "Işıltılı Hazine Sandığı",
+      "category": "scene",
+      "size": "1280x720"
+    },
+    {
+      "id": "sticker_golden_brush",
+      "file": "svg/sticker_golden_brush.svg",
+      "title": "Altın Fırça",
+      "category": "sticker",
+      "size": "220x220"
+    },
+    {
+      "id": "sticker_story_star",
+      "file": "svg/sticker_story_star.svg",
+      "title": "Masal Yıldızı",
+      "category": "sticker",
+      "size": "220x220"
+    },
+    {
+      "id": "sticker_town_explorer",
+      "file": "svg/sticker_town_explorer.svg",
+      "title": "Kasaba Kâşifi",
+      "category": "sticker",
+      "size": "220x220"
+    },
+    {
+      "id": "sticker_forest_musician",
+      "file": "svg/sticker_forest_musician.svg",
+      "title": "Orman Müzisyeni",
+      "category": "sticker",
+      "size": "220x220"
+    },
+    {
+      "id": "sticker_sleepy_cloud",
+      "file": "svg/sticker_sleepy_cloud.svg",
+      "title": "Uykulu Bulut",
+      "category": "sticker",
+      "size": "220x220"
+    },
+    {
+      "id": "sticker_master_baker",
+      "file": "svg/sticker_master_baker.svg",
+      "title": "Usta Zanaatkâr",
+      "category": "sticker",
+      "size": "220x220"
+    },
+    {
+      "id": "frame_magic_sparkle_portal",
+      "file": "svg/frame_magic_sparkle_portal.svg",
+      "title": "Canlandır! Işıltı Geçidi",
+      "category": "frame",
+      "size": "420x300"
+    },
+    {
+      "id": "frame_living_meadow_badge",
+      "file": "svg/frame_living_meadow_badge.svg",
+      "title": "Yaşayan Kasaba Rozeti",
+      "category": "frame",
+      "size": "420x300"
+    }
+  ]
+}

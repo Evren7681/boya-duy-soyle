@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Ateşböcekli Gece Teraryumu">
+  <defs>
+    
+    <filter id="exp57_scene_terrarium_firefly_dome_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="57" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter>
+    <linearGradient id="exp57_scene_terrarium_firefly_dome_night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E233E"/>
+      <stop offset="100%" stop-color="#31395E"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#exp57_scene_terrarium_firefly_dome_paper)">
+    <rect width="1280" height="720" fill="url(#exp57_scene_terrarium_firefly_dome_night)"/>
+    <path d="M 220 620 V 350 A 420 310 0 0 1 1060 350 V 620 Z" fill="#2A3356" stroke="#D8D2EC" stroke-width="6"/>
+    <path d="M 220 550 Q 640 460 1060 550 V 620 H 220 Z" fill="#4C7365" stroke="#3D322C" stroke-width="5"/>
+    <rect x="176" y="616" width="928" height="58" rx="26" fill="#6F5647" stroke="#3D322C" stroke-width="5"/>
+    <circle cx="380" cy="280" r="10" fill="#FCE5A2"/>
+    <circle cx="880" cy="250" r="12" fill="#FCE5A2"/>
+    <circle cx="640" cy="180" r="9" fill="#FCE5A2"/>
+    <circle cx="940" cy="400" r="8" fill="#FCE5A2"/>
+  </g>
+</svg>

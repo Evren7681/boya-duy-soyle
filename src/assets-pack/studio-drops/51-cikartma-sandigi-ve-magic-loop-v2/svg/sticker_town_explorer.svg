@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Kasaba Kâşifi">
+  <defs>
+    <filter id="p51_sticker_town_explorer_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="29" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter></defs>
+  <g filter="url(#p51_sticker_town_explorer_paper)">
+    <!-- White die-cut scalloped sticker backing -->
+    <circle cx="110" cy="110" r="96" fill="#FFFFFF" stroke="#3D322C" stroke-width="4.5"/>
+    <circle cx="110" cy="110" r="84" fill="#EAF5EC" stroke="#7CA686" stroke-width="5" stroke-dasharray="10 7"/>
+    <path d="M 52 146 L 52 104 L 110 62 L 168 104 L 168 146 Z" fill="#F7D59C" stroke="#3D322C" stroke-width="4.8" stroke-linejoin="round"/>
+      <path d="M 42 108 L 110 56 L 178 108" fill="none" stroke="#C86D4A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="94" y="110" width="32" height="36" rx="14" fill="#8FB597" stroke="#3D322C" stroke-width="4.2"/>
+      <circle cx="152" cy="64" r="14" fill="#FCE08B" stroke="#3D322C" stroke-width="3.8"/>
+  </g>
+</svg>

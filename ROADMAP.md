@@ -25,7 +25,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 
 - [x] **Garaj bakım zinciri** (`.62`): köpürt → durula → kurula → tamir, her aleti İngilizce adıyla bul.
 - [x] **Terzi & Kuaför bakım zinciri** (`.66`): yıka → kurut → tara → giydir; garajdaki kalıp ortak modüle taşınır.
-- [x] **Kelime = anahtar** (pistte `.55`'ten beri; atölyelere yaygınlaştırma açık): atölyelerde ve pistte engeli İngilizce kelime açar (masal kapısındaki `gatePlan` deseni yaygınlaşır).
+- [x] **Kelime = anahtar** (pistte `.55`'ten beri; atölyelerde Kelime Sandığı `.81`): atölyelerde ve pistte engeli İngilizce kelime açar (masal kapısındaki `gatePlan` deseni yaygınlaşır).
 - [x] **Yaşa göre otomatik zorluk** (`.74`: Kuaför, Garaj, Pist; oyunlarda `.48`'den beri): seçenek sayısı, kelime kalıbı uzunluğu, ipucu sıklığı çocuğun başarısına göre sessizce ayarlanır.
 - [ ] **Pist:** garajda yapılan araç pistte koşar; engelleri kelimeyle açar; kaybetmek yok, varış her zaman kutlanır.
 - [x] **İçerik dengesi** (`.79`: 9 / 10 / 20): şarkı, dinleme hikâyesi, konuşma kartı sayıları artar: metin + `say()`, yeni ses dosyası yok.
@@ -52,6 +52,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - `.78`: Sprint 9: Masallar raf çipleri, Hazinem sayaçsız, Deneme haftası + `docs/DENEME-AILELERI.md`, Rehberin Rüyası, Aile Telsizi.
 - `.79`: Sprint 10: içerik dengesi (9 şarkı, 10 hikâye, 20 konuşma kartı), hareketli şarkı yazı hatası, Uyuyan Teraryum, Hediye Çizim, bölmeye hazırlık testi.
 - `.80`: Sprint 11: app.js dış bloğu kaldırıldı; oyun dünyaları `dunyalar.js`'e ayrıldı ve gecikmeli yükleniyor.
+- `.81`: Sprint 12 + Stüdyo 43–57: 15 v2 kit (boşta yüklenir, `kitler.js`), Kelime Sandığı, Müzik/Masal Ustası, iz kapıları, Gölge Tiyatrosu, Hikâye Zarı.
 - `.76`: Duygular ekranında tek seçici (Duygu Pusulası) + "Şimdi nasılsın?" döngüsü pusulada.
 - `.75`: Sprint 7 sadeleştirme: tek ev düğmesi, 3–4 yaş temizliği (taşma, kilit, ebeveyn düğmeleri, yazı), Oyunlar tek sıra raflar, resimli çıkartma rozeti, Kayıt Stüdyosu (aile sesi + zip + ffmpeg içe aktarma), Aile Deneme Kartı.
 - `.74`: Sprint 6: uyarlanır zorluk (Kuaför/Garaj/Pist), Usta Görevleri (5–7), Fener Avı (next to/on/in front of), Aile Kartpostalı, balon ipucu hatası kökten, teraryum.js.

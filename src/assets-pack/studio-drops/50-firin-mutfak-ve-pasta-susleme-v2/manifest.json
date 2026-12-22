@@ -1,0 +1,85 @@
+{
+  "packageId": "50-firin-mutfak-ve-pasta-susleme-v2",
+  "version": "2.0.0",
+  "artBible": {
+    "ink": "#3D322C",
+    "paper": "#FAF7F2",
+    "style": "Storybook Watercolor Calm Tech"
+  },
+  "title": "Paket 50 — Sıcak Fırın & Pasta Süsleme Atölyesi UI Kiti v2",
+  "subtitle": "2 Fırın Sahnesi (16:9) + 4 Pişirilebilir Tatlı + 4 Süsleme & Fırın Aracı",
+  "totalSvgs": 10,
+  "module": "warm-bakery-studio-v2.js",
+  "assets": [
+    {
+      "id": "scene_warm_stone_oven",
+      "file": "svg/scene_warm_stone_oven.svg",
+      "title": "Sıcak Taş Fırın Köşesi",
+      "category": "scene",
+      "size": "1280x720"
+    },
+    {
+      "id": "scene_cookie_decorating_table",
+      "file": "svg/scene_cookie_decorating_table.svg",
+      "title": "Kurabiye Süsleme Tezgâhı",
+      "category": "scene",
+      "size": "1280x720"
+    },
+    {
+      "id": "treat_star_cookie",
+      "file": "svg/treat_star_cookie.svg",
+      "title": "Yıldız Kurabiye",
+      "category": "treat",
+      "size": "220x220"
+    },
+    {
+      "id": "treat_heart_bun",
+      "file": "svg/treat_heart_bun.svg",
+      "title": "Kalp Çörek",
+      "category": "treat",
+      "size": "220x220"
+    },
+    {
+      "id": "treat_rainbow_cupcake",
+      "file": "svg/treat_rainbow_cupcake.svg",
+      "title": "Gökkuşağı Kapkek",
+      "category": "treat",
+      "size": "220x220"
+    },
+    {
+      "id": "treat_berry_tart",
+      "file": "svg/treat_berry_tart.svg",
+      "title": "Böğürtlenli Tart",
+      "category": "treat",
+      "size": "220x220"
+    },
+    {
+      "id": "btool_strawberry_topping",
+      "file": "svg/btool_strawberry_topping.svg",
+      "title": "Çilek Dilimi",
+      "category": "tool",
+      "size": "220x220"
+    },
+    {
+      "id": "btool_vanilla_icing",
+      "file": "svg/btool_vanilla_icing.svg",
+      "title": "Vanilya Kreması",
+      "category": "tool",
+      "size": "220x220"
+    },
+    {
+      "id": "btool_wooden_roller",
+      "file": "svg/btool_wooden_roller.svg",
+      "title": "Ahşap Oklava",
+      "category": "tool",
+      "size": "220x220"
+    },
+    {
+      "id": "btool_oven_mitt",
+      "file": "svg/btool_oven_mitt.svg",
+      "title": "Fırın Eldiveni",
+      "category": "tool",
+      "size": "220x220"
+    }
+  ]
+}

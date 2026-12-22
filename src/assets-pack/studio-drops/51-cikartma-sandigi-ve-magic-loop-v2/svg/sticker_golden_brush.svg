@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Altın Fırça">
+  <defs>
+    <filter id="p51_sticker_golden_brush_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="29" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter></defs>
+  <g filter="url(#p51_sticker_golden_brush_paper)">
+    <!-- White die-cut scalloped sticker backing -->
+    <circle cx="110" cy="110" r="96" fill="#FFFFFF" stroke="#3D322C" stroke-width="4.5"/>
+    <circle cx="110" cy="110" r="84" fill="#FFF4DF" stroke="#E8A85C" stroke-width="5" stroke-dasharray="10 7"/>
+    <g transform="rotate(-28 110 110)">
+        <rect x="98" y="54" width="24" height="92" rx="12" fill="#E8A85C" stroke="#3D322C" stroke-width="4.8"/>
+        <rect x="96" y="128" width="28" height="18" rx="6" fill="#D5C8B8" stroke="#3D322C" stroke-width="4"/>
+        <path d="M 96 146 Q 110 184 124 146 Z" fill="#D96B72" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      </g>
+      <circle cx="152" cy="70" r="10" fill="#FCE08B" stroke="#3D322C" stroke-width="3.5"/>
+      <circle cx="64" cy="148" r="8" fill="#88B68C" stroke="#3D322C" stroke-width="3.5"/>
+  </g>
+</svg>

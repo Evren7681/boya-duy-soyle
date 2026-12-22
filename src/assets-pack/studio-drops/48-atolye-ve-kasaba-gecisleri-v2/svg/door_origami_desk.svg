@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" role="img" aria-label="door_origami_desk">
+      <defs>
+        
+    <filter id="p48exp_door_origami_desk_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="48" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="noise" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="atop"/>
+    </filter>
+        <linearGradient id="p48exp_door_origami_desk_bg" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#F5FBF6"/>
+          <stop offset="100%" stop-color="#D7EBDD"/>
+        </linearGradient>
+      </defs>
+      <rect x="12" y="12" width="396" height="276" rx="34" fill="url(#p48exp_door_origami_desk_bg)" stroke="#3D322C" stroke-width="5.5"/>
+      <g filter="url(#p48exp_door_origami_desk_paper)">
+        <path d="M56 226 Q134 202 210 224 T364 218 L364 266 L56 266 Z" fill="#9BD0E6" stroke="#3D322C" stroke-width="4.5"/>
+        <!-- Origami Paper Boat -->
+        <polygon points="122,196 298,196 266,236 154,236" fill="#FFFDF8" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+        <polygon points="210,82 266,196 154,196" fill="#F2CC6B" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="210" y1="82" x2="210" y2="196" stroke="#3D322C" stroke-width="4"/>
+        <!-- Origami Paper Bird -->
+        <polygon points="94,104 134,88 122,126" fill="#EA9AB2" stroke="#3D322C" stroke-width="3.5" stroke-linejoin="round"/>
+        <polygon points="294,102 336,88 318,128" fill="#81B29A" stroke="#3D322C" stroke-width="3.5" stroke-linejoin="round"/>
+      </g></svg>

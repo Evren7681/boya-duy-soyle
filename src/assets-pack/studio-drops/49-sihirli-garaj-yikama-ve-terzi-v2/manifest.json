@@ -1,0 +1,85 @@
+{
+  "packageId": "49-sihirli-garaj-yikama-ve-terzi-v2",
+  "version": "2.0.0",
+  "artBible": {
+    "ink": "#3D322C",
+    "paper": "#FAF7F2",
+    "style": "Storybook Watercolor Calm Tech"
+  },
+  "title": "Paket 49 — Sihirli Garaj Yıkama & Masal Terzisi Aynası UI Kiti v2",
+  "subtitle": "2 Atölye Sahnesi (16:9) + 4 Etkileşimli Araç + 4 Giysi & Araç Öğesi",
+  "totalSvgs": 10,
+  "module": "garage-wash-and-tailor-v2.js",
+  "assets": [
+    {
+      "id": "scene_bubble_wash_bay",
+      "file": "svg/scene_bubble_wash_bay.svg",
+      "title": "Köpüklü Sihirli Garaj İstasyonu",
+      "category": "scene",
+      "size": "1280x720"
+    },
+    {
+      "id": "scene_tailor_mirror_stage",
+      "file": "svg/scene_tailor_mirror_stage.svg",
+      "title": "Kadife Masal Terzisi Aynası",
+      "category": "scene",
+      "size": "1280x720"
+    },
+    {
+      "id": "tool_soap_sponge",
+      "file": "svg/tool_soap_sponge.svg",
+      "title": "Köpük Süngeri",
+      "category": "tool",
+      "size": "220x220"
+    },
+    {
+      "id": "tool_rainbow_hose",
+      "file": "svg/tool_rainbow_hose.svg",
+      "title": "Yağmur Hortumu",
+      "category": "tool",
+      "size": "220x220"
+    },
+    {
+      "id": "tool_golden_scissors",
+      "file": "svg/tool_golden_scissors.svg",
+      "title": "Yuvarlak Terzi Makası",
+      "category": "tool",
+      "size": "220x220"
+    },
+    {
+      "id": "tool_star_ribbon_spool",
+      "file": "svg/tool_star_ribbon_spool.svg",
+      "title": "Yıldızlı Kurdele",
+      "category": "tool",
+      "size": "220x220"
+    },
+    {
+      "id": "item_rainbow_cape",
+      "file": "svg/item_rainbow_cape.svg",
+      "title": "Gökkuşağı Pelerini",
+      "category": "item",
+      "size": "220x220"
+    },
+    {
+      "id": "item_explorer_hat",
+      "file": "svg/item_explorer_hat.svg",
+      "title": "Kâşif Şapkası",
+      "category": "item",
+      "size": "220x220"
+    },
+    {
+      "id": "item_star_crown",
+      "file": "svg/item_star_crown.svg",
+      "title": "Yıldız Tacı",
+      "category": "item",
+      "size": "220x220"
+    },
+    {
+      "id": "item_sparkle_firetruck",
+      "file": "svg/item_sparkle_firetruck.svg",
+      "title": "Pırıl İtfaiye",
+      "category": "item",
+      "size": "220x220"
+    }
+  ]
+}

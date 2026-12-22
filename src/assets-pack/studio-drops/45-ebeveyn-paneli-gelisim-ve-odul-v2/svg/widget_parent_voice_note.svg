@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" role="img" aria-label="widget_parent_voice_note">
+      <defs>
+        
+    <filter id="p45exp_widget_parent_voice_note_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="41" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="noise" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="atop"/>
+    </filter>
+        <linearGradient id="p45exp_widget_parent_voice_note_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FDF8F4"/>
+          <stop offset="100%" stop-color="#F2E2D8"/>
+        </linearGradient>
+      </defs>
+      <rect x="14" y="14" width="392" height="272" rx="32" fill="url(#p45exp_widget_parent_voice_note_bg)" stroke="#3D322C" stroke-width="5.5"/>
+      <g filter="url(#p45exp_widget_parent_voice_note_paper)">
+        <rect x="66" y="72" width="288" height="170" rx="22" fill="#FFFDF8" stroke="#3D322C" stroke-width="5"/>
+        <path d="M70 84 L210 168 L350 84" fill="none" stroke="#3D322C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="210" cy="166" r="28" fill="#E07A5F" stroke="#3D322C" stroke-width="4.5"/>
+        <path d="M210 179 C197 169 193 160 197 154 C201 149 208 152 210 158 C212 152 219 149 223 154 C227 160 223 169 210 179 Z" fill="#FFFDF8"/>
+        <path d="M126 52 Q210 26 294 52" fill="none" stroke="#81B29A" stroke-width="5" stroke-linecap="round"/>
+        <path d="M156 64 Q210 46 264 64" fill="none" stroke="#73AECF" stroke-width="5" stroke-linecap="round"/>
+      </g>
+    </svg>

@@ -3449,3 +3449,60 @@ html:not(.quiet) #tales .tshelf{padding-bottom:8px}
 .hd-got{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.hd-got figure{margin:0;flex:none;width:110px;text-align:center}.hd-got img{width:110px;height:110px;object-fit:cover;border-radius:14px;background:#fff}
 .hd-got figcaption{font-size:13px}.hd-give{min-height:64px;margin-top:6px}
 html.quiet .hd-give{min-height:96px}
+/* Sprint 12 · Stüdyo v2 kitleri (Paket 43–57, kitler.js) */
+.k3-banner{border-radius:20px;overflow:hidden;margin:4px 0 10px;line-height:0;box-shadow:0 4px 0 var(--line)}
+.k3-banner svg{width:100%;height:auto;display:block;max-height:180px;object-fit:cover}
+.k3-easel svg{max-height:96px}.k3-stage svg,.k3-chest svg{max-height:150px}
+.k3-grow svg{max-height:120px}
+.k3-ic{display:inline-flex;width:34px;height:34px;vertical-align:middle}.k3-ic svg{width:100%;height:100%}
+#syRead .k3-ic.k3-fill{width:100%;height:100%}
+#pUndo .k3-ic{margin-right:4px}#syNext .k3-ic{margin-left:6px;width:28px;height:28px}
+.k3-shelf{margin:14px 0 6px}
+.k3-row{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.k3-w{flex:none;min-width:112px;min-height:120px;border-radius:20px;background:var(--card,#fff);border:3px solid #e3e8f5;padding:8px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:var(--ink,#1d2a6b)}
+.k3-w b{font-size:16px}.k3-w small{font-size:12px;opacity:.85}
+.k3-wi{width:84px;height:84px;display:block}.k3-wi svg{width:100%;height:100%}
+.k3-hop{animation:k3Hop .5s ease-out}
+@keyframes k3Hop{40%{transform:translateY(-8px) scale(1.04)}}
+.cball.k3-on{background:transparent!important;box-shadow:none!important;display:flex;align-items:center;justify-content:center}
+.cball .k3-breath{width:100%;height:100%}
+.rit-pic.k3-rit{display:inline-block;width:56px;height:56px}.rit-pic.k3-rit svg{width:100%;height:100%}
+.k3-door{padding:0!important;overflow:hidden}.k3-door svg{width:100%;height:100%}
+.k3-bl{display:inline-block;width:26px;height:26px;vertical-align:middle}.k3-bl svg{width:100%;height:100%}
+.k3-sof{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:10px;border-radius:16px;background:#fff8ec}
+.k3-sofc{flex:none;width:120px;line-height:0}.k3-sofc svg{width:100%;height:auto}
+.k3-sof p{margin:4px 0}
+#wMap{position:relative}.k3-ssn{position:absolute;inset:0;pointer-events:none;opacity:.5;z-index:1}.k3-ssn svg{width:100%;height:100%}
+.k3-care{justify-content:flex-start;margin-top:10px}
+@media (prefers-reduced-motion:reduce){.k3-hop{animation:none}}
+/* Sprint 12 · meydan.js: Kelime Sandığı, iz kapıları, Gölge Tiyatrosu, Hikâye Zarı */
+.md-ov .md-box{background:var(--card,#fff);border-radius:24px;padding:16px;max-width:520px;width:calc(100% - 24px);display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--ink,#1d2a6b)}
+.md-q{display:flex;flex-direction:column;align-items:center;margin:0;text-align:center}.md-q b{font-size:22px}.md-q span{font-size:15px}
+.md-h{margin:0;font-size:22px}
+.md-opts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.md-o{width:112px;height:112px;border-radius:20px;background:#fff;border:3px solid #e3e8f5;padding:8px;cursor:pointer}
+.md-pic,.md-pic svg{display:block;width:100%;height:100%}
+.md-no{animation:mdNo .4s}@keyframes mdNo{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.md-hint{box-shadow:0 0 0 5px #ffd36b}
+.md-x,#zarAt{min-height:96px;min-width:160px}
+.ks-btn{position:relative;overflow:hidden;padding:0;width:64px;height:64px;font-size:30px}
+.ks-sv,.ks-sv svg{display:block;width:100%;height:100%}.ks-sv svg{object-fit:cover}
+.ks-chest{font-size:72px;line-height:1;transition:transform .4s}.ks-chest.open{transform:scale(1.25) rotate(-6deg)}
+.iz-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.iz-b{min-width:96px;min-height:96px}
+.iz-glow image{filter:drop-shadow(0 0 14px #ffe066) drop-shadow(0 0 6px #fff)}
+.md-card{margin-top:10px}
+#golge{flex-direction:column;gap:12px;padding:12px}
+.gg-wall{position:relative;width:min(92vw,520px);height:min(56vh,380px);border-radius:24px;background:radial-gradient(circle at 50% 45%,#fff3c4 0%,#f3d58a 38%,#6d5a3d 100%);overflow:hidden;box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
+.gg-sh{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;margin:-23% 0 0 -23%;transition:transform .6s ease;display:flex;align-items:center;justify-content:center}
+.gg-sh img,.gg-sh svg{width:100%;height:100%;object-fit:contain;filter:brightness(0) blur(1.5px);opacity:.82}
+.gg-lamp{position:absolute;bottom:10px;left:50%;font-size:40px;transform:translateX(-50%);transition:bottom .6s}
+.gg-lamp[data-d="0"]{bottom:60px;font-size:52px}.gg-lamp[data-d="2"]{bottom:4px;font-size:30px}
+.gg-pick{display:flex;gap:8px}.gg-th{width:96px;height:96px;border-radius:16px;background:#fff;border:3px solid #e3e8f5;padding:4px}.gg-th.on{border-color:#ffd36b}.gg-th img{width:100%;height:100%;object-fit:contain}
+.gg-ctl{display:flex;gap:12px}.gg-b{min-width:132px;min-height:96px}
+.zar-row{display:flex;gap:10px;justify-content:center}
+.zar-d{width:104px;min-height:132px;border-radius:20px;background:#fff7e6;border:3px solid #f2d08b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px}
+.zar-q{font-size:44px;font-weight:800;color:#c9952f}.zar-p,.zar-p svg{display:block;width:72px;height:72px}.zar-d b{font-size:16px}.zar-d small{font-size:12px}
+.zar-d.roll{animation:zarRoll .6s ease}@keyframes zarRoll{30%{transform:rotate(-14deg) scale(.9)}70%{transform:rotate(10deg) scale(1.06)}}
+.zar-tip{text-align:center;max-width:420px}
+@media (prefers-reduced-motion:reduce){.zar-d.roll,.md-no,.gg-sh,.gg-lamp{animation:none;transition:none}}

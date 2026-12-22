@@ -1,0 +1,93 @@
+{
+  "id": "57-canli-teraryum-bakimi-v2",
+  "title": "Paket 57 — Canlı Teraryum Bakımı (Magic Loop) UI Kiti v2",
+  "module": "living-terrarium-care-v2.js",
+  "artBible": {
+    "ink": "#3D322C",
+    "paper": "#FAF7F2",
+    "paperFilter": true
+  },
+  "count": 10,
+  "assets": [
+    {
+      "id": "scene_terrarium_sunny_dome",
+      "title": "Güneşli Çayır Teraryumu",
+      "category": "scene",
+      "width": 1280,
+      "height": 720,
+      "file": "svg/scene_terrarium_sunny_dome.svg"
+    },
+    {
+      "id": "scene_terrarium_firefly_dome",
+      "title": "Ateşböcekli Gece Teraryumu",
+      "category": "scene",
+      "width": 1280,
+      "height": 720,
+      "file": "svg/scene_terrarium_firefly_dome.svg"
+    },
+    {
+      "id": "care_watering_can",
+      "title": "Sulama Kabı",
+      "category": "tool",
+      "width": 220,
+      "height": 220,
+      "file": "svg/care_watering_can.svg"
+    },
+    {
+      "id": "care_berry_treat",
+      "title": "Çilekli İkram",
+      "category": "tool",
+      "width": 220,
+      "height": 220,
+      "file": "svg/care_berry_treat.svg"
+    },
+    {
+      "id": "care_gentle_brush",
+      "title": "Sihirli Fırça",
+      "category": "tool",
+      "width": 220,
+      "height": 220,
+      "file": "svg/care_gentle_brush.svg"
+    },
+    {
+      "id": "care_music_bell",
+      "title": "Müzik Zili",
+      "category": "tool",
+      "width": 220,
+      "height": 220,
+      "file": "svg/care_music_bell.svg"
+    },
+    {
+      "id": "decor_sprout_clover",
+      "title": "Filiz Yonca",
+      "category": "decor",
+      "width": 220,
+      "height": 220,
+      "file": "svg/decor_sprout_clover.svg"
+    },
+    {
+      "id": "decor_daisy_cluster",
+      "title": "Papatya Demeti",
+      "category": "decor",
+      "width": 220,
+      "height": 220,
+      "file": "svg/decor_daisy_cluster.svg"
+    },
+    {
+      "id": "decor_glow_mushroom",
+      "title": "Işıltılı Mantar",
+      "category": "decor",
+      "width": 220,
+      "height": 220,
+      "file": "svg/decor_glow_mushroom.svg"
+    },
+    {
+      "id": "decor_golden_rainbow",
+      "title": "Mutluluk Gökkuşağı",
+      "category": "decor",
+      "width": 220,
+      "height": 220,
+      "file": "svg/decor_golden_rainbow.svg"
+    }
+  ]
+}

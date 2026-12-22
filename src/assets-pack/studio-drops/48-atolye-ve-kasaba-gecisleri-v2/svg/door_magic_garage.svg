@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" role="img" aria-label="door_magic_garage">
+      <defs>
+        
+    <filter id="p48exp_door_magic_garage_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="48" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="noise" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="atop"/>
+    </filter>
+        <linearGradient id="p48exp_door_magic_garage_bg" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#F2FAFD"/>
+          <stop offset="100%" stop-color="#D4EBF4"/>
+        </linearGradient>
+      </defs>
+      <rect x="12" y="12" width="396" height="276" rx="34" fill="url(#p48exp_door_magic_garage_bg)" stroke="#3D322C" stroke-width="5.5"/>
+      <g filter="url(#p48exp_door_magic_garage_paper)">
+        <path d="M84 120 L210 54 L336 120 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+        <rect x="102" y="120" width="216" height="142" rx="14" fill="#FFFDF8" stroke="#3D322C" stroke-width="5"/>
+        <!-- Cute Firetruck inside Garage -->
+        <rect x="136" y="164" width="144" height="64" rx="16" fill="#E07A5F" stroke="#3D322C" stroke-width="4.5"/>
+        <rect x="220" y="174" width="44" height="26" rx="8" fill="#C9E9F6" stroke="#3D322C" stroke-width="3.5"/>
+        <circle cx="168" cy="232" r="18" fill="#52463F" stroke="#3D322C" stroke-width="4"/>
+        <circle cx="248" cy="232" r="18" fill="#52463F" stroke="#3D322C" stroke-width="4"/>
+        <!-- Soap Bubbles -->
+        <circle cx="144" cy="144" r="14" fill="#FFFFFF" stroke="#73AECF" stroke-width="3.5"/>
+        <circle cx="176" cy="136" r="10" fill="#FFFFFF" stroke="#73AECF" stroke-width="3"/>
+        <circle cx="282" cy="148" r="13" fill="#FFFFFF" stroke="#73AECF" stroke-width="3.5"/>
+      </g></svg>

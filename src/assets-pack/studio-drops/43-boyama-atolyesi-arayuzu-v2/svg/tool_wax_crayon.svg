@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="tool_wax_crayon">
+      <defs>
+        
+    <filter id="p43exp_tool_wax_crayon_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="17" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="noise" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="atop"/>
+    </filter>
+        <radialGradient id="p43exp_tool_wax_crayon_bg" cx="50%" cy="45%" r="54%">
+          <stop offset="0%" stop-color="#FFF9F0"/>
+          <stop offset="100%" stop-color="#F6E5D4"/>
+        </radialGradient>
+        <linearGradient id="p43exp_tool_wax_crayon_body" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#EB8E6E"/>
+          <stop offset="100%" stop-color="#C86346"/>
+        </linearGradient>
+      </defs>
+      <rect x="14" y="14" width="192" height="192" rx="44" fill="url(#p43exp_tool_wax_crayon_bg)" stroke="#3D322C" stroke-width="5"/>
+      <g filter="url(#p43exp_tool_wax_crayon_paper)" transform="translate(110 112) rotate(-35)">
+        <path d="M-24 -62 L0 -96 L24 -62 Z" fill="#D97254" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="-26" y="-62" width="52" height="126" rx="10" fill="url(#p43exp_tool_wax_crayon_body)" stroke="#3D322C" stroke-width="5"/>
+        <rect x="-26" y="-34" width="52" height="72" fill="#FFF7EB" stroke="#3D322C" stroke-width="4"/>
+        <path d="M-26 -20 Q-13 -27 0 -20 T26 -20" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+        <path d="M-26 24 Q-13 17 0 24 T26 24" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+        <path d="M0 -8 L4 1 L13 2 L6 8 L8 17 L0 12 L-8 17 L-6 8 L-13 2 L-4 1 Z" fill="#F2CC6B" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+      </g>
+      <circle cx="52" cy="164" r="7" fill="#F2CC6B" stroke="#3D322C" stroke-width="3"/>
+      <circle cx="168" cy="54" r="5" fill="#81B29A" stroke="#3D322C" stroke-width="2.5"/></svg>

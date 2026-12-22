@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="spread_night_lullaby_book">
+    <defs>
+      
+    <filter id="p44exp_spread_night_lullaby_book_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="29" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="noise" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="atop"/>
+    </filter>
+      <linearGradient id="p44exp_spread_night_lullaby_book_bg" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#2B314E"/>
+        <stop offset="100%" stop-color="#1D2238"/>
+      </linearGradient>
+      <linearGradient id="p44exp_spread_night_lullaby_book_pagel" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#F6ECD8"/>
+        <stop offset="100%" stop-color="#EADBBF"/>
+      </linearGradient>
+      <linearGradient id="p44exp_spread_night_lullaby_book_pager" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#E7D6B7"/>
+        <stop offset="100%" stop-color="#F3E7CF"/>
+      </linearGradient>
+    </defs>
+    <rect width="1280" height="720" fill="url(#p44exp_spread_night_lullaby_book_bg)"/>
+    <g filter="url(#p44exp_spread_night_lullaby_book_paper)">
+      <circle cx="640" cy="112" r="220" fill="#F8D286" opacity="0.12"/>
+       <circle cx="146" cy="112" r="5" fill="#FCE6A6" opacity="0.85"/>
+       <circle cx="1142" cy="138" r="6" fill="#FCE6A6" opacity="0.85"/>
+       <circle cx="1064" cy="84" r="3.5" fill="#FCE6A6" opacity="0.7"/>
+       <path d="M180 86 A22 22 0 1 0 206 112 A17 17 0 1 1 180 86 Z" fill="#F8D98A" stroke="#3D322C" stroke-width="3.5"/>
+      <!-- Hardcover base -->
+      <rect x="116" y="88" width="1048" height="552" rx="34" fill="#5C4F7B" stroke="#3D322C" stroke-width="6"/>
+      <!-- Page thickness edges -->
+      <rect x="136" y="106" width="1008" height="516" rx="22" fill="#E6D5BC" stroke="#3D322C" stroke-width="4.5"/>
+      <!-- Left Page -->
+      <path d="M150 116 Q395 96 640 128 L640 606 Q395 578 150 604 Z" fill="url(#p44exp_spread_night_lullaby_book_pagel)" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Right Page -->
+      <path d="M640 128 Q885 96 1130 116 L1130 604 Q885 578 640 606 Z" fill="url(#p44exp_spread_night_lullaby_book_pager)" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Spine crease -->
+      <line x1="640" y1="128" x2="640" y2="606" stroke="#3D322C" stroke-width="4" opacity="0.45"/>
+      <!-- Bookmark ribbon -->
+      <path d="M624 122 L656 122 L656 226 L640 206 L624 226 Z" fill="#F2CC6B" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+      <!-- Subtle illustration frame on Left Page -->
+      <rect x="196" y="162" width="400" height="394" rx="22" fill="none" stroke="#3D322C" stroke-width="2.5" stroke-dasharray="8 8" opacity="0.28"/>
+      <!-- Subtle prose guide lines on Right Page -->
+      <line x1="704" y1="224" x2="1054" y2="224" stroke="#3D322C" stroke-width="3" opacity="0.14" stroke-linecap="round"/>
+      <line x1="704" y1="274" x2="1018" y2="274" stroke="#3D322C" stroke-width="3" opacity="0.14" stroke-linecap="round"/>
+      <line x1="704" y1="324" x2="1044" y2="324" stroke="#3D322C" stroke-width="3" opacity="0.14" stroke-linecap="round"/>
+      <line x1="704" y1="374" x2="960" y2="374" stroke="#3D322C" stroke-width="3" opacity="0.14" stroke-linecap="round"/>
+    </g>
+  </svg>

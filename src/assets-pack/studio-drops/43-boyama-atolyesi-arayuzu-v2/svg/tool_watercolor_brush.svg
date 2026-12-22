@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="tool_watercolor_brush">
+      <defs>
+        
+    <filter id="p43exp_tool_watercolor_brush_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="17" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="noise" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="atop"/>
+    </filter>
+        <radialGradient id="p43exp_tool_watercolor_brush_bg" cx="50%" cy="45%" r="54%">
+          <stop offset="0%" stop-color="#F6FBFC"/>
+          <stop offset="100%" stop-color="#DCECF1"/>
+        </radialGradient>
+        <linearGradient id="p43exp_tool_watercolor_brush_body" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E7C69C"/>
+          <stop offset="100%" stop-color="#C3986B"/>
+        </linearGradient>
+      </defs>
+      <rect x="14" y="14" width="192" height="192" rx="44" fill="url(#p43exp_tool_watercolor_brush_bg)" stroke="#3D322C" stroke-width="5"/>
+      <g filter="url(#p43exp_tool_watercolor_brush_paper)" transform="translate(110 112) rotate(-36)">
+        <path d="M-18 -46 C-24 -76 -12 -96 0 -102 C16 -88 24 -70 18 -46 Z" fill="#68A6B8" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M-5 -84 C0 -76 4 -66 2 -54" fill="none" stroke="#E9F7FA" stroke-width="4" stroke-linecap="round"/>
+        <rect x="-18" y="-46" width="36" height="24" rx="5" fill="#E6C36E" stroke="#3D322C" stroke-width="4.5"/>
+        <line x1="-17" y1="-34" x2="17" y2="-34" stroke="#3D322C" stroke-width="3"/>
+        <path d="M-15 -22 L15 -22 L11 72 C10 82 -10 82 -11 72 Z" fill="url(#p43exp_tool_watercolor_brush_body)" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+      </g>
+      <path d="M46 154 C46 144 57 136 60 128 C63 136 74 144 74 154 C74 162 68 168 60 168 C52 168 46 162 46 154 Z" fill="#73AECF" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="166" cy="156" r="8" fill="#81B29A" opacity="0.65"/></svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" role="img" aria-label="widget_sticker_celebration">
+      <defs>
+        
+    <filter id="p45exp_widget_sticker_celebration_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="41" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="noise" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="atop"/>
+    </filter>
+        <radialGradient id="p45exp_widget_sticker_celebration_bg" cx="50%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="#FFFDF4"/>
+          <stop offset="100%" stop-color="#F7E4BD"/>
+        </radialGradient>
+      </defs>
+      <rect x="14" y="14" width="392" height="272" rx="32" fill="url(#p45exp_widget_sticker_celebration_bg)" stroke="#3D322C" stroke-width="5.5"/>
+      <g filter="url(#p45exp_widget_sticker_celebration_paper)">
+        <path d="M168 184 L144 264 L182 242 L204 266 L210 198 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M252 184 L276 264 L238 242 L216 266 L210 198 Z" fill="#73AECF" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+        <circle cx="210" cy="128" r="72" fill="#F2CC6B" stroke="#3D322C" stroke-width="5.5"/>
+        <circle cx="210" cy="128" r="54" fill="#FFFDF8" stroke="#3D322C" stroke-width="4" stroke-dasharray="8 6"/>
+        <path d="M210 86 L222 114 L252 116 L229 135 L236 164 L210 148 L184 164 L191 135 L168 116 L198 114 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="96" cy="88" r="9" fill="#81B29A" stroke="#3D322C" stroke-width="3"/>
+        <circle cx="326" cy="96" r="8" fill="#EA9AB2" stroke="#3D322C" stroke-width="3"/>
+      </g>
+    </svg>

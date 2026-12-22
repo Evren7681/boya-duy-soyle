@@ -32,7 +32,8 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 - `app.js` artık dış blok içinde değil (Sprint 11): üst düzey adlar diğer betiklerle paylaşılır. Yeni kod dosyanın sonundaki boş test ucunun (`{}`) **önüne** eklenir; o uç silinmez.
   Oyun dünyaları `dunyalar.js`'te ve gecikmeli yüklenir (`pk2()`); app.js oradaki adları yalnız `wdHas()` doğruysa çağırır. Kabuk (giriş, ana ekran `#hub`, alt çubuk, akşam akışı, saklambaç)
   `kabuk.js`'tedir ve app.js'e yalnız `window.BDS_APP` köprüsüyle erişir; yeni ekran modülleri de bu deseni izler. Kabuğun konuştuğu cümleler `KABUK_SES` dizisine yazılır (dizinin içindeki yorumlarda kesme işareti kullanma: `tools/ses-listesi.mjs` okuyamaz).
-  Ebeveyn araçları (Kayıt Stüdyosu, Aile Deneme Kartı, Aile Telsizi, Deneme haftası) `kayit.js`'te. Profil verisini sayfa gizlenirken kaydetme: testler veriyi doğrudan değiştirip yeniden yükler.
+  Ebeveyn araçları (Kayıt Stüdyosu, Aile Deneme Kartı, Aile Telsizi, Deneme haftası) `kayit.js`'te. Stüdyo v2 kitlerinin (43+) ekran bağlantıları `kitler.js`'te,
+  Sprint 12 oyunları (Kelime Sandığı, iz kapıları, Gölge Tiyatrosu, Hikâye Zarı) `meydan.js`'te; ikisi de app.js'in adlarını doğrudan kullanır. Profil verisini sayfa gizlenirken kaydetme: testler veriyi doğrudan değiştirip yeniden yükler.
 - Testler iç fonksiyonlara `app.js`'in son `}` işaretini `;window.__t={...}}` ile değiştirerek erişir
   (`p.route('**/app.js', ...)`); testlerde `serviceWorkers:'block'` kullan.
 - Global `.win{display:none}` kuralı var: bu sınıf adını kullanma.
@@ -46,7 +47,7 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 | Komut | Ne | Süre |
 |---|---|---|
 | `npm run test:hizli` | 7 hızlı test, sık kullanım | ~1 dk |
-| `npm run test:paralel` | tam takım (101 test), 4 iş | ~10 dk |
+| `npm run test:paralel` | tam takım (107 test), 4 iş | ~10 dk |
 | `npm test` | tam takım, sıralı | ~13 dk |
 | `node tests/birim.cjs` | saf modüller, tarayıcısız | ~1 sn |
 | `npm run -s build && npm run -s test:dist && npm run -s test:server` | dağıtım paketi + hesap sunucusu | |
@@ -147,7 +148,8 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 - `src/assets-pack/studio-drops/`: Android Studio Gemini **yalnız buraya** paket yazar. Claude paketi okur ve çekirdeğe bağlar
   (`tools/studio-tara.mjs` → `studio/` + `studio-manifest.js`; çözücü `varlik.js`, dosya yoksa ya da bozuksa koddaki SVG'ye düşer).
   Kod paketleri (`NN-*/` + `INTEGRATION_CONTRACT.md`, ES modülleri): `tools/kod-paket-cevir.mjs` metni denetleyip `studio-paketler.js` (01–15, açılışta)
-  ve `studio-paketler-2.js` (16+, Oyunlar/Masallar'da gecikmeli) üretir; kod çalıştırılmaz. Paket Web Audio'su uygulamanın ses bağlamına yönlendirilir.
+  ve `studio-paketler-2.js` (16–39, Oyunlar/Masallar'da gecikmeli) ve `studio-paketler-3.js` (43+, açılıştan sonra boşta) üretir; kod çalıştırılmaz.
+  43+ paketler sözleşme yerine `manifest.json` → `module` ile gelir; denetimden geçmeyen işlevler `CIKAR` listesiyle açıkça çıkarılır. Paket Web Audio'su uygulamanın ses bağlamına yönlendirilir.
   "Studio paket XX hazır, bağla" denince: önce paketin `INTEGRATION_CONTRACT.md` (yoksa `SARTNAME.md`) ve `manifest.json`/`drop.json`'unu oku,
   `.js` çalıştırma, `npm run studio:onizle` ile kontrol et, test ekle.
 - `src/assets-pack/paket-*`: geçmiş entegrasyon paketleri (referans); `paket.js` bunlardan üretilir (`node tools/paket-cevir.mjs`).
@@ -163,5 +165,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-22)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.80` (Sprint 11: app.js dış bloğu kaldırıldı, oyun dünyaları `dunyalar.js`'te gecikmeli yükleniyor), `main` ile aynı. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.80`; `main`'de `.81` hazır (Sprint 12 + Stüdyo 43–57: v2 kitler boşta yüklenir ve `kitler.js` ile ekranlara bağlı; `meydan.js`: Kelime Sandığı, iz kapıları, Gölge Tiyatrosu, Hikâye Zarı; iki yeni ustalık), canlıya alınmak için kullanıcı onayı bekliyor. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

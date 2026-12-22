@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Filiz Yonca">
+  <defs>
+    <filter id="exp57_decor_sprout_clover_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="57" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter></defs>
+  <g filter="url(#exp57_decor_sprout_clover_paper)">
+    <line x1="110" y1="106" x2="110" y2="170" stroke="#3D322C" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M 110 124 Q 68 96 64 124 Q 88 144 110 124 Z" fill="#81B29A" stroke="#3D322C" stroke-width="4.8"/>
+      <path d="M 110 118 Q 152 90 156 118 Q 132 138 110 118 Z" fill="#9AC59D" stroke="#3D322C" stroke-width="4.8"/>
+  </g>
+</svg>

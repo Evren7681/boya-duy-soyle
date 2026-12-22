@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" role="img" aria-label="door_tailor_atelier">
+      <defs>
+        
+    <filter id="p48exp_door_tailor_atelier_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="48" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="noise" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="atop"/>
+    </filter>
+        <linearGradient id="p48exp_door_tailor_atelier_bg" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#FAF6FD"/>
+          <stop offset="100%" stop-color="#E7DDF4"/>
+        </linearGradient>
+      </defs>
+      <rect x="12" y="12" width="396" height="276" rx="34" fill="url(#p48exp_door_tailor_atelier_bg)" stroke="#3D322C" stroke-width="5.5"/>
+      <g filter="url(#p48exp_door_tailor_atelier_paper)">
+        <path d="M116 264 L116 140 A94 94 0 0 1 304 140 L304 264 Z" fill="#B497D6" stroke="#3D322C" stroke-width="5.5"/>
+        <path d="M138 264 L138 144 A72 72 0 0 1 282 144 L282 264 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5"/>
+        <!-- Tailor Dress & Star Cape -->
+        <path d="M188 124 L232 124 L254 226 L166 226 Z" fill="#EA9AB2" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M188 124 C196 106 224 106 232 124" fill="none" stroke="#3D322C" stroke-width="4.5"/>
+        <circle cx="210" cy="172" r="14" fill="#F2CC6B" stroke="#3D322C" stroke-width="3.5"/>
+        <!-- Spool & Button -->
+        <rect x="64" y="176" width="36" height="44" rx="8" fill="#E07A5F" stroke="#3D322C" stroke-width="4"/>
+        <circle cx="344" cy="196" r="18" fill="#81B29A" stroke="#3D322C" stroke-width="4"/>
+      </g></svg>

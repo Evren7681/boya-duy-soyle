@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="stage_sunny_glade_concert">
+    <defs>
+      
+    <filter id="p46exp_stage_sunny_glade_concert_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="46" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="noise" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="atop"/>
+    </filter>
+      <linearGradient id="p46exp_stage_sunny_glade_concert_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#D9EFF9"/>
+        <stop offset="100%" stop-color="#FDF4DF"/>
+      </linearGradient>
+      <linearGradient id="p46exp_stage_sunny_glade_concert_hill" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#9DC7A4"/>
+        <stop offset="100%" stop-color="#81B29A"/>
+      </linearGradient>
+    </defs>
+    <rect width="1280" height="720" fill="url(#p46exp_stage_sunny_glade_concert_sky)"/>
+    <g filter="url(#p46exp_stage_sunny_glade_concert_paper)">
+      <circle cx="1056" cy="120" r="52" fill="#F6D57A" stroke="#3D322C" stroke-width="4.5"/>
+       <path d="M210 144 Q238 112 276 128 Q304 114 328 142 Q342 158 318 166 L204 166 Q188 160 210 144 Z" fill="#FFFFFF" stroke="#3D322C" stroke-width="4"/>
+      <!-- Soft Hills -->
+      <path d="M0 444 Q320 352 640 426 T1280 402 L1280 720 L0 720 Z" fill="url(#p46exp_stage_sunny_glade_concert_hill)" stroke="#3D322C" stroke-width="5"/>
+      <!-- Wooden Arch & Lantern Bunting -->
+      <path d="M180 540 L180 216 Q640 120 1100 216 L1100 540" fill="none" stroke="#B68557" stroke-width="20" stroke-linecap="round"/>
+      <path d="M180 540 L180 216 Q640 120 1100 216 L1100 540" fill="none" stroke="#3D322C" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="340" cy="196" r="22" fill="#E07A5F" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="490" cy="176" r="22" fill="#F2CC6B" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="640" cy="168" r="24" fill="#81B29A" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="790" cy="176" r="22" fill="#73AECF" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="940" cy="196" r="22" fill="#B497D6" stroke="#3D322C" stroke-width="4"/>
+      <!-- Wooden Stage Deck -->
+      <ellipse cx="640" cy="548" rx="456" ry="96" fill="#DFB684" stroke="#3D322C" stroke-width="6"/>
+      <ellipse cx="640" cy="534" rx="420" ry="74" fill="#ECD0A8" stroke="#3D322C" stroke-width="4"/>
+      <!-- Floating Musical Notes -->
+      <g transform="translate(274 282)">
+        <circle cx="0" cy="24" r="12" fill="#E07A5F" stroke="#3D322C" stroke-width="3.5"/>
+        <path d="M10 22 L10 -16 L36 -22 L36 14" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="26" cy="16" r="12" fill="#F2CC6B" stroke="#3D322C" stroke-width="3.5"/>
+      </g>
+      <g transform="translate(956 266)">
+        <circle cx="0" cy="24" r="12" fill="#73AECF" stroke="#3D322C" stroke-width="3.5"/>
+        <path d="M10 22 L10 -16 L34 -10" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </svg>

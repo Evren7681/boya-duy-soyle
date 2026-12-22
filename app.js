@@ -1416,7 +1416,7 @@ function playSong(from=0){
   next();
 }
 const sgStop=()=>{songTok++;stopSpeech();$('sgPlay').textContent='Çal ▸';$('song').classList.remove('playing')};
-$('sgPlay').onclick=()=>{if($('sgPlay').textContent.startsWith('Durdur')){sgStop();showLine(sgAt,false);return}SFX.tap();playSong($('sgPlay').textContent.startsWith('Tekrar')?0:sgAt)};
+$('sgPlay').onclick=()=>{if($('sgPlay').textContent.startsWith('Durdur')){sgStop();showLine(sgAt,false);return}SFX.tap();bdsEv(song&&song.lines.some(l=>l.mv)?'actsong':'song');playSong($('sgPlay').textContent.startsWith('Tekrar')?0:sgAt)};
 const sgJump=d=>{SFX.tap();const i=Math.max(0,Math.min(song.lines.length-1,sgAt+d)),pl=$('song').classList.contains('playing');if(pl)playSong(i);else{showLine(i,true);say(song.lines[i].t,{rate:.85,pitch:1.35})}};
 $('sgPrev').onclick=()=>sgJump(-1);$('sgNext').onclick=()=>sgJump(1);
 $('sgLoop').onclick=()=>{sgLoop=!sgLoop;SFX.tap();$('sgLoop').setAttribute('aria-pressed',sgLoop);$('sgLoop').classList.toggle('sel',sgLoop);toast(sgLoop?'Şarkı tekrar tekrar çalacak':'Tekrar kapalı')};
@@ -5383,6 +5383,18 @@ RENDER.world=()=>show('games');
 {const _g=RENDER.games;RENDER.games=()=>{_g();pk2()};const _t=RENDER.tales;RENDER.tales=()=>{_t();pk2()};const _j=RENDER.jobs;RENDER.jobs=()=>{_j();pk2()}}
 
 
+// =============== Stüdyo v2 kitleri (Paket 43–57) yükleyicisi (Sprint 12) ===============
+// studio-paketler-3.js açılışı bekletmez: ilk çizimden ~2 sn sonra boşta yüklenir; yüklenince 'bds-pk3' olayı atılır.
+// Kitler yalnız görünüşü zenginleştirir: yüklenmediyse ya da bir kit yoksa her ekran bugünkü çizimiyle çalışır (pkv() boş döner).
+let PK3=null;
+// Açık ekran YENİDEN ÇİZİLMEZ (oyun ortasındaki çocuğun turu bozulmasın); kitler.js 'bds-pk3' olayında yalnız kendi süslerini ekler.
+function pk3(){if(PK3)return PK3;PK3=(window.BDS_PAINT_STUDIO_PACK43?Promise.resolve():ldScript('studio-paketler-3.js')).then(()=>{try{document.dispatchEvent(new Event('bds-pk3'))}catch(e){}});return PK3}
+// pkv('PAINT_STUDIO_PACK43','renderPaintToolSvg','tool_wax_crayon') → SVG metni ya da '' (kit yoksa / hata verirse)
+function pkv(g,fn,...a){const K=window['BDS_'+g];if(!K||typeof K[fn]!=='function')return '';try{return K[fn](...a)||''}catch(e){return ''}}
+const pk3On=g=>!!window['BDS_'+g];
+setTimeout(()=>{(window.requestIdleCallback||(f=>setTimeout(f,1)))(()=>pk3())},2000);
+
+
 // =============== Umi & Babi: ikiz rehberler (2026-12-18) ===============
 // Umi (kız): mevcut karakter çizimi + mercan rengi çiçek toka (başla birlikte hareket eder).
 // Babi (erkek): aynı tür karakter, daha koyu bal rengi tüy (yalnız çizimde renk süzgeci) + yıldızlı yeşil fular. Cinsiyet kalıbı rengi (pembe/mavi) yok.
@@ -5422,6 +5434,6 @@ window.BDS_APP={get P(){return P},get scr(){return scr},get profiles(){return pr
   MSC,GUIDE_M,guideId,guideName,guideBtn,byId,svgOf,openWorld:(...a)=>pk2().then(()=>{if(wdHas())openWorld(...a)}),overLimit,homeScr,zorLv,vKey,DB,chestN:()=>{try{return Object.keys(jrSt().ch||{}).length}catch(e){return 0}},
   vrec:{has:k=>VOXL.has(k),add:(k,meta,blob)=>DB.put('vr|'+k,blob).then(()=>{VOXL.add(k);const u=voxUrl.get(k);if(u){URL.revokeObjectURL(u);voxUrl.delete(k)}const m=JSON.parse(localStorage.getItem('bds_vrec')||'{}');m[k]=meta;localStorage.setItem('bds_vrec',JSON.stringify(m))}),
     del:k=>DB.del('vr|'+k).then(()=>{VOXL.delete(k);voxUrl.delete(k);const m=JSON.parse(localStorage.getItem('bds_vrec')||'{}');delete m[k];localStorage.setItem('bds_vrec',JSON.stringify(m))}),
-    all:()=>JSON.parse(localStorage.getItem('bds_vrec')||'{}'),get:k=>DB.get('vr|'+k)},paintWith,defaultFill,halfList,loopDue,ritWords,todayWords,heard,jbCharHtml,FR_NAME,mo14,mlLoad,gnL:()=>gnL(),gnImg,get pid(){return pid}};
+    all:()=>JSON.parse(localStorage.getItem('bds_vrec')||'{}'),get:k=>DB.get('vr|'+k)},paintWith,defaultFill,halfList,loopDue,ritWords,todayWords,heard,jbCharHtml,FR_NAME,mo14,mlLoad,gnL:()=>gnL(),gnImg,get pid(){return pid},pk3,pkv,pk3On};
 // Testler için uç: testler bu boş bloğun kapanışını `;window.__t={…}}` ile değiştirir (iç işlevlere erişim). Silme.
 {}

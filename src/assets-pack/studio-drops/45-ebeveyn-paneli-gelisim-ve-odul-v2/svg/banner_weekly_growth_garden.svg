@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="banner_weekly_growth_garden">
+      <defs>
+        
+    <filter id="p45exp_banner_weekly_growth_garden_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="41" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="noise" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="atop"/>
+    </filter>
+        <linearGradient id="p45exp_banner_weekly_growth_garden_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FDF8EE"/>
+          <stop offset="100%" stop-color="#EFE4D2"/>
+        </linearGradient>
+      </defs>
+      <rect x="8" y="8" width="1184" height="404" rx="36" fill="url(#p45exp_banner_weekly_growth_garden_bg)" stroke="#3D322C" stroke-width="5"/>
+      <g filter="url(#p45exp_banner_weekly_growth_garden_paper)">
+        <!-- Soft Rolling Hills -->
+        <path d="M8 312 Q290 230 610 292 T1192 276 L1192 376 Q1192 412 1156 412 L44 412 Q8 412 8 376 Z" fill="#C9DEC9" stroke="#3D322C" stroke-width="4.5"/>
+        <path d="M8 348 Q380 302 740 344 T1192 328 L1192 376 Q1192 412 1156 412 L44 412 Q8 412 8 376 Z" fill="#A6C7AA" stroke="#3D322C" stroke-width="4"/>
+        <!-- Sun -->
+        <circle cx="1044" cy="108" r="46" fill="#F5D57C" stroke="#3D322C" stroke-width="4.5"/>
+        <!-- Kindness Tree (Left) -->
+        <path d="M190 326 L190 198" stroke="#A6764E" stroke-width="24" stroke-linecap="round"/>
+        <path d="M190 326 L190 198" stroke="#3D322C" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="152" cy="176" r="56" fill="#81B29A" stroke="#3D322C" stroke-width="4.5"/>
+        <circle cx="228" cy="172" r="52" fill="#92BE9F" stroke="#3D322C" stroke-width="4.5"/>
+        <circle cx="192" cy="126" r="58" fill="#77A78F" stroke="#3D322C" stroke-width="4.5"/>
+        <circle cx="172" cy="144" r="10" fill="#E07A5F" stroke="#3D322C" stroke-width="3"/>
+        <circle cx="224" cy="166" r="9" fill="#F2CC6B" stroke="#3D322C" stroke-width="3"/>
+        <circle cx="144" cy="186" r="9" fill="#EA9AB2" stroke="#3D322C" stroke-width="3"/>
+        <!-- Open Parent Journal & Warm Teacup (Right) -->
+        <g transform="translate(768 186)">
+          <rect x="0" y="54" width="212" height="122" rx="18" fill="#C86D4A" stroke="#3D322C" stroke-width="4.5"/>
+          <path d="M14 64 Q60 54 106 68 L106 164 Q60 152 14 164 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="4"/>
+          <path d="M106 68 Q152 54 198 64 L198 164 Q152 152 106 164 Z" fill="#F8EFE2" stroke="#3D322C" stroke-width="4"/>
+          <line x1="34" y1="96" x2="88" y2="96" stroke="#3D322C" stroke-width="3" opacity="0.35" stroke-linecap="round"/>
+          <line x1="34" y1="118" x2="80" y2="118" stroke="#3D322C" stroke-width="3" opacity="0.35" stroke-linecap="round"/>
+          <circle cx="152" cy="112" r="22" fill="#F2CC6B" stroke="#3D322C" stroke-width="3.5"/>
+          <!-- Teacup -->
+          <path d="M236 108 L302 108 L294 156 C292 168 246 168 244 156 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M300 118 C320 118 320 144 297 144" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M256 88 Q262 76 256 64" fill="none" stroke="#C86D4A" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M278 88 Q284 76 278 64" fill="none" stroke="#C86D4A" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+        <!-- Fluttering Butterfly -->
+        <g transform="translate(520 118)">
+          <ellipse cx="-14" cy="-6" rx="16" ry="12" fill="#EA9AB2" stroke="#3D322C" stroke-width="3.5"/>
+          <ellipse cx="14" cy="-6" rx="16" ry="12" fill="#EA9AB2" stroke="#3D322C" stroke-width="3.5"/>
+          <line x1="0" y1="-16" x2="0" y2="14" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+        </g>
+      </g>
+    </svg>

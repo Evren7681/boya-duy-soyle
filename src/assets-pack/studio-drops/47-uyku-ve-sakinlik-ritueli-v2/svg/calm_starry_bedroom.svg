@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="calm_starry_bedroom">
+      <defs>
+        
+    <filter id="p47exp_calm_starry_bedroom_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" seed="47" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="noise" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="atop"/>
+    </filter>
+        <linearGradient id="p47exp_calm_starry_bedroom_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#292B47"/>
+          <stop offset="100%" stop-color="#3E3B63"/>
+        </linearGradient>
+      </defs>
+      <rect width="1280" height="720" fill="url(#p47exp_calm_starry_bedroom_sky)"/>
+      <g filter="url(#p47exp_calm_starry_bedroom_paper)">
+        <!-- Arched Night Window -->
+        <path d="M128 370 L128 190 A120 120 0 0 1 368 190 L368 370 Z" fill="#1D2038" stroke="#3D322C" stroke-width="6"/>
+        <path d="M262 128 A42 42 0 1 0 304 196 A32 32 0 1 1 262 128 Z" fill="#F8DE8C" stroke="#3D322C" stroke-width="4"/>
+        <circle cx="196" cy="170" r="4.5" fill="#FFF7D6"/>
+        <circle cx="218" cy="242" r="3.5" fill="#FFF7D6"/>
+        <circle cx="316" cy="248" r="4" fill="#FFF7D6"/>
+        <line x1="248" y1="74" x2="248" y2="370" stroke="#3D322C" stroke-width="5"/>
+        <line x1="128" y1="240" x2="368" y2="240" stroke="#3D322C" stroke-width="5"/>
+        <!-- Warm Nightstand Lamp (Right) -->
+        <circle cx="1060" cy="256" r="144" fill="#F8D286" opacity="0.18"/>
+        <path d="M1006 278 L1030 202 L1090 202 L1114 278 Z" fill="#F6D587" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="1048" y="278" width="24" height="104" rx="10" fill="#C99663" stroke="#3D322C" stroke-width="4.5"/>
+        <rect x="978" y="382" width="164" height="170" rx="20" fill="#9E7354" stroke="#3D322C" stroke-width="5.5"/>
+        <!-- Cozy Storybook Bed -->
+        <rect x="336" y="424" width="596" height="162" rx="34" fill="#B58A63" stroke="#3D322C" stroke-width="6"/>
+        <rect x="372" y="394" width="156" height="72" rx="28" fill="#FFF7EB" stroke="#3D322C" stroke-width="5"/>
+        <path d="M472 418 Q686 382 912 424 L912 560 Q686 576 472 560 Z" fill="#8C7EB5" stroke="#3D322C" stroke-width="5.5"/>
+        <circle cx="576" cy="482" r="10" fill="#F6D884" opacity="0.8"/>
+        <circle cx="708" cy="464" r="10" fill="#F6D884" opacity="0.8"/>
+        <circle cx="826" cy="496" r="10" fill="#F6D884" opacity="0.8"/>
+        <!-- Wooden Floor -->
+        <rect x="0" y="576" width="1280" height="144" fill="#634B3D" stroke="#3D322C" stroke-width="5"/>
+      </g>
+    </svg>

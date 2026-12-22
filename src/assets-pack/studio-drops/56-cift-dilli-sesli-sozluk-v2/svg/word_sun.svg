@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Güneş / Sun">
+  <defs>
+    <filter id="exp56_word_sun_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="56" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter></defs>
+  <g filter="url(#exp56_word_sun_paper)">
+    <rect x="18" y="18" width="204" height="204" rx="34" fill="#FFFDF8" stroke="#3D322C" stroke-width="5.5"/>
+    <rect x="30" y="30" width="180" height="180" rx="24" fill="#FFF4D4" stroke="#E2A343" stroke-width="3.5"/>
+    <circle cx="120" cy="120" r="42" fill="#FCE08B" stroke="#3D322C" stroke-width="5.5"/>
+      <path d="M 120 56 V 42 M 120 198 V 184 M 56 120 H 42 M 198 120 H 184 M 75 75 L 65 65 M 165 75 L 175 65 M 75 165 L 65 175 M 165 165 L 175 175" stroke="#3D322C" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="106" cy="116" r="4.8" fill="#3D322C"/><circle cx="134" cy="116" r="4.8" fill="#3D322C"/>
+      <path d="M 108 132 Q 120 142 132 132" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

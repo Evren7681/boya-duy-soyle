@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Sevimli Kâğıt Tilki">
+  <defs>
+    <filter id="p52_origami_friendly_fox_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="52" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter></defs>
+  <g filter="url(#p52_origami_friendly_fox_paper)">
+    <ellipse cx="110" cy="186" rx="68" ry="14" fill="#DFD1BE" opacity="0.7"/>
+    <polygon points="50,52 94,88 56,126" fill="#F0AE87" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+       <polygon points="170,52 126,88 164,126" fill="#F0AE87" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+       <polygon points="56,112 110,74 164,112 110,174" fill="#F0AE87" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+       <polygon points="56,112 110,142 110,174" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+       <polygon points="164,112 110,142 110,174" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+       <circle cx="92" cy="118" r="5" fill="#3D322C"/>
+       <circle cx="128" cy="118" r="5" fill="#3D322C"/>
+       <circle cx="110" cy="166" r="8" fill="#3D322C"/>
+  </g>
+</svg>

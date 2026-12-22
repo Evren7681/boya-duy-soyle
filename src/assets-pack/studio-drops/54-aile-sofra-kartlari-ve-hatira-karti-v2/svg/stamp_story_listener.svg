@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Masal Dostu">
+  <defs>
+    <filter id="p54_stamp_story_listener_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="54" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter></defs>
+  <g filter="url(#p54_stamp_story_listener_paper)">
+    <rect x="22" y="22" width="176" height="176" rx="28" fill="#FFFDF8" stroke="#3D322C" stroke-width="5" stroke-dasharray="10 7"/>
+    <rect x="38" y="38" width="144" height="144" rx="20" fill="#FCEEE6" stroke="#C86D4A" stroke-width="4"/>
+    <path d="M 60 134 Q 110 116 160 134 L 154 84 Q 110 72 66 84 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+      <line x1="110" y1="78" x2="110" y2="124" stroke="#3D322C" stroke-width="4"/>
+  </g>
+</svg>

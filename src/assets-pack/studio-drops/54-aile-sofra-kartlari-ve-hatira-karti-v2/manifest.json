@@ -1,0 +1,85 @@
+{
+  "packageId": "54-aile-sofra-kartlari-ve-hatira-karti-v2",
+  "version": "2.0.0",
+  "artBible": {
+    "ink": "#3D322C",
+    "paper": "#FAF7F2",
+    "style": "Storybook Watercolor Calm Tech"
+  },
+  "title": "Paket 54 — Aile Sofra Kartları & Hatıra Kartpostalı UI Kiti v2",
+  "subtitle": "2 Aile & Kartpostal Sahnesi (16:9) + 4 Akşam Sofrası Sohbet Kartı + 4 Hatıra Damgası",
+  "totalSvgs": 10,
+  "module": "family-dinner-keepsake-v2.js",
+  "assets": [
+    {
+      "id": "scene_evening_dinner_table",
+      "file": "svg/scene_evening_dinner_table.svg",
+      "title": "Sıcak Akşam Sofrası",
+      "category": "scene",
+      "size": "1280x720"
+    },
+    {
+      "id": "scene_keepsake_postcard_studio",
+      "file": "svg/scene_keepsake_postcard_studio.svg",
+      "title": "Hatıra Kartpostalı Stüdyosu",
+      "category": "scene",
+      "size": "1280x720"
+    },
+    {
+      "id": "card_dinner_gratitude",
+      "file": "svg/card_dinner_gratitude.svg",
+      "title": "Şükran & Neşe",
+      "category": "card",
+      "size": "360x260"
+    },
+    {
+      "id": "card_dinner_imagination",
+      "file": "svg/card_dinner_imagination.svg",
+      "title": "Hayal Gücü",
+      "category": "card",
+      "size": "360x260"
+    },
+    {
+      "id": "card_dinner_kindness",
+      "file": "svg/card_dinner_kindness.svg",
+      "title": "İyilik & Empati",
+      "category": "card",
+      "size": "360x260"
+    },
+    {
+      "id": "card_dinner_dream",
+      "file": "svg/card_dinner_dream.svg",
+      "title": "Yarınki Macera",
+      "category": "card",
+      "size": "360x260"
+    },
+    {
+      "id": "stamp_golden_artist",
+      "file": "svg/stamp_golden_artist.svg",
+      "title": "Altın Ressam",
+      "category": "stamp",
+      "size": "220x220"
+    },
+    {
+      "id": "stamp_story_listener",
+      "file": "svg/stamp_story_listener.svg",
+      "title": "Masal Dostu",
+      "category": "stamp",
+      "size": "220x220"
+    },
+    {
+      "id": "stamp_kind_heart",
+      "file": "svg/stamp_kind_heart.svg",
+      "title": "İyilik Kalbi",
+      "category": "stamp",
+      "size": "220x220"
+    },
+    {
+      "id": "stamp_weekly_star",
+      "file": "svg/stamp_weekly_star.svg",
+      "title": "Haftanın Yıldızı",
+      "category": "stamp",
+      "size": "220x220"
+    }
+  ]
+}

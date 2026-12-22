@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="ctrl_age_font_lens">
+      <defs>
+        
+    <filter id="p44exp_ctrl_age_font_lens_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="29" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="noise" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="atop"/>
+    </filter>
+        <radialGradient id="p44exp_ctrl_age_font_lens_bg" cx="50%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="#FFFDF2"/>
+          <stop offset="100%" stop-color="#F6E5B8"/>
+        </radialGradient>
+      </defs>
+      <rect x="16" y="16" width="188" height="188" rx="46" fill="url(#p44exp_ctrl_age_font_lens_bg)" stroke="#3D322C" stroke-width="5.5"/>
+      <g filter="url(#p44exp_ctrl_age_font_lens_paper)">
+        <line x1="138" y1="138" x2="172" y2="172" stroke="#C5905B" stroke-width="18" stroke-linecap="round"/>
+        <line x1="138" y1="138" x2="172" y2="172" stroke="#3D322C" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="98" cy="98" r="52" fill="#FFFDF8" stroke="#3D322C" stroke-width="6"/>
+        <path d="M74 114 L92 74 L110 114 M80 102 L104 102" fill="none" stroke="#C86D4A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="122" cy="108" r="7" fill="#81B29A" stroke="#3D322C" stroke-width="3"/>
+      </g></svg>

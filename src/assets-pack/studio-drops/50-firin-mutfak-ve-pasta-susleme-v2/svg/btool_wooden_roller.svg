@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Ahşap Oklava">
+  <defs>
+    <filter id="p50_btool_wooden_roller_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.038" numOctaves="3" seed="17" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter></defs>
+  <g filter="url(#p50_btool_wooden_roller_paper)">
+    <rect x="18" y="18" width="184" height="184" rx="44" fill="#F8EFE2" stroke="#3D322C" stroke-width="5"/>
+    <g transform="rotate(-32 110 110)">
+         <rect x="52" y="88" width="116" height="44" rx="16" fill="#DDA976" stroke="#3D322C" stroke-width="5"/>
+         <rect x="24" y="100" width="28" height="20" rx="9" fill="#C48957" stroke="#3D322C" stroke-width="4.5"/>
+         <rect x="168" y="100" width="28" height="20" rx="9" fill="#C48957" stroke="#3D322C" stroke-width="4.5"/>
+         <line x1="72" y1="104" x2="146" y2="104" stroke="#FAF2E4" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+       </g>
+  </g>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Kurabiye Süsleme Tezgâhı">
+  <defs>
+    
+    <filter id="p50_scene_cookie_decorating_table_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.038" numOctaves="3" seed="17" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter>
+    <linearGradient id="p50_scene_cookie_decorating_table_wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDF8EE"/>
+      <stop offset="100%" stop-color="#F5E8D3"/>
+    </linearGradient>
+    <linearGradient id="p50_scene_cookie_decorating_table_wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7C6A2"/>
+      <stop offset="100%" stop-color="#D2A77C"/>
+    </linearGradient>
+    <radialGradient id="p50_scene_cookie_decorating_table_sun" cx="0.5" cy="0.4" r="0.55">
+      <stop offset="0%" stop-color="#FFF9E6" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FFF9E6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p50_scene_cookie_decorating_table_paper)">
+    <!-- Warm plaster bakery wall -->
+    <rect width="1280" height="720" fill="url(#p50_scene_cookie_decorating_table_wall)"/>
+    <circle cx="640" cy="240" r="360" fill="url(#p50_scene_cookie_decorating_table_sun)"/>
+    <!-- Soft pastel gingham bunting -->
+    <path d="M 40 72 Q 360 140 640 82 Q 940 145 1240 68" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 140 94 L 185 150 L 222 104 Z" fill="#F2B8B5" stroke="#3D322C" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M 285 112 L 328 168 L 368 114 Z" fill="#F7DC94" stroke="#3D322C" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M 435 110 L 478 164 L 518 104 Z" fill="#C7DFC9" stroke="#3D322C" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M 755 102 L 798 160 L 838 109 Z" fill="#F2B8B5" stroke="#3D322C" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M 905 114 L 948 169 L 988 110 Z" fill="#F7DC94" stroke="#3D322C" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M 1055 96 L 1098 150 L 1138 88 Z" fill="#D5C8EC" stroke="#3D322C" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Left spice & jar shelf -->
+    <rect x="64" y="210" width="270" height="22" rx="10" fill="#CFA47A" stroke="#3D322C" stroke-width="4"/>
+    <rect x="96" y="138" width="58" height="72" rx="14" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.8"/>
+    <rect x="102" y="164" width="46" height="40" rx="8" fill="#F6D58E"/>
+    <rect x="92" y="128" width="66" height="16" rx="7" fill="#D68663" stroke="#3D322C" stroke-width="3.5"/>
+    <rect x="176" y="148" width="54" height="62" rx="14" fill="#FFFDF8" stroke="#3D322C" stroke-width="3.8"/>
+    <rect x="182" y="172" width="42" height="32" rx="7" fill="#F0A8AE"/>
+    <rect x="172" y="138" width="62" height="15" rx="7" fill="#92B698" stroke="#3D322C" stroke-width="3.5"/>
+    <circle cx="282" cy="176" r="32" fill="#E8B98D" stroke="#3D322C" stroke-width="3.8"/>
+    <path d="M 262 174 Q 282 158 302 174" fill="none" stroke="#3D322C" stroke-width="3" stroke-linecap="round"/>
+    <!-- Right sunny cottage window -->
+    <rect x="975" y="145" width="230" height="240" rx="28" fill="#DCEFF8" stroke="#3D322C" stroke-width="5"/>
+    <circle cx="1132" cy="210" r="32" fill="#FCE59C" stroke="#3D322C" stroke-width="3.5"/>
+    <path d="M 975 265 L 1205 265 M 1090 145 L 1090 385" stroke="#3D322C" stroke-width="4.5"/>
+    <rect x="958" y="380" width="264" height="22" rx="10" fill="#CFA47A" stroke="#3D322C" stroke-width="4"/>
+    <!-- Wide wooden decorating counter -->
+    <rect x="0" y="472" width="1280" height="248" fill="url(#p50_scene_cookie_decorating_table_wood)" stroke="#3D322C" stroke-width="5"/>
+    <line x1="0" y1="504" x2="1280" y2="504" stroke="#B78A5E" stroke-width="4" opacity="0.5"/>
+    <!-- Center linen baking mat -->
+    <rect x="290" y="514" width="700" height="174" rx="34" fill="#FAF5EB" stroke="#3D322C" stroke-width="4.5" stroke-dasharray="14 9"/>
+    <!-- Flour dusting & sprinkles accents -->
+    <ellipse cx="385" cy="598" rx="48" ry="22" fill="#FFFDF9" opacity="0.8"/>
+    <ellipse cx="892" cy="610" rx="42" ry="18" fill="#FFFDF9" opacity="0.8"/>
+    <!-- Left bowl of berries -->
+    <path d="M 88 560 Q 150 658 212 560 Z" fill="#F2B8B5" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="128" cy="554" r="16" fill="#D96B72" stroke="#3D322C" stroke-width="3.5"/>
+    <circle cx="156" cy="548" r="17" fill="#E37C82" stroke="#3D322C" stroke-width="3.5"/>
+    <circle cx="182" cy="556" r="15" fill="#C95F68" stroke="#3D322C" stroke-width="3.5"/>
+    <!-- Right whisk & honey pot -->
+    <ellipse cx="1115" cy="596" rx="52" ry="44" fill="#F5CA79" stroke="#3D322C" stroke-width="4.5"/>
+    <rect x="1084" y="544" width="62" height="18" rx="8" fill="#FAF5EB" stroke="#3D322C" stroke-width="4"/>
+    <path d="M 1094 592 Q 1115 612 1136 592" fill="none" stroke="#3D322C" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</svg>

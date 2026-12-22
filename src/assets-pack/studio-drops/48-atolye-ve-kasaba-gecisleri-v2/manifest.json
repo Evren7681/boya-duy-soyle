@@ -1,0 +1,80 @@
+{
+  "code": "48",
+  "title": "Atölyeler Meydanı, Sergi Duvarı & Kutlama Geçişleri UI Seti v2",
+  "artBibleVersion": "2.0",
+  "contourColor": "#3D322C",
+  "module": "workshops-gallery-transitions-kit.js",
+  "assetCount": 10,
+  "assets": [
+    {
+      "id": "door_tailor_atelier",
+      "file": "svg/door_tailor_atelier.svg",
+      "category": "door",
+      "tr": "Masal Terzisi",
+      "en": "Storybook Tailor Workshop"
+    },
+    {
+      "id": "door_magic_garage",
+      "file": "svg/door_magic_garage.svg",
+      "category": "door",
+      "tr": "Sihirli Garaj",
+      "en": "Magic Car Wash & Garage"
+    },
+    {
+      "id": "door_warm_bakery",
+      "file": "svg/door_warm_bakery.svg",
+      "category": "door",
+      "tr": "Sıcak Fırın",
+      "en": "Warm Bakery Kitchen"
+    },
+    {
+      "id": "door_origami_desk",
+      "file": "svg/door_origami_desk.svg",
+      "category": "door",
+      "tr": "Origami Masası",
+      "en": "Paper Origami Table"
+    },
+    {
+      "id": "gallery_wall_banner",
+      "file": "svg/gallery_wall_banner.svg",
+      "category": "gallery",
+      "tr": "Çocuk Sanat Sergisi Duvarı",
+      "en": "Child Art Gallery Wall Banner"
+    },
+    {
+      "id": "gallery_wooden_frame",
+      "file": "svg/gallery_wooden_frame.svg",
+      "category": "gallery",
+      "tr": "Ahşap Sergi Çerçevesi",
+      "en": "Wooden Keepsake Frame"
+    },
+    {
+      "id": "celebrate_new_sticker",
+      "file": "svg/celebrate_new_sticker.svg",
+      "category": "celebration",
+      "tr": "Yeni Çıkartma Kazandın",
+      "en": "New Sticker Earned"
+    },
+    {
+      "id": "celebrate_town_secret",
+      "file": "svg/celebrate_town_secret.svg",
+      "category": "celebration",
+      "tr": "Kasaba Sürprizi Bulundu",
+      "en": "Town Secret Found"
+    },
+    {
+      "id": "celebrate_kindness_leaf",
+      "file": "svg/celebrate_kindness_leaf.svg",
+      "category": "celebration",
+      "tr": "İyilik Yaprağı Açtı",
+      "en": "Kindness Leaf Bloomed"
+    },
+    {
+      "id": "celebrate_music_encore",
+      "file": "svg/celebrate_music_encore.svg",
+      "category": "celebration",
+      "tr": "Orman Alkışı",
+      "en": "Forest Encore"
+    }
+  ]
+}

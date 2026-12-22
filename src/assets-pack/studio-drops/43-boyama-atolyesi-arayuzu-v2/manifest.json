@@ -1,0 +1,80 @@
+{
+  "code": "43",
+  "title": "Canlı Boyama Atölyesi & Fırça Stüdyosu UI Seti v2",
+  "artBibleVersion": "2.0",
+  "contourColor": "#3D322C",
+  "module": "painting-studio-ui-kit.js",
+  "assetCount": 10,
+  "assets": [
+    {
+      "id": "tool_wax_crayon",
+      "file": "svg/tool_wax_crayon.svg",
+      "category": "tool",
+      "tr": "Mum Boya",
+      "en": "Wax Crayon"
+    },
+    {
+      "id": "tool_watercolor_brush",
+      "file": "svg/tool_watercolor_brush.svg",
+      "category": "tool",
+      "tr": "Sulu Boya",
+      "en": "Watercolor Brush"
+    },
+    {
+      "id": "tool_magic_sparkle_wand",
+      "file": "svg/tool_magic_sparkle_wand.svg",
+      "category": "tool",
+      "tr": "Simli Kalem",
+      "en": "Sparkle Pen"
+    },
+    {
+      "id": "tool_rainbow_stamp",
+      "file": "svg/tool_rainbow_stamp.svg",
+      "category": "tool",
+      "tr": "Gökkuşağı",
+      "en": "Rainbow Stamp"
+    },
+    {
+      "id": "easel_sunny_atelier",
+      "file": "svg/easel_sunny_atelier.svg",
+      "category": "easel",
+      "tr": "Güneşli Boyama Şövalesi",
+      "en": "Sunny Painting Atelier"
+    },
+    {
+      "id": "easel_evening_glow",
+      "file": "svg/easel_evening_glow.svg",
+      "category": "easel",
+      "tr": "Akşam Fenerli Çizim Masası",
+      "en": "Evening Lantern Drawing Desk"
+    },
+    {
+      "id": "action_undo_feather",
+      "file": "svg/action_undo_feather.svg",
+      "category": "action",
+      "tr": "Geri Al",
+      "en": "Undo Feather"
+    },
+    {
+      "id": "action_magic_wand_fill",
+      "file": "svg/action_magic_wand_fill.svg",
+      "category": "action",
+      "tr": "Sürpriz Renk",
+      "en": "Surprise Color Die"
+    },
+    {
+      "id": "action_gallery_frame",
+      "file": "svg/action_gallery_frame.svg",
+      "category": "action",
+      "tr": "Sergiye As",
+      "en": "Save to Gallery"
+    },
+    {
+      "id": "action_clear_cloud",
+      "file": "svg/action_clear_cloud.svg",
+      "category": "action",
+      "tr": "Temiz Sayfa",
+      "en": "Clear Cloud"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "packageId": "53-duygu-pusulasi-ve-iyilik-agaci-v2",
+  "version": "2.0.0",
+  "artBible": {
+    "ink": "#3D322C",
+    "paper": "#FAF7F2",
+    "style": "Storybook Watercolor Calm Tech"
+  },
+  "title": "Paket 53 — Duygu Pusulası & Büyüyen İyilik Ağacı UI Kiti v2",
+  "subtitle": "2 Bahçe & Gökkuşağı Sahnesi (16:9) + 4 Duygu Madalyonu + 4 Canlı İyilik Çiçeği",
+  "totalSvgs": 10,
+  "module": "kindness-tree-mood-v2.js",
+  "assets": [
+    {
+      "id": "scene_growing_kindness_tree",
+      "file": "svg/scene_growing_kindness_tree.svg",
+      "title": "Büyüyen İyilik Ağacı",
+      "category": "scene",
+      "size": "1280x720"
+    },
+    {
+      "id": "scene_calm_rainbow_bridge",
+      "file": "svg/scene_calm_rainbow_bridge.svg",
+      "title": "Sakin Gökkuşağı Köprüsü",
+      "category": "scene",
+      "size": "1280x720"
+    },
+    {
+      "id": "mood_sunny_happy",
+      "file": "svg/mood_sunny_happy.svg",
+      "title": "Neşeli",
+      "category": "mood",
+      "size": "220x220"
+    },
+    {
+      "id": "mood_curious_butterfly",
+      "file": "svg/mood_curious_butterfly.svg",
+      "title": "Meraklı",
+      "category": "mood",
+      "size": "220x220"
+    },
+    {
+      "id": "mood_calm_cloud",
+      "file": "svg/mood_calm_cloud.svg",
+      "title": "Ritimli",
+      "category": "mood",
+      "size": "220x220"
+    },
+    {
+      "id": "mood_shy_raindrop",
+      "file": "svg/mood_shy_raindrop.svg",
+      "title": "Sakin",
+      "category": "mood",
+      "size": "220x220"
+    },
+    {
+      "id": "bloom_sharing_flower",
+      "file": "svg/bloom_sharing_flower.svg",
+      "title": "Paylaşma Çiçeği",
+      "category": "bloom",
+      "size": "220x220"
+    },
+    {
+      "id": "bloom_helping_leaf",
+      "file": "svg/bloom_helping_leaf.svg",
+      "title": "Yardım Yaprağı",
+      "category": "bloom",
+      "size": "220x220"
+    },
+    {
+      "id": "bloom_thankyou_apple",
+      "file": "svg/bloom_thankyou_apple.svg",
+      "title": "Teşekkür Elması",
+      "category": "bloom",
+      "size": "220x220"
+    },
+    {
+      "id": "bloom_warm_hug_lantern",
+      "file": "svg/bloom_warm_hug_lantern.svg",
+      "title": "Sarılma Feneri",
+      "category": "bloom",
+      "size": "220x220"
+    }
+  ]
+}

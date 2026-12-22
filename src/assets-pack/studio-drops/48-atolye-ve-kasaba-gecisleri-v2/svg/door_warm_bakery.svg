@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" role="img" aria-label="door_warm_bakery">
+      <defs>
+        
+    <filter id="p48exp_door_warm_bakery_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="48" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="noise" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="atop"/>
+    </filter>
+        <linearGradient id="p48exp_door_warm_bakery_bg" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#FFFBF2"/>
+          <stop offset="100%" stop-color="#F6E3CA"/>
+        </linearGradient>
+      </defs>
+      <rect x="12" y="12" width="396" height="276" rx="34" fill="url(#p48exp_door_warm_bakery_bg)" stroke="#3D322C" stroke-width="5.5"/>
+      <g filter="url(#p48exp_door_warm_bakery_paper)">
+        <!-- Striped Awning -->
+        <path d="M84 114 Q115 138 146 114 Q177 138 208 114 Q239 138 270 114 Q301 138 336 114 L326 68 L94 68 Z" fill="#E07A5F" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="108" y="122" width="204" height="136" rx="18" fill="#FFFDF8" stroke="#3D322C" stroke-width="5"/>
+        <!-- Smiling Cupcake / Cookie -->
+        <path d="M164 202 L256 202 L244 246 L176 246 Z" fill="#E6B884" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M156 202 C156 164 190 144 210 148 C230 144 264 164 264 202 Z" fill="#EA9AB2" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+        <circle cx="210" cy="142" r="12" fill="#E07A5F" stroke="#3D322C" stroke-width="3.5"/>
+        <circle cx="196" cy="184" r="3.5" fill="#3D322C"/>
+        <circle cx="224" cy="184" r="3.5" fill="#3D322C"/>
+        <path d="M204 192 Q210 198 216 192" fill="none" stroke="#3D322C" stroke-width="3" stroke-linecap="round"/>
+      </g></svg>

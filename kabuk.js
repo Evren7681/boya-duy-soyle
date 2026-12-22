@@ -177,7 +177,10 @@ document.addEventListener('click',e=>{const t=e.target;
 const USTA=[
   {id:'race',ic:'🏎️',t:'Yarış Ustası',steps:[{ev:'wash',ic:'🧽',tr:'Garajda bir araba yıka',go:'garage'},{ev:'track',ic:'🏁',tr:'Pistte yarışı bitir',go:'garage'},{ev:'story',ic:'📖',tr:'Bir masal dinle',go:'tales'}]},
   {id:'fashion',ic:'👗',t:'Moda Ustası',steps:[{ev:'art:tailor',ic:'🧵',tr:'Terzide bir kıyafet tasarla',go:'tailor'},{ev:'art',ic:'🖍️',tr:'Bir resim boya',go:'home'},{ev:'terra',ic:'🌿',tr:'Teraryumu ziyaret et',go:'terra'}]},
-  {id:'painter',ic:'🎨',t:'Ressam Ustası',steps:[{ev:'art',ic:'🖍️',tr:'Bir resim boya',go:'home'},{ev:'terra',ic:'🌿',tr:'Resmini teraryumda gör',go:'terra'},{ev:'story',ic:'📖',tr:'Bir masal dinle',go:'tales'}]}];
+  {id:'painter',ic:'🎨',t:'Ressam Ustası',steps:[{ev:'art',ic:'🖍️',tr:'Bir resim boya',go:'home'},{ev:'terra',ic:'🌿',tr:'Resmini teraryumda gör',go:'terra'},{ev:'story',ic:'📖',tr:'Bir masal dinle',go:'tales'}]},
+  // Sprint 12: iki yeni ustalık (olaylar: song / actsong app.js şarkı çalınca, world:band dunyalar.js, art:story Masalını Yap kaydı, album Sanat Duvarı açılınca)
+  {id:'music',ic:'🎵',t:'Müzik Ustası',steps:[{ev:'song',ic:'🎵',tr:'Bir şarkı söyle',go:'listen'},{ev:'actsong',ic:'🦘',tr:'Hareketli bir şarkıda dans et',go:'listen'},{ev:'world:band',ic:'🥁',tr:'Orman Müzik Grubunda çal',go:'games'}]},
+  {id:'teller',ic:'📚',t:'Masal Ustası',steps:[{ev:'story',ic:'📖',tr:'Bir masal dinle',go:'tales'},{ev:'art:story',ic:'✍️',tr:'Kendi masalını yap',go:'atelier'},{ev:'album',ic:'🖼️',tr:'Masalını Sanat Duvarında gör',go:'album'}]}];
 const ustaOn=()=>{const p=P();return !!(p&&!A.young())};
 function ustaCur(){const p=P();if(!p)return null;const done=p.ustaDone||[];if(!p.usta||done.includes(p.usta.id)){const nx=USTA.find(u=>!done.includes(u.id))||USTA[(done.length)%USTA.length];p.usta={id:nx.id,i:0,d:dk()}}
   return {q:USTA.find(u=>u.id===p.usta.id),i:p.usta.i}}
@@ -186,7 +189,11 @@ function ustaEv(n){if(!ustaOn())return;const c=ustaCur();if(!c||!c.q)return;cons
   if(p.usta.i>=c.q.steps.length){p.ustaDone=(p.ustaDone||[]).concat(c.q.id).slice(-30);p.ustaStamp=(p.ustaStamp||[]).concat({id:c.q.id,d:dk()}).slice(-30);A.save();try{A.stkGet('golden_star')}catch(e){}
     setTimeout(()=>sayG(L('You are a master now!','Artık bir ustasın!')),900)}
   else{A.save();setTimeout(()=>sayG(L('Great! Next step!','Harika! Sıradaki adım!')),900)}}
-A.hooks.ev.push(ustaEv);A.hooks.show.push(id=>{if(id==='terra')ustaEv('terra')});
+A.hooks.ev.push(ustaEv);A.hooks.show.push(id=>{if(id==='terra')ustaEv('terra');if(id==='album')ustaEv('album')});
+// ebeveyn paneli "Bu hafta öne çıkanlar": son 7 günde tamamlanan ustalıklar
+A.hooks.show.push(id=>{if(id!=='parent')return;setTimeout(()=>{const h=document.querySelector('#parent .hl-m');const p=P();if(!h||!p||h.querySelector('.hl-usta'))return;
+  const lim=new Set([0,1,2,3,4,5,6].map(dOff)),L2=(p.ustaStamp||[]).filter(x=>lim.has(x.d)).map(x=>(USTA.find(u=>u.id===x.id)||{}).t).filter(Boolean);
+  if(L2.length)h.insertAdjacentHTML('beforeend',`<p class="hl-usta small"><b>Bu hafta tamamlanan görevler:</b> ${L2.map(esc).join(', ')}</p>`)},120)});
 function ustaRender(){let el=$('hubUsta');if(!ustaOn()){if(el)el.remove();return}if(!el){$('hubDaily').insertAdjacentHTML('afterend','<div id="hubUsta" class="hub-usta"></div>');el=$('hubUsta')}
   const c=ustaCur(),q=c.q,st=q.steps[c.i]||q.steps[q.steps.length-1];
   el.innerHTML=`<button class="usta-c" data-usta="${esc(st.go)}" aria-label="Usta görevi: ${esc(q.t)}. Sıradaki: ${esc(st.tr)}"><span class="usta-ic" aria-hidden="true">${q.ic}</span><span class="usta-t"><small>Usta görevi · ${esc(q.t)}</small><b>${esc(st.tr)}</b></span><span class="usta-st" aria-hidden="true">${q.steps.map((x,i)=>`<i class="${i<c.i?'ok':i===c.i?'now':''}">${i<c.i?'✓':x.ic}</i>`).join('')}</span></button>`}

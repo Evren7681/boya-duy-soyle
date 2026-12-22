@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Yaz Mevsimi Katmanı">
+  <defs>
+    
+    <filter id="exp55_season_summer_sunbeams_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="55" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter>
+    <radialGradient id="exp55_season_summer_sunbeams_sun" cx="15%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="#FCE694" stop-opacity="0.58"/>
+      <stop offset="60%" stop-color="#FCE694" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FCE694" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#exp55_season_summer_sunbeams_paper)">
+    <rect width="1280" height="720" fill="url(#exp55_season_summer_sunbeams_sun)"/>
+    <circle cx="154" cy="112" r="56" fill="#FCE08B" stroke="#3D322C" stroke-width="4.5"/>
+    <path d="M 154 34 V 16 M 234 112 H 254 M 74 112 H 54 M 212 56 L 228 40 M 96 56 L 80 40 M 212 168 L 228 184" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M 410 132 Q 428 112 446 132 Q 464 112 482 132" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 880 156 Q 896 138 912 156 Q 928 138 944 156" fill="none" stroke="#3D322C" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="340" cy="240" r="8" fill="#FFF7D6" opacity="0.8"/>
+    <circle cx="960" cy="260" r="10" fill="#FFF7D6" opacity="0.75"/>
+    <circle cx="660" cy="160" r="7" fill="#FFF7D6" opacity="0.8"/>
+  </g>
+</svg>

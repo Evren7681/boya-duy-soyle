@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="item_explorer_hat">
+      <defs>
+        
+    <filter id="p49_item_explorer_hat_item_explorer_hat_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="49" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="noise" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="atop"/>
+    </filter>
+        <radialGradient id="p49_item_explorer_hat_item_explorer_hat_bg" cx="50%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="#F5FBF6"/>
+          <stop offset="100%" stop-color="#D7EBDD"/>
+        </radialGradient>
+      </defs>
+      <rect x="14" y="14" width="192" height="192" rx="42" fill="url(#p49_item_explorer_hat_item_explorer_hat_bg)" stroke="#3D322C" stroke-width="5"/>
+      <g filter="url(#p49_item_explorer_hat_item_explorer_hat_paper)">
+        <ellipse cx="110" cy="136" rx="74" ry="22" fill="#81B29A" stroke="#3D322C" stroke-width="5"/>
+        <path d="M64 132 C64 76 156 76 156 132 Z" fill="#92BE9F" stroke="#3D322C" stroke-width="5"/>
+        <path d="M64 122 Q110 134 156 122" fill="none" stroke="#F2CC6B" stroke-width="10" stroke-linecap="round"/>
+      </g></svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Nane Yaprak">
+  <defs>
+    <filter id="p52_paper_mint_leaves_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="52" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter></defs>
+  <g filter="url(#p52_paper_mint_leaves_paper)">
+    <path d="M 32 32 L 146 32 L 188 74 L 188 188 L 32 188 Z" fill="#CDE6D3" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 68 88 Q 86 64 102 88 Q 84 102 68 88 Z" fill="#6F9F7D" opacity="0.7"/>
+      <path d="M 118 134 Q 138 112 154 134 Q 136 148 118 134 Z" fill="#6F9F7D" opacity="0.7"/>
+      <path d="M 74 146 Q 92 126 106 146 Q 90 158 74 146 Z" fill="#6F9F7D" opacity="0.5"/>
+    <!-- Folded paper corner -->
+    <polygon points="146,32 146,74 188,74" fill="#FFFDF8" stroke="#3D322C" stroke-width="4.5" stroke-linejoin="round"/>
+  </g>
+</svg>

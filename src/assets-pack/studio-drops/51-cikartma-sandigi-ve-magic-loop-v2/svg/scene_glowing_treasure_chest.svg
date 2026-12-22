@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Işıltılı Hazine Sandığı">
+  <defs>
+    
+    <filter id="p51_scene_glowing_treasure_chest_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="29" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise"/>
+      <feComposite in="SourceGraphic" in2="softNoise" operator="over"/>
+    </filter>
+    <linearGradient id="p51_scene_glowing_treasure_chest_bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDF7EB"/>
+      <stop offset="100%" stop-color="#F2E2CC"/>
+    </linearGradient>
+    <radialGradient id="p51_scene_glowing_treasure_chest_glow" cx="0.5" cy="0.52" r="0.45">
+      <stop offset="0%" stop-color="#FFF4B8" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#F6CE82" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F6CE82" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#p51_scene_glowing_treasure_chest_paper)">
+    <rect width="1280" height="720" fill="url(#p51_scene_glowing_treasure_chest_bg)"/>
+    <circle cx="640" cy="360" r="340" fill="url(#p51_scene_glowing_treasure_chest_glow)"/>
+    <!-- Gentle hill floor -->
+    <path d="M 0 540 Q 640 480 1280 540 L 1280 720 L 0 720 Z" fill="#E3CEB4" stroke="#3D322C" stroke-width="5"/>
+    <!-- Open chest lid -->
+    <path d="M 412 315 Q 640 182 868 315 L 850 385 L 430 385 Z" fill="#C88755" stroke="#3D322C" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M 455 348 Q 640 245 825 348" fill="none" stroke="#F0C26B" stroke-width="10" stroke-linecap="round"/>
+    <!-- Chest base -->
+    <rect x="424" y="382" width="432" height="196" rx="24" fill="#B97646" stroke="#3D322C" stroke-width="5.5"/>
+    <rect x="424" y="420" width="432" height="24" fill="#F0C26B" stroke="#3D322C" stroke-width="4"/>
+    <!-- Brass lock plate -->
+    <rect x="606" y="396" width="68" height="72" rx="16" fill="#F5CF7E" stroke="#3D322C" stroke-width="4.5"/>
+    <circle cx="640" cy="426" r="10" fill="#3D322C"/>
+    <path d="M 636 434 L 644 434 L 646 452 L 634 452 Z" fill="#3D322C"/>
+    <!-- Floating warm stars rising from chest -->
+    <path d="M 640 144 L 652 174 L 684 176 L 658 196 L 666 226 L 640 208 L 614 226 L 622 196 L 596 176 L 628 174 Z" fill="#FCE08B" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 516 208 L 524 226 L 544 228 L 528 240 L 533 258 L 516 247 L 499 258 L 504 240 L 488 228 L 508 226 Z" fill="#F2B8B5" stroke="#3D322C" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M 764 198 L 772 216 L 792 218 L 776 230 L 781 248 L 764 237 L 747 248 L 752 230 L 736 218 L 756 216 Z" fill="#B9DFC4" stroke="#3D322C" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="566" cy="296" r="10" fill="#FFF7D4"/>
+    <circle cx="716" cy="288" r="12" fill="#FFF7D4"/>
+    <circle cx="640" cy="272" r="9" fill="#FFF7D4"/>
+  </g>
+</svg>

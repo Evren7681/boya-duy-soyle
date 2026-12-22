@@ -7,12 +7,33 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-22.80` (Sprint 11: app.js dış bloğu kaldırıldı, oyun dünyaları `dunyalar.js`'te gecikmeli); 2026-12-22'de yayınlandı, 49 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.80` (101 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-22.81` (Sprint 12 + Stüdyo paketleri 43–57) |
+| **`main` üzerinde** | `.81` (107 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.81` Sprint 12 "Meydan okuma ve bağ" + Stüdyo paketleri 43–57**
+   - **Paketler 43–57 (zip'ten):** 15 v2 ekran kiti `src/assets-pack/studio-drops/43…57`'ye alındı (zip'teki 01–42 ve paket-2/3 bizdekinden eski; dokunulmadı;
+     `android-bridge/` alınmadı). Bu paketlerde `INTEGRATION_CONTRACT.md` yok, `manifest.json` → `module` var: `tools/kod-paket-cevir.mjs` bunu tanıyor, aynı metin
+     denetiminden geçiriyor. Denetimden geçmeyen iki parça dönüştürmede çıkarılıyor (`CIKAR`): 46 `playMelodySequence` (zamanlayıcı), 56 `speakBilingualText` /
+     `stopStorySpeech` (tarayıcı konuşmasına doğrudan erişim; uygulama kendi `say()`'ini kullanır). Çıktı `studio-paketler-3.js` (244 KB): açılışta değil,
+     ~2 sn sonra boşta yükleniyor (`app.js pk3()`, `'bds-pk3'` olayı); kit yoksa ekranlar bugünkü haliyle.
+   - **Bağlantılar (`kitler.js`):** 43 Boya ekranında şövale + "Geri al" tüyü · 44 dinleme hikâyesinde sesli oku küresi + sayfa kıvrımı · 45 beceri haritası madalyonları +
+     büyüme şeridi · 46 Dinle'de konser sahnesi + ninni kutusu · 47 Nefes balonu ay balonu, Umi'yi Uyut adım çizimleri · 48 Atölye'de Terzi/Garaj kapıları, Sanat Duvarı çerçevesi ·
+     49 Terzi/Garaj kelime rafı · 50 Fırın dünyasında kelime rafı · 51 Hazinem'de parlayan sandık · 52 El Sanatları'nda origami kelimeleri · 53 Hazinem'de yaprak/meyve/çiçek çizimleri ·
+     54 ebeveyn Sofra Kartı'na günün sohbet kartı (soru + ipucu) · 55 kasaba haritasında mevsim katmanı · 56 Konuş ekranında sesli sözlük (kelime + örnek cümle) · 57 teraryumda 4 büyük bakım düğmesi.
+   - **Kelime Sandığı:** Terzi ve Boyama üst çubuğunda günde bir sandık; "Find the …!" (3–4 yaş 2, 5–7 yaş 3 resim); yanlışta yalnız adı; doğruda yıldız. (`meydan.js`)
+   - **Yeni ustalıklar:** Müzik Ustası (şarkı → hareketli şarkı → Orman Müzik Grubu), Masal Ustası (masal → Masalını Yap → Sanat Duvarı); ebeveyn "Bu hafta öne çıkanlar"da tamamlanan görevler.
+   - **İz kapıları:** Sanat Duvarı'nda resmi açınca 🏁 / 🌿 / 📖 büyük düğmeler; teraryumda eser 4 sn parlar.
+   - **Gölge Tiyatrosu (öneri A, Atölye):** eser gölge olur; fener yaklaş/uzaklaş → büyür/küçülür; near/far/big/small deftere.
+   - **Hikâye Zarı (öneri B, Dinle):** kahraman + yer + nesne zarı; rehber üç kelimeyi söyler; aileye "telefonu bırakın, birlikte anlatın" ipucu.
+   - **Tam takımda yakalanan ve düzeltilenler:** kit dosyası yüklenince açık ekranın yeniden çizilmesi oyun ortasındaki turu sıfırlıyordu (`oyunlar` testi) → artık yeniden çizim yok,
+     yalnız süs eklenir; Boya şövalesi 3–4 yaşta resimleri aşağı itiyordu → yalnız 5–7 yaşta ve kısa; boyama "Geri al" simgesi tuval yerleşimini bozuyordu → kaldırıldı;
+     uyku ritüelinde stüdyo resmi (drop-02) varsa o kalıyor, kit çizimi yalnız resim yoksa; kelime rafları yana kayan şerit olarak `smoke` listesinde; Kelime Sandığı yalnız tek kelimelik temel sözcükler.
+   - **Yapılmayan (dürüst not):** Meslekler kodunu gecikmeli yükleme: yalnız ~8 KB (gzip) ve çok yere bağlı; kazanç %1'in altında olduğu için bırakıldı.
+     Açılıştaki asıl büyük parça `studio-paketler.js` (441 KB, paket 01–15 + 40–42 verisi); sıradaki öneri o.
+   - Yeni testler: `paketler-43-57`, `kelime-sandigi`, `usta-yeni`, `iz-kapi`, `golge-tiyatro`, `hikaye-zari` → 107 test.
 1. **`.80` Sprint 11: "Kodu böl" (çocuk için görünür değişiklik yok)**
    - **app.js'in dış `{ … }` bloğu kaldırıldı:** üst düzey adlar artık diğer betiklerle paylaşılıyor; yeni ekran dosyaları köprü yazmadan app.js'in
      işlevlerini (show, GDEF, RENDER, say, guide…) doğrudan kullanabilir. Testlerin `}` değiştirme kalıbı bozulmasın diye app.js'in sonunda boş bir uç blok
@@ -52,22 +73,6 @@
    - **Kod bölme denemesi yapılmadı (dürüst not):** dünya oyunları kodu ~93 KB ama app.js içinden 200'den fazla işleve dokunuyor; köprüyle taşımak
      bu turda güvenli değildi. Gerçek yol hâlâ dış bloğun kaldırılması (aşağıdaki öneri 1).
    - Yeni testler: `masallar-sade` (Hazinem sayaç kontrolü dahil), `deneme-haftasi` (dış istek yok), `umi-ruya`, `aile-telsizi` (sahte mikrofon) → 97 test.
-1. **`.77` Sprint 8: "Toparla ve hafiflet"**
-   - **Hazinem:** Sanat Duvarı'nın "Çıkartmalarım" sekmesi artık "💎 Hazinem": yıldızlar, iyilik yaprakları/meyveleri/sakinlik çiçekleri/kuşlar, açılan sandıklar,
-     saklambaçta bulunanlar ve usta damgaları tek yerde, çıkartma panosu hemen altında. 3–4 yaşta rakam yok (simge tekrarı), "kaç kaldı" sayacı yok.
-   - **Ebeveyn ayarları katlanır:** bölüm başlığına dokununca açılır; Çocuk ve Ekran süresi açık başlar; bölüm kısayolu (sgNav) bölümü açar.
-     Testler için `tests/anasayfa.cjs` kapalı bölümdeki öğeye dokunmadan önce başlığı açar (ebeveynin yapacağı gibi).
-   - **Aile Masal Sesi (öneri A):** Kayıt Stüdyosu'nda "📖 Masal oku": masal seç → sayfa sayfa kaydet; masal açılınca o sayfalar aile sesiyle okunur
-     (klasik masallar sayfa metnini `sayTr` ile okuyor, kayıt aynı anahtarla eşleşiyor).
-   - **İkizlerin Haftalık Mektubu (öneri B):** pazar (mektup okunmadıysa pazartesi) ana ekranda, geçen hafta etkinlik varsa: kaç gün oynadı, kaç resim,
-     saklambaç, usta damgası ve haftanın 4 kelimesi (dokununca İngilizcesi); sesli; haftada bir kez; ebeveyn panelinde de var. 3–4 yaşta rakamsız.
-   - **Mağaza öncesi:** `docs/MAGAZA-HAZIRLIK.md` (Google Play Veri güvenliği + Aileler, App Store Kids yanıt taslağı); `tests/magaza-hazir.cjs`
-     (dış kaynak / analitik / reklam izi yok, bulut kapalı, gizlilik metni mikrofon + cihazı anlatıyor, çocuk ekranında dış bağlantı yok).
-     Gizlilik metninde **8 yer tutucu** duruyor (ad/unvan, adres, e-posta, e-posta hizmeti, tarih, süre, KVKK adresi): kullanıcı verecek; `MAGAZA=1` ile test hata verir.
-   - **İlk açılış hafifletme yapılamadı:** değişken adı kısaltma yalnız %4 kazandırdı ve dağıtım testinin iç işlevlere erişimini bozduğu için geri alındı;
-     Meslek paketlerini (13, 15) gecikmeli yüklemek Masallar rafı ve oyun listesinin açılış kaydına bağlı. Dosyaların çoğu SVG çizim ve metin; gerçek kazanç
-     ancak app.js'in bölünmesi ve paket verilerinin ekran ekran ayrılmasıyla gelir (sıradaki önerilerde). Sıkıştırılmış ilk indirme ≈ 640 KB.
-   - Yeni testler: `hazinem-ayar`, `aile-masal-sesi`, `haftalik-mektup`, `magaza-hazir` (93 test).
 ## Testler (`.67`)
 
 - **Saate bağlı testler:** akşam 19:30'dan sonra (sakin saat) `duyulan`, `bobo-paket01`, `kasaba-paket` gece görünümünü gördüğü için düşer
@@ -90,6 +95,8 @@
 
 ## Görsel paketleri (`src/assets-pack/studio-drops/`)
 
+- **43–57 (v2 ekran kitleri, .81):** `studio-paketler-3.js` + `kitler.js`; 44–57 için Android Studio'dan yeni paket gelirse aynı `manifest.json` → `module` biçimi yeterli.
+
 `npm run studio:durum` ile güncel liste. Özet: `drop-01` bağlı (garaj itfaiye SVG'si + kayıp gökkuşağı masalı), `drop-02` bekliyor
 (10 Bobo pozu, 6 masal sahnesi; `SARTNAME.md`), terzi aksesuarları yedek çizimle. Yeni paket: `SOZLESME-SABLONU.md` → `INTEGRATION_CONTRACT.md`.
 Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-paketler-2.js` (16–39, gecikmeli) (`npm run paketler`); uygulama ikonu `npm run ikon`.
@@ -100,6 +107,7 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
+- **Yeni (.81 sonrası):** (1) `studio-paketler.js`'i (441 KB, açılışta) ekran ekran bölmek: 13–15 meslek verisi ve 09–12 görselleri gecikmeli; (2) kitlerin ses tınılarını (playXCue) ilgili dokunuşlara bağlamak; (3) deneme ailelerinden gelen özetlere göre düzeltme.
 - **Yeni (.80 sonrası):** (1) **Bölmeye devam:** Meslekler (Paket 13–15) ve etkileşimli masal oynatıcısı aynı desenle ayrı, gecikmeli dosyalara; (2) testlerdeki `__t` enjeksiyonunu tek yardımcıya toplamak.
 - **Önceki (.79 sonrası):**   (2) Deneme ailelerinden gelen özetlere göre düzeltme sprinti. (3) En sonda: mağaza, seslendirme, gizlilik yer tutucuları.
 - **Yeni (.78 sonrası):** (1) **Gerçek deneme:** 3–5 aileye `docs/DENEME-AILELERI.md` + bağlantı; 7 gün sonra gelen özetlere göre sprint.

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="step_brush_sparkle">
+      <defs>
+        
+    <filter id="p47exp_step_brush_sparkle_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" seed="47" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="noise" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="atop"/>
+    </filter>
+        <radialGradient id="p47exp_step_brush_sparkle_bg" cx="50%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="#F3FAFD"/>
+          <stop offset="100%" stop-color="#D4EBF4"/>
+        </radialGradient>
+      </defs>
+      <circle cx="110" cy="110" r="94" fill="url(#p47exp_step_brush_sparkle_bg)" stroke="#3D322C" stroke-width="5.5"/>
+      <g filter="url(#p47exp_step_brush_sparkle_paper)" transform="translate(110 112) rotate(-28)">
+        <rect x="-70" y="-8" width="136" height="18" rx="9" fill="#81B29A" stroke="#3D322C" stroke-width="4.5"/>
+        <rect x="24" y="-30" width="42" height="22" rx="7" fill="#FFFDF8" stroke="#3D322C" stroke-width="4"/>
+        <path d="M22 -30 C30 -44 52 -46 62 -32 Z" fill="#73AECF" stroke="#3D322C" stroke-width="3.5"/>
+      </g>
+      <circle cx="66" cy="70" r="7" fill="#F8DE8C" stroke="#3D322C" stroke-width="2.5"/></svg>

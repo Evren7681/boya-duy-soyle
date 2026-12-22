@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="skill_creativity_color">
+      <defs>
+        
+    <filter id="p45exp_skill_creativity_color_paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="41" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.19  0 0 0 0 0.17  0 0 0 0.045 0" in="noise" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="atop"/>
+    </filter>
+        <radialGradient id="p45exp_skill_creativity_color_bg" cx="50%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="#FFF9F5"/>
+          <stop offset="100%" stop-color="#F6DFD5"/>
+        </radialGradient>
+      </defs>
+      <circle cx="120" cy="120" r="102" fill="url(#p45exp_skill_creativity_color_bg)" stroke="#3D322C" stroke-width="5.5"/>
+      <g filter="url(#p45exp_skill_creativity_color_paper)">
+        <path d="M122 54 C166 54 190 88 182 126 C176 154 156 144 146 156 C136 168 150 184 122 184 C78 184 54 152 58 112 C62 74 88 54 122 54 Z" fill="#E6C39A" stroke="#3D322C" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="94" cy="94" r="13" fill="#E07A5F" stroke="#3D322C" stroke-width="3.5"/>
+        <circle cx="132" cy="84" r="13" fill="#F2CC6B" stroke="#3D322C" stroke-width="3.5"/>
+        <circle cx="158" cy="112" r="13" fill="#81B29A" stroke="#3D322C" stroke-width="3.5"/>
+        <circle cx="92" cy="134" r="13" fill="#73AECF" stroke="#3D322C" stroke-width="3.5"/>
+        <circle cx="126" cy="154" r="11" fill="#FFF9F5" stroke="#3D322C" stroke-width="4"/>
+      </g></svg>
