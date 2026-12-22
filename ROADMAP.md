@@ -58,6 +58,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - `.84`: Keşif Odaları'nda 4 mini oyun (İtfaiye, Çömlekçi, Çiçekçi, Arı Kovanı); Stüdyo 88–96 ile 24 oda.
 - `.85`: Keşif Odaları 4 köşede (27 oda); 3 yeni oyun (Çiftçi Pazarı sayma, Müzik Kutusu ezgi, Guguklu Saat); Stüdyo 97–100.
 - `.86`: 3 yeni oyun (Kâğıt Gemi notaları, Kurabiye ikramı, Kar Küresi); Stüdyo 101–109 ile 36 oda.
+- Sprint 0 (yeni plan): `content/catalog.json` (582 etkinlik, MEB alanı + yaş + kelime etiketli), yaşa göre çekirdek kelime listesi (`words.json` / `words.csv`).
 - `.76`: Duygular ekranında tek seçici (Duygu Pusulası) + "Şimdi nasılsın?" döngüsü pusulada.
 - `.75`: Sprint 7 sadeleştirme: tek ev düğmesi, 3–4 yaş temizliği (taşma, kilit, ebeveyn düğmeleri, yazı), Oyunlar tek sıra raflar, resimli çıkartma rozeti, Kayıt Stüdyosu (aile sesi + zip + ffmpeg içe aktarma), Aile Deneme Kartı.
 - `.74`: Sprint 6: uyarlanır zorluk (Kuaför/Garaj/Pist), Usta Görevleri (5–7), Fener Avı (next to/on/in front of), Aile Kartpostalı, balon ipucu hatası kökten, teraryum.js.

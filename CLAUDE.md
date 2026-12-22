@@ -47,7 +47,7 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 | Komut | Ne | Süre |
 |---|---|---|
 | `npm run test:hizli` | 7 hızlı test, sık kullanım | ~1 dk |
-| `npm run test:paralel` | tam takım (110 test), 4 iş | ~10 dk |
+| `npm run test:paralel` | tam takım (111 test), 4 iş | ~10 dk |
 | `npm test` | tam takım, sıralı | ~13 dk |
 | `node tests/birim.cjs` | saf modüller, tarayıcısız | ~1 sn |
 | `npm run -s build && npm run -s test:dist && npm run -s test:server` | dağıtım paketi + hesap sunucusu | |
@@ -152,6 +152,7 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
   43+ paketler sözleşme yerine `manifest.json` → `module` (ya da `moduleFile`) ile gelir; 58+ kitler kendini window'a yazmaz, dönüştürücü dışa açılan adları `window.BDS_PACKNN`'de toplar ve `studio-paketler-4.js`'e yazar (Oyunlar/ebeveyn paneli açılınca); denetimden geçmeyen işlevler `CIKAR` listesiyle açıkça çıkarılır. Paket Web Audio'su uygulamanın ses bağlamına yönlendirilir.
   "Studio paket XX hazır, bağla" denince: önce paketin `INTEGRATION_CONTRACT.md` (yoksa `SARTNAME.md`) ve `manifest.json`/`drop.json`'unu oku,
   `.js` çalıştırma, `npm run studio:onizle` ile kontrol et, test ekle.
+- `content/`: `node tools/katalog-cikar.mjs` üretir (etkinlik kataloğu, kelime listesi, CSV, rapor); elle değiştirme, düzeltmeler `content/catalog-overrides.json`'a. Yeni etkinlik eklenince aracı yeniden çalıştır (`tests/katalog.cjs` güncel değilse düşer).
 - `src/assets-pack/paket-*`: geçmiş entegrasyon paketleri (referans); `node tools/paket-cevir.mjs` bunlardan `paket.js` (araçlar ve testler için bütün hâli) ile uygulamanın yüklediği `paket-acilis.js` (açılışta) + `paket-masal.js` (masal motoru, sofra/hatıra kartları; `pk1b()` ile sonradan) üretir.
 
 ## Sabit tur protokolü
@@ -165,5 +166,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-22)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.86` (3 yeni oyun, Stüdyo 101–109, 36 oda, 10 mini oyun), `main` ile aynı. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.86` (3 yeni oyun, Stüdyo 101–109, 36 oda, 10 mini oyun). Yeni sprint planı (Sprint 0–7) başladı: Sprint 0 bitti (`content/` kataloğu ve kelime listesi; uygulama değişmedi), kullanıcı onayı ve Sprint 1 planı bekleniyor. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

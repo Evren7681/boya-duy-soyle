@@ -8,11 +8,20 @@
 |---|---|
 | **Canlıda** | `2026-12-22.86` (3 yeni oyun + Stüdyo 101–109, 36 oda); 2026-12-22'de yayınlandı, 55 dosya md5 eşleşti |
 | **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.86` (110 test) |
+| **`main` üzerinde** | `.86` + Sprint 0 içerik kataloğu (uygulama aynı; 111 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **Sprint 0 · Kazanım ve kelime haritası (yeni sprint planının ilki; uygulama değişmedi, sürüm artmadı)**
+   - `tools/katalog-cikar.mjs`: uygulamayı tarayıcıda açıp içerik listelerini okur (kitler.js / meydan.js kapalı bloklarda olduğu için oda ve mini oyunlar dosya metninden);
+     `content/catalog.json` (582 etkinlik: 328 boyama, 15 adım adım, 46 masal, 10 resimli kitap, 21 şarkı, 20 ünite, 20 değer, 24 oyun + 25 oyun dünyası, 27 atölye, 36 oda, 10 mini oyun),
+     `content/words.json` + `content/words.csv` (3–4 yaş 90, 5 yaş birikimli 175, 6–7 yaş birikimli 280 kelime; 47 kalıp), `content/katalog-rapor.md`.
+   - Her etkinlikte `meb_skill`, `age_band`, `words_en` (ya da `words_pool`); oyunların yaşları uygulamanın `AGE[n].g` listelerinden. Elle düzeltme: `content/catalog-overrides.json`.
+   - Oyun sayısı: 49 tanımlı oyun; Oyunlar ekranında yaşa göre 39 / 42 / 45 / 46 / 46. "21 oyun" yazısının kaynağı henüz bulunmadı (Sprint 1).
+   - Onay bekleyenler: İngilizce kelime öğrenimi MEB alanlarından "türkçe"ye (dil) yazıldı; 4 oyun dünyasının alanı tahmin (Masal Treni, Oyuncakçı, Lunapark, Fırın).
+   - Yeni test `tests/katalog.cjs` (araç `--denetle`: dosyalar uygulamayla güncel mi, etiketsiz etkinlik var mı, kelime sayıları hedefte mi) → 111 test.
+   - Kullanıcının yeni sprint planı (Sprint 0–7) ve ona göre açılan kararlar: hesap sunucusu kodu var ama kapalı (`config.js` boş); "abla/ağabey" hitabı ve tek gezinme Sprint 3'te sorulacak.
 1. **`.86` 3 yeni oyun + Stüdyo paketleri 101–109 (Sezon 2)**
    - **Yeni oyunlar (toplam 10):** 97 Kâğıt Gemi (Umi bir nota çalar, aynı notayı çalan şemsiye bulunur, gemi 3 duraklık derede ilerler; her şemsiye kendi notasını çalar,
      2 yanlıştan sonra doğru şemsiye parlar), 98 Kurabiye Çay Saati (kalıp + krema, çayı koy, 3 dosta ikram; çaysız ikramda "önce çay" uyarısı),
@@ -32,15 +41,6 @@
      "100 paket / 50 oda / 1211 çizim" madalyonları ve altın diploma çocuğun kendi yaptıklarını göstermediği için kullanılmadı.
      Dört paketin tarayıcı konuşma işlevleri CIKAR ile çıkarıldı. Dönüştürücü artık 3 haneli paket numaralarını tanıyor ve paketleri sayı sırasıyla diziyor (eski çıktılar birebir aynı kaldı).
    - `kesif-odalari` testi 4 köşe, 27 oda ve 7 oyunu denetliyor.
-1. **`.84` Keşif Odaları'nda 4 mini oyun + Stüdyo paketleri 88–96**
-   - **Mini oyunlar (`kitler.js` MINI):** paketin kendi "sahne" çizimi oyunun durumunu çiziyor; kaybetmek yok, yanlışta paketin nazik ipucu okunur, bitince 1 yıldız.
-     82 Minik İtfaiye (görev seç → zili çal → doğru aracı bul), 83 Sihirli Çömlekçi (biçim + sır rengi + damga → çarkı çevir → fırına koy; raf son 4 eseri tutar),
-     84 Çiçekçi (vazo + çiçek ekle + sula + kime → hediye kartı, çocuğun adıyla), 86 Arı Kovanı (arıyı 4 çiçeğe gönder, her çiçekte bilgi; hepsi gezilince bal kavanozu dolar).
-     Paketlerin kendi tınıları (zil, çark, fırın, çiçek, su, arı) kullanılıyor. Düğmeler ≥ 96 px.
-   - **Paket 88–96 (3 zip):** 9 yeni oda: Çiftçi Pazarı, Kuş Evi, Masal Müzesi, Müzik Kutusu, Rüzgâr Değirmeni, Minik Postane, Guguklu Saat, Uçurtma Tepesi, Gece Feneri (toplam 24 oda).
-     Her pakette tarayıcı konuşma işlevi vardı; dönüştürücüde CIKAR ile çıkarıldı. Kitler `nameEn/labelEn` alanlarını kullandığı için raflar bu adları da okuyor.
-     Kullanılmayanlar: 90 "90 paket / 1111 SVG" rozetleri (çocuğun gerçek sayıları değil), "Stage" sahneleri (88 terazi, 89 kuş evi, 91 melodi, 92 fırıldak, 93 mektup, 94 saat, 95 uçurtma, 96 fener yürüyüşü): sonraki turda mini oyun adayı.
-   - `kesif-odalari` testi 24 oda ve 4 oyunu (yanlış araçta ipucu, yıldızlar, boş buket uyarısı, bal kavanozu) denetliyor.
 1. **`.79` Sprint 10: "Oyun derinliği"** (mağaza, ses kaydı ve uygunluk işleri kullanıcı kararıyla en sona)
    - **Plandaki 1 ve 2 zaten vardı (dürüst not):** pistte engeller kelimeyle açılıyor (`gatePlan`, 3–4 yaşta 2 seçenek, 5–7 yaşta "a red car" kalıbı, zorluk ayarlı);
      etkileşimli masallarda 5–7 yaşta seçim (`ptChoices`) ve çocuğun boyadığı eser masal kahramanı (`heroCreation`). Bu turda bunlara ek iş yapılmadı.
