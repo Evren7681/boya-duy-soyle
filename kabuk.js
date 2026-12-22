@@ -91,6 +91,12 @@ const BED={umi:L('Time for bed!',"Uyku zamanı! Umi'yi uyutalım."),babi:L('Time
 function hubNext(){const p=P()||{},t=p.atm&&p.atm.d===dk()?p.atm.t:null;
   if((t==='night'||(!t&&isEve()))&&p.ritD!==dk())return {r:'bedtime',act:'bed',s:BED[G()]};
   if(t==='morning')return {r:null,act:'world:routine',s:L('Good morning! Let us do our morning routine.','Günaydın! Sabah rutinimizi yapalım.')};
+  // Sprint 1 (yeni) · Günün Macerası gün içinde değişmez: günün ilk seçimi profilde saklanır (akşam uyku kartı, çocuğun "sabah" seçimi ve yarım kalan resmi bilinçli istisna)
+  // tek istisna: çocuğun yarım kalan resmi (kendi işi) her zaman önce; bitince günün sabit macerasına dönülür
+  try{const h=(A.halfList()||[])[0];if(h)return {r:'coloring',act:'pic:'+h,pic:h,s:L('Let us finish your picture!','Yarım kalan resmini bitirelim!')}}catch(e){}
+  if(p.gmx&&p.gmx.d===dk()&&p.gmx.x)return p.gmx.x;
+  const x=hubPick();try{p.gmx={d:dk(),x};A.save()}catch(e){}return x}
+function hubPick(){const p=P()||{};
   try{const h=(A.halfList()||[])[0];if(h)return {r:'coloring',act:'pic:'+h,pic:h,s:L('Let us finish your picture!','Yarım kalan resmini bitirelim!')}}catch(e){}
   try{const d=(A.loopDue()||[]).find(id=>A.byId(id));if(d)return {r:'coloring',act:'pic:'+d,pic:d,s:L('Let us paint this picture!','Bu resmi boyayalım!')}}catch(e){}
   const N=p.hubN||{},m=Math.min(...DAILY.map(x=>N[x[0]]||0)),c=DAILY.filter(x=>(N[x[0]]||0)===m),seed=[...dk()].reduce((a,ch)=>a+ch.charCodeAt(0),0),x=c[seed%c.length];
@@ -296,8 +302,9 @@ document.addEventListener('click',async e=>{if(!e.target.closest)return;
 const dOff=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function weekKey(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function mektupData(){const p=P();if(!p)return null;const words=[],seen=new Set();let col=0,act=0;
-  for(let i=1;i<=7;i++){const d=(p.days||{})[dOff(i)];if(!d)continue;const w=[...(d.words||[]),...(d.pics||[])];if(w.length||d.col)act++;col+=d.col||0;
+  for(let i=1;i<=7;i++){const d=(p.days||{})[dOff(i)];if(!d)continue;const w=[...(d.words||[]),...(d.pics||[])];if(A.SAYAC?A.SAYAC.oynadi(d):(w.length||d.col))act++;
     for(const id of w)if(!seen.has(id)&&A.byId(id)){seen.add(id);words.push(id)}}
+  col=A.SAYAC?A.SAYAC.resimHafta(1):col;
   return act?{words:words.slice(0,4),col,act,found:p.hsFound||0,usta:(p.ustaStamp||[]).length}:null}
 function mektupHtml(M,forParent){const y=A.young()&&!forParent,g=A.guideName();
   const n=(ic,k,tr)=>k?`<li><span aria-hidden="true">${y?ic.repeat(Math.min(6,k)):ic}</span>${y?'':`<b>${k}</b> ${esc(tr)}`}</li>`:'';

@@ -39,6 +39,22 @@ const vib=k=>{if(!UI.vib||!navigator.vibrate||k==='no')return;try{navigator.vibr
 function syncMark(k){try{const m=JSON.parse(localStorage.getItem('bds_syncT')||'{}');m[k]=Date.now();localStorage.setItem('bds_syncT',JSON.stringify(m));if(typeof syncSoon==='function')syncSoon()}catch(e){}}
 const dkOff=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const dk=()=>dkOff(0);
+// ---- Sprint 1 (yeni) · Tek veri kaynağı: çocuğa ve ebeveyne gösterilen sayılar yalnız buradan türetilir ----
+// oyun: profilin yaşındaki oyun listesi (Oyunlar kartı = Oyunlar ekranındaki kategorilerin toplamı)
+// seviye: kazanılan seviye yıldızı (her oyun 1. seviyeden başlar; 2. ve 3. seviye birer yıldız → yeni profilde 0)
+// resim: Sanat Duvarı'na kaydedilen eser (boyama, çizim, masal çizimi) — tarih aralığıyla; haftalık rapor, mektup ve özet aynı sayıyı görür
+// oynadı: en az 1 dakika ya da herhangi bir etkinlik (Ozet.played); dakika: günün oyun süresi
+const dayMs=n=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-n);return d.getTime()};
+// WD_N: dunyalar.js'in yüklenince yaş listelerine eklediği oyun dünyası sayısı; dosya gelmeden de sayı doğru olsun diye burada (tests/tek-kaynak.cjs gerçek sayıyla karşılaştırır)
+const WD_N=24;
+const SAYAC={
+  oyun:()=>cfg().g.length+(pk2.ok?0:WD_N),
+  seviye:()=>{const L=cfg().g.filter(g=>GDEF[g]&&GDEF[g].lv);return {n:L.reduce((a,g)=>a+Math.max(0,glv(g)-1),0),max:L.length*2}},
+  resim:(from=0,to=Infinity)=>{try{return gnL().filter(x=>x&&x.t>=from&&x.t<to).length}catch(e){return 0}},
+  resimBugun:()=>SAYAC.resim(dayMs(0)),resimHafta:(off=0)=>SAYAC.resim(dayMs(6+off),off?dayMs(off-1):Infinity),
+  oynadi:(d)=>{d=d||(P&&P.days&&P.days[dk()]);try{return Ozet.played(d)}catch(e){return !!d&&(d.sec||0)>=60}},
+  dakika:(d)=>{d=d||(P&&P.days&&P.days[dk()]);return Math.round(((d&&d.sec)||0)/60)},
+  yildiz:()=>(P&&P.stars)||0};
 const keysOf=p=>[...p.svg.matchAll(/data-k="(\w+)"/g)].map(m=>m[1]);
 const svgOf=p=>`<svg viewBox="0 0 300 300" role="img" aria-label="${p.en}"><g fill="#fff" stroke="#1d2a6b" stroke-width="6" stroke-linejoin="round">${p.svg}</g></svg>`;
 const paintWith=(root,f)=>root.querySelectorAll('.r').forEach(r=>r.setAttribute('fill',(f||{})[r.dataset.k]||'#fff'));
@@ -1618,7 +1634,7 @@ function renderParent(){
   $('pDel').hidden=profiles.length<2;$('pAdd').hidden=profiles.length>=4;
   renderWeekAll();$('wkTitle').textContent=`${p.name||'Çocuğunuz'} · son 7 gün`;
   const words=[...new Set(w.flatMap(d=>d.v.words))];renderLoop();renderHeard();renderAgeSug();
-  $('pWords').textContent=words.length;$('pWins').textContent=w.reduce((s,d)=>s+d.v.wins,0);$('pDone').textContent=w.reduce((s,d)=>s+d.v.col,0);
+  $('pWords').textContent=words.length;$('pWins').textContent=w.reduce((s,d)=>s+d.v.wins,0);$('pDone').textContent=SAYAC.resimHafta(0);
   $('pStreak').textContent=P.garden||0;$('pStk').textContent=`${Object.keys(P.stickers||{}).length+(P.gifts||[]).length} / ${PICS.length+GIFTS.length}`;$('pUnitsH').innerHTML=age()<7?'Kelime yolu <small style="font-weight:600;opacity:.7">(okul öncesi)</small>':'Okul yolu <small style="font-weight:600;opacity:.7">(MEB 2. sınıf İngilizce üniteleri)</small>';$('pUnits').innerHTML=UL().map(u=>`<li class="${uSt()[u.id]?'ok':''}"><b>${u.no}. ${esc(u.en)} <small>${esc(u.tr)}</small></b><span class="bar"><i style="width:${uProg(u)/u.words.length*100}%"></i></span><span>${uProg(u)}/${u.words.length} kelime gördü · ${uMast(u)} kelimeyi öğrendi${uSt()[u.id]?' · ünite bitti ✓':''}</span></li>`).join('');$('pEve').innerHTML=eveningCard();
   const mx=Math.max(P.limit*60,...w.map(d=>d.v.sec));
   $('pWeek').innerHTML=w.map(d=>`<div><span>${d.lab}</span><i style="width:${Math.max(1,d.v.sec/mx*100)}%"></i><span>${Math.round(d.v.sec/60)} dk</span></div>`).join('');
@@ -1645,7 +1661,7 @@ $('pMic').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('pCard').onclick=()=>{SFX.tap();wkCardOpen()};
 $('pCopy').onclick=()=>{const p=prof(),w=week(),words=[...new Set(w.flatMap(d=>d.v.words))].map(byId).filter(Boolean);
   const miss=Object.entries(P.miss).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([id])=>byId(id)).filter(Boolean);
-  copyText(`Boya Duy Söyle · ${p.name||'Çocuğum'} · son 7 gün\nToplam süre: ${Math.round(w.reduce((s,d)=>s+d.v.sec,0)/60)} dk\nKazanılan oyun: ${w.reduce((s,d)=>s+d.v.wins,0)}\nBoyanan resim: ${w.reduce((s,d)=>s+d.v.col,0)}\nÇizim: ${w.reduce((s,d)=>s+d.v.drw,0)} · Şarkı/hikâye: ${w.reduce((s,d)=>s+d.v.lis,0)}\nYeni kelimeler: ${words.map(x=>`${x.en} (${x.tr})`).join(', ')||'-'}\nTekrar edilecekler: ${miss.map(x=>`${x.en} (${x.tr})`).join(', ')||'-'}`)};
+  copyText(`Boya Duy Söyle · ${p.name||'Çocuğum'} · son 7 gün\nToplam süre: ${Math.round(w.reduce((s,d)=>s+d.v.sec,0)/60)} dk\nKazanılan oyun: ${w.reduce((s,d)=>s+d.v.wins,0)}\nBoyanan resim: ${SAYAC.resimHafta(0)}\nÇizim: ${w.reduce((s,d)=>s+d.v.drw,0)} · Şarkı/hikâye: ${w.reduce((s,d)=>s+d.v.lis,0)}\nYeni kelimeler: ${words.map(x=>`${x.en} (${x.tr})`).join(', ')||'-'}\nTekrar edilecekler: ${miss.map(x=>`${x.en} (${x.tr})`).join(', ')||'-'}`)};
 const printNow=html=>{$('printArea').innerHTML=html;try{window.print()}catch(e){}};
 $('tPrint').onclick=()=>{const t=THEMES.find(x=>x.id===$('tTheme').value),items=PICS.filter(x=>x.th===t.id);SFX.tap();
   outOpen({title:'Çalışma kağıdı',name:`calisma-${t.id}.png`,text:`${t.en} / ${t.tr}\n`+items.map(x=>`${x.en} - ${x.tr}`).join('\n'),svg:outSheet(t),html:`<h1 style="margin:4mm 0">${t.en} · ${t.tr}</h1><p>Adı: ______________________</p><div class="ws">${items.map(x=>`<div>${svgOf(x)}<div class="trc">${x.en}</div><div>${x.tr}</div></div>`).join('')}</div>`})};
@@ -2737,6 +2753,7 @@ $('spOk').onclick=()=>{$('surp').classList.remove('on');stopSpeech()};
 // akşam ebeveyn özeti: bugün ne öğrendi + akşam yemeğinde sorulacak tek soru
 function eveningCard(){const d=P.days[dk()]||{words:[],pics:[]},ids=[...new Set([...(d.pics||[]),...(d.words||[])])].map(byId).filter(Boolean);
   const nm=prof().name||'Çocuğunuz';
+  if(!ids.length&&SAYAC.oynadi())return `<h3>Bu akşam</h3><p class="small" style="margin:0">${esc(nm)} bugün ${SAYAC.dakika()} dakika oynadı; yeni bir kelimeyle henüz tanışmadı. Kelime öğrendiği gün burada akşam sorabileceğiniz tek bir soru çıkar.</p>`;
   if(!ids.length)return `<h3>Bu akşam</h3><p class="small" style="margin:0">${esc(nm)} bugün henüz oynamadı. Oynadığı gün burada öğrendiği kelimeler ve akşam sorabileceğiniz tek bir soru çıkar.</p>`;
   const p=ids.find(x=>P.fills[x.id]&&P.fills[x.id][x.main]&&!x.nc)||ids[0],c=P.fills[p.id]&&PAL.find(k=>k.c===P.fills[p.id][p.main]);
   const q=c?{en:`What color is your ${p.en}?`,tr:`${p.tr[0].toLocaleUpperCase('tr')+p.tr.slice(1)} ne renkti?`,a:`${c.en} (${c.tr})`}:{en:`Can you show me ${/^[aeiou]/.test(p.en)?'an':'a'} ${p.en}?`,tr:`Bana bir ${p.tr} gösterir misin?`,a:`${p.en}`};
@@ -3086,8 +3103,8 @@ async function remApply(){if(!LN)return false;try{await LN.cancel({notifications
 const wkKey=()=>Math.floor((dn()+3)/7);
 function weekRange(off){const out=[];for(let i=6+off;i>=off;i--)out.push(P.days[dkOff(i)]||{sec:0,wins:0,col:0,lis:0,words:[]});return out}
 function weekReport(){const a=weekRange(0),b=weekRange(7),sum=(L,f)=>L.reduce((s,d)=>s+(d[f]||0),0);
-  return{min:Math.round(sum(a,'sec')/60),pmin:Math.round(sum(b,'sec')/60),days:a.filter(d=>d.sec>60).length,words:[...new Set(a.flatMap(d=>d.words||[]))],pw:[...new Set(b.flatMap(d=>d.words||[]))].length,
-    wins:sum(a,'wins'),col:sum(a,'col'),pr:Object.values(P.pron||{}).filter(x=>x>=3).length,lv:Object.values(P.glv||{}).reduce((s,x)=>s+x-1,0)}}
+  return{min:Math.round(sum(a,'sec')/60),pmin:Math.round(sum(b,'sec')/60),days:a.filter(d=>SAYAC.oynadi(d)).length,words:[...new Set(a.flatMap(d=>d.words||[]))],pw:[...new Set(b.flatMap(d=>d.words||[]))].length,
+    wins:sum(a,'wins'),col:SAYAC.resimHafta(0),pr:Object.values(P.pron||{}).filter(x=>x>=3).length,lv:Object.values(P.glv||{}).reduce((s,x)=>s+x-1,0)}}
 function weekText(){const r=weekReport(),n=(prof()||{}).name||'Çocuğunuz';return r.days?`${n} bu hafta ${r.days} gün oynadı, ${r.words.length} yeni kelimeyle tanıştı ve ${r.wins} oyun kazandı.`:`${n} bu hafta henüz oynamadı. Birlikte 10 dakika boyamaya ne dersiniz?`}
 function renderWeekAll(){renderWeek();renderSkills();renderPlanEd()}
 function renderPlanEd(){const el=$('pPlan');if(!el||!P)return;const g=(prof()||{}).g,G=P.goals||[],I=P.ints||[];
@@ -3098,8 +3115,8 @@ $('pPlan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 const trGen=n=>{const v=(n.toLocaleLowerCase('tr').match(/[aıoueiöü]/g)||['e']).pop(),k=/[aıoueiöü]$/.test(n.toLocaleLowerCase('tr'))?'n':'',m={a:'ı',ı:'ı',o:'u',u:'u',e:'i',i:'i',ö:'ü',ü:'ü'}[v];return `${n}'${k}${m}n`};
 const cardName=()=>{const p=prof();if(!p||p.auto)return '';return String(p.name||'').trim().split(/\s+/)[0]||''};
 function wkCardData(){const r=weekReport(),a=weekRange(0),from=Date.now()-7*864e5;
-  const drw=gnL().filter(e=>e.t>=from).length,tl=a.reduce((s,d)=>s+(d.tl||0),0);
-  return {words:r.words.length,ws:r.words.map(byId).filter(p=>p&&p.th!=='numbers').slice(0,6),draw:drw+r.col,tales:tl,days:r.days}}
+  const tl=a.reduce((s,d)=>s+(d.tl||0),0);
+  return {words:r.words.length,ws:r.words.map(byId).filter(p=>p&&p.th!=='numbers').slice(0,6),draw:r.col,tales:tl,days:r.days}}
 const svgImg=svg=>new Promise(res=>{const im=new Image();const s=new XMLSerializer().serializeToString(new DOMParser().parseFromString(svg,'image/svg+xml').documentElement);
   im.onload=()=>res(im);im.onerror=()=>res(null);im.src=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}))});
 const picSvg=p=>{const d=document.createElement('div');d.innerHTML=svgOf(p);paintWith(d,defaultFill(p));const s=d.querySelector('svg');s.setAttribute('xmlns','http://www.w3.org/2000/svg');return s.outerHTML};
@@ -3163,7 +3180,9 @@ function renderGames(){const L=cfg().g.filter(g=>GDEF[g]&&GAMES[g]);
   const card=g=>{const d=GDEF[g],l=glv(g);return `<button data-gm="${g}"><span class="gm-i${d.ico?' gm-pk':''}">${d.ico?jbClean(d.ico()):svgOf(byId(d.ic)||PICS[0])}</span><b>${d.tr}</b><small lang="en">${d.en}</small>${d.lv?`<span class="gm-lv" aria-label="Seviye ${l}">${[1,2,3].map(i=>`<i class="${i<=l?'on':''}">★</i>`).join('')}</span>`:''}${d.nw?'<em>Yeni</em>':''}</button>`};
   const ab=ageBand(),rk=g=>AgeFit.rank(ab,g),cr=c=>Math.min(99,...L.filter(g=>(GDEF[g].cat||'ing')===c).map(rk));
   $('gmList').innerHTML=GCAT.slice().sort((a,b)=>cr(a[0])-cr(b[0])).map(([c,t])=>{const G=L.filter(g=>(GDEF[g].cat||'ing')===c).sort((x,y)=>(rk(x)-rk(y))||(GDEF[y].nw?1:0)-(GDEF[x].nw?1:0));return G.length?`<h3>${t} <small>${G.length} oyun</small></h3><div class="gm-g">${G.map(card).join('')}</div>`:''}).join('');
-  $('gmList').querySelectorAll('[data-gm]').forEach(b=>{if(!GDEF[b.dataset.gm].ico)paintC(b.querySelector('.gm-i'),byId(GDEF[b.dataset.gm].ic)||PICS[0])})}
+  $('gmList').querySelectorAll('[data-gm]').forEach(b=>{if(!GDEF[b.dataset.gm].ico)paintC(b.querySelector('.gm-i'),byId(GDEF[b.dataset.gm].ic)||PICS[0])});
+  // Sprint 1 (yeni) · tek sayı: dünyalar dosyası gelmeden açıldıysa eksikler yer tutucu olarak görünür; kategoriler toplamı her an SAYAC.oyun()
+  const eks=pk2.ok?[]:Array.from({length:WD_N});if(eks.length){$('gmList').insertAdjacentHTML('beforeend',`<h3 id="gmWait">${esc((GCAT.find(c=>c[0]==='dunya')||[,'Keşif dünyaları'])[1])} <small>${eks.length} oyun</small></h3><div class="gm-g gm-wait" aria-busy="true">${Array.from({length:Math.min(4,eks.length)},()=>'<div class="gm-sk" aria-hidden="true"></div>').join('')}</div>`);pk2()}}
 RENDER.games=renderGames;RENDER.journey=renderJourney;
 $('gmList').addEventListener('click',e=>{const b=e.target.closest('[data-gm]');if(!b)return;SFX.tap();if(GDEF[b.dataset.gm]&&GDEF[b.dataset.gm].scr){GAMES[b.dataset.gm]();return}startRun(b.dataset.gm,{from:'hub'})});
 $('gmMix').onclick=()=>{SFX.tap();surprise()};
@@ -3209,8 +3228,8 @@ function renderSkills(){const el=$('pSkill');if(!el||!P)return;
   <div class="sk-l">${R.map(({s,l,pc})=>`<details class="sk"><summary><span class="sk-i">${svgOf(byId(s.ic)||PICS[0])}</span><span class="sk-t"><b>${s.t}</b><small>${SK_N[l]} · ${l+1}/5</small><span class="sk-b"><i style="width:${Math.max(4,(l*20+pc/5))}%"></i></span></span></summary><p><b>Sıradaki adım:</b> ${s.next[Math.min(l,4)]}</p><p><b>Evde deneyin:</b> ${s.ev}</p></details>`).join('')}</div>
   <p class="sk-tip"><b>Bu hafta önerimiz:</b> ${low.s.t}. ${low.s.ev}</p>`;
   el.querySelectorAll('.sk-i').forEach((x,i)=>paintC(x,byId(R[i].s.ic)||PICS[0]))}
-function renderGamesCard(){const el=$('toGames');if(!el||!P)return;const L=cfg().g.filter(g=>GDEF[g]&&GDEF[g].lv),st=L.reduce((a,g)=>a+glv(g),0);
-  el.innerHTML=`<span class="gc-i">${['balloon','banana','fish'].map(id=>byId(id)?`<span>${svgOf(byId(id))}</span>`:'').join('')}</span><span class="gc-t"><small>Oyun dünyası</small><b>${L.length+cfg().g.length-L.length} oyun</b><i>${st} / ${L.length*3} seviye yıldızı</i></span><em>Oyna</em>`;
+function renderGamesCard(){const el=$('toGames');if(!el||!P)return;const sv=SAYAC.seviye();
+  el.innerHTML=`<span class="gc-i">${['balloon','banana','fish'].map(id=>byId(id)?`<span>${svgOf(byId(id))}</span>`:'').join('')}</span><span class="gc-t"><small>Oyun dünyası</small><b>${SAYAC.oyun()} oyun</b><i>${sv.n} / ${sv.max} seviye yıldızı</i></span><em>Oyna</em>`;
   el.querySelectorAll('.gc-i>span').forEach((s,i)=>paintC(s,byId(['balloon','banana','fish'][i])))}
 
 window.addEventListener('offline',()=>toast('İnternet yok. Boyama, oyunlar, masallar ve şarkılar çalışmaya devam eder.'));
@@ -5380,7 +5399,7 @@ let PK2=null;
 const ldScript=src=>new Promise(res=>{const sc=document.createElement('script');sc.src=src;sc.onload=sc.onerror=()=>res();document.head.appendChild(sc)});
 function pk2(){if(PK2)return PK2;
   PK2=(wdHas()?Promise.resolve():ldScript('dunyalar.js')).then(()=>window.BDS_MUSIC_BAND_PACK16||window.BDS_SPACE_EXPLORER_PACK21?null:ldScript('studio-paketler-2.js')).then(()=>{pk4();if(!wdHas())return;wdRegister();
-    if(scr==='games')renderGames();if(scr==='tales')try{renderPjShelf()}catch(e){}});return PK2}
+    pk2.ok=1;if(scr==='games')renderGames();if(scr==='tales')try{renderPjShelf()}catch(e){}});return PK2}
 RENDER.world=()=>show('games');
 {const _g=RENDER.games;RENDER.games=()=>{_g();pk2()};const _t=RENDER.tales;RENDER.tales=()=>{_t();pk2()};const _j=RENDER.jobs;RENDER.jobs=()=>{_j();pk2()}}
 
@@ -5450,7 +5469,7 @@ window.BDS_APP={get P(){return P},get scr(){return scr},get profiles(){return pr
   MSC,GUIDE_M,guideId,guideName,guideBtn,byId,svgOf,openWorld:(...a)=>pk2().then(()=>{if(wdHas())openWorld(...a)}),overLimit,homeScr,zorLv,vKey,DB,chestN:()=>{try{return Object.keys(jrSt().ch||{}).length}catch(e){return 0}},
   vrec:{has:k=>VOXL.has(k),add:(k,meta,blob)=>DB.put('vr|'+k,blob).then(()=>{VOXL.add(k);const u=voxUrl.get(k);if(u){URL.revokeObjectURL(u);voxUrl.delete(k)}const m=JSON.parse(localStorage.getItem('bds_vrec')||'{}');m[k]=meta;localStorage.setItem('bds_vrec',JSON.stringify(m))}),
     del:k=>DB.del('vr|'+k).then(()=>{VOXL.delete(k);voxUrl.delete(k);const m=JSON.parse(localStorage.getItem('bds_vrec')||'{}');delete m[k];localStorage.setItem('bds_vrec',JSON.stringify(m))}),
-    all:()=>JSON.parse(localStorage.getItem('bds_vrec')||'{}'),get:k=>DB.get('vr|'+k)},paintWith,defaultFill,halfList,loopDue,ritWords,todayWords,heard,jbCharHtml,FR_NAME,mo14,mlLoad,gnL:()=>gnL(),gnImg,get pid(){return pid},pk3,pkv,pk3On,pk1b,pk4,bilPair};
+    all:()=>JSON.parse(localStorage.getItem('bds_vrec')||'{}'),get:k=>DB.get('vr|'+k)},paintWith,defaultFill,halfList,loopDue,ritWords,todayWords,heard,jbCharHtml,FR_NAME,mo14,mlLoad,gnL:()=>gnL(),gnImg,get pid(){return pid},pk3,pkv,pk3On,pk1b,pk4,bilPair,SAYAC};
 // ---- Sprint 1 (yeni) · Ortak 🔊 TR / 🔊 EN düğme çifti: iki dilli her metinde aynı görünüm ve davranış ----
 // bilPair(en,tr,o): o.enId verilirse EN düğmesi o kimliği taşır ve kendi onclick'i çalışır (ör. masalda kelime kelime okuma).
 // Yeni ses dosyası yok: Türkçe sayTr, İngilizce say (cihazın sesi ya da varsa kayıtlı ses). Basılan düğme konuşurken parlar; aynı anda iki ses çalmaz.

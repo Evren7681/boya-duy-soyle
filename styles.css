@@ -3590,3 +3590,4 @@ html.quiet .bil-b,html.quiet .bil.sm .bil-b{min-height:64px;min-width:96px;font-
 .hub-hi{position:relative;z-index:3}
 html.quiet .scr .bil-b,html.quiet .scr .bil.sm .bil-b{min-height:64px;min-width:96px;font-size:18px}
 html.quiet .scr .bil-b,html.quiet .scr .bil.sm .bil-b,html.quiet .bil-b{min-height:96px;min-width:96px;font-size:20px;padding:6px 16px}html.quiet .scr .bil-b .bil-i{font-size:24px} /* 3–4 yaş: dokunma hedefi ≥ 96 px (proje kuralı) */
+.gm-sk{height:120px;border-radius:22px;background:linear-gradient(90deg,#eef2fb 0%,#f8faff 50%,#eef2fb 100%);background-size:200% 100%;animation:gmSk 1.2s linear infinite}@keyframes gmSk{to{background-position:-200% 0}}@media (prefers-reduced-motion:reduce){.gm-sk{animation:none}}
