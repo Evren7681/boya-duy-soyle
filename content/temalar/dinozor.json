@@ -1,0 +1,19 @@
+{
+  "id": "dinozor",
+  "ad": "Dinozor Haftası",
+  "en": "Dinosaur Week",
+  "ikon": "🦕",
+  "renk": "#6FBF73",
+  "sahne": "S7/scenes/scene_dino_valley.svg",
+  "kapak": "S7/scenes/scene_dino_valley.svg",
+  "kelimeler": ["trex", "longneck", "triceratops", "dinoegg", "egg", "leaf", "tree", "sun"],
+  "cikartmalar": ["S4/stickers/stk_forest_leaf.svg", "S4/stickers/stk_forest_pine.svg", "S4/stickers/stk_forest_acorn.svg", "S4/stickers/stk_forest_mushroom.svg", "S4/stickers/stk_forest_berry.svg", "S4/stickers/stk_forest_butterfly.svg"],
+  "boyama": ["st7_dinosaurs_brontosaurus_easy", "st7_dinosaurs_brontosaurus_medium", "st7_dinosaurs_stegosaurus_easy", "st7_dinosaurs_stegosaurus_medium", "st7_dinosaurs_dino_egg_easy", "st7_dinosaurs_dino_egg_medium"],
+  "selam": ["Welcome to Dinosaur Week!", "Dinozor Haftası'na hoş geldin!"],
+  "mektup": ["A letter from the dinosaurs! Look what you learned.", "Dinozorlardan bir mektup var! Bak neler öğrendin."],
+  "evAvi": [
+    ["Stomp like a big dinosaur.", "Kocaman bir dinozor gibi yürüyün: stomp, stomp!"],
+    ["Find a green leaf outside.", "Dışarıda yeşil bir yaprak bulun: green leaf!"],
+    ["Hide a toy egg and find it.", "Oyuncak bir yumurta saklayıp bulun: egg!"]
+  ]
+}

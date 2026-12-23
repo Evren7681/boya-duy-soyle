@@ -63,6 +63,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - `.88`: Studio ZIP S3–S6 içe aktarıldı (129 dosya, kataloglar); S6'nın 8 boyama sayfası uygulamada (yaşa göre kolay/orta).
 - `.89` Sprint 2 (premium boyama): Studio S1+S2 140 sayfa (toplam 148), yaşa göre zorluk + ebeveyn ayarı, iki parmakla yakınlaştırma, sihirli fırçalar, parmakla boyamada ölçek düzeltmesi. Açık: 14 renk palet kararı.
 - `.90` Sprint 3: kasaba haritası ana ekran (6 bina = 6 kapı, Umi durakta, akşam tonu, vitrinde eser), 3–4 yaşta alt çubuk yok, kaşif hitabı, ilk oturum, esnaf karakterleri, kasaba çıkartmaları, ebeveyn 4 sekme; Studio S7–S9 (+36 boyama). Açık: tek ödül dili (yıldız sayıları), 14 renk palet.
+- `.91` Sprint 4: tema motoru (JSON → temalar.js), Okyanus + Dinozor haftaları (haftalık dönüş, ebeveyn sabitler), 6 etkinlik (4 mevcut + Ağla Topla + Gölge), Kelime Albümü (aralıklı tekrar aşamaları), şişede mektup, evde tema avı.
 - `.76`: Duygular ekranında tek seçici (Duygu Pusulası) + "Şimdi nasılsın?" döngüsü pusulada.
 - `.75`: Sprint 7 sadeleştirme: tek ev düğmesi, 3–4 yaş temizliği (taşma, kilit, ebeveyn düğmeleri, yazı), Oyunlar tek sıra raflar, resimli çıkartma rozeti, Kayıt Stüdyosu (aile sesi + zip + ffmpeg içe aktarma), Aile Deneme Kartı.
 - `.74`: Sprint 6: uyarlanır zorluk (Kuaför/Garaj/Pist), Usta Görevleri (5–7), Fener Avı (next to/on/in front of), Aile Kartpostalı, balon ipucu hatası kökten, teraryum.js.

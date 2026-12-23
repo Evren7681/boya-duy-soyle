@@ -1,0 +1,19 @@
+{
+  "id": "okyanus",
+  "ad": "Okyanus Haftası",
+  "en": "Ocean Week",
+  "ikon": "🌊",
+  "renk": "#4A90E2",
+  "sahne": "S7/scenes/scene_ocean_reef.svg",
+  "kapak": "S4/scenes/scene_story_ocean.svg",
+  "kelimeler": ["fish", "whale", "octopus", "crab", "starfish", "shell", "dolphin", "seahorse"],
+  "cikartmalar": ["S4/stickers/stk_ocean_fish.svg", "S4/stickers/stk_ocean_whale.svg", "S4/stickers/stk_ocean_octopus.svg", "S4/stickers/stk_ocean_crab.svg", "S4/stickers/stk_ocean_starfish.svg", "S4/stickers/stk_ocean_shell.svg"],
+  "boyama": ["st7_ocean_whale_easy", "st7_ocean_whale_medium", "st7_ocean_octopus_easy", "st7_ocean_octopus_medium", "st7_ocean_sailboat_easy", "st7_ocean_sailboat_medium"],
+  "selam": ["Welcome to Ocean Week!", "Okyanus Haftası'na hoş geldin!"],
+  "mektup": ["A letter from the sea! Look what you learned.", "Denizden bir mektup var! Bak neler öğrendin."],
+  "evAvi": [
+    ["Find something blue at home.", "Evde mavi bir şey bulun: blue!"],
+    ["Make fish swim in the bath or a bowl of water.", "Banyoda ya da bir kap suda oyuncak bir balığı yüzdürün: swim, fish, swim!"],
+    ["Draw a big whale together on paper.", "Kâğıda birlikte kocaman bir balina çizin: big whale!"]
+  ]
+}

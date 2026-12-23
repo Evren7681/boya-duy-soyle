@@ -7,12 +7,20 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-23.90` (Sprint 3: kasaba ana ekran, tek gezinme, kaşif hitabı, ilk oturum, esnaf; Studio S7–S9); 2026-12-23'te yayınlandı, 59 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.90` (121 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-23.91` (Sprint 4: tema motoru, Okyanus + Dinozor haftaları, Kelime Albümü, Ağla Topla + Gölge) |
+| **`main` üzerinde** | `.91` (122 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.91` Sprint 4: tema motoru + Kelime Albümü**
+   - **Tema motoru:** tema = `content/temalar/<id>.json` (kelimeler = PICS kimlikleri, sahne, kapak, çıkartmalar, Studio boyama sayfaları, selam, mektup, evde tema avı). `npm run tema` (`tools/tema.mjs`) denetler →
+     `temalar.js` (açılışta 2 KB) + `temalar-svg.js` (sahneler/çıkartmalar, gecikmeli). Yeni tema = yalnız JSON. Şimdilik: Okyanus (S7 mercan koyu, S4 okyanus çıkartmaları), Dinozor (S7 vadi, S4 orman çıkartmaları).
+   - **Haftalık dönüş:** tema her hafta kendiliğinden değişir; ebeveyn Plan sekmesinde sabitleyebilir (`P.temaSel`), "Otomatik"e döner. Kasabada "Bu hafta kasabada …" kartı (`#hubTema`) → tema ekranı (`#tema`, `tema.js`).
+   - **6 etkinlik:** Dinle-Bul, Hafıza, Kabarcık, Söyle (mevcut oyunlar, `startRun(k,{pool:temaWords(),from:'tema'})`) + **Ağla Topla** (söylenen canlıyı ağa sürükle / dokun) + **Gölge** (gölgenin sahibini bul). Yanlışta nazik ipucu (2. yanlışta parlama), süre/puan yok. Her biten etkinlik bir tema çıkartması (`P.temaStk`).
+   - **Kelime Albümü:** temanın kelimeleri (yaşa göre 4 / 6 / 8) aralıklı tekrar aşamasıyla (soluk = gördü, renkli = tanıdı, parlak = öğrendi); tekrar zamanı gelen kart sallanır (hareket azaltmada kesik çerçeve); dokununca TR/EN. Sayı yok.
+   - **Şişede mektup (öneri A):** haftanın 4 etkinliği bitince; o hafta tanınan kelimeler. **Evde tema avı (öneri B):** ebeveyn kartında 3 gerçek dünya görevi.
+   - Test: `tests/tema.cjs` (3 görünüm, yaşa göre kelime, Gölge + ipucu, Ağla Topla sürükle-bırak, tema oyunu turu, mektup, ebeveyn seçimi, haftalık dönüş).
 1. **`.90` Sprint 3: kasaba ana ekran + Studio ZIP S7–S9**
    - S7 (doğa/hava/duygu/okyanus/dinozor), S8 (meslekler/mutfak/şenlik), S9 (uzay/tren/çiftlik/kutup): 114 dosya, 0 kural ihlali (README'ler alınmadı). 36 yeni boyama sayfası → toplam 184 (kelimeye göre alt tema).
      Sahne, karakter, çıkartma ve ikonları (S4–S9) sprintlerini bekliyor (`content/assets-S<n>.json`).
@@ -38,16 +46,6 @@
    - Düzeltme: parmakla boyama ölçekli gruptaki bölgeleri yanlış yerde sanıyordu (`ancM`); Studio sayfaları ve eski sihirli şablonlar artık parmakla boyanıyor.
    - Testler: `studio-boyama` (yaş/zorluk, gecikmeli yükleme, doldurma < 50 ms, ebeveyn ayarı), `premium-boyama` (3 görünümde yakınlaştırma, geri alma ≥ 20, sihirli fırça, parmakla boyama, Sanat Duvarı). Katalog 730 etkinlik.
    - **Yapılmadı / karar bekliyor:** 14 renkli resmi palet (renk kodları resimlerin hazır renklerine, renk kelimelerine ve oyunlara bağlı; ayrı adım). Galeri kaydı JPEG kalıyor (PNG değil: depolama). S1 Umi/Babi pozları ve 24 ikon Sprint 3'te.
-1. **`.88` Studio ZIP S3–S6 içe aktarma (yeni plan varlık paketleri)**
-   - `tools/import-assets.mjs` ile 4 ZIP: 129 dosya, 0 kural ihlali (manifest dışı tek dosya her ZIP'teki README.md: okundu, alınmadı) → `assets/studio/S3..S6/` (672 KB),
-     kataloglar `content/assets-S<n>.json` (tüm varlıklar), `content/coloring-S<n>.json`, raporlar `content/import-S<n>-rapor.md`.
-   - **Uygulamada:** S6'nın 8 boyama sayfası (gezegen, astronot, davul, gitar; kolay + orta) `tools/studio-boyama.mjs` → `studio-boyama.js` (PICS; r01… → dokun-doldur bölgesi,
-     1024 → 300 ölçek, çizgi kalınlığı uygulamaya denk). Yaş: kolay ≤5, orta ≥6 (`ageOK` artık `maxAge` da tanıyor); temalar: uzay → "Gökyüzü ve uzay", müzik → "Müzik" (`tests/studio-boyama.cjs`).
-   - **Sprintlerini bekleyenler:** S3 kasaba haritası (6 bina, `bld_*` / `spot_*`) + 4 esnaf atölyesi + 4 esnaf karakteri (12 poz) + 8 çıkartma → Sprint 3;
-     S4 5 masal/uyku sahnesi + albüm sayfası (slot_01–06) + 24 çıkartma → Sprint 4 (tema / albüm); S4 marka (uygulama ikonu, açılış, ebeveyn kapısı rozeti) → kullanıcı kararı;
-     S5 oyun parkı, müzik sahnesi, 4 mevsim, 6 Umi/Babi hareket pozu, 16 çıkartma, 6 ikon → Sprint 4–5 (hareket komutları, ikonlar);
-     S6 4 sahne (iyilik bahçesi, rutin evi, sayma çayırı, diploma), 1–10 sayı + 8 rutin kartı, 6 ikon → Sprint 4/6.
-   - Not: S5 manifestinde Türkçe kelimeler Türkçe harfsiz ("oyun parki", "ziplayan umi", "sarki soyleyen umi"); uygulamada gösterilirken düzeltilecek.
 
 ## Testler (`.67`)
 
