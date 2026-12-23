@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "77dc78c6-BDS_assets_S16.zip",
+ "sprint": "S16",
+ "pages": [
+  {
+   "id": "recycle_bin_easy",
+   "path": "assets/studio/S16/coloring/eco_recycling/easy/recycle_bin_easy.svg",
+   "theme": "eco_recycling",
+   "difficulty": "easy",
+   "word_en": "recycling bin",
+   "word_tr": "geri dönüşüm kutusu",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "recycle_bin_medium",
+   "path": "assets/studio/S16/coloring/eco_recycling/medium/recycle_bin_medium.svg",
+   "theme": "eco_recycling",
+   "difficulty": "medium",
+   "word_en": "recycling bin",
+   "word_tr": "geri dönüşüm kutusu",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "clean_windmill_easy",
+   "path": "assets/studio/S16/coloring/eco_recycling/easy/clean_windmill_easy.svg",
+   "theme": "eco_recycling",
+   "difficulty": "easy",
+   "word_en": "wind turbine",
+   "word_tr": "rüzgâr değirmeni",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "clean_windmill_medium",
+   "path": "assets/studio/S16/coloring/eco_recycling/medium/clean_windmill_medium.svg",
+   "theme": "eco_recycling",
+   "difficulty": "medium",
+   "word_en": "wind turbine",
+   "word_tr": "rüzgâr değirmeni",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "eco_earth_easy",
+   "path": "assets/studio/S16/coloring/eco_recycling/easy/eco_earth_easy.svg",
+   "theme": "eco_recycling",
+   "difficulty": "easy",
+   "word_en": "happy earth",
+   "word_tr": "mutlu dünya",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "eco_earth_medium",
+   "path": "assets/studio/S16/coloring/eco_recycling/medium/eco_earth_medium.svg",
+   "theme": "eco_recycling",
+   "difficulty": "medium",
+   "word_en": "happy earth",
+   "word_tr": "mutlu dünya",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "block_castle_easy",
+   "path": "assets/studio/S16/coloring/eco_recycling/easy/block_castle_easy.svg",
+   "theme": "eco_recycling",
+   "difficulty": "easy",
+   "word_en": "engineer blocks",
+   "word_tr": "mühendis blok kulesi",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "block_castle_medium",
+   "path": "assets/studio/S16/coloring/eco_recycling/medium/block_castle_medium.svg",
+   "theme": "eco_recycling",
+   "difficulty": "medium",
+   "word_en": "engineer blocks",
+   "word_tr": "mühendis blok kulesi",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "gear_robot_easy",
+   "path": "assets/studio/S16/coloring/eco_recycling/easy/gear_robot_easy.svg",
+   "theme": "eco_recycling",
+   "difficulty": "easy",
+   "word_en": "eco gear machine",
+   "word_tr": "dişli çark makinesi",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "gear_robot_medium",
+   "path": "assets/studio/S16/coloring/eco_recycling/medium/gear_robot_medium.svg",
+   "theme": "eco_recycling",
+   "difficulty": "medium",
+   "word_en": "eco gear machine",
+   "word_tr": "dişli çark makinesi",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "traffic_light_easy",
+   "path": "assets/studio/S16/coloring/traffic_vehicles/easy/traffic_light_easy.svg",
+   "theme": "traffic_vehicles",
+   "difficulty": "easy",
+   "word_en": "traffic light",
+   "word_tr": "trafik lambası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "traffic_light_medium",
+   "path": "assets/studio/S16/coloring/traffic_vehicles/medium/traffic_light_medium.svg",
+   "theme": "traffic_vehicles",
+   "difficulty": "medium",
+   "word_en": "traffic light",
+   "word_tr": "trafik lambası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "electric_bus_easy",
+   "path": "assets/studio/S16/coloring/traffic_vehicles/easy/electric_bus_easy.svg",
+   "theme": "traffic_vehicles",
+   "difficulty": "easy",
+   "word_en": "electric bus",
+   "word_tr": "elektrikli otobüs",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "electric_bus_medium",
+   "path": "assets/studio/S16/coloring/traffic_vehicles/medium/electric_bus_medium.svg",
+   "theme": "traffic_vehicles",
+   "difficulty": "medium",
+   "word_en": "electric bus",
+   "word_tr": "elektrikli otobüs",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "eco_bicycle_easy",
+   "path": "assets/studio/S16/coloring/traffic_vehicles/easy/eco_bicycle_easy.svg",
+   "theme": "traffic_vehicles",
+   "difficulty": "easy",
+   "word_en": "happy bicycle",
+   "word_tr": "neşeli bisiklet",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "eco_bicycle_medium",
+   "path": "assets/studio/S16/coloring/traffic_vehicles/medium/eco_bicycle_medium.svg",
+   "theme": "traffic_vehicles",
+   "difficulty": "medium",
+   "word_en": "happy bicycle",
+   "word_tr": "neşeli bisiklet",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "wooden_bridge_easy",
+   "path": "assets/studio/S16/coloring/traffic_vehicles/easy/wooden_bridge_easy.svg",
+   "theme": "traffic_vehicles",
+   "difficulty": "easy",
+   "word_en": "rainbow bridge",
+   "word_tr": "gökkuşağı köprüsü",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "wooden_bridge_medium",
+   "path": "assets/studio/S16/coloring/traffic_vehicles/medium/wooden_bridge_medium.svg",
+   "theme": "traffic_vehicles",
+   "difficulty": "medium",
+   "word_en": "rainbow bridge",
+   "word_tr": "gökkuşağı köprüsü",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "safe_crosswalk_easy",
+   "path": "assets/studio/S16/coloring/traffic_vehicles/easy/safe_crosswalk_easy.svg",
+   "theme": "traffic_vehicles",
+   "difficulty": "easy",
+   "word_en": "safe crosswalk",
+   "word_tr": "güvenli yaya geçidi",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "safe_crosswalk_medium",
+   "path": "assets/studio/S16/coloring/traffic_vehicles/medium/safe_crosswalk_medium.svg",
+   "theme": "traffic_vehicles",
+   "difficulty": "medium",
+   "word_en": "safe crosswalk",
+   "word_tr": "güvenli yaya geçidi",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  }
+ ]
+}

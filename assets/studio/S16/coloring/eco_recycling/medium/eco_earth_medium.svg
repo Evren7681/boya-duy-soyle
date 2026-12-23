@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<g id="regions">
+  <path id="r01" d="M 217 525 A 295 295 0 1 0 807 525 A 295 295 0 1 0 217 525 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r02" d="M 325 425 Q 425 335 505 405 Q 545 485 455 545 Q 345 535 325 425 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r03" d="M 575 495 Q 695 455 745 555 Q 705 685 595 665 Q 545 585 575 495 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r04" d="M 512 211 C 442 168 451 111 512 149 C 573 111 582 168 512 211 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r05" d="M 175 193 L 191 232 L 234 236 L 202 264 L 211 305 L 175 283 L 139 305 L 148 264 L 116 236 L 159 232 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r06" d="M 849 193 L 865 232 L 908 236 L 876 264 L 885 305 L 849 283 L 813 305 L 822 264 L 790 236 L 833 232 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r07" d="M 111 775 A 64 64 0 1 0 239 775 A 64 64 0 1 0 111 775 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r08" d="M 785 775 A 64 64 0 1 0 913 775 A 64 64 0 1 0 785 775 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r09" d="M 317 875 A 195 42 0 1 0 707 875 A 195 42 0 1 0 317 875 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r10" d="M 355 625 Q 435 595 475 685 Q 425 745 355 695 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r11" d="M 619 345 A 46 46 0 1 0 711 345 A 46 46 0 1 0 619 345 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

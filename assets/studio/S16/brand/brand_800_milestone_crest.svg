@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<rect x="64" y="64" width="896" height="896" rx="168" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="512" cy="512" r="355" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="512" cy="512" r="295" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 512 287 L 547 290 L 563 355 L 587 365 L 644 330 L 671 353 L 645 415 L 659 437 L 726 442 L 734 477 L 677 512 L 675 538 L 726 582 L 712 614 L 645 609 L 629 629 L 644 694 L 614 712 L 563 669 L 538 675 L 512 737 L 477 734 L 461 669 L 437 659 L 380 694 L 353 671 L 379 609 L 365 587 L 298 582 L 290 547 L 347 512 L 349 486 L 298 442 L 312 410 L 379 415 L 395 395 L 380 330 L 410 312 L 461 355 L 486 349 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="512" cy="512" r="135" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="512,420 537,478 599,484 552,525 566,586 512,554 458,586 472,525 425,484 487,478" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="225,171 239,206 276,208 248,232 257,269 225,249 193,269 202,232 174,208 211,206" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="799,171 813,206 850,208 822,232 831,269 799,249 767,269 776,232 748,208 785,206" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<rect x="72" y="72" width="880" height="880" rx="140" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="116" y="116" width="792" height="792" rx="108" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  
+      <path d="M 465 275 L 506 279 L 523 345 L 549 359 L 613 337 L 640 368 L 605 427 L 614 455 L 675 485 L 671 526 L 605 543 L 591 569 L 613 633 L 582 660 L 523 625 L 495 634 L 465 695 L 424 691 L 407 625 L 381 611 L 317 633 L 290 602 L 325 543 L 316 515 L 255 485 L 259 444 L 325 427 L 339 401 L 317 337 L 348 310 L 407 345 L 435 336 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="465" cy="485" r="78" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="465" cy="485" r="34" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 695 567 L 726 571 L 737 612 L 754 626 L 797 626 L 809 654 L 779 685 L 776 707 L 797 744 L 778 768 L 737 758 L 717 766 L 695 803 L 664 799 L 653 758 L 636 744 L 593 744 L 581 716 L 611 685 L 614 663 L 593 626 L 612 602 L 653 612 L 673 604 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="695" cy="685" r="42" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

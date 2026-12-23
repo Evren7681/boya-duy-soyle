@@ -1,0 +1,645 @@
+{
+ "version": 1,
+ "source": "b122581c-BDS_assets_S17.zip",
+ "sprint": "S17",
+ "items": [
+  {
+   "path": "assets/studio/S17/scenes/scene_mini_doctor_clinic.svg",
+   "type": "scene",
+   "theme": "mini_doctor",
+   "word_en": "sunny mini doctor clinic",
+   "word_tr": "güneşli minik doktor kliniği",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/scenes/scene_five_senses_garden.svg",
+   "type": "scene",
+   "theme": "healthy_body",
+   "word_en": "five senses discovery garden",
+   "word_tr": "beş duyu keşif bahçesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/scenes/scene_healthy_routine_corner.svg",
+   "type": "scene",
+   "theme": "healthy_body",
+   "word_en": "healthy routine corner",
+   "word_tr": "sağlıklı rutin köşesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/scenes/scene_healthy_star_stage.svg",
+   "type": "scene",
+   "theme": "healthy_body",
+   "word_en": "healthy star celebration stage",
+   "word_tr": "sağlıklı yıldız şenlik sahnesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/characters/char_umi_doctor.svg",
+   "type": "character",
+   "theme": "mini_doctor",
+   "word_en": "doctor umi",
+   "word_tr": "doktor umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/characters/char_babi_doctor.svg",
+   "type": "character",
+   "theme": "mini_doctor",
+   "word_en": "doctor babi",
+   "word_tr": "doktor babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/characters/char_umi_brush_teeth.svg",
+   "type": "character",
+   "theme": "mini_doctor",
+   "word_en": "brushing teeth umi",
+   "word_tr": "diş fırçalayan umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/characters/char_babi_fruit_bowl.svg",
+   "type": "character",
+   "theme": "mini_doctor",
+   "word_en": "healthy fruit babi",
+   "word_tr": "meyve tabaklı babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/stickers/stk_doc_stethoscope.svg",
+   "type": "sticker",
+   "theme": "mini_doctor",
+   "word_en": "stethoscope",
+   "word_tr": "stetoskop",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/stickers/stk_doc_thermometer.svg",
+   "type": "sticker",
+   "theme": "mini_doctor",
+   "word_en": "thermometer",
+   "word_tr": "ateş ölçer",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/stickers/stk_doc_bandage.svg",
+   "type": "sticker",
+   "theme": "mini_doctor",
+   "word_en": "happy bandage",
+   "word_tr": "yara bandı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/stickers/stk_doc_mirror.svg",
+   "type": "sticker",
+   "theme": "mini_doctor",
+   "word_en": "dental mirror",
+   "word_tr": "diş aynası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/stickers/stk_sense_eye.svg",
+   "type": "sticker",
+   "theme": "healthy_body",
+   "word_en": "sight eyes",
+   "word_tr": "görmek · gözler",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/stickers/stk_sense_ear.svg",
+   "type": "sticker",
+   "theme": "healthy_body",
+   "word_en": "hearing ears",
+   "word_tr": "duymak · kulaklar",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/stickers/stk_sense_nose.svg",
+   "type": "sticker",
+   "theme": "healthy_body",
+   "word_en": "smell nose",
+   "word_tr": "koklamak · burun",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/stickers/stk_sense_mouth.svg",
+   "type": "sticker",
+   "theme": "healthy_body",
+   "word_en": "taste smile",
+   "word_tr": "tatmak · dil ve ağız",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/stickers/stk_sense_hand.svg",
+   "type": "sticker",
+   "theme": "healthy_body",
+   "word_en": "touch hands",
+   "word_tr": "dokunmak · eller",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/stickers/stk_habit_wash_hands.svg",
+   "type": "sticker",
+   "theme": "healthy_body",
+   "word_en": "wash hands",
+   "word_tr": "el yıkama",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/stickers/stk_habit_brush_teeth.svg",
+   "type": "sticker",
+   "theme": "healthy_body",
+   "word_en": "brush teeth",
+   "word_tr": "diş fırçalama",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/stickers/stk_habit_drink_water.svg",
+   "type": "sticker",
+   "theme": "healthy_body",
+   "word_en": "drink water",
+   "word_tr": "su içme",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/stickers/stk_habit_fruit_plate.svg",
+   "type": "sticker",
+   "theme": "healthy_body",
+   "word_en": "healthy fruits",
+   "word_tr": "meyve ve sebze",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/stickers/stk_habit_sleep_moon.svg",
+   "type": "sticker",
+   "theme": "healthy_body",
+   "word_en": "good sleep",
+   "word_tr": "erken ve huzurlu uyku",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/stickers/stk_medal_mini_doctor.svg",
+   "type": "sticker",
+   "theme": "mini_doctor",
+   "word_en": "mini doctor medal",
+   "word_tr": "minik doktor madalyası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/stickers/stk_medal_healthy_star.svg",
+   "type": "sticker",
+   "theme": "healthy_body",
+   "word_en": "healthy routine star",
+   "word_tr": "sağlıklı rutin yıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/coloring/mini_doctor/easy/doctor_bag_easy.svg",
+   "type": "coloring",
+   "theme": "mini_doctor",
+   "word_en": "doctor bag",
+   "word_tr": "doktor çantası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/coloring/mini_doctor/medium/doctor_bag_medium.svg",
+   "type": "coloring",
+   "theme": "mini_doctor",
+   "word_en": "doctor bag",
+   "word_tr": "doktor çantası",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/coloring/mini_doctor/easy/stethoscope_easy.svg",
+   "type": "coloring",
+   "theme": "mini_doctor",
+   "word_en": "stethoscope",
+   "word_tr": "stetoskop",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/coloring/mini_doctor/medium/stethoscope_medium.svg",
+   "type": "coloring",
+   "theme": "mini_doctor",
+   "word_en": "stethoscope",
+   "word_tr": "stetoskop",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/coloring/mini_doctor/easy/friendly_ambulance_easy.svg",
+   "type": "coloring",
+   "theme": "mini_doctor",
+   "word_en": "friendly ambulance",
+   "word_tr": "neşeli ambulans",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/coloring/mini_doctor/medium/friendly_ambulance_medium.svg",
+   "type": "coloring",
+   "theme": "mini_doctor",
+   "word_en": "friendly ambulance",
+   "word_tr": "neşeli ambulans",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/coloring/mini_doctor/easy/happy_bandage_easy.svg",
+   "type": "coloring",
+   "theme": "mini_doctor",
+   "word_en": "happy bandage",
+   "word_tr": "kalpli yara bandı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/coloring/mini_doctor/medium/happy_bandage_medium.svg",
+   "type": "coloring",
+   "theme": "mini_doctor",
+   "word_en": "happy bandage",
+   "word_tr": "kalpli yara bandı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/coloring/mini_doctor/easy/vitamin_basket_easy.svg",
+   "type": "coloring",
+   "theme": "mini_doctor",
+   "word_en": "vitamin basket",
+   "word_tr": "vitamin meyve sepeti",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/coloring/mini_doctor/medium/vitamin_basket_medium.svg",
+   "type": "coloring",
+   "theme": "mini_doctor",
+   "word_en": "vitamin basket",
+   "word_tr": "vitamin meyve sepeti",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/coloring/healthy_body/easy/toothbrush_smile_easy.svg",
+   "type": "coloring",
+   "theme": "healthy_body",
+   "word_en": "bright toothbrush",
+   "word_tr": "diş fırçası ve gülüş",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/coloring/healthy_body/medium/toothbrush_smile_medium.svg",
+   "type": "coloring",
+   "theme": "healthy_body",
+   "word_en": "bright toothbrush",
+   "word_tr": "diş fırçası ve gülüş",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/coloring/healthy_body/easy/soap_bubbles_easy.svg",
+   "type": "coloring",
+   "theme": "healthy_body",
+   "word_en": "soap bubbles",
+   "word_tr": "sabun ve köpükler",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/coloring/healthy_body/medium/soap_bubbles_medium.svg",
+   "type": "coloring",
+   "theme": "healthy_body",
+   "word_en": "soap bubbles",
+   "word_tr": "sabun ve köpükler",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/coloring/healthy_body/easy/water_bottle_easy.svg",
+   "type": "coloring",
+   "theme": "healthy_body",
+   "word_en": "water bottle",
+   "word_tr": "sağlıklı su matarası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/coloring/healthy_body/medium/water_bottle_medium.svg",
+   "type": "coloring",
+   "theme": "healthy_body",
+   "word_en": "water bottle",
+   "word_tr": "sağlıklı su matarası",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/coloring/healthy_body/easy/five_senses_flower_easy.svg",
+   "type": "coloring",
+   "theme": "healthy_body",
+   "word_en": "five senses flower",
+   "word_tr": "beş duyu çiçeği",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/coloring/healthy_body/medium/five_senses_flower_medium.svg",
+   "type": "coloring",
+   "theme": "healthy_body",
+   "word_en": "five senses flower",
+   "word_tr": "beş duyu çiçeği",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/coloring/healthy_body/easy/healthy_breakfast_easy.svg",
+   "type": "coloring",
+   "theme": "healthy_body",
+   "word_en": "healthy breakfast",
+   "word_tr": "sağlıklı kahvaltı tabağı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/coloring/healthy_body/medium/healthy_breakfast_medium.svg",
+   "type": "coloring",
+   "theme": "healthy_body",
+   "word_en": "healthy breakfast",
+   "word_tr": "sağlıklı kahvaltı tabağı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S17/ui/icons/ui_icon_stethoscope.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "mini doctor icon",
+   "word_tr": "minik doktor ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S17/ui/icons/ui_icon_five_senses.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "five senses icon",
+   "word_tr": "beş duyu ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S17/ui/icons/ui_icon_routine_wheel.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "healthy routine wheel icon",
+   "word_tr": "sağlıklı rutin çarkı ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S17/ui/icons/ui_icon_family_praise.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "family praise card icon",
+   "word_tr": "aile aferin kartı ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S17/brand/brand_850_milestone_crest.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "850 svg milestone crest",
+   "word_tr": "850 svg kilometre taşı arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S17/brand/brand_340_coloring_shield.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "340 coloring shield",
+   "word_tr": "340 boyama kalkanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

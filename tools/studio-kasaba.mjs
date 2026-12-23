@@ -28,7 +28,9 @@ const KOST={explorer:['S7','explorer','explorer'],chef:['S8','chef','chef'],astr
   gardener:['S11','gardener','gardener'],origami:['S11','origami','origami'],vet:['S8','vet',null],firefighter:['S8',null,'firefighter'],conductor:['S9','conductor',null],winter:['S9',null,'winter'],
   storyteller:['S10','storyteller','storyteller'],umbrella:['S7','umbrella',null],
   // Sprint 7: S14–S15
-  baker:['S14','baker','baker'],clockmaker:['S14','clockmaker','clockmaker'],vet2:['S15','vet','vet'],seasons:['S15','seasons',null],quizhost:['S15',null,'quiz_host']};
+  baker:['S14','baker','baker'],clockmaker:['S14','clockmaker','clockmaker'],vet2:['S15','vet','vet'],seasons:['S15','seasons',null],quizhost:['S15',null,'quiz_host'],
+  // S16–S17
+  engineer:['S16','engineer','engineer'],ecohero:['S16','eco_hero',null],trafficguide:['S16',null,'traffic_guide'],doctor:['S17','doctor','doctor']};
 const K3={kost:{},hareket:{},sahne:{}};
 for(const [k,[sp,u,b]] of Object.entries(KOST)){if(u)K3.kost['umi_'+k]=al(`${sp}/characters/char_umi_${u}.svg`);if(b)K3.kost['babi_'+k]=al(`${sp}/characters/char_babi_${b}.svg`)}
 for(const [g,p] of [['umi','dance'],['umi','jump'],['umi','sing'],['babi','dance'],['babi','jump'],['babi','stretch']])K3.hareket[g+'_'+p]=al(`S5/characters/char_${g}_${p}.svg`);

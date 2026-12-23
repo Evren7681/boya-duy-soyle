@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "b122581c-BDS_assets_S17.zip",
+ "sprint": "S17",
+ "pages": [
+  {
+   "id": "doctor_bag_easy",
+   "path": "assets/studio/S17/coloring/mini_doctor/easy/doctor_bag_easy.svg",
+   "theme": "mini_doctor",
+   "difficulty": "easy",
+   "word_en": "doctor bag",
+   "word_tr": "doktor çantası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "doctor_bag_medium",
+   "path": "assets/studio/S17/coloring/mini_doctor/medium/doctor_bag_medium.svg",
+   "theme": "mini_doctor",
+   "difficulty": "medium",
+   "word_en": "doctor bag",
+   "word_tr": "doktor çantası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "stethoscope_easy",
+   "path": "assets/studio/S17/coloring/mini_doctor/easy/stethoscope_easy.svg",
+   "theme": "mini_doctor",
+   "difficulty": "easy",
+   "word_en": "stethoscope",
+   "word_tr": "stetoskop",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "stethoscope_medium",
+   "path": "assets/studio/S17/coloring/mini_doctor/medium/stethoscope_medium.svg",
+   "theme": "mini_doctor",
+   "difficulty": "medium",
+   "word_en": "stethoscope",
+   "word_tr": "stetoskop",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "friendly_ambulance_easy",
+   "path": "assets/studio/S17/coloring/mini_doctor/easy/friendly_ambulance_easy.svg",
+   "theme": "mini_doctor",
+   "difficulty": "easy",
+   "word_en": "friendly ambulance",
+   "word_tr": "neşeli ambulans",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "friendly_ambulance_medium",
+   "path": "assets/studio/S17/coloring/mini_doctor/medium/friendly_ambulance_medium.svg",
+   "theme": "mini_doctor",
+   "difficulty": "medium",
+   "word_en": "friendly ambulance",
+   "word_tr": "neşeli ambulans",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "happy_bandage_easy",
+   "path": "assets/studio/S17/coloring/mini_doctor/easy/happy_bandage_easy.svg",
+   "theme": "mini_doctor",
+   "difficulty": "easy",
+   "word_en": "happy bandage",
+   "word_tr": "kalpli yara bandı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "happy_bandage_medium",
+   "path": "assets/studio/S17/coloring/mini_doctor/medium/happy_bandage_medium.svg",
+   "theme": "mini_doctor",
+   "difficulty": "medium",
+   "word_en": "happy bandage",
+   "word_tr": "kalpli yara bandı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "vitamin_basket_easy",
+   "path": "assets/studio/S17/coloring/mini_doctor/easy/vitamin_basket_easy.svg",
+   "theme": "mini_doctor",
+   "difficulty": "easy",
+   "word_en": "vitamin basket",
+   "word_tr": "vitamin meyve sepeti",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "vitamin_basket_medium",
+   "path": "assets/studio/S17/coloring/mini_doctor/medium/vitamin_basket_medium.svg",
+   "theme": "mini_doctor",
+   "difficulty": "medium",
+   "word_en": "vitamin basket",
+   "word_tr": "vitamin meyve sepeti",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "toothbrush_smile_easy",
+   "path": "assets/studio/S17/coloring/healthy_body/easy/toothbrush_smile_easy.svg",
+   "theme": "healthy_body",
+   "difficulty": "easy",
+   "word_en": "bright toothbrush",
+   "word_tr": "diş fırçası ve gülüş",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "toothbrush_smile_medium",
+   "path": "assets/studio/S17/coloring/healthy_body/medium/toothbrush_smile_medium.svg",
+   "theme": "healthy_body",
+   "difficulty": "medium",
+   "word_en": "bright toothbrush",
+   "word_tr": "diş fırçası ve gülüş",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "soap_bubbles_easy",
+   "path": "assets/studio/S17/coloring/healthy_body/easy/soap_bubbles_easy.svg",
+   "theme": "healthy_body",
+   "difficulty": "easy",
+   "word_en": "soap bubbles",
+   "word_tr": "sabun ve köpükler",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "soap_bubbles_medium",
+   "path": "assets/studio/S17/coloring/healthy_body/medium/soap_bubbles_medium.svg",
+   "theme": "healthy_body",
+   "difficulty": "medium",
+   "word_en": "soap bubbles",
+   "word_tr": "sabun ve köpükler",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "water_bottle_easy",
+   "path": "assets/studio/S17/coloring/healthy_body/easy/water_bottle_easy.svg",
+   "theme": "healthy_body",
+   "difficulty": "easy",
+   "word_en": "water bottle",
+   "word_tr": "sağlıklı su matarası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "water_bottle_medium",
+   "path": "assets/studio/S17/coloring/healthy_body/medium/water_bottle_medium.svg",
+   "theme": "healthy_body",
+   "difficulty": "medium",
+   "word_en": "water bottle",
+   "word_tr": "sağlıklı su matarası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "five_senses_flower_easy",
+   "path": "assets/studio/S17/coloring/healthy_body/easy/five_senses_flower_easy.svg",
+   "theme": "healthy_body",
+   "difficulty": "easy",
+   "word_en": "five senses flower",
+   "word_tr": "beş duyu çiçeği",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "five_senses_flower_medium",
+   "path": "assets/studio/S17/coloring/healthy_body/medium/five_senses_flower_medium.svg",
+   "theme": "healthy_body",
+   "difficulty": "medium",
+   "word_en": "five senses flower",
+   "word_tr": "beş duyu çiçeği",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "healthy_breakfast_easy",
+   "path": "assets/studio/S17/coloring/healthy_body/easy/healthy_breakfast_easy.svg",
+   "theme": "healthy_body",
+   "difficulty": "easy",
+   "word_en": "healthy breakfast",
+   "word_tr": "sağlıklı kahvaltı tabağı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "healthy_breakfast_medium",
+   "path": "assets/studio/S17/coloring/healthy_body/medium/healthy_breakfast_medium.svg",
+   "theme": "healthy_body",
+   "difficulty": "medium",
+   "word_en": "healthy breakfast",
+   "word_tr": "sağlıklı kahvaltı tabağı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<rect x="72" y="72" width="880" height="880" rx="140" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="116" y="116" width="792" height="792" rx="108" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  
+      <path d="M 335 285 Q 415 215 512 275 Q 609 215 689 285 Q 745 385 695 575 Q 665 765 595 765 Q 545 765 512 635 Q 479 765 429 765 Q 359 765 329 575 Q 279 385 335 285 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="445" cy="445" r="22" fill="#2B2A4C"/>
+      <circle cx="579" cy="445" r="22" fill="#2B2A4C"/>
+      <path d="M 465 515 Q 512 562 559 515" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="275,243 289,276 324,279 298,302 306,337 275,319 244,337 252,302 226,279 261,276" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="765,301 777,329 807,331 784,351 791,381 765,365 739,381 746,351 723,331 753,329" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<g id="regions">
+  <path id="r01" d="M 353 525 H 671 Q 789 525 789 643 V 702 Q 789 820 671 820 H 353 Q 235 820 235 702 V 643 Q 235 525 353 525 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r02" d="M 387 605 H 637 Q 699 605 699 667 V 678 Q 699 740 637 740 H 387 Q 325 740 325 678 V 667 Q 325 605 387 605 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r03" d="M 230 335 A 105 105 0 1 0 440 335 A 105 105 0 1 0 230 335 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r04" d="M 440 275 A 125 125 0 1 0 690 275 A 125 125 0 1 0 440 275 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r05" d="M 663 385 A 82 82 0 1 0 827 385 A 82 82 0 1 0 663 385 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r06" d="M 512 624 L 525 654 L 558 657 L 533 679 L 540 711 L 512 694 L 484 711 L 491 679 L 466 657 L 499 654 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
