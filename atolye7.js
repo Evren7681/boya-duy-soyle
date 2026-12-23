@@ -9,7 +9,9 @@
 (function(){
   if(typeof P==='undefined')return;
   let sP=null;const sLoad=()=>window.BDS_AT7_SVG?Promise.resolve():(sP=sP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='atolye7-svg.js';s.onload=ok;s.onerror=()=>{sP=null;no()};document.head.appendChild(s)}));
-  const G=k=>(window.BDS_AT7_SVG||{})[k]||'';
+  const G=k=>(window.BDS_AT7_SVG||{})[k]||(window.BDS_AT8_SVG||{})[k]||'';
+  // Sprint 8: başka modüller (atolye8.js) ikinci rafa bölüm ekler: addRoom({k,i,tr,en,open,load})
+  const EXTRA=[];const loadAll=()=>Promise.all([sLoad()].concat(EXTRA.map(r=>r.load?r.load().catch(()=>null):null)));
   const art=(k,cls)=>String(G(k)).replace(/^<svg /,`<svg class="${cls||''}" aria-hidden="true" `);
   const bg=k=>String(G(k)).replace(/^<svg /,'<svg class="a7-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" ');
   if(typeof KIDS!=='undefined'&&!KIDS.includes('at7'))KIDS.push('at7');
@@ -23,8 +25,10 @@
   let S=null;
   const ROOMS=[['firin','i_bakery','Fırın','Bakery'],['vet','i_vet','Veteriner','Vet clinic'],['mevsim','i_seasons','Mevsimler','Seasons'],['yarisma','i_quiz','Bilgi Yarışması','Quiz show']];
   // ---------- seçim ----------
+  const roomBtn=([k,i,tr,en])=>`<button class="a7-room" data-a7="${k}" aria-label="${tr}"><span class="a7-ri">${art(i)}</span><b>${tr}</b><small lang="en">${en}</small>${st().b[k]?'<i class="a7-ok" aria-hidden="true">✓</i>':''}</button>`;
   function menu(){S=null;$a('a7H').textContent='Kasaba Atölyeleri';
-    body().innerHTML=`<div class="a7-menu">${ROOMS.map(([k,i,tr,en])=>`<button class="a7-room" data-a7="${k}" aria-label="${tr}"><span class="a7-ri">${art(i)}</span><b>${tr}</b><small lang="en">${en}</small>${st().b[k]?'<i class="a7-ok" aria-hidden="true">✓</i>':''}</button>`).join('')}</div>`;
+    body().innerHTML=`<h3 class="a7-shelf"><span aria-hidden="true">🏘️</span> Kasaba işleri <small lang="en">Town jobs</small></h3><div class="a7-menu">${ROOMS.map(roomBtn).join('')}</div>`+
+      (EXTRA.length?`<h3 class="a7-shelf"><span aria-hidden="true">🌿</span> Sağlık ve doğa <small lang="en">Health and nature</small></h3><div class="a7-menu">${EXTRA.map(r=>roomBtn([r.k,r.i,r.tr,r.en])).join('')}</div>`:'');
     guide('Which workshop today?','Bugün hangi atölyeye gidelim?')}
   // ---------- 1) Fırın ----------
   const FOODS=[['cupcake','cupcake','kapkek'],['pancake','pancake','pankek'],['pizza','pizza','pizza'],['croissant','croissant','kruvasan'],['simit','simit','simit'],['taco','taco','tako'],['sushi','sushi','suşi']];
@@ -111,7 +115,7 @@
   function done(bk,tr,en,room,again){const B=body();B.insertAdjacentHTML('beforeend',`<section class="ks-card a7-done" id="a7Done">${bk?`<span class="a7-badge">${art(bk)}</span><h3>Yeni rozet: ${esc(tr)}</h3><small lang="en">${esc(en)}</small>`:'<h3>Harika iş! 👏</h3>'}
       <div class="a7-row"><button class="a7-b" id="a7Again">${qBtn('🔁','Yeniden')}</button><button class="a7-b" data-a7="menu">${qBtn('🏘️','Atölyeler')}</button></div></section>`);
     S=Object.assign(S||{},{again:again||(()=>open(room))});const d=$a('a7Done');if(d&&d.scrollIntoView)try{d.scrollIntoView({block:'nearest'})}catch(e){}}
-  function open(k){({firin:()=>firin(),vet,mevsim,yarisma}[k]||menu)()}
+  function open(k){const x=EXTRA.find(r=>r.k===k);if(x){S={k:'x:'+k};return x.open()}({firin:()=>firin(),vet,mevsim,yarisma}[k]||menu)()}
   // ---------- olaylar ----------
   $('at7').addEventListener('click',e=>{const t=e.target;let b;
     if((b=t.closest('[data-a7]'))){SFX.tap();return b.dataset.a7==='menu'?menu():open(b.dataset.a7)}
@@ -131,19 +135,22 @@
   function hubCard(){if(!P)return;const at=$('hubKesif')||$('hubKahraman')||$('hubTema')||$('hubHero');if(!at)return;let c=$('hubAt7');
     if(!c){at.insertAdjacentHTML('afterend','<button class="hub-ks hub-a7" id="hubAt7" aria-label="Kasaba Atölyeleri"></button>');c=$('hubAt7')}
     const s=season(),w=SEASON_WORDS[s],ic={winter:'❄️',spring:'🌸',summer:'☀️',autumn:'🍂'}[s];document.documentElement.dataset.mevsim=s;
-    c.innerHTML=`<span class="hk-i" aria-hidden="true">🧁</span><span class="hk-t"><small>Fırın · Veteriner · Mevsimler · Yarışma</small><b>Kasaba Atölyeleri</b></span><span class="a7-win" aria-label="${SEASON_TR[s]} penceresi"><span aria-hidden="true">${ic}</span><small>${SEASON_TR[s]}</small><i lang="en">${w.map(x=>x[0]).join(' · ')}</i></span>`}
+    c.innerHTML=`<span class="hk-i" aria-hidden="true">🧁</span><span class="hk-t"><small>Fırın · Veteriner · Trafik · Doktor ve daha fazlası</small><b>Kasaba Atölyeleri</b></span><span class="a7-win" aria-label="${SEASON_TR[s]} penceresi"><span aria-hidden="true">${ic}</span><small>${SEASON_TR[s]}</small><i lang="en">${w.map(x=>x[0]).join(' · ')}</i></span>`}
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#hubAt7')){SFX.tap();show('at7')}});
   // ---------- Hazinem: rozetler + kilometre taşları ----------
-  const BADGES=[['firin','b_chef','Şef yıldızı'],['vet','b_vet','Veteriner kahramanı'],['mevsim','b_season','Mevsim bilgini'],['gun','b_season','Gün ustası'],['yarisma','b_quiz','Çift dil şampiyonu']];
+  const BADGES=[['firin','b_chef','Şef yıldızı'],['vet','b_vet','Veteriner kahramanı'],['mevsim','b_season','Mevsim bilgini'],['gun','b_season','Gün ustası'],['yarisma','b_quiz','Çift dil şampiyonu']];const MS_EXTRA=[];
   function paintedN(){try{return typeof SAYAC!=='undefined'&&SAYAC.resim?SAYAC.resim():Object.keys(P.fills||{}).length}catch(e){return 0}}
-  async function hazine(){const h=$('hazine');if(!h||h.hidden||!P)return;try{await sLoad()}catch(e){return}if(!$('hazine'))return;let x=$('a7Hz');
+  async function hazine(){const h=$('hazine');if(!h||h.hidden||!P)return;try{await loadAll()}catch(e){return}if(!$('hazine'))return;let x=$('a7Hz');
     if(!x){h.insertAdjacentHTML('beforeend','<div class="a7-hz" id="a7Hz"></div>');x=$('a7Hz')}const s=st(),pn=paintedN(),wn=(P.learned||[]).length,y=young();
     const got=BADGES.filter(b=>s.b[b[0]]);
     x.innerHTML=`${got.length?`<div class="a7-hzb" aria-label="Atölye rozetleri">${got.map(b=>`<span class="a7-hzi" title="${b[2]}">${art(b[1])}<small>${b[2]}</small></span>`).join('')}</div>`:''}
       <div class="a7-ms"><span class="a7-msi${pn>=300?' on':''}">${art('m_ribbon')}</span><span><b>${y?'Boyama kurdelesi':'300 boyama kurdelesi'}</b><small lang="en">${y?'Coloring ribbon':'300 pictures'}</small><i class="a7-bar"><i style="width:${Math.min(100,pn/3)}%"></i></i></span></div>
-      <div class="a7-ms"><span class="a7-msi${wn>=50?' on':''}">${art('m_seal')}</span><span><b>İki dil mührü</b><small lang="en">${y?'Word seal':'50 words'}</small><i class="a7-bar"><i style="width:${Math.min(100,wn*2)}%"></i></i></span></div>`}
-  SHOW_HOOKS.push(id=>{if(id==='at7'){sLoad().then(()=>{if(scr==='at7')menu()}).catch(()=>{body().innerHTML='<p>…</p>'});body().innerHTML='<p class="kk-load">…</p>'}
+      ${MS_EXTRA.map(m=>`<div class="a7-ms"><span class="a7-msi${pn>=m.n?' on':''}">${art(m.k)}</span><span><b>${y?m.tr.replace(/\d+ /,''):m.tr}</b><small lang="en">${y?m.en.replace(/\d+ /,''):m.en}</small><i class="a7-bar"><i style="width:${Math.min(100,pn/m.n*100)}%"></i></i></span></div>`).join('')}<div class="a7-ms"><span class="a7-msi${wn>=50?' on':''}">${art('m_seal')}</span><span><b>İki dil mührü</b><small lang="en">${y?'Word seal':'50 words'}</small><i class="a7-bar"><i style="width:${Math.min(100,wn*2)}%"></i></i></span></div>`}
+  SHOW_HOOKS.push(id=>{if(id==='at7'){loadAll().then(()=>{if(scr==='at7')menu()}).catch(()=>{body().innerHTML='<p>…</p>'});body().innerHTML='<p class="kk-load">…</p>'}
     if(id==='hub')hubCard();if(id==='album')setTimeout(hazine,30)});
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#albTop [data-at]'))setTimeout(hazine,30)});
-  window.BDS_AT7={open,menu,season,get state(){return S},st};
+  window.BDS_AT7={open,menu,season,get state(){return S},st,
+    // Sprint 8 ortak yardımcılar
+    addRoom:r=>{if(!EXTRA.some(x=>x.k===r.k))EXTRA.push(r)},addBadge:b=>BADGES.push(b),addMilestone:m=>MS_EXTRA.push(m),
+    h:{art,bg,badge,done:(bk,tr,en,room,again)=>done(bk,tr,en,room,again),body,title:t=>{$a('a7H').textContent=t},sh,setState:x=>{S=x}}};
 })();

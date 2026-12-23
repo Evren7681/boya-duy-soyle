@@ -7,12 +7,21 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-23.94` (Sprint 7: Kasaba Atölyeleri; Studio S13–S15 eşlemesi, 300 boyama sayfası); 2026-12-23'te yayınlandı, 73 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.94` (127 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-23.95` (Sprint 8) — kullanıcı onayı bekleniyor |
+| **`main` üzerinde** | `.95` (128 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.95` Sprint 8: "Sağlık ve doğa" rafı; Studio S16–S17**
+   - S16–S17: 100 dosya, 0 kurala uymayan (yaş bandı / düz yol / bilim eşlemeleri raporda). 40 boyama sayfası → 340. Yeni tema eşlemeleri: eco_recycling→plants, traffic_vehicles→land, healthy_body→rooms, mini_doctor→helpers. 6 yeni kostüm (35).
+   - Atölye ekranı (`atolye7.js`) iki raflı: "Kasaba işleri" + "Sağlık ve doğa"; başka modül `BDS_AT7.addRoom/addBadge/addMilestone` ve ortak yardımcılar `BDS_AT7.h` ile bölüm ekler.
+   - `atolye8.js` (görseller `npm run atolye8` → `atolye8-svg.js`, gecikmeli 128 KB): Geri Dönüşüm Parkı (3–4 yaş 2 kutu, 5–7 yaş 5; park temizlenir; ev görevi = öneri A),
+     Trafik (ışık dokununca değişir, süre yok; dur/geç), Minik Mühendis (blok ekle/sürükle, dişli/türbin döner, yapı Sanat Duvarı'na PNG olarak), Minik Doktor (oyuncak ayı, 4 araç) + Beş Duyu,
+     Sağlıklı Gün (bugünü işaretle, 14 gün saklanır, seri yok) + 20 sn fırçalama tekerlemesi (öneri B).
+   - Ebeveyn Plan sekmesi: "Aile aferin kartı" (`#pAferin`: bu hafta işaretlenen alışkanlıklar) + ev görevi "Yaptık ✓" → İyilik Ağacı'na yaprak (`vtAdd('leaf',…,'mission')`).
+   - Hazinem: 4 yeni madalya + beş duyu rozeti; 320 / 340 boyama kalkanları kurdelenin sonraki basamakları. 800/850 armaları kullanılmadı.
+   - Testler: `tests/atolye8.cjs` (yeni), `atolye7` kilometre taşı 4, gezinti `at8`.
 1. **`.94` Sprint 7: Kasaba Atölyeleri (Fırın, Veteriner, Mevsimler/Günüm, Bilgi Yarışması); Studio S14–S15 + yaş bandı eşlemesi**
    - **S7-0 eşleme** (`tools/import-assets.mjs`, kullanıcı onayıyla): Studio yaş bandı zorluğa göre açıkça daraltılır (`3-5`+easy → 3-4, `5-7`+medium → 5, `5-7`+hard → 6-7);
      zorluk klasörü olmayan boyama yolu dosyadaki zorluğa göre `coloring/<tema>/<zorluk>/` altına yerleşir; meb_skill `zaman` → matematik, `saglik` → hareket ve sağlık. Hepsi raporda listelenir.

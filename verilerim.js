@@ -7,7 +7,7 @@
 (function(){
   if(typeof S==='undefined'||typeof DB==='undefined')return;
   const MAX=60*1024*1024,APP='boya-duy-soyle';
-  const PAK=[['kesif','Keşif Merkezi','Kategoriler ve keşif kartları'],['kukla','Kukla Tiyatrosu','Kukla seçimi, sahne, gölge'],['kahraman','Kahramanım ve Sahne','Kendi kahramanı, drama, Çiz bakalım'],['tema','Haftanın teması','Okyanus / Dinozor haftası'],['at7','Kasaba Atölyeleri','Fırın, Veteriner, Mevsimler, Yarışma']];
+  const PAK=[['kesif','Keşif Merkezi','Kategoriler ve keşif kartları'],['kukla','Kukla Tiyatrosu','Kukla seçimi, sahne, gölge'],['kahraman','Kahramanım ve Sahne','Kendi kahramanı, drama, Çiz bakalım'],['tema','Haftanın teması','Okyanus / Dinozor haftası'],['at7','Kasaba Atölyeleri','Fırın, Veteriner, Mevsimler, Yarışma, Geri Dönüşüm, Trafik, Mühendis, Doktor, Sağlıklı Gün']];
   const off=()=>S.get('pakOff',[]);
   function applyPak(){const o=off();PAK.forEach(([k])=>document.documentElement.classList.toggle('pk-off-'+k,o.includes(k)))}
   applyPak();

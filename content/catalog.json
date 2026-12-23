@@ -16,7 +16,7 @@
   "müzik"
  ],
  "counts": {
-  "coloring": 628,
+  "coloring": 668,
   "step_drawing": 15,
   "tale": 46,
   "picture_book": 10,
@@ -29,7 +29,7 @@
   "discovery_room": 36,
   "mini_game": 10
  },
- "total": 882,
+ "total": 922,
  "activities": [
   {
    "id": "pic_cat",
@@ -12334,6 +12334,766 @@
    ],
    "words_en": [
     "four seasons wheel"
+   ]
+  },
+  {
+   "id": "spic_st16_recycle_bin_easy",
+   "type": "coloring",
+   "title_tr": "geri dönüşüm kutusu",
+   "title_en": "recycling bin",
+   "source": "studio-boyama.js (Studio S16, easy)",
+   "theme": "plants",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "recycling bin"
+   ]
+  },
+  {
+   "id": "spic_st16_recycle_bin_medium",
+   "type": "coloring",
+   "title_tr": "geri dönüşüm kutusu",
+   "title_en": "recycling bin",
+   "source": "studio-boyama.js (Studio S16, medium)",
+   "theme": "plants",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "recycling bin"
+   ]
+  },
+  {
+   "id": "spic_st16_clean_windmill_easy",
+   "type": "coloring",
+   "title_tr": "rüzgâr değirmeni",
+   "title_en": "wind turbine",
+   "source": "studio-boyama.js (Studio S16, easy)",
+   "theme": "plants",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "wind turbine"
+   ]
+  },
+  {
+   "id": "spic_st16_clean_windmill_medium",
+   "type": "coloring",
+   "title_tr": "rüzgâr değirmeni",
+   "title_en": "wind turbine",
+   "source": "studio-boyama.js (Studio S16, medium)",
+   "theme": "plants",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "wind turbine"
+   ]
+  },
+  {
+   "id": "spic_st16_eco_earth_easy",
+   "type": "coloring",
+   "title_tr": "mutlu dünya",
+   "title_en": "happy earth",
+   "source": "studio-boyama.js (Studio S16, easy)",
+   "theme": "plants",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "happy earth"
+   ]
+  },
+  {
+   "id": "spic_st16_eco_earth_medium",
+   "type": "coloring",
+   "title_tr": "mutlu dünya",
+   "title_en": "happy earth",
+   "source": "studio-boyama.js (Studio S16, medium)",
+   "theme": "plants",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "happy earth"
+   ]
+  },
+  {
+   "id": "spic_st16_block_castle_easy",
+   "type": "coloring",
+   "title_tr": "mühendis blok kulesi",
+   "title_en": "engineer blocks",
+   "source": "studio-boyama.js (Studio S16, easy)",
+   "theme": "plants",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "engineer blocks"
+   ]
+  },
+  {
+   "id": "spic_st16_block_castle_medium",
+   "type": "coloring",
+   "title_tr": "mühendis blok kulesi",
+   "title_en": "engineer blocks",
+   "source": "studio-boyama.js (Studio S16, medium)",
+   "theme": "plants",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "engineer blocks"
+   ]
+  },
+  {
+   "id": "spic_st16_gear_robot_easy",
+   "type": "coloring",
+   "title_tr": "dişli çark makinesi",
+   "title_en": "eco gear machine",
+   "source": "studio-boyama.js (Studio S16, easy)",
+   "theme": "plants",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "eco gear machine"
+   ]
+  },
+  {
+   "id": "spic_st16_gear_robot_medium",
+   "type": "coloring",
+   "title_tr": "dişli çark makinesi",
+   "title_en": "eco gear machine",
+   "source": "studio-boyama.js (Studio S16, medium)",
+   "theme": "plants",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "eco gear machine"
+   ]
+  },
+  {
+   "id": "spic_st16_traffic_light_easy",
+   "type": "coloring",
+   "title_tr": "trafik lambası",
+   "title_en": "traffic light",
+   "source": "studio-boyama.js (Studio S16, easy)",
+   "theme": "land",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "traffic light"
+   ]
+  },
+  {
+   "id": "spic_st16_traffic_light_medium",
+   "type": "coloring",
+   "title_tr": "trafik lambası",
+   "title_en": "traffic light",
+   "source": "studio-boyama.js (Studio S16, medium)",
+   "theme": "land",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "traffic light"
+   ]
+  },
+  {
+   "id": "spic_st16_electric_bus_easy",
+   "type": "coloring",
+   "title_tr": "elektrikli otobüs",
+   "title_en": "electric bus",
+   "source": "studio-boyama.js (Studio S16, easy)",
+   "theme": "land",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "electric bus"
+   ]
+  },
+  {
+   "id": "spic_st16_electric_bus_medium",
+   "type": "coloring",
+   "title_tr": "elektrikli otobüs",
+   "title_en": "electric bus",
+   "source": "studio-boyama.js (Studio S16, medium)",
+   "theme": "land",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "electric bus"
+   ]
+  },
+  {
+   "id": "spic_st16_eco_bicycle_easy",
+   "type": "coloring",
+   "title_tr": "neşeli bisiklet",
+   "title_en": "happy bicycle",
+   "source": "studio-boyama.js (Studio S16, easy)",
+   "theme": "land",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "happy bicycle"
+   ]
+  },
+  {
+   "id": "spic_st16_eco_bicycle_medium",
+   "type": "coloring",
+   "title_tr": "neşeli bisiklet",
+   "title_en": "happy bicycle",
+   "source": "studio-boyama.js (Studio S16, medium)",
+   "theme": "land",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "happy bicycle"
+   ]
+  },
+  {
+   "id": "spic_st16_wooden_bridge_easy",
+   "type": "coloring",
+   "title_tr": "gökkuşağı köprüsü",
+   "title_en": "rainbow bridge",
+   "source": "studio-boyama.js (Studio S16, easy)",
+   "theme": "land",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "rainbow bridge"
+   ]
+  },
+  {
+   "id": "spic_st16_wooden_bridge_medium",
+   "type": "coloring",
+   "title_tr": "gökkuşağı köprüsü",
+   "title_en": "rainbow bridge",
+   "source": "studio-boyama.js (Studio S16, medium)",
+   "theme": "land",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "rainbow bridge"
+   ]
+  },
+  {
+   "id": "spic_st16_safe_crosswalk_easy",
+   "type": "coloring",
+   "title_tr": "güvenli yaya geçidi",
+   "title_en": "safe crosswalk",
+   "source": "studio-boyama.js (Studio S16, easy)",
+   "theme": "land",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "safe crosswalk"
+   ]
+  },
+  {
+   "id": "spic_st16_safe_crosswalk_medium",
+   "type": "coloring",
+   "title_tr": "güvenli yaya geçidi",
+   "title_en": "safe crosswalk",
+   "source": "studio-boyama.js (Studio S16, medium)",
+   "theme": "land",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "safe crosswalk"
+   ]
+  },
+  {
+   "id": "spic_st17_doctor_bag_easy",
+   "type": "coloring",
+   "title_tr": "doktor çantası",
+   "title_en": "doctor bag",
+   "source": "studio-boyama.js (Studio S17, easy)",
+   "theme": "helpers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "doctor bag"
+   ]
+  },
+  {
+   "id": "spic_st17_doctor_bag_medium",
+   "type": "coloring",
+   "title_tr": "doktor çantası",
+   "title_en": "doctor bag",
+   "source": "studio-boyama.js (Studio S17, medium)",
+   "theme": "helpers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "doctor bag"
+   ]
+  },
+  {
+   "id": "spic_st17_stethoscope_easy",
+   "type": "coloring",
+   "title_tr": "stetoskop",
+   "title_en": "stethoscope",
+   "source": "studio-boyama.js (Studio S17, easy)",
+   "theme": "helpers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "stethoscope"
+   ]
+  },
+  {
+   "id": "spic_st17_stethoscope_medium",
+   "type": "coloring",
+   "title_tr": "stetoskop",
+   "title_en": "stethoscope",
+   "source": "studio-boyama.js (Studio S17, medium)",
+   "theme": "helpers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "stethoscope"
+   ]
+  },
+  {
+   "id": "spic_st17_friendly_ambulance_easy",
+   "type": "coloring",
+   "title_tr": "neşeli ambulans",
+   "title_en": "friendly ambulance",
+   "source": "studio-boyama.js (Studio S17, easy)",
+   "theme": "helpers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "friendly ambulance"
+   ]
+  },
+  {
+   "id": "spic_st17_friendly_ambulance_medium",
+   "type": "coloring",
+   "title_tr": "neşeli ambulans",
+   "title_en": "friendly ambulance",
+   "source": "studio-boyama.js (Studio S17, medium)",
+   "theme": "helpers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "friendly ambulance"
+   ]
+  },
+  {
+   "id": "spic_st17_happy_bandage_easy",
+   "type": "coloring",
+   "title_tr": "kalpli yara bandı",
+   "title_en": "happy bandage",
+   "source": "studio-boyama.js (Studio S17, easy)",
+   "theme": "helpers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "happy bandage"
+   ]
+  },
+  {
+   "id": "spic_st17_happy_bandage_medium",
+   "type": "coloring",
+   "title_tr": "kalpli yara bandı",
+   "title_en": "happy bandage",
+   "source": "studio-boyama.js (Studio S17, medium)",
+   "theme": "helpers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "happy bandage"
+   ]
+  },
+  {
+   "id": "spic_st17_vitamin_basket_easy",
+   "type": "coloring",
+   "title_tr": "vitamin meyve sepeti",
+   "title_en": "vitamin basket",
+   "source": "studio-boyama.js (Studio S17, easy)",
+   "theme": "helpers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "vitamin basket"
+   ]
+  },
+  {
+   "id": "spic_st17_vitamin_basket_medium",
+   "type": "coloring",
+   "title_tr": "vitamin meyve sepeti",
+   "title_en": "vitamin basket",
+   "source": "studio-boyama.js (Studio S17, medium)",
+   "theme": "helpers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "vitamin basket"
+   ]
+  },
+  {
+   "id": "spic_st17_toothbrush_smile_easy",
+   "type": "coloring",
+   "title_tr": "diş fırçası ve gülüş",
+   "title_en": "bright toothbrush",
+   "source": "studio-boyama.js (Studio S17, easy)",
+   "theme": "rooms",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "bright toothbrush"
+   ]
+  },
+  {
+   "id": "spic_st17_toothbrush_smile_medium",
+   "type": "coloring",
+   "title_tr": "diş fırçası ve gülüş",
+   "title_en": "bright toothbrush",
+   "source": "studio-boyama.js (Studio S17, medium)",
+   "theme": "rooms",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "bright toothbrush"
+   ]
+  },
+  {
+   "id": "spic_st17_soap_bubbles_easy",
+   "type": "coloring",
+   "title_tr": "sabun ve köpükler",
+   "title_en": "soap bubbles",
+   "source": "studio-boyama.js (Studio S17, easy)",
+   "theme": "rooms",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "soap bubbles"
+   ]
+  },
+  {
+   "id": "spic_st17_soap_bubbles_medium",
+   "type": "coloring",
+   "title_tr": "sabun ve köpükler",
+   "title_en": "soap bubbles",
+   "source": "studio-boyama.js (Studio S17, medium)",
+   "theme": "rooms",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "soap bubbles"
+   ]
+  },
+  {
+   "id": "spic_st17_water_bottle_easy",
+   "type": "coloring",
+   "title_tr": "sağlıklı su matarası",
+   "title_en": "water bottle",
+   "source": "studio-boyama.js (Studio S17, easy)",
+   "theme": "rooms",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "water bottle"
+   ]
+  },
+  {
+   "id": "spic_st17_water_bottle_medium",
+   "type": "coloring",
+   "title_tr": "sağlıklı su matarası",
+   "title_en": "water bottle",
+   "source": "studio-boyama.js (Studio S17, medium)",
+   "theme": "rooms",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "water bottle"
+   ]
+  },
+  {
+   "id": "spic_st17_five_senses_flower_easy",
+   "type": "coloring",
+   "title_tr": "beş duyu çiçeği",
+   "title_en": "five senses flower",
+   "source": "studio-boyama.js (Studio S17, easy)",
+   "theme": "rooms",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "five senses flower"
+   ]
+  },
+  {
+   "id": "spic_st17_five_senses_flower_medium",
+   "type": "coloring",
+   "title_tr": "beş duyu çiçeği",
+   "title_en": "five senses flower",
+   "source": "studio-boyama.js (Studio S17, medium)",
+   "theme": "rooms",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "five senses flower"
+   ]
+  },
+  {
+   "id": "spic_st17_healthy_breakfast_easy",
+   "type": "coloring",
+   "title_tr": "sağlıklı kahvaltı tabağı",
+   "title_en": "healthy breakfast",
+   "source": "studio-boyama.js (Studio S17, easy)",
+   "theme": "rooms",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "healthy breakfast"
+   ]
+  },
+  {
+   "id": "spic_st17_healthy_breakfast_medium",
+   "type": "coloring",
+   "title_tr": "sağlıklı kahvaltı tabağı",
+   "title_en": "healthy breakfast",
+   "source": "studio-boyama.js (Studio S17, medium)",
+   "theme": "rooms",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "healthy breakfast"
    ]
   },
   {

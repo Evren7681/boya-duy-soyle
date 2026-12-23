@@ -1916,6 +1916,19 @@
    ]
   },
   {
+   "en": "stethoscope",
+   "tr": "stetoskop",
+   "band": "5",
+   "freq": 5,
+   "activities": [
+    "spic_st8_professions_stethoscope_easy",
+    "spic_st8_professions_stethoscope_medium",
+    "spic_st17_stethoscope_easy",
+    "spic_st17_stethoscope_medium",
+    "room_76"
+   ]
+  },
+  {
    "en": "swan",
    "tr": "kuğu",
    "band": "5",
@@ -2199,17 +2212,6 @@
    ]
   },
   {
-   "en": "stethoscope",
-   "tr": "stetoskop",
-   "band": "5",
-   "freq": 3,
-   "activities": [
-    "spic_st8_professions_stethoscope_easy",
-    "spic_st8_professions_stethoscope_medium",
-    "room_76"
-   ]
-  },
-  {
    "en": "barn",
    "tr": "ahır",
    "band": "5",
@@ -2409,6 +2411,16 @@
    ]
   },
   {
+   "en": "doctor bag",
+   "tr": "doktor çantası",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st17_doctor_bag_easy",
+    "spic_st17_doctor_bag_medium"
+   ]
+  },
+  {
    "en": "greenhouse",
    "tr": "sera",
    "band": "6-7",
@@ -2529,6 +2541,16 @@
    ]
   },
   {
+   "en": "happy earth",
+   "tr": "mutlu dünya",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st16_eco_earth_easy",
+    "spic_st16_eco_earth_medium"
+   ]
+  },
+  {
    "en": "kitten care",
    "tr": "yavru kedi bakımı",
    "band": "6-7",
@@ -2639,6 +2661,16 @@
    ]
   },
   {
+   "en": "electric bus",
+   "tr": "elektrikli otobüs",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st16_electric_bus_easy",
+    "spic_st16_electric_bus_medium"
+   ]
+  },
+  {
    "en": "paint roller",
    "tr": "boya rulosu",
    "band": "6-7",
@@ -2669,6 +2701,26 @@
    ]
   },
   {
+   "en": "soap bubbles",
+   "tr": "sabun ve köpükler",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st17_soap_bubbles_easy",
+    "spic_st17_soap_bubbles_medium"
+   ]
+  },
+  {
+   "en": "water bottle",
+   "tr": "sağlıklı su matarası",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st17_water_bottle_easy",
+    "spic_st17_water_bottle_medium"
+   ]
+  },
+  {
    "en": "watering can",
    "tr": "sulama kabı",
    "band": "6-7",
@@ -2676,6 +2728,16 @@
    "activities": [
     "spic_st11_garden_watering_can_easy",
     "spic_st11_garden_watering_can_medium"
+   ]
+  },
+  {
+   "en": "wind turbine",
+   "tr": "rüzgâr değirmeni",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st16_clean_windmill_easy",
+    "spic_st16_clean_windmill_medium"
    ]
   },
   {
@@ -2699,6 +2761,26 @@
    ]
   },
   {
+   "en": "happy bandage",
+   "tr": "kalpli yara bandı",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st17_happy_bandage_easy",
+    "spic_st17_happy_bandage_medium"
+   ]
+  },
+  {
+   "en": "happy bicycle",
+   "tr": "neşeli bisiklet",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st16_eco_bicycle_easy",
+    "spic_st16_eco_bicycle_medium"
+   ]
+  },
+  {
    "en": "pancake tower",
    "tr": "pankek kulesi",
    "band": "6-7",
@@ -2719,6 +2801,16 @@
    ]
   },
   {
+   "en": "recycling bin",
+   "tr": "geri dönüşüm kutusu",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st16_recycle_bin_easy",
+    "spic_st16_recycle_bin_medium"
+   ]
+  },
+  {
    "en": "spring meadow",
    "tr": "ilkbahar çayırı",
    "band": "6-7",
@@ -2726,6 +2818,16 @@
    "activities": [
     "spic_st15_spring_meadow_easy",
     "spic_st15_spring_meadow_medium"
+   ]
+  },
+  {
+   "en": "traffic light",
+   "tr": "trafik lambası",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st16_traffic_light_easy",
+    "spic_st16_traffic_light_medium"
    ]
   },
   {
@@ -2759,6 +2861,26 @@
    ]
   },
   {
+   "en": "rainbow bridge",
+   "tr": "gökkuşağı köprüsü",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st16_wooden_bridge_easy",
+    "spic_st16_wooden_bridge_medium"
+   ]
+  },
+  {
+   "en": "safe crosswalk",
+   "tr": "güvenli yaya geçidi",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st16_safe_crosswalk_easy",
+    "spic_st16_safe_crosswalk_medium"
+   ]
+  },
+  {
    "en": "sand hourglass",
    "tr": "kum saati",
    "band": "6-7",
@@ -2779,6 +2901,16 @@
    ]
   },
   {
+   "en": "vitamin basket",
+   "tr": "vitamin meyve sepeti",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st17_vitamin_basket_easy",
+    "spic_st17_vitamin_basket_medium"
+   ]
+  },
+  {
    "en": "winter snowman",
    "tr": "kış kardan dost",
    "band": "6-7",
@@ -2786,6 +2918,16 @@
    "activities": [
     "spic_st15_winter_snowman_easy",
     "spic_st15_winter_snowman_medium"
+   ]
+  },
+  {
+   "en": "engineer blocks",
+   "tr": "mühendis blok kulesi",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st16_block_castle_easy",
+    "spic_st16_block_castle_medium"
    ]
   },
   {
@@ -2806,6 +2948,36 @@
    "activities": [
     "spic_st13_submarine_yellow_submarine_easy",
     "spic_st13_submarine_yellow_submarine_medium"
+   ]
+  },
+  {
+   "en": "bright toothbrush",
+   "tr": "diş fırçası ve gülüş",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st17_toothbrush_smile_easy",
+    "spic_st17_toothbrush_smile_medium"
+   ]
+  },
+  {
+   "en": "healthy breakfast",
+   "tr": "sağlıklı kahvaltı tabağı",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st17_healthy_breakfast_easy",
+    "spic_st17_healthy_breakfast_medium"
+   ]
+  },
+  {
+   "en": "friendly ambulance",
+   "tr": "neşeli ambulans",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st17_friendly_ambulance_easy",
+    "spic_st17_friendly_ambulance_medium"
    ]
   },
   {
@@ -3067,195 +3239,6 @@
    "freq": 1,
    "activities": [
     "pic_firefighter"
-   ]
-  },
-  {
-   "en": "triceratops",
-   "tr": "triseratops",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_triceratops"
-   ]
-  },
-  {
-   "en": "umbrella",
-   "tr": "şemsiye",
-   "band": "6-7",
-   "freq": 9,
-   "activities": [
-    "pic_umbrella",
-    "story_rainyday",
-    "song_weather",
-    "game_theater",
-    "game_meadow",
-    "game_beach"
-   ]
-  },
-  {
-   "en": "tulip",
-   "tr": "lale",
-   "band": "6-7",
-   "freq": 5,
-   "activities": [
-    "pic_tulip",
-    "game_meadow",
-    "game_crafts",
-    "room_84",
-    "mini_84"
-   ]
-  },
-  {
-   "en": "crab",
-   "tr": "yengeç",
-   "band": "6-7",
-   "freq": 4,
-   "activities": [
-    "pic_crab",
-    "act_a_sea",
-    "game_ocean",
-    "game_beach"
-   ]
-  },
-  {
-   "en": "flag",
-   "tr": "bayrak",
-   "band": "6-7",
-   "freq": 4,
-   "activities": [
-    "pic_flag",
-    "tale_bayram",
-    "game_beach",
-    "game_sports"
-   ]
-  },
-  {
-   "en": "honey",
-   "tr": "bal",
-   "band": "6-7",
-   "freq": 4,
-   "activities": [
-    "pic_honey",
-    "game_kitchen",
-    "room_73",
-    "room_90"
-   ]
-  },
-  {
-   "en": "glass",
-   "tr": "bardak",
-   "band": "6-7",
-   "freq": 3,
-   "activities": [
-    "pic_glass",
-    "game_camp",
-    "room_105"
-   ]
-  },
-  {
-   "en": "sunset",
-   "tr": "gün batımı",
-   "band": "6-7",
-   "freq": 3,
-   "activities": [
-    "room_79",
-    "room_92",
-    "room_105"
-   ]
-  },
-  {
-   "en": "cupcake",
-   "tr": "kek",
-   "band": "6-7",
-   "freq": 3,
-   "activities": [
-    "pic_cupcake",
-    "game_bakery",
-    "room_73"
-   ]
-  },
-  {
-   "en": "mushroom",
-   "tr": "mantar",
-   "band": "6-7",
-   "freq": 3,
-   "activities": [
-    "pic_mushroom",
-    "ptale_bobo_lost_rainbow",
-    "game_camp"
-   ]
-  },
-  {
-   "en": "seahorse",
-   "tr": "denizatı",
-   "band": "6-7",
-   "freq": 3,
-   "activities": [
-    "pic_seahorse",
-    "game_ocean",
-    "room_80"
-   ]
-  },
-  {
-   "en": "starfish",
-   "tr": "deniz yıldızı",
-   "band": "6-7",
-   "freq": 3,
-   "activities": [
-    "pic_starfish",
-    "act_a_sea",
-    "game_ocean"
-   ]
-  },
-  {
-   "en": "blueberry",
-   "tr": "yaban mersini",
-   "band": "6-7",
-   "freq": 3,
-   "activities": [
-    "game_kitchen",
-    "room_73",
-    "room_104"
-   ]
-  },
-  {
-   "en": "toy",
-   "tr": "bir oyuncak",
-   "band": "6-7",
-   "freq": 2,
-   "activities": [
-    "ws_hunt",
-    "room_106"
-   ]
-  },
-  {
-   "en": "goat",
-   "tr": "keçi",
-   "band": "6-7",
-   "freq": 2,
-   "activities": [
-    "pic_goat",
-    "game_farm"
-   ]
-  },
-  {
-   "en": "sock",
-   "tr": "bir çorap",
-   "band": "6-7",
-   "freq": 2,
-   "activities": [
-    "game_theater",
-    "ws_hunt"
-   ]
-  },
-  {
-   "en": "candy",
-   "tr": "şeker",
-   "band": "6-7",
-   "freq": 2,
-   "activities": [
-    "pic_candy",
-    "game_carnival"
    ]
   }
  ],

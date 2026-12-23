@@ -3912,3 +3912,28 @@ html.quiet .a7-win i,html.quiet #hub .hub-a7 .hk-t small{display:none}
 .a7-grid.a7-seas,.a7-grid.a7-pets,.a7-grid.a7-day{grid-template-columns:repeat(2,1fr)}
 @media (min-width:700px){.a7-grid.a7-seas,.a7-grid.a7-pets,.a7-grid.a7-day{grid-template-columns:repeat(4,1fr)}}
 #at7 .a7-tabs{display:grid;grid-template-columns:repeat(3,1fr)}#at7 .a7-tabs .a7-b{min-width:0;padding:8px}
+/* ===== Sprint 8: Sağlık ve doğa rafı (atolye8.js) ===== */
+#at7 .a7-shelf{display:flex;align-items:baseline;gap:8px;margin:14px 0 8px;color:#1d2a6b}#at7 .a7-shelf small{color:#2F5E9E;font-weight:700}
+@media (min-width:900px){#at7 .a7-menu{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+.a8-park .a8-dirt{position:absolute;inset:auto 0 0 0;height:45%;background:repeating-radial-gradient(circle at 20% 80%,rgba(120,90,60,.35) 0 14px,transparent 14px 46px);opacity:calc(1 - var(--c));transition:opacity .6s;pointer-events:none}
+.a8-flw{position:absolute;left:28%;right:4%;bottom:6px;font-size:1.8rem;letter-spacing:.3em;text-align:center;clip-path:inset(0 calc((1 - var(--c))*100%) 0 0);transition:clip-path .6s}
+.a8-tr{top:38%}
+.a8-bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:10px}
+#at7 .a8-bin{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-height:120px;padding:10px 6px;border:3px solid #2B2A4C;border-radius:14px 14px 24px 24px;background:var(--b);color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 5px 0 rgba(43,42,76,.25)}
+#at7 .a8-bin small{color:#fff;opacity:.95}.a8-lid{font-size:1.8rem}#at7 .a8-bin.dim{opacity:.4}.a8-gulp{animation:a8G .5s}@keyframes a8G{40%{transform:scale(1.1)}}
+.a8-ev{display:flex;gap:12px;align-items:center;margin-top:10px;background:#E8F5E9!important}.a8-evi{width:72px;height:72px;flex:0 0 72px}.a8-evi svg{width:100%;height:100%}.a8-ev p{margin:4px 0}
+.a8-kid{position:absolute;left:8%;bottom:12%;font-size:3rem;transition:none}.a8-kid.walk{animation:a8W 1.6s forwards}@keyframes a8W{to{left:70%}}
+#at7 .a8-light{position:absolute;left:50%;top:8%;transform:translateX(-50%);width:72px;height:140px;padding:8px;border:4px solid #2B2A4C;border-radius:24px;background:#2B2A4C;display:flex;flex-direction:column;justify-content:space-around;align-items:center;cursor:pointer;min-height:0}
+.a8-light i{width:44px;height:44px;border-radius:50%;background:#555}.a8-light.red .r{background:#E2463B;box-shadow:0 0 18px #E2463B}.a8-light.green .g{background:#6FBF73;box-shadow:0 0 18px #6FBF73}
+#at7 .a8-sg{display:grid;grid-template-columns:1fr 1fr}#at7 .a8-stop,#at7 .a8-go{min-height:110px;border:3px solid #2B2A4C;border-radius:24px;color:#fff;font:inherit;font-weight:800;font-size:1.2rem;cursor:pointer;box-shadow:0 6px 0 #2B2A4C}
+#at7 .a8-stop{background:#B3261E}#at7 .a8-go{background:#2e7d32}
+.a8-words{grid-template-columns:repeat(3,1fr)}
+.a8-build{touch-action:none}.a8-pal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:8px}@media (max-width:520px){.a8-pal{grid-template-columns:repeat(2,1fr)}}
+#at7 .a8-pc{position:absolute;width:min(22%,110px);aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:transparent;padding:0;cursor:grab;min-height:0;z-index:2}.a8-pc svg{width:100%;height:100%;pointer-events:none}
+.a8-pc.spin svg{animation:a8S 6s linear infinite}.a8-pc.spin.fast svg{animation-duration:1s}@keyframes a8S{to{rotate:360deg}}
+.a8-teddy{display:flex;align-items:center;justify-content:center;font-size:min(22vw,140px)}
+.a8-hab{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}#at7 .a7-pick[aria-pressed="true"]::after{content:"✓";color:#2e7d32;font-weight:900;font-size:1.4rem}
+.a8-brusher{bottom:4%}.a8-sand{height:18px;border:3px solid #2B2A4C;border-radius:999px;background:#fffdf5;overflow:hidden;margin:4px auto 10px;max-width:520px}.a8-sand>i{display:block;height:100%;background:linear-gradient(90deg,#8FD3FF,#4A90E2);transition:width 1s linear}
+.a8-pl{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:4px}.a8-pl li{display:flex;gap:8px;align-items:center}.a8-pl i{margin-left:auto;font-style:normal}
+.a8-pev{padding:8px 10px;border-radius:12px;background:var(--soft)}.a8-ok{color:#2e7d32;font-weight:700}
+html[data-motion="r"] .a8-pc.spin svg,html[data-motion="r"] .a8-kid.walk{animation:none}
