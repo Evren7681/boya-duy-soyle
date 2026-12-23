@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-22.88` (Studio ZIP S3–S6 içe aktarıldı; S6'nın 8 boyama sayfası uygulamada); 2026-12-22'de yayınlandı, 56 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-22.89` (Sprint 2: premium boyama, Studio S1+S2 140 sayfa) |
+| **Canlıda** | `2026-12-22.89` (Sprint 2 premium boyama: 148 Studio sayfası, yaşa göre zorluk, yakınlaştırma, sihirli fırçalar); 2026-12-23'te yayınlandı, 57 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
 | **`main` üzerinde** | `.89` (120 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
