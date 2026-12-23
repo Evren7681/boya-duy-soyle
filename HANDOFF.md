@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-23.91` (Sprint 4: tema motoru, Okyanus + Dinozor haftaları, Kelime Albümü, Ağla Topla + Gölge); 2026-12-23'te yayınlandı, 62 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-23.92` (Sprint 5: cihazda çizim tanıma, kendi kahramanım, drama sahnesi, Umi çiziyor; Studio S10–S11) |
+| **Canlıda** | `2026-12-23.92` (Sprint 5: çizim tanıma, Kahramanım, Sahne, Çiz bakalım, Umi çiziyor; Studio S10–S11); 2026-12-23'te yayınlandı, 65 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
 | **`main` üzerinde** | `.92` (124 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
