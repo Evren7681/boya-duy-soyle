@@ -169,7 +169,7 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 5. Gönder (push ya da zip devri) → deneme yayını → **"canlıya alayım mı?"** diye sor.
 6. Sonda **en yüksek etkili 2–3 sonraki adım** önerisini HANDOFF.md'ye yaz.
 
-## Kaldığımız yer (2026-12-22)
+## Kaldığımız yer (2026-12-23)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.90` (Sprint 3: kasaba ana ekran, tek gezinme, kaşif hitabı, ilk oturum, esnaf; Studio S7–S9); `main`'de `.91` hazır (Sprint 4: tema motoru, Kelime Albümü, Ağla Topla + Gölge), canlıya alınmak için onay bekliyor. Sırada Sprint 5. Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.91` (Sprint 4: tema motoru, Kelime Albümü, Ağla Topla + Gölge), `main` ile aynı. Sırada Sprint 5. Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.
