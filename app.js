@@ -542,7 +542,7 @@ function showAgeWelcome(){const A=AP(),m=byId(A.mascot)||PICS[0],M=myMascot();
 $('awGo').onclick=()=>{$('ageWel').classList.remove('on');SFX.ok()};
 const trNorm=s=>(s||'').toLocaleLowerCase('tr').trim();
 $('picQ').addEventListener('input',()=>renderHome());
-const sibs=(p,ex)=>{let a=CPICS().filter(x=>x.th===p.th&&x!==ex&&ageOK(x));if(a.length<5){const t=THEMES.find(t=>t.id===p.th),ids=t?GROUPS.find(g=>g.id===t.g).subs.map(s=>s.id):[p.th];a=PICS.filter(x=>ids.includes(x.th)&&x!==ex&&x.th!=='numbers'&&ageOK(x));if(a.length<3)a=agePics().filter(x=>x!==ex&&x.th!=='numbers')}return a};
+const sibs=(p,ex)=>{let a=PICS.filter(x=>x.th===p.th&&x!==ex&&ageOK(x));if(a.length<5){const t=THEMES.find(t=>t.id===p.th),ids=t?GROUPS.find(g=>g.id===t.g).subs.map(s=>s.id):[p.th];a=PICS.filter(x=>ids.includes(x.th)&&x!==ex&&x.th!=='numbers'&&ageOK(x));if(a.length<3)a=agePics().filter(x=>x!==ex&&x.th!=='numbers')}return a};
 // Oyun Güneşi (sure.js): çocukta rakam yok; güneş/ay süre ilerledikçe alçalır. Dakikalar yalnızca ebeveyn panelinde
 function updTimer(){const el=$('pSun');if(!el||!P)return;const used=day().sec,L=P.limit*60,ph=PlaySun.phase(used,L),moon=isCalm()||TimeOfDay.part(new Date())==='evening',k=ph+'|'+moon+'|'+Math.round(PlaySun.frac(used,L)*100);
   if(el.dataset.k===k)return;el.dataset.k=k;el.innerHTML=PlaySun.svg(used,L,{moon});el.setAttribute('aria-label',PlaySun.label(used,L));el.dataset.ph=ph}
@@ -894,6 +894,8 @@ function nextRound(){if(!run||scr!=='fun')return;run.pop=false;run.hinted=false;
   // akıllı kelime döngüsü: zamanı gelen bir kelime bu turun hedefi olabilir (turda en çok 2, 3–4 yaşta 1)
   else if(run.pri&&run.pri.length){const w=run.pri.shift();run.tw=w;pic=byId(w)}
   else{run.rv=run.rv||[];const w=WordLoop.pickRound(loopDue(),run.rv,young()?1:2);if(w){run.rv.push(w);run.tw=w;pic=byId(w)}}
+  // Sprint 9: oyunlar yalnız oyun resimleriyle oynanır; Studio boyama sayfası (öğrenilmiş / son boyanan) eşdeğer oyun resmine ya da yaşa uygun bir resme döner
+  if(!pic||pic.studio){const g=pic&&gameP(pic.id);pic=g||shuf(agePics())[0]||PICS[0];if(run.tw)run.tw=g?g.id:null}
   GAMES[k]()}
 const tgt=pool=>{const w=run&&run.tw&&byId(run.tw);return w&&pool.includes(w)?w:shuf(pool)[0]};
 function surprise(){startRun(null,{from:'surprise'})}

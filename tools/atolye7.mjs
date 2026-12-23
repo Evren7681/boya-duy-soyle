@@ -12,7 +12,7 @@ const L={
   s_bakery:'S14/scenes/scene_bakery_oven_kitchen.svg',s_world:'S14/scenes/scene_world_kitchen_table.svg',s_clock:'S14/scenes/scene_sunny_clock_tower.svg',
   s_vet:'S15/scenes/scene_vet_clinic_room.svg',s_garden:'S15/scenes/scene_pet_care_garden.svg',s_seasons:'S15/scenes/scene_four_seasons_wheel.svg',s_quiz:'S15/scenes/scene_bilingual_quiz_stage.svg',
   // karakterler
-  c_umi_baker:'S14/characters/char_umi_baker.svg',c_babi_baker:'S14/characters/char_babi_baker.svg',c_umi_clock:'S14/characters/char_umi_clockmaker.svg',
+  c_umi_baker:'S14/characters/char_umi_baker.svg',c_babi_baker:'S14/characters/char_babi_baker.svg',c_umi_clock:'S14/characters/char_umi_clockmaker.svg',c_babi_clock:'S14/characters/char_babi_clockmaker.svg',s_flash:'S14/scenes/scene_flashcard_study_nook.svg',
   c_umi_vet:'S15/characters/char_umi_vet.svg',c_babi_vet:'S15/characters/char_babi_vet.svg',c_umi_seasons:'S15/characters/char_umi_seasons.svg',c_babi_quiz:'S15/characters/char_babi_quiz_host.svg',
   // fırın
   cupcake:'S14/stickers/stk_food_cupcake.svg',pancake:'S14/stickers/stk_food_pancake.svg',pizza:'S14/stickers/stk_food_pizza.svg',croissant:'S14/stickers/stk_food_croissant.svg',

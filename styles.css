@@ -3937,3 +3937,27 @@ html.quiet .a7-win i,html.quiet #hub .hub-a7 .hk-t small{display:none}
 .a8-pl{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:4px}.a8-pl li{display:flex;gap:8px;align-items:center}.a8-pl i{margin-left:auto;font-style:normal}
 .a8-pev{padding:8px 10px;border-radius:12px;background:var(--soft)}.a8-ok{color:#2e7d32;font-weight:700}
 html[data-motion="r"] .a8-pc.spin svg,html[data-motion="r"] .a8-kid.walk{animation:none}
+/* ===== Sprint 9: Kasabada bugün rafı + kasaba sokağı (kasaba-raf.js) ===== */
+#hub .hub-raf{margin:10px 0}#hub .hr-h{display:flex;align-items:baseline;gap:8px;margin:0 0 6px;color:#1d2a6b;font-size:1.05rem}#hub .hr-h small{color:#2F5E9E;font-weight:700}
+html.quiet #hub .hr-h{display:none}
+#hub .hr-row{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;-webkit-overflow-scrolling:touch}
+#hub .hr-row>*{flex:0 0 min(80%,320px);scroll-snap-align:start;margin:0!important}
+@media (min-width:900px){#hub .hr-row>*{flex-basis:calc(50% - 6px)}}
+#hub .hub-street{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 4px}
+#hub .hs-sign{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:96px;padding:6px;border:3px solid #2B2A4C;border-radius:18px 18px 8px 8px;background:#FFF4CC;color:#1d2a6b;font:inherit;cursor:pointer;box-shadow:0 5px 0 rgba(43,42,76,.18)}
+#hub .hs-sign .hs-ic{font-size:2rem}#hub .hs-sign small{color:#2F5E9E;font-weight:700}html.quiet #hub .hs-sign b,html.quiet #hub .hs-sign small{display:none}
+#hub .hs-sign.hs-week{background:#E3F0FD;animation:hsGlow 2.4s ease-in-out infinite}.hs-star{position:absolute;top:-8px;right:-6px;font-style:normal;font-size:1.3rem}
+@keyframes hsGlow{50%{box-shadow:0 0 0 6px rgba(255,212,92,.7),0 5px 0 rgba(43,42,76,.18)}}html[data-motion="r"] #hub .hs-sign.hs-week{animation:none}
+#hub .hr-row .hub-ks{flex-wrap:wrap;row-gap:6px}#hub .hr-row .hub-ks .hk-t{min-width:0}
+#hub .hr-row .a7-win{flex:1 0 100%;flex-direction:row;justify-content:center;gap:8px;padding:2px 8px}
+/* Sprint 9: kutlama arka planı, dünya mutfağı, ebeveyn atölye kartı */
+#at7 .a7-done.a7-cel{position:relative;overflow:hidden}.a7-celbg{position:absolute;inset:0;opacity:.35;pointer-events:none}.a7-celbg svg{width:100%;height:100%}.a7-done.a7-cel>*:not(.a7-celbg){position:relative}
+.a7-world{margin-top:12px}
+.pa-w{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.pa-w span{padding:3px 10px;border-radius:999px;background:var(--soft);font-size:.85rem}
+.a8-praise{display:inline-block;width:28px;height:28px;vertical-align:middle;margin-right:6px}.a8-praise svg{width:100%;height:100%}
+.st-story{margin:8px auto 12px;max-width:640px;padding:12px;border:3px solid #2B2A4C;border-radius:22px;background:#fffdf5;color:#1d2a6b}.st-story h3{margin:0 0 8px;display:flex;gap:8px;align-items:baseline}.st-story h3 small{color:#2F5E9E}
+.ss-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.ss-c{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:16px;background:#E8F1FC;text-align:center}.ss-i{font-size:2rem}
+html.quiet .st-story h3 small,html.quiet .ss-c small{display:none}
+.st-story h3{padding-right:84px}
+#hub .hub-street.hs-4{grid-template-columns:repeat(4,1fr)}#hub .hub-street .hd-kutu.hd-street{position:relative!important;left:auto!important;top:auto!important;right:auto;bottom:auto;width:auto;height:auto;min-height:96px;margin:0;transform:none}
+@media (max-width:600px){#hub .hub-street.hs-4{grid-template-columns:repeat(2,1fr)}}

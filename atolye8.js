@@ -26,7 +26,7 @@
     guide(`Where does the ${it[2]} go?`,`${cap(it[3])} hangi kutuya gider?`)}
   function gPick(k){if(!S||S.k!=='geri')return;const it=S.left[S.done],b=document.querySelector(`[data-gb="${k}"]`);
     if(k===it[1]){SFX.ok();S.done++;$a('a8Park').style.setProperty('--c',S.done/TRASH.length);b.classList.add('a8-gulp');const bn=BINS.find(x=>x[0]===k);
-      guide(`Yes! ${cap(bn[3])} bin!`,`Evet! ${cap(it[3])} ${bn[2]} kutusuna!`);try{heard(it[2],it[3],'geri');heard('recycle','geri dönüştür','geri')}catch(e){}setTimeout(gNext,1100)}
+      guide(`Yes! ${cap(bn[3])} bin!`,`Evet! ${cap(it[3])} ${bn[2]} kutusuna!`);try{H.hw(it[2],it[3],'geri');H.hw('recycle','geri dönüştür','geri')}catch(e){}setTimeout(gNext,1100)}
     else{SFX.tap();S.tries++;b.classList.add('dim');const bn=BINS.find(x=>x[0]===it[1]);guide(`Hmm, try another bin!`,S.tries>1?`${cap(it[3])} ${bn[2]} kutusuna gider.`:'Hımm, başka bir kutu deneyelim!');
       if(S.tries>1){const r=document.querySelector(`[data-gb="${it[1]}"]`);if(r)r.classList.add('a7-glow')}}}
   function gEnd(){SFX.win();guide('The park is clean! Thank you, eco hero!','Park tertemiz oldu! Teşekkürler doğa kahramanı!');try{celebrate(()=>{})}catch(e){}
@@ -43,7 +43,7 @@
   function tLight(){S.light=S.light==='red'?'green':'red';const l=$a('a8Light');l.className='a8-light '+S.light;SFX.tap();guide(S.light==='red'?'Red light!':'Green light!',S.light==='red'?'Kırmızı ışık!':'Yeşil ışık!')}
   function tAct(a){if(!S||S.k!=='trafik')return;const ok=(a==='go'&&S.light==='green')||(a==='stop'&&S.light==='red');
     if(ok){SFX.ok();if(a==='go'){const k=$a('a8Kid');k.classList.remove('walk');void k.offsetWidth;k.classList.add('walk');guide('Look left, look right... Go!','Sola bak, sağa bak... Geç!')}else guide('Good! Stop and wait.','Aferin! Durduk, yeşili bekliyoruz.');
-      try{heard(a,a==='go'?'geç':'dur','trafik')}catch(e){}S.n++;if(S.n===4){const first=H.badge('trafik');setTimeout(()=>H.done(first?'m_traffic':'','Trafik kaptanı','Traffic captain','trafik',()=>trafik()),1200)}}
+      try{H.hw(a,a==='go'?'geç':'dur','trafik')}catch(e){}S.n++;if(S.n===4){const first=H.badge('trafik');setTimeout(()=>H.done(first?'m_traffic':'','Trafik kaptanı','Traffic captain','trafik',()=>trafik()),1200)}}
     else{SFX.tap();guide(S.light==='red'?'Stop! The light is red.':'It is green. You can go!',S.light==='red'?'Dur! Işık kırmızı, yeşili bekleyelim.':'Işık yeşil, geçebiliriz!')}}
   // ---------- 3) Minik Mühendis ----------
   const BLK=[['b_arch','arch','kemer'],['b_bridge','bridge','köprü'],['b_gear','gear','dişli'],['b_windmill','wind turbine','rüzgâr türbini']];
@@ -54,7 +54,7 @@
     guide('Build something amazing!','Bir şey inşa edelim! Bir bloğa dokun.');bBind()}
   function bAdd(k){if(S.items.length>=12){guide('Wow, a big build!','Kocaman bir yapı oldu!');return}const b=BLK.find(x=>x[0]===k),i=S.items.length;S.items.push({k,x:30+(i%4)*14,y:40+Math.floor(i/4)*16});SFX.pop();
     $a('a8Build').insertAdjacentHTML('beforeend',`<button class="a8-pc${/gear|windmill/.test(k)?' spin':''}" data-pi="${i}" style="left:${S.items[i].x}%;top:${S.items[i].y}%" aria-label="${b[2]}">${art(k)}</button>`);
-    guide(cap(b[1])+'!',cap(b[2])+'!');try{heard(b[1],b[2],'muhendis')}catch(e){}}
+    guide(cap(b[1])+'!',cap(b[2])+'!');try{H.hw(b[1],b[2],'muhendis')}catch(e){}}
   function bBind(){const st=$a('a8Build');let d=null;
     st.addEventListener('pointerdown',e=>{const b=e.target.closest('.a8-pc');if(!b)return;e.preventDefault();d={i:+b.dataset.pi,b,m:false,sx:e.clientX,sy:e.clientY};try{b.setPointerCapture(e.pointerId)}catch(_){}});
     st.addEventListener('pointermove',e=>{if(!d)return;if(Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>6)d.m=true;if(!d.m)return;const r=st.getBoundingClientRect(),it=S.items[d.i];
@@ -77,7 +77,7 @@
       <div class="a7-bub"><b lang="en">Teddy feels sick.</b><small>Oyuncak ayı hasta. Ona bakalım!</small></div></div>
       <div class="a7-tools">${DT.map(t=>`<button class="a7-tool" data-dk="${t[0]}" aria-label="${t[4]}">${art(t[0])}<b>${cap(t[4])}</b></button>`).join('')}</div>`;
     guide('Teddy feels sick. Can you help, doctor?','Oyuncak ayı hasta. Ona yardım eder misin doktor?')}
-  function dTool(k){if(!S||S.k!=='doc'||S.done[k])return;const t=DT.find(x=>x[0]===k);S.done[k]=1;SFX.pop();guide(t[1],t[2]);try{heard(t[3],t[4],'doktor')}catch(e){}
+  function dTool(k){if(!S||S.k!=='doc'||S.done[k])return;const t=DT.find(x=>x[0]===k);S.done[k]=1;SFX.pop();guide(t[1],t[2]);try{H.hw(t[3],t[4],'doktor')}catch(e){}
     document.querySelector(`[data-dk="${k}"]`).classList.add('done');const p=$a('a8Pat');p.classList.remove('a7-wig');void p.offsetWidth;p.classList.add('a7-wig');p.style.setProperty('--h',Object.keys(S.done).length/4);
     if(Object.keys(S.done).length===4)setTimeout(()=>{p.classList.remove('sad');p.querySelector('.a7-mood').textContent='😊';SFX.win();guide('Teddy feels better now!','Oyuncak ayı iyileşti! Teşekkürler doktor!');
       const first=H.badge('doktor');try{celebrate(()=>{})}catch(e){}setTimeout(()=>H.done(first?'m_doctor':'','Minik doktor','Mini doctor','doktor',()=>doktor()),900)},700)}
@@ -89,7 +89,7 @@
       <div class="a7-grid a7-seas">${opts.map(o=>`<button class="a7-pick" data-sn="${o[0]}" aria-label="${o[4]}">${art(o[0])}<b>${cap(o[4])}</b><small lang="en">${o[3]}</small></button>`).join('')}</div>`;
     guide(`What do we use to ${a[1]}?`,`Ne ile ${a[2].replace(/mak$|mek$/,'rız')}?`)}
   function sPick(k){if(!S||S.k!=='sense')return;const a=S.order[S.q],b=document.querySelector(`[data-sn="${k}"]`);
-    if(k===a[0]){SFX.ok();guide(`Yes! We ${a[1]} with our ${a[3]}!`,`Evet! ${cap(a[4])} ile ${a[2].replace(/mak$|mek$/,'rız')}!`);try{heard(a[3],a[4],'duyu');heard(a[1],a[2],'duyu')}catch(e){}S.q++;
+    if(k===a[0]){SFX.ok();guide(`Yes! We ${a[1]} with our ${a[3]}!`,`Evet! ${cap(a[4])} ile ${a[2].replace(/mak$|mek$/,'rız')}!`);try{H.hw(a[3],a[4],'duyu');H.hw(a[1],a[2],'duyu')}catch(e){}S.q++;
       if(S.q>=SEN.length){const first=H.badge('duyu');setTimeout(()=>H.done(first?'m_doctor':'','Beş duyu kâşifi','Five senses explorer','doktor',()=>{doktor();setTimeout(dSense,30)}),1000)}else setTimeout(sQ,1300)}
     else{SFX.tap();b.classList.add('dim');S.tries++;guide('Try again!','Bir daha düşünelim!');if(S.tries>1){const r=document.querySelector(`[data-sn="${a[0]}"]`);if(r)r.classList.add('a7-glow')}}}
   // ---------- 5) Sağlıklı Gün ----------
@@ -99,7 +99,7 @@
       <div class="a7-grid a8-hab">${HAB.map(h=>`<button class="a7-pick${t.includes(h[0])?' happy':''}" data-hb="${h[0]}" aria-pressed="${t.includes(h[0])}" aria-label="${h[2]}">${art(h[0])}<b>${cap(h[2])}</b><small lang="en">${h[1]}</small></button>`).join('')}</div>
       <div class="a7-row"><button class="a7-b" id="a8Brush">${qBtn('🪥','Fırçalama şarkısı')}</button>${back}</div>`;
     guide('What healthy things did you do today?','Bugün sağlıklı neler yaptın?')}
-  function hTog(k){const s=st(),d=dk(),t=s.rut[d]=s.rut[d]||[];const i=t.indexOf(k),h=HAB.find(x=>x[0]===k);if(i>=0)t.splice(i,1);else{t.push(k);try{heard(h[1],h[2],'saglik')}catch(e){}}
+  function hTog(k){const s=st(),d=dk(),t=s.rut[d]=s.rut[d]||[];const i=t.indexOf(k),h=HAB.find(x=>x[0]===k);if(i>=0)t.splice(i,1);else{t.push(k);try{H.hw(h[1],h[2],'saglik')}catch(e){}}
     const ks=Object.keys(s.rut).sort();while(ks.length>14)delete s.rut[ks.shift()];save();const b=document.querySelector(`[data-hb="${k}"]`);b.classList.toggle('happy',i<0);b.setAttribute('aria-pressed',String(i<0));
     if(i<0){SFX.ok();guide(cap(h[1])+'! Well done!',`${cap(h[2])}! Aferin!`)}else SFX.tap();
     if(t.length===HAB.length&&i<0){const first=H.badge('saglik');setTimeout(()=>H.done(first?'m_healthy':'','Sağlıklı yıldız','Healthy star','saglik',()=>saglik()),900)}}
@@ -114,7 +114,7 @@
   $('at7').addEventListener('click',e=>{const t=e.target;let b;
     if((b=t.closest('[data-gb]')))return gPick(b.dataset.gb);
     if(t.closest('[data-tl]'))return tLight();if((b=t.closest('[data-ts]')))return tAct(b.dataset.ts);
-    if((b=t.closest('[data-tw]'))){const w={bicycle:['bicycle','bisiklet'],ebus:['electric bus','elektrikli otobüs'],crosswalk:['crosswalk','yaya geçidi']}[b.dataset.tw];SFX.pop();guide(cap(w[0])+'!',cap(w[1])+'!');try{heard(w[0],w[1],'trafik')}catch(x){}return}
+    if((b=t.closest('[data-tw]'))){const w={bicycle:['bicycle','bisiklet'],ebus:['electric bus','elektrikli otobüs'],crosswalk:['crosswalk','yaya geçidi']}[b.dataset.tw];SFX.pop();guide(cap(w[0])+'!',cap(w[1])+'!');try{H.hw(w[0],w[1],'trafik')}catch(x){}return}
     if((b=t.closest('[data-bk]')))return bAdd(b.dataset.bk);if(t.closest('#a8Save'))return bSave();
     if(t.closest('#a8Clear')){SFX.tap();S.items=[];document.querySelectorAll('#a8Build .a8-pc').forEach(x=>x.remove());return}
     if((b=t.closest('[data-dt]'))){SFX.tap();document.querySelectorAll('[data-dt]').forEach(x=>x.classList.toggle('on',x===b));return b.dataset.dt==='sense'?dSense():dDoc()}
@@ -128,11 +128,11 @@
   function parCard(){const pl=$('pPlan');if(!pl||!P)return;let c=$('pAferin');if(!c){pl.insertAdjacentHTML('beforebegin','<div class="card" id="pAferin" data-pt="plan"></div>');c=$('pAferin')}
     const s=st(),days=[];for(let i=6;i>=0;i--)days.push(dkOff(i));
     const cnt=HAB.map(h=>[h,days.filter(d=>(s.rut[d]||[]).includes(h[0])).length]);const ev=s.ev;
-    c.innerHTML=`<h3>Aile aferin kartı</h3><p class="small" style="margin:0 0 8px">Çocuğunuzun bu hafta "Sağlıklı Gün"de işaretledikleri. Eksik gün sayılmaz; birlikte konuşup övün.</p>
+    c.innerHTML=`<h3><span class="a8-praise" aria-hidden="true">${art('i_praise')}</span>Aile aferin kartı</h3><p class="small" style="margin:0 0 8px">Çocuğunuzun bu hafta "Sağlıklı Gün"de işaretledikleri. Eksik gün sayılmaz; birlikte konuşup övün.</p>
       <ul class="a8-pl">${cnt.map(([h,n])=>`<li><b>${cap(h[2])}</b> <span lang="en">${h[1]}</span><i>${n?'⭐'.repeat(Math.min(7,n)):'–'}</i></li>`).join('')}</ul>
       ${ev?`<div class="a8-pev"><b>Ev görevi:</b> Bir şişeyi birlikte geri dönüşüme atın. ${ev.done?'<span class="a8-ok">✓ Yapıldı, İyilik Ağacı\'na yaprak eklendi</span>':'<button class="btn sm" id="pEvOk">Yaptık ✓</button>'}</div>`:''}`}
   document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#pEvOk'))return;const s=st();if(!s.ev||s.ev.done)return;s.ev.done=1;
     try{vtAdd('leaf','green','mission')}catch(x){save()}SFX.ok();parCard()});
-  SHOW_HOOKS.push(id=>{if(id==='parent')parCard();if(id!=='at7')clearInterval(brT)});
+  SHOW_HOOKS.push(id=>{if(id==='parent'){parCard();load().then(()=>{if($('pAferin'))parCard()}).catch(()=>{})}if(id!=='at7')clearInterval(brT)});
   window.BDS_AT8={load,get state(){return S},st};
 })();

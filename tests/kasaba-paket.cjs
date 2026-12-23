@@ -114,7 +114,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(!await p.$('#vTerra .ter-cr[data-ml="pc_pk_elephant"] image.cr-anim.cr-hop'))fail('teraryumda fil canlanmıyor');
     await p.evaluate(()=>{window.__said.length=0});await p.click('#vTerra .ter-cr[data-ml="pc_pk_elephant"]',{force:true});await wait(p,200);if(!/purple and yellow elephant/.test(await said(p)))fail('teraryumda dokununca övgü yok: '+await said(p));
     await p.click('#vTerra #care-watering-can',{force:true});await wait(p,300);if(!await p.$('#terrarium-bloom-layer .ter-bloom'))fail('sulama kabı çiçek büyütmedi');if(!/plants are growing/.test(await said(p)))fail('sulama cümlesi yok');
-    await p.click('#vTerra #care-fruit-basket',{force:true});await wait(p,250);if(!await p.$('#vTerra image.cr-jump'))fail('meyve sepeti canlıları zıplatmadı');
+    await p.click('#vTerra #care-fruit-basket',{force:true});if(!await p.waitForSelector('#vTerra image.cr-jump',{state:'attached',timeout:1200}).catch(()=>null))fail('meyve sepeti canlıları zıplatmadı');
     await p.click('#vTerra #care-wind-chime',{force:true});await wait(p,250);if(!await p.$('#vTerra image.cr-dance'))fail('rüzgar çanı dans ettirmedi');
     // kasaba bahçesi
     await p.evaluate(()=>{__t.show('journey',{tab:1})});await wait(p,600);

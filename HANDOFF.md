@@ -7,12 +7,20 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-23.95` (Sprint 8: Sağlık ve doğa rafı; Studio S16–S17, 340 boyama sayfası); 2026-12-23'te yayınlandı, 75 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.95` (128 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-23.96` (Sprint 9) — kullanıcı onayı bekleniyor |
+| **`main` üzerinde** | `.96` (130 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.96` Sprint 9: Toparla ve parlat**
+   - **Gerçek hata düzeltildi:** oyunlar (Bul bakalım vb.) Studio boyama sayfalarını kart olarak gösterebiliyordu ("turtle doctor"); `sibs()` artık yalnız `PICS`, `nextRound` Studio resmini oyun eşdeğerine (`gameP`) çevirir. `nazik` testinin ara ara düşmesinin sebebi buydu. Test `tests/oyun-studio.cjs`.
+   - **Ana ekran** (`kasaba-raf.js`): Keşif / Atölyeler / Kahramanım / Tema kartları "Kasabada bugün" yatay rafında (kaldırılmadı, taşındı); haritanın altında Fırın / Klinik / Park tabelaları (96 px, atölyeyi doğrudan açar);
+     haftanın atölyesi tabelası parlar (öneri B; tema okyanus → Veteriner, dinozor → Geri Dönüşüm, yoksa haftaya göre).
+   - **Akşam kapanışı** (öneri A): `#stopStory` "Bugün kasabada" — o gün girilen atölyelerden en çok 3 kart + Umi'nin tek cümlelik anlatımı (`P.at7.day`).
+   - **Ebeveyn Gelişim:** `#pAtolye` "Atölyelerde neler yaptı?" (tamamlanan atölyeler, keşif sayısı, bu hafta duyulan atölye kelimeleri `P.at7.w`, kelime köşesi sahneli yazdırma). Aferin kartına aile aferin ikonu.
+   - **Studio görselleri:** şenlik sahneleri rozet kutlamasında, dünya mutfağı sofrası fırında ("pizza İtalya'dan…"), saat ustası Babi Günüm'de.
+   - **Ses listesi** Sprint 4–9 modüllerini de okur (+130 cümle, 9.398). `kasaba-paket` testi sabit bekleme yerine duruma bakar.
 1. **`.95` Sprint 8: "Sağlık ve doğa" rafı; Studio S16–S17**
    - S16–S17: 100 dosya, 0 kurala uymayan (yaş bandı / düz yol / bilim eşlemeleri raporda). 40 boyama sayfası → 340. Yeni tema eşlemeleri: eco_recycling→plants, traffic_vehicles→land, healthy_body→rooms, mini_doctor→helpers. 6 yeni kostüm (35).
    - Atölye ekranı (`atolye7.js`) iki raflı: "Kasaba işleri" + "Sağlık ve doğa"; başka modül `BDS_AT7.addRoom/addBadge/addMilestone` ve ortak yardımcılar `BDS_AT7.h` ile bölüm ekler.
