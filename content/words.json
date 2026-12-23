@@ -1262,6 +1262,18 @@
    ]
   },
   {
+   "en": "sandcastle",
+   "tr": "kumdan kale",
+   "band": "5",
+   "freq": 4,
+   "activities": [
+    "pic_sandcastle",
+    "spic_st10_beach_sandcastle_easy",
+    "spic_st10_beach_sandcastle_medium",
+    "unit_u6"
+   ]
+  },
+  {
    "en": "lemon",
    "tr": "limon",
    "band": "5",
@@ -1469,16 +1481,6 @@
    ]
   },
   {
-   "en": "sandcastle",
-   "tr": "kumdan kale",
-   "band": "5",
-   "freq": 2,
-   "activities": [
-    "pic_sandcastle",
-    "unit_u6"
-   ]
-  },
-  {
    "en": "watermelon",
    "tr": "karpuz",
    "band": "5",
@@ -1643,6 +1645,34 @@
    ]
   },
   {
+   "en": "sailboat",
+   "tr": "yelkenli",
+   "band": "5",
+   "freq": 8,
+   "activities": [
+    "pic_sailboat",
+    "spic_st7_ocean_sailboat_easy",
+    "spic_st7_ocean_sailboat_medium",
+    "spic_st10_beach_sailboat_easy",
+    "spic_st10_beach_sailboat_medium",
+    "ptale_brave_little_boat"
+   ]
+  },
+  {
+   "en": "sunflower",
+   "tr": "ayçiçeği",
+   "band": "5",
+   "freq": 8,
+   "activities": [
+    "pic_sunflower",
+    "pic_pk_sunflower",
+    "spic_st11_garden_sunflower_easy",
+    "spic_st11_garden_sunflower_medium",
+    "ptale_tiny_seed_waits",
+    "game_science"
+   ]
+  },
+  {
    "en": "fox",
    "tr": "tilki",
    "band": "5",
@@ -1755,34 +1785,6 @@
    ]
   },
   {
-   "en": "sailboat",
-   "tr": "yelkenli",
-   "band": "5",
-   "freq": 6,
-   "activities": [
-    "pic_sailboat",
-    "spic_st7_ocean_sailboat_easy",
-    "spic_st7_ocean_sailboat_medium",
-    "ptale_brave_little_boat",
-    "game_train",
-    "room_85"
-   ]
-  },
-  {
-   "en": "sunflower",
-   "tr": "ayçiçeği",
-   "band": "5",
-   "freq": 6,
-   "activities": [
-    "pic_sunflower",
-    "pic_pk_sunflower",
-    "ptale_tiny_seed_waits",
-    "game_science",
-    "room_84",
-    "mini_84"
-   ]
-  },
-  {
    "en": "fire truck",
    "tr": "itfaiye aracı",
    "band": "5",
@@ -1872,6 +1874,19 @@
     "ptale_water_drop_journey",
     "game_farm",
     "ws_terra"
+   ]
+  },
+  {
+   "en": "ladybug",
+   "tr": "uğur böceği",
+   "band": "5",
+   "freq": 5,
+   "activities": [
+    "pic_ladybug",
+    "spic_st11_garden_ladybug_easy",
+    "spic_st11_garden_ladybug_medium",
+    "game_camp",
+    "game_meadow"
    ]
   },
   {
@@ -1982,6 +1997,17 @@
    ]
   },
   {
+   "en": "crown",
+   "tr": "taç",
+   "band": "5",
+   "freq": 3,
+   "activities": [
+    "spic_st10_fairy_crown_easy",
+    "spic_st10_fairy_crown_medium",
+    "game_toyshop"
+   ]
+  },
+  {
    "en": "towel",
    "tr": "havlu",
    "band": "5",
@@ -1990,6 +2016,17 @@
     "pic_towel",
     "story_bathbed",
     "game_routine"
+   ]
+  },
+  {
+   "en": "castle",
+   "tr": "şato",
+   "band": "5",
+   "freq": 3,
+   "activities": [
+    "spic_st10_fairy_castle_easy",
+    "spic_st10_fairy_castle_medium",
+    "ws_mystory"
    ]
   },
   {
@@ -2059,6 +2096,17 @@
    ]
   },
   {
+   "en": "seashell",
+   "tr": "deniz kabuğu",
+   "band": "5",
+   "freq": 3,
+   "activities": [
+    "spic_st10_beach_seashell_easy",
+    "spic_st10_beach_seashell_medium",
+    "room_108"
+   ]
+  },
+  {
    "en": "astronaut",
    "tr": "astronot",
    "band": "5",
@@ -2067,6 +2115,17 @@
     "pic_astronaut",
     "spic_st6_space_astronaut_easy",
     "spic_st6_space_astronaut_medium"
+   ]
+  },
+  {
+   "en": "palm tree",
+   "tr": "palmiye",
+   "band": "5",
+   "freq": 3,
+   "activities": [
+    "pic_palm",
+    "spic_st10_beach_palm_tree_easy",
+    "spic_st10_beach_palm_tree_medium"
    ]
   },
   {
@@ -2151,9 +2210,18 @@
    ]
   },
   {
+   "en": "brown",
+   "tr": "kahverengi",
+   "band": "6-7",
+   "freq": 1,
+   "activities": [
+    "unit_u5"
+   ]
+  },
+  {
    "en": "shell",
    "tr": "deniz kabuğu",
-   "band": "5",
+   "band": "6-7",
    "freq": 2,
    "activities": [
     "pic_shell",
@@ -2163,7 +2231,7 @@
   {
    "en": "spoon",
    "tr": "kaşık",
-   "band": "5",
+   "band": "6-7",
    "freq": 2,
    "activities": [
     "pic_spoon",
@@ -2173,7 +2241,7 @@
   {
    "en": "puppet",
    "tr": "kukla",
-   "band": "5",
+   "band": "6-7",
    "freq": 2,
    "activities": [
     "tpic_pinocchio",
@@ -2183,7 +2251,7 @@
   {
    "en": "builder",
    "tr": "inşaat ustası",
-   "band": "5",
+   "band": "6-7",
    "freq": 2,
    "activities": [
     "pic_builder",
@@ -2193,20 +2261,11 @@
   {
    "en": "captain",
    "tr": "kaptan",
-   "band": "5",
+   "band": "6-7",
    "freq": 2,
    "activities": [
     "pic_captain",
     "game_passport"
-   ]
-  },
-  {
-   "en": "brown",
-   "tr": "kahverengi",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "unit_u5"
    ]
   },
   {
@@ -2270,6 +2329,36 @@
    ]
   },
   {
+   "en": "greenhouse",
+   "tr": "sera",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st11_garden_greenhouse_easy",
+    "spic_st11_garden_greenhouse_medium"
+   ]
+  },
+  {
+   "en": "paper boat",
+   "tr": "kâğıt gemi",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st11_origami_paper_boat_easy",
+    "spic_st11_origami_paper_boat_medium"
+   ]
+  },
+  {
+   "en": "paper kite",
+   "tr": "kâğıt uçurtma",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st11_origami_paper_kite_easy",
+    "spic_st11_origami_paper_kite_medium"
+   ]
+  },
+  {
    "en": "teddy bear",
    "tr": "oyuncak ayı",
    "band": "6-7",
@@ -2310,6 +2399,16 @@
    ]
   },
   {
+   "en": "paper crane",
+   "tr": "kâğıt turna",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st11_origami_paper_crane_easy",
+    "spic_st11_origami_paper_crane_medium"
+   ]
+  },
+  {
    "en": "stegosaurus",
    "tr": "yapraklı dinozor",
    "band": "6-7",
@@ -2330,6 +2429,16 @@
    ]
   },
   {
+   "en": "watering can",
+   "tr": "sulama kabı",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st11_garden_watering_can_easy",
+    "spic_st11_garden_watering_can_medium"
+   ]
+  },
+  {
    "en": "birthday cake",
    "tr": "doğum günü pastası",
    "band": "6-7",
@@ -2337,6 +2446,26 @@
    "activities": [
     "spic_st8_festival_birthday_cake_easy",
     "spic_st8_festival_birthday_cake_medium"
+   ]
+  },
+  {
+   "en": "paper windmill",
+   "tr": "kâğıt rüzgar gülü",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st11_origami_paper_windmill_easy",
+    "spic_st11_origami_paper_windmill_medium"
+   ]
+  },
+  {
+   "en": "treasure chest",
+   "tr": "hazine sandığı",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st10_fairy_treasure_chest_easy",
+    "spic_st10_fairy_treasure_chest_medium"
    ]
   },
   {
@@ -2703,17 +2832,6 @@
     "pic_cupcake",
     "game_bakery",
     "room_73"
-   ]
-  },
-  {
-   "en": "ladybug",
-   "tr": "uğur böceği",
-   "band": "6-7",
-   "freq": 3,
-   "activities": [
-    "pic_ladybug",
-    "game_camp",
-    "game_meadow"
    ]
   },
   {
@@ -3107,105 +3225,6 @@
    "freq": 1,
    "activities": [
     "pic_lightning"
-   ]
-  },
-  {
-   "en": "fridge",
-   "tr": "buzdolabı",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_fridge"
-   ]
-  },
-  {
-   "en": "glider",
-   "tr": "planör",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_glider"
-   ]
-  },
-  {
-   "en": "pepper",
-   "tr": "biber",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_pepper"
-   ]
-  },
-  {
-   "en": "potato",
-   "tr": "patates",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_potato"
-   ]
-  },
-  {
-   "en": "puzzle",
-   "tr": "yapboz",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_puzzle"
-   ]
-  },
-  {
-   "en": "spiral",
-   "tr": "Sarmal",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "ws_lines"
-   ]
-  },
-  {
-   "en": "tailor",
-   "tr": "terzi",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_tailor"
-   ]
-  },
-  {
-   "en": "violin",
-   "tr": "keman",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_violin"
-   ]
-  },
-  {
-   "en": "zigzag",
-   "tr": "Zikzak",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "ws_lines"
-   ]
-  },
-  {
-   "en": "baklava",
-   "tr": "baklava",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_baklava"
-   ]
-  },
-  {
-   "en": "bunting",
-   "tr": "bayrak süsü",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_garland"
    ]
   }
  ],

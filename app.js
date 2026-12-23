@@ -4284,7 +4284,7 @@ function renderMuseum(){const box=$('mlMuseum');if(!box)return;const L=mlLoad();
 if($('mlMuseum'))$('mlMuseum').addEventListener('click',e=>{const b=e.target.closest('[data-ml]');if(!b)return;const c=mlLoad().find(x=>x.id===b.dataset.ml);if(!c)return;SFX.pop();guide(c.praiseEn||`Look! Your ${c.wordEn}!`,c.praiseTr||`Bak! Senin ${c.wordTr}!`)});
 // ---- 5 dokusal fırça (brush-textures.js): boyamada bölgeye desen, Serbest Çiz'de kalem deseni ----
 // 3 yaşta ilk 3 doku (pastel, suluboya, parıltı), 4+ yaşta 5 doku; "Düz" her zaman ilk seçenek
-const TEX_TR={crayon:'Pastel',watercolor:'Suluboya',sparkle:'Parıltı',polka:'Puantiye',rainbow:'Gökkuşağı',st_glitter:'Sim',st_rainbow:'Sihirli gökkuşağı',st_dots:'Renkli top'};
+const TEX_TR={crayon:'Pastel',watercolor:'Suluboya',sparkle:'Parıltı',polka:'Puantiye',rainbow:'Gökkuşağı',st_glitter:'Sim',st_rainbow:'Sihirli gökkuşağı',st_dots:'Renkli top',st_stars:'Yıldızlar',st_waves:'Dalgalar',st_hearts:'Kalpler'};
 function texList(){const BT=window.BDS_BRUSH_TEXTURES;return BT?BT.BRUSH_TEXTURES.filter(b=>age()>=b.minAge).concat(stexOn()?STX.map(t=>({id:t.id,trName:t.tr,enName:t.en,minAge:3,magic:1})):[]):[]}
 // Sprint 2 sihirli fırçalar: Studio dokuları (studio-boyama.js → STUDIO_TEX; renkleri kendinde). Paket API'si (BDS_BRUSH_TEXTURES) sarılır:
 // boyama bölgesi (SVG deseni, bölgenin ölçeğine göre döşenir), renk örneği ve parmakla boyama tuvali (CanvasPattern) aynı dokuyu kullanır.

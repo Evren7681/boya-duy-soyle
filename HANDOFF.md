@@ -7,12 +7,23 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-23.91` (Sprint 4: tema motoru, Okyanus + Dinozor haftaları, Kelime Albümü, Ağla Topla + Gölge); 2026-12-23'te yayınlandı, 62 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.91` (122 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-23.92` (Sprint 5: cihazda çizim tanıma, kendi kahramanım, drama sahnesi, Umi çiziyor; Studio S10–S11) |
+| **`main` üzerinde** | `.92` (124 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.92` Sprint 5: çizim tanıma + kahraman + drama; Studio ZIP S10–S11**
+   - S10 (şenlik, masal sahnesi, plaj, masal kurucu çıkartmaları, rozetler, 3 fırça dokusu) 57 dosya, 0 ihlal; S11 (bilim bahçesi, origami, galeri) 36 dosya alındı,
+     **4 ikon alınmadı** (`ui_icon_seedling/origami/gallery/save`: manifestte meb_skill "genel" tanımsız). 32 yeni boyama sayfası → toplam 216; sihirli fırçalar 6 (Yıldızlar, Dalgalar, Kalpler eklendi).
+   - **Cihazda çizim tanıma** (`tanima.js`): nokta bulutu eşleme, 20 şekil (hepsi PICS'te), ağ yok. Umi'nin canlı tahmini (`tahmin.js`) önce bunu kullanır. Birim testi `tests/tanima.cjs`.
+   - **Kahramanım** (`kahraman.js`, ekran `#kahraman`, kasabada `#hubKahraman` kartı): 21 kostümlü Umi/Babi pozu (S7–S11) ya da çocuğun Sanat Duvarı resmi (160 px'e küçültülür) + 8 iki dilli ad (`P.hero`).
+     Kasabada Umi'nin yanında yürür; masallara kendiliğinden girer (`openPtale` sarıldı, `heroCreation()`).
+   - **Sahne (drama)**: 3 sahne (Deniz kenarında, Dinozor vadisi, Kasaba şenliği; S5/S10 sahneleri). Umi bir rolü, kahraman diğerini oynar; replik yaşa göre (3–4 tek kelime, 5 kısa cümle, 6–7 iki seçenek); hareket komutları (S5 pozları); perde + alkış.
+     Ses kaydı yalnız ebeveyn açarsa (Plan → "Sahne: ses kaydı", `P.dramaRec`); bellekte, o an dinlenir, saklanmaz/gönderilmez.
+   - **Çiz bakalım**: Umi bir kelime söyler, çocuk çizer, tanınırsa kelime öğrenilir; tanınmazsa "Ne güzel! … gibi geldi. Bir … daha çizelim mi?" (yanlış yok). **Umi çiziyor (öneri B)**: şekil yavaşça çizilir, çocuk resimden bulur.
+   - **Kahramanın günlüğü (öneri A)**: `P.heroLog`; ebeveyn Gelişim sekmesinde "Çizerek ve oynayarak öğrendikleri" (`P.s5w`) + günlük.
+   - Test: `tests/kahraman.cjs` (3 görünüm, kahraman yap, kasaba, masal, drama yaşa göre, ses izni, çiz bakalım, Umi çiziyor, ebeveyn).
 1. **`.91` Sprint 4: tema motoru + Kelime Albümü**
    - **Tema motoru:** tema = `content/temalar/<id>.json` (kelimeler = PICS kimlikleri, sahne, kapak, çıkartmalar, Studio boyama sayfaları, selam, mektup, evde tema avı). `npm run tema` (`tools/tema.mjs`) denetler →
      `temalar.js` (açılışta 2 KB) + `temalar-svg.js` (sahneler/çıkartmalar, gecikmeli). Yeni tema = yalnız JSON. Şimdilik: Okyanus (S7 mercan koyu, S4 okyanus çıkartmaları), Dinozor (S7 vadi, S4 orman çıkartmaları).
@@ -36,16 +47,6 @@
    - Oyun havuzu: bitirilen Studio sayfaları oyunlara aynı kelimenin uygulama resmiyle girer (`gameP`); çizimi gecikmeli sayfa oyunda boş kutu olmaz.
    - Kararsız testler (değişiklikle ilgisiz, .89 kodunda da düşüyor): `nazik` ("bul bakalım" doğru kart; eski kodda 4'te 3, yenide 4'te 1), `firca` (bu makinede 60 FPS altı).
    - **Yapılmadı:** tek ödül dili tam değil (çocuk ekranlarındaki yıldız sayıları yerinde; yalnız yeni kasaba çıkartmaları sayısız). 14 renk palet sonraya (kullanıcı kararı).
-1. **`.89` Sprint 2: premium boyama (Studio ZIP S1 + S2)**
-   - İçe aktarma: S1 78 + S2 123 dosya, 0 kural ihlali (README.md'ler alınmadı). Boyama sayfası toplamı 148 (S1 20, S2 120, S6 8).
-   - `tools/studio-boyama.mjs` → `studio-boyama.js` (açılışta yalnız liste, 30 KB; `STUDIO_PICS`, `STUDIO_TEX`) + `studio-boyama-svg.js` (çizimler, 246 KB; resim listesi ya da sayfa açılınca, yoksa açılıştan 6 sn sonra boşta; SW önbelleğinde).
-     Studio sayfaları yalnız boyama ekranında (`CPICS()`); oyun havuzu (`PICS`) değişmedi. Tema: kelimeye göre alt tema (yaşa göre tema süzgeci aynen geçerli).
-   - Yaşa göre zorluk: 3–4 kolay, 5 orta, 6–7 zor; zoru olmayan konuda bir alttaki (`sbPick`). Ebeveyn paneli → "Boyama zorluğu": Otomatik / Kolay / Orta / Zor (`P.colorLvl`).
-   - İki parmakla yakınlaştır/kaydır (5+ yaş ya da zor sayfa; 3–4 yaşta kapalı), iki kez dokununca eski boyut, Bitti sıfırlar (`PZ`, `pzReset`). İkinci parmak ilk parmağın az önceki dolumunu geri alır.
-   - Sihirli fırçalar: S2 dokuları "Sim", "Sihirli gökkuşağı", "Renkli top" Doku tepsisinde (boyama + Serbest Çiz); paket API'si sarıldı (`stxWrap`).
-   - Düzeltme: parmakla boyama ölçekli gruptaki bölgeleri yanlış yerde sanıyordu (`ancM`); Studio sayfaları ve eski sihirli şablonlar artık parmakla boyanıyor.
-   - Testler: `studio-boyama` (yaş/zorluk, gecikmeli yükleme, doldurma < 50 ms, ebeveyn ayarı), `premium-boyama` (3 görünümde yakınlaştırma, geri alma ≥ 20, sihirli fırça, parmakla boyama, Sanat Duvarı). Katalog 730 etkinlik.
-   - **Yapılmadı / karar bekliyor:** 14 renkli resmi palet (renk kodları resimlerin hazır renklerine, renk kelimelerine ve oyunlara bağlı; ayrı adım). Galeri kaydı JPEG kalıyor (PNG değil: depolama). S1 Umi/Babi pozları ve 24 ikon Sprint 3'te.
 
 ## Testler (`.67`)
 

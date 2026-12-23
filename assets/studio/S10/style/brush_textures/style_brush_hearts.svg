@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<rect width="256" height="256" fill="#FFF4CC"/>
+  <path d="M 64 92.08 C 22.6 69.4 24.4 35.92 46.72 35.92 C 58.96 35.92 64 48.88 64 48.88 C 64 48.88 69.04 35.92 81.28 35.92 C 103.6 35.92 105.4 69.4 64 92.08 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 192 85.84 C 159.8 68.2 161.2 42.16 178.56 42.16 C 188.08 42.16 192 52.24 192 52.24 C 192 52.24 195.92 42.16 205.44 42.16 C 222.8 42.16 224.2 68.2 192 85.84 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 128 173.64 C 84.30000000000001 149.7 86.19999999999999 114.36 109.76 114.36 C 122.68 114.36 128 128.04 128 128.04 C 128 128.04 133.32 114.36 146.24 114.36 C 169.8 114.36 171.7 149.7 128 173.64 Z" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 56 225.84 C 23.800000000000004 208.2 25.199999999999996 182.16 42.56 182.16 C 52.08 182.16 56 192.24 56 192.24 C 56 192.24 59.92 182.16 69.44 182.16 C 86.80000000000001 182.16 88.19999999999999 208.2 56 225.84 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 200 230.52 C 160.9 209.1 162.6 177.48 183.68 177.48 C 195.24 177.48 200 189.72 200 189.72 C 200 189.72 204.76 177.48 216.32 177.48 C 237.4 177.48 239.1 209.1 200 230.52 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

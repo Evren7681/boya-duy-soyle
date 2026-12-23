@@ -23,9 +23,18 @@ for(const k of Object.keys(ESNAF))for(const p of ['idle','wave','work'])K2.char[
 for(const k of ['bakery','tailor','garage','library'])K2.scene[k]=al(`S3/scenes/scene_workshop_${k}.svg`);
 K2.stk={};for(const k of ['bread','cupcake','spool','crown','wrench','car','book','lantern'])K2.stk[k]=al(`S3/stickers/stk_town_${k}.svg`);
 if(K1.town&&!['paint','library','playground','workshop','music','sleep'].every(b=>K1.town.includes(`id="bld_${b}"`)&&K1.town.includes(`id="spot_${b}"`)))sorun.push('haritada bld_* / spot_* eksik');
+// Sprint 5: kahraman kostümleri (S7–S11 Umi/Babi pozları), hareket pozları (S5) ve drama sahneleri → studio-kahraman.js (gecikmeli, window.BDS_KAHRAMAN)
+const KOST={explorer:['S7','explorer','explorer'],chef:['S8','chef','chef'],astronaut:['S9','astronaut','astronaut'],crown:['S10','crown','crown'],beach:['S10','beach','beach'],
+  gardener:['S11','gardener','gardener'],origami:['S11','origami','origami'],vet:['S8','vet',null],firefighter:['S8',null,'firefighter'],conductor:['S9','conductor',null],winter:['S9',null,'winter'],
+  storyteller:['S10','storyteller','storyteller'],umbrella:['S7','umbrella',null]};
+const K3={kost:{},hareket:{},sahne:{}};
+for(const [k,[sp,u,b]] of Object.entries(KOST)){if(u)K3.kost['umi_'+k]=al(`${sp}/characters/char_umi_${u}.svg`);if(b)K3.kost['babi_'+k]=al(`${sp}/characters/char_babi_${b}.svg`)}
+for(const [g,p] of [['umi','dance'],['umi','jump'],['umi','sing'],['babi','dance'],['babi','jump'],['babi','stretch']])K3.hareket[g+'_'+p]=al(`S5/characters/char_${g}_${p}.svg`);
+K3.sahne.music=al('S5/scenes/scene_music_stage.svg');K3.sahne.story=al('S10/scenes/scene_story_stage.svg');K3.sahne.beach=al('S10/scenes/scene_sunny_beach.svg');
 const head='// ÜRETİLDİ: node tools/studio-kasaba.mjs — elle değiştirme. Kaynak: assets/studio/S1, S3 (Studio ZIP, tools/import-assets.mjs)\n';
 const js1=head+`window.BDS_KASABA=${JSON.stringify(K1)};\n`,js2=head+`window.BDS_KASABA2=${JSON.stringify(K2)};\n`;
-const o1=path.join(ROOT,'studio-kasaba.js'),o2=path.join(ROOT,'studio-kasaba-2.js');
+const js3=head+`window.BDS_KAHRAMAN=${JSON.stringify(K3)};\n`;
+const o1=path.join(ROOT,'studio-kasaba.js'),o2=path.join(ROOT,'studio-kasaba-2.js'),o3=path.join(ROOT,'studio-kahraman.js');
 if(sorun.length){console.error('studio-kasaba:\n - '+sorun.join('\n - '));process.exit(1)}
-if(DENETLE){if([[o1,js1],[o2,js2]].some(([f,s])=>!fs.existsSync(f)||fs.readFileSync(f,'utf8')!==s)){console.error('studio-kasaba güncel değil: node tools/studio-kasaba.mjs');process.exit(1)}console.log('studio-kasaba: güncel');process.exit(0)}
-fs.writeFileSync(o1,js1);fs.writeFileSync(o2,js2);console.log(`studio-kasaba: açılış ${Math.round(js1.length/1024)} KB (harita + 8 rehber pozu), gecikmeli ${Math.round(js2.length/1024)} KB (12 esnaf pozu + 4 atölye + 8 kasaba çıkartması)`);
+if(DENETLE){if([[o1,js1],[o2,js2],[o3,js3]].some(([f,s])=>!fs.existsSync(f)||fs.readFileSync(f,'utf8')!==s)){console.error('studio-kasaba güncel değil: node tools/studio-kasaba.mjs');process.exit(1)}console.log('studio-kasaba: güncel');process.exit(0)}
+fs.writeFileSync(o1,js1);fs.writeFileSync(o2,js2);fs.writeFileSync(o3,js3);console.log(`studio-kasaba: açılış ${Math.round(js1.length/1024)} KB (harita + 8 rehber pozu), gecikmeli ${Math.round(js2.length/1024)} KB (12 esnaf pozu + 4 atölye + 8 kasaba çıkartması), kahraman ${Math.round(js3.length/1024)} KB (${Object.keys(K3.kost).length} kostüm, ${Object.keys(K3.hareket).length} hareket, 3 sahne)`);

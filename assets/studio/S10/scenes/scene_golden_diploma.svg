@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" fill="#FFF4CC"/>
+  <!-- Outer Ornate Frame -->
+  <rect x="44" y="44" width="1512" height="912" rx="48" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="86" y="86" width="1428" height="828" rx="36" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="116" y="116" width="1368" height="768" rx="28" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Corner Celebration Stars -->
+  <polygon points="185,143 196,170 225,172 202,191 210,219 185,203 160,219 168,191 145,172 174,170" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="1415,143 1426,170 1455,172 1432,191 1440,219 1415,203 1390,219 1398,191 1375,172 1404,170" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="185,773 196,800 225,802 202,821 210,849 185,833 160,849 168,821 145,802 174,800" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="1415,773 1426,800 1455,802 1432,821 1440,849 1415,833 1390,849 1398,821 1375,802 1404,800" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top Golden Crown Emblem -->
+  <g transform="translate(800 185)">
+    <path d="M -92 38 L -108 -34 L -44 6 L 0 -52 L 44 6 L 108 -34 L 92 38 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-58" r="14" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-110" cy="-38" r="12" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="110" cy="-38" r="12" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Bottom Ribbon Seal -->
+  <g transform="translate(800 818)">
+    <polygon points="-44,12 -74,108 -22,82 8,108 18,12" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="44,12 74,108 22,82 -8,108 -18,12" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="56" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-32 8,-11 30,-10 13,4 19,26 0,14 -19,26 -13,4 -30,-10 -8,-11" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

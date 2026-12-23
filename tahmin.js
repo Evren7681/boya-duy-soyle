@@ -63,7 +63,10 @@
   // aşamalı tahmin: 1 çizgi → şekil tarifi, 2 çizgi → "olabilir mi?", 3+ çizgi → "Yoksa bu bir … mi? A yellow …!"
   function guess(strokes,o={}){const S=(strokes||[]).filter(s=>s&&s.length>1).map(shape);if(!S.length)return null;
     const name=o.name||(w=>w);const allow=o.words?new Set(o.words):null;
-    let w=S.length>=2?word(S):S[0].kind==='star'?'star':null;if(w&&allow&&!allow.has(w))w=null;
+    let w=null;
+    // Sprint 5: cihazda tanıyıcı (tanima.js) varsa (2. çizgiden itibaren; 1. çizgi yalnız şekil tarifi) önce o; emin değilse eski şekil kuralları
+    try{const R=window.Tanima;if(R&&S.length>=2){const ws=R.words.filter(x=>!allow||allow.has(x)),b=ws.length?R.best(strokes,{words:ws}):null;if(b&&b.sure)w=b.word}}catch(e){}
+    if(!w)w=S.length>=2?word(S):S[0].kind==='star'?'star':null;if(w&&allow&&!allow.has(w))w=null;
     const m=S.slice().sort((a,b)=>b.diag-a.diag)[0],d=DESC[m.kind]||DESC.squiggle;
     if(!w)return {stage:1,shape:m.kind,word:null,tr:d[0],en:d[1]};
     const col=COL[w]?COL[w]+' ':'',nm=name(w),mi=/[aıou][^aeıioöuü]*$/i.test(nm)?'mı':'mi',art=/^[aeiou]/.test(col||w)?'an':'a';

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" fill="#1F2A6B"/>
+  <!-- Starry Theater Backdrop -->
+  <polygon points="460,200 468,219 489,221 472,234 478,254 460,243 442,254 448,234 431,221 452,219" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="800,137 810,161 836,163 816,180 822,206 800,192 778,206 784,180 764,163 790,161" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="1140,200 1148,219 1169,221 1152,234 1158,254 1140,243 1122,254 1128,234 1111,221 1132,219" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="620" cy="310" r="12" fill="#FFF4CC"/>
+  <circle cx="980" cy="310" r="12" fill="#FFF4CC"/>
+  <!-- Smiling Moon Hanging on String -->
+  <line x1="1030" y1="0" x2="1030" y2="140" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 1045 110 A 68 68 0 1 0 1098 232 A 54 54 0 1 1 1045 110 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wooden Theater Stage Floor -->
+  <rect x="0" y="745" width="1600" height="255" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="0" y="745" width="1600" height="44" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="800" cy="875" rx="460" ry="64" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Velvet Red Curtains Left & Right -->
+  <path d="M 0 0 H 335 Q 290 360 190 560 Q 250 740 210 920 H 0 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 1600 0 H 1265 Q 1310 360 1410 560 Q 1350 740 1390 920 H 1600 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Gold Curtain Ties -->
+  <rect x="145" y="530" width="95" height="36" rx="16" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1360" y="530" width="95" height="36" rx="16" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top Scalloped Pelmet -->
+  <path d="M 0 0 H 1600 V 96 Q 1400 170 1200 96 Q 1000 170 800 96 Q 600 170 400 96 Q 200 170 0 96 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Round Footlights -->
+  <circle cx="480" cy="948" r="24" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="640" cy="948" r="24" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="800" cy="948" r="24" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="960" cy="948" r="24" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1120" cy="948" r="24" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

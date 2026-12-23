@@ -16,7 +16,7 @@
   "müzik"
  ],
  "counts": {
-  "coloring": 512,
+  "coloring": 544,
   "step_drawing": 15,
   "tale": 46,
   "picture_book": 10,
@@ -29,7 +29,7 @@
   "discovery_room": 36,
   "mini_game": 10
  },
- "total": 766,
+ "total": 798,
  "activities": [
   {
    "id": "pic_cat",
@@ -10130,6 +10130,614 @@
    ],
    "words_en": [
     "snowman"
+   ]
+  },
+  {
+   "id": "spic_st10_beach_sandcastle_easy",
+   "type": "coloring",
+   "title_tr": "kumdan kale",
+   "title_en": "sandcastle",
+   "source": "studio-boyama.js (Studio S10, easy)",
+   "theme": "beach",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "sandcastle"
+   ]
+  },
+  {
+   "id": "spic_st10_beach_sandcastle_medium",
+   "type": "coloring",
+   "title_tr": "kumdan kale",
+   "title_en": "sandcastle",
+   "source": "studio-boyama.js (Studio S10, medium)",
+   "theme": "beach",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "sandcastle"
+   ]
+  },
+  {
+   "id": "spic_st10_beach_sailboat_easy",
+   "type": "coloring",
+   "title_tr": "yelkenli",
+   "title_en": "sailboat",
+   "source": "studio-boyama.js (Studio S10, easy)",
+   "theme": "water",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "sailboat"
+   ]
+  },
+  {
+   "id": "spic_st10_beach_sailboat_medium",
+   "type": "coloring",
+   "title_tr": "yelkenli",
+   "title_en": "sailboat",
+   "source": "studio-boyama.js (Studio S10, medium)",
+   "theme": "water",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "sailboat"
+   ]
+  },
+  {
+   "id": "spic_st10_beach_seashell_easy",
+   "type": "coloring",
+   "title_tr": "deniz kabuğu",
+   "title_en": "seashell",
+   "source": "studio-boyama.js (Studio S10, easy)",
+   "theme": "beach",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "seashell"
+   ]
+  },
+  {
+   "id": "spic_st10_beach_seashell_medium",
+   "type": "coloring",
+   "title_tr": "deniz kabuğu",
+   "title_en": "seashell",
+   "source": "studio-boyama.js (Studio S10, medium)",
+   "theme": "beach",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "seashell"
+   ]
+  },
+  {
+   "id": "spic_st10_beach_palm_tree_easy",
+   "type": "coloring",
+   "title_tr": "palmiye",
+   "title_en": "palm tree",
+   "source": "studio-boyama.js (Studio S10, easy)",
+   "theme": "beach",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "palm tree"
+   ]
+  },
+  {
+   "id": "spic_st10_beach_palm_tree_medium",
+   "type": "coloring",
+   "title_tr": "palmiye",
+   "title_en": "palm tree",
+   "source": "studio-boyama.js (Studio S10, medium)",
+   "theme": "beach",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "palm tree"
+   ]
+  },
+  {
+   "id": "spic_st10_fairy_castle_easy",
+   "type": "coloring",
+   "title_tr": "şato",
+   "title_en": "castle",
+   "source": "studio-boyama.js (Studio S10, easy)",
+   "theme": "toys",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "castle"
+   ]
+  },
+  {
+   "id": "spic_st10_fairy_castle_medium",
+   "type": "coloring",
+   "title_tr": "şato",
+   "title_en": "castle",
+   "source": "studio-boyama.js (Studio S10, medium)",
+   "theme": "toys",
+   "regions": 13,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "castle"
+   ]
+  },
+  {
+   "id": "spic_st10_fairy_crown_easy",
+   "type": "coloring",
+   "title_tr": "taç",
+   "title_en": "crown",
+   "source": "studio-boyama.js (Studio S10, easy)",
+   "theme": "clothes",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "crown"
+   ]
+  },
+  {
+   "id": "spic_st10_fairy_crown_medium",
+   "type": "coloring",
+   "title_tr": "taç",
+   "title_en": "crown",
+   "source": "studio-boyama.js (Studio S10, medium)",
+   "theme": "clothes",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "crown"
+   ]
+  },
+  {
+   "id": "spic_st10_fairy_balloon_easy",
+   "type": "coloring",
+   "title_tr": "sıcak hava balonu",
+   "title_en": "hot air balloon",
+   "source": "studio-boyama.js (Studio S10, easy)",
+   "theme": "air",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "hot air balloon"
+   ]
+  },
+  {
+   "id": "spic_st10_fairy_balloon_medium",
+   "type": "coloring",
+   "title_tr": "sıcak hava balonu",
+   "title_en": "hot air balloon",
+   "source": "studio-boyama.js (Studio S10, medium)",
+   "theme": "air",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "hot air balloon"
+   ]
+  },
+  {
+   "id": "spic_st10_fairy_treasure_chest_easy",
+   "type": "coloring",
+   "title_tr": "hazine sandığı",
+   "title_en": "treasure chest",
+   "source": "studio-boyama.js (Studio S10, easy)",
+   "theme": "toys",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "treasure chest"
+   ]
+  },
+  {
+   "id": "spic_st10_fairy_treasure_chest_medium",
+   "type": "coloring",
+   "title_tr": "hazine sandığı",
+   "title_en": "treasure chest",
+   "source": "studio-boyama.js (Studio S10, medium)",
+   "theme": "toys",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "treasure chest"
+   ]
+  },
+  {
+   "id": "spic_st11_garden_sunflower_easy",
+   "type": "coloring",
+   "title_tr": "ayçiçeği",
+   "title_en": "sunflower",
+   "source": "studio-boyama.js (Studio S11, easy)",
+   "theme": "plants",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "sunflower"
+   ]
+  },
+  {
+   "id": "spic_st11_garden_sunflower_medium",
+   "type": "coloring",
+   "title_tr": "ayçiçeği",
+   "title_en": "sunflower",
+   "source": "studio-boyama.js (Studio S11, medium)",
+   "theme": "plants",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "sunflower"
+   ]
+  },
+  {
+   "id": "spic_st11_garden_watering_can_easy",
+   "type": "coloring",
+   "title_tr": "sulama kabı",
+   "title_en": "watering can",
+   "source": "studio-boyama.js (Studio S11, easy)",
+   "theme": "plants",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "watering can"
+   ]
+  },
+  {
+   "id": "spic_st11_garden_watering_can_medium",
+   "type": "coloring",
+   "title_tr": "sulama kabı",
+   "title_en": "watering can",
+   "source": "studio-boyama.js (Studio S11, medium)",
+   "theme": "plants",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "watering can"
+   ]
+  },
+  {
+   "id": "spic_st11_garden_ladybug_easy",
+   "type": "coloring",
+   "title_tr": "uğur böceği",
+   "title_en": "ladybug",
+   "source": "studio-boyama.js (Studio S11, easy)",
+   "theme": "bugs",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "ladybug"
+   ]
+  },
+  {
+   "id": "spic_st11_garden_ladybug_medium",
+   "type": "coloring",
+   "title_tr": "uğur böceği",
+   "title_en": "ladybug",
+   "source": "studio-boyama.js (Studio S11, medium)",
+   "theme": "bugs",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "ladybug"
+   ]
+  },
+  {
+   "id": "spic_st11_garden_greenhouse_easy",
+   "type": "coloring",
+   "title_tr": "sera",
+   "title_en": "greenhouse",
+   "source": "studio-boyama.js (Studio S11, easy)",
+   "theme": "plants",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "greenhouse"
+   ]
+  },
+  {
+   "id": "spic_st11_garden_greenhouse_medium",
+   "type": "coloring",
+   "title_tr": "sera",
+   "title_en": "greenhouse",
+   "source": "studio-boyama.js (Studio S11, medium)",
+   "theme": "plants",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "greenhouse"
+   ]
+  },
+  {
+   "id": "spic_st11_origami_paper_boat_easy",
+   "type": "coloring",
+   "title_tr": "kâğıt gemi",
+   "title_en": "paper boat",
+   "source": "studio-boyama.js (Studio S11, easy)",
+   "theme": "water",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "paper boat"
+   ]
+  },
+  {
+   "id": "spic_st11_origami_paper_boat_medium",
+   "type": "coloring",
+   "title_tr": "kâğıt gemi",
+   "title_en": "paper boat",
+   "source": "studio-boyama.js (Studio S11, medium)",
+   "theme": "water",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "paper boat"
+   ]
+  },
+  {
+   "id": "spic_st11_origami_paper_crane_easy",
+   "type": "coloring",
+   "title_tr": "kâğıt turna",
+   "title_en": "paper crane",
+   "source": "studio-boyama.js (Studio S11, easy)",
+   "theme": "birds",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "paper crane"
+   ]
+  },
+  {
+   "id": "spic_st11_origami_paper_crane_medium",
+   "type": "coloring",
+   "title_tr": "kâğıt turna",
+   "title_en": "paper crane",
+   "source": "studio-boyama.js (Studio S11, medium)",
+   "theme": "birds",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "paper crane"
+   ]
+  },
+  {
+   "id": "spic_st11_origami_paper_windmill_easy",
+   "type": "coloring",
+   "title_tr": "kâğıt rüzgar gülü",
+   "title_en": "paper windmill",
+   "source": "studio-boyama.js (Studio S11, easy)",
+   "theme": "toys",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "paper windmill"
+   ]
+  },
+  {
+   "id": "spic_st11_origami_paper_windmill_medium",
+   "type": "coloring",
+   "title_tr": "kâğıt rüzgar gülü",
+   "title_en": "paper windmill",
+   "source": "studio-boyama.js (Studio S11, medium)",
+   "theme": "toys",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "paper windmill"
+   ]
+  },
+  {
+   "id": "spic_st11_origami_paper_kite_easy",
+   "type": "coloring",
+   "title_tr": "kâğıt uçurtma",
+   "title_en": "paper kite",
+   "source": "studio-boyama.js (Studio S11, easy)",
+   "theme": "toys",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "paper kite"
+   ]
+  },
+  {
+   "id": "spic_st11_origami_paper_kite_medium",
+   "type": "coloring",
+   "title_tr": "kâğıt uçurtma",
+   "title_en": "paper kite",
+   "source": "studio-boyama.js (Studio S11, medium)",
+   "theme": "toys",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "paper kite"
    ]
   },
   {

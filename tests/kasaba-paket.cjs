@@ -89,7 +89,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.evaluate(()=>{__t.prof().age=6;__t.applyAgeLook();__t.show('journey',{tab:1});__t.renderWorld()});await wait(p,300);
     if(!await p.isVisible('#wMap [data-wm="atelier"] b'))fail('yaş 6\'ya geçince tabelalar gelmedi');
     await p.evaluate(()=>__t.openPic('pk_cat'));await wait(p,300);const k6=await p.$$eval('#page .r',a=>new Set(a.map(x=>x.dataset.k)).size);if(k6!==8)fail('6 yaşta kedi 8 bölge değil: '+k6);
-    await p.click('#pTex');await wait(p,150);{const L=await p.$$eval('#pTexes [data-tx]',x=>x.map(b=>b.dataset.tx));if(L.length!==9||!['','crayon','watercolor','sparkle','polka','rainbow','st_glitter','st_rainbow','st_dots'].every(k=>L.includes(k)))fail('4+ yaşta 5 doku + 3 sihirli fırça yok: '+L)}
+    await p.click('#pTex');await wait(p,150);{const L=await p.$$eval('#pTexes [data-tx]',x=>x.map(b=>b.dataset.tx));if(L.length!==12||!['','crayon','watercolor','sparkle','polka','rainbow','st_glitter','st_rainbow','st_dots','st_stars','st_waves','st_hearts'].every(k=>L.includes(k)))fail('4+ yaşta 5 doku + 6 sihirli fırça yok: '+L)}
     await p.close()}
   // ---- 3) Magic Loop: mor + sarı fil → teraryum, kasaba bahçesi, müze; doğal övgü ----
   {const p=await start(6);
@@ -130,7 +130,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
       await p.click('#awTale');await wait(p,600);if(await p.evaluate(()=>__t.scr)!=='ptale')fail('Masala götür masalı açmadı')}
     // Serbest Çiz: doku kalemi + Umi Baksın teraryuma ekler
     await p.evaluate(()=>__t.openDraw('free'));await wait(p,400);await p.click('#dwTexB');await wait(p,150);
-    {const L=await p.$$eval('#dwTexes [data-tx]',x=>x.map(b=>b.dataset.tx));if(L.length!==9||!['crayon','watercolor','sparkle','polka','rainbow','st_glitter','st_rainbow','st_dots'].every(k=>L.includes(k)))fail('serbest çizimde 5 doku + 3 sihirli fırça yok: '+L)}await p.click('#dwTexes [data-tx="polka"]');
+    {const L=await p.$$eval('#dwTexes [data-tx]',x=>x.map(b=>b.dataset.tx));if(L.length!==12||!['crayon','watercolor','sparkle','polka','rainbow','st_glitter','st_rainbow','st_dots','st_stars','st_waves','st_hearts'].every(k=>L.includes(k)))fail('serbest çizimde 5 doku + 6 sihirli fırça yok: '+L)}await p.click('#dwTexes [data-tx="polka"]');
     if(await p.evaluate(()=>window.__t&&document.querySelector('#dwTexB').classList.contains('sel'))!==true)fail('doku düğmesi seçili görünmüyor');
     const cb=await p.$eval('#dwC',e=>{e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]});
     await p.mouse.move(cb[0]+cb[2]*.2,cb[1]+cb[3]*.5);await p.mouse.down();for(let i=1;i<=10;i++)await p.mouse.move(cb[0]+cb[2]*(.2+i*.06),cb[1]+cb[3]*.5);await p.mouse.up();

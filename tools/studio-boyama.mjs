@@ -18,7 +18,9 @@ const ALT={cat:'pets',dog:'pets',rabbit:'pets',frog:'pets',fish:'sea',turtle:'se
   house:'rooms',chair:'rooms',bed:'rooms',lamp:'rooms',clock:'rooms',cup:'kitchen',ball:'toys',
   tree:'plants',flower:'plants',mountain:'plants',sun:'weather',cloud:'weather',rainbow:'weather',moon:'sky',planet:'sky',astronaut:'sky',drum:'music',guitar:'music',
   whale:'sea',octopus:'sea',sailboat:'water',brontosaurus:'dino',stegosaurus:'dino','dino egg':'dino','chef hat':'clothes','fire helmet':'emergency',stethoscope:'helpers',
-  kite:'toys','hot air balloon':'air','birthday cake':'party',barn:'farm',chick:'farm',tractor:'farm',penguin:'birds',igloo:'weather',snowman:'weather'};
+  kite:'toys','hot air balloon':'air','birthday cake':'party',barn:'farm',chick:'farm',tractor:'farm',penguin:'birds',igloo:'weather',snowman:'weather',
+  'palm tree':'beach',sandcastle:'beach',seashell:'beach',castle:'toys',crown:'clothes','treasure chest':'toys',sunflower:'plants','watering can':'plants',ladybug:'bugs',greenhouse:'plants',
+  'paper boat':'water','paper crane':'birds','paper kite':'toys','paper windmill':'toys'};
 const TEMA={space:'sky',music:'music'};const SIRA=['easy','medium','hard'];
 const kat=fs.readdirSync(path.join(ROOT,'content')).filter(f=>/^coloring-S\d+\.json$/.test(f)).sort((a,b)=>parseInt(a.slice(10))-parseInt(b.slice(10)));
 const L=[],SVG={},sorun=[];
@@ -35,7 +37,7 @@ for(const f of kat){const K=JSON.parse(fs.readFileSync(path.join(ROOT,'content',
   L.push({id,th,en,tr:String(p.word_tr).toLocaleLowerCase('tr'),main:'r01',tier:'free',studio:K.sprint,dif:p.difficulty,n,g:K.sprint+':'+en});
   SVG[id]=`<g transform="scale(${sc})" stroke="#2B2A4C" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${el.join('')}</g>`}}
 // Sihirli fırçalar: Studio fırça dokuları (style/brush_textures) — renkleri kendinde, uygulama desen olarak döşer
-const TEXAD={glitter:['Glitter','Sim'],rainbow:['Rainbow','Gökkuşağı'],dots:['Dots','Puantiye']},TEX=[];
+const TEXAD={glitter:['Glitter','Sim'],rainbow:['Rainbow','Gökkuşağı'],dots:['Dots','Puantiye'],stars:['Stars','Yıldızlar'],waves:['Waves','Dalgalar'],hearts:['Hearts','Kalpler']},TEX=[];
 for(const f of fs.readdirSync(path.join(ROOT,'content')).filter(f=>/^assets-S\d+\.json$/.test(f)).sort()){for(const a of JSON.parse(fs.readFileSync(path.join(ROOT,'content',f),'utf8')).items||[]){
   if(a.type!=='style'||!/brush_textures\/style_brush_(\w+)\.svg$/.test(a.path))continue;const k=a.path.match(/style_brush_(\w+)\.svg$/)[1];const t=fs.readFileSync(path.join(ROOT,a.path),'utf8');
   if(/<script|\son[a-z]+\s*=|<foreignObject|<image|<use|href=|url\(/i.test(t)){sorun.push('güvensiz doku: '+a.path);continue}

@@ -3694,3 +3694,40 @@ html[data-motion="r"] .tm-opts.swim #tema .tm-opt{animation:none}
 #hub .hub-tema{display:flex;align-items:center;gap:12px;width:100%;min-height:96px;margin:8px 0;padding:8px 16px;border:3px solid #2B2A4C;border-radius:22px;background:color-mix(in srgb,var(--tm,#4A90E2) 22%,#fff);color:#1d2a6b;font:inherit;text-align:left;cursor:pointer}
 .hub-tema .ht-i{font-size:2.4rem}.hub-tema .ht-t{display:flex;flex-direction:column;flex:1}.hub-tema .ht-t small{font-size:.8rem}.hub-tema .ht-f{font-size:1.4rem}
 html.quiet .hub-tema .ht-t small{display:none}
+/* Sprint 5: kahraman, drama, çiz bakalım, Umi çiziyor (kahraman.js) */
+#kahraman .kh-card{display:flex;align-items:center;gap:12px;padding:10px;border:3px solid #2B2A4C;border-radius:22px;background:#fffdf5}
+.kh-art{width:96px;height:96px;flex:0 0 96px}.kh-art svg,.kh-art img{width:100%;height:100%;object-fit:contain;display:block}
+.kh-t{display:flex;flex-direction:column;flex:1}.kh-t b{font-size:1.3rem}
+#kahraman .kh-new,#kahraman .kh-act,#kahraman .kh-b,#kahraman .kh-opt,#kahraman .kh-name,#kahraman .kh-sc,#kahraman .kh-say,#kahraman .kh-o,#kahraman .kh-edit{min-height:96px;border:3px solid #2B2A4C;border-radius:20px;background:#fffdf5;color:#1d2a6b;font:inherit;cursor:pointer}
+#kahraman .kh-new{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;font-size:1.2rem}#kahraman .kh-new span{font-size:2.6rem}
+#kahraman .kh-edit{min-width:96px}
+.kh-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+#kahraman .kh-act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}#kahraman .kh-act span{font-size:2rem}
+.kh-play{margin:8px 0;padding:10px;border:3px solid #2B2A4C;border-radius:22px;background:#f4f7ff}
+.kh-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.kh-ask{display:flex;flex-direction:column}
+.kh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+#kahraman .kh-opt{padding:4px}.kh-opt svg,.kh-opt img{width:100%;height:84px;object-fit:contain;display:block}.kh-wait{font-size:2rem}
+.kh-names,.kh-scenes,.kh-says{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+#kahraman .kh-name,#kahraman .kh-sc,#kahraman .kh-say{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px}
+#kahraman .kh-sc span{font-size:2.2rem}
+.kh-cv{display:block;width:min(100%,60vh);aspect-ratio:1;margin:0 auto;background:#fff;border:3px dashed #2B2A4C;border-radius:20px;touch-action:none}
+.kh-row{display:flex;justify-content:center;gap:10px;margin-top:8px}#kahraman .kh-b{min-width:120px;padding:6px 14px}#kahraman .kh-go{background:#e8f5e9}
+.kh-msg{text-align:center;min-height:1.4em}
+.kh-uc{display:block;width:min(70%,260px);margin:4px auto;background:#fff;border-radius:20px;border:3px solid #2B2A4C}
+.kh-uc path{animation:khDraw 1.1s ease forwards}@keyframes khDraw{to{stroke-dashoffset:0}}
+html[data-motion="r"] .kh-uc path{animation-duration:.01s}
+.kh-opts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:8px}#kahraman .kh-o{width:110px;height:110px;padding:6px}.kh-o svg{width:100%;height:100%}
+.kh-o.ok{background:#e8f5e9}.kh-o.no{animation:tmNo .4s}.kh-o.hint{box-shadow:0 0 0 5px #FFD45C}
+.kh-stage{position:relative;height:220px;border-radius:20px;overflow:hidden;border:3px solid #2B2A4C;background:#BFE3F5}
+.kh-bg,.kh-bg svg{position:absolute;inset:0;width:100%;height:100%}
+.kh-guide,.kh-me{position:absolute;bottom:4px;width:40%;height:80%}.kh-guide{left:4%}.kh-me{right:4%}
+.kh-guide svg,.kh-me svg,.kh-me img{width:100%;height:100%;object-fit:contain;display:block}
+.kh-line{text-align:center;margin:10px 0;display:flex;flex-direction:column;gap:2px}.kh-line b{font-size:1.15rem}.kh-turn{text-align:center;font-weight:800;margin:8px 0}
+.kh-curtain{position:relative;height:90px;overflow:hidden}.kh-curtain span{position:absolute;top:0;bottom:0;width:50%;background:#E2463B;animation:khCur 1.2s ease forwards}
+.kh-curtain span:first-child{left:0;transform-origin:left}.kh-curtain span:last-child{right:0;transform-origin:right}@keyframes khCur{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+html[data-motion="r"] .kh-curtain span{animation:none}
+.kh-log ul{padding-left:18px}
+#hub .hub-kh{display:flex;align-items:center;gap:12px;width:100%;min-height:96px;margin:8px 0;padding:8px 16px;border:3px solid #2B2A4C;border-radius:22px;background:#fff3e0;color:#1d2a6b;font:inherit;text-align:left;cursor:pointer}
+.hub-kh .hk-i{width:72px;height:72px;font-size:2.4rem;display:flex;align-items:center;justify-content:center}.hub-kh .hk-i svg,.hub-kh .hk-i img{width:100%;height:100%;object-fit:contain}
+.hub-kh .hk-t{display:flex;flex-direction:column;flex:1}html.quiet .hub-kh .hk-t small{display:none}
+.town-h{position:absolute;width:10%;aspect-ratio:1;transform:translate(-50%,-88%);pointer-events:none;z-index:2}.town-h svg,.town-h img{width:100%;height:100%;object-fit:contain}

@@ -1,0 +1,247 @@
+{
+ "version": 1,
+ "source": "bff7d116-BDS_assets_S10.zip",
+ "sprint": "S10",
+ "pages": [
+  {
+   "id": "col_beach_sandcastle_easy",
+   "path": "assets/studio/S10/coloring/beach/easy/col_beach_sandcastle_easy.svg",
+   "theme": "beach",
+   "difficulty": "easy",
+   "word_en": "sandcastle",
+   "word_tr": "kumdan kale",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_beach_sandcastle_medium",
+   "path": "assets/studio/S10/coloring/beach/medium/col_beach_sandcastle_medium.svg",
+   "theme": "beach",
+   "difficulty": "medium",
+   "word_en": "sandcastle",
+   "word_tr": "kumdan kale",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_beach_sailboat_easy",
+   "path": "assets/studio/S10/coloring/beach/easy/col_beach_sailboat_easy.svg",
+   "theme": "beach",
+   "difficulty": "easy",
+   "word_en": "sailboat",
+   "word_tr": "yelkenli",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_beach_sailboat_medium",
+   "path": "assets/studio/S10/coloring/beach/medium/col_beach_sailboat_medium.svg",
+   "theme": "beach",
+   "difficulty": "medium",
+   "word_en": "sailboat",
+   "word_tr": "yelkenli",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_beach_seashell_easy",
+   "path": "assets/studio/S10/coloring/beach/easy/col_beach_seashell_easy.svg",
+   "theme": "beach",
+   "difficulty": "easy",
+   "word_en": "seashell",
+   "word_tr": "deniz kabuğu",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_beach_seashell_medium",
+   "path": "assets/studio/S10/coloring/beach/medium/col_beach_seashell_medium.svg",
+   "theme": "beach",
+   "difficulty": "medium",
+   "word_en": "seashell",
+   "word_tr": "deniz kabuğu",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_beach_palm_tree_easy",
+   "path": "assets/studio/S10/coloring/beach/easy/col_beach_palm_tree_easy.svg",
+   "theme": "beach",
+   "difficulty": "easy",
+   "word_en": "palm tree",
+   "word_tr": "palmiye",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_beach_palm_tree_medium",
+   "path": "assets/studio/S10/coloring/beach/medium/col_beach_palm_tree_medium.svg",
+   "theme": "beach",
+   "difficulty": "medium",
+   "word_en": "palm tree",
+   "word_tr": "palmiye",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_fairy_castle_easy",
+   "path": "assets/studio/S10/coloring/fairy/easy/col_fairy_castle_easy.svg",
+   "theme": "fairy",
+   "difficulty": "easy",
+   "word_en": "castle",
+   "word_tr": "şato",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_fairy_castle_medium",
+   "path": "assets/studio/S10/coloring/fairy/medium/col_fairy_castle_medium.svg",
+   "theme": "fairy",
+   "difficulty": "medium",
+   "word_en": "castle",
+   "word_tr": "şato",
+   "regions": 13,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_fairy_crown_easy",
+   "path": "assets/studio/S10/coloring/fairy/easy/col_fairy_crown_easy.svg",
+   "theme": "fairy",
+   "difficulty": "easy",
+   "word_en": "crown",
+   "word_tr": "taç",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_fairy_crown_medium",
+   "path": "assets/studio/S10/coloring/fairy/medium/col_fairy_crown_medium.svg",
+   "theme": "fairy",
+   "difficulty": "medium",
+   "word_en": "crown",
+   "word_tr": "taç",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_fairy_balloon_easy",
+   "path": "assets/studio/S10/coloring/fairy/easy/col_fairy_balloon_easy.svg",
+   "theme": "fairy",
+   "difficulty": "easy",
+   "word_en": "hot air balloon",
+   "word_tr": "sıcak hava balonu",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_fairy_balloon_medium",
+   "path": "assets/studio/S10/coloring/fairy/medium/col_fairy_balloon_medium.svg",
+   "theme": "fairy",
+   "difficulty": "medium",
+   "word_en": "hot air balloon",
+   "word_tr": "sıcak hava balonu",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_fairy_treasure_chest_easy",
+   "path": "assets/studio/S10/coloring/fairy/easy/col_fairy_treasure_chest_easy.svg",
+   "theme": "fairy",
+   "difficulty": "easy",
+   "word_en": "treasure chest",
+   "word_tr": "hazine sandığı",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_fairy_treasure_chest_medium",
+   "path": "assets/studio/S10/coloring/fairy/medium/col_fairy_treasure_chest_medium.svg",
+   "theme": "fairy",
+   "difficulty": "medium",
+   "word_en": "treasure chest",
+   "word_tr": "hazine sandığı",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-// Studio ZIP boyama sayfaları (S1, S2, S6–S9; 184 sayfa): araç çıktısı güncel; sayfalar yalnız boyama ekranında (CPICS), oyun havuzunda (PICS) değil;
+// Studio ZIP boyama sayfaları (S1, S2, S6–S11; 216 sayfa): araç çıktısı güncel; sayfalar yalnız boyama ekranında (CPICS), oyun havuzunda (PICS) değil;
 // yaşa göre zorluk (3–4 kolay, 5 orta, 6–7 zor; zoru olmayan konuda bir alttaki), ebeveyn ayarı (Kolay/Orta/Zor) bunu değiştirir;
 // çizimler gecikmeli yüklenir (açılışta studio-boyama-svg.js inmez), sayfa açılınca gelir; r01… bölgesine dokununca dolar (< 50 ms); Bitti kartı açılır.
 const {chromium}=require('playwright');const {execFileSync}=require('child_process');const path=require('path');const srv=require('./serve.cjs');const open=require('./s5-ortak.cjs');
@@ -9,7 +9,7 @@ const {chromium}=require('playwright');const {execFileSync}=require('child_proce
     const p=await open({b,U,errs,age,noHide:true,vp});let svgIndi=false;p.on('request',r=>{if(r.url().includes('studio-boyama-svg.js'))svgIndi=true});
     const r=await P(p,([d,o])=>({toplam:SPICS.length,oyunda:PICS.some(x=>x.studio),gorunen:CPICS().filter(ageOK).filter(x=>x.studio).map(x=>x.dif),
       ornek:ageOK(byId(o)),s6:CPICS().filter(x=>x.studio==='S6'&&ageOK(x)).map(x=>x.dif)}),[dif,ornek]);
-    if(r.toplam!==184)fail(age+'y: Studio sayfa sayısı '+r.toplam);if(r.oyunda)fail(age+'y: Studio sayfası oyun havuzunda (PICS)');
+    if(r.toplam!==216)fail(age+'y: Studio sayfa sayısı '+r.toplam);if(r.oyunda)fail(age+'y: Studio sayfası oyun havuzunda (PICS)');
     const yanlis=r.gorunen.filter(x=>x!==dif&&!(dif==='hard'&&x==='medium'));if(yanlis.length)fail(age+'y: yanlış zorluk görünüyor: '+[...new Set(yanlis)]);
     if(!r.ornek)fail(age+'y: '+ornek+' görünmüyor');if(age===6&&!r.s6.includes('medium'))fail('6y: zoru olmayan S6 konusu orta sürümüyle görünmeli');
     if(svgIndi)fail(age+'y: çizim dosyası açılışta indi (gecikmeli olmalı)');

@@ -1,0 +1,475 @@
+{
+ "version": 1,
+ "source": "6d22f5a3-BDS_assets_S11.zip",
+ "sprint": "S11",
+ "items": [
+  {
+   "path": "assets/studio/S11/scenes/scene_science_greenhouse.svg",
+   "type": "scene",
+   "theme": "science_growth",
+   "word_en": "science greenhouse",
+   "word_tr": "cam bilim serası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/scenes/scene_origami_desk.svg",
+   "type": "scene",
+   "theme": "origami",
+   "word_en": "origami desk",
+   "word_tr": "origami masası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/scenes/scene_butterfly_meadow.svg",
+   "type": "scene",
+   "theme": "nature",
+   "word_en": "butterfly meadow",
+   "word_tr": "kelebek çayırı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/scenes/scene_art_gallery_wall.svg",
+   "type": "scene",
+   "theme": "gallery",
+   "word_en": "art gallery wall",
+   "word_tr": "sanat galerisi duvarı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/characters/char_umi_gardener.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "gardener umi",
+   "word_tr": "bahçıvan umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/characters/char_babi_gardener.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "gardener babi",
+   "word_tr": "bahçıvan babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/characters/char_umi_origami.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "origami umi",
+   "word_tr": "origami ustası umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/characters/char_babi_origami.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "origami babi",
+   "word_tr": "origami ustası babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/stickers/stk_grow_seed.svg",
+   "type": "sticker",
+   "theme": "science_growth",
+   "word_en": "seed",
+   "word_tr": "tohum",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/stickers/stk_grow_sprout.svg",
+   "type": "sticker",
+   "theme": "science_growth",
+   "word_en": "sprout",
+   "word_tr": "filiz",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/stickers/stk_grow_bud.svg",
+   "type": "sticker",
+   "theme": "science_growth",
+   "word_en": "flower bud",
+   "word_tr": "tomurcuk",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/stickers/stk_grow_sunflower.svg",
+   "type": "sticker",
+   "theme": "science_growth",
+   "word_en": "sunflower",
+   "word_tr": "ayçiçeği",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/stickers/stk_tool_watering_can.svg",
+   "type": "sticker",
+   "theme": "science_tools",
+   "word_en": "watering can",
+   "word_tr": "sulama kabı",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/stickers/stk_tool_sunlight.svg",
+   "type": "sticker",
+   "theme": "science_tools",
+   "word_en": "sunlight",
+   "word_tr": "güneş ışığı",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/stickers/stk_tool_magnifying_glass.svg",
+   "type": "sticker",
+   "theme": "science_tools",
+   "word_en": "magnifying glass",
+   "word_tr": "büyüteç",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/stickers/stk_tool_garden_trowel.svg",
+   "type": "sticker",
+   "theme": "science_tools",
+   "word_en": "garden trowel",
+   "word_tr": "bahçe küreği",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/stickers/stk_origami_boat.svg",
+   "type": "sticker",
+   "theme": "origami",
+   "word_en": "paper boat",
+   "word_tr": "kâğıt gemi",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/stickers/stk_origami_crane.svg",
+   "type": "sticker",
+   "theme": "origami",
+   "word_en": "paper crane",
+   "word_tr": "kâğıt turna",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/stickers/stk_origami_butterfly.svg",
+   "type": "sticker",
+   "theme": "origami",
+   "word_en": "paper butterfly",
+   "word_tr": "kâğıt kelebek",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/stickers/stk_origami_crown.svg",
+   "type": "sticker",
+   "theme": "origami",
+   "word_en": "paper crown",
+   "word_tr": "kâğıt taç",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/coloring/garden/easy/col_garden_sunflower_easy.svg",
+   "type": "coloring",
+   "theme": "garden",
+   "word_en": "sunflower",
+   "word_tr": "ayçiçeği",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/coloring/garden/medium/col_garden_sunflower_medium.svg",
+   "type": "coloring",
+   "theme": "garden",
+   "word_en": "sunflower",
+   "word_tr": "ayçiçeği",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/coloring/garden/easy/col_garden_watering_can_easy.svg",
+   "type": "coloring",
+   "theme": "garden",
+   "word_en": "watering can",
+   "word_tr": "sulama kabı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/coloring/garden/medium/col_garden_watering_can_medium.svg",
+   "type": "coloring",
+   "theme": "garden",
+   "word_en": "watering can",
+   "word_tr": "sulama kabı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/coloring/garden/easy/col_garden_ladybug_easy.svg",
+   "type": "coloring",
+   "theme": "garden",
+   "word_en": "ladybug",
+   "word_tr": "uğur böceği",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/coloring/garden/medium/col_garden_ladybug_medium.svg",
+   "type": "coloring",
+   "theme": "garden",
+   "word_en": "ladybug",
+   "word_tr": "uğur böceği",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/coloring/garden/easy/col_garden_greenhouse_easy.svg",
+   "type": "coloring",
+   "theme": "garden",
+   "word_en": "greenhouse",
+   "word_tr": "sera",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/coloring/garden/medium/col_garden_greenhouse_medium.svg",
+   "type": "coloring",
+   "theme": "garden",
+   "word_en": "greenhouse",
+   "word_tr": "sera",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/coloring/origami/easy/col_origami_paper_boat_easy.svg",
+   "type": "coloring",
+   "theme": "origami",
+   "word_en": "paper boat",
+   "word_tr": "kâğıt gemi",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/coloring/origami/medium/col_origami_paper_boat_medium.svg",
+   "type": "coloring",
+   "theme": "origami",
+   "word_en": "paper boat",
+   "word_tr": "kâğıt gemi",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/coloring/origami/easy/col_origami_paper_crane_easy.svg",
+   "type": "coloring",
+   "theme": "origami",
+   "word_en": "paper crane",
+   "word_tr": "kâğıt turna",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/coloring/origami/medium/col_origami_paper_crane_medium.svg",
+   "type": "coloring",
+   "theme": "origami",
+   "word_en": "paper crane",
+   "word_tr": "kâğıt turna",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/coloring/origami/easy/col_origami_paper_windmill_easy.svg",
+   "type": "coloring",
+   "theme": "origami",
+   "word_en": "paper windmill",
+   "word_tr": "kâğıt rüzgar gülü",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/coloring/origami/medium/col_origami_paper_windmill_medium.svg",
+   "type": "coloring",
+   "theme": "origami",
+   "word_en": "paper windmill",
+   "word_tr": "kâğıt rüzgar gülü",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/coloring/origami/easy/col_origami_paper_kite_easy.svg",
+   "type": "coloring",
+   "theme": "origami",
+   "word_en": "paper kite",
+   "word_tr": "kâğıt uçurtma",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S11/coloring/origami/medium/col_origami_paper_kite_medium.svg",
+   "type": "coloring",
+   "theme": "origami",
+   "word_en": "paper kite",
+   "word_tr": "kâğıt uçurtma",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  }
+ ]
+}

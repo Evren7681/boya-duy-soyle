@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="512" r="415" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="512" cy="512" r="365" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  
+      <path d="M 275 345 H 555 Q 605 345 605 395 V 525 Q 605 575 555 575 H 410 L 330 640 L 348 575 H 275 Q 225 575 225 525 V 395 Q 225 345 275 345 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 465 445 H 745 Q 795 445 795 495 V 625 Q 795 675 745 675 H 672 L 690 740 L 610 675 H 465 Q 415 675 415 625 V 495 Q 415 445 465 445 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="605,512 618,542 651,545 626,567 633,599 605,582 577,599 584,567 559,545 592,542" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

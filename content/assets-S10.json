@@ -1,0 +1,748 @@
+{
+ "version": 1,
+ "source": "bff7d116-BDS_assets_S10.zip",
+ "sprint": "S10",
+ "items": [
+  {
+   "path": "assets/studio/S10/scenes/scene_grand_festival.svg",
+   "type": "scene",
+   "theme": "festival",
+   "word_en": "grand festival",
+   "word_tr": "büyük şenlik meydanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/scenes/scene_story_stage.svg",
+   "type": "scene",
+   "theme": "story_builder",
+   "word_en": "story stage",
+   "word_tr": "masal tiyatrosu sahnesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/scenes/scene_sunny_beach.svg",
+   "type": "scene",
+   "theme": "beach",
+   "word_en": "sunny beach",
+   "word_tr": "güneşli plaj",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/scenes/scene_magic_garden.svg",
+   "type": "scene",
+   "theme": "nature",
+   "word_en": "magic garden",
+   "word_tr": "sihirli bahçe",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/scenes/scene_golden_diploma.svg",
+   "type": "scene",
+   "theme": "awards",
+   "word_en": "golden diploma",
+   "word_tr": "altın başarı diploması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/scenes/scene_family_postcard.svg",
+   "type": "scene",
+   "theme": "awards",
+   "word_en": "family postcard",
+   "word_tr": "aile hatıra kartpostalı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/characters/char_umi_crown.svg",
+   "type": "character",
+   "theme": "festival",
+   "word_en": "festival umi",
+   "word_tr": "taçlı umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/characters/char_babi_crown.svg",
+   "type": "character",
+   "theme": "festival",
+   "word_en": "festival babi",
+   "word_tr": "taçlı babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/characters/char_umi_storyteller.svg",
+   "type": "character",
+   "theme": "story_builder",
+   "word_en": "storyteller umi",
+   "word_tr": "masal anlatıcısı umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/characters/char_babi_storyteller.svg",
+   "type": "character",
+   "theme": "story_builder",
+   "word_en": "storyteller babi",
+   "word_tr": "masal anlatıcısı babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/characters/char_umi_beach.svg",
+   "type": "character",
+   "theme": "beach",
+   "word_en": "beach umi",
+   "word_tr": "plaj umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/characters/char_babi_beach.svg",
+   "type": "character",
+   "theme": "beach",
+   "word_en": "beach babi",
+   "word_tr": "plaj babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/stickers/stk_tale_castle.svg",
+   "type": "sticker",
+   "theme": "story_builder",
+   "word_en": "castle",
+   "word_tr": "şato",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/stickers/stk_tale_balloon.svg",
+   "type": "sticker",
+   "theme": "story_builder",
+   "word_en": "hot air balloon",
+   "word_tr": "sıcak hava balonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/stickers/stk_tale_bridge.svg",
+   "type": "sticker",
+   "theme": "story_builder",
+   "word_en": "rainbow bridge",
+   "word_tr": "gökkuşağı köprüsü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/stickers/stk_tale_treasure.svg",
+   "type": "sticker",
+   "theme": "story_builder",
+   "word_en": "treasure chest",
+   "word_tr": "hazine sandığı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/stickers/stk_tale_magic_wand.svg",
+   "type": "sticker",
+   "theme": "story_builder",
+   "word_en": "magic wand",
+   "word_tr": "sihirli değnek",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/stickers/stk_tale_sailboat.svg",
+   "type": "sticker",
+   "theme": "story_builder",
+   "word_en": "sailboat",
+   "word_tr": "yelkenli",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/stickers/stk_tale_campfire.svg",
+   "type": "sticker",
+   "theme": "story_builder",
+   "word_en": "campfire",
+   "word_tr": "kamp ateşi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/stickers/stk_tale_lantern.svg",
+   "type": "sticker",
+   "theme": "story_builder",
+   "word_en": "sky lantern",
+   "word_tr": "uçan fener",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/stickers/stk_medal_painter.svg",
+   "type": "sticker",
+   "theme": "medals",
+   "word_en": "master painter",
+   "word_tr": "usta ressam",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/stickers/stk_medal_reader.svg",
+   "type": "sticker",
+   "theme": "medals",
+   "word_en": "story lover",
+   "word_tr": "masal kurdu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/stickers/stk_medal_counter.svg",
+   "type": "sticker",
+   "theme": "medals",
+   "word_en": "math explorer",
+   "word_tr": "sayı kâşifi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/stickers/stk_medal_musician.svg",
+   "type": "sticker",
+   "theme": "medals",
+   "word_en": "rhythm star",
+   "word_tr": "ritim ustası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/stickers/stk_medal_kindness.svg",
+   "type": "sticker",
+   "theme": "medals",
+   "word_en": "kind heart",
+   "word_tr": "iyilik kalbi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/stickers/stk_medal_explorer.svg",
+   "type": "sticker",
+   "theme": "medals",
+   "word_en": "world explorer",
+   "word_tr": "dünya kâşifi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/stickers/stk_medal_bilingual.svg",
+   "type": "sticker",
+   "theme": "medals",
+   "word_en": "bilingual star",
+   "word_tr": "çift dilli yıldız",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/stickers/stk_medal_jubilee.svg",
+   "type": "sticker",
+   "theme": "medals",
+   "word_en": "jubilee crown",
+   "word_tr": "500 çizim tacı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/coloring/beach/easy/col_beach_sandcastle_easy.svg",
+   "type": "coloring",
+   "theme": "beach",
+   "word_en": "sandcastle",
+   "word_tr": "kumdan kale",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/coloring/beach/medium/col_beach_sandcastle_medium.svg",
+   "type": "coloring",
+   "theme": "beach",
+   "word_en": "sandcastle",
+   "word_tr": "kumdan kale",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/coloring/beach/easy/col_beach_sailboat_easy.svg",
+   "type": "coloring",
+   "theme": "beach",
+   "word_en": "sailboat",
+   "word_tr": "yelkenli",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/coloring/beach/medium/col_beach_sailboat_medium.svg",
+   "type": "coloring",
+   "theme": "beach",
+   "word_en": "sailboat",
+   "word_tr": "yelkenli",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/coloring/beach/easy/col_beach_seashell_easy.svg",
+   "type": "coloring",
+   "theme": "beach",
+   "word_en": "seashell",
+   "word_tr": "deniz kabuğu",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/coloring/beach/medium/col_beach_seashell_medium.svg",
+   "type": "coloring",
+   "theme": "beach",
+   "word_en": "seashell",
+   "word_tr": "deniz kabuğu",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/coloring/beach/easy/col_beach_palm_tree_easy.svg",
+   "type": "coloring",
+   "theme": "beach",
+   "word_en": "palm tree",
+   "word_tr": "palmiye",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/coloring/beach/medium/col_beach_palm_tree_medium.svg",
+   "type": "coloring",
+   "theme": "beach",
+   "word_en": "palm tree",
+   "word_tr": "palmiye",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/coloring/fairy/easy/col_fairy_castle_easy.svg",
+   "type": "coloring",
+   "theme": "fairy",
+   "word_en": "castle",
+   "word_tr": "şato",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/coloring/fairy/medium/col_fairy_castle_medium.svg",
+   "type": "coloring",
+   "theme": "fairy",
+   "word_en": "castle",
+   "word_tr": "şato",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/coloring/fairy/easy/col_fairy_crown_easy.svg",
+   "type": "coloring",
+   "theme": "fairy",
+   "word_en": "crown",
+   "word_tr": "taç",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/coloring/fairy/medium/col_fairy_crown_medium.svg",
+   "type": "coloring",
+   "theme": "fairy",
+   "word_en": "crown",
+   "word_tr": "taç",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/coloring/fairy/easy/col_fairy_balloon_easy.svg",
+   "type": "coloring",
+   "theme": "fairy",
+   "word_en": "hot air balloon",
+   "word_tr": "sıcak hava balonu",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/coloring/fairy/medium/col_fairy_balloon_medium.svg",
+   "type": "coloring",
+   "theme": "fairy",
+   "word_en": "hot air balloon",
+   "word_tr": "sıcak hava balonu",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/coloring/fairy/easy/col_fairy_treasure_chest_easy.svg",
+   "type": "coloring",
+   "theme": "fairy",
+   "word_en": "treasure chest",
+   "word_tr": "hazine sandığı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/coloring/fairy/medium/col_fairy_treasure_chest_medium.svg",
+   "type": "coloring",
+   "theme": "fairy",
+   "word_en": "treasure chest",
+   "word_tr": "hazine sandığı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/style/brush_textures/style_brush_stars.svg",
+   "type": "style",
+   "theme": "brushes",
+   "word_en": "stars brush",
+   "word_tr": "yıldız fırçası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/style/brush_textures/style_brush_waves.svg",
+   "type": "style",
+   "theme": "brushes",
+   "word_en": "waves brush",
+   "word_tr": "dalga fırçası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/style/brush_textures/style_brush_hearts.svg",
+   "type": "style",
+   "theme": "brushes",
+   "word_en": "hearts brush",
+   "word_tr": "kalp fırçası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/ui/icons/ui_icon_crown.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "crown",
+   "word_tr": "taç",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/ui/icons/ui_icon_gift.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "gift",
+   "word_tr": "hediye",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/ui/icons/ui_icon_certificate.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "certificate",
+   "word_tr": "diploma",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/ui/icons/ui_icon_wand.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "magic wand",
+   "word_tr": "sihirli değnek",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/ui/icons/ui_icon_postcard.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "postcard",
+   "word_tr": "kartpostal",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/ui/icons/ui_icon_trophy.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "trophy",
+   "word_tr": "kupa",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/brand/brand_jubilee_crest.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "jubilee crest",
+   "word_tr": "şenlik arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/brand/brand_parent_corner.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "parent corner",
+   "word_tr": "ebeveyn köşesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/brand/brand_story_book_open.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "open storybook",
+   "word_tr": "açık masal kitabı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S10/brand/brand_bilingual_globe.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "bilingual globe",
+   "word_tr": "çift dilli dünya",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  }
+ ]
+}
