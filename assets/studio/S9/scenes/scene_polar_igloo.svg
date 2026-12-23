@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" fill="#1F2A6B"/>
+  <!-- Pastel Aurora Ribbons (filled ribbons, stroke-width 6) -->
+  <path d="M 0 260 Q 420 120 820 245 Q 1220 365 1600 185 L 1600 285 Q 1220 460 820 340 Q 420 215 0 360 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 0 360 Q 440 240 860 355 Q 1240 460 1600 295 L 1600 375 Q 1240 535 860 430 Q 440 315 0 435 Z" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stars -->
+  <polygon points="220,94 227,110 245,112 231,124 235,141 220,132 205,141 209,124 195,112 213,110" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="1020,102 1027,120 1047,121 1031,134 1036,153 1020,142 1004,153 1009,134 993,121 1013,120" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="1420,96 1426,111 1443,113 1430,123 1434,139 1420,131 1406,139 1410,123 1397,113 1414,111" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Snowy Arctic Hills -->
+  <path d="M 0 660 Q 420 550 820 650 Q 1240 550 1600 640 L 1600 1000 L 0 1000 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 0 760 Q 480 680 960 770 Q 1300 830 1600 740 L 1600 1000 L 0 1000 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cozy Rounded Igloo Center -->
+  <g transform="translate(800 775)">
+    <path d="M -265 0 A 265 245 0 0 1 265 0 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -225 -95 H 225" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -152 -178 H 152" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="-85" y1="-178" x2="-115" y2="-95" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="85" y1="-178" x2="115" y2="-95" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="0" y1="-245" x2="0" y2="-178" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Igloo Entrance Tunnel -->
+    <path d="M -98 0 V -95 A 98 92 0 0 1 98 -95 V 0 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -64 0 V -72 A 64 64 0 0 1 64 -72 V 0 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Snowy Pine Trees -->
+  <g transform="translate(220 715)">
+    <rect x="-18" y="45" width="36" height="62" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-115 -88,52 88,52" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-115 -42,-36 42,-36" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(1380 715)">
+    <rect x="-18" y="45" width="36" height="62" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-115 -88,52 88,52" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-115 -42,-36 42,-36" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

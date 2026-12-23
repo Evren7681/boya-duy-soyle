@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<!-- Umbrella Canopy & Handle -->
+  <path d="M 650 280 V 665 Q 650 708 615 708 Q 584 708 584 678" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 380 300 A 270 210 0 0 1 920 300 Q 860 272 800 300 Q 725 272 650 300 Q 575 272 500 300 Q 440 272 380 300 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 500 300 Q 575 110 650 110 Q 725 110 800 300 Q 725 272 650 300 Q 575 272 500 300 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="650" cy="96" r="14" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Raindrops -->
+  <path d="M 220 260 Q 195 310 220 326 Q 245 310 220 260 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 160 400 Q 138 446 160 462 Q 182 446 160 400 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 860 430 Q 838 476 860 492 Q 882 476 860 430 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Tail -->
+  <path d="M 615 745 Q 785 775 825 685 Q 842 642 798 634 Q 752 628 730 676 Q 702 715 610 698 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ears -->
+  <ellipse cx="425" cy="215" rx="54" ry="118" transform="rotate(-14 425 215)" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="428" cy="224" rx="28" ry="74" transform="rotate(-14 428 224)" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="599" cy="215" rx="54" ry="118" transform="rotate(14 599 215)" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="596" cy="224" rx="28" ry="74" transform="rotate(14 596 224)" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(375 255)">
+    <circle cx="0" cy="-24" r="15.600000000000001" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="22.799999999999997" cy="-7.199999999999999" r="15.600000000000001" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="13.919999999999998" cy="19.200000000000003" r="15.600000000000001" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-13.919999999999998" cy="19.200000000000003" r="15.600000000000001" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-22.799999999999997" cy="-7.199999999999999" r="15.600000000000001" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="13.200000000000001" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Body & Belly -->
+  <ellipse cx="512" cy="670" rx="178" ry="205" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="512" cy="700" rx="112" ry="138" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Feet -->
+  <ellipse cx="428" cy="862" rx="68" ry="38" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="596" cy="862" rx="68" ry="38" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <ellipse cx="512" cy="405" rx="164" ry="145" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="512" cy="458" rx="92" ry="62" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Green Scarf -->
+  <path d="M 382 520 Q 512 562 642 520 Q 650 568 622 582 Q 512 612 402 582 Q 374 568 382 520 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 555 572 L 605 572 L 622 652 L 566 644 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute Nose & Cheeks -->
+  <ellipse cx="512" cy="436" rx="22" ry="15" fill="#2B2A4C"/>
+  <circle cx="404" cy="442" r="22" fill="#F48FB1"/>
+  <circle cx="620" cy="442" r="22" fill="#F48FB1"/>
+  <!-- Eyes & Smile -->
+  <circle cx="448" cy="388" r="22" fill="#2B2A4C"/>
+  <circle cx="440" cy="380" r="8" fill="#FFFFFF"/>
+  <circle cx="576" cy="388" r="22" fill="#2B2A4C"/>
+  <circle cx="568" cy="380" r="8" fill="#FFFFFF"/>
+  <path d="M 480 472 Q 512 504 544 472" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rain Boots -->
+  <ellipse cx="428" cy="862" rx="70" ry="40" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="596" cy="862" rx="70" ry="40" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Arms -->
+  <ellipse cx="338" cy="650" rx="68" ry="36" transform="rotate(28 338 650)" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="646" cy="625" rx="72" ry="34" transform="rotate(-12 646 625)" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

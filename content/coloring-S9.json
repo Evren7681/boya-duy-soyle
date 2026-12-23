@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "source": "fc025a08-BDS_assets_S9.zip",
+ "sprint": "S9",
+ "pages": [
+  {
+   "id": "col_farm_barn_easy",
+   "path": "assets/studio/S9/coloring/farm/easy/col_farm_barn_easy.svg",
+   "theme": "farm",
+   "difficulty": "easy",
+   "word_en": "barn",
+   "word_tr": "ahır",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_farm_barn_medium",
+   "path": "assets/studio/S9/coloring/farm/medium/col_farm_barn_medium.svg",
+   "theme": "farm",
+   "difficulty": "medium",
+   "word_en": "barn",
+   "word_tr": "ahır",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_farm_tractor_easy",
+   "path": "assets/studio/S9/coloring/farm/easy/col_farm_tractor_easy.svg",
+   "theme": "farm",
+   "difficulty": "easy",
+   "word_en": "tractor",
+   "word_tr": "traktör",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_farm_tractor_medium",
+   "path": "assets/studio/S9/coloring/farm/medium/col_farm_tractor_medium.svg",
+   "theme": "farm",
+   "difficulty": "medium",
+   "word_en": "tractor",
+   "word_tr": "traktör",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_farm_chick_easy",
+   "path": "assets/studio/S9/coloring/farm/easy/col_farm_chick_easy.svg",
+   "theme": "farm",
+   "difficulty": "easy",
+   "word_en": "chick",
+   "word_tr": "civciv",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_farm_chick_medium",
+   "path": "assets/studio/S9/coloring/farm/medium/col_farm_chick_medium.svg",
+   "theme": "farm",
+   "difficulty": "medium",
+   "word_en": "chick",
+   "word_tr": "civciv",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_polar_penguin_easy",
+   "path": "assets/studio/S9/coloring/polar/easy/col_polar_penguin_easy.svg",
+   "theme": "polar",
+   "difficulty": "easy",
+   "word_en": "penguin",
+   "word_tr": "penguen",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_polar_penguin_medium",
+   "path": "assets/studio/S9/coloring/polar/medium/col_polar_penguin_medium.svg",
+   "theme": "polar",
+   "difficulty": "medium",
+   "word_en": "penguin",
+   "word_tr": "penguen",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_polar_igloo_easy",
+   "path": "assets/studio/S9/coloring/polar/easy/col_polar_igloo_easy.svg",
+   "theme": "polar",
+   "difficulty": "easy",
+   "word_en": "igloo",
+   "word_tr": "iglo",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_polar_igloo_medium",
+   "path": "assets/studio/S9/coloring/polar/medium/col_polar_igloo_medium.svg",
+   "theme": "polar",
+   "difficulty": "medium",
+   "word_en": "igloo",
+   "word_tr": "iglo",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_polar_snowman_easy",
+   "path": "assets/studio/S9/coloring/polar/easy/col_polar_snowman_easy.svg",
+   "theme": "polar",
+   "difficulty": "easy",
+   "word_en": "snowman",
+   "word_tr": "kardan adam",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_polar_snowman_medium",
+   "path": "assets/studio/S9/coloring/polar/medium/col_polar_snowman_medium.svg",
+   "theme": "polar",
+   "difficulty": "medium",
+   "word_en": "snowman",
+   "word_tr": "kardan adam",
+   "regions": 13,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  }
+ ]
+}

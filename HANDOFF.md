@@ -7,12 +7,27 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-22.89` (Sprint 2 premium boyama: 148 Studio sayfası, yaşa göre zorluk, yakınlaştırma, sihirli fırçalar); 2026-12-23'te yayınlandı, 57 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.89` (120 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-23.90` (Sprint 3: kasaba ana ekran, tek gezinme, kaşif hitabı, ilk oturum, esnaf; Studio S7–S9) |
+| **`main` üzerinde** | `.90` (121 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.90` Sprint 3: kasaba ana ekran + Studio ZIP S7–S9**
+   - S7 (doğa/hava/duygu/okyanus/dinozor), S8 (meslekler/mutfak/şenlik), S9 (uzay/tren/çiftlik/kutup): 114 dosya, 0 kural ihlali (README'ler alınmadı). 36 yeni boyama sayfası → toplam 184 (kelimeye göre alt tema).
+     Sahne, karakter, çıkartma ve ikonları (S4–S9) sprintlerini bekliyor (`content/assets-S<n>.json`).
+   - **Kasaba ana ekran:** S3 haritası `#hubPortals`'ta (`townHtml`, `tools/studio-kasaba.mjs` → `studio-kasaba.js` açılışta 47 KB). 6 bina = 6 eski kapı (aynı `data-portal`/`data-route`, iz, öneri parıltısı); dokunma alanı 3×2 hücre (telefonda 119×107 px).
+     Umi/Babi (S1 pozları) önerilen binanın yanında bekler; akşam fenerli ton + uyku evi; çocuğun son resmi boya evinin vitrininde. Harita üstte, Umi/Babi sahnesi (saklambaç) altta kaldı.
+   - **Tek gezinme:** 3–4 yaşta alt çubuk yok (oyunlara kasaba → Oyun Parkı → Oyun Meydanı); 5–7 yaşta kalır. 🏠 düğmesi aynı.
+   - **Hitap (kullanıcı kararı):** "minik / meraklı / gezgin kaşif" (gün içinde sabit); abla/ağabey yok.
+   - **İlk oturum:** sihirbazdan çıkan profil (`fsOn=1`) → "Boya Evi'nde ilk resmimizi boyayalım" → ilk resim bitince "Resmin vitrinde!" (`fsOn=2`). Yarım resim ve sabah rutini önceliği korunur.
+   - **Esnaf (S3):** Terzi Tavşan (Terzi), Garajcı Tilki (Garaj), Kütüphaneci Baykuş (Masallar), Fırıncı Ayı (Oyunlar) atölye sahnesi önünde karşılar; dokununca çalışma pozu + selam (`studio-kasaba-2.js`, gecikmeli).
+   - **Kasaba çıkartmaları (S3, 8):** her köşeye ilk gidişte bir çıkartma (`P.tstk`), Albüm'de kasaba sırası; sayı/puan yok.
+   - **Ebeveyn paneli:** Özet · Gelişim · Plan · Ayarlar (Okul kartı Plan'a taşındı; Ayarlar sekmesi ayarlar ekranını açar).
+   - Test: `tests/kasaba.cjs` (3 görünüm, 96 px, yaşa göre alt çubuk, hitap, ilk oturum, akşam, esnaf, çıkartma, sekmeler).
+   - Oyun havuzu: bitirilen Studio sayfaları oyunlara aynı kelimenin uygulama resmiyle girer (`gameP`); çizimi gecikmeli sayfa oyunda boş kutu olmaz.
+   - Kararsız testler (değişiklikle ilgisiz, .89 kodunda da düşüyor): `nazik` ("bul bakalım" doğru kart; eski kodda 4'te 3, yenide 4'te 1), `firca` (bu makinede 60 FPS altı).
+   - **Yapılmadı:** tek ödül dili tam değil (çocuk ekranlarındaki yıldız sayıları yerinde; yalnız yeni kasaba çıkartmaları sayısız). 14 renk palet sonraya (kullanıcı kararı).
 1. **`.89` Sprint 2: premium boyama (Studio ZIP S1 + S2)**
    - İçe aktarma: S1 78 + S2 123 dosya, 0 kural ihlali (README.md'ler alınmadı). Boyama sayfası toplamı 148 (S1 20, S2 120, S6 8).
    - `tools/studio-boyama.mjs` → `studio-boyama.js` (açılışta yalnız liste, 30 KB; `STUDIO_PICS`, `STUDIO_TEX`) + `studio-boyama-svg.js` (çizimler, 246 KB; resim listesi ya da sayfa açılınca, yoksa açılıştan 6 sn sonra boşta; SW önbelleğinde).
@@ -33,21 +48,6 @@
      S5 oyun parkı, müzik sahnesi, 4 mevsim, 6 Umi/Babi hareket pozu, 16 çıkartma, 6 ikon → Sprint 4–5 (hareket komutları, ikonlar);
      S6 4 sahne (iyilik bahçesi, rutin evi, sayma çayırı, diploma), 1–10 sayı + 8 rutin kartı, 6 ikon → Sprint 4/6.
    - Not: S5 manifestinde Türkçe kelimeler Türkçe harfsiz ("oyun parki", "ziplayan umi", "sarki soyleyen umi"); uygulamada gösterilirken düzeltilecek.
-1. **`.87` Sprint 1 (yeni plan) · Temizlik ve tek görsel dil**
-   - **Ölçüm aracı `tests/gezinti.cjs`:** 4 görünüm (390, 360, 820×1180, 1180×820) × 4 ve 6 yaş × 44 ekran = 352 açılış; kırpılan / harf harf bölünen yazı, Bitti çakışması
-     (gerçekten görünen öğe), konsol, kırık görsel, 500 ms üstü boş ekran; görüntüler `.test-cikti/gezinti/`. İlk ölçüm 706 kırpılan yazı → 0.
-   - **Kırpılan yazılar:** telefonda (≤600 px) ekran başlığı üst çubuğun altında kendi satırında, harf harf bölünmüyor; resim seçici adları 2 satır; masal raf başlıkları satır atlar; 360 px'te araç etiketleri.
-   - **Bitti:** telefonda araç satırı Bitti kadar yüksek; Bitti palete / araçlara binmiyor. **Pasif düğmeler:** ortak soluk görünüm (`tests/pasif-dugme.cjs`).
-   - **Ortak 🔊 TR / 🔊 EN (`bilPair`):** ana ekran selam kartı, boyama bitti kartı (TR yalnız Türkçe kısmı), masal sayfası (EN kelime kelime okumayı korur), Masal Kurucu, Sofra kartı; 3–4 yaşta 96 px (`tests/iki-dil.cjs`).
-   - **Tek veri kaynağı `SAYAC` (app.js başı):** oyun sayısı (dünyalar dosyası gelmeden de doğru: `WD_N=24`, Oyunlar ekranında yer tutucu), kazanılan seviye yıldızı (yeni profilde 0),
-     resim = Sanat Duvarı eseri (rapor / panel / haftalık kart / mektup aynı), "bugün oynadı mı" (`Ozet.played`), dakika; Günün Macerası gün içinde sabit
-     (istisna: akşam uyku kartı, "sabah" seçimi, yarım kalan resim) (`tests/tek-kaynak.cjs`). "21 / 45 oyun" kaynağı: dünyalar yüklenmeden önce 21–22, sonra 45–46 sayılıyordu.
-   - **Geçişler:** dosya beklenirken 150 ms sonra Umi'li gösterge (`bekle()`); masal kapakları parça parça; var olan 260 ms geçiş uygulamanın "hareketi azalt" ayarına uyuyor;
-     4× yavaş işlemcide ölçülen ekranlar 66–286 ms (`tests/gecis.cjs`).
-   - **Çevrimdışı önbellek:** derleme her sürümde önbellek adına sürümü yazıyor (`bds-<sürüm>`); eski önbellek yalnız yenisi dolunca siliniyor (`tests/sw-surum.cjs`, test:dist).
-   - **Studio ZIP aracı `tools/import-assets.mjs`** (`npm run import-assets -- <zip>`): `BDS_assets_S<n>/manifest.json`; SVG denetimi (betik / olay / dış bağlantı yok, r01… bölgeler, manifest bölge sayısı),
-     aynı yapıyla `assets/studio/S<n>/`, katalog `content/coloring-S<n>.json`, rapor `content/import-S<n>-rapor.md` (`tests/import-assets.cjs`, örnek paketle). S1 ZIP gelmedi: renkler, ikonlar, pozlar Sprint 2'ye devretti.
-   - Ek: 3 yaş profilinde açılışı durduran bir sıra hatası (sayaç tanımlanmadan kullanılma) testte yakalanıp düzeltildi.
 
 ## Testler (`.67`)
 

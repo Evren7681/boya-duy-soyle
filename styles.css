@@ -3609,3 +3609,42 @@ html[data-motion="r"] .scr.on{animation:none}
 #page.pz>*{will-change:transform}
 html[data-motion="r"] .yay svg{animation:none}
 @media (prefers-reduced-motion:reduce){.yay svg{animation:none}}
+/* Sprint 3 (yeni plan): kasaba haritası ana ekran */
+#hubPortals.town-on{display:block;grid-template-columns:none;padding:0;margin:8px 0}
+.town{position:relative;width:100%;aspect-ratio:1600/1000;border-radius:24px;overflow:hidden;box-shadow:0 6px 0 rgba(29,42,107,.18);background:#BFE3F5}
+.town-map,.town-map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.town-eve .town-map{filter:brightness(.62) saturate(.85) hue-rotate(-12deg)}
+.town-b{position:absolute;width:33.333%;height:48%;min-width:0;min-height:96px;margin:0;padding:0 0 6px;border:0;border-radius:20px;background:transparent;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;color:#1d2a6b;cursor:pointer}
+.town-b:focus-visible{outline:4px solid #1d2a6b;outline-offset:-6px}
+.town-b>b{font-size:.8rem;line-height:1.1;background:#fffdf5;border:2px solid #2B2A4C;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.town-b .hub-trail{position:absolute;top:6px;right:8px;font-size:.72rem;background:#fffdf5;border-radius:999px;padding:1px 7px;border:2px solid #2B2A4C}
+.town-b.hub-next{background:radial-gradient(closest-side,rgba(255,212,92,.55),rgba(255,212,92,0))}
+.town-b.hub-next::after{content:"";position:absolute;inset:8%;border-radius:22px;border:4px dashed rgba(255,212,92,.95);animation:townGlow 1.8s ease-in-out infinite}
+.town-b .hub-wait{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0} /* rehber haritada duruyor (.town-g); rozet yalnız işaret */
+.town-eve .town-b[data-route="bedtime"]{background:radial-gradient(closest-side,rgba(255,244,204,.7),rgba(255,244,204,0))}
+.town-g{position:absolute;width:12%;aspect-ratio:1;transform:translate(-50%,-88%);pointer-events:none;z-index:2;animation:townBob 2.4s ease-in-out infinite}
+.town-g svg{width:100%;height:100%;display:block}
+.town-art{position:absolute;left:3.5%;top:5%;width:11%;aspect-ratio:1;border:4px solid #F2994A;border-radius:10px;background:#fff;overflow:hidden;box-shadow:0 3px 0 rgba(43,42,76,.35);transform:rotate(-4deg);z-index:1;pointer-events:none}
+.town-art img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes townGlow{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes townBob{0%,100%{transform:translate(-50%,-88%)}50%{transform:translate(-50%,-94%)}}
+html[data-motion="r"] .town-g,html[data-motion="r"] .town-b.hub-next::after{animation:none}
+@media (prefers-reduced-motion:reduce){.town-g,.town-b.hub-next::after{animation:none}}
+@media (orientation:landscape) and (max-height:900px){.town{width:min(100%,calc((100dvh - 230px)*1.6));margin:0 auto}}
+/* Sprint 3: kasaba esnafı kartı */
+.esnaf{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:96px;margin:6px 0 10px;padding:6px 14px 6px 6px;border:3px solid #2B2A4C;border-radius:22px;background:#fffdf5;overflow:hidden;text-align:left;color:#1d2a6b;box-shadow:0 4px 0 rgba(43,42,76,.18);cursor:pointer}
+.esnaf-bg{position:absolute;inset:0;opacity:.28;pointer-events:none}
+.esnaf-bg svg{width:100%;height:100%;display:block}
+.esnaf-c{position:relative;flex:0 0 84px;height:84px}
+.esnaf-c svg{width:100%;height:100%;display:block}
+.esnaf-t{position:relative;display:flex;flex-direction:column;gap:2px;min-width:0}
+.esnaf-t b{font-size:1rem}
+.esnaf-t small{font-size:.82rem;line-height:1.25}
+html.quiet .esnaf-t small{display:none}
+/* Sprint 3: kasaba çıkartmaları (Albüm) */
+.town-stk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0;padding:10px;border:3px solid #2B2A4C;border-radius:20px;background:#fffdf5}
+.town-stk .tsk{aspect-ratio:1;display:block}
+.town-stk .tsk svg{width:100%;height:100%;display:block}
+.town-stk .tsk:not(.on){filter:grayscale(1) brightness(1.45);opacity:.5}
+.hdr .esnaf-mini{width:56px;height:56px;margin-left:auto;flex:0 0 56px;pointer-events:none}
+.hdr .esnaf-mini svg{width:100%;height:100%;display:block}

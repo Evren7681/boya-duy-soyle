@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" fill="#A3E2C8"/>
+  <rect x="0" y="660" width="1600" height="340" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Big Sunny Window -->
+  <rect x="170" y="130" width="360" height="280" rx="34" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(350 250) scale(0.7)">
+    <path d="M -85 25 Q -108 25 -108 0 Q -108 -25 -82 -26 Q -72 -58 -36 -58 Q -8 -58 6 -36 Q 22 -52 46 -46 Q 74 -40 78 -12 Q 104 -10 104 12 Q 104 25 84 25 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="350" y1="130" x2="350" y2="410" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="170" y1="270" x2="530" y2="270" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Heart Care Wall Emblem -->
+  <circle cx="800" cy="240" r="108" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 800 298.7 C 728.7 255.3 728.7 201.36 772.1 201.36 C 792.56 201.36 800 219.96 800 228.64 C 800 219.96 807.44 201.36 827.9 201.36 C 871.3 201.36 871.3 255.3 800 298.7 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="786" y="212" width="28" height="68" rx="8" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="766" y="232" width="68" height="28" rx="8" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Care Cabinet Right -->
+  <rect x="1140" y="160" width="310" height="340" rx="28" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="1140" y1="330" x2="1450" y2="330" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1195" y="218" width="90" height="84" rx="18" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1315" y="232" width="84" height="70" rx="16" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1240" cy="412" r="42" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1355" cy="412" r="42" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cozy Pet Care Table Center -->
+  <rect x="460" y="595" width="680" height="58" rx="22" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="520" y="653" width="48" height="225" rx="16" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1032" y="653" width="48" height="225" rx="16" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Soft Pet Cushion on Floor -->
+  <ellipse cx="800" cy="875" rx="185" ry="54" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="800" cy="865" rx="135" ry="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

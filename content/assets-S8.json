@@ -1,0 +1,501 @@
+{
+ "version": 1,
+ "source": "dddd81a0-BDS_assets_S8.zip",
+ "sprint": "S8",
+ "items": [
+  {
+   "path": "assets/studio/S8/scenes/scene_chef_kitchen.svg",
+   "type": "scene",
+   "theme": "professions",
+   "word_en": "chef kitchen",
+   "word_tr": "neşeli mutfak",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/scenes/scene_kite_meadow.svg",
+   "type": "scene",
+   "theme": "festival",
+   "word_en": "kite meadow",
+   "word_tr": "uçurtma tepesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/scenes/scene_fire_station.svg",
+   "type": "scene",
+   "theme": "professions",
+   "word_en": "fire station",
+   "word_tr": "dost itfaiye istasyonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/scenes/scene_vet_clinic.svg",
+   "type": "scene",
+   "theme": "professions",
+   "word_en": "vet clinic",
+   "word_tr": "minik veteriner odası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/characters/char_umi_chef.svg",
+   "type": "character",
+   "theme": "professions",
+   "word_en": "chef umi",
+   "word_tr": "şef umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/characters/char_babi_chef.svg",
+   "type": "character",
+   "theme": "professions",
+   "word_en": "chef babi",
+   "word_tr": "şef babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/characters/char_umi_vet.svg",
+   "type": "character",
+   "theme": "professions",
+   "word_en": "vet umi",
+   "word_tr": "veteriner umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/characters/char_babi_firefighter.svg",
+   "type": "character",
+   "theme": "professions",
+   "word_en": "firefighter babi",
+   "word_tr": "itfaiyeci babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/stickers/stk_job_chef.svg",
+   "type": "sticker",
+   "theme": "professions",
+   "word_en": "chef",
+   "word_tr": "aşçı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/stickers/stk_job_doctor.svg",
+   "type": "sticker",
+   "theme": "professions",
+   "word_en": "doctor",
+   "word_tr": "doktor",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/stickers/stk_job_firefighter.svg",
+   "type": "sticker",
+   "theme": "professions",
+   "word_en": "firefighter",
+   "word_tr": "itfaiyeci",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/stickers/stk_job_astronaut.svg",
+   "type": "sticker",
+   "theme": "professions",
+   "word_en": "astronaut",
+   "word_tr": "astronot",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/stickers/stk_job_gardener.svg",
+   "type": "sticker",
+   "theme": "professions",
+   "word_en": "gardener",
+   "word_tr": "bahçıvan",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/stickers/stk_job_pilot.svg",
+   "type": "sticker",
+   "theme": "professions",
+   "word_en": "pilot",
+   "word_tr": "pilot",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/stickers/stk_job_artist.svg",
+   "type": "sticker",
+   "theme": "professions",
+   "word_en": "artist",
+   "word_tr": "ressam",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/stickers/stk_job_teacher.svg",
+   "type": "sticker",
+   "theme": "professions",
+   "word_en": "teacher",
+   "word_tr": "öğretmen",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/stickers/stk_kitchen_flour.svg",
+   "type": "sticker",
+   "theme": "kitchen",
+   "word_en": "flour",
+   "word_tr": "un",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/stickers/stk_kitchen_honey.svg",
+   "type": "sticker",
+   "theme": "kitchen",
+   "word_en": "honey",
+   "word_tr": "bal",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/stickers/stk_kitchen_berry.svg",
+   "type": "sticker",
+   "theme": "kitchen",
+   "word_en": "strawberry",
+   "word_tr": "çilek",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/stickers/stk_kitchen_milk.svg",
+   "type": "sticker",
+   "theme": "kitchen",
+   "word_en": "milk",
+   "word_tr": "süt",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/stickers/stk_kitchen_cookie.svg",
+   "type": "sticker",
+   "theme": "kitchen",
+   "word_en": "star cookie",
+   "word_tr": "yıldız kurabiye",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/stickers/stk_kitchen_cupcake.svg",
+   "type": "sticker",
+   "theme": "kitchen",
+   "word_en": "cupcake",
+   "word_tr": "kapkeyk",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/coloring/professions/easy/col_professions_chef_hat_easy.svg",
+   "type": "coloring",
+   "theme": "professions",
+   "word_en": "chef hat",
+   "word_tr": "şef şapkası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/coloring/professions/medium/col_professions_chef_hat_medium.svg",
+   "type": "coloring",
+   "theme": "professions",
+   "word_en": "chef hat",
+   "word_tr": "şef şapkası",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/coloring/professions/easy/col_professions_fire_helmet_easy.svg",
+   "type": "coloring",
+   "theme": "professions",
+   "word_en": "fire helmet",
+   "word_tr": "itfaiye kaskı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/coloring/professions/medium/col_professions_fire_helmet_medium.svg",
+   "type": "coloring",
+   "theme": "professions",
+   "word_en": "fire helmet",
+   "word_tr": "itfaiye kaskı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/coloring/professions/easy/col_professions_stethoscope_easy.svg",
+   "type": "coloring",
+   "theme": "professions",
+   "word_en": "stethoscope",
+   "word_tr": "stetoskop",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/coloring/professions/medium/col_professions_stethoscope_medium.svg",
+   "type": "coloring",
+   "theme": "professions",
+   "word_en": "stethoscope",
+   "word_tr": "stetoskop",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/coloring/festival/easy/col_festival_kite_easy.svg",
+   "type": "coloring",
+   "theme": "festival",
+   "word_en": "kite",
+   "word_tr": "uçurtma",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/coloring/festival/medium/col_festival_kite_medium.svg",
+   "type": "coloring",
+   "theme": "festival",
+   "word_en": "kite",
+   "word_tr": "uçurtma",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/coloring/festival/easy/col_festival_hot_air_balloon_easy.svg",
+   "type": "coloring",
+   "theme": "festival",
+   "word_en": "hot air balloon",
+   "word_tr": "sıcak hava balonu",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/coloring/festival/medium/col_festival_hot_air_balloon_medium.svg",
+   "type": "coloring",
+   "theme": "festival",
+   "word_en": "hot air balloon",
+   "word_tr": "sıcak hava balonu",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/coloring/festival/easy/col_festival_birthday_cake_easy.svg",
+   "type": "coloring",
+   "theme": "festival",
+   "word_en": "birthday cake",
+   "word_tr": "doğum günü pastası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/coloring/festival/medium/col_festival_birthday_cake_medium.svg",
+   "type": "coloring",
+   "theme": "festival",
+   "word_en": "birthday cake",
+   "word_tr": "doğum günü pastası",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/ui/icons/ui_icon_chef.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "chef hat",
+   "word_tr": "şef şapkası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/ui/icons/ui_icon_kite.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "kite",
+   "word_tr": "uçurtma",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/ui/icons/ui_icon_medkit.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "care kit",
+   "word_tr": "bakım çantası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S8/ui/icons/ui_icon_medal.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "helper medal",
+   "word_tr": "yardımcı madalyası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  }
+ ]
+}

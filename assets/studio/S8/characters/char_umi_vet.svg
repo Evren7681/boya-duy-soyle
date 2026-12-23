@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<path d="M 615 745 Q 785 775 825 685 Q 842 642 798 634 Q 752 628 730 676 Q 702 715 610 698 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="425" cy="215" rx="54" ry="118" transform="rotate(-14 425 215)" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="428" cy="224" rx="28" ry="74" transform="rotate(-14 428 224)" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="599" cy="215" rx="54" ry="118" transform="rotate(14 599 215)" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="596" cy="224" rx="28" ry="74" transform="rotate(14 596 224)" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(375 255)">
+    <circle cx="0" cy="-24" r="15.600000000000001" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="22.799999999999997" cy="-7.199999999999999" r="15.600000000000001" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="13.919999999999998" cy="19.200000000000003" r="15.600000000000001" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-13.919999999999998" cy="19.200000000000003" r="15.600000000000001" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-22.799999999999997" cy="-7.199999999999999" r="15.600000000000001" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="13.200000000000001" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <ellipse cx="512" cy="670" rx="178" ry="205" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="512" cy="700" rx="112" ry="138" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="428" cy="862" rx="68" ry="38" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="596" cy="862" rx="68" ry="38" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="512" cy="405" rx="164" ry="145" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="512" cy="458" rx="92" ry="62" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 382 520 Q 512 562 642 520 Q 650 568 622 582 Q 512 612 402 582 Q 374 568 382 520 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 555 572 L 605 572 L 622 652 L 566 644 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="512" cy="436" rx="22" ry="15" fill="#2B2A4C"/>
+  <circle cx="404" cy="442" r="22" fill="#F48FB1"/>
+  <circle cx="620" cy="442" r="22" fill="#F48FB1"/>
+  <!-- White Vet Coat -->
+  <path d="M 382 570 L 456 595 L 456 825 Q 376 815 352 750 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 642 570 L 568 595 L 568 825 Q 648 815 672 750 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Friendly Stethoscope -->
+  <path d="M 442 560 Q 430 662 512 678 Q 594 662 582 560" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="512" y1="678" x2="512" y2="732" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="512" cy="756" r="30" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="512" cy="756" r="14" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eyes & Warm Smile -->
+  <circle cx="448" cy="388" r="22" fill="#2B2A4C"/>
+  <circle cx="440" cy="380" r="8" fill="#FFFFFF"/>
+  <circle cx="576" cy="388" r="22" fill="#2B2A4C"/>
+  <circle cx="568" cy="380" r="8" fill="#FFFFFF"/>
+  <path d="M 480 472 Q 512 504 544 472" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Heart Care Badge -->
+  <circle cx="604" cy="665" r="26" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 604 678.05 C 589.05 668.95 589.05 657.64 598.15 657.64 C 602.44 657.64 604 661.54 604 663.36 C 604 661.54 605.56 657.64 609.85 657.64 C 618.95 657.64 618.95 668.95 604 678.05 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="332" cy="645" rx="68" ry="36" transform="rotate(24 332 645)" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="692" cy="645" rx="68" ry="36" transform="rotate(-24 692 645)" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

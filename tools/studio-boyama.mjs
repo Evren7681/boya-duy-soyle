@@ -16,7 +16,9 @@ const ALT={cat:'pets',dog:'pets',rabbit:'pets',frog:'pets',fish:'sea',turtle:'se
   apple:'fruits',banana:'fruits',strawberry:'fruits',carrot:'veg',cake:'sweets','ice cream':'sweets',bread:'breakfast',pizza:'meals',
   car:'land',bus:'land',train:'land',bicycle:'land','fire truck':'land',boat:'water',plane:'air',rocket:'air',
   house:'rooms',chair:'rooms',bed:'rooms',lamp:'rooms',clock:'rooms',cup:'kitchen',ball:'toys',
-  tree:'plants',flower:'plants',mountain:'plants',sun:'weather',cloud:'weather',rainbow:'weather',moon:'sky',planet:'sky',astronaut:'sky',drum:'music',guitar:'music'};
+  tree:'plants',flower:'plants',mountain:'plants',sun:'weather',cloud:'weather',rainbow:'weather',moon:'sky',planet:'sky',astronaut:'sky',drum:'music',guitar:'music',
+  whale:'sea',octopus:'sea',sailboat:'water',brontosaurus:'dino',stegosaurus:'dino','dino egg':'dino','chef hat':'clothes','fire helmet':'emergency',stethoscope:'helpers',
+  kite:'toys','hot air balloon':'air','birthday cake':'party',barn:'farm',chick:'farm',tractor:'farm',penguin:'birds',igloo:'weather',snowman:'weather'};
 const TEMA={space:'sky',music:'music'};const SIRA=['easy','medium','hard'];
 const kat=fs.readdirSync(path.join(ROOT,'content')).filter(f=>/^coloring-S\d+\.json$/.test(f)).sort((a,b)=>parseInt(a.slice(10))-parseInt(b.slice(10)));
 const L=[],SVG={},sorun=[];

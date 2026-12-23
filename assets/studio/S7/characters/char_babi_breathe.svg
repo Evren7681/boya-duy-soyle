@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<!-- Calm Mint Aura Ring -->
+  <circle cx="512" cy="540" r="370" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="512" cy="540" r="320" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Tail -->
+  <path d="M 615 745 Q 785 775 825 685 Q 842 642 798 634 Q 752 628 730 676 Q 702 715 610 698 Z" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ears -->
+  <ellipse cx="425" cy="215" rx="54" ry="118" transform="rotate(-14 425 215)" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="428" cy="224" rx="28" ry="74" transform="rotate(-14 428 224)" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="599" cy="215" rx="54" ry="118" transform="rotate(14 599 215)" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="596" cy="224" rx="28" ry="74" transform="rotate(14 596 224)" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Body & Belly -->
+  <ellipse cx="512" cy="670" rx="178" ry="205" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="512" cy="700" rx="112" ry="138" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Feet -->
+  <ellipse cx="428" cy="862" rx="68" ry="38" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="596" cy="862" rx="68" ry="38" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <ellipse cx="512" cy="405" rx="164" ry="145" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="512" cy="458" rx="92" ry="62" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Green Scarf -->
+  <path d="M 382 520 Q 512 562 642 520 Q 650 568 622 582 Q 512 612 402 582 Q 374 568 382 520 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 555 572 L 605 572 L 622 652 L 566 644 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute Nose & Cheeks -->
+  <ellipse cx="512" cy="436" rx="22" ry="15" fill="#2B2A4C"/>
+  <circle cx="404" cy="442" r="22" fill="#F48FB1"/>
+  <circle cx="620" cy="442" r="22" fill="#F48FB1"/>
+  <!-- Peaceful Closed Eyes -->
+  <path d="M 420 392 Q 448 368 476 392" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 548 392 Q 576 368 604 392" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 484 474 Q 512 496 540 474" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Arms Holding Flower Gently -->
+  <ellipse cx="366" cy="640" rx="68" ry="34" transform="rotate(24 366 640)" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="658" cy="640" rx="68" ry="34" transform="rotate(-24 658 640)" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flower in Paws -->
+  <line x1="512" y1="680" x2="512" y2="575" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="484" cy="640" rx="26" ry="14" transform="rotate(-25 484 640)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(512 560)">
+    <circle cx="0" cy="-28" r="18.2" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="26.599999999999998" cy="-8.4" r="18.2" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="16.24" cy="22.400000000000002" r="18.2" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-16.24" cy="22.400000000000002" r="18.2" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-26.599999999999998" cy="-8.4" r="18.2" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="15.400000000000002" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Gentle Breath Swirls -->
+  <path d="M 210 340 Q 258 316 296 340" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 730 340 Q 778 316 816 340" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "source": "d45174d1-BDS_assets_S7.zip",
+ "sprint": "S7",
+ "pages": [
+  {
+   "id": "col_ocean_whale_easy",
+   "path": "assets/studio/S7/coloring/ocean/easy/col_ocean_whale_easy.svg",
+   "theme": "ocean",
+   "difficulty": "easy",
+   "word_en": "whale",
+   "word_tr": "balina",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_ocean_whale_medium",
+   "path": "assets/studio/S7/coloring/ocean/medium/col_ocean_whale_medium.svg",
+   "theme": "ocean",
+   "difficulty": "medium",
+   "word_en": "whale",
+   "word_tr": "balina",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_ocean_octopus_easy",
+   "path": "assets/studio/S7/coloring/ocean/easy/col_ocean_octopus_easy.svg",
+   "theme": "ocean",
+   "difficulty": "easy",
+   "word_en": "octopus",
+   "word_tr": "ahtapot",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_ocean_octopus_medium",
+   "path": "assets/studio/S7/coloring/ocean/medium/col_ocean_octopus_medium.svg",
+   "theme": "ocean",
+   "difficulty": "medium",
+   "word_en": "octopus",
+   "word_tr": "ahtapot",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_ocean_sailboat_easy",
+   "path": "assets/studio/S7/coloring/ocean/easy/col_ocean_sailboat_easy.svg",
+   "theme": "ocean",
+   "difficulty": "easy",
+   "word_en": "sailboat",
+   "word_tr": "yelkenli",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_ocean_sailboat_medium",
+   "path": "assets/studio/S7/coloring/ocean/medium/col_ocean_sailboat_medium.svg",
+   "theme": "ocean",
+   "difficulty": "medium",
+   "word_en": "sailboat",
+   "word_tr": "yelkenli",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_dinosaurs_brontosaurus_easy",
+   "path": "assets/studio/S7/coloring/dinosaurs/easy/col_dinosaurs_brontosaurus_easy.svg",
+   "theme": "dinosaurs",
+   "difficulty": "easy",
+   "word_en": "brontosaurus",
+   "word_tr": "uzun dinozor",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_dinosaurs_brontosaurus_medium",
+   "path": "assets/studio/S7/coloring/dinosaurs/medium/col_dinosaurs_brontosaurus_medium.svg",
+   "theme": "dinosaurs",
+   "difficulty": "medium",
+   "word_en": "brontosaurus",
+   "word_tr": "uzun dinozor",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_dinosaurs_stegosaurus_easy",
+   "path": "assets/studio/S7/coloring/dinosaurs/easy/col_dinosaurs_stegosaurus_easy.svg",
+   "theme": "dinosaurs",
+   "difficulty": "easy",
+   "word_en": "stegosaurus",
+   "word_tr": "yapraklı dinozor",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_dinosaurs_stegosaurus_medium",
+   "path": "assets/studio/S7/coloring/dinosaurs/medium/col_dinosaurs_stegosaurus_medium.svg",
+   "theme": "dinosaurs",
+   "difficulty": "medium",
+   "word_en": "stegosaurus",
+   "word_tr": "yapraklı dinozor",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_dinosaurs_dino_egg_easy",
+   "path": "assets/studio/S7/coloring/dinosaurs/easy/col_dinosaurs_dino_egg_easy.svg",
+   "theme": "dinosaurs",
+   "difficulty": "easy",
+   "word_en": "dino egg",
+   "word_tr": "dinozor yumurtası",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_dinosaurs_dino_egg_medium",
+   "path": "assets/studio/S7/coloring/dinosaurs/medium/col_dinosaurs_dino_egg_medium.svg",
+   "theme": "dinosaurs",
+   "difficulty": "medium",
+   "word_en": "dino egg",
+   "word_tr": "dinozor yumurtası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  }
+ ]
+}

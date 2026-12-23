@@ -1,0 +1,501 @@
+{
+ "version": 1,
+ "source": "fc025a08-BDS_assets_S9.zip",
+ "sprint": "S9",
+ "items": [
+  {
+   "path": "assets/studio/S9/scenes/scene_space_observatory.svg",
+   "type": "scene",
+   "theme": "space",
+   "word_en": "space observatory",
+   "word_tr": "yıldız gözlemevi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/scenes/scene_story_train.svg",
+   "type": "scene",
+   "theme": "vehicles",
+   "word_en": "story train station",
+   "word_tr": "masal treni istasyonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/scenes/scene_farm_barn.svg",
+   "type": "scene",
+   "theme": "farm",
+   "word_en": "sunny farm barn",
+   "word_tr": "güneşli çiftlik",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/scenes/scene_polar_igloo.svg",
+   "type": "scene",
+   "theme": "polar",
+   "word_en": "polar igloo",
+   "word_tr": "kutup iglosu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/characters/char_umi_astronaut.svg",
+   "type": "character",
+   "theme": "space",
+   "word_en": "astronaut umi",
+   "word_tr": "astronot umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/characters/char_babi_astronaut.svg",
+   "type": "character",
+   "theme": "space",
+   "word_en": "astronaut babi",
+   "word_tr": "astronot babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/characters/char_umi_conductor.svg",
+   "type": "character",
+   "theme": "vehicles",
+   "word_en": "conductor umi",
+   "word_tr": "makinist umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/characters/char_babi_winter.svg",
+   "type": "character",
+   "theme": "polar",
+   "word_en": "winter babi",
+   "word_tr": "kışlık babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/stickers/stk_space_sun.svg",
+   "type": "sticker",
+   "theme": "space",
+   "word_en": "sun",
+   "word_tr": "güneş",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/stickers/stk_space_earth.svg",
+   "type": "sticker",
+   "theme": "space",
+   "word_en": "earth",
+   "word_tr": "dünya",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/stickers/stk_space_moon.svg",
+   "type": "sticker",
+   "theme": "space",
+   "word_en": "moon",
+   "word_tr": "ay",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/stickers/stk_space_saturn.svg",
+   "type": "sticker",
+   "theme": "space",
+   "word_en": "saturn",
+   "word_tr": "satürn",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/stickers/stk_space_mars.svg",
+   "type": "sticker",
+   "theme": "space",
+   "word_en": "mars",
+   "word_tr": "mars",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/stickers/stk_space_comet.svg",
+   "type": "sticker",
+   "theme": "space",
+   "word_en": "comet",
+   "word_tr": "kuyruklu yıldız",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/stickers/stk_space_telescope.svg",
+   "type": "sticker",
+   "theme": "space",
+   "word_en": "telescope",
+   "word_tr": "teleskop",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/stickers/stk_space_satellite.svg",
+   "type": "sticker",
+   "theme": "space",
+   "word_en": "satellite",
+   "word_tr": "uydu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/stickers/stk_world_penguin.svg",
+   "type": "sticker",
+   "theme": "dictionary",
+   "word_en": "penguin",
+   "word_tr": "penguen",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/stickers/stk_world_polar_bear.svg",
+   "type": "sticker",
+   "theme": "dictionary",
+   "word_en": "polar bear",
+   "word_tr": "kutup ayısı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/stickers/stk_world_chick.svg",
+   "type": "sticker",
+   "theme": "dictionary",
+   "word_en": "chick",
+   "word_tr": "civciv",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/stickers/stk_world_tractor.svg",
+   "type": "sticker",
+   "theme": "dictionary",
+   "word_en": "tractor",
+   "word_tr": "traktör",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/stickers/stk_world_train_car.svg",
+   "type": "sticker",
+   "theme": "dictionary",
+   "word_en": "train",
+   "word_tr": "tren",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/stickers/stk_world_windmill.svg",
+   "type": "sticker",
+   "theme": "dictionary",
+   "word_en": "windmill",
+   "word_tr": "yel değirmeni",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/coloring/farm/easy/col_farm_barn_easy.svg",
+   "type": "coloring",
+   "theme": "farm",
+   "word_en": "barn",
+   "word_tr": "ahır",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/coloring/farm/medium/col_farm_barn_medium.svg",
+   "type": "coloring",
+   "theme": "farm",
+   "word_en": "barn",
+   "word_tr": "ahır",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/coloring/farm/easy/col_farm_tractor_easy.svg",
+   "type": "coloring",
+   "theme": "farm",
+   "word_en": "tractor",
+   "word_tr": "traktör",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/coloring/farm/medium/col_farm_tractor_medium.svg",
+   "type": "coloring",
+   "theme": "farm",
+   "word_en": "tractor",
+   "word_tr": "traktör",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/coloring/farm/easy/col_farm_chick_easy.svg",
+   "type": "coloring",
+   "theme": "farm",
+   "word_en": "chick",
+   "word_tr": "civciv",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/coloring/farm/medium/col_farm_chick_medium.svg",
+   "type": "coloring",
+   "theme": "farm",
+   "word_en": "chick",
+   "word_tr": "civciv",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/coloring/polar/easy/col_polar_penguin_easy.svg",
+   "type": "coloring",
+   "theme": "polar",
+   "word_en": "penguin",
+   "word_tr": "penguen",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/coloring/polar/medium/col_polar_penguin_medium.svg",
+   "type": "coloring",
+   "theme": "polar",
+   "word_en": "penguin",
+   "word_tr": "penguen",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/coloring/polar/easy/col_polar_igloo_easy.svg",
+   "type": "coloring",
+   "theme": "polar",
+   "word_en": "igloo",
+   "word_tr": "iglo",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/coloring/polar/medium/col_polar_igloo_medium.svg",
+   "type": "coloring",
+   "theme": "polar",
+   "word_en": "igloo",
+   "word_tr": "iglo",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/coloring/polar/easy/col_polar_snowman_easy.svg",
+   "type": "coloring",
+   "theme": "polar",
+   "word_en": "snowman",
+   "word_tr": "kardan adam",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/coloring/polar/medium/col_polar_snowman_medium.svg",
+   "type": "coloring",
+   "theme": "polar",
+   "word_en": "snowman",
+   "word_tr": "kardan adam",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/ui/icons/ui_icon_planet.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "planet",
+   "word_tr": "gezegen",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/ui/icons/ui_icon_train.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "train",
+   "word_tr": "tren",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/ui/icons/ui_icon_barn.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "barn",
+   "word_tr": "ahır",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S9/ui/icons/ui_icon_snowflake.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "snowflake",
+   "word_tr": "kar tanesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  }
+ ]
+}

@@ -41,7 +41,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(await p.isVisible('#pSkill'))fail('Özet sekmesinde beceri haritası görünmemeli');
     await p.click('#pTabs [data-pt="gel"]');if(!await p.isVisible('#pSkill')||await p.isVisible('#pWk'))fail('Gelişim sekmesi yanlış');
     await p.click('#pTabs [data-pt="plan"]');if(!await p.isVisible('#pPlan'))fail('Plan sekmesi yanlış');
-    await p.click('#pTabs [data-pt="okul"]');if(!await p.isVisible('#hwUnit'))fail('Okul sekmesi yanlış');
+    await p.click('#pTabs [data-pt="plan"]');if(!await p.isVisible('#hwUnit'))fail('Okul kartı (Sprint 3: Plan sekmesinde) görünmüyor');
     await ctx.close()}
   if(errs.length){console.log('SORUNLAR:\n'+errs.join('\n'));process.exit(1)}
   console.log('Tamam: İngilizce çoğullar, koyu modda okunabilirlik, atölyede etkinliğin hemen görünmesi ve ebeveyn paneli sekmeleri çalışıyor.');await b.close();process.exit(0)})();

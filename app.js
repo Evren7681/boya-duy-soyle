@@ -24,6 +24,8 @@ const SPICS=typeof STUDIO_PICS!=='undefined'?STUDIO_PICS:[];
 const SB_PH='<rect x="60" y="60" width="180" height="180" rx="40" fill="#eef1f8" stroke="none"/>';
 for(const p of SPICS)Object.defineProperty(p,'svg',{get(){return (window.SB_SVG&&window.SB_SVG[this.id])||SB_PH},configurable:true});
 const CPICS=()=>SPICS.length?PICS.concat(SPICS):PICS;
+// oyunlar yalnız PICS'i gösterir: Studio sayfası (çizimi gecikmeli) aynı İngilizce kelimenin uygulama resmine çevrilir, yoksa atlanır
+const gameP=id=>{const p=byId(id);if(!p||!p.studio)return p;return PICS.find(x=>x.en===p.en)||null};
 // sihirli fırça dokuları (Studio S2): texList / stxWrap kullanır (aşağıda, texPaint yanında)
 const STX=typeof STUDIO_TEX!=='undefined'?STUDIO_TEX:[];const stexOn=()=>STX.length>0;
 const stxOf=id=>STX.find(t=>t.id===id);
@@ -410,7 +412,7 @@ function wzDone(){if(wz.fin)return;profiles=profiles||[];
   if(profiles.length>=4){$('wzErr').textContent='En fazla 4 profil oluşturabilirsiniz.';return}
   wz.fin=1;const id='p'+Date.now().toString(36);
   profiles.push({id,name:wz.name||('Çocuk '+(profiles.length+1)),auto:wz.name?0:1,age:wz.age,av:wz.m,m:wz.m,lv:Math.max(0,wz.lv)});S.set('profiles',profiles);
-  const np=blankP();np.limit=wz.lim||AGE_LIMIT[wz.age]||50;np.limitCustom=np.limit!==AGE_LIMIT[wz.age];np.goals=wz.goals.slice();np.ints=wz.ints.slice();if(wz.quick)np.planAsk=1;S.set('p_'+id,np);
+  const np=blankP();np.limit=wz.lim||AGE_LIMIT[wz.age]||50;np.limitCustom=np.limit!==AGE_LIMIT[wz.age];np.goals=wz.goals.slice();np.ints=wz.ints.slice();if(wz.quick)np.planAsk=1;np.fsOn=1;S.set('p_'+id,np); // fsOn: ilk oturum akışı (kabuk.js)
   if(wz.mic!==micOn){micOn=wz.mic;S.set('mic',micOn)}
   if(wz.rem!==(UI.rem||'')){UI.rem=wz.rem;saveUI();try{remApply()}catch(e){}}
   load(id);SFX.ok();show(homeScr())}
@@ -884,7 +886,7 @@ const GCAT=[['ing','İngilizce kelimeler'],['dunya','Keşif dünyaları'],['harf
 const starPath=()=>starP(20,21,18,7.5);
 function runBar(){const el=$('fRun');if(!el)return;el.hidden=!run;if(!run){el.innerHTML='';return}
   el.innerHTML=Array.from({length:run.need},(_,i)=>`<i class="${i<run.n?'on':''}${i===run.n-1&&run.pop?' pop':''}"><svg viewBox="0 0 40 40"><path d="${starPath()}"/></svg></i>`).join('')+(run.g&&GDEF[run.g]&&GDEF[run.g].lv?`<small>Seviye ${glv(run.g)}</small>`:'')}
-function startRun(g,o={}){run={g,n:0,need:RUN_N,pool:o.pool||null,games:o.games||null,from:o.from||'hub'};lastRun={g,o};if(!run.pool&&(run.from==='hub'||run.from==='surprise'))run.pri=wordPri();
+function startRun(g,o={}){run={g,n:0,need:RUN_N,pool:o.pool||null,games:o.games||null,from:o.from||'hub'};lastRun={g,o};if(!run.pool&&(run.from==='hub'||run.from==='surprise'))run.pri=[...new Set(wordPri().map(w=>{const g=gameP(w);return g?g.id:null}).filter(Boolean))];
   if(scr!=='fun')show('fun');else{stopGame();stopSpeech()}runBar();nextRound()}
 function nextRound(){if(!run||scr!=='fun')return;run.pop=false;run.hinted=false;run.miss=0;HT.reset();runBar();let k=run.g;
   if(!k){let L=(run.games||cfg().g).filter(x=>GAMES[x]&&!(GDEF[x]&&GDEF[x].scr));if(isCalm()){const q=L.filter(x=>!FAST_G.includes(x));if(q.length)L=q}k=shuf(L.filter(x=>x!==last))[0]||L[0]}last=k;
@@ -913,7 +915,7 @@ function isleThen(cb){if(scr!=='fun'){cb();return}const w=WM.find(x=>x.id==='gam
 function win(opts={}){if(scr==='fun'&&run){roundWin(opts);return}stopGame();celebrate(()=>winShow(opts))}
 const MASS=/^(soup|bread|rice|milk|juice|water|cheese|pasta|honey|meat|cereal|cocoa|tea|lemonade|salad|popcorn|yogurt|yoghurt|butter|jam|chocolate|ice cream|cake|pizza|corn|broccoli|toast|spaghetti|sugar|salt|cream|coffee|food)$/;
 const art=w=>MASS.test(w)||/[^s]s$/.test(w)&&!/(bus|glass|dress|grass)$/.test(w)?'some':/^[aeiou]/.test(w)?'an':'a';
-const gPool=()=>{const ps=run&&run.pool?run.pool.map(byId).filter(Boolean):[];return ps.length>=3?ps:agePics().filter(p=>p.th!=='numbers'&&p.th!=='shapes')};
+const gPool=()=>{const ps=run&&run.pool?run.pool.map(gameP).filter(Boolean):[];return ps.length>=3?ps:agePics().filter(p=>p.th!=='numbers'&&p.th!=='shapes')};
 const pickN=(pool,n,ex)=>shuf(pool.filter(p=>p!==ex&&(!ex||p.en!==ex.en))).slice(0,n);
 
 // 1) Kelime balonları: dinle, doğru resmin balonunu patlat (3. seviyede 6+ yaş için kelime okuma)
@@ -1782,7 +1784,7 @@ const renderAppInfo=()=>{$('appInfo').textContent=`Sürüm ${BUILD} · ${standal
 $('ver').textContent='Sürüm '+BUILD;
 // ebeveyn paneli sekmeleri: Özet · Gelişim · Plan · Okul
 function pTab(t){$('parent').dataset.pt=t;$('pTabs').querySelectorAll('[data-pt]').forEach(b=>{const on=b.dataset.pt===t;b.classList.toggle('sel',on);b.setAttribute('aria-selected',on)});window.scrollTo(0,0)}
-$('pTabs').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(!b)return;SFX.tap();pTab(b.dataset.pt)});pTab('ozet');
+$('pTabs').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(!b)return;SFX.tap();if(b.dataset.pt==='ayar'){show('settings');return}pTab(b.dataset.pt)}); // Sprint 3: 4 sekme Özet · Gelişim · Plan (okul dahil) · AyarlarpTab('ozet');
 // çevrimdışı hazır göstergesi: uygulama dosyaları önbellekteyse internetsiz de açılır
 setTimeout(async()=>{try{if(!window.caches||!(await caches.has('bds')))return;const c=await caches.open('bds'),need=['index.html','app.js','data.js','styles.css','fonts/fredoka-latin.woff2'];const ok=(await Promise.all(need.map(u=>c.match(u,{ignoreSearch:true})))).every(Boolean);if(ok)$('ver').textContent='Sürüm '+BUILD+' · İnternetsiz kullanıma hazır ✓'}catch(e){}},4000);if(noFiles)$('prNote').hidden=false;
 // native pakette service worker yok: dosyalar uygulamanın içinde, güncellemeyi mağaza yapar
@@ -4591,9 +4593,9 @@ function gateGame(){const lv=glv('gate'),A=arena('plain');const G=gatePlan({youn
   gateMount(A,G,{quietAsk:true,onMiss:x=>{const a=G.opts.find(z=>z.ok);missed(a.p.id)},onDone:r=>{wordHit(r.p.id,r.wrong>0);win()}})}
 
 // ---- Sıradaki Macera: bitirdiğin şeyle aynı konudan farklı bir etkinlik ----
-function advPool(id){const base=agePics().filter(q=>q.th!=='numbers'&&q.th!=='shapes'),p=id&&byId(id);
+function advPool(id){const base=agePics().filter(q=>q.th!=='numbers'&&q.th!=='shapes'),p=id&&gameP(id);
   let L=[];if(p){L=[p.id,...shuf(base.filter(q=>q.id!==p.id&&q.th===p.th)).slice(0,3).map(q=>q.id)]}
-  try{WordLoop.priority&&WordLoop.priority(advSrc()).forEach(w=>{if(byId(w)&&!L.includes(w)&&L.length<4)L.push(w)})}catch(e){}
+  try{WordLoop.priority&&WordLoop.priority(advSrc()).forEach(w0=>{const g=gameP(w0),w=g&&g.id;if(w&&!L.includes(w)&&L.length<4)L.push(w)})}catch(e){}
   shuf(base).forEach(q=>{if(L.length<4&&!L.includes(q.id))L.push(q.id)});return L}
 function advSrc(){const P2=P||{},en={};agePics().forEach(q=>{en[q.en]=q.id});
   const painted=[];try{mlLoad().forEach(c=>{const id=en[c.wordEn];if(id)painted.push({id,t:c.createdAt})})}catch(e){}

@@ -1,0 +1,501 @@
+{
+ "version": 1,
+ "source": "d45174d1-BDS_assets_S7.zip",
+ "sprint": "S7",
+ "items": [
+  {
+   "path": "assets/studio/S7/scenes/scene_weather_hill.svg",
+   "type": "scene",
+   "theme": "nature",
+   "word_en": "weather hill",
+   "word_tr": "hava durumu tepesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/scenes/scene_emotion_garden.svg",
+   "type": "scene",
+   "theme": "emotions",
+   "word_en": "emotion garden",
+   "word_tr": "duygu ve nefes bahçesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/scenes/scene_ocean_reef.svg",
+   "type": "scene",
+   "theme": "ocean",
+   "word_en": "ocean reef",
+   "word_tr": "okyanus mercan koyu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/scenes/scene_dino_valley.svg",
+   "type": "scene",
+   "theme": "dinosaurs",
+   "word_en": "dino valley",
+   "word_tr": "dost dinozor vadisi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/characters/char_umi_explorer.svg",
+   "type": "character",
+   "theme": "nature",
+   "word_en": "umi explorer",
+   "word_tr": "kâşif umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/characters/char_babi_explorer.svg",
+   "type": "character",
+   "theme": "nature",
+   "word_en": "babi explorer",
+   "word_tr": "kâşif babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/characters/char_umi_umbrella.svg",
+   "type": "character",
+   "theme": "weather",
+   "word_en": "umi umbrella",
+   "word_tr": "şemsiyeli umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/characters/char_babi_breathe.svg",
+   "type": "character",
+   "theme": "emotions",
+   "word_en": "babi calm breath",
+   "word_tr": "sakin nefes babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/stickers/stk_weather_sunny.svg",
+   "type": "sticker",
+   "theme": "weather",
+   "word_en": "sunny",
+   "word_tr": "güneşli",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/stickers/stk_weather_cloudy.svg",
+   "type": "sticker",
+   "theme": "weather",
+   "word_en": "cloudy",
+   "word_tr": "bulutlu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/stickers/stk_weather_rainy.svg",
+   "type": "sticker",
+   "theme": "weather",
+   "word_en": "rainy",
+   "word_tr": "yağmurlu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/stickers/stk_weather_rainbow.svg",
+   "type": "sticker",
+   "theme": "weather",
+   "word_en": "rainbow",
+   "word_tr": "gökkuşağı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/stickers/stk_weather_snowy.svg",
+   "type": "sticker",
+   "theme": "weather",
+   "word_en": "snowy",
+   "word_tr": "karlı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/stickers/stk_weather_windy.svg",
+   "type": "sticker",
+   "theme": "weather",
+   "word_en": "windy",
+   "word_tr": "rüzgârlı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/stickers/stk_weather_starry.svg",
+   "type": "sticker",
+   "theme": "weather",
+   "word_en": "starry night",
+   "word_tr": "yıldızlı gece",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/stickers/stk_weather_sprout.svg",
+   "type": "sticker",
+   "theme": "weather",
+   "word_en": "sprout",
+   "word_tr": "filiz",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/stickers/stk_mood_happy.svg",
+   "type": "sticker",
+   "theme": "emotions",
+   "word_en": "happy",
+   "word_tr": "mutlu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/stickers/stk_mood_calm.svg",
+   "type": "sticker",
+   "theme": "emotions",
+   "word_en": "calm",
+   "word_tr": "sakin",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/stickers/stk_mood_excited.svg",
+   "type": "sticker",
+   "theme": "emotions",
+   "word_en": "excited",
+   "word_tr": "heyecanlı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/stickers/stk_mood_shy.svg",
+   "type": "sticker",
+   "theme": "emotions",
+   "word_en": "shy",
+   "word_tr": "utangaç",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/stickers/stk_mood_sad.svg",
+   "type": "sticker",
+   "theme": "emotions",
+   "word_en": "sad",
+   "word_tr": "üzgün",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/stickers/stk_mood_sleepy.svg",
+   "type": "sticker",
+   "theme": "emotions",
+   "word_en": "sleepy",
+   "word_tr": "uykulu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/coloring/ocean/easy/col_ocean_whale_easy.svg",
+   "type": "coloring",
+   "theme": "ocean",
+   "word_en": "whale",
+   "word_tr": "balina",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/coloring/ocean/medium/col_ocean_whale_medium.svg",
+   "type": "coloring",
+   "theme": "ocean",
+   "word_en": "whale",
+   "word_tr": "balina",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/coloring/ocean/easy/col_ocean_octopus_easy.svg",
+   "type": "coloring",
+   "theme": "ocean",
+   "word_en": "octopus",
+   "word_tr": "ahtapot",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/coloring/ocean/medium/col_ocean_octopus_medium.svg",
+   "type": "coloring",
+   "theme": "ocean",
+   "word_en": "octopus",
+   "word_tr": "ahtapot",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/coloring/ocean/easy/col_ocean_sailboat_easy.svg",
+   "type": "coloring",
+   "theme": "ocean",
+   "word_en": "sailboat",
+   "word_tr": "yelkenli",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/coloring/ocean/medium/col_ocean_sailboat_medium.svg",
+   "type": "coloring",
+   "theme": "ocean",
+   "word_en": "sailboat",
+   "word_tr": "yelkenli",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/coloring/dinosaurs/easy/col_dinosaurs_brontosaurus_easy.svg",
+   "type": "coloring",
+   "theme": "dinosaurs",
+   "word_en": "brontosaurus",
+   "word_tr": "uzun dinozor",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/coloring/dinosaurs/medium/col_dinosaurs_brontosaurus_medium.svg",
+   "type": "coloring",
+   "theme": "dinosaurs",
+   "word_en": "brontosaurus",
+   "word_tr": "uzun dinozor",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/coloring/dinosaurs/easy/col_dinosaurs_stegosaurus_easy.svg",
+   "type": "coloring",
+   "theme": "dinosaurs",
+   "word_en": "stegosaurus",
+   "word_tr": "yapraklı dinozor",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/coloring/dinosaurs/medium/col_dinosaurs_stegosaurus_medium.svg",
+   "type": "coloring",
+   "theme": "dinosaurs",
+   "word_en": "stegosaurus",
+   "word_tr": "yapraklı dinozor",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/coloring/dinosaurs/easy/col_dinosaurs_dino_egg_easy.svg",
+   "type": "coloring",
+   "theme": "dinosaurs",
+   "word_en": "dino egg",
+   "word_tr": "dinozor yumurtası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/coloring/dinosaurs/medium/col_dinosaurs_dino_egg_medium.svg",
+   "type": "coloring",
+   "theme": "dinosaurs",
+   "word_en": "dino egg",
+   "word_tr": "dinozor yumurtası",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/ui/icons/ui_icon_weather.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "weather",
+   "word_tr": "hava durumu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/ui/icons/ui_icon_leaf.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "nature leaf",
+   "word_tr": "doğa yaprağı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/ui/icons/ui_icon_compass.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "compass",
+   "word_tr": "pusula",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S7/ui/icons/ui_icon_breath.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "calm breath",
+   "word_tr": "sakin nefes",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  }
+ ]
+}

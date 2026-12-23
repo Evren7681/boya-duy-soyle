@@ -12,6 +12,9 @@ const sayG=(x)=>{try{guide(x[0],x[1])}catch(e){}};
 
 // Konuşulan bütün sabit cümleler (tools/ses-listesi.mjs bu diziyi okur): [İngilizce, Türkçe]
 const KABUK_SES=[
+  ['Hello! I am the tailor rabbit. Let us make something lovely!',"Merhaba! Ben Terzi Tavşan. Haydi güzel bir şey dikelim!"],['Hello! I am the mechanic fox. Let us fix a car!',"Merhaba! Ben Garajcı Tilki. Haydi bir araba tamir edelim!"],['Hello! I am the librarian owl. Shall we read a story?',"Merhaba! Ben Kütüphaneci Baykuş. Bir masal okuyalım mı?"],['Hello! I am the baker bear. Let us play and bake!',"Merhaba! Ben Fırıncı Ayı. Haydi oynayalım, pişirelim!"],
+  ['Good morning, little explorer!','Günaydın, minik kaşif!'],['Good morning, curious explorer!','Günaydın, meraklı kaşif!'],['Good morning, explorer friend!','Günaydın, gezgin kaşif!'],['Hello! What a sunny day, little explorer!','Merhaba! Ne güzel bir gün, minik kaşif!'],['Hello! What a sunny day, curious explorer!','Merhaba! Ne güzel bir gün, meraklı kaşif!'],['Hello! What a sunny day, explorer friend!','Merhaba! Ne güzel bir gün, gezgin kaşif!'],['Good evening, little explorer!','İyi akşamlar, minik kaşif!'],['Good evening, curious explorer!','İyi akşamlar, meraklı kaşif!'],['Good evening, explorer friend!','İyi akşamlar, gezgin kaşif!'],['Good night, little explorer!','İyi geceler, minik kaşif!'],['Good night, curious explorer!','İyi geceler, meraklı kaşif!'],['Good night, explorer friend!','İyi geceler, gezgin kaşif!'],
+  ['Hello, little explorer! This is our town. Let us paint in the Paint House!',"Merhaba minik kaşif! Burası bizim kasabamız. Haydi Boya Evi'nde ilk resmimizi boyayalım!"],['Well done, little explorer! Your picture is in the Paint House window!',"Harika, minik kaşif! Resmin Boya Evi'nin vitrininde!"],
   ['Hello! I am Umi.','Merhaba! Ben Umi.'],['Hello! I am Babi.','Merhaba! Ben Babi.'],
   ['Hello! I am Umi. Let us play!','Merhaba! Ben Umi. Haydi oynayalım!'],['Hello! I am Babi. Let us play!','Merhaba! Ben Babi. Haydi oynayalım!'],
   ['Hello! I am Umi.','Merhaba! Ben Umi, senin rehberin.'],['Hello! I am Babi.','Merhaba! Ben Babi, senin rehberin.'],
@@ -50,6 +53,12 @@ const hour=()=>new Date().getHours();
 const isEve=()=>{const h=hour();return h>=19||h<5||A.isCalm()};
 function atmNow(){const p=P();if(p&&p.atm&&p.atm.d===dk())return p.atm.t;const h=hour();if(A.isCalm())return 'night';return h<5?'night':h<11?'morning':h<17?'day':h<20?'sunset':'night'}
 const ATM=[['morning','🌅','Sabah'],['day','🌈','Gündüz'],['sunset','🏮','Akşam'],['night','🌙','Gece']];
+// Sprint 3: hitap — Umi çocuğa "minik / meraklı / gezgin kaşif" diye seslenir (kullanıcı kararı: abla/ağabey yok, cinsiyet etiketi yok); gün içinde aynı kalır
+const KASIF=[['little explorer','minik kaşif'],['curious explorer','meraklı kaşif'],['explorer friend','gezgin kaşif']];
+function kasif(){const p=P()||{},s=[...dk()+(p.name||'')].reduce((a,c)=>a+c.charCodeAt(0),0);return KASIF[s%KASIF.length]}
+const withK=(l,k)=>[l[0].replace(/!$/,'')+', '+k[0]+'!',l[1].replace(/!$/,'')+', '+k[1]+'!'];
+const FS_GO=L('Hello, little explorer! This is our town. Let us paint in the Paint House!',"Merhaba minik kaşif! Burası bizim kasabamız. Haydi Boya Evi'nde ilk resmimizi boyayalım!");
+const FS_DONE=L('Well done, little explorer! Your picture is in the Paint House window!',"Harika, minik kaşif! Resmin Boya Evi'nin vitrininde!");
 const ATM_SAY={morning:L('Good morning!','Günaydın!'),day:L('Hello! What a sunny day!','Merhaba! Ne güzel bir gün!'),sunset:L('Good evening!','İyi akşamlar!'),night:L('Good night!','İyi geceler!')};
 const atmB=t=>{const S=SP40();return S&&(S.SPLASH_BACKDROPS_4.find(x=>x.timeOfDay===t)||S.SPLASH_BACKDROPS_4[1])};
 const cl42=sv=>jbClean(String(sv||'')).replace(/<svg\b/,'<svg preserveAspectRatio="xMidYMid slice"');
@@ -94,6 +103,8 @@ function hubNext(){const p=P()||{},t=p.atm&&p.atm.d===dk()?p.atm.t:null;
   // Sprint 1 (yeni) · Günün Macerası gün içinde değişmez: günün ilk seçimi profilde saklanır (akşam uyku kartı, çocuğun "sabah" seçimi ve yarım kalan resmi bilinçli istisna)
   // tek istisna: çocuğun yarım kalan resmi (kendi işi) her zaman önce; bitince günün sabit macerasına dönülür
   try{const h=(A.halfList()||[])[0];if(h)return {r:'coloring',act:'pic:'+h,pic:h,s:L('Let us finish your picture!','Yarım kalan resmini bitirelim!')}}catch(e){}
+  // ilk oturum (sihirbazdan yeni çıkan profil): kasabayı tanı → Boya Evi'nde ilk resim → resim vitrinde (günün macerası olarak saklanmaz)
+  if(p.fsOn===1&&!(p.done||[]).length)return {r:'coloring',act:'go:coloring',s:FS_GO,fs:1};
   if(p.gmx&&p.gmx.d===dk()&&p.gmx.x)return p.gmx.x;
   const x=hubPick();try{p.gmx={d:dk(),x};A.save()}catch(e){}return x}
 function hubPick(){const p=P()||{};
@@ -125,6 +136,24 @@ function hsFound(k,self){const p=P(),o=HS.o,b=$('hubHero').querySelector(`[data-
 function hsTap(k){if(!hsActive())return;if(k===HS.at)return hsFound(k,false);HS.miss++;SFX.tap();const b=$('hubHero').querySelector(`[data-hs="${k}"]`);if(b)A.wdAnim(b,'gentle_help',500);
   if(HS.miss>=2)return hsFound(HS.at,true);sayG(L('Not here! Look again.','Burada değil! Bir daha bak.'))}
 
+// ---- Sprint 3 (yeni plan): Kasaba haritası ana ekran (Studio S3 scene_town_map → studio-kasaba.js) ----
+// 6 bina = eski 6 kapı (aynı data-portal / data-route, aynı izler ve öneri parıltısı); dokunma alanı haritanın 3×2 hücresi (telefonda ≥ 96 px).
+// Umi/Babi önerilen binanın durağında bekler; akşam kasaba fenerli tona geçer, uyku evi parlar; çocuğun son resmi boya evinin vitrininde.
+const TOWN_B=[['paint','coloring',0,0],['library','stories',1,0],['playground','town',2,0],['workshop','workshops',0,1],['music','music',1,1],['sleep','bedtime',2,1]];
+const TOWN_SPOT={paint:[325,542],library:[800,472],playground:[1249,542],workshop:[350,872],music:[800,872],sleep:[1244,872]};
+const TOWN_TR={coloring:'Boya Evi',stories:'Masal Kütüphanesi',town:'Oyun Parkı',workshops:'Atölye',music:'Müzik Evi',bedtime:'Uyku Evi'};
+const townOn=()=>!!(window.BDS_KASABA&&window.BDS_KASABA.town);
+function townPose(g,pose){const K=window.BDS_KASABA;return (K&&K.guide&&K.guide[g+'_'+pose])||''}
+function townHtml(H,N,nx,y,eve,wait){const K=window.BDS_KASABA,g=G();
+  const bs=TOWN_B.map(([b,r,c,w])=>{const x=H.HOME_PORTALS_6.find(q=>q.routeHint===r)||{id:'portal_'+r},n=N[r]||0,on=r===nx.r,nm=TOWN_TR[r];
+    const tr=n?(y?`<span class="hub-trail" aria-hidden="true">${'★'.repeat(Math.min(3,n))}</span>`:`<span class="hub-trail">${n} ${NOUN[r]||''}</span>`):'';
+    return `<button class="hub-pt town-b${on?' hub-next':''}" data-portal="${x.id}" data-route="${r}" data-bld="${b}" style="left:${c*33.333}%;top:${w?52:0}%" aria-label="${esc(nm)}"><b${y?' class="sr"':''}>${esc(nm)}</b>${tr}${on?wait:''}</button>`}).join('');
+  const sp=TOWN_SPOT[(TOWN_B.find(t=>t[1]===nx.r)||[])[0]]||null,pose=eve?'sleep':'wave';
+  const guide=sp?`<span class="town-g" aria-hidden="true" style="left:${((sp[0]+175)/16).toFixed(2)}%;top:${((sp[1]+20)/10).toFixed(2)}%">${townPose(g,pose)}</span>`:'';
+  return `<div class="town${eve?' town-eve':''}" role="group" aria-label="Kasaba"><div class="town-map" aria-hidden="true">${K.town}</div><span class="town-art" id="townArt" aria-hidden="true" hidden></span>${guide}${bs}</div>`}
+// çocuğun eseri kasabada: son resim boya evinin vitrininde (Sanat Duvarı'ndaki son kayıt)
+function townArt(){const el=$('townArt');if(!el||!A.lastArt)return;A.lastArt().then(r=>{const src=r&&r.img;if(!src||!/^(data:image\/|blob:)/.test(src)){el.hidden=true;return}
+  el.innerHTML=`<img alt="" src="${src}">`;el.hidden=false}).catch(()=>{el.hidden=true})}
 function renderHub(){const H=HH42(),S=SP40(),p0=P();if(!H||!p0)return;A.applyAgeLook();const p=A.prof()||{},t=atmNow(),B=atmB(t),g=G(),y=A.young(),nx=hubNext(),eve=nx.act==='bed';
   if(!HS&&p0.hideD!==dk())hsStart(false);
   const hub=$('hub');hub.classList.toggle('hub-eve',eve);
@@ -133,7 +162,7 @@ function renderHub(){const H=HH42(),S=SP40(),p0=P();if(!H||!p0)return;A.applyAge
     <button class="hub-par" id="hubPar" aria-label="Ebeveyn Köşesi">${jbClean(H.renderHomeWidgetSvg('home_parent_corner_card','hp'))}</button>`;
   const hide=hsActive(),tw=hide?[g]:['umi','babi'];
   // Sprint 1 (yeni): selam kartı, iki dilde dinlenir (ortak 🔊 TR / 🔊 EN çifti)
-  const hi=ATM_SAY[t]||ATM_SAY.day;
+  const hi=withK(ATM_SAY[t]||ATM_SAY.day,kasif());
   $('hubHero').innerHTML=`<div class="hub-bg" aria-hidden="true">${B?cl42(S.renderSplashBackdropSvg(B.id,'hb')):''}</div>${hsHtml()}<div class="hub-twins${hide?' hs-on':''}">${tw.map(x=>A.guideBtn(x,`data-hguide="${x}"`,x===g?'sel':'')).join('')}</div>`;
   {let hh=$('hubHi');if(!hh){$('hubDaily').insertAdjacentHTML('beforebegin','<div id="hubHi"></div>');hh=$('hubHi')}
    hh.innerHTML=`<div class="hub-hi"><span class="hub-hi-t"><b lang="en">${esc(hi[0])}</b><small>${esc(hi[1])}</small></span>${A.bilPair?A.bilPair(hi[0],hi[1]):''}</div>`}
@@ -141,13 +170,18 @@ function renderHub(){const H=HH42(),S=SP40(),p0=P();if(!H||!p0)return;A.applyAge
   $('hubDaily').innerHTML=`<button class="hub-day${eve?' eve':''}" data-nx="${esc(nx.act)}"><span class="hub-day-bg" aria-hidden="true">${cl42(H.renderHomeWidgetSvg('home_daily_banner_ribbon','hd'))}</span><span class="hub-day-t"><small>${eve?'Akşam':'Günün Macerası'}</small><b>${esc(nx.s[1])}</b></span>${pic}</button>`;
   {const pp=$('hubDaily').querySelector('.hub-day-pic');if(pp){const q=A.byId(nx.pic);try{A.paintWith(pp,A.defaultFill(q))}catch(e){}}}
   const N=p0.hubN||{},wait=`<span class="hub-wait" aria-hidden="true">${A.avHtml(g)}</span>`;
+  if(townOn()){{const hp=$('hubPortals'),ht=$('hubTop');if(ht&&hp&&ht.nextElementSibling!==hp)ht.after(hp);const hd=$('hubDaily');if(hd&&hp.nextElementSibling!==hd)hp.after(hd)}
+    $('hubPortals').innerHTML=townHtml(H,N,nx,y,eve,wait);$('hubPortals').classList.add('town-on');townArt()}else{$('hubPortals').classList.remove('town-on');
   $('hubPortals').innerHTML=H.HOME_PORTALS_6.map(x=>{const n=N[x.routeHint]||0,on=x.routeHint===nx.r;
     const tr=n?(y?`<span class="hub-trail" aria-hidden="true">${'★'.repeat(Math.min(3,n))}</span>`:`<span class="hub-trail">${n} ${NOUN[x.routeHint]||''}</span>`):'';
-    return `<button class="hub-pt${on?' hub-next':''}" data-portal="${x.id}" data-route="${x.routeHint}" style="--ac:${x.accent};--sf:${x.surface}" aria-label="${esc(x.tr)}"><span class="hub-pt-i" aria-hidden="true">${jbClean(H.renderHomePortalSvg(x.id,'p'+x.id))}</span><b>${esc(x.tr)}</b>${y?'':`<small>${esc(x.subtitleTr)}</small>`}${tr}${on?wait:''}</button>`}).join('');
+    return `<button class="hub-pt${on?' hub-next':''}" data-portal="${x.id}" data-route="${x.routeHint}" style="--ac:${x.accent};--sf:${x.surface}" aria-label="${esc(x.tr)}"><span class="hub-pt-i" aria-hidden="true">${jbClean(H.renderHomePortalSvg(x.id,'p'+x.id))}</span><b>${esc(x.tr)}</b>${y?'':`<small>${esc(x.subtitleTr)}</small>`}${tr}${on?wait:''}</button>`}).join('');}
   $('hubWidgets').innerHTML=`<button class="hub-w" id="hubMood" aria-label="Duygu Pusulası">${jbClean(H.renderHomeWidgetSvg('home_mood_compass_widget','hm'))}<b>Bugün nasılsın?</b></button><button class="hub-w${eve?' hub-glow':''}" id="hubMoon" aria-label="${eve?'Uyku zamanı':'Akşam sakin modu'}">${jbClean(H.renderHomeWidgetSvg('home_bedtime_moon_dock','hn'))}<b>${eve?'Uyku zamanı':'Sakin mod'}</b></button>`;
   try{ustaRender()}catch(e){}try{telsizBtn()}catch(e){}try{hdBtn()}catch(e){}
   renderHub.nx=nx}
-RENDER.hub=()=>{renderHub();const g=G();if(renderHub.said!==dk()){renderHub.said=dk();setTimeout(()=>{if(A.scr!=='hub')return;if(hsActive())sayG(HS_WHERE[HS.o]);else sayG(HELLO_PLAY[g])},500)}};
+RENDER.hub=()=>{renderHub();const g=G(),p=P();
+  if(p&&p.fsOn===1&&(p.done||[]).length){p.fsOn=2;A.save();setTimeout(()=>{if(A.scr==='hub')sayG(FS_DONE)},500);return}
+  if(p&&p.fsOn===1&&renderHub.fs!==p&&!hsActive()){renderHub.fs=p;renderHub.said=dk();setTimeout(()=>{if(A.scr==='hub')sayG(FS_GO)},500);return} // saklambaç açıksa önce onun sorusu
+  if(renderHub.said!==dk()){renderHub.said=dk();setTimeout(()=>{if(A.scr!=='hub')return;if(hsActive())sayG(HS_WHERE[HS.o]);else sayG(HELLO_PLAY[g])},500)}};
 // akşam akışı: bugünün kelimeleri → rehberi uyut → dostlara iyi geceler → (ebeveyn) Akşam Sofrası Kartı; hepsi kapanış ekranında (#stop)
 function bedFlow(){SFX.tap();if(fenerOk())return fenerStart();A.show('stop')}
 function doAct(a){if(!a)return;if(a==='bed')return bedFlow();if(a.startsWith('pic:')){SFX.tap();return A.openPic(a.slice(4))}if(a.startsWith('world:')){SFX.tap();return A.openWorld(a.slice(6))}
@@ -361,7 +395,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 // ---- alt gezinme çubuğu: Keşfet · Boya · Masallar · Oyunlar · Uyku (başparmak bölgesi, sabit) ----
 const NAV=[['hub','🧭','Keşfet'],['home','🖍️','Boya'],['tales','📚','Masallar'],['games','🎮','Oyunlar'],['calm','🌙','Uyku']];
 const NAV_ON=['hub','home','tales','games','calm'];
-function navSync(){const n=$('navBar');if(!n)return;const s=A.scr,on=!!(P()&&HH42()&&NAV_ON.includes(s));n.hidden=!on;document.body.classList.toggle('has-nav',on);
+// Sprint 3: 3–4 yaşta alt çubuk yok (tek gezinme: kasaba + 🏠); 5–7 yaşta kalır
+function navSync(){const n=$('navBar');if(!n)return;const s=A.scr,on=!!(P()&&HH42()&&NAV_ON.includes(s)&&!A.young());n.hidden=!on;document.body.classList.toggle('has-nav',on);
   n.querySelectorAll('[data-nav]').forEach(b=>{const a=b.dataset.nav===s||(b.dataset.nav==='hub'&&s==='journey');b.classList.toggle('on',a);if(a)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
 {const n=$('navBar');if(n){n.innerHTML=NAV.map(([k,ic,tr])=>`<button data-nav="${k}" aria-label="${tr}">${A.qBtn(ic,tr)}</button>`).join('');
   n.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;SFX.tap();if(b.dataset.nav===A.scr&&A.scr!=='hub')return;A.show(b.dataset.nav==='hub'?A.homeScr():b.dataset.nav)})}}
@@ -425,6 +460,34 @@ A.hooks.show.push(id=>{if(id!=='parent')return;const pb=$('parent');if(!pb)retur
   if(!c){pb.insertAdjacentHTML('beforeend','<div class="card" id="pHediye"></div>');c=$('pHediye')}
   c.innerHTML=`<h3>🎁 Çocuğunuzdan hediye</h3><p class="small">Çocuğunuz bu resimleri size hediye etti. Hediyeler yalnız bu cihazda durur.</p><div class="hd-got">${gs.map(g=>`<figure data-hdi="${esc(g.id)}"><img alt="Hediye resim"><figcaption>${esc(g.fromName||'')} · ${new Date(g.t).toLocaleDateString('tr-TR')}</figcaption></figure>`).join('')}</div>`;
   gs.forEach(g=>A.DB.get('hd|'+g.id).then(u=>{const im=c.querySelector(`[data-hdi="${g.id}"] img`);if(im&&u)im.src=u}).catch(()=>{}));const l=hdL();let ch=0;l.forEach(g=>{if(g.to==='aile'&&!g.op){g.op=Date.now();ch=1}});if(ch)hdS(l)});
+
+// ---- Sprint 3: Kasaba esnafı (Studio S3) — kendi yerinin başında, atölye sahnesi önünde el sallar; dokununca selam verir ----
+// görseller gecikmeli: studio-kasaba-2.js (ekran açılınca); yoksa kart hiç görünmez
+const ESNAF={tailor:{mini:1,c:'tailor',sc:'tailor',s:L('Hello! I am the tailor rabbit. Let us make something lovely!',"Merhaba! Ben Terzi Tavşan. Haydi güzel bir şey dikelim!")},garage:{mini:1,c:'mechanic',sc:'garage',s:L('Hello! I am the mechanic fox. Let us fix a car!',"Merhaba! Ben Garajcı Tilki. Haydi bir araba tamir edelim!")},tales:{c:'librarian',sc:'library',s:L('Hello! I am the librarian owl. Shall we read a story?',"Merhaba! Ben Kütüphaneci Baykuş. Bir masal okuyalım mı?")},games:{c:'baker',sc:'bakery',s:L('Hello! I am the baker bear. Let us play and bake!',"Merhaba! Ben Fırıncı Ayı. Haydi oynayalım, pişirelim!")}};
+let esP=null;const esLoad=()=>window.BDS_KASABA2?Promise.resolve():(esP=esP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='studio-kasaba-2.js';s.onload=ok;s.onerror=()=>{esP=null;no()};document.head.appendChild(s)}));
+function esnafShow(id){const E=ESNAF[id];if(!E)return;const scr=$(id);if(!scr||scr.querySelector('.esnaf,.esnaf-mini'))return;
+  esLoad().then(()=>{const K=window.BDS_KASABA2;if(!K||A.scr!==id||scr.querySelector('.esnaf,.esnaf-mini'))return;const nm=(K.names||{})[E.c]||'';
+    const h=scr.querySelector('.hdr');
+    // iş ekranlarında (Terzi, Garaj) düzen kaymasın: başlıkta küçük, süs karakter + bir kez selam
+    if(E.mini){if(h&&!h.querySelector('.esnaf-mini'))h.insertAdjacentHTML('beforeend',`<span class="esnaf-mini" aria-hidden="true">${K.char[E.c+'_wave']||''}</span>`);
+      const p=P();if(p){p.esD=p.esD||{};if(p.esD[id]!==dk()){p.esD[id]=dk();A.save();setTimeout(()=>{if(A.scr===id)sayG(E.s)},700)}}return}
+    const html=`<button class="esnaf" data-esnaf="${id}" aria-label="${esc(nm)}: selam ver"><span class="esnaf-bg" aria-hidden="true">${String(K.scene[E.sc]||'').replace(/^<svg /,'<svg preserveAspectRatio="xMidYMid slice" ')}</span><span class="esnaf-c" aria-hidden="true">${K.char[E.c+'_wave']||''}</span><span class="esnaf-t"><b>${esc(nm)}</b><small>${esc(E.s[1])}</small></span></button>`;
+    if(h)h.insertAdjacentHTML('afterend',html);else scr.insertAdjacentHTML('afterbegin',html)}).catch(()=>{})}
+A.hooks.show.push(id=>{try{esnafShow(id)}catch(e){}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-esnaf]');if(!b)return;const E=ESNAF[b.dataset.esnaf],K=window.BDS_KASABA2;if(!E)return;SFX.pop();
+  const c=b.querySelector('.esnaf-c');if(c&&K){c.innerHTML=K.char[E.c+'_work']||c.innerHTML;setTimeout(()=>{if(c.isConnected)c.innerHTML=K.char[E.c+'_wave']||c.innerHTML},2200)}sayG(E.s)});
+
+// ---- Sprint 3: Kasaba çıkartmaları (Studio S3, 8) — kasabanın her köşesine ilk gidişte bir çıkartma; Albüm'de "Kasaba" sırası. Sayı / puan yok. ----
+const TSTK=[['cupcake','color','kapkek'],['book','tales','masal kitabı'],['crown','ptale','masal tacı'],['spool','tailor','iplik makarası'],['wrench','garage','tamir anahtarı'],
+  ['car','journey','neşeli araba'],['bread','games','sıcak ekmek'],['lantern','stop','gece feneri']];
+function tstkGet(scr){const p=P(),t=TSTK.find(x=>x[1]===scr);if(!p||!t)return;p.tstk=p.tstk||{};if(p.tstk[t[0]])return;p.tstk[t[0]]=Date.now();A.save();
+  esLoad().then(()=>{const K=window.BDS_KASABA2;if(!K)return;let b=$('tstkBadge');if(!b){document.body.insertAdjacentHTML('beforeend','<div id="tstkBadge" class="stk-badge" role="status" aria-live="polite"></div>');b=$('tstkBadge')} // paket 11 rozetiyle çakışmasın
+    b.innerHTML=`<span class="stk-art" aria-hidden="true">${K.stk[t[0]]||'✨'}</span><span class="stk-sr">Yeni kasaba çıkartması: ${esc(t[2])}</span>`;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');try{SFX.star()}catch(e){}
+    clearTimeout(tstkGet.t);tstkGet.t=setTimeout(()=>b.classList.remove('on'),2600)}).catch(()=>{})}
+function tstkRow(){const w=$('stkWrap');if(!w)return;let r=$('townStk');if(w.hidden){if(r)r.remove();return}
+  esLoad().then(()=>{const K=window.BDS_KASABA2,p=P();if(!K||!p||w.hidden)return;r=$('townStk');if(!r){w.insertAdjacentHTML('afterend','<div class="town-stk" id="townStk" role="group" aria-label="Kasaba çıkartmaları"></div>');r=$('townStk')}
+    const H=p.tstk||{};r.innerHTML=TSTK.map(([k,,tr])=>`<span class="tsk${H[k]?' on':''}" role="img" aria-label="${esc(tr)}${H[k]?'':' (henüz açılmadı)'}">${K.stk[k]||''}</span>`).join('')}).catch(()=>{})}
+A.hooks.show.push(id=>{try{tstkGet(id)}catch(e){}if(id==='album')setTimeout(()=>{try{tstkRow()}catch(e){}},50)});
 
 window.BDS_KABUK={terraNight,hdStart,hdL,ruyaShow,ruyaData,telsizBtn,mektupShow,mektupData,weekKey,hazineRender,renderHub,hubNext,hsStart,hsActive,isEve,atmNow,get HS(){return HS},KABUK_SES,ustaCur,fenerStart,fenerEnd,get FN(){return FN},postMake};
 navSync();if(A.scr==='welcome')try{renderSplash40()}catch(e){}if(A.scr==='hub')try{RENDER.hub()}catch(e){}if(A.scr==='stop')A.hooks.show.forEach(h=>{try{h('stop')}catch(e){}});

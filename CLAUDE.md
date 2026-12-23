@@ -49,7 +49,7 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 | Komut | Ne | Süre |
 |---|---|---|
 | `npm run test:hizli` | 7 hızlı test, sık kullanım | ~1 dk |
-| `npm run test:paralel` | tam takım (120 test), 4 iş | ~12 dk |
+| `npm run test:paralel` | tam takım (121 test), 4 iş | ~12 dk |
 | `npm test` | tam takım, sıralı | ~13 dk |
 | `node tests/birim.cjs` | saf modüller, tarayıcısız | ~1 sn |
 | `npm run -s build && npm run -s test:dist && npm run -s test:server` | dağıtım paketi + hesap sunucusu | |
@@ -155,6 +155,7 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
   "Studio paket XX hazır, bağla" denince: önce paketin `INTEGRATION_CONTRACT.md` (yoksa `SARTNAME.md`) ve `manifest.json`/`drop.json`'unu oku,
   `.js` çalıştırma, `npm run studio:onizle` ile kontrol et, test ekle.
 - **Yeni plan Studio ZIP'leri** (`BDS_assets_S<n>.zip`, kökte `manifest.json`): `npm run import-assets -- <zip>` → `assets/studio/S<n>/` + `content/assets-S<n>.json`, `coloring-S<n>.json`, rapor. Boyama sayfaları `npm run studio-boyama` ile `studio-boyama.js` (liste, açılışta) + `studio-boyama-svg.js` (çizimler, gecikmeli `sbLoad()`)'e (elle değiştirme; `tests/studio-boyama.cjs` güncelliği denetler). Studio sayfaları yalnız boyama ekranındadır: listelerde `CPICS()`, kimlikten bulmak için `byId` (ikisini de kapsar); oyunlar `PICS`/`agePics()` kullanır.
+- Kasaba haritası / rehber pozları / esnaf / kasaba çıkartmaları: `npm run studio-kasaba` → `studio-kasaba.js` (açılışta) + `studio-kasaba-2.js` (gecikmeli `esLoad()`); elle değiştirme (`tests/kasaba.cjs` güncelliği denetler). Ana ekran binaları eski 6 kapının `data-portal`/`data-route`'unu taşır. Hitap: `kasif()` (kabuk.js) — cinsiyetli hitap yok.
 - `content/`: `node tools/katalog-cikar.mjs` üretir (etkinlik kataloğu, kelime listesi, CSV, rapor); elle değiştirme, düzeltmeler `content/catalog-overrides.json`'a. Yeni etkinlik eklenince aracı yeniden çalıştır (`tests/katalog.cjs` güncel değilse düşer).
 - `src/assets-pack/paket-*`: geçmiş entegrasyon paketleri (referans); `node tools/paket-cevir.mjs` bunlardan `paket.js` (araçlar ve testler için bütün hâli) ile uygulamanın yüklediği `paket-acilis.js` (açılışta) + `paket-masal.js` (masal motoru, sofra/hatıra kartları; `pk1b()` ile sonradan) üretir.
 
@@ -169,5 +170,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-22)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.89` (Sprint 2 premium boyama: 148 Studio sayfası, yaşa göre zorluk, yakınlaştırma, sihirli fırçalar), `main` ile aynı. Sırada Sprint 3 (S3 ZIP hazır). Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.89` (Sprint 2 premium boyama: 148 Studio sayfası, yaşa göre zorluk, yakınlaştırma, sihirli fırçalar); `main`'de `.90` hazır (Sprint 3: kasaba ana ekran, tek gezinme, kaşif hitabı, ilk oturum, esnaf; Studio S7–S9), canlıya alınmak için onay bekliyor. Sırada Sprint 3 (S3 ZIP hazır). Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

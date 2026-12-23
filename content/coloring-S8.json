@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "source": "dddd81a0-BDS_assets_S8.zip",
+ "sprint": "S8",
+ "pages": [
+  {
+   "id": "col_professions_chef_hat_easy",
+   "path": "assets/studio/S8/coloring/professions/easy/col_professions_chef_hat_easy.svg",
+   "theme": "professions",
+   "difficulty": "easy",
+   "word_en": "chef hat",
+   "word_tr": "şef şapkası",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_professions_chef_hat_medium",
+   "path": "assets/studio/S8/coloring/professions/medium/col_professions_chef_hat_medium.svg",
+   "theme": "professions",
+   "difficulty": "medium",
+   "word_en": "chef hat",
+   "word_tr": "şef şapkası",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_professions_fire_helmet_easy",
+   "path": "assets/studio/S8/coloring/professions/easy/col_professions_fire_helmet_easy.svg",
+   "theme": "professions",
+   "difficulty": "easy",
+   "word_en": "fire helmet",
+   "word_tr": "itfaiye kaskı",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_professions_fire_helmet_medium",
+   "path": "assets/studio/S8/coloring/professions/medium/col_professions_fire_helmet_medium.svg",
+   "theme": "professions",
+   "difficulty": "medium",
+   "word_en": "fire helmet",
+   "word_tr": "itfaiye kaskı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_professions_stethoscope_easy",
+   "path": "assets/studio/S8/coloring/professions/easy/col_professions_stethoscope_easy.svg",
+   "theme": "professions",
+   "difficulty": "easy",
+   "word_en": "stethoscope",
+   "word_tr": "stetoskop",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_professions_stethoscope_medium",
+   "path": "assets/studio/S8/coloring/professions/medium/col_professions_stethoscope_medium.svg",
+   "theme": "professions",
+   "difficulty": "medium",
+   "word_en": "stethoscope",
+   "word_tr": "stetoskop",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_festival_kite_easy",
+   "path": "assets/studio/S8/coloring/festival/easy/col_festival_kite_easy.svg",
+   "theme": "festival",
+   "difficulty": "easy",
+   "word_en": "kite",
+   "word_tr": "uçurtma",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_festival_kite_medium",
+   "path": "assets/studio/S8/coloring/festival/medium/col_festival_kite_medium.svg",
+   "theme": "festival",
+   "difficulty": "medium",
+   "word_en": "kite",
+   "word_tr": "uçurtma",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_festival_hot_air_balloon_easy",
+   "path": "assets/studio/S8/coloring/festival/easy/col_festival_hot_air_balloon_easy.svg",
+   "theme": "festival",
+   "difficulty": "easy",
+   "word_en": "hot air balloon",
+   "word_tr": "sıcak hava balonu",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_festival_hot_air_balloon_medium",
+   "path": "assets/studio/S8/coloring/festival/medium/col_festival_hot_air_balloon_medium.svg",
+   "theme": "festival",
+   "difficulty": "medium",
+   "word_en": "hot air balloon",
+   "word_tr": "sıcak hava balonu",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_festival_birthday_cake_easy",
+   "path": "assets/studio/S8/coloring/festival/easy/col_festival_birthday_cake_easy.svg",
+   "theme": "festival",
+   "difficulty": "easy",
+   "word_en": "birthday cake",
+   "word_tr": "doğum günü pastası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_festival_birthday_cake_medium",
+   "path": "assets/studio/S8/coloring/festival/medium/col_festival_birthday_cake_medium.svg",
+   "theme": "festival",
+   "difficulty": "medium",
+   "word_en": "birthday cake",
+   "word_tr": "doğum günü pastası",
+   "regions": 13,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  }
+ ]
+}
