@@ -21,8 +21,8 @@
     // hediye kutusu (kabuk.js, kahramanın sahnesine ekler) sokağa: ana ekran uzayınca telefonda ekranın altında kalmasın
     const gift=$('hdKutu')||keep,st2=$('hubStreet');if(gift&&st2&&gift.parentElement!==st2){st2.appendChild(gift);gift.classList.add('hd-street')}if(st2)st2.classList.toggle('hs-4',!!(gift&&gift.parentElement===st2))}
   SHOW_HOOKS.push(id=>{if(id==='hub'){arrange();setTimeout(arrange,0);setTimeout(arrange,400);setTimeout(arrange,1200)}});
-  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-street]');if(!b)return;SFX.tap();const k=b.dataset.street;show('at7');
-    const go=()=>{if(window.BDS_AT7&&scr==='at7')BDS_AT7.open(k)};setTimeout(()=>{(window.BDS_AT8?BDS_AT8.load():Promise.resolve()).then(()=>setTimeout(go,60)).catch(go)},250)});
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-street]');if(!b)return;SFX.tap();const k=b.dataset.street;(window.BDS_GEC?BDS_GEC.ready:Promise.resolve()).then(()=>{show('at7');
+    const go=()=>{if(window.BDS_AT7&&scr==='at7')BDS_AT7.open(k)};setTimeout(()=>{(window.BDS_AT8?BDS_AT8.load():Promise.resolve()).then(()=>setTimeout(go,60)).catch(go)},250)})});
   // ---------- öneri A: akşam kapanışında "Bugün kasabada" (o gün girilen atölyelerden en çok 3 kısa cümle) ----------
   const STORY={firin:['you baked yummy food','fırında lezzetli şeyler pişirdin','🧁'],vet:['you helped a little animal','minik bir hayvana baktın','🐾'],mevsim:['you learned the seasons','mevsimleri öğrendin','🍂'],
     yarisma:['you played the quiz show','bilgi yarışmasında oynadın','🏆'],geri:['you cleaned the park','parkı temizledin','♻️'],trafik:['you crossed the street safely','yolu güvenle geçtin','🚦'],

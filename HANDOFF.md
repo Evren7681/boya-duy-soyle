@@ -7,12 +7,23 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-23.96` (Sprint 9: toparla ve parlat); 2026-12-23'te yayınlandı, 76 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.96` (130 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-23.97` (Sprint 10) — kullanıcı onayı bekleniyor |
+| **`main` üzerinde** | `.97` (131 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.97` Sprint 10: Hızlı açılış**
+   - **Ölçüm düzeltildi** (`tests/acilis.cjs`): eskisi yanıt gövdelerini beklemeden topluyordu (57–1127 KB oynuyordu). Artık ilk ekran göründüğü andaki JS/CSS listesi alınır,
+     boyutlar `dist/` (küçültülmüş) ve gzip ile hesaplanır. `ACILIS_LISTE=1` ile dosya dosya döküm.
+   - **Önce → sonra:** 58 dosya / 2219 KB küçültülmüş / 667 KB gzip / ilk ekran 715 ms → **46 dosya / 1984 KB / 586 KB / ~600 ms** (4× yavaş işlemci, bu makine).
+     Hedef 1000 / 350 KB'a ulaşılmadı: kalanın çoğu `app.js` (696 KB), `styles.css` (339 KB), veri dosyaları (`data*.js` 250 KB). Test sınırı geri gitmeyi yakalayacak şekilde 2050 / 600 KB.
+   - `gec.js`: 13 ekran modülü (tema, tanıma, kahraman, keşif, kukla, atölyeler, verilerim, kayıt, kitler, meydan) ilk ekran çizilince sırayla arka planda; yüklenince yalnız onların kancaları o anki ekran için bir kez çalışır.
+     Sokak tabelası `BDS_GEC.ready`'yi bekler. `studio-paketler-1b.js` (+paket 11) ve paket-masal (teraryum sahnesi) de ilk ekrandan sonra; `PK1B_SCR` album/gallery/terra/world eklendi.
+     **Denenip geri alınanlar:** paket 09 (sihirli şablonlar açılışta PICS'e eklenir), 10 (arayüz ikonları açılışta yerleşir), 13 (Meslekler oyunu açılışta kaydolur), uyku sahnesi (akşam doğrudan Umi'yi Uyut açılır).
+     **Yapılmayanlar:** stil dosyasını bölmek (yalnız 23 KB ekran kimlikli), `app.js` bölmek (ebeveyn kodu dağınık; Terzi+Garaj yalnız 48 KB).
+   - **Çevrimdışı hazır** (öneri A, Verilerim): önbellekte kaç dosya var, "Hepsini şimdi indir". **Hafif mod** (öneri B): süs animasyonları/geçişler/gölgeler kapanır, açılışta uygulanır; yavaş telefon (ortanca kare > 50 ms) yalnız öneri yazar.
+   - Test `tests/s10-hiz.cjs`.
 1. **`.96` Sprint 9: Toparla ve parlat**
    - **Gerçek hata düzeltildi:** oyunlar (Bul bakalım vb.) Studio boyama sayfalarını kart olarak gösterebiliyordu ("turtle doctor"); `sibs()` artık yalnız `PICS`, `nextRound` Studio resmini oyun eşdeğerine (`gameP`) çevirir. `nazik` testinin ara ara düşmesinin sebebi buydu. Test `tests/oyun-studio.cjs`.
    - **Ana ekran** (`kasaba-raf.js`): Keşif / Atölyeler / Kahramanım / Tema kartları "Kasabada bugün" yatay rafında (kaldırılmadı, taşındı); haritanın altında Fırın / Klinik / Park tabelaları (96 px, atölyeyi doğrudan açar);

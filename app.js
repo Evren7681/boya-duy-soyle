@@ -4253,7 +4253,7 @@ function mlFromDraw(r){const M=window.BDS_MAGIC_LOOP;if(!M||!pid||!r||r.empty)re
 $('dTerra').onclick=()=>{if(!pic)return;const rec=mlFromPic(pic);SFX.ok();if(rec)guide(rec.praiseEn,rec.praiseTr);P.wmLast='values';save();show('values');
   setTimeout(()=>{const c=$('vTerraC');if(c)c.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'center'});const im=c&&c.querySelector(`.ter-cr[data-ml="${rec&&rec.id}"] image`);if(im){im.classList.add('cr-jump');setTimeout(()=>im.classList.remove('cr-jump'),1300)}},350)};
 // ---- Benim Canlı Teraryumum (terrarium-scene.svg): İyilik Ağacı'nın yanında, 3 bakım öğesiyle ----
-function renderTerrarium(){const box=$('vTerra'),C=window.BDS_TERRARIUM_CONFIG;if(!box||!C||!window.BDS_SCENES)return;terSayHide();
+function renderTerrarium(){const box=$('vTerra'),C=window.BDS_TERRARIUM_CONFIG;if(!box||!C||!(window.BDS_SCENES&&BDS_SCENES.terrarium))return;terSayHide();
   box.innerHTML=terSceneSvg();const sv=box.querySelector('svg'),L=sv&&sv.querySelector('#terrarium-creatures-layer');if(!L)return;
   sv.removeAttribute('width');sv.removeAttribute('height');
   terDecor(sv);
@@ -4426,7 +4426,7 @@ function ptFinish(){const s=PT.s,L=s.kindnessLeaf;ptPose();$('ptNext').hidden=tr
 
 // =============== Paket 4a: Umi'yi Uyut (sure.js 'done' → sert kilit yerine 3 adımlı ağlatmayan kapanış) ===============
 function ritIc(id){const V=window.Varlik,k={pajamas:'bobo/bedtime_pajama',blanket:'bedtime/star_quilt',dim_lamp:'bedtime/star_lantern'}[id];if(k&&V&&V.has(k))return `<img class="rit-pic" src="${esc(V.url(k))}" alt="">`;return {pajamas:'👕',blanket:'🛏️',dim_lamp:'💡'}[id]}
-function ritStart(){const R=window.BDS_BEDTIME_RITUAL,box=$('stopRit');if(!R||!box||!window.BDS_SCENES)return false;
+function ritStart(){const R=window.BDS_BEDTIME_RITUAL,box=$('stopRit');if(!R||!box||!(window.BDS_SCENES&&BDS_SCENES.bedtime))return false;
   if(P.ritD===dk()){box.hidden=true;$('stop').classList.remove('rit-on');return false}
   ritStart.s=R.createBedtimeRitualSession();box.hidden=false;$('stop').classList.add('rit-on');
   $('ritSv').innerHTML=BDS_SCENES.bedtime.replace(' role="img"',' role="img" class="rit-svg"');R.applyRitualToSvg($('ritSv').querySelector('svg'),ritStart.s);ritRender();
@@ -5521,7 +5521,7 @@ function bdsEv(n){try{for(const h of EV_HOOKS)try{h(n)}catch(e){}}catch(e){}}
 {const _sh=show;show=function(id,o){const r=_sh(id,o);for(const h of SHOW_HOOKS)try{h(scr)}catch(e){}return r}}
 // Sprint 13 · açılışı hafiflet: ekran-özel stüdyo paketleri (03a/03b masal sahneleri, 04 terzi, 05 garaj, 06 iyilik ağacı ve nefes, 15 meslek hikâyeleri)
 // studio-paketler-1b.js'te. Sayfa açıldıktan hemen sonra yüklenir; bu ekranlardan biri daha önce açılırsa ekran, dosya gelince açılır (bir anlık bekleme).
-let PK1B=null;const PK1B_SCR=new Set(['tales','ptale','tale','jobs','tailor','garage','values','calm','feel','parent']);
+let PK1B=null;const PK1B_SCR=new Set(['tales','ptale','tale','jobs','tailor','garage','values','calm','feel','parent','album','gallery','terra','world']);
 // Sprint 14: masal motoru, oynanabilir masallar, sofra ve hatıra kartları da (paket-masal.js) aynı kapının arkasında
 const pk1bOn=()=>!!(window.BDS_TAILOR_PACK04&&window.BDS_STORY_ENGINE);
 function pk1b(){if(PK1B)return PK1B;PK1B=Promise.all([window.BDS_TAILOR_PACK04?null:ldScript('studio-paketler-1b.js'),window.BDS_STORY_ENGINE?null:ldScript('paket-masal.js')]).then(()=>{ptRegister();try{document.dispatchEvent(new Event('bds-pk1b'))}catch(e){}});return PK1B}
@@ -5533,7 +5533,8 @@ SHOW_HOOKS.push(id=>{if(id==='parent'||id==='who')pk4()});  // 58–72: ebeveyn 
 // ekranı kuran işlevler de paket gelmeden çalışmasın (yoksa ekran paketsiz düzenle kurulur): dosya gelince aynı çağrıyı yapar
 for(const n of ['openTailor','openGarage','openPtale','openPjTale']){const f=globalThis[n];if(typeof f!=='function')continue;globalThis[n]=function(...a){if(!pk1bOn()){bekle(pk1b()).then(()=>globalThis[n](...a));return}return f.apply(this,a)}}
 // sayfa açıldıktan (load) kısa süre sonra indirilir: ilk ekranın indirme ve çizim bütçesine girmez; daha erken dokunuşta ekranlar dosyayı bekler
-if(document.readyState==='complete')setTimeout(pk1b,200);else addEventListener('load',()=>setTimeout(pk1b,200),{once:true});
+// Sprint 10: ilk ekran çizildikten sonra (açılışı yavaşlatmasın); o ekranlar açılmadan önce show() yine bekler
+{const go=()=>setTimeout(pk1b,200);const w=()=>{const on=document.querySelector('.scr.on');if(on&&on.getBoundingClientRect().height>100)return requestAnimationFrame(()=>requestAnimationFrame(go));if(performance.now()>8000)return go();requestAnimationFrame(w)};if(document.readyState==='complete')w();else addEventListener('load',w,{once:true})}
 // Studio boyama çizimleri: açılıştan sonra boşta (sayfa açılırsa sbLoad hemen yükler)
 {const sbIdle=()=>setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>sbLoad().catch(()=>{})),15000);if(document.readyState==='complete')sbIdle();else addEventListener('load',sbIdle,{once:true})}
 {const _r=wzRender;wzRender=function(){_r();for(const h of WZ_HOOKS)try{h()}catch(e){}}}

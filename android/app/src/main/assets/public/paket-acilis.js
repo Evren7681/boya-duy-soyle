@@ -507,7 +507,7 @@
       <ellipse cx="162" cy="126" rx="7" ry="4.5" fill="#F07468" opacity="0.38"/>
       <text x="130" y="164" text-anchor="middle" font-family="Outfit, sans-serif" font-size="14" font-weight="700" fill="#FFF9EE">${label}</text>
     </g>
-  </svg>`}function sweepCanvasToRainbow(canvasEl){if(!canvasEl)return!1;const ctx=canvasEl.getContext("2d");if(!ctx)return!1;const w=canvasEl.width,h=canvasEl.height;ctx.clearRect(0,0,w,h),ctx.fillStyle="#FFF9EE",ctx.fillRect(0,0,w,h);const baseRadius=Math.min(w*.42,h*.82);SCRIBBLE_RAINBOW_CONFIG.rainbowColors.forEach((col,i)=>{ctx.beginPath(),ctx.strokeStyle=col,ctx.lineWidth=Math.max(12,Math.round(h*.068)),ctx.lineCap="round",ctx.arc(w/2,h+16,Math.max(24,baseRadius-i*(h*.072)),Math.PI*1.08,Math.PI*1.92),ctx.stroke()});const drawCloud=(cx,cy)=>{ctx.fillStyle="#FFFFFF",ctx.strokeStyle="#3D322C",ctx.lineWidth=2.5,ctx.beginPath(),ctx.arc(cx-22,cy,18,0,Math.PI*2),ctx.arc(cx,cy-10,22,0,Math.PI*2),ctx.arc(cx+22,cy,18,0,Math.PI*2),ctx.fill()};return drawCloud(w*.2,h-18),drawCloud(w*.8,h-18),!0}typeof window<"u"&&(window.BDS_EMOTION_REGULATION={EMOTION_COMPASS,BREATH_BALLOON_CONFIG,SCRIBBLE_RAINBOW_CONFIG,createBreathSession,advanceBreathCycle,renderBreathBalloonSvg,sweepCanvasToRainbow})})(),(function(){"use strict";const BEDTIME_RITUAL_STEPS=Object.freeze([{id:"pajamas",stepNo:1,actionTr:"Y\u0131ld\u0131zl\u0131 pijamas\u0131n\u0131 ve uyku \u015Fapkas\u0131n\u0131 giydir",actionEn:"Put on starry pajamas",boboSaysTr:"Mmm, y\u0131ld\u0131zl\u0131 pijamam ve \u015Fapkam \xE7ok yumu\u015Fac\u0131k\u2026",boboSaysEn:"My starry pajamas are so soft\u2026",svgTargetId:"ritual-pajama-layer"},{id:"blanket",stepNo:2,actionTr:"Y\u0131ld\u0131zl\u0131 yorgan\u0131n\u0131 \xFCst\xFCne \xF6rt",actionEn:"Tuck in the starry blanket",boboSaysTr:"S\u0131cac\u0131k oldu\u2026 Te\u015Fekk\xFCr ederim can\u0131m arkada\u015F\u0131m\u2026",boboSaysEn:"So warm and cozy\u2026 Thank you, friend\u2026",svgTargetId:"ritual-blanket-layer"},{id:"dim_lamp",stepNo:3,actionTr:"Gece lambas\u0131n\u0131 k\u0131s ve iyi geceler de",actionEn:"Dim the lamp and say good night",boboSaysTr:"\u0130yi geceler\u2026 Yar\u0131n yeni renklerle g\xF6r\xFC\u015F\xFCr\xFCz\u2026",boboSaysEn:"Good night! See you tomorrow!",svgTargetId:"ritual-lamp-glow"}]),BEDTIME_CLOSING_COPY=Object.freeze({introTr:"Oyun g\xFCne\u015Fi uyudu! \u015Eimdi 3 ad\u0131mda Umi\u2019yi m\u0131\u015F\u0131l m\u0131\u015F\u0131l uyutal\u0131m.",introEn:"The play sun is sleeping! Let us tuck Umi into bed.",doneTr:"Umi m\u0131\u015F\u0131l m\u0131\u015F\u0131l uyudu! Harika oynad\u0131n, yar\u0131n yeni renklerle g\xF6r\xFC\u015F\xFCr\xFCz.",doneEn:"Umi is fast asleep! Good night, see you tomorrow!"});function createBedtimeRitualSession(){return{completedStepIds:[],isAllAsleep:!1,lastMessageTr:BEDTIME_CLOSING_COPY.introTr,lastMessageEn:BEDTIME_CLOSING_COPY.introEn}}function completeRitualStep(session,stepId){const step=BEDTIME_RITUAL_STEPS.find(s=>s.id===stepId);if(!step)return session;const nextIds=session.completedStepIds.includes(stepId)?session.completedStepIds:[...session.completedStepIds,stepId],isAllAsleep=nextIds.length>=BEDTIME_RITUAL_STEPS.length;return{completedStepIds:nextIds,isAllAsleep,lastMessageTr:isAllAsleep?BEDTIME_CLOSING_COPY.doneTr:step.boboSaysTr,lastMessageEn:isAllAsleep?BEDTIME_CLOSING_COPY.doneEn:step.boboSaysEn}}function applyRitualToSvg(svgRoot,session){if(!svgRoot)return;const has=id=>session.completedStepIds.includes(id),setOp=(id,val)=>{const el=svgRoot.querySelector(`#${id}`);el&&el.setAttribute("opacity",String(val))};setOp("ritual-pajama-layer",has("pajamas")?1:0),setOp("ritual-blanket-layer",has("blanket")?1:.22),setOp("ritual-lamp-glow",has("dim_lamp")?.24:1),setOp("ritual-stars-layer",has("dim_lamp")?1:.55),setOp("ritual-night-veil",has("dim_lamp")?.28:0),setOp("ritual-eyes-awake",session.isAllAsleep?0:1),setOp("ritual-eyes-asleep",session.isAllAsleep?1:0),setOp("ritual-zzz-layer",session.isAllAsleep?1:0)}typeof window<"u"&&(window.BDS_BEDTIME_RITUAL={BEDTIME_RITUAL_STEPS,BEDTIME_CLOSING_COPY,createBedtimeRitualSession,completeRitualStep,applyRitualToSvg})})(),window.BDS_SCENES={town:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" width="1600" height="720" role="img" aria-label="Umi'nin Ya\u015Fayan Kasabas\u0131 Haritas\u0131">
+  </svg>`}function sweepCanvasToRainbow(canvasEl){if(!canvasEl)return!1;const ctx=canvasEl.getContext("2d");if(!ctx)return!1;const w=canvasEl.width,h=canvasEl.height;ctx.clearRect(0,0,w,h),ctx.fillStyle="#FFF9EE",ctx.fillRect(0,0,w,h);const baseRadius=Math.min(w*.42,h*.82);SCRIBBLE_RAINBOW_CONFIG.rainbowColors.forEach((col,i)=>{ctx.beginPath(),ctx.strokeStyle=col,ctx.lineWidth=Math.max(12,Math.round(h*.068)),ctx.lineCap="round",ctx.arc(w/2,h+16,Math.max(24,baseRadius-i*(h*.072)),Math.PI*1.08,Math.PI*1.92),ctx.stroke()});const drawCloud=(cx,cy)=>{ctx.fillStyle="#FFFFFF",ctx.strokeStyle="#3D322C",ctx.lineWidth=2.5,ctx.beginPath(),ctx.arc(cx-22,cy,18,0,Math.PI*2),ctx.arc(cx,cy-10,22,0,Math.PI*2),ctx.arc(cx+22,cy,18,0,Math.PI*2),ctx.fill()};return drawCloud(w*.2,h-18),drawCloud(w*.8,h-18),!0}typeof window<"u"&&(window.BDS_EMOTION_REGULATION={EMOTION_COMPASS,BREATH_BALLOON_CONFIG,SCRIBBLE_RAINBOW_CONFIG,createBreathSession,advanceBreathCycle,renderBreathBalloonSvg,sweepCanvasToRainbow})})(),(function(){"use strict";const BEDTIME_RITUAL_STEPS=Object.freeze([{id:"pajamas",stepNo:1,actionTr:"Y\u0131ld\u0131zl\u0131 pijamas\u0131n\u0131 ve uyku \u015Fapkas\u0131n\u0131 giydir",actionEn:"Put on starry pajamas",boboSaysTr:"Mmm, y\u0131ld\u0131zl\u0131 pijamam ve \u015Fapkam \xE7ok yumu\u015Fac\u0131k\u2026",boboSaysEn:"My starry pajamas are so soft\u2026",svgTargetId:"ritual-pajama-layer"},{id:"blanket",stepNo:2,actionTr:"Y\u0131ld\u0131zl\u0131 yorgan\u0131n\u0131 \xFCst\xFCne \xF6rt",actionEn:"Tuck in the starry blanket",boboSaysTr:"S\u0131cac\u0131k oldu\u2026 Te\u015Fekk\xFCr ederim can\u0131m arkada\u015F\u0131m\u2026",boboSaysEn:"So warm and cozy\u2026 Thank you, friend\u2026",svgTargetId:"ritual-blanket-layer"},{id:"dim_lamp",stepNo:3,actionTr:"Gece lambas\u0131n\u0131 k\u0131s ve iyi geceler de",actionEn:"Dim the lamp and say good night",boboSaysTr:"\u0130yi geceler\u2026 Yar\u0131n yeni renklerle g\xF6r\xFC\u015F\xFCr\xFCz\u2026",boboSaysEn:"Good night! See you tomorrow!",svgTargetId:"ritual-lamp-glow"}]),BEDTIME_CLOSING_COPY=Object.freeze({introTr:"Oyun g\xFCne\u015Fi uyudu! \u015Eimdi 3 ad\u0131mda Umi\u2019yi m\u0131\u015F\u0131l m\u0131\u015F\u0131l uyutal\u0131m.",introEn:"The play sun is sleeping! Let us tuck Umi into bed.",doneTr:"Umi m\u0131\u015F\u0131l m\u0131\u015F\u0131l uyudu! Harika oynad\u0131n, yar\u0131n yeni renklerle g\xF6r\xFC\u015F\xFCr\xFCz.",doneEn:"Umi is fast asleep! Good night, see you tomorrow!"});function createBedtimeRitualSession(){return{completedStepIds:[],isAllAsleep:!1,lastMessageTr:BEDTIME_CLOSING_COPY.introTr,lastMessageEn:BEDTIME_CLOSING_COPY.introEn}}function completeRitualStep(session,stepId){const step=BEDTIME_RITUAL_STEPS.find(s=>s.id===stepId);if(!step)return session;const nextIds=session.completedStepIds.includes(stepId)?session.completedStepIds:[...session.completedStepIds,stepId],isAllAsleep=nextIds.length>=BEDTIME_RITUAL_STEPS.length;return{completedStepIds:nextIds,isAllAsleep,lastMessageTr:isAllAsleep?BEDTIME_CLOSING_COPY.doneTr:step.boboSaysTr,lastMessageEn:isAllAsleep?BEDTIME_CLOSING_COPY.doneEn:step.boboSaysEn}}function applyRitualToSvg(svgRoot,session){if(!svgRoot)return;const has=id=>session.completedStepIds.includes(id),setOp=(id,val)=>{const el=svgRoot.querySelector(`#${id}`);el&&el.setAttribute("opacity",String(val))};setOp("ritual-pajama-layer",has("pajamas")?1:0),setOp("ritual-blanket-layer",has("blanket")?1:.22),setOp("ritual-lamp-glow",has("dim_lamp")?.24:1),setOp("ritual-stars-layer",has("dim_lamp")?1:.55),setOp("ritual-night-veil",has("dim_lamp")?.28:0),setOp("ritual-eyes-awake",session.isAllAsleep?0:1),setOp("ritual-eyes-asleep",session.isAllAsleep?1:0),setOp("ritual-zzz-layer",session.isAllAsleep?1:0)}typeof window<"u"&&(window.BDS_BEDTIME_RITUAL={BEDTIME_RITUAL_STEPS,BEDTIME_CLOSING_COPY,createBedtimeRitualSession,completeRitualStep,applyRitualToSvg})})(),window.BDS_SCENES=Object.assign(window.BDS_SCENES||{},{town:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" width="1600" height="720" role="img" aria-label="Umi'nin Ya\u015Fayan Kasabas\u0131 Haritas\u0131">
   <defs>
     <!-- G\xF6ky\xFCz\xFC (theme-tokens.js CSS de\u011Fi\u015Fkenleriyle canl\u0131 g\xFCncellenir) -->
     <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -864,161 +864,6 @@
     <circle cx="1118" cy="436" r="10" fill="url(#fireflyGlow)"/>
     <circle cx="1338" cy="448" r="9" fill="url(#fireflyGlow)"/>
   </g>
-</svg>`,terrarium:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Benim Canl\u0131 Teraryumum Sahnesi">
-  <defs>
-    <linearGradient id="terSky" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color: var(--bds-sky-top, #C2E6FF)"/>
-      <stop offset="60%" style="stop-color: var(--bds-sky-mid, #EAF7FF)"/>
-      <stop offset="100%" style="stop-color: var(--bds-sky-bottom, #FFF9EE)"/>
-    </linearGradient>
-    <radialGradient id="terSun" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFF7C2"/>
-      <stop offset="55%" stop-color="#F8C957" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#F8C957" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="terHillFar" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color: var(--bds-hill-far, #B8D9B5)"/>
-      <stop offset="100%" stop-color="#8AB98D"/>
-    </linearGradient>
-    <linearGradient id="terHillNear" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color: var(--bds-hill-near, #88C08E)"/>
-      <stop offset="100%" stop-color="#5E9967"/>
-    </linearGradient>
-    <linearGradient id="terPond" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#A4DCF9"/>
-      <stop offset="55%" stop-color="#68B5E8"/>
-      <stop offset="100%" stop-color="#4893C8"/>
-    </linearGradient>
-    <linearGradient id="terPath" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#F7E8CC"/>
-      <stop offset="50%" stop-color="#FFF7E5"/>
-      <stop offset="100%" stop-color="#F0DBB6"/>
-    </linearGradient>
-    <linearGradient id="terCoral" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F79386"/>
-      <stop offset="100%" stop-color="#DF5F53"/>
-    </linearGradient>
-    <linearGradient id="terWood" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#DFAA74"/>
-      <stop offset="100%" stop-color="#A8713E"/>
-    </linearGradient>
-  </defs>
-
-  <!-- 1. G\xD6KY\xDCZ\xDC B\xD6LGES\u0130 (Sky Zone) -->
-  <rect width="800" height="500" fill="url(#terSky)"/>
-  <circle cx="116" cy="84" r="68" fill="url(#terSun)"/>
-  <circle cx="116" cy="84" r="28" fill="#F8C957" stroke="#3D322C" stroke-width="2.6"/>
-
-  <!-- Yumu\u015Fak bulutlar -->
-  <path d="M224 88 C224 72 244 64 258 72 C268 56 298 56 308 72 C324 68 340 78 338 92 C336 104 324 108 310 108 L244 108 C230 108 224 100 224 88 Z"
-        fill="#FFFDF7" stroke="#3D322C" stroke-width="2" stroke-opacity="0.24"/>
-  <path d="M482 76 C482 62 498 54 512 62 C522 48 548 48 558 62 C572 58 584 68 582 80 C580 90 568 94 556 94 L498 94 C488 94 482 86 482 76 Z"
-        fill="#FFFDF7" stroke="#3D322C" stroke-width="2" stroke-opacity="0.24"/>
-
-  <!-- Sa\u011F \xFCstten sarkan a\u011Fa\xE7 dal\u0131 (R\xFCzgar \xC7an\u0131 tutucusu) -->
-  <path d="M800 38 C744 48 706 64 654 74 C644 76 646 88 660 88 C706 86 752 74 800 66 Z"
-        fill="url(#terWood)" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M724 58 C714 34 744 24 756 44 C762 54 744 64 724 58 Z" fill="#7FB685" stroke="#3D322C" stroke-width="2.4"/>
-  <path d="M674 68 C662 48 688 38 700 54 C706 64 690 72 674 68 Z" fill="#9CD197" stroke="#3D322C" stroke-width="2.4"/>
-
-  <!-- 2. \xC7AYIR & PAT\u0130KA B\xD6LGES\u0130 (Meadow & Path Zone) -->
-  <path d="M0 248 C156 196 310 218 462 238 C608 258 706 206 800 224 L800 500 L0 500 Z"
-        fill="url(#terHillFar)"/>
-  <path d="M0 296 C180 264 352 292 522 276 C654 264 736 278 800 270 L800 500 L0 500 Z"
-        fill="url(#terHillNear)"/>
-
-  <!-- K\u0131vr\u0131ml\u0131 bah\xE7e patikas\u0131 -->
-  <path d="M62 390 C166 362 244 374 328 346 C408 320 472 308 552 320"
-        fill="none" stroke="url(#terPath)" stroke-width="34" stroke-linecap="round"/>
-  <g fill="#E6D2B2" opacity="0.85">
-    <ellipse cx="144" cy="374" rx="9" ry="5"/>
-    <ellipse cx="222" cy="368" rx="10" ry="5"/>
-    <ellipse cx="308" cy="350" rx="9" ry="5"/>
-    <ellipse cx="426" cy="322" rx="10" ry="5"/>
-  </g>
-
-  <!-- 3. S\u0130H\u0130RL\u0130 G\xD6LET B\xD6LGES\u0130 (Magic Pond Zone) -->
-  <path d="M402 418 C402 368 492 350 584 362 C674 374 714 422 666 458 C616 492 468 486 422 454 C408 444 402 432 402 418 Z"
-        fill="url(#terPond)" stroke="#3D322C" stroke-width="3.2"/>
-  <path d="M456 410 Q482 402 508 410 M576 446 Q604 438 632 446" fill="none" stroke="#FFF9EE" stroke-width="2.6" stroke-linecap="round" opacity="0.65"/>
-  <!-- Nil\xFCfer yapraklar\u0131 -->
-  <ellipse cx="458" cy="442" rx="22" ry="11" fill="#7FB685" stroke="#3D322C" stroke-width="2.4"/>
-  <ellipse cx="642" cy="396" rx="18" ry="9" fill="#7FB685" stroke="#3D322C" stroke-width="2.4"/>
-
-  <!-- Sihirli Sulama Kab\u0131 ile a\xE7acak \xE7i\xE7ekler (#terrarium-bloom-layer) -->
-  <g id="terrarium-bloom-layer">
-    <g transform="translate(152 444)">
-      <path d="M0 16 L0 0" stroke="#589361" stroke-width="3.4" stroke-linecap="round"/>
-      <circle cx="-6" cy="-2" r="5" fill="#F07468"/><circle cx="6" cy="-2" r="5" fill="#F07468"/>
-      <circle cx="0" cy="-8" r="5" fill="#F07468"/><circle cx="0" cy="4" r="5" fill="#F07468"/>
-      <circle cx="0" cy="-2" r="4" fill="#F8C957"/>
-    </g>
-    <g transform="translate(264 452)">
-      <path d="M0 16 L0 0" stroke="#589361" stroke-width="3.4" stroke-linecap="round"/>
-      <circle cx="-6" cy="-2" r="5" fill="#FFF9EE"/><circle cx="6" cy="-2" r="5" fill="#FFF9EE"/>
-      <circle cx="0" cy="-8" r="5" fill="#FFF9EE"/><circle cx="0" cy="4" r="5" fill="#FFF9EE"/>
-      <circle cx="0" cy="-2" r="4" fill="#F8C957"/>
-    </g>
-    <g transform="translate(724 446)">
-      <path d="M0 16 L0 0" stroke="#589361" stroke-width="3.4" stroke-linecap="round"/>
-      <circle cx="-6" cy="-2" r="5" fill="#A68CE0"/><circle cx="6" cy="-2" r="5" fill="#A68CE0"/>
-      <circle cx="0" cy="-8" r="5" fill="#A68CE0"/><circle cx="0" cy="4" r="5" fill="#A68CE0"/>
-      <circle cx="0" cy="-2" r="4" fill="#F8C957"/>
-    </g>
-  </g>
-
-  <!-- 4. BOYALI ESERLER\u0130N YA\u015EADI\u011EI KATMAN -->
-  <g id="terrarium-creatures-layer" data-magic-loop="paintedCreations"></g>
-
-  <!-- ========================================================= -->
-  <!-- BAKIM \xD6\u011EES\u0130 1: S\u0130H\u0130RL\u0130 SULAMA KABI (#care-watering-can)   -->
-  <!-- ========================================================= -->
-  <g id="care-watering-can" data-care-item="watering_can" cursor="pointer" transform="translate(46 376)">
-    <ellipse cx="44" cy="64" rx="34" ry="8" fill="#3D322C" opacity="0.16"/>
-    <!-- Kulp -->
-    <path d="M18 24 C-4 24 -2 54 20 52" fill="none" stroke="#3D322C" stroke-width="4.5" stroke-linecap="round"/>
-    <!-- G\xF6vde -->
-    <path d="M18 20 L66 20 L62 60 C50 64 34 64 22 60 Z" fill="#68B5E8" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
-    <!-- A\u011F\u0131zl\u0131k -->
-    <path d="M64 46 L94 22 L98 28 L66 54 Z" fill="#68B5E8" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
-    <ellipse cx="98" cy="24" rx="7" ry="10" transform="rotate(-32 98 24)" fill="#F8C957" stroke="#3D322C" stroke-width="2.6"/>
-    <!-- Y\u0131ld\u0131z detay\u0131 -->
-    <path d="M42 32 L44 38 L50 39 L45 43 L46 49 L42 45 L38 49 L39 43 L34 39 L40 38 Z" fill="#FFF7C2"/>
-  </g>
-
-  <!-- ========================================================= -->
-  <!-- BAKIM \xD6\u011EES\u0130 2: MEYVE SEPET\u0130 (#care-fruit-basket)          -->
-  <!-- ========================================================= -->
-  <g id="care-fruit-basket" data-care-item="fruit_basket" cursor="pointer" transform="translate(298 392)">
-    <ellipse cx="46" cy="62" rx="40" ry="9" fill="#3D322C" opacity="0.16"/>
-    <!-- Sepet sap\u0131 -->
-    <path d="M18 32 C22 2 70 2 74 32" fill="none" stroke="#8C5E3C" stroke-width="5" stroke-linecap="round"/>
-    <!-- Meyveler -->
-    <circle cx="32" cy="28" r="12" fill="url(#terCoral)" stroke="#3D322C" stroke-width="2.6"/>
-    <circle cx="52" cy="24" r="12" fill="#F8C957" stroke="#3D322C" stroke-width="2.6"/>
-    <circle cx="64" cy="30" r="10" fill="#7FB685" stroke="#3D322C" stroke-width="2.6"/>
-    <!-- \xD6rg\xFC sepet -->
-    <path d="M12 32 L80 32 L72 60 C56 64 36 64 20 60 Z" fill="url(#terWood)" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
-    <path d="M16 44 L76 44 M20 54 L72 54" stroke="#3D322C" stroke-width="2.2" opacity="0.45"/>
-  </g>
-
-  <!-- ========================================================= -->
-  <!-- BAKIM \xD6\u011EES\u0130 3: R\xDCZGAR \xC7ANI (#care-wind-chime)             -->
-  <!-- ========================================================= -->
-  <g id="care-wind-chime" data-care-item="wind_chime" cursor="pointer" transform="translate(662 72)">
-    <!-- Asma ipi ve ah\u015Fap ba\u015Fl\u0131k -->
-    <path d="M34 0 L34 18" stroke="#3D322C" stroke-width="3" stroke-linecap="round"/>
-    <path d="M8 22 C24 12 44 12 60 22 C44 28 24 28 8 22 Z" fill="url(#terWood)" stroke="#3D322C" stroke-width="2.8"/>
-    <!-- Renkli \xE7an borular\u0131 -->
-    <rect x="14" y="28" width="8" height="36" rx="4" fill="#F07468" stroke="#3D322C" stroke-width="2.2"/>
-    <rect x="26" y="28" width="8" height="46" rx="4" fill="#F8C957" stroke="#3D322C" stroke-width="2.2"/>
-    <rect x="38" y="28" width="8" height="42" rx="4" fill="#68B5E8" stroke="#3D322C" stroke-width="2.2"/>
-    <rect x="50" y="28" width="8" height="34" rx="4" fill="#A68CE0" stroke="#3D322C" stroke-width="2.2"/>
-    <!-- Alt y\u0131ld\u0131z sarka\xE7 -->
-    <path d="M34 74 L34 86" stroke="#3D322C" stroke-width="2.2"/>
-    <path d="M34 84 L36.5 91 L44 92 L38 96.5 L39.5 104 L34 99.5 L28.5 104 L30 96.5 L24 92 L31.5 91 Z"
-          fill="#FFE066" stroke="#3D322C" stroke-width="2.2"/>
-  </g>
 </svg>`,bedtime:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="Umi'yi Uyut \u2014 A\u011Flatmayan Ekran Kapan\u0131\u015F\u0131 Sahnesi">
   <defs>
     <linearGradient id="br_wall" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -1150,4 +995,4 @@
 
   <!-- Gentle dimming veil when lamp is turned down -->
   <rect id="ritual-night-veil" width="800" height="480" fill="#0F1430" opacity="0" pointer-events="none"/>
-</svg>`};
+</svg>`});

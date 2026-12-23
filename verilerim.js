@@ -29,6 +29,8 @@
       <div class="vr-prev" id="vrPrev" hidden></div>
       <h4 class="vr-h">İçerik paketleri</h4><p class="small" style="margin:0 0 6px">Kapattığınız bölüm çocuğun ekranından tamamen kalkar; yaptığı eserler silinmez.</p>
       <div class="vr-pak">${PAK.map(([k,t,d])=>`<label class="vr-pk"><input type="checkbox" data-vrpak="${k}" ${o.includes(k)?'':'checked'}><span><b>${t}</b><small>${d}</small></span></label>`).join('')}</div>
+      <h4 class="vr-h">Çevrimdışı ve hız</h4><div class="vr-off" id="vrOff"><p class="small" style="margin:0">Denetleniyor…</p></div>
+      <label class="vr-pk"><input type="checkbox" id="vrHafif" ${S.get('hafif',0)===1||localStorage.getItem('bds_hafif')==='1'?'checked':''}><span><b>Hafif mod</b><small>Eski telefonlar için: süs animasyonları ve gölgeler kapanır, oyunlar aynen kalır.${localStorage.getItem('bds_yavas')==='1'&&localStorage.getItem('bds_hafif')!=='1'?' <b>Bu telefon yavaş görünüyor; açmanızı öneririz.</b>':''}</small></span></label>
       <p class="small" style="margin:10px 0 0">Teknik hata kaydı: <b>${e.length}</b> kayıt (en çok 50, sürüm ve ekran adıyla; Hakkında bölümünden kopyalanabilir).</p>`}
   // ---------- dışa aktarma ----------
   async function exportProf(id){const x=profiles.find(q=>q.id===id);if(!x)return;const data={profile:x,p:pdata(id),g:gal(id),img:await imgs(id)};
@@ -76,5 +78,18 @@ ${H.length?`<section><h2>Günlük</h2><ul>${H.map(h=>`<li>${E(h.d||'')} · ${E(h
     if(t.closest('[data-vrok]'))return apply();if(t.closest('[data-vrno]')){pend=null;const b=document.getElementById('vrPrev');b.hidden=true;b.innerHTML=''}});
   document.addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('[data-vrpak]');if(!c)return;const o=off().filter(k=>k!==c.dataset.vrpak);if(!c.checked)o.push(c.dataset.vrpak);S.set('pakOff',o);applyPak()});
   SHOW_HOOKS.push(id=>{if(id==='settings')render();const o=off();if((id==='kesif'&&o.includes('kesif'))||(id==='kukla'&&o.includes('kukla'))||(id==='kahraman'&&o.includes('kahraman'))||(id==='tema'&&o.includes('tema'))||(id==='at7'&&o.includes('at7')))setTimeout(()=>show('hub'),0)});
-  window.BDS_VERI={check,summary,render,applyPak,exportProf,memoryBox,pickFile};
+  // ---------- öneri A: çevrimdışı hazır mı? (önbellekte kaç dosya var; "Hepsini şimdi indir") ----------
+  async function offList(){try{const t=await (await fetch('sw.js',{cache:'no-store'})).text();const m=t.match(/CORE\s*=\s*\[([\s\S]*?)\]/);if(!m)return [];return [...m[1].matchAll(/["']([^"']+)["']/g)].map(x=>x[1]).filter(u=>u!=='./')}catch(e){return []}}
+  async function offState(){if(!('caches' in window))return {ok:0,n:0,na:1};const L=await offList();if(!L.length)return {ok:0,n:0,na:1};let ok=0;
+    for(const u of L){try{if(await caches.match(u))ok++}catch(e){}}return {ok,n:L.length,L}}
+  async function offRender(){const el=document.getElementById('vrOff');if(!el)return;const st=await offState();if(!document.getElementById('vrOff'))return;
+    if(st.na){el.innerHTML='<p class="small" style="margin:0">Bu tarayıcı çevrimdışı önbelleği desteklemiyor.</p>';return}
+    const full=st.ok>=st.n;el.innerHTML=`<p class="small" style="margin:0 0 6px">${full?'✅ <b>Çevrimdışı hazır</b>: her şey bu telefonda, internet olmadan da çalışır.':`⏳ ${st.ok} / ${st.n} dosya bu telefonda. Yolculuktan önce hepsini indirebilirsiniz.`}</p>${full?'':'<button class="btn sm" id="vrOffGo">Hepsini şimdi indir</button>'}`}
+  async function offDownload(){const el=document.getElementById('vrOff');const st=await offState();if(st.na)return;const ks=(await caches.keys()).filter(k=>/^bds/.test(k)).sort();const c=await caches.open(ks[ks.length-1]||'bds');const miss=[];for(const u of st.L){try{if(!(await caches.match(u)))miss.push(u)}catch(e){}}
+    let i=0;for(const u of miss){try{const r=await fetch(u,{cache:'reload'});if(r.ok)await c.put(u,r)}catch(e){}i++;if(el&&i%5===0)el.innerHTML=`<p class="small" style="margin:0">İndiriliyor… ${st.ok+i} / ${st.n}</p>`}
+    toast('İndirme bitti');offRender()}
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#vrOffGo'))offDownload()});
+  document.addEventListener('change',e=>{if(e.target&&e.target.id==='vrHafif'){if(window.BDS_GEC&&BDS_GEC.hafif)BDS_GEC.hafif(e.target.checked);render()}});
+  SHOW_HOOKS.push(id=>{if(id==='settings')setTimeout(offRender,50)});
+  window.BDS_VERI={check,summary,render,applyPak,exportProf,memoryBox,pickFile,offState,offDownload};
 })();

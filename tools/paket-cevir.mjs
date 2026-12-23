@@ -23,9 +23,11 @@ for(const m of MODS){let s=fs.readFileSync(path.join(SRC,m),'utf8');
   parca[m]=`\n// ---- ${m} ----\n(function(){'use strict';\n${s}\n})();\n`;out+=parca[m]}
 const svg=f=>fs.readFileSync(path.join(SRC,f),'utf8').trim();
 out+=`\nwindow.BDS_SCENES=${JSON.stringify({town:svg(P1+'town-map.svg'),terrarium:svg(P2+'terrarium-scene.svg'),bedtime:svg(P4+'bedtime-ritual-scene.svg')})};\n`;
-const sahne=`\nwindow.BDS_SCENES=${JSON.stringify({town:svg(P1+'town-map.svg'),terrarium:svg(P2+'terrarium-scene.svg'),bedtime:svg(P4+'bedtime-ritual-scene.svg')})};\n`;
+// Sprint 10: açılışta kasaba ve uyku ritüeli sahneleri (akşam uygulama doğrudan Umi'yi Uyut ile açılabilir); teraryum sahnesi paket-masal.js'te (teraryum ekranları pk1b'yi bekler)
+const sahne=`\nwindow.BDS_SCENES=Object.assign(window.BDS_SCENES||{},${JSON.stringify({town:svg(P1+'town-map.svg'),bedtime:svg(P4+'bedtime-ritual-scene.svg')})});\n`;
+const sahne2=`\nwindow.BDS_SCENES=Object.assign(window.BDS_SCENES||{},${JSON.stringify({terrarium:svg(P2+'terrarium-scene.svg')})});\n`;
 const bas='// OTOMATİK ÜRETİLDİ: node tools/paket-cevir.mjs (paket.js\'in {parca}). Elle değiştirme.\n';
 const acilis=bas.replace('{parca}','açılış parçası')+MODS.filter(m=>!ERTELE.has(m)).map(m=>parca[m]).join('')+sahne;
-const masal=bas.replace('{parca}','ertelenen parçası: masal motoru, sofra ve hatıra kartları')+MODS.filter(m=>ERTELE.has(m)).map(m=>parca[m]).join('');
+const masal=bas.replace('{parca}','ertelenen parçası: masal motoru, sofra ve hatıra kartları, teraryum sahnesi')+MODS.filter(m=>ERTELE.has(m)).map(m=>parca[m]).join('')+sahne2;
 fs.writeFileSync(path.join(ROOT,'paket.js'),umiAd(out));fs.writeFileSync(path.join(ROOT,'paket-acilis.js'),umiAd(acilis));fs.writeFileSync(path.join(ROOT,'paket-masal.js'),umiAd(masal));
 console.log('paket.js hazır: '+Math.round(out.length/1024)+' KB (paket-acilis.js '+Math.round(acilis.length/1024)+' KB + paket-masal.js '+Math.round(masal.length/1024)+' KB)');

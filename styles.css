@@ -3961,3 +3961,7 @@ html.quiet .st-story h3 small,html.quiet .ss-c small{display:none}
 .st-story h3{padding-right:84px}
 #hub .hub-street.hs-4{grid-template-columns:repeat(4,1fr)}#hub .hub-street .hd-kutu.hd-street{position:relative!important;left:auto!important;top:auto!important;right:auto;bottom:auto;width:auto;height:auto;min-height:96px;margin:0;transform:none}
 @media (max-width:600px){#hub .hub-street.hs-4{grid-template-columns:repeat(2,1fr)}}
+/* Sprint 10: Hafif mod (gec.js / Verilerim) — süs animasyonları, geçişler ve ağır gölgeler kapanır */
+html.hafif *,html.hafif *::before,html.hafif *::after{animation-duration:0s!important;animation-iteration-count:1!important;transition:none!important}
+html.hafif .scr .card,html.hafif .scr button,html.hafif .ks-card,html.hafif .hub-ks{box-shadow:none!important}
+.vr-off{margin:0 0 8px;padding:8px 10px;border-radius:12px;background:var(--soft)}

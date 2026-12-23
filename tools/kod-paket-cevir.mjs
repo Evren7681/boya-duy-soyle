@@ -59,7 +59,7 @@ const OUT3=path.join(ROOT,'studio-paketler-3.js');export const UC=ad=>{const n=p
 const OUT4=path.join(ROOT,'studio-paketler-4.js');export const DORT=ad=>parseInt(ad,10)>=58;
 // Sprint 13: açılış dosyasındaki ekran-özel paketler (masal sahneleri 03a/03b, terzi 04, garaj 05, iyilik ağacı ve nefes 06, meslek hikâyeleri 15)
 // studio-paketler-1b.js'e; açılıştan hemen sonra boşta yüklenir, o ekranlar açılmadan önce app.js pk1b() bekler.
-const OUT1B=path.join(ROOT,'studio-paketler-1b.js');export const B1=ad=>/^(03a|03b|04|05|06|15)-/.test(ad);  // 40–42 uygulama kabuğu: açılışta
+const OUT1B=path.join(ROOT,'studio-paketler-1b.js');export const B1=ad=>/^(03a|03b|04|05|06|11|15)-/.test(ad);  // Sprint 10: 11 albüm-sözlük de buraya (09, 10, 13 açılışta: şablonlar, arayüz ikonları ve Meslekler oyunu açılışta kaydolur)  // 40–42 uygulama kabuğu: açılışta
 const baslik=L=>`// ÜRETİLDİ: node tools/kod-paket-cevir.mjs; elle değiştirme. Kaynak: src/assets-pack/studio-drops/NN-*/ (${L.map(p=>p.ad.slice(0,3).replace(/-$/,'')).join(', ')})\n${L.map(p=>p.kod).join('')}`;
 export function uret(){const P=paketler().filter(ad=>fs.readdirSync(path.join(SRC,ad)).some(f=>f.endsWith('.js'))).map(cevirPaket),tum=P.flatMap(p=>p.globaller);
   if(new Set(tum).size!==tum.length)throw new Error('iki paket aynı window.BDS_* adını kullanıyor');
