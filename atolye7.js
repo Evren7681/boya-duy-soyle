@@ -1,0 +1,149 @@
+// atolye7.js — Sprint 7: Kasaba Atölyeleri (ekran #at7). Görseller Studio S14–S15 (atolye7-svg.js, gecikmeli; tools/atolye7.mjs).
+//  · Fırın: önce aç (oklava), sonra çırp, en son fırına ver (first / then / last); Umi İngilizce sipariş verir (öneri A: sayı + rica dili), "Siparişi sen ver" ile aile siparişi
+//  · Veteriner: üzgün hayvana fırça, stetoskop, bandaj, mama → mutlu (empati + bakım zinciri)
+//  · Mevsimler: eşya hangi mevsimde? (3–4 yaş 2 seçenek, 5–7 yaş 4) + Gün: sabah → öğle → ikindi → yatma sıralama
+//  · Bilgi Yarışması: Babi sorar, çocuk ve Umi aynı takım; geri sayım / puan / kaybetme yok
+//  · Mevsim penceresi (öneri B): ana ekran kartı gerçek takvime göre mevsimi ve 3 kelimesini gösterir (ağ yok)
+//  · Rozetler + kilometre taşları Hazinem'de (300 boyama kurdelesi, 50 kelime mührü)
+// app.js adlarını doğrudan kullanır. Yanlış yok: yanlış seçimde nazik ipucu, yeniden dene.
+(function(){
+  if(typeof P==='undefined')return;
+  let sP=null;const sLoad=()=>window.BDS_AT7_SVG?Promise.resolve():(sP=sP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='atolye7-svg.js';s.onload=ok;s.onerror=()=>{sP=null;no()};document.head.appendChild(s)}));
+  const G=k=>(window.BDS_AT7_SVG||{})[k]||'';
+  const art=(k,cls)=>String(G(k)).replace(/^<svg /,`<svg class="${cls||''}" aria-hidden="true" `);
+  const bg=k=>String(G(k)).replace(/^<svg /,'<svg class="a7-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" ');
+  if(typeof KIDS!=='undefined'&&!KIDS.includes('at7'))KIDS.push('at7');
+  const st=()=>{P.at7=P.at7||{b:{},n:{}};return P.at7};
+  function badge(k,en,tr){const s=st();s.n[k]=(s.n[k]||0)+1;const first=!s.b[k];s.b[k]=1;save();return first}
+  const pic=id=>{const p=byId(id);return p?svgOf(p):''};
+  const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const NUM=['one','two','three','four','five'],NUMTR=['bir','iki','üç','dört','beş'];
+  document.body.insertAdjacentHTML('beforeend',`<section class="scr" id="at7"><div class="hdr">${typeof MAPB!=='undefined'?MAPB:''}<h2 id="a7H">Kasaba Atölyeleri</h2></div><div id="a7Body"></div></section>`);
+  const $a=id=>document.getElementById(id),body=()=>$a('a7Body');
+  let S=null;
+  const ROOMS=[['firin','i_bakery','Fırın','Bakery'],['vet','i_vet','Veteriner','Vet clinic'],['mevsim','i_seasons','Mevsimler','Seasons'],['yarisma','i_quiz','Bilgi Yarışması','Quiz show']];
+  // ---------- seçim ----------
+  function menu(){S=null;$a('a7H').textContent='Kasaba Atölyeleri';
+    body().innerHTML=`<div class="a7-menu">${ROOMS.map(([k,i,tr,en])=>`<button class="a7-room" data-a7="${k}" aria-label="${tr}"><span class="a7-ri">${art(i)}</span><b>${tr}</b><small lang="en">${en}</small>${st().b[k]?'<i class="a7-ok" aria-hidden="true">✓</i>':''}</button>`).join('')}</div>`;
+    guide('Which workshop today?','Bugün hangi atölyeye gidelim?')}
+  // ---------- 1) Fırın ----------
+  const FOODS=[['cupcake','cupcake','kapkek'],['pancake','pancake','pankek'],['pizza','pizza','pizza'],['croissant','croissant','kruvasan'],['simit','simit','simit'],['taco','taco','tako'],['sushi','sushi','suşi']];
+  function firin(order){const y=young(),f=order?FOODS.find(x=>x[0]===order.f):sh(FOODS)[0],n=order?order.n:1+Math.floor(Math.random()*(y?3:5));
+    S={k:'firin',f,n,step:0,tray:0,fam:!!order};$a('a7H').textContent='Fırın';
+    const pl=n>1?(f[1]==='sushi'||f[1]==='simit'?f[1]:f[1]+'s'):f[1];S.say=`${cap(NUM[n-1])} ${pl}, please!`;
+    body().innerHTML=`<div class="a7-stage">${bg('s_bakery')}<span class="a7-ch a7-chL">${art('c_umi_baker')}</span><span class="a7-ch a7-chR">${art('c_babi_baker')}</span>
+      <div class="a7-bub" id="a7Ord"><span class="a7-fi">${art(f[0])}</span><b lang="en">${esc(S.say)}</b><small>${NUMTR[n-1]} ${esc(f[2])}, lütfen!</small></div></div>
+      <ol class="a7-steps" id="a7Steps"><li data-s="0" class="on"><span>${art('pin')}</span><b lang="en">First</b><small>Önce aç</small></li><li data-s="1"><span>${art('whisk')}</span><b lang="en">Then</b><small>Sonra çırp</small></li><li data-s="2"><span class="a7-oven" aria-hidden="true">🔥</span><b lang="en">Last</b><small>En son pişir</small></li></ol>
+      <div class="a7-act" id="a7Act"><button class="a7-big" data-fb="0" aria-label="Hamuru aç">${art('pin')}</button></div>
+      <div class="a7-tray" id="a7Tray" hidden></div>
+      <div class="a7-row"><button class="a7-b" data-a7fam="1">${qBtn('👨‍👩‍👧','Siparişi sen ver')}</button><button class="a7-b" data-a7="menu">${qBtn('🏘️','Atölyeler')}</button></div>`;
+    guide(S.say,`Umi sipariş veriyor: ${NUMTR[n-1]} ${f[2]}, lütfen! Önce hamuru açalım.`);try{heard(f[1],f[2],'firin')}catch(e){}}
+  const FSTEP=[['First, roll the dough!','Önce hamuru açtık!','whisk','Çırp'],['Then, whisk!','Sonra çırptık!','oven','Fırına ver'],['Last, bake it!','En son fırında pişti!']];
+  function fStep(i){if(!S||S.k!=='firin'||i!==S.step)return;SFX.pop();const L=FSTEP[i];guide(L[0],L[1]);S.step++;
+    document.querySelectorAll('#a7Steps li').forEach(li=>li.classList.toggle('on',+li.dataset.s===S.step));document.querySelector(`#a7Steps li[data-s="${i}"]`).classList.add('done');
+    const a=$a('a7Act');if(S.step===1)a.innerHTML=`<button class="a7-big" data-fb="1" aria-label="Çırp">${art('whisk')}</button>`;
+    else if(S.step===2)a.innerHTML=`<button class="a7-big a7-ovenb" data-fb="2" aria-label="Fırına ver"><span aria-hidden="true">🔥</span></button>`;
+    else{a.innerHTML=`<p class="a7-hint">Tepsiye <b>${S.n}</b> tane koy · <span lang="en">Put ${NUM[S.n-1]} on the tray</span></p><button class="a7-big" data-ftake="1" aria-label="${esc(S.f[2])} koy">${art(S.f[0])}</button>`;const t=$a('a7Tray');t.hidden=false;t.innerHTML=''}}
+  function fTake(){if(!S||S.step!==3)return;if(S.tray>=S.n){guide(`That is ${NUM[S.n-1]}! Perfect.`,`Tam ${NUMTR[S.n-1]} tane oldu!`);return}S.tray++;SFX.tap();
+    $a('a7Tray').insertAdjacentHTML('beforeend',`<span class="a7-ti">${art(S.f[0])}<i>${S.tray}</i></span>`);guide(cap(NUM[S.tray-1])+'!',NUMTR[S.tray-1]);
+    if(S.tray===S.n)setTimeout(()=>{$a('a7Act').innerHTML=`<button class="a7-big a7-give" data-fgive="1">${qBtn('🎁','Umi\'ye ver')}</button>`},500)}
+  function fGive(){if(!S)return;SFX.win();const first=badge('firin');guide('Thank you, chef! Yummy!','Teşekkürler şef! Çok lezzetli!');try{heard('chef','şef','firin');celebrate(()=>{})}catch(e){}
+    done(first?'b_chef':'','Şef yıldızı','Chef star','firin')}
+  function famOrder(){S={k:'fam'};body().innerHTML=`<section class="ks-card"><h3>Aile siparişi</h3><p class="small">Siz seçin, çocuğunuz pişirsin. Siparişi İngilizce birlikte söyleyin.</p>
+      <div class="a7-grid">${FOODS.map(f=>`<button class="a7-pick" data-fof="${f[0]}" aria-label="${f[2]}">${art(f[0])}<b>${f[2]}</b></button>`).join('')}</div>
+      <div class="a7-nums">${[1,2,3,4,5].map(n=>`<button class="a7-n${n===2?' on':''}" data-fon="${n}">${n}</button>`).join('')}</div></section>`;S.n=2}
+  // ---------- 2) Veteriner ----------
+  const PETS=[['kitten','kitten','yavru kedi'],['puppy','puppy','yavru köpek'],['bunny','bunny','tavşan'],['turtle','turtle','kaplumbağa']];
+  const TOOLS=[['brush','Brush, brush!','Fırçala fırçala!','brush','fırça'],['steth','Listen... thump, thump!','Dinle... küt küt!','stethoscope','stetoskop'],['bandage','A heart bandage!','Kalpli bandaj!','bandage','bandaj'],['bowl','Yummy food!','Afiyet olsun!','food','mama']];
+  function vet(){$a('a7H').textContent='Veteriner';S={k:'vet'};
+    body().innerHTML=`<div class="a7-stage">${bg('s_vet')}<span class="a7-ch a7-chL">${art('c_umi_vet')}</span><span class="a7-ch a7-chR">${art('c_babi_vet')}</span><div class="a7-bub"><b lang="en">Who needs help?</b><small>Kim yardım istiyor?</small></div></div>
+      <div class="a7-grid a7-pets">${PETS.map(p=>`<button class="a7-pick${(st().vet||{})[p[0]]?' happy':''}" data-vp="${p[0]}" aria-label="${p[2]}">${art(p[0])}<b>${cap(p[2])}</b></button>`).join('')}</div><div class="a7-row"><button class="a7-b" data-a7="menu">${qBtn('🏘️','Atölyeler')}</button></div>`;
+    guide('Who needs help?','Kim yardım istiyor? Bir hayvana dokun.')}
+  function vetPet(id){const p=PETS.find(x=>x[0]===id);S={k:'vetp',p,done:{}};
+    body().innerHTML=`<div class="a7-stage">${bg('s_vet')}<div class="a7-pet sad" id="a7Pet">${art(p[0])}<i class="a7-mood" aria-hidden="true">😢</i></div><div class="a7-bub"><b lang="en">The ${p[1]} is sad.</b><small>${cap(p[2])} üzgün. Ona bakalım!</small></div></div>
+      <div class="a7-tools">${TOOLS.map(t=>`<button class="a7-tool" data-vt="${t[0]}" aria-label="${t[4]}">${art(t[0])}<b>${t[4]}</b></button>`).join('')}</div>`;
+    SFX.tap();guide(`The ${p[1]} is sad. Let us help!`,`${cap(p[2])} üzgün. Ona yardım edelim!`);try{heard(p[1],p[2],'vet')}catch(e){}}
+  function vetTool(k){if(!S||S.k!=='vetp'||S.done[k])return;const t=TOOLS.find(x=>x[0]===k);S.done[k]=1;SFX.pop();guide(t[1],t[2]);try{heard(t[3],t[4],'vet')}catch(e){}
+    const b=document.querySelector(`[data-vt="${k}"]`);if(b)b.classList.add('done');const pet=$a('a7Pet');pet.classList.remove('a7-wig');void pet.offsetWidth;pet.classList.add('a7-wig');
+    const n=Object.keys(S.done).length;pet.style.setProperty('--h',n/4);
+    if(n===4)setTimeout(()=>{pet.classList.remove('sad');pet.querySelector('.a7-mood').textContent='😊';SFX.win();guide(`The ${S.p[1]} is happy now!`,`${cap(S.p[2])} artık mutlu! Teşekkürler veteriner!`);
+      const s=st();s.vet=s.vet||{};s.vet[S.p[0]]=1;save();const all=PETS.every(x=>s.vet[x[0]]);const first=all&&!s.b.vet&&badge('vet');try{heard('happy','mutlu','vet');celebrate(()=>{})}catch(e){}
+      setTimeout(()=>done(first?'b_vet':'','Veteriner kahramanı','Vet hero','vet',()=>vet()),900)},700)}
+  // ---------- 3) Mevsimler + Gün ----------
+  const SEAS=[['spring','spring','ilkbahar',['flower','bee','chick','butterfly','kite','tulip']],['summer','summer','yaz',['sun','icecream','watermelon','sandcastle','shell','boat']],
+    ['autumn','autumn','sonbahar',['apple','leaf','mushroom','umbrella','tree']],['winter','winter','kış',['snowman','scarf','coat','snowflake','penguin','hat']]];
+  function mevsim(){$a('a7H').textContent='Mevsimler';S={k:'mevsim',round:0};
+    body().innerHTML=`<div class="a7-row a7-tabs"><button class="a7-b on" data-a7m="mevsim">${qBtn('🍂','Mevsimler')}</button><button class="a7-b" data-a7m="gun">${qBtn('🕰️','Günüm')}</button><button class="a7-b" data-a7="menu">${qBtn('🏘️','Atölyeler')}</button></div><div id="a7M"></div>`;mRound()}
+  function mRound(){const y=young(),pool=SEAS.map(s=>[s,s[3].filter(id=>byId(id))]).filter(x=>x[1].length);const [s,ids]=sh(pool)[0],item=sh(ids)[0],p=byId(item);
+    const opts=y?sh([s].concat(sh(SEAS.filter(x=>x!==s)).slice(0,1))):SEAS;S.ans=s[0];S.item=item;S.tries=0;
+    $a('a7M').innerHTML=`<div class="a7-stage a7-short">${bg('s_seasons')}<span class="a7-ch a7-chL">${art('c_umi_seasons')}</span><div class="a7-item">${svgOf(p)}</div></div>
+      <div class="a7-grid a7-seas">${opts.map(o=>`<button class="a7-pick" data-ms="${o[0]}" aria-label="${o[2]}">${art(o[0])}<b>${cap(o[2])}</b><small lang="en">${o[1]}</small></button>`).join('')}</div>`;
+    guide(`When do we see the ${p.en||item}?`,`${cap(p.tr||item)} hangi mevsimde olur?`)}
+  function mPick(k){if(!S||S.k!=='mevsim')return;const s=SEAS.find(x=>x[0]===S.ans),p=byId(S.item);
+    if(k===S.ans){SFX.ok();guide(`Yes! ${cap(s[1])}!`,`Evet! ${cap(s[2])}! ${cap(p.tr||'')} ${s[2]}da olur.`);try{heard(s[1],s[2],'mevsim')}catch(e){}S.round++;
+      if(S.round>=4){const first=badge('mevsim');setTimeout(()=>done(first?'b_season':'','Mevsim bilgini','Season sage','mevsim',()=>mevsim()),900)}else setTimeout(mRound,1300)}
+    else{SFX.tap();S.tries++;const b=document.querySelector(`[data-ms="${k}"]`);if(b)b.classList.add('dim');guide('Hmm, try again!',`Hımm, bir daha düşünelim. ${S.tries>1?cap(s[2])+' olabilir mi?':''}`);if(S.tries>1){const r=document.querySelector(`[data-ms="${S.ans}"]`);if(r)r.classList.add('a7-glow')}}}
+  const DAY=[['morning','morning','sabah'],['noon','noon','öğle'],['afternoon','afternoon','ikindi'],['bedtime','bedtime','uyku vakti']];
+  function gun(){S={k:'gun',i:0};$a('a7M').innerHTML=`<div class="a7-stage a7-short">${bg('s_clock')}<span class="a7-ch a7-chR">${art('c_umi_clock')}</span><div class="a7-bub"><b lang="en">What comes first?</b><small>Gün nasıl başlar? Sırayla dokun.</small></div></div>
+      <ol class="a7-line" id="a7Line">${DAY.map((d,i)=>`<li data-gi="${i}"><span class="a7-q" aria-hidden="true">${i+1}</span></li>`).join('')}</ol>
+      <div class="a7-grid a7-day">${sh(DAY).map(d=>`<button class="a7-pick" data-gd="${d[0]}" aria-label="${d[2]}">${art(d[0])}<b>${cap(d[2])}</b><small lang="en">${d[1]}</small></button>`).join('')}</div>`;
+    guide('What comes first in the day?','Gün nasıl başlar? Sırayla dokun!')}
+  function gPick(k){if(!S||S.k!=='gun')return;const want=DAY[S.i];const b=document.querySelector(`[data-gd="${k}"]`);
+    if(k===want[0]){SFX.ok();const li=document.querySelector(`#a7Line [data-gi="${S.i}"]`);li.innerHTML=art(k)+`<b>${cap(want[2])}</b>`;li.classList.add('done');b.disabled=true;b.classList.add('used');
+      guide(cap(want[1])+'!',cap(want[2])+'!');try{heard(want[1],want[2],'gun')}catch(e){}S.i++;
+      if(S.i===4){const first=badge('gun');setTimeout(()=>{guide('Morning, noon, afternoon, bedtime. Good night!','Sabah, öğle, ikindi ve uyku vakti. İyi geceler!');done(first?'b_season':'','Gün ustası','Day keeper','gun',()=>{mevsim();setTimeout(gun,50)})},900)}}
+    else{SFX.tap();guide('Not yet!',`Henüz değil. Önce ${want[2]} gelir.`);const r=document.querySelector(`[data-gd="${want[0]}"]`);if(r){r.classList.remove('a7-glow');void r.offsetWidth;r.classList.add('a7-glow')}}}
+  // ---------- 4) Bilgi Yarışması ----------
+  function yarisma(){$a('a7H').textContent='Bilgi Yarışması';const y=young();let pool=(P.learned||[]).map(byId).filter(p=>p&&!p.studio&&p.en);
+    if(pool.length<6)pool=pool.concat((typeof agePics==='function'?agePics():PICS).filter(p=>p&&!p.studio&&p.en));pool=[...new Map(pool.map(p=>[p.id,p])).values()];
+    S={k:'quiz',pool,q:0,stars:0,y};qRound()}
+  function qRound(){const n=S.y?2:3,ask=sh(S.pool)[0],opts=sh([ask].concat(sh(S.pool.filter(p=>p.id!==ask.id)).slice(0,n-1)));S.ask=ask;S.tries=0;
+    body().innerHTML=`<div class="a7-stage a7-short">${bg('s_quiz')}<span class="a7-ch a7-chR">${art('c_babi_quiz')}</span><div class="a7-bub"><b lang="en">Find the ${esc(ask.en)}!</b><small>${esc(cap(ask.tr||''))} hangisi? Umi seninle aynı takımda!</small></div></div>
+      <div class="a7-stars" aria-label="${S.q} soru">${[0,1,2,3,4].map(i=>`<span class="${i<S.q?'on':''}">⭐</span>`).join('')}</div>
+      <div class="a7-grid a7-q${n}">${opts.map(p=>`<button class="a7-pick" data-qa="${p.id}" aria-label="${esc(p.tr||p.en)}">${svgOf(p)}</button>`).join('')}</div>
+      <div class="a7-row"><button class="a7-b" data-qsay="1">${qBtn('🔊','Tekrar')}</button><button class="a7-b" data-a7="menu">${qBtn('🏘️','Atölyeler')}</button></div>`;
+    guide(`Find the ${ask.en}!`,`${cap(ask.tr||ask.en)} hangisi?`)}
+  function qPick(id){if(!S||S.k!=='quiz')return;const b=document.querySelector(`[data-qa="${id}"]`);
+    if(id===S.ask.id){SFX.ok();b.classList.add('a7-right');guide(`Yes! The ${S.ask.en}! Team Umi!`,`Evet! ${cap(S.ask.tr||'')}! Takım Umi harika!`);try{heard(S.ask.en,S.ask.tr||'','yarisma')}catch(e){}S.q++;
+      if(S.q>=5){const first=badge('yarisma');setTimeout(()=>done(first?'b_quiz':'','Çift dil şampiyonu','Bilingual champion','yarisma',()=>yarisma()),1000)}else setTimeout(qRound,1300)}
+    else{SFX.tap();b.classList.add('dim');const w=byId(id);S.tries++;guide(`That is a ${w?w.en:''}. Find the ${S.ask.en}!`,`O ${w?w.tr:''}. ${cap(S.ask.tr||'')} hangisi?`);if(S.tries>1){const r=document.querySelector(`[data-qa="${S.ask.id}"]`);if(r)r.classList.add('a7-glow')}}}
+  // ---------- bitiş kartı ----------
+  function done(bk,tr,en,room,again){const B=body();B.insertAdjacentHTML('beforeend',`<section class="ks-card a7-done" id="a7Done">${bk?`<span class="a7-badge">${art(bk)}</span><h3>Yeni rozet: ${esc(tr)}</h3><small lang="en">${esc(en)}</small>`:'<h3>Harika iş! 👏</h3>'}
+      <div class="a7-row"><button class="a7-b" id="a7Again">${qBtn('🔁','Yeniden')}</button><button class="a7-b" data-a7="menu">${qBtn('🏘️','Atölyeler')}</button></div></section>`);
+    S=Object.assign(S||{},{again:again||(()=>open(room))});const d=$a('a7Done');if(d&&d.scrollIntoView)try{d.scrollIntoView({block:'nearest'})}catch(e){}}
+  function open(k){({firin:()=>firin(),vet,mevsim,yarisma}[k]||menu)()}
+  // ---------- olaylar ----------
+  $('at7').addEventListener('click',e=>{const t=e.target;let b;
+    if((b=t.closest('[data-a7]'))){SFX.tap();return b.dataset.a7==='menu'?menu():open(b.dataset.a7)}
+    if((b=t.closest('[data-fb]')))return fStep(+b.dataset.fb);if(t.closest('[data-ftake]'))return fTake();if(t.closest('[data-fgive]'))return fGive();
+    if(t.closest('[data-a7fam]')){SFX.tap();return famOrder()}
+    if((b=t.closest('[data-fon]'))){S.n=+b.dataset.fon;document.querySelectorAll('[data-fon]').forEach(x=>x.classList.toggle('on',x===b));SFX.tap();return}
+    if((b=t.closest('[data-fof]')))return firin({f:b.dataset.fof,n:S&&S.n||2});
+    if((b=t.closest('[data-vp]')))return vetPet(b.dataset.vp);if((b=t.closest('[data-vt]')))return vetTool(b.dataset.vt);
+    if((b=t.closest('[data-a7m]'))){SFX.tap();document.querySelectorAll('[data-a7m]').forEach(x=>x.classList.toggle('on',x===b));return b.dataset.a7m==='gun'?gun():(S={k:'mevsim',round:0},mRound())}
+    if((b=t.closest('[data-ms]')))return mPick(b.dataset.ms);if((b=t.closest('[data-gd]')))return gPick(b.dataset.gd);
+    if((b=t.closest('[data-qa]')))return qPick(b.dataset.qa);if(t.closest('[data-qsay]')&&S&&S.ask)return guide(`Find the ${S.ask.en}!`,`${cap(S.ask.tr||S.ask.en)} hangisi?`);
+    if(t.closest('#a7Again')){SFX.tap();const g=S&&S.again;return g?g():menu()}});
+  // ---------- ana ekran kartı + mevsim penceresi (öneri B) ----------
+  const SEASON_WORDS={winter:[['snow','kar'],['coat','mont'],['snowman','kardan adam']],spring:[['flower','çiçek'],['bee','arı'],['rain','yağmur']],summer:[['sun','güneş'],['sea','deniz'],['ice cream','dondurma']],autumn:[['leaf','yaprak'],['apple','elma'],['umbrella','şemsiye']]};
+  const SEASON_TR={winter:'Kış',spring:'İlkbahar',summer:'Yaz',autumn:'Sonbahar'};
+  function season(d){const m=(d||new Date()).getMonth();return m===11||m<2?'winter':m<5?'spring':m<8?'summer':'autumn'}
+  function hubCard(){if(!P)return;const at=$('hubKesif')||$('hubKahraman')||$('hubTema')||$('hubHero');if(!at)return;let c=$('hubAt7');
+    if(!c){at.insertAdjacentHTML('afterend','<button class="hub-ks hub-a7" id="hubAt7" aria-label="Kasaba Atölyeleri"></button>');c=$('hubAt7')}
+    const s=season(),w=SEASON_WORDS[s],ic={winter:'❄️',spring:'🌸',summer:'☀️',autumn:'🍂'}[s];document.documentElement.dataset.mevsim=s;
+    c.innerHTML=`<span class="hk-i" aria-hidden="true">🧁</span><span class="hk-t"><small>Fırın · Veteriner · Mevsimler · Yarışma</small><b>Kasaba Atölyeleri</b></span><span class="a7-win" aria-label="${SEASON_TR[s]} penceresi"><span aria-hidden="true">${ic}</span><small>${SEASON_TR[s]}</small><i lang="en">${w.map(x=>x[0]).join(' · ')}</i></span>`}
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#hubAt7')){SFX.tap();show('at7')}});
+  // ---------- Hazinem: rozetler + kilometre taşları ----------
+  const BADGES=[['firin','b_chef','Şef yıldızı'],['vet','b_vet','Veteriner kahramanı'],['mevsim','b_season','Mevsim bilgini'],['gun','b_season','Gün ustası'],['yarisma','b_quiz','Çift dil şampiyonu']];
+  function paintedN(){try{return typeof SAYAC!=='undefined'&&SAYAC.resim?SAYAC.resim():Object.keys(P.fills||{}).length}catch(e){return 0}}
+  async function hazine(){const h=$('hazine');if(!h||h.hidden||!P)return;try{await sLoad()}catch(e){return}if(!$('hazine'))return;let x=$('a7Hz');
+    if(!x){h.insertAdjacentHTML('beforeend','<div class="a7-hz" id="a7Hz"></div>');x=$('a7Hz')}const s=st(),pn=paintedN(),wn=(P.learned||[]).length,y=young();
+    const got=BADGES.filter(b=>s.b[b[0]]);
+    x.innerHTML=`${got.length?`<div class="a7-hzb" aria-label="Atölye rozetleri">${got.map(b=>`<span class="a7-hzi" title="${b[2]}">${art(b[1])}<small>${b[2]}</small></span>`).join('')}</div>`:''}
+      <div class="a7-ms"><span class="a7-msi${pn>=300?' on':''}">${art('m_ribbon')}</span><span><b>${y?'Boyama kurdelesi':'300 boyama kurdelesi'}</b><small lang="en">${y?'Coloring ribbon':'300 pictures'}</small><i class="a7-bar"><i style="width:${Math.min(100,pn/3)}%"></i></i></span></div>
+      <div class="a7-ms"><span class="a7-msi${wn>=50?' on':''}">${art('m_seal')}</span><span><b>İki dil mührü</b><small lang="en">${y?'Word seal':'50 words'}</small><i class="a7-bar"><i style="width:${Math.min(100,wn*2)}%"></i></i></span></div>`}
+  SHOW_HOOKS.push(id=>{if(id==='at7'){sLoad().then(()=>{if(scr==='at7')menu()}).catch(()=>{body().innerHTML='<p>…</p>'});body().innerHTML='<p class="kk-load">…</p>'}
+    if(id==='hub')hubCard();if(id==='album')setTimeout(hazine,30)});
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#albTop [data-at]'))setTimeout(hazine,30)});
+  window.BDS_AT7={open,menu,season,get state(){return S},st};
+})();

@@ -7,7 +7,7 @@
 (function(){
   if(typeof S==='undefined'||typeof DB==='undefined')return;
   const MAX=60*1024*1024,APP='boya-duy-soyle';
-  const PAK=[['kesif','Keşif Merkezi','Kategoriler ve keşif kartları'],['kukla','Kukla Tiyatrosu','Kukla seçimi, sahne, gölge'],['kahraman','Kahramanım ve Sahne','Kendi kahramanı, drama, Çiz bakalım'],['tema','Haftanın teması','Okyanus / Dinozor haftası']];
+  const PAK=[['kesif','Keşif Merkezi','Kategoriler ve keşif kartları'],['kukla','Kukla Tiyatrosu','Kukla seçimi, sahne, gölge'],['kahraman','Kahramanım ve Sahne','Kendi kahramanı, drama, Çiz bakalım'],['tema','Haftanın teması','Okyanus / Dinozor haftası'],['at7','Kasaba Atölyeleri','Fırın, Veteriner, Mevsimler, Yarışma']];
   const off=()=>S.get('pakOff',[]);
   function applyPak(){const o=off();PAK.forEach(([k])=>document.documentElement.classList.toggle('pk-off-'+k,o.includes(k)))}
   applyPak();
@@ -75,6 +75,6 @@ ${H.length?`<section><h2>Günlük</h2><ul>${H.map(h=>`<li>${E(h.d||'')} · ${E(h
     const x=t.closest('[data-vrexp]');if(x)return exportProf(x.dataset.vrexp);const a=t.closest('[data-vrani]');if(a)return memoryBox(a.dataset.vrani);
     if(t.closest('[data-vrok]'))return apply();if(t.closest('[data-vrno]')){pend=null;const b=document.getElementById('vrPrev');b.hidden=true;b.innerHTML=''}});
   document.addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('[data-vrpak]');if(!c)return;const o=off().filter(k=>k!==c.dataset.vrpak);if(!c.checked)o.push(c.dataset.vrpak);S.set('pakOff',o);applyPak()});
-  SHOW_HOOKS.push(id=>{if(id==='settings')render();const o=off();if((id==='kesif'&&o.includes('kesif'))||(id==='kukla'&&o.includes('kukla'))||(id==='kahraman'&&o.includes('kahraman'))||(id==='tema'&&o.includes('tema')))setTimeout(()=>show('hub'),0)});
+  SHOW_HOOKS.push(id=>{if(id==='settings')render();const o=off();if((id==='kesif'&&o.includes('kesif'))||(id==='kukla'&&o.includes('kukla'))||(id==='kahraman'&&o.includes('kahraman'))||(id==='tema'&&o.includes('tema'))||(id==='at7'&&o.includes('at7')))setTimeout(()=>show('hub'),0)});
   window.BDS_VERI={check,summary,render,applyPak,exportProf,memoryBox,pickFile};
 })();

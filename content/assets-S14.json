@@ -191,6 +191,84 @@
    ]
   },
   {
+   "path": "assets/studio/S14/stickers/stk_food_fruit_bowl.svg",
+   "type": "sticker",
+   "theme": "bakery_world",
+   "word_en": "fruit bowl",
+   "word_tr": "meyve kasesi",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/stickers/stk_time_morning_sun.svg",
+   "type": "sticker",
+   "theme": "clocks_time",
+   "word_en": "morning sunrise",
+   "word_tr": "sabah güneşi",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/stickers/stk_time_noon_lunch.svg",
+   "type": "sticker",
+   "theme": "clocks_time",
+   "word_en": "sunny noon",
+   "word_tr": "öğlen vakti",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/stickers/stk_time_afternoon_cloud.svg",
+   "type": "sticker",
+   "theme": "clocks_time",
+   "word_en": "afternoon breeze",
+   "word_tr": "ikindi bulutu",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/stickers/stk_time_bedtime_moon.svg",
+   "type": "sticker",
+   "theme": "clocks_time",
+   "word_en": "bedtime moon",
+   "word_tr": "uyku ayı",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/stickers/stk_time_hourglass.svg",
+   "type": "sticker",
+   "theme": "clocks_time",
+   "word_en": "golden hourglass",
+   "word_tr": "kum saati",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
    "path": "assets/studio/S14/stickers/stk_bake_rolling_pin.svg",
    "type": "sticker",
    "theme": "clocks_time",
@@ -243,6 +321,19 @@
    ]
   },
   {
+   "path": "assets/studio/S14/coloring/bakery_world/medium/col_bakery_world_stone_oven_medium.svg",
+   "type": "coloring",
+   "theme": "bakery_world",
+   "word_en": "warm stone oven",
+   "word_tr": "sıcak taş fırın",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
    "path": "assets/studio/S14/coloring/bakery_world/easy/col_bakery_world_birthday_cake_easy.svg",
    "type": "coloring",
    "theme": "bakery_world",
@@ -250,6 +341,19 @@
    "word_tr": "doğum günü pastası",
    "age_band": [
     "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/coloring/bakery_world/medium/col_bakery_world_birthday_cake_medium.svg",
+   "type": "coloring",
+   "theme": "bakery_world",
+   "word_en": "birthday cake",
+   "word_tr": "doğum günü pastası",
+   "age_band": [
+    "5"
    ],
    "meb_skill": [
     "sosyal"
@@ -269,6 +373,19 @@
    ]
   },
   {
+   "path": "assets/studio/S14/coloring/bakery_world/medium/col_bakery_world_croissant_basket_medium.svg",
+   "type": "coloring",
+   "theme": "bakery_world",
+   "word_en": "croissant basket",
+   "word_tr": "kruvasan sepeti",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
    "path": "assets/studio/S14/coloring/bakery_world/easy/col_bakery_world_world_pizza_easy.svg",
    "type": "coloring",
    "theme": "bakery_world",
@@ -276,6 +393,19 @@
    "word_tr": "dünya pizzası",
    "age_band": [
     "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/coloring/bakery_world/medium/col_bakery_world_world_pizza_medium.svg",
+   "type": "coloring",
+   "theme": "bakery_world",
+   "word_en": "world pizza",
+   "word_tr": "dünya pizzası",
+   "age_band": [
+    "5"
    ],
    "meb_skill": [
     "sosyal"
@@ -295,6 +425,19 @@
    ]
   },
   {
+   "path": "assets/studio/S14/coloring/bakery_world/medium/col_bakery_world_pancake_tower_medium.svg",
+   "type": "coloring",
+   "theme": "bakery_world",
+   "word_en": "pancake tower",
+   "word_tr": "pankek kulesi",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
    "path": "assets/studio/S14/coloring/clocks_time/easy/col_clocks_time_cuckoo_clock_easy.svg",
    "type": "coloring",
    "theme": "clocks_time",
@@ -302,6 +445,19 @@
    "word_tr": "guguklu saat",
    "age_band": [
     "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/coloring/clocks_time/medium/col_clocks_time_cuckoo_clock_medium.svg",
+   "type": "coloring",
+   "theme": "clocks_time",
+   "word_en": "cuckoo clock",
+   "word_tr": "guguklu saat",
+   "age_band": [
+    "5"
    ],
    "meb_skill": [
     "matematik"
@@ -321,6 +477,19 @@
    ]
   },
   {
+   "path": "assets/studio/S14/coloring/clocks_time/medium/col_clocks_time_sunny_alarm_medium.svg",
+   "type": "coloring",
+   "theme": "clocks_time",
+   "word_en": "sunny alarm clock",
+   "word_tr": "güneşli çalar saat",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
    "path": "assets/studio/S14/coloring/clocks_time/easy/col_clocks_time_sand_hourglass_easy.svg",
    "type": "coloring",
    "theme": "clocks_time",
@@ -328,6 +497,19 @@
    "word_tr": "kum saati",
    "age_band": [
     "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/coloring/clocks_time/medium/col_clocks_time_sand_hourglass_medium.svg",
+   "type": "coloring",
+   "theme": "clocks_time",
+   "word_en": "sand hourglass",
+   "word_tr": "kum saati",
+   "age_band": [
+    "5"
    ],
    "meb_skill": [
     "matematik"
@@ -347,6 +529,19 @@
    ]
   },
   {
+   "path": "assets/studio/S14/coloring/clocks_time/medium/col_clocks_time_pocket_watch_medium.svg",
+   "type": "coloring",
+   "theme": "clocks_time",
+   "word_en": "pocket watch",
+   "word_tr": "cep saati",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
    "path": "assets/studio/S14/coloring/clocks_time/easy/col_clocks_time_moon_clock_easy.svg",
    "type": "coloring",
    "theme": "clocks_time",
@@ -354,6 +549,19 @@
    "word_tr": "uyku ayı saati",
    "age_band": [
     "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/coloring/clocks_time/medium/col_clocks_time_moon_clock_medium.svg",
+   "type": "coloring",
+   "theme": "clocks_time",
+   "word_en": "bedtime moon clock",
+   "word_tr": "uyku ayı saati",
+   "age_band": [
+    "5"
    ],
    "meb_skill": [
     "matematik"

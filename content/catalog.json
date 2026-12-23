@@ -16,7 +16,7 @@
   "müzik"
  ],
  "counts": {
-  "coloring": 578,
+  "coloring": 628,
   "step_drawing": 15,
   "tale": 46,
   "picture_book": 10,
@@ -29,7 +29,7 @@
   "discovery_room": 36,
   "mini_game": 10
  },
- "total": 832,
+ "total": 882,
  "activities": [
   {
    "id": "pic_cat",
@@ -11216,6 +11216,25 @@
    ]
   },
   {
+   "id": "spic_st13_submarine_yellow_submarine_medium",
+   "type": "coloring",
+   "title_tr": "sarı denizaltı",
+   "title_en": "yellow submarine",
+   "source": "studio-boyama.js (Studio S13, medium)",
+   "theme": "water",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "yellow submarine"
+   ]
+  },
+  {
    "id": "spic_st13_submarine_sea_turtle_easy",
    "type": "coloring",
    "title_tr": "deniz kaplumbağası",
@@ -11229,6 +11248,25 @@
    ],
    "age_band": [
     "3-4"
+   ],
+   "words_en": [
+    "sea turtle"
+   ]
+  },
+  {
+   "id": "spic_st13_submarine_sea_turtle_medium",
+   "type": "coloring",
+   "title_tr": "deniz kaplumbağası",
+   "title_en": "sea turtle",
+   "source": "studio-boyama.js (Studio S13, medium)",
+   "theme": "sea",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
    ],
    "words_en": [
     "sea turtle"
@@ -11254,6 +11292,25 @@
    ]
   },
   {
+   "id": "spic_st13_submarine_octopus_friend_medium",
+   "type": "coloring",
+   "title_tr": "dost ahtapot",
+   "title_en": "octopus friend",
+   "source": "studio-boyama.js (Studio S13, medium)",
+   "theme": "sea",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "octopus friend"
+   ]
+  },
+  {
    "id": "spic_st13_submarine_coral_castle_easy",
    "type": "coloring",
    "title_tr": "mercan şatosu",
@@ -11267,6 +11324,25 @@
    ],
    "age_band": [
     "3-4"
+   ],
+   "words_en": [
+    "coral castle"
+   ]
+  },
+  {
+   "id": "spic_st13_submarine_coral_castle_medium",
+   "type": "coloring",
+   "title_tr": "mercan şatosu",
+   "title_en": "coral castle",
+   "source": "studio-boyama.js (Studio S13, medium)",
+   "theme": "sea",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
    ],
    "words_en": [
     "coral castle"
@@ -11292,6 +11368,25 @@
    ]
   },
   {
+   "id": "spic_st13_submarine_treasure_chest_medium",
+   "type": "coloring",
+   "title_tr": "hazine sandığı",
+   "title_en": "treasure chest",
+   "source": "studio-boyama.js (Studio S13, medium)",
+   "theme": "toys",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "treasure chest"
+   ]
+  },
+  {
    "id": "spic_st13_balloon_sky_hot_air_balloon_easy",
    "type": "coloring",
    "title_tr": "sıcak hava balonu",
@@ -11305,6 +11400,25 @@
    ],
    "age_band": [
     "3-4"
+   ],
+   "words_en": [
+    "hot air balloon"
+   ]
+  },
+  {
+   "id": "spic_st13_balloon_sky_hot_air_balloon_medium",
+   "type": "coloring",
+   "title_tr": "sıcak hava balonu",
+   "title_en": "hot air balloon",
+   "source": "studio-boyama.js (Studio S13, medium)",
+   "theme": "air",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
    ],
    "words_en": [
     "hot air balloon"
@@ -11330,6 +11444,25 @@
    ]
   },
   {
+   "id": "spic_st13_balloon_sky_cloud_plane_medium",
+   "type": "coloring",
+   "title_tr": "bulut uçağı",
+   "title_en": "cloud plane",
+   "source": "studio-boyama.js (Studio S13, medium)",
+   "theme": "air",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "cloud plane"
+   ]
+  },
+  {
    "id": "spic_st13_balloon_sky_rainbow_blimp_easy",
    "type": "coloring",
    "title_tr": "gökkuşağı zeplini",
@@ -11343,6 +11476,25 @@
    ],
    "age_band": [
     "3-4"
+   ],
+   "words_en": [
+    "rainbow blimp"
+   ]
+  },
+  {
+   "id": "spic_st13_balloon_sky_rainbow_blimp_medium",
+   "type": "coloring",
+   "title_tr": "gökkuşağı zeplini",
+   "title_en": "rainbow blimp",
+   "source": "studio-boyama.js (Studio S13, medium)",
+   "theme": "air",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
    ],
    "words_en": [
     "rainbow blimp"
@@ -11368,6 +11520,25 @@
    ]
   },
   {
+   "id": "spic_st13_balloon_sky_paper_kite_medium",
+   "type": "coloring",
+   "title_tr": "renkli uçurtma",
+   "title_en": "paper kite",
+   "source": "studio-boyama.js (Studio S13, medium)",
+   "theme": "toys",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "paper kite"
+   ]
+  },
+  {
    "id": "spic_st13_balloon_sky_star_telescope_easy",
    "type": "coloring",
    "title_tr": "yıldız dürbünü",
@@ -11384,6 +11555,785 @@
    ],
    "words_en": [
     "star telescope"
+   ]
+  },
+  {
+   "id": "spic_st13_balloon_sky_star_telescope_medium",
+   "type": "coloring",
+   "title_tr": "yıldız dürbünü",
+   "title_en": "star telescope",
+   "source": "studio-boyama.js (Studio S13, medium)",
+   "theme": "sky",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "star telescope"
+   ]
+  },
+  {
+   "id": "spic_st14_bakery_world_stone_oven_easy",
+   "type": "coloring",
+   "title_tr": "sıcak taş fırın",
+   "title_en": "warm stone oven",
+   "source": "studio-boyama.js (Studio S14, easy)",
+   "theme": "kitchen",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "warm stone oven"
+   ]
+  },
+  {
+   "id": "spic_st14_bakery_world_stone_oven_medium",
+   "type": "coloring",
+   "title_tr": "sıcak taş fırın",
+   "title_en": "warm stone oven",
+   "source": "studio-boyama.js (Studio S14, medium)",
+   "theme": "kitchen",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "warm stone oven"
+   ]
+  },
+  {
+   "id": "spic_st14_bakery_world_birthday_cake_easy",
+   "type": "coloring",
+   "title_tr": "doğum günü pastası",
+   "title_en": "birthday cake",
+   "source": "studio-boyama.js (Studio S14, easy)",
+   "theme": "party",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "birthday cake"
+   ]
+  },
+  {
+   "id": "spic_st14_bakery_world_birthday_cake_medium",
+   "type": "coloring",
+   "title_tr": "doğum günü pastası",
+   "title_en": "birthday cake",
+   "source": "studio-boyama.js (Studio S14, medium)",
+   "theme": "party",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "birthday cake"
+   ]
+  },
+  {
+   "id": "spic_st14_bakery_world_croissant_basket_easy",
+   "type": "coloring",
+   "title_tr": "kruvasan sepeti",
+   "title_en": "croissant basket",
+   "source": "studio-boyama.js (Studio S14, easy)",
+   "theme": "kitchen",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "croissant basket"
+   ]
+  },
+  {
+   "id": "spic_st14_bakery_world_croissant_basket_medium",
+   "type": "coloring",
+   "title_tr": "kruvasan sepeti",
+   "title_en": "croissant basket",
+   "source": "studio-boyama.js (Studio S14, medium)",
+   "theme": "kitchen",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "croissant basket"
+   ]
+  },
+  {
+   "id": "spic_st14_bakery_world_world_pizza_easy",
+   "type": "coloring",
+   "title_tr": "dünya pizzası",
+   "title_en": "world pizza",
+   "source": "studio-boyama.js (Studio S14, easy)",
+   "theme": "kitchen",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "world pizza"
+   ]
+  },
+  {
+   "id": "spic_st14_bakery_world_world_pizza_medium",
+   "type": "coloring",
+   "title_tr": "dünya pizzası",
+   "title_en": "world pizza",
+   "source": "studio-boyama.js (Studio S14, medium)",
+   "theme": "kitchen",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "world pizza"
+   ]
+  },
+  {
+   "id": "spic_st14_bakery_world_pancake_tower_easy",
+   "type": "coloring",
+   "title_tr": "pankek kulesi",
+   "title_en": "pancake tower",
+   "source": "studio-boyama.js (Studio S14, easy)",
+   "theme": "kitchen",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "pancake tower"
+   ]
+  },
+  {
+   "id": "spic_st14_bakery_world_pancake_tower_medium",
+   "type": "coloring",
+   "title_tr": "pankek kulesi",
+   "title_en": "pancake tower",
+   "source": "studio-boyama.js (Studio S14, medium)",
+   "theme": "kitchen",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "pancake tower"
+   ]
+  },
+  {
+   "id": "spic_st14_clocks_time_cuckoo_clock_easy",
+   "type": "coloring",
+   "title_tr": "guguklu saat",
+   "title_en": "cuckoo clock",
+   "source": "studio-boyama.js (Studio S14, easy)",
+   "theme": "rooms",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "cuckoo clock"
+   ]
+  },
+  {
+   "id": "spic_st14_clocks_time_cuckoo_clock_medium",
+   "type": "coloring",
+   "title_tr": "guguklu saat",
+   "title_en": "cuckoo clock",
+   "source": "studio-boyama.js (Studio S14, medium)",
+   "theme": "rooms",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "cuckoo clock"
+   ]
+  },
+  {
+   "id": "spic_st14_clocks_time_sunny_alarm_easy",
+   "type": "coloring",
+   "title_tr": "güneşli çalar saat",
+   "title_en": "sunny alarm clock",
+   "source": "studio-boyama.js (Studio S14, easy)",
+   "theme": "rooms",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "sunny alarm clock"
+   ]
+  },
+  {
+   "id": "spic_st14_clocks_time_sunny_alarm_medium",
+   "type": "coloring",
+   "title_tr": "güneşli çalar saat",
+   "title_en": "sunny alarm clock",
+   "source": "studio-boyama.js (Studio S14, medium)",
+   "theme": "rooms",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "sunny alarm clock"
+   ]
+  },
+  {
+   "id": "spic_st14_clocks_time_sand_hourglass_easy",
+   "type": "coloring",
+   "title_tr": "kum saati",
+   "title_en": "sand hourglass",
+   "source": "studio-boyama.js (Studio S14, easy)",
+   "theme": "rooms",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "sand hourglass"
+   ]
+  },
+  {
+   "id": "spic_st14_clocks_time_sand_hourglass_medium",
+   "type": "coloring",
+   "title_tr": "kum saati",
+   "title_en": "sand hourglass",
+   "source": "studio-boyama.js (Studio S14, medium)",
+   "theme": "rooms",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "sand hourglass"
+   ]
+  },
+  {
+   "id": "spic_st14_clocks_time_pocket_watch_easy",
+   "type": "coloring",
+   "title_tr": "cep saati",
+   "title_en": "pocket watch",
+   "source": "studio-boyama.js (Studio S14, easy)",
+   "theme": "rooms",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "pocket watch"
+   ]
+  },
+  {
+   "id": "spic_st14_clocks_time_pocket_watch_medium",
+   "type": "coloring",
+   "title_tr": "cep saati",
+   "title_en": "pocket watch",
+   "source": "studio-boyama.js (Studio S14, medium)",
+   "theme": "rooms",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "pocket watch"
+   ]
+  },
+  {
+   "id": "spic_st14_clocks_time_moon_clock_easy",
+   "type": "coloring",
+   "title_tr": "uyku ayı saati",
+   "title_en": "bedtime moon clock",
+   "source": "studio-boyama.js (Studio S14, easy)",
+   "theme": "rooms",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "bedtime moon clock"
+   ]
+  },
+  {
+   "id": "spic_st14_clocks_time_moon_clock_medium",
+   "type": "coloring",
+   "title_tr": "uyku ayı saati",
+   "title_en": "bedtime moon clock",
+   "source": "studio-boyama.js (Studio S14, medium)",
+   "theme": "rooms",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "bedtime moon clock"
+   ]
+  },
+  {
+   "id": "spic_st15_vet_clinic_easy",
+   "type": "coloring",
+   "title_tr": "veteriner kliniği",
+   "title_en": "vet clinic",
+   "source": "studio-boyama.js (Studio S15, easy)",
+   "theme": "pets",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "vet clinic"
+   ]
+  },
+  {
+   "id": "spic_st15_vet_clinic_medium",
+   "type": "coloring",
+   "title_tr": "veteriner kliniği",
+   "title_en": "vet clinic",
+   "source": "studio-boyama.js (Studio S15, medium)",
+   "theme": "pets",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "vet clinic"
+   ]
+  },
+  {
+   "id": "spic_st15_kitten_care_easy",
+   "type": "coloring",
+   "title_tr": "yavru kedi bakımı",
+   "title_en": "kitten care",
+   "source": "studio-boyama.js (Studio S15, easy)",
+   "theme": "pets",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "kitten care"
+   ]
+  },
+  {
+   "id": "spic_st15_kitten_care_medium",
+   "type": "coloring",
+   "title_tr": "yavru kedi bakımı",
+   "title_en": "kitten care",
+   "source": "studio-boyama.js (Studio S15, medium)",
+   "theme": "pets",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "kitten care"
+   ]
+  },
+  {
+   "id": "spic_st15_puppy_house_easy",
+   "type": "coloring",
+   "title_tr": "köpek kulübesi",
+   "title_en": "puppy house",
+   "source": "studio-boyama.js (Studio S15, easy)",
+   "theme": "pets",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "puppy house"
+   ]
+  },
+  {
+   "id": "spic_st15_puppy_house_medium",
+   "type": "coloring",
+   "title_tr": "köpek kulübesi",
+   "title_en": "puppy house",
+   "source": "studio-boyama.js (Studio S15, medium)",
+   "theme": "pets",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "puppy house"
+   ]
+  },
+  {
+   "id": "spic_st15_bunny_basket_easy",
+   "type": "coloring",
+   "title_tr": "tavşan sepeti",
+   "title_en": "bunny basket",
+   "source": "studio-boyama.js (Studio S15, easy)",
+   "theme": "pets",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "bunny basket"
+   ]
+  },
+  {
+   "id": "spic_st15_bunny_basket_medium",
+   "type": "coloring",
+   "title_tr": "tavşan sepeti",
+   "title_en": "bunny basket",
+   "source": "studio-boyama.js (Studio S15, medium)",
+   "theme": "pets",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "bunny basket"
+   ]
+  },
+  {
+   "id": "spic_st15_turtle_doctor_easy",
+   "type": "coloring",
+   "title_tr": "kaplumbağa doktoru",
+   "title_en": "turtle doctor",
+   "source": "studio-boyama.js (Studio S15, easy)",
+   "theme": "pets",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "turtle doctor"
+   ]
+  },
+  {
+   "id": "spic_st15_turtle_doctor_medium",
+   "type": "coloring",
+   "title_tr": "kaplumbağa doktoru",
+   "title_en": "turtle doctor",
+   "source": "studio-boyama.js (Studio S15, medium)",
+   "theme": "pets",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "turtle doctor"
+   ]
+  },
+  {
+   "id": "spic_st15_spring_meadow_easy",
+   "type": "coloring",
+   "title_tr": "ilkbahar çayırı",
+   "title_en": "spring meadow",
+   "source": "studio-boyama.js (Studio S15, easy)",
+   "theme": "weather",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "spring meadow"
+   ]
+  },
+  {
+   "id": "spic_st15_spring_meadow_medium",
+   "type": "coloring",
+   "title_tr": "ilkbahar çayırı",
+   "title_en": "spring meadow",
+   "source": "studio-boyama.js (Studio S15, medium)",
+   "theme": "weather",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "spring meadow"
+   ]
+  },
+  {
+   "id": "spic_st15_summer_sun_easy",
+   "type": "coloring",
+   "title_tr": "yaz güneşi ve şemsiye",
+   "title_en": "summer sun",
+   "source": "studio-boyama.js (Studio S15, easy)",
+   "theme": "weather",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "summer sun"
+   ]
+  },
+  {
+   "id": "spic_st15_summer_sun_medium",
+   "type": "coloring",
+   "title_tr": "yaz güneşi ve şemsiye",
+   "title_en": "summer sun",
+   "source": "studio-boyama.js (Studio S15, medium)",
+   "theme": "weather",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "summer sun"
+   ]
+  },
+  {
+   "id": "spic_st15_autumn_tree_easy",
+   "type": "coloring",
+   "title_tr": "sonbahar ağacı",
+   "title_en": "autumn tree",
+   "source": "studio-boyama.js (Studio S15, easy)",
+   "theme": "weather",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "autumn tree"
+   ]
+  },
+  {
+   "id": "spic_st15_autumn_tree_medium",
+   "type": "coloring",
+   "title_tr": "sonbahar ağacı",
+   "title_en": "autumn tree",
+   "source": "studio-boyama.js (Studio S15, medium)",
+   "theme": "weather",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "autumn tree"
+   ]
+  },
+  {
+   "id": "spic_st15_winter_snowman_easy",
+   "type": "coloring",
+   "title_tr": "kış kardan dost",
+   "title_en": "winter snowman",
+   "source": "studio-boyama.js (Studio S15, easy)",
+   "theme": "weather",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "winter snowman"
+   ]
+  },
+  {
+   "id": "spic_st15_winter_snowman_medium",
+   "type": "coloring",
+   "title_tr": "kış kardan dost",
+   "title_en": "winter snowman",
+   "source": "studio-boyama.js (Studio S15, medium)",
+   "theme": "weather",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "winter snowman"
+   ]
+  },
+  {
+   "id": "spic_st15_seasons_wheel_easy",
+   "type": "coloring",
+   "title_tr": "dört mevsim çarkı",
+   "title_en": "four seasons wheel",
+   "source": "studio-boyama.js (Studio S15, easy)",
+   "theme": "weather",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "four seasons wheel"
+   ]
+  },
+  {
+   "id": "spic_st15_seasons_wheel_medium",
+   "type": "coloring",
+   "title_tr": "dört mevsim çarkı",
+   "title_en": "four seasons wheel",
+   "source": "studio-boyama.js (Studio S15, medium)",
+   "theme": "weather",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "four seasons wheel"
    ]
   },
   {

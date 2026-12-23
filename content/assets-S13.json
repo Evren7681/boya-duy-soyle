@@ -347,6 +347,19 @@
    ]
   },
   {
+   "path": "assets/studio/S13/coloring/submarine/medium/col_submarine_yellow_submarine_medium.svg",
+   "type": "coloring",
+   "theme": "submarine",
+   "word_en": "yellow submarine",
+   "word_tr": "sarı denizaltı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
    "path": "assets/studio/S13/coloring/submarine/easy/col_submarine_sea_turtle_easy.svg",
    "type": "coloring",
    "theme": "submarine",
@@ -354,6 +367,19 @@
    "word_tr": "deniz kaplumbağası",
    "age_band": [
     "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/coloring/submarine/medium/col_submarine_sea_turtle_medium.svg",
+   "type": "coloring",
+   "theme": "submarine",
+   "word_en": "sea turtle",
+   "word_tr": "deniz kaplumbağası",
+   "age_band": [
+    "5"
    ],
    "meb_skill": [
     "fen"
@@ -373,6 +399,19 @@
    ]
   },
   {
+   "path": "assets/studio/S13/coloring/submarine/medium/col_submarine_octopus_friend_medium.svg",
+   "type": "coloring",
+   "theme": "submarine",
+   "word_en": "octopus friend",
+   "word_tr": "dost ahtapot",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
    "path": "assets/studio/S13/coloring/submarine/easy/col_submarine_coral_castle_easy.svg",
    "type": "coloring",
    "theme": "submarine",
@@ -380,6 +419,19 @@
    "word_tr": "mercan şatosu",
    "age_band": [
     "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/coloring/submarine/medium/col_submarine_coral_castle_medium.svg",
+   "type": "coloring",
+   "theme": "submarine",
+   "word_en": "coral castle",
+   "word_tr": "mercan şatosu",
+   "age_band": [
+    "5"
    ],
    "meb_skill": [
     "fen"
@@ -399,6 +451,19 @@
    ]
   },
   {
+   "path": "assets/studio/S13/coloring/submarine/medium/col_submarine_treasure_chest_medium.svg",
+   "type": "coloring",
+   "theme": "submarine",
+   "word_en": "treasure chest",
+   "word_tr": "hazine sandığı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
    "path": "assets/studio/S13/coloring/balloon_sky/easy/col_balloon_sky_hot_air_balloon_easy.svg",
    "type": "coloring",
    "theme": "balloon_sky",
@@ -406,6 +471,19 @@
    "word_tr": "sıcak hava balonu",
    "age_band": [
     "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/coloring/balloon_sky/medium/col_balloon_sky_hot_air_balloon_medium.svg",
+   "type": "coloring",
+   "theme": "balloon_sky",
+   "word_en": "hot air balloon",
+   "word_tr": "sıcak hava balonu",
+   "age_band": [
+    "5"
    ],
    "meb_skill": [
     "sanat"
@@ -425,6 +503,19 @@
    ]
   },
   {
+   "path": "assets/studio/S13/coloring/balloon_sky/medium/col_balloon_sky_cloud_plane_medium.svg",
+   "type": "coloring",
+   "theme": "balloon_sky",
+   "word_en": "cloud plane",
+   "word_tr": "bulut uçağı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
    "path": "assets/studio/S13/coloring/balloon_sky/easy/col_balloon_sky_rainbow_blimp_easy.svg",
    "type": "coloring",
    "theme": "balloon_sky",
@@ -432,6 +523,19 @@
    "word_tr": "gökkuşağı zeplini",
    "age_band": [
     "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/coloring/balloon_sky/medium/col_balloon_sky_rainbow_blimp_medium.svg",
+   "type": "coloring",
+   "theme": "balloon_sky",
+   "word_en": "rainbow blimp",
+   "word_tr": "gökkuşağı zeplini",
+   "age_band": [
+    "5"
    ],
    "meb_skill": [
     "sanat"
@@ -451,6 +555,19 @@
    ]
   },
   {
+   "path": "assets/studio/S13/coloring/balloon_sky/medium/col_balloon_sky_paper_kite_medium.svg",
+   "type": "coloring",
+   "theme": "balloon_sky",
+   "word_en": "paper kite",
+   "word_tr": "renkli uçurtma",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
    "path": "assets/studio/S13/coloring/balloon_sky/easy/col_balloon_sky_star_telescope_easy.svg",
    "type": "coloring",
    "theme": "balloon_sky",
@@ -458,6 +575,19 @@
    "word_tr": "yıldız dürbünü",
    "age_band": [
     "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/coloring/balloon_sky/medium/col_balloon_sky_star_telescope_medium.svg",
+   "type": "coloring",
+   "theme": "balloon_sky",
+   "word_en": "star telescope",
+   "word_tr": "yıldız dürbünü",
+   "age_band": [
+    "5"
    ],
    "meb_skill": [
     "sanat"

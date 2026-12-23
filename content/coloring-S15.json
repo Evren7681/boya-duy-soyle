@@ -2,5 +2,306 @@
  "version": 1,
  "source": "5a4eec6f-BDS_assets_S15.zip",
  "sprint": "S15",
- "pages": []
+ "pages": [
+  {
+   "id": "vet_clinic_easy",
+   "path": "assets/studio/S15/coloring/vet_animals/easy/vet_clinic_easy.svg",
+   "theme": "vet_animals",
+   "difficulty": "easy",
+   "word_en": "vet clinic",
+   "word_tr": "veteriner kliniği",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "vet_clinic_medium",
+   "path": "assets/studio/S15/coloring/vet_animals/medium/vet_clinic_medium.svg",
+   "theme": "vet_animals",
+   "difficulty": "medium",
+   "word_en": "vet clinic",
+   "word_tr": "veteriner kliniği",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "kitten_care_easy",
+   "path": "assets/studio/S15/coloring/vet_animals/easy/kitten_care_easy.svg",
+   "theme": "vet_animals",
+   "difficulty": "easy",
+   "word_en": "kitten care",
+   "word_tr": "yavru kedi bakımı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "kitten_care_medium",
+   "path": "assets/studio/S15/coloring/vet_animals/medium/kitten_care_medium.svg",
+   "theme": "vet_animals",
+   "difficulty": "medium",
+   "word_en": "kitten care",
+   "word_tr": "yavru kedi bakımı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "puppy_house_easy",
+   "path": "assets/studio/S15/coloring/vet_animals/easy/puppy_house_easy.svg",
+   "theme": "vet_animals",
+   "difficulty": "easy",
+   "word_en": "puppy house",
+   "word_tr": "köpek kulübesi",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "puppy_house_medium",
+   "path": "assets/studio/S15/coloring/vet_animals/medium/puppy_house_medium.svg",
+   "theme": "vet_animals",
+   "difficulty": "medium",
+   "word_en": "puppy house",
+   "word_tr": "köpek kulübesi",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "bunny_basket_easy",
+   "path": "assets/studio/S15/coloring/vet_animals/easy/bunny_basket_easy.svg",
+   "theme": "vet_animals",
+   "difficulty": "easy",
+   "word_en": "bunny basket",
+   "word_tr": "tavşan sepeti",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "bunny_basket_medium",
+   "path": "assets/studio/S15/coloring/vet_animals/medium/bunny_basket_medium.svg",
+   "theme": "vet_animals",
+   "difficulty": "medium",
+   "word_en": "bunny basket",
+   "word_tr": "tavşan sepeti",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "turtle_doctor_easy",
+   "path": "assets/studio/S15/coloring/vet_animals/easy/turtle_doctor_easy.svg",
+   "theme": "vet_animals",
+   "difficulty": "easy",
+   "word_en": "turtle doctor",
+   "word_tr": "kaplumbağa doktoru",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "turtle_doctor_medium",
+   "path": "assets/studio/S15/coloring/vet_animals/medium/turtle_doctor_medium.svg",
+   "theme": "vet_animals",
+   "difficulty": "medium",
+   "word_en": "turtle doctor",
+   "word_tr": "kaplumbağa doktoru",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "spring_meadow_easy",
+   "path": "assets/studio/S15/coloring/seasons_calendar/easy/spring_meadow_easy.svg",
+   "theme": "seasons_calendar",
+   "difficulty": "easy",
+   "word_en": "spring meadow",
+   "word_tr": "ilkbahar çayırı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "spring_meadow_medium",
+   "path": "assets/studio/S15/coloring/seasons_calendar/medium/spring_meadow_medium.svg",
+   "theme": "seasons_calendar",
+   "difficulty": "medium",
+   "word_en": "spring meadow",
+   "word_tr": "ilkbahar çayırı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "summer_sun_easy",
+   "path": "assets/studio/S15/coloring/seasons_calendar/easy/summer_sun_easy.svg",
+   "theme": "seasons_calendar",
+   "difficulty": "easy",
+   "word_en": "summer sun",
+   "word_tr": "yaz güneşi ve şemsiye",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "summer_sun_medium",
+   "path": "assets/studio/S15/coloring/seasons_calendar/medium/summer_sun_medium.svg",
+   "theme": "seasons_calendar",
+   "difficulty": "medium",
+   "word_en": "summer sun",
+   "word_tr": "yaz güneşi ve şemsiye",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "autumn_tree_easy",
+   "path": "assets/studio/S15/coloring/seasons_calendar/easy/autumn_tree_easy.svg",
+   "theme": "seasons_calendar",
+   "difficulty": "easy",
+   "word_en": "autumn tree",
+   "word_tr": "sonbahar ağacı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "autumn_tree_medium",
+   "path": "assets/studio/S15/coloring/seasons_calendar/medium/autumn_tree_medium.svg",
+   "theme": "seasons_calendar",
+   "difficulty": "medium",
+   "word_en": "autumn tree",
+   "word_tr": "sonbahar ağacı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "winter_snowman_easy",
+   "path": "assets/studio/S15/coloring/seasons_calendar/easy/winter_snowman_easy.svg",
+   "theme": "seasons_calendar",
+   "difficulty": "easy",
+   "word_en": "winter snowman",
+   "word_tr": "kış kardan dost",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "winter_snowman_medium",
+   "path": "assets/studio/S15/coloring/seasons_calendar/medium/winter_snowman_medium.svg",
+   "theme": "seasons_calendar",
+   "difficulty": "medium",
+   "word_en": "winter snowman",
+   "word_tr": "kış kardan dost",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "seasons_wheel_easy",
+   "path": "assets/studio/S15/coloring/seasons_calendar/easy/seasons_wheel_easy.svg",
+   "theme": "seasons_calendar",
+   "difficulty": "easy",
+   "word_en": "four seasons wheel",
+   "word_tr": "dört mevsim çarkı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "seasons_wheel_medium",
+   "path": "assets/studio/S15/coloring/seasons_calendar/medium/seasons_wheel_medium.svg",
+   "theme": "seasons_calendar",
+   "difficulty": "medium",
+   "word_en": "four seasons wheel",
+   "word_tr": "dört mevsim çarkı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  }
+ ]
 }

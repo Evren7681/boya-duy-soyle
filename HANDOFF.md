@@ -7,12 +7,23 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-23.93` (Sprint 6: Keşif Merkezi, yeni giriş, Kukla Tiyatrosu, Verilerim; Studio S11–S13); 2026-12-23'te yayınlandı, 71 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.93` (126 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-23.94` (Sprint 7) — kullanıcı onayı bekleniyor |
+| **`main` üzerinde** | `.94` (127 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.94` Sprint 7: Kasaba Atölyeleri (Fırın, Veteriner, Mevsimler/Günüm, Bilgi Yarışması); Studio S14–S15 + yaş bandı eşlemesi**
+   - **S7-0 eşleme** (`tools/import-assets.mjs`, kullanıcı onayıyla): Studio yaş bandı zorluğa göre açıkça daraltılır (`3-5`+easy → 3-4, `5-7`+medium → 5, `5-7`+hard → 6-7);
+     zorluk klasörü olmayan boyama yolu dosyadaki zorluğa göre `coloring/<tema>/<zorluk>/` altına yerleşir; meb_skill `zaman` → matematik, `saglik` → hareket ve sağlık. Hepsi raporda listelenir.
+     S13–S15 yeniden alındı: 0 kurala uymayan. Boyama sayfası 300 (easy 130, medium 130, hard 40). Yeni tema eşlemeleri: bakery_world→kitchen, clocks_time→rooms, vet_animals→pets, seasons_calendar→weather.
+   - **Kasaba Atölyeleri** (`atolye7.js`, ekran `#at7`, kasabada `#hubAt7`; görseller `npm run atolye7` → `atolye7-svg.js`, gecikmeli 128 KB):
+     Fırın (first/then/last + Umi'nin İngilizce siparişi kadar tepsi, "Siparişi sen ver" aile siparişi = öneri A), Veteriner (4 bakım aracı → hayvan mutlu; 4 hayvan → rozet),
+     Mevsimler (3–4 yaş 2 seçenek, 5–7 yaş 4; iki yanlışta ipucu) + Günüm (sabah→öğle→ikindi→uyku sıralama), Bilgi Yarışması (Babi sunucu, Umi aynı takımda; puan / geri sayım yok; 3–4 yaş 2, 5–7 yaş 3 seçenek).
+   - **Mevsim penceresi (öneri B):** ana ekran kartı gerçek takvime göre mevsimi ve 3 kelimesini gösterir (`BDS_AT7.season`).
+   - **Hazinem:** atölye rozetleri + 300 boyama kurdelesi + 50 kelime iki dil mührü (ilerleme çubuğu, baskı yok). 700/750 armaları kullanılmadı (çocuğa anlamlı bir ölçüye karşılık gelmiyor).
+   - **Kostümler:** 8 yeni Studio pozu (fırıncı, saat ustası, veteriner, mevsim kâşifi, yarışma sunucusu) Kahramanım ve Kukla Tiyatrosu'nda (29 kostüm).
+   - İçerik paketi `at7` (Verilerim'den kapatılabilir). Test `tests/atolye7.cjs`; gezinti `at7` ekranını da kapsar.
 1. **`.93` Sprint 6: Keşif Merkezi, yeni giriş, Kukla Tiyatrosu, Verilerim; Studio ZIP S11–S13**
    - Içe aktarma: `tools/import-assets.mjs` artık meb_skill eşanlamlarını açıkça eşler ve raporlar (muzik→müzik, turkce/dil→türkçe, doga/bilim→fen, hareket→hareket ve sağlık, genel→beceri yok).
      S11 yeniden alındı (4 ikon artık var), S12 60 dosya (24 boyama), S13 40 dosya (10 boyama) alındı; **S13'ün 10 orta boyama sayfası alınmadı** (`age_band "5-7"` tanımsız; geçerli: 3-4, 5, 6-7). Toplam boyama 250.

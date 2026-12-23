@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<rect x="0" y="0" width="1024" height="1024" fill="#FFFFFF"/>
+  <path id="r01" d="M 332 405 A 180 180 0 1 0 692 405 A 180 180 0 1 0 332 405 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r02" d="M 420 395 A 32 32 0 1 0 484 395 A 32 32 0 1 0 420 395 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r03" d="M 540 395 A 32 32 0 1 0 604 395 A 32 32 0 1 0 540 395 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r04" d="M 285 565 H 297 Q 337 565 337 605 V 705 Q 337 745 297 745 H 285 Q 245 745 245 705 V 605 Q 245 565 285 565 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r05" d="M 430 585 H 442 Q 482 585 482 625 V 745 Q 482 785 442 785 H 430 Q 390 785 390 745 V 625 Q 390 585 430 585 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r06" d="M 582 585 H 594 Q 634 585 634 625 V 745 Q 634 785 594 785 H 582 Q 542 785 542 745 V 625 Q 542 585 582 585 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r07" d="M 728 565 H 740 Q 780 565 780 605 V 705 Q 780 745 740 745 H 728 Q 688 745 688 705 V 605 Q 688 565 728 565 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r08" d="M 183 290 A 42 42 0 1 0 267 290 A 42 42 0 1 0 183 290 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r09" d="M 737 290 A 48 48 0 1 0 833 290 A 48 48 0 1 0 737 290 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r10" d="M 712 210 A 28 28 0 1 0 768 210 A 28 28 0 1 0 712 210 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r11" d="M 512 223 L 523 250 L 552 252 L 530 271 L 537 299 L 512 284 L 487 299 L 494 271 L 472 252 L 501 250 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 472 462 Q 512 496 552 462" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

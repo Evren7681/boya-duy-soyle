@@ -9,7 +9,7 @@ const {chromium}=require('playwright');const {execFileSync}=require('child_proce
     const p=await open({b,U,errs,age,noHide:true,vp});let svgIndi=false;p.on('request',r=>{if(r.url().includes('studio-boyama-svg.js'))svgIndi=true});
     const r=await P(p,([d,o])=>({toplam:SPICS.length,oyunda:PICS.some(x=>x.studio),gorunen:CPICS().filter(ageOK).filter(x=>x.studio).map(x=>x.dif),
       ornek:ageOK(byId(o)),s6:CPICS().filter(x=>x.studio==='S6'&&ageOK(x)).map(x=>x.dif)}),[dif,ornek]);
-    if(r.toplam!==260)fail(age+'y: Studio sayfa sayısı '+r.toplam);if(r.oyunda)fail(age+'y: Studio sayfası oyun havuzunda (PICS)');
+    if(r.toplam!==300)fail(age+'y: Studio sayfa sayısı '+r.toplam);if(r.oyunda)fail(age+'y: Studio sayfası oyun havuzunda (PICS)');
     const yanlis=r.gorunen.filter(x=>x!==dif&&!(dif==='hard'&&x==='medium'));if(yanlis.length)fail(age+'y: yanlış zorluk görünüyor: '+[...new Set(yanlis)]);
     if(!r.ornek)fail(age+'y: '+ornek+' görünmüyor');if(age===6&&!r.s6.includes('medium'))fail('6y: zoru olmayan S6 konusu orta sürümüyle görünmeli');
     if(svgIndi)fail(age+'y: çizim dosyası açılışta indi (gecikmeli olmalı)');

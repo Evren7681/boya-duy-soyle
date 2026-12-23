@@ -15,7 +15,11 @@ if(!GIRDI){console.error('kullanım: node tools/import-assets.mjs <zip|klasör> 
 const TYPES=['coloring','character','scene','icon','sticker','brand','style'];const DIFF=['easy','medium','hard'];const BANDS=['3-4','5','6-7'];
 const SK=['türkçe','matematik','fen','sosyal','hareket ve sağlık','sanat','müzik'];
 // Studio'nun ASCII / eşanlamlı etiketleri için açık eşleme (rapora yazılır; sessiz kabul yok). "genel" = beceri alanı olmayan sahne / ikon / marka.
-const SK_ALIAS={muzik:'müzik',turkce:'türkçe',dil:'türkçe',doga:'fen',bilim:'fen',hareket:'hareket ve sağlık',genel:null};const eslenen={};
+const SK_ALIAS={muzik:'müzik',turkce:'türkçe',dil:'türkçe',doga:'fen',bilim:'fen',hareket:'hareket ve sağlık',saglik:'hareket ve sağlık',zaman:'matematik',genel:null};const eslenen={};
+// Sprint 7: Studio'nun geniş yaş bandı, zorluğa göre açıkça daraltılır (raporda listelenir); başka değerler reddedilir.
+const AB_ALIAS={'3-5':{easy:'3-4'},'5-7':{medium:'5',hard:'6-7'}};const yasEsl={};
+// Sprint 7: zorluk klasörü olmayan boyama yolu (coloring/<tema>/<dosya>.svg) dosyadaki zorluğa göre coloring/<tema>/<zorluk>/ altına yerleşir (raporda listelenir).
+const tasinan=[];const hedefYol={};
 const IZINLI_UZANTI=new Set(['.svg','.json','.css','.png','.webp','.md','.txt']);
 // --- girdi: ZIP ise geçici klasöre aç (unzip), değilse klasörü kullan ---
 let kaynak=path.resolve(GIRDI),tmp=null;
@@ -45,22 +49,23 @@ for(const k of kayitlar){const p=String(k.path||'').replace(/^\.?\//,'');const e
   if(!p)e.push('path yok');if(p.includes('..'))e.push('path klasör dışına çıkıyor');if(gorulen.has(p))e.push('aynı path iki kez');gorulen.add(p);
   if(!TYPES.includes(k.type))e.push(`type "${k.type}" bilinmiyor (${TYPES.join(', ')})`);
   if(k.type==='coloring'){if(!DIFF.includes(k.difficulty))e.push(`difficulty "${k.difficulty}" (easy/medium/hard)`);if(!k.theme)e.push('theme yok');
-    if(!k.word_en||!k.word_tr)e.push('word_en / word_tr yok');if(!p.startsWith(`coloring/${k.theme}/${k.difficulty}/`))e.push(`yol coloring/${k.theme}/${k.difficulty}/ altında değil`)}
-  const ab=[].concat(k.age_band||[]);if(k.type==='coloring'&&(!ab.length||ab.some(a=>!BANDS.includes(a))))e.push(`age_band "${ab}" (3-4, 5, 6-7)`);
+    if(!k.word_en||!k.word_tr)e.push('word_en / word_tr yok');if(!p.startsWith(`coloring/${k.theme}/${k.difficulty}/`)){const m=p.match(/^coloring\/([^/]+)\/([^/]+\.svg)$/i);if(m&&m[1]===k.theme&&DIFF.includes(k.difficulty)){hedefYol[p]=`coloring/${k.theme}/${k.difficulty}/${m[2]}`}else e.push(`yol coloring/${k.theme}/${k.difficulty}/ altında değil`)}}
+  const ab=[].concat(k.age_band||[]).map(a=>{const m=AB_ALIAS[a]&&AB_ALIAS[a][k.difficulty];if(m){const y=`${a} (${k.difficulty}) → ${m}`;yasEsl[y]=(yasEsl[y]||0)+1;return m}return a});if(k.type==='coloring'&&(!ab.length||ab.some(a=>!BANDS.includes(a))))e.push(`age_band "${ab}" (3-4, 5, 6-7)`);
   const ms0=[].concat(k.meb_skill||[]),ms=[];for(const x of ms0){if(SK.includes(x)){ms.push(x);continue}if(Object.prototype.hasOwnProperty.call(SK_ALIAS,x)){eslenen[x]=(eslenen[x]||0)+1;if(SK_ALIAS[x])ms.push(SK_ALIAS[x]);continue}e.push(`meb_skill "${x}" bilinmiyor`)}
   if(k.type==='coloring'&&!ms.length)e.push('boyama sayfasında beceri alanı yok (meb_skill)');
   const tam=path.join(kok,p);if(p&&!fs.existsSync(tam))e.push('dosya ZIP içinde yok');
   if(!e.length&&path.extname(p).toLowerCase()==='.svg'){const t=fs.readFileSync(tam,'utf8');e.push(...svgDenetle(t,k))}
   if(e.length){hatalar.push({path:p||'(boş)',sorun:e});continue}
-  ok.push(p);tumKatalog.push({path:`assets/studio/${SPR}/${p}`,type:k.type,theme:k.theme||'',word_en:k.word_en||'',word_tr:k.word_tr||'',age_band:ab,meb_skill:ms});if(k.type==='coloring')katalog.push({id:path.basename(p,'.svg'),path:`assets/studio/${SPR}/${p}`,theme:k.theme,difficulty:k.difficulty,word_en:k.word_en,word_tr:k.word_tr,
+  const q=hedefYol[p]||p;if(q!==p)tasinan.push(`${p} → ${q}`);
+  ok.push(p);tumKatalog.push({path:`assets/studio/${SPR}/${q}`,type:k.type,theme:k.theme||'',word_en:k.word_en||'',word_tr:k.word_tr||'',age_band:ab,meb_skill:ms});if(k.type==='coloring')katalog.push({id:path.basename(q,'.svg'),path:`assets/studio/${SPR}/${q}`,theme:k.theme,difficulty:k.difficulty,word_en:k.word_en,word_tr:k.word_tr,
     regions:Array.isArray(k.regions)?k.regions:+k.regions||null,age_band:ab,meb_skill:ms})}
 // manifest'te olmayan dosyalar
 for(const f of tumu)if(!gorulen.has(f))uyari.push({path:f,sorun:[IZINLI_UZANTI.has(path.extname(f).toLowerCase())?'manifest\'te yok (kullanılmadı)':'izinli olmayan dosya türü (kullanılmadı)']});
 // --- yaz ---
 const zorluk={};for(const c of katalog)zorluk[c.difficulty]=(zorluk[c.difficulty]||0)+1;
-const rapor=`# Studio ${SPR} içe aktarma raporu\n\nKaynak: \`${path.basename(GIRDI)}\`\n\n- Manifest kaydı: ${kayitlar.length}\n- Alınan: ${ok.length} (boyama sayfası: ${katalog.length}; ${Object.entries(zorluk).map(([k,v])=>k+' '+v).join(', ')||'-'})\n- Kurala uymayan (alınmadı): ${hatalar.length}\n- Manifest'te olmayan (alınmadı): ${uyari.length}\n\n## Kurala uymayanlar\n\n${hatalar.map(h=>`- \`${h.path}\`: ${h.sorun.join('; ')}`).join('\n')||'- yok'}\n\n## Manifest'te olmayan dosyalar\n\n${uyari.map(h=>`- \`${h.path}\`: ${h.sorun.join('; ')}`).join('\n')||'- yok'}\n`+(Object.keys(eslenen).length?`\n\n## Eşlenen beceri etiketleri\n\n${Object.entries(eslenen).map(([a,n])=>`- \`${a}\` → ${SK_ALIAS[a]?'`'+SK_ALIAS[a]+'`':'beceri alanı yok (sahne / ikon / marka)'} (${n} dosya)`).join('\n')}\n`:'')+``;
+const rapor=`# Studio ${SPR} içe aktarma raporu\n\nKaynak: \`${path.basename(GIRDI)}\`\n\n- Manifest kaydı: ${kayitlar.length}\n- Alınan: ${ok.length} (boyama sayfası: ${katalog.length}; ${Object.entries(zorluk).map(([k,v])=>k+' '+v).join(', ')||'-'})\n- Kurala uymayan (alınmadı): ${hatalar.length}\n- Manifest'te olmayan (alınmadı): ${uyari.length}\n\n## Kurala uymayanlar\n\n${hatalar.map(h=>`- \`${h.path}\`: ${h.sorun.join('; ')}`).join('\n')||'- yok'}\n\n## Manifest'te olmayan dosyalar\n\n${uyari.map(h=>`- \`${h.path}\`: ${h.sorun.join('; ')}`).join('\n')||'- yok'}\n`+(Object.keys(eslenen).length?`\n\n## Eşlenen beceri etiketleri\n\n${Object.entries(eslenen).map(([a,n])=>`- \`${a}\` → ${SK_ALIAS[a]?'`'+SK_ALIAS[a]+'`':'beceri alanı yok (sahne / ikon / marka)'} (${n} dosya)`).join('\n')}\n`:'')+(Object.keys(yasEsl).length?`\n## Eşlenen yaş bantları\n\n${Object.entries(yasEsl).map(([a,n])=>`- ${a} (${n} dosya)`).join('\n')}\n`:'')+(tasinan.length?`\n## Zorluk klasörüne yerleştirilen boyama sayfaları\n\n${tasinan.map(x=>`- \`${x}\``).join('\n')}\n`:'')+``;
 if(!KURU){const hedef=path.join(OUT_ROOT,'assets','studio',SPR);fs.rmSync(hedef,{recursive:true,force:true});
-  for(const p of ok){const d=path.join(hedef,p);fs.mkdirSync(path.dirname(d),{recursive:true});fs.copyFileSync(path.join(kok,p),d)}
+  for(const p of ok){const d=path.join(hedef,hedefYol[p]||p);fs.mkdirSync(path.dirname(d),{recursive:true});fs.copyFileSync(path.join(kok,p),d)}
   fs.mkdirSync(path.join(OUT_ROOT,'content'),{recursive:true});
   fs.writeFileSync(path.join(OUT_ROOT,'content',`coloring-${SPR}.json`),JSON.stringify({version:1,source:path.basename(GIRDI),sprint:SPR,pages:katalog},null,1)+'\n');
   fs.writeFileSync(path.join(OUT_ROOT,'content',`assets-${SPR}.json`),JSON.stringify({version:1,source:path.basename(GIRDI),sprint:SPR,items:tumKatalog},null,1)+'\n');
