@@ -1,0 +1,429 @@
+{
+ "version": 1,
+ "source": "17bd7a34-BDS_assets_S14.zip",
+ "sprint": "S14",
+ "items": [
+  {
+   "path": "assets/studio/S14/scenes/scene_bakery_oven_kitchen.svg",
+   "type": "scene",
+   "theme": "scenes",
+   "word_en": "warm bakery oven kitchen",
+   "word_tr": "sıcak taş fırın mutfağı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S14/scenes/scene_world_kitchen_table.svg",
+   "type": "scene",
+   "theme": "scenes",
+   "word_en": "world kitchen feast table",
+   "word_tr": "dünya mutfağı şenlik sofrası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S14/scenes/scene_sunny_clock_tower.svg",
+   "type": "scene",
+   "theme": "scenes",
+   "word_en": "sunny clock tower meadow",
+   "word_tr": "güneşli saat kulesi çayırı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S14/scenes/scene_flashcard_study_nook.svg",
+   "type": "scene",
+   "theme": "scenes",
+   "word_en": "bilingual flashcard nook",
+   "word_tr": "çift dilli kelime köşesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S14/characters/char_umi_baker.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "baker umi",
+   "word_tr": "fırıncı umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/characters/char_babi_baker.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "baker babi",
+   "word_tr": "fırıncı babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/characters/char_umi_clockmaker.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "clockmaker umi",
+   "word_tr": "saat ustası umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/characters/char_babi_clockmaker.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "clockmaker babi",
+   "word_tr": "saat ustası babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/stickers/stk_food_simit.svg",
+   "type": "sticker",
+   "theme": "bakery_world",
+   "word_en": "sesame simit",
+   "word_tr": "susamlı simit",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/stickers/stk_food_croissant.svg",
+   "type": "sticker",
+   "theme": "bakery_world",
+   "word_en": "golden croissant",
+   "word_tr": "kruvasan",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/stickers/stk_food_sushi.svg",
+   "type": "sticker",
+   "theme": "bakery_world",
+   "word_en": "sushi roll",
+   "word_tr": "suşi rulosu",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/stickers/stk_food_pizza.svg",
+   "type": "sticker",
+   "theme": "bakery_world",
+   "word_en": "pizza slice",
+   "word_tr": "pizza dilimi",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/stickers/stk_food_taco.svg",
+   "type": "sticker",
+   "theme": "bakery_world",
+   "word_en": "rainbow taco",
+   "word_tr": "renkli tako",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/stickers/stk_food_pancake.svg",
+   "type": "sticker",
+   "theme": "bakery_world",
+   "word_en": "honey pancakes",
+   "word_tr": "ballı pankek",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/stickers/stk_food_cupcake.svg",
+   "type": "sticker",
+   "theme": "bakery_world",
+   "word_en": "berry cupcake",
+   "word_tr": "çilekli kapkek",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/stickers/stk_bake_rolling_pin.svg",
+   "type": "sticker",
+   "theme": "clocks_time",
+   "word_en": "rolling pin",
+   "word_tr": "ahşap oklava",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/stickers/stk_bake_whisk.svg",
+   "type": "sticker",
+   "theme": "clocks_time",
+   "word_en": "kitchen whisk",
+   "word_tr": "çırpıcı",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/stickers/stk_award_chef_star.svg",
+   "type": "sticker",
+   "theme": "clocks_time",
+   "word_en": "chef star badge",
+   "word_tr": "altın şef yıldızı",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/coloring/bakery_world/easy/col_bakery_world_stone_oven_easy.svg",
+   "type": "coloring",
+   "theme": "bakery_world",
+   "word_en": "warm stone oven",
+   "word_tr": "sıcak taş fırın",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/coloring/bakery_world/easy/col_bakery_world_birthday_cake_easy.svg",
+   "type": "coloring",
+   "theme": "bakery_world",
+   "word_en": "birthday cake",
+   "word_tr": "doğum günü pastası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/coloring/bakery_world/easy/col_bakery_world_croissant_basket_easy.svg",
+   "type": "coloring",
+   "theme": "bakery_world",
+   "word_en": "croissant basket",
+   "word_tr": "kruvasan sepeti",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/coloring/bakery_world/easy/col_bakery_world_world_pizza_easy.svg",
+   "type": "coloring",
+   "theme": "bakery_world",
+   "word_en": "world pizza",
+   "word_tr": "dünya pizzası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/coloring/bakery_world/easy/col_bakery_world_pancake_tower_easy.svg",
+   "type": "coloring",
+   "theme": "bakery_world",
+   "word_en": "pancake tower",
+   "word_tr": "pankek kulesi",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/coloring/clocks_time/easy/col_clocks_time_cuckoo_clock_easy.svg",
+   "type": "coloring",
+   "theme": "clocks_time",
+   "word_en": "cuckoo clock",
+   "word_tr": "guguklu saat",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/coloring/clocks_time/easy/col_clocks_time_sunny_alarm_easy.svg",
+   "type": "coloring",
+   "theme": "clocks_time",
+   "word_en": "sunny alarm clock",
+   "word_tr": "güneşli çalar saat",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/coloring/clocks_time/easy/col_clocks_time_sand_hourglass_easy.svg",
+   "type": "coloring",
+   "theme": "clocks_time",
+   "word_en": "sand hourglass",
+   "word_tr": "kum saati",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/coloring/clocks_time/easy/col_clocks_time_pocket_watch_easy.svg",
+   "type": "coloring",
+   "theme": "clocks_time",
+   "word_en": "pocket watch",
+   "word_tr": "cep saati",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/coloring/clocks_time/easy/col_clocks_time_moon_clock_easy.svg",
+   "type": "coloring",
+   "theme": "clocks_time",
+   "word_en": "bedtime moon clock",
+   "word_tr": "uyku ayı saati",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S14/ui/icons/ui_icon_bakery.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "bakery icon",
+   "word_tr": "fırın ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S14/ui/icons/ui_icon_world_food.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "world kitchen icon",
+   "word_tr": "dünya mutfağı ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S14/ui/icons/ui_icon_clock.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "clock icon",
+   "word_tr": "saat ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S14/ui/icons/ui_icon_flashcards.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "flashcards icon",
+   "word_tr": "kelime kartları ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S14/brand/brand_700_milestone_crest.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "700 pure svg milestone crest",
+   "word_tr": "700 saf svg kilometre taşı arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S14/brand/brand_bilingual_star_seal.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "bilingual star seal",
+   "word_tr": "çift dilli yıldız mührü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

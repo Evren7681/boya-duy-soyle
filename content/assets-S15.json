@@ -1,0 +1,377 @@
+{
+ "version": 1,
+ "source": "5a4eec6f-BDS_assets_S15.zip",
+ "sprint": "S15",
+ "items": [
+  {
+   "path": "assets/studio/S15/scenes/scene_vet_clinic_room.svg",
+   "type": "scene",
+   "theme": "scenes",
+   "word_en": "sunny vet clinic room",
+   "word_tr": "güneşli veteriner kliniği",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S15/scenes/scene_pet_care_garden.svg",
+   "type": "scene",
+   "theme": "scenes",
+   "word_en": "pet care garden",
+   "word_tr": "hayvan bakım bahçesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S15/scenes/scene_four_seasons_wheel.svg",
+   "type": "scene",
+   "theme": "scenes",
+   "word_en": "four seasons wheel meadow",
+   "word_tr": "dört mevsim takvim sahnesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S15/scenes/scene_bilingual_quiz_stage.svg",
+   "type": "scene",
+   "theme": "scenes",
+   "word_en": "bilingual quiz stage",
+   "word_tr": "çift dilli bilgi yarışması sahnesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S15/characters/char_umi_vet.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "vet umi",
+   "word_tr": "veteriner umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S15/characters/char_babi_vet.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "vet babi",
+   "word_tr": "veteriner babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S15/characters/char_umi_seasons.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "season explorer umi",
+   "word_tr": "mevsim kâşifi umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S15/characters/char_babi_quiz_host.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "quiz host babi",
+   "word_tr": "yarışma sunucusu babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S15/stickers/stk_pet_kitten.svg",
+   "type": "sticker",
+   "theme": "vet_animals",
+   "word_en": "baby kitten",
+   "word_tr": "yavru kedi",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S15/stickers/stk_pet_puppy.svg",
+   "type": "sticker",
+   "theme": "vet_animals",
+   "word_en": "baby puppy",
+   "word_tr": "yavru köpek",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S15/stickers/stk_pet_bunny.svg",
+   "type": "sticker",
+   "theme": "vet_animals",
+   "word_en": "little bunny",
+   "word_tr": "minik tavşan",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S15/stickers/stk_pet_turtle.svg",
+   "type": "sticker",
+   "theme": "vet_animals",
+   "word_en": "little turtle",
+   "word_tr": "minik kaplumbağa",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S15/stickers/stk_vet_stethoscope.svg",
+   "type": "sticker",
+   "theme": "vet_animals",
+   "word_en": "stethoscope",
+   "word_tr": "stetoskop",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S15/stickers/stk_vet_bandage.svg",
+   "type": "sticker",
+   "theme": "vet_animals",
+   "word_en": "heart bandage",
+   "word_tr": "kalpli bandaj",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S15/stickers/stk_vet_bowl.svg",
+   "type": "sticker",
+   "theme": "vet_animals",
+   "word_en": "pet food bowl",
+   "word_tr": "mama kâsesi",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S15/stickers/stk_vet_brush.svg",
+   "type": "sticker",
+   "theme": "vet_animals",
+   "word_en": "grooming brush",
+   "word_tr": "bakım fırçası",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S15/stickers/stk_season_spring.svg",
+   "type": "sticker",
+   "theme": "seasons_calendar",
+   "word_en": "spring blossom",
+   "word_tr": "ilkbahar çiçeği",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S15/stickers/stk_season_summer.svg",
+   "type": "sticker",
+   "theme": "seasons_calendar",
+   "word_en": "summer sun",
+   "word_tr": "yaz güneşi",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S15/stickers/stk_season_autumn.svg",
+   "type": "sticker",
+   "theme": "seasons_calendar",
+   "word_en": "autumn leaf",
+   "word_tr": "sonbahar yaprağı",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S15/stickers/stk_season_winter.svg",
+   "type": "sticker",
+   "theme": "seasons_calendar",
+   "word_en": "winter snowflake",
+   "word_tr": "kış kar tanesi",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S15/stickers/stk_badge_vet_hero.svg",
+   "type": "sticker",
+   "theme": "seasons_calendar",
+   "word_en": "vet hero badge",
+   "word_tr": "veteriner kahramanı rozeti",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S15/stickers/stk_badge_season_sage.svg",
+   "type": "sticker",
+   "theme": "seasons_calendar",
+   "word_en": "season explorer badge",
+   "word_tr": "mevsim bilgini rozeti",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S15/stickers/stk_badge_bilingual_champ.svg",
+   "type": "sticker",
+   "theme": "seasons_calendar",
+   "word_en": "bilingual quiz champion",
+   "word_tr": "çift dil şampiyonu rozeti",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S15/stickers/stk_badge_300_artist.svg",
+   "type": "sticker",
+   "theme": "seasons_calendar",
+   "word_en": "300 coloring master badge",
+   "word_tr": "300 boyama ustası rozeti",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S15/ui/icons/ui_icon_vet_clinic.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "vet clinic icon",
+   "word_tr": "veteriner ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S15/ui/icons/ui_icon_pet_care.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "pet care icon",
+   "word_tr": "hayvan bakımı ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S15/ui/icons/ui_icon_seasons.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "four seasons icon",
+   "word_tr": "dört mevsim ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S15/ui/icons/ui_icon_quiz_trophy.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "quiz trophy icon",
+   "word_tr": "bilgi yarışması kupası ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S15/brand/brand_750_milestone_crest.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "750 pure svg milestone crest",
+   "word_tr": "750 saf svg kilometre taşı arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S15/brand/brand_300_coloring_ribbon.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "300 coloring pages ribbon seal",
+   "word_tr": "300 boyama sayfası sanat kurdelesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

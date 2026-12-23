@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<rect x="72" y="72" width="880" height="880" rx="140" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="116" y="116" width="792" height="792" rx="108" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  
+      <ellipse cx="424" cy="272" rx="52" ry="140" transform="rotate(-10 424 272)" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="424" cy="276" rx="26" ry="92" transform="rotate(-10 424 276)" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="600" cy="272" rx="52" ry="140" transform="rotate(10 600 272)" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="600" cy="276" rx="26" ry="92" transform="rotate(10 600 276)" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="512" cy="698" rx="154" ry="118" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="512" cy="508" rx="184" ry="152" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="445" cy="492" r="22" fill="#2B2A4C"/>
+      <circle cx="438" cy="484" r="8" fill="#FFFFFF"/>
+      <circle cx="579" cy="492" r="22" fill="#2B2A4C"/>
+      <circle cx="572" cy="484" r="8" fill="#FFFFFF"/>
+      <circle cx="395" cy="536" r="24" fill="#F48FB1"/>
+      <circle cx="629" cy="536" r="24" fill="#F48FB1"/>
+      <polygon points="494,524 530,524 512,546" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 480 562 Q 512 586 544 562" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

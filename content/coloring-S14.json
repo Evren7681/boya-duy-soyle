@@ -1,0 +1,157 @@
+{
+ "version": 1,
+ "source": "17bd7a34-BDS_assets_S14.zip",
+ "sprint": "S14",
+ "pages": [
+  {
+   "id": "col_bakery_world_stone_oven_easy",
+   "path": "assets/studio/S14/coloring/bakery_world/easy/col_bakery_world_stone_oven_easy.svg",
+   "theme": "bakery_world",
+   "difficulty": "easy",
+   "word_en": "warm stone oven",
+   "word_tr": "sıcak taş fırın",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "col_bakery_world_birthday_cake_easy",
+   "path": "assets/studio/S14/coloring/bakery_world/easy/col_bakery_world_birthday_cake_easy.svg",
+   "theme": "bakery_world",
+   "difficulty": "easy",
+   "word_en": "birthday cake",
+   "word_tr": "doğum günü pastası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "col_bakery_world_croissant_basket_easy",
+   "path": "assets/studio/S14/coloring/bakery_world/easy/col_bakery_world_croissant_basket_easy.svg",
+   "theme": "bakery_world",
+   "difficulty": "easy",
+   "word_en": "croissant basket",
+   "word_tr": "kruvasan sepeti",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "col_bakery_world_world_pizza_easy",
+   "path": "assets/studio/S14/coloring/bakery_world/easy/col_bakery_world_world_pizza_easy.svg",
+   "theme": "bakery_world",
+   "difficulty": "easy",
+   "word_en": "world pizza",
+   "word_tr": "dünya pizzası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "col_bakery_world_pancake_tower_easy",
+   "path": "assets/studio/S14/coloring/bakery_world/easy/col_bakery_world_pancake_tower_easy.svg",
+   "theme": "bakery_world",
+   "difficulty": "easy",
+   "word_en": "pancake tower",
+   "word_tr": "pankek kulesi",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "col_clocks_time_cuckoo_clock_easy",
+   "path": "assets/studio/S14/coloring/clocks_time/easy/col_clocks_time_cuckoo_clock_easy.svg",
+   "theme": "clocks_time",
+   "difficulty": "easy",
+   "word_en": "cuckoo clock",
+   "word_tr": "guguklu saat",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_clocks_time_sunny_alarm_easy",
+   "path": "assets/studio/S14/coloring/clocks_time/easy/col_clocks_time_sunny_alarm_easy.svg",
+   "theme": "clocks_time",
+   "difficulty": "easy",
+   "word_en": "sunny alarm clock",
+   "word_tr": "güneşli çalar saat",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_clocks_time_sand_hourglass_easy",
+   "path": "assets/studio/S14/coloring/clocks_time/easy/col_clocks_time_sand_hourglass_easy.svg",
+   "theme": "clocks_time",
+   "difficulty": "easy",
+   "word_en": "sand hourglass",
+   "word_tr": "kum saati",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_clocks_time_pocket_watch_easy",
+   "path": "assets/studio/S14/coloring/clocks_time/easy/col_clocks_time_pocket_watch_easy.svg",
+   "theme": "clocks_time",
+   "difficulty": "easy",
+   "word_en": "pocket watch",
+   "word_tr": "cep saati",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_clocks_time_moon_clock_easy",
+   "path": "assets/studio/S14/coloring/clocks_time/easy/col_clocks_time_moon_clock_easy.svg",
+   "theme": "clocks_time",
+   "difficulty": "easy",
+   "word_en": "bedtime moon clock",
+   "word_tr": "uyku ayı saati",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  }
+ ]
+}

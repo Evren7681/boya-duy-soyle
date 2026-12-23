@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="512" r="430" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="512,117 575,193 663,147 693,242 791,233 782,331 877,361 831,449 907,512 831,575 877,663 782,693 791,791 693,782 663,877 575,831 512,907 449,831 361,877 331,782 233,791 242,693 147,663 193,575 117,512 193,449 147,361 242,331 233,233 331,242 361,147 449,193" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="512" cy="512" r="305" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 315 315 H 709 V 535 C 709 675 615 765 512 805 C 409 765 315 675 315 535 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="395,315 432,222 480,278 512,202 544,278 592,222 629,315" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 512 618 C 385 541 403 437 512 506 C 621 437 639 541 512 618 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="512,467 527,504 567,507 537,533 546,572 512,551 478,572 487,533 457,507 497,504" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
