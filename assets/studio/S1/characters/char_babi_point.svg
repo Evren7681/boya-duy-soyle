@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+
+  <!-- Kangaroo Tail -->
+  <path d="M384 766 C248 790 204 710 248 664 C280 632 326 696 388 714 Z" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Kangaroo Feet -->
+  <ellipse cx="428" cy="868" rx="64" ry="30" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="572" cy="868" rx="64" ry="30" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Round Body & Belly Pouch -->
+  <ellipse cx="500" cy="686" rx="170" ry="198" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="500" cy="706" rx="122" ry="136" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M428 726 C450 756 550 756 572 726" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Arms -->
+  <path d="M378 570 C292 584 276 650 322 674 C358 692 386 650 386 620 Z" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M622 574 C714 562 812 548 832 568 C846 584 786 612 624 618 Z" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Green Scarf -->
+  <path d="M390 488 C460 524 540 524 610 488 C622 526 600 556 500 556 C400 556 378 526 390 488 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M538 540 L588 632 L538 646 L510 546 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M526 592 L572 580" fill="none" stroke="#A3E2C8" stroke-width="6" stroke-linecap="round"/>
+  <!-- Long Round Kangaroo Ears -->
+  <ellipse cx="412" cy="194" rx="42" ry="96" transform="rotate(-14 412 194)" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="412" cy="198" rx="20" ry="62" transform="rotate(-14 412 198)" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="588" cy="194" rx="42" ry="96" transform="rotate(14 588 194)" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="588" cy="198" rx="20" ry="62" transform="rotate(14 588 198)" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <ellipse cx="500" cy="340" rx="154" ry="138" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Snout & Cheeks -->
+  <ellipse cx="500" cy="376" rx="64" ry="44" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="414" cy="366" rx="20" ry="12" fill="#F48FB1"/>
+  <ellipse cx="586" cy="366" rx="20" ry="12" fill="#F48FB1"/>
+  <ellipse cx="500" cy="358" rx="20" ry="14" fill="#2B2A4C"/>
+  
+    <circle cx="446" cy="328" r="20" fill="#2B2A4C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="440" cy="322" r="7" fill="#FFFFFF"/>
+    <circle cx="554" cy="328" r="20" fill="#2B2A4C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="548" cy="322" r="7" fill="#FFFFFF"/>
+  <path d="M472 386 C486 408 514 408 528 386" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  
+  <!-- Pose Prop -->
+  <polygon points="866,522 882,554 916,558 890,580 896,612 866,596 836,612 842,580 816,558 850,554" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

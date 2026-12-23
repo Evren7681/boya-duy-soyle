@@ -1,0 +1,1021 @@
+{
+ "version": 1,
+ "source": "fe39dd4f-BDS_assets_S1.zip",
+ "sprint": "S1",
+ "items": [
+  {
+   "path": "assets/studio/S1/style/style_guide.svg",
+   "type": "style",
+   "theme": "core",
+   "word_en": "style guide",
+   "word_tr": "stil rehberi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/style/style_guide.md",
+   "type": "style",
+   "theme": "core",
+   "word_en": "style guide doc",
+   "word_tr": "stil rehberi ozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_umi_wave.svg",
+   "type": "character",
+   "theme": "umi",
+   "word_en": "umi wave",
+   "word_tr": "umi el sallama",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_umi_think.svg",
+   "type": "character",
+   "theme": "umi",
+   "word_en": "umi think",
+   "word_tr": "umi düşünme",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_umi_cheer.svg",
+   "type": "character",
+   "theme": "umi",
+   "word_en": "umi cheer",
+   "word_tr": "umi sevinç",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_umi_sleep.svg",
+   "type": "character",
+   "theme": "umi",
+   "word_en": "umi sleep",
+   "word_tr": "umi uyku",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_umi_paint.svg",
+   "type": "character",
+   "theme": "umi",
+   "word_en": "umi paint",
+   "word_tr": "umi fırça tutma",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_umi_read.svg",
+   "type": "character",
+   "theme": "umi",
+   "word_en": "umi read",
+   "word_tr": "umi kitap okuma",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_umi_surprise.svg",
+   "type": "character",
+   "theme": "umi",
+   "word_en": "umi surprise",
+   "word_tr": "umi şaşırma",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_umi_guess.svg",
+   "type": "character",
+   "theme": "umi",
+   "word_en": "umi guess",
+   "word_tr": "umi tahmin",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_umi_point.svg",
+   "type": "character",
+   "theme": "umi",
+   "word_en": "umi point",
+   "word_tr": "umi gösterme",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_umi_hug.svg",
+   "type": "character",
+   "theme": "umi",
+   "word_en": "umi hug",
+   "word_tr": "umi sarılma",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_umi_face_happy.svg",
+   "type": "character",
+   "theme": "umi",
+   "word_en": "umi happy",
+   "word_tr": "umi mutlu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_umi_face_sad.svg",
+   "type": "character",
+   "theme": "umi",
+   "word_en": "umi sad",
+   "word_tr": "umi üzgün",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_umi_face_calm.svg",
+   "type": "character",
+   "theme": "umi",
+   "word_en": "umi calm",
+   "word_tr": "umi sakin",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_umi_face_excited.svg",
+   "type": "character",
+   "theme": "umi",
+   "word_en": "umi excited",
+   "word_tr": "umi heyecanlı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_umi_face_sleepy.svg",
+   "type": "character",
+   "theme": "umi",
+   "word_en": "umi sleepy",
+   "word_tr": "umi uykulu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_umi_face_proud.svg",
+   "type": "character",
+   "theme": "umi",
+   "word_en": "umi proud",
+   "word_tr": "umi gururlu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_babi_wave.svg",
+   "type": "character",
+   "theme": "babi",
+   "word_en": "babi wave",
+   "word_tr": "babi el sallama",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_babi_think.svg",
+   "type": "character",
+   "theme": "babi",
+   "word_en": "babi think",
+   "word_tr": "babi düşünme",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_babi_cheer.svg",
+   "type": "character",
+   "theme": "babi",
+   "word_en": "babi cheer",
+   "word_tr": "babi sevinç",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_babi_sleep.svg",
+   "type": "character",
+   "theme": "babi",
+   "word_en": "babi sleep",
+   "word_tr": "babi uyku",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_babi_paint.svg",
+   "type": "character",
+   "theme": "babi",
+   "word_en": "babi paint",
+   "word_tr": "babi fırça tutma",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_babi_read.svg",
+   "type": "character",
+   "theme": "babi",
+   "word_en": "babi read",
+   "word_tr": "babi kitap okuma",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_babi_surprise.svg",
+   "type": "character",
+   "theme": "babi",
+   "word_en": "babi surprise",
+   "word_tr": "babi şaşırma",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_babi_guess.svg",
+   "type": "character",
+   "theme": "babi",
+   "word_en": "babi guess",
+   "word_tr": "babi tahmin",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_babi_point.svg",
+   "type": "character",
+   "theme": "babi",
+   "word_en": "babi point",
+   "word_tr": "babi gösterme",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_babi_hug.svg",
+   "type": "character",
+   "theme": "babi",
+   "word_en": "babi hug",
+   "word_tr": "babi sarılma",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_babi_face_happy.svg",
+   "type": "character",
+   "theme": "babi",
+   "word_en": "babi happy",
+   "word_tr": "babi mutlu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_babi_face_sad.svg",
+   "type": "character",
+   "theme": "babi",
+   "word_en": "babi sad",
+   "word_tr": "babi üzgün",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_babi_face_calm.svg",
+   "type": "character",
+   "theme": "babi",
+   "word_en": "babi calm",
+   "word_tr": "babi sakin",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_babi_face_excited.svg",
+   "type": "character",
+   "theme": "babi",
+   "word_en": "babi excited",
+   "word_tr": "babi heyecanlı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_babi_face_sleepy.svg",
+   "type": "character",
+   "theme": "babi",
+   "word_en": "babi sleepy",
+   "word_tr": "babi uykulu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/characters/char_babi_face_proud.svg",
+   "type": "character",
+   "theme": "babi",
+   "word_en": "babi proud",
+   "word_tr": "babi gururlu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_home.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "home",
+   "word_tr": "ana sayfa",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_back.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "back",
+   "word_tr": "geri",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_paint.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "paint",
+   "word_tr": "boya",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_story.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "story",
+   "word_tr": "masal",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_game.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "game",
+   "word_tr": "oyun",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_sleep.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "sleep",
+   "word_tr": "uyku",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_parent_lock.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "parent lock",
+   "word_tr": "ebeveyn kilidi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_settings.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "settings",
+   "word_tr": "ayarlar",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_undo.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "undo",
+   "word_tr": "geri al",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_eraser.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "eraser",
+   "word_tr": "silgi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_stamp.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "stamp",
+   "word_tr": "damga",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_texture.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "texture",
+   "word_tr": "doku",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_restart.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "restart",
+   "word_tr": "yeniden başla",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_done.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "done",
+   "word_tr": "tamam",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_play.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "play",
+   "word_tr": "oynat",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_listen.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "listen",
+   "word_tr": "dinle",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_mic.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "microphone",
+   "word_tr": "mikrofon",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_star.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "star",
+   "word_tr": "yıldız",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_flower.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "flower",
+   "word_tr": "çiçek",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_album.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "album",
+   "word_tr": "albüm",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_camera.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "camera",
+   "word_tr": "kamera",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_gallery.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "gallery",
+   "word_tr": "galeri",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_map.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "map",
+   "word_tr": "harita",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/ui/icons/ui_icon_help.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "help",
+   "word_tr": "yardım",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/coloring/animals/easy/col_animals_cat_easy.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "cat",
+   "word_tr": "kedi",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/coloring/animals/medium/col_animals_cat_medium.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "cat",
+   "word_tr": "kedi",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/coloring/animals/easy/col_animals_dog_easy.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "dog",
+   "word_tr": "köpek",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/coloring/animals/medium/col_animals_dog_medium.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "dog",
+   "word_tr": "köpek",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/coloring/animals/easy/col_animals_fish_easy.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "fish",
+   "word_tr": "balık",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/coloring/animals/medium/col_animals_fish_medium.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "fish",
+   "word_tr": "balık",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/coloring/animals/easy/col_animals_turtle_easy.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "turtle",
+   "word_tr": "kaplumbağa",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/coloring/animals/medium/col_animals_turtle_medium.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "turtle",
+   "word_tr": "kaplumbağa",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/coloring/animals/easy/col_animals_rabbit_easy.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "rabbit",
+   "word_tr": "tavşan",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/coloring/animals/medium/col_animals_rabbit_medium.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "rabbit",
+   "word_tr": "tavşan",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/coloring/animals/easy/col_animals_bird_easy.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "bird",
+   "word_tr": "kuş",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/coloring/animals/medium/col_animals_bird_medium.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "bird",
+   "word_tr": "kuş",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/coloring/animals/easy/col_animals_frog_easy.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "frog",
+   "word_tr": "kurbağa",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/coloring/animals/medium/col_animals_frog_medium.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "frog",
+   "word_tr": "kurbağa",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/coloring/animals/easy/col_animals_lion_easy.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "lion",
+   "word_tr": "aslan",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/coloring/animals/medium/col_animals_lion_medium.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "lion",
+   "word_tr": "aslan",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/coloring/animals/easy/col_animals_elephant_easy.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "elephant",
+   "word_tr": "fil",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/coloring/animals/medium/col_animals_elephant_medium.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "elephant",
+   "word_tr": "fil",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/coloring/animals/easy/col_animals_bee_easy.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "bee",
+   "word_tr": "arı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S1/coloring/animals/medium/col_animals_bee_medium.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "bee",
+   "word_tr": "arı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  }
+ ]
+}

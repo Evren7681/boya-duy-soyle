@@ -3601,3 +3601,11 @@ html[data-motion="r"] .scr.on{animation:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:600px){html:not(.quiet) #color #page{width:min(100%,max(240px,calc(100dvh - 326px)));margin-left:auto;margin-right:auto}} /* Sprint 1: başlık kendi satırında; kısa telefonda tuval palete binmesin (ergonomi testi) */
 @media (max-width:380px){html.quiet .scr.has-fin .dwtools{flex-wrap:wrap;justify-content:flex-start;padding-right:110px;row-gap:6px}html.quiet .scr.has-fin .dwtools .pt{min-width:56px;flex:0 1 64px}} /* 3–4 yaş dar telefon: Bitti için yer ayrılır, araçlar ≥ 48 px kalır (dokunma testi), gerekirse 2. satıra iner */
+
+/* Sprint 2: iki parmakla yakınlaştırma (#page.pz) */
+#color #page{overflow:hidden;touch-action:none}
+#page>*{will-change:auto}
+#page.pz{touch-action:none}
+#page.pz>*{will-change:transform}
+html[data-motion="r"] .yay svg{animation:none}
+@media (prefers-reduced-motion:reduce){.yay svg{animation:none}}

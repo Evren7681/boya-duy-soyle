@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "fe39dd4f-BDS_assets_S1.zip",
+ "sprint": "S1",
+ "pages": [
+  {
+   "id": "col_animals_cat_easy",
+   "path": "assets/studio/S1/coloring/animals/easy/col_animals_cat_easy.svg",
+   "theme": "animals",
+   "difficulty": "easy",
+   "word_en": "cat",
+   "word_tr": "kedi",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_animals_cat_medium",
+   "path": "assets/studio/S1/coloring/animals/medium/col_animals_cat_medium.svg",
+   "theme": "animals",
+   "difficulty": "medium",
+   "word_en": "cat",
+   "word_tr": "kedi",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_animals_dog_easy",
+   "path": "assets/studio/S1/coloring/animals/easy/col_animals_dog_easy.svg",
+   "theme": "animals",
+   "difficulty": "easy",
+   "word_en": "dog",
+   "word_tr": "köpek",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_animals_dog_medium",
+   "path": "assets/studio/S1/coloring/animals/medium/col_animals_dog_medium.svg",
+   "theme": "animals",
+   "difficulty": "medium",
+   "word_en": "dog",
+   "word_tr": "köpek",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_animals_fish_easy",
+   "path": "assets/studio/S1/coloring/animals/easy/col_animals_fish_easy.svg",
+   "theme": "animals",
+   "difficulty": "easy",
+   "word_en": "fish",
+   "word_tr": "balık",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_animals_fish_medium",
+   "path": "assets/studio/S1/coloring/animals/medium/col_animals_fish_medium.svg",
+   "theme": "animals",
+   "difficulty": "medium",
+   "word_en": "fish",
+   "word_tr": "balık",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_animals_turtle_easy",
+   "path": "assets/studio/S1/coloring/animals/easy/col_animals_turtle_easy.svg",
+   "theme": "animals",
+   "difficulty": "easy",
+   "word_en": "turtle",
+   "word_tr": "kaplumbağa",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_animals_turtle_medium",
+   "path": "assets/studio/S1/coloring/animals/medium/col_animals_turtle_medium.svg",
+   "theme": "animals",
+   "difficulty": "medium",
+   "word_en": "turtle",
+   "word_tr": "kaplumbağa",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_animals_rabbit_easy",
+   "path": "assets/studio/S1/coloring/animals/easy/col_animals_rabbit_easy.svg",
+   "theme": "animals",
+   "difficulty": "easy",
+   "word_en": "rabbit",
+   "word_tr": "tavşan",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_animals_rabbit_medium",
+   "path": "assets/studio/S1/coloring/animals/medium/col_animals_rabbit_medium.svg",
+   "theme": "animals",
+   "difficulty": "medium",
+   "word_en": "rabbit",
+   "word_tr": "tavşan",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_animals_bird_easy",
+   "path": "assets/studio/S1/coloring/animals/easy/col_animals_bird_easy.svg",
+   "theme": "animals",
+   "difficulty": "easy",
+   "word_en": "bird",
+   "word_tr": "kuş",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_animals_bird_medium",
+   "path": "assets/studio/S1/coloring/animals/medium/col_animals_bird_medium.svg",
+   "theme": "animals",
+   "difficulty": "medium",
+   "word_en": "bird",
+   "word_tr": "kuş",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_animals_frog_easy",
+   "path": "assets/studio/S1/coloring/animals/easy/col_animals_frog_easy.svg",
+   "theme": "animals",
+   "difficulty": "easy",
+   "word_en": "frog",
+   "word_tr": "kurbağa",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_animals_frog_medium",
+   "path": "assets/studio/S1/coloring/animals/medium/col_animals_frog_medium.svg",
+   "theme": "animals",
+   "difficulty": "medium",
+   "word_en": "frog",
+   "word_tr": "kurbağa",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_animals_lion_easy",
+   "path": "assets/studio/S1/coloring/animals/easy/col_animals_lion_easy.svg",
+   "theme": "animals",
+   "difficulty": "easy",
+   "word_en": "lion",
+   "word_tr": "aslan",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_animals_lion_medium",
+   "path": "assets/studio/S1/coloring/animals/medium/col_animals_lion_medium.svg",
+   "theme": "animals",
+   "difficulty": "medium",
+   "word_en": "lion",
+   "word_tr": "aslan",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_animals_elephant_easy",
+   "path": "assets/studio/S1/coloring/animals/easy/col_animals_elephant_easy.svg",
+   "theme": "animals",
+   "difficulty": "easy",
+   "word_en": "elephant",
+   "word_tr": "fil",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_animals_elephant_medium",
+   "path": "assets/studio/S1/coloring/animals/medium/col_animals_elephant_medium.svg",
+   "theme": "animals",
+   "difficulty": "medium",
+   "word_en": "elephant",
+   "word_tr": "fil",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_animals_bee_easy",
+   "path": "assets/studio/S1/coloring/animals/easy/col_animals_bee_easy.svg",
+   "theme": "animals",
+   "difficulty": "easy",
+   "word_en": "bee",
+   "word_tr": "arı",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_animals_bee_medium",
+   "path": "assets/studio/S1/coloring/animals/medium/col_animals_bee_medium.svg",
+   "theme": "animals",
+   "difficulty": "medium",
+   "word_en": "bee",
+   "word_tr": "arı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  }
+ ]
+}

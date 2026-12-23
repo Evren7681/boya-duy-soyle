@@ -1,31 +1,52 @@
 #!/usr/bin/env node
-// tools/studio-boyama.mjs — Studio ZIP boyama sayfalarını (content/coloring-S<n>.json + assets/studio/…) uygulamanın boyama listesine (PICS) bağlar.
-// Üretir: studio-boyama.js (açılışta data*.js'ten sonra, app.js'ten önce yüklenir). Dönüşüm metin üzerinde yapılır; SVG içindeki hiçbir şey çalıştırılmaz.
-//  · r01… bölge kimlikleri → class="r" data-k="r01" (uygulamanın dokun-doldur bölgesi), fill="none" kalkar (boş bölge beyaz görünür)
-//  · 1024'lük çizim uygulamanın 300'lük alanına ölçeklenir; çizgi kalınlığı uygulamanın çizgisine (6 px) denk gelecek biçimde büyütülür
-//  · zorluk → yaş: easy 5 yaşa kadar, medium 6 yaştan itibaren, hard 6 yaştan (Sprint 2'de ebeveyn ayarıyla değiştirilebilir olacak)
-//  · tema eşlemesi: Studio teması uygulamada varsa aynı ad, yoksa TEMA tablosu
+// tools/studio-boyama.mjs — Studio ZIP boyama sayfalarını (content/coloring-S<n>.json + assets/studio/…) uygulamanın boyama ekranına bağlar.
+// Üretir (elle değiştirme):
+//  · studio-boyama.js      açılışta: STUDIO_PICS listesi (ad, tema, zorluk, kelime); çizim yok, küçük
+//  · studio-boyama-svg.js  gecikmeli: window.SB_SVG = {id: '<g …>'} çizimler (boşta ya da sayfa açılınca yüklenir; SW önbelleğinde)
+// Dönüşüm metin üzerinde yapılır; SVG'deki hiçbir şey çalıştırılmaz.
+//  · r01… → class="r" data-k="r01" (dokun-doldur bölgesi), fill="none" kalkar; line01… süs çizgileri boyanmaz ve dokunuşu kesmez
+//  · 1024'lük çizim 300'lük alana ölçeklenir; ortak çizgi ayarı tek <g>'de (çizgi kalınlığı uygulamanın 6 px'ine denk)
+//  · tema: kelimeye göre uygulamanın alt temasına (ALT) — yaşa göre tema süzgeci aynen geçerli
+//  · zorluk: easy / medium / hard; aynı konunun hangi zorlukları olduğu (difs) yazılır, uygulama yaşa / ebeveyn ayarına göre birini gösterir
 // Kullanım: node tools/studio-boyama.mjs [--denetle]
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');const DENETLE=process.argv.includes('--denetle');
-const TEMA={space:'sky',music:'music',animals:'wild',ocean:'sea',sea:'sea',forest:'plants',vehicles:'land',food:'meals',fruits:'fruits',shapes:'shapes',numbers:'numbers'};
-const YAS={easy:{maxAge:5},medium:{minAge:6},hard:{minAge:6}};
-const kat=fs.readdirSync(path.join(ROOT,'content')).filter(f=>/^coloring-S\d+\.json$/.test(f)).sort();
-const L=[],sorun=[];
+const ALT={cat:'pets',dog:'pets',rabbit:'pets',frog:'pets',fish:'sea',turtle:'sea',bee:'bugs',butterfly:'bugs',snail:'bugs',bird:'birds',owl:'birds',
+  elephant:'wild',lion:'wild',giraffe:'wild',bear:'wild',monkey:'wild',cow:'farm',horse:'farm',sheep:'farm',duck:'farm',
+  apple:'fruits',banana:'fruits',strawberry:'fruits',carrot:'veg',cake:'sweets','ice cream':'sweets',bread:'breakfast',pizza:'meals',
+  car:'land',bus:'land',train:'land',bicycle:'land','fire truck':'land',boat:'water',plane:'air',rocket:'air',
+  house:'rooms',chair:'rooms',bed:'rooms',lamp:'rooms',clock:'rooms',cup:'kitchen',ball:'toys',
+  tree:'plants',flower:'plants',mountain:'plants',sun:'weather',cloud:'weather',rainbow:'weather',moon:'sky',planet:'sky',astronaut:'sky',drum:'music',guitar:'music'};
+const TEMA={space:'sky',music:'music'};const SIRA=['easy','medium','hard'];
+const kat=fs.readdirSync(path.join(ROOT,'content')).filter(f=>/^coloring-S\d+\.json$/.test(f)).sort((a,b)=>parseInt(a.slice(10))-parseInt(b.slice(10)));
+const L=[],SVG={},sorun=[];
 for(const f of kat){const K=JSON.parse(fs.readFileSync(path.join(ROOT,'content',f),'utf8'));for(const p of K.pages||[]){const file=path.join(ROOT,p.path);if(!fs.existsSync(file)){sorun.push('dosya yok: '+p.path);continue}
-  let t=fs.readFileSync(file,'utf8');if(/<script|\son[a-z]+=|<foreignObject|<image/i.test(t)){sorun.push('güvensiz içerik: '+p.path);continue}
-  const vb=(t.match(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/)||[]).slice(1).map(Number);const W=vb[0]||1024;const sc=+(300/W).toFixed(5),sw=Math.round(6/sc*0.95);
-  let inner=t.replace(/^[\s\S]*?<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'').replace(/<!--[\s\S]*?-->/g,'')
-    .replace(/<rect x="0" y="0" width="\d+" height="\d+" fill="#FFFFFF"\s*\/>/i,'')
-    .replace(/\sid="(r\d{2,3})"/g,' class="r" data-k="$1"').replace(/(<[^>]*class="r"[^>]*?)\sfill="none"/g,'$1')
-    .replace(/stroke-width="6"/g,`stroke-width="${sw}"`).replace(/\s+/g,' ').trim();
-  const n=(inner.match(/class="r"/g)||[]).length;if(!n){sorun.push('bölge yok: '+p.path);continue}
+  const t=fs.readFileSync(file,'utf8');if(/<script|\son[a-z]+\s*=|<foreignObject|<image|<use|href=|url\(/i.test(t)){sorun.push('güvensiz içerik: '+p.path);continue}
+  const W=+((t.match(/viewBox="0 0 (\d+(?:\.\d+)?) /)||[])[1]||1024),sc=+(300/W).toFixed(5),sw=Math.round(({easy:6,medium:5,hard:4}[p.difficulty]||6)/sc*0.95);
+  const el=[];for(const m of t.matchAll(/<(path|circle|ellipse|rect|line|polyline|polygon)\b([^>]*?)\/?>/g)){const [,tag,at]=m;const id=(at.match(/\sid="([^"]+)"/)||[])[1]||'';
+    if(tag==='rect'&&!id&&/fill="#FFFFFF"/i.test(at))continue; // beyaz arka plan
+    const keep=at.replace(/\s(id|fill|stroke|stroke-width|stroke-linecap|stroke-linejoin)="[^"]*"/g,'').trim();
+    if(/^r\d{2,3}$/.test(id))el.push(`<${tag} class="r" data-k="${id}" ${keep}/>`);else el.push(`<${tag} fill="none" pointer-events="none" ${keep}/>`)}
+  const n=el.filter(x=>x.includes('class="r"')).length;if(!n){sorun.push('bölge yok: '+p.path);continue}
+  const en=String(p.word_en).toLowerCase().replace(/_/g,' '),th=ALT[en]||TEMA[p.theme];if(!th){sorun.push('tema eşlemesi yok: '+en+' ('+p.path+')');continue}
   const id='st'+K.sprint.replace('S','')+'_'+path.basename(p.path,'.svg').replace(/^col_/,'');
-  L.push(Object.assign({id,th:TEMA[p.theme]||p.theme,en:String(p.word_en).toLowerCase(),tr:String(p.word_tr).toLocaleLowerCase('tr'),main:'r01',
-    svg:`<g transform="scale(${sc})">${inner}</g>`,tier:'free',studio:K.sprint,dif:p.difficulty},YAS[p.difficulty]||{}))}}
-const js=`// ÜRETİLDİ: node tools/studio-boyama.mjs — elle değiştirme. Kaynak: content/coloring-S*.json + assets/studio/ (Studio ZIP'leri, tools/import-assets.mjs)\n`+
-`// ${L.length} boyama sayfası; yaş: easy ≤5, medium/hard ≥6\n(function(){if(typeof PICS==='undefined')return;const L=${JSON.stringify(L)};for(const p of L)if(!PICS.some(x=>x.id===p.id))PICS.push(p)})();\n`;
-const out=path.join(ROOT,'studio-boyama.js');
+  L.push({id,th,en,tr:String(p.word_tr).toLocaleLowerCase('tr'),main:'r01',tier:'free',studio:K.sprint,dif:p.difficulty,n,g:K.sprint+':'+en});
+  SVG[id]=`<g transform="scale(${sc})" stroke="#2B2A4C" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${el.join('')}</g>`}}
+// Sihirli fırçalar: Studio fırça dokuları (style/brush_textures) — renkleri kendinde, uygulama desen olarak döşer
+const TEXAD={glitter:['Glitter','Sim'],rainbow:['Rainbow','Gökkuşağı'],dots:['Dots','Puantiye']},TEX=[];
+for(const f of fs.readdirSync(path.join(ROOT,'content')).filter(f=>/^assets-S\d+\.json$/.test(f)).sort()){for(const a of JSON.parse(fs.readFileSync(path.join(ROOT,'content',f),'utf8')).items||[]){
+  if(a.type!=='style'||!/brush_textures\/style_brush_(\w+)\.svg$/.test(a.path))continue;const k=a.path.match(/style_brush_(\w+)\.svg$/)[1];const t=fs.readFileSync(path.join(ROOT,a.path),'utf8');
+  if(/<script|\son[a-z]+\s*=|<foreignObject|<image|<use|href=|url\(/i.test(t)){sorun.push('güvensiz doku: '+a.path);continue}
+  const W=+((t.match(/viewBox="0 0 (\d+)/)||[])[1]||256);const el=[...t.matchAll(/<(path|circle|ellipse|rect|line|polyline|polygon)\b([^>]*?)\/?>/g)].map(m=>`<${m[1]} ${m[2].replace(/\sid="[^"]*"/g,'').trim()}/>`);
+  TEX.push({id:'st_'+k,en:(TEXAD[k]||[k])[0],tr:(TEXAD[k]||[,k])[1],w:W,g:el.join('')})}}
+for(const p of L)p.difs=SIRA.filter(d=>L.some(q=>q.g===p.g&&q.dif===d));
+const js1=`// ÜRETİLDİ: node tools/studio-boyama.mjs — elle değiştirme. Kaynak: content/coloring-S*.json (Studio ZIP'leri, tools/import-assets.mjs)\n`+
+`// ${L.length} boyama sayfası; çizimler studio-boyama-svg.js'te (gecikmeli). Uygulama: CPICS(), sbPick(), sbLoad() (app.js)\n`+
+`const STUDIO_PICS=${JSON.stringify(L.map(({g,...p})=>p))};\n`+`// sihirli fırça dokuları (texList, BDS_BRUSH_TEXTURES sarmalayıcısı: app.js)\nconst STUDIO_TEX=${JSON.stringify(TEX)};\n`;
+const js2=`// ÜRETİLDİ: node tools/studio-boyama.mjs — elle değiştirme. ${L.length} Studio boyama sayfasının çizimi (sbLoad() yükler)\nwindow.SB_SVG=${JSON.stringify(SVG)};\n`;
+const o1=path.join(ROOT,'studio-boyama.js'),o2=path.join(ROOT,'studio-boyama-svg.js');
 if(sorun.length){console.error('studio-boyama:\n - '+sorun.join('\n - '));process.exit(1)}
-if(DENETLE){if(!fs.existsSync(out)||fs.readFileSync(out,'utf8')!==js){console.error('studio-boyama.js güncel değil: node tools/studio-boyama.mjs');process.exit(1)}console.log('studio-boyama: güncel ('+L.length+' sayfa)');process.exit(0)}
-fs.writeFileSync(out,js);console.log(`studio-boyama.js: ${L.length} sayfa (${[...new Set(L.map(p=>p.th))].join(', ')}), ${Math.round(js.length/1024)} KB`);
+if(DENETLE){const eski=[[o1,js1],[o2,js2]].filter(([f,s])=>!fs.existsSync(f)||fs.readFileSync(f,'utf8')!==s);if(eski.length){console.error('studio-boyama güncel değil: node tools/studio-boyama.mjs');process.exit(1)}console.log('studio-boyama: güncel ('+L.length+' sayfa)');process.exit(0)}
+fs.writeFileSync(o1,js1);fs.writeFileSync(o2,js2);
+const say={};for(const p of L)say[p.dif]=(say[p.dif]||0)+1;
+console.log(`studio-boyama: ${L.length} sayfa ${JSON.stringify(say)}, liste ${Math.round(js1.length/1024)} KB (açılış), çizim ${Math.round(js2.length/1024)} KB (gecikmeli)`);

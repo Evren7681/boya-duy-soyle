@@ -35,14 +35,42 @@
    "en": "sun",
    "tr": "güneş",
    "band": "3-4",
-   "freq": 17,
+   "freq": 20,
    "activities": [
     "pic_sun",
+    "spic_st2_nature_sun_easy",
+    "spic_st2_nature_sun_medium",
+    "spic_st2_nature_sun_hard",
     "step_sun",
-    "tale_windsun",
-    "story_fish",
-    "story_shapes",
-    "story_breakfast"
+    "tale_windsun"
+   ]
+  },
+  {
+   "en": "apple",
+   "tr": "elma",
+   "band": "3-4",
+   "freq": 18,
+   "activities": [
+    "pic_apple",
+    "spic_st2_food_apple_easy",
+    "spic_st2_food_apple_medium",
+    "spic_st2_food_apple_hard",
+    "step_apple",
+    "tale_bobo"
+   ]
+  },
+  {
+   "en": "rainbow",
+   "tr": "gökkuşağı",
+   "band": "3-4",
+   "freq": 18,
+   "activities": [
+    "pic_rainbow",
+    "spic_st2_nature_rainbow_easy",
+    "spic_st2_nature_rainbow_medium",
+    "spic_st2_nature_rainbow_hard",
+    "tale_duvar",
+    "ptale_rainbow_wall_studio"
    ]
   },
   {
@@ -60,45 +88,45 @@
    ]
   },
   {
-   "en": "apple",
-   "tr": "elma",
-   "band": "3-4",
-   "freq": 15,
-   "activities": [
-    "pic_apple",
-    "step_apple",
-    "tale_bobo",
-    "tale_wash",
-    "ptale_bobo_shares_apples",
-    "story_picnic"
-   ]
-  },
-  {
-   "en": "rainbow",
-   "tr": "gökkuşağı",
-   "band": "3-4",
-   "freq": 15,
-   "activities": [
-    "pic_rainbow",
-    "tale_duvar",
-    "ptale_rainbow_wall_studio",
-    "ptale_bobo_lost_rainbow",
-    "story_rainbow",
-    "story_rainyday"
-   ]
-  },
-  {
    "en": "cat",
    "tr": "kedi",
    "band": "3-4",
-   "freq": 13,
+   "freq": 15,
    "activities": [
     "pic_cat",
     "pic_pk_cat",
+    "spic_st1_animals_cat_easy",
+    "spic_st1_animals_cat_medium",
     "step_cat",
-    "tale_bremen",
-    "ptale_bobo_shares_apples",
-    "ptale_picnic_for_everyone"
+    "tale_bremen"
+   ]
+  },
+  {
+   "en": "duck",
+   "tr": "ördek",
+   "band": "3-4",
+   "freq": 13,
+   "activities": [
+    "pic_duck",
+    "spic_st2_animals_duck_easy",
+    "spic_st2_animals_duck_medium",
+    "spic_st2_animals_duck_hard",
+    "tale_duckling",
+    "story_fish"
+   ]
+  },
+  {
+   "en": "ball",
+   "tr": "top",
+   "band": "3-4",
+   "freq": 12,
+   "activities": [
+    "pic_ball",
+    "spic_st2_home_ball_easy",
+    "spic_st2_home_ball_medium",
+    "spic_st2_home_ball_hard",
+    "tale_turn",
+    "song_count"
    ]
   },
   {
@@ -116,6 +144,48 @@
    ]
   },
   {
+   "en": "cloud",
+   "tr": "bulut",
+   "band": "3-4",
+   "freq": 11,
+   "activities": [
+    "pic_cloud",
+    "spic_st2_nature_cloud_easy",
+    "spic_st2_nature_cloud_medium",
+    "spic_st2_nature_cloud_hard",
+    "ptale_sleepy_cloud_train",
+    "ptale_bobo_lost_rainbow"
+   ]
+  },
+  {
+   "en": "banana",
+   "tr": "muz",
+   "band": "3-4",
+   "freq": 11,
+   "activities": [
+    "pic_banana",
+    "spic_st2_food_banana_easy",
+    "spic_st2_food_banana_medium",
+    "spic_st2_food_banana_hard",
+    "story_picnic",
+    "song_fruits"
+   ]
+  },
+  {
+   "en": "dog",
+   "tr": "köpek",
+   "band": "3-4",
+   "freq": 10,
+   "activities": [
+    "pic_dog",
+    "spic_st1_animals_dog_easy",
+    "spic_st1_animals_dog_medium",
+    "tale_shepherd",
+    "tale_bremen",
+    "story_picnic"
+   ]
+  },
+  {
    "en": "blue",
    "tr": "mavi",
    "band": "3-4",
@@ -130,17 +200,31 @@
    ]
   },
   {
-   "en": "duck",
-   "tr": "ördek",
+   "en": "cake",
+   "tr": "pasta",
    "band": "3-4",
    "freq": 10,
    "activities": [
-    "pic_duck",
-    "tale_duckling",
-    "story_fish",
-    "song_count",
-    "song_animals",
-    "unit_p3"
+    "pic_cake",
+    "spic_st2_food_cake_easy",
+    "spic_st2_food_cake_medium",
+    "spic_st2_food_cake_hard",
+    "tale_redhood",
+    "story_picnic"
+   ]
+  },
+  {
+   "en": "sheep",
+   "tr": "koyun",
+   "band": "3-4",
+   "freq": 10,
+   "activities": [
+    "pic_sheep",
+    "spic_st2_animals_sheep_easy",
+    "spic_st2_animals_sheep_medium",
+    "spic_st2_animals_sheep_hard",
+    "tpic_sheep",
+    "tale_shepherd"
    ]
   },
   {
@@ -172,6 +256,20 @@
    ]
   },
   {
+   "en": "car",
+   "tr": "araba",
+   "band": "3-4",
+   "freq": 9,
+   "activities": [
+    "pic_car",
+    "spic_st2_vehicles_car_easy",
+    "spic_st2_vehicles_car_medium",
+    "spic_st2_vehicles_car_hard",
+    "step_car",
+    "song_wheels"
+   ]
+  },
+  {
    "en": "two",
    "tr": "iki",
    "band": "3-4",
@@ -183,20 +281,6 @@
     "game_count",
     "game_stars",
     "game_add"
-   ]
-  },
-  {
-   "en": "ball",
-   "tr": "top",
-   "band": "3-4",
-   "freq": 9,
-   "activities": [
-    "pic_ball",
-    "tale_turn",
-    "song_count",
-    "act_a_toys",
-    "act_a_colors",
-    "unit_p4"
    ]
   },
   {
@@ -242,16 +326,16 @@
    ]
   },
   {
-   "en": "dog",
-   "tr": "köpek",
+   "en": "cow",
+   "tr": "inek",
    "band": "3-4",
    "freq": 8,
    "activities": [
-    "pic_dog",
-    "tale_shepherd",
-    "tale_bremen",
-    "story_picnic",
-    "song_animals",
+    "pic_cow",
+    "spic_st2_animals_cow_easy",
+    "spic_st2_animals_cow_medium",
+    "spic_st2_animals_cow_hard",
+    "story_farm",
     "unit_p3"
    ]
   },
@@ -312,17 +396,17 @@
    ]
   },
   {
-   "en": "cloud",
-   "tr": "bulut",
+   "en": "bread",
+   "tr": "ekmek",
    "band": "3-4",
    "freq": 8,
    "activities": [
-    "pic_cloud",
-    "ptale_sleepy_cloud_train",
-    "ptale_bobo_lost_rainbow",
-    "story_rainyday",
-    "song_weather",
-    "unit_p7"
+    "pic_bread",
+    "spic_st2_food_bread_easy",
+    "spic_st2_food_bread_medium",
+    "spic_st2_food_bread_hard",
+    "tale_ant",
+    "tale_keloglan"
    ]
   },
   {
@@ -340,6 +424,20 @@
    ]
   },
   {
+   "en": "horse",
+   "tr": "at",
+   "band": "3-4",
+   "freq": 8,
+   "activities": [
+    "pic_horse",
+    "spic_st2_animals_horse_easy",
+    "spic_st2_animals_horse_medium",
+    "spic_st2_animals_horse_hard",
+    "story_farm",
+    "unit_p3"
+   ]
+  },
+  {
    "en": "three",
    "tr": "üç",
    "band": "3-4",
@@ -351,20 +449,6 @@
     "game_stars",
     "game_add",
     "game_park"
-   ]
-  },
-  {
-   "en": "banana",
-   "tr": "muz",
-   "band": "3-4",
-   "freq": 8,
-   "activities": [
-    "pic_banana",
-    "story_picnic",
-    "song_fruits",
-    "act_a_fruit",
-    "unit_p5",
-    "unit_u9"
    ]
   },
   {
@@ -410,34 +494,6 @@
    ]
   },
   {
-   "en": "cake",
-   "tr": "pasta",
-   "band": "3-4",
-   "freq": 7,
-   "activities": [
-    "pic_cake",
-    "tale_redhood",
-    "story_picnic",
-    "story_bayram",
-    "unit_p5",
-    "game_theater"
-   ]
-  },
-  {
-   "en": "sheep",
-   "tr": "koyun",
-   "band": "3-4",
-   "freq": 7,
-   "activities": [
-    "pic_sheep",
-    "tpic_sheep",
-    "tale_shepherd",
-    "story_farm",
-    "unit_p3",
-    "unit_u10"
-   ]
-  },
-  {
    "en": "triangle",
    "tr": "üçgen",
    "band": "3-4",
@@ -449,20 +505,6 @@
     "unit_p10",
     "game_shapes",
     "game_pattern"
-   ]
-  },
-  {
-   "en": "car",
-   "tr": "araba",
-   "band": "3-4",
-   "freq": 6,
-   "activities": [
-    "pic_car",
-    "step_car",
-    "song_wheels",
-    "unit_p4",
-    "game_train",
-    "room_103"
    ]
   },
   {
@@ -500,8 +542,8 @@
    "freq": 6,
    "activities": [
     "pic_drum",
-    "pic_st6_music_drum_easy",
-    "pic_st6_music_drum_medium",
+    "spic_st6_music_drum_easy",
+    "spic_st6_music_drum_medium",
     "act_a_toys",
     "unit_p4",
     "game_band"
@@ -533,19 +575,6 @@
     "game_weather",
     "ws_atelier",
     "ws_pix"
-   ]
-  },
-  {
-   "en": "cow",
-   "tr": "inek",
-   "band": "3-4",
-   "freq": 5,
-   "activities": [
-    "pic_cow",
-    "story_farm",
-    "unit_p3",
-    "unit_u10",
-    "game_farm"
    ]
   },
   {
@@ -637,32 +666,6 @@
     "tale_cinderella",
     "unit_p8",
     "ws_hunt"
-   ]
-  },
-  {
-   "en": "bread",
-   "tr": "ekmek",
-   "band": "3-4",
-   "freq": 5,
-   "activities": [
-    "pic_bread",
-    "tale_ant",
-    "tale_keloglan",
-    "story_breakfast",
-    "unit_p5"
-   ]
-  },
-  {
-   "en": "horse",
-   "tr": "at",
-   "band": "3-4",
-   "freq": 5,
-   "activities": [
-    "pic_horse",
-    "story_farm",
-    "unit_p3",
-    "unit_u10",
-    "game_toyshop"
    ]
   },
   {
@@ -967,112 +970,154 @@
    "en": "bird",
    "tr": "kuş",
    "band": "3-4",
-   "freq": 15,
+   "freq": 17,
    "activities": [
     "pic_bird",
     "pic_pk_bird",
+    "spic_st1_animals_bird_easy",
+    "spic_st1_animals_bird_medium",
     "step_bird",
-    "tale_kusun",
-    "ptale_thank_you_garden",
-    "ptale_whispering_owl_lullaby"
+    "tale_kusun"
    ]
   },
   {
    "en": "tree",
    "tr": "ağaç",
    "band": "3-4",
-   "freq": 14,
+   "freq": 17,
    "activities": [
     "pic_tree",
+    "spic_st2_nature_tree_easy",
+    "spic_st2_nature_tree_medium",
+    "spic_st2_nature_tree_hard",
     "step_tree",
-    "tale_race",
-    "tale_hansel",
-    "tale_lionmouse",
-    "tale_kusun"
+    "tale_race"
    ]
   },
   {
    "en": "bear",
    "tr": "ayı",
    "band": "3-4",
-   "freq": 13,
+   "freq": 16,
    "activities": [
     "pic_bear",
+    "spic_st2_animals_bear_easy",
+    "spic_st2_animals_bear_medium",
+    "spic_st2_animals_bear_hard",
     "tpic_bear",
-    "tale_bobo",
-    "tale_sorry",
-    "tale_calm",
-    "tale_damla"
+    "tale_bobo"
    ]
   },
   {
    "en": "fish",
    "tr": "balık",
    "band": "3-4",
-   "freq": 10,
+   "freq": 12,
    "activities": [
     "pic_fish",
+    "spic_st1_animals_fish_easy",
+    "spic_st1_animals_fish_medium",
     "step_fish",
     "story_fish",
-    "song_colors",
-    "act_a_yoga",
-    "act_a_sea"
-   ]
-  },
-  {
-   "en": "turtle",
-   "tr": "kaplumbağa",
-   "band": "3-4",
-   "freq": 9,
-   "activities": [
-    "pic_turtle",
-    "pic_pk_turtle",
-    "tale_race",
-    "ptale_water_drop_journey",
-    "unit_u8",
-    "game_ocean"
+    "song_colors"
    ]
   },
   {
    "en": "rocket",
    "tr": "roket",
    "band": "3-4",
-   "freq": 8,
+   "freq": 11,
    "activities": [
     "pic_rocket",
     "pic_pk_rocket",
-    "ptale_rocket_to_kindness_star",
-    "unit_u1",
-    "game_space",
-    "room_77"
+    "spic_st2_vehicles_rocket_easy",
+    "spic_st2_vehicles_rocket_medium",
+    "spic_st2_vehicles_rocket_hard",
+    "ptale_rocket_to_kindness_star"
+   ]
+  },
+  {
+   "en": "turtle",
+   "tr": "kaplumbağa",
+   "band": "3-4",
+   "freq": 11,
+   "activities": [
+    "pic_turtle",
+    "pic_pk_turtle",
+    "spic_st1_animals_turtle_easy",
+    "spic_st1_animals_turtle_medium",
+    "tale_race",
+    "ptale_water_drop_journey"
    ]
   },
   {
    "en": "strawberry",
    "tr": "çilek",
    "band": "3-4",
-   "freq": 8,
+   "freq": 11,
    "activities": [
     "pic_strawberry",
+    "spic_st2_food_strawberry_easy",
+    "spic_st2_food_strawberry_medium",
+    "spic_st2_food_strawberry_hard",
     "song_fruits",
-    "act_a_fruit",
-    "unit_u9",
-    "game_kitchen",
-    "room_73"
+    "act_a_fruit"
    ]
   },
   {
    "en": "elephant",
    "tr": "fil",
    "band": "3-4",
-   "freq": 6,
+   "freq": 8,
    "activities": [
     "pic_elephant",
     "pic_pk_elephant",
+    "spic_st1_animals_elephant_easy",
+    "spic_st1_animals_elephant_medium",
     "ptale_lion_and_tiny_mouse",
-    "act_a_animals",
-    "unit_u10",
-    "room_79"
+    "act_a_animals"
+   ]
+  },
+  {
+   "en": "lion",
+   "tr": "aslan",
+   "band": "3-4",
+   "freq": 7,
+   "activities": [
+    "pic_lion",
+    "spic_st1_animals_lion_easy",
+    "spic_st1_animals_lion_medium",
+    "tpic_lion",
+    "tale_lionmouse",
+    "ptale_lion_and_tiny_mouse"
+   ]
+  },
+  {
+   "en": "bus",
+   "tr": "otobüs",
+   "band": "3-4",
+   "freq": 6,
+   "activities": [
+    "pic_bus",
+    "spic_st2_vehicles_bus_easy",
+    "spic_st2_vehicles_bus_medium",
+    "spic_st2_vehicles_bus_hard",
+    "song_wheels",
+    "unit_u1"
+   ]
+  },
+  {
+   "en": "bicycle",
+   "tr": "bisiklet",
+   "band": "3-4",
+   "freq": 6,
+   "activities": [
+    "pic_bicycle",
+    "spic_st2_vehicles_bicycle_easy",
+    "spic_st2_vehicles_bicycle_medium",
+    "spic_st2_vehicles_bicycle_hard",
+    "unit_u6",
+    "game_train"
    ]
   },
   {
@@ -1089,16 +1134,29 @@
    ]
   },
   {
-   "en": "lion",
-   "tr": "aslan",
+   "en": "chair",
+   "tr": "sandalye",
    "band": "3-4",
    "freq": 5,
    "activities": [
-    "pic_lion",
-    "tpic_lion",
-    "tale_lionmouse",
-    "ptale_lion_and_tiny_mouse",
-    "unit_u10"
+    "pic_chair",
+    "spic_st2_home_chair_easy",
+    "spic_st2_home_chair_medium",
+    "spic_st2_home_chair_hard",
+    "unit_u3"
+   ]
+  },
+  {
+   "en": "clock",
+   "tr": "saat",
+   "band": "3-4",
+   "freq": 5,
+   "activities": [
+    "pic_clock",
+    "spic_st2_home_clock_easy",
+    "spic_st2_home_clock_medium",
+    "spic_st2_home_clock_hard",
+    "unit_u3"
    ]
   },
   {
@@ -1115,9 +1173,48 @@
    ]
   },
   {
+   "en": "pizza",
+   "tr": "pizza",
+   "band": "3-4",
+   "freq": 5,
+   "activities": [
+    "pic_pizza",
+    "spic_st2_food_pizza_easy",
+    "spic_st2_food_pizza_medium",
+    "spic_st2_food_pizza_hard",
+    "unit_u1"
+   ]
+  },
+  {
+   "en": "monkey",
+   "tr": "maymun",
+   "band": "3-4",
+   "freq": 5,
+   "activities": [
+    "pic_monkey",
+    "spic_st2_animals_monkey_easy",
+    "spic_st2_animals_monkey_medium",
+    "spic_st2_animals_monkey_hard",
+    "unit_u10"
+   ]
+  },
+  {
+   "en": "giraffe",
+   "tr": "zürafa",
+   "band": "5",
+   "freq": 5,
+   "activities": [
+    "pic_giraffe",
+    "spic_st2_animals_giraffe_easy",
+    "spic_st2_animals_giraffe_medium",
+    "spic_st2_animals_giraffe_hard",
+    "unit_u10"
+   ]
+  },
+  {
    "en": "globe",
    "tr": "küre",
-   "band": "3-4",
+   "band": "5",
    "freq": 4,
    "activities": [
     "pic_globe",
@@ -1129,7 +1226,7 @@
   {
    "en": "bucket",
    "tr": "kova",
-   "band": "3-4",
+   "band": "5",
    "freq": 4,
    "activities": [
     "pic_bucket",
@@ -1141,19 +1238,19 @@
   {
    "en": "guitar",
    "tr": "gitar",
-   "band": "3-4",
+   "band": "5",
    "freq": 4,
    "activities": [
     "pic_guitar",
-    "pic_st6_music_guitar_easy",
-    "pic_st6_music_guitar_medium",
+    "spic_st6_music_guitar_easy",
+    "spic_st6_music_guitar_medium",
     "unit_u1"
    ]
   },
   {
    "en": "scooter",
    "tr": "scooter",
-   "band": "3-4",
+   "band": "5",
    "freq": 4,
    "activities": [
     "pic_scooter",
@@ -1163,20 +1260,9 @@
    ]
   },
   {
-   "en": "bus",
-   "tr": "otobüs",
-   "band": "3-4",
-   "freq": 3,
-   "activities": [
-    "pic_bus",
-    "song_wheels",
-    "unit_u1"
-   ]
-  },
-  {
    "en": "lemon",
    "tr": "limon",
-   "band": "3-4",
+   "band": "5",
    "freq": 3,
    "activities": [
     "pic_lemon",
@@ -1215,17 +1301,6 @@
     "pic_pencil",
     "unit_u3",
     "game_trace"
-   ]
-  },
-  {
-   "en": "bicycle",
-   "tr": "bisiklet",
-   "band": "5",
-   "freq": 3,
-   "activities": [
-    "pic_bicycle",
-    "unit_u6",
-    "game_train"
    ]
   },
   {
@@ -1272,26 +1347,6 @@
    ]
   },
   {
-   "en": "chair",
-   "tr": "sandalye",
-   "band": "5",
-   "freq": 2,
-   "activities": [
-    "pic_chair",
-    "unit_u3"
-   ]
-  },
-  {
-   "en": "clock",
-   "tr": "saat",
-   "band": "5",
-   "freq": 2,
-   "activities": [
-    "pic_clock",
-    "unit_u3"
-   ]
-  },
-  {
    "en": "donut",
    "tr": "donut",
    "band": "5",
@@ -1309,16 +1364,6 @@
    "activities": [
     "pic_peach",
     "unit_u9"
-   ]
-  },
-  {
-   "en": "pizza",
-   "tr": "pizza",
-   "band": "5",
-   "freq": 2,
-   "activities": [
-    "pic_pizza",
-    "unit_u1"
    ]
   },
   {
@@ -1382,16 +1427,6 @@
    ]
   },
   {
-   "en": "monkey",
-   "tr": "maymun",
-   "band": "5",
-   "freq": 2,
-   "activities": [
-    "pic_monkey",
-    "unit_u10"
-   ]
-  },
-  {
    "en": "parrot",
    "tr": "papağan",
    "band": "5",
@@ -1399,16 +1434,6 @@
    "activities": [
     "pic_parrot",
     "unit_u8"
-   ]
-  },
-  {
-   "en": "giraffe",
-   "tr": "zürafa",
-   "band": "5",
-   "freq": 2,
-   "activities": [
-    "pic_giraffe",
-    "unit_u10"
    ]
   },
   {
@@ -1465,70 +1490,154 @@
    "en": "boat",
    "tr": "tekne",
    "band": "5",
-   "freq": 13,
+   "freq": 16,
    "activities": [
     "pic_boat",
     "pic_pk_boat",
-    "step_boat",
-    "ptale_two_little_bridges",
-    "ptale_brave_little_boat",
-    "ptale_dream_lantern_pond"
+    "spic_st2_vehicles_boat_easy",
+    "spic_st2_vehicles_boat_medium",
+    "spic_st2_vehicles_boat_hard",
+    "step_boat"
    ]
   },
   {
    "en": "house",
    "tr": "ev",
    "band": "5",
-   "freq": 13,
+   "freq": 16,
    "activities": [
     "pic_house",
+    "spic_st2_home_house_easy",
+    "spic_st2_home_house_medium",
+    "spic_st2_home_house_hard",
     "step_house",
-    "tale_ant",
-    "tale_hansel",
-    "tale_pigs",
-    "tale_pinocchio"
+    "tale_ant"
    ]
   },
   {
    "en": "owl",
    "tr": "baykuş",
    "band": "5",
-   "freq": 9,
+   "freq": 12,
    "activities": [
     "pic_owl",
+    "spic_st2_animals_owl_easy",
+    "spic_st2_animals_owl_medium",
+    "spic_st2_animals_owl_hard",
     "step_owl",
-    "ptale_whispering_owl_lullaby",
-    "song_animals",
-    "song_goodnight",
-    "game_winter"
+    "ptale_whispering_owl_lullaby"
    ]
   },
   {
    "en": "moon",
    "tr": "ay",
    "band": "5",
-   "freq": 9,
+   "freq": 12,
    "activities": [
     "pic_moon",
+    "spic_st2_nature_moon_easy",
+    "spic_st2_nature_moon_medium",
+    "spic_st2_nature_moon_hard",
     "ptale_goodnight_moon_blanket",
-    "ptale_bobo_lost_rainbow",
-    "story_bathbed",
-    "song_goodnight",
-    "act_a_calm"
+    "ptale_bobo_lost_rainbow"
    ]
   },
   {
    "en": "frog",
    "tr": "kurbağa",
    "band": "5",
-   "freq": 8,
+   "freq": 10,
    "activities": [
     "pic_frog",
+    "spic_st1_animals_frog_easy",
+    "spic_st1_animals_frog_medium",
     "story_rainbow",
     "story_rainyday",
-    "song_colors",
-    "act_a_yoga",
-    "act_a_animals"
+    "song_colors"
+   ]
+  },
+  {
+   "en": "train",
+   "tr": "tren",
+   "band": "5",
+   "freq": 10,
+   "activities": [
+    "pic_train",
+    "pic_pk_train",
+    "spic_st2_vehicles_train_easy",
+    "spic_st2_vehicles_train_medium",
+    "spic_st2_vehicles_train_hard",
+    "ptale_tidy_treehouse"
+   ]
+  },
+  {
+   "en": "butterfly",
+   "tr": "kelebek",
+   "band": "5",
+   "freq": 10,
+   "activities": [
+    "pic_butterfly",
+    "pic_pk_butterfly",
+    "spic_st2_animals_butterfly_easy",
+    "spic_st2_animals_butterfly_medium",
+    "spic_st2_animals_butterfly_hard",
+    "tale_duvar"
+   ]
+  },
+  {
+   "en": "flower",
+   "tr": "çiçek",
+   "band": "5",
+   "freq": 9,
+   "activities": [
+    "pic_flower",
+    "spic_st2_nature_flower_easy",
+    "spic_st2_nature_flower_medium",
+    "spic_st2_nature_flower_hard",
+    "step_flower",
+    "tale_redhood"
+   ]
+  },
+  {
+   "en": "bed",
+   "tr": "yatak",
+   "band": "5",
+   "freq": 8,
+   "activities": [
+    "pic_bed",
+    "spic_st2_home_bed_easy",
+    "spic_st2_home_bed_medium",
+    "spic_st2_home_bed_hard",
+    "ptale_little_star_finds_bed",
+    "story_bathbed"
+   ]
+  },
+  {
+   "en": "carrot",
+   "tr": "havuç",
+   "band": "5",
+   "freq": 8,
+   "activities": [
+    "pic_carrot",
+    "spic_st2_food_carrot_easy",
+    "spic_st2_food_carrot_medium",
+    "spic_st2_food_carrot_hard",
+    "game_feed",
+    "game_kitchen"
+   ]
+  },
+  {
+   "en": "rabbit",
+   "tr": "tavşan",
+   "band": "5",
+   "freq": 8,
+   "activities": [
+    "pic_hare",
+    "spic_st1_animals_rabbit_easy",
+    "spic_st1_animals_rabbit_medium",
+    "tpic_hare",
+    "tale_race",
+    "tale_bobo"
    ]
   },
   {
@@ -1546,17 +1655,17 @@
    ]
   },
   {
-   "en": "train",
-   "tr": "tren",
+   "en": "plane",
+   "tr": "uçak",
    "band": "5",
    "freq": 7,
    "activities": [
-    "pic_train",
-    "pic_pk_train",
-    "ptale_tidy_treehouse",
-    "ptale_sleepy_cloud_train",
+    "pic_plane",
+    "spic_st2_vehicles_plane_easy",
+    "spic_st2_vehicles_plane_medium",
+    "spic_st2_vehicles_plane_hard",
     "song_wheels",
-    "game_theater"
+    "game_train"
    ]
   },
   {
@@ -1574,45 +1683,59 @@
    ]
   },
   {
-   "en": "butterfly",
-   "tr": "kelebek",
-   "band": "5",
-   "freq": 7,
-   "activities": [
-    "pic_butterfly",
-    "pic_pk_butterfly",
-    "tale_duvar",
-    "ptale_rainbow_wall_studio",
-    "ptale_butterfly_colors",
-    "game_meadow"
-   ]
-  },
-  {
-   "en": "flower",
-   "tr": "çiçek",
+   "en": "bee",
+   "tr": "arı",
    "band": "5",
    "freq": 6,
    "activities": [
-    "pic_flower",
-    "step_flower",
-    "tale_redhood",
-    "tale_damla",
+    "pic_bee",
+    "spic_st1_animals_bee_easy",
+    "spic_st1_animals_bee_medium",
+    "story_picnic",
+    "song_animals",
+    "game_farm"
+   ]
+  },
+  {
+   "en": "cup",
+   "tr": "fincan",
+   "band": "5",
+   "freq": 6,
+   "activities": [
+    "pic_cup",
+    "spic_st2_home_cup_easy",
+    "spic_st2_home_cup_medium",
+    "spic_st2_home_cup_hard",
+    "ws_hunt",
+    "room_104"
+   ]
+  },
+  {
+   "en": "lamp",
+   "tr": "lamba",
+   "band": "5",
+   "freq": 6,
+   "activities": [
+    "pic_lamp",
+    "spic_st2_home_lamp_easy",
+    "spic_st2_home_lamp_medium",
+    "spic_st2_home_lamp_hard",
+    "game_routine",
+    "game_library"
+   ]
+  },
+  {
+   "en": "snail",
+   "tr": "salyangoz",
+   "band": "5",
+   "freq": 6,
+   "activities": [
+    "pic_snail",
+    "spic_st2_animals_snail_easy",
+    "spic_st2_animals_snail_medium",
+    "spic_st2_animals_snail_hard",
     "story_rainbow",
-    "ws_terra"
-   ]
-  },
-  {
-   "en": "rabbit",
-   "tr": "tavşan",
-   "band": "5",
-   "freq": 6,
-   "activities": [
-    "pic_hare",
-    "tpic_hare",
-    "tale_race",
-    "tale_bobo",
-    "act_a_animals",
-    "game_memory"
+    "game_meadow"
    ]
   },
   {
@@ -1630,16 +1753,17 @@
    ]
   },
   {
-   "en": "bed",
-   "tr": "yatak",
+   "en": "fire truck",
+   "tr": "itfaiye aracı",
    "band": "5",
-   "freq": 5,
+   "freq": 6,
    "activities": [
-    "pic_bed",
-    "ptale_little_star_finds_bed",
-    "story_bathbed",
-    "song_goodnight",
-    "act_a_snow"
+    "pic_firetruck",
+    "spic_st2_vehicles_fire_truck_easy",
+    "spic_st2_vehicles_fire_truck_medium",
+    "spic_st2_vehicles_fire_truck_hard",
+    "ptale_bobo_lost_rainbow",
+    "game_garage"
    ]
   },
   {
@@ -1721,19 +1845,6 @@
    ]
   },
   {
-   "en": "carrot",
-   "tr": "havuç",
-   "band": "5",
-   "freq": 5,
-   "activities": [
-    "pic_carrot",
-    "game_feed",
-    "game_kitchen",
-    "room_88",
-    "mini_88"
-   ]
-  },
-  {
    "en": "pumpkin",
    "tr": "balkabağı",
    "band": "5",
@@ -1744,18 +1855,6 @@
     "tale_cinderella",
     "room_88",
     "mini_88"
-   ]
-  },
-  {
-   "en": "bee",
-   "tr": "arı",
-   "band": "5",
-   "freq": 4,
-   "activities": [
-    "pic_bee",
-    "story_picnic",
-    "song_animals",
-    "game_farm"
    ]
   },
   {
@@ -1771,15 +1870,15 @@
    ]
   },
   {
-   "en": "plane",
-   "tr": "uçak",
+   "en": "ice cream",
+   "tr": "dondurma",
    "band": "5",
    "freq": 4,
    "activities": [
-    "pic_plane",
-    "song_wheels",
-    "game_train",
-    "game_crafts"
+    "pic_icecream",
+    "spic_st2_food_ice_cream_easy",
+    "spic_st2_food_ice_cream_medium",
+    "spic_st2_food_ice_cream_hard"
    ]
   },
   {
@@ -1806,17 +1905,6 @@
    ]
   },
   {
-   "en": "cup",
-   "tr": "fincan",
-   "band": "5",
-   "freq": 3,
-   "activities": [
-    "pic_cup",
-    "ws_hunt",
-    "room_104"
-   ]
-  },
-  {
    "en": "cape",
    "tr": "pelerin",
    "band": "5",
@@ -1836,17 +1924,6 @@
     "pic_leaf",
     "room_108",
     "room_109"
-   ]
-  },
-  {
-   "en": "snail",
-   "tr": "salyangoz",
-   "band": "5",
-   "freq": 3,
-   "activities": [
-    "pic_snail",
-    "story_rainbow",
-    "game_meadow"
    ]
   },
   {
@@ -1889,8 +1966,8 @@
    "freq": 3,
    "activities": [
     "pic_planet",
-    "pic_st6_space_planet_easy",
-    "pic_st6_space_planet_medium"
+    "spic_st6_space_planet_easy",
+    "spic_st6_space_planet_medium"
    ]
   },
   {
@@ -1905,25 +1982,25 @@
    ]
   },
   {
+   "en": "mountain",
+   "tr": "dağ",
+   "band": "5",
+   "freq": 3,
+   "activities": [
+    "spic_st2_nature_mountain_easy",
+    "spic_st2_nature_mountain_medium",
+    "spic_st2_nature_mountain_hard"
+   ]
+  },
+  {
    "en": "astronaut",
    "tr": "astronot",
    "band": "5",
    "freq": 3,
    "activities": [
     "pic_astronaut",
-    "pic_st6_space_astronaut_easy",
-    "pic_st6_space_astronaut_medium"
-   ]
-  },
-  {
-   "en": "fire truck",
-   "tr": "itfaiye aracı",
-   "band": "5",
-   "freq": 3,
-   "activities": [
-    "pic_firetruck",
-    "ptale_bobo_lost_rainbow",
-    "game_garage"
+    "spic_st6_space_astronaut_easy",
+    "spic_st6_space_astronaut_medium"
    ]
   },
   {
@@ -2107,9 +2184,18 @@
    ]
   },
   {
+   "en": "brown",
+   "tr": "kahverengi",
+   "band": "6-7",
+   "freq": 1,
+   "activities": [
+    "unit_u5"
+   ]
+  },
+  {
    "en": "candy house",
    "tr": "şeker ev",
-   "band": "5",
+   "band": "6-7",
    "freq": 2,
    "activities": [
     "tpic_candyhouse",
@@ -2119,7 +2205,7 @@
   {
    "en": "chef",
    "tr": "aşçı",
-   "band": "5",
+   "band": "6-7",
    "freq": 1,
    "activities": [
     "pic_chef"
@@ -2128,19 +2214,10 @@
   {
    "en": "ship",
    "tr": "gemi",
-   "band": "5",
-   "freq": 1,
-   "activities": [
-    "pic_ship"
-   ]
-  },
-  {
-   "en": "brown",
-   "tr": "kahverengi",
    "band": "6-7",
    "freq": 1,
    "activities": [
-    "unit_u5"
+    "pic_ship"
    ]
   },
   {
@@ -2468,17 +2545,6 @@
     "ptale_brave_little_boat",
     "game_train",
     "room_85"
-   ]
-  },
-  {
-   "en": "lamp",
-   "tr": "lamba",
-   "band": "6-7",
-   "freq": 3,
-   "activities": [
-    "pic_lamp",
-    "game_routine",
-    "game_library"
    ]
   },
   {
@@ -3116,24 +3182,6 @@
    "freq": 1,
    "activities": [
     "room_89"
-   ]
-  },
-  {
-   "en": "meatballs",
-   "tr": "köfte",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_meatball"
-   ]
-  },
-  {
-   "en": "moonlight",
-   "tr": "ay ışığı",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "room_79"
    ]
   }
  ],

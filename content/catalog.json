@@ -16,7 +16,7 @@
   "müzik"
  ],
  "counts": {
-  "coloring": 336,
+  "coloring": 476,
   "step_drawing": 15,
   "tale": 46,
   "picture_book": 10,
@@ -29,7 +29,7 @@
   "discovery_room": 36,
   "mini_game": 10
  },
- "total": 590,
+ "total": 730,
  "activities": [
   {
    "id": "pic_cat",
@@ -6058,178 +6058,6 @@
    ]
   },
   {
-   "id": "pic_st6_space_planet_easy",
-   "type": "coloring",
-   "title_tr": "gezegen",
-   "title_en": "planet",
-   "source": "data.js PICS",
-   "theme": "sky",
-   "premium": false,
-   "regions": 5,
-   "meb_skill": [
-    "sanat",
-    "fen"
-   ],
-   "age_band": [
-    "3-4",
-    "5",
-    "6-7"
-   ],
-   "words_en": [
-    "planet"
-   ]
-  },
-  {
-   "id": "pic_st6_space_planet_medium",
-   "type": "coloring",
-   "title_tr": "gezegen",
-   "title_en": "planet",
-   "source": "data.js PICS",
-   "theme": "sky",
-   "premium": false,
-   "regions": 11,
-   "meb_skill": [
-    "sanat",
-    "fen"
-   ],
-   "age_band": [
-    "5",
-    "6-7"
-   ],
-   "words_en": [
-    "planet"
-   ]
-  },
-  {
-   "id": "pic_st6_space_astronaut_easy",
-   "type": "coloring",
-   "title_tr": "astronot",
-   "title_en": "astronaut",
-   "source": "data.js PICS",
-   "theme": "sky",
-   "premium": false,
-   "regions": 6,
-   "meb_skill": [
-    "sanat",
-    "fen"
-   ],
-   "age_band": [
-    "3-4",
-    "5",
-    "6-7"
-   ],
-   "words_en": [
-    "astronaut"
-   ]
-  },
-  {
-   "id": "pic_st6_space_astronaut_medium",
-   "type": "coloring",
-   "title_tr": "astronot",
-   "title_en": "astronaut",
-   "source": "data.js PICS",
-   "theme": "sky",
-   "premium": false,
-   "regions": 12,
-   "meb_skill": [
-    "sanat",
-    "fen"
-   ],
-   "age_band": [
-    "5",
-    "6-7"
-   ],
-   "words_en": [
-    "astronaut"
-   ]
-  },
-  {
-   "id": "pic_st6_music_drum_easy",
-   "type": "coloring",
-   "title_tr": "davul",
-   "title_en": "drum",
-   "source": "data.js PICS",
-   "theme": "music",
-   "premium": false,
-   "regions": 5,
-   "meb_skill": [
-    "sanat",
-    "müzik"
-   ],
-   "age_band": [
-    "3-4",
-    "5",
-    "6-7"
-   ],
-   "words_en": [
-    "drum"
-   ]
-  },
-  {
-   "id": "pic_st6_music_drum_medium",
-   "type": "coloring",
-   "title_tr": "davul",
-   "title_en": "drum",
-   "source": "data.js PICS",
-   "theme": "music",
-   "premium": false,
-   "regions": 10,
-   "meb_skill": [
-    "sanat",
-    "müzik"
-   ],
-   "age_band": [
-    "5",
-    "6-7"
-   ],
-   "words_en": [
-    "drum"
-   ]
-  },
-  {
-   "id": "pic_st6_music_guitar_easy",
-   "type": "coloring",
-   "title_tr": "gitar",
-   "title_en": "guitar",
-   "source": "data.js PICS",
-   "theme": "music",
-   "premium": false,
-   "regions": 5,
-   "meb_skill": [
-    "sanat",
-    "müzik"
-   ],
-   "age_band": [
-    "3-4",
-    "5",
-    "6-7"
-   ],
-   "words_en": [
-    "guitar"
-   ]
-  },
-  {
-   "id": "pic_st6_music_guitar_medium",
-   "type": "coloring",
-   "title_tr": "gitar",
-   "title_en": "guitar",
-   "source": "data.js PICS",
-   "theme": "music",
-   "premium": false,
-   "regions": 11,
-   "meb_skill": [
-    "sanat",
-    "müzik"
-   ],
-   "age_band": [
-    "5",
-    "6-7"
-   ],
-   "words_en": [
-    "guitar"
-   ]
-  },
-  {
    "id": "pic_pk_cat",
    "type": "coloring",
    "title_tr": "kedi",
@@ -6806,6 +6634,2818 @@
    ],
    "words_en": [
     "mushroom cottage"
+   ]
+  },
+  {
+   "id": "spic_st1_animals_cat_easy",
+   "type": "coloring",
+   "title_tr": "kedi",
+   "title_en": "cat",
+   "source": "studio-boyama.js (Studio S1, easy)",
+   "theme": "pets",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "cat"
+   ]
+  },
+  {
+   "id": "spic_st1_animals_cat_medium",
+   "type": "coloring",
+   "title_tr": "kedi",
+   "title_en": "cat",
+   "source": "studio-boyama.js (Studio S1, medium)",
+   "theme": "pets",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "cat"
+   ]
+  },
+  {
+   "id": "spic_st1_animals_dog_easy",
+   "type": "coloring",
+   "title_tr": "köpek",
+   "title_en": "dog",
+   "source": "studio-boyama.js (Studio S1, easy)",
+   "theme": "pets",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "dog"
+   ]
+  },
+  {
+   "id": "spic_st1_animals_dog_medium",
+   "type": "coloring",
+   "title_tr": "köpek",
+   "title_en": "dog",
+   "source": "studio-boyama.js (Studio S1, medium)",
+   "theme": "pets",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "dog"
+   ]
+  },
+  {
+   "id": "spic_st1_animals_fish_easy",
+   "type": "coloring",
+   "title_tr": "balık",
+   "title_en": "fish",
+   "source": "studio-boyama.js (Studio S1, easy)",
+   "theme": "sea",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "fish"
+   ]
+  },
+  {
+   "id": "spic_st1_animals_fish_medium",
+   "type": "coloring",
+   "title_tr": "balık",
+   "title_en": "fish",
+   "source": "studio-boyama.js (Studio S1, medium)",
+   "theme": "sea",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "fish"
+   ]
+  },
+  {
+   "id": "spic_st1_animals_turtle_easy",
+   "type": "coloring",
+   "title_tr": "kaplumbağa",
+   "title_en": "turtle",
+   "source": "studio-boyama.js (Studio S1, easy)",
+   "theme": "sea",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "turtle"
+   ]
+  },
+  {
+   "id": "spic_st1_animals_turtle_medium",
+   "type": "coloring",
+   "title_tr": "kaplumbağa",
+   "title_en": "turtle",
+   "source": "studio-boyama.js (Studio S1, medium)",
+   "theme": "sea",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "turtle"
+   ]
+  },
+  {
+   "id": "spic_st1_animals_rabbit_easy",
+   "type": "coloring",
+   "title_tr": "tavşan",
+   "title_en": "rabbit",
+   "source": "studio-boyama.js (Studio S1, easy)",
+   "theme": "pets",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "rabbit"
+   ]
+  },
+  {
+   "id": "spic_st1_animals_rabbit_medium",
+   "type": "coloring",
+   "title_tr": "tavşan",
+   "title_en": "rabbit",
+   "source": "studio-boyama.js (Studio S1, medium)",
+   "theme": "pets",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "rabbit"
+   ]
+  },
+  {
+   "id": "spic_st1_animals_bird_easy",
+   "type": "coloring",
+   "title_tr": "kuş",
+   "title_en": "bird",
+   "source": "studio-boyama.js (Studio S1, easy)",
+   "theme": "birds",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "bird"
+   ]
+  },
+  {
+   "id": "spic_st1_animals_bird_medium",
+   "type": "coloring",
+   "title_tr": "kuş",
+   "title_en": "bird",
+   "source": "studio-boyama.js (Studio S1, medium)",
+   "theme": "birds",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "bird"
+   ]
+  },
+  {
+   "id": "spic_st1_animals_frog_easy",
+   "type": "coloring",
+   "title_tr": "kurbağa",
+   "title_en": "frog",
+   "source": "studio-boyama.js (Studio S1, easy)",
+   "theme": "pets",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "frog"
+   ]
+  },
+  {
+   "id": "spic_st1_animals_frog_medium",
+   "type": "coloring",
+   "title_tr": "kurbağa",
+   "title_en": "frog",
+   "source": "studio-boyama.js (Studio S1, medium)",
+   "theme": "pets",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "frog"
+   ]
+  },
+  {
+   "id": "spic_st1_animals_lion_easy",
+   "type": "coloring",
+   "title_tr": "aslan",
+   "title_en": "lion",
+   "source": "studio-boyama.js (Studio S1, easy)",
+   "theme": "wild",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "lion"
+   ]
+  },
+  {
+   "id": "spic_st1_animals_lion_medium",
+   "type": "coloring",
+   "title_tr": "aslan",
+   "title_en": "lion",
+   "source": "studio-boyama.js (Studio S1, medium)",
+   "theme": "wild",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "lion"
+   ]
+  },
+  {
+   "id": "spic_st1_animals_elephant_easy",
+   "type": "coloring",
+   "title_tr": "fil",
+   "title_en": "elephant",
+   "source": "studio-boyama.js (Studio S1, easy)",
+   "theme": "wild",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "elephant"
+   ]
+  },
+  {
+   "id": "spic_st1_animals_elephant_medium",
+   "type": "coloring",
+   "title_tr": "fil",
+   "title_en": "elephant",
+   "source": "studio-boyama.js (Studio S1, medium)",
+   "theme": "wild",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "elephant"
+   ]
+  },
+  {
+   "id": "spic_st1_animals_bee_easy",
+   "type": "coloring",
+   "title_tr": "arı",
+   "title_en": "bee",
+   "source": "studio-boyama.js (Studio S1, easy)",
+   "theme": "bugs",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "bee"
+   ]
+  },
+  {
+   "id": "spic_st1_animals_bee_medium",
+   "type": "coloring",
+   "title_tr": "arı",
+   "title_en": "bee",
+   "source": "studio-boyama.js (Studio S1, medium)",
+   "theme": "bugs",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "bee"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_cow_easy",
+   "type": "coloring",
+   "title_tr": "inek",
+   "title_en": "cow",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "farm",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "cow"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_cow_medium",
+   "type": "coloring",
+   "title_tr": "inek",
+   "title_en": "cow",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "farm",
+   "regions": 13,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "cow"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_cow_hard",
+   "type": "coloring",
+   "title_tr": "inek",
+   "title_en": "cow",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "farm",
+   "regions": 24,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "cow"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_horse_easy",
+   "type": "coloring",
+   "title_tr": "at",
+   "title_en": "horse",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "farm",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "horse"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_horse_medium",
+   "type": "coloring",
+   "title_tr": "at",
+   "title_en": "horse",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "farm",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "horse"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_horse_hard",
+   "type": "coloring",
+   "title_tr": "at",
+   "title_en": "horse",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "farm",
+   "regions": 23,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "horse"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_sheep_easy",
+   "type": "coloring",
+   "title_tr": "koyun",
+   "title_en": "sheep",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "farm",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "sheep"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_sheep_medium",
+   "type": "coloring",
+   "title_tr": "koyun",
+   "title_en": "sheep",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "farm",
+   "regions": 13,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "sheep"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_sheep_hard",
+   "type": "coloring",
+   "title_tr": "koyun",
+   "title_en": "sheep",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "farm",
+   "regions": 24,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "sheep"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_duck_easy",
+   "type": "coloring",
+   "title_tr": "ördek",
+   "title_en": "duck",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "farm",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "duck"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_duck_medium",
+   "type": "coloring",
+   "title_tr": "ördek",
+   "title_en": "duck",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "farm",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "duck"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_duck_hard",
+   "type": "coloring",
+   "title_tr": "ördek",
+   "title_en": "duck",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "farm",
+   "regions": 23,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "duck"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_owl_easy",
+   "type": "coloring",
+   "title_tr": "baykuş",
+   "title_en": "owl",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "birds",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "owl"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_owl_medium",
+   "type": "coloring",
+   "title_tr": "baykuş",
+   "title_en": "owl",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "birds",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "owl"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_owl_hard",
+   "type": "coloring",
+   "title_tr": "baykuş",
+   "title_en": "owl",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "birds",
+   "regions": 26,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "owl"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_butterfly_easy",
+   "type": "coloring",
+   "title_tr": "kelebek",
+   "title_en": "butterfly",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "bugs",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "butterfly"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_butterfly_medium",
+   "type": "coloring",
+   "title_tr": "kelebek",
+   "title_en": "butterfly",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "bugs",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "butterfly"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_butterfly_hard",
+   "type": "coloring",
+   "title_tr": "kelebek",
+   "title_en": "butterfly",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "bugs",
+   "regions": 23,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "butterfly"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_snail_easy",
+   "type": "coloring",
+   "title_tr": "salyangoz",
+   "title_en": "snail",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "bugs",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "snail"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_snail_medium",
+   "type": "coloring",
+   "title_tr": "salyangoz",
+   "title_en": "snail",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "bugs",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "snail"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_snail_hard",
+   "type": "coloring",
+   "title_tr": "salyangoz",
+   "title_en": "snail",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "bugs",
+   "regions": 25,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "snail"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_giraffe_easy",
+   "type": "coloring",
+   "title_tr": "zürafa",
+   "title_en": "giraffe",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "wild",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "giraffe"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_giraffe_medium",
+   "type": "coloring",
+   "title_tr": "zürafa",
+   "title_en": "giraffe",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "wild",
+   "regions": 13,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "giraffe"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_giraffe_hard",
+   "type": "coloring",
+   "title_tr": "zürafa",
+   "title_en": "giraffe",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "wild",
+   "regions": 24,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "giraffe"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_bear_easy",
+   "type": "coloring",
+   "title_tr": "ayı",
+   "title_en": "bear",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "wild",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "bear"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_bear_medium",
+   "type": "coloring",
+   "title_tr": "ayı",
+   "title_en": "bear",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "wild",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "bear"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_bear_hard",
+   "type": "coloring",
+   "title_tr": "ayı",
+   "title_en": "bear",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "wild",
+   "regions": 22,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "bear"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_monkey_easy",
+   "type": "coloring",
+   "title_tr": "maymun",
+   "title_en": "monkey",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "wild",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "monkey"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_monkey_medium",
+   "type": "coloring",
+   "title_tr": "maymun",
+   "title_en": "monkey",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "wild",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "monkey"
+   ]
+  },
+  {
+   "id": "spic_st2_animals_monkey_hard",
+   "type": "coloring",
+   "title_tr": "maymun",
+   "title_en": "monkey",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "wild",
+   "regions": 22,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "monkey"
+   ]
+  },
+  {
+   "id": "spic_st2_food_apple_easy",
+   "type": "coloring",
+   "title_tr": "elma",
+   "title_en": "apple",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "fruits",
+   "regions": 4,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "apple"
+   ]
+  },
+  {
+   "id": "spic_st2_food_apple_medium",
+   "type": "coloring",
+   "title_tr": "elma",
+   "title_en": "apple",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "fruits",
+   "regions": 10,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "apple"
+   ]
+  },
+  {
+   "id": "spic_st2_food_apple_hard",
+   "type": "coloring",
+   "title_tr": "elma",
+   "title_en": "apple",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "fruits",
+   "regions": 20,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "apple"
+   ]
+  },
+  {
+   "id": "spic_st2_food_banana_easy",
+   "type": "coloring",
+   "title_tr": "muz",
+   "title_en": "banana",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "fruits",
+   "regions": 4,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "banana"
+   ]
+  },
+  {
+   "id": "spic_st2_food_banana_medium",
+   "type": "coloring",
+   "title_tr": "muz",
+   "title_en": "banana",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "fruits",
+   "regions": 10,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "banana"
+   ]
+  },
+  {
+   "id": "spic_st2_food_banana_hard",
+   "type": "coloring",
+   "title_tr": "muz",
+   "title_en": "banana",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "fruits",
+   "regions": 20,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "banana"
+   ]
+  },
+  {
+   "id": "spic_st2_food_cake_easy",
+   "type": "coloring",
+   "title_tr": "pasta",
+   "title_en": "cake",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "sweets",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "cake"
+   ]
+  },
+  {
+   "id": "spic_st2_food_cake_medium",
+   "type": "coloring",
+   "title_tr": "pasta",
+   "title_en": "cake",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "sweets",
+   "regions": 13,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "cake"
+   ]
+  },
+  {
+   "id": "spic_st2_food_cake_hard",
+   "type": "coloring",
+   "title_tr": "pasta",
+   "title_en": "cake",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "sweets",
+   "regions": 25,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "cake"
+   ]
+  },
+  {
+   "id": "spic_st2_food_bread_easy",
+   "type": "coloring",
+   "title_tr": "ekmek",
+   "title_en": "bread",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "breakfast",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "bread"
+   ]
+  },
+  {
+   "id": "spic_st2_food_bread_medium",
+   "type": "coloring",
+   "title_tr": "ekmek",
+   "title_en": "bread",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "breakfast",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "bread"
+   ]
+  },
+  {
+   "id": "spic_st2_food_bread_hard",
+   "type": "coloring",
+   "title_tr": "ekmek",
+   "title_en": "bread",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "breakfast",
+   "regions": 23,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "bread"
+   ]
+  },
+  {
+   "id": "spic_st2_food_carrot_easy",
+   "type": "coloring",
+   "title_tr": "havuç",
+   "title_en": "carrot",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "veg",
+   "regions": 4,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "carrot"
+   ]
+  },
+  {
+   "id": "spic_st2_food_carrot_medium",
+   "type": "coloring",
+   "title_tr": "havuç",
+   "title_en": "carrot",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "veg",
+   "regions": 10,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "carrot"
+   ]
+  },
+  {
+   "id": "spic_st2_food_carrot_hard",
+   "type": "coloring",
+   "title_tr": "havuç",
+   "title_en": "carrot",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "veg",
+   "regions": 21,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "carrot"
+   ]
+  },
+  {
+   "id": "spic_st2_food_strawberry_easy",
+   "type": "coloring",
+   "title_tr": "çilek",
+   "title_en": "strawberry",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "fruits",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "strawberry"
+   ]
+  },
+  {
+   "id": "spic_st2_food_strawberry_medium",
+   "type": "coloring",
+   "title_tr": "çilek",
+   "title_en": "strawberry",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "fruits",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "strawberry"
+   ]
+  },
+  {
+   "id": "spic_st2_food_strawberry_hard",
+   "type": "coloring",
+   "title_tr": "çilek",
+   "title_en": "strawberry",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "fruits",
+   "regions": 21,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "strawberry"
+   ]
+  },
+  {
+   "id": "spic_st2_food_ice_cream_easy",
+   "type": "coloring",
+   "title_tr": "dondurma",
+   "title_en": "ice cream",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "sweets",
+   "regions": 4,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "ice cream"
+   ]
+  },
+  {
+   "id": "spic_st2_food_ice_cream_medium",
+   "type": "coloring",
+   "title_tr": "dondurma",
+   "title_en": "ice cream",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "sweets",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "ice cream"
+   ]
+  },
+  {
+   "id": "spic_st2_food_ice_cream_hard",
+   "type": "coloring",
+   "title_tr": "dondurma",
+   "title_en": "ice cream",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "sweets",
+   "regions": 22,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "ice cream"
+   ]
+  },
+  {
+   "id": "spic_st2_food_pizza_easy",
+   "type": "coloring",
+   "title_tr": "pizza",
+   "title_en": "pizza",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "meals",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "pizza"
+   ]
+  },
+  {
+   "id": "spic_st2_food_pizza_medium",
+   "type": "coloring",
+   "title_tr": "pizza",
+   "title_en": "pizza",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "meals",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "pizza"
+   ]
+  },
+  {
+   "id": "spic_st2_food_pizza_hard",
+   "type": "coloring",
+   "title_tr": "pizza",
+   "title_en": "pizza",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "meals",
+   "regions": 23,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "pizza"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_car_easy",
+   "type": "coloring",
+   "title_tr": "araba",
+   "title_en": "car",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "land",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "car"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_car_medium",
+   "type": "coloring",
+   "title_tr": "araba",
+   "title_en": "car",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "land",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "car"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_car_hard",
+   "type": "coloring",
+   "title_tr": "araba",
+   "title_en": "car",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "land",
+   "regions": 23,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "car"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_bus_easy",
+   "type": "coloring",
+   "title_tr": "otobüs",
+   "title_en": "bus",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "land",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "bus"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_bus_medium",
+   "type": "coloring",
+   "title_tr": "otobüs",
+   "title_en": "bus",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "land",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "bus"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_bus_hard",
+   "type": "coloring",
+   "title_tr": "otobüs",
+   "title_en": "bus",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "land",
+   "regions": 22,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "bus"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_train_easy",
+   "type": "coloring",
+   "title_tr": "tren",
+   "title_en": "train",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "land",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "train"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_train_medium",
+   "type": "coloring",
+   "title_tr": "tren",
+   "title_en": "train",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "land",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "train"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_train_hard",
+   "type": "coloring",
+   "title_tr": "tren",
+   "title_en": "train",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "land",
+   "regions": 23,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "train"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_boat_easy",
+   "type": "coloring",
+   "title_tr": "tekne",
+   "title_en": "boat",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "water",
+   "regions": 4,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "boat"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_boat_medium",
+   "type": "coloring",
+   "title_tr": "tekne",
+   "title_en": "boat",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "water",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "boat"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_boat_hard",
+   "type": "coloring",
+   "title_tr": "tekne",
+   "title_en": "boat",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "water",
+   "regions": 23,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "boat"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_plane_easy",
+   "type": "coloring",
+   "title_tr": "uçak",
+   "title_en": "plane",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "air",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "plane"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_plane_medium",
+   "type": "coloring",
+   "title_tr": "uçak",
+   "title_en": "plane",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "air",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "plane"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_plane_hard",
+   "type": "coloring",
+   "title_tr": "uçak",
+   "title_en": "plane",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "air",
+   "regions": 22,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "plane"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_bicycle_easy",
+   "type": "coloring",
+   "title_tr": "bisiklet",
+   "title_en": "bicycle",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "land",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "bicycle"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_bicycle_medium",
+   "type": "coloring",
+   "title_tr": "bisiklet",
+   "title_en": "bicycle",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "land",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "bicycle"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_bicycle_hard",
+   "type": "coloring",
+   "title_tr": "bisiklet",
+   "title_en": "bicycle",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "land",
+   "regions": 24,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "bicycle"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_fire_truck_easy",
+   "type": "coloring",
+   "title_tr": "itfaiye",
+   "title_en": "fire truck",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "land",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "fire truck"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_fire_truck_medium",
+   "type": "coloring",
+   "title_tr": "itfaiye",
+   "title_en": "fire truck",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "land",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "fire truck"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_fire_truck_hard",
+   "type": "coloring",
+   "title_tr": "itfaiye",
+   "title_en": "fire truck",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "land",
+   "regions": 22,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "fire truck"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_rocket_easy",
+   "type": "coloring",
+   "title_tr": "roket",
+   "title_en": "rocket",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "air",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "rocket"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_rocket_medium",
+   "type": "coloring",
+   "title_tr": "roket",
+   "title_en": "rocket",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "air",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "rocket"
+   ]
+  },
+  {
+   "id": "spic_st2_vehicles_rocket_hard",
+   "type": "coloring",
+   "title_tr": "roket",
+   "title_en": "rocket",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "air",
+   "regions": 21,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "rocket"
+   ]
+  },
+  {
+   "id": "spic_st2_home_house_easy",
+   "type": "coloring",
+   "title_tr": "ev",
+   "title_en": "house",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "rooms",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "house"
+   ]
+  },
+  {
+   "id": "spic_st2_home_house_medium",
+   "type": "coloring",
+   "title_tr": "ev",
+   "title_en": "house",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "rooms",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "house"
+   ]
+  },
+  {
+   "id": "spic_st2_home_house_hard",
+   "type": "coloring",
+   "title_tr": "ev",
+   "title_en": "house",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "rooms",
+   "regions": 23,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "house"
+   ]
+  },
+  {
+   "id": "spic_st2_home_chair_easy",
+   "type": "coloring",
+   "title_tr": "sandalye",
+   "title_en": "chair",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "rooms",
+   "regions": 4,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "chair"
+   ]
+  },
+  {
+   "id": "spic_st2_home_chair_medium",
+   "type": "coloring",
+   "title_tr": "sandalye",
+   "title_en": "chair",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "rooms",
+   "regions": 10,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "chair"
+   ]
+  },
+  {
+   "id": "spic_st2_home_chair_hard",
+   "type": "coloring",
+   "title_tr": "sandalye",
+   "title_en": "chair",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "rooms",
+   "regions": 21,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "chair"
+   ]
+  },
+  {
+   "id": "spic_st2_home_cup_easy",
+   "type": "coloring",
+   "title_tr": "bardak",
+   "title_en": "cup",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "kitchen",
+   "regions": 4,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "cup"
+   ]
+  },
+  {
+   "id": "spic_st2_home_cup_medium",
+   "type": "coloring",
+   "title_tr": "bardak",
+   "title_en": "cup",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "kitchen",
+   "regions": 10,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "cup"
+   ]
+  },
+  {
+   "id": "spic_st2_home_cup_hard",
+   "type": "coloring",
+   "title_tr": "bardak",
+   "title_en": "cup",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "kitchen",
+   "regions": 22,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "cup"
+   ]
+  },
+  {
+   "id": "spic_st2_home_bed_easy",
+   "type": "coloring",
+   "title_tr": "yatak",
+   "title_en": "bed",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "rooms",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "bed"
+   ]
+  },
+  {
+   "id": "spic_st2_home_bed_medium",
+   "type": "coloring",
+   "title_tr": "yatak",
+   "title_en": "bed",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "rooms",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "bed"
+   ]
+  },
+  {
+   "id": "spic_st2_home_bed_hard",
+   "type": "coloring",
+   "title_tr": "yatak",
+   "title_en": "bed",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "rooms",
+   "regions": 22,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "bed"
+   ]
+  },
+  {
+   "id": "spic_st2_home_lamp_easy",
+   "type": "coloring",
+   "title_tr": "lamba",
+   "title_en": "lamp",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "rooms",
+   "regions": 4,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "lamp"
+   ]
+  },
+  {
+   "id": "spic_st2_home_lamp_medium",
+   "type": "coloring",
+   "title_tr": "lamba",
+   "title_en": "lamp",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "rooms",
+   "regions": 10,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "lamp"
+   ]
+  },
+  {
+   "id": "spic_st2_home_lamp_hard",
+   "type": "coloring",
+   "title_tr": "lamba",
+   "title_en": "lamp",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "rooms",
+   "regions": 22,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "lamp"
+   ]
+  },
+  {
+   "id": "spic_st2_home_clock_easy",
+   "type": "coloring",
+   "title_tr": "saat",
+   "title_en": "clock",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "rooms",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "clock"
+   ]
+  },
+  {
+   "id": "spic_st2_home_clock_medium",
+   "type": "coloring",
+   "title_tr": "saat",
+   "title_en": "clock",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "rooms",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "clock"
+   ]
+  },
+  {
+   "id": "spic_st2_home_clock_hard",
+   "type": "coloring",
+   "title_tr": "saat",
+   "title_en": "clock",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "rooms",
+   "regions": 24,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "clock"
+   ]
+  },
+  {
+   "id": "spic_st2_home_ball_easy",
+   "type": "coloring",
+   "title_tr": "top",
+   "title_en": "ball",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "toys",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "ball"
+   ]
+  },
+  {
+   "id": "spic_st2_home_ball_medium",
+   "type": "coloring",
+   "title_tr": "top",
+   "title_en": "ball",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "toys",
+   "regions": 13,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "ball"
+   ]
+  },
+  {
+   "id": "spic_st2_home_ball_hard",
+   "type": "coloring",
+   "title_tr": "top",
+   "title_en": "ball",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "toys",
+   "regions": 24,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "ball"
+   ]
+  },
+  {
+   "id": "spic_st2_nature_tree_easy",
+   "type": "coloring",
+   "title_tr": "ağaç",
+   "title_en": "tree",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "plants",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "tree"
+   ]
+  },
+  {
+   "id": "spic_st2_nature_tree_medium",
+   "type": "coloring",
+   "title_tr": "ağaç",
+   "title_en": "tree",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "plants",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "tree"
+   ]
+  },
+  {
+   "id": "spic_st2_nature_tree_hard",
+   "type": "coloring",
+   "title_tr": "ağaç",
+   "title_en": "tree",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "plants",
+   "regions": 21,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "tree"
+   ]
+  },
+  {
+   "id": "spic_st2_nature_flower_easy",
+   "type": "coloring",
+   "title_tr": "çiçek",
+   "title_en": "flower",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "plants",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "flower"
+   ]
+  },
+  {
+   "id": "spic_st2_nature_flower_medium",
+   "type": "coloring",
+   "title_tr": "çiçek",
+   "title_en": "flower",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "plants",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "flower"
+   ]
+  },
+  {
+   "id": "spic_st2_nature_flower_hard",
+   "type": "coloring",
+   "title_tr": "çiçek",
+   "title_en": "flower",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "plants",
+   "regions": 22,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "flower"
+   ]
+  },
+  {
+   "id": "spic_st2_nature_sun_easy",
+   "type": "coloring",
+   "title_tr": "güneş",
+   "title_en": "sun",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "weather",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "sun"
+   ]
+  },
+  {
+   "id": "spic_st2_nature_sun_medium",
+   "type": "coloring",
+   "title_tr": "güneş",
+   "title_en": "sun",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "weather",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "sun"
+   ]
+  },
+  {
+   "id": "spic_st2_nature_sun_hard",
+   "type": "coloring",
+   "title_tr": "güneş",
+   "title_en": "sun",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "weather",
+   "regions": 22,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "sun"
+   ]
+  },
+  {
+   "id": "spic_st2_nature_cloud_easy",
+   "type": "coloring",
+   "title_tr": "bulut",
+   "title_en": "cloud",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "weather",
+   "regions": 4,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "cloud"
+   ]
+  },
+  {
+   "id": "spic_st2_nature_cloud_medium",
+   "type": "coloring",
+   "title_tr": "bulut",
+   "title_en": "cloud",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "weather",
+   "regions": 10,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "cloud"
+   ]
+  },
+  {
+   "id": "spic_st2_nature_cloud_hard",
+   "type": "coloring",
+   "title_tr": "bulut",
+   "title_en": "cloud",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "weather",
+   "regions": 20,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "cloud"
+   ]
+  },
+  {
+   "id": "spic_st2_nature_rainbow_easy",
+   "type": "coloring",
+   "title_tr": "gökkuşağı",
+   "title_en": "rainbow",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "weather",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "rainbow"
+   ]
+  },
+  {
+   "id": "spic_st2_nature_rainbow_medium",
+   "type": "coloring",
+   "title_tr": "gökkuşağı",
+   "title_en": "rainbow",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "weather",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "rainbow"
+   ]
+  },
+  {
+   "id": "spic_st2_nature_rainbow_hard",
+   "type": "coloring",
+   "title_tr": "gökkuşağı",
+   "title_en": "rainbow",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "weather",
+   "regions": 22,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "rainbow"
+   ]
+  },
+  {
+   "id": "spic_st2_nature_moon_easy",
+   "type": "coloring",
+   "title_tr": "ay",
+   "title_en": "moon",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "sky",
+   "regions": 4,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "moon"
+   ]
+  },
+  {
+   "id": "spic_st2_nature_moon_medium",
+   "type": "coloring",
+   "title_tr": "ay",
+   "title_en": "moon",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "sky",
+   "regions": 10,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "moon"
+   ]
+  },
+  {
+   "id": "spic_st2_nature_moon_hard",
+   "type": "coloring",
+   "title_tr": "ay",
+   "title_en": "moon",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "sky",
+   "regions": 22,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "moon"
+   ]
+  },
+  {
+   "id": "spic_st2_nature_mountain_easy",
+   "type": "coloring",
+   "title_tr": "dağ",
+   "title_en": "mountain",
+   "source": "studio-boyama.js (Studio S2, easy)",
+   "theme": "plants",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "mountain"
+   ]
+  },
+  {
+   "id": "spic_st2_nature_mountain_medium",
+   "type": "coloring",
+   "title_tr": "dağ",
+   "title_en": "mountain",
+   "source": "studio-boyama.js (Studio S2, medium)",
+   "theme": "plants",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "mountain"
+   ]
+  },
+  {
+   "id": "spic_st2_nature_mountain_hard",
+   "type": "coloring",
+   "title_tr": "dağ",
+   "title_en": "mountain",
+   "source": "studio-boyama.js (Studio S2, hard)",
+   "theme": "plants",
+   "regions": 22,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "6-7"
+   ],
+   "words_en": [
+    "mountain"
+   ]
+  },
+  {
+   "id": "spic_st6_space_planet_easy",
+   "type": "coloring",
+   "title_tr": "gezegen",
+   "title_en": "planet",
+   "source": "studio-boyama.js (Studio S6, easy)",
+   "theme": "sky",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "planet"
+   ]
+  },
+  {
+   "id": "spic_st6_space_planet_medium",
+   "type": "coloring",
+   "title_tr": "gezegen",
+   "title_en": "planet",
+   "source": "studio-boyama.js (Studio S6, medium)",
+   "theme": "sky",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "planet"
+   ]
+  },
+  {
+   "id": "spic_st6_space_astronaut_easy",
+   "type": "coloring",
+   "title_tr": "astronot",
+   "title_en": "astronaut",
+   "source": "studio-boyama.js (Studio S6, easy)",
+   "theme": "sky",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "astronaut"
+   ]
+  },
+  {
+   "id": "spic_st6_space_astronaut_medium",
+   "type": "coloring",
+   "title_tr": "astronot",
+   "title_en": "astronaut",
+   "source": "studio-boyama.js (Studio S6, medium)",
+   "theme": "sky",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "astronaut"
+   ]
+  },
+  {
+   "id": "spic_st6_music_drum_easy",
+   "type": "coloring",
+   "title_tr": "davul",
+   "title_en": "drum",
+   "source": "studio-boyama.js (Studio S6, easy)",
+   "theme": "music",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "drum"
+   ]
+  },
+  {
+   "id": "spic_st6_music_drum_medium",
+   "type": "coloring",
+   "title_tr": "davul",
+   "title_en": "drum",
+   "source": "studio-boyama.js (Studio S6, medium)",
+   "theme": "music",
+   "regions": 10,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "drum"
+   ]
+  },
+  {
+   "id": "spic_st6_music_guitar_easy",
+   "type": "coloring",
+   "title_tr": "gitar",
+   "title_en": "guitar",
+   "source": "studio-boyama.js (Studio S6, easy)",
+   "theme": "music",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "spic_st6_music_guitar_medium",
+   "type": "coloring",
+   "title_tr": "gitar",
+   "title_en": "guitar",
+   "source": "studio-boyama.js (Studio S6, medium)",
+   "theme": "music",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "guitar"
    ]
   },
   {

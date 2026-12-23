@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+
+  <!-- Kangaroo Tail -->
+  <path d="M384 766 C248 790 204 710 248 664 C280 632 326 696 388 714 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Kangaroo Feet -->
+  <ellipse cx="428" cy="868" rx="64" ry="30" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="572" cy="868" rx="64" ry="30" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Round Body & Belly Pouch -->
+  <ellipse cx="500" cy="686" rx="158" ry="198" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="500" cy="706" rx="110" ry="136" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M428 726 C450 756 550 756 572 726" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Arms -->
+  <path d="M382 574 C340 630 406 674 468 656 C494 648 454 600 404 574 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M618 574 C660 630 594 674 532 656 C506 648 546 600 596 574 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Green Scarf -->
+  <path d="M390 488 C460 524 540 524 610 488 C622 526 600 556 500 556 C400 556 378 526 390 488 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M538 540 L588 632 L538 646 L510 546 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M526 592 L572 580" fill="none" stroke="#FFD45C" stroke-width="6" stroke-linecap="round"/>
+  <!-- Long Round Kangaroo Ears -->
+  <ellipse cx="412" cy="194" rx="42" ry="96" transform="rotate(-14 412 194)" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="412" cy="198" rx="20" ry="62" transform="rotate(-14 412 198)" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="588" cy="194" rx="42" ry="96" transform="rotate(14 588 194)" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="588" cy="198" rx="20" ry="62" transform="rotate(14 588 198)" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <ellipse cx="500" cy="340" rx="154" ry="138" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Snout & Cheeks -->
+  <ellipse cx="500" cy="376" rx="64" ry="44" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="414" cy="366" rx="20" ry="12" fill="#F48FB1"/>
+  <ellipse cx="586" cy="366" rx="20" ry="12" fill="#F48FB1"/>
+  <ellipse cx="500" cy="358" rx="20" ry="14" fill="#2B2A4C"/>
+  
+    <path d="M424 328 C436 346 456 346 468 328" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M532 328 C544 346 564 346 576 328" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M486 392 C494 402 506 402 514 392" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  
+  <g>
+    <circle cx="384" cy="220" r="16" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="404" cy="236" r="16" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="396" cy="260" r="16" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="372" cy="260" r="16" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="364" cy="236" r="16" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="384" cy="242" r="14" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Pose Prop -->
+  
+    <path d="M776 146 A54 54 0 1 0 826 224 A40 40 0 1 1 776 146 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="854" cy="144" r="10" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="712" cy="170" r="8" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

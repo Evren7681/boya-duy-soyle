@@ -87,12 +87,13 @@ async function topla(){
     await p.waitForFunction(()=>window.BDS_PACK109&&window.BDS_PLAYABLE_TALES&&Object.values(GDEF).some(g=>g.cat==='dunya'),null,{timeout:30000});
     await p.waitForTimeout(800);
     return await p.evaluate(()=>{const en=x=>x&&(x.en||x.titleEn||x.nameEn||x.labelEn||x.enName||x.enLabel)||'',trn=x=>x&&(x.tr||x.titleTr||x.nameTr||x.labelTr||x.trName||x.trLabel)||'';const sahneMi=a=>/SCENE|BACKDROP|TALES|REACTION/.test(a);
-      const picMap={};for(const x of PICS.concat(typeof TPICS!=='undefined'?TPICS:[]))picMap[x.id]={en:x.en,tr:x.tr};
+      const picMap={};for(const x of PICS.concat(typeof STUDIO_PICS!=='undefined'?STUDIO_PICS:[],typeof TPICS!=='undefined'?TPICS:[]))picMap[x.id]={en:x.en,tr:x.tr};
       const ageG={};for(const a of [3,4,5,6,7])ageG[a]=(AGE[a]&&AGE[a].g||[]).slice();
       const wdWords={};try{for(const k of Object.keys(WD_DEF)){const K=window[WD_DEF[k][0]];const ws=[];if(K)for(const [a,v] of Object.entries(K))if(Array.isArray(v)&&!sahneMi(a))for(const x of v)if(x&&typeof x==='object'&&en(x))ws.push([en(x),trn(x)]);wdWords[k]=ws}}catch(e){}
       const packArr={};for(let n=73;n<=109;n++){const K=window['BDS_PACK'+n];if(!K)continue;packArr[n]={};for(const [a,v] of Object.entries(K))if(Array.isArray(v)&&!sahneMi(a))packArr[n][a]=v.filter(x=>x&&typeof x==='object').map(x=>[en(x),trn(x)])}
       return {
         pics:PICS.map(x=>({id:x.id,th:x.th,en:x.en,tr:x.tr,tier:x.tier||'',r:(String(x.svg||'').match(/class="r"/g)||[]).length})),
+        spics:(typeof STUDIO_PICS!=='undefined'?STUDIO_PICS:[]).map(x=>({id:x.id,th:x.th,en:x.en,tr:x.tr,dif:x.dif,r:x.n,src:x.studio})),
         tpics:(typeof TPICS!=='undefined'?TPICS:[]).map(x=>({id:x.id,en:x.en,tr:x.tr,r:(String(x.svg||'').match(/class="r"/g)||[]).length})),
         themes:THEMES.map(t=>({id:t.id,g:t.g,tr:t.tr,en:t.en})),steps:STEP_PICS.slice(),picMap,
         tales:TALES.map(t=>({id:t.id,title:t.title,en:t.en,age:t.age,lesson:t.lesson||'',w:(t.scenes||[]).map(s=>s.w).filter(Boolean),p:(t.scenes||[]).map(s=>s.p)})),
@@ -123,6 +124,7 @@ function kur(D){const K=kitlerOku();const sorun=[],belirsiz=[];const cat=[];
   for(const x of D.pics){const s2=TH_SK[x.th];if(!s2&&x.th!=='magic')belirsiz.push(`boyama ${x.id}: tema "${x.th}" için alan kuralı yok → yalnız sanat`);
     add({id:'pic_'+x.id,type:'coloring',title_tr:x.tr,title_en:x.en,source:'data.js PICS',theme:x.th,premium:x.tier==='premium',regions:x.r,
       meb_skill:['san',s2].filter(Boolean),age_band:x.r<=6?B_ALL:x.r<=12?['5','6-7']:['6-7'],words_en:[word(x.en)]})}
+  for(const x of D.spics)add({id:'spic_'+x.id,type:'coloring',title_tr:x.tr,title_en:x.en,source:'studio-boyama.js (Studio '+x.src+', '+x.dif+')',theme:x.th,regions:x.r,meb_skill:['san','tr'],age_band:x.dif==='easy'?['3-4']:x.dif==='medium'?['5']:['6-7'],words_en:[word(x.en)]});
   for(const x of D.tpics)add({id:'tpic_'+x.id,type:'coloring',title_tr:x.tr,title_en:x.en,source:'data.js TPICS (masal boyamaları)',regions:x.r,meb_skill:['san','tr'],age_band:x.r<=6?B_ALL:x.r<=12?['5','6-7']:['6-7'],words_en:[word(x.en)]});
   for(const id of uniq(D.steps))add({id:'step_'+id,type:'step_drawing',title_tr:(D.picMap[id]||{}).tr||id,title_en:picEn(id)||id,source:'data.js STEP_PICS (Adım Adım Çiz)',meb_skill:['san','hs'],age_band:['5','6-7'],words_en:[word(picEn(id)||id)]});
   // 2) Masallar

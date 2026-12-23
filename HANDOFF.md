@@ -7,12 +7,22 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-22.88` (Studio ZIP S3–S6 içe aktarıldı; S6'nın 8 boyama sayfası uygulamada); 2026-12-22'de yayınlandı, 56 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.88` (118 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-22.89` (Sprint 2: premium boyama, Studio S1+S2 140 sayfa) |
+| **`main` üzerinde** | `.89` (120 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.89` Sprint 2: premium boyama (Studio ZIP S1 + S2)**
+   - İçe aktarma: S1 78 + S2 123 dosya, 0 kural ihlali (README.md'ler alınmadı). Boyama sayfası toplamı 148 (S1 20, S2 120, S6 8).
+   - `tools/studio-boyama.mjs` → `studio-boyama.js` (açılışta yalnız liste, 30 KB; `STUDIO_PICS`, `STUDIO_TEX`) + `studio-boyama-svg.js` (çizimler, 246 KB; resim listesi ya da sayfa açılınca, yoksa açılıştan 6 sn sonra boşta; SW önbelleğinde).
+     Studio sayfaları yalnız boyama ekranında (`CPICS()`); oyun havuzu (`PICS`) değişmedi. Tema: kelimeye göre alt tema (yaşa göre tema süzgeci aynen geçerli).
+   - Yaşa göre zorluk: 3–4 kolay, 5 orta, 6–7 zor; zoru olmayan konuda bir alttaki (`sbPick`). Ebeveyn paneli → "Boyama zorluğu": Otomatik / Kolay / Orta / Zor (`P.colorLvl`).
+   - İki parmakla yakınlaştır/kaydır (5+ yaş ya da zor sayfa; 3–4 yaşta kapalı), iki kez dokununca eski boyut, Bitti sıfırlar (`PZ`, `pzReset`). İkinci parmak ilk parmağın az önceki dolumunu geri alır.
+   - Sihirli fırçalar: S2 dokuları "Sim", "Sihirli gökkuşağı", "Renkli top" Doku tepsisinde (boyama + Serbest Çiz); paket API'si sarıldı (`stxWrap`).
+   - Düzeltme: parmakla boyama ölçekli gruptaki bölgeleri yanlış yerde sanıyordu (`ancM`); Studio sayfaları ve eski sihirli şablonlar artık parmakla boyanıyor.
+   - Testler: `studio-boyama` (yaş/zorluk, gecikmeli yükleme, doldurma < 50 ms, ebeveyn ayarı), `premium-boyama` (3 görünümde yakınlaştırma, geri alma ≥ 20, sihirli fırça, parmakla boyama, Sanat Duvarı). Katalog 730 etkinlik.
+   - **Yapılmadı / karar bekliyor:** 14 renkli resmi palet (renk kodları resimlerin hazır renklerine, renk kelimelerine ve oyunlara bağlı; ayrı adım). Galeri kaydı JPEG kalıyor (PNG değil: depolama). S1 Umi/Babi pozları ve 24 ikon Sprint 3'te.
 1. **`.88` Studio ZIP S3–S6 içe aktarma (yeni plan varlık paketleri)**
    - `tools/import-assets.mjs` ile 4 ZIP: 129 dosya, 0 kural ihlali (manifest dışı tek dosya her ZIP'teki README.md: okundu, alınmadı) → `assets/studio/S3..S6/` (672 KB),
      kataloglar `content/assets-S<n>.json` (tüm varlıklar), `content/coloring-S<n>.json`, raporlar `content/import-S<n>-rapor.md`.
@@ -38,29 +48,7 @@
    - **Studio ZIP aracı `tools/import-assets.mjs`** (`npm run import-assets -- <zip>`): `BDS_assets_S<n>/manifest.json`; SVG denetimi (betik / olay / dış bağlantı yok, r01… bölgeler, manifest bölge sayısı),
      aynı yapıyla `assets/studio/S<n>/`, katalog `content/coloring-S<n>.json`, rapor `content/import-S<n>-rapor.md` (`tests/import-assets.cjs`, örnek paketle). S1 ZIP gelmedi: renkler, ikonlar, pozlar Sprint 2'ye devretti.
    - Ek: 3 yaş profilinde açılışı durduran bir sıra hatası (sayaç tanımlanmadan kullanılma) testte yakalanıp düzeltildi.
-1. **Sprint 0 · Kazanım ve kelime haritası (yeni sprint planının ilki; uygulama değişmedi, sürüm artmadı)**
-   - `tools/katalog-cikar.mjs`: uygulamayı tarayıcıda açıp içerik listelerini okur (kitler.js / meydan.js kapalı bloklarda olduğu için oda ve mini oyunlar dosya metninden);
-     `content/catalog.json` (582 etkinlik: 328 boyama, 15 adım adım, 46 masal, 10 resimli kitap, 21 şarkı, 20 ünite, 20 değer, 24 oyun + 25 oyun dünyası, 27 atölye, 36 oda, 10 mini oyun),
-     `content/words.json` + `content/words.csv` (3–4 yaş 90, 5 yaş birikimli 175, 6–7 yaş birikimli 280 kelime; 47 kalıp), `content/katalog-rapor.md`.
-   - Her etkinlikte `meb_skill`, `age_band`, `words_en` (ya da `words_pool`); oyunların yaşları uygulamanın `AGE[n].g` listelerinden. Elle düzeltme: `content/catalog-overrides.json`.
-   - Oyun sayısı: 49 tanımlı oyun; Oyunlar ekranında yaşa göre 39 / 42 / 45 / 46 / 46. "21 oyun" yazısının kaynağı henüz bulunmadı (Sprint 1).
-   - Onay bekleyenler: İngilizce kelime öğrenimi MEB alanlarından "türkçe"ye (dil) yazıldı; 4 oyun dünyasının alanı tahmin (Masal Treni, Oyuncakçı, Lunapark, Fırın).
-   - Yeni test `tests/katalog.cjs` (araç `--denetle`: dosyalar uygulamayla güncel mi, etiketsiz etkinlik var mı, kelime sayıları hedefte mi) → 111 test.
-   - Kullanıcının yeni sprint planı (Sprint 0–7) ve ona göre açılan kararlar: hesap sunucusu kodu var ama kapalı (`config.js` boş); "abla/ağabey" hitabı ve tek gezinme Sprint 3'te sorulacak.
-1. **`.79` Sprint 10: "Oyun derinliği"** (mağaza, ses kaydı ve uygunluk işleri kullanıcı kararıyla en sona)
-   - **Plandaki 1 ve 2 zaten vardı (dürüst not):** pistte engeller kelimeyle açılıyor (`gatePlan`, 3–4 yaşta 2 seçenek, 5–7 yaşta "a red car" kalıbı, zorluk ayarlı);
-     etkileşimli masallarda 5–7 yaşta seçim (`ptChoices`) ve çocuğun boyadığı eser masal kahramanı (`heroCreation`). Bu turda bunlara ek iş yapılmadı.
-   - **İçerik dengesi:** şarkı 5 → 9 (İyi geceler, Hava durumu, Hadi gidelim, Meyve salatası), dinleme hikâyesi 6 → 10 (Yağmurlu gün, Kaybolan uçurtma,
-     Çiftlikte, Banyo ve yatak), konuşma kartı 11 → 20. Yalnız metin; telefonun sesiyle okunur.
-   - **Hata düzeltmesi:** hareketli şarkılarda hareket yazısı "Sen de: undefined" çıkıyordu (app.js'teki `MOVES` dizisi data4.js'teki `MOVES` sözlüğünü gölgeliyordu);
-     app.js'teki ad `MV_GAME` oldu.
-   - **Uyuyan Teraryum (öneri A):** akşam "Umi'yi Uyut" yapıldıysa teraryum gece örtüsü, ateşböcekleri ve 💤 ile uyur; "Shh! Your friends are sleeping." +
-     "Good night, fish!"; uyurken esere dokununca övgü yerine "Good night!". Ertesi sabah bir kez esneyerek uyanırlar ("Good morning, friends! Wake up!").
-   - **Hediye Çizim (öneri B):** Hazinem → "🎁 Bir resmini hediye et" → resim seç → kardeş (aynı cihazdaki profil) ya da "Ailem". Kardeşin ana ekranında 🎁 kutu,
-     açınca resim + kimden + "Teşekkürler!"; Hazinem'de "Hediyeler". Aileye gidenler ebeveyn panelinde "🎁 Çocuğunuzdan hediye". Resimler IndexedDB'de (`hd|…`), liste `bds_hediye`.
-   - **Kod bölme denemesi:** app.js'in dış bloğu kaldırıldığında tek engel yukarıdaki `MOVES` çakışmasıydı; düzeltmeden sonra 12 ekran hatasız açılıyor.
-     Asıl bölme yapılmadı (testlerin `}` değiştirme kalıbı 90+ dosyada değişmeli); yolu açık tutmak için `tests/blok-acik.cjs` eklendi.
-   - Yeni testler: `icerik-denge`, `uyuyan-teraryum`, `hediye-cizim`, `blok-acik` → 101 test.
+
 ## Testler (`.67`)
 
 - **Saate bağlı testler:** akşam 19:30'dan sonra (sakin saat) `duyulan`, `bobo-paket01`, `kasaba-paket` gece görünümünü gördüğü için düşer

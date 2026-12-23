@@ -1,0 +1,1606 @@
+{
+ "version": 1,
+ "source": "b51623af-BDS_assets_S2.zip",
+ "sprint": "S2",
+ "items": [
+  {
+   "path": "assets/studio/S2/coloring/animals/easy/col_animals_cow_easy.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "cow",
+   "word_tr": "inek",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/medium/col_animals_cow_medium.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "cow",
+   "word_tr": "inek",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/hard/col_animals_cow_hard.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "cow",
+   "word_tr": "inek",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/easy/col_animals_horse_easy.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "horse",
+   "word_tr": "at",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/medium/col_animals_horse_medium.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "horse",
+   "word_tr": "at",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/hard/col_animals_horse_hard.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "horse",
+   "word_tr": "at",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/easy/col_animals_sheep_easy.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "sheep",
+   "word_tr": "koyun",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/medium/col_animals_sheep_medium.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "sheep",
+   "word_tr": "koyun",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/hard/col_animals_sheep_hard.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "sheep",
+   "word_tr": "koyun",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/easy/col_animals_duck_easy.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "duck",
+   "word_tr": "ördek",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/medium/col_animals_duck_medium.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "duck",
+   "word_tr": "ördek",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/hard/col_animals_duck_hard.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "duck",
+   "word_tr": "ördek",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/easy/col_animals_owl_easy.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "owl",
+   "word_tr": "baykuş",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/medium/col_animals_owl_medium.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "owl",
+   "word_tr": "baykuş",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/hard/col_animals_owl_hard.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "owl",
+   "word_tr": "baykuş",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/easy/col_animals_butterfly_easy.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "butterfly",
+   "word_tr": "kelebek",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/medium/col_animals_butterfly_medium.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "butterfly",
+   "word_tr": "kelebek",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/hard/col_animals_butterfly_hard.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "butterfly",
+   "word_tr": "kelebek",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/easy/col_animals_snail_easy.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "snail",
+   "word_tr": "salyangoz",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/medium/col_animals_snail_medium.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "snail",
+   "word_tr": "salyangoz",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/hard/col_animals_snail_hard.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "snail",
+   "word_tr": "salyangoz",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/easy/col_animals_giraffe_easy.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "giraffe",
+   "word_tr": "zürafa",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/medium/col_animals_giraffe_medium.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "giraffe",
+   "word_tr": "zürafa",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/hard/col_animals_giraffe_hard.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "giraffe",
+   "word_tr": "zürafa",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/easy/col_animals_bear_easy.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "bear",
+   "word_tr": "ayı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/medium/col_animals_bear_medium.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "bear",
+   "word_tr": "ayı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/hard/col_animals_bear_hard.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "bear",
+   "word_tr": "ayı",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/easy/col_animals_monkey_easy.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "monkey",
+   "word_tr": "maymun",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/medium/col_animals_monkey_medium.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "monkey",
+   "word_tr": "maymun",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/animals/hard/col_animals_monkey_hard.svg",
+   "type": "coloring",
+   "theme": "animals",
+   "word_en": "monkey",
+   "word_tr": "maymun",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/easy/col_food_apple_easy.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "apple",
+   "word_tr": "elma",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/medium/col_food_apple_medium.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "apple",
+   "word_tr": "elma",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/hard/col_food_apple_hard.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "apple",
+   "word_tr": "elma",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/easy/col_food_banana_easy.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "banana",
+   "word_tr": "muz",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/medium/col_food_banana_medium.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "banana",
+   "word_tr": "muz",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/hard/col_food_banana_hard.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "banana",
+   "word_tr": "muz",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/easy/col_food_cake_easy.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "cake",
+   "word_tr": "pasta",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/medium/col_food_cake_medium.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "cake",
+   "word_tr": "pasta",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/hard/col_food_cake_hard.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "cake",
+   "word_tr": "pasta",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/easy/col_food_bread_easy.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "bread",
+   "word_tr": "ekmek",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/medium/col_food_bread_medium.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "bread",
+   "word_tr": "ekmek",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/hard/col_food_bread_hard.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "bread",
+   "word_tr": "ekmek",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/easy/col_food_carrot_easy.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "carrot",
+   "word_tr": "havuç",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/medium/col_food_carrot_medium.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "carrot",
+   "word_tr": "havuç",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/hard/col_food_carrot_hard.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "carrot",
+   "word_tr": "havuç",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/easy/col_food_strawberry_easy.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "strawberry",
+   "word_tr": "çilek",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/medium/col_food_strawberry_medium.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "strawberry",
+   "word_tr": "çilek",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/hard/col_food_strawberry_hard.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "strawberry",
+   "word_tr": "çilek",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/easy/col_food_ice_cream_easy.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "ice cream",
+   "word_tr": "dondurma",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/medium/col_food_ice_cream_medium.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "ice cream",
+   "word_tr": "dondurma",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/hard/col_food_ice_cream_hard.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "ice cream",
+   "word_tr": "dondurma",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/easy/col_food_pizza_easy.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "pizza",
+   "word_tr": "pizza",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/medium/col_food_pizza_medium.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "pizza",
+   "word_tr": "pizza",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/food/hard/col_food_pizza_hard.svg",
+   "type": "coloring",
+   "theme": "food",
+   "word_en": "pizza",
+   "word_tr": "pizza",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/easy/col_vehicles_car_easy.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "car",
+   "word_tr": "araba",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/medium/col_vehicles_car_medium.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "car",
+   "word_tr": "araba",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/hard/col_vehicles_car_hard.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "car",
+   "word_tr": "araba",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/easy/col_vehicles_bus_easy.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "bus",
+   "word_tr": "otobüs",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/medium/col_vehicles_bus_medium.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "bus",
+   "word_tr": "otobüs",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/hard/col_vehicles_bus_hard.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "bus",
+   "word_tr": "otobüs",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/easy/col_vehicles_train_easy.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "train",
+   "word_tr": "tren",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/medium/col_vehicles_train_medium.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "train",
+   "word_tr": "tren",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/hard/col_vehicles_train_hard.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "train",
+   "word_tr": "tren",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/easy/col_vehicles_boat_easy.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "boat",
+   "word_tr": "tekne",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/medium/col_vehicles_boat_medium.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "boat",
+   "word_tr": "tekne",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/hard/col_vehicles_boat_hard.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "boat",
+   "word_tr": "tekne",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/easy/col_vehicles_plane_easy.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "plane",
+   "word_tr": "uçak",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/medium/col_vehicles_plane_medium.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "plane",
+   "word_tr": "uçak",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/hard/col_vehicles_plane_hard.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "plane",
+   "word_tr": "uçak",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/easy/col_vehicles_bicycle_easy.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "bicycle",
+   "word_tr": "bisiklet",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/medium/col_vehicles_bicycle_medium.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "bicycle",
+   "word_tr": "bisiklet",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/hard/col_vehicles_bicycle_hard.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "bicycle",
+   "word_tr": "bisiklet",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/easy/col_vehicles_fire_truck_easy.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "fire truck",
+   "word_tr": "itfaiye",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/medium/col_vehicles_fire_truck_medium.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "fire truck",
+   "word_tr": "itfaiye",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/hard/col_vehicles_fire_truck_hard.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "fire truck",
+   "word_tr": "itfaiye",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/easy/col_vehicles_rocket_easy.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "rocket",
+   "word_tr": "roket",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/medium/col_vehicles_rocket_medium.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "rocket",
+   "word_tr": "roket",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/vehicles/hard/col_vehicles_rocket_hard.svg",
+   "type": "coloring",
+   "theme": "vehicles",
+   "word_en": "rocket",
+   "word_tr": "roket",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/home/easy/col_home_house_easy.svg",
+   "type": "coloring",
+   "theme": "home",
+   "word_en": "house",
+   "word_tr": "ev",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/home/medium/col_home_house_medium.svg",
+   "type": "coloring",
+   "theme": "home",
+   "word_en": "house",
+   "word_tr": "ev",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/home/hard/col_home_house_hard.svg",
+   "type": "coloring",
+   "theme": "home",
+   "word_en": "house",
+   "word_tr": "ev",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/home/easy/col_home_chair_easy.svg",
+   "type": "coloring",
+   "theme": "home",
+   "word_en": "chair",
+   "word_tr": "sandalye",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/home/medium/col_home_chair_medium.svg",
+   "type": "coloring",
+   "theme": "home",
+   "word_en": "chair",
+   "word_tr": "sandalye",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/home/hard/col_home_chair_hard.svg",
+   "type": "coloring",
+   "theme": "home",
+   "word_en": "chair",
+   "word_tr": "sandalye",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/home/easy/col_home_cup_easy.svg",
+   "type": "coloring",
+   "theme": "home",
+   "word_en": "cup",
+   "word_tr": "bardak",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/home/medium/col_home_cup_medium.svg",
+   "type": "coloring",
+   "theme": "home",
+   "word_en": "cup",
+   "word_tr": "bardak",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/home/hard/col_home_cup_hard.svg",
+   "type": "coloring",
+   "theme": "home",
+   "word_en": "cup",
+   "word_tr": "bardak",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/home/easy/col_home_bed_easy.svg",
+   "type": "coloring",
+   "theme": "home",
+   "word_en": "bed",
+   "word_tr": "yatak",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/home/medium/col_home_bed_medium.svg",
+   "type": "coloring",
+   "theme": "home",
+   "word_en": "bed",
+   "word_tr": "yatak",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/home/hard/col_home_bed_hard.svg",
+   "type": "coloring",
+   "theme": "home",
+   "word_en": "bed",
+   "word_tr": "yatak",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/home/easy/col_home_lamp_easy.svg",
+   "type": "coloring",
+   "theme": "home",
+   "word_en": "lamp",
+   "word_tr": "lamba",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/home/medium/col_home_lamp_medium.svg",
+   "type": "coloring",
+   "theme": "home",
+   "word_en": "lamp",
+   "word_tr": "lamba",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/home/hard/col_home_lamp_hard.svg",
+   "type": "coloring",
+   "theme": "home",
+   "word_en": "lamp",
+   "word_tr": "lamba",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/home/easy/col_home_clock_easy.svg",
+   "type": "coloring",
+   "theme": "home",
+   "word_en": "clock",
+   "word_tr": "saat",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/home/medium/col_home_clock_medium.svg",
+   "type": "coloring",
+   "theme": "home",
+   "word_en": "clock",
+   "word_tr": "saat",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/home/hard/col_home_clock_hard.svg",
+   "type": "coloring",
+   "theme": "home",
+   "word_en": "clock",
+   "word_tr": "saat",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/home/easy/col_home_ball_easy.svg",
+   "type": "coloring",
+   "theme": "home",
+   "word_en": "ball",
+   "word_tr": "top",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/home/medium/col_home_ball_medium.svg",
+   "type": "coloring",
+   "theme": "home",
+   "word_en": "ball",
+   "word_tr": "top",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/home/hard/col_home_ball_hard.svg",
+   "type": "coloring",
+   "theme": "home",
+   "word_en": "ball",
+   "word_tr": "top",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/nature/easy/col_nature_tree_easy.svg",
+   "type": "coloring",
+   "theme": "nature",
+   "word_en": "tree",
+   "word_tr": "ağaç",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/nature/medium/col_nature_tree_medium.svg",
+   "type": "coloring",
+   "theme": "nature",
+   "word_en": "tree",
+   "word_tr": "ağaç",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/nature/hard/col_nature_tree_hard.svg",
+   "type": "coloring",
+   "theme": "nature",
+   "word_en": "tree",
+   "word_tr": "ağaç",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/nature/easy/col_nature_flower_easy.svg",
+   "type": "coloring",
+   "theme": "nature",
+   "word_en": "flower",
+   "word_tr": "çiçek",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/nature/medium/col_nature_flower_medium.svg",
+   "type": "coloring",
+   "theme": "nature",
+   "word_en": "flower",
+   "word_tr": "çiçek",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/nature/hard/col_nature_flower_hard.svg",
+   "type": "coloring",
+   "theme": "nature",
+   "word_en": "flower",
+   "word_tr": "çiçek",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/nature/easy/col_nature_sun_easy.svg",
+   "type": "coloring",
+   "theme": "nature",
+   "word_en": "sun",
+   "word_tr": "güneş",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/nature/medium/col_nature_sun_medium.svg",
+   "type": "coloring",
+   "theme": "nature",
+   "word_en": "sun",
+   "word_tr": "güneş",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/nature/hard/col_nature_sun_hard.svg",
+   "type": "coloring",
+   "theme": "nature",
+   "word_en": "sun",
+   "word_tr": "güneş",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/nature/easy/col_nature_cloud_easy.svg",
+   "type": "coloring",
+   "theme": "nature",
+   "word_en": "cloud",
+   "word_tr": "bulut",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/nature/medium/col_nature_cloud_medium.svg",
+   "type": "coloring",
+   "theme": "nature",
+   "word_en": "cloud",
+   "word_tr": "bulut",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/nature/hard/col_nature_cloud_hard.svg",
+   "type": "coloring",
+   "theme": "nature",
+   "word_en": "cloud",
+   "word_tr": "bulut",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/nature/easy/col_nature_rainbow_easy.svg",
+   "type": "coloring",
+   "theme": "nature",
+   "word_en": "rainbow",
+   "word_tr": "gökkuşağı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/nature/medium/col_nature_rainbow_medium.svg",
+   "type": "coloring",
+   "theme": "nature",
+   "word_en": "rainbow",
+   "word_tr": "gökkuşağı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/nature/hard/col_nature_rainbow_hard.svg",
+   "type": "coloring",
+   "theme": "nature",
+   "word_en": "rainbow",
+   "word_tr": "gökkuşağı",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/nature/easy/col_nature_moon_easy.svg",
+   "type": "coloring",
+   "theme": "nature",
+   "word_en": "moon",
+   "word_tr": "ay",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/nature/medium/col_nature_moon_medium.svg",
+   "type": "coloring",
+   "theme": "nature",
+   "word_en": "moon",
+   "word_tr": "ay",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/nature/hard/col_nature_moon_hard.svg",
+   "type": "coloring",
+   "theme": "nature",
+   "word_en": "moon",
+   "word_tr": "ay",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/nature/easy/col_nature_mountain_easy.svg",
+   "type": "coloring",
+   "theme": "nature",
+   "word_en": "mountain",
+   "word_tr": "dağ",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/nature/medium/col_nature_mountain_medium.svg",
+   "type": "coloring",
+   "theme": "nature",
+   "word_en": "mountain",
+   "word_tr": "dağ",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/coloring/nature/hard/col_nature_mountain_hard.svg",
+   "type": "coloring",
+   "theme": "nature",
+   "word_en": "mountain",
+   "word_tr": "dağ",
+   "age_band": [
+    "6-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/style/brush_textures/style_brush_glitter.svg",
+   "type": "style",
+   "theme": "brush_textures",
+   "word_en": "glitter",
+   "word_tr": "sim",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/style/brush_textures/style_brush_rainbow.svg",
+   "type": "style",
+   "theme": "brush_textures",
+   "word_en": "rainbow",
+   "word_tr": "gökkuşağı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S2/style/brush_textures/style_brush_dots.svg",
+   "type": "style",
+   "theme": "brush_textures",
+   "word_en": "dots",
+   "word_tr": "puantiye",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  }
+ ]
+}

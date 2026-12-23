@@ -17,7 +17,20 @@ const $=id=>document.getElementById(id);
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const first=p=>p.en[0].toUpperCase();
-const byId=id=>PICS.find(p=>p.id===id);
+const byId=id=>PICS.find(p=>p.id===id)||SPICS.find(p=>p.id===id);
+// Studio ZIP boyama sayfaları (studio-boyama.js, tools/studio-boyama.mjs): yalnız boyama ekranında (CPICS); oyunlar PICS'i kullanır.
+// Çizimler gecikmeli (studio-boyama-svg.js → window.SB_SVG); yüklenene kadar soluk yer tutucu. Zorluk: yaş ya da ebeveyn ayarı (sbPick).
+const SPICS=typeof STUDIO_PICS!=='undefined'?STUDIO_PICS:[];
+const SB_PH='<rect x="60" y="60" width="180" height="180" rx="40" fill="#eef1f8" stroke="none"/>';
+for(const p of SPICS)Object.defineProperty(p,'svg',{get(){return (window.SB_SVG&&window.SB_SVG[this.id])||SB_PH},configurable:true});
+const CPICS=()=>SPICS.length?PICS.concat(SPICS):PICS;
+// sihirli fırça dokuları (Studio S2): texList / stxWrap kullanır (aşağıda, texPaint yanında)
+const STX=typeof STUDIO_TEX!=='undefined'?STUDIO_TEX:[];const stexOn=()=>STX.length>0;
+const stxOf=id=>STX.find(t=>t.id===id);
+const stxPat=(t,pid,size)=>`<pattern id="${pid}" width="${size}" height="${size}" patternUnits="userSpaceOnUse"><g transform="scale(${(size/t.w).toFixed(4)})">${t.g}</g></pattern>`;
+const STX_IMG={};
+let sbP=null;const sbLoad=()=>window.SB_SVG?Promise.resolve():(sbP=sbP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='studio-boyama-svg.js';s.onload=ok;s.onerror=()=>{sbP=null;no()};document.head.appendChild(s)}));
+const sbReady=p=>!p||!p.studio||!!(window.SB_SVG&&window.SB_SVG[p.id]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const S={get(k,d){try{const v=localStorage.getItem('bds_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bds_'+k,JSON.stringify(v));if(k==='profiles'||/^p_/.test(k))syncMark(k);return true}catch(e){return false}}};
 // cihaz ayarları (tema, yazı boyutu, hareket, titreşim)
@@ -269,6 +282,7 @@ function show(id,o={}){{const w=document.getElementById('wcOv');if(w)w.remove()}
   if(rec){try{rec.abort()}catch(e){}rec=null}
   $('win').classList.remove('on');
   document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
+  if(id==='home'&&SPICS.length&&!window.SB_SVG)sbLoad().then(()=>{if($('home').classList.contains('on'))renderHome()},()=>{}); // Studio boyama çizimleri: resim listesi açılınca
   touchGuard(id);
   window.scrollTo(0,0);
   if(RENDER[id])RENDER[id]();
@@ -450,13 +464,14 @@ function renderHome(){
   applyAgeLook();fixTheme();renderAgeWorld();hwTake();renderBuddy();renderBoboBanner();renderHwCard();renderPathCard();buddyHello();
   ['talk','voice','hunt','duel'].forEach(k=>{const el=$('to'+k[0].toUpperCase()+k.slice(1));if(el)el.hidden=!AP().fam.includes(k)});ageHome();
   const th=THEMES.find(t=>t.id===P.theme),grp=GROUPS.find(g=>g.id===th.g);
-  $('groups').innerHTML=GROUPS.filter(g=>ageSubs(g).length).map(g=>{const ids=g.subs.map(s=>s.id),n=PICS.filter(x=>ids.includes(x.th)&&ageOK(x)),d=n.filter(x=>P.done.includes(x.id)).length;return `<button data-gr="${g.id}"${g===grp?' class="sel"':''}><span class="gi" data-ic="${g.icon}">${svgOf(byId(g.icon)||PICS[0])}</span><b>${g.tr}</b><small>${d}/${n.length}</small></button>`}).join('');
+  $('groups').innerHTML=GROUPS.filter(g=>ageSubs(g).length).map(g=>{const ids=g.subs.map(s=>s.id),n=CPICS().filter(x=>ids.includes(x.th)&&ageOK(x)),d=n.filter(x=>P.done.includes(x.id)).length;return `<button data-gr="${g.id}"${g===grp?' class="sel"':''}><span class="gi" data-ic="${g.icon}">${svgOf(byId(g.icon)||PICS[0])}</span><b>${g.tr}</b><small>${d}/${n.length}</small></button>`}).join('');
   $('groups').querySelectorAll('.gi').forEach(s=>paint(s,byId(s.dataset.ic)));
-  $('tabs').innerHTML=ageSubs(grp).map(t=>{const n=PICS.filter(x=>x.th===t.id&&ageOK(x)),d=n.filter(x=>P.done.includes(x.id)).length;return `<button data-th="${t.id}"${t.id===P.theme?' class="sel"':''} aria-label="${esc(t.tr)}">${n[0]?`<span class="tb-ic" data-ic="${n[0].id}" aria-hidden="true">${svgOf(n[0])}</span>`:''}${t.tr}<small>${d}/${n.length}</small></button>`}).join('');
+  $('tabs').innerHTML=ageSubs(grp).map(t=>{const n=CPICS().filter(x=>x.th===t.id&&ageOK(x)),d=n.filter(x=>P.done.includes(x.id)).length;return `<button data-th="${t.id}"${t.id===P.theme?' class="sel"':''} aria-label="${esc(t.tr)}">${n[0]?`<span class="tb-ic" data-ic="${n[0].id}" aria-hidden="true">${svgOf(n[0])}</span>`:''}${t.tr}<small>${d}/${n.length}</small></button>`}).join('');
   $('tabs').querySelectorAll('.tb-ic').forEach(e=>paintWith(e,defaultFill(byId(e.dataset.ic)||PICS[0])));
   {const sel=$('groups').querySelector('.sel');if(sel)hCenter($('groups'),sel)}
   const q=trNorm($('picQ').value);$('groups').hidden=!!q;$('tabs').hidden=!!q;
-  const list=(q?PICS.filter(x=>trNorm(x.tr).includes(q)||x.en.includes(q)):PICS.filter(x=>x.th===P.theme)).filter(ageOK);picSug(list.length?null:q);
+  const list=(q?CPICS().filter(x=>trNorm(x.tr).includes(q)||x.en.includes(q)):CPICS().filter(x=>x.th===P.theme)).filter(ageOK);picSug(list.length?null:q);
+  if($('home').classList.contains('on')&&list.some(x=>!sbReady(x)))sbLoad().then(()=>{if($('home').classList.contains('on'))renderHome()},()=>{});
   $('grid').innerHTML=list.map(x=>`<button class="pic" data-id="${x.id}">${svgOf(x)}<b>${x.en}</b><span>${x.tr}</span>${P.learned.includes(x.id)?'<i class="star" aria-label="öğrenildi">★</i>':''}</button>`).join('');
   $('grid').querySelectorAll('.pic').forEach(b=>paint(b,byId(b.dataset.id)));
   updTimer();
@@ -472,7 +487,11 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('groups').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=GROUPS.find(x=>x.id===b.dataset.gr);P.lastSub=P.lastSub||{};const cur0=THEMES.find(t=>t.id===P.theme);if(cur0)P.lastSub[cur0.g]=P.theme;const subs=ageSubs(g);P.theme=(subs.find(s=>s.id===P.lastSub[g.id])||subs[0]).id;save();SFX.tap();renderHome();say(g.en)});
 const AP=()=>AGEP[age()]||AGEP[5];
 const nKeys=p=>new Set(keysOf(p)).size;
-const ageOK=p=>{if(isLocked(p))return false;if(p.minAge&&age()<p.minAge)return false;if(p.maxAge&&age()>p.maxAge)return false;const A=AP();if(p.th==='numbers')return +p.id.slice(3)<=A.maxNum;return (!A.subs||A.subs.includes(p.th))&&nKeys(p)<=A.maxR};
+const SB_LV=['easy','medium','hard'];
+const sbLevel=()=>{const s=P.colorLvl;if(SB_LV.includes(s))return s;const a=age();return a<=4?'easy':a===5?'medium':'hard'};
+// aynı konunun hangi zorlukları var: istenen ya da altındaki en zor sürüm (yoksa en kolayı)
+const sbPick=p=>{const w=SB_LV.indexOf(sbLevel()),d=p.difs||[p.dif];return [...d].reverse().find(x=>SB_LV.indexOf(x)<=w)||d[0]};
+const ageOK=p=>{if(isLocked(p))return false;if(p.studio){const A=AP();return (!A.subs||A.subs.includes(p.th))&&p.dif===sbPick(p)}if(p.minAge&&age()<p.minAge)return false;if(p.maxAge&&age()>p.maxAge)return false;const A=AP();if(p.th==='numbers')return +p.id.slice(3)<=A.maxNum;return (!A.subs||A.subs.includes(p.th))&&nKeys(p)<=A.maxR};
 const agePics=()=>PICS.filter(ageOK);
 const ageSubs=g=>g.subs.filter(s=>PICS.some(p=>p.th===s.id&&ageOK(p)));
 function fixTheme(){if(!PICS.some(p=>p.th===P.theme&&ageOK(p))){const s=THEMES.find(t=>PICS.some(p=>p.th===t.id&&ageOK(p)));if(s)P.theme=s.id}}
@@ -512,7 +531,7 @@ function seqPics(){const L=[];GROUPS.forEach(g=>g.subs.forEach(s=>PICS.forEach(p
 function stepPic(dir){const L=seqPics();if(!L.length)return;let i=L.indexOf(pic);if(i<0)i=0;
   let n=null;if(dir>0){for(let k=1;k<=L.length;k++){const c=L[(i+k)%L.length];if(!P.done.includes(c.id)){n=c;break}}if(!n)n=L[(i+1)%L.length]}else n=L[(i-1+L.length)%L.length];
   if(n.th!==P.theme){P.theme=n.th;save()}SFX.flip();openPic(n.id)}
-function picPos(){const L=PICS.filter(p=>p.th===pic.th&&ageOK(p)),t=THEMES.find(t=>t.id===pic.th);const i=L.indexOf(pic);$('pPos').textContent=i<0?(t?t.tr:''):`${t?t.tr:''} · ${i+1} / ${L.length}`}
+function picPos(){const L=CPICS().filter(p=>p.th===pic.th&&ageOK(p)),t=THEMES.find(t=>t.id===pic.th);const i=L.indexOf(pic);$('pPos').textContent=i<0?(t?t.tr:''):`${t?t.tr:''} · ${i+1} / ${L.length}`}
 $('pPrev').onclick=()=>stepPic(-1);$('pNext').onclick=()=>stepPic(1);$('dNext').onclick=()=>stepPic(1);$('dHome').onclick=()=>{SFX.tap();show('home')};
 // yaş dünyası karşılama
 function showAgeWelcome(){const A=AP(),m=byId(A.mascot)||PICS[0],M=myMascot();
@@ -521,7 +540,7 @@ function showAgeWelcome(){const A=AP(),m=byId(A.mascot)||PICS[0],M=myMascot();
 $('awGo').onclick=()=>{$('ageWel').classList.remove('on');SFX.ok()};
 const trNorm=s=>(s||'').toLocaleLowerCase('tr').trim();
 $('picQ').addEventListener('input',()=>renderHome());
-const sibs=(p,ex)=>{let a=PICS.filter(x=>x.th===p.th&&x!==ex&&ageOK(x));if(a.length<5){const t=THEMES.find(t=>t.id===p.th),ids=t?GROUPS.find(g=>g.id===t.g).subs.map(s=>s.id):[p.th];a=PICS.filter(x=>ids.includes(x.th)&&x!==ex&&x.th!=='numbers'&&ageOK(x));if(a.length<3)a=agePics().filter(x=>x!==ex&&x.th!=='numbers')}return a};
+const sibs=(p,ex)=>{let a=CPICS().filter(x=>x.th===p.th&&x!==ex&&ageOK(x));if(a.length<5){const t=THEMES.find(t=>t.id===p.th),ids=t?GROUPS.find(g=>g.id===t.g).subs.map(s=>s.id):[p.th];a=PICS.filter(x=>ids.includes(x.th)&&x!==ex&&x.th!=='numbers'&&ageOK(x));if(a.length<3)a=agePics().filter(x=>x!==ex&&x.th!=='numbers')}return a};
 // Oyun Güneşi (sure.js): çocukta rakam yok; güneş/ay süre ilerledikçe alçalır. Dakikalar yalnızca ebeveyn panelinde
 function updTimer(){const el=$('pSun');if(!el||!P)return;const used=day().sec,L=P.limit*60,ph=PlaySun.phase(used,L),moon=isCalm()||TimeOfDay.part(new Date())==='evening',k=ph+'|'+moon+'|'+Math.round(PlaySun.frac(used,L)*100);
   if(el.dataset.k===k)return;el.dataset.k=k;el.innerHTML=PlaySun.svg(used,L,{moon});el.setAttribute('aria-label',PlaySun.label(used,L));el.dataset.ph=ph}
@@ -530,7 +549,8 @@ function updTimer(){const el=$('pSun');if(!el||!P)return;const used=day().sec,L=
 let cur=PAL[0],pic=PICS[0];
 const FIN_HTML='<b>Bitti </b><span class="fin-c" aria-hidden="true">✓</span>';
 function openPic(id){
-  pic=byId(id);P.fills[pic.id]=P.fills[pic.id]||{};$('cDone').hidden=false;
+  {const q=byId(id);if(q&&!sbReady(q)){bekle(sbLoad()).then(()=>openPic(id),()=>openPic((agePics()[0]||PICS[0]).id));return}}
+  pic=byId(id);P.fills[pic.id]=P.fills[pic.id]||{};pzReset();$('cDone').hidden=false;
   $('cTitle').innerHTML=`${pic.en}<small>${pic.tr}</small>`;fitTitle($('cTitle'));
   $('done').classList.remove('on');$('dLive').hidden=true;$('page').classList.remove('yay');$('cname').textContent='';
   show('color');setErase(false);renderPal();$('mcPanel').hidden=true;renderWordStrip(pic);picPos();pUndoState();$('pDock').classList.toggle('big',ptools().big);$('pTex').hidden=!ptools().texture;if(!ptools().texture)texTray(false,'p');$('pStamp').hidden=!ptools().stamp;if(!ptools().stamp&&stampOn)setStamp(false);
@@ -605,7 +625,28 @@ function tapFill(r,e){const k=r.dataset.k,f=P.fills[pic.id];
   const T=texOf(pic.id),tx=texCur(),same=q=>$('page').querySelectorAll(`.r[data-k="${k}"]`).forEach(x=>x.setAttribute('fill',q));
   if(eraseOn){if(!f[k])return false;pSnap();delete f[k];delete T[k];same('#fff');r.setAttribute('fill','#fff');save();SFX.pop();return true}
   if(f[k]===cur.c&&(T[k]||null)===tx)return false;pSnap();f[k]=cur.c;if(tx)T[k]=tx;else delete T[k];same(cur.c);r.setAttribute('fill',cur.c);if(tx)texPaint($('page'),pic);save();SFX.paint();juice(e,cur.c);
-  if([...$('page').querySelectorAll('.r')].every(x=>x.getAttribute('fill')!=='#fff')&&!$('done').classList.contains('on'))finish();return true}
+  tapFill.t=Date.now();if([...$('page').querySelectorAll('.r')].every(x=>x.getAttribute('fill')!=='#fff')&&!$('done').classList.contains('on'))finish();return true}
+// Sprint 2: iki parmakla yakınlaştır / kaydır (5+ yaş ya da zor sayfa); iki kez dokununca eski boyut. Tek parmak boyamaya devam eder.
+// İkinci parmak gelince ilk parmağın vuruşu iptal edilir; ilk parmak az önce bir bölge doldurduysa o dolum geri alınır.
+const PZ={s:1,x:0,y:0,pts:new Map(),g:null,lastTap:0};
+const pzOn=()=>age()>=5||(pic&&pic.dif==='hard');
+function pzApply(){const pg=$('page'),el=pg.firstElementChild;if(!el)return;pg.classList.toggle('pz',PZ.s>1.01);el.style.transformOrigin='0 0';el.style.transform=PZ.s>1.01?`translate(${PZ.x}px,${PZ.y}px) scale(${PZ.s})`:''}
+function pzReset(){PZ.s=1;PZ.x=PZ.y=0;PZ.g=null;PZ.pts.clear();pzApply()}
+{const pg=$('page');
+  const rel=e=>{const r=pg.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top,r.width,r.height]};
+  const two=()=>{const [a,b]=[...PZ.pts.values()];return {d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,m:[(a[0]+b[0])/2,(a[1]+b[1])/2]}};
+  pg.addEventListener('pointerdown',e=>{if(!pzOn()||e.pointerType==='mouse')return;PZ.pts.set(e.pointerId,rel(e));
+    if(PZ.pts.size===2){e.stopImmediatePropagation();e.preventDefault();const keep=new Map(PZ.pts),z=[PZ.s,PZ.x,PZ.y];
+      for(const id of keep.keys())if(id!==e.pointerId){try{const c=pg.querySelector('canvas')||pg;c.dispatchEvent(new PointerEvent('pointercancel',{pointerId:id,bubbles:true}))}catch(_){}}
+      if(Date.now()-(tapFill.t||0)<400){tapFill.t=0;try{$('pUndo').onclick()}catch(_){}} // geri alma sayfayı yeniden çizebilir (pzReset): hareketi koru
+      PZ.pts=keep;[PZ.s,PZ.x,PZ.y]=z;pzApply();const t=two();PZ.g={d:t.d,m:t.m,s:PZ.s,x:PZ.x,y:PZ.y}}
+    else if(PZ.pts.size>2)e.stopImmediatePropagation()},true);
+  pg.addEventListener('pointermove',e=>{if(!PZ.pts.has(e.pointerId))return;PZ.pts.set(e.pointerId,rel(e));if(!PZ.g||PZ.pts.size<2)return;e.stopImmediatePropagation();
+    const t=two(),[,, W,H]=rel(e),g=PZ.g,s=Math.max(1,Math.min(3,g.s*t.d/g.d)),cx=(g.m[0]-g.x)/g.s,cy=(g.m[1]-g.y)/g.s;
+    PZ.s=s;PZ.x=Math.min(0,Math.max(W-W*s,t.m[0]-cx*s));PZ.y=Math.min(0,Math.max(H-H*s,t.m[1]-cy*s));pzApply()},true);
+  const up=e=>{if(!PZ.pts.has(e.pointerId))return;PZ.pts.delete(e.pointerId);if(PZ.g){e.stopImmediatePropagation();if(!PZ.pts.size)PZ.g=null;return}
+    if(e.type==='pointerup'&&PZ.s>1.01){const n=Date.now();if(n-PZ.lastTap<320){PZ.lastTap=0;pzReset()}else PZ.lastTap=n}};
+  ['pointerup','pointercancel'].forEach(k=>pg.addEventListener(k,up,true))}
 {let st=null;const pg=$('page');
   pg.addEventListener('pointerdown',e=>{pg._pd=Date.now();if(paintMode()!=='tap'||e.button>0)return;const T=ptools(),r=PaintKit.near(regAt,e.clientX,e.clientY,T.near);st=T.drag?PaintKit.stroke():null;if(!r)return;if(st)st.take(r.dataset.k,false);tapFill(r,e)});
   pg.addEventListener('pointermove',e=>{if(!st||paintMode()!=='tap')return;const r=regAt(e.clientX,e.clientY);if(!r)return;if(st.take(r.dataset.k,false))tapFill(r,e)});
@@ -630,7 +671,7 @@ $('cDone').onclick=()=>{if(!pic||$('done').classList.contains('on'))return;const
   if(!Object.keys(f).length&&!picStamps(pic.id).length){SFX.no();guide('Pick a colour first!','Önce bir renk seç, sonra resme dokun.');const b=$('pal').querySelector('button');if(b){Gentle.glow(b,{bobo:boboHtml('gentle_help')});const bb=b.querySelector('.gl-bb');if(bb)paintWith(bb,defaultFill(byId('bear')||PICS[0]));setTimeout(()=>Gentle.unglow(b.parentElement||document.body),4000)}return}
   SFX.tap();finish()};
 function finish(){
-  $('cDone').hidden=true;wallColor(pic);
+  pzReset();$('cDone').hidden=true;wallColor(pic);
   if(!P.done.includes(pic.id))P.done.push(pic.id);P.paintT=P.paintT||{};P.paintT[pic.id]=Date.now();day().col++;questDo('col');dayDo('art');const mysNow=afterFinish();$('dPr').textContent=praise('col');const ml=mlFromPic(pic);if(ml)$('dPr').textContent=ml.praiseTr;dLiveShow(ml);
   const mc=PAL.find(c=>c.c===P.fills[pic.id][pic.main])||cur;
   let en,tr;
@@ -1628,7 +1669,7 @@ function togStop(){if(!TOG)return;clearInterval(TOG.iv);TOG.el.remove();TOG=null
 function renderParent(){
   if(!P&&profiles&&profiles.length)load(profiles.some(x=>x.id===pid)?pid:profiles[0].id);
   const p=prof(),w=week();
-  renderAccount();renderBed();renderVoiceSet();renderAppInfo();renderPaintSet();try{renderPJr()}catch(e){}try{renderHl()}catch(e){}try{renderSofra()}catch(e){}try{renderP4()}catch(e){}try{renderBakCard()}catch(e){}try{renderErrLog()}catch(e){}
+  renderAccount();renderBed();renderVoiceSet();renderAppInfo();renderPaintSet();renderLvlSet();try{renderPJr()}catch(e){}try{renderHl()}catch(e){}try{renderSofra()}catch(e){}try{renderP4()}catch(e){}try{renderBakCard()}catch(e){}try{renderErrLog()}catch(e){}
   {const A=AP();$('ageProg').innerHTML=`<h3>${age()} yaş programı · ${A.world} <small>(${A.months})</small></h3><p class="small" style="margin:0 0 6px">Bu yaşın odağı: <b>${A.focus}</b></p><div class="goals">${A.goals.map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div><h3 style="margin-top:10px">Uygulama bu yaşta neyi değiştiriyor?</h3><ul class="small">${A.changes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="small" style="opacity:.75">Yaş bantları MEB okul öncesi programının 36–48, 48–60 ve 60–72 ay ayrımını izler. Her çocuk kendi hızında gelişir; yaşı panelden ya da ana ekrandan değiştirebilirsiniz.</p>`}
   $('pProfs').innerHTML=profiles.map(x=>`<button class="pr${x.id===pid?' cur':''}" data-pid="${x.id}">${avHtml(x.av)}<b>${esc(x.name||'Çocuk')}</b><span>${AGE[x.age].label}</span></button>`).join('');
   $('pDel').hidden=profiles.length<2;$('pAdd').hidden=profiles.length>=4;
@@ -2292,11 +2333,19 @@ const PMODES=[['tap','Dokun-doldur','Bölgeye dokununca içi dolar. 3–4 yaş i
 const paintMode=()=>P.paintMode||(age()<=3?'tap':age()>=6?'finger':'mix');
 function renderPaintSet(){const m=paintMode();$('pPaint').innerHTML=PMODES.map(([k,t])=>`<button data-pm="${k}"${m===k?' class="sel"':''}>${t}</button>`).join('');$('pPaintD').textContent=PMODES.find(x=>x[0]===m)[2]}
 $('pPaint').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;P.paintMode=b.dataset.pm;save();renderPaintSet()});
+// Boyama zorluğu (Studio sayfaları): Otomatik = yaşa göre (3–4 kolay, 5 orta, 6–7 zor)
+const LVMODES=[['auto','Otomatik','Yaşa göre: 3–4 yaş kolay (4–6 bölge), 5 yaş orta (10–15), 6–7 yaş zor (20–30).'],['easy','Kolay','Az ve büyük bölgeler (4–6).'],['medium','Orta','10–15 bölge.'],['hard','Zor','20–30 küçük bölge; iki parmakla yakınlaştırılabilir.']];
+function renderLvlSet(){const el=$('pLvl');if(!el)return;const m=SB_LV.includes(P.colorLvl)?P.colorLvl:'auto';el.innerHTML=LVMODES.map(([k,t])=>`<button data-lv="${k}"${m===k?' class="sel"':''}>${t}</button>`).join('');$('pLvlD').textContent=LVMODES.find(x=>x[0]===m)[2]+(m==='auto'?' Şu an: '+({easy:'kolay',medium:'orta',hard:'zor'})[sbLevel()]+'.':'')}
+if($('pLvl'))$('pLvl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.lv==='auto')delete P.colorLvl;else P.colorLvl=b.dataset.lv;save();renderLvlSet()});
 let fp=null;
+// bir öğenin üst gruplarının (svg'ye kadar) birleşik dönüşümü; yerleşim gerektirmez (DOM'a eklenmemiş SVG'de de çalışır)
+function ancM(el,stop){let m=null;for(let a=el.parentNode;a&&a!==stop&&a.transform&&a.transform.baseVal;a=a.parentNode){const c=a.transform.baseVal.consolidate();if(c){const d=DOMMatrix.fromMatrix(c.matrix);m=m?d.multiply(m):d}}return m}
 function regionPaths(svgEl){
   return [...svgEl.querySelectorAll('.r')].map(el=>{const t=el.tagName.toLowerCase(),g=a=>+el.getAttribute(a)||0;let p=new Path2D();
     if(t==='path')p=new Path2D(el.getAttribute('d'));else if(t==='circle')p.arc(g('cx'),g('cy'),g('r'),0,Math.PI*2);else if(t==='ellipse')p.ellipse(g('cx'),g('cy'),g('rx'),g('ry'),0,0,Math.PI*2);else if(t==='rect'){if(p.roundRect)p.roundRect(g('x'),g('y'),g('width'),g('height'),g('rx'));else p.rect(g('x'),g('y'),g('width'),g('height'))}
     const tf=el.getAttribute('transform');if(tf){const m=tf.match(/rotate\(([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\)/);if(m){const q=new Path2D();q.addPath(p,new DOMMatrix().translate(+m[2],+m[3]).rotate(+m[1]).translate(-m[2],-m[3]));p=q}}
+    // üst grupların dönüşümü (ör. Studio sayfalarının scale(.29) grubu): sahiplik haritası çizimle aynı yerde olsun
+    {const m=ancM(el,svgEl);if(m&&!m.isIdentity){const q=new Path2D();q.addPath(p,m);p=q}}
     return{k:el.dataset.k,p}})}
 function setupFinger(host=$('page'),p=pic,onDone=finish){
   const W=host.clientWidth-16||320,dpr=Math.min(2,devicePixelRatio||1),Pp=Math.round(W*dpr),s=Pp/300;
@@ -4233,15 +4282,28 @@ function renderMuseum(){const box=$('mlMuseum');if(!box)return;const L=mlLoad();
 if($('mlMuseum'))$('mlMuseum').addEventListener('click',e=>{const b=e.target.closest('[data-ml]');if(!b)return;const c=mlLoad().find(x=>x.id===b.dataset.ml);if(!c)return;SFX.pop();guide(c.praiseEn||`Look! Your ${c.wordEn}!`,c.praiseTr||`Bak! Senin ${c.wordTr}!`)});
 // ---- 5 dokusal fırça (brush-textures.js): boyamada bölgeye desen, Serbest Çiz'de kalem deseni ----
 // 3 yaşta ilk 3 doku (pastel, suluboya, parıltı), 4+ yaşta 5 doku; "Düz" her zaman ilk seçenek
-const TEX_TR={crayon:'Pastel',watercolor:'Suluboya',sparkle:'Parıltı',polka:'Puantiye',rainbow:'Gökkuşağı'};
-function texList(){const BT=window.BDS_BRUSH_TEXTURES;return BT?BT.BRUSH_TEXTURES.filter(b=>age()>=b.minAge):[]}
+const TEX_TR={crayon:'Pastel',watercolor:'Suluboya',sparkle:'Parıltı',polka:'Puantiye',rainbow:'Gökkuşağı',st_glitter:'Sim',st_rainbow:'Sihirli gökkuşağı',st_dots:'Renkli top'};
+function texList(){const BT=window.BDS_BRUSH_TEXTURES;return BT?BT.BRUSH_TEXTURES.filter(b=>age()>=b.minAge).concat(stexOn()?STX.map(t=>({id:t.id,trName:t.tr,enName:t.en,minAge:3,magic:1})):[]):[]}
+// Sprint 2 sihirli fırçalar: Studio dokuları (studio-boyama.js → STUDIO_TEX; renkleri kendinde). Paket API'si (BDS_BRUSH_TEXTURES) sarılır:
+// boyama bölgesi (SVG deseni, bölgenin ölçeğine göre döşenir), renk örneği ve parmakla boyama tuvali (CanvasPattern) aynı dokuyu kullanır.
+function stxImg(t){if(STX_IMG[t.id])return STX_IMG[t.id];const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${t.w} ${t.w}" width="${t.w}" height="${t.w}">${t.g}</svg>`);return STX_IMG[t.id]=im}
+function stxWrap(){const BT=window.BDS_BRUSH_TEXTURES;if(!BT||BT.__stx||!stexOn())return;BT.__stx=1;STX.forEach(stxImg);
+  const rf=BT.resolveRegionFill,bd=BT.buildBrushDefsSvg,ap=BT.applyTextureToSvgRegion,cp=BT.createCanvasBrushPattern;
+  BT.resolveRegionFill=(id,col,pre='bds_tex')=>stxOf(id)?`url(#${pre}_${id})`:rf(id,col,pre);
+  BT.buildBrushDefsSvg=(col,pre='bds_tex')=>bd(col,pre)+STX.map(t=>stxPat(t,pre+'_'+t.id,24)).join('');
+  BT.applyTextureToSvgRegion=(sv,r,id,col,pre='bds_tex')=>{const t=stxOf(id);if(!t)return ap(sv,r,id,col,pre);
+    let k=1;try{const m=ancM(r,sv);if(m)k=Math.hypot(m.a,m.b)}catch(e){}k=Math.max(.05,k||1);
+    const pid=`${pre}_${id}_${Math.round(k*1000)}`;let d=sv.querySelector('defs[data-bds-stx]');if(!d){d=document.createElementNS('http://www.w3.org/2000/svg','defs');d.setAttribute('data-bds-stx','1');sv.prepend(d)}
+    if(!d.querySelector('#'+pid))d.insertAdjacentHTML('beforeend',stxPat(t,pid,+(72/k).toFixed(2)));r.setAttribute('fill',`url(#${pid})`);r.setAttribute('data-fill-hex',col);r.setAttribute('data-fill-brush',id)};
+  BT.createCanvasBrushPattern=(ctx,id,col)=>{const t=stxOf(id);if(!t)return cp(ctx,id,col);const im=stxImg(t);if(!im.complete||!im.naturalWidth)return null;
+    const px=Math.max(16,Math.round((ctx&&ctx.canvas?ctx.canvas.width:300)*72/300)),c=document.createElement('canvas');c.width=c.height=px;c.getContext('2d').drawImage(im,0,0,px,px);return ctx.createPattern(c,'repeat')||col}}
 function texOf(id){P.fillT=P.fillT||{};return P.fillT[id]=P.fillT[id]||{}}
 function texCur(){const t=texCur.v;return t&&texList().some(b=>b.id===t)?t:null}
-function texPaint(root,p){const BT=window.BDS_BRUSH_TEXTURES,T=P&&P.fillT&&p&&P.fillT[p.id];if(!BT||!T||!root||!Object.keys(T).length)return;const f=P.fills[p.id]||{};
+function texPaint(root,p){stxWrap();const BT=window.BDS_BRUSH_TEXTURES,T=P&&P.fillT&&p&&P.fillT[p.id];if(!BT||!T||!root||!Object.keys(T).length)return;const f=P.fills[p.id]||{};
   (root.tagName&&root.tagName.toLowerCase()==='svg'?[root]:root.querySelectorAll('svg')).forEach(sv=>{if(!sv.querySelector('.r'))return;if(!sv.dataset.tx)sv.dataset.tx='bt'+(texPaint.n=(texPaint.n||0)+1);
     sv.querySelectorAll('.r').forEach(r=>{const k=r.dataset.k;if(T[k]&&f[k])BT.applyTextureToSvgRegion(sv,r,T[k],f[k],sv.dataset.tx)})})}
-function texCanvas(ctx,tex,col){const BT=window.BDS_BRUSH_TEXTURES;if(!BT)return col;const c=texCanvas.c=texCanvas.c||{},k=tex+'|'+col;if(!c[k])c[k]=BT.createCanvasBrushPattern(ctx,tex,col);return c[k]||col}
-function texSw(id,col,pre){const BT=window.BDS_BRUSH_TEXTURES;if(!id||!BT)return `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="10" fill="${col}"/></svg>`;
+function texCanvas(ctx,tex,col){const BT=window.BDS_BRUSH_TEXTURES;if(!BT)return col;stxWrap();const c=texCanvas.c=texCanvas.c||{},k=tex+'|'+col+'|'+(ctx&&ctx.canvas?ctx.canvas.width:0);if(!c[k])c[k]=BT.createCanvasBrushPattern(ctx,tex,col);return c[k]||col}
+function texSw(id,col,pre){stxWrap();const BT=window.BDS_BRUSH_TEXTURES;if(!id||!BT)return `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="10" fill="${col}"/></svg>`;
   return `<svg viewBox="0 0 40 40" aria-hidden="true"><defs>${BT.buildBrushDefsSvg(col,pre)}</defs><rect x="3" y="3" width="34" height="34" rx="10" fill="${BT.resolveRegionFill(id,col,pre)}"/></svg>`}
 function texBtnHtml(){if(!texList().length)return '';const on=!!dw.tex;return `<button id="dwTexB" class="${on?'sel':''}" aria-pressed="${on}" aria-label="Doku"><span class="tx-ic" aria-hidden="true">${texSw(dw.tex,dw.color,'tbd')}</span><small>Doku</small></button>`}
 // ortak tepsi: k='p' boyama, k='dw' serbest çizim
@@ -5468,6 +5530,8 @@ SHOW_HOOKS.push(id=>{if(id==='parent'||id==='who')pk4()});  // 58–72: ebeveyn 
 for(const n of ['openTailor','openGarage','openPtale','openPjTale']){const f=globalThis[n];if(typeof f!=='function')continue;globalThis[n]=function(...a){if(!pk1bOn()){bekle(pk1b()).then(()=>globalThis[n](...a));return}return f.apply(this,a)}}
 // sayfa açıldıktan (load) kısa süre sonra indirilir: ilk ekranın indirme ve çizim bütçesine girmez; daha erken dokunuşta ekranlar dosyayı bekler
 if(document.readyState==='complete')setTimeout(pk1b,200);else addEventListener('load',()=>setTimeout(pk1b,200),{once:true});
+// Studio boyama çizimleri: açılıştan sonra boşta (sayfa açılırsa sbLoad hemen yükler)
+{const sbIdle=()=>setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>sbLoad().catch(()=>{})),6000);if(document.readyState==='complete')sbIdle();else addEventListener('load',sbIdle,{once:true})}
 {const _r=wzRender;wzRender=function(){_r();for(const h of WZ_HOOKS)try{h()}catch(e){}}}
 window.BDS_APP={get P(){return P},get scr(){return scr},get profiles(){return profiles},hooks:{show:SHOW_HOOKS,wz:WZ_HOOKS,ev:EV_HOOKS},openGarage,openTailor,stkGet,lastArt:()=>{const x=gnL()[0];return x?gnImg(x).then(im=>im?{img:im,d:x.d}:null):Promise.resolve(null)},RENDER,S,SFX,
   show:(i,o)=>show(i,o),prof,save,dk,isCalm,age,young,jbClean,esc,avHtml,guide,say,sayTr,tone,wdCue,wdAnim,openGate,openPic,qBtn,applyAgeLook,

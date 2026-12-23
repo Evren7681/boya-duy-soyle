@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <path id="r01" d="M 277 512 A 235 235 0 1 0 747 512 A 235 235 0 1 0 277 512 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r02" d="M 769.4 449 L 917 512 L 769.4 575 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r03" d="M 575 769.4 L 512 917 L 449 769.4 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r04" d="M 254.6 575 L 107 512 L 254.6 449 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r05" d="M 449 254.6 L 512 107 L 575 254.6 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r06" d="M 738.6 649.5 L 798.4 798.4 L 649.5 738.6 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r07" d="M 374.5 738.6 L 225.6 798.4 L 285.4 649.5 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r08" d="M 285.4 374.5 L 225.6 225.6 L 374.5 285.4 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r09" d="M 649.5 285.4 L 798.4 225.6 L 738.6 374.5 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r10" d="M 391 545 A 34 34 0 1 0 459 545 A 34 34 0 1 0 391 545 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r11" d="M 565 545 A 34 34 0 1 0 633 545 A 34 34 0 1 0 565 545 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r12" d="M 337 512 A 175 175 0 1 0 687 512 A 175 175 0 1 0 337 512 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r13" d="M 808.7 644 A 22 22 0 1 0 852.7 644 A 22 22 0 1 0 808.7 644 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r14" d="M 622 830.7 A 22 22 0 1 0 666 830.7 A 22 22 0 1 0 622 830.7 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r15" d="M 358 830.7 A 22 22 0 1 0 402 830.7 A 22 22 0 1 0 358 830.7 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r16" d="M 171.3 644 A 22 22 0 1 0 215.3 644 A 22 22 0 1 0 171.3 644 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r17" d="M 171.3 380 A 22 22 0 1 0 215.3 380 A 22 22 0 1 0 171.3 380 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r18" d="M 358 193.3 A 22 22 0 1 0 402 193.3 A 22 22 0 1 0 358 193.3 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r19" d="M 622 193.3 A 22 22 0 1 0 666 193.3 A 22 22 0 1 0 622 193.3 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r20" d="M 808.7 380 A 22 22 0 1 0 852.7 380 A 22 22 0 1 0 808.7 380 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r21" d="M 148.6 853.8 C 116.2 853.8 112.6 803.4 159.4 799.8 C 166.6 749.4 227.8 738.6 253 778.2 C 296.2 756.6 343 792.6 328.6 832.2 C 350.2 853.8 325 853.8 303.4 853.8 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r22" d="M 702.6 853.8 C 670.2 853.8 666.6 803.4 713.4 799.8 C 720.6 749.4 781.8 738.6 807 778.2 C 850.2 756.6 897 792.6 882.6 832.2 C 904.2 853.8 879 853.8 857.4 853.8 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="line01" d="M 455 480 A 10 10 0 1 0 456 480" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="line02" d="M 569 480 A 10 10 0 1 0 570 480" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="line03" d="M 465 555 Q 512 602 559 555" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
