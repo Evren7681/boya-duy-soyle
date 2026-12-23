@@ -5533,7 +5533,7 @@ for(const n of ['openTailor','openGarage','openPtale','openPjTale']){const f=glo
 // sayfa açıldıktan (load) kısa süre sonra indirilir: ilk ekranın indirme ve çizim bütçesine girmez; daha erken dokunuşta ekranlar dosyayı bekler
 if(document.readyState==='complete')setTimeout(pk1b,200);else addEventListener('load',()=>setTimeout(pk1b,200),{once:true});
 // Studio boyama çizimleri: açılıştan sonra boşta (sayfa açılırsa sbLoad hemen yükler)
-{const sbIdle=()=>setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>sbLoad().catch(()=>{})),6000);if(document.readyState==='complete')sbIdle();else addEventListener('load',sbIdle,{once:true})}
+{const sbIdle=()=>setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>sbLoad().catch(()=>{})),15000);if(document.readyState==='complete')sbIdle();else addEventListener('load',sbIdle,{once:true})}
 {const _r=wzRender;wzRender=function(){_r();for(const h of WZ_HOOKS)try{h()}catch(e){}}}
 window.BDS_APP={get P(){return P},get scr(){return scr},get profiles(){return profiles},hooks:{show:SHOW_HOOKS,wz:WZ_HOOKS,ev:EV_HOOKS},openGarage,openTailor,stkGet,lastArt:()=>{const x=gnL()[0];return x?gnImg(x).then(im=>im?{img:im,d:x.d}:null):Promise.resolve(null)},RENDER,S,SFX,
   show:(i,o)=>show(i,o),prof,save,dk,isCalm,age,young,jbClean,esc,avHtml,guide,say,sayTr,tone,wdCue,wdAnim,openGate,openPic,qBtn,applyAgeLook,
