@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-23.94` (Sprint 7: Kasaba Atölyeleri; Studio S13–S15 eşlemesi, 300 boyama sayfası); 2026-12-23'te yayınlandı, 73 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-23.95` (Sprint 8) — kullanıcı onayı bekleniyor |
+| **Canlıda** | `2026-12-23.95` (Sprint 8: Sağlık ve doğa rafı; Studio S16–S17, 340 boyama sayfası); 2026-12-23'te yayınlandı, 75 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
 | **`main` üzerinde** | `.95` (128 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
