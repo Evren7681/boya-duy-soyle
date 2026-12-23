@@ -173,5 +173,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-23)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.92`; `main`'de `.93` (Sprint 6: Keşif Merkezi, yeni giriş, Kukla Tiyatrosu, Verilerim; Studio S11–S13) onay bekliyor. Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.93` (Sprint 6: Keşif Merkezi, yeni giriş, Kukla Tiyatrosu, Verilerim; Studio S11–S13), `main` ile aynı. Sırada Sprint 7. Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.
