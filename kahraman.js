@@ -27,7 +27,7 @@
   function renderK(){if(!P)return;const h=hero(),n=heroName();
     $k('khTop').innerHTML=h?`<div class="kh-card"><span class="kh-art">${heroArt('kh-img')}</span><span class="kh-t"><b lang="en">${esc(n[0])}</b><small>${esc(n[1])}</small></span><button class="kh-edit" id="khEdit" aria-label="Kahramanı değiştir">${qBtn('✏️','Değiştir')}</button></div>`
       :`<button class="kh-new" id="khNew"><span aria-hidden="true">🦸</span><b>Kahramanını yap!</b></button>`;
-    $k('khActs').innerHTML=[['drama','🎭','Sahne'],['ciz','✏️','Çiz bakalım'],['umi','🖍️','Umi çiziyor']].map(([k,ic,tr])=>`<button class="kh-act" data-kact="${k}" aria-label="${tr}"><span aria-hidden="true">${ic}</span><b>${tr}</b></button>`).join('');
+    $k('khActs').innerHTML=[['drama','🎭','Sahne'],['kukla','🧸','Kukla'],['ciz','✏️','Çiz bakalım'],['umi','🖍️','Umi çiziyor']].map(([k,ic,tr])=>`<button class="kh-act" data-kact="${k}" aria-label="${tr}"><span aria-hidden="true">${ic}</span><b>${tr}</b></button>`).join('');
     const L=(P.heroLog||[]).slice(0,5);$k('khLog').innerHTML=L.length?`<h3>Kahramanımın günlüğü</h3><ul>${L.map(x=>`<li><b lang="en">${esc(x.en)}</b> <small>${esc(x.tr)}</small></li>`).join('')}</ul>`:'';
     if(!window.BDS_KAHRAMAN&&h&&!h.img)kLoad().then(()=>{if(scr==='kahraman')renderK()}).catch(()=>{})}
 
@@ -143,7 +143,7 @@
     const ao=t.closest('[data-art]');if(ao){if(!ao.dataset.src)return;SFX.pop();shrink(ao.dataset.src).then(im=>{if(!im)return;mk={img:im};makeName()});return}
     const nm=t.closest('[data-kname]');if(nm&&mk){const n=NAMES[+nm.dataset.kname];P.hero=Object.assign({},mk,{name:n,t:Date.now()});save();SFX.win();
       diary(`My hero ${n[0]} is here!`,`Kahramanım ${n[1]} geldi!`);guide(`Hello, ${n[0]}!`,`Merhaba ${n[1]}! Artık masallarda ve kasabada seninle.`);playClose();return}
-    const a=t.closest('[data-kact]');if(a){SFX.tap();const k=a.dataset.kact;if(k==='ciz')return czStart();if(k==='umi')return ucStart();if(!hero())return makeStart();return drPick()}
+    const a=t.closest('[data-kact]');if(a){SFX.tap();const k=a.dataset.kact;if(k==='kukla')return show('kukla');if(k==='ciz')return czStart();if(k==='umi')return ucStart();if(!hero())return makeStart();return drPick()}
     if(t.closest('#khClr')&&CZ){SFX.tap();CZ.st=[];const c=$k('khCv');c.getContext('2d').clearRect(0,0,c.width,c.height);$k('khMsg').textContent='';return}
     if(t.closest('#khDone')){czJudge();return}
     const uo=t.closest('[data-uco]');if(uo){ucPick(uo.dataset.uco,uo);return}

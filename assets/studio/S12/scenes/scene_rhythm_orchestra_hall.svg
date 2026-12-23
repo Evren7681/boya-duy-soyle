@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<!-- Warm Concert Hall Wall -->
+  <rect x="0" y="0" width="1600" height="740" fill="#FFF4CC"/>
+  <!-- Pastel Acoustic Arch Backdrop -->
+  <path d="M 180 740 V 310 Q 180 110 800 110 Q 1420 110 1420 310 V 740 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 300 740 V 330 Q 300 185 800 185 Q 1300 185 1300 330 V 740 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Gentle Rainbow Soundwave Arches -->
+  <path d="M 430 580 A 370 300 0 0 1 1170 580" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 520 580 A 280 220 0 0 1 1080 580" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hanging Festive Garland & Stars -->
+  <path d="M 190 190 Q 800 300 1410 190" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="430,198 439,220 462,221 444,237 450,260 430,247 410,260 416,237 398,221 421,220" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="615,226 623,245 644,247 627,260 633,280 615,269 597,280 603,260 586,247 607,245" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="800,230 810,254 836,256 816,273 822,299 800,285 778,299 784,273 764,256 790,254" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="985,226 993,245 1014,247 997,260 1003,280 985,269 967,280 973,260 956,247 977,245" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="1170,198 1179,220 1202,221 1184,237 1190,260 1170,247 1150,260 1156,237 1138,221 1161,220" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Floating Musical Notes -->
+  <g transform="translate(450 415) scale(0.85)">
+    <ellipse cx="-24" cy="36" rx="22" ry="16" transform="rotate(-18 -24 36)" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="32" cy="24" rx="22" ry="16" transform="rotate(-18 32 24)" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -4 30 V -42 L 52 -54 V 18" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -4 -42 L 52 -54 L 52 -32 L -4 -20 Z" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(1145 410) scale(0.85)">
+    <ellipse cx="-24" cy="36" rx="22" ry="16" transform="rotate(-18 -24 36)" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="32" cy="24" rx="22" ry="16" transform="rotate(-18 32 24)" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -4 30 V -42 L 52 -54 V 18" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -4 -42 L 52 -54 L 52 -32 L -4 -20 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Velvet Stage Curtains Left & Right -->
+  <path d="M 0 0 H 295 Q 250 280 175 495 Q 230 620 195 740 H 0 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 0 0 H 190 Q 155 245 110 470 Q 145 600 120 740 H 0 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 1600 0 H 1305 Q 1350 280 1425 495 Q 1370 620 1405 740 H 1600 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 1600 0 H 1410 Q 1445 245 1490 470 Q 1455 600 1480 740 H 1600 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top Valance -->
+  <path d="M 0 0 H 1600 V 96 Q 1400 148 1200 96 Q 1000 148 800 96 Q 600 148 400 96 Q 200 148 0 96 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wooden Concert Stage Floor -->
+  <rect x="0" y="720" width="1600" height="280" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="0" y="720" width="1600" height="44" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="0" y1="845" x2="1600" y2="845" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Center Conductor Podium & Rainbow Xylophone Display -->
+  <rect x="640" y="670" width="320" height="72" rx="22" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="670" y="688" width="260" height="36" rx="12" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Warm Stage Footlights -->
+  <ellipse cx="320" cy="744" rx="46" ry="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="560" cy="744" rx="46" ry="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="1040" cy="744" rx="46" ry="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="1280" cy="744" rx="46" ry="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

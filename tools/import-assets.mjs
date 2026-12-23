@@ -14,6 +14,8 @@ const OUT_ROOT=process.env.IMPORT_OUT||ROOT; // testler geçici klasöre yazar
 if(!GIRDI){console.error('kullanım: node tools/import-assets.mjs <zip|klasör> [--kuru]');process.exit(2)}
 const TYPES=['coloring','character','scene','icon','sticker','brand','style'];const DIFF=['easy','medium','hard'];const BANDS=['3-4','5','6-7'];
 const SK=['türkçe','matematik','fen','sosyal','hareket ve sağlık','sanat','müzik'];
+// Studio'nun ASCII / eşanlamlı etiketleri için açık eşleme (rapora yazılır; sessiz kabul yok). "genel" = beceri alanı olmayan sahne / ikon / marka.
+const SK_ALIAS={muzik:'müzik',turkce:'türkçe',dil:'türkçe',doga:'fen',bilim:'fen',hareket:'hareket ve sağlık',genel:null};const eslenen={};
 const IZINLI_UZANTI=new Set(['.svg','.json','.css','.png','.webp','.md','.txt']);
 // --- girdi: ZIP ise geçici klasöre aç (unzip), değilse klasörü kullan ---
 let kaynak=path.resolve(GIRDI),tmp=null;
@@ -45,7 +47,8 @@ for(const k of kayitlar){const p=String(k.path||'').replace(/^\.?\//,'');const e
   if(k.type==='coloring'){if(!DIFF.includes(k.difficulty))e.push(`difficulty "${k.difficulty}" (easy/medium/hard)`);if(!k.theme)e.push('theme yok');
     if(!k.word_en||!k.word_tr)e.push('word_en / word_tr yok');if(!p.startsWith(`coloring/${k.theme}/${k.difficulty}/`))e.push(`yol coloring/${k.theme}/${k.difficulty}/ altında değil`)}
   const ab=[].concat(k.age_band||[]);if(k.type==='coloring'&&(!ab.length||ab.some(a=>!BANDS.includes(a))))e.push(`age_band "${ab}" (3-4, 5, 6-7)`);
-  const ms=[].concat(k.meb_skill||[]);if(ms.some(x=>!SK.includes(x)))e.push(`meb_skill "${ms}" bilinmiyor`);
+  const ms0=[].concat(k.meb_skill||[]),ms=[];for(const x of ms0){if(SK.includes(x)){ms.push(x);continue}if(Object.prototype.hasOwnProperty.call(SK_ALIAS,x)){eslenen[x]=(eslenen[x]||0)+1;if(SK_ALIAS[x])ms.push(SK_ALIAS[x]);continue}e.push(`meb_skill "${x}" bilinmiyor`)}
+  if(k.type==='coloring'&&!ms.length)e.push('boyama sayfasında beceri alanı yok (meb_skill)');
   const tam=path.join(kok,p);if(p&&!fs.existsSync(tam))e.push('dosya ZIP içinde yok');
   if(!e.length&&path.extname(p).toLowerCase()==='.svg'){const t=fs.readFileSync(tam,'utf8');e.push(...svgDenetle(t,k))}
   if(e.length){hatalar.push({path:p||'(boş)',sorun:e});continue}
@@ -55,7 +58,7 @@ for(const k of kayitlar){const p=String(k.path||'').replace(/^\.?\//,'');const e
 for(const f of tumu)if(!gorulen.has(f))uyari.push({path:f,sorun:[IZINLI_UZANTI.has(path.extname(f).toLowerCase())?'manifest\'te yok (kullanılmadı)':'izinli olmayan dosya türü (kullanılmadı)']});
 // --- yaz ---
 const zorluk={};for(const c of katalog)zorluk[c.difficulty]=(zorluk[c.difficulty]||0)+1;
-const rapor=`# Studio ${SPR} içe aktarma raporu\n\nKaynak: \`${path.basename(GIRDI)}\`\n\n- Manifest kaydı: ${kayitlar.length}\n- Alınan: ${ok.length} (boyama sayfası: ${katalog.length}; ${Object.entries(zorluk).map(([k,v])=>k+' '+v).join(', ')||'-'})\n- Kurala uymayan (alınmadı): ${hatalar.length}\n- Manifest'te olmayan (alınmadı): ${uyari.length}\n\n## Kurala uymayanlar\n\n${hatalar.map(h=>`- \`${h.path}\`: ${h.sorun.join('; ')}`).join('\n')||'- yok'}\n\n## Manifest'te olmayan dosyalar\n\n${uyari.map(h=>`- \`${h.path}\`: ${h.sorun.join('; ')}`).join('\n')||'- yok'}\n`;
+const rapor=`# Studio ${SPR} içe aktarma raporu\n\nKaynak: \`${path.basename(GIRDI)}\`\n\n- Manifest kaydı: ${kayitlar.length}\n- Alınan: ${ok.length} (boyama sayfası: ${katalog.length}; ${Object.entries(zorluk).map(([k,v])=>k+' '+v).join(', ')||'-'})\n- Kurala uymayan (alınmadı): ${hatalar.length}\n- Manifest'te olmayan (alınmadı): ${uyari.length}\n\n## Kurala uymayanlar\n\n${hatalar.map(h=>`- \`${h.path}\`: ${h.sorun.join('; ')}`).join('\n')||'- yok'}\n\n## Manifest'te olmayan dosyalar\n\n${uyari.map(h=>`- \`${h.path}\`: ${h.sorun.join('; ')}`).join('\n')||'- yok'}\n`+(Object.keys(eslenen).length?`\n\n## Eşlenen beceri etiketleri\n\n${Object.entries(eslenen).map(([a,n])=>`- \`${a}\` → ${SK_ALIAS[a]?'`'+SK_ALIAS[a]+'`':'beceri alanı yok (sahne / ikon / marka)'} (${n} dosya)`).join('\n')}\n`:'')+``;
 if(!KURU){const hedef=path.join(OUT_ROOT,'assets','studio',SPR);fs.rmSync(hedef,{recursive:true,force:true});
   for(const p of ok){const d=path.join(hedef,p);fs.mkdirSync(path.dirname(d),{recursive:true});fs.copyFileSync(path.join(kok,p),d)}
   fs.mkdirSync(path.join(OUT_ROOT,'content'),{recursive:true});

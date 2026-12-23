@@ -20,8 +20,8 @@ const ALT={cat:'pets',dog:'pets',rabbit:'pets',frog:'pets',fish:'sea',turtle:'se
   whale:'sea',octopus:'sea',sailboat:'water',brontosaurus:'dino',stegosaurus:'dino','dino egg':'dino','chef hat':'clothes','fire helmet':'emergency',stethoscope:'helpers',
   kite:'toys','hot air balloon':'air','birthday cake':'party',barn:'farm',chick:'farm',tractor:'farm',penguin:'birds',igloo:'weather',snowman:'weather',
   'palm tree':'beach',sandcastle:'beach',seashell:'beach',castle:'toys',crown:'clothes','treasure chest':'toys',sunflower:'plants','watering can':'plants',ladybug:'bugs',greenhouse:'plants',
-  'paper boat':'water','paper crane':'birds','paper kite':'toys','paper windmill':'toys'};
-const TEMA={space:'sky',music:'music'};const SIRA=['easy','medium','hard'];
+  'paper boat':'water','paper crane':'birds','paper kite':'toys','paper windmill':'toys','light prism':'weather','rainbow arch':'weather','star telescope':'sky','yellow submarine':'water'};
+const TEMA={space:'sky',music:'music',orchestra:'music',rainbow_lab:'school',balloon_sky:'air',submarine:'sea'};const SIRA=['easy','medium','hard'];
 const kat=fs.readdirSync(path.join(ROOT,'content')).filter(f=>/^coloring-S\d+\.json$/.test(f)).sort((a,b)=>parseInt(a.slice(10))-parseInt(b.slice(10)));
 const L=[],SVG={},sorun=[];
 for(const f of kat){const K=JSON.parse(fs.readFileSync(path.join(ROOT,'content',f),'utf8'));for(const p of K.pages||[]){const file=path.join(ROOT,p.path);if(!fs.existsSync(file)){sorun.push('dosya yok: '+p.path);continue}

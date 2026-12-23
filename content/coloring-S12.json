@@ -1,0 +1,367 @@
+{
+ "version": 1,
+ "source": "85d60391-BDS_assets_S12.zip",
+ "sprint": "S12",
+ "pages": [
+  {
+   "id": "col_orchestra_xylophone_easy",
+   "path": "assets/studio/S12/coloring/orchestra/easy/col_orchestra_xylophone_easy.svg",
+   "theme": "orchestra",
+   "difficulty": "easy",
+   "word_en": "xylophone",
+   "word_tr": "ksilofon",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "id": "col_orchestra_xylophone_medium",
+   "path": "assets/studio/S12/coloring/orchestra/medium/col_orchestra_xylophone_medium.svg",
+   "theme": "orchestra",
+   "difficulty": "medium",
+   "word_en": "xylophone",
+   "word_tr": "ksilofon",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "id": "col_orchestra_accordion_easy",
+   "path": "assets/studio/S12/coloring/orchestra/easy/col_orchestra_accordion_easy.svg",
+   "theme": "orchestra",
+   "difficulty": "easy",
+   "word_en": "accordion",
+   "word_tr": "akordeon",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "id": "col_orchestra_accordion_medium",
+   "path": "assets/studio/S12/coloring/orchestra/medium/col_orchestra_accordion_medium.svg",
+   "theme": "orchestra",
+   "difficulty": "medium",
+   "word_en": "accordion",
+   "word_tr": "akordeon",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "id": "col_orchestra_harp_easy",
+   "path": "assets/studio/S12/coloring/orchestra/easy/col_orchestra_harp_easy.svg",
+   "theme": "orchestra",
+   "difficulty": "easy",
+   "word_en": "harp",
+   "word_tr": "arp",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "id": "col_orchestra_harp_medium",
+   "path": "assets/studio/S12/coloring/orchestra/medium/col_orchestra_harp_medium.svg",
+   "theme": "orchestra",
+   "difficulty": "medium",
+   "word_en": "harp",
+   "word_tr": "arp",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "id": "col_orchestra_maracas_easy",
+   "path": "assets/studio/S12/coloring/orchestra/easy/col_orchestra_maracas_easy.svg",
+   "theme": "orchestra",
+   "difficulty": "easy",
+   "word_en": "maracas",
+   "word_tr": "marakas",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "id": "col_orchestra_maracas_medium",
+   "path": "assets/studio/S12/coloring/orchestra/medium/col_orchestra_maracas_medium.svg",
+   "theme": "orchestra",
+   "difficulty": "medium",
+   "word_en": "maracas",
+   "word_tr": "marakas",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "id": "col_orchestra_music_box_easy",
+   "path": "assets/studio/S12/coloring/orchestra/easy/col_orchestra_music_box_easy.svg",
+   "theme": "orchestra",
+   "difficulty": "easy",
+   "word_en": "music box",
+   "word_tr": "müzik kutusu",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "id": "col_orchestra_music_box_medium",
+   "path": "assets/studio/S12/coloring/orchestra/medium/col_orchestra_music_box_medium.svg",
+   "theme": "orchestra",
+   "difficulty": "medium",
+   "word_en": "music box",
+   "word_tr": "müzik kutusu",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "id": "col_orchestra_conductor_stage_easy",
+   "path": "assets/studio/S12/coloring/orchestra/easy/col_orchestra_conductor_stage_easy.svg",
+   "theme": "orchestra",
+   "difficulty": "easy",
+   "word_en": "concert stage",
+   "word_tr": "konser sahnesi",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "id": "col_orchestra_conductor_stage_medium",
+   "path": "assets/studio/S12/coloring/orchestra/medium/col_orchestra_conductor_stage_medium.svg",
+   "theme": "orchestra",
+   "difficulty": "medium",
+   "word_en": "concert stage",
+   "word_tr": "konser sahnesi",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "id": "col_rainbow_lab_paint_jars_easy",
+   "path": "assets/studio/S12/coloring/rainbow_lab/easy/col_rainbow_lab_paint_jars_easy.svg",
+   "theme": "rainbow_lab",
+   "difficulty": "easy",
+   "word_en": "paint jars",
+   "word_tr": "boya kavanozları",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_rainbow_lab_paint_jars_medium",
+   "path": "assets/studio/S12/coloring/rainbow_lab/medium/col_rainbow_lab_paint_jars_medium.svg",
+   "theme": "rainbow_lab",
+   "difficulty": "medium",
+   "word_en": "paint jars",
+   "word_tr": "boya kavanozları",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_rainbow_lab_rainbow_arch_easy",
+   "path": "assets/studio/S12/coloring/rainbow_lab/easy/col_rainbow_lab_rainbow_arch_easy.svg",
+   "theme": "rainbow_lab",
+   "difficulty": "easy",
+   "word_en": "rainbow arch",
+   "word_tr": "gökkuşağı kemeri",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_rainbow_lab_rainbow_arch_medium",
+   "path": "assets/studio/S12/coloring/rainbow_lab/medium/col_rainbow_lab_rainbow_arch_medium.svg",
+   "theme": "rainbow_lab",
+   "difficulty": "medium",
+   "word_en": "rainbow arch",
+   "word_tr": "gökkuşağı kemeri",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_rainbow_lab_color_palette_easy",
+   "path": "assets/studio/S12/coloring/rainbow_lab/easy/col_rainbow_lab_color_palette_easy.svg",
+   "theme": "rainbow_lab",
+   "difficulty": "easy",
+   "word_en": "color palette",
+   "word_tr": "renk paleti",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_rainbow_lab_color_palette_medium",
+   "path": "assets/studio/S12/coloring/rainbow_lab/medium/col_rainbow_lab_color_palette_medium.svg",
+   "theme": "rainbow_lab",
+   "difficulty": "medium",
+   "word_en": "color palette",
+   "word_tr": "renk paleti",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_rainbow_lab_prism_beam_easy",
+   "path": "assets/studio/S12/coloring/rainbow_lab/easy/col_rainbow_lab_prism_beam_easy.svg",
+   "theme": "rainbow_lab",
+   "difficulty": "easy",
+   "word_en": "light prism",
+   "word_tr": "ışık prizması",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_rainbow_lab_prism_beam_medium",
+   "path": "assets/studio/S12/coloring/rainbow_lab/medium/col_rainbow_lab_prism_beam_medium.svg",
+   "theme": "rainbow_lab",
+   "difficulty": "medium",
+   "word_en": "light prism",
+   "word_tr": "ışık prizması",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_rainbow_lab_paint_roller_easy",
+   "path": "assets/studio/S12/coloring/rainbow_lab/easy/col_rainbow_lab_paint_roller_easy.svg",
+   "theme": "rainbow_lab",
+   "difficulty": "easy",
+   "word_en": "paint roller",
+   "word_tr": "boya rulosu",
+   "regions": 5,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_rainbow_lab_paint_roller_medium",
+   "path": "assets/studio/S12/coloring/rainbow_lab/medium/col_rainbow_lab_paint_roller_medium.svg",
+   "theme": "rainbow_lab",
+   "difficulty": "medium",
+   "word_en": "paint roller",
+   "word_tr": "boya rulosu",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_rainbow_lab_magic_easel_easy",
+   "path": "assets/studio/S12/coloring/rainbow_lab/easy/col_rainbow_lab_magic_easel_easy.svg",
+   "theme": "rainbow_lab",
+   "difficulty": "easy",
+   "word_en": "magic easel",
+   "word_tr": "sihirli şövale",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_rainbow_lab_magic_easel_medium",
+   "path": "assets/studio/S12/coloring/rainbow_lab/medium/col_rainbow_lab_magic_easel_medium.svg",
+   "theme": "rainbow_lab",
+   "difficulty": "medium",
+   "word_en": "magic easel",
+   "word_tr": "sihirli şövale",
+   "regions": 12,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  }
+ ]
+}

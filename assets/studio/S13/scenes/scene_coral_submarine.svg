@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<!-- Calm Turquoise Ocean Backdrop -->
+  <rect x="0" y="0" width="1600" height="1000" fill="#4A90E2"/>
+  <path d="M 0 170 Q 260 110 540 170 Q 840 230 1120 165 Q 1380 110 1600 165 L 1600 0 L 0 0 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Soft Underwater Light Beams -->
+  <polygon points="240,0 440,0 320,760 100,760" fill="#A3E2C8"/>
+  <polygon points="1160,0 1360,0 1480,760 1240,760" fill="#A3E2C8"/>
+  <!-- Sandy Coral Seafloor -->
+  <path d="M 0 770 Q 340 690 760 760 Q 1200 820 1600 725 L 1600 1000 L 0 1000 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 0 865 Q 420 820 820 875 Q 1240 920 1600 855 L 1600 1000 L 0 1000 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Coral Reef Branches Left & Right -->
+  <path d="M 120 810 V 640 Q 120 590 160 590 Q 190 590 190 635 V 690 Q 220 635 256 645 Q 286 655 270 705 L 240 810 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 1340 795 V 615 Q 1340 568 1380 568 Q 1412 568 1412 612 V 675 Q 1445 612 1485 628 Q 1512 640 1492 695 L 1455 795 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Swaying Kelp Leaves -->
+  <path d="M 335 805 Q 300 700 345 620 Q 385 550 345 485 Q 395 540 390 635 Q 380 715 385 805 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 1225 815 Q 1190 710 1235 630 Q 1275 560 1235 495 Q 1285 550 1280 645 Q 1270 725 1275 815 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Yellow Submarine Observation Frame Center-Top -->
+  <rect x="465" y="120" width="670" height="470" rx="220" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="505" y="160" width="590" height="390" rx="185" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Submarine Periscope & Conning Tower -->
+  <rect x="735" y="42" width="130" height="86" rx="26" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 800 42 V 12 H 862" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="872" cy="12" r="14" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Submarine Rivets -->
+  <circle cx="520" cy="355" r="10" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1080" cy="355" r="10" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="800" cy="140" r="10" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="800" cy="570" r="10" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Floating Bubbles -->
+  <g transform="translate(235 345) scale(1)">
+    <circle cx="0" cy="0" r="24" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-7" cy="-7" r="6" fill="#BFE3F5"/>
+    <circle cx="34" cy="-36" r="16" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-26" cy="-46" r="12" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(1365 315) scale(0.95)">
+    <circle cx="0" cy="0" r="24" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-7" cy="-7" r="6" fill="#BFE3F5"/>
+    <circle cx="34" cy="-36" r="16" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-26" cy="-46" r="12" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(625 275) scale(0.72)">
+    <circle cx="0" cy="0" r="24" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-7" cy="-7" r="6" fill="#BFE3F5"/>
+    <circle cx="34" cy="-36" r="16" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-26" cy="-46" r="12" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Seafloor Starfish & Shell -->
+  <polygon points="490,843 501,870 530,872 508,891 515,919 490,904 465,919 472,891 450,872 479,870" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 1030 895 Q 1085 820 1140 895 Q 1085 925 1030 895 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

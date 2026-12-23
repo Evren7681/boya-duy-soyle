@@ -493,7 +493,7 @@ const SB_LV=['easy','medium','hard'];
 const sbLevel=()=>{const s=P.colorLvl;if(SB_LV.includes(s))return s;const a=age();return a<=4?'easy':a===5?'medium':'hard'};
 // aynı konunun hangi zorlukları var: istenen ya da altındaki en zor sürüm (yoksa en kolayı)
 const sbPick=p=>{const w=SB_LV.indexOf(sbLevel()),d=p.difs||[p.dif];return [...d].reverse().find(x=>SB_LV.indexOf(x)<=w)||d[0]};
-const ageOK=p=>{if(isLocked(p))return false;if(p.studio){const A=AP();return (!A.subs||A.subs.includes(p.th))&&p.dif===sbPick(p)}if(p.minAge&&age()<p.minAge)return false;if(p.maxAge&&age()>p.maxAge)return false;const A=AP();if(p.th==='numbers')return +p.id.slice(3)<=A.maxNum;return (!A.subs||A.subs.includes(p.th))&&nKeys(p)<=A.maxR};
+const ageOK=p=>{if(isLocked(p))return false;if(p.studio){const A=AP();const L=sbLevel();return (!A.subs||A.subs.includes(p.th))&&p.dif===sbPick(p)&&(p.dif===L||(L==='hard'&&p.dif==='medium'))}if(p.minAge&&age()<p.minAge)return false;if(p.maxAge&&age()>p.maxAge)return false;const A=AP();if(p.th==='numbers')return +p.id.slice(3)<=A.maxNum;return (!A.subs||A.subs.includes(p.th))&&nKeys(p)<=A.maxR};
 const agePics=()=>PICS.filter(ageOK);
 const ageSubs=g=>g.subs.filter(s=>PICS.some(p=>p.th===s.id&&ageOK(p)));
 function fixTheme(){if(!PICS.some(p=>p.th===P.theme&&ageOK(p))){const s=THEMES.find(t=>PICS.some(p=>p.th===t.id&&ageOK(p)));if(s)P.theme=s.id}}
@@ -1771,7 +1771,7 @@ $('updGo').onclick=async()=>{$('updGo').textContent='Yükleniyor…';try{const r
 $('appInst').onclick=doInstall;$('appChk').onclick=()=>checkUpd(true);$('appReload').onclick=()=>location.reload();
 // =============== hata kaydı: telefonda tutulur, ebeveyn isterse kopyalayıp paylaşır ===============
 const ERRK='errlog';const errL=()=>S.get(ERRK)||[];
-function logErr(m,src){try{const l=errL();const t=String(m||'').slice(0,220);if(l.length&&l[l.length-1].m===t){l[l.length-1].n=(l[l.length-1].n||1)+1}else l.push({t:Date.now(),m:t,s:scr||'',v:BUILD,src:String(src||'').split('/').pop().slice(0,60)});while(l.length>30)l.shift();S.set(ERRK,l)}catch(e){}}
+function logErr(m,src){try{const l=errL();const t=String(m||'').slice(0,220);if(l.length&&l[l.length-1].m===t){l[l.length-1].n=(l[l.length-1].n||1)+1}else l.push({t:Date.now(),m:t,s:scr||'',v:BUILD,src:String(src||'').split('/').pop().slice(0,60)});while(l.length>50)l.shift();S.set(ERRK,l)}catch(e){}}
 window.addEventListener('error',e=>logErr(e.message,(e.filename||'')+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>logErr('Promise: '+(e.reason&&e.reason.message||e.reason)));
 function renderErrLog(){const el=$('errInfo');if(!el)return;const l=errL();

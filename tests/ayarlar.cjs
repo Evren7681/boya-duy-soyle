@@ -18,7 +18,7 @@ const W={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,doku
   if(bak.app!=='boya-duy-soyle'||!bak.data.bds_profiles)fail('yedek dosyası eksik');
   // ilerleme değiştir, sonra yedekten geri yükle
   await edit('P.stars=99');p.once('dialog',d=>d.accept());const tmp=require('os').tmpdir()+'/bds-yedek-test.json';fs.writeFileSync(tmp,JSON.stringify(bak));
-  await p.setInputFiles('#sResF',tmp);await p.waitForTimeout(1500);
+  await p.setInputFiles('#sResF',tmp);await p.waitForSelector('#vrPrev [data-vrok]',{timeout:5000}).catch(()=>fail('yedek önizlemesi çıkmadı'));await p.click('#vrPrev [data-vrok]');await p.waitForTimeout(1500);
   const st=await p.evaluate(()=>JSON.parse(localStorage['bds_p_'+JSON.parse(localStorage.bds_pid)]).stars);if(st===99)fail('yedekten geri yüklenmedi');
   // göz molası
   await edit('P.rest=0.1');await p.goto(U);await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');

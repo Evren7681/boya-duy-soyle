@@ -1952,6 +1952,18 @@
    ]
   },
   {
+   "en": "xylophone",
+   "tr": "ksilofon",
+   "band": "5",
+   "freq": 4,
+   "activities": [
+    "pic_xylophone",
+    "spic_st12_orchestra_xylophone_easy",
+    "spic_st12_orchestra_xylophone_medium",
+    "game_band"
+   ]
+  },
+  {
    "en": "grasshopper",
    "tr": "ağustos böceği",
    "band": "5",
@@ -2063,6 +2075,17 @@
    ]
   },
   {
+   "en": "maracas",
+   "tr": "marakas",
+   "band": "5",
+   "freq": 3,
+   "activities": [
+    "spic_st12_orchestra_maracas_easy",
+    "spic_st12_orchestra_maracas_medium",
+    "game_band"
+   ]
+  },
+  {
    "en": "tractor",
    "tr": "traktör",
    "band": "5",
@@ -2107,6 +2130,17 @@
    ]
   },
   {
+   "en": "accordion",
+   "tr": "akordeon",
+   "band": "5",
+   "freq": 3,
+   "activities": [
+    "spic_st12_orchestra_accordion_easy",
+    "spic_st12_orchestra_accordion_medium",
+    "game_band"
+   ]
+  },
+  {
    "en": "astronaut",
    "tr": "astronot",
    "band": "5",
@@ -2129,6 +2163,17 @@
    ]
   },
   {
+   "en": "paper kite",
+   "tr": "kâğıt uçurtma",
+   "band": "5",
+   "freq": 3,
+   "activities": [
+    "spic_st11_origami_paper_kite_easy",
+    "spic_st11_origami_paper_kite_medium",
+    "spic_st13_balloon_sky_paper_kite_easy"
+   ]
+  },
+  {
    "en": "stethoscope",
    "tr": "stetoskop",
    "band": "5",
@@ -2137,6 +2182,17 @@
     "spic_st8_professions_stethoscope_easy",
     "spic_st8_professions_stethoscope_medium",
     "room_76"
+   ]
+  },
+  {
+   "en": "treasure chest",
+   "tr": "hazine sandığı",
+   "band": "5",
+   "freq": 3,
+   "activities": [
+    "spic_st10_fairy_treasure_chest_easy",
+    "spic_st10_fairy_treasure_chest_medium",
+    "spic_st13_submarine_treasure_chest_easy"
    ]
   },
   {
@@ -2160,9 +2216,28 @@
    ]
   },
   {
+   "en": "brown",
+   "tr": "kahverengi",
+   "band": "6-7",
+   "freq": 1,
+   "activities": [
+    "unit_u5"
+   ]
+  },
+  {
+   "en": "harp",
+   "tr": "arp",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st12_orchestra_harp_easy",
+    "spic_st12_orchestra_harp_medium"
+   ]
+  },
+  {
    "en": "wind",
    "tr": "rüzgâr",
-   "band": "5",
+   "band": "6-7",
    "freq": 2,
    "activities": [
     "tpic_wind",
@@ -2172,7 +2247,7 @@
   {
    "en": "earth",
    "tr": "dünya",
-   "band": "5",
+   "band": "6-7",
    "freq": 2,
    "activities": [
     "pic_earth",
@@ -2182,7 +2257,7 @@
   {
    "en": "hodja",
    "tr": "Nasreddin Hoca",
-   "band": "5",
+   "band": "6-7",
    "freq": 2,
    "activities": [
     "tpic_hoca",
@@ -2192,7 +2267,7 @@
   {
    "en": "igloo",
    "tr": "iglo",
-   "band": "5",
+   "band": "6-7",
    "freq": 2,
    "activities": [
     "spic_st9_polar_igloo_easy",
@@ -2202,20 +2277,11 @@
   {
    "en": "olive",
    "tr": "zeytin",
-   "band": "5",
+   "band": "6-7",
    "freq": 2,
    "activities": [
     "pic_olive",
     "story_breakfast"
-   ]
-  },
-  {
-   "en": "brown",
-   "tr": "kahverengi",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "unit_u5"
    ]
   },
   {
@@ -2309,6 +2375,16 @@
    ]
   },
   {
+   "en": "music box",
+   "tr": "müzik kutusu",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st12_orchestra_music_box_easy",
+    "spic_st12_orchestra_music_box_medium"
+   ]
+  },
+  {
    "en": "submarine",
    "tr": "denizaltı",
    "band": "6-7",
@@ -2316,16 +2392,6 @@
    "activities": [
     "pic_submarine",
     "pic_pk_submarine"
-   ]
-  },
-  {
-   "en": "xylophone",
-   "tr": "ksilofon",
-   "band": "6-7",
-   "freq": 2,
-   "activities": [
-    "pic_xylophone",
-    "game_band"
    ]
   },
   {
@@ -2339,6 +2405,16 @@
    ]
   },
   {
+   "en": "paint jars",
+   "tr": "boya kavanozları",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st12_rainbow_lab_paint_jars_easy",
+    "spic_st12_rainbow_lab_paint_jars_medium"
+   ]
+  },
+  {
    "en": "paper boat",
    "tr": "kâğıt gemi",
    "band": "6-7",
@@ -2346,16 +2422,6 @@
    "activities": [
     "spic_st11_origami_paper_boat_easy",
     "spic_st11_origami_paper_boat_medium"
-   ]
-  },
-  {
-   "en": "paper kite",
-   "tr": "kâğıt uçurtma",
-   "band": "6-7",
-   "freq": 2,
-   "activities": [
-    "spic_st11_origami_paper_kite_easy",
-    "spic_st11_origami_paper_kite_medium"
    ]
   },
   {
@@ -2399,6 +2465,26 @@
    ]
   },
   {
+   "en": "light prism",
+   "tr": "ışık prizması",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st12_rainbow_lab_prism_beam_easy",
+    "spic_st12_rainbow_lab_prism_beam_medium"
+   ]
+  },
+  {
+   "en": "magic easel",
+   "tr": "sihirli şövale",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st12_rainbow_lab_magic_easel_easy",
+    "spic_st12_rainbow_lab_magic_easel_medium"
+   ]
+  },
+  {
    "en": "paper crane",
    "tr": "kâğıt turna",
    "band": "6-7",
@@ -2429,6 +2515,26 @@
    ]
   },
   {
+   "en": "paint roller",
+   "tr": "boya rulosu",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st12_rainbow_lab_paint_roller_easy",
+    "spic_st12_rainbow_lab_paint_roller_medium"
+   ]
+  },
+  {
+   "en": "rainbow arch",
+   "tr": "gökkuşağı kemeri",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st12_rainbow_lab_rainbow_arch_easy",
+    "spic_st12_rainbow_lab_rainbow_arch_medium"
+   ]
+  },
+  {
    "en": "watering can",
    "tr": "sulama kabı",
    "band": "6-7",
@@ -2449,6 +2555,26 @@
    ]
   },
   {
+   "en": "color palette",
+   "tr": "renk paleti",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st12_rainbow_lab_color_palette_easy",
+    "spic_st12_rainbow_lab_color_palette_medium"
+   ]
+  },
+  {
+   "en": "concert stage",
+   "tr": "konser sahnesi",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st12_orchestra_conductor_stage_easy",
+    "spic_st12_orchestra_conductor_stage_medium"
+   ]
+  },
+  {
    "en": "paper windmill",
    "tr": "kâğıt rüzgar gülü",
    "band": "6-7",
@@ -2456,16 +2582,6 @@
    "activities": [
     "spic_st11_origami_paper_windmill_easy",
     "spic_st11_origami_paper_windmill_medium"
-   ]
-  },
-  {
-   "en": "treasure chest",
-   "tr": "hazine sandığı",
-   "band": "6-7",
-   "freq": 2,
-   "activities": [
-    "spic_st10_fairy_treasure_chest_easy",
-    "spic_st10_fairy_treasure_chest_medium"
    ]
   },
   {
@@ -3126,105 +3242,6 @@
    "freq": 1,
    "activities": [
     "pic_plum"
-   ]
-  },
-  {
-   "en": "rice",
-   "tr": "pilav",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_rice"
-   ]
-  },
-  {
-   "en": "rose",
-   "tr": "gül",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_rose"
-   ]
-  },
-  {
-   "en": "sofa",
-   "tr": "koltuk",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_sofa"
-   ]
-  },
-  {
-   "en": "wave",
-   "tr": "Dalga",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "ws_lines"
-   ]
-  },
-  {
-   "en": "bagel",
-   "tr": "simit",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_simit"
-   ]
-  },
-  {
-   "en": "diver",
-   "tr": "dalgıç",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_diver"
-   ]
-  },
-  {
-   "en": "eagle",
-   "tr": "kartal",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_eagle"
-   ]
-  },
-  {
-   "en": "loops",
-   "tr": "Halkalar",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "ws_lines"
-   ]
-  },
-  {
-   "en": "onion",
-   "tr": "soğan",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_onion"
-   ]
-  },
-  {
-   "en": "steps",
-   "tr": "Merdiven",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "ws_lines"
-   ]
-  },
-  {
-   "en": "storm",
-   "tr": "fırtına",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_lightning"
    ]
   }
  ],

@@ -4,12 +4,12 @@
 // GEZINTI_RAPOR=1 ile bulgu olsa da çıkış kodu 0 (yalnız rapor). Ekran seçimi: GEZINTI_EKRAN=color,games
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const srv=require('./serve.cjs');const open=require('./s5-ortak.cjs');
 const OUT=path.join(__dirname,'..','.test-cikti','gezinti');fs.mkdirSync(OUT,{recursive:true});
-const VPS=[['tel',390,844],['dar',360,740],['tabd',820,1180],['taby',1180,820]];const AGES=[4,6];
+const VPS=[['tel',390,844],['dar',360,740],['tabd',820,1180],['taby',1180,820],['taby2',1366,1024]];const AGES=[4,6];
 // [ad, açan kod (sayfada çalışır), beklenen ekran]; ekranı açan uygulama işlevleri (show/open*) kullanılır
 const EKRAN=[['hub',"show('hub')",'hub'],['home',"show('home')",'home'],['color',"openPic('grasshopper')",'color'],['atelier',"show('atelier')",'atelier'],
   ['draw',"openDraw()",'draw'],['mix',"show('mix')",'mix'],['lines',"openLines()",'lines'],['album',"show('gallery')",'album'],['listen',"show('listen')",'listen'],
   ['path',"show('path')",'path'],['unit',"openUnit((prof().age<5?PRE_UNITS:UNITS)[0])",'unit'],['games',"show('games')",'games'],['fun',"startRun('count')",'fun'],
-  ['tales',"show('tales')",'tales'],['tale',"openTale(TALES[0].id)",'tale'],['ptale',"openPtale(BDS_PLAYABLE_TALES.allTales()[0].id)",'ptale'],
+  ['tales',"show('tales')",'tales'],['kesif',"show('kesif')",'kesif'],['kukla',"show('kukla')",'kukla'],['tale',"openTale(TALES[0].id)",'tale'],['ptale',"openPtale(BDS_PLAYABLE_TALES.allTales()[0].id)",'ptale'],
   ['terra',"show('terra')",'terra'],['values',"show('values')",'values'],['value',"openValue(VALUES[0].id)",'value'],['feel',"show('feel')",'feel'],
   ['mtrace',"openMtrace(STEP_PICS[0])",'mtrace'],['dstory',"openDstory('river')",'dstory'],['tailor',"openTailor()",'tailor'],['world',"openWorld('farm')",'world'],
   ['jobs',"openJobs()",'jobs'],['garage',"openGarage()",'garage'],['tell',"openTell()",'tell'],['guess',"openGuess()",'guess'],['mystory',"openMyStory()",'mystory'],

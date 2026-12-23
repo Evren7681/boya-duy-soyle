@@ -1,0 +1,511 @@
+{
+ "version": 1,
+ "source": "016606bd-BDS_assets_S13.zip",
+ "sprint": "S13",
+ "items": [
+  {
+   "path": "assets/studio/S13/scenes/scene_coral_submarine.svg",
+   "type": "scene",
+   "theme": "scenes",
+   "word_en": "coral submarine window",
+   "word_tr": "mercan denizaltısı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S13/scenes/scene_hot_air_balloon_sky.svg",
+   "type": "scene",
+   "theme": "scenes",
+   "word_en": "hot air balloon sky",
+   "word_tr": "sıcak hava balonu gökyüzü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S13/scenes/scene_phonics_treehouse.svg",
+   "type": "scene",
+   "theme": "scenes",
+   "word_en": "phonics treehouse",
+   "word_tr": "harf ve ses ağaç evi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S13/scenes/scene_star_calendar_board.svg",
+   "type": "scene",
+   "theme": "scenes",
+   "word_en": "weekly star calendar board",
+   "word_tr": "haftalık yıldız panosu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S13/characters/char_umi_diver.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "diver umi",
+   "word_tr": "dalgıç umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/characters/char_babi_diver.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "diver babi",
+   "word_tr": "dalgıç babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/characters/char_umi_pilot.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "balloon pilot umi",
+   "word_tr": "balon pilotu umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/characters/char_babi_pilot.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "balloon pilot babi",
+   "word_tr": "balon pilotu babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/stickers/stk_sea_turtle.svg",
+   "type": "sticker",
+   "theme": "coral_reef",
+   "word_en": "sea turtle",
+   "word_tr": "deniz kaplumbağası",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/stickers/stk_sea_seahorse.svg",
+   "type": "sticker",
+   "theme": "coral_reef",
+   "word_en": "seahorse",
+   "word_tr": "denizatcığı",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/stickers/stk_sea_octopus.svg",
+   "type": "sticker",
+   "theme": "coral_reef",
+   "word_en": "friendly octopus",
+   "word_tr": "neşeli ahtapot",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/stickers/stk_sea_clownfish.svg",
+   "type": "sticker",
+   "theme": "coral_reef",
+   "word_en": "clownfish",
+   "word_tr": "palyaço balığı",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/stickers/stk_sea_starfish.svg",
+   "type": "sticker",
+   "theme": "coral_reef",
+   "word_en": "starfish",
+   "word_tr": "denizyıldızı",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/stickers/stk_sea_pearl_shell.svg",
+   "type": "sticker",
+   "theme": "coral_reef",
+   "word_en": "pearl shell",
+   "word_tr": "inci istiridye",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/stickers/stk_abc_bee.svg",
+   "type": "sticker",
+   "theme": "phonics_abc",
+   "word_en": "bee",
+   "word_tr": "arı",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/stickers/stk_abc_balloon.svg",
+   "type": "sticker",
+   "theme": "phonics_abc",
+   "word_en": "balloon",
+   "word_tr": "balon",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/stickers/stk_abc_chick.svg",
+   "type": "sticker",
+   "theme": "phonics_abc",
+   "word_en": "chick",
+   "word_tr": "civciv",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/stickers/stk_abc_dinosaur.svg",
+   "type": "sticker",
+   "theme": "phonics_abc",
+   "word_en": "dinosaur",
+   "word_tr": "dinozor",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/stickers/stk_abc_apple.svg",
+   "type": "sticker",
+   "theme": "phonics_abc",
+   "word_en": "apple",
+   "word_tr": "elma",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/stickers/stk_abc_elephant.svg",
+   "type": "sticker",
+   "theme": "phonics_abc",
+   "word_en": "elephant",
+   "word_tr": "fil",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/stickers/stk_abc_sun.svg",
+   "type": "sticker",
+   "theme": "phonics_abc",
+   "word_en": "sun",
+   "word_tr": "güneş",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/stickers/stk_abc_cat.svg",
+   "type": "sticker",
+   "theme": "phonics_abc",
+   "word_en": "cat",
+   "word_tr": "kedi",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/stickers/stk_abc_banana.svg",
+   "type": "sticker",
+   "theme": "phonics_abc",
+   "word_en": "banana",
+   "word_tr": "muz",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/stickers/stk_abc_penguin.svg",
+   "type": "sticker",
+   "theme": "phonics_abc",
+   "word_en": "penguin",
+   "word_tr": "penguen",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/stickers/stk_abc_rocket.svg",
+   "type": "sticker",
+   "theme": "phonics_abc",
+   "word_en": "rocket",
+   "word_tr": "roket",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/stickers/stk_abc_star.svg",
+   "type": "sticker",
+   "theme": "phonics_abc",
+   "word_en": "star",
+   "word_tr": "yıldız",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/coloring/submarine/easy/col_submarine_yellow_submarine_easy.svg",
+   "type": "coloring",
+   "theme": "submarine",
+   "word_en": "yellow submarine",
+   "word_tr": "sarı denizaltı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/coloring/submarine/easy/col_submarine_sea_turtle_easy.svg",
+   "type": "coloring",
+   "theme": "submarine",
+   "word_en": "sea turtle",
+   "word_tr": "deniz kaplumbağası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/coloring/submarine/easy/col_submarine_octopus_friend_easy.svg",
+   "type": "coloring",
+   "theme": "submarine",
+   "word_en": "octopus friend",
+   "word_tr": "dost ahtapot",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/coloring/submarine/easy/col_submarine_coral_castle_easy.svg",
+   "type": "coloring",
+   "theme": "submarine",
+   "word_en": "coral castle",
+   "word_tr": "mercan şatosu",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/coloring/submarine/easy/col_submarine_treasure_chest_easy.svg",
+   "type": "coloring",
+   "theme": "submarine",
+   "word_en": "treasure chest",
+   "word_tr": "hazine sandığı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/coloring/balloon_sky/easy/col_balloon_sky_hot_air_balloon_easy.svg",
+   "type": "coloring",
+   "theme": "balloon_sky",
+   "word_en": "hot air balloon",
+   "word_tr": "sıcak hava balonu",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/coloring/balloon_sky/easy/col_balloon_sky_cloud_plane_easy.svg",
+   "type": "coloring",
+   "theme": "balloon_sky",
+   "word_en": "cloud plane",
+   "word_tr": "bulut uçağı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/coloring/balloon_sky/easy/col_balloon_sky_rainbow_blimp_easy.svg",
+   "type": "coloring",
+   "theme": "balloon_sky",
+   "word_en": "rainbow blimp",
+   "word_tr": "gökkuşağı zeplini",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/coloring/balloon_sky/easy/col_balloon_sky_paper_kite_easy.svg",
+   "type": "coloring",
+   "theme": "balloon_sky",
+   "word_en": "paper kite",
+   "word_tr": "renkli uçurtma",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/coloring/balloon_sky/easy/col_balloon_sky_star_telescope_easy.svg",
+   "type": "coloring",
+   "theme": "balloon_sky",
+   "word_en": "star telescope",
+   "word_tr": "yıldız dürbünü",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S13/ui/icons/ui_icon_submarine.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "submarine icon",
+   "word_tr": "denizaltı ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S13/ui/icons/ui_icon_balloon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "balloon icon",
+   "word_tr": "balon ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S13/ui/icons/ui_icon_phonics.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "phonics icon",
+   "word_tr": "harf ve ses ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S13/ui/icons/ui_icon_calendar.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "star calendar icon",
+   "word_tr": "yıldız takvimi ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

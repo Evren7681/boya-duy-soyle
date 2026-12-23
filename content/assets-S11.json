@@ -470,6 +470,50 @@
    "meb_skill": [
     "sanat"
    ]
+  },
+  {
+   "path": "assets/studio/S11/ui/icons/ui_icon_seedling.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "seedling",
+   "word_tr": "filiz",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S11/ui/icons/ui_icon_origami.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "origami",
+   "word_tr": "origami",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S11/ui/icons/ui_icon_gallery.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "art gallery",
+   "word_tr": "sanat galerisi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S11/ui/icons/ui_icon_save.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "save artwork",
+   "word_tr": "kaydet",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
   }
  ]
 }

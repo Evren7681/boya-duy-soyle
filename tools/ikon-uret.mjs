@@ -2,12 +2,15 @@
 //  - PWA: icon-192.png, icon-512.png, icon-maskable-512.png (güvenli alan için ikon %80, kenarlar ikon zemin rengiyle dolu)
 //  - Android: mipmap-*/ic_launcher.png, ic_launcher_round.png (daire), ic_launcher_foreground.png (uyarlanır ikon ön katmanı, 72/108 güvenli alan)
 //    values/ic_launcher_background.xml rengi ikonun zemin rengine eşitlenir; drawable*/splash.png aynı boyutlarda açılış sahnesinden yeniden üretilir.
+// Kaynak (Sprint 6): assets/studio/S4/brand/brand_app_icon.svg + brand_splash_portrait/landscape.svg; yoksa Paket 12.
 // Çalıştırma: node tools/ikon-uret.mjs   (paket dosyası denetlenmiş ve çevrilmiştir: tools/kod-paket-cevir.mjs)
 import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';import {fileURLToPath} from 'node:url';
 const ROOT=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');const sharp=(await import('sharp')).default;
 const W={};vm.runInNewContext(fs.readFileSync(path.join(ROOT,'studio-paketler.js'),'utf8'),{window:W});const O=W.BDS_ONBOARDING_PACK12;
 if(!O){console.error('Paket 12 yok (studio-paketler.js)');process.exit(1)}
-const icon=Buffer.from(O.renderAppIcon1024Svg({uid:'ic'})),splash=Buffer.from(O.renderSplashSceneSvg({uid:'sp'}));
+// Sprint 6: Studio S4 marka dosyaları varsa (assets/studio/S4/brand) ikon ve açılış onlardan; yatay/dikey açılış ayrı sahneden. Yoksa Paket 12.
+const BR=path.join(ROOT,'assets','studio','S4','brand'),br=n=>{const p=path.join(BR,n);return fs.existsSync(p)?fs.readFileSync(p):null};
+const icon=br('brand_app_icon.svg')||Buffer.from(O.renderAppIcon1024Svg({uid:'ic'})),splash=br('brand_splash_portrait.svg')||Buffer.from(O.renderSplashSceneSvg({uid:'sp'})),splashL=br('brand_splash_landscape.svg')||splash;
 const big=await sharp(icon,{density:144}).resize(1024,1024).png().toBuffer();
 // zemin rengi: ikonun üst ortasından (yuvarlak köşelerin içinden) örnek
 const {data}=await sharp(big).extract({left:500,top:60,width:24,height:24}).removeAlpha().raw().toBuffer({resolveWithObject:true});
@@ -27,5 +30,5 @@ if(fs.existsSync(path.join(ROOT,RES))){
     await w(path.join(dir,'ic_launcher_foreground.png'),await sharp({create:{width:fg,height:fg,channels:4,background:{r:0,g:0,b:0,alpha:0}}}).composite([{input:await sized(core),left:Math.round((fg-core)/2),top:Math.round((fg-core)/2)}]).png().toBuffer())}
   const bgx=path.join(ROOT,RES,'values','ic_launcher_background.xml');if(fs.existsSync(bgx)){fs.writeFileSync(bgx,fs.readFileSync(bgx,'utf8').replace(/(<color name="ic_launcher_background">)[^<]*(<\/color>)/,`$1${hex}$2`));out.push(path.join(RES,'values','ic_launcher_background.xml'))}
   for(const d of fs.readdirSync(path.join(ROOT,RES)).filter(x=>/^drawable/.test(x))){const f=path.join(RES,d,'splash.png');if(!fs.existsSync(path.join(ROOT,f)))continue;
-    const m=await sharp(path.join(ROOT,f)).metadata();await w(f,await sharp(splash,{density:144}).resize(m.width,m.height,{fit:'cover'}).png().toBuffer())}}
+    const m=await sharp(path.join(ROOT,f)).metadata();await w(f,await sharp(/land/.test(d)||m.width>m.height?splashL:splash,{density:144}).resize(m.width,m.height,{fit:'cover'}).png().toBuffer())}}
 console.log(`ikon zemin rengi ${hex}; ${out.length} dosya yazıldı`);

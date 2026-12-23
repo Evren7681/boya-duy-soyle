@@ -1,0 +1,771 @@
+{
+ "version": 1,
+ "source": "85d60391-BDS_assets_S12.zip",
+ "sprint": "S12",
+ "items": [
+  {
+   "path": "assets/studio/S12/scenes/scene_rhythm_orchestra_hall.svg",
+   "type": "scene",
+   "theme": "orchestra",
+   "word_en": "rhythm orchestra hall",
+   "word_tr": "ritim orkestrası salonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/scenes/scene_color_mixing_lab.svg",
+   "type": "scene",
+   "theme": "rainbow_lab",
+   "word_en": "color mixing lab",
+   "word_tr": "renk karıştırma laboratuvarı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/scenes/scene_rainbow_studio.svg",
+   "type": "scene",
+   "theme": "rainbow_lab",
+   "word_en": "rainbow studio",
+   "word_tr": "gökkuşağı atölyesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/scenes/scene_sibling_clubhouse.svg",
+   "type": "scene",
+   "theme": "profiles",
+   "word_en": "sibling clubhouse",
+   "word_tr": "kardeş kulübesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/characters/char_umi_conductor.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "conductor umi",
+   "word_tr": "orkestra şefi umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/characters/char_babi_conductor.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "conductor babi",
+   "word_tr": "orkestra şefi babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/characters/char_umi_color_scientist.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "color scientist umi",
+   "word_tr": "renk bilimcisi umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/characters/char_babi_color_scientist.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "color scientist babi",
+   "word_tr": "renk bilimcisi babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/stickers/stk_orch_xylophone.svg",
+   "type": "sticker",
+   "theme": "rhythm_orchestra",
+   "word_en": "xylophone",
+   "word_tr": "ksilofon",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/stickers/stk_orch_maracas.svg",
+   "type": "sticker",
+   "theme": "rhythm_orchestra",
+   "word_en": "maracas",
+   "word_tr": "marakas",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/stickers/stk_orch_snare_drum.svg",
+   "type": "sticker",
+   "theme": "rhythm_orchestra",
+   "word_en": "snare drum",
+   "word_tr": "trampet",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/stickers/stk_orch_triangle.svg",
+   "type": "sticker",
+   "theme": "rhythm_orchestra",
+   "word_en": "triangle",
+   "word_tr": "üçgen zil",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/stickers/stk_orch_music_note.svg",
+   "type": "sticker",
+   "theme": "rhythm_orchestra",
+   "word_en": "music note",
+   "word_tr": "müzik notası",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/stickers/stk_orch_harp.svg",
+   "type": "sticker",
+   "theme": "rhythm_orchestra",
+   "word_en": "harp",
+   "word_tr": "arp",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/stickers/stk_orch_mallet.svg",
+   "type": "sticker",
+   "theme": "rhythm_orchestra",
+   "word_en": "rhythm mallet",
+   "word_tr": "ritim tokmağı",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/stickers/stk_orch_applause_star.svg",
+   "type": "sticker",
+   "theme": "rhythm_orchestra",
+   "word_en": "applause star",
+   "word_tr": "alkış yıldızı",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/stickers/stk_mix_jar_red.svg",
+   "type": "sticker",
+   "theme": "color_lab",
+   "word_en": "red paint",
+   "word_tr": "kırmızı boya",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/stickers/stk_mix_jar_yellow.svg",
+   "type": "sticker",
+   "theme": "color_lab",
+   "word_en": "yellow paint",
+   "word_tr": "sarı boya",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/stickers/stk_mix_jar_blue.svg",
+   "type": "sticker",
+   "theme": "color_lab",
+   "word_en": "blue paint",
+   "word_tr": "mavi boya",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/stickers/stk_mix_jar_white.svg",
+   "type": "sticker",
+   "theme": "color_lab",
+   "word_en": "white paint",
+   "word_tr": "beyaz boya",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/stickers/stk_mix_result_orange.svg",
+   "type": "sticker",
+   "theme": "color_lab",
+   "word_en": "orange mix",
+   "word_tr": "turuncu karışım",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/stickers/stk_mix_result_green.svg",
+   "type": "sticker",
+   "theme": "color_lab",
+   "word_en": "green mix",
+   "word_tr": "yeşil karışım",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/stickers/stk_mix_result_purple.svg",
+   "type": "sticker",
+   "theme": "color_lab",
+   "word_en": "purple mix",
+   "word_tr": "mor karışım",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/stickers/stk_mix_result_pink.svg",
+   "type": "sticker",
+   "theme": "color_lab",
+   "word_en": "pink mix",
+   "word_tr": "pembe karışım",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/stickers/stk_avatar_sun.svg",
+   "type": "sticker",
+   "theme": "profile_avatars",
+   "word_en": "sun badge",
+   "word_tr": "güneş rozeti",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/stickers/stk_avatar_star.svg",
+   "type": "sticker",
+   "theme": "profile_avatars",
+   "word_en": "star badge",
+   "word_tr": "yıldız rozeti",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/stickers/stk_avatar_heart.svg",
+   "type": "sticker",
+   "theme": "profile_avatars",
+   "word_en": "heart badge",
+   "word_tr": "kalp rozeti",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/stickers/stk_avatar_flower.svg",
+   "type": "sticker",
+   "theme": "profile_avatars",
+   "word_en": "flower badge",
+   "word_tr": "çiçek rozeti",
+   "age_band": [
+    "3-7"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/orchestra/easy/col_orchestra_xylophone_easy.svg",
+   "type": "coloring",
+   "theme": "orchestra",
+   "word_en": "xylophone",
+   "word_tr": "ksilofon",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/orchestra/medium/col_orchestra_xylophone_medium.svg",
+   "type": "coloring",
+   "theme": "orchestra",
+   "word_en": "xylophone",
+   "word_tr": "ksilofon",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/orchestra/easy/col_orchestra_accordion_easy.svg",
+   "type": "coloring",
+   "theme": "orchestra",
+   "word_en": "accordion",
+   "word_tr": "akordeon",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/orchestra/medium/col_orchestra_accordion_medium.svg",
+   "type": "coloring",
+   "theme": "orchestra",
+   "word_en": "accordion",
+   "word_tr": "akordeon",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/orchestra/easy/col_orchestra_harp_easy.svg",
+   "type": "coloring",
+   "theme": "orchestra",
+   "word_en": "harp",
+   "word_tr": "arp",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/orchestra/medium/col_orchestra_harp_medium.svg",
+   "type": "coloring",
+   "theme": "orchestra",
+   "word_en": "harp",
+   "word_tr": "arp",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/orchestra/easy/col_orchestra_maracas_easy.svg",
+   "type": "coloring",
+   "theme": "orchestra",
+   "word_en": "maracas",
+   "word_tr": "marakas",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/orchestra/medium/col_orchestra_maracas_medium.svg",
+   "type": "coloring",
+   "theme": "orchestra",
+   "word_en": "maracas",
+   "word_tr": "marakas",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/orchestra/easy/col_orchestra_music_box_easy.svg",
+   "type": "coloring",
+   "theme": "orchestra",
+   "word_en": "music box",
+   "word_tr": "müzik kutusu",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/orchestra/medium/col_orchestra_music_box_medium.svg",
+   "type": "coloring",
+   "theme": "orchestra",
+   "word_en": "music box",
+   "word_tr": "müzik kutusu",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/orchestra/easy/col_orchestra_conductor_stage_easy.svg",
+   "type": "coloring",
+   "theme": "orchestra",
+   "word_en": "concert stage",
+   "word_tr": "konser sahnesi",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/orchestra/medium/col_orchestra_conductor_stage_medium.svg",
+   "type": "coloring",
+   "theme": "orchestra",
+   "word_en": "concert stage",
+   "word_tr": "konser sahnesi",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "müzik"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/rainbow_lab/easy/col_rainbow_lab_paint_jars_easy.svg",
+   "type": "coloring",
+   "theme": "rainbow_lab",
+   "word_en": "paint jars",
+   "word_tr": "boya kavanozları",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/rainbow_lab/medium/col_rainbow_lab_paint_jars_medium.svg",
+   "type": "coloring",
+   "theme": "rainbow_lab",
+   "word_en": "paint jars",
+   "word_tr": "boya kavanozları",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/rainbow_lab/easy/col_rainbow_lab_rainbow_arch_easy.svg",
+   "type": "coloring",
+   "theme": "rainbow_lab",
+   "word_en": "rainbow arch",
+   "word_tr": "gökkuşağı kemeri",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/rainbow_lab/medium/col_rainbow_lab_rainbow_arch_medium.svg",
+   "type": "coloring",
+   "theme": "rainbow_lab",
+   "word_en": "rainbow arch",
+   "word_tr": "gökkuşağı kemeri",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/rainbow_lab/easy/col_rainbow_lab_color_palette_easy.svg",
+   "type": "coloring",
+   "theme": "rainbow_lab",
+   "word_en": "color palette",
+   "word_tr": "renk paleti",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/rainbow_lab/medium/col_rainbow_lab_color_palette_medium.svg",
+   "type": "coloring",
+   "theme": "rainbow_lab",
+   "word_en": "color palette",
+   "word_tr": "renk paleti",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/rainbow_lab/easy/col_rainbow_lab_prism_beam_easy.svg",
+   "type": "coloring",
+   "theme": "rainbow_lab",
+   "word_en": "light prism",
+   "word_tr": "ışık prizması",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/rainbow_lab/medium/col_rainbow_lab_prism_beam_medium.svg",
+   "type": "coloring",
+   "theme": "rainbow_lab",
+   "word_en": "light prism",
+   "word_tr": "ışık prizması",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/rainbow_lab/easy/col_rainbow_lab_paint_roller_easy.svg",
+   "type": "coloring",
+   "theme": "rainbow_lab",
+   "word_en": "paint roller",
+   "word_tr": "boya rulosu",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/rainbow_lab/medium/col_rainbow_lab_paint_roller_medium.svg",
+   "type": "coloring",
+   "theme": "rainbow_lab",
+   "word_en": "paint roller",
+   "word_tr": "boya rulosu",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/rainbow_lab/easy/col_rainbow_lab_magic_easel_easy.svg",
+   "type": "coloring",
+   "theme": "rainbow_lab",
+   "word_en": "magic easel",
+   "word_tr": "sihirli şövale",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/coloring/rainbow_lab/medium/col_rainbow_lab_magic_easel_medium.svg",
+   "type": "coloring",
+   "theme": "rainbow_lab",
+   "word_en": "magic easel",
+   "word_tr": "sihirli şövale",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S12/ui/icons/ui_icon_orchestra.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "orchestra",
+   "word_tr": "orkestra",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S12/ui/icons/ui_icon_color_mix.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "color mix",
+   "word_tr": "renk karıştır",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S12/ui/icons/ui_icon_profiles.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "child profiles",
+   "word_tr": "kardeş profilleri",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S12/ui/icons/ui_icon_play_melody.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "play melody",
+   "word_tr": "melodiyi çal",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S12/brand/brand_600_milestone_crest.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "600 svg milestone crest",
+   "word_tr": "600 saf svg arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S12/brand/brand_rhythm_badge.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "rhythm orchestra badge",
+   "word_tr": "ritim orkestrası rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S12/brand/brand_color_wheel_emblem.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "color wheel emblem",
+   "word_tr": "renk çarkı arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S12/brand/brand_sibling_stars.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "sibling stars emblem",
+   "word_tr": "kardeş yıldızları arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

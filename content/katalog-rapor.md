@@ -2,11 +2,11 @@
 
 Üreten: `node tools/katalog-cikar.mjs` · Denetim: `node tools/katalog-cikar.mjs --denetle` (testte `tests/katalog.cjs`)
 
-## Etkinlik sayıları (toplam 798)
+## Etkinlik sayıları (toplam 832)
 
 | Tür | Sayı |
 |---|---|
-| coloring | 544 |
+| coloring | 578 |
 | step_drawing | 15 |
 | tale | 46 |
 | picture_book | 10 |
@@ -27,8 +27,8 @@
 
 ## Alan becerisine göre (bir etkinlik birden çok alanda olabilir)
 
-- sanat: 588
-- türkçe: 371
+- sanat: 622
+- türkçe: 405
 - sosyal: 190
 - fen: 118
 - hareket ve sağlık: 117
@@ -37,18 +37,18 @@
 
 ## Yaş bandına göre
 
-- 3-4: 575 etkinlik
-- 5: 652 etkinlik
+- 3-4: 597 etkinlik
+- 5: 664 etkinlik
 - 6-7: 610 etkinlik
 
 ## Kelime listesi (taslak)
 
-- Aday kelime: 624 (katalogdaki tek ya da iki kelimelik İngilizce sözcükler).
+- Aday kelime: 640 (katalogdaki tek ya da iki kelimelik İngilizce sözcükler).
 - Seçilen: 3–4 yaş 90 · 5 yaş +85 (birikimli 175) · 6–7 yaş +105 (birikimli 280).
   Hedef: 80–100 · 150–200 · 250–300.
 - Seçim kuralı: okul öncesi ünite kelimeleri, renkler ve 1–10 sayıları önce; sonra kaç etkinlikte geçtiği; Türkçesi bilinmeyen kelime ve tek bir sayfaya özgü iki kelimelik ad ("long neck") seçilmez.
 - Kalıplar: 47 (Birlikte konuşun cümleleri, değer cümleleri, ev görevleri).
-- Türkçesi bulunamayan aday kelime: 297 (listeye alınmadı; ilk 40: hello, wildflowers, forest, tower, telescope, lantern, star lamp, night window, storybooks, soft rug, cream curtain, sleepy moon, firefly, sleepy trees, cloud pillow, night flowers, goodnight light, teddy, tshirt, num, skates, soccer, hare, respect, responsibility, fairness, saving, patience, privacy, modesty, healthy living, hard work, love, friendship, freedom, honesty, helping, family, cleanliness, caring).
+- Türkçesi bulunamayan aday kelime: 295 (listeye alınmadı; ilk 40: hello, wildflowers, forest, tower, telescope, lantern, star lamp, night window, storybooks, soft rug, cream curtain, sleepy moon, firefly, sleepy trees, cloud pillow, night flowers, goodnight light, teddy, tshirt, num, skates, soccer, hare, respect, responsibility, fairness, saving, patience, privacy, modesty, healthy living, hard work, love, friendship, freedom, honesty, helping, family, cleanliness, caring).
 
 ## Onayınızı bekleyen kararlar
 

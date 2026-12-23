@@ -16,7 +16,7 @@
   "müzik"
  ],
  "counts": {
-  "coloring": 544,
+  "coloring": 578,
   "step_drawing": 15,
   "tale": 46,
   "picture_book": 10,
@@ -29,7 +29,7 @@
   "discovery_room": 36,
   "mini_game": 10
  },
- "total": 798,
+ "total": 832,
  "activities": [
   {
    "id": "pic_cat",
@@ -10738,6 +10738,652 @@
    ],
    "words_en": [
     "paper kite"
+   ]
+  },
+  {
+   "id": "spic_st12_orchestra_xylophone_easy",
+   "type": "coloring",
+   "title_tr": "ksilofon",
+   "title_en": "xylophone",
+   "source": "studio-boyama.js (Studio S12, easy)",
+   "theme": "music",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "xylophone"
+   ]
+  },
+  {
+   "id": "spic_st12_orchestra_xylophone_medium",
+   "type": "coloring",
+   "title_tr": "ksilofon",
+   "title_en": "xylophone",
+   "source": "studio-boyama.js (Studio S12, medium)",
+   "theme": "music",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "xylophone"
+   ]
+  },
+  {
+   "id": "spic_st12_orchestra_accordion_easy",
+   "type": "coloring",
+   "title_tr": "akordeon",
+   "title_en": "accordion",
+   "source": "studio-boyama.js (Studio S12, easy)",
+   "theme": "music",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "accordion"
+   ]
+  },
+  {
+   "id": "spic_st12_orchestra_accordion_medium",
+   "type": "coloring",
+   "title_tr": "akordeon",
+   "title_en": "accordion",
+   "source": "studio-boyama.js (Studio S12, medium)",
+   "theme": "music",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "accordion"
+   ]
+  },
+  {
+   "id": "spic_st12_orchestra_harp_easy",
+   "type": "coloring",
+   "title_tr": "arp",
+   "title_en": "harp",
+   "source": "studio-boyama.js (Studio S12, easy)",
+   "theme": "music",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "harp"
+   ]
+  },
+  {
+   "id": "spic_st12_orchestra_harp_medium",
+   "type": "coloring",
+   "title_tr": "arp",
+   "title_en": "harp",
+   "source": "studio-boyama.js (Studio S12, medium)",
+   "theme": "music",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "harp"
+   ]
+  },
+  {
+   "id": "spic_st12_orchestra_maracas_easy",
+   "type": "coloring",
+   "title_tr": "marakas",
+   "title_en": "maracas",
+   "source": "studio-boyama.js (Studio S12, easy)",
+   "theme": "music",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "maracas"
+   ]
+  },
+  {
+   "id": "spic_st12_orchestra_maracas_medium",
+   "type": "coloring",
+   "title_tr": "marakas",
+   "title_en": "maracas",
+   "source": "studio-boyama.js (Studio S12, medium)",
+   "theme": "music",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "maracas"
+   ]
+  },
+  {
+   "id": "spic_st12_orchestra_music_box_easy",
+   "type": "coloring",
+   "title_tr": "müzik kutusu",
+   "title_en": "music box",
+   "source": "studio-boyama.js (Studio S12, easy)",
+   "theme": "music",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "music box"
+   ]
+  },
+  {
+   "id": "spic_st12_orchestra_music_box_medium",
+   "type": "coloring",
+   "title_tr": "müzik kutusu",
+   "title_en": "music box",
+   "source": "studio-boyama.js (Studio S12, medium)",
+   "theme": "music",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "music box"
+   ]
+  },
+  {
+   "id": "spic_st12_orchestra_conductor_stage_easy",
+   "type": "coloring",
+   "title_tr": "konser sahnesi",
+   "title_en": "concert stage",
+   "source": "studio-boyama.js (Studio S12, easy)",
+   "theme": "music",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "concert stage"
+   ]
+  },
+  {
+   "id": "spic_st12_orchestra_conductor_stage_medium",
+   "type": "coloring",
+   "title_tr": "konser sahnesi",
+   "title_en": "concert stage",
+   "source": "studio-boyama.js (Studio S12, medium)",
+   "theme": "music",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "concert stage"
+   ]
+  },
+  {
+   "id": "spic_st12_rainbow_lab_paint_jars_easy",
+   "type": "coloring",
+   "title_tr": "boya kavanozları",
+   "title_en": "paint jars",
+   "source": "studio-boyama.js (Studio S12, easy)",
+   "theme": "school",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "paint jars"
+   ]
+  },
+  {
+   "id": "spic_st12_rainbow_lab_paint_jars_medium",
+   "type": "coloring",
+   "title_tr": "boya kavanozları",
+   "title_en": "paint jars",
+   "source": "studio-boyama.js (Studio S12, medium)",
+   "theme": "school",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "paint jars"
+   ]
+  },
+  {
+   "id": "spic_st12_rainbow_lab_rainbow_arch_easy",
+   "type": "coloring",
+   "title_tr": "gökkuşağı kemeri",
+   "title_en": "rainbow arch",
+   "source": "studio-boyama.js (Studio S12, easy)",
+   "theme": "weather",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "rainbow arch"
+   ]
+  },
+  {
+   "id": "spic_st12_rainbow_lab_rainbow_arch_medium",
+   "type": "coloring",
+   "title_tr": "gökkuşağı kemeri",
+   "title_en": "rainbow arch",
+   "source": "studio-boyama.js (Studio S12, medium)",
+   "theme": "weather",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "rainbow arch"
+   ]
+  },
+  {
+   "id": "spic_st12_rainbow_lab_color_palette_easy",
+   "type": "coloring",
+   "title_tr": "renk paleti",
+   "title_en": "color palette",
+   "source": "studio-boyama.js (Studio S12, easy)",
+   "theme": "school",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "color palette"
+   ]
+  },
+  {
+   "id": "spic_st12_rainbow_lab_color_palette_medium",
+   "type": "coloring",
+   "title_tr": "renk paleti",
+   "title_en": "color palette",
+   "source": "studio-boyama.js (Studio S12, medium)",
+   "theme": "school",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "color palette"
+   ]
+  },
+  {
+   "id": "spic_st12_rainbow_lab_prism_beam_easy",
+   "type": "coloring",
+   "title_tr": "ışık prizması",
+   "title_en": "light prism",
+   "source": "studio-boyama.js (Studio S12, easy)",
+   "theme": "weather",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "light prism"
+   ]
+  },
+  {
+   "id": "spic_st12_rainbow_lab_prism_beam_medium",
+   "type": "coloring",
+   "title_tr": "ışık prizması",
+   "title_en": "light prism",
+   "source": "studio-boyama.js (Studio S12, medium)",
+   "theme": "weather",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "light prism"
+   ]
+  },
+  {
+   "id": "spic_st12_rainbow_lab_paint_roller_easy",
+   "type": "coloring",
+   "title_tr": "boya rulosu",
+   "title_en": "paint roller",
+   "source": "studio-boyama.js (Studio S12, easy)",
+   "theme": "school",
+   "regions": 5,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "paint roller"
+   ]
+  },
+  {
+   "id": "spic_st12_rainbow_lab_paint_roller_medium",
+   "type": "coloring",
+   "title_tr": "boya rulosu",
+   "title_en": "paint roller",
+   "source": "studio-boyama.js (Studio S12, medium)",
+   "theme": "school",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "paint roller"
+   ]
+  },
+  {
+   "id": "spic_st12_rainbow_lab_magic_easel_easy",
+   "type": "coloring",
+   "title_tr": "sihirli şövale",
+   "title_en": "magic easel",
+   "source": "studio-boyama.js (Studio S12, easy)",
+   "theme": "school",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "magic easel"
+   ]
+  },
+  {
+   "id": "spic_st12_rainbow_lab_magic_easel_medium",
+   "type": "coloring",
+   "title_tr": "sihirli şövale",
+   "title_en": "magic easel",
+   "source": "studio-boyama.js (Studio S12, medium)",
+   "theme": "school",
+   "regions": 12,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "magic easel"
+   ]
+  },
+  {
+   "id": "spic_st13_submarine_yellow_submarine_easy",
+   "type": "coloring",
+   "title_tr": "sarı denizaltı",
+   "title_en": "yellow submarine",
+   "source": "studio-boyama.js (Studio S13, easy)",
+   "theme": "water",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "yellow submarine"
+   ]
+  },
+  {
+   "id": "spic_st13_submarine_sea_turtle_easy",
+   "type": "coloring",
+   "title_tr": "deniz kaplumbağası",
+   "title_en": "sea turtle",
+   "source": "studio-boyama.js (Studio S13, easy)",
+   "theme": "sea",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "sea turtle"
+   ]
+  },
+  {
+   "id": "spic_st13_submarine_octopus_friend_easy",
+   "type": "coloring",
+   "title_tr": "dost ahtapot",
+   "title_en": "octopus friend",
+   "source": "studio-boyama.js (Studio S13, easy)",
+   "theme": "sea",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "octopus friend"
+   ]
+  },
+  {
+   "id": "spic_st13_submarine_coral_castle_easy",
+   "type": "coloring",
+   "title_tr": "mercan şatosu",
+   "title_en": "coral castle",
+   "source": "studio-boyama.js (Studio S13, easy)",
+   "theme": "sea",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "coral castle"
+   ]
+  },
+  {
+   "id": "spic_st13_submarine_treasure_chest_easy",
+   "type": "coloring",
+   "title_tr": "hazine sandığı",
+   "title_en": "treasure chest",
+   "source": "studio-boyama.js (Studio S13, easy)",
+   "theme": "toys",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "treasure chest"
+   ]
+  },
+  {
+   "id": "spic_st13_balloon_sky_hot_air_balloon_easy",
+   "type": "coloring",
+   "title_tr": "sıcak hava balonu",
+   "title_en": "hot air balloon",
+   "source": "studio-boyama.js (Studio S13, easy)",
+   "theme": "air",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "hot air balloon"
+   ]
+  },
+  {
+   "id": "spic_st13_balloon_sky_cloud_plane_easy",
+   "type": "coloring",
+   "title_tr": "bulut uçağı",
+   "title_en": "cloud plane",
+   "source": "studio-boyama.js (Studio S13, easy)",
+   "theme": "air",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "cloud plane"
+   ]
+  },
+  {
+   "id": "spic_st13_balloon_sky_rainbow_blimp_easy",
+   "type": "coloring",
+   "title_tr": "gökkuşağı zeplini",
+   "title_en": "rainbow blimp",
+   "source": "studio-boyama.js (Studio S13, easy)",
+   "theme": "air",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "rainbow blimp"
+   ]
+  },
+  {
+   "id": "spic_st13_balloon_sky_paper_kite_easy",
+   "type": "coloring",
+   "title_tr": "renkli uçurtma",
+   "title_en": "paper kite",
+   "source": "studio-boyama.js (Studio S13, easy)",
+   "theme": "toys",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "paper kite"
+   ]
+  },
+  {
+   "id": "spic_st13_balloon_sky_star_telescope_easy",
+   "type": "coloring",
+   "title_tr": "yıldız dürbünü",
+   "title_en": "star telescope",
+   "source": "studio-boyama.js (Studio S13, easy)",
+   "theme": "sky",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "star telescope"
    ]
   },
   {

@@ -1,0 +1,157 @@
+{
+ "version": 1,
+ "source": "016606bd-BDS_assets_S13.zip",
+ "sprint": "S13",
+ "pages": [
+  {
+   "id": "col_submarine_yellow_submarine_easy",
+   "path": "assets/studio/S13/coloring/submarine/easy/col_submarine_yellow_submarine_easy.svg",
+   "theme": "submarine",
+   "difficulty": "easy",
+   "word_en": "yellow submarine",
+   "word_tr": "sarı denizaltı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "col_submarine_sea_turtle_easy",
+   "path": "assets/studio/S13/coloring/submarine/easy/col_submarine_sea_turtle_easy.svg",
+   "theme": "submarine",
+   "difficulty": "easy",
+   "word_en": "sea turtle",
+   "word_tr": "deniz kaplumbağası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "col_submarine_octopus_friend_easy",
+   "path": "assets/studio/S13/coloring/submarine/easy/col_submarine_octopus_friend_easy.svg",
+   "theme": "submarine",
+   "difficulty": "easy",
+   "word_en": "octopus friend",
+   "word_tr": "dost ahtapot",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "col_submarine_coral_castle_easy",
+   "path": "assets/studio/S13/coloring/submarine/easy/col_submarine_coral_castle_easy.svg",
+   "theme": "submarine",
+   "difficulty": "easy",
+   "word_en": "coral castle",
+   "word_tr": "mercan şatosu",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "col_submarine_treasure_chest_easy",
+   "path": "assets/studio/S13/coloring/submarine/easy/col_submarine_treasure_chest_easy.svg",
+   "theme": "submarine",
+   "difficulty": "easy",
+   "word_en": "treasure chest",
+   "word_tr": "hazine sandığı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "col_balloon_sky_hot_air_balloon_easy",
+   "path": "assets/studio/S13/coloring/balloon_sky/easy/col_balloon_sky_hot_air_balloon_easy.svg",
+   "theme": "balloon_sky",
+   "difficulty": "easy",
+   "word_en": "hot air balloon",
+   "word_tr": "sıcak hava balonu",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_balloon_sky_cloud_plane_easy",
+   "path": "assets/studio/S13/coloring/balloon_sky/easy/col_balloon_sky_cloud_plane_easy.svg",
+   "theme": "balloon_sky",
+   "difficulty": "easy",
+   "word_en": "cloud plane",
+   "word_tr": "bulut uçağı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_balloon_sky_rainbow_blimp_easy",
+   "path": "assets/studio/S13/coloring/balloon_sky/easy/col_balloon_sky_rainbow_blimp_easy.svg",
+   "theme": "balloon_sky",
+   "difficulty": "easy",
+   "word_en": "rainbow blimp",
+   "word_tr": "gökkuşağı zeplini",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_balloon_sky_paper_kite_easy",
+   "path": "assets/studio/S13/coloring/balloon_sky/easy/col_balloon_sky_paper_kite_easy.svg",
+   "theme": "balloon_sky",
+   "difficulty": "easy",
+   "word_en": "paper kite",
+   "word_tr": "renkli uçurtma",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "col_balloon_sky_star_telescope_easy",
+   "path": "assets/studio/S13/coloring/balloon_sky/easy/col_balloon_sky_star_telescope_easy.svg",
+   "theme": "balloon_sky",
+   "difficulty": "easy",
+   "word_en": "star telescope",
+   "word_tr": "yıldız dürbünü",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  }
+ ]
+}

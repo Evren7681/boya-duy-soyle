@@ -1,0 +1,392 @@
+{
+ "surum": 1,
+ "kategoriler": [
+  {
+   "id": "denizalti",
+   "ad": "Denizaltı & Harf-Ses",
+   "en": "Submarine & Phonics",
+   "ikon": "S13/ui/icons/ui_icon_submarine.svg",
+   "sahne": "S13/scenes/scene_coral_submarine.svg",
+   "pencere": "Mercan Denizaltısı Gözlem Penceresi",
+   "gruplar": [
+    {
+     "ad": "Mercan Resifi Dostunu Keşfet",
+     "alt": "Her deniz dostuna dokun, adını Türkçe ve İngilizce dinle.",
+     "kartlar": [
+      "S13/stickers/stk_sea_clownfish.svg",
+      "S13/stickers/stk_sea_octopus.svg",
+      "S13/stickers/stk_sea_pearl_shell.svg",
+      "S13/stickers/stk_sea_seahorse.svg",
+      "S13/stickers/stk_sea_starfish.svg",
+      "S13/stickers/stk_sea_turtle.svg"
+     ]
+    },
+    {
+     "ad": "Harf & Ses Atölyesi (ABC)",
+     "alt": "Resme dokun: ilk harfini ve sesini duy.",
+     "harf": true,
+     "kartlar": [
+      "S13/stickers/stk_abc_apple.svg",
+      "S13/stickers/stk_abc_balloon.svg",
+      "S13/stickers/stk_abc_banana.svg",
+      "S13/stickers/stk_abc_bee.svg",
+      "S13/stickers/stk_abc_cat.svg",
+      "S13/stickers/stk_abc_chick.svg",
+      "S13/stickers/stk_abc_dinosaur.svg",
+      "S13/stickers/stk_abc_elephant.svg",
+      "S13/stickers/stk_abc_penguin.svg",
+      "S13/stickers/stk_abc_rocket.svg",
+      "S13/stickers/stk_abc_star.svg",
+      "S13/stickers/stk_abc_sun.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orkestra",
+   "ad": "Orkestra & Renkler",
+   "en": "Orchestra & Colors",
+   "ikon": "S12/ui/icons/ui_icon_orchestra.svg",
+   "sahne": "S12/scenes/scene_rhythm_orchestra_hall.svg",
+   "pencere": "Ritim Orkestrası Salonu",
+   "gruplar": [
+    {
+     "ad": "Orkestra Çalgısını Keşfet",
+     "alt": "Her çalgıya dokun, adını iki dilde dinle.",
+     "kartlar": [
+      "S12/stickers/stk_orch_applause_star.svg",
+      "S12/stickers/stk_orch_harp.svg",
+      "S12/stickers/stk_orch_mallet.svg",
+      "S12/stickers/stk_orch_maracas.svg",
+      "S12/stickers/stk_orch_music_note.svg",
+      "S12/stickers/stk_orch_snare_drum.svg",
+      "S12/stickers/stk_orch_triangle.svg",
+      "S12/stickers/stk_orch_xylophone.svg"
+     ]
+    },
+    {
+     "ad": "Renk Karışım Laboratuvarı",
+     "alt": "Boya kavanozlarına ve karışımlara dokun.",
+     "kartlar": [
+      "S12/stickers/stk_mix_jar_blue.svg",
+      "S12/stickers/stk_mix_jar_red.svg",
+      "S12/stickers/stk_mix_jar_white.svg",
+      "S12/stickers/stk_mix_jar_yellow.svg",
+      "S12/stickers/stk_mix_result_green.svg",
+      "S12/stickers/stk_mix_result_orange.svg",
+      "S12/stickers/stk_mix_result_pink.svg",
+      "S12/stickers/stk_mix_result_purple.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bilim",
+   "ad": "Bilim & Origami",
+   "en": "Science & Origami",
+   "ikon": "S11/ui/icons/ui_icon_seedling.svg",
+   "sahne": "S11/scenes/scene_science_greenhouse.svg",
+   "pencere": "Minik Bilim Serası",
+   "gruplar": [
+    {
+     "ad": "Tohum Nasıl Büyür?",
+     "alt": "Tohumdan ayçiçeğine: sırayla dokun.",
+     "kartlar": [
+      "S11/stickers/stk_grow_bud.svg",
+      "S11/stickers/stk_grow_seed.svg",
+      "S11/stickers/stk_grow_sprout.svg",
+      "S11/stickers/stk_grow_sunflower.svg"
+     ]
+    },
+    {
+     "ad": "Bahçe Araçları",
+     "alt": "Bilim bahçesinin araçlarını tanı.",
+     "kartlar": [
+      "S11/stickers/stk_tool_garden_trowel.svg",
+      "S11/stickers/stk_tool_magnifying_glass.svg",
+      "S11/stickers/stk_tool_sunlight.svg",
+      "S11/stickers/stk_tool_watering_can.svg"
+     ]
+    },
+    {
+     "ad": "Origami Modelleri",
+     "alt": "Kâğıttan neler yapılır?",
+     "kartlar": [
+      "S11/stickers/stk_origami_boat.svg",
+      "S11/stickers/stk_origami_butterfly.svg",
+      "S11/stickers/stk_origami_crane.svg",
+      "S11/stickers/stk_origami_crown.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "masal",
+   "ad": "Masal Kurucu",
+   "en": "Story Builder",
+   "ikon": "S10/ui/icons/ui_icon_wand.svg",
+   "sahne": "S10/scenes/scene_story_stage.svg",
+   "pencere": "Masal Sahnesi",
+   "gruplar": [
+    {
+     "ad": "Masal Kartlarını Keşfet",
+     "alt": "Her kart bir masal parçası: dokun ve dinle.",
+     "kartlar": [
+      "S10/stickers/stk_tale_balloon.svg",
+      "S10/stickers/stk_tale_bridge.svg",
+      "S10/stickers/stk_tale_campfire.svg",
+      "S10/stickers/stk_tale_castle.svg",
+      "S10/stickers/stk_tale_lantern.svg",
+      "S10/stickers/stk_tale_magic_wand.svg",
+      "S10/stickers/stk_tale_sailboat.svg",
+      "S10/stickers/stk_tale_treasure.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uzay",
+   "ad": "Uzay & Sözlük",
+   "en": "Space & Words",
+   "ikon": "S9/ui/icons/ui_icon_planet.svg",
+   "sahne": "S9/scenes/scene_space_observatory.svg",
+   "pencere": "Yıldız Gözlemevi",
+   "gruplar": [
+    {
+     "ad": "Gökyüzünü Keşfet",
+     "alt": "Gezegenlere ve yıldızlara dokun.",
+     "kartlar": [
+      "S9/stickers/stk_space_comet.svg",
+      "S9/stickers/stk_space_earth.svg",
+      "S9/stickers/stk_space_mars.svg",
+      "S9/stickers/stk_space_moon.svg",
+      "S9/stickers/stk_space_satellite.svg",
+      "S9/stickers/stk_space_saturn.svg",
+      "S9/stickers/stk_space_sun.svg",
+      "S9/stickers/stk_space_telescope.svg"
+     ]
+    },
+    {
+     "ad": "Dünya Sözlüğü",
+     "alt": "Çiftlikten kutba resimli kelimeler.",
+     "kartlar": [
+      "S9/stickers/stk_world_chick.svg",
+      "S9/stickers/stk_world_penguin.svg",
+      "S9/stickers/stk_world_polar_bear.svg",
+      "S9/stickers/stk_world_tractor.svg",
+      "S9/stickers/stk_world_train_car.svg",
+      "S9/stickers/stk_world_windmill.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meslek",
+   "ad": "Meslek & Mutfak",
+   "en": "Jobs & Kitchen",
+   "ikon": "S8/ui/icons/ui_icon_chef.svg",
+   "sahne": "S8/scenes/scene_chef_kitchen.svg",
+   "pencere": "Neşeli Mutfak",
+   "gruplar": [
+    {
+     "ad": "Meslekleri Keşfet",
+     "alt": "Kim ne iş yapar? Dokun ve dinle.",
+     "kartlar": [
+      "S8/stickers/stk_job_artist.svg",
+      "S8/stickers/stk_job_astronaut.svg",
+      "S8/stickers/stk_job_chef.svg",
+      "S8/stickers/stk_job_doctor.svg",
+      "S8/stickers/stk_job_firefighter.svg",
+      "S8/stickers/stk_job_gardener.svg",
+      "S8/stickers/stk_job_pilot.svg",
+      "S8/stickers/stk_job_teacher.svg"
+     ]
+    },
+    {
+     "ad": "Mutfak Malzemeleri",
+     "alt": "Bugün ne pişirelim?",
+     "kartlar": [
+      "S8/stickers/stk_kitchen_berry.svg",
+      "S8/stickers/stk_kitchen_cookie.svg",
+      "S8/stickers/stk_kitchen_cupcake.svg",
+      "S8/stickers/stk_kitchen_flour.svg",
+      "S8/stickers/stk_kitchen_honey.svg",
+      "S8/stickers/stk_kitchen_milk.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doga",
+   "ad": "Doğa & Duygu",
+   "en": "Nature & Feelings",
+   "ikon": "S7/ui/icons/ui_icon_weather.svg",
+   "sahne": "S7/scenes/scene_weather_hill.svg",
+   "pencere": "Hava Durumu Tepesi",
+   "gruplar": [
+    {
+     "ad": "Bugün Hava Nasıl?",
+     "alt": "Hava kartlarına dokun.",
+     "kartlar": [
+      "S7/stickers/stk_weather_cloudy.svg",
+      "S7/stickers/stk_weather_rainbow.svg",
+      "S7/stickers/stk_weather_rainy.svg",
+      "S7/stickers/stk_weather_snowy.svg",
+      "S7/stickers/stk_weather_sprout.svg",
+      "S7/stickers/stk_weather_starry.svg",
+      "S7/stickers/stk_weather_sunny.svg",
+      "S7/stickers/stk_weather_windy.svg"
+     ]
+    },
+    {
+     "ad": "Duygu Bahçesi",
+     "alt": "Bugün nasıl hissediyorsun?",
+     "kartlar": [
+      "S7/stickers/stk_mood_calm.svg",
+      "S7/stickers/stk_mood_excited.svg",
+      "S7/stickers/stk_mood_happy.svg",
+      "S7/stickers/stk_mood_sad.svg",
+      "S7/stickers/stk_mood_shy.svg",
+      "S7/stickers/stk_mood_sleepy.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sayma",
+   "ad": "1–10 Sayma",
+   "en": "Counting 1–10",
+   "ikon": "S6/ui/icons/ui_icon_count.svg",
+   "sahne": "S6/scenes/scene_counting_meadow.svg",
+   "pencere": "Sayma Çayırı",
+   "gruplar": [
+    {
+     "ad": "Sayıları Keşfet",
+     "alt": "Birden ona: dokun ve say.",
+     "kartlar": [
+      "S6/stickers/stk_num_01.svg",
+      "S6/stickers/stk_num_02.svg",
+      "S6/stickers/stk_num_03.svg",
+      "S6/stickers/stk_num_04.svg",
+      "S6/stickers/stk_num_05.svg",
+      "S6/stickers/stk_num_06.svg",
+      "S6/stickers/stk_num_07.svg",
+      "S6/stickers/stk_num_08.svg",
+      "S6/stickers/stk_num_09.svg",
+      "S6/stickers/stk_num_10.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rutin",
+   "ad": "Rutin & İyilik",
+   "en": "Routine & Kindness",
+   "ikon": "S6/ui/icons/ui_icon_routine.svg",
+   "sahne": "S6/scenes/scene_routine_home.svg",
+   "pencere": "Günlük Rutin Evi",
+   "gruplar": [
+    {
+     "ad": "Günümüzü Keşfet",
+     "alt": "Sabahtan akşama rutin kartları.",
+     "kartlar": [
+      "S6/stickers/stk_routine_bedtime.svg",
+      "S6/stickers/stk_routine_brush_teeth.svg",
+      "S6/stickers/stk_routine_healthy_meal.svg",
+      "S6/stickers/stk_routine_read_story.svg",
+      "S6/stickers/stk_routine_share_kindness.svg",
+      "S6/stickers/stk_routine_tidy_toys.svg",
+      "S6/stickers/stk_routine_wakeup.svg",
+      "S6/stickers/stk_routine_wash_hands.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sekiller",
+   "ad": "Şekiller",
+   "en": "Shapes",
+   "ikon": "S5/ui/icons/ui_icon_shapes.svg",
+   "sahne": "S5/scenes/scene_playground.svg",
+   "pencere": "Oyun Parkı",
+   "gruplar": [
+    {
+     "ad": "Şekilleri Keşfet",
+     "alt": "Daire, kare, üçgen… dokun ve dinle.",
+     "kartlar": [
+      "S5/stickers/stk_shape_circle.svg",
+      "S5/stickers/stk_shape_crescent.svg",
+      "S5/stickers/stk_shape_diamond.svg",
+      "S5/stickers/stk_shape_heart.svg",
+      "S5/stickers/stk_shape_oval.svg",
+      "S5/stickers/stk_shape_square.svg",
+      "S5/stickers/stk_shape_star.svg",
+      "S5/stickers/stk_shape_triangle.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "muzik",
+   "ad": "Müzik & Mevsim",
+   "en": "Music & Seasons",
+   "ikon": "S5/ui/icons/ui_icon_drum.svg",
+   "sahne": "S5/scenes/scene_music_stage.svg",
+   "pencere": "Müzik Sahnesi",
+   "gruplar": [
+    {
+     "ad": "Müzik Aletlerini Keşfet",
+     "alt": "Her alete dokun, adını dinle.",
+     "kartlar": [
+      "S5/stickers/stk_music_bell.svg",
+      "S5/stickers/stk_music_drum.svg",
+      "S5/stickers/stk_music_flute.svg",
+      "S5/stickers/stk_music_guitar.svg",
+      "S5/stickers/stk_music_maraca.svg",
+      "S5/stickers/stk_music_piano.svg",
+      "S5/stickers/stk_music_tambourine.svg",
+      "S5/stickers/stk_music_xylophone.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "esnaf",
+   "ad": "4 Esnaf",
+   "en": "4 Shopkeepers",
+   "ikon": "S1/ui/icons/ui_icon_map.svg",
+   "sahne": "S3/scenes/scene_town_map.svg",
+   "pencere": "Kasaba Meydanı",
+   "gruplar": [
+    {
+     "ad": "Kasaba Esnafını Tanı",
+     "alt": "Fırıncı, terzi, garajcı ve kütüphaneci.",
+     "kartlar": [
+      "S3/characters/char_baker_wave.svg",
+      "S3/characters/char_tailor_wave.svg",
+      "S3/characters/char_mechanic_wave.svg",
+      "S3/characters/char_librarian_wave.svg"
+     ],
+     "sozluk": {
+      "char_baker_wave": [
+       "baker",
+       "fırıncı"
+      ],
+      "char_tailor_wave": [
+       "tailor",
+       "terzi"
+      ],
+      "char_mechanic_wave": [
+       "mechanic",
+       "tamirci"
+      ],
+      "char_librarian_wave": [
+       "librarian",
+       "kütüphaneci"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

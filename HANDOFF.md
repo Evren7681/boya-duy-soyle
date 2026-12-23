@@ -7,12 +7,25 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-23.92` (Sprint 5: çizim tanıma, Kahramanım, Sahne, Çiz bakalım, Umi çiziyor; Studio S10–S11); 2026-12-23'te yayınlandı, 65 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.92` (124 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-23.93` (Sprint 6) — kullanıcı onayı bekleniyor |
+| **`main` üzerinde** | `.93` (126 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.93` Sprint 6: Keşif Merkezi, yeni giriş, Kukla Tiyatrosu, Verilerim; Studio ZIP S11–S13**
+   - Içe aktarma: `tools/import-assets.mjs` artık meb_skill eşanlamlarını açıkça eşler ve raporlar (muzik→müzik, turkce/dil→türkçe, doga/bilim→fen, hareket→hareket ve sağlık, genel→beceri yok).
+     S11 yeniden alındı (4 ikon artık var), S12 60 dosya (24 boyama), S13 40 dosya (10 boyama) alındı; **S13'ün 10 orta boyama sayfası alınmadı** (`age_band "5-7"` tanımsız; geçerli: 3-4, 5, 6-7). Toplam boyama 250.
+   - **Keşif Merkezi** (`kesif-ekran.js`, ekran `#kesif`, kasabada `#hubKesif`): veri `content/kesif.json` → `npm run kesif` (`tools/kesif.mjs`) → `kesif.js` (açılış 19 KB) + `kesif-svg.js` (gecikmeli 264 KB).
+     12 kategori sekmesi (Studio ikonları), sahne "gözlem penceresi", "N … Dostunu Keşfet" kart grupları (TR başlık + EN alt yazı, x/N sayaç); 134 kart. Dokununca iki dilli dinletilir, `P.kesif` + kelime defteri; ABC grubunda ilk harf söylenir.
+   - **Yeni giriş + sihirbaz** (`styles.css` sonu + `giris.js`): tam ekran sahne, büyük "Maceraya Başla", ebeveyn notları kart; yatay tablette iki sütun. Sihirbazda Umi/Babi balonu, ilerleme çubuğu, yaş kartları ızgara. Test kimlikleri değişmedi.
+   - **Kukla Tiyatrosu** (`kukla.js`, ekran `#kukla`; Atölye kartı `#kkGo`, Kahramanım'da "Kukla"): kendi kahramanı, 21 kostüm, 4 esnaf, deniz dostları, kendi resimleri arasından 3 kukla; perde açılır, sürükle, dokun → konuşur;
+     Dans / Selam / Gölge (ışığa yaklaşan büyür, uzaklaşan küçülür; "big/small" görevleri) / Perde → alkış + günlük. Eski Gölge Tiyatrosu (meydan.js) aynen duruyor.
+   - **Verilerim** (`verilerim.js`, Ayarlar → Veri ve gizlilik): profil özeti, profil başına dışa aktarma (başka cihazda yeni profil olur), güvenli geri yükleme (denetim + önizleme + onay; bozuk dosya reddedilir, hiçbir şey değişmez),
+     Anı kutusu (çevrimdışı HTML, betiksiz), içerik paketleri (kapatılan bölüm çocuktan tamamen kalkar, eserler kalır). Hata kaydı 30 → 50.
+   - **Android ikon/açılış**: `tools/ikon-uret.mjs` S4 marka dosyalarını kullanır (yatay/dikey açılış ayrı); PWA ikonları da yenilendi.
+   - Gezinti taraması 1366×1024 görünümünü ve kesif/kukla ekranlarını da kapsar.
+   - Testler: `tests/kesif-kukla.cjs`, `tests/verilerim.cjs` (yeni); `tests/ayarlar.cjs` geri yüklemede önizleme onayını tıklar.
 1. **`.92` Sprint 5: çizim tanıma + kahraman + drama; Studio ZIP S10–S11**
    - S10 (şenlik, masal sahnesi, plaj, masal kurucu çıkartmaları, rozetler, 3 fırça dokusu) 57 dosya, 0 ihlal; S11 (bilim bahçesi, origami, galeri) 36 dosya alındı,
      **4 ikon alınmadı** (`ui_icon_seedling/origami/gallery/save`: manifestte meb_skill "genel" tanımsız). 32 yeni boyama sayfası → toplam 216; sihirli fırçalar 6 (Yıldızlar, Dalgalar, Kalpler eklendi).
