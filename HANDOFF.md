@@ -7,12 +7,18 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-24.101` (Kelime Rafım + aylık mektup); 2026-12-24'te yayınlandı, 81 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.101` (137 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-24.102` (Sprint 14: Studio S18–S23, Keşif kapıları, Müze / Postane / Kütüphane) — kullanıcı onayı bekleniyor |
+| **`main` üzerinde** | `.102` (138 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.102` Sprint 14 "Kasabaya altı yeni yer" (kullanıcının seçtiği tasarımlar K2 · M1 · P1 · L2)**
+   - Studio S18–S23 içe aktarıldı (300/300): boyama 340 → 460 sayfa (12 yeni tema eşlemesi `tools/studio-boyama.mjs` TEMA), Kahramanım kostümü 35 → 59 (`tools/studio-kasaba.mjs` KOST + `kahraman.js` KOST_TR). Yeni beceri adları `SK_ALIAS`'ta.
+   - Keşif Merkezi 18 oda (`content/kesif.json`); ekran önce **oda kapıları ızgarası** (K2), kapı odayı açar, "Odalar" geri götürür (`kesif-ekran.js`, `#ksDoorsW` / `#ksRoom`).
+   - Yeni atölye rafı "Keşif ve hikâye" (`atolye14.js` + `atolye14-svg.js`, `npm run atolye14`; `BDS_AT7.addRoom({raf:'kesfet'})`):
+     Müze Atölyesi (toprağı parmakla süpür → fosil → Müzem rafı), Gökkuşağı Postanesi (renkli kapı; 5–7 yaşta numaralı), Kütüphane Köşesi (kapak ızgarası + Umi sayfa sayfa okur, yer imi).
+   - Test `tests/atolye14.cjs`; kesif-kukla ve erisim kapı akışına uyarlandı, atolye8 üç raf bekler.
 1. **`.101` A2 Kelime Rafım + B2 aylık mektup (kullanıcının seçtiği tasarımlar)**
    - `kelime-rafi.js` (gecikmeli): ekran `#kraf`, Hazinem'deki "Kelime Rafım" kartından açılır. Çocuğun bütün kelimeleri, boyadığı hâliyle resim, İngilizce + Türkçe,
      kaç farklı yerde karşılaştığı kadar yıldız (3–4 yaşta rakamsız). Süzgeç: Hepsi / Boyadı / Oyunda / Masalda / Atölyede. Karta dokununca Umi söyler.

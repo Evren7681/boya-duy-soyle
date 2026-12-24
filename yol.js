@@ -36,7 +36,7 @@
     case 'garage':return st.ga==='pick'?'[data-gav]':st.ga==='wash'?(st.care==='done'?'#gaToMod':st.key?null:'#gaAsk'):st.ga==='mod'?'#gaToTrack':st.ga==='done'?'#gaDone':null;
     // Sprint 12: yeni ekranlar. Atölyeler: henüz açılmamış oda ya da sırada bekleyen seçim; Keşif: görülmemiş kart; Kukla: kukla seç → perdeyi aç → kuklaya dokun
     case 'at7':return '.a7-room:not(:has(.a7-ok)),.a7-pick:not(.happy)';
-    case 'kesif':return '.ks-item:not(.on)';
+    case 'kesif':{const r=typeof document!=='undefined'&&document.getElementById('ksRoom');return r&&r.hidden?'.ks-door:not(.on)':'.ks-item:not(.on)'}
     case 'kukla':return st.kkStage?'.kk-p':st.kkSel?'#kkGoStage':'.kk-opt';
     default:return null}}
   window.Yol={IDLE_MS,IDLE_MS_MINI,idleMs,suggest,next,NEXT,idleTarget,hash};
