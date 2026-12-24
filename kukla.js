@@ -14,7 +14,9 @@
     if(H){const u=BDS_KAHRAMAN_API.heroUrl&&BDS_KAHRAMAN_API.heroUrl();if(u)L.push({id:'hero',img:u,en:H.name[0],tr:H.name[1],me:1})}
     const K=window.BDS_KAHRAMAN;if(K)Object.keys(K.kost).forEach(k=>L.push({id:'k_'+k,svg:K.kost[k],en:k.startsWith('umi')?'Umi':'Babi',tr:k.startsWith('umi')?'Umi':'Babi'}));
     const E=window.BDS_KASABA2;if(E)['baker','tailor','mechanic','librarian'].forEach(k=>{if(E.char[k+'_wave'])L.push({id:'e_'+k,svg:E.char[k+'_wave'],en:NAME_EN[k],tr:(E.names||{})[k]||k})});
-    const S=window.BDS_KESIF_SVG;if(S&&typeof KESIF!=='undefined'){const g=(KESIF.find(c=>c.id==='denizalti')||{gruplar:[]}).gruplar[0];if(g)g.kartlar.forEach(k=>{if(S.kart[k.id])L.push({id:'s_'+k.id,svg:S.kart[k.id],en:k.en,tr:k.tr})})}
+    const S=window.BDS_KESIF_SVG;if(S&&typeof KESIF!=='undefined'){const g=(KESIF.find(c=>c.id==='denizalti')||{gruplar:[]}).gruplar[0];if(g)g.kartlar.forEach(k=>{if(S.kart[k.id])L.push({id:'s_'+k.id,svg:S.kart[k.id],en:k.en,tr:k.tr})});
+      // Sprint 15: Kütüphane & Kukla odasının kukla dostları (Studio S21)
+      const ku=KESIF.find(c=>c.id==='kutuphane'),pg=ku&&ku.gruplar.find(x=>x.kartlar.some(k=>/^stk_pup_/.test(k.id)));if(pg)pg.kartlar.forEach(k=>{if(S.kart[k.id])L.push({id:'s_'+k.id,svg:S.kart[k.id],en:k.en,tr:k.tr})})}
     return L}
   let KK=null;
   const art=(x,cls)=>x.img?`<img class="${cls||''}" alt="" src="${x.img}">`:String(x.svg||'').replace(/^<svg /,`<svg class="${cls||''}" aria-hidden="true" `);
@@ -30,7 +32,7 @@
     guide('Choose your puppets!','Kuklalarını seç! En çok üç tane.')}
   // 2) sahne
   function stage(){const K=window.BDS_KAHRAMAN||{sahne:{}};KK.items=KK.sel.map((id,i)=>Object.assign({},KK.cat.find(x=>x.id===id),{x:20+i*30,y:62,s:1}));KK.shadow=false;KK.task=null;
-    $k('kkBody').innerHTML=`<div class="kk-stage" id="kkStage"><span class="kk-bg" aria-hidden="true">${String(K.sahne.story||'').replace(/^<svg /,'<svg preserveAspectRatio="xMidYMid slice" ')}</span><span class="kk-lamp" aria-hidden="true">💡</span>
+    $k('kkBody').innerHTML=`<div class="kk-stage" id="kkStage"><span class="kk-bg" aria-hidden="true">${String(K.sahne.puppet||K.sahne.story||'').replace(/^<svg /,'<svg preserveAspectRatio="xMidYMid slice" ')}</span><span class="kk-lamp" aria-hidden="true">💡</span>
       ${KK.items.map((x,i)=>`<button class="kk-p" data-kki="${i}" style="left:${x.x}%;top:${x.y}%" aria-label="${esc(x.tr)}"><span class="kk-say" hidden></span>${art(x,'kk-pa')}</button>`).join('')}
       <span class="kk-cur kk-l" aria-hidden="true"></span><span class="kk-cur kk-r" aria-hidden="true"></span></div>
       <p class="kk-task" id="kkTask" aria-live="polite"></p>

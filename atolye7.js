@@ -9,7 +9,7 @@
 (function(){
   if(typeof P==='undefined')return;
   let sP=null;const sLoad=()=>window.BDS_AT7_SVG?Promise.resolve():(sP=sP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='atolye7-svg.js';s.onload=ok;s.onerror=()=>{sP=null;no()};document.head.appendChild(s)}));
-  const G=k=>(window.BDS_AT7_SVG||{})[k]||(window.BDS_AT8_SVG||{})[k]||(window.BDS_AT14_SVG||{})[k]||'';
+  const G=k=>(window.BDS_AT7_SVG||{})[k]||(window.BDS_AT8_SVG||{})[k]||(window.BDS_AT14_SVG||{})[k]||(window.BDS_AT15_SVG||{})[k]||'';
   // Sprint 8: başka modüller (atolye8.js) ikinci rafa bölüm ekler: addRoom({k,i,tr,en,open,load})
   // Sprint 13: atölye sözlüğü (oyunlar için atölye kelimeleri) yalnız gerekince: atölyeler açılınca ya da çocuk daha önce atölye kelimesi duymuşsa
   let xP=null;const xLoad=()=>window.BDS_XW?Promise.resolve():(xP=xP||new Promise(ok=>{const s=document.createElement('script');s.src='atolye-sozluk.js';s.onload=ok;s.onerror=()=>{xP=null;ok()};document.head.appendChild(s)}));

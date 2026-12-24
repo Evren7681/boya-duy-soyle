@@ -10,6 +10,8 @@
   const art=H.art,bg=H.bg,sh=H.sh,body=H.body,$a=id=>document.getElementById(id);
   const st=()=>{const s=A7.st();s.at14=s.at14||{mz:[],rd:{}};s.at14.mz=s.at14.mz||[];s.at14.rd=s.at14.rd||{};return s.at14};
   let S=null;
+  // Sprint 15: günün anıları (atolye15.js BDS_GUN) ve aile sesi (BDS_FAM)
+  const gun=(k,en,tr,a)=>{try{window.BDS_GUN&&BDS_GUN.add(k,en,tr,a)}catch(e){}};
   const room=(k,i,tr,en,open)=>A7.addRoom({k,i,tr,en,raf:'kesfet',open:()=>{load().then(()=>{S=null;open()}).catch(()=>{S=null;open()})},load});
   const back=`<button class="a7-b" data-a7="menu">${qBtn('🏘️','Atölyeler')}</button>`;
 
@@ -36,7 +38,7 @@
   function check(){const c=$a('a14Dirt');if(!c||S.found)return;const d=c.getContext('2d').getImageData(0,0,200,150).data;let clear=0,n=0;for(let i=3;i<d.length;i+=16){n++;if(d[i]<40)clear++}
     if(clear/n>=(young()?.45:.6))reveal()}
   function reveal(){if(S.found)return;S.found=true;const it=S.L[S.n];$a('a14Dirt').classList.add('gone');S.step=1;steps();SFX.ok();
-    guide(`A ${it[1]}! You found it!`,`Bir ${it[2]}! Buldun!`);try{H.hw(it[1],it[2],'muze',it[0])}catch(e){}
+    guide(`A ${it[1]}! You found it!`,`Bir ${it[2]}! Buldun!`);gun('muze',it[1],it[2],it[0]);try{H.hw(it[1],it[2],'muze',it[0])}catch(e){}
     setTimeout(()=>{if(!S||S.k!=='muze')return;$a('a14Put').hidden=false;$a('a14Sweep').hidden=true;S.step=2;steps()},700)}
   function put(){if(!S||S.k!=='muze'||!S.found)return;const it=S.L[S.n],m=st().mz;if(!m.includes(it[0]))m.push(it[0]);save();SFX.pop();mzShelf();
     guide('Into the museum!','Müzeye koyduk!');$a('a14Put').hidden=true;S.n++;setTimeout(()=>{if(S&&S.k==='muze')mNext()},900)}
@@ -76,8 +78,8 @@
     if(h.c!==T.c)guide(`This is the ${h.c[0]} door. Find ${T.c[0]}!`,`Bu ${h.c[1]} kapı. ${cap(T.c[1])} olanı bulalım!`);
     else guide(`Yes, ${T.c[0]}! But this is number ${NUM[h.no][0]}. Find number ${NUM[T.no][0]}!`,`Evet ${T.c[1]}! Ama bu ${NUM[h.no][1]} numara. ${cap(NUM[T.no][1])} numarayı bulalım!`);
     if(S.tries>1){const r=document.querySelector(`[data-pd="${S.t}"]`);if(r)r.classList.add('a7-glow')}}
-  function pEnd(){SFX.win();guide('All letters are home! Thank you, postman!','Bütün mektuplar yerine ulaştı! Teşekkürler postacı!');try{celebrate(()=>{})}catch(e){}
-    $a('a14Hs').innerHTML='';const mw=document.querySelector('.a14-mailw');if(mw)mw.remove();const first=H.badge('posta');H.done(first?'m_post':'','Gökkuşağı postacısı','Rainbow postman','posta',()=>posta())}
+  function pEnd(){SFX.win();gun('posta','letters','mektuplar','i_posta');guide('All letters are home! Thank you, postman!','Bütün mektuplar yerine ulaştı! Teşekkürler postacı!');try{celebrate(()=>{})}catch(e){}
+    $a('a14Hs').innerHTML='';const mw=document.querySelector('.a14-mailw');if(mw)mw.remove();const first=H.badge('posta');H.done(first?'m_post':'','Gökkuşağı postacısı','Rainbow postman','posta',()=>posta());const ro=document.querySelector('#at7 .a7-done .a7-row')||body();ro.insertAdjacentHTML('beforeend',`<button class="a7-b" data-a7="mektup">${qBtn('✉️','Bir dosta mektup yaz')}</button>`)}
   // mektubu sürükle: bırakılan yer bir kapıysa o kapı seçilir (dokunmak da yeter)
   function mailDrag(){const m=$a('a14Mail');let o=null;
     m.addEventListener('pointerdown',e=>{if(!S||S.k!=='posta'||S.lock)return;o={x:e.clientX,y:e.clientY};try{m.setPointerCapture(e.pointerId)}catch(x){}m.classList.add('drag')});
@@ -93,16 +95,21 @@
       <div class="a7-stage a14-read" id="a14Read">${bg('s_nook')}<span class="a14-kick">Umi okuyor</span><span class="a7-ch a7-chL">${art('c_umi_read')}</span><div class="a14-pg" id="a14Pg" aria-hidden="true"></div>
         <div class="a14-say" id="a14Say" aria-live="polite"><b>Pick a book!</b><small>Bir kitap seç!</small></div>
         <div class="a14-ctl"><button class="a14-rb" id="a14Again" aria-label="Tekrar dinle" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9a4 4 0 0 1 0 6" fill="none"/></svg></button><button class="a14-rb a14-nx" id="a14Next" aria-label="Sonraki sayfa" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none"/></svg></button></div></div>
+      <div class="a14-fam" id="a14Fam" hidden><button class="a7-b" data-kfam="0">${qBtn('🐰','Umi okusun')}</button><button class="a7-b" data-kfam="1">${qBtn('🏠','Ailem okusun')}</button></div>
       <div class="a7-row">${back}</div>`;
     guide('Pick a book! I will read it to you.','Bir kitap seç! Sana ben okuyayım.')}
+  // Birlikte Oku: bu kitapta ailenin kaydı varsa seçim düğmeleri görünür; "Ailem okusun"da kayıtlı sayfalar ailenin sesiyle çalar
+  function famUi(){const F=window.BDS_FAM,w=$a('a14Fam');if(!w||!S||!S.b)return;const has=!!(F&&F.has(S.b.id));w.hidden=!has;if(!has)S.fam=false;
+    w.querySelectorAll('[data-kfam]').forEach(x=>x.classList.toggle('on',(x.dataset.kfam==='1')===!!S.fam))}
   function kOpen(id){const b=books().find(x=>x.id===id);if(!b||!S||S.k!=='kitap')return;SFX.tap();S.b=b;S.i=0;
     document.querySelectorAll('.a14-cov').forEach(x=>x.classList.toggle('on',x.dataset.kb===id));$a('a14Again').disabled=false;$a('a14Next').disabled=false;
-    const r=$a('a14Read');if(r&&r.scrollIntoView)try{r.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}kPage()}
+    const r=$a('a14Read');if(r&&r.scrollIntoView)try{r.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}S.fam=!!(window.BDS_FAM&&BDS_FAM.has(id));famUi();kPage()}
   function kPage(){const b=S.b,pg=b.pages[S.i];if(!pg)return kEnd();
     $a('a14Pg').innerHTML=(pg.pics||[]).slice(0,3).map(p=>`<span>${svgOf(byId(p))}</span>`).join('');
     $a('a14Say').innerHTML=`<b>${esc(pg.t)}</b><small>${esc(pg.tr)}</small>`;$a('a14Next').setAttribute('aria-label',S.i===b.pages.length-1?'Bitir':'Sonraki sayfa');
-    guide(pg.t,pg.tr);try{const w=byId((pg.pics||[])[0]);if(w)heard(w.en,w.tr,'kitap')}catch(e){}}
-  function kEnd(){const b=S.b,R=st().rd,firstBook=!R[b.id];R[b.id]=dk();save();SFX.win();guide('The end! Shall we read another one?','Bitti! Bir tane daha okuyalım mı?');
+    speak(pg);try{const w=byId((pg.pics||[])[0]);if(w)heard(w.en,w.tr,'kitap')}catch(e){}}
+  function speak(pg){const b=S.b,i=S.i;if(S.fam&&window.BDS_FAM)BDS_FAM.play(b.id,i).then(ok=>{if(!ok&&S&&S.b===b&&S.i===i)guide(pg.t,pg.tr)});else guide(pg.t,pg.tr)}
+  function kEnd(){const b=S.b,R=st().rd,firstBook=!R[b.id];R[b.id]=dk();save();gun('kitap',b.title,b.tr,'b_book');SFX.win();guide('The end! Shall we read another one?','Bitti! Bir tane daha okuyalım mı?');
     $a('a14Pg').innerHTML=`<span>${art('b_book')}</span>`;$a('a14Say').innerHTML='<b>The end!</b><small>Bitti! Başka bir kapağa dokun.</small>';$a('a14Next').disabled=true;
     const c=document.querySelector(`.a14-cov[data-kb="${b.id}"]`);if(c&&!c.classList.contains('read')){c.classList.add('read');c.insertAdjacentHTML('beforeend',`<span class="a14-bm" aria-hidden="true">${art('b_mark')}</span>`)}
     if(firstBook&&!$a('a7Done')){const first=H.badge('kitap');H.done(first?'m_book':'','Minik okur','Little reader','kitap',()=>kitap())}}
@@ -112,7 +119,8 @@
     if(t.closest('#a14Sweep'))return sweepBtn();if(t.closest('#a14Put'))return put();
     if((b=t.closest('[data-pd]')))return pPick(+b.dataset.pd);
     if((b=t.closest('[data-kb]')))return kOpen(b.dataset.kb);
-    if(t.closest('#a14Again')&&S&&S.b){SFX.tap();const pg=S.b.pages[S.i];if(pg)guide(pg.t,pg.tr);return}
+    if(t.closest('#a14Again')&&S&&S.b){SFX.tap();const pg=S.b.pages[S.i];if(pg)speak(pg);return}
+    if((b=t.closest('[data-kfam]'))&&S&&S.b){SFX.tap();S.fam=b.dataset.kfam==='1';famUi();const pg=S.b.pages[S.i];if(pg)speak(pg);return}
     if(t.closest('#a14Next')&&S&&S.b){SFX.tap();S.i++;return kPage()}});
   room('muze','i_muze','Müze Atölyesi','Museum',muze);room('posta','i_posta','Gökkuşağı Postanesi','Post office',posta);room('kitap','i_kitap','Kütüphane Köşesi','Library corner',kitap);
   [['muze','m_museum','Minik arkeolog'],['posta','m_post','Gökkuşağı postacısı'],['kitap','m_book','Minik okur']].forEach(b=>A7.addBadge(b));

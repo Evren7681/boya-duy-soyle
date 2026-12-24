@@ -23,7 +23,8 @@ await Promise.all(Array.from({length:N},worker));
 try{fs.mkdirSync(path.dirname(TF),{recursive:true});fs.writeFileSync(TF,JSON.stringify(T))}catch(e){}
 // Sprint 13: süre ölçen testler (geçiş hızı, fırça akıcılığı, açılış süresi) paralel yükte yavaşlayabilir. Düşerlerse bir kez TEK BAŞINA,
 // aynı eşiklerle yeniden çalışırlar; tek başına geçen test hata sayılmaz ama özette ayrıca yazılır. Eşikler gevşetilmez.
-const HIZ=['gecis','firca','acilis'];const tekrar=[];
+// Sprint 15: ozen (yumuşak bitiş akışı) da yoğun yükte bekleme süresini aşabiliyor; aynı kuralla tek başına bir kez yeniden çalışır.
+const HIZ=['gecis','firca','acilis','ozen'];const tekrar=[];
 for(const r of res.filter(r=>r.code!==0&&HIZ.includes(path.basename(r.t,'.cjs')))){const first=r.code;await one(r.t);const again=res[res.length-1];res.splice(res.indexOf(r),1);
   if(again.code===0){tekrar.push(path.basename(r.t,'.cjs'));console.log(`  ↻ ${path.basename(r.t,'.cjs')}: paralel yükte düştü, tek başına yeniden denendi ve geçti`)}}
 const bad=res.filter(r=>r.code!==0);

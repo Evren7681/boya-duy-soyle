@@ -41,7 +41,7 @@ const KOST={explorer:['S7','explorer','explorer'],chef:['S8','chef','chef'],astr
 const K3={kost:{},hareket:{},sahne:{}};
 for(const [k,[sp,u,b]] of Object.entries(KOST)){if(u)K3.kost['umi_'+k]=al(`${sp}/characters/char_umi_${u}.svg`);if(b)K3.kost['babi_'+k]=al(`${sp}/characters/char_babi_${b}.svg`)}
 for(const [g,p] of [['umi','dance'],['umi','jump'],['umi','sing'],['babi','dance'],['babi','jump'],['babi','stretch']])K3.hareket[g+'_'+p]=al(`S5/characters/char_${g}_${p}.svg`);
-K3.sahne.music=al('S5/scenes/scene_music_stage.svg');K3.sahne.story=al('S10/scenes/scene_story_stage.svg');K3.sahne.beach=al('S10/scenes/scene_sunny_beach.svg');
+K3.sahne.music=al('S5/scenes/scene_music_stage.svg');K3.sahne.story=al('S10/scenes/scene_story_stage.svg');K3.sahne.beach=al('S10/scenes/scene_sunny_beach.svg');K3.sahne.puppet=al('S21/scenes/scene_puppet_theater_stage.svg');
 const head='// ÜRETİLDİ: node tools/studio-kasaba.mjs — elle değiştirme. Kaynak: assets/studio/S1, S3 (Studio ZIP, tools/import-assets.mjs)\n';
 const js1=head+`window.BDS_KASABA=${JSON.stringify(K1)};\n`,js2=head+`window.BDS_KASABA2=${JSON.stringify(K2)};\n`;
 const js3=head+`window.BDS_KAHRAMAN=${JSON.stringify(K3)};\n`;
