@@ -7,10 +7,10 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   const small=async(p,vp,what)=>{const m=await E(p,()=>{const L=[...document.querySelectorAll('#at7 button')].filter(b=>b.offsetParent&&!b.closest('.hdr')).map(b=>{const r=b.getBoundingClientRect();return Math.min(r.width,r.height)});return {min:Math.min(...L),over:document.documentElement.scrollWidth>innerWidth+1}});
     if(m.min<72)fail(vp.width+' '+what+': küçük düğme '+m.min);if(m.over)fail(vp.width+' '+what+': yatay taşma')};
   for(const vp of [{width:390,height:844},{width:820,height:1180},{width:1180,height:820}]){const p=await open({b,U,errs,age:4,vp,noHide:true});
-    await E(p,()=>__t.show('at7'));await p.waitForSelector('[data-a7="foto"] svg',{timeout:8000});
+    await E(p,()=>__t.show('at7'));await p.waitForTimeout(300);await E(p,()=>BDS_AT7.showAll());await p.waitForSelector('[data-a7="foto"] svg',{timeout:8000});
     for(const k of ['foto','mektup']){await E(p,k=>BDS_AT7.open(k),k);await p.waitForTimeout(700);await small(p,vp,k)}
     const sh=await E(p,()=>{BDS_AT7.open('foto');return null});await p.waitForSelector('#a15Shut');const r=await p.locator('#a15Shut').boundingBox();if(Math.min(r.width,r.height)<120)fail(vp.width+': deklanşör küçük');await p.close()}
-  const p=await open({b,U,errs,age:6,noHide:true});await E(p,()=>__t.show('at7'));await p.waitForSelector('[data-a7="foto"] svg');
+  const p=await open({b,U,errs,age:6,noHide:true});await E(p,()=>__t.show('at7'));await p.waitForTimeout(300);await E(p,()=>BDS_AT7.showAll());await p.waitForSelector('[data-a7="foto"] svg');
   // ---- F1 fotoğraf ----
   await p.click('[data-a7="foto"]');await p.waitForSelector('#a15Shut');
   await E(p,()=>BDS_AT15.place(5));await open.clr(p);await p.click('#a15Shut');await p.waitForTimeout(200);
@@ -40,7 +40,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   await E(p,()=>{document.getElementById('roBook').value='fish';document.getElementById('roBook').dispatchEvent(new Event('change',{bubbles:true}))});await p.waitForTimeout(200);
   await p.click('#roRec');await p.waitForTimeout(1500);await p.click('#roRec');await p.waitForFunction(()=>((BDS_AT15.st().ro||{}).fish||[]).includes(0),null,{timeout:8000}).catch(()=>fail('aile kaydı saklanmadı'));
   // ---- Kütüphane: Ailem okusun ----
-  await E(p,()=>__t.show('at7'));await p.waitForSelector('[data-a7="kitap"]');await p.click('[data-a7="kitap"]');await p.waitForSelector('[data-kb="fish"]');await p.click('[data-kb="fish"]');await p.waitForTimeout(300);
+  await E(p,()=>__t.show('at7'));await p.waitForTimeout(300);await E(p,()=>BDS_AT7.showAll());await p.waitForSelector('[data-a7="kitap"]');await p.click('[data-a7="kitap"]');await p.waitForSelector('[data-kb="fish"]');await p.click('[data-kb="fish"]');await p.waitForTimeout(300);
   if(!(await p.isVisible('#a14Fam')))fail('aile kaydı varken "Ailem okusun" görünmüyor');await p.click('[data-kfam="1"]');await p.waitForTimeout(300);if(!(await E(p,()=>BDS_AT14.state.fam)))fail('Ailem okusun seçilmedi');
   await E(p,()=>BDS_AT7.open('kitap'));await p.click('[data-kb="rainbow"]');await p.waitForTimeout(300);if(await p.isVisible('#a14Fam'))fail('kaydı olmayan kitapta aile düğmesi var');
   // ---- Kukla: S21 kuklaları ----

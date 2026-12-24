@@ -385,11 +385,12 @@ A.hooks.show.push(id=>{if(id!=='parent')return;const pb=$('parent'),M=mektupData
 
 // ---- Sprint 9 · Masallar: raf kısayolları (5–7 yaş). Uzun ekranda kaybolmadan doğrudan rafa atlanır; raflar gizlenmez. ----
 function rafNav(){const all=$('taAll'),foc=$('taFocus');if(!all||!foc||A.young()){const n=$('taRafs');if(n)n.remove();return}
-  const hs=[...all.querySelectorAll('h3.tsh')].filter(h=>h.offsetParent!==null||true);if(hs.length<3)return;let n=$('taRafs');
+  // Sprint 17: düzen ölçümü (offsetParent) ve başlık kopyalama kaldırıldı; Masallar açılışında ~100 ms yiyordu
+  const hs=[...all.querySelectorAll('h3.tsh')];if(hs.length<3)return;let n=$('taRafs');
   if(!n){foc.insertAdjacentHTML('afterend','<nav class="chips ta-rafs" id="taRafs" aria-label="Raflar"></nav>');n=$('taRafs')}
-  n.innerHTML=hs.map((h,i)=>{h.id=h.id||'taR'+i;const c=h.cloneNode(true);c.querySelectorAll('small,[lang="en"]').forEach(x=>x.remove());const t=c.textContent.replace(/\s+/g,' ').trim();return `<button data-raf="${h.id}">${esc(t.length>26?t.slice(0,24)+'…':t)}</button>`}).join('')}
+  const html=hs.map((h,i)=>{h.id=h.id||'taR'+i;const t=[...h.childNodes].filter(x=>!(x.nodeType===1&&x.matches('small,[lang="en"],svg'))).map(x=>x.textContent).join('').replace(/\s+/g,' ').trim();return `<button data-raf="${h.id}">${esc(t.length>26?t.slice(0,24)+'…':t)}</button>`}).join('');if(n.innerHTML!==html)n.innerHTML=html}
 A.hooks.show.push(id=>{if(id!=='tales')return;setTimeout(()=>{try{rafNav()}catch(e){}},50)});
-{const mo=new MutationObserver(()=>{if(A.scr==='tales')try{rafNav()}catch(e){}});['pjShelf','taleList','ptShelf'].forEach(i=>{const e=$(i);if(e)mo.observe(e,{childList:true})})}
+{let rt=0;const mo=new MutationObserver(()=>{if(A.scr!=='tales')return;clearTimeout(rt);rt=setTimeout(()=>{try{rafNav()}catch(e){}},120)});['pjShelf','taleList','ptShelf'].forEach(i=>{const e=$(i);if(e)mo.observe(e,{childList:true})})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-raf]');if(!b)return;const h=$(b.dataset.raf);if(!h)return;SFX.tap();const all=$('taAll');if(all&&all.hidden){const t=$('taFocusT');if(t)t.click()}h.scrollIntoView({behavior:'smooth',block:'start'})});
 
 // ---- alt gezinme çubuğu: Keşfet · Boya · Masallar · Oyunlar · Uyku (başparmak bölgesi, sabit) ----
@@ -480,7 +481,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 // ---- Sprint 3: Kasaba çıkartmaları (Studio S3, 8) — kasabanın her köşesine ilk gidişte bir çıkartma; Albüm'de "Kasaba" sırası. Sayı / puan yok. ----
 const TSTK=[['cupcake','color','kapkek'],['book','tales','masal kitabı'],['crown','ptale','masal tacı'],['spool','tailor','iplik makarası'],['wrench','garage','tamir anahtarı'],
   ['car','journey','neşeli araba'],['bread','games','sıcak ekmek'],['lantern','stop','gece feneri']];
-function tstkGet(scr){const p=P(),t=TSTK.find(x=>x[1]===scr);if(!p||!t)return;p.tstk=p.tstk||{};if(p.tstk[t[0]])return;p.tstk[t[0]]=Date.now();A.save();
+function tstkGet(scr){const p=P(),t=TSTK.find(x=>x[1]===scr);if(!p||!t)return;p.tstk=p.tstk||{};if(p.tstk[t[0]])return;p.tstk[t[0]]=Date.now();setTimeout(()=>A.save(),400);
   esLoad().then(()=>{const K=window.BDS_KASABA2;if(!K)return;let b=$('tstkBadge');if(!b){document.body.insertAdjacentHTML('beforeend','<div id="tstkBadge" class="stk-badge" role="status" aria-live="polite"></div>');b=$('tstkBadge')} // paket 11 rozetiyle çakışmasın
     b.innerHTML=`<span class="stk-art" aria-hidden="true">${K.stk[t[0]]||'✨'}</span><span class="stk-sr">Yeni kasaba çıkartması: ${esc(t[2])}</span>`;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');try{SFX.star()}catch(e){}
     clearTimeout(tstkGet.t);tstkGet.t=setTimeout(()=>b.classList.remove('on'),2600)}).catch(()=>{})}

@@ -10,10 +10,10 @@ const fs=require('fs'),path=require('path');const {chromium}=require('playwright
   const small=async(p,vp,what)=>{const m=await E(p,()=>{const L=[...document.querySelectorAll('#at7 button')].filter(b=>b.offsetParent&&!b.closest('.hdr')&&!b.classList.contains('a16-pc')).map(b=>{const r=b.getBoundingClientRect();return Math.min(r.width,r.height)});return {min:Math.min(...L),over:document.documentElement.scrollWidth>innerWidth+1}});
     if(m.min<72)fail(vp.width+' '+what+': küçük düğme '+m.min);if(m.over)fail(vp.width+' '+what+': yatay taşma')};
   for(const vp of [{width:390,height:844},{width:820,height:1180},{width:1180,height:820}]){const p=await open({b,U,errs,age:4,vp,noHide:true});
-    await E(p,()=>__t.show('at7'));await p.waitForSelector('[data-a7="senlik"] svg',{timeout:8000});
+    await E(p,()=>__t.show('at7'));await p.waitForTimeout(300);await E(p,()=>BDS_AT7.showAll());await p.waitForSelector('[data-a7="senlik"] svg',{timeout:8000});
     for(const k of ['senlik','tamir']){await E(p,k=>BDS_AT7.open(k),k);await p.waitForTimeout(700);await small(p,vp,k)}
     if(await p.isVisible('#a16Task'))fail(vp.width+': 3–4 yaşta sayı görevi var');await p.close()}
-  const p=await open({b,U,errs,age:6,noHide:true});await E(p,()=>__t.show('at7'));await p.waitForSelector('[data-a7="senlik"] svg');
+  const p=await open({b,U,errs,age:6,noHide:true});await E(p,()=>__t.show('at7'));await p.waitForTimeout(300);await E(p,()=>BDS_AT7.showAll());await p.waitForSelector('[data-a7="senlik"] svg');
   // ---- Şenlik ----
   await p.click('[data-a7="senlik"]');await p.waitForSelector('[data-sq]');if(!(await E(p,()=>document.getElementById('a16Go').disabled)))fail('eşyasız şenlik başlatılabiliyor');
   const tk=await E(p,()=>BDS_AT16.state.task);if(!tk)fail('6 yaşta sayı görevi yok');

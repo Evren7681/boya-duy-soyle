@@ -46,7 +46,12 @@ for(const f of fs.readdirSync(path.join(ROOT,'content')).filter(f=>/^assets-S\d+
 for(const p of L)p.difs=SIRA.filter(d=>L.some(q=>q.g===p.g&&q.dif===d));
 const js1=`// ÜRETİLDİ: node tools/studio-boyama.mjs — elle değiştirme. Kaynak: content/coloring-S*.json (Studio ZIP'leri, tools/import-assets.mjs)\n`+
 `// ${L.length} boyama sayfası; çizimler studio-boyama-svg.js'te (gecikmeli). Uygulama: CPICS(), sbPick(), sbLoad() (app.js)\n`+
-`const STUDIO_PICS=${JSON.stringify(L.map(({g,...p})=>p))};\n`+`// sihirli fırça dokuları (texList, BDS_BRUSH_TEXTURES sarmalayıcısı: app.js)\nconst STUDIO_TEX=${JSON.stringify(TEX)};\n`;
+(()=>{// Sprint 17: yoğun yazım (açılış payı); açılışta aynı nesnelere çevrilir
+  const PL=L.map(({g,...p})=>p),D=['easy','medium','hard'],DS=[...new Set(PL.map(p=>JSON.stringify(p.difs||[])))],MAIN=[...new Set(PL.map(p=>p.main))],TIER=[...new Set(PL.map(p=>p.tier))],ST=[...new Set(PL.map(p=>p.studio))];
+  const known=new Set(['id','th','en','tr','main','tier','studio','dif','n','difs']);if(PL.some(p=>Object.keys(p).some(k=>!known.has(k))))return `const STUDIO_PICS=${JSON.stringify(PL)};\n`;
+  const rows=PL.map(p=>{const pre='st'+String(p.studio).replace(/^S/,'')+'_',suf='_'+p.dif;let id=p.id;if(id.startsWith(pre))id='~'+id.slice(pre.length);if(id.endsWith(suf))id=id.slice(0,-suf.length)+'$';
+    return [id,p.th,p.en,p.tr,ST.indexOf(p.studio),D.indexOf(p.dif),p.n,DS.indexOf(JSON.stringify(p.difs||[])),MAIN.indexOf(p.main),TIER.indexOf(p.tier)]});
+  return `const STUDIO_PICS=(function(R,D,DS,M,T,ST){return R.map(function(r){var s=ST[r[4]],d=D[r[5]];return {id:r[0].replace(/^~/,'st'+s.replace(/^S/,'')+'_').replace(/\\$$/,'_'+d),th:r[1],en:r[2],tr:r[3],main:M[r[8]],tier:T[r[9]],studio:s,dif:d,n:r[6],difs:DS[r[7]].slice()}})})(${JSON.stringify(rows)},${JSON.stringify(D)},${JSON.stringify(DS.map(x=>JSON.parse(x)))},${JSON.stringify(MAIN)},${JSON.stringify(TIER)},${JSON.stringify(ST)});\n`})()+`// sihirli fırça dokuları (texList, BDS_BRUSH_TEXTURES sarmalayıcısı: app.js)\nconst STUDIO_TEX=${JSON.stringify(TEX)};\n`;
 const js2=`// ÜRETİLDİ: node tools/studio-boyama.mjs — elle değiştirme. ${L.length} Studio boyama sayfasının çizimi (sbLoad() yükler)\nwindow.SB_SVG=${JSON.stringify(SVG)};\n`;
 const o1=path.join(ROOT,'studio-boyama.js'),o2=path.join(ROOT,'studio-boyama-svg.js');
 if(sorun.length){console.error('studio-boyama:\n - '+sorun.join('\n - '));process.exit(1)}

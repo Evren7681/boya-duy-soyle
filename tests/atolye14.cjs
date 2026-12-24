@@ -7,12 +7,12 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   const small=async(p,vp,what)=>{const m=await E(p,()=>{const L=[...document.querySelectorAll('#at7 button')].filter(b=>b.offsetParent&&!b.closest('.hdr')).map(b=>{const r=b.getBoundingClientRect();return Math.min(r.width,r.height)});return {min:Math.min(...L),over:document.documentElement.scrollWidth>innerWidth+1}});
     if(m.min<72)fail(vp.width+' '+what+': küçük düğme '+m.min);if(m.over)fail(vp.width+' '+what+': yatay taşma')};
   for(const vp of [{width:390,height:844},{width:820,height:1180},{width:1180,height:820}]){const p=await open({b,U,errs,age:4,vp,noHide:true});
-    await E(p,()=>__t.show('at7'));await p.waitForSelector('[data-a7="muze"] svg',{timeout:8000});await small(p,vp,'menü');
+    await E(p,()=>__t.show('at7'));await p.waitForTimeout(300);await E(p,()=>BDS_AT7.showAll());await p.waitForSelector('[data-a7="muze"] svg',{timeout:8000});await small(p,vp,'menü');
     for(const k of ['muze','posta','kitap']){await E(p,k=>BDS_AT7.open(k),k);await p.waitForTimeout(500);await small(p,vp,k)}
     // 3–4 yaş postanede 3 kapı, rakam yok
     await E(p,()=>BDS_AT7.open('posta'));await p.waitForSelector('[data-pd]');const h=await E(p,()=>({n:document.querySelectorAll('[data-pd]').length,dig:/\d/.test(document.getElementById('a14Hs').textContent)}));
     if(h.n!==3)fail(vp.width+': 3–4 yaşta kapı sayısı '+h.n);if(h.dig)fail(vp.width+': 3–4 yaşta kapıda rakam var');await p.close()}
-  const p=await open({b,U,errs,age:6,noHide:true});await E(p,()=>__t.show('at7'));await p.waitForSelector('[data-a7="muze"] svg');
+  const p=await open({b,U,errs,age:6,noHide:true});await E(p,()=>__t.show('at7'));await p.waitForTimeout(300);await E(p,()=>BDS_AT7.showAll());await p.waitForSelector('[data-a7="muze"] svg');
   if(!(await p.isVisible('text=Keşif ve hikâye')))fail('Keşif ve hikâye rafı yok');
   // ---- Müze ----
   await p.click('[data-a7="muze"]');await p.waitForSelector('#a14Dirt');

@@ -2840,7 +2840,7 @@ function renderBoboStrip(){const el=$('boboStrip');if(!el)return;const b=boSt(),
   el.innerHTML=`<div class="bs-h"><b>${esc((BOBO[k]||BOBO[BOBO.length-1]).sez)}</b><small>Her gün yeni bir bölüm · ${b.done.length}/${BOBO.length}</small></div><div class="bs-l">${BOBO.map((t,i)=>{const done=b.done.includes(t.id),open=done||(i===k&&ok);
     return `<button data-bo="${t.id}" class="${done?'done':open?'now':'lk'}" aria-label="${t.no}. bölüm ${esc(t.title)}${open?'':' (kilitli)'}">${open?`<span class="bs-i">${svgOf(tpic(t.cover))}</span>`:silHtml(t.cover)}<b>${t.no}</b>${done?'<em>✓</em>':open?'<em class="nw">Yeni</em>':''}</button>`}).join('')}</div>`;
   el.querySelectorAll('.bs-i').forEach(s=>paintWith(s,tFill(tpic(BOBO.find(t=>t.id===s.parentNode.dataset.bo).cover))));
-  {const c=el.querySelector('.now')||el.querySelector('.done:last-of-type'),l=el.querySelector('.bs-l');if(c&&l)hCenter(l,c)}}
+  {const c=el.querySelector('.now')||el.querySelector('.done:last-of-type'),l=el.querySelector('.bs-l');if(c&&l)requestAnimationFrame(()=>hCenter(l,c))}}// Sprint 17: ortalama ilk görüntüden sonra (zorunlu düzen ölçümü geçişi yavaşlatıyordu)
 $('boboStrip').addEventListener('click',e=>{const b=e.target.closest('[data-bo]');if(!b)return;if(b.classList.contains('lk')){SFX.no();toast(boboNext().ep&&boboNext().ep.id===b.dataset.bo?'Bu bölüm yarın açılacak!':'Önce önceki bölümleri izle!');return}SFX.tap();openTale(b.dataset.bo)});
 // bölüm sonu: yarına merak (tahmin sorusu + yarının gölge resmi)
 function boboEnd(t){const b=boSt(),first=!b.done.includes(t.id);if(first){b.done.push(t.id);b.last=dn()}day().lis++;questDo('art');dayDo('story');save();
@@ -4897,7 +4897,7 @@ function wordCand(en,alt){const out=[en];(alt||[]).forEach(a=>{if(!a)return;cons
 function wordRes(c){for(const w of c){if(!w)continue;const x=String(w).toLowerCase().replace(/_/g,' ').replace(/[!.?]/g,'').trim();if(!x)continue;
   const p=PICS.find(q=>q.en===x||q.id===x)||(x.endsWith('s')&&PICS.find(q=>q.en===x.slice(0,-1)))||XPICS.find(q=>q.en===x)||null;if(p)return p}return null}
 // Sprint 13 · Kelime Rafı: kelimenin çocukta nerede geçtiği (boyadı / oyunda / masalda / atölyede), ilk görülme zamanıyla; yalnız bu cihazda
-const WCTX_M=/^(tale|ptale|golge|zar|theater|story|mystory|kukla|masal|narr|kitap)/,WCTX_A=/^(muze|posta|foto|mektup|senlik|tamir|firin|vet|mevsim|gun|yarisma|geri|trafik|muhendis|doktor|duyu|saglik|tailor|garage|bakery|jobs|painter|terzi)/;
+const WCTX_M=/^(tale|ptale|golge|zar|theater|story|mystory|kukla|masal|narr|kitap)/,WCTX_A=/^(muze|posta|foto|mektup|senlik|tamir|bilmece|firin|vet|mevsim|gun|yarisma|geri|trafik|muhendis|doktor|duyu|saglik|tailor|garage|bakery|jobs|painter|terzi)/;
 function wctx(id,c){try{if(!P||!id||!c)return;P.wctx=P.wctx||{};const o=P.wctx[id]||(P.wctx[id]={});const t=Date.now();if(!o[c])o[c]=t;o.t=t}catch(e){}}
 function heard(en,tr,src,alt){try{if(!P||!(en||(alt&&alt.length)))return null;const now=Date.now(),p=wordRes(wordCand(en,alt));
   if(p){srsSeen(p.id);wctx(p.id,WCTX_M.test(src||'')?'masal':WCTX_A.test(src||'')?'atolye':'oyun');const d=day();if(!d.words.includes(p.id))d.words.push(p.id);P.heardT=P.heardT||{};P.heardT[p.id]=now;
