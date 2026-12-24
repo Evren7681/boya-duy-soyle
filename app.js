@@ -588,7 +588,7 @@ const PH_=PaintKit.hist();let eraseOn=false;
 function ptools(){return PaintKit.tools(age())}
 function setErase(on){eraseOn=!!on;if(eraseOn&&stampOn)setStamp(false);const b=$('pErase');if(b){b.classList.toggle('on',eraseOn);b.setAttribute('aria-pressed',eraseOn?'true':'false')}$('page').classList.toggle('erasing',eraseOn);if(eraseOn)$('pal').querySelectorAll('button').forEach(x=>x.classList.remove('sel'))}
 function pUndoState(){const b=$('pUndo');if(b)b.disabled=!PH_.size(pic.id)}
-function repaintPic(){if(window.BDS_MED&&BDS_MED.state&&$('page').querySelector('.md-page')){if(paintMode()==='tap'){$('page').innerHTML=svgOf(pic);paint($('page'),pic)}else setupFinger()}else if(paintMode()==='tap')paint($('page'),pic);else setupFinger();renderStamps();if(window.BDS_MED)BDS_MED.mount()}
+function repaintPic(){if(window.BDS_MED&&BDS_MED.state&&$('page').querySelector('.bm-page')){if(paintMode()==='tap'){$('page').innerHTML=svgOf(pic);paint($('page'),pic)}else setupFinger()}else if(paintMode()==='tap')paint($('page'),pic);else setupFinger();renderStamps();if(window.BDS_MED)BDS_MED.mount()}
 const pSnap=()=>{PH_.push(pic.id,{f:P.fills[pic.id]||{},s:(P.stamps&&P.stamps[pic.id])||[],t:(P.fillT&&P.fillT[pic.id])||{}});pUndoState()};
 // ---- Sihirli Damgalar (damga.js): seçili renkle basılır, resimle birlikte saklanır, Geri al / Baştan ile kalkar ----
 let stampOn=false,stampK='star',stpSel=-1,stpDrag=null;

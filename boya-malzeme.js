@@ -24,27 +24,29 @@
   // ---------- araç çubuğu ----------
   function bar(){const dock=$m('pDock');if(!dock||$m('mdBar'))return;
     const pal=$m('pal'),tools=$m('pTools');if(!pal||!tools)return;
-    tools.insertAdjacentHTML('afterbegin',`<button class="pt" id="pMed" aria-label="Fırça: boya malzemeleri" aria-expanded="false"><span class="md-cur" aria-hidden="true"></span><b>Fırça</b></button>`);
-    $m('pMed').onclick=()=>{SFX.tap();tray(!open)};
-    pal.insertAdjacentHTML('beforebegin',`<div class="md-tray" id="mdTray" hidden><div class="md-bar" id="mdBar" role="group" aria-label="Boya malzemeleri">${TOOLS.map(t=>`<button class="md-t" data-md="${t.k}" aria-label="${t.tr}" aria-pressed="false"><span class="md-ic">${t.ic}</span><span class="qtx">${t.tr}</span><i class="md-ok" aria-hidden="true" hidden>✓</i></button>`).join('')}</div>
-      <div class="md-les" id="mdLes" hidden><span class="md-umi" aria-hidden="true"></span><span class="md-lt"><b id="mdLt"></b><small id="mdLd"></small></span><button class="md-show" id="mdShow" aria-label="Umi göstersin">${qBtn('👀','Umi göstersin')}</button></div></div>`);
+        // Fırça düğmesi üst çubukta (ses düğmesinin yanında): palet ve araç sırası (3–4 yaş kuralları, dar ekran) olduğu gibi kalır
+    const put=()=>{if($m('pMed')||!allowed())return;const say=$m('sayWord');if(!say)return;say.insertAdjacentHTML('beforebegin',`<button class="round bm-pmed" id="pMed" aria-label="Fırça: boya malzemeleri" aria-expanded="${open}"><span class="bm-cur" aria-hidden="true"></span></button>`);
+      $m('pMed').onclick=e=>{e.stopPropagation();SFX.tap();tray(!open)};barState()};
+    PUT=put;put();
+    pal.insertAdjacentHTML('beforebegin',`<div class="bm-tray" id="mdTray" hidden><div class="bm-bar" id="mdBar" role="group" aria-label="Boya malzemeleri">${TOOLS.map(t=>`<button class="bm-t" data-md="${t.k}" aria-label="${t.tr}" aria-pressed="false"><span class="bm-ic">${t.ic}</span><span class="qtx">${t.tr}</span><i class="bm-ok" aria-hidden="true" hidden>✓</i></button>`).join('')}</div>
+      <div class="bm-les" id="mdLes" hidden><span class="bm-umi" aria-hidden="true"></span><span class="bm-lt"><b id="mdLt"></b><small id="mdLd"></small></span><button class="bm-show" id="mdShow" aria-label="Umi göstersin">${qBtn('👀','Umi göstersin')}</button></div></div>`);
     $m('mdBar').addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(!b)return;SFX.tap();pick(b.dataset.md,true)});
     $m('mdShow').onclick=()=>{SFX.tap();demo()};
     // geri al: önce malzeme katmanının son vuruşu
     const u=$m('pUndo'),orig=u.onclick;u.onclick=function(){if(M&&M.undo.length){restore(M.undo.pop());persist();SFX.flip();if(!M.undo.length)try{pUndoState()}catch(e){}return}return orig&&orig.apply(this,arguments)}}
-  let open=false;function tray(on){open=!!on;const t=$m('mdTray');if(t)t.hidden=!open;const b=$m('pMed');if(b){b.setAttribute('aria-expanded',open);b.classList.toggle('on',open)}}
-  function barState(){const m=MED();{const c=document.querySelector('#pMed .md-cur'),T=TOOLS.find(x=>x.k===m.tool)||TOOLS[0];if(c)c.innerHTML=T.ic}document.querySelectorAll('#mdBar [data-md]').forEach(b=>{const on=b.dataset.md===m.tool;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);const ok=b.querySelector('.md-ok');if(ok)ok.hidden=!m.learned[b.dataset.md]});
-    const t=TOOLS.find(x=>x.k===m.tool),L=$m('mdLes');if(!L)return;L.hidden=!t||!t.les;if(t&&t.les){$m('mdLt').textContent=t.tr;{const d=t.les[1].replace(/^[^:!]*[:!]\s*/,'');$m('mdLd').textContent=d.charAt(0).toLocaleUpperCase('tr')+d.slice(1)}const u=L.querySelector('.md-umi');if(u&&!u.firstChild)try{u.innerHTML=boboHtml('idle_wave')}catch(e){}}}
+  let open=false,PUT=null;function tray(on){open=!!on;const t=$m('mdTray');if(t)t.hidden=!open;const b=$m('pMed');if(b){b.setAttribute('aria-expanded',open);b.classList.toggle('on',open)}}
+  function barState(){const m=MED();{const c=document.querySelector('#pMed .bm-cur'),T=TOOLS.find(x=>x.k===m.tool)||TOOLS[0];if(c)c.innerHTML=T.ic}document.querySelectorAll('#mdBar [data-md]').forEach(b=>{const on=b.dataset.md===m.tool;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);const ok=b.querySelector('.bm-ok');if(ok)ok.hidden=!m.learned[b.dataset.md]});
+    const t=TOOLS.find(x=>x.k===m.tool),L=$m('mdLes');if(!L)return;L.hidden=!t||!t.les;if(t&&t.les){$m('mdLt').textContent=t.tr;{const d=t.les[1].replace(/^[^:!]*[:!]\s*/,'');$m('mdLd').textContent=d.charAt(0).toLocaleUpperCase('tr')+d.slice(1)}const u=L.querySelector('.bm-umi');if(u&&!u.firstChild)try{u.innerHTML=boboHtml('idle_wave')}catch(e){}}}
   function pick(k,speak){const m=MED();m.tool=k;save();barState();mount();const t=TOOLS.find(x=>x.k===k);if(speak&&t&&t.les)guide(t.les[0],t.les[1])}
   // ---------- katman yerleşimi ----------
   const allowed=()=>{try{return !!ptools().texture}catch(e){return true}};
-  function mount(){if(typeof scr==='undefined'||scr!=='color'||!pic)return;bar();const b=$m('pMed');if(b)b.hidden=!allowed();if(!allowed()){tray(false);if(MED().tool!=='fill'){MED().tool='fill'}}barState();const host=$m('page');if(!host)return;M=null;host.querySelectorAll('.md-ov').forEach(x=>x.remove());
+  function mount(){if(typeof scr==='undefined'||scr!=='color'||!pic)return;bar();{const b=$m('pMed');if(b&&!allowed())b.remove();else if(!b&&allowed()&&PUT)PUT()}if(!allowed()){tray(false);if(MED().tool!=='fill'){MED().tool='fill'}}barState();const host=$m('page');if(!host)return;M=null;host.querySelectorAll('.bm-ov').forEach(x=>x.remove());
     const m=MED();if(m.tool==='fill'){overlay(host);return}build(host)}
   // kova kipinde: kayıtlı malzeme katmanı resmin üstünde (dokunmayı geçirir)
   function overlay(host){if(!MED().has[pic.id])return;const p=pic;layer(p.id).then(u=>{if(!u||pic!==p||MED().tool!=='fill')return;const box=host.querySelector('.fpage')||host.querySelector('svg');if(!box)return;
-      const im=document.createElement('img');im.className='md-ov';im.alt='';im.src=u;im.style.cssText=`left:${box.offsetLeft}px;top:${box.offsetTop}px;width:${box.offsetWidth}px;height:${box.offsetHeight}px`;host.appendChild(im)})}
+      const im=document.createElement('img');im.className='bm-ov';im.alt='';im.src=u;im.style.cssText=`left:${box.offsetLeft}px;top:${box.offsetTop}px;width:${box.offsetWidth}px;height:${box.offsetHeight}px`;host.appendChild(im)})}
   function build(host){const p=pic,W=Math.max(160,Math.min(host.clientWidth-16||320,(host.clientHeight||9999)-12)),dpr=Math.min(2,devicePixelRatio||1),Pp=Math.round(W*dpr),s=Pp/300;
-    host.innerHTML=`<div class="fpage md-page" style="width:${W}px;margin:0 auto"><svg class="fbot" viewBox="0 0 300 300"><g stroke="none">${p.svg}</g></svg><canvas class="md-cv" aria-label="${esc(p.tr)} boyama sayfası" role="img"></canvas><svg class="ftop" viewBox="0 0 300 300"><g fill="none" stroke="#1d2a6b" stroke-width="6" stroke-linejoin="round">${p.svg}</g></svg></div>`;
+    host.innerHTML=`<div class="fpage bm-page" style="width:${W}px;margin:0 auto"><svg class="fbot" viewBox="0 0 300 300"><g stroke="none">${p.svg}</g></svg><canvas class="bm-cv" aria-label="${esc(p.tr)} boyama sayfası" role="img"></canvas><svg class="ftop" viewBox="0 0 300 300"><g fill="none" stroke="#1d2a6b" stroke-width="6" stroke-linejoin="round">${p.svg}</g></svg></div>`;
     const bot=host.querySelector('.fbot'),top=host.querySelector('.ftop'),c=host.querySelector('canvas');c.width=c.height=Pp;
     paintWith(bot,P.fills[p.id]);try{texPaint(bot,p)}catch(e){}top.querySelectorAll('.r').forEach(r=>r.setAttribute('fill','none'));
     const regs=regionPaths(bot),ctx=c.getContext('2d',{willReadFrequently:true}),tmp=document.createElement('canvas');tmp.width=tmp.height=Pp;
