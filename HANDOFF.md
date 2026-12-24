@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-24.99` (Sprint 12: erişilebilirlik 152→0, atölye kelime tekrarı, Kasaba pasaportu, ebeveyn haftalık önerisi); 2026-12-24'te yayınlandı, 78 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-24.100` (Sprint 13 + Umi'nin Boya Dersi) — kullanıcı onayı bekleniyor |
+| **Canlıda** | `2026-12-24.100` (Sprint 13 + Umi'nin Boya Dersi); 2026-12-24'te yayınlandı, 80 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
 | **`main` üzerinde** | `.100` (136 test; tam takım 134/134, s9-toparla ve gecis düzeltildi) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
@@ -22,7 +22,7 @@
    - **Okumadan gezinme:** 3 yaşta dokunarak ulaşılan 30 eski ekran `tests/erisim.cjs`'te; Karıştır ve Tekrar dinle simgeli.
    - **Koyu tema:** 46 ekran görüntüsüyle gözden geçirildi; Adım Adım Çiz kartları düzeltildi.
    - **Test düzeni:** `tools/test-paralel.mjs` süre ölçen testleri (gecis, firca, acilis) yükte düşerse bir kez tek başına dener, özette yazar; eşikler aynı.
-   - **Bekleyen:** A (kelime albümü) ve B (aylık mektup) için kullanıcı tasarım seçecek (canvas: Kelime albümü ve aylık mektup: seçenekler).
+   - **Sıradaki (.101):** kullanıcı seçti: A2 Kelime Rafı + B2 aylık mektup (telefonda üç kart). Tasarım: canvas "Kelime albümü ve aylık mektup: seçenekler".
    - Testler `tests/boya-malzeme.cjs`, `tests/s13-sozluk.cjs`.
 1. **`.99` Sprint 12: Kalite denetimi ve öğrenmeyi bağlama**
    - **Erişilebilirlik taraması** `tests/erisim.cjs` (axe-core, `devDependencies`, yerel dosya): bütün çocuk ekranları + 9 atölye odası + 12 Keşif sekmesi + Kukla sahnesi,
