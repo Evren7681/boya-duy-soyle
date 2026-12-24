@@ -29,7 +29,7 @@
       <div class="vr-prev" id="vrPrev" hidden></div>
       <h4 class="vr-h">İçerik paketleri</h4><p class="small" style="margin:0 0 6px">Kapattığınız bölüm çocuğun ekranından tamamen kalkar; yaptığı eserler silinmez.</p>
       <div class="vr-pak">${PAK.map(([k,t,d])=>`<label class="vr-pk"><input type="checkbox" data-vrpak="${k}" ${o.includes(k)?'':'checked'}><span><b>${t}</b><small>${d}</small></span></label>`).join('')}</div>
-      <h4 class="vr-h">Çevrimdışı ve hız</h4><div class="vr-off" id="vrOff"><p class="small" style="margin:0">Denetleniyor…</p></div>
+      <h4 class="vr-h">Çevrimdışı ve hız</h4><div class="vr-off" id="vrSag"><p class="small" style="margin:0">Cihaz bilgisi hesaplanıyor…</p></div><div class="vr-off" id="vrOff"><p class="small" style="margin:0">Denetleniyor…</p></div>
       <label class="vr-pk"><input type="checkbox" id="vrHafif" ${S.get('hafif',0)===1||localStorage.getItem('bds_hafif')==='1'?'checked':''}><span><b>Hafif mod</b><small>Eski telefonlar için: süs animasyonları ve gölgeler kapanır, oyunlar aynen kalır.${localStorage.getItem('bds_yavas')==='1'&&localStorage.getItem('bds_hafif')!=='1'?' <b>Bu telefon yavaş görünüyor; açmanızı öneririz.</b>':''}</small></span></label>
       <p class="small" style="margin:10px 0 0">Teknik hata kaydı: <b>${e.length}</b> kayıt (en çok 50, sürüm ve ekran adıyla; Hakkında bölümünden kopyalanabilir).</p>`}
   // ---------- dışa aktarma ----------
@@ -89,7 +89,17 @@ ${H.length?`<section><h2>Günlük</h2><ul>${H.map(h=>`<li>${E(h.d||'')} · ${E(h
     let i=0;for(const u of miss){try{const r=await fetch(u,{cache:'reload'});if(r.ok)await c.put(u,r)}catch(e){}i++;if(el&&i%5===0)el.innerHTML=`<p class="small" style="margin:0">İndiriliyor… ${st.ok+i} / ${st.n}</p>`}
     toast('İndirme bitti');offRender()}
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#vrOffGo'))offDownload()});
+  // öneri B: cihaz sağlık kartı (kaplanan yer, boş yer, son açılış süreleri; yalnız telefonda hesaplanır)
+  const MB=n=>n>=1048576?(n/1048576).toFixed(n>=104857600?0:1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+  async function sagRender(){const el=document.getElementById('vrSag');if(!el)return;let u=null,q=null;try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();u=e.usage;q=e.quota}}catch(x){}
+    let ls=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);ls+=(k.length+(localStorage.getItem(k)||'').length)*2}}catch(x){}
+    let A=[];try{A=JSON.parse(localStorage.getItem('bds_acilis')||'[]')}catch(x){}const ort=A.length?A.reduce((a,b)=>a+b,0)/A.length:0;
+    const free=u!=null&&q!=null?q-u:null,low=free!=null&&free<50*1048576;if(!document.getElementById('vrSag'))return;
+    el.innerHTML=`<p class="small" style="margin:0 0 4px"><b>Cihaz sağlığı</b> (yalnız bu telefonda hesaplanır, hiçbir yere gönderilmez)</p>
+      <ul class="vr-sag"><li>Uygulamanın kapladığı yer: <b>${u!=null?MB(u):'bilinmiyor'}</b> (kayıtlar ${MB(ls)})</li>${free!=null?`<li>Kullanılabilir boş yer: <b>${MB(free)}</b></li>`:''}
+      ${A.length?`<li>Son açılışlar: ortalama <b>${(ort/1000).toFixed(1)} sn</b> (${A.length} açılış)</li>`:''}</ul>${low?'<p class="vr-bad" style="margin:6px 0 0">⚠️ Telefonda yer azalıyor. Eserler kaybolmasın diye yukarıdan bir yedek alın.</p>':''}`}
+  SHOW_HOOKS.push(id=>{if(id==='settings')setTimeout(sagRender,60)});
   document.addEventListener('change',e=>{if(e.target&&e.target.id==='vrHafif'){if(window.BDS_GEC&&BDS_GEC.hafif)BDS_GEC.hafif(e.target.checked);render()}});
   SHOW_HOOKS.push(id=>{if(id==='settings')setTimeout(offRender,50)});
-  window.BDS_VERI={check,summary,render,applyPak,exportProf,memoryBox,pickFile,offState,offDownload};
+  window.BDS_VERI={check,summary,render,applyPak,exportProf,memoryBox,pickFile,offState,offDownload,sagRender};
 })();

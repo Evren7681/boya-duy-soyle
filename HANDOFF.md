@@ -7,12 +7,23 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-23.97` (Sprint 10: hızlı açılış); 2026-12-24'te yayınlandı, 77 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.97` (131 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-24.98` (Sprint 11) — kullanıcı onayı bekleniyor |
+| **`main` üzerinde** | `.98` (132 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.98` Sprint 11: Açılışı küçült (ilk stil dosyası)**
+   - **İlk stil** (`tools/css-ilk.mjs`, `npm run css-ilk`, ~3 dk): tarayıcı kapsam ölçümüyle (5 ekran × açık/koyu × 3 yaş + akşam, büyük yazı, az hareket, kardeş; her ekranda ayrı ölçüm)
+     giriş / sihirbaz / ana ekran / Kim oynuyor? kuralları → `styles-ilk.css` (1069 kural, 91 KB). Açılışta yalnız o; tam `styles.css` ilk ekrandan sonra **en sona** (`gec.js` `fullCss`, kural sırası korunur).
+     Kaynak tek: `styles.css` değişince `npm run css-ilk`; `tests/acilis.cjs` güncelliği denetler. Ana ekran ve giriş yalnız ilk stille piksel piksel aynı (4 durumda %0 fark).
+   - **Önce → sonra:** 1984 KB / 586 KB gzip → **1735 KB / 538 KB gzip** (46 dosya). Test sınırı 1800 / 560 KB.
+   - **Açılış ölçümü** artık ilk çocuk ekranının göründüğü karede sayfanın içinden alınır (reload 'load' olayını beklediği için arka plan yüklemeleri sayılıyordu).
+   - **Bekçi:** `tests/acilis.cjs` `ACILIS_BETIK` — index.html'e yeni betik eklenirse test düşer (yeni modül `gec.js` listesine).
+   - **Anında açılış resmi** (öneri A): Studio S4 açılış çizimi `index.html`'e gömülü `#bootSplash`; ilk ekran çizilince `gec.js` kaldırır.
+   - **Cihaz sağlık kartı** (öneri B, Verilerim): kaplanan yer, boş yer, son 5 açılışın ortalaması (`bds_acilis`), yer azsa yedek uyarısı. Yalnız telefonda.
+   - **Yapılmayanlar:** `app.js` bölümleri iç içe (Terzi/Garaj aralığında `heard`, teraryum, ressam da var; Garaj açılışta oyun listesine kaydoluyor); resim verileri (`data*.js`) elle yazılmış kaynak biçimini değiştirmeyi gerektiriyor.
+   - Test `tests/s11-ilk.cjs`.
 1. **`.97` Sprint 10: Hızlı açılış**
    - **Ölçüm düzeltildi** (`tests/acilis.cjs`): eskisi yanıt gövdelerini beklemeden topluyordu (57–1127 KB oynuyordu). Artık ilk ekran göründüğü andaki JS/CSS listesi alınır,
      boyutlar `dist/` (küçültülmüş) ve gzip ile hesaplanır. `ACILIS_LISTE=1` ile dosya dosya döküm.

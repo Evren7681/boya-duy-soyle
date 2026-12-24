@@ -3965,3 +3965,4 @@ html.quiet .st-story h3 small,html.quiet .ss-c small{display:none}
 html.hafif *,html.hafif *::before,html.hafif *::after{animation-duration:0s!important;animation-iteration-count:1!important;transition:none!important}
 html.hafif .scr .card,html.hafif .scr button,html.hafif .ks-card,html.hafif .hub-ks{box-shadow:none!important}
 .vr-off{margin:0 0 8px;padding:8px 10px;border-radius:12px;background:var(--soft)}
+.vr-sag{margin:0;padding-left:18px}.vr-sag li{margin:2px 0}
