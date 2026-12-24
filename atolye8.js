@@ -22,11 +22,11 @@
       <div class="a7-item a8-tr" id="a8Item"></div></div><div class="a8-bins" id="a8Bins"></div><div class="a7-row">${back}</div>`;gNext()}
   function gNext(){const it=S.left[S.done];if(!it)return gEnd();S.tries=0;$a('a8Item').innerHTML=art(it[0]);
     const bins=young()?sh([BINS.find(b=>b[0]===it[1])].concat(sh(BINS.filter(b=>b[0]!==it[1])).slice(0,1))):BINS;
-    $a('a8Bins').innerHTML=bins.map(b=>`<button class="a8-bin" data-gb="${b[0]}" style="--b:${b[1]}" aria-label="${b[2]} kutusu"><span class="a8-lid" aria-hidden="true">♻️</span><b>${cap(b[2])}</b><small lang="en">${b[3]}</small></button>`).join('');
+    $a('a8Bins').innerHTML=bins.map(b=>`<button class="a8-bin${b[0]==='plastic'?' a8-dark':''}" data-gb="${b[0]}" style="--b:${b[1]}" aria-label="${b[2]} kutusu"><span class="a8-lid" aria-hidden="true">♻️</span><b>${cap(b[2])}</b><small lang="en">${b[3]}</small></button>`).join('');
     guide(`Where does the ${it[2]} go?`,`${cap(it[3])} hangi kutuya gider?`)}
   function gPick(k){if(!S||S.k!=='geri')return;const it=S.left[S.done],b=document.querySelector(`[data-gb="${k}"]`);
     if(k===it[1]){SFX.ok();S.done++;$a('a8Park').style.setProperty('--c',S.done/TRASH.length);b.classList.add('a8-gulp');const bn=BINS.find(x=>x[0]===k);
-      guide(`Yes! ${cap(bn[3])} bin!`,`Evet! ${cap(it[3])} ${bn[2]} kutusuna!`);try{H.hw(it[2],it[3],'geri');H.hw('recycle','geri dönüştür','geri')}catch(e){}setTimeout(gNext,1100)}
+      guide(`Yes! ${cap(bn[3])} bin!`,`Evet! ${cap(it[3])} ${bn[2]} kutusuna!`);try{H.hw(it[2],it[3],'geri',it[0]);H.hw('recycle','geri dönüştür','geri')}catch(e){}setTimeout(gNext,1100)}
     else{SFX.tap();S.tries++;b.classList.add('dim');const bn=BINS.find(x=>x[0]===it[1]);guide(`Hmm, try another bin!`,S.tries>1?`${cap(it[3])} ${bn[2]} kutusuna gider.`:'Hımm, başka bir kutu deneyelim!');
       if(S.tries>1){const r=document.querySelector(`[data-gb="${it[1]}"]`);if(r)r.classList.add('a7-glow')}}}
   function gEnd(){SFX.win();guide('The park is clean! Thank you, eco hero!','Park tertemiz oldu! Teşekkürler doğa kahramanı!');try{celebrate(()=>{})}catch(e){}
@@ -54,7 +54,7 @@
     guide('Build something amazing!','Bir şey inşa edelim! Bir bloğa dokun.');bBind()}
   function bAdd(k){if(S.items.length>=12){guide('Wow, a big build!','Kocaman bir yapı oldu!');return}const b=BLK.find(x=>x[0]===k),i=S.items.length;S.items.push({k,x:30+(i%4)*14,y:40+Math.floor(i/4)*16});SFX.pop();
     $a('a8Build').insertAdjacentHTML('beforeend',`<button class="a8-pc${/gear|windmill/.test(k)?' spin':''}" data-pi="${i}" style="left:${S.items[i].x}%;top:${S.items[i].y}%" aria-label="${b[2]}">${art(k)}</button>`);
-    guide(cap(b[1])+'!',cap(b[2])+'!');try{H.hw(b[1],b[2],'muhendis')}catch(e){}}
+    guide(cap(b[1])+'!',cap(b[2])+'!');try{H.hw(b[1],b[2],'muhendis',b[0])}catch(e){}}
   function bBind(){const st=$a('a8Build');let d=null;
     st.addEventListener('pointerdown',e=>{const b=e.target.closest('.a8-pc');if(!b)return;e.preventDefault();d={i:+b.dataset.pi,b,m:false,sx:e.clientX,sy:e.clientY};try{b.setPointerCapture(e.pointerId)}catch(_){}});
     st.addEventListener('pointermove',e=>{if(!d)return;if(Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>6)d.m=true;if(!d.m)return;const r=st.getBoundingClientRect(),it=S.items[d.i];
@@ -77,7 +77,7 @@
       <div class="a7-bub"><b lang="en">Teddy feels sick.</b><small>Oyuncak ayı hasta. Ona bakalım!</small></div></div>
       <div class="a7-tools">${DT.map(t=>`<button class="a7-tool" data-dk="${t[0]}" aria-label="${t[4]}">${art(t[0])}<b>${cap(t[4])}</b></button>`).join('')}</div>`;
     guide('Teddy feels sick. Can you help, doctor?','Oyuncak ayı hasta. Ona yardım eder misin doktor?')}
-  function dTool(k){if(!S||S.k!=='doc'||S.done[k])return;const t=DT.find(x=>x[0]===k);S.done[k]=1;SFX.pop();guide(t[1],t[2]);try{H.hw(t[3],t[4],'doktor')}catch(e){}
+  function dTool(k){if(!S||S.k!=='doc'||S.done[k])return;const t=DT.find(x=>x[0]===k);S.done[k]=1;SFX.pop();guide(t[1],t[2]);try{H.hw(t[3],t[4],'doktor',t[0])}catch(e){}
     document.querySelector(`[data-dk="${k}"]`).classList.add('done');const p=$a('a8Pat');p.classList.remove('a7-wig');void p.offsetWidth;p.classList.add('a7-wig');p.style.setProperty('--h',Object.keys(S.done).length/4);
     if(Object.keys(S.done).length===4)setTimeout(()=>{p.classList.remove('sad');p.querySelector('.a7-mood').textContent='😊';SFX.win();guide('Teddy feels better now!','Oyuncak ayı iyileşti! Teşekkürler doktor!');
       const first=H.badge('doktor');try{celebrate(()=>{})}catch(e){}setTimeout(()=>H.done(first?'m_doctor':'','Minik doktor','Mini doctor','doktor',()=>doktor()),900)},700)}
@@ -89,7 +89,7 @@
       <div class="a7-grid a7-seas">${opts.map(o=>`<button class="a7-pick" data-sn="${o[0]}" aria-label="${o[4]}">${art(o[0])}<b>${cap(o[4])}</b><small lang="en">${o[3]}</small></button>`).join('')}</div>`;
     guide(`What do we use to ${a[1]}?`,`Ne ile ${a[2].replace(/mak$|mek$/,'rız')}?`)}
   function sPick(k){if(!S||S.k!=='sense')return;const a=S.order[S.q],b=document.querySelector(`[data-sn="${k}"]`);
-    if(k===a[0]){SFX.ok();guide(`Yes! We ${a[1]} with our ${a[3]}!`,`Evet! ${cap(a[4])} ile ${a[2].replace(/mak$|mek$/,'rız')}!`);try{H.hw(a[3],a[4],'duyu');H.hw(a[1],a[2],'duyu')}catch(e){}S.q++;
+    if(k===a[0]){SFX.ok();guide(`Yes! We ${a[1]} with our ${a[3]}!`,`Evet! ${cap(a[4])} ile ${a[2].replace(/mak$|mek$/,'rız')}!`);try{H.hw(a[3],a[4],'duyu',a[0]);H.hw(a[1],a[2],'duyu',a[0])}catch(e){}S.q++;
       if(S.q>=SEN.length){const first=H.badge('duyu');setTimeout(()=>H.done(first?'m_doctor':'','Beş duyu kâşifi','Five senses explorer','doktor',()=>{doktor();setTimeout(dSense,30)}),1000)}else setTimeout(sQ,1300)}
     else{SFX.tap();b.classList.add('dim');S.tries++;guide('Try again!','Bir daha düşünelim!');if(S.tries>1){const r=document.querySelector(`[data-sn="${a[0]}"]`);if(r)r.classList.add('a7-glow')}}}
   // ---------- 5) Sağlıklı Gün ----------
@@ -99,7 +99,7 @@
       <div class="a7-grid a8-hab">${HAB.map(h=>`<button class="a7-pick${t.includes(h[0])?' happy':''}" data-hb="${h[0]}" aria-pressed="${t.includes(h[0])}" aria-label="${h[2]}">${art(h[0])}<b>${cap(h[2])}</b><small lang="en">${h[1]}</small></button>`).join('')}</div>
       <div class="a7-row"><button class="a7-b" id="a8Brush">${qBtn('🪥','Fırçalama şarkısı')}</button>${back}</div>`;
     guide('What healthy things did you do today?','Bugün sağlıklı neler yaptın?')}
-  function hTog(k){const s=st(),d=dk(),t=s.rut[d]=s.rut[d]||[];const i=t.indexOf(k),h=HAB.find(x=>x[0]===k);if(i>=0)t.splice(i,1);else{t.push(k);try{H.hw(h[1],h[2],'saglik')}catch(e){}}
+  function hTog(k){const s=st(),d=dk(),t=s.rut[d]=s.rut[d]||[];const i=t.indexOf(k),h=HAB.find(x=>x[0]===k);if(i>=0)t.splice(i,1);else{t.push(k);try{H.hw(h[1],h[2],'saglik',h[0])}catch(e){}}
     const ks=Object.keys(s.rut).sort();while(ks.length>14)delete s.rut[ks.shift()];save();const b=document.querySelector(`[data-hb="${k}"]`);b.classList.toggle('happy',i<0);b.setAttribute('aria-pressed',String(i<0));
     if(i<0){SFX.ok();guide(cap(h[1])+'! Well done!',`${cap(h[2])}! Aferin!`)}else SFX.tap();
     if(t.length===HAB.length&&i<0){const first=H.badge('saglik');setTimeout(()=>H.done(first?'m_healthy':'','Sağlıklı yıldız','Healthy star','saglik',()=>saglik()),900)}}

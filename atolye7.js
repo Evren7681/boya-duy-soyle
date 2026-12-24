@@ -17,7 +17,13 @@
   if(typeof KIDS!=='undefined'&&!KIDS.includes('at7'))KIDS.push('at7');
   const st=()=>{P.at7=P.at7||{b:{},n:{}};return P.at7};
   // Sprint 9: atölyelerde duyulan kelimeler ebeveyn kartı için ayrıca tutulur (en çok 80, en yeni önce)
-  function hw(en,tr,src){try{heard(en,tr,src)}catch(e){}try{const s=st();s.w=s.w||{};const k=String(en||'').toLowerCase();if(!k)return;s.w[k]={tr:tr||'',t:Date.now(),src:src||''};const ks=Object.keys(s.w);if(ks.length>80)ks.sort((a,b)=>s.w[a].t-s.w[b].t).slice(0,ks.length-80).forEach(x=>delete s.w[x])}catch(e){}}
+  // Sprint 12: a = atölye çiziminin kimliği; çizimi olan kelime aralıklı tekrara girer (r: sıradaki tekrar zamanı, lv: basamak)
+  const REV=[20*36e5,3*864e5,7*864e5,14*864e5,30*864e5];
+  function hw(en,tr,src,a){try{heard(en,tr,src)}catch(e){}try{const s=st();s.w=s.w||{};const k=String(en||'').toLowerCase();if(!k)return;const o=s.w[k]||{},now=Date.now();
+    s.w[k]={tr:tr||o.tr||'',t:now,src:src||o.src||'',a:a||o.a||'',lv:o.lv||0,r:o.r||now+REV[0]};const ks=Object.keys(s.w);if(ks.length>80)ks.sort((a,b)=>s.w[a].t-s.w[b].t).slice(0,ks.length-80).forEach(x=>delete s.w[x])}catch(e){}}
+  // tekrar zamanı gelmiş, çizimi olan atölye kelimeleri (en eski önce)
+  function revDue(now){const w=st().w||{};now=now||Date.now();return Object.keys(w).filter(k=>w[k].a&&w[k].r<=now&&G(w[k].a)).sort((x,y)=>w[x].r-w[y].r).map(k=>({id:'w:'+k,en:k,tr:w[k].tr,a:w[k].a,src:w[k].src}))}
+  function revDone(k,ok){const o=(st().w||{})[k];if(!o)return;o.lv=ok?Math.min(REV.length-1,(o.lv||0)+1):Math.max(0,(o.lv||0)-1);o.r=Date.now()+REV[o.lv];save()}
   function badge(k,en,tr){const s=st();s.n[k]=(s.n[k]||0)+1;const first=!s.b[k];s.b[k]=1;save();return first}
   const pic=id=>{const p=byId(id);return p?svgOf(p):''};
   const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
@@ -43,7 +49,7 @@
       <div class="a7-act" id="a7Act"><button class="a7-big" data-fb="0" aria-label="Hamuru aç">${art('pin')}</button></div>
       <div class="a7-tray" id="a7Tray" hidden></div>
       <div class="a7-row"><button class="a7-b" data-a7fam="1">${qBtn('👨‍👩‍👧','Siparişi sen ver')}</button><button class="a7-b" data-a7="menu">${qBtn('🏘️','Atölyeler')}</button></div>`;
-    guide(S.say,`Umi sipariş veriyor: ${NUMTR[n-1]} ${f[2]}, lütfen! Önce hamuru açalım.`);try{hw(f[1],f[2],'firin')}catch(e){}}
+    guide(S.say,`Umi sipariş veriyor: ${NUMTR[n-1]} ${f[2]}, lütfen! Önce hamuru açalım.`);try{hw(f[1],f[2],'firin',f[0])}catch(e){}}
   const FSTEP=[['First, roll the dough!','Önce hamuru açtık!','whisk','Çırp'],['Then, whisk!','Sonra çırptık!','oven','Fırına ver'],['Last, bake it!','En son fırında pişti!']];
   function fStep(i){if(!S||S.k!=='firin'||i!==S.step)return;SFX.pop();const L=FSTEP[i];guide(L[0],L[1]);S.step++;
     document.querySelectorAll('#a7Steps li').forEach(li=>li.classList.toggle('on',+li.dataset.s===S.step));document.querySelector(`#a7Steps li[data-s="${i}"]`).classList.add('done');
@@ -70,8 +76,8 @@
   function vetPet(id){const p=PETS.find(x=>x[0]===id);S={k:'vetp',p,done:{}};
     body().innerHTML=`<div class="a7-stage">${bg('s_vet')}<div class="a7-pet sad" id="a7Pet">${art(p[0])}<i class="a7-mood" aria-hidden="true">😢</i></div><div class="a7-bub"><b lang="en">The ${p[1]} is sad.</b><small>${cap(p[2])} üzgün. Ona bakalım!</small></div></div>
       <div class="a7-tools">${TOOLS.map(t=>`<button class="a7-tool" data-vt="${t[0]}" aria-label="${t[4]}">${art(t[0])}<b>${t[4]}</b></button>`).join('')}</div>`;
-    SFX.tap();guide(`The ${p[1]} is sad. Let us help!`,`${cap(p[2])} üzgün. Ona yardım edelim!`);try{hw(p[1],p[2],'vet')}catch(e){}}
-  function vetTool(k){if(!S||S.k!=='vetp'||S.done[k])return;const t=TOOLS.find(x=>x[0]===k);S.done[k]=1;SFX.pop();guide(t[1],t[2]);try{hw(t[3],t[4],'vet')}catch(e){}
+    SFX.tap();guide(`The ${p[1]} is sad. Let us help!`,`${cap(p[2])} üzgün. Ona yardım edelim!`);try{hw(p[1],p[2],'vet',p[0])}catch(e){}}
+  function vetTool(k){if(!S||S.k!=='vetp'||S.done[k])return;const t=TOOLS.find(x=>x[0]===k);S.done[k]=1;SFX.pop();guide(t[1],t[2]);try{hw(t[3],t[4],'vet',t[0])}catch(e){}
     const b=document.querySelector(`[data-vt="${k}"]`);if(b)b.classList.add('done');const pet=$a('a7Pet');pet.classList.remove('a7-wig');void pet.offsetWidth;pet.classList.add('a7-wig');
     const n=Object.keys(S.done).length;pet.style.setProperty('--h',n/4);
     if(n===4)setTimeout(()=>{pet.classList.remove('sad');pet.querySelector('.a7-mood').textContent='😊';SFX.win();guide(`The ${S.p[1]} is happy now!`,`${cap(S.p[2])} artık mutlu! Teşekkürler veteriner!`);
@@ -88,7 +94,7 @@
       <div class="a7-grid a7-seas">${opts.map(o=>`<button class="a7-pick" data-ms="${o[0]}" aria-label="${o[2]}">${art(o[0])}<b>${cap(o[2])}</b><small lang="en">${o[1]}</small></button>`).join('')}</div>`;
     guide(`When do we see the ${p.en||item}?`,`${cap(p.tr||item)} hangi mevsimde olur?`)}
   function mPick(k){if(!S||S.k!=='mevsim')return;const s=SEAS.find(x=>x[0]===S.ans),p=byId(S.item);
-    if(k===S.ans){SFX.ok();guide(`Yes! ${cap(s[1])}!`,`Evet! ${cap(s[2])}! ${cap(p.tr||'')} ${s[2]}da olur.`);try{hw(s[1],s[2],'mevsim')}catch(e){}S.round++;
+    if(k===S.ans){SFX.ok();guide(`Yes! ${cap(s[1])}!`,`Evet! ${cap(s[2])}! ${cap(p.tr||'')} ${s[2]}da olur.`);try{hw(s[1],s[2],'mevsim',s[0])}catch(e){}S.round++;
       if(S.round>=4){const first=badge('mevsim');setTimeout(()=>done(first?'b_season':'','Mevsim bilgini','Season sage','mevsim',()=>mevsim()),900)}else setTimeout(mRound,1300)}
     else{SFX.tap();S.tries++;const b=document.querySelector(`[data-ms="${k}"]`);if(b)b.classList.add('dim');guide('Hmm, try again!',`Hımm, bir daha düşünelim. ${S.tries>1?cap(s[2])+' olabilir mi?':''}`);if(S.tries>1){const r=document.querySelector(`[data-ms="${S.ans}"]`);if(r)r.classList.add('a7-glow')}}}
   const DAY=[['morning','morning','sabah'],['noon','noon','öğle'],['afternoon','afternoon','ikindi'],['bedtime','bedtime','uyku vakti']];
@@ -98,29 +104,46 @@
     guide('What comes first in the day?','Gün nasıl başlar? Sırayla dokun!')}
   function gPick(k){if(!S||S.k!=='gun')return;const want=DAY[S.i];const b=document.querySelector(`[data-gd="${k}"]`);
     if(k===want[0]){SFX.ok();const li=document.querySelector(`#a7Line [data-gi="${S.i}"]`);li.innerHTML=art(k)+`<b>${cap(want[2])}</b>`;li.classList.add('done');b.disabled=true;b.classList.add('used');
-      guide(cap(want[1])+'!',cap(want[2])+'!');try{hw(want[1],want[2],'gun')}catch(e){}S.i++;
+      guide(cap(want[1])+'!',cap(want[2])+'!');try{hw(want[1],want[2],'gun',want[0])}catch(e){}S.i++;
       if(S.i===4){const first=badge('gun');setTimeout(()=>{guide('Morning, noon, afternoon, bedtime. Good night!','Sabah, öğle, ikindi ve uyku vakti. İyi geceler!');done(first?'b_season':'','Gün ustası','Day keeper','gun',()=>{mevsim();setTimeout(gun,50)})},900)}}
     else{SFX.tap();guide('Not yet!',`Henüz değil. Önce ${want[2]} gelir.`);const r=document.querySelector(`[data-gd="${want[0]}"]`);if(r){r.classList.remove('a7-glow');void r.offsetWidth;r.classList.add('a7-glow')}}}
   // ---------- 4) Bilgi Yarışması ----------
   function yarisma(){$a('a7H').textContent='Bilgi Yarışması';const y=young();let pool=(P.learned||[]).map(byId).filter(p=>p&&!p.studio&&p.en);
     if(pool.length<6)pool=pool.concat((typeof agePics==='function'?agePics():PICS).filter(p=>p&&!p.studio&&p.en));pool=[...new Map(pool.map(p=>[p.id,p])).values()];
-    S={k:'quiz',pool,q:0,stars:0,y};qRound()}
-  function qRound(){const n=S.y?2:3,ask=sh(S.pool)[0],opts=sh([ask].concat(sh(S.pool.filter(p=>p.id!==ask.id)).slice(0,n-1)));S.ask=ask;S.tries=0;
+    // Sprint 12: ilk sorular atölyelerde duyulup tekrar zamanı gelen kelimelerden (en çok 3)
+    const rev=revDue().slice(0,3);S={k:'quiz',pool,q:0,stars:0,y,rev};qRound()}
+  const qArt=p=>p.a?art(p.a):svgOf(p);
+  function qRound(){const n=S.y?2:3;let ask,opts;
+    if(S.rev&&S.rev.length){ask=S.rev.shift();const w=st().w||{},oth=sh(Object.keys(w).filter(k=>'w:'+k!==ask.id&&w[k].a&&w[k].a!==ask.a&&G(w[k].a)).map(k=>({id:'w:'+k,en:k,tr:w[k].tr,a:w[k].a})));
+      const more=oth.length>=n-1?oth:oth.concat(sh(S.pool));opts=sh([ask].concat(more.slice(0,n-1)))}
+    else{ask=sh(S.pool)[0];opts=sh([ask].concat(sh(S.pool.filter(p=>p.id!==ask.id)).slice(0,n-1)))}S.ask=ask;S.tries=0;S.opts=opts;
     body().innerHTML=`<div class="a7-stage a7-short">${bg('s_quiz')}<span class="a7-ch a7-chR">${art('c_babi_quiz')}</span><div class="a7-bub"><b lang="en">Find the ${esc(ask.en)}!</b><small>${esc(cap(ask.tr||''))} hangisi? Umi seninle aynı takımda!</small></div></div>
       <div class="a7-stars" aria-label="${S.q} soru">${[0,1,2,3,4].map(i=>`<span class="${i<S.q?'on':''}">⭐</span>`).join('')}</div>
-      <div class="a7-grid a7-q${n}">${opts.map(p=>`<button class="a7-pick" data-qa="${p.id}" aria-label="${esc(p.tr||p.en)}">${svgOf(p)}</button>`).join('')}</div>
+      <div class="a7-grid a7-q${n}">${opts.map(p=>`<button class="a7-pick" data-qa="${esc(p.id)}" aria-label="${esc(p.tr||p.en)}">${qArt(p)}</button>`).join('')}</div>
       <div class="a7-row"><button class="a7-b" data-qsay="1">${qBtn('🔊','Tekrar')}</button><button class="a7-b" data-a7="menu">${qBtn('🏘️','Atölyeler')}</button></div>`;
     guide(`Find the ${ask.en}!`,`${cap(ask.tr||ask.en)} hangisi?`)}
   function qPick(id){if(!S||S.k!=='quiz')return;const b=document.querySelector(`[data-qa="${id}"]`);
-    if(id===S.ask.id){SFX.ok();b.classList.add('a7-right');guide(`Yes! The ${S.ask.en}! Team Umi!`,`Evet! ${cap(S.ask.tr||'')}! Takım Umi harika!`);try{hw(S.ask.en,S.ask.tr||'','yarisma')}catch(e){}S.q++;
+    const isW=String(S.ask.id).startsWith('w:');
+    if(id===S.ask.id){SFX.ok();b.classList.add('a7-right');guide(`Yes! The ${S.ask.en}! Team Umi!`,`Evet! ${cap(S.ask.tr||'')}! Takım Umi harika!`);if(isW){if(!S.tries)revDone(S.ask.en,true)}else try{hw(S.ask.en,S.ask.tr||'','yarisma')}catch(e){}S.q++;
       if(S.q>=5){const first=badge('yarisma');setTimeout(()=>done(first?'b_quiz':'','Çift dil şampiyonu','Bilingual champion','yarisma',()=>yarisma()),1000)}else setTimeout(qRound,1300)}
-    else{SFX.tap();b.classList.add('dim');const w=byId(id);S.tries++;guide(`That is a ${w?w.en:''}. Find the ${S.ask.en}!`,`O ${w?w.tr:''}. ${cap(S.ask.tr||'')} hangisi?`);if(S.tries>1){const r=document.querySelector(`[data-qa="${S.ask.id}"]`);if(r)r.classList.add('a7-glow')}}}
+    else{SFX.tap();b.classList.add('dim');const w=(S.opts||[]).find(o=>o.id===id)||byId(id);if(isW&&!S.tries)revDone(S.ask.en,false);S.tries++;guide(`That is a ${w?w.en:''}. Find the ${S.ask.en}!`,`O ${w?w.tr:''}. ${cap(S.ask.tr||'')} hangisi?`);if(S.tries>1){const r=document.querySelector(`[data-qa="${S.ask.id}"]`);if(r)r.classList.add('a7-glow')}}}
   // ---------- bitiş kartı ----------
   const ECO_ROOMS=['geri','trafik','mevsim','gun'];
   function done(bk,tr,en,room,again){const B=body();const cel=bk?(ECO_ROOMS.includes(room)?'s_eco':'s_star'):'';B.insertAdjacentHTML('beforeend',`<section class="ks-card a7-done${cel&&G(cel)?' a7-cel':''}" id="a7Done">${cel&&G(cel)?`<span class="a7-celbg" aria-hidden="true">${bg(cel)}</span>`:''}${bk?`<span class="a7-badge">${art(bk)}</span><h3>Yeni rozet: ${esc(tr)}</h3><small lang="en">${esc(en)}</small>`:'<h3>Harika iş! 👏</h3>'}
       <div class="a7-row"><button class="a7-b" id="a7Again">${qBtn('🔁','Yeniden')}</button><button class="a7-b" data-a7="menu">${qBtn('🏘️','Atölyeler')}</button></div></section>`);
     S=Object.assign(S||{},{again:again||(()=>open(room))});const d=$a('a7Done');if(d&&d.scrollIntoView)try{d.scrollIntoView({block:'nearest'})}catch(e){}}
-  function visit(k){try{const s=st(),d=dk();if(!s.day||s.day.d!==d)s.day={d,r:[]};if(!s.day.r.includes(k)){s.day.r.push(k);save()}}catch(e){}}
+  function visit(k){try{const s=st(),d=dk();if(!s.day||s.day.d!==d)s.day={d,r:[]};if(!s.day.r.includes(k)){s.day.r.push(k);save()}
+    // Sprint 12 · Kasaba pasaportu: atölyeye ilk girişte damga (seri ya da eksik gün yok; yalnız biriken anılar). vc: ziyaret sayısı (ebeveyn önerisi için)
+    s.vc=s.vc||{};s.vc[k]=(s.vc[k]||0)+1;s.pas=s.pas||{};if(!s.pas[k]){s.pas[k]=d;save();setTimeout(()=>stampFx(k),700)}else save()}catch(e){}}
+  function roomList(){return ROOMS.map(([k,i,tr,en])=>({k,i,tr,en})).concat(EXTRA.map(r=>({k:r.k,i:r.i,tr:r.tr,en:r.en})))}
+  function stampFx(k){const r=roomList().find(x=>x.k===k);if(!r||scr!=='at7')return;try{SFX.pop()}catch(e){}
+    const el=document.createElement('div');el.className='a7-stampfx';el.setAttribute('aria-hidden','true');el.innerHTML=`<span>${art(r.i)}</span><b>🛂</b>`;document.body.appendChild(el);setTimeout(()=>el.remove(),1600)}
+  // damgalar: atölyeler (ilk giriş ya da daha önce kazanılmış rozet) + Keşif kategorileri (bir kart keşfedilmişse)
+  function stamps(){const s=st(),pas=s.pas||{},b=s.b||{};const R=roomList().map(r=>({k:r.k,ic:art(r.i),tr:r.tr,en:r.en,on:!!(pas[r.k]||b[r.k])}));
+    const K=(typeof KESIF!=='undefined'?KESIF:[]).map(c=>({k:'ks:'+c.id,ic:String(c.ikon||'').replace(/^<svg /,'<svg aria-hidden="true" '),tr:c.ad,en:c.en,on:c.gruplar.some(g=>g.kartlar.some(x=>(P.kesif||{})[x.id]))}));return R.concat(K)}
+  function pasHtml(y){const L=stamps(),n=L.filter(x=>x.on).length;
+    return `<div class="a7-pas" id="a7Pas"><div class="a7-pash"><b>🛂 Kasaba pasaportu</b><small lang="en">Town passport</small>${y?'':`<i>${n} / ${L.length}</i>`}</div>
+      <div class="a7-pasg">${L.map(x=>`<span class="a7-st${x.on?' on':''}" title="${esc(x.tr)}"><span class="a7-sti">${x.ic}</span><small>${esc(x.tr)}</small></span>`).join('')}</div></div>`}
   function open(k){visit(k);const x=EXTRA.find(r=>r.k===k);if(x){S={k:'x:'+k};return x.open()}({firin:()=>firin(),vet,mevsim,yarisma}[k]||menu)()}
   // ---------- olaylar ----------
   $('at7').addEventListener('click',e=>{const t=e.target;let b;
@@ -149,7 +172,7 @@
   async function hazine(){const h=$('hazine');if(!h||h.hidden||!P)return;try{await loadAll()}catch(e){return}if(!$('hazine'))return;let x=$('a7Hz');
     if(!x){h.insertAdjacentHTML('beforeend','<div class="a7-hz" id="a7Hz"></div>');x=$('a7Hz')}const s=st(),pn=paintedN(),wn=(P.learned||[]).length,y=young();
     const got=BADGES.filter(b=>s.b[b[0]]);
-    x.innerHTML=`${got.length?`<div class="a7-hzb" aria-label="Atölye rozetleri">${got.map(b=>`<span class="a7-hzi" title="${b[2]}">${art(b[1])}<small>${b[2]}</small></span>`).join('')}</div>`:''}
+    x.innerHTML=pasHtml(y)+`${got.length?`<div class="a7-hzb" aria-label="Atölye rozetleri">${got.map(b=>`<span class="a7-hzi" title="${b[2]}">${art(b[1])}<small>${b[2]}</small></span>`).join('')}</div>`:''}
       <div class="a7-ms"><span class="a7-msi${pn>=300?' on':''}">${art('m_ribbon')}</span><span><b>${y?'Boyama kurdelesi':'300 boyama kurdelesi'}</b><small lang="en">${y?'Coloring ribbon':'300 pictures'}</small><i class="a7-bar"><i style="width:${Math.min(100,pn/3)}%"></i></i></span></div>
       ${MS_EXTRA.map(m=>`<div class="a7-ms"><span class="a7-msi${pn>=m.n?' on':''}">${art(m.k)}</span><span><b>${y?m.tr.replace(/\d+ /,''):m.tr}</b><small lang="en">${y?m.en.replace(/\d+ /,''):m.en}</small><i class="a7-bar"><i style="width:${Math.min(100,pn/m.n*100)}%"></i></i></span></div>`).join('')}<div class="a7-ms"><span class="a7-msi${wn>=50?' on':''}">${art('m_seal')}</span><span><b>İki dil mührü</b><small lang="en">${y?'Word seal':'50 words'}</small><i class="a7-bar"><i style="width:${Math.min(100,wn*2)}%"></i></i></span></div>`}
   SHOW_HOOKS.push(id=>{if(id==='at7'){loadAll().then(()=>{if(scr==='at7')menu()}).catch(()=>{body().innerHTML='<p>…</p>'});body().innerHTML='<p class="kk-load">…</p>'}
@@ -164,7 +187,32 @@
       <p class="small" style="margin:0 0 6px">${bs.length?`Tamamlanan atölyeler: <b>${bs.map(k=>ROOM_TR[k]).join(', ')}</b>`:'Henüz bir atölye bitirmedi; Kasaba Atölyeleri ana ekrandaki "Kasabada bugün" rafında.'}</p>
       <p class="small" style="margin:0 0 6px">Keşif Merkezi: <b>${ks}</b> / ${tot} kart keşfedildi.</p>
       ${W.length?`<p class="small" style="margin:0 0 4px">Bu hafta atölyelerde duyduğu kelimeler (${W.length}):</p><div class="pa-w">${W.slice(0,18).map(w=>`<span><b lang="en">${esc(w.en)}</b>${w.tr?' · '+esc(w.tr):''}</span>`).join('')}</div>
-        <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="pAtPrint">Atölye kelime kartlarını yazdır</button></div>`:''}`}
+        <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="pAtPrint">Atölye kelime kartlarını yazdır</button></div>`:''}
+      <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="pPasPrint">Kasaba pasaportunu yazdır</button></div>`;tryCard()}
+  // Sprint 12 · öneri B: "Bu hafta neyi birlikte deneyelim?" — en az girilen atölye + en çok tekrar gereken kelime → evde 2 dakikalık tek öneri (hafta boyunca aynı)
+  const HOME={firin:['Mutfakta birlikte bir şey hazırlarken sırayı İngilizce söyleyin: "First wash, then cut, last eat!"','first, then, last'],
+    vet:['Oyuncak bir hayvanı birlikte muayene edin: önce fırçalayın, sonra kalbini dinleyin, en son yara bandı.','brush, listen, bandage'],
+    mevsim:['Pencereden bakıp havayı birlikte söyleyin: "Today is sunny!" ya da "Today is rainy!"','sunny, rainy, windy'],
+    yarisma:['Evde üç eşyayı gösterin; çocuk İngilizcesini söylesin, sonra rolleri değiştirin.','what is this?'],
+    geri:['Çöpü ayırırken kutulara birlikte ad verin: paper, plastic, glass.','paper, plastic, glass'],
+    trafik:['Yürüyüşte yaya geçidinde "Stop… Go!" oyunu oynayın; kırmızıda durun, yeşilde yürüyün.','stop, go'],
+    muhendis:['Yastık, kitap ya da bardaklardan birlikte bir köprü kurun ve oyuncakları üstünden geçirin.','bridge, tall, strong'],
+    doktor:['Gözler kapalı bir meyveyi koklayıp tadın; ne olduğunu birlikte tahmin edin: "I can smell… I can taste…"','smell, taste'],
+    saglik:['Diş fırçalarken tekerlemeyi birlikte söyleyin: "Brush, brush, brush your teeth!"','brush, wash, drink']};
+  function weekTry(){const s=st(),vc=s.vc||{},R=roomList().filter(r=>HOME[r.k]),wk=Math.floor((Date.now()/864e5+3)/7);
+    if(!R.length)return null;const min=Math.min(...R.map(r=>vc[r.k]||0)),cand=R.filter(r=>(vc[r.k]||0)===min),room=cand[wk%cand.length];
+    const w=s.w||{},ws=Object.keys(w).sort((a,b)=>(w[a].lv||0)-(w[b].lv||0)||w[a].r-w[b].r);let word=ws.length?{en:ws[0],tr:w[ws[0]].tr}:null;
+    if(!word){try{const d=loopDue().map(byId).filter(Boolean)[0];if(d)word={en:d.en,tr:d.tr}}catch(e){}}
+    return {room,tip:HOME[room.k][0],words:HOME[room.k][1],word}}
+  function tryCard(){const plan=$('pPlan');if(!plan||!P)return;let c=$('pTry');if(!c){plan.insertAdjacentHTML('beforebegin','<div class="card" id="pTry" data-pt="plan"></div>');c=$('pTry')}
+    const t=weekTry();if(!t){c.hidden=true;return}c.hidden=false;
+    c.innerHTML=`<h3>Bu hafta neyi birlikte deneyelim?</h3><p class="small" style="margin:0 0 6px">Evde 2 dakikalık tek öneri. <b>${esc(t.room.tr)}</b> atölyesine en az girdi; ekran dışında birlikte deneyin:</p>
+      <p style="margin:0 0 6px">🏠 ${esc(t.tip)}</p><p class="small" style="margin:0">Kullanılacak kelimeler: <b lang="en">${esc(t.words)}</b>${t.word?` · Tekrar zamanı gelen kelime: <b lang="en">${esc(t.word.en)}</b>${t.word.tr?' ('+esc(t.word.tr)+')':''}`:''}</p>`}
+  function printPas(){const L=stamps(),nm=(P&&P.name)||'';const w=window.open('','_blank');if(!w){toast('Yazdırma penceresi açılamadı');return}const E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Kasaba pasaportu</title><style>body{font-family:system-ui,sans-serif;margin:16px;color:#1d2a6b}h1{margin:0 0 4px}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+      .s{border:3px dashed #2B2A4C;border-radius:50%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;break-inside:avoid}.s svg{width:56%;height:auto}.s small{font-size:12px}.s.off svg{opacity:.18}.s.on{border-style:solid;border-color:#d63a30}</style></head><body>
+      <h1>🛂 Kasaba pasaportu</h1><p>${E(nm)} · Town passport</p><div class="g">${L.map(x=>`<div class="s ${x.on?'on':'off'}">${x.ic}<small>${E(x.tr)}</small></div>`).join('')}</div></body></html>`);
+    w.document.close();setTimeout(()=>{try{w.print()}catch(e){}},300)}
   function printCards(){const W=words(7).slice(0,24);if(!W.length)return;const sc=String(G('s_flash')||'');const E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     const w=window.open('','_blank');if(!w){toast('Yazdırma penceresi açılamadı');return}
     w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Atölye kelime kartları</title><style>body{font-family:system-ui,sans-serif;margin:16px;color:#1d2a6b}.hd{height:140px;border:3px solid #2B2A4C;border-radius:18px;overflow:hidden;margin-bottom:12px}.hd svg{width:100%;height:100%}
@@ -172,8 +220,9 @@
       <div class="hd">${sc.replace(/^<svg /,'<svg preserveAspectRatio="xMidYMid slice" ')}</div><h2>Bu haftanın atölye kelimeleri</h2><div class="g">${W.map(x=>`<div class="c"><b lang="en">${E(x.en)}</b><span>${E(x.tr)}</span></div>`).join('')}</div></body></html>`);
     w.document.close();setTimeout(()=>{try{w.print()}catch(e){}},300)}
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#pAtPrint')){sLoad().then(printCards).catch(printCards)}});
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#pPasPrint')){loadAll().then(printPas).catch(printPas)}});
   SHOW_HOOKS.push(id=>{if(id==='parent'){parCard();sLoad().catch(()=>{})}});
-  window.BDS_AT7={open,menu,season,words,get state(){return S},st,
+  window.BDS_AT7={open,menu,season,words,revDue,revDone,stamps,weekTry,get state(){return S},st,
     // Sprint 8 ortak yardımcılar
     addRoom:r=>{if(!EXTRA.some(x=>x.k===r.k))EXTRA.push(r)},addBadge:b=>BADGES.push(b),addMilestone:m=>MS_EXTRA.push(m),
     h:{art,bg,badge,hw,done:(bk,tr,en,room,again)=>done(bk,tr,en,room,again),body,title:t=>{$a('a7H').textContent=t},sh,setState:x=>{S=x}}};

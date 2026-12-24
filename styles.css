@@ -2798,7 +2798,7 @@ html.quiet .fc-tx em,html.quiet .fc-tx small{display:none}
 .ngt-g .btn{min-height:56px;display:grid;place-items:center}.ngt-g .btn small{display:block;font-size:12px;opacity:.75;font-weight:600}
 .ngt-o .link{min-height:48px;padding:0 10px}
 /* ===== Masal Terzisi & Kuaför + Sihirli Garaj ===== */
-.tk-lead{text-align:center;font-weight:700;margin:6px 0 12px}.tk-lead span{display:block;font-weight:500;opacity:.75}
+.tk-lead{text-align:center;font-weight:700;margin:6px 0 12px}.tk-lead span{display:block;font-weight:500;opacity:.9}
 .tk-heads{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
 .tk-hd,.ga-pk{display:grid;justify-items:center;gap:4px;padding:10px;border-radius:24px;background:var(--soft);box-shadow:0 5px 0 var(--line);min-height:150px}
 .tk-hd svg{width:100%;max-width:150px;height:auto;max-height:190px}.tk-hd b,.ga-pk b{font-size:15px}
@@ -2896,7 +2896,7 @@ html.quiet .lv-t,html.quiet .lv-b b{display:none}
 html.quiet .lv-b span{font-size:52px}
 
 .qic{margin-right:6px}
-html.quiet .qtx{display:none}
+/* Sprint 12: yazı ekranda gizli ama sesli okuyucu düğmenin adını okur */html.quiet .qtx{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 html.quiet .qic{margin:0;font-size:1.6em;line-height:1}
 
 #tabs .tb-ic{display:inline-block;width:26px;height:26px;vertical-align:middle;margin-right:4px}
@@ -3577,16 +3577,16 @@ button:disabled,.btn:disabled,.btn.big:disabled,.btn.sm:disabled,[aria-disabled=
 .bil{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;vertical-align:middle}
 .bil-b{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:76px;padding:6px 14px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform .15s}
 .bil-b .bil-i{font-size:17px;line-height:1}
-.bil-tr{background:#f08a3c;color:#2a1600}.bil-en{background:#3d7be0;color:#fff}
+.bil-tr{background:#f08a3c;color:#2a1600}.bil-en{background:#2f6bd0;color:#fff}
 .bil-b.on{transform:scale(1.06);box-shadow:0 0 0 4px #fff,0 0 0 7px #f6c94a}
 .bil.sm .bil-b{min-height:38px;min-width:64px;padding:4px 10px;font-size:13px}
 html.quiet .bil-b,html.quiet .bil.sm .bil-b{min-height:64px;min-width:96px;font-size:18px}
 @media (prefers-reduced-motion:reduce){.bil-b{transition:none}.bil-b.on{transform:none}}
 .hub-hi{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fffbe9;border-radius:22px;padding:10px 14px;margin:8px 0;box-shadow:0 4px 0 var(--line)}
-.hub-hi-t{display:flex;flex-direction:column;min-width:0}.hub-hi-t b{font-size:19px}.hub-hi-t small{font-size:14px;opacity:.8}
+.hub-hi-t{display:flex;flex-direction:column;min-width:0;color:#1d2a6b}.hub-hi-t b{font-size:19px}.hub-hi-t small{font-size:14px;opacity:.8}
 .d-bil{display:flex;justify-content:center;margin:6px 0 10px}
 .narr .en .bil{margin-left:4px}
-.narr .en .bil-b{width:auto;min-height:40px;border-radius:999px;display:inline-flex}.narr .en .bil-tr{background:#f08a3c;color:#2a1600}.narr .en .bil-en{background:#3d7be0;color:#fff}html.quiet .narr .en .bil-b{min-height:64px}
+.narr .en .bil-b{width:auto;min-height:40px;border-radius:999px;display:inline-flex}.narr .en .bil-tr{background:#f08a3c;color:#2a1600}.narr .en .bil-en{background:#2f6bd0;color:#fff}html.quiet .narr .en .bil-b{min-height:64px}
 .hub-hi{position:relative;z-index:3}
 html.quiet .scr .bil-b,html.quiet .scr .bil.sm .bil-b{min-height:64px;min-width:96px;font-size:18px}
 html.quiet .scr .bil-b,html.quiet .scr .bil.sm .bil-b,html.quiet .bil-b{min-height:96px;min-width:96px;font-size:20px;padding:6px 16px}html.quiet .scr .bil-b .bil-i{font-size:24px} /* 3–4 yaş: dokunma hedefi ≥ 96 px (proje kuralı) */
@@ -3652,14 +3652,14 @@ html.quiet .esnaf-t small{display:none}
 #tema{--tm:#4A90E2}
 .tm-scene{position:relative;border-radius:22px;overflow:hidden;background:color-mix(in srgb,var(--tm) 25%,#fff);border:3px solid #2B2A4C;margin-bottom:10px}
 .tm-bg{position:relative;height:130px}.tm-bg svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.tm-hi{position:relative;padding:8px 12px;background:#fffdf5;border-top:3px solid #2B2A4C;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.tm-hi{position:relative;padding:8px 12px;background:#fffdf5;color:#1d2a6b;border-top:3px solid #2B2A4C;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .tm-hi b{font-size:1rem}.tm-hi small{flex:1 1 100%;order:2}
 .tm-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}
 #tema .tm-act{position:relative;min-height:96px;border:3px solid #2B2A4C;border-radius:20px;background:#fffdf5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#1d2a6b;font:inherit;cursor:pointer}
 .tm-act .tm-ic{font-size:2rem;line-height:1}.tm-act b{font-size:.85rem}
 .tm-act.done{background:color-mix(in srgb,var(--tm) 18%,#fff)}
 .tm-ok{position:absolute;top:4px;right:8px;font-style:normal;color:#2e7d32;font-weight:800}
-.tm-alb{margin:12px 0;padding:10px;border:3px solid #2B2A4C;border-radius:22px;background:#fffaf0}
+.tm-alb{margin:12px 0;padding:10px;border:3px solid #2B2A4C;border-radius:22px;background:#fffaf0;color:#1d2a6b}
 .tm-alb-h{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
 .tm-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 #tema .tm-card{min-height:96px;padding:6px 4px;border:2px solid #2B2A4C;border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;color:#1d2a6b;font:inherit;cursor:pointer}
@@ -3735,7 +3735,7 @@ html[data-motion="r"] .kh-curtain span{animation:none}
 #kesif{--ks-ink:#1d2a6b;--ks-line:#2B2A4C;--ks-blue:#4A90E2;--ks-cream:#FFF4CC}
 .ks-tabs{display:flex;flex-wrap:wrap;gap:6px 4px;padding:8px;border:3px solid var(--ks-line);border-radius:22px;background:var(--ks-cream);margin:4px 0 10px}
 #kesif .ks-tab{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px;border:0;border-radius:16px;background:transparent;color:var(--ks-ink);font:inherit;font-weight:700;cursor:pointer}
-#kesif .ks-tab.on{background:var(--ks-blue);color:#fff}
+#kesif .ks-tab.on{background:#2f6bd0;color:#fff}
 .ks-ti{width:24px;height:24px;display:inline-flex}.ks-ti svg{width:100%;height:100%}
 .ks-stat{margin:0 0 10px}.ks-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:3px solid var(--ks-line);border-radius:999px;background:var(--ks-cream);font-weight:700;color:var(--ks-ink)}
 .ks-card{border:3px solid var(--ks-line);border-radius:24px;background:#fffdf8;padding:14px;margin:0 0 12px}
@@ -3862,7 +3862,7 @@ html.pk-off-at7 #hubAt7{display:none!important}
 .a7-bub{position:absolute;left:50%;top:12px;transform:translateX(-50%);max-width:min(78%,440px);display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 16px;border:3px solid var(--a7-line);border-radius:20px;background:#fffdf5;color:var(--a7-ink);text-align:center;box-shadow:0 4px 0 rgba(43,42,76,.15)}
 .a7-bub b{font-size:1.15rem}.a7-bub small{color:#2b2a4c}.a7-fi{width:56px;height:56px;display:block}
 .a7-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;padding:0;margin:0 0 12px}
-.a7-steps li{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border:3px dashed #CFCFD8;border-radius:18px;background:#fffdf5;color:var(--a7-ink);opacity:.6}
+.a7-steps li{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border:3px dashed #CFCFD8;border-radius:18px;background:#fffdf5;color:var(--a7-ink);opacity:.82}
 .a7-steps li.on{opacity:1;border-style:solid;border-color:#4A90E2}.a7-steps li.done{opacity:1;border-style:solid;border-color:#2e7d32;background:#E8F5E9}
 .a7-steps li>span{width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:2rem}.a7-steps small{color:#2b2a4c}
 .a7-act{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:10px}.a7-hint{margin:0;text-align:center;font-weight:700}
@@ -3913,7 +3913,7 @@ html.quiet .a7-win i,html.quiet #hub .hub-a7 .hk-t small{display:none}
 @media (min-width:700px){.a7-grid.a7-seas,.a7-grid.a7-pets,.a7-grid.a7-day{grid-template-columns:repeat(4,1fr)}}
 #at7 .a7-tabs{display:grid;grid-template-columns:repeat(3,1fr)}#at7 .a7-tabs .a7-b{min-width:0;padding:8px}
 /* ===== Sprint 8: Sağlık ve doğa rafı (atolye8.js) ===== */
-#at7 .a7-shelf{display:flex;align-items:baseline;gap:8px;margin:14px 0 8px;color:#1d2a6b}#at7 .a7-shelf small{color:#2F5E9E;font-weight:700}
+#at7 .a7-shelf{display:flex;align-items:baseline;gap:8px;margin:14px 0 8px;color:light-dark(#1d2a6b,#f3f1ff)}#at7 .a7-shelf small{color:light-dark(#1f4a85,#a8cbff);font-weight:700}
 @media (min-width:900px){#at7 .a7-menu{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
 .a8-park .a8-dirt{position:absolute;inset:auto 0 0 0;height:45%;background:repeating-radial-gradient(circle at 20% 80%,rgba(120,90,60,.35) 0 14px,transparent 14px 46px);opacity:calc(1 - var(--c));transition:opacity .6s;pointer-events:none}
 .a8-flw{position:absolute;left:28%;right:4%;bottom:6px;font-size:1.8rem;letter-spacing:.3em;text-align:center;clip-path:inset(0 calc((1 - var(--c))*100%) 0 0);transition:clip-path .6s}
@@ -3938,7 +3938,7 @@ html.quiet .a7-win i,html.quiet #hub .hub-a7 .hk-t small{display:none}
 .a8-pev{padding:8px 10px;border-radius:12px;background:var(--soft)}.a8-ok{color:#2e7d32;font-weight:700}
 html[data-motion="r"] .a8-pc.spin svg,html[data-motion="r"] .a8-kid.walk{animation:none}
 /* ===== Sprint 9: Kasabada bugün rafı + kasaba sokağı (kasaba-raf.js) ===== */
-#hub .hub-raf{margin:10px 0}#hub .hr-h{display:flex;align-items:baseline;gap:8px;margin:0 0 6px;color:#1d2a6b;font-size:1.05rem}#hub .hr-h small{color:#2F5E9E;font-weight:700}
+#hub .hub-raf{margin:10px 0}#hub .hr-h{display:flex;align-items:baseline;gap:8px;margin:0 0 6px;color:light-dark(#1d2a6b,#f3f1ff);font-size:1.05rem}#hub .hr-h small{color:light-dark(#1f4a85,#a8cbff);font-weight:700}
 html.quiet #hub .hr-h{display:none}
 #hub .hr-row{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;-webkit-overflow-scrolling:touch}
 #hub .hr-row>*{flex:0 0 min(80%,320px);scroll-snap-align:start;margin:0!important}
@@ -3966,3 +3966,22 @@ html.hafif *,html.hafif *::before,html.hafif *::after{animation-duration:0s!impo
 html.hafif .scr .card,html.hafif .scr button,html.hafif .ks-card,html.hafif .hub-ks{box-shadow:none!important}
 .vr-off{margin:0 0 8px;padding:8px 10px;border-radius:12px;background:var(--soft)}
 .vr-sag{margin:0;padding-left:18px}.vr-sag li{margin:2px 0}
+/* Sprint 12 · erişilebilirlik: sarı kutuda koyu yazı (beyaz okunmuyordu), 3–4 yaşta dokunma hedefleri 96 px */
+#at7 .a8-bin.a8-dark,#at7 .a8-bin.a8-dark small{color:#2B2A4C}
+#kukla .kk-go{min-height:96px}
+#kukla .kk-b{min-width:96px}
+#at7 .a8-light{width:96px}
+/* Sprint 12 · Kasaba pasaportu (Hazinem) ve ilk damga anı */
+.a7-pas{padding:10px 12px;border:3px solid #2B2A4C;border-radius:20px;background:#fffdf5;color:#1d2a6b}
+.a7-pash{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.a7-pash small{color:#1f4a85;font-weight:700}.a7-pash i{margin-left:auto;font-style:normal;font-weight:800}
+.a7-pasg{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}
+.a7-st{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.a7-st small{font-size:12px;line-height:1.2;color:#1d2a6b}
+.a7-sti{width:64px;height:64px;border-radius:50%;border:3px dashed #9a98b8;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
+.a7-sti svg{width:78%;height:78%;filter:grayscale(1);opacity:.35}
+.a7-st.on .a7-sti{border:3px solid #d63a30;transform:rotate(-6deg)}.a7-st.on .a7-sti svg{filter:none;opacity:1}
+html.quiet .a7-st small,html.quiet .a7-pash small{display:none}
+.a7-stampfx{position:fixed;left:50%;top:40%;z-index:60;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;border:6px solid #d63a30;background:#fffdf5;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:a7stamp 1.5s ease-out forwards}
+.a7-stampfx span svg{width:96px;height:96px}.a7-stampfx b{position:absolute;right:-6px;top:-6px;font-size:2.2rem}
+@keyframes a7stamp{0%{transform:translate(-50%,-50%) scale(1.6) rotate(-20deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1) rotate(-6deg);opacity:1}80%{opacity:1}100%{transform:translate(-50%,-50%) scale(1) rotate(-6deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.a7-stampfx{animation:none;opacity:0}}
+html[data-motion=r] .a7-stampfx{display:none}

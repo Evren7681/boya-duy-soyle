@@ -3976,7 +3976,8 @@ function idleState(){const s={screen:scr};
   else if(scr==='draw'){s.steps=dw.mode==='steps';s.ink=!$('dwLook').disabled}
   else if(scr==='mix'){s.sel=mixSel.length;s.result=!$('mixDone').hidden}
   else if(scr==='mystory'){s.next=!!$('msNext');s.save=!!$('msSave')}
-  else if(scr==='garage'&&GA){s.ga=GA.stage;s.key=GA.key;s.care=GA.car?Garaj.step(GA.car):null}return s}
+  else if(scr==='garage'&&GA){s.ga=GA.stage;s.key=GA.key;s.care=GA.car?Garaj.step(GA.car):null}
+  else if(scr==='kukla'){const g=document.getElementById('kkGoStage');s.kkStage=!!document.querySelector('#kukla .kk-p');s.kkSel=!!(g&&!g.disabled)}return s}
 function idleFire(){IDLE.t=null;if(!P||document.visibilityState!=='visible'||document.querySelector('.modal.on,#cele.on'))return idleArm();
   const sel=Yol.idleTarget(idleState());if(!sel)return idleArm();const el=[...document.querySelectorAll('.scr.on '+sel)].find(e=>e.offsetParent&&!e.disabled);if(!el)return idleArm();
   IDLE.on=true;Gentle.glow(el,{bobo:boboHtml('gentle_help')});const bb=el.querySelector('.gl-bb');if(bb)paintWith(bb,defaultFill(byId('bear')||PICS[0]));el.classList.add('idle-pt');

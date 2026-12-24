@@ -37,6 +37,7 @@ const vm=require('vm'),fs=require('fs'),path=require('path'),os=require('os');co
   // ---- Yol ----
   {const Y=W.Yol,N=Y.next('free');ok(N&&N.again&&N.idea,'yol: Bitti kartları');ok(Y.next('yok')===null,'yol: bilinmeyen tür');
     ok(Y.idleTarget({screen:'draw',ink:true})==='#dwDone'&&Y.idleTarget({screen:'zzz'})===null,'yol: işaret parmağı hedefi');
+    ok(Y.idleTarget({screen:'kesif'})==='.ks-item:not(.on)'&&Y.idleTarget({screen:'kukla',kkSel:true})==='#kkGoStage'&&Y.idleTarget({screen:'kukla',kkStage:true})==='.kk-p'&&/a7-room/.test(Y.idleTarget({screen:'at7'})),'yol: yeni ekranlarda işaret parmağı');
     const pool=[...Array(12)].map((_,i)=>({id:'p'+i,en:'cat'+i,tr:'kedi'+i,th:'animals'}));const S=Y.suggest('zzzz',pool,{seed:'a'});ok(Array.isArray(S)&&S.length===3,'yol: 3 öneri');
     ok(JSON.stringify(Y.suggest('zzzz',pool,{seed:'a'}))===JSON.stringify(S),'yol: öneri kararlı değil')}
   // ---- Masal doğrulama (drop masalı) ----

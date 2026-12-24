@@ -25,7 +25,7 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
   efektler `SFX`, resimler koddaki SVG (`svgOf`, `PICS`). Stüdyo görselleri yalnız `src/assets-pack/studio-drops/` yoluyla.
 - **Cinsiyet etiketi yok** (pembe/mavi ayrımı, "kız/erkek" eşyası yok).
 - Başka uygulamaların (Lingokids, Draw It vb.) karakter, ekran ya da tarzını kopyalama.
-- Erişilebilirlik: axe taramasında renk kontrastı ihlali 0 kalmalı.
+- Erişilebilirlik: axe taramasında (`tests/erisim.cjs`, bütün çocuk ekranları, açık/koyu) ihlal 0 kalmalı. Yeni ekran/oda eklenince test onu kendiliğinden tarar.
 
 ## Kodlama notları
 
@@ -157,6 +157,7 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 - **Yeni plan Studio ZIP'leri** (`BDS_assets_S<n>.zip`, kökte `manifest.json`): `npm run import-assets -- <zip>` → `assets/studio/S<n>/` + `content/assets-S<n>.json`, `coloring-S<n>.json`, rapor. Boyama sayfaları `npm run studio-boyama` ile `studio-boyama.js` (liste, açılışta) + `studio-boyama-svg.js` (çizimler, gecikmeli `sbLoad()`)'e (elle değiştirme; `tests/studio-boyama.cjs` güncelliği denetler). Studio sayfaları yalnız boyama ekranındadır: listelerde `CPICS()`, kimlikten bulmak için `byId` (ikisini de kapsar); oyunlar `PICS`/`agePics()` kullanır.
 - Kasaba haritası / rehber pozları / esnaf / kasaba çıkartmaları: `npm run studio-kasaba` → `studio-kasaba.js` (açılışta) + `studio-kasaba-2.js` (gecikmeli `esLoad()`); elle değiştirme (`tests/kasaba.cjs` güncelliği denetler). Ana ekran binaları eski 6 kapının `data-portal`/`data-route`'unu taşır. Hitap: `kasif()` (kabuk.js) — cinsiyetli hitap yok.
 - **Temalar** (`content/temalar/<id>.json`): `npm run tema` → `temalar.js` + `temalar-svg.js` (elle değiştirme; `tests/tema.cjs` güncelliği denetler). Ekran ve oyunlar `tema.js`'te (app.js adlarını doğrudan kullanır); kelimeler PICS kimliği olmalı. Çocuk ekranı düğmelerinde `html.kid .scr button` kuralı min-height 48'e çeker: 96 px için ekran kimliğiyle yaz (`#tema .x`).
+- **Sprint 12:** atölye kelimesi `hw(en,tr,src,çizimKimliği)` ile kaydedilir (aralıklı tekrar `P.at7.w`); pasaport `P.at7.pas`, ziyaret sayısı `P.at7.vc`. Sessiz modda düğme yazısı `.qtx` görsel olarak gizli, sesli okuyucuya açık: `display:none` yapma.
 - **Sprint 11:** açılışta yalnız `styles-ilk.css` (üretilir: `npm run css-ilk`, elle değiştirme); `styles.css`'te kural değiştiren her işten sonra `npm run css-ilk` çalıştır (acilis testi denetler). Açılış betik listesi `tests/acilis.cjs` `ACILIS_BETIK`.
 - **Sprint 10:** açılışta gerekmeyen ekran modülleri `index.html`'de değil `gec.js` listesinde (`BDS_GEC.L`); yeni ekran modülü oraya eklenir (açılışta kayıt yapan modül eklenmez). Açılış bütçesi `tests/acilis.cjs` (ilk ekrandaki dosyalar, dist + gzip).
 - **Sprint 9:** ana ekran rafı + kasaba sokağı + akşam "Bugün kasabada" `kasaba-raf.js` (yalnız başka modüllerin kartlarını taşır). Oyunlar Studio sayfası kullanmaz: `sibs()` PICS'ten, `nextRound` Studio resmini `gameP` ile çevirir (`tests/oyun-studio.cjs`).
@@ -178,5 +179,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-23)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.98` (Sprint 11: ilk stil dosyası, anında açılış resmi, cihaz sağlık kartı), `main` ile aynı. Açılış 1735 KB / 538 KB gzip; kalan büyük parçalar app.js ve data*.js. Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.98`; `main`'de `.99` (Sprint 12: erişilebilirlik 152→0, atölye kelime tekrarı, Kasaba pasaportu, ebeveyn haftalık önerisi) onay bekliyor. Açılış 1735 KB / 538 KB gzip; kalan büyük parçalar app.js ve data*.js. Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

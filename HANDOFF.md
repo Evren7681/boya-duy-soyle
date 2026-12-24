@@ -7,12 +7,24 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-24.98` (Sprint 11: ilk stil dosyası, anında açılış resmi, cihaz sağlık kartı); 2026-12-24'te yayınlandı, 78 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.98` (132 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-24.99` (Sprint 12) — kullanıcı onayı bekleniyor |
+| **`main` üzerinde** | `.99` (135 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.99` Sprint 12: Kalite denetimi ve öğrenmeyi bağlama**
+   - **Erişilebilirlik taraması** `tests/erisim.cjs` (axe-core, `devDependencies`, yerel dosya): bütün çocuk ekranları + 9 atölye odası + 12 Keşif sekmesi + Kukla sahnesi,
+     açık/koyu × 6/3 yaş (276 tarama). Kontrast, düğme adı, resim metni, etiket. **152 ihlal → 0** (90 kontrast, 50 düğme adı, 12 küçük dokunma hedefi).
+     3 yaşta ayrıca: her çocuk ekranında 🏠 (harita, dur, gece bilerek hariç), yeni ekranlarda ≥ 96 px ve simgesiz yazılı düğme yok.
+   - Sessiz modda (`html.quiet`) `.qtx` artık ekrandan gizli ama sesli okuyucuya açık (düğme adları buradan geliyordu).
+   - Koyu tema: ana ekran rafı ve atölye raf başlıkları `light-dark()`; açık zeminli kartlarda (selam, tema albümü) yazı rengi sabit koyu.
+   - **Atölye kelimeleri tekrara:** `hw(en,tr,src,a)` çizim kimliğini de saklar; `P.at7.w[k].r/lv` aralıklı tekrar (20 sa, 3, 7, 14, 30 gün).
+     Bilgi Yarışması ilk 3 soruyu zamanı gelen atölye kelimelerinden atölye çizimiyle sorar (`BDS_AT7.revDue/revDone`). Sözlükte resmi olan 11 kelime zaten `heard()` ile oyun tekrarına giriyordu.
+   - **Umi'nin işaret parmağı** atölyelerde, Keşif'te ve Kukla'da (`yol.js` idleTarget).
+   - **Kasaba pasaportu** (öneri A): 9 atölye (ilk girişte damga + küçük damga anı) + 12 Keşif kategorisi, Hazinem'de; 3–4 yaşta sayı yok; ebeveyn panelinden yazdırılır.
+   - **"Bu hafta neyi birlikte deneyelim?"** (öneri B, ebeveyn Plan sekmesi `#pTry`): en az girilen atölye + tekrar zamanı gelen kelime → evde 2 dakikalık tek öneri, hafta boyunca aynı.
+   - Testler `tests/erisim.cjs`, `tests/s12-kalite.cjs`.
 1. **`.98` Sprint 11: Açılışı küçült (ilk stil dosyası)**
    - **İlk stil** (`tools/css-ilk.mjs`, `npm run css-ilk`, ~3 dk): tarayıcı kapsam ölçümüyle (5 ekran × açık/koyu × 3 yaş + akşam, büyük yazı, az hareket, kardeş; her ekranda ayrı ölçüm)
      giriş / sihirbaz / ana ekran / Kim oynuyor? kuralları → `styles-ilk.css` (1069 kural, 91 KB). Açılışta yalnız o; tam `styles.css` ilk ekrandan sonra **en sona** (`gec.js` `fullCss`, kural sırası korunur).

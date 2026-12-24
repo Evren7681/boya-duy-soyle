@@ -26,7 +26,7 @@
     KK.cat=catalog().concat(arts);
     $k('kkBody').innerHTML=`<section class="ks-card"><div class="ks-gh"><span><h3>Kuklalarını seç</h3><small>En çok 3 kukla seç, sonra perdeyi aç!</small></span><span class="ks-cnt" id="kkN">0/3</span></div>
       <div class="kk-grid">${KK.cat.map(x=>`<button class="kk-opt${x.me?' kk-me':''}" data-kk="${esc(x.id)}" aria-label="${esc(x.tr)}"><span class="kk-art">${art(x)}</span><b>${esc(x.tr)}</b></button>`).join('')}</div>
-      <button class="kk-go" id="kkGoStage" disabled>${qBtn('🎭','Perdeyi aç!')}</button></section>`;
+      <button class="kk-go" id="kkGoStage" aria-label="Perdeyi aç" disabled>${qBtn('🎭','Perdeyi aç!')}</button></section>`;
     guide('Choose your puppets!','Kuklalarını seç! En çok üç tane.')}
   // 2) sahne
   function stage(){const K=window.BDS_KAHRAMAN||{sahne:{}};KK.items=KK.sel.map((id,i)=>Object.assign({},KK.cat.find(x=>x.id===id),{x:20+i*30,y:62,s:1}));KK.shadow=false;KK.task=null;
