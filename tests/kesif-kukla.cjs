@@ -10,7 +10,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
     const p=await open({b,U,errs,age:4,vp,noHide:true});await E(p,()=>__t.show('kesif'));await p.waitForSelector('#kesif [data-ksk] svg',{timeout:8000});
     const m=await E(p,()=>{const L=[...document.querySelectorAll('#kesif .ks-item,#kesif .ks-tab')].map(b=>{const r=b.getBoundingClientRect();return {w:r.width,h:r.height,t:b.classList.contains('ks-tab')}});
       return {tab:L.filter(x=>x.t).length,item:Math.min(...L.filter(x=>!x.t).map(x=>Math.min(x.w,x.h))),over:document.documentElement.scrollWidth>innerWidth+1}});
-    if(m.tab!==12)fail(vp.width+': sekme sayısı '+m.tab);if(m.item<96)fail(vp.width+': kart küçük '+m.item);if(m.over)fail(vp.width+': keşif yatay taşma');await p.close()}
+    if(m.tab!==18)fail(vp.width+': sekme sayısı '+m.tab);if(m.item<96)fail(vp.width+': kart küçük '+m.item);if(m.over)fail(vp.width+': keşif yatay taşma');await p.close()}
   const p=await open({b,U,errs,age:6,noHide:true});await E(p,()=>__t.show('kesif'));await p.waitForSelector('#kesif [data-ksk] svg',{timeout:8000});
   const c0=await p.textContent('#kesif .ks-cnt');if(!/^0\/6$/.test(c0.trim()))fail('ilk sayaç '+c0);
   await open.clr(p);await p.click('#kesif [data-ksk]');await p.waitForTimeout(300);

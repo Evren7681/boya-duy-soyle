@@ -387,6 +387,484 @@
      }
     }
    ]
+  },
+  {
+   "id": "itfaiye",
+   "ad": "İtfaiye & Posta",
+   "en": "Fire Station & Post",
+   "ikon": "S18/ui/icons/ui_icon_fire_helmet.svg",
+   "sahne": "S18/scenes/scene_fire_station_sunny.svg",
+   "pencere": "Güneşli İtfaiye İstasyonu",
+   "gruplar": [
+    {
+     "ad": "İtfaiyecinin Eşyaları",
+     "alt": "Her eşyaya dokun, adını iki dilde dinle.",
+     "kartlar": [
+      "S18/stickers/stk_fire_helmet.svg",
+      "S18/stickers/stk_fire_hose.svg",
+      "S18/stickers/stk_fire_ladder.svg",
+      "S18/stickers/stk_fire_flashlight.svg"
+     ],
+     "sozluk": {
+      "stk_fire_helmet": [
+       "helmet",
+       "kask"
+      ],
+      "stk_fire_hose": [
+       "hose",
+       "hortum"
+      ],
+      "stk_fire_ladder": [
+       "ladder",
+       "merdiven"
+      ],
+      "stk_fire_flashlight": [
+       "flashlight",
+       "fener"
+      ]
+     }
+    },
+    {
+     "ad": "Dünyaya Mektup",
+     "alt": "Mektup nereye gidiyor? Dokun ve dinle.",
+     "kartlar": [
+      "S18/stickers/stk_world_africa.svg",
+      "S18/stickers/stk_world_asia.svg",
+      "S18/stickers/stk_world_americas.svg",
+      "S18/stickers/stk_world_australia.svg",
+      "S18/stickers/stk_world_anatolia_europe.svg",
+      "S18/stickers/stk_world_poles.svg"
+     ],
+     "sozluk": {
+      "stk_world_africa": [
+       "Africa",
+       "Afrika"
+      ],
+      "stk_world_asia": [
+       "Asia",
+       "Asya"
+      ],
+      "stk_world_americas": [
+       "America",
+       "Amerika"
+      ],
+      "stk_world_australia": [
+       "Australia",
+       "Avustralya"
+      ],
+      "stk_world_anatolia_europe": [
+       "Europe",
+       "Avrupa"
+      ],
+      "stk_world_poles": [
+       "penguin",
+       "penguen"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "muze",
+   "ad": "Müze & Zaman",
+   "en": "Museum & Time",
+   "ikon": "S19/ui/icons/museum_pillar.svg",
+   "sahne": "S19/scenes/scene_magic_museum_hall.svg",
+   "pencere": "Sihirli Müze Salonu",
+   "gruplar": [
+    {
+     "ad": "Fosil Kazısı",
+     "alt": "Kâşifin araçları ve bulduğu fosiller.",
+     "kartlar": [
+      "S19/stickers/stk_arch_brush.svg",
+      "S19/stickers/stk_arch_trowel.svg",
+      "S19/stickers/stk_arch_magnifier.svg",
+      "S19/stickers/stk_fossil_trex.svg",
+      "S19/stickers/stk_fossil_ammonite.svg",
+      "S19/stickers/stk_artifact_vase.svg"
+     ],
+     "sozluk": {
+      "stk_arch_brush": [
+       "brush",
+       "fırça"
+      ],
+      "stk_arch_trowel": [
+       "shovel",
+       "kürek"
+      ],
+      "stk_arch_magnifier": [
+       "magnifier",
+       "büyüteç"
+      ],
+      "stk_fossil_trex": [
+       "dinosaur",
+       "dinozor"
+      ],
+      "stk_fossil_ammonite": [
+       "shell",
+       "kabuk"
+      ],
+      "stk_artifact_vase": [
+       "vase",
+       "vazo"
+      ]
+     }
+    },
+    {
+     "ad": "Zaman Yolculuğu",
+     "alt": "Eskiden neler vardı?",
+     "kartlar": [
+      "S19/stickers/stk_time_pyramid.svg",
+      "S19/stickers/stk_time_ship.svg",
+      "S19/stickers/stk_time_castle.svg",
+      "S19/stickers/stk_time_windmill.svg",
+      "S19/stickers/stk_time_train.svg",
+      "S19/stickers/stk_time_telescope.svg"
+     ],
+     "sozluk": {
+      "stk_time_pyramid": [
+       "pyramid",
+       "piramit"
+      ],
+      "stk_time_ship": [
+       "ship",
+       "gemi"
+      ],
+      "stk_time_castle": [
+       "castle",
+       "kale"
+      ],
+      "stk_time_windmill": [
+       "windmill",
+       "yel değirmeni"
+      ],
+      "stk_time_train": [
+       "train",
+       "tren"
+      ],
+      "stk_time_telescope": [
+       "telescope",
+       "teleskop"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "senlik",
+   "ad": "Şenlik",
+   "en": "Carnival",
+   "ikon": "S20/ui/icons/carnival_wheel.svg",
+   "sahne": "S20/scenes/scene_grand_carnival_square.svg",
+   "pencere": "Büyük Şenlik Meydanı",
+   "gruplar": [
+    {
+     "ad": "Şenlik Meydanı",
+     "alt": "Dönme dolap, atlıkarınca ve daha fazlası.",
+     "kartlar": [
+      "S20/stickers/stk_carn_ferris_wheel.svg",
+      "S20/stickers/stk_carn_carousel.svg",
+      "S20/stickers/stk_carn_tent.svg",
+      "S20/stickers/stk_carn_balloon_bunch.svg",
+      "S20/stickers/stk_fest_popcorn.svg",
+      "S20/stickers/stk_fest_cotton_candy.svg",
+      "S20/stickers/stk_fest_star_pinwheel.svg",
+      "S20/stickers/stk_fest_magic_drum.svg",
+      "S20/stickers/stk_fest_jubilee_cake.svg"
+     ],
+     "sozluk": {
+      "stk_carn_ferris_wheel": [
+       "Ferris wheel",
+       "dönme dolap"
+      ],
+      "stk_carn_carousel": [
+       "carousel",
+       "atlıkarınca"
+      ],
+      "stk_carn_tent": [
+       "tent",
+       "çadır"
+      ],
+      "stk_carn_balloon_bunch": [
+       "balloons",
+       "balonlar"
+      ],
+      "stk_fest_popcorn": [
+       "popcorn",
+       "patlamış mısır"
+      ],
+      "stk_fest_cotton_candy": [
+       "cotton candy",
+       "pamuk şeker"
+      ],
+      "stk_fest_star_pinwheel": [
+       "pinwheel",
+       "rüzgâr gülü"
+      ],
+      "stk_fest_magic_drum": [
+       "drum",
+       "davul"
+      ],
+      "stk_fest_jubilee_cake": [
+       "cake",
+       "pasta"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "kutuphane",
+   "ad": "Kütüphane & Kukla",
+   "en": "Library & Puppets",
+   "ikon": "S21/ui/icons/library_book.svg",
+   "sahne": "S21/scenes/scene_cozy_library_hall.svg",
+   "pencere": "Sıcak Kütüphane Salonu",
+   "gruplar": [
+    {
+     "ad": "Kütüphanede",
+     "alt": "Kitap köşesinde neler var?",
+     "kartlar": [
+      "S21/stickers/stk_lib_open_book.svg",
+      "S21/stickers/stk_lib_bookmark.svg",
+      "S21/stickers/stk_lib_reading_lamp.svg",
+      "S21/stickers/stk_lib_bookshelf.svg",
+      "S21/stickers/stk_lib_owl_friend.svg"
+     ],
+     "sozluk": {
+      "stk_lib_open_book": [
+       "book",
+       "kitap"
+      ],
+      "stk_lib_bookmark": [
+       "bookmark",
+       "kitap ayracı"
+      ],
+      "stk_lib_reading_lamp": [
+       "lamp",
+       "lamba"
+      ],
+      "stk_lib_bookshelf": [
+       "bookshelf",
+       "kitaplık"
+      ],
+      "stk_lib_owl_friend": [
+       "owl",
+       "baykuş"
+      ]
+     }
+    },
+    {
+     "ad": "Kukla Dostları",
+     "alt": "Hangi kukla sahneye çıksın?",
+     "kartlar": [
+      "S21/stickers/stk_pup_fox.svg",
+      "S21/stickers/stk_pup_bunny.svg",
+      "S21/stickers/stk_pup_bear.svg",
+      "S21/stickers/stk_pup_cat.svg",
+      "S21/stickers/stk_pup_frog.svg",
+      "S21/stickers/stk_pup_star_king.svg"
+     ],
+     "sozluk": {
+      "stk_pup_fox": [
+       "fox",
+       "tilki"
+      ],
+      "stk_pup_bunny": [
+       "bunny",
+       "tavşan"
+      ],
+      "stk_pup_bear": [
+       "bear",
+       "ayı"
+      ],
+      "stk_pup_cat": [
+       "cat",
+       "kedi"
+      ],
+      "stk_pup_frog": [
+       "frog",
+       "kurbağa"
+      ],
+      "stk_pup_star_king": [
+       "king",
+       "kral"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "oyuncak",
+   "ad": "Terzi & Oyuncakçı",
+   "en": "Tailor & Toymaker",
+   "ikon": "S22/ui/icons/toy_blocks.svg",
+   "sahne": "S22/scenes/scene_toymaker_workshop.svg",
+   "pencere": "Oyuncakçının Atölyesi",
+   "gruplar": [
+    {
+     "ad": "Oyuncak Rafı",
+     "alt": "Ustanın yaptığı oyuncaklar.",
+     "kartlar": [
+      "S22/stickers/stk_toy_rocking_horse.svg",
+      "S22/stickers/stk_toy_friendly_robot.svg",
+      "S22/stickers/stk_toy_plush_teddy.svg",
+      "S22/stickers/stk_toy_wooden_train.svg",
+      "S22/stickers/stk_toy_music_box.svg",
+      "S22/stickers/stk_toy_rainbow_rings.svg"
+     ],
+     "sozluk": {
+      "stk_toy_rocking_horse": [
+       "rocking horse",
+       "sallanan at"
+      ],
+      "stk_toy_friendly_robot": [
+       "robot",
+       "robot"
+      ],
+      "stk_toy_plush_teddy": [
+       "teddy bear",
+       "oyuncak ayı"
+      ],
+      "stk_toy_wooden_train": [
+       "train",
+       "tren"
+      ],
+      "stk_toy_music_box": [
+       "music box",
+       "müzik kutusu"
+      ],
+      "stk_toy_rainbow_rings": [
+       "rings",
+       "halkalar"
+      ]
+     }
+    },
+    {
+     "ad": "Terzinin Kutusu",
+     "alt": "Düğme, kurdele, yün yumağı.",
+     "kartlar": [
+      "S22/stickers/stk_craft_heart_button.svg",
+      "S22/stickers/stk_craft_rainbow_ribbon.svg",
+      "S22/stickers/stk_craft_yarn_ball.svg",
+      "S22/stickers/stk_craft_star_patch.svg",
+      "S22/stickers/stk_craft_flower_stitch.svg",
+      "S22/stickers/stk_craft_crown_emblem.svg"
+     ],
+     "sozluk": {
+      "stk_craft_heart_button": [
+       "button",
+       "düğme"
+      ],
+      "stk_craft_rainbow_ribbon": [
+       "ribbon",
+       "kurdele"
+      ],
+      "stk_craft_yarn_ball": [
+       "yarn",
+       "yün"
+      ],
+      "stk_craft_star_patch": [
+       "star",
+       "yıldız"
+      ],
+      "stk_craft_flower_stitch": [
+       "flower",
+       "çiçek"
+      ],
+      "stk_craft_crown_emblem": [
+       "crown",
+       "taç"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "gozlem",
+   "ad": "Doğa Gözlemi",
+   "en": "Nature Watch",
+   "ikon": "S23/ui/icons/binoculars.svg",
+   "sahne": "S23/scenes/scene_birdwatch_tower.svg",
+   "pencere": "Kuş Gözlem Kulesi",
+   "gruplar": [
+    {
+     "ad": "Kim Var Orada?",
+     "alt": "Dürbünle bak, dokun, adını dinle.",
+     "kartlar": [
+      "S23/stickers/stk_bird_robin.svg",
+      "S23/stickers/stk_bird_bluejay.svg",
+      "S23/stickers/stk_bird_owl_chick.svg",
+      "S23/stickers/stk_nature_hedgehog.svg",
+      "S23/stickers/stk_nature_duckling.svg",
+      "S23/stickers/stk_nature_squirrel.svg"
+     ],
+     "sozluk": {
+      "stk_bird_robin": [
+       "robin",
+       "kızılgerdan"
+      ],
+      "stk_bird_bluejay": [
+       "blue jay",
+       "alakarga"
+      ],
+      "stk_bird_owl_chick": [
+       "owl",
+       "baykuş"
+      ],
+      "stk_nature_hedgehog": [
+       "hedgehog",
+       "kirpi"
+      ],
+      "stk_nature_duckling": [
+       "duckling",
+       "ördek yavrusu"
+      ],
+      "stk_nature_squirrel": [
+       "squirrel",
+       "sincap"
+      ]
+     }
+    },
+    {
+     "ad": "Gözlemcinin Çantası",
+     "alt": "Doğa kâşifinin araçları.",
+     "kartlar": [
+      "S23/stickers/stk_gear_binoculars.svg",
+      "S23/stickers/stk_gear_toy_camera.svg",
+      "S23/stickers/stk_gear_magnifying_leaf.svg",
+      "S23/stickers/stk_gear_birdhouse.svg",
+      "S23/stickers/stk_gear_acorn_compass.svg",
+      "S23/stickers/stk_gear_sunflower_frame.svg"
+     ],
+     "sozluk": {
+      "stk_gear_binoculars": [
+       "binoculars",
+       "dürbün"
+      ],
+      "stk_gear_toy_camera": [
+       "camera",
+       "fotoğraf makinesi"
+      ],
+      "stk_gear_magnifying_leaf": [
+       "leaf",
+       "yaprak"
+      ],
+      "stk_gear_birdhouse": [
+       "birdhouse",
+       "kuş evi"
+      ],
+      "stk_gear_acorn_compass": [
+       "compass",
+       "pusula"
+      ],
+      "stk_gear_sunflower_frame": [
+       "sunflower",
+       "ayçiçeği"
+      ]
+     }
+    }
+   ]
   }
  ]
 }
