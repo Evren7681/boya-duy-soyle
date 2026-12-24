@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-23.97` (Sprint 10: hızlı açılış); 2026-12-24'te yayınlandı, 77 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-24.98` (Sprint 11) — kullanıcı onayı bekleniyor |
+| **Canlıda** | `2026-12-24.98` (Sprint 11: ilk stil dosyası, anında açılış resmi, cihaz sağlık kartı); 2026-12-24'te yayınlandı, 78 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
 | **`main` üzerinde** | `.98` (132 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
