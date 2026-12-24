@@ -3987,7 +3987,7 @@ html.quiet .a7-st small,html.quiet .a7-pash small{display:none}
 html[data-motion=r] .a7-stampfx{display:none}
 /* Umi'nin Boya Dersi (boya-malzeme.js): malzeme çubuğu, ders şeridi, çarpma karışımlı katman */
 .bm-tray{margin:0 0 8px}.bm-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 8px}.bm-cur svg{width:30px;height:30px;display:block}
-#color .hdr .bm-pmed{display:flex;align-items:center;justify-content:center}#color .hdr .bm-pmed[aria-expanded=true]{background:#ffd84d}
+#color #page .bm-pmed{position:absolute;top:8px;right:8px;z-index:3;width:56px;height:56px;min-height:0;border-radius:50%;border:3px solid #1d2a6b;background:#fffdf5;box-shadow:0 4px 0 #1d2a6b;display:flex;align-items:center;justify-content:center;padding:0}#color #page .bm-pmed[aria-expanded=true]{background:#ffd84d}
 #color .bm-t{position:relative;min-height:64px;padding:4px 2px;border:3px solid #1d2a6b;border-radius:16px;background:#fffdf5;color:#1d2a6b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;font-size:12px;font-weight:700;line-height:1.1}
 #color .bm-t.on{background:#ffd84d;box-shadow:0 0 0 3px #fff,0 0 0 6px #1d2a6b}
 .bm-ic svg{width:34px;height:34px;display:block}

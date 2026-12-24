@@ -24,8 +24,8 @@
   // ---------- araç çubuğu ----------
   function bar(){const dock=$m('pDock');if(!dock||$m('mdBar'))return;
     const pal=$m('pal'),tools=$m('pTools');if(!pal||!tools)return;
-        // Fırça düğmesi üst çubukta (ses düğmesinin yanında): palet ve araç sırası (3–4 yaş kuralları, dar ekran) olduğu gibi kalır
-    const put=()=>{if($m('pMed')||!allowed())return;const say=$m('sayWord');if(!say)return;say.insertAdjacentHTML('beforebegin',`<button class="round bm-pmed" id="pMed" aria-label="Fırça: boya malzemeleri" aria-expanded="${open}"><span class="bm-cur" aria-hidden="true"></span></button>`);
+        // Fırça düğmesi resmin sağ üst köşesinde (resim yeniden çizilince geri eklenir): üst çubuk, palet ve araç sırası olduğu gibi kalır
+    const put=()=>{if($m('pMed')||!allowed())return;const pg=$m('page');if(!pg)return;pg.insertAdjacentHTML('beforeend',`<button class="bm-pmed" id="pMed" aria-label="Fırça: boya malzemeleri" aria-expanded="${open}"><span class="bm-cur" aria-hidden="true"></span></button>`);
       $m('pMed').onclick=e=>{e.stopPropagation();SFX.tap();tray(!open)};barState()};
     PUT=put;put();
     pal.insertAdjacentHTML('beforebegin',`<div class="bm-tray" id="mdTray" hidden><div class="bm-bar" id="mdBar" role="group" aria-label="Boya malzemeleri">${TOOLS.map(t=>`<button class="bm-t" data-md="${t.k}" aria-label="${t.tr}" aria-pressed="false"><span class="bm-ic">${t.ic}</span><span class="qtx">${t.tr}</span><i class="bm-ok" aria-hidden="true" hidden>✓</i></button>`).join('')}</div>
@@ -41,7 +41,7 @@
   // ---------- katman yerleşimi ----------
   const allowed=()=>{try{return !!ptools().texture}catch(e){return true}};
   function mount(){if(typeof scr==='undefined'||scr!=='color'||!pic)return;bar();{const b=$m('pMed');if(b&&!allowed())b.remove();else if(!b&&allowed()&&PUT)PUT()}if(!allowed()){tray(false);if(MED().tool!=='fill'){MED().tool='fill'}}barState();const host=$m('page');if(!host)return;M=null;host.querySelectorAll('.bm-ov').forEach(x=>x.remove());
-    const m=MED();if(m.tool==='fill'){overlay(host);return}build(host)}
+    const m=MED();if(m.tool==='fill')overlay(host);else build(host);if(PUT&&allowed())PUT()}
   // kova kipinde: kayıtlı malzeme katmanı resmin üstünde (dokunmayı geçirir)
   function overlay(host){if(!MED().has[pic.id])return;const p=pic;layer(p.id).then(u=>{if(!u||pic!==p||MED().tool!=='fill')return;const box=host.querySelector('.fpage')||host.querySelector('svg');if(!box)return;
       const im=document.createElement('img');im.className='bm-ov';im.alt='';im.src=u;im.style.cssText=`left:${box.offsetLeft}px;top:${box.offsetTop}px;width:${box.offsetWidth}px;height:${box.offsetHeight}px`;host.appendChild(im)})}
