@@ -37,8 +37,8 @@ const fs=require('fs'),path=require('path');const {chromium}=require('playwright
   await open.clr(p);await p.click('[data-kb="thanks"]');await p.waitForTimeout(300);if(!/Thank you for fixing/.test(await open.said(p)))fail('teşekkür kitabı okunmadı');
   // ---- A: kardeş mektubu ----
   const me=await E(p,()=>{profiles.push({id:'kardes1',name:'Deniz'});return pid});
-  await E(p,()=>BDS_AT7.open('mektup'));await p.waitForSelector('[data-ms="kardes1"]',{timeout:6000}).catch(()=>fail('kardeş alıcı olarak görünmüyor'));
-  await p.click('[data-mp="0"]');await p.click('[data-ms="kardes1"]');await p.click('#a15Send');await p.waitForTimeout(300);
+  await E(p,()=>BDS_AT7.open('mektup'));await p.waitForSelector('[data-msib="kardes1"]',{timeout:6000}).catch(()=>fail('kardeş alıcı olarak görünmüyor'));
+  await p.click('[data-mp="0"]');await p.click('[data-msib="kardes1"]');await p.click('#a15Send');await p.waitForTimeout(300);
   const sm=await E(p,()=>JSON.parse(localStorage.getItem('bds_sibmail')||'[]'));if(!(sm.length===1&&sm[0].to==='kardes1'))fail('kardeş mektubu kaydedilmedi');
   // kardeş profiline geçince zarf hemen ana ekranda
   await E(p,()=>{load('kardes1');__t.show('hub')});await p.waitForTimeout(900);await E(p,()=>__t.show('hub'));await p.waitForSelector('#hubMail',{timeout:6000}).catch(()=>fail('kardeşin ana ekranında zarf yok'));

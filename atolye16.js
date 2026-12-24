@@ -18,7 +18,7 @@
   // ---------- 1) Şenlik Meydanı ----------
   const IT=[['f_tent','tent','çadır'],['f_wheel','Ferris wheel','dönme dolap'],['f_balloon','balloons','balonlar'],['f_carousel','carousel','atlıkarınca'],['f_lantern','lantern','fener'],
     ['f_pinwheel','pinwheel','rüzgâr gülü'],['f_popcorn','popcorn','patlamış mısır'],['f_candy','cotton candy','pamuk şeker'],['f_cake','cake','pasta']];
-  const TASK=[['f_balloon',3,'three','üç'],['f_lantern',2,'two','iki'],['f_pinwheel',2,'two','iki'],['f_tent',2,'two','iki']];
+  const TASK=[['f_balloon',3,'three','üç','balloons'],['f_lantern',2,'two','iki','lanterns'],['f_pinwheel',2,'two','iki','pinwheels'],['f_tent',2,'two','iki','tents']];
   const MAX=12;
   function senlik(){H.title('Şenlik Meydanı');const y=young();S={k:'senlik',items:[],beat:0,task:null,tdone:0,L:y?IT.slice(0,6):IT};
     body().innerHTML=`<div class="a7-stage a16-sq" id="a16Sq">${bg('s_square')}<span class="a16-conf" aria-hidden="true"></span><span class="a7-ch a7-chR a16-host">${art('c_umi_host')}</span></div>
@@ -26,8 +26,8 @@
       <div class="a16-tray" id="a16Tray">${S.L.map(x=>`<button class="a16-it" data-sq="${x[0]}" aria-label="${esc(cap(x[2]))}">${art(x[0])}<b>${esc(cap(x[2]))}</b></button>`).join('')}</div>
       <div class="a7-row"><button class="a16-drum" id="a16Drum" aria-label="Davul çal">${art('f_drum')}</button><button class="a7-b" id="a16Go" disabled>${qBtn('🎉','Şenlik başlasın')}</button><button class="a7-b" id="a16Clr">${qBtn('🧹','Temizle')}</button>${back}</div>`;
     guide('Let us make a carnival! Tap a toy to put it in the square.','Haydi şenlik kuralım! Meydana koymak için bir eşyaya dokun.');if(!y)newTask();bindSq()}
-  function newTask(){const T=TASK[(S.tdone+Math.floor(Math.random()*TASK.length))%TASK.length],it=IT.find(x=>x[0]===T[0]);S.task={k:T[0],n:T[1]};
-    $a('a16Task').innerHTML=`<span class="a16-ti" aria-hidden="true">${art(T[0])}</span><span><b lang="en">Put ${T[2]} ${it[1]}!</b><small>${cap(T[3])} tane ${it[2]} koy!</small></span>`;
+  function newTask(){const T=TASK[(S.tdone+Math.floor(Math.random()*TASK.length))%TASK.length],it=IT.find(x=>x[0]===T[0]);S.task={k:T[0],n:T[1],pl:T[4]};
+    $a('a16Task').innerHTML=`<span class="a16-ti" aria-hidden="true">${art(T[0])}</span><span><b lang="en">Put ${T[2]} ${T[4]}!</b><small>${cap(T[3])} tane ${it[2]} koy!</small></span>`;
     $a('a16Task').classList.remove('ok')}
   function add(k){if(!S||S.k!=='senlik')return;if(S.items.length>=MAX){guide('What a big carnival!','Kocaman bir şenlik oldu!');return}const it=IT.find(x=>x[0]===k),i=S.items.length;
     const x=12+(i*23)%76,y=30+((i*37)%50);S.items.push({k,x,y});SFX.pop();
@@ -35,7 +35,7 @@
     guide(cap(it[1])+'!',cap(it[2])+'!');try{H.hw(it[1],it[2],'senlik',k)}catch(e){}
     $a('a16Go').disabled=S.items.length<3;checkTask()}
   function checkTask(){const T=S.task;if(!T)return;const n=S.items.filter(x=>x.k===T.k).length;if(n>=T.n){const it=IT.find(x=>x[0]===T.k);SFX.ok();$a('a16Task').classList.add('ok');
-    guide(`Yes! ${n} ${it[1]}! Well done!`,`Evet! ${n} tane ${it[2]}! Aferin!`);S.tdone++;S.task=null;setTimeout(()=>{if(S&&S.k==='senlik')newTask()},1800)}}
+    guide(`Yes! ${n} ${T.pl}! Well done!`,`Evet! ${n} tane ${it[2]}! Aferin!`);S.tdone++;S.task=null;setTimeout(()=>{if(S&&S.k==='senlik')newTask()},1800)}}
   function drum(){if(!S||S.k!=='senlik')return;S.beat++;try{tone(S.beat%2?110:147,0,.18,'triangle',.28,null,true);tone(S.beat%2?220:294,.02,.08,'sine',.08,null,true)}catch(e){}
     const q=$a('a16Sq');q.classList.remove('boom');void q.offsetWidth;q.classList.add('boom');if(S.beat%4===1)guide('Boom, boom!','Bum, bum!')}
   function bindSq(){const q=$a('a16Sq');let d=null;
@@ -56,11 +56,12 @@
   const TOOL={sew:['İğne','needle','<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 L36 12" stroke="#5b6aa0" stroke-width="4" stroke-linecap="round"/><ellipse cx="38" cy="10" rx="4" ry="2.5" transform="rotate(-45 38 10)" fill="none" stroke="#5b6aa0" stroke-width="2.5"/><path d="M38 10 C46 22 30 30 22 42" fill="none" stroke="#e8453c" stroke-width="2.5"/></svg>'],
     screw:['Tornavida','screwdriver','<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="27" width="16" height="13" rx="4" transform="rotate(-45 16 33)" fill="#f2c21b" stroke="#1d2a6b" stroke-width="2.5"/><path d="M22 26 L38 10" stroke="#5b6aa0" stroke-width="4.5" stroke-linecap="round"/><path d="M36 8 L40 12" stroke="#1d2a6b" stroke-width="3"/></svg>'],
     brush:['Fırça','paintbrush','<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 40 L28 22" stroke="#a8743f" stroke-width="5" stroke-linecap="round"/><path d="M27 15 L33 21 L40 14 C43 11 38 6 35 9 Z" fill="#2f6fd6" stroke="#1d2a6b" stroke-width="2.5"/></svg>']};
-  const TOYS=[{k:'t_teddy',en:'teddy bear',tr:'oyuncak ayı',s:[['sew','button','düğmesi','p_button'],['brush','color','rengi','']]},
-    {k:'t_train',en:'train',tr:'tren',s:[['screw','wheel','tekerleği',''],['brush','paint','boyası','']]},
-    {k:'t_robot',en:'robot',tr:'robot',s:[['screw','arm','kolu',''],['sew','scarf','atkısı','p_yarn']]},
-    {k:'t_horse',en:'rocking horse',tr:'sallanan at',s:[['screw','leg','bacağı',''],['brush','paint','boyası','']]},
-    {k:'t_music',en:'music box',tr:'müzik kutusu',s:[['screw','key','anahtarı',''],['sew','ribbon','kurdelesi','p_star']]}];
+  // adım: [alet, İngilizce parça, Türkçe parça (teşekkür kitabı), çizim, Türkçe cümle]
+  const TOYS=[{k:'t_teddy',en:'teddy bear',tr:'oyuncak ayı',s:[['sew','button','düğmemi','p_button','Ayıcığın düğmesi kopmuş.'],['brush','color','rengimi','','Ayıcığın rengi solmuş.']]},
+    {k:'t_train',en:'train',tr:'tren',s:[['screw','wheel','tekerleğimi','','Trenin tekerleği gevşemiş.'],['brush','paint','boyamı','','Trenin boyası solmuş.']]},
+    {k:'t_robot',en:'robot',tr:'robot',s:[['screw','arm','kolumu','','Robotun kolu gevşemiş.'],['sew','scarf','atkımı','p_yarn','Robotun atkısı sökülmüş.']]},
+    {k:'t_horse',en:'rocking horse',tr:'sallanan at',s:[['screw','leg','bacağımı','','Sallanan atın bacağı gevşemiş.'],['brush','paint','boyamı','','Sallanan atın boyası solmuş.']]},
+    {k:'t_music',en:'music box',tr:'müzik kutusu',s:[['screw','key','anahtarımı','','Müzik kutusunun anahtarı gevşemiş.'],['sew','ribbon','kurdelemi','p_star','Müzik kutusunun kurdelesi sökülmüş.']]}];
   function tamir(){H.title('Oyuncak Tamiri');const y=young();S={k:'tamir',L:sh(TOYS).slice(0,y?2:3),n:0,step:0,tries:0,lock:false};
     body().innerHTML=`<div class="a7-stage a16-bench" id="a16Bench">${bg('s_toyshop')}<span class="a16-toy broken" id="a16Toy" aria-hidden="true"></span><span class="a16-need" id="a16Need" aria-hidden="true"></span>
       <span class="a7-ch a7-chL a16-smith">${art('c_umi_toy')}</span><span class="a14-bub a16-bub" id="a16Bub"></span></div>
@@ -68,18 +69,18 @@
       <div class="a7-row">${back}</div>`;tNext()}
   function tNext(){const t=S.L[S.n];if(!t)return tEnd();S.step=0;S.tries=0;S.lock=false;const e=$a('a16Toy');e.className='a16-toy broken';e.innerHTML=art(t.k);tStep()}
   function tStep(){const t=S.L[S.n],s=t.s[S.step];S.tries=0;document.querySelectorAll('[data-tool]').forEach(b=>b.classList.remove('a7-glow','dim'));
-    $a('a16Need').innerHTML=s[3]?art(s[3]):'<i>?</i>';const en=`Oh no! The ${t.en} needs help with its ${s[1]}. Which tool?`,tr=`Eyvah! ${cap(t.tr)} ${s[2]} için yardım istiyor. Hangi alet?`;
+    $a('a16Need').innerHTML=s[3]?art(s[3]):'<i>?</i>';const en=`Oh no! The ${t.en} needs help with its ${s[1]}. Which tool?`,tr=`Eyvah! ${s[4]} Hangi alet?`;
     $a('a16Bub').innerHTML=`<b>${esc(en)}</b><small>${esc(tr)}</small>`;guide(en,tr)}
   function tPick(k){if(!S||S.k!=='tamir'||S.lock)return;const t=S.L[S.n],s=t.s[S.step],b=document.querySelector(`[data-tool="${k}"]`);
     if(k===s[0]){S.lock=true;SFX.ok();b.classList.add('a16-use');setTimeout(()=>b.classList.remove('a16-use'),600);try{H.hw(TOOL[k][1],TOOL[k][0].toLowerCase(),'tamir')}catch(e){}
       const last=S.step>=(young()?0:t.s.length-1),e=$a('a16Toy');
-      if(!last){S.step++;e.classList.replace('broken','half');guide(`Good! Now the ${t.s[S.step][1]}.`,`Güzel! Şimdi ${t.s[S.step][2]}.`);setTimeout(()=>{if(S&&S.k==='tamir'){S.lock=false;tStep()}},1300);return}
-      e.className='a16-toy fixed';$a('a16Need').innerHTML='';SFX.win();const en=`Thank you for fixing me! I am a happy ${t.en} again!`,tr=`Beni tamir ettiğin için teşekkürler! Yine mutlu bir ${t.tr}yım!`;
+      if(!last){S.step++;e.classList.replace('broken','half');guide(`Good! Now the ${t.s[S.step][1]}.`,`Güzel! Şimdi de: ${t.s[S.step][4]}`);setTimeout(()=>{if(S&&S.k==='tamir'){S.lock=false;tStep()}},1300);return}
+      e.className='a16-toy fixed';$a('a16Need').innerHTML='';SFX.win();const en=`Thank you for fixing me! I am a happy ${t.en} again!`,tr=`Beni tamir ettiğin için teşekkürler! Yine çok mutluyum!`;
       $a('a16Bub').innerHTML=`<b>${esc(en)}</b><small>${esc(tr)}</small>`;guide(`Thank you for fixing me!`,`Beni tamir ettiğin için teşekkürler!`);
       try{H.hw(t.en,t.tr,'tamir',t.k)}catch(e){}st().fx.push({k:t.k,en:t.en,tr:t.tr,part:t.s[0][1],ptr:t.s[0][2],t:Date.now()});while(st().fx.length>20)st().fx.shift();save();gun('tamir',t.en,t.tr,t.k);
       S.n++;setTimeout(()=>{if(S&&S.k==='tamir')tNext()},2200);return}
     SFX.tap();S.tries++;b.classList.add('dim');const R=TOOL[s[0]];
-    guide(`Hmm, a ${TOOL[k][1]} is not for this. Try another tool!`,S.tries>1?`${cap(s[2])} için ${R[0].toLowerCase()} lazım.`:'Hımm, başka bir alet deneyelim!');
+    guide(`Hmm, a ${TOOL[k][1]} is not for this. Try another tool!`,S.tries>1?`Bunun için ${R[0].toLowerCase()} lazım.`:'Hımm, başka bir alet deneyelim!');
     if(S.tries>1){const r=document.querySelector(`[data-tool="${s[0]}"]`);if(r)r.classList.add('a7-glow')}}
   function tEnd(){SFX.win();guide('All the toys are happy! You are a little toy doctor!','Bütün oyuncaklar mutlu! Sen minik bir oyuncak doktorusun!');try{celebrate(()=>{})}catch(e){}
     $a('a16Tools').innerHTML='';const first=H.badge('tamir');H.done(first?'m_tamir':'','Oyuncak ustası','Toy fixer','tamir',()=>tamir())}

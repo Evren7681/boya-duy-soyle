@@ -7,12 +7,19 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-24.103` (Sprint 15); 2026-12-24'te yayınlandı, 85 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.103` (139 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-24.104` (Sprint 16: Şenlik Meydanı, Oyuncak Tamiri, kardeş mektubu) — kullanıcı onayı bekleniyor |
+| **`main` üzerinde** | `.104` (140 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.104` Sprint 16 "Kasabada şenlik ve tamir" (tasarım seçimi Claude'a bırakıldı)**
+   - `atolye16.js` (+ `atolye16-svg.js`, `npm run atolye16`; Keşif ve hikâye rafı): **Şenlik Meydanı** (tepsiden eşya ekle, sürükle, davul; 5–7 yaşta sayı görevi; Sanat Duvarı'na kaydet),
+     **Oyuncak Tamiri** (iğne / tornavida / fırça; 3–4 yaş tek adım, 5–7 iki adım). Tamir edilen oyuncak Kütüphane'de "Teşekkürler dostum!" kitabıyla döner (`BDS_EXTRA_BOOKS`; sayfada `art` alanı).
+   - Kardeş mektubu: Mektup Yaz'da aynı cihazdaki diğer çocuk profili alıcı (`localStorage bds_sibmail`, `data-msib`); kardeşin ana ekranında zarf hemen çıkar.
+   - Aylık mektup (`kelime-rafi.js` `month().ex`): kitaplar, Müzem, Doğa Albümü, mektuplar, aile kaydı, tamir, şenlik. Günlük: şenlik / tamir anıları.
+   - Test `tests/atolye16.cjs` (gec.js'teki her modül ve atölye görseli sw.js CORE'da: çevrimdışı denetimi dahil).
+   - Ad çakışmaları dersi: `data-tl` Trafik'in, `data-ms` Mevsimler'in, `data-bk` Mühendis'in; yeni atölyede yeni ad seç.
 1. **`.103` Sprint 15 "Kasabada yaşayan anılar" (kullanıcı seçimi Claude'a bıraktı: F1 · B1 · A · B)**
    - `atolye15.js` (+ `atolye15-svg.js`, `npm run atolye15`; Keşif ve hikâye rafı): **Doğa Fotoğrafçısı** (ortada sabit kare, hayvan geçer, deklanşör → Doğa Albümü; hareket azaltılmışsa adım adım),
      **Mektup Yaz** (resim + dost → ertesi gün ana ekranda zarf `#hubMail`, cevap `#mailOv`; P.at15.mail), **Kasaba Günlüğü** (`#stopGun` uyku ekranında, ritüelle birlikte; ebeveyn `#pGun` sohbet sorusu; anılar `BDS_GUN.add`),

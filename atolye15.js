@@ -80,7 +80,7 @@
   const thumb=m=>m.img?`<img alt="" src="${m.img}">`:m.pic?svgOf(byId(m.pic)):'';
   async function mektup(){H.title('Mektup Yaz');S={k:'mektup',pic:null,fr:null,L:[]};body().innerHTML='<p class="kk-load">…</p>';S.L=await picks();if(!S||S.k!=='mektup')return;
     body().innerHTML=`<h3 class="a15-h">1 · Resmini seç <small lang="en">Pick your picture</small></h3><div class="a15-pk" id="a15Pk">${S.L.map((m,i)=>`<button class="a15-pc" data-mp="${i}" aria-label="${esc(m.tr||'resmim')}">${thumb(m)}</button>`).join('')}</div>
-      <h3 class="a15-h">2 · Kime gitsin? <small lang="en">Who is it for?</small></h3><div class="a15-pk a15-fr">${sibs().map(p=>`<button class="a15-pc a15-sib" data-ms="${esc(p.id)}" aria-label="${esc(p.name)}"><span class="a15-av" aria-hidden="true">${esc(String(p.name||'?').charAt(0).toUpperCase())}</span><b>${esc(p.name)}</b></button>`).join('')}${FRS.map((f,i)=>`<button class="a15-pc" data-mf="${i}" aria-label="${f[2]}">${art(f[0])}<b>${f[2]}</b></button>`).join('')}</div>
+      <h3 class="a15-h">2 · Kime gitsin? <small lang="en">Who is it for?</small></h3><div class="a15-pk a15-fr">${sibs().map(p=>`<button class="a15-pc a15-sib" data-msib="${esc(p.id)}" aria-label="${esc(p.name)}"><span class="a15-av" aria-hidden="true">${esc(String(p.name||'?').charAt(0).toUpperCase())}</span><b>${esc(p.name)}</b></button>`).join('')}${FRS.map((f,i)=>`<button class="a15-pc" data-mf="${i}" aria-label="${f[2]}">${art(f[0])}<b>${f[2]}</b></button>`).join('')}</div>
       <div class="a7-row"><button class="a7-b a15-send" id="a15Send" disabled>${qBtn('✉️','Mektubu gönder')}</button>${back}</div>`;
     guide('Pick a picture and a friend. Your letter will go to them!','Bir resim ve bir dost seç. Mektubun ona gidecek!')}
   function mSel(){const ok=S.pic!=null&&(S.fr!=null||S.sib);$a('a15Send').disabled=!ok}
@@ -153,9 +153,9 @@
   // ---------- olaylar ----------
   $('at7').addEventListener('click',e=>{const t=e.target;let b;
     if(t.closest('#a15Shut'))return shoot();
-    if((b=t.closest('[data-mp]'))){S.pic=+b.dataset.mp;SFX.tap();document.querySelectorAll('[data-mp]').forEach(x=>x.classList.toggle('on',x===b));const m=S.L[S.pic];if(m&&m.en)guide(cap(m.en)+'!',cap(m.tr)+'!');return mSel()}
-    if((b=t.closest('[data-ms]'))){S.sib=b.dataset.ms;S.fr=null;SFX.tap();document.querySelectorAll('[data-mf],[data-ms]').forEach(x=>x.classList.toggle('on',x===b));const p=sibs().find(x=>x.id===S.sib);if(p)guide(p.name+'!',p.name+'!');return mSel()}
-    if((b=t.closest('[data-mf]'))){S.fr=+b.dataset.mf;S.sib=null;SFX.tap();document.querySelectorAll('[data-mf],[data-ms]').forEach(x=>x.classList.toggle('on',x===b));const f=FRS[S.fr];guide(f[1]+'!',f[2]+'!');return mSel()}
+    if((b=t.closest('[data-mp]'))&&S&&S.k==='mektup'){S.pic=+b.dataset.mp;SFX.tap();document.querySelectorAll('[data-mp]').forEach(x=>x.classList.toggle('on',x===b));const m=S.L[S.pic];if(m&&m.en)guide(cap(m.en)+'!',cap(m.tr)+'!');return mSel()}
+    if((b=t.closest("[data-msib]"))&&S&&S.k==='mektup'){S.sib=b.dataset.msib;S.fr=null;SFX.tap();document.querySelectorAll("[data-mf],[data-msib]").forEach(x=>x.classList.toggle('on',x===b));const p=sibs().find(x=>x.id===S.sib);if(p)guide(p.name+'!',p.name+'!');return mSel()}
+    if((b=t.closest('[data-mf]'))&&S&&S.k==='mektup'){S.fr=+b.dataset.mf;S.sib=null;SFX.tap();document.querySelectorAll("[data-mf],[data-msib]").forEach(x=>x.classList.toggle('on',x===b));const f=FRS[S.fr];guide(f[1]+'!',f[2]+'!');return mSel()}
     if(t.closest('#a15Send'))return mSend()});
   room('foto','i_foto','Doğa Fotoğrafçısı','Nature photographer',foto);room('mektup','i_mektup','Mektup Yaz','Write a letter',mektup);
   [['foto','m_foto','Minik doğa fotoğrafçısı'],['mektup','m_bird','Kuş dostu']].forEach(b=>A7.addBadge(b));
