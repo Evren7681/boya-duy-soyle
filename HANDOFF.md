@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-24.103` (Sprint 15); 2026-12-24'te yayınlandı, 85 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-24.104` (Sprint 16: Şenlik Meydanı, Oyuncak Tamiri, kardeş mektubu) — kullanıcı onayı bekleniyor |
+| **Canlıda** | `2026-12-24.104` (Sprint 16); 2026-12-24'te yayınlandı, 87 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
 | **`main` üzerinde** | `.104` (140 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
