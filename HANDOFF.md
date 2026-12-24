@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-24.100` (Sprint 13 + Umi'nin Boya Dersi); 2026-12-24'te yayınlandı, 80 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-24.101` (A2 Kelime Rafı + B2 aylık mektup) — kullanıcı onayı bekleniyor |
+| **Canlıda** | `2026-12-24.101` (Kelime Rafım + aylık mektup); 2026-12-24'te yayınlandı, 81 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
 | **`main` üzerinde** | `.101` (137 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
