@@ -43,5 +43,5 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
     if((await q.locator('[data-gb]').count())!==2)fail('3 yaşta kutu sayısı 2 değil');await E(q,()=>BDS_AT7.open('doktor'));await q.waitForSelector('[data-dt="sense"]');await q.click('[data-dt="sense"]');if((await q.locator('[data-sn]').count())!==2)fail('3 yaşta duyu seçeneği 2 değil');await q.close()}
   // Hazinem
   await E(p,()=>{__t.P.albTop='st';__t.save();__t.show('album')});await p.waitForTimeout(900);const hz=await E(p,()=>({b:document.querySelectorAll('#a7Hz .a7-hzi').length,m:document.querySelectorAll('#a7Hz .a7-ms').length}));
-  if(hz.b<6||hz.m!==4)fail('Hazinem rozet/kalkan '+JSON.stringify(hz));
+  if(hz.b<6||hz.m!==5)fail('Hazinem rozet/kalkan (Sprint 15: 400 boyama tacı dahil 5 kilometre taşı) '+JSON.stringify(hz));
   await b.close();srv.stop();if(errs.length){console.log('HATA atolye8:\n - '+errs.join('\n - '));process.exit(1)}console.log('atolye8: tamam')})().catch(e=>{console.error(e);process.exit(1)});

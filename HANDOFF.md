@@ -7,12 +7,18 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-24.102` (Sprint 14); 2026-12-24'te yayınlandı, 83 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.102` (138 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-24.103` (Sprint 15: Doğa Fotoğrafçısı, Mektup Yaz, Kasaba Günlüğü, Birlikte Oku) — kullanıcı onayı bekleniyor |
+| **`main` üzerinde** | `.103` (139 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.103` Sprint 15 "Kasabada yaşayan anılar" (kullanıcı seçimi Claude'a bıraktı: F1 · B1 · A · B)**
+   - `atolye15.js` (+ `atolye15-svg.js`, `npm run atolye15`; Keşif ve hikâye rafı): **Doğa Fotoğrafçısı** (ortada sabit kare, hayvan geçer, deklanşör → Doğa Albümü; hareket azaltılmışsa adım adım),
+     **Mektup Yaz** (resim + dost → ertesi gün ana ekranda zarf `#hubMail`, cevap `#mailOv`; P.at15.mail), **Kasaba Günlüğü** (`#stopGun` uyku ekranında, ritüelle birlikte; ebeveyn `#pGun` sohbet sorusu; anılar `BDS_GUN.add`),
+     **Birlikte Oku** (ebeveyn `#pRo` sayfa sayfa kayıt → IndexedDB `ro|pid|kitap|sayfa`; Kütüphane'de "Ailem okusun", `BDS_FAM`). Ebeveyn `#pMail` haftanın mektupları.
+   - Kukla Tiyatrosu'na S21 kuklaları + kukla sahnesi (`K3.sahne.puppet`); Hazinem'de 400 boyama tacı; `tools/test-paralel.mjs` `ozen`'i de yükte bir kez tek başına dener.
+   - Test `tests/atolye15.cjs` (sahte mikrofonla kayıt dahil); atolye8 artık 5 kilometre taşı bekler.
 1. **`.102` Sprint 14 "Kasabaya altı yeni yer" (kullanıcının seçtiği tasarımlar K2 · M1 · P1 · L2)**
    - Studio S18–S23 içe aktarıldı (300/300): boyama 340 → 460 sayfa (12 yeni tema eşlemesi `tools/studio-boyama.mjs` TEMA), Kahramanım kostümü 35 → 59 (`tools/studio-kasaba.mjs` KOST + `kahraman.js` KOST_TR). Yeni beceri adları `SK_ALIAS`'ta.
    - Keşif Merkezi 18 oda (`content/kesif.json`); ekran önce **oda kapıları ızgarası** (K2), kapı odayı açar, "Odalar" geri götürür (`kesif-ekran.js`, `#ksDoorsW` / `#ksRoom`).

@@ -86,7 +86,8 @@
     guide(`Your letter is on its way to ${f[1]}! Come back tomorrow for the answer.`,`Mektubun ${f[2]} dostuna gidiyor! Cevabı yarın gelecek.`);S=null}
   const ready=()=>st().mail.filter(m=>!m.read&&m.d!==dk());
   function hubMail(){if(!P)return;let c=$a('hubMail');const R=ready();if(!R.length){if(c)c.remove();return}
-    const at=$a('hubKesif')||$('hubKahraman')||$('hubTema')||$('hubHero');if(!at)return;
+    // kasaba haritasının hemen altı: 3–4 yaş ilk bakışta görsün
+    const at=$a('hubDaily')||$a('hubHero')||$a('hubKesif')||$('hubKahraman')||$('hubTema');if(!at)return;
     if(!c){at.insertAdjacentHTML('beforebegin','<button class="hub-mail" id="hubMail" aria-label="Sana bir mektup var"></button>');c=$a('hubMail')}
     c.innerHTML=`<span class="hm-env" aria-hidden="true"><svg viewBox="0 0 90 60"><rect x="3" y="3" width="84" height="54" rx="6" fill="#ffd84d" stroke="#1d2a6b" stroke-width="4"/><path d="M3 6 L45 34 L87 6" fill="none" stroke="#1d2a6b" stroke-width="4"/></svg></span><span class="hk-t"><small lang="en">A letter for you!</small><b>Sana bir mektup var</b></span>`}
   function mOpen(){const m=ready()[0];if(!m)return;const f=FRS[m.f]||FRS[0];Promise.all([load(),l14()]).then(()=>{

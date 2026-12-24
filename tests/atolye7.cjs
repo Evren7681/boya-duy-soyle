@@ -47,7 +47,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
     await E(q,()=>BDS_AT7.open('mevsim'));const c2=await q.locator('[data-ms]').count();if(c2!==2)fail('3 yaşta mevsim seçeneği '+c2);await q.close()}
   // Hazinem
   await E(p,()=>{__t.P.albTop='st';__t.save();__t.show('album')});await p.waitForTimeout(800);const hz=await E(p,()=>({b:document.querySelectorAll('#a7Hz .a7-hzi').length,m:document.querySelectorAll('#a7Hz .a7-ms').length}));
-  if(hz.b<4||hz.m!==4)fail('Hazinem rozet/kilometre taşı '+JSON.stringify(hz));
+  if(hz.b<4||hz.m!==5)fail('Hazinem rozet/kilometre taşı (Sprint 15: 400 boyama tacı dahil 5) '+JSON.stringify(hz));
   // kostümler
   const ks=await E(p,async()=>{await new Promise(ok=>{if(window.BDS_KAHRAMAN)return ok();const s=document.createElement('script');s.src='studio-kahraman.js';s.onload=ok;document.head.appendChild(s)});return Object.keys(BDS_KAHRAMAN.kost)});
   for(const k of ['umi_baker','babi_baker','umi_vet2','babi_quizhost','umi_seasons'])if(!ks.includes(k))fail('kostüm yok: '+k);
