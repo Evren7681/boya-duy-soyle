@@ -21,7 +21,12 @@ function one(t){return new Promise(ok=>{const s=Date.now(),log=fs.createWriteStr
 async function worker(){while(queue.length)await one(queue.shift())}
 await Promise.all(Array.from({length:N},worker));
 try{fs.mkdirSync(path.dirname(TF),{recursive:true});fs.writeFileSync(TF,JSON.stringify(T))}catch(e){}
+// Sprint 13: süre ölçen testler (geçiş hızı, fırça akıcılığı, açılış süresi) paralel yükte yavaşlayabilir. Düşerlerse bir kez TEK BAŞINA,
+// aynı eşiklerle yeniden çalışırlar; tek başına geçen test hata sayılmaz ama özette ayrıca yazılır. Eşikler gevşetilmez.
+const HIZ=['gecis','firca','acilis'];const tekrar=[];
+for(const r of res.filter(r=>r.code!==0&&HIZ.includes(path.basename(r.t,'.cjs')))){const first=r.code;await one(r.t);const again=res[res.length-1];res.splice(res.indexOf(r),1);
+  if(again.code===0){tekrar.push(path.basename(r.t,'.cjs'));console.log(`  ↻ ${path.basename(r.t,'.cjs')}: paralel yükte düştü, tek başına yeniden denendi ve geçti`)}}
 const bad=res.filter(r=>r.code!==0);
-console.log(`\n${tests.length} test, ${N} iş, ${fmt(Date.now()-t0)} dk${bad.length?`, ${bad.length} HATA`:', hepsi geçti'}`);
+console.log(`\n${tests.length} test, ${N} iş, ${fmt(Date.now()-t0)} dk${bad.length?`, ${bad.length} HATA`:', hepsi geçti'}${tekrar.length?` (yükte yavaşlayıp tek başına geçen: ${tekrar.join(', ')})`:''}`);
 for(const r of bad){console.log(`\n--- ${r.t} ---`);console.log(fs.readFileSync(path.join(OUT,path.basename(r.t)+'.log'),'utf8').split('\n').slice(-25).join('\n'))}
 process.exit(bad.length?1:0);

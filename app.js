@@ -17,7 +17,9 @@ const $=id=>document.getElementById(id);
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const first=p=>p.en[0].toUpperCase();
-const byId=id=>PICS.find(p=>p.id===id)||SPICS.find(p=>p.id===id);
+// Sprint 13: atölye kelimeleri (atolye-sozluk.js, gecikmeli): yalnız oyunlarda ve aralıklı tekrarda; boyama listesinde ve sayılarda yok
+const XPICS=[];
+const byId=id=>PICS.find(p=>p.id===id)||SPICS.find(p=>p.id===id)||XPICS.find(p=>p.id===id);
 // Studio ZIP boyama sayfaları (studio-boyama.js, tools/studio-boyama.mjs): yalnız boyama ekranında (CPICS); oyunlar PICS'i kullanır.
 // Çizimler gecikmeli (studio-boyama-svg.js → window.SB_SVG); yüklenene kadar soluk yer tutucu. Zorluk: yaş ya da ebeveyn ayarı (sbPick).
 const SPICS=typeof STUDIO_PICS!=='undefined'?STUDIO_PICS:[];
@@ -558,7 +560,7 @@ function openPic(id){
   show('color');setErase(false);renderPal();$('mcPanel').hidden=true;renderWordStrip(pic);picPos();pUndoState();$('pDock').classList.toggle('big',ptools().big);$('pTex').hidden=!ptools().texture;if(!ptools().texture)texTray(false,'p');$('pStamp').hidden=!ptools().stamp;if(!ptools().stamp&&stampOn)setStamp(false);
   if(paintMode()==='tap'){$('page').innerHTML=svgOf(pic);paint($('page'),pic);$('paintHint').textContent='Bir renk seç, boyamak istediğin yere dokun.'}
   else{setupFinger();$('paintHint').textContent=paintMode()==='finger'?'Parmağınla içini boya! Çizgilerin dışına taşmaz.':'Parmağınla boya ya da hızlıca dokun, içi dolsun!'}
-  setStamp(false);texTray(false);renderStamps();SFX.tap();sayWord(pic);
+  setStamp(false);texTray(false);renderStamps();SFX.tap();sayWord(pic);if(window.BDS_MED)BDS_MED.mount();
 }
 // ---- palet + kendi rengini yap ----
 const hex2rgb=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
@@ -586,7 +588,7 @@ const PH_=PaintKit.hist();let eraseOn=false;
 function ptools(){return PaintKit.tools(age())}
 function setErase(on){eraseOn=!!on;if(eraseOn&&stampOn)setStamp(false);const b=$('pErase');if(b){b.classList.toggle('on',eraseOn);b.setAttribute('aria-pressed',eraseOn?'true':'false')}$('page').classList.toggle('erasing',eraseOn);if(eraseOn)$('pal').querySelectorAll('button').forEach(x=>x.classList.remove('sel'))}
 function pUndoState(){const b=$('pUndo');if(b)b.disabled=!PH_.size(pic.id)}
-function repaintPic(){if(paintMode()==='tap')paint($('page'),pic);else setupFinger();renderStamps()}
+function repaintPic(){if(window.BDS_MED&&BDS_MED.state&&$('page').querySelector('.md-page')){if(paintMode()==='tap'){$('page').innerHTML=svgOf(pic);paint($('page'),pic)}else setupFinger()}else if(paintMode()==='tap')paint($('page'),pic);else setupFinger();renderStamps();if(window.BDS_MED)BDS_MED.mount()}
 const pSnap=()=>{PH_.push(pic.id,{f:P.fills[pic.id]||{},s:(P.stamps&&P.stamps[pic.id])||[],t:(P.fillT&&P.fillT[pic.id])||{}});pUndoState()};
 // ---- Sihirli Damgalar (damga.js): seçili renkle basılır, resimle birlikte saklanır, Geri al / Baştan ile kalkar ----
 let stampOn=false,stampK='star',stpSel=-1,stpDrag=null;
@@ -657,7 +659,7 @@ function pzReset(){PZ.s=1;PZ.x=PZ.y=0;PZ.g=null;PZ.pts.clear();pzApply()}
   const end=()=>{st=null};pg.addEventListener('pointerup',end);pg.addEventListener('pointercancel',end);pg.addEventListener('pointerleave',end)}
 $('pUndo').onclick=()=>{const h=PH_.undo(pic.id);pUndoState();if(!h){SFX.tap();return}P.fills[pic.id]=h.f||{};P.stamps=P.stamps||{};P.stamps[pic.id]=h.s||[];P.fillT=P.fillT||{};P.fillT[pic.id]=h.t||{};save();$('done').classList.remove('on');SFX.flip();repaintPic()};
 $('pErase').onclick=()=>{setErase(!eraseOn);SFX.tap();if(eraseOn)guide('Eraser','Silgi: silmek istediğin yere dokun.')};
-function doClear(){pSnap();P.fills[pic.id]={};if(P.stamps)delete P.stamps[pic.id];if(P.fillT)delete P.fillT[pic.id];save();$('done').classList.remove('on');SFX.mix();setErase(false);repaintPic()}
+function doClear(){pSnap();if(window.BDS_MED)BDS_MED.clear(pic.id);P.fills[pic.id]={};if(P.stamps)delete P.stamps[pic.id];if(P.fillT)delete P.fillT[pic.id];save();$('done').classList.remove('on');SFX.mix();setErase(false);repaintPic()}
 // 3–4 yaş: yanlışlıkla silinmesin diye basılı tutunca (dolan halka) siler; büyükler tek dokunuşla siler, Geri al ile geri gelir.
 // Boyama ve Serbest Çiz aynı düğmeyi kullanır (holdBtn)
 function holdBtn(c,act){let t=null;const stop=()=>{clearTimeout(t);t=null;c.classList.remove('holding')};
@@ -668,9 +670,9 @@ holdBtn($('clear'),doClear);
 // boyanan sayfa da Sanat Duvarım'a asılır (aynı resmin eski hali değişir)
 function wallColor(p){try{const d=document.createElement('div');d.innerHTML=svgOf(p);paint(d,p);const sv=d.querySelector('svg');if(!sv)return;if(picStamps(p.id).length)sv.insertAdjacentHTML('beforeend',Damga.layer(picStamps(p.id)));
   sv.setAttribute('xmlns','http://www.w3.org/2000/svg');sv.setAttribute('width','600');sv.setAttribute('height','600');const old=gnL().find(e=>e.cp&&e.w===p.id),me=pid;
-  svgJpeg(sv.outerHTML,360).then(img=>{if(me!==pid)return;artPut(img,{cp:1,w:p.id},old&&old.t)}).catch(()=>{})}catch(e){}}
+  (window.BDS_MED&&BDS_MED.has(p.id)?BDS_MED.compose(sv.outerHTML,360,p.id):svgJpeg(sv.outerHTML,360)).then(img=>{if(me!==pid)return;artPut(img,{cp:1,w:p.id},old&&old.t)}).catch(()=>{})}catch(e){}}
 $('cDone').onclick=()=>{if(!pic||$('done').classList.contains('on'))return;const f=P.fills[pic.id]||{};
-  if(!Object.keys(f).length&&!picStamps(pic.id).length){SFX.no();guide('Pick a colour first!','Önce bir renk seç, sonra resme dokun.');const b=$('pal').querySelector('button');if(b){Gentle.glow(b,{bobo:boboHtml('gentle_help')});const bb=b.querySelector('.gl-bb');if(bb)paintWith(bb,defaultFill(byId('bear')||PICS[0]));setTimeout(()=>Gentle.unglow(b.parentElement||document.body),4000)}return}
+  if(!Object.keys(f).length&&!picStamps(pic.id).length&&!(window.BDS_MED&&BDS_MED.has(pic.id))){SFX.no();guide('Pick a colour first!','Önce bir renk seç, sonra resme dokun.');const b=$('pal').querySelector('button');if(b){Gentle.glow(b,{bobo:boboHtml('gentle_help')});const bb=b.querySelector('.gl-bb');if(bb)paintWith(bb,defaultFill(byId('bear')||PICS[0]));setTimeout(()=>Gentle.unglow(b.parentElement||document.body),4000)}return}
   SFX.tap();finish()};
 function finish(){
   pzReset();$('cDone').hidden=true;wallColor(pic);
@@ -896,6 +898,8 @@ function nextRound(){if(!run||scr!=='fun')return;run.pop=false;run.hinted=false;
   else{run.rv=run.rv||[];const w=WordLoop.pickRound(loopDue(),run.rv,young()?1:2);if(w){run.rv.push(w);run.tw=w;pic=byId(w)}}
   // Sprint 9: oyunlar yalnız oyun resimleriyle oynanır; Studio boyama sayfası (öğrenilmiş / son boyanan) eşdeğer oyun resmine ya da yaşa uygun bir resme döner
   if(!pic||pic.studio){const g=pic&&gameP(pic.id);pic=g||shuf(agePics())[0]||PICS[0];if(run.tw)run.tw=g?g.id:null}
+  // Sprint 13: atölye kelimesi harf/iz/heceleme/okuma oyununda yalnız tek sözcükse (wash hands gibi öbekler resimli oyunlarda kalır)
+  if(pic&&pic.xw&&(pic.ph&&['letter','trace','spell','read'].includes(k))){pic=shuf(agePics())[0]||PICS[0];run.tw=null}
   GAMES[k]()}
 const tgt=pool=>{const w=run&&run.tw&&byId(run.tw);return w&&pool.includes(w)?w:shuf(pool)[0]};
 function surprise(){startRun(null,{from:'surprise'})}
@@ -4891,7 +4895,7 @@ const HEARD_MAX=60;
 // adaylar: verilen İngilizce kelime, sonra kimliğin tamamı, sonra kimliğin parçaları (sondan başa: sea_star → star)
 function wordCand(en,alt){const out=[en];(alt||[]).forEach(a=>{if(!a)return;const t=String(a).toLowerCase().split(/[_\s-]+/).filter(Boolean);out.push(t.join(' '));t.slice().reverse().forEach(x=>out.push(x))});return out}
 function wordRes(c){for(const w of c){if(!w)continue;const x=String(w).toLowerCase().replace(/_/g,' ').replace(/[!.?]/g,'').trim();if(!x)continue;
-  const p=PICS.find(q=>q.en===x||q.id===x)||(x.endsWith('s')&&PICS.find(q=>q.en===x.slice(0,-1)))||null;if(p)return p}return null}
+  const p=PICS.find(q=>q.en===x||q.id===x)||(x.endsWith('s')&&PICS.find(q=>q.en===x.slice(0,-1)))||XPICS.find(q=>q.en===x)||null;if(p)return p}return null}
 function heard(en,tr,src,alt){try{if(!P||!(en||(alt&&alt.length)))return null;const now=Date.now(),p=wordRes(wordCand(en,alt));
   if(p){srsSeen(p.id);const d=day();if(!d.words.includes(p.id))d.words.push(p.id);P.heardT=P.heardT||{};P.heardT[p.id]=now;
     const ids=Object.keys(P.heardT);if(ids.length>HEARD_MAX)ids.sort((a,b)=>P.heardT[a]-P.heardT[b]).slice(0,ids.length-HEARD_MAX).forEach(k=>delete P.heardT[k])}
