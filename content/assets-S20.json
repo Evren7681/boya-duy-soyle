@@ -1,0 +1,645 @@
+{
+ "version": 1,
+ "source": "34945ad8-BDS_assets_S20.zip",
+ "sprint": "S20",
+ "items": [
+  {
+   "path": "assets/studio/S20/scenes/scene_grand_carnival_square.svg",
+   "type": "scene",
+   "theme": "grand_carnival",
+   "word_en": "grand storybook carnival square",
+   "word_tr": "büyük masal karnaval meydanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/scenes/scene_parade_boulevard.svg",
+   "type": "scene",
+   "theme": "grand_carnival",
+   "word_en": "1000 star parade boulevard",
+   "word_tr": "1000 yıldız geçit töreni",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/scenes/scene_golden_lantern_park.svg",
+   "type": "scene",
+   "theme": "grand_carnival",
+   "word_en": "golden lantern festival park",
+   "word_tr": "altın fener şenliği parkı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/scenes/scene_1000_jubilee_castle.svg",
+   "type": "scene",
+   "theme": "grand_carnival",
+   "word_en": "1000 pure svg jubilee castle",
+   "word_tr": "1000 saf svg büyük jübile kalesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/characters/char_umi_carnival_host.svg",
+   "type": "character",
+   "theme": "character",
+   "word_en": "umi carnival host",
+   "word_tr": "karnaval sunucusu umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/characters/char_babi_balloon_captain.svg",
+   "type": "character",
+   "theme": "character",
+   "word_en": "babi balloon captain",
+   "word_tr": "balon kaptanı babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/characters/char_umi_jubilee_crown.svg",
+   "type": "character",
+   "theme": "character",
+   "word_en": "umi golden jubilee crown",
+   "word_tr": "altın taçlı jübile umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/characters/char_babi_parade_drummer.svg",
+   "type": "character",
+   "theme": "character",
+   "word_en": "babi parade drummer",
+   "word_tr": "geçit davulcusu babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/stickers/stk_carn_ferris_wheel.svg",
+   "type": "sticker",
+   "theme": "grand_carnival",
+   "word_en": "rainbow ferris wheel",
+   "word_tr": "gökkuşağı dönme dolabı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/stickers/stk_carn_carousel.svg",
+   "type": "sticker",
+   "theme": "grand_carnival",
+   "word_en": "magic carousel",
+   "word_tr": "sihirli atlıkarınca",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/stickers/stk_carn_tent.svg",
+   "type": "sticker",
+   "theme": "grand_carnival",
+   "word_en": "storybook carnival tent",
+   "word_tr": "masal karnaval çadırı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/stickers/stk_carn_balloon_bunch.svg",
+   "type": "sticker",
+   "theme": "grand_carnival",
+   "word_en": "festive balloon bunch",
+   "word_tr": "şenlik balon demeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/stickers/stk_fest_popcorn.svg",
+   "type": "sticker",
+   "theme": "grand_carnival",
+   "word_en": "happy popcorn box",
+   "word_tr": "neşeli patlamış mısır",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/stickers/stk_fest_cotton_candy.svg",
+   "type": "sticker",
+   "theme": "grand_carnival",
+   "word_en": "cloud cotton candy",
+   "word_tr": "bulut pamuk şeker",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/stickers/stk_fest_star_pinwheel.svg",
+   "type": "sticker",
+   "theme": "grand_carnival",
+   "word_en": "rainbow pinwheel",
+   "word_tr": "gökkuşağı rüzgâr gülü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/stickers/stk_fest_confetti_horn.svg",
+   "type": "sticker",
+   "theme": "grand_carnival",
+   "word_en": "celebration party horn",
+   "word_tr": "kutlama konfeti borusu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/stickers/stk_fest_jubilee_cake.svg",
+   "type": "sticker",
+   "theme": "grand_carnival",
+   "word_en": "jubilee festival cake",
+   "word_tr": "büyük jübile pastası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/stickers/stk_fest_magic_drum.svg",
+   "type": "sticker",
+   "theme": "grand_carnival",
+   "word_en": "parade rhythm drum",
+   "word_tr": "şenlik ritim davulu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/stickers/stk_jub_1000_medal.svg",
+   "type": "sticker",
+   "theme": "golden_jubilee",
+   "word_en": "1000 star golden medal",
+   "word_tr": "1000 yıldız altın madalyası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/stickers/stk_jub_400_palette.svg",
+   "type": "sticker",
+   "theme": "golden_jubilee",
+   "word_en": "400 coloring master palette",
+   "word_tr": "400 boyama usta paleti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/stickers/stk_jub_umi_star.svg",
+   "type": "sticker",
+   "theme": "golden_jubilee",
+   "word_en": "umi golden star badge",
+   "word_tr": "umi altın yıldız rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/stickers/stk_jub_babi_crown.svg",
+   "type": "sticker",
+   "theme": "golden_jubilee",
+   "word_en": "babi golden crown",
+   "word_tr": "babi altın şenlik tacı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/stickers/stk_jub_rainbow_ribbon.svg",
+   "type": "sticker",
+   "theme": "golden_jubilee",
+   "word_en": "rainbow jubilee ribbon",
+   "word_tr": "gökkuşağı jübile kurdelesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/stickers/stk_jub_lantern_glow.svg",
+   "type": "sticker",
+   "theme": "golden_jubilee",
+   "word_en": "golden star lantern",
+   "word_tr": "altın yıldız feneri",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/coloring/grand_carnival/easy/ferris_wheel_easy.svg",
+   "type": "coloring",
+   "theme": "grand_carnival",
+   "word_en": "carnival ferris wheel",
+   "word_tr": "karnaval dönme dolabı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/coloring/grand_carnival/medium/ferris_wheel_medium.svg",
+   "type": "coloring",
+   "theme": "grand_carnival",
+   "word_en": "carnival ferris wheel",
+   "word_tr": "karnaval dönme dolabı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/coloring/grand_carnival/easy/carousel_horse_easy.svg",
+   "type": "coloring",
+   "theme": "grand_carnival",
+   "word_en": "magic carousel",
+   "word_tr": "sihirli atlıkarınca",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/coloring/grand_carnival/medium/carousel_horse_medium.svg",
+   "type": "coloring",
+   "theme": "grand_carnival",
+   "word_en": "magic carousel",
+   "word_tr": "sihirli atlıkarınca",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/coloring/grand_carnival/easy/carnival_tent_easy.svg",
+   "type": "coloring",
+   "theme": "grand_carnival",
+   "word_en": "carnival big top tent",
+   "word_tr": "büyük karnaval çadırı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/coloring/grand_carnival/medium/carnival_tent_medium.svg",
+   "type": "coloring",
+   "theme": "grand_carnival",
+   "word_en": "carnival big top tent",
+   "word_tr": "büyük karnaval çadırı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/coloring/grand_carnival/easy/popcorn_cart_easy.svg",
+   "type": "coloring",
+   "theme": "grand_carnival",
+   "word_en": "popcorn festival cart",
+   "word_tr": "patlamış mısır arabası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/coloring/grand_carnival/medium/popcorn_cart_medium.svg",
+   "type": "coloring",
+   "theme": "grand_carnival",
+   "word_en": "popcorn festival cart",
+   "word_tr": "patlamış mısır arabası",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/coloring/grand_carnival/easy/hot_air_parade_easy.svg",
+   "type": "coloring",
+   "theme": "grand_carnival",
+   "word_en": "festival hot air balloon",
+   "word_tr": "şenlik sıcak hava balonu",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/coloring/grand_carnival/medium/hot_air_parade_medium.svg",
+   "type": "coloring",
+   "theme": "grand_carnival",
+   "word_en": "festival hot air balloon",
+   "word_tr": "şenlik sıcak hava balonu",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/coloring/golden_jubilee/easy/star_trophy_easy.svg",
+   "type": "coloring",
+   "theme": "golden_jubilee",
+   "word_en": "golden star trophy",
+   "word_tr": "altın yıldız kupası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/coloring/golden_jubilee/medium/star_trophy_medium.svg",
+   "type": "coloring",
+   "theme": "golden_jubilee",
+   "word_en": "golden star trophy",
+   "word_tr": "altın yıldız kupası",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/coloring/golden_jubilee/easy/jubilee_cake_easy.svg",
+   "type": "coloring",
+   "theme": "golden_jubilee",
+   "word_en": "grand jubilee cake",
+   "word_tr": "büyük jübile pastası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/coloring/golden_jubilee/medium/jubilee_cake_medium.svg",
+   "type": "coloring",
+   "theme": "golden_jubilee",
+   "word_en": "grand jubilee cake",
+   "word_tr": "büyük jübile pastası",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/coloring/golden_jubilee/easy/balloon_arch_easy.svg",
+   "type": "coloring",
+   "theme": "golden_jubilee",
+   "word_en": "jubilee balloon arch",
+   "word_tr": "şenlik balon kemeri",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/coloring/golden_jubilee/medium/balloon_arch_medium.svg",
+   "type": "coloring",
+   "theme": "golden_jubilee",
+   "word_en": "jubilee balloon arch",
+   "word_tr": "şenlik balon kemeri",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/coloring/golden_jubilee/easy/parade_float_easy.svg",
+   "type": "coloring",
+   "theme": "golden_jubilee",
+   "word_en": "golden parade float",
+   "word_tr": "altın geçit arabası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/coloring/golden_jubilee/medium/parade_float_medium.svg",
+   "type": "coloring",
+   "theme": "golden_jubilee",
+   "word_en": "golden parade float",
+   "word_tr": "altın geçit arabası",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/coloring/golden_jubilee/easy/magic_crown_easy.svg",
+   "type": "coloring",
+   "theme": "golden_jubilee",
+   "word_en": "1000 star magic crown",
+   "word_tr": "1000 yıldız sihirli tacı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/coloring/golden_jubilee/medium/magic_crown_medium.svg",
+   "type": "coloring",
+   "theme": "golden_jubilee",
+   "word_en": "1000 star magic crown",
+   "word_tr": "1000 yıldız sihirli tacı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S20/ui/icons/carnival_wheel.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "carnival wheel icon",
+   "word_tr": "dönme dolap ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S20/ui/icons/jubilee_trophy.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "jubilee trophy icon",
+   "word_tr": "altın jübile kupası ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S20/ui/icons/confetti_star.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "confetti star icon",
+   "word_tr": "şenlik yıldızı ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S20/ui/icons/golden_ribbon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "golden diploma ribbon icon",
+   "word_tr": "altın diploma kurdelesi ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S20/brand/brand_1000_pure_svg_jubilee.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "1000 pure svg grand jubilee crest",
+   "word_tr": "1000 saf svg büyük jübile arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S20/brand/brand_400_coloring_crown.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "400 coloring pages golden crown seal",
+   "word_tr": "400 boyama sayfası altın taç mührü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

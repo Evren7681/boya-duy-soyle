@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<path id="r01" d="M 275 560 A 195 145 0 1 0 665 560 A 195 145 0 1 0 275 560 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r02" d="M 417 595 A 108 85 0 1 0 633 595 A 108 85 0 1 0 417 595 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r03" d="M 510 405 A 110 110 0 1 0 730 405 A 110 110 0 1 0 510 405 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r04" d="M 722 392 L 820 416 L 722 444 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r05" d="M 304 565 A 96 56 0 1 0 496 565 A 96 56 0 1 0 304 565 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r06" d="M 275 535 L 165 465 L 185 595 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r07" d="M 158 760 Q 240 706.8 322 760 Q 240 813.2 158 760 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r08" d="M 698 760 Q 780 706.8 862 760 Q 780 813.2 698 760 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r09" d="M 134 215 A 76 76 0 1 0 286 215 A 76 76 0 1 0 134 215 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r10" d="M 323 250 A 42 42 0 1 0 407 250 A 42 42 0 1 0 323 250 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r11" d="M 773 245 A 42 42 0 1 0 857 245 A 42 42 0 1 0 773 245 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="120" y1="735" x2="904" y2="735" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="648" cy="390" r="14" fill="#2B2A4C"/>
+</svg>

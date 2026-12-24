@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "539cae02-BDS_assets_S22.zip",
+ "sprint": "S22",
+ "pages": [
+  {
+   "id": "rocking_horse_easy",
+   "path": "assets/studio/S22/coloring/toy_workshop/easy/rocking_horse_easy.svg",
+   "theme": "toy_workshop",
+   "difficulty": "easy",
+   "word_en": "wooden rocking horse",
+   "word_tr": "ahşap sallanan at",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "rocking_horse_medium",
+   "path": "assets/studio/S22/coloring/toy_workshop/medium/rocking_horse_medium.svg",
+   "theme": "toy_workshop",
+   "difficulty": "medium",
+   "word_en": "wooden rocking horse",
+   "word_tr": "ahşap sallanan at",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "stacking_rings_easy",
+   "path": "assets/studio/S22/coloring/toy_workshop/easy/stacking_rings_easy.svg",
+   "theme": "toy_workshop",
+   "difficulty": "easy",
+   "word_en": "rainbow stacking rings",
+   "word_tr": "gökkuşağı halka kulesi",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "stacking_rings_medium",
+   "path": "assets/studio/S22/coloring/toy_workshop/medium/stacking_rings_medium.svg",
+   "theme": "toy_workshop",
+   "difficulty": "medium",
+   "word_en": "rainbow stacking rings",
+   "word_tr": "gökkuşağı halka kulesi",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "friendly_robot_easy",
+   "path": "assets/studio/S22/coloring/toy_workshop/easy/friendly_robot_easy.svg",
+   "theme": "toy_workshop",
+   "difficulty": "easy",
+   "word_en": "smiling toy robot",
+   "word_tr": "güler yüzlü oyuncak robot",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "friendly_robot_medium",
+   "path": "assets/studio/S22/coloring/toy_workshop/medium/friendly_robot_medium.svg",
+   "theme": "toy_workshop",
+   "difficulty": "medium",
+   "word_en": "smiling toy robot",
+   "word_tr": "güler yüzlü oyuncak robot",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "toy_train_easy",
+   "path": "assets/studio/S22/coloring/toy_workshop/easy/toy_train_easy.svg",
+   "theme": "toy_workshop",
+   "difficulty": "easy",
+   "word_en": "wooden toy train",
+   "word_tr": "ahşap oyuncak tren",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "toy_train_medium",
+   "path": "assets/studio/S22/coloring/toy_workshop/medium/toy_train_medium.svg",
+   "theme": "toy_workshop",
+   "difficulty": "medium",
+   "word_en": "wooden toy train",
+   "word_tr": "ahşap oyuncak tren",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "plush_teddy_easy",
+   "path": "assets/studio/S22/coloring/toy_workshop/easy/plush_teddy_easy.svg",
+   "theme": "toy_workshop",
+   "difficulty": "easy",
+   "word_en": "cozy plush teddy bear",
+   "word_tr": "sevimli peluş ayıcık",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "plush_teddy_medium",
+   "path": "assets/studio/S22/coloring/toy_workshop/medium/plush_teddy_medium.svg",
+   "theme": "toy_workshop",
+   "difficulty": "medium",
+   "word_en": "cozy plush teddy bear",
+   "word_tr": "sevimli peluş ayıcık",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "button_jar_easy",
+   "path": "assets/studio/S22/coloring/craft_tailor/easy/button_jar_easy.svg",
+   "theme": "craft_tailor",
+   "difficulty": "easy",
+   "word_en": "rainbow button jar",
+   "word_tr": "gökkuşağı düğme kavanozu",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "button_jar_medium",
+   "path": "assets/studio/S22/coloring/craft_tailor/medium/button_jar_medium.svg",
+   "theme": "craft_tailor",
+   "difficulty": "medium",
+   "word_en": "rainbow button jar",
+   "word_tr": "gökkuşağı düğme kavanozu",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "patchwork_quilt_easy",
+   "path": "assets/studio/S22/coloring/craft_tailor/easy/patchwork_quilt_easy.svg",
+   "theme": "craft_tailor",
+   "difficulty": "easy",
+   "word_en": "cozy patchwork quilt",
+   "word_tr": "renkli kırkyama yorgan",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "patchwork_quilt_medium",
+   "path": "assets/studio/S22/coloring/craft_tailor/medium/patchwork_quilt_medium.svg",
+   "theme": "craft_tailor",
+   "difficulty": "medium",
+   "word_en": "cozy patchwork quilt",
+   "word_tr": "renkli kırkyama yorgan",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "sunny_hat_easy",
+   "path": "assets/studio/S22/coloring/craft_tailor/easy/sunny_hat_easy.svg",
+   "theme": "craft_tailor",
+   "difficulty": "easy",
+   "word_en": "ribbon sunhat",
+   "word_tr": "kurdeleli güneş şapkası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "sunny_hat_medium",
+   "path": "assets/studio/S22/coloring/craft_tailor/medium/sunny_hat_medium.svg",
+   "theme": "craft_tailor",
+   "difficulty": "medium",
+   "word_en": "ribbon sunhat",
+   "word_tr": "kurdeleli güneş şapkası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "craft_ribbon_easy",
+   "path": "assets/studio/S22/coloring/craft_tailor/easy/craft_ribbon_easy.svg",
+   "theme": "craft_tailor",
+   "difficulty": "easy",
+   "word_en": "giant craft bow ribbon",
+   "word_tr": "büyük el sanatları fiyonku",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "craft_ribbon_medium",
+   "path": "assets/studio/S22/coloring/craft_tailor/medium/craft_ribbon_medium.svg",
+   "theme": "craft_tailor",
+   "difficulty": "medium",
+   "word_en": "giant craft bow ribbon",
+   "word_tr": "büyük el sanatları fiyonku",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "yarn_basket_easy",
+   "path": "assets/studio/S22/coloring/craft_tailor/easy/yarn_basket_easy.svg",
+   "theme": "craft_tailor",
+   "difficulty": "easy",
+   "word_en": "colorful yarn basket",
+   "word_tr": "renkli yün sepeti",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "yarn_basket_medium",
+   "path": "assets/studio/S22/coloring/craft_tailor/medium/yarn_basket_medium.svg",
+   "theme": "craft_tailor",
+   "difficulty": "medium",
+   "word_en": "colorful yarn basket",
+   "word_tr": "renkli yün sepeti",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  }
+ ]
+}

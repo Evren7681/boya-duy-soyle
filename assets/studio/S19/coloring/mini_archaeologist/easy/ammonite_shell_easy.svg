@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<g id="regions">
+    <path id="r01" d="M 167 512 A 345 345 0 1 0 857 512 A 345 345 0 1 0 167 512 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r02" d="M 267 512 A 245 245 0 1 0 757 512 A 245 245 0 1 0 267 512 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r03" d="M 360 512 A 152 152 0 1 0 664 512 A 152 152 0 1 0 360 512 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r04" d="M 440 512 A 72 72 0 1 0 584 512 A 72 72 0 1 0 440 512 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r05" d="M 195 137 L 210 174 L 250 177 L 220 203 L 229 242 L 195 221 L 161 242 L 170 203 L 140 177 L 180 174 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r06" d="M 829 771 L 844 808 L 884 811 L 854 837 L 863 876 L 829 855 L 795 876 L 804 837 L 774 811 L 814 808 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

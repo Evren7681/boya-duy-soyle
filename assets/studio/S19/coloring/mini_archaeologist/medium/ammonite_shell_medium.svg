@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<g id="regions">
+    <path id="r01" d="M 167 512 A 345 345 0 1 0 857 512 A 345 345 0 1 0 167 512 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r02" d="M 267 512 A 245 245 0 1 0 757 512 A 245 245 0 1 0 267 512 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r03" d="M 360 512 A 152 152 0 1 0 664 512 A 152 152 0 1 0 360 512 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r04" d="M 440 512 A 72 72 0 1 0 584 512 A 72 72 0 1 0 440 512 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r05" d="M 474 215 A 38 38 0 1 0 550 215 A 38 38 0 1 0 474 215 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r06" d="M 771 512 A 38 38 0 1 0 847 512 A 38 38 0 1 0 771 512 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r07" d="M 474 809 A 38 38 0 1 0 550 809 A 38 38 0 1 0 474 809 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r08" d="M 177 512 A 38 38 0 1 0 253 512 A 38 38 0 1 0 177 512 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r09" d="M 195 139 L 209 176 L 248 178 L 218 202 L 228 240 L 195 219 L 162 240 L 172 202 L 142 178 L 181 176 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r10" d="M 829 139 L 843 176 L 882 178 L 852 202 L 862 240 L 829 219 L 796 240 L 806 202 L 776 178 L 815 176 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r11" d="M 829 773 L 843 810 L 882 812 L 852 836 L 862 874 L 829 853 L 796 874 L 806 836 L 776 812 L 815 810 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

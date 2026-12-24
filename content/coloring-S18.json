@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "d1dc1d61-BDS_assets_S18.zip",
+ "sprint": "S18",
+ "pages": [
+  {
+   "id": "fire_truck_easy",
+   "path": "assets/studio/S18/coloring/mini_firefighter/easy/fire_truck_easy.svg",
+   "theme": "mini_firefighter",
+   "difficulty": "easy",
+   "word_en": "friendly fire truck",
+   "word_tr": "neşeli itfaiye aracı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "fire_truck_medium",
+   "path": "assets/studio/S18/coloring/mini_firefighter/medium/fire_truck_medium.svg",
+   "theme": "mini_firefighter",
+   "difficulty": "medium",
+   "word_en": "friendly fire truck",
+   "word_tr": "neşeli itfaiye aracı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "fire_helmet_easy",
+   "path": "assets/studio/S18/coloring/mini_firefighter/easy/fire_helmet_easy.svg",
+   "theme": "mini_firefighter",
+   "difficulty": "easy",
+   "word_en": "firefighter helmet",
+   "word_tr": "itfaiyeci kaskı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "fire_helmet_medium",
+   "path": "assets/studio/S18/coloring/mini_firefighter/medium/fire_helmet_medium.svg",
+   "theme": "mini_firefighter",
+   "difficulty": "medium",
+   "word_en": "firefighter helmet",
+   "word_tr": "itfaiyeci kaskı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "rescue_ladder_easy",
+   "path": "assets/studio/S18/coloring/mini_firefighter/easy/rescue_ladder_easy.svg",
+   "theme": "mini_firefighter",
+   "difficulty": "easy",
+   "word_en": "rescue ladder",
+   "word_tr": "kurtarma merdiveni",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "rescue_ladder_medium",
+   "path": "assets/studio/S18/coloring/mini_firefighter/medium/rescue_ladder_medium.svg",
+   "theme": "mini_firefighter",
+   "difficulty": "medium",
+   "word_en": "rescue ladder",
+   "word_tr": "kurtarma merdiveni",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "water_hydrant_easy",
+   "path": "assets/studio/S18/coloring/mini_firefighter/easy/water_hydrant_easy.svg",
+   "theme": "mini_firefighter",
+   "difficulty": "easy",
+   "word_en": "water hydrant",
+   "word_tr": "su musluğu",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "water_hydrant_medium",
+   "path": "assets/studio/S18/coloring/mini_firefighter/medium/water_hydrant_medium.svg",
+   "theme": "mini_firefighter",
+   "difficulty": "medium",
+   "word_en": "water hydrant",
+   "word_tr": "su musluğu",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "safety_flashlight_easy",
+   "path": "assets/studio/S18/coloring/mini_firefighter/easy/safety_flashlight_easy.svg",
+   "theme": "mini_firefighter",
+   "difficulty": "easy",
+   "word_en": "safety flashlight",
+   "word_tr": "ışıklı fener",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "safety_flashlight_medium",
+   "path": "assets/studio/S18/coloring/mini_firefighter/medium/safety_flashlight_medium.svg",
+   "theme": "mini_firefighter",
+   "difficulty": "medium",
+   "word_en": "safety flashlight",
+   "word_tr": "ışıklı fener",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "rainbow_mailbox_easy",
+   "path": "assets/studio/S18/coloring/world_post/easy/rainbow_mailbox_easy.svg",
+   "theme": "world_post",
+   "difficulty": "easy",
+   "word_en": "rainbow mailbox",
+   "word_tr": "gökkuşağı posta kutusu",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "rainbow_mailbox_medium",
+   "path": "assets/studio/S18/coloring/world_post/medium/rainbow_mailbox_medium.svg",
+   "theme": "world_post",
+   "difficulty": "medium",
+   "word_en": "rainbow mailbox",
+   "word_tr": "gökkuşağı posta kutusu",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "paper_airplane_letter_easy",
+   "path": "assets/studio/S18/coloring/world_post/easy/paper_airplane_letter_easy.svg",
+   "theme": "world_post",
+   "difficulty": "easy",
+   "word_en": "letter & paper plane",
+   "word_tr": "mektup ve kâğıt uçak",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "paper_airplane_letter_medium",
+   "path": "assets/studio/S18/coloring/world_post/medium/paper_airplane_letter_medium.svg",
+   "theme": "world_post",
+   "difficulty": "medium",
+   "word_en": "letter & paper plane",
+   "word_tr": "mektup ve kâğıt uçak",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "globe_atlas_easy",
+   "path": "assets/studio/S18/coloring/world_post/easy/globe_atlas_easy.svg",
+   "theme": "world_post",
+   "difficulty": "easy",
+   "word_en": "world globe atlas",
+   "word_tr": "dünya küresi",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "globe_atlas_medium",
+   "path": "assets/studio/S18/coloring/world_post/medium/globe_atlas_medium.svg",
+   "theme": "world_post",
+   "difficulty": "medium",
+   "word_en": "world globe atlas",
+   "word_tr": "dünya küresi",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "postage_stamp_easy",
+   "path": "assets/studio/S18/coloring/world_post/easy/postage_stamp_easy.svg",
+   "theme": "world_post",
+   "difficulty": "easy",
+   "word_en": "colorful postage stamp",
+   "word_tr": "renkli posta pulu",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "postage_stamp_medium",
+   "path": "assets/studio/S18/coloring/world_post/medium/postage_stamp_medium.svg",
+   "theme": "world_post",
+   "difficulty": "medium",
+   "word_en": "colorful postage stamp",
+   "word_tr": "renkli posta pulu",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "delivery_bicycle_easy",
+   "path": "assets/studio/S18/coloring/world_post/easy/delivery_bicycle_easy.svg",
+   "theme": "world_post",
+   "difficulty": "easy",
+   "word_en": "post delivery bicycle",
+   "word_tr": "postacı bisikleti",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "delivery_bicycle_medium",
+   "path": "assets/studio/S18/coloring/world_post/medium/delivery_bicycle_medium.svg",
+   "theme": "world_post",
+   "difficulty": "medium",
+   "word_en": "post delivery bicycle",
+   "word_tr": "postacı bisikleti",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  }
+ ]
+}

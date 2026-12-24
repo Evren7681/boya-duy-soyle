@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="545" r="395" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Babi Bear Ears -->
+  <circle cx="378" cy="296" r="64" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="646" cy="296" r="64" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="378" cy="296" r="34" fill="#FFF4CC"/>
+  <circle cx="646" cy="296" r="34" fill="#FFF4CC"/>
+  <path d="M 378 292 L 512 206 L 646 292 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+         <path d="M 512 238 L 518 252 L 533 253 L 522 263 L 525 278 L 512 270 L 499 278 L 502 263 L 491 253 L 506 252 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Body & Explorer Vest -->
+  <path d="M 335 620 Q 335 538 512 538 Q 689 538 689 620 L 705 824 Q 512 874 319 824 Z" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="448" y="592" width="128" height="150" rx="24" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Arms -->
+  <ellipse cx="314" cy="656" rx="50" ry="88" transform="rotate(22 314 656)" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="710" cy="656" rx="50" ry="88" transform="rotate(-22 710 656)" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <circle cx="512" cy="428" r="162" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="512" cy="462" rx="74" ry="56" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="452" cy="402" r="16" fill="#2B2A4C"/>
+  <circle cx="572" cy="402" r="16" fill="#2B2A4C"/>
+  <circle cx="457" cy="396" r="5" fill="#FFFFFF"/>
+  <circle cx="577" cy="396" r="5" fill="#FFFFFF"/>
+  <circle cx="404" cy="442" r="22" fill="#F48FB1"/>
+  <circle cx="620" cy="442" r="22" fill="#F48FB1"/>
+  <ellipse cx="512" cy="440" rx="22" ry="15" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 480 476 Q 512 504 544 476" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(512 690)">
+          <rect x="-92" y="-76" width="184" height="156" rx="24" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M -48 4 Q 0 -38 48 4 Q 0 46 -48 4 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="-38" y1="4" x2="38" y2="4" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+</svg>

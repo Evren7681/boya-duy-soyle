@@ -15,7 +15,7 @@ if(!GIRDI){console.error('kullanım: node tools/import-assets.mjs <zip|klasör> 
 const TYPES=['coloring','character','scene','icon','sticker','brand','style'];const DIFF=['easy','medium','hard'];const BANDS=['3-4','5','6-7'];
 const SK=['türkçe','matematik','fen','sosyal','hareket ve sağlık','sanat','müzik'];
 // Studio'nun ASCII / eşanlamlı etiketleri için açık eşleme (rapora yazılır; sessiz kabul yok). "genel" = beceri alanı olmayan sahne / ikon / marka.
-const SK_ALIAS={muzik:'müzik',turkce:'türkçe',dil:'türkçe',doga:'fen',bilim:'fen',hareket:'hareket ve sağlık',saglik:'hareket ve sağlık',zaman:'matematik',genel:null};const eslenen={};
+const SK_ALIAS={muzik:'müzik',turkce:'türkçe',dil:'türkçe',doga:'fen',bilim:'fen',hareket:'hareket ve sağlık',saglik:'hareket ve sağlık',zaman:'matematik',gunluk:'sosyal',fen_doga:'fen',sosyal_duygusal:'sosyal',dil_gelisimi:'türkçe',genel:null};const eslenen={};
 // Sprint 7: Studio'nun geniş yaş bandı, zorluğa göre açıkça daraltılır (raporda listelenir); başka değerler reddedilir.
 const AB_ALIAS={'3-5':{easy:'3-4'},'5-7':{medium:'5',hard:'6-7'}};const yasEsl={};
 // Sprint 7: zorluk klasörü olmayan boyama yolu (coloring/<tema>/<dosya>.svg) dosyadaki zorluğa göre coloring/<tema>/<zorluk>/ altına yerleşir (raporda listelenir).

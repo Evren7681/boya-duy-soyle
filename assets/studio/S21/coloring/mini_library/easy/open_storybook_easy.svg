@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<g id="regions">
+    <path id="r01" d="M 181 345 H 476 Q 512 345 512 381 V 724 Q 512 760 476 760 H 181 Q 145 760 145 724 V 381 Q 145 345 181 345 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r02" d="M 548 345 H 843 Q 879 345 879 381 V 724 Q 879 760 843 760 H 548 Q 512 760 512 724 V 381 Q 512 345 548 345 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r03" d="M 157 760 H 867 Q 899 760 899 792 V 814 Q 899 846 867 846 H 157 Q 125 846 125 814 V 792 Q 125 760 157 760 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r04" d="M 512 117 L 536 173 L 596 178 L 550 217 L 564 276 L 512 245 L 460 276 L 474 217 L 428 178 L 488 173 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r05" d="M 328 590 C 260 548 269 492 328 529 C 387 492 396 548 328 590 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r06" d="M 619 545 A 76 76 0 1 0 771 545 A 76 76 0 1 0 619 545 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<g id="regions">
+    <path id="r01" d="M 165 375 L 512 145 L 859 375 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r02" d="M 229 375 H 795 Q 829 375 829 409 V 726 Q 829 760 795 760 H 229 Q 195 760 195 726 V 409 Q 195 375 229 375 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r03" d="M 243 565 A 82 62 0 1 0 407 565 A 82 62 0 1 0 243 565 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r04" d="M 430 525 A 82 62 0 1 0 594 525 A 82 62 0 1 0 430 525 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r05" d="M 617 565 A 82 62 0 1 0 781 565 A 82 62 0 1 0 617 565 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r06" d="M 191 760 H 833 Q 869 760 869 796 V 822 Q 869 858 833 858 H 191 Q 155 858 155 822 V 796 Q 155 760 191 760 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r07" d="M 512 219 L 527 255 L 565 258 L 536 283 L 545 320 L 512 300 L 479 320 L 488 283 L 459 258 L 497 255 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r08" d="M 279 325 A 36 36 0 1 0 351 325 A 36 36 0 1 0 279 325 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r09" d="M 673 325 A 36 36 0 1 0 745 325 A 36 36 0 1 0 673 325 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r10" d="M 163 195 A 52 52 0 1 0 267 195 A 52 52 0 1 0 163 195 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="r11" d="M 757 195 A 52 52 0 1 0 861 195 A 52 52 0 1 0 757 195 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

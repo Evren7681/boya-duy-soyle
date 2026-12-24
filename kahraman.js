@@ -6,7 +6,7 @@
   let kP=null;const kLoad=()=>window.BDS_KAHRAMAN?Promise.resolve():(kP=kP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='studio-kahraman.js';s.onload=ok;s.onerror=()=>{kP=null;no()};document.head.appendChild(s)}));
   const K=()=>window.BDS_KAHRAMAN||{kost:{},hareket:{},sahne:{}};
   const NAMES=[['Star','Yıldız'],['Cloud','Bulut'],['Brave','Cesur'],['Sunny','Güneş'],['Tiny','Minik'],['Rocket','Roket'],['Bubble','Kabarcık'],['Pebble','Çakıl']];
-  const KOST_TR={explorer:'Kâşif',chef:'Aşçı',astronaut:'Astronot',crown:'Taçlı',beach:'Plaj',gardener:'Bahçıvan',origami:'Origami',vet:'Veteriner',firefighter:'İtfaiyeci',conductor:'Makinist',winter:'Kışlık',storyteller:'Masalcı',umbrella:'Şemsiyeli'};
+  const KOST_TR={explorer:'Kâşif',chef:'Aşçı',astronaut:'Astronot',crown:'Taçlı',beach:'Plaj',gardener:'Bahçıvan',origami:'Origami',vet:'Veteriner',firefighter:'İtfaiyeci',conductor:'Makinist',winter:'Kışlık',storyteller:'Masalcı',umbrella:'Şemsiyeli',baker:'Fırıncı',clockmaker:'Saatçi',vet2:'Veteriner',seasons:'Mevsimci',quizhost:'Sunucu',engineer:'Mühendis',ecohero:'Doğa kahramanı',trafficguide:'Trafik rehberi',doctor:'Doktor',firefighter2:'İtfaiyeci',post:'Postacı',worldexp:'Dünya kâşifi',archaeo:'Arkeolog',curator:'Müze rehberi',timecap:'Zaman kaptanı',carnival:'Şenlik sunucusu',jubilee:'Taçlı şenlik',balloon:'Balon kaptanı',librarian:'Kütüphaneci',reader:'Masal okuyucu',puppeteer:'Kuklacı',tailor:'Terzi',toymaker:'Oyuncakçı',photo:'Fotoğrafçı',ranger:'Doğa rehberi'};
   const $k=id=>document.getElementById(id);
   const G=()=>{try{const p=typeof prof==='function'&&prof();return p&&p.m==='babi'?'babi':'umi'}catch(e){return 'umi'}};
   if(typeof KIDS!=='undefined')['kahraman'].forEach(k=>{if(!KIDS.includes(k))KIDS.push(k)});

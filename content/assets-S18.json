@@ -1,0 +1,645 @@
+{
+ "version": 1,
+ "source": "d1dc1d61-BDS_assets_S18.zip",
+ "sprint": "S18",
+ "items": [
+  {
+   "path": "assets/studio/S18/scenes/scene_fire_station_sunny.svg",
+   "type": "scene",
+   "theme": "mini_firefighter",
+   "word_en": "sunny mini fire station",
+   "word_tr": "güneşli minik itfaiye istasyonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/scenes/scene_rainbow_post_office.svg",
+   "type": "scene",
+   "theme": "world_post",
+   "word_en": "rainbow post office",
+   "word_tr": "gökkuşağı postanesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/scenes/scene_world_atlas_meadow.svg",
+   "type": "scene",
+   "theme": "world_post",
+   "word_en": "world continents explorer stage",
+   "word_tr": "dünya kıtaları keşif sahnesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/scenes/scene_900_milestone_celebration.svg",
+   "type": "scene",
+   "theme": "world_post",
+   "word_en": "900 svg explorer celebration",
+   "word_tr": "900 svg büyük kâşif şenliği",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/characters/char_umi_firefighter.svg",
+   "type": "character",
+   "theme": "mini_firefighter",
+   "word_en": "firefighter umi",
+   "word_tr": "itfaiyeci umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/characters/char_babi_firefighter.svg",
+   "type": "character",
+   "theme": "mini_firefighter",
+   "word_en": "firefighter babi",
+   "word_tr": "itfaiyeci babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/characters/char_umi_post_carrier.svg",
+   "type": "character",
+   "theme": "mini_firefighter",
+   "word_en": "post carrier umi",
+   "word_tr": "postacı umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/characters/char_babi_world_explorer.svg",
+   "type": "character",
+   "theme": "mini_firefighter",
+   "word_en": "world explorer babi",
+   "word_tr": "dünya kâşifi babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/stickers/stk_fire_ladder.svg",
+   "type": "sticker",
+   "theme": "mini_firefighter",
+   "word_en": "rescue ladder",
+   "word_tr": "kurtarma merdiveni",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/stickers/stk_fire_hose.svg",
+   "type": "sticker",
+   "theme": "mini_firefighter",
+   "word_en": "water hose",
+   "word_tr": "su hortumu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/stickers/stk_fire_flashlight.svg",
+   "type": "sticker",
+   "theme": "mini_firefighter",
+   "word_en": "bright flashlight",
+   "word_tr": "ışıklı fener",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/stickers/stk_fire_helmet.svg",
+   "type": "sticker",
+   "theme": "mini_firefighter",
+   "word_en": "safety helmet",
+   "word_tr": "güvenlik kaskı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/stickers/stk_post_bread_stamp.svg",
+   "type": "sticker",
+   "theme": "world_post",
+   "word_en": "bakery mail stamp",
+   "word_tr": "fırın posta pulu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/stickers/stk_post_anchor_stamp.svg",
+   "type": "sticker",
+   "theme": "world_post",
+   "word_en": "harbor mail stamp",
+   "word_tr": "liman posta pulu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/stickers/stk_post_flower_stamp.svg",
+   "type": "sticker",
+   "theme": "world_post",
+   "word_en": "garden mail stamp",
+   "word_tr": "bahçe posta pulu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/stickers/stk_post_music_stamp.svg",
+   "type": "sticker",
+   "theme": "world_post",
+   "word_en": "music mail stamp",
+   "word_tr": "müzik posta pulu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/stickers/stk_world_anatolia_europe.svg",
+   "type": "sticker",
+   "theme": "world_post",
+   "word_en": "anatolia & europe",
+   "word_tr": "anadolu ve avrupa",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/stickers/stk_world_africa.svg",
+   "type": "sticker",
+   "theme": "world_post",
+   "word_en": "africa savanna",
+   "word_tr": "afrika savanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/stickers/stk_world_asia.svg",
+   "type": "sticker",
+   "theme": "world_post",
+   "word_en": "asia bamboo garden",
+   "word_tr": "asya bambu bahçesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/stickers/stk_world_americas.svg",
+   "type": "sticker",
+   "theme": "world_post",
+   "word_en": "americas pine peaks",
+   "word_tr": "amerika çam dağları",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/stickers/stk_world_australia.svg",
+   "type": "sticker",
+   "theme": "world_post",
+   "word_en": "australia sunny island",
+   "word_tr": "avustralya kanguru adası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/stickers/stk_world_poles.svg",
+   "type": "sticker",
+   "theme": "world_post",
+   "word_en": "icy penguin poles",
+   "word_tr": "kutuplar penguen diyarı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/stickers/stk_medal_kind_firefighter.svg",
+   "type": "sticker",
+   "theme": "mini_firefighter",
+   "word_en": "kind firefighter medal",
+   "word_tr": "yardımsever itfaiyeci madalyası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/stickers/stk_medal_world_postman.svg",
+   "type": "sticker",
+   "theme": "world_post",
+   "word_en": "world explorer postman medal",
+   "word_tr": "dünya kâşifi postacı madalyası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/coloring/mini_firefighter/easy/fire_truck_easy.svg",
+   "type": "coloring",
+   "theme": "mini_firefighter",
+   "word_en": "friendly fire truck",
+   "word_tr": "neşeli itfaiye aracı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/coloring/mini_firefighter/medium/fire_truck_medium.svg",
+   "type": "coloring",
+   "theme": "mini_firefighter",
+   "word_en": "friendly fire truck",
+   "word_tr": "neşeli itfaiye aracı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/coloring/mini_firefighter/easy/fire_helmet_easy.svg",
+   "type": "coloring",
+   "theme": "mini_firefighter",
+   "word_en": "firefighter helmet",
+   "word_tr": "itfaiyeci kaskı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/coloring/mini_firefighter/medium/fire_helmet_medium.svg",
+   "type": "coloring",
+   "theme": "mini_firefighter",
+   "word_en": "firefighter helmet",
+   "word_tr": "itfaiyeci kaskı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/coloring/mini_firefighter/easy/rescue_ladder_easy.svg",
+   "type": "coloring",
+   "theme": "mini_firefighter",
+   "word_en": "rescue ladder",
+   "word_tr": "kurtarma merdiveni",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/coloring/mini_firefighter/medium/rescue_ladder_medium.svg",
+   "type": "coloring",
+   "theme": "mini_firefighter",
+   "word_en": "rescue ladder",
+   "word_tr": "kurtarma merdiveni",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/coloring/mini_firefighter/easy/water_hydrant_easy.svg",
+   "type": "coloring",
+   "theme": "mini_firefighter",
+   "word_en": "water hydrant",
+   "word_tr": "su musluğu",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/coloring/mini_firefighter/medium/water_hydrant_medium.svg",
+   "type": "coloring",
+   "theme": "mini_firefighter",
+   "word_en": "water hydrant",
+   "word_tr": "su musluğu",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/coloring/mini_firefighter/easy/safety_flashlight_easy.svg",
+   "type": "coloring",
+   "theme": "mini_firefighter",
+   "word_en": "safety flashlight",
+   "word_tr": "ışıklı fener",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/coloring/mini_firefighter/medium/safety_flashlight_medium.svg",
+   "type": "coloring",
+   "theme": "mini_firefighter",
+   "word_en": "safety flashlight",
+   "word_tr": "ışıklı fener",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/coloring/world_post/easy/rainbow_mailbox_easy.svg",
+   "type": "coloring",
+   "theme": "world_post",
+   "word_en": "rainbow mailbox",
+   "word_tr": "gökkuşağı posta kutusu",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/coloring/world_post/medium/rainbow_mailbox_medium.svg",
+   "type": "coloring",
+   "theme": "world_post",
+   "word_en": "rainbow mailbox",
+   "word_tr": "gökkuşağı posta kutusu",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/coloring/world_post/easy/paper_airplane_letter_easy.svg",
+   "type": "coloring",
+   "theme": "world_post",
+   "word_en": "letter & paper plane",
+   "word_tr": "mektup ve kâğıt uçak",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/coloring/world_post/medium/paper_airplane_letter_medium.svg",
+   "type": "coloring",
+   "theme": "world_post",
+   "word_en": "letter & paper plane",
+   "word_tr": "mektup ve kâğıt uçak",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/coloring/world_post/easy/globe_atlas_easy.svg",
+   "type": "coloring",
+   "theme": "world_post",
+   "word_en": "world globe atlas",
+   "word_tr": "dünya küresi",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/coloring/world_post/medium/globe_atlas_medium.svg",
+   "type": "coloring",
+   "theme": "world_post",
+   "word_en": "world globe atlas",
+   "word_tr": "dünya küresi",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/coloring/world_post/easy/postage_stamp_easy.svg",
+   "type": "coloring",
+   "theme": "world_post",
+   "word_en": "colorful postage stamp",
+   "word_tr": "renkli posta pulu",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/coloring/world_post/medium/postage_stamp_medium.svg",
+   "type": "coloring",
+   "theme": "world_post",
+   "word_en": "colorful postage stamp",
+   "word_tr": "renkli posta pulu",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/coloring/world_post/easy/delivery_bicycle_easy.svg",
+   "type": "coloring",
+   "theme": "world_post",
+   "word_en": "post delivery bicycle",
+   "word_tr": "postacı bisikleti",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/coloring/world_post/medium/delivery_bicycle_medium.svg",
+   "type": "coloring",
+   "theme": "world_post",
+   "word_en": "post delivery bicycle",
+   "word_tr": "postacı bisikleti",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S18/ui/icons/ui_icon_fire_helmet.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "mini firefighter icon",
+   "word_tr": "minik itfaiyeci ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S18/ui/icons/ui_icon_post_letter.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "rainbow post icon",
+   "word_tr": "gökkuşağı postanesi ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S18/ui/icons/ui_icon_world_globe.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "world explorer icon",
+   "word_tr": "dünya kâşifi ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S18/ui/icons/ui_icon_stamp_book.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "world stamp card icon",
+   "word_tr": "dünya posta kartı ikonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S18/brand/brand_900_milestone_crest.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "900 svg milestone crest",
+   "word_tr": "900 svg kilometre taşı arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S18/brand/brand_360_coloring_shield.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "360 coloring shield",
+   "word_tr": "360 boyama kalkanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

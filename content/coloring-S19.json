@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "07e7b2aa-BDS_assets_S19.zip",
+ "sprint": "S19",
+ "pages": [
+  {
+   "id": "dig_tent_easy",
+   "path": "assets/studio/S19/coloring/mini_archaeologist/easy/dig_tent_easy.svg",
+   "theme": "mini_archaeologist",
+   "difficulty": "easy",
+   "word_en": "archaeologist dig tent",
+   "word_tr": "kazı kampı çadırı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "dig_tent_medium",
+   "path": "assets/studio/S19/coloring/mini_archaeologist/medium/dig_tent_medium.svg",
+   "theme": "mini_archaeologist",
+   "difficulty": "medium",
+   "word_en": "archaeologist dig tent",
+   "word_tr": "kazı kampı çadırı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "fossil_brush_easy",
+   "path": "assets/studio/S19/coloring/mini_archaeologist/easy/fossil_brush_easy.svg",
+   "theme": "mini_archaeologist",
+   "difficulty": "easy",
+   "word_en": "archaeologist brush",
+   "word_tr": "fosil kazı fırçası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "fossil_brush_medium",
+   "path": "assets/studio/S19/coloring/mini_archaeologist/medium/fossil_brush_medium.svg",
+   "theme": "mini_archaeologist",
+   "difficulty": "medium",
+   "word_en": "archaeologist brush",
+   "word_tr": "fosil kazı fırçası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "ammonite_shell_easy",
+   "path": "assets/studio/S19/coloring/mini_archaeologist/easy/ammonite_shell_easy.svg",
+   "theme": "mini_archaeologist",
+   "difficulty": "easy",
+   "word_en": "spiral ammonite shell",
+   "word_tr": "sarmal fosil kabuk",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "ammonite_shell_medium",
+   "path": "assets/studio/S19/coloring/mini_archaeologist/medium/ammonite_shell_medium.svg",
+   "theme": "mini_archaeologist",
+   "difficulty": "medium",
+   "word_en": "spiral ammonite shell",
+   "word_tr": "sarmal fosil kabuk",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "trex_fossil_easy",
+   "path": "assets/studio/S19/coloring/mini_archaeologist/easy/trex_fossil_easy.svg",
+   "theme": "mini_archaeologist",
+   "difficulty": "easy",
+   "word_en": "friendly dino fossil",
+   "word_tr": "sevimli dinozor fosili",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "trex_fossil_medium",
+   "path": "assets/studio/S19/coloring/mini_archaeologist/medium/trex_fossil_medium.svg",
+   "theme": "mini_archaeologist",
+   "difficulty": "medium",
+   "word_en": "friendly dino fossil",
+   "word_tr": "sevimli dinozor fosili",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "ancient_vase_easy",
+   "path": "assets/studio/S19/coloring/mini_archaeologist/easy/ancient_vase_easy.svg",
+   "theme": "mini_archaeologist",
+   "difficulty": "easy",
+   "word_en": "ancient painted vase",
+   "word_tr": "antik desenli testi",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "ancient_vase_medium",
+   "path": "assets/studio/S19/coloring/mini_archaeologist/medium/ancient_vase_medium.svg",
+   "theme": "mini_archaeologist",
+   "difficulty": "medium",
+   "word_en": "ancient painted vase",
+   "word_tr": "antik desenli testi",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "id": "museum_hall_easy",
+   "path": "assets/studio/S19/coloring/magic_museum/easy/museum_hall_easy.svg",
+   "theme": "magic_museum",
+   "difficulty": "easy",
+   "word_en": "magic museum hall",
+   "word_tr": "masal müzesi binası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "museum_hall_medium",
+   "path": "assets/studio/S19/coloring/magic_museum/medium/museum_hall_medium.svg",
+   "theme": "magic_museum",
+   "difficulty": "medium",
+   "word_en": "magic museum hall",
+   "word_tr": "masal müzesi binası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "sunny_pyramid_easy",
+   "path": "assets/studio/S19/coloring/magic_museum/easy/sunny_pyramid_easy.svg",
+   "theme": "magic_museum",
+   "difficulty": "easy",
+   "word_en": "sunny pyramid",
+   "word_tr": "güneşli piramit",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "sunny_pyramid_medium",
+   "path": "assets/studio/S19/coloring/magic_museum/medium/sunny_pyramid_medium.svg",
+   "theme": "magic_museum",
+   "difficulty": "medium",
+   "word_en": "sunny pyramid",
+   "word_tr": "güneşli piramit",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "wooden_ship_easy",
+   "path": "assets/studio/S19/coloring/magic_museum/easy/wooden_ship_easy.svg",
+   "theme": "magic_museum",
+   "difficulty": "easy",
+   "word_en": "wooden sailing ship",
+   "word_tr": "ahşap yelkenli gemi",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "wooden_ship_medium",
+   "path": "assets/studio/S19/coloring/magic_museum/medium/wooden_ship_medium.svg",
+   "theme": "magic_museum",
+   "difficulty": "medium",
+   "word_en": "wooden sailing ship",
+   "word_tr": "ahşap yelkenli gemi",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "stone_windmill_easy",
+   "path": "assets/studio/S19/coloring/magic_museum/easy/stone_windmill_easy.svg",
+   "theme": "magic_museum",
+   "difficulty": "easy",
+   "word_en": "stone windmill",
+   "word_tr": "taş yel değirmeni",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "stone_windmill_medium",
+   "path": "assets/studio/S19/coloring/magic_museum/medium/stone_windmill_medium.svg",
+   "theme": "magic_museum",
+   "difficulty": "medium",
+   "word_en": "stone windmill",
+   "word_tr": "taş yel değirmeni",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "time_compass_easy",
+   "path": "assets/studio/S19/coloring/magic_museum/easy/time_compass_easy.svg",
+   "theme": "magic_museum",
+   "difficulty": "easy",
+   "word_en": "time explorer compass",
+   "word_tr": "zaman pusulası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "time_compass_medium",
+   "path": "assets/studio/S19/coloring/magic_museum/medium/time_compass_medium.svg",
+   "theme": "magic_museum",
+   "difficulty": "medium",
+   "word_en": "time explorer compass",
+   "word_tr": "zaman pusulası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  }
+ ]
+}

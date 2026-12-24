@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="545" r="395" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Umi Long Bunny Ears -->
+  <ellipse cx="425" cy="210" rx="54" ry="138" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="599" cy="210" rx="54" ry="138" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="425" cy="218" rx="26" ry="96" fill="#F48FB1"/>
+  <ellipse cx="599" cy="218" rx="26" ry="96" fill="#F48FB1"/>
+  
+  <!-- Body & Outfit -->
+  <path d="M 345 615 Q 345 535 512 535 Q 679 535 679 615 L 695 820 Q 512 868 329 820 Z" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="435" y="605" width="154" height="125" rx="28" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Arms -->
+  <ellipse cx="322" cy="655" rx="48" ry="86" transform="rotate(24 322 655)" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="702" cy="655" rx="48" ry="86" transform="rotate(-24 702 655)" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <circle cx="512" cy="425" r="158" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="456" cy="406" r="16" fill="#2B2A4C"/>
+  <circle cx="568" cy="406" r="16" fill="#2B2A4C"/>
+  <circle cx="461" cy="400" r="5" fill="#FFFFFF"/>
+  <circle cx="573" cy="400" r="5" fill="#FFFFFF"/>
+  <circle cx="412" cy="446" r="24" fill="#F48FB1"/>
+  <circle cx="612" cy="446" r="24" fill="#F48FB1"/>
+  <ellipse cx="512" cy="436" rx="18" ry="13" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 480 472 Q 512 504 544 472" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(720 530)">
+          <ellipse cx="-32" cy="-16" rx="34" ry="24" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="32" cy="-16" rx="34" ry="24" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="-24" cy="18" rx="24" ry="18" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="24" cy="18" rx="24" ry="18" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="-8" y="-28" width="16" height="58" rx="8" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g><circle cx="512" cy="644" r="15" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="535" cy="661" r="15" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="526" cy="687" r="15" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="498" cy="687" r="15" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="489" cy="661" r="15" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="512" cy="668" r="13" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

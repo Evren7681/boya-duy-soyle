@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "bfd8439e-BDS_assets_S21.zip",
+ "sprint": "S21",
+ "pages": [
+  {
+   "id": "open_storybook_easy",
+   "path": "assets/studio/S21/coloring/mini_library/easy/open_storybook_easy.svg",
+   "theme": "mini_library",
+   "difficulty": "easy",
+   "word_en": "open magic storybook",
+   "word_tr": "açık masal kitabı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "id": "open_storybook_medium",
+   "path": "assets/studio/S21/coloring/mini_library/medium/open_storybook_medium.svg",
+   "theme": "mini_library",
+   "difficulty": "medium",
+   "word_en": "open magic storybook",
+   "word_tr": "açık masal kitabı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "id": "wise_owl_easy",
+   "path": "assets/studio/S21/coloring/mini_library/easy/wise_owl_easy.svg",
+   "theme": "mini_library",
+   "difficulty": "easy",
+   "word_en": "wise library owl",
+   "word_tr": "bilge kütüphane baykuşu",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "id": "wise_owl_medium",
+   "path": "assets/studio/S21/coloring/mini_library/medium/wise_owl_medium.svg",
+   "theme": "mini_library",
+   "difficulty": "medium",
+   "word_en": "wise library owl",
+   "word_tr": "bilge kütüphane baykuşu",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "id": "reading_lamp_easy",
+   "path": "assets/studio/S21/coloring/mini_library/easy/reading_lamp_easy.svg",
+   "theme": "mini_library",
+   "difficulty": "easy",
+   "word_en": "cozy reading lamp",
+   "word_tr": "sıcak okuma lambası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "id": "reading_lamp_medium",
+   "path": "assets/studio/S21/coloring/mini_library/medium/reading_lamp_medium.svg",
+   "theme": "mini_library",
+   "difficulty": "medium",
+   "word_en": "cozy reading lamp",
+   "word_tr": "sıcak okuma lambası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "id": "cozy_bookshelf_easy",
+   "path": "assets/studio/S21/coloring/mini_library/easy/cozy_bookshelf_easy.svg",
+   "theme": "mini_library",
+   "difficulty": "easy",
+   "word_en": "rainbow library bookshelf",
+   "word_tr": "gökkuşağı kitaplık",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "id": "cozy_bookshelf_medium",
+   "path": "assets/studio/S21/coloring/mini_library/medium/cozy_bookshelf_medium.svg",
+   "theme": "mini_library",
+   "difficulty": "medium",
+   "word_en": "rainbow library bookshelf",
+   "word_tr": "gökkuşağı kitaplık",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "id": "book_wagon_easy",
+   "path": "assets/studio/S21/coloring/mini_library/easy/book_wagon_easy.svg",
+   "theme": "mini_library",
+   "difficulty": "easy",
+   "word_en": "storybook library wagon",
+   "word_tr": "masal kitap arabası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "id": "book_wagon_medium",
+   "path": "assets/studio/S21/coloring/mini_library/medium/book_wagon_medium.svg",
+   "theme": "mini_library",
+   "difficulty": "medium",
+   "word_en": "storybook library wagon",
+   "word_tr": "masal kitap arabası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "id": "puppet_stage_easy",
+   "path": "assets/studio/S21/coloring/puppet_theater/easy/puppet_stage_easy.svg",
+   "theme": "puppet_theater",
+   "difficulty": "easy",
+   "word_en": "magic puppet theater stage",
+   "word_tr": "sihirli kukla sahnesi",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "puppet_stage_medium",
+   "path": "assets/studio/S21/coloring/puppet_theater/medium/puppet_stage_medium.svg",
+   "theme": "puppet_theater",
+   "difficulty": "medium",
+   "word_en": "magic puppet theater stage",
+   "word_tr": "sihirli kukla sahnesi",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "bunny_puppet_easy",
+   "path": "assets/studio/S21/coloring/puppet_theater/easy/bunny_puppet_easy.svg",
+   "theme": "puppet_theater",
+   "difficulty": "easy",
+   "word_en": "gentle bunny hand puppet",
+   "word_tr": "sevimli tavşan kuklası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "bunny_puppet_medium",
+   "path": "assets/studio/S21/coloring/puppet_theater/medium/bunny_puppet_medium.svg",
+   "theme": "puppet_theater",
+   "difficulty": "medium",
+   "word_en": "gentle bunny hand puppet",
+   "word_tr": "sevimli tavşan kuklası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "fox_puppet_easy",
+   "path": "assets/studio/S21/coloring/puppet_theater/easy/fox_puppet_easy.svg",
+   "theme": "puppet_theater",
+   "difficulty": "easy",
+   "word_en": "clever fox hand puppet",
+   "word_tr": "akıllı tilki kuklası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "fox_puppet_medium",
+   "path": "assets/studio/S21/coloring/puppet_theater/medium/fox_puppet_medium.svg",
+   "theme": "puppet_theater",
+   "difficulty": "medium",
+   "word_en": "clever fox hand puppet",
+   "word_tr": "akıllı tilki kuklası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "crown_puppet_easy",
+   "path": "assets/studio/S21/coloring/puppet_theater/easy/crown_puppet_easy.svg",
+   "theme": "puppet_theater",
+   "difficulty": "easy",
+   "word_en": "star king puppet",
+   "word_tr": "yıldız kral kuklası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "crown_puppet_medium",
+   "path": "assets/studio/S21/coloring/puppet_theater/medium/crown_puppet_medium.svg",
+   "theme": "puppet_theater",
+   "difficulty": "medium",
+   "word_en": "star king puppet",
+   "word_tr": "yıldız kral kuklası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "ticket_booth_easy",
+   "path": "assets/studio/S21/coloring/puppet_theater/easy/ticket_booth_easy.svg",
+   "theme": "puppet_theater",
+   "difficulty": "easy",
+   "word_en": "theater ticket booth",
+   "word_tr": "tiyatro bilet gişesi",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "ticket_booth_medium",
+   "path": "assets/studio/S21/coloring/puppet_theater/medium/ticket_booth_medium.svg",
+   "theme": "puppet_theater",
+   "difficulty": "medium",
+   "word_en": "theater ticket booth",
+   "word_tr": "tiyatro bilet gişesi",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  }
+ ]
+}

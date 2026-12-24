@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<g id="regions">
+  <path id="r01" d="M 217 395 H 807 Q 859 395 859 447 V 678 Q 859 730 807 730 H 217 Q 165 730 165 678 V 447 Q 165 395 217 395 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r02" d="M 639 445 H 776 Q 800 445 800 469 V 556 Q 800 580 776 580 H 639 Q 615 580 615 556 V 469 Q 615 445 639 445 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r03" d="M 259 315 H 576 Q 600 315 600 339 V 371 Q 600 395 576 395 H 259 Q 235 395 235 371 V 339 Q 235 315 259 315 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r04" d="M 233 745 A 92 92 0 1 0 417 745 A 92 92 0 1 0 233 745 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r05" d="M 607 745 A 92 92 0 1 0 791 745 A 92 92 0 1 0 607 745 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r06" d="M 683 315 H 732 Q 760 315 760 343 V 367 Q 760 395 732 395 H 683 Q 655 395 655 367 V 343 Q 655 315 683 315 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

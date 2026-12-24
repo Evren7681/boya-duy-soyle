@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "34945ad8-BDS_assets_S20.zip",
+ "sprint": "S20",
+ "pages": [
+  {
+   "id": "ferris_wheel_easy",
+   "path": "assets/studio/S20/coloring/grand_carnival/easy/ferris_wheel_easy.svg",
+   "theme": "grand_carnival",
+   "difficulty": "easy",
+   "word_en": "carnival ferris wheel",
+   "word_tr": "karnaval dönme dolabı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "ferris_wheel_medium",
+   "path": "assets/studio/S20/coloring/grand_carnival/medium/ferris_wheel_medium.svg",
+   "theme": "grand_carnival",
+   "difficulty": "medium",
+   "word_en": "carnival ferris wheel",
+   "word_tr": "karnaval dönme dolabı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "carousel_horse_easy",
+   "path": "assets/studio/S20/coloring/grand_carnival/easy/carousel_horse_easy.svg",
+   "theme": "grand_carnival",
+   "difficulty": "easy",
+   "word_en": "magic carousel",
+   "word_tr": "sihirli atlıkarınca",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "carousel_horse_medium",
+   "path": "assets/studio/S20/coloring/grand_carnival/medium/carousel_horse_medium.svg",
+   "theme": "grand_carnival",
+   "difficulty": "medium",
+   "word_en": "magic carousel",
+   "word_tr": "sihirli atlıkarınca",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "carnival_tent_easy",
+   "path": "assets/studio/S20/coloring/grand_carnival/easy/carnival_tent_easy.svg",
+   "theme": "grand_carnival",
+   "difficulty": "easy",
+   "word_en": "carnival big top tent",
+   "word_tr": "büyük karnaval çadırı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "carnival_tent_medium",
+   "path": "assets/studio/S20/coloring/grand_carnival/medium/carnival_tent_medium.svg",
+   "theme": "grand_carnival",
+   "difficulty": "medium",
+   "word_en": "carnival big top tent",
+   "word_tr": "büyük karnaval çadırı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "popcorn_cart_easy",
+   "path": "assets/studio/S20/coloring/grand_carnival/easy/popcorn_cart_easy.svg",
+   "theme": "grand_carnival",
+   "difficulty": "easy",
+   "word_en": "popcorn festival cart",
+   "word_tr": "patlamış mısır arabası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "popcorn_cart_medium",
+   "path": "assets/studio/S20/coloring/grand_carnival/medium/popcorn_cart_medium.svg",
+   "theme": "grand_carnival",
+   "difficulty": "medium",
+   "word_en": "popcorn festival cart",
+   "word_tr": "patlamış mısır arabası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "hot_air_parade_easy",
+   "path": "assets/studio/S20/coloring/grand_carnival/easy/hot_air_parade_easy.svg",
+   "theme": "grand_carnival",
+   "difficulty": "easy",
+   "word_en": "festival hot air balloon",
+   "word_tr": "şenlik sıcak hava balonu",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "hot_air_parade_medium",
+   "path": "assets/studio/S20/coloring/grand_carnival/medium/hot_air_parade_medium.svg",
+   "theme": "grand_carnival",
+   "difficulty": "medium",
+   "word_en": "festival hot air balloon",
+   "word_tr": "şenlik sıcak hava balonu",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "star_trophy_easy",
+   "path": "assets/studio/S20/coloring/golden_jubilee/easy/star_trophy_easy.svg",
+   "theme": "golden_jubilee",
+   "difficulty": "easy",
+   "word_en": "golden star trophy",
+   "word_tr": "altın yıldız kupası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "star_trophy_medium",
+   "path": "assets/studio/S20/coloring/golden_jubilee/medium/star_trophy_medium.svg",
+   "theme": "golden_jubilee",
+   "difficulty": "medium",
+   "word_en": "golden star trophy",
+   "word_tr": "altın yıldız kupası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "jubilee_cake_easy",
+   "path": "assets/studio/S20/coloring/golden_jubilee/easy/jubilee_cake_easy.svg",
+   "theme": "golden_jubilee",
+   "difficulty": "easy",
+   "word_en": "grand jubilee cake",
+   "word_tr": "büyük jübile pastası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "jubilee_cake_medium",
+   "path": "assets/studio/S20/coloring/golden_jubilee/medium/jubilee_cake_medium.svg",
+   "theme": "golden_jubilee",
+   "difficulty": "medium",
+   "word_en": "grand jubilee cake",
+   "word_tr": "büyük jübile pastası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "balloon_arch_easy",
+   "path": "assets/studio/S20/coloring/golden_jubilee/easy/balloon_arch_easy.svg",
+   "theme": "golden_jubilee",
+   "difficulty": "easy",
+   "word_en": "jubilee balloon arch",
+   "word_tr": "şenlik balon kemeri",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "balloon_arch_medium",
+   "path": "assets/studio/S20/coloring/golden_jubilee/medium/balloon_arch_medium.svg",
+   "theme": "golden_jubilee",
+   "difficulty": "medium",
+   "word_en": "jubilee balloon arch",
+   "word_tr": "şenlik balon kemeri",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "parade_float_easy",
+   "path": "assets/studio/S20/coloring/golden_jubilee/easy/parade_float_easy.svg",
+   "theme": "golden_jubilee",
+   "difficulty": "easy",
+   "word_en": "golden parade float",
+   "word_tr": "altın geçit arabası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "parade_float_medium",
+   "path": "assets/studio/S20/coloring/golden_jubilee/medium/parade_float_medium.svg",
+   "theme": "golden_jubilee",
+   "difficulty": "medium",
+   "word_en": "golden parade float",
+   "word_tr": "altın geçit arabası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "magic_crown_easy",
+   "path": "assets/studio/S20/coloring/golden_jubilee/easy/magic_crown_easy.svg",
+   "theme": "golden_jubilee",
+   "difficulty": "easy",
+   "word_en": "1000 star magic crown",
+   "word_tr": "1000 yıldız sihirli tacı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "magic_crown_medium",
+   "path": "assets/studio/S20/coloring/golden_jubilee/medium/magic_crown_medium.svg",
+   "theme": "golden_jubilee",
+   "difficulty": "medium",
+   "word_en": "1000 star magic crown",
+   "word_tr": "1000 yıldız sihirli tacı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  }
+ ]
+}

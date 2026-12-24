@@ -1,0 +1,645 @@
+{
+ "version": 1,
+ "source": "ed7c9127-BDS_assets_S23.zip",
+ "sprint": "S23",
+ "items": [
+  {
+   "path": "assets/studio/S23/scenes/scene_birdwatch_tower.svg",
+   "type": "scene",
+   "theme": "birdwatch_tower",
+   "word_en": "Birdwatch Tower",
+   "word_tr": "Kuş Gözlem Kulesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/scenes/scene_butterfly_camera_meadow.svg",
+   "type": "scene",
+   "theme": "birdwatch_tower",
+   "word_en": "Butterfly Camera Meadow",
+   "word_tr": "Kelebek Fotoğraf Çayırı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/scenes/scene_pond_nature_bridge.svg",
+   "type": "scene",
+   "theme": "birdwatch_tower",
+   "word_en": "Lily Pond Nature Bridge",
+   "word_tr": "Nilüfer Göleti ve Doğa Köprüsü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/scenes/scene_1150_nature_album_gallery.svg",
+   "type": "scene",
+   "theme": "birdwatch_tower",
+   "word_en": "1,150 Pure SVG Nature Album Gallery",
+   "word_tr": "1.150 Saf SVG Doğa Fotoğraf Galerisi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/characters/char_umi_photographer.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "Photographer Umi",
+   "word_tr": "Fotoğrafçı Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/characters/char_babi_birdwatcher.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "Birdwatcher Babi",
+   "word_tr": "Kuş Gözlemcisi Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/characters/char_umi_butterfly_guide.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "Butterfly Guide Umi",
+   "word_tr": "Kelebek Rehberi Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/characters/char_babi_park_ranger.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "Park Ranger Babi",
+   "word_tr": "Doğa Koruyucusu Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/stickers/stk_bird_robin.svg",
+   "type": "sticker",
+   "theme": "nature_photo",
+   "word_en": "Friendly Robin",
+   "word_tr": "Kızılgerdan Kuşu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/stickers/stk_bird_bluejay.svg",
+   "type": "sticker",
+   "theme": "nature_photo",
+   "word_en": "Blue Jay",
+   "word_tr": "Mavi Alakarga",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/stickers/stk_bird_owl_chick.svg",
+   "type": "sticker",
+   "theme": "nature_photo",
+   "word_en": "Baby Owl",
+   "word_tr": "Minik Baykuş Yavrusu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/stickers/stk_nature_hedgehog.svg",
+   "type": "sticker",
+   "theme": "nature_photo",
+   "word_en": "Happy Hedgehog",
+   "word_tr": "Neşeli Kirpi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/stickers/stk_nature_duckling.svg",
+   "type": "sticker",
+   "theme": "nature_photo",
+   "word_en": "Yellow Duckling",
+   "word_tr": "Sarı Ördek Yavrusu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/stickers/stk_nature_squirrel.svg",
+   "type": "sticker",
+   "theme": "nature_photo",
+   "word_en": "Acorn Squirrel",
+   "word_tr": "Fındıkçı Sincap",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/stickers/stk_gear_toy_camera.svg",
+   "type": "sticker",
+   "theme": "nature_photo",
+   "word_en": "Wooden Toy Camera",
+   "word_tr": "Ahşap Oyuncak Kamera",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/stickers/stk_gear_binoculars.svg",
+   "type": "sticker",
+   "theme": "nature_photo",
+   "word_en": "Rainbow Binoculars",
+   "word_tr": "Gökkuşağı Dürbün",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/stickers/stk_gear_magnifying_leaf.svg",
+   "type": "sticker",
+   "theme": "nature_photo",
+   "word_en": "Leaf Magnifier",
+   "word_tr": "Yaprak Büyüteci",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/stickers/stk_gear_birdhouse.svg",
+   "type": "sticker",
+   "theme": "nature_photo",
+   "word_en": "Colorful Birdhouse",
+   "word_tr": "Renkli Kuş Evi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/stickers/stk_gear_sunflower_frame.svg",
+   "type": "sticker",
+   "theme": "nature_photo",
+   "word_en": "Sunflower Frame",
+   "word_tr": "Ayçiçeği Çerçevesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/stickers/stk_gear_acorn_compass.svg",
+   "type": "sticker",
+   "theme": "nature_photo",
+   "word_en": "Acorn Compass",
+   "word_tr": "Palamut Pusulası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/stickers/stk_badge_photo_master.svg",
+   "type": "sticker",
+   "theme": "nature_photo",
+   "word_en": "Little Photo Master",
+   "word_tr": "Minik Fotoğraf Ustası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/stickers/stk_badge_bird_friend.svg",
+   "type": "sticker",
+   "theme": "nature_photo",
+   "word_en": "Bird Friend Medal",
+   "word_tr": "Kuş Dostu Madalyası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/stickers/stk_badge_nature_album.svg",
+   "type": "sticker",
+   "theme": "nature_photo",
+   "word_en": "Nature Album Star",
+   "word_tr": "Doğa Albümü Yıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/stickers/stk_badge_1150_milestone.svg",
+   "type": "sticker",
+   "theme": "nature_photo",
+   "word_en": "1,150 Pure SVG Nature Crest",
+   "word_tr": "1.150 Saf SVG Doğa Arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/coloring/birdwatch_tower/easy/robin_branch_easy.svg",
+   "type": "coloring",
+   "theme": "birdwatch_tower",
+   "word_en": "Robin on Branch (Easy)",
+   "word_tr": "Dalda Kızılgerdan (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/coloring/birdwatch_tower/medium/robin_branch_medium.svg",
+   "type": "coloring",
+   "theme": "birdwatch_tower",
+   "word_en": "Robin on Branch (Medium)",
+   "word_tr": "Dalda Kızılgerdan (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/coloring/birdwatch_tower/easy/wooden_birdhouse_easy.svg",
+   "type": "coloring",
+   "theme": "birdwatch_tower",
+   "word_en": "Wooden Birdhouse (Easy)",
+   "word_tr": "Ahşap Kuş Evi (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/coloring/birdwatch_tower/medium/wooden_birdhouse_medium.svg",
+   "type": "coloring",
+   "theme": "birdwatch_tower",
+   "word_en": "Wooden Birdhouse (Medium)",
+   "word_tr": "Ahşap Kuş Evi (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/coloring/birdwatch_tower/easy/rainbow_binoculars_easy.svg",
+   "type": "coloring",
+   "theme": "birdwatch_tower",
+   "word_en": "Rainbow Binoculars (Easy)",
+   "word_tr": "Gökkuşağı Dürbün (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/coloring/birdwatch_tower/medium/rainbow_binoculars_medium.svg",
+   "type": "coloring",
+   "theme": "birdwatch_tower",
+   "word_en": "Rainbow Binoculars (Medium)",
+   "word_tr": "Gökkuşağı Dürbün (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/coloring/birdwatch_tower/easy/baby_owl_nest_easy.svg",
+   "type": "coloring",
+   "theme": "birdwatch_tower",
+   "word_en": "Baby Owl in Nest (Easy)",
+   "word_tr": "Yuvada Minik Baykuş (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/coloring/birdwatch_tower/medium/baby_owl_nest_medium.svg",
+   "type": "coloring",
+   "theme": "birdwatch_tower",
+   "word_en": "Baby Owl in Nest (Medium)",
+   "word_tr": "Yuvada Minik Baykuş (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/coloring/birdwatch_tower/easy/pinecone_squirrel_easy.svg",
+   "type": "coloring",
+   "theme": "birdwatch_tower",
+   "word_en": "Acorn Squirrel (Easy)",
+   "word_tr": "Palamutlu Sincap (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/coloring/birdwatch_tower/medium/pinecone_squirrel_medium.svg",
+   "type": "coloring",
+   "theme": "birdwatch_tower",
+   "word_en": "Acorn Squirrel (Medium)",
+   "word_tr": "Palamutlu Sincap (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/coloring/nature_photo/easy/toy_camera_easy.svg",
+   "type": "coloring",
+   "theme": "nature_photo",
+   "word_en": "Nature Toy Camera (Easy)",
+   "word_tr": "Oyuncak Doğa Kamerası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/coloring/nature_photo/medium/toy_camera_medium.svg",
+   "type": "coloring",
+   "theme": "nature_photo",
+   "word_en": "Nature Toy Camera (Medium)",
+   "word_tr": "Oyuncak Doğa Kamerası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/coloring/nature_photo/easy/butterfly_flower_easy.svg",
+   "type": "coloring",
+   "theme": "nature_photo",
+   "word_en": "Butterfly and Flower (Easy)",
+   "word_tr": "Kelebek ve Çiçek (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/coloring/nature_photo/medium/butterfly_flower_medium.svg",
+   "type": "coloring",
+   "theme": "nature_photo",
+   "word_en": "Butterfly and Flower (Medium)",
+   "word_tr": "Kelebek ve Çiçek (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/coloring/nature_photo/easy/pond_duckling_easy.svg",
+   "type": "coloring",
+   "theme": "nature_photo",
+   "word_en": "Pond Duckling (Easy)",
+   "word_tr": "Gölet Ördeği (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/coloring/nature_photo/medium/pond_duckling_medium.svg",
+   "type": "coloring",
+   "theme": "nature_photo",
+   "word_en": "Pond Duckling (Medium)",
+   "word_tr": "Gölet Ördeği (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/coloring/nature_photo/easy/smiling_hedgehog_easy.svg",
+   "type": "coloring",
+   "theme": "nature_photo",
+   "word_en": "Smiling Hedgehog (Easy)",
+   "word_tr": "Gülümseyen Kirpi (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/coloring/nature_photo/medium/smiling_hedgehog_medium.svg",
+   "type": "coloring",
+   "theme": "nature_photo",
+   "word_en": "Smiling Hedgehog (Medium)",
+   "word_tr": "Gülümseyen Kirpi (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/coloring/nature_photo/easy/sunflower_album_easy.svg",
+   "type": "coloring",
+   "theme": "nature_photo",
+   "word_en": "Sunflower Photo Album (Easy)",
+   "word_tr": "Ayçiçeği Fotoğraf Albümü (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/coloring/nature_photo/medium/sunflower_album_medium.svg",
+   "type": "coloring",
+   "theme": "nature_photo",
+   "word_en": "Sunflower Photo Album (Medium)",
+   "word_tr": "Ayçiçeği Fotoğraf Albümü (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S23/ui/icons/toy_camera.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Toy Camera Icon",
+   "word_tr": "Oyuncak Kamera İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S23/ui/icons/binoculars.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Binoculars Icon",
+   "word_tr": "Dürbün İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S23/ui/icons/birdhouse.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Birdhouse Icon",
+   "word_tr": "Kuş Evi İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S23/ui/icons/photo_album.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Photo Album Icon",
+   "word_tr": "Fotoğraf Albümü İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S23/brand/brand_1150_pure_svg_nature.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "1,150 Pure SVG Nature Explorer Emblem",
+   "word_tr": "1.150 Saf SVG Doğa Kâşifi Arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S23/brand/brand_108_poses_106_icons.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "108 Poses · 106 Icons · 32 Emblems Nature Crest",
+   "word_tr": "108 Poz · 106 İkon · 32 Arma Doğa Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

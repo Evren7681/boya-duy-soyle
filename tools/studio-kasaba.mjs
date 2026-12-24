@@ -30,7 +30,14 @@ const KOST={explorer:['S7','explorer','explorer'],chef:['S8','chef','chef'],astr
   // Sprint 7: S14–S15
   baker:['S14','baker','baker'],clockmaker:['S14','clockmaker','clockmaker'],vet2:['S15','vet','vet'],seasons:['S15','seasons',null],quizhost:['S15',null,'quiz_host'],
   // S16–S17
-  engineer:['S16','engineer','engineer'],ecohero:['S16','eco_hero',null],trafficguide:['S16',null,'traffic_guide'],doctor:['S17','doctor','doctor']};
+  engineer:['S16','engineer','engineer'],ecohero:['S16','eco_hero',null],trafficguide:['S16',null,'traffic_guide'],doctor:['S17','doctor','doctor'],
+  // S18–S23 (itfaiye ve posta, müze ve arkeoloji, şenlik, kütüphane ve kukla, terzi ve oyuncakçı, doğa fotoğrafçısı)
+  firefighter2:['S18','firefighter','firefighter'],post:['S18','post_carrier',null],worldexp:['S18',null,'world_explorer'],
+  archaeo:['S19','archaeologist_brush','fossil_helper'],curator:['S19','museum_curator',null],timecap:['S19',null,'time_captain'],
+  carnival:['S20','carnival_host','parade_drummer'],jubilee:['S20','jubilee_crown',null],balloon:['S20',null,'balloon_captain'],
+  librarian:['S21','librarian','book_explorer'],reader:['S21','story_reader',null],puppeteer:['S21',null,'puppeteer'],
+  tailor:['S22','quilt_designer','tailor'],toymaker:['S22','toymaker','woodworker'],
+  photo:['S23','photographer','birdwatcher'],ranger:['S23','butterfly_guide','park_ranger']};
 const K3={kost:{},hareket:{},sahne:{}};
 for(const [k,[sp,u,b]] of Object.entries(KOST)){if(u)K3.kost['umi_'+k]=al(`${sp}/characters/char_umi_${u}.svg`);if(b)K3.kost['babi_'+k]=al(`${sp}/characters/char_babi_${b}.svg`)}
 for(const [g,p] of [['umi','dance'],['umi','jump'],['umi','sing'],['babi','dance'],['babi','jump'],['babi','stretch']])K3.hareket[g+'_'+p]=al(`S5/characters/char_${g}_${p}.svg`);

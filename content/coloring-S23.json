@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "ed7c9127-BDS_assets_S23.zip",
+ "sprint": "S23",
+ "pages": [
+  {
+   "id": "robin_branch_easy",
+   "path": "assets/studio/S23/coloring/birdwatch_tower/easy/robin_branch_easy.svg",
+   "theme": "birdwatch_tower",
+   "difficulty": "easy",
+   "word_en": "Robin on Branch (Easy)",
+   "word_tr": "Dalda Kızılgerdan (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "robin_branch_medium",
+   "path": "assets/studio/S23/coloring/birdwatch_tower/medium/robin_branch_medium.svg",
+   "theme": "birdwatch_tower",
+   "difficulty": "medium",
+   "word_en": "Robin on Branch (Medium)",
+   "word_tr": "Dalda Kızılgerdan (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "wooden_birdhouse_easy",
+   "path": "assets/studio/S23/coloring/birdwatch_tower/easy/wooden_birdhouse_easy.svg",
+   "theme": "birdwatch_tower",
+   "difficulty": "easy",
+   "word_en": "Wooden Birdhouse (Easy)",
+   "word_tr": "Ahşap Kuş Evi (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "wooden_birdhouse_medium",
+   "path": "assets/studio/S23/coloring/birdwatch_tower/medium/wooden_birdhouse_medium.svg",
+   "theme": "birdwatch_tower",
+   "difficulty": "medium",
+   "word_en": "Wooden Birdhouse (Medium)",
+   "word_tr": "Ahşap Kuş Evi (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "rainbow_binoculars_easy",
+   "path": "assets/studio/S23/coloring/birdwatch_tower/easy/rainbow_binoculars_easy.svg",
+   "theme": "birdwatch_tower",
+   "difficulty": "easy",
+   "word_en": "Rainbow Binoculars (Easy)",
+   "word_tr": "Gökkuşağı Dürbün (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "rainbow_binoculars_medium",
+   "path": "assets/studio/S23/coloring/birdwatch_tower/medium/rainbow_binoculars_medium.svg",
+   "theme": "birdwatch_tower",
+   "difficulty": "medium",
+   "word_en": "Rainbow Binoculars (Medium)",
+   "word_tr": "Gökkuşağı Dürbün (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "baby_owl_nest_easy",
+   "path": "assets/studio/S23/coloring/birdwatch_tower/easy/baby_owl_nest_easy.svg",
+   "theme": "birdwatch_tower",
+   "difficulty": "easy",
+   "word_en": "Baby Owl in Nest (Easy)",
+   "word_tr": "Yuvada Minik Baykuş (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "baby_owl_nest_medium",
+   "path": "assets/studio/S23/coloring/birdwatch_tower/medium/baby_owl_nest_medium.svg",
+   "theme": "birdwatch_tower",
+   "difficulty": "medium",
+   "word_en": "Baby Owl in Nest (Medium)",
+   "word_tr": "Yuvada Minik Baykuş (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "pinecone_squirrel_easy",
+   "path": "assets/studio/S23/coloring/birdwatch_tower/easy/pinecone_squirrel_easy.svg",
+   "theme": "birdwatch_tower",
+   "difficulty": "easy",
+   "word_en": "Acorn Squirrel (Easy)",
+   "word_tr": "Palamutlu Sincap (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "pinecone_squirrel_medium",
+   "path": "assets/studio/S23/coloring/birdwatch_tower/medium/pinecone_squirrel_medium.svg",
+   "theme": "birdwatch_tower",
+   "difficulty": "medium",
+   "word_en": "Acorn Squirrel (Medium)",
+   "word_tr": "Palamutlu Sincap (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "toy_camera_easy",
+   "path": "assets/studio/S23/coloring/nature_photo/easy/toy_camera_easy.svg",
+   "theme": "nature_photo",
+   "difficulty": "easy",
+   "word_en": "Nature Toy Camera (Easy)",
+   "word_tr": "Oyuncak Doğa Kamerası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "toy_camera_medium",
+   "path": "assets/studio/S23/coloring/nature_photo/medium/toy_camera_medium.svg",
+   "theme": "nature_photo",
+   "difficulty": "medium",
+   "word_en": "Nature Toy Camera (Medium)",
+   "word_tr": "Oyuncak Doğa Kamerası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "butterfly_flower_easy",
+   "path": "assets/studio/S23/coloring/nature_photo/easy/butterfly_flower_easy.svg",
+   "theme": "nature_photo",
+   "difficulty": "easy",
+   "word_en": "Butterfly and Flower (Easy)",
+   "word_tr": "Kelebek ve Çiçek (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "butterfly_flower_medium",
+   "path": "assets/studio/S23/coloring/nature_photo/medium/butterfly_flower_medium.svg",
+   "theme": "nature_photo",
+   "difficulty": "medium",
+   "word_en": "Butterfly and Flower (Medium)",
+   "word_tr": "Kelebek ve Çiçek (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "pond_duckling_easy",
+   "path": "assets/studio/S23/coloring/nature_photo/easy/pond_duckling_easy.svg",
+   "theme": "nature_photo",
+   "difficulty": "easy",
+   "word_en": "Pond Duckling (Easy)",
+   "word_tr": "Gölet Ördeği (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "pond_duckling_medium",
+   "path": "assets/studio/S23/coloring/nature_photo/medium/pond_duckling_medium.svg",
+   "theme": "nature_photo",
+   "difficulty": "medium",
+   "word_en": "Pond Duckling (Medium)",
+   "word_tr": "Gölet Ördeği (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "smiling_hedgehog_easy",
+   "path": "assets/studio/S23/coloring/nature_photo/easy/smiling_hedgehog_easy.svg",
+   "theme": "nature_photo",
+   "difficulty": "easy",
+   "word_en": "Smiling Hedgehog (Easy)",
+   "word_tr": "Gülümseyen Kirpi (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "smiling_hedgehog_medium",
+   "path": "assets/studio/S23/coloring/nature_photo/medium/smiling_hedgehog_medium.svg",
+   "theme": "nature_photo",
+   "difficulty": "medium",
+   "word_en": "Smiling Hedgehog (Medium)",
+   "word_tr": "Gülümseyen Kirpi (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "sunflower_album_easy",
+   "path": "assets/studio/S23/coloring/nature_photo/easy/sunflower_album_easy.svg",
+   "theme": "nature_photo",
+   "difficulty": "easy",
+   "word_en": "Sunflower Photo Album (Easy)",
+   "word_tr": "Ayçiçeği Fotoğraf Albümü (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "sunflower_album_medium",
+   "path": "assets/studio/S23/coloring/nature_photo/medium/sunflower_album_medium.svg",
+   "theme": "nature_photo",
+   "difficulty": "medium",
+   "word_en": "Sunflower Photo Album (Medium)",
+   "word_tr": "Ayçiçeği Fotoğraf Albümü (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  }
+ ]
+}

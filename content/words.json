@@ -2811,6 +2811,26 @@
    ]
   },
   {
+   "en": "rescue ladder",
+   "tr": "kurtarma merdiveni",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st18_rescue_ladder_easy",
+    "spic_st18_rescue_ladder_medium"
+   ]
+  },
+  {
+   "en": "ribbon sunhat",
+   "tr": "kurdeleli güneş şapkası",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st22_sunny_hat_easy",
+    "spic_st22_sunny_hat_medium"
+   ]
+  },
+  {
    "en": "spring meadow",
    "tr": "ilkbahar çayırı",
    "band": "6-7",
@@ -2818,6 +2838,16 @@
    "activities": [
     "spic_st15_spring_meadow_easy",
     "spic_st15_spring_meadow_medium"
+   ]
+  },
+  {
+   "en": "sunny pyramid",
+   "tr": "güneşli piramit",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st19_sunny_pyramid_easy",
+    "spic_st19_sunny_pyramid_medium"
    ]
   },
   {
@@ -2838,6 +2868,26 @@
    "activities": [
     "spic_st15_turtle_doctor_easy",
     "spic_st15_turtle_doctor_medium"
+   ]
+  },
+  {
+   "en": "water hydrant",
+   "tr": "su musluğu",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st18_water_hydrant_easy",
+    "spic_st18_water_hydrant_medium"
+   ]
+  },
+  {
+   "en": "magic carousel",
+   "tr": "sihirli atlıkarınca",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st20_carousel_horse_easy",
+    "spic_st20_carousel_horse_medium"
    ]
   },
   {
@@ -2901,6 +2951,16 @@
    ]
   },
   {
+   "en": "stone windmill",
+   "tr": "taş yel değirmeni",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st19_stone_windmill_easy",
+    "spic_st19_stone_windmill_medium"
+   ]
+  },
+  {
    "en": "vitamin basket",
    "tr": "vitamin meyve sepeti",
    "band": "6-7",
@@ -2928,6 +2988,16 @@
    "activities": [
     "spic_st16_block_castle_easy",
     "spic_st16_block_castle_medium"
+   ]
+  },
+  {
+   "en": "rainbow mailbox",
+   "tr": "gökkuşağı posta kutusu",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st18_rainbow_mailbox_easy",
+    "spic_st18_rainbow_mailbox_medium"
    ]
   },
   {
@@ -2971,6 +3041,26 @@
    ]
   },
   {
+   "en": "safety flashlight",
+   "tr": "ışıklı fener",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st18_safety_flashlight_easy",
+    "spic_st18_safety_flashlight_medium"
+   ]
+  },
+  {
+   "en": "firefighter helmet",
+   "tr": "itfaiyeci kaskı",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st18_fire_helmet_easy",
+    "spic_st18_fire_helmet_medium"
+   ]
+  },
+  {
    "en": "friendly ambulance",
    "tr": "neşeli ambulans",
    "band": "6-7",
@@ -2978,6 +3068,16 @@
    "activities": [
     "spic_st17_friendly_ambulance_easy",
     "spic_st17_friendly_ambulance_medium"
+   ]
+  },
+  {
+   "en": "archaeologist brush",
+   "tr": "fosil kazı fırçası",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st19_fossil_brush_easy",
+    "spic_st19_fossil_brush_medium"
    ]
   },
   {
@@ -3149,96 +3249,6 @@
    "freq": 1,
    "activities": [
     "pic_trumpet"
-   ]
-  },
-  {
-   "en": "confetti",
-   "tr": "konfeti",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_confetti"
-   ]
-  },
-  {
-   "en": "cucumber",
-   "tr": "salatalık",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_cucumber"
-   ]
-  },
-  {
-   "en": "dinosaur",
-   "tr": "dinozor",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_trex"
-   ]
-  },
-  {
-   "en": "lollipop",
-   "tr": "lolipop",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_lollipop"
-   ]
-  },
-  {
-   "en": "trousers",
-   "tr": "pantolon",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_pants"
-   ]
-  },
-  {
-   "en": "ambulance",
-   "tr": "ambulans",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_ambulance"
-   ]
-  },
-  {
-   "en": "scientist",
-   "tr": "bilim insanı",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_scientist"
-   ]
-  },
-  {
-   "en": "spaghetti",
-   "tr": "makarna",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_spaghetti"
-   ]
-  },
-  {
-   "en": "helicopter",
-   "tr": "helikopter",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_helicopter"
-   ]
-  },
-  {
-   "en": "firefighter",
-   "tr": "itfaiyeci",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_firefighter"
    ]
   }
  ],
