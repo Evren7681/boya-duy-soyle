@@ -89,8 +89,8 @@
     m.addEventListener('pointerup',up);m.addEventListener('pointercancel',()=>{o=null;m.classList.remove('drag');m.style.transform=''})}
 
   // ---------- 3) Kütüphane Köşesi: kapak ızgarası + Umi okuyor ----------
-  const books=()=>(typeof STORIES!=='undefined'?STORIES:[]).filter(s=>{try{return !isLocked(s)}catch(e){return true}}).slice(0,8);
-  function kitap(){H.title('Kütüphane Köşesi');S={k:'kitap',b:null,i:0};const R=st().rd;
+  const books=()=>{let X=[];try{X=window.BDS_EXTRA_BOOKS?BDS_EXTRA_BOOKS():[]}catch(e){}return X.concat((typeof STORIES!=='undefined'?STORIES:[]).filter(s=>{try{return !isLocked(s)}catch(e){return true}}).slice(0,8))};
+  function kitap(){H.title('Kütüphane Köşesi');try{window.BDS_AT16&&BDS_AT16.load().catch(()=>{})}catch(e){}S={k:'kitap',b:null,i:0};const R=st().rd;
     body().innerHTML=`<div class="a14-covers" id="a14Cov">${books().map(b=>`<button class="a14-cov${R[b.id]?' read':''}" data-kb="${b.id}" aria-label="${esc(b.tr)}${R[b.id]?' (okundu)':''}"><span class="a14-cvi" aria-hidden="true">${svgOf(byId(b.cover))}</span><b>${esc(b.tr)}</b><small lang="en">${esc(b.title)}</small>${R[b.id]?`<span class="a14-bm" aria-hidden="true">${art('b_mark')}</span>`:''}</button>`).join('')}</div>
       <div class="a7-stage a14-read" id="a14Read">${bg('s_nook')}<span class="a14-kick">Umi okuyor</span><span class="a7-ch a7-chL">${art('c_umi_read')}</span><div class="a14-pg" id="a14Pg" aria-hidden="true"></div>
         <div class="a14-say" id="a14Say" aria-live="polite"><b>Pick a book!</b><small>Bir kitap seç!</small></div>
@@ -105,7 +105,7 @@
     document.querySelectorAll('.a14-cov').forEach(x=>x.classList.toggle('on',x.dataset.kb===id));$a('a14Again').disabled=false;$a('a14Next').disabled=false;
     const r=$a('a14Read');if(r&&r.scrollIntoView)try{r.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}S.fam=!!(window.BDS_FAM&&BDS_FAM.has(id));famUi();kPage()}
   function kPage(){const b=S.b,pg=b.pages[S.i];if(!pg)return kEnd();
-    $a('a14Pg').innerHTML=(pg.pics||[]).slice(0,3).map(p=>`<span>${svgOf(byId(p))}</span>`).join('');
+    $a('a14Pg').innerHTML=pg.art?`<span>${art(pg.art)}</span>`:(pg.pics||[]).slice(0,3).map(p=>`<span>${svgOf(byId(p))}</span>`).join('');
     $a('a14Say').innerHTML=`<b>${esc(pg.t)}</b><small>${esc(pg.tr)}</small>`;$a('a14Next').setAttribute('aria-label',S.i===b.pages.length-1?'Bitir':'Sonraki sayfa');
     speak(pg);try{const w=byId((pg.pics||[])[0]);if(w)heard(w.en,w.tr,'kitap')}catch(e){}}
   function speak(pg){const b=S.b,i=S.i;if(S.fam&&window.BDS_FAM)BDS_FAM.play(b.id,i).then(ok=>{if(!ok&&S&&S.b===b&&S.i===i)guide(pg.t,pg.tr)});else guide(pg.t,pg.tr)}

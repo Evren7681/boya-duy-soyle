@@ -4163,3 +4163,43 @@ html.quiet .kr-entry{min-height:96px}html.quiet .kr-et small{display:none}
 #at7 .a14-fam{display:flex;justify-content:center;gap:10px;margin:0 0 8px}#at7 .a14-fam[hidden]{display:none}
 #at7 .a14-fam .a7-b.on{background:#ffd84d}
 @media (prefers-reduced-motion:reduce){.hub-mail{animation:none}#at7 .a15-env{animation:none;opacity:0}#at7 .a15-flash.on,#at7 .a15-ph.pop{animation:none}}
+
+/* Sprint 16 · atolye16.js: Şenlik Meydanı, Oyuncak Tamiri; atolye15 kardeş mektubu */
+#at7 .a16-sq{background:#ffe9d6;touch-action:none}
+#at7 .a16-sq.boom{animation:a16b .25s ease-out}
+@keyframes a16b{50%{transform:scale(1.015)}}
+#at7 .a16-sq.party .a16-conf{opacity:1}
+#at7 .a16-conf{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .6s;background:radial-gradient(circle at 20% 30%,#ffd84d 0 6px,transparent 7px),radial-gradient(circle at 70% 20%,#e8453c 0 6px,transparent 7px),radial-gradient(circle at 45% 60%,#2f6fd6 0 6px,transparent 7px),radial-gradient(circle at 85% 70%,#2e9d57 0 6px,transparent 7px);z-index:4}
+#at7 .a16-host{width:min(22%,110px);z-index:3}
+#at7 .a16-pc{position:absolute;width:min(22%,104px);aspect-ratio:1;transform:translate(-50%,-50%);padding:0;border:0;background:transparent;cursor:grab;touch-action:none;z-index:2}
+#at7 .a16-pc svg{width:100%;height:100%;pointer-events:none}
+#at7 .a16-task{display:flex;align-items:center;gap:10px;margin:0 0 8px;color:#1d2a6b}
+#at7 .a16-task:empty{display:none}
+#at7 .a16-task{padding:8px 12px;border:3px solid #2B2A4C;border-radius:20px;background:#fffdf7}
+#at7 .a16-task.ok{background:#e3f6ea;border-color:#2e9d57}
+#at7 .a16-ti{width:56px;height:56px;flex:none}#at7 .a16-ti svg{width:100%;height:100%}
+#at7 .a16-task span{display:flex;flex-direction:column}#at7 .a16-task b{font-size:17px}#at7 .a16-task small{font-size:14px}
+#at7 .a16-tray{display:flex;gap:8px;margin:0 0 8px;padding:2px 2px 8px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+#at7 .a16-tray .a16-it{flex:0 0 112px;scroll-snap-align:start}
+#at7 .a16-it{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:104px;padding:6px;border:3px solid #7aa6e8;border-radius:20px;background:#fffdf7;color:#1d2a6b;font:inherit;font-weight:700;cursor:pointer}
+#at7 .a16-it svg{width:62px;height:62px}#at7 .a16-it b{font-size:13px}
+#at7 .a16-drum{width:112px;height:112px;border-radius:50%;border:4px solid #1d2a6b;background:#ffd84d;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
+#at7 .a16-drum svg{width:76px;height:76px}#at7 .a16-drum:active{transform:scale(.93)}
+#at7 .a16-bench{background:#f3e3c9}
+#at7 .a16-toy{position:absolute;left:52%;top:55%;width:min(40%,190px);aspect-ratio:1;transform:translate(-50%,-50%);transition:filter .6s,transform .6s;z-index:2}
+#at7 .a16-toy svg{width:100%;height:100%}
+#at7 .a16-toy.broken{filter:grayscale(.85) brightness(.95);transform:translate(-50%,-50%) rotate(-9deg)}
+#at7 .a16-toy.half{filter:grayscale(.4);transform:translate(-50%,-50%) rotate(-3deg)}
+#at7 .a16-toy.fixed{filter:none;animation:a16hop .8s ease-out}
+@keyframes a16hop{40%{transform:translate(-50%,-62%) scale(1.06)}}
+#at7 .a16-need{position:absolute;left:68%;top:30%;width:min(14%,64px);aspect-ratio:1;border-radius:50%;background:#fff;border:3px dashed #e8453c;display:flex;align-items:center;justify-content:center;z-index:3}
+#at7 .a16-need:empty{display:none}#at7 .a16-need svg{width:80%;height:80%}#at7 .a16-need i{font-style:normal;font-weight:800;font-size:24px;color:#b93a1c}
+#at7 .a16-smith{width:min(24%,120px);z-index:3}
+#at7 .a16-bub{z-index:4;left:30%;right:10px;top:10px}
+#at7 .a16-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 8px}
+#at7 .a16-tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:112px;border:3px solid #2B2A4C;border-radius:22px;background:#fffdf7;color:#1d2a6b;font:inherit;font-weight:800;cursor:pointer}
+#at7 .a16-tool svg{width:56px;height:56px}#at7 .a16-tool small{font-size:12px;font-weight:600}
+#at7 .a16-tool.dim{opacity:.55}#at7 .a16-tool.a16-use{background:#ffd84d}
+#at7 .a15-av,.mail-card .a15-av{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#2f6fd6;color:#fff;font-size:30px;font-weight:800}
+.mail-card .mail-av{width:96px;height:96px;font-size:44px}
+@media (prefers-reduced-motion:reduce){#at7 .a16-sq.boom,#at7 .a16-toy.fixed{animation:none}#at7 .a16-toy{transition:none}}

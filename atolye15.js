@@ -25,6 +25,8 @@
     kitap:m=>[`Today we read "${m.en}".`,`Bugün "${m.tr}" kitabını okuduk.`,`"${m.tr}" kitabında en çok neyi sevdin? Sonu nasıl bitiyordu?`],
     foto:m=>[`Today you took a photo of a ${m.en}!`,`Bugün bir ${m.tr} fotoğrafı çektin!`,`Bugün hangi hayvanın fotoğrafını çektin? (${m.tr}) O ne yapıyordu?`],
     posta:m=>['Today you delivered letters!','Bugün mektupları evlerine ulaştırdın!','Bugün postanede hangi renk kapılara mektup götürdün?'],
+    senlik:m=>['Today you made a carnival!','Bugün bir şenlik kurdun!','Bugün şenlik meydanına neler koydun? En çok hangisini sevdin?'],
+    tamir:m=>[`Today you fixed a ${m.en}!`,`Bugün bir ${m.tr} tamir ettin!`,`Bugün hangi oyuncağı tamir ettin? (${m.tr}) Hangi aleti kullandın?`],
     mektup:m=>[`Today you sent a letter to ${m.en}!`,`Bugün ${m.tr} dostuna mektup gönderdin!`,`Mektubunda ne vardı? ${cap(m.tr)} cevap verince ne diyecek sence?`]};
   function gunLines(){const L=today().slice().reverse();return L.filter(m=>GTXT[m.k]).slice(0,2).map(m=>({m,t:GTXT[m.k](m)}))}
   function stopCard(){const box=document.querySelector('#stop .box');if(!box||!P)return;let c=$a('stopGun');const G=gunLines();
@@ -71,39 +73,56 @@
     ['fr_duck','Duckling','Ördek','Quack! I love it!','Vak vak! Çok sevdim!'],['fr_robin','Robin','Kızılgerdan','I sang a song for you!','Sana bir şarkı söyledim!']];
   async function picks(){const out=[];try{for(const g of (gnL()||[]).slice(-6).reverse()){const u=await gnImg(g);const p=g.w&&byId(g.w);if(u)out.push({k:'g'+g.t,img:u,en:p?p.en:'',tr:p?p.tr:''})}}catch(e){}
     if(out.length<3){const ids=[...new Set((P.learned||[]).slice(-6).concat(['flower','sun','house']))].map(byId).filter(Boolean);for(const p of ids){if(out.length>=6)break;out.push({k:'p'+p.id,pic:p.id,en:p.en,tr:p.tr})}}return out}
+  // Sprint 16 · A: kardeş mektubu — aynı cihazdaki öbür çocuk profiline; profiller arası ortak kutu (localStorage, cihaz dışına çıkmaz)
+  const SIBK='bds_sibmail';const sibL=()=>{try{return JSON.parse(localStorage.getItem(SIBK)||'[]')}catch(e){return []}};const sibS=L=>{try{localStorage.setItem(SIBK,JSON.stringify(L.slice(-12)))}catch(e){try{localStorage.setItem(SIBK,JSON.stringify(L.slice(-12).map(x=>Object.assign({},x,{img:''}))))}catch(_){}}};
+  const sibs=()=>(typeof profiles!=='undefined'&&profiles?profiles:[]).filter(p=>p&&p.id!==pid);
+  const myName=()=>{try{return ((profiles||[]).find(p=>p.id===pid)||{}).name||''}catch(e){return ''}};
   const thumb=m=>m.img?`<img alt="" src="${m.img}">`:m.pic?svgOf(byId(m.pic)):'';
   async function mektup(){H.title('Mektup Yaz');S={k:'mektup',pic:null,fr:null,L:[]};body().innerHTML='<p class="kk-load">…</p>';S.L=await picks();if(!S||S.k!=='mektup')return;
     body().innerHTML=`<h3 class="a15-h">1 · Resmini seç <small lang="en">Pick your picture</small></h3><div class="a15-pk" id="a15Pk">${S.L.map((m,i)=>`<button class="a15-pc" data-mp="${i}" aria-label="${esc(m.tr||'resmim')}">${thumb(m)}</button>`).join('')}</div>
-      <h3 class="a15-h">2 · Kime gitsin? <small lang="en">Who is it for?</small></h3><div class="a15-pk a15-fr">${FRS.map((f,i)=>`<button class="a15-pc" data-mf="${i}" aria-label="${f[2]}">${art(f[0])}<b>${f[2]}</b></button>`).join('')}</div>
+      <h3 class="a15-h">2 · Kime gitsin? <small lang="en">Who is it for?</small></h3><div class="a15-pk a15-fr">${sibs().map(p=>`<button class="a15-pc a15-sib" data-ms="${esc(p.id)}" aria-label="${esc(p.name)}"><span class="a15-av" aria-hidden="true">${esc(String(p.name||'?').charAt(0).toUpperCase())}</span><b>${esc(p.name)}</b></button>`).join('')}${FRS.map((f,i)=>`<button class="a15-pc" data-mf="${i}" aria-label="${f[2]}">${art(f[0])}<b>${f[2]}</b></button>`).join('')}</div>
       <div class="a7-row"><button class="a7-b a15-send" id="a15Send" disabled>${qBtn('✉️','Mektubu gönder')}</button>${back}</div>`;
     guide('Pick a picture and a friend. Your letter will go to them!','Bir resim ve bir dost seç. Mektubun ona gidecek!')}
-  function mSel(){const ok=S.pic!=null&&S.fr!=null;$a('a15Send').disabled=!ok}
-  function mSend(){if(!S||S.k!=='mektup'||S.pic==null||S.fr==null)return;const m=S.L[S.pic],f=FRS[S.fr],M=st().mail;
+  function mSel(){const ok=S.pic!=null&&(S.fr!=null||S.sib);$a('a15Send').disabled=!ok}
+  function mSend(){if(S&&S.k==='mektup'&&S.pic!=null&&S.sib)return sibSend();if(!S||S.k!=='mektup'||S.pic==null||S.fr==null)return;const m=S.L[S.pic],f=FRS[S.fr],M=st().mail;
     M.push({id:Date.now(),d:dk(),f:S.fr,img:m.img||'',pic:m.pic||'',en:m.en||'',tr:m.tr||'',read:false});while(M.length>20)M.shift();save();
     gunAdd('mektup',f[1],f[2],f[0]);try{H.hw('letter','mektup','mektup')}catch(e){}SFX.win();
     body().innerHTML=`<div class="a7-stage a7-short a15-sent">${bg('s_post')||''}<span class="a15-env" aria-hidden="true"><svg viewBox="0 0 90 60"><rect x="3" y="3" width="84" height="54" rx="6" fill="#ffd84d" stroke="#1d2a6b" stroke-width="4"/><path d="M3 6 L45 34 L87 6" fill="none" stroke="#1d2a6b" stroke-width="4"/></svg></span><span class="a7-ch a7-chL">${art('c_umi_post')}</span></div>
       <section class="ks-card a15-ok"><b>Mektubun yola çıktı!</b><span lang="en">Your letter is on its way!</span><small>${esc(f[2])} yarın cevap yazacak. Ana ekranda zarfı bekle.</small></section><div class="a7-row">${back}</div>`;
     guide(`Your letter is on its way to ${f[1]}! Come back tomorrow for the answer.`,`Mektubun ${f[2]} dostuna gidiyor! Cevabı yarın gelecek.`);S=null}
-  const ready=()=>st().mail.filter(m=>!m.read&&m.d!==dk());
+  function sibSend(){const m=S.L[S.pic],to=sibs().find(p=>p.id===S.sib);if(!to)return;const L=sibL(),nm=myName();
+    L.push({id:Date.now(),to:to.id,from:pid,fromName:nm,img:m.img||'',pic:m.pic||'',en:m.en||'',tr:m.tr||'',read:false});sibS(L);
+    const M=st().mail;M.push({id:Date.now(),d:dk(),sib:to.name,img:'',pic:m.pic||'',en:m.en||'',tr:m.tr||'',read:true});while(M.length>20)M.shift();save();
+    gunAdd('mektup',to.name,to.name,'i_mektup');SFX.win();
+    body().innerHTML=`<section class="ks-card a15-ok"><b>Mektubun ${esc(to.name)} için bekliyor!</b><span lang="en">Your letter is waiting for ${esc(to.name)}!</span><small>${esc(to.name)} uygulamayı açınca ana ekranda zarfı bulacak.</small></section><div class="a7-row">${back}</div>`;
+    guide(`Your letter is waiting for ${to.name}!`,`Mektubun ${to.name} için bekliyor! Açınca ana ekranda bulacak.`);S=null}
+  const sibReady=()=>sibL().filter(x=>x.to===pid&&!x.read);
+  const ready=()=>sibReady().map(x=>Object.assign({sibling:1},x)).concat(st().mail.filter(m=>!m.read&&m.d!==dk()&&!m.sib));
   function hubMail(){if(!P)return;let c=$a('hubMail');const R=ready();if(!R.length){if(c)c.remove();return}
     // kasaba haritasının hemen altı: 3–4 yaş ilk bakışta görsün
     const at=$a('hubDaily')||$a('hubHero')||$a('hubKesif')||$('hubKahraman')||$('hubTema');if(!at)return;
     if(!c){at.insertAdjacentHTML('beforebegin','<button class="hub-mail" id="hubMail" aria-label="Sana bir mektup var"></button>');c=$a('hubMail')}
     c.innerHTML=`<span class="hm-env" aria-hidden="true"><svg viewBox="0 0 90 60"><rect x="3" y="3" width="84" height="54" rx="6" fill="#ffd84d" stroke="#1d2a6b" stroke-width="4"/><path d="M3 6 L45 34 L87 6" fill="none" stroke="#1d2a6b" stroke-width="4"/></svg></span><span class="hk-t"><small lang="en">A letter for you!</small><b>Sana bir mektup var</b></span>`}
-  function mOpen(){const m=ready()[0];if(!m)return;const f=FRS[m.f]||FRS[0];Promise.all([load(),l14()]).then(()=>{
+  function mOpen(){const m=ready()[0];if(!m)return;if(m.sibling)return sibOpen(m);const f=FRS[m.f]||FRS[0];Promise.all([load(),l14()]).then(()=>{
     const en=m.en?`Thank you for the ${m.en}! ${f[3]}`:`Thank you for your picture! ${f[3]}`,tr=m.tr?`${cap(m.tr)} için teşekkürler! ${f[4]}`:`Resmin için teşekkürler! ${f[4]}`;
     let o=$a('mailOv');if(!o){document.body.insertAdjacentHTML('beforeend','<div class="mail-ov" id="mailOv" role="dialog" aria-modal="true" aria-label="Mektup"></div>');o=$a('mailOv')}
     o.innerHTML=`<div class="mail-card"><span class="mail-fr" aria-hidden="true">${art(f[0])}</span><span class="mail-pic" aria-hidden="true">${thumb(m)}</span>
       <b lang="en">${esc(en)}</b><span>${esc(tr)}</span><small>${esc(f[2])} dostundan</small>
       <div class="mail-row"><button class="mail-b" id="mailSay" aria-label="Tekrar dinle">${qBtn('🔊','Dinle')}</button><button class="mail-b mail-ok" id="mailOk" aria-label="Tamam">${qBtn('✓','Tamam')}</button></div></div>`;
     o.hidden=false;m.read=true;m.rt=Date.now();save();SFX.pop();guide(en,tr);o._t=[en,tr];try{heard('letter','mektup','mektup')}catch(e){}}).catch(()=>{})}
+  function sibOpen(m){const nm=m.fromName||'Kardeşin',en=m.en?`A ${m.en} picture from ${nm}!`:`A picture from ${nm}!`,tr=m.tr?`${nm} sana bir ${m.tr} resmi gönderdi!`:`${nm} sana bir resim gönderdi!`;
+    let o=$a('mailOv');if(!o){document.body.insertAdjacentHTML('beforeend','<div class="mail-ov" id="mailOv" role="dialog" aria-modal="true" aria-label="Mektup"></div>');o=$a('mailOv')}
+    o.innerHTML=`<div class="mail-card"><span class="a15-av mail-av" aria-hidden="true">${esc(String(nm).charAt(0).toUpperCase())}</span><span class="mail-pic" aria-hidden="true">${thumb(m)}</span>
+      <b lang="en">${esc(en)}</b><span>${esc(tr)}</span><small>${esc(nm)} sevgiyle gönderdi</small>
+      <div class="mail-row"><button class="mail-b" id="mailSay" aria-label="Tekrar dinle">${qBtn('🔊','Dinle')}</button><button class="mail-b mail-ok" id="mailOk" aria-label="Tamam">${qBtn('✓','Tamam')}</button></div></div>`;
+    o.hidden=false;const L=sibL();const x=L.find(y=>y.id===m.id);if(x){x.read=true;x.rt=Date.now();sibS(L)}SFX.pop();guide(en,tr);o._t=[en,tr]}
   document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
     if(t.closest('#hubMail')){SFX.tap();return mOpen()}
     if(t.closest('#mailOk')){const o=$a('mailOv');if(o)o.hidden=true;SFX.tap();hubMail();return}
     if(t.closest('#mailSay')){const o=$a('mailOv');if(o&&o._t)guide(o._t[0],o._t[1]);return}});
   function parMail(){const wk=$('pWk');if(!wk||!P)return;let c=$a('pMail');if(!c){wk.insertAdjacentHTML('afterend','<div class="card" id="pMail" data-pt="ozet"></div>');c=$a('pMail')}
     const from=Date.now()-7*864e5,L=st().mail.filter(m=>m.id>=from);
-    c.innerHTML=`<h3>Bu hafta giden mektuplar</h3>${L.length?`<ul class="a15-pl">${L.slice().reverse().map(m=>`<li><b>${esc((FRS[m.f]||FRS[0])[2])}</b> dostuna ${m.tr?esc(m.tr)+' resmi':'bir resim'} <span class="small">${m.read?'· cevabı okundu':m.d===dk()?'· cevap yarın gelecek':'· cevap ana ekranda bekliyor'}</span></li>`).join('')}</ul>`:'<p class="small" style="margin:0">Çocuğunuz Atölyeler → Keşif ve hikâye → Mektup Yaz ile bir resmini kasaba dostuna gönderebilir; ertesi gün cevabı gelir. Her şey bu cihazda kalır.</p>'}`}
+    c.innerHTML=`<h3>Bu hafta giden mektuplar</h3>${L.length?`<ul class="a15-pl">${L.slice().reverse().map(m=>`<li><b>${esc(m.sib||(FRS[m.f]||FRS[0])[2])}</b> ${m.sib?'kardeşine':'dostuna'} ${m.tr?esc(m.tr)+' resmi':'bir resim'} <span class="small">${m.read?'· cevabı okundu':m.d===dk()?'· cevap yarın gelecek':'· cevap ana ekranda bekliyor'}</span></li>`).join('')}</ul>`:'<p class="small" style="margin:0">Çocuğunuz Atölyeler → Keşif ve hikâye → Mektup Yaz ile bir resmini kasaba dostuna gönderebilir; ertesi gün cevabı gelir. Her şey bu cihazda kalır.</p>'}`}
 
   // ---------- B · Birlikte Oku: ebeveyn sayfa sayfa kaydeder ----------
   const books=()=>(typeof STORIES!=='undefined'?STORIES:[]).filter(s=>{try{return !isLocked(s)}catch(e){return true}}).slice(0,8);
@@ -135,7 +154,8 @@
   $('at7').addEventListener('click',e=>{const t=e.target;let b;
     if(t.closest('#a15Shut'))return shoot();
     if((b=t.closest('[data-mp]'))){S.pic=+b.dataset.mp;SFX.tap();document.querySelectorAll('[data-mp]').forEach(x=>x.classList.toggle('on',x===b));const m=S.L[S.pic];if(m&&m.en)guide(cap(m.en)+'!',cap(m.tr)+'!');return mSel()}
-    if((b=t.closest('[data-mf]'))){S.fr=+b.dataset.mf;SFX.tap();document.querySelectorAll('[data-mf]').forEach(x=>x.classList.toggle('on',x===b));const f=FRS[S.fr];guide(f[1]+'!',f[2]+'!');return mSel()}
+    if((b=t.closest('[data-ms]'))){S.sib=b.dataset.ms;S.fr=null;SFX.tap();document.querySelectorAll('[data-mf],[data-ms]').forEach(x=>x.classList.toggle('on',x===b));const p=sibs().find(x=>x.id===S.sib);if(p)guide(p.name+'!',p.name+'!');return mSel()}
+    if((b=t.closest('[data-mf]'))){S.fr=+b.dataset.mf;S.sib=null;SFX.tap();document.querySelectorAll('[data-mf],[data-ms]').forEach(x=>x.classList.toggle('on',x===b));const f=FRS[S.fr];guide(f[1]+'!',f[2]+'!');return mSel()}
     if(t.closest('#a15Send'))return mSend()});
   room('foto','i_foto','Doğa Fotoğrafçısı','Nature photographer',foto);room('mektup','i_mektup','Mektup Yaz','Write a letter',mektup);
   [['foto','m_foto','Minik doğa fotoğrafçısı'],['mektup','m_bird','Kuş dostu']].forEach(b=>A7.addBadge(b));

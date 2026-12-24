@@ -38,7 +38,7 @@
     h.insertAdjacentHTML('afterbegin',`<button class="kr-entry" id="hzRaf" aria-label="Kelime Rafım"><span class="kr-ei" aria-hidden="true">📚</span><span class="kr-et"><b>Kelime Rafım</b><small lang="en">My word shelf</small></span>${young()?'':`<i>${n}</i>`}</button>`)}
   // ---------- B2: aylık mektup ----------
   const MON=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-  const ROOM_TR={firin:'Fırın',vet:'Veteriner',mevsim:'Mevsimler',yarisma:'Bilgi Yarışması',geri:'Geri Dönüşüm',trafik:'Trafik',muhendis:'Minik Mühendis',doktor:'Minik Doktor',saglik:'Sağlıklı Gün'};
+  const ROOM_TR={firin:'Fırın',vet:'Veteriner',mevsim:'Mevsimler',yarisma:'Bilgi Yarışması',geri:'Geri Dönüşüm',trafik:'Trafik',muhendis:'Minik Mühendis',doktor:'Minik Doktor',saglik:'Sağlıklı Gün',muze:'Müze Atölyesi',posta:'Gökkuşağı Postanesi',kitap:'Kütüphane Köşesi',foto:'Doğa Fotoğrafçısı',mektup:'Mektup Yaz',senlik:'Şenlik Meydanı',tamir:'Oyuncak Tamiri'};
   function month(){const now=new Date(),a=new Date(now.getFullYear(),now.getMonth(),1).getTime(),pa=new Date(now.getFullYear(),now.getMonth()-1,1).getTime();
     const L=words(),neu=L.filter(o=>o.first>=a),prev=L.filter(o=>o.first>=pa&&o.first<a).length;
     const s=P.at7||{},vc=s.vc||{},fav=Object.keys(vc).sort((x,y)=>vc[y]-vc[x])[0];
@@ -47,14 +47,23 @@
     const art=(()=>{try{return gnL().filter(e=>e.t>=a).length}catch(e){return 0}})();
     const said=Object.entries(P.saidT||{}).filter(([,o])=>o.t>=a).map(([id])=>byId(id)).filter(Boolean).map(p=>p.en).slice(0,6);
     let tip=null;try{tip=window.BDS_AT7&&BDS_AT7.weekTry()}catch(e){}
-    return {name:MON[new Date().getMonth()],neu,prev,fav:fav?(ROOM_TR[fav]||fav):null,favN:fav?vc[fav]:0,pas:pas.map(k=>ROOM_TR[k]||KS['ks:'+k.replace(/^ks:/,'')]||KS[k]||k),art,said,tip}}
+    // Sprint 16: Sprint 14–15–16 atölyelerinden bu ayın işleri (yalnız bu cihazdaki kayıtlar)
+    const ex=[];try{const inM=d=>{if(!d)return false;const q=typeof d==='number'?new Date(d):new Date(String(d).split('-').map((x,i)=>i?String(x).padStart(2,'0'):x).join('-')+'T12:00');return q>=mk};
+      const a14=s.at14||{},a15=P.at15||{},a16=P.at16||{};
+      const rd=Object.entries(a14.rd||{}).filter(([,d])=>inM(d)).map(([id])=>{const b=(typeof STORIES!=='undefined'?STORIES:[]).find(x=>x.id===id);return b?b.tr:id});
+      if(rd.length)ex.push(`Okunan kitaplar: ${rd.join(', ')}`);if((a14.mz||[]).length)ex.push(`Müzem rafında ${a14.mz.length} buluntu`);
+      if((a15.al||[]).length)ex.push(`Doğa Albümü'nde ${a15.al.length} fotoğraf`);const ml=(a15.mail||[]).filter(m=>inM(m.id));if(ml.length)ex.push(`Bu ay ${ml.length} mektup gönderdi`);
+      const ro=Object.values(a15.ro||{}).reduce((n,x)=>n+x.length,0);if(ro)ex.push(`Ailenin sesiyle kaydedilmiş ${ro} kitap sayfası`);
+      const fx=(a16.fx||[]).filter(x=>inM(x.t));if(fx.length)ex.push(`Tamir ettiği oyuncaklar: ${[...new Set(fx.map(x=>x.tr))].join(', ')}`);
+      if(a16.sn)ex.push(`Şenlik Meydanı'nda ${a16.sn} şenlik kurdu`)}catch(e){}
+    return {name:MON[new Date().getMonth()],neu,prev,fav:fav?(ROOM_TR[fav]||fav):null,favN:fav?vc[fav]:0,pas:pas.map(k=>ROOM_TR[k]||KS['ks:'+k.replace(/^ks:/,'')]||KS[k]||k),art,said,tip,ex}}
   let tab=0;
   function letterCard(){const wk=$r('pWk');if(!wk||!P)return;let c=$r('pAy');if(!c){wk.insertAdjacentHTML('afterend','<div class="card" id="pAy" data-pt="ozet"></div>');c=$r('pAy')}
     const m=month();const T=['Kelimeler','Atölyeler','Öneri'];
     const body=tab===0?(m.neu.length?`<div class="ay-w">${m.neu.slice(0,12).map(o=>`<span class="ay-c"><span class="ay-p">${svgOf(o.p)}</span><b lang="en">${esc(o.p.en)}</b><small>${esc(o.p.tr)}</small></span>`).join('')}</div>
         <p class="small" style="margin:6px 0 0">Bu ay ${m.neu.length} yeni kelime${m.prev?` (geçen ay ${m.prev})`:''}.</p>`:'<p class="small" style="margin:0">Bu ay henüz yeni kelime yok; boyadıkça, oynadıkça ve masal dinledikçe burada görünür.</p>')
       :tab===1?`<p style="margin:0 0 6px">En sevdiği atölye: <b>${m.fav?esc(m.fav)+` (${m.favN} kez)`:'henüz yok'}</b></p><p style="margin:0 0 6px">Bu ay pasaporta eklenen damgalar: <b>${m.pas.length?m.pas.map(esc).join(', '):'yok'}</b></p>
-        <p style="margin:0 0 6px">Sanat Duvarı: bu ay <b>${m.art}</b> resim</p>${m.said.length?`<p style="margin:0">Kendi sesiyle söyledi: <b lang="en">${m.said.map(esc).join(', ')}</b></p>`:''}`
+        <p style="margin:0 0 6px">Sanat Duvarı: bu ay <b>${m.art}</b> resim</p>${m.said.length?`<p style="margin:0">Kendi sesiyle söyledi: <b lang="en">${m.said.map(esc).join(', ')}</b></p>`:''}${m.ex.map(x=>`<p style="margin:6px 0 0">${esc(x)}</p>`).join('')}`
       :(m.tip?`<p style="margin:0 0 6px">🏠 ${esc(m.tip.tip)}</p><p class="small" style="margin:0">Kelimeler: <b lang="en">${esc(m.tip.words)}</b></p>`:'<p class="small" style="margin:0">Öneri için önce birkaç atölyeye girmesi yeterli.</p>');
     c.innerHTML=`<h3>Bu ay neler değişti? <small style="font-weight:500">${m.name}</small></h3>
       <div class="ay-tabs" role="group" aria-label="Mektup kartları">${T.map((t,i)=>`<button class="btn sm${i===tab?' on':''}" data-ayt="${i}" aria-pressed="${i===tab}">${t}</button>`).join('')}</div>
@@ -64,7 +73,7 @@
   function letterSvg(m){const nm=(P&&P.name)||'',W=m.neu.slice(0,12);let y=0;const rows=[];
     W.forEach((o,i)=>{const x=40+(i%6)*170,yy=200+Math.floor(i/6)*190;rows.push(`<g transform="translate(${x},${yy})"><rect width="150" height="170" rx="18" fill="#fff" stroke="#1d2a6b" stroke-width="3"/><svg x="25" y="10" width="100" height="100" viewBox="0 0 300 300">${(svgOf(o.p).match(/<svg[^>]*>([\s\S]*)<\/svg>/)||[])[1]||''}</svg><text x="75" y="135" text-anchor="middle" font-size="22" font-weight="700" fill="#1d2a6b">${E(o.p.en)}</text><text x="75" y="158" text-anchor="middle" font-size="17" fill="#3a3f63">${E(o.p.tr)}</text></g>`)});
     y=200+Math.ceil(Math.max(1,W.length)/6)*190+20;
-    const lines=[`En sevdiği atölye: ${m.fav?m.fav+' ('+m.favN+' kez)':'henüz yok'}`,`Pasaporta eklenen damgalar: ${m.pas.length?m.pas.join(', '):'yok'}`,`Sanat Duvarı: bu ay ${m.art} resim`].concat(m.said.length?[`Kendi sesiyle söyledi: ${m.said.join(', ')}`]:[]).concat(m.tip?[`Gelecek ay için: ${m.tip.tip}`]:[]);
+    const lines=[`En sevdiği atölye: ${m.fav?m.fav+' ('+m.favN+' kez)':'henüz yok'}`,`Pasaporta eklenen damgalar: ${m.pas.length?m.pas.join(', '):'yok'}`,`Sanat Duvarı: bu ay ${m.art} resim`].concat(m.said.length?[`Kendi sesiyle söyledi: ${m.said.join(', ')}`]:[]).concat(m.ex||[]).concat(m.tip?[`Gelecek ay için: ${m.tip.tip}`]:[]);
     const H=y+lines.length*38+80;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="${H}" viewBox="0 0 1100 ${H}" font-family="Fredoka, Trebuchet MS, sans-serif"><rect width="1100" height="${H}" fill="#fffdf7"/>
       <text x="40" y="70" font-size="40" font-weight="700" fill="#1d2a6b">Bu ay neler değişti?</text><text x="40" y="110" font-size="22" fill="#3a3f63">${E(m.name)}${nm?' · '+E(nm):''} · Bu ay ${m.neu.length} yeni kelime</text>

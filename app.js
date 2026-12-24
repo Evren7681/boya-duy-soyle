@@ -4897,7 +4897,7 @@ function wordCand(en,alt){const out=[en];(alt||[]).forEach(a=>{if(!a)return;cons
 function wordRes(c){for(const w of c){if(!w)continue;const x=String(w).toLowerCase().replace(/_/g,' ').replace(/[!.?]/g,'').trim();if(!x)continue;
   const p=PICS.find(q=>q.en===x||q.id===x)||(x.endsWith('s')&&PICS.find(q=>q.en===x.slice(0,-1)))||XPICS.find(q=>q.en===x)||null;if(p)return p}return null}
 // Sprint 13 · Kelime Rafı: kelimenin çocukta nerede geçtiği (boyadı / oyunda / masalda / atölyede), ilk görülme zamanıyla; yalnız bu cihazda
-const WCTX_M=/^(tale|ptale|golge|zar|theater|story|mystory|kukla|masal|narr|kitap)/,WCTX_A=/^(muze|posta|foto|mektup|firin|vet|mevsim|gun|yarisma|geri|trafik|muhendis|doktor|duyu|saglik|tailor|garage|bakery|jobs|painter|terzi)/;
+const WCTX_M=/^(tale|ptale|golge|zar|theater|story|mystory|kukla|masal|narr|kitap)/,WCTX_A=/^(muze|posta|foto|mektup|senlik|tamir|firin|vet|mevsim|gun|yarisma|geri|trafik|muhendis|doktor|duyu|saglik|tailor|garage|bakery|jobs|painter|terzi)/;
 function wctx(id,c){try{if(!P||!id||!c)return;P.wctx=P.wctx||{};const o=P.wctx[id]||(P.wctx[id]={});const t=Date.now();if(!o[c])o[c]=t;o.t=t}catch(e){}}
 function heard(en,tr,src,alt){try{if(!P||!(en||(alt&&alt.length)))return null;const now=Date.now(),p=wordRes(wordCand(en,alt));
   if(p){srsSeen(p.id);wctx(p.id,WCTX_M.test(src||'')?'masal':WCTX_A.test(src||'')?'atolye':'oyun');const d=day();if(!d.words.includes(p.id))d.words.push(p.id);P.heardT=P.heardT||{};P.heardT[p.id]=now;
