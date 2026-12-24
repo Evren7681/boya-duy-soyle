@@ -7,12 +7,23 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-24.104` (Sprint 16); 2026-12-24'te yayınlandı, 87 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.104` (140 test) |
-| **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-24.105` (Sprint 17) |
+| **`main` üzerinde** | `.105` (140 test) |
+| **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.105` Sprint 17 "Düzen, derinlik ve hız" (tasarım seçimi Claude'a bırakıldı)**
+   - **Atölye kapıları (S17-1):** `#at7` artık kapı ızgarası (`.a7-doors`). 3–4 yaşta önce "Bugün için" 4 büyük kapı (2×2) + "Tüm atölyeler" (`#a7All`, `BDS_AT7.showAll()`);
+     5–7 yaşta bütün raflar. Önerilen oda parlar (`.a7-room.sug`, `BDS_AT7.suggest()`: gidilmemiş en yeni oda, yoksa en az gidilen); yeni oda varsa Umi davet eder (`.a7-tour`).
+     Testlerde 3–4 yaşta listede olmayan oda beklenirken `BDS_AT7.showAll()` çağrılır.
+   - **Kasaba Bilmecesi (S17-2)** `atolye17.js` (`BDS_AT17`, gecikmeli): ana ekranda günde bir soru `#hubQuiz`, çocuğun kendi anısından (Müzem, Doğa Albümü, tamir edilen oyuncak);
+     anı yoksa çıkmaz. Seçenekler resimli (3–4 yaş 2, 5–7 yaş 3, `data-hq`); ilk yanlışta doğru seçenek parlar; doğru → `hw()` aralıklı tekrar, `P.at17.qd`.
+   - **Aile Görev Kartı (B)** ebeveyn Plan sekmesi `#pGorev`: haftada bir ekran dışı görev, en çok gidilen yeni atölyeye bağlı, İngilizce kelimeleriyle; "Yaptık" → İyilik Ağacı yaprağı (`P.at17.gw`).
+   - **Hız (S17-3):** Masallar geçişi kabuk.js `rafNav` (düzen ölçümü ve kopyalama kaldırıldı, değişiklik gözlemcisi 120 ms gecikmeli), app.js Umi şeridi ortalaması bir kare sonra,
+     ilk masal ziyareti kaydı 400 ms sonra → 4× yavaş işlemcide ~250–290 ms'den belirgin düşüş, `gecis` art arda geçiyor.
+     Açılış: `tools/studio-boyama.mjs` listeyi yoğun yazıyor (82 → 44 KB; uygulamanın gördüğü veri birebir aynı) → **1759 → 1722 KB** (hedef 1700'e 22 KB kaldı: kalan büyük parçalar açılışta kayıt yapıyor).
+   - **Ad çakışması bekçisi (S17-4):** `tests/atolye17.cjs` atolye7/8/14/15/16/17'deki `closest('[data-…` adlarını tarar, iki dosyada aynı ad varsa düşer.
 1. **`.104` Sprint 16 "Kasabada şenlik ve tamir" (tasarım seçimi Claude'a bırakıldı)**
    - `atolye16.js` (+ `atolye16-svg.js`, `npm run atolye16`; Keşif ve hikâye rafı): **Şenlik Meydanı** (tepsiden eşya ekle, sürükle, davul; 5–7 yaşta sayı görevi; Sanat Duvarı'na kaydet),
      **Oyuncak Tamiri** (iğne / tornavida / fırça; 3–4 yaş tek adım, 5–7 iki adım). Tamir edilen oyuncak Kütüphane'de "Teşekkürler dostum!" kitabıyla döner (`BDS_EXTRA_BOOKS`; sayfada `art` alanı).
@@ -193,6 +204,7 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
+- **Yeni (.105 sonrası):** (1) Açılışı 1700 KB altına indirmek için Meslekler (Paket 13) ve teraryum sahnelerini oyun listesi/ekran açılınca kaydolacak şekilde gecikmeli dosyaya almak (kayıt sırasını değiştirdiği için ayrı ve dikkatli bir iş); (2) Kasaba Bilmecesi'ne Postane renkleri ve Şenlik eşyaları gibi yeni anı kaynakları, haftalık "bilmece defteri"; (3) 3–4 yaşta "Bugün için" kapılarının ebeveyn panelinden seçilebilmesi.
 - **Yeni (.87 sonrası, yeni plan):** (1) Sprint 2 Premium boyama (S2 ZIP: 120 sayfa, `tools/import-assets.mjs` hazır) + S1 ZIP gelince renkler/ikonlar/Umi-Babi pozları; (2) Sprint 3 öncesi karar: "abla/ağabey" hitabı (cinsiyet etiketi kuralı) ve tek gezinme (🏠 düğmesi kararı); (3) kapalı hesap sunucusu kodu kalsın mı.
 - **Önceki (.86 sonrası):** (1) Sezon 2 odalarından oyun: 104 Dondurma (sipariş edilen tatları külaha diz), 106 Marangoz (4 aletle sırayla oyuncak yap), 102 Baloncuk (baloncuk üfle, patlat, say); (2) köşelerde 9–10 oda oldu: 3–4 yaşta her köşede ilk 6 odayı gösterip "Daha fazla" ile açmak; (3) açılışta en büyük parça hâlâ `app.js`.
 - **Önceki (.85 sonrası):** (1) Kalan sahnelerden oyun: 97 Kâğıt Gemi (şemsiye notalarıyla dereyi geç), 98 Kurabiye (kalıp + krema), 99 Kar Küresi (dünya + süs, salla); (2) 3–4 yaş için Keşif köşelerinde yazısız gezinme denetimi (`kucuk-denetim`) genişletilmeli; (3) açılışta en büyük parça hâlâ `app.js`.
