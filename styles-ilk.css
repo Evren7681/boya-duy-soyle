@@ -1,4 +1,4 @@
-/* ÜRETİLDİ: node tools/css-ilk.mjs (npm run css-ilk) — elle değiştirme. kaynak:65517988d367 · styles.css'in ilk ekranlarda kullanılan kuralları; tam dosya ilk ekrandan sonra yüklenir. */
+/* ÜRETİLDİ: node tools/css-ilk.mjs (npm run css-ilk) — elle değiştirme. kaynak:49fa6920608f · styles.css'in ilk ekranlarda kullanılan kuralları; tam dosya ilk ekrandan sonra yüklenir. */
 @font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/fredoka-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/fredoka-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{color-scheme:light dark;--acc-ink:light-dark(var(--acc),color-mix(in srgb,var(--acc) 45%,#fff));--bg:light-dark(#ffd84d,#151a3d);--ink:light-dark(#1d2a6b,#f3f1ff);--card:light-dark(#fff,#232b5e);--soft:light-dark(#fff3c2,#1c2350);--acc:#d63a30;--ok:#43a047;--line:light-dark(#1d2a6b,#0b0f26)}
@@ -928,6 +928,7 @@ html.quiet .hub-kh .hk-t small{display:none}
 #kesif .ks-item.on{background:#E3F0FD;border-color:var(--ks-line)}
 html[data-motion="r"] #kesif .ks-item{transition:none}
 html.quiet #kesif .ks-gh small{display:none}
+html.quiet #kesif .ks-door b{font-size:12px}
 #hub .hub-ks{display:flex;align-items:center;gap:12px;width:100%;min-height:96px;margin:8px 0;padding:8px 16px;border:3px solid #2B2A4C;border-radius:22px;background:#E8F1FC;color:#1d2a6b;font:inherit;text-align:left;cursor:pointer}
 #hub .hub-ks .hk-i{font-size:2.4rem}
 #hub .hub-ks .hk-t{display:flex;flex-direction:column;flex:1}
@@ -1012,6 +1013,7 @@ html.pk-off-at7 #hubAt7{display:none!important}
 .a7-ri svg,.a7-pick svg,.a7-tool svg,.a7-big svg,.a7-ti svg,.a7-fi svg,.a7-line svg,.a7-badge svg,.a7-hzi svg,.a7-msi svg,.a7-ch svg,.a7-pet svg,.a7-item svg{width:100%;height:100%;display:block}
 .a7-ok{position:absolute;top:8px;right:10px;width:28px;height:28px;border-radius:50%;background:#2e7d32;color:#fff;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
 .a7-stage{position:relative;height:min(42vh,340px);border:3px solid var(--a7-line);border-radius:26px;overflow:hidden;background:#BFE3F5;margin-bottom:12px}
+.a7-stage.a7-short{height:min(34vh,280px)}
 .a7-ch{position:absolute;bottom:4px;width:min(28%,150px);aspect-ratio:1}
 @keyframes a7In{from{transform:translateY(-30px) scale(.6);opacity:0}}
 @keyframes a7G{50%{box-shadow:0 0 0 8px #FFD45C}}
@@ -1085,3 +1087,4 @@ html.quiet #kraf .kr-f{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
 html.quiet #kraf .kr-c small{display:none}
 html.quiet .kr-entry{min-height:96px}
 html.quiet .kr-et small{display:none}
+@keyframes a14fly{to{transform:translateY(-120px) scale(.3);opacity:0}}

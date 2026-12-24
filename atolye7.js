@@ -9,12 +9,13 @@
 (function(){
   if(typeof P==='undefined')return;
   let sP=null;const sLoad=()=>window.BDS_AT7_SVG?Promise.resolve():(sP=sP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='atolye7-svg.js';s.onload=ok;s.onerror=()=>{sP=null;no()};document.head.appendChild(s)}));
-  const G=k=>(window.BDS_AT7_SVG||{})[k]||(window.BDS_AT8_SVG||{})[k]||'';
+  const G=k=>(window.BDS_AT7_SVG||{})[k]||(window.BDS_AT8_SVG||{})[k]||(window.BDS_AT14_SVG||{})[k]||'';
   // Sprint 8: başka modüller (atolye8.js) ikinci rafa bölüm ekler: addRoom({k,i,tr,en,open,load})
   // Sprint 13: atölye sözlüğü (oyunlar için atölye kelimeleri) yalnız gerekince: atölyeler açılınca ya da çocuk daha önce atölye kelimesi duymuşsa
   let xP=null;const xLoad=()=>window.BDS_XW?Promise.resolve():(xP=xP||new Promise(ok=>{const s=document.createElement('script');s.src='atolye-sozluk.js';s.onload=ok;s.onerror=()=>{xP=null;ok()};document.head.appendChild(s)}));
   try{if(Object.keys(P.srs||{}).some(k=>k.startsWith('xw_'))||(P.learned||[]).some(k=>String(k).startsWith('xw_')))setTimeout(xLoad,2500)}catch(e){}
-  const EXTRA=[];const loadAll=()=>Promise.all([sLoad(),xLoad()].concat(EXTRA.map(r=>r.load?r.load().catch(()=>null):null)));
+  const EXTRA=[];// Sprint 14: ek raflar (raf: 'saglik' öntanımlı)
+  const SHELVES=[['saglik','🌿','Sağlık ve doğa','Health and nature'],['kesfet','🔎','Keşif ve hikâye','Discovery and stories']];const loadAll=()=>Promise.all([sLoad(),xLoad()].concat(EXTRA.map(r=>r.load?r.load().catch(()=>null):null)));
   const art=(k,cls)=>String(G(k)).replace(/^<svg /,`<svg class="${cls||''}" aria-hidden="true" `);
   const bg=k=>String(G(k)).replace(/^<svg /,'<svg class="a7-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" ');
   if(typeof KIDS!=='undefined'&&!KIDS.includes('at7'))KIDS.push('at7');
@@ -39,7 +40,7 @@
   const roomBtn=([k,i,tr,en])=>`<button class="a7-room" data-a7="${k}" aria-label="${tr}"><span class="a7-ri">${art(i)}</span><b>${tr}</b><small lang="en">${en}</small>${st().b[k]?'<i class="a7-ok" aria-hidden="true">✓</i>':''}</button>`;
   function menu(){S=null;$a('a7H').textContent='Kasaba Atölyeleri';
     body().innerHTML=`<h3 class="a7-shelf"><span aria-hidden="true">🏘️</span> Kasaba işleri <small lang="en">Town jobs</small></h3><div class="a7-menu">${ROOMS.map(roomBtn).join('')}</div>`+
-      (EXTRA.length?`<h3 class="a7-shelf"><span aria-hidden="true">🌿</span> Sağlık ve doğa <small lang="en">Health and nature</small></h3><div class="a7-menu">${EXTRA.map(r=>roomBtn([r.k,r.i,r.tr,r.en])).join('')}</div>`:'');
+      SHELVES.map(([raf,ic,tr,en])=>{const R=EXTRA.filter(r=>(r.raf||'saglik')===raf);return R.length?`<h3 class="a7-shelf"><span aria-hidden="true">${ic}</span> ${tr} <small lang="en">${en}</small></h3><div class="a7-menu">${R.map(r=>roomBtn([r.k,r.i,r.tr,r.en])).join('')}</div>`:''}).join('');
     guide('Which workshop today?','Bugün hangi atölyeye gidelim?')}
   // ---------- 1) Fırın ----------
   const FOODS=[['cupcake','cupcake','kapkek'],['pancake','pancake','pankek'],['pizza','pizza','pizza'],['croissant','croissant','kruvasan'],['simit','simit','simit'],['taco','taco','tako'],['sushi','sushi','suşi']];

@@ -31,8 +31,8 @@ const YOUNG=/^(album|home|tales|atelier|listen|calm|kahraman|tema|feel|mtrace|dr
     for(const k of await p.evaluate(()=>[...document.querySelectorAll('#at7 .a7-room[data-a7]')].map(e=>e.dataset.a7))){
       await p.evaluate(k=>BDS_AT7.open(k),k);await p.waitForTimeout(700);await scan('atölye '+k);await kid('atölye '+k,true)}
     // Keşif sekmeleri
-    await p.evaluate(()=>__t.show('kesif'));await p.waitForTimeout(600);
-    for(const c of await p.evaluate(()=>[...document.querySelectorAll('#kesif [data-kscat]')].map(e=>e.dataset.kscat))){await p.click(`#kesif [data-kscat="${c}"]`);await p.waitForTimeout(250);await scan('keşif '+c)}
+    await p.evaluate(()=>__t.show('kesif'));await p.waitForTimeout(600);await scan('keşif kapıları');
+    for(const c of await p.evaluate(()=>[...document.querySelectorAll('#kesif [data-kscat]')].map(e=>e.dataset.kscat))){if(await p.isVisible('#ksDoors'))await p.click('#ksDoors');await p.click(`#kesif [data-kscat="${c}"]`);await p.waitForTimeout(250);await scan('keşif '+c)}
     // Kukla sahnesi
     await p.evaluate(()=>__t.show('kukla'));await p.waitForTimeout(600);
     if(await p.$('#kukla .kk-opt')){await p.click('#kukla .kk-opt');await p.click('#kkGoStage');await p.waitForTimeout(600);await scan('kukla sahne');await kid('kukla sahne',true)}

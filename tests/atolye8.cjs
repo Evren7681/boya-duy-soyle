@@ -7,7 +7,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   const small=async(p,vp,what)=>{const m=await E(p,()=>{const L=[...document.querySelectorAll('#at7 button')].filter(b=>b.offsetParent&&!b.closest('.hdr')&&!b.classList.contains('a8-pc')).map(b=>{const r=b.getBoundingClientRect();return Math.min(r.width,r.height)});return {min:Math.min(...L),over:document.documentElement.scrollWidth>innerWidth+1}});
     if(m.min<72)fail(vp.width+' '+what+': küçük düğme '+m.min);if(m.over)fail(vp.width+' '+what+': yatay taşma')};
   for(const vp of [{width:390,height:844},{width:820,height:1180},{width:1180,height:820}]){const p=await open({b,U,errs,age:4,vp,noHide:true});
-    await E(p,()=>__t.show('at7'));await p.waitForSelector('[data-a7="geri"] svg',{timeout:8000});if((await p.locator('#at7 .a7-shelf').count())!==2)fail(vp.width+': iki raf yok');await small(p,vp,'menü');
+    await E(p,()=>__t.show('at7'));await p.waitForSelector('[data-a7="geri"] svg',{timeout:8000});if((await p.locator('#at7 .a7-shelf').count())!==3)fail(vp.width+': üç raf yok (Sprint 14 Keşif ve hikâye rafı)');await small(p,vp,'menü');
     for(const k of ['geri','trafik','muhendis','doktor','saglik']){await E(p,k=>BDS_AT7.open(k),k);await p.waitForTimeout(400);await small(p,vp,k)}await p.close()}
   const p=await open({b,U,errs,age:6,noHide:true});await E(p,()=>__t.show('at7'));await p.waitForSelector('[data-a7="geri"] svg');
   // geri dönüşüm

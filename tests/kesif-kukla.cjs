@@ -1,4 +1,4 @@
-// Sprint 6: Keşif Merkezi (kategori sekmeleri, kart grupları, x/N sayaç, iki dilli dinleme, P.kesif) + Kukla Tiyatrosu
+// Sprint 6: Keşif Merkezi (Sprint 14'ten beri önce oda kapıları, kart grupları, x/N sayaç, iki dilli dinleme, P.kesif) + Kukla Tiyatrosu
 // (en çok 3 kukla seçimi, sahne, dokununca konuşma, gölge modunda ışığa yaklaşan büyür, perde → günlük) + yeni giriş ekranı 3 görünümde.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const open=require('./s5-ortak.cjs');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const E=(p,f,a)=>p.evaluate(f,a);const U=await srv.start();const b=await chromium.launch();
@@ -7,11 +7,15 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
     {const c=await b.newContext({viewport:vp,serviceWorkers:'block'});const p=await c.newPage();await p.goto(U);await p.waitForTimeout(900);
       const g=await E(p,()=>{const r=document.getElementById('wGuest').getBoundingClientRect();return {h:r.height,vis:r.bottom<=innerHeight&&r.top>=0,over:document.documentElement.scrollWidth>innerWidth+1}});
       if(g.h<72)fail(vp.width+': başla düğmesi küçük '+g.h);if(!g.vis)fail(vp.width+': başla düğmesi ilk ekranda görünmüyor');if(g.over)fail(vp.width+': giriş yatay taşma');await c.close()}
-    const p=await open({b,U,errs,age:4,vp,noHide:true});await E(p,()=>__t.show('kesif'));await p.waitForSelector('#kesif [data-ksk] svg',{timeout:8000});
-    const m=await E(p,()=>{const L=[...document.querySelectorAll('#kesif .ks-item,#kesif .ks-tab')].map(b=>{const r=b.getBoundingClientRect();return {w:r.width,h:r.height,t:b.classList.contains('ks-tab')}});
-      return {tab:L.filter(x=>x.t).length,item:Math.min(...L.filter(x=>!x.t).map(x=>Math.min(x.w,x.h))),over:document.documentElement.scrollWidth>innerWidth+1}});
-    if(m.tab!==18)fail(vp.width+': sekme sayısı '+m.tab);if(m.item<96)fail(vp.width+': kart küçük '+m.item);if(m.over)fail(vp.width+': keşif yatay taşma');await p.close()}
-  const p=await open({b,U,errs,age:6,noHide:true});await E(p,()=>__t.show('kesif'));await p.waitForSelector('#kesif [data-ksk] svg',{timeout:8000});
+    const p=await open({b,U,errs,age:4,vp,noHide:true});await E(p,()=>__t.show('kesif'));await p.waitForSelector('#kesif .ks-door',{timeout:8000});
+    // Sprint 14 · K2: önce 18 oda kapısı (≥96 px, taşmasız), kapı odayı açar
+    const d=await E(p,()=>{const L=[...document.querySelectorAll('#kesif .ks-door')].map(b=>{const r=b.getBoundingClientRect();return Math.min(r.width,r.height)});return {n:L.length,min:Math.min(...L),over:document.documentElement.scrollWidth>innerWidth+1,room:!document.getElementById('ksRoom').hidden}});
+    if(d.n!==18)fail(vp.width+': kapı sayısı '+d.n);if(d.min<96)fail(vp.width+': kapı küçük '+d.min);if(d.over)fail(vp.width+': kapı ızgarası yatay taşma');if(d.room)fail(vp.width+': oda kapı seçilmeden açık');
+    await p.click('#kesif .ks-door');await p.waitForSelector('#kesif [data-ksk] svg',{timeout:8000});
+    const m=await E(p,()=>{const L=[...document.querySelectorAll('#kesif .ks-item')].map(b=>{const r=b.getBoundingClientRect();return {w:r.width,h:r.height}});
+      return {doorsHidden:document.getElementById('ksDoorsW').hidden,item:Math.min(...L.map(x=>Math.min(x.w,x.h))),over:document.documentElement.scrollWidth>innerWidth+1,back:document.getElementById('ksDoors').getBoundingClientRect()}});
+    if(!m.doorsHidden)fail(vp.width+': oda açılınca kapılar gizlenmedi');if(Math.min(m.back.width,m.back.height)<64)fail(vp.width+': Odalar düğmesi küçük');if(m.item<96)fail(vp.width+': kart küçük '+m.item);if(m.over)fail(vp.width+': keşif yatay taşma');await p.close()}
+  const p=await open({b,U,errs,age:6,noHide:true});await E(p,()=>__t.show('kesif'));await p.click('#kesif .ks-door');await p.waitForSelector('#kesif [data-ksk] svg',{timeout:8000});
   const c0=await p.textContent('#kesif .ks-cnt');if(!/^0\/6$/.test(c0.trim()))fail('ilk sayaç '+c0);
   await open.clr(p);await p.click('#kesif [data-ksk]');await p.waitForTimeout(300);
   const c1=await p.textContent('#kesif .ks-cnt');if(c1.trim()!=='1/6')fail('sayaç artmadı '+c1);const s1=(await open.said(p));if(!/Clownfish|clownfish/.test(s1)||!/Palyaço/i.test(s1))fail('iki dilli dinleme yok: '+s1);
@@ -19,7 +23,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   // ABC grubu: ilk harf söylenir
   await open.clr(p);await p.click('#kesif .ks-card:nth-of-type(3) [data-ksk]');await p.waitForTimeout(300);if(!/is for/.test((await open.said(p))))fail('ABC kartında ilk harf söylenmedi');
   // kategori değişimi + hatırlama
-  await p.click('[data-kscat="uzay"]');await p.waitForTimeout(400);if(!(await p.isVisible('[data-kscat="uzay"].on')))fail('sekme değişmedi');if((await E(p,()=>__t.P.ksLast))!=='uzay')fail('son kategori saklanmadı');
+  await p.click('#ksDoors');await p.waitForTimeout(300);if(!(await p.isVisible('#kesif .ks-door.on')))fail('gezilen oda kapısında yıldız yok');
+  await p.click('[data-kscat="uzay"]');await p.waitForTimeout(400);if(!(await p.isVisible('#ksRoom[data-room="uzay"]')))fail('kapı odayı açmadı');if((await E(p,()=>__t.P.ksLast))!=='uzay')fail('son kategori saklanmadı');
   await E(p,()=>__t.show('hub'));await p.waitForTimeout(700);if(!(await p.isVisible('#hubKesif')))fail('ana ekranda Keşif Merkezi kartı yok');
   // kukla
   await E(p,()=>__t.show('kukla'));await p.waitForSelector('[data-kk]',{timeout:8000});const ids=await E(p,()=>[...document.querySelectorAll('[data-kk]')].map(b=>b.dataset.kk));
