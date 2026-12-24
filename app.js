@@ -168,7 +168,7 @@ function load(id){
 }
 const save=()=>{if(pid&&P)S.set('p_'+pid,P)};
 const day=()=>{const k=dk();return P.days[k]||(P.days[k]={sec:0,wins:0,col:0,drw:0,lis:0,words:[]})};
-const learn=id=>{if(!P.learned.includes(id))P.learned.push(id);srsSeen(id);const d=day();if(!d.words.includes(id))d.words.push(id);const p=byId(id);if(p&&!P.stickers[id]){P.stickers[id]=Object.assign({},colorOf(p));toast(`Yeni çıkartma: ${p.en}`)}save()};
+const learn=id=>{if(!P.learned.includes(id))P.learned.push(id);srsSeen(id);wctx(id,'oyun');const d=day();if(!d.words.includes(id))d.words.push(id);const p=byId(id);if(p&&!P.stickers[id]){P.stickers[id]=Object.assign({},colorOf(p));toast(`Yeni çıkartma: ${p.en}`)}save()};
 const missed=id=>{if(!id)return;P.miss[id]=(P.miss[id]||0)+1;P.miss1=P.miss1||{};P.miss1[id]=Date.now();save()};
 const giveStar=(n=1)=>{P.stars+=n;save()};
 
@@ -675,7 +675,7 @@ $('cDone').onclick=()=>{if(!pic||$('done').classList.contains('on'))return;const
   if(!Object.keys(f).length&&!picStamps(pic.id).length&&!(window.BDS_MED&&BDS_MED.has(pic.id))){SFX.no();guide('Pick a colour first!','Önce bir renk seç, sonra resme dokun.');const b=$('pal').querySelector('button');if(b){Gentle.glow(b,{bobo:boboHtml('gentle_help')});const bb=b.querySelector('.gl-bb');if(bb)paintWith(bb,defaultFill(byId('bear')||PICS[0]));setTimeout(()=>Gentle.unglow(b.parentElement||document.body),4000)}return}
   SFX.tap();finish()};
 function finish(){
-  pzReset();$('cDone').hidden=true;wallColor(pic);
+  pzReset();$('cDone').hidden=true;wallColor(pic);{const g=pic.studio?gameP(pic.id):pic;if(g)wctx(g.id,'boya')}
   if(!P.done.includes(pic.id))P.done.push(pic.id);P.paintT=P.paintT||{};P.paintT[pic.id]=Date.now();day().col++;questDo('col');dayDo('art');const mysNow=afterFinish();$('dPr').textContent=praise('col');const ml=mlFromPic(pic);if(ml)$('dPr').textContent=ml.praiseTr;dLiveShow(ml);
   const mc=PAL.find(c=>c.c===P.fills[pic.id][pic.main])||cur;
   let en,tr;
@@ -4896,8 +4896,11 @@ const HEARD_MAX=60;
 function wordCand(en,alt){const out=[en];(alt||[]).forEach(a=>{if(!a)return;const t=String(a).toLowerCase().split(/[_\s-]+/).filter(Boolean);out.push(t.join(' '));t.slice().reverse().forEach(x=>out.push(x))});return out}
 function wordRes(c){for(const w of c){if(!w)continue;const x=String(w).toLowerCase().replace(/_/g,' ').replace(/[!.?]/g,'').trim();if(!x)continue;
   const p=PICS.find(q=>q.en===x||q.id===x)||(x.endsWith('s')&&PICS.find(q=>q.en===x.slice(0,-1)))||XPICS.find(q=>q.en===x)||null;if(p)return p}return null}
+// Sprint 13 · Kelime Rafı: kelimenin çocukta nerede geçtiği (boyadı / oyunda / masalda / atölyede), ilk görülme zamanıyla; yalnız bu cihazda
+const WCTX_M=/^(tale|ptale|golge|zar|theater|story|mystory|kukla|masal|narr)/,WCTX_A=/^(firin|vet|mevsim|gun|yarisma|geri|trafik|muhendis|doktor|duyu|saglik|tailor|garage|bakery|jobs|painter|terzi)/;
+function wctx(id,c){try{if(!P||!id||!c)return;P.wctx=P.wctx||{};const o=P.wctx[id]||(P.wctx[id]={});const t=Date.now();if(!o[c])o[c]=t;o.t=t}catch(e){}}
 function heard(en,tr,src,alt){try{if(!P||!(en||(alt&&alt.length)))return null;const now=Date.now(),p=wordRes(wordCand(en,alt));
-  if(p){srsSeen(p.id);const d=day();if(!d.words.includes(p.id))d.words.push(p.id);P.heardT=P.heardT||{};P.heardT[p.id]=now;
+  if(p){srsSeen(p.id);wctx(p.id,WCTX_M.test(src||'')?'masal':WCTX_A.test(src||'')?'atolye':'oyun');const d=day();if(!d.words.includes(p.id))d.words.push(p.id);P.heardT=P.heardT||{};P.heardT[p.id]=now;
     const ids=Object.keys(P.heardT);if(ids.length>HEARD_MAX)ids.sort((a,b)=>P.heardT[a]-P.heardT[b]).slice(0,ids.length-HEARD_MAX).forEach(k=>delete P.heardT[k])}
   else{if(!en)return null;const k=String(en).toLowerCase().replace(/_/g,' ').trim();if(!k)return null;P.heardX=P.heardX||{};const r=P.heardX[k]||{en:k,n:0};r.n++;r.t=now;r.src=src;if(tr)r.tr=tr;P.heardX[k]=r;
     const ks=Object.keys(P.heardX);if(ks.length>HEARD_MAX)ks.sort((a,b)=>P.heardX[a].t-P.heardX[b].t).slice(0,ks.length-HEARD_MAX).forEach(x=>delete P.heardX[x])}

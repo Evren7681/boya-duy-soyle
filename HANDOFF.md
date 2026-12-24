@@ -7,12 +7,18 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-24.100` (Sprint 13 + Umi'nin Boya Dersi); 2026-12-24'te yayınlandı, 80 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.100` (136 test; tam takım 134/134, s9-toparla ve gecis düzeltildi) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-24.101` (A2 Kelime Rafı + B2 aylık mektup) — kullanıcı onayı bekleniyor |
+| **`main` üzerinde** | `.101` (137 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.101` A2 Kelime Rafım + B2 aylık mektup (kullanıcının seçtiği tasarımlar)**
+   - `kelime-rafi.js` (gecikmeli): ekran `#kraf`, Hazinem'deki "Kelime Rafım" kartından açılır. Çocuğun bütün kelimeleri, boyadığı hâliyle resim, İngilizce + Türkçe,
+     kaç farklı yerde karşılaştığı kadar yıldız (3–4 yaşta rakamsız). Süzgeç: Hepsi / Boyadı / Oyunda / Masalda / Atölyede. Karta dokununca Umi söyler.
+   - Nerede duyuldu: app.js `wctx(id,c)` → `P.wctx` (heard: kaynağa göre masal/atölye/oyun, learn: oyun, finish: boya). Eski profillerde P.done ve P.learned'den tamamlanır.
+   - Ebeveyn Özet sekmesi `#pAy` "Bu ay neler değişti?": Kelimeler / Atölyeler / Öneri kartları, Yazdır, Resim olarak kaydet (PNG, cihazda).
+   - Test `tests/kelime-rafi.cjs`; erişilebilirlik taraması `#kraf`'ı yeni ekran kurallarıyla tarar.
 1. **`.100` Sprint 13 + Umi'nin Boya Dersi (kullanıcının seçtiği C tasarımı)**
    - **Boya malzemeleri** `boya-malzeme.js` (gecikmeli): boyama ekranında resmin köşesindeki Fırça düğmesi → tepsi: Kova, Sulu boya, Pastel, Kara kalem, Keçeli + Umi'nin ders şeridi.
      Dokun = bölge malzemenin kendi uygulamasıyla boyanır (tarama, zikzak, ıslak leke + koyu kenar, paralel çizgi); sürükle = elle boyama; çizgi dışına taşmaz.

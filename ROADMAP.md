@@ -66,6 +66,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - `.91` Sprint 4: tema motoru (JSON → temalar.js), Okyanus + Dinozor haftaları (haftalık dönüş, ebeveyn sabitler), 6 etkinlik (4 mevcut + Ağla Topla + Gölge), Kelime Albümü (aralıklı tekrar aşamaları), şişede mektup, evde tema avı.
 - `.92` Sprint 5: cihazda çizim tanıma (20 şekil), Kahramanım (kostüm/kendi resmi + ad; kasaba + masal), Sahne/drama (3 sahne, yaşa göre replik, hareket, ebeveyn izinli ses kaydı), Çiz bakalım, Umi çiziyor, kahramanın günlüğü; Studio S10–S11 (+32 boyama, +3 fırça).
 - `.93`–`.98` Sprint 6–11: Keşif Merkezi, Kukla, Verilerim; 9 Kasaba Atölyesi; ana ekran rafı; hızlı açılış (ertelenen modüller, ilk stil dosyası, açılış resmi, cihaz sağlık kartı).
+- `.101`: Kelime Rafım (bütün kelimeler, nerede duyduğuna göre süzgeç) + ebeveyne aylık mektup (üç kart, yazdır, resim olarak kaydet).
 - `.100` Sprint 13: Umi'nin Boya Dersi (boyamada sulu boya, pastel, kara kalem, keçeli; Umi göstersin), atölye kelimeleri oyunlarda, eski ekranlarda okumadan gezinme, koyu tema gözden geçirme.
 - `.99` Sprint 12: erişilebilirlik taraması (axe, bütün çocuk ekranları açık/koyu; 152 → 0 ihlal), atölye kelimeleri aralıklı tekrarda ve Bilgi Yarışması önce onları sorar, yeni ekranlarda işaret parmağı, Kasaba pasaportu, ebeveyne haftalık ev önerisi.
 - `.76`: Duygular ekranında tek seçici (Duygu Pusulası) + "Şimdi nasılsın?" döngüsü pusulada.

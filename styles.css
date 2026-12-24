@@ -4002,3 +4002,23 @@ html[data-motion=r] .a7-stampfx{display:none}
 html.quiet #color .bm-t{min-height:96px}html.quiet .bm-ic svg{width:48px;height:48px}html.quiet .bm-lt small{display:none}html.quiet #color .bm-show{min-height:96px;min-width:96px;justify-content:center}html.quiet .bm-umi{width:56px;height:56px}
 /* Sprint 13 · koyu tema: Adım Adım Çiz kartlarında lacivert çizgi koyu zeminde kayboluyordu; çizim beyaz kâğıt üstünde */
 .mz-pick svg{background:#fffdf7;border-radius:16px}
+
+/* Sprint 13 · A2 Kelime Rafım (kelime-rafi.js) ve B2 aylık mektup */
+#kraf .kr-f{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 12px}
+#kraf .kr-fb{min-height:64px;border:3px solid #1d2a6b;border-radius:16px;background:#fffdf5;color:#1d2a6b;font:inherit;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px}
+#kraf .kr-fb.on{background:#ffd84d}
+#kraf .kr-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;padding-bottom:16px}
+#kraf .kr-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px 10px;border:3px solid #1d2a6b;border-radius:20px;background:#fffdf7;box-shadow:0 5px 0 #1d2a6b;color:#1d2a6b;font:inherit;min-height:96px}
+#kraf .kr-pic{width:84px;height:84px;display:block}#kraf .kr-pic svg{width:100%;height:100%}
+#kraf .kr-c b{font-size:18px}#kraf .kr-c small{font-size:13px;color:#3a3f63}
+#kraf .kr-st{position:absolute;top:-10px;right:4px;padding:2px 8px;border-radius:14px;background:#fff;border:2px solid #1d2a6b;font-size:13px;font-weight:800;white-space:nowrap}
+#kraf .kr-pop{animation:krpop .5s ease-out}@keyframes krpop{40%{transform:scale(1.08)}}
+#kraf .kr-empty{text-align:center;font-size:18px;line-height:1.5;padding:30px 10px}#kraf .kr-empty span{font-size:2.4rem}
+html.quiet #kraf .kr-fb{min-height:96px}html.quiet #kraf .kr-f{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}html.quiet #kraf .kr-c small{display:none}
+.kr-entry{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;margin:0 0 12px;padding:8px 14px;border:3px solid #1d2a6b;border-radius:20px;background:#fff3c2;color:#1d2a6b;font:inherit;box-shadow:0 4px 0 #1d2a6b}
+.kr-ei{font-size:2rem}.kr-et{display:flex;flex-direction:column;align-items:flex-start;flex:1}.kr-et small{color:#1f4a85;font-weight:700}.kr-entry i{font-style:normal;font-weight:800;font-size:1.2rem}
+html.quiet .kr-entry{min-height:96px}html.quiet .kr-et small{display:none}
+#pAy .ay-tabs{display:flex;gap:6px;margin:6px 0 10px}#pAy .ay-tabs .on{background:#ffd84d;color:#1d2a6b}
+#pAy .ay-w{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+#pAy .ay-c{display:flex;flex-direction:column;align-items:center;border:2px solid var(--line);border-radius:14px;padding:6px 4px;background:var(--card)}
+#pAy .ay-p{width:56px;height:56px}#pAy .ay-p svg{width:100%;height:100%}#pAy .ay-c small{font-size:12px}

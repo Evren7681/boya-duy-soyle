@@ -5,7 +5,7 @@
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const open=require('./s5-ortak.cjs');const fs=require('fs'),path=require('path');
 const AXE=fs.readFileSync(path.join(__dirname,'..','node_modules','axe-core','axe.min.js'),'utf8');
 const SKIP=/^(welcome|register|login|pwreset|setup|wiz|gate|parent|settings|who|hub)$/;   // ebeveyn/kurulum ekranları ayrı; ana ekranın kendisi gezinmedir
-const NEW=/^(at7|kesif|kukla)$/;
+const NEW=/^(at7|kesif|kukla|kraf)$/;
 const NOHOME=/^(journey|stop|night)$/;
 // 3 yaşta dokunarak ulaşılan ekranlar (Sprint 13 gezinti taraması): yazısız gezinme kuralı bunlarda da geçerli
 const YOUNG=/^(album|home|tales|atelier|listen|calm|kahraman|tema|feel|mtrace|draw|color|tale|fun|path|games|values|ptale|jobs|dstory|mystory|world|terra|tailor|garage|unit|mix|move|song|story|value)$/;   // harita kendisi ana gezinme; akşam kapanışı (dur, gece) bilerek dönüşsüz: ebeveyn açar
