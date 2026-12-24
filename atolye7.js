@@ -11,7 +11,10 @@
   let sP=null;const sLoad=()=>window.BDS_AT7_SVG?Promise.resolve():(sP=sP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='atolye7-svg.js';s.onload=ok;s.onerror=()=>{sP=null;no()};document.head.appendChild(s)}));
   const G=k=>(window.BDS_AT7_SVG||{})[k]||(window.BDS_AT8_SVG||{})[k]||'';
   // Sprint 8: başka modüller (atolye8.js) ikinci rafa bölüm ekler: addRoom({k,i,tr,en,open,load})
-  const EXTRA=[];const loadAll=()=>Promise.all([sLoad()].concat(EXTRA.map(r=>r.load?r.load().catch(()=>null):null)));
+  // Sprint 13: atölye sözlüğü (oyunlar için atölye kelimeleri) yalnız gerekince: atölyeler açılınca ya da çocuk daha önce atölye kelimesi duymuşsa
+  let xP=null;const xLoad=()=>window.BDS_XW?Promise.resolve():(xP=xP||new Promise(ok=>{const s=document.createElement('script');s.src='atolye-sozluk.js';s.onload=ok;s.onerror=()=>{xP=null;ok()};document.head.appendChild(s)}));
+  try{if(Object.keys(P.srs||{}).some(k=>k.startsWith('xw_'))||(P.learned||[]).some(k=>String(k).startsWith('xw_')))setTimeout(xLoad,2500)}catch(e){}
+  const EXTRA=[];const loadAll=()=>Promise.all([sLoad(),xLoad()].concat(EXTRA.map(r=>r.load?r.load().catch(()=>null):null)));
   const art=(k,cls)=>String(G(k)).replace(/^<svg /,`<svg class="${cls||''}" aria-hidden="true" `);
   const bg=k=>String(G(k)).replace(/^<svg /,'<svg class="a7-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" ');
   if(typeof KIDS!=='undefined'&&!KIDS.includes('at7'))KIDS.push('at7');
@@ -222,7 +225,7 @@
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#pAtPrint')){sLoad().then(printCards).catch(printCards)}});
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#pPasPrint')){loadAll().then(printPas).catch(printPas)}});
   SHOW_HOOKS.push(id=>{if(id==='parent'){parCard();sLoad().catch(()=>{})}});
-  window.BDS_AT7={open,menu,season,words,revDue,revDone,stamps,weekTry,get state(){return S},st,
+  window.BDS_AT7={open,menu,season,words,revDue,revDone,stamps,weekTry,xLoad,get state(){return S},st,
     // Sprint 8 ortak yardımcılar
     addRoom:r=>{if(!EXTRA.some(x=>x.k===r.k))EXTRA.push(r)},addBadge:b=>BADGES.push(b),addMilestone:m=>MS_EXTRA.push(m),
     h:{art,bg,badge,hw,done:(bk,tr,en,room,again)=>done(bk,tr,en,room,again),body,title:t=>{$a('a7H').textContent=t},sh,setState:x=>{S=x}}};

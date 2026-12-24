@@ -14,7 +14,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   // fırın: dünya mutfağı + kutlama arka planı
   await E(p,()=>BDS_AT7.open('firin'));await p.waitForSelector('[data-fb="0"]');const n=await E(p,()=>BDS_AT7.state.n);
   for(const k of [0,1,2])await p.click(`[data-fb="${k}"]`);for(let i=0;i<n;i++)await p.click('[data-ftake]');await p.waitForSelector('[data-fgive]');await open.clr(p);await p.click('[data-fgive]');
-  await p.waitForSelector('#a7World');if(!/comes from/.test(await open.said(p)))fail('dünya mutfağı cümlesi yok');if(!(await p.$('#a7Done.a7-cel .a7-celbg svg')))fail('rozet kutlamasında şenlik arka planı yok');
+  await p.waitForSelector('#a7World');await p.waitForFunction(()=>/comes from/.test((window.__said||[]).join(' | ')),null,{timeout:2000}).catch(()=>{});if(!/comes from/.test(await open.said(p)))fail('dünya mutfağı cümlesi yok: '+(await open.said(p)).slice(0,300));if(!(await p.$('#a7Done.a7-cel .a7-celbg svg')))fail('rozet kutlamasında şenlik arka planı yok');
   // Günüm: saat ustası Babi
   await E(p,()=>BDS_AT7.open('mevsim'));await p.click('[data-a7m="gun"]');if((await p.locator('#a7M .a7-ch').count())!==2)fail('Günüm\'de iki saat ustası yok');
   await E(p,()=>BDS_AT7.open('geri'));await p.waitForTimeout(300);

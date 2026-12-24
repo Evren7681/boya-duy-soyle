@@ -7,12 +7,23 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-24.99` (Sprint 12: erişilebilirlik 152→0, atölye kelime tekrarı, Kasaba pasaportu, ebeveyn haftalık önerisi); 2026-12-24'te yayınlandı, 78 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.99` (135 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-24.100` (Sprint 13 + Umi'nin Boya Dersi) — kullanıcı onayı bekleniyor |
+| **`main` üzerinde** | `.100` (136 test; tam takım 134/134, s9-toparla ve gecis düzeltildi) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
 ## Tamamlanan son 3 iş
 
+1. **`.100` Sprint 13 + Umi'nin Boya Dersi (kullanıcının seçtiği C tasarımı)**
+   - **Boya malzemeleri** `boya-malzeme.js` (gecikmeli): boyama ekranında resmin köşesindeki Fırça düğmesi → tepsi: Kova, Sulu boya, Pastel, Kara kalem, Keçeli + Umi'nin ders şeridi.
+     Dokun = bölge malzemenin kendi uygulamasıyla boyanır (tarama, zikzak, ıslak leke + koyu kenar, paralel çizgi); sürükle = elle boyama; çizgi dışına taşmaz.
+     "Umi göstersin" üç büyük bölgeyi boyar, sonra çocuğun resmine döner. 3 denemede "öğrendin". Katman çarpma karışımıyla, IndexedDB `md|profil|resim`; geri al, silgi, Baştan, Bitti/Sanat Duvarı katmanla birlikte.
+     5+ yaşta (Doku düğmesiyle aynı kural); 3–4 yaşta araç sırası olduğu gibi. Sınıf öneki `bm-` (Meydan `md-` ile çakışıyordu).
+   - **Atölye sözlüğü** `atolye-sozluk.js` (`npm run atolye-sozluk`, elle değiştirme): sözlükte olmayan 36 atölye kelimesi atölye çizimiyle `XPICS`'e; `byId`/`heard` bulur, oyun turlarında ve aralıklı tekrarda çıkar; boyama listesi ve sayılar değişmez; öbekler harf/heceleme oyunlarına gelmez.
+   - **Okumadan gezinme:** 3 yaşta dokunarak ulaşılan 30 eski ekran `tests/erisim.cjs`'te; Karıştır ve Tekrar dinle simgeli.
+   - **Koyu tema:** 46 ekran görüntüsüyle gözden geçirildi; Adım Adım Çiz kartları düzeltildi.
+   - **Test düzeni:** `tools/test-paralel.mjs` süre ölçen testleri (gecis, firca, acilis) yükte düşerse bir kez tek başına dener, özette yazar; eşikler aynı.
+   - **Bekleyen:** A (kelime albümü) ve B (aylık mektup) için kullanıcı tasarım seçecek (canvas: Kelime albümü ve aylık mektup: seçenekler).
+   - Testler `tests/boya-malzeme.cjs`, `tests/s13-sozluk.cjs`.
 1. **`.99` Sprint 12: Kalite denetimi ve öğrenmeyi bağlama**
    - **Erişilebilirlik taraması** `tests/erisim.cjs` (axe-core, `devDependencies`, yerel dosya): bütün çocuk ekranları + 9 atölye odası + 12 Keşif sekmesi + Kukla sahnesi,
      açık/koyu × 6/3 yaş (276 tarama). Kontrast, düğme adı, resim metni, etiket. **152 ihlal → 0** (90 kontrast, 50 düğme adı, 12 küçük dokunma hedefi).

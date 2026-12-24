@@ -6,7 +6,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   for(const age of [6,5]){const tag=age+' yaş: ';
   const p=await open({b,U,errs,age,noHide:true});await E(p,async()=>{await BDS_GEC.ready});
   await E(p,()=>openPic('cat'));await p.waitForTimeout(500);
-  if(!(await p.isVisible('#pMed')))fail(tag+'Malzeme düğmesi yok');if(await p.isVisible('#mdBar'))fail(tag+'tepsi kendiliğinden açık olmamalı');await p.click('#pMed');await p.waitForTimeout(200);if(!(await p.isVisible('#mdBar')))fail(tag+'malzeme tepsisi açılmadı');await p.click('#mdBar [data-md="water"]');await p.waitForTimeout(300);if(!(await p.isVisible('#pMed')))fail(tag+'malzeme seçince Fırça düğmesi kayboldu');await p.click('#pMed');await p.waitForTimeout(200);
+  if(!(await p.isVisible('#pMed')))fail(tag+'Malzeme düğmesi yok');if(await p.isVisible('#mdBar'))fail(tag+'tepsi kendiliğinden açık olmamalı');await p.click('#pMed');await p.waitForTimeout(200);if(!(await p.isVisible('#mdBar')))fail(tag+'malzeme tepsisi açılmadı');await p.click('#mdBar [data-md="water"]');await p.waitForTimeout(300);if(!(await p.isVisible('#pMed')))fail(tag+'malzeme seçince Fırça düğmesi kayboldu');
   await p.click('#mdBar [data-md="water"]');await p.waitForTimeout(300);
   if(!(await p.isVisible('#mdLes')))fail(tag+'ders şeridi yok');if(!(await p.$('#page .bm-page canvas')))fail(tag+'malzeme tuvali yok');
   const ink=()=>E(p,()=>{const c=document.querySelector('#page canvas.bm-cv');const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4)n+=d[i];return Math.round(n/255)});
