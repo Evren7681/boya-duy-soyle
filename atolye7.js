@@ -47,7 +47,7 @@
     const all=ROOMS.map(([k,i,tr,en])=>({k,i,tr,en})).concat(EXTRA.map(r=>({k:r.k,i:r.i,tr:r.tr,en:r.en})));
     const tour=isNew?`<div class="a7-tour" role="note"><b lang="en">A new place: ${esc(sr.en)}!</b><span>Yeni bir yer var: ${esc(sr.tr)}! Parlayan kapıya dokun.</span></div>`:'';
     if(young()&&!allOpen){const fav=all.filter(r=>r.k!==sug).sort((x,y)=>(vc[y.k]||0)-(vc[x.k]||0));const T=[sr].concat(fav).filter(Boolean).slice(0,4);
-      body().innerHTML=tour+`<h3 class="a7-shelf"><span aria-hidden="true">⭐</span> Bugün için <small lang="en">For today</small></h3><div class="a7-menu a7-doors">${T.map(r=>roomBtn([r.k,r.i,r.tr,r.en])).join('')}</div>
+      body().innerHTML=tour+`<h3 class="a7-shelf"><span aria-hidden="true">⭐</span> Bugün için <small lang="en">For today</small></h3><div class="a7-menu a7-doors a7-today">${T.map(r=>roomBtn([r.k,r.i,r.tr,r.en])).join('')}</div>
         <div class="a7-row"><button class="a7-b a7-all" id="a7All" aria-label="Tüm atölyeler">${qBtn('🏘️','Tüm atölyeler')}</button></div>`}
     else body().innerHTML=tour+`<h3 class="a7-shelf"><span aria-hidden="true">🏘️</span> Kasaba işleri <small lang="en">Town jobs</small></h3><div class="a7-menu a7-doors">${ROOMS.map(roomBtn).join('')}</div>`+
       SHELVES.map(([raf,ic,tr,en])=>{const R=EXTRA.filter(r=>(r.raf||'saglik')===raf);return R.length?`<h3 class="a7-shelf"><span aria-hidden="true">${ic}</span> ${tr} <small lang="en">${en}</small></h3><div class="a7-menu a7-doors">${R.map(r=>roomBtn([r.k,r.i,r.tr,r.en])).join('')}</div>`:''}).join('');

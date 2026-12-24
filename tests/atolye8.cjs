@@ -39,7 +39,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   for(const k of ['h_hands','h_water','h_fruit','h_sleep'])await p.click(`[data-hb="${k}"]`);await p.waitForSelector('#a7Done');if(!(await E(p,()=>BDS_AT7.st().b.saglik)))fail('sağlıklı yıldız yok');
   await p.click('[data-hb="h_water"]');if(await E(p,()=>(BDS_AT8.st().rut[Object.keys(BDS_AT8.st().rut).pop()]||[]).includes('h_water')))fail('işaret kaldırılamıyor');
   // 3–4 yaş: 2 kutu, 2 duyu
-  {const q=await open({b,U,errs,age:3,noHide:true});await E(q,()=>__t.show('at7'));await q.waitForSelector('[data-a7="geri"] svg');await E(q,()=>BDS_AT7.open('geri'));await q.waitForSelector('[data-gb]');
+  {const q=await open({b,U,errs,age:3,noHide:true});await E(q,()=>__t.show('at7'));await q.waitForTimeout(300);await E(q,()=>BDS_AT7.showAll());await q.waitForSelector('[data-a7="geri"] svg');await E(q,()=>BDS_AT7.open('geri'));await q.waitForSelector('[data-gb]');
     if((await q.locator('[data-gb]').count())!==2)fail('3 yaşta kutu sayısı 2 değil');await E(q,()=>BDS_AT7.open('doktor'));await q.waitForSelector('[data-dt="sense"]');await q.click('[data-dt="sense"]');if((await q.locator('[data-sn]').count())!==2)fail('3 yaşta duyu seçeneği 2 değil');await q.close()}
   // Hazinem
   await E(p,()=>{__t.P.albTop='st';__t.save();__t.show('album')});await p.waitForTimeout(900);const hz=await E(p,()=>({b:document.querySelectorAll('#a7Hz .a7-hzi').length,m:document.querySelectorAll('#a7Hz .a7-ms').length}));

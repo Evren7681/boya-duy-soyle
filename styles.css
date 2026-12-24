@@ -4231,3 +4231,8 @@ html.quiet .kr-entry{min-height:96px}html.quiet .kr-et small{display:none}
 #hub .hub-quiz .hq-o.dim{opacity:.45}#hub .hub-quiz .hq-o.ok{border-color:#2e9d57;background:#e3f6ea}
 #hub .hub-quiz .hq-o.glow{border-color:#2B2A4C;box-shadow:0 0 0 5px #ffd84d}
 @media (prefers-reduced-motion:reduce){#hub .hub-quiz{transition:none}}
+/* 3–4 yaş "Bugün için": 4 kapı 2×2, büyük */
+#at7 .a7-doors.a7-today{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:700px){#at7 .a7-doors.a7-today{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#at7 .a7-doors.a7-today .a7-room{min-height:150px}
+#at7 .a7-doors.a7-today .a7-ri{width:78px;height:78px}
