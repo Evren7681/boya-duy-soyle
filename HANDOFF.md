@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-24.102` (Sprint 14); 2026-12-24'te yayınlandı, 83 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-24.103` (Sprint 15: Doğa Fotoğrafçısı, Mektup Yaz, Kasaba Günlüğü, Birlikte Oku) — kullanıcı onayı bekleniyor |
+| **Canlıda** | `2026-12-24.103` (Sprint 15); 2026-12-24'te yayınlandı, 85 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
 | **`main` üzerinde** | `.103` (139 test) |
 | **Devir yolu** | Bu hesap `git push` ve yayın yapamıyor → her tur sonunda zip (`git bundle` + `UYGULA.md`), diğer hesap `main`'e alır ve yayınlar |
 
