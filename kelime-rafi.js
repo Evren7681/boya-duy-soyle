@@ -21,7 +21,9 @@
   (document.querySelector('.app')||document.body).insertAdjacentHTML('beforeend',`<section class="scr" id="kraf"><div class="hdr">${typeof MAPB!=='undefined'?MAPB:''}<h2>Kelime Rafım <small lang="en">My word shelf</small></h2></div>
     <div class="kr-f" id="krF" role="group" aria-label="Nerede duydum?"></div><div class="kr-g" id="krG"></div></section>`);
   const card=o=>{const n=Object.keys(o.ctx).length,y=young();
-    return `<button class="kr-c" data-kr="${o.p.id}" aria-label="${esc(o.p.tr)}: ${esc(o.p.en)}"><span class="kr-pic">${svgOf(o.p)}</span><b lang="en">${esc(o.p.en)}</b><small>${esc(o.p.tr)}</small>
+    // Sprint 22 (A, Ç1): kelime avında bulunan kelimenin köşesinde büyüteç
+    let hunted=false;try{const F=window.BDS_AT21&&BDS_AT21.found?BDS_AT21.found():[];hunted=F.includes(String(o.p.en).toLowerCase().split(' ').pop())}catch(e){}
+    return `<button class="kr-c${hunted?' hunted':''}" data-kr="${o.p.id}" aria-label="${esc(o.p.tr)}: ${esc(o.p.en)}${hunted?' (kelime avında buldun)':''}">${hunted?'<i class="kr-hunt" aria-hidden="true">🔍</i>':''}<span class="kr-pic">${svgOf(o.p)}</span><b lang="en">${esc(o.p.en)}</b><small>${esc(o.p.tr)}</small>
       <span class="kr-st" aria-hidden="true">${y?'⭐'.repeat(Math.max(1,n)):'⭐ '+n}</span></button>`};
   function render(){const L=words(),y=young();
     $r('krF').innerHTML=[['all','Hepsi','⭐']].concat(CTX).map(([k,t,ic])=>`<button class="kr-fb${cur===k?' on':''}" data-krf="${k}" aria-pressed="${cur===k}" aria-label="${t}">${qBtn(ic,t)}</button>`).join('');

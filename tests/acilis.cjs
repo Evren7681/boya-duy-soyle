@@ -8,6 +8,9 @@ const fs=require('fs'),path=require('path'),zlib=require('zlib');
 // Sınır = Sprint 11 sonu ölçümü (1735 KB / 538 KB) + küçük pay (geri gitmeyi yakalar). Asıl hedef: 1000 KB küçültülmüş / 350 KB gzip (ana kod ve stil dosyası bölünmeden ulaşılamıyor; ROADMAP).
 // Sprint 11: styles-ilk.css styles.css'ten üretilir; güncel değilse açılış testi düşer (npm run css-ilk)
 try{require('child_process').execFileSync(process.execPath,[path.join(__dirname,'..','tools','css-ilk.mjs'),'--denetle'],{stdio:'pipe'})}catch(e){console.error(String(e.stderr||e.message).trim());process.exit(1)}
+// Sprint 22: app-ilk.json app.js'in güncel ölçümü olmalı (eskiyse yayın paketi app.js'i bölmez, açılış büyür): npm run js-ilk
+{const fs0=require('fs'),src=fs0.readFileSync(path.join(__dirname,'..','app.js'),'utf8'),md5=require('crypto').createHash('md5').update(src).digest('hex');let J=null;try{J=JSON.parse(fs0.readFileSync(path.join(__dirname,'..','app-ilk.json'),'utf8'))}catch(e){}
+  if(!J||J.md5!==md5){console.error('app-ilk.json güncel değil: npm run js-ilk');process.exit(1)}}
 // Sprint 11 · bekçi: açılışta yüklenen betikler bu listedir. Yeni ekran modülü buraya değil gec.js'teki listeye (BDS_GEC.L) eklenir;
 // açılışta gerçekten gerekiyorsa (açılışta kayıt yapıyorsa) buraya bilerek eklenir.
 const ACILIS_BETIK=["config.js", "studio-manifest.js", "varlik.js", "platform.js", "data.js", "data2.js", "data3.js", "data4.js", "studio-boyama.js", "chars.js", "haklar.js", "tiers.js", "bobo-bak.js", "bobo-life.js", "kelime-dongu.js", "yas-uyum.js", "ses-efekt.js", "boya-arac.js", "canlan.js", "nazik.js", "ozet.js", "zaman.js", "damga.js", "sir.js", "sure.js", "yol.js", "renk-kopru.js", "agac.js", "gorev.js", "sozluk.js", "tahmin.js", "bakim.js", "teraryum.js", "terzi-kuafor.js", "sihirli-garaj.js", "paket-acilis.js", "studio-paketler.js", "studio-baglar.js", "kitap.js", "app.js", "studio-kasaba.js", "kabuk.js", "giris.js", "kasaba-raf.js", "gec.js"];

@@ -7,12 +7,23 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-25.109` (Sprint 21); 2026-12-25'te yayınlandı, 90 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.109` (144 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-25.110` (Sprint 22) |
+| **`main` üzerinde** | `.110` (145 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.110` Sprint 22 "Ölç, sonra hafiflet" (kullanıcı seçimi K1 · Ç1 · S1; A + B plandaki gibi)**
+   - **Ölçüm (S22-1):** ilk ekrana kadar app.js'in %78'i hiç çalışmıyor (753 KB kaynaktan 588 KB).
+   - **Yayın paketinde bölme (S22-2):** `tools/js-ilk.mjs` (`npm run js-ilk`) tarayıcı kapsam ölçümüyle (giriş ekranı, 3 ve 6 yaş sihirbaz, dönen kullanıcı; gec.js modülleri engelli) açılışta çalışmayan üst düzey işlevleri `app-ilk.json`'a yazar (662 işlev, 422 KB).
+     `tools/build.mjs` yalnız dist'te bu işlevlerin gövdesini `app-2.js`'e taşır, app.js'te `function ad(){return __lz(k,this,arguments)}` yönlendirici kalır. `app-2.js` gec.js listesinin başında yüklenir ve sw.js önbelleğine eklenir;
+     ondan önce çağrılan işlev dosyayı eşzamanlı yükler (hiçbir çağrı kaybolmaz). Kaynak app.js değişmez; `app-ilk.json` eskiyse build bölmeyi atlar ve `acilis` testi düşer (`npm run js-ilk`).
+     **Açılış 1679 → 1297 KB (gzip 529 → 396 KB).** Bütün takım yayın paketi üzerinde de çalıştırıldı: `npm run test:paket` (`BDS_DIST=1`).
+   - **Kitapta kelime avı (S22-3):** `atolye22.js` (`BDS_AT22`), Kütüphane kitabının sonunda (5–7; hediye kitapta yok, orada teşekkür var); Benim Haftam'da çocuğun kendi kelimeleri. Av `BDS_AT21.huntBox` (masalla ortak).
+   - **Büyüteç (A, Ç1):** bulunan kelimeler `P.at21.hw`; Kelime Rafım kartında 🔍 (`.kr-c.hunted`).
+   - **Sevgi kalbi (S22-4, K1):** teşekkür duvarındaki çizimin altında kalp (`data-tylove`, 96 px) → `localStorage bds_love` → kardeşin ana ekranında uçan kalp `#hubLove`.
+   - **Kardeş sabahı (B, S1):** günün ilk ana ekranında kardeşin dünkü anısı ince şeritte `#hubSib` (bds_sibmem), dokununca Umi okur ve kapanır, günde bir (`P.at22.sd`).
+   - Test `tests/atolye22.cjs`; `atolye21` testi tuvalin yerini renk seçiminden sonra ölçüyor (sayfa kayınca fırça tuval dışına düşüyordu).
 1. **`.109` Sprint 21 "Masalda kelimeler, kardeşten teşekkür" (kullanıcı "Başla": T1 · M1 · E1 · A · B)**
    - `atolye21.js` (`BDS_AT21`, gecikmeli). **Masalda kelimeye dokun (T1):** 5–7 yaşta `#tlNarr .kws .kw` noktalı alt çizgili düğme (44 px), sahnenin kelimesi (`sc.w`, `.key`) ana resmi parlatır (`.kw-glow`) ve `heard` yazar;
      3–4 yaşta yazı düğmesi yok, dinleme modunda ana resme dokununca kelime. Kelime işaretleme `#tlNarr` değişince (MutationObserver) yapılır; app.js'e dokunulmadı, `gecis` 300 ms altında.
@@ -240,7 +251,8 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
-- **Yeni (.109 sonrası):** (1) açılış için başka yol: app.js'i elle bölmek yerine derlemede ekran ekran ayıran bir araç (kaynak tek dosya kalır), önce ölçüm; (2) kelime avını Kütüphane kitaplarına da açmak; (3) teşekkür duvarından kardeşe "Ben de seni seviyorum" çıkartması.
+- **Yeni (.110 sonrası):** (1) aynı kapsam yöntemiyle kabuk.js, studio-paketler.js ve paket-acilis.js'te açılışta çalışmayan parçalar (%34–42); (2) app.js'e dokunan her işten sonra `npm run js-ilk` (acilis testi hatırlatır); (3) içerik tarafında yeni masal / atölye.
+- **Önceki (.109 sonrası):** (1) açılış için başka yol: app.js'i elle bölmek yerine derlemede ekran ekran ayıran bir araç (kaynak tek dosya kalır), önce ölçüm; (2) kelime avını Kütüphane kitaplarına da açmak; (3) teşekkür duvarından kardeşe "Ben de seni seviyorum" çıkartması.
 - **Önceki (.108 sonrası):** (1) app.js ebeveyn kodunu ayırmak için önce adım adım taşıma: her parçayı `ebeveyn.js`'e alıp `__t`'ye köprü, her adımda tam takım; (2) dokunulabilir kelimeleri masal okuyucusuna da yaymak; (3) hediye kitaba kardeşin "teşekkür" çizimi ile cevap.
 - **Önceki (.107 sonrası):** (1) Benim Haftam'ı kardeşe "hediye kitap" olarak göndermek (aynı cihaz); (2) Kütüphane'de kitap okurken kelimeye dokununca resmin parlaması (okuma öncesi beceri); (3) açılışta kalan en büyük parça app.js (~700 KB): ebeveyn paneli kodunu ayrı dosyaya almak.
 - **Önceki (.106 sonrası):** (1) Benim Haftam'ı ebeveyn panelinden yazdırma / resim olarak kaydetme (aylık mektuptaki gibi); (2) kavanoz dolunca (15) Umi'nin küçük bir kutlama şarkısı ve yeni kavanoz; (3) açılış payını genişletmek için teraryum sahnelerini (Paket 09) de ekran açılınca yüklemek.

@@ -23,7 +23,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   if(!(await p.$('#tyC')))fail('hediye kitap sonunda teşekkür çizimi yok');else{
     const cs=await E(p,()=>Math.min(...[...document.querySelectorAll('#a14Ty button')].map(x=>{const r=x.getBoundingClientRect();return Math.min(r.width,r.height)})));if(cs<96)fail('teşekkür düğmeleri küçük '+cs);
     await open.clr(p);await p.click('#tySend');await W(p,100);if(!/Draw something first/.test(await open.said(p)))fail('boş çizim gönderildi');
-    const bx=await (await p.$('#tyC')).boundingBox();await p.click('[data-tyc="1"]');await p.mouse.move(bx.x+40,bx.y+40);await p.mouse.down();await p.mouse.move(bx.x+150,bx.y+120,{steps:8});await p.mouse.up();
+    await p.click('[data-tyc="1"]');await E(p,()=>document.getElementById('tyC').scrollIntoView({block:'center'}));await W(p,100);const bx=await (await p.$('#tyC')).boundingBox();await p.mouse.move(bx.x+40,bx.y+40);await p.mouse.down();await p.mouse.move(bx.x+150,bx.y+120,{steps:8});await p.mouse.up();
     await p.click('#tySend');await p.waitForFunction(()=>JSON.parse(localStorage.getItem('bds_thanks')||'[]').length===1,null,{timeout:5000}).catch(()=>fail('teşekkür kaydedilmedi'));
     const T=await E(p,async()=>{const L=JSON.parse(localStorage.getItem('bds_thanks')||'[]')[0];const img=await DB.get(`ty|${L.to}|${L.t}`);return {to:L.to,img:img&&img.length}});if(T.to!=='kardes1'||!(T.img>1000))fail('teşekkür resmi yanlış: '+JSON.stringify(T));
     if(!(await p.$('#a14Ty .ty-ok')))fail('gönderildi notu yok')}

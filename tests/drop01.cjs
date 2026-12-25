@@ -32,7 +32,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
     p.on('console',m=>{if(m.type()==='error'&&!/favicon|Failed to load resource/.test(m.text()))fail('konsol: '+m.text())});
     await p.addInitScript(()=>{window.__said=[];const ss=window.speechSynthesis;if(ss)ss.speak=u=>{window.__said.push(u.text);setTimeout(()=>{try{u.onend&&u.onend()}catch(e){}},20)};window.print=()=>{window.__printed=1}});
     await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,';window.__t={show,openPtale,openGarage,gaPrint,renderTerrarium,get PT(){return PT},get GA(){return GA},get scr(){return scr}}}')})});
-    if(o.items){const live2=await (await fetch(U+'studio-manifest.js')).text();const base=JSON.parse(live2.slice(live2.indexOf('BDS_STUDIO=')+11).trim().replace(/;$/,''));
+    if(o.items){const live2=process.env.BDS_DIST==='1'?require('fs').readFileSync(require('path').join(__dirname,'..','studio-manifest.js'),'utf8'):await (await fetch(U+'studio-manifest.js')).text();/* paket kipinde dosya küçültülmüş: biçim kaynaktan okunur */const base=JSON.parse(live2.slice(live2.indexOf('BDS_STUDIO=')+11).trim().replace(/;$/,''));
       await p.route('**/studio-manifest.js',r=>r.fulfill({contentType:'text/javascript',body:`self.BDS_STUDIO=${JSON.stringify(Object.assign(base,{items:o.items}))};`}));
       await p.route('**/studio/**',r=>{const rel=decodeURIComponent(new URL(r.request().url()).pathname).replace(/^\//,'');const f=path.join(DST,rel);
         if(fs.existsSync(f))r.fulfill({body:fs.readFileSync(f),contentType:f.endsWith('.svg')?'image/svg+xml':f.endsWith('.webp')?'image/webp':'image/jpeg'});else r.fulfill({status:404,body:''})})}

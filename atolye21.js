@@ -20,17 +20,19 @@
     const w=t.closest('#tlNarr .kws .kw');if(w&&!young()){const c=clean(w.textContent);if(!c)return;SFX.tap();sayW(c);if(w.classList.contains('key')){glow($a('tlMain'));try{const p=byId(tl.list[tl.i].s.w);if(p)heard(p.en,p.tr,'masal')}catch(x){}}return}
     if(young()&&tl.mode==='listen'&&t.closest('#tlMain')){const k=keyOf(tl.list[tl.i]&&tl.list[tl.i].s);if(k){sayW(k);glow($a('tlMain'))}}});
   document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.matches&&e.target.matches('#tlNarr.kw-tap .kw')){e.preventDefault();e.target.click()}});
-  // ---------- A kelime avı ----------
+  // ---------- A kelime avı (Sprint 22: Kütüphane kitapları da kullanır; bulunan kelimeler P.at21.hw → Kelime Rafım büyüteci) ----------
   let HN=null;
+  // S: [{en, k}] cümle + o cümlenin anahtar kelimesi; at: kutunun ekleneceği öğe (afterend) ya da içine eklenecek kap
+  function huntBox(at,S,mode){if(young()||!at)return false;const has=s=>s.k&&String(s.en).split(' ').some(w=>clean(w)===s.k);const H=S.filter(has);if(S.length<2||!H.length)return false;
+    const old=$a('khBox');if(old)old.remove();const day=Math.floor(Date.now()/864e5),tg=H[day%H.length],pick=[tg].concat(S.filter(s=>s!==tg).slice(0,2)).sort((a,b)=>S.indexOf(a)-S.indexOf(b)),k=tg.k;
+    HN={k,miss:0,done:false};const html=`<div class="kh-box" id="khBox"><b lang="en">Word hunt: find "${esc(k)}"!</b><small>Kelime avı: "${esc(k)}" kelimesini bul ve dokun.</small>
+      ${pick.map((s,i)=>`<p class="kh-s" lang="en">${String(s.en).split(' ').map((w,j)=>clean(w)?`<button class="kh-w" data-khw="${i}_${j}">${esc(w)}</button>`:esc(w)).join(' ')}</p>`).join('')}</div>`;
+    if(mode==='after')at.insertAdjacentHTML('afterend',html);else at.insertAdjacentHTML('beforeend',html);
+    setTimeout(()=>{if($a('khBox')&&HN&&!HN.done)guide(`Word hunt! Can you find the word ${k}?`,`Kelime avı! "${k}" kelimesini bulabilir misin?`)},2400);return true}
   function hunt(){if(young()||typeof tl==='undefined'||!tl||!tl.t||tl.t.ser)return;const Q=$a('tlQ');if(!Q)return;
-    const kOf=s=>keyOf(s).split(' ').pop(),has=s=>String(s.en).split(' ').some(w=>clean(w)===kOf(s));
-    const S=tl.list.map(x=>x.s).filter(s=>s&&s.en&&keyOf(s));const H=S.filter(has);if(S.length<2||!H.length)return;const day=Math.floor(Date.now()/864e5),tg=H[day%H.length],pick=[tg].concat(S.filter(s=>s!==tg).slice(0,2)),k=kOf(tg);
-    HN={k,miss:0,done:false};
-    Q.insertAdjacentHTML('beforeend',`<div class="kh-box" id="khBox"><b lang="en">Word hunt: find "${esc(k)}"!</b><small>Kelime avı: "${esc(k)}" kelimesini bul ve dokun.</small>
-      ${pick.sort((a,b)=>S.indexOf(a)-S.indexOf(b)).map((s,i)=>`<p class="kh-s" lang="en">${String(s.en).split(' ').map((w,j)=>clean(w)?`<button class="kh-w" data-khw="${i}_${j}">${esc(w)}</button>`:esc(w)).join(' ')}</p>`).join('')}</div>`);
-    setTimeout(()=>{if($a('khBox')&&HN&&!HN.done)guide(`Word hunt! Can you find the word ${k}?`,`Kelime avı! "${k}" kelimesini bulabilir misin?`)},2400)}
+    huntBox(Q,tl.list.map(x=>x.s).filter(s=>s&&s.en&&keyOf(s)).map(s=>({en:s.en,k:keyOf(s).split(' ').pop()})),'in')}
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-khw]');if(!b||!HN||HN.done)return;const c=clean(b.textContent);
-    if(c===HN.k){HN.done=true;SFX.ok();b.classList.add('ok');st().hn=(st().hn||0)+1;save();guide(`You found it! ${HN.k}!`,`Buldun! ${HN.k}!`);return}
+    if(c===HN.k){HN.done=true;SFX.ok();b.classList.add('ok');const s=st();s.hn=(s.hn||0)+1;s.hw=s.hw||[];if(!s.hw.includes(HN.k))s.hw.push(HN.k);save();guide(`You found it! ${HN.k}!`,`Buldun! ${HN.k}!`);return}
     SFX.tap();HN.miss++;sayW(c);guide(`This says ${c}. Look for ${HN.k}!`,`Bu "${c}" diyor. "${HN.k}" kelimesini arayalım!`);
     if(HN.miss>=2)document.querySelectorAll('#khBox .kh-w').forEach(x=>{if(clean(x.textContent)===HN.k)x.classList.add('hint')})});
   try{if(typeof finishTale==='function'){const o=finishTale;finishTale=function(){const r=o.apply(this,arguments);try{hunt()}catch(e){}return r}}}catch(e){}
@@ -78,5 +80,5 @@
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#albTop [data-at]'))setTimeout(wall,120)});
   SHOW_HOOKS.push(id=>{if(id==='hub')setTimeout(hubTy,90);if(id==='album')setTimeout(wall,150);if(id==='tale')setTimeout(markKeys,60)});
   if(typeof scr!=='undefined'&&scr==='hub')setTimeout(hubTy,400);
-  window.BDS_AT21={markKeys,hunt,tyUi,hubTy,wall,get hunted(){return HN}};
+  window.BDS_AT21={markKeys,hunt,huntBox,tyUi,hubTy,wall,get hunted(){return HN},found:()=>((P&&P.at21&&P.at21.hw)||[])};
 })();
