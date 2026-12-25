@@ -7,12 +7,22 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-25.107` (Sprint 19); 2026-12-25'te yayınlandı, 89 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.107` (142 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-25.108` (Sprint 20) |
+| **`main` üzerinde** | `.108` (143 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.108` Sprint 20 "Kitaplar ve kelimeler" (kullanıcı seçimi H1 · K1 · M1; A + B plandaki gibi)**
+   - **Kardeşe hediye kitap (S20-1, H1):** kendi Benim Haftam'ının sonunda kardeş düğmeleri (`#a14Gf`, `data-gift`); kopya `localStorage bds_giftbook`'a (12 kayıt, ses kaydı yok).
+     Kardeşin rafında kurdeleli kapak ("Kardeşimden · ad", `.a14-cov.gift`), Kütüphane açılınca Umi "X sana bir kitap gönderdi!". Hediye kitapta mikrofon ve kapak seçimi yok.
+   - **Dokunulabilir kelimeler (S20-2, K1):** 5–7 yaşta sayfa cümlesi kelime kelime düğme (`.a14-w`, `data-kw`, noktalı alt çizgi); resmin kelimesi (`.key`) resmi parlatır ve `heard` yazar.
+     3–4 yaşta yazı düğmesi yok; resme dokununca kelime söylenir (`#a14Pg.yg`, 96 px). Sayfa kelimesi `pg.w` (Benim Haftam anıları) ya da `pics[0]`.
+   - **En sevilen sayfa (A):** 5–7 yaşta kendi kitabının sonunda sahnenin altında sayfa resimleri (`#a14Fv`, `data-kfv`); seçilen kapak olur (`BDS_AT18.setCover`, `fav` haftalık yeniden hesaplamada korunur).
+   - **Uyku öncesi kitap (B):** uyku ekranında `#stopBook` (`.gun-c`, ritüelde görünür): haftanın kitabından günün sayfası, "Umi okusun".
+   - **Benim kitaplarım (M1):** yatay kayan tek sıra, okunmamış başta.
+   - **S20-3 açılış: yapılmadı.** app.js'teki ebeveyn kodu tek parça değil (profiller, macera yolu, ruh hâli sorusu ve açılışta bağlanan düğmelerle iç içe; testler `__t` ile bu adlara erişiyor). Güvenli ayırma ayrı bir sprint ister; açılış 1679 KB'ta kaldı.
+   - Test `tests/atolye20.cjs`.
 1. **`.107` Sprint 19 "Paylaşılan anılar" (kullanıcı "Planladığın gibi başla": Y1 · J1 · S1 · A · B)**
    - **Benim Haftam çıktısı (S19-1, Y1):** ebeveyn Özet sekmesi `#pHafta`: Yazdır (`#phPrint`) ve Resim olarak kaydet (`#phPng`), kitap gibi her yaprakta 2 sayfa (`BDS_AT18.bookSvg`); birden çok hafta varsa seçim.
    - **Kavanoz rafı (S19-2, J1):** 15 yıldızda kavanoz dolar; 15. bilmecede Umi tekerlemesi + kutlama (atolye17 `answer`), dolu kavanozlar Hazinem'de rafta (`.jar-shelf`, yeni dolan parlar; `P.at18.jc`).
@@ -222,7 +232,8 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
-- **Yeni (.107 sonrası):** (1) Benim Haftam'ı kardeşe "hediye kitap" olarak göndermek (aynı cihaz); (2) Kütüphane'de kitap okurken kelimeye dokununca resmin parlaması (okuma öncesi beceri); (3) açılışta kalan en büyük parça app.js (~700 KB): ebeveyn paneli kodunu ayrı dosyaya almak.
+- **Yeni (.108 sonrası):** (1) app.js ebeveyn kodunu ayırmak için önce adım adım taşıma: her parçayı `ebeveyn.js`'e alıp `__t`'ye köprü, her adımda tam takım; (2) dokunulabilir kelimeleri masal okuyucusuna da yaymak; (3) hediye kitaba kardeşin "teşekkür" çizimi ile cevap.
+- **Önceki (.107 sonrası):** (1) Benim Haftam'ı kardeşe "hediye kitap" olarak göndermek (aynı cihaz); (2) Kütüphane'de kitap okurken kelimeye dokununca resmin parlaması (okuma öncesi beceri); (3) açılışta kalan en büyük parça app.js (~700 KB): ebeveyn paneli kodunu ayrı dosyaya almak.
 - **Önceki (.106 sonrası):** (1) Benim Haftam'ı ebeveyn panelinden yazdırma / resim olarak kaydetme (aylık mektuptaki gibi); (2) kavanoz dolunca (15) Umi'nin küçük bir kutlama şarkısı ve yeni kavanoz; (3) açılış payını genişletmek için teraryum sahnelerini (Paket 09) de ekran açılınca yüklemek.
 - **Önceki (.105 sonrası):** (1) Açılışı 1700 KB altına indirmek için Meslekler (Paket 13) ve teraryum sahnelerini oyun listesi/ekran açılınca kaydolacak şekilde gecikmeli dosyaya almak (kayıt sırasını değiştirdiği için ayrı ve dikkatli bir iş); (2) Kasaba Bilmecesi'ne Postane renkleri ve Şenlik eşyaları gibi yeni anı kaynakları, haftalık "bilmece defteri"; (3) 3–4 yaşta "Bugün için" kapılarının ebeveyn panelinden seçilebilmesi.
 - **Yeni (.87 sonrası, yeni plan):** (1) Sprint 2 Premium boyama (S2 ZIP: 120 sayfa, `tools/import-assets.mjs` hazır) + S1 ZIP gelince renkler/ikonlar/Umi-Babi pozları; (2) Sprint 3 öncesi karar: "abla/ağabey" hitabı (cinsiyet etiketi kuralı) ve tek gezinme (🏠 düğmesi kararı); (3) kapalı hesap sunucusu kodu kalsın mı.
