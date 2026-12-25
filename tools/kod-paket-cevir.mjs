@@ -29,7 +29,7 @@ function cikarIslev(s,ad,n){const i=s.indexOf(`export function ${n}(`);if(i<0)th
   let j=s.indexOf('{',s.indexOf(')',i)),d=0;for(;j<s.length;j++){if(s[j]==='{')d++;else if(s[j]==='}'){d--;if(!d)break}}
   s=s.slice(0,i)+`/* ${n}: dönüştürmede çıkarıldı (tools/kod-paket-cevir.mjs CIKAR) */`+s.slice(j+1);
   return s.replace(new RegExp(`^\\s*${n},?[ \\t]*\\n`,'m'),'')}
-function cevirPaket(ad){const dir=path.join(SRC,ad),dosyalar=fs.readdirSync(dir).filter(f=>f.endsWith('.js')).sort(),parca={},bag={},globaller=[];
+function cevirPaket(ad,o={}){const dir=path.join(SRC,ad),dosyalar=fs.readdirSync(dir).filter(f=>f.endsWith('.js')).filter(f=>o.yalniz?o.yalniz.includes(f):!(o.haric||[]).includes(f)).sort(),parca={},bag={},globaller=[];
   const disari=[];
   for(const f of dosyalar){let s=fs.readFileSync(path.join(dir,f),'utf8');for(const n of CIKAR[ad.match(/^\d+/)[0]]||[])if(s.includes(`export function ${n}(`))s=cikarIslev(s,ad,n);const ihr=[...s.matchAll(/^export\s+(?:const|function|let|class)\s+([A-Za-z_$][\w$]*)/gm)].map(m=>m[1]);s=s.replace(SES_RE,'__bdsSes()');
     // ortak ses bağlamı kapatılmaz: paketin "her seste yeni bağlam aç, sonra kapat" kalıbı yalnız bu biçimiyle kaldırılır
@@ -61,9 +61,11 @@ const OUT4=path.join(ROOT,'studio-paketler-4.js');export const DORT=ad=>parseInt
 // studio-paketler-1b.js'e; açılıştan hemen sonra boşta yüklenir, o ekranlar açılmadan önce app.js pk1b() bekler.
 const OUT1B=path.join(ROOT,'studio-paketler-1b.js');export const B1=ad=>/^(03a|03b|04|05|06|11|13|15)-/.test(ad);  // Sprint 18: 13 Meslekler de (oyun listesinde kalır, açılınca pk1b bekler)  // Sprint 10: 11 albüm-sözlük de buraya (09, 10, 13 açılışta: şablonlar, arayüz ikonları ve Meslekler oyunu açılışta kaydolur)  // 40–42 uygulama kabuğu: açılışta
 const baslik=L=>`// ÜRETİLDİ: node tools/kod-paket-cevir.mjs; elle değiştirme. Kaynak: src/assets-pack/studio-drops/NN-*/ (${L.map(p=>p.ad.slice(0,3).replace(/-$/,'')).join(', ')})\n${L.map(p=>p.kod).join('')}`;
-export function uret(){const P=paketler().filter(ad=>fs.readdirSync(path.join(SRC,ad)).some(f=>f.endsWith('.js'))).map(cevirPaket),tum=P.flatMap(p=>p.globaller);
+// Sprint 19: paketin bir dosyası ayrı dosyaya gidebilir (09: teraryum sahneleri ekran açılınca; boyama şablonları açılışta kalır). Ayrılan dosya başka dosyayı içe aktarmamalı.
+const BOL={'09-magic-loop-teraryum':['terrarium-v2-scenes.js']};
+export function uret(){const P=paketler().filter(ad=>fs.readdirSync(path.join(SRC,ad)).some(f=>f.endsWith('.js'))).flatMap(ad=>BOL[ad]?[cevirPaket(ad,{haric:BOL[ad]}),Object.assign(cevirPaket(ad,{yalniz:BOL[ad]}),{b1:true})]:[cevirPaket(ad)]),tum=P.flatMap(p=>p.globaller);
   if(new Set(tum).size!==tum.length)throw new Error('iki paket aynı window.BDS_* adını kullanıyor');
-  return {P,kod:umiAd(baslik(P.filter(p=>!GEC(p.ad)&&!UC(p.ad)&&!B1(p.ad)&&!DORT(p.ad)))),kod1b:umiAd(baslik(P.filter(p=>B1(p.ad)))),kod2:umiAd(baslik(P.filter(p=>GEC(p.ad)))),kod3:umiAd(baslik(P.filter(p=>UC(p.ad)))),kod4:umiAd(baslik(P.filter(p=>DORT(p.ad))))}}
+  return {P,kod:umiAd(baslik(P.filter(p=>!p.b1&&!GEC(p.ad)&&!UC(p.ad)&&!B1(p.ad)&&!DORT(p.ad)))),kod1b:umiAd(baslik(P.filter(p=>p.b1||B1(p.ad)))),kod2:umiAd(baslik(P.filter(p=>GEC(p.ad)))),kod3:umiAd(baslik(P.filter(p=>UC(p.ad)))),kod4:umiAd(baslik(P.filter(p=>DORT(p.ad))))}}
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){const {P,kod,kod1b,kod2,kod3,kod4}=uret();
   if(process.argv.includes('--denetle')){for(const [f,k] of [[OUT,kod],[OUT1B,kod1b],[OUT2,kod2],[OUT3,kod3],[OUT4,kod4]]){const eski=fs.existsSync(f)?fs.readFileSync(f,'utf8'):'';if(eski!==k){console.error(`${path.basename(f)} güncel değil: node tools/kod-paket-cevir.mjs`);process.exit(1)}}console.log('studio-paketler.js + -2 + -3 güncel');}
   else{fs.writeFileSync(OUT,kod);fs.writeFileSync(OUT1B,kod1b);fs.writeFileSync(OUT2,kod2);fs.writeFileSync(OUT3,kod3);fs.writeFileSync(OUT4,kod4);console.log(`studio-paketler.js (${Math.round(kod.length/1024)} KB) + -1b (${Math.round(kod1b.length/1024)} KB) + studio-paketler-2.js (${Math.round(kod2.length/1024)} KB) + studio-paketler-3.js (${Math.round(kod3.length/1024)} KB) + -4 (${Math.round(kod4.length/1024)} KB): ${P.map(p=>`${p.ad} → ${p.globaller.join(',')}`).join(' · ')}`)}}

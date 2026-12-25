@@ -20,7 +20,9 @@
   // ---------- A · günün anıları (başka atölyeler de yazar: BDS_GUN.add) ----------
   function gunAdd(k,en,tr,a){try{const g=st().gun,d=dk();Object.keys(g).forEach(x=>{if(x!==d)delete g[x]});const L=g[d]=g[d]||[];
     if(!L.some(x=>x.k===k&&x.en===en))L.push({k,en,tr,a:a||'',t:Date.now()});if(L.length>6)L.shift();
-    const W=st().wk=st().wk||[];if(!W.some(x=>x.d===d&&x.k===k&&x.en===en))W.push({d,k,en,tr,a:a||''});while(W.length>40)W.shift();save()}catch(e){}}// Sprint 18: haftalık anılar → Benim Haftam
+    const W=st().wk=st().wk||[];if(!W.some(x=>x.d===d&&x.k===k&&x.en===en))W.push({d,k,en,tr,a:a||''});while(W.length>40)W.shift();save();
+    // Sprint 19 (B): kardeş bilmecesi; aynı cihazdaki diğer çocuk profili bu anıdan soru görebilir (yalnız bu cihazda)
+    if(/^(muze|foto|tamir)$/.test(k)&&a){try{const nm=((typeof prof==='function'&&prof())||{}).name||'';const S=JSON.parse(localStorage.getItem('bds_sibmem')||'[]').filter(x=>x&&x.t>Date.now()-4*864e5);S.push({p:pid,n:nm,k,en,tr,a,t:Date.now()});localStorage.setItem('bds_sibmem',JSON.stringify(S.slice(-12)))}catch(e){}}}catch(e){}}// Sprint 18: haftalık anılar → Benim Haftam
   const today=()=>(st().gun||{})[dk()]||[];
   const GTXT={muze:m=>[`Today you found a ${m.en} in the museum!`,`Bugün müzede bir ${m.tr} buldun!`,`Bugün müzede ne buldun? (${m.tr}) Ne kadar büyüktü, rengi neydi?`],
     kitap:m=>[`Today we read "${m.en}".`,`Bugün "${m.tr}" kitabını okuduk.`,`"${m.tr}" kitabında en çok neyi sevdin? Sonu nasıl bitiyordu?`],

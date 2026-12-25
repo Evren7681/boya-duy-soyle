@@ -22,10 +22,16 @@
       if(A.IT){const IL=A.IT.map(x=>({k:x[0],en:x[1],tr:x[2]}));(A.st().si||[]).forEach(k=>{const f=IL.find(x=>x.k===k);if(f)add('senlik',k,f.en,f.tr,IL)})}}}catch(e){}
     try{if(!young()&&typeof PICS!=='undefined'){const PL=PICS.filter(p=>p.th!=='numbers'&&p.th!=='letters').map(p=>({k:p.id,en:p.en,tr:p.tr})),done=(P.done||[]).filter(id=>PL.some(x=>x.k===id)).slice(-12);
       done.forEach(id=>{const f=PL.find(x=>x.k===id);add('boya',id,f.en,f.tr,PL,pic)})}}catch(e){}
+    // Sprint 19 (B): kardeşin son 4 günlük anısı (aynı cihaz, bds_sibmem)
+    try{const LS={muze:window.BDS_AT14&&BDS_AT14.FOS,foto:window.BDS_AT15&&BDS_AT15.AN,tamir:window.BDS_AT16&&BDS_AT16.TOYS&&BDS_AT16.TOYS.map(t=>[t.k,t.en,t.tr])};
+      const S=JSON.parse(localStorage.getItem('bds_sibmem')||'[]').filter(x=>x&&x.p!==pid&&x.t>Date.now()-4*864e5&&x.n&&LS[x.k]),seen={};
+      S.forEach(x=>{if(seen[x.a])return;seen[x.a]=1;const L=LS[x.k].map(y=>({k:y[0],en:y[1],tr:y[2]})),f=L.find(y=>y.k===x.a);if(f){add('kardes',f.k,f.en,f.tr,L);out[out.length-1].sub=x.k;out[out.length-1].name=String(x.n).slice(0,14)}})}catch(e){}
     return out}
   const QT={muze:['You found it in the museum!','Onu müzede bulmuştun!'],foto:['You took its photo!','Onun fotoğrafını çekmiştin!'],tamir:['You fixed it!','Onu tamir etmiştin!'],
     senlik:['You put it in your carnival!','Onu şenliğine koymuştun!'],boya:['You colored it!','Onu sen boyamıştın!']};
   function qText(it){if(it.src==='posta')return [`Where is ${it.en}? You took letters to the ${it.en} door!`,`${cap(it.tr)} hangisi? ${cap(it.tr)} kapıya mektup götürmüştün!`];
+    if(it.src==='kardes'){const V={muze:['found it in the museum','onu müzede buldu'],foto:['took its photo','onun fotoğrafını çekti'],tamir:['fixed it','onu tamir etti']}[it.sub]||['saw it','onu gördü'];
+      return [`Where is the ${it.en}? ${it.name} ${V[0]}!`,`${cap(it.tr)} hangisi? ${it.name} ${V[1]}!`]}
     if(it.src==='kitap')return [`Where is your book with the ${it.en}? You read it in the library!`,`Üstünde ${it.tr} olan kitap hangisi? Onu kütüphanede okumuştun!`];
     const q=QT[it.src];return [`Where is the ${it.en}? ${q[0]}`,`${cap(it.tr)} hangisi? ${q[1]}`]}
   const icoOf=(it,k)=>it.ico?it.ico(k):H.art(k);
@@ -48,7 +54,9 @@
       <div class="hq-opts">${Q.opts.map((o,i)=>`<button class="hq-o" data-hq="${i}" aria-label="${esc(cap(o.tr))}">${icoOf(Q.it,o.k)}</button>`).join('')}</div>`}
   function answer(i){if(!Q||Q.done)return;const o=Q.opts[i],b=document.querySelector(`[data-hq="${i}"]`);if(!o||!b)return;
     if(o.k===Q.it.k){Q.done=true;SFX.ok();st().qd=dk();st().qn=(st().qn||0)+1;const it=Q.it;solved().push({src:it.src,k:it.k,en:it.en,tr:it.tr,d:dk(),f:Q.tries?0:1});save();
-      guide(`Yes! ${cap(it.en)}! You remembered!`,`Evet! ${cap(it.tr)}! Hatırladın!`);try{window.BDS_GUN&&BDS_GUN.add('bilmece',it.en,it.tr,it.src==='posta'||it.src==='kitap'||it.src==='boya'?'':it.k)}catch(e){}
+      const full=solved().length%15===0;
+      if(full){guide(`Yes! ${cap(it.en)}! Twinkle, twinkle, fifteen stars! Your riddle jar is full!`,`Evet! ${cap(it.tr)}! Pırıl pırıl on beş yıldız! Bilmece kavanozun doldu, yeni kavanoz hazır!`);try{celebrate(()=>{})}catch(e){}}
+      else guide(`Yes! ${cap(it.en)}! You remembered!`,`Evet! ${cap(it.tr)}! Hatırladın!`);try{window.BDS_GUN&&BDS_GUN.add('bilmece',it.en,it.tr,it.src==='posta'||it.src==='kitap'||it.src==='boya'?'':it.k)}catch(e){}
       try{H.hw(it.en,it.tr,'bilmece',it.ico?undefined:it.k)}catch(e){}b.classList.add('ok');setTimeout(draw,900);setTimeout(()=>{const c=$a('hubQuiz');if(c)c.classList.add('bye')},4200);return}
     SFX.tap();Q.tries++;b.classList.add('dim');b.disabled=true;guide('Look again! You can do it.','Bir daha bak! Yapabilirsin.');
     const r=Q.opts.findIndex(x=>x.k===Q.it.k),rb=document.querySelector(`[data-hq="${r}"]`);if(rb)rb.classList.add('glow')}

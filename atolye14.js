@@ -111,8 +111,10 @@
   function kPage(){const b=S.b,pg=b.pages[S.i];if(!pg)return kEnd();
     $a('a14Pg').innerHTML=pg.art?`<span>${art(pg.art)}</span>`:(pg.pics||[]).slice(0,3).map(p=>`<span>${svgOf(byId(p))}</span>`).join('');
     $a('a14Say').innerHTML=`<b>${esc(pg.t)}</b><small>${esc(pg.tr)}</small>`;$a('a14Next').setAttribute('aria-label',S.i===b.pages.length-1?'Bitir':'Sonraki sayfa');
+    try{window.BDS_KIDVOICE&&BDS_KIDVOICE.ui(b,S.i)}catch(e){}// Sprint 19: Sen de oku (çocuğun sesi)
     speak(pg);try{const w=byId((pg.pics||[])[0]);if(w)heard(w.en,w.tr,'kitap')}catch(e){}}
-  function speak(pg){const b=S.b,i=S.i;if(S.fam&&window.BDS_FAM)BDS_FAM.play(b.id,i).then(ok=>{if(!ok&&S&&S.b===b&&S.i===i)guide(pg.t,pg.tr)});else guide(pg.t,pg.tr)}
+  function speak(pg){const b=S.b,i=S.i;const KV=window.BDS_KIDVOICE;if(b.mine&&KV&&KV.has(b.id,i)){KV.play(b.id,i).then(ok=>{if(!ok&&S&&S.b===b&&S.i===i)guide(pg.t,pg.tr)});return}
+    if(S.fam&&window.BDS_FAM)BDS_FAM.play(b.id,i).then(ok=>{if(!ok&&S&&S.b===b&&S.i===i)guide(pg.t,pg.tr)});else guide(pg.t,pg.tr)}
   function kEnd(){const b=S.b,R=st().rd,firstBook=!R[b.id];R[b.id]=dk();save();gun('kitap',b.title,b.tr,'b_book');SFX.win();guide('The end! Shall we read another one?','Bitti! Bir tane daha okuyalım mı?');
     $a('a14Pg').innerHTML=`<span>${art('b_book')}</span>`;$a('a14Say').innerHTML='<b>The end!</b><small>Bitti! Başka bir kapağa dokun.</small>';$a('a14Next').disabled=true;
     const c=document.querySelector(`.a14-cov[data-kb="${b.id}"]`);if(c&&!c.classList.contains('read')){c.classList.add('read');c.insertAdjacentHTML('beforeend',`<span class="a14-bm" aria-hidden="true">${art('b_mark')}</span>`)}

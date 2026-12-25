@@ -36,8 +36,10 @@
   let jarT=0;
   async function jar(){const h=$a('hazine');if(!h||h.hidden||!P)return;try{await Promise.all(['BDS_AT14','BDS_AT15','BDS_AT16'].map(n=>window[n]&&window[n].load?window[n].load().catch(()=>{}):null))}catch(e){}
     const hz=$a('hazine');if(!hz)return;let c=$a('hzJar');if(!c){const at=$a('hzRaf');(at||hz.querySelector('.hz-h')).insertAdjacentHTML('afterend','<section class="hz-jar" id="hzJar" aria-label="Bilmece kavanozum"></section>');c=$a('hzJar')}
-    const L=solved(),n=L.length,y=young(),A=window.BDS_AT17,last=L.slice(-8).reverse();
-    c.innerHTML=`<div class="jar-v">${jarSvg(n)}${!y&&n?`<b class="jar-n">${n}</b>`:''}</div><div class="jar-t"><b>Bilmece kavanozum <small lang="en">My riddle jar</small></b>
+    const L=solved(),n=L.length,y=young(),A=window.BDS_AT17,last=L.slice(-8).reverse(),full=Math.floor(n/15),s18=st(),fresh=full>(s18.jc||0);if(fresh){s18.jc=full;save()}
+    // Sprint 19 (J1): dolu kavanozlar rafta yan yana; yenisi 15'ten sonra baştan dolar
+    const shelf=full?`<div class="jar-shelf" role="img" aria-label="Dolu kavanoz: ${full}">${Array.from({length:Math.min(full,8)},(x,i)=>`<span class="jar-mini${fresh&&i===Math.min(full,8)-1?' new':''}">${jarSvg(15)}</span>`).join('')}${!y&&full>8?`<b class="jar-more">+${full-8}</b>`:''}</div>`:'';
+    c.innerHTML=`<div class="jar-v">${jarSvg(n%15)}${!y&&n?`<b class="jar-n">${n}</b>`:''}</div><div class="jar-t"><b>Bilmece kavanozum <small lang="en">My riddle jar</small></b>${shelf}
       ${n?`<div class="jar-l">${last.map((x,i)=>`<button class="jar-i" data-jr="${i}" aria-label="${esc(cap(x.tr))}">${A&&A.icoFor?A.icoFor(x):H.art(x.k)}</button>`).join('')}</div>`:'<p class="small">Bilmece bildikçe kavanoz yıldızla dolar.</p>'}</div>`;c._L=last}
   document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const b=t.closest('[data-jr]');if(b){const c=$a('hzJar'),x=c&&c._L&&c._L[+b.dataset.jr];if(x){SFX.tap();guide(cap(x.en)+'!',cap(x.tr)+'!')}return}
     if(t.closest('#albTop [data-at]')){clearTimeout(jarT);jarT=setTimeout(jar,60)}});
@@ -63,5 +65,52 @@
     if(au){delete s.today;save();SFX.tap();kapi()}
     if(t.closest('#pTabs [data-pt="plan"]'))setTimeout(kapi,30)});
   SHOW_HOOKS.push(id=>{if(id==='album')setTimeout(jar,80);if(id==='parent')setTimeout(()=>{kapi();sofraQ()},80)});
-  window.BDS_AT18={myBooks,weekBook,jar,kapi,sofraQ,curW};
+  // ---------- S19-1 · Benim Haftam çıktısı (Y1: kitap gibi, her yaprakta 2 sayfa) ----------
+  const inner=x=>String(x||'').replace(/^<svg[^>]*>/,'').replace(/<\/svg>\s*$/,''),vbOf=x=>(String(x).match(/viewBox="([^"]+)"/)||[,'0 0 300 300'])[1];
+  const wrapT=(t,n)=>{const W=String(t).split(' '),L=[];let c='';W.forEach(w=>{if((c+' '+w).trim().length>n){if(c)L.push(c);c=w}else c=(c+' '+w).trim()});if(c)L.push(c);return L.slice(0,3)};
+  function pgArt(pg){try{if(pg.art)return H.art(pg.art);const p=byId((pg.pics||[])[0]);return p?svgOf(p):''}catch(e){return ''}}
+  function bookSvg(b){const nm=((typeof prof==='function'&&prof())||{}).name||'',PG=b.pages,sheets=Math.ceil(PG.length/2),SH=620,H=120+sheets*SH+60;
+    const page=(pg,x,y)=>{const a=pgArt(pg),en=wrapT(pg.t,30),tr=wrapT(pg.tr,34);
+      return `<g transform="translate(${x},${y})"><rect width="500" height="580" rx="22" fill="#fff" stroke="#1d2a6b" stroke-width="4"/><svg x="110" y="30" width="280" height="280" viewBox="${vbOf(a)}">${inner(a)}</svg>
+        ${en.map((l,i)=>`<text x="250" y="${360+i*34}" text-anchor="middle" font-size="27" font-weight="700" fill="#1d2a6b">${esc(l)}</text>`).join('')}
+        ${tr.map((l,i)=>`<text x="250" y="${370+en.length*34+i*30}" text-anchor="middle" font-size="23" fill="#3a3f63">${esc(l)}</text>`).join('')}</g>`};
+    const body=[];for(let k=0;k<sheets;k++){const y=120+k*SH;body.push(page(PG[k*2],40,y));if(PG[k*2+1])body.push(page(PG[k*2+1],560,y));body.push(`<text x="550" y="${y+600}" text-anchor="middle" font-size="16" fill="#3a3f63">${k*2+1}${PG[k*2+1]?'–'+(k*2+2):''}</text>`)}
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="${H}" viewBox="0 0 1100 ${H}" font-family="Fredoka, Trebuchet MS, sans-serif"><rect width="1100" height="${H}" fill="#fffdf7"/>
+      <text x="40" y="62" font-size="40" font-weight="700" fill="#1d6b3e">Benim Haftam · ${esc(b.date||'')}</text><text x="40" y="98" font-size="20" fill="#3a3f63">${esc(nm?nm+' hakkında bir kitap':'Benim hakkımda bir kitap')} · My Week</text>${body.join('')}
+      <text x="40" y="${H-24}" font-size="16" fill="#3a3f63">Yalnız bu telefonda hazırlandı, hiçbir yere gönderilmedi. · Boya Duy Söyle</text></svg>`}
+  const loads3=()=>Promise.all(['BDS_AT14','BDS_AT15','BDS_AT16'].map(n=>window[n]&&window[n].load?window[n].load().catch(()=>{}):null)).then(()=>A7.loadAll()).catch(()=>{});
+  async function parHafta(){const at=$a('pAy')||$a('pWk');if(!at||!P)return;let c=$a('pHafta');if(!c){at.insertAdjacentHTML('afterend','<div class="card" id="pHafta" data-pt="ozet"></div>');c=$a('pHafta')}
+    const L=myBooks(),b=L[0],kv=st().kv||{},nk=Object.values(kv).reduce((a,x)=>a+x.length,0),can=typeof canRecord==='function'?canRecord():!!(navigator.mediaDevices&&window.MediaRecorder);
+    c.innerHTML=`<h3>Haftanın kitabı: Benim Haftam</h3>${b?`<p class="small" style="margin:0 0 8px">${esc(b.date||'')} haftası · ${b.pages.length} sayfa. Çocuğunuzun bu hafta yaptıklarından kendiliğinden oluşur; Kütüphane'de "Benim kitaplarım" rafındadır.</p>
+      <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="phPrint">🖨️ Yazdır</button><button class="btn sm ghost" id="phPng">🖼️ Resim olarak kaydet</button>${L.length>1?`<select id="phBook" aria-label="Kitap seç">${L.map((x,i)=>`<option value="${i}">${esc(x.date||x.tr)}</option>`).join('')}</select>`:''}</div>`:'<p class="small" style="margin:0 0 8px">Çocuğunuz bu hafta oynadıkça (boyama, atölyeler) kitap kendiliğinden oluşur.</p>'}
+      <label class="ph-kid"><input type="checkbox" id="phKid"${P.kidRec?' checked':''}${can?'':' disabled'}> 5–7 yaş: çocuğum kitabını kendi sesiyle okuyup kaydedebilsin</label>
+      <p class="small" style="margin:4px 0 0">${can?'Kayıtlar yalnız bu cihazda saklanır, hiçbir yere gönderilmez.':'Bu cihaz ses kaydını desteklemiyor.'}${nk?` · ${nk} sayfa kayıtlı <button class="btn sm ghost" id="phKidDel">Kayıtları sil</button>`:''}</p>`}
+  const selBook=()=>{const L=myBooks(),i=+(($a('phBook')||{}).value||0);return L[i]||L[0]};
+  document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)return;
+    if(t.closest('#phPrint')){const b=selBook();if(!b)return;const w=window.open('','_blank');if(!w){try{toast('Yazdırma penceresi açılamadı')}catch(x){}return}await loads3();
+      w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Benim Haftam</title><style>body{margin:16px}svg{width:100%;height:auto}</style></head><body>${bookSvg(b)}</body></html>`);w.document.close();setTimeout(()=>{try{w.print()}catch(x){}},300);return}
+    if(t.closest('#phPng')){const b=selBook();if(!b)return;await loads3();const sv=bookSvg(b),Hh=+(sv.match(/height="(\d+)"/)||[0,900])[1];
+      svgPng(sv,1100,Hh).then(blob=>{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='benim-haftam-'+(b.w||'')+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);try{toast('Kitap resim olarak kaydedildi')}catch(x){}}).catch(()=>{try{toast('Kaydedilemedi')}catch(x){}});return}
+    if(t.closest('#phKidDel')){const kv=st().kv||{};await Promise.all(Object.keys(kv).flatMap(bk=>kv[bk].map(i=>DB.del(kvKey(bk,i)).catch(()=>{}))));st().kv={};save();parHafta();return}
+    if(t.closest('#a14Mic'))return kvRec()});
+  document.addEventListener('change',e=>{if(e.target&&e.target.id==='phKid'){P.kidRec=!!e.target.checked;save();parHafta()}});
+  // ---------- A · Sen de oku (S1: her sayfada büyük mikrofon) ----------
+  const kvKey=(b,i)=>`kv|${pid}|${b}|${i}`;let KV={b:null,i:0,mr:null};
+  const kvOn=b=>!!(b&&b.mine&&P&&P.kidRec&&!young()&&(typeof canRecord==='function'?canRecord():!!(navigator.mediaDevices&&window.MediaRecorder)));
+  const kvHas=(b,i)=>((st().kv||{})[b]||[]).includes(i);
+  function kvUi(b,i){KV.b=b;KV.i=i;let w=$a('a14Kv');const at=$a('a14Read');if(!at)return;if(!kvOn(b)){if(w)w.remove();return}
+    if(!w){at.insertAdjacentHTML('afterend','<div class="a14-kv" id="a14Kv"></div>');w=$a('a14Kv')}const rec=!!KV.mr,has=kvHas(b.id,i);
+    w.innerHTML=`<button class="a7-b a14-mic${rec?' rec':''}" id="a14Mic" aria-label="${rec?'Kaydı bitir':'Bu sayfayı sen oku'}">${qBtn(rec?'⏹️':'🎤',rec?'Bitir':'Sen oku')}</button>${has&&!rec?'<span class="a14-kvok" aria-hidden="true">⭐</span>':''}`}
+  async function kvRec(){if(KV.mr){try{KV.mr.state!=='inactive'&&KV.mr.stop()}catch(e){}return}const b=KV.b,i=KV.i;if(!kvOn(b))return;let stream;
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){guide('Ask a grown-up to turn on the microphone.','Mikrofonu açması için bir büyüğe sor.');return}
+    const ch=[];let mr;try{mr=new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());return}KV.mr=mr;
+    mr.ondataavailable=ev=>ev.data&&ev.data.size&&ch.push(ev.data);
+    mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());KV.mr=null;clearTimeout(KV.tm);const blob=new Blob(ch,{type:mr.mimeType||'audio/webm'});
+      DB.put(kvKey(b.id,i),blob).then(()=>{const s=st();s.kv=s.kv||{};const r=s.kv[b.id]=s.kv[b.id]||[];if(!r.includes(i))r.push(i);save();kvUi(b,i);SFX.ok();
+        playBlob(blob).then(()=>guide('You read it beautifully!','Çok güzel okudun!'))}).catch(()=>kvUi(b,i))};
+    SFX.tap();mr.start();KV.tm=setTimeout(()=>{try{mr.state!=='inactive'&&mr.stop()}catch(e){}},12000);kvUi(b,i)}
+  window.BDS_KIDVOICE={ui:kvUi,has:(b,i)=>kvOn({mine:1,id:b})&&kvHas(b,i),play:(b,i)=>DB.get(kvKey(b,i)).then(v=>v?playBlob(v).then(()=>true):false).catch(()=>false)};
+  SHOW_HOOKS.push(id=>{if(id==='parent')setTimeout(parHafta,120);if(id!=='at7'&&KV.mr){try{KV.mr.stop()}catch(e){}}});
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#pTabs [data-pt="ozet"]'))setTimeout(parHafta,40)});
+  window.BDS_AT18={myBooks,weekBook,jar,kapi,sofraQ,curW,bookSvg,parHafta};
 })();

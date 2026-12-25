@@ -36,7 +36,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   await p.click('#khClose');
   // Umi çiziyor: 2 yanlış → ipucu; doğru → öğrenildi
   await p.click('[data-kact="umi"]');await p.waitForTimeout(400);const ok=await E(p,()=>{const ps=[...document.querySelectorAll('[data-uco]')].map(b=>b.dataset.uco);return ps});
-  const tw=await E(p,()=>{for(const b of document.querySelectorAll('[data-uco]')){const T=Tanima.templates[b.dataset.uco];if(T&&T.length===document.querySelectorAll('.kh-uc path').length&&document.querySelector('.kh-uc path').getAttribute('d').startsWith('M'+T[0][0][0].toFixed(1)))return b.dataset.uco}return null});
+  // Sprint 19: hedef çizimin bütün çizgileriyle bulunur (yalnız ilk nokta iki şekilde aynı olabiliyordu → arada yanlış hedef)
+  const tw=await E(p,()=>{const D=[...document.querySelectorAll('.kh-uc path')].map(x=>x.getAttribute('d')).join('|');for(const b of document.querySelectorAll('[data-uco]')){const T=Tanima.templates[b.dataset.uco];if(T&&T.map(st=>'M'+st.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' L')).join('|')===D)return b.dataset.uco}return null});
   if(!tw)fail('Umi çiziyor: hedef bulunamadı');else{const wr=ok.find(x=>x!==tw);await p.click(`[data-uco="${wr}"]`);await p.click(`[data-uco="${wr}"]`);await p.waitForTimeout(200);
     if(!(await p.$('.kh-o.hint')))fail('Umi çiziyor: 2 yanlışta ipucu yok');await p.click(`[data-uco="${tw}"]`);await p.waitForTimeout(300);if(!(await E(p,id=>!!(__t.P.s5w||{})[id],tw)))fail('Umi çiziyor: doğru seçimde kelime öğrenilmedi')}
   await p.click('#khClose');

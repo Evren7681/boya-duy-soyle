@@ -4268,3 +4268,16 @@ html.quiet .kr-entry{min-height:96px}html.quiet .kr-et small{display:none}
 #pKapi .pk-r.on{border:3px solid #2e9d57;background:#e3f6ea}
 .sof-bq{border-top:2px dashed #c9cfe6;margin-top:8px;padding-top:4px}
 #at7 .a14-my .a14-dt{font-style:normal;font-size:12px;font-weight:700;color:#1d6b3e}
+
+/* Sprint 19 · Paylaşılan anılar */
+.hz-jar .jar-shelf{display:flex;align-items:flex-end;gap:4px;margin:0 0 8px;padding:0 4px 4px;border-bottom:5px solid #c98a4b}
+.hz-jar .jar-mini svg{width:34px;height:40px;display:block}
+.hz-jar .jar-mini.new{animation:jarPop 1.2s ease-out 1}
+.hz-jar .jar-more{font-size:14px;margin-left:4px}
+@keyframes jarPop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.hz-jar .jar-mini.new{animation:none}}
+#at7 .a14-kv{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0}
+#at7 .a14-mic{min-width:120px;min-height:96px;font-size:18px}
+#at7 .a14-mic.rec{background:#e8453c;color:#fff;border-color:#8b1d16}
+#at7 .a14-kvok{font-size:30px}
+#pHafta .ph-kid{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:14px}
