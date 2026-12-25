@@ -187,5 +187,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-23)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.104`, `main`'de `.105` (Sprint 17) canlıya alınmayı bekliyor. Açılış 1722 KB / 540 KB gzip; kalan büyük parçalar app.js ve data*.js. Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.105` (Sprint 17), `main` ile aynı. Açılış 1722 KB / 540 KB gzip; kalan büyük parçalar app.js ve data*.js. Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.
