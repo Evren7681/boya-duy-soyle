@@ -322,6 +322,61 @@ Object.assign(MINI,{
       if(a==='shake'){G.tick++;G.count++;const wi=K.GLOBE_WORLDS_4.findIndex(x=>x.id===G.world),W=K.GLOBE_WORLDS_4[wi];cue('PACK99','playCrystalGlobeCue',wi);
         const yeni=!G.gezilen.includes(G.world);if(yeni)G.gezilen=G.gezilen.concat(G.world);
         if(yeni&&G.gezilen.length>=K.GLOBE_WORLDS_4.length){say('You visited all four little worlds! '+W.lineEn);G.gezilen=[];return 'win'}say(W.lineEn)}}}});
+// Sprint 23 (K1 ortak kalıp) · 110 Uçurtma (uçurtma + süs + rüzgâr seç, Uçur; üç rüzgârda da uçunca yıldız), 111 Kâğıt Tekne (tekneyi seç, durağa dokun,
+// tekne oraya yüzer; dört durağın hepsinde yıldız; kardeşin teknesi derede), 112 Yıldızlı Kamp (eşya + takımyıldız seç, parlayan yıldıza dokunarak birleştir;
+// 3–4 yaşta bütün gök tek düğme). Kampta birleştirilen takımyıldız P.at23.cs'ye yazılır: ebeveyn hatıra kartı ve uyku gökyüzü (atolye23.js) oradan okur.
+const KITE_SES={gentle_breeze:['Low and slow!','Alçaktan, yavaşça!'],cheerful_gust:['Higher and higher!','Daha yükseğe!'],high_wind:['So high in the sky!','Gökyüzünde çok yüksekte!']};
+const KITE_EM={gentle_breeze:'🍃',cheerful_gust:'💨',high_wind:'🌬️'};
+const BOAT_K='bds_boats',boatL=()=>{try{return JSON.parse(localStorage.getItem(BOAT_K)||'{}')}catch(e){return {}}};
+function boatSib(){try{const L=boatL(),me=typeof pid!=='undefined'?pid:null,D=new Set([0,1,2,3].map(dkOff));return Object.entries(L).filter(([k,x])=>k!==me&&x&&D.has(x.d)&&x.n).map(([k,x])=>x).slice(0,1)[0]||null}catch(e){return null}}
+function campPts(c){const P2=[];for(const p of c.points)if(!P2.some(q=>q[0]===p[0]&&q[1]===p[1]))P2.push(p);const cl=c.points.length>P2.length;return {pts:P2,cl}}
+function campBoard(K,G){const c=K.CAMP_CONSTELLATIONS_4.find(x=>x.id===G.cons)||K.CAMP_CONSTELLATIONS_4[0],{pts,cl}=campPts(c);
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs)-18,y0=Math.min(...ys)-18,w=Math.max(...xs)-x0+18,h=Math.max(...ys)-y0+18;
+  const ln=[];for(let i=1;i<G.n&&i<pts.length;i++)ln.push(pts[i-1].concat(pts[i]));if(G.n>=pts.length&&cl)ln.push(pts[pts.length-1].concat(pts[0]));
+  const yeni=age()<=4,nx=G.n<pts.length?pts[G.n]:null;
+  const sv=`<svg viewBox="${x0} ${y0} ${w} ${h}" aria-hidden="true">${ln.map(([a,b,c2,d])=>`<line x1="${a}" y1="${b}" x2="${c2}" y2="${d}" stroke="${esc(c.color)}" stroke-width="2.4" stroke-linecap="round"/>`).join('')}
+    ${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i<G.n?3.6:2.6}" fill="${i<G.n?esc(c.color):'#fffdf7'}" opacity="${i<G.n?1:.7}"/>`).join('')}</svg>`;
+  const pos=nx?`left:${(8+(nx[0]-x0)/w*84).toFixed(1)}%;top:${(8+(nx[1]-y0)/h*84).toFixed(1)}%`:'',dot=nx&&!yeni?`<button class="k3-yd" data-mg="dot" style="${pos}" aria-label="Sıradaki yıldız"><span aria-hidden="true">✨</span></button>`:'';
+  return yeni&&nx?`<button class="k3-gok k3-gokb" data-mg="dot" aria-label="Yıldızı yak" style="--r:${(w/h).toFixed(3)}">${sv}<span class="k3-yd" style="${pos}" aria-hidden="true">✨</span></button>`:`<div class="k3-gok" style="--r:${(w/h).toFixed(3)}">${sv}${dot}</div>`}
+Object.assign(MINI,{
+  110:{baslik:'Oyna: Uçurtmanı rüzgârda uçur',ilk:K=>({kite:K.KITE_DESIGNS_4[0].id,charm:K.KITE_CHARMS_4[0].id,wind:'gentle_breeze',uc:[],n:0,sun:false}),
+    sahne:(K,G)=>pkv('PACK110','renderKiteHillStageSvg',{kiteId:G.kite,charmId:G.charm,windId:G.wind,sunset:G.sun,flownCount:G.n}),
+    kontrol:(K,G)=>`<div class="k3-hedef" aria-hidden="true">${K.KITE_WINDS_3.map(x=>G.uc.includes(x.id)?'🪁':'⚪').join(' ')}</div>`
+      +mgRow('Rüzgâr',K.KITE_WINDS_3.map(x=>`<button class="k3-w${G.wind===x.id?' on':''}" data-mg="wind" data-v="${x.id}" aria-label="${esc(x.nameEn)}"><span class="k3-em" aria-hidden="true">${KITE_EM[x.id]||'💨'}</span><b lang="en">${esc(x.nameEn)}</b><small>${esc(x.nameTr)}</small></button>`).join(''))
+      +`<div class="k3-mgbar"><button class="btn big" data-mg="fly" aria-label="Uçur">${qBtn('🪁','Uçur')}</button></div>`
+      +mgRow('Uçurtma',K.KITE_DESIGNS_4.map(x=>mgBtn(`data-mg="kite" data-v="${x.id}"`,pkv('PACK110','renderKiteCardSvg',x.id),x.nameEn,x.nameTr,G.kite===x.id)).join(''))
+      +mgRow('Kurdele süsü',K.KITE_CHARMS_4.map(x=>mgBtn(`data-mg="charm" data-v="${x.id}"`,pkv('PACK110','renderKiteCharmCardSvg',x.id),x.nameEn,x.nameTr,G.charm===x.id)).join('')),
+    eylem:(K,G,a,v)=>{if(a==='kite'||a==='charm'){G[a]=v;say((a==='kite'?K.KITE_DESIGNS_4:K.KITE_CHARMS_4).find(x=>x.id===v).nameEn);return}
+      if(a==='wind'){G.wind=v;G.sun=false;say(K.KITE_WINDS_3.find(x=>x.id===v).nameEn);return}
+      if(a==='fly'){const W=K.KITE_WINDS_3.find(x=>x.id===G.wind)||K.KITE_WINDS_3[0],T=K.KITE_DESIGNS_4.find(x=>x.id===G.kite);G.n++;cue('PACK110','playKiteBreezeCue',W.level);
+        const s=KITE_SES[W.id]||['Up it goes!','Uçtu!'];if(!G.uc.includes(W.id))G.uc=G.uc.concat(W.id);
+        if(G.uc.length>=K.KITE_WINDS_3.length){G.uc=[];G.sun=true;say(s[0]+' '+T.noteEn);return 'win'}
+        const sira=K.KITE_WINDS_3.find(x=>!G.uc.includes(x.id));say(s[0]+' Now try the '+sira.nameEn.toLowerCase()+'!')}}},
+  111:{baslik:'Oyna: Tekneni dere boyunca yüzdür',ilk:K=>({boat:K.PAPER_BOATS_4[0].id,stop:null,vis:[],n:0,eve:false}),
+    sahne:(K,G)=>pkv('PACK111','renderPaperBoatStageSvg',{boatId:G.boat,stopId:G.stop||K.BROOK_STOPS_4[0].id,evening:G.eve,launchedCount:G.n}),
+    kontrol:(K,G)=>{const sb=boatSib(),SB=sb&&K.PAPER_BOATS_4.find(x=>x.id===sb.b);return `<div class="k3-hedef" aria-hidden="true">${K.BROOK_STOPS_4.map(x=>G.vis.includes(x.id)?'🛶':'〰️').join(' ')}</div>`
+      +mgRow('Hangi durağa?',K.BROOK_STOPS_4.map(x=>mgBtn(`data-mg="stop" data-v="${x.id}"`,pkv('PACK111','renderBrookStopCardSvg',x.id),x.nameEn,x.nameTr,G.stop===x.id)).join(''))
+      +mgRow('Tekneni seç',K.PAPER_BOATS_4.map(x=>mgBtn(`data-mg="boat" data-v="${x.id}"`,pkv('PACK111','renderPaperBoatCardSvg',x.id),x.nameEn,x.nameTr,G.boat===x.id)).join(''))
+      +(SB?mgRow('Derede bir tekne daha',`<button class="k3-w k3-sib" data-mg="sib" aria-label="${esc(sb.n)} bu tekneyle yüzdü">${box(tekil(pkv('PACK111','renderPaperBoatCardSvg',SB.id)),'k3-wi')}<b lang="en">${esc(sb.n)} sailed here!</b><small>${esc(sb.n)} bu tekneyle yüzdü</small></button>`):'')},
+    eylem:(K,G,a,v)=>{if(a==='boat'){G.boat=v;say(K.PAPER_BOATS_4.find(x=>x.id===v).nameEn);return}
+      if(a==='sib'){const sb=boatSib();if(sb)guide(sb.n+' sailed this boat!',sb.n+' bu tekneyle yüzdü!');return}
+      if(a==='stop'){const S=K.BROOK_STOPS_4.find(x=>x.id===v);G.stop=v;G.n++;G.eve=false;cue('PACK111','playPaperBoatCue');if(!G.vis.includes(v))G.vis=G.vis.concat(v);
+        if(G.vis.length>=K.BROOK_STOPS_4.length){const B=K.PAPER_BOATS_4.find(x=>x.id===G.boat);G.vis=[];G.eve=true;
+          try{const L=boatL(),nm=((typeof prof==='function'&&prof())||{}).name;if(typeof pid!=='undefined'&&pid&&nm){L[pid]={b:G.boat,d:dk(),n:String(nm).slice(0,14)};localStorage.setItem(BOAT_K,JSON.stringify(L))}}catch(x){}
+          say('We visited every stop! '+B.noteEn);return 'win'}
+        say('Sail to the '+S.nameEn+'!')}}},
+  112:{baslik:'Oyna: Yıldızları birleştir',ilk:K=>({gear:K.CAMP_GEAR_4[0].id,cons:K.CAMP_CONSTELLATIONS_4[0].id,n:0,done:false,cnt:0}),
+    sahne:(K,G)=>pkv('PACK112','renderStarryCampStageSvg',{gearId:G.gear,constellationId:G.cons,deepNight:G.done,campsBuilt:G.cnt}),
+    kontrol:(K,G)=>`<div class="k3-gokw">${campBoard(K,G)}</div>${G.done?`<div class="k3-mgbar"><button class="btn big" data-mg="yeni" aria-label="Yeniden">${qBtn('🔄','Yeniden')}</button></div>`:''}`
+      +mgRow('Takımyıldız',K.CAMP_CONSTELLATIONS_4.map(x=>mgBtn(`data-mg="cons" data-v="${x.id}"`,pkv('PACK112','renderConstellationCardSvg',x.id),x.nameEn,x.nameTr,G.cons===x.id)).join(''))
+      +mgRow('Kamp eşyası',K.CAMP_GEAR_4.map(x=>mgBtn(`data-mg="gear" data-v="${x.id}"`,pkv('PACK112','renderCampGearCardSvg',x.id),x.nameEn,x.nameTr,G.gear===x.id)).join('')),
+    eylem:(K,G,a,v)=>{if(a==='gear'){G.gear=v;say(K.CAMP_GEAR_4.find(x=>x.id===v).nameEn);return}
+      if(a==='cons'){G.cons=v;G.n=0;G.done=false;say(K.CAMP_CONSTELLATIONS_4.find(x=>x.id===v).nameEn);return}
+      if(a==='yeni'){G.n=0;G.done=false;return}
+      if(a==='dot'){if(G.done)return;const C=K.CAMP_CONSTELLATIONS_4.find(x=>x.id===G.cons),L=campPts(C).pts.length;G.n++;cue('PACK112','playStarryCampCue');
+        if(G.n<L){say(['One','Two','Three','Four','Five','Six','Seven'][G.n-1]+' star!');return}
+        G.done=true;G.cnt++;try{if(P){P.at23=P.at23||{};const cs=P.at23.cs=(P.at23.cs||[]);cs.push({c:G.cons,g:G.gear,d:dk(),t:Date.now()});P.at23.cs=cs.slice(-30);save()}}catch(x){}
+        say('You made the '+C.nameEn+'! '+(K.CAMP_GEAR_4.find(x=>x.id===G.gear)||{}).noteEn);return 'win'}}}});
 function mgCiz(){if(!MG)return;const K=odaK(MG.n),D=MINI[MG.n],st=$('k3MgSahne'),ct=$('k3MgCtl');if(!K||!st||!ct)return;st.innerHTML=tekil(D.sahne(K,MG.G))||'';ct.innerHTML=D.kontrol(K,MG.G)}
 function mgKur(n,host){const D=MINI[n],K=odaK(n);if(!D||!K||!host)return;MG={n,G:D.ilk(K)};
   host.insertAdjacentHTML('afterbegin',`<section class="k3-shelf k3-oyun" id="k3Oyun"><h3 class="sec">${esc(D.baslik)}</h3><div class="k3-mgstage" id="k3MgSahne" aria-hidden="true"></div><div id="k3MgCtl"></div></section>`);mgCiz()}
@@ -330,7 +385,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(r==='win'){SFX.win&&SFX.win();try{giveStar(1)}catch(x){}}
   const v=b.dataset.v&&(()=>{for(const a of Object.values(K))if(Array.isArray(a)){const x=a.find(q=>q&&q.id===b.dataset.v);if(x)return x}})();if(v&&enOf(v))try{heard(enOf(v).toLowerCase(),trOf(v),'oda')}catch(x){}
   mgCiz()},true);
-function decoGames(){const L=$('gmList');if(!L||$('k3OdaGo')||!odaK(73))return;L.insertAdjacentHTML('beforebegin',`<button class="mv-card md-card" id="k3OdaGo"><span class="mv-ci" aria-hidden="true">🧭</span><span><small>4 köşe, 36 oda, 10 mini oyun</small><b>Keşif Odaları</b><i lang="en">Discovery rooms</i></span><em>Gir</em></button>`)}
+function decoGames(){const L=$('gmList');if(!L||$('k3OdaGo')||!odaK(73))return;L.insertAdjacentHTML('beforebegin',`<button class="mv-card md-card" id="k3OdaGo"><span class="mv-ci" aria-hidden="true">🧭</span><span><small>${GRUP.length} köşe, ${ODA.length} oda, ${Object.keys(MINI).length} mini oyun</small><b>Keşif Odaları</b><i lang="en">Discovery rooms</i></span><em>Gir</em></button>`)}
 // ---- ekran açılınca ve kitler yüklenince süsle ----
 function deco(id){if(!pk3On('PAINT_STUDIO_PACK43'))return;
   try{({home:deco43,color:deco43c,story:deco44,listen:deco46,calm:deco47,atelier:deco48,tailor:()=>deco49('tailor'),garage:()=>deco49('garage'),world:()=>{decoWorld();decoWorldV2()},who:deco63,games:decoGames,album:decoAlbum,journey:deco55,talk:deco56,terra:deco57,

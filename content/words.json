@@ -49,7 +49,7 @@
    "en": "star",
    "tr": "yıldız",
    "band": "3-4",
-   "freq": 18,
+   "freq": 19,
    "activities": [
     "pic_star",
     "tale_race",
@@ -116,6 +116,20 @@
    ]
   },
   {
+   "en": "kite",
+   "tr": "uçurtma",
+   "band": "3-4",
+   "freq": 13,
+   "activities": [
+    "pic_kite",
+    "spic_st8_festival_kite_easy",
+    "spic_st8_festival_kite_medium",
+    "story_kite",
+    "act_a_weather",
+    "unit_p4"
+   ]
+  },
+  {
    "en": "ball",
    "tr": "top",
    "band": "3-4",
@@ -127,20 +141,6 @@
     "spic_st2_home_ball_hard",
     "tale_turn",
     "song_count"
-   ]
-  },
-  {
-   "en": "kite",
-   "tr": "uçurtma",
-   "band": "3-4",
-   "freq": 12,
-   "activities": [
-    "pic_kite",
-    "spic_st8_festival_kite_easy",
-    "spic_st8_festival_kite_medium",
-    "story_kite",
-    "act_a_weather",
-    "unit_p4"
    ]
   },
   {
@@ -972,7 +972,7 @@
    "en": "bear",
    "tr": "ayı",
    "band": "3-4",
-   "freq": 17,
+   "freq": 18,
    "activities": [
     "pic_bear",
     "spic_st2_animals_bear_easy",
@@ -1494,7 +1494,7 @@
    "en": "boat",
    "tr": "tekne",
    "band": "5",
-   "freq": 17,
+   "freq": 18,
    "activities": [
     "pic_boat",
     "pic_pk_boat",
@@ -2058,6 +2058,17 @@
    ]
   },
   {
+   "en": "ship",
+   "tr": "gemi",
+   "band": "5",
+   "freq": 3,
+   "activities": [
+    "pic_ship",
+    "room_111",
+    "mini_111"
+   ]
+  },
+  {
    "en": "crown",
    "tr": "taç",
    "band": "5",
@@ -2212,22 +2223,22 @@
    ]
   },
   {
-   "en": "barn",
-   "tr": "ahır",
-   "band": "5",
-   "freq": 2,
-   "activities": [
-    "spic_st9_farm_barn_easy",
-    "spic_st9_farm_barn_medium"
-   ]
-  },
-  {
    "en": "brown",
    "tr": "kahverengi",
    "band": "6-7",
    "freq": 1,
    "activities": [
     "unit_u5"
+   ]
+  },
+  {
+   "en": "barn",
+   "tr": "ahır",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st9_farm_barn_easy",
+    "spic_st9_farm_barn_medium"
    ]
   },
   {
@@ -2248,16 +2259,6 @@
    "activities": [
     "spic_st12_orchestra_harp_easy",
     "spic_st12_orchestra_harp_medium"
-   ]
-  },
-  {
-   "en": "ship",
-   "tr": "gemi",
-   "band": "6-7",
-   "freq": 2,
-   "activities": [
-    "pic_ship",
-    "room_111"
    ]
   },
   {

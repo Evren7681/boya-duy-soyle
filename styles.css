@@ -4360,3 +4360,18 @@ html.quiet .kr-entry{min-height:96px}html.quiet .kr-et small{display:none}
 #hub .hub-sib .hk-t{display:flex;flex-direction:column}#hub .hub-sib b{font-size:17px}#hub .hub-sib small{font-size:14px}
 .kr-c{position:relative}.kr-c .kr-hunt{position:absolute;top:4px;right:6px;font-style:normal;font-size:22px}
 @media (prefers-reduced-motion:reduce){#hub .hub-love .hl-h{animation:none}}
+/* Sprint 23 · Yıldızlı Kamp: takımyıldız birleştirme tahtası (yalnız sıradaki yıldız 96 px düğme; 3–4 yaşta bütün gök tek düğme) */
+.k3-gokw{display:flex;justify-content:center;margin:6px 0 10px}
+.k3-gok{position:relative;width:min(100%,520px,calc(300px * var(--r,1.6)));aspect-ratio:var(--r,1.6);border-radius:20px;background:linear-gradient(#24314a,#435b80);border:3px solid #1d2a44;padding:0;overflow:visible}
+.k3-gok svg{position:absolute;inset:8%;width:84%;height:84%;overflow:visible}
+button.k3-gokb{cursor:pointer;display:block;min-height:120px}
+.k3-yd{position:absolute;display:flex;align-items:center;justify-content:center;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;border:3px dashed #fbe082;background:rgba(251,224,130,.18);font-size:34px;cursor:pointer;animation:k3yd 1.4s ease-in-out infinite;transform-origin:center}
+span.k3-yd{display:flex;align-items:center;justify-content:center;pointer-events:none}
+@keyframes k3yd{50%{box-shadow:0 0 0 10px rgba(251,224,130,.25)}}
+@media (prefers-reduced-motion:reduce){.k3-yd{animation:none}}
+.k3-sib{border-style:dashed}
+/* Sprint 23 · ebeveyn kamp kartı + uyku gökyüzü */
+#pKamp .pk-kart{max-width:420px;border-radius:12px;overflow:hidden;line-height:0;margin:0 0 8px}#pKamp .pk-kart svg{width:100%;height:auto}
+.stop-sky{display:flex;align-items:center;gap:12px;width:100%;min-height:96px;border:0;border-radius:18px;background:linear-gradient(#24314a,#3a5075);color:#fffdf7;padding:10px 14px;cursor:pointer;text-align:left;font:inherit}
+.stop-sky .sky-g{flex:0 0 120px;height:76px;display:block}.stop-sky .sky-g svg{width:100%;height:100%}
+.stop-sky .gun-t{display:flex;flex-direction:column;gap:2px}.stop-sky .gun-t b{font-size:16px}.stop-sky .gun-t span{font-size:14px;opacity:.9}

@@ -27,9 +27,9 @@
   "game_world": 25,
   "workshop": 27,
   "discovery_room": 39,
-  "mini_game": 10
+  "mini_game": 13
  },
- "total": 1045,
+ "total": 1048,
  "activities": [
   {
    "id": "pic_cat",
@@ -21700,6 +21700,81 @@
     "petals",
     "stars",
     "sparkles"
+   ]
+  },
+  {
+   "id": "mini_110",
+   "type": "mini_game",
+   "title_tr": "Uçurtmanı rüzgârda uçur",
+   "title_en": "",
+   "source": "kitler.js MINI",
+   "room": "room_110",
+   "meb_skill": [
+    "sanat"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "diamond",
+    "wing",
+    "kite",
+    "bow",
+    "charm",
+    "puff",
+    "bell"
+   ]
+  },
+  {
+   "id": "mini_111",
+   "type": "mini_game",
+   "title_tr": "Tekneni dere boyunca yüzdür",
+   "title_en": "",
+   "source": "kitler.js MINI",
+   "room": "room_111",
+   "meb_skill": [
+    "fen"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "boat",
+    "raft",
+    "ship",
+    "cove",
+    "footbridge",
+    "cascade",
+    "bank"
+   ]
+  },
+  {
+   "id": "mini_112",
+   "type": "mini_game",
+   "title_tr": "Yıldızları birleştir",
+   "title_en": "",
+   "source": "kitler.js MINI",
+   "room": "room_112",
+   "meb_skill": [
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "lantern",
+    "banner",
+    "mug",
+    "telescope",
+    "bear",
+    "star",
+    "cluster"
    ]
   }
  ]
