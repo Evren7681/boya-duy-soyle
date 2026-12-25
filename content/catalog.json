@@ -26,10 +26,10 @@
   "game": 24,
   "game_world": 25,
   "workshop": 27,
-  "discovery_room": 36,
+  "discovery_room": 39,
   "mini_game": 10
  },
- "total": 1042,
+ "total": 1045,
  "activities": [
   {
    "id": "pic_cat",
@@ -21373,6 +21373,81 @@
     "tape",
     "pinecone",
     "tag"
+   ]
+  },
+  {
+   "id": "room_110",
+   "type": "discovery_room",
+   "title_tr": "Uçurtma Tepesi",
+   "title_en": "",
+   "source": "kitler.js ODA · studio-drops/110",
+   "corner": "art_colors",
+   "meb_skill": [
+    "sanat"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "diamond",
+    "wing",
+    "kite",
+    "bow",
+    "charm",
+    "puff",
+    "bell"
+   ]
+  },
+  {
+   "id": "room_111",
+   "type": "discovery_room",
+   "title_tr": "Kâğıt Tekne Yolculuğu",
+   "title_en": "",
+   "source": "kitler.js ODA · studio-drops/111",
+   "corner": "nature_science",
+   "meb_skill": [
+    "fen"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "boat",
+    "raft",
+    "ship",
+    "cove",
+    "footbridge",
+    "cascade",
+    "bank"
+   ]
+  },
+  {
+   "id": "room_112",
+   "type": "discovery_room",
+   "title_tr": "Yıldızlı Kamp",
+   "title_en": "",
+   "source": "kitler.js ODA · studio-drops/112",
+   "corner": "story_language",
+   "meb_skill": [
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "lantern",
+    "banner",
+    "mug",
+    "telescope",
+    "bear",
+    "star",
+    "cluster"
    ]
   },
   {

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Kelebek Kanat">
+    <defs><filter id="p110_kt_butterfly_wing_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p110_kt_butterfly_wing_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFFDF7" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="120" cy="120" r="78" fill="#F2A3B3" opacity="0.18"/>
+      <g transform="translate(120,120) rotate(-10) scale(1.15)">
+      <path d="M0,-6 C-34,-54 -72,-32 -54,4 C-46,20 -18,18 0,6 Z" fill="#F2A3B3" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M0,-6 C34,-54 72,-32 54,4 C46,20 18,18 0,6 Z" fill="#F7D77B" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M0,6 C-38,14 -52,48 -24,52 C-8,54 -2,32 0,18 Z" fill="#A9C8E8" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M0,6 C38,14 52,48 24,52 C8,54 2,32 0,18 Z" fill="#D5B2E3" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <ellipse cx="0" cy="4" rx="7" ry="26" fill="#FFF8E8" stroke="#3D322C" stroke-width="3"/>
+    </g>
+    </g>
+  </svg>

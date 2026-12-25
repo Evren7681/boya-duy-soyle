@@ -1,4 +1,4 @@
-// ÜRETİLDİ: node tools/kod-paket-cevir.mjs; elle değiştirme. Kaynak: src/assets-pack/studio-drops/NN-*/ (58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109)
+// ÜRETİLDİ: node tools/kod-paket-cevir.mjs; elle değiştirme. Kaynak: src/assets-pack/studio-drops/NN-*/ (58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112)
 // ---- 58-sekil-sayi-ve-renk-oyun-parki-v2 (shapes-colors-playground-v2.js) ----
 (function(){'use strict';
 const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
@@ -18492,5 +18492,993 @@ function exportPack109Bundle() {
 }
 
 if(typeof window!=='undefined')window.BDS_PACK109={HERBARIUM_SCENES_2,BOTANICAL_LEAVES_4,BOTANICAL_STAMPS_4,renderHerbariumDeskStageSvg,renderBotanicalLeafCardSvg,renderBotanicalStampCardSvg,buildHerbariumPageSvg,playHerbariumPressCue,exportPack109Bundle};
+
+})();
+// ---- 110-gokkusagi-ucurtma-tepesi-ve-ruzgar-oyunu-v2 (rainbow-kite-hill-v2.js) ----
+(function(){'use strict';
+const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
+// Paket 110 — Gökkuşağı Uçurtma Tepesi & Rüzgâr Oyunu UI Seti v2
+// Art Bible: #3D322C organic ink contours, _paper grain filter, 2 16:9 hilltop breeze scenes,
+// 4 storybook kite designs, 4 tail ribbon charms, 3 wind breeze levels,
+// live soaring kite stage, WebAudio wind-chime flutter & TR/EN speech narration.
+
+const INK = '#3D322C';
+
+function paperFilterDef(id) {
+  return `<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`;
+}
+
+const KITE_SCENES_2 = [
+  {
+    id: 'sunny_kite_hill',
+    titleTr: 'Güneşli Uçurtma Tepesi',
+    titleEn: 'Sunny Rainbow Kite Hill',
+    subtitleTr: 'Uçurtmanı ve kuyruk süsünü seç, rüzgârla gökyüzünde dans etsin!',
+  },
+  {
+    id: 'golden_breeze_meadow',
+    titleTr: 'Altın Meltem Çayırı',
+    titleEn: 'Golden Breeze Meadow',
+    subtitleTr: 'Akşamüstü rüzgârında rengârenk kurdeleler bulutlara selam verir.',
+  },
+];
+
+const KITE_DESIGNS_4 = [
+  {
+    id: 'diamond_rainbow',
+    nameTr: 'Elmas Gökkuşağı',
+    nameEn: 'Rainbow Diamond',
+    c1: '#F18B7A',
+    c2: '#F6CA6E',
+    c3: '#87C6A8',
+    c4: '#7EB7DC',
+    noteTr: 'Elmas gökkuşağı uçurtması dört parlak rengiyle bulutlara yükseldi!',
+    noteEn: 'The rainbow diamond kite soared into the clouds with four cheerful colors!',
+  },
+  {
+    id: 'butterfly_wing',
+    nameTr: 'Kelebek Kanat',
+    nameEn: 'Butterfly Wing',
+    c1: '#F2A3B3',
+    c2: '#F7D77B',
+    c3: '#A9C8E8',
+    c4: '#D5B2E3',
+    noteTr: 'Kelebek kanatlı uçurtma ılık meltemde süzülerek kanat çırpıyor!',
+    noteEn: 'The butterfly wing kite glides gently on the warm hilltop breeze!',
+  },
+  {
+    id: 'koi_fish',
+    nameTr: 'Balık Kuyruk',
+    nameEn: 'Sky Fish Kite',
+    c1: '#72B7D9',
+    c2: '#F5B567',
+    c3: '#9AD2B6',
+    c4: '#F3947E',
+    noteTr: 'Gökyüzü balığı uçurtması rüzgâr dalgalarında yüzüyormuş gibi süzülüyor!',
+    noteEn: 'The sky fish kite swims happily through the soft wind currents!',
+  },
+  {
+    id: 'star_tail',
+    nameTr: 'Yıldız Kuyruklu',
+    nameEn: 'Star Tail Kite',
+    c1: '#F4CE65',
+    c2: '#92B9E6',
+    c3: '#F29C85',
+    c4: '#A6D1A0',
+    noteTr: 'Yıldız uçurtması güneş ışığını yakalayıp tepede neşeyle dönüyor!',
+    noteEn: 'The star tail kite catches the sunshine and twirls above the hill!',
+  },
+];
+
+const KITE_CHARMS_4 = [
+  { id: 'tassel_bow', nameTr: 'Renkli Püskül', nameEn: 'Ribbon Bow', color: '#E8846B' },
+  { id: 'daisy_ribbon', nameTr: 'Papatya Süsü', nameEn: 'Daisy Charm', color: '#F4D372' },
+  { id: 'cloud_puff', nameTr: 'Pamuk Bulut', nameEn: 'Cloud Puff', color: '#A4CDE3' },
+  { id: 'mini_bell', nameTr: 'Minik Çan', nameEn: 'Tiny Wind Bell', color: '#9AC798' },
+];
+
+const KITE_WINDS_3 = [
+  { id: 'gentle_breeze', nameTr: 'Hafif Esinti', nameEn: 'Gentle Breeze', level: 1, liftY: 228, tilt: -6 },
+  { id: 'cheerful_gust', nameTr: 'Neşeli Meltem', nameEn: 'Cheerful Gust', level: 2, liftY: 168, tilt: -14 },
+  { id: 'high_wind', nameTr: 'Yüksek Rüzgâr', nameEn: 'High Sky Wind', level: 3, liftY: 122, tilt: -22 },
+];
+
+function drawKiteBody(kiteId, cx, cy, scale = 1, rot = 0) {
+  const kt = KITE_DESIGNS_4.find((k) => k.id === kiteId) || KITE_DESIGNS_4[0];
+  let shape = '';
+  if (kiteId === 'butterfly_wing') {
+    shape = `
+      <path d="M0,-6 C-34,-54 -72,-32 -54,4 C-46,20 -18,18 0,6 Z" fill="${kt.c1}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M0,-6 C34,-54 72,-32 54,4 C46,20 18,18 0,6 Z" fill="${kt.c2}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M0,6 C-38,14 -52,48 -24,52 C-8,54 -2,32 0,18 Z" fill="${kt.c3}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M0,6 C38,14 52,48 24,52 C8,54 2,32 0,18 Z" fill="${kt.c4}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <ellipse cx="0" cy="4" rx="7" ry="26" fill="#FFF8E8" stroke="${INK}" stroke-width="3"/>
+    `;
+  } else if (kiteId === 'koi_fish') {
+    shape = `
+      <path d="M-56,0 C-36,-42 22,-42 56,-6 C38,0 38,8 56,16 C20,44 -36,40 -56,0 Z" fill="${kt.c1}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M-16,-30 C-4,-10 -4,10 -16,30" fill="none" stroke="${INK}" stroke-width="2.6"/>
+      <path d="M12,-28 C22,-8 22,12 12,28" fill="none" stroke="${INK}" stroke-width="2.6"/>
+      <circle cx="-30" cy="-6" r="8" fill="#FFFDF7" stroke="${INK}" stroke-width="2.6"/>
+      <circle cx="-31" cy="-6" r="3.5" fill="${INK}"/>
+      <path d="M46,-6 L70,-22 L62,4 L70,28 L46,14 Z" fill="${kt.c2}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    `;
+  } else if (kiteId === 'star_tail') {
+    shape = `
+      <polygon points="0,-60 17,-18 62,-16 26,12 38,56 0,30 -38,56 -26,12 -62,-16 -17,-18" fill="${kt.c1}" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
+      <circle cx="0" cy="0" r="18" fill="${kt.c2}" stroke="${INK}" stroke-width="2.8"/>
+      <circle cx="0" cy="0" r="8" fill="#FFFDF7" stroke="${INK}" stroke-width="2.2"/>
+    `;
+  } else {
+    // diamond_rainbow
+    shape = `
+      <polygon points="0,-62 48,-4 0,0" fill="${kt.c1}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <polygon points="0,-62 -48,-4 0,0" fill="${kt.c2}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <polygon points="0,66 48,-4 0,0" fill="${kt.c3}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <polygon points="0,66 -48,-4 0,0" fill="${kt.c4}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <line x1="0" y1="-62" x2="0" y2="66" stroke="${INK}" stroke-width="2.6"/>
+      <line x1="-48" y1="-4" x2="48" y2="-4" stroke="${INK}" stroke-width="2.6"/>
+    `;
+  }
+  return `<g transform="translate(${cx},${cy}) rotate(${rot}) scale(${scale})">${shape}</g>`;
+}
+
+function drawKiteCharm(charmId, cx, cy, scale = 1) {
+  const ch = KITE_CHARMS_4.find((c) => c.id === charmId) || KITE_CHARMS_4[0];
+  if (charmId === 'daisy_ribbon') {
+    return `<g transform="translate(${cx},${cy}) scale(${scale})">
+      <circle cx="0" cy="-14" r="9" fill="#FFFDF7" stroke="${INK}" stroke-width="2.4"/>
+      <circle cx="14" cy="0" r="9" fill="#FFFDF7" stroke="${INK}" stroke-width="2.4"/>
+      <circle cx="0" cy="14" r="9" fill="#FFFDF7" stroke="${INK}" stroke-width="2.4"/>
+      <circle cx="-14" cy="0" r="9" fill="#FFFDF7" stroke="${INK}" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="9" fill="${ch.color}" stroke="${INK}" stroke-width="2.4"/>
+    </g>`;
+  }
+  if (charmId === 'cloud_puff') {
+    return `<g transform="translate(${cx},${cy}) scale(${scale})">
+      <path d="M-20,10 C-28,10 -30,-4 -18,-6 C-16,-20 4,-22 12,-10 C26,-10 30,10 16,10 Z" fill="#FFFDF7" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
+      <circle cx="0" cy="2" r="5" fill="${ch.color}"/>
+    </g>`;
+  }
+  if (charmId === 'mini_bell') {
+    return `<g transform="translate(${cx},${cy}) scale(${scale})">
+      <path d="M-16,12 C-16,-14 16,-14 16,12 Z" fill="${ch.color}" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+      <circle cx="0" cy="15" r="5.5" fill="#F4CE65" stroke="${INK}" stroke-width="2.4"/>
+    </g>`;
+  }
+  // tassel_bow
+  return `<g transform="translate(${cx},${cy}) scale(${scale})">
+    <polygon points="0,0 -22,-13 -22,13" fill="${ch.color}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
+    <polygon points="0,0 22,-13 22,13" fill="${ch.color}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="6" fill="#FFF8E8" stroke="${INK}" stroke-width="2.4"/>
+  </g>`;
+}
+
+/**
+ * Live 16:9 Rainbow Kite Hill Stage SVG
+ * @param {{ kiteId?: string, charmId?: string, windId?: string, sunset?: boolean, flownCount?: number }} [opts]
+ */
+function renderKiteHillStageSvg(opts = {}) {
+  const kiteId = opts.kiteId || KITE_DESIGNS_4[0].id;
+  const charmId = opts.charmId || KITE_CHARMS_4[0].id;
+  const wind = KITE_WINDS_3.find((w) => w.id === opts.windId) || KITE_WINDS_3[1];
+  const sunset = Boolean(opts.sunset);
+  const flownCount = Number(opts.flownCount || 0);
+
+  const kiteX = 590 + wind.level * 26;
+  const kiteY = wind.liftY;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562" width="1000" height="562" role="img" aria-label="Gökkuşağı Uçurtma Tepesi">
+    <defs>
+      ${paperFilterDef('p110_paper')}
+      <linearGradient id="p110_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${sunset ? '#F5C49F' : '#C9E6F7'}"/>
+        <stop offset="65%" stop-color="${sunset ? '#FCE4C2' : '#EEF8FD'}"/>
+        <stop offset="100%" stop-color="${sunset ? '#FBEFD9' : '#FAF6EC'}"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p110_paper)">
+      <rect width="1000" height="562" fill="url(#p110_sky)"/>
+      <!-- Sun & Soft Clouds -->
+      <circle cx="${sunset ? 820 : 168}" cy="${sunset ? 132 : 108}" r="48" fill="${sunset ? '#F6B86C' : '#FAE084'}" stroke="${INK}" stroke-width="3.2"/>
+      <g opacity="0.92">
+        <path d="M130,185 C112,185 110,162 128,158 C134,136 168,134 178,152 C202,150 208,185 186,185 Z" fill="#FFFDF8" stroke="${INK}" stroke-width="2.6"/>
+        <path d="M740,126 C722,126 720,104 738,100 C744,78 780,76 792,94 C818,92 824,126 802,126 Z" fill="#FFFDF8" stroke="${INK}" stroke-width="2.6"/>
+      </g>
+      <!-- Gentle Wind Lines -->
+      <g stroke="${sunset ? '#D98E5C' : '#7EB5D6'}" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.65">
+        <path d="M210,134 Q290,118 360,134 T460,126"/>
+        <path d="M140,224 Q220,210 296,226"/>
+        ${wind.level >= 2 ? '<path d="M720,214 Q796,198 876,214"/>' : ''}
+        ${wind.level >= 3 ? '<path d="M350,82 Q445,64 530,84"/>' : ''}
+      </g>
+      <!-- Rolling Green Hills -->
+      <path d="M0,418 Q260,336 530,398 T1000,378 L1000,562 L0,562 Z" fill="${sunset ? '#B7C78E' : '#B7D9A4'}" stroke="${INK}" stroke-width="3.4"/>
+      <path d="M0,468 Q340,392 670,456 T1000,432 L1000,562 L0,562 Z" fill="${sunset ? '#99B277' : '#96C586'}" stroke="${INK}" stroke-width="3.4"/>
+      <!-- Wooden Kite Spool on Hilltop -->
+      <g transform="translate(226,456)">
+        <rect x="-36" y="-20" width="72" height="40" rx="12" fill="#D9A874" stroke="${INK}" stroke-width="3.2"/>
+        <line x1="-18" y1="-20" x2="-18" y2="20" stroke="${INK}" stroke-width="2.6"/>
+        <line x1="18" y1="-20" x2="18" y2="20" stroke="${INK}" stroke-width="2.6"/>
+        <line x1="-18" y1="-6" x2="18" y2="-6" stroke="#FFFDF7" stroke-width="3.2"/>
+        <line x1="-18" y1="6" x2="18" y2="6" stroke="#FFFDF7" stroke-width="3.2"/>
+      </g>
+      <!-- Kite String -->
+      <path d="M236,438 Q390,340 ${kiteX},${kiteY + 12}" fill="none" stroke="${INK}" stroke-width="2.8" stroke-dasharray="6 5"/>
+      <!-- Flowing Ribbon Tail & Charms -->
+      <path d="M${kiteX},${kiteY + 54} Q${kiteX - 38},${kiteY + 114} ${kiteX + 18},${kiteY + 168} T${kiteX - 18},${kiteY + 244}" fill="none" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>
+      ${drawKiteCharm(charmId, kiteX - 14, kiteY + 106, 0.78)}
+      ${drawKiteCharm(charmId, kiteX + 12, kiteY + 166, 0.74)}
+      ${drawKiteCharm(charmId, kiteX - 10, kiteY + 224, 0.7)}
+      <!-- Main Soaring Kite -->
+      ${drawKiteBody(kiteId, kiteX, kiteY, 1.08, wind.tilt)}
+      <!-- Wildflowers on Meadow -->
+      <circle cx="118" cy="496" r="7" fill="#FFFDF7" stroke="${INK}" stroke-width="2"/>
+      <circle cx="118" cy="496" r="3" fill="#F4CE65"/>
+      <circle cx="852" cy="482" r="7" fill="#FFFDF7" stroke="${INK}" stroke-width="2"/>
+      <circle cx="852" cy="482" r="3" fill="#F18B7A"/>
+      <!-- Bottom Ribbon Plaque -->
+      <rect x="330" y="498" width="340" height="44" rx="14" fill="#FFFDF7" stroke="${INK}" stroke-width="3"/>
+      <text x="500" y="526" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="18" font-weight="800" fill="${INK}">${wind.nameTr.toUpperCase()} · ${flownCount} UÇUŞ</text>
+    </g>
+  </svg>`;
+}
+
+/**
+ * @param {string} kiteId
+ */
+function renderKiteCardSvg(kiteId) {
+  const kt = KITE_DESIGNS_4.find((k) => k.id === kiteId) || KITE_DESIGNS_4[0];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${kt.nameTr}">
+    <defs>${paperFilterDef(`p110_kt_${kt.id}_paper`)}</defs>
+    <g filter="url(#p110_kt_${kt.id}_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFFDF7" stroke="${INK}" stroke-width="4"/>
+      <circle cx="120" cy="120" r="78" fill="${kt.c1}" opacity="0.18"/>
+      ${drawKiteBody(kt.id, 120, 120, 1.15, -10)}
+    </g>
+  </svg>`;
+}
+
+/**
+ * @param {string} charmId
+ */
+function renderKiteCharmCardSvg(charmId) {
+  const ch = KITE_CHARMS_4.find((c) => c.id === charmId) || KITE_CHARMS_4[0];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${ch.nameTr}">
+    <defs>${paperFilterDef(`p110_ch_${ch.id}_paper`)}</defs>
+    <g filter="url(#p110_ch_${ch.id}_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFFDF7" stroke="${INK}" stroke-width="4"/>
+      <circle cx="120" cy="120" r="72" fill="${ch.color}" opacity="0.2"/>
+      ${drawKiteCharm(ch.id, 120, 120, 2.2)}
+    </g>
+  </svg>`;
+}
+
+/**
+ * Soft breeze chime audio cue
+ * @param {number} [windLevel]
+ * @param {boolean} [soundOn]
+ */
+function playKiteBreezeCue(windLevel = 2, soundOn = true) {
+  if (!soundOn || typeof window === 'undefined') return;
+  try {
+    const AudioCtx = __bdsSes();
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const base = windLevel === 3 ? 587.33 : windLevel === 2 ? 523.25 : 440;
+    [base, base * 1.25, base * 1.5].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      const t0 = ctx.currentTime + i * 0.08;
+      gain.gain.setValueAtTime(0.001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.09, t0 + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.36);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.38);
+    });
+  } catch {
+    // Ignore audio errors
+  }
+}
+
+/**
+ * TR/EN kite narration
+ * @param {string} kiteId
+ * @param {'tr' | 'en'} [lang]
+ * @param {boolean} [soundOn]
+ */
+/* speakKiteLine: dönüştürmede çıkarıldı (tools/kod-paket-cevir.mjs CIKAR) */
+
+function exportPack110Bundle() {
+  return {
+    packId: 110,
+    slug: '110-gokkusagi-ucurtma-tepesi-ve-ruzgar-oyunu-v2',
+    titleTr: 'Gökkuşağı Uçurtma Tepesi & Rüzgâr Oyunu UI Seti v2',
+    assets: [
+      { filename: 'scene_01_sunny_kite_hill.svg', svg: renderKiteHillStageSvg({ kiteId: 'diamond_rainbow', charmId: 'tassel_bow', windId: 'cheerful_gust', sunset: false, flownCount: 3 }) },
+      { filename: 'scene_02_golden_breeze_meadow.svg', svg: renderKiteHillStageSvg({ kiteId: 'butterfly_wing', charmId: 'daisy_ribbon', windId: 'high_wind', sunset: true, flownCount: 6 }) },
+      ...KITE_DESIGNS_4.map((k, i) => ({ filename: `kite_0${i + 1}_${k.id}.svg`, svg: renderKiteCardSvg(k.id) })),
+      ...KITE_CHARMS_4.map((c, i) => ({ filename: `charm_0${i + 1}_${c.id}.svg`, svg: renderKiteCharmCardSvg(c.id) })),
+    ],
+  };
+}
+
+if(typeof window!=='undefined')window.BDS_PACK110={KITE_SCENES_2,KITE_DESIGNS_4,KITE_CHARMS_4,KITE_WINDS_3,renderKiteHillStageSvg,renderKiteCardSvg,renderKiteCharmCardSvg,playKiteBreezeCue,exportPack110Bundle};
+
+})();
+// ---- 111-kagit-tekne-deresi-ve-akinti-yolculugu-v2 (paper-boat-brook-v2.js) ----
+(function(){'use strict';
+const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
+// Paket 111 — Kâğıt Tekne Deresi & Akıntı Yolculuğu UI Seti v2
+// Art Bible: #3D322C organic ink contours, _paper grain filter, 2 16:9 woodland brook scenes,
+// 4 origami paper boats, 4 brook nature waypoints, live sailing stream stage,
+// WebAudio water-ripple chimes & TR/EN bilingual storytelling.
+
+const INK = '#3D322C';
+
+function paperFilterDef(id) {
+  return `<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`;
+}
+
+const BROOK_SCENES_2 = [
+  {
+    id: 'sunny_lily_brook',
+    titleTr: 'Güneşli Nilüfer Deresi',
+    titleEn: 'Sunny Lily Brook',
+    subtitleTr: 'Kâğıt tekneni katlayıp seç, dere durağını belirle ve akıntıyla yola çıkar!',
+  },
+  {
+    id: 'golden_evening_stream',
+    titleTr: 'Altın Akşam Deresi',
+    titleEn: 'Golden Evening Stream',
+    subtitleTr: 'Yumuşak akşam ışığında kâğıt tekneler sakin su halkaları çizerek ilerler.',
+  },
+];
+
+const PAPER_BOATS_4 = [
+  {
+    id: 'classic_origami',
+    nameTr: 'Klasik Kâğıt Tekne',
+    nameEn: 'Classic Paper Boat',
+    hull: '#FFFDF7',
+    sail: '#9AD0EC',
+    accent: '#F18B7A',
+    noteTr: 'Klasik origami kâğıt tekne berrak derenin akıntısında pırıl pırıl süzülüyor!',
+    noteEn: 'The classic origami paper boat glides smoothly down the clear brook!',
+  },
+  {
+    id: 'lily_raft',
+    nameTr: 'Nilüfer Yaprağı Salı',
+    nameEn: 'Lily Pad Raft',
+    hull: '#8FC48A',
+    sail: '#F5C4D1',
+    accent: '#F4CE65',
+    noteTr: 'Nilüfer yaprağı salı pembe çiçeğiyle derenin sakin kıvrımlarını geziyor!',
+    noteEn: 'The lily pad raft drifts past the gentle bends with its pink blossom!',
+  },
+  {
+    id: 'twin_sail',
+    nameTr: 'Çift Yelkenli Tekne',
+    nameEn: 'Twin Sail Boat',
+    hull: '#F6DCA8',
+    sail: '#7EB9DA',
+    accent: '#E98D6C',
+    noteTr: 'Çift yelkenli kâğıt tekne esintiyi yakalayıp köprü altından hızla geçti!',
+    noteEn: 'The twin-sail paper boat caught the breeze and glided under the bridge!',
+  },
+  {
+    id: 'golden_ship',
+    nameTr: 'Altın Yaldızlı Gemi',
+    nameEn: 'Golden Paper Ship',
+    hull: '#F4D47A',
+    sail: '#FFFDF7',
+    accent: '#9EC5E6',
+    noteTr: 'Altın yaldızlı kâğıt gemi derede masal kâşifi gibi yolculuk yapıyor!',
+    noteEn: 'The golden paper ship sails like a storybook explorer along the stream!',
+  },
+];
+
+const BROOK_STOPS_4 = [
+  { id: 'lily_pad', nameTr: 'Nilüfer Yaprağı', nameEn: 'Lily Pad Cove', bx: 240, by: 360, color: '#8CC48A' },
+  { id: 'wood_bridge', nameTr: 'Ahşap Köprücük', nameEn: 'Wooden Footbridge', bx: 458, by: 312, color: '#C79663' },
+  { id: 'pebble_cascade', nameTr: 'Çakıl Şelalesi', nameEn: 'Pebble Cascade', bx: 660, by: 356, color: '#7FB7D9' },
+  { id: 'frog_reeds', nameTr: 'Kurbağa Sazlığı', nameEn: 'Frog Reed Bank', bx: 816, by: 318, color: '#9AC67A' },
+];
+
+function drawPaperBoat(boatId, cx, cy, scale = 1) {
+  const bt = PAPER_BOATS_4.find((b) => b.id === boatId) || PAPER_BOATS_4[0];
+  let shape = '';
+  if (boatId === 'lily_raft') {
+    shape = `
+      <ellipse cx="0" cy="18" rx="54" ry="18" fill="${bt.hull}" stroke="${INK}" stroke-width="3.2"/>
+      <path d="M0,18 L-28,6" stroke="${INK}" stroke-width="2.4"/>
+      <path d="M-16,10 C-24,-14 -4,-22 0,-4 C4,-22 24,-14 16,10 Z" fill="${bt.sail}" stroke="${INK}" stroke-width="2.8"/>
+      <circle cx="0" cy="4" r="7" fill="${bt.accent}" stroke="${INK}" stroke-width="2.2"/>
+    `;
+  } else if (boatId === 'twin_sail') {
+    shape = `
+      <polygon points="-58,8 58,8 36,34 -36,34" fill="${bt.hull}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <polygon points="-6,8 -6,-46 -42,4" fill="${bt.sail}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+      <polygon points="8,8 8,-52 44,4" fill="${bt.accent}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+      <line x1="1" y1="-56" x2="1" y2="8" stroke="${INK}" stroke-width="3"/>
+    `;
+  } else if (boatId === 'golden_ship') {
+    shape = `
+      <polygon points="-62,6 62,6 40,36 -40,36" fill="${bt.hull}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <polygon points="-32,6 0,-48 32,6" fill="${bt.sail}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <polygon points="0,-48 24,-38 0,-28" fill="${bt.accent}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
+      <circle cx="0" cy="21" r="6" fill="#FFFDF7" stroke="${INK}" stroke-width="2.2"/>
+    `;
+  } else {
+    // classic_origami
+    shape = `
+      <polygon points="-60,8 60,8 36,34 -36,34" fill="${bt.hull}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <polygon points="-28,8 0,-44 28,8" fill="${bt.sail}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <line x1="0" y1="-44" x2="0" y2="34" stroke="${INK}" stroke-width="2.4"/>
+      <polygon points="0,-44 20,-35 0,-26" fill="${bt.accent}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>
+    `;
+  }
+  return `<g transform="translate(${cx},${cy}) scale(${scale})">${shape}</g>`;
+}
+
+function drawBrookStopIcon(stopId, cx, cy, scale = 1) {
+  const st = BROOK_STOPS_4.find((s) => s.id === stopId) || BROOK_STOPS_4[0];
+  if (stopId === 'wood_bridge') {
+    return `<g transform="translate(${cx},${cy}) scale(${scale})">
+      <path d="M-42,16 Q0,-22 42,16" fill="none" stroke="${st.color}" stroke-width="14" stroke-linecap="round"/>
+      <path d="M-42,16 Q0,-22 42,16" fill="none" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M-36,2 Q0,-30 36,2" fill="none" stroke="${INK}" stroke-width="2.8"/>
+      <line x1="-22" y1="-6" x2="-22" y2="10" stroke="${INK}" stroke-width="2.6"/>
+      <line x1="0" y1="-14" x2="0" y2="2" stroke="${INK}" stroke-width="2.6"/>
+      <line x1="22" y1="-6" x2="22" y2="10" stroke="${INK}" stroke-width="2.6"/>
+    </g>`;
+  }
+  if (stopId === 'pebble_cascade') {
+    return `<g transform="translate(${cx},${cy}) scale(${scale})">
+      <ellipse cx="-16" cy="14" rx="22" ry="13" fill="#B9B2A8" stroke="${INK}" stroke-width="2.8"/>
+      <ellipse cx="18" cy="16" rx="20" ry="12" fill="#CFC8BE" stroke="${INK}" stroke-width="2.8"/>
+      <path d="M-8,-18 Q0,4 -4,24 M6,-20 Q12,4 8,24" fill="none" stroke="${st.color}" stroke-width="5" stroke-linecap="round"/>
+    </g>`;
+  }
+  if (stopId === 'frog_reeds') {
+    return `<g transform="translate(${cx},${cy}) scale(${scale})">
+      <line x1="-18" y1="24" x2="-24" y2="-22" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+      <line x1="0" y1="24" x2="4" y2="-26" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="-24" cy="-14" rx="5.5" ry="12" fill="#9E6E47" stroke="${INK}" stroke-width="2.4"/>
+      <ellipse cx="4" cy="-18" rx="5.5" ry="12" fill="#9E6E47" stroke="${INK}" stroke-width="2.4"/>
+      <ellipse cx="18" cy="14" rx="16" ry="11" fill="${st.color}" stroke="${INK}" stroke-width="2.8"/>
+      <circle cx="13" cy="6" r="4.5" fill="#FFFDF7" stroke="${INK}" stroke-width="2"/>
+      <circle cx="23" cy="6" r="4.5" fill="#FFFDF7" stroke="${INK}" stroke-width="2"/>
+    </g>`;
+  }
+  // lily_pad
+  return `<g transform="translate(${cx},${cy}) scale(${scale})">
+    <path d="M0,0 L34,-12 A36,22 0 1,1 26,-18 Z" fill="${st.color}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="-6" cy="-4" r="10" fill="#F5B8C8" stroke="${INK}" stroke-width="2.4"/>
+    <circle cx="-6" cy="-4" r="4" fill="#F4CE65"/>
+  </g>`;
+}
+
+/**
+ * Live 16:9 Paper Boat Brook Stage SVG
+ * @param {{ boatId?: string, stopId?: string, evening?: boolean, launchedCount?: number }} [opts]
+ */
+function renderPaperBoatStageSvg(opts = {}) {
+  const boatId = opts.boatId || PAPER_BOATS_4[0].id;
+  const stop = BROOK_STOPS_4.find((s) => s.id === opts.stopId) || BROOK_STOPS_4[0];
+  const evening = Boolean(opts.evening);
+  const launchedCount = Number(opts.launchedCount || 0);
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562" width="1000" height="562" role="img" aria-label="Kâğıt Tekne Deresi">
+    <defs>
+      ${paperFilterDef('p111_paper')}
+      <linearGradient id="p111_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${evening ? '#F2C39B' : '#D2EBF7'}"/>
+        <stop offset="100%" stop-color="${evening ? '#FAE8CD' : '#F6FBF4'}"/>
+      </linearGradient>
+      <linearGradient id="p111_water" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="${evening ? '#7BAEC7' : '#85CBE8'}"/>
+        <stop offset="100%" stop-color="${evening ? '#93C2D6' : '#A9DFF2'}"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p111_paper)">
+      <rect width="1000" height="562" fill="url(#p111_sky)"/>
+      <!-- Woodland Meadow Banks -->
+      <path d="M0,210 Q280,168 540,206 T1000,190 L1000,562 L0,562 Z" fill="${evening ? '#B9C78E' : '#BCE0A6'}" stroke="${INK}" stroke-width="3.4"/>
+      <!-- Winding Brook Ribbon -->
+      <path d="M0,334 Q220,276 460,310 T1000,292 L1000,446 Q740,468 480,432 T0,454 Z" fill="url(#p111_water)" stroke="${INK}" stroke-width="3.6"/>
+      <!-- Soft Water Ripples -->
+      <g stroke="#FFFDF7" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.72">
+        <path d="M90,378 Q135,368 180,378"/>
+        <path d="M350,398 Q405,388 460,398"/>
+        <path d="M620,382 Q675,372 730,382"/>
+        <path d="M840,402 Q890,392 940,402"/>
+      </g>
+      <!-- Brook Waypoint Icons -->
+      ${BROOK_STOPS_4.map((s) => {
+        const active = s.id === stop.id;
+        return `<g opacity="${active ? '1' : '0.68'}">
+          ${active ? `<ellipse cx="${s.bx}" cy="${s.by + 28}" rx="64" ry="20" fill="#FFFDF7" opacity="0.45" stroke="${INK}" stroke-width="2" stroke-dasharray="6 5"/>` : ''}
+          ${drawBrookStopIcon(s.id, s.bx, s.by - 48, 0.72)}
+        </g>`;
+      }).join('')}
+      <!-- Sailing Paper Boat at Selected Waypoint -->
+      <ellipse cx="${stop.bx}" cy="${stop.by + 36}" rx="68" ry="15" fill="none" stroke="#FFFDF7" stroke-width="3.2" opacity="0.85"/>
+      ${drawPaperBoat(boatId, stop.bx, stop.by, 1.02)}
+      <!-- Bottom Plaque -->
+      <rect x="312" y="498" width="376" height="44" rx="14" fill="#FFFDF7" stroke="${INK}" stroke-width="3"/>
+      <text x="500" y="526" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="18" font-weight="800" fill="${INK}">${stop.nameTr.toUpperCase()} · ${launchedCount} YOLCULUK</text>
+    </g>
+  </svg>`;
+}
+
+/**
+ * @param {string} boatId
+ */
+function renderPaperBoatCardSvg(boatId) {
+  const bt = PAPER_BOATS_4.find((b) => b.id === boatId) || PAPER_BOATS_4[0];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${bt.nameTr}">
+    <defs>${paperFilterDef(`p111_bt_${bt.id}_paper`)}</defs>
+    <g filter="url(#p111_bt_${bt.id}_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFFDF7" stroke="${INK}" stroke-width="4"/>
+      <circle cx="120" cy="120" r="76" fill="${bt.sail}" opacity="0.22"/>
+      ${drawPaperBoat(bt.id, 120, 126, 1.24)}
+    </g>
+  </svg>`;
+}
+
+/**
+ * @param {string} stopId
+ */
+function renderBrookStopCardSvg(stopId) {
+  const st = BROOK_STOPS_4.find((s) => s.id === stopId) || BROOK_STOPS_4[0];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${st.nameTr}">
+    <defs>${paperFilterDef(`p111_st_${st.id}_paper`)}</defs>
+    <g filter="url(#p111_st_${st.id}_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFFDF7" stroke="${INK}" stroke-width="4"/>
+      <circle cx="120" cy="120" r="74" fill="${st.color}" opacity="0.2"/>
+      ${drawBrookStopIcon(st.id, 120, 124, 1.55)}
+    </g>
+  </svg>`;
+}
+
+/**
+ * Gentle water-ripple marimba cue
+ * @param {boolean} [soundOn]
+ */
+function playPaperBoatCue(soundOn = true) {
+  if (!soundOn || typeof window === 'undefined') return;
+  try {
+    const AudioCtx = __bdsSes();
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    [392.0, 523.25, 659.25, 783.99].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      const t0 = ctx.currentTime + i * 0.075;
+      gain.gain.setValueAtTime(0.001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.085, t0 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.34);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.36);
+    });
+  } catch {
+    // Ignore audio errors
+  }
+}
+
+/**
+ * TR/EN brook narration
+ * @param {string} boatId
+ * @param {'tr' | 'en'} [lang]
+ * @param {boolean} [soundOn]
+ */
+/* speakPaperBoatLine: dönüştürmede çıkarıldı (tools/kod-paket-cevir.mjs CIKAR) */
+
+function exportPack111Bundle() {
+  return {
+    packId: 111,
+    slug: '111-kagit-tekne-deresi-ve-akinti-yolculugu-v2',
+    titleTr: 'Kâğıt Tekne Deresi & Akıntı Yolculuğu UI Seti v2',
+    assets: [
+      { filename: 'scene_01_sunny_lily_brook.svg', svg: renderPaperBoatStageSvg({ boatId: 'classic_origami', stopId: 'wood_bridge', evening: false, launchedCount: 4 }) },
+      { filename: 'scene_02_golden_evening_stream.svg', svg: renderPaperBoatStageSvg({ boatId: 'golden_ship', stopId: 'frog_reeds', evening: true, launchedCount: 7 }) },
+      ...PAPER_BOATS_4.map((b, i) => ({ filename: `boat_0${i + 1}_${b.id}.svg`, svg: renderPaperBoatCardSvg(b.id) })),
+      ...BROOK_STOPS_4.map((s, i) => ({ filename: `stop_0${i + 1}_${s.id}.svg`, svg: renderBrookStopCardSvg(s.id) })),
+    ],
+  };
+}
+
+if(typeof window!=='undefined')window.BDS_PACK111={BROOK_SCENES_2,PAPER_BOATS_4,BROOK_STOPS_4,renderPaperBoatStageSvg,renderPaperBoatCardSvg,renderBrookStopCardSvg,playPaperBoatCue,exportPack111Bundle};
+
+})();
+// ---- 112-yildizli-kamp-cadiri-ve-gece-hatirasi-v2 (starry-camp-tent-v2.js) ----
+(function(){'use strict';
+const __bdsSes=()=>{const S=typeof window!=='undefined'&&window.BDS_SES;if(!S||!S.on())return null;const c=S.ctx();return c?function(){return c}:null};
+// Paket 112 — Yıldızlı Kamp Çadırı & Gece Hatırası UI Seti v2
+// Art Bible: #3D322C organic ink contours, _paper grain filter, 2 16:9 twilight camp scenes,
+// 4 camp gear lanterns/charms, 4 night constellations, live starry meadow stage,
+// WebAudio lullaby kalimba cue, TR/EN speech & downloadable 1200x800 Yıldızlı Kamp Hatıra Kartı (.svg).
+
+const INK = '#3D322C';
+
+function paperFilterDef(id) {
+  return `<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>`;
+}
+
+function escapeXml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+const CAMP_SCENES_2 = [
+  {
+    id: 'twilight_firefly_camp',
+    titleTr: 'Alacakaranlık Ateşböceği Kampı',
+    titleEn: 'Twilight Firefly Camp',
+    subtitleTr: 'Çadırını fenerle süsle, takımyıldızını seç ve 1200×800 Yıldızlı Kamp Hatıra Kartını indir!',
+  },
+  {
+    id: 'starlit_meadow_night',
+    titleTr: 'Yıldızlı Çayır Gecesi',
+    titleEn: 'Starlit Meadow Night',
+    subtitleTr: '60+ canlı odalık masal yolculuğunu yıldızların altında sıcacık bir hatıra kartıyla kutla.',
+  },
+];
+
+const CAMP_GEAR_4 = [
+  {
+    id: 'firefly_lantern',
+    nameTr: 'Ateşböceği Feneri',
+    nameEn: 'Firefly Lantern',
+    color: '#F7D269',
+    noteTr: 'Ateşböceği feneri kamp çadırının önünde bal rengi sıcak bir ışık yaktı!',
+    noteEn: 'The firefly lantern lit a warm honey glow beside the camp tent!',
+  },
+  {
+    id: 'crescent_banner',
+    nameTr: 'Ay Dede Bayrağı',
+    nameEn: 'Crescent Banner',
+    color: '#A7C7E7',
+    noteTr: 'Ay Dede bayrağı gece esintisinde çadır tepesinde neşeyle dalgalanıyor!',
+    noteEn: 'The crescent moon banner flutters softly atop the cozy tent!',
+  },
+  {
+    id: 'warm_cocoa',
+    nameTr: 'Sıcak Kakao Fincanı',
+    nameEn: 'Warm Cocoa Mug',
+    color: '#E59C7A',
+    noteTr: 'Sıcak kakao fincanından yükselen mis gibi koku kamp akşamını ısıttı!',
+    noteEn: 'Warm cocoa steam makes the starlit meadow feel extra cozy!',
+  },
+  {
+    id: 'mini_telescope',
+    nameTr: 'Minik Teleskop',
+    nameEn: 'Star Telescope',
+    color: '#9BC8A4',
+    noteTr: 'Minik teleskopla parlayan takımyıldızlarını yakından inceleyebilirsin!',
+    noteEn: 'Peek through the mini telescope to spot sparkling constellations!',
+  },
+];
+
+const CAMP_CONSTELLATIONS_4 = [
+  {
+    id: 'little_bear',
+    nameTr: 'Küçük Ayı',
+    nameEn: 'Little Bear',
+    color: '#FBE082',
+    points: [
+      [-46, 8],
+      [-20, 4],
+      [2, 12],
+      [22, 22],
+      [44, 14],
+      [38, -10],
+      [14, -4],
+    ],
+  },
+  {
+    id: 'kite_star',
+    nameTr: 'Uçurtma Yıldızı',
+    nameEn: 'Sky Kite Star',
+    color: '#B5E2FA',
+    points: [
+      [0, -34],
+      [28, -4],
+      [0, 24],
+      [-28, -4],
+      [0, -34],
+    ],
+  },
+  {
+    id: 'shooting_star',
+    nameTr: 'Kayan Yıldız',
+    nameEn: 'Wishing Star',
+    color: '#FBD2A5',
+    points: [
+      [-44, 22],
+      [-14, 10],
+      [14, -4],
+      [42, -22],
+    ],
+  },
+  {
+    id: 'daisy_cluster',
+    nameTr: 'Papatya Yıldızları',
+    nameEn: 'Daisy Cluster',
+    color: '#D5F0B8',
+    points: [
+      [0, -28],
+      [26, -8],
+      [16, 22],
+      [-16, 22],
+      [-26, -8],
+      [0, -28],
+    ],
+  },
+];
+
+function drawCampGear(gearId, cx, cy, scale = 1) {
+  const g = CAMP_GEAR_4.find((x) => x.id === gearId) || CAMP_GEAR_4[0];
+  if (gearId === 'crescent_banner') {
+    return `<g transform="translate(${cx},${cy}) scale(${scale})">
+      <line x1="-26" y1="34" x2="-26" y2="-34" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>
+      <polygon points="-26,-30 34,-12 -26,8" fill="${g.color}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M-4,-19 A10,10 0 1,0 6,-4 A7,7 0 1,1 -4,-19 Z" fill="#FBE082" stroke="${INK}" stroke-width="1.8"/>
+    </g>`;
+  }
+  if (gearId === 'warm_cocoa') {
+    return `<g transform="translate(${cx},${cy}) scale(${scale})">
+      <rect x="-24" y="-8" width="44" height="36" rx="10" fill="${g.color}" stroke="${INK}" stroke-width="3.2"/>
+      <path d="M20,0 C34,0 34,22 20,22" fill="none" stroke="${INK}" stroke-width="3.2"/>
+      <path d="M-10,-16 Q-14,-28 -6,-34 M6,-16 Q2,-28 10,-34" fill="none" stroke="#FFFDF7" stroke-width="3" stroke-linecap="round"/>
+    </g>`;
+  }
+  if (gearId === 'mini_telescope') {
+    return `<g transform="translate(${cx},${cy}) scale(${scale})">
+      <line x1="0" y1="4" x2="-22" y2="34" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="0" y1="4" x2="22" y2="34" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>
+      <g transform="rotate(-24)">
+        <rect x="-32" y="-12" width="64" height="20" rx="8" fill="${g.color}" stroke="${INK}" stroke-width="3"/>
+        <rect x="24" y="-15" width="12" height="26" rx="4" fill="#F7D269" stroke="${INK}" stroke-width="2.6"/>
+      </g>
+    </g>`;
+  }
+  // firefly_lantern
+  return `<g transform="translate(${cx},${cy}) scale(${scale})">
+    <path d="M-12,-28 Q0,-42 12,-28" fill="none" stroke="${INK}" stroke-width="3"/>
+    <rect x="-20" y="-26" width="40" height="10" rx="4" fill="#8C6245" stroke="${INK}" stroke-width="2.8"/>
+    <rect x="-18" y="-16" width="36" height="40" rx="10" fill="${g.color}" stroke="${INK}" stroke-width="3"/>
+    <circle cx="0" cy="4" r="10" fill="#FFFDF4" opacity="0.88"/>
+    <rect x="-22" y="24" width="44" height="10" rx="4" fill="#8C6245" stroke="${INK}" stroke-width="2.8"/>
+  </g>`;
+}
+
+function drawConstellation(constId, cx, cy, scale = 1) {
+  const c = CAMP_CONSTELLATIONS_4.find((x) => x.id === constId) || CAMP_CONSTELLATIONS_4[0];
+  const poly = c.points.map(([x, y]) => `${x},${y}`).join(' ');
+  const dots = c.points
+    .map(
+      ([x, y]) =>
+        `<circle cx="${x}" cy="${y}" r="6" fill="${c.color}" stroke="${INK}" stroke-width="2"/>`,
+    )
+    .join('');
+  return `<g transform="translate(${cx},${cy}) scale(${scale})">
+    <polyline points="${poly}" fill="none" stroke="${c.color}" stroke-width="2.8" stroke-dasharray="6 5"/>
+    ${dots}
+  </g>`;
+}
+
+/**
+ * Live 16:9 Starry Camp Tent Stage SVG
+ * @param {{ gearId?: string, constellationId?: string, deepNight?: boolean, campsBuilt?: number, cardsDownloaded?: number }} [opts]
+ */
+function renderStarryCampStageSvg(opts = {}) {
+  const gearId = opts.gearId || CAMP_GEAR_4[0].id;
+  const constId = opts.constellationId || CAMP_CONSTELLATIONS_4[0].id;
+  const deepNight = Boolean(opts.deepNight);
+  const campsBuilt = Number(opts.campsBuilt || 0);
+  const cardsDownloaded = Number(opts.cardsDownloaded || 0);
+  const cons = CAMP_CONSTELLATIONS_4.find((c) => c.id === constId) || CAMP_CONSTELLATIONS_4[0];
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562" width="1000" height="562" role="img" aria-label="Yıldızlı Kamp Çadırı">
+    <defs>
+      ${paperFilterDef('p112_paper')}
+      <linearGradient id="p112_night" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${deepNight ? '#24314A' : '#324869'}"/>
+        <stop offset="65%" stop-color="${deepNight ? '#35496B' : '#536D91'}"/>
+        <stop offset="100%" stop-color="${deepNight ? '#495E7E' : '#7A8CA8'}"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p112_paper)">
+      <rect width="1000" height="562" fill="url(#p112_night)"/>
+      <!-- Crescent Moon & Soft Stars -->
+      <path d="M148,96 A38,38 0 1,0 184,146 A28,28 0 1,1 148,96 Z" fill="#FBE082" stroke="${INK}" stroke-width="2.8"/>
+      <circle cx="290" cy="84" r="4" fill="#FFFDF4"/>
+      <circle cx="430" cy="64" r="3.5" fill="#FBE082"/>
+      <circle cx="840" cy="96" r="4.5" fill="#FFFDF4"/>
+      <circle cx="904" cy="154" r="3.5" fill="#FBE082"/>
+      <!-- Featured Constellation -->
+      ${drawConstellation(constId, 680, 128, 1.38)}
+      <!-- Pine Silhouette & Meadow Hill -->
+      <polygon points="108,390 156,266 204,390" fill="#4C6D59" stroke="${INK}" stroke-width="3"/>
+      <polygon points="810,396 864,258 918,396" fill="#4C6D59" stroke="${INK}" stroke-width="3"/>
+      <path d="M0,404 Q320,352 640,394 T1000,374 L1000,562 L0,562 Z" fill="#638564" stroke="${INK}" stroke-width="3.6"/>
+      <!-- Cozy Storybook A-Frame Tent -->
+      <g transform="translate(470,352)">
+        <polygon points="-168,84 0,-138 168,84" fill="#F4D8A8" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+        <polygon points="0,-138 168,84 90,84" fill="#E6BE82" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
+        <!-- Warm Glowing Tent Entrance -->
+        <polygon points="-64,84 0,-36 64,84" fill="#FBE295" stroke="${INK}" stroke-width="3.6" stroke-linejoin="round"/>
+        <circle cx="0" cy="24" r="24" fill="#FFFDF2" opacity="0.65"/>
+        <!-- Decorative Pennant String -->
+        <path d="M-136,42 Q0,10 136,42" fill="none" stroke="${INK}" stroke-width="2.4"/>
+        <polygon points="-80,26 -64,23 -72,40" fill="#F18B7A" stroke="${INK}" stroke-width="2"/>
+        <polygon points="0,18 16,18 8,35" fill="#8BC4DE" stroke="${INK}" stroke-width="2"/>
+        <polygon points="68,24 84,28 74,42" fill="#9AC798" stroke="${INK}" stroke-width="2"/>
+      </g>
+      <!-- Selected Camp Gear Accent -->
+      ${drawCampGear(gearId, 720, 412, 1.15)}
+      <!-- Fireflies -->
+      <circle cx="256" cy="340" r="6" fill="#FBE082" opacity="0.9"/>
+      <circle cx="670" cy="332" r="5.5" fill="#FBE082" opacity="0.9"/>
+      <circle cx="770" cy="358" r="5" fill="#FFFDF2" opacity="0.85"/>
+      <!-- Bottom Plaque -->
+      <rect x="278" y="498" width="444" height="44" rx="14" fill="#FFFDF7" stroke="${INK}" stroke-width="3"/>
+      <text x="500" y="526" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="18" font-weight="800" fill="${INK}">${cons.nameTr.toUpperCase()} · ${campsBuilt} KAMP · ${cardsDownloaded} HATIRA KARTI</text>
+    </g>
+  </svg>`;
+}
+
+/**
+ * @param {string} gearId
+ */
+function renderCampGearCardSvg(gearId) {
+  const g = CAMP_GEAR_4.find((x) => x.id === gearId) || CAMP_GEAR_4[0];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${g.nameTr}">
+    <defs>${paperFilterDef(`p112_gr_${g.id}_paper`)}</defs>
+    <g filter="url(#p112_gr_${g.id}_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFFDF7" stroke="${INK}" stroke-width="4"/>
+      <circle cx="120" cy="120" r="76" fill="${g.color}" opacity="0.24"/>
+      ${drawCampGear(g.id, 120, 122, 1.75)}
+    </g>
+  </svg>`;
+}
+
+/**
+ * @param {string} constId
+ */
+function renderConstellationCardSvg(constId) {
+  const c = CAMP_CONSTELLATIONS_4.find((x) => x.id === constId) || CAMP_CONSTELLATIONS_4[0];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${c.nameTr}">
+    <defs>${paperFilterDef(`p112_cn_${c.id}_paper`)}</defs>
+    <g filter="url(#p112_cn_${c.id}_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#324869" stroke="${INK}" stroke-width="4"/>
+      ${drawConstellation(c.id, 120, 122, 1.6)}
+    </g>
+  </svg>`;
+}
+
+/**
+ * Personalized 1200x800 Yıldızlı Kamp Hatıra Kartı (.svg) celebrating 60+ Live Rooms
+ * @param {{ childName?: string, gearId?: string, constellationId?: string, totalStars?: number, dateLabel?: string }} [opts]
+ */
+function buildStarryCampCardSvg(opts = {}) {
+  const childName = escapeXml((opts.childName || 'Minik Yıldız Kâşifi').trim());
+  const gear = CAMP_GEAR_4.find((g) => g.id === opts.gearId) || CAMP_GEAR_4[0];
+  const cons = CAMP_CONSTELLATIONS_4.find((c) => c.id === opts.constellationId) || CAMP_CONSTELLATIONS_4[0];
+  const totalStars = Number(opts.totalStars || 12);
+  const dateLabel = escapeXml(opts.dateLabel || new Date().toLocaleDateString('tr-TR'));
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Yıldızlı Kamp Hatıra Kartı">
+    <defs>
+      ${paperFilterDef('p112_card_paper')}
+      <linearGradient id="p112_card_bg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#283A57"/>
+        <stop offset="56%" stop-color="#435B80"/>
+        <stop offset="100%" stop-color="#FFFDF7"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p112_card_paper)">
+      <rect width="1200" height="800" fill="#FFFDF7"/>
+      <rect x="34" y="34" width="1132" height="732" rx="34" fill="none" stroke="${INK}" stroke-width="4.8"/>
+      <rect x="56" y="56" width="1088" height="390" rx="26" fill="url(#p112_card_bg)" stroke="${INK}" stroke-width="3.6"/>
+      <!-- Night Sky Banner Details -->
+      <path d="M150,126 A34,34 0 1,0 182,170 A24,24 0 1,1 150,126 Z" fill="#FBE082" stroke="${INK}" stroke-width="2.6"/>
+      ${drawConstellation(cons.id, 940, 174, 1.55)}
+      <!-- Meadow & Cozy Tent -->
+      <path d="M56,368 Q360,316 660,358 T1144,344 L1144,446 L56,446 Z" fill="#6D916D" stroke="${INK}" stroke-width="3.2"/>
+      <g transform="translate(540,330)">
+        <polygon points="-130,74 0,-112 130,74" fill="#F4D8A8" stroke="${INK}" stroke-width="3.8" stroke-linejoin="round"/>
+        <polygon points="-48,74 0,-28 48,74" fill="#FBE295" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      </g>
+      ${drawCampGear(gear.id, 770, 356, 1.1)}
+      <!-- Keepsake Typography Panel -->
+      <text x="600" y="510" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="20" font-weight="800" fill="#6E5A4B" letter-spacing="2">BOYA · DUY · SÖYLE · SEZON 2 · 60+ CANLI ODA DÖNÜM NOKTASI</text>
+      <text x="600" y="566" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="44" font-weight="900" fill="${INK}">Yıldızlı Kamp Hatıra Kartı</text>
+      <rect x="310" y="590" width="580" height="58" rx="18" fill="#F6E8CC" stroke="${INK}" stroke-width="3.2"/>
+      <text x="600" y="629" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="30" font-weight="900" fill="${INK}">${childName}</text>
+      <text x="600" y="692" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="22" font-weight="800" fill="${INK}">Takımyıldızı: ${escapeXml(cons.nameTr)} · Kamp Süsü: ${escapeXml(gear.nameTr)}</text>
+      <text x="600" y="732" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="19" font-weight="700" fill="#6B584A">Toplam Yıldız: ${totalStars} · Tarih: ${dateLabel}</text>
+    </g>
+  </svg>`;
+}
+
+/**
+ * Soft lullaby kalimba cue
+ * @param {boolean} [soundOn]
+ */
+function playStarryCampCue(soundOn = true) {
+  if (!soundOn || typeof window === 'undefined') return;
+  try {
+    const AudioCtx = __bdsSes();
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    [329.63, 440.0, 523.25, 659.25].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = freq;
+      const t0 = ctx.currentTime + i * 0.11;
+      gain.gain.setValueAtTime(0.001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.08, t0 + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.45);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.48);
+    });
+  } catch {
+    // Ignore audio errors
+  }
+}
+
+/**
+ * TR/EN starry camp narration
+ * @param {string} gearId
+ * @param {'tr' | 'en'} [lang]
+ * @param {boolean} [soundOn]
+ */
+/* speakStarryCampLine: dönüştürmede çıkarıldı (tools/kod-paket-cevir.mjs CIKAR) */
+
+function exportPack112Bundle() {
+  return {
+    packId: 112,
+    slug: '112-yildizli-kamp-cadiri-ve-gece-hatirasi-v2',
+    titleTr: 'Yıldızlı Kamp Çadırı & Gece Hatırası UI Seti v2',
+    assets: [
+      { filename: 'scene_01_twilight_firefly_camp.svg', svg: renderStarryCampStageSvg({ gearId: 'firefly_lantern', constellationId: 'little_bear', deepNight: false, campsBuilt: 3, cardsDownloaded: 1 }) },
+      { filename: 'scene_02_starlit_meadow_night.svg', svg: renderStarryCampStageSvg({ gearId: 'mini_telescope', constellationId: 'shooting_star', deepNight: true, campsBuilt: 6, cardsDownloaded: 2 }) },
+      ...CAMP_GEAR_4.map((g, i) => ({ filename: `gear_0${i + 1}_${g.id}.svg`, svg: renderCampGearCardSvg(g.id) })),
+      ...CAMP_CONSTELLATIONS_4.map((c, i) => ({ filename: `constellation_0${i + 1}_${c.id}.svg`, svg: renderConstellationCardSvg(c.id) })),
+    ],
+  };
+}
+
+if(typeof window!=='undefined')window.BDS_PACK112={CAMP_SCENES_2,CAMP_GEAR_4,CAMP_CONSTELLATIONS_4,renderStarryCampStageSvg,renderCampGearCardSvg,renderConstellationCardSvg,buildStarryCampCardSvg,playStarryCampCue,exportPack112Bundle};
 
 })();

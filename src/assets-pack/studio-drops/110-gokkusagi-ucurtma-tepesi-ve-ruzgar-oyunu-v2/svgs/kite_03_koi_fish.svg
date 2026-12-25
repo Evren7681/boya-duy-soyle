@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Balık Kuyruk">
+    <defs><filter id="p110_kt_koi_fish_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p110_kt_koi_fish_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFFDF7" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="120" cy="120" r="78" fill="#72B7D9" opacity="0.18"/>
+      <g transform="translate(120,120) rotate(-10) scale(1.15)">
+      <path d="M-56,0 C-36,-42 22,-42 56,-6 C38,0 38,8 56,16 C20,44 -36,40 -56,0 Z" fill="#72B7D9" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M-16,-30 C-4,-10 -4,10 -16,30" fill="none" stroke="#3D322C" stroke-width="2.6"/>
+      <path d="M12,-28 C22,-8 22,12 12,28" fill="none" stroke="#3D322C" stroke-width="2.6"/>
+      <circle cx="-30" cy="-6" r="8" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.6"/>
+      <circle cx="-31" cy="-6" r="3.5" fill="#3D322C"/>
+      <path d="M46,-6 L70,-22 L62,4 L70,28 L46,14 Z" fill="#F5B567" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+    </g>
+  </svg>

@@ -1,0 +1,24 @@
+{
+  "packId": 110,
+  "slug": "110-gokkusagi-ucurtma-tepesi-ve-ruzgar-oyunu-v2",
+  "titleTr": "Gökkuşağı Uçurtma Tepesi & Rüzgâr Oyunu UI Seti v2",
+  "room": "Oda 60 — Gökkuşağı Uçurtma Tepesi",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperGrain": true,
+    "ageRange": "3-7"
+  },
+  "svgCount": 10,
+  "files": [
+    "svgs/scene_01_sunny_kite_hill.svg",
+    "svgs/scene_02_golden_breeze_meadow.svg",
+    "svgs/kite_01_diamond_rainbow.svg",
+    "svgs/kite_02_butterfly_wing.svg",
+    "svgs/kite_03_koi_fish.svg",
+    "svgs/kite_04_star_tail.svg",
+    "svgs/charm_01_tassel_bow.svg",
+    "svgs/charm_02_daisy_ribbon.svg",
+    "svgs/charm_03_cloud_puff.svg",
+    "svgs/charm_04_mini_bell.svg"
+  ]
+}

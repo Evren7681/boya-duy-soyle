@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Çakıl Şelalesi">
+    <defs><filter id="p111_st_pebble_cascade_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter></defs>
+    <g filter="url(#p111_st_pebble_cascade_paper)">
+      <rect x="10" y="10" width="220" height="220" rx="34" fill="#FFFDF7" stroke="#3D322C" stroke-width="4"/>
+      <circle cx="120" cy="120" r="74" fill="#7FB7D9" opacity="0.2"/>
+      <g transform="translate(120,124) scale(1.55)">
+      <ellipse cx="-16" cy="14" rx="22" ry="13" fill="#B9B2A8" stroke="#3D322C" stroke-width="2.8"/>
+      <ellipse cx="18" cy="16" rx="20" ry="12" fill="#CFC8BE" stroke="#3D322C" stroke-width="2.8"/>
+      <path d="M-8,-18 Q0,4 -4,24 M6,-20 Q12,4 8,24" fill="none" stroke="#7FB7D9" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    </g>
+  </svg>

@@ -1,0 +1,24 @@
+{
+  "packId": 111,
+  "slug": "111-kagit-tekne-deresi-ve-akinti-yolculugu-v2",
+  "titleTr": "Kâğıt Tekne Deresi & Akıntı Yolculuğu UI Seti v2",
+  "room": "Oda 61 — Kâğıt Tekne Deresi",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperGrain": true,
+    "ageRange": "3-7"
+  },
+  "svgCount": 10,
+  "files": [
+    "svgs/scene_01_sunny_lily_brook.svg",
+    "svgs/scene_02_golden_evening_stream.svg",
+    "svgs/boat_01_classic_origami.svg",
+    "svgs/boat_02_lily_raft.svg",
+    "svgs/boat_03_twin_sail.svg",
+    "svgs/boat_04_golden_ship.svg",
+    "svgs/stop_01_lily_pad.svg",
+    "svgs/stop_02_wood_bridge.svg",
+    "svgs/stop_03_pebble_cascade.svg",
+    "svgs/stop_04_frog_reeds.svg"
+  ]
+}

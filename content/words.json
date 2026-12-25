@@ -46,6 +46,20 @@
    ]
   },
   {
+   "en": "star",
+   "tr": "yıldız",
+   "band": "3-4",
+   "freq": 18,
+   "activities": [
+    "pic_star",
+    "tale_race",
+    "tale_bayram",
+    "ptale_rocket_to_kindness_star",
+    "ptale_little_star_finds_bed",
+    "story_fish"
+   ]
+  },
+  {
    "en": "apple",
    "tr": "elma",
    "band": "3-4",
@@ -71,20 +85,6 @@
     "spic_st2_nature_rainbow_hard",
     "tale_duvar",
     "ptale_rainbow_wall_studio"
-   ]
-  },
-  {
-   "en": "star",
-   "tr": "yıldız",
-   "band": "3-4",
-   "freq": 17,
-   "activities": [
-    "pic_star",
-    "tale_race",
-    "tale_bayram",
-    "ptale_rocket_to_kindness_star",
-    "ptale_little_star_finds_bed",
-    "story_fish"
    ]
   },
   {
@@ -130,6 +130,20 @@
    ]
   },
   {
+   "en": "kite",
+   "tr": "uçurtma",
+   "band": "3-4",
+   "freq": 12,
+   "activities": [
+    "pic_kite",
+    "spic_st8_festival_kite_easy",
+    "spic_st8_festival_kite_medium",
+    "story_kite",
+    "act_a_weather",
+    "unit_p4"
+   ]
+  },
+  {
    "en": "red",
    "tr": "kırmızı",
    "band": "3-4",
@@ -141,20 +155,6 @@
     "game_paint",
     "game_balloons",
     "game_gate"
-   ]
-  },
-  {
-   "en": "kite",
-   "tr": "uçurtma",
-   "band": "3-4",
-   "freq": 11,
-   "activities": [
-    "pic_kite",
-    "spic_st8_festival_kite_easy",
-    "spic_st8_festival_kite_medium",
-    "story_kite",
-    "act_a_weather",
-    "unit_p4"
    ]
   },
   {
@@ -969,6 +969,20 @@
    ]
   },
   {
+   "en": "bear",
+   "tr": "ayı",
+   "band": "3-4",
+   "freq": 17,
+   "activities": [
+    "pic_bear",
+    "spic_st2_animals_bear_easy",
+    "spic_st2_animals_bear_medium",
+    "spic_st2_animals_bear_hard",
+    "tpic_bear",
+    "tale_bobo"
+   ]
+  },
+  {
    "en": "bird",
    "tr": "kuş",
    "band": "3-4",
@@ -994,20 +1008,6 @@
     "spic_st2_nature_tree_hard",
     "step_tree",
     "tale_race"
-   ]
-  },
-  {
-   "en": "bear",
-   "tr": "ayı",
-   "band": "3-4",
-   "freq": 16,
-   "activities": [
-    "pic_bear",
-    "spic_st2_animals_bear_easy",
-    "spic_st2_animals_bear_medium",
-    "spic_st2_animals_bear_hard",
-    "tpic_bear",
-    "tale_bobo"
    ]
   },
   {
@@ -1494,7 +1494,7 @@
    "en": "boat",
    "tr": "tekne",
    "band": "5",
-   "freq": 16,
+   "freq": 17,
    "activities": [
     "pic_boat",
     "pic_pk_boat",
@@ -2248,6 +2248,16 @@
    "activities": [
     "spic_st12_orchestra_harp_easy",
     "spic_st12_orchestra_harp_medium"
+   ]
+  },
+  {
+   "en": "ship",
+   "tr": "gemi",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "pic_ship",
+    "room_111"
    ]
   },
   {
@@ -3087,15 +3097,6 @@
    "freq": 1,
    "activities": [
     "pic_chef"
-   ]
-  },
-  {
-   "en": "ship",
-   "tr": "gemi",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_ship"
    ]
   },
   {

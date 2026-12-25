@@ -1,0 +1,24 @@
+{
+  "packId": 112,
+  "slug": "112-yildizli-kamp-cadiri-ve-gece-hatirasi-v2",
+  "titleTr": "Yıldızlı Kamp Çadırı & Gece Hatırası UI Seti v2",
+  "room": "Oda 62 — Yıldızlı Kamp Çadırı & 1200×800 Hatıra Kartı",
+  "artBible": {
+    "ink": "#3D322C",
+    "paperGrain": true,
+    "ageRange": "3-7"
+  },
+  "svgCount": 10,
+  "files": [
+    "svgs/scene_01_twilight_firefly_camp.svg",
+    "svgs/scene_02_starlit_meadow_night.svg",
+    "svgs/gear_01_firefly_lantern.svg",
+    "svgs/gear_02_crescent_banner.svg",
+    "svgs/gear_03_warm_cocoa.svg",
+    "svgs/gear_04_mini_telescope.svg",
+    "svgs/constellation_01_little_bear.svg",
+    "svgs/constellation_02_kite_star.svg",
+    "svgs/constellation_03_shooting_star.svg",
+    "svgs/constellation_04_daisy_cluster.svg"
+  ]
+}

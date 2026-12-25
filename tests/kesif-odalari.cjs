@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   {const s=require('fs').readFileSync(require('path').join(__dirname,'..','studio-paketler-4.js'),'utf8');if(/speechSynthesis/.test(s))fail('kit dosyasında tarayıcı konuşma erişimi kaldı');}
   const p=await open({b,U,errs,age:6,noHide:true});
   await P(p,()=>window.BDS_APP.show('games'));await p.waitForFunction(()=>!!window.BDS_PACK109,null,{timeout:9000}).catch(()=>fail('73–109 kitleri yüklenmedi'));await W(p,600);
-  const bad=await P(p,()=>{const out=[];for(let n=73;n<=109;n++){if(n===100)continue;{const K=window['BDS_PACK'+n];if(!K){out.push(n+' yok');continue}const fns=Object.keys(K).filter(k=>/^render/.test(k)&&!/Stage|Canvas|Porthole|Wheel(?!Slice)/.test(k));let ok=0;
+  const bad=await P(p,()=>{const out=[];for(let n=73;n<=112;n++){if(n===100)continue;{const K=window['BDS_PACK'+n];if(!K){out.push(n+' yok');continue}const fns=Object.keys(K).filter(k=>/^render/.test(k)&&!/Stage|Canvas|Porthole|Wheel(?!Slice)/.test(k));let ok=0;
     for(const f of fns)for(const a of Object.values(K).filter(v=>Array.isArray(v)&&v[0]&&v[0].id))for(const x of a){let s='';try{s=K[f](x.id)}catch(e){}if(typeof s==='string'&&/^\s*<svg[\s>]/.test(s))ok++}if(ok<6)out.push(n+': '+ok)}}return out});
   if(bad.length)fail('kit çizimleri: '+bad.join(', '));
   if(!(await p.$('#k3OdaGo'))){fail('Oyunlar ekranında Keşif Odaları kartı yok')}else{
@@ -16,10 +16,10 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
     for(const g of gruplar){await P(p,g=>document.querySelector(`#k3Oda [data-k3grup="${g}"]`).click(),g);await W(p,200);n+=await p.locator('#k3Oda.on [data-k3oda]').count();
       sz=Math.min(sz,await P(p,()=>Math.min(...[...document.querySelectorAll('#k3Oda [data-k3oda]')].map(x=>{const r=x.getBoundingClientRect();return Math.min(r.width,r.height)}))));
       await P(p,()=>document.querySelector('[data-k3grupgeri]').click());await W(p,150)}
-    if(n!==36)fail('oda sayısı: '+n);if(sz<96)fail('oda düğmesi küçük: '+sz);
+    if(n!==39)fail('oda sayısı: '+n);if(sz<96)fail('oda düğmesi küçük: '+sz);
     // odaya köşesinden gir (oda içindeyken önce köşesine döner)
     const odaya=async k=>{await P(p,k=>{const q=s=>document.querySelector(s);const bk=q('[data-k3odageri]');if(bk)bk.click();if(!q(`#k3Oda [data-k3oda="${k}"]`)){const gb=q('[data-k3grupgeri]');if(gb)gb.click();q(`#k3Oda [data-k3odalar*=",${k},"]`).click()}q(`#k3Oda [data-k3oda="${k}"]`).click()},k);await W(p,300)};
-    for(let k=73;k<=109;k++){if(k===100)continue;await odaya(k);
+    for(let k=73;k<=112;k++){if(k===100)continue;await odaya(k);
       if(!(await p.$('#k3Oda .k3-banner svg')))fail(k+': sahne yok');if(!(await p.$('#k3OdaIc .k3-w')))fail(k+': kelime rafı yok');
       }
     await odaya(76);await clr(p);await p.click('#k3OdaIc .k3-w');await W(p,300);if(!(await said(p)))fail('veteriner kelimesi söylenmedi');

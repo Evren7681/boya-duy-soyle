@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562" width="1000" height="562" role="img" aria-label="Yıldızlı Kamp Çadırı">
+    <defs>
+      <filter id="p112_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>
+      <linearGradient id="p112_night" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#24314A"/>
+        <stop offset="65%" stop-color="#35496B"/>
+        <stop offset="100%" stop-color="#495E7E"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p112_paper)">
+      <rect width="1000" height="562" fill="url(#p112_night)"/>
+      <!-- Crescent Moon & Soft Stars -->
+      <path d="M148,96 A38,38 0 1,0 184,146 A28,28 0 1,1 148,96 Z" fill="#FBE082" stroke="#3D322C" stroke-width="2.8"/>
+      <circle cx="290" cy="84" r="4" fill="#FFFDF4"/>
+      <circle cx="430" cy="64" r="3.5" fill="#FBE082"/>
+      <circle cx="840" cy="96" r="4.5" fill="#FFFDF4"/>
+      <circle cx="904" cy="154" r="3.5" fill="#FBE082"/>
+      <!-- Featured Constellation -->
+      <g transform="translate(680,128) scale(1.38)">
+    <polyline points="-44,22 -14,10 14,-4 42,-22" fill="none" stroke="#FBD2A5" stroke-width="2.8" stroke-dasharray="6 5"/>
+    <circle cx="-44" cy="22" r="6" fill="#FBD2A5" stroke="#3D322C" stroke-width="2"/><circle cx="-14" cy="10" r="6" fill="#FBD2A5" stroke="#3D322C" stroke-width="2"/><circle cx="14" cy="-4" r="6" fill="#FBD2A5" stroke="#3D322C" stroke-width="2"/><circle cx="42" cy="-22" r="6" fill="#FBD2A5" stroke="#3D322C" stroke-width="2"/>
+  </g>
+      <!-- Pine Silhouette & Meadow Hill -->
+      <polygon points="108,390 156,266 204,390" fill="#4C6D59" stroke="#3D322C" stroke-width="3"/>
+      <polygon points="810,396 864,258 918,396" fill="#4C6D59" stroke="#3D322C" stroke-width="3"/>
+      <path d="M0,404 Q320,352 640,394 T1000,374 L1000,562 L0,562 Z" fill="#638564" stroke="#3D322C" stroke-width="3.6"/>
+      <!-- Cozy Storybook A-Frame Tent -->
+      <g transform="translate(470,352)">
+        <polygon points="-168,84 0,-138 168,84" fill="#F4D8A8" stroke="#3D322C" stroke-width="4" stroke-linejoin="round"/>
+        <polygon points="0,-138 168,84 90,84" fill="#E6BE82" stroke="#3D322C" stroke-width="3.4" stroke-linejoin="round"/>
+        <!-- Warm Glowing Tent Entrance -->
+        <polygon points="-64,84 0,-36 64,84" fill="#FBE295" stroke="#3D322C" stroke-width="3.6" stroke-linejoin="round"/>
+        <circle cx="0" cy="24" r="24" fill="#FFFDF2" opacity="0.65"/>
+        <!-- Decorative Pennant String -->
+        <path d="M-136,42 Q0,10 136,42" fill="none" stroke="#3D322C" stroke-width="2.4"/>
+        <polygon points="-80,26 -64,23 -72,40" fill="#F18B7A" stroke="#3D322C" stroke-width="2"/>
+        <polygon points="0,18 16,18 8,35" fill="#8BC4DE" stroke="#3D322C" stroke-width="2"/>
+        <polygon points="68,24 84,28 74,42" fill="#9AC798" stroke="#3D322C" stroke-width="2"/>
+      </g>
+      <!-- Selected Camp Gear Accent -->
+      <g transform="translate(720,412) scale(1.15)">
+      <line x1="0" y1="4" x2="-22" y2="34" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="0" y1="4" x2="22" y2="34" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+      <g transform="rotate(-24)">
+        <rect x="-32" y="-12" width="64" height="20" rx="8" fill="#9BC8A4" stroke="#3D322C" stroke-width="3"/>
+        <rect x="24" y="-15" width="12" height="26" rx="4" fill="#F7D269" stroke="#3D322C" stroke-width="2.6"/>
+      </g>
+    </g>
+      <!-- Fireflies -->
+      <circle cx="256" cy="340" r="6" fill="#FBE082" opacity="0.9"/>
+      <circle cx="670" cy="332" r="5.5" fill="#FBE082" opacity="0.9"/>
+      <circle cx="770" cy="358" r="5" fill="#FFFDF2" opacity="0.85"/>
+      <!-- Bottom Plaque -->
+      <rect x="278" y="498" width="444" height="44" rx="14" fill="#FFFDF7" stroke="#3D322C" stroke-width="3"/>
+      <text x="500" y="526" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="18" font-weight="800" fill="#3D322C">KAYAN YILDIZ · 6 KAMP · 2 HATIRA KARTI</text>
+    </g>
+  </svg>

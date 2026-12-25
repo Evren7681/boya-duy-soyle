@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562" width="1000" height="562" role="img" aria-label="Gökkuşağı Uçurtma Tepesi">
+    <defs>
+      <filter id="p110_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>
+      <linearGradient id="p110_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#C9E6F7"/>
+        <stop offset="65%" stop-color="#EEF8FD"/>
+        <stop offset="100%" stop-color="#FAF6EC"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p110_paper)">
+      <rect width="1000" height="562" fill="url(#p110_sky)"/>
+      <!-- Sun & Soft Clouds -->
+      <circle cx="168" cy="108" r="48" fill="#FAE084" stroke="#3D322C" stroke-width="3.2"/>
+      <g opacity="0.92">
+        <path d="M130,185 C112,185 110,162 128,158 C134,136 168,134 178,152 C202,150 208,185 186,185 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="2.6"/>
+        <path d="M740,126 C722,126 720,104 738,100 C744,78 780,76 792,94 C818,92 824,126 802,126 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="2.6"/>
+      </g>
+      <!-- Gentle Wind Lines -->
+      <g stroke="#7EB5D6" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.65">
+        <path d="M210,134 Q290,118 360,134 T460,126"/>
+        <path d="M140,224 Q220,210 296,226"/>
+        <path d="M720,214 Q796,198 876,214"/>
+        
+      </g>
+      <!-- Rolling Green Hills -->
+      <path d="M0,418 Q260,336 530,398 T1000,378 L1000,562 L0,562 Z" fill="#B7D9A4" stroke="#3D322C" stroke-width="3.4"/>
+      <path d="M0,468 Q340,392 670,456 T1000,432 L1000,562 L0,562 Z" fill="#96C586" stroke="#3D322C" stroke-width="3.4"/>
+      <!-- Wooden Kite Spool on Hilltop -->
+      <g transform="translate(226,456)">
+        <rect x="-36" y="-20" width="72" height="40" rx="12" fill="#D9A874" stroke="#3D322C" stroke-width="3.2"/>
+        <line x1="-18" y1="-20" x2="-18" y2="20" stroke="#3D322C" stroke-width="2.6"/>
+        <line x1="18" y1="-20" x2="18" y2="20" stroke="#3D322C" stroke-width="2.6"/>
+        <line x1="-18" y1="-6" x2="18" y2="-6" stroke="#FFFDF7" stroke-width="3.2"/>
+        <line x1="-18" y1="6" x2="18" y2="6" stroke="#FFFDF7" stroke-width="3.2"/>
+      </g>
+      <!-- Kite String -->
+      <path d="M236,438 Q390,340 642,180" fill="none" stroke="#3D322C" stroke-width="2.8" stroke-dasharray="6 5"/>
+      <!-- Flowing Ribbon Tail & Charms -->
+      <path d="M642,222 Q604,282 660,336 T624,412" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+      <g transform="translate(628,274) scale(0.78)">
+    <polygon points="0,0 -22,-13 -22,13" fill="#E8846B" stroke="#3D322C" stroke-width="2.6" stroke-linejoin="round"/>
+    <polygon points="0,0 22,-13 22,13" fill="#E8846B" stroke="#3D322C" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="6" fill="#FFF8E8" stroke="#3D322C" stroke-width="2.4"/>
+  </g>
+      <g transform="translate(654,334) scale(0.74)">
+    <polygon points="0,0 -22,-13 -22,13" fill="#E8846B" stroke="#3D322C" stroke-width="2.6" stroke-linejoin="round"/>
+    <polygon points="0,0 22,-13 22,13" fill="#E8846B" stroke="#3D322C" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="6" fill="#FFF8E8" stroke="#3D322C" stroke-width="2.4"/>
+  </g>
+      <g transform="translate(632,392) scale(0.7)">
+    <polygon points="0,0 -22,-13 -22,13" fill="#E8846B" stroke="#3D322C" stroke-width="2.6" stroke-linejoin="round"/>
+    <polygon points="0,0 22,-13 22,13" fill="#E8846B" stroke="#3D322C" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="6" fill="#FFF8E8" stroke="#3D322C" stroke-width="2.4"/>
+  </g>
+      <!-- Main Soaring Kite -->
+      <g transform="translate(642,168) rotate(-14) scale(1.08)">
+      <polygon points="0,-62 48,-4 0,0" fill="#F18B7A" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <polygon points="0,-62 -48,-4 0,0" fill="#F6CA6E" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <polygon points="0,66 48,-4 0,0" fill="#87C6A8" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <polygon points="0,66 -48,-4 0,0" fill="#7EB7DC" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <line x1="0" y1="-62" x2="0" y2="66" stroke="#3D322C" stroke-width="2.6"/>
+      <line x1="-48" y1="-4" x2="48" y2="-4" stroke="#3D322C" stroke-width="2.6"/>
+    </g>
+      <!-- Wildflowers on Meadow -->
+      <circle cx="118" cy="496" r="7" fill="#FFFDF7" stroke="#3D322C" stroke-width="2"/>
+      <circle cx="118" cy="496" r="3" fill="#F4CE65"/>
+      <circle cx="852" cy="482" r="7" fill="#FFFDF7" stroke="#3D322C" stroke-width="2"/>
+      <circle cx="852" cy="482" r="3" fill="#F18B7A"/>
+      <!-- Bottom Ribbon Plaque -->
+      <rect x="330" y="498" width="340" height="44" rx="14" fill="#FFFDF7" stroke="#3D322C" stroke-width="3"/>
+      <text x="500" y="526" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="18" font-weight="800" fill="#3D322C">NEŞELI MELTEM · 3 UÇUŞ</text>
+    </g>
+  </svg>

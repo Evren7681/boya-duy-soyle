@@ -159,12 +159,16 @@ const ODA=[[73,'🍓','Masal Mutfağı',[['KITCHEN_INGREDIENTS_4','renderKitchen
   [106,'🪚','Minik Marangoz',[['WOODEN_TOYS_4','renderWoodenToyCardSvg',[],'Ahşap oyuncaklar'],['CRAFT_TOOLS_4','renderCraftToolCardSvg',[],'Aletler']]],
   [107,'💧','Su Çarkı',[['WATERWHEEL_STYLES_4','renderWaterwheelCardSvg',[],'Su çarkları'],['WATER_FLOWS_4','renderWaterFlowCardSvg',[],'Su akışları']]],
   [108,'🎐','Rüzgâr Çanı',[['CHIME_MATERIALS_4','renderChimeMaterialCardSvg',[],'Çanlar'],['WIND_TAGS_4','renderWindTagCardSvg',[],'Rüzgâr kartları']]],
-  [109,'🍁','Yaprak Defteri',[['BOTANICAL_LEAVES_4','renderBotanicalLeafCardSvg',[],'Yapraklar'],['BOTANICAL_STAMPS_4','renderBotanicalStampCardSvg',[],'Damgalar']]]];
+  [109,'🍁','Yaprak Defteri',[['BOTANICAL_LEAVES_4','renderBotanicalLeafCardSvg',[],'Yapraklar'],['BOTANICAL_STAMPS_4','renderBotanicalStampCardSvg',[],'Damgalar']]],
+  // Paket 110–112 (Sezon 2 Bölüm 4): uçurtma tepesi, kâğıt tekne yolculuğu (97 Kâğıt Gemi Deresi'nden ayrı), yıldızlı kamp
+  [110,'🪁','Uçurtma Tepesi',[['KITE_DESIGNS_4','renderKiteCardSvg',[],'Uçurtmalar'],['KITE_CHARMS_4','renderKiteCharmCardSvg',[],'Kurdele süsleri']]],
+  [111,'🛶','Kâğıt Tekne Yolculuğu',[['PAPER_BOATS_4','renderPaperBoatCardSvg',[],'Kâğıt tekneler'],['BROOK_STOPS_4','renderBrookStopCardSvg',[],'Dere durakları']]],
+  [112,'🏕️','Yıldızlı Kamp',[['CAMP_GEAR_4','renderCampGearCardSvg',[],'Kamp eşyaları'],['CAMP_CONSTELLATIONS_4','renderConstellationCardSvg',[],'Takımyıldızlar']]]];
 // Sprint 16 · 27 oda 4 temada (küçük yaş için önce 4 seçenek). Tema adları ve zil kartları Paket 100'ün 4 "anı" temasından; paketin
 // "100 paket / 1211 çizim" madalyonları ve diploması çocuğun kendi yaptıklarını göstermediği için kullanılmıyor.
-const GRUP=[['art_colors','🎨','Sanat ve Renkler','Art and colors',[79,83,84,87,91,92,95,102,105,108]],
-  ['nature_science','🌿','Doğa ve Bilim','Nature and science',[77,78,80,86,89,97,99,101,107,109]],
-  ['story_language','📖','Masal ve Dil','Stories and words',[74,75,81,90,93,96,103]],
+const GRUP=[['art_colors','🎨','Sanat ve Renkler','Art and colors',[79,83,84,87,91,92,95,102,105,108,110]],
+  ['nature_science','🌿','Doğa ve Bilim','Nature and science',[77,78,80,86,89,97,99,101,107,109,111]],
+  ['story_language','📖','Masal ve Dil','Stories and words',[74,75,81,90,93,96,103,112]],
   ['care_routines','🧺','Şefkat ve Rutin','Care and routines',[73,76,82,85,88,94,98,104,106]]];
 let ODA_G=null;
 // aynı çizim birden çok kez sayfaya girince iç kimlikler çakışmasın (82–87 kitleri uid almıyor)

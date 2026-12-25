@@ -90,7 +90,7 @@ async function topla(){
       const picMap={};for(const x of PICS.concat(typeof STUDIO_PICS!=='undefined'?STUDIO_PICS:[],typeof TPICS!=='undefined'?TPICS:[]))picMap[x.id]={en:x.en,tr:x.tr};
       const ageG={};for(const a of [3,4,5,6,7])ageG[a]=(AGE[a]&&AGE[a].g||[]).slice();
       const wdWords={};try{for(const k of Object.keys(WD_DEF)){const K=window[WD_DEF[k][0]];const ws=[];if(K)for(const [a,v] of Object.entries(K))if(Array.isArray(v)&&!sahneMi(a))for(const x of v)if(x&&typeof x==='object'&&en(x))ws.push([en(x),trn(x)]);wdWords[k]=ws}}catch(e){}
-      const packArr={};for(let n=73;n<=109;n++){const K=window['BDS_PACK'+n];if(!K)continue;packArr[n]={};for(const [a,v] of Object.entries(K))if(Array.isArray(v)&&!sahneMi(a))packArr[n][a]=v.filter(x=>x&&typeof x==='object').map(x=>[en(x),trn(x)])}
+      const packArr={};for(let n=73;n<=112;n++){const K=window['BDS_PACK'+n];if(!K)continue;packArr[n]={};for(const [a,v] of Object.entries(K))if(Array.isArray(v)&&!sahneMi(a))packArr[n][a]=v.filter(x=>x&&typeof x==='object').map(x=>[en(x),trn(x)])}
       return {
         pics:PICS.map(x=>({id:x.id,th:x.th,en:x.en,tr:x.tr,tier:x.tier||'',r:(String(x.svg||'').match(/class="r"/g)||[]).length})),
         spics:(typeof STUDIO_PICS!=='undefined'?STUDIO_PICS:[]).map(x=>({id:x.id,th:x.th,en:x.en,tr:x.tr,dif:x.dif,r:x.n,src:x.studio})),

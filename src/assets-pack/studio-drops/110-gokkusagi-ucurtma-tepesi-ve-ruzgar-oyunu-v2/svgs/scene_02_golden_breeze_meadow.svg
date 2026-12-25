@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562" width="1000" height="562" role="img" aria-label="Gökkuşağı Uçurtma Tepesi">
+    <defs>
+      <filter id="p110_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>
+      <linearGradient id="p110_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F5C49F"/>
+        <stop offset="65%" stop-color="#FCE4C2"/>
+        <stop offset="100%" stop-color="#FBEFD9"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p110_paper)">
+      <rect width="1000" height="562" fill="url(#p110_sky)"/>
+      <!-- Sun & Soft Clouds -->
+      <circle cx="820" cy="132" r="48" fill="#F6B86C" stroke="#3D322C" stroke-width="3.2"/>
+      <g opacity="0.92">
+        <path d="M130,185 C112,185 110,162 128,158 C134,136 168,134 178,152 C202,150 208,185 186,185 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="2.6"/>
+        <path d="M740,126 C722,126 720,104 738,100 C744,78 780,76 792,94 C818,92 824,126 802,126 Z" fill="#FFFDF8" stroke="#3D322C" stroke-width="2.6"/>
+      </g>
+      <!-- Gentle Wind Lines -->
+      <g stroke="#D98E5C" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.65">
+        <path d="M210,134 Q290,118 360,134 T460,126"/>
+        <path d="M140,224 Q220,210 296,226"/>
+        <path d="M720,214 Q796,198 876,214"/>
+        <path d="M350,82 Q445,64 530,84"/>
+      </g>
+      <!-- Rolling Green Hills -->
+      <path d="M0,418 Q260,336 530,398 T1000,378 L1000,562 L0,562 Z" fill="#B7C78E" stroke="#3D322C" stroke-width="3.4"/>
+      <path d="M0,468 Q340,392 670,456 T1000,432 L1000,562 L0,562 Z" fill="#99B277" stroke="#3D322C" stroke-width="3.4"/>
+      <!-- Wooden Kite Spool on Hilltop -->
+      <g transform="translate(226,456)">
+        <rect x="-36" y="-20" width="72" height="40" rx="12" fill="#D9A874" stroke="#3D322C" stroke-width="3.2"/>
+        <line x1="-18" y1="-20" x2="-18" y2="20" stroke="#3D322C" stroke-width="2.6"/>
+        <line x1="18" y1="-20" x2="18" y2="20" stroke="#3D322C" stroke-width="2.6"/>
+        <line x1="-18" y1="-6" x2="18" y2="-6" stroke="#FFFDF7" stroke-width="3.2"/>
+        <line x1="-18" y1="6" x2="18" y2="6" stroke="#FFFDF7" stroke-width="3.2"/>
+      </g>
+      <!-- Kite String -->
+      <path d="M236,438 Q390,340 668,134" fill="none" stroke="#3D322C" stroke-width="2.8" stroke-dasharray="6 5"/>
+      <!-- Flowing Ribbon Tail & Charms -->
+      <path d="M668,176 Q630,236 686,290 T650,366" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+      <g transform="translate(654,228) scale(0.78)">
+      <circle cx="0" cy="-14" r="9" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.4"/>
+      <circle cx="14" cy="0" r="9" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.4"/>
+      <circle cx="0" cy="14" r="9" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.4"/>
+      <circle cx="-14" cy="0" r="9" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="9" fill="#F4D372" stroke="#3D322C" stroke-width="2.4"/>
+    </g>
+      <g transform="translate(680,288) scale(0.74)">
+      <circle cx="0" cy="-14" r="9" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.4"/>
+      <circle cx="14" cy="0" r="9" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.4"/>
+      <circle cx="0" cy="14" r="9" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.4"/>
+      <circle cx="-14" cy="0" r="9" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="9" fill="#F4D372" stroke="#3D322C" stroke-width="2.4"/>
+    </g>
+      <g transform="translate(658,346) scale(0.7)">
+      <circle cx="0" cy="-14" r="9" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.4"/>
+      <circle cx="14" cy="0" r="9" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.4"/>
+      <circle cx="0" cy="14" r="9" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.4"/>
+      <circle cx="-14" cy="0" r="9" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="9" fill="#F4D372" stroke="#3D322C" stroke-width="2.4"/>
+    </g>
+      <!-- Main Soaring Kite -->
+      <g transform="translate(668,122) rotate(-22) scale(1.08)">
+      <path d="M0,-6 C-34,-54 -72,-32 -54,4 C-46,20 -18,18 0,6 Z" fill="#F2A3B3" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M0,-6 C34,-54 72,-32 54,4 C46,20 18,18 0,6 Z" fill="#F7D77B" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M0,6 C-38,14 -52,48 -24,52 C-8,54 -2,32 0,18 Z" fill="#A9C8E8" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M0,6 C38,14 52,48 24,52 C8,54 2,32 0,18 Z" fill="#D5B2E3" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <ellipse cx="0" cy="4" rx="7" ry="26" fill="#FFF8E8" stroke="#3D322C" stroke-width="3"/>
+    </g>
+      <!-- Wildflowers on Meadow -->
+      <circle cx="118" cy="496" r="7" fill="#FFFDF7" stroke="#3D322C" stroke-width="2"/>
+      <circle cx="118" cy="496" r="3" fill="#F4CE65"/>
+      <circle cx="852" cy="482" r="7" fill="#FFFDF7" stroke="#3D322C" stroke-width="2"/>
+      <circle cx="852" cy="482" r="3" fill="#F18B7A"/>
+      <!-- Bottom Ribbon Plaque -->
+      <rect x="330" y="498" width="340" height="44" rx="14" fill="#FFFDF7" stroke="#3D322C" stroke-width="3"/>
+      <text x="500" y="526" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="18" font-weight="800" fill="#3D322C">YÜKSEK RÜZGÂR · 6 UÇUŞ</text>
+    </g>
+  </svg>

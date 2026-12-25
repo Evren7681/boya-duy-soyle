@@ -7,12 +7,18 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-25.110` (Sprint 22); 2026-12-25'te yayınlandı, 92 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.110` (145 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-25.111` (Paket 110–112) |
+| **`main` üzerinde** | `.111` (145 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.111` Studio paketleri 110–112 (kullanıcının "tüm paketler 7" zip'i)**
+   - Zip ayrı klasörde açıldı, betikler çalıştırılmadı. Karşılaştırma: S1–S23'ün 1150 çizimi bizdekilerle aynı; yeni olanlar yalnız 110 Gökkuşağı Uçurtma Tepesi, 111 Kâğıt Tekne Deresi, 112 Yıldızlı Kamp Çadırı.
+     Bizde farklı görünen eski dosyalar (paket-2/3, 81, drop-01, STUDIO_MANIFEST) bizim düzelttiğimiz sürümler; üstlerine yazılmadı. `android-bridge/` (Kotlin/TS) mağaza paketlemesi en sona bırakıldığı için alınmadı.
+   - `tools/kod-paket-cevir.mjs` denetiminden geçti → `studio-paketler-4.js` (`BDS_PACK110..112`); konuşma işlevleri `CIKAR` ile çıkarıldı (uygulama kendi sesini kullanır).
+   - Keşif odaları 36 → 39 (`kitler.js`): 110 Uçurtma Tepesi (Sanat ve Renkler), 111 Kâğıt Tekne Yolculuğu (Doğa ve Bilim; 97 Kâğıt Gemi Deresi'nden ayrı ad), 112 Yıldızlı Kamp (Masal ve Dil). Katalog ve `kesif-odalari` testi 112'ye kadar.
+   - Kullanıcının gönderdiği "giriş kapağı" görseli S23'ün özet kartı; içerik (Kuş Gözlem Kulesi boyama sayfaları, çıkartmalar) zaten `.102`'de uygulamada.
 1. **`.110` Sprint 22 "Ölç, sonra hafiflet" (kullanıcı seçimi K1 · Ç1 · S1; A + B plandaki gibi)**
    - **Ölçüm (S22-1):** ilk ekrana kadar app.js'in %78'i hiç çalışmıyor (753 KB kaynaktan 588 KB).
    - **Yayın paketinde bölme (S22-2):** `tools/js-ilk.mjs` (`npm run js-ilk`) tarayıcı kapsam ölçümüyle (giriş ekranı, 3 ve 6 yaş sihirbaz, dönen kullanıcı; gec.js modülleri engelli) açılışta çalışmayan üst düzey işlevleri `app-ilk.json`'a yazar (662 işlev, 422 KB).

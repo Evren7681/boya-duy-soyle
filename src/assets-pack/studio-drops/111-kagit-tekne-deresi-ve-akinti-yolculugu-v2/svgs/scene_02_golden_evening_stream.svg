@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562" width="1000" height="562" role="img" aria-label="Kâğıt Tekne Deresi">
+    <defs>
+      <filter id="p111_paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.036 0" in="noise" result="softNoise"/>
+    <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+  </filter>
+      <linearGradient id="p111_sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F2C39B"/>
+        <stop offset="100%" stop-color="#FAE8CD"/>
+      </linearGradient>
+      <linearGradient id="p111_water" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#7BAEC7"/>
+        <stop offset="100%" stop-color="#93C2D6"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#p111_paper)">
+      <rect width="1000" height="562" fill="url(#p111_sky)"/>
+      <!-- Woodland Meadow Banks -->
+      <path d="M0,210 Q280,168 540,206 T1000,190 L1000,562 L0,562 Z" fill="#B9C78E" stroke="#3D322C" stroke-width="3.4"/>
+      <!-- Winding Brook Ribbon -->
+      <path d="M0,334 Q220,276 460,310 T1000,292 L1000,446 Q740,468 480,432 T0,454 Z" fill="url(#p111_water)" stroke="#3D322C" stroke-width="3.6"/>
+      <!-- Soft Water Ripples -->
+      <g stroke="#FFFDF7" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.72">
+        <path d="M90,378 Q135,368 180,378"/>
+        <path d="M350,398 Q405,388 460,398"/>
+        <path d="M620,382 Q675,372 730,382"/>
+        <path d="M840,402 Q890,392 940,402"/>
+      </g>
+      <!-- Brook Waypoint Icons -->
+      <g opacity="0.68">
+          
+          <g transform="translate(240,312) scale(0.72)">
+    <path d="M0,0 L34,-12 A36,22 0 1,1 26,-18 Z" fill="#8CC48A" stroke="#3D322C" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="-6" cy="-4" r="10" fill="#F5B8C8" stroke="#3D322C" stroke-width="2.4"/>
+    <circle cx="-6" cy="-4" r="4" fill="#F4CE65"/>
+  </g>
+        </g><g opacity="0.68">
+          
+          <g transform="translate(458,264) scale(0.72)">
+      <path d="M-42,16 Q0,-22 42,16" fill="none" stroke="#C79663" stroke-width="14" stroke-linecap="round"/>
+      <path d="M-42,16 Q0,-22 42,16" fill="none" stroke="#3D322C" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M-36,2 Q0,-30 36,2" fill="none" stroke="#3D322C" stroke-width="2.8"/>
+      <line x1="-22" y1="-6" x2="-22" y2="10" stroke="#3D322C" stroke-width="2.6"/>
+      <line x1="0" y1="-14" x2="0" y2="2" stroke="#3D322C" stroke-width="2.6"/>
+      <line x1="22" y1="-6" x2="22" y2="10" stroke="#3D322C" stroke-width="2.6"/>
+    </g>
+        </g><g opacity="0.68">
+          
+          <g transform="translate(660,308) scale(0.72)">
+      <ellipse cx="-16" cy="14" rx="22" ry="13" fill="#B9B2A8" stroke="#3D322C" stroke-width="2.8"/>
+      <ellipse cx="18" cy="16" rx="20" ry="12" fill="#CFC8BE" stroke="#3D322C" stroke-width="2.8"/>
+      <path d="M-8,-18 Q0,4 -4,24 M6,-20 Q12,4 8,24" fill="none" stroke="#7FB7D9" stroke-width="5" stroke-linecap="round"/>
+    </g>
+        </g><g opacity="1">
+          <ellipse cx="816" cy="346" rx="64" ry="20" fill="#FFFDF7" opacity="0.45" stroke="#3D322C" stroke-width="2" stroke-dasharray="6 5"/>
+          <g transform="translate(816,270) scale(0.72)">
+      <line x1="-18" y1="24" x2="-24" y2="-22" stroke="#3D322C" stroke-width="3" stroke-linecap="round"/>
+      <line x1="0" y1="24" x2="4" y2="-26" stroke="#3D322C" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="-24" cy="-14" rx="5.5" ry="12" fill="#9E6E47" stroke="#3D322C" stroke-width="2.4"/>
+      <ellipse cx="4" cy="-18" rx="5.5" ry="12" fill="#9E6E47" stroke="#3D322C" stroke-width="2.4"/>
+      <ellipse cx="18" cy="14" rx="16" ry="11" fill="#9AC67A" stroke="#3D322C" stroke-width="2.8"/>
+      <circle cx="13" cy="6" r="4.5" fill="#FFFDF7" stroke="#3D322C" stroke-width="2"/>
+      <circle cx="23" cy="6" r="4.5" fill="#FFFDF7" stroke="#3D322C" stroke-width="2"/>
+    </g>
+        </g>
+      <!-- Sailing Paper Boat at Selected Waypoint -->
+      <ellipse cx="816" cy="354" rx="68" ry="15" fill="none" stroke="#FFFDF7" stroke-width="3.2" opacity="0.85"/>
+      <g transform="translate(816,318) scale(1.02)">
+      <polygon points="-62,6 62,6 40,36 -40,36" fill="#F4D47A" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <polygon points="-32,6 0,-48 32,6" fill="#FFFDF7" stroke="#3D322C" stroke-width="3.2" stroke-linejoin="round"/>
+      <polygon points="0,-48 24,-38 0,-28" fill="#9EC5E6" stroke="#3D322C" stroke-width="2.6" stroke-linejoin="round"/>
+      <circle cx="0" cy="21" r="6" fill="#FFFDF7" stroke="#3D322C" stroke-width="2.2"/>
+    </g>
+      <!-- Bottom Plaque -->
+      <rect x="312" y="498" width="376" height="44" rx="14" fill="#FFFDF7" stroke="#3D322C" stroke-width="3"/>
+      <text x="500" y="526" text-anchor="middle" font-family="Nunito, Quicksand, sans-serif" font-size="18" font-weight="800" fill="#3D322C">KURBAĞA SAZLIĞI · 7 YOLCULUK</text>
+    </g>
+  </svg>
