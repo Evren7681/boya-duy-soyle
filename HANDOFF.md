@@ -7,12 +7,24 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-25.112` (Sprint 23); 2026-12-25'te yayınlandı, 95 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.112` (147 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-25.113` (Sprint 24) |
+| **`main` üzerinde** | `.113` (148 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.113` Sprint 24 (kullanıcı: "önerinden devam et" → O1 · H1 · gök · ölçüm · A · B)**
+   - **9 oda oyunu (kitler.js `MINI` 101–109, aynı kalıp; Keşif'te artık 22 mini oyun, oyunsuz oda yok):** 101 Salıncak (it → üç yükseklik, dört ağaç dostu), 102 Baloncuk (üfle/patlat, 3–4 yaş 3, 5–7 yaş 5; üflemeden patlatınca ipucu),
+     103 Yıldız Treni (dört durak), 104 Dondurma (sipariş: 3–4 yaş 1, 5 yaş 2, 6–7 yaş 3 top; yanlış tatta "Let us find…"), 105 Kaleydoskop (dört palet), 106 Marangoz (aletler sırayla; yanlışta "First: …", iki yanlıştan sonra doğru alet parlar),
+     107 Su Çarkı (yavaş/hızlı/çok hızlı), 108 Rüzgâr Çanı (ezgi tekrarı: 3–4 yaş 2, 5–7 yaş 3 nota; yanlışta yeniden dinletir, iki yanlıştan sonra doğru boru parlar), 109 Yaprak Defteri (3–4 yaş 2, 5–7 yaş 3 yaprak + damga).
+     Testler oyun durumunu `window.BDS_MG()` ile okur.
+   - **H1 Haftanın kartları (`atolye23.js` `#pKamp`):** Kamp (P.at23.cs) + Yıldız Treni bileti (P.at24.tr) + Minik Marangoz (P.at24.mr) + Yaprak Defteri (P.at24.yp); yalnız bu hafta kartı olanlar sekme (`data-pkt`), Yazdır / PNG.
+   - **Gök dolsun (`#stopSky.cok`):** haftanın bütün takımyıldızları tek gökte (boş yer yok); dokununca sırayla parlar, Umi adlarını söyler.
+   - **A:** oda bitince kelimesi (bird, rainbow, train, icecream, star, duck, water, cloud, leaf, kite, boat) Kelime Rafım'a ("Oyunda", `wctx(id,'oyun')`). Odanın resmi rafa taşınmadı (raf yalnız PICS resimlerini çizer).
+   - **B:** oda bitince Kasaba Günlüğü'ne `k:'oda'` anı (atolye15 `GTXT.oda`); ebeveyn "Bu akşamın sohbet sorusu" odaya özgü soruyu `window.BDS_ODA_Q`'dan alır (ör. "Yarın dışarıda hangi yaprakları bulabiliriz?").
+   - **Ölçüm (değişiklik yok):** data*.js ~250 KB. Resimler (PICS, 303) açılışta küçük koddan kuruluyor ve oyunların çoğu kullanıyor (açılışta 48'i okunuyor); data2 (değerler) / data3 (resim eklemeleri, tema göçü) app.js'ten doğrudan `const` olarak okunuyor.
+     Güvenli ayırma app.js'te okuma yerlerini bir erişim işlevine çevirmeyi gerektirir; bu turda yapılmadı.
+   - Testler: yeni `tests/atolye24.cjs`.
 1. **`.112` Sprint 23 (kullanıcı seçimi: K1 ortak kalıp · H1 ebeveyn kartı · 3 açılış · A Gökyüzüm · B kardeşin teknesi)**
    - **Oda oyunları (kitler.js `MINI` 110–112, mevcut mini oyun kalıbı):** 110 Uçurtma (uçurtma + süs + rüzgâr; Uçur; üç rüzgârda da uçunca yıldız; "Low and slow / Higher / So high"),
      111 Kâğıt Tekne (tekne seç, durağa dokun; dört durak → yıldız; kayıt `localStorage bds_boats[pid]`), 112 Yıldızlı Kamp (eşya + takımyıldız; 5–7 yaşta yalnız sıradaki yıldız 96 px düğme `.k3-yd`,
@@ -270,6 +282,7 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
+- **Yeni (.113 sonrası):** (1) Keşif'teki 22 oyunu ana ekrandaki öneri kartına bağlamak (bugün oynanmamış bir oda önerilsin); (2) app.js'te değer/hikâye verisini (data2/data3) erişim işlevine çevirip ertelemek, önce okuma yerlerinin listesi; (3) Haftanın kartlarını Benim Haftam kitabına sayfa olarak eklemek.
 - **Yeni (.112 sonrası):** (1) kalan Keşif odalarına (101–109) aynı kalıpla oyun; (2) uyku gökyüzünde haftanın bütün takımyıldızları (birikerek dolan gök, baskısız); (3) açılışta kalan büyük parça app.js (322 KB) ve data*.js: kelime verisini yaş bandına göre ayırma ölçümü.
 - **Yeni (.110 sonrası):** (1) aynı kapsam yöntemiyle kabuk.js, studio-paketler.js ve paket-acilis.js'te açılışta çalışmayan parçalar (%34–42); (2) app.js'e dokunan her işten sonra `npm run js-ilk` (acilis testi hatırlatır); (3) içerik tarafında yeni masal / atölye.
 - **Önceki (.109 sonrası):** (1) açılış için başka yol: app.js'i elle bölmek yerine derlemede ekran ekran ayıran bir araç (kaynak tek dosya kalır), önce ölçüm; (2) kelime avını Kütüphane kitaplarına da açmak; (3) teşekkür duvarından kardeşe "Ben de seni seviyorum" çıkartması.
