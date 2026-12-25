@@ -31,7 +31,7 @@
   window.BDS_MY_BOOKS=myBooks;
   // ---------- S18-3 Bilmece Kavanozu (D2) ----------
   const solved=()=>((P&&P.at17&&P.at17.qs)||[]);
-  function jarSvg(n){const N=Math.min(n,35),stars=[];for(let i=0;i<N;i++){const r=i%5,row=Math.floor(i/5),x=40+r*18+(row%2?6:-2),y=152-row*17;stars.push(`<path transform="translate(${x} ${y}) scale(.8)" d="M0-12 3.5-4 12-3.6 5.4 2 7.4 10.6 0 6 -7.4 10.6 -5.4 2 -12-3.6 -3.5-4Z" fill="#ffd84d" stroke="#b8860b" stroke-width="2"/>`)}
+  function jarSvg(n){const N=Math.min(n,15),stars=[];for(let i=0;i<N;i++){const r=i%3,row=Math.floor(i/3),x=45+r*30+(row%2?8:-4),y=150-row*23;stars.push(`<path transform="translate(${x} ${y}) scale(1.25)" d="M0-12 3.5-4 12-3.6 5.4 2 7.4 10.6 0 6 -7.4 10.6 -5.4 2 -12-3.6 -3.5-4Z" fill="#ffd84d" stroke="#b8860b" stroke-width="2"/>`)}
     return `<svg viewBox="0 0 150 175" aria-hidden="true"><rect x="46" y="6" width="58" height="16" rx="6" fill="#c98a4b" stroke="#1d2a6b" stroke-width="4"/><path d="M40 24h70c0 10 14 14 14 34v94c0 10-8 16-18 16H44c-10 0-18-6-18-16V58c0-20 14-24 14-34Z" fill="#e8f4ff" fill-opacity=".85" stroke="#1d2a6b" stroke-width="5"/>${stars.join('')}<path d="M38 60v80" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/></svg>`}
   let jarT=0;
   async function jar(){const h=$a('hazine');if(!h||h.hidden||!P)return;try{await Promise.all(['BDS_AT14','BDS_AT15','BDS_AT16'].map(n=>window[n]&&window[n].load?window[n].load().catch(()=>{}):null))}catch(e){}

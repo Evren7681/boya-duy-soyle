@@ -7,12 +7,22 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-24.105` (Sprint 17); 2026-12-25'te yayınlandı, 88 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.105` (140 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-25.106` (Sprint 18) |
+| **`main` üzerinde** | `.106` (141 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.106` Sprint 18 "Kendi hikâyem" (kullanıcı "Başla" dedi; önerilen seçimler D2 · H1 · K1 · A · B)**
+   - **Benim Haftam (A, H1)** `atolye18.js` (`BDS_AT18`, `window.BDS_MY_BOOKS`): her hafta çocuğun kendi kitabı; sayfalar o haftanın anıları (`P.at15.wk`, `gunAdd` artık haftalık da yazar) + boyadığı resimler (`P.days`).
+     Kütüphane'de üstte "Benim kitaplarım" rafı (`#a14My`, yeni kitap parlar, Umi haber verir). Kitaplar `P.at18.wb`'de donar, anılar silinse de kalır.
+   - **Bilmece kaynakları (S18-2):** Postane'de götürülen renkler (`P.at7.at14.pc`), Şenlik'e konan eşyalar (`P.at16.si`), okunan kitaplar (kapak resmiyle), 5–7 yaşta boyanan resimler.
+     Az sorulan anı öne geçer (`P.at17.qs` çözülenler listesi). Soru metni kaynağa göre (`qText`).
+   - **Bilmece kavanozu (S18-3, D2)** Hazinem'de `#hzJar`: doğru bilinen her bilmece kavanoza yıldız (en çok 15 görünür), 5–7 yaşta sayı; altında son 8 bilmecenin resmi (`data-jr`, dokununca Umi söyler).
+   - **Akşam bilmecesi (B):** sofra kartında `#pSofQ`, ebeveynin yüksek sesle soracağı ipucu + cevap (yalnız ebeveyn tarafında). `renderSofra` sarılır.
+   - **Ebeveyn kapı seçimi (S18-4, K1):** Plan sekmesi `#pKapi`, küçük resimlerden en çok 4 atölye (`data-kapi` → `P.at7.today`), "Umi seçsin" temizler; 3–4 yaş "Bugün için" bu kapıları gösterir.
+   - **Açılış (S18-1):** Paket 13 (Meslekler) `studio-paketler-1b.js`'e (`tools/kod-paket-cevir.mjs` `B1`); oyun listesinde kalır, `openJobs` pk1b bekler → **1722 → 1698 KB**.
+   - Test `tests/atolye18.cjs`; ad çakışması bekçisi atolye18'i de tarar.
 1. **`.105` Sprint 17 "Düzen, derinlik ve hız" (tasarım seçimi Claude'a bırakıldı)**
    - **Atölye kapıları (S17-1):** `#at7` artık kapı ızgarası (`.a7-doors`). 3–4 yaşta önce "Bugün için" 4 büyük kapı (2×2) + "Tüm atölyeler" (`#a7All`, `BDS_AT7.showAll()`);
      5–7 yaşta bütün raflar. Önerilen oda parlar (`.a7-room.sug`, `BDS_AT7.suggest()`: gidilmemiş en yeni oda, yoksa en az gidilen); yeni oda varsa Umi davet eder (`.a7-tour`).
@@ -204,7 +214,8 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
-- **Yeni (.105 sonrası):** (1) Açılışı 1700 KB altına indirmek için Meslekler (Paket 13) ve teraryum sahnelerini oyun listesi/ekran açılınca kaydolacak şekilde gecikmeli dosyaya almak (kayıt sırasını değiştirdiği için ayrı ve dikkatli bir iş); (2) Kasaba Bilmecesi'ne Postane renkleri ve Şenlik eşyaları gibi yeni anı kaynakları, haftalık "bilmece defteri"; (3) 3–4 yaşta "Bugün için" kapılarının ebeveyn panelinden seçilebilmesi.
+- **Yeni (.106 sonrası):** (1) Benim Haftam'ı ebeveyn panelinden yazdırma / resim olarak kaydetme (aylık mektuptaki gibi); (2) kavanoz dolunca (15) Umi'nin küçük bir kutlama şarkısı ve yeni kavanoz; (3) açılış payını genişletmek için teraryum sahnelerini (Paket 09) de ekran açılınca yüklemek.
+- **Önceki (.105 sonrası):** (1) Açılışı 1700 KB altına indirmek için Meslekler (Paket 13) ve teraryum sahnelerini oyun listesi/ekran açılınca kaydolacak şekilde gecikmeli dosyaya almak (kayıt sırasını değiştirdiği için ayrı ve dikkatli bir iş); (2) Kasaba Bilmecesi'ne Postane renkleri ve Şenlik eşyaları gibi yeni anı kaynakları, haftalık "bilmece defteri"; (3) 3–4 yaşta "Bugün için" kapılarının ebeveyn panelinden seçilebilmesi.
 - **Yeni (.87 sonrası, yeni plan):** (1) Sprint 2 Premium boyama (S2 ZIP: 120 sayfa, `tools/import-assets.mjs` hazır) + S1 ZIP gelince renkler/ikonlar/Umi-Babi pozları; (2) Sprint 3 öncesi karar: "abla/ağabey" hitabı (cinsiyet etiketi kuralı) ve tek gezinme (🏠 düğmesi kararı); (3) kapalı hesap sunucusu kodu kalsın mı.
 - **Önceki (.86 sonrası):** (1) Sezon 2 odalarından oyun: 104 Dondurma (sipariş edilen tatları külaha diz), 106 Marangoz (4 aletle sırayla oyuncak yap), 102 Baloncuk (baloncuk üfle, patlat, say); (2) köşelerde 9–10 oda oldu: 3–4 yaşta her köşede ilk 6 odayı gösterip "Daha fazla" ile açmak; (3) açılışta en büyük parça hâlâ `app.js`.
 - **Önceki (.85 sonrası):** (1) Kalan sahnelerden oyun: 97 Kâğıt Gemi (şemsiye notalarıyla dereyi geç), 98 Kurabiye (kalıp + krema), 99 Kar Küresi (dünya + süs, salla); (2) 3–4 yaş için Keşif köşelerinde yazısız gezinme denetimi (`kucuk-denetim`) genişletilmeli; (3) açılışta en büyük parça hâlâ `app.js`.
