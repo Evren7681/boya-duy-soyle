@@ -30,7 +30,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     const txt=await p.textContent('#dayQ');if(/seri|streak|kald|dakika|saniye|\d+\s*\/\s*\d+|ceza/i.test(txt))fail('şeritte sayaç/seri metni var: '+txt);
     if(await p.isVisible('#jrStreak'))fail('haritada seri göstergesi görünüyor');
     const plan=await p.evaluate(()=>__t.P.dayq);
-    await p.click('#dayQ [data-dq="0"]',{force:true});await p.waitForTimeout(400);const o0=await on(p);
+    await p.click('#dayQ [data-dq="0"]',{force:true});let o0=await on(p);for(let t=0;t<25&&o0==='journey';t++){await p.waitForTimeout(200);o0=await on(p)}// yük altında geçiş 400 ms'yi aşabiliyor; denetim aynı
     if(!({color:'color',mtrace:'mtrace',draw:'draw'})[plan.s[0].o]||o0!==plan.s[0].o)fail('1. adım doğru etkinliği açmadı: '+plan.s[0].o+' → '+o0);
     // gerçek kancalar: serbest çizim kaydı (çiz/boya) ve oyun kazanma
     await p.evaluate(()=>__t.openDraw('free'));const bx=await p.locator('#dwC').boundingBox();await p.mouse.move(bx.x+40,bx.y+80);await p.mouse.down();await p.mouse.move(bx.x+200,bx.y+140,{steps:8});await p.mouse.up();
