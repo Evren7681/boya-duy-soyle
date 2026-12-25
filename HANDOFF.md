@@ -7,12 +7,20 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-25.106` (Sprint 18); 2026-12-25'te yayınlandı, 89 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.106` (141 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-25.107` (Sprint 19) |
+| **`main` üzerinde** | `.107` (142 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.107` Sprint 19 "Paylaşılan anılar" (kullanıcı "Planladığın gibi başla": Y1 · J1 · S1 · A · B)**
+   - **Benim Haftam çıktısı (S19-1, Y1):** ebeveyn Özet sekmesi `#pHafta`: Yazdır (`#phPrint`) ve Resim olarak kaydet (`#phPng`), kitap gibi her yaprakta 2 sayfa (`BDS_AT18.bookSvg`); birden çok hafta varsa seçim.
+   - **Kavanoz rafı (S19-2, J1):** 15 yıldızda kavanoz dolar; 15. bilmecede Umi tekerlemesi + kutlama (atolye17 `answer`), dolu kavanozlar Hazinem'de rafta (`.jar-shelf`, yeni dolan parlar; `P.at18.jc`).
+   - **Sen de oku (A, S1):** ebeveyn izniyle (`P.kidRec`, `#phKid`) 5–7 yaş Benim Haftam'da her sayfada büyük mikrofon (`#a14Mic`, en çok 12 sn); kayıt IndexedDB `kv|pid|kitap|sayfa`, sayfa çocuğun sesiyle çalar (`window.BDS_KIDVOICE`). "Kayıtları sil" ebeveyn kartında. 3–4 yaşta yok.
+   - **Kardeş bilmecesi (B):** `gunAdd` müze/foto/tamir anılarını `localStorage bds_sibmem`'e de yazar (4 gün, 12 kayıt); diğer çocuk profilinin bilmecesinde `src:'kardes'` ("Ada onun fotoğrafını çekti!").
+   - **Açılış (S19-3):** `tools/kod-paket-cevir.mjs` `BOL`: Paket 09'un `terrarium-v2-scenes.js` dosyası `studio-paketler-1b.js`'e (teraryum ekranı zaten pk1b'yi bekliyor; boyama şablonları açılışta kalır) → **1698 → 1679 KB** (hedeflenen ~1660'a varılmadı).
+   - **Test dayanıklılığı (S19-4):** `kahraman` arada düşüyordu: test hedef çizimi yalnız ilk noktadan buluyordu, yıldız ile ayın ilk noktası aynı. Artık bütün çizgiler karşılaştırılıyor.
+   - Test `tests/atolye19.cjs` (sahte mikrofonla kayıt dahil).
 1. **`.106` Sprint 18 "Kendi hikâyem" (kullanıcı "Başla" dedi; önerilen seçimler D2 · H1 · K1 · A · B)**
    - **Benim Haftam (A, H1)** `atolye18.js` (`BDS_AT18`, `window.BDS_MY_BOOKS`): her hafta çocuğun kendi kitabı; sayfalar o haftanın anıları (`P.at15.wk`, `gunAdd` artık haftalık da yazar) + boyadığı resimler (`P.days`).
      Kütüphane'de üstte "Benim kitaplarım" rafı (`#a14My`, yeni kitap parlar, Umi haber verir). Kitaplar `P.at18.wb`'de donar, anılar silinse de kalır.
@@ -214,7 +222,8 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
-- **Yeni (.106 sonrası):** (1) Benim Haftam'ı ebeveyn panelinden yazdırma / resim olarak kaydetme (aylık mektuptaki gibi); (2) kavanoz dolunca (15) Umi'nin küçük bir kutlama şarkısı ve yeni kavanoz; (3) açılış payını genişletmek için teraryum sahnelerini (Paket 09) de ekran açılınca yüklemek.
+- **Yeni (.107 sonrası):** (1) Benim Haftam'ı kardeşe "hediye kitap" olarak göndermek (aynı cihaz); (2) Kütüphane'de kitap okurken kelimeye dokununca resmin parlaması (okuma öncesi beceri); (3) açılışta kalan en büyük parça app.js (~700 KB): ebeveyn paneli kodunu ayrı dosyaya almak.
+- **Önceki (.106 sonrası):** (1) Benim Haftam'ı ebeveyn panelinden yazdırma / resim olarak kaydetme (aylık mektuptaki gibi); (2) kavanoz dolunca (15) Umi'nin küçük bir kutlama şarkısı ve yeni kavanoz; (3) açılış payını genişletmek için teraryum sahnelerini (Paket 09) de ekran açılınca yüklemek.
 - **Önceki (.105 sonrası):** (1) Açılışı 1700 KB altına indirmek için Meslekler (Paket 13) ve teraryum sahnelerini oyun listesi/ekran açılınca kaydolacak şekilde gecikmeli dosyaya almak (kayıt sırasını değiştirdiği için ayrı ve dikkatli bir iş); (2) Kasaba Bilmecesi'ne Postane renkleri ve Şenlik eşyaları gibi yeni anı kaynakları, haftalık "bilmece defteri"; (3) 3–4 yaşta "Bugün için" kapılarının ebeveyn panelinden seçilebilmesi.
 - **Yeni (.87 sonrası, yeni plan):** (1) Sprint 2 Premium boyama (S2 ZIP: 120 sayfa, `tools/import-assets.mjs` hazır) + S1 ZIP gelince renkler/ikonlar/Umi-Babi pozları; (2) Sprint 3 öncesi karar: "abla/ağabey" hitabı (cinsiyet etiketi kuralı) ve tek gezinme (🏠 düğmesi kararı); (3) kapalı hesap sunucusu kodu kalsın mı.
 - **Önceki (.86 sonrası):** (1) Sezon 2 odalarından oyun: 104 Dondurma (sipariş edilen tatları külaha diz), 106 Marangoz (4 aletle sırayla oyuncak yap), 102 Baloncuk (baloncuk üfle, patlat, say); (2) köşelerde 9–10 oda oldu: 3–4 yaşta her köşede ilk 6 odayı gösterip "Daha fazla" ile açmak; (3) açılışta en büyük parça hâlâ `app.js`.

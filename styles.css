@@ -4223,9 +4223,9 @@ html.quiet .kr-entry{min-height:96px}html.quiet .kr-et small{display:none}
 #hub .hub-quiz.bye{opacity:0;transform:scale(.96);pointer-events:none}
 #hub .hub-quiz .hq-top{display:flex;align-items:center;gap:12px;margin:0 0 10px}
 #hub .hub-quiz .hq-t{display:flex;flex-direction:column}#hub .hub-quiz .hq-t b{font-size:18px;line-height:1.2}#hub .hub-quiz .hq-t small{font-size:15px}
-#hub .hub-quiz .hq-say{flex:none;min-width:96px;min-height:96px;border:3px solid #1d2a6b;border-radius:22px;background:#ffd84d;color:#1d2a6b;font:inherit;font-weight:800;cursor:pointer}
+#hub .hub-quiz .hq-say{flex:none;min-width:100px;min-height:100px;border:3px solid #1d2a6b;border-radius:22px;background:#ffd84d;color:#1d2a6b;font:inherit;font-weight:800;cursor:pointer}
 #hub .hub-quiz .hq-ic{width:88px;height:88px;flex:none}#hub .hub-quiz .hq-ic svg{width:100%;height:100%}
-#hub .hub-quiz .hq-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}
+#hub .hub-quiz .hq-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}
 #hub .hub-quiz .hq-o{min-height:110px;padding:6px;border:3px solid #7aa6e8;border-radius:22px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
 #hub .hub-quiz .hq-o svg{width:84px;height:84px}
 #hub .hub-quiz .hq-o.dim{opacity:.45}#hub .hub-quiz .hq-o.ok{border-color:#2e9d57;background:#e3f6ea}
