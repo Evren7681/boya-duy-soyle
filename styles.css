@@ -4281,3 +4281,31 @@ html.quiet .kr-entry{min-height:96px}html.quiet .kr-et small{display:none}
 #at7 .a14-mic.rec{background:#e8453c;color:#fff;border-color:#8b1d16}
 #at7 .a14-kvok{font-size:30px}
 #pHafta .ph-kid{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:14px}
+
+/* Sprint 20 · Kitaplar ve kelimeler */
+/* M1 Benim kitaplarım: yatay kayan tek sıra */
+#at7 .a14-covers.a14-my{display:flex;grid-template-columns:none;overflow-x:auto;gap:10px;padding:4px 2px 10px;scroll-snap-type:x proximity}
+#at7 .a14-my .a14-cov{flex:0 0 170px;scroll-snap-align:start}
+/* H1 hediye kitap */
+#at7 .a14-my .a14-cov.gift{border-color:#c2185b;background:#fff0f6}
+#at7 .a14-my .a14-cov.gift .a14-dt{color:#8b1347}
+#at7 .a14-rib{position:absolute;top:-6px;left:-6px;font-size:30px;font-style:normal;filter:drop-shadow(0 2px 0 #fff)}
+#at7 .a14-cov{position:relative}
+#at7 .a14-gf{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:8px 0}
+#at7 .a14-gb{min-width:120px;min-height:96px}
+#at7 .a14-gb.on{background:#e3f6ea;border-color:#2e9d57}
+/* K1 dokunulabilir kelimeler */
+#at7 .a14-say .a14-w{display:inline-block;min-height:44px;padding:2px 3px;margin:0 1px;border:0;border-bottom:3px dotted #7aa6e8;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:6px}
+#at7 .a14-say .a14-w.key{border-bottom-color:#e8a000}
+#at7 .a14-say .a14-w:active,#at7 .a14-say .a14-w:focus-visible{background:#ffd84d}
+#at7 .a14-pg.glow span,#at7 .a14-pg.glow{animation:a14Glow 1.2s ease-out 1}
+@keyframes a14Glow{0%{filter:drop-shadow(0 0 0 #ffd84d)}40%{filter:drop-shadow(0 0 14px #ffd84d) brightness(1.15)}100%{filter:none}}
+@media (prefers-reduced-motion:reduce){#at7 .a14-pg.glow span,#at7 .a14-pg.glow{animation:none;outline:4px solid #ffd84d;border-radius:14px}}
+/* A en sevilen sayfa */
+#at7 .a14-fvs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:8px 0}
+#at7 .a14-fv{width:96px;height:96px;padding:4px;border:3px solid #7aa6e8;border-radius:16px;background:#fff;cursor:pointer;pointer-events:auto}
+#at7 .a14-fv svg{width:100%;height:100%}
+#at7 .a14-fv.on{border-color:#2e9d57;box-shadow:0 0 0 4px #ffd84d}
+/* B uyku öncesi kitap sayfası */
+#stop .st-book{margin-top:8px}
+#at7 .a14-pg.yg span{width:96px;height:96px;cursor:pointer}

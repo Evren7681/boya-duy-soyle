@@ -17,17 +17,21 @@
     mektup:m=>[`You sent a letter to ${m.en}.`,`${cap(m.tr)} dostuna mektup gönderdin.`],bilmece:m=>[`You solved a riddle: ${m.en}!`,`Bir bilmece bildin: ${m.tr}!`]};
   function weekBook(w){const pages=[],seen={};
     const mem=((P.at15&&P.at15.wk)||[]).filter(x=>x&&x.d&&wkOf(x.d)===w&&WT[x.k]);
-    mem.forEach(m=>{const key=m.k+'|'+m.en;if(seen[key]||pages.length>=6)return;seen[key]=1;const [t,tr]=WT[m.k](m);pages.push(m.a?{art:m.a,t,tr}:{pics:['star'],t,tr})});
+    mem.forEach(m=>{const key=m.k+'|'+m.en;if(seen[key]||pages.length>=6)return;seen[key]=1;const [t,tr]=WT[m.k](m);pages.push(m.a?{art:m.a,t,tr,w:m.en}:{pics:['star'],t,tr})});
     const pics=[];Object.keys(P.days||{}).filter(d=>wkOf(d)===w).sort().forEach(d=>((P.days[d]||{}).pics||[]).forEach(id=>{if(!pics.includes(id))pics.push(id)}));
     pics.map(id=>{try{return byId(id)}catch(e){return null}}).filter(p=>p&&p.th!=='numbers'&&p.th!=='letters').slice(-3).forEach(p=>{if(pages.length<8)pages.push({pics:[p.id],t:`You colored a ${p.en}.`,tr:`Bir ${p.tr} boyadın.`})});
     if(pages.length<2)return null;const nm=((typeof prof==='function'&&prof())||{}).name||'';
     const coverPic=(pages.find(p=>p.pics&&p.pics[0]!=='star')||{}).pics,coverArt=(pages.find(p=>p.art)||{}).art;
     return {id:'week_'+w,w,mine:true,title:'My Week',tr:'Benim Haftam',date:wLabel(w),cover:coverPic?coverPic[0]:'star',coverArt:coverPic?null:coverArt||null,
       pages:[{pics:['star'],t:nm?`My week. A book about ${nm}.`:'My week. A book about me.',tr:nm?`Benim haftam. ${nm} hakkında bir kitap.`:'Benim haftam. Benim hakkımda bir kitap.'}].concat(pages,[{pics:['heart'],t:'What a wonderful week!',tr:'Ne güzel bir haftaydı!'}])}}
+  const favCover=b=>{const p=b&&b.fav!=null&&b.pages[b.fav];if(!p)return b;if(p.art){b.coverArt=p.art;b.cover='star'}else if(p.pics){b.cover=p.pics[0];b.coverArt=null}return b};
+  const GK='bds_giftbook',gL=()=>{try{return JSON.parse(localStorage.getItem(GK)||'[]')}catch(e){return []}};
   function myBooks(){if(!P)return [];const s=st(),w=curW();
-    const b=weekBook(w);if(b)s.wb[w]=b;
+    const b=weekBook(w);if(b){const old=s.wb[w];if(old&&old.fav!=null)b.fav=old.fav;s.wb[w]=favCover(b)}
     if(!s.wb[w-1]&&!s.bf){s.bf=1;const p=weekBook(w-1);if(p)s.wb[w-1]=p}// bir kerelik: geçen haftanın kitabı
-    return Object.keys(s.wb).map(Number).sort((a,b)=>b-a).map(k=>s.wb[k])}
+    const own=Object.keys(s.wb).map(Number).sort((a,b)=>b-a).map(k=>s.wb[k]);
+    const gifts=gL().filter(g=>g&&g.to===pid&&g.book).map(g=>Object.assign({},g.book,{gift:true,mine:true,fromName:g.fromName,date:'Kardeşimden · '+g.fromName}));
+    return own.concat(gifts)}
   window.BDS_MY_BOOKS=myBooks;
   // ---------- S18-3 Bilmece Kavanozu (D2) ----------
   const solved=()=>((P&&P.at17&&P.at17.qs)||[]);
@@ -80,12 +84,12 @@
       <text x="40" y="${H-24}" font-size="16" fill="#3a3f63">Yalnız bu telefonda hazırlandı, hiçbir yere gönderilmedi. · Boya Duy Söyle</text></svg>`}
   const loads3=()=>Promise.all(['BDS_AT14','BDS_AT15','BDS_AT16'].map(n=>window[n]&&window[n].load?window[n].load().catch(()=>{}):null)).then(()=>A7.loadAll()).catch(()=>{});
   async function parHafta(){const at=$a('pAy')||$a('pWk');if(!at||!P)return;let c=$a('pHafta');if(!c){at.insertAdjacentHTML('afterend','<div class="card" id="pHafta" data-pt="ozet"></div>');c=$a('pHafta')}
-    const L=myBooks(),b=L[0],kv=st().kv||{},nk=Object.values(kv).reduce((a,x)=>a+x.length,0),can=typeof canRecord==='function'?canRecord():!!(navigator.mediaDevices&&window.MediaRecorder);
+    const L=myBooks().filter(x=>!x.gift),b=L[0],kv=st().kv||{},nk=Object.values(kv).reduce((a,x)=>a+x.length,0),can=typeof canRecord==='function'?canRecord():!!(navigator.mediaDevices&&window.MediaRecorder);
     c.innerHTML=`<h3>Haftanın kitabı: Benim Haftam</h3>${b?`<p class="small" style="margin:0 0 8px">${esc(b.date||'')} haftası · ${b.pages.length} sayfa. Çocuğunuzun bu hafta yaptıklarından kendiliğinden oluşur; Kütüphane'de "Benim kitaplarım" rafındadır.</p>
       <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="phPrint">🖨️ Yazdır</button><button class="btn sm ghost" id="phPng">🖼️ Resim olarak kaydet</button>${L.length>1?`<select id="phBook" aria-label="Kitap seç">${L.map((x,i)=>`<option value="${i}">${esc(x.date||x.tr)}</option>`).join('')}</select>`:''}</div>`:'<p class="small" style="margin:0 0 8px">Çocuğunuz bu hafta oynadıkça (boyama, atölyeler) kitap kendiliğinden oluşur.</p>'}
       <label class="ph-kid"><input type="checkbox" id="phKid"${P.kidRec?' checked':''}${can?'':' disabled'}> 5–7 yaş: çocuğum kitabını kendi sesiyle okuyup kaydedebilsin</label>
       <p class="small" style="margin:4px 0 0">${can?'Kayıtlar yalnız bu cihazda saklanır, hiçbir yere gönderilmez.':'Bu cihaz ses kaydını desteklemiyor.'}${nk?` · ${nk} sayfa kayıtlı <button class="btn sm ghost" id="phKidDel">Kayıtları sil</button>`:''}</p>`}
-  const selBook=()=>{const L=myBooks(),i=+(($a('phBook')||{}).value||0);return L[i]||L[0]};
+  const selBook=()=>{const L=myBooks().filter(x=>!x.gift),i=+(($a('phBook')||{}).value||0);return L[i]||L[0]};
   document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)return;
     if(t.closest('#phPrint')){const b=selBook();if(!b)return;const w=window.open('','_blank');if(!w){try{toast('Yazdırma penceresi açılamadı')}catch(x){}return}await loads3();
       w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Benim Haftam</title><style>body{margin:16px}svg{width:100%;height:auto}</style></head><body>${bookSvg(b)}</body></html>`);w.document.close();setTimeout(()=>{try{w.print()}catch(x){}},300);return}
@@ -96,7 +100,7 @@
   document.addEventListener('change',e=>{if(e.target&&e.target.id==='phKid'){P.kidRec=!!e.target.checked;save();parHafta()}});
   // ---------- A · Sen de oku (S1: her sayfada büyük mikrofon) ----------
   const kvKey=(b,i)=>`kv|${pid}|${b}|${i}`;let KV={b:null,i:0,mr:null};
-  const kvOn=b=>!!(b&&b.mine&&P&&P.kidRec&&!young()&&(typeof canRecord==='function'?canRecord():!!(navigator.mediaDevices&&window.MediaRecorder)));
+  const kvOn=b=>!!(b&&b.mine&&!b.gift&&P&&P.kidRec&&!young()&&(typeof canRecord==='function'?canRecord():!!(navigator.mediaDevices&&window.MediaRecorder)));
   const kvHas=(b,i)=>((st().kv||{})[b]||[]).includes(i);
   function kvUi(b,i){KV.b=b;KV.i=i;let w=$a('a14Kv');const at=$a('a14Read');if(!at)return;if(!kvOn(b)){if(w)w.remove();return}
     if(!w){at.insertAdjacentHTML('afterend','<div class="a14-kv" id="a14Kv"></div>');w=$a('a14Kv')}const rec=!!KV.mr,has=kvHas(b.id,i);
@@ -112,5 +116,24 @@
   window.BDS_KIDVOICE={ui:kvUi,has:(b,i)=>kvOn({mine:1,id:b})&&kvHas(b,i),play:(b,i)=>DB.get(kvKey(b,i)).then(v=>v?playBlob(v).then(()=>true):false).catch(()=>false)};
   SHOW_HOOKS.push(id=>{if(id==='parent')setTimeout(parHafta,120);if(id!=='at7'&&KV.mr){try{KV.mr.stop()}catch(e){}}});
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#pTabs [data-pt="ozet"]'))setTimeout(parHafta,40)});
-  window.BDS_AT18={myBooks,weekBook,jar,kapi,sofraQ,curW,bookSvg,parHafta};
+  // ---------- Sprint 20 · A kapak seçimi, S20-1 kardeşe hediye (H1), B uyku öncesi kitap sayfası ----------
+  function setCover(b,i){if(!b||b.gift||!b.pages[i])return b;const s=st(),k=b.w;if(k==null||!s.wb[k])return b;s.wb[k].fav=i;favCover(s.wb[k]);save();return s.wb[k]}
+  const sibs=()=>(typeof profiles!=='undefined'?profiles:[]).filter(x=>x&&x.id!==pid).slice(0,3);
+  function giftUi(b){const at=$a('a14Read');if(!at||!b||b.gift)return;let w=$a('a14Gf');const S2=sibs();if(!S2.length){if(w)w.remove();return}
+    if(!w){($a('a14Kv')||at).insertAdjacentHTML('afterend','<div class="a14-gf" id="a14Gf"></div>');w=$a('a14Gf')}const sent=gL().filter(g=>g.from===pid&&g.book&&g.book.w===b.w).map(g=>g.to);
+    w.innerHTML=S2.map(x=>`<button class="a7-b a14-gb${sent.includes(x.id)?' on':''}" data-gift="${esc(x.id)}" aria-label="${esc(x.name||'Kardeşim')} için hediye et">${qBtn('🎁',(x.name||'Kardeşim').slice(0,12))}</button>`).join('')}
+  document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const g=t.closest('[data-gift]');if(!g||!P)return;const to=g.dataset.gift,L=myBooks().filter(x=>!x.gift),
+    sel=document.querySelector('#a14My .a14-cov.on'),b=(sel&&L.find(x=>x.id===sel.dataset.kb))||L[0];if(!b)return;
+    const nm=((typeof prof==='function'&&prof())||{}).name||'Kardeşin',copy={id:'gift_'+pid+'_'+b.w,w:b.w,title:b.title,tr:'Benim Haftam',cover:b.cover,coverArt:b.coverArt,pages:b.pages};
+    const G=gL().filter(x=>!(x.to===to&&x.book&&x.book.id===copy.id));G.push({to,from:pid,fromName:String(nm).slice(0,14),book:copy,t:Date.now()});
+    try{localStorage.setItem(GK,JSON.stringify(G.slice(-12)))}catch(x){}SFX.ok();g.classList.add('on');const tn=(sibs().find(x=>x.id===to)||{}).name||'';
+    guide(`What a kind gift! ${tn} will find your book in the library.`,`Ne güzel bir hediye! ${tn} kitabını kütüphanede bulacak.`)});
+  function stopBook(){const box=document.querySelector('#stop .box');if(!box||!P)return;let c=$a('stopBook');const b=myBooks().filter(x=>!x.gift)[0];
+    if(!b){if(c)c.remove();return}const C=b.pages.filter((p,i)=>i>0&&i<b.pages.length-1),pg=C[Math.floor(Date.now()/864e5)%C.length]||b.pages[0];
+    if(!c){const at=$a('stopGun')||$a('stopWords');(at||box.lastElementChild).insertAdjacentHTML('afterend','<section class="gun-c st-book" id="stopBook" aria-label="Bu haftanın kitabı"></section>');c=$a('stopBook')}
+    c._pg=pg;const draw=()=>{c.innerHTML=`<span class="gun-im" aria-hidden="true">${pgArt(pg)}</span><div class="gun-t"><b lang="en">${esc(pg.t)}</b><span>${esc(pg.tr)}</span></div><button class="gun-say" id="stopBookSay" aria-label="Umi okusun">${qBtn('📖','Umi okusun')}</button>`};draw();
+    loads3().then(()=>{if($a('stopBook'))draw()})}
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#stopBookSay')){const c=$a('stopBook');if(c&&c._pg){SFX.tap();guide(c._pg.t,c._pg.tr)}}});
+  SHOW_HOOKS.push(id=>{if(id==='stop')setTimeout(stopBook,120)});
+  window.BDS_AT18={myBooks,weekBook,jar,kapi,sofraQ,curW,bookSvg,parHafta,setCover,giftUi,stopBook};
 })();

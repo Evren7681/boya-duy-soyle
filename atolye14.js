@@ -93,31 +93,47 @@
   const books=()=>{let X=[],M=[];try{X=window.BDS_EXTRA_BOOKS?BDS_EXTRA_BOOKS():[]}catch(e){}try{M=window.BDS_MY_BOOKS?BDS_MY_BOOKS():[]}catch(e){}return M.concat(X).concat((typeof STORIES!=='undefined'?STORIES:[]).filter(s=>{try{return !isLocked(s)}catch(e){return true}}).slice(0,8))};
   function kitap(){H.title('Kütüphane Köşesi');try{window.BDS_AT16&&BDS_AT16.load().catch(()=>{});window.BDS_AT15&&BDS_AT15.load().catch(()=>{})}catch(e){}S={k:'kitap',b:null,i:0};const R=st().rd;
     // Sprint 18 (H1): "Benim kitaplarım" rafı: çocuğun kendi haftalık kitapları, kapakta kendi boyadığı resim
-    const cov=b=>`<button class="a14-cov${R[b.id]?' read':''}${b.mine&&!R[b.id]?' new':''}" data-kb="${b.id}" aria-label="${esc(b.tr)}${b.date?' '+esc(b.date):''}${R[b.id]?' (okundu)':''}"><span class="a14-cvi" aria-hidden="true">${b.coverArt?art(b.coverArt):svgOf(byId(b.cover))}</span><b>${esc(b.tr)}</b><small lang="en">${esc(b.title)}</small>${b.date?`<i class="a14-dt">${esc(b.date)}</i>`:''}${R[b.id]?`<span class="a14-bm" aria-hidden="true">${art('b_mark')}</span>`:''}</button>`;
-    const BK=books(),MY=BK.filter(b=>b.mine),OT=BK.filter(b=>!b.mine);
+    const cov=b=>`<button class="a14-cov${R[b.id]?' read':''}${b.mine&&!R[b.id]?' new':''}${b.gift?' gift':''}" data-kb="${b.id}" aria-label="${esc(b.tr)}${b.date?' '+esc(b.date):''}${R[b.id]?' (okundu)':''}"><span class="a14-cvi" aria-hidden="true">${b.coverArt?art(b.coverArt):svgOf(byId(b.cover))}</span><b>${esc(b.tr)}</b><small lang="en">${esc(b.title)}</small>${b.date?`<i class="a14-dt">${esc(b.date)}</i>`:''}${b.gift?'<i class="a14-rib" aria-hidden="true">🎀</i>':''}${R[b.id]?`<span class="a14-bm" aria-hidden="true">${art('b_mark')}</span>`:''}</button>`;
+    const BK=books(),MY=BK.filter(b=>b.mine).sort((x,y)=>(R[x.id]?1:0)-(R[y.id]?1:0)),OT=BK.filter(b=>!b.mine);// Sprint 20 (M1): okunmamış başta
     body().innerHTML=`${MY.length?`<h3 class="a14-myh"><span aria-hidden="true">📗</span> Benim kitaplarım <small lang="en">My books</small></h3><div class="a14-covers a14-my" id="a14My">${MY.map(cov).join('')}</div>`:''}<div class="a14-covers" id="a14Cov">${OT.map(cov).join('')}</div>
       <div class="a7-stage a14-read" id="a14Read">${bg('s_nook')}<span class="a14-kick">Umi okuyor</span><span class="a7-ch a7-chL">${art('c_umi_read')}</span><div class="a14-pg" id="a14Pg" aria-hidden="true"></div>
         <div class="a14-say" id="a14Say" aria-live="polite"><b>Pick a book!</b><small>Bir kitap seç!</small></div>
         <div class="a14-ctl"><button class="a14-rb" id="a14Again" aria-label="Tekrar dinle" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9a4 4 0 0 1 0 6" fill="none"/></svg></button><button class="a14-rb a14-nx" id="a14Next" aria-label="Sonraki sayfa" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none"/></svg></button></div></div>
       <div class="a14-fam" id="a14Fam" hidden><button class="a7-b" data-kfam="0">${qBtn('🐰','Umi okusun')}</button><button class="a7-b" data-kfam="1">${qBtn('🏠','Ailem okusun')}</button></div>
       <div class="a7-row">${back}</div>`;
-    if(MY.some(b=>!R[b.id]))guide('Look! A new book about you: My Week!','Bak! Senin hakkında yeni bir kitap var: Benim Haftam!');else guide('Pick a book! I will read it to you.','Bir kitap seç! Sana ben okuyayım.')}
+    const GF=MY.find(b=>b.gift&&!R[b.id]);if(GF)guide(`Look! ${GF.fromName} sent you a book!`,`Bak! ${GF.fromName} sana bir kitap gönderdi!`);
+    else if(MY.some(b=>!R[b.id]))guide('Look! A new book about you: My Week!','Bak! Senin hakkında yeni bir kitap var: Benim Haftam!');else guide('Pick a book! I will read it to you.','Bir kitap seç! Sana ben okuyayım.')}
   // Birlikte Oku: bu kitapta ailenin kaydı varsa seçim düğmeleri görünür; "Ailem okusun"da kayıtlı sayfalar ailenin sesiyle çalar
   function famUi(){const F=window.BDS_FAM,w=$a('a14Fam');if(!w||!S||!S.b)return;const has=!!(F&&F.has(S.b.id));w.hidden=!has;if(!has)S.fam=false;
     w.querySelectorAll('[data-kfam]').forEach(x=>x.classList.toggle('on',(x.dataset.kfam==='1')===!!S.fam))}
-  function kOpen(id){const b=books().find(x=>x.id===id);if(!b||!S||S.k!=='kitap')return;SFX.tap();S.b=b;S.i=0;
+  function kOpen(id){const b=books().find(x=>x.id===id);if(!b||!S||S.k!=='kitap')return;SFX.tap();['a14Fv','a14Gf'].forEach(x=>{const e=$a(x);if(e)e.remove()});S.b=b;S.i=0;
     document.querySelectorAll('.a14-cov').forEach(x=>x.classList.toggle('on',x.dataset.kb===id));$a('a14Again').disabled=false;$a('a14Next').disabled=false;
     const r=$a('a14Read');if(r&&r.scrollIntoView)try{r.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}S.fam=!!(window.BDS_FAM&&BDS_FAM.has(id));famUi();kPage()}
   function kPage(){const b=S.b,pg=b.pages[S.i];if(!pg)return kEnd();
     $a('a14Pg').innerHTML=pg.art?`<span>${art(pg.art)}</span>`:(pg.pics||[]).slice(0,3).map(p=>`<span>${svgOf(byId(p))}</span>`).join('');
-    $a('a14Say').innerHTML=`<b>${esc(pg.t)}</b><small>${esc(pg.tr)}</small>`;$a('a14Next').setAttribute('aria-label',S.i===b.pages.length-1?'Bitir':'Sonraki sayfa');
+    // Sprint 20 (K1): 5–7 yaşta kelimelere dokunulur (resmin kelimesi resmi parlatır); 3–4 yaşta resme dokunulur
+    const pw=kWord(pg);S.pw=pw;$a('a14Pg').classList.toggle('yg',young()&&!!pw);
+    $a('a14Say').innerHTML=young()?`<b>${esc(pg.t)}</b><small>${esc(pg.tr)}</small>`:`<b>${String(pg.t).split(' ').map((w,j)=>{const c=w.replace(/[^A-Za-z'-]/g,'');return c?`<button class="a14-w${pw&&c.toLowerCase()===pw.toLowerCase().split(' ').pop()?' key':''}" data-kw="${j}">${esc(w)}</button>`:esc(w)}).join(' ')}</b><small>${esc(pg.tr)}</small>`;$a('a14Next').setAttribute('aria-label',S.i===b.pages.length-1?'Bitir':'Sonraki sayfa');
     try{window.BDS_KIDVOICE&&BDS_KIDVOICE.ui(b,S.i)}catch(e){}// Sprint 19: Sen de oku (çocuğun sesi)
     speak(pg);try{const w=byId((pg.pics||[])[0]);if(w)heard(w.en,w.tr,'kitap')}catch(e){}}
+  function kWord(pg){try{if(pg.w)return pg.w;const p=byId((pg.pics||[])[0]);return p&&pg.pics[0]!=='star'&&pg.pics[0]!=='heart'?p.en:''}catch(e){return ''}}
+  function kGlow(){const g=$a('a14Pg');if(!g)return;g.classList.remove('glow');void g.offsetWidth;g.classList.add('glow');setTimeout(()=>g.classList.remove('glow'),1300)}
+  document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!S||S.k!=='kitap'||!S.b)return;const w=t.closest('[data-kw]');
+    if(w){const c=w.textContent.replace(/[^A-Za-z'-]/g,'');if(!c)return;SFX.tap();try{say(c)}catch(x){}if(w.classList.contains('key')){kGlow();try{const p=byId((S.b.pages[S.i].pics||[])[0]);if(p)heard(p.en,p.tr,'kitap')}catch(x){}}return}
+    if(t.closest('#a14Pg')&&young()&&S.pw){SFX.tap();try{say(S.pw)}catch(x){}kGlow()}
+    const f=t.closest('[data-kfv]');if(f&&window.BDS_AT18){SFX.ok();S.b=BDS_AT18.setCover(S.b,+f.dataset.kfv)||S.b;guide('What a lovely page! It is your cover now.','Ne güzel sayfa! Artık kitabının kapağı o.');kitapRefresh()}});
+  function kitapRefresh(){const b=S&&S.b;if(!b)return;const nb=books().find(x=>x.id===b.id)||b,c=document.querySelector(`.a14-cov[data-kb="${b.id}"] .a14-cvi`);if(c)c.innerHTML=nb.coverArt?art(nb.coverArt):svgOf(byId(nb.cover));
+    document.querySelectorAll('[data-kfv]').forEach(x=>x.classList.toggle('on',+x.dataset.kfv===nb.fav))}
   function speak(pg){const b=S.b,i=S.i;const KV=window.BDS_KIDVOICE;if(b.mine&&KV&&KV.has(b.id,i)){KV.play(b.id,i).then(ok=>{if(!ok&&S&&S.b===b&&S.i===i)guide(pg.t,pg.tr)});return}
     if(S.fam&&window.BDS_FAM)BDS_FAM.play(b.id,i).then(ok=>{if(!ok&&S&&S.b===b&&S.i===i)guide(pg.t,pg.tr)});else guide(pg.t,pg.tr)}
   function kEnd(){const b=S.b,R=st().rd,firstBook=!R[b.id];R[b.id]=dk();save();gun('kitap',b.title,b.tr,'b_book');SFX.win();guide('The end! Shall we read another one?','Bitti! Bir tane daha okuyalım mı?');
     $a('a14Pg').innerHTML=`<span>${art('b_book')}</span>`;$a('a14Say').innerHTML='<b>The end!</b><small>Bitti! Başka bir kapağa dokun.</small>';$a('a14Next').disabled=true;
     const c=document.querySelector(`.a14-cov[data-kb="${b.id}"]`);if(c&&!c.classList.contains('read')){c.classList.add('read');c.insertAdjacentHTML('beforeend',`<span class="a14-bm" aria-hidden="true">${art('b_mark')}</span>`)}
+    // Sprint 20 (A): 5–7 yaşta en sevilen sayfa kapak olur; kendi kitabı kardeşe hediye edilebilir (H1)
+    if(b.mine&&!b.gift){const C=b.pages.map((p,i)=>({p,i})).filter(x=>x.i>0&&x.i<b.pages.length-1);
+      if(!young()&&C.length>1){let fw=$a('a14Fv');if(!fw){$a('a14Read').insertAdjacentHTML('afterend','<div class="a14-fvs" id="a14Fv" role="group" aria-label="En sevdiğin sayfa"></div>');fw=$a('a14Fv')}fw.innerHTML=C.slice(0,6).map(x=>`<button class="a14-fv" data-kfv="${x.i}" aria-label="Sayfa ${x.i+1}">${x.p.art?art(x.p.art):svgOf(byId(x.p.pics[0]))}</button>`).join('');
+        $a('a14Say').innerHTML='<b>Which page did you like best?</b><small>En çok hangi sayfayı sevdin? Dokun, kapağın olsun.</small>';setTimeout(()=>guide('Which page did you like best?','En çok hangi sayfayı sevdin?'),2600)}
+      try{window.BDS_AT18&&BDS_AT18.giftUi(b)}catch(e){}}
     if(firstBook&&!$a('a7Done')){const first=H.badge('kitap');H.done(first?'m_book':'','Minik okur','Little reader','kitap',()=>kitap())}}
 
   // ---------- olaylar ----------
