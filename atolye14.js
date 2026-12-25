@@ -72,6 +72,7 @@
     $a('a14Bub').innerHTML=`<b>${esc(en)}</b><small>${esc(tr)}</small>`;guide(en,tr)}
   function pPick(i){if(!S||S.k!=='posta'||S.lock)return;const h=S.hs[i],T=S.hs[S.t],b=document.querySelector(`[data-pd="${i}"]`);if(!h||!b)return;
     if(i===S.t){S.lock=true;SFX.ok();b.classList.add('open');const m=$a('a14Mail');m.classList.add('sent');guide('Thank you! Here is your letter!','Teşekkürler! Mektubun geldi!');
+      try{const pc=st().pc=st().pc||[];if(!pc.includes(T.c[0])){pc.push(T.c[0]);save()}}catch(e){}// Sprint 18: bilmece kaynağı
       try{H.hw(T.c[0],T.c[1],'posta');if(T.no!=null)H.hw(NUM[T.no][0],NUM[T.no][1],'posta');H.hw('letter','mektup','posta')}catch(e){}
       S.n++;setTimeout(()=>{if(!S||S.k!=='posta')return;S.lock=false;$a('a14Mail').classList.remove('sent');pNext()},1500);return}
     SFX.tap();S.tries++;b.classList.add('dim');
@@ -89,15 +90,18 @@
     m.addEventListener('pointerup',up);m.addEventListener('pointercancel',()=>{o=null;m.classList.remove('drag');m.style.transform=''})}
 
   // ---------- 3) Kütüphane Köşesi: kapak ızgarası + Umi okuyor ----------
-  const books=()=>{let X=[];try{X=window.BDS_EXTRA_BOOKS?BDS_EXTRA_BOOKS():[]}catch(e){}return X.concat((typeof STORIES!=='undefined'?STORIES:[]).filter(s=>{try{return !isLocked(s)}catch(e){return true}}).slice(0,8))};
-  function kitap(){H.title('Kütüphane Köşesi');try{window.BDS_AT16&&BDS_AT16.load().catch(()=>{})}catch(e){}S={k:'kitap',b:null,i:0};const R=st().rd;
-    body().innerHTML=`<div class="a14-covers" id="a14Cov">${books().map(b=>`<button class="a14-cov${R[b.id]?' read':''}" data-kb="${b.id}" aria-label="${esc(b.tr)}${R[b.id]?' (okundu)':''}"><span class="a14-cvi" aria-hidden="true">${svgOf(byId(b.cover))}</span><b>${esc(b.tr)}</b><small lang="en">${esc(b.title)}</small>${R[b.id]?`<span class="a14-bm" aria-hidden="true">${art('b_mark')}</span>`:''}</button>`).join('')}</div>
+  const books=()=>{let X=[],M=[];try{X=window.BDS_EXTRA_BOOKS?BDS_EXTRA_BOOKS():[]}catch(e){}try{M=window.BDS_MY_BOOKS?BDS_MY_BOOKS():[]}catch(e){}return M.concat(X).concat((typeof STORIES!=='undefined'?STORIES:[]).filter(s=>{try{return !isLocked(s)}catch(e){return true}}).slice(0,8))};
+  function kitap(){H.title('Kütüphane Köşesi');try{window.BDS_AT16&&BDS_AT16.load().catch(()=>{});window.BDS_AT15&&BDS_AT15.load().catch(()=>{})}catch(e){}S={k:'kitap',b:null,i:0};const R=st().rd;
+    // Sprint 18 (H1): "Benim kitaplarım" rafı: çocuğun kendi haftalık kitapları, kapakta kendi boyadığı resim
+    const cov=b=>`<button class="a14-cov${R[b.id]?' read':''}${b.mine&&!R[b.id]?' new':''}" data-kb="${b.id}" aria-label="${esc(b.tr)}${R[b.id]?' (okundu)':''}"><span class="a14-cvi" aria-hidden="true">${b.coverArt?art(b.coverArt):svgOf(byId(b.cover))}</span><b>${esc(b.tr)}</b><small lang="en">${esc(b.title)}</small>${R[b.id]?`<span class="a14-bm" aria-hidden="true">${art('b_mark')}</span>`:''}</button>`;
+    const BK=books(),MY=BK.filter(b=>b.mine),OT=BK.filter(b=>!b.mine);
+    body().innerHTML=`${MY.length?`<h3 class="a14-myh"><span aria-hidden="true">📗</span> Benim kitaplarım <small lang="en">My books</small></h3><div class="a14-covers a14-my" id="a14My">${MY.map(cov).join('')}</div>`:''}<div class="a14-covers" id="a14Cov">${OT.map(cov).join('')}</div>
       <div class="a7-stage a14-read" id="a14Read">${bg('s_nook')}<span class="a14-kick">Umi okuyor</span><span class="a7-ch a7-chL">${art('c_umi_read')}</span><div class="a14-pg" id="a14Pg" aria-hidden="true"></div>
         <div class="a14-say" id="a14Say" aria-live="polite"><b>Pick a book!</b><small>Bir kitap seç!</small></div>
         <div class="a14-ctl"><button class="a14-rb" id="a14Again" aria-label="Tekrar dinle" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9a4 4 0 0 1 0 6" fill="none"/></svg></button><button class="a14-rb a14-nx" id="a14Next" aria-label="Sonraki sayfa" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none"/></svg></button></div></div>
       <div class="a14-fam" id="a14Fam" hidden><button class="a7-b" data-kfam="0">${qBtn('🐰','Umi okusun')}</button><button class="a7-b" data-kfam="1">${qBtn('🏠','Ailem okusun')}</button></div>
       <div class="a7-row">${back}</div>`;
-    guide('Pick a book! I will read it to you.','Bir kitap seç! Sana ben okuyayım.')}
+    if(MY.some(b=>!R[b.id]))guide('Look! A new book about you: My Week!','Bak! Senin hakkında yeni bir kitap var: Benim Haftam!');else guide('Pick a book! I will read it to you.','Bir kitap seç! Sana ben okuyayım.')}
   // Birlikte Oku: bu kitapta ailenin kaydı varsa seçim düğmeleri görünür; "Ailem okusun"da kayıtlı sayfalar ailenin sesiyle çalar
   function famUi(){const F=window.BDS_FAM,w=$a('a14Fam');if(!w||!S||!S.b)return;const has=!!(F&&F.has(S.b.id));w.hidden=!has;if(!has)S.fam=false;
     w.querySelectorAll('[data-kfam]').forEach(x=>x.classList.toggle('on',(x.dataset.kfam==='1')===!!S.fam))}

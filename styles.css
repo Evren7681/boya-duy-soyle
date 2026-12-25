@@ -4236,3 +4236,34 @@ html.quiet .kr-entry{min-height:96px}html.quiet .kr-et small{display:none}
 @media (min-width:700px){#at7 .a7-doors.a7-today{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #at7 .a7-doors.a7-today .a7-room{min-height:150px}
 #at7 .a7-doors.a7-today .a7-ri{width:78px;height:78px}
+
+/* Sprint 18 · Kendi hikâyem */
+/* H1 Benim kitaplarım (Kütüphane) */
+#at7 .a14-myh{margin:4px 0 6px;font-size:18px;display:flex;align-items:center;gap:6px}
+#at7 .a14-myh small{font-size:13px;opacity:.85}
+#at7 .a14-my{margin-bottom:12px}
+#at7 .a14-my .a14-cov{border-color:#2e9d57;background:#effaf3}
+#at7 .a14-my .a14-cov.new{box-shadow:0 0 0 5px #ffd84d}
+/* bilmece seçeneklerinde kitap kapağı */
+#hub .hub-quiz .hq-book{display:flex;width:84px;height:96px;border:4px solid #1d2a6b;border-radius:6px 14px 14px 6px;background:#fff;align-items:center;justify-content:center}
+#hub .hub-quiz .hq-book svg{width:70px;height:70px}
+/* D2 Bilmece kavanozu (Hazinem) */
+.hz-jar{display:flex;gap:12px;align-items:center;margin:10px 0;padding:10px;border:3px solid #1d2a6b;border-radius:22px;background:#fffdf7;color:#1d2a6b}
+.hz-jar .jar-v{position:relative;flex:none;width:96px}
+.hz-jar .jar-v svg{width:96px;height:112px;display:block}
+.hz-jar .jar-n{position:absolute;right:-4px;top:-4px;min-width:30px;padding:2px 6px;border-radius:14px;background:#2B2A4C;color:#fff;font-size:15px;text-align:center}
+.hz-jar .jar-t{flex:1;min-width:0}
+.hz-jar .jar-t>b{display:block;font-size:17px;margin:0 0 6px}
+.hz-jar .jar-t>b small{font-size:13px;font-weight:600}
+.hz-jar .jar-l{display:flex;gap:8px;overflow-x:auto;padding:2px}
+.hz-jar .jar-i{flex:none;width:96px;height:96px;padding:6px;border:3px solid #7aa6e8;border-radius:18px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.hz-jar .jar-i svg{width:76px;height:76px}
+.hz-jar .jar-i .hq-book{display:flex;width:70px;height:80px;border:3px solid #1d2a6b;border-radius:4px 10px 10px 4px;align-items:center;justify-content:center}
+.hz-jar .jar-i .hq-book svg{width:56px;height:56px}
+/* K1 ebeveyn kapı seçimi */
+#pKapi .pk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+#pKapi .pk-r{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;min-height:96px;border:2px solid #c9cfe6;border-radius:14px;background:#fff;color:#1d2a6b;font:inherit;cursor:pointer}
+#pKapi .pk-r svg{width:44px;height:44px}
+#pKapi .pk-r small{font-size:11px;line-height:1.15;text-align:center}
+#pKapi .pk-r.on{border:3px solid #2e9d57;background:#e3f6ea}
+.sof-bq{border-top:2px dashed #c9cfe6;margin-top:8px;padding-top:4px}

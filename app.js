@@ -5401,7 +5401,8 @@ $('jbBody').addEventListener('click',e=>{if(!JB)return;const t=e.target;
 RENDER.jobs=()=>{if(!JB)openJobs();else jbRender()};
 KIDS.push('jobs');
 GDEF.jobs={cat:'dunya',tr:'Meslekler',en:'Jobs',ic:'bear',nw:1,scr:1,d:'Umi kostüm giyer, atölyede oynar'};GAMES.jobs=()=>{run=null;runBar();openJobs()};
-if(!jbOn()){delete GDEF.jobs;delete GAMES.jobs}else Object.values(AGE).forEach(a=>{if(a.g&&!a.g.includes('jobs'))a.g.splice(a.g.indexOf('garage')+1,0,'jobs')});
+// Sprint 18: Paket 13 studio-paketler-1b.js'te; oyun yalnız hareket kiti (14) yoksa çıkar, açılınca pk1b beklenir
+if(!mo14()){delete GDEF.jobs;delete GAMES.jobs}else Object.values(AGE).forEach(a=>{if(a.g&&!a.g.includes('jobs'))a.g.splice(a.g.indexOf('garage')+1,0,'jobs')});
 
 // ---- Paket 15: Meslek Maceraları rafı + canlı oynatıcı (4 sahne, mini-eylem, 5–7 yaşta 2 komik seçim) ----
 // üç hikâye ailesi tek oynatıcıda: job (Paket 15, meslek atölyesi), fest (Paket 18, kukla sahnesi), explore (Paket 21, çiftlik/okyanus/uzay sahnesi)
@@ -5539,7 +5540,7 @@ function bekle(pr){let t=setTimeout(()=>{t=0;let w=$('bdsWait');if(!w){document.
 {const _s1=show;show=function(id,o){if(!pk1bOn()&&PK1B_SCR.has(id)){bekle(pk1b()).then(()=>_s1(id,o));return}return _s1(id,o)}}
 SHOW_HOOKS.push(id=>{if(id==='parent'||id==='who')pk4()});  // 58–72: ebeveyn paneli / Kim oynuyor açılınca
 // ekranı kuran işlevler de paket gelmeden çalışmasın (yoksa ekran paketsiz düzenle kurulur): dosya gelince aynı çağrıyı yapar
-for(const n of ['openTailor','openGarage','openPtale','openPjTale']){const f=globalThis[n];if(typeof f!=='function')continue;globalThis[n]=function(...a){if(!pk1bOn()){bekle(pk1b()).then(()=>globalThis[n](...a));return}return f.apply(this,a)}}
+for(const n of ['openTailor','openGarage','openPtale','openPjTale','openJobs']){const f=globalThis[n];if(typeof f!=='function')continue;globalThis[n]=function(...a){if(!pk1bOn()){bekle(pk1b()).then(()=>globalThis[n](...a));return}return f.apply(this,a)}}
 // sayfa açıldıktan (load) kısa süre sonra indirilir: ilk ekranın indirme ve çizim bütçesine girmez; daha erken dokunuşta ekranlar dosyayı bekler
 // Sprint 10: ilk ekran çizildikten sonra (açılışı yavaşlatmasın); o ekranlar açılmadan önce show() yine bekler
 {const go=()=>setTimeout(pk1b,200);const w=()=>{const on=document.querySelector('.scr.on');if(on&&on.getBoundingClientRect().height>100)return requestAnimationFrame(()=>requestAnimationFrame(go));if(performance.now()>8000)return go();requestAnimationFrame(w)};if(document.readyState==='complete')w();else addEventListener('load',w,{once:true})}

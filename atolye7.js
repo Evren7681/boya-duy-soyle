@@ -46,8 +46,11 @@
   function menu(){S=null;$a('a7H').textContent='Kasaba Atölyeleri';const sr=suggest();sug=sr&&sr.k;const vc=st().vc||{},isNew=sr&&!vc[sr.k];
     const all=ROOMS.map(([k,i,tr,en])=>({k,i,tr,en})).concat(EXTRA.map(r=>({k:r.k,i:r.i,tr:r.tr,en:r.en})));
     const tour=isNew?`<div class="a7-tour" role="note"><b lang="en">A new place: ${esc(sr.en)}!</b><span>Yeni bir yer var: ${esc(sr.tr)}! Parlayan kapıya dokun.</span></div>`:'';
-    if(young()&&!allOpen){const fav=all.filter(r=>r.k!==sug).sort((x,y)=>(vc[y.k]||0)-(vc[x.k]||0));const T=[sr].concat(fav).filter(Boolean).slice(0,4);
-      body().innerHTML=tour+`<h3 class="a7-shelf"><span aria-hidden="true">⭐</span> Bugün için <small lang="en">For today</small></h3><div class="a7-menu a7-doors a7-today">${T.map(r=>roomBtn([r.k,r.i,r.tr,r.en])).join('')}</div>
+    if(young()&&!allOpen){const fav=all.filter(r=>r.k!==sug).sort((x,y)=>(vc[y.k]||0)-(vc[x.k]||0));
+      // Sprint 18 (K1): ebeveyn panelinden seçilen kapılar önce; seçilmediyse önerilen + en sevilenler
+      const pick=(st().today||[]).map(k=>all.find(r=>r.k===k)).filter(Boolean).slice(0,4);const T=pick.length?pick:[sr].concat(fav).filter(Boolean).slice(0,4);
+      if(pick.length&&!pick.some(r=>r.k===sug))sug=null;
+      body().innerHTML=(sug?tour:'')+`<h3 class="a7-shelf"><span aria-hidden="true">⭐</span> Bugün için <small lang="en">For today</small></h3><div class="a7-menu a7-doors a7-today">${T.map(r=>roomBtn([r.k,r.i,r.tr,r.en])).join('')}</div>
         <div class="a7-row"><button class="a7-b a7-all" id="a7All" aria-label="Tüm atölyeler">${qBtn('🏘️','Tüm atölyeler')}</button></div>`}
     else body().innerHTML=tour+`<h3 class="a7-shelf"><span aria-hidden="true">🏘️</span> Kasaba işleri <small lang="en">Town jobs</small></h3><div class="a7-menu a7-doors">${ROOMS.map(roomBtn).join('')}</div>`+
       SHELVES.map(([raf,ic,tr,en])=>{const R=EXTRA.filter(r=>(r.raf||'saglik')===raf);return R.length?`<h3 class="a7-shelf"><span aria-hidden="true">${ic}</span> ${tr} <small lang="en">${en}</small></h3><div class="a7-menu a7-doors">${R.map(r=>roomBtn([r.k,r.i,r.tr,r.en])).join('')}</div>`:''}).join('');
@@ -237,7 +240,7 @@
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#pAtPrint')){sLoad().then(printCards).catch(printCards)}});
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#pPasPrint')){loadAll().then(printPas).catch(printPas)}});
   SHOW_HOOKS.push(id=>{if(id==='parent'){parCard();sLoad().catch(()=>{})}});
-  window.BDS_AT7={open,menu,suggest,showAll:()=>{allOpen=true;menu()},season,words,revDue,revDone,stamps,weekTry,xLoad,get state(){return S},st,
+  window.BDS_AT7={open,menu,suggest,roomList:()=>roomList(),loadAll:()=>loadAll(),showAll:()=>{allOpen=true;menu()},season,words,revDue,revDone,stamps,weekTry,xLoad,get state(){return S},st,
     // Sprint 8 ortak yardımcılar
     addRoom:r=>{if(!EXTRA.some(x=>x.k===r.k))EXTRA.push(r)},addBadge:b=>BADGES.push(b),addMilestone:m=>MS_EXTRA.push(m),
     h:{art,bg,badge,hw,done:(bk,tr,en,room,again)=>done(bk,tr,en,room,again),body,title:t=>{$a('a7H').textContent=t},sh,setState:x=>{S=x}}};

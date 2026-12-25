@@ -49,6 +49,7 @@
     const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}">${parts.join('')}</svg>`;
     try{const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();const c=document.createElement('canvas');c.width=W;c.height=Hh;c.getContext('2d').drawImage(im,0,0,W,Hh);
       addDiary(c.toDataURL('image/png'),{w:'my carnival',build:1})}catch(e){}
+    try{const si=st().si=st().si||[];S.items.forEach(it=>{if(!si.includes(it.k))si.push(it.k)})}catch(e){}// Sprint 18: bilmece kaynağı
     st().sn++;save();gun('senlik','carnival','şenlik','f_wheel');SFX.win();guide('Let the carnival begin! Your carnival is on your art wall.','Şenlik başlasın! Şenliğin Sanat Duvarına asıldı.');try{celebrate(()=>{})}catch(e){}
     const first=H.badge('senlik');H.done(first?'m_senlik':'','Şenlik ustası','Carnival maker','senlik',()=>senlik())}
 

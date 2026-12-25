@@ -3,7 +3,7 @@
 // B Aile Görev Kartı ("Yaptık" → yaprak), S17-4 #at7 atölyeleri arasında data-* ad çakışması yok.
 const fs=require('fs'),path=require('path');const {chromium}=require('playwright');const srv=require('./serve.cjs');const open=require('./s5-ortak.cjs');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const E=(p,f,a)=>p.evaluate(f,a);
-  {const R=path.join(__dirname,'..'),M={};for(const f of ['atolye7.js','atolye8.js','atolye14.js','atolye15.js','atolye16.js','atolye17.js']){const s=fs.readFileSync(path.join(R,f),'utf8');
+  {const R=path.join(__dirname,'..'),M={};for(const f of ['atolye7.js','atolye8.js','atolye14.js','atolye15.js','atolye16.js','atolye17.js','atolye18.js']){const s=fs.readFileSync(path.join(R,f),'utf8');
       new Set([...s.matchAll(/closest\(['"]\[data-([a-z0-9-]+)/g)].map(m=>m[1])).forEach(n=>(M[n]=M[n]||[]).push(f))}
     for(const [n,F] of Object.entries(M))if(F.length>1)fail(`data-${n} birden çok atölyede dinleniyor: ${F.join(', ')}`)}
   const U=await srv.start();const b=await chromium.launch();
