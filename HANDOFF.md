@@ -7,12 +7,25 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-25.111` (Paket 110–112); 2026-12-25'te yayınlandı, 92 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.111` (145 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-25.112` (Sprint 23) |
+| **`main` üzerinde** | `.112` (147 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.112` Sprint 23 (kullanıcı seçimi: K1 ortak kalıp · H1 ebeveyn kartı · 3 açılış · A Gökyüzüm · B kardeşin teknesi)**
+   - **Oda oyunları (kitler.js `MINI` 110–112, mevcut mini oyun kalıbı):** 110 Uçurtma (uçurtma + süs + rüzgâr; Uçur; üç rüzgârda da uçunca yıldız; "Low and slow / Higher / So high"),
+     111 Kâğıt Tekne (tekne seç, durağa dokun; dört durak → yıldız; kayıt `localStorage bds_boats[pid]`), 112 Yıldızlı Kamp (eşya + takımyıldız; 5–7 yaşta yalnız sıradaki yıldız 96 px düğme `.k3-yd`,
+     3–4 yaşta bütün gök tek düğme `.k3-gokb`; bitince `P.at23.cs` ← {c,g,d,t}). Oyunlar kartındaki sayı artık koddan: `${GRUP.length} köşe, ${ODA.length} oda, ${MINI} mini oyun`.
+   - **B kardeşin teknesi:** son 4 günde başka profil tekne yolculuğunu bitirdiyse 111'de "Ada bu tekneyle yüzdü" kartı (`.k3-sib`, dokununca Umi söyler). Yarış yok.
+   - **H1 `atolye23.js` `#pKamp`** (ebeveyn Özet, Benim Haftam'ın altında): bu haftanın son takımyıldızı Paket 112'nin 1200×800 kartında (çocuğun adı), Yazdır / Resim olarak kaydet. Kamp yoksa ipucu.
+   - **A Gökyüzüm `#stopSky`** (uyku ekranı, `.gun-c`): bugünkü (yoksa son) takımyıldız küçük gökte; dokununca "Bunlar senin yıldızların". Kamp yoksa çıkmaz.
+   - Dikkat: `dk()` biçimi sıfırsız (`2026-12-9`), tarih penceresi karşılaştırmayla değil `dkOff(i)` kümesiyle.
+   - **Açılış (yalnız dist, `tools/build.mjs` `EK_BLOK`):** kapsam ölçümüyle (sabah/akşam, 3/6 yaş, dönen kullanıcı) açılışta hiç çalışmayan Studio blokları kendi eş dosyalarına (toplam 98 KB): `paket-acilis.js` → `acilis-ek.js`, `studio-paketler.js` → `studio-ek.js`:
+     paket-1 theme-tokens, bobo-character, town-map-config; paket-2 terrarium-config; paket-4 emotion-regulation; studio 02 kasaba, 07 mevsim, 08 dostlar. Adları kendi dosyasında "bekçi" (getter; önceden tanımlı ada dokunmaz, testlerin "paketsiz" durumu bozulmaz): erken okunursa eş dosya o an
+     eşzamanlı yüklenir, yoksa açılıştan 2,5 sn sonra arka planda. Açılışta kalanlar ve nedeni: boyama şablonları + fırça dokuları (kitap.js açılışta okur), 14 hareket (app.js açılışta CSS ekler), uyku ritüeli (BDS_SCENES).
+     Açılış **1297 → 1199 KB, 396 → 371 KB gzip**. Yeni test `tests/acilis-ek.cjs` (test:dist): açılışta xhr yok, arka planda gelir, erken okumada yüklenir. Yeni bir blok eklemeden önce aynı ölçümü yap.
+   - Testler: yeni `tests/atolye23.cjs`; kaynak ve yayın paketi tam takım.
 1. **`.111` Studio paketleri 110–112 (kullanıcının "tüm paketler 7" zip'i)**
    - Zip ayrı klasörde açıldı, betikler çalıştırılmadı. Karşılaştırma: S1–S23'ün 1150 çizimi bizdekilerle aynı; yeni olanlar yalnız 110 Gökkuşağı Uçurtma Tepesi, 111 Kâğıt Tekne Deresi, 112 Yıldızlı Kamp Çadırı.
      Bizde farklı görünen eski dosyalar (paket-2/3, 81, drop-01, STUDIO_MANIFEST) bizim düzelttiğimiz sürümler; üstlerine yazılmadı. `android-bridge/` (Kotlin/TS) mağaza paketlemesi en sona bırakıldığı için alınmadı.
@@ -257,6 +270,7 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
+- **Yeni (.112 sonrası):** (1) kalan Keşif odalarına (101–109) aynı kalıpla oyun; (2) uyku gökyüzünde haftanın bütün takımyıldızları (birikerek dolan gök, baskısız); (3) açılışta kalan büyük parça app.js (322 KB) ve data*.js: kelime verisini yaş bandına göre ayırma ölçümü.
 - **Yeni (.110 sonrası):** (1) aynı kapsam yöntemiyle kabuk.js, studio-paketler.js ve paket-acilis.js'te açılışta çalışmayan parçalar (%34–42); (2) app.js'e dokunan her işten sonra `npm run js-ilk` (acilis testi hatırlatır); (3) içerik tarafında yeni masal / atölye.
 - **Önceki (.109 sonrası):** (1) açılış için başka yol: app.js'i elle bölmek yerine derlemede ekran ekran ayıran bir araç (kaynak tek dosya kalır), önce ölçüm; (2) kelime avını Kütüphane kitaplarına da açmak; (3) teşekkür duvarından kardeşe "Ben de seni seviyorum" çıkartması.
 - **Önceki (.108 sonrası):** (1) app.js ebeveyn kodunu ayırmak için önce adım adım taşıma: her parçayı `ebeveyn.js`'e alıp `__t`'ye köprü, her adımda tam takım; (2) dokunulabilir kelimeleri masal okuyucusuna da yaymak; (3) hediye kitaba kardeşin "teşekkür" çizimi ile cevap.

@@ -66,6 +66,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - `.91` Sprint 4: tema motoru (JSON → temalar.js), Okyanus + Dinozor haftaları (haftalık dönüş, ebeveyn sabitler), 6 etkinlik (4 mevcut + Ağla Topla + Gölge), Kelime Albümü (aralıklı tekrar aşamaları), şişede mektup, evde tema avı.
 - `.92` Sprint 5: cihazda çizim tanıma (20 şekil), Kahramanım (kostüm/kendi resmi + ad; kasaba + masal), Sahne/drama (3 sahne, yaşa göre replik, hareket, ebeveyn izinli ses kaydı), Çiz bakalım, Umi çiziyor, kahramanın günlüğü; Studio S10–S11 (+32 boyama, +3 fırça).
 - `.93`–`.98` Sprint 6–11: Keşif Merkezi, Kukla, Verilerim; 9 Kasaba Atölyesi; ana ekran rafı; hızlı açılış (ertelenen modüller, ilk stil dosyası, açılış resmi, cihaz sağlık kartı).
+- `.112` Sprint 23: Keşif'te 3 yeni mini oyun (Uçurtma, Kâğıt Tekne, Yıldızlı Kamp), kardeşin teknesi, ebeveyn Yıldızlı Kamp hatıra kartı, uyku ekranında çocuğun takımyıldızı; açılış 1199 KB (acilis-ek.js).
 - `.111`: Studio paketleri 110–112, Keşif'e 3 yeni oda (39 oda): Uçurtma Tepesi, Kâğıt Tekne Yolculuğu, Yıldızlı Kamp.
 - `.110` Sprint 22: açılış ölçüldü ve yayın paketinde app.js bölündü (1679 → 1297 KB), kitapta kelime avı + Kelime Rafım büyüteci, kardeşe sevgi kalbi, kardeş sabahı şeridi.
 - `.109` Sprint 21: masalda kelimeye dokun (3–4 yaşta resme), kelime avı, kardeşten teşekkür çizimi + ana ekran zarfı + Hazinem teşekkür duvarı. Açılış ayırma ertelendi.
