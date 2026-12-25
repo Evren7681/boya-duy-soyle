@@ -2,7 +2,7 @@
 
 Üreten: `node tools/katalog-cikar.mjs` · Denetim: `node tools/katalog-cikar.mjs --denetle` (testte `tests/katalog.cjs`)
 
-## Etkinlik sayıları (toplam 1048)
+## Etkinlik sayıları (toplam 1057)
 
 | Tür | Sayı |
 |---|---|
@@ -17,29 +17,29 @@
 | game_world | 25 |
 | workshop | 27 |
 | discovery_room | 39 |
-| mini_game | 13 |
+| mini_game | 22 |
 
 ## Oyun sayısı nereden geliyor?
 
-- Uygulamada tanımlı oyun: **49** (24 çekirdek oyun + 25 oyun dünyası). Ayrıca Keşif Odaları'nda 13 mini oyun ve 27 atölye/özel etkinlik var.
+- Uygulamada tanımlı oyun: **49** (24 çekirdek oyun + 25 oyun dünyası). Ayrıca Keşif Odaları'nda 22 mini oyun ve 27 atölye/özel etkinlik var.
 - Oyunlar ekranında gösterilen sayı yaşa göre değişiyor (uygulamanın yaş ayarı): 3 yaş: 39 · 4 yaş: 42 · 5 yaş: 45 · 6 yaş: 46 · 7 yaş: 46.
   "45 oyun" 5 yaşın listesi. "21 oyun" sayısının hangi ekranda ve neyi saydığını henüz bulmadım; Sprint 1'deki sayı birliği işinde ekran ekran bakılacak. Tek sayı kaynağı bu katalog olabilir.
 
 ## Alan becerisine göre (bir etkinlik birden çok alanda olabilir)
 
-- sanat: 834
-- türkçe: 617
-- sosyal: 190
-- fen: 120
-- hareket ve sağlık: 117
-- müzik: 34
+- sanat: 837
+- türkçe: 618
+- sosyal: 192
+- fen: 124
+- hareket ve sağlık: 118
+- müzik: 35
 - matematik: 33
 
 ## Yaş bandına göre
 
-- 3-4: 703 etkinlik
-- 5: 780 etkinlik
-- 6-7: 616 etkinlik
+- 3-4: 712 etkinlik
+- 5: 789 etkinlik
+- 6-7: 625 etkinlik
 
 ## Kelime listesi (taslak)
 

@@ -27,9 +27,9 @@
   "game_world": 25,
   "workshop": 27,
   "discovery_room": 39,
-  "mini_game": 13
+  "mini_game": 22
  },
- "total": 1048,
+ "total": 1057,
  "activities": [
   {
    "id": "pic_cat",
@@ -21775,6 +21775,233 @@
     "bear",
     "star",
     "cluster"
+   ]
+  },
+  {
+   "id": "mini_101",
+   "type": "mini_game",
+   "title_tr": "Salıncakla yüksel",
+   "title_en": "",
+   "source": "kitler.js MINI",
+   "room": "room_101",
+   "meb_skill": [
+    "fen",
+    "hareket ve sağlık"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "swing",
+    "seat",
+    "hammock",
+    "nest",
+    "cloud",
+    "branch",
+    "basket"
+   ]
+  },
+  {
+   "id": "mini_102",
+   "type": "mini_game",
+   "title_tr": "Baloncuk üfle, patlat",
+   "title_en": "",
+   "source": "kitler.js MINI",
+   "room": "room_102",
+   "meb_skill": [
+    "sanat",
+    "fen"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "wand",
+    "hoop",
+    "rainbow",
+    "mist",
+    "glow",
+    "shimmer"
+   ]
+  },
+  {
+   "id": "mini_103",
+   "type": "mini_game",
+   "title_tr": "Yıldız Treniyle gece yolculuğu",
+   "title_en": "",
+   "source": "kitler.js MINI",
+   "room": "room_103",
+   "meb_skill": [
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "car",
+    "hill",
+    "bridge",
+    "valley",
+    "station"
+   ]
+  },
+  {
+   "id": "mini_104",
+   "type": "mini_game",
+   "title_tr": "Dondurma siparişi",
+   "title_en": "",
+   "source": "kitler.js MINI",
+   "room": "room_104",
+   "meb_skill": [
+    "sosyal"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "garden",
+    "vanilla",
+    "pistachio",
+    "blueberry",
+    "cone",
+    "cup",
+    "sprinkles",
+    "stick"
+   ]
+  },
+  {
+   "id": "mini_105",
+   "type": "mini_game",
+   "title_tr": "Kaleydoskobu çevir",
+   "title_en": "",
+   "source": "kitler.js MINI",
+   "room": "room_105",
+   "meb_skill": [
+    "sanat"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "prism",
+    "crystal",
+    "glass",
+    "gem",
+    "gold",
+    "breeze",
+    "spring",
+    "sunset"
+   ]
+  },
+  {
+   "id": "mini_106",
+   "type": "mini_game",
+   "title_tr": "Minik marangoz",
+   "title_en": "",
+   "source": "kitler.js MINI",
+   "room": "room_106",
+   "meb_skill": [
+    "sosyal"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "duck",
+    "train",
+    "rocket",
+    "toy",
+    "mallet",
+    "sponge",
+    "brush",
+    "stamp"
+   ]
+  },
+  {
+   "id": "mini_107",
+   "type": "mini_game",
+   "title_tr": "Su çarkını döndür",
+   "title_en": "",
+   "source": "kitler.js MINI",
+   "room": "room_107",
+   "meb_skill": [
+    "fen"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "wheel",
+    "mill",
+    "droplet",
+    "brook",
+    "cascade",
+    "pebbles"
+   ]
+  },
+  {
+   "id": "mini_108",
+   "type": "mini_game",
+   "title_tr": "Umi\\",
+   "title_en": "",
+   "source": "kitler.js MINI",
+   "room": "room_108",
+   "meb_skill": [
+    "sanat",
+    "müzik"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "bamboo",
+    "ceramic",
+    "seashell",
+    "wood",
+    "crane",
+    "leaf",
+    "heart",
+    "ribbon"
+   ]
+  },
+  {
+   "id": "mini_109",
+   "type": "mini_game",
+   "title_tr": "Yaprak defteri",
+   "title_en": "",
+   "source": "kitler.js MINI",
+   "room": "room_109",
+   "meb_skill": [
+    "fen"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "leaf",
+    "frond",
+    "seal",
+    "tape",
+    "pinecone",
+    "tag"
    ]
   }
  ]

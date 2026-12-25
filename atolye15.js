@@ -24,7 +24,8 @@
     // Sprint 19 (B): kardeş bilmecesi; aynı cihazdaki diğer çocuk profili bu anıdan soru görebilir (yalnız bu cihazda)
     if(/^(muze|foto|tamir)$/.test(k)&&a){try{const nm=((typeof prof==='function'&&prof())||{}).name||'';const S=JSON.parse(localStorage.getItem('bds_sibmem')||'[]').filter(x=>x&&x.t>Date.now()-4*864e5);S.push({p:pid,n:nm,k,en,tr,a,t:Date.now()});localStorage.setItem('bds_sibmem',JSON.stringify(S.slice(-12)))}catch(e){}}}catch(e){}}// Sprint 18: haftalık anılar → Benim Haftam
   const today=()=>(st().gun||{})[dk()]||[];
-  const GTXT={muze:m=>[`Today you found a ${m.en} in the museum!`,`Bugün müzede bir ${m.tr} buldun!`,`Bugün müzede ne buldun? (${m.tr}) Ne kadar büyüktü, rengi neydi?`],
+  // Sprint 24 (B): Keşif odası oyunu bitince (kitler.js odaKazan) k:'oda', tr = odanın adı; soru kitler.js BDS_ODA_Q'dan
+  const GTXT={oda:m=>[`Today you played and learned: ${m.en}!`,`Bugün ${m.tr} oyununu oynadın!`,((window.BDS_ODA_Q||{})[m.tr])||`Bugün ${m.tr} oyununda en çok neyi sevdin?`],muze:m=>[`Today you found a ${m.en} in the museum!`,`Bugün müzede bir ${m.tr} buldun!`,`Bugün müzede ne buldun? (${m.tr}) Ne kadar büyüktü, rengi neydi?`],
     kitap:m=>[`Today we read "${m.en}".`,`Bugün "${m.tr}" kitabını okuduk.`,`"${m.tr}" kitabında en çok neyi sevdin? Sonu nasıl bitiyordu?`],
     foto:m=>[`Today you took a photo of a ${m.en}!`,`Bugün bir ${m.tr} fotoğrafı çektin!`,`Bugün hangi hayvanın fotoğrafını çektin? (${m.tr}) O ne yapıyordu?`],
     posta:m=>['Today you delivered letters!','Bugün mektupları evlerine ulaştırdın!','Bugün postanede hangi renk kapılara mektup götürdün?'],
@@ -36,7 +37,7 @@
     if(!G.length){if(c)c.remove();return}
     if(!c){const at=$a('stopWords');(at||box.lastElementChild).insertAdjacentHTML('afterend','<section class="gun-c" id="stopGun" aria-label="Kasaba günlüğü"></section>');c=$a('stopGun')}
     const draw=()=>{c.innerHTML=`<span class="gun-umi" aria-hidden="true">${art('c_umi_photo')||''}</span><div class="gun-t"><b lang="en">${esc(G[0].t[0])}</b><span>${esc(G[0].t[1])}</span></div>
-      <div class="gun-ims">${G.map(x=>`<span class="gun-im" aria-hidden="true">${art(x.m.a)||''}</span>`).join('')}</div>
+      <div class="gun-ims">${G.map(x=>`<span class="gun-im" aria-hidden="true">${art(x.m.a)||(x.m.k==='oda'&&typeof byId==='function'&&byId(x.m.a)?svgOf(byId(x.m.a)):'')}</span>`).join('')}</div>
       <button class="gun-say" id="gunSay" aria-label="Umi anlatsın">${qBtn('🔊','Dinle')}</button>`};draw();
     if(!window.BDS_AT15_SVG||!window.BDS_AT14_SVG)Promise.all([load(),l14()]).then(()=>{if($a('stopGun'))draw()}).catch(()=>{})}
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#gunSay')){const G=gunLines();if(G[0]){SFX.tap();guide(G[0].t[0],G[0].t[1])}}});

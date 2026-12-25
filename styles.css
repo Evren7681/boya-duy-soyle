@@ -4375,3 +4375,11 @@ span.k3-yd{display:flex;align-items:center;justify-content:center;pointer-events
 .stop-sky{display:flex;align-items:center;gap:12px;width:100%;min-height:96px;border:0;border-radius:18px;background:linear-gradient(#24314a,#3a5075);color:#fffdf7;padding:10px 14px;cursor:pointer;text-align:left;font:inherit}
 .stop-sky .sky-g{flex:0 0 120px;height:76px;display:block}.stop-sky .sky-g svg{width:100%;height:100%}
 .stop-sky .gun-t{display:flex;flex-direction:column;gap:2px}.stop-sky .gun-t b{font-size:16px}.stop-sky .gun-t span{font-size:14px;opacity:.9}
+/* Sprint 24 · ebeveyn kart sekmeleri, çok takımyıldızlı gök, dondurma siparişi */
+#pKamp .pk-sek{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.stop-sky.cok .sky-g{flex-basis:170px}
+.stop-sky .sky-c{transition:opacity .3s,filter .3s}.stop-sky .sky-c.on{filter:drop-shadow(0 0 4px #fbe082)}
+@media (prefers-reduced-motion:reduce){.stop-sky .sky-c{transition:none}}
+.k3-sip{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0}
+.k3-sipb{font-size:34px}.k3-sipi{width:64px;height:64px;border-radius:14px;background:#fff;border:3px dashed #e3e8f5;display:flex;align-items:center;justify-content:center;line-height:0}
+.k3-sipi.ok{border-style:solid;border-color:#8fc9a3}.k3-sipi .k3-wi{width:56px;height:56px}.k3-sipi svg{width:100%;height:100%}

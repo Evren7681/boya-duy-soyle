@@ -1,41 +1,66 @@
-// atolye23.js — Sprint 23 (seçimler: K1 · H1 · A · B). Oda oyunları kitler.js MINI'de (110, 111, 112).
-//  · H1 Ebeveyn paneli "Yıldızlı Kamp hatıra kartı" (#pKamp, Benim Haftam'ın yanında): bu hafta kampta birleştirilen takımyıldızlar,
-//    Paket 112'nin 1200×800 kartı çocuğun adıyla; Yazdır / Resim olarak kaydet. Kart yalnız bu cihazda hazırlanır.
-//  · A Gökyüzüm: uyku ekranında bugün (yoksa en son) birleştirilen takımyıldız küçük bir gökte parlar (#stopSky, .gun-c); dokununca Umi söyler.
+// atolye23.js — Sprint 23 (K1 · H1 · A · B) + Sprint 24 (H1 genişleme, gök dolsun). Oda oyunları kitler.js MINI'de.
+//  · Ebeveyn paneli "Haftanın kartları" (#pKamp, Benim Haftam'ın altında): bu hafta biten oda oyunlarından paketlerin kendi kartları, çocuğun adıyla:
+//    Yıldızlı Kamp (112, P.at23.cs), Yıldız Treni bileti (103, P.at24.tr), Minik Marangoz (106, P.at24.mr), Yaprak Defteri (109, P.at24.yp).
+//    Sekmeler yalnız bu hafta kartı olanlar; Yazdır / Resim olarak kaydet. Kartlar yalnız bu cihazda hazırlanır.
+//  · Gökyüzüm (#stopSky, uyku ekranı .gun-c): bu hafta birleştirilen bütün takımyıldızlar aynı gökte (yoksa en sonuncusu); boş yer gösterilmez.
+//    Dokununca sırayla parlar, Umi adlarını söyler.
 (function(){
   if(typeof P==='undefined')return;const $a=id=>document.getElementById(id);
   const cs=()=>((P&&P.at23&&P.at23.cs)||[]);
-  const wk=()=>{const L=cs(),D=new Set([0,1,2,3,4,5,6].map(dkOff));return L.filter(x=>D.has(x.d))};// dk biçimi sıfırsız (2026-12-9): karşılaştırma değil küme
-  const K=()=>window.BDS_PACK112;
+  const a24=k=>((P&&P.at24&&P.at24[k])||[]);
+  const hafta=L=>{const D=new Set([0,1,2,3,4,5,6].map(dkOff));return L.filter(x=>D.has(x.d))};// dk biçimi sıfırsız (2026-12-9): karşılaştırma değil küme
+  const wk=()=>hafta(cs());
+  const K=n=>window['BDS_PACK'+n];
   const nm=()=>{try{return ((typeof prof==='function'&&prof())||{}).name||''}catch(e){return ''}};
   const trDate=d=>{try{const [y,m,g]=String(d).split('-').map(Number);return new Date(y,m-1,g).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};
-  function cardSvg(x){const k=K();if(!k||!x)return '';try{return k.buildStarryCampCardSvg({childName:nm()||'Minik Yıldız Kâşifi',gearId:x.g,constellationId:x.c,totalStars:wk().length||1,dateLabel:trDate(x.d)})}catch(e){return ''}}
-  // ---------- H1 ebeveyn kartı ----------
+  const totalStars=()=>{try{return Math.max(1,(P&&P.stars)|0)}catch(e){return 1}};
+  // [anahtar, başlık, dosya adı, w, h, kayıtlar, çizim, açıklama]
+  const KART=[
+    ['kamp','Yıldızlı Kamp','yildizli-kamp',1200,800,()=>wk(),x=>K(112)&&K(112).buildStarryCampCardSvg({childName:nm()||'Minik Yıldız Kâşifi',gearId:x.g,constellationId:x.c,totalStars:wk().length||1,dateLabel:trDate(x.d)}),
+      (L,x)=>{const c=K(112)&&K(112).CAMP_CONSTELLATIONS_4.find(q=>q.id===x.c);return `Bu hafta ${L.length} takımyıldız birleştirildi${c?' · son: '+esc(c.nameTr):''}.`}],
+    ['tren','Yıldız Treni bileti','yildiz-treni',1280,720,()=>hafta(a24('tr')),x=>K(103)&&K(103).buildStarTrainTicketSvg({childName:nm()||'Minik Kâşif',carId:x.car,stopId:x.stop,visitedCount:4}),
+      L=>`Bu hafta ${L.length} kez dört gece durağının hepsi gezildi.`],
+    ['marangoz','Minik Marangoz','minik-marangoz',1200,800,()=>hafta(a24('mr')),x=>K(106)&&K(106).buildTinyCarpenterCardSvg({childName:nm()||'Minik Kâşif',toyId:x.toy,glazeId:x.glaze,toysBuiltCount:hafta(a24('mr')).length,totalStars:totalStars(),dateLabel:trDate(x.d)}),
+      L=>`Bu hafta ${L.length} ahşap oyuncak yapıldı.`],
+    ['yaprak','Yaprak Defteri','yaprak-defteri',1200,800,()=>hafta(a24('yp')),x=>K(109)&&K(109).buildHerbariumPageSvg({childName:nm()||'Minik Doğa Kâşifi',pressedLeaves:x.lv,stampId:x.st,totalStars:totalStars(),dateLabel:trDate(x.d)}),
+      L=>`Bu hafta ${L.length} defter sayfası damgalandı.`]];
+  let SEC=null;
+  const vars=()=>KART.filter(k=>k[5]().length);
+  const sonu=k=>k[5]().slice(-1)[0];
+  function svgOfK(k){const x=sonu(k);if(!x)return '';try{return k[6](x)||''}catch(e){return ''}}
   async function parKamp(){const at=$a('pHafta')||$a('pAy')||$a('pWk');if(!at||!P)return;let c=$a('pKamp');
     if(!c){at.insertAdjacentHTML('afterend','<div class="card" id="pKamp" data-pt="ozet"></div>');c=$a('pKamp')}
-    const L=wk();if(!L.length){c.innerHTML='<h3>Yıldızlı Kamp hatıra kartı</h3><p class="small" style="margin:0">Çocuğunuz Keşif Odaları\'ndaki Yıldızlı Kamp\'ta bir takımyıldız birleştirince bu haftanın kartı burada hazırlanır.</p>';return}
-    try{await pk4()}catch(e){}const k=K(),x=L[L.length-1],n=k?k.CAMP_CONSTELLATIONS_4.find(q=>q.id===x.c):null;
-    c.innerHTML=`<h3>Yıldızlı Kamp hatıra kartı</h3><p class="small" style="margin:0 0 8px">Bu hafta ${L.length} takımyıldız birleştirildi${n?' · son: '+esc(n.nameTr):''}. Kart yalnız bu cihazda hazırlanır, hiçbir yere gönderilmez.</p>
-      <div class="pk-kart" aria-hidden="true">${cardSvg(x)}</div>
+    const V=vars();if(!V.length){c.innerHTML='<h3>Haftanın kartları</h3><p class="small" style="margin:0">Çocuğunuz Keşif Odaları\'nda Yıldızlı Kamp\'ta bir takımyıldız birleştirince, Yıldız Treni\'nde dört durağı gezince, Marangoz\'da oyuncak yapınca ya da Yaprak Defteri\'ne sayfa basınca bu haftanın kartları burada hazırlanır.</p>';return}
+    try{await pk4()}catch(e){}
+    if(!SEC||!V.some(k=>k[0]===SEC))SEC=V.slice().sort((a,b)=>(sonu(b).t||0)-(sonu(a).t||0))[0][0];const k=V.find(q=>q[0]===SEC);
+    c.innerHTML=`<h3>Haftanın kartları</h3>${V.length>1?`<div class="pk-sek" role="group" aria-label="Kart seç">${V.map(q=>`<button class="btn sm${q[0]===SEC?'':' ghost'}" data-pkt="${q[0]}" aria-pressed="${q[0]===SEC}">${esc(q[1])}</button>`).join('')}</div>`:''}
+      <p class="small" style="margin:0 0 8px"><b>${esc(k[1])}</b> · ${k[7](k[5](),sonu(k))} Kart yalnız bu cihazda hazırlanır, hiçbir yere gönderilmez.</p>
+      <div class="pk-kart" aria-hidden="true">${svgOfK(k)}</div>
       <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="pkPrint">🖨️ Yazdır</button><button class="btn sm ghost" id="pkPng">🖼️ Resim olarak kaydet</button></div>`}
+  const secili=()=>vars().find(q=>q[0]===SEC)||vars()[0];
   document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)return;
-    if(t.closest('#pkPrint')){const x=wk().slice(-1)[0];if(!x)return;await pk4().catch(()=>{});const sv=cardSvg(x);if(!sv)return;const w=window.open('','_blank');if(!w){try{toast('Yazdırma penceresi açılamadı')}catch(q){}return}
-      w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Yıldızlı Kamp</title><style>body{margin:16px}svg{width:100%;height:auto}</style></head><body>${sv}</body></html>`);w.document.close();setTimeout(()=>{try{w.print()}catch(q){}},300);return}
-    if(t.closest('#pkPng')){const x=wk().slice(-1)[0];if(!x)return;await pk4().catch(()=>{});const sv=cardSvg(x);if(!sv)return;
-      svgPng(sv,1200,800).then(blob=>{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='yildizli-kamp-'+x.d+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);try{toast('Kart resim olarak kaydedildi')}catch(q){}}).catch(()=>{try{toast('Kaydedilemedi')}catch(q){}});return}});
-  // ---------- A Gökyüzüm (uyku ekranı) ----------
-  function skyPick(){const L=cs();if(!L.length)return null;const t=dk(),b=L.filter(x=>x.d===t);return {x:(b.length?b:L).slice(-1)[0],bugun:!!b.length}}
-  function skySvg(c){const P2=[];for(const p of c.points)if(!P2.some(q=>q[0]===p[0]&&q[1]===p[1]))P2.push(p);const cl=c.points.length>P2.length;
-    const xs=P2.map(p=>p[0]),ys=P2.map(p=>p[1]),x0=Math.min(...xs)-14,y0=Math.min(...ys)-14,w=Math.max(...xs)-x0+14,h=Math.max(...ys)-y0+14,col=esc(c.color||'#fbe082');
-    const pts=P2.concat(cl?[P2[0]]:[]).map(p=>p.join(',')).join(' ');
-    return `<svg viewBox="${x0} ${y0} ${w} ${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>${P2.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="${col}"/>`).join('')}</svg>`}
-  async function stopSky(){const box=document.querySelector('#stop .box');if(!box||!P)return;let c=$a('stopSky');const S=skyPick();if(!S){if(c)c.remove();return}
-    try{await pk4()}catch(e){}const k=K(),C=k&&k.CAMP_CONSTELLATIONS_4.find(q=>q.id===S.x.c);if(!C){if(c)c.remove();return}
+    const sb=t.closest('[data-pkt]');if(sb){SEC=sb.dataset.pkt;parKamp().catch(()=>{});return}
+    if(t.closest('#pkPrint')){const k=secili();if(!k)return;await pk4().catch(()=>{});const sv=svgOfK(k);if(!sv)return;const w=window.open('','_blank');if(!w){try{toast('Yazdırma penceresi açılamadı')}catch(q){}return}
+      w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>${esc(k[1])}</title><style>body{margin:16px}svg{width:100%;height:auto}</style></head><body>${sv}</body></html>`);w.document.close();setTimeout(()=>{try{w.print()}catch(q){}},300);return}
+    if(t.closest('#pkPng')){const k=secili();if(!k)return;await pk4().catch(()=>{});const sv=svgOfK(k),x=sonu(k);if(!sv)return;
+      svgPng(sv,k[3],k[4]).then(blob=>{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=k[2]+'-'+x.d+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);try{toast('Kart resim olarak kaydedildi')}catch(q){}}).catch(()=>{try{toast('Kaydedilemedi')}catch(q){}});return}});
+  // ---------- Gökyüzüm (uyku ekranı): haftanın bütün takımyıldızları ----------
+  function skyList(){const k=K(112);if(!k)return [];const L=wk(),src=L.length?L:cs().slice(-1),ids=[];src.forEach(x=>{if(!ids.includes(x.c))ids.push(x.c)});return ids.map(id=>k.CAMP_CONSTELLATIONS_4.find(q=>q.id===id)).filter(Boolean)}
+  function skySvg(C){let ox=0;const parts=C.map((c,i)=>{const P2=[];for(const p of c.points)if(!P2.some(q=>q[0]===p[0]&&q[1]===p[1]))P2.push(p);const cl=c.points.length>P2.length;
+      const xs=P2.map(p=>p[0]),ys=P2.map(p=>p[1]),x0=Math.min(...xs)-12,w=Math.max(...xs)-x0+12,col=esc(c.color||'#fbe082'),dx=ox-x0;ox+=w;
+      const pts=P2.concat(cl?[P2[0]]:[]).map(p=>(p[0]+dx)+','+p[1]).join(' ');
+      return `<g class="sky-c" data-i="${i}"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>${P2.map(p=>`<circle cx="${p[0]+dx}" cy="${p[1]}" r="3.2" fill="${col}"/>`).join('')}</g>`});
+    const ys=C.flatMap(c=>c.points.map(p=>p[1])),y0=Math.min(...ys)-14,h=Math.max(...ys)-y0+14;
+    return `<svg viewBox="0 ${y0} ${Math.max(ox,60)} ${h}" aria-hidden="true">${parts.join('')}</svg>`}
+  async function stopSky(){const box=document.querySelector('#stop .box');if(!box||!P)return;let c=$a('stopSky');if(!cs().length){if(c)c.remove();return}
+    try{await pk4()}catch(e){}const C=skyList();if(!C.length){if(c)c.remove();return}
     if(!c){const at=$a('stopGun')||$a('stopWords');(at||box.lastElementChild).insertAdjacentHTML('afterend','<button class="gun-c stop-sky" id="stopSky"></button>');c=$a('stopSky')}
-    c.dataset.c=C.id;c.setAttribute('aria-label','Senin yıldızların: '+C.nameTr);
-    c.innerHTML=`<span class="sky-g">${skySvg(C)}</span><span class="gun-t"><b lang="en">These are your stars: ${esc(C.nameEn)}</b><span>Bunlar senin yıldızların: ${esc(C.nameTr)}</span></span>`}
-  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#stopSky');if(!b)return;const k=K(),C=k&&k.CAMP_CONSTELLATIONS_4.find(q=>q.id===b.dataset.c);if(!C)return;
-    SFX.tap();guide(`These are your stars. The ${C.nameEn} shines for you tonight.`,`Bunlar senin yıldızların. ${C.nameTr} bu gece senin için parlıyor.`);try{heard('star','yıldız','kamp')}catch(x){}});
+    c.dataset.c=C.map(x=>x.id).join(',');c.classList.toggle('cok',C.length>1);c.setAttribute('aria-label','Senin yıldızların: '+C.map(x=>x.nameTr).join(', '));
+    c.innerHTML=`<span class="sky-g">${skySvg(C)}</span><span class="gun-t"><b lang="en">These are your stars: ${esc(C.map(x=>x.nameEn).join(', '))}</b><span>Bunlar senin yıldızların: ${esc(C.map(x=>x.nameTr).join(', '))}</span></span>`}
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#stopSky');if(!b)return;const k=K(112);if(!k)return;const C=String(b.dataset.c||'').split(',').map(id=>k.CAMP_CONSTELLATIONS_4.find(q=>q.id===id)).filter(Boolean);if(!C.length)return;
+    SFX.tap();const G=[...b.querySelectorAll('.sky-c')];G.forEach((g,i)=>{setTimeout(()=>{G.forEach(x=>x.classList.remove('on'));g.classList.add('on')},i*900)});setTimeout(()=>G.forEach(x=>x.classList.remove('on')),G.length*900+600);
+    const en=C.map(x=>'the '+x.nameEn).join(', '),tr=C.map(x=>x.nameTr).join(', ');
+    guide(C.length>1?`These are your stars: ${en}. They shine for you tonight.`:`These are your stars. The ${C[0].nameEn} shines for you tonight.`,C.length>1?`Bunlar senin yıldızların: ${tr}. Bu gece senin için parlıyorlar.`:`Bunlar senin yıldızların. ${C[0].nameTr} bu gece senin için parlıyor.`);try{heard('star','yıldız','kamp')}catch(x){}});
   SHOW_HOOKS.push(id=>{if(id==='parent')setTimeout(()=>parKamp().catch(()=>{}),180);if(id==='stop')setTimeout(()=>stopSky().catch(()=>{}),60)});
   window.BDS_AT23={parKamp,stopSky,cs};
 })();
