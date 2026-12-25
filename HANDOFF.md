@@ -7,12 +7,20 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-25.108` (Sprint 20); 2026-12-25'te yayınlandı, 89 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.108` (143 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-25.109` (Sprint 21) |
+| **`main` üzerinde** | `.109` (144 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.109` Sprint 21 "Masalda kelimeler, kardeşten teşekkür" (kullanıcı "Başla": T1 · M1 · E1 · A · B)**
+   - `atolye21.js` (`BDS_AT21`, gecikmeli). **Masalda kelimeye dokun (T1):** 5–7 yaşta `#tlNarr .kws .kw` noktalı alt çizgili düğme (44 px), sahnenin kelimesi (`sc.w`, `.key`) ana resmi parlatır (`.kw-glow`) ve `heard` yazar;
+     3–4 yaşta yazı düğmesi yok, dinleme modunda ana resme dokununca kelime. Kelime işaretleme `#tlNarr` değişince (MutationObserver) yapılır; app.js'e dokunulmadı, `gecis` 300 ms altında.
+   - **Kelime avı (A):** 5–7 yaşta `finishTale` sarılır; masal bitince 3 cümle (`#khBox`, `data-khw`), hedef kelime cümlede aynen geçen anahtar kelimeden; yanlışta Umi o kelimeyi okur, 2 yanlışta ipucu.
+   - **Teşekkür çizimi (M1):** hediye kitabın sonunda `#a14Ty` (4 renk, kalın fırça, `data-tyc`, `#tySend`; boşsa göndermez). Resim IndexedDB `ty|alıcı|zaman`, liste `localStorage bds_thanks` (40). Hediye kitaplar artık `fromPid` taşır.
+   - **Teşekkür zarfı (E1):** göndericinin ana ekranında `#hubTy` → `#tyOv` çizim + Umi; **Teşekkür duvarı (B):** Hazinem `#hzTy`.
+   - **S21-3 açılış ayırma: yapılmadı.** Haftalık rapor / aile kartı / yazdırma işlevleri ana dosyada tek tek küçük (100–470 bayt) ve dağınık; "ebeveyn hatırlatması" bölümü 826 bayt. Taşıma kazancı birkaç KB, riski yüksek. Açılış 1679 KB.
+   - Test `tests/atolye21.cjs`.
 1. **`.108` Sprint 20 "Kitaplar ve kelimeler" (kullanıcı seçimi H1 · K1 · M1; A + B plandaki gibi)**
    - **Kardeşe hediye kitap (S20-1, H1):** kendi Benim Haftam'ının sonunda kardeş düğmeleri (`#a14Gf`, `data-gift`); kopya `localStorage bds_giftbook`'a (12 kayıt, ses kaydı yok).
      Kardeşin rafında kurdeleli kapak ("Kardeşimden · ad", `.a14-cov.gift`), Kütüphane açılınca Umi "X sana bir kitap gönderdi!". Hediye kitapta mikrofon ve kapak seçimi yok.
@@ -232,7 +240,8 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
-- **Yeni (.108 sonrası):** (1) app.js ebeveyn kodunu ayırmak için önce adım adım taşıma: her parçayı `ebeveyn.js`'e alıp `__t`'ye köprü, her adımda tam takım; (2) dokunulabilir kelimeleri masal okuyucusuna da yaymak; (3) hediye kitaba kardeşin "teşekkür" çizimi ile cevap.
+- **Yeni (.109 sonrası):** (1) açılış için başka yol: app.js'i elle bölmek yerine derlemede ekran ekran ayıran bir araç (kaynak tek dosya kalır), önce ölçüm; (2) kelime avını Kütüphane kitaplarına da açmak; (3) teşekkür duvarından kardeşe "Ben de seni seviyorum" çıkartması.
+- **Önceki (.108 sonrası):** (1) app.js ebeveyn kodunu ayırmak için önce adım adım taşıma: her parçayı `ebeveyn.js`'e alıp `__t`'ye köprü, her adımda tam takım; (2) dokunulabilir kelimeleri masal okuyucusuna da yaymak; (3) hediye kitaba kardeşin "teşekkür" çizimi ile cevap.
 - **Önceki (.107 sonrası):** (1) Benim Haftam'ı kardeşe "hediye kitap" olarak göndermek (aynı cihaz); (2) Kütüphane'de kitap okurken kelimeye dokununca resmin parlaması (okuma öncesi beceri); (3) açılışta kalan en büyük parça app.js (~700 KB): ebeveyn paneli kodunu ayrı dosyaya almak.
 - **Önceki (.106 sonrası):** (1) Benim Haftam'ı ebeveyn panelinden yazdırma / resim olarak kaydetme (aylık mektuptaki gibi); (2) kavanoz dolunca (15) Umi'nin küçük bir kutlama şarkısı ve yeni kavanoz; (3) açılış payını genişletmek için teraryum sahnelerini (Paket 09) de ekran açılınca yüklemek.
 - **Önceki (.105 sonrası):** (1) Açılışı 1700 KB altına indirmek için Meslekler (Paket 13) ve teraryum sahnelerini oyun listesi/ekran açılınca kaydolacak şekilde gecikmeli dosyaya almak (kayıt sırasını değiştirdiği için ayrı ve dikkatli bir iş); (2) Kasaba Bilmecesi'ne Postane renkleri ve Şenlik eşyaları gibi yeni anı kaynakları, haftalık "bilmece defteri"; (3) 3–4 yaşta "Bugün için" kapılarının ebeveyn panelinden seçilebilmesi.
