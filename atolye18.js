@@ -30,7 +30,7 @@
     const b=weekBook(w);if(b){const old=s.wb[w];if(old&&old.fav!=null)b.fav=old.fav;s.wb[w]=favCover(b)}
     if(!s.wb[w-1]&&!s.bf){s.bf=1;const p=weekBook(w-1);if(p)s.wb[w-1]=p}// bir kerelik: geçen haftanın kitabı
     const own=Object.keys(s.wb).map(Number).sort((a,b)=>b-a).map(k=>s.wb[k]);
-    const gifts=gL().filter(g=>g&&g.to===pid&&g.book).map(g=>Object.assign({},g.book,{gift:true,mine:true,fromName:g.fromName,date:'Kardeşimden · '+g.fromName}));
+    const gifts=gL().filter(g=>g&&g.to===pid&&g.book).map(g=>Object.assign({},g.book,{gift:true,mine:true,fromName:g.fromName,fromPid:g.from,date:'Kardeşimden · '+g.fromName}));
     return own.concat(gifts)}
   window.BDS_MY_BOOKS=myBooks;
   // ---------- S18-3 Bilmece Kavanozu (D2) ----------

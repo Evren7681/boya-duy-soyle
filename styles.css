@@ -4309,3 +4309,34 @@ html.quiet .kr-entry{min-height:96px}html.quiet .kr-et small{display:none}
 /* B uyku öncesi kitap sayfası */
 #stop .st-book{margin-top:8px}
 #at7 .a14-pg.yg span{width:96px;height:96px;cursor:pointer}
+
+/* Sprint 21 · Masalda kelimeler, kardeşten teşekkür */
+#tale #tlNarr.kw-tap .kws .kw{display:inline-block;min-height:44px;line-height:40px;cursor:pointer;border-bottom:3px dotted #7aa6e8}
+#tale #tlNarr.kw-tap .kws .kw.key{border-bottom-color:#e8a000}
+#tale #tlNarr.kw-tap .kws .kw:focus-visible{outline:3px solid #ffd84d}
+#tale .kw-glow{animation:a14Glow 1.2s ease-out 1}
+@media (prefers-reduced-motion:reduce){#tale .kw-glow{animation:none;outline:4px solid #ffd84d;border-radius:14px}}
+/* A kelime avı */
+#tale .kh-box{margin:10px 0;padding:12px;border:3px solid #1d2a6b;border-radius:20px;background:#fffdf7;color:#1d2a6b;text-align:left}
+#tale .kh-box>b{display:block;font-size:18px}#tale .kh-box>small{display:block;font-size:14px;margin-bottom:6px}
+#tale .kh-s{margin:6px 0;line-height:1.9}
+#tale .kh-w{min-height:44px;padding:2px 6px;margin:2px 1px;border:2px solid #c9cfe6;border-radius:10px;background:#fff;color:#1d2a6b;font:inherit;font-size:17px;cursor:pointer}
+#tale .kh-w.ok{background:#e3f6ea;border-color:#2e9d57}#tale .kh-w.hint{box-shadow:0 0 0 4px #ffd84d}
+/* M1 teşekkür çizimi */
+#at7 .a14-ty{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px 0;padding:12px;border:3px solid #c2185b;border-radius:22px;background:#fff0f6;color:#1d2a6b;text-align:center}
+#at7 .a14-ty>b{font-size:18px}#at7 .a14-ty>small{font-size:14px}
+#at7 .a14-ty canvas{width:min(320px,100%);height:auto;aspect-ratio:320/220;border:3px dashed #1d2a6b;border-radius:16px;background:#fffdf7;touch-action:none}
+#at7 .ty-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+#at7 .ty-c{width:96px;height:96px;border:4px solid #fff;border-radius:50%;box-shadow:0 0 0 3px #1d2a6b;cursor:pointer}
+#at7 .ty-c.on{box-shadow:0 0 0 6px #ffd84d}
+#at7 .ty-send{min-width:120px;min-height:96px}
+#at7 .ty-ok{margin:0}#at7 .ty-ok b{display:block}
+/* E1 teşekkür zarfı */
+#hub .hub-ty{background:#ffe3ee}
+.mail-card .ty-img img{width:min(300px,80vw);height:auto;border:3px solid #1d2a6b;border-radius:16px;background:#fffdf7}
+/* B teşekkür duvarı */
+.hz-ty{margin:10px 0;padding:10px;border:3px solid #c2185b;border-radius:22px;background:#fff0f6;color:#1d2a6b}
+.hz-ty>b{display:block;font-size:17px;margin-bottom:6px}.hz-ty>b small{font-size:13px}
+.hz-ty .ty-wall{display:flex;gap:8px;overflow-x:auto}
+.hz-ty figure{margin:0;flex:none;width:120px;text-align:center}.hz-ty img{width:120px;height:auto;border:2px solid #1d2a6b;border-radius:12px;background:#fffdf7}
+.hz-ty figcaption{font-size:13px;font-weight:700}

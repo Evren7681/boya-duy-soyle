@@ -106,7 +106,7 @@
   // Birlikte Oku: bu kitapta ailenin kaydı varsa seçim düğmeleri görünür; "Ailem okusun"da kayıtlı sayfalar ailenin sesiyle çalar
   function famUi(){const F=window.BDS_FAM,w=$a('a14Fam');if(!w||!S||!S.b)return;const has=!!(F&&F.has(S.b.id));w.hidden=!has;if(!has)S.fam=false;
     w.querySelectorAll('[data-kfam]').forEach(x=>x.classList.toggle('on',(x.dataset.kfam==='1')===!!S.fam))}
-  function kOpen(id){const b=books().find(x=>x.id===id);if(!b||!S||S.k!=='kitap')return;SFX.tap();['a14Fv','a14Gf'].forEach(x=>{const e=$a(x);if(e)e.remove()});S.b=b;S.i=0;
+  function kOpen(id){const b=books().find(x=>x.id===id);if(!b||!S||S.k!=='kitap')return;SFX.tap();['a14Fv','a14Gf','a14Ty'].forEach(x=>{const e=$a(x);if(e)e.remove()});S.b=b;S.i=0;
     document.querySelectorAll('.a14-cov').forEach(x=>x.classList.toggle('on',x.dataset.kb===id));$a('a14Again').disabled=false;$a('a14Next').disabled=false;
     const r=$a('a14Read');if(r&&r.scrollIntoView)try{r.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}S.fam=!!(window.BDS_FAM&&BDS_FAM.has(id));famUi();kPage()}
   function kPage(){const b=S.b,pg=b.pages[S.i];if(!pg)return kEnd();
@@ -134,6 +134,7 @@
       if(!young()&&C.length>1){let fw=$a('a14Fv');if(!fw){$a('a14Read').insertAdjacentHTML('afterend','<div class="a14-fvs" id="a14Fv" role="group" aria-label="En sevdiğin sayfa"></div>');fw=$a('a14Fv')}fw.innerHTML=C.slice(0,6).map(x=>`<button class="a14-fv" data-kfv="${x.i}" aria-label="Sayfa ${x.i+1}">${x.p.art?art(x.p.art):svgOf(byId(x.p.pics[0]))}</button>`).join('');
         $a('a14Say').innerHTML='<b>Which page did you like best?</b><small>En çok hangi sayfayı sevdin? Dokun, kapağın olsun.</small>';setTimeout(()=>guide('Which page did you like best?','En çok hangi sayfayı sevdin?'),2600)}
       try{window.BDS_AT18&&BDS_AT18.giftUi(b)}catch(e){}}
+    if(b.gift){try{window.BDS_AT21&&BDS_AT21.tyUi(b)}catch(e){}}// Sprint 21: kardeşe teşekkür çizimi
     if(firstBook&&!$a('a7Done')){const first=H.badge('kitap');H.done(first?'m_book':'','Minik okur','Little reader','kitap',()=>kitap())}}
 
   // ---------- olaylar ----------
