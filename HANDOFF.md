@@ -7,12 +7,21 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-26.114` (Sprint 25); 2026-12-26'da yayınlandı, 95 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.114` (149 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-26.115` (Sprint 26) |
+| **`main` üzerinde** | `.115` (150 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.115` Sprint 26 (kullanıcı: "önerdiğin sırayla yap" → Ö1 · Z1 · aile denemesi · A · B)**
+   - **Ö1 (`atolye26.js`):** Özet sekmesinde `#pHl`'nin hemen altında "Bu hafta" kutusu (`#pBuHafta`: son 7 gün oynadığı gün, `SAYAC.resimHafta()`, ilk kez bu hafta görülen kelime (`P.wctx`), bu akşamın sohbet sorusu `BDS_GUN.lines()`).
+     Katlanır kartlar (`.pk-kat`, başlık `role=button`, `aria-expanded`, Enter/Boşluk): pGun, pKamp, pHafta, pMail, pRo, pAy; açık olanlar `localStorage bds_pkat`. Kartlar yerinde, hiçbiri kaldırılmadı.
+     Testlerde bu kartlara dokunan 5 test (atolye15/19/23/24, kelime-rafi) paneli "bölümler açık" (bds_pkat) açacak biçimde uyarlandı; kontroller aynı.
+   - **Z1 (`kitler.js` `usta(n)`):** 5–7 yaşta oda bir kez bitince (`P.at25.pas[n]`) 102 Baloncuk 7, 104 Dondurma 4 top, 108 Rüzgâr Çanı 4 nota, 109 Yaprak Defteri 4 yaprak. 3–4 yaşta değişmez. 104'te iki yanlıştan sonra doğru tat parlar.
+   - **A Umi'nin sorusu (`soruSor`):** oda bitince 1,7 sn sonra `#k3Soru`: odanın ilk rafından iki resim, "Which one did you like?"; seçince Umi kelimeyi tekrar eder (`heard`), yıldız yok.
+   - **B Ezgi defteri:** 108'de "Kendi ezgin" (`data-mg="kendi"`), üç boru → `P.at26.ezgi`; uyku ekranında `#stopEzgi` (.gun-c) çalar.
+   - **Aile denemesi:** `docs/DENEME-AILELERI.md`'ye "Bu sürümde yeni olanlar", yeni `docs/DAVET.md` (kısa davet metni). Gönderim kullanıcıda.
+   - Testler: yeni `tests/atolye26.cjs`. `tests/kahraman.cjs` ara sıra düşüyordu (rastgele hedef gökkuşağıyken testin çizdiği yağmur yayı gökkuşağı tanınıyordu): hedef gökkuşağıysa test top çizer; kontrol aynı.
 1. **`.114` Sprint 25 (kullanıcı: "önerinden devam et" → S1 · kitap · T1 · A · B)**
    - **S1 ana ekran oda önerisi (`kitler.js` `hubOda`, `#hubOda`, hubHero'nun altında):** bugün girilmemiş oyunlu bir Keşif odası (günlük, profile göre sabit; akşam `SAKIN_ODA`); dokununca `odaAc`+`odaGir` ile doğrudan açılır.
      Bugün girilen odalar `P.at25.gun` (odaGir yazar). 3–4 yaşta yazılar `html.quiet` ile gizli, kart sahne resmiyle ≥ 96 px.
@@ -291,6 +300,7 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
+- **Yeni (.115 sonrası):** (1) aile denemesinden gelen özetlere göre düzeltme turu (özet gelene kadar küçük işler); (2) ikinci zorluğu kalan odalara yaymak (101, 103, 105, 106, 107, 110–112) ve ebeveyne 'usta odalar' notu; (3) Umi'nin sorusunu masal sonuna da taşımak (masalda iki seçenekli kelime seçimi).
 - **Yeni (.114 sonrası):** (1) gerçek ailelerle kısa deneme (docs/DENEME-AILELERI.md) ve gelen notlara göre düzeltme turu; (2) Keşif odalarına ikinci zorluk katmanı (5–7 yaş, aynı odada yeni hedef: ör. dondurmada 4 top, çanda 4 nota); (3) ebeveyn panelinde haftalık özetin tek sayfada sadeleşmesi (kartlar, kitap, sohbet sorusu bir arada).
 - **Yeni (.113 sonrası):** (1) Keşif'teki 22 oyunu ana ekrandaki öneri kartına bağlamak (bugün oynanmamış bir oda önerilsin); (2) app.js'te değer/hikâye verisini (data2/data3) erişim işlevine çevirip ertelemek, önce okuma yerlerinin listesi; (3) Haftanın kartlarını Benim Haftam kitabına sayfa olarak eklemek.
 - **Yeni (.112 sonrası):** (1) kalan Keşif odalarına (101–109) aynı kalıpla oyun; (2) uyku gökyüzünde haftanın bütün takımyıldızları (birikerek dolan gök, baskısız); (3) açılışta kalan büyük parça app.js (322 KB) ve data*.js: kelime verisini yaş bandına göre ayırma ölçümü.

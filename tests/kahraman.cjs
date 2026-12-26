@@ -30,7 +30,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   const draw=async w=>{const box=await E(p,()=>{const r=document.getElementById('khCv').getBoundingClientRect();return {x:r.x,y:r.y,s:r.width/100}});const T=await E(p,w=>Tanima.templates[w],w);
     for(const st of T){await p.mouse.move(box.x+st[0][0]*box.s*.8+box.s*10,box.y+st[0][1]*box.s*.8+box.s*10);await p.mouse.down();for(const q of st.slice(1))await p.mouse.move(box.x+q[0]*box.s*.8+box.s*10,box.y+q[1]*box.s*.8+box.s*10,{steps:2});await p.mouse.up()}};
   const tgt=await E(p,()=>document.querySelector('#khPlay .kh-ask b').textContent.replace(/^Draw an? |!$/g,''));const tid=await E(p,en=>(BDS_KAHRAMAN_API.czWords().find(w=>byId(w).en===en)),tgt);
-  const other=tid==='rain'?'ball':'rain';await draw(other);await p.click('#khDone');await p.waitForTimeout(300);const msg=await p.textContent('#khMsg');
+  const other=(tid==='rain'||tid==='rainbow')?'ball':'rain';/* gökkuşağı hedefinde yağmur yayı gökkuşağına benzer (Sprint 26: rastgele hedefte ara sıra düşüyordu); kontrol aynı */await draw(other);await p.click('#khDone');await p.waitForTimeout(300);const msg=await p.textContent('#khMsg');
   if(!/Ne güzel/.test(msg)||/yanlış/i.test(msg))fail('başka şekilde nazik cevap yok: '+msg);
   await p.click('#khClr');await draw(tid);await p.click('#khDone');await p.waitForTimeout(300);if(!(await E(p,id=>!!(__t.P.s5w||{})[id],tid)))fail('çizilen hedef tanınmadı: '+tid+' / '+(await p.textContent('#khMsg')));
   await p.click('#khClose');
