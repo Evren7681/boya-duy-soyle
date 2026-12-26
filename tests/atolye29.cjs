@@ -8,7 +8,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   // kod düzeni
   {const p=await open({b,U,errs,age:6,noHide:true});await E(p,()=>BDS_GEC.ready);
     const [k,o]=await E(p,async()=>[await (await fetch('kitler.js')).text(),await (await fetch('kesif-oyun.js')).text()]);
-    if(/baslik:'Oyna/.test(k))fail('kitler.js içinde hâlâ oda oyunu tablosu var');const n=(o.match(/\b\d{2,3}:\{baslik:'Oyna/g)||[]).length;if(n<22)fail('kesif-oyun.js oyun sayısı '+n);
+    if(/baslik:["'`]Oyna/.test(k))fail('kitler.js içinde hâlâ oda oyunu tablosu var');const n=(o.match(/\b\d{2,3}:\{baslik:["'`]Oyna/g)||[]).length;/* yayın paketinde tırnaklar " olur */if(n<22)fail('kesif-oyun.js oyun sayısı '+n);
     if(!(await E(p,()=>typeof window.BDS_KESIF_OYUN==='function')))fail('BDS_KESIF_OYUN yok');
     // seçim yokken hiçbiri yok
     await E(p,()=>__t.show('home'));await W(p,400);if(await p.$('#favBoya'))fail('seçim yokken boyama kartı çıktı');

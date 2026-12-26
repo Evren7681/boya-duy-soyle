@@ -7,12 +7,19 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-26.117` (Sprint 28); 2026-12-26'da yayınlandı, 97 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.117` (152 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-26.118` (Sprint 29) |
+| **`main` üzerinde** | `.118` (153 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.118` Sprint 29 (kullanıcı: "önerinden devam et" → U1 · 2 · 3 · A · B)**
+   - **2 Kod düzeni:** 22 oda oyunu (`MINI`) `kitler.js`'ten yeni **`kesif-oyun.js`**'e taşındı (davranış aynı). kitler.js `window.BDS_KESIF_OYUN(H)` fabrikasını çağırır; köprü 7 ad verir (`box, cue, mgBtn, mgRow, tekil, mgCiz`, `MG` okuyucu), geri `MINI` ve `rnd` döner. Sınır kapsam çözümlemesiyle (eslint-scope) çıkarıldı. `gec.js`, `sw.js`, `tools/build.mjs` listelerinde kitler.js'ten önce; `tools/katalog-cikar.mjs` iki dosyayı birlikte okur (katalog çıktısı aynı).
+   - **U1 (`atolye29.js`):** uyku ekranında `#stopFav` (.gun-c): sevilen kahraman + "Good night, fox!"; dokununca Umi "Bugün tilki seninleydi".
+   - **A:** boyama ekranında (`#home`, `#buddy` altında) `#favBoya` → `openPic(id)`.
+   - **3:** Kelime Rafım'da sevilen kahramanın kartında ❤️ (`.kr-fav`).
+   - **B:** ebeveyn "Haftanın kartları"na `fav` sekmesi (atolye23 `KART`): boş çizgi boyama sayfası, çocuğun adı, yazdır / PNG.
+   - Ortak kaynak: `BDS_AT27.sevilen()` (son seçim bu haftaysa o, yoksa haftanın favorisi). Testler: yeni `tests/atolye29.cjs`.
 1. **`.117` Sprint 28 (kullanıcı: "önerinden devam et" → K1 · ilerleme · T1 · A · B)**
    - **K1 (`atolye27.js`):** masal sonu sorusunda seçilen kahraman `P.at27.fav` (+ haftalık `P.at27.sec`); bu hafta seçildiyse masal kapağında `#tlSelam` (resim + "Hello!" balonu, ≥ 96 px; dokununca Umi "The fox says hello!"). `openTale` sarılı.
    - **İlerleme (`atolye26.js` `ilerleme`):** "Bu hafta" kutusunda `.pbh-i`: bu hafta ikinci zorluğa geçen odalar (`P.at25.pas` ilk bitiş tarihi) + masallarda en çok sevdiği.
@@ -316,6 +323,7 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
+- **Yeni (.118 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) app.js'teki masal motoru ya da ebeveyn panelinden bir bölümü aynı köprü yöntemiyle ayırmak; (3) sevilen kahramanın Keşif odası önerisinde de rol alması ("Tilki seni Yıldızlı Kamp'a çağırıyor").
 - **Yeni (.117 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) kitler.js'teki 22 oda oyununu ayrı dosyaya almak (bakım; ortak yardımcılar bir köprüyle); (3) sevilen kahramanın Kelime Rafım'da ve uyku ekranında da görünmesi ("Bugün tilki seninleydi").
 - **Yeni (.116 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) masal sorusunu masal kahramanı seçimine bağlamak (seçilen kahraman sonraki masalda selam versin); (3) ebeveyne 'usta odalar' notu (Bu hafta kutusunda hangi odaların ikinci zorluğa geçtiği).
 - **Yeni (.115 sonrası):** (1) aile denemesinden gelen özetlere göre düzeltme turu (özet gelene kadar küçük işler); (2) ikinci zorluğu kalan odalara yaymak (101, 103, 105, 106, 107, 110–112) ve ebeveyne 'usta odalar' notu; (3) Umi'nin sorusunu masal sonuna da taşımak (masalda iki seçenekli kelime seçimi).
