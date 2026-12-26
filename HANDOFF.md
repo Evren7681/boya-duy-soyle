@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-25.112` (Sprint 23); 2026-12-25'te yayınlandı, 95 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-25.113` (Sprint 24) |
+| **Canlıda** | `2026-12-25.113` (Sprint 24); 2026-12-26'da yayınlandı, 95 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
 | **`main` üzerinde** | `.113` (148 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
