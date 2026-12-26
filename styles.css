@@ -4391,3 +4391,18 @@ span.k3-yd{display:flex;align-items:center;justify-content:center;pointer-events
 #hub .hub-oda em{font-style:normal;font-size:24px}
 html.quiet #hub .hub-oda .ho-t small,html.quiet #hub .hub-oda .ho-t i{display:none}
 .a7-pash2{margin-top:10px}.a7-stem{font-size:30px;display:flex;align-items:center;justify-content:center}
+/* Sprint 26 · ebeveyn "Bu hafta" kutusu + katlanır kartlar + ezgi defteri */
+#parent .pbh{border:3px solid #1d2a6b}
+.pbh-s{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.pbh-s span{flex:1;min-width:90px;background:#f3f6ff;border-radius:14px;padding:8px 10px;text-align:center;display:flex;flex-direction:column}
+.pbh-s b{font-size:26px}.pbh-s small{font-size:13px}
+.pbh-q{margin:0 0 6px;font-size:16px}.pbh-q small{display:block;font-size:12px;opacity:.8}
+#parent .pk-kat>h3.pk-kath{cursor:pointer;margin:0;display:flex;align-items:center;gap:8px}
+#parent .pk-kat>h3.pk-kath::before{content:'▸';display:inline-block;transition:transform .2s}
+#parent .pk-kat.acik>h3.pk-kath::before{transform:rotate(90deg)}
+#parent .pk-kat.acik>h3.pk-kath{margin-bottom:8px}
+#parent .pk-kat:not(.acik)>*:not(h3){display:none!important}
+@media (prefers-reduced-motion:reduce){#parent .pk-kat>h3.pk-kath::before{transition:none}}
+.stop-ezgi{display:flex;align-items:center;gap:12px;width:100%;min-height:96px;border:0;border-radius:18px;background:linear-gradient(#e6f2ea,#cfe6d6);color:#1d2a6b;padding:10px 14px;cursor:pointer;text-align:left;font:inherit}
+.stop-ezgi .ez-i{font-size:28px}.stop-ezgi.cal{box-shadow:0 0 0 4px #8fc9a3}
+.k3-soru{margin:8px 0;padding:10px;border-radius:18px;background:#fff7df;border:3px solid #f7d57e}.k3-soruh{margin:0 0 6px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+html.quiet .k3-soruh small{display:none}

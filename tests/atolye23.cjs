@@ -1,4 +1,5 @@
 // Sprint 23 (K1 · H1 · A · B): Keşif odalarında üç yeni mini oyun (110 Uçurtma: üç rüzgâr, 111 Kâğıt Tekne: dört durak, 112 Yıldızlı Kamp: takımyıldız birleştirme),
+// Sprint 26: ebeveyn Özet kartları katlanır; ebeveyn bu bölümleri daha önce açmış gibi (localStorage bds_pkat) panel açılır. Kontroller aynı.
 // kardeşin teknesi derede, ebeveyn panelinde Yıldızlı Kamp hatıra kartı (#pKamp), uyku ekranında çocuğun takımyıldızı (#stopSky).
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const open=require('./s5-ortak.cjs');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const E=(p,f,a)=>p.evaluate(f,a);const W=(p,ms)=>p.waitForTimeout(ms);const U=await srv.start();const b=await chromium.launch();
@@ -12,7 +13,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   // ---------- 5–7 yaş ----------
   const p=await open({b,U,errs,age:6,noHide:true});await hazirla(p);
   // boş durum: kart ipucu, uyku göğü yok
-  await E(p,()=>{const o=document.getElementById('k3Oda');if(o){o.classList.remove('on');o.innerHTML=''}__t.show('parent')});await p.waitForSelector('#pKamp',{timeout:8000}).catch(()=>fail('ebeveyn kamp kartı yok'));
+  await E(p,()=>{const o=document.getElementById('k3Oda');if(o){o.classList.remove('on');o.innerHTML=''}localStorage.setItem('bds_pkat',JSON.stringify({pGun:1,pKamp:1,pHafta:1,pMail:1,pRo:1,pAy:1}));__t.show('parent')});await p.waitForSelector('#pKamp',{timeout:8000}).catch(()=>fail('ebeveyn kamp kartı yok'));
   if(await p.$('#pKamp svg'))fail('kamp yokken kart çizildi');if(!/takımyıldız birleştirince/.test(await p.textContent('#pKamp').catch(()=>'')))fail('boş kart ipucu yok');
   await E(p,()=>__t.show('stop'));await W(p,600);if(await p.$('#stopSky'))fail('kamp yokken uyku göğü çıktı');
   await hazirla(p);
@@ -39,7 +40,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   const lines=await E(p,()=>document.querySelectorAll('#k3Oyun .k3-gok line').length);if(lines!==4)fail('kamp: kapalı şekilde 4 çizgi yok: '+lines);
   const cs=await E(p,()=>BDS_APP.P.at23&&BDS_APP.P.at23.cs);if(!cs||cs.length!==1||cs[0].c!=='kite_star'||cs[0].g!=='warm_cocoa')fail('kamp kaydı yanlış: '+JSON.stringify(cs));
   // H1 ebeveyn kartı
-  await E(p,()=>{document.getElementById('k3Oda').classList.remove('on');__t.show('parent')});await p.waitForSelector('#pKamp svg',{timeout:8000}).catch(()=>fail('ebeveyn kartı çizilmedi'));
+  await E(p,()=>{document.getElementById('k3Oda').classList.remove('on');localStorage.setItem('bds_pkat',JSON.stringify({pGun:1,pKamp:1,pHafta:1,pMail:1,pRo:1,pAy:1}));__t.show('parent')});await p.waitForSelector('#pKamp svg',{timeout:8000}).catch(()=>fail('ebeveyn kartı çizilmedi'));
   if(await p.$('#pKamp svg')){const nm=await E(p,()=>profiles.find(x=>x.id===pid).name);if(!(await p.innerHTML('#pKamp')).includes(nm))fail('kartta çocuğun adı yok');
     if(!(await p.$('#pkPrint'))||!(await p.$('#pkPng')))fail('yazdır/kaydet düğmeleri yok');
     const dl=p.waitForEvent('download',{timeout:8000}).catch(()=>null);await p.click('#pkPng');const d=await dl;if(!d||!/yildizli-kamp-/.test(d.suggestedFilename()))fail('kart resmi indirilmedi')}

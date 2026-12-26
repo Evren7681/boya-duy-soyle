@@ -1,4 +1,5 @@
 // Sprint 19 "Paylaşılan anılar": J1 dolu kavanoz rafı + 15. yıldızda kutlama, Y1 Benim Haftam yazdır/resim (ebeveyn #pHafta),
+// Sprint 26: ebeveyn Özet kartları katlanır; ebeveyn bu bölümleri daha önce açmış gibi (localStorage bds_pkat) panel açılır. Kontroller aynı.
 // A Sen de oku (5–7 yaş, ebeveyn izniyle, sayfa sayfa kayıt; 3–4 yaşta yok), B kardeş bilmecesi (aynı cihaz),
 // S19-3 teraryum sahneleri (Paket 09 terrarium-v2) açılışta yok, teraryum ekranında var.
 const fs=require('fs'),path=require('path');const {chromium}=require('playwright');const srv=require('./serve.cjs');const open=require('./s5-ortak.cjs');
@@ -18,7 +19,7 @@ const fs=require('fs'),path=require('path');const {chromium}=require('playwright
   if(j.mini!==1||j.cur!==0||j.num!=='15')fail('kavanoz rafı yanlış: '+JSON.stringify(j));if(j.nw!==1)fail('yeni dolan kavanoz parlamadı');
   // ---- Y1 Benim Haftam çıktısı ----
   await E(p,()=>{const d=__t.dk(),P=__t.P;P.at15.wk=[{d,k:'foto',en:'hedgehog',tr:'kirpi',a:'a_hedgehog'},{d,k:'tamir',en:'teddy bear',tr:'oyuncak ayı',a:'t_teddy'}];P.days[d]=P.days[d]||{};P.days[d].pics=['cat'];__t.save()});
-  await E(p,()=>__t.show('parent'));await p.waitForSelector('#pHafta #phPrint',{timeout:8000});
+  await E(p,()=>{localStorage.setItem('bds_pkat',JSON.stringify({pGun:1,pKamp:1,pHafta:1,pMail:1,pRo:1,pAy:1}));__t.show('parent')});await p.waitForSelector('#pHafta #phPrint',{timeout:8000});
   const sv=await E(p,async()=>{const b=BDS_AT18.myBooks()[0],s=BDS_AT18.bookSvg(b);const blob=await svgPng(s,1100,+(s.match(/height="(\d+)"/)||[0,900])[1]);return {len:s.length,hed:/hedgehog/.test(s),tr:/kirpi/.test(s),sheets:(s.match(/<rect width="500"/g)||[]).length,pages:b.pages.length,png:blob&&blob.size}});
   if(!sv.hed||!sv.tr)fail('çıktıda sayfa yazıları yok');if(sv.sheets!==sv.pages)fail('çıktıda sayfa sayısı yanlış: '+sv.sheets+'/'+sv.pages);if(!(sv.png>5000))fail('resim olarak kaydedilemedi: '+sv.png);
   // ---- A Sen de oku ----
@@ -28,7 +29,7 @@ const fs=require('fs'),path=require('path');const {chromium}=require('playwright
   await p.click('#a14Mic');await p.waitForSelector('#a14Mic.rec',{timeout:5000});await p.waitForTimeout(800);await p.click('#a14Mic');
   await p.waitForFunction(i=>((__t.P.at18.kv||{})[i]||[]).includes(0),id,{timeout:8000}).catch(()=>fail('çocuğun kaydı saklanmadı'));
   if(!(await E(p,i=>BDS_KIDVOICE.has(i,0),id)))fail('kayıt kitapta bulunmuyor');
-  await E(p,()=>__t.show('parent'));await p.waitForSelector('#phKidDel',{timeout:8000});await p.click('#phKidDel');await p.waitForTimeout(400);if(await E(p,i=>BDS_KIDVOICE.has(i,0),id))fail('Kayıtları sil çalışmadı');
+  await E(p,()=>{localStorage.setItem('bds_pkat',JSON.stringify({pGun:1,pKamp:1,pHafta:1,pMail:1,pRo:1,pAy:1}));__t.show('parent')});await p.waitForSelector('#phKidDel',{timeout:8000});await p.click('#phKidDel');await p.waitForTimeout(400);if(await E(p,i=>BDS_KIDVOICE.has(i,0),id))fail('Kayıtları sil çalışmadı');
   // ---- B kardeş bilmecesi ----
   await E(p,()=>{localStorage.setItem('bds_sibmem',JSON.stringify([{p:'baska',n:'Ada',k:'foto',en:'hedgehog',tr:'kirpi',a:'a_hedgehog',t:Date.now()}]));const P=__t.P;P.at17={qs:[]};BDS_AT14.st().pc=[];P.at15.al=[];__t.save();BDS_AT17.reset();__t.show('home');__t.show('hub')});
   await p.waitForSelector('#hubQuiz [data-hq]',{timeout:8000});const kq=await E(p,()=>({src:BDS_AT17.quiz.it.src,en:BDS_AT17.quiz.en,tr:BDS_AT17.quiz.tr}));

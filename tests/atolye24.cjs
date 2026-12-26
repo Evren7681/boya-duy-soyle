@@ -1,4 +1,5 @@
 // Sprint 24 (O1 · H1 · gök · A · B): Keşif odalarında 9 yeni mini oyun (101–109), ebeveyn "Haftanın kartları" sekmeleri (tren/marangoz/yaprak),
+// Sprint 26: ebeveyn Özet kartları katlanır; ebeveyn bu bölümleri daha önce açmış gibi (localStorage bds_pkat) panel açılır. Kontroller aynı.
 // uyku göğünde haftanın bütün takımyıldızları, oda bitince kelime Kelime Rafım'a (wctx 'oyun') ve akşam sohbet sorusuna (Kasaba Günlüğü k:'oda').
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const open=require('./s5-ortak.cjs');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const E=(p,f,a)=>p.evaluate(f,a);const W=(p,ms)=>p.waitForTimeout(ms);const U=await srv.start();const b=await chromium.launch();
@@ -37,7 +38,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   const wc=await E(p,()=>{const w=BDS_APP.P.wctx||{};return ['train','icecream','leaf','duck'].filter(k=>!(w[k]&&w[k].oyun))});if(wc.length)fail('kelime rafına geçmeyen oda kelimeleri: '+wc);
   await p.waitForFunction(()=>window.BDS_GUN,null,{timeout:10000}).catch(()=>{});
   const gn=await E(p,()=>window.BDS_GUN?BDS_GUN.today().filter(x=>x.k==='oda').map(x=>x.tr):[]);if(!gn.includes('yaprak defteri'))fail('oda anısı Kasaba Günlüğü\'ne yazılmadı: '+gn);
-  await kapat(p);await E(p,()=>__t.show('parent'));await p.waitForSelector('#pKamp .pk-sek',{timeout:8000}).catch(()=>fail('kart sekmeleri yok'));
+  await kapat(p);await E(p,()=>{localStorage.setItem('bds_pkat',JSON.stringify({pGun:1,pKamp:1,pHafta:1,pMail:1,pRo:1,pAy:1}));__t.show('parent')});await p.waitForSelector('#pKamp .pk-sek',{timeout:8000}).catch(()=>fail('kart sekmeleri yok'));
   const sek=await E(p,()=>[...document.querySelectorAll('#pKamp [data-pkt]')].map(x=>x.dataset.pkt));if(sek.join()!=='tren,marangoz,yaprak')fail('sekmeler yanlış: '+sek);
   if(!/Bugün yaprak defteri oyununu oynadın|yaprak/.test(await p.textContent('#pGun').catch(()=>'')))fail('sohbet sorusu oda oyunundan gelmedi');
   if(!/Yarın dışarıda hangi yaprakları/.test(await p.textContent('#pGun').catch(()=>'')))fail('oda sorusu (BDS_ODA_Q) kullanılmadı');

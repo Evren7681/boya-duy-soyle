@@ -386,8 +386,10 @@ const NOTA_RENK=['#F4A688','#F7D57E','#8FC9A3','#7EB7DC'];
 const nk=()=>age()<=4;
 const at24=()=>{if(!P)return {};P.at24=P.at24||{};return P.at24};
 const at24Add=(k,o)=>{try{const A=at24(),L=A[k]=A[k]||[];L.push(Object.assign({d:dk(),t:Date.now()},o));A[k]=L.slice(-20);save()}catch(e){}};
-const yeniSiparis=K=>{const F=K.ICE_CREAM_FLAVORS_4,n=nk()?1:age()>=6?3:2,o=[];while(o.length<n)o.push(F[rnd(0,F.length-1)].id);return o};
-const yeniEzgi=()=>{const n=nk()?2:3,o=[];while(o.length<n){const v=rnd(0,3);if(o[o.length-1]!==v)o.push(v)}return o};
+// Sprint 26 Z1: 5–7 yaşta oda bir kez bitince (P.at25.pas) sonraki seferde hedef biraz büyür; 3–4 yaşta değişmez
+const usta=n=>!nk()&&!!(P&&P.at25&&P.at25.pas&&P.at25.pas[n]);
+const yeniSiparis=K=>{const F=K.ICE_CREAM_FLAVORS_4,n=nk()?1:usta(104)?4:age()>=6?3:2,o=[];while(o.length<n)o.push(F[rnd(0,F.length-1)].id);return o};
+const yeniEzgi=()=>{const n=nk()?2:usta(108)?4:3,o=[];while(o.length<n){const v=rnd(0,3);if(o[o.length-1]!==v)o.push(v)}return o};
 function ezgiCal(K,G){G.seq.forEach((v,i)=>setTimeout(()=>{if(MG&&MG.n===108){G.act=v;cue('PACK108','playWindChimeCue',v);mgCiz()}},i*650));setTimeout(()=>{if(MG&&MG.n===108){G.act=-1;mgCiz()}},G.seq.length*650+200)}
 Object.assign(MINI,{
   101:{baslik:'Oyna: Salıncakla yüksel',ilk:K=>({style:K.SWING_STYLES_4[0].id,h:1,sight:K.TREE_SIGHTS_4[0].id,seen:[],n:0,aft:false}),
@@ -397,7 +399,7 @@ Object.assign(MINI,{
     eylem:(K,G,a,v)=>{if(a==='style'){G.style=v;say(K.SWING_STYLES_4.find(x=>x.id===v).nameEn);return}
       if(a==='it'){G.n++;G.aft=false;G.h=G.h>=3?1:G.h+1;const H=K.SWING_HEIGHTS_3.find(x=>x.level===G.h),S=K.TREE_SIGHTS_4[(G.n-1)%K.TREE_SIGHTS_4.length];G.sight=S.id;cue('PACK101','playSwingBreezeCue',G.h);
         if(!G.seen.includes(S.id))G.seen=G.seen.concat(S.id);if(G.seen.length>=K.TREE_SIGHTS_4.length){G.seen=[];G.aft=true;say(H.nameEn+'! '+S.noteEn+' You saw all your tree friends!');return 'win'}say(H.nameEn+'! '+S.noteEn)}}},
-  102:{baslik:'Oyna: Baloncuk üfle, patlat',ilk:K=>({wand:K.BUBBLE_WANDS_4[0].id,tint:K.BUBBLE_TINTS_4[0].id,tick:0,popped:false,blown:0,var:0,pop:0,hedef:nk()?3:5,tw:false}),
+  102:{baslik:'Oyna: Baloncuk üfle, patlat',ilk:K=>({wand:K.BUBBLE_WANDS_4[0].id,tint:K.BUBBLE_TINTS_4[0].id,tick:0,popped:false,blown:0,var:0,pop:0,hedef:nk()?3:usta(102)?7:5,tw:false}),
     sahne:(K,G)=>pkv('PACK102','renderBubbleGardenStageSvg',{wandId:G.wand,tintId:G.tint,bubbleTick:G.tick,popped:G.popped,blownCount:G.blown,twilight:G.tw}),
     kontrol:(K,G)=>`<div class="k3-hedef" aria-hidden="true">${[...Array(G.hedef)].map((_,i)=>i<G.pop?'🫧':'⚪').join(' ')}</div><div class="k3-mgbar"><button class="btn big" data-mg="ufle" aria-label="Üfle">${qBtn('🌬️','Üfle')}</button><button class="btn big" data-mg="patlat" aria-label="Patlat">${qBtn('👆','Patlat')}</button></div>`
       +mgRow('Çubuk',K.BUBBLE_WANDS_4.map(x=>mgBtn(`data-mg="wand" data-v="${x.id}"`,pkv('PACK102','renderBubbleWandCardSvg',x.id),x.nameEn,x.nameTr,G.wand===x.id)).join(''))
@@ -417,11 +419,11 @@ Object.assign(MINI,{
   104:{baslik:'Oyna: Dondurma siparişi',ilk:K=>({vessel:'waffle_cone',top:'rainbow_sprinkles',sc:[],sip:yeniSiparis(K),served:0,eve:false}),
     sahne:(K,G)=>pkv('PACK104','renderIceCreamCartStageSvg',{vesselId:G.vessel,scoops:G.sc.length?G.sc:G.sip.slice(0,1),toppingId:G.top,evening:G.eve,servedCount:G.served}),
     kontrol:(K,G)=>`<div class="k3-sip" aria-hidden="true"><span class="k3-sipb">🧒</span>${G.sip.map((id,i)=>`<span class="k3-sipi${i<G.sc.length?' ok':''}">${box(tekil(pkv('PACK104','renderIceCreamScoopCardSvg',id)),'k3-wi')}</span>`).join('')}</div>`
-      +mgRow('Tat',K.ICE_CREAM_FLAVORS_4.map(x=>mgBtn(`data-mg="tat" data-v="${x.id}"`,pkv('PACK104','renderIceCreamScoopCardSvg',x.id),x.nameEn,x.nameTr,false)).join(''))
+      +mgRow('Tat',K.ICE_CREAM_FLAVORS_4.map(x=>`<button class="k3-w${(G.yanlis||0)>=2&&x.id===G.sip[G.sc.length]?' k3-ipucu':''}" data-mg="tat" data-v="${x.id}" aria-label="${esc(x.nameEn)}">${box(tekil(pkv('PACK104','renderIceCreamScoopCardSvg',x.id)),'k3-wi')}<b lang="en">${esc(x.nameEn)}</b><small>${esc(x.nameTr)}</small></button>`).join(''))
       +mgRow('Külah ve süs',K.ICE_CREAM_EXTRAS_4.map(x=>mgBtn(`data-mg="ek" data-v="${x.id}"`,pkv('PACK104','renderIceCreamExtraCardSvg',x.id),x.nameEn,x.nameTr,G.vessel===x.id||G.top===x.id)).join('')),
     eylem:(K,G,a,v)=>{if(a==='ek'){const E=K.ICE_CREAM_EXTRAS_4.find(x=>x.id===v);if(E.kind==='vessel')G.vessel=v;else G.top=v;say(E.nameEn);return}
       if(a==='tat'){const F=K.ICE_CREAM_FLAVORS_4.find(x=>x.id===v),need=G.sip[G.sc.length],N=K.ICE_CREAM_FLAVORS_4.find(x=>x.id===need);G.eve=false;
-        if(v!==need){say(F.nameEn+'? Let us find '+N.nameEn+'!');return}G.sc=G.sc.concat(v);
+        if(v!==need){G.yanlis=(G.yanlis||0)+1;say(F.nameEn+'? Let us find '+N.nameEn+'!');return}G.yanlis=0;G.sc=G.sc.concat(v);
         if(G.sc.length>=G.sip.length){G.served++;G.eve=true;cue('PACK104','playIceCreamBellCue',G.sc.length);say(F.nameEn+'! Here you go, enjoy!');setTimeout(()=>{if(MG&&MG.n===104){G.sc=[];G.sip=yeniSiparis(K);mgCiz()}},1600);return 'win'}
         say(F.nameEn+'! Next: '+K.ICE_CREAM_FLAVORS_4.find(x=>x.id===G.sip[G.sc.length]).nameEn)}}},
   105:{baslik:'Oyna: Kaleydoskobu çevir',ilk:K=>({cr:K.PRISM_CRYSTALS_4[1].id,pal:K.LIGHT_PALETTES_4[0].id,ang:0,turns:0,seen:[],sym:6}),
@@ -453,22 +455,26 @@ Object.assign(MINI,{
         const sira=K.WATER_FLOWS_4.find(x=>!G.lv.includes(x.level));say(s+' Now try '+sira.nameEn.toLowerCase()+'!')}}},
   108:{baslik:'Oyna: Umi\'nin ezgisini çal',ilk:K=>({mat:K.CHIME_MATERIALS_4[0].id,tag:'green_leaf',seq:yeniEzgi(),i:0,act:-1,yanlis:0,n:0,sun:false}),
     sahne:(K,G)=>pkv('PACK108','renderWindChimeStageSvg',{materialId:G.mat,tagId:G.tag,activeTube:G.act,swayDeg:G.act>=0?6:0,sunset:G.sun,playedCount:G.n}),
-    kontrol:(K,G)=>`<div class="k3-hedef" aria-hidden="true">${G.seq.map((_,j)=>j<G.i?'🎐':'⚪').join(' ')}</div><div class="k3-mgbar"><button class="btn big" data-mg="dinle" aria-label="Dinle">${qBtn('👂','Dinle')}</button></div>`
-      +`<div class="k3-notalar">${K.CHIME_TUBES_4.map(x=>`<button class="k3-nota${G.yanlis>=2&&x.idx===G.seq[G.i]?' k3-ipucu':''}" data-mg="boru" data-v="${x.idx}" style="background:${NOTA_RENK[x.idx]}" aria-label="${esc(x.labelTr)}"><span aria-hidden="true">🎐</span></button>`).join('')}</div>`
+    kontrol:(K,G)=>`<div class="k3-hedef" aria-hidden="true">${G.seq.map((_,j)=>j<G.i?'🎐':'⚪').join(' ')}</div><div class="k3-mgbar"><button class="btn big" data-mg="dinle" aria-label="Dinle">${qBtn('👂','Dinle')}</button><button class="btn big${G.kendi?' on':''}" data-mg="kendi" aria-label="Kendi ezgin">${qBtn('🎼','Kendi ezgin')}</button></div>${G.kendi?`<div class="k3-hedef k3-kendi" aria-hidden="true">${[0,1,2].map(j=>j<G.yeni.length?'🎵':'⚪').join(' ')}</div>`:''}`
+      +`<div class="k3-notalar">${K.CHIME_TUBES_4.map(x=>`<button class="k3-nota${!G.kendi&&G.yanlis>=2&&x.idx===G.seq[G.i]?' k3-ipucu':''}" data-mg="boru" data-v="${x.idx}" style="background:${NOTA_RENK[x.idx]}" aria-label="${esc(x.labelTr)}"><span aria-hidden="true">🎐</span></button>`).join('')}</div>`
       +mgRow('Çan',K.CHIME_MATERIALS_4.map(x=>mgBtn(`data-mg="mat" data-v="${x.id}"`,pkv('PACK108','renderChimeMaterialCardSvg',x.id),x.nameEn,x.nameTr,G.mat===x.id)).join('')),
     eylem:(K,G,a,v)=>{if(a==='mat'){G.mat=v;say(K.CHIME_MATERIALS_4.find(x=>x.id===v).nameEn);return}
-      if(a==='dinle'){G.i=0;ezgiCal(K,G);return}
+      if(a==='dinle'){G.kendi=false;G.i=0;ezgiCal(K,G);return}
+      // Sprint 26 B: kendi ezgisi (3 nota) P.at26.ezgi'ye; uyku ekranında "Senin ezgin" (atolye26.js) çalar. Yıldız yok, oyun bozulmaz.
+      if(a==='kendi'){G.kendi=!G.kendi;G.yeni=[];if(G.kendi)guide('Make your own song! Tap three tubes.','Kendi ezgini yap! Üç boruya dokun.');return}
+      if(a==='boru'&&G.kendi){const b=+v;G.act=b;cue('PACK108','playWindChimeCue',b);G.yeni=(G.yeni||[]).concat(b);
+        if(G.yeni.length>=3){try{P.at26=P.at26||{};P.at26.ezgi={n:G.yeni.slice(0,3),d:dk()};save()}catch(x){}G.kendi=false;G.yeni=[];guide('Your song is saved! We can listen at bedtime.','Ezgin kaydedildi! Uyku vaktinde birlikte dinleriz.')}return}
       if(a==='boru'){const b=+v;G.act=b;G.n++;G.sun=false;cue('PACK108','playWindChimeCue',b);
         if(b!==G.seq[G.i]){G.yanlis++;G.i=0;say('Listen again!');setTimeout(()=>ezgiCal(K,G),700);return}
         G.i++;if(G.i>=G.seq.length){const M=K.CHIME_MATERIALS_4.find(x=>x.id===G.mat);G.sun=true;G.yanlis=0;G.i=0;G.seq=yeniEzgi();say('You played the song! '+M.noteEn);return 'win'}}}},
   109:{baslik:'Oyna: Yaprak defteri',ilk:K=>({lv:[],stamp:K.BOTANICAL_STAMPS_4[0].id,aut:false,pg:0}),
     sahne:(K,G)=>pkv('PACK109','renderHerbariumDeskStageSvg',{pressedLeaves:G.lv,stampId:G.stamp,autumnDesk:G.aut,pagesDownloaded:G.pg}),
-    kontrol:(K,G)=>{const need=nk()?2:3;return `<div class="k3-hedef" aria-hidden="true">${[...Array(need)].map((_,i)=>i<G.lv.length?'🍁':'⚪').join(' ')}</div><div class="k3-mgbar"><button class="btn big" data-mg="damga" aria-label="Damga bas">${qBtn('🔖','Damga bas')}</button></div>`
+    kontrol:(K,G)=>{const need=nk()?2:usta(109)?4:3;return `<div class="k3-hedef" aria-hidden="true">${[...Array(need)].map((_,i)=>i<G.lv.length?'🍁':'⚪').join(' ')}</div><div class="k3-mgbar"><button class="btn big" data-mg="damga" aria-label="Damga bas">${qBtn('🔖','Damga bas')}</button></div>`
       +mgRow('Yaprak presle',K.BOTANICAL_LEAVES_4.map(x=>mgBtn(`data-mg="yaprak" data-v="${x.id}"`,pkv('PACK109','renderBotanicalLeafCardSvg',x.id),x.nameEn,x.nameTr,G.lv.includes(x.id))).join(''))
       +mgRow('Damga',K.BOTANICAL_STAMPS_4.map(x=>mgBtn(`data-mg="stamp" data-v="${x.id}"`,pkv('PACK109','renderBotanicalStampCardSvg',x.id),x.nameEn,x.nameTr,G.stamp===x.id)).join(''))},
     eylem:(K,G,a,v)=>{if(a==='stamp'){G.stamp=v;say(K.BOTANICAL_STAMPS_4.find(x=>x.id===v).nameEn);return}
       if(a==='yaprak'){const L=K.BOTANICAL_LEAVES_4.find(x=>x.id===v);G.aut=false;if(!G.lv.includes(v))G.lv=G.lv.concat(v).slice(-4);cue('PACK109','playHerbariumPressCue');say(L.noteEn);return}
-      if(a==='damga'){const need=nk()?2:3;if(G.lv.length<need){say('Let us press '+(need-G.lv.length===1?'one more leaf':'more leaves')+' first!');return}
+      if(a==='damga'){const need=nk()?2:usta(109)?4:3;if(G.lv.length<need){say('Let us press '+(need-G.lv.length===1?'one more leaf':'more leaves')+' first!');return}
         cue('PACK109','playHerbariumPressCue');G.aut=true;G.pg++;at24Add('yp',{lv:G.lv.slice(0,4),st:G.stamp});const S=K.BOTANICAL_STAMPS_4.find(x=>x.id===G.stamp);G.lv=[];say('Stamp! Your nature page is ready with the '+S.nameEn+'!');return 'win'}}}});
 // Sprint 24 A + B: oda oyunu bitince kelime Kelime Rafım'a ("Oyunda") ve akşamın sohbet sorusuna (atolye15 Kasaba Günlüğü, k:'oda')
 const ODA_KAZAN={101:['bird','salıncak','Bugün ağaç evdeki salıncakta yükseldin. Yukarıdan en çok neyi görmek isterdin?'],102:['rainbow','baloncuk','Bugün baloncuk üfleyip patlattın. En büyük baloncuk ne kadar büyüktü?'],
@@ -485,12 +491,20 @@ function odaKazan(n){
     const nm=((typeof prof==='function'&&prof())||{}).name;if(typeof pid!=='undefined'&&pid&&nm){const L=JSON.parse(localStorage.getItem('bds_odasib')||'{}');L[pid]={n,d:dk(),nm:String(nm).slice(0,14)};localStorage.setItem('bds_odasib',JSON.stringify(L))}}catch(e){}
   const z=ODA_KAZAN[n];if(!z)return;const p=byId(z[0]);if(p){try{wctx(p.id,'oyun')}catch(e){}try{heard(p.en,p.tr,'oda')}catch(e){}}
   try{if(window.BDS_GUN&&BDS_GUN.add)BDS_GUN.add('oda',(p&&p.en)||z[0],z[1],p?p.id:'')}catch(e){}}
+
+// ---- Sprint 26 A · Umi'nin sorusu: oda oyunu bitince iki resimli seçim ("Which one did you like?"); çocuk seçer, Umi kelimeyi tekrar eder. Doğru/yanlış yok.
+function soruSor(n){if(!MG||MG.n!==n)return;const R=ODA.find(x=>x[0]===n),K=odaK(n),st=$('k3MgSahne');if(!R||!K||!st||$('k3Soru'))return;const [arr,fn,ex]=R[3][0];const L=(K[arr]||[]).filter(x=>x&&x.id&&enOf(x));if(L.length<2)return;
+  const a=rnd(0,L.length-1);let b=rnd(0,L.length-2);if(b>=a)b++;const C=[L[a],L[b]];
+  st.insertAdjacentHTML('afterend',`<div class="k3-soru" id="k3Soru" role="group" aria-label="Hangisini sevdin?"><p class="k3-soruh"><span aria-hidden="true">💬</span> <b lang="en">Which one did you like?</b> <small>Hangisini sevdin?</small></p><div class="k3-row">${C.map(x=>`<button class="k3-w" data-k3soru="${esc(x.id)}" aria-label="${esc(enOf(x))}">${box(tekil(pkv('PACK'+n,fn,x.id,...ex,uid('q'))),'k3-wi')}<b lang="en">${esc(enOf(x))}</b><small>${esc(trOf(x))}</small></button>`).join('')}</div></div>`);
+  try{guide(`Which one did you like? ${enOf(C[0])} or ${enOf(C[1])}?`,`Hangisini sevdin? ${trOf(C[0])} mi, ${trOf(C[1])} mi?`)}catch(x){}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-k3soru]');if(!b||!MG)return;const K=odaK(MG.n),R=ODA.find(x=>x[0]===MG.n);if(!K||!R)return;const x=(K[R[3][0][0]]||[]).find(q=>q.id===b.dataset.k3soru);const box2=$('k3Soru');if(box2)box2.remove();if(!x)return;SFX.ok();
+  try{guide(`You like the ${enOf(x)}! ${enOf(x)}!`,`${trOf(x)} sevdin!`)}catch(q){}try{heard(enOf(x).toLowerCase(),trOf(x),'oda')}catch(q){}});
 function mgCiz(){if(!MG)return;const K=odaK(MG.n),D=MINI[MG.n],st=$('k3MgSahne'),ct=$('k3MgCtl');if(!K||!st||!ct)return;st.innerHTML=tekil(D.sahne(K,MG.G))||'';ct.innerHTML=D.kontrol(K,MG.G)}
 function mgKur(n,host){const D=MINI[n],K=odaK(n);if(!D||!K||!host)return;MG={n,G:D.ilk(K)};
   host.insertAdjacentHTML('afterbegin',`<section class="k3-shelf k3-oyun" id="k3Oyun"><h3 class="sec">${esc(D.baslik)}</h3><div class="k3-mgstage" id="k3MgSahne" aria-hidden="true"></div><div id="k3MgCtl"></div></section>`);mgCiz()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mg]');if(!b||!MG)return;e.stopPropagation();SFX.tap();const K=odaK(MG.n);let r;
   try{r=MINI[MG.n].eylem(K,MG.G,b.dataset.mg,b.dataset.v)}catch(x){}
-  if(r==='win'){SFX.win&&SFX.win();try{giveStar(1)}catch(x){}try{odaKazan(MG.n)}catch(x){}}
+  if(r==='win'){SFX.win&&SFX.win();try{giveStar(1)}catch(x){}try{odaKazan(MG.n)}catch(x){}const nn=MG.n;setTimeout(()=>{try{soruSor(nn)}catch(x){}},1700)}
   const v=b.dataset.v&&(()=>{for(const a of Object.values(K))if(Array.isArray(a)){const x=a.find(q=>q&&q.id===b.dataset.v);if(x)return x}})();if(v&&enOf(v))try{heard(enOf(v).toLowerCase(),trOf(v),'oda')}catch(x){}
   mgCiz()},true);
 function decoGames(){const L=$('gmList');if(!L||$('k3OdaGo')||!odaK(73))return;L.insertAdjacentHTML('beforebegin',`<button class="mv-card md-card" id="k3OdaGo"><span class="mv-ci" aria-hidden="true">🧭</span><span><small>${GRUP.length} köşe, ${ODA.length} oda, ${Object.keys(MINI).length} mini oyun</small><b>Keşif Odaları</b><i lang="en">Discovery rooms</i></span><em>Gir</em></button>`)}

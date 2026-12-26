@@ -28,6 +28,16 @@ Merhaba! **Boya · Duy · Söyle**'yi 7 gün boyunca denediğiniz için teşekk�
 - Akşam "Umi'yi Uyut" kapanışı ekranı bırakmayı kolaylaştırıyor mu?
 - Sizi rahatsız eden, güvensiz hissettiren bir şey oldu mu?
 
+## Bu sürümde yeni olanlar (2026-12, Sprint 23–26)
+
+- **Ana ekranda Umi'nin önerisi:** her gün çocuğunuza bir "Keşif odası" önerir (uçurtma, kâğıt tekne, dondurma arabası, rüzgâr çanı…). Kardeşi dün bir odada oynadıysa önce o oda önerilir.
+  Çocuğunuz karta kendiliğinden dokunuyor mu, odada ne yapacağını anlıyor mu?
+- **22 küçük oda oyunu:** kaybetmek yok; yanlışta Umi ipucu verir. 5–7 yaşta bir oda bitince bir dahaki sefere biraz daha uzun sürer. Çok mu kolay, çok mu zor?
+- **Oyun sonunda Umi'nin sorusu:** "Hangisini sevdin?" İki resim arasından seçiyor mu, kelimeyi tekrar ediyor mu?
+- **Akşam:** uyku ekranında çocuğunuzun birleştirdiği yıldızlar ve rüzgâr çanında kendi yaptığı ezgi ("Senin ezgin") çıkar. Akşamı sakinleştiriyor mu?
+- **Ebeveyn paneli → Özet:** en üstte "Bu hafta" kutusu (gün, resim, yeni kelime ve bu akşamın sohbet sorusu). Haftanın kartları, Benim Haftam kitabı ve mektuplar başlığa dokununca açılır.
+  Haftanın kartlarını yazdırmayı ya da resim olarak kaydetmeyi denediniz mi?
+
 ## Gün 7: özeti gönderin
 
 **Ebeveyn paneli → "🧪 Deneme haftası" → "📋 Özeti kopyala"** → bize mesaj olarak yapıştırın.

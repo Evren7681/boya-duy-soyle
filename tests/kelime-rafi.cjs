@@ -1,4 +1,5 @@
 // Sprint 13 A2 + B2: Kelime Rafım (Hazinem'den açılır; nerede duyduğuna göre süzülür; çocuğun boyadığı resim; 3–4 yaşta rakam yok)
+// Sprint 26: ebeveyn Özet kartları katlanır; ebeveyn bu bölümleri daha önce açmış gibi (localStorage bds_pkat) panel açılır. Kontroller aynı.
 // ve ebeveyn paneli "Bu ay neler değişti?" (üç kart, yazdır, resim olarak kaydet).
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const open=require('./s5-ortak.cjs');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const E=(p,f,a)=>p.evaluate(f,a);const U=await srv.start();const b=await chromium.launch();
@@ -14,7 +15,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
     await p.click('#krF [data-krf="boya"]');await p.waitForTimeout(200);if(!(await p.$('#krG [data-kr="fish"]')))fail('boyadı süzgecinde balık yok');
     await open.clr(p);await p.click('#krG [data-kr="fish"]');await p.waitForTimeout(300);if(!/Fish!/.test(await open.said(p)))fail('karta dokununca kelime söylenmedi');
     // ebeveyn mektubu
-    await E(p,()=>__t.show('parent'));await p.waitForTimeout(600);const t0=await E(p,()=>(document.getElementById('pAy')||{}).textContent||'');
+    await E(p,()=>{localStorage.setItem('bds_pkat',JSON.stringify({pGun:1,pKamp:1,pHafta:1,pMail:1,pRo:1,pAy:1}));__t.show('parent')});await p.waitForTimeout(600);const t0=await E(p,()=>(document.getElementById('pAy')||{}).textContent||'');
     if(!/Bu ay neler değişti/.test(t0))fail('aylık mektup kartı yok');if(!/yeni kelime/.test(t0))fail('Kelimeler kartında sayı yok: '+t0.slice(0,120));
     await p.click('#pAy [data-ayt="1"]');await p.waitForTimeout(150);if(!/En sevdiği atölye/.test(await p.textContent('#pAy')))fail('Atölyeler kartı yok');
     await p.click('#pAy [data-ayt="2"]');await p.waitForTimeout(150);

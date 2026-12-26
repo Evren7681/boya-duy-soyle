@@ -1,4 +1,4 @@
-/* ÜRETİLDİ: node tools/css-ilk.mjs (npm run css-ilk) — elle değiştirme. kaynak:71534fe5fb2f · styles.css'in ilk ekranlarda kullanılan kuralları; tam dosya ilk ekrandan sonra yüklenir. */
+/* ÜRETİLDİ: node tools/css-ilk.mjs (npm run css-ilk) — elle değiştirme. kaynak:6bdd983c8ec2 · styles.css'in ilk ekranlarda kullanılan kuralları; tam dosya ilk ekrandan sonra yüklenir. */
 @font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/fredoka-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/fredoka-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{color-scheme:light dark;--acc-ink:light-dark(var(--acc),color-mix(in srgb,var(--acc) 45%,#fff));--bg:light-dark(#ffd84d,#151a3d);--ink:light-dark(#1d2a6b,#f3f1ff);--card:light-dark(#fff,#232b5e);--soft:light-dark(#fff3c2,#1c2350);--acc:#d63a30;--ok:#43a047;--line:light-dark(#1d2a6b,#0b0f26)}
@@ -1101,10 +1101,20 @@ html.quiet .kr-et small{display:none}
 @keyframes k3yd{50%{box-shadow:0 0 0 10px rgba(251,224,130,.25)}}
 #hub .hub-oda{display:flex;align-items:center;gap:12px;width:100%;min-height:104px;margin:0 0 10px;padding:10px 14px;border:4px solid #1d2a6b;border-radius:24px;background:linear-gradient(135deg,#fff7df,#ffe3c2);color:#1d2a6b;text-align:left;font:inherit;cursor:pointer}
 #hub .hub-oda .ho-sv{flex:0 0 120px;height:68px;border-radius:14px;overflow:hidden;line-height:0;font-size:40px;display:flex;align-items:center;justify-content:center;background:#fff}
-#hub .hub-oda .ho-sv svg{width:100%;height:100%}
 #hub .hub-oda .ho-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
 #hub .hub-oda .ho-t small{font-size:13px;opacity:.85}
 #hub .hub-oda .ho-t b{font-size:18px}
 #hub .hub-oda .ho-t i{font-size:13px;font-style:normal;opacity:.8}
 #hub .hub-oda em{font-style:normal;font-size:24px}
 html.quiet #hub .hub-oda .ho-t small,html.quiet #hub .hub-oda .ho-t i{display:none}
+#parent .pk-kat>h3.pk-kath{cursor:pointer;margin:0;display:flex;align-items:center;gap:8px}
+#parent .pk-kat>h3.pk-kath::before{content:'▸';display:inline-block;transition:transform .2s}
+#parent .pk-kat.acik>h3.pk-kath::before{transform:rotate(90deg)}
+#parent .pk-kat.acik>h3.pk-kath{margin-bottom:8px}
+#parent .pk-kat:not(.acik)>*:not(h3){display:none!important}
+@media (prefers-reduced-motion:reduce){#parent .pk-kat>h3.pk-kath::before{transition:none}}
+.stop-ezgi{display:flex;align-items:center;gap:12px;width:100%;min-height:96px;border:0;border-radius:18px;background:linear-gradient(#e6f2ea,#cfe6d6);color:#1d2a6b;padding:10px 14px;cursor:pointer;text-align:left;font:inherit}
+.stop-ezgi.cal{box-shadow:0 0 0 4px #8fc9a3}
+.k3-soru{margin:8px 0;padding:10px;border-radius:18px;background:#fff7df;border:3px solid #f7d57e}
+.k3-soruh{margin:0 0 6px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+html.quiet .k3-soruh small{display:none}

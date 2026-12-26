@@ -1,4 +1,5 @@
 // Sprint 15 (atolye15.js; seçim F1 · B1 · A · B): Doğa Fotoğrafçısı (kare dışında çekince "bekle", kare içinde albüme; hareket azaltılmışsa adım adım),
+// Sprint 26: ebeveyn Özet kartları katlanır; ebeveyn bu bölümleri daha önce açmış gibi (localStorage bds_pkat) panel açılır. Kontroller aynı.
 // Mektup Yaz (resim + dost seç → ertesi gün ana ekranda zarf → resimli ve sesli cevap; aynı gün zarf yok), Kasaba Günlüğü (uyku ekranı kartı + ebeveyn sohbet sorusu),
 // Birlikte Oku (ebeveyn sayfayı kaydeder, Kütüphane'de "Ailem okusun"), Kukla Tiyatrosu'nda S21 kuklaları; 96 px ve taşma 3 görünümde.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const open=require('./s5-ortak.cjs');
@@ -35,7 +36,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   await E(p,()=>__t.show('stop'));await p.waitForSelector('#stopGun',{timeout:5000});if(!/photo|letter/i.test(await p.textContent('#stopGun')))fail('günlük kartında bugünün anısı yok');
   await open.clr(p);await p.click('#gunSay');await p.waitForTimeout(200);if(!(await open.said(p)))fail('günlük dinletilmedi');
   // ---- ebeveyn: sohbet sorusu, mektuplar, Birlikte oku ----
-  await E(p,()=>__t.show('parent'));await p.waitForTimeout(800);for(const id of ['pGun','pMail','pRo'])if(!(await p.$('#'+id)))fail('ebeveyn kartı yok: '+id);
+  await E(p,()=>{localStorage.setItem('bds_pkat',JSON.stringify({pGun:1,pKamp:1,pHafta:1,pMail:1,pRo:1,pAy:1}));__t.show('parent')});await p.waitForTimeout(800);for(const id of ['pGun','pMail','pRo'])if(!(await p.$('#'+id)))fail('ebeveyn kartı yok: '+id);
   if(!/\?/.test(await p.textContent('#pGun')))fail('sohbet sorusu yok');if(!/Baykuş/.test(await p.textContent('#pMail')))fail('giden mektup listelenmedi');
   await E(p,()=>{document.getElementById('roBook').value='fish';document.getElementById('roBook').dispatchEvent(new Event('change',{bubbles:true}))});await p.waitForTimeout(200);
   await p.click('#roRec');await p.waitForTimeout(1500);await p.click('#roRec');await p.waitForFunction(()=>((BDS_AT15.st().ro||{}).fish||[]).includes(0),null,{timeout:8000}).catch(()=>fail('aile kaydı saklanmadı'));
