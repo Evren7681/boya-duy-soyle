@@ -66,6 +66,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - `.91` Sprint 4: tema motoru (JSON → temalar.js), Okyanus + Dinozor haftaları (haftalık dönüş, ebeveyn sabitler), 6 etkinlik (4 mevcut + Ağla Topla + Gölge), Kelime Albümü (aralıklı tekrar aşamaları), şişede mektup, evde tema avı.
 - `.92` Sprint 5: cihazda çizim tanıma (20 şekil), Kahramanım (kostüm/kendi resmi + ad; kasaba + masal), Sahne/drama (3 sahne, yaşa göre replik, hareket, ebeveyn izinli ses kaydı), Çiz bakalım, Umi çiziyor, kahramanın günlüğü; Studio S10–S11 (+32 boyama, +3 fırça).
 - `.93`–`.98` Sprint 6–11: Keşif Merkezi, Kukla, Verilerim; 9 Kasaba Atölyesi; ana ekran rafı; hızlı açılış (ertelenen modüller, ilk stil dosyası, açılış resmi, cihaz sağlık kartı).
+- `.117` Sprint 28: masal kapağında sevilen kahramanın selamı, ebeveyn "Bu hafta"da ilerleme satırı, 5–7 yaşta Umi'nin sorusuna sesle cevap, Hazinem'de haftanın favorisi.
 - `.116` Sprint 27: Keşif'te 8 odada daha ikinci zorluk (5–7), takımyıldıza ad verme, kardeşin ezgisi uyku ekranında, masal sonunda Umi'nin "Who did you like?" sorusu, deneme özetinde günlük kayıt.
 - `.115` Sprint 26: ebeveyn "Bu hafta" kutusu + katlanır haftalık kartlar, 5–7 yaşta Keşif'te ikinci zorluk, oda sonunda Umi'nin "Hangisini sevdin?" sorusu, rüzgâr çanında kendi ezgisi (uyku ekranında çalar), aile deneme rehberi + davet metni.
 - `.114` Sprint 25: ana ekranda Umi'nin oda önerisi (kardeşin odası önce), Benim Haftam'da oda sayfaları, Hazinem'de Keşif pasaportu (yalnız kazanılan damgalar).

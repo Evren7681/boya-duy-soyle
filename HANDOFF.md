@@ -7,12 +7,19 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-26.116` (Sprint 27); 2026-12-26'da yayınlandı, 97 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.116` (151 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-26.117` (Sprint 28) |
+| **`main` üzerinde** | `.117` (152 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.117` Sprint 28 (kullanıcı: "önerinden devam et" → K1 · ilerleme · T1 · A · B)**
+   - **K1 (`atolye27.js`):** masal sonu sorusunda seçilen kahraman `P.at27.fav` (+ haftalık `P.at27.sec`); bu hafta seçildiyse masal kapağında `#tlSelam` (resim + "Hello!" balonu, ≥ 96 px; dokununca Umi "The fox says hello!"). `openTale` sarılı.
+   - **İlerleme (`atolye26.js` `ilerleme`):** "Bu hafta" kutusunda `.pbh-i`: bu hafta ikinci zorluğa geçen odalar (`P.at25.pas` ilk bitiş tarihi) + masallarda en çok sevdiği.
+   - **A sesle seçim:** 5–7 yaşta, ebeveyn mikrofonu açtıysa (`micOn`, `canMic()`) `#tlSoru` ve `#k3Soru`'da "🎤 Söyle" (`.ses-mic`, 96 px); tanınan kelime en yakın seçeneği seçer (`lev`), anlaşılmazsa nazik tekrar. Testte sahte `webkitSpeechRecognition`.
+   - **B Hazinem `#hzFav`:** haftanın en çok seçilen kahramanı (yalnız varsa). Resimler `paintWith(colorOf)` ile boyalı.
+   - **T1:** kitler.js oyunlarını ayırma yapılmadı.
+   - Testler: yeni `tests/atolye28.cjs`.
 1. **`.116` Sprint 27 (kullanıcı: "önerilerinden devam et" → usta odalar · M1 · deneme · A · B)**
    - **İkinci zorluk 8 odada daha (`kitler.js` `usta(n)`, yalnız 5–7):** 101 her dost iki kez, 103 bilet sırası (`G.sira`, `.k3-sira`; yanlış durakta "Our ticket says…"), 105 dört renk + en az iki kristal,
      106 aletlerden önce boya rengi, 107 yavaştan hızlıya, 110 alçaktan yükseğe, 111 dere sırasıyla, 112 iki takımyıldız. Sıra dışında Umi ipucu verir, yıldız yok.
@@ -309,6 +316,7 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
+- **Yeni (.117 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) kitler.js'teki 22 oda oyununu ayrı dosyaya almak (bakım; ortak yardımcılar bir köprüyle); (3) sevilen kahramanın Kelime Rafım'da ve uyku ekranında da görünmesi ("Bugün tilki seninleydi").
 - **Yeni (.116 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) masal sorusunu masal kahramanı seçimine bağlamak (seçilen kahraman sonraki masalda selam versin); (3) ebeveyne 'usta odalar' notu (Bu hafta kutusunda hangi odaların ikinci zorluğa geçtiği).
 - **Yeni (.115 sonrası):** (1) aile denemesinden gelen özetlere göre düzeltme turu (özet gelene kadar küçük işler); (2) ikinci zorluğu kalan odalara yaymak (101, 103, 105, 106, 107, 110–112) ve ebeveyne 'usta odalar' notu; (3) Umi'nin sorusunu masal sonuna da taşımak (masalda iki seçenekli kelime seçimi).
 - **Yeni (.114 sonrası):** (1) gerçek ailelerle kısa deneme (docs/DENEME-AILELERI.md) ve gelen notlara göre düzeltme turu; (2) Keşif odalarına ikinci zorluk katmanı (5–7 yaş, aynı odada yeni hedef: ör. dondurmada 4 top, çanda 4 nota); (3) ebeveyn panelinde haftalık özetin tek sayfada sadeleşmesi (kartlar, kitap, sohbet sorusu bir arada).
