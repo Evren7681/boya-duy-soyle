@@ -4406,3 +4406,10 @@ html.quiet #hub .hub-oda .ho-t small,html.quiet #hub .hub-oda .ho-t i{display:no
 .stop-ezgi .ez-i{font-size:28px}.stop-ezgi.cal{box-shadow:0 0 0 4px #8fc9a3}
 .k3-soru{margin:8px 0;padding:10px;border-radius:18px;background:#fff7df;border:3px solid #f7d57e}.k3-soruh{margin:0 0 6px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
 html.quiet .k3-soruh small{display:none}
+/* Sprint 27 · masal sonunda Umi'nin sorusu */
+.tl-soru{margin:10px 0;padding:10px;border-radius:18px;background:#fff7df;border:3px solid #f7d57e}.tl-soruh{margin:0 0 8px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.tl-sorur{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tl-sorub{min-width:120px;min-height:120px;border-radius:18px;border:3px solid #e3e8f5;background:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;cursor:pointer;font:inherit;color:#1d2a6b}
+.tl-sorui{width:84px;height:84px;display:block}.tl-sorui svg{width:100%;height:100%}
+html.quiet .tl-soruh small,html.quiet .tl-sorub small{display:none}
+.k3-sira{margin:4px 0;text-align:center;font-size:18px}

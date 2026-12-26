@@ -131,14 +131,16 @@ const DN_M=[['😕','Pek değil'],['🙂','İyiydi'],['😍','Çok sevdi']];
 function dnRender(){const c=$('pDeneme7');if(!c)return;const p=P()||{},D=p.deneme,today=A.dk();
   if(!D){c.innerHTML='<h3>🧪 Deneme haftası</h3><p class="small">Uygulamayı deneyen bir aileyseniz 7 gün boyunca her gün tek bir soruyu yanıtlayın; sonunda özeti kopyalayıp geliştiriciye iletin. Hiçbir şey otomatik gönderilmez.</p><div class="tools" style="justify-content:flex-start"><button class="btn sm" id="dnStart">Deneme haftasını başlat</button></div>';return}
   const days=Object.keys(D.days||{}),t=D.days[today]||{};
-  c.innerHTML=`<h3>🧪 Deneme haftası <small>${Math.min(7,days.length)} / 7 gün</small></h3><p class="small">Bugün çocuğunuz ne kadar keyif aldı?</p>
+  c.innerHTML=`<h3>🧪 Deneme haftası <small>${Math.min(7,days.length)} / 7 gün</small></h3><p class="small">Bugün çocuğunuz ne kadar keyif aldı?</p>${(()=>{const dd=(p.days||{})[today]||{};return `<p class="small dn-oto" style="margin:0 0 6px">Bugün kendiliğinden kaydedilen: ${Math.round((dd.sec||0)/60)} dk, ${(dd.pics||[]).length} resim, ${dd.tl||0} masal (özete eklenir)</p>`})()}
     <div class="seg dn-m" role="group" aria-label="Bugünün keyfi">${DN_M.map((m,i)=>`<button data-dnm="${i+1}"${t.m===i+1?' class="on" aria-pressed="true"':''}><span aria-hidden="true">${m[0]}</span> ${m[1]}</button>`).join('')}</div>
     <textarea id="dnNot" rows="2" maxlength="300" placeholder="İsteğe bağlı kısa not: ne sevdi, nerede takıldı?">${esc(t.n||'')}</textarea>
     <div class="tools" style="justify-content:flex-start"><button class="btn sm" id="dnSave">Notu kaydet</button><button class="btn sm" id="dnCopy"${days.length?'':' disabled'}>📋 Özeti kopyala</button></div>
     <textarea id="dnOut" rows="6" readonly hidden></textarea><p class="small" id="dnMsg" aria-live="polite"></p>`}
 function dnText(){const p=P()||{},D=p.deneme||{days:{}},ks=Object.keys(D.days).sort();flush();const W=week();
   const L=[`Boya · Duy · Söyle deneme özeti (${ks[0]||'-'} → ${ks[ks.length-1]||'-'}), çocuk ${A.age()} yaş`];
-  for(const k of ks){const d=D.days[k];L.push(`${k}: ${d.m?DN_M[d.m-1][0]+' '+DN_M[d.m-1][1]:'-'}${d.n?' · '+d.n.replace(/\s+/g,' '):''}`)}
+  // Sprint 27: her güne uygulamanın kendi kaydından kısa bilgi (süre, boyanan resim, masal); aile bir şey yazmadan dolar, yalnız bu cihazda
+  const oto=k=>{const dd=(p.days||{})[k]||{};return `${Math.round((dd.sec||0)/60)} dk, ${(dd.pics||[]).length} resim, ${dd.tl||0} masal`};
+  for(const k of ks){const d=D.days[k];L.push(`${k}: ${d.m?DN_M[d.m-1][0]+' '+DN_M[d.m-1][1]:'-'}${d.n?' · '+d.n.replace(/\s+/g,' '):''} · (${oto(k)})`)}
   const top=Object.entries(W).filter(([s])=>SCR_TR[s]).sort((a,b)=>b[1][1]-a[1][1]).slice(0,5).map(([s,[n,sec]])=>`${SCR_TR[s]} ${fmt(sec)}`);
   if(top.length)L.push('En çok vakit: '+top.join(', '));const portals={home:'Boya',tales:'Masallar',journey:'Kasaba',atelier:'Atölyeler',listen:'Müzik',calm:'Uyku'},never=Object.keys(portals).filter(s=>!W[s]).map(s=>portals[s]);
   if(never.length)L.push('Hiç açılmayan: '+never.join(', '));return L.join('\n')}

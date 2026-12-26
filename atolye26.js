@@ -27,10 +27,18 @@
   function stopEzgi(){const box=document.querySelector('#stop .box');if(!box||!P)return;let c=$a('stopEzgi');const E=ezgi();if(!E||!E.n||!E.n.length){if(c)c.remove();return}
     if(!c){const at=$a('stopSky')||$a('stopGun')||$a('stopWords');(at||box.lastElementChild).insertAdjacentHTML('afterend','<button class="gun-c stop-ezgi" id="stopEzgi"></button>');c=$a('stopEzgi')}
     c.setAttribute('aria-label','Senin ezgin');c.innerHTML=`<span class="ez-i" aria-hidden="true">🎐 ${E.n.map(()=>'🎵').join('')}</span><span class="gun-t"><b lang="en">Your own song</b><span>Senin ezgin</span></span>`}
+  // Sprint 27 A: kardeşin ezgisi (localStorage bds_ezgisib, son 4 gün) uyku ekranında "<ad>'dan bir ezgi" yerine ad + "senin için bir ezgi yaptı"
+  function sibEzgi(){try{const L=JSON.parse(localStorage.getItem('bds_ezgisib')||'{}'),D=new Set([0,1,2,3].map(dkOff));return Object.entries(L).filter(([k,x])=>k!==pid&&x&&D.has(x.d)&&x.n&&x.n.length).map(([,x])=>x).sort((a,b)=>a.d===dk()?-1:1)[0]||null}catch(e){return null}}
+  function stopEzgiSib(){const box=document.querySelector('#stop .box');if(!box||!P)return;let c=$a('stopEzgiSib');const E=sibEzgi();if(!E){if(c)c.remove();return}
+    if(!c){const at=$a('stopEzgi')||$a('stopSky')||$a('stopGun')||$a('stopWords');(at||box.lastElementChild).insertAdjacentHTML('afterend','<button class="gun-c stop-ezgi" id="stopEzgiSib"></button>');c=$a('stopEzgiSib')}
+    c.setAttribute('aria-label',E.nm+' senin için bir ezgi yaptı');c.innerHTML=`<span class="ez-i" aria-hidden="true">🎁 ${E.n.map(()=>'🎵').join('')}</span><span class="gun-t"><b lang="en">A song from ${esc(E.nm)}</b><span>${esc(E.nm)} senin için bir ezgi yaptı</span></span>`}
+  const calE=(b,n)=>{const K=window.BDS_PACK108;n.forEach((v,i)=>setTimeout(()=>{try{K&&K.playWindChimeCue(v)}catch(x){}b.classList.toggle('cal',i<n.length-1)},i*650));setTimeout(()=>b.classList.remove('cal'),n.length*650)};
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#stopEzgiSib');if(!b)return;const E=sibEzgi();if(!E)return;SFX.tap();
+    guide(`${E.nm} made this song for you!`,`${E.nm} bu ezgiyi senin için yaptı!`);(window.BDS_PACK108?Promise.resolve():pk4()).then(()=>setTimeout(()=>calE(b,E.n),900)).catch(()=>{})});
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#stopEzgi');if(!b)return;const E=ezgi();if(!E)return;SFX.tap();
     const cal=()=>{const K=window.BDS_PACK108;E.n.forEach((v,i)=>setTimeout(()=>{try{K&&K.playWindChimeCue(v)}catch(x){}b.classList.toggle('cal',i<E.n.length-1)},i*650));setTimeout(()=>b.classList.remove('cal'),E.n.length*650)};
     guide('This is your own song!','Bu senin ezgin!');(window.BDS_PACK108?Promise.resolve():pk4()).then(()=>setTimeout(cal,900)).catch(()=>{})});
-  SHOW_HOOKS.push(id=>{if(id==='parent'){setTimeout(()=>{buHafta();katla()},260);setTimeout(katla,900)}if(id==='stop')setTimeout(stopEzgi,80)});
+  SHOW_HOOKS.push(id=>{if(id==='parent'){setTimeout(()=>{buHafta();katla()},260);setTimeout(katla,900)}if(id==='stop')setTimeout(()=>{stopEzgi();stopEzgiSib()},80)});
   {const mo=new MutationObserver(()=>{if(typeof scr!=='undefined'&&scr==='parent')katla()});const p=$a('parent');if(p)mo.observe(p,{childList:true})}
   window.BDS_AT26={buHafta,katla,stopEzgi,ac:id=>{const c=$a(id);if(c)ac(c,true)}};
 })();

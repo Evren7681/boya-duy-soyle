@@ -52,15 +52,17 @@
       return `<g class="sky-c" data-i="${i}"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>${P2.map(p=>`<circle cx="${p[0]+dx}" cy="${p[1]}" r="3.2" fill="${col}"/>`).join('')}</g>`});
     const ys=C.flatMap(c=>c.points.map(p=>p[1])),y0=Math.min(...ys)-14,h=Math.max(...ys)-y0+14;
     return `<svg viewBox="0 ${y0} ${Math.max(ox,60)} ${h}" aria-hidden="true">${parts.join('')}</svg>`}
+  // Sprint 27 B: çocuğun verdiği ad (P.at23.ad[c]) varsa gökte o adla
+  const adOf=c=>((P&&P.at23&&P.at23.ad)||{})[c.id]||'';const enN=c=>adOf(c)||c.nameEn,trN=c=>adOf(c)?adOf(c)+' ('+c.nameTr+')':c.nameTr;
   async function stopSky(){const box=document.querySelector('#stop .box');if(!box||!P)return;let c=$a('stopSky');if(!cs().length){if(c)c.remove();return}
     try{await pk4()}catch(e){}const C=skyList();if(!C.length){if(c)c.remove();return}
     if(!c){const at=$a('stopGun')||$a('stopWords');(at||box.lastElementChild).insertAdjacentHTML('afterend','<button class="gun-c stop-sky" id="stopSky"></button>');c=$a('stopSky')}
-    c.dataset.c=C.map(x=>x.id).join(',');c.classList.toggle('cok',C.length>1);c.setAttribute('aria-label','Senin yıldızların: '+C.map(x=>x.nameTr).join(', '));
-    c.innerHTML=`<span class="sky-g">${skySvg(C)}</span><span class="gun-t"><b lang="en">These are your stars: ${esc(C.map(x=>x.nameEn).join(', '))}</b><span>Bunlar senin yıldızların: ${esc(C.map(x=>x.nameTr).join(', '))}</span></span>`}
+    c.dataset.c=C.map(x=>x.id).join(',');c.classList.toggle('cok',C.length>1);c.setAttribute('aria-label','Senin yıldızların: '+C.map(trN).join(', '));
+    c.innerHTML=`<span class="sky-g">${skySvg(C)}</span><span class="gun-t"><b lang="en">These are your stars: ${esc(C.map(enN).join(', '))}</b><span>Bunlar senin yıldızların: ${esc(C.map(trN).join(', '))}</span></span>`}
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#stopSky');if(!b)return;const k=K(112);if(!k)return;const C=String(b.dataset.c||'').split(',').map(id=>k.CAMP_CONSTELLATIONS_4.find(q=>q.id===id)).filter(Boolean);if(!C.length)return;
     SFX.tap();const G=[...b.querySelectorAll('.sky-c')];G.forEach((g,i)=>{setTimeout(()=>{G.forEach(x=>x.classList.remove('on'));g.classList.add('on')},i*900)});setTimeout(()=>G.forEach(x=>x.classList.remove('on')),G.length*900+600);
-    const en=C.map(x=>'the '+x.nameEn).join(', '),tr=C.map(x=>x.nameTr).join(', ');
-    guide(C.length>1?`These are your stars: ${en}. They shine for you tonight.`:`These are your stars. The ${C[0].nameEn} shines for you tonight.`,C.length>1?`Bunlar senin yıldızların: ${tr}. Bu gece senin için parlıyorlar.`:`Bunlar senin yıldızların. ${C[0].nameTr} bu gece senin için parlıyor.`);try{heard('star','yıldız','kamp')}catch(x){}});
+    const en=C.map(x=>adOf(x)||'the '+x.nameEn).join(', '),tr=C.map(trN).join(', ');
+    guide(C.length>1?`These are your stars: ${en}. They shine for you tonight.`:`These are your stars. ${adOf(C[0])||'The '+C[0].nameEn} shines for you tonight.`,C.length>1?`Bunlar senin yıldızların: ${tr}. Bu gece senin için parlıyorlar.`:`Bunlar senin yıldızların. ${trN(C[0])} bu gece senin için parlıyor.`);try{heard('star','yıldız','kamp')}catch(x){}});
   SHOW_HOOKS.push(id=>{if(id==='parent')setTimeout(()=>parKamp().catch(()=>{}),180);if(id==='stop')setTimeout(()=>stopSky().catch(()=>{}),60)});
   window.BDS_AT23={parKamp,stopSky,cs};
 })();
