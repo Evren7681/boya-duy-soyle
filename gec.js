@@ -3,7 +3,7 @@
 // Modüller yüklenince yalnız onların ekledikleri gösterim kancaları o anki ekran için bir kez çalıştırılır (ana ekran kartları belirir).
 // Çevrimdışı önbellekte (sw.js) hepsi duruyor; ağ olmasa da yüklenir. Kullanım: BDS_GEC.ready.then(...) (ör. sokak tabelası ekran açmadan önce bekler).
 (function(){
-  const L=['temalar.js','tema.js','tanima.js','kahraman.js','kesif.js','kesif-ekran.js','kukla.js','atolye7.js','atolye8.js','atolye14.js','atolye15.js','atolye16.js','atolye17.js','atolye18.js','atolye21.js','atolye22.js','atolye23.js','atolye26.js','atolye27.js','boya-malzeme.js','kelime-rafi.js','verilerim.js','kayit.js','kitler.js','meydan.js'];
+  const L=['temalar.js','tema.js','tanima.js','kahraman.js','kesif.js','kesif-ekran.js','kukla.js','atolye7.js','atolye8.js','atolye14.js','atolye15.js','atolye16.js','atolye17.js','atolye18.js','atolye21.js','atolye22.js','atolye23.js','atolye26.js','atolye27.js','atolye29.js','boya-malzeme.js','kelime-rafi.js','verilerim.js','kayit.js','kesif-oyun.js','kitler.js','meydan.js'];
   let ok,ready=new Promise(r=>ok=r),started=false;
   // Sprint 11: açılışta yalnız styles-ilk.css (ilk ekranların kuralları); tam styles.css ilk ekrandan hemen sonra, en sona eklenir (kural sırası korunur)
   let cssP=null;function fullCss(){if(cssP)return cssP;cssP=new Promise(r=>{if(document.querySelector('link[href="styles.css"]'))return r();const l=document.createElement('link');l.rel='stylesheet';l.href='styles.css';l.onload=()=>{/* tam dosya ilk stilin bütün kurallarını içerir: ikisi birden açık kalırsa her stil hesabı iki kat kural tarar */const i=document.querySelector('link[href="styles-ilk.css"]');if(i)i.disabled=true;r()};l.onerror=()=>r();document.head.appendChild(l)});return cssP}

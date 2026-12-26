@@ -4424,3 +4424,12 @@ html.quiet .tl-soruh small,html.quiet .tl-sorub small{display:none}
 .pbh-i{margin:0 0 6px;font-size:14px;background:#f3f6ff;border-radius:12px;padding:6px 10px}
 .ses-mic.on{box-shadow:0 0 0 6px rgba(231,76,60,.25)}
 #tlSoru .ses-mic,#k3Soru .ses-mic{min-height:96px;min-width:160px;font-size:20px}
+/* Sprint 29 · uyku ekranında sevilen kahraman, boyama ekranında favorini boya, Kelime Rafım kalbi */
+#stop .stop-fav{display:flex;align-items:center;gap:10px;min-height:96px}
+#stop .sf-i{width:72px;height:72px;flex:none;display:block}#stop .sf-i svg{width:100%;height:100%}
+#stop .stop-fav.on .sf-i{animation:sfUyu 1.6s ease-in-out}@keyframes sfUyu{50%{transform:rotate(-8deg) translateY(4px)}}
+@media (prefers-reduced-motion:reduce){#stop .stop-fav.on .sf-i{animation:none}}
+#home .fav-boya{display:flex;align-items:center;gap:12px;width:100%;min-height:96px;margin:8px 0;padding:8px 14px;border:3px solid #f7d57e;border-radius:22px;background:#fff7df;color:#1d2a6b;font:inherit;text-align:left;cursor:pointer}
+#home .fb-i{width:80px;height:80px;flex:none;display:block}#home .fb-i svg{width:100%;height:100%}
+#home .fb-t{flex:1;display:flex;flex-direction:column}#home .fb-t b{font-size:20px}#home .fb-t small{font-size:14px;opacity:.85}#home .fb-g{font-size:32px}
+.kr-c{position:relative}.kr-c .kr-fav{position:absolute;top:4px;right:6px;font-style:normal;font-size:20px}

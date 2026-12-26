@@ -45,5 +45,7 @@
       if(best&&bd<=tol){try{said&&byId(best.dataset.tlsoru||'')&&said(best.dataset.tlsoru,3)}catch(x){}best.click()}else{try{guide('I did not catch that. Say it again, or tap!','Tam duyamadım. Bir daha söyle ya da dokun!')}catch(x){}}};
     REC.onend=()=>{REC=null;if(mb)mb.classList.remove('on')};REC.onerror=()=>{REC=null;if(mb)mb.classList.remove('on')};try{REC.start()}catch(e){REC=null}}
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ses-mic');if(!b)return;const box=b.closest('#tlSoru,#k3Soru');if(!box)return;SFX.tap();dinle(box)});
-  window.BDS_AT27={soru,selam,mic,haftaFav};
+  /* Sprint 29: sevilen kahraman (son seçim bu haftaysa o, yoksa haftanın favorisi); uyku, boyama, Kelime Rafım ve ebeveyn kartı bunu okur */
+  const sevilen=()=>{const p=favP()||haftaFav();return p&&p.svg?p:null};
+  window.BDS_AT27={soru,selam,mic,haftaFav,sevilen};
 })();

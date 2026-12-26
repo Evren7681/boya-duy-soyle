@@ -24,6 +24,16 @@
       L=>`Bu hafta ${L.length} ahşap oyuncak yapıldı.`],
     ['yaprak','Yaprak Defteri','yaprak-defteri',1200,800,()=>hafta(a24('yp')),x=>K(109)&&K(109).buildHerbariumPageSvg({childName:nm()||'Minik Doğa Kâşifi',pressedLeaves:x.lv,stampId:x.st,totalStars:totalStars(),dateLabel:trDate(x.d)}),
       L=>`Bu hafta ${L.length} defter sayfası damgalandı.`]];
+  // Sprint 29 B: masal sonlarında en çok seçilen kahramanın boş çizgi boyama sayfası (çocuğun adı + İngilizce adı), kâğıtta boyamak için
+  const favId=()=>{try{const p=window.BDS_AT27&&BDS_AT27.haftaFav&&BDS_AT27.haftaFav();return p&&p.svg?p.id:null}catch(e){return null}};
+  const favL=()=>{const id=favId();return id?hafta((P&&P.at27&&P.at27.sec)||[]).filter(x=>x.id===id):[]};
+  const xe=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function favSvg(x){const p=byId(x.id);if(!p||!p.svg)return '';const n=nm();
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900"><rect width="1200" height="900" fill="#fff"/><rect x="30" y="30" width="1140" height="840" rx="40" fill="none" stroke="#1d2a6b" stroke-width="6" stroke-dasharray="18 14"/>`
+      +`<text x="600" y="120" text-anchor="middle" font-family="Arial,sans-serif" font-size="64" font-weight="700" fill="#1d2a6b">${xe(p.en)}</text><text x="600" y="172" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" fill="#55608f">${xe(p.tr)}</text>`
+      +`<g transform="translate(375 200) scale(1.5)"><g fill="#fff" stroke="#1d2a6b" stroke-width="6" stroke-linejoin="round">${p.svg}</g></g>`
+      +`<text x="600" y="820" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" fill="#1d2a6b">${n?xe(n)+' · ':''}My favourite · Benim favorim</text></svg>`}
+  KART.push(['fav','Favori kahraman','favori-kahraman',1200,900,favL,favSvg,L=>{const p=byId(L[0].id);return `Bu hafta masal sonlarında en çok ${p?esc(p.tr):'bir kahraman'} seçildi (${L.length} kez). Boş çizgi sayfayı yazdırıp birlikte boyayabilirsiniz.`}]);
   let SEC=null;
   const vars=()=>KART.filter(k=>k[5]().length);
   const sonu=k=>k[5]().slice(-1)[0];

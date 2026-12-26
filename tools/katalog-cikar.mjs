@@ -111,7 +111,7 @@ async function topla(){
         num:{en:typeof NUMEN!=='undefined'?NUMEN:[],tr:typeof NUMTR!=='undefined'?NUMTR:[]}}});
   }finally{await b.close();srv.stop()}}
 
-function kitlerOku(){const s=fs.readFileSync(path.join(ROOT,'kitler.js'),'utf8');const oda=[],grup=[],mini=[];
+function kitlerOku(){const s=['kitler.js','kesif-oyun.js'].map(f=>fs.readFileSync(path.join(ROOT,f),'utf8')).join('\n');/* Sprint 29: MINI kesif-oyun.js'te */const oda=[],grup=[],mini=[];
   for(const m of s.matchAll(/\[(\d{2,3}),'([^']+)','([^']+)',\[((?:\['[A-Z0-9_]+','\w+',\[[^\]]*\],'[^']*'\],?)+)\]\]/g))oda.push({n:+m[1],em:m[2],tr:m[3],arr:[...m[4].matchAll(/\['([A-Z0-9_]+)'/g)].map(x=>x[1])});
   for(const m of s.matchAll(/\['(\w+)','[^']+','([^']+)','([^']+)',\[([\d,]+)\]\]/g))grup.push({id:m[1],tr:m[2],en:m[3],n:m[4].split(',').map(Number)});
   for(const m of s.matchAll(/(\d{2,3}):\{baslik:'([^']+)'/g))mini.push({n:+m[1],baslik:m[2]});return {oda,grup,mini}}
