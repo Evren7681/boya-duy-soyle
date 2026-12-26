@@ -161,7 +161,10 @@
     const K=(typeof KESIF!=='undefined'?KESIF:[]).map(c=>({k:'ks:'+c.id,ic:String(c.ikon||'').replace(/^<svg /,'<svg aria-hidden="true" '),tr:c.ad,en:c.en,on:c.gruplar.some(g=>g.kartlar.some(x=>(P.kesif||{})[x.id]))}));return R.concat(K)}
   function pasHtml(y){const L=stamps(),n=L.filter(x=>x.on).length;
     return `<div class="a7-pas" id="a7Pas"><div class="a7-pash"><b>🛂 Kasaba pasaportu</b><small lang="en">Town passport</small>${y?'':`<i>${n} / ${L.length}</i>`}</div>
-      <div class="a7-pasg">${L.map(x=>`<span class="a7-st${x.on?' on':''}" title="${esc(x.tr)}"><span class="a7-sti">${x.ic}</span><small>${esc(x.tr)}</small></span>`).join('')}</div></div>`}
+      <div class="a7-pasg">${L.map(x=>`<span class="a7-st${x.on?' on':''}" title="${esc(x.tr)}"><span class="a7-sti">${x.ic}</span><small>${esc(x.tr)}</small></span>`).join('')}</div>${odaPas()}</div>`}
+  // Sprint 25 B · Keşif odaları sayfası: yalnız oyunu bitirilmiş odaların damgası (kitler.js odaKazan → P.at25.pas); boş kutu yok, sayı yok
+  function odaPas(){const O=(P&&P.at25&&P.at25.pas)||{},L=Object.keys(O).map(n=>Object.assign({n:+n},O[n])).sort((a,b)=>a.d<b.d?-1:1);if(!L.length)return '';
+    return `<div class="a7-pash a7-pash2" id="a7PasOda"><b>🧭 Keşif odaları</b><small lang="en">Discovery rooms</small></div><div class="a7-pasg">${L.map(x=>`<span class="a7-st on" title="${esc(x.t)}" data-pasoda="${x.n}"><span class="a7-sti a7-stem" aria-hidden="true">${esc(x.em||'🧭')}</span><small>${esc(x.t)}</small></span>`).join('')}</div>`}
   function open(k){visit(k);const x=EXTRA.find(r=>r.k===k);if(x){S={k:'x:'+k};return x.open()}({firin:()=>firin(),vet,mevsim,yarisma}[k]||menu)()}
   // ---------- olaylar ----------
   $('at7').addEventListener('click',e=>{const t=e.target;let b;

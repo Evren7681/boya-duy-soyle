@@ -11,13 +11,14 @@
   const MON=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
   const wLabel=w=>{const t=new Date((w*7-3)*864e5);return `${t.getUTCDate()} ${MON[t.getUTCMonth()]}`};
   // ---------- A · Benim Haftam ----------
-  const WT={muze:m=>[`You found a ${m.en} in the museum.`,`Müzede bir ${m.tr} buldun.`],kitap:m=>[`You read "${m.en}".`,`"${m.tr}" kitabını okudun.`],
+  // Sprint 25: Keşif odası oyunları (atolye15 k:'oda'; en = kelime, tr = oda adı, a = PICS kimliği); kitapta en fazla 2 oda sayfası
+  const WT={oda:m=>[`You played with the ${m.en} in the discovery rooms.`,`Keşif'te ${m.tr} oyununu oynadın.`],muze:m=>[`You found a ${m.en} in the museum.`,`Müzede bir ${m.tr} buldun.`],kitap:m=>[`You read "${m.en}".`,`"${m.tr}" kitabını okudun.`],
     foto:m=>[`You took a photo of a ${m.en}.`,`Bir ${m.tr} fotoğrafı çektin.`],posta:()=>['You delivered letters.','Mektupları evlerine ulaştırdın.'],
     senlik:()=>['You made a carnival.','Bir şenlik kurdun.'],tamir:m=>[`You fixed a ${m.en}.`,`Bir ${m.tr} tamir ettin.`],
     mektup:m=>[`You sent a letter to ${m.en}.`,`${cap(m.tr)} dostuna mektup gönderdin.`],bilmece:m=>[`You solved a riddle: ${m.en}!`,`Bir bilmece bildin: ${m.tr}!`]};
   function weekBook(w){const pages=[],seen={};
     const mem=((P.at15&&P.at15.wk)||[]).filter(x=>x&&x.d&&wkOf(x.d)===w&&WT[x.k]);
-    mem.forEach(m=>{const key=m.k+'|'+m.en;if(seen[key]||pages.length>=6)return;seen[key]=1;const [t,tr]=WT[m.k](m);pages.push(m.a?{art:m.a,t,tr,w:m.en}:{pics:['star'],t,tr})});
+    let odaN=0;mem.forEach(m=>{const key=m.k+'|'+m.en;if(seen[key]||pages.length>=6)return;if(m.k==='oda'){if(odaN>=2)return;odaN++}seen[key]=1;const [t,tr]=WT[m.k](m);pages.push(m.k==='oda'?{pics:[m.a||'star'],t,tr,w:m.en}:m.a?{art:m.a,t,tr,w:m.en}:{pics:['star'],t,tr})});
     const pics=[];Object.keys(P.days||{}).filter(d=>wkOf(d)===w).sort().forEach(d=>((P.days[d]||{}).pics||[]).forEach(id=>{if(!pics.includes(id))pics.push(id)}));
     pics.map(id=>{try{return byId(id)}catch(e){return null}}).filter(p=>p&&p.th!=='numbers'&&p.th!=='letters').slice(-3).forEach(p=>{if(pages.length<8)pages.push({pics:[p.id],t:`You colored a ${p.en}.`,tr:`Bir ${p.tr} boyadın.`})});
     if(pages.length<2)return null;const nm=((typeof prof==='function'&&prof())||{}).name||'';
