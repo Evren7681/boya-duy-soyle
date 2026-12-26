@@ -7,12 +7,21 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-25.113` (Sprint 24); 2026-12-26'da yayınlandı, 95 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.113` (148 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-26.114` (Sprint 25) |
+| **`main` üzerinde** | `.114` (149 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.114` Sprint 25 (kullanıcı: "önerinden devam et" → S1 · kitap · T1 · A · B)**
+   - **S1 ana ekran oda önerisi (`kitler.js` `hubOda`, `#hubOda`, hubHero'nun altında):** bugün girilmemiş oyunlu bir Keşif odası (günlük, profile göre sabit; akşam `SAKIN_ODA`); dokununca `odaAc`+`odaGir` ile doğrudan açılır.
+     Bugün girilen odalar `P.at25.gun` (odaGir yazar). 3–4 yaşta yazılar `html.quiet` ile gizli, kart sahne resmiyle ≥ 96 px.
+   - **A kardeşin odası:** oda oyunu bitince `localStorage bds_odasib[pid]={n,d,nm}`; başka profil dün/bugün bitirdiyse öneri o oda ("Ada dün buradaydı!"), dokununca Umi söyler.
+   - **Benim Haftam (`atolye18.js` `WT.oda`):** Kasaba Günlüğü `k:'oda'` anıları kitaba "Keşif'te … oyununu oynadın" sayfası (kelimenin PICS resmiyle), en fazla 2.
+   - **B Keşif pasaportu (`atolye7.js` `odaPas`, Hazinem `#a7PasOda`):** yalnız oyunu bitirilmiş odaların damgası (`P.at25.pas[n]={d,em,t}`), boş kutu ve sayı yok.
+   - Dikkat: öneri kartı 58+ kitlerini (studio-paketler-4.js) kendisi yüklemez (`paketler-58-72` testi bunu denetler); kit yoksa odanın simgesi, `bds-pk3` gelince sahne resmi.
+   - **T1:** değer metinlerinin ertelenmesi yapılmadı (ölçüm: app.js'te 8 okuma, ~25 KB / ~8 KB gzip).
+   - Testler: yeni `tests/atolye25.cjs`.
 1. **`.113` Sprint 24 (kullanıcı: "önerinden devam et" → O1 · H1 · gök · ölçüm · A · B)**
    - **9 oda oyunu (kitler.js `MINI` 101–109, aynı kalıp; Keşif'te artık 22 mini oyun, oyunsuz oda yok):** 101 Salıncak (it → üç yükseklik, dört ağaç dostu), 102 Baloncuk (üfle/patlat, 3–4 yaş 3, 5–7 yaş 5; üflemeden patlatınca ipucu),
      103 Yıldız Treni (dört durak), 104 Dondurma (sipariş: 3–4 yaş 1, 5 yaş 2, 6–7 yaş 3 top; yanlış tatta "Let us find…"), 105 Kaleydoskop (dört palet), 106 Marangoz (aletler sırayla; yanlışta "First: …", iki yanlıştan sonra doğru alet parlar),
@@ -282,6 +291,7 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
+- **Yeni (.114 sonrası):** (1) gerçek ailelerle kısa deneme (docs/DENEME-AILELERI.md) ve gelen notlara göre düzeltme turu; (2) Keşif odalarına ikinci zorluk katmanı (5–7 yaş, aynı odada yeni hedef: ör. dondurmada 4 top, çanda 4 nota); (3) ebeveyn panelinde haftalık özetin tek sayfada sadeleşmesi (kartlar, kitap, sohbet sorusu bir arada).
 - **Yeni (.113 sonrası):** (1) Keşif'teki 22 oyunu ana ekrandaki öneri kartına bağlamak (bugün oynanmamış bir oda önerilsin); (2) app.js'te değer/hikâye verisini (data2/data3) erişim işlevine çevirip ertelemek, önce okuma yerlerinin listesi; (3) Haftanın kartlarını Benim Haftam kitabına sayfa olarak eklemek.
 - **Yeni (.112 sonrası):** (1) kalan Keşif odalarına (101–109) aynı kalıpla oyun; (2) uyku gökyüzünde haftanın bütün takımyıldızları (birikerek dolan gök, baskısız); (3) açılışta kalan büyük parça app.js (322 KB) ve data*.js: kelime verisini yaş bandına göre ayırma ölçümü.
 - **Yeni (.110 sonrası):** (1) aynı kapsam yöntemiyle kabuk.js, studio-paketler.js ve paket-acilis.js'te açılışta çalışmayan parçalar (%34–42); (2) app.js'e dokunan her işten sonra `npm run js-ilk` (acilis testi hatırlatır); (3) içerik tarafında yeni masal / atölye.

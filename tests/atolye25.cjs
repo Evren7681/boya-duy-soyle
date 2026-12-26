@@ -7,7 +7,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   for(const age of [4,6]){const p=await open({b,U,errs,age,noHide:true});await E(p,()=>window.BDS_KITLER||new Promise(r=>{const i=setInterval(()=>{if(window.BDS_KITLER){clearInterval(i);r()}},100)}));
     await hub(p);if(!(await p.$('#hubOda')))continue;
     const h=await E(p,()=>{const r=document.getElementById('hubOda').getBoundingClientRect();return Math.min(r.width,r.height)});if(h<96)fail(age+' yaş: öneri kartı küçük '+h);
-    const n=+(await E(p,()=>document.getElementById('hubOda').dataset.n));if(!(await p.$('#hubOda .ho-sv svg')))fail(age+' yaş: öneride sahne resmi yok');
+    const n=+(await E(p,()=>document.getElementById('hubOda').dataset.n));if(await E(p,()=>!!window.BDS_PACK73))fail(age+' yaş: öneri kartı 58+ kitlerini açılışta yükledi');
+    await E(p,()=>pk4());await p.waitForFunction(()=>document.querySelector('#hubOda .ho-sv svg'),null,{timeout:10000}).catch(()=>fail(age+' yaş: kitler gelince öneride sahne resmi yok'));
     await open.clr(p);await p.click('#hubOda');await p.waitForSelector('#k3Oda.on #k3Oyun',{timeout:15000}).catch(()=>fail(age+' yaş: öneri odayı açmadı'));
     if(await E(p,()=>+document.getElementById('k3Oda').dataset.oda)!==n)fail('açılan oda önerilen değil');
     // bugün girilen oda yeniden önerilmez

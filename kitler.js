@@ -503,19 +503,19 @@ function deco(id){if(!pk3On('PAINT_STUDIO_PACK43'))return;
 // Dokununca oda doğrudan açılır (3–4 yaşta Oyunlar'daki katlı listeye gerek kalmaz). Kart ≥ 96 px, sahne resmi + Umi söyler; okuma gerekmez.
 const SAKIN_ODA=[103,112,99,108,111,107,105];
 const odaSib=()=>{try{const L=JSON.parse(localStorage.getItem('bds_odasib')||'{}'),me=typeof pid!=='undefined'?pid:null,D=new Set([dkOff(1),dk()]);return Object.entries(L).filter(([k,x])=>k!==me&&x&&D.has(x.d)&&MINI[x.n]).map(([,x])=>x).sort((a,b)=>b.d===dk()?-1:1)[0]||null}catch(e){return null}};
-function odaOneri(){const bugun=((P&&P.at25&&P.at25.gun&&P.at25.gun.d===dk())?P.at25.gun.n:[]);const L=ODA.filter(([n])=>MINI[n]&&odaK(n)&&!bugun.includes(n)).map(x=>x[0]);if(!L.length)return null;
+function odaOneri(){const bugun=((P&&P.at25&&P.at25.gun&&P.at25.gun.d===dk())?P.at25.gun.n:[]);const L=ODA.filter(([n])=>MINI[n]&&!bugun.includes(n)).map(x=>x[0]);if(!L.length)return null;
   const sb=odaSib();if(sb&&L.includes(sb.n))return {n:sb.n,sib:sb};
   const H=night()?L.filter(n=>SAKIN_ODA.includes(n)):L,C=H.length?H:L;let h=0;const k=dk()+'|'+(typeof pid!=='undefined'?pid:'');for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;return {n:C[h%C.length]}}
 function hubOda(){if(typeof scr==='undefined'||scr!=='hub'||!P)return;const go=()=>{if(scr!=='hub')return;let c=$('hubOda');const O=odaOneri();if(!O){if(c)c.remove();return}const R=ODA.find(x=>x[0]===O.n);if(!R)return;
     const hero=$('hubHero');if(!hero)return;if(!c){hero.insertAdjacentHTML('afterend','<button class="hub-oda" id="hubOda"></button>');c=$('hubOda')}
     c.dataset.n=O.n;c.dataset.sib=O.sib?O.sib.nm:'';const lab=O.sib?`${O.sib.nm} dün buradaydı: ${R[2]}. Sen de gitmek ister misin?`:`Umi'nin önerisi: ${R[2]}. Bugün buraya gidelim mi?`;c.setAttribute('aria-label',lab);
     c.innerHTML=`<span class="ho-sv" aria-hidden="true">${odaSahne(O.n)||R[1]}</span><span class="ho-t"><small>${O.sib?esc(O.sib.nm)+' dün buradaydı!':'Umi\'nin önerisi'}</small><b><span aria-hidden="true">${R[1]}</span> ${esc(R[2])}</b><i lang="en">${O.sib?esc(O.sib.nm)+' was here yesterday!':'Shall we go?'}</i></span><em aria-hidden="true">▶</em>`};
-  if(odaK(73))go();else{try{pk4().then(()=>setTimeout(go,30))}catch(e){}}}
+  go()}// 58+ kitleri yalnız Oyunlar/ebeveyn açılınca yüklenir: kit yoksa kartta odanın simgesi, kit gelince (bds-pk3) sahne resmi
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#hubOda');if(!b)return;const n=+b.dataset.n,R=ODA.find(x=>x[0]===n);if(!R)return;SFX.pop();
   const ac=()=>{const g=GRUP.find(x=>x[4].includes(n));odaAc(g?g[0]:undefined);odaGir(n);if(b.dataset.sib)try{guide(`${b.dataset.sib} played here yesterday. Your turn!`,`${b.dataset.sib} dün burada oynadı. Şimdi sıra sende!`)}catch(x){}};
   if(odaK(n))ac();else bekle(pk4()).then(ac)});
 SHOW_HOOKS.push(id=>{if(id==='hub')setTimeout(hubOda,160);else{const c=$('hubOda');if(c&&id!=='hub')c.remove()}});
 SHOW_HOOKS.push(id=>setTimeout(()=>deco(id),90));
-document.addEventListener('bds-pk3',()=>{setTimeout(()=>{deco(scr);try{if(scr==='parent'){renderSkills();renderSofra()}}catch(e){}},60)});
+document.addEventListener('bds-pk3',()=>{setTimeout(()=>{deco(scr);try{if(scr==='hub')hubOda()}catch(e){}try{if(scr==='parent'){renderSkills();renderSofra()}}catch(e){}},60)});
 window.BDS_KITLER={deco,shelf,odaOneri,hubOda};
 })();
