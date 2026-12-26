@@ -7,12 +7,21 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-26.115` (Sprint 26); 2026-12-26'da yayınlandı, 96 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.115` (150 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-26.116` (Sprint 27) |
+| **`main` üzerinde** | `.116` (151 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.116` Sprint 27 (kullanıcı: "önerilerinden devam et" → usta odalar · M1 · deneme · A · B)**
+   - **İkinci zorluk 8 odada daha (`kitler.js` `usta(n)`, yalnız 5–7):** 101 her dost iki kez, 103 bilet sırası (`G.sira`, `.k3-sira`; yanlış durakta "Our ticket says…"), 105 dört renk + en az iki kristal,
+     106 aletlerden önce boya rengi, 107 yavaştan hızlıya, 110 alçaktan yükseğe, 111 dere sırasıyla, 112 iki takımyıldız. Sıra dışında Umi ipucu verir, yıldız yok.
+   - **B takımyıldız adı:** 112 bitince 5–7 yaşta üç ad (`data-mg="ad"`, `AD_LIST`) → `P.at23.ad[c]`; uyku göğünde (`atolye23` `adOf`) o adla.
+   - **A kardeşin ezgisi:** kendi ezgisi `localStorage bds_ezgisib[pid]`; başka profilin son 4 günlük ezgisi uyku ekranında `#stopEzgiSib` ("Ada senin için bir ezgi yaptı").
+   - **M1 masal sorusu (`atolye27.js`):** `finishTale` sarılı; masal sahnelerinin kelimesinden (`s.w`) iki resim, `#tlSoru` (`data-tlsoru`). 3–4 yaşta tek başına, 5–7 yaşta kelime avının ardından.
+     Umi soruyu kutlama (`#cele`) ve "Sonuna kadar devam ettin" penceresi (`#win`) kapanınca sorar. Dikkat: app.js `rnd()` argümansız kesir döndürür (kitler.js'teki `rnd(a,b)` başka).
+   - **Deneme haftası (`kayit.js`):** özetin her gününe "(N dk, N resim, N masal)"; kartta "Bugün kendiliğinden kaydedilen".
+   - Testler: yeni `tests/atolye27.cjs`.
 1. **`.115` Sprint 26 (kullanıcı: "önerdiğin sırayla yap" → Ö1 · Z1 · aile denemesi · A · B)**
    - **Ö1 (`atolye26.js`):** Özet sekmesinde `#pHl`'nin hemen altında "Bu hafta" kutusu (`#pBuHafta`: son 7 gün oynadığı gün, `SAYAC.resimHafta()`, ilk kez bu hafta görülen kelime (`P.wctx`), bu akşamın sohbet sorusu `BDS_GUN.lines()`).
      Katlanır kartlar (`.pk-kat`, başlık `role=button`, `aria-expanded`, Enter/Boşluk): pGun, pKamp, pHafta, pMail, pRo, pAy; açık olanlar `localStorage bds_pkat`. Kartlar yerinde, hiçbiri kaldırılmadı.
@@ -300,6 +309,7 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
+- **Yeni (.116 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) masal sorusunu masal kahramanı seçimine bağlamak (seçilen kahraman sonraki masalda selam versin); (3) ebeveyne 'usta odalar' notu (Bu hafta kutusunda hangi odaların ikinci zorluğa geçtiği).
 - **Yeni (.115 sonrası):** (1) aile denemesinden gelen özetlere göre düzeltme turu (özet gelene kadar küçük işler); (2) ikinci zorluğu kalan odalara yaymak (101, 103, 105, 106, 107, 110–112) ve ebeveyne 'usta odalar' notu; (3) Umi'nin sorusunu masal sonuna da taşımak (masalda iki seçenekli kelime seçimi).
 - **Yeni (.114 sonrası):** (1) gerçek ailelerle kısa deneme (docs/DENEME-AILELERI.md) ve gelen notlara göre düzeltme turu; (2) Keşif odalarına ikinci zorluk katmanı (5–7 yaş, aynı odada yeni hedef: ör. dondurmada 4 top, çanda 4 nota); (3) ebeveyn panelinde haftalık özetin tek sayfada sadeleşmesi (kartlar, kitap, sohbet sorusu bir arada).
 - **Yeni (.113 sonrası):** (1) Keşif'teki 22 oyunu ana ekrandaki öneri kartına bağlamak (bugün oynanmamış bir oda önerilsin); (2) app.js'te değer/hikâye verisini (data2/data3) erişim işlevine çevirip ertelemek, önce okuma yerlerinin listesi; (3) Haftanın kartlarını Benim Haftam kitabına sayfa olarak eklemek.
