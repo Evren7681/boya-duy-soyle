@@ -21,7 +21,12 @@
     const S=sayilar(),q=soru(),nm=((typeof prof==='function'&&prof())||{}).name||'Çocuğunuz';
     c.innerHTML=`<h3>Bu hafta</h3><div class="pbh-s"><span><b>${S.gun}</b><small>gün oynadı</small></span><span><b>${S.resim}</b><small>resim boyadı</small></span><span><b>${S.kel}</b><small>yeni kelime</small></span></div>
       <p class="pbh-q">${q?`<small>Bu akşamın sohbet sorusu</small>${esc(q)}`:`<small>Bu akşamın sohbet sorusu</small>Bugün ${esc(nm)} en çok neyle oynadı? Birlikte anlatmasını isteyin.`}</p>
-      <p class="small" style="margin:0">Haftanın kartları, Benim Haftam kitabı ve mektuplar aşağıda; başlığa dokununca açılır.</p>`}
+      ${ilerleme()}<p class="small" style="margin:0">Haftanın kartları, Benim Haftam kitabı ve mektuplar aşağıda; başlığa dokununca açılır.</p>`}
+  // Sprint 28: bu hafta ikinci zorluğa geçen odalar (P.at25.pas ilk bitiş tarihi) ve masal sonunda en çok seçilen kahraman (atolye27 haftaFav)
+  function ilerleme(){const H=new Set([0,1,2,3,4,5,6].map(dkOff)),U=Object.values((P.at25&&P.at25.pas)||{}).filter(x=>x&&H.has(x.d)).map(x=>x.t).filter(Boolean);
+    let f=null;try{f=window.BDS_AT27&&BDS_AT27.haftaFav&&BDS_AT27.haftaFav()}catch(e){}const L=[];
+    if(U.length)L.push(`Bu hafta ${U.length} oda ikinci zorluğa geçti: ${U.slice(0,5).map(esc).join(', ')}${U.length>5?'…':''}`);if(f)L.push(`Masallarda en çok sevdiği: ${esc(f.tr)} (${esc(f.en)})`);
+    return L.length?`<p class="pbh-i">${L.join('<br>')}</p>`:''}
   // ---------- B Ezgi defteri (uyku ekranı) ----------
   function ezgi(){return (P&&P.at26&&P.at26.ezgi)||null}
   function stopEzgi(){const box=document.querySelector('#stop .box');if(!box||!P)return;let c=$a('stopEzgi');const E=ezgi();if(!E||!E.n||!E.n.length){if(c)c.remove();return}

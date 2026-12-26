@@ -4413,3 +4413,14 @@ html.quiet .k3-soruh small{display:none}
 .tl-sorui{width:84px;height:84px;display:block}.tl-sorui svg{width:100%;height:100%}
 html.quiet .tl-soruh small,html.quiet .tl-sorub small{display:none}
 .k3-sira{margin:4px 0;text-align:center;font-size:18px}
+/* Sprint 28 · masal kapağında kahraman selamı, Hazinem haftanın favorisi, sesle seçim */
+#tlCover .tl-selam{display:flex;align-items:center;gap:8px;min-width:96px;min-height:96px;margin:0 auto 8px;padding:6px 12px;border:3px solid #f7d57e;border-radius:22px;background:#fff7df;cursor:pointer;font:inherit;color:#1d2a6b}
+#tlCover .tl-selami{width:72px;height:72px;display:block}#tlCover .tl-selami svg{width:100%;height:100%}
+#tlCover .tl-selamb{background:#fff;border-radius:16px;padding:4px 10px;border:2px solid #1d2a6b;font-size:18px}
+#tlCover .tl-selam.on{animation:tlSelam .5s ease-in-out 2}@keyframes tlSelam{50%{transform:rotate(-4deg) scale(1.05)}}
+@media (prefers-reduced-motion:reduce){#tlCover .tl-selam.on{animation:none}}
+.hz-fav{display:flex;align-items:center;gap:10px;margin:10px 0;padding:8px 12px;border-radius:18px;background:#fff7df;border:3px solid #f7d57e}
+.hz-favi{width:64px;height:64px;display:block}.hz-favi svg{width:100%;height:100%}.hz-fav small{display:block;font-size:12px;opacity:.8}.hz-fav b{font-size:18px}
+.pbh-i{margin:0 0 6px;font-size:14px;background:#f3f6ff;border-radius:12px;padding:6px 10px}
+.ses-mic.on{box-shadow:0 0 0 6px rgba(231,76,60,.25)}
+#tlSoru .ses-mic,#k3Soru .ses-mic{min-height:96px;min-width:160px;font-size:20px}

@@ -502,6 +502,7 @@ function odaKazan(n){
 function soruSor(n){if(!MG||MG.n!==n)return;const R=ODA.find(x=>x[0]===n),K=odaK(n),st=$('k3MgSahne');if(!R||!K||!st||$('k3Soru'))return;const [arr,fn,ex]=R[3][0];const L=(K[arr]||[]).filter(x=>x&&x.id&&enOf(x));if(L.length<2)return;
   const a=rnd(0,L.length-1);let b=rnd(0,L.length-2);if(b>=a)b++;const C=[L[a],L[b]];
   st.insertAdjacentHTML('afterend',`<div class="k3-soru" id="k3Soru" role="group" aria-label="Hangisini sevdin?"><p class="k3-soruh"><span aria-hidden="true">💬</span> <b lang="en">Which one did you like?</b> <small>Hangisini sevdin?</small></p><div class="k3-row">${C.map(x=>`<button class="k3-w" data-k3soru="${esc(x.id)}" aria-label="${esc(enOf(x))}">${box(tekil(pkv('PACK'+n,fn,x.id,...ex,uid('q'))),'k3-wi')}<b lang="en">${esc(enOf(x))}</b><small>${esc(trOf(x))}</small></button>`).join('')}</div></div>`);
+  try{window.BDS_AT27&&BDS_AT27.mic($('k3Soru'))}catch(x){}/* Sprint 28 A: sesle seçim */
   try{guide(`Which one did you like? ${enOf(C[0])} or ${enOf(C[1])}?`,`Hangisini sevdin? ${trOf(C[0])} mi, ${trOf(C[1])} mi?`)}catch(x){}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-k3soru]');if(!b||!MG)return;const K=odaK(MG.n),R=ODA.find(x=>x[0]===MG.n);if(!K||!R)return;const x=(K[R[3][0][0]]||[]).find(q=>q.id===b.dataset.k3soru);const box2=$('k3Soru');if(box2)box2.remove();if(!x)return;SFX.ok();
   try{guide(`You like the ${enOf(x)}! ${enOf(x)}!`,`${trOf(x)} sevdin!`)}catch(q){}try{heard(enOf(x).toLowerCase(),trOf(x),'oda')}catch(q){}});
