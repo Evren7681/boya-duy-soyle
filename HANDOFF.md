@@ -7,12 +7,19 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-27.120` (Sprint 31); 2026-12-27'de yayınlandı, 102 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.120` (155 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-27.121` (Sprint 32) |
+| **`main` üzerinde** | `.121` (156 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.121` Sprint 32 (kullanıcı: "önerilerinden devam et" → D1 · 2 · 3 · A · B)**
+   - **2 Kod düzeni:** oyun bölümünün yalnız 13 yeni oyunu (feed, bubble, pattern, where, count, paint, more, bpop, add, habitat, feel, odd, gpick) ve onlara özel yardımcılar (~19 KB) **`oyun-turu.js`**'e taşındı (ebeveyn-panel.js'ten hemen sonra). Planda 44 KB denmişti: oyun motorunun geri kalanı (GAMES, praise, win, nextRound, eski oyunlar …) app.js'le iç içe ve açılışta kullanılıyor, yerinde kaldı. `GAMES` kaydı app.js'te `(...a)=>feedGame(...a)` sarmalayıcılarıyla (tablo açılışta eksiksiz). Bekçi `tests/atolye32.cjs`. Ses listesi aynı; açılış 1202 KB / 374 KB gzip.
+   - **D1 (`atolye32.js`):** Hazinem'de `#kdDefter`: kahraman sırası (masal seçimleri + hediye çizilenler), sayfa `#kdSayfa` yalnız yaşanmış anılarla (📖 masal, 🖍️ boyandı, 🎁 hediyeler).
+   - **3:** sayfada kelime `#kdSoz` (dinle); 5–7 + mikrofon açıksa `#kdMic` → app.js `sayCheck` (yıldızlı sonuç, `said`).
+   - **A:** `#kdMasal`: kahramanın geçtiği başka masal (`TALL()` sahnelerinde `w/p`), dokununca `openTale`.
+   - **B:** atolye23 `KART` 'kd' "Kahraman defteri": boyalı resim, anılar, hediye çizimleri (`GN_C`; ebeveyn paneli açılınca önbelleğe alınır), yazdır / PNG.
+   - Testler: yeni `tests/atolye32.cjs`.
 1. **`.120` Sprint 31 (kullanıcı: "önerinden devam et" → U1 · 2 · 3 · A · B)**
    - **2 Kod düzeni:** ebeveyn paneli (sofra kartı, 3 saniyede özet + birlikte 2 dakika, renderParent, ebeveyn hatırlatması, haftalık kartlar; 25 KB) app.js'ten **`ebeveyn-panel.js`**'e taşındı (masal-ekran.js'ten hemen sonra, açılış listesinde). Sınır baştan otomatik çıkarıldı: app.js'in kullandığı adlar ve bağımlılık zinciri (wkKey, wkBadge, wkApply, weekReport, cardName, LN, wkSched, weekText, weekRange; 2 KB) app.js'te kaldı; çıktı yardımcıları (printNow, a4Svg, outOpen …) de app.js'te. Bekçi `tests/atolye31.cjs` (izinli: renderParent, renderRem, remApply, togDone). 7 testin `__t` kancası `get` yazımına çevrildi (duyulan, ebeveyn-halka, kart, kopru-odev, ozet, sade, yol; denetimler aynı). Ses listesi birebir aynı; açılış 1202 KB / 373 KB gzip.
    - **U1 (`atolye31.js`):** uyku `#stopFav` kartında bugünkü hediye (`.sf-hd`, çocuğun çizimi); dokununca "The fox loves your crown!".
@@ -337,6 +344,7 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
+- **Yeni (.121 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) oyun motorunun çekirdeğini (GAMES + nextRound + eski oyunlar) ayırmak için önce açılışta okunan sayım/ana ekran kullanımlarını SAYAC'a çekmek; (3) Kahraman defterinde kardeşin kahramanları ("Ablanın kahramanı: aslan").
 - **Yeni (.120 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) app.js'ten oyun turu / sürpriz oyunlar bölümünü (~30 KB) aynı yöntemle ayırmak; (3) Hazinem'de "kahraman defteri": her kahramanın masal, boyama, hediye anıları tek sayfada.
 - **Yeni (.119 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) app.js'ten ebeveyn panelini aynı yöntemle (`js-ilk` ek dosya) ayırmak; (3) hediye çizimlerinin uyku ekranında "Tilkiye hediyen" olarak görünmesi.
 - **Yeni (.118 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) app.js'teki masal motoru ya da ebeveyn panelinden bir bölümü aynı köprü yöntemiyle ayırmak; (3) sevilen kahramanın Keşif odası önerisinde de rol alması ("Tilki seni Yıldızlı Kamp'a çağırıyor").
