@@ -13,7 +13,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
     S.set('p_p2',{at27:{fav:{id:'lion',d},sec:[{id:'lion',d}]}});const P=BDS_APP.P;P.at27={fav:{id:'fox',d},sec:[{id:'fox',d}]};__t.save()});
   // Masallar kartı
   await E(p,()=>__t.show('tales'));await p.waitForSelector('#alMasal',{timeout:8000}).catch(()=>fail('Masallar ekranında aile masalı yok'));
-  if(await p.$('#alMasal')){if(await boy(p,'#alMasal')<96)fail('aile masalı kartı küçük');const t=await p.textContent('#alMasal');if(!/The Fox and the Lion/.test(t)||!/Can ve Ela/.test(t))fail('kart metni: '+t);
+  if(await p.$('#alMasal')){const z0=await boy(p,'#alMasal'),tr=await E(p,()=>getComputedStyle(document.getElementById('tales')).transform);if(z0<96)fail('aile masalı kartı küçük '+z0+' (ekran dönüşümü: '+tr+')');const t=await p.textContent('#alMasal');if(!/The Fox and the Lion/.test(t)||!/Can ve Ela/.test(t))fail('kart metni: '+t);
     await open.clr(p);await p.click('#alMasal');await W(p,1200);if((await E(p,()=>__t.scr))!=='tale')fail('aile masalı açılmadı');if(!/A story for Can and Ela/.test(await open.said(p)))fail('kartta Umi söylemedi');
     if(await E(p,()=>tl.t.scenes.length)!==4)fail('aile masalı 4 sahne değil');
     await E(p,i=>{stopSpeech();tl.i=0;tl.mode='listen';document.getElementById('tlCover').hidden=true;taleScene()});await p.waitForSelector('#alSira',{timeout:4000}).catch(()=>fail('sahnede sıra rozeti yok'));

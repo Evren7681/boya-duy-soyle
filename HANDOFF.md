@@ -7,12 +7,20 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-27.122` (Sprint 33); 2026-12-27'de yayınlandı (ilk deneme yükleme hatası, ikincisi başarılı), 105 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.122` (157 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-27.123` (Sprint 34) |
+| **`main` üzerinde** | `.123` (158 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.123` Sprint 34 (kullanıcı: "önerilerinden devam et" → M1 · 2 · 3 · A · B)**
+   - **Ölçüm:** Sihirli Garaj köprüsü (34 KB) ve okul yolu (23 KB) app.js'e sıkı bağlı; her birinden yalnız ~8 KB taşınabiliyor, bu yüzden ayrılmadı.
+   - **2 Kod düzeni:** **`kahraman-ortak.js`** (`window.BDS_KH`: tcap, boya, hafta, sev, HEDIYE, hed(tuz), svgRenkli, tuvaleKoy, kapali); gec.js'te atolye27'den önce. atolye27/29/31/32/33'teki kopyalar kaldırıldı (davranış aynı; 29 ile 33'ün farklı hediye tohumu korundu). atolye34 testi kopyaların geri gelmesini denetler.
+   - **M1 (`atolye34.js`):** iki kardeşin bu haftaki kahramanları farklıysa çalışma anında `TALES`'e 'aile_<ben>_<kardeş>' masalı (4 sahne, `kim: ben|kardes`, `aile:1`). Masallar `#alMasal` (#taFocus altı), ana ekran `#hubAile` (teşekkür kartı yoksa). Sahne rozeti `#alSira` "Can's turn! · Sıra: Can".
+   - **A:** masal bitince (finishTale sarılı) iki çocuğa `localStorage bds_birlikte[pid]` → Hazinem `#hzBirlikte` "We read together!".
+   - **3:** Ayarlar > Görünüm'de "Kahraman kartları" Açık/Kapalı (`#sKh`, `P.khOff`) → `html.kh-off` selam/teşekkür/hediye kartlarını gizler, oda kartı süslenmez; masallar, oyunlar, defter kalır.
+   - **B:** atolye23 `KART` 'aile': iki kahramanlı boş boyama sayfası + iki ad.
+   - Testler: yeni `tests/atolye34.cjs` (iki profil).
 1. **`.122` Sprint 33 (kullanıcı: "önerilerinden devam et" → K1 · 2 · 3 · A · B)**
    - **2 Kod düzeni:** eski 10 oyun (balloon, star, find, memory, shapes, letter, trace, spell, read, speak) + yalnız onların kullandığı 5 yardımcı (hintMark, starSvg, mover, zap, letterShape; toplam 11 KB) **`oyun-turu.js`**'e. `const GAMES` tablosu app.js'te sarmalayıcılarla. atolye32 bekçisinin izin listesine bu 10 ad eklendi (yalnız sarmalayıcıdan çağrılır; denetim aynı). Ses listesi aynı; açılış 1203 KB / 374 KB gzip.
    - **K1 (`atolye33.js`):** Hazinem defterinde kardeşin bu haftaki kahramanı `.kd-sib` (kardeşin adıyla, cinsiyetli hitap yok); dokununca "Ela's hero is the lion!".
@@ -351,6 +359,7 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
+- **Yeni (.123 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) aile masalına üç farklı olay örgüsü (piknik, kayıp oyuncak, yağmur) ve haftaya göre dönüşüm; (3) test takımını hızlandırma (şu an ~18 dk, en yavaş 10 testi bölmek).
 - **Yeni (.122 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) app.js'te kalan büyük bölümlerden (Sihirli Garaj köprüsü 34 KB, okul yolu 23 KB) birini aynı yöntemle ayırmak; (3) kardeşler için ortak "aile masalı": iki çocuğun kahramanı aynı masalda.
 - **Yeni (.121 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) oyun motorunun çekirdeğini (GAMES + nextRound + eski oyunlar) ayırmak için önce açılışta okunan sayım/ana ekran kullanımlarını SAYAC'a çekmek; (3) Kahraman defterinde kardeşin kahramanları ("Ablanın kahramanı: aslan").
 - **Yeni (.120 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) app.js'ten oyun turu / sürpriz oyunlar bölümünü (~30 KB) aynı yöntemle ayırmak; (3) Hazinem'de "kahraman defteri": her kahramanın masal, boyama, hediye anıları tek sayfada.
