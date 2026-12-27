@@ -34,6 +34,19 @@
       +`<g transform="translate(375 200) scale(1.5)"><g fill="#fff" stroke="#1d2a6b" stroke-width="6" stroke-linejoin="round">${p.svg}</g></g>`
       +`<text x="600" y="820" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" fill="#1d2a6b">${n?xe(n)+' · ':''}My favourite · Benim favorim</text></svg>`}
   KART.push(['fav','Favori kahraman','favori-kahraman',1200,900,favL,favSvg,L=>{const p=byId(L[0].id);return `Bu hafta masal sonlarında en çok ${p?esc(p.tr):'bir kahraman'} seçildi (${L.length} kez). Boş çizgi sayfayı yazdırıp birlikte boyayabilirsiniz.`}]);
+  // Sprint 32 B: kahraman defteri sayfası (haftanın kahramanı boyandıysa ya da ona hediye çizildiyse): boyalı resim, anılar, çocuğun hediye çizimleri
+  const kdHd=id=>{try{return gnL().filter(x=>x&&x.hd===id).slice(0,3)}catch(e){return []}};
+  const kdL=()=>{const id=favId();if(!id)return [];const ok=kdHd(id).length||(P.done&&P.done.includes(id));return ok?favL():[]};
+  function kdSvg(x){const p=byId(x.id);if(!p||!p.svg)return '';const n=nm();let g=p.svg;try{const d=document.createElement('div');d.innerHTML=svgOf(p);paintWith(d,(P.done&&P.done.includes(p.id)&&P.fills[p.id]&&Object.keys(P.fills[p.id]).length)?P.fills[p.id]:colorOf(p));g=d.querySelector('svg g').innerHTML}catch(e){}
+    let A=[];try{A=(window.BDS_AT32&&BDS_AT32.anilar)?BDS_AT32.anilar((BDS_AT32.kahramanlar().find(k=>k.id===p.id))||{id:p.id,secim:[]}):[]}catch(e){}
+    const H=kdHd(p.id).map(h=>GN_C[h.t]).filter(Boolean);
+    return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="1200" height="900"><rect width="1200" height="900" fill="#fffaf0"/><rect x="30" y="30" width="1140" height="840" rx="40" fill="none" stroke="#f0b94a" stroke-width="8"/>`
+      +`<text x="600" y="105" text-anchor="middle" font-family="Arial,sans-serif" font-size="52" font-weight="700" fill="#1d2a6b">${xe(n?n+' · ':'')}My hero book</text><text x="600" y="150" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" fill="#55608f">Kahraman defterim</text>`
+      +`<g transform="translate(90 200) scale(1.3)"><g stroke="#1d2a6b" stroke-width="6" stroke-linejoin="round">${g}</g></g><text x="285" y="640" text-anchor="middle" font-family="Arial,sans-serif" font-size="56" font-weight="700" fill="#1d2a6b">${xe(p.en)}</text><text x="285" y="685" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" fill="#55608f">${xe(p.tr)}</text>`
+      +A.slice(0,5).map((a,i)=>`<text x="560" y="${240+i*58}" font-family="Arial,sans-serif" font-size="30" fill="#1d2a6b">${xe(a.ic+' '+a.tr)}</text>`).join('')
+      +H.map((u,i)=>`<image x="${560+i*190}" y="560" width="170" height="170" href="${u}" xlink:href="${u}"/><rect x="${560+i*190}" y="560" width="170" height="170" rx="14" fill="none" stroke="#f0b94a" stroke-width="5"/>`).join('')
+      +`</svg>`}
+  KART.push(['kd','Kahraman defteri','kahraman-defteri',1200,900,kdL,kdSvg,L=>{const p=byId(L[0].id);return `${p?esc(p.tr):'Kahraman'} için çocuğunuzun defter sayfası: boyadığı resim ve ona çizdiği hediyeler. Büyükanneye göndermek için yazdırabilir ya da kaydedebilirsiniz.`}]);
   let SEC=null;
   const vars=()=>KART.filter(k=>k[5]().length);
   const sonu=k=>k[5]().slice(-1)[0];

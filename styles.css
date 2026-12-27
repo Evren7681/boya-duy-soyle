@@ -4451,3 +4451,15 @@ html.quiet .tl-soruh small,html.quiet .tl-sorub small{display:none}
 .hub-ty31 .ty-i img{width:80px;height:80px;display:block;border-radius:14px;background:#fff;object-fit:cover}.hub-ty31 .ty-t{flex:1;display:flex;flex-direction:column}.hub-ty31 .ty-t b{font-size:19px}.hub-ty31 .ty-t small{font-size:14px;opacity:.85}
 .hub-ty31.on{animation:ty31 .6s ease-in-out}@keyframes ty31{50%{transform:scale(1.04)}}@media (prefers-reduced-motion:reduce){.hub-ty31.on{animation:none}}
 .pbh-yol{margin:0 0 6px;font-size:14px;background:#fff7df;border-radius:12px;padding:6px 10px}
+/* Sprint 32 · Kahraman defteri (Hazinem) */
+.kd{margin:12px 0;padding:10px 12px;border-radius:20px;background:#fffaf0;border:3px solid #f0b94a}.kd h3{margin:0 0 8px;font-size:18px}.kd h3 small{font-size:12px;opacity:.8;margin-left:6px}
+.kd-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.kd-k{flex:none;display:flex;flex-direction:column;align-items:center;min-width:96px;min-height:96px;padding:4px;border:3px solid #eedcab;border-radius:18px;background:#fff;color:#1d2a6b;font:inherit;cursor:pointer}
+.kd-k.on{border-color:#f0b94a;box-shadow:0 0 0 4px rgba(240,185,74,.3)}.kd-ki{width:64px;height:64px;display:block}.kd-ki svg,.kd-bi svg{width:100%;height:100%}.kd-k small{font-size:13px}
+.kd-s{margin-top:10px;display:flex;flex-direction:column;gap:10px}.kd-b{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.kd-w{display:flex;flex-direction:column;align-items:center;min-width:150px;min-height:96px;padding:6px 12px;border:3px solid #f0b94a;border-radius:20px;background:#fff;color:#1d2a6b;font:inherit;cursor:pointer}
+.kd-bi{width:120px;height:120px;display:block}.kd-w b{font-size:24px}.kd-w small{font-size:14px}
+#kdDefter .kd-mic{min-height:96px;min-width:140px}.kd-pr{flex:1;min-width:140px}
+.kd-al{display:flex;flex-direction:column;gap:6px}.kd-a{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:14px;background:#fff}.kd-a img{width:56px;height:56px;border-radius:10px;object-fit:cover}.kd-a b{display:block;font-size:15px}.kd-a small{font-size:13px;opacity:.85}
+.kd-m{display:flex;align-items:center;gap:10px;width:100%;min-height:96px;padding:8px 14px;border:3px solid #9cc7f0;border-radius:20px;background:#eef6ff;color:#1d2a6b;font:inherit;text-align:left;cursor:pointer}.kd-m span:nth-child(2){flex:1;display:flex;flex-direction:column}.kd-m b{font-size:18px}.kd-m small{font-size:14px}
+#album .kd-k{min-width:96px;min-height:96px}#album .kd-w,#album .kd-m,#album #kdDefter .kd-mic{min-height:96px}
