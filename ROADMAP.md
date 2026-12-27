@@ -66,6 +66,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - `.91` Sprint 4: tema motoru (JSON → temalar.js), Okyanus + Dinozor haftaları (haftalık dönüş, ebeveyn sabitler), 6 etkinlik (4 mevcut + Ağla Topla + Gölge), Kelime Albümü (aralıklı tekrar aşamaları), şişede mektup, evde tema avı.
 - `.92` Sprint 5: cihazda çizim tanıma (20 şekil), Kahramanım (kostüm/kendi resmi + ad; kasaba + masal), Sahne/drama (3 sahne, yaşa göre replik, hareket, ebeveyn izinli ses kaydı), Çiz bakalım, Umi çiziyor, kahramanın günlüğü; Studio S10–S11 (+32 boyama, +3 fırça).
 - `.93`–`.98` Sprint 6–11: Keşif Merkezi, Kukla, Verilerim; 9 Kasaba Atölyesi; ana ekran rafı; hızlı açılış (ertelenen modüller, ilk stil dosyası, açılış resmi, cihaz sağlık kartı).
+- `.122` Sprint 33: kardeşlerin kahramanları defterde, kardeşin kahramanına hediye çizip ertesi gün teşekkür, ana ekranda en çok 2 kahraman kartı, ebeveyne ailenin kahramanları; eski 10 oyun da ayrı dosyada.
 - `.121` Sprint 32: Hazinem'de Kahraman defteri (anılar, kelimeyi dinle/söyle, başka masal), ebeveyne kahraman defteri sayfası; 13 yeni oyun ayrı dosyada.
 - `.120` Sprint 31: kahramana çizilen hediye uyku ekranında, Sanat Duvarı'nda şerit, ertesi sabah kahramanın teşekkürü, ebeveyne kahramanın haftası; ebeveyn paneli ayrı dosyada (açılış aynı).
 - `.119` Sprint 30: sevilen kahraman ana ekranda odaya çağırır, boyanınca kart "You painted the fox!" olur, 5–7 yaşta kahramana hediye çizimi, ebeveyne akşam oyunu; masal motoru ayrı dosyada (açılış aynı).
