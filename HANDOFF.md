@@ -7,12 +7,19 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-27.119` (Sprint 30); 2026-12-27'de yayınlandı, 100 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.119` (154 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-27.120` (Sprint 31) |
+| **`main` üzerinde** | `.120` (155 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.120` Sprint 31 (kullanıcı: "önerinden devam et" → U1 · 2 · 3 · A · B)**
+   - **2 Kod düzeni:** ebeveyn paneli (sofra kartı, 3 saniyede özet + birlikte 2 dakika, renderParent, ebeveyn hatırlatması, haftalık kartlar; 25 KB) app.js'ten **`ebeveyn-panel.js`**'e taşındı (masal-ekran.js'ten hemen sonra, açılış listesinde). Sınır baştan otomatik çıkarıldı: app.js'in kullandığı adlar ve bağımlılık zinciri (wkKey, wkBadge, wkApply, weekReport, cardName, LN, wkSched, weekText, weekRange; 2 KB) app.js'te kaldı; çıktı yardımcıları (printNow, a4Svg, outOpen …) de app.js'te. Bekçi `tests/atolye31.cjs` (izinli: renderParent, renderRem, remApply, togDone). 7 testin `__t` kancası `get` yazımına çevrildi (duyulan, ebeveyn-halka, kart, kopru-odev, ozet, sade, yol; denetimler aynı). Ses listesi birebir aynı; açılış 1202 KB / 373 KB gzip.
+   - **U1 (`atolye31.js`):** uyku `#stopFav` kartında bugünkü hediye (`.sf-hd`, çocuğun çizimi); dokununca "The fox loves your crown!".
+   - **3:** Sanat Duvarı'nın (Albüm içinde `#myArt`) üstünde "Kahramanlarıma hediyelerim" şeridi `#hdStrip`, dokunulan büyür.
+   - **A:** ertesi gün (1–3 gün) ana ekranda `#hubTy31` "Thank you for my crown!" (bir kez; `P.at31.ty`).
+   - **B:** ebeveyn "Bu hafta" `.pbh-yol`: kahramanın haftası (masal seçimi → boyama → hediye).
+   - Hediye kaydı artık türünü de taşır (atolye29 `meta.hg`, `P.at29.hd[].g`). Testler: yeni `tests/atolye31.cjs`.
 1. **`.119` Sprint 30 (kullanıcı: "önerinden devam et" → K1 · 2 · 3 · A · B)**
    - **2 Kod düzeni:** masal motoru (masal modu, kendi sesinle oku, masal sonrası anlama/sıralama; 25 KB) app.js'ten **`masal-ekran.js`**'e taşındı. index.html'de app.js'in hemen arkasında (açılış listesi `tests/acilis.cjs` ACILIS_BETIK'e bilerek eklendi). İlk denemede tam takım 4 testte gerçek bir hata yakaladı: dönen kullanıcıda app.js yüklenirken ana sayfayı çizip `tpic`/`bgSvg`'yi çağırıyordu. Bu yardımcılar (tpic, tFill, tl, sceneBg, skipFree, narT, bgSvg + sahne listeleri, ~4 KB) app.js'te kaldı; bağımlılık tek yönlü. `tests/atolye30.cjs` bekçisi app.js'in masal-ekran.js adlarından yalnız ekran/dokunma ile çalışan 5'ini kullanmasına izin verir. `tools/js-ilk.mjs` + `tools/build.mjs` artık ek dosyaları da böler (`app-ilk.json` → `ek['masal-ekran.js']`, gövdeler app-2.js'e): açılış 1202 KB / 373 KB gzip, değişmedi. 3 testin `__t` kancası `get` yazımına çevrildi (tur6, yas, haklar; denetimler aynı). Ses listesi birebir aynı.
    - **K1 (`atolye29.js` `hubFav`):** ana ekran `#hubOda` kartında sevilen kahraman oda resminin köşesinde (`.ho-fav`), "Tilki seni çağırıyor! · The fox wants to play!"; kart her çizimde yeniden süslenir (MutationObserver), kardeş önerisine dokunulmaz.
@@ -330,6 +337,7 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
+- **Yeni (.120 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) app.js'ten oyun turu / sürpriz oyunlar bölümünü (~30 KB) aynı yöntemle ayırmak; (3) Hazinem'de "kahraman defteri": her kahramanın masal, boyama, hediye anıları tek sayfada.
 - **Yeni (.119 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) app.js'ten ebeveyn panelini aynı yöntemle (`js-ilk` ek dosya) ayırmak; (3) hediye çizimlerinin uyku ekranında "Tilkiye hediyen" olarak görünmesi.
 - **Yeni (.118 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) app.js'teki masal motoru ya da ebeveyn panelinden bir bölümü aynı köprü yöntemiyle ayırmak; (3) sevilen kahramanın Keşif odası önerisinde de rol alması ("Tilki seni Yıldızlı Kamp'a çağırıyor").
 - **Yeni (.117 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) kitler.js'teki 22 oda oyununu ayrı dosyaya almak (bakım; ortak yardımcılar bir köprüyle); (3) sevilen kahramanın Kelime Rafım'da ve uyku ekranında da görünmesi ("Bugün tilki seninleydi").
