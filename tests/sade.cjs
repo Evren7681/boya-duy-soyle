@@ -1,4 +1,5 @@
 // Sade çocuk ekranı ve kapsayıcı profil: haritada dolap Umi'nin yanındaki askıda ("Umi diyor ki" satırı yok),
+// Sprint 31: ebeveyn paneli ebeveyn-panel.js'te (app.js'ten sonra yüklenir); __t bu adları get ile çağrı anında okur. Denetimler aynı.
 // 3–4 yaşta 10 büyük renk + Geri al/Silgi/basılı tutunca Baştan, yazdırma yalnız ebeveyn alanında, parmağı gezdirince boyama,
 // çizgiye yakın dokunuş da boyar, palet sabit; sihirbazda cinsiyet sorusu yok, o yaşın bütün oyun arkadaşları renkli kartlarda.
 const fs=require('fs'),path=require('path'),vm=require('vm');
@@ -12,7 +13,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     const s=K.stroke();if(!s.take('a')||s.take('a')||!s.take('b'))fail('sürüklemede aynı bölge iki kez boyandı')}
   const U=await srv.start();const b=await chromium.launch();
   const start=async A=>{const p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>fail(A+' JS: '+e.message));
-    await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,openPic,save,prof,renderParent,get P(){return P},get pic(){return pic}}}');r.fulfill({response:res,body:t})});
+    await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,openPic,save,prof,get renderParent(){return renderParent},get P(){return P},get pic(){return pic}}}');r.fulfill({response:res,body:t})});
     await p.goto(U);await p.click('#wGuest');
     if(await p.$('#wzBody [data-g]'))fail(A+': sihirbazda kız/erkek sorusu var');if(!await p.$(`#wzBody [data-age="${A}"]`))fail(A+': sihirbaz yaşla başlamıyor');
     await p.click(`#wzBody [data-age="${A}"]`);await p.click('#wzSkip');

@@ -1,8 +1,9 @@
 // Haftalık Gelişim Kartı: cihazda üretilen 1080×1350 PNG; yalnız ilk ad (isteğe bağlı), soyad/fotoğraf yok, ağ isteği yok.
+// Sprint 31: ebeveyn paneli ebeveyn-panel.js'te (app.js'ten sonra yüklenir); __t bu adları get ile çağrı anında okur. Denetimler aynı.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
 (async()=>{const U=await srv.start();const b=await chromium.launch();const errs=[];const fail=m=>errs.push(m);
   const start=async()=>{const p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>fail('JS: '+e.message));
-    await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={wkCardMake,wkCardOpen,wkCardData,weekReport,cardName,learn,day,save,prof,get P(){return P}}}');r.fulfill({response:res,body:t})});
+    await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={get wkCardMake(){return wkCardMake},get wkCardOpen(){return wkCardOpen},get wkCardData(){return wkCardData},weekReport,cardName,learn,day,save,prof,get P(){return P}}}');r.fulfill({response:res,body:t})});
     await p.addInitScript(()=>{window.__txt=[];const f=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(t,...a){window.__txt.push(String(t));return f.call(this,t,...a)}});
     await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');return p};
   const make=(p,o)=>p.evaluate(async o=>{window.__txt=[];const c=await __t.wkCardMake(o);const u=c.toDataURL('image/png');return {w:c.width,h:c.height,png:u.startsWith('data:image/png'),len:u.length,txt:window.__txt.join(' | ')}},o||{});

@@ -44,8 +44,8 @@
     const img=new Image();img.onload=()=>{const x=c.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);const W=c.width,H=c.height,s=Math.min(W,H)*.62;x.drawImage(img,(W-s)/2,H-s-H*.06,s,s);x.restore();
       GH={id:p.id,g};b.remove();try{guide(`Draw ${g[0]} for the ${p.en}!`,`${p.tr} için ${g[1]} çiz!`)}catch(q){}};
     img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgRenkli(p))});
-  if(typeof artPut==='function'){const o=artPut;artPut=function(img,meta){if(GH&&scr==='draw'&&meta&&meta.fd){meta.w=meta.w||GH.id;meta.hd=GH.id;const H=GH;
-      try{P.at29=P.at29||{};P.at29.hd=(P.at29.hd||[]).concat({id:H.id,d:dk()}).slice(-20)}catch(e){}setTimeout(()=>{try{const p=byId(H.id);guide(`What a lovely gift for the ${p.en}!`,`${p.tr} için ne güzel bir hediye!`)}catch(q){}},700);GH=null}
+  if(typeof artPut==='function'){const o=artPut;artPut=function(img,meta){if(GH&&scr==='draw'&&meta&&meta.fd){meta.w=meta.w||GH.id;meta.hd=GH.id;meta.hg=GH.g;const H=GH;/* Sprint 31: hediye türü (atolye31) */
+      try{P.at29=P.at29||{};P.at29.hd=(P.at29.hd||[]).concat({id:H.id,d:dk(),g:H.g}).slice(-20)}catch(e){}setTimeout(()=>{try{const p=byId(H.id);guide(`What a lovely gift for the ${p.en}!`,`${p.tr} için ne güzel bir hediye!`)}catch(q){}},700);GH=null}
     return o.apply(this,arguments)}}
   SHOW_HOOKS.push(id=>{if(id==='draw')setTimeout(dwGiftBtn,120);else GH=null});
   SHOW_HOOKS.push(id=>{if(id==='stop')setTimeout(stopFav,140);if(id==='home')setTimeout(favBoya,60)});

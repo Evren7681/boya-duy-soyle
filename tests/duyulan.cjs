@@ -1,11 +1,12 @@
 // Duyulan kelimeler (Sprint 2 · adım 1): masal dokunma noktası, Ressam Umi, teraryum öğesi ve Terzi seçimi
+// Sprint 31: ebeveyn paneli ebeveyn-panel.js'te (app.js'ten sonra yüklenir); __t bu adları get ile çağrı anında okur. Denetimler aynı.
 // tek yoldan deftere işlenir: sözlükte resmi olan kelime aralıklı tekrara ve günün kelimelerine girer, 48 saat içinde
 // oyun turunda öncelikli çıkar; resmi olmayan kelime veli panelinde "duyduğu kelimeler" listesinde görünür.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const U=await srv.start();const b=await chromium.launch();
   const cx=await b.newContext({viewport:{width:1024,height:768},serviceWorkers:'block'});const p=await cx.newPage();p.on('pageerror',e=>fail('JS: '+e.message));
   await p.addInitScript(()=>{const ss=window.speechSynthesis;if(ss)ss.speak=u=>setTimeout(()=>{try{u.onend&&u.onend()}catch(e){}},20)});
-  await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,';window.__t={show,openPtale,openTailor,wordPri,renderParent,heard,get P(){return P},get PT(){return PT},get TK(){return TK}}}')})});
+  await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,';window.__t={show,openPtale,openTailor,wordPri,get renderParent(){return renderParent},heard,get P(){return P},get PT(){return PT},get TK(){return TK}}}')})});
   await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
   await p.evaluate(()=>document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on')));
   const st=()=>p.evaluate(()=>{const P=__t.P,d=P.days[Object.keys(P.days).sort().pop()]||{words:[]};return {srs:Object.keys(P.srs||{}),words:d.words,hT:Object.keys(P.heardT||{}),hX:Object.keys(P.heardX||{})}});

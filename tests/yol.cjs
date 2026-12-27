@@ -1,4 +1,5 @@
 // Çıkmaz sokaksız yol + emeği kutlama: çocukta rakamsız Oyun Güneşi (dakika ebeveyn panelinde), boş arama/kategoride
+// Sprint 31: ebeveyn paneli ebeveyn-panel.js'te (app.js'ten sonra yüklenir); __t bu adları get ile çağrı anında okur. Denetimler aynı.
 // Umi'nin 3 renkli önerisi, Serbest Çiz'de boyamayla aynı araç çubuğu, Renk Karıştır / Çizgi / Masalını Yap / Serbest Çiz
 // sonunda "Bitti ✓" kutlaması + Sanat Duvarı + iki resimli kart, 12 sn boşta Umi'nin İşaret Parmağı.
 const fs=require('fs'),path=require('path'),vm=require('vm');
@@ -21,7 +22,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   // ---- tarayıcı ----
   const U=await srv.start();const b=await chromium.launch();
   const start=async(age,o={})=>{const p=await b.newPage(Object.assign({viewport:{width:390,height:844}},o));p.on('pageerror',e=>fail('JS: '+e.message));
-    await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={THEMES,PICS,ageOK,show,renderHome,renderParent,openDraw,openLines,openMyStory,gnL,day,save,get P(){return P},get scr(){return scr}}}');r.fulfill({response:res,body:t})});
+    await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={THEMES,PICS,ageOK,show,renderHome,get renderParent(){return renderParent},openDraw,openLines,openMyStory,gnL,day,save,get P(){return P},get scr(){return scr}}}');r.fulfill({response:res,body:t})});
     await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${age}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');await p.evaluate(()=>{if(document.querySelector('#hub.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'journey'}))});await p.waitForTimeout(500);
     await cl(p);return p};
   const cl=p=>p.evaluate(()=>document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on')));

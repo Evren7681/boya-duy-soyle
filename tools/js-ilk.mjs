@@ -6,7 +6,7 @@ import fs from 'node:fs';import path from 'node:path';import crypto from 'node:c
 const ROOT=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');const require=createRequire(import.meta.url);
 const {chromium}=require('playwright');const srv=require(path.join(ROOT,'tests','serve.cjs'));
 // Sprint 30: app.js'ten sonra açılışta yüklenen ve aynı yolla bölünen ek dosyalar (app-ilk.json "ek"; yayın paketinde gövdeleri de app-2.js'e gider)
-const DOSYA=['app.js','masal-ekran.js'];const SRCS=Object.fromEntries(DOSYA.map(f=>[f,fs.readFileSync(path.join(ROOT,f),'utf8')]));
+const DOSYA=['app.js','masal-ekran.js','ebeveyn-panel.js'];const SRCS=Object.fromEntries(DOSYA.map(f=>[f,fs.readFileSync(path.join(ROOT,f),'utf8')]));
 const md5=s=>crypto.createHash('md5').update(s).digest('hex');
 const GEC=(fs.readFileSync(path.join(ROOT,'gec.js'),'utf8').match(/const L=\[([^\]]*)\]/)||['',''])[1].match(/'[^']+'/g).map(x=>x.slice(1,-1));
 const U=await srv.start();const b=await chromium.launch();const used=Object.fromEntries(DOSYA.map(f=>[f,new Set()])),all={};

@@ -60,7 +60,7 @@ for (const n of ctx.__o.NUMEN || []) add('en', n);
 
 // 2) app.js'teki sabit cümleler: say('…'), sayTr('…'), praise('…','…') gibi çağrılar
 // Sprint 11: dünyalar ayrı dosyada. Sprint 9: Sprint 4–9 ekran modüllerinin sabit cümleleri de (guide('…','…')); şablonlu cümleler --gez ile toplanır
-const MODS = ['app.js', 'masal-ekran.js', 'dunyalar.js', 'meydan.js', 'tema.js', 'kahraman.js', 'kesif-ekran.js', 'kukla.js', 'atolye7.js', 'atolye8.js', 'kasaba-raf.js'];
+const MODS = ['app.js', 'masal-ekran.js', 'ebeveyn-panel.js', 'dunyalar.js', 'meydan.js', 'tema.js', 'kahraman.js', 'kesif-ekran.js', 'kukla.js', 'atolye7.js', 'atolye8.js', 'kasaba-raf.js'];
 const app = MODS.filter(f => fs.existsSync(path.join(ROOT, f))).map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
 SRC = 'guide';
 const STR = `'((?:[^'\\\\]|\\\\.)+)'|"((?:[^"\\\\]|\\\\.)+)"`;

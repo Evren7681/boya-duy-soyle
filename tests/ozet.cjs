@@ -1,4 +1,5 @@
 // 3 saniyede özet: ebeveyn panelinin en üstünde "Bu hafta öne çıkanlar" (en sevdiği etkinlik, yeni kelimeler, tek cümle)
+// Sprint 31: ebeveyn paneli ebeveyn-panel.js'te (app.js'ten sonra yüklenir); __t bu adları get ile çağrı anında okur. Denetimler aynı.
 // ve tek dokunuşla "Bugün birlikte 2 dakika" (kelime varsa Birlikte Konuşun, yoksa Çiz Tahmin Et); kum saati oyunu kesmez,
 // birlikte an sayısı seri değildir; Çiz Tahmin Et bu haftanın kelimeleriyle başlar.
 const fs=require('fs'),path=require('path'),vm=require('vm');
@@ -18,7 +19,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(O.TOG_MS!==120000)fail('kum saati 2 dakika değil')}
   const U=await srv.start();const b=await chromium.launch();
   const start=async(o={})=>{const p=await b.newPage(Object.assign({viewport:{width:390,height:844}},o));p.on('pageerror',e=>fail('JS: '+e.message));
-    await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,renderParent,day,save,get P(){return P},get gs(){return gs},get scr(){return scr}}}');r.fulfill({response:res,body:t})});
+    await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,get renderParent(){return renderParent},day,save,get P(){return P},get gs(){return gs},get scr(){return scr}}}');r.fulfill({response:res,body:t})});
     await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');return p};
   const panel=async p=>{await p.evaluate(()=>{__t.show('parent');__t.renderParent()});await p.waitForTimeout(300)};
   // 1) yeni çocuk: sakin hafta, kısayol Çiz Tahmin Et
