@@ -3,7 +3,7 @@
 //    3–4 yaşta kelime avı yok, yalnız bu soru; 5–7 yaşta kelime avının ardından. Seçince Umi kelimeyi tekrar eder (heard 'masal'); doğru/yanlış yok.
 (function(){
   if(typeof P==='undefined'||typeof finishTale!=='function')return;const $a=id=>document.getElementById(id);
-  const boya=(root,p)=>{try{if(root&&p&&p.svg)paintWith(root,colorOf(p))}catch(e){}};/* resimler beyaz çizgi kalmasın: uygulamanın renkleri */
+  const {boya}=window.BDS_KH;/* resimler beyaz çizgi kalmasın: uygulamanın renkleri */
   function secenek(){try{const L=[],ids=[];(tl.list||[]).forEach(x=>{const s=x&&x.s;if(!s)return;const p=(s.w&&byId(s.w))||(s.p&&tpic(s.p));if(p&&p.en&&p.svg&&!ids.includes(p.id)&&!/^tl_/.test(p.id)){ids.push(p.id);L.push(p)}});
     if(L.length<2)return null;const r=n=>Math.floor(Math.random()*n);/* app.js rnd() başka imzalı */const a=r(L.length);let b=r(L.length-1);if(b>=a)b++;return [L[a],L[b]]}catch(e){return null}}
   function soru(){if(typeof tl==='undefined'||!tl||!tl.t||tl.t.ser)return;const Q=$a('tlQ');if(!Q||$a('tlSoru'))return;const C=secenek();if(!C)return;
@@ -18,7 +18,7 @@
     // Sprint 28: seçilen kahraman hatırlanır (P.at27.fav son seçim, P.at27.sec haftalık liste) → masal kapağında selam (K1), Hazinem'de haftanın favorisi (B)
     try{P.at27=P.at27||{};P.at27.fav={id:p.id,d:dk()};const L=P.at27.sec=(P.at27.sec||[]);L.push({id:p.id,d:dk()});P.at27.sec=L.slice(-40);save()}catch(x){}});
   // ---------- Sprint 28 K1: masal kapağında sevdiği kahramanın selamı ----------
-  const hafta=()=>new Set([0,1,2,3,4,5,6].map(dkOff));
+  const {hafta}=window.BDS_KH;
   const favP=()=>{try{const f=P&&P.at27&&P.at27.fav;if(!f||!hafta().has(f.d))return null;return byId(f.id)||tpic(f.id)}catch(e){return null}};
   function selam(){const c=$a('tlCover');if(!c||c.hidden||$a('tlSelam'))return;const p=favP();if(!p||!p.svg)return;const v=c.querySelector('.tcv')||c;
     v.insertAdjacentHTML('afterbegin',`<button class="tl-selam" id="tlSelam" aria-label="${esc(p.tr)} sana merhaba diyor"><span class="tl-selami" aria-hidden="true">${svgOf(p)}</span><span class="tl-selamb"><b lang="en">Hello!</b></span></button>`);boya($a('tlSelam').querySelector('.tl-selami'),p)}

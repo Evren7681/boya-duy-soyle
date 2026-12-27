@@ -4,8 +4,8 @@
 // Kelime Rafım kalbi kelime-rafi.js'te, ebeveyn boyama sayfası atolye23.js "Haftanın kartları"nda. app.js adlarını doğrudan kullanır.
 (function(){'use strict';
   const $a=id=>document.getElementById(id);
-  const sev=()=>{try{return window.BDS_AT27&&BDS_AT27.sevilen?BDS_AT27.sevilen():null}catch(e){return null}};
-  const boya=(el,p)=>{try{if(el&&p&&p.svg)paintWith(el,colorOf(p))}catch(e){}};
+  const {sev,boya,hed,tuvaleKoy}=window.BDS_KH;
+  
   // ---------- U1 uyku ekranı ----------
   function stopFav(){const box=document.querySelector('#stop .box');if(!box||!P)return;let c=$a('stopFav');const p=sev();if(!p){if(c)c.remove();return}
     if(!c){const at=$a('stopEzgiSib')||$a('stopEzgi')||$a('stopSky')||$a('stopGun')||$a('stopWords');(at||box.lastElementChild).insertAdjacentHTML('afterend','<button class="gun-c stop-fav" id="stopFav"></button>');c=$a('stopFav')}
@@ -37,16 +37,12 @@
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#hubOda.fav');if(!b)return;const p=byId(b.dataset.fav);if(!p)return;
     setTimeout(()=>{try{guide(`The ${p.en} wants to play with you!`,`${p.tr} seninle oynamak istiyor!`)}catch(x){}},400)});
   // ---------- Sprint 30 A: kahramanına hediye çiz (5–7, Serbest çiz) ----------
-  const HEDIYE=[['a hat','şapka'],['a scarf','atkı'],['a flower','çiçek'],['a crown','taç']];let GH=null;
-  const hed=()=>{const d=dk();let h=0;for(let i=0;i<d.length;i++)h=(h*31+d.charCodeAt(i))>>>0;return HEDIYE[h%HEDIYE.length]};
+  let GH=null;
   function dwGiftBtn(){let c=$a('dwGift');const p=sev();const ok=p&&!young()&&typeof dw!=='undefined'&&dw.mode!=='steps'&&!GH;if(!ok){if(c)c.remove();return}
     const w=$a('dwWrap');if(!w)return;if(!c){w.insertAdjacentHTML('beforebegin','<button class="dw-gift" id="dwGift"></button>');c=$a('dwGift')}const g=hed();c.dataset.id=p.id;
     c.setAttribute('aria-label',`${p.tr} için ${g[1]} çiz`);c.innerHTML=`<span class="dg-i" aria-hidden="true">${svgOf(p)}</span><span class="dg-t"><b lang="en">Draw ${g[0]} for the ${esc(p.en)}!</b><small>${esc(p.tr)} için ${g[1]} çiz</small></span><span aria-hidden="true">🎁</span>`;boya(c.querySelector('.dg-i'),p)}
-  function svgRenkli(p){const d=document.createElement('div');d.innerHTML=svgOf(p);try{paintWith(d,colorOf(p))}catch(e){}const s=d.querySelector('svg');s.setAttribute('xmlns','http://www.w3.org/2000/svg');s.setAttribute('width','300');s.setAttribute('height','300');return s.outerHTML}
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#dwGift');if(!b)return;const p=byId(b.dataset.id);const c=$a('dwC');if(!p||!c)return;SFX.tap();const g=hed();
-    const img=new Image();img.onload=()=>{const x=c.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);const W=c.width,H=c.height,s=Math.min(W,H)*.62;x.drawImage(img,(W-s)/2,H-s-H*.06,s,s);x.restore();
-      GH={id:p.id,g};b.remove();try{guide(`Draw ${g[0]} for the ${p.en}!`,`${p.tr} için ${g[1]} çiz!`)}catch(q){}};
-    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgRenkli(p))});
+    tuvaleKoy(p,()=>{GH={id:p.id,g};b.remove();try{guide(`Draw ${g[0]} for the ${p.en}!`,`${p.tr} için ${g[1]} çiz!`)}catch(q){}})});
   if(typeof artPut==='function'){const o=artPut;artPut=function(img,meta){if(GH&&scr==='draw'&&meta&&meta.fd){meta.w=meta.w||GH.id;meta.hd=GH.id;meta.hg=GH.g;const H=GH;/* Sprint 31: hediye türü (atolye31) */
       try{P.at29=P.at29||{};P.at29.hd=(P.at29.hd||[]).concat({id:H.id,d:dk(),g:H.g}).slice(-20)}catch(e){}setTimeout(()=>{try{const p=byId(H.id);guide(`What a lovely gift for the ${p.en}!`,`${p.tr} için ne güzel bir hediye!`)}catch(q){}},700);GH=null}
     return o.apply(this,arguments)}}

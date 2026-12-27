@@ -4,7 +4,7 @@
 //  · A  Ana ekran (#hub): ertesi gün kahraman teşekkür eder (#hubTy31): çocuğun çizimi + "Thank you for my crown!" (P.at31.ty = teşekkür edilen hediye).
 //  · B  Ebeveyn "Bu hafta": kahramanın haftalık yolculuğu (.pbh-yol): masal seçimi → boyama → hediye.
 (function(){'use strict';
-  const $a=id=>document.getElementById(id);const tcap=s=>{s=String(s||'');return s?s.charAt(0).toLocaleUpperCase('tr')+s.slice(1):s};
+  const $a=id=>document.getElementById(id);const {tcap}=window.BDS_KH;
   const hediyeler=()=>{try{return gnL().filter(x=>x&&x.hd&&byId(x.hd))}catch(e){return []}};
   const hg=x=>Array.isArray(x.hg)&&x.hg.length===2?x.hg:['a gift','hediye'];
   const enAd=x=>String(hg(x)[0]).replace(/^(a|an) /,'');

@@ -5,9 +5,9 @@
 //  · 3  Ana ekranda en çok 2 kahraman kartı: iki teşekkür kartı varsa oda kartı süslenmez (atolye29 hubFav → odaGizle).
 //  · B  Ebeveyn "Bu hafta": ailenin kahramanları (.pbh-aile), en az iki çocuğun kahramanı varsa.
 (function(){'use strict';
-  const $a=id=>document.getElementById(id);const tcap=s=>{s=String(s||'');return s?s.charAt(0).toLocaleUpperCase('tr')+s.slice(1):s};
-  const hafta=()=>new Set([0,1,2,3,4,5,6].map(dkOff));
-  const boya=(el,p)=>{try{if(el&&p&&p.svg)paintWith(el,colorOf(p))}catch(e){}};
+  const $a=id=>document.getElementById(id);const {tcap}=window.BDS_KH;
+  const {hafta,svgRenkli,tuvaleKoy}=window.BDS_KH;
+  const {boya}=window.BDS_KH;
   function kahramanOf(D){try{const H=hafta(),L=((D&&D.at27&&D.at27.sec)||[]).filter(x=>H.has(x.d));const n={};L.forEach(x=>n[x.id]=(n[x.id]||0)+1);let id=Object.keys(n).sort((a,b)=>n[b]-n[a])[0];
     if(!id){const f=D&&D.at27&&D.at27.fav;if(f&&H.has(f.d))id=f.id}const p=id&&byId(id);return p&&p.svg?p:null}catch(e){return null}}
   const kardesler=()=>{try{return (profiles||[]).filter(x=>x&&x.id!==pid).map(x=>({id:x.id,nm:x.name||'Kardeşin',p:kahramanOf(S.get('p_'+x.id,{}))})).filter(x=>x.p)}catch(e){return []}};
@@ -19,17 +19,14 @@
     try{guide(`${k.nm}'s hero is the ${k.p.en}!`,`${k.nm} kardeşinin kahramanı: ${k.p.tr}!`)}catch(q){}try{heard(k.p.en,k.p.tr,'masal')}catch(q){}});
   {const mo=new MutationObserver(()=>{try{defterSib()}catch(e){}});SHOW_HOOKS.push(id=>{if(id==='album')setTimeout(()=>{const h=$a('hazine');if(h&&!h._k33){h._k33=1;mo.observe(h,{childList:true,subtree:true})}defterSib()},200)})}
   // ---------- A kardeşin kahramanına hediye ----------
-  const HED=[['a hat','şapka'],['a scarf','atkı'],['a flower','çiçek'],['a crown','taç']];const hed=()=>{const d=dk()+'s';let h=0;for(let i=0;i<d.length;i++)h=(h*31+d.charCodeAt(i))>>>0;return HED[h%HED.length]};
+  const hed=()=>window.BDS_KH.hed('s');
   let GS=null;const SG='bds_sibgift';const sgL=()=>{try{return JSON.parse(localStorage.getItem(SG)||'{}')}catch(e){return {}}};const sgS=o=>{try{localStorage.setItem(SG,JSON.stringify(o))}catch(e){}};
   function dwSibBtn(){let c=$a('dwGiftSib');const k=kardesler()[0];const ok=k&&!young()&&typeof dw!=='undefined'&&dw.mode!=='steps'&&!GS&&!(window.BDS_AT29&&BDS_AT29.gift());if(!ok){if(c)c.remove();return}
     const w=$a('dwWrap');if(!w)return;if(!c){w.insertAdjacentHTML('beforebegin','<button class="dw-gift dw-gsib" id="dwGiftSib"></button>');c=$a('dwGiftSib')}const g=hed();c.dataset.sid=k.id;
     c.setAttribute('aria-label',`${k.nm} kardeşinin kahramanı için ${g[1]} çiz`);c.innerHTML=`<span class="dg-i" aria-hidden="true">${svgOf(k.p)}</span><span class="dg-t"><b lang="en">Draw ${g[0]} for ${esc(k.nm)}'s ${esc(k.p.en)}!</b><small>${esc(k.nm)} için: ${esc(k.p.tr)} + ${g[1]}</small></span><span aria-hidden="true">💝</span>`;boya(c.querySelector('.dg-i'),k.p)}
-  function svgRenkli(p){const d=document.createElement('div');d.innerHTML=svgOf(p);try{paintWith(d,colorOf(p))}catch(e){}const s=d.querySelector('svg');s.setAttribute('xmlns','http://www.w3.org/2000/svg');s.setAttribute('width','300');s.setAttribute('height','300');return s.outerHTML}
   document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;if(t.closest('#dwGift')){const c=$a('dwGiftSib');if(c)c.remove();return}
     const b=t.closest('#dwGiftSib');if(!b)return;const k=kardesler().find(x=>x.id===b.dataset.sid);const c=$a('dwC');if(!k||!c)return;SFX.tap();const g=hed();const o=$a('dwGift');if(o)o.remove();
-    const img=new Image();img.onload=()=>{const x=c.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);const W=c.width,H=c.height,s=Math.min(W,H)*.62;x.drawImage(img,(W-s)/2,H-s-H*.06,s,s);x.restore();
-      GS={sid:k.id,nm:k.nm,id:k.p.id,g};b.remove();try{guide(`Draw ${g[0]} for ${k.nm}'s ${k.p.en}!`,`${k.nm} için ${k.p.tr} hediyesi: ${g[1]} çiz!`)}catch(q){}};
-    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgRenkli(k.p))});
+    tuvaleKoy(k.p,()=>{GS={sid:k.id,nm:k.nm,id:k.p.id,g};b.remove();try{guide(`Draw ${g[0]} for ${k.nm}'s ${k.p.en}!`,`${k.nm} için ${k.p.tr} hediyesi: ${g[1]} çiz!`)}catch(q){}})});
   const kucuk=src=>new Promise(r=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,160,160);x.drawImage(im,0,0,160,160);r(c.toDataURL('image/jpeg',.7))}catch(e){r(null)}};im.onerror=()=>r(null);im.src=src});
   if(typeof artPut==='function'){const o=artPut;artPut=function(img,meta){if(GS&&scr==='draw'&&meta&&meta.fd){const H=GS;GS=null;meta.w=meta.w||H.id;meta.hd=H.id;meta.hg=H.g;meta.sib=H.sid;
       kucuk(img).then(th=>{const L=sgL();const a=(L[H.sid]||[]).concat({from:pid,nm:adim()||'Kardeşin',id:H.id,g:H.g,d:dk(),t:Date.now(),th}).slice(-3);L[H.sid]=a;sgS(L)});
@@ -47,7 +44,7 @@
     try{P.at33=P.at33||{};P.at33.ty=(P.at33.ty||[]).concat(x.t).slice(-30);save()}catch(q){}b.classList.add('on');setTimeout(()=>{if(b.isConnected)b.remove();sinir()},2500)});
   // ---------- 3 ana ekran sadeliği ----------
   const gor=id=>{const e=$a(id);return !!e&&!e.hidden};
-  const odaGizle=()=>gor('hubTy31')&&gor('hubTy33');
+  const odaGizle=()=>window.BDS_KH.kapali()||(gor('hubTy31')&&gor('hubTy33'));/* Sprint 34: kartlar kapalıysa da süs yok */
   function sinir(){try{if(odaGizle()&&window.BDS_AT29&&BDS_AT29.unFav)BDS_AT29.unFav();else if(window.BDS_AT29&&BDS_AT29.hubFav)BDS_AT29.hubFav()}catch(e){}}
   // ---------- B ebeveyn: ailenin kahramanları ----------
   function pAile(){const b=$a('pBuHafta');if(!b)return;let c=b.querySelector('.pbh-aile');let ben=null;try{ben=kahramanOf(P)}catch(e){}

@@ -47,6 +47,14 @@
       +H.map((u,i)=>`<image x="${560+i*190}" y="560" width="170" height="170" href="${u}" xlink:href="${u}"/><rect x="${560+i*190}" y="560" width="170" height="170" rx="14" fill="none" stroke="#f0b94a" stroke-width="5"/>`).join('')
       +`</svg>`}
   KART.push(['kd','Kahraman defteri','kahraman-defteri',1200,900,kdL,kdSvg,L=>{const p=byId(L[0].id);return `${p?esc(p.tr):'Kahraman'} için çocuğunuzun defter sayfası: boyadığı resim ve ona çizdiği hediyeler. Büyükanneye göndermek için yazdırabilir ya da kaydedebilirsiniz.`}]);
+  // Sprint 34 B: aile masalı boyama sayfası: iki kardeşin kahramanları yan yana, boş çizgi, iki çocuğun adı (BDS_AT34.ikili)
+  const alI=()=>{try{return window.BDS_AT34&&BDS_AT34.ikili?BDS_AT34.ikili():null}catch(e){return null}};
+  const alL=()=>{const I=alI();return I?[{id:I.a.id+'|'+I.b.id,d:dk(),I}]:[]};
+  function alSvg(x){const I=x.I||alI();if(!I)return '';const g=(p,tx)=>`<g transform="translate(${tx} 230) scale(1.45)"><g fill="#fff" stroke="#1d2a6b" stroke-width="6" stroke-linejoin="round">${p.svg}</g></g>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900"><rect width="1200" height="900" fill="#fff"/><rect x="30" y="30" width="1140" height="840" rx="40" fill="none" stroke="#1d2a6b" stroke-width="6" stroke-dasharray="18 14"/>`
+      +`<text x="600" y="115" text-anchor="middle" font-family="Arial,sans-serif" font-size="56" font-weight="700" fill="#1d2a6b">${xe('The '+I.a.en+' and the '+I.b.en)}</text><text x="600" y="168" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" fill="#55608f">${xe(I.a.tr+' ve '+I.b.tr)}</text>`
+      +g(I.a,120)+g(I.b,645)+`<text x="337" y="790" text-anchor="middle" font-family="Arial,sans-serif" font-size="36" fill="#1d2a6b">${xe(I.nm)}</text><text x="862" y="790" text-anchor="middle" font-family="Arial,sans-serif" font-size="36" fill="#1d2a6b">${xe(I.snm)}</text></svg>`}
+  KART.push(['aile','Aile masalı','aile-masali',1200,900,alL,alSvg,L=>`${esc(L[0].I.nm)} ve ${esc(L[0].I.snm)} için iki kahramanlı boş boyama sayfası: ${esc(L[0].I.a.tr)} ve ${esc(L[0].I.b.tr)}. Kâğıtta birlikte boyayabilirler.`]);
   let SEC=null;
   const vars=()=>KART.filter(k=>k[5]().length);
   const sonu=k=>k[5]().slice(-1)[0];

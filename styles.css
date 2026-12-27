@@ -4468,3 +4468,13 @@ html.quiet .tl-soruh small,html.quiet .tl-sorub small{display:none}
 #draw .dw-gsib{border-color:#f5b9d4;background:#fff3f8}
 .hub-ty33{border-color:#f5b9d4;background:#fff3f8}
 .pbh-aile{margin:0 0 6px;font-size:14px;background:#f2f8ff;border-radius:12px;padding:6px 10px}
+/* Sprint 34 · aile masalı, birlikte okuduk, kahraman kartları kapalı */
+.al-kart{display:flex;align-items:center;gap:12px;width:100%;min-height:96px;margin:10px 0;padding:8px 14px;border:3px solid #c9b8f0;border-radius:22px;background:#f6f2ff;color:#1d2a6b;font:inherit;text-align:left;cursor:pointer}
+#tales .al-kart,#hub .al-kart{min-height:96px}
+.al-i{display:flex;flex:none}.al-i>span{width:58px;height:58px;display:block}.al-i>span+span{margin-left:-14px}.al-i svg{width:100%;height:100%}
+.al-t{flex:1;display:flex;flex-direction:column}.al-t b{font-size:18px}.al-t small{font-size:14px;opacity:.85}
+.al-sira{margin:4px auto 6px;text-align:center;font-size:18px;background:#f6f2ff;border:2px solid #c9b8f0;border-radius:16px;padding:4px 12px;width:max-content;max-width:94%}
+.al-sira small{opacity:.8;margin-left:6px}
+.hz-bir{display:flex;align-items:center;gap:10px;margin:10px 0;padding:8px 12px;border-radius:18px;background:#f6f2ff;border:3px solid #c9b8f0}
+.hb-i{display:flex;align-items:center}.hb-i>span{width:56px;height:56px;display:block}.hb-i svg{width:100%;height:100%}.hb-i i{font-style:normal;font-size:24px;margin:0 2px}.hz-bir b{display:block;font-size:17px}.hz-bir small{font-size:13px;opacity:.85}
+html.kh-off #tlSelam,html.kh-off #favBoya,html.kh-off #stopFav,html.kh-off #hubTy31,html.kh-off #hubTy33,html.kh-off #hubAile,html.kh-off #dwGift,html.kh-off #dwGiftSib{display:none!important}

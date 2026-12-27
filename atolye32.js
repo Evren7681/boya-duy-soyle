@@ -3,10 +3,10 @@
 // yaşanmış anılar (📖 masalda seçildiği gün, 🖍️ boyadığı resim, 🎁 ona çizilen hediyeler; olmayan anı gösterilmez)
 // ve A: kahramanın geçtiği başka bir masal ("The fox is in another story!" → openTale). Ebeveyn yazdırma sayfası atolye23 KART 'kd' (B).
 (function(){'use strict';
-  const $a=id=>document.getElementById(id);const tcap=s=>{s=String(s||'');return s?s.charAt(0).toLocaleUpperCase('tr')+s.slice(1):s};
+  const $a=id=>document.getElementById(id);const {tcap}=window.BDS_KH;
   const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
   const tarih=d=>{const [y,m,g]=String(d).split('-').map(Number);return g&&m?`${g} ${AY[m-1]}`:''};
-  const boya=(el,p,f)=>{try{if(el&&p&&p.svg)paintWith(el,f||colorOf(p))}catch(e){}};
+  const {boya}=window.BDS_KH;
   const hediyeler=id=>{try{return gnL().filter(x=>x&&x.hd===id)}catch(e){return []}};
   // kahramanlar: masal seçimleri + hediye çizilenler (en yeni önce)
   function kahramanlar(){if(!P)return [];const L=[];const at=(id,d)=>{if(!id||!byId(id))return;let k=L.find(x=>x.id===id);if(!k){k={id,secim:[],son:''};L.push(k)}if(d){k.secim.push(d);if(!k.son||sira(d)>sira(k.son))k.son=d}};
