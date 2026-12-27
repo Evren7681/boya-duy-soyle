@@ -26,9 +26,12 @@
     try{if(b.classList.contains('done'))guide(`Look! You painted the ${byId(id).en}!`,`Bak! Bunu sen boyadın: ${byId(id).tr}!`);else guide(`Let us paint your ${byId(id).en}!`,`Hadi boyayalım: ${byId(id).tr}!`)}catch(x){}openPic(id)});
   // ---------- Sprint 30 K1: ana ekrandaki oda önerisinde kahraman çağırır ----------
   // kitler.js #hubOda kartı (kit gelince yeniden çizilir) her çizimde süslenir; kardeş önerisi varsa ona dokunulmaz.
-  function hubFav(){const c=$a('hubOda');if(!c||c.dataset.sib)return;const p=sev();if(!p){const f=c.querySelector('.ho-fav');if(f)f.remove();return}if(c.querySelector('.ho-fav'))return;
+  // Sprint 33 (3): ana ekranda en çok 2 kahraman kartı; iki teşekkür kartı varsa oda kartı süslenmez (BDS_AT33.odaGizle), süs geri alınabilir (unFav)
+  function unFav(){const c=$a('hubOda');if(!c||!c.classList.contains('fav'))return;const f=c.querySelector('.ho-fav');if(f)f.remove();c.classList.remove('fav');
+    const sm=c.querySelector('.ho-t small'),it=c.querySelector('.ho-t i');if(sm&&c.dataset.o1!=null)sm.textContent=c.dataset.o1;if(it&&c.dataset.o2!=null)it.textContent=c.dataset.o2;if(c.dataset.oa)c.setAttribute('aria-label',c.dataset.oa)}
+  function hubFav(){const c=$a('hubOda');if(!c||c.dataset.sib)return;try{if(window.BDS_AT33&&BDS_AT33.odaGizle()){unFav();return}}catch(e){}const p=sev();if(!p){const f=c.querySelector('.ho-fav');if(f)f.remove();return}if(c.querySelector('.ho-fav'))return;
     (c.querySelector('.ho-sv')||c).insertAdjacentHTML('beforeend',`<span class="ho-fav" aria-hidden="true">${svgOf(p)}</span>`);/* oda resminin sol alt köşesinde */boya(c.querySelector('.ho-fav'),p);c.classList.add('fav');c.dataset.fav=p.id;
-    const sm=c.querySelector('.ho-t small'),it=c.querySelector('.ho-t i');if(sm)sm.textContent=`${p.tr.charAt(0).toLocaleUpperCase('tr')+p.tr.slice(1)} seni çağırıyor!`;if(it)it.textContent=`The ${p.en} wants to play!`;
+    const sm=c.querySelector('.ho-t small'),it=c.querySelector('.ho-t i');c.dataset.o1=sm?sm.textContent:'';c.dataset.o2=it?it.textContent:'';c.dataset.oa=c.getAttribute('aria-label')||'';if(sm)sm.textContent=`${p.tr.charAt(0).toLocaleUpperCase('tr')+p.tr.slice(1)} seni çağırıyor!`;if(it)it.textContent=`The ${p.en} wants to play!`;
     const b=c.querySelector('.ho-t b');c.setAttribute('aria-label',`${p.tr} seni çağırıyor: ${b?b.textContent.trim():''}. Gidelim mi?`)}
   {const mo=new MutationObserver(()=>{try{hubFav()}catch(e){}});const h=$a('hub');if(h)mo.observe(h,{childList:true,subtree:true})}
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#hubOda.fav');if(!b)return;const p=byId(b.dataset.fav);if(!p)return;
@@ -50,5 +53,5 @@
   SHOW_HOOKS.push(id=>{if(id==='draw')setTimeout(dwGiftBtn,120);else GH=null});
   SHOW_HOOKS.push(id=>{if(id==='stop')setTimeout(stopFav,140);if(id==='home')setTimeout(favBoya,60)});
   try{if(typeof scr!=='undefined'&&scr==='home')favBoya()}catch(e){}
-  window.BDS_AT29={stopFav,favBoya,hubFav,dwGiftBtn,gift:()=>GH};
+  window.BDS_AT29={stopFav,favBoya,hubFav,unFav,dwGiftBtn,gift:()=>GH};
 })();

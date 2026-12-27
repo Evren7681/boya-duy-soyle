@@ -4463,3 +4463,8 @@ html.quiet .tl-soruh small,html.quiet .tl-sorub small{display:none}
 .kd-al{display:flex;flex-direction:column;gap:6px}.kd-a{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:14px;background:#fff}.kd-a img{width:56px;height:56px;border-radius:10px;object-fit:cover}.kd-a b{display:block;font-size:15px}.kd-a small{font-size:13px;opacity:.85}
 .kd-m{display:flex;align-items:center;gap:10px;width:100%;min-height:96px;padding:8px 14px;border:3px solid #9cc7f0;border-radius:20px;background:#eef6ff;color:#1d2a6b;font:inherit;text-align:left;cursor:pointer}.kd-m span:nth-child(2){flex:1;display:flex;flex-direction:column}.kd-m b{font-size:18px}.kd-m small{font-size:14px}
 #album .kd-k{min-width:96px;min-height:96px}#album .kd-w,#album .kd-m,#album #kdDefter .kd-mic{min-height:96px}
+/* Sprint 33 · kardeşlerin kahramanları */
+#album .kd-sib{border-color:#b9d8f5;background:#f2f8ff}#album .kd-sib small{font-weight:700}
+#draw .dw-gsib{border-color:#f5b9d4;background:#fff3f8}
+.hub-ty33{border-color:#f5b9d4;background:#fff3f8}
+.pbh-aile{margin:0 0 6px;font-size:14px;background:#f2f8ff;border-radius:12px;padding:6px 10px}

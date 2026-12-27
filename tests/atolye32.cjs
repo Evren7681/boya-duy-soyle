@@ -9,7 +9,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
     for(const g of OYUN){if(new RegExp('\\nfunction '+g+'Game\\(').test(a))fail(g+'Game hâlâ app.js içinde');if(!new RegExp('\\nfunction '+g+'Game\\(').test(m))fail('oyun-turu.js '+g+'Game taşımıyor')}
     if(!/<script src="ebeveyn-panel.js"><\/script>\s*<script src="oyun-turu.js"><\/script>/.test(fs.readFileSync(path.join(R,'index.html'),'utf8')))fail('oyun-turu.js ebeveyn-panel.js\'ten hemen sonra yüklenmiyor');
     // Bekçi: app.js oyun-turu.js adlarını yalnız GAMES sarmalayıcısı içinden (oyun açılınca) kullanabilir
-    const IZIN=OYUN.map(g=>g+'Game');const ad=[...m.matchAll(/^(?:async\s+)?(?:function|const|let)\s+([A-Za-z_$][\w$]*)/gm)].map(x=>x[1]);
+    const IZIN=OYUN.map(g=>g+'Game').concat(['balloonGame','starGame','findGame','memoryGame','shapesGame','letterGame','traceGame','spellGame','readGame','speakGame']);/* Sprint 33: eski 10 oyun da oyun-turu.js'te, GAMES sarmalayıcısından çağrılır */const ad=[...m.matchAll(/^(?:async\s+)?(?:function|const|let)\s+([A-Za-z_$][\w$]*)/gm)].map(x=>x[1]);
     const yasak=ad.filter(n=>!IZIN.includes(n)&&new RegExp('(^|[^\\w$.])'+n.replace(/\$/g,'\\$')+'(?![\\w$])(?!\\s*:)').test(a));if(yasak.length)fail('app.js oyun-turu.js adlarını kullanıyor (açılışta tanımsız olabilir): '+yasak.join(', '));
     const sar=IZIN.filter(n=>!new RegExp(':\\(\\.\\.\\.a\\)=>'+n+'\\(\\.\\.\\.a\\)').test(a));if(sar.length)fail('GAMES sarmalayıcısı eksik: '+sar.join(', '))}
   const U=await srv.start();const b=await chromium.launch();

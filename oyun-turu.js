@@ -2,6 +2,7 @@
 // ve yalnız onların kullandığı yardımcılar. index.html'de ebeveyn-panel.js'ten hemen sonra yüklenir; app.js'in adlarını (GAMES, praise, win, nextRound …) doğrudan kullanır.
 // app.js bu oyunları yalnız GAMES tablosundaki sarmalayıcılardan, oyun açılınca çağırır (bekçi: tests/atolye32.cjs). Oyun motoru ve ortak yardımcılar app.js'te kalır.
 'use strict';
+// Sprint 33: eski 10 oyun da burada: balloonGame, starGame, findGame, memoryGame, shapesGame, letterGame, traceGame, spellGame, readGame, speakGame (+ yalnız onların kullandığı yardımcılar). GAMES tablosu app.js'te sarmalayıcıyla.
 const tgt=pool=>{const w=run&&run.tw&&byId(run.tw);return w&&pool.includes(w)?w:shuf(pool)[0]};
 const PRAISE=['Harika!','Süper!','Aferin!','Bravo!','Muhteşem!'];
 const gPool=()=>{const ps=run&&run.pool?run.pool.map(gameP).filter(Boolean):[];return ps.length>=3?ps:agePics().filter(p=>p.th!=='numbers'&&p.th!=='shapes')};
@@ -132,3 +133,121 @@ function habitatGame(){const lv=glv('habitat'),Z=lv===1?['land','sea']:['land','
   A.onclick=e=>{const b=e.target.closest('.hz');if(!b||ok)return;
     if(b.dataset.z===z){ok=true;b.classList.add('ok');const s=A.querySelector('.hab-p');b.appendChild(s);s.classList.add('in');SFX.ok();wordHit(p.id,wrong);say(`Yes! The ${p.en} lives ${z==='sky'?'in the sky':z==='sea'?'in the sea':'on land'}!`);setTimeout(win,2000)}
     else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();say(`Hmm. Can the ${p.en} live there?`);gHint(p,`.hz[data-z="${z}"]`)}}}
+
+const hintMark=(el,key)=>{el.classList.add('is-t');if(HT.hinted(key))el.classList.add('gl-hint')};
+const starSvg='<svg viewBox="0 0 74 96"><path d="'+starP(37,48,34,15)+'" fill="#fdd835" stroke="#1d2a6b" stroke-width="3" stroke-linejoin="round"/><circle cx="30" cy="46" r="3" fill="#1d2a6b"/><circle cx="44" cy="46" r="3" fill="#1d2a6b"/></svg>';
+function mover(dir,make,onTap){
+  const A=arena('');A.innerHTML='<div class="score" id="sc"></div>';
+  const items=[],sp=cfg().sp;let prev=performance.now();
+  // make(force): ekranda hiç doğru balon kalmadıysa sıradaki doğru olur (2. yanlıştaki ipucu her zaman parlayacak bir hedef bulur)
+  // y0: açılışta alan boş kalmasın diye ilk balonlar ekranın farklı yüksekliklerinden başlar; lane: üst üste binmesinler
+  let lane=0;const spawn=y0=>{const W=A.clientWidth,H=A.clientHeight,o=make(!items.some(i=>i.el.classList.contains('is-t'))),el=document.createElement('button');el.className='fly';el.innerHTML=o.html;if(o.after)o.after(el);el.setAttribute('aria-label',o.label);
+    const fw=el.offsetWidth||94,L=Math.max(1,Math.floor((W-20)/(fw+6)));lane=(lane+1+Math.floor(Math.random()*Math.max(1,L-1)))%L;
+    const it={el,o,x:10+lane*((W-20-fw)/Math.max(1,L-1||1))+Math.random()*6,y:y0!==undefined?y0:(dir<0?H:-fw*1.3),v:(55+Math.random()*45)*sp*(dir<0?-1:1),ph:Math.random()*6.3};
+    el.onclick=()=>onTap(it,items);items.push(it);A.appendChild(el)};
+  const tick=t=>{const dt=Math.min(.05,(t-prev)/1000);prev=t;const H=A.clientHeight,sw=t/1000*1.6;
+    for(let i=items.length-1;i>=0;i--){const it=items[i];it.y+=it.v*dt;it.el.style.transform=`translate(${it.x+Math.sin(sw+it.ph)*7}px,${it.y}px) rotate(${Math.sin(sw+it.ph)*4}deg)`;if(it.y<-140||it.y>H+10){it.el.remove();items.splice(i,1)}}
+    raf=requestAnimationFrame(tick)};
+  {const H=A.clientHeight||400;[.82,.5,.18,.66].forEach((f,k)=>spawn(dir<0?H*f+k*10:H*(1-f)-120))}timers.push(setInterval(()=>{if(items.length<7)spawn()},Math.round(850/sp)));raf=requestAnimationFrame(tick);
+}
+const zap=(it,items)=>{it.el.classList.add('pop');const i=items.indexOf(it);if(i>-1)items.splice(i,1);setTimeout(()=>it.el.remove(),320)};
+function balloonGame(){
+  const set=shuf(PAL).slice(0,age()===3?2:4),t=set[0];let n=0;const need=cfg().need;
+  setQ('Balon patlat!',`Pop the ${t.en} balloons!`,`${cap(t.tr)} balonları patlat!`);
+  mover(-1,force=>{const c=force||Math.random()<.45?t:set[1+Math.floor(Math.random()*(set.length-1))];return{html:balloonSvg(c.c),label:c.en+' balloon',c,after:el=>{if(c===t)hintMark(el,t)}}},(it,items)=>{
+    if(n>=need)return;
+    if(it.o.c===t){zap(it,items);SFX.pop();n++;$('sc').textContent=`${n} / ${need}`;n>=need?say(t.en+'! Well done!'):sayColor(t);if(n>=need)setTimeout(win,700)}
+    else{nope(it.el);SFX.no();say(`This is ${it.o.c.en}.`);gHint(t,()=>[...$('arena').querySelectorAll('.fly.is-t:not(.pop)')],{bobo:false})}
+  });
+  $('sc').textContent=`0 / ${need}`;
+}
+function starGame(){
+  const need=cfg().cnt;let n=0;setQ('Yıldız say!',`Catch ${NUM[need-1]} stars and count!`,`${cap(NUMTR[need-1])} yıldız yakala ve say!`);
+  mover(1,()=>({html:starSvg,label:'star'}),(it,items)=>{if(n>=need)return;zap(it,items);SFX.star();n++;$('sc').textContent=`${n} · ${NUMTR[n-1]}`;sayNum(n);if(n>=need)setTimeout(win,900)});
+  $('sc').textContent='0';
+}
+function memoryGame(){
+  const k=cfg().pairs,pool=sibs(pic,pic);const set=[pic,...shuf(pool).slice(0,k-1)];
+  const cards=shuf([...set,...set]);let open=[],got=0,lock=false;
+  setQ('Hafıza kartları','Find the pairs!','Aynı resimleri bul!');
+  const A=arena('cards',k===2?2:k===3?3:4);
+  A.innerHTML=cards.map((p,i)=>`<button class="cd" data-i="${i}" aria-label="kart">?</button>`).join('');
+  A.onclick=e=>{const b=e.target.closest('.cd');if(!b||lock||b.classList.contains('up')||b.classList.contains('got'))return;
+    const p=cards[+b.dataset.i];b.classList.add('up');b.innerHTML=svgOf(p);paintC(b,p);SFX.flip();sayWord(p);open.push(b);
+    if(open.length===2){lock=true;const [a,c]=open;
+      if(cards[+a.dataset.i]===cards[+c.dataset.i]){setTimeout(()=>{a.classList.add('got');c.classList.add('got');SFX.ok();learn(p.id);open=[];lock=false;got++;say(`Yes! ${p.en}!`);if(got===k)setTimeout(win,900)},500)}
+      else setTimeout(()=>{[a,c].forEach(x=>{x.classList.remove('up');shake(x);x.innerHTML='?'});SFX.no();open=[];lock=false},1000)}};
+}
+function findGame(){
+  const o=ez(cfg().o),target=Math.random()<.5?pic:shuf(sibs(pic).concat([pic]))[0];
+  const opts=shuf([target,...shuf(PICS.filter(p=>p!==target&&p.th!=='shapes'&&p.th!=='numbers')).slice(0,o-1)]);
+  setQ('Bul bakalım!',`Which one is the ${target.en}?`,`Hangisi ${target.tr}?`);
+  picks(opts,target,()=>say(`Yes! The ${target.en}!`),o===4?2:o);
+}
+function shapesGame(){
+  const pool=PICS.filter(p=>p.th==='shapes'),o=ez(cfg().o),target=shuf(pool)[0];
+  const opts=shuf([target,...shuf(pool.filter(x=>x!==target&&!(target.id==='circle'&&x.id==='oval')&&!(target.id==='oval'&&x.id==='circle'))).slice(0,o-1)]);
+  setQ('Şekil bul!',`Which one is the ${target.en}?`,`Hangisi ${target.tr}?`);
+  const extra=target.sides===3?' It has three sides.':target.sides===4?' It has four sides.':target.sides===6?' It has six sides.':target.sides==='round'?' It is round.':'';
+  picks(opts,target,()=>say(`Yes! The ${target.en}!${extra}`),o===4?2:o);
+}
+function letterGame(){
+  const p=shuf(sibs(pic).concat([pic]).filter(x=>x.th!=='numbers'&&x.th!=='shapes'||x===pic))[0],Lt=first(p);
+  const others=shuf([...new Set(PICS.map(first))].filter(x=>x!==Lt)).slice(0,ez(cfg().o)-1);
+  const opts=shuf([Lt,...others]);
+  setQ('İlk harf',`What letter does ${p.en} start with?`,`${cap(p.tr)} İngilizcede hangi harfle başlar?`);
+  const A=arena('plain');
+  A.innerHTML=`<div class="hero">${svgOf(p)}</div><div class="word">${p.en}</div><div class="tiles">${opts.map(x=>`<button class="tile" data-l="${x}">${x}</button>`).join('')}</div>`;
+  paintC(A,p);let ok=false,wrong=false;
+  A.onclick=e=>{const b=e.target.closest('.tile');if(!b||ok)return;
+    if(b.dataset.l===Lt){ok=true;b.classList.add('ok');SFX.ok();wordHit(p.id,wrong);A.querySelector('.word').innerHTML=`<span style="color:#43a047">${Lt}</span>${p.en.slice(1)}`;say(`${Lt}! ${Lt} is for ${p.en}!`);setTimeout(win,1600)}
+    else{if(!wrong){wrong=true;missed(p.id)}nope(b);SFX.no();sayLetter(b.dataset.l);gHint(p,`.tile[data-l="${Lt}"]`)}};
+}
+const letterShape=Lt=>(x,Pp,mode)=>{x.font=`700 ${Math.round(Pp*.82)}px Fredoka, "Trebuchet MS", sans-serif`;x.textAlign='center';x.textBaseline='middle';
+  if(mode==='mask'){x.fillStyle='#000';x.fillText(Lt,Pp/2,Pp*.55);return}
+  x.fillStyle='#eef0ff';x.fillText(Lt,Pp/2,Pp*.55);x.setLineDash([Pp/30,Pp/25]);x.lineWidth=Pp/100;x.strokeStyle='#8f98d6';x.strokeText(Lt,Pp/2,Pp*.55)};
+function traceGame(){
+  const p=shuf(sibs(pic).concat([pic]).filter(x=>x.th!=='numbers'&&x.th!=='shapes'||x===pic))[0],Lt=first(p);
+  setQ('Harf çiz!',`Trace the letter ${Lt}!`,`${Lt} harfini parmağınla çiz.`,`Trace the letter ${Lt}. ${Lt} is for ${p.en}.`);
+  const A=arena('plain');const W=Math.min(A.clientWidth-28,320);
+  makeTrace(A,W,letterShape(Lt),()=>{learn(p.id);say(`${Lt}! Great writing! ${Lt} is for ${p.en}!`);setTimeout(win,1500)},{font:'700 100px Fredoka',cover:age()>=7?.6:.5,extra:`<div class="hint">${svgOf(p)}<b>${Lt} is for ${p.en}</b></div>`});
+  paintC(A.querySelector('.hint'),p);
+}
+function spellGame(){
+  const max=age()>=7?7:4;const pool=PICS.filter(p=>/^[a-z]+$/.test(p.en)&&p.en.length<=max&&p.th!=='numbers');
+  const p=pool.includes(pic)&&Math.random()<.5?pic:shuf(pool)[0];const w=p.en.toUpperCase();
+  let tiles=shuf([...w]);if(tiles.join('')===w)tiles=tiles.reverse();
+  setQ('Kelime yap!',`Spell the word: ${p.en}!`,`Harfleri sırayla seç: ${p.tr} = ${p.en}`,`Spell ${p.en}!`);
+  const A=arena('plain');const hint=age()<7;
+  A.innerHTML=`<div class="hero">${svgOf(p)}</div><div class="slots">${[...w].map(ch=>`<span class="slot">${hint?`<i>${ch}</i>`:''}</span>`).join('')}</div><div class="tiles">${tiles.map(ch=>`<button class="tile">${ch}</button>`).join('')}</div>`;
+  paintC(A,p);let k=0,wrong=false;const slots=A.querySelectorAll('.slot');
+  A.onclick=e=>{const b=e.target.closest('.tile');if(!b||k>=w.length||b.classList.contains('used'))return;const ch=b.textContent;
+    if(ch===w[k]){Gentle.unglow(A);b.classList.add('used');slots[k].textContent=ch;k++;SFX.tap();sayLetter(ch);
+      if(k===w.length){SFX.ok();wordHit(p.id,wrong);setTimeout(()=>say(`${[...w].join(', ')}. ${p.en}! Well done!`),500);setTimeout(win,2600)}}
+    else{if(!wrong){wrong=true;missed(p.id)}nope(b);b.classList.remove('ruled');b.removeAttribute('aria-disabled');SFX.no();sayLetter(ch);gHint(slots[k],()=>[...A.querySelectorAll('.tile:not(.used)')].find(t=>t.textContent===w[k]),{bobo:false})}};
+}
+function readGame(){
+  const target=shuf(PICS)[0],opts=shuf([target,...shuf(PICS.filter(p=>p!==target)).slice(0,3)]);
+  setQ('Oku ve bul!',`Read: <span style="display:inline;font-size:30px;opacity:1;color:var(--acc-ink);font-weight:700">${target.en}</span>`,'Kelimeyi oku, resmini bul!','Read the word and find the picture!');
+  picks(opts,target,()=>say(`Yes! ${target.en}! You can read!`),2);
+}
+function speakGame(){
+  const p=shuf(sibs(pic).concat([pic]))[0];
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const live=micOn&&!!SR&&!noFiles;
+  setQ('Konuş bakalım!',`Say: ${p.en}!`,live?`Mikrofona bas ve söyle: ${p.tr} = ${p.en}`:`Yüksek sesle söyle: ${p.tr} = ${p.en}`,`Listen and say: ${p.en}!`);
+  const A=arena('plain');
+  A.innerHTML=`<div class="hero">${svgOf(p)}</div><div class="word">${p.en}</div>${live?`<button class="mic" id="micB" aria-label="Mikrofon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><div class="heard" id="heard">Bas, sonra söyle!</div>`:''}<div class="tools"><button class="btn" id="spHear">Tekrar dinle</button>${live?'':'<button class="btn big" id="spDone">Söyledim!</button>'}</div>`;
+  paintC(A,p);let tries=0,ok=false;
+  const success=msg=>{if(ok)return;ok=true;SFX.ok();learn(p.id);say(msg||`Great! You said ${p.en}!`);setTimeout(win,1600)};
+  $('spHear').onclick=()=>sayWord(p);
+  if(!live){$('spDone').onclick=()=>success(`Well done! ${p.en}!`);return}
+  $('micB').onclick=()=>{if(ok||rec)return;stopSpeech();
+    if(!navigator.onLine){toast('Mikrofon için internet gerekir. Yüksek sesle söyleyip devam edebilirsin.');success(`Well done! ${p.en}!`);return}
+    try{rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=5}catch(e){rec=null;toast('Mikrofon başlatılamadı');return}
+    $('micB').classList.add('live');$('heard').textContent='Dinliyorum…';
+    rec.onresult=e=>{const alts=[...e.results[0]].map(a=>a.transcript.toLowerCase().trim());$('heard').textContent='Duyduğum: '+(alts[0]||'…');
+      if(heardOk(alts,p.en))success();else{tries++;if(tries>=3)success(`Good try! ${p.en}!`);else{SFX.no();say(`Almost! Say ${p.en}.`)}}};
+    rec.onerror=e=>{$('heard').textContent=e.error==='not-allowed'?'Mikrofon izni yok. Ebeveyn panelinden kapatabilirsiniz.':'Duyamadım, tekrar dene!'};
+    rec.onend=()=>{const b=$('micB');if(b)b.classList.remove('live');rec=null};
+    try{rec.start()}catch(e){rec=null;$('micB').classList.remove('live')}};
+}
