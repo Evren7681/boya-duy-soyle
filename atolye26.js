@@ -25,7 +25,7 @@
   // Sprint 28: bu hafta ikinci zorluğa geçen odalar (P.at25.pas ilk bitiş tarihi) ve masal sonunda en çok seçilen kahraman (atolye27 haftaFav)
   function ilerleme(){const H=new Set([0,1,2,3,4,5,6].map(dkOff)),U=Object.values((P.at25&&P.at25.pas)||{}).filter(x=>x&&H.has(x.d)).map(x=>x.t).filter(Boolean);
     let f=null;try{f=window.BDS_AT27&&BDS_AT27.haftaFav&&BDS_AT27.haftaFav()}catch(e){}const L=[];
-    if(U.length)L.push(`Bu hafta ${U.length} oda ikinci zorluğa geçti: ${U.slice(0,5).map(esc).join(', ')}${U.length>5?'…':''}`);if(f)L.push(`Masallarda en çok sevdiği: ${esc(f.tr)} (${esc(f.en)})`);
+    if(U.length)L.push(`Bu hafta ${U.length} oda ikinci zorluğa geçti: ${U.slice(0,5).map(esc).join(', ')}${U.length>5?'…':''}`);if(f){L.push(`Masallarda en çok sevdiği: ${esc(f.tr)} (${esc(f.en)})`);L.push(`<span class="pbh-oyun">Bu akşam 2 dakikalık oyun: ${esc(f.tr)} gibi davranın ya da evde birlikte arayın; her seferinde "${esc(f.en)}" deyin.</span>`)}/* Sprint 30 B */
     return L.length?`<p class="pbh-i">${L.join('<br>')}</p>`:''}
   // ---------- B Ezgi defteri (uyku ekranı) ----------
   function ezgi(){return (P&&P.at26&&P.at26.ezgi)||null}

@@ -1,9 +1,10 @@
 // Yaşa göre düzen: 3–4 yaşta boyama ve kısa masal önde, "büyük" kartlar katlanır bölümde; 5–7 yaşta "Bugün ne yapalım?" rafı önde;
+// Sprint 30: masal işlevleri masal-ekran.js'te (app.js'ten sonra yüklenir); __t bunları get ile çağrı anında okur. Denetimler aynı.
 // oyun sırası yaşa göre; tam menü ayarı düzeni kapatır; ebeveyne "öne alınsın mı?" önerisi; yaş değişince düzen geri döner.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const U=await srv.start();const b=await chromium.launch();
   const start=async A=>{const p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>fail(A+' JS: '+e.message));
-    await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,save,renderHome,renderTales,renderGames,renderAtelier,prof,applyAgeLook,get P(){return P}}}');r.fulfill({response:res,body:t})});
+    await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,save,renderHome,get renderTales(){return renderTales},renderGames,renderAtelier,prof,applyAgeLook,get P(){return P}}}');r.fulfill({response:res,body:t})});
     await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${A}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');return p};
   const top=(p,s)=>p.evaluate(s=>{const e=document.querySelector(s);return e&&e.offsetParent?e.getBoundingClientRect().top+scrollY:null},s);
   const inFold=(p,s)=>p.evaluate(s=>!!document.querySelector('#home details.age-fold '+s),s);

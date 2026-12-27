@@ -1,10 +1,11 @@
 // Tur 6: sesli/sade menü, veri koruma kartı, masal anlama+sıralama, kademeli İngilizce, Umi diyor ki,
+// Sprint 30: masal işlevleri masal-ekran.js'te (app.js'ten sonra yüklenir); __t bunları get ile çağrı anında okur. Denetimler aynı.
 // maskot giydirme, kendi masalını yap ve yeni karakter çizimleri (chars.js).
 const {chromium}=require('playwright');const srv=require('./serve.cjs');
 (async()=>{const U=await srv.start();const b=await chromium.launch();const errs=[];const fail=m=>errs.push(m);
   const run=async AGE=>{
   const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();p.on('pageerror',e=>fail(AGE+' JS: '+e.stack));
-  await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,save,renderJourney,openTale,finishTale,openMove,openMyStory,engFirst,tpic,get P(){return P}};}');r.fulfill({response:res,body:t})});
+  await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,save,renderJourney,get openTale(){return openTale},get finishTale(){return finishTale},openMove,openMyStory,engFirst,get tpic(){return tpic},get P(){return P}};}');r.fulfill({response:res,body:t})});
   const on=()=>p.evaluate(()=>document.querySelector('.scr.on').id);
   await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${AGE}"]`);if(await p.$('#wzBody [data-lv]'))await p.click('#wzBody [data-lv="1"]');await p.fill('#wzName','Elanur');await p.click('#wzNext');
   for(let k=0;k<6&&!(await p.$('#wzBody [data-m]'));k++)await p.click('#wzBody .wz-go');await p.click('#wzBody [data-m]');await p.click('#wzOk');await p.waitForTimeout(400);if(await p.isVisible('#awGo'))await p.click('#awGo');
