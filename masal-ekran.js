@@ -1,15 +1,12 @@
 // masal-ekran.js · Sprint 30: masal motoru app.js'ten taşındı (davranış aynı): masal modu (vitrin, kapak, Dinle / Boyayarak oku, sahneler),
 // masalları kendi sesinle oku, masal sonrası resimli anlama + sıralama. index.html'de app.js'in HEMEN arkasından yüklenir; app.js'in üst düzey
 // adlarını doğrudan kullanır, kendi adları (openTale, finishTale, renderTales, tpic, tl …) da herkese açıktır (atolye21/27 sarar).
-// app.js'in içinden çağrılan adlar (tpic, tFill, tl, sceneBg, skipFree, narT) yalnız işlev içinde okunur: yükleme sırası güvenli.
+// app.js'in kendi kullandığı masal yardımcıları (tpic, tFill, tl, sceneBg, skipFree, narT ve sahne listeleri) app.js'te kaldı: app.js bu dosyaya hiç bağlı değil.
 // Yayın paketinde açılışta çalışmayan işlevleri app.js'inkilerle birlikte app-2.js'e gider (npm run js-ilk → app-ilk.json "ek").
 'use strict';
 // =============== masal modu ===============
-const tpic=id=>TPICS.find(p=>p.id===id)||byId(id);
 const WTR={hello:'merhaba',red:'kırmızı','candy house':'şeker ev',rabbit:'tavşan'};
 const wordTr=w=>WTR[w]||((TPICS.concat(PICS)).find(p=>p.en===w)||{}).tr||'';
-const tFill=p=>Object.assign(defaultFill(p),NAT[p.id]||{});
-let tl=null;
 const TCOL=['#ff8a65','#4fc3f7','#81c784','#ba68c8','#ffb74d','#f06292','#4db6ac','#9575cd'];
 const tCol=t=>{const v=VALUES.find(y=>y.id===(t.vals||[])[0]);return v?v.color:TCOL[[...t.id].reduce((s,c)=>s+c.charCodeAt(0),0)%TCOL.length]};
 const tLen=t=>t.scenes.length+(t.ends?t.ends[0].scenes.length:0),tMin=t=>Math.max(2,Math.round(tLen(t)*1.2));
@@ -44,15 +41,6 @@ function openTale(id,mode){const t=TALL().find(x=>x.id===id);tl={t,i:0,ended:fal
   $('tlCover').innerHTML=`<div class="tcv" style="--tc:${tCol(t)}"><span class="tcv-c">${svgOf(tpic(t.cover))}</span><b>${esc(t.title)}</b><span class="tcv-en" lang="en">${esc(t.en)}</span><span class="tcv-m">${vals}<i>${tMin(t)} dk · ${tLen(t)} sahne</i>${t.ends?'<i>Sonunu sen seç</i>':''}</span>${t.lesson?`<p>${esc(t.lesson)}</p>`:''}<div class="tcv-b"><button class="btn big" data-tm="listen">${PLAY_I} Dinle</button><button class="btn" data-tm="paint">${BRUSH_I} Boyayarak oku</button></div><small>Dinle: resimler renkli, masal kendiliğinden ilerler. Boyayarak oku: her sahneyi sen boyarsın.</small></div>`;
   paintWith($('tlCover').querySelector('.tcv-c'),tFill(tpic(t.cover)));setTimeout(()=>{if(scr==='tale'&&!tl.mode)sayTr(t.title)},300)}
 $('tlCover').addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(!b||!tl)return;SFX.tap();tl.mode=b.dataset.tm;$('tlCover').hidden=true;$('tale').classList.remove('covered');taleScene()});
-const SEA_P=['fish','whale','dolphin','octopus','crab','starfish','jellyfish','seahorse','ship','boat','sailboat','submarine','shell','sandcastle','captain','diver','canoe','bucket','palm'],NIGHT_P=['moon','star','planet','rocket','comet','ufo','earth','astronaut','fireworks','owl','bed'],SNOW_P=['snowflake','snowman','penguin','cocoa','coat','scarf','gloves','pinetree'],HOME_P=['house','pot','soap','blocks','baby','mom','dad','grandma','grandpa','table','chair','bathtub','teddy','cake','candles','gift','apple','bread','soup','hoca','pinocchio','shoe','girl','boy','doll','book'];
-const sceneBg=id=>SEA_P.includes(id)?'sea':NIGHT_P.includes(id)?'night':SNOW_P.includes(id)?'snow':HOME_P.includes(id)?'home':'meadow';
-function bgSvg(k){const cl=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".92"><ellipse cx="0" cy="0" rx="34" ry="16"/><ellipse cx="22" cy="-10" rx="22" ry="18"/><ellipse cx="-16" cy="-6" rx="18" ry="14"/></g>`;
-  const B={meadow:`<rect width="400" height="300" fill="url(#gsk)"/><circle cx="340" cy="56" r="30" fill="#ffe082"/><circle cx="340" cy="56" r="44" fill="#ffe082" opacity=".3"/>${cl(80,60,1)}${cl(230,40,.8)}<path d="M0 220Q90 170 200 210T400 200V300H0Z" fill="#a5d6a7"/><path d="M0 250Q120 215 240 245T400 235V300H0Z" fill="#81c784"/>`,
-   sea:`<rect width="400" height="300" fill="url(#gsk)"/><circle cx="60" cy="56" r="28" fill="#ffe082"/>${cl(260,50,.9)}<path d="M0 200Q50 188 100 200T200 200T300 200T400 200V300H0Z" fill="#4fc3f7"/><path d="M0 230Q50 218 100 230T200 230T300 230T400 230V300H0Z" fill="#29b6f6"/><path d="M0 262Q60 252 120 262T240 262T400 260V300H0Z" fill="#ffe0b2"/>`,
-   night:`<rect width="400" height="300" fill="url(#gnt)"/><circle cx="320" cy="60" r="26" fill="#fff9c4"/><circle cx="332" cy="52" r="24" fill="#283593"/>${[[40,40],[110,80],[180,30],[250,90],[380,120],[70,130],[220,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#fff"/>`).join('')}<path d="M0 230Q100 190 220 225T400 215V300H0Z" fill="#3949ab"/><path d="M0 260Q120 230 260 255T400 250V300H0Z" fill="#303f9f"/>`,
-   snow:`<rect width="400" height="300" fill="url(#gsn)"/>${cl(90,60,.9)}${cl(300,46,.8)}${[[30,90],[120,140],[200,100],[280,150],[360,90],[60,170],[330,180]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.4" fill="#fff"/>`).join('')}<path d="M0 220Q100 180 210 215T400 205V300H0Z" fill="#fff"/><path d="M0 255Q130 225 250 250T400 245V300H0Z" fill="#e3f2fd"/>`,
-   home:`<rect width="400" height="300" fill="#ffe8cc"/><rect x="0" y="0" width="400" height="230" fill="#fff1dc"/><g fill="#ffd9a8">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i*52+10}" y="0" width="20" height="230" opacity=".35"/>`).join('')}</g><rect x="270" y="40" width="90" height="80" rx="8" fill="#b3e5fc" stroke="#c58b4e" stroke-width="8"/><path d="M315 40v80M270 80h90" stroke="#c58b4e" stroke-width="5"/><rect y="230" width="400" height="70" fill="#d7a26a"/><path d="M0 230h400" stroke="#b9803f" stroke-width="5"/>`};
-  return `<svg class="tbg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="gsk" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#e6f7ff"/></linearGradient><linearGradient id="gnt" x2="0" y2="1"><stop offset="0" stop-color="#1a237e"/><stop offset="1" stop-color="#5c6bc0"/></linearGradient><linearGradient id="gsn" x2="0" y2="1"><stop offset="0" stop-color="#b3d4f5"/><stop offset="1" stop-color="#eef6ff"/></linearGradient></defs>${B[k]||B.meadow}</svg>`}
 const narKey=(tid,k)=>`nar|${tid}|${k}`;
 async function narrateScene(sc,k){const tok=++tl.tok;let r=null;try{r=await DB.get(narKey(tl.t.id,k))}catch(e){}
   if(tok!==tl.tok||scr!=='tale')return;
@@ -81,7 +69,6 @@ function taleScene(){
   else{host.onclick=null;setupFinger(host,pp,sceneColored)}
   setTimeout(()=>{if(scr==='tale'&&tl.list[tl.i]===it)narrateScene(sc,it.k)},350);
 }
-const skipFree=()=>P.skipPaint==='free';
 $('tlSkip').onclick=()=>{if(tl.colored)return;SFX.tap();const it=tl.list[tl.i],go=()=>{if(tl.list[tl.i]===it)sceneColored(true)};
   if(skipFree())go();else{stopRec();openGate(go,'Çocuk bu resmi boyamadan masala devam etmek istiyor. Onaylıyorsanız soruyu yanıtlayın. (Ayarlar → Oyun bölümünden çocuğun serbestçe geçmesine izin verebilirsiniz.)')}};
 $('tlReplay').onclick=()=>{const it=tl.list[tl.i];if(it)narrateScene(it.s,it.k)};
@@ -123,7 +110,6 @@ function finishTale(){dayDo('story');day().tl=(day().tl||0)+1;const t=tl.t;
 }
 
 // =============== masalları kendi sesinle oku ===============
-let narT=null;
 function renderNarrate(){
   if(!narT){$('nrTitle').textContent='Masalları kendi sesinle oku';$('nrList').innerHTML=TALL().map(t=>`<button class="btn sm nrt" data-nt="${t.id}">${esc(t.title)}</button>`).join('');$('nrScenes').innerHTML='';$('nrBack').hidden=true;return}
   const t=TALL().find(x=>x.id===narT);$('nrTitle').textContent=t.title;$('nrList').innerHTML='';$('nrBack').hidden=false;

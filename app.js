@@ -2378,6 +2378,21 @@ function snap(i,e){const {regs,ctx,tx,tmp,s,Pp,bot}=fp,k=regs[i].k;
 
 
 // Sprint 30: masal modu ve 'masalları kendi sesinle oku' masal-ekran.js'e taşındı (app.js'ten hemen sonra yüklenir)
+// app.js'in kendi içinden (yüklenirken de) okuduğu masal yardımcıları burada kalır; masal-ekran.js bunları kullanır, app.js ona bağlı değildir
+function bgSvg(k){const cl=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".92"><ellipse cx="0" cy="0" rx="34" ry="16"/><ellipse cx="22" cy="-10" rx="22" ry="18"/><ellipse cx="-16" cy="-6" rx="18" ry="14"/></g>`;
+  const B={meadow:`<rect width="400" height="300" fill="url(#gsk)"/><circle cx="340" cy="56" r="30" fill="#ffe082"/><circle cx="340" cy="56" r="44" fill="#ffe082" opacity=".3"/>${cl(80,60,1)}${cl(230,40,.8)}<path d="M0 220Q90 170 200 210T400 200V300H0Z" fill="#a5d6a7"/><path d="M0 250Q120 215 240 245T400 235V300H0Z" fill="#81c784"/>`,
+   sea:`<rect width="400" height="300" fill="url(#gsk)"/><circle cx="60" cy="56" r="28" fill="#ffe082"/>${cl(260,50,.9)}<path d="M0 200Q50 188 100 200T200 200T300 200T400 200V300H0Z" fill="#4fc3f7"/><path d="M0 230Q50 218 100 230T200 230T300 230T400 230V300H0Z" fill="#29b6f6"/><path d="M0 262Q60 252 120 262T240 262T400 260V300H0Z" fill="#ffe0b2"/>`,
+   night:`<rect width="400" height="300" fill="url(#gnt)"/><circle cx="320" cy="60" r="26" fill="#fff9c4"/><circle cx="332" cy="52" r="24" fill="#283593"/>${[[40,40],[110,80],[180,30],[250,90],[380,120],[70,130],[220,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#fff"/>`).join('')}<path d="M0 230Q100 190 220 225T400 215V300H0Z" fill="#3949ab"/><path d="M0 260Q120 230 260 255T400 250V300H0Z" fill="#303f9f"/>`,
+   snow:`<rect width="400" height="300" fill="url(#gsn)"/>${cl(90,60,.9)}${cl(300,46,.8)}${[[30,90],[120,140],[200,100],[280,150],[360,90],[60,170],[330,180]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.4" fill="#fff"/>`).join('')}<path d="M0 220Q100 180 210 215T400 205V300H0Z" fill="#fff"/><path d="M0 255Q130 225 250 250T400 245V300H0Z" fill="#e3f2fd"/>`,
+   home:`<rect width="400" height="300" fill="#ffe8cc"/><rect x="0" y="0" width="400" height="230" fill="#fff1dc"/><g fill="#ffd9a8">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i*52+10}" y="0" width="20" height="230" opacity=".35"/>`).join('')}</g><rect x="270" y="40" width="90" height="80" rx="8" fill="#b3e5fc" stroke="#c58b4e" stroke-width="8"/><path d="M315 40v80M270 80h90" stroke="#c58b4e" stroke-width="5"/><rect y="230" width="400" height="70" fill="#d7a26a"/><path d="M0 230h400" stroke="#b9803f" stroke-width="5"/>`};
+  return `<svg class="tbg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="gsk" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#e6f7ff"/></linearGradient><linearGradient id="gnt" x2="0" y2="1"><stop offset="0" stop-color="#1a237e"/><stop offset="1" stop-color="#5c6bc0"/></linearGradient><linearGradient id="gsn" x2="0" y2="1"><stop offset="0" stop-color="#b3d4f5"/><stop offset="1" stop-color="#eef6ff"/></linearGradient></defs>${B[k]||B.meadow}</svg>`}
+const tpic=id=>TPICS.find(p=>p.id===id)||byId(id);
+const tFill=p=>Object.assign(defaultFill(p),NAT[p.id]||{});
+let tl=null;
+const SEA_P=['fish','whale','dolphin','octopus','crab','starfish','jellyfish','seahorse','ship','boat','sailboat','submarine','shell','sandcastle','captain','diver','canoe','bucket','palm'],NIGHT_P=['moon','star','planet','rocket','comet','ufo','earth','astronaut','fireworks','owl','bed'],SNOW_P=['snowflake','snowman','penguin','cocoa','coat','scarf','gloves','pinetree'],HOME_P=['house','pot','soap','blocks','baby','mom','dad','grandma','grandpa','table','chair','bathtub','teddy','cake','candles','gift','apple','bread','soup','hoca','pinocchio','shoe','girl','boy','doll','book'];
+const sceneBg=id=>SEA_P.includes(id)?'sea':NIGHT_P.includes(id)?'night':SNOW_P.includes(id)?'snow':HOME_P.includes(id)?'home':'meadow';
+const skipFree=()=>P.skipPaint==='free';
+let narT=null;
 // =============== değerler eğitimi ===============
 const valOf=id=>VALUES.find(v=>v.id===id);
 const weekVal=()=>{const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,1))/864e5/7);return VALUES[n%VALUES.length]};

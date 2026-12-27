@@ -6,6 +6,10 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   {const R=path.join(__dirname,'..'),J=JSON.parse(fs.readFileSync(path.join(R,'app-ilk.json'),'utf8')),m=fs.readFileSync(path.join(R,'masal-ekran.js'),'utf8'),a=fs.readFileSync(path.join(R,'app.js'),'utf8');
     if(!J.ek||!J.ek['masal-ekran.js']||J.ek['masal-ekran.js'].md5!==crypto.createHash('md5').update(m).digest('hex'))fail('app-ilk.json masal-ekran.js için güncel değil: npm run js-ilk');
     if(/\nfunction openTale\(|\nfunction finishTale\(/.test(a))fail('masal motoru hâlâ app.js içinde');if(!/\nfunction openTale\(/.test(m)||!/\nfunction finishTale\(/.test(m))fail('masal-ekran.js masal motorunu taşımıyor');
+    // Bekçi (Sprint 30'da yakalanan hata): app.js yüklenirken masal-ekran.js henüz yoktur. app.js o dosyanın adlarından yalnız ekran açılınca / dokununca çalışanları kullanabilir;
+    // yeni bir ad gerekiyorsa ya yardımcıyı app.js'te tut (tpic, bgSvg gibi) ya da yalnız açılıştan sonra çalıştığından emin olup buraya ekle.
+    {const IZIN=['renderTales','renderNarrate','openTale','taleCard','nextTale'];const ad=[...m.matchAll(/^(?:async\s+)?(?:function|const|let)\s+([A-Za-z_$][\w$]*)/gm)].map(x=>x[1]);
+      const yasak=ad.filter(n=>!IZIN.includes(n)&&new RegExp('(^|[^\\w$.])'+n.replace(/\$/g,'\\$')+'(?![\\w$])(?!\\s*:)').test(a));/* nesne alanı (wordTr: …, .wordTr) sayılmaz */if(yasak.length)fail('app.js masal-ekran.js adlarını kullanıyor (açılışta tanımsız olabilir): '+yasak.join(', '))}
     if(!/<script src="app.js"><\/script>\s*<script src="masal-ekran.js"><\/script>/.test(fs.readFileSync(path.join(R,'index.html'),'utf8')))fail('masal-ekran.js app.js\'in hemen arkasında yüklenmiyor')}
   const U=await srv.start();const b=await chromium.launch();
   const boy=(p,s)=>E(p,q=>{const r=document.querySelector(q).getBoundingClientRect();return Math.min(r.width,r.height)},s);
