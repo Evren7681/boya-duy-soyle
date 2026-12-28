@@ -7,12 +7,19 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-27.126` (Sprint 37); 2026-12-28'de yayınlandı, 110 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.126` (162 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-27.127` (Sprint 38) |
+| **`main` üzerinde** | `.127` (163 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.127` Sprint 38 (kullanıcı: "önerinden devam et" → 1 · 2 · O1 · A · B)**
+   - **O1 (`atolye38.js`):** her Keşif odasında `#ksOyna` "▶ Oyna": Umi odadaki kartlardan birini sorar ("Where is the dolphin?"), çocuk dokunur; 3 soru, bant `#ksSoru` (yapışkan). Yanlış yok: başka karta dokunulunca o kartın sesi çalmaz, "keşfedildi" sayılmaz, doğrusu parlar (`.ks-dogru`) ve Umi adını söyler. Doğru dokunuş Keşif'in kendi işleyicisine gider. Kayıt `P.at38.log`.
+   - **A:** oyun bitince `#ksGez`: aynı konuda başka oda (`KOMSU`: liman↔denizalti, sato↔masal, carsi↔esnaf, ekspres↔uzay, agacev↔gozlem, comlek↔muze; yoksa en az gezilen oda), tek dokunuşla geçilir.
+   - **B:** ebeveyn `#pKesif` "Keşif'te öğrendikleri": bu hafta kaç oyun, hangi odalar, bulunan kelimeler, evde "Where is the …?" oyunu.
+   - **2 Studio şartnamesi:** `docs/STUDIO-SARTNAME.md` (klasör yapısı, adda zorluk etiketi ve rakam yok, rozet çıkartması yok, dosya adı paketler arası benzersiz, `meb_skill` listesi). `tools/import-assets.mjs` raporunda yeni bölüm "Studio şartnamesine aykırı" (dosya alınır, listelenir); S24–S33'te paket başına 32–34 kayıt çıkar.
+   - **1 Test hızı (ölçüldü, değişiklik alınmadı):** bütün takımda sürenin **%57'si** sabit bekleme (4039 sn'nin 2321'i; en büyükleri gezinti 2×123, erisim 2×70, yol 55). Denenen "sakinleşme beklemesi" (DOM durgun + bekleyen zamanlayıcı yok + inen dosya yok + süren geçiş yok; üst sınır eski süre): kapsamı koruyan sürüm yalnız %2 kazandırdı (erisim 155 → 152 sn), çünkü ekranlar o sürede gerçekten geçiş oynatıyor; daha hızlı sürümler daha az öğe taradı (atölye 231 → 172) ve geçiş ortasında yanlış kontrast hatası verdi. Takıma eklenmedi. Gerçek kazanç için: testleri azaltılmış hareket (reduced motion) ile çalıştırmak — davranış değişikliği olduğu için kullanıcı kararı.
+   - **Test sonucu:** kaynak 163/163; yayın paketi 162/163: `firca` (fırça akıcılığı, mobil CPU benzetimi, eşik 60 FPS) bu makinede düşüyor. Karşılaştırma: aynı anda .126 (canlıdaki) 3/3 düştü, .127 2/3 düştü; makine boşken ikisi de kare başına ~19 ms (oturum başında 16,6 ms). Uygulama değil makine yavaşlamış; test gevşetilmedi.
 1. **`.126` Sprint 37 (kullanıcı: "zipleri işle, Sprint 37 planla" → "önerilerinden devam et" → O1 · 2 · 3 · A · B)**
    - **Studio S24–S33 içe aktarma:** 10 paket, 500 varlık, 0 red; ZIP'ler ayrı klasörde açıldı, kod çalıştırılmadı. `tools/import-assets.mjs`: yeni beceri etiketleri açık eşlemeyle (ince_motor → hareket ve sağlık; dikkat_ve_odaklanma, bilissel → matematik), tema klasörsüz boyama yolu (S28–S32) manifest temasıyla yerleşir. Boyama sayfası 460 → 660 (`tools/studio-boyama.mjs` `TEMA` 20 yeni tema).
    - **Studio adları temizlendi (eski paketler dahil, 162 sayfa):** zorluk etiketi ("(medium)", "detailed", "(orta)", "detaylı") ve üretim kilometre taşı numaraları ("1,400 …", "30th sprint …", "pure svg") çocuğa görünmüyordu (S20 ve S23 canlıda öyleydi). Kimlik dosya adından geldiği için çocuğun boyamaları korunur; kolay/orta hâli tek ad altında toplanır.
@@ -383,7 +390,8 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
-- **Yeni (.126 sonrası):** (1) test hızı: en yavaş 15 testteki sabit beklemeleri koşula çevirmek (ölçüldü: sürenin yarısı bekleme); (2) Studio'ya geri bildirim: rozet/kilometre taşı çıkartmaları ve adlardaki zorluk etiketleri pakete hiç girmesin (şartnameye satır); (3) yeni dünyalarda kısa bir masal ya da oda oyunu (S24–S33 sahneleri hazır).
+- **Yeni (.127 sonrası):** (1) test süresi: testleri "azaltılmış hareket" ile çalıştırmak (geçişler kısalır; hareketi sınayan birkaç test eski hâliyle kalır) — karar gerekli; (2) Studio'ya şartnameyi iletmek, sonraki paketi raporla denetlemek; (3) yeni dünyalarda kısa masal ya da oda oyunu (S24–S33 sahneleri hazır).
+- **Önceki (.126 sonrası):** (1) test hızı: en yavaş 15 testteki sabit beklemeleri koşula çevirmek (ölçüldü: sürenin yarısı bekleme); (2) Studio'ya geri bildirim: rozet/kilometre taşı çıkartmaları ve adlardaki zorluk etiketleri pakete hiç girmesin (şartnameye satır); (3) yeni dünyalarda kısa bir masal ya da oda oyunu (S24–S33 sahneleri hazır).
 - **Önceki (.125 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) test hızı ikinci adım: `s5-ortak` 1300 ms beklemeyi koşula bağlamak ve en yavaş 10 testin kendi beklemelerini ölçmek; (3) kardeş selamlarını Hazinem'de küçük bir "posta kutusu" olarak toplamak (O2, istenirse).
 - **Önceki (.124 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) kardeş selamına cevap verme (iki yönlü kısa sesli mektup) ve ebeveyne selamları dinleme/silme yeri; (3) test takımını gerçekten kısaltmak: en yavaş 15 testte tarayıcıyı ve sayfayı paylaşmak (bölme işe yaramadı, ölçüldü).
 - **Önceki (.123 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) aile masalına üç farklı olay örgüsü (piknik, kayıp oyuncak, yağmur) ve haftaya göre dönüşüm; (3) test takımını hızlandırma (şu an ~18 dk, en yavaş 10 testi bölmek).
