@@ -7,12 +7,20 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-28.129` (3D paket + Studio S40–S43); 2026-12-28'de yayınlandı, 195 dosya md5 eşleşti (3D resim/video dahil) |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-28.130` (3D Umi/Babi eski çizimin yerine; iPhone video düzeltmesi) |
 | **`main` üzerinde** | `.129` (165 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.130` (kullanıcı: "3D Umi eski Umi'nin yerini alsın")**
+   - `app.js` `umi3dOk(pose)` / `umi3dHtml(g,pose)`: `boboHtml`, `guideBtn` (ikiz kartları, karşılama, sihirbaz), `guideSvg300` (profil rozeti) ve kasaba haritası `townPose` 3D resmi (`<svg class="bobo3d"><image …umi.webp|babi.webp>`, `data-bobo-pose` korunur) verir. Babi de değişti (ikizler hep birlikte sunulur).
+   - Çizim kalan yerler (gerekçe): uyku ve özel hareket pozları (nefes, alkış, yardım… 3D'de yok; `UMI3D_POZ` yalnız selam/sevinç), aksesuar ya da kıyafet takılı Umi (`P.bobo01`, `P.wear.on`; aksesuar çizime oturur), meslek kostümlü Umi, terzi/kuaförde giydirilen Umi. `html.no3d` ile topluca kapanır.
+   - Video artık önce bütünüyle alınıp cihazdaki kopyadan oynar (canlı sunucu parça isteğine 200 döndürüyor; iPhone ilk açılışta oynatmayabilirdi).
+   - Testler: `kabuk-40-42` (çiçek tokası) ve `kasaba-paket` (yeni karakter) denetimleri 3D resmi de kabul eder (kullanıcı kararı); `flow3d` 3D Umi/Babi ve çizim kalan pozları denetler.
+   - Poza özel Studio resmi (varlik.js; canlıda `bobo/bedtime_pajama`, `bobo/painter_wave`) varsa o önce, yoksa 3D, en son çizim.
+   - Test: kaynak ve yayın paketi 164/165; tek düşen `varlik` (poz önceliği) düzeltildi, iki modda tek başına geçti.
+   - Açık: "Paylaşan Ayıcık Umi" masal metni Umi'yi hâlâ ayıcık anlatıyor (metin değişikliği kullanıcı kararı).
 1. **`.129` dal `flow-3d` (kullanıcı: 3D Flow paketini bağla + S40–S43; "canlıya almadan sor")**
    - **Paket:** `src/assets-pack/flow-3d-v1/` (3 ZIP'in en yenisi `_3`, manifest sürüm 3: 9 karakter, 29 sahne, 9 video). Paketin `canli-karakter.js`'i ÇALIŞTIRILMADI; aynı davranış `flow3d.js`'te yeniden yazıldı. Derleme yalnız webp/jpg/mp4/json'u kopyalar.
    - **Kasaba:** Harita (`journey`) ekranında, serüven haritasının ALTINDA `#k3d` "Masal Kasabası" (eski harita ve 6 kapı korunur). Dokunma alanları manifest yüzdeleriyle; 56 px'ten küçükse aynı merkezde 56 px. Bina → fırın (`BDS_AT7` firin), terzi, garaj, kütüphane (`kitap`), ağaç ev (Keşif agacev), tiyatro (Kukla Tiyatrosu).

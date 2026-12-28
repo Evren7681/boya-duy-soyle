@@ -33,7 +33,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
       await E(p,()=>__t.show('journey'));await W(p,400);const ids=await E(p,()=>[...document.querySelectorAll('#k3d [data-c3d]')].map(e=>e.dataset.c3d));
       if(ids.length!==9)fail('kasaba dostları 9 değil: '+ids.length);
       for(let i=0;i<2;i++)for(const id of ids){await p.click(`#k3d [data-c3d="${id}"]`,{force:true});await W(p,40)}
-      await W(p,300);const v=await E(p,()=>[...document.querySelectorAll('video')].map(x=>({m:x.muted,s:x.getAttribute('src')||''})));
+      await W(p,300);const v=await E(p,()=>[...document.querySelectorAll('video')].map(x=>({m:x.muted,s:x.dataset.src||''})));/* video cihazdaki kopyadan (blob) oynar; dosya adı data-src'de */
       if(v.length!==1)fail('hızlı dokunuşta video sayısı '+v.length);else{if(!v[0].m)fail('video sessiz değil');if(!v[0].s.includes(ids[ids.length-1]))fail('son dokunulan karakter oynamıyor: '+v[0].s)}
       if((await E(p,()=>document.querySelectorAll('.c3d.oynuyor').length))>1)fail('birden çok kart oynuyor görünüyor');
       if(await boy(p,'#k3d [data-c3d]')<56)fail('karakter kartı 56 px altında');
@@ -49,6 +49,14 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
       if(await E(p,()=>Object.keys(BDS_3D.MASAL).includes('bobo')))fail('Bobo kararı beklenirken ayıcık masalına kanguru sahnesi kondu');
       // boyama sayfaları aynı
       if(await E(p,()=>CPICS().some(x=>/flow-3d|webp/.test(JSON.stringify(x)))))fail('3D resim boyama sayfası yapılmış')}
+    await p.close()}
+  // 2026-12-28 kullanıcı kararı: 3D Umi (ve Babi) eski çizimin yerini alır; uyku pozu ve aksesuarlı Umi çizim kalır
+  {const p=await open({b,U,errs,age:5,noHide:true});await E(p,async()=>{await BDS_GEC.ready;__t.show('hub')});await W(p,1200);
+    const h=await E(p,()=>({ikiz:[...document.querySelectorAll('#hub .hub-twins .guide-b image')].map(i=>i.getAttribute('href')),cizim:document.querySelectorAll('#hub .hub-twins .guide-b svg:not(.bobo3d)').length,
+      uyku:/bobo3d/.test(boboHtml('sleeping_blanket')),nefes:/bobo3d/.test(boboHtml('proud_clap')),selam:/umi\.webp/.test(boboHtml('idle_wave'))}));
+    if(!h.ikiz.some(x=>/umi\.webp$/.test(x))||!h.ikiz.some(x=>/babi\.webp$/.test(x)))fail('ana ekranda Umi ve Babi 3D değil: '+h.ikiz.join());if(h.cizim)fail('ana ekranda çizim rehber kaldı');
+    if(!h.selam)fail('selam pozunda 3D Umi yok');if(h.uyku)fail('uyku pozu 3D oldu (uyku hareketi yokken çizim kalmalı)');if(h.nefes)fail('özel hareket pozu 3D oldu');
+    const w=await E(p,()=>{P.bobo01={head:'artist_beret'};const r=/bobo3d/.test(boboHtml('idle_wave'));delete P.bobo01.head;return r});if(w)fail('aksesuar takılı Umi 3D gösterildi (aksesuar görünmez)');
     await p.close()}
   // hareketi azalt: video oynamaz
   {const cx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:'reduce'});const p0=await cx.newPage();await p0.close();

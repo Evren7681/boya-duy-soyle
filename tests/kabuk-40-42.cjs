@@ -14,7 +14,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   if(await p.locator('#wBobo [data-wguide]').count()!==2)fail('girişte Umi + Babi yok');
   if(!/Maceraya Başla/.test(await p.textContent('#wGuest')))fail('"Maceraya Başla" düğmesi yok');
   if(!(await p.$('#wBobo [data-wguide="babi"] [data-guide="babi"]')))fail('Babi çiziminde rehber işareti yok');
-  if(!(await p.$('#wBobo [data-wguide="umi"] .umi-clip')))fail('Umi çiziminde çiçek tokası yok');
+  if(!(await p.$('#wBobo [data-wguide="umi"] .umi-clip, #wBobo [data-wguide="umi"] svg.bobo3d image[href$="karakterler/umi.webp"]')))fail('Umi çiziminde çiçek tokası yok');/* 2026-12-28: 3D Umi resmi (çiçek tokası resmin içinde) de kabul */
   await noBobo(p,'giriş');
   // 2) Sihirbaz: yaş dünya kartları + rehber seçimi
   await p.click('#wGuest');if(await p.locator('#wzBody .aw41').count()!==2)fail('yaş dünya kartları (pack41) yok');

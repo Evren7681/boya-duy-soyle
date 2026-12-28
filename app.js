@@ -142,7 +142,15 @@ function boboWear(){const on=P&&P.wear&&P.wear.on||{};return ['n','e','t'].map(s
 let boboUid=0;
 function boboPose(){try{if(P&&P.limit){const ph=PlaySun.phase(day().sec,P.limit*60);if(ph==='done')return 'sleeping_blanket';if(ph==='set')return 'sleepy_yawn'}}catch(e){}return 'idle_wave'}
 // stüdyo pozu varsa (src/assets-pack/studio-drops/bobo/<poz>) o, yoksa ya da bozuksa koddaki Umi; dolap eşyaları ikisinde de üstte durur
-function boboHtml(pose){pose=pose||boboPose();const V=window.Varlik,k='bobo/'+pose;if(V&&V.has(k)&&window.BDS_BOBO_CHARACTER){const h=V.svgWrap(k,{vb:'0 0 320 320',cls:'bobo2 bobo-st',label:guideName(),extra:boboWearG(),yedek:()=>boboCode(pose)});return guideId()==='babi'?h.replace(/<svg\b/,'<svg data-guide="babi"'):h}return boboCode(pose)}
+/* 2026-12-28 kullanıcı kararı: 3D Umi (ve ikizi Babi) eski çizimin yerini alır (src/assets-pack/flow-3d-v1/karakterler, şeffaf zemin).
+   Çizim kalan yerler: uyku pozları (3D uyku hareketi henüz yok), çocuğun giydirdiği Umi (kıyafetler çizime oturur), ayar kapalıysa (html.no3d). */
+const UMI3D={umi:'src/assets-pack/flow-3d-v1/karakterler/umi.webp',babi:'src/assets-pack/flow-3d-v1/karakterler/babi.webp'};
+/* 3D yalnız sıradan selam / sevinç pozunda; özel hareket pozları (uyku, nefes, alkış, yardım…) ve aksesuar takılmış Umi çizim kalır */
+const UMI3D_POZ=['','idle_wave','happy_jump','idle','happy','wave'];
+function umi3dOk(pose){if(document.documentElement.classList.contains('no3d'))return false;if(!UMI3D_POZ.includes(pose||''))return false;
+  const on=(P&&P.wear&&P.wear.on)||{};if(Object.values(on).some(Boolean))return false;const b=P&&P.bobo01;if(b&&Object.values(b).some(Boolean))return false;return true}
+function umi3dHtml(gg,pose){const g=(gg||guideId())==='babi'?'babi':'umi';return `<svg viewBox="0 0 320 320" class="bobo2 bobo-st bobo3d" data-bobo-pose="${esc(pose||'idle_wave')}" role="img" aria-label="${esc(guideName())}"${g==='babi'?' data-guide="babi"':''}><image href="${UMI3D[g]}" x="0" y="0" width="320" height="320" preserveAspectRatio="xMidYMax meet"/></svg>`}
+function boboHtml(pose){pose=pose||boboPose();const V=window.Varlik,k='bobo/'+pose;/* poza özel Studio resmi varsa o önce, yoksa 3D */if(!(V&&V.has(k)&&window.BDS_BOBO_CHARACTER)&&umi3dOk(pose))return umi3dHtml('',pose);if(V&&V.has(k)&&window.BDS_BOBO_CHARACTER){const h=V.svgWrap(k,{vb:'0 0 320 320',cls:'bobo2 bobo-st',label:guideName(),extra:boboWearG(),yedek:()=>boboCode(pose)});return guideId()==='babi'?h.replace(/<svg\b/,'<svg data-guide="babi"'):h}return boboCode(pose)}
 function boboWearG(){const on=(P&&P.wear&&P.wear.on)||{};return ['n','e','t'].map(sl=>{const id=on[sl];if(!id||!WEAR_SVG[id])return '';return `<g class="bw" transform="translate(160 ${BOBO_A2[{t:0,e:1,n:2}[sl]]}) scale(${BOBO_A2[3]})">${WEAR_SVG[id](wearCol(id))}</g>`}).join('')}
 function boboCode(pose){if(window.BDS_BOBO_PACK01)try{return b01Svg(pose||boboPose())}catch(e){}const B=window.BDS_BOBO_CHARACTER;if(!B)return svgOf(byId('bear')||PICS[0]).replace(/<\/svg>$/,boboWear()+'</svg>');
   // dolapta kazanılmış eski eşyalar (P.wear) yeni Umi'nin başında da durur; aynı yuvadaki aksesuarın yerini alır
@@ -4978,10 +4986,10 @@ function guideArt(svg,kind,g){g=g||guideId();if(!svg)return svg;let out=null;
   else out=kind==='b01'?svgInG(svg,'data-slot="head"',`<g transform="translate(40 14)">${UMI_CLIP}</g>`):svgInG(svg,'data-rig="head"',`<g transform="translate(240 140)">${UMI_CLIP}</g>`);
   return out||svg}
 // profil resmi / maskot yeri için 300×300 iç içerik (data4.js mascotSvg buradan çizer)
-window.guideSvg300=function(id){try{if(window.BDS_BOBO_PACK01){const sv=guideArt(b01SvgRaw('idle_wave'),'b01',id);return sv.replace(/^<svg[^>]*>/,`<svg x="0" y="0" width="300" height="300" viewBox="0 0 400 400"${id==='babi'?' data-guide="babi"':''}>`)}}catch(e){}
+window.guideSvg300=function(id){if(umi3dOk('')){const g=id==='babi'?'babi':'umi';return `<svg x="0" y="0" width="300" height="300" viewBox="0 0 300 300"${g==='babi'?' data-guide="babi"':''}><image href="${UMI3D[g]}" x="0" y="0" width="300" height="300" preserveAspectRatio="xMidYMax meet"/></svg>`}try{if(window.BDS_BOBO_PACK01){const sv=guideArt(b01SvgRaw('idle_wave'),'b01',id);return sv.replace(/^<svg[^>]*>/,`<svg x="0" y="0" width="300" height="300" viewBox="0 0 400 400"${id==='babi'?' data-guide="babi"':''}>`)}}catch(e){}
   const b=AVATARS.find(x=>x.id==='bear');return b?b.svg:''};
 // Rehberi gösteren büyük düğme (ana ekran, karşılama, sihirbaz)
-function guideBtn(g,attr,cls){const pose=g==='babi'?'happy_jump':'idle_wave';let sv='';try{sv=guideArt(b01SvgRaw(pose),'b01',g)}catch(e){sv=window.guideSvg300(g)}
+function guideBtn(g,attr,cls){const pose=g==='babi'?'happy_jump':'idle_wave';let sv='';if(umi3dOk(pose))sv=umi3dHtml(g,pose);else try{sv=guideArt(b01SvgRaw(pose),'b01',g)}catch(e){sv=window.guideSvg300(g)}
   return `<button class="guide-b ${cls||''} g-${g}" ${attr||''} aria-label="${guideName(g)}"><span class="guide-art" aria-hidden="true">${jbClean(sv)}</span><b>${guideName(g)}</b></button>`}
 
 

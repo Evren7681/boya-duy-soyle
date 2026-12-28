@@ -22,13 +22,16 @@
   let calan=null;/* {dur, el} : aynı anda tek video */
   function kartHtml(id,cls){const c=kar(id);if(!c)return '';const a=c.animasyonlar.merhaba;
     return `<button type="button" class="c3d${cls?' '+cls:''}" data-c3d="${esc_(id)}" aria-label="${esc_(c.tr)}: dokun, canlansın"><img src="${KOK+a.kapak}" alt="" loading="lazy" decoding="async"><span class="c3d-ad">${esc_(c.tr)}</span></button>`}
-  function dur(){if(!calan)return;const {v,el}=calan;calan=null;try{v.pause();v.removeAttribute('src');v.load()}catch(e){}v.remove();if(el)el.classList.remove('oynuyor')}
+  function dur(){if(!calan)return;const {v,el,url}=calan;calan=null;try{v.pause();v.removeAttribute('src');v.load()}catch(e){}v.remove();if(url)try{URL.revokeObjectURL(url)}catch(e){}if(el)el.classList.remove('oynuyor')}
   function oynat(el,hareket){const c=kar(el.dataset.c3d);if(!c)return;const a=c.animasyonlar[hareket]||c.animasyonlar.merhaba;
     if(calan&&calan.el===el&&calan.h===(c.animasyonlar[hareket]?hareket:'merhaba'))return;/* aynı kart aynı hareketi oynarken tekrar dokunuş: baştan başlatma, takılma olmasın */
     dur();if(sade())return;
     const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster=KOK+a.kapak;v.setAttribute('aria-hidden','true');v.disablePictureInPicture=true;
-    v.src=KOK+a.video;const me={v,el,h:c.animasyonlar[hareket]?hareket:'merhaba'};calan=me;el.classList.add('oynuyor');el.append(v);
-    const bit=()=>{if(calan===me)dur()};v.onended=bit;v.onerror=bit;const p=v.play();if(p&&p.catch)p.catch(bit)}
+    /* video önce bütünüyle alınır, sonra cihazdaki kopyadan oynar: canlı sunucu parça isteğine (Range) bütün dosyayı döndürüyor, iPhone o zaman
+       videoyu açmayabilir. Çevrimdışında dosya önbellekten gelir. */
+    const me={v,el,h:c.animasyonlar[hareket]?hareket:'merhaba',url:null};calan=me;el.classList.add('oynuyor');el.append(v);v.dataset.src=KOK+a.video;
+    const bit=()=>{if(calan===me)dur()};v.onended=bit;v.onerror=bit;
+    fetch(KOK+a.video).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{if(calan!==me)return;me.url=URL.createObjectURL(b);v.src=me.url;const p=v.play();if(p&&p.catch)p.catch(bit)}).catch(bit)}
   document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-c3d]');if(!el)return;try{SFX.tap()}catch(q){}
     oynat(el,'merhaba');const c=kar(el.dataset.c3d);if(c)try{guide(`Hello! I am ${c.en}.`,`Merhaba! Ben ${c.tr}.`)}catch(q){}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)dur()});

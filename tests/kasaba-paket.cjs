@@ -62,7 +62,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     // günün gizli buluntusu bir sır noktasına saklanınca o noktanın düğmesi gizlenir, çakışma olmaz
     if(await p.$('#wmSec')&&await p.$$eval('#wMap [data-spot][hidden]',x=>x.length)!==1)fail('gizli buluntu ile sır noktası çakışıyor');
     // Umi: yeni karakter + aksesuar yuvası; dolaptan aksesuar
-    if(!await p.$('#wmBobo svg [data-slot="head"]'))fail('haritadaki Umi yeni karakter değil (5 yuvalı Paket 01)');
+    if(!await p.$('#wmBobo svg [data-slot="head"], #wmBobo svg.bobo3d'))fail('haritadaki Umi yeni karakter değil (5 yuvalı Paket 01)');/* 2026-12-28: 3D Umi de yeni karakter; aksesuar takılınca 5 yuvalı çizime döner */
     await p.$eval('#jrDolap',e=>e.click());await p.clock.runFor(300);if(await p.$$eval('#jrBox [data-b01]',x=>x.length)!==14)fail('dolapta 12 paket eşyası + sihirbaz şapkası + güneş gözlüğü yok');
     {const cols=await p.$$eval('#jrBox [data-b01]',x=>[new Set(x.map(e=>Math.round(e.getBoundingClientRect().left))).size,Math.min(...x.map(e=>e.getBoundingClientRect().width))]);if(cols[0]<3)fail(`eşyalar yan yana değil (${cols[0]} sütun)`);if(cols[1]<48)fail('eşya kartı 48px altında')}
     await p.$eval('#jrBox [data-b01="wizard_hat"]',e=>e.click());await p.clock.runFor(100);if(await p.evaluate(()=>(__t.P.bobo01||{}).head)!=='wizard_hat')fail('sihirbaz şapkası saklanmadı');

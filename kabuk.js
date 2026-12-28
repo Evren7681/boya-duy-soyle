@@ -143,7 +143,7 @@ const TOWN_B=[['paint','coloring',0,0],['library','stories',1,0],['playground','
 const TOWN_SPOT={paint:[325,542],library:[800,472],playground:[1249,542],workshop:[350,872],music:[800,872],sleep:[1244,872]};
 const TOWN_TR={coloring:'Boya Evi',stories:'Masal Kütüphanesi',town:'Oyun Parkı',workshops:'Atölye',music:'Müzik Evi',bedtime:'Uyku Evi'};
 const townOn=()=>!!(window.BDS_KASABA&&window.BDS_KASABA.town);
-function townPose(g,pose){const K=window.BDS_KASABA;return (K&&K.guide&&K.guide[g+'_'+pose])||''}
+function townPose(g,pose){/* 2026-12-28: 3D Umi/Babi (uyku pozu ve giydirilmiş Umi çizim kalır) */try{if(typeof umi3dOk==='function'&&umi3dOk(pose))return umi3dHtml(g,pose)}catch(e){}const K=window.BDS_KASABA;return (K&&K.guide&&K.guide[g+'_'+pose])||''}
 function townHtml(H,N,nx,y,eve,wait){const K=window.BDS_KASABA,g=G();
   const bs=TOWN_B.map(([b,r,c,w])=>{const x=H.HOME_PORTALS_6.find(q=>q.routeHint===r)||{id:'portal_'+r},n=N[r]||0,on=r===nx.r,nm=TOWN_TR[r];
     const tr=n?(y?`<span class="hub-trail" aria-hidden="true">${'★'.repeat(Math.min(3,n))}</span>`:`<span class="hub-trail">${n} ${NOUN[r]||''}</span>`):'';
