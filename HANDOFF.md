@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-28.128` (Sprint 39 + Studio S34–S39); 2026-12-28'de yayınlandı, 112 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-28.129` (dal `flow-3d`: 3D paket + Studio S40–S43; onay ve Bobo kararı bekleniyor) |
-| **`main` üzerinde** | `.128` (164 test) |
+| **Canlıda** | `2026-12-28.129` (3D paket + Studio S40–S43); 2026-12-28'de yayınlandı, 195 dosya md5 eşleşti (3D resim/video dahil) |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
+| **`main` üzerinde** | `.129` (165 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
