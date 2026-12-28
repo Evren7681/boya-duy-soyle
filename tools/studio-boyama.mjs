@@ -25,6 +25,13 @@ const TEMA={space:'sky',eco_recycling:'plants',traffic_vehicles:'land',healthy_b
   /* Sprint 37 · S24–S33 */lighthouse_harbor:'sea',sailor_cove:'sea',fairy_castle:'toys',coloring_feast_500:'party',flower_shop:'plants',honeybee_meadow:'plants',bakery_shop:'kitchen',ice_cream_cart:'kitchen',
   mini_aquarium:'sea',yellow_submarine:'sea',train_station:'land',cloud_express:'air',treehouse_workshop:'makers',starlight_festival_1500:'party',balloon_festival:'air',cloud_island:'air',
   mini_observatory:'sky',starry_camp_hill:'sky',pottery_studio:'makers',mosaic_garden:'makers'};const SIRA=['easy','medium','hard'];
+/* Sprint 37: Studio adlarındaki zorluk etiketi ("(medium)", "detailed", "(orta)", "detaylı") ve üretim kilometre taşı numaraları
+   ("1,400 …", "30th sprint …", "pure svg", "90. oda") çocuğa görünmesin. Kimlik dosya adından gelir, değişmez (çocuğun boyaması korunur);
+   aynı sayfanın kolay/orta hâli böylece tek ad altında toplanır (difs). */
+const adTemiz=(s,dil)=>{let t=' '+s+' ';
+  t=t.replace(/\s\((easy|medium|hard|kolay|orta|zor)\)/gi,' ').replace(/\s(detailed|simple|detaylı|basit)\s/gi,' ');
+  if(/\d/.test(s))/* yalnız numaralı kilometre taşı adlarında */t=t.replace(/\s\d[\d.,]*(th|st|nd|rd)?\.?\s/gi,' ').replace(/\s(pure svg|saf svg|sprint|coloring|boyama|room|oda|emblem|marka arması)\s/gi,' ');
+  t=t.replace(/\s+/g,' ').trim();return t||s};
 const kat=fs.readdirSync(path.join(ROOT,'content')).filter(f=>/^coloring-S\d+\.json$/.test(f)).sort((a,b)=>parseInt(a.slice(10))-parseInt(b.slice(10)));
 const L=[],SVG={},sorun=[];
 for(const f of kat){const K=JSON.parse(fs.readFileSync(path.join(ROOT,'content',f),'utf8'));for(const p of K.pages||[]){const file=path.join(ROOT,p.path);if(!fs.existsSync(file)){sorun.push('dosya yok: '+p.path);continue}
@@ -35,9 +42,9 @@ for(const f of kat){const K=JSON.parse(fs.readFileSync(path.join(ROOT,'content',
     const keep=at.replace(/\s(id|fill|stroke|stroke-width|stroke-linecap|stroke-linejoin)="[^"]*"/g,'').trim();
     if(/^r\d{2,3}$/.test(id))el.push(`<${tag} class="r" data-k="${id}" ${keep}/>`);else el.push(`<${tag} fill="none" pointer-events="none" ${keep}/>`)}
   const n=el.filter(x=>x.includes('class="r"')).length;if(!n){sorun.push('bölge yok: '+p.path);continue}
-  const en=String(p.word_en).toLowerCase().replace(/_/g,' '),th=ALT[en]||TEMA[p.theme];if(!th){sorun.push('tema eşlemesi yok: '+en+' ('+p.path+')');continue}
+  const en=adTemiz(String(p.word_en).toLowerCase().replace(/_/g,' '),'en'),th=ALT[en]||TEMA[p.theme]||ALT[String(p.word_en).toLowerCase().replace(/_/g,' ')];if(!th){sorun.push('tema eşlemesi yok: '+en+' ('+p.path+')');continue}
   const id='st'+K.sprint.replace('S','')+'_'+path.basename(p.path,'.svg').replace(/^col_/,'');
-  L.push({id,th,en,tr:String(p.word_tr).toLocaleLowerCase('tr'),main:'r01',tier:'free',studio:K.sprint,dif:p.difficulty,n,g:K.sprint+':'+en});
+  L.push({id,th,en,tr:adTemiz(String(p.word_tr).toLocaleLowerCase('tr'),'tr'),main:'r01',tier:'free',studio:K.sprint,dif:p.difficulty,n,g:K.sprint+':'+en});
   SVG[id]=`<g transform="scale(${sc})" stroke="#2B2A4C" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${el.join('')}</g>`}}
 // Sihirli fırçalar: Studio fırça dokuları (style/brush_textures) — renkleri kendinde, uygulama desen olarak döşer
 const TEXAD={glitter:['Glitter','Sim'],rainbow:['Rainbow','Gökkuşağı'],dots:['Dots','Puantiye'],stars:['Stars','Yıldızlar'],waves:['Waves','Dalgalar'],hearts:['Hearts','Kalpler']},TEX=[];

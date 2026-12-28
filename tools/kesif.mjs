@@ -10,10 +10,10 @@ const W={};for(const f of fs.readdirSync(path.join(ROOT,'content')).filter(f=>/^
 function svg(rel){const f=path.join(ROOT,'assets/studio',rel);if(!fs.existsSync(f)){sorun.push('dosya yok: '+rel);return ''}let t=fs.readFileSync(f,'utf8');
   if(/<script|\son[a-z]+\s*=|<foreignObject|<image|<use\b|href=|url\(|<text|<style/i.test(t)){sorun.push('güvensiz içerik: '+rel);return ''}
   return t.replace(/<!--[\s\S]*?-->/g,'').replace(/<\?xml[^>]*>/,'').replace(/\s+/g,' ').replace(/> </g,'><').replace(/\sid="[^"]*"/g,'').trim().replace(/<svg[^>]*?(viewBox="[^"]+")[^>]*>/,'<svg $1>')}
-const K=JSON.parse(fs.readFileSync(path.join(ROOT,'content','kesif.json'),'utf8'));const meta=[],SV={sahne:{},kart:{}};
+const K=JSON.parse(fs.readFileSync(path.join(ROOT,'content','kesif.json'),'utf8'));const YOL={};const meta=[],SV={sahne:{},kart:{}};
 for(const c of K.kategoriler){const m={id:c.id,ad:c.ad,en:c.en,pencere:c.pencere,ikon:svg(c.ikon),gruplar:[]};SV.sahne[c.id]=svg(c.sahne);
   for(const g of c.gruplar){const G={ad:g.ad,alt:g.alt,harf:!!g.harf,kartlar:[]};
-    for(const k of g.kartlar){const id=path.basename(k,'.svg');const w=(g.sozluk&&g.sozluk[id])||W[k];if(!w||!w[0]||!w[1]){sorun.push('kelime yok: '+k);continue}
+    for(const k of g.kartlar){/* Sprint 37: farklı paketlerde aynı dosya adı (S13 ve S24 stk_sea_turtle) — sonraki pakete önek (eski kimlikler değişmez) */let id=path.basename(k,'.svg');if(YOL[id]&&YOL[id]!==k)id=k.split('/')[0]+'_'+id;YOL[id]=k;const w=(g.sozluk&&g.sozluk[id])||W[k];if(!w||!w[0]||!w[1]){sorun.push('kelime yok: '+k);continue}
       let en=String(w[0]).replace(/_/g,' ').trim(),tr=String(w[1]).trim();if(/^num_/.test(id.replace(/^stk_/,''))){const n=+id.slice(-2);en=['one','two','three','four','five','six','seven','eight','nine','ten'][n-1]||en}
       G.kartlar.push({id,en,tr});SV.kart[id]=svg(k)}
     m.gruplar.push(G)}

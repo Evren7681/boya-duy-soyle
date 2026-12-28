@@ -10,7 +10,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
     const p=await open({b,U,errs,age:4,vp,noHide:true});await E(p,()=>__t.show('kesif'));await p.waitForSelector('#kesif .ks-door',{timeout:8000});
     // Sprint 14 · K2: önce 18 oda kapısı (≥96 px, taşmasız), kapı odayı açar
     const d=await E(p,()=>{const L=[...document.querySelectorAll('#kesif .ks-door')].map(b=>{const r=b.getBoundingClientRect();return Math.min(r.width,r.height)});return {n:L.length,min:Math.min(...L),over:document.documentElement.scrollWidth>innerWidth+1,room:!document.getElementById('ksRoom').hidden}});
-    if(d.n!==18)fail(vp.width+': kapı sayısı '+d.n);if(d.min<96)fail(vp.width+': kapı küçük '+d.min);if(d.over)fail(vp.width+': kapı ızgarası yatay taşma');if(d.room)fail(vp.width+': oda kapı seçilmeden açık');
+    if(d.n!==24)fail(vp.width+': kapı sayısı '+d.n);/* Sprint 37: S24–S33 ile 6 yeni oda (18 → 24) */if(d.min<96)fail(vp.width+': kapı küçük '+d.min);if(d.over)fail(vp.width+': kapı ızgarası yatay taşma');if(d.room)fail(vp.width+': oda kapı seçilmeden açık');
     await p.click('#kesif .ks-door');await p.waitForSelector('#kesif [data-ksk] svg',{timeout:8000});
     const m=await E(p,()=>{const L=[...document.querySelectorAll('#kesif .ks-item')].map(b=>{const r=b.getBoundingClientRect();return {w:r.width,h:r.height}});
       return {doorsHidden:document.getElementById('ksDoorsW').hidden,item:Math.min(...L.map(x=>Math.min(x.w,x.h))),over:document.documentElement.scrollWidth>innerWidth+1,back:document.getElementById('ksDoors').getBoundingClientRect()}});

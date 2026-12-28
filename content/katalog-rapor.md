@@ -43,7 +43,7 @@
 
 ## Kelime listesi (taslak)
 
-- Aday kelime: 698 (katalogdaki tek ya da iki kelimelik İngilizce sözcükler).
+- Aday kelime: 718 (katalogdaki tek ya da iki kelimelik İngilizce sözcükler).
 - Seçilen: 3–4 yaş 90 · 5 yaş +85 (birikimli 175) · 6–7 yaş +105 (birikimli 280).
   Hedef: 80–100 · 150–200 · 250–300.
 - Seçim kuralı: okul öncesi ünite kelimeleri, renkler ve 1–10 sayıları önce; sonra kaç etkinlikte geçtiği; Türkçesi bilinmeyen kelime ve tek bir sayfaya özgü iki kelimelik ad ("long neck") seçilmez.

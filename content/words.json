@@ -1799,6 +1799,20 @@
    ]
   },
   {
+   "en": "sea turtle",
+   "tr": "deniz kaplumbağası",
+   "band": "5",
+   "freq": 6,
+   "activities": [
+    "spic_st13_submarine_sea_turtle_easy",
+    "spic_st13_submarine_sea_turtle_medium",
+    "spic_st24_sea_turtle_wave_easy",
+    "spic_st24_sea_turtle_wave_medium",
+    "spic_st28_mini_aquarium_sea_turtle_easy",
+    "spic_st28_mini_aquarium_sea_turtle_medium"
+   ]
+  },
+  {
    "en": "pot",
    "tr": "kazan",
    "band": "5",
@@ -2026,6 +2040,18 @@
    ]
   },
   {
+   "en": "star trophy",
+   "tr": "yıldız kupası",
+   "band": "5",
+   "freq": 4,
+   "activities": [
+    "spic_st25_jubilee_star_trophy_easy",
+    "spic_st25_jubilee_star_trophy_medium",
+    "spic_st32_starry_camp_hill_grand_50th_emblem_trophy_easy",
+    "spic_st32_starry_camp_hill_grand_50th_emblem_trophy_medium"
+   ]
+  },
+  {
    "en": "birthday cake",
    "tr": "doğum günü pastası",
    "band": "5",
@@ -2047,6 +2073,18 @@
     "spic_st10_fairy_treasure_chest_medium",
     "spic_st13_submarine_treasure_chest_easy",
     "spic_st13_submarine_treasure_chest_medium"
+   ]
+  },
+  {
+   "en": "yellow submarine",
+   "tr": "sarı denizaltı",
+   "band": "5",
+   "freq": 4,
+   "activities": [
+    "spic_st13_submarine_yellow_submarine_easy",
+    "spic_st13_submarine_yellow_submarine_medium",
+    "spic_st28_yellow_submarine_yellow_submarine_easy",
+    "spic_st28_yellow_submarine_yellow_submarine_medium"
    ]
   },
   {
@@ -2193,9 +2231,18 @@
    ]
   },
   {
+   "en": "brown",
+   "tr": "kahverengi",
+   "band": "6-7",
+   "freq": 1,
+   "activities": [
+    "unit_u5"
+   ]
+  },
+  {
    "en": "accordion",
    "tr": "akordeon",
-   "band": "5",
+   "band": "6-7",
    "freq": 3,
    "activities": [
     "spic_st12_orchestra_accordion_easy",
@@ -2206,7 +2253,7 @@
   {
    "en": "astronaut",
    "tr": "astronot",
-   "band": "5",
+   "band": "6-7",
    "freq": 3,
    "activities": [
     "pic_astronaut",
@@ -2217,43 +2264,12 @@
   {
    "en": "palm tree",
    "tr": "palmiye",
-   "band": "5",
+   "band": "6-7",
    "freq": 3,
    "activities": [
     "pic_palm",
     "spic_st10_beach_palm_tree_easy",
     "spic_st10_beach_palm_tree_medium"
-   ]
-  },
-  {
-   "en": "brown",
-   "tr": "kahverengi",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "unit_u5"
-   ]
-  },
-  {
-   "en": "sea turtle",
-   "tr": "deniz kaplumbağası",
-   "band": "6-7",
-   "freq": 3,
-   "activities": [
-    "spic_st13_submarine_sea_turtle_easy",
-    "spic_st13_submarine_sea_turtle_medium",
-    "spic_st28_mini_aquarium_sea_turtle_easy"
-   ]
-  },
-  {
-   "en": "yellow submarine",
-   "tr": "sarı denizaltı",
-   "band": "6-7",
-   "freq": 3,
-   "activities": [
-    "spic_st13_submarine_yellow_submarine_easy",
-    "spic_st13_submarine_yellow_submarine_medium",
-    "spic_st28_yellow_submarine_yellow_submarine_easy"
    ]
   },
   {
@@ -2577,6 +2593,16 @@
    ]
   },
   {
+   "en": "harbor bell",
+   "tr": "liman zili",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st24_harbor_bell_easy",
+    "spic_st24_harbor_bell_medium"
+   ]
+  },
+  {
    "en": "kitten care",
    "tr": "yavru kedi bakımı",
    "band": "6-7",
@@ -2697,6 +2723,16 @@
    ]
   },
   {
+   "en": "grand trophy",
+   "tr": "büyük kupası",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st30_starlight_festival_1500_grand_1500_trophy_easy",
+    "spic_st30_starlight_festival_1500_grand_1500_trophy_medium"
+   ]
+  },
+  {
    "en": "paint roller",
    "tr": "boya rulosu",
    "band": "6-7",
@@ -2724,6 +2760,16 @@
    "activities": [
     "spic_st12_rainbow_lab_rainbow_arch_easy",
     "spic_st12_rainbow_lab_rainbow_arch_medium"
+   ]
+  },
+  {
+   "en": "smiling crab",
+   "tr": "gülümseyen yengeç",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st24_smiling_crab_easy",
+    "spic_st24_smiling_crab_medium"
    ]
   },
   {
@@ -2767,6 +2813,16 @@
    ]
   },
   {
+   "en": "captain wheel",
+   "tr": "kaptan dümeni",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st24_captain_wheel_easy",
+    "spic_st24_captain_wheel_medium"
+   ]
+  },
+  {
    "en": "color palette",
    "tr": "renk paleti",
    "band": "6-7",
@@ -2797,6 +2853,16 @@
    ]
   },
   {
+   "en": "festival cake",
+   "tr": "şölen pastası",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st30_starlight_festival_1500_festival_bunting_cake_easy",
+    "spic_st30_starlight_festival_1500_festival_bunting_cake_medium"
+   ]
+  },
+  {
    "en": "happy bandage",
    "tr": "kalpli yara bandı",
    "band": "6-7",
@@ -2817,6 +2883,16 @@
    ]
   },
   {
+   "en": "happy dolphin",
+   "tr": "neşeli yunus",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st28_mini_aquarium_happy_dolphin_easy",
+    "spic_st28_mini_aquarium_happy_dolphin_medium"
+   ]
+  },
+  {
    "en": "pancake tower",
    "tr": "pankek kulesi",
    "band": "6-7",
@@ -2824,6 +2900,16 @@
    "activities": [
     "spic_st14_bakery_world_pancake_tower_easy",
     "spic_st14_bakery_world_pancake_tower_medium"
+   ]
+  },
+  {
+   "en": "pond duckling",
+   "tr": "gölet ördeği",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st23_pond_duckling_easy",
+    "spic_st23_pond_duckling_medium"
    ]
   },
   {
@@ -2917,6 +3003,56 @@
    ]
   },
   {
+   "en": "acorn squirrel",
+   "tr": "palamutlu sincap",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st23_pinecone_squirrel_easy",
+    "spic_st23_pinecone_squirrel_medium"
+   ]
+  },
+  {
+   "en": "balloon trophy",
+   "tr": "balon kupası",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st31_cloud_island_grand_90_balloon_trophy_easy",
+    "spic_st31_cloud_island_grand_90_balloon_trophy_medium"
+   ]
+  },
+  {
+   "en": "clownfish reef",
+   "tr": "palyaço balığı resifi",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st28_mini_aquarium_clownfish_reef_easy",
+    "spic_st28_mini_aquarium_clownfish_reef_medium"
+   ]
+  },
+  {
+   "en": "golden palette",
+   "tr": "altın paleti",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st30_starlight_festival_1500_golden_brush_palette_easy",
+    "spic_st30_starlight_festival_1500_golden_brush_palette_medium"
+   ]
+  },
+  {
+   "en": "harbor pelican",
+   "tr": "liman pelikanı",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st24_harbor_pelican_easy",
+    "spic_st24_harbor_pelican_medium"
+   ]
+  },
+  {
    "en": "magic carousel",
    "tr": "sihirli atlıkarınca",
    "band": "6-7",
@@ -2924,6 +3060,16 @@
    "activities": [
     "spic_st20_carousel_horse_easy",
     "spic_st20_carousel_horse_medium"
+   ]
+  },
+  {
+   "en": "message bottle",
+   "tr": "şişede masal mektubu",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st24_bottle_letter_easy",
+    "spic_st24_bottle_letter_medium"
    ]
   },
   {
@@ -3017,6 +3163,16 @@
    ]
   },
   {
+   "en": "captain compass",
+   "tr": "kaptan pusulası",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st24_star_compass_easy",
+    "spic_st24_star_compass_medium"
+   ]
+  },
+  {
    "en": "engineer blocks",
    "tr": "mühendis blok kulesi",
    "band": "6-7",
@@ -3024,6 +3180,16 @@
    "activities": [
     "spic_st16_block_castle_easy",
     "spic_st16_block_castle_medium"
+   ]
+  },
+  {
+   "en": "pastel sailboat",
+   "tr": "pastel yelkenli",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st24_pastel_sailboat_easy",
+    "spic_st24_pastel_sailboat_medium"
    ]
   },
   {
@@ -3037,6 +3203,36 @@
    ]
   },
   {
+   "en": "smiling cupcake",
+   "tr": "gülümseyen kapkek",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st27_smiling_cupcake_easy",
+    "spic_st27_smiling_cupcake_medium"
+   ]
+  },
+  {
+   "en": "smiling octopus",
+   "tr": "gülümseyen ahtapot",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st28_mini_aquarium_smiling_octopus_easy",
+    "spic_st28_mini_aquarium_smiling_octopus_medium"
+   ]
+  },
+  {
+   "en": "sunny treehouse",
+   "tr": "güneşli ağaç evi",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st30_treehouse_workshop_cozy_treehouse_easy",
+    "spic_st30_treehouse_workshop_cozy_treehouse_medium"
+   ]
+  },
+  {
    "en": "croissant basket",
    "tr": "kruvasan sepeti",
    "band": "6-7",
@@ -3047,216 +3243,43 @@
    ]
   },
   {
-   "en": "bright toothbrush",
-   "tr": "diş fırçası ve gülüş",
+   "en": "friendly dolphin",
+   "tr": "neşeli yunus",
    "band": "6-7",
    "freq": 2,
    "activities": [
-    "spic_st17_toothbrush_smile_easy",
-    "spic_st17_toothbrush_smile_medium"
+    "spic_st24_friendly_dolphin_easy",
+    "spic_st24_friendly_dolphin_medium"
    ]
   },
   {
-   "en": "healthy breakfast",
-   "tr": "sağlıklı kahvaltı tabağı",
+   "en": "happy locomotive",
+   "tr": "neşeli lokomotif",
    "band": "6-7",
    "freq": 2,
    "activities": [
-    "spic_st17_healthy_breakfast_easy",
-    "spic_st17_healthy_breakfast_medium"
+    "spic_st29_train_station_happy_locomotive_easy",
+    "spic_st29_train_station_happy_locomotive_medium"
    ]
   },
   {
-   "en": "safety flashlight",
-   "tr": "ışıklı fener",
+   "en": "smiling hedgehog",
+   "tr": "gülümseyen kirpi",
    "band": "6-7",
    "freq": 2,
    "activities": [
-    "spic_st18_safety_flashlight_easy",
-    "spic_st18_safety_flashlight_medium"
+    "spic_st23_smiling_hedgehog_easy",
+    "spic_st23_smiling_hedgehog_medium"
    ]
   },
   {
-   "en": "firefighter helmet",
-   "tr": "itfaiyeci kaskı",
+   "en": "wooden birdhouse",
+   "tr": "ahşap kuş evi",
    "band": "6-7",
    "freq": 2,
    "activities": [
-    "spic_st18_fire_helmet_easy",
-    "spic_st18_fire_helmet_medium"
-   ]
-  },
-  {
-   "en": "friendly ambulance",
-   "tr": "neşeli ambulans",
-   "band": "6-7",
-   "freq": 2,
-   "activities": [
-    "spic_st17_friendly_ambulance_easy",
-    "spic_st17_friendly_ambulance_medium"
-   ]
-  },
-  {
-   "en": "archaeologist brush",
-   "tr": "fosil kazı fırçası",
-   "band": "6-7",
-   "freq": 2,
-   "activities": [
-    "spic_st19_fossil_brush_easy",
-    "spic_st19_fossil_brush_medium"
-   ]
-  },
-  {
-   "en": "chef",
-   "tr": "aşçı",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_chef"
-   ]
-  },
-  {
-   "en": "soup",
-   "tr": "çorba",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_soup"
-   ]
-  },
-  {
-   "en": "ayran",
-   "tr": "ayran",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_ayran"
-   ]
-  },
-  {
-   "en": "baker",
-   "tr": "fırıncı",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_baker"
-   ]
-  },
-  {
-   "en": "canoe",
-   "tr": "kano",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_canoe"
-   ]
-  },
-  {
-   "en": "medal",
-   "tr": "madalya",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_medal"
-   ]
-  },
-  {
-   "en": "nurse",
-   "tr": "hemşire",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_nurse"
-   ]
-  },
-  {
-   "en": "pilot",
-   "tr": "pilot",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_pilot"
-   ]
-  },
-  {
-   "en": "plate",
-   "tr": "tabak",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_plate"
-   ]
-  },
-  {
-   "en": "truck",
-   "tr": "kamyon",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_truck"
-   ]
-  },
-  {
-   "en": "cactus",
-   "tr": "kaktüs",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_cactus"
-   ]
-  },
-  {
-   "en": "doctor",
-   "tr": "doktor",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_doctor"
-   ]
-  },
-  {
-   "en": "farmer",
-   "tr": "çiftçi",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_farmer"
-   ]
-  },
-  {
-   "en": "tomato",
-   "tr": "domates",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_tomato"
-   ]
-  },
-  {
-   "en": "trophy",
-   "tr": "kupa",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_trophy"
-   ]
-  },
-  {
-   "en": "bathtub",
-   "tr": "küvet",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_bathtub"
-   ]
-  },
-  {
-   "en": "t-shirt",
-   "tr": "tişört",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_tshirt"
+    "spic_st23_wooden_birdhouse_easy",
+    "spic_st23_wooden_birdhouse_medium"
    ]
   }
  ],

@@ -865,6 +865,255 @@
      }
     }
    ]
+  },
+  {
+   "id": "liman",
+   "ad": "Liman & Okyanus",
+   "en": "Harbor & Ocean",
+   "ikon": "S24/ui/icons/lighthouse_beacon.svg",
+   "sahne": "S24/scenes/scene_sunny_lighthouse_harbor.svg",
+   "pencere": "Deniz Feneri Limanı",
+   "gruplar": [
+    {
+     "ad": "Liman Dostları",
+     "alt": "Limandaki dostlara dokun, adlarını Türkçe ve İngilizce dinle.",
+     "kartlar": [
+      "S24/stickers/stk_sea_crab.svg",
+      "S24/stickers/stk_sea_dolphin.svg",
+      "S24/stickers/stk_sea_pelican.svg",
+      "S24/stickers/stk_sea_seagull.svg",
+      "S24/stickers/stk_sea_starfish.svg",
+      "S24/stickers/stk_sea_turtle.svg"
+     ]
+    },
+    {
+     "ad": "Kaptanın Rafı",
+     "alt": "Kaptanın eşyalarına dokun, adlarını dinle.",
+     "kartlar": [
+      "S24/stickers/stk_harbor_anchor.svg",
+      "S24/stickers/stk_harbor_bottle.svg",
+      "S24/stickers/stk_harbor_lantern.svg",
+      "S24/stickers/stk_harbor_lighthouse.svg",
+      "S24/stickers/stk_harbor_sailboat.svg",
+      "S24/stickers/stk_harbor_wheel.svg"
+     ]
+    },
+    {
+     "ad": "Okyanus Dostları",
+     "alt": "Okyanusta kimler yaşıyor? Dokun ve dinle.",
+     "kartlar": [
+      "S28/stickers/stk_ocean_baby_whale.svg",
+      "S28/stickers/stk_ocean_clownfish.svg",
+      "S28/stickers/stk_ocean_golden_seahorse.svg",
+      "S28/stickers/stk_ocean_happy_dolphin.svg",
+      "S28/stickers/stk_ocean_sea_turtle.svg",
+      "S28/stickers/stk_ocean_smiling_octopus.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sato",
+   "ad": "Masal Şatosu",
+   "en": "Fairy Castle",
+   "ikon": "S25/ui/icons/castle_tower.svg",
+   "sahne": "S25/scenes/scene_sunny_fairy_castle.svg",
+   "pencere": "Güneşli Masal Şatosu",
+   "gruplar": [
+    {
+     "ad": "Şato Dostları",
+     "alt": "Şatonun minik dostlarına dokun, adlarını dinle.",
+     "kartlar": [
+      "S25/stickers/stk_castle_cat.svg",
+      "S25/stickers/stk_castle_dragon.svg",
+      "S25/stickers/stk_castle_fairy.svg",
+      "S25/stickers/stk_castle_hedgehog.svg",
+      "S25/stickers/stk_castle_owl.svg",
+      "S25/stickers/stk_castle_unicorn.svg"
+     ]
+    },
+    {
+     "ad": "Şölen Sandığı",
+     "alt": "Şölen eşyalarına dokun, adlarını dinle.",
+     "kartlar": [
+      "S25/stickers/stk_feast_banner.svg",
+      "S25/stickers/stk_feast_brush.svg",
+      "S25/stickers/stk_feast_crown.svg",
+      "S25/stickers/stk_feast_lantern.svg",
+      "S25/stickers/stk_feast_trumpet.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "carsi",
+   "ad": "Çiçekçi & Pastane",
+   "en": "Flowers & Bakery",
+   "ikon": "S26/ui/icons/flower_bouquet.svg",
+   "sahne": "S26/scenes/scene_sunny_flower_shop.svg",
+   "pencere": "Çiçekçi Sokağı",
+   "gruplar": [
+    {
+     "ad": "Çayır Dostları",
+     "alt": "Çayırdaki minik dostlara dokun, adlarını dinle.",
+     "kartlar": [
+      "S26/stickers/stk_meadow_bee.svg",
+      "S26/stickers/stk_meadow_bird.svg",
+      "S26/stickers/stk_meadow_bumble.svg",
+      "S26/stickers/stk_meadow_butterfly.svg",
+      "S26/stickers/stk_meadow_ladybug.svg",
+      "S26/stickers/stk_meadow_snail.svg"
+     ]
+    },
+    {
+     "ad": "Çiçek Tezgâhı",
+     "alt": "Çiçeklere dokun, adlarını dinle.",
+     "kartlar": [
+      "S26/stickers/stk_bloom_daisy.svg",
+      "S26/stickers/stk_bloom_honeyjar.svg",
+      "S26/stickers/stk_bloom_lavender.svg",
+      "S26/stickers/stk_bloom_sunflower.svg",
+      "S26/stickers/stk_bloom_tulip.svg",
+      "S26/stickers/stk_bloom_wateringcan.svg"
+     ]
+    },
+    {
+     "ad": "Pastane Vitrini",
+     "alt": "Pastanedeki tatlılara dokun, adlarını dinle.",
+     "kartlar": [
+      "S27/stickers/stk_bakery_choco_donut.svg",
+      "S27/stickers/stk_bakery_cookie_cat.svg",
+      "S27/stickers/stk_bakery_fruit_popsicle.svg",
+      "S27/stickers/stk_bakery_honey_croissant.svg",
+      "S27/stickers/stk_bakery_strawberry_cupcake.svg",
+      "S27/stickers/stk_bakery_vanilla_cone.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ekspres",
+   "ad": "Bulut Ekspresi & Balonlar",
+   "en": "Cloud Express & Balloons",
+   "ikon": "S29/ui/icons/cloud_locomotive_icon.svg",
+   "sahne": "S29/scenes/scene_sunny_train_station.svg",
+   "pencere": "Güneşli Tren İstasyonu",
+   "gruplar": [
+    {
+     "ad": "İstasyon Dostları",
+     "alt": "İstasyondakilere dokun, adlarını dinle.",
+     "kartlar": [
+      "S29/stickers/stk_station_cloud_coach.svg",
+      "S29/stickers/stk_station_conductor_owl.svg",
+      "S29/stickers/stk_station_happy_locomotive.svg",
+      "S29/stickers/stk_station_mail_bird.svg",
+      "S29/stickers/stk_station_station_clock.svg",
+      "S29/stickers/stk_station_traveler_bear.svg"
+     ]
+    },
+    {
+     "ad": "Yolcunun Çantası",
+     "alt": "Yolculuk eşyalarına dokun, adlarını dinle.",
+     "kartlar": [
+      "S29/stickers/stk_express_cloud_chimney.svg",
+      "S29/stickers/stk_express_golden_whistle.svg",
+      "S29/stickers/stk_express_picnic_trunk.svg",
+      "S29/stickers/stk_express_rainbow_wagon.svg",
+      "S29/stickers/stk_express_star_lantern.svg",
+      "S29/stickers/stk_express_ticket_stamp.svg"
+     ]
+    },
+    {
+     "ad": "Gökyüzü Dostları",
+     "alt": "Gökyüzünde kimler uçuyor? Dokun ve dinle.",
+     "kartlar": [
+      "S31/stickers/stk_sky_cloud_lamb.svg",
+      "S31/stickers/stk_sky_glider_squirrel.svg",
+      "S31/stickers/stk_sky_pelican_sail.svg",
+      "S31/stickers/stk_sky_rainbow_parrot.svg",
+      "S31/stickers/stk_sky_star_gull.svg",
+      "S31/stickers/stk_sky_swallow_piril.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agacev",
+   "ad": "Ağaç Ev & Yıldız Kampı",
+   "en": "Treehouse & Star Camp",
+   "ikon": "S30/ui/icons/treehouse_roof_icon.svg",
+   "sahne": "S30/scenes/scene_sunny_treehouse_workshop.svg",
+   "pencere": "Ağaç Ev Atölyesi",
+   "gruplar": [
+    {
+     "ad": "Ağaç Ev Dostları",
+     "alt": "Ağaç evdeki dostlara dokun, adlarını dinle.",
+     "kartlar": [
+      "S30/stickers/stk_treehouse_butterfly_glow.svg",
+      "S30/stickers/stk_treehouse_frog_hop.svg",
+      "S30/stickers/stk_treehouse_hedgehog_berry.svg",
+      "S30/stickers/stk_treehouse_owl_pirpir.svg",
+      "S30/stickers/stk_treehouse_raccoon_painter.svg",
+      "S30/stickers/stk_treehouse_squirrel_acorn.svg"
+     ]
+    },
+    {
+     "ad": "Gece Gözcüleri",
+     "alt": "Gece yıldızlara bakan dostlara dokun, adlarını dinle.",
+     "kartlar": [
+      "S32/stickers/stk_obs_bunny_yildiz.svg",
+      "S32/stickers/stk_obs_deer_fener.svg",
+      "S32/stickers/stk_obs_firefly_lamba.svg",
+      "S32/stickers/stk_obs_fox_kasif.svg",
+      "S32/stickers/stk_obs_hedgehog_pusula.svg",
+      "S32/stickers/stk_obs_owl_pirpir.svg"
+     ]
+    },
+    {
+     "ad": "Kamp Çantası",
+     "alt": "Kamp eşyalarına dokun, adlarını dinle.",
+     "kartlar": [
+      "S32/stickers/stk_camp_brass_telescope.svg",
+      "S32/stickers/stk_camp_cocoa_thermos.svg",
+      "S32/stickers/stk_camp_constellation_map.svg",
+      "S32/stickers/stk_camp_lantern_garland.svg",
+      "S32/stickers/stk_camp_star_tent.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "comlek",
+   "ad": "Çömlek & Mozaik",
+   "en": "Pottery & Mosaic",
+   "ikon": "S33/ui/icons/pottery_wheel_icon.svg",
+   "sahne": "S33/scenes/scene_pottery_wheel_studio.svg",
+   "pencere": "Çömlek Çarkı Atölyesi",
+   "gruplar": [
+    {
+     "ad": "Atölye Dostları",
+     "alt": "Atölyedeki dostlara dokun, adlarını dinle.",
+     "kartlar": [
+      "S33/stickers/stk_pot_glaze_cat.svg",
+      "S33/stickers/stk_pot_kiln_owl.svg",
+      "S33/stickers/stk_pot_mosaic_turtle.svg",
+      "S33/stickers/stk_pot_planter_bunny.svg",
+      "S33/stickers/stk_pot_tile_bird.svg",
+      "S33/stickers/stk_pot_wheel_hedgehog.svg"
+     ]
+    },
+    {
+     "ad": "Ustanın Masası",
+     "alt": "Ustanın araçlarına dokun, adlarını dinle.",
+     "kartlar": [
+      "S33/stickers/stk_mos_flower_planter.svg",
+      "S33/stickers/stk_mos_glaze_jars.svg",
+      "S33/stickers/stk_mos_mini_kiln.svg",
+      "S33/stickers/stk_mos_tile_tray.svg",
+      "S33/stickers/stk_mos_wooden_wheel.svg"
+     ]
+    }
+   ]
   }
  ]
 }

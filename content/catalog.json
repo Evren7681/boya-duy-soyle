@@ -14201,8 +14201,8 @@
   {
    "id": "spic_st20_magic_crown_easy",
    "type": "coloring",
-   "title_tr": "1000 yıldız sihirli tacı",
-   "title_en": "1000 star magic crown",
+   "title_tr": "yıldız sihirli tacı",
+   "title_en": "star magic crown",
    "source": "studio-boyama.js (Studio S20, easy)",
    "theme": "party",
    "regions": 6,
@@ -14220,8 +14220,8 @@
   {
    "id": "spic_st20_magic_crown_medium",
    "type": "coloring",
-   "title_tr": "1000 yıldız sihirli tacı",
-   "title_en": "1000 star magic crown",
+   "title_tr": "yıldız sihirli tacı",
+   "title_en": "star magic crown",
    "source": "studio-boyama.js (Studio S20, medium)",
    "theme": "party",
    "regions": 11,
@@ -14999,8 +14999,8 @@
   {
    "id": "spic_st23_robin_branch_easy",
    "type": "coloring",
-   "title_tr": "dalda kızılgerdan (kolay)",
-   "title_en": "robin on branch (easy)",
+   "title_tr": "dalda kızılgerdan",
+   "title_en": "robin on branch",
    "source": "studio-boyama.js (Studio S23, easy)",
    "theme": "birds",
    "regions": 6,
@@ -15012,14 +15012,14 @@
     "3-4"
    ],
    "words_en": [
-    "robin on branch easy"
+    "robin on branch"
    ]
   },
   {
    "id": "spic_st23_robin_branch_medium",
    "type": "coloring",
-   "title_tr": "dalda kızılgerdan (orta)",
-   "title_en": "robin on branch (medium)",
+   "title_tr": "dalda kızılgerdan",
+   "title_en": "robin on branch",
    "source": "studio-boyama.js (Studio S23, medium)",
    "theme": "birds",
    "regions": 11,
@@ -15031,14 +15031,14 @@
     "5"
    ],
    "words_en": [
-    "robin on branch medium"
+    "robin on branch"
    ]
   },
   {
    "id": "spic_st23_wooden_birdhouse_easy",
    "type": "coloring",
-   "title_tr": "ahşap kuş evi (kolay)",
-   "title_en": "wooden birdhouse (easy)",
+   "title_tr": "ahşap kuş evi",
+   "title_en": "wooden birdhouse",
    "source": "studio-boyama.js (Studio S23, easy)",
    "theme": "birds",
    "regions": 6,
@@ -15050,14 +15050,14 @@
     "3-4"
    ],
    "words_en": [
-    "wooden birdhouse easy"
+    "wooden birdhouse"
    ]
   },
   {
    "id": "spic_st23_wooden_birdhouse_medium",
    "type": "coloring",
-   "title_tr": "ahşap kuş evi (orta)",
-   "title_en": "wooden birdhouse (medium)",
+   "title_tr": "ahşap kuş evi",
+   "title_en": "wooden birdhouse",
    "source": "studio-boyama.js (Studio S23, medium)",
    "theme": "birds",
    "regions": 11,
@@ -15069,14 +15069,14 @@
     "5"
    ],
    "words_en": [
-    "wooden birdhouse medium"
+    "wooden birdhouse"
    ]
   },
   {
    "id": "spic_st23_rainbow_binoculars_easy",
    "type": "coloring",
-   "title_tr": "gökkuşağı dürbün (kolay)",
-   "title_en": "rainbow binoculars (easy)",
+   "title_tr": "gökkuşağı dürbün",
+   "title_en": "rainbow binoculars",
    "source": "studio-boyama.js (Studio S23, easy)",
    "theme": "birds",
    "regions": 6,
@@ -15088,14 +15088,14 @@
     "3-4"
    ],
    "words_en": [
-    "rainbow binoculars easy"
+    "rainbow binoculars"
    ]
   },
   {
    "id": "spic_st23_rainbow_binoculars_medium",
    "type": "coloring",
-   "title_tr": "gökkuşağı dürbün (orta)",
-   "title_en": "rainbow binoculars (medium)",
+   "title_tr": "gökkuşağı dürbün",
+   "title_en": "rainbow binoculars",
    "source": "studio-boyama.js (Studio S23, medium)",
    "theme": "birds",
    "regions": 11,
@@ -15107,14 +15107,14 @@
     "5"
    ],
    "words_en": [
-    "rainbow binoculars medium"
+    "rainbow binoculars"
    ]
   },
   {
    "id": "spic_st23_baby_owl_nest_easy",
    "type": "coloring",
-   "title_tr": "yuvada minik baykuş (kolay)",
-   "title_en": "baby owl in nest (easy)",
+   "title_tr": "yuvada minik baykuş",
+   "title_en": "baby owl in nest",
    "source": "studio-boyama.js (Studio S23, easy)",
    "theme": "birds",
    "regions": 6,
@@ -15126,14 +15126,14 @@
     "3-4"
    ],
    "words_en": [
-    "baby owl in nest easy"
+    "baby owl in nest"
    ]
   },
   {
    "id": "spic_st23_baby_owl_nest_medium",
    "type": "coloring",
-   "title_tr": "yuvada minik baykuş (orta)",
-   "title_en": "baby owl in nest (medium)",
+   "title_tr": "yuvada minik baykuş",
+   "title_en": "baby owl in nest",
    "source": "studio-boyama.js (Studio S23, medium)",
    "theme": "birds",
    "regions": 11,
@@ -15145,14 +15145,14 @@
     "5"
    ],
    "words_en": [
-    "baby owl in nest medium"
+    "baby owl in nest"
    ]
   },
   {
    "id": "spic_st23_pinecone_squirrel_easy",
    "type": "coloring",
-   "title_tr": "palamutlu sincap (kolay)",
-   "title_en": "acorn squirrel (easy)",
+   "title_tr": "palamutlu sincap",
+   "title_en": "acorn squirrel",
    "source": "studio-boyama.js (Studio S23, easy)",
    "theme": "birds",
    "regions": 6,
@@ -15164,14 +15164,14 @@
     "3-4"
    ],
    "words_en": [
-    "acorn squirrel easy"
+    "acorn squirrel"
    ]
   },
   {
    "id": "spic_st23_pinecone_squirrel_medium",
    "type": "coloring",
-   "title_tr": "palamutlu sincap (orta)",
-   "title_en": "acorn squirrel (medium)",
+   "title_tr": "palamutlu sincap",
+   "title_en": "acorn squirrel",
    "source": "studio-boyama.js (Studio S23, medium)",
    "theme": "birds",
    "regions": 11,
@@ -15183,14 +15183,14 @@
     "5"
    ],
    "words_en": [
-    "acorn squirrel medium"
+    "acorn squirrel"
    ]
   },
   {
    "id": "spic_st23_toy_camera_easy",
    "type": "coloring",
-   "title_tr": "oyuncak doğa kamerası (kolay)",
-   "title_en": "nature toy camera (easy)",
+   "title_tr": "oyuncak doğa kamerası",
+   "title_en": "nature toy camera",
    "source": "studio-boyama.js (Studio S23, easy)",
    "theme": "plants",
    "regions": 6,
@@ -15202,14 +15202,14 @@
     "3-4"
    ],
    "words_en": [
-    "nature toy camera easy"
+    "nature toy camera"
    ]
   },
   {
    "id": "spic_st23_toy_camera_medium",
    "type": "coloring",
-   "title_tr": "oyuncak doğa kamerası (orta)",
-   "title_en": "nature toy camera (medium)",
+   "title_tr": "oyuncak doğa kamerası",
+   "title_en": "nature toy camera",
    "source": "studio-boyama.js (Studio S23, medium)",
    "theme": "plants",
    "regions": 11,
@@ -15221,14 +15221,14 @@
     "5"
    ],
    "words_en": [
-    "nature toy camera medium"
+    "nature toy camera"
    ]
   },
   {
    "id": "spic_st23_butterfly_flower_easy",
    "type": "coloring",
-   "title_tr": "kelebek ve çiçek (kolay)",
-   "title_en": "butterfly and flower (easy)",
+   "title_tr": "kelebek ve çiçek",
+   "title_en": "butterfly and flower",
    "source": "studio-boyama.js (Studio S23, easy)",
    "theme": "plants",
    "regions": 6,
@@ -15240,14 +15240,14 @@
     "3-4"
    ],
    "words_en": [
-    "butterfly and flower easy"
+    "butterfly and flower"
    ]
   },
   {
    "id": "spic_st23_butterfly_flower_medium",
    "type": "coloring",
-   "title_tr": "kelebek ve çiçek (orta)",
-   "title_en": "butterfly and flower (medium)",
+   "title_tr": "kelebek ve çiçek",
+   "title_en": "butterfly and flower",
    "source": "studio-boyama.js (Studio S23, medium)",
    "theme": "plants",
    "regions": 11,
@@ -15259,14 +15259,14 @@
     "5"
    ],
    "words_en": [
-    "butterfly and flower medium"
+    "butterfly and flower"
    ]
   },
   {
    "id": "spic_st23_pond_duckling_easy",
    "type": "coloring",
-   "title_tr": "gölet ördeği (kolay)",
-   "title_en": "pond duckling (easy)",
+   "title_tr": "gölet ördeği",
+   "title_en": "pond duckling",
    "source": "studio-boyama.js (Studio S23, easy)",
    "theme": "plants",
    "regions": 6,
@@ -15278,14 +15278,14 @@
     "3-4"
    ],
    "words_en": [
-    "pond duckling easy"
+    "pond duckling"
    ]
   },
   {
    "id": "spic_st23_pond_duckling_medium",
    "type": "coloring",
-   "title_tr": "gölet ördeği (orta)",
-   "title_en": "pond duckling (medium)",
+   "title_tr": "gölet ördeği",
+   "title_en": "pond duckling",
    "source": "studio-boyama.js (Studio S23, medium)",
    "theme": "plants",
    "regions": 11,
@@ -15297,14 +15297,14 @@
     "5"
    ],
    "words_en": [
-    "pond duckling medium"
+    "pond duckling"
    ]
   },
   {
    "id": "spic_st23_smiling_hedgehog_easy",
    "type": "coloring",
-   "title_tr": "gülümseyen kirpi (kolay)",
-   "title_en": "smiling hedgehog (easy)",
+   "title_tr": "gülümseyen kirpi",
+   "title_en": "smiling hedgehog",
    "source": "studio-boyama.js (Studio S23, easy)",
    "theme": "plants",
    "regions": 6,
@@ -15316,14 +15316,14 @@
     "3-4"
    ],
    "words_en": [
-    "smiling hedgehog easy"
+    "smiling hedgehog"
    ]
   },
   {
    "id": "spic_st23_smiling_hedgehog_medium",
    "type": "coloring",
-   "title_tr": "gülümseyen kirpi (orta)",
-   "title_en": "smiling hedgehog (medium)",
+   "title_tr": "gülümseyen kirpi",
+   "title_en": "smiling hedgehog",
    "source": "studio-boyama.js (Studio S23, medium)",
    "theme": "plants",
    "regions": 11,
@@ -15335,14 +15335,14 @@
     "5"
    ],
    "words_en": [
-    "smiling hedgehog medium"
+    "smiling hedgehog"
    ]
   },
   {
    "id": "spic_st23_sunflower_album_easy",
    "type": "coloring",
-   "title_tr": "ayçiçeği fotoğraf albümü (kolay)",
-   "title_en": "sunflower photo album (easy)",
+   "title_tr": "ayçiçeği fotoğraf albümü",
+   "title_en": "sunflower photo album",
    "source": "studio-boyama.js (Studio S23, easy)",
    "theme": "plants",
    "regions": 6,
@@ -15354,14 +15354,14 @@
     "3-4"
    ],
    "words_en": [
-    "sunflower photo album easy"
+    "sunflower photo album"
    ]
   },
   {
    "id": "spic_st23_sunflower_album_medium",
    "type": "coloring",
-   "title_tr": "ayçiçeği fotoğraf albümü (orta)",
-   "title_en": "sunflower photo album (medium)",
+   "title_tr": "ayçiçeği fotoğraf albümü",
+   "title_en": "sunflower photo album",
    "source": "studio-boyama.js (Studio S23, medium)",
    "theme": "plants",
    "regions": 11,
@@ -15373,14 +15373,14 @@
     "5"
    ],
    "words_en": [
-    "sunflower photo album medium"
+    "sunflower photo album"
    ]
   },
   {
    "id": "spic_st24_striped_lighthouse_easy",
    "type": "coloring",
-   "title_tr": "çizgili deniz feneri (kolay)",
-   "title_en": "striped lighthouse (easy)",
+   "title_tr": "çizgili deniz feneri",
+   "title_en": "striped lighthouse",
    "source": "studio-boyama.js (Studio S24, easy)",
    "theme": "sea",
    "regions": 6,
@@ -15392,14 +15392,14 @@
     "3-4"
    ],
    "words_en": [
-    "striped lighthouse easy"
+    "striped lighthouse"
    ]
   },
   {
    "id": "spic_st24_striped_lighthouse_medium",
    "type": "coloring",
-   "title_tr": "çizgili deniz feneri (orta)",
-   "title_en": "striped lighthouse (medium)",
+   "title_tr": "çizgili deniz feneri",
+   "title_en": "striped lighthouse",
    "source": "studio-boyama.js (Studio S24, medium)",
    "theme": "sea",
    "regions": 11,
@@ -15411,14 +15411,14 @@
     "5"
    ],
    "words_en": [
-    "striped lighthouse medium"
+    "striped lighthouse"
    ]
   },
   {
    "id": "spic_st24_pastel_sailboat_easy",
    "type": "coloring",
-   "title_tr": "pastel yelkenli (kolay)",
-   "title_en": "pastel sailboat (easy)",
+   "title_tr": "pastel yelkenli",
+   "title_en": "pastel sailboat",
    "source": "studio-boyama.js (Studio S24, easy)",
    "theme": "sea",
    "regions": 6,
@@ -15430,14 +15430,14 @@
     "3-4"
    ],
    "words_en": [
-    "pastel sailboat easy"
+    "pastel sailboat"
    ]
   },
   {
    "id": "spic_st24_pastel_sailboat_medium",
    "type": "coloring",
-   "title_tr": "pastel yelkenli (orta)",
-   "title_en": "pastel sailboat (medium)",
+   "title_tr": "pastel yelkenli",
+   "title_en": "pastel sailboat",
    "source": "studio-boyama.js (Studio S24, medium)",
    "theme": "sea",
    "regions": 11,
@@ -15449,14 +15449,14 @@
     "5"
    ],
    "words_en": [
-    "pastel sailboat medium"
+    "pastel sailboat"
    ]
   },
   {
    "id": "spic_st24_harbor_pelican_easy",
    "type": "coloring",
-   "title_tr": "liman pelikanı (kolay)",
-   "title_en": "harbor pelican (easy)",
+   "title_tr": "liman pelikanı",
+   "title_en": "harbor pelican",
    "source": "studio-boyama.js (Studio S24, easy)",
    "theme": "sea",
    "regions": 6,
@@ -15468,14 +15468,14 @@
     "3-4"
    ],
    "words_en": [
-    "harbor pelican easy"
+    "harbor pelican"
    ]
   },
   {
    "id": "spic_st24_harbor_pelican_medium",
    "type": "coloring",
-   "title_tr": "liman pelikanı (orta)",
-   "title_en": "harbor pelican (medium)",
+   "title_tr": "liman pelikanı",
+   "title_en": "harbor pelican",
    "source": "studio-boyama.js (Studio S24, medium)",
    "theme": "sea",
    "regions": 11,
@@ -15487,14 +15487,14 @@
     "5"
    ],
    "words_en": [
-    "harbor pelican medium"
+    "harbor pelican"
    ]
   },
   {
    "id": "spic_st24_captain_wheel_easy",
    "type": "coloring",
-   "title_tr": "kaptan dümeni (kolay)",
-   "title_en": "captain wheel (easy)",
+   "title_tr": "kaptan dümeni",
+   "title_en": "captain wheel",
    "source": "studio-boyama.js (Studio S24, easy)",
    "theme": "sea",
    "regions": 6,
@@ -15506,14 +15506,14 @@
     "3-4"
    ],
    "words_en": [
-    "captain wheel easy"
+    "captain wheel"
    ]
   },
   {
    "id": "spic_st24_captain_wheel_medium",
    "type": "coloring",
-   "title_tr": "kaptan dümeni (orta)",
-   "title_en": "captain wheel (medium)",
+   "title_tr": "kaptan dümeni",
+   "title_en": "captain wheel",
    "source": "studio-boyama.js (Studio S24, medium)",
    "theme": "sea",
    "regions": 11,
@@ -15525,14 +15525,14 @@
     "5"
    ],
    "words_en": [
-    "captain wheel medium"
+    "captain wheel"
    ]
   },
   {
    "id": "spic_st24_harbor_bell_easy",
    "type": "coloring",
-   "title_tr": "liman zili (kolay)",
-   "title_en": "harbor bell (easy)",
+   "title_tr": "liman zili",
+   "title_en": "harbor bell",
    "source": "studio-boyama.js (Studio S24, easy)",
    "theme": "sea",
    "regions": 6,
@@ -15544,14 +15544,14 @@
     "3-4"
    ],
    "words_en": [
-    "harbor bell easy"
+    "harbor bell"
    ]
   },
   {
    "id": "spic_st24_harbor_bell_medium",
    "type": "coloring",
-   "title_tr": "liman zili (orta)",
-   "title_en": "harbor bell (medium)",
+   "title_tr": "liman zili",
+   "title_en": "harbor bell",
    "source": "studio-boyama.js (Studio S24, medium)",
    "theme": "sea",
    "regions": 11,
@@ -15563,14 +15563,14 @@
     "5"
    ],
    "words_en": [
-    "harbor bell medium"
+    "harbor bell"
    ]
   },
   {
    "id": "spic_st24_friendly_dolphin_easy",
    "type": "coloring",
-   "title_tr": "neşeli yunus (kolay)",
-   "title_en": "friendly dolphin (easy)",
+   "title_tr": "neşeli yunus",
+   "title_en": "friendly dolphin",
    "source": "studio-boyama.js (Studio S24, easy)",
    "theme": "sea",
    "regions": 6,
@@ -15582,14 +15582,14 @@
     "3-4"
    ],
    "words_en": [
-    "friendly dolphin easy"
+    "friendly dolphin"
    ]
   },
   {
    "id": "spic_st24_friendly_dolphin_medium",
    "type": "coloring",
-   "title_tr": "neşeli yunus (orta)",
-   "title_en": "friendly dolphin (medium)",
+   "title_tr": "neşeli yunus",
+   "title_en": "friendly dolphin",
    "source": "studio-boyama.js (Studio S24, medium)",
    "theme": "sea",
    "regions": 11,
@@ -15601,14 +15601,14 @@
     "5"
    ],
    "words_en": [
-    "friendly dolphin medium"
+    "friendly dolphin"
    ]
   },
   {
    "id": "spic_st24_smiling_crab_easy",
    "type": "coloring",
-   "title_tr": "gülümseyen yengeç (kolay)",
-   "title_en": "smiling crab (easy)",
+   "title_tr": "gülümseyen yengeç",
+   "title_en": "smiling crab",
    "source": "studio-boyama.js (Studio S24, easy)",
    "theme": "sea",
    "regions": 6,
@@ -15620,14 +15620,14 @@
     "3-4"
    ],
    "words_en": [
-    "smiling crab easy"
+    "smiling crab"
    ]
   },
   {
    "id": "spic_st24_smiling_crab_medium",
    "type": "coloring",
-   "title_tr": "gülümseyen yengeç (orta)",
-   "title_en": "smiling crab (medium)",
+   "title_tr": "gülümseyen yengeç",
+   "title_en": "smiling crab",
    "source": "studio-boyama.js (Studio S24, medium)",
    "theme": "sea",
    "regions": 11,
@@ -15639,14 +15639,14 @@
     "5"
    ],
    "words_en": [
-    "smiling crab medium"
+    "smiling crab"
    ]
   },
   {
    "id": "spic_st24_sea_turtle_wave_easy",
    "type": "coloring",
-   "title_tr": "deniz kaplumbağası (kolay)",
-   "title_en": "sea turtle (easy)",
+   "title_tr": "deniz kaplumbağası",
+   "title_en": "sea turtle",
    "source": "studio-boyama.js (Studio S24, easy)",
    "theme": "sea",
    "regions": 6,
@@ -15658,14 +15658,14 @@
     "3-4"
    ],
    "words_en": [
-    "sea turtle easy"
+    "sea turtle"
    ]
   },
   {
    "id": "spic_st24_sea_turtle_wave_medium",
    "type": "coloring",
-   "title_tr": "deniz kaplumbağası (orta)",
-   "title_en": "sea turtle (medium)",
+   "title_tr": "deniz kaplumbağası",
+   "title_en": "sea turtle",
    "source": "studio-boyama.js (Studio S24, medium)",
    "theme": "sea",
    "regions": 11,
@@ -15677,14 +15677,14 @@
     "5"
    ],
    "words_en": [
-    "sea turtle medium"
+    "sea turtle"
    ]
   },
   {
    "id": "spic_st24_bottle_letter_easy",
    "type": "coloring",
-   "title_tr": "şişede masal mektubu (kolay)",
-   "title_en": "message bottle (easy)",
+   "title_tr": "şişede masal mektubu",
+   "title_en": "message bottle",
    "source": "studio-boyama.js (Studio S24, easy)",
    "theme": "sea",
    "regions": 6,
@@ -15696,14 +15696,14 @@
     "3-4"
    ],
    "words_en": [
-    "message bottle easy"
+    "message bottle"
    ]
   },
   {
    "id": "spic_st24_bottle_letter_medium",
    "type": "coloring",
-   "title_tr": "şişede masal mektubu (orta)",
-   "title_en": "message bottle (medium)",
+   "title_tr": "şişede masal mektubu",
+   "title_en": "message bottle",
    "source": "studio-boyama.js (Studio S24, medium)",
    "theme": "sea",
    "regions": 11,
@@ -15715,14 +15715,14 @@
     "5"
    ],
    "words_en": [
-    "message bottle medium"
+    "message bottle"
    ]
   },
   {
    "id": "spic_st24_star_compass_easy",
    "type": "coloring",
-   "title_tr": "kaptan pusulası (kolay)",
-   "title_en": "captain compass (easy)",
+   "title_tr": "kaptan pusulası",
+   "title_en": "captain compass",
    "source": "studio-boyama.js (Studio S24, easy)",
    "theme": "sea",
    "regions": 6,
@@ -15734,14 +15734,14 @@
     "3-4"
    ],
    "words_en": [
-    "captain compass easy"
+    "captain compass"
    ]
   },
   {
    "id": "spic_st24_star_compass_medium",
    "type": "coloring",
-   "title_tr": "kaptan pusulası (orta)",
-   "title_en": "captain compass (medium)",
+   "title_tr": "kaptan pusulası",
+   "title_en": "captain compass",
    "source": "studio-boyama.js (Studio S24, medium)",
    "theme": "sea",
    "regions": 11,
@@ -15753,7 +15753,7 @@
     "5"
    ],
    "words_en": [
-    "captain compass medium"
+    "captain compass"
    ]
   },
   {
@@ -16025,8 +16025,8 @@
   {
    "id": "spic_st25_jubilee_star_trophy_easy",
    "type": "coloring",
-   "title_tr": "500. yıldız kupası",
-   "title_en": "500th star trophy",
+   "title_tr": "yıldız kupası",
+   "title_en": "star trophy",
    "source": "studio-boyama.js (Studio S25, easy)",
    "theme": "party",
    "regions": 6,
@@ -16038,14 +16038,14 @@
     "3-4"
    ],
    "words_en": [
-    "th star trophy"
+    "star trophy"
    ]
   },
   {
    "id": "spic_st25_jubilee_star_trophy_medium",
    "type": "coloring",
-   "title_tr": "500. yıldız kupası",
-   "title_en": "500th star trophy",
+   "title_tr": "yıldız kupası",
+   "title_en": "star trophy",
    "source": "studio-boyama.js (Studio S25, medium)",
    "theme": "party",
    "regions": 11,
@@ -16057,7 +16057,7 @@
     "5"
    ],
    "words_en": [
-    "th star trophy"
+    "star trophy"
    ]
   },
   {
@@ -16139,8 +16139,8 @@
   {
    "id": "spic_st26_sunny_flower_cart_easy",
    "type": "coloring",
-   "title_tr": "güneşli çiçek arabası (kolay)",
-   "title_en": "sunny flower cart (easy)",
+   "title_tr": "güneşli çiçek arabası",
+   "title_en": "sunny flower cart",
    "source": "studio-boyama.js (Studio S26, easy)",
    "theme": "plants",
    "regions": 6,
@@ -16152,14 +16152,14 @@
     "3-4"
    ],
    "words_en": [
-    "sunny flower cart easy"
+    "sunny flower cart"
    ]
   },
   {
    "id": "spic_st26_sunny_flower_cart_medium",
    "type": "coloring",
-   "title_tr": "güneşli çiçek arabası (orta)",
-   "title_en": "sunny flower cart (medium)",
+   "title_tr": "güneşli çiçek arabası",
+   "title_en": "sunny flower cart",
    "source": "studio-boyama.js (Studio S26, medium)",
    "theme": "plants",
    "regions": 11,
@@ -16171,14 +16171,14 @@
     "5"
    ],
    "words_en": [
-    "sunny flower cart medium"
+    "sunny flower cart"
    ]
   },
   {
    "id": "spic_st26_rainbow_bouquet_vase_easy",
    "type": "coloring",
-   "title_tr": "gökkuşağı buket vazosu (kolay)",
-   "title_en": "rainbow bouquet vase (easy)",
+   "title_tr": "gökkuşağı buket vazosu",
+   "title_en": "rainbow bouquet vase",
    "source": "studio-boyama.js (Studio S26, easy)",
    "theme": "plants",
    "regions": 6,
@@ -16190,14 +16190,14 @@
     "3-4"
    ],
    "words_en": [
-    "rainbow bouquet vase easy"
+    "rainbow bouquet vase"
    ]
   },
   {
    "id": "spic_st26_rainbow_bouquet_vase_medium",
    "type": "coloring",
-   "title_tr": "gökkuşağı buket vazosu (orta)",
-   "title_en": "rainbow bouquet vase (medium)",
+   "title_tr": "gökkuşağı buket vazosu",
+   "title_en": "rainbow bouquet vase",
    "source": "studio-boyama.js (Studio S26, medium)",
    "theme": "plants",
    "regions": 11,
@@ -16209,14 +16209,14 @@
     "5"
    ],
    "words_en": [
-    "rainbow bouquet vase medium"
+    "rainbow bouquet vase"
    ]
   },
   {
    "id": "spic_st26_happy_watering_can_easy",
    "type": "coloring",
-   "title_tr": "mutlu sulama kabı (kolay)",
-   "title_en": "happy watering can (easy)",
+   "title_tr": "mutlu sulama kabı",
+   "title_en": "happy watering can",
    "source": "studio-boyama.js (Studio S26, easy)",
    "theme": "plants",
    "regions": 6,
@@ -16228,14 +16228,14 @@
     "3-4"
    ],
    "words_en": [
-    "happy watering can easy"
+    "happy watering can"
    ]
   },
   {
    "id": "spic_st26_happy_watering_can_medium",
    "type": "coloring",
-   "title_tr": "mutlu sulama kabı (orta)",
-   "title_en": "happy watering can (medium)",
+   "title_tr": "mutlu sulama kabı",
+   "title_en": "happy watering can",
    "source": "studio-boyama.js (Studio S26, medium)",
    "theme": "plants",
    "regions": 11,
@@ -16247,14 +16247,14 @@
     "5"
    ],
    "words_en": [
-    "happy watering can medium"
+    "happy watering can"
    ]
   },
   {
    "id": "spic_st26_smiling_sunflower_pot_easy",
    "type": "coloring",
-   "title_tr": "gülümseyen ayçiçeği saksısı (kolay)",
-   "title_en": "smiling sunflower pot (easy)",
+   "title_tr": "gülümseyen ayçiçeği saksısı",
+   "title_en": "smiling sunflower pot",
    "source": "studio-boyama.js (Studio S26, easy)",
    "theme": "plants",
    "regions": 6,
@@ -16266,14 +16266,14 @@
     "3-4"
    ],
    "words_en": [
-    "smiling sunflower pot easy"
+    "smiling sunflower pot"
    ]
   },
   {
    "id": "spic_st26_smiling_sunflower_pot_medium",
    "type": "coloring",
-   "title_tr": "gülümseyen ayçiçeği saksısı (orta)",
-   "title_en": "smiling sunflower pot (medium)",
+   "title_tr": "gülümseyen ayçiçeği saksısı",
+   "title_en": "smiling sunflower pot",
    "source": "studio-boyama.js (Studio S26, medium)",
    "theme": "plants",
    "regions": 11,
@@ -16285,14 +16285,14 @@
     "5"
    ],
    "words_en": [
-    "smiling sunflower pot medium"
+    "smiling sunflower pot"
    ]
   },
   {
    "id": "spic_st26_tulip_window_box_easy",
    "type": "coloring",
-   "title_tr": "lale pencere saksısı (kolay)",
-   "title_en": "tulip window box (easy)",
+   "title_tr": "lale pencere saksısı",
+   "title_en": "tulip window box",
    "source": "studio-boyama.js (Studio S26, easy)",
    "theme": "plants",
    "regions": 6,
@@ -16304,14 +16304,14 @@
     "3-4"
    ],
    "words_en": [
-    "tulip window box easy"
+    "tulip window box"
    ]
   },
   {
    "id": "spic_st26_tulip_window_box_medium",
    "type": "coloring",
-   "title_tr": "lale pencere saksısı (orta)",
-   "title_en": "tulip window box (medium)",
+   "title_tr": "lale pencere saksısı",
+   "title_en": "tulip window box",
    "source": "studio-boyama.js (Studio S26, medium)",
    "theme": "plants",
    "regions": 11,
@@ -16323,14 +16323,14 @@
     "5"
    ],
    "words_en": [
-    "tulip window box medium"
+    "tulip window box"
    ]
   },
   {
    "id": "spic_st26_cozy_honeybee_hive_easy",
    "type": "coloring",
-   "title_tr": "sıcacık arı kovanı (kolay)",
-   "title_en": "cozy honeybee hive (easy)",
+   "title_tr": "sıcacık arı kovanı",
+   "title_en": "cozy honeybee hive",
    "source": "studio-boyama.js (Studio S26, easy)",
    "theme": "plants",
    "regions": 6,
@@ -16342,14 +16342,14 @@
     "3-4"
    ],
    "words_en": [
-    "cozy honeybee hive easy"
+    "cozy honeybee hive"
    ]
   },
   {
    "id": "spic_st26_cozy_honeybee_hive_medium",
    "type": "coloring",
-   "title_tr": "sıcacık arı kovanı (orta)",
-   "title_en": "cozy honeybee hive (medium)",
+   "title_tr": "sıcacık arı kovanı",
+   "title_en": "cozy honeybee hive",
    "source": "studio-boyama.js (Studio S26, medium)",
    "theme": "plants",
    "regions": 11,
@@ -16361,14 +16361,14 @@
     "5"
    ],
    "words_en": [
-    "cozy honeybee hive medium"
+    "cozy honeybee hive"
    ]
   },
   {
    "id": "spic_st26_smiling_honey_bee_easy",
    "type": "coloring",
-   "title_tr": "gülümseyen bal arısı (kolay)",
-   "title_en": "smiling honey bee (easy)",
+   "title_tr": "gülümseyen bal arısı",
+   "title_en": "smiling honey bee",
    "source": "studio-boyama.js (Studio S26, easy)",
    "theme": "plants",
    "regions": 6,
@@ -16380,14 +16380,14 @@
     "3-4"
    ],
    "words_en": [
-    "smiling honey bee easy"
+    "smiling honey bee"
    ]
   },
   {
    "id": "spic_st26_smiling_honey_bee_medium",
    "type": "coloring",
-   "title_tr": "gülümseyen bal arısı (orta)",
-   "title_en": "smiling honey bee (medium)",
+   "title_tr": "gülümseyen bal arısı",
+   "title_en": "smiling honey bee",
    "source": "studio-boyama.js (Studio S26, medium)",
    "theme": "plants",
    "regions": 11,
@@ -16399,14 +16399,14 @@
     "5"
    ],
    "words_en": [
-    "smiling honey bee medium"
+    "smiling honey bee"
    ]
   },
   {
    "id": "spic_st26_golden_honey_jar_easy",
    "type": "coloring",
-   "title_tr": "altın bal kavanozu (kolay)",
-   "title_en": "golden honey jar (easy)",
+   "title_tr": "altın bal kavanozu",
+   "title_en": "golden honey jar",
    "source": "studio-boyama.js (Studio S26, easy)",
    "theme": "plants",
    "regions": 6,
@@ -16418,14 +16418,14 @@
     "3-4"
    ],
    "words_en": [
-    "golden honey jar easy"
+    "golden honey jar"
    ]
   },
   {
    "id": "spic_st26_golden_honey_jar_medium",
    "type": "coloring",
-   "title_tr": "altın bal kavanozu (orta)",
-   "title_en": "golden honey jar (medium)",
+   "title_tr": "altın bal kavanozu",
+   "title_en": "golden honey jar",
    "source": "studio-boyama.js (Studio S26, medium)",
    "theme": "plants",
    "regions": 11,
@@ -16437,14 +16437,14 @@
     "5"
    ],
    "words_en": [
-    "golden honey jar medium"
+    "golden honey jar"
    ]
   },
   {
    "id": "spic_st26_clover_butterfly_patch_easy",
    "type": "coloring",
-   "title_tr": "yonca ve kelebek çayırı (kolay)",
-   "title_en": "clover & butterfly patch (easy)",
+   "title_tr": "yonca ve kelebek çayırı",
+   "title_en": "clover & butterfly patch",
    "source": "studio-boyama.js (Studio S26, easy)",
    "theme": "plants",
    "regions": 6,
@@ -16456,14 +16456,14 @@
     "3-4"
    ],
    "words_en": [
-    "clover butterfly patch easy"
+    "clover butterfly patch"
    ]
   },
   {
    "id": "spic_st26_clover_butterfly_patch_medium",
    "type": "coloring",
-   "title_tr": "yonca ve kelebek çayırı (orta)",
-   "title_en": "clover & butterfly patch (medium)",
+   "title_tr": "yonca ve kelebek çayırı",
+   "title_en": "clover & butterfly patch",
    "source": "studio-boyama.js (Studio S26, medium)",
    "theme": "plants",
    "regions": 11,
@@ -16475,14 +16475,14 @@
     "5"
    ],
    "words_en": [
-    "clover butterfly patch medium"
+    "clover butterfly patch"
    ]
   },
   {
    "id": "spic_st26_meadow_picnic_basket_easy",
    "type": "coloring",
-   "title_tr": "çayır piknik sepeti (kolay)",
-   "title_en": "meadow picnic basket (easy)",
+   "title_tr": "çayır piknik sepeti",
+   "title_en": "meadow picnic basket",
    "source": "studio-boyama.js (Studio S26, easy)",
    "theme": "plants",
    "regions": 6,
@@ -16494,14 +16494,14 @@
     "3-4"
    ],
    "words_en": [
-    "meadow picnic basket easy"
+    "meadow picnic basket"
    ]
   },
   {
    "id": "spic_st26_meadow_picnic_basket_medium",
    "type": "coloring",
-   "title_tr": "çayır piknik sepeti (orta)",
-   "title_en": "meadow picnic basket (medium)",
+   "title_tr": "çayır piknik sepeti",
+   "title_en": "meadow picnic basket",
    "source": "studio-boyama.js (Studio S26, medium)",
    "theme": "plants",
    "regions": 11,
@@ -16513,14 +16513,14 @@
     "5"
    ],
    "words_en": [
-    "meadow picnic basket medium"
+    "meadow picnic basket"
    ]
   },
   {
    "id": "spic_st27_smiling_cupcake_easy",
    "type": "coloring",
-   "title_tr": "gülümseyen kapkek (kolay)",
-   "title_en": "smiling cupcake (easy)",
+   "title_tr": "gülümseyen kapkek",
+   "title_en": "smiling cupcake",
    "source": "studio-boyama.js (Studio S27, easy)",
    "theme": "kitchen",
    "regions": 6,
@@ -16532,14 +16532,14 @@
     "3-4"
    ],
    "words_en": [
-    "smiling cupcake easy"
+    "smiling cupcake"
    ]
   },
   {
    "id": "spic_st27_smiling_cupcake_medium",
    "type": "coloring",
-   "title_tr": "gülümseyen kapkek (orta)",
-   "title_en": "smiling cupcake (medium)",
+   "title_tr": "gülümseyen kapkek",
+   "title_en": "smiling cupcake",
    "source": "studio-boyama.js (Studio S27, medium)",
    "theme": "kitchen",
    "regions": 11,
@@ -16551,14 +16551,14 @@
     "5"
    ],
    "words_en": [
-    "smiling cupcake medium"
+    "smiling cupcake"
    ]
   },
   {
    "id": "spic_st27_celebration_layer_cake_easy",
    "type": "coloring",
-   "title_tr": "kutlama pastası (kolay)",
-   "title_en": "celebration layer cake (easy)",
+   "title_tr": "kutlama pastası",
+   "title_en": "celebration layer cake",
    "source": "studio-boyama.js (Studio S27, easy)",
    "theme": "kitchen",
    "regions": 6,
@@ -16570,14 +16570,14 @@
     "3-4"
    ],
    "words_en": [
-    "celebration layer cake easy"
+    "celebration layer cake"
    ]
   },
   {
    "id": "spic_st27_celebration_layer_cake_medium",
    "type": "coloring",
-   "title_tr": "kutlama pastası (orta)",
-   "title_en": "celebration layer cake (medium)",
+   "title_tr": "kutlama pastası",
+   "title_en": "celebration layer cake",
    "source": "studio-boyama.js (Studio S27, medium)",
    "theme": "kitchen",
    "regions": 11,
@@ -16589,14 +16589,14 @@
     "5"
    ],
    "words_en": [
-    "celebration layer cake medium"
+    "celebration layer cake"
    ]
   },
   {
    "id": "spic_st27_happy_croissant_basket_easy",
    "type": "coloring",
-   "title_tr": "mutlu kruvasan sepeti (kolay)",
-   "title_en": "happy croissant basket (easy)",
+   "title_tr": "mutlu kruvasan sepeti",
+   "title_en": "happy croissant basket",
    "source": "studio-boyama.js (Studio S27, easy)",
    "theme": "kitchen",
    "regions": 6,
@@ -16608,14 +16608,14 @@
     "3-4"
    ],
    "words_en": [
-    "happy croissant basket easy"
+    "happy croissant basket"
    ]
   },
   {
    "id": "spic_st27_happy_croissant_basket_medium",
    "type": "coloring",
-   "title_tr": "mutlu kruvasan sepeti (orta)",
-   "title_en": "happy croissant basket (medium)",
+   "title_tr": "mutlu kruvasan sepeti",
+   "title_en": "happy croissant basket",
    "source": "studio-boyama.js (Studio S27, medium)",
    "theme": "kitchen",
    "regions": 11,
@@ -16627,14 +16627,14 @@
     "5"
    ],
    "words_en": [
-    "happy croissant basket medium"
+    "happy croissant basket"
    ]
   },
   {
    "id": "spic_st27_rainbow_sprinkle_donut_easy",
    "type": "coloring",
-   "title_tr": "gökkuşağı donut (kolay)",
-   "title_en": "rainbow sprinkle donut (easy)",
+   "title_tr": "gökkuşağı donut",
+   "title_en": "rainbow sprinkle donut",
    "source": "studio-boyama.js (Studio S27, easy)",
    "theme": "kitchen",
    "regions": 6,
@@ -16646,14 +16646,14 @@
     "3-4"
    ],
    "words_en": [
-    "rainbow sprinkle donut easy"
+    "rainbow sprinkle donut"
    ]
   },
   {
    "id": "spic_st27_rainbow_sprinkle_donut_medium",
    "type": "coloring",
-   "title_tr": "gökkuşağı donut (orta)",
-   "title_en": "rainbow sprinkle donut (medium)",
+   "title_tr": "gökkuşağı donut",
+   "title_en": "rainbow sprinkle donut",
    "source": "studio-boyama.js (Studio S27, medium)",
    "theme": "kitchen",
    "regions": 11,
@@ -16665,14 +16665,14 @@
     "5"
    ],
    "words_en": [
-    "rainbow sprinkle donut medium"
+    "rainbow sprinkle donut"
    ]
   },
   {
    "id": "spic_st27_cozy_bakery_window_easy",
    "type": "coloring",
-   "title_tr": "sıcacık pastane vitrini (kolay)",
-   "title_en": "cozy bakery window (easy)",
+   "title_tr": "sıcacık pastane vitrini",
+   "title_en": "cozy bakery window",
    "source": "studio-boyama.js (Studio S27, easy)",
    "theme": "kitchen",
    "regions": 6,
@@ -16684,14 +16684,14 @@
     "3-4"
    ],
    "words_en": [
-    "cozy bakery window easy"
+    "cozy bakery window"
    ]
   },
   {
    "id": "spic_st27_cozy_bakery_window_medium",
    "type": "coloring",
-   "title_tr": "sıcacık pastane vitrini (orta)",
-   "title_en": "cozy bakery window (medium)",
+   "title_tr": "sıcacık pastane vitrini",
+   "title_en": "cozy bakery window",
    "source": "studio-boyama.js (Studio S27, medium)",
    "theme": "kitchen",
    "regions": 11,
@@ -16703,14 +16703,14 @@
     "5"
    ],
    "words_en": [
-    "cozy bakery window medium"
+    "cozy bakery window"
    ]
   },
   {
    "id": "spic_st27_sunny_ice_cream_cart_easy",
    "type": "coloring",
-   "title_tr": "güneşli dondurma arabası (kolay)",
-   "title_en": "sunny ice cream cart (easy)",
+   "title_tr": "güneşli dondurma arabası",
+   "title_en": "sunny ice cream cart",
    "source": "studio-boyama.js (Studio S27, easy)",
    "theme": "kitchen",
    "regions": 6,
@@ -16722,14 +16722,14 @@
     "3-4"
    ],
    "words_en": [
-    "sunny ice cream cart easy"
+    "sunny ice cream cart"
    ]
   },
   {
    "id": "spic_st27_sunny_ice_cream_cart_medium",
    "type": "coloring",
-   "title_tr": "güneşli dondurma arabası (orta)",
-   "title_en": "sunny ice cream cart (medium)",
+   "title_tr": "güneşli dondurma arabası",
+   "title_en": "sunny ice cream cart",
    "source": "studio-boyama.js (Studio S27, medium)",
    "theme": "kitchen",
    "regions": 11,
@@ -16741,14 +16741,14 @@
     "5"
    ],
    "words_en": [
-    "sunny ice cream cart medium"
+    "sunny ice cream cart"
    ]
   },
   {
    "id": "spic_st27_triple_scoop_cone_easy",
    "type": "coloring",
-   "title_tr": "üç toplu dondurma külahı (kolay)",
-   "title_en": "triple scoop cone (easy)",
+   "title_tr": "üç toplu dondurma külahı",
+   "title_en": "triple scoop cone",
    "source": "studio-boyama.js (Studio S27, easy)",
    "theme": "kitchen",
    "regions": 6,
@@ -16760,14 +16760,14 @@
     "3-4"
    ],
    "words_en": [
-    "triple scoop cone easy"
+    "triple scoop cone"
    ]
   },
   {
    "id": "spic_st27_triple_scoop_cone_medium",
    "type": "coloring",
-   "title_tr": "üç toplu dondurma külahı (orta)",
-   "title_en": "triple scoop cone (medium)",
+   "title_tr": "üç toplu dondurma külahı",
+   "title_en": "triple scoop cone",
    "source": "studio-boyama.js (Studio S27, medium)",
    "theme": "kitchen",
    "regions": 11,
@@ -16779,14 +16779,14 @@
     "5"
    ],
    "words_en": [
-    "triple scoop cone medium"
+    "triple scoop cone"
    ]
   },
   {
    "id": "spic_st27_fruit_popsicle_trio_easy",
    "type": "coloring",
-   "title_tr": "meyveli çubuk dondurma (kolay)",
-   "title_en": "fruit popsicle trio (easy)",
+   "title_tr": "meyveli çubuk dondurma",
+   "title_en": "fruit popsicle trio",
    "source": "studio-boyama.js (Studio S27, easy)",
    "theme": "kitchen",
    "regions": 6,
@@ -16798,14 +16798,14 @@
     "3-4"
    ],
    "words_en": [
-    "fruit popsicle trio easy"
+    "fruit popsicle trio"
    ]
   },
   {
    "id": "spic_st27_fruit_popsicle_trio_medium",
    "type": "coloring",
-   "title_tr": "meyveli çubuk dondurma (orta)",
-   "title_en": "fruit popsicle trio (medium)",
+   "title_tr": "meyveli çubuk dondurma",
+   "title_en": "fruit popsicle trio",
    "source": "studio-boyama.js (Studio S27, medium)",
    "theme": "kitchen",
    "regions": 11,
@@ -16817,14 +16817,14 @@
     "5"
    ],
    "words_en": [
-    "fruit popsicle trio medium"
+    "fruit popsicle trio"
    ]
   },
   {
    "id": "spic_st27_sundae_cherry_bowl_easy",
    "type": "coloring",
-   "title_tr": "kirazlı dondurma kâsesi (kolay)",
-   "title_en": "sundae cherry bowl (easy)",
+   "title_tr": "kirazlı dondurma kâsesi",
+   "title_en": "sundae cherry bowl",
    "source": "studio-boyama.js (Studio S27, easy)",
    "theme": "kitchen",
    "regions": 6,
@@ -16836,14 +16836,14 @@
     "3-4"
    ],
    "words_en": [
-    "sundae cherry bowl easy"
+    "sundae cherry bowl"
    ]
   },
   {
    "id": "spic_st27_sundae_cherry_bowl_medium",
    "type": "coloring",
-   "title_tr": "kirazlı dondurma kâsesi (orta)",
-   "title_en": "sundae cherry bowl (medium)",
+   "title_tr": "kirazlı dondurma kâsesi",
+   "title_en": "sundae cherry bowl",
    "source": "studio-boyama.js (Studio S27, medium)",
    "theme": "kitchen",
    "regions": 11,
@@ -16855,14 +16855,14 @@
     "5"
    ],
    "words_en": [
-    "sundae cherry bowl medium"
+    "sundae cherry bowl"
    ]
   },
   {
    "id": "spic_st27_striped_umbrella_stand_easy",
    "type": "coloring",
-   "title_tr": "çizgili şemsiyeli tezgâh (kolay)",
-   "title_en": "striped umbrella stand (easy)",
+   "title_tr": "çizgili şemsiyeli tezgâh",
+   "title_en": "striped umbrella stand",
    "source": "studio-boyama.js (Studio S27, easy)",
    "theme": "kitchen",
    "regions": 6,
@@ -16874,14 +16874,14 @@
     "3-4"
    ],
    "words_en": [
-    "striped umbrella stand easy"
+    "striped umbrella stand"
    ]
   },
   {
    "id": "spic_st27_striped_umbrella_stand_medium",
    "type": "coloring",
-   "title_tr": "çizgili şemsiyeli tezgâh (orta)",
-   "title_en": "striped umbrella stand (medium)",
+   "title_tr": "çizgili şemsiyeli tezgâh",
+   "title_en": "striped umbrella stand",
    "source": "studio-boyama.js (Studio S27, medium)",
    "theme": "kitchen",
    "regions": 11,
@@ -16893,7 +16893,7 @@
     "5"
    ],
    "words_en": [
-    "striped umbrella stand medium"
+    "striped umbrella stand"
    ]
   },
   {
@@ -16918,8 +16918,8 @@
   {
    "id": "spic_st28_mini_aquarium_smiling_octopus_medium",
    "type": "coloring",
-   "title_tr": "detaylı gülümseyen ahtapot",
-   "title_en": "smiling octopus detailed",
+   "title_tr": "gülümseyen ahtapot",
+   "title_en": "smiling octopus",
    "source": "studio-boyama.js (Studio S28, medium)",
    "theme": "sea",
    "regions": 11,
@@ -16931,7 +16931,7 @@
     "5"
    ],
    "words_en": [
-    "smiling octopus detailed"
+    "smiling octopus"
    ]
   },
   {
@@ -16956,8 +16956,8 @@
   {
    "id": "spic_st28_mini_aquarium_happy_dolphin_medium",
    "type": "coloring",
-   "title_tr": "detaylı neşeli yunus",
-   "title_en": "happy dolphin detailed",
+   "title_tr": "neşeli yunus",
+   "title_en": "happy dolphin",
    "source": "studio-boyama.js (Studio S28, medium)",
    "theme": "sea",
    "regions": 11,
@@ -16969,7 +16969,7 @@
     "5"
    ],
    "words_en": [
-    "happy dolphin detailed"
+    "happy dolphin"
    ]
   },
   {
@@ -16994,8 +16994,8 @@
   {
    "id": "spic_st28_mini_aquarium_sea_turtle_medium",
    "type": "coloring",
-   "title_tr": "detaylı deniz kaplumbağası",
-   "title_en": "sea turtle detailed",
+   "title_tr": "deniz kaplumbağası",
+   "title_en": "sea turtle",
    "source": "studio-boyama.js (Studio S28, medium)",
    "theme": "sea",
    "regions": 11,
@@ -17007,7 +17007,7 @@
     "5"
    ],
    "words_en": [
-    "sea turtle detailed"
+    "sea turtle"
    ]
   },
   {
@@ -17032,8 +17032,8 @@
   {
    "id": "spic_st28_mini_aquarium_clownfish_reef_medium",
    "type": "coloring",
-   "title_tr": "detaylı palyaço balığı resifi",
-   "title_en": "clownfish reef detailed",
+   "title_tr": "palyaço balığı resifi",
+   "title_en": "clownfish reef",
    "source": "studio-boyama.js (Studio S28, medium)",
    "theme": "sea",
    "regions": 11,
@@ -17045,7 +17045,7 @@
     "5"
    ],
    "words_en": [
-    "clownfish reef detailed"
+    "clownfish reef"
    ]
   },
   {
@@ -17070,8 +17070,8 @@
   {
    "id": "spic_st28_mini_aquarium_pearl_aquarium_dome_medium",
    "type": "coloring",
-   "title_tr": "detaylı inci akvaryum kubbesi",
-   "title_en": "pearl aquarium dome detailed",
+   "title_tr": "inci akvaryum kubbesi",
+   "title_en": "pearl aquarium dome",
    "source": "studio-boyama.js (Studio S28, medium)",
    "theme": "sea",
    "regions": 11,
@@ -17083,7 +17083,7 @@
     "5"
    ],
    "words_en": [
-    "pearl aquarium dome detailed"
+    "pearl aquarium dome"
    ]
   },
   {
@@ -17108,10 +17108,10 @@
   {
    "id": "spic_st28_yellow_submarine_yellow_submarine_medium",
    "type": "coloring",
-   "title_tr": "detaylı sarı denizaltı",
-   "title_en": "yellow submarine detailed",
+   "title_tr": "sarı denizaltı",
+   "title_en": "yellow submarine",
    "source": "studio-boyama.js (Studio S28, medium)",
-   "theme": "sea",
+   "theme": "water",
    "regions": 11,
    "meb_skill": [
     "sanat",
@@ -17121,7 +17121,7 @@
     "5"
    ],
    "words_en": [
-    "yellow submarine detailed"
+    "yellow submarine"
    ]
   },
   {
@@ -17146,8 +17146,8 @@
   {
    "id": "spic_st28_yellow_submarine_diving_helmet_medium",
    "type": "coloring",
-   "title_tr": "detaylı kâşif dalgıç başlığı",
-   "title_en": "explorer diving helmet detailed",
+   "title_tr": "kâşif dalgıç başlığı",
+   "title_en": "explorer diving helmet",
    "source": "studio-boyama.js (Studio S28, medium)",
    "theme": "sea",
    "regions": 11,
@@ -17159,7 +17159,7 @@
     "5"
    ],
    "words_en": [
-    "explorer diving helmet detailed"
+    "explorer diving helmet"
    ]
   },
   {
@@ -17184,8 +17184,8 @@
   {
    "id": "spic_st28_yellow_submarine_treasure_chest_medium",
    "type": "coloring",
-   "title_tr": "detaylı yıldızlı hazine sandığı",
-   "title_en": "starry treasure chest detailed",
+   "title_tr": "yıldızlı hazine sandığı",
+   "title_en": "starry treasure chest",
    "source": "studio-boyama.js (Studio S28, medium)",
    "theme": "sea",
    "regions": 11,
@@ -17197,7 +17197,7 @@
     "5"
    ],
    "words_en": [
-    "starry treasure chest detailed"
+    "starry treasure chest"
    ]
   },
   {
@@ -17222,8 +17222,8 @@
   {
    "id": "spic_st28_yellow_submarine_friendly_jellyfish_medium",
    "type": "coloring",
-   "title_tr": "detaylı neşeli denizanası",
-   "title_en": "friendly jellyfish detailed",
+   "title_tr": "neşeli denizanası",
+   "title_en": "friendly jellyfish",
    "source": "studio-boyama.js (Studio S28, medium)",
    "theme": "sea",
    "regions": 11,
@@ -17235,14 +17235,14 @@
     "5"
    ],
    "words_en": [
-    "friendly jellyfish detailed"
+    "friendly jellyfish"
    ]
   },
   {
    "id": "spic_st28_yellow_submarine_ocean_1400_medal_easy",
    "type": "coloring",
-   "title_tr": "1.400 okyanus şölen madalyası",
-   "title_en": "1,400 ocean star medal",
+   "title_tr": "okyanus şölen madalyası",
+   "title_en": "ocean star medal",
    "source": "studio-boyama.js (Studio S28, easy)",
    "theme": "sea",
    "regions": 6,
@@ -17260,8 +17260,8 @@
   {
    "id": "spic_st28_yellow_submarine_ocean_1400_medal_medium",
    "type": "coloring",
-   "title_tr": "detaylı 1.400 okyanus şölen madalyası",
-   "title_en": "1,400 ocean star medal detailed",
+   "title_tr": "okyanus şölen madalyası",
+   "title_en": "ocean star medal",
    "source": "studio-boyama.js (Studio S28, medium)",
    "theme": "sea",
    "regions": 11,
@@ -17273,7 +17273,7 @@
     "5"
    ],
    "words_en": [
-    "ocean star medal detailed"
+    "ocean star medal"
    ]
   },
   {
@@ -17298,8 +17298,8 @@
   {
    "id": "spic_st29_train_station_happy_locomotive_medium",
    "type": "coloring",
-   "title_tr": "detaylı neşeli lokomotif",
-   "title_en": "happy locomotive detailed",
+   "title_tr": "neşeli lokomotif",
+   "title_en": "happy locomotive",
    "source": "studio-boyama.js (Studio S29, medium)",
    "theme": "land",
    "regions": 11,
@@ -17311,7 +17311,7 @@
     "5"
    ],
    "words_en": [
-    "happy locomotive detailed"
+    "happy locomotive"
    ]
   },
   {
@@ -17336,8 +17336,8 @@
   {
    "id": "spic_st29_train_station_sunny_station_house_medium",
    "type": "coloring",
-   "title_tr": "detaylı güneşli istasyon binası",
-   "title_en": "sunny station house detailed",
+   "title_tr": "güneşli istasyon binası",
+   "title_en": "sunny station house",
    "source": "studio-boyama.js (Studio S29, medium)",
    "theme": "land",
    "regions": 11,
@@ -17349,7 +17349,7 @@
     "5"
    ],
    "words_en": [
-    "sunny station house detailed"
+    "sunny station house"
    ]
   },
   {
@@ -17374,8 +17374,8 @@
   {
    "id": "spic_st29_train_station_station_clock_tower_medium",
    "type": "coloring",
-   "title_tr": "detaylı istasyon saat kulesi",
-   "title_en": "station clock tower detailed",
+   "title_tr": "istasyon saat kulesi",
+   "title_en": "station clock tower",
    "source": "studio-boyama.js (Studio S29, medium)",
    "theme": "land",
    "regions": 11,
@@ -17387,7 +17387,7 @@
     "5"
    ],
    "words_en": [
-    "station clock tower detailed"
+    "station clock tower"
    ]
   },
   {
@@ -17412,8 +17412,8 @@
   {
    "id": "spic_st29_train_station_golden_ticket_booth_medium",
    "type": "coloring",
-   "title_tr": "detaylı yıldızlı bilet gişesi",
-   "title_en": "golden ticket booth detailed",
+   "title_tr": "yıldızlı bilet gişesi",
+   "title_en": "golden ticket booth",
    "source": "studio-boyama.js (Studio S29, medium)",
    "theme": "land",
    "regions": 11,
@@ -17425,7 +17425,7 @@
     "5"
    ],
    "words_en": [
-    "golden ticket booth detailed"
+    "golden ticket booth"
    ]
   },
   {
@@ -17450,8 +17450,8 @@
   {
    "id": "spic_st29_train_station_station_bell_lantern_medium",
    "type": "coloring",
-   "title_tr": "detaylı istasyon çanı ve feneri",
-   "title_en": "station bell & lantern detailed",
+   "title_tr": "istasyon çanı ve feneri",
+   "title_en": "station bell & lantern",
    "source": "studio-boyama.js (Studio S29, medium)",
    "theme": "land",
    "regions": 11,
@@ -17463,7 +17463,7 @@
     "5"
    ],
    "words_en": [
-    "station bell lantern detailed"
+    "station bell lantern"
    ]
   },
   {
@@ -17488,8 +17488,8 @@
   {
    "id": "spic_st29_cloud_express_cloud_express_wagon_medium",
    "type": "coloring",
-   "title_tr": "detaylı bulut ekspresi vagonu",
-   "title_en": "cloud express wagon detailed",
+   "title_tr": "bulut ekspresi vagonu",
+   "title_en": "cloud express wagon",
    "source": "studio-boyama.js (Studio S29, medium)",
    "theme": "air",
    "regions": 11,
@@ -17501,7 +17501,7 @@
     "5"
    ],
    "words_en": [
-    "cloud express wagon detailed"
+    "cloud express wagon"
    ]
   },
   {
@@ -17526,8 +17526,8 @@
   {
    "id": "spic_st29_cloud_express_rainbow_viaduct_bridge_medium",
    "type": "coloring",
-   "title_tr": "detaylı gökkuşağı tren köprüsü",
-   "title_en": "rainbow viaduct bridge detailed",
+   "title_tr": "gökkuşağı tren köprüsü",
+   "title_en": "rainbow viaduct bridge",
    "source": "studio-boyama.js (Studio S29, medium)",
    "theme": "air",
    "regions": 11,
@@ -17539,7 +17539,7 @@
     "5"
    ],
    "words_en": [
-    "rainbow viaduct bridge detailed"
+    "rainbow viaduct bridge"
    ]
   },
   {
@@ -17564,8 +17564,8 @@
   {
    "id": "spic_st29_cloud_express_conductor_hat_whistle_medium",
    "type": "coloring",
-   "title_tr": "detaylı makinist şapkası ve düdük",
-   "title_en": "engineer hat & whistle detailed",
+   "title_tr": "makinist şapkası ve düdük",
+   "title_en": "engineer hat & whistle",
    "source": "studio-boyama.js (Studio S29, medium)",
    "theme": "air",
    "regions": 11,
@@ -17577,7 +17577,7 @@
     "5"
    ],
    "words_en": [
-    "engineer hat whistle detailed"
+    "engineer hat whistle"
    ]
   },
   {
@@ -17602,8 +17602,8 @@
   {
    "id": "spic_st29_cloud_express_travel_picnic_suitcase_medium",
    "type": "coloring",
-   "title_tr": "detaylı masal yolculuk bavulu",
-   "title_en": "story travel suitcase detailed",
+   "title_tr": "masal yolculuk bavulu",
+   "title_en": "story travel suitcase",
    "source": "studio-boyama.js (Studio S29, medium)",
    "theme": "air",
    "regions": 11,
@@ -17615,14 +17615,14 @@
     "5"
    ],
    "words_en": [
-    "story travel suitcase detailed"
+    "story travel suitcase"
    ]
   },
   {
    "id": "spic_st29_cloud_express_express_1450_medal_easy",
    "type": "coloring",
-   "title_tr": "1.450 ekspres şölen madalyası",
-   "title_en": "1,450 express star medal",
+   "title_tr": "ekspres şölen madalyası",
+   "title_en": "express star medal",
    "source": "studio-boyama.js (Studio S29, easy)",
    "theme": "air",
    "regions": 6,
@@ -17640,8 +17640,8 @@
   {
    "id": "spic_st29_cloud_express_express_1450_medal_medium",
    "type": "coloring",
-   "title_tr": "detaylı 1.450 ekspres şölen madalyası",
-   "title_en": "1,450 express star medal detailed",
+   "title_tr": "ekspres şölen madalyası",
+   "title_en": "express star medal",
    "source": "studio-boyama.js (Studio S29, medium)",
    "theme": "air",
    "regions": 11,
@@ -17653,7 +17653,7 @@
     "5"
    ],
    "words_en": [
-    "express star medal detailed"
+    "express star medal"
    ]
   },
   {
@@ -17678,8 +17678,8 @@
   {
    "id": "spic_st30_treehouse_workshop_cozy_treehouse_medium",
    "type": "coloring",
-   "title_tr": "detaylı güneşli ağaç evi",
-   "title_en": "sunny treehouse detailed",
+   "title_tr": "güneşli ağaç evi",
+   "title_en": "sunny treehouse",
    "source": "studio-boyama.js (Studio S30, medium)",
    "theme": "makers",
    "regions": 11,
@@ -17691,7 +17691,7 @@
     "5"
    ],
    "words_en": [
-    "sunny treehouse detailed"
+    "sunny treehouse"
    ]
   },
   {
@@ -17716,8 +17716,8 @@
   {
    "id": "spic_st30_treehouse_workshop_rope_ladder_swing_medium",
    "type": "coloring",
-   "title_tr": "detaylı ip merdiven ve salıncak",
-   "title_en": "rope ladder & leaf swing detailed",
+   "title_tr": "ip merdiven ve salıncak",
+   "title_en": "rope ladder & leaf swing",
    "source": "studio-boyama.js (Studio S30, medium)",
    "theme": "makers",
    "regions": 11,
@@ -17729,7 +17729,7 @@
     "5"
    ],
    "words_en": [
-    "rope ladder leaf swing detailed"
+    "rope ladder leaf swing"
    ]
   },
   {
@@ -17754,8 +17754,8 @@
   {
    "id": "spic_st30_treehouse_workshop_squirrel_acorn_bench_medium",
    "type": "coloring",
-   "title_tr": "detaylı sincap fındık tezgâhı",
-   "title_en": "squirrel acorn workbench detailed",
+   "title_tr": "sincap fındık tezgâhı",
+   "title_en": "squirrel acorn workbench",
    "source": "studio-boyama.js (Studio S30, medium)",
    "theme": "makers",
    "regions": 11,
@@ -17767,7 +17767,7 @@
     "5"
    ],
    "words_en": [
-    "squirrel acorn workbench detailed"
+    "squirrel acorn workbench"
    ]
   },
   {
@@ -17792,8 +17792,8 @@
   {
    "id": "spic_st30_treehouse_workshop_wood_telescope_deck_medium",
    "type": "coloring",
-   "title_tr": "detaylı ahşap teleskop terası",
-   "title_en": "wooden star telescope detailed",
+   "title_tr": "ahşap teleskop terası",
+   "title_en": "wooden star telescope",
    "source": "studio-boyama.js (Studio S30, medium)",
    "theme": "makers",
    "regions": 11,
@@ -17805,7 +17805,7 @@
     "5"
    ],
    "words_en": [
-    "wooden star telescope detailed"
+    "wooden star telescope"
    ]
   },
   {
@@ -17830,8 +17830,8 @@
   {
    "id": "spic_st30_treehouse_workshop_owl_lantern_branch_medium",
    "type": "coloring",
-   "title_tr": "detaylı baykuş feneri dalı",
-   "title_en": "owl lantern branch detailed",
+   "title_tr": "baykuş feneri dalı",
+   "title_en": "owl lantern branch",
    "source": "studio-boyama.js (Studio S30, medium)",
    "theme": "makers",
    "regions": 11,
@@ -17843,14 +17843,14 @@
     "5"
    ],
    "words_en": [
-    "owl lantern branch detailed"
+    "owl lantern branch"
    ]
   },
   {
    "id": "spic_st30_starlight_festival_1500_star_festival_arch_easy",
    "type": "coloring",
-   "title_tr": "1.500 yıldız şölen takı",
-   "title_en": "1,500 star festival arch",
+   "title_tr": "yıldız şölen takı",
+   "title_en": "star festival arch",
    "source": "studio-boyama.js (Studio S30, easy)",
    "theme": "party",
    "regions": 6,
@@ -17868,8 +17868,8 @@
   {
    "id": "spic_st30_starlight_festival_1500_star_festival_arch_medium",
    "type": "coloring",
-   "title_tr": "detaylı 1.500 yıldız şölen takı",
-   "title_en": "1,500 star festival arch detailed",
+   "title_tr": "yıldız şölen takı",
+   "title_en": "star festival arch",
    "source": "studio-boyama.js (Studio S30, medium)",
    "theme": "party",
    "regions": 11,
@@ -17881,14 +17881,14 @@
     "5"
    ],
    "words_en": [
-    "star festival arch detailed"
+    "star festival arch"
    ]
   },
   {
    "id": "spic_st30_starlight_festival_1500_golden_brush_palette_easy",
    "type": "coloring",
-   "title_tr": "600 boyama altın paleti",
-   "title_en": "600 coloring golden palette",
+   "title_tr": "altın paleti",
+   "title_en": "golden palette",
    "source": "studio-boyama.js (Studio S30, easy)",
    "theme": "party",
    "regions": 6,
@@ -17900,14 +17900,14 @@
     "3-4"
    ],
    "words_en": [
-    "coloring golden palette"
+    "golden palette"
    ]
   },
   {
    "id": "spic_st30_starlight_festival_1500_golden_brush_palette_medium",
    "type": "coloring",
-   "title_tr": "detaylı 600 boyama altın paleti",
-   "title_en": "600 coloring golden palette detailed",
+   "title_tr": "altın paleti",
+   "title_en": "golden palette",
    "source": "studio-boyama.js (Studio S30, medium)",
    "theme": "party",
    "regions": 11,
@@ -17919,7 +17919,7 @@
     "5"
    ],
    "words_en": [
-    "coloring golden palette detailed"
+    "golden palette"
    ]
   },
   {
@@ -17944,8 +17944,8 @@
   {
    "id": "spic_st30_starlight_festival_1500_starlight_hot_lantern_medium",
    "type": "coloring",
-   "title_tr": "detaylı yıldız şölen feneri",
-   "title_en": "starlight sky lantern detailed",
+   "title_tr": "yıldız şölen feneri",
+   "title_en": "starlight sky lantern",
    "source": "studio-boyama.js (Studio S30, medium)",
    "theme": "party",
    "regions": 11,
@@ -17957,14 +17957,14 @@
     "5"
    ],
    "words_en": [
-    "starlight sky lantern detailed"
+    "starlight sky lantern"
    ]
   },
   {
    "id": "spic_st30_starlight_festival_1500_festival_bunting_cake_easy",
    "type": "coloring",
-   "title_tr": "30. sprint şölen pastası",
-   "title_en": "30th sprint festival cake",
+   "title_tr": "şölen pastası",
+   "title_en": "festival cake",
    "source": "studio-boyama.js (Studio S30, easy)",
    "theme": "party",
    "regions": 6,
@@ -17976,14 +17976,14 @@
     "3-4"
    ],
    "words_en": [
-    "th sprint festival cake"
+    "festival cake"
    ]
   },
   {
    "id": "spic_st30_starlight_festival_1500_festival_bunting_cake_medium",
    "type": "coloring",
-   "title_tr": "detaylı 30. sprint şölen pastası",
-   "title_en": "30th sprint festival cake detailed",
+   "title_tr": "şölen pastası",
+   "title_en": "festival cake",
    "source": "studio-boyama.js (Studio S30, medium)",
    "theme": "party",
    "regions": 11,
@@ -17995,14 +17995,14 @@
     "5"
    ],
    "words_en": [
-    "th sprint festival cake detailed"
+    "festival cake"
    ]
   },
   {
    "id": "spic_st30_starlight_festival_1500_grand_1500_trophy_easy",
    "type": "coloring",
-   "title_tr": "1.500 saf svg büyük kupası",
-   "title_en": "1,500 pure svg grand trophy",
+   "title_tr": "büyük kupası",
+   "title_en": "grand trophy",
    "source": "studio-boyama.js (Studio S30, easy)",
    "theme": "party",
    "regions": 6,
@@ -18014,14 +18014,14 @@
     "3-4"
    ],
    "words_en": [
-    "pure svg grand trophy"
+    "grand trophy"
    ]
   },
   {
    "id": "spic_st30_starlight_festival_1500_grand_1500_trophy_medium",
    "type": "coloring",
-   "title_tr": "detaylı 1.500 saf svg büyük kupası",
-   "title_en": "1,500 pure svg grand trophy detailed",
+   "title_tr": "büyük kupası",
+   "title_en": "grand trophy",
    "source": "studio-boyama.js (Studio S30, medium)",
    "theme": "party",
    "regions": 11,
@@ -18033,7 +18033,7 @@
     "5"
    ],
    "words_en": [
-    "pure svg grand trophy detailed"
+    "grand trophy"
    ]
   },
   {
@@ -18058,8 +18058,8 @@
   {
    "id": "spic_st31_balloon_festival_rainbow_hot_balloon_medium",
    "type": "coloring",
-   "title_tr": "detaylı gökkuşağı sıcak hava balonu",
-   "title_en": "rainbow hot air balloon detailed",
+   "title_tr": "gökkuşağı sıcak hava balonu",
+   "title_en": "rainbow hot air balloon",
    "source": "studio-boyama.js (Studio S31, medium)",
    "theme": "air",
    "regions": 11,
@@ -18071,7 +18071,7 @@
     "5"
    ],
    "words_en": [
-    "rainbow hot air balloon detailed"
+    "rainbow hot air balloon"
    ]
   },
   {
@@ -18096,8 +18096,8 @@
   {
    "id": "spic_st31_balloon_festival_wicker_pilot_basket_medium",
    "type": "coloring",
-   "title_tr": "detaylı hasır pilot sepeti",
-   "title_en": "wicker pilot basket detailed",
+   "title_tr": "hasır pilot sepeti",
+   "title_en": "wicker pilot basket",
    "source": "studio-boyama.js (Studio S31, medium)",
    "theme": "air",
    "regions": 11,
@@ -18109,7 +18109,7 @@
     "5"
    ],
    "words_en": [
-    "wicker pilot basket detailed"
+    "wicker pilot basket"
    ]
   },
   {
@@ -18134,8 +18134,8 @@
   {
    "id": "spic_st31_balloon_festival_balloon_launch_meadow_medium",
    "type": "coloring",
-   "title_tr": "detaylı güneşli balon vadisi",
-   "title_en": "sunny balloon meadow detailed",
+   "title_tr": "güneşli balon vadisi",
+   "title_en": "sunny balloon meadow",
    "source": "studio-boyama.js (Studio S31, medium)",
    "theme": "air",
    "regions": 11,
@@ -18147,7 +18147,7 @@
     "5"
    ],
    "words_en": [
-    "sunny balloon meadow detailed"
+    "sunny balloon meadow"
    ]
   },
   {
@@ -18172,8 +18172,8 @@
   {
    "id": "spic_st31_balloon_festival_sky_pinwheel_flag_medium",
    "type": "coloring",
-   "title_tr": "detaylı festival rüzgâr gülü",
-   "title_en": "festival breeze pinwheel detailed",
+   "title_tr": "festival rüzgâr gülü",
+   "title_en": "festival breeze pinwheel",
    "source": "studio-boyama.js (Studio S31, medium)",
    "theme": "air",
    "regions": 11,
@@ -18185,7 +18185,7 @@
     "5"
    ],
    "words_en": [
-    "festival breeze pinwheel detailed"
+    "festival breeze pinwheel"
    ]
   },
   {
@@ -18210,8 +18210,8 @@
   {
    "id": "spic_st31_balloon_festival_festival_cloud_arch_medium",
    "type": "coloring",
-   "title_tr": "detaylı balon şölen kapısı",
-   "title_en": "balloon festival archway detailed",
+   "title_tr": "balon şölen kapısı",
+   "title_en": "balloon festival archway",
    "source": "studio-boyama.js (Studio S31, medium)",
    "theme": "air",
    "regions": 11,
@@ -18223,7 +18223,7 @@
     "5"
    ],
    "words_en": [
-    "balloon festival archway detailed"
+    "balloon festival archway"
    ]
   },
   {
@@ -18248,8 +18248,8 @@
   {
    "id": "spic_st31_cloud_island_fluffy_cloud_island_medium",
    "type": "coloring",
-   "title_tr": "detaylı pofuduk bulut adası",
-   "title_en": "fluffy cloud island detailed",
+   "title_tr": "pofuduk bulut adası",
+   "title_en": "fluffy cloud island",
    "source": "studio-boyama.js (Studio S31, medium)",
    "theme": "air",
    "regions": 11,
@@ -18261,7 +18261,7 @@
     "5"
    ],
    "words_en": [
-    "fluffy cloud island detailed"
+    "fluffy cloud island"
    ]
   },
   {
@@ -18286,8 +18286,8 @@
   {
    "id": "spic_st31_cloud_island_cloud_lamb_swing_medium",
    "type": "coloring",
-   "title_tr": "detaylı bulut kuzusu ve salıncak",
-   "title_en": "cloud lamb & rainbow swing detailed",
+   "title_tr": "bulut kuzusu ve salıncak",
+   "title_en": "cloud lamb & rainbow swing",
    "source": "studio-boyama.js (Studio S31, medium)",
    "theme": "air",
    "regions": 11,
@@ -18299,7 +18299,7 @@
     "5"
    ],
    "words_en": [
-    "cloud lamb rainbow swing detailed"
+    "cloud lamb rainbow swing"
    ]
   },
   {
@@ -18324,8 +18324,8 @@
   {
    "id": "spic_st31_cloud_island_rainbow_sky_bridge_medium",
    "type": "coloring",
-   "title_tr": "detaylı gökkuşağı bulut köprüsü",
-   "title_en": "rainbow sky bridge detailed",
+   "title_tr": "gökkuşağı bulut köprüsü",
+   "title_en": "rainbow sky bridge",
    "source": "studio-boyama.js (Studio S31, medium)",
    "theme": "air",
    "regions": 11,
@@ -18337,7 +18337,7 @@
     "5"
    ],
    "words_en": [
-    "rainbow sky bridge detailed"
+    "rainbow sky bridge"
    ]
   },
   {
@@ -18362,8 +18362,8 @@
   {
    "id": "spic_st31_cloud_island_star_gull_lighthouse_medium",
    "type": "coloring",
-   "title_tr": "detaylı bulut adası ışık kulesi",
-   "title_en": "cloud island sky beacon detailed",
+   "title_tr": "bulut adası ışık kulesi",
+   "title_en": "cloud island sky beacon",
    "source": "studio-boyama.js (Studio S31, medium)",
    "theme": "air",
    "regions": 11,
@@ -18375,14 +18375,14 @@
     "5"
    ],
    "words_en": [
-    "cloud island sky beacon detailed"
+    "cloud island sky beacon"
    ]
   },
   {
    "id": "spic_st31_cloud_island_grand_90_balloon_trophy_easy",
    "type": "coloring",
-   "title_tr": "90. oda balon kupası",
-   "title_en": "90th room balloon trophy",
+   "title_tr": "balon kupası",
+   "title_en": "balloon trophy",
    "source": "studio-boyama.js (Studio S31, easy)",
    "theme": "air",
    "regions": 6,
@@ -18394,14 +18394,14 @@
     "3-4"
    ],
    "words_en": [
-    "th room balloon trophy"
+    "balloon trophy"
    ]
   },
   {
    "id": "spic_st31_cloud_island_grand_90_balloon_trophy_medium",
    "type": "coloring",
-   "title_tr": "detaylı 90. oda balon kupası",
-   "title_en": "90th room balloon trophy detailed",
+   "title_tr": "balon kupası",
+   "title_en": "balloon trophy",
    "source": "studio-boyama.js (Studio S31, medium)",
    "theme": "air",
    "regions": 11,
@@ -18413,7 +18413,7 @@
     "5"
    ],
    "words_en": [
-    "th room balloon trophy detailed"
+    "balloon trophy"
    ]
   },
   {
@@ -18438,8 +18438,8 @@
   {
    "id": "spic_st32_mini_observatory_observatory_dome_medium",
    "type": "coloring",
-   "title_tr": "detaylı minik gözlemevi kubbesi",
-   "title_en": "mini observatory dome detailed",
+   "title_tr": "minik gözlemevi kubbesi",
+   "title_en": "mini observatory dome",
    "source": "studio-boyama.js (Studio S32, medium)",
    "theme": "sky",
    "regions": 11,
@@ -18451,7 +18451,7 @@
     "5"
    ],
    "words_en": [
-    "mini observatory dome detailed"
+    "mini observatory dome"
    ]
   },
   {
@@ -18476,8 +18476,8 @@
   {
    "id": "spic_st32_mini_observatory_brass_telescope_medium",
    "type": "coloring",
-   "title_tr": "detaylı pirinç yıldız teleskobu",
-   "title_en": "brass stargazer telescope detailed",
+   "title_tr": "pirinç yıldız teleskobu",
+   "title_en": "brass stargazer telescope",
    "source": "studio-boyama.js (Studio S32, medium)",
    "theme": "sky",
    "regions": 11,
@@ -18489,7 +18489,7 @@
     "5"
    ],
    "words_en": [
-    "brass stargazer telescope detailed"
+    "brass stargazer telescope"
    ]
   },
   {
@@ -18514,8 +18514,8 @@
   {
    "id": "spic_st32_mini_observatory_smiling_crescent_moon_medium",
    "type": "coloring",
-   "title_tr": "detaylı gülümseyen ay dede",
-   "title_en": "smiling crescent moon detailed",
+   "title_tr": "gülümseyen ay dede",
+   "title_en": "smiling crescent moon",
    "source": "studio-boyama.js (Studio S32, medium)",
    "theme": "sky",
    "regions": 11,
@@ -18527,7 +18527,7 @@
     "5"
    ],
    "words_en": [
-    "smiling crescent moon detailed"
+    "smiling crescent moon"
    ]
   },
   {
@@ -18552,8 +18552,8 @@
   {
    "id": "spic_st32_mini_observatory_ringed_planet_saturn_medium",
    "type": "coloring",
-   "title_tr": "detaylı dost gezegen satürn",
-   "title_en": "friendly ringed planet detailed",
+   "title_tr": "dost gezegen satürn",
+   "title_en": "friendly ringed planet",
    "source": "studio-boyama.js (Studio S32, medium)",
    "theme": "sky",
    "regions": 11,
@@ -18565,7 +18565,7 @@
     "5"
    ],
    "words_en": [
-    "friendly ringed planet detailed"
+    "friendly ringed planet"
    ]
   },
   {
@@ -18590,8 +18590,8 @@
   {
    "id": "spic_st32_mini_observatory_constellation_compass_medium",
    "type": "coloring",
-   "title_tr": "detaylı gökyüzü yıldız pusulası",
-   "title_en": "sky constellation compass detailed",
+   "title_tr": "gökyüzü yıldız pusulası",
+   "title_en": "sky constellation compass",
    "source": "studio-boyama.js (Studio S32, medium)",
    "theme": "sky",
    "regions": 11,
@@ -18603,7 +18603,7 @@
     "5"
    ],
    "words_en": [
-    "sky constellation compass detailed"
+    "sky constellation compass"
    ]
   },
   {
@@ -18628,8 +18628,8 @@
   {
    "id": "spic_st32_starry_camp_hill_starry_camp_tent_medium",
    "type": "coloring",
-   "title_tr": "detaylı yıldızlı kamp çadırı",
-   "title_en": "starry hill camp tent detailed",
+   "title_tr": "yıldızlı kamp çadırı",
+   "title_en": "starry hill camp tent",
    "source": "studio-boyama.js (Studio S32, medium)",
    "theme": "sky",
    "regions": 11,
@@ -18641,7 +18641,7 @@
     "5"
    ],
    "words_en": [
-    "starry hill camp tent detailed"
+    "starry hill camp tent"
    ]
   },
   {
@@ -18666,8 +18666,8 @@
   {
    "id": "spic_st32_starry_camp_hill_warm_camp_lantern_medium",
    "type": "coloring",
-   "title_tr": "detaylı sıcak kamp feneri",
-   "title_en": "warm camp lantern detailed",
+   "title_tr": "sıcak kamp feneri",
+   "title_en": "warm camp lantern",
    "source": "studio-boyama.js (Studio S32, medium)",
    "theme": "sky",
    "regions": 11,
@@ -18679,7 +18679,7 @@
     "5"
    ],
    "words_en": [
-    "warm camp lantern detailed"
+    "warm camp lantern"
    ]
   },
   {
@@ -18704,8 +18704,8 @@
   {
    "id": "spic_st32_starry_camp_hill_firefly_glass_jar_medium",
    "type": "coloring",
-   "title_tr": "detaylı ateşböceği kavanozu",
-   "title_en": "firefly star jar detailed",
+   "title_tr": "ateşböceği kavanozu",
+   "title_en": "firefly star jar",
    "source": "studio-boyama.js (Studio S32, medium)",
    "theme": "sky",
    "regions": 11,
@@ -18717,7 +18717,7 @@
     "5"
    ],
    "words_en": [
-    "firefly star jar detailed"
+    "firefly star jar"
    ]
   },
   {
@@ -18742,8 +18742,8 @@
   {
    "id": "spic_st32_starry_camp_hill_cozy_cocoa_mug_medium",
    "type": "coloring",
-   "title_tr": "detaylı yıldızlı sıcak kakao kupası",
-   "title_en": "cozy star cocoa mug detailed",
+   "title_tr": "yıldızlı sıcak kakao kupası",
+   "title_en": "cozy star cocoa mug",
    "source": "studio-boyama.js (Studio S32, medium)",
    "theme": "sky",
    "regions": 11,
@@ -18755,14 +18755,14 @@
     "5"
    ],
    "words_en": [
-    "cozy star cocoa mug detailed"
+    "cozy star cocoa mug"
    ]
   },
   {
    "id": "spic_st32_starry_camp_hill_grand_50th_emblem_trophy_easy",
    "type": "coloring",
-   "title_tr": "50. marka arması yıldız kupası",
-   "title_en": "50th emblem star trophy",
+   "title_tr": "yıldız kupası",
+   "title_en": "star trophy",
    "source": "studio-boyama.js (Studio S32, easy)",
    "theme": "sky",
    "regions": 6,
@@ -18774,14 +18774,14 @@
     "3-4"
    ],
    "words_en": [
-    "th emblem star trophy"
+    "star trophy"
    ]
   },
   {
    "id": "spic_st32_starry_camp_hill_grand_50th_emblem_trophy_medium",
    "type": "coloring",
-   "title_tr": "detaylı 50. marka arması yıldız kupası",
-   "title_en": "50th emblem star trophy detailed",
+   "title_tr": "yıldız kupası",
+   "title_en": "star trophy",
    "source": "studio-boyama.js (Studio S32, medium)",
    "theme": "sky",
    "regions": 11,
@@ -18793,14 +18793,14 @@
     "5"
    ],
    "words_en": [
-    "th emblem star trophy detailed"
+    "star trophy"
    ]
   },
   {
    "id": "spic_st33_pottery_wheel_vase_easy",
    "type": "coloring",
-   "title_tr": "çömlek çarkında vazo (kolay)",
-   "title_en": "pottery wheel vase (easy)",
+   "title_tr": "çömlek çarkında vazo",
+   "title_en": "pottery wheel vase",
    "source": "studio-boyama.js (Studio S33, easy)",
    "theme": "makers",
    "regions": 6,
@@ -18812,14 +18812,14 @@
     "3-4"
    ],
    "words_en": [
-    "pottery wheel vase easy"
+    "pottery wheel vase"
    ]
   },
   {
    "id": "spic_st33_pottery_wheel_vase_medium",
    "type": "coloring",
-   "title_tr": "çömlek çarkında vazo (orta)",
-   "title_en": "pottery wheel vase (medium)",
+   "title_tr": "çömlek çarkında vazo",
+   "title_en": "pottery wheel vase",
    "source": "studio-boyama.js (Studio S33, medium)",
    "theme": "makers",
    "regions": 11,
@@ -18831,14 +18831,14 @@
     "5"
    ],
    "words_en": [
-    "pottery wheel vase medium"
+    "pottery wheel vase"
    ]
   },
   {
    "id": "spic_st33_smiling_ceramic_mug_easy",
    "type": "coloring",
-   "title_tr": "gülümseyen seramik kupa (kolay)",
-   "title_en": "smiling ceramic mug (easy)",
+   "title_tr": "gülümseyen seramik kupa",
+   "title_en": "smiling ceramic mug",
    "source": "studio-boyama.js (Studio S33, easy)",
    "theme": "makers",
    "regions": 6,
@@ -18850,14 +18850,14 @@
     "3-4"
    ],
    "words_en": [
-    "smiling ceramic mug easy"
+    "smiling ceramic mug"
    ]
   },
   {
    "id": "spic_st33_smiling_ceramic_mug_medium",
    "type": "coloring",
-   "title_tr": "gülümseyen seramik kupa (orta)",
-   "title_en": "smiling ceramic mug (medium)",
+   "title_tr": "gülümseyen seramik kupa",
+   "title_en": "smiling ceramic mug",
    "source": "studio-boyama.js (Studio S33, medium)",
    "theme": "makers",
    "regions": 11,
@@ -18869,14 +18869,14 @@
     "5"
    ],
    "words_en": [
-    "smiling ceramic mug medium"
+    "smiling ceramic mug"
    ]
   },
   {
    "id": "spic_st33_cozy_pottery_kiln_easy",
    "type": "coloring",
-   "title_tr": "sıcak seramik fırını (kolay)",
-   "title_en": "cozy pottery kiln (easy)",
+   "title_tr": "sıcak seramik fırını",
+   "title_en": "cozy pottery kiln",
    "source": "studio-boyama.js (Studio S33, easy)",
    "theme": "makers",
    "regions": 6,
@@ -18888,14 +18888,14 @@
     "3-4"
    ],
    "words_en": [
-    "cozy pottery kiln easy"
+    "cozy pottery kiln"
    ]
   },
   {
    "id": "spic_st33_cozy_pottery_kiln_medium",
    "type": "coloring",
-   "title_tr": "sıcak seramik fırını (orta)",
-   "title_en": "cozy pottery kiln (medium)",
+   "title_tr": "sıcak seramik fırını",
+   "title_en": "cozy pottery kiln",
    "source": "studio-boyama.js (Studio S33, medium)",
    "theme": "makers",
    "regions": 11,
@@ -18907,14 +18907,14 @@
     "5"
    ],
    "words_en": [
-    "cozy pottery kiln medium"
+    "cozy pottery kiln"
    ]
   },
   {
    "id": "spic_st33_rainbow_clay_pitcher_easy",
    "type": "coloring",
-   "title_tr": "gökkuşağı kil testisi (kolay)",
-   "title_en": "rainbow clay pitcher (easy)",
+   "title_tr": "gökkuşağı kil testisi",
+   "title_en": "rainbow clay pitcher",
    "source": "studio-boyama.js (Studio S33, easy)",
    "theme": "makers",
    "regions": 6,
@@ -18926,14 +18926,14 @@
     "3-4"
    ],
    "words_en": [
-    "rainbow clay pitcher easy"
+    "rainbow clay pitcher"
    ]
   },
   {
    "id": "spic_st33_rainbow_clay_pitcher_medium",
    "type": "coloring",
-   "title_tr": "gökkuşağı kil testisi (orta)",
-   "title_en": "rainbow clay pitcher (medium)",
+   "title_tr": "gökkuşağı kil testisi",
+   "title_en": "rainbow clay pitcher",
    "source": "studio-boyama.js (Studio S33, medium)",
    "theme": "makers",
    "regions": 11,
@@ -18945,14 +18945,14 @@
     "5"
    ],
    "words_en": [
-    "rainbow clay pitcher medium"
+    "rainbow clay pitcher"
    ]
   },
   {
    "id": "spic_st33_glaze_brush_jar_easy",
    "type": "coloring",
-   "title_tr": "sır fırçası kavanozu (kolay)",
-   "title_en": "glaze brush jar (easy)",
+   "title_tr": "sır fırçası kavanozu",
+   "title_en": "glaze brush jar",
    "source": "studio-boyama.js (Studio S33, easy)",
    "theme": "makers",
    "regions": 6,
@@ -18964,14 +18964,14 @@
     "3-4"
    ],
    "words_en": [
-    "glaze brush jar easy"
+    "glaze brush jar"
    ]
   },
   {
    "id": "spic_st33_glaze_brush_jar_medium",
    "type": "coloring",
-   "title_tr": "sır fırçası kavanozu (orta)",
-   "title_en": "glaze brush jar (medium)",
+   "title_tr": "sır fırçası kavanozu",
+   "title_en": "glaze brush jar",
    "source": "studio-boyama.js (Studio S33, medium)",
    "theme": "makers",
    "regions": 11,
@@ -18983,14 +18983,14 @@
     "5"
    ],
    "words_en": [
-    "glaze brush jar medium"
+    "glaze brush jar"
    ]
   },
   {
    "id": "spic_st33_mosaic_flower_pot_easy",
    "type": "coloring",
-   "title_tr": "mozaikli çiçek saksısı (kolay)",
-   "title_en": "mosaic flower pot (easy)",
+   "title_tr": "mozaikli çiçek saksısı",
+   "title_en": "mosaic flower pot",
    "source": "studio-boyama.js (Studio S33, easy)",
    "theme": "makers",
    "regions": 6,
@@ -19002,14 +19002,14 @@
     "3-4"
    ],
    "words_en": [
-    "mosaic flower pot easy"
+    "mosaic flower pot"
    ]
   },
   {
    "id": "spic_st33_mosaic_flower_pot_medium",
    "type": "coloring",
-   "title_tr": "mozaikli çiçek saksısı (orta)",
-   "title_en": "mosaic flower pot (medium)",
+   "title_tr": "mozaikli çiçek saksısı",
+   "title_en": "mosaic flower pot",
    "source": "studio-boyama.js (Studio S33, medium)",
    "theme": "makers",
    "regions": 11,
@@ -19021,14 +19021,14 @@
     "5"
    ],
    "words_en": [
-    "mosaic flower pot medium"
+    "mosaic flower pot"
    ]
   },
   {
    "id": "spic_st33_mosaic_garden_turtle_easy",
    "type": "coloring",
-   "title_tr": "mozaik bahçe kaplumbağası (kolay)",
-   "title_en": "mosaic garden turtle (easy)",
+   "title_tr": "mozaik bahçe kaplumbağası",
+   "title_en": "mosaic garden turtle",
    "source": "studio-boyama.js (Studio S33, easy)",
    "theme": "makers",
    "regions": 6,
@@ -19040,14 +19040,14 @@
     "3-4"
    ],
    "words_en": [
-    "mosaic garden turtle easy"
+    "mosaic garden turtle"
    ]
   },
   {
    "id": "spic_st33_mosaic_garden_turtle_medium",
    "type": "coloring",
-   "title_tr": "mozaik bahçe kaplumbağası (orta)",
-   "title_en": "mosaic garden turtle (medium)",
+   "title_tr": "mozaik bahçe kaplumbağası",
+   "title_en": "mosaic garden turtle",
    "source": "studio-boyama.js (Studio S33, medium)",
    "theme": "makers",
    "regions": 11,
@@ -19059,14 +19059,14 @@
     "5"
    ],
    "words_en": [
-    "mosaic garden turtle medium"
+    "mosaic garden turtle"
    ]
   },
   {
    "id": "spic_st33_mosaic_butterfly_tile_easy",
    "type": "coloring",
-   "title_tr": "mozaik kelebek karosu (kolay)",
-   "title_en": "mosaic butterfly tile (easy)",
+   "title_tr": "mozaik kelebek karosu",
+   "title_en": "mosaic butterfly tile",
    "source": "studio-boyama.js (Studio S33, easy)",
    "theme": "makers",
    "regions": 6,
@@ -19078,14 +19078,14 @@
     "3-4"
    ],
    "words_en": [
-    "mosaic butterfly tile easy"
+    "mosaic butterfly tile"
    ]
   },
   {
    "id": "spic_st33_mosaic_butterfly_tile_medium",
    "type": "coloring",
-   "title_tr": "mozaik kelebek karosu (orta)",
-   "title_en": "mosaic butterfly tile (medium)",
+   "title_tr": "mozaik kelebek karosu",
+   "title_en": "mosaic butterfly tile",
    "source": "studio-boyama.js (Studio S33, medium)",
    "theme": "makers",
    "regions": 11,
@@ -19097,14 +19097,14 @@
     "5"
    ],
    "words_en": [
-    "mosaic butterfly tile medium"
+    "mosaic butterfly tile"
    ]
   },
   {
    "id": "spic_st33_tiled_garden_fountain_easy",
    "type": "coloring",
-   "title_tr": "çinili bahçe çeşmesi (kolay)",
-   "title_en": "tiled garden fountain (easy)",
+   "title_tr": "çinili bahçe çeşmesi",
+   "title_en": "tiled garden fountain",
    "source": "studio-boyama.js (Studio S33, easy)",
    "theme": "makers",
    "regions": 6,
@@ -19116,14 +19116,14 @@
     "3-4"
    ],
    "words_en": [
-    "tiled garden fountain easy"
+    "tiled garden fountain"
    ]
   },
   {
    "id": "spic_st33_tiled_garden_fountain_medium",
    "type": "coloring",
-   "title_tr": "çinili bahçe çeşmesi (orta)",
-   "title_en": "tiled garden fountain (medium)",
+   "title_tr": "çinili bahçe çeşmesi",
+   "title_en": "tiled garden fountain",
    "source": "studio-boyama.js (Studio S33, medium)",
    "theme": "makers",
    "regions": 11,
@@ -19135,14 +19135,14 @@
     "5"
    ],
    "words_en": [
-    "tiled garden fountain medium"
+    "tiled garden fountain"
    ]
   },
   {
    "id": "spic_st33_mosaic_sun_medallion_easy",
    "type": "coloring",
-   "title_tr": "1.650 mozaik güneş madalyası (kolay)",
-   "title_en": "1,650 mosaic sun medallion (easy)",
+   "title_tr": "mozaik güneş madalyası",
+   "title_en": "mosaic sun medallion",
    "source": "studio-boyama.js (Studio S33, easy)",
    "theme": "makers",
    "regions": 6,
@@ -19154,14 +19154,14 @@
     "3-4"
    ],
    "words_en": [
-    "mosaic sun medallion easy"
+    "mosaic sun medallion"
    ]
   },
   {
    "id": "spic_st33_mosaic_sun_medallion_medium",
    "type": "coloring",
-   "title_tr": "1.650 mozaik güneş madalyası (orta)",
-   "title_en": "1,650 mosaic sun medallion (medium)",
+   "title_tr": "mozaik güneş madalyası",
+   "title_en": "mosaic sun medallion",
    "source": "studio-boyama.js (Studio S33, medium)",
    "theme": "makers",
    "regions": 11,
@@ -19173,7 +19173,7 @@
     "5"
    ],
    "words_en": [
-    "mosaic sun medallion medium"
+    "mosaic sun medallion"
    ]
   },
   {
