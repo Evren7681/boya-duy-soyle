@@ -32,7 +32,9 @@
     S.raf={d:bugun,n,ids,once:dun};try{save()}catch(e){}return ids}
   function raf(){const g=$a('groups');if(!g||!P)return;let c=$a('yeniRaf');const q=($a('picQ')&&$a('picQ').value||'').trim();const ids=q?[]:rafSec();
     if(!ids.length){if(c)c.remove();return}
-    if(!c){g.insertAdjacentHTML('beforebegin','<section class="yeni-raf" id="yeniRaf" aria-label="Yeni boyama sayfaları"></section>');c=$a('yeniRaf')}
+    /* 3–4 yaşta raf resimlerin altında: ilk boyama resimleri ilk ekranda kalsın (tests/yas.cjs); 5–7 yaşta kategorilerin üstünde */
+    const alt=genc()&&$a('grid');if(!c){(alt||g).insertAdjacentHTML(alt?'afterend':'beforebegin','<section class="yeni-raf" id="yeniRaf" aria-label="Yeni boyama sayfaları"></section>');c=$a('yeniRaf')}
+    else if(alt&&c.previousElementSibling!==alt)alt.after(c);else if(!alt&&c.nextElementSibling!==g)g.before(c);
     const k=ids.join(',')+'|'+(window.SB_SVG?1:0);if(c.dataset.k===k)return;c.dataset.k=k;c.classList.toggle('genc',genc());
     c.innerHTML=`<p class="yr-h"><span class="yr-y" aria-hidden="true">✨</span> <b>Yeni!</b> <small lang="en">New pages</small></p><div class="yr-l">${ids.map(id=>{const p=byId(id);if(!p)return '';
       return `<button class="yr-p" data-yeni="${esc(id)}" aria-label="${esc(p.tr)}"><span class="yr-i" aria-hidden="true">${window.SB_SVG?svgOf(p):''}</span><b lang="en">${esc(p.en)}</b><small lang="tr">${esc(p.tr)}</small></button>`}).join('')}</div>`;

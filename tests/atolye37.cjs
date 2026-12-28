@@ -52,7 +52,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   await p.close();
   // 3 yaş: 2 büyük sayfa
   {const q=await open({b,U,errs,age:3,noHide:true});await E(q,async()=>{await BDS_GEC.ready;__t.show('home')});await q.waitForSelector('#yeniRaf [data-yeni]',{timeout:8000}).catch(()=>fail('3 yaşta raf yok'));
-    if(await q.$('#yeniRaf')){if((await q.$$('#yeniRaf [data-yeni]')).length!==2)fail('3 yaşta 2 sayfa değil');if(await kucuk(q,'#yeniRaf [data-yeni]')<96)fail('3 yaşta raf düğmesi 96 px altında')}
+    if(await q.$('#yeniRaf')){if((await q.$$('#yeniRaf [data-yeni]')).length!==2)fail('3 yaşta 2 sayfa değil');if(!(await E(q,()=>document.getElementById('yeniRaf').previousElementSibling.id==='grid')))fail('3 yaşta raf resimlerin altında değil (ilk resimler ilk ekranda kalmalı)');if(await kucuk(q,'#yeniRaf [data-yeni]')<96)fail('3 yaşta raf düğmesi 96 px altında')}
     // Keşif'te yeni oda açılır
     await E(q,()=>__t.show('kesif'));await W(q,800);if(await q.$('#ksDoors'))await q.click('#ksDoors').catch(()=>{});await q.waitForSelector('[data-kscat="liman"]',{timeout:6000}).catch(()=>fail('Keşif\'te Liman kapısı yok'));
     if(await q.$('[data-kscat="liman"]')){await q.click('[data-kscat="liman"]');await W(q,1200);const n=await E(q,()=>document.querySelectorAll('#ksRoom [data-ks], #ksRoom .ks-card, #ksRoom button[data-kk]').length);if(!(await q.isVisible('#ksRoom[data-room="liman"]')))fail('Liman odası açılmadı')}
