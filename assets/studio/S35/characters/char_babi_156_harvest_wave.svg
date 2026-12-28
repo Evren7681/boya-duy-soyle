@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="520" r="420" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 235.0 210.0 L 245.6 235.4 L 273.0 237.6 L 252.1 255.6 L 258.5 282.4 L 235.0 268.0 L 211.5 282.4 L 217.9 255.6 L 197.0 237.6 L 224.4 235.4 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 789.0 210.0 L 799.6 235.4 L 827.0 237.6 L 806.1 255.6 L 812.5 282.4 L 789.0 268.0 L 765.5 282.4 L 771.9 255.6 L 751.0 237.6 L 778.4 235.4 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <circle cx="352" cy="296" r="66" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="352" cy="296" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="672" cy="296" r="66" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="672" cy="296" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Harvest Ribbon Beret -->
+        <ellipse cx="512" cy="276" rx="154" ry="52" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="226" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Babi Face -->
+        <circle cx="512" cy="448" r="180" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="495" rx="108" ry="82" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="445" cy="425" r="18" fill="#2B2A4C"/>
+        <circle cx="440" cy="419" r="6" fill="#FFFFFF"/>
+        <circle cx="579" cy="425" r="18" fill="#2B2A4C"/>
+        <circle cx="574" cy="419" r="6" fill="#FFFFFF"/>
+        <circle cx="395" cy="472" r="22" fill="#F48FB1"/>
+        <circle cx="629" cy="472" r="22" fill="#F48FB1"/>
+        <ellipse cx="512" cy="470" rx="24" ry="17" fill="#2B2A4C"/>
+        <path d="M 476 510 Q 512 544 548 510" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Festive Vest & Warm Apple Pie -->
+        <rect x="352" y="608" width="320" height="266" rx="115" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="312" cy="695" rx="50" ry="86" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="712" cy="665" rx="50" ry="86" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(512,745) scale(0.96)">
+    <path d="M -98 16 L 98 16 L 74 78 L -74 78 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -104 14 Q 0 -76 104 14 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -56 -16 L 34 14 M -18 -26 L 64 14 M 56 -16 L -34 14 M 18 -26 L -64 14" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="16" rx="112" ry="20" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -28 -52 Q -36 -76 -20 -94" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 22 -52 Q 30 -76 14 -94" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<!-- Jubilee Sky Celebrating 1,900 Pure SVGs & 760 Coloring Pages -->
+    <rect x="0" y="0" width="1600" height="525" fill="#BFE3F5"/>
+    <rect x="0" y="365" width="1600" height="160" fill="#FFF4CC"/>
+    <path d="M 245.0 119.0 L 257.3 148.0 L 288.7 150.8 L 265.0 171.5 L 272.0 202.2 L 245.0 186.0 L 218.0 202.2 L 225.0 171.5 L 201.3 150.8 L 232.7 148.0 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 465.0 101.0 L 473.8 122.9 L 497.3 124.5 L 479.3 139.6 L 485.0 162.5 L 465.0 150.0 L 445.0 162.5 L 450.7 139.6 L 432.7 124.5 L 456.2 122.9 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 800.0 73.0 L 814.1 105.6 L 849.5 108.9 L 822.8 132.4 L 830.6 167.1 L 800.0 149.0 L 769.4 167.1 L 777.2 132.4 L 750.5 108.9 L 785.9 105.6 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1135.0 101.0 L 1143.8 122.9 L 1167.3 124.5 L 1149.3 139.6 L 1155.0 162.5 L 1135.0 150.0 L 1115.0 162.5 L 1120.7 139.6 L 1102.7 124.5 L 1126.2 122.9 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1355.0 119.0 L 1367.3 148.0 L 1398.7 150.8 L 1375.0 171.5 L 1382.0 202.2 L 1355.0 186.0 L 1328.0 202.2 L 1335.0 171.5 L 1311.3 150.8 L 1342.7 148.0 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Festive Lantern Bunting -->
+    <path d="M 90 255 Q 800 385 1510 255" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="240,285 320,298 275,368" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="445,316 525,324 482,396" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="655,336 735,340 694,412" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="865,340 945,336 906,412" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="1075,324 1155,316 1118,396" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="1280,298 1360,285 1325,368" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Meadow Stage & Giant Golden 1,900 Lantern -->
+    <path d="M 0 515 Q 800 435 1600 515 L 1600 1000 L 0 1000 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(800,615) scale(1.82)">
+    <path d="M 0 -132 L 0 -92" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -32 -92 A 32 24 0 0 1 32 -92" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-46" y="-92" width="92" height="22" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="86" ry="78" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="44" ry="78" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="24" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-42" y="72" width="84" height="22" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="0" y1="94" x2="0" y2="136" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,126 -16,158 16,158" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(335,655) scale(1.08)">
+    <path d="M 0 -132 L 0 -92" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -32 -92 A 32 24 0 0 1 32 -92" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-46" y="-92" width="92" height="22" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="86" ry="78" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="44" ry="78" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="24" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-42" y="72" width="84" height="22" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="0" y1="94" x2="0" y2="136" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,126 -16,158 16,158" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1265,655) scale(1.08)">
+    <path d="M 0 -132 L 0 -92" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -32 -92 A 32 24 0 0 1 32 -92" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-46" y="-92" width="92" height="22" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="86" ry="78" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="44" ry="78" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="24" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-42" y="72" width="84" height="22" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="0" y1="94" x2="0" y2="136" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,126 -16,158 16,158" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Joyful Fireflies -->
+    <g transform="translate(515,495) scale(0.96)">
+    <circle cx="-62" cy="18" r="54" fill="#FFF4CC"/>
+    <ellipse cx="-8" cy="-58" rx="52" ry="26" transform="rotate(-24 -8 -58)" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="26" cy="-54" rx="48" ry="24" transform="rotate(18 26 -54)" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-52" cy="14" rx="56" ry="42" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="18" cy="10" rx="54" ry="44" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="64" cy="-12" r="40" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 74 -48 Q 92 -82 114 -72" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 52 -48 Q 58 -84 82 -86" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="78" cy="-18" r="9" fill="#2B2A4C"/>
+    <circle cx="75" cy="-21" r="3" fill="#FFFFFF"/>
+    <circle cx="58" cy="2" r="10" fill="#F48FB1"/>
+    <path d="M 60 8 Q 76 18 90 6" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1085,495) scale(0.96)">
+    <circle cx="-62" cy="18" r="54" fill="#FFF4CC"/>
+    <ellipse cx="-8" cy="-58" rx="52" ry="26" transform="rotate(-24 -8 -58)" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="26" cy="-54" rx="48" ry="24" transform="rotate(18 26 -54)" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-52" cy="14" rx="56" ry="42" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="18" cy="10" rx="54" ry="44" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="64" cy="-12" r="40" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 74 -48 Q 92 -82 114 -72" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 52 -48 Q 58 -84 82 -86" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="78" cy="-18" r="9" fill="#2B2A4C"/>
+    <circle cx="75" cy="-21" r="3" fill="#FFFFFF"/>
+    <circle cx="58" cy="2" r="10" fill="#F48FB1"/>
+    <path d="M 60 8 Q 76 18 90 6" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

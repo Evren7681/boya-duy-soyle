@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="512" r="440" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 107.0 L 579.3 173.6 L 667.0 137.8 L 703.7 225.1 L 798.4 225.6 L 798.9 320.3 L 886.2 357.0 L 850.4 444.7 L 917.0 512.0 L 850.4 579.3 L 886.2 667.0 L 798.9 703.7 L 798.4 798.4 L 703.7 798.9 L 667.0 886.2 L 579.3 850.4 L 512.0 917.0 L 444.7 850.4 L 357.0 886.2 L 320.3 798.9 L 225.6 798.4 L 225.1 703.7 L 137.8 667.0 L 173.6 579.3 L 107.0 512.0 L 173.6 444.7 L 137.8 357.0 L 225.1 320.3 L 225.6 225.6 L 320.3 225.1 L 357.0 137.8 L 444.7 173.6 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="512" r="320" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 218 620 Q 512 560 806 620 A 320 320 0 0 1 218 620 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(512,510) scale(1.15)">
+    <!-- Stone Abutments -->
+    <rect x="-220" y="20" width="76" height="84" rx="18" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="144" y="20" width="76" height="84" rx="18" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Curved Wooden Arch Deck -->
+    <path d="M -215 38 Q 0 -76 215 38 L 215 76 Q 0 -28 -215 76 Z" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Railings & Posts -->
+    <path d="M -195 -12 Q 0 -116 195 -12" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-188" y="-20" width="22" height="68" rx="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-98" y="-62" width="22" height="68" rx="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-11" y="-76" width="22" height="66" rx="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="76" y="-62" width="22" height="68" rx="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="166" y="-20" width="22" height="68" rx="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Cute Lanterns on Bridge Ends -->
+    <circle cx="-177" cy="-32" r="14" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="177" cy="-32" r="14" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+        <g transform="translate(512,665) scale(1.05)">
+    <!-- Little Mast & Flag -->
+    <line x1="0" y1="-98" x2="0" y2="-136" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-136 52,-118 0,-100" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Origami Center Peak -->
+    <polygon points="0,-104 -68,14 68,14" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Folded Side Hull -->
+    <polygon points="-118,6 118,6 76,68 -76,68" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="-118,6 -52,6 -76,68" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="118,6 52,6 76,68" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Gentle Ripple Underneath -->
+    <path d="M -92 84 Q -46 72 0 84 Q 46 96 92 84" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  </g>
+        <path d="M 512.0 177.0 L 527.3 214.0 L 567.2 217.1 L 536.7 243.0 L 546.1 281.9 L 512.0 261.0 L 477.9 281.9 L 487.3 243.0 L 456.8 217.1 L 496.7 214.0 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,637 @@
+{
+ "version": 1,
+ "source": "fd56e19e-BDS_assets_S36.zip",
+ "sprint": "S36",
+ "items": [
+  {
+   "path": "assets/studio/S36/scenes/scene_sunny_paper_boat_stream.svg",
+   "type": "scene",
+   "theme": "paper_boat_stream",
+   "word_en": "Sunny Paper Boat Stream",
+   "word_tr": "Güneşli Kâğıt Tekne Deresi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S36/scenes/scene_wooden_bridge_workshop.svg",
+   "type": "scene",
+   "theme": "paper_boat_stream",
+   "word_en": "Wooden Bridge Workshop",
+   "word_tr": "Ahşap Köprü Atölyesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S36/scenes/scene_boat_folding_pier.svg",
+   "type": "scene",
+   "theme": "paper_boat_stream",
+   "word_en": "Paper Boat Folding Pier",
+   "word_tr": "Tekne Katlama İskelesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S36/scenes/scene_160_pose_stream_festival.svg",
+   "type": "scene",
+   "theme": "paper_boat_stream",
+   "word_en": "160th Pose & 1,800 Pure SVG Stream Festival",
+   "word_tr": "160. Poz & 1.800 SVG Dere Şenliği",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S36/characters/char_umi_paper_boat_captain.svg",
+   "type": "character",
+   "theme": "bridge_workshop",
+   "word_en": "Paper Boat Captain Umi",
+   "word_tr": "Kâğıt Tekneli Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/characters/char_babi_bridge_builder.svg",
+   "type": "character",
+   "theme": "bridge_workshop",
+   "word_en": "Bridge Builder Babi",
+   "word_tr": "Köprü Ustası Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/characters/char_umi_80_golden_boat.svg",
+   "type": "character",
+   "theme": "bridge_workshop",
+   "word_en": "80th Pose Golden Boat Umi",
+   "word_tr": "80. Poz Altın Tekneli Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/characters/char_babi_160_stream_wave.svg",
+   "type": "character",
+   "theme": "bridge_workshop",
+   "word_en": "160th Pose Stream Festival Babi",
+   "word_tr": "160. Poz Dere Şenliği Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/stickers/stk_str_lily_frog.svg",
+   "type": "sticker",
+   "theme": "paper_boat_stream",
+   "word_en": "Lily Pad Frog",
+   "word_tr": "Nilüfer Kurbağa",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/stickers/stk_str_yellow_duckling.svg",
+   "type": "sticker",
+   "theme": "paper_boat_stream",
+   "word_en": "Sunny Duckling",
+   "word_tr": "Sarı Ördek Yavrusu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/stickers/stk_str_happy_otter.svg",
+   "type": "sticker",
+   "theme": "paper_boat_stream",
+   "word_en": "Happy River Otter",
+   "word_tr": "Neşeli Su Samuru",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/stickers/stk_str_blue_dragonfly.svg",
+   "type": "sticker",
+   "theme": "paper_boat_stream",
+   "word_en": "Sky Dragonfly",
+   "word_tr": "Mavi Yusufçuk",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/stickers/stk_str_pebble_turtle.svg",
+   "type": "sticker",
+   "theme": "paper_boat_stream",
+   "word_en": "Pebble Stream Turtle",
+   "word_tr": "Minik Kaplumbağa",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/stickers/stk_str_kingfisher_bird.svg",
+   "type": "sticker",
+   "theme": "paper_boat_stream",
+   "word_en": "Stream Kingfisher",
+   "word_tr": "Yalıçapkını Kuşu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/stickers/stk_brg_origami_boat_fleet.svg",
+   "type": "sticker",
+   "theme": "bridge_workshop",
+   "word_en": "Origami Boat Fleet",
+   "word_tr": "Kâğıt Tekne Filosu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/stickers/stk_brg_wooden_arch_bridge.svg",
+   "type": "sticker",
+   "theme": "bridge_workshop",
+   "word_en": "Wooden Arch Bridge",
+   "word_tr": "Ahşap Kemer Köprü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/stickers/stk_brg_stream_waterwheel.svg",
+   "type": "sticker",
+   "theme": "bridge_workshop",
+   "word_en": "Stream Waterwheel",
+   "word_tr": "Dere Su Çarkı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/stickers/stk_brg_pebble_stepping_pier.svg",
+   "type": "sticker",
+   "theme": "bridge_workshop",
+   "word_en": "Pebble Stepping Pier",
+   "word_tr": "Çakıl Taşı İskelesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/stickers/stk_brg_paper_lantern_string.svg",
+   "type": "sticker",
+   "theme": "bridge_workshop",
+   "word_en": "Paper Lantern String",
+   "word_tr": "Kâğıt Fener Dizisi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/stickers/stk_brg_festival_pennant_flag.svg",
+   "type": "sticker",
+   "theme": "bridge_workshop",
+   "word_en": "Stream Festival Pennant",
+   "word_tr": "Dere Şenliği Sancağı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/stickers/stk_badge_stream_pal_star.svg",
+   "type": "sticker",
+   "theme": "bridge_workshop",
+   "word_en": "Stream Pal Star Badge",
+   "word_tr": "Dere Dostu Yıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/stickers/stk_badge_bridge_master_medal.svg",
+   "type": "sticker",
+   "theme": "bridge_workshop",
+   "word_en": "Bridge Master Medal",
+   "word_tr": "Köprü Ustası Madalyası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/stickers/stk_badge_160_pose_jubilee.svg",
+   "type": "sticker",
+   "theme": "bridge_workshop",
+   "word_en": "160th Umi & Babi Pose Badge",
+   "word_tr": "160. Umi & Babi Pozu Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/stickers/stk_badge_1800_svg_gold_boat.svg",
+   "type": "sticker",
+   "theme": "bridge_workshop",
+   "word_en": "1,800 Pure SVG Gold Boat Badge",
+   "word_tr": "1.800 Saf SVG Altın Tekne Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/coloring/paper_boat_stream/easy/origami_paper_boat_easy.svg",
+   "type": "coloring",
+   "theme": "paper_boat_stream",
+   "word_en": "Origami Paper Boat (Easy)",
+   "word_tr": "Kâğıt Tekne (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/coloring/paper_boat_stream/medium/origami_paper_boat_medium.svg",
+   "type": "coloring",
+   "theme": "paper_boat_stream",
+   "word_en": "Origami Paper Boat (Medium)",
+   "word_tr": "Kâğıt Tekne (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/coloring/paper_boat_stream/easy/lily_pad_frog_easy.svg",
+   "type": "coloring",
+   "theme": "paper_boat_stream",
+   "word_en": "Lily Pad Frog (Easy)",
+   "word_tr": "Nilüfer Kurbağası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/coloring/paper_boat_stream/medium/lily_pad_frog_medium.svg",
+   "type": "coloring",
+   "theme": "paper_boat_stream",
+   "word_en": "Lily Pad Frog (Medium)",
+   "word_tr": "Nilüfer Kurbağası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/coloring/paper_boat_stream/easy/sunny_stream_duckling_easy.svg",
+   "type": "coloring",
+   "theme": "paper_boat_stream",
+   "word_en": "Sunny Stream Duckling (Easy)",
+   "word_tr": "Neşeli Dere Ördeği (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/coloring/paper_boat_stream/medium/sunny_stream_duckling_medium.svg",
+   "type": "coloring",
+   "theme": "paper_boat_stream",
+   "word_en": "Sunny Stream Duckling (Medium)",
+   "word_tr": "Neşeli Dere Ördeği (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/coloring/paper_boat_stream/easy/pebble_river_turtle_easy.svg",
+   "type": "coloring",
+   "theme": "paper_boat_stream",
+   "word_en": "Pebble River Turtle (Easy)",
+   "word_tr": "Çakıl Taşı Kaplumbağası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/coloring/paper_boat_stream/medium/pebble_river_turtle_medium.svg",
+   "type": "coloring",
+   "theme": "paper_boat_stream",
+   "word_en": "Pebble River Turtle (Medium)",
+   "word_tr": "Çakıl Taşı Kaplumbağası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/coloring/paper_boat_stream/easy/paper_boat_parade_easy.svg",
+   "type": "coloring",
+   "theme": "paper_boat_stream",
+   "word_en": "Paper Boat Parade (Easy)",
+   "word_tr": "Kâğıt Tekne Geçidi (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/coloring/paper_boat_stream/medium/paper_boat_parade_medium.svg",
+   "type": "coloring",
+   "theme": "paper_boat_stream",
+   "word_en": "Paper Boat Parade (Medium)",
+   "word_tr": "Kâğıt Tekne Geçidi (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/coloring/bridge_workshop/easy/wooden_arch_bridge_easy.svg",
+   "type": "coloring",
+   "theme": "bridge_workshop",
+   "word_en": "Wooden Arch Bridge (Easy)",
+   "word_tr": "Ahşap Kemer Köprü (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/coloring/bridge_workshop/medium/wooden_arch_bridge_medium.svg",
+   "type": "coloring",
+   "theme": "bridge_workshop",
+   "word_en": "Wooden Arch Bridge (Medium)",
+   "word_tr": "Ahşap Kemer Köprü (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/coloring/bridge_workshop/easy/spinning_waterwheel_easy.svg",
+   "type": "coloring",
+   "theme": "bridge_workshop",
+   "word_en": "Spinning Waterwheel (Easy)",
+   "word_tr": "Dönen Su Çarkı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/coloring/bridge_workshop/medium/spinning_waterwheel_medium.svg",
+   "type": "coloring",
+   "theme": "bridge_workshop",
+   "word_en": "Spinning Waterwheel (Medium)",
+   "word_tr": "Dönen Su Çarkı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/coloring/bridge_workshop/easy/bridge_lantern_post_easy.svg",
+   "type": "coloring",
+   "theme": "bridge_workshop",
+   "word_en": "Bridge Lantern Post (Easy)",
+   "word_tr": "Köprü Fener Direği (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/coloring/bridge_workshop/medium/bridge_lantern_post_medium.svg",
+   "type": "coloring",
+   "theme": "bridge_workshop",
+   "word_en": "Bridge Lantern Post (Medium)",
+   "word_tr": "Köprü Fener Direği (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/coloring/bridge_workshop/easy/origami_sail_boat_easy.svg",
+   "type": "coloring",
+   "theme": "bridge_workshop",
+   "word_en": "Origami Sail Boat (Easy)",
+   "word_tr": "Yelkenli Kâğıt Tekne (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/coloring/bridge_workshop/medium/origami_sail_boat_medium.svg",
+   "type": "coloring",
+   "theme": "bridge_workshop",
+   "word_en": "Origami Sail Boat (Medium)",
+   "word_tr": "Yelkenli Kâğıt Tekne (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/coloring/bridge_workshop/easy/milestone_160_golden_boat_easy.svg",
+   "type": "coloring",
+   "theme": "bridge_workshop",
+   "word_en": "160th Pose Golden Paper Boat (Easy)",
+   "word_tr": "160. Poz Altın Kâğıt Tekne (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/coloring/bridge_workshop/medium/milestone_160_golden_boat_medium.svg",
+   "type": "coloring",
+   "theme": "bridge_workshop",
+   "word_en": "160th Pose Golden Paper Boat (Medium)",
+   "word_tr": "160. Poz Altın Kâğıt Tekne (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S36/ui/icons/paper_boat_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Paper Boat Icon",
+   "word_tr": "Kâğıt Tekne İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S36/ui/icons/wooden_bridge_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Wooden Bridge Icon",
+   "word_tr": "Ahşap Köprü İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S36/ui/icons/stream_waterwheel_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Stream Waterwheel Icon",
+   "word_tr": "Su Çarkı İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S36/ui/icons/milestone_160_boat_ribbon_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "160th Pose Golden Boat Ribbon Icon",
+   "word_tr": "160. Poz Altın Tekne Kurdelesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S36/brand/brand_57_paper_boat_bridge_crest.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "57th Crest — Paper Boat Stream & Bridge Workshop",
+   "word_tr": "57. Arma — Kâğıt Tekne Deresi ve Köprü Atölyesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S36/brand/brand_58_1800_svg_160_poses_seal.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "58th Seal — 1,800 Pure SVGs & 160 Umi/Babi Poses",
+   "word_tr": "58. Mühür — 1.800 Saf SVG ve 160. Umi/Babi Pozu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

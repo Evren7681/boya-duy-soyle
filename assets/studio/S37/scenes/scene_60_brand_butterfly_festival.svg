@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<!-- Jubilee Sky Celebrating 1,850 Pure SVGs & 60th Brand Emblem -->
+    <rect x="0" y="0" width="1600" height="520" fill="#BFE3F5"/>
+    <g transform="translate(800,175)">
+    <path d="M 0.0 -93.8 L 18.3 -68.3 L 46.9 -81.3 L 50.0 -50.0 L 81.3 -46.9 L 68.3 -18.3 L 93.8 0.0 L 68.3 18.3 L 81.3 46.9 L 50.0 50.0 L 46.9 81.3 L 18.3 68.3 L 0.0 93.8 L -18.3 68.3 L -46.9 81.3 L -50.0 50.0 L -81.3 46.9 L -68.3 18.3 L -93.8 0.0 L -68.3 -18.3 L -81.3 -46.9 L -50.0 -50.0 L -46.9 -81.3 L -18.3 -68.3 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="68" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-18" cy="-8" r="7" fill="#2B2A4C"/>
+    <circle cx="18" cy="-8" r="7" fill="#2B2A4C"/>
+    <path d="M -18 14 Q 0 28 18 14" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <path d="M 255.0 141.0 L 266.8 168.8 L 296.8 171.4 L 274.0 191.2 L 280.9 220.6 L 255.0 205.0 L 229.1 220.6 L 236.0 191.2 L 213.2 171.4 L 243.2 168.8 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 445.0 103.0 L 453.2 123.7 L 475.4 125.1 L 458.3 139.3 L 463.8 160.9 L 445.0 149.0 L 426.2 160.9 L 431.7 139.3 L 414.6 125.1 L 436.8 123.7 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1155.0 103.0 L 1163.2 123.7 L 1185.4 125.1 L 1168.3 139.3 L 1173.8 160.9 L 1155.0 149.0 L 1136.2 160.9 L 1141.7 139.3 L 1124.6 125.1 L 1146.8 123.7 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1345.0 141.0 L 1356.8 168.8 L 1386.8 171.4 L 1364.0 191.2 L 1370.9 220.6 L 1345.0 205.0 L 1319.1 220.6 L 1326.0 191.2 L 1303.2 171.4 L 1333.2 168.8 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Festive Garland Banner -->
+    <path d="M 90 250 Q 800 375 1510 250" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="240,282 320,295 275,365" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="440,312 520,320 478,392" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="655,332 735,336 694,408" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="865,336 945,332 906,408" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="1080,320 1160,312 1122,392" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="1280,295 1360,282 1325,365" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Conservatory Meadow & Festival Dome -->
+    <path d="M 0 515 Q 800 435 1600 515 L 1600 1000 L 0 1000 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(800,625) scale(1.62)">
+    <path d="M -215 95 A 215 215 0 0 1 215 95 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -145 95 A 145 215 0 0 1 145 95" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -68 95 A 68 215 0 0 1 68 95" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="-206" y1="15" x2="206" y2="15" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="-166" y1="-65" x2="166" y2="-65" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-136" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-235" y="95" width="470" height="58" rx="18" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -48 153 L -48 48 A 48 48 0 0 1 48 48 L 48 153 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Golden 60th Brand Butterfly Parade -->
+    <g transform="translate(325,655) scale(1.05)">
+    <ellipse cx="-68" cy="-34" rx="68" ry="48" transform="rotate(-18 -68 -34)" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="68" cy="-34" rx="68" ry="48" transform="rotate(18 68 -34)" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-52" cy="40" rx="50" ry="38" transform="rotate(18 -52 40)" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="52" cy="40" rx="50" ry="38" transform="rotate(-18 52 40)" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-74" cy="-38" r="18" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="74" cy="-38" r="18" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-54" cy="42" r="12" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="54" cy="42" r="12" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -12 -52 Q -30 -92 -48 -84" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 12 -52 Q 30 -92 48 -84" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-48" cy="-84" r="8" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="48" cy="-84" r="8" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-18" y="-44" width="36" height="122" rx="18" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-46" r="24" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-8" cy="-50" r="5" fill="#FFFFFF"/>
+    <circle cx="8" cy="-50" r="5" fill="#FFFFFF"/>
+    <path d="M -8 -36 Q 0 -28 8 -36" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  </g>
+    <g transform="translate(800,485) scale(1.32)">
+    <ellipse cx="-68" cy="-34" rx="68" ry="48" transform="rotate(-18 -68 -34)" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="68" cy="-34" rx="68" ry="48" transform="rotate(18 68 -34)" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-52" cy="40" rx="50" ry="38" transform="rotate(18 -52 40)" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="52" cy="40" rx="50" ry="38" transform="rotate(-18 52 40)" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-74" cy="-38" r="18" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="74" cy="-38" r="18" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-54" cy="42" r="12" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="54" cy="42" r="12" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -12 -52 Q -30 -92 -48 -84" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 12 -52 Q 30 -92 48 -84" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-48" cy="-84" r="8" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="48" cy="-84" r="8" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-18" y="-44" width="36" height="122" rx="18" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-46" r="24" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-8" cy="-50" r="5" fill="#FFFFFF"/>
+    <circle cx="8" cy="-50" r="5" fill="#FFFFFF"/>
+    <path d="M -8 -36 Q 0 -28 8 -36" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  </g>
+    <g transform="translate(1275,655) scale(1.05)">
+    <ellipse cx="-68" cy="-34" rx="68" ry="48" transform="rotate(-18 -68 -34)" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="68" cy="-34" rx="68" ry="48" transform="rotate(18 68 -34)" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-52" cy="40" rx="50" ry="38" transform="rotate(18 -52 40)" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="52" cy="40" rx="50" ry="38" transform="rotate(-18 52 40)" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-74" cy="-38" r="18" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="74" cy="-38" r="18" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-54" cy="42" r="12" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="54" cy="42" r="12" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -12 -52 Q -30 -92 -48 -84" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 12 -52 Q 30 -92 48 -84" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-48" cy="-84" r="8" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="48" cy="-84" r="8" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-18" y="-44" width="36" height="122" rx="18" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-46" r="24" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-8" cy="-50" r="5" fill="#FFFFFF"/>
+    <circle cx="8" cy="-50" r="5" fill="#FFFFFF"/>
+    <path d="M -8 -36 Q 0 -28 8 -36" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  </g>
+    <g transform="translate(215,865) scale(1.02)">
+    <line x1="0" y1="24" x2="0" y2="112" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-26" cy="76" rx="26" ry="14" transform="rotate(-24 -26 76)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="26" cy="76" rx="26" ry="14" transform="rotate(24 26 76)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-36" r="26" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="-12" r="26" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="22" cy="28" r="26" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-22" cy="28" r="26" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-34" cy="-12" r="26" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1385,865) scale(1.02)">
+    <line x1="0" y1="24" x2="0" y2="112" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-26" cy="76" rx="26" ry="14" transform="rotate(-24 -26 76)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="26" cy="76" rx="26" ry="14" transform="rotate(24 26 76)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-36" r="26" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="-12" r="26" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="22" cy="28" r="26" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-22" cy="28" r="26" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-34" cy="-12" r="26" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

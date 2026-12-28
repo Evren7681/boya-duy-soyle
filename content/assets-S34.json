@@ -1,0 +1,637 @@
+{
+ "version": 1,
+ "source": "c5fe152e-BDS_assets_S34.zip",
+ "sprint": "S34",
+ "items": [
+  {
+   "path": "assets/studio/S34/scenes/scene_sunny_windmill_hill.svg",
+   "type": "scene",
+   "theme": "windmill_hill",
+   "word_en": "Sunny Windmill Hill",
+   "word_tr": "Güneşli Rüzgâr Değirmeni Tepesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S34/scenes/scene_breezy_kite_meadow.svg",
+   "type": "scene",
+   "theme": "windmill_hill",
+   "word_en": "Breezy Kite Meadow",
+   "word_tr": "Rüzgârlı Uçurtma Çayırı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S34/scenes/scene_pinwheel_kite_workshop.svg",
+   "type": "scene",
+   "theme": "windmill_hill",
+   "word_en": "Pinwheel & Kite Workshop",
+   "word_tr": "Fırıldak ve Uçurtma Atölyesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S34/scenes/scene_1700_kite_star_festival.svg",
+   "type": "scene",
+   "theme": "windmill_hill",
+   "word_en": "1,700 Pure SVG & 150th Icon Kite Festival",
+   "word_tr": "1.700 Saf SVG & 150. İkon Uçurtma Şenliği",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S34/characters/char_umi_pinwheel_breeze.svg",
+   "type": "character",
+   "theme": "kite_meadow",
+   "word_en": "Pinwheel Breeze Umi",
+   "word_tr": "Rüzgârgüllü Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/characters/char_babi_kite_runner.svg",
+   "type": "character",
+   "theme": "kite_meadow",
+   "word_en": "Kite Runner Babi",
+   "word_tr": "Uçurtma Koşucusu Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/characters/char_umi_150_icon_kite_ribbon.svg",
+   "type": "character",
+   "theme": "kite_meadow",
+   "word_en": "76th Pose 150-Icon Kite Umi",
+   "word_tr": "76. Poz 150. İkon Uçurtmacı Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/characters/char_babi_152_windmill_wave.svg",
+   "type": "character",
+   "theme": "kite_meadow",
+   "word_en": "152nd Pose Windmill Captain Babi",
+   "word_tr": "152. Poz Değirmen Kaptanı Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/stickers/stk_wnd_cloud_bird.svg",
+   "type": "sticker",
+   "theme": "windmill_hill",
+   "word_en": "Puffy Cloud Bird",
+   "word_tr": "Puf Bulut Kuşu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/stickers/stk_wnd_meadow_bunny.svg",
+   "type": "sticker",
+   "theme": "windmill_hill",
+   "word_en": "Hoppy Meadow Bunny",
+   "word_tr": "Zıpzıp Çayır Tavşanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/stickers/stk_wnd_breeze_bee.svg",
+   "type": "sticker",
+   "theme": "windmill_hill",
+   "word_en": "Buzzy Breeze Bee",
+   "word_tr": "Vızvız Rüzgâr Arısı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/stickers/stk_wnd_ribbon_butterfly.svg",
+   "type": "sticker",
+   "theme": "windmill_hill",
+   "word_en": "Flutter Ribbon Butterfly",
+   "word_tr": "Fırfır Kelebek",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/stickers/stk_wnd_pond_dragonfly.svg",
+   "type": "sticker",
+   "theme": "windmill_hill",
+   "word_en": "Zippy Meadow Dragonfly",
+   "word_tr": "Pırpır Yusufçuk",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/stickers/stk_wnd_happy_swallow.svg",
+   "type": "sticker",
+   "theme": "windmill_hill",
+   "word_en": "Happy Breeze Swallow",
+   "word_tr": "Neşeli Kırlangıç",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/stickers/stk_kit_windmill_blades.svg",
+   "type": "sticker",
+   "theme": "kite_meadow",
+   "word_en": "Spinning Windmill Blades",
+   "word_tr": "Dönen Değirmen Kanadı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/stickers/stk_kit_rainbow_kite.svg",
+   "type": "sticker",
+   "theme": "kite_meadow",
+   "word_en": "Rainbow Diamond Kite",
+   "word_tr": "Gökkuşağı Elmas Uçurtma",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/stickers/stk_kit_color_pinwheel.svg",
+   "type": "sticker",
+   "theme": "kite_meadow",
+   "word_en": "Colorful Pinwheel",
+   "word_tr": "Renkli Rüzgârgülü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/stickers/stk_kit_ribbon_windsock.svg",
+   "type": "sticker",
+   "theme": "kite_meadow",
+   "word_en": "Ribbon Windsock",
+   "word_tr": "Kurdeleli Rüzgâr Çorabı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/stickers/stk_kit_wooden_spool.svg",
+   "type": "sticker",
+   "theme": "kite_meadow",
+   "word_en": "Wooden Kite Spool",
+   "word_tr": "Ahşap İp Makarası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/stickers/stk_kit_flower_fence.svg",
+   "type": "sticker",
+   "theme": "kite_meadow",
+   "word_en": "Flowery Meadow Fence",
+   "word_tr": "Çiçekli Çayır Çiti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/stickers/stk_badge_1700_pure_svg_kite.svg",
+   "type": "sticker",
+   "theme": "kite_meadow",
+   "word_en": "1,700 Pure SVG Kite Badge",
+   "word_tr": "1.700 Saf SVG Uçurtma Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/stickers/stk_badge_150_ui_icon_star.svg",
+   "type": "sticker",
+   "theme": "kite_meadow",
+   "word_en": "150th UI Icon Star Badge",
+   "word_tr": "150. UI İkonu Altın Yıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/stickers/stk_badge_680_coloring_windmill.svg",
+   "type": "sticker",
+   "theme": "kite_meadow",
+   "word_en": "680 Coloring Windmill Badge",
+   "word_tr": "680 Boyama Değirmen Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/stickers/stk_badge_93_breeze_explorer.svg",
+   "type": "sticker",
+   "theme": "kite_meadow",
+   "word_en": "93rd Room Breeze Explorer",
+   "word_tr": "93. Oda Rüzgâr Kâşifi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/coloring/windmill_hill/easy/sunny_windmill_tower_easy.svg",
+   "type": "coloring",
+   "theme": "windmill_hill",
+   "word_en": "Sunny Windmill Tower (Easy)",
+   "word_tr": "Güneşli Rüzgâr Değirmeni (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/coloring/windmill_hill/medium/sunny_windmill_tower_medium.svg",
+   "type": "coloring",
+   "theme": "windmill_hill",
+   "word_en": "Sunny Windmill Tower (Medium)",
+   "word_tr": "Güneşli Rüzgâr Değirmeni (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/coloring/windmill_hill/easy/spinning_pinwheel_stick_easy.svg",
+   "type": "coloring",
+   "theme": "windmill_hill",
+   "word_en": "Spinning Pinwheel (Easy)",
+   "word_tr": "Dönen Rüzgârgülü (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/coloring/windmill_hill/medium/spinning_pinwheel_stick_medium.svg",
+   "type": "coloring",
+   "theme": "windmill_hill",
+   "word_en": "Spinning Pinwheel (Medium)",
+   "word_tr": "Dönen Rüzgârgülü (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/coloring/windmill_hill/easy/breezy_weather_vane_easy.svg",
+   "type": "coloring",
+   "theme": "windmill_hill",
+   "word_en": "Breezy Weather Vane (Easy)",
+   "word_tr": "Horozlu Rüzgâr Gülü (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/coloring/windmill_hill/medium/breezy_weather_vane_medium.svg",
+   "type": "coloring",
+   "theme": "windmill_hill",
+   "word_en": "Breezy Weather Vane (Medium)",
+   "word_tr": "Horozlu Rüzgâr Gülü (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/coloring/windmill_hill/easy/meadow_ribbon_windsock_easy.svg",
+   "type": "coloring",
+   "theme": "windmill_hill",
+   "word_en": "Meadow Ribbon Windsock (Easy)",
+   "word_tr": "Kurdeleli Rüzgâr Çorabı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/coloring/windmill_hill/medium/meadow_ribbon_windsock_medium.svg",
+   "type": "coloring",
+   "theme": "windmill_hill",
+   "word_en": "Meadow Ribbon Windsock (Medium)",
+   "word_tr": "Kurdeleli Rüzgâr Çorabı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/coloring/windmill_hill/easy/windmill_picnic_wagon_easy.svg",
+   "type": "coloring",
+   "theme": "windmill_hill",
+   "word_en": "Windmill Picnic Wagon (Easy)",
+   "word_tr": "Değirmen Piknik Arabası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/coloring/windmill_hill/medium/windmill_picnic_wagon_medium.svg",
+   "type": "coloring",
+   "theme": "windmill_hill",
+   "word_en": "Windmill Picnic Wagon (Medium)",
+   "word_tr": "Değirmen Piknik Arabası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/coloring/kite_meadow/easy/rainbow_diamond_kite_easy.svg",
+   "type": "coloring",
+   "theme": "kite_meadow",
+   "word_en": "Rainbow Diamond Kite (Easy)",
+   "word_tr": "Gökkuşağı Elmas Uçurtma (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/coloring/kite_meadow/medium/rainbow_diamond_kite_medium.svg",
+   "type": "coloring",
+   "theme": "kite_meadow",
+   "word_en": "Rainbow Diamond Kite (Medium)",
+   "word_tr": "Gökkuşağı Elmas Uçurtma (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/coloring/kite_meadow/easy/smiling_fish_kite_easy.svg",
+   "type": "coloring",
+   "theme": "kite_meadow",
+   "word_en": "Smiling Fish Kite (Easy)",
+   "word_tr": "Gülümseyen Balık Uçurtma (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/coloring/kite_meadow/medium/smiling_fish_kite_medium.svg",
+   "type": "coloring",
+   "theme": "kite_meadow",
+   "word_en": "Smiling Fish Kite (Medium)",
+   "word_tr": "Gülümseyen Balık Uçurtma (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/coloring/kite_meadow/easy/butterfly_wing_kite_easy.svg",
+   "type": "coloring",
+   "theme": "kite_meadow",
+   "word_en": "Butterfly Wing Kite (Easy)",
+   "word_tr": "Kelebek Kanatlı Uçurtma (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/coloring/kite_meadow/medium/butterfly_wing_kite_medium.svg",
+   "type": "coloring",
+   "theme": "kite_meadow",
+   "word_en": "Butterfly Wing Kite (Medium)",
+   "word_tr": "Kelebek Kanatlı Uçurtma (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/coloring/kite_meadow/easy/wooden_kite_spool_easy.svg",
+   "type": "coloring",
+   "theme": "kite_meadow",
+   "word_en": "Wooden Kite Spool (Easy)",
+   "word_tr": "Ahşap Uçurtma Makarası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/coloring/kite_meadow/medium/wooden_kite_spool_medium.svg",
+   "type": "coloring",
+   "theme": "kite_meadow",
+   "word_en": "Wooden Kite Spool (Medium)",
+   "word_tr": "Ahşap Uçurtma Makarası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/coloring/kite_meadow/easy/festival_1700_star_kite_easy.svg",
+   "type": "coloring",
+   "theme": "kite_meadow",
+   "word_en": "1,700 Star Festival Kite (Easy)",
+   "word_tr": "1.700 Yıldız Şenliği Uçurtması (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/coloring/kite_meadow/medium/festival_1700_star_kite_medium.svg",
+   "type": "coloring",
+   "theme": "kite_meadow",
+   "word_en": "1,700 Star Festival Kite (Medium)",
+   "word_tr": "1.700 Yıldız Şenliği Uçurtması (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S34/ui/icons/windmill_blades_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Windmill Blades Icon",
+   "word_tr": "Rüzgâr Değirmeni İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S34/ui/icons/rainbow_kite_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Rainbow Kite Icon",
+   "word_tr": "Gökkuşağı Uçurtma İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S34/ui/icons/breeze_pinwheel_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Breeze Pinwheel Icon",
+   "word_tr": "Rüzgârgülü İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S34/ui/icons/milestone_150_icon_ribbon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "150th UI Icon Star Ribbon",
+   "word_tr": "150. UI İkonu Yıldız Kurdelesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S34/brand/brand_53_windmill_kite_crest.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "53rd Brand Emblem — Windmill & Kite Crest",
+   "word_tr": "53. Marka Arması — Minik Rüzgâr Değirmeni & Uçurtma Çayırı Arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S34/brand/brand_54_1700_svg_150_icon_seal.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "54th Brand Emblem — 1,700 Pure SVG & 150th Icon Seal",
+   "word_tr": "54. Marka Arması — 1.700 Saf SVG & 150. İkon Altın Mührü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

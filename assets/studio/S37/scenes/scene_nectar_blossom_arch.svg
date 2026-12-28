@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<!-- Sunny Garden Path & Blossom Arch -->
+    <rect x="0" y="0" width="1600" height="510" fill="#BFE3F5"/>
+    <g transform="translate(800,165)">
+    <path d="M 0.0 -77.3 L 15.1 -56.3 L 38.6 -66.9 L 41.2 -41.2 L 66.9 -38.6 L 56.3 -15.1 L 77.3 0.0 L 56.3 15.1 L 66.9 38.6 L 41.2 41.2 L 38.6 66.9 L 15.1 56.3 L 0.0 77.3 L -15.1 56.3 L -38.6 66.9 L -41.2 41.2 L -66.9 38.6 L -56.3 15.1 L -77.3 0.0 L -56.3 -15.1 L -66.9 -38.6 L -41.2 -41.2 L -38.6 -66.9 L -15.1 -56.3 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="56" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-18" cy="-8" r="7" fill="#2B2A4C"/>
+    <circle cx="18" cy="-8" r="7" fill="#2B2A4C"/>
+    <path d="M -18 14 Q 0 28 18 14" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <rect x="0" y="510" width="1600" height="490" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 615 1000 Q 740 765 735 510 L 865 510 Q 860 765 985 1000 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Giant Curved Blossom Trellis Arch -->
+    <path d="M 305 865 L 305 495 A 495 365 0 0 1 1295 495 L 1295 865 L 1215 865 L 1215 495 A 415 285 0 0 0 385 495 L 385 865 Z" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Flowers Blooming Around the Arch -->
+    <g transform="translate(345,485) scale(1.05)">
+    <line x1="0" y1="24" x2="0" y2="112" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-26" cy="76" rx="26" ry="14" transform="rotate(-24 -26 76)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="26" cy="76" rx="26" ry="14" transform="rotate(24 26 76)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-36" r="26" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="-12" r="26" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="22" cy="28" r="26" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-22" cy="28" r="26" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-34" cy="-12" r="26" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(475,295) scale(1.05)">
+    <line x1="0" y1="24" x2="0" y2="112" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-26" cy="76" rx="26" ry="14" transform="rotate(-24 -26 76)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="26" cy="76" rx="26" ry="14" transform="rotate(24 26 76)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-36" r="26" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="-12" r="26" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="22" cy="28" r="26" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-22" cy="28" r="26" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-34" cy="-12" r="26" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="22" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(800,195) scale(1.12)">
+    <line x1="0" y1="24" x2="0" y2="112" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-26" cy="76" rx="26" ry="14" transform="rotate(-24 -26 76)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="26" cy="76" rx="26" ry="14" transform="rotate(24 26 76)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-36" r="26" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="-12" r="26" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="22" cy="28" r="26" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-22" cy="28" r="26" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-34" cy="-12" r="26" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1125,295) scale(1.05)">
+    <line x1="0" y1="24" x2="0" y2="112" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-26" cy="76" rx="26" ry="14" transform="rotate(-24 -26 76)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="26" cy="76" rx="26" ry="14" transform="rotate(24 26 76)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-36" r="26" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="-12" r="26" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="22" cy="28" r="26" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-22" cy="28" r="26" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-34" cy="-12" r="26" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1255,485) scale(1.05)">
+    <line x1="0" y1="24" x2="0" y2="112" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-26" cy="76" rx="26" ry="14" transform="rotate(-24 -26 76)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="26" cy="76" rx="26" ry="14" transform="rotate(24 26 76)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-36" r="26" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="-12" r="26" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="22" cy="28" r="26" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-22" cy="28" r="26" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-34" cy="-12" r="26" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="22" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Butterflies & Magnifying Bench -->
+    <g transform="translate(585,545) scale(0.92)">
+    <ellipse cx="-68" cy="-34" rx="68" ry="48" transform="rotate(-18 -68 -34)" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="68" cy="-34" rx="68" ry="48" transform="rotate(18 68 -34)" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-52" cy="40" rx="50" ry="38" transform="rotate(18 -52 40)" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="52" cy="40" rx="50" ry="38" transform="rotate(-18 52 40)" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-74" cy="-38" r="18" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="74" cy="-38" r="18" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-54" cy="42" r="12" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="54" cy="42" r="12" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -12 -52 Q -30 -92 -48 -84" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 12 -52 Q 30 -92 48 -84" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-48" cy="-84" r="8" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="48" cy="-84" r="8" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-18" y="-44" width="36" height="122" rx="18" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-46" r="24" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-8" cy="-50" r="5" fill="#FFFFFF"/>
+    <circle cx="8" cy="-50" r="5" fill="#FFFFFF"/>
+    <path d="M -8 -36 Q 0 -28 8 -36" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  </g>
+    <g transform="translate(1015,525) scale(0.92)">
+    <ellipse cx="-68" cy="-34" rx="68" ry="48" transform="rotate(-18 -68 -34)" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="68" cy="-34" rx="68" ry="48" transform="rotate(18 68 -34)" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-52" cy="40" rx="50" ry="38" transform="rotate(18 -52 40)" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="52" cy="40" rx="50" ry="38" transform="rotate(-18 52 40)" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-74" cy="-38" r="18" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="74" cy="-38" r="18" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-54" cy="42" r="12" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="54" cy="42" r="12" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -12 -52 Q -30 -92 -48 -84" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 12 -52 Q 30 -92 48 -84" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-48" cy="-84" r="8" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="48" cy="-84" r="8" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-18" y="-44" width="36" height="122" rx="18" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-46" r="24" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-8" cy="-50" r="5" fill="#FFFFFF"/>
+    <circle cx="8" cy="-50" r="5" fill="#FFFFFF"/>
+    <path d="M -8 -36 Q 0 -28 8 -36" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  </g>
+    <g transform="translate(345,815) scale(0.78)">
+    <path d="M 0 -58 Q 48 6 42 36 A 42 42 0 1 1 -42 36 Q -48 6 0 -58 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-14" cy="22" r="10" fill="#FFFFFF"/>
+    <circle cx="-16" cy="-4" r="5" fill="#FFFFFF"/>
+  </g>
+    <g transform="translate(1255,815) scale(0.78)">
+    <path d="M 0 -58 Q 48 6 42 36 A 42 42 0 1 1 -42 36 Q -48 6 0 -58 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-14" cy="22" r="10" fill="#FFFFFF"/>
+    <circle cx="-16" cy="-4" r="5" fill="#FFFFFF"/>
+  </g>
+</svg>

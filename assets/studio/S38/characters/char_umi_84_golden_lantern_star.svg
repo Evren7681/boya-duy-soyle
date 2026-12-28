@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="520" r="420" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 225.0 205.0 L 235.6 230.4 L 263.0 232.6 L 242.1 250.6 L 248.5 277.4 L 225.0 263.0 L 201.5 277.4 L 207.9 250.6 L 187.0 232.6 L 214.4 230.4 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 799.0 205.0 L 809.6 230.4 L 837.0 232.6 L 816.1 250.6 L 822.5 277.4 L 799.0 263.0 L 775.5 277.4 L 781.9 250.6 L 761.0 232.6 L 788.4 230.4 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <ellipse cx="378" cy="248" rx="64" ry="118" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="378" cy="260" rx="32" ry="70" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="646" cy="248" rx="64" ry="118" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="646" cy="260" rx="32" ry="70" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- 1,900 Milestone Star Crown -->
+        <polygon points="410,295 446,195 512,248 578,195 614,295" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="252" r="24" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Umi Face -->
+        <circle cx="512" cy="438" r="168" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="476" rx="110" ry="80" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="448" cy="416" r="18" fill="#2B2A4C"/>
+        <circle cx="443" cy="410" r="6" fill="#FFFFFF"/>
+        <circle cx="576" cy="416" r="18" fill="#2B2A4C"/>
+        <circle cx="571" cy="410" r="6" fill="#FFFFFF"/>
+        <circle cx="404" cy="462" r="20" fill="#F48FB1"/>
+        <circle cx="620" cy="462" r="20" fill="#F48FB1"/>
+        <ellipse cx="512" cy="454" rx="18" ry="12" fill="#2B2A4C"/>
+        <path d="M 476 492 Q 512 526 548 492" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Festival Tunic & Giant Golden Lantern -->
+        <rect x="372" y="596" width="280" height="260" rx="100" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(512,745) scale(0.92)">
+    <path d="M 0 -132 L 0 -92" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -32 -92 A 32 24 0 0 1 32 -92" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-46" y="-92" width="92" height="22" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="86" ry="78" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="44" ry="78" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="24" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-42" y="72" width="84" height="22" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="0" y1="94" x2="0" y2="136" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,126 -16,158 16,158" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

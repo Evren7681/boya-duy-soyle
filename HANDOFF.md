@@ -13,6 +13,11 @@
 
 ## Tamamlanan son 3 iş
 
+0. **Studio S34–S39 içe aktarma (main'de, sürüm artmadı; sonraki sürümle yayına çıkar)**
+   - 6 paket, 300 varlık, 0 red; kod yok, çalıştırılmadı. Şartnameye aykırı: paket başına 33–35 (rozet çıkartmaları, adlarda üretim numarası, tema klasörsüz sayfa); şartname Studio'ya henüz iletilmedi.
+   - Boyama 660 → 780 (12 yeni tema `tools/studio-boyama.mjs` `TEMA`'da: windmill_hill→weather, kite_meadow→air, apple_orchard→fruits, jam_kitchen/daisy_tea_house→kitchen, paper_boat_stream→water, bridge_workshop/lantern_workshop→makers, butterfly_conservatory/firefly_trail→bugs, dewdrop_garden→plants, picnic_meadow→meals). `adTemiz` genişletildi (arma, milestone, icon, pose, jübile, baştaki/sondaki bağlaç).
+   - **Bekleyen:** S34–S39 çıkartma/sahneleri Keşif'e alınmadı, `atolye37` "Yeni!" rafına eklenmedi (Keşif odası olmadan sayfa bitince çıkartma veremez; ikisi birlikte yapılmalı).
+
 1. **`.127` Sprint 38 (kullanıcı: "önerinden devam et" → 1 · 2 · O1 · A · B)**
    - **O1 (`atolye38.js`):** her Keşif odasında `#ksOyna` "▶ Oyna": Umi odadaki kartlardan birini sorar ("Where is the dolphin?"), çocuk dokunur; 3 soru, bant `#ksSoru` (yapışkan). Yanlış yok: başka karta dokunulunca o kartın sesi çalmaz, "keşfedildi" sayılmaz, doğrusu parlar (`.ks-dogru`) ve Umi adını söyler. Doğru dokunuş Keşif'in kendi işleyicisine gider. Kayıt `P.at38.log`.
    - **A:** oyun bitince `#ksGez`: aynı konuda başka oda (`KOMSU`: liman↔denizalti, sato↔masal, carsi↔esnaf, ekspres↔uzay, agacev↔gozlem, comlek↔muze; yoksa en az gezilen oda), tek dokunuşla geçilir.

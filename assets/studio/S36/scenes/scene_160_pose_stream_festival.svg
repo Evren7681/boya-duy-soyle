@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<!-- Festive Sky Celebrating 1,800 Pure SVGs & 160 Umi/Babi Poses -->
+    <rect x="0" y="0" width="1600" height="520" fill="#BFE3F5"/>
+    <g transform="translate(800,185)">
+    <path d="M 0.0 -96.6 L 18.8 -70.3 L 48.3 -83.7 L 51.5 -51.5 L 83.7 -48.3 L 70.3 -18.8 L 96.6 0.0 L 70.3 18.8 L 83.7 48.3 L 51.5 51.5 L 48.3 83.7 L 18.8 70.3 L 0.0 96.6 L -18.8 70.3 L -48.3 83.7 L -51.5 51.5 L -83.7 48.3 L -70.3 18.8 L -96.6 0.0 L -70.3 -18.8 L -83.7 -48.3 L -51.5 -51.5 L -48.3 -83.7 L -18.8 -70.3 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="70" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-18" cy="-8" r="7" fill="#2B2A4C"/>
+    <circle cx="18" cy="-8" r="7" fill="#2B2A4C"/>
+    <path d="M -18 14 Q 0 28 18 14" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <path d="M 265.0 141.0 L 276.8 168.8 L 306.8 171.4 L 284.0 191.2 L 290.9 220.6 L 265.0 205.0 L 239.1 220.6 L 246.0 191.2 L 223.2 171.4 L 253.2 168.8 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 445.0 103.0 L 453.2 123.7 L 475.4 125.1 L 458.3 139.3 L 463.8 160.9 L 445.0 149.0 L 426.2 160.9 L 431.7 139.3 L 414.6 125.1 L 436.8 123.7 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1155.0 103.0 L 1163.2 123.7 L 1185.4 125.1 L 1168.3 139.3 L 1173.8 160.9 L 1155.0 149.0 L 1136.2 160.9 L 1141.7 139.3 L 1124.6 125.1 L 1146.8 123.7 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1335.0 141.0 L 1346.8 168.8 L 1376.8 171.4 L 1354.0 191.2 L 1360.9 220.6 L 1335.0 205.0 L 1309.1 220.6 L 1316.0 191.2 L 1293.2 171.4 L 1323.2 168.8 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Festive Bunting Across Stream -->
+    <path d="M 90 250 Q 800 375 1510 250" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="240,282 320,295 275,365" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="440,312 520,320 478,392" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="655,332 735,336 694,408" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="865,336 945,332 906,408" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="1080,320 1160,312 1122,392" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="1280,295 1360,282 1325,365" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Green Banks & Sparkling Festival Stream -->
+    <path d="M 0 515 Q 800 435 1600 515 L 1600 1000 L 0 1000 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 655 Q 800 575 1600 655 L 1600 1000 L 0 1000 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Grand Festival Arch Bridge -->
+    <g transform="translate(800,595) scale(1.52)">
+    <!-- Stone Abutments -->
+    <rect x="-220" y="20" width="76" height="84" rx="18" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="144" y="20" width="76" height="84" rx="18" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Curved Wooden Arch Deck -->
+    <path d="M -215 38 Q 0 -76 215 38 L 215 76 Q 0 -28 -215 76 Z" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Railings & Posts -->
+    <path d="M -195 -12 Q 0 -116 195 -12" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-188" y="-20" width="22" height="68" rx="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-98" y="-62" width="22" height="68" rx="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-11" y="-76" width="22" height="66" rx="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="76" y="-62" width="22" height="68" rx="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="166" y="-20" width="22" height="68" rx="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Cute Lanterns on Bridge Ends -->
+    <circle cx="-177" cy="-32" r="14" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="177" cy="-32" r="14" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Golden 160th Pose Paper Boat Parade -->
+    <g transform="translate(355,835) scale(0.96)">
+    <!-- Little Mast & Flag -->
+    <line x1="0" y1="-98" x2="0" y2="-136" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-136 52,-118 0,-100" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Origami Center Peak -->
+    <polygon points="0,-104 -68,14 68,14" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Folded Side Hull -->
+    <polygon points="-118,6 118,6 76,68 -76,68" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="-118,6 -52,6 -76,68" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="118,6 52,6 76,68" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Gentle Ripple Underneath -->
+    <path d="M -92 84 Q -46 72 0 84 Q 46 96 92 84" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  </g>
+    <g transform="translate(800,820) scale(1.24)">
+    <!-- Little Mast & Flag -->
+    <line x1="0" y1="-98" x2="0" y2="-136" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-136 52,-118 0,-100" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Origami Center Peak -->
+    <polygon points="0,-104 -68,14 68,14" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Folded Side Hull -->
+    <polygon points="-118,6 118,6 76,68 -76,68" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="-118,6 -52,6 -76,68" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="118,6 52,6 76,68" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Gentle Ripple Underneath -->
+    <path d="M -92 84 Q -46 72 0 84 Q 46 96 92 84" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  </g>
+    <g transform="translate(1245,835) scale(0.96)">
+    <!-- Little Mast & Flag -->
+    <line x1="0" y1="-98" x2="0" y2="-136" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-136 52,-118 0,-100" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Origami Center Peak -->
+    <polygon points="0,-104 -68,14 68,14" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Folded Side Hull -->
+    <polygon points="-118,6 118,6 76,68 -76,68" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="-118,6 -52,6 -76,68" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="118,6 52,6 76,68" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Gentle Ripple Underneath -->
+    <path d="M -92 84 Q -46 72 0 84 Q 46 96 92 84" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  </g>
+    <g transform="translate(175,910) scale(0.88)">
+    <path d="M 0 0 L 74 -18 A 78 44 0 1 1 68 -30 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-16" cy="-16" r="18" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+           <circle cx="14" cy="-16" r="18" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+           <circle cx="0" cy="-26" r="18" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+           <circle cx="0" cy="-16" r="10" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1425,910) scale(0.88)">
+    <path d="M 0 0 L 74 -18 A 78 44 0 1 1 68 -30 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-16" cy="-16" r="18" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+           <circle cx="14" cy="-16" r="18" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+           <circle cx="0" cy="-26" r="18" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+           <circle cx="0" cy="-16" r="10" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<!-- Wide Breezy Sky -->
+    <rect x="0" y="0" width="1600" height="700" fill="#BFE3F5"/>
+    <g transform="translate(1365,160)">
+    <path d="M 0.0 -77.3 L 15.1 -56.3 L 38.6 -66.9 L 41.2 -41.2 L 66.9 -38.6 L 56.3 -15.1 L 77.3 0.0 L 56.3 15.1 L 66.9 38.6 L 41.2 41.2 L 38.6 66.9 L 15.1 56.3 L 0.0 77.3 L -15.1 56.3 L -38.6 66.9 L -41.2 41.2 L -66.9 38.6 L -56.3 15.1 L -77.3 0.0 L -56.3 -15.1 L -66.9 -38.6 L -41.2 -41.2 L -38.6 -66.9 L -15.1 -56.3 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="56" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-18" cy="-8" r="7" fill="#2B2A4C"/>
+    <circle cx="18" cy="-8" r="7" fill="#2B2A4C"/>
+    <path d="M -18 14 Q 0 28 18 14" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Gentle Breeze Ribbons in Sky -->
+    <path d="M 165 215 Q 320 175 465 215" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 655 155 Q 820 115 985 155" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Meadow Hills -->
+    <path d="M 0 695 Q 480 575 960 675 Q 1300 745 1600 635 L 1600 1000 L 0 1000 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Wooden Meadow Fence -->
+    <rect x="115" y="755" width="1370" height="24" rx="10" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="115" y="815" width="1370" height="24" rx="10" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="195" y="715" width="38" height="170" rx="14" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="575" y="715" width="38" height="170" rx="14" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="985" y="715" width="38" height="170" rx="14" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1365" y="715" width="38" height="170" rx="14" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Trio of Soaring Rainbow Kites -->
+    <g transform="translate(365,335) scale(1.15)">
+    <!-- Flowing Tail & Bows -->
+    <path d="M 0 92 Q 32 132 -8 172 Q -38 206 14 238" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="8,136 32,126 32,148" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="8,136 -16,126 -16,148" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="-8,184 16,174 16,196" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="-8,184 -32,174 -32,196" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- 4-Quadrant Diamond Kite -->
+    <polygon points="0,-104 -74,-10 0,-10" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-104 74,-10 0,-10" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-10 -74,-10 0,92" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-10 74,-10 0,92" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-10" r="14" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(800,265) scale(1.32)">
+    <!-- Flowing Tail & Bows -->
+    <path d="M 0 92 Q 32 132 -8 172 Q -38 206 14 238" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="8,136 32,126 32,148" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="8,136 -16,126 -16,148" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="-8,184 16,174 16,196" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="-8,184 -32,174 -32,196" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- 4-Quadrant Diamond Kite -->
+    <polygon points="0,-104 -74,-10 0,-10" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-104 74,-10 0,-10" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-10 -74,-10 0,92" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-10 74,-10 0,92" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-10" r="14" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1215,365) scale(1.05)">
+    <!-- Flowing Tail & Bows -->
+    <path d="M 0 92 Q 32 132 -8 172 Q -38 206 14 238" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="8,136 32,126 32,148" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="8,136 -16,126 -16,148" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="-8,184 16,174 16,196" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="-8,184 -32,174 -32,196" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- 4-Quadrant Diamond Kite -->
+    <polygon points="0,-104 -74,-10 0,-10" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-104 74,-10 0,-10" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-10 -74,-10 0,92" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-10 74,-10 0,92" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-10" r="14" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Windsock & Pinwheel -->
+    <g transform="translate(275,675) scale(0.88)">
+    <rect x="-92" y="-110" width="20" height="236" rx="8" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-82" cy="-114" r="16" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="-72,-92 -18,-86 -18,-18 -72,-12" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="-18,-86 36,-78 36,-26 -18,-18" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="36,-78 86,-70 86,-34 36,-26" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 86 -64 Q 116 -76 138 -62" fill="none" stroke="#FFD45C" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 86 -52 Q 120 -58 144 -48" fill="none" stroke="#F48FB1" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 86 -40 Q 116 -36 138 -30" fill="none" stroke="#A3E2C8" stroke-width="6" stroke-linecap="round"/>
+  </g>
+    <g transform="translate(1295,715) scale(0.85)">
+    <rect x="-10" y="0" width="20" height="145" rx="8" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,0 0,-96 68,-68" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,0 96,0 68,68" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,0 0,96 -68,68" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,0 -96,0 -68,-68" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="22" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="10" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

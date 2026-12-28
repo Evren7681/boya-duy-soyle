@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<path id="r01" d="M 185 575 L 839 575 L 745 815 L 279 815 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r02" d="M 195 545 A 317 245 0 0 1 829 545 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r03" d="M 185 525 L 839 525 Q 869 525 869 555 L 869 563 Q 869 593 839 593 L 185 593 Q 155 593 155 563 L 155 555 Q 155 525 185 525 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r04" d="M 329 445 A 56 56 0 1 0 441 445 A 56 56 0 1 0 329 445 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r05" d="M 454 395 A 58 58 0 1 0 570 395 A 58 58 0 1 0 454 395 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r06" d="M 583 445 A 56 56 0 1 0 695 445 A 56 56 0 1 0 583 445 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r07" d="M 239 245 A 56 56 0 1 0 351 245 A 56 56 0 1 0 239 245 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r08" d="M 450 205 A 62 62 0 1 0 574 205 A 62 62 0 1 0 450 205 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r09" d="M 673 245 A 56 56 0 1 0 785 245 A 56 56 0 1 0 673 245 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r10" d="M 512.0 633.0 L 528.5 672.3 L 571.0 675.8 L 538.6 703.7 L 548.4 745.2 L 512.0 723.0 L 475.6 745.2 L 485.4 703.7 L 453.0 675.8 L 495.5 672.3 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r11" d="M 295 815 L 729 815 Q 749 815 749 835 L 749 851 Q 749 871 729 871 L 295 871 Q 275 871 275 851 L 275 835 Q 275 815 295 815 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

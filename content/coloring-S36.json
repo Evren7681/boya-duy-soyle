@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "fd56e19e-BDS_assets_S36.zip",
+ "sprint": "S36",
+ "pages": [
+  {
+   "id": "origami_paper_boat_easy",
+   "path": "assets/studio/S36/coloring/paper_boat_stream/easy/origami_paper_boat_easy.svg",
+   "theme": "paper_boat_stream",
+   "difficulty": "easy",
+   "word_en": "Origami Paper Boat (Easy)",
+   "word_tr": "Kâğıt Tekne (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "origami_paper_boat_medium",
+   "path": "assets/studio/S36/coloring/paper_boat_stream/medium/origami_paper_boat_medium.svg",
+   "theme": "paper_boat_stream",
+   "difficulty": "medium",
+   "word_en": "Origami Paper Boat (Medium)",
+   "word_tr": "Kâğıt Tekne (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "lily_pad_frog_easy",
+   "path": "assets/studio/S36/coloring/paper_boat_stream/easy/lily_pad_frog_easy.svg",
+   "theme": "paper_boat_stream",
+   "difficulty": "easy",
+   "word_en": "Lily Pad Frog (Easy)",
+   "word_tr": "Nilüfer Kurbağası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "lily_pad_frog_medium",
+   "path": "assets/studio/S36/coloring/paper_boat_stream/medium/lily_pad_frog_medium.svg",
+   "theme": "paper_boat_stream",
+   "difficulty": "medium",
+   "word_en": "Lily Pad Frog (Medium)",
+   "word_tr": "Nilüfer Kurbağası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "sunny_stream_duckling_easy",
+   "path": "assets/studio/S36/coloring/paper_boat_stream/easy/sunny_stream_duckling_easy.svg",
+   "theme": "paper_boat_stream",
+   "difficulty": "easy",
+   "word_en": "Sunny Stream Duckling (Easy)",
+   "word_tr": "Neşeli Dere Ördeği (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "sunny_stream_duckling_medium",
+   "path": "assets/studio/S36/coloring/paper_boat_stream/medium/sunny_stream_duckling_medium.svg",
+   "theme": "paper_boat_stream",
+   "difficulty": "medium",
+   "word_en": "Sunny Stream Duckling (Medium)",
+   "word_tr": "Neşeli Dere Ördeği (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "pebble_river_turtle_easy",
+   "path": "assets/studio/S36/coloring/paper_boat_stream/easy/pebble_river_turtle_easy.svg",
+   "theme": "paper_boat_stream",
+   "difficulty": "easy",
+   "word_en": "Pebble River Turtle (Easy)",
+   "word_tr": "Çakıl Taşı Kaplumbağası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "pebble_river_turtle_medium",
+   "path": "assets/studio/S36/coloring/paper_boat_stream/medium/pebble_river_turtle_medium.svg",
+   "theme": "paper_boat_stream",
+   "difficulty": "medium",
+   "word_en": "Pebble River Turtle (Medium)",
+   "word_tr": "Çakıl Taşı Kaplumbağası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "paper_boat_parade_easy",
+   "path": "assets/studio/S36/coloring/paper_boat_stream/easy/paper_boat_parade_easy.svg",
+   "theme": "paper_boat_stream",
+   "difficulty": "easy",
+   "word_en": "Paper Boat Parade (Easy)",
+   "word_tr": "Kâğıt Tekne Geçidi (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "paper_boat_parade_medium",
+   "path": "assets/studio/S36/coloring/paper_boat_stream/medium/paper_boat_parade_medium.svg",
+   "theme": "paper_boat_stream",
+   "difficulty": "medium",
+   "word_en": "Paper Boat Parade (Medium)",
+   "word_tr": "Kâğıt Tekne Geçidi (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "wooden_arch_bridge_easy",
+   "path": "assets/studio/S36/coloring/bridge_workshop/easy/wooden_arch_bridge_easy.svg",
+   "theme": "bridge_workshop",
+   "difficulty": "easy",
+   "word_en": "Wooden Arch Bridge (Easy)",
+   "word_tr": "Ahşap Kemer Köprü (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "wooden_arch_bridge_medium",
+   "path": "assets/studio/S36/coloring/bridge_workshop/medium/wooden_arch_bridge_medium.svg",
+   "theme": "bridge_workshop",
+   "difficulty": "medium",
+   "word_en": "Wooden Arch Bridge (Medium)",
+   "word_tr": "Ahşap Kemer Köprü (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "spinning_waterwheel_easy",
+   "path": "assets/studio/S36/coloring/bridge_workshop/easy/spinning_waterwheel_easy.svg",
+   "theme": "bridge_workshop",
+   "difficulty": "easy",
+   "word_en": "Spinning Waterwheel (Easy)",
+   "word_tr": "Dönen Su Çarkı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "spinning_waterwheel_medium",
+   "path": "assets/studio/S36/coloring/bridge_workshop/medium/spinning_waterwheel_medium.svg",
+   "theme": "bridge_workshop",
+   "difficulty": "medium",
+   "word_en": "Spinning Waterwheel (Medium)",
+   "word_tr": "Dönen Su Çarkı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "bridge_lantern_post_easy",
+   "path": "assets/studio/S36/coloring/bridge_workshop/easy/bridge_lantern_post_easy.svg",
+   "theme": "bridge_workshop",
+   "difficulty": "easy",
+   "word_en": "Bridge Lantern Post (Easy)",
+   "word_tr": "Köprü Fener Direği (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "bridge_lantern_post_medium",
+   "path": "assets/studio/S36/coloring/bridge_workshop/medium/bridge_lantern_post_medium.svg",
+   "theme": "bridge_workshop",
+   "difficulty": "medium",
+   "word_en": "Bridge Lantern Post (Medium)",
+   "word_tr": "Köprü Fener Direği (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "origami_sail_boat_easy",
+   "path": "assets/studio/S36/coloring/bridge_workshop/easy/origami_sail_boat_easy.svg",
+   "theme": "bridge_workshop",
+   "difficulty": "easy",
+   "word_en": "Origami Sail Boat (Easy)",
+   "word_tr": "Yelkenli Kâğıt Tekne (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "origami_sail_boat_medium",
+   "path": "assets/studio/S36/coloring/bridge_workshop/medium/origami_sail_boat_medium.svg",
+   "theme": "bridge_workshop",
+   "difficulty": "medium",
+   "word_en": "Origami Sail Boat (Medium)",
+   "word_tr": "Yelkenli Kâğıt Tekne (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_160_golden_boat_easy",
+   "path": "assets/studio/S36/coloring/bridge_workshop/easy/milestone_160_golden_boat_easy.svg",
+   "theme": "bridge_workshop",
+   "difficulty": "easy",
+   "word_en": "160th Pose Golden Paper Boat (Easy)",
+   "word_tr": "160. Poz Altın Kâğıt Tekne (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_160_golden_boat_medium",
+   "path": "assets/studio/S36/coloring/bridge_workshop/medium/milestone_160_golden_boat_medium.svg",
+   "theme": "bridge_workshop",
+   "difficulty": "medium",
+   "word_en": "160th Pose Golden Paper Boat (Medium)",
+   "word_tr": "160. Poz Altın Kâğıt Tekne (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  }
+ ]
+}

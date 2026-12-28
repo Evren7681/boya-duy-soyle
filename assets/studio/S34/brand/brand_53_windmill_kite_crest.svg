@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<polygon points="348,660 270,940 420,860 500,940 512,660" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="676,660 754,940 604,860 524,940 512,660" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 80.0 L 580.6 179.0 L 689.5 127.6 L 699.4 247.6 L 819.4 257.5 L 768.0 366.4 L 867.0 435.0 L 768.0 503.6 L 819.4 612.5 L 699.4 622.4 L 689.5 742.4 L 580.6 691.0 L 512.0 790.0 L 443.4 691.0 L 334.5 742.4 L 324.6 622.4 L 204.6 612.5 L 256.0 503.6 L 157.0 435.0 L 256.0 366.4 L 204.6 257.5 L 324.6 247.6 L 334.5 127.6 L 443.4 179.0 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="435" r="248" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="435" r="196" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(512,468) scale(1.15)">
+    <!-- Tower Body -->
+    <polygon points="-58,-44 58,-44 82,118 -82,118" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Roof Cap -->
+    <path d="M -68 -40 A 68 62 0 0 1 68 -40 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Cozy Arched Door & Round Window -->
+    <path d="M -28 118 L -28 56 A 28 24 0 0 1 28 56 L 28 118 Z" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="4" r="20" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- 4 Windmill Sails -->
+    <g transform="translate(0,-42)">
+      <rect x="-14" y="-128" width="28" height="114" rx="10" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-14" y="14" width="28" height="114" rx="10" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-128" y="-14" width="114" height="28" rx="10" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="14" y="-14" width="114" height="28" rx="10" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="0" r="24" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="0" r="10" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

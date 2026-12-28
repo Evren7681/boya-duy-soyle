@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "eae0fbef-BDS_assets_S39.zip",
+ "sprint": "S39",
+ "pages": [
+  {
+   "id": "daisy_teapot_easy",
+   "path": "assets/studio/S39/coloring/daisy_tea_house/easy/daisy_teapot_easy.svg",
+   "theme": "daisy_tea_house",
+   "difficulty": "easy",
+   "word_en": "Daisy Porcelain Teapot (Easy)",
+   "word_tr": "Papatya Demliği (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "daisy_teapot_medium",
+   "path": "assets/studio/S39/coloring/daisy_tea_house/medium/daisy_teapot_medium.svg",
+   "theme": "daisy_tea_house",
+   "difficulty": "medium",
+   "word_en": "Daisy Porcelain Teapot (Medium)",
+   "word_tr": "Papatya Demliği (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "sunlit_tea_cup_saucer_easy",
+   "path": "assets/studio/S39/coloring/daisy_tea_house/easy/sunlit_tea_cup_saucer_easy.svg",
+   "theme": "daisy_tea_house",
+   "difficulty": "easy",
+   "word_en": "Sunlit Tea Cup & Saucer (Easy)",
+   "word_tr": "Güneşli Çay Fincanı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "sunlit_tea_cup_saucer_medium",
+   "path": "assets/studio/S39/coloring/daisy_tea_house/medium/sunlit_tea_cup_saucer_medium.svg",
+   "theme": "daisy_tea_house",
+   "difficulty": "medium",
+   "word_en": "Sunlit Tea Cup & Saucer (Medium)",
+   "word_tr": "Güneşli Çay Fincanı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "daisy_meadow_bunny_easy",
+   "path": "assets/studio/S39/coloring/daisy_tea_house/easy/daisy_meadow_bunny_easy.svg",
+   "theme": "daisy_tea_house",
+   "difficulty": "easy",
+   "word_en": "Daisy Meadow Bunny (Easy)",
+   "word_tr": "Papatya Tavşanı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "daisy_meadow_bunny_medium",
+   "path": "assets/studio/S39/coloring/daisy_tea_house/medium/daisy_meadow_bunny_medium.svg",
+   "theme": "daisy_tea_house",
+   "difficulty": "medium",
+   "word_en": "Daisy Meadow Bunny (Medium)",
+   "word_tr": "Papatya Tavşanı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "honey_cookie_plate_easy",
+   "path": "assets/studio/S39/coloring/daisy_tea_house/easy/honey_cookie_plate_easy.svg",
+   "theme": "daisy_tea_house",
+   "difficulty": "easy",
+   "word_en": "Honey Cookie Plate (Easy)",
+   "word_tr": "Bal Kurabiye Tabağı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "honey_cookie_plate_medium",
+   "path": "assets/studio/S39/coloring/daisy_tea_house/medium/honey_cookie_plate_medium.svg",
+   "theme": "daisy_tea_house",
+   "difficulty": "medium",
+   "word_en": "Honey Cookie Plate (Medium)",
+   "word_tr": "Bal Kurabiye Tabağı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "garden_tea_parasol_easy",
+   "path": "assets/studio/S39/coloring/daisy_tea_house/easy/garden_tea_parasol_easy.svg",
+   "theme": "daisy_tea_house",
+   "difficulty": "easy",
+   "word_en": "Garden Tea Parasol (Easy)",
+   "word_tr": "Çay Bahçesi Şemsiyesi (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "garden_tea_parasol_medium",
+   "path": "assets/studio/S39/coloring/daisy_tea_house/medium/garden_tea_parasol_medium.svg",
+   "theme": "daisy_tea_house",
+   "difficulty": "medium",
+   "word_en": "Garden Tea Parasol (Medium)",
+   "word_tr": "Çay Bahçesi Şemsiyesi (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "strawberry_picnic_basket_easy",
+   "path": "assets/studio/S39/coloring/picnic_meadow/easy/strawberry_picnic_basket_easy.svg",
+   "theme": "picnic_meadow",
+   "difficulty": "easy",
+   "word_en": "Strawberry Picnic Basket (Easy)",
+   "word_tr": "Çilekli Piknik Sepeti (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "strawberry_picnic_basket_medium",
+   "path": "assets/studio/S39/coloring/picnic_meadow/medium/strawberry_picnic_basket_medium.svg",
+   "theme": "picnic_meadow",
+   "difficulty": "medium",
+   "word_en": "Strawberry Picnic Basket (Medium)",
+   "word_tr": "Çilekli Piknik Sepeti (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "checkered_picnic_blanket_easy",
+   "path": "assets/studio/S39/coloring/picnic_meadow/easy/checkered_picnic_blanket_easy.svg",
+   "theme": "picnic_meadow",
+   "difficulty": "easy",
+   "word_en": "Checkered Picnic Blanket (Easy)",
+   "word_tr": "Ekose Piknik Örtüsü (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "checkered_picnic_blanket_medium",
+   "path": "assets/studio/S39/coloring/picnic_meadow/medium/checkered_picnic_blanket_medium.svg",
+   "theme": "picnic_meadow",
+   "difficulty": "medium",
+   "word_en": "Checkered Picnic Blanket (Medium)",
+   "word_tr": "Ekose Piknik Örtüsü (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "daisy_flower_crown_easy",
+   "path": "assets/studio/S39/coloring/picnic_meadow/easy/daisy_flower_crown_easy.svg",
+   "theme": "picnic_meadow",
+   "difficulty": "easy",
+   "word_en": "Daisy Flower Crown (Easy)",
+   "word_tr": "Papatya Çiçek Tacı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "daisy_flower_crown_medium",
+   "path": "assets/studio/S39/coloring/picnic_meadow/medium/daisy_flower_crown_medium.svg",
+   "theme": "picnic_meadow",
+   "difficulty": "medium",
+   "word_en": "Daisy Flower Crown (Medium)",
+   "word_tr": "Papatya Çiçek Tacı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "cookie_meadow_squirrel_easy",
+   "path": "assets/studio/S39/coloring/picnic_meadow/easy/cookie_meadow_squirrel_easy.svg",
+   "theme": "picnic_meadow",
+   "difficulty": "easy",
+   "word_en": "Cookie Meadow Squirrel (Easy)",
+   "word_tr": "Kurabiye Sincabı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "cookie_meadow_squirrel_medium",
+   "path": "assets/studio/S39/coloring/picnic_meadow/medium/cookie_meadow_squirrel_medium.svg",
+   "theme": "picnic_meadow",
+   "difficulty": "medium",
+   "word_en": "Cookie Meadow Squirrel (Medium)",
+   "word_tr": "Kurabiye Sincabı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_170_icon_1950_daisy_tea_easy",
+   "path": "assets/studio/S39/coloring/picnic_meadow/easy/milestone_170_icon_1950_daisy_tea_easy.svg",
+   "theme": "picnic_meadow",
+   "difficulty": "easy",
+   "word_en": "170th Icon & 1,950 Daisy Tea Jubilee (Easy)",
+   "word_tr": "170. İkon ve 1.950 Altın Papatya Demliği (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_170_icon_1950_daisy_tea_medium",
+   "path": "assets/studio/S39/coloring/picnic_meadow/medium/milestone_170_icon_1950_daisy_tea_medium.svg",
+   "theme": "picnic_meadow",
+   "difficulty": "medium",
+   "word_en": "170th Icon & 1,950 Daisy Tea Jubilee (Medium)",
+   "word_tr": "170. İkon ve 1.950 Altın Papatya Demliği (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  }
+ ]
+}

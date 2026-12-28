@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "4ce3c936-BDS_assets_S38.zip",
+ "sprint": "S38",
+ "pages": [
+  {
+   "id": "golden_paper_lantern_easy",
+   "path": "assets/studio/S38/coloring/lantern_workshop/easy/golden_paper_lantern_easy.svg",
+   "theme": "lantern_workshop",
+   "difficulty": "easy",
+   "word_en": "Golden Paper Lantern (Easy)",
+   "word_tr": "Altın Kâğıt Fener (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "golden_paper_lantern_medium",
+   "path": "assets/studio/S38/coloring/lantern_workshop/medium/golden_paper_lantern_medium.svg",
+   "theme": "lantern_workshop",
+   "difficulty": "medium",
+   "word_en": "Golden Paper Lantern (Medium)",
+   "word_tr": "Altın Kâğıt Fener (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "lantern_craft_bench_easy",
+   "path": "assets/studio/S38/coloring/lantern_workshop/easy/lantern_craft_bench_easy.svg",
+   "theme": "lantern_workshop",
+   "difficulty": "easy",
+   "word_en": "Lantern Craft Bench (Easy)",
+   "word_tr": "Fener Yapım Tezgâhı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "lantern_craft_bench_medium",
+   "path": "assets/studio/S38/coloring/lantern_workshop/medium/lantern_craft_bench_medium.svg",
+   "theme": "lantern_workshop",
+   "difficulty": "medium",
+   "word_en": "Lantern Craft Bench (Medium)",
+   "word_tr": "Fener Yapım Tezgâhı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "friendly_lantern_owlet_easy",
+   "path": "assets/studio/S38/coloring/lantern_workshop/easy/friendly_lantern_owlet_easy.svg",
+   "theme": "lantern_workshop",
+   "difficulty": "easy",
+   "word_en": "Friendly Lantern Owlet (Easy)",
+   "word_tr": "Fenerci Minik Baykuş (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "friendly_lantern_owlet_medium",
+   "path": "assets/studio/S38/coloring/lantern_workshop/medium/friendly_lantern_owlet_medium.svg",
+   "theme": "lantern_workshop",
+   "difficulty": "medium",
+   "word_en": "Friendly Lantern Owlet (Medium)",
+   "word_tr": "Fenerci Minik Baykuş (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "starry_lantern_garland_easy",
+   "path": "assets/studio/S38/coloring/lantern_workshop/easy/starry_lantern_garland_easy.svg",
+   "theme": "lantern_workshop",
+   "difficulty": "easy",
+   "word_en": "Starry Lantern Garland (Easy)",
+   "word_tr": "Yıldızlı Fener İpi (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "starry_lantern_garland_medium",
+   "path": "assets/studio/S38/coloring/lantern_workshop/medium/starry_lantern_garland_medium.svg",
+   "theme": "lantern_workshop",
+   "difficulty": "medium",
+   "word_en": "Starry Lantern Garland (Medium)",
+   "word_tr": "Yıldızlı Fener İpi (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "cozy_tea_lantern_table_easy",
+   "path": "assets/studio/S38/coloring/lantern_workshop/easy/cozy_tea_lantern_table_easy.svg",
+   "theme": "lantern_workshop",
+   "difficulty": "easy",
+   "word_en": "Cozy Tea & Lantern Table (Easy)",
+   "word_tr": "Sıcak Çay ve Fener Masası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "cozy_tea_lantern_table_medium",
+   "path": "assets/studio/S38/coloring/lantern_workshop/medium/cozy_tea_lantern_table_medium.svg",
+   "theme": "lantern_workshop",
+   "difficulty": "medium",
+   "word_en": "Cozy Tea & Lantern Table (Medium)",
+   "word_tr": "Sıcak Çay ve Fener Masası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "glowing_meadow_firefly_easy",
+   "path": "assets/studio/S38/coloring/firefly_trail/easy/glowing_meadow_firefly_easy.svg",
+   "theme": "firefly_trail",
+   "difficulty": "easy",
+   "word_en": "Glowing Meadow Firefly (Easy)",
+   "word_tr": "Işıltılı Ateşböceği (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "glowing_meadow_firefly_medium",
+   "path": "assets/studio/S38/coloring/firefly_trail/medium/glowing_meadow_firefly_medium.svg",
+   "theme": "firefly_trail",
+   "difficulty": "medium",
+   "word_en": "Glowing Meadow Firefly (Medium)",
+   "word_tr": "Işıltılı Ateşböceği (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "meadow_firefly_jar_easy",
+   "path": "assets/studio/S38/coloring/firefly_trail/easy/meadow_firefly_jar_easy.svg",
+   "theme": "firefly_trail",
+   "difficulty": "easy",
+   "word_en": "Meadow Firefly Jar (Easy)",
+   "word_tr": "Ateşböceği Çayır Kavanozu (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "meadow_firefly_jar_medium",
+   "path": "assets/studio/S38/coloring/firefly_trail/medium/meadow_firefly_jar_medium.svg",
+   "theme": "firefly_trail",
+   "difficulty": "medium",
+   "word_en": "Meadow Firefly Jar (Medium)",
+   "word_tr": "Ateşböceği Çayır Kavanozu (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "wooden_trail_signpost_easy",
+   "path": "assets/studio/S38/coloring/firefly_trail/easy/wooden_trail_signpost_easy.svg",
+   "theme": "firefly_trail",
+   "difficulty": "easy",
+   "word_en": "Wooden Trail Signpost (Easy)",
+   "word_tr": "Ahşap Patika Tabelası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "wooden_trail_signpost_medium",
+   "path": "assets/studio/S38/coloring/firefly_trail/medium/wooden_trail_signpost_medium.svg",
+   "theme": "firefly_trail",
+   "difficulty": "medium",
+   "word_en": "Wooden Trail Signpost (Medium)",
+   "word_tr": "Ahşap Patika Tabelası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "smiling_trail_hedgehog_easy",
+   "path": "assets/studio/S38/coloring/firefly_trail/easy/smiling_trail_hedgehog_easy.svg",
+   "theme": "firefly_trail",
+   "difficulty": "easy",
+   "word_en": "Smiling Trail Hedgehog (Easy)",
+   "word_tr": "Gülümseyen Patika Kirpisi (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "smiling_trail_hedgehog_medium",
+   "path": "assets/studio/S38/coloring/firefly_trail/medium/smiling_trail_hedgehog_medium.svg",
+   "theme": "firefly_trail",
+   "difficulty": "medium",
+   "word_en": "Smiling Trail Hedgehog (Medium)",
+   "word_tr": "Gülümseyen Patika Kirpisi (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_1900_golden_lantern_easy",
+   "path": "assets/studio/S38/coloring/firefly_trail/easy/milestone_1900_golden_lantern_easy.svg",
+   "theme": "firefly_trail",
+   "difficulty": "easy",
+   "word_en": "1,900 Milestone Golden Lantern (Easy)",
+   "word_tr": "1.900 Altın Fener Jübilesi (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_1900_golden_lantern_medium",
+   "path": "assets/studio/S38/coloring/firefly_trail/medium/milestone_1900_golden_lantern_medium.svg",
+   "theme": "firefly_trail",
+   "difficulty": "medium",
+   "word_en": "1,900 Milestone Golden Lantern (Medium)",
+   "word_tr": "1.900 Altın Fener Jübilesi (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  }
+ ]
+}

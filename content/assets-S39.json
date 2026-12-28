@@ -1,0 +1,637 @@
+{
+ "version": 1,
+ "source": "eae0fbef-BDS_assets_S39.zip",
+ "sprint": "S39",
+ "items": [
+  {
+   "path": "assets/studio/S39/scenes/scene_sunlit_daisy_tea_house.svg",
+   "type": "scene",
+   "theme": "daisy_tea_house",
+   "word_en": "Sunlit Daisy Tea House",
+   "word_tr": "Güneşli Papatya Çay Evi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S39/scenes/scene_picnic_meadow_blanket.svg",
+   "type": "scene",
+   "theme": "daisy_tea_house",
+   "word_en": "Checkered Picnic Meadow",
+   "word_tr": "Ekose Piknik Çayırı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S39/scenes/scene_chamomile_garden_arbor.svg",
+   "type": "scene",
+   "theme": "daisy_tea_house",
+   "word_en": "Chamomile Garden Arbor",
+   "word_tr": "Papatya Kemerli Çay Bahçesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S39/scenes/scene_170_icon_1950_daisy_tea_festival.svg",
+   "type": "scene",
+   "theme": "daisy_tea_house",
+   "word_en": "170th Icon & 1,950 Daisy Tea Festival",
+   "word_tr": "170. İkon ve 1.950 Saf SVG Papatya Çay Şenliği",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S39/characters/char_umi_daisy_tea_host.svg",
+   "type": "character",
+   "theme": "picnic_meadow",
+   "word_en": "Daisy Tea Host Umi",
+   "word_tr": "Papatya Çay Ev Sahibi Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/characters/char_babi_picnic_baker.svg",
+   "type": "character",
+   "theme": "picnic_meadow",
+   "word_en": "Picnic Baker Babi",
+   "word_tr": "Piknik Kurabiyecisi Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/characters/char_umi_86_daisy_crown_jubilee.svg",
+   "type": "character",
+   "theme": "picnic_meadow",
+   "word_en": "86th Pose Daisy Crown Umi",
+   "word_tr": "86. Poz Papatya Taçlı Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/characters/char_babi_172_picnic_star_jubilee.svg",
+   "type": "character",
+   "theme": "picnic_meadow",
+   "word_en": "172nd Pose Picnic Star Babi",
+   "word_tr": "172. Poz Piknik Yıldızı Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/stickers/stk_dth_daisy_bunny.svg",
+   "type": "sticker",
+   "theme": "daisy_tea_house",
+   "word_en": "Daisy Meadow Bunny",
+   "word_tr": "Papatya Tavşanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/stickers/stk_dth_honey_bumblebee.svg",
+   "type": "sticker",
+   "theme": "daisy_tea_house",
+   "word_en": "Honey Tea Bumblebee",
+   "word_tr": "Bal Arısı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/stickers/stk_dth_berry_hedgehog.svg",
+   "type": "sticker",
+   "theme": "daisy_tea_house",
+   "word_en": "Strawberry Picnic Hedgehog",
+   "word_tr": "Çilekli Kirpi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/stickers/stk_dth_teapot_songbird.svg",
+   "type": "sticker",
+   "theme": "daisy_tea_house",
+   "word_en": "Teapot Songbird",
+   "word_tr": "Demlik Kuşu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/stickers/stk_dth_cookie_squirrel.svg",
+   "type": "sticker",
+   "theme": "daisy_tea_house",
+   "word_en": "Honey Cookie Squirrel",
+   "word_tr": "Kurabiye Sincabı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/stickers/stk_dth_picnic_butterfly.svg",
+   "type": "sticker",
+   "theme": "daisy_tea_house",
+   "word_en": "Picnic Meadow Butterfly",
+   "word_tr": "Piknik Kelebeği",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/stickers/stk_pic_daisy_teapot.svg",
+   "type": "sticker",
+   "theme": "picnic_meadow",
+   "word_en": "Daisy Porcelain Teapot",
+   "word_tr": "Papatya Demliği",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/stickers/stk_pic_checkered_blanket.svg",
+   "type": "sticker",
+   "theme": "picnic_meadow",
+   "word_en": "Checkered Picnic Blanket",
+   "word_tr": "Ekose Piknik Örtüsü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/stickers/stk_pic_honey_cookie_plate.svg",
+   "type": "sticker",
+   "theme": "picnic_meadow",
+   "word_en": "Honey Cookie Plate",
+   "word_tr": "Bal Kurabiye Tabağı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/stickers/stk_pic_strawberry_basket.svg",
+   "type": "sticker",
+   "theme": "picnic_meadow",
+   "word_en": "Strawberry Picnic Basket",
+   "word_tr": "Çilek Piknik Sepeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/stickers/stk_pic_daisy_flower_crown.svg",
+   "type": "sticker",
+   "theme": "picnic_meadow",
+   "word_en": "Daisy Flower Crown",
+   "word_tr": "Papatya Çiçek Tacı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/stickers/stk_pic_garden_parasol.svg",
+   "type": "sticker",
+   "theme": "picnic_meadow",
+   "word_en": "Garden Tea Parasol",
+   "word_tr": "Çay Bahçesi Şemsiyesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/stickers/stk_badge_daisy_pal_star.svg",
+   "type": "sticker",
+   "theme": "picnic_meadow",
+   "word_en": "Daisy Pal Star Badge",
+   "word_tr": "Papatya Dostu Yıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/stickers/stk_badge_picnic_host_medal.svg",
+   "type": "sticker",
+   "theme": "picnic_meadow",
+   "word_en": "Picnic Host Medal",
+   "word_tr": "Piknik Sofrası Madalyası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/stickers/stk_badge_170_ui_icon_daisy.svg",
+   "type": "sticker",
+   "theme": "picnic_meadow",
+   "word_en": "170th UI Icon Daisy Badge",
+   "word_tr": "170. UI İkonu Papatya Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/stickers/stk_badge_1950_svg_tea_jubilee.svg",
+   "type": "sticker",
+   "theme": "picnic_meadow",
+   "word_en": "1,950 Pure SVG Tea Jubilee Badge",
+   "word_tr": "1.950 Saf SVG Çay Şenliği Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/coloring/daisy_tea_house/easy/daisy_teapot_easy.svg",
+   "type": "coloring",
+   "theme": "daisy_tea_house",
+   "word_en": "Daisy Porcelain Teapot (Easy)",
+   "word_tr": "Papatya Demliği (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/coloring/daisy_tea_house/medium/daisy_teapot_medium.svg",
+   "type": "coloring",
+   "theme": "daisy_tea_house",
+   "word_en": "Daisy Porcelain Teapot (Medium)",
+   "word_tr": "Papatya Demliği (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/coloring/daisy_tea_house/easy/sunlit_tea_cup_saucer_easy.svg",
+   "type": "coloring",
+   "theme": "daisy_tea_house",
+   "word_en": "Sunlit Tea Cup & Saucer (Easy)",
+   "word_tr": "Güneşli Çay Fincanı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/coloring/daisy_tea_house/medium/sunlit_tea_cup_saucer_medium.svg",
+   "type": "coloring",
+   "theme": "daisy_tea_house",
+   "word_en": "Sunlit Tea Cup & Saucer (Medium)",
+   "word_tr": "Güneşli Çay Fincanı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/coloring/daisy_tea_house/easy/daisy_meadow_bunny_easy.svg",
+   "type": "coloring",
+   "theme": "daisy_tea_house",
+   "word_en": "Daisy Meadow Bunny (Easy)",
+   "word_tr": "Papatya Tavşanı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/coloring/daisy_tea_house/medium/daisy_meadow_bunny_medium.svg",
+   "type": "coloring",
+   "theme": "daisy_tea_house",
+   "word_en": "Daisy Meadow Bunny (Medium)",
+   "word_tr": "Papatya Tavşanı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/coloring/daisy_tea_house/easy/honey_cookie_plate_easy.svg",
+   "type": "coloring",
+   "theme": "daisy_tea_house",
+   "word_en": "Honey Cookie Plate (Easy)",
+   "word_tr": "Bal Kurabiye Tabağı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/coloring/daisy_tea_house/medium/honey_cookie_plate_medium.svg",
+   "type": "coloring",
+   "theme": "daisy_tea_house",
+   "word_en": "Honey Cookie Plate (Medium)",
+   "word_tr": "Bal Kurabiye Tabağı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/coloring/daisy_tea_house/easy/garden_tea_parasol_easy.svg",
+   "type": "coloring",
+   "theme": "daisy_tea_house",
+   "word_en": "Garden Tea Parasol (Easy)",
+   "word_tr": "Çay Bahçesi Şemsiyesi (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/coloring/daisy_tea_house/medium/garden_tea_parasol_medium.svg",
+   "type": "coloring",
+   "theme": "daisy_tea_house",
+   "word_en": "Garden Tea Parasol (Medium)",
+   "word_tr": "Çay Bahçesi Şemsiyesi (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/coloring/picnic_meadow/easy/strawberry_picnic_basket_easy.svg",
+   "type": "coloring",
+   "theme": "picnic_meadow",
+   "word_en": "Strawberry Picnic Basket (Easy)",
+   "word_tr": "Çilekli Piknik Sepeti (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/coloring/picnic_meadow/medium/strawberry_picnic_basket_medium.svg",
+   "type": "coloring",
+   "theme": "picnic_meadow",
+   "word_en": "Strawberry Picnic Basket (Medium)",
+   "word_tr": "Çilekli Piknik Sepeti (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/coloring/picnic_meadow/easy/checkered_picnic_blanket_easy.svg",
+   "type": "coloring",
+   "theme": "picnic_meadow",
+   "word_en": "Checkered Picnic Blanket (Easy)",
+   "word_tr": "Ekose Piknik Örtüsü (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/coloring/picnic_meadow/medium/checkered_picnic_blanket_medium.svg",
+   "type": "coloring",
+   "theme": "picnic_meadow",
+   "word_en": "Checkered Picnic Blanket (Medium)",
+   "word_tr": "Ekose Piknik Örtüsü (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/coloring/picnic_meadow/easy/daisy_flower_crown_easy.svg",
+   "type": "coloring",
+   "theme": "picnic_meadow",
+   "word_en": "Daisy Flower Crown (Easy)",
+   "word_tr": "Papatya Çiçek Tacı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/coloring/picnic_meadow/medium/daisy_flower_crown_medium.svg",
+   "type": "coloring",
+   "theme": "picnic_meadow",
+   "word_en": "Daisy Flower Crown (Medium)",
+   "word_tr": "Papatya Çiçek Tacı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/coloring/picnic_meadow/easy/cookie_meadow_squirrel_easy.svg",
+   "type": "coloring",
+   "theme": "picnic_meadow",
+   "word_en": "Cookie Meadow Squirrel (Easy)",
+   "word_tr": "Kurabiye Sincabı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/coloring/picnic_meadow/medium/cookie_meadow_squirrel_medium.svg",
+   "type": "coloring",
+   "theme": "picnic_meadow",
+   "word_en": "Cookie Meadow Squirrel (Medium)",
+   "word_tr": "Kurabiye Sincabı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/coloring/picnic_meadow/easy/milestone_170_icon_1950_daisy_tea_easy.svg",
+   "type": "coloring",
+   "theme": "picnic_meadow",
+   "word_en": "170th Icon & 1,950 Daisy Tea Jubilee (Easy)",
+   "word_tr": "170. İkon ve 1.950 Altın Papatya Demliği (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/coloring/picnic_meadow/medium/milestone_170_icon_1950_daisy_tea_medium.svg",
+   "type": "coloring",
+   "theme": "picnic_meadow",
+   "word_en": "170th Icon & 1,950 Daisy Tea Jubilee (Medium)",
+   "word_tr": "170. İkon ve 1.950 Altın Papatya Demliği (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S39/ui/icons/daisy_teapot_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Daisy Teapot Icon",
+   "word_tr": "Papatya Demliği İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S39/ui/icons/picnic_basket_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Picnic Basket Icon",
+   "word_tr": "Piknik Sepeti İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S39/ui/icons/daisy_blossom_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Daisy Blossom Icon",
+   "word_tr": "Papatya Çiçeği İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S39/ui/icons/milestone_170_ui_icon_golden_tea.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "170th UI Icon — Golden Daisy Tea Star",
+   "word_tr": "170. UI İkonu — Altın Papatya Çay Yıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S39/brand/brand_63_daisy_tea_picnic_crest.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "63rd Crest — Daisy Tea House & Picnic Meadow",
+   "word_tr": "63. Arma — Papatya Çay Evi ve Piknik Çayırı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S39/brand/brand_64_170_icon_1950_svg_seal.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "64th Golden Seal — 170th UI Icon & 1,950 Pure SVGs Jubilee",
+   "word_tr": "64. Altın Mühür — 170. İkon ve 1.950 Saf SVG Papatya Jübilesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

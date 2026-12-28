@@ -1,0 +1,637 @@
+{
+ "version": 1,
+ "source": "4ce3c936-BDS_assets_S38.zip",
+ "sprint": "S38",
+ "items": [
+  {
+   "path": "assets/studio/S38/scenes/scene_warm_paper_lantern_workshop.svg",
+   "type": "scene",
+   "theme": "lantern_workshop",
+   "word_en": "Warm Paper Lantern Workshop",
+   "word_tr": "Sıcak Kâğıt Fener Atölyesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S38/scenes/scene_cozy_firefly_trail.svg",
+   "type": "scene",
+   "theme": "lantern_workshop",
+   "word_en": "Cozy Evening Firefly Trail",
+   "word_tr": "Ilık Akşam Ateşböceği Patikası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S38/scenes/scene_starry_lantern_garland_path.svg",
+   "type": "scene",
+   "theme": "lantern_workshop",
+   "word_en": "Starry Lantern Garland Path",
+   "word_tr": "Yıldızlı Fener İpi Geçidi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S38/scenes/scene_1900_svg_golden_lantern_festival.svg",
+   "type": "scene",
+   "theme": "lantern_workshop",
+   "word_en": "1,900 Pure SVG Golden Lantern Festival",
+   "word_tr": "1.900 Saf SVG Altın Fener Şenliği",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S38/characters/char_umi_lantern_crafter.svg",
+   "type": "character",
+   "theme": "firefly_trail",
+   "word_en": "Lantern Crafter Umi",
+   "word_tr": "Fener Ustası Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/characters/char_babi_firefly_guide.svg",
+   "type": "character",
+   "theme": "firefly_trail",
+   "word_en": "Firefly Trail Guide Babi",
+   "word_tr": "Ateşböceği Rehberi Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/characters/char_umi_84_golden_lantern_star.svg",
+   "type": "character",
+   "theme": "firefly_trail",
+   "word_en": "84th Pose Golden Lantern Umi",
+   "word_tr": "84. Poz Altın Fenerli Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/characters/char_babi_168_firefly_jubilee.svg",
+   "type": "character",
+   "theme": "firefly_trail",
+   "word_en": "168th Pose Firefly Jubilee Babi",
+   "word_tr": "168. Poz Işıltılı Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/stickers/stk_lnt_glowing_firefly.svg",
+   "type": "sticker",
+   "theme": "lantern_workshop",
+   "word_en": "Glowing Meadow Firefly",
+   "word_tr": "Işıltılı Ateşböceği",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/stickers/stk_lnt_lantern_owlet.svg",
+   "type": "sticker",
+   "theme": "lantern_workshop",
+   "word_en": "Lantern Owlet",
+   "word_tr": "Fenerci Minik Baykuş",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/stickers/stk_lnt_trail_hedgehog.svg",
+   "type": "sticker",
+   "theme": "lantern_workshop",
+   "word_en": "Trail Guide Hedgehog",
+   "word_tr": "Patika Kirpisi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/stickers/stk_lnt_golden_moth.svg",
+   "type": "sticker",
+   "theme": "lantern_workshop",
+   "word_en": "Golden Moon Moth",
+   "word_tr": "Altın Pervane",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/stickers/stk_lnt_sleepy_badger.svg",
+   "type": "sticker",
+   "theme": "lantern_workshop",
+   "word_en": "Cozy Trail Badger",
+   "word_tr": "Uyuyan Minik Porsuk",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/stickers/stk_lnt_jar_frog.svg",
+   "type": "sticker",
+   "theme": "lantern_workshop",
+   "word_en": "Lantern Pond Frog",
+   "word_tr": "Işık Kavanozu Kurbağası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/stickers/stk_ffly_lantern_craft_bench.svg",
+   "type": "sticker",
+   "theme": "firefly_trail",
+   "word_en": "Paper Lantern Craft Bench",
+   "word_tr": "Kâğıt Fener Tezgâhı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/stickers/stk_ffly_starry_lantern_string.svg",
+   "type": "sticker",
+   "theme": "firefly_trail",
+   "word_en": "Starry Lantern String",
+   "word_tr": "Yıldızlı Fener İpi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/stickers/stk_ffly_wooden_trail_sign.svg",
+   "type": "sticker",
+   "theme": "firefly_trail",
+   "word_en": "Wooden Trail Signpost",
+   "word_tr": "Ahşap Patika Tabelası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/stickers/stk_ffly_meadow_firefly_jar.svg",
+   "type": "sticker",
+   "theme": "firefly_trail",
+   "word_en": "Meadow Firefly Jar",
+   "word_tr": "Ateşböceği Çayır Kavanozu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/stickers/stk_ffly_warm_tea_table.svg",
+   "type": "sticker",
+   "theme": "firefly_trail",
+   "word_en": "Warm Herbal Tea Table",
+   "word_tr": "Sıcak Bitki Çayı Masası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/stickers/stk_ffly_1900_golden_banner.svg",
+   "type": "sticker",
+   "theme": "firefly_trail",
+   "word_en": "1,900 Golden Lantern Pennant",
+   "word_tr": "1.900 Altın Fener Bayrağı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/stickers/stk_badge_lantern_pal_star.svg",
+   "type": "sticker",
+   "theme": "firefly_trail",
+   "word_en": "Lantern Pal Star Badge",
+   "word_tr": "Fener Dostu Yıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/stickers/stk_badge_firefly_trail_medal.svg",
+   "type": "sticker",
+   "theme": "firefly_trail",
+   "word_en": "Firefly Trail Medal",
+   "word_tr": "Ateşböceği Patikası Madalyası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/stickers/stk_badge_1900_svg_golden_lantern.svg",
+   "type": "sticker",
+   "theme": "firefly_trail",
+   "word_en": "1,900 Pure SVG Golden Lantern Badge",
+   "word_tr": "1.900 Saf SVG Altın Fener Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/stickers/stk_badge_760_coloring_glow.svg",
+   "type": "sticker",
+   "theme": "firefly_trail",
+   "word_en": "760 Coloring Glow Badge",
+   "word_tr": "760 Boyama Işıltı Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/coloring/lantern_workshop/easy/golden_paper_lantern_easy.svg",
+   "type": "coloring",
+   "theme": "lantern_workshop",
+   "word_en": "Golden Paper Lantern (Easy)",
+   "word_tr": "Altın Kâğıt Fener (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/coloring/lantern_workshop/medium/golden_paper_lantern_medium.svg",
+   "type": "coloring",
+   "theme": "lantern_workshop",
+   "word_en": "Golden Paper Lantern (Medium)",
+   "word_tr": "Altın Kâğıt Fener (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/coloring/lantern_workshop/easy/lantern_craft_bench_easy.svg",
+   "type": "coloring",
+   "theme": "lantern_workshop",
+   "word_en": "Lantern Craft Bench (Easy)",
+   "word_tr": "Fener Yapım Tezgâhı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/coloring/lantern_workshop/medium/lantern_craft_bench_medium.svg",
+   "type": "coloring",
+   "theme": "lantern_workshop",
+   "word_en": "Lantern Craft Bench (Medium)",
+   "word_tr": "Fener Yapım Tezgâhı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/coloring/lantern_workshop/easy/friendly_lantern_owlet_easy.svg",
+   "type": "coloring",
+   "theme": "lantern_workshop",
+   "word_en": "Friendly Lantern Owlet (Easy)",
+   "word_tr": "Fenerci Minik Baykuş (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/coloring/lantern_workshop/medium/friendly_lantern_owlet_medium.svg",
+   "type": "coloring",
+   "theme": "lantern_workshop",
+   "word_en": "Friendly Lantern Owlet (Medium)",
+   "word_tr": "Fenerci Minik Baykuş (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/coloring/lantern_workshop/easy/starry_lantern_garland_easy.svg",
+   "type": "coloring",
+   "theme": "lantern_workshop",
+   "word_en": "Starry Lantern Garland (Easy)",
+   "word_tr": "Yıldızlı Fener İpi (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/coloring/lantern_workshop/medium/starry_lantern_garland_medium.svg",
+   "type": "coloring",
+   "theme": "lantern_workshop",
+   "word_en": "Starry Lantern Garland (Medium)",
+   "word_tr": "Yıldızlı Fener İpi (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/coloring/lantern_workshop/easy/cozy_tea_lantern_table_easy.svg",
+   "type": "coloring",
+   "theme": "lantern_workshop",
+   "word_en": "Cozy Tea & Lantern Table (Easy)",
+   "word_tr": "Sıcak Çay ve Fener Masası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/coloring/lantern_workshop/medium/cozy_tea_lantern_table_medium.svg",
+   "type": "coloring",
+   "theme": "lantern_workshop",
+   "word_en": "Cozy Tea & Lantern Table (Medium)",
+   "word_tr": "Sıcak Çay ve Fener Masası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/coloring/firefly_trail/easy/glowing_meadow_firefly_easy.svg",
+   "type": "coloring",
+   "theme": "firefly_trail",
+   "word_en": "Glowing Meadow Firefly (Easy)",
+   "word_tr": "Işıltılı Ateşböceği (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/coloring/firefly_trail/medium/glowing_meadow_firefly_medium.svg",
+   "type": "coloring",
+   "theme": "firefly_trail",
+   "word_en": "Glowing Meadow Firefly (Medium)",
+   "word_tr": "Işıltılı Ateşböceği (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/coloring/firefly_trail/easy/meadow_firefly_jar_easy.svg",
+   "type": "coloring",
+   "theme": "firefly_trail",
+   "word_en": "Meadow Firefly Jar (Easy)",
+   "word_tr": "Ateşböceği Çayır Kavanozu (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/coloring/firefly_trail/medium/meadow_firefly_jar_medium.svg",
+   "type": "coloring",
+   "theme": "firefly_trail",
+   "word_en": "Meadow Firefly Jar (Medium)",
+   "word_tr": "Ateşböceği Çayır Kavanozu (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/coloring/firefly_trail/easy/wooden_trail_signpost_easy.svg",
+   "type": "coloring",
+   "theme": "firefly_trail",
+   "word_en": "Wooden Trail Signpost (Easy)",
+   "word_tr": "Ahşap Patika Tabelası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/coloring/firefly_trail/medium/wooden_trail_signpost_medium.svg",
+   "type": "coloring",
+   "theme": "firefly_trail",
+   "word_en": "Wooden Trail Signpost (Medium)",
+   "word_tr": "Ahşap Patika Tabelası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/coloring/firefly_trail/easy/smiling_trail_hedgehog_easy.svg",
+   "type": "coloring",
+   "theme": "firefly_trail",
+   "word_en": "Smiling Trail Hedgehog (Easy)",
+   "word_tr": "Gülümseyen Patika Kirpisi (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/coloring/firefly_trail/medium/smiling_trail_hedgehog_medium.svg",
+   "type": "coloring",
+   "theme": "firefly_trail",
+   "word_en": "Smiling Trail Hedgehog (Medium)",
+   "word_tr": "Gülümseyen Patika Kirpisi (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/coloring/firefly_trail/easy/milestone_1900_golden_lantern_easy.svg",
+   "type": "coloring",
+   "theme": "firefly_trail",
+   "word_en": "1,900 Milestone Golden Lantern (Easy)",
+   "word_tr": "1.900 Altın Fener Jübilesi (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/coloring/firefly_trail/medium/milestone_1900_golden_lantern_medium.svg",
+   "type": "coloring",
+   "theme": "firefly_trail",
+   "word_en": "1,900 Milestone Golden Lantern (Medium)",
+   "word_tr": "1.900 Altın Fener Jübilesi (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S38/ui/icons/paper_lantern_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Paper Lantern Icon",
+   "word_tr": "Kâğıt Fener İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S38/ui/icons/firefly_jar_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Firefly Jar Icon",
+   "word_tr": "Ateşböceği Kavanozu İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S38/ui/icons/trail_signpost_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Trail Signpost Icon",
+   "word_tr": "Patika Tabelası İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S38/ui/icons/milestone_1900_lantern_star_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "1,900 Pure SVG Lantern Star Icon",
+   "word_tr": "1.900 Saf SVG Altın Fener İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S38/brand/brand_61_lantern_firefly_crest.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "61st Crest — Lantern Workshop & Firefly Trail",
+   "word_tr": "61. Arma — Fener Atölyesi ve Ateşböceği Patikası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S38/brand/brand_62_1900_svg_golden_lantern_seal.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "62nd Golden Seal — 1,900 Pure SVGs Golden Lantern Jubilee",
+   "word_tr": "62. Altın Mühür — 1.900 Saf SVG Altın Fener Jübilesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

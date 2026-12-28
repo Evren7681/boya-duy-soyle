@@ -1,0 +1,637 @@
+{
+ "version": 1,
+ "source": "451899b7-BDS_assets_S37.zip",
+ "sprint": "S37",
+ "items": [
+  {
+   "path": "assets/studio/S37/scenes/scene_sunny_butterfly_conservatory.svg",
+   "type": "scene",
+   "theme": "butterfly_conservatory",
+   "word_en": "Sunny Glass Butterfly Conservatory",
+   "word_tr": "Güneşli Cam Kelebek Serası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S37/scenes/scene_morning_dewdrop_garden.svg",
+   "type": "scene",
+   "theme": "butterfly_conservatory",
+   "word_en": "Morning Dewdrop Garden",
+   "word_tr": "Sabah Çiğ Damlası Bahçesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S37/scenes/scene_nectar_blossom_arch.svg",
+   "type": "scene",
+   "theme": "butterfly_conservatory",
+   "word_en": "Nectar Blossom Arch",
+   "word_tr": "Nektar Çiçek Kemeri",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S37/scenes/scene_60_brand_butterfly_festival.svg",
+   "type": "scene",
+   "theme": "butterfly_conservatory",
+   "word_en": "60th Brand Emblem & 1,850 Pure SVG Butterfly Festival",
+   "word_tr": "60. Arma & 1.850 SVG Kelebek Şenliği",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S37/characters/char_umi_butterfly_watcher.svg",
+   "type": "character",
+   "theme": "dewdrop_garden",
+   "word_en": "Butterfly Watcher Umi",
+   "word_tr": "Kelebek Gözlemcisi Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/characters/char_babi_dewdrop_gardener.svg",
+   "type": "character",
+   "theme": "dewdrop_garden",
+   "word_en": "Dewdrop Gardener Babi",
+   "word_tr": "Çiğ Bahçıvanı Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/characters/char_umi_82_nectar_crown.svg",
+   "type": "character",
+   "theme": "dewdrop_garden",
+   "word_en": "82nd Pose Nectar Crown Umi",
+   "word_tr": "82. Poz Çiçek Taçlı Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/characters/char_babi_164_conservatory_star.svg",
+   "type": "character",
+   "theme": "dewdrop_garden",
+   "word_en": "164th Pose Conservatory Star Babi",
+   "word_tr": "164. Poz Sera Şenliği Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/stickers/stk_bfy_golden_butterfly.svg",
+   "type": "sticker",
+   "theme": "butterfly_conservatory",
+   "word_en": "Golden Wing Butterfly",
+   "word_tr": "Altın Kanat Kelebek",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/stickers/stk_bfy_spotted_ladybug.svg",
+   "type": "sticker",
+   "theme": "butterfly_conservatory",
+   "word_en": "Spotted Ladybug",
+   "word_tr": "Benekli Uğur Böceği",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/stickers/stk_bfy_dewdrop_snail.svg",
+   "type": "sticker",
+   "theme": "butterfly_conservatory",
+   "word_en": "Dewdrop Garden Snail",
+   "word_tr": "Çiğ Damlası Salyangozu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/stickers/stk_bfy_daisy_bumblebee.svg",
+   "type": "sticker",
+   "theme": "butterfly_conservatory",
+   "word_en": "Daisy Bumblebee",
+   "word_tr": "Papatya Arıcığı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/stickers/stk_bfy_emerald_cricket.svg",
+   "type": "sticker",
+   "theme": "butterfly_conservatory",
+   "word_en": "Emerald Cricket",
+   "word_tr": "Zümrüt Çekirge",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/stickers/stk_bfy_morning_dragonfly.svg",
+   "type": "sticker",
+   "theme": "butterfly_conservatory",
+   "word_en": "Morning Dew Dragonfly",
+   "word_tr": "Sabah Yusufçuğu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/stickers/stk_dew_glass_dome_house.svg",
+   "type": "sticker",
+   "theme": "dewdrop_garden",
+   "word_en": "Glass Conservatory Dome",
+   "word_tr": "Cam Sera Kubbesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/stickers/stk_dew_nectar_flower_arch.svg",
+   "type": "sticker",
+   "theme": "dewdrop_garden",
+   "word_en": "Nectar Flower Arch",
+   "word_tr": "Nektar Çiçek Kemeri",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/stickers/stk_dew_sparkling_fountain.svg",
+   "type": "sticker",
+   "theme": "dewdrop_garden",
+   "word_en": "Sparkling Dewdrop Fountain",
+   "word_tr": "Çiğ Damlası Çeşmesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/stickers/stk_dew_butterfly_feeder.svg",
+   "type": "sticker",
+   "theme": "dewdrop_garden",
+   "word_en": "Butterfly Nectar Feeder",
+   "word_tr": "Kelebek Besleme Tepsisi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/stickers/stk_dew_magnifying_bench.svg",
+   "type": "sticker",
+   "theme": "dewdrop_garden",
+   "word_en": "Sunny Magnifying Station",
+   "word_tr": "Güneşli Büyüteç İstasyonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/stickers/stk_dew_brand60_pennant.svg",
+   "type": "sticker",
+   "theme": "dewdrop_garden",
+   "word_en": "60th Emblem Butterfly Pennant",
+   "word_tr": "60. Arma Altın Kelebek Sancağı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/stickers/stk_badge_butterfly_pal_star.svg",
+   "type": "sticker",
+   "theme": "dewdrop_garden",
+   "word_en": "Conservatory Pal Star Badge",
+   "word_tr": "Sera Dostu Yıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/stickers/stk_badge_dewdrop_master_medal.svg",
+   "type": "sticker",
+   "theme": "dewdrop_garden",
+   "word_en": "Dewdrop Garden Medal",
+   "word_tr": "Çiğ Bahçesi Madalyası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/stickers/stk_badge_60_brand_jubilee.svg",
+   "type": "sticker",
+   "theme": "dewdrop_garden",
+   "word_en": "60th Brand Emblem Jubilee Badge",
+   "word_tr": "60. Marka Arması Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/stickers/stk_badge_1850_svg_gold_wing.svg",
+   "type": "sticker",
+   "theme": "dewdrop_garden",
+   "word_en": "1,850 Pure SVG Gold Wing Badge",
+   "word_tr": "1.850 Saf SVG Altın Kanat Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/coloring/butterfly_conservatory/easy/golden_wing_butterfly_easy.svg",
+   "type": "coloring",
+   "theme": "butterfly_conservatory",
+   "word_en": "Golden Wing Butterfly (Easy)",
+   "word_tr": "Altın Kanat Kelebek (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/coloring/butterfly_conservatory/medium/golden_wing_butterfly_medium.svg",
+   "type": "coloring",
+   "theme": "butterfly_conservatory",
+   "word_en": "Golden Wing Butterfly (Medium)",
+   "word_tr": "Altın Kanat Kelebek (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/coloring/butterfly_conservatory/easy/glass_conservatory_dome_easy.svg",
+   "type": "coloring",
+   "theme": "butterfly_conservatory",
+   "word_en": "Glass Conservatory Dome (Easy)",
+   "word_tr": "Cam Kelebek Serası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/coloring/butterfly_conservatory/medium/glass_conservatory_dome_medium.svg",
+   "type": "coloring",
+   "theme": "butterfly_conservatory",
+   "word_en": "Glass Conservatory Dome (Medium)",
+   "word_tr": "Cam Kelebek Serası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/coloring/butterfly_conservatory/easy/spotted_garden_ladybug_easy.svg",
+   "type": "coloring",
+   "theme": "butterfly_conservatory",
+   "word_en": "Spotted Garden Ladybug (Easy)",
+   "word_tr": "Benekli Uğur Böceği (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/coloring/butterfly_conservatory/medium/spotted_garden_ladybug_medium.svg",
+   "type": "coloring",
+   "theme": "butterfly_conservatory",
+   "word_en": "Spotted Garden Ladybug (Medium)",
+   "word_tr": "Benekli Uğur Böceği (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/coloring/butterfly_conservatory/easy/butterfly_nectar_feeder_easy.svg",
+   "type": "coloring",
+   "theme": "butterfly_conservatory",
+   "word_en": "Butterfly Nectar Feeder (Easy)",
+   "word_tr": "Kelebek Besleme Tepsisi (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/coloring/butterfly_conservatory/medium/butterfly_nectar_feeder_medium.svg",
+   "type": "coloring",
+   "theme": "butterfly_conservatory",
+   "word_en": "Butterfly Nectar Feeder (Medium)",
+   "word_tr": "Kelebek Besleme Tepsisi (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/coloring/butterfly_conservatory/easy/butterfly_wing_parade_easy.svg",
+   "type": "coloring",
+   "theme": "butterfly_conservatory",
+   "word_en": "Butterfly Wing Parade (Easy)",
+   "word_tr": "Kelebek Kanat Geçidi (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/coloring/butterfly_conservatory/medium/butterfly_wing_parade_medium.svg",
+   "type": "coloring",
+   "theme": "butterfly_conservatory",
+   "word_en": "Butterfly Wing Parade (Medium)",
+   "word_tr": "Kelebek Kanat Geçidi (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/coloring/dewdrop_garden/easy/morning_dewdrop_snail_easy.svg",
+   "type": "coloring",
+   "theme": "dewdrop_garden",
+   "word_en": "Morning Dewdrop Snail (Easy)",
+   "word_tr": "Çiğ Damlası Salyangozu (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/coloring/dewdrop_garden/medium/morning_dewdrop_snail_medium.svg",
+   "type": "coloring",
+   "theme": "dewdrop_garden",
+   "word_en": "Morning Dewdrop Snail (Medium)",
+   "word_tr": "Çiğ Damlası Salyangozu (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/coloring/dewdrop_garden/easy/sparkling_dew_fountain_easy.svg",
+   "type": "coloring",
+   "theme": "dewdrop_garden",
+   "word_en": "Sparkling Dewdrop Fountain (Easy)",
+   "word_tr": "Çiğ Damlası Çeşmesi (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/coloring/dewdrop_garden/medium/sparkling_dew_fountain_medium.svg",
+   "type": "coloring",
+   "theme": "dewdrop_garden",
+   "word_en": "Sparkling Dewdrop Fountain (Medium)",
+   "word_tr": "Çiğ Damlası Çeşmesi (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/coloring/dewdrop_garden/easy/nectar_blossom_arch_easy.svg",
+   "type": "coloring",
+   "theme": "dewdrop_garden",
+   "word_en": "Nectar Blossom Arch (Easy)",
+   "word_tr": "Nektar Çiçek Kemeri (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/coloring/dewdrop_garden/medium/nectar_blossom_arch_medium.svg",
+   "type": "coloring",
+   "theme": "dewdrop_garden",
+   "word_en": "Nectar Blossom Arch (Medium)",
+   "word_tr": "Nektar Çiçek Kemeri (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/coloring/dewdrop_garden/easy/sunny_magnifying_glass_easy.svg",
+   "type": "coloring",
+   "theme": "dewdrop_garden",
+   "word_en": "Sunny Magnifying Glass (Easy)",
+   "word_tr": "Güneşli Büyüteç (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/coloring/dewdrop_garden/medium/sunny_magnifying_glass_medium.svg",
+   "type": "coloring",
+   "theme": "dewdrop_garden",
+   "word_en": "Sunny Magnifying Glass (Medium)",
+   "word_tr": "Güneşli Büyüteç (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/coloring/dewdrop_garden/easy/milestone_60_golden_butterfly_easy.svg",
+   "type": "coloring",
+   "theme": "dewdrop_garden",
+   "word_en": "60th Emblem Golden Butterfly (Easy)",
+   "word_tr": "60. Arma Altın Kelebek (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/coloring/dewdrop_garden/medium/milestone_60_golden_butterfly_medium.svg",
+   "type": "coloring",
+   "theme": "dewdrop_garden",
+   "word_en": "60th Emblem Golden Butterfly (Medium)",
+   "word_tr": "60. Arma Altın Kelebek (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S37/ui/icons/butterfly_wing_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Butterfly Wing Icon",
+   "word_tr": "Kelebek Kanadı İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S37/ui/icons/glass_conservatory_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Glass Conservatory Icon",
+   "word_tr": "Cam Sera İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S37/ui/icons/morning_dewdrop_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Morning Dewdrop Icon",
+   "word_tr": "Çiğ Damlası İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S37/ui/icons/milestone_60_brand_wing_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "60th Brand Emblem Wing Icon",
+   "word_tr": "60. Arma Altın Kanat İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S37/brand/brand_59_butterfly_dewdrop_crest.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "59th Crest — Butterfly Conservatory & Dewdrop Garden",
+   "word_tr": "59. Arma — Kelebek Serası ve Çiğ Damlası Bahçesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S37/brand/brand_60_1850_svg_60_brands_seal.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "60th Golden Seal — 1,850 Pure SVGs & 60 Brand Emblems",
+   "word_tr": "60. Altın Mühür — 1.850 Saf SVG ve 60 Marka Arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

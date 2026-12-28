@@ -1,0 +1,637 @@
+{
+ "version": 1,
+ "source": "08c55523-BDS_assets_S35.zip",
+ "sprint": "S35",
+ "items": [
+  {
+   "path": "assets/studio/S35/scenes/scene_sunny_apple_orchard.svg",
+   "type": "scene",
+   "theme": "apple_orchard",
+   "word_en": "Sunny Apple Orchard",
+   "word_tr": "Güneşli Elma Bahçesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S35/scenes/scene_cozy_jam_kitchen.svg",
+   "type": "scene",
+   "theme": "apple_orchard",
+   "word_en": "Cozy Jam Kitchen",
+   "word_tr": "Sıcak Reçel Mutfağı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S35/scenes/scene_harvest_jam_workshop.svg",
+   "type": "scene",
+   "theme": "apple_orchard",
+   "word_en": "Harvest & Jam Kitchen Workshop",
+   "word_tr": "Hasat Sepeti ve Reçel Tezgâhı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S35/scenes/scene_700_coloring_apple_feast.svg",
+   "type": "scene",
+   "theme": "apple_orchard",
+   "word_en": "700th Coloring Page & 1,750 Pure SVG Apple Feast",
+   "word_tr": "700. Boyama Elma Şöleni",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S35/characters/char_umi_apple_basket.svg",
+   "type": "character",
+   "theme": "jam_kitchen",
+   "word_en": "Apple Basket Umi",
+   "word_tr": "Elma Sepetli Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/characters/char_babi_jam_spoon.svg",
+   "type": "character",
+   "theme": "jam_kitchen",
+   "word_en": "Jam Chef Babi",
+   "word_tr": "Reçel Kaşıklı Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/characters/char_umi_700_golden_apple.svg",
+   "type": "character",
+   "theme": "jam_kitchen",
+   "word_en": "78th Pose 700-Coloring Golden Apple Umi",
+   "word_tr": "78. Poz 700. Boyama Altın Elmalı Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/characters/char_babi_156_harvest_wave.svg",
+   "type": "character",
+   "theme": "jam_kitchen",
+   "word_en": "156th Pose Harvest Feast Babi",
+   "word_tr": "156. Poz Hasat Şefi Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/stickers/stk_orc_apple_squirrel.svg",
+   "type": "sticker",
+   "theme": "apple_orchard",
+   "word_en": "Apple Squirrel",
+   "word_tr": "Elma Sincabı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/stickers/stk_orc_garden_hedgehog.svg",
+   "type": "sticker",
+   "theme": "apple_orchard",
+   "word_en": "Garden Hedgehog",
+   "word_tr": "Bahçe Kirpisi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/stickers/stk_orc_robin_bird.svg",
+   "type": "sticker",
+   "theme": "apple_orchard",
+   "word_en": "Red Robin Bird",
+   "word_tr": "Kırmızı Gerdan Kuşu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/stickers/stk_orc_honey_bee.svg",
+   "type": "sticker",
+   "theme": "apple_orchard",
+   "word_en": "Orchard Honey Bee",
+   "word_tr": "Bahçe Bal Arısı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/stickers/stk_orc_kitchen_kitten.svg",
+   "type": "sticker",
+   "theme": "apple_orchard",
+   "word_en": "Kitchen Kitten",
+   "word_tr": "Mutfak Kedisi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/stickers/stk_orc_cinnamon_bunny.svg",
+   "type": "sticker",
+   "theme": "apple_orchard",
+   "word_en": "Cinnamon Bunny",
+   "word_tr": "Tarçın Tavşanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/stickers/stk_jam_harvest_ladder.svg",
+   "type": "sticker",
+   "theme": "jam_kitchen",
+   "word_en": "Harvest Ladder",
+   "word_tr": "Hasat Merdiveni",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/stickers/stk_jam_red_apple_basket.svg",
+   "type": "sticker",
+   "theme": "jam_kitchen",
+   "word_en": "Red Apple Basket",
+   "word_tr": "Kırmızı Elma Sepeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/stickers/stk_jam_copper_jam_pot.svg",
+   "type": "sticker",
+   "theme": "jam_kitchen",
+   "word_en": "Copper Jam Pot",
+   "word_tr": "Bakır Reçel Tenceresi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/stickers/stk_jam_berry_apple_jar.svg",
+   "type": "sticker",
+   "theme": "jam_kitchen",
+   "word_en": "Berry-Apple Jam Jar",
+   "word_tr": "Çilek-Elma Kavanozu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/stickers/stk_jam_wooden_spoon.svg",
+   "type": "sticker",
+   "theme": "jam_kitchen",
+   "word_en": "Wooden Jam Spoon",
+   "word_tr": "Tahta Reçel Kaşığı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/stickers/stk_jam_warm_apple_pie.svg",
+   "type": "sticker",
+   "theme": "jam_kitchen",
+   "word_en": "Warm Apple Pie",
+   "word_tr": "Sıcak Elmalı Turta",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/stickers/stk_badge_1750_pure_svg_apple.svg",
+   "type": "sticker",
+   "theme": "jam_kitchen",
+   "word_en": "1,750 Pure SVG Apple Badge",
+   "word_tr": "1.750 Saf SVG Elması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/stickers/stk_badge_700_coloring_gold_seal.svg",
+   "type": "sticker",
+   "theme": "jam_kitchen",
+   "word_en": "700th Coloring Page Gold Seal",
+   "word_tr": "700. Boyama Altın Mührü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/stickers/stk_badge_156_poses_star.svg",
+   "type": "sticker",
+   "theme": "jam_kitchen",
+   "word_en": "156 Poses Harvest Star Badge",
+   "word_tr": "156 Poz Yıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/stickers/stk_badge_94_harvest_explorer.svg",
+   "type": "sticker",
+   "theme": "jam_kitchen",
+   "word_en": "94th Room Harvest Explorer",
+   "word_tr": "94. Oda Hasat Kâşifi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/coloring/apple_orchard/easy/sunny_apple_tree_easy.svg",
+   "type": "coloring",
+   "theme": "apple_orchard",
+   "word_en": "Sunny Apple Tree (Easy)",
+   "word_tr": "Güneşli Elma Ağacı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/coloring/apple_orchard/medium/sunny_apple_tree_medium.svg",
+   "type": "coloring",
+   "theme": "apple_orchard",
+   "word_en": "Sunny Apple Tree (Medium)",
+   "word_tr": "Güneşli Elma Ağacı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/coloring/apple_orchard/easy/woven_apple_basket_easy.svg",
+   "type": "coloring",
+   "theme": "apple_orchard",
+   "word_en": "Woven Apple Basket (Easy)",
+   "word_tr": "Örgü Elma Sepeti (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/coloring/apple_orchard/medium/woven_apple_basket_medium.svg",
+   "type": "coloring",
+   "theme": "apple_orchard",
+   "word_en": "Woven Apple Basket (Medium)",
+   "word_tr": "Örgü Elma Sepeti (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/coloring/apple_orchard/easy/orchard_harvest_ladder_easy.svg",
+   "type": "coloring",
+   "theme": "apple_orchard",
+   "word_en": "Orchard Harvest Ladder (Easy)",
+   "word_tr": "Bahçe Hasat Merdiveni (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/coloring/apple_orchard/medium/orchard_harvest_ladder_medium.svg",
+   "type": "coloring",
+   "theme": "apple_orchard",
+   "word_en": "Orchard Harvest Ladder (Medium)",
+   "word_tr": "Bahçe Hasat Merdiveni (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/coloring/apple_orchard/easy/smiling_red_apple_easy.svg",
+   "type": "coloring",
+   "theme": "apple_orchard",
+   "word_en": "Smiling Red Apple (Easy)",
+   "word_tr": "Gülümseyen Kırmızı Elma (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/coloring/apple_orchard/medium/smiling_red_apple_medium.svg",
+   "type": "coloring",
+   "theme": "apple_orchard",
+   "word_en": "Smiling Red Apple (Medium)",
+   "word_tr": "Gülümseyen Kırmızı Elma (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/coloring/apple_orchard/easy/orchard_harvest_cart_easy.svg",
+   "type": "coloring",
+   "theme": "apple_orchard",
+   "word_en": "Orchard Harvest Cart (Easy)",
+   "word_tr": "Bahçe Hasat Arabası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/coloring/apple_orchard/medium/orchard_harvest_cart_medium.svg",
+   "type": "coloring",
+   "theme": "apple_orchard",
+   "word_en": "Orchard Harvest Cart (Medium)",
+   "word_tr": "Bahçe Hasat Arabası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/coloring/jam_kitchen/easy/copper_jam_pot_easy.svg",
+   "type": "coloring",
+   "theme": "jam_kitchen",
+   "word_en": "Copper Jam Pot (Easy)",
+   "word_tr": "Bakır Reçel Tenceresi (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/coloring/jam_kitchen/medium/copper_jam_pot_medium.svg",
+   "type": "coloring",
+   "theme": "jam_kitchen",
+   "word_en": "Copper Jam Pot (Medium)",
+   "word_tr": "Bakır Reçel Tenceresi (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/coloring/jam_kitchen/easy/ribbon_jam_jar_easy.svg",
+   "type": "coloring",
+   "theme": "jam_kitchen",
+   "word_en": "Ribbon Jam Jar (Easy)",
+   "word_tr": "Kurdeleli Reçel Kavanozu (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/coloring/jam_kitchen/medium/ribbon_jam_jar_medium.svg",
+   "type": "coloring",
+   "theme": "jam_kitchen",
+   "word_en": "Ribbon Jam Jar (Medium)",
+   "word_tr": "Kurdeleli Reçel Kavanozu (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/coloring/jam_kitchen/easy/warm_lattice_apple_pie_easy.svg",
+   "type": "coloring",
+   "theme": "jam_kitchen",
+   "word_en": "Warm Lattice Apple Pie (Easy)",
+   "word_tr": "Sıcak Elmalı Turta (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/coloring/jam_kitchen/medium/warm_lattice_apple_pie_medium.svg",
+   "type": "coloring",
+   "theme": "jam_kitchen",
+   "word_en": "Warm Lattice Apple Pie (Medium)",
+   "word_tr": "Sıcak Elmalı Turta (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/coloring/jam_kitchen/easy/wooden_spoon_bowl_easy.svg",
+   "type": "coloring",
+   "theme": "jam_kitchen",
+   "word_en": "Wooden Spoon & Mixing Bowl (Easy)",
+   "word_tr": "Tahta Kaşık ve Kâse (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/coloring/jam_kitchen/medium/wooden_spoon_bowl_medium.svg",
+   "type": "coloring",
+   "theme": "jam_kitchen",
+   "word_en": "Wooden Spoon & Mixing Bowl (Medium)",
+   "word_tr": "Tahta Kaşık ve Kâse (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/coloring/jam_kitchen/easy/milestone_700_golden_apple_easy.svg",
+   "type": "coloring",
+   "theme": "jam_kitchen",
+   "word_en": "700th Coloring Golden Apple Medallion (Easy)",
+   "word_tr": "700. Boyama Altın Elma Madalyonu (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/coloring/jam_kitchen/medium/milestone_700_golden_apple_medium.svg",
+   "type": "coloring",
+   "theme": "jam_kitchen",
+   "word_en": "700th Coloring Golden Apple Medallion (Medium)",
+   "word_tr": "700. Boyama Altın Elma Madalyonu (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S35/ui/icons/apple_orchard_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Apple Orchard Icon",
+   "word_tr": "Elma Bahçesi İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S35/ui/icons/jam_jar_ribbon_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Jam Jar Ribbon Icon",
+   "word_tr": "Reçel Kavanozu İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S35/ui/icons/apple_pie_slice_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Apple Pie Icon",
+   "word_tr": "Elmalı Turta İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S35/ui/icons/milestone_700_apple_ribbon_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "700th Coloring Golden Apple Icon",
+   "word_tr": "700. Boyama Altın Elma İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S35/brand/brand_55_apple_orchard_jam_crest.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "55th Brand Emblem — Apple Orchard & Jam Kitchen Crest",
+   "word_tr": "55. Marka Arması — Minik Elma Bahçesi & Reçel Mutfağı Arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S35/brand/brand_56_1750_svg_700_coloring_seal.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "56th Brand Emblem — 1,750 Pure SVG & 700th Coloring Seal",
+   "word_tr": "56. Marka Arması — 1.750 Saf SVG & 700. Boyama Altın Mührü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

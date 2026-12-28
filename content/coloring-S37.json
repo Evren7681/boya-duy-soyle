@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "451899b7-BDS_assets_S37.zip",
+ "sprint": "S37",
+ "pages": [
+  {
+   "id": "golden_wing_butterfly_easy",
+   "path": "assets/studio/S37/coloring/butterfly_conservatory/easy/golden_wing_butterfly_easy.svg",
+   "theme": "butterfly_conservatory",
+   "difficulty": "easy",
+   "word_en": "Golden Wing Butterfly (Easy)",
+   "word_tr": "Altın Kanat Kelebek (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "golden_wing_butterfly_medium",
+   "path": "assets/studio/S37/coloring/butterfly_conservatory/medium/golden_wing_butterfly_medium.svg",
+   "theme": "butterfly_conservatory",
+   "difficulty": "medium",
+   "word_en": "Golden Wing Butterfly (Medium)",
+   "word_tr": "Altın Kanat Kelebek (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "glass_conservatory_dome_easy",
+   "path": "assets/studio/S37/coloring/butterfly_conservatory/easy/glass_conservatory_dome_easy.svg",
+   "theme": "butterfly_conservatory",
+   "difficulty": "easy",
+   "word_en": "Glass Conservatory Dome (Easy)",
+   "word_tr": "Cam Kelebek Serası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "glass_conservatory_dome_medium",
+   "path": "assets/studio/S37/coloring/butterfly_conservatory/medium/glass_conservatory_dome_medium.svg",
+   "theme": "butterfly_conservatory",
+   "difficulty": "medium",
+   "word_en": "Glass Conservatory Dome (Medium)",
+   "word_tr": "Cam Kelebek Serası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "spotted_garden_ladybug_easy",
+   "path": "assets/studio/S37/coloring/butterfly_conservatory/easy/spotted_garden_ladybug_easy.svg",
+   "theme": "butterfly_conservatory",
+   "difficulty": "easy",
+   "word_en": "Spotted Garden Ladybug (Easy)",
+   "word_tr": "Benekli Uğur Böceği (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "spotted_garden_ladybug_medium",
+   "path": "assets/studio/S37/coloring/butterfly_conservatory/medium/spotted_garden_ladybug_medium.svg",
+   "theme": "butterfly_conservatory",
+   "difficulty": "medium",
+   "word_en": "Spotted Garden Ladybug (Medium)",
+   "word_tr": "Benekli Uğur Böceği (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "butterfly_nectar_feeder_easy",
+   "path": "assets/studio/S37/coloring/butterfly_conservatory/easy/butterfly_nectar_feeder_easy.svg",
+   "theme": "butterfly_conservatory",
+   "difficulty": "easy",
+   "word_en": "Butterfly Nectar Feeder (Easy)",
+   "word_tr": "Kelebek Besleme Tepsisi (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "butterfly_nectar_feeder_medium",
+   "path": "assets/studio/S37/coloring/butterfly_conservatory/medium/butterfly_nectar_feeder_medium.svg",
+   "theme": "butterfly_conservatory",
+   "difficulty": "medium",
+   "word_en": "Butterfly Nectar Feeder (Medium)",
+   "word_tr": "Kelebek Besleme Tepsisi (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "butterfly_wing_parade_easy",
+   "path": "assets/studio/S37/coloring/butterfly_conservatory/easy/butterfly_wing_parade_easy.svg",
+   "theme": "butterfly_conservatory",
+   "difficulty": "easy",
+   "word_en": "Butterfly Wing Parade (Easy)",
+   "word_tr": "Kelebek Kanat Geçidi (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "butterfly_wing_parade_medium",
+   "path": "assets/studio/S37/coloring/butterfly_conservatory/medium/butterfly_wing_parade_medium.svg",
+   "theme": "butterfly_conservatory",
+   "difficulty": "medium",
+   "word_en": "Butterfly Wing Parade (Medium)",
+   "word_tr": "Kelebek Kanat Geçidi (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "morning_dewdrop_snail_easy",
+   "path": "assets/studio/S37/coloring/dewdrop_garden/easy/morning_dewdrop_snail_easy.svg",
+   "theme": "dewdrop_garden",
+   "difficulty": "easy",
+   "word_en": "Morning Dewdrop Snail (Easy)",
+   "word_tr": "Çiğ Damlası Salyangozu (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "morning_dewdrop_snail_medium",
+   "path": "assets/studio/S37/coloring/dewdrop_garden/medium/morning_dewdrop_snail_medium.svg",
+   "theme": "dewdrop_garden",
+   "difficulty": "medium",
+   "word_en": "Morning Dewdrop Snail (Medium)",
+   "word_tr": "Çiğ Damlası Salyangozu (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "sparkling_dew_fountain_easy",
+   "path": "assets/studio/S37/coloring/dewdrop_garden/easy/sparkling_dew_fountain_easy.svg",
+   "theme": "dewdrop_garden",
+   "difficulty": "easy",
+   "word_en": "Sparkling Dewdrop Fountain (Easy)",
+   "word_tr": "Çiğ Damlası Çeşmesi (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "sparkling_dew_fountain_medium",
+   "path": "assets/studio/S37/coloring/dewdrop_garden/medium/sparkling_dew_fountain_medium.svg",
+   "theme": "dewdrop_garden",
+   "difficulty": "medium",
+   "word_en": "Sparkling Dewdrop Fountain (Medium)",
+   "word_tr": "Çiğ Damlası Çeşmesi (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "nectar_blossom_arch_easy",
+   "path": "assets/studio/S37/coloring/dewdrop_garden/easy/nectar_blossom_arch_easy.svg",
+   "theme": "dewdrop_garden",
+   "difficulty": "easy",
+   "word_en": "Nectar Blossom Arch (Easy)",
+   "word_tr": "Nektar Çiçek Kemeri (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "nectar_blossom_arch_medium",
+   "path": "assets/studio/S37/coloring/dewdrop_garden/medium/nectar_blossom_arch_medium.svg",
+   "theme": "dewdrop_garden",
+   "difficulty": "medium",
+   "word_en": "Nectar Blossom Arch (Medium)",
+   "word_tr": "Nektar Çiçek Kemeri (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "sunny_magnifying_glass_easy",
+   "path": "assets/studio/S37/coloring/dewdrop_garden/easy/sunny_magnifying_glass_easy.svg",
+   "theme": "dewdrop_garden",
+   "difficulty": "easy",
+   "word_en": "Sunny Magnifying Glass (Easy)",
+   "word_tr": "Güneşli Büyüteç (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "sunny_magnifying_glass_medium",
+   "path": "assets/studio/S37/coloring/dewdrop_garden/medium/sunny_magnifying_glass_medium.svg",
+   "theme": "dewdrop_garden",
+   "difficulty": "medium",
+   "word_en": "Sunny Magnifying Glass (Medium)",
+   "word_tr": "Güneşli Büyüteç (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_60_golden_butterfly_easy",
+   "path": "assets/studio/S37/coloring/dewdrop_garden/easy/milestone_60_golden_butterfly_easy.svg",
+   "theme": "dewdrop_garden",
+   "difficulty": "easy",
+   "word_en": "60th Emblem Golden Butterfly (Easy)",
+   "word_tr": "60. Arma Altın Kelebek (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_60_golden_butterfly_medium",
+   "path": "assets/studio/S37/coloring/dewdrop_garden/medium/milestone_60_golden_butterfly_medium.svg",
+   "theme": "dewdrop_garden",
+   "difficulty": "medium",
+   "word_en": "60th Emblem Golden Butterfly (Medium)",
+   "word_tr": "60. Arma Altın Kelebek (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  }
+ ]
+}

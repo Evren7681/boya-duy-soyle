@@ -2443,6 +2443,16 @@
    ]
   },
   {
+   "en": "daisy tea",
+   "tr": "altın papatya demliği",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st39_milestone_170_icon_1950_daisy_tea_easy",
+    "spic_st39_milestone_170_icon_1950_daisy_tea_medium"
+   ]
+  },
+  {
    "en": "music box",
    "tr": "müzik kutusu",
    "band": "6-7",
@@ -3033,6 +3043,16 @@
    ]
   },
   {
+   "en": "golden lantern",
+   "tr": "altın fener",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st38_milestone_1900_golden_lantern_easy",
+    "spic_st38_milestone_1900_golden_lantern_medium"
+   ]
+  },
+  {
    "en": "golden palette",
    "tr": "altın paleti",
    "band": "6-7",
@@ -3253,33 +3273,13 @@
    ]
   },
   {
-   "en": "happy locomotive",
-   "tr": "neşeli lokomotif",
+   "en": "golden butterfly",
+   "tr": "altın kelebek",
    "band": "6-7",
    "freq": 2,
    "activities": [
-    "spic_st29_train_station_happy_locomotive_easy",
-    "spic_st29_train_station_happy_locomotive_medium"
-   ]
-  },
-  {
-   "en": "smiling hedgehog",
-   "tr": "gülümseyen kirpi",
-   "band": "6-7",
-   "freq": 2,
-   "activities": [
-    "spic_st23_smiling_hedgehog_easy",
-    "spic_st23_smiling_hedgehog_medium"
-   ]
-  },
-  {
-   "en": "wooden birdhouse",
-   "tr": "ahşap kuş evi",
-   "band": "6-7",
-   "freq": 2,
-   "activities": [
-    "spic_st23_wooden_birdhouse_easy",
-    "spic_st23_wooden_birdhouse_medium"
+    "spic_st37_milestone_60_golden_butterfly_easy",
+    "spic_st37_milestone_60_golden_butterfly_medium"
    ]
   }
  ],

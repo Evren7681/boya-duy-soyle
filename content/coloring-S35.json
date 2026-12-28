@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "08c55523-BDS_assets_S35.zip",
+ "sprint": "S35",
+ "pages": [
+  {
+   "id": "sunny_apple_tree_easy",
+   "path": "assets/studio/S35/coloring/apple_orchard/easy/sunny_apple_tree_easy.svg",
+   "theme": "apple_orchard",
+   "difficulty": "easy",
+   "word_en": "Sunny Apple Tree (Easy)",
+   "word_tr": "Güneşli Elma Ağacı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "sunny_apple_tree_medium",
+   "path": "assets/studio/S35/coloring/apple_orchard/medium/sunny_apple_tree_medium.svg",
+   "theme": "apple_orchard",
+   "difficulty": "medium",
+   "word_en": "Sunny Apple Tree (Medium)",
+   "word_tr": "Güneşli Elma Ağacı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "woven_apple_basket_easy",
+   "path": "assets/studio/S35/coloring/apple_orchard/easy/woven_apple_basket_easy.svg",
+   "theme": "apple_orchard",
+   "difficulty": "easy",
+   "word_en": "Woven Apple Basket (Easy)",
+   "word_tr": "Örgü Elma Sepeti (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "woven_apple_basket_medium",
+   "path": "assets/studio/S35/coloring/apple_orchard/medium/woven_apple_basket_medium.svg",
+   "theme": "apple_orchard",
+   "difficulty": "medium",
+   "word_en": "Woven Apple Basket (Medium)",
+   "word_tr": "Örgü Elma Sepeti (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "orchard_harvest_ladder_easy",
+   "path": "assets/studio/S35/coloring/apple_orchard/easy/orchard_harvest_ladder_easy.svg",
+   "theme": "apple_orchard",
+   "difficulty": "easy",
+   "word_en": "Orchard Harvest Ladder (Easy)",
+   "word_tr": "Bahçe Hasat Merdiveni (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "orchard_harvest_ladder_medium",
+   "path": "assets/studio/S35/coloring/apple_orchard/medium/orchard_harvest_ladder_medium.svg",
+   "theme": "apple_orchard",
+   "difficulty": "medium",
+   "word_en": "Orchard Harvest Ladder (Medium)",
+   "word_tr": "Bahçe Hasat Merdiveni (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "smiling_red_apple_easy",
+   "path": "assets/studio/S35/coloring/apple_orchard/easy/smiling_red_apple_easy.svg",
+   "theme": "apple_orchard",
+   "difficulty": "easy",
+   "word_en": "Smiling Red Apple (Easy)",
+   "word_tr": "Gülümseyen Kırmızı Elma (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "smiling_red_apple_medium",
+   "path": "assets/studio/S35/coloring/apple_orchard/medium/smiling_red_apple_medium.svg",
+   "theme": "apple_orchard",
+   "difficulty": "medium",
+   "word_en": "Smiling Red Apple (Medium)",
+   "word_tr": "Gülümseyen Kırmızı Elma (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "orchard_harvest_cart_easy",
+   "path": "assets/studio/S35/coloring/apple_orchard/easy/orchard_harvest_cart_easy.svg",
+   "theme": "apple_orchard",
+   "difficulty": "easy",
+   "word_en": "Orchard Harvest Cart (Easy)",
+   "word_tr": "Bahçe Hasat Arabası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "orchard_harvest_cart_medium",
+   "path": "assets/studio/S35/coloring/apple_orchard/medium/orchard_harvest_cart_medium.svg",
+   "theme": "apple_orchard",
+   "difficulty": "medium",
+   "word_en": "Orchard Harvest Cart (Medium)",
+   "word_tr": "Bahçe Hasat Arabası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "copper_jam_pot_easy",
+   "path": "assets/studio/S35/coloring/jam_kitchen/easy/copper_jam_pot_easy.svg",
+   "theme": "jam_kitchen",
+   "difficulty": "easy",
+   "word_en": "Copper Jam Pot (Easy)",
+   "word_tr": "Bakır Reçel Tenceresi (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "copper_jam_pot_medium",
+   "path": "assets/studio/S35/coloring/jam_kitchen/medium/copper_jam_pot_medium.svg",
+   "theme": "jam_kitchen",
+   "difficulty": "medium",
+   "word_en": "Copper Jam Pot (Medium)",
+   "word_tr": "Bakır Reçel Tenceresi (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "ribbon_jam_jar_easy",
+   "path": "assets/studio/S35/coloring/jam_kitchen/easy/ribbon_jam_jar_easy.svg",
+   "theme": "jam_kitchen",
+   "difficulty": "easy",
+   "word_en": "Ribbon Jam Jar (Easy)",
+   "word_tr": "Kurdeleli Reçel Kavanozu (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "ribbon_jam_jar_medium",
+   "path": "assets/studio/S35/coloring/jam_kitchen/medium/ribbon_jam_jar_medium.svg",
+   "theme": "jam_kitchen",
+   "difficulty": "medium",
+   "word_en": "Ribbon Jam Jar (Medium)",
+   "word_tr": "Kurdeleli Reçel Kavanozu (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "warm_lattice_apple_pie_easy",
+   "path": "assets/studio/S35/coloring/jam_kitchen/easy/warm_lattice_apple_pie_easy.svg",
+   "theme": "jam_kitchen",
+   "difficulty": "easy",
+   "word_en": "Warm Lattice Apple Pie (Easy)",
+   "word_tr": "Sıcak Elmalı Turta (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "warm_lattice_apple_pie_medium",
+   "path": "assets/studio/S35/coloring/jam_kitchen/medium/warm_lattice_apple_pie_medium.svg",
+   "theme": "jam_kitchen",
+   "difficulty": "medium",
+   "word_en": "Warm Lattice Apple Pie (Medium)",
+   "word_tr": "Sıcak Elmalı Turta (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "wooden_spoon_bowl_easy",
+   "path": "assets/studio/S35/coloring/jam_kitchen/easy/wooden_spoon_bowl_easy.svg",
+   "theme": "jam_kitchen",
+   "difficulty": "easy",
+   "word_en": "Wooden Spoon & Mixing Bowl (Easy)",
+   "word_tr": "Tahta Kaşık ve Kâse (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "wooden_spoon_bowl_medium",
+   "path": "assets/studio/S35/coloring/jam_kitchen/medium/wooden_spoon_bowl_medium.svg",
+   "theme": "jam_kitchen",
+   "difficulty": "medium",
+   "word_en": "Wooden Spoon & Mixing Bowl (Medium)",
+   "word_tr": "Tahta Kaşık ve Kâse (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "milestone_700_golden_apple_easy",
+   "path": "assets/studio/S35/coloring/jam_kitchen/easy/milestone_700_golden_apple_easy.svg",
+   "theme": "jam_kitchen",
+   "difficulty": "easy",
+   "word_en": "700th Coloring Golden Apple Medallion (Easy)",
+   "word_tr": "700. Boyama Altın Elma Madalyonu (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "milestone_700_golden_apple_medium",
+   "path": "assets/studio/S35/coloring/jam_kitchen/medium/milestone_700_golden_apple_medium.svg",
+   "theme": "jam_kitchen",
+   "difficulty": "medium",
+   "word_en": "700th Coloring Golden Apple Medallion (Medium)",
+   "word_tr": "700. Boyama Altın Elma Madalyonu (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  }
+ ]
+}

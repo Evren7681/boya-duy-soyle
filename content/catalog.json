@@ -16,7 +16,7 @@
   "müzik"
  ],
  "counts": {
-  "coloring": 988,
+  "coloring": 1108,
   "step_drawing": 15,
   "tale": 46,
   "picture_book": 10,
@@ -29,7 +29,7 @@
   "discovery_room": 39,
   "mini_game": 22
  },
- "total": 1257,
+ "total": 1377,
  "activities": [
   {
    "id": "pic_cat",
@@ -19174,6 +19174,2286 @@
    ],
    "words_en": [
     "mosaic sun medallion"
+   ]
+  },
+  {
+   "id": "spic_st34_sunny_windmill_tower_easy",
+   "type": "coloring",
+   "title_tr": "güneşli rüzgâr değirmeni",
+   "title_en": "sunny windmill tower",
+   "source": "studio-boyama.js (Studio S34, easy)",
+   "theme": "weather",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "sunny windmill tower"
+   ]
+  },
+  {
+   "id": "spic_st34_sunny_windmill_tower_medium",
+   "type": "coloring",
+   "title_tr": "güneşli rüzgâr değirmeni",
+   "title_en": "sunny windmill tower",
+   "source": "studio-boyama.js (Studio S34, medium)",
+   "theme": "weather",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "sunny windmill tower"
+   ]
+  },
+  {
+   "id": "spic_st34_spinning_pinwheel_stick_easy",
+   "type": "coloring",
+   "title_tr": "dönen rüzgârgülü",
+   "title_en": "spinning pinwheel",
+   "source": "studio-boyama.js (Studio S34, easy)",
+   "theme": "weather",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "spinning pinwheel"
+   ]
+  },
+  {
+   "id": "spic_st34_spinning_pinwheel_stick_medium",
+   "type": "coloring",
+   "title_tr": "dönen rüzgârgülü",
+   "title_en": "spinning pinwheel",
+   "source": "studio-boyama.js (Studio S34, medium)",
+   "theme": "weather",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "spinning pinwheel"
+   ]
+  },
+  {
+   "id": "spic_st34_breezy_weather_vane_easy",
+   "type": "coloring",
+   "title_tr": "horozlu rüzgâr gülü",
+   "title_en": "breezy weather vane",
+   "source": "studio-boyama.js (Studio S34, easy)",
+   "theme": "weather",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "breezy weather vane"
+   ]
+  },
+  {
+   "id": "spic_st34_breezy_weather_vane_medium",
+   "type": "coloring",
+   "title_tr": "horozlu rüzgâr gülü",
+   "title_en": "breezy weather vane",
+   "source": "studio-boyama.js (Studio S34, medium)",
+   "theme": "weather",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "breezy weather vane"
+   ]
+  },
+  {
+   "id": "spic_st34_meadow_ribbon_windsock_easy",
+   "type": "coloring",
+   "title_tr": "kurdeleli rüzgâr çorabı",
+   "title_en": "meadow ribbon windsock",
+   "source": "studio-boyama.js (Studio S34, easy)",
+   "theme": "weather",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "meadow ribbon windsock"
+   ]
+  },
+  {
+   "id": "spic_st34_meadow_ribbon_windsock_medium",
+   "type": "coloring",
+   "title_tr": "kurdeleli rüzgâr çorabı",
+   "title_en": "meadow ribbon windsock",
+   "source": "studio-boyama.js (Studio S34, medium)",
+   "theme": "weather",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "meadow ribbon windsock"
+   ]
+  },
+  {
+   "id": "spic_st34_windmill_picnic_wagon_easy",
+   "type": "coloring",
+   "title_tr": "değirmen piknik arabası",
+   "title_en": "windmill picnic wagon",
+   "source": "studio-boyama.js (Studio S34, easy)",
+   "theme": "weather",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "windmill picnic wagon"
+   ]
+  },
+  {
+   "id": "spic_st34_windmill_picnic_wagon_medium",
+   "type": "coloring",
+   "title_tr": "değirmen piknik arabası",
+   "title_en": "windmill picnic wagon",
+   "source": "studio-boyama.js (Studio S34, medium)",
+   "theme": "weather",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "windmill picnic wagon"
+   ]
+  },
+  {
+   "id": "spic_st34_rainbow_diamond_kite_easy",
+   "type": "coloring",
+   "title_tr": "gökkuşağı elmas uçurtma",
+   "title_en": "rainbow diamond kite",
+   "source": "studio-boyama.js (Studio S34, easy)",
+   "theme": "air",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "rainbow diamond kite"
+   ]
+  },
+  {
+   "id": "spic_st34_rainbow_diamond_kite_medium",
+   "type": "coloring",
+   "title_tr": "gökkuşağı elmas uçurtma",
+   "title_en": "rainbow diamond kite",
+   "source": "studio-boyama.js (Studio S34, medium)",
+   "theme": "air",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "rainbow diamond kite"
+   ]
+  },
+  {
+   "id": "spic_st34_smiling_fish_kite_easy",
+   "type": "coloring",
+   "title_tr": "gülümseyen balık uçurtma",
+   "title_en": "smiling fish kite",
+   "source": "studio-boyama.js (Studio S34, easy)",
+   "theme": "air",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "smiling fish kite"
+   ]
+  },
+  {
+   "id": "spic_st34_smiling_fish_kite_medium",
+   "type": "coloring",
+   "title_tr": "gülümseyen balık uçurtma",
+   "title_en": "smiling fish kite",
+   "source": "studio-boyama.js (Studio S34, medium)",
+   "theme": "air",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "smiling fish kite"
+   ]
+  },
+  {
+   "id": "spic_st34_butterfly_wing_kite_easy",
+   "type": "coloring",
+   "title_tr": "kelebek kanatlı uçurtma",
+   "title_en": "butterfly wing kite",
+   "source": "studio-boyama.js (Studio S34, easy)",
+   "theme": "air",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "butterfly wing kite"
+   ]
+  },
+  {
+   "id": "spic_st34_butterfly_wing_kite_medium",
+   "type": "coloring",
+   "title_tr": "kelebek kanatlı uçurtma",
+   "title_en": "butterfly wing kite",
+   "source": "studio-boyama.js (Studio S34, medium)",
+   "theme": "air",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "butterfly wing kite"
+   ]
+  },
+  {
+   "id": "spic_st34_wooden_kite_spool_easy",
+   "type": "coloring",
+   "title_tr": "ahşap uçurtma makarası",
+   "title_en": "wooden kite spool",
+   "source": "studio-boyama.js (Studio S34, easy)",
+   "theme": "air",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "wooden kite spool"
+   ]
+  },
+  {
+   "id": "spic_st34_wooden_kite_spool_medium",
+   "type": "coloring",
+   "title_tr": "ahşap uçurtma makarası",
+   "title_en": "wooden kite spool",
+   "source": "studio-boyama.js (Studio S34, medium)",
+   "theme": "air",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "wooden kite spool"
+   ]
+  },
+  {
+   "id": "spic_st34_festival_1700_star_kite_easy",
+   "type": "coloring",
+   "title_tr": "yıldız şenliği uçurtması",
+   "title_en": "star festival kite",
+   "source": "studio-boyama.js (Studio S34, easy)",
+   "theme": "air",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "star festival kite"
+   ]
+  },
+  {
+   "id": "spic_st34_festival_1700_star_kite_medium",
+   "type": "coloring",
+   "title_tr": "yıldız şenliği uçurtması",
+   "title_en": "star festival kite",
+   "source": "studio-boyama.js (Studio S34, medium)",
+   "theme": "air",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "star festival kite"
+   ]
+  },
+  {
+   "id": "spic_st35_sunny_apple_tree_easy",
+   "type": "coloring",
+   "title_tr": "güneşli elma ağacı",
+   "title_en": "sunny apple tree",
+   "source": "studio-boyama.js (Studio S35, easy)",
+   "theme": "fruits",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "sunny apple tree"
+   ]
+  },
+  {
+   "id": "spic_st35_sunny_apple_tree_medium",
+   "type": "coloring",
+   "title_tr": "güneşli elma ağacı",
+   "title_en": "sunny apple tree",
+   "source": "studio-boyama.js (Studio S35, medium)",
+   "theme": "fruits",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "sunny apple tree"
+   ]
+  },
+  {
+   "id": "spic_st35_woven_apple_basket_easy",
+   "type": "coloring",
+   "title_tr": "örgü elma sepeti",
+   "title_en": "woven apple basket",
+   "source": "studio-boyama.js (Studio S35, easy)",
+   "theme": "fruits",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "woven apple basket"
+   ]
+  },
+  {
+   "id": "spic_st35_woven_apple_basket_medium",
+   "type": "coloring",
+   "title_tr": "örgü elma sepeti",
+   "title_en": "woven apple basket",
+   "source": "studio-boyama.js (Studio S35, medium)",
+   "theme": "fruits",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "woven apple basket"
+   ]
+  },
+  {
+   "id": "spic_st35_orchard_harvest_ladder_easy",
+   "type": "coloring",
+   "title_tr": "bahçe hasat merdiveni",
+   "title_en": "orchard harvest ladder",
+   "source": "studio-boyama.js (Studio S35, easy)",
+   "theme": "fruits",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "orchard harvest ladder"
+   ]
+  },
+  {
+   "id": "spic_st35_orchard_harvest_ladder_medium",
+   "type": "coloring",
+   "title_tr": "bahçe hasat merdiveni",
+   "title_en": "orchard harvest ladder",
+   "source": "studio-boyama.js (Studio S35, medium)",
+   "theme": "fruits",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "orchard harvest ladder"
+   ]
+  },
+  {
+   "id": "spic_st35_smiling_red_apple_easy",
+   "type": "coloring",
+   "title_tr": "gülümseyen kırmızı elma",
+   "title_en": "smiling red apple",
+   "source": "studio-boyama.js (Studio S35, easy)",
+   "theme": "fruits",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "smiling red apple"
+   ]
+  },
+  {
+   "id": "spic_st35_smiling_red_apple_medium",
+   "type": "coloring",
+   "title_tr": "gülümseyen kırmızı elma",
+   "title_en": "smiling red apple",
+   "source": "studio-boyama.js (Studio S35, medium)",
+   "theme": "fruits",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "smiling red apple"
+   ]
+  },
+  {
+   "id": "spic_st35_orchard_harvest_cart_easy",
+   "type": "coloring",
+   "title_tr": "bahçe hasat arabası",
+   "title_en": "orchard harvest cart",
+   "source": "studio-boyama.js (Studio S35, easy)",
+   "theme": "fruits",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "orchard harvest cart"
+   ]
+  },
+  {
+   "id": "spic_st35_orchard_harvest_cart_medium",
+   "type": "coloring",
+   "title_tr": "bahçe hasat arabası",
+   "title_en": "orchard harvest cart",
+   "source": "studio-boyama.js (Studio S35, medium)",
+   "theme": "fruits",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "orchard harvest cart"
+   ]
+  },
+  {
+   "id": "spic_st35_copper_jam_pot_easy",
+   "type": "coloring",
+   "title_tr": "bakır reçel tenceresi",
+   "title_en": "copper jam pot",
+   "source": "studio-boyama.js (Studio S35, easy)",
+   "theme": "kitchen",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "copper jam pot"
+   ]
+  },
+  {
+   "id": "spic_st35_copper_jam_pot_medium",
+   "type": "coloring",
+   "title_tr": "bakır reçel tenceresi",
+   "title_en": "copper jam pot",
+   "source": "studio-boyama.js (Studio S35, medium)",
+   "theme": "kitchen",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "copper jam pot"
+   ]
+  },
+  {
+   "id": "spic_st35_ribbon_jam_jar_easy",
+   "type": "coloring",
+   "title_tr": "kurdeleli reçel kavanozu",
+   "title_en": "ribbon jam jar",
+   "source": "studio-boyama.js (Studio S35, easy)",
+   "theme": "kitchen",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "ribbon jam jar"
+   ]
+  },
+  {
+   "id": "spic_st35_ribbon_jam_jar_medium",
+   "type": "coloring",
+   "title_tr": "kurdeleli reçel kavanozu",
+   "title_en": "ribbon jam jar",
+   "source": "studio-boyama.js (Studio S35, medium)",
+   "theme": "kitchen",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "ribbon jam jar"
+   ]
+  },
+  {
+   "id": "spic_st35_warm_lattice_apple_pie_easy",
+   "type": "coloring",
+   "title_tr": "sıcak elmalı turta",
+   "title_en": "warm lattice apple pie",
+   "source": "studio-boyama.js (Studio S35, easy)",
+   "theme": "kitchen",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "warm lattice apple pie"
+   ]
+  },
+  {
+   "id": "spic_st35_warm_lattice_apple_pie_medium",
+   "type": "coloring",
+   "title_tr": "sıcak elmalı turta",
+   "title_en": "warm lattice apple pie",
+   "source": "studio-boyama.js (Studio S35, medium)",
+   "theme": "kitchen",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "warm lattice apple pie"
+   ]
+  },
+  {
+   "id": "spic_st35_wooden_spoon_bowl_easy",
+   "type": "coloring",
+   "title_tr": "tahta kaşık ve kâse",
+   "title_en": "wooden spoon & mixing bowl",
+   "source": "studio-boyama.js (Studio S35, easy)",
+   "theme": "kitchen",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "wooden spoon mixing bowl"
+   ]
+  },
+  {
+   "id": "spic_st35_wooden_spoon_bowl_medium",
+   "type": "coloring",
+   "title_tr": "tahta kaşık ve kâse",
+   "title_en": "wooden spoon & mixing bowl",
+   "source": "studio-boyama.js (Studio S35, medium)",
+   "theme": "kitchen",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "wooden spoon mixing bowl"
+   ]
+  },
+  {
+   "id": "spic_st35_milestone_700_golden_apple_easy",
+   "type": "coloring",
+   "title_tr": "altın elma madalyonu",
+   "title_en": "golden apple medallion",
+   "source": "studio-boyama.js (Studio S35, easy)",
+   "theme": "kitchen",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "golden apple medallion"
+   ]
+  },
+  {
+   "id": "spic_st35_milestone_700_golden_apple_medium",
+   "type": "coloring",
+   "title_tr": "altın elma madalyonu",
+   "title_en": "golden apple medallion",
+   "source": "studio-boyama.js (Studio S35, medium)",
+   "theme": "kitchen",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "golden apple medallion"
+   ]
+  },
+  {
+   "id": "spic_st36_origami_paper_boat_easy",
+   "type": "coloring",
+   "title_tr": "kâğıt tekne",
+   "title_en": "origami paper boat",
+   "source": "studio-boyama.js (Studio S36, easy)",
+   "theme": "water",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "origami paper boat"
+   ]
+  },
+  {
+   "id": "spic_st36_origami_paper_boat_medium",
+   "type": "coloring",
+   "title_tr": "kâğıt tekne",
+   "title_en": "origami paper boat",
+   "source": "studio-boyama.js (Studio S36, medium)",
+   "theme": "water",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "origami paper boat"
+   ]
+  },
+  {
+   "id": "spic_st36_lily_pad_frog_easy",
+   "type": "coloring",
+   "title_tr": "nilüfer kurbağası",
+   "title_en": "lily pad frog",
+   "source": "studio-boyama.js (Studio S36, easy)",
+   "theme": "water",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "lily pad frog"
+   ]
+  },
+  {
+   "id": "spic_st36_lily_pad_frog_medium",
+   "type": "coloring",
+   "title_tr": "nilüfer kurbağası",
+   "title_en": "lily pad frog",
+   "source": "studio-boyama.js (Studio S36, medium)",
+   "theme": "water",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "lily pad frog"
+   ]
+  },
+  {
+   "id": "spic_st36_sunny_stream_duckling_easy",
+   "type": "coloring",
+   "title_tr": "neşeli dere ördeği",
+   "title_en": "sunny stream duckling",
+   "source": "studio-boyama.js (Studio S36, easy)",
+   "theme": "water",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "sunny stream duckling"
+   ]
+  },
+  {
+   "id": "spic_st36_sunny_stream_duckling_medium",
+   "type": "coloring",
+   "title_tr": "neşeli dere ördeği",
+   "title_en": "sunny stream duckling",
+   "source": "studio-boyama.js (Studio S36, medium)",
+   "theme": "water",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "sunny stream duckling"
+   ]
+  },
+  {
+   "id": "spic_st36_pebble_river_turtle_easy",
+   "type": "coloring",
+   "title_tr": "çakıl taşı kaplumbağası",
+   "title_en": "pebble river turtle",
+   "source": "studio-boyama.js (Studio S36, easy)",
+   "theme": "water",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "pebble river turtle"
+   ]
+  },
+  {
+   "id": "spic_st36_pebble_river_turtle_medium",
+   "type": "coloring",
+   "title_tr": "çakıl taşı kaplumbağası",
+   "title_en": "pebble river turtle",
+   "source": "studio-boyama.js (Studio S36, medium)",
+   "theme": "water",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "pebble river turtle"
+   ]
+  },
+  {
+   "id": "spic_st36_paper_boat_parade_easy",
+   "type": "coloring",
+   "title_tr": "kâğıt tekne geçidi",
+   "title_en": "paper boat parade",
+   "source": "studio-boyama.js (Studio S36, easy)",
+   "theme": "water",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "paper boat parade"
+   ]
+  },
+  {
+   "id": "spic_st36_paper_boat_parade_medium",
+   "type": "coloring",
+   "title_tr": "kâğıt tekne geçidi",
+   "title_en": "paper boat parade",
+   "source": "studio-boyama.js (Studio S36, medium)",
+   "theme": "water",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "paper boat parade"
+   ]
+  },
+  {
+   "id": "spic_st36_wooden_arch_bridge_easy",
+   "type": "coloring",
+   "title_tr": "ahşap kemer köprü",
+   "title_en": "wooden arch bridge",
+   "source": "studio-boyama.js (Studio S36, easy)",
+   "theme": "makers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "wooden arch bridge"
+   ]
+  },
+  {
+   "id": "spic_st36_wooden_arch_bridge_medium",
+   "type": "coloring",
+   "title_tr": "ahşap kemer köprü",
+   "title_en": "wooden arch bridge",
+   "source": "studio-boyama.js (Studio S36, medium)",
+   "theme": "makers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "wooden arch bridge"
+   ]
+  },
+  {
+   "id": "spic_st36_spinning_waterwheel_easy",
+   "type": "coloring",
+   "title_tr": "dönen su çarkı",
+   "title_en": "spinning waterwheel",
+   "source": "studio-boyama.js (Studio S36, easy)",
+   "theme": "makers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "spinning waterwheel"
+   ]
+  },
+  {
+   "id": "spic_st36_spinning_waterwheel_medium",
+   "type": "coloring",
+   "title_tr": "dönen su çarkı",
+   "title_en": "spinning waterwheel",
+   "source": "studio-boyama.js (Studio S36, medium)",
+   "theme": "makers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "spinning waterwheel"
+   ]
+  },
+  {
+   "id": "spic_st36_bridge_lantern_post_easy",
+   "type": "coloring",
+   "title_tr": "köprü fener direği",
+   "title_en": "bridge lantern post",
+   "source": "studio-boyama.js (Studio S36, easy)",
+   "theme": "makers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "bridge lantern post"
+   ]
+  },
+  {
+   "id": "spic_st36_bridge_lantern_post_medium",
+   "type": "coloring",
+   "title_tr": "köprü fener direği",
+   "title_en": "bridge lantern post",
+   "source": "studio-boyama.js (Studio S36, medium)",
+   "theme": "makers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "bridge lantern post"
+   ]
+  },
+  {
+   "id": "spic_st36_origami_sail_boat_easy",
+   "type": "coloring",
+   "title_tr": "yelkenli kâğıt tekne",
+   "title_en": "origami sail boat",
+   "source": "studio-boyama.js (Studio S36, easy)",
+   "theme": "makers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "origami sail boat"
+   ]
+  },
+  {
+   "id": "spic_st36_origami_sail_boat_medium",
+   "type": "coloring",
+   "title_tr": "yelkenli kâğıt tekne",
+   "title_en": "origami sail boat",
+   "source": "studio-boyama.js (Studio S36, medium)",
+   "theme": "makers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "origami sail boat"
+   ]
+  },
+  {
+   "id": "spic_st36_milestone_160_golden_boat_easy",
+   "type": "coloring",
+   "title_tr": "altın kâğıt tekne",
+   "title_en": "golden paper boat",
+   "source": "studio-boyama.js (Studio S36, easy)",
+   "theme": "makers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "golden paper boat"
+   ]
+  },
+  {
+   "id": "spic_st36_milestone_160_golden_boat_medium",
+   "type": "coloring",
+   "title_tr": "altın kâğıt tekne",
+   "title_en": "golden paper boat",
+   "source": "studio-boyama.js (Studio S36, medium)",
+   "theme": "makers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "golden paper boat"
+   ]
+  },
+  {
+   "id": "spic_st37_golden_wing_butterfly_easy",
+   "type": "coloring",
+   "title_tr": "altın kanat kelebek",
+   "title_en": "golden wing butterfly",
+   "source": "studio-boyama.js (Studio S37, easy)",
+   "theme": "bugs",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "golden wing butterfly"
+   ]
+  },
+  {
+   "id": "spic_st37_golden_wing_butterfly_medium",
+   "type": "coloring",
+   "title_tr": "altın kanat kelebek",
+   "title_en": "golden wing butterfly",
+   "source": "studio-boyama.js (Studio S37, medium)",
+   "theme": "bugs",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "golden wing butterfly"
+   ]
+  },
+  {
+   "id": "spic_st37_glass_conservatory_dome_easy",
+   "type": "coloring",
+   "title_tr": "cam kelebek serası",
+   "title_en": "glass conservatory dome",
+   "source": "studio-boyama.js (Studio S37, easy)",
+   "theme": "bugs",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "glass conservatory dome"
+   ]
+  },
+  {
+   "id": "spic_st37_glass_conservatory_dome_medium",
+   "type": "coloring",
+   "title_tr": "cam kelebek serası",
+   "title_en": "glass conservatory dome",
+   "source": "studio-boyama.js (Studio S37, medium)",
+   "theme": "bugs",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "glass conservatory dome"
+   ]
+  },
+  {
+   "id": "spic_st37_spotted_garden_ladybug_easy",
+   "type": "coloring",
+   "title_tr": "benekli uğur böceği",
+   "title_en": "spotted garden ladybug",
+   "source": "studio-boyama.js (Studio S37, easy)",
+   "theme": "bugs",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "spotted garden ladybug"
+   ]
+  },
+  {
+   "id": "spic_st37_spotted_garden_ladybug_medium",
+   "type": "coloring",
+   "title_tr": "benekli uğur böceği",
+   "title_en": "spotted garden ladybug",
+   "source": "studio-boyama.js (Studio S37, medium)",
+   "theme": "bugs",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "spotted garden ladybug"
+   ]
+  },
+  {
+   "id": "spic_st37_butterfly_nectar_feeder_easy",
+   "type": "coloring",
+   "title_tr": "kelebek besleme tepsisi",
+   "title_en": "butterfly nectar feeder",
+   "source": "studio-boyama.js (Studio S37, easy)",
+   "theme": "bugs",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "butterfly nectar feeder"
+   ]
+  },
+  {
+   "id": "spic_st37_butterfly_nectar_feeder_medium",
+   "type": "coloring",
+   "title_tr": "kelebek besleme tepsisi",
+   "title_en": "butterfly nectar feeder",
+   "source": "studio-boyama.js (Studio S37, medium)",
+   "theme": "bugs",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "butterfly nectar feeder"
+   ]
+  },
+  {
+   "id": "spic_st37_butterfly_wing_parade_easy",
+   "type": "coloring",
+   "title_tr": "kelebek kanat geçidi",
+   "title_en": "butterfly wing parade",
+   "source": "studio-boyama.js (Studio S37, easy)",
+   "theme": "bugs",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "butterfly wing parade"
+   ]
+  },
+  {
+   "id": "spic_st37_butterfly_wing_parade_medium",
+   "type": "coloring",
+   "title_tr": "kelebek kanat geçidi",
+   "title_en": "butterfly wing parade",
+   "source": "studio-boyama.js (Studio S37, medium)",
+   "theme": "bugs",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "butterfly wing parade"
+   ]
+  },
+  {
+   "id": "spic_st37_morning_dewdrop_snail_easy",
+   "type": "coloring",
+   "title_tr": "çiğ damlası salyangozu",
+   "title_en": "morning dewdrop snail",
+   "source": "studio-boyama.js (Studio S37, easy)",
+   "theme": "plants",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "morning dewdrop snail"
+   ]
+  },
+  {
+   "id": "spic_st37_morning_dewdrop_snail_medium",
+   "type": "coloring",
+   "title_tr": "çiğ damlası salyangozu",
+   "title_en": "morning dewdrop snail",
+   "source": "studio-boyama.js (Studio S37, medium)",
+   "theme": "plants",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "morning dewdrop snail"
+   ]
+  },
+  {
+   "id": "spic_st37_sparkling_dew_fountain_easy",
+   "type": "coloring",
+   "title_tr": "çiğ damlası çeşmesi",
+   "title_en": "sparkling dewdrop fountain",
+   "source": "studio-boyama.js (Studio S37, easy)",
+   "theme": "plants",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "sparkling dewdrop fountain"
+   ]
+  },
+  {
+   "id": "spic_st37_sparkling_dew_fountain_medium",
+   "type": "coloring",
+   "title_tr": "çiğ damlası çeşmesi",
+   "title_en": "sparkling dewdrop fountain",
+   "source": "studio-boyama.js (Studio S37, medium)",
+   "theme": "plants",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "sparkling dewdrop fountain"
+   ]
+  },
+  {
+   "id": "spic_st37_nectar_blossom_arch_easy",
+   "type": "coloring",
+   "title_tr": "nektar çiçek kemeri",
+   "title_en": "nectar blossom arch",
+   "source": "studio-boyama.js (Studio S37, easy)",
+   "theme": "plants",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "nectar blossom arch"
+   ]
+  },
+  {
+   "id": "spic_st37_nectar_blossom_arch_medium",
+   "type": "coloring",
+   "title_tr": "nektar çiçek kemeri",
+   "title_en": "nectar blossom arch",
+   "source": "studio-boyama.js (Studio S37, medium)",
+   "theme": "plants",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "nectar blossom arch"
+   ]
+  },
+  {
+   "id": "spic_st37_sunny_magnifying_glass_easy",
+   "type": "coloring",
+   "title_tr": "güneşli büyüteç",
+   "title_en": "sunny magnifying glass",
+   "source": "studio-boyama.js (Studio S37, easy)",
+   "theme": "plants",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "sunny magnifying glass"
+   ]
+  },
+  {
+   "id": "spic_st37_sunny_magnifying_glass_medium",
+   "type": "coloring",
+   "title_tr": "güneşli büyüteç",
+   "title_en": "sunny magnifying glass",
+   "source": "studio-boyama.js (Studio S37, medium)",
+   "theme": "plants",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "sunny magnifying glass"
+   ]
+  },
+  {
+   "id": "spic_st37_milestone_60_golden_butterfly_easy",
+   "type": "coloring",
+   "title_tr": "altın kelebek",
+   "title_en": "golden butterfly",
+   "source": "studio-boyama.js (Studio S37, easy)",
+   "theme": "plants",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "golden butterfly"
+   ]
+  },
+  {
+   "id": "spic_st37_milestone_60_golden_butterfly_medium",
+   "type": "coloring",
+   "title_tr": "altın kelebek",
+   "title_en": "golden butterfly",
+   "source": "studio-boyama.js (Studio S37, medium)",
+   "theme": "plants",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "golden butterfly"
+   ]
+  },
+  {
+   "id": "spic_st38_golden_paper_lantern_easy",
+   "type": "coloring",
+   "title_tr": "altın kâğıt fener",
+   "title_en": "golden paper lantern",
+   "source": "studio-boyama.js (Studio S38, easy)",
+   "theme": "makers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "golden paper lantern"
+   ]
+  },
+  {
+   "id": "spic_st38_golden_paper_lantern_medium",
+   "type": "coloring",
+   "title_tr": "altın kâğıt fener",
+   "title_en": "golden paper lantern",
+   "source": "studio-boyama.js (Studio S38, medium)",
+   "theme": "makers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "golden paper lantern"
+   ]
+  },
+  {
+   "id": "spic_st38_lantern_craft_bench_easy",
+   "type": "coloring",
+   "title_tr": "fener yapım tezgâhı",
+   "title_en": "lantern craft bench",
+   "source": "studio-boyama.js (Studio S38, easy)",
+   "theme": "makers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "lantern craft bench"
+   ]
+  },
+  {
+   "id": "spic_st38_lantern_craft_bench_medium",
+   "type": "coloring",
+   "title_tr": "fener yapım tezgâhı",
+   "title_en": "lantern craft bench",
+   "source": "studio-boyama.js (Studio S38, medium)",
+   "theme": "makers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "lantern craft bench"
+   ]
+  },
+  {
+   "id": "spic_st38_friendly_lantern_owlet_easy",
+   "type": "coloring",
+   "title_tr": "fenerci minik baykuş",
+   "title_en": "friendly lantern owlet",
+   "source": "studio-boyama.js (Studio S38, easy)",
+   "theme": "makers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "friendly lantern owlet"
+   ]
+  },
+  {
+   "id": "spic_st38_friendly_lantern_owlet_medium",
+   "type": "coloring",
+   "title_tr": "fenerci minik baykuş",
+   "title_en": "friendly lantern owlet",
+   "source": "studio-boyama.js (Studio S38, medium)",
+   "theme": "makers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "friendly lantern owlet"
+   ]
+  },
+  {
+   "id": "spic_st38_starry_lantern_garland_easy",
+   "type": "coloring",
+   "title_tr": "yıldızlı fener ipi",
+   "title_en": "starry lantern garland",
+   "source": "studio-boyama.js (Studio S38, easy)",
+   "theme": "makers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "starry lantern garland"
+   ]
+  },
+  {
+   "id": "spic_st38_starry_lantern_garland_medium",
+   "type": "coloring",
+   "title_tr": "yıldızlı fener ipi",
+   "title_en": "starry lantern garland",
+   "source": "studio-boyama.js (Studio S38, medium)",
+   "theme": "makers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "starry lantern garland"
+   ]
+  },
+  {
+   "id": "spic_st38_cozy_tea_lantern_table_easy",
+   "type": "coloring",
+   "title_tr": "sıcak çay ve fener masası",
+   "title_en": "cozy tea & lantern table",
+   "source": "studio-boyama.js (Studio S38, easy)",
+   "theme": "makers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "cozy tea lantern table"
+   ]
+  },
+  {
+   "id": "spic_st38_cozy_tea_lantern_table_medium",
+   "type": "coloring",
+   "title_tr": "sıcak çay ve fener masası",
+   "title_en": "cozy tea & lantern table",
+   "source": "studio-boyama.js (Studio S38, medium)",
+   "theme": "makers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "cozy tea lantern table"
+   ]
+  },
+  {
+   "id": "spic_st38_glowing_meadow_firefly_easy",
+   "type": "coloring",
+   "title_tr": "ışıltılı ateşböceği",
+   "title_en": "glowing meadow firefly",
+   "source": "studio-boyama.js (Studio S38, easy)",
+   "theme": "bugs",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "glowing meadow firefly"
+   ]
+  },
+  {
+   "id": "spic_st38_glowing_meadow_firefly_medium",
+   "type": "coloring",
+   "title_tr": "ışıltılı ateşböceği",
+   "title_en": "glowing meadow firefly",
+   "source": "studio-boyama.js (Studio S38, medium)",
+   "theme": "bugs",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "glowing meadow firefly"
+   ]
+  },
+  {
+   "id": "spic_st38_meadow_firefly_jar_easy",
+   "type": "coloring",
+   "title_tr": "ateşböceği çayır kavanozu",
+   "title_en": "meadow firefly jar",
+   "source": "studio-boyama.js (Studio S38, easy)",
+   "theme": "bugs",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "meadow firefly jar"
+   ]
+  },
+  {
+   "id": "spic_st38_meadow_firefly_jar_medium",
+   "type": "coloring",
+   "title_tr": "ateşböceği çayır kavanozu",
+   "title_en": "meadow firefly jar",
+   "source": "studio-boyama.js (Studio S38, medium)",
+   "theme": "bugs",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "meadow firefly jar"
+   ]
+  },
+  {
+   "id": "spic_st38_wooden_trail_signpost_easy",
+   "type": "coloring",
+   "title_tr": "ahşap patika tabelası",
+   "title_en": "wooden trail signpost",
+   "source": "studio-boyama.js (Studio S38, easy)",
+   "theme": "bugs",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "wooden trail signpost"
+   ]
+  },
+  {
+   "id": "spic_st38_wooden_trail_signpost_medium",
+   "type": "coloring",
+   "title_tr": "ahşap patika tabelası",
+   "title_en": "wooden trail signpost",
+   "source": "studio-boyama.js (Studio S38, medium)",
+   "theme": "bugs",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "wooden trail signpost"
+   ]
+  },
+  {
+   "id": "spic_st38_smiling_trail_hedgehog_easy",
+   "type": "coloring",
+   "title_tr": "gülümseyen patika kirpisi",
+   "title_en": "smiling trail hedgehog",
+   "source": "studio-boyama.js (Studio S38, easy)",
+   "theme": "bugs",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "smiling trail hedgehog"
+   ]
+  },
+  {
+   "id": "spic_st38_smiling_trail_hedgehog_medium",
+   "type": "coloring",
+   "title_tr": "gülümseyen patika kirpisi",
+   "title_en": "smiling trail hedgehog",
+   "source": "studio-boyama.js (Studio S38, medium)",
+   "theme": "bugs",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "smiling trail hedgehog"
+   ]
+  },
+  {
+   "id": "spic_st38_milestone_1900_golden_lantern_easy",
+   "type": "coloring",
+   "title_tr": "altın fener",
+   "title_en": "golden lantern",
+   "source": "studio-boyama.js (Studio S38, easy)",
+   "theme": "bugs",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "golden lantern"
+   ]
+  },
+  {
+   "id": "spic_st38_milestone_1900_golden_lantern_medium",
+   "type": "coloring",
+   "title_tr": "altın fener",
+   "title_en": "golden lantern",
+   "source": "studio-boyama.js (Studio S38, medium)",
+   "theme": "bugs",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "golden lantern"
+   ]
+  },
+  {
+   "id": "spic_st39_daisy_teapot_easy",
+   "type": "coloring",
+   "title_tr": "papatya demliği",
+   "title_en": "daisy porcelain teapot",
+   "source": "studio-boyama.js (Studio S39, easy)",
+   "theme": "kitchen",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "daisy porcelain teapot"
+   ]
+  },
+  {
+   "id": "spic_st39_daisy_teapot_medium",
+   "type": "coloring",
+   "title_tr": "papatya demliği",
+   "title_en": "daisy porcelain teapot",
+   "source": "studio-boyama.js (Studio S39, medium)",
+   "theme": "kitchen",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "daisy porcelain teapot"
+   ]
+  },
+  {
+   "id": "spic_st39_sunlit_tea_cup_saucer_easy",
+   "type": "coloring",
+   "title_tr": "güneşli çay fincanı",
+   "title_en": "sunlit tea cup & saucer",
+   "source": "studio-boyama.js (Studio S39, easy)",
+   "theme": "kitchen",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "sunlit tea cup saucer"
+   ]
+  },
+  {
+   "id": "spic_st39_sunlit_tea_cup_saucer_medium",
+   "type": "coloring",
+   "title_tr": "güneşli çay fincanı",
+   "title_en": "sunlit tea cup & saucer",
+   "source": "studio-boyama.js (Studio S39, medium)",
+   "theme": "kitchen",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "sunlit tea cup saucer"
+   ]
+  },
+  {
+   "id": "spic_st39_daisy_meadow_bunny_easy",
+   "type": "coloring",
+   "title_tr": "papatya tavşanı",
+   "title_en": "daisy meadow bunny",
+   "source": "studio-boyama.js (Studio S39, easy)",
+   "theme": "kitchen",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "daisy meadow bunny"
+   ]
+  },
+  {
+   "id": "spic_st39_daisy_meadow_bunny_medium",
+   "type": "coloring",
+   "title_tr": "papatya tavşanı",
+   "title_en": "daisy meadow bunny",
+   "source": "studio-boyama.js (Studio S39, medium)",
+   "theme": "kitchen",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "daisy meadow bunny"
+   ]
+  },
+  {
+   "id": "spic_st39_honey_cookie_plate_easy",
+   "type": "coloring",
+   "title_tr": "bal kurabiye tabağı",
+   "title_en": "honey cookie plate",
+   "source": "studio-boyama.js (Studio S39, easy)",
+   "theme": "kitchen",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "honey cookie plate"
+   ]
+  },
+  {
+   "id": "spic_st39_honey_cookie_plate_medium",
+   "type": "coloring",
+   "title_tr": "bal kurabiye tabağı",
+   "title_en": "honey cookie plate",
+   "source": "studio-boyama.js (Studio S39, medium)",
+   "theme": "kitchen",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "honey cookie plate"
+   ]
+  },
+  {
+   "id": "spic_st39_garden_tea_parasol_easy",
+   "type": "coloring",
+   "title_tr": "çay bahçesi şemsiyesi",
+   "title_en": "garden tea parasol",
+   "source": "studio-boyama.js (Studio S39, easy)",
+   "theme": "kitchen",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "garden tea parasol"
+   ]
+  },
+  {
+   "id": "spic_st39_garden_tea_parasol_medium",
+   "type": "coloring",
+   "title_tr": "çay bahçesi şemsiyesi",
+   "title_en": "garden tea parasol",
+   "source": "studio-boyama.js (Studio S39, medium)",
+   "theme": "kitchen",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "garden tea parasol"
+   ]
+  },
+  {
+   "id": "spic_st39_strawberry_picnic_basket_easy",
+   "type": "coloring",
+   "title_tr": "çilekli piknik sepeti",
+   "title_en": "strawberry picnic basket",
+   "source": "studio-boyama.js (Studio S39, easy)",
+   "theme": "meals",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "strawberry picnic basket"
+   ]
+  },
+  {
+   "id": "spic_st39_strawberry_picnic_basket_medium",
+   "type": "coloring",
+   "title_tr": "çilekli piknik sepeti",
+   "title_en": "strawberry picnic basket",
+   "source": "studio-boyama.js (Studio S39, medium)",
+   "theme": "meals",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "strawberry picnic basket"
+   ]
+  },
+  {
+   "id": "spic_st39_checkered_picnic_blanket_easy",
+   "type": "coloring",
+   "title_tr": "ekose piknik örtüsü",
+   "title_en": "checkered picnic blanket",
+   "source": "studio-boyama.js (Studio S39, easy)",
+   "theme": "meals",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "checkered picnic blanket"
+   ]
+  },
+  {
+   "id": "spic_st39_checkered_picnic_blanket_medium",
+   "type": "coloring",
+   "title_tr": "ekose piknik örtüsü",
+   "title_en": "checkered picnic blanket",
+   "source": "studio-boyama.js (Studio S39, medium)",
+   "theme": "meals",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "checkered picnic blanket"
+   ]
+  },
+  {
+   "id": "spic_st39_daisy_flower_crown_easy",
+   "type": "coloring",
+   "title_tr": "papatya çiçek tacı",
+   "title_en": "daisy flower crown",
+   "source": "studio-boyama.js (Studio S39, easy)",
+   "theme": "meals",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "daisy flower crown"
+   ]
+  },
+  {
+   "id": "spic_st39_daisy_flower_crown_medium",
+   "type": "coloring",
+   "title_tr": "papatya çiçek tacı",
+   "title_en": "daisy flower crown",
+   "source": "studio-boyama.js (Studio S39, medium)",
+   "theme": "meals",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "daisy flower crown"
+   ]
+  },
+  {
+   "id": "spic_st39_cookie_meadow_squirrel_easy",
+   "type": "coloring",
+   "title_tr": "kurabiye sincabı",
+   "title_en": "cookie meadow squirrel",
+   "source": "studio-boyama.js (Studio S39, easy)",
+   "theme": "meals",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "cookie meadow squirrel"
+   ]
+  },
+  {
+   "id": "spic_st39_cookie_meadow_squirrel_medium",
+   "type": "coloring",
+   "title_tr": "kurabiye sincabı",
+   "title_en": "cookie meadow squirrel",
+   "source": "studio-boyama.js (Studio S39, medium)",
+   "theme": "meals",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "cookie meadow squirrel"
+   ]
+  },
+  {
+   "id": "spic_st39_milestone_170_icon_1950_daisy_tea_easy",
+   "type": "coloring",
+   "title_tr": "altın papatya demliği",
+   "title_en": "daisy tea",
+   "source": "studio-boyama.js (Studio S39, easy)",
+   "theme": "meals",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "daisy tea"
+   ]
+  },
+  {
+   "id": "spic_st39_milestone_170_icon_1950_daisy_tea_medium",
+   "type": "coloring",
+   "title_tr": "altın papatya demliği",
+   "title_en": "daisy tea",
+   "source": "studio-boyama.js (Studio S39, medium)",
+   "theme": "meals",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "daisy tea"
    ]
   },
   {

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<circle cx="256" cy="256" r="226" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="348" cy="238" r="88" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="352" cy="238" r="46" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="192" cy="176" r="34" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="272" cy="176" r="34" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="232" cy="252" r="96" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="232" cy="284" rx="64" ry="52" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="196" cy="242" r="12" fill="#2B2A4C"/>
+        <circle cx="268" cy="242" r="12" fill="#2B2A4C"/>
+        <circle cx="172" cy="272" r="14" fill="#F48FB1"/>
+        <circle cx="292" cy="272" r="14" fill="#F48FB1"/>
+        <ellipse cx="232" cy="268" rx="12" ry="8" fill="#2B2A4C"/>
+        <path d="M 212 294 Q 232 314 252 294" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(232,372) scale(0.42)">
+    <rect x="-10" y="-114" width="20" height="44" rx="8" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="36" cy="-96" rx="34" ry="18" transform="rotate(-24 36 -96)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-34" cy="4" r="66" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="4" r="66" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="12" rx="74" ry="64" fill="#E2463B"/>
+    <path d="M -98 4 A 66 66 0 1 0 0 66 A 66 66 0 1 0 98 4 A 66 66 0 0 0 0 -52 A 66 66 0 0 0 -98 4 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-42" cy="-22" rx="14" ry="24" transform="rotate(-18 -42 -22)" fill="#FFFFFF"/>
+    
+  </g>
+</svg>

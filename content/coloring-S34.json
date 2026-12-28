@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "c5fe152e-BDS_assets_S34.zip",
+ "sprint": "S34",
+ "pages": [
+  {
+   "id": "sunny_windmill_tower_easy",
+   "path": "assets/studio/S34/coloring/windmill_hill/easy/sunny_windmill_tower_easy.svg",
+   "theme": "windmill_hill",
+   "difficulty": "easy",
+   "word_en": "Sunny Windmill Tower (Easy)",
+   "word_tr": "Güneşli Rüzgâr Değirmeni (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "sunny_windmill_tower_medium",
+   "path": "assets/studio/S34/coloring/windmill_hill/medium/sunny_windmill_tower_medium.svg",
+   "theme": "windmill_hill",
+   "difficulty": "medium",
+   "word_en": "Sunny Windmill Tower (Medium)",
+   "word_tr": "Güneşli Rüzgâr Değirmeni (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "spinning_pinwheel_stick_easy",
+   "path": "assets/studio/S34/coloring/windmill_hill/easy/spinning_pinwheel_stick_easy.svg",
+   "theme": "windmill_hill",
+   "difficulty": "easy",
+   "word_en": "Spinning Pinwheel (Easy)",
+   "word_tr": "Dönen Rüzgârgülü (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "spinning_pinwheel_stick_medium",
+   "path": "assets/studio/S34/coloring/windmill_hill/medium/spinning_pinwheel_stick_medium.svg",
+   "theme": "windmill_hill",
+   "difficulty": "medium",
+   "word_en": "Spinning Pinwheel (Medium)",
+   "word_tr": "Dönen Rüzgârgülü (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "breezy_weather_vane_easy",
+   "path": "assets/studio/S34/coloring/windmill_hill/easy/breezy_weather_vane_easy.svg",
+   "theme": "windmill_hill",
+   "difficulty": "easy",
+   "word_en": "Breezy Weather Vane (Easy)",
+   "word_tr": "Horozlu Rüzgâr Gülü (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "breezy_weather_vane_medium",
+   "path": "assets/studio/S34/coloring/windmill_hill/medium/breezy_weather_vane_medium.svg",
+   "theme": "windmill_hill",
+   "difficulty": "medium",
+   "word_en": "Breezy Weather Vane (Medium)",
+   "word_tr": "Horozlu Rüzgâr Gülü (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "meadow_ribbon_windsock_easy",
+   "path": "assets/studio/S34/coloring/windmill_hill/easy/meadow_ribbon_windsock_easy.svg",
+   "theme": "windmill_hill",
+   "difficulty": "easy",
+   "word_en": "Meadow Ribbon Windsock (Easy)",
+   "word_tr": "Kurdeleli Rüzgâr Çorabı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "meadow_ribbon_windsock_medium",
+   "path": "assets/studio/S34/coloring/windmill_hill/medium/meadow_ribbon_windsock_medium.svg",
+   "theme": "windmill_hill",
+   "difficulty": "medium",
+   "word_en": "Meadow Ribbon Windsock (Medium)",
+   "word_tr": "Kurdeleli Rüzgâr Çorabı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "windmill_picnic_wagon_easy",
+   "path": "assets/studio/S34/coloring/windmill_hill/easy/windmill_picnic_wagon_easy.svg",
+   "theme": "windmill_hill",
+   "difficulty": "easy",
+   "word_en": "Windmill Picnic Wagon (Easy)",
+   "word_tr": "Değirmen Piknik Arabası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "windmill_picnic_wagon_medium",
+   "path": "assets/studio/S34/coloring/windmill_hill/medium/windmill_picnic_wagon_medium.svg",
+   "theme": "windmill_hill",
+   "difficulty": "medium",
+   "word_en": "Windmill Picnic Wagon (Medium)",
+   "word_tr": "Değirmen Piknik Arabası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "rainbow_diamond_kite_easy",
+   "path": "assets/studio/S34/coloring/kite_meadow/easy/rainbow_diamond_kite_easy.svg",
+   "theme": "kite_meadow",
+   "difficulty": "easy",
+   "word_en": "Rainbow Diamond Kite (Easy)",
+   "word_tr": "Gökkuşağı Elmas Uçurtma (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "rainbow_diamond_kite_medium",
+   "path": "assets/studio/S34/coloring/kite_meadow/medium/rainbow_diamond_kite_medium.svg",
+   "theme": "kite_meadow",
+   "difficulty": "medium",
+   "word_en": "Rainbow Diamond Kite (Medium)",
+   "word_tr": "Gökkuşağı Elmas Uçurtma (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "smiling_fish_kite_easy",
+   "path": "assets/studio/S34/coloring/kite_meadow/easy/smiling_fish_kite_easy.svg",
+   "theme": "kite_meadow",
+   "difficulty": "easy",
+   "word_en": "Smiling Fish Kite (Easy)",
+   "word_tr": "Gülümseyen Balık Uçurtma (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "smiling_fish_kite_medium",
+   "path": "assets/studio/S34/coloring/kite_meadow/medium/smiling_fish_kite_medium.svg",
+   "theme": "kite_meadow",
+   "difficulty": "medium",
+   "word_en": "Smiling Fish Kite (Medium)",
+   "word_tr": "Gülümseyen Balık Uçurtma (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "butterfly_wing_kite_easy",
+   "path": "assets/studio/S34/coloring/kite_meadow/easy/butterfly_wing_kite_easy.svg",
+   "theme": "kite_meadow",
+   "difficulty": "easy",
+   "word_en": "Butterfly Wing Kite (Easy)",
+   "word_tr": "Kelebek Kanatlı Uçurtma (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "butterfly_wing_kite_medium",
+   "path": "assets/studio/S34/coloring/kite_meadow/medium/butterfly_wing_kite_medium.svg",
+   "theme": "kite_meadow",
+   "difficulty": "medium",
+   "word_en": "Butterfly Wing Kite (Medium)",
+   "word_tr": "Kelebek Kanatlı Uçurtma (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "wooden_kite_spool_easy",
+   "path": "assets/studio/S34/coloring/kite_meadow/easy/wooden_kite_spool_easy.svg",
+   "theme": "kite_meadow",
+   "difficulty": "easy",
+   "word_en": "Wooden Kite Spool (Easy)",
+   "word_tr": "Ahşap Uçurtma Makarası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "wooden_kite_spool_medium",
+   "path": "assets/studio/S34/coloring/kite_meadow/medium/wooden_kite_spool_medium.svg",
+   "theme": "kite_meadow",
+   "difficulty": "medium",
+   "word_en": "Wooden Kite Spool (Medium)",
+   "word_tr": "Ahşap Uçurtma Makarası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "festival_1700_star_kite_easy",
+   "path": "assets/studio/S34/coloring/kite_meadow/easy/festival_1700_star_kite_easy.svg",
+   "theme": "kite_meadow",
+   "difficulty": "easy",
+   "word_en": "1,700 Star Festival Kite (Easy)",
+   "word_tr": "1.700 Yıldız Şenliği Uçurtması (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "festival_1700_star_kite_medium",
+   "path": "assets/studio/S34/coloring/kite_meadow/medium/festival_1700_star_kite_medium.svg",
+   "theme": "kite_meadow",
+   "difficulty": "medium",
+   "word_en": "1,700 Star Festival Kite (Medium)",
+   "word_tr": "1.700 Yıldız Şenliği Uçurtması (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  }
+ ]
+}

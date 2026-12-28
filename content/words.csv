@@ -195,6 +195,7 @@ dolphin;yunus;6-7;2;pic_dolphin act_a_sea;
 rooster;horoz;6-7;2;pic_rooster tpic_rooster;
 chef hat;şef şapkası;6-7;2;spic_st8_professions_chef_hat_easy spic_st8_professions_chef_hat_medium;
 keloglan;Keloğlan;6-7;2;tpic_keloglan tale_keloglan;
+daisy tea;altın papatya demliği;6-7;2;spic_st39_milestone_170_icon_1950_daisy_tea_easy spic_st39_milestone_170_icon_1950_daisy_tea_medium;
 music box;müzik kutusu;6-7;2;spic_st12_orchestra_music_box_easy spic_st12_orchestra_music_box_medium;
 submarine;denizaltı;6-7;2;pic_submarine pic_pk_submarine;
 doctor bag;doktor çantası;6-7;2;spic_st17_doctor_bag_easy spic_st17_doctor_bag_medium;
@@ -254,6 +255,7 @@ water hydrant;su musluğu;6-7;2;spic_st18_water_hydrant_easy spic_st18_water_hyd
 acorn squirrel;palamutlu sincap;6-7;2;spic_st23_pinecone_squirrel_easy spic_st23_pinecone_squirrel_medium;
 balloon trophy;balon kupası;6-7;2;spic_st31_cloud_island_grand_90_balloon_trophy_easy spic_st31_cloud_island_grand_90_balloon_trophy_medium;
 clownfish reef;palyaço balığı resifi;6-7;2;spic_st28_mini_aquarium_clownfish_reef_easy spic_st28_mini_aquarium_clownfish_reef_medium;
+golden lantern;altın fener;6-7;2;spic_st38_milestone_1900_golden_lantern_easy spic_st38_milestone_1900_golden_lantern_medium;
 golden palette;altın paleti;6-7;2;spic_st30_starlight_festival_1500_golden_brush_palette_easy spic_st30_starlight_festival_1500_golden_brush_palette_medium;
 harbor pelican;liman pelikanı;6-7;2;spic_st24_harbor_pelican_easy spic_st24_harbor_pelican_medium;
 magic carousel;sihirli atlıkarınca;6-7;2;spic_st20_carousel_horse_easy spic_st20_carousel_horse_medium;
@@ -276,9 +278,7 @@ smiling octopus;gülümseyen ahtapot;6-7;2;spic_st28_mini_aquarium_smiling_octop
 sunny treehouse;güneşli ağaç evi;6-7;2;spic_st30_treehouse_workshop_cozy_treehouse_easy spic_st30_treehouse_workshop_cozy_treehouse_medium;
 croissant basket;kruvasan sepeti;6-7;2;spic_st14_bakery_world_croissant_basket_easy spic_st14_bakery_world_croissant_basket_medium;
 friendly dolphin;neşeli yunus;6-7;2;spic_st24_friendly_dolphin_easy spic_st24_friendly_dolphin_medium;
-happy locomotive;neşeli lokomotif;6-7;2;spic_st29_train_station_happy_locomotive_easy spic_st29_train_station_happy_locomotive_medium;
-smiling hedgehog;gülümseyen kirpi;6-7;2;spic_st23_smiling_hedgehog_easy spic_st23_smiling_hedgehog_medium;
-wooden birdhouse;ahşap kuş evi;6-7;2;spic_st23_wooden_birdhouse_easy spic_st23_wooden_birdhouse_medium;
+golden butterfly;altın kelebek;6-7;2;spic_st37_milestone_60_golden_butterfly_easy spic_st37_milestone_60_golden_butterfly_medium;
 
 kalip_en;kalip_tr;yas_bandi;kaynak;;onay
 What is this?;Bu ne?;3-4;TALK;;
