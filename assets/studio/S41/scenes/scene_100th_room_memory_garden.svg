@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<!-- Sunlit Memory Garden Sky & Smiling Sun -->
+    <rect x="0" y="0" width="1600" height="520" fill="#BFE3F5"/>
+    <circle cx="245" cy="155" r="72" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="225" cy="145" r="7" fill="#2B2A4C"/>
+    <circle cx="265" cy="145" r="7" fill="#2B2A4C"/>
+    <path d="M 225 170 Q 245 186 265 170" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1220" cy="165" r="46" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1285" cy="155" r="58" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1350" cy="168" r="44" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Rolling Flower Hills & Cobblestone Garden Path -->
+    <path d="M 0 515 Q 450 445 900 515 Q 1260 565 1600 485 L 1600 1000 L 0 1000 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 655 Q 800 575 1600 655 L 1600 1000 L 0 1000 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="800" cy="845" rx="540" ry="125" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- 100-Blossom Garden Arbor & Story Town Memory Fountain -->
+    <g transform="translate(800,565) scale(1.72)">
+    <path d="M -112 96 L -112 -18 A 112 104 0 0 1 112 -18 L 112 96 L 82 96 L 82 -18 A 82 74 0 0 0 -82 -18 L -82 96 Z" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-98" cy="-36" r="30" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="98" cy="-36" r="30" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-54" cy="-94" r="28" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-112" r="32" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="54" cy="-94" r="28" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-54" cy="-94" r="10" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-112" r="12" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="54" cy="-94" r="10" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(800,745) scale(1.24)">
+    <path d="M -102 36 L 102 36 L 82 96 L -82 96 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="36" rx="108" ry="24" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-26" y="-32" width="52" height="68" rx="14" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="-32" rx="64" ry="18" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -8 -44 Q -52 -106 -94 -58" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 8 -44 Q 52 -106 94 -58" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -126.0 L 8.2 -107.3 L 28.5 -105.3 L 13.3 -91.7 L 17.6 -71.7 L 0.0 -82.0 L -17.6 -71.7 L -13.3 -91.7 L -28.5 -105.3 L -8.2 -107.3 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-78" cy="18" r="16" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="78" cy="18" r="16" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <circle cx="245" cy="755" r="56" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="245" cy="755" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1355" cy="755" r="56" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1355" cy="755" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 800.0 95.0 L 812.9 127.2 L 847.6 129.5 L 820.9 151.8 L 829.4 185.5 L 800.0 167.0 L 770.6 185.5 L 779.1 151.8 L 752.4 129.5 L 787.1 127.2 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

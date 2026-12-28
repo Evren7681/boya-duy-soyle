@@ -9,15 +9,17 @@
 (function(){'use strict';
   if(typeof P==='undefined'||typeof CPICS!=='function')return;
   const $a=id=>document.getElementById(id);
-  const YENI=['S24','S25','S26','S27','S28','S29','S30','S31','S32','S33','S34','S35','S36','S37','S38','S39'];/* Sprint 39: S34–S39 */
+  const YENI=['S24','S25','S26','S27','S28','S29','S30','S31','S32','S33','S34','S35','S36','S37','S38','S39','S40','S41','S42','S43'];/* Sprint 39: S34–S39; S40–S43 */
   /* paket → dünya (Keşif odası) ve o paketin Keşif kart grupları */
   const DUNYA=[['liman','Liman & Okyanus','Harbor & Ocean',['S24','S28']],['sato','Masal Şatosu','Fairy Castle',['S25']],['carsi','Çiçekçi & Pastane','Flowers & Bakery',['S26','S27']],
     ['ekspres','Bulut Ekspresi & Balonlar','Cloud Express & Balloons',['S29','S31']],['agacev','Ağaç Ev & Yıldız Kampı','Treehouse & Star Camp',['S30','S32']],['comlek','Çömlek & Mozaik','Pottery & Mosaic',['S33']],
     ['ruzgar','Rüzgâr Tepesi','Windmill Hill',['S34']],['elma','Elma Bahçesi & Reçel','Apple Orchard & Jam',['S35']],['dere','Kâğıt Tekne Deresi','Paper Boat Stream',['S36']],
-    ['kelebek','Kelebek Serası','Butterfly Garden',['S37']],['fener','Fener & Ateşböceği','Lanterns & Fireflies',['S38']],['papatya','Papatya Çay Evi & Piknik','Daisy Tea House & Picnic',['S39']]];
+    ['kelebek','Kelebek Serası','Butterfly Garden',['S37']],['fener','Fener & Ateşböceği','Lanterns & Fireflies',['S38']],['papatya','Papatya Çay Evi & Piknik','Daisy Tea House & Picnic',['S39']],
+    ['gokkusagi','Gökkuşağı Meydanı','Rainbow Square',['S40']],['hatira','Anı Müzesi & Bahçesi','Memory Museum & Garden',['S41']],['balon','Balon Limanı','Balloon Harbor',['S42']],['hazine','Harita & Hazine Adası','Map & Treasure Island',['S43']]];
   const PG={S24:[['liman',0],['liman',1]],S28:[['liman',2]],S25:[['sato',0],['sato',1]],S26:[['carsi',0],['carsi',1]],S27:[['carsi',2]],S29:[['ekspres',0],['ekspres',1]],S31:[['ekspres',2]],
     S30:[['agacev',0]],S32:[['agacev',1],['agacev',2]],S33:[['comlek',0],['comlek',1]],
-    S34:[['ruzgar',0],['ruzgar',1]],S35:[['elma',0],['elma',1]],S36:[['dere',0],['dere',1]],S37:[['kelebek',0],['kelebek',1]],S38:[['fener',0],['fener',1]],S39:[['papatya',0],['papatya',1]]};
+    S34:[['ruzgar',0],['ruzgar',1]],S35:[['elma',0],['elma',1]],S36:[['dere',0],['dere',1]],S37:[['kelebek',0],['kelebek',1]],S38:[['fener',0],['fener',1]],S39:[['papatya',0],['papatya',1]],
+    S40:[['gokkusagi',0],['gokkusagi',1]],S41:[['hatira',0],['hatira',1]],S42:[['balon',0],['balon',1]],S43:[['hazine',0],['hazine',1]]};
   const st=()=>{P.at37=P.at37||{};return P.at37};
   const havuz=()=>{try{return CPICS().filter(x=>x&&x.studio&&YENI.includes(x.studio)&&ageOK(x))}catch(e){return []}};
   const dunyaOf=s=>DUNYA.find(w=>w[3].includes(s));

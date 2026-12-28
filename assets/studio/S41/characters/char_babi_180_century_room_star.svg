@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="520" r="420" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 235.0 197.0 L 247.9 227.2 L 280.7 230.2 L 255.9 251.8 L 263.2 283.8 L 235.0 267.0 L 206.8 283.8 L 214.1 251.8 L 189.3 230.2 L 222.1 227.2 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 789.0 197.0 L 801.9 227.2 L 834.7 230.2 L 809.9 251.8 L 817.2 283.8 L 789.0 267.0 L 760.8 283.8 L 768.1 251.8 L 743.3 230.2 L 776.1 227.2 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 89.0 L 527.3 124.0 L 565.3 127.7 L 536.7 153.0 L 544.9 190.3 L 512.0 171.0 L 479.1 190.3 L 487.3 153.0 L 458.7 127.7 L 496.7 124.0 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <circle cx="352" cy="296" r="66" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="352" cy="296" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="672" cy="296" r="66" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="672" cy="296" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Babi Face -->
+        <circle cx="512" cy="448" r="180" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="495" rx="108" ry="82" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="445" cy="425" r="18" fill="#2B2A4C"/>
+        <circle cx="440" cy="419" r="6" fill="#FFFFFF"/>
+        <circle cx="579" cy="425" r="18" fill="#2B2A4C"/>
+        <circle cx="574" cy="419" r="6" fill="#FFFFFF"/>
+        <circle cx="395" cy="472" r="22" fill="#F48FB1"/>
+        <circle cx="629" cy="472" r="22" fill="#F48FB1"/>
+        <ellipse cx="512" cy="470" rx="24" ry="17" fill="#2B2A4C"/>
+        <path d="M 476 510 Q 512 544 548 510" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Century Overalls & Golden Honor Bell -->
+        <rect x="352" y="608" width="320" height="266" rx="115" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="312" cy="695" rx="50" ry="86" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="712" cy="665" rx="50" ry="86" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 652.0 L 536.7 708.0 L 597.6 714.2 L 551.9 755.0 L 564.9 814.8 L 512.0 784.0 L 459.1 814.8 L 472.1 755.0 L 426.4 714.2 L 487.3 708.0 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(755,655) scale(0.72)">
+    <circle cx="0" cy="-94" r="24" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -86 58 Q -74 -72 0 -76 Q 74 -72 86 58 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-102" y="46" width="204" height="30" rx="15" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="88" r="22" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -38.0 L 8.2 -17.3 L 30.4 -15.9 L 13.3 -1.7 L 18.8 19.9 L 0.0 8.0 L -18.8 19.9 L -13.3 -1.7 L -30.4 -15.9 L -8.2 -17.3 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

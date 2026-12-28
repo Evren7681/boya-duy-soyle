@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<!-- Golden Afternoon Sky & Meadow -->
+    <rect x="0" y="0" width="1600" height="515" fill="#FFF4CC"/>
+    <rect x="0" y="0" width="1600" height="305" fill="#BFE3F5"/>
+    <path d="M 0 515 Q 800 455 1600 515 L 1600 1000 L 0 1000 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Classical Storybook Golden Museum Dome Pavilion -->
+    <path d="M 465 395 A 335 235 0 0 1 1135 395 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 800.0 79.0 L 814.7 114.8 L 853.3 117.7 L 823.8 142.7 L 832.9 180.3 L 800.0 160.0 L 767.1 180.3 L 776.2 142.7 L 746.7 117.7 L 785.3 114.8 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="335" y="395" width="930" height="62" rx="22" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="375" y="455" width="850" height="355" rx="24" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="405" y="455" width="54" height="355" rx="18" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1141" y="455" width="54" height="355" rx="18" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Three Century Showcase Pedestals -->
+    <g transform="translate(585,725) scale(0.96)">
+    <rect x="-76" y="24" width="152" height="82" rx="18" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-56" y="42" width="112" height="46" rx="12" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -68 24 L -68 -52 A 68 68 0 0 1 68 -52 L 68 24 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -76.0 L 11.2 -49.4 L 39.9 -47.0 L 18.1 -28.1 L 24.7 -0.0 L 0.0 -15.0 L -24.7 -0.0 L -18.1 -28.1 L -39.9 -47.0 L -11.2 -49.4 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-34" r="14" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(800,675) scale(1.32)">
+    <circle cx="0" cy="-64" r="56" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-64" r="24" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -82.0 L 4.7 -70.5 L 17.1 -69.6 L 7.6 -61.5 L 10.6 -49.4 L 0.0 -56.0 L -10.6 -49.4 L -7.6 -61.5 L -17.1 -69.6 L -4.7 -70.5 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-14" y="-12" width="28" height="122" rx="12" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="14" y="42" width="44" height="22" rx="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="14" y="76" width="34" height="22" rx="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1015,725) scale(0.96)">
+    <rect x="-76" y="24" width="152" height="82" rx="18" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-56" y="42" width="112" height="46" rx="12" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -68 24 L -68 -52 A 68 68 0 0 1 68 -52 L 68 24 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -76.0 L 11.2 -49.4 L 39.9 -47.0 L 18.1 -28.1 L 24.7 -0.0 L 0.0 -15.0 L -24.7 -0.0 L -18.1 -28.1 L -39.9 -47.0 L -11.2 -49.4 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-34" r="14" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <rect x="275" y="805" width="1050" height="62" rx="22" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

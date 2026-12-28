@@ -2,11 +2,11 @@
 
 Üreten: `node tools/katalog-cikar.mjs` · Denetim: `node tools/katalog-cikar.mjs --denetle` (testte `tests/katalog.cjs`)
 
-## Etkinlik sayıları (toplam 1378)
+## Etkinlik sayıları (toplam 1458)
 
 | Tür | Sayı |
 |---|---|
-| coloring | 1108 |
+| coloring | 1188 |
 | step_drawing | 15 |
 | tale | 47 |
 | picture_book | 10 |
@@ -27,8 +27,8 @@
 
 ## Alan becerisine göre (bir etkinlik birden çok alanda olabilir)
 
-- sanat: 1157
-- türkçe: 939
+- sanat: 1237
+- türkçe: 1019
 - sosyal: 193
 - fen: 124
 - hareket ve sağlık: 118
@@ -37,13 +37,13 @@
 
 ## Yaş bandına göre
 
-- 3-4: 873 etkinlik
-- 5: 950 etkinlik
+- 3-4: 913 etkinlik
+- 5: 990 etkinlik
 - 6-7: 626 etkinlik
 
 ## Kelime listesi (taslak)
 
-- Aday kelime: 723 (katalogdaki tek ya da iki kelimelik İngilizce sözcükler).
+- Aday kelime: 727 (katalogdaki tek ya da iki kelimelik İngilizce sözcükler).
 - Seçilen: 3–4 yaş 90 · 5 yaş +85 (birikimli 175) · 6–7 yaş +105 (birikimli 280).
   Hedef: 80–100 · 150–200 · 250–300.
 - Seçim kuralı: okul öncesi ünite kelimeleri, renkler ve 1–10 sayıları önce; sonra kaç etkinlikte geçtiği; Türkçesi bilinmeyen kelime ve tek bir sayfaya özgü iki kelimelik ad ("long neck") seçilmez.

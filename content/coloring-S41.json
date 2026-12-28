@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "9787b490-BDS_assets_S41.zip",
+ "sprint": "S41",
+ "pages": [
+  {
+   "id": "golden_museum_key_easy",
+   "path": "assets/studio/S41/coloring/golden_town_museum/easy/golden_museum_key_easy.svg",
+   "theme": "golden_town_museum",
+   "difficulty": "easy",
+   "word_en": "Golden Museum Key (Easy)",
+   "word_tr": "Altın Müze Anahtarı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "golden_museum_key_medium",
+   "path": "assets/studio/S41/coloring/golden_town_museum/medium/golden_museum_key_medium.svg",
+   "theme": "golden_town_museum",
+   "difficulty": "medium",
+   "word_en": "Golden Museum Key (Medium)",
+   "word_tr": "Altın Müze Anahtarı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "museum_art_showcase_easy",
+   "path": "assets/studio/S41/coloring/golden_town_museum/easy/museum_art_showcase_easy.svg",
+   "theme": "golden_town_museum",
+   "difficulty": "easy",
+   "word_en": "Museum Art Showcase (Easy)",
+   "word_tr": "Müze Sergi Vitrini (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "museum_art_showcase_medium",
+   "path": "assets/studio/S41/coloring/golden_town_museum/medium/museum_art_showcase_medium.svg",
+   "theme": "golden_town_museum",
+   "difficulty": "medium",
+   "word_en": "Museum Art Showcase (Medium)",
+   "word_tr": "Müze Sergi Vitrini (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "golden_honor_bell_easy",
+   "path": "assets/studio/S41/coloring/golden_town_museum/easy/golden_honor_bell_easy.svg",
+   "theme": "golden_town_museum",
+   "difficulty": "easy",
+   "word_en": "Golden Honor Bell (Easy)",
+   "word_tr": "Parlak Şeref Zili (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "golden_honor_bell_medium",
+   "path": "assets/studio/S41/coloring/golden_town_museum/medium/golden_honor_bell_medium.svg",
+   "theme": "golden_town_museum",
+   "difficulty": "medium",
+   "word_en": "Golden Honor Bell (Medium)",
+   "word_tr": "Parlak Şeref Zili (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "memory_time_capsule_chest_easy",
+   "path": "assets/studio/S41/coloring/golden_town_museum/easy/memory_time_capsule_chest_easy.svg",
+   "theme": "golden_town_museum",
+   "difficulty": "easy",
+   "word_en": "Memory Time Capsule Chest (Easy)",
+   "word_tr": "Anı Zaman Sandığı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "memory_time_capsule_chest_medium",
+   "path": "assets/studio/S41/coloring/golden_town_museum/medium/memory_time_capsule_chest_medium.svg",
+   "theme": "golden_town_museum",
+   "difficulty": "medium",
+   "word_en": "Memory Time Capsule Chest (Medium)",
+   "word_tr": "Anı Zaman Sandığı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_100th_room_museum_dome_easy",
+   "path": "assets/studio/S41/coloring/golden_town_museum/easy/milestone_100th_room_museum_dome_easy.svg",
+   "theme": "golden_town_museum",
+   "difficulty": "easy",
+   "word_en": "100th Room Golden Museum Dome (Easy)",
+   "word_tr": "100. Oda Altın Müze Kubbesi (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_100th_room_museum_dome_medium",
+   "path": "assets/studio/S41/coloring/golden_town_museum/medium/milestone_100th_room_museum_dome_medium.svg",
+   "theme": "golden_town_museum",
+   "difficulty": "medium",
+   "word_en": "100th Room Golden Museum Dome (Medium)",
+   "word_tr": "100. Oda Altın Müze Kubbesi (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "blooming_memory_fountain_easy",
+   "path": "assets/studio/S41/coloring/memory_garden_100/easy/blooming_memory_fountain_easy.svg",
+   "theme": "memory_garden_100",
+   "difficulty": "easy",
+   "word_en": "Blooming Memory Fountain (Easy)",
+   "word_tr": "Çiçekli Anı Çeşmesi (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "blooming_memory_fountain_medium",
+   "path": "assets/studio/S41/coloring/memory_garden_100/medium/blooming_memory_fountain_medium.svg",
+   "theme": "memory_garden_100",
+   "difficulty": "medium",
+   "word_en": "Blooming Memory Fountain (Medium)",
+   "word_tr": "Çiçekli Anı Çeşmesi (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "flower_garden_arbor_easy",
+   "path": "assets/studio/S41/coloring/memory_garden_100/easy/flower_garden_arbor_easy.svg",
+   "theme": "memory_garden_100",
+   "difficulty": "easy",
+   "word_en": "Flower Garden Arbor (Easy)",
+   "word_tr": "Kelebekli Bahçe Çardağı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "flower_garden_arbor_medium",
+   "path": "assets/studio/S41/coloring/memory_garden_100/medium/flower_garden_arbor_medium.svg",
+   "theme": "memory_garden_100",
+   "difficulty": "medium",
+   "word_en": "Flower Garden Arbor (Medium)",
+   "word_tr": "Kelebekli Bahçe Çardağı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "storybook_memory_album_easy",
+   "path": "assets/studio/S41/coloring/memory_garden_100/easy/storybook_memory_album_easy.svg",
+   "theme": "memory_garden_100",
+   "difficulty": "easy",
+   "word_en": "Storybook Memory Album (Easy)",
+   "word_tr": "Anı Defteri ve Çiçekler (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "storybook_memory_album_medium",
+   "path": "assets/studio/S41/coloring/memory_garden_100/medium/storybook_memory_album_medium.svg",
+   "theme": "memory_garden_100",
+   "difficulty": "medium",
+   "word_en": "Storybook Memory Album (Medium)",
+   "word_tr": "Anı Defteri ve Çiçekler (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "starry_garden_lantern_easy",
+   "path": "assets/studio/S41/coloring/memory_garden_100/easy/starry_garden_lantern_easy.svg",
+   "theme": "memory_garden_100",
+   "difficulty": "easy",
+   "word_en": "Starry Garden Lantern (Easy)",
+   "word_tr": "Yıldızlı Bahçe Feneri (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "starry_garden_lantern_medium",
+   "path": "assets/studio/S41/coloring/memory_garden_100/medium/starry_garden_lantern_medium.svg",
+   "theme": "memory_garden_100",
+   "difficulty": "medium",
+   "word_en": "Starry Garden Lantern (Medium)",
+   "word_tr": "Yıldızlı Bahçe Feneri (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_180_pose_memory_tree_easy",
+   "path": "assets/studio/S41/coloring/memory_garden_100/easy/milestone_180_pose_memory_tree_easy.svg",
+   "theme": "memory_garden_100",
+   "difficulty": "easy",
+   "word_en": "180th Pose & 100th Room Memory Tree (Easy)",
+   "word_tr": "180. Poz ve 100. Oda Anı Ağacı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_180_pose_memory_tree_medium",
+   "path": "assets/studio/S41/coloring/memory_garden_100/medium/milestone_180_pose_memory_tree_medium.svg",
+   "theme": "memory_garden_100",
+   "difficulty": "medium",
+   "word_en": "180th Pose & 100th Room Memory Tree (Medium)",
+   "word_tr": "180. Poz ve 100. Oda Anı Ağacı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  }
+ ]
+}

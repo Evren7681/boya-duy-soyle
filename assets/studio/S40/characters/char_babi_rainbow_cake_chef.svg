@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="520" r="420" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="352" cy="296" r="66" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="352" cy="296" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="672" cy="296" r="66" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="672" cy="296" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Festive Ribbon Hat -->
+        <polygon points="392,296 512,145 632,296" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="145" r="26" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Babi Face -->
+        <circle cx="512" cy="448" r="180" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="495" rx="108" ry="82" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="445" cy="425" r="18" fill="#2B2A4C"/>
+        <circle cx="440" cy="419" r="6" fill="#FFFFFF"/>
+        <circle cx="579" cy="425" r="18" fill="#2B2A4C"/>
+        <circle cx="574" cy="419" r="6" fill="#FFFFFF"/>
+        <circle cx="395" cy="472" r="22" fill="#F48FB1"/>
+        <circle cx="629" cy="472" r="22" fill="#F48FB1"/>
+        <ellipse cx="512" cy="470" rx="24" ry="17" fill="#2B2A4C"/>
+        <path d="M 476 510 Q 512 544 548 510" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Jubilee Apron & Rainbow Cake -->
+        <rect x="352" y="608" width="320" height="266" rx="115" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="312" cy="698" rx="50" ry="86" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="712" cy="662" rx="50" ry="86" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(512,765) scale(0.88)">
+    <rect x="-92" y="18" width="184" height="72" rx="22" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-68" y="-38" width="136" height="58" rx="20" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-42" y="-82" width="84" height="46" rx="16" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-8" y="-118" width="16" height="38" rx="6" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -158.0 L 6.5 -142.9 L 22.8 -141.4 L 10.5 -130.6 L 14.1 -114.6 L 0.0 -123.0 L -14.1 -114.6 L -10.5 -130.6 L -22.8 -141.4 L -6.5 -142.9 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-46" cy="54" r="10" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="54" r="10" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="46" cy="54" r="10" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="96" rx="112" ry="18" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

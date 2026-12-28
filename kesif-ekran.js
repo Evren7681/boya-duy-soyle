@@ -16,7 +16,7 @@
   const STAR='<svg class="ks-dst" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.4 4.7L18.2 22 12 18l-6.2 4 1.6-7.7L2 9.6 9 9z"/></svg>';
   // Sprint 39 · K1 (kullanıcının seçtiği düzen): en yeni dünyalar üstte ayrı şerit; 3–4 yaşta ilk ekranda yalnız onlar + büyük "Bütün odalar" (#ksHepsi).
   //  Açılan liste Keşif'ten çıkana kadar açık kalır (odadan "Odalar" ile dönünce yeniden kapanmaz).
-  const YENI_ODA=['ruzgar','elma','dere','kelebek','fener','papatya'];let hepsi=false;
+  /* en son eklenen 6 dünya (yeni Studio paketi gelince kendiliğinden değişir) */const YENI_ODA=KESIF.slice(-6).map(x=>x.id);let hepsi=false;
   const genc=()=>{try{return (typeof age==='function'?age():5)<=4}catch(e){return false}};
   const door=(x,S,yeni)=>{const v=x.gruplar.some(g=>g.kartlar.some(k=>S[k.id]));
       return `<button class="ks-door${yeni?' yeni':''}${v?' on':''}${x.id===P.ksLast?' last':''}" role="listitem" data-kscat="${x.id}" aria-label="${esc(x.ad)}${yeni?' (yeni)':''}${v?' (gezildi)':''}"><span class="ks-di" aria-hidden="true">${art(x.ikon,'')}</span><b>${esc(x.ad)}</b>${v?STAR:''}</button>`};

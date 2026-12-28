@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Boya Duy Söyle 3D paket</title>
+<link rel="stylesheet" href="canli-karakter.css"><style>body{margin:0;padding:16px;background:#fff6e0;color:#1d2a6b;font:600 18px system-ui;max-width:980px;margin:auto}#k{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;text-align:center}#h{position:relative}#h img{width:100%;border-radius:24px;display:block}#h button{position:absolute;background:none;border:0;border-radius:24px;cursor:pointer}#h button:focus-visible{outline:4px solid #1d2a6b}#geri{min-height:56px;padding:0 24px;border:0;border-radius:28px;background:#ffd84d;color:inherit;font:inherit;margin:12px 0}</style>
+<h1>Masal Kasabası</h1><div id="h"></div><button id="geri" hidden>Kasabaya dön</button><h2>Dokun, canlansın</h2><div id="k"></div>
+<script type="module">
+import { canliKarakter } from './canli-karakter.js';
+const m = await (await fetch('manifest.json')).json(), h = document.getElementById('h'), g = document.getElementById('geri');
+const sahne = id => m.sahneler.find(s => s.id === id);
+function goster(id){ const s = sahne(id); h.innerHTML = ''; const i = new Image(); i.src = s.resim; i.alt = s.tr; h.append(i); g.hidden = id === 'masal-kasabasi';
+  if (g.hidden) for (const a of m.kasabaDokunmaAlanlari){ const b = document.createElement('button'); b.setAttribute('aria-label', sahne(a.sahne).tr); b.style.cssText = `left:${a.x}%;top:${a.y}%;width:${a.w}%;height:${a.h}%`; b.onclick = () => goster(a.sahne); h.append(b); } }
+g.onclick = () => goster('masal-kasabasi'); goster('masal-kasabasi');
+for (const c of m.karakterler){ const d = document.createElement('div'); d.append(canliKarakter(m, c.id).el, c.tr); document.getElementById('k').append(d); }
+</script></html>

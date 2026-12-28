@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="520" r="420" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 235.0 199.0 L 246.8 228.8 L 278.7 230.8 L 254.0 251.2 L 262.0 282.2 L 235.0 265.0 L 208.0 282.2 L 216.0 251.2 L 191.3 230.8 L 223.2 228.8 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 789.0 199.0 L 800.8 228.8 L 832.7 230.8 L 808.0 251.2 L 816.0 282.2 L 789.0 265.0 L 762.0 282.2 L 770.0 251.2 L 745.3 230.8 L 777.2 228.8 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 93.0 L 526.1 125.6 L 561.5 128.9 L 534.8 152.4 L 542.6 187.1 L 512.0 169.0 L 481.4 187.1 L 489.2 152.4 L 462.5 128.9 L 497.9 125.6 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <circle cx="352" cy="296" r="66" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="352" cy="296" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="672" cy="296" r="66" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="672" cy="296" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Babi Face -->
+        <circle cx="512" cy="448" r="180" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="495" rx="108" ry="82" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="445" cy="425" r="18" fill="#2B2A4C"/>
+        <circle cx="440" cy="419" r="6" fill="#FFFFFF"/>
+        <circle cx="579" cy="425" r="18" fill="#2B2A4C"/>
+        <circle cx="574" cy="419" r="6" fill="#FFFFFF"/>
+        <circle cx="395" cy="472" r="22" fill="#F48FB1"/>
+        <circle cx="629" cy="472" r="22" fill="#F48FB1"/>
+        <ellipse cx="512" cy="470" rx="24" ry="17" fill="#2B2A4C"/>
+        <path d="M 476 510 Q 512 544 548 510" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Grand Jubilee Overalls, Golden Star & Confetti Fountain -->
+        <rect x="352" y="608" width="320" height="266" rx="115" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="312" cy="695" rx="50" ry="86" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="712" cy="665" rx="50" ry="86" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 650.0 L 536.7 708.0 L 599.5 713.6 L 551.9 755.0 L 566.1 816.4 L 512.0 784.0 L 457.9 816.4 L 472.1 755.0 L 424.5 713.6 L 487.3 708.0 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(755,635) scale(0.72)">
+    <line x1="-54" y1="-16" x2="0" y2="108" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="54" y1="-16" x2="0" y2="108" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="0" y1="-44" x2="0" y2="108" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-56" cy="-42" rx="44" ry="56" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="56" cy="-42" rx="44" ry="56" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="-76" rx="48" ry="60" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -96.0 L 5.3 -83.3 L 19.0 -82.2 L 8.6 -73.2 L 11.8 -59.8 L 0.0 -67.0 L -11.8 -59.8 L -8.6 -73.2 L -19.0 -82.2 L -5.3 -83.3 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

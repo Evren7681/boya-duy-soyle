@@ -3,18 +3,19 @@
 // (bugünün 3 kelimesi fenerlerde, dokununca yanar, ritüel bekletilmez), Papatya odasında piknik sepeti + ebeveyn #pPiknik.
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const open=require('./s5-ortak.cjs');const fs=require('fs'),path=require('path');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const E=(p,f,a)=>p.evaluate(f,a);const W=(p,ms)=>p.waitForTimeout(ms);const R=path.join(__dirname,'..');
-  const YENI=['ruzgar','elma','dere','kelebek','fener','papatya'];
+  const YENI39=['ruzgar','elma','dere','kelebek','fener','papatya'];/* Sprint 39 odaları; S40–S43 sonrası Yeni dünyalar = en son 6 oda */
   {if(!/'atolye38\.js','atolye39\.js'/.test(fs.readFileSync(path.join(R,'gec.js'),'utf8')))fail('atolye39.js atolye38\'den hemen sonra yüklenmiyor');
     for(const f of ['sw.js','tools/build.mjs'])if(!fs.readFileSync(path.join(R,f),'utf8').includes("'atolye39.js'"))fail(f+' atolye39.js\'i içermiyor');
     const a37=fs.readFileSync(path.join(R,'atolye37.js'),'utf8');for(const s of ['S34','S35','S36','S37','S38','S39'])if(!a37.includes(`${s}:[[`))fail('atolye37 çıkartma tablosunda yok: '+s)}
+  const KESIF_N=JSON.parse(fs.readFileSync(path.join(R,'content/kesif.json'),'utf8')).kategoriler.length;/* S40–S43 ile 34 */
   const U=await srv.start();const b=await chromium.launch();
   const boy=(p,s)=>E(p,q=>{const e=document.querySelector(q);if(!e)return 0;const r=e.getBoundingClientRect();return Math.min(r.width,r.height)},s);
   const p=await open({b,U,errs,age:6,noHide:true});await E(p,async()=>{await BDS_GEC.ready});
   // 1 · Keşif: 6 yeni oda üst şeritte, eski 24 altta; her yeni odada iki grup kart ve sahne
   await E(p,()=>__t.show('kesif'));await W(p,800);
   {const d=await E(p,()=>({yeni:[...document.querySelectorAll('#kesif .ks-yeni [data-kscat]')].map(e=>e.dataset.kscat),tum:document.querySelectorAll('#kesif [data-kscat]').length,hepsi:!!document.getElementById('ksHepsi')}));
-    if(d.yeni.join()!==YENI.join())fail('yeni dünyalar şeridi: '+d.yeni.join());if(d.tum!==30)fail('6 yaşta 30 kapı beklenirdi: '+d.tum);if(d.hepsi)fail('6 yaşta "Bütün odalar" düğmesi çıkmamalı')}
-  for(const id of YENI){const c=await E(p,i=>{const c=KESIF.find(x=>x.id===i);return c&&{g:c.gruplar.length,k:c.gruplar.map(g=>g.kartlar.length),rakam:c.gruplar.some(g=>g.kartlar.some(k=>/\d/.test(k.en+k.tr)))}},id);
+    const SON6=await E(p,()=>KESIF.slice(-6).map(x=>x.id).join());if(d.yeni.join()!==SON6)fail('yeni dünyalar şeridi en son 6 oda değil: '+d.yeni.join());if(d.tum!==KESIF_N)fail('6 yaşta '+KESIF_N+' kapı beklenirdi: '+d.tum);if(d.hepsi)fail('6 yaşta "Bütün odalar" düğmesi çıkmamalı')}
+  for(const id of YENI39){const c=await E(p,i=>{const c=KESIF.find(x=>x.id===i);return c&&{g:c.gruplar.length,k:c.gruplar.map(g=>g.kartlar.length),rakam:c.gruplar.some(g=>g.kartlar.some(k=>/\d/.test(k.en+k.tr)))}},id);
     if(!c){fail('Keşif odası yok: '+id);continue}if(c.g!==2||c.k.some(n=>n<5))fail(id+': kart grupları eksik '+JSON.stringify(c.k));if(c.rakam)fail(id+': kart adında rakam (rozet / numara) var')}
   // 3 · Masal
   {const t=await E(p,()=>{const t=TALES.find(x=>x.id==='kagit_tekne');return t&&{n:t.scenes.length,w:t.scenes.map(s=>s.w),q:t.scenes.filter(s=>s.q).length,ok:t.scenes.every(s=>byId(s.p))}});
@@ -55,7 +56,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   {const q=await open({b,U,errs,age:3,noHide:true});await E(q,async()=>{await BDS_GEC.ready;__t.show('kesif')});await W(q,800);
     const d=await E(q,()=>({n:document.querySelectorAll('#kesif [data-kscat]').length,min:Math.min(...[...document.querySelectorAll('#kesif .ks-door')].map(b=>{const r=b.getBoundingClientRect();return Math.min(r.width,r.height)}))}));
     if(d.n!==6)fail('3 yaşta ilk ekranda 6 kapı beklenirdi: '+d.n);if(d.min<96)fail('3 yaşta yeni kapı küçük '+d.min);if(await boy(q,'#ksHepsi')<96)fail('Bütün odalar düğmesi küçük');
-    await open.clr(q);await q.click('#ksHepsi');await W(q,300);if((await q.$$('#kesif [data-kscat]')).length!==30)fail('Bütün odalar 30 kapıyı açmadı');if(!/All the rooms/.test(await open.said(q)))fail('Bütün odalar sesli değil');
+    await open.clr(q);await q.click('#ksHepsi');await W(q,300);if((await q.$$('#kesif [data-kscat]')).length!==KESIF_N)fail('Bütün odalar '+KESIF_N+' kapıyı açmadı');if(!/All the rooms/.test(await open.said(q)))fail('Bütün odalar sesli değil');
     await q.click('[data-kscat="uzay"]');await W(q,500);await q.click('#ksDoors');await W(q,300);if(await q.$('#ksHepsi'))fail('odadan dönünce liste yine kapandı');
     await E(q,()=>__t.show('hub'));await W(q,300);await E(q,()=>__t.show('kesif'));await W(q,500);if(!(await q.$('#ksHepsi')))fail('Keşif yeniden açılınca liste kısa hâline dönmedi');
     // yeni paketten (S34–S39) 3 yaşa uygun bir sayfa bitince o dünyanın çıkartması

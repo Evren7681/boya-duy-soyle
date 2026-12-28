@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<!-- Historic 102nd Live Room & 2,150 Pure SVG Treasure Festival -->
+    <rect x="0" y="0" width="1600" height="585" fill="#BFE3F5"/>
+    <rect x="0" y="425" width="1600" height="160" fill="#FFF4CC"/>
+
+    <!-- Celebration Stars & Rainbow Island Arch -->
+    <path d="M 215.0 87.0 L 227.9 117.2 L 260.7 120.2 L 235.9 141.8 L 243.2 173.8 L 215.0 157.0 L 186.8 173.8 L 194.1 141.8 L 169.3 120.2 L 202.1 117.2 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 515.0 63.0 L 525.6 90.4 L 554.9 92.0 L 532.1 110.6 L 539.7 139.0 L 515.0 123.0 L 490.3 139.0 L 497.9 110.6 L 475.1 92.0 L 504.4 90.4 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 800.0 33.0 L 816.5 72.3 L 859.0 75.8 L 826.6 103.7 L 836.4 145.2 L 800.0 123.0 L 763.6 145.2 L 773.4 103.7 L 741.0 75.8 L 783.5 72.3 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1085.0 63.0 L 1095.6 90.4 L 1124.9 92.0 L 1102.1 110.6 L 1109.7 139.0 L 1085.0 123.0 L 1060.3 139.0 L 1067.9 110.6 L 1045.1 92.0 L 1074.4 90.4 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1385.0 87.0 L 1397.9 117.2 L 1430.7 120.2 L 1405.9 141.8 L 1413.2 173.8 L 1385.0 157.0 L 1356.8 173.8 L 1364.1 141.8 L 1339.3 120.2 L 1372.1 117.2 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Turquoise Cove & Golden Celebration Island -->
+    <rect x="0" y="565" width="1600" height="435" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 145 785 Q 485 575 800 575 Q 1115 575 1455 785 L 1525 1000 L 75 1000 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="265" y="785" width="1070" height="145" rx="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Grand Festival Island Centerpiece -->
+    <g transform="translate(335,575) scale(1.38)">
+    <path d="M -14 118 Q -6 20 14 -64 L 38 -56 Q 18 24 22 118 Z" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-44" cy="-58" rx="68" ry="26" transform="rotate(-24 -44 -58)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="78" cy="-56" rx="68" ry="26" transform="rotate(20 78 -56)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="22" cy="-96" rx="62" ry="24" transform="rotate(-6 22 -96)" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="14" cy="-42" r="16" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="40" cy="-40" r="16" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1265,575) scale(1.38)">
+    <path d="M -14 118 Q -6 20 14 -64 L 38 -56 Q 18 24 22 118 Z" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-44" cy="-58" rx="68" ry="26" transform="rotate(-24 -44 -58)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="78" cy="-56" rx="68" ry="26" transform="rotate(20 78 -56)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="22" cy="-96" rx="62" ry="24" transform="rotate(-6 22 -96)" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="14" cy="-42" r="16" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="40" cy="-40" r="16" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(515,705) scale(1.02)">
+    <rect x="-92" y="-68" width="184" height="136" rx="22" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-112" y="-76" width="32" height="152" rx="14" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="80" y="-76" width="32" height="152" rx="14" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -56 26 Q -18 -24 18 14 Q 44 38 56 -18" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 54.0 -44.0 L 59.9 -30.1 L 74.9 -28.8 L 63.5 -18.9 L 66.9 -4.2 L 54.0 -12.0 L 41.1 -4.2 L 44.5 -18.9 L 33.1 -28.8 L 48.1 -30.1 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-54" cy="28" r="14" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(800,665) scale(1.54)">
+    <path d="M -92 -12 A 92 64 0 0 1 92 -12 Z" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-96" y="-14" width="192" height="98" rx="18" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-96" y="-18" width="192" height="24" rx="10" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-66" y="-66" width="22" height="150" rx="8" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="44" y="-66" width="22" height="150" rx="8" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-24" y="-22" width="48" height="46" rx="12" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -14.0 L 4.1 -3.7 L 15.2 -2.9 L 6.7 4.2 L 9.4 14.9 L 0.0 9.0 L -9.4 14.9 L -6.7 4.2 L -15.2 -2.9 L -4.1 -3.7 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1095,705) scale(0.98)">
+    <circle cx="0" cy="-94" r="22" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="6" r="88" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="6" r="68" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-54 20,6 0,66 -20,6" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,6 20,6 0,66 -20,6" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="6" r="14" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

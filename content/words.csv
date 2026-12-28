@@ -145,6 +145,7 @@ leaf;yaprak;5;5;pic_leaf room_108 room_109 mini_108 mini_109;
 soap;sabun;5;5;pic_soap tpic_soap tale_wash story_bathbed game_routine;
 wolf;kurt;5;5;pic_wolf tpic_wolf tale_redhood tale_shepherd tale_pigs;
 chick;civciv;5;5;pic_chick spic_st9_farm_chick_easy spic_st9_farm_chick_medium story_farm game_farm;
+crown;taç;5;5;spic_st10_fairy_crown_easy spic_st10_fairy_crown_medium spic_st40_milestone_800_coloring_2000_jubilee_easy spic_st40_milestone_800_coloring_2000_jubilee_medium game_toyshop;
 water;su;5;5;pic_water tale_damla ptale_water_drop_journey game_farm ws_terra;
 ladybug;uğur böceği;5;5;pic_ladybug spic_st11_garden_ladybug_easy spic_st11_garden_ladybug_medium game_camp game_meadow;
 octopus;ahtapot;5;5;pic_octopus spic_st7_ocean_octopus_easy spic_st7_ocean_octopus_medium act_a_sea game_ocean;
@@ -164,7 +165,6 @@ yellow submarine;sarı denizaltı;5;4;spic_st13_submarine_yellow_submarine_easy 
 ant;karınca;5;3;pic_ant tpic_ant tale_ant;
 cape;pelerin;5;3;tpic_redhood tale_redhood game_toyshop;
 ship;gemi;5;3;pic_ship room_111 mini_111;
-crown;taç;5;3;spic_st10_fairy_crown_easy spic_st10_fairy_crown_medium game_toyshop;
 towel;havlu;5;3;pic_towel story_bathbed game_routine;
 castle;şato;5;3;spic_st10_fairy_castle_easy spic_st10_fairy_castle_medium ws_mystory;
 cheese;peynir;5;3;pic_cheese story_breakfast game_kitchen;
@@ -212,9 +212,11 @@ cloud plane;bulut uçağı;6-7;2;spic_st13_balloon_sky_cloud_plane_easy spic_st1
 fire helmet;itfaiye kaskı;6-7;2;spic_st8_professions_fire_helmet_easy spic_st8_professions_fire_helmet_medium;
 happy earth;mutlu dünya;6-7;2;spic_st16_eco_earth_easy spic_st16_eco_earth_medium;
 harbor bell;liman zili;6-7;2;spic_st24_harbor_bell_easy spic_st24_harbor_bell_medium;
+island arch;hazine kemeri;6-7;2;spic_st43_milestone_2150_svg_island_arch_easy spic_st43_milestone_2150_svg_island_arch_medium;
 kitten care;yavru kedi bakımı;6-7;2;spic_st15_kitten_care_easy spic_st15_kitten_care_medium;
 light prism;ışık prizması;6-7;2;spic_st12_rainbow_lab_prism_beam_easy spic_st12_rainbow_lab_prism_beam_medium;
 magic easel;sihirli şövale;6-7;2;spic_st12_rainbow_lab_magic_easel_easy spic_st12_rainbow_lab_magic_easel_medium;
+memory tree;anı ağacı;6-7;2;spic_st41_milestone_180_pose_memory_tree_easy spic_st41_milestone_180_pose_memory_tree_medium;
 paper crane;kâğıt turna;6-7;2;spic_st11_origami_paper_crane_easy spic_st11_origami_paper_crane_medium;
 puppy house;köpek kulübesi;6-7;2;spic_st15_puppy_house_easy spic_st15_puppy_house_medium;
 stegosaurus;yapraklı dinozor;6-7;2;spic_st7_dinosaurs_stegosaurus_easy spic_st7_dinosaurs_stegosaurus_medium;
@@ -238,6 +240,7 @@ color palette;renk paleti;6-7;2;spic_st12_rainbow_lab_color_palette_easy spic_st
 concert stage;konser sahnesi;6-7;2;spic_st12_orchestra_conductor_stage_easy spic_st12_orchestra_conductor_stage_medium;
 fairy unicorn;masal tek boynuzlusu;6-7;2;spic_st25_pastel_unicorn_meadow_easy spic_st25_pastel_unicorn_meadow_medium;
 festival cake;şölen pastası;6-7;2;spic_st30_starlight_festival_1500_festival_bunting_cake_easy spic_st30_starlight_festival_1500_festival_bunting_cake_medium;
+gallery easel;boyama sergi şövalesi;6-7;2;spic_st40_art_gallery_easel_easy spic_st40_art_gallery_easel_medium;
 happy bandage;kalpli yara bandı;6-7;2;spic_st17_happy_bandage_easy spic_st17_happy_bandage_medium;
 happy bicycle;neşeli bisiklet;6-7;2;spic_st16_eco_bicycle_easy spic_st16_eco_bicycle_medium;
 happy dolphin;neşeli yunus;6-7;2;spic_st28_mini_aquarium_happy_dolphin_easy spic_st28_mini_aquarium_happy_dolphin_medium;
@@ -276,9 +279,6 @@ rainbow mailbox;gökkuşağı posta kutusu;6-7;2;spic_st18_rainbow_mailbox_easy 
 smiling cupcake;gülümseyen kapkek;6-7;2;spic_st27_smiling_cupcake_easy spic_st27_smiling_cupcake_medium;
 smiling octopus;gülümseyen ahtapot;6-7;2;spic_st28_mini_aquarium_smiling_octopus_easy spic_st28_mini_aquarium_smiling_octopus_medium;
 sunny treehouse;güneşli ağaç evi;6-7;2;spic_st30_treehouse_workshop_cozy_treehouse_easy spic_st30_treehouse_workshop_cozy_treehouse_medium;
-croissant basket;kruvasan sepeti;6-7;2;spic_st14_bakery_world_croissant_basket_easy spic_st14_bakery_world_croissant_basket_medium;
-friendly dolphin;neşeli yunus;6-7;2;spic_st24_friendly_dolphin_easy spic_st24_friendly_dolphin_medium;
-golden butterfly;altın kelebek;6-7;2;spic_st37_milestone_60_golden_butterfly_easy spic_st37_milestone_60_golden_butterfly_medium;
 
 kalip_en;kalip_tr;yas_bandi;kaynak;;onay
 What is this?;Bu ne?;3-4;TALK;;

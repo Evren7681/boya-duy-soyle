@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<!-- Golden Morning Park Sky -->
+    <rect x="0" y="0" width="1600" height="515" fill="#FFF4CC"/>
+    <rect x="0" y="0" width="1600" height="315" fill="#BFE3F5"/>
+    <circle cx="1365" cy="155" r="68" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="265" cy="155" r="48" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="335" cy="145" r="62" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="405" cy="160" r="46" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Rolling Park Hills & Promenade -->
+    <path d="M 0 515 Q 500 445 1000 520 Q 1320 565 1600 485 L 1600 1000 L 0 1000 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 555 1000 Q 715 745 715 515 L 885 515 Q 885 745 1045 1000 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Grand 2,000 Star Jubilee Arch -->
+    <path d="M 325 845 L 325 465 A 475 335 0 0 1 1275 465 L 1275 845 L 1195 845 L 1195 465 A 395 255 0 0 0 405 465 L 405 845 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 425.0 303.0 L 436.2 329.6 L 464.9 332.0 L 443.1 350.9 L 449.7 379.0 L 425.0 364.0 L 400.3 379.0 L 406.9 350.9 L 385.1 332.0 L 413.8 329.6 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 605.0 169.0 L 617.3 198.0 L 648.7 200.8 L 625.0 221.5 L 632.0 252.2 L 605.0 236.0 L 578.0 252.2 L 585.0 221.5 L 561.3 200.8 L 592.7 198.0 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 800.0 103.0 L 816.5 142.3 L 859.0 145.8 L 826.6 173.7 L 836.4 215.2 L 800.0 193.0 L 763.6 215.2 L 773.4 173.7 L 741.0 145.8 L 783.5 142.3 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 995.0 169.0 L 1007.3 198.0 L 1038.7 200.8 L 1015.0 221.5 L 1022.0 252.2 L 995.0 236.0 L 968.0 252.2 L 975.0 221.5 L 951.3 200.8 L 982.7 198.0 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1175.0 303.0 L 1186.2 329.6 L 1214.9 332.0 L 1193.1 350.9 L 1199.7 379.0 L 1175.0 364.0 L 1150.3 379.0 L 1156.9 350.9 L 1135.1 332.0 L 1163.8 329.6 Z" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Grand Jubilee Cake & Balloons Along the Park -->
+    <g transform="translate(800,745) scale(1.36)">
+    <rect x="-92" y="18" width="184" height="72" rx="22" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-68" y="-38" width="136" height="58" rx="20" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-42" y="-82" width="84" height="46" rx="16" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-8" y="-118" width="16" height="38" rx="6" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -158.0 L 6.5 -142.9 L 22.8 -141.4 L 10.5 -130.6 L 14.1 -114.6 L 0.0 -123.0 L -14.1 -114.6 L -10.5 -130.6 L -22.8 -141.4 L -6.5 -142.9 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-46" cy="54" r="10" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="54" r="10" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="46" cy="54" r="10" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="96" rx="112" ry="18" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(225,725) scale(1.05)">
+    <line x1="-54" y1="-16" x2="0" y2="108" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="54" y1="-16" x2="0" y2="108" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="0" y1="-44" x2="0" y2="108" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-56" cy="-42" rx="44" ry="56" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="56" cy="-42" rx="44" ry="56" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="-76" rx="48" ry="60" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -96.0 L 5.3 -83.3 L 19.0 -82.2 L 8.6 -73.2 L 11.8 -59.8 L 0.0 -67.0 L -11.8 -59.8 L -8.6 -73.2 L -19.0 -82.2 L -5.3 -83.3 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1375,725) scale(1.05)">
+    <line x1="-54" y1="-16" x2="0" y2="108" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="54" y1="-16" x2="0" y2="108" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="0" y1="-44" x2="0" y2="108" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-56" cy="-42" rx="44" ry="56" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="56" cy="-42" rx="44" ry="56" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="-76" rx="48" ry="60" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -96.0 L 5.3 -83.3 L 19.0 -82.2 L 8.6 -73.2 L 11.8 -59.8 L 0.0 -67.0 L -11.8 -59.8 L -8.6 -73.2 L -19.0 -82.2 L -5.3 -83.3 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,637 @@
+{
+ "version": 1,
+ "source": "2b6a6b41-BDS_assets_S42.zip",
+ "sprint": "S42",
+ "items": [
+  {
+   "path": "assets/studio/S42/scenes/scene_sunny_balloon_harbor_dock.svg",
+   "type": "scene",
+   "theme": "balloon_harbor",
+   "word_en": "Sunny Hot Air Balloon Harbor Dock",
+   "word_tr": "Güneşli Sıcak Hava Balonu Limanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S42/scenes/scene_cloudy_sky_pier_windchime.svg",
+   "type": "scene",
+   "theme": "balloon_harbor",
+   "word_en": "Cloudy Sky Pier & Rainbow Arch",
+   "word_tr": "Bulutlu Gökyüzü İskelesi ve Gökkuşağı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S42/scenes/scene_70th_crest_balloon_workshop.svg",
+   "type": "scene",
+   "theme": "balloon_harbor",
+   "word_en": "70th Crest & 2,100 SVG Balloon Workshop",
+   "word_tr": "70. Arma ve 2.100 Saf SVG Balon Atölyesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S42/scenes/scene_101st_room_sky_balloon_festival.svg",
+   "type": "scene",
+   "theme": "balloon_harbor",
+   "word_en": "101st Live Room Sky Balloon Festival",
+   "word_tr": "101. Oda Gökyüzü Balon Şöleni",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S42/characters/char_umi_balloon_captain.svg",
+   "type": "character",
+   "theme": "sky_pier",
+   "word_en": "Balloon Captain Umi",
+   "word_tr": "Balon Kaptanı Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/characters/char_babi_cloud_spotter.svg",
+   "type": "character",
+   "theme": "sky_pier",
+   "word_en": "Cloud Spotter Babi",
+   "word_tr": "Bulut Gözlemcisi Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/characters/char_umi_92_crest_70_flag.svg",
+   "type": "character",
+   "theme": "sky_pier",
+   "word_en": "92nd Pose 70th Crest Flag Umi",
+   "word_tr": "92. Poz 70. Arma Bayraklı Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/characters/char_babi_184_rainbow_balloon.svg",
+   "type": "character",
+   "theme": "sky_pier",
+   "word_en": "184th Pose 2,100 SVG Rainbow Balloon Babi",
+   "word_tr": "184. Poz 2.100 SVG Balonlu Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/stickers/stk_bal_cloud_bird_captain.svg",
+   "type": "sticker",
+   "theme": "balloon_harbor",
+   "word_en": "Captain Cloud Bird",
+   "word_tr": "Kaptan Bulut Kuşu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/stickers/stk_bal_breeze_squirrel.svg",
+   "type": "sticker",
+   "theme": "balloon_harbor",
+   "word_en": "Little Breeze Squirrel",
+   "word_tr": "Minik Rüzgâr Sincabı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/stickers/stk_bal_fluffy_balloon_sheep.svg",
+   "type": "sticker",
+   "theme": "balloon_harbor",
+   "word_en": "Fluffy Balloon Sheep",
+   "word_tr": "Pofuduk Baloncu Koyun",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/stickers/stk_bal_happy_swallow.svg",
+   "type": "sticker",
+   "theme": "balloon_harbor",
+   "word_en": "Happy Sky Swallow",
+   "word_tr": "Neşeli Kırlangıç",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/stickers/stk_bal_pink_sky_owl.svg",
+   "type": "sticker",
+   "theme": "balloon_harbor",
+   "word_en": "Cotton Pink Sky Owl",
+   "word_tr": "Şeker Pembe Baykuş",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/stickers/stk_bal_compass_turtle.svg",
+   "type": "sticker",
+   "theme": "balloon_harbor",
+   "word_en": "Sky Compass Turtle",
+   "word_tr": "Gümüş Pusula Kaplumbağası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/stickers/stk_pier_rainbow_balloon_basket.svg",
+   "type": "sticker",
+   "theme": "sky_pier",
+   "word_en": "Rainbow Balloon & Basket",
+   "word_tr": "Gökkuşağı Balon Sepeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/stickers/stk_pier_wind_vane_flag.svg",
+   "type": "sticker",
+   "theme": "sky_pier",
+   "word_en": "Wind Vane Flag",
+   "word_tr": "Rüzgâr Gülü Bayrağı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/stickers/stk_pier_cloud_dock_lantern.svg",
+   "type": "sticker",
+   "theme": "sky_pier",
+   "word_en": "Cloud Dock Lantern",
+   "word_tr": "Bulut İskele Feneri",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/stickers/stk_pier_warm_air_burner.svg",
+   "type": "sticker",
+   "theme": "sky_pier",
+   "word_en": "Warm Air Balloon Burner",
+   "word_tr": "Sıcak Hava Brülörü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/stickers/stk_pier_golden_sky_compass.svg",
+   "type": "sticker",
+   "theme": "sky_pier",
+   "word_en": "Golden Sky Compass",
+   "word_tr": "Altın Gökyüzü Pusulası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/stickers/stk_pier_cloud_picnic_bag.svg",
+   "type": "sticker",
+   "theme": "sky_pier",
+   "word_en": "Cloud Picnic Bag",
+   "word_tr": "Bulut Piknik Çantası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/stickers/stk_badge_balloon_captain_star.svg",
+   "type": "sticker",
+   "theme": "sky_pier",
+   "word_en": "Balloon Captain Star Badge",
+   "word_tr": "Gökyüzü Kaptanı Yıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/stickers/stk_badge_sky_pier_builder.svg",
+   "type": "sticker",
+   "theme": "sky_pier",
+   "word_en": "Sky Pier Builder Medal",
+   "word_tr": "Gökyüzü İskelesi Mimarı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/stickers/stk_badge_70th_crest_emblem.svg",
+   "type": "sticker",
+   "theme": "sky_pier",
+   "word_en": "70th Brand Crest Sky Badge",
+   "word_tr": "70. Marka Arması Nişanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/stickers/stk_badge_2100_svg_101st_room.svg",
+   "type": "sticker",
+   "theme": "sky_pier",
+   "word_en": "2,100 Pure SVGs & 101st Room Badge",
+   "word_tr": "2.100 Saf SVG ve 101. Oda Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/coloring/balloon_harbor/easy/rainbow_hot_air_balloon_easy.svg",
+   "type": "coloring",
+   "theme": "balloon_harbor",
+   "word_en": "Rainbow Hot Air Balloon (Easy)",
+   "word_tr": "Gökkuşağı Sıcak Hava Balonu (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/coloring/balloon_harbor/medium/rainbow_hot_air_balloon_medium.svg",
+   "type": "coloring",
+   "theme": "balloon_harbor",
+   "word_en": "Rainbow Hot Air Balloon (Medium)",
+   "word_tr": "Gökkuşağı Sıcak Hava Balonu (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/coloring/balloon_harbor/easy/wicker_balloon_basket_easy.svg",
+   "type": "coloring",
+   "theme": "balloon_harbor",
+   "word_en": "Wicker Balloon Basket (Easy)",
+   "word_tr": "Hasır Balon Sepeti (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/coloring/balloon_harbor/medium/wicker_balloon_basket_medium.svg",
+   "type": "coloring",
+   "theme": "balloon_harbor",
+   "word_en": "Wicker Balloon Basket (Medium)",
+   "word_tr": "Hasır Balon Sepeti (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/coloring/balloon_harbor/easy/captain_pilot_goggles_easy.svg",
+   "type": "coloring",
+   "theme": "balloon_harbor",
+   "word_en": "Balloon Captain Pilot Goggles (Easy)",
+   "word_tr": "Balon Kaptanı Gözlüğü (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/coloring/balloon_harbor/medium/captain_pilot_goggles_medium.svg",
+   "type": "coloring",
+   "theme": "balloon_harbor",
+   "word_en": "Balloon Captain Pilot Goggles (Medium)",
+   "word_tr": "Balon Kaptanı Gözlüğü (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/coloring/balloon_harbor/easy/balloon_harbor_dock_easy.svg",
+   "type": "coloring",
+   "theme": "balloon_harbor",
+   "word_en": "Balloon Harbor Wooden Dock (Easy)",
+   "word_tr": "Balon Limanı Ahşap İskelesi (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/coloring/balloon_harbor/medium/balloon_harbor_dock_medium.svg",
+   "type": "coloring",
+   "theme": "balloon_harbor",
+   "word_en": "Balloon Harbor Wooden Dock (Medium)",
+   "word_tr": "Balon Limanı Ahşap İskelesi (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/coloring/balloon_harbor/easy/milestone_2100_svg_balloon_fleet_easy.svg",
+   "type": "coloring",
+   "theme": "balloon_harbor",
+   "word_en": "2,100 Pure SVGs Celebration Balloon Fleet (Easy)",
+   "word_tr": "2.100 Saf SVG Balon Filosu (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/coloring/balloon_harbor/medium/milestone_2100_svg_balloon_fleet_medium.svg",
+   "type": "coloring",
+   "theme": "balloon_harbor",
+   "word_en": "2,100 Pure SVGs Celebration Balloon Fleet (Medium)",
+   "word_tr": "2.100 Saf SVG Balon Filosu (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/coloring/sky_pier/easy/cloud_pier_lantern_easy.svg",
+   "type": "coloring",
+   "theme": "sky_pier",
+   "word_en": "Cloud Pier Star Lantern (Easy)",
+   "word_tr": "Bulut İskelesi Yıldız Feneri (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/coloring/sky_pier/medium/cloud_pier_lantern_medium.svg",
+   "type": "coloring",
+   "theme": "sky_pier",
+   "word_en": "Cloud Pier Star Lantern (Medium)",
+   "word_tr": "Bulut İskelesi Yıldız Feneri (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/coloring/sky_pier/easy/sky_wind_vane_flag_easy.svg",
+   "type": "coloring",
+   "theme": "sky_pier",
+   "word_en": "Sky Pier Wind Vane Flag (Easy)",
+   "word_tr": "Gökyüzü Rüzgâr Bayrağı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/coloring/sky_pier/medium/sky_wind_vane_flag_medium.svg",
+   "type": "coloring",
+   "theme": "sky_pier",
+   "word_en": "Sky Pier Wind Vane Flag (Medium)",
+   "word_tr": "Gökyüzü Rüzgâr Bayrağı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/coloring/sky_pier/easy/golden_sky_compass_easy.svg",
+   "type": "coloring",
+   "theme": "sky_pier",
+   "word_en": "Golden Sky Compass (Easy)",
+   "word_tr": "Altın Gökyüzü Pusulası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/coloring/sky_pier/medium/golden_sky_compass_medium.svg",
+   "type": "coloring",
+   "theme": "sky_pier",
+   "word_en": "Golden Sky Compass (Medium)",
+   "word_tr": "Altın Gökyüzü Pusulası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/coloring/sky_pier/easy/cloud_picnic_hamper_easy.svg",
+   "type": "coloring",
+   "theme": "sky_pier",
+   "word_en": "Sky Cloud Picnic Hamper (Easy)",
+   "word_tr": "Bulut Piknik Sepeti (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/coloring/sky_pier/medium/cloud_picnic_hamper_medium.svg",
+   "type": "coloring",
+   "theme": "sky_pier",
+   "word_en": "Sky Cloud Picnic Hamper (Medium)",
+   "word_tr": "Bulut Piknik Sepeti (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/coloring/sky_pier/easy/milestone_70th_crest_sky_arch_easy.svg",
+   "type": "coloring",
+   "theme": "sky_pier",
+   "word_en": "70th Crest & 101st Room Rainbow Sky Arch (Easy)",
+   "word_tr": "70. Arma ve 101. Oda Gökyüzü Kemeri (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/coloring/sky_pier/medium/milestone_70th_crest_sky_arch_medium.svg",
+   "type": "coloring",
+   "theme": "sky_pier",
+   "word_en": "70th Crest & 101st Room Rainbow Sky Arch (Medium)",
+   "word_tr": "70. Arma ve 101. Oda Gökyüzü Kemeri (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S42/ui/icons/hot_air_balloon_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Hot Air Balloon Icon",
+   "word_tr": "Sıcak Hava Balonu İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S42/ui/icons/sky_compass_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Sky Compass Icon",
+   "word_tr": "Gökyüzü Pusulası İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S42/ui/icons/cloud_pier_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Cloud Pier Icon",
+   "word_tr": "Bulut İskelesi İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S42/ui/icons/milestone_70th_crest_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "70th Brand Crest Star Icon",
+   "word_tr": "70. Marka Arması İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S42/brand/brand_69_balloon_harbor_sky_pier_crest.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "69th Crest — Hot Air Balloon Harbor & Sky Pier",
+   "word_tr": "69. Arma — Sıcak Hava Balonu Limanı ve Gökyüzü İskelesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S42/brand/brand_70_2100_svg_101st_room_sky_seal.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "70th Brand Emblem — 2,100 Pure SVGs & 101st Live Room Sky Seal",
+   "word_tr": "70. Marka Arması — 2.100 Saf SVG ve 101. Canlı Oda Gökyüzü Mührü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

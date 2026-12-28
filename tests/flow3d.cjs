@@ -1,0 +1,66 @@
+// 3D paket (src/assets-pack/flow-3d-v1, flow3d.js): Masal Kasabası (Harita ekranı), bina → oda, oda sahne bandı + canlı karakter,
+// canlı karakterlerde tek video / sessiz / "hareketi azalt"ta video yok, olay hareketleri (doğru · yanlış: sakin resim), masal ve Keşif sahneleri,
+// çevrimdışı önbellek ve video parça isteği (Range → 206), boyama sayfalarına dokunulmadığı.
+const {chromium}=require('playwright');const srv=require('./serve.cjs');const open=require('./s5-ortak.cjs');const fs=require('fs'),path=require('path');
+(async()=>{const errs=[];const fail=m=>errs.push(m);const E=(p,f,a)=>p.evaluate(f,a);const W=(p,ms)=>p.waitForTimeout(ms);const R=path.join(__dirname,'..');
+  const K='src/assets-pack/flow-3d-v1/';const M=JSON.parse(fs.readFileSync(path.join(R,K,'manifest.json'),'utf8'));
+  {for(const c of M.karakterler)for(const a of Object.values(c.animasyonlar))for(const f of [a.video,a.kapak])if(!fs.existsSync(path.join(R,K,f)))fail('dosya yok: '+f);
+    for(const s of M.sahneler)if(!fs.existsSync(path.join(R,K,s.resim)))fail('sahne yok: '+s.resim);
+    if(!/'atolye39\.js','flow3d\.js'/.test(fs.readFileSync(path.join(R,'gec.js'),'utf8')))fail('flow3d.js gec.js listesinde değil');
+    for(const f of ['sw.js','tools/build.mjs'])if(!fs.readFileSync(path.join(R,f),'utf8').includes("'flow3d.js'"))fail(f+' flow3d.js\'i içermiyor');
+    const js=fs.readFileSync(path.join(R,'flow3d.js'),'utf8');if(/https?:\/\//.test(js.replace(/\/\/[^\n]*/g,'')))fail('flow3d.js dış adres içeriyor');
+    if(/canli-karakter\.js/.test(fs.readFileSync(path.join(R,'gec.js'),'utf8')+fs.readFileSync(path.join(R,'index.html'),'utf8')))fail('paketin kendi .js dosyası yükleniyor');
+    const sw=fs.readFileSync(path.join(R,'sw.js'),'utf8');if(!/status: 206/.test(sw)||!/Content-Range/.test(sw))fail('sw.js video parça isteğini (Range) karşılamıyor')}
+  const U=await srv.start();const b=await chromium.launch();
+  const boy=(p,s)=>E(p,q=>{const e=document.querySelector(q);if(!e)return 0;const r=e.getBoundingClientRect();return Math.min(r.width,r.height)},s);
+  for(const vp of [{width:360,height:800},{width:800,height:360},{width:1024,height:768}]){
+    const p=await open({b,U,errs,age:6,noHide:true,vp});await E(p,async()=>{await BDS_GEC.ready;__t.show('journey')});await p.waitForSelector('#k3d [data-k3d]',{timeout:10000}).catch(()=>fail(vp.width+': Harita ekranında Masal Kasabası yok'));
+    const d=await E(p,()=>{const im=document.querySelector('#k3d .k3d img').getBoundingClientRect();return [...document.querySelectorAll('#k3d [data-k3d]')].map(b=>{const r=b.getBoundingClientRect();
+      return {id:b.dataset.k3d,w:r.width,h:r.height,cx:(r.left+r.width/2-im.left)/im.width*100,cy:(r.top+r.height/2-im.top)/im.height*100}})});
+    for(const a of M.kasabaDokunmaAlanlari){const x=d.find(q=>q.id===a.sahne);if(!x){fail(vp.width+': kasabada dokunma alanı yok: '+a.sahne);continue}
+      if(Math.min(x.w,x.h)<56)fail(vp.width+': dokunma alanı 56 px altında: '+a.sahne+' '+Math.round(x.w)+'×'+Math.round(x.h));
+      if(Math.abs(x.cx-(a.x+a.w/2))>1.5||Math.abs(x.cy-(a.y+a.h/2))>1.5)fail(vp.width+': '+a.sahne+' binayla hizalı değil ('+x.cx.toFixed(1)+','+x.cy.toFixed(1)+')')}
+    if(vp.width===360){
+      // bina → oda (+ sahne bandı ve canlı karakter)
+      const HED={'firin-ayi':['at7','firinci-ayi'],'terzi-tavsan':['tailor','terzi-tavsan'],'garaj-tilki':['garage','garajci-tilki'],'kutuphane-baykus':['at7','kutuphaneci-baykus'],'tiyatro':['kukla',null],'agac-ev':['kesif',null]};
+      for(const [k,[scr,c]] of Object.entries(HED)){await E(p,()=>__t.show('journey'));await W(p,300);await E(p,()=>document.getElementById('k3d').scrollIntoView());await p.click(`[data-k3d="${k}"]`);await W(p,1500);
+        if(await E(p,()=>__t.scr)!==scr){fail(k+' binası '+scr+' açmadı: '+await E(p,()=>__t.scr));continue}
+        if(k==='agac-ev'){if(!(await E(p,()=>{const r=document.getElementById('ksRoom');return !r.hidden&&r.dataset.room==='agacev'&&!!r.querySelector('.ks3d')})))fail('ağaç ev Keşif odasını 3D sahnesiyle açmadı');continue}
+        const s=await E(p,()=>{const b=document.querySelector('.scr.on > .s3d');return b&&{img:!!b.querySelector('.s3d-i'),c:(b.querySelector('[data-c3d]')||{}).dataset}});
+        if(!s||!s.img)fail(k+': odada sahne bandı yok');else if(c&&(!s.c||s.c.c3d!==c))fail(k+': odanın canlı karakteri yok');
+        if(k==='garaj-tilki'&&!(await p.$('#garage .scr-garage, #garage [data-car], #garage button:not([data-c3d])')))fail('garajın kendi düğmeleri kayboldu')}
+      // canlı karakterler: 9 kart, hızlı dokunuşta tek video, sessiz
+      await E(p,()=>__t.show('journey'));await W(p,400);const ids=await E(p,()=>[...document.querySelectorAll('#k3d [data-c3d]')].map(e=>e.dataset.c3d));
+      if(ids.length!==9)fail('kasaba dostları 9 değil: '+ids.length);
+      for(let i=0;i<2;i++)for(const id of ids){await p.click(`#k3d [data-c3d="${id}"]`,{force:true});await W(p,40)}
+      await W(p,300);const v=await E(p,()=>[...document.querySelectorAll('video')].map(x=>({m:x.muted,s:x.getAttribute('src')||''})));
+      if(v.length!==1)fail('hızlı dokunuşta video sayısı '+v.length);else{if(!v[0].m)fail('video sessiz değil');if(!v[0].s.includes(ids[ids.length-1]))fail('son dokunulan karakter oynamıyor: '+v[0].s)}
+      if((await E(p,()=>document.querySelectorAll('.c3d.oynuyor').length))>1)fail('birden çok kart oynuyor görünüyor');
+      if(await boy(p,'#k3d [data-c3d]')<56)fail('karakter kartı 56 px altında');
+      // olaylar
+      await E(p,()=>BDS_3D.dur());await E(p,()=>BDS_3D.olay('yanlis'));await W(p,400);
+      const y=await E(p,()=>{const k=document.getElementById('u3d');return k&&{on:k.classList.contains('on'),sakin:k.classList.contains('sakin'),vid:!!k.querySelector('video'),img:(k.querySelector('img')||{}).src||'',pe:getComputedStyle(k).pointerEvents}});
+      if(!y||!y.on||!y.sakin||y.vid||!/karakterler\/(umi|babi)\.webp/.test(y.img))fail('yanlışta sakin duran resim gösterilmedi: '+JSON.stringify(y));if(y&&y.pe!=='none')fail('köşe kartı dokunuşları engelliyor');
+      await W(p,1300);await E(p,()=>BDS_3D.olay('dogru'));await W(p,500);const g=await E(p,()=>({c:BDS_3D.calan(),u:!!document.querySelector('#u3d.on [data-c3d]')}));
+      if(!g.u||!g.c||g.c.h!=='merhaba')fail('doğru cevapta (aferin dosyası yokken) merhaba oynamadı: '+JSON.stringify(g));
+      // masal + uyku sahnesi
+      await E(p,()=>{BDS_3D.dur();__t.show('tales')});await W(p,300);await E(p,()=>openTale('b3','read'));await p.waitForSelector('#tlStage img.t3d',{timeout:8000}).catch(()=>fail('Neşeli Tren masalında oyuncak tren sahnesi yok'));await E(p,()=>stopSpeech());
+      await E(p,()=>openTale('redhood','read'));await W(p,800);if(await p.$('#tlStage img.t3d'))fail('konusu uymayan masala 3D sahne kondu');await E(p,()=>stopSpeech());
+      if(await E(p,()=>Object.keys(BDS_3D.MASAL).includes('bobo')))fail('Bobo kararı beklenirken ayıcık masalına kanguru sahnesi kondu');
+      // boyama sayfaları aynı
+      if(await E(p,()=>CPICS().some(x=>/flow-3d|webp/.test(JSON.stringify(x)))))fail('3D resim boyama sayfası yapılmış')}
+    await p.close()}
+  // hareketi azalt: video oynamaz
+  {const cx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:'reduce'});const p0=await cx.newPage();await p0.close();
+    const p=await open({b,U,errs,age:6,noHide:true});await p.emulateMedia({reducedMotion:'reduce'});await E(p,async()=>{await BDS_GEC.ready;__t.show('journey')});await p.waitForSelector('#k3d [data-c3d]',{timeout:10000});
+    await p.click('#k3d [data-c3d="umi"]',{force:true});await W(p,400);if((await E(p,()=>document.querySelectorAll('video').length))!==0)fail('hareketi azalt açıkken video oynadı');await p.close();await cx.close()}
+  // çevrimdışı + Range (service worker açık)
+  {const cx=await b.newContext({viewport:{width:390,height:844}});const p=await cx.newPage();await p.goto(U);await E(p,()=>navigator.serviceWorker.ready);await W(p,1500);
+    const r=await E(p,async u=>{const a=await fetch(u,{headers:{Range:'bytes=0-99'}});const t=await fetch(u);const n=(await t.arrayBuffer()).byteLength;const c=await fetch(u,{headers:{Range:'bytes=100-'}});
+      return {s:a.status,l:(await a.arrayBuffer()).byteLength,cr:a.headers.get('content-range'),n,s2:c.status,l2:(await c.arrayBuffer()).byteLength}},K+'animasyonlar/umi-merhaba.mp4');
+    if(r.s!==206||r.l!==100||!/^bytes 0-99\//.test(r.cr||''))fail('video parça isteği 206/100 bayt dönmedi: '+JSON.stringify(r));if(r.s2!==206||r.l2!==r.n-100)fail('açık uçlu parça isteği yanlış: '+JSON.stringify(r));
+    const on=await E(p,async u=>!!(await caches.match(u)),K+'karakterler/umi.webp');if(!on)fail('Umi resmi kurulumda önbelleğe girmedi');
+    await cx.setOffline(true);await p.reload();await W(p,1500);
+    const o=await E(p,async u=>{let v=0;try{const a=await fetch(u,{headers:{Range:'bytes=0-9'}});v=a.status}catch(e){}return {v,welcome:!!document.querySelector('.scr.on')}},K+'animasyonlar/umi-merhaba.mp4');
+    if(!o.welcome)fail('çevrimdışı açılmadı');if(o.v!==206)fail('çevrimdışı video parçası önbellekten gelmedi: '+o.v);await cx.close()}
+  await b.close();srv.stop();if(errs.length){console.log('HATA flow3d:\n - '+errs.join('\n - '));process.exit(1)}console.log('flow3d: tamam')})().catch(e=>{console.error(e);process.exit(1)});

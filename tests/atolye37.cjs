@@ -29,7 +29,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   const id=await E(p,()=>document.querySelector('#yeniRaf [data-yeni]').dataset.yeni);await open.clr(p);await p.click(`#yeniRaf [data-yeni="${id}"]`);await W(p,1500);
   if(!/A new page/.test(await open.said(p)))fail('rafta dokununca Umi söylemedi');if(await E(p,()=>pic&&pic.id)!==id)fail('raftaki sayfa açılmadı');
   await open.clr(p);await E(p,()=>{const f=P.fills[pic.id]=P.fills[pic.id]||{};f[pic.main||'r01']='#e53935';finish()});await p.waitForSelector('#yrStk',{timeout:5000}).catch(()=>fail('yeni sayfa bitince çıkartma gösterilmedi'));
-  const S1=await E(p,()=>(__t.P.at37.stk||[]).slice());if(S1.length!==1||S1[0].p!==id||!['liman','sato','carsi','ekspres','agacev','comlek','ruzgar','elma','dere','kelebek','fener','papatya'].includes(S1[0].cat)/* Sprint 39: S34–S39 dünyaları da */)fail('çıkartma kaydı: '+JSON.stringify(S1));
+  const S1=await E(p,()=>(__t.P.at37.stk||[]).slice());if(S1.length!==1||S1[0].p!==id||!['liman','sato','carsi','ekspres','agacev','comlek','ruzgar','elma','dere','kelebek','fener','papatya','gokkusagi','hatira','balon','hazine'].includes(S1[0].cat)/* Sprint 39: S34–S39 dünyaları da */)fail('çıkartma kaydı: '+JSON.stringify(S1));
   await W(p,2200);if(!/A new sticker/.test(await open.said(p)))fail('çıkartmayı Umi söylemedi');if(!(await E(p,()=>!!document.querySelector('#yrStk .yr-si svg'))))fail('çıkartma resmi yok');
   await kapat();await E(p,()=>{document.getElementById('done').classList.remove('on');finish()});await W(p,600);if(await E(p,()=>(__t.P.at37.stk||[]).length)!==1)fail('aynı sayfa ikinci kez çıkartma verdi');
   {const eski=await E(p,()=>{const x=CPICS().find(q=>q.studio&&!BDS_AT37.YENI.includes(q.studio)&&ageOK(q));if(!x)return null;openPic(x.id);return x.id});
@@ -40,7 +40,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   if(await p.$('#hzYeni')){await W(p,1500);if(!(await E(p,()=>!!document.querySelector('#hzYeni .hzy-i svg'))))fail('Hazinem çıkartma resmi yok')}
   // B ebeveyn → ertesi gün ana ekran
   await E(p,()=>{localStorage.setItem('bds_pkat','{}');__t.show('parent')});await p.waitForSelector('#pYeni [data-pyeni]',{timeout:8000}).catch(()=>fail('ebeveyn Bu ay yeni kartı yok'));
-  if(await p.$('#pYeni')){if((await p.$$('#pYeni [data-pyeni]')).length!==12)fail('12 dünya yok');/* Sprint 39: S34–S39 ile 6 → 12 */if(!/\d+ sayfa/.test(await p.textContent('#pYeni')))fail('sayfa sayısı yok');
+  if(await p.$('#pYeni')){if((await p.$$('#pYeni [data-pyeni]')).length!==16)fail('16 dünya yok');/* Sprint 39: S34–S39 ile 6 → 12; S40–S43 ile 16 */if(!/\d+ sayfa/.test(await p.textContent('#pYeni')))fail('sayfa sayısı yok');
     await p.click('#pYeni [data-pyeni="liman"]');await W(p,300);const on=await E(p,()=>__t.P.at37.oner);if(!on||on.w!=='liman')fail('öneri kaydedilmedi: '+JSON.stringify(on));if(!/Seçildi/.test(await p.textContent('#pYeni')))fail('seçim gösterilmedi')}
   await E(p,()=>__t.show('hub'));await W(p,1600);if(await p.$('#hubYeni'))fail('öneri aynı gün ana ekranda çıktı (yarın çıkmalı)');
   await E(p,()=>{const S=__t.P.at37;S.oner.d=__t.dk().replace(/-(\d+)$/,(m,g)=>'-'+(g-1||1));if(S.oner.d===__t.dk())S.oner.d='2026-12-19';__t.save();__t.show('hub')});

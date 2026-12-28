@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<!-- Bright Sunny Sky & Fluffy Clouds -->
+    <rect x="0" y="0" width="1600" height="680" fill="#BFE3F5"/>
+    <circle cx="235" cy="155" r="74" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="215" cy="145" r="7" fill="#2B2A4C"/>
+    <circle cx="255" cy="145" r="7" fill="#2B2A4C"/>
+    <path d="M 215 170 Q 235 186 255 170" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Fluffy Cloud Bank -->
+    <circle cx="520" cy="195" r="54" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="595" cy="180" r="68" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="670" cy="198" r="50" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1220" cy="175" r="52" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1295" cy="160" r="66" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1370" cy="178" r="48" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Distant Green Hills & Wooden Balloon Harbor Pier -->
+    <path d="M 0 645 Q 420 555 860 635 Q 1240 695 1600 605 L 1600 1000 L 0 1000 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="145" y="705" width="1310" height="106" rx="28" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="185" y="725" width="1230" height="32" rx="14" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="265" y="810" width="64" height="190" rx="16" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="768" y="810" width="64" height="190" rx="16" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1271" y="810" width="64" height="190" rx="16" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Three Rising Hot Air Balloons & Wind Vane -->
+    <g transform="translate(415,425) scale(1.38)">
+    <path d="M 0 -132 C 88 -132 108 -56 84 6 C 68 48 40 72 28 84 L -28 84 C -40 72 -68 48 -84 6 C -108 -56 -88 -132 0 -132 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 -132 C 44 -132 52 -56 38 6 C 30 48 16 72 12 84 L -12 84 C -16 72 -30 48 -38 6 C -52 -56 -44 -132 0 -132 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="-22" y1="84" x2="-18" y2="114" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="22" y1="84" x2="18" y2="114" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-34" y="112" width="68" height="46" rx="12" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-40" y="106" width="80" height="16" rx="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -56.0 L 6.5 -40.9 L 22.8 -39.4 L 10.5 -28.6 L 14.1 -12.6 L 0.0 -21.0 L -14.1 -12.6 L -10.5 -28.6 L -22.8 -39.4 L -6.5 -40.9 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(815,365) scale(1.62)">
+    <path d="M 0 -132 C 88 -132 108 -56 84 6 C 68 48 40 72 28 84 L -28 84 C -40 72 -68 48 -84 6 C -108 -56 -88 -132 0 -132 Z" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 -132 C 44 -132 52 -56 38 6 C 30 48 16 72 12 84 L -12 84 C -16 72 -30 48 -38 6 C -52 -56 -44 -132 0 -132 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="-22" y1="84" x2="-18" y2="114" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="22" y1="84" x2="18" y2="114" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-34" y="112" width="68" height="46" rx="12" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-40" y="106" width="80" height="16" rx="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -56.0 L 6.5 -40.9 L 22.8 -39.4 L 10.5 -28.6 L 14.1 -12.6 L 0.0 -21.0 L -14.1 -12.6 L -10.5 -28.6 L -22.8 -39.4 L -6.5 -40.9 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1215,445) scale(1.26)">
+    <path d="M 0 -132 C 88 -132 108 -56 84 6 C 68 48 40 72 28 84 L -28 84 C -40 72 -68 48 -84 6 C -108 -56 -88 -132 0 -132 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 -132 C 44 -132 52 -56 38 6 C 30 48 16 72 12 84 L -12 84 C -16 72 -30 48 -38 6 C -52 -56 -44 -132 0 -132 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="-22" y1="84" x2="-18" y2="114" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="22" y1="84" x2="18" y2="114" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-34" y="112" width="68" height="46" rx="12" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-40" y="106" width="80" height="16" rx="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -56.0 L 6.5 -40.9 L 22.8 -39.4 L 10.5 -28.6 L 14.1 -12.6 L 0.0 -21.0 L -14.1 -12.6 L -10.5 -28.6 L -22.8 -39.4 L -6.5 -40.9 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(245,625) scale(0.92)">
+    <rect x="-10" y="-96" width="20" height="206" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="10,-86 116,-56 10,-26" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="10,-70 76,-56 10,-42" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-98" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -111.0 L 3.5 -102.9 L 12.4 -102.0 L 5.7 -96.1 L 7.6 -87.5 L 0.0 -92.0 L -7.6 -87.5 L -5.7 -96.1 L -12.4 -102.0 L -3.5 -102.9 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-46" y="96" width="92" height="24" rx="10" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1365,635) scale(0.88)">
+    <circle cx="0" cy="-92" r="18" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-44" y="-76" width="88" height="26" rx="12" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-64" y="-50" width="128" height="114" rx="26" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -30.0 L 9.4 -6.9 L 34.2 -5.1 L 15.2 10.9 L 21.2 35.1 L 0.0 22.0 L -21.2 35.1 L -15.2 10.9 L -34.2 -5.1 L -9.4 -6.9 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-52" y="64" width="104" height="28" rx="12" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-46" cy="98" r="22" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="104" r="28" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="46" cy="98" r="22" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

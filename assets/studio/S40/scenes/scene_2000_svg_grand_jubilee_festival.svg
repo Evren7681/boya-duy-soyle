@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<!-- Grand 2,000 Pure SVG & 800 Coloring Jubilee Sky -->
+    <rect x="0" y="0" width="1600" height="535" fill="#BFE3F5"/>
+    <rect x="0" y="365" width="1600" height="170" fill="#FFF4CC"/>
+    <path d="M 225.0 117.0 L 237.9 147.2 L 270.7 150.2 L 245.9 171.8 L 253.2 203.8 L 225.0 187.0 L 196.8 203.8 L 204.1 171.8 L 179.3 150.2 L 212.1 147.2 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 465.0 87.0 L 475.0 111.2 L 501.1 113.3 L 481.2 130.3 L 487.3 155.7 L 465.0 142.0 L 442.7 155.7 L 448.8 130.3 L 428.9 113.3 L 455.0 111.2 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 800.0 57.0 L 815.3 94.0 L 855.2 97.1 L 824.7 123.0 L 834.1 161.9 L 800.0 141.0 L 765.9 161.9 L 775.3 123.0 L 744.8 97.1 L 784.7 94.0 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1135.0 87.0 L 1145.0 111.2 L 1171.1 113.3 L 1151.2 130.3 L 1157.3 155.7 L 1135.0 142.0 L 1112.7 155.7 L 1118.8 130.3 L 1098.9 113.3 L 1125.0 111.2 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1375.0 117.0 L 1387.9 147.2 L 1420.7 150.2 L 1395.9 171.8 L 1403.2 203.8 L 1375.0 187.0 L 1346.8 203.8 L 1354.1 171.8 L 1329.3 150.2 L 1362.1 147.2 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Festive Rainbow Bunting Banner -->
+    <path d="M 80 245 Q 800 375 1520 245" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="220,272 300,286 255,358" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="430,304 510,314 468,388" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="645,326 725,332 684,406" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="875,332 955,326 916,406" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="1090,314 1170,304 1132,388" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="1300,286 1380,272 1345,358" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Jubilee Festival Stage & Giant Golden Trophy -->
+    <path d="M 0 525 Q 800 445 1600 525 L 1600 1000 L 0 1000 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="335" y="755" width="930" height="175" rx="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="365" y="795" width="870" height="44" rx="18" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(800,565) scale(1.56)">
+    <path d="M -150 60 A 150 150 0 0 1 150 60 L 122 60 A 122 122 0 0 0 -122 60 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -122 60 A 122 122 0 0 1 122 60 L 96 60 A 96 96 0 0 0 -96 60 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -96 60 A 96 96 0 0 1 96 60 L 70 60 A 70 70 0 0 0 -70 60 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -70 60 A 70 70 0 0 1 70 60 L 44 60 A 44 44 0 0 0 -44 60 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-132" cy="68" r="32" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-96" cy="72" r="26" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="132" cy="68" r="32" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="96" cy="72" r="26" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(800,645) scale(1.65)">
+    <path d="M -68 -52 A 42 42 0 1 0 -68 24" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 68 -52 A 42 42 0 1 1 68 24" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -72 -68 L 72 -68 L 54 28 A 54 46 0 0 1 -54 28 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-22" y="42" width="44" height="46" rx="10" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-66" y="84" width="132" height="28" rx="14" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -56.0 L 8.8 -34.1 L 32.3 -32.5 L 14.3 -17.4 L 20.0 5.5 L 0.0 -7.0 L -20.0 5.5 L -14.3 -17.4 L -32.3 -32.5 L -8.8 -34.1 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(345,715) scale(1.05)">
+    <rect x="-92" y="18" width="184" height="72" rx="22" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-68" y="-38" width="136" height="58" rx="20" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-42" y="-82" width="84" height="46" rx="16" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-8" y="-118" width="16" height="38" rx="6" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -158.0 L 6.5 -142.9 L 22.8 -141.4 L 10.5 -130.6 L 14.1 -114.6 L 0.0 -123.0 L -14.1 -114.6 L -10.5 -130.6 L -22.8 -141.4 L -6.5 -142.9 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-46" cy="54" r="10" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="54" r="10" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="46" cy="54" r="10" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="96" rx="112" ry="18" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1255,725) scale(1.05)">
+    <path d="M -98 34 L 98 34 L 78 96 L -78 96 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="34" rx="104" ry="24" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-26" y="-26" width="52" height="62" rx="14" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -8 -26 Q -52 -96 -96 -62" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 8 -26 Q 52 -96 96 -62" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -128.0 L 8.2 -107.3 L 30.4 -105.9 L 13.3 -91.7 L 18.8 -70.1 L 0.0 -82.0 L -18.8 -70.1 L -13.3 -91.7 L -30.4 -105.9 L -8.2 -107.3 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-94" cy="-64" r="16" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="94" cy="-64" r="16" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-54" cy="-108" r="12" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="54" cy="-108" r="12" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,637 @@
+{
+ "version": 1,
+ "source": "b8bee1fa-BDS_assets_S43.zip",
+ "sprint": "S43",
+ "items": [
+  {
+   "path": "assets/studio/S43/scenes/scene_sunny_mapmaker_desk.svg",
+   "type": "scene",
+   "theme": "mapmaker_studio",
+   "word_en": "Sunny Little Mapmaker Desk",
+   "word_tr": "Güneşli Minik Haritacı Masası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S43/scenes/scene_palm_treasure_island_cove.svg",
+   "type": "scene",
+   "theme": "mapmaker_studio",
+   "word_en": "Palm Treasure Island Cove",
+   "word_tr": "Palmiyeli Hazine Adası Koyu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S43/scenes/scene_compass_lighthouse_workshop.svg",
+   "type": "scene",
+   "theme": "mapmaker_studio",
+   "word_en": "Compass & Cove Explorer Workshop",
+   "word_tr": "Pusula ve Koy Keşif Atölyesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S43/scenes/scene_102nd_room_treasure_festival.svg",
+   "type": "scene",
+   "theme": "mapmaker_studio",
+   "word_en": "102nd Live Room Treasure Island Festival",
+   "word_tr": "102. Oda Hazine Adası Şenliği",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S43/characters/char_umi_little_mapmaker.svg",
+   "type": "character",
+   "theme": "treasure_island",
+   "word_en": "Little Mapmaker Umi",
+   "word_tr": "Minik Haritacı Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/characters/char_babi_island_spotter.svg",
+   "type": "character",
+   "theme": "treasure_island",
+   "word_en": "Island Spotter Babi",
+   "word_tr": "Ada Kâşifi Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/characters/char_umi_94_compass_badge.svg",
+   "type": "character",
+   "theme": "treasure_island",
+   "word_en": "94th Pose Explorer Compass Flag Umi",
+   "word_tr": "94. Poz Pusula Bayraklı Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/characters/char_babi_188_treasure_chest.svg",
+   "type": "character",
+   "theme": "treasure_island",
+   "word_en": "188th Pose 2,150 SVG Treasure Chest Babi",
+   "word_tr": "188. Poz 2.150 SVG Sandıklı Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/stickers/stk_map_compass_owl.svg",
+   "type": "sticker",
+   "theme": "mapmaker_studio",
+   "word_en": "Compass Explorer Owl",
+   "word_tr": "Pusulacı Baykuş",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/stickers/stk_map_bottle_turtle.svg",
+   "type": "sticker",
+   "theme": "mapmaker_studio",
+   "word_en": "Message Bottle Turtle",
+   "word_tr": "Mesajcı Kaplumbağa",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/stickers/stk_map_lantern_crab.svg",
+   "type": "sticker",
+   "theme": "mapmaker_studio",
+   "word_en": "Lantern Harbor Crab",
+   "word_tr": "Fenerci Yengeç",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/stickers/stk_map_chest_parrot.svg",
+   "type": "sticker",
+   "theme": "mapmaker_studio",
+   "word_en": "Treasure Chest Parrot",
+   "word_tr": "Sandıkçı Papağan",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/stickers/stk_map_island_monkey.svg",
+   "type": "sticker",
+   "theme": "mapmaker_studio",
+   "word_en": "Little Mapmaker Monkey",
+   "word_tr": "Haritacı Minik Maymun",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/stickers/stk_map_starfish_otter.svg",
+   "type": "sticker",
+   "theme": "mapmaker_studio",
+   "word_en": "Starfish Cove Otter",
+   "word_tr": "Yıldızcı Su Samuru",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/stickers/stk_isl_golden_compass.svg",
+   "type": "sticker",
+   "theme": "treasure_island",
+   "word_en": "Golden Explorer Compass",
+   "word_tr": "Altın Kâşif Pusulası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/stickers/stk_isl_brass_spyglass.svg",
+   "type": "sticker",
+   "theme": "treasure_island",
+   "word_en": "Wooden Explorer Spyglass",
+   "word_tr": "Ahşap Keşif Dürbünü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/stickers/stk_isl_parchment_map.svg",
+   "type": "sticker",
+   "theme": "treasure_island",
+   "word_en": "Parchment Treasure Map",
+   "word_tr": "Parşömen Hazine Haritası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/stickers/stk_isl_star_treasure_chest.svg",
+   "type": "sticker",
+   "theme": "treasure_island",
+   "word_en": "Starry Treasure Chest",
+   "word_tr": "Yıldızlı Hazine Sandığı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/stickers/stk_isl_message_bottle.svg",
+   "type": "sticker",
+   "theme": "treasure_island",
+   "word_en": "Message in a Bottle",
+   "word_tr": "Şişedeki Gizli Mesaj",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/stickers/stk_isl_palm_explorer_flag.svg",
+   "type": "sticker",
+   "theme": "treasure_island",
+   "word_en": "Palm Explorer Flag",
+   "word_tr": "Palmiye Kâşif Bayrağı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/stickers/stk_badge_island_explorer_star.svg",
+   "type": "sticker",
+   "theme": "treasure_island",
+   "word_en": "Island Explorer Star Badge",
+   "word_tr": "Ada Kâşifi Yıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/stickers/stk_badge_mapmaker_master.svg",
+   "type": "sticker",
+   "theme": "treasure_island",
+   "word_en": "Master Mapmaker Medal",
+   "word_tr": "Usta Haritacı Madalyası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/stickers/stk_badge_860_coloring_compass.svg",
+   "type": "sticker",
+   "theme": "treasure_island",
+   "word_en": "860 Coloring Pages Compass Badge",
+   "word_tr": "860 Boyama Sayfası Pusulası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/stickers/stk_badge_2150_svg_102nd_room.svg",
+   "type": "sticker",
+   "theme": "treasure_island",
+   "word_en": "2,150 Pure SVGs & 102nd Room Badge",
+   "word_tr": "2.150 Saf SVG ve 102. Oda Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/coloring/mapmaker_studio/easy/parchment_treasure_map_easy.svg",
+   "type": "coloring",
+   "theme": "mapmaker_studio",
+   "word_en": "Parchment Treasure Map (Easy)",
+   "word_tr": "Parşömen Hazine Haritası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/coloring/mapmaker_studio/medium/parchment_treasure_map_medium.svg",
+   "type": "coloring",
+   "theme": "mapmaker_studio",
+   "word_en": "Parchment Treasure Map (Medium)",
+   "word_tr": "Parşömen Hazine Haritası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/coloring/mapmaker_studio/easy/golden_explorer_compass_easy.svg",
+   "type": "coloring",
+   "theme": "mapmaker_studio",
+   "word_en": "Golden Explorer Compass (Easy)",
+   "word_tr": "Altın Kâşif Pusulası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/coloring/mapmaker_studio/medium/golden_explorer_compass_medium.svg",
+   "type": "coloring",
+   "theme": "mapmaker_studio",
+   "word_en": "Golden Explorer Compass (Medium)",
+   "word_tr": "Altın Kâşif Pusulası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/coloring/mapmaker_studio/easy/wooden_brass_spyglass_easy.svg",
+   "type": "coloring",
+   "theme": "mapmaker_studio",
+   "word_en": "Wooden Explorer Spyglass (Easy)",
+   "word_tr": "Ahşap Keşif Dürbünü (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/coloring/mapmaker_studio/medium/wooden_brass_spyglass_medium.svg",
+   "type": "coloring",
+   "theme": "mapmaker_studio",
+   "word_en": "Wooden Explorer Spyglass (Medium)",
+   "word_tr": "Ahşap Keşif Dürbünü (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/coloring/mapmaker_studio/easy/message_in_a_bottle_easy.svg",
+   "type": "coloring",
+   "theme": "mapmaker_studio",
+   "word_en": "Message in a Bottle (Easy)",
+   "word_tr": "Şişedeki Gizli Mesaj (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/coloring/mapmaker_studio/medium/message_in_a_bottle_medium.svg",
+   "type": "coloring",
+   "theme": "mapmaker_studio",
+   "word_en": "Message in a Bottle (Medium)",
+   "word_tr": "Şişedeki Gizli Mesaj (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/coloring/mapmaker_studio/easy/explorer_sunhat_satchel_easy.svg",
+   "type": "coloring",
+   "theme": "mapmaker_studio",
+   "word_en": "Explorer Sunhat & Map Satchel (Easy)",
+   "word_tr": "Kâşif Şapkası ve Çantası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/coloring/mapmaker_studio/medium/explorer_sunhat_satchel_medium.svg",
+   "type": "coloring",
+   "theme": "mapmaker_studio",
+   "word_en": "Explorer Sunhat & Map Satchel (Medium)",
+   "word_tr": "Kâşif Şapkası ve Çantası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/coloring/treasure_island/easy/star_treasure_chest_easy.svg",
+   "type": "coloring",
+   "theme": "treasure_island",
+   "word_en": "Starry Treasure Chest (Easy)",
+   "word_tr": "Yıldızlı Hazine Sandığı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/coloring/treasure_island/medium/star_treasure_chest_medium.svg",
+   "type": "coloring",
+   "theme": "treasure_island",
+   "word_en": "Starry Treasure Chest (Medium)",
+   "word_tr": "Yıldızlı Hazine Sandığı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/coloring/treasure_island/easy/palm_treasure_island_easy.svg",
+   "type": "coloring",
+   "theme": "treasure_island",
+   "word_en": "Palm Treasure Island (Easy)",
+   "word_tr": "Palmiyeli Hazine Adası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/coloring/treasure_island/medium/palm_treasure_island_medium.svg",
+   "type": "coloring",
+   "theme": "treasure_island",
+   "word_en": "Palm Treasure Island (Medium)",
+   "word_tr": "Palmiyeli Hazine Adası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/coloring/treasure_island/easy/wooden_sail_rowboat_easy.svg",
+   "type": "coloring",
+   "theme": "treasure_island",
+   "word_en": "Explorer Wooden Sailboat (Easy)",
+   "word_tr": "Yelkenli Kâşif Kayığı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/coloring/treasure_island/medium/wooden_sail_rowboat_medium.svg",
+   "type": "coloring",
+   "theme": "treasure_island",
+   "word_en": "Explorer Wooden Sailboat (Medium)",
+   "word_tr": "Yelkenli Kâşif Kayığı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/coloring/treasure_island/easy/seashell_cove_lantern_easy.svg",
+   "type": "coloring",
+   "theme": "treasure_island",
+   "word_en": "Seashell Cove Lantern (Easy)",
+   "word_tr": "Deniz Kabuğu Koy Feneri (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/coloring/treasure_island/medium/seashell_cove_lantern_medium.svg",
+   "type": "coloring",
+   "theme": "treasure_island",
+   "word_en": "Seashell Cove Lantern (Medium)",
+   "word_tr": "Deniz Kabuğu Koy Feneri (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/coloring/treasure_island/easy/milestone_2150_svg_island_arch_easy.svg",
+   "type": "coloring",
+   "theme": "treasure_island",
+   "word_en": "2,150 Pure SVGs & 102nd Room Island Arch (Easy)",
+   "word_tr": "2.150 Saf SVG ve 102. Oda Hazine Kemeri (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/coloring/treasure_island/medium/milestone_2150_svg_island_arch_medium.svg",
+   "type": "coloring",
+   "theme": "treasure_island",
+   "word_en": "2,150 Pure SVGs & 102nd Room Island Arch (Medium)",
+   "word_tr": "2.150 Saf SVG ve 102. Oda Hazine Kemeri (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S43/ui/icons/map_scroll_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Treasure Map Scroll Icon",
+   "word_tr": "Harita Rulosu İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S43/ui/icons/brass_spyglass_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Explorer Spyglass Icon",
+   "word_tr": "Keşif Dürbünü İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S43/ui/icons/treasure_chest_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Treasure Chest Icon",
+   "word_tr": "Hazine Sandığı İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S43/ui/icons/milestone_102nd_room_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "102nd Room Explorer Star Icon",
+   "word_tr": "102. Oda Kâşif Yıldızı İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S43/brand/brand_71_mapmaker_treasure_island_crest.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "71st Crest — Little Mapmaker & Treasure Island",
+   "word_tr": "71. Arma — Minik Haritacı ve Hazine Adası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S43/brand/brand_72_2150_svg_102nd_room_explorer_seal.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "72nd Brand Emblem — 2,150 Pure SVGs & 102nd Live Room Explorer Seal",
+   "word_tr": "72. Marka Arması — 2.150 Saf SVG ve 102. Canlı Oda Kâşif Mührü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

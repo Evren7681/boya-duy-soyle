@@ -16,7 +16,7 @@
   "müzik"
  ],
  "counts": {
-  "coloring": 1108,
+  "coloring": 1188,
   "step_drawing": 15,
   "tale": 47,
   "picture_book": 10,
@@ -29,7 +29,7 @@
   "discovery_room": 39,
   "mini_game": 22
  },
- "total": 1378,
+ "total": 1458,
  "activities": [
   {
    "id": "pic_cat",
@@ -21454,6 +21454,1526 @@
    ],
    "words_en": [
     "daisy tea"
+   ]
+  },
+  {
+   "id": "spic_st40_golden_jubilee_trophy_easy",
+   "type": "coloring",
+   "title_tr": "altın jübile kupası",
+   "title_en": "golden jubilee trophy",
+   "source": "studio-boyama.js (Studio S40, easy)",
+   "theme": "party",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "golden jubilee trophy"
+   ]
+  },
+  {
+   "id": "spic_st40_golden_jubilee_trophy_medium",
+   "type": "coloring",
+   "title_tr": "altın jübile kupası",
+   "title_en": "golden jubilee trophy",
+   "source": "studio-boyama.js (Studio S40, medium)",
+   "theme": "party",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "golden jubilee trophy"
+   ]
+  },
+  {
+   "id": "spic_st40_grand_jubilee_cake_easy",
+   "type": "coloring",
+   "title_tr": "büyük jübile pastası",
+   "title_en": "grand jubilee celebration cake",
+   "source": "studio-boyama.js (Studio S40, easy)",
+   "theme": "party",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "grand jubilee celebration cake"
+   ]
+  },
+  {
+   "id": "spic_st40_grand_jubilee_cake_medium",
+   "type": "coloring",
+   "title_tr": "büyük jübile pastası",
+   "title_en": "grand jubilee celebration cake",
+   "source": "studio-boyama.js (Studio S40, medium)",
+   "theme": "party",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "grand jubilee celebration cake"
+   ]
+  },
+  {
+   "id": "spic_st40_star_confetti_fountain_easy",
+   "type": "coloring",
+   "title_tr": "yıldızlı konfeti çeşmesi",
+   "title_en": "star confetti fountain",
+   "source": "studio-boyama.js (Studio S40, easy)",
+   "theme": "party",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "star confetti fountain"
+   ]
+  },
+  {
+   "id": "spic_st40_star_confetti_fountain_medium",
+   "type": "coloring",
+   "title_tr": "yıldızlı konfeti çeşmesi",
+   "title_en": "star confetti fountain",
+   "source": "studio-boyama.js (Studio S40, medium)",
+   "theme": "party",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "star confetti fountain"
+   ]
+  },
+  {
+   "id": "spic_st40_jubilee_balloon_bunch_easy",
+   "type": "coloring",
+   "title_tr": "jübile balon demeti",
+   "title_en": "jubilee balloon bunch",
+   "source": "studio-boyama.js (Studio S40, easy)",
+   "theme": "party",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "jubilee balloon bunch"
+   ]
+  },
+  {
+   "id": "spic_st40_jubilee_balloon_bunch_medium",
+   "type": "coloring",
+   "title_tr": "jübile balon demeti",
+   "title_en": "jubilee balloon bunch",
+   "source": "studio-boyama.js (Studio S40, medium)",
+   "theme": "party",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "jubilee balloon bunch"
+   ]
+  },
+  {
+   "id": "spic_st40_milestone_800_coloring_2000_jubilee_easy",
+   "type": "coloring",
+   "title_tr": "jübile tacı",
+   "title_en": "crown",
+   "source": "studio-boyama.js (Studio S40, easy)",
+   "theme": "clothes",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "crown"
+   ]
+  },
+  {
+   "id": "spic_st40_milestone_800_coloring_2000_jubilee_medium",
+   "type": "coloring",
+   "title_tr": "jübile tacı",
+   "title_en": "crown",
+   "source": "studio-boyama.js (Studio S40, medium)",
+   "theme": "clothes",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "crown"
+   ]
+  },
+  {
+   "id": "spic_st40_rainbow_plaza_arch_easy",
+   "type": "coloring",
+   "title_tr": "gökkuşağı meydan takı",
+   "title_en": "rainbow plaza arch",
+   "source": "studio-boyama.js (Studio S40, easy)",
+   "theme": "weather",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "rainbow plaza arch"
+   ]
+  },
+  {
+   "id": "spic_st40_rainbow_plaza_arch_medium",
+   "type": "coloring",
+   "title_tr": "gökkuşağı meydan takı",
+   "title_en": "rainbow plaza arch",
+   "source": "studio-boyama.js (Studio S40, medium)",
+   "theme": "weather",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "rainbow plaza arch"
+   ]
+  },
+  {
+   "id": "spic_st40_art_gallery_easel_easy",
+   "type": "coloring",
+   "title_tr": "boyama sergi şövalesi",
+   "title_en": "gallery easel",
+   "source": "studio-boyama.js (Studio S40, easy)",
+   "theme": "weather",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "gallery easel"
+   ]
+  },
+  {
+   "id": "spic_st40_art_gallery_easel_medium",
+   "type": "coloring",
+   "title_tr": "boyama sergi şövalesi",
+   "title_en": "gallery easel",
+   "source": "studio-boyama.js (Studio S40, medium)",
+   "theme": "weather",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "gallery easel"
+   ]
+  },
+  {
+   "id": "spic_st40_cheerful_bandstand_drum_easy",
+   "type": "coloring",
+   "title_tr": "neşeli bando davulu",
+   "title_en": "cheerful bandstand drum",
+   "source": "studio-boyama.js (Studio S40, easy)",
+   "theme": "weather",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "cheerful bandstand drum"
+   ]
+  },
+  {
+   "id": "spic_st40_cheerful_bandstand_drum_medium",
+   "type": "coloring",
+   "title_tr": "neşeli bando davulu",
+   "title_en": "cheerful bandstand drum",
+   "source": "studio-boyama.js (Studio S40, medium)",
+   "theme": "weather",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "cheerful bandstand drum"
+   ]
+  },
+  {
+   "id": "spic_st40_ribbon_parade_bird_easy",
+   "type": "coloring",
+   "title_tr": "kurdeleli şenlik kuşu",
+   "title_en": "ribbon parade songbird",
+   "source": "studio-boyama.js (Studio S40, easy)",
+   "theme": "weather",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "ribbon parade songbird"
+   ]
+  },
+  {
+   "id": "spic_st40_ribbon_parade_bird_medium",
+   "type": "coloring",
+   "title_tr": "kurdeleli şenlik kuşu",
+   "title_en": "ribbon parade songbird",
+   "source": "studio-boyama.js (Studio S40, medium)",
+   "theme": "weather",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "ribbon parade songbird"
+   ]
+  },
+  {
+   "id": "spic_st40_milestone_2000_svg_rainbow_castle_easy",
+   "type": "coloring",
+   "title_tr": "gökkuşağı köşkü",
+   "title_en": "rainbow pavilion",
+   "source": "studio-boyama.js (Studio S40, easy)",
+   "theme": "weather",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "rainbow pavilion"
+   ]
+  },
+  {
+   "id": "spic_st40_milestone_2000_svg_rainbow_castle_medium",
+   "type": "coloring",
+   "title_tr": "gökkuşağı köşkü",
+   "title_en": "rainbow pavilion",
+   "source": "studio-boyama.js (Studio S40, medium)",
+   "theme": "weather",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "rainbow pavilion"
+   ]
+  },
+  {
+   "id": "spic_st41_golden_museum_key_easy",
+   "type": "coloring",
+   "title_tr": "altın müze anahtarı",
+   "title_en": "golden museum key",
+   "source": "studio-boyama.js (Studio S41, easy)",
+   "theme": "explorers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "golden museum key"
+   ]
+  },
+  {
+   "id": "spic_st41_golden_museum_key_medium",
+   "type": "coloring",
+   "title_tr": "altın müze anahtarı",
+   "title_en": "golden museum key",
+   "source": "studio-boyama.js (Studio S41, medium)",
+   "theme": "explorers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "golden museum key"
+   ]
+  },
+  {
+   "id": "spic_st41_museum_art_showcase_easy",
+   "type": "coloring",
+   "title_tr": "müze sergi vitrini",
+   "title_en": "museum art showcase",
+   "source": "studio-boyama.js (Studio S41, easy)",
+   "theme": "explorers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "museum art showcase"
+   ]
+  },
+  {
+   "id": "spic_st41_museum_art_showcase_medium",
+   "type": "coloring",
+   "title_tr": "müze sergi vitrini",
+   "title_en": "museum art showcase",
+   "source": "studio-boyama.js (Studio S41, medium)",
+   "theme": "explorers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "museum art showcase"
+   ]
+  },
+  {
+   "id": "spic_st41_golden_honor_bell_easy",
+   "type": "coloring",
+   "title_tr": "parlak şeref zili",
+   "title_en": "golden honor bell",
+   "source": "studio-boyama.js (Studio S41, easy)",
+   "theme": "explorers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "golden honor bell"
+   ]
+  },
+  {
+   "id": "spic_st41_golden_honor_bell_medium",
+   "type": "coloring",
+   "title_tr": "parlak şeref zili",
+   "title_en": "golden honor bell",
+   "source": "studio-boyama.js (Studio S41, medium)",
+   "theme": "explorers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "golden honor bell"
+   ]
+  },
+  {
+   "id": "spic_st41_memory_time_capsule_chest_easy",
+   "type": "coloring",
+   "title_tr": "anı zaman sandığı",
+   "title_en": "memory time capsule chest",
+   "source": "studio-boyama.js (Studio S41, easy)",
+   "theme": "explorers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "memory time capsule chest"
+   ]
+  },
+  {
+   "id": "spic_st41_memory_time_capsule_chest_medium",
+   "type": "coloring",
+   "title_tr": "anı zaman sandığı",
+   "title_en": "memory time capsule chest",
+   "source": "studio-boyama.js (Studio S41, medium)",
+   "theme": "explorers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "memory time capsule chest"
+   ]
+  },
+  {
+   "id": "spic_st41_milestone_100th_room_museum_dome_easy",
+   "type": "coloring",
+   "title_tr": "altın müze kubbesi",
+   "title_en": "golden museum dome",
+   "source": "studio-boyama.js (Studio S41, easy)",
+   "theme": "explorers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "golden museum dome"
+   ]
+  },
+  {
+   "id": "spic_st41_milestone_100th_room_museum_dome_medium",
+   "type": "coloring",
+   "title_tr": "altın müze kubbesi",
+   "title_en": "golden museum dome",
+   "source": "studio-boyama.js (Studio S41, medium)",
+   "theme": "explorers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "golden museum dome"
+   ]
+  },
+  {
+   "id": "spic_st41_blooming_memory_fountain_easy",
+   "type": "coloring",
+   "title_tr": "çiçekli anı çeşmesi",
+   "title_en": "blooming memory fountain",
+   "source": "studio-boyama.js (Studio S41, easy)",
+   "theme": "plants",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "blooming memory fountain"
+   ]
+  },
+  {
+   "id": "spic_st41_blooming_memory_fountain_medium",
+   "type": "coloring",
+   "title_tr": "çiçekli anı çeşmesi",
+   "title_en": "blooming memory fountain",
+   "source": "studio-boyama.js (Studio S41, medium)",
+   "theme": "plants",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "blooming memory fountain"
+   ]
+  },
+  {
+   "id": "spic_st41_flower_garden_arbor_easy",
+   "type": "coloring",
+   "title_tr": "kelebekli bahçe çardağı",
+   "title_en": "flower garden arbor",
+   "source": "studio-boyama.js (Studio S41, easy)",
+   "theme": "plants",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "flower garden arbor"
+   ]
+  },
+  {
+   "id": "spic_st41_flower_garden_arbor_medium",
+   "type": "coloring",
+   "title_tr": "kelebekli bahçe çardağı",
+   "title_en": "flower garden arbor",
+   "source": "studio-boyama.js (Studio S41, medium)",
+   "theme": "plants",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "flower garden arbor"
+   ]
+  },
+  {
+   "id": "spic_st41_storybook_memory_album_easy",
+   "type": "coloring",
+   "title_tr": "anı defteri ve çiçekler",
+   "title_en": "storybook memory album",
+   "source": "studio-boyama.js (Studio S41, easy)",
+   "theme": "plants",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "storybook memory album"
+   ]
+  },
+  {
+   "id": "spic_st41_storybook_memory_album_medium",
+   "type": "coloring",
+   "title_tr": "anı defteri ve çiçekler",
+   "title_en": "storybook memory album",
+   "source": "studio-boyama.js (Studio S41, medium)",
+   "theme": "plants",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "storybook memory album"
+   ]
+  },
+  {
+   "id": "spic_st41_starry_garden_lantern_easy",
+   "type": "coloring",
+   "title_tr": "yıldızlı bahçe feneri",
+   "title_en": "starry garden lantern",
+   "source": "studio-boyama.js (Studio S41, easy)",
+   "theme": "plants",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "starry garden lantern"
+   ]
+  },
+  {
+   "id": "spic_st41_starry_garden_lantern_medium",
+   "type": "coloring",
+   "title_tr": "yıldızlı bahçe feneri",
+   "title_en": "starry garden lantern",
+   "source": "studio-boyama.js (Studio S41, medium)",
+   "theme": "plants",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "starry garden lantern"
+   ]
+  },
+  {
+   "id": "spic_st41_milestone_180_pose_memory_tree_easy",
+   "type": "coloring",
+   "title_tr": "anı ağacı",
+   "title_en": "memory tree",
+   "source": "studio-boyama.js (Studio S41, easy)",
+   "theme": "plants",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "memory tree"
+   ]
+  },
+  {
+   "id": "spic_st41_milestone_180_pose_memory_tree_medium",
+   "type": "coloring",
+   "title_tr": "anı ağacı",
+   "title_en": "memory tree",
+   "source": "studio-boyama.js (Studio S41, medium)",
+   "theme": "plants",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "memory tree"
+   ]
+  },
+  {
+   "id": "spic_st42_rainbow_hot_air_balloon_easy",
+   "type": "coloring",
+   "title_tr": "gökkuşağı sıcak hava balonu",
+   "title_en": "rainbow hot air balloon",
+   "source": "studio-boyama.js (Studio S42, easy)",
+   "theme": "air",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "rainbow hot air balloon"
+   ]
+  },
+  {
+   "id": "spic_st42_rainbow_hot_air_balloon_medium",
+   "type": "coloring",
+   "title_tr": "gökkuşağı sıcak hava balonu",
+   "title_en": "rainbow hot air balloon",
+   "source": "studio-boyama.js (Studio S42, medium)",
+   "theme": "air",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "rainbow hot air balloon"
+   ]
+  },
+  {
+   "id": "spic_st42_wicker_balloon_basket_easy",
+   "type": "coloring",
+   "title_tr": "hasır balon sepeti",
+   "title_en": "wicker balloon basket",
+   "source": "studio-boyama.js (Studio S42, easy)",
+   "theme": "air",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "wicker balloon basket"
+   ]
+  },
+  {
+   "id": "spic_st42_wicker_balloon_basket_medium",
+   "type": "coloring",
+   "title_tr": "hasır balon sepeti",
+   "title_en": "wicker balloon basket",
+   "source": "studio-boyama.js (Studio S42, medium)",
+   "theme": "air",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "wicker balloon basket"
+   ]
+  },
+  {
+   "id": "spic_st42_captain_pilot_goggles_easy",
+   "type": "coloring",
+   "title_tr": "balon kaptanı gözlüğü",
+   "title_en": "balloon captain pilot goggles",
+   "source": "studio-boyama.js (Studio S42, easy)",
+   "theme": "air",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "balloon captain pilot goggles"
+   ]
+  },
+  {
+   "id": "spic_st42_captain_pilot_goggles_medium",
+   "type": "coloring",
+   "title_tr": "balon kaptanı gözlüğü",
+   "title_en": "balloon captain pilot goggles",
+   "source": "studio-boyama.js (Studio S42, medium)",
+   "theme": "air",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "balloon captain pilot goggles"
+   ]
+  },
+  {
+   "id": "spic_st42_balloon_harbor_dock_easy",
+   "type": "coloring",
+   "title_tr": "balon limanı ahşap iskelesi",
+   "title_en": "balloon harbor wooden dock",
+   "source": "studio-boyama.js (Studio S42, easy)",
+   "theme": "air",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "balloon harbor wooden dock"
+   ]
+  },
+  {
+   "id": "spic_st42_balloon_harbor_dock_medium",
+   "type": "coloring",
+   "title_tr": "balon limanı ahşap iskelesi",
+   "title_en": "balloon harbor wooden dock",
+   "source": "studio-boyama.js (Studio S42, medium)",
+   "theme": "air",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "balloon harbor wooden dock"
+   ]
+  },
+  {
+   "id": "spic_st42_milestone_2100_svg_balloon_fleet_easy",
+   "type": "coloring",
+   "title_tr": "balon filosu",
+   "title_en": "celebration balloon fleet",
+   "source": "studio-boyama.js (Studio S42, easy)",
+   "theme": "air",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "celebration balloon fleet"
+   ]
+  },
+  {
+   "id": "spic_st42_milestone_2100_svg_balloon_fleet_medium",
+   "type": "coloring",
+   "title_tr": "balon filosu",
+   "title_en": "celebration balloon fleet",
+   "source": "studio-boyama.js (Studio S42, medium)",
+   "theme": "air",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "celebration balloon fleet"
+   ]
+  },
+  {
+   "id": "spic_st42_cloud_pier_lantern_easy",
+   "type": "coloring",
+   "title_tr": "bulut iskelesi yıldız feneri",
+   "title_en": "cloud pier star lantern",
+   "source": "studio-boyama.js (Studio S42, easy)",
+   "theme": "air",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "cloud pier star lantern"
+   ]
+  },
+  {
+   "id": "spic_st42_cloud_pier_lantern_medium",
+   "type": "coloring",
+   "title_tr": "bulut iskelesi yıldız feneri",
+   "title_en": "cloud pier star lantern",
+   "source": "studio-boyama.js (Studio S42, medium)",
+   "theme": "air",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "cloud pier star lantern"
+   ]
+  },
+  {
+   "id": "spic_st42_sky_wind_vane_flag_easy",
+   "type": "coloring",
+   "title_tr": "gökyüzü rüzgâr bayrağı",
+   "title_en": "sky pier wind vane flag",
+   "source": "studio-boyama.js (Studio S42, easy)",
+   "theme": "air",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "sky pier wind vane flag"
+   ]
+  },
+  {
+   "id": "spic_st42_sky_wind_vane_flag_medium",
+   "type": "coloring",
+   "title_tr": "gökyüzü rüzgâr bayrağı",
+   "title_en": "sky pier wind vane flag",
+   "source": "studio-boyama.js (Studio S42, medium)",
+   "theme": "air",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "sky pier wind vane flag"
+   ]
+  },
+  {
+   "id": "spic_st42_golden_sky_compass_easy",
+   "type": "coloring",
+   "title_tr": "altın gökyüzü pusulası",
+   "title_en": "golden sky compass",
+   "source": "studio-boyama.js (Studio S42, easy)",
+   "theme": "air",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "golden sky compass"
+   ]
+  },
+  {
+   "id": "spic_st42_golden_sky_compass_medium",
+   "type": "coloring",
+   "title_tr": "altın gökyüzü pusulası",
+   "title_en": "golden sky compass",
+   "source": "studio-boyama.js (Studio S42, medium)",
+   "theme": "air",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "golden sky compass"
+   ]
+  },
+  {
+   "id": "spic_st42_cloud_picnic_hamper_easy",
+   "type": "coloring",
+   "title_tr": "bulut piknik sepeti",
+   "title_en": "sky cloud picnic hamper",
+   "source": "studio-boyama.js (Studio S42, easy)",
+   "theme": "air",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "sky cloud picnic hamper"
+   ]
+  },
+  {
+   "id": "spic_st42_cloud_picnic_hamper_medium",
+   "type": "coloring",
+   "title_tr": "bulut piknik sepeti",
+   "title_en": "sky cloud picnic hamper",
+   "source": "studio-boyama.js (Studio S42, medium)",
+   "theme": "air",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "sky cloud picnic hamper"
+   ]
+  },
+  {
+   "id": "spic_st42_milestone_70th_crest_sky_arch_easy",
+   "type": "coloring",
+   "title_tr": "gökyüzü kemeri",
+   "title_en": "rainbow sky arch",
+   "source": "studio-boyama.js (Studio S42, easy)",
+   "theme": "air",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "rainbow sky arch"
+   ]
+  },
+  {
+   "id": "spic_st42_milestone_70th_crest_sky_arch_medium",
+   "type": "coloring",
+   "title_tr": "gökyüzü kemeri",
+   "title_en": "rainbow sky arch",
+   "source": "studio-boyama.js (Studio S42, medium)",
+   "theme": "air",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "rainbow sky arch"
+   ]
+  },
+  {
+   "id": "spic_st43_parchment_treasure_map_easy",
+   "type": "coloring",
+   "title_tr": "parşömen hazine haritası",
+   "title_en": "parchment treasure map",
+   "source": "studio-boyama.js (Studio S43, easy)",
+   "theme": "explorers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "parchment treasure map"
+   ]
+  },
+  {
+   "id": "spic_st43_parchment_treasure_map_medium",
+   "type": "coloring",
+   "title_tr": "parşömen hazine haritası",
+   "title_en": "parchment treasure map",
+   "source": "studio-boyama.js (Studio S43, medium)",
+   "theme": "explorers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "parchment treasure map"
+   ]
+  },
+  {
+   "id": "spic_st43_golden_explorer_compass_easy",
+   "type": "coloring",
+   "title_tr": "altın kâşif pusulası",
+   "title_en": "golden explorer compass",
+   "source": "studio-boyama.js (Studio S43, easy)",
+   "theme": "explorers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "golden explorer compass"
+   ]
+  },
+  {
+   "id": "spic_st43_golden_explorer_compass_medium",
+   "type": "coloring",
+   "title_tr": "altın kâşif pusulası",
+   "title_en": "golden explorer compass",
+   "source": "studio-boyama.js (Studio S43, medium)",
+   "theme": "explorers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "golden explorer compass"
+   ]
+  },
+  {
+   "id": "spic_st43_wooden_brass_spyglass_easy",
+   "type": "coloring",
+   "title_tr": "ahşap keşif dürbünü",
+   "title_en": "wooden explorer spyglass",
+   "source": "studio-boyama.js (Studio S43, easy)",
+   "theme": "explorers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "wooden explorer spyglass"
+   ]
+  },
+  {
+   "id": "spic_st43_wooden_brass_spyglass_medium",
+   "type": "coloring",
+   "title_tr": "ahşap keşif dürbünü",
+   "title_en": "wooden explorer spyglass",
+   "source": "studio-boyama.js (Studio S43, medium)",
+   "theme": "explorers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "wooden explorer spyglass"
+   ]
+  },
+  {
+   "id": "spic_st43_message_in_a_bottle_easy",
+   "type": "coloring",
+   "title_tr": "şişedeki gizli mesaj",
+   "title_en": "message in a bottle",
+   "source": "studio-boyama.js (Studio S43, easy)",
+   "theme": "explorers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "message in a bottle"
+   ]
+  },
+  {
+   "id": "spic_st43_message_in_a_bottle_medium",
+   "type": "coloring",
+   "title_tr": "şişedeki gizli mesaj",
+   "title_en": "message in a bottle",
+   "source": "studio-boyama.js (Studio S43, medium)",
+   "theme": "explorers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "message in a bottle"
+   ]
+  },
+  {
+   "id": "spic_st43_explorer_sunhat_satchel_easy",
+   "type": "coloring",
+   "title_tr": "kâşif şapkası ve çantası",
+   "title_en": "explorer sunhat & map satchel",
+   "source": "studio-boyama.js (Studio S43, easy)",
+   "theme": "explorers",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "explorer sunhat map satchel"
+   ]
+  },
+  {
+   "id": "spic_st43_explorer_sunhat_satchel_medium",
+   "type": "coloring",
+   "title_tr": "kâşif şapkası ve çantası",
+   "title_en": "explorer sunhat & map satchel",
+   "source": "studio-boyama.js (Studio S43, medium)",
+   "theme": "explorers",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "explorer sunhat map satchel"
+   ]
+  },
+  {
+   "id": "spic_st43_star_treasure_chest_easy",
+   "type": "coloring",
+   "title_tr": "yıldızlı hazine sandığı",
+   "title_en": "starry treasure chest",
+   "source": "studio-boyama.js (Studio S43, easy)",
+   "theme": "beach",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "starry treasure chest"
+   ]
+  },
+  {
+   "id": "spic_st43_star_treasure_chest_medium",
+   "type": "coloring",
+   "title_tr": "yıldızlı hazine sandığı",
+   "title_en": "starry treasure chest",
+   "source": "studio-boyama.js (Studio S43, medium)",
+   "theme": "beach",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "starry treasure chest"
+   ]
+  },
+  {
+   "id": "spic_st43_palm_treasure_island_easy",
+   "type": "coloring",
+   "title_tr": "palmiyeli hazine adası",
+   "title_en": "palm treasure island",
+   "source": "studio-boyama.js (Studio S43, easy)",
+   "theme": "beach",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "palm treasure island"
+   ]
+  },
+  {
+   "id": "spic_st43_palm_treasure_island_medium",
+   "type": "coloring",
+   "title_tr": "palmiyeli hazine adası",
+   "title_en": "palm treasure island",
+   "source": "studio-boyama.js (Studio S43, medium)",
+   "theme": "beach",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "palm treasure island"
+   ]
+  },
+  {
+   "id": "spic_st43_wooden_sail_rowboat_easy",
+   "type": "coloring",
+   "title_tr": "yelkenli kâşif kayığı",
+   "title_en": "explorer wooden sailboat",
+   "source": "studio-boyama.js (Studio S43, easy)",
+   "theme": "beach",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "explorer wooden sailboat"
+   ]
+  },
+  {
+   "id": "spic_st43_wooden_sail_rowboat_medium",
+   "type": "coloring",
+   "title_tr": "yelkenli kâşif kayığı",
+   "title_en": "explorer wooden sailboat",
+   "source": "studio-boyama.js (Studio S43, medium)",
+   "theme": "beach",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "explorer wooden sailboat"
+   ]
+  },
+  {
+   "id": "spic_st43_seashell_cove_lantern_easy",
+   "type": "coloring",
+   "title_tr": "deniz kabuğu koy feneri",
+   "title_en": "seashell cove lantern",
+   "source": "studio-boyama.js (Studio S43, easy)",
+   "theme": "beach",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "seashell cove lantern"
+   ]
+  },
+  {
+   "id": "spic_st43_seashell_cove_lantern_medium",
+   "type": "coloring",
+   "title_tr": "deniz kabuğu koy feneri",
+   "title_en": "seashell cove lantern",
+   "source": "studio-boyama.js (Studio S43, medium)",
+   "theme": "beach",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "seashell cove lantern"
+   ]
+  },
+  {
+   "id": "spic_st43_milestone_2150_svg_island_arch_easy",
+   "type": "coloring",
+   "title_tr": "hazine kemeri",
+   "title_en": "island arch",
+   "source": "studio-boyama.js (Studio S43, easy)",
+   "theme": "beach",
+   "regions": 6,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "3-4"
+   ],
+   "words_en": [
+    "island arch"
+   ]
+  },
+  {
+   "id": "spic_st43_milestone_2150_svg_island_arch_medium",
+   "type": "coloring",
+   "title_tr": "hazine kemeri",
+   "title_en": "island arch",
+   "source": "studio-boyama.js (Studio S43, medium)",
+   "theme": "beach",
+   "regions": 11,
+   "meb_skill": [
+    "sanat",
+    "türkçe"
+   ],
+   "age_band": [
+    "5"
+   ],
+   "words_en": [
+    "island arch"
    ]
   },
   {

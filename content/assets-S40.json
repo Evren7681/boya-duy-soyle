@@ -1,0 +1,637 @@
+{
+ "version": 1,
+ "source": "755a16db-BDS_assets_S40.zip",
+ "sprint": "S40",
+ "items": [
+  {
+   "path": "assets/studio/S40/scenes/scene_rainbow_jubilee_plaza.svg",
+   "type": "scene",
+   "theme": "jubilee_2000_plaza",
+   "word_en": "Rainbow Jubilee Plaza",
+   "word_tr": "Gökkuşağı Jübile Meydanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S40/scenes/scene_2000_star_arch_confetti_park.svg",
+   "type": "scene",
+   "theme": "jubilee_2000_plaza",
+   "word_en": "2,000 Star Arch & Confetti Park",
+   "word_tr": "2.000 Yıldız Takı ve Konfeti Parkı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S40/scenes/scene_800_coloring_gallery_pavilion.svg",
+   "type": "scene",
+   "theme": "jubilee_2000_plaza",
+   "word_en": "800 Coloring Gallery Pavilion",
+   "word_tr": "800 Boyama Sergi Köşkü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S40/scenes/scene_2000_svg_grand_jubilee_festival.svg",
+   "type": "scene",
+   "theme": "jubilee_2000_plaza",
+   "word_en": "2,000 Pure SVG Grand Jubilee Festival",
+   "word_tr": "2.000 Saf SVG ve 800 Boyama Büyük Altın Şenliği",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S40/characters/char_umi_jubilee_trophy_captain.svg",
+   "type": "character",
+   "theme": "rainbow_square",
+   "word_en": "Golden Trophy Captain Umi",
+   "word_tr": "Altın Kupa Kaptanı Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/characters/char_babi_rainbow_cake_chef.svg",
+   "type": "character",
+   "theme": "rainbow_square",
+   "word_en": "Rainbow Jubilee Cake Babi",
+   "word_tr": "Jübile Pastacısı Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/characters/char_umi_88_rainbow_banner_jubilee.svg",
+   "type": "character",
+   "theme": "rainbow_square",
+   "word_en": "88th Pose Rainbow Banner Umi",
+   "word_tr": "88. Poz Gökkuşağı Flamalı Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/characters/char_babi_176_grand_jubilee_star.svg",
+   "type": "character",
+   "theme": "rainbow_square",
+   "word_en": "176th Pose Grand Jubilee Star Babi",
+   "word_tr": "176. Poz Büyük Jübile Yıldızı Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/stickers/stk_jub_trophy_bunny.svg",
+   "type": "sticker",
+   "theme": "jubilee_2000_plaza",
+   "word_en": "Golden Trophy Bunny",
+   "word_tr": "Altın Kupa Tavşanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/stickers/stk_jub_balloon_bear.svg",
+   "type": "sticker",
+   "theme": "jubilee_2000_plaza",
+   "word_en": "Rainbow Balloon Bear",
+   "word_tr": "Gökkuşağı Balon Ayıcığı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/stickers/stk_jub_ribbon_bird.svg",
+   "type": "sticker",
+   "theme": "jubilee_2000_plaza",
+   "word_en": "Confetti Ribbon Bird",
+   "word_tr": "Konfeti Kurdele Kuşu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/stickers/stk_jub_cake_squirrel.svg",
+   "type": "sticker",
+   "theme": "jubilee_2000_plaza",
+   "word_en": "Jubilee Cake Squirrel",
+   "word_tr": "Jübile Pasta Sincabı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/stickers/stk_jub_banner_fox.svg",
+   "type": "sticker",
+   "theme": "jubilee_2000_plaza",
+   "word_en": "Star Banner Fox",
+   "word_tr": "Yıldız Flama Tilkisi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/stickers/stk_jub_chime_hedgehog.svg",
+   "type": "sticker",
+   "theme": "jubilee_2000_plaza",
+   "word_en": "Music Chime Hedgehog",
+   "word_tr": "Müzik Çanı Kirpisi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/stickers/stk_rbs_rainbow_arch.svg",
+   "type": "sticker",
+   "theme": "rainbow_square",
+   "word_en": "Rainbow Plaza Arch",
+   "word_tr": "Gökkuşağı Takı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/stickers/stk_rbs_2000_star_lantern.svg",
+   "type": "sticker",
+   "theme": "rainbow_square",
+   "word_en": "2,000 Star Lantern",
+   "word_tr": "2.000 Yıldız Feneri",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/stickers/stk_rbs_confetti_fountain.svg",
+   "type": "sticker",
+   "theme": "rainbow_square",
+   "word_en": "Golden Confetti Fountain",
+   "word_tr": "Altın Konfeti Çeşmesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/stickers/stk_rbs_grand_jubilee_cake.svg",
+   "type": "sticker",
+   "theme": "rainbow_square",
+   "word_en": "Grand Jubilee Cake",
+   "word_tr": "Büyük Jübile Pastası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/stickers/stk_rbs_bandstand_stage.svg",
+   "type": "sticker",
+   "theme": "rainbow_square",
+   "word_en": "Cheerful Bandstand Stage",
+   "word_tr": "Neşeli Bando Sahnesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/stickers/stk_rbs_800_art_easel.svg",
+   "type": "sticker",
+   "theme": "rainbow_square",
+   "word_en": "800 Coloring Art Easel",
+   "word_tr": "800 Boyama Sergi Panosu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/stickers/stk_badge_jubilee_pal_star.svg",
+   "type": "sticker",
+   "theme": "rainbow_square",
+   "word_en": "Jubilee Pal Star Badge",
+   "word_tr": "Jübile Dostu Yıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/stickers/stk_badge_plaza_builder_medal.svg",
+   "type": "sticker",
+   "theme": "rainbow_square",
+   "word_en": "Plaza Builder Medal",
+   "word_tr": "Meydan Kurucusu Madalyası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/stickers/stk_badge_800_coloring_crown.svg",
+   "type": "sticker",
+   "theme": "rainbow_square",
+   "word_en": "800th Coloring Page Crown",
+   "word_tr": "800. Boyama Sayfası Tacı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/stickers/stk_badge_2000_svg_grand_jubilee.svg",
+   "type": "sticker",
+   "theme": "rainbow_square",
+   "word_en": "2,000 Pure SVG Grand Jubilee Badge",
+   "word_tr": "2.000 Saf SVG Büyük Jübile Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/coloring/jubilee_2000_plaza/easy/golden_jubilee_trophy_easy.svg",
+   "type": "coloring",
+   "theme": "jubilee_2000_plaza",
+   "word_en": "Golden Jubilee Trophy (Easy)",
+   "word_tr": "Altın Jübile Kupası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/coloring/jubilee_2000_plaza/medium/golden_jubilee_trophy_medium.svg",
+   "type": "coloring",
+   "theme": "jubilee_2000_plaza",
+   "word_en": "Golden Jubilee Trophy (Medium)",
+   "word_tr": "Altın Jübile Kupası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/coloring/jubilee_2000_plaza/easy/grand_jubilee_cake_easy.svg",
+   "type": "coloring",
+   "theme": "jubilee_2000_plaza",
+   "word_en": "Grand Jubilee Celebration Cake (Easy)",
+   "word_tr": "Büyük Jübile Pastası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/coloring/jubilee_2000_plaza/medium/grand_jubilee_cake_medium.svg",
+   "type": "coloring",
+   "theme": "jubilee_2000_plaza",
+   "word_en": "Grand Jubilee Celebration Cake (Medium)",
+   "word_tr": "Büyük Jübile Pastası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/coloring/jubilee_2000_plaza/easy/star_confetti_fountain_easy.svg",
+   "type": "coloring",
+   "theme": "jubilee_2000_plaza",
+   "word_en": "Star Confetti Fountain (Easy)",
+   "word_tr": "Yıldızlı Konfeti Çeşmesi (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/coloring/jubilee_2000_plaza/medium/star_confetti_fountain_medium.svg",
+   "type": "coloring",
+   "theme": "jubilee_2000_plaza",
+   "word_en": "Star Confetti Fountain (Medium)",
+   "word_tr": "Yıldızlı Konfeti Çeşmesi (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/coloring/jubilee_2000_plaza/easy/jubilee_balloon_bunch_easy.svg",
+   "type": "coloring",
+   "theme": "jubilee_2000_plaza",
+   "word_en": "Jubilee Balloon Bunch (Easy)",
+   "word_tr": "Jübile Balon Demeti (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/coloring/jubilee_2000_plaza/medium/jubilee_balloon_bunch_medium.svg",
+   "type": "coloring",
+   "theme": "jubilee_2000_plaza",
+   "word_en": "Jubilee Balloon Bunch (Medium)",
+   "word_tr": "Jübile Balon Demeti (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/coloring/jubilee_2000_plaza/easy/milestone_800_coloring_2000_jubilee_easy.svg",
+   "type": "coloring",
+   "theme": "jubilee_2000_plaza",
+   "word_en": "800 Coloring & 2,000 Jubilee Crown (Easy)",
+   "word_tr": "800 Boyama ve 2.000 SVG Jübile Tacı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/coloring/jubilee_2000_plaza/medium/milestone_800_coloring_2000_jubilee_medium.svg",
+   "type": "coloring",
+   "theme": "jubilee_2000_plaza",
+   "word_en": "800 Coloring & 2,000 Jubilee Crown (Medium)",
+   "word_tr": "800 Boyama ve 2.000 SVG Jübile Tacı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/coloring/rainbow_square/easy/rainbow_plaza_arch_easy.svg",
+   "type": "coloring",
+   "theme": "rainbow_square",
+   "word_en": "Rainbow Plaza Arch (Easy)",
+   "word_tr": "Gökkuşağı Meydan Takı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/coloring/rainbow_square/medium/rainbow_plaza_arch_medium.svg",
+   "type": "coloring",
+   "theme": "rainbow_square",
+   "word_en": "Rainbow Plaza Arch (Medium)",
+   "word_tr": "Gökkuşağı Meydan Takı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/coloring/rainbow_square/easy/art_gallery_easel_easy.svg",
+   "type": "coloring",
+   "theme": "rainbow_square",
+   "word_en": "800 Coloring Gallery Easel (Easy)",
+   "word_tr": "Boyama Sergi Şövalesi (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/coloring/rainbow_square/medium/art_gallery_easel_medium.svg",
+   "type": "coloring",
+   "theme": "rainbow_square",
+   "word_en": "800 Coloring Gallery Easel (Medium)",
+   "word_tr": "Boyama Sergi Şövalesi (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/coloring/rainbow_square/easy/cheerful_bandstand_drum_easy.svg",
+   "type": "coloring",
+   "theme": "rainbow_square",
+   "word_en": "Cheerful Bandstand Drum (Easy)",
+   "word_tr": "Neşeli Bando Davulu (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/coloring/rainbow_square/medium/cheerful_bandstand_drum_medium.svg",
+   "type": "coloring",
+   "theme": "rainbow_square",
+   "word_en": "Cheerful Bandstand Drum (Medium)",
+   "word_tr": "Neşeli Bando Davulu (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/coloring/rainbow_square/easy/ribbon_parade_bird_easy.svg",
+   "type": "coloring",
+   "theme": "rainbow_square",
+   "word_en": "Ribbon Parade Songbird (Easy)",
+   "word_tr": "Kurdeleli Şenlik Kuşu (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/coloring/rainbow_square/medium/ribbon_parade_bird_medium.svg",
+   "type": "coloring",
+   "theme": "rainbow_square",
+   "word_en": "Ribbon Parade Songbird (Medium)",
+   "word_tr": "Kurdeleli Şenlik Kuşu (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/coloring/rainbow_square/easy/milestone_2000_svg_rainbow_castle_easy.svg",
+   "type": "coloring",
+   "theme": "rainbow_square",
+   "word_en": "2,000 Pure SVG Rainbow Pavilion (Easy)",
+   "word_tr": "2.000 Saf SVG Gökkuşağı Köşkü (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/coloring/rainbow_square/medium/milestone_2000_svg_rainbow_castle_medium.svg",
+   "type": "coloring",
+   "theme": "rainbow_square",
+   "word_en": "2,000 Pure SVG Rainbow Pavilion (Medium)",
+   "word_tr": "2.000 Saf SVG Gökkuşağı Köşkü (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S40/ui/icons/jubilee_trophy_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Jubilee Trophy Icon",
+   "word_tr": "Altın Jübile Kupası İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S40/ui/icons/rainbow_arch_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Rainbow Arch Icon",
+   "word_tr": "Gökkuşağı Takı İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S40/ui/icons/coloring_800_palette_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "800 Coloring Palette Icon",
+   "word_tr": "800 Boyama Paleti İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S40/ui/icons/milestone_2000_svg_jubilee_star.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "2,000 Pure SVG Jubilee Star Icon",
+   "word_tr": "2.000 Saf SVG Büyük Jübile Yıldızı İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S40/brand/brand_65_rainbow_jubilee_plaza_crest.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "65th Crest — Rainbow Jubilee Plaza",
+   "word_tr": "65. Arma — Gökkuşağı Meydanı ve Büyük Jübile",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S40/brand/brand_66_2000_svg_800_coloring_seal.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "66th Grand Golden Seal — 2,000 Pure SVGs & 800 Coloring Pages Jubilee",
+   "word_tr": "66. Büyük Altın Mühür — 2.000 Saf SVG ve 800 Boyama Jübilesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

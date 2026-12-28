@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "b8bee1fa-BDS_assets_S43.zip",
+ "sprint": "S43",
+ "pages": [
+  {
+   "id": "parchment_treasure_map_easy",
+   "path": "assets/studio/S43/coloring/mapmaker_studio/easy/parchment_treasure_map_easy.svg",
+   "theme": "mapmaker_studio",
+   "difficulty": "easy",
+   "word_en": "Parchment Treasure Map (Easy)",
+   "word_tr": "Parşömen Hazine Haritası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "parchment_treasure_map_medium",
+   "path": "assets/studio/S43/coloring/mapmaker_studio/medium/parchment_treasure_map_medium.svg",
+   "theme": "mapmaker_studio",
+   "difficulty": "medium",
+   "word_en": "Parchment Treasure Map (Medium)",
+   "word_tr": "Parşömen Hazine Haritası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "golden_explorer_compass_easy",
+   "path": "assets/studio/S43/coloring/mapmaker_studio/easy/golden_explorer_compass_easy.svg",
+   "theme": "mapmaker_studio",
+   "difficulty": "easy",
+   "word_en": "Golden Explorer Compass (Easy)",
+   "word_tr": "Altın Kâşif Pusulası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "golden_explorer_compass_medium",
+   "path": "assets/studio/S43/coloring/mapmaker_studio/medium/golden_explorer_compass_medium.svg",
+   "theme": "mapmaker_studio",
+   "difficulty": "medium",
+   "word_en": "Golden Explorer Compass (Medium)",
+   "word_tr": "Altın Kâşif Pusulası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "wooden_brass_spyglass_easy",
+   "path": "assets/studio/S43/coloring/mapmaker_studio/easy/wooden_brass_spyglass_easy.svg",
+   "theme": "mapmaker_studio",
+   "difficulty": "easy",
+   "word_en": "Wooden Explorer Spyglass (Easy)",
+   "word_tr": "Ahşap Keşif Dürbünü (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "wooden_brass_spyglass_medium",
+   "path": "assets/studio/S43/coloring/mapmaker_studio/medium/wooden_brass_spyglass_medium.svg",
+   "theme": "mapmaker_studio",
+   "difficulty": "medium",
+   "word_en": "Wooden Explorer Spyglass (Medium)",
+   "word_tr": "Ahşap Keşif Dürbünü (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "message_in_a_bottle_easy",
+   "path": "assets/studio/S43/coloring/mapmaker_studio/easy/message_in_a_bottle_easy.svg",
+   "theme": "mapmaker_studio",
+   "difficulty": "easy",
+   "word_en": "Message in a Bottle (Easy)",
+   "word_tr": "Şişedeki Gizli Mesaj (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "message_in_a_bottle_medium",
+   "path": "assets/studio/S43/coloring/mapmaker_studio/medium/message_in_a_bottle_medium.svg",
+   "theme": "mapmaker_studio",
+   "difficulty": "medium",
+   "word_en": "Message in a Bottle (Medium)",
+   "word_tr": "Şişedeki Gizli Mesaj (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "explorer_sunhat_satchel_easy",
+   "path": "assets/studio/S43/coloring/mapmaker_studio/easy/explorer_sunhat_satchel_easy.svg",
+   "theme": "mapmaker_studio",
+   "difficulty": "easy",
+   "word_en": "Explorer Sunhat & Map Satchel (Easy)",
+   "word_tr": "Kâşif Şapkası ve Çantası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "explorer_sunhat_satchel_medium",
+   "path": "assets/studio/S43/coloring/mapmaker_studio/medium/explorer_sunhat_satchel_medium.svg",
+   "theme": "mapmaker_studio",
+   "difficulty": "medium",
+   "word_en": "Explorer Sunhat & Map Satchel (Medium)",
+   "word_tr": "Kâşif Şapkası ve Çantası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "star_treasure_chest_easy",
+   "path": "assets/studio/S43/coloring/treasure_island/easy/star_treasure_chest_easy.svg",
+   "theme": "treasure_island",
+   "difficulty": "easy",
+   "word_en": "Starry Treasure Chest (Easy)",
+   "word_tr": "Yıldızlı Hazine Sandığı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "star_treasure_chest_medium",
+   "path": "assets/studio/S43/coloring/treasure_island/medium/star_treasure_chest_medium.svg",
+   "theme": "treasure_island",
+   "difficulty": "medium",
+   "word_en": "Starry Treasure Chest (Medium)",
+   "word_tr": "Yıldızlı Hazine Sandığı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "palm_treasure_island_easy",
+   "path": "assets/studio/S43/coloring/treasure_island/easy/palm_treasure_island_easy.svg",
+   "theme": "treasure_island",
+   "difficulty": "easy",
+   "word_en": "Palm Treasure Island (Easy)",
+   "word_tr": "Palmiyeli Hazine Adası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "palm_treasure_island_medium",
+   "path": "assets/studio/S43/coloring/treasure_island/medium/palm_treasure_island_medium.svg",
+   "theme": "treasure_island",
+   "difficulty": "medium",
+   "word_en": "Palm Treasure Island (Medium)",
+   "word_tr": "Palmiyeli Hazine Adası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "wooden_sail_rowboat_easy",
+   "path": "assets/studio/S43/coloring/treasure_island/easy/wooden_sail_rowboat_easy.svg",
+   "theme": "treasure_island",
+   "difficulty": "easy",
+   "word_en": "Explorer Wooden Sailboat (Easy)",
+   "word_tr": "Yelkenli Kâşif Kayığı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "wooden_sail_rowboat_medium",
+   "path": "assets/studio/S43/coloring/treasure_island/medium/wooden_sail_rowboat_medium.svg",
+   "theme": "treasure_island",
+   "difficulty": "medium",
+   "word_en": "Explorer Wooden Sailboat (Medium)",
+   "word_tr": "Yelkenli Kâşif Kayığı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "seashell_cove_lantern_easy",
+   "path": "assets/studio/S43/coloring/treasure_island/easy/seashell_cove_lantern_easy.svg",
+   "theme": "treasure_island",
+   "difficulty": "easy",
+   "word_en": "Seashell Cove Lantern (Easy)",
+   "word_tr": "Deniz Kabuğu Koy Feneri (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "seashell_cove_lantern_medium",
+   "path": "assets/studio/S43/coloring/treasure_island/medium/seashell_cove_lantern_medium.svg",
+   "theme": "treasure_island",
+   "difficulty": "medium",
+   "word_en": "Seashell Cove Lantern (Medium)",
+   "word_tr": "Deniz Kabuğu Koy Feneri (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_2150_svg_island_arch_easy",
+   "path": "assets/studio/S43/coloring/treasure_island/easy/milestone_2150_svg_island_arch_easy.svg",
+   "theme": "treasure_island",
+   "difficulty": "easy",
+   "word_en": "2,150 Pure SVGs & 102nd Room Island Arch (Easy)",
+   "word_tr": "2.150 Saf SVG ve 102. Oda Hazine Kemeri (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_2150_svg_island_arch_medium",
+   "path": "assets/studio/S43/coloring/treasure_island/medium/milestone_2150_svg_island_arch_medium.svg",
+   "theme": "treasure_island",
+   "difficulty": "medium",
+   "word_en": "2,150 Pure SVGs & 102nd Room Island Arch (Medium)",
+   "word_tr": "2.150 Saf SVG ve 102. Oda Hazine Kemeri (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  }
+ ]
+}

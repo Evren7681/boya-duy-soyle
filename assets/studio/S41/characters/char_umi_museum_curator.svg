@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="520" r="420" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 215.0 205.0 L 225.6 230.4 L 253.0 232.6 L 232.1 250.6 L 238.5 277.4 L 215.0 263.0 L 191.5 277.4 L 197.9 250.6 L 177.0 232.6 L 204.4 230.4 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 809.0 205.0 L 819.6 230.4 L 847.0 232.6 L 826.1 250.6 L 832.5 277.4 L 809.0 263.0 L 785.5 277.4 L 791.9 250.6 L 771.0 232.6 L 798.4 230.4 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <ellipse cx="378" cy="252" rx="64" ry="116" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="378" cy="264" rx="32" ry="68" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="646" cy="252" rx="64" ry="116" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="646" cy="264" rx="32" ry="68" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Museum Guide Beret -->
+        <ellipse cx="512" cy="245" rx="134" ry="52" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="192" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Umi Face -->
+        <circle cx="512" cy="445" r="168" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="482" rx="110" ry="80" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="448" cy="422" r="18" fill="#2B2A4C"/>
+        <circle cx="443" cy="416" r="6" fill="#FFFFFF"/>
+        <circle cx="576" cy="422" r="18" fill="#2B2A4C"/>
+        <circle cx="571" cy="416" r="6" fill="#FFFFFF"/>
+        <circle cx="404" cy="468" r="20" fill="#F48FB1"/>
+        <circle cx="620" cy="468" r="20" fill="#F48FB1"/>
+        <ellipse cx="512" cy="460" rx="18" ry="12" fill="#2B2A4C"/>
+        <path d="M 476 498 Q 512 532 548 498" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Curator Vest & Golden Museum Key -->
+        <rect x="366" y="608" width="292" height="264" rx="110" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="318" cy="692" rx="48" ry="84" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="706" cy="682" rx="48" ry="84" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(512,745) scale(0.92)">
+    <circle cx="0" cy="-64" r="56" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-64" r="24" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -82.0 L 4.7 -70.5 L 17.1 -69.6 L 7.6 -61.5 L 10.6 -49.4 L 0.0 -56.0 L -10.6 -49.4 L -7.6 -61.5 L -17.1 -69.6 L -4.7 -70.5 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-14" y="-12" width="28" height="122" rx="12" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="14" y="42" width="44" height="22" rx="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="14" y="76" width="34" height="22" rx="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

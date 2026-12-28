@@ -1316,6 +1316,139 @@
      ]
     }
    ]
+  },
+  {
+   "id": "gokkusagi",
+   "ad": "Gökkuşağı Meydanı",
+   "en": "Rainbow Square",
+   "ikon": "S40/ui/icons/rainbow_arch_icon.svg",
+   "sahne": "S40/scenes/scene_rainbow_jubilee_plaza.svg",
+   "pencere": "Gökkuşağı Şenlik Meydanı",
+   "gruplar": [
+    {
+     "ad": "Meydan Dostları",
+     "alt": "Şenlikteki dostlara dokun, adlarını dinle.",
+     "kartlar": [
+      "S40/stickers/stk_jub_balloon_bear.svg",
+      "S40/stickers/stk_jub_banner_fox.svg",
+      "S40/stickers/stk_jub_cake_squirrel.svg",
+      "S40/stickers/stk_jub_chime_hedgehog.svg",
+      "S40/stickers/stk_jub_ribbon_bird.svg",
+      "S40/stickers/stk_jub_trophy_bunny.svg"
+     ]
+    },
+    {
+     "ad": "Şenlik Meydanı",
+     "alt": "Meydandaki eşyalara dokun.",
+     "kartlar": [
+      "S40/stickers/stk_rbs_bandstand_stage.svg",
+      "S40/stickers/stk_rbs_confetti_fountain.svg",
+      "S40/stickers/stk_rbs_grand_jubilee_cake.svg",
+      "S40/stickers/stk_rbs_rainbow_arch.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hatira",
+   "ad": "Anı Müzesi & Bahçesi",
+   "en": "Memory Museum & Garden",
+   "ikon": "S41/ui/icons/museum_golden_key_icon.svg",
+   "sahne": "S41/scenes/scene_golden_town_museum_hall.svg",
+   "pencere": "Altın Kasaba Müzesi",
+   "gruplar": [
+    {
+     "ad": "Müze Dostları",
+     "alt": "Müzedeki dostlara dokun, adlarını dinle.",
+     "kartlar": [
+      "S41/stickers/stk_mus_flower_crown_hedgehog.svg",
+      "S41/stickers/stk_mus_golden_key_owl.svg",
+      "S41/stickers/stk_mus_medallion_bear.svg",
+      "S41/stickers/stk_mus_memory_book_bunny.svg",
+      "S41/stickers/stk_mus_paintbrush_squirrel.svg",
+      "S41/stickers/stk_mus_star_chime_bird.svg"
+     ]
+    },
+    {
+     "ad": "Anı Bahçesi",
+     "alt": "Bahçedeki eşyalara dokun.",
+     "kartlar": [
+      "S41/stickers/stk_mgr_blossom_arbor.svg",
+      "S41/stickers/stk_mgr_golden_honor_bell.svg",
+      "S41/stickers/stk_mgr_memory_fountain.svg",
+      "S41/stickers/stk_mgr_museum_showcase.svg",
+      "S41/stickers/stk_mgr_time_capsule_chest.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "balon",
+   "ad": "Balon Limanı",
+   "en": "Balloon Harbor",
+   "ikon": "S42/ui/icons/hot_air_balloon_icon.svg",
+   "sahne": "S42/scenes/scene_sunny_balloon_harbor_dock.svg",
+   "pencere": "Güneşli Balon Limanı",
+   "gruplar": [
+    {
+     "ad": "Gökyüzü Dostları",
+     "alt": "Balonla uçan dostlara dokun.",
+     "kartlar": [
+      "S42/stickers/stk_bal_breeze_squirrel.svg",
+      "S42/stickers/stk_bal_cloud_bird_captain.svg",
+      "S42/stickers/stk_bal_compass_turtle.svg",
+      "S42/stickers/stk_bal_fluffy_balloon_sheep.svg",
+      "S42/stickers/stk_bal_happy_swallow.svg",
+      "S42/stickers/stk_bal_pink_sky_owl.svg"
+     ]
+    },
+    {
+     "ad": "Bulut İskelesi",
+     "alt": "İskeledeki eşyalara dokun, adlarını dinle.",
+     "kartlar": [
+      "S42/stickers/stk_pier_cloud_dock_lantern.svg",
+      "S42/stickers/stk_pier_cloud_picnic_bag.svg",
+      "S42/stickers/stk_pier_golden_sky_compass.svg",
+      "S42/stickers/stk_pier_rainbow_balloon_basket.svg",
+      "S42/stickers/stk_pier_warm_air_burner.svg",
+      "S42/stickers/stk_pier_wind_vane_flag.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hazine",
+   "ad": "Harita & Hazine Adası",
+   "en": "Map & Treasure Island",
+   "ikon": "S43/ui/icons/map_scroll_icon.svg",
+   "sahne": "S43/scenes/scene_palm_treasure_island_cove.svg",
+   "pencere": "Palmiyeli Hazine Koyu",
+   "gruplar": [
+    {
+     "ad": "Kâşif Dostlar",
+     "alt": "Adadaki dostlara dokun, adlarını dinle.",
+     "kartlar": [
+      "S43/stickers/stk_map_bottle_turtle.svg",
+      "S43/stickers/stk_map_chest_parrot.svg",
+      "S43/stickers/stk_map_compass_owl.svg",
+      "S43/stickers/stk_map_island_monkey.svg",
+      "S43/stickers/stk_map_lantern_crab.svg",
+      "S43/stickers/stk_map_starfish_otter.svg"
+     ]
+    },
+    {
+     "ad": "Hazine Sandığı",
+     "alt": "Kâşif eşyalarına dokun.",
+     "kartlar": [
+      "S43/stickers/stk_isl_brass_spyglass.svg",
+      "S43/stickers/stk_isl_golden_compass.svg",
+      "S43/stickers/stk_isl_message_bottle.svg",
+      "S43/stickers/stk_isl_palm_explorer_flag.svg",
+      "S43/stickers/stk_isl_parchment_map.svg",
+      "S43/stickers/stk_isl_star_treasure_chest.svg"
+     ]
+    }
+   ]
   }
  ]
 }

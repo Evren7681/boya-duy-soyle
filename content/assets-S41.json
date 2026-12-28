@@ -1,0 +1,637 @@
+{
+ "version": 1,
+ "source": "9787b490-BDS_assets_S41.zip",
+ "sprint": "S41",
+ "items": [
+  {
+   "path": "assets/studio/S41/scenes/scene_golden_town_museum_hall.svg",
+   "type": "scene",
+   "theme": "golden_town_museum",
+   "word_en": "Golden Town Museum Grand Hall",
+   "word_tr": "Altın Kasaba Müzesi Büyük Salonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S41/scenes/scene_100th_room_memory_garden.svg",
+   "type": "scene",
+   "theme": "golden_town_museum",
+   "word_en": "100th Room Blooming Memory Garden",
+   "word_tr": "100. Oda Çiçekli Anı Bahçesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S41/scenes/scene_180_pose_art_pavilion.svg",
+   "type": "scene",
+   "theme": "golden_town_museum",
+   "word_en": "180th Pose Umi & Babi Art Pavilion",
+   "word_tr": "180. Poz Umi ve Babi Müze Köşkü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S41/scenes/scene_100th_room_century_celebration.svg",
+   "type": "scene",
+   "theme": "golden_town_museum",
+   "word_en": "100th Live Room Century Golden Celebration",
+   "word_tr": "100. Canlı Oda Yüzyıl Altın Kutlama Şöleni",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S41/characters/char_umi_museum_curator.svg",
+   "type": "character",
+   "theme": "memory_garden_100",
+   "word_en": "Museum Guide Umi",
+   "word_tr": "Müze Rehberi Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/characters/char_babi_memory_gardener.svg",
+   "type": "character",
+   "theme": "memory_garden_100",
+   "word_en": "Memory Gardener Babi",
+   "word_tr": "Anı Bahçecisi Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/characters/char_umi_90_golden_key_century.svg",
+   "type": "character",
+   "theme": "memory_garden_100",
+   "word_en": "90th Pose Golden Century Key Umi",
+   "word_tr": "90. Poz Altın Anahtarlı Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/characters/char_babi_180_century_room_star.svg",
+   "type": "character",
+   "theme": "memory_garden_100",
+   "word_en": "180th Pose 100th Room Star Babi",
+   "word_tr": "180. Poz 100. Oda Yıldızı Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/stickers/stk_mus_golden_key_owl.svg",
+   "type": "sticker",
+   "theme": "golden_town_museum",
+   "word_en": "Golden Key Owl",
+   "word_tr": "Altın Anahtarlı Baykuş",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/stickers/stk_mus_paintbrush_squirrel.svg",
+   "type": "sticker",
+   "theme": "golden_town_museum",
+   "word_en": "Paintbrush Squirrel",
+   "word_tr": "Fırçalı Sincap",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/stickers/stk_mus_memory_book_bunny.svg",
+   "type": "sticker",
+   "theme": "golden_town_museum",
+   "word_en": "Memory Book Bunny",
+   "word_tr": "Anı Defterli Tavşan",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/stickers/stk_mus_flower_crown_hedgehog.svg",
+   "type": "sticker",
+   "theme": "golden_town_museum",
+   "word_en": "Flower Crown Hedgehog",
+   "word_tr": "Çiçek Taçlı Kirpi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/stickers/stk_mus_star_chime_bird.svg",
+   "type": "sticker",
+   "theme": "golden_town_museum",
+   "word_en": "Star Chime Bird",
+   "word_tr": "Yıldız Çanlı Kuş",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/stickers/stk_mus_medallion_bear.svg",
+   "type": "sticker",
+   "theme": "golden_town_museum",
+   "word_en": "Century Medallion Bear",
+   "word_tr": "Madalyonlu Ayıcık",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/stickers/stk_mgr_100th_golden_arch.svg",
+   "type": "sticker",
+   "theme": "memory_garden_100",
+   "word_en": "100th Room Golden Arch",
+   "word_tr": "100. Oda Altın Kemeri",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/stickers/stk_mgr_memory_fountain.svg",
+   "type": "sticker",
+   "theme": "memory_garden_100",
+   "word_en": "Story Town Memory Fountain",
+   "word_tr": "Kasaba Anı Çeşmesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/stickers/stk_mgr_museum_showcase.svg",
+   "type": "sticker",
+   "theme": "memory_garden_100",
+   "word_en": "Tiny Museum Showcase",
+   "word_tr": "Minik Müze Vitrini",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/stickers/stk_mgr_blossom_arbor.svg",
+   "type": "sticker",
+   "theme": "memory_garden_100",
+   "word_en": "100-Blossom Garden Arbor",
+   "word_tr": "100 Çiçekli Bahçe Çardağı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/stickers/stk_mgr_golden_honor_bell.svg",
+   "type": "sticker",
+   "theme": "memory_garden_100",
+   "word_en": "Golden Honor Bell",
+   "word_tr": "Altın Şeref Zili",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/stickers/stk_mgr_time_capsule_chest.svg",
+   "type": "sticker",
+   "theme": "memory_garden_100",
+   "word_en": "Memory Time Capsule Chest",
+   "word_tr": "Anı Zaman Kapsülü Sandığı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/stickers/stk_badge_museum_explorer_star.svg",
+   "type": "sticker",
+   "theme": "memory_garden_100",
+   "word_en": "Museum Explorer Star Badge",
+   "word_tr": "Müze Kâşifi Yıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/stickers/stk_badge_memory_garden_medal.svg",
+   "type": "sticker",
+   "theme": "memory_garden_100",
+   "word_en": "Memory Garden Builder Medal",
+   "word_tr": "Anı Bahçesi Mimarı Madalyası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/stickers/stk_badge_180_pose_crown.svg",
+   "type": "sticker",
+   "theme": "memory_garden_100",
+   "word_en": "180th Pose Umi & Babi Crown",
+   "word_tr": "180. Poz Umi ve Babi Tacı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/stickers/stk_badge_100th_room_century_crest.svg",
+   "type": "sticker",
+   "theme": "memory_garden_100",
+   "word_en": "100th Live Room Century Crest",
+   "word_tr": "100. Canlı Oda Yüzyıl Nişanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/coloring/golden_town_museum/easy/golden_museum_key_easy.svg",
+   "type": "coloring",
+   "theme": "golden_town_museum",
+   "word_en": "Golden Museum Key (Easy)",
+   "word_tr": "Altın Müze Anahtarı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/coloring/golden_town_museum/medium/golden_museum_key_medium.svg",
+   "type": "coloring",
+   "theme": "golden_town_museum",
+   "word_en": "Golden Museum Key (Medium)",
+   "word_tr": "Altın Müze Anahtarı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/coloring/golden_town_museum/easy/museum_art_showcase_easy.svg",
+   "type": "coloring",
+   "theme": "golden_town_museum",
+   "word_en": "Museum Art Showcase (Easy)",
+   "word_tr": "Müze Sergi Vitrini (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/coloring/golden_town_museum/medium/museum_art_showcase_medium.svg",
+   "type": "coloring",
+   "theme": "golden_town_museum",
+   "word_en": "Museum Art Showcase (Medium)",
+   "word_tr": "Müze Sergi Vitrini (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/coloring/golden_town_museum/easy/golden_honor_bell_easy.svg",
+   "type": "coloring",
+   "theme": "golden_town_museum",
+   "word_en": "Golden Honor Bell (Easy)",
+   "word_tr": "Parlak Şeref Zili (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/coloring/golden_town_museum/medium/golden_honor_bell_medium.svg",
+   "type": "coloring",
+   "theme": "golden_town_museum",
+   "word_en": "Golden Honor Bell (Medium)",
+   "word_tr": "Parlak Şeref Zili (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/coloring/golden_town_museum/easy/memory_time_capsule_chest_easy.svg",
+   "type": "coloring",
+   "theme": "golden_town_museum",
+   "word_en": "Memory Time Capsule Chest (Easy)",
+   "word_tr": "Anı Zaman Sandığı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/coloring/golden_town_museum/medium/memory_time_capsule_chest_medium.svg",
+   "type": "coloring",
+   "theme": "golden_town_museum",
+   "word_en": "Memory Time Capsule Chest (Medium)",
+   "word_tr": "Anı Zaman Sandığı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/coloring/golden_town_museum/easy/milestone_100th_room_museum_dome_easy.svg",
+   "type": "coloring",
+   "theme": "golden_town_museum",
+   "word_en": "100th Room Golden Museum Dome (Easy)",
+   "word_tr": "100. Oda Altın Müze Kubbesi (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/coloring/golden_town_museum/medium/milestone_100th_room_museum_dome_medium.svg",
+   "type": "coloring",
+   "theme": "golden_town_museum",
+   "word_en": "100th Room Golden Museum Dome (Medium)",
+   "word_tr": "100. Oda Altın Müze Kubbesi (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/coloring/memory_garden_100/easy/blooming_memory_fountain_easy.svg",
+   "type": "coloring",
+   "theme": "memory_garden_100",
+   "word_en": "Blooming Memory Fountain (Easy)",
+   "word_tr": "Çiçekli Anı Çeşmesi (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/coloring/memory_garden_100/medium/blooming_memory_fountain_medium.svg",
+   "type": "coloring",
+   "theme": "memory_garden_100",
+   "word_en": "Blooming Memory Fountain (Medium)",
+   "word_tr": "Çiçekli Anı Çeşmesi (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/coloring/memory_garden_100/easy/flower_garden_arbor_easy.svg",
+   "type": "coloring",
+   "theme": "memory_garden_100",
+   "word_en": "Flower Garden Arbor (Easy)",
+   "word_tr": "Kelebekli Bahçe Çardağı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/coloring/memory_garden_100/medium/flower_garden_arbor_medium.svg",
+   "type": "coloring",
+   "theme": "memory_garden_100",
+   "word_en": "Flower Garden Arbor (Medium)",
+   "word_tr": "Kelebekli Bahçe Çardağı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/coloring/memory_garden_100/easy/storybook_memory_album_easy.svg",
+   "type": "coloring",
+   "theme": "memory_garden_100",
+   "word_en": "Storybook Memory Album (Easy)",
+   "word_tr": "Anı Defteri ve Çiçekler (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/coloring/memory_garden_100/medium/storybook_memory_album_medium.svg",
+   "type": "coloring",
+   "theme": "memory_garden_100",
+   "word_en": "Storybook Memory Album (Medium)",
+   "word_tr": "Anı Defteri ve Çiçekler (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/coloring/memory_garden_100/easy/starry_garden_lantern_easy.svg",
+   "type": "coloring",
+   "theme": "memory_garden_100",
+   "word_en": "Starry Garden Lantern (Easy)",
+   "word_tr": "Yıldızlı Bahçe Feneri (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/coloring/memory_garden_100/medium/starry_garden_lantern_medium.svg",
+   "type": "coloring",
+   "theme": "memory_garden_100",
+   "word_en": "Starry Garden Lantern (Medium)",
+   "word_tr": "Yıldızlı Bahçe Feneri (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/coloring/memory_garden_100/easy/milestone_180_pose_memory_tree_easy.svg",
+   "type": "coloring",
+   "theme": "memory_garden_100",
+   "word_en": "180th Pose & 100th Room Memory Tree (Easy)",
+   "word_tr": "180. Poz ve 100. Oda Anı Ağacı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/coloring/memory_garden_100/medium/milestone_180_pose_memory_tree_medium.svg",
+   "type": "coloring",
+   "theme": "memory_garden_100",
+   "word_en": "180th Pose & 100th Room Memory Tree (Medium)",
+   "word_tr": "180. Poz ve 100. Oda Anı Ağacı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S41/ui/icons/museum_golden_key_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Museum Golden Key Icon",
+   "word_tr": "Altın Müze Anahtarı İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S41/ui/icons/memory_garden_blossom_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Memory Garden Blossom Icon",
+   "word_tr": "Anı Bahçesi Çiçeği İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S41/ui/icons/pose_180_star_frame_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "180th Pose Star Frame Icon",
+   "word_tr": "180. Poz Yıldız Çerçevesi İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S41/ui/icons/milestone_100th_room_crown_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "100th Live Room Crown Icon",
+   "word_tr": "100. Canlı Oda Altın Tacı İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S41/brand/brand_67_golden_museum_memory_garden_crest.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "67th Crest — Golden Town Museum & Memory Garden",
+   "word_tr": "67. Arma — Altın Kasaba Müzesi ve Anı Bahçesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S41/brand/brand_68_100th_room_180_pose_century_seal.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "68th Century Golden Seal — 100th Live Room, 180th Pose & 2,050 Pure SVGs",
+   "word_tr": "68. Yüzyıl Altın Mührü — 100. Canlı Oda, 180. Poz ve 2.050 Saf SVG",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

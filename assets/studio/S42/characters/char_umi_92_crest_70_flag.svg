@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="520" r="420" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 235.0 201.0 L 246.8 228.8 L 276.8 231.4 L 254.0 251.2 L 260.9 280.6 L 235.0 265.0 L 209.1 280.6 L 216.0 251.2 L 193.2 231.4 L 223.2 228.8 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 789.0 201.0 L 800.8 228.8 L 830.8 231.4 L 808.0 251.2 L 814.9 280.6 L 789.0 265.0 L 763.1 280.6 L 770.0 251.2 L 747.2 231.4 L 777.2 228.8 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <ellipse cx="378" cy="264" rx="64" ry="114" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="378" cy="276" rx="32" ry="66" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="646" cy="264" rx="64" ry="114" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="646" cy="276" rx="32" ry="66" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="245" rx="126" ry="44" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Umi Face -->
+        <circle cx="512" cy="452" r="168" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="490" rx="110" ry="80" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="448" cy="430" r="18" fill="#2B2A4C"/>
+        <circle cx="443" cy="424" r="6" fill="#FFFFFF"/>
+        <circle cx="576" cy="430" r="18" fill="#2B2A4C"/>
+        <circle cx="571" cy="424" r="6" fill="#FFFFFF"/>
+        <circle cx="404" cy="476" r="20" fill="#F48FB1"/>
+        <circle cx="620" cy="476" r="20" fill="#F48FB1"/>
+        <ellipse cx="512" cy="468" rx="18" ry="12" fill="#2B2A4C"/>
+        <path d="M 476 506 Q 512 540 548 506" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Celebration Outfit & Wind Vane Flag -->
+        <rect x="372" y="610" width="280" height="256" rx="100" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 670.0 L 530.8 716.1 L 580.5 719.8 L 542.4 751.9 L 554.3 800.2 L 512.0 774.0 L 469.7 800.2 L 481.6 751.9 L 443.5 719.8 L 493.2 716.1 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(755,645) scale(0.96)">
+    <rect x="-10" y="-96" width="20" height="206" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="10,-86 116,-56 10,-26" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="10,-70 76,-56 10,-42" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-98" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -111.0 L 3.5 -102.9 L 12.4 -102.0 L 5.7 -96.1 L 7.6 -87.5 L 0.0 -92.0 L -7.6 -87.5 L -5.7 -96.1 L -12.4 -102.0 L -3.5 -102.9 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-46" y="96" width="92" height="24" rx="10" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

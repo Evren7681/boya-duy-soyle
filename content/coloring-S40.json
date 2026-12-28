@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "755a16db-BDS_assets_S40.zip",
+ "sprint": "S40",
+ "pages": [
+  {
+   "id": "golden_jubilee_trophy_easy",
+   "path": "assets/studio/S40/coloring/jubilee_2000_plaza/easy/golden_jubilee_trophy_easy.svg",
+   "theme": "jubilee_2000_plaza",
+   "difficulty": "easy",
+   "word_en": "Golden Jubilee Trophy (Easy)",
+   "word_tr": "Altın Jübile Kupası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "golden_jubilee_trophy_medium",
+   "path": "assets/studio/S40/coloring/jubilee_2000_plaza/medium/golden_jubilee_trophy_medium.svg",
+   "theme": "jubilee_2000_plaza",
+   "difficulty": "medium",
+   "word_en": "Golden Jubilee Trophy (Medium)",
+   "word_tr": "Altın Jübile Kupası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "grand_jubilee_cake_easy",
+   "path": "assets/studio/S40/coloring/jubilee_2000_plaza/easy/grand_jubilee_cake_easy.svg",
+   "theme": "jubilee_2000_plaza",
+   "difficulty": "easy",
+   "word_en": "Grand Jubilee Celebration Cake (Easy)",
+   "word_tr": "Büyük Jübile Pastası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "grand_jubilee_cake_medium",
+   "path": "assets/studio/S40/coloring/jubilee_2000_plaza/medium/grand_jubilee_cake_medium.svg",
+   "theme": "jubilee_2000_plaza",
+   "difficulty": "medium",
+   "word_en": "Grand Jubilee Celebration Cake (Medium)",
+   "word_tr": "Büyük Jübile Pastası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "star_confetti_fountain_easy",
+   "path": "assets/studio/S40/coloring/jubilee_2000_plaza/easy/star_confetti_fountain_easy.svg",
+   "theme": "jubilee_2000_plaza",
+   "difficulty": "easy",
+   "word_en": "Star Confetti Fountain (Easy)",
+   "word_tr": "Yıldızlı Konfeti Çeşmesi (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "star_confetti_fountain_medium",
+   "path": "assets/studio/S40/coloring/jubilee_2000_plaza/medium/star_confetti_fountain_medium.svg",
+   "theme": "jubilee_2000_plaza",
+   "difficulty": "medium",
+   "word_en": "Star Confetti Fountain (Medium)",
+   "word_tr": "Yıldızlı Konfeti Çeşmesi (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "jubilee_balloon_bunch_easy",
+   "path": "assets/studio/S40/coloring/jubilee_2000_plaza/easy/jubilee_balloon_bunch_easy.svg",
+   "theme": "jubilee_2000_plaza",
+   "difficulty": "easy",
+   "word_en": "Jubilee Balloon Bunch (Easy)",
+   "word_tr": "Jübile Balon Demeti (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "jubilee_balloon_bunch_medium",
+   "path": "assets/studio/S40/coloring/jubilee_2000_plaza/medium/jubilee_balloon_bunch_medium.svg",
+   "theme": "jubilee_2000_plaza",
+   "difficulty": "medium",
+   "word_en": "Jubilee Balloon Bunch (Medium)",
+   "word_tr": "Jübile Balon Demeti (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_800_coloring_2000_jubilee_easy",
+   "path": "assets/studio/S40/coloring/jubilee_2000_plaza/easy/milestone_800_coloring_2000_jubilee_easy.svg",
+   "theme": "jubilee_2000_plaza",
+   "difficulty": "easy",
+   "word_en": "800 Coloring & 2,000 Jubilee Crown (Easy)",
+   "word_tr": "800 Boyama ve 2.000 SVG Jübile Tacı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_800_coloring_2000_jubilee_medium",
+   "path": "assets/studio/S40/coloring/jubilee_2000_plaza/medium/milestone_800_coloring_2000_jubilee_medium.svg",
+   "theme": "jubilee_2000_plaza",
+   "difficulty": "medium",
+   "word_en": "800 Coloring & 2,000 Jubilee Crown (Medium)",
+   "word_tr": "800 Boyama ve 2.000 SVG Jübile Tacı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "rainbow_plaza_arch_easy",
+   "path": "assets/studio/S40/coloring/rainbow_square/easy/rainbow_plaza_arch_easy.svg",
+   "theme": "rainbow_square",
+   "difficulty": "easy",
+   "word_en": "Rainbow Plaza Arch (Easy)",
+   "word_tr": "Gökkuşağı Meydan Takı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "rainbow_plaza_arch_medium",
+   "path": "assets/studio/S40/coloring/rainbow_square/medium/rainbow_plaza_arch_medium.svg",
+   "theme": "rainbow_square",
+   "difficulty": "medium",
+   "word_en": "Rainbow Plaza Arch (Medium)",
+   "word_tr": "Gökkuşağı Meydan Takı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "art_gallery_easel_easy",
+   "path": "assets/studio/S40/coloring/rainbow_square/easy/art_gallery_easel_easy.svg",
+   "theme": "rainbow_square",
+   "difficulty": "easy",
+   "word_en": "800 Coloring Gallery Easel (Easy)",
+   "word_tr": "Boyama Sergi Şövalesi (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "art_gallery_easel_medium",
+   "path": "assets/studio/S40/coloring/rainbow_square/medium/art_gallery_easel_medium.svg",
+   "theme": "rainbow_square",
+   "difficulty": "medium",
+   "word_en": "800 Coloring Gallery Easel (Medium)",
+   "word_tr": "Boyama Sergi Şövalesi (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "cheerful_bandstand_drum_easy",
+   "path": "assets/studio/S40/coloring/rainbow_square/easy/cheerful_bandstand_drum_easy.svg",
+   "theme": "rainbow_square",
+   "difficulty": "easy",
+   "word_en": "Cheerful Bandstand Drum (Easy)",
+   "word_tr": "Neşeli Bando Davulu (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "cheerful_bandstand_drum_medium",
+   "path": "assets/studio/S40/coloring/rainbow_square/medium/cheerful_bandstand_drum_medium.svg",
+   "theme": "rainbow_square",
+   "difficulty": "medium",
+   "word_en": "Cheerful Bandstand Drum (Medium)",
+   "word_tr": "Neşeli Bando Davulu (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "ribbon_parade_bird_easy",
+   "path": "assets/studio/S40/coloring/rainbow_square/easy/ribbon_parade_bird_easy.svg",
+   "theme": "rainbow_square",
+   "difficulty": "easy",
+   "word_en": "Ribbon Parade Songbird (Easy)",
+   "word_tr": "Kurdeleli Şenlik Kuşu (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "ribbon_parade_bird_medium",
+   "path": "assets/studio/S40/coloring/rainbow_square/medium/ribbon_parade_bird_medium.svg",
+   "theme": "rainbow_square",
+   "difficulty": "medium",
+   "word_en": "Ribbon Parade Songbird (Medium)",
+   "word_tr": "Kurdeleli Şenlik Kuşu (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_2000_svg_rainbow_castle_easy",
+   "path": "assets/studio/S40/coloring/rainbow_square/easy/milestone_2000_svg_rainbow_castle_easy.svg",
+   "theme": "rainbow_square",
+   "difficulty": "easy",
+   "word_en": "2,000 Pure SVG Rainbow Pavilion (Easy)",
+   "word_tr": "2.000 Saf SVG Gökkuşağı Köşkü (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_2000_svg_rainbow_castle_medium",
+   "path": "assets/studio/S40/coloring/rainbow_square/medium/milestone_2000_svg_rainbow_castle_medium.svg",
+   "theme": "rainbow_square",
+   "difficulty": "medium",
+   "word_en": "2,000 Pure SVG Rainbow Pavilion (Medium)",
+   "word_tr": "2.000 Saf SVG Gökkuşağı Köşkü (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  }
+ ]
+}

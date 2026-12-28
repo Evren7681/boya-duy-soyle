@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "2b6a6b41-BDS_assets_S42.zip",
+ "sprint": "S42",
+ "pages": [
+  {
+   "id": "rainbow_hot_air_balloon_easy",
+   "path": "assets/studio/S42/coloring/balloon_harbor/easy/rainbow_hot_air_balloon_easy.svg",
+   "theme": "balloon_harbor",
+   "difficulty": "easy",
+   "word_en": "Rainbow Hot Air Balloon (Easy)",
+   "word_tr": "Gökkuşağı Sıcak Hava Balonu (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "rainbow_hot_air_balloon_medium",
+   "path": "assets/studio/S42/coloring/balloon_harbor/medium/rainbow_hot_air_balloon_medium.svg",
+   "theme": "balloon_harbor",
+   "difficulty": "medium",
+   "word_en": "Rainbow Hot Air Balloon (Medium)",
+   "word_tr": "Gökkuşağı Sıcak Hava Balonu (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "wicker_balloon_basket_easy",
+   "path": "assets/studio/S42/coloring/balloon_harbor/easy/wicker_balloon_basket_easy.svg",
+   "theme": "balloon_harbor",
+   "difficulty": "easy",
+   "word_en": "Wicker Balloon Basket (Easy)",
+   "word_tr": "Hasır Balon Sepeti (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "wicker_balloon_basket_medium",
+   "path": "assets/studio/S42/coloring/balloon_harbor/medium/wicker_balloon_basket_medium.svg",
+   "theme": "balloon_harbor",
+   "difficulty": "medium",
+   "word_en": "Wicker Balloon Basket (Medium)",
+   "word_tr": "Hasır Balon Sepeti (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "captain_pilot_goggles_easy",
+   "path": "assets/studio/S42/coloring/balloon_harbor/easy/captain_pilot_goggles_easy.svg",
+   "theme": "balloon_harbor",
+   "difficulty": "easy",
+   "word_en": "Balloon Captain Pilot Goggles (Easy)",
+   "word_tr": "Balon Kaptanı Gözlüğü (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "captain_pilot_goggles_medium",
+   "path": "assets/studio/S42/coloring/balloon_harbor/medium/captain_pilot_goggles_medium.svg",
+   "theme": "balloon_harbor",
+   "difficulty": "medium",
+   "word_en": "Balloon Captain Pilot Goggles (Medium)",
+   "word_tr": "Balon Kaptanı Gözlüğü (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "balloon_harbor_dock_easy",
+   "path": "assets/studio/S42/coloring/balloon_harbor/easy/balloon_harbor_dock_easy.svg",
+   "theme": "balloon_harbor",
+   "difficulty": "easy",
+   "word_en": "Balloon Harbor Wooden Dock (Easy)",
+   "word_tr": "Balon Limanı Ahşap İskelesi (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "balloon_harbor_dock_medium",
+   "path": "assets/studio/S42/coloring/balloon_harbor/medium/balloon_harbor_dock_medium.svg",
+   "theme": "balloon_harbor",
+   "difficulty": "medium",
+   "word_en": "Balloon Harbor Wooden Dock (Medium)",
+   "word_tr": "Balon Limanı Ahşap İskelesi (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_2100_svg_balloon_fleet_easy",
+   "path": "assets/studio/S42/coloring/balloon_harbor/easy/milestone_2100_svg_balloon_fleet_easy.svg",
+   "theme": "balloon_harbor",
+   "difficulty": "easy",
+   "word_en": "2,100 Pure SVGs Celebration Balloon Fleet (Easy)",
+   "word_tr": "2.100 Saf SVG Balon Filosu (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_2100_svg_balloon_fleet_medium",
+   "path": "assets/studio/S42/coloring/balloon_harbor/medium/milestone_2100_svg_balloon_fleet_medium.svg",
+   "theme": "balloon_harbor",
+   "difficulty": "medium",
+   "word_en": "2,100 Pure SVGs Celebration Balloon Fleet (Medium)",
+   "word_tr": "2.100 Saf SVG Balon Filosu (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "cloud_pier_lantern_easy",
+   "path": "assets/studio/S42/coloring/sky_pier/easy/cloud_pier_lantern_easy.svg",
+   "theme": "sky_pier",
+   "difficulty": "easy",
+   "word_en": "Cloud Pier Star Lantern (Easy)",
+   "word_tr": "Bulut İskelesi Yıldız Feneri (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "cloud_pier_lantern_medium",
+   "path": "assets/studio/S42/coloring/sky_pier/medium/cloud_pier_lantern_medium.svg",
+   "theme": "sky_pier",
+   "difficulty": "medium",
+   "word_en": "Cloud Pier Star Lantern (Medium)",
+   "word_tr": "Bulut İskelesi Yıldız Feneri (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "sky_wind_vane_flag_easy",
+   "path": "assets/studio/S42/coloring/sky_pier/easy/sky_wind_vane_flag_easy.svg",
+   "theme": "sky_pier",
+   "difficulty": "easy",
+   "word_en": "Sky Pier Wind Vane Flag (Easy)",
+   "word_tr": "Gökyüzü Rüzgâr Bayrağı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "sky_wind_vane_flag_medium",
+   "path": "assets/studio/S42/coloring/sky_pier/medium/sky_wind_vane_flag_medium.svg",
+   "theme": "sky_pier",
+   "difficulty": "medium",
+   "word_en": "Sky Pier Wind Vane Flag (Medium)",
+   "word_tr": "Gökyüzü Rüzgâr Bayrağı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "golden_sky_compass_easy",
+   "path": "assets/studio/S42/coloring/sky_pier/easy/golden_sky_compass_easy.svg",
+   "theme": "sky_pier",
+   "difficulty": "easy",
+   "word_en": "Golden Sky Compass (Easy)",
+   "word_tr": "Altın Gökyüzü Pusulası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "golden_sky_compass_medium",
+   "path": "assets/studio/S42/coloring/sky_pier/medium/golden_sky_compass_medium.svg",
+   "theme": "sky_pier",
+   "difficulty": "medium",
+   "word_en": "Golden Sky Compass (Medium)",
+   "word_tr": "Altın Gökyüzü Pusulası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "cloud_picnic_hamper_easy",
+   "path": "assets/studio/S42/coloring/sky_pier/easy/cloud_picnic_hamper_easy.svg",
+   "theme": "sky_pier",
+   "difficulty": "easy",
+   "word_en": "Sky Cloud Picnic Hamper (Easy)",
+   "word_tr": "Bulut Piknik Sepeti (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "cloud_picnic_hamper_medium",
+   "path": "assets/studio/S42/coloring/sky_pier/medium/cloud_picnic_hamper_medium.svg",
+   "theme": "sky_pier",
+   "difficulty": "medium",
+   "word_en": "Sky Cloud Picnic Hamper (Medium)",
+   "word_tr": "Bulut Piknik Sepeti (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_70th_crest_sky_arch_easy",
+   "path": "assets/studio/S42/coloring/sky_pier/easy/milestone_70th_crest_sky_arch_easy.svg",
+   "theme": "sky_pier",
+   "difficulty": "easy",
+   "word_en": "70th Crest & 101st Room Rainbow Sky Arch (Easy)",
+   "word_tr": "70. Arma ve 101. Oda Gökyüzü Kemeri (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "milestone_70th_crest_sky_arch_medium",
+   "path": "assets/studio/S42/coloring/sky_pier/medium/milestone_70th_crest_sky_arch_medium.svg",
+   "theme": "sky_pier",
+   "difficulty": "medium",
+   "word_en": "70th Crest & 101st Room Rainbow Sky Arch (Medium)",
+   "word_tr": "70. Arma ve 101. Oda Gökyüzü Kemeri (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  }
+ ]
+}

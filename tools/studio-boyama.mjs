@@ -26,14 +26,15 @@ const TEMA={space:'sky',eco_recycling:'plants',traffic_vehicles:'land',healthy_b
   mini_aquarium:'sea',yellow_submarine:'sea',train_station:'land',cloud_express:'air',treehouse_workshop:'makers',starlight_festival_1500:'party',balloon_festival:'air',cloud_island:'air',
   mini_observatory:'sky',starry_camp_hill:'sky',pottery_studio:'makers',mosaic_garden:'makers',
   /* S34–S39 */windmill_hill:'weather',kite_meadow:'air',apple_orchard:'fruits',jam_kitchen:'kitchen',paper_boat_stream:'water',bridge_workshop:'makers',
-  butterfly_conservatory:'bugs',dewdrop_garden:'plants',lantern_workshop:'makers',firefly_trail:'bugs',daisy_tea_house:'kitchen',picnic_meadow:'meals'};const SIRA=['easy','medium','hard'];
+  butterfly_conservatory:'bugs',dewdrop_garden:'plants',lantern_workshop:'makers',firefly_trail:'bugs',daisy_tea_house:'kitchen',picnic_meadow:'meals',
+  /* S40–S43 */jubilee_2000_plaza:'party',rainbow_square:'weather',golden_town_museum:'explorers',memory_garden_100:'plants',balloon_harbor:'air',sky_pier:'air',mapmaker_studio:'explorers',treasure_island:'beach'};const SIRA=['easy','medium','hard'];
 /* Sprint 37: Studio adlarındaki zorluk etiketi ("(medium)", "detailed", "(orta)", "detaylı") ve üretim kilometre taşı numaraları
    ("1,400 …", "30th sprint …", "pure svg", "90. oda") çocuğa görünmesin. Kimlik dosya adından gelir, değişmez (çocuğun boyaması korunur);
    aynı sayfanın kolay/orta hâli böylece tek ad altında toplanır (difs). */
 const adTemiz=(s,dil)=>{let t=' '+s+' ';
   t=t.replace(/\s\((easy|medium|hard|kolay|orta|zor)\)/gi,' ').replace(/\s(detailed|simple|detaylı|basit)\s/gi,' ');
-  if(/\d/.test(s))/* yalnız numaralı kilometre taşı adlarında */t=t.replace(/\s\d[\d.,]*(th|st|nd|rd)?\.?\s/gi,' ').replace(/\s(pure svg|saf svg|sprint|coloring|boyama|room|oda|emblem|marka arması|arma|milestone|icon|ikon|pose|poz|jubilee|jübile|jübilesi)\s/gi,' ').replace(/^\s*(&|ve|and)\s+/i,' ').replace(/\s+(&|ve|and)\s*$/i,' ');
-  t=t.replace(/\s+/g,' ').trim();return t||s};
+  if(/\d/.test(s))/* yalnız numaralı kilometre taşı adlarında */t=t.replace(/\s\d[\d.,]*(th|st|nd|rd)?\.?\s/gi,' ').replace(/\s(pure svgs|pure svg|saf svg|svgs|svg|crest|sprint|coloring|boyama|room|oda|emblem|marka arması|arma|milestone|icon|ikon|pose|poz|jubilee|jübile|jübilesi)\s/gi,' ').replace(/^\s*(&|ve|and)\s+/i,' ').replace(/\s+(&|ve|and)\s*$/i,' ');
+  t=t.replace(/\s+/g,' ').trim();/* ad tek iyelikli sözcük kaldıysa yalın hâli (S40: "1.600 SVG tacı" → taç) */t=({'tacı':'taç'})[t]||t;return t||s};
 const kat=fs.readdirSync(path.join(ROOT,'content')).filter(f=>/^coloring-S\d+\.json$/.test(f)).sort((a,b)=>parseInt(a.slice(10))-parseInt(b.slice(10)));
 const L=[],SVG={},sorun=[];
 for(const f of kat){const K=JSON.parse(fs.readFileSync(path.join(ROOT,'content',f),'utf8'));for(const p of K.pages||[]){const file=path.join(ROOT,p.path);if(!fs.existsSync(file)){sorun.push('dosya yok: '+p.path);continue}

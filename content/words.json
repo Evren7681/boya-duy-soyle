@@ -1891,6 +1891,19 @@
    ]
   },
   {
+   "en": "crown",
+   "tr": "taç",
+   "band": "5",
+   "freq": 5,
+   "activities": [
+    "spic_st10_fairy_crown_easy",
+    "spic_st10_fairy_crown_medium",
+    "spic_st40_milestone_800_coloring_2000_jubilee_easy",
+    "spic_st40_milestone_800_coloring_2000_jubilee_medium",
+    "game_toyshop"
+   ]
+  },
+  {
    "en": "water",
    "tr": "su",
    "band": "5",
@@ -2118,17 +2131,6 @@
     "pic_ship",
     "room_111",
     "mini_111"
-   ]
-  },
-  {
-   "en": "crown",
-   "tr": "taç",
-   "band": "5",
-   "freq": 3,
-   "activities": [
-    "spic_st10_fairy_crown_easy",
-    "spic_st10_fairy_crown_medium",
-    "game_toyshop"
    ]
   },
   {
@@ -2613,6 +2615,16 @@
    ]
   },
   {
+   "en": "island arch",
+   "tr": "hazine kemeri",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st43_milestone_2150_svg_island_arch_easy",
+    "spic_st43_milestone_2150_svg_island_arch_medium"
+   ]
+  },
+  {
    "en": "kitten care",
    "tr": "yavru kedi bakımı",
    "band": "6-7",
@@ -2640,6 +2652,16 @@
    "activities": [
     "spic_st12_rainbow_lab_magic_easel_easy",
     "spic_st12_rainbow_lab_magic_easel_medium"
+   ]
+  },
+  {
+   "en": "memory tree",
+   "tr": "anı ağacı",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st41_milestone_180_pose_memory_tree_easy",
+    "spic_st41_milestone_180_pose_memory_tree_medium"
    ]
   },
   {
@@ -2870,6 +2892,16 @@
    "activities": [
     "spic_st30_starlight_festival_1500_festival_bunting_cake_easy",
     "spic_st30_starlight_festival_1500_festival_bunting_cake_medium"
+   ]
+  },
+  {
+   "en": "gallery easel",
+   "tr": "boyama sergi şövalesi",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st40_art_gallery_easel_easy",
+    "spic_st40_art_gallery_easel_medium"
    ]
   },
   {
@@ -3250,36 +3282,6 @@
    "activities": [
     "spic_st30_treehouse_workshop_cozy_treehouse_easy",
     "spic_st30_treehouse_workshop_cozy_treehouse_medium"
-   ]
-  },
-  {
-   "en": "croissant basket",
-   "tr": "kruvasan sepeti",
-   "band": "6-7",
-   "freq": 2,
-   "activities": [
-    "spic_st14_bakery_world_croissant_basket_easy",
-    "spic_st14_bakery_world_croissant_basket_medium"
-   ]
-  },
-  {
-   "en": "friendly dolphin",
-   "tr": "neşeli yunus",
-   "band": "6-7",
-   "freq": 2,
-   "activities": [
-    "spic_st24_friendly_dolphin_easy",
-    "spic_st24_friendly_dolphin_medium"
-   ]
-  },
-  {
-   "en": "golden butterfly",
-   "tr": "altın kelebek",
-   "band": "6-7",
-   "freq": 2,
-   "activities": [
-    "spic_st37_milestone_60_golden_butterfly_easy",
-    "spic_st37_milestone_60_golden_butterfly_medium"
    ]
   }
  ],

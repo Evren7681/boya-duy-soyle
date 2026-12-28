@@ -1,0 +1,103 @@
+// flow3d.js · 3D görsel paketi (Google Flow, src/assets-pack/flow-3d-v1/): kasaba haritası, oda sahneleri, canlı karakter kartları, olay hareketleri.
+//  · Kasaba: Harita (journey) ekranında, mevcut serüven haritasının ALTINDA "Masal Kasabası" (#k3d). Dokunma alanları manifest'teki yüzdelerle
+//    yerleşir (resmin en-boy oranı korunduğu için her boyda binalarla hizalı); alan 56 px'ten küçükse aynı merkezde 56 px'e büyür.
+//    Bina → kendi odası: fırın (atölye firin), terzi (#tailor), garaj (#garage), kütüphane (atölye kitap), ağaç ev (Keşif agacev), tiyatro (Kukla Tiyatrosu).
+//  · Mekânlar: fırın, terzi, garaj, kütüphane ve tiyatro açılınca üstte sahne bandı (.s3d) + o mekânın canlı karakteri; sayfa zemini de sahne (soluk).
+//    Mevcut oyunlar ve düğmeler aynı yerde kalır (bant ekranın başına eklenir, hiçbir şeyi kaplamaz).
+//  · Masallar / odalar / uyku: konusu uyan masalın sahne arka planı, Keşif odası penceresi, uyku ritüelinin zemini (SAHNE_HEDEF tablosu).
+//  · Canlı karakter: kapak resmi görünür; dokununca video (sessiz) bu kartın içinde oynar. Aynı anda tek video. "Hareketi azalt" (uygulama ayarı ya da
+//    cihaz) açıksa video yok, kapak hafifçe zıplamaz da. Ses uygulamanın kendi seslendirmesi (guide).
+//  · Olaylar: doğru cevap → aferin, yanlış → tekrar-dene (videosu gelene kadar SAKİN DURAN resim, merhaba değil), dinleme → dinle, uyku → uyku,
+//    çıkış → gule-gule. Hareket dosyası yoksa merhaba oynar. Köşe kartı (#u3d) dokunulmaz (pointer-events yok), 3 sn sonra kaybolur.
+//  · Dosyalar açılışta inmez: manifest ve kapaklar ekran açılınca, video dokununca. Çevrimdışı: sw.js küçükleri kurulumda, gerisini görüldükçe önbelleğe alır.
+// Kod paketteki canli-karakter.js'i ÇALIŞTIRMAZ (dış paket kodu); aynı davranış burada yeniden yazıldı. Ağ: yalnız kendi sitemizdeki dosyalar.
+(function(){'use strict';
+  if(typeof P==='undefined'||typeof SHOW_HOOKS==='undefined')return;
+  const KOK='src/assets-pack/flow-3d-v1/';const $a=id=>document.getElementById(id);
+  const esc_=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let M=null,mP=null;const yukle=()=>M?Promise.resolve(M):(mP=mP||fetch(KOK+'manifest.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>(M=j)).catch(e=>{mP=null;throw e}));
+  const sade=()=>{try{return typeof reducedMotion==='function'?reducedMotion():matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+  const kar=id=>M&&M.karakterler.find(k=>k.id===id);const sahne=id=>M&&M.sahneler.find(s=>s.id===id&&!(M.bekleyenSahneler||[]).includes(id));
+  // ---------- canlı karakter ----------
+  let calan=null;/* {dur, el} : aynı anda tek video */
+  function kartHtml(id,cls){const c=kar(id);if(!c)return '';const a=c.animasyonlar.merhaba;
+    return `<button type="button" class="c3d${cls?' '+cls:''}" data-c3d="${esc_(id)}" aria-label="${esc_(c.tr)}: dokun, canlansın"><img src="${KOK+a.kapak}" alt="" loading="lazy" decoding="async"><span class="c3d-ad">${esc_(c.tr)}</span></button>`}
+  function dur(){if(!calan)return;const {v,el}=calan;calan=null;try{v.pause();v.removeAttribute('src');v.load()}catch(e){}v.remove();if(el)el.classList.remove('oynuyor')}
+  function oynat(el,hareket){const c=kar(el.dataset.c3d);if(!c)return;const a=c.animasyonlar[hareket]||c.animasyonlar.merhaba;
+    if(calan&&calan.el===el&&calan.h===(c.animasyonlar[hareket]?hareket:'merhaba'))return;/* aynı kart aynı hareketi oynarken tekrar dokunuş: baştan başlatma, takılma olmasın */
+    dur();if(sade())return;
+    const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster=KOK+a.kapak;v.setAttribute('aria-hidden','true');v.disablePictureInPicture=true;
+    v.src=KOK+a.video;const me={v,el,h:c.animasyonlar[hareket]?hareket:'merhaba'};calan=me;el.classList.add('oynuyor');el.append(v);
+    const bit=()=>{if(calan===me)dur()};v.onended=bit;v.onerror=bit;const p=v.play();if(p&&p.catch)p.catch(bit)}
+  document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-c3d]');if(!el)return;try{SFX.tap()}catch(q){}
+    oynat(el,'merhaba');const c=kar(el.dataset.c3d);if(c)try{guide(`Hello! I am ${c.en}.`,`Merhaba! Ben ${c.tr}.`)}catch(q){}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)dur()});
+  // ---------- olaylar (köşe kartı) ----------
+  const OLAY={dogru:'aferin',yanlis:'tekrar-dene',dinle:'dinle',uyku:'uyku',cikis:'gule-gule'};let kT=0,sonO=0;
+  function olay(ad,kim){const h=OLAY[ad];if(!h)return;const now=Date.now();if(now-sonO<1200&&ad!=='yanlis')return;sonO=now;
+    yukle().then(()=>{const id=kim||((typeof guideId==='function'&&guideId()==='babi')?'babi':'umi'),c=kar(id);if(!c)return;let k=$a('u3d');
+      if(!k){document.body.insertAdjacentHTML('beforeend','<div class="u3d" id="u3d" aria-hidden="true"></div>');k=$a('u3d')}clearTimeout(kT);
+      const var_=!!c.animasyonlar[h];
+      if(ad==='yanlis'&&!var_){/* tekrar-dene videosu yok: merhaba değil, sakin duran tam boy resim */dur();k.className='u3d on sakin';k.innerHTML=c.tamBoy?`<img src="${KOK+c.tamBoy}" alt="">`:'';}
+      else{k.className='u3d on';k.innerHTML=kartHtml(id,'c3d-kose');const el=k.querySelector('[data-c3d]');if(el){el.tabIndex=-1;oynat(el,h)}}
+      kT=setTimeout(()=>{const x=$a("u3d");if(x){if(calan&&x.contains(calan.el))dur();x.className='u3d'}},3200)}).catch(()=>{})}
+  function sar(ad,fn){try{const o=window[ad];if(typeof o!=='function'||o.__f3d)return;const y=function(){const r=o.apply(this,arguments);try{fn.apply(this,arguments)}catch(e){}return r};y.__f3d=1;/* üst düzey function bildirimleri window'da: global ad üzerinden çağrılar sarılı hâli kullanır */window[ad]=y}catch(e){}}
+  sar('roundWin',()=>olay('dogru'));
+  /* yanlış dokunuş: oyunlar SFX.no çalar (nope const olduğu için sarılamaz) */if(typeof SFX!=='undefined'&&typeof SFX.no==='function'&&!SFX.no.__f3d){const o=SFX.no;SFX.no=function(){const r=o.apply(this,arguments);try{olay('yanlis')}catch(e){}return r};SFX.no.__f3d=1}
+  sar('openTale',(id,mode)=>{if(mode==='listen')olay('dinle')});
+  SHOW_HOOKS.push(id=>{if(id==='stop')setTimeout(()=>olay('uyku'),600);if(id==='who')olay('cikis');if(id!=='journey'){/* ekran değişince oynayan video durur */if(calan&&!($a('u3d')&&$a('u3d').contains(calan.el)))dur()}});
+  // ---------- kasaba haritası ----------
+  const HEDEF={'firin-ayi':()=>at7('firin'),'terzi-tavsan':()=>gitF('openTailor','tailor'),'garaj-tilki':()=>gitF('openGarage','garage'),'kutuphane-baykus':()=>at7('kitap'),
+    'agac-ev':()=>{show('kesif');setTimeout(()=>{try{BDS_KESIF_API.open('agacev')}catch(e){}},60)},'tiyatro':()=>show('kukla')};
+  function at7(k){/* kasaba-raf.js ile aynı yol: önce ekran, menü çizildikten sonra oda */try{show('at7')}catch(e){return}const go=()=>{try{if(window.BDS_AT7&&scr==='at7')BDS_AT7.open(k)}catch(e){}};setTimeout(()=>{(window.BDS_AT8?BDS_AT8.load():Promise.resolve()).then(()=>setTimeout(go,60)).catch(go)},250)}
+  function gitF(fn,scr){try{if(typeof window[fn]==='function')return window[fn]()}catch(e){}show(scr)}
+  const hedefVar=id=>{if(id==='tiyatro')return !!$a('kukla');if(id==='agac-ev')return typeof KESIF!=='undefined'&&KESIF.some(c=>c.id==='agacev');return true};
+  function kasaba(){const j=$a('journey');if(!j||!M)return;let c=$a('k3d');const s=sahne('masal-kasabasi');if(!s){if(c)c.remove();return}
+    if(!c){const at=$a('wMap');(at||j.lastElementChild).insertAdjacentHTML('afterend','<section class="k3d-w" id="k3d" aria-label="Masal Kasabası"></section>');c=$a('k3d')}
+    if(c.dataset.ok)return;c.dataset.ok=1;
+    const alan=M.kasabaDokunmaAlanlari.filter(a=>sahne(a.sahne)&&HEDEF[a.sahne]&&hedefVar(a.sahne));
+    c.innerHTML=`<h3 class="k3d-h"><span aria-hidden="true">🏡</span> Masal Kasabası <small lang="en">Story Town</small></h3>
+      <div class="k3d"><img src="${KOK+s.resim}" alt="Masal Kasabası" decoding="async">${alan.map(a=>{const z=sahne(a.sahne);
+        return `<button type="button" class="k3d-b" data-k3d="${esc_(a.sahne)}" style="left:${a.x+a.w/2}%;top:${a.y+a.h/2}%;width:max(56px,${a.w}%);height:max(56px,${a.h}%)" aria-label="${esc_(z.tr)}"><span class="k3d-l">${esc_(z.tr)}</span></button>`}).join('')}</div>
+      <h3 class="k3d-h"><span aria-hidden="true">✨</span> Kasaba dostları <small>Dokun, canlansın</small></h3>
+      <div class="c3d-l">${M.karakterler.map(k=>kartHtml(k.id)).join('')}</div>`}
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-k3d]');if(!b)return;const z=sahne(b.dataset.k3d);try{SFX.tap();if(z)guide(z.en,z.tr)}catch(q){}
+    dur();const f=HEDEF[b.dataset.k3d];if(f)setTimeout(f,200)});
+  // ---------- mekân sahneleri ----------
+  const MEKAN={tailor:['terzi-tavsan','terzi-tavsan'],garage:['garaj-tilki','garajci-tilki'],kukla:['tiyatro',null],'at7:firin':['firin-ayi','firinci-ayi'],'at7:kitap':['kutuphane-baykus','kutuphaneci-baykus']};
+  function bant(scr,key){const r=$a(scr);if(!r||!M)return;const m=MEKAN[key];let b=r.querySelector(':scope > .s3d');
+    if(!m){if(b)b.remove();r.classList.remove('bg3d');r.style.removeProperty('--bg3d');return}const s=sahne(m[0]);if(!s)return;
+    if(b&&b.dataset.k===key)return;if(b)b.remove();const h=r.querySelector(':scope > .hdr');
+    const html=`<div class="s3d" data-k="${esc_(key)}"><img class="s3d-i" src="${KOK+s.resim}" alt="${esc_(s.tr)}" decoding="async">${m[1]?kartHtml(m[1],'c3d-bant'):''}</div>`;
+    if(h)h.insertAdjacentHTML('afterend',html);else r.insertAdjacentHTML('afterbegin',html);r.classList.add('bg3d');r.style.setProperty('--bg3d',`url("${KOK+s.resim}")`)}
+  let a7k=null;
+  function at7Bant(){const r=$a('at7');if(!r)return;const k=a7k&&MEKAN['at7:'+a7k]?'at7:'+a7k:null;bant('at7',k)}
+  if(window.BDS_AT7&&typeof BDS_AT7.open==='function'){const o=BDS_AT7.open;BDS_AT7.open=function(k){a7k=k;const r=o.apply(this,arguments);yukle().then(at7Bant,()=>{});return r};
+    const mn=BDS_AT7.menu;if(typeof mn==='function')BDS_AT7.menu=function(){a7k=null;const r=mn.apply(this,arguments);at7Bant();return r}}
+  /* menüdeki oda kapısı (data-a7) içeriden açar: dokunuşu yakalayıp hangi oda olduğunu öğren; menü başlığı geri gelince bant kalkar */
+  document.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('#at7 [data-a7]');if(d){a7k=d.dataset.a7;setTimeout(()=>yukle().then(at7Bant,()=>{}),60)}},true);
+  {const h=$a('a7H');if(h)new MutationObserver(()=>{if(/Kasaba Atölyeleri/.test(h.textContent)){a7k=null;at7Bant()}else yukle().then(at7Bant,()=>{})}).observe(h,{childList:true,characterData:true,subtree:true})}
+  // ---------- masallar, Keşif odaları, uyku ----------
+  /* konusu uyan yerler (yalnız bunlar; uymayan masala sahne konmadı) */
+  const MASAL={/* bobo (Paylaşan Ayıcık Umi) bilerek yok: metin Umi'yi ayıcık anlatıyor, 3D sahnede kanguru Umi var; Bobo kararı bekleniyor */duvar:'gokkusagi-koprusu',b3:'oyuncak-tren',b7:'yagmurlu-gun',b11:'ciftlik',b12:'yildiz-tepesi',b15:'kar-koyu',b21:'senlik',turn:'oyun-parki'};
+  const ODA={agacev:'agac-ev',denizalti:'okyanus',uzay:'uzay',senlik:'senlik',orkestra:'muzik-odasi',meslek:'mutfak',ekspres:'oyuncak-tren',gozlem:'orman-kampi',doga:'cicek-bahcesi',esnaf:'pazar',liman:'plaj',balon:'sicak-balon'};
+  const UYKU='uyku-bahcesi';
+  function masalBg(){try{if(!tl||!tl.t)return;const k=MASAL[tl.t.id];const s=k&&sahne(k),st=$a('tlStage');if(!s||!st)return;
+    const eski=st.querySelector(':scope > svg.tbg, :scope > img.tbg');const y=`<img class="tbg t3d" src="${KOK+s.resim}" alt="" decoding="async">`;if(eski)eski.outerHTML=y;else st.insertAdjacentHTML('afterbegin',y)}catch(e){}}
+  if(typeof taleScene==='function'){const o=taleScene;taleScene=function(){const r=o.apply(this,arguments);if(tl&&tl.t&&MASAL[tl.t.id])yukle().then(masalBg,()=>{});return r}}
+  function odaPencere(){const r=$a('ksRoom');if(!r||r.hidden||!M)return;const k=ODA[r.dataset.room],s=k&&sahne(k);const w=r.querySelector('.ks-scene .ks-win');if(!s||!w||w.querySelector('.ks3d'))return;
+    w.innerHTML=`<img class="ks3d" src="${KOK+s.resim}" alt="${esc_(s.tr)}" decoding="async">`}
+  {const r=$a('ksRoom'),b=$a('ksBody');if(b)new MutationObserver(()=>{yukle().then(odaPencere,()=>{})}).observe(b,{childList:true})}
+  function uyku(){const s=sahne(UYKU),r=$a('stop');if(!s||!r)return;r.classList.add('bg3d','uyku3d');r.style.setProperty('--bg3d',`url("${KOK+s.resim}")`)}
+  // ---------- karşılama ve ödül: Umi / Babi tam boy (şeffaf) ----------
+  function karsila(){const h=document.querySelector('#hubHi .hub-hi');if(!h||h.querySelector('.r3d')||!M)return;const id=(typeof guideId==='function'&&guideId()==='babi')?'babi':'umi',c=kar(id);if(!c||!c.tamBoy)return;
+    h.insertAdjacentHTML('afterbegin',`<img class="r3d" src="${KOK+c.tamBoy}" alt="" aria-hidden="true" decoding="async">`)}
+  function odul(){const w=document.querySelector('#win .box');if(!w||!M)return;const id=(typeof guideId==='function'&&guideId()==='babi')?'babi':'umi',c=kar(id);if(!c||!c.tamBoy)return;
+    let i=w.querySelector('.w3d');if(!i){w.insertAdjacentHTML('afterbegin',`<img class="w3d" src="${KOK+c.tamBoy}" alt="" aria-hidden="true" decoding="async">`);return}if(!i.src.endsWith(c.tamBoy))i.src=KOK+c.tamBoy}
+  {const w=$a('win');if(w)new MutationObserver(()=>{if(w.classList.contains('on'))yukle().then(odul,()=>{})}).observe(w,{attributes:true,attributeFilter:['class']})}
+  // ---------- ekran kancaları ----------
+  SHOW_HOOKS.push(id=>{const f={journey:kasaba,tailor:()=>bant('tailor','tailor'),garage:()=>bant('garage','garage'),kukla:()=>bant('kukla','kukla'),stop:uyku,hub:()=>setTimeout(karsila,300),kesif:()=>setTimeout(odaPencere,200)}[id];
+    if(f)yukle().then(f,()=>{});if(id==='at7')setTimeout(()=>yukle().then(at7Bant,()=>{}),50)});
+  if(typeof scr!=='undefined'&&scr==='journey')yukle().then(kasaba,()=>{});if(typeof scr!=='undefined'&&scr==='hub')yukle().then(()=>setTimeout(karsila,300),()=>{});
+  window.BDS_3D={KOK,yukle,olay,oynat,dur,calan:()=>calan&&{id:calan.el.dataset.c3d,h:calan.h},MASAL,ODA,UYKU,HEDEF,MEKAN,kasaba,manifest:()=>M};
+})();
