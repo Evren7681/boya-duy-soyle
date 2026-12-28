@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<path id="r01" d="M 170 545 A 285 285 0 1 0 740 545 A 285 285 0 1 0 170 545 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r02" d="M 269 435 A 56 56 0 1 0 381 435 A 56 56 0 1 0 269 435 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r03" d="M 409 375 A 56 56 0 1 0 521 375 A 56 56 0 1 0 409 375 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r04" d="M 539 455 A 56 56 0 1 0 651 455 A 56 56 0 1 0 539 455 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r05" d="M 279 615 A 56 56 0 1 0 391 615 A 56 56 0 1 0 279 615 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r06" d="M 771 355 L 807 355 Q 843 355 843 391 L 843 754 Q 843 790 807 790 L 771 790 Q 735 790 735 754 L 735 391 Q 735 355 771 355 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r07" d="M 725 355 C 705 205 789 135 789 135 C 789 135 873 205 853 355 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r08" d="M 451 685 A 64 64 0 1 0 579 685 A 64 64 0 1 0 451 685 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r09" d="M 567 585 A 48 48 0 1 0 663 585 A 48 48 0 1 0 567 585 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r10" d="M 225.0 169.0 L 239.7 204.8 L 278.3 207.7 L 248.8 232.7 L 257.9 270.3 L 225.0 250.0 L 192.1 270.3 L 201.2 232.7 L 171.7 207.7 L 210.3 204.8 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r11" d="M 569 215 A 46 46 0 1 0 661 215 A 46 46 0 1 0 569 215 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="735" y="345" width="108" height="62" rx="14" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

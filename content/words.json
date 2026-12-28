@@ -2235,6 +2235,28 @@
    ]
   },
   {
+   "en": "sea turtle",
+   "tr": "deniz kaplumbağası",
+   "band": "6-7",
+   "freq": 3,
+   "activities": [
+    "spic_st13_submarine_sea_turtle_easy",
+    "spic_st13_submarine_sea_turtle_medium",
+    "spic_st28_mini_aquarium_sea_turtle_easy"
+   ]
+  },
+  {
+   "en": "yellow submarine",
+   "tr": "sarı denizaltı",
+   "band": "6-7",
+   "freq": 3,
+   "activities": [
+    "spic_st13_submarine_yellow_submarine_easy",
+    "spic_st13_submarine_yellow_submarine_medium",
+    "spic_st28_yellow_submarine_yellow_submarine_easy"
+   ]
+  },
+  {
    "en": "barn",
    "tr": "ahır",
    "band": "6-7",
@@ -2462,16 +2484,6 @@
    "activities": [
     "spic_st11_origami_paper_boat_easy",
     "spic_st11_origami_paper_boat_medium"
-   ]
-  },
-  {
-   "en": "sea turtle",
-   "tr": "deniz kaplumbağası",
-   "band": "6-7",
-   "freq": 2,
-   "activities": [
-    "spic_st13_submarine_sea_turtle_easy",
-    "spic_st13_submarine_sea_turtle_medium"
    ]
   },
   {
@@ -2775,6 +2787,16 @@
    ]
   },
   {
+   "en": "fairy unicorn",
+   "tr": "masal tek boynuzlusu",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "spic_st25_pastel_unicorn_meadow_easy",
+    "spic_st25_pastel_unicorn_meadow_medium"
+   ]
+  },
+  {
    "en": "happy bandage",
    "tr": "kalpli yara bandı",
    "band": "6-7",
@@ -3025,16 +3047,6 @@
    ]
   },
   {
-   "en": "yellow submarine",
-   "tr": "sarı denizaltı",
-   "band": "6-7",
-   "freq": 2,
-   "activities": [
-    "spic_st13_submarine_yellow_submarine_easy",
-    "spic_st13_submarine_yellow_submarine_medium"
-   ]
-  },
-  {
    "en": "bright toothbrush",
    "tr": "diş fırçası ve gülüş",
    "band": "6-7",
@@ -3245,15 +3257,6 @@
    "freq": 1,
    "activities": [
     "pic_tshirt"
-   ]
-  },
-  {
-   "en": "trumpet",
-   "tr": "trompet",
-   "band": "6-7",
-   "freq": 1,
-   "activities": [
-    "pic_trumpet"
    ]
   }
  ],

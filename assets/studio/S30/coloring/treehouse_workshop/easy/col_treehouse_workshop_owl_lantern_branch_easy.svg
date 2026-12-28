@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<path id="r01" d="M 163 695 L 861 695 Q 889 695 889 723 L 889 739 Q 889 767 861 767 L 163 767 Q 135 767 135 739 L 135 723 Q 135 695 163 695 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r02" d="M 190 485 A 165 165 0 1 0 520 485 A 165 165 0 1 0 190 485 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r03" d="M 249 435 A 56 56 0 1 0 361 435 A 56 56 0 1 0 249 435 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r04" d="M 349 435 A 56 56 0 1 0 461 435 A 56 56 0 1 0 349 435 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r05" d="M 653 355 L 812 355 Q 840 355 840 383 L 840 572 Q 840 600 812 600 L 653 600 Q 625 600 625 572 L 625 383 Q 625 355 653 355 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r06" d="M 732.0 412.0 L 749.6 453.7 L 794.8 457.6 L 760.5 487.3 L 770.8 531.4 L 732.0 508.0 L 693.2 531.4 L 703.5 487.3 L 669.2 457.6 L 714.4 453.7 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="305" cy="435" r="18" fill="#2B2A4C"/>
+  <circle cx="405" cy="435" r="18" fill="#2B2A4C"/>
+  <path d="M 655 295 Q 732 215 809 295" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

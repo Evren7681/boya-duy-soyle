@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="512" r="446" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="512" r="388" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 168.0 L 578.3 264.7 L 684.0 214.1 L 693.0 331.0 L 809.9 340.0 L 759.3 445.7 L 856.0 512.0 L 759.3 578.3 L 809.9 684.0 L 693.0 693.0 L 684.0 809.9 L 578.3 759.3 L 512.0 856.0 L 445.7 759.3 L 340.0 809.9 L 331.0 693.0 L 214.1 684.0 L 264.7 578.3 L 168.0 512.0 L 264.7 445.7 L 214.1 340.0 L 331.0 331.0 L 340.0 214.1 L 445.7 264.7 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="512" r="248" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="365,365 408,248 512,324 616,248 659,365" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(512,545) scale(2.35)">
+    <path d="M -36 10 L 36 10 L 26 52 L -26 52 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -42 12 Q -46 -22 -14 -24 Q 0 -46 16 -24 Q 46 -22 42 12 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-42" r="12" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+        <path d="M 256.0 257.0 L 268.9 287.2 L 301.7 290.2 L 276.9 311.8 L 284.2 343.8 L 256.0 327.0 L 227.8 343.8 L 235.1 311.8 L 210.3 290.2 L 243.1 287.2 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 768.0 257.0 L 780.9 287.2 L 813.7 290.2 L 788.9 311.8 L 796.2 343.8 L 768.0 327.0 L 739.8 343.8 L 747.1 311.8 L 722.3 290.2 L 755.1 287.2 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 248 730 Q 512 815 776 730 L 742 838 Q 512 915 282 838 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 756.0 L 524.9 786.2 L 557.7 789.2 L 532.9 810.8 L 540.2 842.8 L 512.0 826.0 L 483.8 842.8 L 491.1 810.8 L 466.3 789.2 L 499.1 786.2 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

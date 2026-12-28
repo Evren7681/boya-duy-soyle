@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="520" r="420" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Umi Ears -->
+        <ellipse cx="372" cy="275" rx="64" ry="110" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="372" cy="284" rx="32" ry="66" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="652" cy="275" rx="64" ry="110" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="652" cy="284" rx="32" ry="66" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Tall White Chef Toque -->
+        <circle cx="445" cy="190" r="64" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="162" r="74" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="579" cy="190" r="64" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="408" y="218" width="208" height="72" rx="18" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="408" y="256" width="208" height="24" rx="10" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Umi Head -->
+        <circle cx="512" cy="445" r="172" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="482" rx="112" ry="84" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="446" cy="424" r="18" fill="#2B2A4C"/>
+        <circle cx="441" cy="418" r="6" fill="#FFFFFF"/>
+        <circle cx="578" cy="424" r="18" fill="#2B2A4C"/>
+        <circle cx="573" cy="418" r="6" fill="#FFFFFF"/>
+        <circle cx="404" cy="470" r="22" fill="#F48FB1"/>
+        <circle cx="620" cy="470" r="22" fill="#F48FB1"/>
+        <ellipse cx="512" cy="462" rx="18" ry="12" fill="#2B2A4C"/>
+        <path d="M 476 500 Q 512 534 548 500" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Chef Coat & Pink Apron -->
+        <rect x="366" y="602" width="292" height="270" rx="110" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="424" y="655" width="176" height="175" rx="28" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 706.0 L 521.4 729.1 L 546.2 730.9 L 527.2 746.9 L 533.2 771.1 L 512.0 758.0 L 490.8 771.1 L 496.8 746.9 L 477.8 730.9 L 502.6 729.1 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Arms Holding Big Cupcake -->
+        <ellipse cx="326" cy="705" rx="48" ry="86" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="698" cy="692" rx="48" ry="86" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(742,608) scale(1.35)">
+    <path d="M -36 10 L 36 10 L 26 52 L -26 52 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -42 12 Q -46 -22 -14 -24 Q 0 -46 16 -24 Q 46 -22 42 12 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-42" r="12" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<circle cx="128" cy="128" r="108" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(128,134) scale(0.72)">
+    <!-- Wooden Tripod Legs -->
+    <path d="M 0 16 L -58 118 M 0 16 L 58 118 M 0 16 L 0 122" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="14" r="22" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Brass Telescope Tube -->
+    <g transform="translate(0,-12) rotate(-26)">
+      <rect x="-86" y="-26" width="168" height="52" rx="18" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="46" y="-34" width="52" height="68" rx="14" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-102" y="-18" width="28" height="36" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="96" cy="0" r="18" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

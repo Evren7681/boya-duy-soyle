@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="520" r="420" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="372" cy="256" rx="64" ry="118" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="372" cy="268" rx="32" ry="70" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="652" cy="256" rx="64" ry="118" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="652" cy="268" rx="32" ry="70" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Sky Pilot Cap & Goggles -->
+        <path d="M 374 322 Q 512 206 650 322 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="456" cy="296" r="44" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="568" cy="296" r="44" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="456" cy="296" r="24" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="568" cy="296" r="24" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Umi Face -->
+        <circle cx="512" cy="456" r="170" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="496" rx="110" ry="82" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="448" cy="434" r="18" fill="#2B2A4C"/>
+        <circle cx="443" cy="428" r="6" fill="#FFFFFF"/>
+        <circle cx="576" cy="434" r="18" fill="#2B2A4C"/>
+        <circle cx="571" cy="428" r="6" fill="#FFFFFF"/>
+        <circle cx="404" cy="478" r="20" fill="#F48FB1"/>
+        <circle cx="620" cy="478" r="20" fill="#F48FB1"/>
+        <ellipse cx="512" cy="472" rx="18" ry="12" fill="#2B2A4C"/>
+        <path d="M 476 508 Q 512 542 548 508" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Pilot Jacket & Flowing Scarf -->
+        <rect x="366" y="610" width="292" height="264" rx="110" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="404" y="600" width="216" height="58" rx="26" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 696.0 L 524.3 725.0 L 555.7 727.8 L 532.0 748.5 L 539.0 779.2 L 512.0 763.0 L 485.0 779.2 L 492.0 748.5 L 468.3 727.8 L 499.7 725.0 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="318" cy="692" rx="48" ry="84" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="706" cy="672" rx="48" ry="84" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(786,560) scale(0.95)">
+    <rect x="-8" y="0" width="16" height="118" rx="8" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 0 L 0 -64 Q 46 -64 46 -18 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 0 L 64 0 Q 64 46 18 46 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 0 L 0 64 Q -46 64 -46 18 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 0 L -64 0 Q -64 -46 -18 -46 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="16" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<!-- Warm Sunlit Studio Wall & Floor -->
+    <rect x="0" y="0" width="1600" height="710" fill="#FFF4CC"/>
+    <rect x="0" y="710" width="1600" height="290" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Wide Arched Garden Window -->
+    <path d="M 480 610 L 480 265 A 320 225 0 0 1 1120 265 L 1120 610 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(650,215)">
+    <path d="M 0.0 -66.2 L 12.9 -48.2 L 33.1 -57.4 L 35.3 -35.3 L 57.4 -33.1 L 48.2 -12.9 L 66.2 0.0 L 48.2 12.9 L 57.4 33.1 L 35.3 35.3 L 33.1 57.4 L 12.9 48.2 L 0.0 66.2 L -12.9 48.2 L -33.1 57.4 L -35.3 35.3 L -57.4 33.1 L -48.2 12.9 L -66.2 0.0 L -48.2 -12.9 L -57.4 -33.1 L -35.3 -35.3 L -33.1 -57.4 L -12.9 -48.2 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="48" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-18" cy="-8" r="7" fill="#2B2A4C"/>
+    <circle cx="18" cy="-8" r="7" fill="#2B2A4C"/>
+    <path d="M -18 14 Q 0 28 18 14" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <circle cx="945" cy="245" r="56" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1005" cy="255" r="46" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 480 510 Q 800 435 1120 510 L 1120 610 L 480 610 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Left Ceramic Shelf -->
+    <rect x="82" y="210" width="320" height="475" rx="28" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="114" y="250" width="256" height="120" rx="18" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="114" y="395" width="256" height="120" rx="18" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="114" y="540" width="256" height="115" rx="18" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(190,316) scale(0.56)">
+    <path d="M 52 -32 A 34 34 0 1 1 52 36" fill="none" stroke="#2B2A4C" stroke-width="6"/>
+    <path d="M 52 -24 A 24 24 0 1 1 52 28" fill="none" stroke="#2B2A4C" stroke-width="6"/>
+    <rect x="-56" y="-58" width="112" height="118" rx="26" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-62" y="-66" width="124" height="20" rx="10" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -24.0 L 8.2 -5.3 L 28.5 -3.3 L 13.3 10.3 L 17.6 30.3 L 0.0 20.0 L -17.6 30.3 L -13.3 10.3 L -28.5 -3.3 L -8.2 -5.3 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(296,316) scale(0.56)">
+    <path d="M 52 -32 A 34 34 0 1 1 52 36" fill="none" stroke="#2B2A4C" stroke-width="6"/>
+    <path d="M 52 -24 A 24 24 0 1 1 52 28" fill="none" stroke="#2B2A4C" stroke-width="6"/>
+    <rect x="-56" y="-58" width="112" height="118" rx="26" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-62" y="-66" width="124" height="20" rx="10" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -24.0 L 8.2 -5.3 L 28.5 -3.3 L 13.3 10.3 L 17.6 30.3 L 0.0 20.0 L -17.6 30.3 L -13.3 10.3 L -28.5 -3.3 L -8.2 -5.3 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(242,455) scale(0.45)">
+    <rect x="-86" y="-86" width="172" height="172" rx="28" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-66" y="-66" width="58" height="58" rx="12" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="8" y="-66" width="58" height="58" rx="12" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-66" y="8" width="58" height="58" rx="12" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="8" y="8" width="58" height="58" rx="12" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -34.0 L 10.6 -10.6 L 34.0 0.0 L 10.6 10.6 L 0.0 34.0 L -10.6 10.6 L -34.0 0.0 L -10.6 -10.6 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(242,610) scale(0.52)">
+    <!-- Leaves & Flower -->
+    <ellipse cx="-32" cy="-58" rx="28" ry="16" transform="rotate(-24 -32 -58)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="32" cy="-58" rx="28" ry="16" transform="rotate(24 32 -58)" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-8" y="-92" width="16" height="72" rx="6" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-24" cy="-98" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="-98" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-120" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-76" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-98" r="18" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Mosaic Pot -->
+    <polygon points="-58,-22 58,-22 44,78 -44,78" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-68" y="-38" width="136" height="24" rx="10" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-26" y="10" width="22" height="22" rx="4" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="4" y="10" width="22" height="22" rx="4" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Right Cozy Kiln Station -->
+    <g transform="translate(1385,585) scale(1.32)">
+    <!-- Chimney -->
+    <rect x="-24" y="-128" width="48" height="54" rx="12" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Arched Kiln Body -->
+    <path d="M -92 92 L -92 -18 A 92 84 0 0 1 92 -18 L 92 92 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Cozy Glowing Kiln Window -->
+    <path d="M -46 92 L -46 18 A 46 42 0 0 1 46 18 L 46 92 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="48" r="24" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Base Hearth -->
+    <rect x="-106" y="84" width="212" height="24" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Center Pottery Wheel Workbench -->
+    <g transform="translate(800,742) scale(1.85)">
+    <!-- Wooden Wheel Stand -->
+    <rect x="-105" y="42" width="210" height="32" rx="14" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-76" y="74" width="28" height="62" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="48" y="74" width="28" height="62" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Spinning Wheel Platter -->
+    <ellipse cx="0" cy="36" rx="94" ry="22" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Clay Vase on Wheel -->
+    <path d="M -36 -66 Q -68 -14 -48 34 L 48 34 Q 68 -14 36 -66 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-46" y="-82" width="92" height="22" rx="10" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -52 -6 Q 0 12 52 -6" fill="none" stroke="#FFF4CC" stroke-width="6"/>
+  </g>
+
+    <!-- Foreground Mosaic Floor Tiles -->
+    <g transform="translate(285,862) scale(0.58)">
+    <rect x="-86" y="-86" width="172" height="172" rx="28" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-66" y="-66" width="58" height="58" rx="12" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="8" y="-66" width="58" height="58" rx="12" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-66" y="8" width="58" height="58" rx="12" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="8" y="8" width="58" height="58" rx="12" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -34.0 L 10.6 -10.6 L 34.0 0.0 L 10.6 10.6 L 0.0 34.0 L -10.6 10.6 L -34.0 0.0 L -10.6 -10.6 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1315,862) scale(0.58)">
+    <rect x="-86" y="-86" width="172" height="172" rx="28" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-66" y="-66" width="58" height="58" rx="12" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="8" y="-66" width="58" height="58" rx="12" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-66" y="8" width="58" height="58" rx="12" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="8" y="8" width="58" height="58" rx="12" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -34.0 L 10.6 -10.6 L 34.0 0.0 L 10.6 10.6 L 0.0 34.0 L -10.6 10.6 L -34.0 0.0 L -10.6 -10.6 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<polygon points="348,660 270,940 420,860 500,940 512,660" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="676,660 754,940 604,860 524,940 512,660" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 80.0 L 580.6 179.0 L 689.5 127.6 L 699.4 247.6 L 819.4 257.5 L 768.0 366.4 L 867.0 435.0 L 768.0 503.6 L 819.4 612.5 L 699.4 622.4 L 689.5 742.4 L 580.6 691.0 L 512.0 790.0 L 443.4 691.0 L 334.5 742.4 L 324.6 622.4 L 204.6 612.5 L 256.0 503.6 L 157.0 435.0 L 256.0 366.4 L 204.6 257.5 L 324.6 247.6 L 334.5 127.6 L 443.4 179.0 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="435" r="248" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="435" r="196" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(512,415) scale(1.38)">
+    <!-- Balloon Envelope -->
+    <path d="M -86 -26 C -86 -108 86 -108 86 -26 C 86 24 44 64 28 84 L -28 84 C -44 64 -86 24 -86 -26 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Center Stripe -->
+    <path d="M -32 -84 C -44 -28 -36 32 -14 84 L 14 84 C 36 32 44 -28 32 -84 C 12 -90 -12 -90 -32 -84 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Decorative Band -->
+    <rect x="-78" y="-36" width="156" height="24" rx="12" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Ropes -->
+    <path d="M -22 84 L -20 116 M 22 84 L 20 116" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Wicker Basket -->
+    <rect x="-32" y="114" width="64" height="44" rx="12" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-36" y="110" width="72" height="14" rx="6" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

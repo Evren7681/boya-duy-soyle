@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="520" r="420" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="372" cy="260" rx="64" ry="116" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="372" cy="270" rx="32" ry="70" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="652" cy="260" rx="64" ry="116" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="652" cy="270" rx="32" ry="70" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Blue Engineer Cap -->
+        <path d="M 382 308 Q 512 186 642 308 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="358" y="294" width="308" height="34" rx="14" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="248" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Umi Head -->
+        <circle cx="512" cy="452" r="172" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="492" rx="112" ry="82" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="448" cy="430" r="18" fill="#2B2A4C"/>
+        <circle cx="443" cy="424" r="6" fill="#FFFFFF"/>
+        <circle cx="576" cy="430" r="18" fill="#2B2A4C"/>
+        <circle cx="571" cy="424" r="6" fill="#FFFFFF"/>
+        <circle cx="404" cy="476" r="20" fill="#F48FB1"/>
+        <circle cx="620" cy="476" r="20" fill="#F48FB1"/>
+        <ellipse cx="512" cy="468" rx="18" ry="12" fill="#2B2A4C"/>
+        <path d="M 476 506 Q 512 538 548 506" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Engineer Overalls & Red Bandana -->
+        <rect x="366" y="608" width="292" height="266" rx="110" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="442,608 582,608 512,684" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="444" y="690" width="136" height="122" rx="28" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="468" cy="712" r="12" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="556" cy="712" r="12" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Arms & Golden Whistle -->
+        <ellipse cx="318" cy="692" rx="48" ry="86" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="706" cy="672" rx="48" ry="86" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="764" cy="586" r="46" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="700" y="566" width="54" height="32" rx="12" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

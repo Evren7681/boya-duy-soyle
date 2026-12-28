@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="520" r="420" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="352" cy="296" r="66" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="352" cy="296" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="672" cy="296" r="66" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="672" cy="296" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Babi Face -->
+        <circle cx="512" cy="448" r="180" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="495" rx="108" ry="82" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="445" cy="425" r="18" fill="#2B2A4C"/>
+        <circle cx="440" cy="419" r="6" fill="#FFFFFF"/>
+        <circle cx="579" cy="425" r="18" fill="#2B2A4C"/>
+        <circle cx="574" cy="419" r="6" fill="#FFFFFF"/>
+        <circle cx="395" cy="472" r="22" fill="#F48FB1"/>
+        <circle cx="629" cy="472" r="22" fill="#F48FB1"/>
+        <ellipse cx="512" cy="470" rx="24" ry="17" fill="#2B2A4C"/>
+        <path d="M 476 510 Q 512 544 548 510" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Cloud Vest & Toy Binoculars -->
+        <rect x="352" y="608" width="320" height="266" rx="115" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="468" cy="706" r="48" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="556" cy="706" r="48" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="468" cy="706" r="26" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="556" cy="706" r="26" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Arms & Floating Cloud Friend -->
+        <ellipse cx="315" cy="702" rx="50" ry="86" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="709" cy="672" rx="50" ry="86" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(784,575) scale(0.95)">
+    <circle cx="-48" cy="10" r="36" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-14" r="48" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="48" cy="10" r="36" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-52" y="6" width="104" height="38" rx="18" fill="#FFFFFF" stroke="none"/>
+    <path d="M -70 38 L 70 38" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

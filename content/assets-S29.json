@@ -1,0 +1,637 @@
+{
+ "version": 1,
+ "source": "bad4cb49-BDS_assets_S29.zip",
+ "sprint": "S29",
+ "items": [
+  {
+   "path": "assets/studio/S29/scenes/scene_sunny_train_station.svg",
+   "type": "scene",
+   "theme": "train_station",
+   "word_en": "Sunny Mini Train Station",
+   "word_tr": "Güneşli Minik Tren İstasyonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S29/scenes/scene_cloud_express_bridge.svg",
+   "type": "scene",
+   "theme": "train_station",
+   "word_en": "Cloud Express Rainbow Bridge",
+   "word_tr": "Bulut Ekspresi Gökkuşağı Köprüsü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S29/scenes/scene_ticket_wagon_workshop.svg",
+   "type": "scene",
+   "theme": "train_station",
+   "word_en": "Ticket Booth & Wagon Workshop",
+   "word_tr": "Bilet Gişesi ve Vagon Atölyesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S29/scenes/scene_1450_express_platform.svg",
+   "type": "scene",
+   "theme": "train_station",
+   "word_en": "1,450 Express Festival Platform",
+   "word_tr": "1.450 Saf SVG Ekspres Şölen Peronu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S29/characters/char_umi_train_engineer.svg",
+   "type": "character",
+   "theme": "cloud_express",
+   "word_en": "Train Engineer Umi",
+   "word_tr": "Makinist Şapkalı Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/characters/char_babi_ticket_conductor.svg",
+   "type": "character",
+   "theme": "cloud_express",
+   "word_en": "Ticket Conductor Babi",
+   "word_tr": "Kondüktör Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/characters/char_umi_cloud_express_wave.svg",
+   "type": "character",
+   "theme": "cloud_express",
+   "word_en": "Cloud Express Traveler Umi",
+   "word_tr": "Bulut Ekspresi Yolcusu Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/characters/char_babi_1450_station_bell.svg",
+   "type": "character",
+   "theme": "cloud_express",
+   "word_en": "1,450 Station Bell Babi",
+   "word_tr": "1.450 Şölen Çancısı Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/stickers/stk_station_happy_locomotive.svg",
+   "type": "sticker",
+   "theme": "train_station",
+   "word_en": "Happy Locomotive",
+   "word_tr": "Neşeli Lokomotif",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/stickers/stk_station_cloud_coach.svg",
+   "type": "sticker",
+   "theme": "train_station",
+   "word_en": "Fluffy Cloud Coach",
+   "word_tr": "Pofuduk Bulut Vagonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/stickers/stk_station_conductor_owl.svg",
+   "type": "sticker",
+   "theme": "train_station",
+   "word_en": "Conductor Owl",
+   "word_tr": "Kondüktör Baykuş",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/stickers/stk_station_traveler_bear.svg",
+   "type": "sticker",
+   "theme": "train_station",
+   "word_en": "Traveler Teddy Bear",
+   "word_tr": "Çiçekli Yolcu Ayıcık",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/stickers/stk_station_mail_bird.svg",
+   "type": "sticker",
+   "theme": "train_station",
+   "word_en": "Express Mail Bird",
+   "word_tr": "Mektup Kargocu Kuş",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/stickers/stk_station_station_clock.svg",
+   "type": "sticker",
+   "theme": "train_station",
+   "word_en": "Smiling Station Clock",
+   "word_tr": "Gülümseyen İstasyon Saati",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/stickers/stk_express_golden_whistle.svg",
+   "type": "sticker",
+   "theme": "cloud_express",
+   "word_en": "Golden Train Whistle",
+   "word_tr": "Altın Makinist Düdüğü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/stickers/stk_express_rainbow_wagon.svg",
+   "type": "sticker",
+   "theme": "cloud_express",
+   "word_en": "Rainbow Passenger Wagon",
+   "word_tr": "Gökkuşağı Vagonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/stickers/stk_express_star_lantern.svg",
+   "type": "sticker",
+   "theme": "cloud_express",
+   "word_en": "Star Station Lantern",
+   "word_tr": "Yıldız İstasyon Feneri",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/stickers/stk_express_ticket_stamp.svg",
+   "type": "sticker",
+   "theme": "cloud_express",
+   "word_en": "Star Ticket Stamp",
+   "word_tr": "Yıldızlı Bilet Damgası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/stickers/stk_express_picnic_trunk.svg",
+   "type": "sticker",
+   "theme": "cloud_express",
+   "word_en": "Cloud Picnic Suitcase",
+   "word_tr": "Bulut Piknik Bavulu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/stickers/stk_express_cloud_chimney.svg",
+   "type": "sticker",
+   "theme": "cloud_express",
+   "word_en": "Puffy Cloud Chimney",
+   "word_tr": "Pofuduk Bulut Bacası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/stickers/stk_badge_1450_express_star.svg",
+   "type": "sticker",
+   "theme": "train_station",
+   "word_en": "1,450 Pure SVG Express Star",
+   "word_tr": "1.450 Saf SVG Ekspres Yıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/stickers/stk_badge_130_ui_icons.svg",
+   "type": "sticker",
+   "theme": "train_station",
+   "word_en": "130th UI Icon Golden Badge",
+   "word_tr": "130. UI İkonu Altın Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/stickers/stk_badge_580_coloring_wreath.svg",
+   "type": "sticker",
+   "theme": "train_station",
+   "word_en": "580 Coloring Pages Wreath",
+   "word_tr": "580 Boyama Çelengi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/stickers/stk_badge_cloud_captain.svg",
+   "type": "sticker",
+   "theme": "train_station",
+   "word_en": "Cloud Express Captain Crest",
+   "word_tr": "Bulut Ekspresi Kaptanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/coloring/train_station/easy/col_train_station_happy_locomotive_easy.svg",
+   "type": "coloring",
+   "theme": "train_station",
+   "word_en": "Happy Locomotive",
+   "word_tr": "Neşeli Lokomotif",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/coloring/train_station/medium/col_train_station_happy_locomotive_medium.svg",
+   "type": "coloring",
+   "theme": "train_station",
+   "word_en": "Happy Locomotive Detailed",
+   "word_tr": "Detaylı Neşeli Lokomotif",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/coloring/train_station/easy/col_train_station_sunny_station_house_easy.svg",
+   "type": "coloring",
+   "theme": "train_station",
+   "word_en": "Sunny Station House",
+   "word_tr": "Güneşli İstasyon Binası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/coloring/train_station/medium/col_train_station_sunny_station_house_medium.svg",
+   "type": "coloring",
+   "theme": "train_station",
+   "word_en": "Sunny Station House Detailed",
+   "word_tr": "Detaylı Güneşli İstasyon Binası",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/coloring/train_station/easy/col_train_station_station_clock_tower_easy.svg",
+   "type": "coloring",
+   "theme": "train_station",
+   "word_en": "Station Clock Tower",
+   "word_tr": "İstasyon Saat Kulesi",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/coloring/train_station/medium/col_train_station_station_clock_tower_medium.svg",
+   "type": "coloring",
+   "theme": "train_station",
+   "word_en": "Station Clock Tower Detailed",
+   "word_tr": "Detaylı İstasyon Saat Kulesi",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/coloring/train_station/easy/col_train_station_golden_ticket_booth_easy.svg",
+   "type": "coloring",
+   "theme": "train_station",
+   "word_en": "Golden Ticket Booth",
+   "word_tr": "Yıldızlı Bilet Gişesi",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/coloring/train_station/medium/col_train_station_golden_ticket_booth_medium.svg",
+   "type": "coloring",
+   "theme": "train_station",
+   "word_en": "Golden Ticket Booth Detailed",
+   "word_tr": "Detaylı Yıldızlı Bilet Gişesi",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/coloring/train_station/easy/col_train_station_station_bell_lantern_easy.svg",
+   "type": "coloring",
+   "theme": "train_station",
+   "word_en": "Station Bell & Lantern",
+   "word_tr": "İstasyon Çanı ve Feneri",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/coloring/train_station/medium/col_train_station_station_bell_lantern_medium.svg",
+   "type": "coloring",
+   "theme": "train_station",
+   "word_en": "Station Bell & Lantern Detailed",
+   "word_tr": "Detaylı İstasyon Çanı ve Feneri",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/coloring/cloud_express/easy/col_cloud_express_cloud_express_wagon_easy.svg",
+   "type": "coloring",
+   "theme": "cloud_express",
+   "word_en": "Cloud Express Wagon",
+   "word_tr": "Bulut Ekspresi Vagonu",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/coloring/cloud_express/medium/col_cloud_express_cloud_express_wagon_medium.svg",
+   "type": "coloring",
+   "theme": "cloud_express",
+   "word_en": "Cloud Express Wagon Detailed",
+   "word_tr": "Detaylı Bulut Ekspresi Vagonu",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/coloring/cloud_express/easy/col_cloud_express_rainbow_viaduct_bridge_easy.svg",
+   "type": "coloring",
+   "theme": "cloud_express",
+   "word_en": "Rainbow Viaduct Bridge",
+   "word_tr": "Gökkuşağı Tren Köprüsü",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/coloring/cloud_express/medium/col_cloud_express_rainbow_viaduct_bridge_medium.svg",
+   "type": "coloring",
+   "theme": "cloud_express",
+   "word_en": "Rainbow Viaduct Bridge Detailed",
+   "word_tr": "Detaylı Gökkuşağı Tren Köprüsü",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/coloring/cloud_express/easy/col_cloud_express_conductor_hat_whistle_easy.svg",
+   "type": "coloring",
+   "theme": "cloud_express",
+   "word_en": "Engineer Hat & Whistle",
+   "word_tr": "Makinist Şapkası ve Düdük",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/coloring/cloud_express/medium/col_cloud_express_conductor_hat_whistle_medium.svg",
+   "type": "coloring",
+   "theme": "cloud_express",
+   "word_en": "Engineer Hat & Whistle Detailed",
+   "word_tr": "Detaylı Makinist Şapkası ve Düdük",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/coloring/cloud_express/easy/col_cloud_express_travel_picnic_suitcase_easy.svg",
+   "type": "coloring",
+   "theme": "cloud_express",
+   "word_en": "Story Travel Suitcase",
+   "word_tr": "Masal Yolculuk Bavulu",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/coloring/cloud_express/medium/col_cloud_express_travel_picnic_suitcase_medium.svg",
+   "type": "coloring",
+   "theme": "cloud_express",
+   "word_en": "Story Travel Suitcase Detailed",
+   "word_tr": "Detaylı Masal Yolculuk Bavulu",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/coloring/cloud_express/easy/col_cloud_express_express_1450_medal_easy.svg",
+   "type": "coloring",
+   "theme": "cloud_express",
+   "word_en": "1,450 Express Star Medal",
+   "word_tr": "1.450 Ekspres Şölen Madalyası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/coloring/cloud_express/medium/col_cloud_express_express_1450_medal_medium.svg",
+   "type": "coloring",
+   "theme": "cloud_express",
+   "word_en": "1,450 Express Star Medal Detailed",
+   "word_tr": "Detaylı 1.450 Ekspres Şölen Madalyası",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S29/ui/icons/train_whistle_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Train Whistle Icon",
+   "word_tr": "Makinist Düdüğü İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S29/ui/icons/ticket_stamp_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Ticket Stamp Icon",
+   "word_tr": "Bilet Damgası İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S29/ui/icons/cloud_locomotive_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Cloud Locomotive Icon",
+   "word_tr": "Bulut Lokomotifi İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S29/ui/icons/icon_130_express_bell.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "130th Icon Express Bell",
+   "word_tr": "130. İkon Ekspres Çanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S29/brand/brand_1450_pure_svg_express_medal.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "1,450 Pure SVG & 130th Icon Medal",
+   "word_tr": "1.450 Saf SVG ve 130. İkon Altın Arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S29/brand/brand_train_station_cloud_crest.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "Train Station & Cloud Express Crest",
+   "word_tr": "Minik Tren İstasyonu ve Bulut Ekspresi Arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

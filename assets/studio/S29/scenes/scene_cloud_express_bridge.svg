@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" fill="#BFE3F5"/>
+    <!-- Giant Rainbow Arc in Background -->
+    <path d="M 180 760 A 620 620 0 0 1 1420 760" fill="none" stroke="#F48FB1" stroke-width="6"/>
+    <path d="M 240 760 A 560 560 0 0 1 1360 760" fill="none" stroke="#FFD45C" stroke-width="6"/>
+    <path d="M 300 760 A 500 500 0 0 1 1300 760" fill="none" stroke="#A3E2C8" stroke-width="6"/>
+
+    <!-- Fluffy Sky Clouds -->
+    <g transform="translate(250,210) scale(1.5)">
+    <circle cx="-46" cy="10" r="34" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-12" r="46" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="48" cy="10" r="34" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-50" y="6" width="100" height="38" rx="18" fill="#FFFFFF" stroke="none"/>
+    <path d="M -68 38 L 68 38" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(790,155) scale(1.4)">
+    <circle cx="-46" cy="10" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-12" r="46" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="48" cy="10" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-50" y="6" width="100" height="38" rx="18" fill="#FFF4CC" stroke="none"/>
+    <path d="M -68 38 L 68 38" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1340,215) scale(1.55)">
+    <circle cx="-46" cy="10" r="34" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-12" r="46" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="48" cy="10" r="34" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-50" y="6" width="100" height="38" rx="18" fill="#FFFFFF" stroke="none"/>
+    <path d="M -68 38 L 68 38" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <path d="M 525.0 182.0 L 535.0 206.2 L 561.1 208.3 L 541.2 225.3 L 547.3 250.7 L 525.0 237.0 L 502.7 250.7 L 508.8 225.3 L 488.9 208.3 L 515.0 206.2 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1085.0 198.0 L 1096.2 224.6 L 1124.9 227.0 L 1103.1 245.9 L 1109.7 274.0 L 1085.0 259.0 L 1060.3 274.0 L 1066.9 245.9 L 1045.1 227.0 L 1073.8 224.6 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Cloud Viaduct Arched Bridge -->
+    <rect x="0" y="650" width="1600" height="350" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 110 1000 L 110 825 A 135 135 0 0 1 380 825 L 380 1000 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 480 1000 L 480 825 A 135 135 0 0 1 750 825 L 750 1000 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 850 1000 L 850 825 A 135 135 0 0 1 1120 825 L 1120 1000 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1220 1000 L 1220 825 A 135 135 0 0 1 1490 825 L 1490 1000 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="0" y="622" width="1600" height="44" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Cloud Express Train (2 Coaches + Locomotive) -->
+    <rect x="440" y="546" width="84" height="18" rx="8" fill="#2B2A4C"/>
+    <rect x="820" y="546" width="84" height="18" rx="8" fill="#2B2A4C"/>
+    <g transform="translate(315,535) scale(1.55)">
+    <rect x="-78" y="-44" width="156" height="74" rx="16" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-86" y="-56" width="172" height="18" rx="9" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-56" y="-26" width="44" height="34" rx="8" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="12" y="-26" width="44" height="34" rx="8" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-42" cy="38" r="20" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-42" cy="38" r="8" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="42" cy="38" r="20" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="42" cy="38" r="8" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(695,535) scale(1.55)">
+    <rect x="-78" y="-44" width="156" height="74" rx="16" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-86" y="-56" width="172" height="18" rx="9" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-56" y="-26" width="44" height="34" rx="8" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="12" y="-26" width="44" height="34" rx="8" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-42" cy="38" r="20" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-42" cy="38" r="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="42" cy="38" r="20" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="42" cy="38" r="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1135,530) scale(1.75)">
+    <!-- Steam Puff -->
+    <circle cx="48" cy="-86" r="18" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="72" cy="-108" r="14" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Chimney -->
+    <rect x="28" y="-66" width="32" height="44" rx="8" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="20" y="-76" width="48" height="16" rx="6" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Cabin -->
+    <rect x="-86" y="-64" width="76" height="92" rx="12" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-94" y="-76" width="92" height="18" rx="8" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-68" y="-44" width="40" height="36" rx="8" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Boiler -->
+    <rect x="-14" y="-32" width="98" height="60" rx="18" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="64" y="-22" width="26" height="40" rx="10" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Cowcatcher -->
+    <polygon points="84,28 112,28 84,-4" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Wheels -->
+    <circle cx="-54" cy="36" r="24" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-54" cy="36" r="10" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="14" cy="38" r="20" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="14" cy="38" r="8" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="62" cy="38" r="20" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="62" cy="38" r="8" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Foreground Soft Clouds -->
+    <g transform="translate(240,910) scale(1.45)">
+    <circle cx="-46" cy="10" r="34" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-12" r="46" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="48" cy="10" r="34" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-50" y="6" width="100" height="38" rx="18" fill="#FFFFFF" stroke="none"/>
+    <path d="M -68 38 L 68 38" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1360,910) scale(1.45)">
+    <circle cx="-46" cy="10" r="34" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-12" r="46" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="48" cy="10" r="34" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-50" y="6" width="100" height="38" rx="18" fill="#FFFFFF" stroke="none"/>
+    <path d="M -68 38 L 68 38" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

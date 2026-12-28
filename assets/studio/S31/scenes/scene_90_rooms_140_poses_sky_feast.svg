@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" fill="#1F2A6B"/>
+    <path d="M 140 155 L 1460 155" stroke="#FFD45C" stroke-width="6"/>
+    <polygon points="160,155 310,155 235,252" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="320,155 470,155 395,252" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="480,155 630,155 555,252" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="640,155 790,155 715,252" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="800,155 950,155 875,252" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="960,155 1110,155 1035,252" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1120,155 1270,155 1195,252" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1280,155 1430,155 1355,252" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Twinkling Celebration Stars -->
+    <path d="M 200.0 54.0 L 211.2 80.6 L 239.9 83.0 L 218.1 101.9 L 224.7 130.0 L 200.0 115.0 L 175.3 130.0 L 181.9 101.9 L 160.1 83.0 L 188.8 80.6 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 800.0 34.0 L 814.1 68.6 L 851.4 71.3 L 822.8 95.4 L 831.7 131.7 L 800.0 112.0 L 768.3 131.7 L 777.2 95.4 L 748.6 71.3 L 785.9 68.6 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1400.0 54.0 L 1411.2 80.6 L 1439.9 83.0 L 1418.1 101.9 L 1424.7 130.0 L 1400.0 115.0 L 1375.3 130.0 L 1381.9 101.9 L 1360.1 83.0 L 1388.8 80.6 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Cloud Celebration Stage -->
+    <circle cx="340" cy="835" r="165" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="620" cy="810" r="185" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="980" cy="810" r="185" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1260" cy="835" r="165" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="260" y="810" width="1080" height="190" fill="#FFFFFF" stroke="none"/>
+
+    <!-- Grand Center 90-Rooms & 140-Poses Golden Sky Medallion -->
+    <circle cx="800" cy="485" r="182" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="800" cy="485" r="134" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(800,470) scale(0.92)">
+    <!-- Balloon Envelope -->
+    <path d="M -86 -26 C -86 -108 86 -108 86 -26 C 86 24 44 64 28 84 L -28 84 C -44 64 -86 24 -86 -26 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Center Stripe -->
+    <path d="M -32 -84 C -44 -28 -36 32 -14 84 L 14 84 C 36 32 44 -28 32 -84 C 12 -90 -12 -90 -32 -84 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Decorative Band -->
+    <rect x="-78" y="-36" width="156" height="24" rx="12" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Ropes -->
+    <path d="M -22 84 L -20 116 M 22 84 L 20 116" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Wicker Basket -->
+    <rect x="-32" y="114" width="64" height="44" rx="12" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-36" y="110" width="72" height="14" rx="6" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Twin Parade Balloons -->
+    <g transform="translate(295,455) scale(1.35)">
+    <!-- Balloon Envelope -->
+    <path d="M -86 -26 C -86 -108 86 -108 86 -26 C 86 24 44 64 28 84 L -28 84 C -44 64 -86 24 -86 -26 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Center Stripe -->
+    <path d="M -32 -84 C -44 -28 -36 32 -14 84 L 14 84 C 36 32 44 -28 32 -84 C 12 -90 -12 -90 -32 -84 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Decorative Band -->
+    <rect x="-78" y="-36" width="156" height="24" rx="12" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Ropes -->
+    <path d="M -22 84 L -20 116 M 22 84 L 20 116" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Wicker Basket -->
+    <rect x="-32" y="114" width="64" height="44" rx="12" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-36" y="110" width="72" height="14" rx="6" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1305,455) scale(1.35)">
+    <!-- Balloon Envelope -->
+    <path d="M -86 -26 C -86 -108 86 -108 86 -26 C 86 24 44 64 28 84 L -28 84 C -44 64 -86 24 -86 -26 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Center Stripe -->
+    <path d="M -32 -84 C -44 -28 -36 32 -14 84 L 14 84 C 36 32 44 -28 32 -84 C 12 -90 -12 -90 -32 -84 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Decorative Band -->
+    <rect x="-78" y="-36" width="156" height="24" rx="12" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Ropes -->
+    <path d="M -22 84 L -20 116 M 22 84 L 20 116" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Wicker Basket -->
+    <rect x="-32" y="114" width="64" height="44" rx="12" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-36" y="110" width="72" height="14" rx="6" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

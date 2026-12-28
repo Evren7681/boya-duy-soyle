@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "16be31e4-BDS_assets_S32.zip",
+ "sprint": "S32",
+ "pages": [
+  {
+   "id": "col_mini_observatory_observatory_dome_easy",
+   "path": "assets/studio/S32/coloring/mini_observatory/easy/col_mini_observatory_observatory_dome_easy.svg",
+   "theme": "mini_observatory",
+   "difficulty": "easy",
+   "word_en": "Mini Observatory Dome",
+   "word_tr": "Minik Gözlemevi Kubbesi",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_mini_observatory_observatory_dome_medium",
+   "path": "assets/studio/S32/coloring/mini_observatory/medium/col_mini_observatory_observatory_dome_medium.svg",
+   "theme": "mini_observatory",
+   "difficulty": "medium",
+   "word_en": "Mini Observatory Dome Detailed",
+   "word_tr": "Detaylı Minik Gözlemevi Kubbesi",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_mini_observatory_brass_telescope_easy",
+   "path": "assets/studio/S32/coloring/mini_observatory/easy/col_mini_observatory_brass_telescope_easy.svg",
+   "theme": "mini_observatory",
+   "difficulty": "easy",
+   "word_en": "Brass Stargazer Telescope",
+   "word_tr": "Pirinç Yıldız Teleskobu",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_mini_observatory_brass_telescope_medium",
+   "path": "assets/studio/S32/coloring/mini_observatory/medium/col_mini_observatory_brass_telescope_medium.svg",
+   "theme": "mini_observatory",
+   "difficulty": "medium",
+   "word_en": "Brass Stargazer Telescope Detailed",
+   "word_tr": "Detaylı Pirinç Yıldız Teleskobu",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_mini_observatory_smiling_crescent_moon_easy",
+   "path": "assets/studio/S32/coloring/mini_observatory/easy/col_mini_observatory_smiling_crescent_moon_easy.svg",
+   "theme": "mini_observatory",
+   "difficulty": "easy",
+   "word_en": "Smiling Crescent Moon",
+   "word_tr": "Gülümseyen Ay Dede",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_mini_observatory_smiling_crescent_moon_medium",
+   "path": "assets/studio/S32/coloring/mini_observatory/medium/col_mini_observatory_smiling_crescent_moon_medium.svg",
+   "theme": "mini_observatory",
+   "difficulty": "medium",
+   "word_en": "Smiling Crescent Moon Detailed",
+   "word_tr": "Detaylı Gülümseyen Ay Dede",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_mini_observatory_ringed_planet_saturn_easy",
+   "path": "assets/studio/S32/coloring/mini_observatory/easy/col_mini_observatory_ringed_planet_saturn_easy.svg",
+   "theme": "mini_observatory",
+   "difficulty": "easy",
+   "word_en": "Friendly Ringed Planet",
+   "word_tr": "Dost Gezegen Satürn",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_mini_observatory_ringed_planet_saturn_medium",
+   "path": "assets/studio/S32/coloring/mini_observatory/medium/col_mini_observatory_ringed_planet_saturn_medium.svg",
+   "theme": "mini_observatory",
+   "difficulty": "medium",
+   "word_en": "Friendly Ringed Planet Detailed",
+   "word_tr": "Detaylı Dost Gezegen Satürn",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_mini_observatory_constellation_compass_easy",
+   "path": "assets/studio/S32/coloring/mini_observatory/easy/col_mini_observatory_constellation_compass_easy.svg",
+   "theme": "mini_observatory",
+   "difficulty": "easy",
+   "word_en": "Sky Constellation Compass",
+   "word_tr": "Gökyüzü Yıldız Pusulası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_mini_observatory_constellation_compass_medium",
+   "path": "assets/studio/S32/coloring/mini_observatory/medium/col_mini_observatory_constellation_compass_medium.svg",
+   "theme": "mini_observatory",
+   "difficulty": "medium",
+   "word_en": "Sky Constellation Compass Detailed",
+   "word_tr": "Detaylı Gökyüzü Yıldız Pusulası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_starry_camp_hill_starry_camp_tent_easy",
+   "path": "assets/studio/S32/coloring/starry_camp_hill/easy/col_starry_camp_hill_starry_camp_tent_easy.svg",
+   "theme": "starry_camp_hill",
+   "difficulty": "easy",
+   "word_en": "Starry Hill Camp Tent",
+   "word_tr": "Yıldızlı Kamp Çadırı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_starry_camp_hill_starry_camp_tent_medium",
+   "path": "assets/studio/S32/coloring/starry_camp_hill/medium/col_starry_camp_hill_starry_camp_tent_medium.svg",
+   "theme": "starry_camp_hill",
+   "difficulty": "medium",
+   "word_en": "Starry Hill Camp Tent Detailed",
+   "word_tr": "Detaylı Yıldızlı Kamp Çadırı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_starry_camp_hill_warm_camp_lantern_easy",
+   "path": "assets/studio/S32/coloring/starry_camp_hill/easy/col_starry_camp_hill_warm_camp_lantern_easy.svg",
+   "theme": "starry_camp_hill",
+   "difficulty": "easy",
+   "word_en": "Warm Camp Lantern",
+   "word_tr": "Sıcak Kamp Feneri",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_starry_camp_hill_warm_camp_lantern_medium",
+   "path": "assets/studio/S32/coloring/starry_camp_hill/medium/col_starry_camp_hill_warm_camp_lantern_medium.svg",
+   "theme": "starry_camp_hill",
+   "difficulty": "medium",
+   "word_en": "Warm Camp Lantern Detailed",
+   "word_tr": "Detaylı Sıcak Kamp Feneri",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_starry_camp_hill_firefly_glass_jar_easy",
+   "path": "assets/studio/S32/coloring/starry_camp_hill/easy/col_starry_camp_hill_firefly_glass_jar_easy.svg",
+   "theme": "starry_camp_hill",
+   "difficulty": "easy",
+   "word_en": "Firefly Star Jar",
+   "word_tr": "Ateşböceği Kavanozu",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_starry_camp_hill_firefly_glass_jar_medium",
+   "path": "assets/studio/S32/coloring/starry_camp_hill/medium/col_starry_camp_hill_firefly_glass_jar_medium.svg",
+   "theme": "starry_camp_hill",
+   "difficulty": "medium",
+   "word_en": "Firefly Star Jar Detailed",
+   "word_tr": "Detaylı Ateşböceği Kavanozu",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_starry_camp_hill_cozy_cocoa_mug_easy",
+   "path": "assets/studio/S32/coloring/starry_camp_hill/easy/col_starry_camp_hill_cozy_cocoa_mug_easy.svg",
+   "theme": "starry_camp_hill",
+   "difficulty": "easy",
+   "word_en": "Cozy Star Cocoa Mug",
+   "word_tr": "Yıldızlı Sıcak Kakao Kupası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_starry_camp_hill_cozy_cocoa_mug_medium",
+   "path": "assets/studio/S32/coloring/starry_camp_hill/medium/col_starry_camp_hill_cozy_cocoa_mug_medium.svg",
+   "theme": "starry_camp_hill",
+   "difficulty": "medium",
+   "word_en": "Cozy Star Cocoa Mug Detailed",
+   "word_tr": "Detaylı Yıldızlı Sıcak Kakao Kupası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_starry_camp_hill_grand_50th_emblem_trophy_easy",
+   "path": "assets/studio/S32/coloring/starry_camp_hill/easy/col_starry_camp_hill_grand_50th_emblem_trophy_easy.svg",
+   "theme": "starry_camp_hill",
+   "difficulty": "easy",
+   "word_en": "50th Emblem Star Trophy",
+   "word_tr": "50. Marka Arması Yıldız Kupası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_starry_camp_hill_grand_50th_emblem_trophy_medium",
+   "path": "assets/studio/S32/coloring/starry_camp_hill/medium/col_starry_camp_hill_grand_50th_emblem_trophy_medium.svg",
+   "theme": "starry_camp_hill",
+   "difficulty": "medium",
+   "word_en": "50th Emblem Star Trophy Detailed",
+   "word_tr": "Detaylı 50. Marka Arması Yıldız Kupası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  }
+ ]
+}

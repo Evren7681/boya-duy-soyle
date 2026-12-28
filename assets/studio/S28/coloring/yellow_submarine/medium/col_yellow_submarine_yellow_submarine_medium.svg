@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<path id="r01" d="M 210 555 A 325 165 0 1 0 860 555 A 325 165 0 1 0 210 555 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r02" d="M 444 295 L 626 295 Q 660 295 660 329 L 660 376 Q 660 410 626 410 L 444 410 Q 410 410 410 376 L 410 329 Q 410 295 444 295 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r03" d="M 495 295 L 495 165 L 615 165 L 615 215 L 545 215 L 545 295 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r04" d="M 218 555 L 115 445 L 115 665 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r05" d="M 363 555 A 62 62 0 1 0 487 555 A 62 62 0 1 0 363 555 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r06" d="M 563 555 A 62 62 0 1 0 687 555 A 62 62 0 1 0 563 555 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r07" d="M 96 495 L 106 495 Q 120 495 120 509 L 120 601 Q 120 615 106 615 L 96 615 Q 82 615 82 601 L 82 509 Q 82 495 96 495 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r08" d="M 183 305 A 52 52 0 1 0 287 305 A 52 52 0 1 0 183 305 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r09" d="M 141 215 A 34 34 0 1 0 209 215 A 34 34 0 1 0 141 215 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r10" d="M 803 575 A 32 48 0 1 0 867 575 A 32 48 0 1 0 803 575 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r11" d="M 459 332 L 611 332 Q 625 332 625 346 L 625 356 Q 625 370 611 370 L 459 370 Q 445 370 445 356 L 445 346 Q 445 332 459 332 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="425" cy="555" r="26" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="625" cy="555" r="26" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

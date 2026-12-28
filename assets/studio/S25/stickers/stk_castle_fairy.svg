@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<circle cx="256" cy="256" r="228" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Pastel Wings -->
+      <ellipse cx="152" cy="262" rx="68" ry="44" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="360" cy="262" rx="68" ry="44" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Dress & Head -->
+      <path d="M 206 276 L 164 410 H 348 L 306 276 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="256" cy="196" r="76" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 182 184 Q 256 102 330 184 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="228" cy="196" r="11" fill="#2B2A4C"/>
+      <circle cx="284" cy="196" r="11" fill="#2B2A4C"/>
+      <path d="M 232 224 Q 256 246 280 224" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 378 140 L 389 163 L 414 166 L 395 184 L 400 209 L 378 196 L 356 209 L 361 184 L 342 166 L 367 163 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

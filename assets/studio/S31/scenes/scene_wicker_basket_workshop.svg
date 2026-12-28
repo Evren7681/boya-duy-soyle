@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" fill="#FFF4CC"/>
+    <rect x="0" y="685" width="1600" height="315" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Big Arched Hangar Sky Window -->
+    <path d="M 480 685 L 480 315 A 320 265 0 0 1 1120 315 L 1120 685 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(675,290) scale(1.05)">
+    <circle cx="-48" cy="10" r="36" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-14" r="48" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="48" cy="10" r="36" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-52" y="6" width="104" height="38" rx="18" fill="#FFFFFF" stroke="none"/>
+    <path d="M -70 38 L 70 38" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(965,345) scale(0.95)">
+    <circle cx="-48" cy="10" r="36" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-14" r="48" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="48" cy="10" r="36" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-52" y="6" width="104" height="38" rx="18" fill="#FFFFFF" stroke="none"/>
+    <path d="M -70 38 L 70 38" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(800,365) scale(1.55)">
+    <!-- Balloon Envelope -->
+    <path d="M -86 -26 C -86 -108 86 -108 86 -26 C 86 24 44 64 28 84 L -28 84 C -44 64 -86 24 -86 -26 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Center Stripe -->
+    <path d="M -32 -84 C -44 -28 -36 32 -14 84 L 14 84 C 36 32 44 -28 32 -84 C 12 -90 -12 -90 -32 -84 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Decorative Band -->
+    <rect x="-78" y="-36" width="156" height="24" rx="12" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Ropes -->
+    <path d="M -22 84 L -20 116 M 22 84 L 20 116" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Wicker Basket -->
+    <rect x="-32" y="114" width="64" height="44" rx="12" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-36" y="110" width="72" height="14" rx="6" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Left Fabric Roll Shelf -->
+    <rect x="95" y="245" width="295" height="440" rx="28" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="135" y="295" width="215" height="58" rx="22" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="135" y="385" width="215" height="58" rx="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="135" y="475" width="215" height="58" rx="22" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="135" y="565" width="215" height="58" rx="22" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Right Basket & Rope Workbench -->
+    <rect x="1210" y="245" width="295" height="440" rx="28" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1255" y="310" width="205" height="135" rx="24" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1245" y="298" width="225" height="32" rx="14" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(1358,535) scale(0.85)">
+    <rect x="-8" y="0" width="16" height="118" rx="8" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 0 L 0 -64 Q 46 -64 46 -18 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 0 L 64 0 Q 64 46 18 46 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 0 L 0 64 Q -46 64 -46 18 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 0 L -64 0 Q -64 -46 -18 -46 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="16" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Foreground Craft Mat -->
+    <rect x="330" y="755" width="940" height="145" rx="34" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 500.0 786.0 L 511.2 812.6 L 539.9 815.0 L 518.1 833.9 L 524.7 862.0 L 500.0 847.0 L 475.3 862.0 L 481.9 833.9 L 460.1 815.0 L 488.8 812.6 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 800.0 780.0 L 812.9 810.2 L 845.7 813.2 L 820.9 834.8 L 828.2 866.8 L 800.0 850.0 L 771.8 866.8 L 779.1 834.8 L 754.3 813.2 L 787.1 810.2 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1100.0 786.0 L 1111.2 812.6 L 1139.9 815.0 L 1118.1 833.9 L 1124.7 862.0 L 1100.0 847.0 L 1075.3 862.0 L 1081.9 833.9 L 1060.1 815.0 L 1088.8 812.6 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<path d="M 164 176 L 860 176 L 860 545 Q 860 808 512 925 Q 164 808 164 545 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 218 228 L 806 228 L 806 534 Q 806 756 512 862 Q 218 756 218 534 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="348,228 400,115 512,188 624,115 676,228" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Twin Umi & Babi Medallions -->
+        <circle cx="384" cy="485" r="118" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="384" cy="495" r="72" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="640" cy="485" r="118" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="640" cy="495" r="72" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g><circle cx="581.9" cy="685.0" r="44.1" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="547.0" cy="745.6" r="44.1" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="477.0" cy="745.6" r="44.1" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="442.1" cy="685.0" r="44.1" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="477.0" cy="624.4" r="44.1" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="547.0" cy="624.4" r="44.1" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="512" cy="685" r="41.8" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <path d="M 318.0 657.0 L 328.6 680.4 L 354.1 683.3 L 335.1 700.6 L 340.3 725.7 L 318.0 713.0 L 295.7 725.7 L 300.9 700.6 L 281.9 683.3 L 307.4 680.4 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 706.0 657.0 L 716.6 680.4 L 742.1 683.3 L 723.1 700.6 L 728.3 725.7 L 706.0 713.0 L 683.7 725.7 L 688.9 700.6 L 669.9 683.3 L 695.4 680.4 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

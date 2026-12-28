@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="520" r="420" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="378" cy="240" rx="64" ry="122" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="378" cy="252" rx="32" ry="74" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="646" cy="240" rx="64" ry="122" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="646" cy="252" rx="32" ry="74" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Flower Crown -->
+        <g><circle cx="453.8" cy="286.0" r="16.2" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="440.9" cy="308.3" r="16.2" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="415.1" cy="308.3" r="16.2" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="402.2" cy="286.0" r="16.2" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="415.1" cy="263.7" r="16.2" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="440.9" cy="263.7" r="16.2" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="428" cy="286" r="15.4" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g><circle cx="541.4" cy="266.0" r="18.6" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="526.7" cy="291.5" r="18.6" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="497.3" cy="291.5" r="18.6" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="482.6" cy="266.0" r="18.6" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="497.3" cy="240.5" r="18.6" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="526.7" cy="240.5" r="18.6" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="512" cy="266" r="17.6" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g><circle cx="621.8" cy="286.0" r="16.2" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="608.9" cy="308.3" r="16.2" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="583.1" cy="308.3" r="16.2" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="570.2" cy="286.0" r="16.2" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="583.1" cy="263.7" r="16.2" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="608.9" cy="263.7" r="16.2" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="596" cy="286" r="15.4" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+        <circle cx="512" cy="438" r="172" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="476" rx="112" ry="84" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="448" cy="418" r="18" fill="#2B2A4C"/>
+        <circle cx="443" cy="412" r="6" fill="#FFFFFF"/>
+        <circle cx="576" cy="418" r="18" fill="#2B2A4C"/>
+        <circle cx="571" cy="412" r="6" fill="#FFFFFF"/>
+        <circle cx="404" cy="464" r="20" fill="#F48FB1"/>
+        <circle cx="620" cy="464" r="20" fill="#F48FB1"/>
+        <ellipse cx="512" cy="456" rx="18" ry="12" fill="#2B2A4C"/>
+        <path d="M 476 494 Q 512 528 548 494" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Lavender Artist Smock -->
+        <rect x="366" y="596" width="292" height="275" rx="112" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 683.0 L 526.1 715.6 L 561.5 718.9 L 534.8 742.4 L 542.6 777.1 L 512.0 759.0 L 481.4 777.1 L 489.2 742.4 L 462.5 718.9 L 497.9 715.6 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Left Watering Can & Right Sunflower -->
+        <ellipse cx="322" cy="698" rx="48" ry="84" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="200" y="640" width="118" height="96" rx="22" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 200 665 L 145 628 L 154 646 L 200 694 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <ellipse cx="702" cy="698" rx="48" ry="84" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 738 688 L 765 555" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g><circle cx="808.6" cy="535.0" r="24.4" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="789.3" cy="568.5" r="24.4" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="750.7" cy="568.5" r="24.4" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="731.4" cy="535.0" r="24.4" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="750.7" cy="501.5" r="24.4" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="789.3" cy="501.5" r="24.4" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="770" cy="535" r="23.1" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" fill="#1F2A6B"/>
+    <path d="M 140 150 L 1460 150" stroke="#FFD45C" stroke-width="6"/>
+    <polygon points="160,150 310,150 235,248" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="320,150 470,150 395,248" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="480,150 630,150 555,248" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="640,150 790,150 715,248" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="800,150 950,150 875,248" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="960,150 1110,150 1035,248" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1120,150 1270,150 1195,248" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1280,150 1430,150 1355,248" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path d="M 210.0 50.0 L 221.2 76.6 L 249.9 79.0 L 228.1 97.9 L 234.7 126.0 L 210.0 111.0 L 185.3 126.0 L 191.9 97.9 L 170.1 79.0 L 198.8 76.6 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 800.0 32.0 L 814.1 66.6 L 851.4 69.3 L 822.8 93.4 L 831.7 129.7 L 800.0 110.0 L 768.3 129.7 L 777.2 93.4 L 748.6 69.3 L 785.9 66.6 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1390.0 50.0 L 1401.2 76.6 L 1429.9 79.0 L 1408.1 97.9 L 1414.7 126.0 L 1390.0 111.0 L 1365.3 126.0 L 1371.9 97.9 L 1350.1 79.0 L 1378.8 76.6 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Hill Celebration Stage -->
+    <path d="M 0 785 Q 800 665 1600 785 L 1600 1000 L 0 1000 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Grand Center 50th Emblem & 1,600 Pure SVG Medallion -->
+    <polygon points="685,625 615,875 745,805 795,875 800,625" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="915,625 985,875 855,805 805,875 800,625" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 800.0 247.0 L 846.1 313.1 L 919.0 278.9 L 925.9 359.1 L 1006.1 366.0 L 971.9 438.9 L 1038.0 485.0 L 971.9 531.1 L 1006.1 604.0 L 925.9 610.9 L 919.0 691.1 L 846.1 656.9 L 800.0 723.0 L 753.9 656.9 L 681.0 691.1 L 674.1 610.9 L 593.9 604.0 L 628.1 531.1 L 562.0 485.0 L 628.1 438.9 L 593.9 366.0 L 674.1 359.1 L 681.0 278.9 L 753.9 313.1 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="800" cy="485" r="154" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 800.0 371.0 L 830.6 442.9 L 908.4 449.8 L 849.5 501.1 L 867.0 577.2 L 800.0 537.0 L 733.0 577.2 L 750.5 501.1 L 691.6 449.8 L 769.4 442.9 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Side Observatory & Starry Tent -->
+    <g transform="translate(295,670) scale(1.35)">
+    <!-- Dome Base Tower -->
+    <rect x="-112" y="-12" width="224" height="148" rx="22" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-124" y="-22" width="248" height="28" rx="12" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Observatory Hemisphere Dome -->
+    <path d="M -112 -22 A 112 108 0 0 1 112 -22 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Telescope Slit & Brass Tube -->
+    <rect x="18" y="-124" width="38" height="94" rx="12" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(46,-106) rotate(-32)">
+      <rect x="-14" y="-58" width="44" height="86" rx="12" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-18" y="-66" width="52" height="22" rx="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <!-- Cozy Arched Door & Star Window -->
+    <rect x="-34" y="48" width="68" height="88" rx="32" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-68" cy="48" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="68" cy="48" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1305,715) scale(1.35)">
+    <polygon points="0,-108 -122,92 122,92" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-108 -54,92 54,92" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-32 -42,92 42,92" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -90.0 L 5.9 -76.1 L 20.9 -74.8 L 9.5 -64.9 L 12.9 -50.2 L 0.0 -58.0 L -12.9 -50.2 L -9.5 -64.9 L -20.9 -74.8 L -5.9 -76.1 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-134" y="84" width="268" height="22" rx="10" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

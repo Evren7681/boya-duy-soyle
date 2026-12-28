@@ -1,0 +1,645 @@
+{
+ "version": 1,
+ "source": "7066b25f-BDS_assets_S25.zip",
+ "sprint": "S25",
+ "items": [
+  {
+   "path": "assets/studio/S25/scenes/scene_sunny_fairy_castle.svg",
+   "type": "scene",
+   "theme": "fairy_castle",
+   "word_en": "Sunny Fairy Castle",
+   "word_tr": "Güneşli Masal Şatosu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/scenes/scene_500_coloring_feast_courtyard.svg",
+   "type": "scene",
+   "theme": "fairy_castle",
+   "word_en": "500 Coloring Feast Courtyard",
+   "word_tr": "500 Boyama Şölen Avlusu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/scenes/scene_rainbow_castle_garden.svg",
+   "type": "scene",
+   "theme": "fairy_castle",
+   "word_en": "Rainbow Castle Garden",
+   "word_tr": "Gökkuşağı Şato Bahçesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/scenes/scene_1250_golden_castle_gallery.svg",
+   "type": "scene",
+   "theme": "fairy_castle",
+   "word_en": "1,250 Golden Castle Gallery",
+   "word_tr": "1.250 Saf SVG Altın Galeri Salonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/characters/char_umi_castle_painter.svg",
+   "type": "character",
+   "theme": "fairy_castle",
+   "word_en": "Castle Painter Umi",
+   "word_tr": "Şato Ressamı Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/characters/char_babi_feast_trumpeter.svg",
+   "type": "character",
+   "theme": "fairy_castle",
+   "word_en": "Feast Trumpeter Babi",
+   "word_tr": "Şölen Trompetçisi Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/characters/char_umi_golden_crown.svg",
+   "type": "character",
+   "theme": "fairy_castle",
+   "word_en": "Golden Crown Umi",
+   "word_tr": "Altın Taçlı Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/characters/char_babi_500_star_guide.svg",
+   "type": "character",
+   "theme": "fairy_castle",
+   "word_en": "500 Star Guide Babi",
+   "word_tr": "500 Yıldız Rehberi Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/stickers/stk_castle_dragon.svg",
+   "type": "sticker",
+   "theme": "coloring_feast_500",
+   "word_en": "Little Dragon",
+   "word_tr": "Minik Ejdercik",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/stickers/stk_castle_unicorn.svg",
+   "type": "sticker",
+   "theme": "coloring_feast_500",
+   "word_en": "Fairy Unicorn",
+   "word_tr": "Masal Tek Boynuzlusu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/stickers/stk_castle_owl.svg",
+   "type": "sticker",
+   "theme": "coloring_feast_500",
+   "word_en": "Wise Castle Owl",
+   "word_tr": "Bilge Şato Baykuşu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/stickers/stk_castle_hedgehog.svg",
+   "type": "sticker",
+   "theme": "coloring_feast_500",
+   "word_en": "Castle Hedgehog",
+   "word_tr": "Şato Kirpisi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/stickers/stk_castle_cat.svg",
+   "type": "sticker",
+   "theme": "coloring_feast_500",
+   "word_en": "Royal Castle Cat",
+   "word_tr": "Kraliyet Kedisi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/stickers/stk_castle_fairy.svg",
+   "type": "sticker",
+   "theme": "coloring_feast_500",
+   "word_en": "Brush Fairy",
+   "word_tr": "Fırça Perisi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/stickers/stk_feast_crown.svg",
+   "type": "sticker",
+   "theme": "coloring_feast_500",
+   "word_en": "Golden Crown",
+   "word_tr": "Altın Taç",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/stickers/stk_feast_banner.svg",
+   "type": "sticker",
+   "theme": "coloring_feast_500",
+   "word_en": "Rainbow Banner",
+   "word_tr": "Gökkuşağı Bayrak",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/stickers/stk_feast_brush.svg",
+   "type": "sticker",
+   "theme": "coloring_feast_500",
+   "word_en": "Giant Paintbrush",
+   "word_tr": "Dev Boya Fırçası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/stickers/stk_feast_lantern.svg",
+   "type": "sticker",
+   "theme": "coloring_feast_500",
+   "word_en": "Castle Lantern",
+   "word_tr": "Şato Feneri",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/stickers/stk_feast_trumpet.svg",
+   "type": "sticker",
+   "theme": "coloring_feast_500",
+   "word_en": "Feast Trumpet",
+   "word_tr": "Kutlama Trompeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/stickers/stk_feast_trophy.svg",
+   "type": "sticker",
+   "theme": "coloring_feast_500",
+   "word_en": "500th Star Trophy",
+   "word_tr": "500. Yıldız Kupası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/stickers/stk_badge_500_painter.svg",
+   "type": "sticker",
+   "theme": "coloring_feast_500",
+   "word_en": "500th Coloring Master",
+   "word_tr": "500. Boyama Ustası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/stickers/stk_badge_sprint25_hero.svg",
+   "type": "sticker",
+   "theme": "coloring_feast_500",
+   "word_en": "Sprint 25 Hero",
+   "word_tr": "25. Sprint Kahramanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/stickers/stk_badge_castle_friend.svg",
+   "type": "sticker",
+   "theme": "coloring_feast_500",
+   "word_en": "Fairy Castle Friend",
+   "word_tr": "Masal Şatosu Dostu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/stickers/stk_badge_1250_milestone.svg",
+   "type": "sticker",
+   "theme": "coloring_feast_500",
+   "word_en": "1,250 SVG Star",
+   "word_tr": "1.250 SVG Yıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/coloring/fairy_castle/easy/sunny_castle_tower_easy.svg",
+   "type": "coloring",
+   "theme": "fairy_castle",
+   "word_en": "Sunny Castle Tower",
+   "word_tr": "Güneşli Şato Kulesi",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/coloring/fairy_castle/medium/sunny_castle_tower_medium.svg",
+   "type": "coloring",
+   "theme": "fairy_castle",
+   "word_en": "Sunny Castle Tower",
+   "word_tr": "Güneşli Şato Kulesi",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/coloring/fairy_castle/easy/friendly_castle_dragon_easy.svg",
+   "type": "coloring",
+   "theme": "fairy_castle",
+   "word_en": "Friendly Castle Dragon",
+   "word_tr": "Sevimli Şato Ejderciği",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/coloring/fairy_castle/medium/friendly_castle_dragon_medium.svg",
+   "type": "coloring",
+   "theme": "fairy_castle",
+   "word_en": "Friendly Castle Dragon",
+   "word_tr": "Sevimli Şato Ejderciği",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/coloring/fairy_castle/easy/pastel_unicorn_meadow_easy.svg",
+   "type": "coloring",
+   "theme": "fairy_castle",
+   "word_en": "Fairy Unicorn",
+   "word_tr": "Masal Tek Boynuzlusu",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/coloring/fairy_castle/medium/pastel_unicorn_meadow_medium.svg",
+   "type": "coloring",
+   "theme": "fairy_castle",
+   "word_en": "Fairy Unicorn",
+   "word_tr": "Masal Tek Boynuzlusu",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/coloring/fairy_castle/easy/royal_castle_carriage_easy.svg",
+   "type": "coloring",
+   "theme": "fairy_castle",
+   "word_en": "Fairy Castle Carriage",
+   "word_tr": "Masal Şato Arabası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/coloring/fairy_castle/medium/royal_castle_carriage_medium.svg",
+   "type": "coloring",
+   "theme": "fairy_castle",
+   "word_en": "Fairy Castle Carriage",
+   "word_tr": "Masal Şato Arabası",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/coloring/fairy_castle/easy/castle_bridge_garden_easy.svg",
+   "type": "coloring",
+   "theme": "fairy_castle",
+   "word_en": "Castle Bridge Garden",
+   "word_tr": "Şato Köprüsü ve Bahçe",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/coloring/fairy_castle/medium/castle_bridge_garden_medium.svg",
+   "type": "coloring",
+   "theme": "fairy_castle",
+   "word_en": "Castle Bridge Garden",
+   "word_tr": "Şato Köprüsü ve Bahçe",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/coloring/coloring_feast_500/easy/golden_feast_crown_easy.svg",
+   "type": "coloring",
+   "theme": "coloring_feast_500",
+   "word_en": "Golden Feast Crown",
+   "word_tr": "Altın Şölen Tacı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/coloring/coloring_feast_500/medium/golden_feast_crown_medium.svg",
+   "type": "coloring",
+   "theme": "coloring_feast_500",
+   "word_en": "Golden Feast Crown",
+   "word_tr": "Altın Şölen Tacı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/coloring/coloring_feast_500/easy/giant_rainbow_palette_easy.svg",
+   "type": "coloring",
+   "theme": "coloring_feast_500",
+   "word_en": "Rainbow Feast Palette",
+   "word_tr": "Gökkuşağı Şölen Paleti",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/coloring/coloring_feast_500/medium/giant_rainbow_palette_medium.svg",
+   "type": "coloring",
+   "theme": "coloring_feast_500",
+   "word_en": "Rainbow Feast Palette",
+   "word_tr": "Gökkuşağı Şölen Paleti",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/coloring/coloring_feast_500/easy/jubilee_star_trophy_easy.svg",
+   "type": "coloring",
+   "theme": "coloring_feast_500",
+   "word_en": "500th Star Trophy",
+   "word_tr": "500. Yıldız Kupası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/coloring/coloring_feast_500/medium/jubilee_star_trophy_medium.svg",
+   "type": "coloring",
+   "theme": "coloring_feast_500",
+   "word_en": "500th Star Trophy",
+   "word_tr": "500. Yıldız Kupası",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/coloring/coloring_feast_500/easy/castle_festive_banner_easy.svg",
+   "type": "coloring",
+   "theme": "coloring_feast_500",
+   "word_en": "Castle Festive Banner",
+   "word_tr": "Şato Kutlama Bayrağı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/coloring/coloring_feast_500/medium/castle_festive_banner_medium.svg",
+   "type": "coloring",
+   "theme": "coloring_feast_500",
+   "word_en": "Castle Festive Banner",
+   "word_tr": "Şato Kutlama Bayrağı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/coloring/coloring_feast_500/easy/feast_balloon_arch_easy.svg",
+   "type": "coloring",
+   "theme": "coloring_feast_500",
+   "word_en": "Feast Balloon Arch",
+   "word_tr": "Şölen Balon Kemeri",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/coloring/coloring_feast_500/medium/feast_balloon_arch_medium.svg",
+   "type": "coloring",
+   "theme": "coloring_feast_500",
+   "word_en": "Feast Balloon Arch",
+   "word_tr": "Şölen Balon Kemeri",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S25/ui/icons/castle_tower.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Castle Tower",
+   "word_tr": "Şato Kulesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S25/ui/icons/feast_brush_500.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "500th Paintbrush",
+   "word_tr": "500. Boyama Fırçası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S25/ui/icons/castle_banner.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Feast Banner",
+   "word_tr": "Şölen Bayrağı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S25/ui/icons/jubilee_crown.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Jubilee Crown",
+   "word_tr": "Jübile Tacı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S25/brand/brand_1250_pure_svg_castle.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "1,250 Pure SVG Quarter-Century Castle",
+   "word_tr": "1.250 Saf SVG · 25. Sprint Masal Şatosu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S25/brand/brand_500_coloring_116_poses.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "500 Coloring Pages · 116 Poses · 114 Icons",
+   "word_tr": "500 Boyama Sayfası · 116 Poz · 114 İkon",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

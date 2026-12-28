@@ -1,0 +1,637 @@
+{
+ "version": 1,
+ "source": "c8b9ff38-BDS_assets_S31.zip",
+ "sprint": "S31",
+ "items": [
+  {
+   "path": "assets/studio/S31/scenes/scene_sunny_balloon_valley.svg",
+   "type": "scene",
+   "theme": "balloon_festival",
+   "word_en": "Sunny Balloon Valley",
+   "word_tr": "Güneşli Balon Vadisi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S31/scenes/scene_rainbow_cloud_island.svg",
+   "type": "scene",
+   "theme": "balloon_festival",
+   "word_en": "Rainbow Cloud Island",
+   "word_tr": "Gökkuşağı Bulut Adası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S31/scenes/scene_wicker_basket_workshop.svg",
+   "type": "scene",
+   "theme": "balloon_festival",
+   "word_en": "Wicker Basket & Balloon Workshop",
+   "word_tr": "Hasır Sepet ve Balon Atölyesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S31/scenes/scene_90_rooms_140_poses_sky_feast.svg",
+   "type": "scene",
+   "theme": "balloon_festival",
+   "word_en": "90th Room & 140 Poses Sky Feast",
+   "word_tr": "90. Oda ve 140 Poz Gökyüzü Şöleni",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S31/characters/char_umi_balloon_pilot.svg",
+   "type": "character",
+   "theme": "cloud_island",
+   "word_en": "Balloon Pilot Umi",
+   "word_tr": "Balon Pilotu Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/characters/char_babi_cloud_binoculars.svg",
+   "type": "character",
+   "theme": "cloud_island",
+   "word_en": "Cloud Explorer Babi",
+   "word_tr": "Bulut Dürbünlü Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/characters/char_umi_70_rainbow_basket.svg",
+   "type": "character",
+   "theme": "cloud_island",
+   "word_en": "70th Pose Rainbow Basket Umi",
+   "word_tr": "70. Poz Gökkuşağı Sepetli Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/characters/char_babi_140_gold_balloon.svg",
+   "type": "character",
+   "theme": "cloud_island",
+   "word_en": "140th Pose Gold Balloon Babi",
+   "word_tr": "140. Poz Altın Balonlu Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/stickers/stk_sky_swallow_piril.svg",
+   "type": "sticker",
+   "theme": "cloud_island",
+   "word_en": "Sparkle Swallow",
+   "word_tr": "Kırlangıç Pırıl",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/stickers/stk_sky_cloud_lamb.svg",
+   "type": "sticker",
+   "theme": "cloud_island",
+   "word_en": "Fluffy Cloud Lamb",
+   "word_tr": "Bulut Kuzusu Pamuk",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/stickers/stk_sky_rainbow_parrot.svg",
+   "type": "sticker",
+   "theme": "cloud_island",
+   "word_en": "Rainbow Parrot",
+   "word_tr": "Gökkuşağı Papağanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/stickers/stk_sky_pelican_sail.svg",
+   "type": "sticker",
+   "theme": "cloud_island",
+   "word_en": "Little Sky Pelican",
+   "word_tr": "Minik Pelikan Yelken",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/stickers/stk_sky_glider_squirrel.svg",
+   "type": "sticker",
+   "theme": "cloud_island",
+   "word_en": "Glider Squirrel",
+   "word_tr": "Uçan Sincap Rüzgâr",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/stickers/stk_sky_star_gull.svg",
+   "type": "sticker",
+   "theme": "cloud_island",
+   "word_en": "Starlight Gull",
+   "word_tr": "Yıldız Martısı Mavi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/stickers/stk_balloon_rainbow_dome.svg",
+   "type": "sticker",
+   "theme": "balloon_festival",
+   "word_en": "Rainbow Balloon Dome",
+   "word_tr": "Gökkuşağı Balon Kubbesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/stickers/stk_balloon_wicker_basket.svg",
+   "type": "sticker",
+   "theme": "balloon_festival",
+   "word_en": "Wicker Pilot Basket",
+   "word_tr": "Hasır Pilot Sepeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/stickers/stk_balloon_warm_burner.svg",
+   "type": "sticker",
+   "theme": "balloon_festival",
+   "word_en": "Warm Sky Lantern Burner",
+   "word_tr": "Sıcak Hava Feneri",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/stickers/stk_balloon_wind_pinwheel.svg",
+   "type": "sticker",
+   "theme": "balloon_festival",
+   "word_en": "Sky Wind Pinwheel",
+   "word_tr": "Rüzgâr Gülü Bayrağı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/stickers/stk_balloon_cloud_spyglass.svg",
+   "type": "sticker",
+   "theme": "balloon_festival",
+   "word_en": "Cloud Island Spyglass",
+   "word_tr": "Bulut Dürbünü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/stickers/stk_balloon_90_gold_pennant.svg",
+   "type": "sticker",
+   "theme": "balloon_festival",
+   "word_en": "90th Room Golden Pennant",
+   "word_tr": "90. Oda Altın Flama",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/stickers/stk_badge_1550_pure_star.svg",
+   "type": "sticker",
+   "theme": "balloon_festival",
+   "word_en": "1,550 Pure SVG Star Badge",
+   "word_tr": "1.550 Saf SVG Yıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/stickers/stk_badge_140_poses_crown.svg",
+   "type": "sticker",
+   "theme": "balloon_festival",
+   "word_en": "140 Poses Golden Crown",
+   "word_tr": "140 Poz Altın Tacı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/stickers/stk_badge_90_rooms_crest.svg",
+   "type": "sticker",
+   "theme": "balloon_festival",
+   "word_en": "90th Live Room Crest",
+   "word_tr": "90. Canlı Oda Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/stickers/stk_badge_balloon_captain.svg",
+   "type": "sticker",
+   "theme": "balloon_festival",
+   "word_en": "Balloon Festival Captain",
+   "word_tr": "Balon Festivali Kaptanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/coloring/balloon_festival/easy/col_balloon_festival_rainbow_hot_balloon_easy.svg",
+   "type": "coloring",
+   "theme": "balloon_festival",
+   "word_en": "Rainbow Hot Air Balloon",
+   "word_tr": "Gökkuşağı Sıcak Hava Balonu",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/coloring/balloon_festival/medium/col_balloon_festival_rainbow_hot_balloon_medium.svg",
+   "type": "coloring",
+   "theme": "balloon_festival",
+   "word_en": "Rainbow Hot Air Balloon Detailed",
+   "word_tr": "Detaylı Gökkuşağı Sıcak Hava Balonu",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/coloring/balloon_festival/easy/col_balloon_festival_wicker_pilot_basket_easy.svg",
+   "type": "coloring",
+   "theme": "balloon_festival",
+   "word_en": "Wicker Pilot Basket",
+   "word_tr": "Hasır Pilot Sepeti",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/coloring/balloon_festival/medium/col_balloon_festival_wicker_pilot_basket_medium.svg",
+   "type": "coloring",
+   "theme": "balloon_festival",
+   "word_en": "Wicker Pilot Basket Detailed",
+   "word_tr": "Detaylı Hasır Pilot Sepeti",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/coloring/balloon_festival/easy/col_balloon_festival_balloon_launch_meadow_easy.svg",
+   "type": "coloring",
+   "theme": "balloon_festival",
+   "word_en": "Sunny Balloon Meadow",
+   "word_tr": "Güneşli Balon Vadisi",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/coloring/balloon_festival/medium/col_balloon_festival_balloon_launch_meadow_medium.svg",
+   "type": "coloring",
+   "theme": "balloon_festival",
+   "word_en": "Sunny Balloon Meadow Detailed",
+   "word_tr": "Detaylı Güneşli Balon Vadisi",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/coloring/balloon_festival/easy/col_balloon_festival_sky_pinwheel_flag_easy.svg",
+   "type": "coloring",
+   "theme": "balloon_festival",
+   "word_en": "Festival Breeze Pinwheel",
+   "word_tr": "Festival Rüzgâr Gülü",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/coloring/balloon_festival/medium/col_balloon_festival_sky_pinwheel_flag_medium.svg",
+   "type": "coloring",
+   "theme": "balloon_festival",
+   "word_en": "Festival Breeze Pinwheel Detailed",
+   "word_tr": "Detaylı Festival Rüzgâr Gülü",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/coloring/balloon_festival/easy/col_balloon_festival_festival_cloud_arch_easy.svg",
+   "type": "coloring",
+   "theme": "balloon_festival",
+   "word_en": "Balloon Festival Archway",
+   "word_tr": "Balon Şölen Kapısı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/coloring/balloon_festival/medium/col_balloon_festival_festival_cloud_arch_medium.svg",
+   "type": "coloring",
+   "theme": "balloon_festival",
+   "word_en": "Balloon Festival Archway Detailed",
+   "word_tr": "Detaylı Balon Şölen Kapısı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/coloring/cloud_island/easy/col_cloud_island_fluffy_cloud_island_easy.svg",
+   "type": "coloring",
+   "theme": "cloud_island",
+   "word_en": "Fluffy Cloud Island",
+   "word_tr": "Pofuduk Bulut Adası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/coloring/cloud_island/medium/col_cloud_island_fluffy_cloud_island_medium.svg",
+   "type": "coloring",
+   "theme": "cloud_island",
+   "word_en": "Fluffy Cloud Island Detailed",
+   "word_tr": "Detaylı Pofuduk Bulut Adası",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/coloring/cloud_island/easy/col_cloud_island_cloud_lamb_swing_easy.svg",
+   "type": "coloring",
+   "theme": "cloud_island",
+   "word_en": "Cloud Lamb & Rainbow Swing",
+   "word_tr": "Bulut Kuzusu ve Salıncak",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/coloring/cloud_island/medium/col_cloud_island_cloud_lamb_swing_medium.svg",
+   "type": "coloring",
+   "theme": "cloud_island",
+   "word_en": "Cloud Lamb & Rainbow Swing Detailed",
+   "word_tr": "Detaylı Bulut Kuzusu ve Salıncak",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/coloring/cloud_island/easy/col_cloud_island_rainbow_sky_bridge_easy.svg",
+   "type": "coloring",
+   "theme": "cloud_island",
+   "word_en": "Rainbow Sky Bridge",
+   "word_tr": "Gökkuşağı Bulut Köprüsü",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/coloring/cloud_island/medium/col_cloud_island_rainbow_sky_bridge_medium.svg",
+   "type": "coloring",
+   "theme": "cloud_island",
+   "word_en": "Rainbow Sky Bridge Detailed",
+   "word_tr": "Detaylı Gökkuşağı Bulut Köprüsü",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/coloring/cloud_island/easy/col_cloud_island_star_gull_lighthouse_easy.svg",
+   "type": "coloring",
+   "theme": "cloud_island",
+   "word_en": "Cloud Island Sky Beacon",
+   "word_tr": "Bulut Adası Işık Kulesi",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/coloring/cloud_island/medium/col_cloud_island_star_gull_lighthouse_medium.svg",
+   "type": "coloring",
+   "theme": "cloud_island",
+   "word_en": "Cloud Island Sky Beacon Detailed",
+   "word_tr": "Detaylı Bulut Adası Işık Kulesi",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/coloring/cloud_island/easy/col_cloud_island_grand_90_balloon_trophy_easy.svg",
+   "type": "coloring",
+   "theme": "cloud_island",
+   "word_en": "90th Room Balloon Trophy",
+   "word_tr": "90. Oda Balon Kupası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/coloring/cloud_island/medium/col_cloud_island_grand_90_balloon_trophy_medium.svg",
+   "type": "coloring",
+   "theme": "cloud_island",
+   "word_en": "90th Room Balloon Trophy Detailed",
+   "word_tr": "Detaylı 90. Oda Balon Kupası",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S31/ui/icons/hot_air_balloon_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Hot Air Balloon Icon",
+   "word_tr": "Sıcak Hava Balonu İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S31/ui/icons/cloud_island_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Cloud Island Icon",
+   "word_tr": "Bulut Adası İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S31/ui/icons/wicker_basket_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Wicker Basket Icon",
+   "word_tr": "Hasır Sepet İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S31/ui/icons/icon_140_pose_star.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "140 Poses Gold Star Icon",
+   "word_tr": "140 Poz Yıldızı İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S31/brand/brand_1550_pure_svg_140_poses_seal.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "1,550 Pure SVG & 140 Poses Seal",
+   "word_tr": "1.550 Saf SVG ve 140 Poz Altın Mührü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S31/brand/brand_90_rooms_balloon_festival_crest.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "90th Live Room Balloon Festival Crest",
+   "word_tr": "90. Canlı Oda Sıcak Hava Balonu Arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="520" r="420" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="352" cy="292" r="66" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="352" cy="292" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="672" cy="292" r="66" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="672" cy="292" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- 50th Golden Emblem Crown -->
+        <polygon points="396,286 436,178 512,244 588,178 628,286" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 198.0 L 520.8 219.9 L 544.3 221.5 L 526.3 236.6 L 532.0 259.5 L 512.0 247.0 L 492.0 259.5 L 497.7 236.6 L 479.7 221.5 L 503.2 219.9 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <circle cx="512" cy="445" r="180" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="492" rx="108" ry="82" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="445" cy="422" r="18" fill="#2B2A4C"/>
+        <circle cx="440" cy="416" r="6" fill="#FFFFFF"/>
+        <circle cx="579" cy="422" r="18" fill="#2B2A4C"/>
+        <circle cx="574" cy="416" r="6" fill="#FFFFFF"/>
+        <circle cx="395" cy="468" r="22" fill="#F48FB1"/>
+        <circle cx="629" cy="468" r="22" fill="#F48FB1"/>
+        <ellipse cx="512" cy="468" rx="24" ry="17" fill="#2B2A4C"/>
+        <path d="M 476 508 Q 512 544 548 508" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Gala Observatory Jacket -->
+        <rect x="352" y="608" width="320" height="266" rx="115" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="744" r="88" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 686.0 L 527.3 723.0 L 567.2 726.1 L 536.7 752.0 L 546.1 790.9 L 512.0 770.0 L 477.9 790.9 L 487.3 752.0 L 456.8 726.1 L 496.7 723.0 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Arms Holding Golden Star & Crescent -->
+        <ellipse cx="298" cy="656" rx="50" ry="86" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="726" cy="656" rx="50" ry="86" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 236.0 477.0 L 251.3 514.0 L 291.2 517.1 L 260.7 543.0 L 270.1 581.9 L 236.0 561.0 L 201.9 581.9 L 211.3 543.0 L 180.8 517.1 L 220.7 514.0 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(795,535) scale(0.72)">
+    <path d="M 16 -72 A 76 76 0 1 0 16 72 A 54 54 0 1 1 16 -72 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-18" cy="-12" r="8" fill="#2B2A4C"/>
+    <path d="M -28 16 Q -10 30 6 16" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

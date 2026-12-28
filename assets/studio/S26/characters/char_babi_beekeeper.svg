@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="520" r="420" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Babi Bear Ears -->
+        <circle cx="352" cy="295" r="66" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="352" cy="295" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="672" cy="295" r="66" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="672" cy="295" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Honeybee Hat -->
+        <ellipse cx="512" cy="272" rx="195" ry="44" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 385 268 Q 512 135 639 268 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 412 224 L 612 224 M 445 186 L 579 186" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Babi Head -->
+        <circle cx="512" cy="445" r="180" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="492" rx="108" ry="82" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="445" cy="422" r="18" fill="#2B2A4C"/>
+        <circle cx="440" cy="416" r="6" fill="#FFFFFF"/>
+        <circle cx="579" cy="422" r="18" fill="#2B2A4C"/>
+        <circle cx="574" cy="416" r="6" fill="#FFFFFF"/>
+        <circle cx="395" cy="468" r="22" fill="#F48FB1"/>
+        <circle cx="629" cy="468" r="22" fill="#F48FB1"/>
+        <ellipse cx="512" cy="468" rx="24" ry="17" fill="#2B2A4C"/>
+        <path d="M 476 508 Q 512 542 548 508" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Striped Beekeeper Overall -->
+        <rect x="352" y="605" width="320" height="270" rx="115" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="408" y="645" width="208" height="190" rx="36" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="445" cy="685" r="14" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="579" cy="685" r="14" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Arms & Honey Jar -->
+        <ellipse cx="315" cy="705" rx="50" ry="86" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="709" cy="705" rx="50" ry="86" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="655" y="620" width="112" height="122" rx="30" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="668" y="592" width="86" height="32" rx="12" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(275,455) scale(0.9)">
+    <ellipse cx="-12" cy="-24" rx="16" ry="22" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="14" cy="-24" rx="16" ry="22" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="4" rx="34" ry="24" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -10 -18 L -10 26 M 8 -19 L 8 27" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="-18" cy="0" r="4" fill="#2B2A4C"/>
+    <path d="M -24 9 Q -18 15 -11 9" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -28 -14 Q -36 -28 -44 -26 M -18 -18 Q -22 -32 -28 -32" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

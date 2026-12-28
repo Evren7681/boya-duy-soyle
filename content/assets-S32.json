@@ -1,0 +1,637 @@
+{
+ "version": 1,
+ "source": "16be31e4-BDS_assets_S32.zip",
+ "sprint": "S32",
+ "items": [
+  {
+   "path": "assets/studio/S32/scenes/scene_observatory_dome_hill.svg",
+   "type": "scene",
+   "theme": "mini_observatory",
+   "word_en": "Mini Observatory Dome Hill",
+   "word_tr": "Minik Gözlemevi Tepesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S32/scenes/scene_starry_camp_meadow.svg",
+   "type": "scene",
+   "theme": "mini_observatory",
+   "word_en": "Starry Camp Meadow",
+   "word_tr": "Yıldızlı Kamp Çayırı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S32/scenes/scene_telescope_workshop.svg",
+   "type": "scene",
+   "theme": "mini_observatory",
+   "word_en": "Telescope & Star Map Workshop",
+   "word_tr": "Teleskop ve Yıldız Haritası Atölyesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S32/scenes/scene_50th_emblem_1600_star_gala.svg",
+   "type": "scene",
+   "theme": "mini_observatory",
+   "word_en": "50th Emblem & 1,600 SVG Star Gala",
+   "word_tr": "50. Marka Arması ve 1.600 Saf SVG Yıldız Şöleni",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S32/characters/char_umi_telescope_gaze.svg",
+   "type": "character",
+   "theme": "starry_camp_hill",
+   "word_en": "Stargazer Umi",
+   "word_tr": "Teleskoplu Kâşif Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/characters/char_babi_camp_lantern.svg",
+   "type": "character",
+   "theme": "starry_camp_hill",
+   "word_en": "Lantern Camper Babi",
+   "word_tr": "Fenerli Kampçı Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/characters/char_umi_star_map_cape.svg",
+   "type": "character",
+   "theme": "starry_camp_hill",
+   "word_en": "72nd Pose Star Cape Umi",
+   "word_tr": "72. Poz Yıldız Pelerinli Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/characters/char_babi_50th_emblem_salute.svg",
+   "type": "character",
+   "theme": "starry_camp_hill",
+   "word_en": "144th Pose 50th Emblem Babi",
+   "word_tr": "144. Poz 50. Arma Yıldızlı Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/stickers/stk_obs_owl_pirpir.svg",
+   "type": "sticker",
+   "theme": "mini_observatory",
+   "word_en": "Little Observatory Owl",
+   "word_tr": "Minik Baykuş Pırpır",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/stickers/stk_obs_firefly_lamba.svg",
+   "type": "sticker",
+   "theme": "mini_observatory",
+   "word_en": "Glowing Firefly Lamba",
+   "word_tr": "Ateşböceği Lamba",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/stickers/stk_obs_hedgehog_pusula.svg",
+   "type": "sticker",
+   "theme": "mini_observatory",
+   "word_en": "Compass Hedgehog",
+   "word_tr": "Kirpi Pusula",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/stickers/stk_obs_fox_kasif.svg",
+   "type": "sticker",
+   "theme": "mini_observatory",
+   "word_en": "Explorer Fox",
+   "word_tr": "Tilki Kâşif",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/stickers/stk_obs_bunny_yildiz.svg",
+   "type": "sticker",
+   "theme": "mini_observatory",
+   "word_en": "Stargazer Bunny",
+   "word_tr": "Tavşan Yıldızcı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/stickers/stk_obs_deer_fener.svg",
+   "type": "sticker",
+   "theme": "mini_observatory",
+   "word_en": "Lantern Fawn",
+   "word_tr": "Geyik Fenerci",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/stickers/stk_camp_brass_telescope.svg",
+   "type": "sticker",
+   "theme": "starry_camp_hill",
+   "word_en": "Brass Telescope",
+   "word_tr": "Pirinç Teleskop",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/stickers/stk_camp_star_tent.svg",
+   "type": "sticker",
+   "theme": "starry_camp_hill",
+   "word_en": "Starry Camp Tent",
+   "word_tr": "Yıldız Çadırı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/stickers/stk_camp_lantern_garland.svg",
+   "type": "sticker",
+   "theme": "starry_camp_hill",
+   "word_en": "Paper Lantern Garland",
+   "word_tr": "Kâğıt Fener Dizisi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/stickers/stk_camp_constellation_map.svg",
+   "type": "sticker",
+   "theme": "starry_camp_hill",
+   "word_en": "Constellation Star Map",
+   "word_tr": "Takımyıldız Haritası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/stickers/stk_camp_cocoa_thermos.svg",
+   "type": "sticker",
+   "theme": "starry_camp_hill",
+   "word_en": "Warm Cocoa Thermos",
+   "word_tr": "Sıcak Kakao Termosu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/stickers/stk_camp_50_gold_banner.svg",
+   "type": "sticker",
+   "theme": "starry_camp_hill",
+   "word_en": "50th Emblem Golden Banner",
+   "word_tr": "50. Arma Altın Bayrağı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/stickers/stk_badge_1600_pure_svg_star.svg",
+   "type": "sticker",
+   "theme": "starry_camp_hill",
+   "word_en": "1,600 Pure SVG Star Badge",
+   "word_tr": "1.600 Saf SVG Yıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/stickers/stk_badge_50th_brand_emblem.svg",
+   "type": "sticker",
+   "theme": "starry_camp_hill",
+   "word_en": "50th Brand Emblem Gala Badge",
+   "word_tr": "50. Marka Arması Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/stickers/stk_badge_144_poses_crest.svg",
+   "type": "sticker",
+   "theme": "starry_camp_hill",
+   "word_en": "144 Poses Starry Crest",
+   "word_tr": "144 Poz Altın Arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/stickers/stk_badge_91_observatory_captain.svg",
+   "type": "sticker",
+   "theme": "starry_camp_hill",
+   "word_en": "91st Room Observatory Explorer",
+   "word_tr": "91. Oda Gözlemevi Kâşifi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/coloring/mini_observatory/easy/col_mini_observatory_observatory_dome_easy.svg",
+   "type": "coloring",
+   "theme": "mini_observatory",
+   "word_en": "Mini Observatory Dome",
+   "word_tr": "Minik Gözlemevi Kubbesi",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/coloring/mini_observatory/medium/col_mini_observatory_observatory_dome_medium.svg",
+   "type": "coloring",
+   "theme": "mini_observatory",
+   "word_en": "Mini Observatory Dome Detailed",
+   "word_tr": "Detaylı Minik Gözlemevi Kubbesi",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/coloring/mini_observatory/easy/col_mini_observatory_brass_telescope_easy.svg",
+   "type": "coloring",
+   "theme": "mini_observatory",
+   "word_en": "Brass Stargazer Telescope",
+   "word_tr": "Pirinç Yıldız Teleskobu",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/coloring/mini_observatory/medium/col_mini_observatory_brass_telescope_medium.svg",
+   "type": "coloring",
+   "theme": "mini_observatory",
+   "word_en": "Brass Stargazer Telescope Detailed",
+   "word_tr": "Detaylı Pirinç Yıldız Teleskobu",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/coloring/mini_observatory/easy/col_mini_observatory_smiling_crescent_moon_easy.svg",
+   "type": "coloring",
+   "theme": "mini_observatory",
+   "word_en": "Smiling Crescent Moon",
+   "word_tr": "Gülümseyen Ay Dede",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/coloring/mini_observatory/medium/col_mini_observatory_smiling_crescent_moon_medium.svg",
+   "type": "coloring",
+   "theme": "mini_observatory",
+   "word_en": "Smiling Crescent Moon Detailed",
+   "word_tr": "Detaylı Gülümseyen Ay Dede",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/coloring/mini_observatory/easy/col_mini_observatory_ringed_planet_saturn_easy.svg",
+   "type": "coloring",
+   "theme": "mini_observatory",
+   "word_en": "Friendly Ringed Planet",
+   "word_tr": "Dost Gezegen Satürn",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/coloring/mini_observatory/medium/col_mini_observatory_ringed_planet_saturn_medium.svg",
+   "type": "coloring",
+   "theme": "mini_observatory",
+   "word_en": "Friendly Ringed Planet Detailed",
+   "word_tr": "Detaylı Dost Gezegen Satürn",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/coloring/mini_observatory/easy/col_mini_observatory_constellation_compass_easy.svg",
+   "type": "coloring",
+   "theme": "mini_observatory",
+   "word_en": "Sky Constellation Compass",
+   "word_tr": "Gökyüzü Yıldız Pusulası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/coloring/mini_observatory/medium/col_mini_observatory_constellation_compass_medium.svg",
+   "type": "coloring",
+   "theme": "mini_observatory",
+   "word_en": "Sky Constellation Compass Detailed",
+   "word_tr": "Detaylı Gökyüzü Yıldız Pusulası",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/coloring/starry_camp_hill/easy/col_starry_camp_hill_starry_camp_tent_easy.svg",
+   "type": "coloring",
+   "theme": "starry_camp_hill",
+   "word_en": "Starry Hill Camp Tent",
+   "word_tr": "Yıldızlı Kamp Çadırı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/coloring/starry_camp_hill/medium/col_starry_camp_hill_starry_camp_tent_medium.svg",
+   "type": "coloring",
+   "theme": "starry_camp_hill",
+   "word_en": "Starry Hill Camp Tent Detailed",
+   "word_tr": "Detaylı Yıldızlı Kamp Çadırı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/coloring/starry_camp_hill/easy/col_starry_camp_hill_warm_camp_lantern_easy.svg",
+   "type": "coloring",
+   "theme": "starry_camp_hill",
+   "word_en": "Warm Camp Lantern",
+   "word_tr": "Sıcak Kamp Feneri",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/coloring/starry_camp_hill/medium/col_starry_camp_hill_warm_camp_lantern_medium.svg",
+   "type": "coloring",
+   "theme": "starry_camp_hill",
+   "word_en": "Warm Camp Lantern Detailed",
+   "word_tr": "Detaylı Sıcak Kamp Feneri",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/coloring/starry_camp_hill/easy/col_starry_camp_hill_firefly_glass_jar_easy.svg",
+   "type": "coloring",
+   "theme": "starry_camp_hill",
+   "word_en": "Firefly Star Jar",
+   "word_tr": "Ateşböceği Kavanozu",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/coloring/starry_camp_hill/medium/col_starry_camp_hill_firefly_glass_jar_medium.svg",
+   "type": "coloring",
+   "theme": "starry_camp_hill",
+   "word_en": "Firefly Star Jar Detailed",
+   "word_tr": "Detaylı Ateşböceği Kavanozu",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/coloring/starry_camp_hill/easy/col_starry_camp_hill_cozy_cocoa_mug_easy.svg",
+   "type": "coloring",
+   "theme": "starry_camp_hill",
+   "word_en": "Cozy Star Cocoa Mug",
+   "word_tr": "Yıldızlı Sıcak Kakao Kupası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/coloring/starry_camp_hill/medium/col_starry_camp_hill_cozy_cocoa_mug_medium.svg",
+   "type": "coloring",
+   "theme": "starry_camp_hill",
+   "word_en": "Cozy Star Cocoa Mug Detailed",
+   "word_tr": "Detaylı Yıldızlı Sıcak Kakao Kupası",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/coloring/starry_camp_hill/easy/col_starry_camp_hill_grand_50th_emblem_trophy_easy.svg",
+   "type": "coloring",
+   "theme": "starry_camp_hill",
+   "word_en": "50th Emblem Star Trophy",
+   "word_tr": "50. Marka Arması Yıldız Kupası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/coloring/starry_camp_hill/medium/col_starry_camp_hill_grand_50th_emblem_trophy_medium.svg",
+   "type": "coloring",
+   "theme": "starry_camp_hill",
+   "word_en": "50th Emblem Star Trophy Detailed",
+   "word_tr": "Detaylı 50. Marka Arması Yıldız Kupası",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S32/ui/icons/telescope_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Telescope Icon",
+   "word_tr": "Teleskop İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S32/ui/icons/camp_tent_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Starry Camp Tent Icon",
+   "word_tr": "Yıldızlı Kamp Çadırı İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S32/ui/icons/star_lantern_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Star Lantern Icon",
+   "word_tr": "Yıldız Feneri İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S32/ui/icons/icon_50th_emblem_star.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "50th Brand Emblem Star Icon",
+   "word_tr": "50. Marka Arması Yıldız İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S32/brand/brand_1600_svg_observatory_seal.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "1,600 Pure SVG Observatory Seal",
+   "word_tr": "1.600 Saf SVG Gözlemevi Altın Mührü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S32/brand/brand_50th_golden_emblem_gala.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "50th Golden Brand Emblem Crest",
+   "word_tr": "50. Marka Arması Altın Şölen Arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

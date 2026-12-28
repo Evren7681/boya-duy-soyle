@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="520" r="420" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="352" cy="292" r="66" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="352" cy="292" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="672" cy="292" r="66" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="672" cy="292" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Golden Star Crown -->
+        <polygon points="415,280 445,195 512,248 579,195 609,280" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="242" r="16" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <circle cx="512" cy="445" r="180" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="492" rx="108" ry="82" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="445" cy="422" r="18" fill="#2B2A4C"/>
+        <circle cx="440" cy="416" r="6" fill="#FFFFFF"/>
+        <circle cx="579" cy="422" r="18" fill="#2B2A4C"/>
+        <circle cx="574" cy="416" r="6" fill="#FFFFFF"/>
+        <circle cx="395" cy="468" r="22" fill="#F48FB1"/>
+        <circle cx="629" cy="468" r="22" fill="#F48FB1"/>
+        <ellipse cx="512" cy="468" rx="24" ry="17" fill="#2B2A4C"/>
+        <path d="M 472 508 Q 512 546 552 508" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Green Garden Vest -->
+        <rect x="352" y="605" width="320" height="270" rx="115" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 452 675 L 512 640 L 572 675 L 572 745 L 512 780 L 452 745 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Cheering Arms -->
+        <ellipse cx="310" cy="670" rx="48" ry="88" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="714" cy="670" rx="48" ry="88" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g><circle cx="308.1" cy="560.0" r="20.9" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="291.6" cy="588.7" r="20.9" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="258.4" cy="588.7" r="20.9" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="241.9" cy="560.0" r="20.9" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="258.4" cy="531.3" r="20.9" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="291.6" cy="531.3" r="20.9" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="275" cy="560" r="19.8" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(755,555) scale(1.05)">
+    <ellipse cx="-12" cy="-24" rx="16" ry="22" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="14" cy="-24" rx="16" ry="22" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="4" rx="34" ry="24" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -10 -18 L -10 26 M 8 -19 L 8 27" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="-18" cy="0" r="4" fill="#2B2A4C"/>
+    <path d="M -24 9 Q -18 15 -11 9" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -28 -14 Q -36 -28 -44 -26 M -18 -18 Q -22 -32 -28 -32" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

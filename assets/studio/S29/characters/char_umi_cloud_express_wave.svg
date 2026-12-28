@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="520" r="420" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="378" cy="245" rx="64" ry="120" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="378" cy="256" rx="32" ry="72" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="646" cy="245" rx="64" ry="120" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="646" cy="256" rx="32" ry="72" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <circle cx="512" cy="442" r="172" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="480" rx="112" ry="84" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="448" cy="422" r="18" fill="#2B2A4C"/>
+        <circle cx="443" cy="416" r="6" fill="#FFFFFF"/>
+        <circle cx="576" cy="422" r="18" fill="#2B2A4C"/>
+        <circle cx="571" cy="416" r="6" fill="#FFFFFF"/>
+        <circle cx="404" cy="468" r="20" fill="#F48FB1"/>
+        <circle cx="620" cy="468" r="20" fill="#F48FB1"/>
+        <ellipse cx="512" cy="460" rx="18" ry="12" fill="#2B2A4C"/>
+        <path d="M 476 498 Q 512 532 548 498" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Cloud Sweater -->
+        <rect x="366" y="598" width="292" height="272" rx="112" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(512,742) scale(0.95)">
+    <circle cx="-46" cy="10" r="34" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-12" r="46" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="48" cy="10" r="34" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-50" y="6" width="100" height="38" rx="18" fill="#FFFFFF" stroke="none"/>
+    <path d="M -68 38 L 68 38" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+        <!-- Arms Holding Green Signal Flag & Travel Bag -->
+        <ellipse cx="318" cy="686" rx="48" ry="84" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="706" cy="686" rx="48" ry="84" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 244 480 L 244 710" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="136" y="486" width="108" height="82" rx="14" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 190.0 503.0 L 196.5 518.1 L 212.8 519.6 L 200.5 530.4 L 204.1 546.4 L 190.0 538.0 L 175.9 546.4 L 179.5 530.4 L 167.2 519.6 L 183.5 518.1 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="706" y="726" width="128" height="96" rx="20" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

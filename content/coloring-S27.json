@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "e378b580-BDS_assets_S27.zip",
+ "sprint": "S27",
+ "pages": [
+  {
+   "id": "smiling_cupcake_easy",
+   "path": "assets/studio/S27/coloring/bakery_shop/easy/smiling_cupcake_easy.svg",
+   "theme": "bakery_shop",
+   "difficulty": "easy",
+   "word_en": "Smiling Cupcake (Easy)",
+   "word_tr": "Gülümseyen Kapkek (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "smiling_cupcake_medium",
+   "path": "assets/studio/S27/coloring/bakery_shop/medium/smiling_cupcake_medium.svg",
+   "theme": "bakery_shop",
+   "difficulty": "medium",
+   "word_en": "Smiling Cupcake (Medium)",
+   "word_tr": "Gülümseyen Kapkek (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "celebration_layer_cake_easy",
+   "path": "assets/studio/S27/coloring/bakery_shop/easy/celebration_layer_cake_easy.svg",
+   "theme": "bakery_shop",
+   "difficulty": "easy",
+   "word_en": "Celebration Layer Cake (Easy)",
+   "word_tr": "Kutlama Pastası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "celebration_layer_cake_medium",
+   "path": "assets/studio/S27/coloring/bakery_shop/medium/celebration_layer_cake_medium.svg",
+   "theme": "bakery_shop",
+   "difficulty": "medium",
+   "word_en": "Celebration Layer Cake (Medium)",
+   "word_tr": "Kutlama Pastası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "happy_croissant_basket_easy",
+   "path": "assets/studio/S27/coloring/bakery_shop/easy/happy_croissant_basket_easy.svg",
+   "theme": "bakery_shop",
+   "difficulty": "easy",
+   "word_en": "Happy Croissant Basket (Easy)",
+   "word_tr": "Mutlu Kruvasan Sepeti (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "happy_croissant_basket_medium",
+   "path": "assets/studio/S27/coloring/bakery_shop/medium/happy_croissant_basket_medium.svg",
+   "theme": "bakery_shop",
+   "difficulty": "medium",
+   "word_en": "Happy Croissant Basket (Medium)",
+   "word_tr": "Mutlu Kruvasan Sepeti (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "rainbow_sprinkle_donut_easy",
+   "path": "assets/studio/S27/coloring/bakery_shop/easy/rainbow_sprinkle_donut_easy.svg",
+   "theme": "bakery_shop",
+   "difficulty": "easy",
+   "word_en": "Rainbow Sprinkle Donut (Easy)",
+   "word_tr": "Gökkuşağı Donut (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "rainbow_sprinkle_donut_medium",
+   "path": "assets/studio/S27/coloring/bakery_shop/medium/rainbow_sprinkle_donut_medium.svg",
+   "theme": "bakery_shop",
+   "difficulty": "medium",
+   "word_en": "Rainbow Sprinkle Donut (Medium)",
+   "word_tr": "Gökkuşağı Donut (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "cozy_bakery_window_easy",
+   "path": "assets/studio/S27/coloring/bakery_shop/easy/cozy_bakery_window_easy.svg",
+   "theme": "bakery_shop",
+   "difficulty": "easy",
+   "word_en": "Cozy Bakery Window (Easy)",
+   "word_tr": "Sıcacık Pastane Vitrini (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "cozy_bakery_window_medium",
+   "path": "assets/studio/S27/coloring/bakery_shop/medium/cozy_bakery_window_medium.svg",
+   "theme": "bakery_shop",
+   "difficulty": "medium",
+   "word_en": "Cozy Bakery Window (Medium)",
+   "word_tr": "Sıcacık Pastane Vitrini (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "sunny_ice_cream_cart_easy",
+   "path": "assets/studio/S27/coloring/ice_cream_cart/easy/sunny_ice_cream_cart_easy.svg",
+   "theme": "ice_cream_cart",
+   "difficulty": "easy",
+   "word_en": "Sunny Ice Cream Cart (Easy)",
+   "word_tr": "Güneşli Dondurma Arabası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "sunny_ice_cream_cart_medium",
+   "path": "assets/studio/S27/coloring/ice_cream_cart/medium/sunny_ice_cream_cart_medium.svg",
+   "theme": "ice_cream_cart",
+   "difficulty": "medium",
+   "word_en": "Sunny Ice Cream Cart (Medium)",
+   "word_tr": "Güneşli Dondurma Arabası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "triple_scoop_cone_easy",
+   "path": "assets/studio/S27/coloring/ice_cream_cart/easy/triple_scoop_cone_easy.svg",
+   "theme": "ice_cream_cart",
+   "difficulty": "easy",
+   "word_en": "Triple Scoop Cone (Easy)",
+   "word_tr": "Üç Toplu Dondurma Külahı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "triple_scoop_cone_medium",
+   "path": "assets/studio/S27/coloring/ice_cream_cart/medium/triple_scoop_cone_medium.svg",
+   "theme": "ice_cream_cart",
+   "difficulty": "medium",
+   "word_en": "Triple Scoop Cone (Medium)",
+   "word_tr": "Üç Toplu Dondurma Külahı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "fruit_popsicle_trio_easy",
+   "path": "assets/studio/S27/coloring/ice_cream_cart/easy/fruit_popsicle_trio_easy.svg",
+   "theme": "ice_cream_cart",
+   "difficulty": "easy",
+   "word_en": "Fruit Popsicle Trio (Easy)",
+   "word_tr": "Meyveli Çubuk Dondurma (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "fruit_popsicle_trio_medium",
+   "path": "assets/studio/S27/coloring/ice_cream_cart/medium/fruit_popsicle_trio_medium.svg",
+   "theme": "ice_cream_cart",
+   "difficulty": "medium",
+   "word_en": "Fruit Popsicle Trio (Medium)",
+   "word_tr": "Meyveli Çubuk Dondurma (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "sundae_cherry_bowl_easy",
+   "path": "assets/studio/S27/coloring/ice_cream_cart/easy/sundae_cherry_bowl_easy.svg",
+   "theme": "ice_cream_cart",
+   "difficulty": "easy",
+   "word_en": "Sundae Cherry Bowl (Easy)",
+   "word_tr": "Kirazlı Dondurma Kâsesi (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "sundae_cherry_bowl_medium",
+   "path": "assets/studio/S27/coloring/ice_cream_cart/medium/sundae_cherry_bowl_medium.svg",
+   "theme": "ice_cream_cart",
+   "difficulty": "medium",
+   "word_en": "Sundae Cherry Bowl (Medium)",
+   "word_tr": "Kirazlı Dondurma Kâsesi (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "striped_umbrella_stand_easy",
+   "path": "assets/studio/S27/coloring/ice_cream_cart/easy/striped_umbrella_stand_easy.svg",
+   "theme": "ice_cream_cart",
+   "difficulty": "easy",
+   "word_en": "Striped Umbrella Stand (Easy)",
+   "word_tr": "Çizgili Şemsiyeli Tezgâh (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "striped_umbrella_stand_medium",
+   "path": "assets/studio/S27/coloring/ice_cream_cart/medium/striped_umbrella_stand_medium.svg",
+   "theme": "ice_cream_cart",
+   "difficulty": "medium",
+   "word_en": "Striped Umbrella Stand (Medium)",
+   "word_tr": "Çizgili Şemsiyeli Tezgâh (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  }
+ ]
+}

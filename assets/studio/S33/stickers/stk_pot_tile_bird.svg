@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<circle cx="256" cy="256" r="226" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="246" cy="276" rx="116" ry="96" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="108,266 156,226 156,306" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="236" cy="296" rx="68" ry="44" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="354,256 410,276 354,296" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="316" cy="246" r="14" fill="#2B2A4C"/>
+        <circle cx="312" cy="242" r="5" fill="#FFFFFF"/>
+        <path d="M 236.0 272.0 L 242.5 287.1 L 258.8 288.6 L 246.5 299.4 L 250.1 315.4 L 236.0 307.0 L 221.9 315.4 L 225.5 299.4 L 213.2 288.6 L 229.5 287.1 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

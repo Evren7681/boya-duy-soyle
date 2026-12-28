@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" fill="#4A90E2"/>
+    <path d="M 0 0 L 1600 0 L 1600 260 Q 1200 320 800 260 Q 400 200 0 260 Z" fill="#BFE3F5"/>
+
+    <!-- Underwater Festive Bunting Banner -->
+    <path d="M 140 178 L 1460 178" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="160,178 310,178 235,272" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="320,178 470,178 395,272" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="480,178 630,178 555,272" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="640,178 790,178 715,272" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="800,178 950,178 875,272" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="960,178 1110,178 1035,272" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1120,178 1270,178 1195,272" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1280,178 1430,178 1355,272" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Sandy Festival Stage -->
+    <path d="M 0 745 Q 400 660 800 735 Q 1200 810 1600 715 L 1600 1000 L 0 1000 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Center 1,400 Milestone Pearl Arch -->
+    <path d="M 520 790 L 520 490 Q 520 290 800 290 Q 1080 290 1080 490 L 1080 790" fill="none" stroke="#FFD45C" stroke-width="6"/>
+    <circle cx="800" cy="485" r="142" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="800" cy="485" r="102" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 800.0 409.0 L 820.0 457.5 L 872.3 461.5 L 832.3 495.5 L 844.7 546.5 L 800.0 519.0 L 755.3 546.5 L 767.7 495.5 L 727.7 461.5 L 780.0 457.5 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Escorting Mini Submarines & Corals -->
+    <g transform="translate(315,520) scale(1.25)">
+    <path d="M -12 -46 L -12 -82 L 20 -82 L 20 -68 L 4 -68 L 4 -46 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-32" y="-52" width="64" height="32" rx="14" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="88" ry="46" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="-86,0 -116,-26 -116,26" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-26" cy="0" r="18" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="22" cy="0" r="18" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1285,520) scale(1.25)">
+    <path d="M -12 -46 L -12 -82 L 20 -82 L 20 -68 L 4 -68 L 4 -46 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-32" y="-52" width="64" height="32" rx="14" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="88" ry="46" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="-86,0 -116,-26 -116,26" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-26" cy="0" r="18" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="22" cy="0" r="18" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(220,745) scale(1.35)">
+    <path d="M -20 60 L -20 10 Q -52 0 -52 -32 Q -52 -52 -34 -52 Q -18 -52 -18 -24 L -18 -62 Q -18 -84 0 -84 Q 18 -84 18 -62 L 18 -20 Q 22 -48 40 -48 Q 56 -48 56 -28 Q 56 4 20 14 L 20 60 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1380,745) scale(1.35)">
+    <path d="M -20 60 L -20 10 Q -52 0 -52 -32 Q -52 -52 -34 -52 Q -18 -52 -18 -24 L -18 -62 Q -18 -84 0 -84 Q 18 -84 18 -62 L 18 -20 Q 22 -48 40 -48 Q 56 -48 56 -28 Q 56 4 20 14 L 20 60 Z" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Festival Bubbles & Stars -->
+    <g transform="translate(505,360) scale(1.15)">
+    <circle cx="0" cy="0" r="24" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="-36" r="16" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-20" cy="-54" r="12" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1095,360) scale(1.15)">
+    <circle cx="0" cy="0" r="24" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="-36" r="16" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-20" cy="-54" r="12" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <path d="M 620.0 796.0 L 631.8 823.8 L 661.8 826.4 L 639.0 846.2 L 645.9 875.6 L 620.0 860.0 L 594.1 875.6 L 601.0 846.2 L 578.2 826.4 L 608.2 823.8 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 800.0 803.0 L 814.1 835.6 L 849.5 838.9 L 822.8 862.4 L 830.6 897.1 L 800.0 879.0 L 769.4 897.1 L 777.2 862.4 L 750.5 838.9 L 785.9 835.6 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 980.0 796.0 L 991.8 823.8 L 1021.8 826.4 L 999.0 846.2 L 1005.9 875.6 L 980.0 860.0 L 954.1 875.6 L 961.0 846.2 L 938.2 826.4 L 968.2 823.8 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

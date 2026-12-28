@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="520" r="420" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="352" cy="292" r="66" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="352" cy="292" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="672" cy="292" r="66" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="672" cy="292" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Grand 1,500 Golden Star Crown -->
+        <polygon points="396,286 436,178 512,244 588,178 628,286" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 198.0 L 520.8 219.9 L 544.3 221.5 L 526.3 236.6 L 532.0 259.5 L 512.0 247.0 L 492.0 259.5 L 497.7 236.6 L 479.7 221.5 L 503.2 219.9 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <circle cx="512" cy="445" r="180" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="492" rx="108" ry="82" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="445" cy="422" r="18" fill="#2B2A4C"/>
+        <circle cx="440" cy="416" r="6" fill="#FFFFFF"/>
+        <circle cx="579" cy="422" r="18" fill="#2B2A4C"/>
+        <circle cx="574" cy="416" r="6" fill="#FFFFFF"/>
+        <circle cx="395" cy="468" r="22" fill="#F48FB1"/>
+        <circle cx="629" cy="468" r="22" fill="#F48FB1"/>
+        <ellipse cx="512" cy="468" rx="24" ry="17" fill="#2B2A4C"/>
+        <path d="M 476 508 Q 512 544 548 508" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Grand Festival Cape Jacket -->
+        <rect x="352" y="608" width="320" height="266" rx="115" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="420" y="644" width="184" height="198" rx="40" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 684.0 L 527.9 722.2 L 569.1 725.5 L 537.7 752.3 L 547.3 792.5 L 512.0 771.0 L 476.7 792.5 L 486.3 752.3 L 454.9 725.5 L 496.1 722.2 Z" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Celebrating Arms & Star Wands -->
+        <ellipse cx="298" cy="656" rx="50" ry="86" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="726" cy="656" rx="50" ry="86" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 236.0 473.0 L 252.5 512.3 L 295.0 515.8 L 262.6 543.7 L 272.4 585.2 L 236.0 563.0 L 199.6 585.2 L 209.4 543.7 L 177.0 515.8 L 219.5 512.3 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 788.0 473.0 L 804.5 512.3 L 847.0 515.8 L 814.6 543.7 L 824.4 585.2 L 788.0 563.0 L 751.6 585.2 L 761.4 543.7 L 729.0 515.8 L 771.5 512.3 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<polygon points="348,660 270,940 420,860 500,940 512,660" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="676,660 754,940 604,860 524,940 512,660" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 90.0 L 578.0 188.7 L 684.5 136.2 L 692.3 254.7 L 810.8 262.5 L 758.3 369.0 L 857.0 435.0 L 758.3 501.0 L 810.8 607.5 L 692.3 615.3 L 684.5 733.8 L 578.0 681.3 L 512.0 780.0 L 446.0 681.3 L 339.5 733.8 L 331.7 615.3 L 213.2 607.5 L 265.7 501.0 L 167.0 435.0 L 265.7 369.0 L 213.2 262.5 L 331.7 254.7 L 339.5 136.2 L 446.0 188.7 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="435" r="245" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="435" r="192" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(526,452) scale(1.55)">
+    <path d="M -12 -46 L -12 -82 L 20 -82 L 20 -68 L 4 -68 L 4 -46 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-32" y="-52" width="64" height="32" rx="14" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="88" ry="46" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="-86,0 -116,-26 -116,26" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-26" cy="0" r="18" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="22" cy="0" r="18" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+        <path d="M 512.0 184.0 L 524.9 214.2 L 557.7 217.2 L 532.9 238.8 L 540.2 270.8 L 512.0 254.0 L 483.8 270.8 L 491.1 238.8 L 466.3 217.2 L 499.1 214.2 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

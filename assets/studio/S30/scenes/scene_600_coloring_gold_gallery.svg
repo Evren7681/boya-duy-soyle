@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" fill="#FFF4CC"/>
+    <rect x="0" y="690" width="1600" height="310" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Three Golden Gallery Art Frames -->
+    <rect x="155" y="195" width="350" height="365" rx="28" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="195" y="235" width="270" height="285" rx="18" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(330,395) scale(0.85)">
+    <!-- Canopy -->
+    <circle cx="-86" cy="-58" r="62" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="86" cy="-58" r="62" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-102" r="76" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Trunk -->
+    <rect x="-42" y="28" width="84" height="122" rx="16" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Wooden Deck -->
+    <rect x="-112" y="20" width="224" height="24" rx="10" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- House Cabin -->
+    <rect x="-78" y="-76" width="156" height="96" rx="14" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="-98,-72 0,-138 98,-72" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Door & Round Window -->
+    <rect x="-24" y="-34" width="48" height="54" rx="20" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-48" cy="-42" r="18" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="48" cy="-42" r="18" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -120.0 L 4.7 -108.5 L 17.1 -107.6 L 7.6 -99.5 L 10.6 -87.4 L 0.0 -94.0 L -10.6 -87.4 L -7.6 -99.5 L -17.1 -107.6 L -4.7 -108.5 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <rect x="615" y="145" width="370" height="415" rx="28" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="655" y="185" width="290" height="335" rx="18" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 800.0 233.0 L 829.4 304.5 L 906.5 310.4 L 847.6 360.5 L 865.8 435.6 L 800.0 395.0 L 734.2 435.6 L 752.4 360.5 L 693.5 310.4 L 770.6 304.5 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="1095" y="195" width="350" height="365" rx="28" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1135" y="235" width="270" height="285" rx="18" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(1270,375) scale(1.45)">
+    <path d="M -28 -52 Q 0 -86 28 -52" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-40" y="-52" width="80" height="18" rx="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-34" y="-34" width="68" height="76" rx="14" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-44" y="42" width="88" height="18" rx="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -20.0 L 6.5 -4.9 L 22.8 -3.4 L 10.5 7.4 L 14.1 23.4 L 0.0 15.0 L -14.1 23.4 L -10.5 7.4 L -22.8 -3.4 L -6.5 -4.9 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Artist Painting Workbench -->
+    <rect x="330" y="655" width="940" height="48" rx="16" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="385" y="703" width="38" height="175" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1177" y="703" width="38" height="175" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Rainbow Paint Pots & Golden Brushes -->
+    <rect x="475" y="575" width="76" height="80" rx="16" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="595" y="575" width="76" height="80" rx="16" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="715" y="575" width="76" height="80" rx="16" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="835" y="575" width="76" height="80" rx="16" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(1035,595) scale(1.15)">
+    <rect x="-16" y="-10" width="32" height="92" rx="14" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-22" y="-36" width="44" height="30" rx="8" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -20 -36 C -26 -72 0 -92 0 -92 C 0 -92 26 -72 20 -36 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1125,595) scale(1.15)">
+    <rect x="-16" y="-10" width="32" height="92" rx="14" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-22" y="-36" width="44" height="30" rx="8" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -20 -36 C -26 -72 0 -92 0 -92 C 0 -92 26 -72 20 -36 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

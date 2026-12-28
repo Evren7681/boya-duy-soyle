@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="540" r="395" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Soft Royal Cape -->
+  <path d="M 330 580 Q 255 775 295 885 H 729 Q 769 775 694 580 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Umi Body -->
+  <path d="M 358 610 Q 512 560 666 610 L 696 860 Q 512 908 328 860 Z" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="342" cy="690" rx="52" ry="38" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="682" cy="690" rx="52" ry="38" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Umi Head & Ears -->
+  <circle cx="368" cy="318" r="56" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="368" cy="318" r="28" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="656" cy="318" r="56" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="656" cy="318" r="28" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="512" cy="435" r="172" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 356 385 Q 512 248 668 385 Q 595 335 512 345 Q 428 335 356 385 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Friendly Eyes & Smile -->
+  <circle cx="445" cy="442" r="20" fill="#2B2A4C"/>
+  <circle cx="452" cy="435" r="6" fill="#FFFFFF"/>
+  <circle cx="579" cy="442" r="20" fill="#2B2A4C"/>
+  <circle cx="586" cy="435" r="6" fill="#FFFFFF"/>
+  <circle cx="395" cy="482" r="22" fill="#F48FB1"/>
+  <circle cx="629" cy="482" r="22" fill="#F48FB1"/>
+  <path d="M 468 498 Q 512 544 556 498" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  
+          <ellipse cx="512" cy="272" rx="145" ry="54" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="512" cy="212" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        
+  
+          <!-- Palette -->
+          <ellipse cx="282" cy="720" rx="92" ry="68" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="242" cy="705" r="16" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="282" cy="685" r="16" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="322" cy="705" r="16" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="282" cy="748" r="16" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Paintbrush -->
+          <rect x="692" y="545" width="30" height="210" rx="14" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 686 550 Q 707 475 728 550 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

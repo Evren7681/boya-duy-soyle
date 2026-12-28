@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<polygon points="348,660 270,940 420,860 500,940 512,660" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="676,660 754,940 604,860 524,940 512,660" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 80.0 L 580.6 179.0 L 689.5 127.6 L 699.4 247.6 L 819.4 257.5 L 768.0 366.4 L 867.0 435.0 L 768.0 503.6 L 819.4 612.5 L 699.4 622.4 L 689.5 742.4 L 580.6 691.0 L 512.0 790.0 L 443.4 691.0 L 334.5 742.4 L 324.6 622.4 L 204.6 612.5 L 256.0 503.6 L 157.0 435.0 L 256.0 366.4 L 204.6 257.5 L 324.6 247.6 L 334.5 127.6 L 443.4 179.0 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="435" r="248" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="435" r="196" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(512,455) scale(1.28)">
+    <!-- Wooden Wheel Stand -->
+    <rect x="-105" y="42" width="210" height="32" rx="14" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-76" y="74" width="28" height="62" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="48" y="74" width="28" height="62" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Spinning Wheel Platter -->
+    <ellipse cx="0" cy="36" rx="94" ry="22" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Clay Vase on Wheel -->
+    <path d="M -36 -66 Q -68 -14 -48 34 L 48 34 Q 68 -14 36 -66 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-46" y="-82" width="92" height="22" rx="10" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -52 -6 Q 0 12 52 -6" fill="none" stroke="#FFF4CC" stroke-width="6"/>
+  </g>
+</svg>

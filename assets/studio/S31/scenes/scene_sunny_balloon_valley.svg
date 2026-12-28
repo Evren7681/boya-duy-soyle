@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" fill="#BFE3F5"/>
+    <circle cx="1410" cy="145" r="88" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(260,175) scale(1.35)">
+    <circle cx="-48" cy="10" r="36" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-14" r="48" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="48" cy="10" r="36" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-52" y="6" width="104" height="38" rx="18" fill="#FFFFFF" stroke="none"/>
+    <path d="M -70 38 L 70 38" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(960,130) scale(1.25)">
+    <circle cx="-48" cy="10" r="36" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-14" r="48" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="48" cy="10" r="36" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-52" y="6" width="104" height="38" rx="18" fill="#FFFFFF" stroke="none"/>
+    <path d="M -70 38 L 70 38" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Distant Lavender & Mint Valley Hills -->
+    <path d="M 0 725 Q 380 565 820 690 Q 1240 800 1600 620 L 1600 1000 L 0 1000 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 805 Q 480 685 1020 795 Q 1340 860 1600 745 L 1600 1000 L 0 1000 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Festival Bunting Posts -->
+    <rect x="145" y="695" width="24" height="175" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1431" y="695" width="24" height="175" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 160 720 Q 800 810 1440 720" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="315,745 415,755 360,830" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="555,765 655,770 605,845" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="945,770 1045,765 995,845" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="1185,755 1285,745 1240,830" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Three Floating Hot Air Balloons -->
+    <g transform="translate(340,395) scale(1.45)">
+    <!-- Balloon Envelope -->
+    <path d="M -86 -26 C -86 -108 86 -108 86 -26 C 86 24 44 64 28 84 L -28 84 C -44 64 -86 24 -86 -26 Z" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Center Stripe -->
+    <path d="M -32 -84 C -44 -28 -36 32 -14 84 L 14 84 C 36 32 44 -28 32 -84 C 12 -90 -12 -90 -32 -84 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Decorative Band -->
+    <rect x="-78" y="-36" width="156" height="24" rx="12" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Ropes -->
+    <path d="M -22 84 L -20 116 M 22 84 L 20 116" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Wicker Basket -->
+    <rect x="-32" y="114" width="64" height="44" rx="12" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-36" y="110" width="72" height="14" rx="6" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(800,335) scale(2.05)">
+    <!-- Balloon Envelope -->
+    <path d="M -86 -26 C -86 -108 86 -108 86 -26 C 86 24 44 64 28 84 L -28 84 C -44 64 -86 24 -86 -26 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Center Stripe -->
+    <path d="M -32 -84 C -44 -28 -36 32 -14 84 L 14 84 C 36 32 44 -28 32 -84 C 12 -90 -12 -90 -32 -84 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Decorative Band -->
+    <rect x="-78" y="-36" width="156" height="24" rx="12" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Ropes -->
+    <path d="M -22 84 L -20 116 M 22 84 L 20 116" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Wicker Basket -->
+    <rect x="-32" y="114" width="64" height="44" rx="12" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-36" y="110" width="72" height="14" rx="6" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1245,420) scale(1.35)">
+    <!-- Balloon Envelope -->
+    <path d="M -86 -26 C -86 -108 86 -108 86 -26 C 86 24 44 64 28 84 L -28 84 C -44 64 -86 24 -86 -26 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Center Stripe -->
+    <path d="M -32 -84 C -44 -28 -36 32 -14 84 L 14 84 C 36 32 44 -28 32 -84 C 12 -90 -12 -90 -32 -84 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Decorative Band -->
+    <rect x="-78" y="-36" width="156" height="24" rx="12" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Ropes -->
+    <path d="M -22 84 L -20 116 M 22 84 L 20 116" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Wicker Basket -->
+    <rect x="-32" y="114" width="64" height="44" rx="12" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-36" y="110" width="72" height="14" rx="6" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Valley Pinwheels -->
+    <g transform="translate(255,795) scale(0.9)">
+    <rect x="-8" y="0" width="16" height="118" rx="8" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 0 L 0 -64 Q 46 -64 46 -18 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 0 L 64 0 Q 64 46 18 46 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 0 L 0 64 Q -46 64 -46 18 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 0 L -64 0 Q -64 -46 -18 -46 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="16" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1345,795) scale(0.9)">
+    <rect x="-8" y="0" width="16" height="118" rx="8" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 0 L 0 -64 Q 46 -64 46 -18 Z" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 0 L 64 0 Q 64 46 18 46 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 0 L 0 64 Q -46 64 -46 18 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 0 L -64 0 Q -64 -46 -18 -46 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="16" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

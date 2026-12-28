@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="520" r="420" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 245.0 219.0 L 254.4 242.1 L 279.2 243.9 L 260.2 259.9 L 266.2 284.1 L 245.0 271.0 L 223.8 284.1 L 229.8 259.9 L 210.8 243.9 L 235.6 242.1 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 785.0 205.0 L 795.6 230.4 L 823.0 232.6 L 802.1 250.6 L 808.5 277.4 L 785.0 263.0 L 761.5 277.4 L 767.9 250.6 L 747.0 232.6 L 774.4 230.4 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <ellipse cx="372" cy="256" rx="64" ry="118" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="372" cy="268" rx="32" ry="70" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="652" cy="256" rx="64" ry="118" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="652" cy="268" rx="32" ry="70" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Starry Astronomer Beret -->
+        <ellipse cx="512" cy="285" rx="154" ry="62" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 241.0 L 520.8 262.9 L 544.3 264.5 L 526.3 279.6 L 532.0 302.5 L 512.0 290.0 L 492.0 302.5 L 497.7 279.6 L 479.7 264.5 L 503.2 262.9 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Umi Face -->
+        <circle cx="512" cy="456" r="170" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="496" rx="110" ry="82" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="448" cy="434" r="18" fill="#2B2A4C"/>
+        <circle cx="443" cy="428" r="6" fill="#FFFFFF"/>
+        <circle cx="576" cy="434" r="18" fill="#2B2A4C"/>
+        <circle cx="571" cy="428" r="6" fill="#FFFFFF"/>
+        <circle cx="404" cy="478" r="20" fill="#F48FB1"/>
+        <circle cx="620" cy="478" r="20" fill="#F48FB1"/>
+        <ellipse cx="512" cy="472" rx="18" ry="12" fill="#2B2A4C"/>
+        <path d="M 476 508 Q 512 542 548 508" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Observatory Sweater & Brass Telescope -->
+        <rect x="366" y="610" width="292" height="264" rx="110" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 694.0 L 524.9 724.2 L 557.7 727.2 L 532.9 748.8 L 540.2 780.8 L 512.0 764.0 L 483.8 780.8 L 491.1 748.8 L 466.3 727.2 L 499.1 724.2 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="318" cy="692" rx="48" ry="84" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="706" cy="662" rx="48" ry="84" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(785,650) scale(0.95)">
+    <!-- Wooden Tripod Legs -->
+    <path d="M 0 16 L -58 118 M 0 16 L 58 118 M 0 16 L 0 122" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="14" r="22" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Brass Telescope Tube -->
+    <g transform="translate(0,-12) rotate(-26)">
+      <rect x="-86" y="-26" width="168" height="52" rx="18" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="46" y="-34" width="52" height="68" rx="14" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-102" y="-18" width="28" height="36" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="96" cy="0" r="18" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

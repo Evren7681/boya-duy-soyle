@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" fill="#4A90E2"/>
+    <!-- Pastel Water Shimmer Bands -->
+    <path d="M 0 140 Q 400 90 800 140 Q 1200 190 1600 140 L 1600 320 Q 1200 370 800 320 Q 400 270 0 320 Z" fill="#BFE3F5"/>
+    <path d="M 0 420 Q 420 370 840 420 Q 1220 470 1600 420 L 1600 540 Q 1220 590 840 540 Q 420 490 0 540 Z" fill="#A3E2C8"/>
+
+    <!-- Seafloor Dunes -->
+    <path d="M 0 725 Q 400 640 800 725 Q 1200 810 1600 705 L 1600 1000 L 0 1000 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Giant Open Pearl Clam in Center -->
+    <g transform="translate(800,720)">
+      <path d="M -230 20 Q -210 -150 0 -175 Q 210 -150 230 20 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M -240 20 Q 0 120 240 20 Z" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-28" r="78" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="-22" cy="-50" r="18" fill="#FFF4CC"/>
+    </g>
+
+    <!-- Surrounding Garden Corals & Kelp -->
+    <g transform="translate(245,695) scale(1.55)">
+    <path d="M -20 60 L -20 10 Q -52 0 -52 -32 Q -52 -52 -34 -52 Q -18 -52 -18 -24 L -18 -62 Q -18 -84 0 -84 Q 18 -84 18 -62 L 18 -20 Q 22 -48 40 -48 Q 56 -48 56 -28 Q 56 4 20 14 L 20 60 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(455,730) scale(1.15)">
+    <path d="M -20 60 L -20 10 Q -52 0 -52 -32 Q -52 -52 -34 -52 Q -18 -52 -18 -24 L -18 -62 Q -18 -84 0 -84 Q 18 -84 18 -62 L 18 -20 Q 22 -48 40 -48 Q 56 -48 56 -28 Q 56 4 20 14 L 20 60 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1145,730) scale(1.15)">
+    <path d="M -20 60 L -20 10 Q -52 0 -52 -32 Q -52 -52 -34 -52 Q -18 -52 -18 -24 L -18 -62 Q -18 -84 0 -84 Q 18 -84 18 -62 L 18 -20 Q 22 -48 40 -48 Q 56 -48 56 -28 Q 56 4 20 14 L 20 60 Z" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1355,695) scale(1.55)">
+    <path d="M -20 60 L -20 10 Q -52 0 -52 -32 Q -52 -52 -34 -52 Q -18 -52 -18 -24 L -18 -62 Q -18 -84 0 -84 Q 18 -84 18 -62 L 18 -20 Q 22 -48 40 -48 Q 56 -48 56 -28 Q 56 4 20 14 L 20 60 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Giant Floating Rainbow Bubbles -->
+    <circle cx="380" cy="315" r="78" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="356" cy="292" r="20" fill="#BFE3F5"/>
+    <circle cx="800" cy="245" r="96" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 800.0 201.0 L 811.8 228.8 L 841.8 231.4 L 819.0 251.2 L 825.9 280.6 L 800.0 265.0 L 774.1 280.6 L 781.0 251.2 L 758.2 231.4 L 788.2 228.8 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1220" cy="320" r="74" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1198" cy="298" r="18" fill="#F48FB1"/>
+
+    <g transform="translate(585,425) scale(1.05)">
+    <polygon points="-54,0 -88,-30 -88,30" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="56" ry="36" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -8 -34 Q 8 -60 24 -32 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="-8" r="8" fill="#2B2A4C"/>
+    <circle cx="27" cy="-11" r="3" fill="#FFFFFF"/>
+    <path d="M 28 10 Q 38 18 46 10" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1035,435) scale(1.05)">
+    <polygon points="-54,0 -88,-30 -88,30" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="56" ry="36" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -8 -34 Q 8 -60 24 -32 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="-8" r="8" fill="#2B2A4C"/>
+    <circle cx="27" cy="-11" r="3" fill="#FFFFFF"/>
+    <path d="M 28 10 Q 38 18 46 10" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(640,620) scale(1)">
+    <circle cx="0" cy="0" r="24" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="-36" r="16" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-20" cy="-54" r="12" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(960,615) scale(1)">
+    <circle cx="0" cy="0" r="24" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="-36" r="16" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-20" cy="-54" r="12" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

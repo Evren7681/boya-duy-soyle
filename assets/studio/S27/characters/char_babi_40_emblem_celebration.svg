@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="520" r="420" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="352" cy="292" r="66" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="352" cy="292" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="672" cy="292" r="66" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="672" cy="292" r="34" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Golden 40th Feast Crown -->
+        <polygon points="410,282 442,188 512,246 582,188 614,282" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="240" r="18" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <circle cx="512" cy="445" r="180" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="492" rx="108" ry="82" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="445" cy="422" r="18" fill="#2B2A4C"/>
+        <circle cx="440" cy="416" r="6" fill="#FFFFFF"/>
+        <circle cx="579" cy="422" r="18" fill="#2B2A4C"/>
+        <circle cx="574" cy="416" r="6" fill="#FFFFFF"/>
+        <circle cx="395" cy="468" r="22" fill="#F48FB1"/>
+        <circle cx="629" cy="468" r="22" fill="#F48FB1"/>
+        <ellipse cx="512" cy="468" rx="24" ry="17" fill="#2B2A4C"/>
+        <path d="M 472 508 Q 512 546 552 508" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Celebration Jacket with Golden Shield -->
+        <rect x="352" y="605" width="320" height="270" rx="115" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="738" r="76" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 690.0 L 524.9 720.2 L 557.7 723.2 L 532.9 744.8 L 540.2 776.8 L 512.0 760.0 L 483.8 776.8 L 491.1 744.8 L 466.3 723.2 L 499.1 720.2 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Cheering Arms with Cupcake & Star -->
+        <ellipse cx="308" cy="672" rx="48" ry="88" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="716" cy="672" rx="48" ry="88" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(258,565) scale(1.15)">
+    <path d="M -36 10 L 36 10 L 26 52 L -26 52 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -42 12 Q -46 -22 -14 -24 Q 0 -46 16 -24 Q 46 -22 42 12 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-42" r="12" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+        <path d="M 766.0 504.0 L 781.3 539.0 L 819.3 542.7 L 790.7 568.0 L 798.9 605.3 L 766.0 586.0 L 733.1 605.3 L 741.3 568.0 L 712.7 542.7 L 750.7 539.0 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

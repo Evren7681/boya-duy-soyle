@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="520" r="420" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="378" cy="245" rx="64" ry="120" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="378" cy="256" rx="32" ry="72" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="646" cy="245" rx="64" ry="120" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="646" cy="256" rx="32" ry="72" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Starfish Hair Clip -->
+        <path d="M 624.0 280.0 L 635.8 309.8 L 667.7 311.8 L 643.0 332.2 L 651.0 363.2 L 624.0 346.0 L 597.0 363.2 L 605.0 332.2 L 580.3 311.8 L 612.2 309.8 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <circle cx="512" cy="442" r="172" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="480" rx="112" ry="84" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="448" cy="422" r="18" fill="#2B2A4C"/>
+        <circle cx="443" cy="416" r="6" fill="#FFFFFF"/>
+        <circle cx="576" cy="422" r="18" fill="#2B2A4C"/>
+        <circle cx="571" cy="416" r="6" fill="#FFFFFF"/>
+        <circle cx="404" cy="468" r="20" fill="#F48FB1"/>
+        <circle cx="620" cy="468" r="20" fill="#F48FB1"/>
+        <ellipse cx="512" cy="460" rx="18" ry="12" fill="#2B2A4C"/>
+        <path d="M 476 498 Q 512 532 548 498" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Ocean Explorer Tunic -->
+        <rect x="366" y="598" width="292" height="272" rx="112" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="512" cy="738" r="56" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(512,738) scale(0.65)">
+    <polygon points="-54,0 -88,-30 -88,30" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="56" ry="36" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -8 -34 Q 8 -60 24 -32 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="-8" r="8" fill="#2B2A4C"/>
+    <circle cx="27" cy="-11" r="3" fill="#FFFFFF"/>
+    <path d="M 28 10 Q 38 18 46 10" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+        <!-- Arms Holding Pearl Shell & Bubble Wand -->
+        <ellipse cx="318" cy="692" rx="48" ry="84" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="706" cy="692" rx="48" ry="84" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 192 615 Q 252 540 312 615 Q 252 665 192 615 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="252" cy="605" r="24" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(775,555) scale(1.35)">
+    <circle cx="0" cy="0" r="24" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="-36" r="16" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-20" cy="-54" r="12" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

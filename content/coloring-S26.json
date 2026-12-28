@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "bfccf26b-BDS_assets_S26.zip",
+ "sprint": "S26",
+ "pages": [
+  {
+   "id": "sunny_flower_cart_easy",
+   "path": "assets/studio/S26/coloring/flower_shop/easy/sunny_flower_cart_easy.svg",
+   "theme": "flower_shop",
+   "difficulty": "easy",
+   "word_en": "Sunny Flower Cart (Easy)",
+   "word_tr": "Güneşli Çiçek Arabası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "sunny_flower_cart_medium",
+   "path": "assets/studio/S26/coloring/flower_shop/medium/sunny_flower_cart_medium.svg",
+   "theme": "flower_shop",
+   "difficulty": "medium",
+   "word_en": "Sunny Flower Cart (Medium)",
+   "word_tr": "Güneşli Çiçek Arabası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "rainbow_bouquet_vase_easy",
+   "path": "assets/studio/S26/coloring/flower_shop/easy/rainbow_bouquet_vase_easy.svg",
+   "theme": "flower_shop",
+   "difficulty": "easy",
+   "word_en": "Rainbow Bouquet Vase (Easy)",
+   "word_tr": "Gökkuşağı Buket Vazosu (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "rainbow_bouquet_vase_medium",
+   "path": "assets/studio/S26/coloring/flower_shop/medium/rainbow_bouquet_vase_medium.svg",
+   "theme": "flower_shop",
+   "difficulty": "medium",
+   "word_en": "Rainbow Bouquet Vase (Medium)",
+   "word_tr": "Gökkuşağı Buket Vazosu (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "happy_watering_can_easy",
+   "path": "assets/studio/S26/coloring/flower_shop/easy/happy_watering_can_easy.svg",
+   "theme": "flower_shop",
+   "difficulty": "easy",
+   "word_en": "Happy Watering Can (Easy)",
+   "word_tr": "Mutlu Sulama Kabı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "happy_watering_can_medium",
+   "path": "assets/studio/S26/coloring/flower_shop/medium/happy_watering_can_medium.svg",
+   "theme": "flower_shop",
+   "difficulty": "medium",
+   "word_en": "Happy Watering Can (Medium)",
+   "word_tr": "Mutlu Sulama Kabı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "smiling_sunflower_pot_easy",
+   "path": "assets/studio/S26/coloring/flower_shop/easy/smiling_sunflower_pot_easy.svg",
+   "theme": "flower_shop",
+   "difficulty": "easy",
+   "word_en": "Smiling Sunflower Pot (Easy)",
+   "word_tr": "Gülümseyen Ayçiçeği Saksısı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "smiling_sunflower_pot_medium",
+   "path": "assets/studio/S26/coloring/flower_shop/medium/smiling_sunflower_pot_medium.svg",
+   "theme": "flower_shop",
+   "difficulty": "medium",
+   "word_en": "Smiling Sunflower Pot (Medium)",
+   "word_tr": "Gülümseyen Ayçiçeği Saksısı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "tulip_window_box_easy",
+   "path": "assets/studio/S26/coloring/flower_shop/easy/tulip_window_box_easy.svg",
+   "theme": "flower_shop",
+   "difficulty": "easy",
+   "word_en": "Tulip Window Box (Easy)",
+   "word_tr": "Lale Pencere Saksısı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "tulip_window_box_medium",
+   "path": "assets/studio/S26/coloring/flower_shop/medium/tulip_window_box_medium.svg",
+   "theme": "flower_shop",
+   "difficulty": "medium",
+   "word_en": "Tulip Window Box (Medium)",
+   "word_tr": "Lale Pencere Saksısı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "cozy_honeybee_hive_easy",
+   "path": "assets/studio/S26/coloring/honeybee_meadow/easy/cozy_honeybee_hive_easy.svg",
+   "theme": "honeybee_meadow",
+   "difficulty": "easy",
+   "word_en": "Cozy Honeybee Hive (Easy)",
+   "word_tr": "Sıcacık Arı Kovanı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "cozy_honeybee_hive_medium",
+   "path": "assets/studio/S26/coloring/honeybee_meadow/medium/cozy_honeybee_hive_medium.svg",
+   "theme": "honeybee_meadow",
+   "difficulty": "medium",
+   "word_en": "Cozy Honeybee Hive (Medium)",
+   "word_tr": "Sıcacık Arı Kovanı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "smiling_honey_bee_easy",
+   "path": "assets/studio/S26/coloring/honeybee_meadow/easy/smiling_honey_bee_easy.svg",
+   "theme": "honeybee_meadow",
+   "difficulty": "easy",
+   "word_en": "Smiling Honey Bee (Easy)",
+   "word_tr": "Gülümseyen Bal Arısı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "smiling_honey_bee_medium",
+   "path": "assets/studio/S26/coloring/honeybee_meadow/medium/smiling_honey_bee_medium.svg",
+   "theme": "honeybee_meadow",
+   "difficulty": "medium",
+   "word_en": "Smiling Honey Bee (Medium)",
+   "word_tr": "Gülümseyen Bal Arısı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "golden_honey_jar_easy",
+   "path": "assets/studio/S26/coloring/honeybee_meadow/easy/golden_honey_jar_easy.svg",
+   "theme": "honeybee_meadow",
+   "difficulty": "easy",
+   "word_en": "Golden Honey Jar (Easy)",
+   "word_tr": "Altın Bal Kavanozu (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "golden_honey_jar_medium",
+   "path": "assets/studio/S26/coloring/honeybee_meadow/medium/golden_honey_jar_medium.svg",
+   "theme": "honeybee_meadow",
+   "difficulty": "medium",
+   "word_en": "Golden Honey Jar (Medium)",
+   "word_tr": "Altın Bal Kavanozu (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "clover_butterfly_patch_easy",
+   "path": "assets/studio/S26/coloring/honeybee_meadow/easy/clover_butterfly_patch_easy.svg",
+   "theme": "honeybee_meadow",
+   "difficulty": "easy",
+   "word_en": "Clover & Butterfly Patch (Easy)",
+   "word_tr": "Yonca ve Kelebek Çayırı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "clover_butterfly_patch_medium",
+   "path": "assets/studio/S26/coloring/honeybee_meadow/medium/clover_butterfly_patch_medium.svg",
+   "theme": "honeybee_meadow",
+   "difficulty": "medium",
+   "word_en": "Clover & Butterfly Patch (Medium)",
+   "word_tr": "Yonca ve Kelebek Çayırı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "meadow_picnic_basket_easy",
+   "path": "assets/studio/S26/coloring/honeybee_meadow/easy/meadow_picnic_basket_easy.svg",
+   "theme": "honeybee_meadow",
+   "difficulty": "easy",
+   "word_en": "Meadow Picnic Basket (Easy)",
+   "word_tr": "Çayır Piknik Sepeti (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "meadow_picnic_basket_medium",
+   "path": "assets/studio/S26/coloring/honeybee_meadow/medium/meadow_picnic_basket_medium.svg",
+   "theme": "honeybee_meadow",
+   "difficulty": "medium",
+   "word_en": "Meadow Picnic Basket (Medium)",
+   "word_tr": "Çayır Piknik Sepeti (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  }
+ ]
+}

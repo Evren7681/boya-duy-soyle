@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" fill="#BFE3F5"/>
+    <circle cx="1395" cy="145" r="82" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1395 36 L 1395 12 M 1395 254 L 1395 278 M 1286 145 L 1262 145 M 1504 145 L 1528 145 M 1317 67 L 1300 50 M 1473 223 L 1490 240 M 1473 67 L 1490 50 M 1317 223 L 1300 240" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(220,140) scale(1)">
+    <path d="M -68 20 Q -84 20 -84 4 Q -84 -14 -64 -16 Q -56 -40 -28 -40 Q -4 -40 8 -22 Q 20 -34 40 -30 Q 62 -26 66 -6 Q 86 -4 86 12 Q 86 24 68 24 L -68 24 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(660,118) scale(0.85)">
+    <path d="M -68 20 Q -84 20 -84 4 Q -84 -14 -64 -16 Q -56 -40 -28 -40 Q -4 -40 8 -22 Q 20 -34 40 -30 Q 62 -26 66 -6 Q 86 -4 86 12 Q 86 24 68 24 L -68 24 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1070,152) scale(0.9)">
+    <path d="M -68 20 Q -84 20 -84 4 Q -84 -14 -64 -16 Q -56 -40 -28 -40 Q -4 -40 8 -22 Q 20 -34 40 -30 Q 62 -26 66 -6 Q 86 -4 86 12 Q 86 24 68 24 L -68 24 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Meadow Hills & Bakery Street -->
+    <path d="M 0 725 Q 400 620 820 715 Q 1240 795 1600 675 L 1600 1000 L 0 1000 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 845 L 1600 845 L 1600 1000 L 0 1000 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Cozy Bakery Building -->
+    <rect x="325" y="340" width="950" height="505" rx="28" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 270 340 L 800 148 L 1330 340 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Roof Cupcake Sign -->
+    <circle cx="800" cy="242" r="56" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(800,248) scale(0.72)">
+    <path d="M -36 10 L 36 10 L 26 52 L -26 52 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -42 12 Q -46 -22 -14 -24 Q 0 -46 16 -24 Q 46 -22 42 12 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-42" r="12" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Striped Bakery Awning -->
+    <path d="M 285 312 L 413 312 L 413 396 Q 349 432 285 396 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 413 312 L 541 312 L 541 396 Q 477 432 413 396 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 541 312 L 669 312 L 669 396 Q 605 432 541 396 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 669 312 L 797 312 L 797 396 Q 733 432 669 396 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 797 312 L 925 312 L 925 396 Q 861 432 797 396 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 925 312 L 1053 312 L 1053 396 Q 989 432 925 396 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1053 312 L 1181 312 L 1181 396 Q 1117 432 1053 396 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1181 312 L 1309 312 L 1309 396 Q 1245 432 1181 396 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Arched Bakery Door -->
+    <path d="M 712 845 L 712 525 Q 712 465 800 465 Q 888 465 888 525 L 888 845 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="744" y="520" width="112" height="145" rx="18" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="858" cy="710" r="12" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Left Pastry Display Window -->
+    <rect x="382" y="486" width="278" height="232" rx="22" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="398" y="502" width="246" height="200" rx="14" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="410" y="620" width="222" height="18" rx="8" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(458,594) scale(0.65)">
+    <path d="M -36 10 L 36 10 L 26 52 L -26 52 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -42 12 Q -46 -22 -14 -24 Q 0 -46 16 -24 Q 46 -22 42 12 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-42" r="12" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(522,590) scale(0.72)">
+    <path d="M -36 10 L 36 10 L 26 52 L -26 52 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -42 12 Q -46 -22 -14 -24 Q 0 -46 16 -24 Q 46 -22 42 12 Z" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-42" r="12" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(586,594) scale(0.65)">
+    <path d="M -36 10 L 36 10 L 26 52 L -26 52 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -42 12 Q -46 -22 -14 -24 Q 0 -46 16 -24 Q 46 -22 42 12 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-42" r="12" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Right Cake & Donut Display Window -->
+    <rect x="940" y="486" width="278" height="232" rx="22" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="956" y="502" width="246" height="200" rx="14" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="968" y="620" width="222" height="18" rx="8" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(1024,588) scale(0.68)">
+    <circle cx="0" cy="0" r="38" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-4" r="32" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="13" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-18" cy="-16" r="4" fill="#FFD45C"/>
+    <circle cx="18" cy="-14" r="4" fill="#BFE3F5"/>
+    <circle cx="0" cy="-22" r="4" fill="#FFFFFF"/>
+  </g>
+    <g transform="translate(1084,588) scale(0.68)">
+    <circle cx="0" cy="0" r="38" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-4" r="32" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="13" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-18" cy="-16" r="4" fill="#FFD45C"/>
+    <circle cx="18" cy="-14" r="4" fill="#BFE3F5"/>
+    <circle cx="0" cy="-22" r="4" fill="#FFFFFF"/>
+  </g>
+    <g transform="translate(1144,588) scale(0.68)">
+    <circle cx="0" cy="0" r="38" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-4" r="32" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="13" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-18" cy="-16" r="4" fill="#FFD45C"/>
+    <circle cx="18" cy="-14" r="4" fill="#BFE3F5"/>
+    <circle cx="0" cy="-22" r="4" fill="#FFFFFF"/>
+  </g>
+
+    <!-- Outdoor Cafe Table Left -->
+    <rect x="135" y="720" width="160" height="26" rx="10" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="202" y="746" width="26" height="100" rx="8" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="158" y="838" width="114" height="20" rx="8" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(215,688) scale(0.66)">
+    <path d="M -36 10 L 36 10 L 26 52 L -26 52 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -42 12 Q -46 -22 -14 -24 Q 0 -46 16 -24 Q 46 -22 42 12 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-42" r="12" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Outdoor Ice Cream Sign Stand Right -->
+    <rect x="1335" y="710" width="175" height="135" rx="22" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(1422,775) scale(0.85)">
+    <polygon points="-30,4 30,4 0,72" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-6" r="28" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-36" r="24" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-62" r="10" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Festive Balloons -->
+    <path d="M 325 460 L 290 305 M 1275 460 L 1310 305" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="285" cy="272" rx="34" ry="44" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="1315" cy="272" rx="34" ry="44" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

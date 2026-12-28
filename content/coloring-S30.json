@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "f121358a-BDS_assets_S30.zip",
+ "sprint": "S30",
+ "pages": [
+  {
+   "id": "col_treehouse_workshop_cozy_treehouse_easy",
+   "path": "assets/studio/S30/coloring/treehouse_workshop/easy/col_treehouse_workshop_cozy_treehouse_easy.svg",
+   "theme": "treehouse_workshop",
+   "difficulty": "easy",
+   "word_en": "Sunny Treehouse",
+   "word_tr": "Güneşli Ağaç Evi",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_treehouse_workshop_cozy_treehouse_medium",
+   "path": "assets/studio/S30/coloring/treehouse_workshop/medium/col_treehouse_workshop_cozy_treehouse_medium.svg",
+   "theme": "treehouse_workshop",
+   "difficulty": "medium",
+   "word_en": "Sunny Treehouse Detailed",
+   "word_tr": "Detaylı Güneşli Ağaç Evi",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_treehouse_workshop_rope_ladder_swing_easy",
+   "path": "assets/studio/S30/coloring/treehouse_workshop/easy/col_treehouse_workshop_rope_ladder_swing_easy.svg",
+   "theme": "treehouse_workshop",
+   "difficulty": "easy",
+   "word_en": "Rope Ladder & Leaf Swing",
+   "word_tr": "İp Merdiven ve Salıncak",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_treehouse_workshop_rope_ladder_swing_medium",
+   "path": "assets/studio/S30/coloring/treehouse_workshop/medium/col_treehouse_workshop_rope_ladder_swing_medium.svg",
+   "theme": "treehouse_workshop",
+   "difficulty": "medium",
+   "word_en": "Rope Ladder & Leaf Swing Detailed",
+   "word_tr": "Detaylı İp Merdiven ve Salıncak",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_treehouse_workshop_squirrel_acorn_bench_easy",
+   "path": "assets/studio/S30/coloring/treehouse_workshop/easy/col_treehouse_workshop_squirrel_acorn_bench_easy.svg",
+   "theme": "treehouse_workshop",
+   "difficulty": "easy",
+   "word_en": "Squirrel Acorn Workbench",
+   "word_tr": "Sincap Fındık Tezgâhı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_treehouse_workshop_squirrel_acorn_bench_medium",
+   "path": "assets/studio/S30/coloring/treehouse_workshop/medium/col_treehouse_workshop_squirrel_acorn_bench_medium.svg",
+   "theme": "treehouse_workshop",
+   "difficulty": "medium",
+   "word_en": "Squirrel Acorn Workbench Detailed",
+   "word_tr": "Detaylı Sincap Fındık Tezgâhı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_treehouse_workshop_wood_telescope_deck_easy",
+   "path": "assets/studio/S30/coloring/treehouse_workshop/easy/col_treehouse_workshop_wood_telescope_deck_easy.svg",
+   "theme": "treehouse_workshop",
+   "difficulty": "easy",
+   "word_en": "Wooden Star Telescope",
+   "word_tr": "Ahşap Teleskop Terası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_treehouse_workshop_wood_telescope_deck_medium",
+   "path": "assets/studio/S30/coloring/treehouse_workshop/medium/col_treehouse_workshop_wood_telescope_deck_medium.svg",
+   "theme": "treehouse_workshop",
+   "difficulty": "medium",
+   "word_en": "Wooden Star Telescope Detailed",
+   "word_tr": "Detaylı Ahşap Teleskop Terası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_treehouse_workshop_owl_lantern_branch_easy",
+   "path": "assets/studio/S30/coloring/treehouse_workshop/easy/col_treehouse_workshop_owl_lantern_branch_easy.svg",
+   "theme": "treehouse_workshop",
+   "difficulty": "easy",
+   "word_en": "Owl Lantern Branch",
+   "word_tr": "Baykuş Feneri Dalı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_treehouse_workshop_owl_lantern_branch_medium",
+   "path": "assets/studio/S30/coloring/treehouse_workshop/medium/col_treehouse_workshop_owl_lantern_branch_medium.svg",
+   "theme": "treehouse_workshop",
+   "difficulty": "medium",
+   "word_en": "Owl Lantern Branch Detailed",
+   "word_tr": "Detaylı Baykuş Feneri Dalı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_starlight_festival_1500_star_festival_arch_easy",
+   "path": "assets/studio/S30/coloring/starlight_festival_1500/easy/col_starlight_festival_1500_star_festival_arch_easy.svg",
+   "theme": "starlight_festival_1500",
+   "difficulty": "easy",
+   "word_en": "1,500 Star Festival Arch",
+   "word_tr": "1.500 Yıldız Şölen Takı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_starlight_festival_1500_star_festival_arch_medium",
+   "path": "assets/studio/S30/coloring/starlight_festival_1500/medium/col_starlight_festival_1500_star_festival_arch_medium.svg",
+   "theme": "starlight_festival_1500",
+   "difficulty": "medium",
+   "word_en": "1,500 Star Festival Arch Detailed",
+   "word_tr": "Detaylı 1.500 Yıldız Şölen Takı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_starlight_festival_1500_golden_brush_palette_easy",
+   "path": "assets/studio/S30/coloring/starlight_festival_1500/easy/col_starlight_festival_1500_golden_brush_palette_easy.svg",
+   "theme": "starlight_festival_1500",
+   "difficulty": "easy",
+   "word_en": "600 Coloring Golden Palette",
+   "word_tr": "600 Boyama Altın Paleti",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_starlight_festival_1500_golden_brush_palette_medium",
+   "path": "assets/studio/S30/coloring/starlight_festival_1500/medium/col_starlight_festival_1500_golden_brush_palette_medium.svg",
+   "theme": "starlight_festival_1500",
+   "difficulty": "medium",
+   "word_en": "600 Coloring Golden Palette Detailed",
+   "word_tr": "Detaylı 600 Boyama Altın Paleti",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_starlight_festival_1500_starlight_hot_lantern_easy",
+   "path": "assets/studio/S30/coloring/starlight_festival_1500/easy/col_starlight_festival_1500_starlight_hot_lantern_easy.svg",
+   "theme": "starlight_festival_1500",
+   "difficulty": "easy",
+   "word_en": "Starlight Sky Lantern",
+   "word_tr": "Yıldız Şölen Feneri",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_starlight_festival_1500_starlight_hot_lantern_medium",
+   "path": "assets/studio/S30/coloring/starlight_festival_1500/medium/col_starlight_festival_1500_starlight_hot_lantern_medium.svg",
+   "theme": "starlight_festival_1500",
+   "difficulty": "medium",
+   "word_en": "Starlight Sky Lantern Detailed",
+   "word_tr": "Detaylı Yıldız Şölen Feneri",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_starlight_festival_1500_festival_bunting_cake_easy",
+   "path": "assets/studio/S30/coloring/starlight_festival_1500/easy/col_starlight_festival_1500_festival_bunting_cake_easy.svg",
+   "theme": "starlight_festival_1500",
+   "difficulty": "easy",
+   "word_en": "30th Sprint Festival Cake",
+   "word_tr": "30. Sprint Şölen Pastası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_starlight_festival_1500_festival_bunting_cake_medium",
+   "path": "assets/studio/S30/coloring/starlight_festival_1500/medium/col_starlight_festival_1500_festival_bunting_cake_medium.svg",
+   "theme": "starlight_festival_1500",
+   "difficulty": "medium",
+   "word_en": "30th Sprint Festival Cake Detailed",
+   "word_tr": "Detaylı 30. Sprint Şölen Pastası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_starlight_festival_1500_grand_1500_trophy_easy",
+   "path": "assets/studio/S30/coloring/starlight_festival_1500/easy/col_starlight_festival_1500_grand_1500_trophy_easy.svg",
+   "theme": "starlight_festival_1500",
+   "difficulty": "easy",
+   "word_en": "1,500 Pure SVG Grand Trophy",
+   "word_tr": "1.500 Saf SVG Büyük Kupası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_starlight_festival_1500_grand_1500_trophy_medium",
+   "path": "assets/studio/S30/coloring/starlight_festival_1500/medium/col_starlight_festival_1500_grand_1500_trophy_medium.svg",
+   "theme": "starlight_festival_1500",
+   "difficulty": "medium",
+   "word_en": "1,500 Pure SVG Grand Trophy Detailed",
+   "word_tr": "Detaylı 1.500 Saf SVG Büyük Kupası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  }
+ ]
+}

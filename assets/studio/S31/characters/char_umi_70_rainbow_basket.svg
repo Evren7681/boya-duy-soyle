@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="520" r="420" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="378" cy="248" rx="64" ry="118" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="378" cy="260" rx="32" ry="70" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="646" cy="248" rx="64" ry="118" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="646" cy="260" rx="32" ry="70" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Golden 70th Pose Tiara -->
+        <polygon points="412,286 446,195 512,248 578,195 612,286" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 202.0 L 520.2 220.7 L 540.5 222.7 L 525.3 236.3 L 529.6 256.3 L 512.0 246.0 L 494.4 256.3 L 498.7 236.3 L 483.5 222.7 L 503.8 220.7 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <circle cx="512" cy="436" r="168" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="512" cy="474" rx="110" ry="80" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="448" cy="414" r="18" fill="#2B2A4C"/>
+        <circle cx="443" cy="408" r="6" fill="#FFFFFF"/>
+        <circle cx="576" cy="414" r="18" fill="#2B2A4C"/>
+        <circle cx="571" cy="408" r="6" fill="#FFFFFF"/>
+        <circle cx="404" cy="460" r="20" fill="#F48FB1"/>
+        <circle cx="620" cy="460" r="20" fill="#F48FB1"/>
+        <ellipse cx="512" cy="452" rx="18" ry="12" fill="#2B2A4C"/>
+        <path d="M 476 490 Q 512 524 548 490" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Wicker Balloon Basket Around Umi -->
+        <ellipse cx="318" cy="605" rx="46" ry="82" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="706" cy="605" rx="46" ry="82" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="332" y="610" width="360" height="245" rx="46" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="312" y="592" width="400" height="46" rx="20" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 425.0 700.0 L 435.0 724.2 L 461.1 726.3 L 441.2 743.3 L 447.3 768.7 L 425.0 755.0 L 402.7 768.7 L 408.8 743.3 L 388.9 726.3 L 415.0 724.2 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 512.0 694.0 L 523.8 721.8 L 553.8 724.4 L 531.0 744.2 L 537.9 773.6 L 512.0 758.0 L 486.1 773.6 L 493.0 744.2 L 470.2 724.4 L 500.2 721.8 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 599.0 700.0 L 609.0 724.2 L 635.1 726.3 L 615.2 743.3 L 621.3 768.7 L 599.0 755.0 L 576.7 768.7 L 582.8 743.3 L 562.9 726.3 L 589.0 724.2 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

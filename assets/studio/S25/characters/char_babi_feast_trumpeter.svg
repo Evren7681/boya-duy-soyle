@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="540" r="395" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Babi Bunny Ears -->
+  <ellipse cx="425" cy="225" rx="46" ry="128" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="425" cy="235" rx="22" ry="84" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="599" cy="225" rx="46" ry="128" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="599" cy="235" rx="22" ry="84" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Babi Body -->
+  <path d="M 356 610 Q 512 558 668 610 L 696 865 Q 512 910 328 865 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="424" y="645" width="176" height="122" rx="34" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="338" cy="692" rx="50" ry="36" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="686" cy="692" rx="50" ry="36" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Babi Head -->
+  <circle cx="512" cy="448" r="168" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="448" cy="445" r="20" fill="#2B2A4C"/>
+  <circle cx="455" cy="438" r="6" fill="#FFFFFF"/>
+  <circle cx="576" cy="445" r="20" fill="#2B2A4C"/>
+  <circle cx="583" cy="438" r="6" fill="#FFFFFF"/>
+  <ellipse cx="512" cy="476" rx="16" ry="12" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="395" cy="488" r="22" fill="#F48FB1"/>
+  <circle cx="629" cy="488" r="22" fill="#F48FB1"/>
+  <path d="M 472 508 Q 512 548 552 508" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  
+          <polygon points="432,315 512,180 592,315" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="512" cy="175" r="24" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        
+  
+          <!-- Golden Castle Trumpet -->
+          <polygon points="620,655 820,585 820,735 620,685" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="670" y="695" width="90" height="62" rx="14" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 858 528 L 867 548 L 888 550 L 872 565 L 877 586 L 858 575 L 839 586 L 844 565 L 828 550 L 849 548 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 876 624 L 883 640 L 901 642 L 887 654 L 891 671 L 876 662 L 861 671 L 865 654 L 851 642 L 869 640 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

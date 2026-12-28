@@ -1,0 +1,645 @@
+{
+ "version": 1,
+ "source": "e378b580-BDS_assets_S27.zip",
+ "sprint": "S27",
+ "items": [
+  {
+   "path": "assets/studio/S27/scenes/scene_sunny_bakery_shop.svg",
+   "type": "scene",
+   "theme": "bakery_shop",
+   "word_en": "Sunny Bakery Shop",
+   "word_tr": "Güneşli Minik Pastane",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/scenes/scene_rainbow_ice_cream_cart.svg",
+   "type": "scene",
+   "theme": "bakery_shop",
+   "word_en": "Rainbow Ice Cream Cart Park",
+   "word_tr": "Gökkuşağı Dondurma Arabası Parkı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/scenes/scene_cookie_cupcake_kitchen.svg",
+   "type": "scene",
+   "theme": "bakery_shop",
+   "word_en": "Cookie & Cupcake Kitchen",
+   "word_tr": "Kurabiye & Kek Fırın Atölyesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/scenes/scene_40_emblem_feast_square.svg",
+   "type": "scene",
+   "theme": "bakery_shop",
+   "word_en": "40th Emblem Feast Square",
+   "word_tr": "40. Arma & 1.350 SVG Altın Şölen Meydanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/characters/char_umi_pastry_chef.svg",
+   "type": "character",
+   "theme": "bakery_shop",
+   "word_en": "Pastry Chef Umi",
+   "word_tr": "Pastacı Şef Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/characters/char_babi_ice_cream_captain.svg",
+   "type": "character",
+   "theme": "bakery_shop",
+   "word_en": "Ice Cream Chef Babi",
+   "word_tr": "Dondurmacı Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/characters/char_umi_cookie_baker.svg",
+   "type": "character",
+   "theme": "bakery_shop",
+   "word_en": "Cookie Baker Umi",
+   "word_tr": "Kurabiye Ustası Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/characters/char_babi_40_emblem_celebration.svg",
+   "type": "character",
+   "theme": "bakery_shop",
+   "word_en": "40th Emblem Babi",
+   "word_tr": "40. Arma Kutlaması Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/stickers/stk_bakery_cookie_cat.svg",
+   "type": "sticker",
+   "theme": "ice_cream_cart",
+   "word_en": "Cookie Cat",
+   "word_tr": "Kurabiye Kedi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/stickers/stk_bakery_strawberry_cupcake.svg",
+   "type": "sticker",
+   "theme": "ice_cream_cart",
+   "word_en": "Strawberry Cupcake",
+   "word_tr": "Çilek Kapkek",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/stickers/stk_bakery_vanilla_cone.svg",
+   "type": "sticker",
+   "theme": "ice_cream_cart",
+   "word_en": "Vanilla Cone",
+   "word_tr": "Vanilya Külah",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/stickers/stk_bakery_choco_donut.svg",
+   "type": "sticker",
+   "theme": "ice_cream_cart",
+   "word_en": "Choco Donut",
+   "word_tr": "Çikolata Donut",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/stickers/stk_bakery_honey_croissant.svg",
+   "type": "sticker",
+   "theme": "ice_cream_cart",
+   "word_en": "Honey Croissant",
+   "word_tr": "Bal Kruvasan",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/stickers/stk_bakery_fruit_popsicle.svg",
+   "type": "sticker",
+   "theme": "ice_cream_cart",
+   "word_en": "Fruit Popsicle",
+   "word_tr": "Meyveli Dondurma",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/stickers/stk_treat_strawberry_scoop.svg",
+   "type": "sticker",
+   "theme": "ice_cream_cart",
+   "word_en": "Strawberry Scoop",
+   "word_tr": "Çilekli Dondurma Topu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/stickers/stk_treat_mint_scoop.svg",
+   "type": "sticker",
+   "theme": "ice_cream_cart",
+   "word_en": "Mint Pistachio Scoop",
+   "word_tr": "Naneli Fıstık Topu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/stickers/stk_treat_vanilla_cupcake.svg",
+   "type": "sticker",
+   "theme": "ice_cream_cart",
+   "word_en": "Vanilla Cupcake",
+   "word_tr": "Vanilyalı Kapkek",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/stickers/stk_treat_rainbow_donut.svg",
+   "type": "sticker",
+   "theme": "ice_cream_cart",
+   "word_en": "Rainbow Donut",
+   "word_tr": "Gökkuşağı Donut",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/stickers/stk_treat_cherry_cake.svg",
+   "type": "sticker",
+   "theme": "ice_cream_cart",
+   "word_en": "Cherry Celebration Cake",
+   "word_tr": "Kirazlı Şölen Pastası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/stickers/stk_treat_banana_pancake.svg",
+   "type": "sticker",
+   "theme": "ice_cream_cart",
+   "word_en": "Banana Pancake Stack",
+   "word_tr": "Muzlu Krep Kulesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/stickers/stk_badge_40_emblems.svg",
+   "type": "sticker",
+   "theme": "ice_cream_cart",
+   "word_en": "40th Emblem Golden Badge",
+   "word_tr": "40. Arma Altın Şölen Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/stickers/stk_badge_1350_bakery.svg",
+   "type": "sticker",
+   "theme": "ice_cream_cart",
+   "word_en": "1,350 Bakery Star",
+   "word_tr": "1.350 Saf SVG Pastane Yıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/stickers/stk_badge_master_baker.svg",
+   "type": "sticker",
+   "theme": "ice_cream_cart",
+   "word_en": "Little Baker Crest",
+   "word_tr": "Minik Pastacı Arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/stickers/stk_badge_scoop_star.svg",
+   "type": "sticker",
+   "theme": "ice_cream_cart",
+   "word_en": "Ice Cream Chef Badge",
+   "word_tr": "Dondurma Şefi Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/coloring/bakery_shop/easy/smiling_cupcake_easy.svg",
+   "type": "coloring",
+   "theme": "bakery_shop",
+   "word_en": "Smiling Cupcake (Easy)",
+   "word_tr": "Gülümseyen Kapkek (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/coloring/bakery_shop/medium/smiling_cupcake_medium.svg",
+   "type": "coloring",
+   "theme": "bakery_shop",
+   "word_en": "Smiling Cupcake (Medium)",
+   "word_tr": "Gülümseyen Kapkek (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/coloring/bakery_shop/easy/celebration_layer_cake_easy.svg",
+   "type": "coloring",
+   "theme": "bakery_shop",
+   "word_en": "Celebration Layer Cake (Easy)",
+   "word_tr": "Kutlama Pastası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/coloring/bakery_shop/medium/celebration_layer_cake_medium.svg",
+   "type": "coloring",
+   "theme": "bakery_shop",
+   "word_en": "Celebration Layer Cake (Medium)",
+   "word_tr": "Kutlama Pastası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/coloring/bakery_shop/easy/happy_croissant_basket_easy.svg",
+   "type": "coloring",
+   "theme": "bakery_shop",
+   "word_en": "Happy Croissant Basket (Easy)",
+   "word_tr": "Mutlu Kruvasan Sepeti (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/coloring/bakery_shop/medium/happy_croissant_basket_medium.svg",
+   "type": "coloring",
+   "theme": "bakery_shop",
+   "word_en": "Happy Croissant Basket (Medium)",
+   "word_tr": "Mutlu Kruvasan Sepeti (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/coloring/bakery_shop/easy/rainbow_sprinkle_donut_easy.svg",
+   "type": "coloring",
+   "theme": "bakery_shop",
+   "word_en": "Rainbow Sprinkle Donut (Easy)",
+   "word_tr": "Gökkuşağı Donut (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/coloring/bakery_shop/medium/rainbow_sprinkle_donut_medium.svg",
+   "type": "coloring",
+   "theme": "bakery_shop",
+   "word_en": "Rainbow Sprinkle Donut (Medium)",
+   "word_tr": "Gökkuşağı Donut (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/coloring/bakery_shop/easy/cozy_bakery_window_easy.svg",
+   "type": "coloring",
+   "theme": "bakery_shop",
+   "word_en": "Cozy Bakery Window (Easy)",
+   "word_tr": "Sıcacık Pastane Vitrini (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/coloring/bakery_shop/medium/cozy_bakery_window_medium.svg",
+   "type": "coloring",
+   "theme": "bakery_shop",
+   "word_en": "Cozy Bakery Window (Medium)",
+   "word_tr": "Sıcacık Pastane Vitrini (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/coloring/ice_cream_cart/easy/sunny_ice_cream_cart_easy.svg",
+   "type": "coloring",
+   "theme": "ice_cream_cart",
+   "word_en": "Sunny Ice Cream Cart (Easy)",
+   "word_tr": "Güneşli Dondurma Arabası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/coloring/ice_cream_cart/medium/sunny_ice_cream_cart_medium.svg",
+   "type": "coloring",
+   "theme": "ice_cream_cart",
+   "word_en": "Sunny Ice Cream Cart (Medium)",
+   "word_tr": "Güneşli Dondurma Arabası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/coloring/ice_cream_cart/easy/triple_scoop_cone_easy.svg",
+   "type": "coloring",
+   "theme": "ice_cream_cart",
+   "word_en": "Triple Scoop Cone (Easy)",
+   "word_tr": "Üç Toplu Dondurma Külahı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/coloring/ice_cream_cart/medium/triple_scoop_cone_medium.svg",
+   "type": "coloring",
+   "theme": "ice_cream_cart",
+   "word_en": "Triple Scoop Cone (Medium)",
+   "word_tr": "Üç Toplu Dondurma Külahı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/coloring/ice_cream_cart/easy/fruit_popsicle_trio_easy.svg",
+   "type": "coloring",
+   "theme": "ice_cream_cart",
+   "word_en": "Fruit Popsicle Trio (Easy)",
+   "word_tr": "Meyveli Çubuk Dondurma (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/coloring/ice_cream_cart/medium/fruit_popsicle_trio_medium.svg",
+   "type": "coloring",
+   "theme": "ice_cream_cart",
+   "word_en": "Fruit Popsicle Trio (Medium)",
+   "word_tr": "Meyveli Çubuk Dondurma (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/coloring/ice_cream_cart/easy/sundae_cherry_bowl_easy.svg",
+   "type": "coloring",
+   "theme": "ice_cream_cart",
+   "word_en": "Sundae Cherry Bowl (Easy)",
+   "word_tr": "Kirazlı Dondurma Kâsesi (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/coloring/ice_cream_cart/medium/sundae_cherry_bowl_medium.svg",
+   "type": "coloring",
+   "theme": "ice_cream_cart",
+   "word_en": "Sundae Cherry Bowl (Medium)",
+   "word_tr": "Kirazlı Dondurma Kâsesi (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/coloring/ice_cream_cart/easy/striped_umbrella_stand_easy.svg",
+   "type": "coloring",
+   "theme": "ice_cream_cart",
+   "word_en": "Striped Umbrella Stand (Easy)",
+   "word_tr": "Çizgili Şemsiyeli Tezgâh (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/coloring/ice_cream_cart/medium/striped_umbrella_stand_medium.svg",
+   "type": "coloring",
+   "theme": "ice_cream_cart",
+   "word_en": "Striped Umbrella Stand (Medium)",
+   "word_tr": "Çizgili Şemsiyeli Tezgâh (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S27/ui/icons/cupcake_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Cupcake Icon",
+   "word_tr": "Kapkek İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S27/ui/icons/ice_cream_cone.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Ice Cream Cone Icon",
+   "word_tr": "Dondurma Külahı İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S27/ui/icons/chef_hat.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Chef Hat Icon",
+   "word_tr": "Pastacı Şapkası İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S27/ui/icons/emblem_40_ribbon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "40th Emblem Ribbon Icon",
+   "word_tr": "40. Arma Şölen İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S27/brand/brand_40_emblems_golden_seal.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "40th Brand Emblem Golden Seal",
+   "word_tr": "40. Marka Arması Altın Şölen Mührü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S27/brand/brand_1350_pure_svg_bakery.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "1,350 Pure SVG Bakery & Ice Cream Crest",
+   "word_tr": "1.350 Saf SVG Pastane & Dondurma Arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

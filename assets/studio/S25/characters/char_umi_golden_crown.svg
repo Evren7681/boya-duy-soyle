@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<circle cx="512" cy="540" r="395" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Soft Royal Cape -->
+  <path d="M 330 580 Q 255 775 295 885 H 729 Q 769 775 694 580 Z" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Umi Body -->
+  <path d="M 358 610 Q 512 560 666 610 L 696 860 Q 512 908 328 860 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="342" cy="690" rx="52" ry="38" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="682" cy="690" rx="52" ry="38" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Umi Head & Ears -->
+  <circle cx="368" cy="318" r="56" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="368" cy="318" r="28" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="656" cy="318" r="56" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="656" cy="318" r="28" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="512" cy="435" r="172" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 356 385 Q 512 248 668 385 Q 595 335 512 345 Q 428 335 356 385 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Friendly Eyes & Smile -->
+  <circle cx="445" cy="442" r="20" fill="#2B2A4C"/>
+  <circle cx="452" cy="435" r="6" fill="#FFFFFF"/>
+  <circle cx="579" cy="442" r="20" fill="#2B2A4C"/>
+  <circle cx="586" cy="435" r="6" fill="#FFFFFF"/>
+  <circle cx="395" cy="482" r="22" fill="#F48FB1"/>
+  <circle cx="629" cy="482" r="22" fill="#F48FB1"/>
+  <path d="M 468 498 Q 512 544 556 498" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  
+          <path d="M 412 298 L 435 198 L 512 246 L 589 198 L 612 298 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="435" cy="192" r="18" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="512" cy="182" r="22" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="589" cy="192" r="18" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        
+  
+          <!-- Star Jubilee Wand -->
+          <rect x="698" y="548" width="24" height="215" rx="12" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 710 447 L 729 489 L 775 494 L 740 525 L 750 570 L 710 547 L 670 570 L 680 525 L 645 494 L 691 489 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="710" cy="515" r="20" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

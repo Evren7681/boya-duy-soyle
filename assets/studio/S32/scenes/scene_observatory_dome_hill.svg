@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" fill="#1F2A6B"/>
+    <g transform="translate(225,165) scale(1.35)">
+    <path d="M 16 -72 A 76 76 0 1 0 16 72 A 54 54 0 1 1 16 -72 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-18" cy="-12" r="8" fill="#2B2A4C"/>
+    <path d="M -28 16 Q -10 30 6 16" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <path d="M 485.0 92.0 L 495.0 116.2 L 521.1 118.3 L 501.2 135.3 L 507.3 160.7 L 485.0 147.0 L 462.7 160.7 L 468.8 135.3 L 448.9 118.3 L 475.0 116.2 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 760.0 66.0 L 768.2 84.7 L 788.5 86.7 L 773.3 100.3 L 777.6 120.3 L 760.0 110.0 L 742.4 120.3 L 746.7 100.3 L 731.5 86.7 L 751.8 84.7 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1120.0 103.0 L 1131.2 129.6 L 1159.9 132.0 L 1138.1 150.9 L 1144.7 179.0 L 1120.0 164.0 L 1095.3 179.0 L 1101.9 150.9 L 1080.1 132.0 L 1108.8 129.6 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1395.0 161.0 L 1403.8 182.9 L 1427.3 184.5 L 1409.3 199.6 L 1415.0 222.5 L 1395.0 210.0 L 1375.0 222.5 L 1380.7 199.6 L 1362.7 184.5 L 1386.2 182.9 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Friendly Ringed Planet in Sky -->
+    <ellipse cx="1325" cy="245" rx="115" ry="30" fill="none" stroke="#FFD45C" stroke-width="6"/>
+    <circle cx="1325" cy="245" r="56" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Rolling Twilight Meadow Hills -->
+    <path d="M 0 710 Q 420 530 860 660 Q 1240 770 1600 610 L 1600 1000 L 0 1000 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 785 Q 520 620 1060 765 Q 1360 845 1600 720 L 1600 1000 L 0 1000 Z" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Observatory Dome on the Crest -->
+    <g transform="translate(800,560) scale(2.05)">
+    <!-- Dome Base Tower -->
+    <rect x="-112" y="-12" width="224" height="148" rx="22" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-124" y="-22" width="248" height="28" rx="12" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Observatory Hemisphere Dome -->
+    <path d="M -112 -22 A 112 108 0 0 1 112 -22 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Telescope Slit & Brass Tube -->
+    <rect x="18" y="-124" width="38" height="94" rx="12" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(46,-106) rotate(-32)">
+      <rect x="-14" y="-58" width="44" height="86" rx="12" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-18" y="-66" width="52" height="22" rx="8" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <!-- Cozy Arched Door & Star Window -->
+    <rect x="-34" y="48" width="68" height="88" rx="32" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-68" cy="48" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="68" cy="48" r="22" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Pine Trees & Lanterns -->
+    <g transform="translate(235,695) scale(1.55)">
+    <rect x="-16" y="44" width="32" height="58" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-94 -66,8 66,8" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-42 -82,58 82,58" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(365,745) scale(1.2)">
+    <rect x="-16" y="44" width="32" height="58" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-94 -66,8 66,8" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-42 -82,58 82,58" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1355,695) scale(1.55)">
+    <rect x="-16" y="44" width="32" height="58" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-94 -66,8 66,8" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-42 -82,58 82,58" fill="#6FBF73" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1155,740) scale(1.25)">
+    <!-- Wooden Tripod Legs -->
+    <path d="M 0 16 L -58 118 M 0 16 L 58 118 M 0 16 L 0 122" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="14" r="22" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Brass Telescope Tube -->
+    <g transform="translate(0,-12) rotate(-26)">
+      <rect x="-86" y="-26" width="168" height="52" rx="18" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="46" y="-34" width="52" height="68" rx="14" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-102" y="-18" width="28" height="36" rx="10" fill="#A0673C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="96" cy="0" r="18" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+    <g transform="translate(485,775) scale(0.9)">
+    <path d="M -22 -72 A 22 22 0 0 1 22 -72" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-34" y="-72" width="68" height="22" rx="10" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-46" y="-50" width="92" height="104" rx="26" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0.0 -24.0 L 7.1 -7.7 L 24.7 -6.0 L 11.4 5.7 L 15.3 23.0 L 0.0 14.0 L -15.3 23.0 L -11.4 5.7 L -24.7 -6.0 L -7.1 -7.7 Z" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-38" y="54" width="76" height="22" rx="10" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "bea2f602-BDS_assets_S24.zip",
+ "sprint": "S24",
+ "pages": [
+  {
+   "id": "striped_lighthouse_easy",
+   "path": "assets/studio/S24/coloring/lighthouse_harbor/easy/striped_lighthouse_easy.svg",
+   "theme": "lighthouse_harbor",
+   "difficulty": "easy",
+   "word_en": "Striped Lighthouse (Easy)",
+   "word_tr": "Çizgili Deniz Feneri (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "striped_lighthouse_medium",
+   "path": "assets/studio/S24/coloring/lighthouse_harbor/medium/striped_lighthouse_medium.svg",
+   "theme": "lighthouse_harbor",
+   "difficulty": "medium",
+   "word_en": "Striped Lighthouse (Medium)",
+   "word_tr": "Çizgili Deniz Feneri (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "pastel_sailboat_easy",
+   "path": "assets/studio/S24/coloring/lighthouse_harbor/easy/pastel_sailboat_easy.svg",
+   "theme": "lighthouse_harbor",
+   "difficulty": "easy",
+   "word_en": "Pastel Sailboat (Easy)",
+   "word_tr": "Pastel Yelkenli (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "pastel_sailboat_medium",
+   "path": "assets/studio/S24/coloring/lighthouse_harbor/medium/pastel_sailboat_medium.svg",
+   "theme": "lighthouse_harbor",
+   "difficulty": "medium",
+   "word_en": "Pastel Sailboat (Medium)",
+   "word_tr": "Pastel Yelkenli (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "harbor_pelican_easy",
+   "path": "assets/studio/S24/coloring/lighthouse_harbor/easy/harbor_pelican_easy.svg",
+   "theme": "lighthouse_harbor",
+   "difficulty": "easy",
+   "word_en": "Harbor Pelican (Easy)",
+   "word_tr": "Liman Pelikanı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "harbor_pelican_medium",
+   "path": "assets/studio/S24/coloring/lighthouse_harbor/medium/harbor_pelican_medium.svg",
+   "theme": "lighthouse_harbor",
+   "difficulty": "medium",
+   "word_en": "Harbor Pelican (Medium)",
+   "word_tr": "Liman Pelikanı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "captain_wheel_easy",
+   "path": "assets/studio/S24/coloring/lighthouse_harbor/easy/captain_wheel_easy.svg",
+   "theme": "lighthouse_harbor",
+   "difficulty": "easy",
+   "word_en": "Captain Wheel (Easy)",
+   "word_tr": "Kaptan Dümeni (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "captain_wheel_medium",
+   "path": "assets/studio/S24/coloring/lighthouse_harbor/medium/captain_wheel_medium.svg",
+   "theme": "lighthouse_harbor",
+   "difficulty": "medium",
+   "word_en": "Captain Wheel (Medium)",
+   "word_tr": "Kaptan Dümeni (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "harbor_bell_easy",
+   "path": "assets/studio/S24/coloring/lighthouse_harbor/easy/harbor_bell_easy.svg",
+   "theme": "lighthouse_harbor",
+   "difficulty": "easy",
+   "word_en": "Harbor Bell (Easy)",
+   "word_tr": "Liman Zili (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "harbor_bell_medium",
+   "path": "assets/studio/S24/coloring/lighthouse_harbor/medium/harbor_bell_medium.svg",
+   "theme": "lighthouse_harbor",
+   "difficulty": "medium",
+   "word_en": "Harbor Bell (Medium)",
+   "word_tr": "Liman Zili (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "friendly_dolphin_easy",
+   "path": "assets/studio/S24/coloring/sailor_cove/easy/friendly_dolphin_easy.svg",
+   "theme": "sailor_cove",
+   "difficulty": "easy",
+   "word_en": "Friendly Dolphin (Easy)",
+   "word_tr": "Neşeli Yunus (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "friendly_dolphin_medium",
+   "path": "assets/studio/S24/coloring/sailor_cove/medium/friendly_dolphin_medium.svg",
+   "theme": "sailor_cove",
+   "difficulty": "medium",
+   "word_en": "Friendly Dolphin (Medium)",
+   "word_tr": "Neşeli Yunus (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "smiling_crab_easy",
+   "path": "assets/studio/S24/coloring/sailor_cove/easy/smiling_crab_easy.svg",
+   "theme": "sailor_cove",
+   "difficulty": "easy",
+   "word_en": "Smiling Crab (Easy)",
+   "word_tr": "Gülümseyen Yengeç (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "smiling_crab_medium",
+   "path": "assets/studio/S24/coloring/sailor_cove/medium/smiling_crab_medium.svg",
+   "theme": "sailor_cove",
+   "difficulty": "medium",
+   "word_en": "Smiling Crab (Medium)",
+   "word_tr": "Gülümseyen Yengeç (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "sea_turtle_wave_easy",
+   "path": "assets/studio/S24/coloring/sailor_cove/easy/sea_turtle_wave_easy.svg",
+   "theme": "sailor_cove",
+   "difficulty": "easy",
+   "word_en": "Sea Turtle (Easy)",
+   "word_tr": "Deniz Kaplumbağası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "sea_turtle_wave_medium",
+   "path": "assets/studio/S24/coloring/sailor_cove/medium/sea_turtle_wave_medium.svg",
+   "theme": "sailor_cove",
+   "difficulty": "medium",
+   "word_en": "Sea Turtle (Medium)",
+   "word_tr": "Deniz Kaplumbağası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "bottle_letter_easy",
+   "path": "assets/studio/S24/coloring/sailor_cove/easy/bottle_letter_easy.svg",
+   "theme": "sailor_cove",
+   "difficulty": "easy",
+   "word_en": "Message Bottle (Easy)",
+   "word_tr": "Şişede Masal Mektubu (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "bottle_letter_medium",
+   "path": "assets/studio/S24/coloring/sailor_cove/medium/bottle_letter_medium.svg",
+   "theme": "sailor_cove",
+   "difficulty": "medium",
+   "word_en": "Message Bottle (Medium)",
+   "word_tr": "Şişede Masal Mektubu (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "star_compass_easy",
+   "path": "assets/studio/S24/coloring/sailor_cove/easy/star_compass_easy.svg",
+   "theme": "sailor_cove",
+   "difficulty": "easy",
+   "word_en": "Captain Compass (Easy)",
+   "word_tr": "Kaptan Pusulası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "star_compass_medium",
+   "path": "assets/studio/S24/coloring/sailor_cove/medium/star_compass_medium.svg",
+   "theme": "sailor_cove",
+   "difficulty": "medium",
+   "word_en": "Captain Compass (Medium)",
+   "word_tr": "Kaptan Pusulası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  }
+ ]
+}

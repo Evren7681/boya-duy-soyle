@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "e2c734be-BDS_assets_S33.zip",
+ "sprint": "S33",
+ "pages": [
+  {
+   "id": "pottery_wheel_vase_easy",
+   "path": "assets/studio/S33/coloring/pottery_studio/easy/pottery_wheel_vase_easy.svg",
+   "theme": "pottery_studio",
+   "difficulty": "easy",
+   "word_en": "Pottery Wheel Vase (Easy)",
+   "word_tr": "Çömlek Çarkında Vazo (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "pottery_wheel_vase_medium",
+   "path": "assets/studio/S33/coloring/pottery_studio/medium/pottery_wheel_vase_medium.svg",
+   "theme": "pottery_studio",
+   "difficulty": "medium",
+   "word_en": "Pottery Wheel Vase (Medium)",
+   "word_tr": "Çömlek Çarkında Vazo (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "smiling_ceramic_mug_easy",
+   "path": "assets/studio/S33/coloring/pottery_studio/easy/smiling_ceramic_mug_easy.svg",
+   "theme": "pottery_studio",
+   "difficulty": "easy",
+   "word_en": "Smiling Ceramic Mug (Easy)",
+   "word_tr": "Gülümseyen Seramik Kupa (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "smiling_ceramic_mug_medium",
+   "path": "assets/studio/S33/coloring/pottery_studio/medium/smiling_ceramic_mug_medium.svg",
+   "theme": "pottery_studio",
+   "difficulty": "medium",
+   "word_en": "Smiling Ceramic Mug (Medium)",
+   "word_tr": "Gülümseyen Seramik Kupa (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "cozy_pottery_kiln_easy",
+   "path": "assets/studio/S33/coloring/pottery_studio/easy/cozy_pottery_kiln_easy.svg",
+   "theme": "pottery_studio",
+   "difficulty": "easy",
+   "word_en": "Cozy Pottery Kiln (Easy)",
+   "word_tr": "Sıcak Seramik Fırını (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "cozy_pottery_kiln_medium",
+   "path": "assets/studio/S33/coloring/pottery_studio/medium/cozy_pottery_kiln_medium.svg",
+   "theme": "pottery_studio",
+   "difficulty": "medium",
+   "word_en": "Cozy Pottery Kiln (Medium)",
+   "word_tr": "Sıcak Seramik Fırını (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "rainbow_clay_pitcher_easy",
+   "path": "assets/studio/S33/coloring/pottery_studio/easy/rainbow_clay_pitcher_easy.svg",
+   "theme": "pottery_studio",
+   "difficulty": "easy",
+   "word_en": "Rainbow Clay Pitcher (Easy)",
+   "word_tr": "Gökkuşağı Kil Testisi (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "rainbow_clay_pitcher_medium",
+   "path": "assets/studio/S33/coloring/pottery_studio/medium/rainbow_clay_pitcher_medium.svg",
+   "theme": "pottery_studio",
+   "difficulty": "medium",
+   "word_en": "Rainbow Clay Pitcher (Medium)",
+   "word_tr": "Gökkuşağı Kil Testisi (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "glaze_brush_jar_easy",
+   "path": "assets/studio/S33/coloring/pottery_studio/easy/glaze_brush_jar_easy.svg",
+   "theme": "pottery_studio",
+   "difficulty": "easy",
+   "word_en": "Glaze Brush Jar (Easy)",
+   "word_tr": "Sır Fırçası Kavanozu (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "glaze_brush_jar_medium",
+   "path": "assets/studio/S33/coloring/pottery_studio/medium/glaze_brush_jar_medium.svg",
+   "theme": "pottery_studio",
+   "difficulty": "medium",
+   "word_en": "Glaze Brush Jar (Medium)",
+   "word_tr": "Sır Fırçası Kavanozu (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "mosaic_flower_pot_easy",
+   "path": "assets/studio/S33/coloring/mosaic_garden/easy/mosaic_flower_pot_easy.svg",
+   "theme": "mosaic_garden",
+   "difficulty": "easy",
+   "word_en": "Mosaic Flower Pot (Easy)",
+   "word_tr": "Mozaikli Çiçek Saksısı (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "mosaic_flower_pot_medium",
+   "path": "assets/studio/S33/coloring/mosaic_garden/medium/mosaic_flower_pot_medium.svg",
+   "theme": "mosaic_garden",
+   "difficulty": "medium",
+   "word_en": "Mosaic Flower Pot (Medium)",
+   "word_tr": "Mozaikli Çiçek Saksısı (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "mosaic_garden_turtle_easy",
+   "path": "assets/studio/S33/coloring/mosaic_garden/easy/mosaic_garden_turtle_easy.svg",
+   "theme": "mosaic_garden",
+   "difficulty": "easy",
+   "word_en": "Mosaic Garden Turtle (Easy)",
+   "word_tr": "Mozaik Bahçe Kaplumbağası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "mosaic_garden_turtle_medium",
+   "path": "assets/studio/S33/coloring/mosaic_garden/medium/mosaic_garden_turtle_medium.svg",
+   "theme": "mosaic_garden",
+   "difficulty": "medium",
+   "word_en": "Mosaic Garden Turtle (Medium)",
+   "word_tr": "Mozaik Bahçe Kaplumbağası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "mosaic_butterfly_tile_easy",
+   "path": "assets/studio/S33/coloring/mosaic_garden/easy/mosaic_butterfly_tile_easy.svg",
+   "theme": "mosaic_garden",
+   "difficulty": "easy",
+   "word_en": "Mosaic Butterfly Tile (Easy)",
+   "word_tr": "Mozaik Kelebek Karosu (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "mosaic_butterfly_tile_medium",
+   "path": "assets/studio/S33/coloring/mosaic_garden/medium/mosaic_butterfly_tile_medium.svg",
+   "theme": "mosaic_garden",
+   "difficulty": "medium",
+   "word_en": "Mosaic Butterfly Tile (Medium)",
+   "word_tr": "Mozaik Kelebek Karosu (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "tiled_garden_fountain_easy",
+   "path": "assets/studio/S33/coloring/mosaic_garden/easy/tiled_garden_fountain_easy.svg",
+   "theme": "mosaic_garden",
+   "difficulty": "easy",
+   "word_en": "Tiled Garden Fountain (Easy)",
+   "word_tr": "Çinili Bahçe Çeşmesi (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "tiled_garden_fountain_medium",
+   "path": "assets/studio/S33/coloring/mosaic_garden/medium/tiled_garden_fountain_medium.svg",
+   "theme": "mosaic_garden",
+   "difficulty": "medium",
+   "word_en": "Tiled Garden Fountain (Medium)",
+   "word_tr": "Çinili Bahçe Çeşmesi (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "mosaic_sun_medallion_easy",
+   "path": "assets/studio/S33/coloring/mosaic_garden/easy/mosaic_sun_medallion_easy.svg",
+   "theme": "mosaic_garden",
+   "difficulty": "easy",
+   "word_en": "1,650 Mosaic Sun Medallion (Easy)",
+   "word_tr": "1.650 Mozaik Güneş Madalyası (Kolay)",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "mosaic_sun_medallion_medium",
+   "path": "assets/studio/S33/coloring/mosaic_garden/medium/mosaic_sun_medallion_medium.svg",
+   "theme": "mosaic_garden",
+   "difficulty": "medium",
+   "word_en": "1,650 Mosaic Sun Medallion (Medium)",
+   "word_tr": "1.650 Mozaik Güneş Madalyası (Orta)",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  }
+ ]
+}

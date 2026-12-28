@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "7066b25f-BDS_assets_S25.zip",
+ "sprint": "S25",
+ "pages": [
+  {
+   "id": "sunny_castle_tower_easy",
+   "path": "assets/studio/S25/coloring/fairy_castle/easy/sunny_castle_tower_easy.svg",
+   "theme": "fairy_castle",
+   "difficulty": "easy",
+   "word_en": "Sunny Castle Tower",
+   "word_tr": "Güneşli Şato Kulesi",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "sunny_castle_tower_medium",
+   "path": "assets/studio/S25/coloring/fairy_castle/medium/sunny_castle_tower_medium.svg",
+   "theme": "fairy_castle",
+   "difficulty": "medium",
+   "word_en": "Sunny Castle Tower",
+   "word_tr": "Güneşli Şato Kulesi",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "friendly_castle_dragon_easy",
+   "path": "assets/studio/S25/coloring/fairy_castle/easy/friendly_castle_dragon_easy.svg",
+   "theme": "fairy_castle",
+   "difficulty": "easy",
+   "word_en": "Friendly Castle Dragon",
+   "word_tr": "Sevimli Şato Ejderciği",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "friendly_castle_dragon_medium",
+   "path": "assets/studio/S25/coloring/fairy_castle/medium/friendly_castle_dragon_medium.svg",
+   "theme": "fairy_castle",
+   "difficulty": "medium",
+   "word_en": "Friendly Castle Dragon",
+   "word_tr": "Sevimli Şato Ejderciği",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "pastel_unicorn_meadow_easy",
+   "path": "assets/studio/S25/coloring/fairy_castle/easy/pastel_unicorn_meadow_easy.svg",
+   "theme": "fairy_castle",
+   "difficulty": "easy",
+   "word_en": "Fairy Unicorn",
+   "word_tr": "Masal Tek Boynuzlusu",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "pastel_unicorn_meadow_medium",
+   "path": "assets/studio/S25/coloring/fairy_castle/medium/pastel_unicorn_meadow_medium.svg",
+   "theme": "fairy_castle",
+   "difficulty": "medium",
+   "word_en": "Fairy Unicorn",
+   "word_tr": "Masal Tek Boynuzlusu",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "royal_castle_carriage_easy",
+   "path": "assets/studio/S25/coloring/fairy_castle/easy/royal_castle_carriage_easy.svg",
+   "theme": "fairy_castle",
+   "difficulty": "easy",
+   "word_en": "Fairy Castle Carriage",
+   "word_tr": "Masal Şato Arabası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "royal_castle_carriage_medium",
+   "path": "assets/studio/S25/coloring/fairy_castle/medium/royal_castle_carriage_medium.svg",
+   "theme": "fairy_castle",
+   "difficulty": "medium",
+   "word_en": "Fairy Castle Carriage",
+   "word_tr": "Masal Şato Arabası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "castle_bridge_garden_easy",
+   "path": "assets/studio/S25/coloring/fairy_castle/easy/castle_bridge_garden_easy.svg",
+   "theme": "fairy_castle",
+   "difficulty": "easy",
+   "word_en": "Castle Bridge Garden",
+   "word_tr": "Şato Köprüsü ve Bahçe",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "castle_bridge_garden_medium",
+   "path": "assets/studio/S25/coloring/fairy_castle/medium/castle_bridge_garden_medium.svg",
+   "theme": "fairy_castle",
+   "difficulty": "medium",
+   "word_en": "Castle Bridge Garden",
+   "word_tr": "Şato Köprüsü ve Bahçe",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "golden_feast_crown_easy",
+   "path": "assets/studio/S25/coloring/coloring_feast_500/easy/golden_feast_crown_easy.svg",
+   "theme": "coloring_feast_500",
+   "difficulty": "easy",
+   "word_en": "Golden Feast Crown",
+   "word_tr": "Altın Şölen Tacı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "golden_feast_crown_medium",
+   "path": "assets/studio/S25/coloring/coloring_feast_500/medium/golden_feast_crown_medium.svg",
+   "theme": "coloring_feast_500",
+   "difficulty": "medium",
+   "word_en": "Golden Feast Crown",
+   "word_tr": "Altın Şölen Tacı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "giant_rainbow_palette_easy",
+   "path": "assets/studio/S25/coloring/coloring_feast_500/easy/giant_rainbow_palette_easy.svg",
+   "theme": "coloring_feast_500",
+   "difficulty": "easy",
+   "word_en": "Rainbow Feast Palette",
+   "word_tr": "Gökkuşağı Şölen Paleti",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "giant_rainbow_palette_medium",
+   "path": "assets/studio/S25/coloring/coloring_feast_500/medium/giant_rainbow_palette_medium.svg",
+   "theme": "coloring_feast_500",
+   "difficulty": "medium",
+   "word_en": "Rainbow Feast Palette",
+   "word_tr": "Gökkuşağı Şölen Paleti",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "jubilee_star_trophy_easy",
+   "path": "assets/studio/S25/coloring/coloring_feast_500/easy/jubilee_star_trophy_easy.svg",
+   "theme": "coloring_feast_500",
+   "difficulty": "easy",
+   "word_en": "500th Star Trophy",
+   "word_tr": "500. Yıldız Kupası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "jubilee_star_trophy_medium",
+   "path": "assets/studio/S25/coloring/coloring_feast_500/medium/jubilee_star_trophy_medium.svg",
+   "theme": "coloring_feast_500",
+   "difficulty": "medium",
+   "word_en": "500th Star Trophy",
+   "word_tr": "500. Yıldız Kupası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "castle_festive_banner_easy",
+   "path": "assets/studio/S25/coloring/coloring_feast_500/easy/castle_festive_banner_easy.svg",
+   "theme": "coloring_feast_500",
+   "difficulty": "easy",
+   "word_en": "Castle Festive Banner",
+   "word_tr": "Şato Kutlama Bayrağı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "castle_festive_banner_medium",
+   "path": "assets/studio/S25/coloring/coloring_feast_500/medium/castle_festive_banner_medium.svg",
+   "theme": "coloring_feast_500",
+   "difficulty": "medium",
+   "word_en": "Castle Festive Banner",
+   "word_tr": "Şato Kutlama Bayrağı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "feast_balloon_arch_easy",
+   "path": "assets/studio/S25/coloring/coloring_feast_500/easy/feast_balloon_arch_easy.svg",
+   "theme": "coloring_feast_500",
+   "difficulty": "easy",
+   "word_en": "Feast Balloon Arch",
+   "word_tr": "Şölen Balon Kemeri",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "id": "feast_balloon_arch_medium",
+   "path": "assets/studio/S25/coloring/coloring_feast_500/medium/feast_balloon_arch_medium.svg",
+   "theme": "coloring_feast_500",
+   "difficulty": "medium",
+   "word_en": "Feast Balloon Arch",
+   "word_tr": "Şölen Balon Kemeri",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  }
+ ]
+}

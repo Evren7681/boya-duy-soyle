@@ -1,0 +1,645 @@
+{
+ "version": 1,
+ "source": "bfccf26b-BDS_assets_S26.zip",
+ "sprint": "S26",
+ "items": [
+  {
+   "path": "assets/studio/S26/scenes/scene_sunny_flower_shop.svg",
+   "type": "scene",
+   "theme": "flower_shop",
+   "word_en": "Sunny Flower Shop",
+   "word_tr": "Güneşli Çiçekçi Dükkânı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/scenes/scene_honeybee_clover_meadow.svg",
+   "type": "scene",
+   "theme": "flower_shop",
+   "word_en": "Honeybee & Clover Meadow",
+   "word_tr": "Bal Arısı & Yonca Çayırı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/scenes/scene_rainbow_bouquet_terrace.svg",
+   "type": "scene",
+   "theme": "flower_shop",
+   "word_en": "Rainbow Bouquet Terrace",
+   "word_tr": "Gökkuşağı Buket Terası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/scenes/scene_1300_golden_garden_pavilion.svg",
+   "type": "scene",
+   "theme": "flower_shop",
+   "word_en": "1,300 Golden Garden Pavilion",
+   "word_tr": "1.300 Saf SVG Altın Çiçek Köşkü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/characters/char_umi_florist.svg",
+   "type": "character",
+   "theme": "flower_shop",
+   "word_en": "Florist Umi",
+   "word_tr": "Çiçekçi Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/characters/char_babi_beekeeper.svg",
+   "type": "character",
+   "theme": "flower_shop",
+   "word_en": "Beekeeper Babi",
+   "word_tr": "Arı Dostu Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/characters/char_umi_bouquet_artist.svg",
+   "type": "character",
+   "theme": "flower_shop",
+   "word_en": "Bouquet Artist Umi",
+   "word_tr": "Buket Ressamı Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/characters/char_babi_honey_taster.svg",
+   "type": "character",
+   "theme": "flower_shop",
+   "word_en": "Honey Explorer Babi",
+   "word_tr": "Bal Kâşifi Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/stickers/stk_meadow_bee.svg",
+   "type": "sticker",
+   "theme": "honeybee_meadow",
+   "word_en": "Honey Bee",
+   "word_tr": "Bal Arısı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/stickers/stk_meadow_ladybug.svg",
+   "type": "sticker",
+   "theme": "honeybee_meadow",
+   "word_en": "Garden Ladybug",
+   "word_tr": "Uğur Böceği",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/stickers/stk_meadow_butterfly.svg",
+   "type": "sticker",
+   "theme": "honeybee_meadow",
+   "word_en": "Rainbow Butterfly",
+   "word_tr": "Gökkuşağı Kelebeği",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/stickers/stk_meadow_bumble.svg",
+   "type": "sticker",
+   "theme": "honeybee_meadow",
+   "word_en": "Fluffy Bumblebee",
+   "word_tr": "Tonton Yaban Arısı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/stickers/stk_meadow_snail.svg",
+   "type": "sticker",
+   "theme": "honeybee_meadow",
+   "word_en": "Garden Snail",
+   "word_tr": "Bahçe Salyangozu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/stickers/stk_meadow_bird.svg",
+   "type": "sticker",
+   "theme": "honeybee_meadow",
+   "word_en": "Meadow Songbird",
+   "word_tr": "Çayır Kuşu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/stickers/stk_bloom_sunflower.svg",
+   "type": "sticker",
+   "theme": "honeybee_meadow",
+   "word_en": "Sunny Sunflower",
+   "word_tr": "Güneşli Ayçiçeği",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/stickers/stk_bloom_tulip.svg",
+   "type": "sticker",
+   "theme": "honeybee_meadow",
+   "word_en": "Pink Tulip",
+   "word_tr": "Pembe Lale",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/stickers/stk_bloom_daisy.svg",
+   "type": "sticker",
+   "theme": "honeybee_meadow",
+   "word_en": "Happy Daisy",
+   "word_tr": "Papatya",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/stickers/stk_bloom_lavender.svg",
+   "type": "sticker",
+   "theme": "honeybee_meadow",
+   "word_en": "Sweet Lavender",
+   "word_tr": "Mis Lavanta",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/stickers/stk_bloom_honeyjar.svg",
+   "type": "sticker",
+   "theme": "honeybee_meadow",
+   "word_en": "Golden Honey Jar",
+   "word_tr": "Altın Bal Kavanozu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/stickers/stk_bloom_wateringcan.svg",
+   "type": "sticker",
+   "theme": "honeybee_meadow",
+   "word_en": "Watering Can",
+   "word_tr": "Sulama Kabı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/stickers/stk_badge_1300_garden.svg",
+   "type": "sticker",
+   "theme": "honeybee_meadow",
+   "word_en": "1,300 Garden Star",
+   "word_tr": "1.300 Saf SVG Bahçe Yıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/stickers/stk_badge_120_poses.svg",
+   "type": "sticker",
+   "theme": "honeybee_meadow",
+   "word_en": "120 Poses Rosette",
+   "word_tr": "120 Umi & Babi Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/stickers/stk_badge_flower_artist.svg",
+   "type": "sticker",
+   "theme": "honeybee_meadow",
+   "word_en": "Master Florist Badge",
+   "word_tr": "Usta Çiçekçi Arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/stickers/stk_badge_bee_friend.svg",
+   "type": "sticker",
+   "theme": "honeybee_meadow",
+   "word_en": "Honeybee Friend Badge",
+   "word_tr": "Arı Dostu Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/coloring/flower_shop/easy/sunny_flower_cart_easy.svg",
+   "type": "coloring",
+   "theme": "flower_shop",
+   "word_en": "Sunny Flower Cart (Easy)",
+   "word_tr": "Güneşli Çiçek Arabası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/coloring/flower_shop/medium/sunny_flower_cart_medium.svg",
+   "type": "coloring",
+   "theme": "flower_shop",
+   "word_en": "Sunny Flower Cart (Medium)",
+   "word_tr": "Güneşli Çiçek Arabası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/coloring/flower_shop/easy/rainbow_bouquet_vase_easy.svg",
+   "type": "coloring",
+   "theme": "flower_shop",
+   "word_en": "Rainbow Bouquet Vase (Easy)",
+   "word_tr": "Gökkuşağı Buket Vazosu (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/coloring/flower_shop/medium/rainbow_bouquet_vase_medium.svg",
+   "type": "coloring",
+   "theme": "flower_shop",
+   "word_en": "Rainbow Bouquet Vase (Medium)",
+   "word_tr": "Gökkuşağı Buket Vazosu (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/coloring/flower_shop/easy/happy_watering_can_easy.svg",
+   "type": "coloring",
+   "theme": "flower_shop",
+   "word_en": "Happy Watering Can (Easy)",
+   "word_tr": "Mutlu Sulama Kabı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/coloring/flower_shop/medium/happy_watering_can_medium.svg",
+   "type": "coloring",
+   "theme": "flower_shop",
+   "word_en": "Happy Watering Can (Medium)",
+   "word_tr": "Mutlu Sulama Kabı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/coloring/flower_shop/easy/smiling_sunflower_pot_easy.svg",
+   "type": "coloring",
+   "theme": "flower_shop",
+   "word_en": "Smiling Sunflower Pot (Easy)",
+   "word_tr": "Gülümseyen Ayçiçeği Saksısı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/coloring/flower_shop/medium/smiling_sunflower_pot_medium.svg",
+   "type": "coloring",
+   "theme": "flower_shop",
+   "word_en": "Smiling Sunflower Pot (Medium)",
+   "word_tr": "Gülümseyen Ayçiçeği Saksısı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/coloring/flower_shop/easy/tulip_window_box_easy.svg",
+   "type": "coloring",
+   "theme": "flower_shop",
+   "word_en": "Tulip Window Box (Easy)",
+   "word_tr": "Lale Pencere Saksısı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/coloring/flower_shop/medium/tulip_window_box_medium.svg",
+   "type": "coloring",
+   "theme": "flower_shop",
+   "word_en": "Tulip Window Box (Medium)",
+   "word_tr": "Lale Pencere Saksısı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/coloring/honeybee_meadow/easy/cozy_honeybee_hive_easy.svg",
+   "type": "coloring",
+   "theme": "honeybee_meadow",
+   "word_en": "Cozy Honeybee Hive (Easy)",
+   "word_tr": "Sıcacık Arı Kovanı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/coloring/honeybee_meadow/medium/cozy_honeybee_hive_medium.svg",
+   "type": "coloring",
+   "theme": "honeybee_meadow",
+   "word_en": "Cozy Honeybee Hive (Medium)",
+   "word_tr": "Sıcacık Arı Kovanı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/coloring/honeybee_meadow/easy/smiling_honey_bee_easy.svg",
+   "type": "coloring",
+   "theme": "honeybee_meadow",
+   "word_en": "Smiling Honey Bee (Easy)",
+   "word_tr": "Gülümseyen Bal Arısı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/coloring/honeybee_meadow/medium/smiling_honey_bee_medium.svg",
+   "type": "coloring",
+   "theme": "honeybee_meadow",
+   "word_en": "Smiling Honey Bee (Medium)",
+   "word_tr": "Gülümseyen Bal Arısı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/coloring/honeybee_meadow/easy/golden_honey_jar_easy.svg",
+   "type": "coloring",
+   "theme": "honeybee_meadow",
+   "word_en": "Golden Honey Jar (Easy)",
+   "word_tr": "Altın Bal Kavanozu (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/coloring/honeybee_meadow/medium/golden_honey_jar_medium.svg",
+   "type": "coloring",
+   "theme": "honeybee_meadow",
+   "word_en": "Golden Honey Jar (Medium)",
+   "word_tr": "Altın Bal Kavanozu (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/coloring/honeybee_meadow/easy/clover_butterfly_patch_easy.svg",
+   "type": "coloring",
+   "theme": "honeybee_meadow",
+   "word_en": "Clover & Butterfly Patch (Easy)",
+   "word_tr": "Yonca ve Kelebek Çayırı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/coloring/honeybee_meadow/medium/clover_butterfly_patch_medium.svg",
+   "type": "coloring",
+   "theme": "honeybee_meadow",
+   "word_en": "Clover & Butterfly Patch (Medium)",
+   "word_tr": "Yonca ve Kelebek Çayırı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/coloring/honeybee_meadow/easy/meadow_picnic_basket_easy.svg",
+   "type": "coloring",
+   "theme": "honeybee_meadow",
+   "word_en": "Meadow Picnic Basket (Easy)",
+   "word_tr": "Çayır Piknik Sepeti (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/coloring/honeybee_meadow/medium/meadow_picnic_basket_medium.svg",
+   "type": "coloring",
+   "theme": "honeybee_meadow",
+   "word_en": "Meadow Picnic Basket (Medium)",
+   "word_tr": "Çayır Piknik Sepeti (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S26/ui/icons/flower_bouquet.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Flower Bouquet Icon",
+   "word_tr": "Çiçek Buketi İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S26/ui/icons/honey_hive.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Honey Hive Icon",
+   "word_tr": "Bal Kovanı İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S26/ui/icons/watering_can.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Watering Can Icon",
+   "word_tr": "Sulama Kabı İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S26/ui/icons/sunflower_badge.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Sunflower Badge Icon",
+   "word_tr": "Ayçiçeği Rozeti İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S26/brand/brand_1300_pure_svg_garden.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "1,300 Pure SVG Garden Crest",
+   "word_tr": "1.300 Saf SVG Çiçek Bahçesi Arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S26/brand/brand_120_poses_520_coloring.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "120 Poses & 520 Coloring Crest",
+   "word_tr": "120 Umi/Babi Pozu & 520 Boyama Arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

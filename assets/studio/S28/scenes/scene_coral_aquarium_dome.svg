@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" fill="#4A90E2"/>
+    <!-- Sunbeams in Water -->
+    <polygon points="310,0 520,0 380,1000 120,1000" fill="#BFE3F5"/>
+    <polygon points="940,0 1180,0 1020,1000 760,1000" fill="#BFE3F5"/>
+
+    <!-- Giant Aquarium Glass Dome Frame -->
+    <path d="M 160 880 L 160 470 Q 160 120 800 120 Q 1440 120 1440 470 L 1440 880 Z" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 210 850 L 210 480 Q 210 180 800 180 Q 1390 180 1390 480 L 1390 850 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Sandy Ocean Floor Inside Dome -->
+    <path d="M 210 755 Q 520 695 820 755 Q 1120 815 1390 735 L 1390 850 L 210 850 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Seaweed & Corals -->
+    <g transform="translate(340,725) scale(1.35)">
+    <path d="M -20 60 L -20 10 Q -52 0 -52 -32 Q -52 -52 -34 -52 Q -18 -52 -18 -24 L -18 -62 Q -18 -84 0 -84 Q 18 -84 18 -62 L 18 -20 Q 22 -48 40 -48 Q 56 -48 56 -28 Q 56 4 20 14 L 20 60 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1245,720) scale(1.4)">
+    <path d="M -20 60 L -20 10 Q -52 0 -52 -32 Q -52 -52 -34 -52 Q -18 -52 -18 -24 L -18 -62 Q -18 -84 0 -84 Q 18 -84 18 -62 L 18 -20 Q 22 -48 40 -48 Q 56 -48 56 -28 Q 56 4 20 14 L 20 60 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(520,745) scale(0.95)">
+    <path d="M -20 60 L -20 10 Q -52 0 -52 -32 Q -52 -52 -34 -52 Q -18 -52 -18 -24 L -18 -62 Q -18 -84 0 -84 Q 18 -84 18 -62 L 18 -20 Q 22 -48 40 -48 Q 56 -48 56 -28 Q 56 4 20 14 L 20 60 Z" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <path d="M 1070 780 Q 1030 690 1075 610 Q 1110 535 1070 465" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1115 780 Q 1150 695 1110 620 Q 1085 555 1118 490" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Swimming Aquarium Fish & Starfish -->
+    <g transform="translate(520,405) scale(1.25)">
+    <polygon points="-54,0 -88,-30 -88,30" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="56" ry="36" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -8 -34 Q 8 -60 24 -32 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="-8" r="8" fill="#2B2A4C"/>
+    <circle cx="27" cy="-11" r="3" fill="#FFFFFF"/>
+    <path d="M 28 10 Q 38 18 46 10" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(985,365) scale(1.1)">
+    <polygon points="-54,0 -88,-30 -88,30" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="56" ry="36" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -8 -34 Q 8 -60 24 -32 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="-8" r="8" fill="#2B2A4C"/>
+    <circle cx="27" cy="-11" r="3" fill="#FFFFFF"/>
+    <path d="M 28 10 Q 38 18 46 10" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(780,520) scale(1.35)">
+    <polygon points="-54,0 -88,-30 -88,30" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="56" ry="36" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -8 -34 Q 8 -60 24 -32 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="-8" r="8" fill="#2B2A4C"/>
+    <circle cx="27" cy="-11" r="3" fill="#FFFFFF"/>
+    <path d="M 28 10 Q 38 18 46 10" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <path d="M 810.0 744.0 L 822.9 774.2 L 855.7 777.2 L 830.9 798.8 L 838.2 830.8 L 810.0 814.0 L 781.8 830.8 L 789.1 798.8 L 764.3 777.2 L 797.1 774.2 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 445.0 768.0 L 454.4 791.1 L 479.2 792.9 L 460.2 808.9 L 466.2 833.1 L 445.0 820.0 L 423.8 833.1 L 429.8 808.9 L 410.8 792.9 L 435.6 791.1 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Bubbles -->
+    <g transform="translate(375,420) scale(1.1)">
+    <circle cx="0" cy="0" r="24" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="-36" r="16" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-20" cy="-54" r="12" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1165,390) scale(1.15)">
+    <circle cx="0" cy="0" r="24" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="-36" r="16" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-20" cy="-54" r="12" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(800,290) scale(0.9)">
+    <circle cx="0" cy="0" r="24" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="-36" r="16" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-20" cy="-54" r="12" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Viewing Gallery Floor -->
+    <rect x="0" y="850" width="1600" height="150" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="260" y="882" width="1080" height="44" rx="18" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

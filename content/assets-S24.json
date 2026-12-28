@@ -1,0 +1,645 @@
+{
+ "version": 1,
+ "source": "bea2f602-BDS_assets_S24.zip",
+ "sprint": "S24",
+ "items": [
+  {
+   "path": "assets/studio/S24/scenes/scene_sunny_lighthouse_harbor.svg",
+   "type": "scene",
+   "theme": "lighthouse_harbor",
+   "word_en": "Sunny Lighthouse Harbor",
+   "word_tr": "Güneşli Deniz Feneri Limanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/scenes/scene_rainbow_sailboat_cove.svg",
+   "type": "scene",
+   "theme": "lighthouse_harbor",
+   "word_en": "Rainbow Sailboat Cove",
+   "word_tr": "Gökkuşağı Yelkenli Koyu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/scenes/scene_harbor_pier_market.svg",
+   "type": "scene",
+   "theme": "lighthouse_harbor",
+   "word_en": "Cheerful Harbor Pier",
+   "word_tr": "Neşeli Liman İskelesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/scenes/scene_1200_captain_gallery.svg",
+   "type": "scene",
+   "theme": "lighthouse_harbor",
+   "word_en": "1,200 Pure SVG Captain Gallery",
+   "word_tr": "1.200 Saf SVG Büyük Kaptan Sergisi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "fen"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/characters/char_umi_captain.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "Captain Umi",
+   "word_tr": "Kaptan Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/characters/char_babi_lighthouse_keeper.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "Lighthouse Keeper Babi",
+   "word_tr": "Fener Bekçisi Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/characters/char_umi_sailor_painter.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "Sailor Artist Umi",
+   "word_tr": "Yelken Ressamı Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/characters/char_babi_harbor_scout.svg",
+   "type": "character",
+   "theme": "characters",
+   "word_en": "Harbor Scout Babi",
+   "word_tr": "Liman Gözcüsü Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/stickers/stk_sea_pelican.svg",
+   "type": "sticker",
+   "theme": "sailor_cove",
+   "word_en": "Harbor Pelican",
+   "word_tr": "Liman Pelikanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/stickers/stk_sea_dolphin.svg",
+   "type": "sticker",
+   "theme": "sailor_cove",
+   "word_en": "Happy Dolphin",
+   "word_tr": "Neşeli Yunus",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/stickers/stk_sea_crab.svg",
+   "type": "sticker",
+   "theme": "sailor_cove",
+   "word_en": "Smiling Crab",
+   "word_tr": "Gülümseyen Yengeç",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/stickers/stk_sea_turtle.svg",
+   "type": "sticker",
+   "theme": "sailor_cove",
+   "word_en": "Baby Sea Turtle",
+   "word_tr": "Minik Deniz Kaplumbağası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/stickers/stk_sea_starfish.svg",
+   "type": "sticker",
+   "theme": "sailor_cove",
+   "word_en": "Sunny Starfish",
+   "word_tr": "Güneşli Denizyıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/stickers/stk_sea_seagull.svg",
+   "type": "sticker",
+   "theme": "sailor_cove",
+   "word_en": "Harbor Seagull",
+   "word_tr": "Liman Martısı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/stickers/stk_harbor_lighthouse.svg",
+   "type": "sticker",
+   "theme": "sailor_cove",
+   "word_en": "Striped Lighthouse",
+   "word_tr": "Çizgili Deniz Feneri",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/stickers/stk_harbor_sailboat.svg",
+   "type": "sticker",
+   "theme": "sailor_cove",
+   "word_en": "Pastel Sailboat",
+   "word_tr": "Pastel Yelkenli",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/stickers/stk_harbor_wheel.svg",
+   "type": "sticker",
+   "theme": "sailor_cove",
+   "word_en": "Captain Helm Wheel",
+   "word_tr": "Kaptan Dümeni",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/stickers/stk_harbor_anchor.svg",
+   "type": "sticker",
+   "theme": "sailor_cove",
+   "word_en": "Star Harbor Anchor",
+   "word_tr": "Yıldızlı Çapa",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/stickers/stk_harbor_lantern.svg",
+   "type": "sticker",
+   "theme": "sailor_cove",
+   "word_en": "Harbor Lantern",
+   "word_tr": "Fener Lambası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/stickers/stk_harbor_bottle.svg",
+   "type": "sticker",
+   "theme": "sailor_cove",
+   "word_en": "Message in a Bottle",
+   "word_tr": "Şişede Masal Mektubu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/stickers/stk_badge_little_captain.svg",
+   "type": "sticker",
+   "theme": "sailor_cove",
+   "word_en": "Little Captain Star",
+   "word_tr": "Minik Kaptan Yıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/stickers/stk_badge_lighthouse_star.svg",
+   "type": "sticker",
+   "theme": "sailor_cove",
+   "word_en": "Lighthouse Star Medal",
+   "word_tr": "Deniz Feneri Madalyası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/stickers/stk_badge_harbor_friend.svg",
+   "type": "sticker",
+   "theme": "sailor_cove",
+   "word_en": "Harbor Friend Badge",
+   "word_tr": "Liman Dostu Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/stickers/stk_badge_1200_milestone.svg",
+   "type": "sticker",
+   "theme": "sailor_cove",
+   "word_en": "1,200 Pure SVG Captain Crest",
+   "word_tr": "1.200 Saf SVG Kaptan Arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/coloring/lighthouse_harbor/easy/striped_lighthouse_easy.svg",
+   "type": "coloring",
+   "theme": "lighthouse_harbor",
+   "word_en": "Striped Lighthouse (Easy)",
+   "word_tr": "Çizgili Deniz Feneri (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/coloring/lighthouse_harbor/medium/striped_lighthouse_medium.svg",
+   "type": "coloring",
+   "theme": "lighthouse_harbor",
+   "word_en": "Striped Lighthouse (Medium)",
+   "word_tr": "Çizgili Deniz Feneri (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/coloring/lighthouse_harbor/easy/pastel_sailboat_easy.svg",
+   "type": "coloring",
+   "theme": "lighthouse_harbor",
+   "word_en": "Pastel Sailboat (Easy)",
+   "word_tr": "Pastel Yelkenli (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/coloring/lighthouse_harbor/medium/pastel_sailboat_medium.svg",
+   "type": "coloring",
+   "theme": "lighthouse_harbor",
+   "word_en": "Pastel Sailboat (Medium)",
+   "word_tr": "Pastel Yelkenli (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/coloring/lighthouse_harbor/easy/harbor_pelican_easy.svg",
+   "type": "coloring",
+   "theme": "lighthouse_harbor",
+   "word_en": "Harbor Pelican (Easy)",
+   "word_tr": "Liman Pelikanı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/coloring/lighthouse_harbor/medium/harbor_pelican_medium.svg",
+   "type": "coloring",
+   "theme": "lighthouse_harbor",
+   "word_en": "Harbor Pelican (Medium)",
+   "word_tr": "Liman Pelikanı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/coloring/lighthouse_harbor/easy/captain_wheel_easy.svg",
+   "type": "coloring",
+   "theme": "lighthouse_harbor",
+   "word_en": "Captain Wheel (Easy)",
+   "word_tr": "Kaptan Dümeni (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/coloring/lighthouse_harbor/medium/captain_wheel_medium.svg",
+   "type": "coloring",
+   "theme": "lighthouse_harbor",
+   "word_en": "Captain Wheel (Medium)",
+   "word_tr": "Kaptan Dümeni (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/coloring/lighthouse_harbor/easy/harbor_bell_easy.svg",
+   "type": "coloring",
+   "theme": "lighthouse_harbor",
+   "word_en": "Harbor Bell (Easy)",
+   "word_tr": "Liman Zili (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/coloring/lighthouse_harbor/medium/harbor_bell_medium.svg",
+   "type": "coloring",
+   "theme": "lighthouse_harbor",
+   "word_en": "Harbor Bell (Medium)",
+   "word_tr": "Liman Zili (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/coloring/sailor_cove/easy/friendly_dolphin_easy.svg",
+   "type": "coloring",
+   "theme": "sailor_cove",
+   "word_en": "Friendly Dolphin (Easy)",
+   "word_tr": "Neşeli Yunus (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/coloring/sailor_cove/medium/friendly_dolphin_medium.svg",
+   "type": "coloring",
+   "theme": "sailor_cove",
+   "word_en": "Friendly Dolphin (Medium)",
+   "word_tr": "Neşeli Yunus (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/coloring/sailor_cove/easy/smiling_crab_easy.svg",
+   "type": "coloring",
+   "theme": "sailor_cove",
+   "word_en": "Smiling Crab (Easy)",
+   "word_tr": "Gülümseyen Yengeç (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/coloring/sailor_cove/medium/smiling_crab_medium.svg",
+   "type": "coloring",
+   "theme": "sailor_cove",
+   "word_en": "Smiling Crab (Medium)",
+   "word_tr": "Gülümseyen Yengeç (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/coloring/sailor_cove/easy/sea_turtle_wave_easy.svg",
+   "type": "coloring",
+   "theme": "sailor_cove",
+   "word_en": "Sea Turtle (Easy)",
+   "word_tr": "Deniz Kaplumbağası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/coloring/sailor_cove/medium/sea_turtle_wave_medium.svg",
+   "type": "coloring",
+   "theme": "sailor_cove",
+   "word_en": "Sea Turtle (Medium)",
+   "word_tr": "Deniz Kaplumbağası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/coloring/sailor_cove/easy/bottle_letter_easy.svg",
+   "type": "coloring",
+   "theme": "sailor_cove",
+   "word_en": "Message Bottle (Easy)",
+   "word_tr": "Şişede Masal Mektubu (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/coloring/sailor_cove/medium/bottle_letter_medium.svg",
+   "type": "coloring",
+   "theme": "sailor_cove",
+   "word_en": "Message Bottle (Medium)",
+   "word_tr": "Şişede Masal Mektubu (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/coloring/sailor_cove/easy/star_compass_easy.svg",
+   "type": "coloring",
+   "theme": "sailor_cove",
+   "word_en": "Captain Compass (Easy)",
+   "word_tr": "Kaptan Pusulası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/coloring/sailor_cove/medium/star_compass_medium.svg",
+   "type": "coloring",
+   "theme": "sailor_cove",
+   "word_en": "Captain Compass (Medium)",
+   "word_tr": "Kaptan Pusulası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "sanat"
+   ]
+  },
+  {
+   "path": "assets/studio/S24/ui/icons/lighthouse_beacon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Lighthouse Icon",
+   "word_tr": "Deniz Feneri İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S24/ui/icons/sailboat_voyage.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Sailboat Icon",
+   "word_tr": "Yelkenli İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S24/ui/icons/captain_helm.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Captain Helm Icon",
+   "word_tr": "Kaptan Dümeni İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S24/ui/icons/harbor_anchor.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Harbor Anchor Icon",
+   "word_tr": "Liman Çapası İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S24/brand/brand_1200_pure_svg_harbor.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "1,200 Pure SVG Lighthouse Emblem",
+   "word_tr": "1.200 Saf SVG Deniz Feneri Arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S24/brand/brand_112_poses_110_icons.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "112 Poses · 110 Icons · 34 Emblems Captain Crest",
+   "word_tr": "112 Poz · 110 İkon · 34 Arma Kaptan Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

@@ -15,7 +15,9 @@ if(!GIRDI){console.error('kullanım: node tools/import-assets.mjs <zip|klasör> 
 const TYPES=['coloring','character','scene','icon','sticker','brand','style'];const DIFF=['easy','medium','hard'];const BANDS=['3-4','5','6-7'];
 const SK=['türkçe','matematik','fen','sosyal','hareket ve sağlık','sanat','müzik'];
 // Studio'nun ASCII / eşanlamlı etiketleri için açık eşleme (rapora yazılır; sessiz kabul yok). "genel" = beceri alanı olmayan sahne / ikon / marka.
-const SK_ALIAS={muzik:'müzik',turkce:'türkçe',dil:'türkçe',doga:'fen',bilim:'fen',hareket:'hareket ve sağlık',saglik:'hareket ve sağlık',zaman:'matematik',gunluk:'sosyal',fen_doga:'fen',sosyal_duygusal:'sosyal',dil_gelisimi:'türkçe',genel:null};const eslenen={};
+const SK_ALIAS={muzik:'müzik',turkce:'türkçe',dil:'türkçe',doga:'fen',bilim:'fen',hareket:'hareket ve sağlık',saglik:'hareket ve sağlık',zaman:'matematik',gunluk:'sosyal',fen_doga:'fen',sosyal_duygusal:'sosyal',dil_gelisimi:'türkçe',genel:null,
+  /* S28–S33 (Sprint 37): MEB okul öncesi programında ince motor "Hareket ve Sağlık" alanında; dikkat/odaklanma algısal beceri olarak matematik alanında */
+  ince_motor:'hareket ve sağlık',dikkat_ve_odaklanma:'matematik',bilissel:'matematik'};const eslenen={};
 // Sprint 7: Studio'nun geniş yaş bandı, zorluğa göre açıkça daraltılır (raporda listelenir); başka değerler reddedilir.
 const AB_ALIAS={'3-5':{easy:'3-4'},'5-7':{medium:'5',hard:'6-7'}};const yasEsl={};
 // Sprint 7: zorluk klasörü olmayan boyama yolu (coloring/<tema>/<dosya>.svg) dosyadaki zorluğa göre coloring/<tema>/<zorluk>/ altına yerleşir (raporda listelenir).
@@ -49,7 +51,7 @@ for(const k of kayitlar){const p=String(k.path||'').replace(/^\.?\//,'');const e
   if(!p)e.push('path yok');if(p.includes('..'))e.push('path klasör dışına çıkıyor');if(gorulen.has(p))e.push('aynı path iki kez');gorulen.add(p);
   if(!TYPES.includes(k.type))e.push(`type "${k.type}" bilinmiyor (${TYPES.join(', ')})`);
   if(k.type==='coloring'){if(!DIFF.includes(k.difficulty))e.push(`difficulty "${k.difficulty}" (easy/medium/hard)`);if(!k.theme)e.push('theme yok');
-    if(!k.word_en||!k.word_tr)e.push('word_en / word_tr yok');if(!p.startsWith(`coloring/${k.theme}/${k.difficulty}/`)){const m=p.match(/^coloring\/([^/]+)\/([^/]+\.svg)$/i);if(m&&m[1]===k.theme&&DIFF.includes(k.difficulty)){hedefYol[p]=`coloring/${k.theme}/${k.difficulty}/${m[2]}`}else e.push(`yol coloring/${k.theme}/${k.difficulty}/ altında değil`)}}
+    if(!k.word_en||!k.word_tr)e.push('word_en / word_tr yok');if(!p.startsWith(`coloring/${k.theme}/${k.difficulty}/`)){const m=p.match(/^coloring\/([^/]+)\/([^/]+\.svg)$/i);if(m&&m[1]===k.theme&&DIFF.includes(k.difficulty)){hedefYol[p]=`coloring/${k.theme}/${k.difficulty}/${m[2]}`}else{/* Sprint 37: tema klasörü de olmayan düz yol (coloring/<dosya>.svg; S28–S32): dosya adında tema geçiyorsa manifest'teki tema ve zorlukla yerleşir */const d=p.match(/^coloring\/([^/]+\.svg)$/i);if(d&&k.theme&&/^[a-z0-9_]+$/.test(k.theme)&&d[1].includes(k.theme)&&DIFF.includes(k.difficulty)){hedefYol[p]=`coloring/${k.theme}/${k.difficulty}/${d[1]}`}else e.push(`yol coloring/${k.theme}/${k.difficulty}/ altında değil`)}}}
   const ab=[].concat(k.age_band||[]).map(a=>{const m=AB_ALIAS[a]&&AB_ALIAS[a][k.difficulty];if(m){const y=`${a} (${k.difficulty}) → ${m}`;yasEsl[y]=(yasEsl[y]||0)+1;return m}return a});if(k.type==='coloring'&&(!ab.length||ab.some(a=>!BANDS.includes(a))))e.push(`age_band "${ab}" (3-4, 5, 6-7)`);
   const ms0=[].concat(k.meb_skill||[]),ms=[];for(const x of ms0){if(SK.includes(x)){ms.push(x);continue}if(Object.prototype.hasOwnProperty.call(SK_ALIAS,x)){eslenen[x]=(eslenen[x]||0)+1;if(SK_ALIAS[x])ms.push(SK_ALIAS[x]);continue}e.push(`meb_skill "${x}" bilinmiyor`)}
   if(k.type==='coloring'&&!ms.length)e.push('boyama sayfasında beceri alanı yok (meb_skill)');

@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "source": "fdcea31b-BDS_assets_S28.zip",
+ "sprint": "S28",
+ "pages": [
+  {
+   "id": "col_mini_aquarium_smiling_octopus_easy",
+   "path": "assets/studio/S28/coloring/mini_aquarium/easy/col_mini_aquarium_smiling_octopus_easy.svg",
+   "theme": "mini_aquarium",
+   "difficulty": "easy",
+   "word_en": "Smiling Octopus",
+   "word_tr": "Gülümseyen Ahtapot",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_mini_aquarium_smiling_octopus_medium",
+   "path": "assets/studio/S28/coloring/mini_aquarium/medium/col_mini_aquarium_smiling_octopus_medium.svg",
+   "theme": "mini_aquarium",
+   "difficulty": "medium",
+   "word_en": "Smiling Octopus Detailed",
+   "word_tr": "Detaylı Gülümseyen Ahtapot",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_mini_aquarium_happy_dolphin_easy",
+   "path": "assets/studio/S28/coloring/mini_aquarium/easy/col_mini_aquarium_happy_dolphin_easy.svg",
+   "theme": "mini_aquarium",
+   "difficulty": "easy",
+   "word_en": "Happy Dolphin",
+   "word_tr": "Neşeli Yunus",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_mini_aquarium_happy_dolphin_medium",
+   "path": "assets/studio/S28/coloring/mini_aquarium/medium/col_mini_aquarium_happy_dolphin_medium.svg",
+   "theme": "mini_aquarium",
+   "difficulty": "medium",
+   "word_en": "Happy Dolphin Detailed",
+   "word_tr": "Detaylı Neşeli Yunus",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_mini_aquarium_sea_turtle_easy",
+   "path": "assets/studio/S28/coloring/mini_aquarium/easy/col_mini_aquarium_sea_turtle_easy.svg",
+   "theme": "mini_aquarium",
+   "difficulty": "easy",
+   "word_en": "Sea Turtle",
+   "word_tr": "Deniz Kaplumbağası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_mini_aquarium_sea_turtle_medium",
+   "path": "assets/studio/S28/coloring/mini_aquarium/medium/col_mini_aquarium_sea_turtle_medium.svg",
+   "theme": "mini_aquarium",
+   "difficulty": "medium",
+   "word_en": "Sea Turtle Detailed",
+   "word_tr": "Detaylı Deniz Kaplumbağası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_mini_aquarium_clownfish_reef_easy",
+   "path": "assets/studio/S28/coloring/mini_aquarium/easy/col_mini_aquarium_clownfish_reef_easy.svg",
+   "theme": "mini_aquarium",
+   "difficulty": "easy",
+   "word_en": "Clownfish Reef",
+   "word_tr": "Palyaço Balığı Resifi",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_mini_aquarium_clownfish_reef_medium",
+   "path": "assets/studio/S28/coloring/mini_aquarium/medium/col_mini_aquarium_clownfish_reef_medium.svg",
+   "theme": "mini_aquarium",
+   "difficulty": "medium",
+   "word_en": "Clownfish Reef Detailed",
+   "word_tr": "Detaylı Palyaço Balığı Resifi",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_mini_aquarium_pearl_aquarium_dome_easy",
+   "path": "assets/studio/S28/coloring/mini_aquarium/easy/col_mini_aquarium_pearl_aquarium_dome_easy.svg",
+   "theme": "mini_aquarium",
+   "difficulty": "easy",
+   "word_en": "Pearl Aquarium Dome",
+   "word_tr": "İnci Akvaryum Kubbesi",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_mini_aquarium_pearl_aquarium_dome_medium",
+   "path": "assets/studio/S28/coloring/mini_aquarium/medium/col_mini_aquarium_pearl_aquarium_dome_medium.svg",
+   "theme": "mini_aquarium",
+   "difficulty": "medium",
+   "word_en": "Pearl Aquarium Dome Detailed",
+   "word_tr": "Detaylı İnci Akvaryum Kubbesi",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_yellow_submarine_yellow_submarine_easy",
+   "path": "assets/studio/S28/coloring/yellow_submarine/easy/col_yellow_submarine_yellow_submarine_easy.svg",
+   "theme": "yellow_submarine",
+   "difficulty": "easy",
+   "word_en": "Yellow Submarine",
+   "word_tr": "Sarı Denizaltı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_yellow_submarine_yellow_submarine_medium",
+   "path": "assets/studio/S28/coloring/yellow_submarine/medium/col_yellow_submarine_yellow_submarine_medium.svg",
+   "theme": "yellow_submarine",
+   "difficulty": "medium",
+   "word_en": "Yellow Submarine Detailed",
+   "word_tr": "Detaylı Sarı Denizaltı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_yellow_submarine_diving_helmet_easy",
+   "path": "assets/studio/S28/coloring/yellow_submarine/easy/col_yellow_submarine_diving_helmet_easy.svg",
+   "theme": "yellow_submarine",
+   "difficulty": "easy",
+   "word_en": "Explorer Diving Helmet",
+   "word_tr": "Kâşif Dalgıç Başlığı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_yellow_submarine_diving_helmet_medium",
+   "path": "assets/studio/S28/coloring/yellow_submarine/medium/col_yellow_submarine_diving_helmet_medium.svg",
+   "theme": "yellow_submarine",
+   "difficulty": "medium",
+   "word_en": "Explorer Diving Helmet Detailed",
+   "word_tr": "Detaylı Kâşif Dalgıç Başlığı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_yellow_submarine_treasure_chest_easy",
+   "path": "assets/studio/S28/coloring/yellow_submarine/easy/col_yellow_submarine_treasure_chest_easy.svg",
+   "theme": "yellow_submarine",
+   "difficulty": "easy",
+   "word_en": "Starry Treasure Chest",
+   "word_tr": "Yıldızlı Hazine Sandığı",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_yellow_submarine_treasure_chest_medium",
+   "path": "assets/studio/S28/coloring/yellow_submarine/medium/col_yellow_submarine_treasure_chest_medium.svg",
+   "theme": "yellow_submarine",
+   "difficulty": "medium",
+   "word_en": "Starry Treasure Chest Detailed",
+   "word_tr": "Detaylı Yıldızlı Hazine Sandığı",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_yellow_submarine_friendly_jellyfish_easy",
+   "path": "assets/studio/S28/coloring/yellow_submarine/easy/col_yellow_submarine_friendly_jellyfish_easy.svg",
+   "theme": "yellow_submarine",
+   "difficulty": "easy",
+   "word_en": "Friendly Jellyfish",
+   "word_tr": "Neşeli Denizanası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_yellow_submarine_friendly_jellyfish_medium",
+   "path": "assets/studio/S28/coloring/yellow_submarine/medium/col_yellow_submarine_friendly_jellyfish_medium.svg",
+   "theme": "yellow_submarine",
+   "difficulty": "medium",
+   "word_en": "Friendly Jellyfish Detailed",
+   "word_tr": "Detaylı Neşeli Denizanası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "id": "col_yellow_submarine_ocean_1400_medal_easy",
+   "path": "assets/studio/S28/coloring/yellow_submarine/easy/col_yellow_submarine_ocean_1400_medal_easy.svg",
+   "theme": "yellow_submarine",
+   "difficulty": "easy",
+   "word_en": "1,400 Ocean Star Medal",
+   "word_tr": "1.400 Okyanus Şölen Madalyası",
+   "regions": 6,
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "id": "col_yellow_submarine_ocean_1400_medal_medium",
+   "path": "assets/studio/S28/coloring/yellow_submarine/medium/col_yellow_submarine_ocean_1400_medal_medium.svg",
+   "theme": "yellow_submarine",
+   "difficulty": "medium",
+   "word_en": "1,400 Ocean Star Medal Detailed",
+   "word_tr": "Detaylı 1.400 Okyanus Şölen Madalyası",
+   "regions": 11,
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  }
+ ]
+}

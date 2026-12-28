@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<path d="M 196 175 L 828 175 L 828 565 Q 828 795 512 912 Q 196 795 196 565 Z" fill="#1F2A6B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 248 228 L 776 228 L 776 545 Q 776 742 512 848 Q 248 742 248 545 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 248 615 Q 512 555 776 615 Q 748 742 512 848 Q 276 742 248 615 Z" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(348,608) scale(1.2)">
+    <path d="M -20 60 L -20 10 Q -52 0 -52 -32 Q -52 -52 -34 -52 Q -18 -52 -18 -24 L -18 -62 Q -18 -84 0 -84 Q 18 -84 18 -62 L 18 -20 Q 22 -48 40 -48 Q 56 -48 56 -28 Q 56 4 20 14 L 20 60 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+        <g transform="translate(676,608) scale(1.2)">
+    <path d="M -20 60 L -20 10 Q -52 0 -52 -32 Q -52 -52 -34 -52 Q -18 -52 -18 -24 L -18 -62 Q -18 -84 0 -84 Q 18 -84 18 -62 L 18 -20 Q 22 -48 40 -48 Q 56 -48 56 -28 Q 56 4 20 14 L 20 60 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+        <g transform="translate(512,425) scale(2)">
+    <polygon points="-54,0 -88,-30 -88,30" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="56" ry="36" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -8 -34 Q 8 -60 24 -32 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="-8" r="8" fill="#2B2A4C"/>
+    <circle cx="27" cy="-11" r="3" fill="#FFFFFF"/>
+    <path d="M 28 10 Q 38 18 46 10" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+        <path d="M 512.0 680.0 L 528.5 719.3 L 571.0 722.8 L 538.6 750.7 L 548.4 792.2 L 512.0 770.0 L 475.6 792.2 L 485.4 750.7 L 453.0 722.8 L 495.5 719.3 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

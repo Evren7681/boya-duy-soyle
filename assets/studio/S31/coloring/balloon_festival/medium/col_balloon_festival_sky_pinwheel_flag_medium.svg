@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<path id="r01" d="M 512 415 L 512 165 Q 725 165 725 365 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r02" d="M 512 415 L 762 415 Q 762 628 562 628 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r03" d="M 512 415 L 512 665 Q 299 665 299 465 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r04" d="M 512 415 L 262 415 Q 262 202 462 202 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r05" d="M 448 415 A 64 64 0 1 0 576 415 A 64 64 0 1 0 448 415 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r06" d="M 506 525 L 518 525 Q 540 525 540 547 L 540 868 Q 540 890 518 890 L 506 890 Q 484 890 484 868 L 484 547 Q 484 525 506 525 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r07" d="M 147 195 A 58 58 0 1 0 263 195 A 58 58 0 1 0 147 195 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r08" d="M 761 195 A 58 58 0 1 0 877 195 A 58 58 0 1 0 761 195 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r09" d="M 215.0 711.0 L 229.1 745.6 L 266.4 748.3 L 237.8 772.4 L 246.7 808.7 L 215.0 789.0 L 183.3 808.7 L 192.2 772.4 L 163.6 748.3 L 200.9 745.6 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r10" d="M 809.0 711.0 L 823.1 745.6 L 860.4 748.3 L 831.8 772.4 L 840.7 808.7 L 809.0 789.0 L 777.3 808.7 L 786.2 772.4 L 757.6 748.3 L 794.9 745.6 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="r11" d="M 295 845 L 729 845 Q 749 845 749 865 L 749 879 Q 749 899 729 899 L 295 899 Q 275 899 275 879 L 275 865 Q 275 845 295 845 Z" fill="none" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="512" cy="415" r="20" fill="#2B2A4C"/>
+</svg>

@@ -1,0 +1,637 @@
+{
+ "version": 1,
+ "source": "fdcea31b-BDS_assets_S28.zip",
+ "sprint": "S28",
+ "items": [
+  {
+   "path": "assets/studio/S28/scenes/scene_coral_aquarium_dome.svg",
+   "type": "scene",
+   "theme": "mini_aquarium",
+   "word_en": "Coral Aquarium Dome",
+   "word_tr": "Mercan Akvaryum Kubbesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S28/scenes/scene_yellow_submarine_reef.svg",
+   "type": "scene",
+   "theme": "mini_aquarium",
+   "word_en": "Yellow Submarine Reef",
+   "word_tr": "Sarı Denizaltı ve Mercan Resifi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S28/scenes/scene_bubble_pearl_garden.svg",
+   "type": "scene",
+   "theme": "mini_aquarium",
+   "word_en": "Bubble & Pearl Garden",
+   "word_tr": "Baloncuk ve İnci Bahçesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S28/scenes/scene_1400_ocean_festival.svg",
+   "type": "scene",
+   "theme": "mini_aquarium",
+   "word_en": "1,400 Ocean Festival",
+   "word_tr": "1.400 Saf SVG Okyanus Şöleni",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S28/characters/char_umi_diver_goggles.svg",
+   "type": "character",
+   "theme": "yellow_submarine",
+   "word_en": "Diver Goggles Umi",
+   "word_tr": "Dalgıç Gözlüklü Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/characters/char_babi_submarine_captain.svg",
+   "type": "character",
+   "theme": "yellow_submarine",
+   "word_en": "Submarine Captain Babi",
+   "word_tr": "Denizaltı Kaptanı Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/characters/char_umi_bubble_explorer.svg",
+   "type": "character",
+   "theme": "yellow_submarine",
+   "word_en": "Bubble Explorer Umi",
+   "word_tr": "Baloncuk Kâşifi Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/characters/char_babi_1400_ocean_celebration.svg",
+   "type": "character",
+   "theme": "yellow_submarine",
+   "word_en": "1,400 Ocean Milestone Babi",
+   "word_tr": "1.400 Şölen Kaptanı Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/stickers/stk_ocean_smiling_octopus.svg",
+   "type": "sticker",
+   "theme": "mini_aquarium",
+   "word_en": "Smiling Octopus",
+   "word_tr": "Gülümseyen Ahtapot",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/stickers/stk_ocean_happy_dolphin.svg",
+   "type": "sticker",
+   "theme": "mini_aquarium",
+   "word_en": "Happy Dolphin",
+   "word_tr": "Neşeli Yunus",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/stickers/stk_ocean_sea_turtle.svg",
+   "type": "sticker",
+   "theme": "mini_aquarium",
+   "word_en": "Friendly Sea Turtle",
+   "word_tr": "Yeşil Deniz Kaplumbağası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/stickers/stk_ocean_golden_seahorse.svg",
+   "type": "sticker",
+   "theme": "mini_aquarium",
+   "word_en": "Golden Seahorse",
+   "word_tr": "Altın Denizatçık",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/stickers/stk_ocean_clownfish.svg",
+   "type": "sticker",
+   "theme": "mini_aquarium",
+   "word_en": "Sunny Clownfish",
+   "word_tr": "Turuncu Palyaço Balığı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/stickers/stk_ocean_baby_whale.svg",
+   "type": "sticker",
+   "theme": "mini_aquarium",
+   "word_en": "Baby Blue Whale",
+   "word_tr": "Mavi Bebek Balina",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/stickers/stk_reef_yellow_sub.svg",
+   "type": "sticker",
+   "theme": "yellow_submarine",
+   "word_en": "Yellow Mini Submarine",
+   "word_tr": "Sarı Minik Denizaltı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/stickers/stk_reef_pearl_shell.svg",
+   "type": "sticker",
+   "theme": "yellow_submarine",
+   "word_en": "Glowing Pearl Shell",
+   "word_tr": "Parlak İnci İstiridyesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/stickers/stk_reef_rainbow_coral.svg",
+   "type": "sticker",
+   "theme": "yellow_submarine",
+   "word_en": "Rainbow Coral Branch",
+   "word_tr": "Gökkuşağı Mercan Dalı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/stickers/stk_reef_starry_chest.svg",
+   "type": "sticker",
+   "theme": "yellow_submarine",
+   "word_en": "Starry Treasure Chest",
+   "word_tr": "Yıldızlı Hazine Sandığı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/stickers/stk_reef_pink_starfish.svg",
+   "type": "sticker",
+   "theme": "yellow_submarine",
+   "word_en": "Smiling Starfish",
+   "word_tr": "Gülen Denizyıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/stickers/stk_reef_friendly_crab.svg",
+   "type": "sticker",
+   "theme": "yellow_submarine",
+   "word_en": "Little Red Crab",
+   "word_tr": "Minik Kırmızı Yengeç",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/stickers/stk_badge_1400_ocean_star.svg",
+   "type": "sticker",
+   "theme": "mini_aquarium",
+   "word_en": "1,400 Pure SVG Ocean Star",
+   "word_tr": "1.400 Saf SVG Okyanus Yıldızı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/stickers/stk_badge_submarine_captain.svg",
+   "type": "sticker",
+   "theme": "mini_aquarium",
+   "word_en": "Submarine Captain Badge",
+   "word_tr": "Denizaltı Kaptanı Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/stickers/stk_badge_bubble_friend.svg",
+   "type": "sticker",
+   "theme": "mini_aquarium",
+   "word_en": "Bubble Friend Crest",
+   "word_tr": "Baloncuk Dostu Arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/stickers/stk_badge_reef_keeper.svg",
+   "type": "sticker",
+   "theme": "mini_aquarium",
+   "word_en": "Coral Reef Keeper",
+   "word_tr": "Mercan Koruyucusu Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/coloring/mini_aquarium/easy/col_mini_aquarium_smiling_octopus_easy.svg",
+   "type": "coloring",
+   "theme": "mini_aquarium",
+   "word_en": "Smiling Octopus",
+   "word_tr": "Gülümseyen Ahtapot",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/coloring/mini_aquarium/medium/col_mini_aquarium_smiling_octopus_medium.svg",
+   "type": "coloring",
+   "theme": "mini_aquarium",
+   "word_en": "Smiling Octopus Detailed",
+   "word_tr": "Detaylı Gülümseyen Ahtapot",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/coloring/mini_aquarium/easy/col_mini_aquarium_happy_dolphin_easy.svg",
+   "type": "coloring",
+   "theme": "mini_aquarium",
+   "word_en": "Happy Dolphin",
+   "word_tr": "Neşeli Yunus",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/coloring/mini_aquarium/medium/col_mini_aquarium_happy_dolphin_medium.svg",
+   "type": "coloring",
+   "theme": "mini_aquarium",
+   "word_en": "Happy Dolphin Detailed",
+   "word_tr": "Detaylı Neşeli Yunus",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/coloring/mini_aquarium/easy/col_mini_aquarium_sea_turtle_easy.svg",
+   "type": "coloring",
+   "theme": "mini_aquarium",
+   "word_en": "Sea Turtle",
+   "word_tr": "Deniz Kaplumbağası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/coloring/mini_aquarium/medium/col_mini_aquarium_sea_turtle_medium.svg",
+   "type": "coloring",
+   "theme": "mini_aquarium",
+   "word_en": "Sea Turtle Detailed",
+   "word_tr": "Detaylı Deniz Kaplumbağası",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/coloring/mini_aquarium/easy/col_mini_aquarium_clownfish_reef_easy.svg",
+   "type": "coloring",
+   "theme": "mini_aquarium",
+   "word_en": "Clownfish Reef",
+   "word_tr": "Palyaço Balığı Resifi",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/coloring/mini_aquarium/medium/col_mini_aquarium_clownfish_reef_medium.svg",
+   "type": "coloring",
+   "theme": "mini_aquarium",
+   "word_en": "Clownfish Reef Detailed",
+   "word_tr": "Detaylı Palyaço Balığı Resifi",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/coloring/mini_aquarium/easy/col_mini_aquarium_pearl_aquarium_dome_easy.svg",
+   "type": "coloring",
+   "theme": "mini_aquarium",
+   "word_en": "Pearl Aquarium Dome",
+   "word_tr": "İnci Akvaryum Kubbesi",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/coloring/mini_aquarium/medium/col_mini_aquarium_pearl_aquarium_dome_medium.svg",
+   "type": "coloring",
+   "theme": "mini_aquarium",
+   "word_en": "Pearl Aquarium Dome Detailed",
+   "word_tr": "Detaylı İnci Akvaryum Kubbesi",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/coloring/yellow_submarine/easy/col_yellow_submarine_yellow_submarine_easy.svg",
+   "type": "coloring",
+   "theme": "yellow_submarine",
+   "word_en": "Yellow Submarine",
+   "word_tr": "Sarı Denizaltı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/coloring/yellow_submarine/medium/col_yellow_submarine_yellow_submarine_medium.svg",
+   "type": "coloring",
+   "theme": "yellow_submarine",
+   "word_en": "Yellow Submarine Detailed",
+   "word_tr": "Detaylı Sarı Denizaltı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/coloring/yellow_submarine/easy/col_yellow_submarine_diving_helmet_easy.svg",
+   "type": "coloring",
+   "theme": "yellow_submarine",
+   "word_en": "Explorer Diving Helmet",
+   "word_tr": "Kâşif Dalgıç Başlığı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/coloring/yellow_submarine/medium/col_yellow_submarine_diving_helmet_medium.svg",
+   "type": "coloring",
+   "theme": "yellow_submarine",
+   "word_en": "Explorer Diving Helmet Detailed",
+   "word_tr": "Detaylı Kâşif Dalgıç Başlığı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/coloring/yellow_submarine/easy/col_yellow_submarine_treasure_chest_easy.svg",
+   "type": "coloring",
+   "theme": "yellow_submarine",
+   "word_en": "Starry Treasure Chest",
+   "word_tr": "Yıldızlı Hazine Sandığı",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/coloring/yellow_submarine/medium/col_yellow_submarine_treasure_chest_medium.svg",
+   "type": "coloring",
+   "theme": "yellow_submarine",
+   "word_en": "Starry Treasure Chest Detailed",
+   "word_tr": "Detaylı Yıldızlı Hazine Sandığı",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/coloring/yellow_submarine/easy/col_yellow_submarine_friendly_jellyfish_easy.svg",
+   "type": "coloring",
+   "theme": "yellow_submarine",
+   "word_en": "Friendly Jellyfish",
+   "word_tr": "Neşeli Denizanası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/coloring/yellow_submarine/medium/col_yellow_submarine_friendly_jellyfish_medium.svg",
+   "type": "coloring",
+   "theme": "yellow_submarine",
+   "word_en": "Friendly Jellyfish Detailed",
+   "word_tr": "Detaylı Neşeli Denizanası",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/coloring/yellow_submarine/easy/col_yellow_submarine_ocean_1400_medal_easy.svg",
+   "type": "coloring",
+   "theme": "yellow_submarine",
+   "word_en": "1,400 Ocean Star Medal",
+   "word_tr": "1.400 Okyanus Şölen Madalyası",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/coloring/yellow_submarine/medium/col_yellow_submarine_ocean_1400_medal_medium.svg",
+   "type": "coloring",
+   "theme": "yellow_submarine",
+   "word_en": "1,400 Ocean Star Medal Detailed",
+   "word_tr": "Detaylı 1.400 Okyanus Şölen Madalyası",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S28/ui/icons/submarine_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Submarine Icon",
+   "word_tr": "Denizaltı İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S28/ui/icons/pearl_shell.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Pearl Shell Icon",
+   "word_tr": "İnci İstiridyesi İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S28/ui/icons/bubble_cluster.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Bubble Cluster Icon",
+   "word_tr": "Baloncuk İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S28/ui/icons/ocean_1400_star.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "1,400 Ocean Star Icon",
+   "word_tr": "1.400 Okyanus Yıldızı İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S28/brand/brand_1400_pure_svg_ocean_medal.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "1,400 Pure SVG Ocean Medal",
+   "word_tr": "1.400 Saf SVG Okyanus Madalyası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S28/brand/brand_submarine_aquarium_crest.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "Aquarium & Submarine Crest",
+   "word_tr": "Akvaryum ve Sarı Denizaltı Arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

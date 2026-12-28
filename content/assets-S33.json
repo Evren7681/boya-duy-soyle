@@ -1,0 +1,637 @@
+{
+ "version": 1,
+ "source": "e2c734be-BDS_assets_S33.zip",
+ "sprint": "S33",
+ "items": [
+  {
+   "path": "assets/studio/S33/scenes/scene_pottery_wheel_studio.svg",
+   "type": "scene",
+   "theme": "pottery_studio",
+   "word_en": "Pottery Wheel Studio",
+   "word_tr": "Çömlekçi Çarkı Atölyesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S33/scenes/scene_sunny_mosaic_garden.svg",
+   "type": "scene",
+   "theme": "pottery_studio",
+   "word_en": "Sunny Mosaic Garden",
+   "word_tr": "Güneşli Mozaik Bahçesi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S33/scenes/scene_glaze_kiln_bench.svg",
+   "type": "scene",
+   "theme": "pottery_studio",
+   "word_en": "Glaze & Kiln Workbench",
+   "word_tr": "Sır Boyama ve Fırın Tezgâhı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S33/scenes/scene_1650_ceramic_star_exhibition.svg",
+   "type": "scene",
+   "theme": "pottery_studio",
+   "word_en": "1,650 Ceramic & Mosaic Exhibition",
+   "word_tr": "1.650 Saf SVG Seramik ve Mozaik Sergisi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S33/characters/char_umi_pottery_wheel.svg",
+   "type": "character",
+   "theme": "mosaic_garden",
+   "word_en": "Pottery Wheel Umi",
+   "word_tr": "Çark Ustası Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/characters/char_babi_glaze_mug.svg",
+   "type": "character",
+   "theme": "mosaic_garden",
+   "word_en": "Glaze Painter Babi",
+   "word_tr": "Kupa Boyayan Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/characters/char_umi_mosaic_garden_artist.svg",
+   "type": "character",
+   "theme": "mosaic_garden",
+   "word_en": "74th Pose Mosaic Garden Umi",
+   "word_tr": "74. Poz Mozaik Sanatçısı Umi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/characters/char_babi_148th_ceramic_trophy.svg",
+   "type": "character",
+   "theme": "mosaic_garden",
+   "word_en": "148th Pose Ceramic Trophy Babi",
+   "word_tr": "148. Poz Seramik Sergisi Babi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "sosyal"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/stickers/stk_pot_wheel_hedgehog.svg",
+   "type": "sticker",
+   "theme": "pottery_studio",
+   "word_en": "Wheel Hedgehog",
+   "word_tr": "Çarkçı Kirpi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/stickers/stk_pot_mosaic_turtle.svg",
+   "type": "sticker",
+   "theme": "pottery_studio",
+   "word_en": "Mosaic Turtle",
+   "word_tr": "Mozaik Kaplumbağa",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/stickers/stk_pot_glaze_cat.svg",
+   "type": "sticker",
+   "theme": "pottery_studio",
+   "word_en": "Glaze Brush Cat",
+   "word_tr": "Sır Fırçası Kedi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/stickers/stk_pot_kiln_owl.svg",
+   "type": "sticker",
+   "theme": "pottery_studio",
+   "word_en": "Kiln Owl",
+   "word_tr": "Fırın Baykuşu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/stickers/stk_pot_planter_bunny.svg",
+   "type": "sticker",
+   "theme": "pottery_studio",
+   "word_en": "Planter Bunny",
+   "word_tr": "Saksı Tavşanı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/stickers/stk_pot_tile_bird.svg",
+   "type": "sticker",
+   "theme": "pottery_studio",
+   "word_en": "Tile Songbird",
+   "word_tr": "Çini Kuşu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/stickers/stk_mos_wooden_wheel.svg",
+   "type": "sticker",
+   "theme": "mosaic_garden",
+   "word_en": "Wooden Pottery Wheel",
+   "word_tr": "Ahşap Çömlek Çarkı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/stickers/stk_mos_tile_tray.svg",
+   "type": "sticker",
+   "theme": "mosaic_garden",
+   "word_en": "Colorful Mosaic Tray",
+   "word_tr": "Renkli Mozaik Tepsisi",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/stickers/stk_mos_glaze_jars.svg",
+   "type": "sticker",
+   "theme": "mosaic_garden",
+   "word_en": "Glaze Paint Jars",
+   "word_tr": "Sır Boyama Kavanozları",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/stickers/stk_mos_mini_kiln.svg",
+   "type": "sticker",
+   "theme": "mosaic_garden",
+   "word_en": "Cozy Mini Kiln",
+   "word_tr": "Sıcak Mini Fırın",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/stickers/stk_mos_flower_planter.svg",
+   "type": "sticker",
+   "theme": "mosaic_garden",
+   "word_en": "Flower Garden Pot",
+   "word_tr": "Çiçekli Bahçe Saksısı",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/stickers/stk_mos_exhibition_lantern.svg",
+   "type": "sticker",
+   "theme": "mosaic_garden",
+   "word_en": "1,650 Exhibition Lantern",
+   "word_tr": "1.650 Sergi Feneri",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/stickers/stk_badge_1650_pure_svg_vase.svg",
+   "type": "sticker",
+   "theme": "mosaic_garden",
+   "word_en": "1,650 Pure SVG Ceramic Badge",
+   "word_tr": "1.650 Saf SVG Seramik Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/stickers/stk_badge_660_coloring_mosaic.svg",
+   "type": "sticker",
+   "theme": "mosaic_garden",
+   "word_en": "660 Coloring Mosaic Badge",
+   "word_tr": "660 Boyama Mozaik Rozeti",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/stickers/stk_badge_148_poses_clay_crest.svg",
+   "type": "sticker",
+   "theme": "mosaic_garden",
+   "word_en": "148 Poses Studio Crest",
+   "word_tr": "148 Poz Atölye Arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/stickers/stk_badge_92_pottery_master.svg",
+   "type": "sticker",
+   "theme": "mosaic_garden",
+   "word_en": "92nd Room Pottery Master",
+   "word_tr": "92. Oda Seramik Ustası",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": [
+    "türkçe"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/coloring/pottery_studio/easy/pottery_wheel_vase_easy.svg",
+   "type": "coloring",
+   "theme": "pottery_studio",
+   "word_en": "Pottery Wheel Vase (Easy)",
+   "word_tr": "Çömlek Çarkında Vazo (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/coloring/pottery_studio/medium/pottery_wheel_vase_medium.svg",
+   "type": "coloring",
+   "theme": "pottery_studio",
+   "word_en": "Pottery Wheel Vase (Medium)",
+   "word_tr": "Çömlek Çarkında Vazo (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/coloring/pottery_studio/easy/smiling_ceramic_mug_easy.svg",
+   "type": "coloring",
+   "theme": "pottery_studio",
+   "word_en": "Smiling Ceramic Mug (Easy)",
+   "word_tr": "Gülümseyen Seramik Kupa (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/coloring/pottery_studio/medium/smiling_ceramic_mug_medium.svg",
+   "type": "coloring",
+   "theme": "pottery_studio",
+   "word_en": "Smiling Ceramic Mug (Medium)",
+   "word_tr": "Gülümseyen Seramik Kupa (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/coloring/pottery_studio/easy/cozy_pottery_kiln_easy.svg",
+   "type": "coloring",
+   "theme": "pottery_studio",
+   "word_en": "Cozy Pottery Kiln (Easy)",
+   "word_tr": "Sıcak Seramik Fırını (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/coloring/pottery_studio/medium/cozy_pottery_kiln_medium.svg",
+   "type": "coloring",
+   "theme": "pottery_studio",
+   "word_en": "Cozy Pottery Kiln (Medium)",
+   "word_tr": "Sıcak Seramik Fırını (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/coloring/pottery_studio/easy/rainbow_clay_pitcher_easy.svg",
+   "type": "coloring",
+   "theme": "pottery_studio",
+   "word_en": "Rainbow Clay Pitcher (Easy)",
+   "word_tr": "Gökkuşağı Kil Testisi (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/coloring/pottery_studio/medium/rainbow_clay_pitcher_medium.svg",
+   "type": "coloring",
+   "theme": "pottery_studio",
+   "word_en": "Rainbow Clay Pitcher (Medium)",
+   "word_tr": "Gökkuşağı Kil Testisi (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/coloring/pottery_studio/easy/glaze_brush_jar_easy.svg",
+   "type": "coloring",
+   "theme": "pottery_studio",
+   "word_en": "Glaze Brush Jar (Easy)",
+   "word_tr": "Sır Fırçası Kavanozu (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/coloring/pottery_studio/medium/glaze_brush_jar_medium.svg",
+   "type": "coloring",
+   "theme": "pottery_studio",
+   "word_en": "Glaze Brush Jar (Medium)",
+   "word_tr": "Sır Fırçası Kavanozu (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "hareket ve sağlık"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/coloring/mosaic_garden/easy/mosaic_flower_pot_easy.svg",
+   "type": "coloring",
+   "theme": "mosaic_garden",
+   "word_en": "Mosaic Flower Pot (Easy)",
+   "word_tr": "Mozaikli Çiçek Saksısı (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/coloring/mosaic_garden/medium/mosaic_flower_pot_medium.svg",
+   "type": "coloring",
+   "theme": "mosaic_garden",
+   "word_en": "Mosaic Flower Pot (Medium)",
+   "word_tr": "Mozaikli Çiçek Saksısı (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/coloring/mosaic_garden/easy/mosaic_garden_turtle_easy.svg",
+   "type": "coloring",
+   "theme": "mosaic_garden",
+   "word_en": "Mosaic Garden Turtle (Easy)",
+   "word_tr": "Mozaik Bahçe Kaplumbağası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/coloring/mosaic_garden/medium/mosaic_garden_turtle_medium.svg",
+   "type": "coloring",
+   "theme": "mosaic_garden",
+   "word_en": "Mosaic Garden Turtle (Medium)",
+   "word_tr": "Mozaik Bahçe Kaplumbağası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/coloring/mosaic_garden/easy/mosaic_butterfly_tile_easy.svg",
+   "type": "coloring",
+   "theme": "mosaic_garden",
+   "word_en": "Mosaic Butterfly Tile (Easy)",
+   "word_tr": "Mozaik Kelebek Karosu (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/coloring/mosaic_garden/medium/mosaic_butterfly_tile_medium.svg",
+   "type": "coloring",
+   "theme": "mosaic_garden",
+   "word_en": "Mosaic Butterfly Tile (Medium)",
+   "word_tr": "Mozaik Kelebek Karosu (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/coloring/mosaic_garden/easy/tiled_garden_fountain_easy.svg",
+   "type": "coloring",
+   "theme": "mosaic_garden",
+   "word_en": "Tiled Garden Fountain (Easy)",
+   "word_tr": "Çinili Bahçe Çeşmesi (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/coloring/mosaic_garden/medium/tiled_garden_fountain_medium.svg",
+   "type": "coloring",
+   "theme": "mosaic_garden",
+   "word_en": "Tiled Garden Fountain (Medium)",
+   "word_tr": "Çinili Bahçe Çeşmesi (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/coloring/mosaic_garden/easy/mosaic_sun_medallion_easy.svg",
+   "type": "coloring",
+   "theme": "mosaic_garden",
+   "word_en": "1,650 Mosaic Sun Medallion (Easy)",
+   "word_tr": "1.650 Mozaik Güneş Madalyası (Kolay)",
+   "age_band": [
+    "3-4"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/coloring/mosaic_garden/medium/mosaic_sun_medallion_medium.svg",
+   "type": "coloring",
+   "theme": "mosaic_garden",
+   "word_en": "1,650 Mosaic Sun Medallion (Medium)",
+   "word_tr": "1.650 Mozaik Güneş Madalyası (Orta)",
+   "age_band": [
+    "5"
+   ],
+   "meb_skill": [
+    "matematik"
+   ]
+  },
+  {
+   "path": "assets/studio/S33/ui/icons/pottery_wheel_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Pottery Wheel Icon",
+   "word_tr": "Çömlek Çarkı İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S33/ui/icons/mosaic_tile_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Mosaic Tile Icon",
+   "word_tr": "Mozaik Karo İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S33/ui/icons/mini_kiln_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Mini Kiln Icon",
+   "word_tr": "Seramik Fırını İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S33/ui/icons/ceramic_exhibition_icon.svg",
+   "type": "icon",
+   "theme": "ui",
+   "word_en": "Ceramic Exhibition Medal Icon",
+   "word_tr": "Sergi Madalyası İkonu",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S33/brand/brand_51_pottery_masters_seal.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "51st Brand Emblem — Pottery Masters Seal",
+   "word_tr": "51. Marka Arması — Seramik Ustası Altın Mührü",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  },
+  {
+   "path": "assets/studio/S33/brand/brand_52_1650_mosaic_garden_crest.svg",
+   "type": "brand",
+   "theme": "brand",
+   "word_en": "52nd Brand Emblem — 1,650 Pure SVG Mosaic Crest",
+   "word_tr": "52. Marka Arması — 1.650 Saf SVG Mozaik Bahçesi Arması",
+   "age_band": [
+    "all"
+   ],
+   "meb_skill": []
+  }
+ ]
+}

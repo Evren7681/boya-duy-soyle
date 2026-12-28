@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" fill="#FFF4CC"/>
+    <circle cx="800" cy="480" r="420" fill="#BFE3F5" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 720 Q 400 625 800 705 Q 1200 785 1600 680 L 1600 1000 L 0 1000 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 835 L 1600 835 L 1600 1000 L 0 1000 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Grand 40th Emblem Celebration Arch -->
+    <path d="M 330 835 L 330 415 A 470 330 0 0 1 1270 415 L 1270 835 L 1185 835 L 1185 430 A 385 255 0 0 0 415 430 L 415 835 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 800.0 62.0 L 817.6 103.7 L 862.8 107.6 L 828.5 137.3 L 838.8 181.4 L 800.0 158.0 L 761.2 181.4 L 771.5 137.3 L 737.2 107.6 L 782.4 103.7 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Center 40th Emblem Golden Cake Pedestal -->
+    <rect x="530" y="765" width="540" height="70" rx="22" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="615" y="645" width="370" height="120" rx="28" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 615 678 Q 665 718 712 678 Q 760 718 800 678 Q 845 718 892 678 Q 940 718 985 678 L 985 645 L 615 645 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="685" y="535" width="230" height="110" rx="24" fill="#FFF4CC" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 685 568 Q 735 604 785 568 Q 825 604 868 568 Q 898 595 915 568 L 915 535 L 685 535 Z" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Top Golden 40th Emblem Seal Crown -->
+    <circle cx="800" cy="435" r="96" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="800" cy="435" r="66" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 800.0 387.0 L 812.9 417.2 L 845.7 420.2 L 820.9 441.8 L 828.2 473.8 L 800.0 457.0 L 771.8 473.8 L 779.1 441.8 L 754.3 420.2 L 787.1 417.2 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Flanking Ice Cream Cones & Cupcakes -->
+    <g transform="translate(225,710) scale(1.35)">
+    <polygon points="-30,4 30,4 0,72" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-6" r="28" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-36" r="24" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-62" r="10" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1375,710) scale(1.35)">
+    <polygon points="-30,4 30,4 0,72" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-6" r="28" fill="#9B6FD1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-36" r="24" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-62" r="10" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(490,745) scale(0.95)">
+    <path d="M -36 10 L 36 10 L 26 52 L -26 52 Z" fill="#F2994A" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -42 12 Q -46 -22 -14 -24 Q 0 -46 16 -24 Q 46 -22 42 12 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-42" r="12" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <g transform="translate(1110,745) scale(0.95)">
+    <path d="M -36 10 L 36 10 L 26 52 L -26 52 Z" fill="#4A90E2" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -42 12 Q -46 -22 -14 -24 Q 0 -46 16 -24 Q 46 -22 42 12 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-42" r="12" fill="#E2463B" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+    <!-- Sparkle Stars -->
+    <path d="M 240.0 197.0 L 250.0 221.2 L 276.1 223.3 L 256.2 240.3 L 262.3 265.7 L 240.0 252.0 L 217.7 265.7 L 223.8 240.3 L 203.9 223.3 L 230.0 221.2 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1360.0 197.0 L 1370.0 221.2 L 1396.1 223.3 L 1376.2 240.3 L 1382.3 265.7 L 1360.0 252.0 L 1337.7 265.7 L 1343.8 240.3 L 1323.9 223.3 L 1350.0 221.2 Z" fill="#FFD45C" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 465.0 262.0 L 472.6 279.5 L 491.6 281.3 L 477.4 294.0 L 481.5 312.7 L 465.0 303.0 L 448.5 312.7 L 452.6 294.0 L 438.4 281.3 L 457.4 279.5 Z" fill="#F48FB1" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1135.0 262.0 L 1142.6 279.5 L 1161.6 281.3 L 1147.4 294.0 L 1151.5 312.7 L 1135.0 303.0 L 1118.5 312.7 L 1122.6 294.0 L 1108.4 281.3 L 1127.4 279.5 Z" fill="#A3E2C8" stroke="#2B2A4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
