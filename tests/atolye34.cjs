@@ -4,8 +4,8 @@
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const open=require('./s5-ortak.cjs');const fs=require('fs'),path=require('path');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const E=(p,f,a)=>p.evaluate(f,a);const W=(p,ms)=>p.waitForTimeout(ms);
   {const R=path.join(__dirname,'..'),g=fs.readFileSync(path.join(R,'gec.js'),'utf8');if(!/'kahraman-ortak\.js','atolye27\.js'/.test(g))fail('kahraman-ortak.js atolye27\'den önce yüklenmiyor');
-    for(const f of ['atolye27','atolye29','atolye31','atolye32','atolye33','atolye34']){const s=fs.readFileSync(path.join(R,f+'.js'),'utf8');
-      if(/const tcap=s=>|function svgRenkli\(|const HEDIYE=|const hafta=\(\)=>new Set|const boya=\((el|root),p/.test(s))fail(f+'.js ortak yardımcının kopyasını taşıyor (kahraman-ortak.js kullan)')}}
+    for(const f of ['atolye27','atolye29','atolye31','atolye32','atolye33','atolye34','atolye35','atolye36']){const s=fs.readFileSync(path.join(R,f+'.js'),'utf8');
+      if(/const tcap=s=>|function svgRenkli\(|const HEDIYE=|const hafta=\(\)=>new Set|const boya=\((el|root),p|const stil=f=>/.test(s))fail(f+'.js ortak yardımcının kopyasını taşıyor (kahraman-ortak.js kullan)')}}
   const U=await srv.start();const b=await chromium.launch();
   const boy=(p,s)=>E(p,q=>{const r=document.querySelector(q).getBoundingClientRect();return Math.min(r.width,r.height)},s);
   const p=await open({b,U,errs,age:6,noHide:true});

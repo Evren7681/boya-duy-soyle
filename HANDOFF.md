@@ -7,12 +7,19 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-27.124` (Sprint 35); 2026-12-28'de yayınlandı, 108 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.124` (161 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-27.125` (Sprint 36) |
+| **`main` üzerinde** | `.125` (161 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.125` Sprint 36 (kullanıcı: "önerilerinden devam et" → O1 · 2 · 3 · A · B)**
+   - **O1 (`atolye35.js`):** selam dinlenince kartın altında `#alCevap` "Reply to Can!": 3 resim (kalp/yıldız/çiçek) ve mikrofon açıksa `#alCevapKayit` (3 sn). Cevap gönderenin ana ekranına "Ela replied to you!" / "Ela sent you a star!" olarak düşer.
+   - **A Sessiz selam:** masal sonunda `#alSessiz` (mikrofon gerekmez, 96 px resimler) → `bds_alselam[alıcı].tip`. Gönderen dokunma anında belirlenir (kayıt ya da silme beklerken profil değişirse yanlış kişi adına yazılıyordu; test bunu denetler).
+   - **2 (`atolye36.js`):** ebeveyn `#pSelam`: bekleyen selamlar (kimden → kime, ses/resim, görüldü), Dinle / Sil, "Selamlar açık / Kapalı" (`localStorage bds_selamoff`); kapalıyken çocuk ekranlarında selam kutusu ve kartı çıkmaz. Gizlilik notu kartta.
+   - **B:** ebeveyn `#pAileHafta` "Aile haftamız": iki kahraman, haftanın aile masalı, birlikte okuma ve selam sayısı (`bds_selamlog`), masalın kelimeleri; Yazdır / Resim olarak kaydet.
+   - **3 Test hızı:** bir uygulama açılışı 4,7 sn → 3,35 sn. Sihirbazın yaş önizlemesi 1,6 sn bekletiyordu; testler artık aynı yaşa ikinci kez dokunuyor (uygulamanın kendi davranışı, 61 dosya; yaş önizlemesini sınayan `ergonomi-duygu` hariç). Tam takım 18:20 → **16:25 dk** (161 test). 14 dk hedefine ulaşılmadı; kalan sabit bekleme `s5-ortak` 1300 ms (ilk oturum akışı) ve testlerin kendi beklemeleri. Hızlanınca `atolye25` yük altında oyun başlamadan durum okuyordu: 5 yerde okumadan önce oyunun başlaması bekleniyor (denetim aynı).
+   - **Hızlanmanın ortaya çıkardıkları (yayın paketi):** (a) `atolye33` kardeş hediye kartı tam stil gelmeden çiziliyordu (çocuk açılıştan hemen sonra çizime girerse kart bir an küçük): kart artık tam stili bekliyor; aynı yardımcı `BDS_KH.stil` olarak ortakta (atolye29/33/34 kullanıyor, atolye34 bekçisi kopyayı yakalar). (b) `kart` testi boşta yüklenen ek dosyaları kartın ağ isteği sanıyordu: kart üretiminden önce ağın durulması bekleniyor (kart yine ağa çıkmamalı). (c) `kahraman` testinde rastgele hedef "balık" olunca "başka şekil" olarak çizilen yağmur ilk 3'te balık çıkıyordu (eskiden beri olan rastlantı, tanıyıcıyla ölçüldü): o hedefte top çiziliyor.
 1. **`.124` Sprint 35 (kullanıcı: "önerilerinden devam et" → O1 · 2 · 3 · A · B)**
    - **O1 (`atolye34.js` `OLAY`):** aile masalına dört olay örgüsü: dost, piknik, kayıp top, yağmurlu gün. Her hafta sırayla biri gelir (`haftaNo() % 4`), kardeşler o hafta aynı masalı paylaşır. Masal kimliği `aile_<olay>_<ben>_<kardeş>`. Hepsi ben → kardeş → ben → kardeş sırasıyla ilerler; adlara Türkçe ek gelmez. Testte belli bir olay `BDS_AT34.zorla(k)` ile seçilir.
    - **2 Test hızı:** `erisim` ve `gezinti` iki parçaya bölündü (`TEST_PARCA`; `-2.cjs` eşleri). Tarama sayıları bölmeden öncekiyle aynı: 156+156=312, 240+240=480. Tek başına bütün tarama: `TEST_PARCA=hepsi`. **Ölçüm: tam takım yine 18:20 dk** (kaynak ve paket): dört kanal baştan sona dolu, darboğaz sondaki uzun test değil toplam iş. Hızlanma için testlerin kendisini kısaltmak gerekir (ör. aynı tarayıcıyı paylaşmak).
@@ -366,7 +373,8 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
-- **Yeni (.124 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) kardeş selamına cevap verme (iki yönlü kısa sesli mektup) ve ebeveyne selamları dinleme/silme yeri; (3) test takımını gerçekten kısaltmak: en yavaş 15 testte tarayıcıyı ve sayfayı paylaşmak (bölme işe yaramadı, ölçüldü).
+- **Yeni (.125 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) test hızı ikinci adım: `s5-ortak` 1300 ms beklemeyi koşula bağlamak ve en yavaş 10 testin kendi beklemelerini ölçmek; (3) kardeş selamlarını Hazinem'de küçük bir "posta kutusu" olarak toplamak (O2, istenirse).
+- **Önceki (.124 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) kardeş selamına cevap verme (iki yönlü kısa sesli mektup) ve ebeveyne selamları dinleme/silme yeri; (3) test takımını gerçekten kısaltmak: en yavaş 15 testte tarayıcıyı ve sayfayı paylaşmak (bölme işe yaramadı, ölçüldü).
 - **Önceki (.123 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) aile masalına üç farklı olay örgüsü (piknik, kayıp oyuncak, yağmur) ve haftaya göre dönüşüm; (3) test takımını hızlandırma (şu an ~18 dk, en yavaş 10 testi bölmek).
 - **Yeni (.122 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) app.js'te kalan büyük bölümlerden (Sihirli Garaj köprüsü 34 KB, okul yolu 23 KB) birini aynı yöntemle ayırmak; (3) kardeşler için ortak "aile masalı": iki çocuğun kahramanı aynı masalda.
 - **Yeni (.121 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) oyun motorunun çekirdeğini (GAMES + nextRound + eski oyunlar) ayırmak için önce açılışta okunan sayım/ana ekran kullanımlarını SAYAC'a çekmek; (3) Kahraman defterinde kardeşin kahramanları ("Ablanın kahramanı: aslan").

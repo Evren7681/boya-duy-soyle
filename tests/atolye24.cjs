@@ -18,7 +18,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   await oyna(p,102,async()=>{await open.clr(p);await tik(p,'#k3Oyun [data-mg="patlat"]');if(!/blow a bubble first/i.test(await open.said(p)))fail('baloncuk: üflemeden patlatınca ipucu yok');
     for(let i=0;i<5;i++){await tik(p,'#k3Oyun [data-mg="ufle"]');await tik(p,'#k3Oyun [data-mg="patlat"]')}});
   await oyna(p,103,async()=>{const st=await E(p,()=>[...document.querySelectorAll('#k3Oyun [data-mg="stop"]')].map(x=>x.dataset.v));for(const v of st)await tik(p,`#k3Oyun [data-mg="stop"][data-v="${v}"]`)});
-  await oyna(p,104,async()=>{const sip=await E(p,()=>BDS_MG().G.sip.slice());if(sip.length!==3)fail('dondurma: 6 yaşta sipariş 3 top değil: '+sip.length);
+  await oyna(p,104,async()=>{await p.waitForFunction(()=>window.BDS_MG&&BDS_MG()&&BDS_MG().G,null,{timeout:8000}).catch(()=>{});/* Sprint 36: oyun başlamadan okuma (yük altında) */const sip=await E(p,()=>BDS_MG().G.sip.slice());if(sip.length!==3)fail('dondurma: 6 yaşta sipariş 3 top değil: '+sip.length);
     const yan=await E(p,s=>BDS_PACK104.ICE_CREAM_FLAVORS_4.find(x=>x.id!==s).id,sip[0]);const y1=await yildiz(p);await open.clr(p);await tik(p,`#k3Oyun [data-mg="tat"][data-v="${yan}"]`);
     if(!/Let us find/i.test(await open.said(p)))fail('dondurma: yanlış tatta ipucu yok');if(await yildiz(p)!==y1)fail('dondurma: yanlışta yıldız');
     for(const v of sip)await tik(p,`#k3Oyun [data-mg="tat"][data-v="${v}"]`)});
@@ -26,7 +26,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   await oyna(p,106,async()=>{const T=await E(p,()=>BDS_PACK106.CRAFT_TOOLS_4.slice().sort((a,b)=>a.step-b.step).map(x=>x.id));const y1=await yildiz(p);await open.clr(p);await tik(p,`#k3Oyun [data-mg="alet"][data-v="${T[2]}"]`);
     if(!/First/i.test(await open.said(p)))fail('marangoz: yanlış alette ipucu yok');if(await yildiz(p)!==y1)fail('marangoz: yanlışta yıldız');for(const v of T)await tik(p,`#k3Oyun [data-mg="alet"][data-v="${v}"]`)});
   await oyna(p,107,async()=>{for(const v of ['gentle_droplet','clear_brook','joyful_cascade']){await tik(p,`#k3Oyun [data-mg="flow"][data-v="${v}"]`);await tik(p,'#k3Oyun [data-mg="dondur"]')}});
-  await oyna(p,108,async()=>{const seq=await E(p,()=>BDS_MG().G.seq.slice());if(seq.length!==3)fail('çan: 6 yaşta ezgi 3 nota değil');const yan=(seq[0]+1)%4;
+  await oyna(p,108,async()=>{await p.waitForFunction(()=>window.BDS_MG&&BDS_MG()&&BDS_MG().G,null,{timeout:8000}).catch(()=>{});/* Sprint 36: oyun başlamadan okuma (yük altında) */const seq=await E(p,()=>BDS_MG().G.seq.slice());if(seq.length!==3)fail('çan: 6 yaşta ezgi 3 nota değil');const yan=(seq[0]+1)%4;
     for(let i=0;i<2;i++){await open.clr(p);await tik(p,`#k3Oyun [data-mg="boru"][data-v="${yan}"]`);if(!/Listen again/i.test(await open.said(p)))fail('çan: yanlışta yeniden dinletmiyor')}
     if(!(await p.$(`#k3Oyun .k3-ipucu[data-v="${seq[0]}"]`)))fail('çan: iki yanlıştan sonra doğru boru parlamıyor');await W(p,2600);
     for(const v of seq)await tik(p,`#k3Oyun [data-mg="boru"][data-v="${v}"]`)});

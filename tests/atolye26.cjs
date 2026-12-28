@@ -23,7 +23,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   await E(p,()=>{const P=BDS_APP.P;P.at25=P.at25||{};P.at25.pas={102:{d:__t.dk(),em:'🫧',t:'x'},104:{d:__t.dk(),em:'🍦',t:'x'},108:{d:__t.dk(),em:'🎐',t:'x'},109:{d:__t.dk(),em:'🍁',t:'x'}};__t.save()});
   await hazirla(p);
   await odaya(p,104);if(await E(p,()=>BDS_MG().G.sip.length)!==4)fail('usta dondurma siparişi 4 top değil');
-  {const sip=await E(p,()=>BDS_MG().G.sip.slice()),yan=await E(p,s=>BDS_PACK104.ICE_CREAM_FLAVORS_4.find(x=>x.id!==s).id,sip[0]);for(let i=0;i<2;i++)await tik(p,`#k3Oyun [data-mg="tat"][data-v="${yan}"]`);
+  {await p.waitForFunction(()=>window.BDS_MG&&BDS_MG()&&BDS_MG().G,null,{timeout:8000}).catch(()=>{});/* Sprint 36: oyun başlamadan okuma (yük altında) */const sip=await E(p,()=>BDS_MG().G.sip.slice()),yan=await E(p,s=>BDS_PACK104.ICE_CREAM_FLAVORS_4.find(x=>x.id!==s).id,sip[0]);for(let i=0;i<2;i++)await tik(p,`#k3Oyun [data-mg="tat"][data-v="${yan}"]`);
     if(!(await p.$(`#k3Oyun .k3-ipucu[data-mg="tat"][data-v="${sip[0]}"]`)))fail('dondurma: iki yanlıştan sonra doğru tat parlamıyor')}
   await odaya(p,108);if(await E(p,()=>BDS_MG().G.seq.length)!==4)fail('usta ezgi 4 nota değil');
   await odaya(p,102);if(await E(p,()=>BDS_MG().G.hedef)!==7)fail('usta baloncuk 7 değil');

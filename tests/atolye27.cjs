@@ -15,7 +15,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   // 101: her dost iki kez
   await odaya(p,101);{const y=await yildiz(p);for(let i=0;i<4;i++)await tik(p,'#k3Oyun [data-mg="it"]');if(await yildiz(p)!==y)fail('salıncak: usta 4 itişte bitti');await bitir(p,'salıncak',async()=>{for(let i=0;i<4;i++)await tik(p,'#k3Oyun [data-mg="it"]')})}
   // 103: bilet sırası
-  await odaya(p,103);{const sira=await E(p,()=>BDS_MG().G.sira);if(!sira||sira.length!==4)fail('tren: usta bilet sırası yok');else{if(!(await p.$('#k3Oyun .k3-sira')))fail('tren: sıradaki durak gösterilmiyor');
+  await odaya(p,103);{await p.waitForFunction(()=>window.BDS_MG&&BDS_MG()&&BDS_MG().G,null,{timeout:8000}).catch(()=>{});/* Sprint 36: oyun başlamadan okuma (yük altında) */const sira=await E(p,()=>BDS_MG().G.sira);if(!sira||sira.length!==4)fail('tren: usta bilet sırası yok');else{if(!(await p.$('#k3Oyun .k3-sira')))fail('tren: sıradaki durak gösterilmiyor');
     await ipucu(p,`#k3Oyun [data-mg="stop"][data-v="${sira[1]}"]`,/ticket says/i,'tren');await bitir(p,'tren',async()=>{for(const v of sira)await tik(p,`#k3Oyun [data-mg="stop"][data-v="${v}"]`)})}}
   // 105: dört renk + iki kristal
   await odaya(p,105);{const L=await E(p,()=>BDS_PACK105.LIGHT_PALETTES_4.map(x=>x.id));const y=await yildiz(p);for(const v of L){await tik(p,`#k3Oyun [data-mg="pal"][data-v="${v}"]`);await open.clr(p);await tik(p,'#k3Oyun [data-mg="cevir"]')}

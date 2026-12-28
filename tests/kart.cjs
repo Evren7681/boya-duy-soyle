@@ -14,6 +14,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(!/Küçük ressamımızın haftası/.test(r.txt))fail('isimsiz profilde genel başlık yok');
     // dolu hafta + soyadlı isim
     await p.evaluate(()=>{const pr=__t.prof();pr.name='Ela Nur Yılmaz';delete pr.auto;['cat','dog','sun','apple'].forEach(w=>{__t.learn(w);const d=__t.day();d.words=d.words||[];if(!d.words.includes(w))d.words.push(w)});const d=__t.day();d.col=2;d.tl=3;d.sec=900;__t.save()});
+    /* Sprint 36: açılıştan sonra boşta yüklenen ek dosyalar (yayın paketinde acilis-ek.js / studio-ek.js) bitsin; kartın kendisi ağa çıkmamalı (kontrol aynı) */await p.waitForLoadState('networkidle').catch(()=>{});await p.waitForTimeout(400);
     const reqs=[];const on=q=>{const u=q.url();if(!/^(data|blob):/.test(u))reqs.push(u)};p.on('request',on);
     const f=await make(p);p.off('request',on);
     if(reqs.length)fail('kart üretilirken ağ isteği yapıldı: '+reqs.slice(0,3));

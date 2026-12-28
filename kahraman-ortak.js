@@ -14,5 +14,7 @@
     img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgRenkli(p))}
   // Sprint 34 (3): ebeveyn kahraman kartlarını kapattıysa (P.khOff) selam / teşekkür / hediye kartları çocuk ekranlarında çıkmaz
   const kapali=()=>{try{return !!(P&&P.khOff)}catch(e){return false}};
-  window.BDS_KH={tcap,boya,hafta,sev,HEDIYE,hed,svgRenkli,tuvaleKoy,kapali};
+  /* Sprint 36: kartı tam stil (styles.css) gelince çiz; yayın paketinde ilk stil küçüktür, kartlar bir an küçük görünmesin */
+  const stil=f=>{try{(window.BDS_GEC&&BDS_GEC.fullCss?BDS_GEC.fullCss():Promise.resolve()).then(f,f)}catch(e){f()}};
+  window.BDS_KH={tcap,boya,hafta,sev,HEDIYE,hed,svgRenkli,tuvaleKoy,kapali,stil};
 })();

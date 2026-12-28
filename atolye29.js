@@ -46,7 +46,8 @@
   if(typeof artPut==='function'){const o=artPut;artPut=function(img,meta){if(GH&&scr==='draw'&&meta&&meta.fd){meta.w=meta.w||GH.id;meta.hd=GH.id;meta.hg=GH.g;const H=GH;/* Sprint 31: hediye türü (atolye31) */
       try{P.at29=P.at29||{};P.at29.hd=(P.at29.hd||[]).concat({id:H.id,d:dk(),g:H.g}).slice(-20)}catch(e){}setTimeout(()=>{try{const p=byId(H.id);guide(`What a lovely gift for the ${p.en}!`,`${p.tr} için ne güzel bir hediye!`)}catch(q){}},700);GH=null}
     return o.apply(this,arguments)}}
-  SHOW_HOOKS.push(id=>{if(id==='draw')setTimeout(dwGiftBtn,120);else GH=null});
+  const {stil}=window.BDS_KH;/* kart tam stil gelince çizilir (kahraman-ortak.js) */
+  SHOW_HOOKS.push(id=>{if(id==='draw')setTimeout(()=>stil(dwGiftBtn),120);else GH=null});
   SHOW_HOOKS.push(id=>{if(id==='stop')setTimeout(stopFav,140);if(id==='home')setTimeout(favBoya,60)});
   try{if(typeof scr!=='undefined'&&scr==='home')favBoya()}catch(e){}
   window.BDS_AT29={stopFav,favBoya,hubFav,unFav,dwGiftBtn,gift:()=>GH};

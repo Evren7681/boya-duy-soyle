@@ -32,7 +32,8 @@
       kucuk(img).then(th=>{const L=sgL();const a=(L[H.sid]||[]).concat({from:pid,nm:adim()||'Kardeşin',id:H.id,g:H.g,d:dk(),t:Date.now(),th}).slice(-3);L[H.sid]=a;sgS(L)});
       setTimeout(()=>{try{const p=byId(H.id);guide(`${H.nm} will love it! A gift for the ${p.en}!`,`${H.nm} buna çok sevinecek!`)}catch(q){}},700)}
     return o.apply(this,arguments)}}
-  SHOW_HOOKS.push(id=>{if(id==='draw')setTimeout(dwSibBtn,160);else GS=null});
+  const {stil}=window.BDS_KH;/* kart tam stil gelince çizilir (kahraman-ortak.js) */
+  SHOW_HOOKS.push(id=>{if(id==='draw')setTimeout(()=>stil(dwSibBtn),160);else GS=null});
   // ---------- kardeşten gelen hediye: ana ekranda teşekkür ----------
   const gelen=()=>{try{const D=new Set([0,1,2,3].map(dkOff)),ty=(P&&P.at33&&P.at33.ty)||[];return (sgL()[pid]||[]).filter(x=>D.has(x.d)&&!ty.includes(x.t)&&byId(x.id)).slice(-1)[0]||null}catch(e){return null}};
   function hubTy33(){if(typeof scr==='undefined'||scr!=='hub'||!P)return;let c=$a('hubTy33');const x=gelen();if(!x){if(c)c.remove();sinir();return}const p=byId(x.id);

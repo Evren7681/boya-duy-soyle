@@ -65,8 +65,7 @@
   function ayar(){const m=$a('sMotion');if(!m||!P)return;let c=$a('sKh');if(!c){m.insertAdjacentHTML('afterend','<h3 style="margin-top:12px">Kahraman kartları</h3><div class="seg" id="sKh"></div><p class="small" id="sKhD">Masalda seçtiği kahramanın selam, teşekkür ve hediye kartları. Kapalıyken çocuk ekranları daha sade olur; masallar, oyunlar ve Hazinem\'deki defter aynen kalır.</p>');c=$a('sKh')}
     segHtml('sKh',[['on','Açık'],['off','Kapalı']],P.khOff?'off':'on','kh')}
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-kh]');if(!b||!P)return;P.khOff=b.dataset.kh==='off';save();ayar();sinif();try{toast(P.khOff?'Kahraman kartları kapatıldı':'Kahraman kartları açıldı')}catch(q){}});
-  /* kartlar asıl stil dosyası (styles.css) gelmeden çizilmesin: yayın paketinde ilk stil küçüktür, tam stil modüllerle aynı anda yüklenir */
-  const stil=f=>{try{(window.BDS_GEC&&BDS_GEC.fullCss?BDS_GEC.fullCss():Promise.resolve()).then(f,f)}catch(e){f()}};
+  const {stil}=window.BDS_KH;/* kart tam stil gelince çizilir (kahraman-ortak.js) */
   SHOW_HOOKS.push(id=>{sinif();if(id==='settings')setTimeout(ayar,60);if(id==='tales')setTimeout(()=>stil(talesKart),80);if(id==='hub'){setTimeout(()=>stil(hubKart),300);setTimeout(()=>stil(hubKart),1100)}});
   sinif();try{hazirla()}catch(e){}
   window.BDS_AT34={hazirla,ikili,talesKart,hubKart,rozet,hzBirlikte,cur:()=>CUR,OLAY,SIRA,olay:olayK,zorla:k=>{ZORLA=k||null;return hazirla()}};
