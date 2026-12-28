@@ -20,6 +20,7 @@
    - **A Dostun selamı** `#hubDost` (ana ekran, ≥ 96 px): dost kartı açılmış ve bugün dokunulmamış karakter "seni özledi: kelime"; dokununca kelime yeniden duyulur, günde bir kez.
    - **B Tekerleme:** Hazinem açılmış dost kartı (`role=button`) üç kelimeyi ritimle söyler.
    - **Test:** yeni `tests/atolye41.cjs`; `atolye40` tur denetimi aynı (duraklar sırayla parlar ve adları söylenir), sabit sıra yerine o günün `TUR` dizisine bakar.
+   - **Sonuç:** kaynak 167/167 (gezinti ve gezinti-2 paralel yükte yavaşladı, tek başına aynı 500 ms sınırıyla geçti), yayın paketi 167/167.
 1. **`.131` Sprint 40 (kullanıcı: "Başla", masal adı M1)**
    - **1 "Paylaşan Umi":** `data.js` `bobo` masalı kanguru Umi'ye uyarlandı (ad, ilk sahne `tree`, kapak `apple`, ayıcık yok); `flow3d.js` `MASAL.bobo='orman-piknigi'`.
    - **2 İki yeni masal** (`atolye40.js` `MASALLAR`, TALES'e çalışma anında): `dino_vadi` Dinozor Vadisi (trex, dinoegg, sun, mom; 3D dinozor-vadisi), `pip_dogum` Pip'in Doğum Günü (cake, balloon, partyhat, heart; 3D dogum-gunu). Resim kimlikleri PICS'te olmalı (dino/family/party yok).
