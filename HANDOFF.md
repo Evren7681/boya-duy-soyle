@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-28.129` (3D paket + Studio S40–S43); 2026-12-28'de yayınlandı, 195 dosya md5 eşleşti (3D resim/video dahil) |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-28.130` (3D Umi/Babi eski çizimin yerine; iPhone video düzeltmesi) |
-| **`main` üzerinde** | `.129` (165 test) |
+| **Canlıda** | `2026-12-28.130` (3D Umi/Babi + iPhone video düzeltmesi); 2026-12-28'de yayınlandı, 195 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
+| **`main` üzerinde** | `.130` (165 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
@@ -425,7 +425,8 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
-- **Yeni (.128 sonrası):** (1) Studio'ya `docs/STUDIO-SARTNAME.md`'yi iletmek (her pakette hâlâ 33–35 aykırı dosya); (2) Keşif odaları için ikinci masal ya da "Umi soruyor"un sesli sürümü (5–7: kelimeyi söyle, Umi bulsun); (3) Keşif'in 30 odası büyüdükçe ebeveyn panelinde oda/hafta özeti sadeleştirmesi.
+- **Yeni (.130 sonrası):** (1) Flow'dan Umi'nin 5, Babi'nin 1 hareket videosu gelince `manifest.json` `animasyonlar`'a ekle (aferin, tekrar-dene, dinle, uyku, güle güle); uyku videosu gelince uyku pozlarını da 3D'ye geçir; (2) "Paylaşan Ayıcık Umi" masal metnini kanguru Umi'ye uyarla (kullanıcı kararı) ve orman-pikniği sahnesini bağla; (3) Studio'ya şartnameyi iletmek.
+- **Önceki (.128 sonrası):** (1) Studio'ya `docs/STUDIO-SARTNAME.md`'yi iletmek (her pakette hâlâ 33–35 aykırı dosya); (2) Keşif odaları için ikinci masal ya da "Umi soruyor"un sesli sürümü (5–7: kelimeyi söyle, Umi bulsun); (3) Keşif'in 30 odası büyüdükçe ebeveyn panelinde oda/hafta özeti sadeleştirmesi.
 - **Önceki (.127 sonrası):** (1) test süresi: testleri "azaltılmış hareket" ile çalıştırmak (geçişler kısalır; hareketi sınayan birkaç test eski hâliyle kalır) — karar gerekli; (2) Studio'ya şartnameyi iletmek, sonraki paketi raporla denetlemek; (3) yeni dünyalarda kısa masal ya da oda oyunu (S24–S33 sahneleri hazır).
 - **Önceki (.126 sonrası):** (1) test hızı: en yavaş 15 testteki sabit beklemeleri koşula çevirmek (ölçüldü: sürenin yarısı bekleme); (2) Studio'ya geri bildirim: rozet/kilometre taşı çıkartmaları ve adlardaki zorluk etiketleri pakete hiç girmesin (şartnameye satır); (3) yeni dünyalarda kısa bir masal ya da oda oyunu (S24–S33 sahneleri hazır).
 - **Önceki (.125 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) test hızı ikinci adım: `s5-ortak` 1300 ms beklemeyi koşula bağlamak ve en yavaş 10 testin kendi beklemelerini ölçmek; (3) kardeş selamlarını Hazinem'de küçük bir "posta kutusu" olarak toplamak (O2, istenirse).
