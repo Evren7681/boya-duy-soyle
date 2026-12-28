@@ -6,7 +6,7 @@
   const {boya}=window.BDS_KH;/* resimler beyaz çizgi kalmasın: uygulamanın renkleri */
   function secenek(){try{const L=[],ids=[];(tl.list||[]).forEach(x=>{const s=x&&x.s;if(!s)return;const p=(s.w&&byId(s.w))||(s.p&&tpic(s.p));if(p&&p.en&&p.svg&&!ids.includes(p.id)&&!/^tl_/.test(p.id)){ids.push(p.id);L.push(p)}});
     if(L.length<2)return null;const r=n=>Math.floor(Math.random()*n);/* app.js rnd() başka imzalı */const a=r(L.length);let b=r(L.length-1);if(b>=a)b++;return [L[a],L[b]]}catch(e){return null}}
-  function soru(){if(typeof tl==='undefined'||!tl||!tl.t||tl.t.ser)return;const Q=$a('tlQ');if(!Q||$a('tlSoru'))return;const C=secenek();if(!C)return;
+  function soru(){if(typeof tl==='undefined'||!tl||!tl.t||tl.t.ser||tl.t.aile)return;/* Sprint 35: aile masalında yerine kelime sorusu (atolye35) */const Q=$a('tlQ');if(!Q||$a('tlSoru'))return;const C=secenek();if(!C)return;
     const at=Q.querySelector('.tools');const html=`<div class="tl-soru" id="tlSoru" role="group" aria-label="Kimi sevdin?"><p class="tl-soruh"><span aria-hidden="true">💬</span> <b lang="en">Who did you like?</b> <small>Kimi sevdin?</small></p>
       <div class="tl-sorur">${C.map(p=>`<button class="tl-sorub" data-tlsoru="${esc(p.id)}" aria-label="${esc(p.en)}"><span class="tl-sorui" aria-hidden="true">${svgOf(p)}</span><b lang="en">${esc(p.en)}</b><small>${esc(p.tr)}</small></button>`).join('')}</div></div>`;
     if(at)at.insertAdjacentHTML('beforebegin',html);else Q.insertAdjacentHTML('beforeend',html);$a('tlSoru').querySelectorAll('[data-tlsoru]').forEach((b,i)=>boya(b.querySelector('.tl-sorui'),C[i]));mic($a('tlSoru'));

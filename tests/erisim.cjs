@@ -2,6 +2,10 @@
 // açık ve koyu temada, 6 ve 3 yaşta. Kurallar: renk kontrastı, düğme/bağlantı adı, resim metni, form etiketi → ihlal 0.
 // 3 yaşta ayrıca: her çocuk ekranında görünür 🏠 Ana ekran düğmesi (kaybolma yok); yeni ekranlarda (atölyeler, Keşif, Kukla) içerik düğmeleri ≥ 96 px,
 // görünür yazısı olan düğme simge de taşır. ERISIM_LISTE=1 bütün ihlalleri yazar.
+// Sprint 35: test süresi için iki parçaya bölünür (denetim aynı). TEST_PARCA="k/n" yalnız k. parçayı tarar; liste içinde bu dosya 1/2'yi,
+// eşi <ad>-2.cjs 2/2'yi çalıştırır. Tek başına bütün tarama: TEST_PARCA=hepsi node tests/<ad>.cjs
+const PARCA=(()=>{const v=process.env.TEST_PARCA||'1/2';if(v==='hepsi')return null;const m=/^(\d+)\/(\d+)$/.exec(v);return m?[+m[1],+m[2]]:null})();
+const benim=i=>!PARCA||i%PARCA[1]===PARCA[0]-1;const PAD=PARCA?` (parça ${PARCA[0]}/${PARCA[1]})`:'';
 const {chromium}=require('playwright');const srv=require('./serve.cjs');const open=require('./s5-ortak.cjs');const fs=require('fs'),path=require('path');
 const AXE=fs.readFileSync(path.join(__dirname,'..','node_modules','axe-core','axe.min.js'),'utf8');
 const SKIP=/^(welcome|register|login|pwreset|setup|wiz|gate|parent|settings|who|hub)$/;   // ebeveyn/kurulum ekranları ayrı; ana ekranın kendisi gezinmedir
@@ -10,7 +14,7 @@ const NOHOME=/^(journey|stop|night)$/;
 // 3 yaşta dokunarak ulaşılan ekranlar (Sprint 13 gezinti taraması): yazısız gezinme kuralı bunlarda da geçerli
 const YOUNG=/^(album|home|tales|atelier|listen|calm|kahraman|tema|feel|mtrace|draw|color|tale|fun|path|games|values|ptale|jobs|dstory|mystory|world|terra|tailor|garage|unit|mix|move|song|story|value)$/;   // harita kendisi ana gezinme; akşam kapanışı (dur, gece) bilerek dönüşsüz: ebeveyn açar
 (async()=>{const errs=[];const fail=m=>errs.push(m);const U=await srv.start();const b=await chromium.launch();let nScan=0;
-  for(const [age,dark] of [[6,false],[6,true],[3,false],[3,true]]){const tag=`${age} yaş ${dark?'koyu':'açık'}`;
+  for(const [age,dark] of [[6,false],[6,true],[3,false],[3,true]].filter((_,i)=>benim(i))){const tag=`${age} yaş ${dark?'koyu':'açık'}`;
     const p=await open({b,U,errs,age,noHide:true});
     await p.evaluate(async d=>{await BDS_GEC.ready;document.documentElement.dataset.theme=d?'dark':'light'},dark);await p.addScriptTag({content:AXE});
     const scan=async(nm)=>{nScan++;const r=await p.evaluate(async()=>{const s=document.querySelector('.scr.on');if(!s)return [];const x=await axe.run(s,{runOnly:['color-contrast','button-name','image-alt','label','link-name','aria-valid-attr','aria-allowed-attr']});
@@ -39,4 +43,4 @@ const YOUNG=/^(album|home|tales|atelier|listen|calm|kahraman|tema|feel|mtrace|dr
     await p.context().close()}
   await b.close();srv.stop();
   if(errs.length){console.log(`HATA erisim (${errs.length} ihlal, ${nScan} tarama):\n - `+(process.env.ERISIM_LISTE?errs:errs.slice(0,40)).join('\n - '));process.exit(1)}
-  console.log(`erisim: tamam (${nScan} ekran taraması: açık/koyu × 6/3 yaş; kontrast, düğme adı, resim metni, etiket 0 ihlal; 3 yaşta 🏠 ve 96 px)`)})().catch(e=>{console.error(e);process.exit(1)});
+  console.log(`erisim: tamam${PAD} (${nScan} ekran taraması: açık/koyu × 6/3 yaş; kontrast, düğme adı, resim metni, etiket 0 ihlal; 3 yaşta 🏠 ve 96 px)`)})().catch(e=>{console.error(e);process.exit(1)});

@@ -2,6 +2,10 @@
 // tablet dikey, tablet yatay), 4 ve 6 yaş profilleriyle açar. Arar: kırpılan ya da harf harf bölünen yazı, konsol hata/uyarısı,
 // kırık görsel, 500 ms'den uzun boş ekran. Her ekranın görüntüsünü .test-cikti/gezinti/ altına kaydeder, bulguları gezinti.json'a yazar.
 // GEZINTI_RAPOR=1 ile bulgu olsa da çıkış kodu 0 (yalnız rapor). Ekran seçimi: GEZINTI_EKRAN=color,games
+// Sprint 35: test süresi için iki parçaya bölünür (denetim aynı). TEST_PARCA="k/n" yalnız k. parçayı tarar; liste içinde bu dosya 1/2'yi,
+// eşi <ad>-2.cjs 2/2'yi çalıştırır. Tek başına bütün tarama: TEST_PARCA=hepsi node tests/<ad>.cjs
+const PARCA=(()=>{const v=process.env.TEST_PARCA||'1/2';if(v==='hepsi')return null;const m=/^(\d+)\/(\d+)$/.exec(v);return m?[+m[1],+m[2]]:null})();
+const benim=i=>!PARCA||i%PARCA[1]===PARCA[0]-1;const PAD=PARCA?` (parça ${PARCA[0]}/${PARCA[1]})`:'';
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const srv=require('./serve.cjs');const open=require('./s5-ortak.cjs');
 const OUT=path.join(__dirname,'..','.test-cikti','gezinti');fs.mkdirSync(OUT,{recursive:true});
 const VPS=[['tel',390,844],['dar',360,740],['tabd',820,1180],['taby',1180,820],['taby2',1366,1024]];const AGES=[4,6];
@@ -45,7 +49,7 @@ function olc(hedef){const root=hedef.startsWith('#')?document.querySelector(hede
   const img=[...root.querySelectorAll('img')].filter(i=>i.complete&&i.naturalWidth===0&&vis(i)).map(i=>i.getAttribute('src'));
   return {kirp:out,img}}
 (async()=>{const U=await srv.start();const b=await chromium.launch();const bul=[];const sure=[];let n=0;
-  for(const age of AGES)for(const [vn,w,h] of VPS){const errs=[];const p=await open({b,U,errs,age,noHide:true,vp:{width:w,height:h}});
+  for(const [age,[vn,w,h]] of AGES.flatMap(a=>VPS.map(v=>[a,v])).filter((_,i)=>benim(i))){const errs=[];const p=await open({b,U,errs,age,noHide:true,vp:{width:w,height:h}});
     const kon=[];p.on('console',m=>{if(m.type()==='error'||m.type()==='warning')kon.push(m.type()+': '+m.text().slice(0,160))});
     await p.evaluate(()=>{window.BDS_APP.pk2&&window.BDS_APP.pk2();window.BDS_APP.pk4&&window.BDS_APP.pk4()});await p.waitForTimeout(1500);
     for(const [ad,kod,hedef] of EKRAN){if(SEC.length&&!SEC.includes(ad))continue;const k0=kon.length,e0=errs.length;
@@ -64,7 +68,7 @@ function olc(hedef){const root=hedef.startsWith('#')?document.querySelector(hede
     await p.close()}
   await b.close();srv.stop();
   const ozet={ekran:n,bulgu:bul.length,tur:bul.reduce((a,x)=>(a[x.tur]=(a[x.tur]||0)+1,a),{}),enYavas:sure.slice().sort((a,b)=>b[1]-a[1]).slice(0,10)};
-  fs.writeFileSync(path.join(OUT,'..','gezinti.json'),JSON.stringify({ozet,bul,sure},null,1));
+  fs.writeFileSync(path.join(OUT,'..',PARCA?`gezinti-${PARCA[0]}.json`:'gezinti.json'),JSON.stringify({ozet,bul,sure},null,1));
   if(bul.length){console.error(`gezinti: ${n} ekran, ${bul.length} bulgu ${JSON.stringify(ozet.tur)}\n - `+bul.slice(0,40).map(x=>x.tag+' · '+x.tur+' · '+(x.t||x.m||x.src||x.ms||'')+(x.neden?' ('+x.neden+')':'')).join('\n - '));
     process.exit(process.env.GEZINTI_RAPOR?0:1)}
-  console.log(`gezinti: tamam (${n} ekran, en yavaş ${ozet.enYavas[0]&&ozet.enYavas[0].join(' ')} ms)`);process.exit(0)})().catch(e=>{console.error(e);process.exit(1)});
+  console.log(`gezinti: tamam${PAD} (${n} ekran, en yavaş ${ozet.enYavas[0]&&ozet.enYavas[0].join(' ')} ms)`);process.exit(0)})().catch(e=>{console.error(e);process.exit(1)});
