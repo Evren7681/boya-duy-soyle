@@ -4588,3 +4588,14 @@ html.quiet .ks-oyna small,html.quiet .ks-soru small{display:none}
 .k3d-t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 4px}
 #journey .k3d-tb{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-height:110px;padding:6px;border:3px solid #1d2a6b;border-radius:20px;background:#fff6e0;color:#1d2a6b;font:inherit;font-weight:700;font-size:14px;cursor:pointer;touch-action:manipulation}
 #journey .k3d-tb img{width:100%;flex:1;min-height:84px;object-fit:cover;border-radius:14px;display:block}.k3d-tb:active{transform:scale(.97)}.k3d-tb:focus-visible{outline:4px solid #ffd84d;outline-offset:2px}
+/* Sprint 40 · Kasaba Turu ve Kasaba Dostlarım */
+#journey .k3d-tur{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:100px;margin:0 0 10px;border:3px solid #1d2a6b;border-radius:24px;background:#ffd84d;color:#1d2a6b;font:inherit;font-size:20px;font-weight:700;cursor:pointer;touch-action:manipulation}
+#journey .k3d-tur span[aria-hidden]{font-size:34px}#journey .k3d-tur.oynuyor{background:#fff6e0}#journey .k3d-tur:focus-visible{outline:4px solid #1d2a6b;outline-offset:3px}
+#k3d .tur-on{box-shadow:0 0 0 5px #ffd84d,0 0 22px 6px #ffd84daa;background:#ffd84d33}
+@media (prefers-reduced-motion:no-preference){#k3d .tur-on{animation:turPar 1.2s ease-in-out infinite}}
+@keyframes turPar{50%{box-shadow:0 0 0 8px #ffd84d,0 0 30px 10px #ffd84dcc}}
+.hz-dost{margin:14px 0}.hzd-h{margin:4px 0 8px;color:#1d2a6b}.hzd-h small{margin-left:6px}
+.hzd-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hzd-k{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px;border:3px dashed #c9b27a;border-radius:18px;background:#fff6e0;color:#1d2a6b;text-align:center}
+.hzd-k img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:12px;opacity:.35;filter:grayscale(.6)}
+.hzd-k.on{border-style:solid;border-color:#1d2a6b}.hzd-k.on img{opacity:1;filter:none}.hzd-k b{font-size:14px}.hzd-k small{font-size:12px}

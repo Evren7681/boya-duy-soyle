@@ -2,13 +2,13 @@
 
 Üreten: `node tools/katalog-cikar.mjs` · Denetim: `node tools/katalog-cikar.mjs --denetle` (testte `tests/katalog.cjs`)
 
-## Etkinlik sayıları (toplam 1458)
+## Etkinlik sayıları (toplam 1460)
 
 | Tür | Sayı |
 |---|---|
 | coloring | 1188 |
 | step_drawing | 15 |
-| tale | 47 |
+| tale | 49 |
 | picture_book | 10 |
 | song | 21 |
 | word_unit | 20 |
@@ -28,8 +28,8 @@
 ## Alan becerisine göre (bir etkinlik birden çok alanda olabilir)
 
 - sanat: 1237
-- türkçe: 1019
-- sosyal: 193
+- türkçe: 1021
+- sosyal: 195
 - fen: 124
 - hareket ve sağlık: 118
 - müzik: 35
@@ -37,18 +37,18 @@
 
 ## Yaş bandına göre
 
-- 3-4: 913 etkinlik
-- 5: 990 etkinlik
-- 6-7: 626 etkinlik
+- 3-4: 915 etkinlik
+- 5: 992 etkinlik
+- 6-7: 628 etkinlik
 
 ## Kelime listesi (taslak)
 
-- Aday kelime: 727 (katalogdaki tek ya da iki kelimelik İngilizce sözcükler).
+- Aday kelime: 729 (katalogdaki tek ya da iki kelimelik İngilizce sözcükler).
 - Seçilen: 3–4 yaş 90 · 5 yaş +85 (birikimli 175) · 6–7 yaş +105 (birikimli 280).
   Hedef: 80–100 · 150–200 · 250–300.
 - Seçim kuralı: okul öncesi ünite kelimeleri, renkler ve 1–10 sayıları önce; sonra kaç etkinlikte geçtiği; Türkçesi bilinmeyen kelime ve tek bir sayfaya özgü iki kelimelik ad ("long neck") seçilmez.
 - Kalıplar: 47 (Birlikte konuşun cümleleri, değer cümleleri, ev görevleri).
-- Türkçesi bulunamayan aday kelime: 304 (listeye alınmadı; ilk 40: hello, wildflowers, forest, tower, telescope, lantern, star lamp, night window, storybooks, soft rug, cream curtain, sleepy moon, firefly, sleepy trees, cloud pillow, night flowers, goodnight light, teddy, tshirt, num, skates, soccer, hare, respect, responsibility, fairness, saving, patience, privacy, modesty, healthy living, hard work, love, friendship, freedom, honesty, helping, family, cleanliness, caring).
+- Türkçesi bulunamayan aday kelime: 306 (listeye alınmadı; ilk 40: hello, trex, partyhat, wildflowers, forest, tower, telescope, lantern, star lamp, night window, storybooks, soft rug, cream curtain, sleepy moon, firefly, sleepy trees, cloud pillow, night flowers, goodnight light, teddy, tshirt, num, skates, soccer, hare, respect, responsibility, fairness, saving, patience, privacy, modesty, healthy living, hard work, love, friendship, freedom, honesty, helping, family).
 
 ## Onayınızı bekleyen kararlar
 

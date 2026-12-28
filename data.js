@@ -392,11 +392,11 @@ const TALES=[
   {p:'bread',side:['keloglan'],n:'Keloğlan testiyi taşımış. Nine yorulunca da çantasındaki ekmeği onunla paylaşmış.',en:'Here you are!',w:'bread'},
   {p:'tea',side:['house'],n:'Nine çok sevinmiş: "Sağ ol evladım!" demiş ve ona sıcak bir çay ikram etmiş.',en:'Thank you!',w:'tea'}],
   moral:'Büyüklerimize yardım eder, onlara saygı gösteririz.'},
- {id:'bobo',title:'Paylaşan Ayıcık Umi',en:'Umi Shares',src:'Bu uygulama için yazıldı',lesson:'Paylaşmak ve sevgi',cover:'bear',age:3,scenes:[
-  {p:'bear',n:'Ormanda Umi adında tatlı bir ayıcık yaşarmış.',en:'This is Umi the bear.',w:'bear'},
+ {id:'bobo',title:'Paylaşan Umi',en:'Umi Shares',src:'Bu uygulama için yazıldı',lesson:'Paylaşmak ve sevgi',cover:'apple',age:3,scenes:[
+  {p:'tree',n:'Ormanda Umi adında neşeli bir kanguru yaşarmış. Bugün kardeşi Babi ile piknik günüymüş!',en:'Umi is in the forest.',w:'tree'},
   {p:'apple',n:'Umi\'nin sepetinde üç tane kocaman kırmızı elma varmış.',en:'I have three apples.',w:'apple'},
   {p:'hare',side:['bird'],n:'Arkadaşları tavşan ve kuş gelmiş. İkisi de çok acıkmış.',en:'We are hungry.',w:'rabbit',q:{t:'Umi ne yapmalı?',a:['Elmalarını arkadaşlarıyla paylaşır','Hepsini kendisi yer'],ok:0,y:'Ne güzel! Paylaşınca hepimiz mutlu oluruz.',n:'Arkadaşlarımız acıkınca paylaşırız. Umi paylaşmayı seçti.'}},
-  {p:'heart',side:['bear'],n:'Umi elmaları dağıtmış: "Bu senin, bu senin, bu da benim!" Üç arkadaş birlikte çok eğlenmiş.',en:'Sharing is caring!',w:'heart'}],
+  {p:'heart',side:['bird'],n:'Umi elmaları dağıtmış: "Bu senin, bu senin, bu da benim!" Üç arkadaş birlikte çok eğlenmiş.',en:'Sharing is caring!',w:'heart'}],
   moral:'Paylaştıkça mutluluk çoğalır.'}
 ];
 

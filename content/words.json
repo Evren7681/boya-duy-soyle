@@ -21,7 +21,7 @@
    "en": "heart",
    "tr": "kalp",
    "band": "3-4",
-   "freq": 23,
+   "freq": 24,
    "activities": [
     "pic_heart",
     "step_heart",
@@ -35,7 +35,7 @@
    "en": "sun",
    "tr": "güneş",
    "band": "3-4",
-   "freq": 20,
+   "freq": 21,
    "activities": [
     "pic_sun",
     "spic_st2_nature_sun_easy",
@@ -172,6 +172,20 @@
    ]
   },
   {
+   "en": "cake",
+   "tr": "pasta",
+   "band": "3-4",
+   "freq": 11,
+   "activities": [
+    "pic_cake",
+    "spic_st2_food_cake_easy",
+    "spic_st2_food_cake_medium",
+    "spic_st2_food_cake_hard",
+    "tale_redhood",
+    "tale_pip_dogum"
+   ]
+  },
+  {
    "en": "banana",
    "tr": "muz",
    "band": "3-4",
@@ -225,20 +239,6 @@
     "game_balloons",
     "game_gate",
     "game_weather"
-   ]
-  },
-  {
-   "en": "cake",
-   "tr": "pasta",
-   "band": "3-4",
-   "freq": 10,
-   "activities": [
-    "pic_cake",
-    "spic_st2_food_cake_easy",
-    "spic_st2_food_cake_medium",
-    "spic_st2_food_cake_hard",
-    "tale_redhood",
-    "story_picnic"
    ]
   },
   {
@@ -337,6 +337,20 @@
     "spic_st2_animals_cow_hard",
     "story_farm",
     "unit_p3"
+   ]
+  },
+  {
+   "en": "mom",
+   "tr": "anne",
+   "band": "3-4",
+   "freq": 8,
+   "activities": [
+    "pic_mom",
+    "step_mom",
+    "tale_sibling",
+    "tale_dino_vadi",
+    "story_bayram",
+    "song_family"
    ]
   },
   {
@@ -480,20 +494,6 @@
    ]
   },
   {
-   "en": "mom",
-   "tr": "anne",
-   "band": "3-4",
-   "freq": 7,
-   "activities": [
-    "pic_mom",
-    "step_mom",
-    "tale_sibling",
-    "story_bayram",
-    "song_family",
-    "unit_p2"
-   ]
-  },
-  {
    "en": "triangle",
    "tr": "üçgen",
    "band": "3-4",
@@ -601,6 +601,19 @@
     "unit_p6",
     "unit_u7",
     "game_speak"
+   ]
+  },
+  {
+   "en": "egg",
+   "tr": "yumurta",
+   "band": "3-4",
+   "freq": 5,
+   "activities": [
+    "pic_egg",
+    "tale_dino_vadi",
+    "story_breakfast",
+    "unit_p5",
+    "game_dino"
    ]
   },
   {
@@ -718,18 +731,6 @@
     "spic_st9_polar_snowman_medium",
     "act_a_snow",
     "unit_p7"
-   ]
-  },
-  {
-   "en": "egg",
-   "tr": "yumurta",
-   "band": "3-4",
-   "freq": 4,
-   "activities": [
-    "pic_egg",
-    "story_breakfast",
-    "unit_p5",
-    "game_dino"
    ]
   },
   {
@@ -969,17 +970,31 @@
    ]
   },
   {
+   "en": "tree",
+   "tr": "ağaç",
+   "band": "3-4",
+   "freq": 18,
+   "activities": [
+    "pic_tree",
+    "spic_st2_nature_tree_easy",
+    "spic_st2_nature_tree_medium",
+    "spic_st2_nature_tree_hard",
+    "step_tree",
+    "tale_race"
+   ]
+  },
+  {
    "en": "bear",
    "tr": "ayı",
    "band": "3-4",
-   "freq": 18,
+   "freq": 17,
    "activities": [
     "pic_bear",
     "spic_st2_animals_bear_easy",
     "spic_st2_animals_bear_medium",
     "spic_st2_animals_bear_hard",
     "tpic_bear",
-    "tale_bobo"
+    "tale_sorry"
    ]
   },
   {
@@ -994,20 +1009,6 @@
     "spic_st1_animals_bird_medium",
     "step_bird",
     "tale_kusun"
-   ]
-  },
-  {
-   "en": "tree",
-   "tr": "ağaç",
-   "band": "3-4",
-   "freq": 17,
-   "activities": [
-    "pic_tree",
-    "spic_st2_nature_tree_easy",
-    "spic_st2_nature_tree_medium",
-    "spic_st2_nature_tree_hard",
-    "step_tree",
-    "tale_race"
    ]
   },
   {
@@ -1645,6 +1646,20 @@
    ]
   },
   {
+   "en": "balloon",
+   "tr": "balon",
+   "band": "5",
+   "freq": 8,
+   "activities": [
+    "pic_balloon",
+    "tale_calm",
+    "tale_pip_dogum",
+    "song_count",
+    "act_a_calm",
+    "game_bpop"
+   ]
+  },
+  {
    "en": "sailboat",
    "tr": "yelkenli",
    "band": "5",
@@ -1726,20 +1741,6 @@
     "game_ocean",
     "room_77",
     "room_91"
-   ]
-  },
-  {
-   "en": "balloon",
-   "tr": "balon",
-   "band": "5",
-   "freq": 7,
-   "activities": [
-    "pic_balloon",
-    "tale_calm",
-    "song_count",
-    "act_a_calm",
-    "game_bpop",
-    "game_train"
    ]
   },
   {
@@ -1993,6 +1994,18 @@
    ]
   },
   {
+   "en": "dino egg",
+   "tr": "dinozor yumurtası",
+   "band": "5",
+   "freq": 4,
+   "activities": [
+    "pic_dinoegg",
+    "spic_st7_dinosaurs_dino_egg_easy",
+    "spic_st7_dinosaurs_dino_egg_medium",
+    "tale_dino_vadi"
+   ]
+  },
+  {
    "en": "seashell",
    "tr": "deniz kabuğu",
    "band": "5",
@@ -2211,17 +2224,6 @@
    ]
   },
   {
-   "en": "dino egg",
-   "tr": "dinozor yumurtası",
-   "band": "5",
-   "freq": 3,
-   "activities": [
-    "pic_dinoegg",
-    "spic_st7_dinosaurs_dino_egg_easy",
-    "spic_st7_dinosaurs_dino_egg_medium"
-   ]
-  },
-  {
    "en": "mountain",
    "tr": "dağ",
    "band": "5",
@@ -2435,6 +2437,16 @@
    ]
   },
   {
+   "en": "dinosaur",
+   "tr": "dinozor",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "pic_trex",
+    "tale_dino_vadi"
+   ]
+  },
+  {
    "en": "keloglan",
    "tr": "Keloğlan",
    "band": "6-7",
@@ -2462,6 +2474,16 @@
    "activities": [
     "spic_st12_orchestra_music_box_easy",
     "spic_st12_orchestra_music_box_medium"
+   ]
+  },
+  {
+   "en": "party hat",
+   "tr": "parti şapkası",
+   "band": "6-7",
+   "freq": 2,
+   "activities": [
+    "pic_partyhat",
+    "tale_pip_dogum"
    ]
   },
   {
@@ -3262,26 +3284,6 @@
    "activities": [
     "spic_st27_smiling_cupcake_easy",
     "spic_st27_smiling_cupcake_medium"
-   ]
-  },
-  {
-   "en": "smiling octopus",
-   "tr": "gülümseyen ahtapot",
-   "band": "6-7",
-   "freq": 2,
-   "activities": [
-    "spic_st28_mini_aquarium_smiling_octopus_easy",
-    "spic_st28_mini_aquarium_smiling_octopus_medium"
-   ]
-  },
-  {
-   "en": "sunny treehouse",
-   "tr": "güneşli ağaç evi",
-   "band": "6-7",
-   "freq": 2,
-   "activities": [
-    "spic_st30_treehouse_workshop_cozy_treehouse_easy",
-    "spic_st30_treehouse_workshop_cozy_treehouse_medium"
    ]
   }
  ],

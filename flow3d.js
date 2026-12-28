@@ -33,7 +33,7 @@
     const bit=()=>{if(calan===me)dur()};v.onended=bit;v.onerror=bit;
     fetch(KOK+a.video).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{if(calan!==me)return;me.url=URL.createObjectURL(b);v.src=me.url;const p=v.play();if(p&&p.catch)p.catch(bit)}).catch(bit)}
   document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-c3d]');if(!el)return;try{SFX.tap()}catch(q){}
-    oynat(el,'merhaba');const c=kar(el.dataset.c3d);if(c)try{guide(`Hello! I am ${c.en}.`,`Merhaba! Ben ${c.tr}.`)}catch(q){}});
+    oynat(el,'merhaba');const c=kar(el.dataset.c3d);/* Sprint 40: karakter kelime öğretir (atolye40.js) */if(c&&typeof window.BDS_3D_KELIME==='function'&&window.BDS_3D_KELIME(c.id))return;if(c)try{guide(`Hello! I am ${c.en}.`,`Merhaba! Ben ${c.tr}.`)}catch(q){}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)dur()});
   // ---------- olaylar (köşe kartı) ----------
   const OLAY={dogru:'aferin',yanlis:'tekrar-dene',dinle:'dinle',uyku:'uyku',cikis:'gule-gule'};let kT=0,sonO=0;
@@ -86,7 +86,7 @@
   {const h=$a('a7H');if(h)new MutationObserver(()=>{if(/Kasaba Atölyeleri/.test(h.textContent)){a7k=null;at7Bant()}else yukle().then(at7Bant,()=>{})}).observe(h,{childList:true,characterData:true,subtree:true})}
   // ---------- masallar, Keşif odaları, uyku ----------
   /* konusu uyan yerler (yalnız bunlar; uymayan masala sahne konmadı) */
-  const MASAL={/* bobo (Paylaşan Ayıcık Umi) bilerek yok: metin Umi'yi ayıcık anlatıyor, 3D sahnede kanguru Umi var; Bobo kararı bekleniyor */duvar:'gokkusagi-koprusu',b3:'oyuncak-tren',b7:'yagmurlu-gun',b11:'ciftlik',b12:'yildiz-tepesi',b15:'kar-koyu',b21:'senlik',turn:'oyun-parki'};
+  const MASAL={/* Sprint 40: "Paylaşan Umi" metni kanguru Umi'ye uyarlandı */bobo:'orman-piknigi',duvar:'gokkusagi-koprusu',b3:'oyuncak-tren',b7:'yagmurlu-gun',b11:'ciftlik',b12:'yildiz-tepesi',b15:'kar-koyu',b21:'senlik',turn:'oyun-parki'};
   const ODA={agacev:'agac-ev',denizalti:'okyanus',uzay:'uzay',senlik:'senlik',orkestra:'muzik-odasi',meslek:'mutfak',ekspres:'oyuncak-tren',gozlem:'orman-kampi',doga:'cicek-bahcesi',esnaf:'pazar',liman:'plaj',balon:'sicak-balon'};
   const UYKU='uyku-bahcesi';
   function masalBg(){try{if(!tl||!tl.t)return;const k=MASAL[tl.t.id];const s=k&&sahne(k),st=$a('tlStage');if(!s||!st)return;

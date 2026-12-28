@@ -18,7 +18,7 @@
  "counts": {
   "coloring": 1188,
   "step_drawing": 15,
-  "tale": 47,
+  "tale": 49,
   "picture_book": 10,
   "song": 21,
   "word_unit": 20,
@@ -29,7 +29,7 @@
   "discovery_room": 39,
   "mini_game": 22
  },
- "total": 1458,
+ "total": 1460,
  "activities": [
   {
    "id": "pic_cat",
@@ -23861,7 +23861,7 @@
   {
    "id": "tale_bobo",
    "type": "tale",
-   "title_tr": "Paylaşan Ayıcık Umi",
+   "title_tr": "Paylaşan Umi",
    "title_en": "Umi Shares",
    "source": "data.js TALES",
    "lesson_tr": "Paylaşmak ve sevgi",
@@ -23875,7 +23875,7 @@
     "6-7"
    ],
    "words_en": [
-    "bear",
+    "tree",
     "apple",
     "rabbit",
     "heart"
@@ -24306,6 +24306,55 @@
     "duck",
     "butterfly",
     "star"
+   ]
+  },
+  {
+   "id": "tale_dino_vadi",
+   "type": "tale",
+   "title_tr": "Dinozor Vadisi",
+   "title_en": "Dinosaur Valley",
+   "source": "data.js TALES",
+   "lesson_tr": "Yardım etmek: kaybolana yolunu bulmakta el uzatmak",
+   "meb_skill": [
+    "türkçe",
+    "sosyal"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "trex",
+    "egg",
+    "sun",
+    "mom",
+    "dinosaur",
+    "dino egg"
+   ]
+  },
+  {
+   "id": "tale_pip_dogum",
+   "type": "tale",
+   "title_tr": "Pip'in Doğum Günü",
+   "title_en": "Pip's Birthday",
+   "source": "data.js TALES",
+   "lesson_tr": "Sevgiyi göstermek: arkadaşa sürpriz hazırlamak",
+   "meb_skill": [
+    "türkçe",
+    "sosyal"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "cake",
+    "balloon",
+    "partyhat",
+    "heart",
+    "party hat"
    ]
   },
   {

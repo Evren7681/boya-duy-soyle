@@ -46,7 +46,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
       // masal + uyku sahnesi
       await E(p,()=>{BDS_3D.dur();__t.show('tales')});await W(p,300);await E(p,()=>openTale('b3','read'));await p.waitForSelector('#tlStage img.t3d',{timeout:8000}).catch(()=>fail('Neşeli Tren masalında oyuncak tren sahnesi yok'));await E(p,()=>stopSpeech());
       await E(p,()=>openTale('redhood','read'));await W(p,800);if(await p.$('#tlStage img.t3d'))fail('konusu uymayan masala 3D sahne kondu');await E(p,()=>stopSpeech());
-      if(await E(p,()=>Object.keys(BDS_3D.MASAL).includes('bobo')))fail('Bobo kararı beklenirken ayıcık masalına kanguru sahnesi kondu');
+      /* Sprint 40 (kullanıcı kararı: 3D Umi): masal metni kanguru Umi'ye uyarlandı, orman pikniği sahnesi bağlı; metinde ayıcık kalmadı */
+      {const t=await E(p,()=>{const t=TALES.find(x=>x.id==='bobo');return {s:BDS_3D.MASAL.bobo,a:JSON.stringify(t).match(/ayıcık|the bear/gi)}});if(t.s!=='orman-piknigi')fail('Paylaşan Umi masalına orman pikniği sahnesi bağlı değil');if(t.a)fail('masalda hâlâ ayıcık geçiyor: '+t.a.join())}
       // boyama sayfaları aynı
       if(await E(p,()=>CPICS().some(x=>/flow-3d|webp/.test(JSON.stringify(x)))))fail('3D resim boyama sayfası yapılmış')}
     await p.close()}

@@ -23,6 +23,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const SH
   if(await p.isVisible('#boboNew.on'))fail('aynı gün ikinci bölüm açıldı');
   await p.$eval('#boboNew',e=>e.scrollIntoView());await snap('b3-yarin');
   await edit("P.bobo.last-=1");await p.evaluate(()=>history.replaceState(null,'','#home'));await p.reload();await p.waitForTimeout(400);
+  /* Sprint 40: yükte açılış 400 ms'yi geçebiliyor; aynı denetim, görünene kadar en çok 5 sn beklenir */await p.waitForSelector('#boboNew.on',{state:'visible',timeout:5000}).catch(()=>{});
   if(!await p.isVisible('#boboNew.on'))fail('ertesi gün yeni bölüm açılmadı');
   if(!/tahminin/.test(await p.textContent('#boboNew')))fail('dünkü tahmin gösterilmedi');
   await p.evaluate(()=>document.dispatchEvent(new CustomEvent('bds-go',{detail:'tales'})));await p.waitForTimeout(300);

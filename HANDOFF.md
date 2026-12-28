@@ -7,12 +7,19 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-28.130` (3D Umi/Babi + iPhone video düzeltmesi); 2026-12-28'de yayınlandı, 195 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.130` (165 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-28.131` (Sprint 40) |
+| **`main` üzerinde** | `.131` (166 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.131` Sprint 40 (kullanıcı: "Başla", masal adı M1)**
+   - **1 "Paylaşan Umi":** `data.js` `bobo` masalı kanguru Umi'ye uyarlandı (ad, ilk sahne `tree`, kapak `apple`, ayıcık yok); `flow3d.js` `MASAL.bobo='orman-piknigi'`.
+   - **2 İki yeni masal** (`atolye40.js` `MASALLAR`, TALES'e çalışma anında): `dino_vadi` Dinozor Vadisi (trex, dinoegg, sun, mom; 3D dinozor-vadisi), `pip_dogum` Pip'in Doğum Günü (cake, balloon, partyhat, heart; 3D dogum-gunu). Resim kimlikleri PICS'te olmalı (dino/family/party yok).
+   - **3 Karakter kelimeleri:** `KELIME` (9 karakter × 3); dokunuşta sıradaki kelime `guide` + `heard(…,'3d')`; `flow3d.js` dokunuşta `window.BDS_3D_KELIME`'yi çağırır.
+   - **A Kasaba Turu** `#k3dTur` (≥ 96 px): fırın → kütüphane → garaj, her durakta `.tur-on` + bina adı + karakterin ilk kelimesi; sonunda hepsi parlar. Binaya dokununca durur.
+   - **B Kasaba Dostlarım** Hazinem `#hzDost`: 3 kelimesi dinlenen karakterin kartı açılır (`P.at40.dost`), 9 kart, soluk kapak.
+   - **4 Kararlılık:** `bobo` testi yükte açılışı 400 ms içinde bitiremiyordu (veri yarışı yok; 5/5 izlemede geç kayıt yok) → aynı denetim, görünene kadar en çok 5 sn bekler. `gezinti`/`gezinti-2` ekran süresi ölçtüğü için `test-paralel.mjs` `HIZ` listesine (yükte düşerse aynı sınırla tek başına bir kez).
 1. **`.130` (kullanıcı: "3D Umi eski Umi'nin yerini alsın")**
    - `app.js` `umi3dOk(pose)` / `umi3dHtml(g,pose)`: `boboHtml`, `guideBtn` (ikiz kartları, karşılama, sihirbaz), `guideSvg300` (profil rozeti) ve kasaba haritası `townPose` 3D resmi (`<svg class="bobo3d"><image …umi.webp|babi.webp>`, `data-bobo-pose` korunur) verir. Babi de değişti (ikizler hep birlikte sunulur).
    - Çizim kalan yerler (gerekçe): uyku ve özel hareket pozları (nefes, alkış, yardım… 3D'de yok; `UMI3D_POZ` yalnız selam/sevinç), aksesuar ya da kıyafet takılı Umi (`P.bobo01`, `P.wear.on`; aksesuar çizime oturur), meslek kostümlü Umi, terzi/kuaförde giydirilen Umi. `html.no3d` ile topluca kapanır.
