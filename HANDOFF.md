@@ -7,12 +7,19 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-27.123` (Sprint 34); 2026-12-28'de yayınlandı, 107 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.123` (158 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-27.124` (Sprint 35) |
+| **`main` üzerinde** | `.124` (161 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.124` Sprint 35 (kullanıcı: "önerilerinden devam et" → O1 · 2 · 3 · A · B)**
+   - **O1 (`atolye34.js` `OLAY`):** aile masalına dört olay örgüsü: dost, piknik, kayıp top, yağmurlu gün. Her hafta sırayla biri gelir (`haftaNo() % 4`), kardeşler o hafta aynı masalı paylaşır. Masal kimliği `aile_<olay>_<ben>_<kardeş>`. Hepsi ben → kardeş → ben → kardeş sırasıyla ilerler; adlara Türkçe ek gelmez. Testte belli bir olay `BDS_AT34.zorla(k)` ile seçilir.
+   - **2 Test hızı:** `erisim` ve `gezinti` iki parçaya bölündü (`TEST_PARCA`; `-2.cjs` eşleri). Tarama sayıları bölmeden öncekiyle aynı: 156+156=312, 240+240=480. Tek başına bütün tarama: `TEST_PARCA=hepsi`. **Ölçüm: tam takım yine 18:20 dk** (kaynak ve paket): dört kanal baştan sona dolu, darboğaz sondaki uzun test değil toplam iş. Hızlanma için testlerin kendisini kısaltmak gerekir (ör. aynı tarayıcıyı paylaşmak).
+   - **3 (`atolye35.js`):** masal sonunda `#alSoru` "Where is the umbrella?" (3 resim, yanlış yok: yanlışta Umi doğrusunu gösterir). Aile masalında atolye27'nin "Kimi sevdin?" sorusu çıkmaz. Masalın kelimeleri iki çocuğun Kelime Rafım'ına "masalda" olarak işlenir; kardeşinkiler `localStorage bds_ailekel`'de bekler, kardeşin profili açılınca işlenir.
+   - **A:** mikrofon açıksa (`micOn`) masal sonunda `#alKayit` 3 saniyelik selam kaydeder. Ses yalnız cihazda kalır (IndexedDB `alsel|<kardeş>`, bilgi `bds_alselam`) ve 3 günde silinir. Kardeşin ana ekranında `#hubSelam` çıkar; dinlenmemiş selam varken aile masalı kartı bekler (en çok 2 kahraman kartı kuralı).
+   - **B:** ebeveyn "Bu hafta" kutusunda `.pbh-ail35`: haftanın aile masalı ve akşam sorusu.
+   - Testler: yeni `tests/atolye35.cjs`, `erisim-2`, `gezinti-2`.
 1. **`.123` Sprint 34 (kullanıcı: "önerilerinden devam et" → M1 · 2 · 3 · A · B)**
    - **Ölçüm:** Sihirli Garaj köprüsü (34 KB) ve okul yolu (23 KB) app.js'e sıkı bağlı; her birinden yalnız ~8 KB taşınabiliyor, bu yüzden ayrılmadı.
    - **2 Kod düzeni:** **`kahraman-ortak.js`** (`window.BDS_KH`: tcap, boya, hafta, sev, HEDIYE, hed(tuz), svgRenkli, tuvaleKoy, kapali); gec.js'te atolye27'den önce. atolye27/29/31/32/33'teki kopyalar kaldırıldı (davranış aynı; 29 ile 33'ün farklı hediye tohumu korundu). atolye34 testi kopyaların geri gelmesini denetler.
@@ -359,7 +366,8 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
-- **Yeni (.123 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) aile masalına üç farklı olay örgüsü (piknik, kayıp oyuncak, yağmur) ve haftaya göre dönüşüm; (3) test takımını hızlandırma (şu an ~18 dk, en yavaş 10 testi bölmek).
+- **Yeni (.124 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) kardeş selamına cevap verme (iki yönlü kısa sesli mektup) ve ebeveyne selamları dinleme/silme yeri; (3) test takımını gerçekten kısaltmak: en yavaş 15 testte tarayıcıyı ve sayfayı paylaşmak (bölme işe yaramadı, ölçüldü).
+- **Önceki (.123 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) aile masalına üç farklı olay örgüsü (piknik, kayıp oyuncak, yağmur) ve haftaya göre dönüşüm; (3) test takımını hızlandırma (şu an ~18 dk, en yavaş 10 testi bölmek).
 - **Yeni (.122 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) app.js'te kalan büyük bölümlerden (Sihirli Garaj köprüsü 34 KB, okul yolu 23 KB) birini aynı yöntemle ayırmak; (3) kardeşler için ortak "aile masalı": iki çocuğun kahramanı aynı masalda.
 - **Yeni (.121 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) oyun motorunun çekirdeğini (GAMES + nextRound + eski oyunlar) ayırmak için önce açılışta okunan sayım/ana ekran kullanımlarını SAYAC'a çekmek; (3) Kahraman defterinde kardeşin kahramanları ("Ablanın kahramanı: aslan").
 - **Yeni (.120 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) app.js'ten oyun turu / sürpriz oyunlar bölümünü (~30 KB) aynı yöntemle ayırmak; (3) Hazinem'de "kahraman defteri": her kahramanın masal, boyama, hediye anıları tek sayfada.
