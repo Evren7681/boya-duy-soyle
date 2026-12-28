@@ -19,6 +19,7 @@
    - **3 Karakter kelimeleri:** `KELIME` (9 karakter × 3); dokunuşta sıradaki kelime `guide` + `heard(…,'3d')`; `flow3d.js` dokunuşta `window.BDS_3D_KELIME`'yi çağırır.
    - **A Kasaba Turu** `#k3dTur` (≥ 96 px): fırın → kütüphane → garaj, her durakta `.tur-on` + bina adı + karakterin ilk kelimesi; sonunda hepsi parlar. Binaya dokununca durur.
    - **B Kasaba Dostlarım** Hazinem `#hzDost`: 3 kelimesi dinlenen karakterin kartı açılır (`P.at40.dost`), 9 kart, soluk kapak.
+   - **Test:** kaynak ve yayın paketi 166/166, hiçbiri tek başına yeniden denenmedi.
    - **4 Kararlılık:** `bobo` testi yükte açılışı 400 ms içinde bitiremiyordu (veri yarışı yok; 5/5 izlemede geç kayıt yok) → aynı denetim, görünene kadar en çok 5 sn bekler. `gezinti`/`gezinti-2` ekran süresi ölçtüğü için `test-paralel.mjs` `HIZ` listesine (yükte düşerse aynı sınırla tek başına bir kez).
 1. **`.130` (kullanıcı: "3D Umi eski Umi'nin yerini alsın")**
    - `app.js` `umi3dOk(pose)` / `umi3dHtml(g,pose)`: `boboHtml`, `guideBtn` (ikiz kartları, karşılama, sihirbaz), `guideSvg300` (profil rozeti) ve kasaba haritası `townPose` 3D resmi (`<svg class="bobo3d"><image …umi.webp|babi.webp>`, `data-bobo-pose` korunur) verir. Babi de değişti (ikizler hep birlikte sunulur).
@@ -432,7 +433,8 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
-- **Yeni (.130 sonrası):** (1) Flow'dan Umi'nin 5, Babi'nin 1 hareket videosu gelince `manifest.json` `animasyonlar`'a ekle (aferin, tekrar-dene, dinle, uyku, güle güle); uyku videosu gelince uyku pozlarını da 3D'ye geçir; (2) "Paylaşan Ayıcık Umi" masal metnini kanguru Umi'ye uyarla (kullanıcı kararı) ve orman-pikniği sahnesini bağla; (3) Studio'ya şartnameyi iletmek.
+- **Yeni (.131 sonrası):** (1) Flow'dan gelecek hareket videolarını bağlamak (aferin, tekrar-dene, dinle, uyku, güle güle); (2) 3D karakterlerin kelimelerini Kelime Rafım ve haftalık rapora "Kasabada öğrendiği" başlığıyla taşımak; (3) Studio'ya şartnameyi iletmek.
+- **Önceki (.130 sonrası):** (1) Flow'dan Umi'nin 5, Babi'nin 1 hareket videosu gelince `manifest.json` `animasyonlar`'a ekle (aferin, tekrar-dene, dinle, uyku, güle güle); uyku videosu gelince uyku pozlarını da 3D'ye geçir; (2) "Paylaşan Ayıcık Umi" masal metnini kanguru Umi'ye uyarla (kullanıcı kararı) ve orman-pikniği sahnesini bağla; (3) Studio'ya şartnameyi iletmek.
 - **Önceki (.128 sonrası):** (1) Studio'ya `docs/STUDIO-SARTNAME.md`'yi iletmek (her pakette hâlâ 33–35 aykırı dosya); (2) Keşif odaları için ikinci masal ya da "Umi soruyor"un sesli sürümü (5–7: kelimeyi söyle, Umi bulsun); (3) Keşif'in 30 odası büyüdükçe ebeveyn panelinde oda/hafta özeti sadeleştirmesi.
 - **Önceki (.127 sonrası):** (1) test süresi: testleri "azaltılmış hareket" ile çalıştırmak (geçişler kısalır; hareketi sınayan birkaç test eski hâliyle kalır) — karar gerekli; (2) Studio'ya şartnameyi iletmek, sonraki paketi raporla denetlemek; (3) yeni dünyalarda kısa masal ya da oda oyunu (S24–S33 sahneleri hazır).
 - **Önceki (.126 sonrası):** (1) test hızı: en yavaş 15 testteki sabit beklemeleri koşula çevirmek (ölçüldü: sürenin yarısı bekleme); (2) Studio'ya geri bildirim: rozet/kilometre taşı çıkartmaları ve adlardaki zorluk etiketleri pakete hiç girmesin (şartnameye satır); (3) yeni dünyalarda kısa bir masal ya da oda oyunu (S24–S33 sahneleri hazır).
