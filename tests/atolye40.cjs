@@ -12,7 +12,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
     if(!t.bobo||t.bobo.title!=='Paylaşan Umi'||t.bobo.ayi||t.bobo.bg!=='orman-piknigi')fail('Paylaşan Umi: '+JSON.stringify(t.bobo));
     for(const [id,bg] of [['dino_vadi','dinozor-vadisi'],['pip_dogum','dogum-gunu']]){const x=t[id];if(!x){fail('masal yok: '+id);continue}if(x.n!==4||!x.ok||x.q<1)fail(id+': sahne/soru '+JSON.stringify(x));if(x.bg!==bg)fail(id+': 3D sahne bağlı değil');if(!x.tier)fail(id+': tier etiketi yok')}
     await E(p,()=>__t.show('tales'));await W(p,400);await E(p,()=>openTale('dino_vadi','read'));await p.waitForSelector('#tlStage img.t3d',{timeout:8000}).catch(()=>fail('Dinozor Vadisi masalında 3D sahne yok'));
-    if(!(await E(p,()=>/dinozor-vadisi/.test((document.querySelector('#tlStage img.t3d')||{}).src||''))))fail('Dinozor Vadisi yanlış sahne');await E(p,()=>stopSpeech())}
+    if(!(await E(p,()=>/zeminler\/yesil-vadi/.test((document.querySelector('#tlStage img.t3d')||{}).src||''))))fail('Dinozor Vadisi yanlış sahne');await E(p,()=>stopSpeech())}
   // karakter kelimeleri + dost kartı
   await E(p,()=>__t.show('journey'));await p.waitForSelector('#k3d [data-c3d="firinci-ayi"]',{timeout:10000});
   const kel=[];for(let i=0;i<3;i++){await open.clr(p);await p.click('#k3d [data-c3d="firinci-ayi"]',{force:true});await W(p,250);kel.push(await open.said(p))}

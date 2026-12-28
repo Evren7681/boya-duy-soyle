@@ -6,6 +6,9 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   const K='src/assets-pack/flow-3d-v1/';const M=JSON.parse(fs.readFileSync(path.join(R,K,'manifest.json'),'utf8'));
   {for(const c of M.karakterler)for(const a of Object.values(c.animasyonlar))for(const f of [a.video,a.kapak])if(!fs.existsSync(path.join(R,K,f)))fail('dosya yok: '+f);
     for(const s of M.sahneler)if(!fs.existsSync(path.join(R,K,s.resim)))fail('sahne yok: '+s.resim);
+    for(const z of M.zeminler)if(!fs.existsSync(path.join(R,K,z.resim)))fail('zemin yok: '+z.resim);
+    for(const f of Object.values(M.masalKapaklari))if(!fs.existsSync(path.join(R,K,f)))fail('masal kapağı yok: '+f);
+    for(const [o,s] of Object.entries(M.kesifOdalari))if(!M.sahneler.some(x=>x.id===s))fail('Keşif odasının sahnesi listede yok: '+o+' → '+s);
     if(!/'atolye39\.js','flow3d\.js'/.test(fs.readFileSync(path.join(R,'gec.js'),'utf8')))fail('flow3d.js gec.js listesinde değil');
     for(const f of ['sw.js','tools/build.mjs'])if(!fs.readFileSync(path.join(R,f),'utf8').includes("'flow3d.js'"))fail(f+' flow3d.js\'i içermiyor');
     const js=fs.readFileSync(path.join(R,'flow3d.js'),'utf8');if(/https?:\/\//.test(js.replace(/\/\/[^\n]*/g,'')))fail('flow3d.js dış adres içeriyor');
@@ -45,6 +48,10 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
       if(!g.u||!g.c||g.c.h!=='merhaba')fail('doğru cevapta (aferin dosyası yokken) merhaba oynamadı: '+JSON.stringify(g));
       // masal + uyku sahnesi
       await E(p,()=>{BDS_3D.dur();__t.show('tales')});await W(p,300);await E(p,()=>openTale('b3','read'));await p.waitForSelector('#tlStage img.t3d',{timeout:8000}).catch(()=>fail('Neşeli Tren masalında oyuncak tren sahnesi yok'));await E(p,()=>stopSpeech());
+      if(!(await p.$('#tlStage img.t3d.zemin')))fail('boyama sırasında karaktersiz zemin yok');
+      /* sürüm 8: kapaklar (dokun-oyna masallarının hepsi), masal sonu ödülü */
+      await E(p,()=>__t.show('tales'));await W(p,900);const kp=await E(p,()=>[...document.querySelectorAll('#tales [data-pj],#tales [data-pt-tale]')].filter(e=>!e.querySelector('img.mk3d')).length);if(kp)fail(kp+' masal kartında 3D kapak yok');
+      await E(p,()=>{openTale('redhood','listen');document.getElementById('tlQ').innerHTML='<div class="moral">x</div>'});await W(p,500);if(!(await p.$('#tlQ .mo3d')))fail('masal sonunda ödül resmi yok');await E(p,()=>stopSpeech());
       await E(p,()=>openTale('redhood','read'));await W(p,800);if(await p.$('#tlStage img.t3d'))fail('konusu uymayan masala 3D sahne kondu');await E(p,()=>stopSpeech());
       /* Sprint 40 (kullanıcı kararı: 3D Umi): masal metni kanguru Umi'ye uyarlandı, orman pikniği sahnesi bağlı; metinde ayıcık kalmadı */
       {const t=await E(p,()=>{const t=TALES.find(x=>x.id==='bobo');return {s:BDS_3D.MASAL.bobo,a:JSON.stringify(t).match(/ayıcık|the bear/gi)}});if(t.s!=='orman-piknigi')fail('Paylaşan Umi masalına orman pikniği sahnesi bağlı değil');if(t.a)fail('masalda hâlâ ayıcık geçiyor: '+t.a.join())}

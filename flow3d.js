@@ -89,12 +89,29 @@
   const MASAL={/* Sprint 40: "Paylaşan Umi" metni kanguru Umi'ye uyarlandı */bobo:'orman-piknigi',duvar:'gokkusagi-koprusu',b3:'oyuncak-tren',b7:'yagmurlu-gun',b11:'ciftlik',b12:'yildiz-tepesi',b15:'kar-koyu',b21:'senlik',turn:'oyun-parki'};
   const ODA={agacev:'agac-ev',denizalti:'okyanus',uzay:'uzay',senlik:'senlik',orkestra:'muzik-odasi',meslek:'mutfak',ekspres:'oyuncak-tren',gozlem:'orman-kampi',doga:'cicek-bahcesi',esnaf:'pazar',liman:'plaj',balon:'sicak-balon'};
   const UYKU='uyku-bahcesi';
-  function masalBg(){try{if(!tl||!tl.t)return;const k=MASAL[tl.t.id];const s=k&&sahne(k),st=$a('tlStage');if(!s||!st)return;
-    const eski=st.querySelector(':scope > svg.tbg, :scope > img.tbg');const y=`<img class="tbg t3d" src="${KOK+s.resim}" alt="" decoding="async">`;if(eski)eski.outerHTML=y;else st.insertAdjacentHTML('afterbegin',y)}catch(e){}}
+  /* Flow sürüm 8: boyarken karaktersiz zemin (manifest zeminler[].masallar), çizim 3D karakterlerin üstüne binmesin; karakterli sahne masal bitince ödül */
+  const zemin=id=>M&&(M.zeminler||[]).find(z=>(z.masallar||[]).includes(id));
+  function masalBg(){try{if(!tl||!tl.t||!$a('tlMain'))return;const k=MASAL[tl.t.id],z=zemin(tl.t.id);const s=z||(k&&sahne(k)),st=$a('tlStage');if(!s||!st)return;
+    const eski=st.querySelector(':scope > svg.tbg, :scope > img.tbg');const y=`<img class="tbg t3d${z?' zemin':''}" src="${KOK+s.resim}" alt="" decoding="async">`;if(eski)eski.outerHTML=y;else st.insertAdjacentHTML('afterbegin',y)}catch(e){}}
   if(typeof taleScene==='function'){const o=taleScene;taleScene=function(){const r=o.apply(this,arguments);if(tl&&tl.t&&MASAL[tl.t.id])yukle().then(masalBg,()=>{});return r}}
-  function odaPencere(){const r=$a('ksRoom');if(!r||r.hidden||!M)return;const k=ODA[r.dataset.room],s=k&&sahne(k);const w=r.querySelector('.ks-scene .ks-win');if(!s||!w||w.querySelector('.ks3d'))return;
+  function odaPencere(){const r=$a('ksRoom');if(!r||r.hidden||!M)return;const k=(M.kesifOdalari||ODA)[r.dataset.room]||ODA[r.dataset.room],s=k&&sahne(k);const w=r.querySelector('.ks-scene .ks-win');if(!s||!w||w.querySelector('.ks3d'))return;
     w.innerHTML=`<img class="ks3d" src="${KOK+s.resim}" alt="${esc_(s.tr)}" decoding="async">`}
   {const r=$a('ksRoom'),b=$a('ksBody');if(b)new MutationObserver(()=>{yukle().then(odaPencere,()=>{})}).observe(b,{childList:true})}
+  // ---------- masal kapakları (manifest masalKapaklari; yoksa masalın sahnesi, o da yoksa eski çizim kalır) ----------
+  const kapak=id=>{if(!M||!id)return null;const k=(M.masalKapaklari||{})[id];if(k)return k;const s=MASAL[id]&&sahne(MASAL[id]);return s?s.resim:null};
+  function kapakKoy(el,id,cls){const k=kapak(id);if(!k||!el||el.querySelector(':scope > img.mk3d'))return;el.classList.add('mk3d-v');if(cls)el.classList.add(cls);
+    /* eski çizim silinmez, gizlenir: resim gelmezse (çevrimdışı, görülmemiş) çizim geri döner */
+    const im=document.createElement('img');im.className='mk3d';im.alt='';im.loading='lazy';im.decoding='async';im.onerror=()=>{im.remove();el.classList.remove('mk3d-v')};im.src=KOK+k;el.prepend(im)}
+  function kapaklar(){const r=$a('tales');if(!r||!M)return;
+    r.querySelectorAll('[data-pj] > .pj-cv').forEach(e=>kapakKoy(e,e.parentNode.dataset.pj));
+    r.querySelectorAll('[data-pt-tale] > .pt-ic').forEach(e=>{if(!kapak(e.parentNode.dataset.ptTale))return;e.parentNode.classList.add('mk3d-k');kapakKoy(e,e.parentNode.dataset.ptTale)});
+    r.querySelectorAll('.tp[data-tale] > .tp-c').forEach(e=>kapakKoy(e,e.parentNode.dataset.tale));
+    r.querySelectorAll('.th-c[data-tale]').forEach(e=>kapakKoy(e,e.dataset.tale))}
+  {const r=$a('tales');let t=0;if(r)new MutationObserver(()=>{if(typeof scr!=='undefined'&&scr!=='tales')return;clearTimeout(t);t=setTimeout(()=>yukle().then(kapaklar,()=>{}),30)}).observe(r,{childList:true,subtree:true})}
+  /* masal sonu ödülü: karakterli sahne (ya da kapak) tam açılır */
+  function masalOdul(){try{const q=$a('tlQ');if(!q||!tl||!tl.t||!q.querySelector('.moral')||q.querySelector('.mo3d'))return;const s=MASAL[tl.t.id]&&sahne(MASAL[tl.t.id]),k=s?s.resim:kapak(tl.t.id);if(!k)return;
+    q.insertAdjacentHTML('afterbegin',`<img class="mo3d" src="${KOK+k}" alt="" decoding="async">`);const i=q.querySelector('.mo3d');i.onerror=()=>i.remove()}catch(e){}}
+  {const q=$a('tlQ');if(q)new MutationObserver(()=>{if(q.querySelector('.moral'))yukle().then(masalOdul,()=>{})}).observe(q,{childList:true})}
   function uyku(){const s=sahne(UYKU),r=$a('stop');if(!s||!r)return;r.classList.add('bg3d','uyku3d');r.style.setProperty('--bg3d',`url("${KOK+s.resim}")`)}
   // ---------- karşılama ve ödül: Umi / Babi tam boy (şeffaf) ----------
   function karsila(){const h=document.querySelector('#hubHi .hub-hi');if(!h||h.querySelector('.r3d')||!M)return;const id=(typeof guideId==='function'&&guideId()==='babi')?'babi':'umi',c=kar(id);if(!c||!c.tamBoy)return;
@@ -103,8 +120,8 @@
     let i=w.querySelector('.w3d');if(!i){w.insertAdjacentHTML('afterbegin',`<img class="w3d" src="${KOK+c.tamBoy}" alt="" aria-hidden="true" decoding="async">`);return}if(!i.src.endsWith(c.tamBoy))i.src=KOK+c.tamBoy}
   {const w=$a('win');if(w)new MutationObserver(()=>{if(w.classList.contains('on'))yukle().then(odul,()=>{})}).observe(w,{attributes:true,attributeFilter:['class']})}
   // ---------- ekran kancaları ----------
-  SHOW_HOOKS.push(id=>{const f={journey:kasaba,tailor:()=>bant('tailor','tailor'),garage:()=>bant('garage','garage'),kukla:()=>bant('kukla','kukla'),stop:uyku,hub:()=>setTimeout(karsila,300),kesif:()=>setTimeout(odaPencere,200)}[id];
+  SHOW_HOOKS.push(id=>{const f={journey:kasaba,tailor:()=>bant('tailor','tailor'),garage:()=>bant('garage','garage'),kukla:()=>bant('kukla','kukla'),stop:uyku,tales:kapaklar,hub:()=>setTimeout(karsila,300),kesif:()=>setTimeout(odaPencere,200)}[id];
     if(f)yukle().then(f,()=>{});if(id==='at7')setTimeout(()=>yukle().then(at7Bant,()=>{}),50)});
   if(typeof scr!=='undefined'&&scr==='journey')yukle().then(kasaba,()=>{});if(typeof scr!=='undefined'&&scr==='hub')yukle().then(()=>setTimeout(karsila,300),()=>{});
-  window.BDS_3D={KOK,yukle,olay,oynat,dur,calan:()=>calan&&{id:calan.el.dataset.c3d,h:calan.h},MASAL,ODA,UYKU,HEDEF,MEKAN,kasaba,manifest:()=>M};
+  window.BDS_3D={KOK,yukle,olay,oynat,dur,calan:()=>calan&&{id:calan.el.dataset.c3d,h:calan.h},MASAL,ODA,UYKU,kapak,zemin,HEDEF,MEKAN,kasaba,manifest:()=>M};
 })();

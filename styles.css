@@ -4578,6 +4578,12 @@ html.quiet .ks-oyna small,html.quiet .ks-soru small{display:none}
 .scr.bg3d{background-image:linear-gradient(#fff6e09e,#fff6e0e6 55%),var(--bg3d);background-size:cover;background-position:center top;background-attachment:local}
 #stop.uyku3d{min-height:100vh;min-height:100dvh;background-image:linear-gradient(#1d2a6b66,#1d2a6b99),var(--bg3d);background-size:cover;background-position:center}
 .tstage.scene img.tbg.t3d{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Flow sürüm 8 · masal kapakları, karaktersiz zemin, masal sonu ödülü */
+.mk3d-v>svg,.mk3d-v>*:not(img.mk3d):not(em){display:none}.mk3d-v>img.mk3d{display:block;width:100%;height:100%;object-fit:cover}
+.pt-card .pt-ic.mk3d-v{display:block;width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;font-size:0}.pt-card.mk3d-k{width:176px}
+.tp-c.mk3d-v{padding:0}.tp-c.mk3d-v::before{content:none}.tp-c.mk3d-v>em{z-index:1}.th-c.mk3d-v{overflow:hidden;padding:0}
+.tstage.scene:has(>img.zemin) .main svg,.tstage.scene:has(>img.zemin) .side svg{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 2px #fff)}
+.mo3d{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;margin:0 0 12px}
 #kesif .ks-win img.ks3d{width:100%;height:100%;object-fit:cover;display:block}
 #hubHi .hub-hi{position:relative}#hubHi .r3d{float:left;width:64px;height:64px;object-fit:contain;margin:-4px 8px 0 -4px}
 #win .w3d{display:block;width:96px;height:96px;object-fit:contain;margin:0 auto -6px}
