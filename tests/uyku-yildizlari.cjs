@@ -26,7 +26,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
     if(o.time)await p.clock.setFixedTime(new Date(o.time));
     await p.addInitScript(()=>{window.__said=[];const ss=window.speechSynthesis;if(ss)ss.speak=u=>{window.__said.push(u.text);setTimeout(()=>{try{u.onend&&u.onend()}catch(e){}},20)}});
     await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,';window.__t={show,save,day,openPtale,renderTerrarium,get PT(){return PT},get P(){return P},get scr(){return scr}}}')})});
-    await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${o.age||5}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+    await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${o.age||5}"]`);/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click(`#wzBody [data-age="${o.age||5}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
     await p.evaluate(()=>{document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on'));__t.P.bed=null;__t.P.noCalm=false;__t.save()});return p};
   // a) masal: rafta, stüdyo sahnesi, sayfa bazlı noktalar, seçim, Yıldız Roketi kahraman
   let p=await page();

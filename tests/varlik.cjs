@@ -36,7 +36,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
     if(manifest){await p.route('**/studio-manifest.js',r=>r.fulfill({contentType:'text/javascript',body:`self.BDS_STUDIO=${JSON.stringify({v:1,items:manifest})};`}));
       await p.route('**/studio/**',r=>{const rel=decodeURIComponent(new URL(r.request().url()).pathname).replace(/^\//,'');const f=path.join(DST,rel);
         if(fs.existsSync(f))r.fulfill({body:fs.readFileSync(f),contentType:f.endsWith('.svg')?'image/svg+xml':'image/webp'});else r.fulfill({status:404,body:''})})}
-    await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');await p.evaluate(()=>{if(document.querySelector('#hub.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'journey'}))});await p.waitForTimeout(500);
+    await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');await p.evaluate(()=>{if(document.querySelector('#hub.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'journey'}))});await p.waitForTimeout(500);
     await p.evaluate(()=>document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on')));return p};
   const taleFor=(p,scene)=>p.evaluate(sc=>window.BDS_PLAYABLE_TALES.PLAYABLE_TALES_20.find(t=>t.sceneId===sc).id,scene);
   // a) boş dizin: hiçbir yerde stüdyo sarmalı yok, Umi koddaki çizim

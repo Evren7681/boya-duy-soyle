@@ -20,7 +20,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const U=await srv.start();const b=await chromium.launch();
   const start=async(o={})=>{const p=await b.newPage(Object.assign({viewport:{width:390,height:844}},o));p.on('pageerror',e=>fail('JS: '+e.message));
     await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,get renderParent(){return renderParent},day,save,get P(){return P},get gs(){return gs},get scr(){return scr}}}');r.fulfill({response:res,body:t})});
-    await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');return p};
+    await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');return p};
   const panel=async p=>{await p.evaluate(()=>{__t.show('parent');__t.renderParent()});await p.waitForTimeout(300)};
   // 1) yeni çocuk: sakin hafta, kısayol Çiz Tahmin Et
   {const p=await start();await panel(p);

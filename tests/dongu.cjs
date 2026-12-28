@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const start=async age=>{const cx=await b.newContext({viewport:{width:1024,height:768},serviceWorkers:'block'});const p=await cx.newPage();p.on('pageerror',e=>fail('JS: '+e.message));
     await p.addInitScript(()=>{const ss=window.speechSynthesis;if(ss)ss.speak=u=>setTimeout(()=>{try{u.onend&&u.onend()}catch(e){}},20)});
     await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,';window.__t={show,openTailor,openGarage,mlLoad,gnL,get TK(){return TK},get GA(){return GA},get PT(){return PT},get scr(){return scr}}}')})});
-    await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${age}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+    await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${age}"]`);/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click(`#wzBody [data-age="${age}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
     await p.evaluate(()=>document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on')));return p};
   const card=async(p,what)=>{try{await p.waitForSelector('#jrDlg.on .lv-card',{timeout:9000})}catch(e){fail(what+': canlandı kartı çıkmadı');return []}return p.$$eval('#jrBox [data-lv]',a=>a.map(x=>x.dataset.lv))};
   // 5 yaş · Terzi

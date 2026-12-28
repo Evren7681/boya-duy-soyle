@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
 (async()=>{const errs=[];const fail=m=>errs.push(m);const U=await srv.start();const b=await chromium.launch();
   const p=await (await b.newContext({viewport:{width:1024,height:900},serviceWorkers:'block',acceptDownloads:true})).newPage();p.on('pageerror',e=>fail('JS: '+e.message));
   await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,';window.__t={get renderParent(){return renderParent},wkCardIds,wkCardsOut,mlLoad,save,day,get pid(){return pid},get P(){return P}}}')})});
-  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
   // önce boş hafta: halka özeti ve kart düğmesi yok
   await p.evaluate(()=>{document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on'));const P=__t.P;P.saidT={};P.heardT={};__t.day().words=[];__t.save();
     document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='parent'));__t.renderParent()});

@@ -38,7 +38,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   await p.close();
   // kit dosyası hiç gelmezse ekranlar bugünkü haliyle çalışır
   const cx=await b.newContext({serviceWorkers:'block'});const q=await cx.newPage();q.on('pageerror',e=>errs.push('kitsiz: '+e.message));await q.route('**/studio-paketler-3.js',r=>r.abort());
-  await q.goto(U);await q.click('#wGuest');await q.click('#wzBody [data-age="5"]');await q.click('#wzSkip');await q.click('#wzBody [data-m="umi"]');await q.waitForTimeout(3500);
+  await q.goto(U);await q.click('#wGuest');await q.click('#wzBody [data-age="5"]');/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await q.click('#wzBody [data-age="5"]');await q.click('#wzSkip');await q.click('#wzBody [data-m="umi"]');await q.waitForTimeout(3500);
   for(const s of ['home','listen','calm','atelier','parent','journey','talk','terra','album'])await q.evaluate(s=>window.BDS_APP.show(s),s),await q.waitForTimeout(250);
   if(await q.$('[class*="k3-"]'))fail('kit yokken k3 öğesi çıktı');
   await b.close();srv.stop();

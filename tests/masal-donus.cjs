@@ -6,7 +6,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const p=await (await b.newContext({viewport:{width:1024,height:900},serviceWorkers:'block'})).newPage();p.on('pageerror',e=>fail('JS: '+e.message));
   await p.addInitScript(()=>{window.__said=[];const ss=window.speechSynthesis;if(ss)ss.speak=u=>{window.__said.push(u.text);setTimeout(()=>{try{u.onend&&u.onend()}catch(e){}},20)}});
   await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,';window.__t={openPic,finish,ptFinish,show,mlLoad,get scr(){return scr},get PT(){return PT},get P(){return P}}}')})});
-  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
   await p.evaluate(()=>document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on')));
   // 1) boya → canlandı kartı → Masala götür
   await p.evaluate(()=>__t.openPic('apple'));await p.waitForTimeout(300);await p.evaluate(()=>__t.finish());await p.waitForTimeout(3600);

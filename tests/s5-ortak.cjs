@@ -5,7 +5,7 @@ module.exports=async function(o){const b=o.b,errs=o.errs;const cx=await b.newCon
   await p.clock.install({time:o.time||new Date(2026,11,20,10,15)});
   await p.addInitScript(()=>{window.__said=[];const ss=window.speechSynthesis;if(ss)ss.speak=u=>{window.__said.push(u.text);setTimeout(()=>{try{u.onend&&u.onend()}catch(e){}},20)}});
   await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,';window.__t={show,save,dk,prof,get scr(){return scr},get P(){return P}}}')})});
-  await p.goto(o.U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${o.age||6}"]`);await p.click('#wzSkip');await p.click(`#wzBody [data-m="${o.guide||'umi'}"]`);await p.waitForTimeout(1300);
+  await p.goto(o.U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${o.age||6}"]`);/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click(`#wzBody [data-age="${o.age||6}"]`);await p.click('#wzSkip');await p.click(`#wzBody [data-m="${o.guide||'umi'}"]`);await p.waitForTimeout(1300);
   if(await p.isVisible('#awGo'))await p.click('#awGo');await p.evaluate(()=>document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on')));
   if(o.noHide)await p.evaluate(()=>{__t.P.hideD=__t.dk();__t.save();window.BDS_KABUK.renderHub()});
   await p.waitForTimeout(700);return p};

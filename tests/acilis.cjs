@@ -26,7 +26,7 @@ const BUDGET={first:2500,back:3000,min:1800*1024,gz:560*1024,longTask:1500};
       const buf=fs.existsSync(d)?fs.readFileSync(d):fs.readFileSync(a);min+=buf.length;const g=zlib.gzipSync(buf).length;gz+=g;per.push([f,buf.length])}return {src,min,gz,per:per.sort((x,y)=>y[1]-x[1])}};
   // 1) ilk açılış
   let t=Date.now();await p.goto(U);await p.waitForSelector('#wGuest',{state:'visible'});const first=Date.now()-t;const lt1=await p.evaluate(()=>window.__lt);
-  await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1500);
+  await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1500);
   // 2) geri dönen çocuk: yeniden yükle → bir çocuk ekranı (harita ya da Kim oynuyor) görünür
   // ilk çocuk ekranının göründüğü kare: sayfanın içinde, en baştan izlenir (reload() 'load' olayını bekler; o arada arka plan yüklemeleri de başlamış olur)
   await p.addInitScript(()=>{const t=()=>{const s=document.querySelector('.scr.on');if(s&&s.id&&s.id!=='welcome'&&s.getBoundingClientRect().height>100){if(!window.__vis)window.__vis=[...new Set(performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname).filter(x=>/\.(js|css)$/.test(x)))];return}requestAnimationFrame(t)};requestAnimationFrame(t)});

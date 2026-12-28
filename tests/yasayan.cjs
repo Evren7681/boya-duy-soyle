@@ -20,7 +20,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.addInitScript(()=>{Object.defineProperty(window,'BDS_TOWN_PACK02',{configurable:true,get(){},set(){}})});
     if(h!=null){const t=new Date();t.setHours(h,15,0,0);await p.clock.install({time:t})}
     await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,renderWorld,gnL,get P(){return P},get profiles(){return profiles},get scr(){return scr}}}');r.fulfill({response:res,body:t})});
-    await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');
+    await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');
     if(h!=null)await p.clock.runFor(1500);else await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');await p.evaluate(()=>{if(document.querySelector('#hub.on'))document.dispatchEvent(new CustomEvent('bds-go',{detail:'journey'}))});await p.waitForTimeout(500);return p};
   // 1) eski profildeki kız/erkek alanı açılışta silinir
   {const p=await start({serviceWorkers:'block'});await p.evaluate(()=>{const L=JSON.parse(localStorage.getItem('bds_profiles')||'null');if(L){L[0].g='k';localStorage.setItem('bds_profiles',JSON.stringify(L))}});

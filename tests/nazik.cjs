@@ -15,7 +15,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const U=await srv.start();const b=await chromium.launch();
   const start=async(o={})=>{const p=await b.newPage(Object.assign({viewport:{width:390,height:844}},o));p.on('pageerror',e=>fail('JS: '+e.message));
     await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,startRun,CUSH,get run(){return run},get P(){return P},renderWorld}}');r.fulfill({response:res,body:t})});
-    await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');return p};
+    await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="5"]');/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click('#wzBody [data-age="5"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');return p};
   const ready=p=>p.waitForFunction(()=>!document.getElementById('fun').classList.contains('listen'),null,{timeout:10000}).catch(()=>{});
   const tap=(p,sel)=>p.evaluate(s=>{const e=document.querySelector(s);if(!e)return false;e.dispatchEvent(new MouseEvent('click',{bubbles:true}));return true},sel);
   // 1) Bul bakalım: yumuşak yanlış, 2. yanlışta parlama + Umi, tur sonu ada

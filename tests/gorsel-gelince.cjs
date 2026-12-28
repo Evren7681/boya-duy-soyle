@@ -13,7 +13,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,';window.__t={openPtale,get PT(){return PT},get P(){return P}}}')})});
     if(man){await p.route('**/studio-manifest.js',r=>r.fulfill({contentType:'text/javascript',body:`self.BDS_STUDIO=${JSON.stringify(man)};`}));
       await p.route('**/studio/**',r=>r.fulfill({body:/bobo/.test(r.request().url())?bobo:webp,contentType:'image/webp'}))}
-    await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${ageV}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+    await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${ageV}"]`);/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click(`#wzBody [data-age="${ageV}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
     await p.evaluate(()=>document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on')));
     await p.evaluate(()=>__t.openPtale('bobo_shares_apples'));await p.waitForTimeout(500);
     const hs=await p.$$eval('#ptHs [data-hs]',x=>x.map(e=>({id:e.dataset.hs,l:e.style.left,t:e.style.top})));const st=await p.$eval('#ptStage svg',e=>e.dataset.studio||'');

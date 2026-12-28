@@ -16,7 +16,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,openPic,save,prof,get renderParent(){return renderParent},get P(){return P},get pic(){return pic}}}');r.fulfill({response:res,body:t})});
     await p.goto(U);await p.click('#wGuest');
     if(await p.$('#wzBody [data-g]'))fail(A+': sihirbazda kız/erkek sorusu var');if(!await p.$(`#wzBody [data-age="${A}"]`))fail(A+': sihirbaz yaşla başlamıyor');
-    await p.click(`#wzBody [data-age="${A}"]`);await p.click('#wzSkip');
+    await p.click(`#wzBody [data-age="${A}"]`);/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click(`#wzBody [data-age="${A}"]`);await p.click('#wzSkip');
     // .72: kullanıcı kararıyla arkadaş adımı "Rehberini seç": ikiz rehber Umi + Babi her zaman birlikte (yaş ya da cinsiyete göre süzülmez)
     const gd=await p.$$eval('#wzBody .wz-guides [data-m]',x=>x.map(e=>[e.dataset.m,e.querySelector('[data-guide]')?1:0,e.getAttribute('aria-label')||e.textContent.trim()]));
     if(gd.length){if(gd.map(g=>g[0]).join()!=='umi,babi')fail(A+': rehber adımı Umi + Babi değil: '+gd.map(g=>g[0]));if(gd.some(g=>!g[2]))fail(A+': rehberde erişilebilir ad yok')}

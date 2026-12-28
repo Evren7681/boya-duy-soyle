@@ -8,7 +8,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const page=async()=>{const p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>fail('JS: '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|Failed to load resource/.test(m.text()))fail('konsol: '+m.text())});
     await p.addInitScript(()=>{const ss=window.speechSynthesis;if(ss){ss.speak=u=>{setTimeout(()=>{try{u.onend&&u.onend()}catch(e){}},20)}}});
     await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,`;window.__t={${T}}}`)})});return p};
-  const enter=async(p,age)=>{await p.click(`#wzBody [data-age="${age}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+  const enter=async(p,age)=>{await p.click(`#wzBody [data-age="${age}"]`);/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click(`#wzBody [data-age="${age}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
     await p.evaluate(()=>document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on')))};
   const W=(p,ms)=>p.waitForTimeout(ms);
   // ---- karşılama ----

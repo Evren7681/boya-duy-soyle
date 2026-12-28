@@ -36,7 +36,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
       await p.route('**/studio-manifest.js',r=>r.fulfill({contentType:'text/javascript',body:`self.BDS_STUDIO=${JSON.stringify(Object.assign(base,{items:o.items}))};`}));
       await p.route('**/studio/**',r=>{const rel=decodeURIComponent(new URL(r.request().url()).pathname).replace(/^\//,'');const f=path.join(DST,rel);
         if(fs.existsSync(f))r.fulfill({body:fs.readFileSync(f),contentType:f.endsWith('.svg')?'image/svg+xml':f.endsWith('.webp')?'image/webp':'image/jpeg'});else r.fulfill({status:404,body:''})})}
-    await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${o.age||5}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+    await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${o.age||5}"]`);/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click(`#wzBody [data-age="${o.age||5}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
     await p.evaluate(()=>document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on')));return p};
   // a) görseller yokken (dizin boş öğelerle): masal rafta, 5 sahne, 3. sayfada seçim, sahneye göre dokunma noktaları
   let p=await page({items:{}});

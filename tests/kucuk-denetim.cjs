@@ -8,7 +8,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const cx=await b.newContext({viewport:vp,serviceWorkers:'block'});const p=await cx.newPage();p.on('pageerror',e=>fail('JS: '+e.message));
   await p.addInitScript(()=>{const ss=window.speechSynthesis;if(ss)ss.speak=u=>setTimeout(()=>{try{u.onend&&u.onend()}catch(e){}},20)});
   await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,';window.__t={show,openTailor,openGarage,openPtale,taPick,liveCard,mlLoad,get TK(){return TK}}}')})});
-  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="3"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="3"]');/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click('#wzBody [data-age="3"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
   await p.evaluate(()=>document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on')));
   if(!(await p.evaluate(()=>document.documentElement.classList.contains('quiet'))))fail('3 yaşta sessiz mod açık değil');
   const audit=(sel,big)=>p.evaluate(([sel,big])=>{const R=document.querySelector(sel);if(!R)return ['kök yok: '+sel];const out=[];

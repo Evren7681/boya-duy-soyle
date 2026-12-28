@@ -39,7 +39,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const start=async(age,h,o={})=>{const p=await b.newPage(Object.assign({viewport:{width:390,height:844}},o));p.on('pageerror',e=>fail('JS: '+e.message));
     if(h!=null){const t=new Date();t.setHours(h,15,0,0);await p.clock.install({time:t})}
     await p.route('**/app.js',async r=>{const res=await r.fetch();const t=(await res.text()).replace(/\}\s*$/,';window.__t={show,renderWorld,openPic,openDraw,dkOff,dk,save,get P(){return P},get scr(){return scr},get dw(){return dw},dwFlat}}');r.fulfill({response:res,body:t})});
-    await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${age}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');
+    await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${age}"]`);/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click(`#wzBody [data-age="${age}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');
     if(h!=null)await p.clock.runFor(1500);else await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
     await p.evaluate(()=>document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on')));return p};
   const pageXY=async(p,fx,fy)=>{const r=await p.$eval('#page',e=>{const b=e.getBoundingClientRect();return [b.x,b.y,b.width,b.height]});return [r[0]+r[2]*fx,r[1]+r[3]*fy]};

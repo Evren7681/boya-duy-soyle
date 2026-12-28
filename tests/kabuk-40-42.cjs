@@ -18,7 +18,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   await noBobo(p,'giriş');
   // 2) Sihirbaz: yaş dünya kartları + rehber seçimi
   await p.click('#wGuest');if(await p.locator('#wzBody .aw41').count()!==2)fail('yaş dünya kartları (pack41) yok');
-  await p.click('#wzBody [data-age="6"]');await p.click('#wzSkip');
+  await p.click('#wzBody [data-age="6"]');/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click('#wzBody [data-age="6"]');await p.click('#wzSkip');
   const gs=await P(p,()=>[...document.querySelectorAll('#wzBody [data-m]')].map(e=>e.dataset.m));if(gs.join()!=='umi,babi')fail('rehber adımı: '+gs);
   await p.click('#wzBody [data-m="babi"]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
   await P(p,()=>{document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on'))});
@@ -44,7 +44,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   await p.click('#hubPar');await p.waitForTimeout(250);if(!(await p.isVisible('#gate'))||!(await p.$('#gate .g41 svg')))fail('fener kilitli ebeveyn kapısı yok');
   await noBobo(p,'kapı');await p.close();
   // 5) 3 yaş telefon: büyük hedefler
-  p=await page({tag:'3 yaş',vp:{width:390,height:844}});await p.click('#wGuest');await p.click('#wzBody [data-age="3"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+  p=await page({tag:'3 yaş',vp:{width:390,height:844}});await p.click('#wGuest');await p.click('#wzBody [data-age="3"]');/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click('#wzBody [data-age="3"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
   await P(p,()=>{document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on'))});
   if((await P(p,()=>__t.scr))!=='hub')fail('3 yaş: ana ekran açılmadı');
   const small=await P(p,()=>[...document.querySelectorAll('#hub button,#navBar button')].filter(e=>e.offsetParent&&getComputedStyle(e).visibility!=='hidden').map(e=>{const r=e.getBoundingClientRect();return [e.id||e.dataset.portal||e.dataset.nav||e.dataset.hguide||e.className,Math.round(Math.min(r.width,r.height))]}).filter(x=>x[1]<(String(x[0]).match(/^(hub|tales|games|home|calm)$/)?64:96)));

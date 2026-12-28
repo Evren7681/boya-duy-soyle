@@ -7,7 +7,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const pa
   const ctx=await b.newContext({viewport:{width:820,height:1180},serviceWorkers:'block'});const p=await ctx.newPage();p.on('pageerror',e=>fail('JS: '+e.message));
   await p.addInitScript(()=>{window.__said=[];const ss=window.speechSynthesis;if(ss)ss.speak=u=>{window.__said.push(u.text);setTimeout(()=>{try{u.onend&&u.onend()}catch(e){}},30)}});
   await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,';window.__t={show,day,save,boboHtml,boboCode,boboCheer,vtAdd,wearShop,b01Svg,b01Pouch,ecBobo,ecOpen,get pid(){return pid},get scr(){return scr},get P(){return P}}}')})});
-  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="4"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+  await p.goto(U);await p.click('#wGuest');await p.click('#wzBody [data-age="4"]');/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click('#wzBody [data-age="4"]');await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
   await p.evaluate(()=>document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on')));
   if(!await p.evaluate(()=>!!window.BDS_BOBO_PACK01&&BDS_BOBO_PACK01.BOBO_POSES_12.length===12&&BDS_BOBO_PACK01.BOBO_ACCESSORIES_12.length===12))fail('bobo-pack01.js yüklenmedi');
   // 1) her poz çiziliyor, 5 yuva var, kimlikler eşsiz

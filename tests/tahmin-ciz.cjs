@@ -22,7 +22,7 @@ const rays=[0,1,2,3,4,5].map(i=>{const a=i/6*6.283;return line([100+55*Math.cos(
   const start=async(age)=>{const p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>fail(`JS (${age}): `+e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|Failed to load resource/.test(m.text()))fail(`konsol (${age}): `+m.text())});
     await p.addInitScript(()=>{window.__said=[];const ss=window.speechSynthesis;if(ss){ss.speak=u=>{window.__said.push(u.text);setTimeout(()=>{try{u.onend&&u.onend()}catch(e){}},20)}}});
     await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,';window.__t={show,openGuess,openTell,openFamily,get gs(){return gs},get tlx(){return tlx},get P(){return P}}}')})});
-    await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${age}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+    await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${age}"]`);/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click(`#wzBody [data-age="${age}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
     await p.evaluate(()=>document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on')));return p};
   // tuvalde 200×200 koordinatlı bir çizgiyi fareyle çizer
   const stroke=async(p,sel,pts)=>{const r=await p.locator(sel).boundingBox();const X=x=>r.x+x/200*r.width,Y=y=>r.y+y/200*r.height;

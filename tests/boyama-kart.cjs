@@ -6,7 +6,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   const start=async(age,vp)=>{const p=await (await b.newContext({viewport:vp||{width:1024,height:900},serviceWorkers:'block'})).newPage();p.on('pageerror',e=>fail('JS: '+e.message));
     await p.addInitScript(()=>{const ss=window.speechSynthesis;if(ss)ss.speak=u=>setTimeout(()=>{try{u.onend&&u.onend()}catch(e){}},20)});
     await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,';window.__t={openPic,finish,get scr(){return scr},get PT(){return PT}}}')})});
-    await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${age}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+    await p.goto(U);await p.click('#wGuest');await p.click(`#wzBody [data-age="${age}"]`);/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click(`#wzBody [data-age="${age}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
     await p.evaluate(()=>document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on')));return p};
   const done=async p=>{await p.evaluate(()=>{__t.openPic('apple')});await p.waitForTimeout(300);await p.evaluate(()=>__t.finish());await p.waitForTimeout(3600);
     await p.evaluate(()=>{document.getElementById('cele').classList.remove('on');document.querySelectorAll('#jrDlg.on,.modal.on').forEach(e=>e.classList.remove('on'));document.getElementById('done').classList.add('on')})};

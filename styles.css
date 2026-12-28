@@ -4495,3 +4495,10 @@ html.quiet .al-soruh small,html.quiet .al-sorub small{display:none}
 .al-hazir{margin:0;font-size:17px}.al-hazir small{display:block;font-size:14px;opacity:.85}
 .al-z{font-size:34px;width:auto!important;display:flex!important;align-items:center;margin-left:-6px}
 .pbh-ail35{margin:0 0 6px;font-size:14px;background:#f6f2ff;border-radius:12px;padding:6px 10px}.pbh-ail35 small{display:block;opacity:.8}
+/* Sprint 36 · sessiz selam, cevap, ebeveyn selam ve aile haftası kartları */
+.al-sessiz{margin:10px 0;padding:10px;border-radius:20px;background:#fff4f8;border:3px solid #f3c1d6;text-align:center}
+.al-cevap{margin-top:-2px}
+#hub .al-sessiz .al-sorub{min-height:110px;min-width:96px;flex:1 1 96px;max-width:140px}#hub .al-sessiz .al-kayit{min-height:110px;margin-top:10px}
+.psel-l{list-style:none;margin:8px 0 0;padding:0}.psel-l li{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:6px 0;border-top:1px solid #eee;font-size:14px}
+.psel-b{display:flex;gap:6px}
+.pah-on{border-radius:14px;overflow:hidden;margin:8px 0}.pah-on svg{width:100%;height:auto;display:block}

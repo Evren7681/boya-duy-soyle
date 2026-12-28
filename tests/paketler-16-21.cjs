@@ -8,7 +8,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     await p.addInitScript(()=>{window.__said=[];const ss=window.speechSynthesis;if(ss)ss.speak=u=>{window.__said.push(u.text);setTimeout(()=>{try{u.onend&&u.onend()}catch(e){}},20)}});
     await p.route('**/app.js',async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/\}\s*$/,';window.__t={show,save,openWorld:(...a)=>openWorld(...a),openPjTale,jbTales,GDEF,get P(){return P},get WD(){return WD},get JB(){return JB}}}')})});
     await p.goto(U);
-    await p.click('#wGuest');await p.click(`#wzBody [data-age="${o.age||6}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
+    await p.click('#wGuest');await p.click(`#wzBody [data-age="${o.age||6}"]`);/* Sprint 36: aynı yaşa ikinci dokunuş önizlemeyi atlar (test süresi) */await p.click(`#wzBody [data-age="${o.age||6}"]`);await p.click('#wzSkip');await p.click('#wzBody [data-m]');await p.waitForTimeout(1200);if(await p.isVisible('#awGo'))await p.click('#awGo');
     await p.evaluate(()=>{document.querySelectorAll('.modal.on,#jrDlg.on').forEach(e=>e.classList.remove('on'));__t.P.bed=null;__t.save()});
     // 16–21 açılışta yüklenmez (açılış bütçesi); Oyunlar ekranına girince yüklenir
     if(await p.evaluate(()=>!!window.BDS_MUSIC_BAND_PACK16||!!document.querySelector('script[src*="studio-paketler-2"]')))fail('studio-paketler-2.js açılışta yüklendi');
