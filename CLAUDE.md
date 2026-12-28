@@ -51,7 +51,7 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 | Komut | Ne | Süre |
 |---|---|---|
 | `npm run test:hizli` | 7 hızlı test, sık kullanım | ~1 dk |
-| `npm run test:paralel` | tam takım (164 test), 4 iş | ~16 dk |
+| `npm run test:paralel` | tam takım (165 test), 4 iş | ~16 dk |
 | `npm test` | tam takım, sıralı | ~13 dk |
 | `node tests/birim.cjs` | saf modüller, tarayıcısız | ~1 sn |
 | `npm run -s build && npm run -s test:dist && npm run -s test:server` | dağıtım paketi + hesap sunucusu | |
@@ -159,6 +159,7 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 - **Yeni plan Studio ZIP'leri** (`BDS_assets_S<n>.zip`, kökte `manifest.json`): `npm run import-assets -- <zip>` → `assets/studio/S<n>/` + `content/assets-S<n>.json`, `coloring-S<n>.json`, rapor. Boyama sayfaları `npm run studio-boyama` ile `studio-boyama.js` (liste, açılışta) + `studio-boyama-svg.js` (çizimler, gecikmeli `sbLoad()`)'e (elle değiştirme; `tests/studio-boyama.cjs` güncelliği denetler). Studio sayfaları yalnız boyama ekranındadır: listelerde `CPICS()`, kimlikten bulmak için `byId` (ikisini de kapsar); oyunlar `PICS`/`agePics()` kullanır.
 - Kasaba haritası / rehber pozları / esnaf / kasaba çıkartmaları: `npm run studio-kasaba` → `studio-kasaba.js` (açılışta) + `studio-kasaba-2.js` (gecikmeli `esLoad()`); elle değiştirme (`tests/kasaba.cjs` güncelliği denetler). Ana ekran binaları eski 6 kapının `data-portal`/`data-route`'unu taşır. Hitap: `kasif()` (kabuk.js) — cinsiyetli hitap yok.
 - **Temalar** (`content/temalar/<id>.json`): `npm run tema` → `temalar.js` + `temalar-svg.js` (elle değiştirme; `tests/tema.cjs` güncelliği denetler). Ekran ve oyunlar `tema.js`'te (app.js adlarını doğrudan kullanır); kelimeler PICS kimliği olmalı. Çocuk ekranı düğmelerinde `html.kid .scr button` kuralı min-height 48'e çeker: 96 px için ekran kimliğiyle yaz (`#tema .x`).
+- **flow-3d (.129, dal):** `flow3d.js` (`BDS_3D`, gec.js sonu): Harita'da `#k3d`, oda bandı `.s3d`, canlı kart `[data-c3d]` (tek video `calan`), olaylar `olay('dogru'|'yanlis'|'dinle'|'uyku'|'cikis')`; sahne tabloları `MASAL`/`ODA`/`UYKU`. Paketin kendi .js'i çalıştırılmaz. Yeni hareket dosyası gelince yalnız `manifest.json` `animasyonlar`'a eklenir. Test `tests/flow3d.cjs` (SW Range dahil).
 - **Sprint 39 (.128):** Keşif 30 oda; yeni dünyalar `kesif-ekran.js` `YENI_ODA` (sonraki Studio paketinde bu listeyi güncelle), 3–4 yaşta `#ksHepsi` (testlerde önce ona dokun). `atolye39.js`: masal `kagit_tekne` (sahnede `bg` = Keşif oda kimliği, `taleScene` sarılı), fener yürüyüşü (`ritWordsShow` sarılı), piknik sepeti `#ksSepet` / `P.at39.sepet`, ebeveyn `#pPiknik`. Test süresi: azaltılmış hareket %6–10, bekleme kısaltma testleri bozuyor; tekrar deneme.
 - **Sprint 38 (.127):** Keşif oyunu `atolye38.js` (`#ksOyna`, `#ksSoru`, `#ksGez`, `KOMSU`, `P.at38.log`, ebeveyn `#pKesif`); kart tıklamasını yakalama aşamasında karşılar, doğruyu Keşif işleyicisine bırakır. Studio şartnamesi `docs/STUDIO-SARTNAME.md`; içe aktarma raporu "Studio şartnamesine aykırı" bölümü. Test süresi ölçümü: %57 sabit bekleme; genel "sakinleşme beklemesi" denendi, kapsamı koruyunca kazanç yok (geri alındı) — tekrar deneme.
 - **Sprint 37 (.126):** Studio ZIP'lerinde rozet / kilometre taşı ("1.200 Saf SVG…", "25. Sprint…") ve ad içinde zorluk etiketi gelir: Keşif'e alırken numaralı ve `badge` çıkartmaları ele, boyama adlarını `tools/studio-boyama.mjs` `adTemiz` temizler. Keşif kart kimliği paketler arası çakışırsa `tools/kesif.mjs` önek ekler. `atolye37.js`: `#yeniRaf` (3–4 yaşta grid altında), `#yrStk`/`#hzYeni` (`P.at37.stk`), ebeveyn `#pYeni` → `#hubYeni` (`P.at37.oner`). Yeni Studio paketi gelince `atolye37` `YENI`/`DUNYA`/`PG` tablolarını güncelle.
@@ -209,5 +210,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-23)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.128` (Sprint 39), `main` ile aynı. Açılış 1199 KB / 371 KB gzip; kalan büyük parçalar app.js ve data*.js. Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.128` (Sprint 39) = `main`; dal `flow-3d`'de `.129` (3D paket + S40–S43) onay bekliyor. Açılış 1199 KB / 371 KB gzip; kalan büyük parçalar app.js ve data*.js. Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

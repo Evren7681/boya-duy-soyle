@@ -1,0 +1,425 @@
+{
+ "surum": 3,
+ "karakterler": [
+  {
+   "id": "umi",
+   "tr": "Umi",
+   "en": "Umi",
+   "tamBoy": "karakterler/umi.webp",
+   "animasyonlar": {
+    "merhaba": {
+     "video": "animasyonlar/umi-merhaba.mp4",
+     "kapak": "kapaklar/umi-merhaba.jpg"
+    }
+   },
+   "bekleyen": [
+    "aferin",
+    "tekrar-dene",
+    "dinle",
+    "uyku",
+    "gule-gule"
+   ]
+  },
+  {
+   "id": "babi",
+   "tr": "Babi",
+   "en": "Babi",
+   "tamBoy": "karakterler/babi.webp",
+   "animasyonlar": {
+    "merhaba": {
+     "video": "animasyonlar/babi-merhaba.mp4",
+     "kapak": "kapaklar/babi-merhaba.jpg"
+    }
+   },
+   "bekleyen": [
+    "aferin"
+   ]
+  },
+  {
+   "id": "firinci-ayi",
+   "tr": "Fırıncı Ayı",
+   "en": "Baker Bear",
+   "tamBoy": null,
+   "animasyonlar": {
+    "merhaba": {
+     "video": "animasyonlar/firinci-ayi.mp4",
+     "kapak": "kapaklar/firinci-ayi.jpg"
+    }
+   },
+   "bekleyen": []
+  },
+  {
+   "id": "terzi-tavsan",
+   "tr": "Terzi Tavşan",
+   "en": "Tailor Rabbit",
+   "tamBoy": null,
+   "animasyonlar": {
+    "merhaba": {
+     "video": "animasyonlar/terzi-tavsan.mp4",
+     "kapak": "kapaklar/terzi-tavsan.jpg"
+    }
+   },
+   "bekleyen": []
+  },
+  {
+   "id": "garajci-tilki",
+   "tr": "Garajcı Tilki",
+   "en": "Mechanic Fox",
+   "tamBoy": null,
+   "animasyonlar": {
+    "merhaba": {
+     "video": "animasyonlar/garajci-tilki.mp4",
+     "kapak": "kapaklar/garajci-tilki.jpg"
+    }
+   },
+   "bekleyen": []
+  },
+  {
+   "id": "kutuphaneci-baykus",
+   "tr": "Kütüphaneci Baykuş",
+   "en": "Librarian Owl",
+   "tamBoy": null,
+   "animasyonlar": {
+    "merhaba": {
+     "video": "animasyonlar/kutuphaneci-baykus.mp4",
+     "kapak": "kapaklar/kutuphaneci-baykus.jpg"
+    }
+   },
+   "bekleyen": []
+  },
+  {
+   "id": "pip-kirpi",
+   "tr": "Pip",
+   "en": "Pip the Hedgehog",
+   "tamBoy": null,
+   "animasyonlar": {
+    "merhaba": {
+     "video": "animasyonlar/pip-kirpi.mp4",
+     "kapak": "kapaklar/pip-kirpi.jpg"
+    }
+   },
+   "bekleyen": []
+  },
+  {
+   "id": "toto-kaplumbaga",
+   "tr": "Toto",
+   "en": "Toto the Turtle",
+   "tamBoy": null,
+   "animasyonlar": {
+    "merhaba": {
+     "video": "animasyonlar/toto-kaplumbaga.mp4",
+     "kapak": "kapaklar/toto-kaplumbaga.jpg"
+    }
+   },
+   "bekleyen": []
+  },
+  {
+   "id": "lulu-baykus",
+   "tr": "Lulu",
+   "en": "Lulu the Owl",
+   "tamBoy": null,
+   "animasyonlar": {
+    "merhaba": {
+     "video": "animasyonlar/lulu-baykus.mp4",
+     "kapak": "kapaklar/lulu-baykus.jpg"
+    }
+   },
+   "bekleyen": []
+  }
+ ],
+ "sahneler": [
+  {
+   "id": "masal-kasabasi",
+   "tr": "Masal Kasabası",
+   "en": "Story Town",
+   "resim": "sahneler/masal-kasabasi.webp",
+   "karakter": null
+  },
+  {
+   "id": "firin-ayi",
+   "tr": "Fırın",
+   "en": "Bakery",
+   "resim": "sahneler/firin-ayi.webp",
+   "karakter": "firinci-ayi"
+  },
+  {
+   "id": "terzi-tavsan",
+   "tr": "Terzi Atölyesi",
+   "en": "Tailor Shop",
+   "resim": "sahneler/terzi-tavsan.webp",
+   "karakter": "terzi-tavsan"
+  },
+  {
+   "id": "garaj-tilki",
+   "tr": "Garaj",
+   "en": "Garage",
+   "resim": "sahneler/garaj-tilki.webp",
+   "karakter": "garajci-tilki"
+  },
+  {
+   "id": "kutuphane-baykus",
+   "tr": "Kütüphane",
+   "en": "Library",
+   "resim": "sahneler/kutuphane-baykus.webp",
+   "karakter": "kutuphaneci-baykus"
+  },
+  {
+   "id": "orman-piknigi",
+   "tr": "Orman Pikniği",
+   "en": "Forest Picnic",
+   "resim": "sahneler/orman-piknigi.webp",
+   "karakter": [
+    "umi",
+    "babi"
+   ]
+  },
+  {
+   "id": "okyanus",
+   "tr": "Okyanus Masalı",
+   "en": "Ocean",
+   "resim": "sahneler/okyanus.webp",
+   "karakter": [
+    "umi",
+    "babi"
+   ]
+  },
+  {
+   "id": "uzay",
+   "tr": "Uzay Yolculuğu",
+   "en": "Space",
+   "resim": "sahneler/uzay.webp",
+   "karakter": [
+    "umi",
+    "babi"
+   ]
+  },
+  {
+   "id": "gokkusagi-koprusu",
+   "tr": "Gökkuşağı Köprüsü",
+   "en": "Rainbow Bridge",
+   "resim": "sahneler/gokkusagi-koprusu.webp",
+   "karakter": [
+    "umi",
+    "babi"
+   ]
+  },
+  {
+   "id": "uyku-bahcesi",
+   "tr": "Uyku Bahçesi",
+   "en": "Sleepy Garden",
+   "resim": "sahneler/uyku-bahcesi.webp",
+   "karakter": "umi"
+  },
+  {
+   "id": "agac-ev",
+   "tr": "Ağaç Ev",
+   "en": "Tree House",
+   "resim": "sahneler/agac-ev.webp",
+   "karakter": [
+    "umi",
+    "babi"
+   ]
+  },
+  {
+   "id": "senlik",
+   "tr": "Büyük Şenlik",
+   "en": "Festival",
+   "resim": "sahneler/senlik.webp",
+   "karakter": [
+    "umi",
+    "babi"
+   ]
+  },
+  {
+   "id": "tiyatro",
+   "tr": "Tiyatro",
+   "en": "Theatre",
+   "resim": "sahneler/tiyatro.webp",
+   "karakter": [
+    "umi",
+    "babi"
+   ]
+  },
+  {
+   "id": "oyuncak-tren",
+   "tr": "Oyuncak Tren",
+   "en": "Toy Train",
+   "resim": "sahneler/oyuncak-tren.webp",
+   "karakter": [
+    "umi",
+    "babi"
+   ]
+  },
+  {
+   "id": "oyun-parki",
+   "tr": "Oyun Parkı",
+   "en": "Playground",
+   "resim": "sahneler/oyun-parki.webp",
+   "karakter": [
+    "umi",
+    "babi"
+   ]
+  },
+  {
+   "id": "dogum-gunu",
+   "tr": "Doğum Günü",
+   "en": "Birthday",
+   "resim": "sahneler/dogum-gunu.webp",
+   "karakter": [
+    "umi",
+    "babi",
+    "pip-kirpi"
+   ]
+  },
+  {
+   "id": "sicak-balon",
+   "tr": "Sıcak Hava Balonu",
+   "en": "Hot-Air Balloon",
+   "resim": "sahneler/sicak-balon.webp",
+   "karakter": [
+    "umi",
+    "babi"
+   ]
+  },
+  {
+   "id": "dinozor-vadisi",
+   "tr": "Dinozor Vadisi",
+   "en": "Dinosaur Valley",
+   "resim": "sahneler/dinozor-vadisi.webp",
+   "karakter": [
+    "umi",
+    "babi"
+   ]
+  },
+  {
+   "id": "yildiz-tepesi",
+   "tr": "Yıldız Tepesi",
+   "en": "Star Hill",
+   "resim": "sahneler/yildiz-tepesi.webp",
+   "karakter": "lulu-baykus"
+  },
+  {
+   "id": "cicek-bahcesi",
+   "tr": "Çiçek Bahçesi",
+   "en": "Flower Garden",
+   "resim": "sahneler/cicek-bahcesi.webp",
+   "karakter": "pip-kirpi"
+  },
+  {
+   "id": "orman-kampi",
+   "tr": "Orman Kampı",
+   "en": "Forest Camp",
+   "resim": "sahneler/orman-kampi.webp",
+   "karakter": [
+    "umi",
+    "pip-kirpi"
+   ]
+  },
+  {
+   "id": "yagmurlu-gun",
+   "tr": "Yağmurlu Gün",
+   "en": "Rainy Day",
+   "resim": "sahneler/yagmurlu-gun.webp",
+   "karakter": [
+    "umi",
+    "toto-kaplumbaga"
+   ]
+  },
+  {
+   "id": "plaj",
+   "tr": "Plaj",
+   "en": "Beach",
+   "resim": "sahneler/plaj.webp",
+   "karakter": "toto-kaplumbaga"
+  },
+  {
+   "id": "muzik-odasi",
+   "tr": "Müzik Odası",
+   "en": "Music Room",
+   "resim": "sahneler/muzik-odasi.webp",
+   "karakter": [
+    "umi",
+    "babi"
+   ]
+  },
+  {
+   "id": "mutfak",
+   "tr": "Kurabiye Mutfağı",
+   "en": "Cookie Kitchen",
+   "resim": "sahneler/mutfak.webp",
+   "karakter": [
+    "umi",
+    "firinci-ayi"
+   ]
+  },
+  {
+   "id": "kar-koyu",
+   "tr": "Kar Köyü",
+   "en": "Snow Village",
+   "resim": "sahneler/kar-koyu.webp",
+   "karakter": [
+    "umi",
+    "babi"
+   ]
+  },
+  {
+   "id": "pazar",
+   "tr": "Pazar",
+   "en": "Market",
+   "resim": "sahneler/pazar.webp",
+   "karakter": "toto-kaplumbaga"
+  },
+  {
+   "id": "ciftlik",
+   "tr": "Çiftlik",
+   "en": "Farm",
+   "resim": "sahneler/ciftlik.webp",
+   "karakter": "babi"
+  }
+ ],
+ "kasabaDokunmaAlanlari": [
+  {
+   "sahne": "firin-ayi",
+   "x": 4,
+   "y": 27,
+   "w": 23,
+   "h": 41
+  },
+  {
+   "sahne": "terzi-tavsan",
+   "x": 21,
+   "y": 13,
+   "w": 18,
+   "h": 35
+  },
+  {
+   "sahne": "garaj-tilki",
+   "x": 38,
+   "y": 19,
+   "w": 12,
+   "h": 23
+  },
+  {
+   "sahne": "kutuphane-baykus",
+   "x": 26,
+   "y": 48,
+   "w": 20,
+   "h": 38
+  },
+  {
+   "sahne": "agac-ev",
+   "x": 70,
+   "y": 7,
+   "w": 27,
+   "h": 64
+  },
+  {
+   "sahne": "tiyatro",
+   "x": 52.5,
+   "y": 13,
+   "w": 17,
+   "h": 32
+  }
+ ],
+ "bekleyenSahneler": []
+}

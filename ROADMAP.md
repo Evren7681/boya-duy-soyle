@@ -66,6 +66,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - `.91` Sprint 4: tema motoru (JSON → temalar.js), Okyanus + Dinozor haftaları (haftalık dönüş, ebeveyn sabitler), 6 etkinlik (4 mevcut + Ağla Topla + Gölge), Kelime Albümü (aralıklı tekrar aşamaları), şişede mektup, evde tema avı.
 - `.92` Sprint 5: cihazda çizim tanıma (20 şekil), Kahramanım (kostüm/kendi resmi + ad; kasaba + masal), Sahne/drama (3 sahne, yaşa göre replik, hareket, ebeveyn izinli ses kaydı), Çiz bakalım, Umi çiziyor, kahramanın günlüğü; Studio S10–S11 (+32 boyama, +3 fırça).
 - `.93`–`.98` Sprint 6–11: Keşif Merkezi, Kukla, Verilerim; 9 Kasaba Atölyesi; ana ekran rafı; hızlı açılış (ertelenen modüller, ilk stil dosyası, açılış resmi, cihaz sağlık kartı).
+- `.129` flow-3d: Google Flow 3D paketi (Masal Kasabası, oda sahneleri, 9 canlı karakter, olay hareketleri, masal/oda/uyku sahneleri, çevrimdışı video) + Studio S40–S43 (860 sayfa, 34 Keşif odası).
 - `.128` Sprint 39: Studio S34–S39 (120 boyama sayfası, Keşif'e 6 yeni oda, yeni dünyalar şeridi), "Kâğıt Tekne Yolculuğu" masalı, akşam fener yürüyüşü, piknik sepeti + ebeveyn kartı; azaltılmış hareketle test ölçümü.
 - `.127` Sprint 38: Keşif odalarında "Umi soruyor" dinle-bul oyunu ve oda gezgini, ebeveyne Keşif kartı, Studio şartnamesi ve içe aktarma raporunda aykırılar; test sürelerinin ölçümü.
 - `.126` Sprint 37: Studio S24–S33 (200 boyama sayfası, 6 Keşif odası), boyama "Yeni!" rafı, boyadıkça çıkartma, ebeveyn "Bu ay yeni" ve ertesi gün öneri; Studio adlarındaki zorluk etiketi ve üretim numaraları temizlendi.

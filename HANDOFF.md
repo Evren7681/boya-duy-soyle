@@ -7,12 +7,25 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-28.128` (Sprint 39 + Studio S34–S39); 2026-12-28'de yayınlandı, 112 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-28.129` (dal `flow-3d`: 3D paket + Studio S40–S43; onay ve Bobo kararı bekleniyor) |
 | **`main` üzerinde** | `.128` (164 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.129` dal `flow-3d` (kullanıcı: 3D Flow paketini bağla + S40–S43; "canlıya almadan sor")**
+   - **Paket:** `src/assets-pack/flow-3d-v1/` (3 ZIP'in en yenisi `_3`, manifest sürüm 3: 9 karakter, 29 sahne, 9 video). Paketin `canli-karakter.js`'i ÇALIŞTIRILMADI; aynı davranış `flow3d.js`'te yeniden yazıldı. Derleme yalnız webp/jpg/mp4/json'u kopyalar.
+   - **Kasaba:** Harita (`journey`) ekranında, serüven haritasının ALTINDA `#k3d` "Masal Kasabası" (eski harita ve 6 kapı korunur). Dokunma alanları manifest yüzdeleriyle; 56 px'ten küçükse aynı merkezde 56 px. Bina → fırın (`BDS_AT7` firin), terzi, garaj, kütüphane (`kitap`), ağaç ev (Keşif agacev), tiyatro (Kukla Tiyatrosu).
+   - **Mekânlar:** fırın/terzi/garaj/kütüphane/tiyatro açılınca üstte sahne bandı `.s3d` + canlı karakter kartı, ekran zemini soluk sahne (`.scr.bg3d`).
+   - **Canlı karakterler:** kart kapakla görünür, dokununca video kartın içinde (sessiz, tek video, `reducedMotion()`'da yok). Kasaba altında 9 karakter "Kasaba dostları".
+   - **Olaylar** (`BDS_3D.olay`): doğru `roundWin` → aferin; yanlış `SFX.no` → tekrar-dene (dosya yokken sakin tam boy resim); masal dinle → dinle; uyku ekranı → uyku; profil ekranı → gule-gule. Dosya yoksa merhaba. Köşe kartı `#u3d` dokunulmaz, 3 sn.
+   - **Sahne eşlemesi** (`flow3d.js` `MASAL`/`ODA`/`UYKU`): masallar duvar→gökkuşağı köprüsü, b3 Neşeli Tren→oyuncak tren, b7→yağmurlu gün, b11 Kayıp Civciv→çiftlik, b12 Gece Yolculuğu→yıldız tepesi, b15 Karlı Sabah→kar köyü, b21 Yaz Şenliği→şenlik, turn Sıra Kimde?→oyun parkı; Keşif agacev, denizalti→okyanus, uzay, senlik, orkestra→müzik odası, meslek→mutfak, ekspres→oyuncak tren, balon→sıcak balon, gozlem→orman kampı, doga→çiçek bahçesi, esnaf→pazar, liman→plaj; uyku→uyku bahçesi. Kullanılmayan: dinozor-vadisi, doğum-günü (uyan masal/oda yok), orman-piknigi (yalnız "Paylaşan Ayıcık Umi"ye uyuyor; o masal Umi'yi ayıcık anlatıyor → Bobo kararı bekleniyor).
+   - **Karşılama/ödül:** Umi/Babi tam boy `#hubHi .r3d`, `#win .w3d` (seçili rehber).
+   - **Çevrimdışı:** `sw.js` küçük 3D dosyaları kurulumda, gerisini görüldükçe; video `Range` → 206 (önbellekteki tam dosyadan). Önbellek adı sürümle değişir.
+   - **Studio S40–S43:** 200 varlık, 80 boyama (780 → 860), Keşif'e 4 oda (gokkusagi, hatira, balon, hazine; 34 oda). "Yeni dünyalar" artık en son 6 oda (`KESIF.slice(-6)`). Ad temizliği: pure svgs / svg / crest.
+   - **3–4 yaş:** kasabada resim üstü alan yok (binalar 56–95 px, birbirine yakın); altta resimli 6 büyük bina düğmesi (`#journey .k3d-tb`, ≥ 96 px). Oda bandı ekranın SONUNDA (terzi sahnesi yerinden oynamasın; önce bant üstteydi, `terzi-kuafor`/`sprint4` sahneyi ekran dışında buldu).
+   - **Test:** kaynak 164/165 (`gezinti-2` "oda" geçişi 535 ms > 500; aynı yükte .128 de düştü, 503 ms; tek başına 430–467 ms), yayın paketi 164/165 (`bobo` yükte bir kez; tek başına 3/3). Çevrimdışı deneme: ilerleme, masallar, boyama, 3D kasaba açılıyor, dış istek 0.
+   - **Bobo:** silinmedi. Kod adları (`boboHtml`, `bobo-life.js`, `#wmBobo`…) ve eski paket metinleri duruyor; kullanıcıya tek soru soruldu.
 1. **`.128` Sprint 39 (kullanıcı: "Başla" → K1 + 4. madde dahil)**
    - **1 Keşif'e 6 yeni oda** (`content/kesif.json`, 30 oda / 363 kart): ruzgar (S34), elma (S35), dere (S36), kelebek (S37), fener (S38), papatya (S39); her birinde iki grup (dostlar + eşyalar), rozetli / numaralı festival sahne ve çıkartmaları alınmadı. "Umi soruyor" yeni odalarda da çalışır; komşu oda (`atolye38` `KOMSU`, tek yön): ruzgar→ekspres, elma→carsi, dere→liman, kelebek→gozlem, fener→agacev, papatya→elma.
    - **K1 kapı düzeni** (`kesif-ekran.js` `YENI_ODA`): üstte "Yeni dünyalar" şeridi (6 büyük kapı), altta "Bütün odalar". 3–4 yaşta ilk ekranda yalnız 6 yeni kapı + büyük `#ksHepsi`; açılan liste Keşif'ten çıkana kadar açık kalır. Testler: 3–4 yaşta önce `#ksHepsi`'ye dokunur (akış uyarlaması; denetimler aynı).
