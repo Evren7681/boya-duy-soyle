@@ -7,12 +7,22 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-27.125` (Sprint 36); 2026-12-28'de yayınlandı, 109 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.125` (161 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-27.126` (Sprint 37) |
+| **`main` üzerinde** | `.126` (162 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.126` Sprint 37 (kullanıcı: "zipleri işle, Sprint 37 planla" → "önerilerinden devam et" → O1 · 2 · 3 · A · B)**
+   - **Studio S24–S33 içe aktarma:** 10 paket, 500 varlık, 0 red; ZIP'ler ayrı klasörde açıldı, kod çalıştırılmadı. `tools/import-assets.mjs`: yeni beceri etiketleri açık eşlemeyle (ince_motor → hareket ve sağlık; dikkat_ve_odaklanma, bilissel → matematik), tema klasörsüz boyama yolu (S28–S32) manifest temasıyla yerleşir. Boyama sayfası 460 → 660 (`tools/studio-boyama.mjs` `TEMA` 20 yeni tema).
+   - **Studio adları temizlendi (eski paketler dahil, 162 sayfa):** zorluk etiketi ("(medium)", "detailed", "(orta)", "detaylı") ve üretim kilometre taşı numaraları ("1,400 …", "30th sprint …", "pure svg") çocuğa görünmüyordu (S20 ve S23 canlıda öyleydi). Kimlik dosya adından geldiği için çocuğun boyamaları korunur; kolay/orta hâli tek ad altında toplanır.
+   - **2 Keşif (`content/kesif.json`, `tools/kesif.mjs`):** 6 yeni oda (liman, sato, carsi, ekspres, agacev, comlek; 18 → 24 kapı). Her paketteki "rozet" çıkartmaları ve numaralı nesneler (Studio'nun kendi kilometre taşları: "1.200 Saf SVG Kaptan Arması", "25. Sprint Kahramanı") alınmadı. Farklı paketlerde aynı dosya adı (S13 ve S24 `stk_sea_turtle`) eski Denizaltı odasında yeni çizimi gösterecekti: sonraki pakete önek (`S24_stk_sea_turtle`), eski kimlikler aynı.
+   - **O1 (`atolye37.js`):** boyama ekranında `#yeniRaf` "Yeni!": her gün yeni paketlerden 4 sayfa (telefonda 2×2), dünküler bugün başkasına yer verir (`P.at37.raf`). 3–4 yaşta 2 büyük sayfa ve resimlerin ALTINDA (`tests/yas.cjs`: ilk resimler ilk ekranda kalmalı).
+   - **A:** yeni paketlerden bir sayfa bitince (`finish` sarılı) aynı paketin Keşif kartlarından biri çıkartma (`P.at37.stk`): bitiş penceresinde `#yrStk`, Hazinem'de `#hzYeni` "Boyadıkça topladıklarım". Aynı sayfa ikinci kez vermez.
+   - **B:** ebeveyn `#pYeni` "Bu ay yeni": 6 dünya, çocuğun yaşına uygun sayfa sayısı; dünyaya dokununca (`P.at37.oner`) ertesi gün ana ekranda `#hubYeni` (4 gün geçerli, kullanılınca kalkar); Yeni! rafı o dünyayı öne alır. (Planda 20 tema yazıyordu; sayfalarda tema bilgisi tutulmadığı için 6 dünya, Keşif'le aynı adlar.)
+   - **3 Test hızı:** `s5-ortak` 1300 ms sabit bekleme → sihirbaz bitince devam: açılış 3,35 → 3,11 sn. Ölçüm: en yavaş 8 testte sürenin %25–60'ı sabit `waitForTimeout` (ör. `yol` 95 sn'nin 55 sn'si). Asıl kazanç bunları koşula çevirmek (sıradaki tur).
+   - **Taramaların yakaladıkları (düzeltildi):** Yeni! başlığı karanlık temada okunmuyordu (kontrast 1.04); telefonda 4 sütunda Türkçe sözcükler bölünüyordu; Keşif "Odalar" düğmesi 64 px sınırında (yük altında 63,x) → 68 px.
+   - Açılış 1203 → 1224 KB (gzip 374 → 377 KB): yeni sayfa listesi ve Keşif adları açılışta. Bütçe içinde.
 1. **`.125` Sprint 36 (kullanıcı: "önerilerinden devam et" → O1 · 2 · 3 · A · B)**
    - **O1 (`atolye35.js`):** selam dinlenince kartın altında `#alCevap` "Reply to Can!": 3 resim (kalp/yıldız/çiçek) ve mikrofon açıksa `#alCevapKayit` (3 sn). Cevap gönderenin ana ekranına "Ela replied to you!" / "Ela sent you a star!" olarak düşer.
    - **A Sessiz selam:** masal sonunda `#alSessiz` (mikrofon gerekmez, 96 px resimler) → `bds_alselam[alıcı].tip`. Gönderen dokunma anında belirlenir (kayıt ya da silme beklerken profil değişirse yanlış kişi adına yazılıyordu; test bunu denetler).
@@ -373,7 +383,8 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
-- **Yeni (.125 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) test hızı ikinci adım: `s5-ortak` 1300 ms beklemeyi koşula bağlamak ve en yavaş 10 testin kendi beklemelerini ölçmek; (3) kardeş selamlarını Hazinem'de küçük bir "posta kutusu" olarak toplamak (O2, istenirse).
+- **Yeni (.126 sonrası):** (1) test hızı: en yavaş 15 testteki sabit beklemeleri koşula çevirmek (ölçüldü: sürenin yarısı bekleme); (2) Studio'ya geri bildirim: rozet/kilometre taşı çıkartmaları ve adlardaki zorluk etiketleri pakete hiç girmesin (şartnameye satır); (3) yeni dünyalarda kısa bir masal ya da oda oyunu (S24–S33 sahneleri hazır).
+- **Önceki (.125 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) test hızı ikinci adım: `s5-ortak` 1300 ms beklemeyi koşula bağlamak ve en yavaş 10 testin kendi beklemelerini ölçmek; (3) kardeş selamlarını Hazinem'de küçük bir "posta kutusu" olarak toplamak (O2, istenirse).
 - **Önceki (.124 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) kardeş selamına cevap verme (iki yönlü kısa sesli mektup) ve ebeveyne selamları dinleme/silme yeri; (3) test takımını gerçekten kısaltmak: en yavaş 15 testte tarayıcıyı ve sayfayı paylaşmak (bölme işe yaramadı, ölçüldü).
 - **Önceki (.123 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) aile masalına üç farklı olay örgüsü (piknik, kayıp oyuncak, yağmur) ve haftaya göre dönüşüm; (3) test takımını hızlandırma (şu an ~18 dk, en yavaş 10 testi bölmek).
 - **Yeni (.122 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) app.js'te kalan büyük bölümlerden (Sihirli Garaj köprüsü 34 KB, okul yolu 23 KB) birini aynı yöntemle ayırmak; (3) kardeşler için ortak "aile masalı": iki çocuğun kahramanı aynı masalda.

@@ -51,7 +51,7 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 | Komut | Ne | Süre |
 |---|---|---|
 | `npm run test:hizli` | 7 hızlı test, sık kullanım | ~1 dk |
-| `npm run test:paralel` | tam takım (161 test), 4 iş | ~16 dk |
+| `npm run test:paralel` | tam takım (162 test), 4 iş | ~16 dk |
 | `npm test` | tam takım, sıralı | ~13 dk |
 | `node tests/birim.cjs` | saf modüller, tarayıcısız | ~1 sn |
 | `npm run -s build && npm run -s test:dist && npm run -s test:server` | dağıtım paketi + hesap sunucusu | |
@@ -159,6 +159,7 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 - **Yeni plan Studio ZIP'leri** (`BDS_assets_S<n>.zip`, kökte `manifest.json`): `npm run import-assets -- <zip>` → `assets/studio/S<n>/` + `content/assets-S<n>.json`, `coloring-S<n>.json`, rapor. Boyama sayfaları `npm run studio-boyama` ile `studio-boyama.js` (liste, açılışta) + `studio-boyama-svg.js` (çizimler, gecikmeli `sbLoad()`)'e (elle değiştirme; `tests/studio-boyama.cjs` güncelliği denetler). Studio sayfaları yalnız boyama ekranındadır: listelerde `CPICS()`, kimlikten bulmak için `byId` (ikisini de kapsar); oyunlar `PICS`/`agePics()` kullanır.
 - Kasaba haritası / rehber pozları / esnaf / kasaba çıkartmaları: `npm run studio-kasaba` → `studio-kasaba.js` (açılışta) + `studio-kasaba-2.js` (gecikmeli `esLoad()`); elle değiştirme (`tests/kasaba.cjs` güncelliği denetler). Ana ekran binaları eski 6 kapının `data-portal`/`data-route`'unu taşır. Hitap: `kasif()` (kabuk.js) — cinsiyetli hitap yok.
 - **Temalar** (`content/temalar/<id>.json`): `npm run tema` → `temalar.js` + `temalar-svg.js` (elle değiştirme; `tests/tema.cjs` güncelliği denetler). Ekran ve oyunlar `tema.js`'te (app.js adlarını doğrudan kullanır); kelimeler PICS kimliği olmalı. Çocuk ekranı düğmelerinde `html.kid .scr button` kuralı min-height 48'e çeker: 96 px için ekran kimliğiyle yaz (`#tema .x`).
+- **Sprint 37 (.126):** Studio ZIP'lerinde rozet / kilometre taşı ("1.200 Saf SVG…", "25. Sprint…") ve ad içinde zorluk etiketi gelir: Keşif'e alırken numaralı ve `badge` çıkartmaları ele, boyama adlarını `tools/studio-boyama.mjs` `adTemiz` temizler. Keşif kart kimliği paketler arası çakışırsa `tools/kesif.mjs` önek ekler. `atolye37.js`: `#yeniRaf` (3–4 yaşta grid altında), `#yrStk`/`#hzYeni` (`P.at37.stk`), ebeveyn `#pYeni` → `#hubYeni` (`P.at37.oner`). Yeni Studio paketi gelince `atolye37` `YENI`/`DUNYA`/`PG` tablolarını güncelle.
 - **Sprint 36 (.125):** selam mantığı `atolye35.js`: `gonder(sid,snm,o,ben)` (gönderen `benKim()` ile dokunma anında alınır), sessiz selam `#alSessiz` / cevap `#alCevap` (`[data-alses]`), anahtar `bds_selamoff` (`selKapali()`), günlük `bds_selamlog`. Ebeveyn kartları `atolye36.js` (`#pSelam`, `#pAileHafta`). Testlerde sihirbaz: yaşa iki kez dokun (önizlemeyi atlar); yeni testte de böyle yaz.
 - **Sprint 35 (.124):** aile masalı olayları `atolye34.js` `OLAY` (yeni olay: 4 sahne, `kim` sırası ben/kardes/ben/kardes, `kel` PICS kimlikleri, adlara ek yok; atolye35 testi denetler). Masal sonrası `atolye35.js`: kelime sorusu `#alSoru`, kardeşe selam `#alKayit` → `#hubSelam` (`bds_alselam`, IndexedDB `alsel|…`, 3 gün), kardeş kelimeleri `bds_ailekel`, ebeveyn `.pbh-ail35`. `erisim`/`gezinti` iki parçalı (`TEST_PARCA`); yeni uzun tarama testini de böyle böl.
 - **Sprint 34 (.123):** kahraman modülleri ortak yardımcıları **`kahraman-ortak.js`**'ten (`BDS_KH`) alır; yeni kahraman dosyasında kopya yazma (atolye34 testi denetler). Kartlar ebeveynce kapatılabilir: `BDS_KH.kapali()` / `html.kh-off` (yeni kahraman kartını CSS listesine ekle). `atolye34.js`: aile masalı (TALES'e çalışma anında `aile:1` masal), `#alMasal`, `#hubAile`, `#alSira`, `#hzBirlikte` (`bds_birlikte`), Ayarlar `#sKh`. Sprint 34 ölçümü: Garaj/okul yolu bölümleri app.js'ten ayrılmaya değmez.
@@ -206,5 +207,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-23)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.125` (Sprint 36), `main` ile aynı. Açılış 1199 KB / 371 KB gzip; kalan büyük parçalar app.js ve data*.js. Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.125`, `main`'de `.126` (Sprint 37) canlıya alınmayı bekliyor. Açılış 1199 KB / 371 KB gzip; kalan büyük parçalar app.js ve data*.js. Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.
