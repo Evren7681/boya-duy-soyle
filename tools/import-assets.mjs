@@ -63,9 +63,20 @@ for(const k of kayitlar){const p=String(k.path||'').replace(/^\.?\//,'');const e
     regions:Array.isArray(k.regions)?k.regions:+k.regions||null,age_band:ab,meb_skill:ms})}
 // manifest'te olmayan dosyalar
 for(const f of tumu)if(!gorulen.has(f))uyari.push({path:f,sorun:[IZINLI_UZANTI.has(path.extname(f).toLowerCase())?'manifest\'te yok (kullanılmadı)':'izinli olmayan dosya türü (kullanılmadı)']});
+// --- Sprint 38: Studio şartnamesine aykırılar (docs/STUDIO-SARTNAME.md) — dosya alınır ama elle temizlenmesi gerekir; sessiz geçilmez ---
+const aykiri=[];{const ESKI=new Set();try{for(const d of fs.readdirSync(path.join(OUT_ROOT,'assets','studio')))if(d!==SPR){const st=path.join(OUT_ROOT,'assets','studio',d,'stickers');if(fs.existsSync(st))for(const f of fs.readdirSync(st))ESKI.add(f)}}catch(e){}
+  const ZOR=/\((easy|medium|hard|kolay|orta|zor)\)|\b(detailed|simple)\b|(^|\s)(detaylı|basit)(\s|$)/i;
+  for(const p of ok){const k=kayitlar.find(x=>x.path===p)||{};const ad=(k.word_en||'')+' / '+(k.word_tr||''),b=path.basename(p),L=[];
+    if(ZOR.test(ad))L.push('adda zorluk etiketi ('+ad+')');if(/\d/.test(ad))L.push('adda rakam / üretim numarası ('+ad+')');
+    if(k.type==='sticker'&&/badge|trophy|medal|emblem|crest/i.test(b))L.push('rozet / kilometre taşı çıkartması');
+    if(k.type!=='coloring'&&/_\d{2,}/.test(b))L.push('dosya adında üretim numarası');
+    if(k.type==='sticker'&&ESKI.has(b))L.push('dosya adı önceki bir pakette de var (kimlik çakışması)');
+    if(hedefYol[p]&&/^coloring\/[^/]+\.svg$/i.test(p))L.push('boyama sayfası tema klasöründe değil');
+    if(L.length)aykiri.push({path:p,sorun:L})}
+  for(const [a,n] of Object.entries(eslenen))if(!['genel'].includes(a))aykiri.push({path:'(beceri etiketi) '+a,sorun:[`listede olmayan beceri etiketi, elle eşlendi (${n} dosya)`]})}
 // --- yaz ---
 const zorluk={};for(const c of katalog)zorluk[c.difficulty]=(zorluk[c.difficulty]||0)+1;
-const rapor=`# Studio ${SPR} içe aktarma raporu\n\nKaynak: \`${path.basename(GIRDI)}\`\n\n- Manifest kaydı: ${kayitlar.length}\n- Alınan: ${ok.length} (boyama sayfası: ${katalog.length}; ${Object.entries(zorluk).map(([k,v])=>k+' '+v).join(', ')||'-'})\n- Kurala uymayan (alınmadı): ${hatalar.length}\n- Manifest'te olmayan (alınmadı): ${uyari.length}\n\n## Kurala uymayanlar\n\n${hatalar.map(h=>`- \`${h.path}\`: ${h.sorun.join('; ')}`).join('\n')||'- yok'}\n\n## Manifest'te olmayan dosyalar\n\n${uyari.map(h=>`- \`${h.path}\`: ${h.sorun.join('; ')}`).join('\n')||'- yok'}\n`+(Object.keys(eslenen).length?`\n\n## Eşlenen beceri etiketleri\n\n${Object.entries(eslenen).map(([a,n])=>`- \`${a}\` → ${SK_ALIAS[a]?'`'+SK_ALIAS[a]+'`':'beceri alanı yok (sahne / ikon / marka)'} (${n} dosya)`).join('\n')}\n`:'')+(Object.keys(yasEsl).length?`\n## Eşlenen yaş bantları\n\n${Object.entries(yasEsl).map(([a,n])=>`- ${a} (${n} dosya)`).join('\n')}\n`:'')+(tasinan.length?`\n## Zorluk klasörüne yerleştirilen boyama sayfaları\n\n${tasinan.map(x=>`- \`${x}\``).join('\n')}\n`:'')+``;
+const rapor=`# Studio ${SPR} içe aktarma raporu\n\nKaynak: \`${path.basename(GIRDI)}\`\n\n- Manifest kaydı: ${kayitlar.length}\n- Alınan: ${ok.length} (boyama sayfası: ${katalog.length}; ${Object.entries(zorluk).map(([k,v])=>k+' '+v).join(', ')||'-'})\n- Kurala uymayan (alınmadı): ${hatalar.length}\n- Manifest'te olmayan (alınmadı): ${uyari.length}\n- Studio şartnamesine aykırı (alındı, elle temizlenmeli): ${aykiri.length}\n\n## Kurala uymayanlar\n\n${hatalar.map(h=>`- \`${h.path}\`: ${h.sorun.join('; ')}`).join('\n')||'- yok'}\n\n## Studio şartnamesine aykırı (docs/STUDIO-SARTNAME.md)\n\n${aykiri.map(h=>`- \`${h.path}\`: ${h.sorun.join('; ')}`).join('\n')||'- yok'}\n\n## Manifest'te olmayan dosyalar\n\n${uyari.map(h=>`- \`${h.path}\`: ${h.sorun.join('; ')}`).join('\n')||'- yok'}\n`+(Object.keys(eslenen).length?`\n\n## Eşlenen beceri etiketleri\n\n${Object.entries(eslenen).map(([a,n])=>`- \`${a}\` → ${SK_ALIAS[a]?'`'+SK_ALIAS[a]+'`':'beceri alanı yok (sahne / ikon / marka)'} (${n} dosya)`).join('\n')}\n`:'')+(Object.keys(yasEsl).length?`\n## Eşlenen yaş bantları\n\n${Object.entries(yasEsl).map(([a,n])=>`- ${a} (${n} dosya)`).join('\n')}\n`:'')+(tasinan.length?`\n## Zorluk klasörüne yerleştirilen boyama sayfaları\n\n${tasinan.map(x=>`- \`${x}\``).join('\n')}\n`:'')+``;
 if(!KURU){const hedef=path.join(OUT_ROOT,'assets','studio',SPR);fs.rmSync(hedef,{recursive:true,force:true});
   for(const p of ok){const d=path.join(hedef,hedefYol[p]||p);fs.mkdirSync(path.dirname(d),{recursive:true});fs.copyFileSync(path.join(kok,p),d)}
   fs.mkdirSync(path.join(OUT_ROOT,'content'),{recursive:true});
@@ -73,6 +84,6 @@ if(!KURU){const hedef=path.join(OUT_ROOT,'assets','studio',SPR);fs.rmSync(hedef,
   fs.writeFileSync(path.join(OUT_ROOT,'content',`assets-${SPR}.json`),JSON.stringify({version:1,source:path.basename(GIRDI),sprint:SPR,items:tumKatalog},null,1)+'\n');
   fs.writeFileSync(path.join(OUT_ROOT,'content',`import-${SPR}-rapor.md`),rapor)}
 if(tmp)fs.rmSync(tmp,{recursive:true,force:true});
-console.log(`import ${SPR}: ${ok.length} alındı (${katalog.length} boyama), ${hatalar.length} kurala uymayan, ${uyari.length} manifest dışı${KURU?' · kuru çalıştırma':''}`);
+console.log(`import ${SPR}: ${ok.length} alındı (${katalog.length} boyama), ${hatalar.length} kurala uymayan, ${uyari.length} manifest dışı, ${aykiri.length} şartnameye aykırı${KURU?' · kuru çalıştırma':''}`);
 if(hatalar.length||uyari.length)console.log((KURU?rapor:'ayrıntı: content/import-'+SPR+'-rapor.md'));
 process.exit(0);
