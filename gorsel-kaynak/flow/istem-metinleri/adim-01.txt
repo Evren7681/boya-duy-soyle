@@ -1,0 +1,24 @@
+Generate 16 separate images. Images only, no video. Use Nano Banana and spend 0 credits; if it would cost credits, stop and tell me.
+Format: 1:1 square, plain solid cream background, empty space around the subject.
+Style for all: Same soft 3D plush toy world, materials and warm light as the plush toy town and playground scenes. Everything looks like a real photographed felt and plush toy with visible fur and stitches; never a drawn, painted or outlined illustration. One clear action, subject large and centred, simple background, gentle and friendly, nothing scary. No text, letters, numbers, signs, logos, flags or real people.
+Characters (use the existing ones in this project, same face, colours and outfit): Umi = orange girl kangaroo, pink flower, green scarf. Babi = brown boy kangaroo, yellow scarf. Pip = hedgehog, teal scarf. Toto = green turtle. Lulu = lilac owl with only ONE face. Fox = blue overalls, red cap. Each character appears only once per image, one tail each.
+Make every item below as its own image, in this order. If one fails, retry it once.
+
+1. Umi as a doctor with a white coat and toy stethoscope
+2. Umi as a firefighter with a red helmet
+3. Umi as a chef with a white hat and wooden spoon
+4. Umi as an astronaut in a white suit, helmet open
+5. Umi as a gardener with a straw hat and watering can
+6. Umi as a painter with an apron and brush
+7. Umi as a builder with a yellow helmet
+8. Umi in a superhero cape, original design, no emblem
+9. Object only: a paint palette with a brush
+10. Object only: an open storybook with blank pages
+11. Object only: a small toy house
+12. Object only: a treasure chest with a golden star
+13. Object only: a crescent moon with a sleeping cap
+14. Object only: a pair of colourful headphones
+15. Object only: a magnifying glass
+16. Object only: a wrapped gift box
+
+When finished, answer in Turkish: how many of the 16 images are ready and which numbers failed.

@@ -1,0 +1,33 @@
+Generate 24 separate images. Images only, no video. Use Nano Banana and spend 0 credits; if it would cost credits, stop and tell me.
+Format: 16:9 landscape.
+Style for all: Same soft 3D plush toy world, materials and warm light as the plush toy town and playground scenes. Everything looks like a real photographed felt and plush toy with visible fur and stitches; never a drawn, painted or outlined illustration. One clear action, subject large and centred, simple background, gentle and friendly, nothing scary. No text, letters, numbers, signs, logos, flags or real people.
+Characters (use the existing ones in this project, same face, colours and outfit): Umi = orange girl kangaroo, pink flower, green scarf. Babi = brown boy kangaroo, yellow scarf. Pip = hedgehog, teal scarf. Toto = green turtle. Lulu = lilac owl with only ONE face. Fox = blue overalls, red cap. Each character appears only once per image, one tail each.
+Items that start with Empty have no characters or animals, and the middle stays empty. Do not write the words Cover or Empty in the picture.
+Make every item below as its own image, in this order. If one fails, retry it once.
+
+1. Cover: Umi in front of a row of job hats
+2. Cover: Umi and Lulu at a craft table
+3. Cover: Umi and Babi at a small sports day with hoops
+4. Cover: Umi and Toto at a pastel fun fair
+5. Cover: Pip with a blank little travel book and leaves
+6. Cover: Lulu in a rainbow colour lab
+7. Cover: Tailor rabbit at a toyshop shelf
+8. Cover: Pip, Toto and Fox play in a forest band
+9. Empty: bright kitchen with a counter
+10. Empty: sea floor with corals at the sides
+11. Empty: soft space with planets at the sides
+12. Empty: farm yard
+13. Empty: sandy beach
+14. Empty: snowy field
+15. Empty: toy train station
+16. Empty: puppet theatre stage with open curtains
+17. Empty: treehouse room
+18. Empty: small science room
+19. Empty: car garage
+20. Empty: tailor shop
+21. Empty: small music stage
+22. Empty: camp at night with a tent at the side
+23. Empty: playground
+24. Empty: toy town street at night with warm windows
+
+When finished, answer in Turkish: how many of the 24 images are ready and which numbers failed.

@@ -1,0 +1,20 @@
+Generate 11 separate images. Images only, no video. Use Nano Banana and spend 0 credits; if it would cost credits, stop and tell me.
+Format: 16:9 landscape.
+Style for all: Same soft 3D plush toy world, materials and warm light as the plush toy town and playground scenes. Everything looks like a real photographed felt and plush toy with visible fur and stitches; never a drawn, painted or outlined illustration. One clear action, subject large and centred, simple background, gentle and friendly, nothing scary. No text, letters, numbers, signs, logos, flags or real people.
+Characters (use the existing ones in this project, same face, colours and outfit): Umi = orange girl kangaroo, pink flower, green scarf. Babi = brown boy kangaroo, yellow scarf. Pip = hedgehog, teal scarf. Toto = green turtle. Lulu = lilac owl with only ONE face. Fox = blue overalls, red cap. Each character appears only once per image, one tail each.
+Dolls are soft felt toys of our own design, not real people.
+Make every item below as its own image, in this order. If one fails, retry it once.
+
+1. A kind girl doll beside a shining pumpkin coach, original design, not from any film
+2. Umi says sorry beside fallen toy blocks, a small white rabbit forgives her
+3. Umi, Babi and Toto wait their turn with one red ball
+4. Umi washes her hands with soap bubbles
+5. Umi breathes slowly with a balloon in her hand, calm
+6. A little girl doll gently looks at a baby in a cradle
+7. Umi closes a dripping tap, a smiling water drop
+8. Umi opens a window and a small bird flies free
+9. Umi and Babi in a school garden with red and white balloons and paper garlands
+10. A whole big round toy ferris wheel with colourful cabins, clearly seen from the side; Umi and Babi sit in one front cabin and wave, the plush toy town below
+11. Umi at a craft table holds up one big white folded paper crane bird, colourful pompoms on the table
+
+When finished, answer in Turkish: how many of the 11 images are ready and which numbers failed.

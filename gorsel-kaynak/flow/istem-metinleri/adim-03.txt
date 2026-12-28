@@ -1,0 +1,26 @@
+Generate 18 separate images. Images only, no video. Use Nano Banana and spend 0 credits; if it would cost credits, stop and tell me.
+Format: 16:9 landscape.
+Style for all: Same soft 3D plush toy world, materials and warm light as the plush toy town and playground scenes. Everything looks like a real photographed felt and plush toy with visible fur and stitches; never a drawn, painted or outlined illustration. One clear action, subject large and centred, simple background, gentle and friendly, nothing scary. No text, letters, numbers, signs, logos, flags or real people.
+Characters (use the existing ones in this project, same face, colours and outfit): Umi = orange girl kangaroo, pink flower, green scarf. Babi = brown boy kangaroo, yellow scarf. Pip = hedgehog, teal scarf. Toto = green turtle. Lulu = lilac owl with only ONE face. Fox = blue overalls, red cap. Each character appears only once per image, one tail each.
+Make every item below as its own image, in this order. If one fails, retry it once.
+
+1. Umi brushes her teeth with a big foam beard, laughing
+2. Umi puts bouncing toys into a toy box
+3. Umi and Lulu decorate a treehouse with a triangle roof
+4. Umi holds ten colourful balloons, feet just above the grass
+5. Pip is surprised by a birthday cake, Umi and Babi clap
+6. A star pinata drops colourful stickers over Umi and Toto
+7. Umi and Pip give a snowman a carrot nose
+8. Umi and Babi ice skate under green and purple northern lights
+9. A cute ladybug on a daisy looks at its spots
+10. Pip leads a firefly lantern walk at night
+11. Umi and Pip open a wooden music box in a cosy toyshop
+12. A shy green dragon blows bubbles in front of a pastel castle, Umi waves
+13. A small crab sits on top of a sandcastle, Toto smiles
+14. A seagull chases a striped beach ball, Umi and Toto run after it
+15. Umi and Babi in a ferris wheel cabin above the toy town
+16. A plush bear rides a unicycle in a small striped tent
+17. Lulu and Umi open a magic pop-up book in a treehouse
+18. Umi, Babi, Pip, Toto and Lulu hold hands around a plain colourful toy globe
+
+When finished, answer in Turkish: how many of the 18 images are ready and which numbers failed.

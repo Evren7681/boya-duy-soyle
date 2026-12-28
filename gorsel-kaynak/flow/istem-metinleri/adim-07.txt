@@ -1,0 +1,30 @@
+Generate 22 separate images. Images only, no video. Use Nano Banana and spend 0 credits; if it would cost credits, stop and tell me.
+Format: 16:9 landscape.
+Style for all: Same soft 3D plush toy world, materials and warm light as the plush toy town and playground scenes. Everything looks like a real photographed felt and plush toy with visible fur and stitches; never a drawn, painted or outlined illustration. One clear action, subject large and centred, simple background, gentle and friendly, nothing scary. No text, letters, numbers, signs, logos, flags or real people.
+IMPORTANT: no characters, animals or dolls in any image. Keep the middle of every picture empty and simple; put details only at the sides and the back.
+Make every item below as its own image, in this order. If one fails, retry it once.
+
+1. Forest path with a small cottage far away
+2. Meadow race path with a finish ribbon
+3. Summer grass field with a small ant hill
+4. Forest clearing with soft light
+5. Village dirt road with stone houses
+6. Savanna with one big shady tree
+7. Green hill with a wooden fence
+8. Country road with wide open sky
+9. Meadow with a small brick house at the side
+10. Country road at sunset with a small cottage
+11. Lake with reeds
+12. Old stone village courtyard with a well
+13. Wooden toy workshop room
+14. Palace garden at evening with soft lights
+15. Bright playroom with a rug
+16. Cosy kitchen with a table
+17. Quiet corner with cushions and a window
+18. Baby room with a cradle at the side
+19. Small bathroom with a sink at the side
+20. Garden with a birdhouse at the side
+21. School garden with red and white balloons at the sides
+22. Forest stream with stones
+
+When finished, answer in Turkish: how many of the 22 images are ready and which numbers failed.

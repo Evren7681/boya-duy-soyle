@@ -1,0 +1,32 @@
+Generate 24 separate images. Images only, no video. Use Nano Banana and spend 0 credits; if it would cost credits, stop and tell me.
+Format: 1:1 square, plain solid cream background, full body, empty space around the subject.
+Style for all: Same soft 3D plush toy world, materials and warm light as the plush toy town and playground scenes. Everything looks like a real photographed felt and plush toy with visible fur and stitches; never a drawn, painted or outlined illustration. One clear action, subject large and centred, simple background, gentle and friendly, nothing scary. No text, letters, numbers, signs, logos, flags or real people.
+Characters (use the existing ones in this project, same face, colours and outfit): Umi = orange girl kangaroo, pink flower, green scarf. Babi = brown boy kangaroo, yellow scarf. Pip = hedgehog, teal scarf. Toto = green turtle. Lulu = lilac owl with only ONE face. Fox = blue overalls, red cap. Each character appears only once per image, one tail each.
+Make every item below as its own image, in this order. If one fails, retry it once.
+
+1. Umi happy
+2. Umi a little sad
+3. Umi a little angry, cheeks puffed
+4. Umi surprised
+5. Umi a little scared, hugging her scarf
+6. Umi sleepy, yawning
+7. Umi shy
+8. Umi proud
+9. Umi claps
+10. Umi gives a thumbs up
+11. Umi listens with a hand behind her ear
+12. Umi thinks
+13. Umi waves goodbye
+14. Babi claps
+15. Babi jumps with joy
+16. Umi and Babi hug
+17. Object only: a golden star medal with a ribbon
+18. Object only: a small golden cup
+19. Object only: a felt crown
+20. Object only: a rainbow sticker shape
+21. Object only: a red felt heart with a smile
+22. Object only: a felt sunflower badge
+23. Object only: a felt rocket badge
+24. Object only: a felt moon badge
+
+When finished, answer in Turkish: how many of the 24 images are ready and which numbers failed.

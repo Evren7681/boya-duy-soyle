@@ -1,0 +1,28 @@
+Generate 20 separate images. Images only, no video. Use Nano Banana and spend 0 credits; if it would cost credits, stop and tell me.
+Format: 1:1 square, plain solid cream background, empty space around the subject.
+Style for all: Same soft 3D plush toy world, materials and warm light as the plush toy town and playground scenes. Everything looks like a real photographed felt and plush toy with visible fur and stitches; never a drawn, painted or outlined illustration. One clear action, subject large and centred, simple background, gentle and friendly, nothing scary. No text, letters, numbers, signs, logos, flags or real people.
+Objects only, no main characters.
+Make every item below as its own image, in this order. If one fails, retry it once.
+
+1. Three soft wooden toy blocks
+2. A few shiny soap bubbles
+3. A strawberry and another strawberry side by side
+4. A row of beads: red, blue, red, blue
+5. A small pile of apples and a big pile of apples
+6. Five colourful buttons
+7. Three yellow ducks and one blue duck
+8. Three golden stars
+9. A circle, a square and a triangle made of felt
+10. A toy microphone
+11. A red balloon
+12. A little plush frog with a crown holding a spoon
+13. A paint pot with a brush
+14. A small wooden gate on a path
+15. A toy car on a garage lift
+16. A bunch of balloons in many colours
+17. A magnifying glass over a leaf
+18. Two matching picture cards with a heart
+19. Three round felt faces: happy, sad, surprised
+20. A bird nest, a beehive and a fishbowl
+
+When finished, answer in Turkish: how many of the 20 images are ready and which numbers failed.

@@ -1,0 +1,26 @@
+Generate 18 separate images. Images only, no video. Use Nano Banana and spend 0 credits; if it would cost credits, stop and tell me.
+Format: 16:9 landscape.
+Style for all: Same soft 3D plush toy world, materials and warm light as the plush toy town and playground scenes. Everything looks like a real photographed felt and plush toy with visible fur and stitches; never a drawn, painted or outlined illustration. One clear action, subject large and centred, simple background, gentle and friendly, nothing scary. No text, letters, numbers, signs, logos, flags or real people.
+Characters (use the existing ones in this project, same face, colours and outfit): Umi = orange girl kangaroo, pink flower, green scarf. Babi = brown boy kangaroo, yellow scarf. Pip = hedgehog, teal scarf. Toto = green turtle. Lulu = lilac owl with only ONE face. Fox = blue overalls, red cap. Each character appears only once per image, one tail each.
+Make every item below as its own image, in this order. If one fails, retry it once.
+
+1. Umi holds a tray of warm sesame rings in the morning sun
+2. Babi opens a box of berry cupcakes, happy surprise
+3. Umi, Babi and Fox play football together on a sunny field
+4. Umi balances on a rainbow obstacle path
+5. Toto and Pip send a paper boat down a stream
+6. Umi makes pompoms and a paper crane at a craft table
+7. Umi and Babi toast marshmallows by a tent in the moonlight, a small safe campfire
+8. Umi opens a jar and fireflies fly away free
+9. Umi with an umbrella jumps in a puddle
+10. Umi and Lulu mix yellow and blue paint into green
+11. Umi and Pip make a snow bunny
+12. Babi flies a rainbow kite on a windy hill
+13. A baby dinosaur comes out of a spotted egg, Umi and Babi are amazed
+14. A gentle long-neck dinosaur picks leaves for Umi and Pip
+15. A colourful musical toy train crosses a stone bridge, Umi waves from it
+16. Umi and Babi in a rainbow hot air balloon among clouds
+17. Umi looks at a tiny sprout with a big sunflower behind it
+18. Lulu holds a glass prism that makes a rainbow in a room
+
+When finished, answer in Turkish: how many of the 18 images are ready and which numbers failed.

@@ -1,0 +1,30 @@
+Generate 22 separate images. Images only, no video. Use Nano Banana and spend 0 credits; if it would cost credits, stop and tell me.
+Format: 16:9 landscape.
+Style for all: Same soft 3D plush toy world, materials and warm light as the plush toy town and playground scenes. Everything looks like a real photographed felt and plush toy with visible fur and stitches; never a drawn, painted or outlined illustration. One clear action, subject large and centred, simple background, gentle and friendly, nothing scary. No text, letters, numbers, signs, logos, flags or real people.
+Characters (use the existing ones in this project, same face, colours and outfit): Umi = orange girl kangaroo, pink flower, green scarf. Babi = brown boy kangaroo, yellow scarf. Pip = hedgehog, teal scarf. Toto = green turtle. Lulu = lilac owl with only ONE face. Fox = blue overalls, red cap. Each character appears only once per image, one tail each.
+Make every item below as its own image, in this order. If one fails, retry it once.
+
+1. Umi shares a red apple with Babi
+2. A gentle lion smiles at a tiny mouse on his paw
+3. Umi helps Pip find a lost blue scarf in the town square
+4. Umi and Toto join two small wooden bridges over a bay
+5. All friends (Umi, Babi, Pip, Toto) share food on a picnic blanket
+6. Umi and Lulu paint a rainbow on a grey wall
+7. Umi waits beside a flower pot with a tiny sprout
+8. A brave little toy sailboat on friendly waves
+9. Umi gives back a basket of acorns to a small squirrel
+10. Umi and Babi in a toy rocket flying to a bright star
+11. Umi thanks a flower and new flowers bloom around her
+12. Umi and Lulu tidy a small treehouse room
+13. A smiling water drop slides down a leaf to a stream
+14. A shy butterfly with special coloured wings among flowers
+15. Fox plays a small leaf flute, birds listen
+16. Night: the moon and stars above a small bed with a blanket, calm
+17. Night: a sleepy train made of clouds with soft lights
+18. Night: a small owl on a branch by a window, calm
+19. Night: a tiny yawning star lies on a cloud bed
+20. Night: small lanterns float on a still pond
+21. Umi looks for a rainbow in grey clouds, a colour peeks out
+22. Night: Umi tucks a sleepy smiling moon under a blanket
+
+When finished, answer in Turkish: how many of the 22 images are ready and which numbers failed.

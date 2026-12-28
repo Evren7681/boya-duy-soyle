@@ -1,0 +1,30 @@
+Generate 22 separate images. Images only, no video. Use Nano Banana and spend 0 credits; if it would cost credits, stop and tell me.
+Format: 16:9 landscape.
+Style for all: Same soft 3D plush toy world, materials and warm light as the plush toy town and playground scenes. Everything looks like a real photographed felt and plush toy with visible fur and stitches; never a drawn, painted or outlined illustration. One clear action, subject large and centred, simple background, gentle and friendly, nothing scary. No text, letters, numbers, signs, logos, flags or real people.
+Characters (use the existing ones in this project, same face, colours and outfit): Umi = orange girl kangaroo, pink flower, green scarf. Babi = brown boy kangaroo, yellow scarf. Pip = hedgehog, teal scarf. Toto = green turtle. Lulu = lilac owl with only ONE face. Fox = blue overalls, red cap. Each character appears only once per image, one tail each.
+Make every item below as its own image, in this order. If one fails, retry it once.
+
+1. Baker Umi laughs beside a big bouncing strawberry cake
+2. Vet Umi cares for Pip, who sneezes a cloud of colourful flowers
+3. Astronaut Umi and Toto float near a honey-yellow moon
+4. Firefighter Umi sprays a rainbow of water from a hose
+5. Captain Umi with a toy telescope on a small boat, a dolphin jumping
+6. Gardener Umi looks up at a giant sunflower
+7. Umi conducts a small forest band: Pip with a drum, Toto with a xylophone
+8. Umi builds a soft cloud bridge to Lulu's treehouse, Toto waits below
+9. Umi tickles a big candy-coloured drum that giggles
+10. Umi and Pip fall asleep under gentle fireflies at night
+11. Umi and Babi laugh beside a lemon cake in a kitchen
+12. Umi and Babi open a giant picnic basket
+13. A striped sock puppet dances on a velvet theatre stage, Umi watches
+14. A tiny sleepy green dragon sneezes soap bubbles, Umi and Toto smile
+15. Fluffy round sheep hop over a low farm fence, Umi watches
+16. Little ducks in colourful hats walk in a line by a pond
+17. A smiling plush whale blows soap bubbles in the sea
+18. Small red crabs play music on seashells on the sand
+19. Umi and Toto in a star rocket beside a ringed planet spinning its ring like a hoop
+20. Umi and Lulu share milk and cookies with a smiling moon
+21. Square 1:1 image, plain cream background, full body: Umi as an astronaut in a white felt suit, helmet open, real plush toy look
+22. Square 1:1 image, plain cream background, full body: Umi as a firefighter with a red felt helmet and red jacket, real plush toy look
+
+When finished, answer in Turkish: how many of the 22 images are ready and which numbers failed.
