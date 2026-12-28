@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-28.130` (3D Umi/Babi + iPhone video düzeltmesi); 2026-12-28'de yayınlandı, 195 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-28.131` (Sprint 40) |
+| **Canlıda** | `2026-12-28.131` (Sprint 40); 2026-12-28'de yayınlandı, 196 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
 | **`main` üzerinde** | `.131` (166 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
