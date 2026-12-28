@@ -36,6 +36,7 @@ const YOUNG=/^(album|home|tales|atelier|listen|calm|kahraman|tema|feel|mtrace|dr
       await p.evaluate(k=>BDS_AT7.open(k),k);await p.waitForTimeout(700);await scan('atölye '+k);await kid('atölye '+k,true)}
     // Keşif sekmeleri
     await p.evaluate(()=>__t.show('kesif'));await p.waitForTimeout(600);await scan('keşif kapıları');
+    /* Sprint 39 · K1: 3–4 yaşta eski odalar "Bütün odalar" arkasında; açıp hepsini tara */if(await p.$('#ksHepsi')){await p.click('#ksHepsi');await p.waitForTimeout(300);await scan('keşif bütün odalar')}
     for(const c of await p.evaluate(()=>[...document.querySelectorAll('#kesif [data-kscat]')].map(e=>e.dataset.kscat))){if(await p.isVisible('#ksDoors'))await p.click('#ksDoors');await p.click(`#kesif [data-kscat="${c}"]`);await p.waitForTimeout(250);await scan('keşif '+c)}
     // Kukla sahnesi
     await p.evaluate(()=>__t.show('kukla'));await p.waitForTimeout(600);

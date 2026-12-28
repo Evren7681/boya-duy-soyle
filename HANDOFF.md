@@ -7,13 +7,22 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-27.127` (Sprint 38); 2026-12-28'de yayınlandı, 111 dosya md5 eşleşti (kullanıcı, fırça testi makine kaynaklı düşerken onayladı) |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.127` (163 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-28.128` (Sprint 39 + Studio S34–S39) |
+| **`main` üzerinde** | `.128` (164 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
-0. **Studio S34–S39 içe aktarma (main'de, sürüm artmadı; sonraki sürümle yayına çıkar)**
+1. **`.128` Sprint 39 (kullanıcı: "Başla" → K1 + 4. madde dahil)**
+   - **1 Keşif'e 6 yeni oda** (`content/kesif.json`, 30 oda / 363 kart): ruzgar (S34), elma (S35), dere (S36), kelebek (S37), fener (S38), papatya (S39); her birinde iki grup (dostlar + eşyalar), rozetli / numaralı festival sahne ve çıkartmaları alınmadı. "Umi soruyor" yeni odalarda da çalışır; komşu oda (`atolye38` `KOMSU`, tek yön): ruzgar→ekspres, elma→carsi, dere→liman, kelebek→gozlem, fener→agacev, papatya→elma.
+   - **K1 kapı düzeni** (`kesif-ekran.js` `YENI_ODA`): üstte "Yeni dünyalar" şeridi (6 büyük kapı), altta "Bütün odalar". 3–4 yaşta ilk ekranda yalnız 6 yeni kapı + büyük `#ksHepsi`; açılan liste Keşif'ten çıkana kadar açık kalır. Testler: 3–4 yaşta önce `#ksHepsi`'ye dokunur (akış uyarlaması; denetimler aynı).
+   - **2 "Yeni!" rafı ve çıkartma:** `atolye37` `YENI`/`DUNYA`/`PG` S34–S39 ile; ebeveyn "Bu ay yeni" 12 dünya.
+   - **3 Masal "Kâğıt Tekne Yolculuğu"** (`atolye39.js`, `kagit_tekne`, TALES'e çalışma anında): 4 sahne (boat, duck, butterfly, star), 2 soru; arka plan yeni odaların Studio sahneleri (`taleScene` sarılı, `kesif-svg.js` gecikmeli; yoksa masalın kendi göğü).
+   - **A Akşam fener yürüyüşü:** uyku ritüelinin "bugünün 3 kelimesi" fenerlerde (`ritWordsShow` sarılı, `.rit-fener`); kendiliğinden sırayla yanar, dokununca hemen yanar ve kelime söylenir; üçü yanınca ateşböcekleri. Ritüel bekletilmez.
+   - **B Piknik sepeti:** Papatya odasında "Piknik Sepeti" kartları `#ksSepet`'e girer (4 yuva, `#spYeni`), kayıt `P.at39.sepet`; ebeveyn `#pPiknik` evde gerçek sepet önerisi.
+   - **Düzeltme (atolye37, Sprint 37'den kalma):** "Yeni!" rafı sayfa seçimini yazarken bütün profili hemen kaydediyordu; modül geç yüklenince dışarıdan yazılmış profili (testte dünkü kayıt) eziyordu (`gunluk` yükte düştü). Artık seçim yalnız bellekte, bir sonraki olağan kayıtla saklanır.
+   - **4 Test süresi (ölçüldü, alınmadı):** yalnız azaltılmış hareket: erisim 183 → 172 sn, yol 96 → 87 sn (%6–10). Bekleme de "sakinleşince" kısaltılınca `yol` (12 sn'lik boşta ipucu) ve `erisim` düştü. Küçük kazanç için testlerin normal (hareketli) görünümü sınamaktan vazgeçmesine değmedi.
+0. **Studio S34–S39 içe aktarma (Sprint 39 ile `.128`'de yayına çıkar)**
    - 6 paket, 300 varlık, 0 red; kod yok, çalıştırılmadı. Şartnameye aykırı: paket başına 33–35 (rozet çıkartmaları, adlarda üretim numarası, tema klasörsüz sayfa); şartname Studio'ya henüz iletilmedi.
    - Boyama 660 → 780 (12 yeni tema `tools/studio-boyama.mjs` `TEMA`'da: windmill_hill→weather, kite_meadow→air, apple_orchard→fruits, jam_kitchen/daisy_tea_house→kitchen, paper_boat_stream→water, bridge_workshop/lantern_workshop→makers, butterfly_conservatory/firefly_trail→bugs, dewdrop_garden→plants, picnic_meadow→meals). `adTemiz` genişletildi (arma, milestone, icon, pose, jübile, baştaki/sondaki bağlaç).
    - **Bekleyen:** S34–S39 çıkartma/sahneleri Keşif'e alınmadı, `atolye37` "Yeni!" rafına eklenmedi (Keşif odası olmadan sayfa bitince çıkartma veremez; ikisi birlikte yapılmalı).
@@ -395,7 +404,8 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
-- **Yeni (.127 sonrası):** (1) test süresi: testleri "azaltılmış hareket" ile çalıştırmak (geçişler kısalır; hareketi sınayan birkaç test eski hâliyle kalır) — karar gerekli; (2) Studio'ya şartnameyi iletmek, sonraki paketi raporla denetlemek; (3) yeni dünyalarda kısa masal ya da oda oyunu (S24–S33 sahneleri hazır).
+- **Yeni (.128 sonrası):** (1) Studio'ya `docs/STUDIO-SARTNAME.md`'yi iletmek (her pakette hâlâ 33–35 aykırı dosya); (2) Keşif odaları için ikinci masal ya da "Umi soruyor"un sesli sürümü (5–7: kelimeyi söyle, Umi bulsun); (3) Keşif'in 30 odası büyüdükçe ebeveyn panelinde oda/hafta özeti sadeleştirmesi.
+- **Önceki (.127 sonrası):** (1) test süresi: testleri "azaltılmış hareket" ile çalıştırmak (geçişler kısalır; hareketi sınayan birkaç test eski hâliyle kalır) — karar gerekli; (2) Studio'ya şartnameyi iletmek, sonraki paketi raporla denetlemek; (3) yeni dünyalarda kısa masal ya da oda oyunu (S24–S33 sahneleri hazır).
 - **Önceki (.126 sonrası):** (1) test hızı: en yavaş 15 testteki sabit beklemeleri koşula çevirmek (ölçüldü: sürenin yarısı bekleme); (2) Studio'ya geri bildirim: rozet/kilometre taşı çıkartmaları ve adlardaki zorluk etiketleri pakete hiç girmesin (şartnameye satır); (3) yeni dünyalarda kısa bir masal ya da oda oyunu (S24–S33 sahneleri hazır).
 - **Önceki (.125 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) test hızı ikinci adım: `s5-ortak` 1300 ms beklemeyi koşula bağlamak ve en yavaş 10 testin kendi beklemelerini ölçmek; (3) kardeş selamlarını Hazinem'de küçük bir "posta kutusu" olarak toplamak (O2, istenirse).
 - **Önceki (.124 sonrası):** (1) aile denemesi notlarına göre düzeltme turu; (2) kardeş selamına cevap verme (iki yönlü kısa sesli mektup) ve ebeveyne selamları dinleme/silme yeri; (3) test takımını gerçekten kısaltmak: en yavaş 15 testte tarayıcıyı ve sayfayı paylaşmak (bölme işe yaramadı, ölçüldü).

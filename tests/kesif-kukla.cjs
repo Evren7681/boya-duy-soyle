@@ -9,13 +9,16 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
       if(g.h<72)fail(vp.width+': başla düğmesi küçük '+g.h);if(!g.vis)fail(vp.width+': başla düğmesi ilk ekranda görünmüyor');if(g.over)fail(vp.width+': giriş yatay taşma');await c.close()}
     const p=await open({b,U,errs,age:4,vp,noHide:true});await E(p,()=>__t.show('kesif'));await p.waitForSelector('#kesif .ks-door',{timeout:8000});
     // Sprint 14 · K2: önce 18 oda kapısı (≥96 px, taşmasız), kapı odayı açar
+    /* Sprint 39 · K1: 3–4 yaşta ilk ekranda 6 yeni dünya + büyük "Bütün odalar" (≥96 px); dokununca 30 kapının hepsi */
+    {const h=await E(p,()=>{const L=[...document.querySelectorAll('#kesif .ks-door')],b=document.getElementById('ksHepsi');return {n:L.length,yeni:L.filter(x=>x.classList.contains('yeni')).length,b:b?Math.min(b.getBoundingClientRect().width,b.getBoundingClientRect().height):0}});
+      if(h.n!==6||h.yeni!==6)fail(vp.width+': 4 yaşta ilk ekranda 6 yeni dünya beklenirdi: '+h.n+'/'+h.yeni);if(h.b<96)fail(vp.width+': Bütün odalar düğmesi küçük '+h.b);await p.click('#ksHepsi');await p.waitForTimeout(300)}
     const d=await E(p,()=>{const L=[...document.querySelectorAll('#kesif .ks-door')].map(b=>{const r=b.getBoundingClientRect();return Math.min(r.width,r.height)});return {n:L.length,min:Math.min(...L),over:document.documentElement.scrollWidth>innerWidth+1,room:!document.getElementById('ksRoom').hidden}});
-    if(d.n!==24)fail(vp.width+': kapı sayısı '+d.n);/* Sprint 37: S24–S33 ile 6 yeni oda (18 → 24) */if(d.min<96)fail(vp.width+': kapı küçük '+d.min);if(d.over)fail(vp.width+': kapı ızgarası yatay taşma');if(d.room)fail(vp.width+': oda kapı seçilmeden açık');
+    if(d.n!==30)fail(vp.width+': kapı sayısı '+d.n);/* Sprint 37: S24–S33 ile 6 yeni oda (18 → 24); Sprint 39: S34–S39 ile 30 */if(d.min<96)fail(vp.width+': kapı küçük '+d.min);if(d.over)fail(vp.width+': kapı ızgarası yatay taşma');if(d.room)fail(vp.width+': oda kapı seçilmeden açık');
     await p.click('#kesif .ks-door');await p.waitForSelector('#kesif [data-ksk] svg',{timeout:8000});
     const m=await E(p,()=>{const L=[...document.querySelectorAll('#kesif .ks-item')].map(b=>{const r=b.getBoundingClientRect();return {w:r.width,h:r.height}});
       return {doorsHidden:document.getElementById('ksDoorsW').hidden,item:Math.min(...L.map(x=>Math.min(x.w,x.h))),over:document.documentElement.scrollWidth>innerWidth+1,back:document.getElementById('ksDoors').getBoundingClientRect()}});
     if(!m.doorsHidden)fail(vp.width+': oda açılınca kapılar gizlenmedi');if(Math.min(m.back.width,m.back.height)<64)fail(vp.width+': Odalar düğmesi küçük');if(m.item<96)fail(vp.width+': kart küçük '+m.item);if(m.over)fail(vp.width+': keşif yatay taşma');await p.close()}
-  const p=await open({b,U,errs,age:6,noHide:true});await E(p,()=>__t.show('kesif'));await p.click('#kesif .ks-door');await p.waitForSelector('#kesif [data-ksk] svg',{timeout:8000});
+  const p=await open({b,U,errs,age:6,noHide:true});await E(p,()=>__t.show('kesif'));/* Sprint 39 · K1: ilk kapı artık yeni dünya; bu denetim Denizaltı odasınındır */await p.click('#kesif [data-kscat=denizalti]');await p.waitForSelector('#kesif [data-ksk] svg',{timeout:8000});
   const c0=await p.textContent('#kesif .ks-cnt');if(!/^0\/6$/.test(c0.trim()))fail('ilk sayaç '+c0);
   await open.clr(p);await p.click('#kesif [data-ksk]');await p.waitForTimeout(300);
   const c1=await p.textContent('#kesif .ks-cnt');if(c1.trim()!=='1/6')fail('sayaç artmadı '+c1);const s1=(await open.said(p));if(!/Clownfish|clownfish/.test(s1)||!/Palyaço/i.test(s1))fail('iki dilli dinleme yok: '+s1);

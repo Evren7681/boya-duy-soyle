@@ -9,12 +9,15 @@
 (function(){'use strict';
   if(typeof P==='undefined'||typeof CPICS!=='function')return;
   const $a=id=>document.getElementById(id);
-  const YENI=['S24','S25','S26','S27','S28','S29','S30','S31','S32','S33'];
+  const YENI=['S24','S25','S26','S27','S28','S29','S30','S31','S32','S33','S34','S35','S36','S37','S38','S39'];/* Sprint 39: S34–S39 */
   /* paket → dünya (Keşif odası) ve o paketin Keşif kart grupları */
   const DUNYA=[['liman','Liman & Okyanus','Harbor & Ocean',['S24','S28']],['sato','Masal Şatosu','Fairy Castle',['S25']],['carsi','Çiçekçi & Pastane','Flowers & Bakery',['S26','S27']],
-    ['ekspres','Bulut Ekspresi & Balonlar','Cloud Express & Balloons',['S29','S31']],['agacev','Ağaç Ev & Yıldız Kampı','Treehouse & Star Camp',['S30','S32']],['comlek','Çömlek & Mozaik','Pottery & Mosaic',['S33']]];
+    ['ekspres','Bulut Ekspresi & Balonlar','Cloud Express & Balloons',['S29','S31']],['agacev','Ağaç Ev & Yıldız Kampı','Treehouse & Star Camp',['S30','S32']],['comlek','Çömlek & Mozaik','Pottery & Mosaic',['S33']],
+    ['ruzgar','Rüzgâr Tepesi','Windmill Hill',['S34']],['elma','Elma Bahçesi & Reçel','Apple Orchard & Jam',['S35']],['dere','Kâğıt Tekne Deresi','Paper Boat Stream',['S36']],
+    ['kelebek','Kelebek Serası','Butterfly Garden',['S37']],['fener','Fener & Ateşböceği','Lanterns & Fireflies',['S38']],['papatya','Papatya Çay Evi & Piknik','Daisy Tea House & Picnic',['S39']]];
   const PG={S24:[['liman',0],['liman',1]],S28:[['liman',2]],S25:[['sato',0],['sato',1]],S26:[['carsi',0],['carsi',1]],S27:[['carsi',2]],S29:[['ekspres',0],['ekspres',1]],S31:[['ekspres',2]],
-    S30:[['agacev',0]],S32:[['agacev',1],['agacev',2]],S33:[['comlek',0],['comlek',1]]};
+    S30:[['agacev',0]],S32:[['agacev',1],['agacev',2]],S33:[['comlek',0],['comlek',1]],
+    S34:[['ruzgar',0],['ruzgar',1]],S35:[['elma',0],['elma',1]],S36:[['dere',0],['dere',1]],S37:[['kelebek',0],['kelebek',1]],S38:[['fener',0],['fener',1]],S39:[['papatya',0],['papatya',1]]};
   const st=()=>{P.at37=P.at37||{};return P.at37};
   const havuz=()=>{try{return CPICS().filter(x=>x&&x.studio&&YENI.includes(x.studio)&&ageOK(x))}catch(e){return []}};
   const dunyaOf=s=>DUNYA.find(w=>w[3].includes(s));
@@ -29,7 +32,7 @@
     const on=S.oner&&dunyaOf((S.oner.s||[])[0]);const one=on?karis(H.filter(x=>on[3].includes(x.studio)&&!P.done.includes(x.id)),r):[];
     const yeni=karis(H.filter(x=>!dun.includes(x.id)&&!P.done.includes(x.id)),r),diger=karis(H,r);
     const ids=[];for(const x of one.concat(yeni,diger)){if(ids.length>=n)break;if(!ids.includes(x.id))ids.push(x.id)}
-    S.raf={d:bugun,n,ids,once:dun};try{save()}catch(e){}return ids}
+    S.raf={d:bugun,n,ids,once:dun};/* Sprint 39: ayrıca kaydetme; bir sonraki olağan kayıtla saklanır (geç yüklenen modülün profili üstüne yazma yarışı, tests/gunluk) */return ids}
   function raf(){const g=$a('groups');if(!g||!P)return;let c=$a('yeniRaf');const q=($a('picQ')&&$a('picQ').value||'').trim();const ids=q?[]:rafSec();
     if(!ids.length){if(c)c.remove();return}
     /* 3–4 yaşta raf resimlerin altında: ilk boyama resimleri ilk ekranda kalsın (tests/yas.cjs); 5–7 yaşta kategorilerin üstünde */

@@ -1114,6 +1114,208 @@
      ]
     }
    ]
+  },
+  {
+   "id": "ruzgar",
+   "ad": "Rüzgâr Tepesi",
+   "en": "Windmill Hill",
+   "ikon": "S34/ui/icons/windmill_blades_icon.svg",
+   "sahne": "S34/scenes/scene_sunny_windmill_hill.svg",
+   "pencere": "Güneşli Değirmen Tepesi",
+   "gruplar": [
+    {
+     "ad": "Çayır Dostları",
+     "alt": "Rüzgârda uçan dostlara dokun, adlarını dinle.",
+     "kartlar": [
+      "S34/stickers/stk_wnd_breeze_bee.svg",
+      "S34/stickers/stk_wnd_cloud_bird.svg",
+      "S34/stickers/stk_wnd_happy_swallow.svg",
+      "S34/stickers/stk_wnd_meadow_bunny.svg",
+      "S34/stickers/stk_wnd_pond_dragonfly.svg",
+      "S34/stickers/stk_wnd_ribbon_butterfly.svg"
+     ]
+    },
+    {
+     "ad": "Uçurtma Atölyesi",
+     "alt": "Uçurtma ve rüzgâr oyuncaklarına dokun.",
+     "kartlar": [
+      "S34/stickers/stk_kit_color_pinwheel.svg",
+      "S34/stickers/stk_kit_flower_fence.svg",
+      "S34/stickers/stk_kit_rainbow_kite.svg",
+      "S34/stickers/stk_kit_ribbon_windsock.svg",
+      "S34/stickers/stk_kit_windmill_blades.svg",
+      "S34/stickers/stk_kit_wooden_spool.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "elma",
+   "ad": "Elma Bahçesi & Reçel",
+   "en": "Apple Orchard & Jam",
+   "ikon": "S35/ui/icons/apple_orchard_icon.svg",
+   "sahne": "S35/scenes/scene_sunny_apple_orchard.svg",
+   "pencere": "Güneşli Elma Bahçesi",
+   "gruplar": [
+    {
+     "ad": "Bahçe Dostları",
+     "alt": "Bahçedeki dostlara dokun, adlarını dinle.",
+     "kartlar": [
+      "S35/stickers/stk_orc_apple_squirrel.svg",
+      "S35/stickers/stk_orc_cinnamon_bunny.svg",
+      "S35/stickers/stk_orc_garden_hedgehog.svg",
+      "S35/stickers/stk_orc_honey_bee.svg",
+      "S35/stickers/stk_orc_kitchen_kitten.svg",
+      "S35/stickers/stk_orc_robin_bird.svg"
+     ]
+    },
+    {
+     "ad": "Reçel Mutfağı",
+     "alt": "Mutfaktaki eşyalara dokun, adlarını dinle.",
+     "kartlar": [
+      "S35/stickers/stk_jam_berry_apple_jar.svg",
+      "S35/stickers/stk_jam_copper_jam_pot.svg",
+      "S35/stickers/stk_jam_harvest_ladder.svg",
+      "S35/stickers/stk_jam_red_apple_basket.svg",
+      "S35/stickers/stk_jam_warm_apple_pie.svg",
+      "S35/stickers/stk_jam_wooden_spoon.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dere",
+   "ad": "Kâğıt Tekne Deresi",
+   "en": "Paper Boat Stream",
+   "ikon": "S36/ui/icons/paper_boat_icon.svg",
+   "sahne": "S36/scenes/scene_sunny_paper_boat_stream.svg",
+   "pencere": "Güneşli Dere",
+   "gruplar": [
+    {
+     "ad": "Dere Dostları",
+     "alt": "Derede yaşayan dostlara dokun.",
+     "kartlar": [
+      "S36/stickers/stk_str_blue_dragonfly.svg",
+      "S36/stickers/stk_str_happy_otter.svg",
+      "S36/stickers/stk_str_kingfisher_bird.svg",
+      "S36/stickers/stk_str_lily_frog.svg",
+      "S36/stickers/stk_str_pebble_turtle.svg",
+      "S36/stickers/stk_str_yellow_duckling.svg"
+     ]
+    },
+    {
+     "ad": "Köprü Atölyesi",
+     "alt": "Köprü ve teknelere dokun, adlarını dinle.",
+     "kartlar": [
+      "S36/stickers/stk_brg_festival_pennant_flag.svg",
+      "S36/stickers/stk_brg_origami_boat_fleet.svg",
+      "S36/stickers/stk_brg_paper_lantern_string.svg",
+      "S36/stickers/stk_brg_pebble_stepping_pier.svg",
+      "S36/stickers/stk_brg_stream_waterwheel.svg",
+      "S36/stickers/stk_brg_wooden_arch_bridge.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kelebek",
+   "ad": "Kelebek Serası",
+   "en": "Butterfly Garden",
+   "ikon": "S37/ui/icons/butterfly_wing_icon.svg",
+   "sahne": "S37/scenes/scene_sunny_butterfly_conservatory.svg",
+   "pencere": "Cam Kelebek Serası",
+   "gruplar": [
+    {
+     "ad": "Kanatlı Dostlar",
+     "alt": "Seradaki minik dostlara dokun.",
+     "kartlar": [
+      "S37/stickers/stk_bfy_daisy_bumblebee.svg",
+      "S37/stickers/stk_bfy_dewdrop_snail.svg",
+      "S37/stickers/stk_bfy_emerald_cricket.svg",
+      "S37/stickers/stk_bfy_golden_butterfly.svg",
+      "S37/stickers/stk_bfy_morning_dragonfly.svg",
+      "S37/stickers/stk_bfy_spotted_ladybug.svg"
+     ]
+    },
+    {
+     "ad": "Çiğ Damlası Bahçesi",
+     "alt": "Bahçedeki eşyalara dokun, adlarını dinle.",
+     "kartlar": [
+      "S37/stickers/stk_dew_butterfly_feeder.svg",
+      "S37/stickers/stk_dew_glass_dome_house.svg",
+      "S37/stickers/stk_dew_magnifying_bench.svg",
+      "S37/stickers/stk_dew_nectar_flower_arch.svg",
+      "S37/stickers/stk_dew_sparkling_fountain.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fener",
+   "ad": "Fener & Ateşböceği",
+   "en": "Lanterns & Fireflies",
+   "ikon": "S38/ui/icons/paper_lantern_icon.svg",
+   "sahne": "S38/scenes/scene_cozy_firefly_trail.svg",
+   "pencere": "Akşam Ateşböceği Patikası",
+   "gruplar": [
+    {
+     "ad": "Akşam Dostları",
+     "alt": "Patikadaki dostlara dokun, adlarını dinle.",
+     "kartlar": [
+      "S38/stickers/stk_lnt_glowing_firefly.svg",
+      "S38/stickers/stk_lnt_golden_moth.svg",
+      "S38/stickers/stk_lnt_jar_frog.svg",
+      "S38/stickers/stk_lnt_lantern_owlet.svg",
+      "S38/stickers/stk_lnt_sleepy_badger.svg",
+      "S38/stickers/stk_lnt_trail_hedgehog.svg"
+     ]
+    },
+    {
+     "ad": "Fener Atölyesi",
+     "alt": "Fener ve patika eşyalarına dokun.",
+     "kartlar": [
+      "S38/stickers/stk_ffly_lantern_craft_bench.svg",
+      "S38/stickers/stk_ffly_meadow_firefly_jar.svg",
+      "S38/stickers/stk_ffly_starry_lantern_string.svg",
+      "S38/stickers/stk_ffly_warm_tea_table.svg",
+      "S38/stickers/stk_ffly_wooden_trail_sign.svg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "papatya",
+   "ad": "Papatya Çay Evi & Piknik",
+   "en": "Daisy Tea House & Picnic",
+   "ikon": "S39/ui/icons/daisy_teapot_icon.svg",
+   "sahne": "S39/scenes/scene_sunlit_daisy_tea_house.svg",
+   "pencere": "Papatyalı Çay Evi",
+   "gruplar": [
+    {
+     "ad": "Çay Evi Dostları",
+     "alt": "Çay evindeki dostlara dokun.",
+     "kartlar": [
+      "S39/stickers/stk_dth_berry_hedgehog.svg",
+      "S39/stickers/stk_dth_cookie_squirrel.svg",
+      "S39/stickers/stk_dth_daisy_bunny.svg",
+      "S39/stickers/stk_dth_honey_bumblebee.svg",
+      "S39/stickers/stk_dth_picnic_butterfly.svg",
+      "S39/stickers/stk_dth_teapot_songbird.svg"
+     ]
+    },
+    {
+     "ad": "Piknik Sepeti",
+     "alt": "Piknik eşyalarına dokun, adlarını dinle.",
+     "kartlar": [
+      "S39/stickers/stk_pic_checkered_blanket.svg",
+      "S39/stickers/stk_pic_daisy_flower_crown.svg",
+      "S39/stickers/stk_pic_daisy_teapot.svg",
+      "S39/stickers/stk_pic_garden_parasol.svg",
+      "S39/stickers/stk_pic_honey_cookie_plate.svg",
+      "S39/stickers/stk_pic_strawberry_basket.svg"
+     ]
+    }
+   ]
   }
  ]
 }

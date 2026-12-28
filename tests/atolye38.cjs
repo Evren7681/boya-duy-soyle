@@ -36,7 +36,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   if(await p.$('#pKesif')){const t=await p.textContent('#pKesif');if(!/1 kez/.test(t)||!/Liman/.test(t))fail('Keşif kartı özeti: '+t.slice(0,160));if(!/Where is the/.test(t))fail('evde oyun önerisi yok');if((await p.$$('#pKesif .pks-k')).length!==3)fail('3 kelime listelenmedi')}
   await p.close();
   // 3 yaş: büyük düğme; hiç oynamamış çocukta ebeveyn kartı yok
-  {const q=await open({b,U,errs,age:3,noHide:true});await E(q,async()=>{await BDS_GEC.ready;__t.show('kesif')});await W(q,800);await q.click('[data-kscat="sato"]');await W(q,1200);
+  {const q=await open({b,U,errs,age:3,noHide:true});await E(q,async()=>{await BDS_GEC.ready;__t.show('kesif')});await W(q,800);/* Sprint 39 · K1: 3 yaşta eski odalar "Bütün odalar" arkasında */if(await q.$('#ksHepsi'))await q.click('#ksHepsi');await q.click('[data-kscat="sato"]');await W(q,1200);
     if(!(await q.$('#ksOyna'))||await boy(q,'#ksOyna')<96)fail('3 yaşta Oyna düğmesi yok ya da küçük');
     await E(q,()=>{localStorage.setItem('bds_pkat','{}');__t.show('parent')});await W(q,1800);if(await q.$('#pKesif'))fail('hiç oynamamışken Keşif kartı çıktı');await q.close()}
   await b.close();srv.stop();if(errs.length){console.log('HATA atolye38:\n - '+errs.join('\n - '));process.exit(1)}console.log('atolye38: tamam')})().catch(e=>{console.error(e);process.exit(1)});

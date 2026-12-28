@@ -2,13 +2,13 @@
 
 Üreten: `node tools/katalog-cikar.mjs` · Denetim: `node tools/katalog-cikar.mjs --denetle` (testte `tests/katalog.cjs`)
 
-## Etkinlik sayıları (toplam 1377)
+## Etkinlik sayıları (toplam 1378)
 
 | Tür | Sayı |
 |---|---|
 | coloring | 1108 |
 | step_drawing | 15 |
-| tale | 46 |
+| tale | 47 |
 | picture_book | 10 |
 | song | 21 |
 | word_unit | 20 |
@@ -28,8 +28,8 @@
 ## Alan becerisine göre (bir etkinlik birden çok alanda olabilir)
 
 - sanat: 1157
-- türkçe: 938
-- sosyal: 192
+- türkçe: 939
+- sosyal: 193
 - fen: 124
 - hareket ve sağlık: 118
 - müzik: 35
@@ -37,9 +37,9 @@
 
 ## Yaş bandına göre
 
-- 3-4: 872 etkinlik
-- 5: 949 etkinlik
-- 6-7: 625 etkinlik
+- 3-4: 873 etkinlik
+- 5: 950 etkinlik
+- 6-7: 626 etkinlik
 
 ## Kelime listesi (taslak)
 

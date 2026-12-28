@@ -10,7 +10,8 @@
   const $a=id=>document.getElementById(id);
   const SORU=3;
   /* aynı konudaki oda (iki yönlü); tabloda yoksa en az gezilmiş oda */
-  const KOMSU={liman:'denizalti',denizalti:'liman',sato:'masal',masal:'sato',carsi:'esnaf',esnaf:'carsi',ekspres:'uzay',uzay:'ekspres',agacev:'gozlem',gozlem:'agacev',comlek:'muze',muze:'comlek'};
+  const KOMSU={liman:'denizalti',denizalti:'liman',sato:'masal',masal:'sato',carsi:'esnaf',esnaf:'carsi',ekspres:'uzay',uzay:'ekspres',agacev:'gozlem',gozlem:'agacev',comlek:'muze',muze:'comlek',
+    /* Sprint 39: yeni dünyalar (tek yön; eski çiftler değişmez) */ruzgar:'ekspres',elma:'carsi',dere:'liman',kelebek:'gozlem',fener:'agacev',papatya:'elma'};
   const st=()=>{P.at38=P.at38||{};P.at38.log=P.at38.log||[];return P.at38};
   const oda=()=>{const r=$a('ksRoom');return r&&!r.hidden?r.dataset.room:null};
   const kat=id=>KESIF.find(c=>c.id===id);

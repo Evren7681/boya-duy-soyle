@@ -3757,6 +3757,11 @@ html.quiet #kesif .ks-gh small{display:none}
 @media (min-width:700px){#kesif .ks-doors{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}}
 #kesif .ks-door{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:112px;padding:8px 6px;border:3px solid #7aa6e8;border-radius:22px;background:#fff;color:var(--ks-ink);font:inherit;cursor:pointer;touch-action:manipulation}
 #kesif .ks-door.on{border-color:var(--ks-line);background:var(--ks-cream)}
+/* Sprint 39 · K1 yeni dünyalar şeridi + 3–4 yaşta "Bütün odalar" */
+#kesif .ks-yh{display:inline-block;margin:6px 2px 6px;padding:4px 14px;border-radius:999px;background:#fffaf0;font-size:17px;color:var(--ks-ink)}#kesif .ks-yh small{font-size:13px;opacity:.8;margin-left:4px}#kesif .ks-yh2{margin-top:14px}
+#kesif .ks-yeni .ks-door{min-height:128px;border-color:#f0b429;background:#fffaf0}#kesif .ks-yeni .ks-door.on{background:var(--ks-cream)}
+#kesif .ks-hepsi{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:100px;margin:6px 0 12px;border:3px dashed #7aa6e8;border-radius:22px;background:#fff;color:var(--ks-ink);font:inherit;font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation}
+#kesif .ks-hepsi .ks-bi{width:34px;height:34px}#kesif .ks-hepsi:active{transform:scale(.97)}
 #kesif .ks-door.last{box-shadow:0 0 0 4px #ffd84d}
 #kesif .ks-door:active{transform:scale(.96)}
 #kesif .ks-di svg{width:52px;height:52px;display:block}
@@ -4532,3 +4537,23 @@ html.quiet .yr-p small,html.quiet .yr-h small{display:none}
 html.quiet .ks-oyna small,html.quiet .ks-soru small{display:none}
 .pks-l{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.pks-k{background:#f1f8ff;border-radius:10px;padding:3px 8px;font-size:14px}
 .pks-o{margin:6px 0 0;font-size:14px;background:#fff7df;border-radius:12px;padding:6px 10px}.pks-o small{display:block;opacity:.8}
+/* Sprint 39 · masal arka planı (Studio sahnesi), akşam fener yürüyüşü, piknik sepeti */
+#tlStage.tk-st>svg.tk-bg{z-index:0}
+.rit-fener .rit-wi{position:relative;cursor:pointer;touch-action:manipulation;min-width:100px;min-height:100px}
+.rit-fener .rf-l{display:block;width:44px;height:58px;margin-bottom:2px}.rit-fener .rf-sv{width:100%;height:100%;display:block}
+.rit-fener .rf-k{fill:#6d5a8a;stroke:#3d2f55;stroke-width:2;transition:fill .6s}
+.rit-fener .rit-wi.yan .rf-k{fill:#ffcc5c;stroke:#e09a1a}.rit-fener .rit-wi.yan{box-shadow:0 0 22px 4px #ffd76a66}
+.rit-fener .rit-wi:focus-visible{outline:4px solid #ffd84d;outline-offset:2px}
+.rf-ates{position:absolute;inset:0;pointer-events:none}.rit-w.rit-fener{position:relative}
+.rf-ates i{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff59d;box-shadow:0 0 10px 3px #fff59daa;animation:rfAt 4s ease-in-out infinite}
+.rf-ates i:nth-child(1){left:8%;top:20%}.rf-ates i:nth-child(2){left:30%;top:6%;animation-delay:.7s}.rf-ates i:nth-child(3){left:55%;top:16%;animation-delay:1.4s}
+.rf-ates i:nth-child(4){left:76%;top:4%;animation-delay:2.1s}.rf-ates i:nth-child(5){left:92%;top:24%;animation-delay:2.8s}
+@keyframes rfAt{0%,100%{transform:translate(0,0);opacity:.3}50%{transform:translate(10px,-14px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.rf-ates i{animation:none;opacity:.8}.rit-fener .rf-k{transition:none}}
+#kesif .ks-sepet .sp-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+#kesif .sp-y{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:110px;padding:6px;border:3px dashed #c9b27a;border-radius:18px;background:#fffaf0;color:var(--ks-ink)}
+#kesif .sp-y.on{border-style:solid;border-color:#e09a1a;background:#fff4cc}#kesif .sp-y b{font-size:13px;text-align:center;line-height:1.15}
+#kesif .sp-i{width:64px;height:64px;display:block}#kesif .sp-i svg{width:100%;height:100%}#kesif .sp-b{font-size:34px;opacity:.45}
+#kesif .sp-ok{margin:10px 0 6px;font-size:17px;color:var(--ks-ink)}#kesif .sp-ok small{margin-left:6px}
+#kesif .sp-yeni{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:100px;border:3px solid #e09a1a;border-radius:20px;background:#fff;color:var(--ks-ink);font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+@media (max-width:420px){#kesif .ks-sepet .sp-l{grid-template-columns:repeat(2,minmax(0,1fr))}}

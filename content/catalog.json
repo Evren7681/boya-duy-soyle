@@ -18,7 +18,7 @@
  "counts": {
   "coloring": 1108,
   "step_drawing": 15,
-  "tale": 46,
+  "tale": 47,
   "picture_book": 10,
   "song": 21,
   "word_unit": 20,
@@ -29,7 +29,7 @@
   "discovery_room": 39,
   "mini_game": 22
  },
- "total": 1377,
+ "total": 1378,
  "activities": [
   {
    "id": "pic_cat",
@@ -22763,6 +22763,29 @@
     "crayons",
     "rainbow",
     "butterfly"
+   ]
+  },
+  {
+   "id": "tale_kagit_tekne",
+   "type": "tale",
+   "title_tr": "Kâğıt Tekne Yolculuğu",
+   "title_en": "The Paper Boat Journey",
+   "source": "data.js TALES",
+   "lesson_tr": "Yardımlaşmak: yolunu kaybedene birlikte yol göstermek",
+   "meb_skill": [
+    "türkçe",
+    "sosyal"
+   ],
+   "age_band": [
+    "3-4",
+    "5",
+    "6-7"
+   ],
+   "words_en": [
+    "boat",
+    "duck",
+    "butterfly",
+    "star"
    ]
   },
   {

@@ -49,14 +49,14 @@
    "en": "star",
    "tr": "yıldız",
    "band": "3-4",
-   "freq": 19,
+   "freq": 20,
    "activities": [
     "pic_star",
     "tale_race",
     "tale_bayram",
+    "tale_kagit_tekne",
     "ptale_rocket_to_kindness_star",
-    "ptale_little_star_finds_bed",
-    "story_fish"
+    "ptale_little_star_finds_bed"
    ]
   },
   {
@@ -105,14 +105,14 @@
    "en": "duck",
    "tr": "ördek",
    "band": "3-4",
-   "freq": 14,
+   "freq": 15,
    "activities": [
     "pic_duck",
     "spic_st2_animals_duck_easy",
     "spic_st2_animals_duck_medium",
     "spic_st2_animals_duck_hard",
     "tale_duckling",
-    "story_fish"
+    "tale_kagit_tekne"
    ]
   },
   {
@@ -1494,7 +1494,7 @@
    "en": "boat",
    "tr": "tekne",
    "band": "5",
-   "freq": 18,
+   "freq": 19,
    "activities": [
     "pic_boat",
     "pic_pk_boat",
@@ -1561,6 +1561,20 @@
    ]
   },
   {
+   "en": "butterfly",
+   "tr": "kelebek",
+   "band": "5",
+   "freq": 11,
+   "activities": [
+    "pic_butterfly",
+    "pic_pk_butterfly",
+    "spic_st2_animals_butterfly_easy",
+    "spic_st2_animals_butterfly_medium",
+    "spic_st2_animals_butterfly_hard",
+    "tale_duvar"
+   ]
+  },
+  {
    "en": "frog",
    "tr": "kurbağa",
    "band": "5",
@@ -1572,20 +1586,6 @@
     "story_rainbow",
     "story_rainyday",
     "song_colors"
-   ]
-  },
-  {
-   "en": "butterfly",
-   "tr": "kelebek",
-   "band": "5",
-   "freq": 10,
-   "activities": [
-    "pic_butterfly",
-    "pic_pk_butterfly",
-    "spic_st2_animals_butterfly_easy",
-    "spic_st2_animals_butterfly_medium",
-    "spic_st2_animals_butterfly_hard",
-    "tale_duvar"
    ]
   },
   {
