@@ -7,12 +7,19 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-28.131` (Sprint 40); 2026-12-28'de yayınlandı, 196 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.131` (166 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-28.132` (Sprint 41) |
+| **`main` üzerinde** | `.132` (167 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.132` Sprint 41 (kullanıcı: "Başla", ebeveyn kartı P1)** — `atolye41.js` (`BDS_AT41`, atolye40'tan sonra), kayıt `P.at41` (log, bina, soy, selam).
+   - **1 Ebeveyn "Kasabada öğrendikleri"** `#pKasaba` (Özet, Keşif kartının altında): bu hafta tanıştığı dostlar, duyduğu kelimeler (karakter resmiyle, söylenenler 🎤), dost kartı n/9, karaktere göre evde tek cümle (`EV`).
+   - **2 Sen söyle** `#k3dSoyle` (yalnız 5–7 + `canMic()`): karakter kelimeyi söyleyince çıkar; app.js `sayCheck` (yıldızlı, cezasız); ≥ 2 yıldızda karakter sevinir, `P.at41.soy`.
+   - **3 Her gün farklı tur:** `turSec()` 6 binadan 3'ünü güne göre seçer, bugün dokunulan binalar sona; `BDS_AT40.TUR` yerinde güncellenir.
+   - **A Dostun selamı** `#hubDost` (ana ekran, ≥ 96 px): dost kartı açılmış ve bugün dokunulmamış karakter "seni özledi: kelime"; dokununca kelime yeniden duyulur, günde bir kez.
+   - **B Tekerleme:** Hazinem açılmış dost kartı (`role=button`) üç kelimeyi ritimle söyler.
+   - **Test:** yeni `tests/atolye41.cjs`; `atolye40` tur denetimi aynı (duraklar sırayla parlar ve adları söylenir), sabit sıra yerine o günün `TUR` dizisine bakar.
 1. **`.131` Sprint 40 (kullanıcı: "Başla", masal adı M1)**
    - **1 "Paylaşan Umi":** `data.js` `bobo` masalı kanguru Umi'ye uyarlandı (ad, ilk sahne `tree`, kapak `apple`, ayıcık yok); `flow3d.js` `MASAL.bobo='orman-piknigi'`.
    - **2 İki yeni masal** (`atolye40.js` `MASALLAR`, TALES'e çalışma anında): `dino_vadi` Dinozor Vadisi (trex, dinoegg, sun, mom; 3D dinozor-vadisi), `pip_dogum` Pip'in Doğum Günü (cake, balloon, partyhat, heart; 3D dogum-gunu). Resim kimlikleri PICS'te olmalı (dino/family/party yok).
