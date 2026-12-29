@@ -6,20 +6,22 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-29.134` (Sprint 43); 2026-12-29'da yayınlandı, 199 dosya md5 eşleşti |
+| **Canlıda** | `2026-12-29.135` (Flow görselleri: 3D ana ekran, açılış, uyku; 91 masal kapağı; 34 Keşif odası); 2026-12-29'da yayınlandı, 343 dosya md5 eşleşti |
 | **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.134` (169 test) |
+| **`main` üzerinde** | `.135` (169 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
-## Bekleyen dal: `flow-gorseller` (Flow görselleri; main'e ALINMADI, yayınlanmadı)
+## Dal: `flow-gorseller` (Flow görselleri) — main'e birleşti, `.135` canlıda (2026-12-29)
 
-`.134` (Sprint 43) alınmış hâlde, main ile çakışmasız. Sürüm numarası artırılmadı, `npx cap sync android` yapılmadı.
+Dal `main`'e ileri sarma ile alındı (00ac135), sürüm `.135`, `npx cap sync android` yapıldı. **Dal silinmedi:** yeni Flow görselleri yine oraya gelecek; bir sonraki alımda önce `main`'i dala al (dal şu an .135'in Umi düzeltmesini ve Android kopyasını içermiyor).
 
 - **Paket sürüm 8** (`src/assets-pack/flow-3d-v1`): `masal-kapaklari/` 91 kapak, `zeminler/` 13 karaktersiz zemin, 22 yeni Keşif sahnesi (`sahneler/oda-*`), `kareler/` 16 kare resim (henüz ekrana bağlı değil), yenilenen 8 sahne. Yeni manifest alanları: `masalKapaklari`, `zeminler[].masallar`, `kesifOdalari`, `kareler`, `anaKasabaDokunmaAlanlari`.
 - **Bağlandı (`flow3d.js`, `styles.css`):** Masallar ekranındaki kartlar ve Bugünün masalı 3D kapaklı (resim gelmezse eski çizim geri döner); 34 Keşif odasının hepsi 3D; masal boyarken karaktersiz zemin (çizim karakterlerin üstüne binmez); masal bitince karakterli sahne ya da kapak ödül olarak açılır.
 - **Kaynaklar:** `gorsel-kaynak/flow/` (uygulamaya girmez): karakter asılları, Flow metinleri ve Flow'da bekleyen 20 videonun hangi dosya adıyla nereye gireceği (`OKU.md`).
 - **Ana ekran, açılış, uyku 3D (`kabuk.js` `f3k`/`TOWN_SPOT3`/`NX3`, `flow3d.js` `ritUyku`/`gece`):** kasaba `sahneler/ana-kasaba.webp` (düğmeler aynı 3×2 hücre), Günün Macerası'nda konunun resmi, selam sahnesi gündüz/gece; açılış `zeminler/acilis-dikey.webp` (yatayda `meydan`) ve yazı logo; Umi'yi Uyut tek resimden (`umi-uyuyor`) 3 adım (`data-adim` 0–3); gece kilidinde aynı resim. Resim gelmezse eski çizim görünür. Dört resim sw.js kurulum listesinde.
-- **Test (2026-12-29, .134 ile birleşik dal, kaynak):** 169 testin 167'si geçti; `dokunma` ve `sprint4` tam koşuda kaldı, tek başına dalda 2/2 geçti. `dokunma` (3 yaş 360px journey, `.tw-sp`) main'de de 2 koşunun 1'inde kalıyor: Harita ekranında ara sıra görülen gerçek örtüşme olabilir, incelenmeli. `sprint4` açılış süresi ölçümü (569 ms > 350) yükte oynak. Derleme ve `test:dist` geçti; yayın paketinde tam takım çalıştırılmadı.
+- **Test (.135, birleşik):** kaynak 168/169 — `gunyol` paralel yükte günün yolu 1. adımında boyama ekranını 5 sn içinde açamadı, tek başına 3/3 geçti; `dokunma` ve `sprint4` bu koşuda geçti. **Yayın paketi 169/169** (bu dal için ilk tam koşu). `test:dist`, `test:server`, dist `acilis` geçti. Çevrimdışı (dist, service worker): internet kesikken ana ekran 3D kasabayla açıldı; `ana-kasaba`, `acilis-dikey`, `meydan`, `umi-uyuyor` önbellekten 200. Canlıda 343 dosya md5 eşleşti; açılış, ana ekran ve Umi'yi Uyut 390x844'te açıldı, JS hatası yok.
+- **Düzeltildi (.135):** `dokunma` 3 yaş 360px Harita'da `.tw-sp` ara sıra `#wmBobo`nun altında kalıyordu: Umi ekran açılırken yerine kayarken bir durağın (ör. `secret_hollow_bunny`) üstünden geçiyordu. `app.js` `wmPlace` Umi'ye yerine oturunca `.yerde` sınıfı verir (kayarken 600 ms, anında 60 ms); `#wMap .wm-bobo:not(.yerde){pointer-events:none}`. 6 denemenin 6'sında örtüşme yok; Umi testleri (bobo-life, bobo-paket01, kasaba-paket, kelime, kod-paketleri, sade, seruven) geçti.
+- **Açık (test oynaklığı):** `sprint4` açılış süresi ölçümü yükte sınırı aşabiliyor (bu koşuda geçti); `gunyol` 1. adım yükte 5 sn'yi aşabiliyor.
 - **Geçici kapaklar:** `pastel_ferris_view`, `tale_pompom_crane_workshop` (yenisi gelecek). Kapağı olmayan 8 masal: sorry, wash, calm, sibling, cinderella, bayram, damla, kusun.
 - **Kalan işler:** fırın odası `zeminler/firin.webp`; Harita'da 3D kasaba en üste, "Terzi" / "Garaj" etiket çakışması; yatay telefon 800x360 Harita; ana ekranın sadeleşmesi; meslek ve menü ikonlarında `kareler/`; oyun ikonları ve duygular (Flow'da üretilecek); videolar.
 
