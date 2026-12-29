@@ -35,6 +35,8 @@ Dal `main`'e ileri sarma ile alındı (00ac135), sürüm `.135`, `npx cap sync a
    - **A Umi'nin mesleği:** `kabuk.js` `umiMeslek(nx)`: boyama gününde resmin konusuna (`th`) göre `kareler/umi-<meslek>.webp` (bahçıvan, aşçı, astronot, doktor, itfaiyeci, inşaatçı, kahraman; konusuz: ressam) + İngilizce etiket `.nx-m`. Öbür günler `NX3` sahneleri.
    - **B Kim söyledi? 2. seviye:** `atolye43.js`: 1. seviye bitince 5–7 yaşta `#hzKim2`; aynı dostun iki kelimesi art arda; `P.at43.kim` en yüksek seviye.
    - **Test:** yeni `tests/atolye44.cjs`.
+   - **Sonuç:** kaynak 170/170 (iki testi uyarladıktan sonra baştan koşu), yayın paketi 170/170.
+   - **Uyarlanan 2 test (denetimler aynı):** `paketler-09-15` eski haritadaki kasaba dostuna ekrandaki konumuyla dokunuyordu; harita artık 3D kasabanın altında, ekran dışındaydı → önce ekrana kaydırır. `gunyol`: Harita açılınca sayfa "Bugün" durağına yumuşakça kayar (`app.js` `jrLayout`, .25'ten beri; `seruven` bunu ister); yükte bu kayma sürerken zorla tıklama boşa düşüyordu (yeni tanı satırı gösterdi: "noktadaki: yok") → önce kayma dursun.
 1. **`.134` Sprint 43 (kullanıcı: "Başla")** — `atolye43.js` (`BDS_AT43`, atolye42'den sonra).
    - **1 Kelime Rafım** `#krKas` "Kasaba dostlarımdan": `P.at41.log`'daki her kelime karakter resmiyle, en yenisi başta, söylenenlerde 🎤; 3–4 yaşta yazısız.
    - **2 Teşekkür:** atolye42 `#hubHed` dokununca `bds-hediye` olayı → `#hubTes` (≥ 96 px); açık dost kartı varsa onu (`tes:1,id`), yoksa kalp (`tes:1,kalp:1`) geri gönderir; teşekküre teşekkür çıkmaz.
