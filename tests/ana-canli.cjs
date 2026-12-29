@@ -17,12 +17,12 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   await clr(p);await p.click('#hubDaily [data-nx]');await p.waitForTimeout(400);if(await P(p,()=>__t.scr)==='hub')fail('öneriye dokununca resim açılmadı');
   await P(p,()=>{__t.P.fills={};__t.save();__t.show('hub')});await p.waitForTimeout(200);
   // Zaman Kapısı
-  await clr(p);await p.click('#hubTop [data-atm="morning"]');await p.waitForTimeout(1900);let s=await said(p);
+  await clr(p);await p.click('#hubHi [data-atm="morning"]');await p.waitForTimeout(1900);let s=await said(p);
   if(!/Good morning!/.test(s))fail('sabah selamı yok: '+s);if(!/morning routine/.test(s)||await P(p,()=>document.querySelector('#hubDaily [data-nx]').dataset.nx)!=='world:routine')fail('sabah rutini önerilmedi');
-  await clr(p);await p.click('#hubTop [data-atm="night"]');await p.waitForTimeout(1900);s=await said(p);
+  await clr(p);await p.click('#hubHi [data-atm="night"]');await p.waitForTimeout(1900);s=await said(p);
   if(!/Good night!/.test(s)||!/Time for bed!/.test(s))fail('gece selamı / uyku önerisi yok: '+s);
   if(await P(p,()=>document.querySelector('#hubPortals .hub-next').dataset.route)!=='bedtime')fail('gece uyku kapısı parlamıyor');
-  await p.click('#hubTop [data-atm="day"]');await p.waitForTimeout(200);
+  await p.click('#hubHi [data-atm="day"]');await p.waitForTimeout(200);
   // açılış ekranı ayarı
   await P(p,()=>__t.show('settings'));await p.waitForTimeout(200);if(await p.locator('#pHome0 [data-h0]').count()!==2)fail('açılış ekranı ayarı yok');
   await p.click('#pHome0 [data-h0="map"]');if(await P(p,()=>__t.P.home0)!=='map')fail('ayar kaydedilmedi');

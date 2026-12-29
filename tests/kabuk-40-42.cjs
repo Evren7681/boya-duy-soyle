@@ -26,7 +26,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   // 3) Ana ekran
   if((await P(p,()=>__t.scr))!=='hub')fail('açılış ana ekran değil: '+(await P(p,()=>__t.scr)));
   if(await p.locator('#hubPortals [data-portal]').count()!==6)fail('6 dünya portalı yok');
-  if(await p.locator('#hubTop [data-atm]').count()!==4)fail('4 zaman dilimi düğmesi yok');
+  if(await p.locator('#hubHi [data-atm]').count()!==4)fail('4 zaman dilimi düğmesi yok');
   if(!(await p.isVisible('#navBar'))||await p.locator('#navBar [data-nav]').count()!==5)fail('sabit alt çubuk yok');
   await noBobo(p,'ana ekran');
   const route={coloring:'home',stories:'tales',town:'journey',workshops:'atelier',music:'listen',bedtime:'calm'};
@@ -36,7 +36,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
   for(const [k,v] of [['tales','tales'],['games','games'],['home','home'],['hub','hub']]){await p.click(`#navBar [data-nav="${k}"]`);await p.waitForTimeout(250);
     if((await P(p,()=>__t.scr))!==v)fail('alt çubuk '+k);if(!(await p.isVisible('#navBar')))fail('alt çubuk kayboldu: '+k)}
   // zaman dilimi
-  await p.click('#hubTop [data-atm="night"]',{force:true});await p.waitForTimeout(150);if(!(await p.$('#hubTop [data-atm="night"].on')))fail('gece atmosferi seçilmedi');
+  await p.click('#hubHi [data-atm="night"]',{force:true});await p.waitForTimeout(150);if(!(await p.$('#hubHi [data-atm="night"].on')))fail('gece atmosferi seçilmedi');
   // rehber değiştir: Umi (.73: günün ilk ana ekranında Umi saklambaçta saklanır: önce bulunur, ayrıntısı saklambac.cjs'te)
   if(await p.$('#hubHero .hs-peek')){await P(p,()=>document.querySelector('#hubHero .hs-peek').closest('[data-hs]').click());await p.waitForTimeout(1600)}
   await p.click('#hubHero [data-hguide="umi"]',{force:true});await p.waitForTimeout(200);if((await P(p,()=>__t.prof().m))!=='umi'||!/Umi/.test(await said(p)))fail('ana ekranda Umi seçilmedi');

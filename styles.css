@@ -4694,3 +4694,7 @@ html.quiet #hub .hs-sign:has(.f3ok){padding:0}html.quiet #hub .hs-ic.f3ok{height
 @media (max-width:899px){.c3d-l{display:flex;overflow-x:auto;gap:10px;padding:0 0 6px;}.c3d-l>*{flex:0 0 148px;width:148px}}
 @media (max-width:699px){.age-shelf .as-g{display:flex;overflow-x:auto;padding-bottom:6px}.age-shelf .as-g button{flex:0 0 150px}#yeniRaf:not(.genc) .yr-l{display:flex;overflow-x:auto;padding-bottom:4px}#yeniRaf:not(.genc) .yr-p{flex:0 0 122px}}
 .wm-sec:not([style*="translate"]){display:none}
+
+/* Ana ekran ilk bakışta tam (Stitch düzeni, 2026-12-29): kompakt Günün Macerası, Zaman Kapısı selamın altında */
+#hubHi .hub-atm{margin:10px 0 0;justify-content:space-around}
+.hub-day{border:3px solid #2B2A4C}.hub-day-t{padding-top:10px;padding-bottom:10px;min-height:104px;justify-content:center}.hub-day-t b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;font-size:17px;line-height:1.25}
