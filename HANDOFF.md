@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-29.133` (Sprint 42); 2026-12-29'da yayınlandı, 198 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-29.134` (Sprint 43) |
+| **Canlıda** | `2026-12-29.134` (Sprint 43); 2026-12-29'da yayınlandı, 199 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
 | **`main` üzerinde** | `.134` (169 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
@@ -458,7 +458,8 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
-- **Yeni (.133 sonrası):** (1) Flow hareket videolarını bağlamak (aferin, tekrar-dene, dinle, uyku, güle güle); (2) Kelime Rafım'da kasaba kelimeleri karakter resmiyle; (3) kardeş hediyesine cevap ("Teşekkürler!" dostu geri gönderme).
+- **Yeni (.134 sonrası):** (1) Flow hareket videolarını bağlamak; (2) `atolye25` Keşif oyunu testinin yük altındaki 8 sn beklemesini incelemek (oyunun açılış süresini ölçmek); (3) Kim söyledi? için 5–7 yaşta 2. zorluk (iki kelime, aynı karakter).
+- **Önceki (.133 sonrası):** (1) Flow hareket videolarını bağlamak (aferin, tekrar-dene, dinle, uyku, güle güle); (2) Kelime Rafım'da kasaba kelimeleri karakter resmiyle; (3) kardeş hediyesine cevap ("Teşekkürler!" dostu geri gönderme).
 - **Önceki (.132 sonrası):** (1) Flow hareket videolarını bağlamak (aferin, tekrar-dene, dinle, uyku, güle güle); (2) Sen söyle'yi kasaba dışına taşımak: masal ve teraryum kelimelerinde aynı düğme; (3) Haftalık rapora kasaba kelimeleri.
 - **Önceki (.131 sonrası):** (1) Flow'dan gelecek hareket videolarını bağlamak (aferin, tekrar-dene, dinle, uyku, güle güle); (2) 3D karakterlerin kelimelerini Kelime Rafım ve haftalık rapora "Kasabada öğrendiği" başlığıyla taşımak; (3) Studio'ya şartnameyi iletmek.
 - **Önceki (.130 sonrası):** (1) Flow'dan Umi'nin 5, Babi'nin 1 hareket videosu gelince `manifest.json` `animasyonlar`'a ekle (aferin, tekrar-dene, dinle, uyku, güle güle); uyku videosu gelince uyku pozlarını da 3D'ye geçir; (2) "Paylaşan Ayıcık Umi" masal metnini kanguru Umi'ye uyarla (kullanıcı kararı) ve orman-pikniği sahnesini bağla; (3) Studio'ya şartnameyi iletmek.
