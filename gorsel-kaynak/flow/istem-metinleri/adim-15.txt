@@ -1,0 +1,30 @@
+Generate 22 separate images. Images only, no video. Use Nano Banana and spend 0 credits; if it would cost credits, stop and tell me.
+Format: 1:1 square, plain solid cream background, empty space around the subject.
+Style for all: Same soft 3D plush toy world, materials and warm light as the plush toy town and playground scenes. Everything looks like a real photographed felt and plush toy with visible fur and stitches; never a drawn, painted or outlined illustration. One clear action, subject large and centred, simple background, gentle and friendly, nothing scary. No text, letters, numbers, signs, logos, flags or real people.
+Objects only, no main characters.
+Make every item below as its own image, in this order. If one fails, retry it once.
+
+1. A small group of felt animals: a cat, a dog and a lion
+2. A felt basket with fruit and bread
+3. A row of three little felt dolls of our own design
+4. A felt car, a plane and a boat
+5. A small felt armchair, a lamp and a clock
+6. A felt tree, a mushroom and a flower
+7. A school bag with pencils and a ball
+8. A felt circle, a square, a triangle and three stars
+9. A closed picture book with a sun on the cover
+10. A little magic garden under a glass dome
+11. A tiny puppet stage with two hand puppets
+12. A torch making a rabbit-shaped shadow on a small screen
+13. A pencil with four small steps like stairs
+14. A paint pot with coloured patches like a quilt
+15. A sewing machine with a small dress
+16. A blank sheet of paper with many crayons
+17. Two brushes painting on one sheet together
+18. Three paint drops: yellow, blue, and green where they mix
+19. A string of round beads joined by a thread, shaped like a star
+20. A mosaic heart made of small square felt pieces
+21. A wavy ribbon road with a small toy car
+22. A toy camera beside a small blank picture
+
+When finished, answer in Turkish: how many of the 22 images are ready and which numbers failed.

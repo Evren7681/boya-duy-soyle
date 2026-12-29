@@ -1,0 +1,22 @@
+Generate 14 separate images. Images only, no video. Use Nano Banana and spend 0 credits; if it would cost credits, stop and tell me.
+Format: 9:16 portrait, for a phone screen.
+Style for all: Same soft 3D plush toy world, materials and warm light as the plush toy town and playground scenes. Everything looks like a real photographed felt and plush toy with visible fur and stitches; never a drawn, painted or outlined illustration. Calm empty background picture, the middle stays free, soft details only at the edges, gentle and friendly, nothing scary. No text, letters, numbers, signs, logos, flags or real people.
+IMPORTANT: no characters, animals or dolls. Light, pale colours except the night, space and underwater ones, so that buttons and writing placed on top stay easy to read. Details only at the top edge, the bottom and the sides.
+Make every item below as its own image, in this order. If one fails, retry it once.
+
+1. Sunny playground for the games screen
+2. Cosy library with bookshelves at the sides for the stories screen
+3. Bright paint studio with brushes at the edges
+4. Little hill with a path and a compass for the discovery screen
+5. Small music room with instruments at the edges
+6. Kindness garden with one big tree at the side
+7. Glass terrarium garden with moss, seen from inside
+8. Bedroom at night with a window, moon and soft lamp
+9. Gallery wall with empty wooden frames at the edges
+10. Tidy workshop with tools at the edges
+11. Beach with shells at the bottom
+12. Snowy village street at the bottom, soft sky above
+13. Space sky with small planets at the edges
+14. Underwater garden with corals at the bottom
+
+When finished, answer in Turkish: how many of the 14 images are ready and which numbers failed.

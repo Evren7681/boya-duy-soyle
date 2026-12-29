@@ -1,0 +1,29 @@
+Generate 21 separate images. Images only, no video. Use Nano Banana and spend 0 credits; if it would cost credits, stop and tell me.
+Format: 16:9 landscape.
+Style for all: Same soft 3D plush toy world, materials and warm light as the plush toy town and playground scenes. Everything looks like a real photographed felt and plush toy with visible fur and stitches; never a drawn, painted or outlined illustration. One clear action, subject large and centred, simple background, gentle and friendly, nothing scary. No text, letters, numbers, signs, logos, flags or real people.
+Characters (use the existing ones in this project, same face, colours and outfit): Umi = orange girl kangaroo, pink flower, green scarf. Babi = brown boy kangaroo, yellow scarf. Pip = hedgehog, teal scarf. Toto = green turtle. Lulu = lilac owl with only ONE face. Fox = blue overalls, red cap. Each character appears only once per image, one tail each.
+Make every item below as its own image, in this order. If one fails, retry it once.
+
+1. Umi and Babi do a cat stretch yoga pose on soft mats
+2. Umi sits calmly and breathes, a red balloon floats beside her
+3. Umi and Pip throw soft snowballs, gently
+4. Umi swims with a smiling blue fish and a turtle under the sea
+5. Babi dances, half the sky sunny and half with soft rain
+6. Umi marches in front of a parade of small wind-up toys
+7. Umi and Babi wave hello to each other
+8. Umi touches her nose with one finger and smiles
+9. Babi hops like a frog beside a small green frog
+10. Umi claps, five soft stars float around her
+11. Umi points at red, yellow and blue balloons
+12. Umi shakes a maraca shaped like a strawberry
+13. Lulu sings on a rainbow
+14. Toto counts five little ducks
+15. Umi, Pip, Toto and Lulu sing together in a meadow
+16. Umi dances with a smiling circle, square and triangle
+17. A plush kangaroo family: mother, father, grandmother and small Umi hold hands
+18. Umi sleeps under a blanket, a smiling moon sings softly, night
+19. Umi looks at a sun, a cloud and a snowflake hanging on strings
+20. Fox drives a small red toy car, Umi rides behind him
+21. Umi mixes a big bowl of colourful fruit salad
+
+When finished, answer in Turkish: how many of the 21 images are ready and which numbers failed.

@@ -1,0 +1,32 @@
+Generate 24 separate images. Images only, no video. Use Nano Banana and spend 0 credits; if it would cost credits, stop and tell me.
+Format: 1:1 square, plain solid cream background, empty space around the subject.
+Style for all: Same soft 3D plush toy world, materials and warm light as the plush toy town and playground scenes. Everything looks like a real photographed felt and plush toy with visible fur and stitches; never a drawn, painted or outlined illustration. One clear action, subject large and centred, simple background, gentle and friendly, nothing scary. No text, letters, numbers, signs, logos, flags or real people.
+Objects and buildings only, no main characters.
+Make every item below as its own image, in this order. If one fails, retry it once.
+
+1. A tray with bread and a cupcake
+2. A plush puppy with a small bandage and a toy stethoscope
+3. A round tray with four parts: a flower, a sun, a leaf and a snowflake
+4. A golden bell on a small quiz desk
+5. Three small bins in blue, green and yellow with a bottle, paper and a can
+6. A toy traffic light
+7. A little crane lifting a wooden block
+8. A toy doctor bag with a plaster
+9. A toothbrush, an apple and a small alarm clock
+10. A dinosaur bone on a cushion
+11. A rainbow-coloured letter box with an envelope
+12. A small shelf with books and a cushion
+13. A toy camera on a tripod with a butterfly
+14. An envelope with a red heart seal and a pencil
+15. A small striped carnival tent with bunting
+16. A teddy bear with a patch, a needle and a thread
+17. A small toy house shaped like a paint pot
+18. A small toy house with a big book as its roof
+19. A small toy house with a slide
+20. A small toy house with a big pencil and scissors on the roof
+21. A small toy house with a big trumpet on the roof
+22. A small toy house with a sleeping cap on the roof, warm lights
+23. A small toy clinic house with a red heart on the door
+24. A small park gate with a tree and a bench
+
+When finished, answer in Turkish: how many of the 24 images are ready and which numbers failed.

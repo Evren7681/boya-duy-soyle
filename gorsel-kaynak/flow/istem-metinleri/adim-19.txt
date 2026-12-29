@@ -1,0 +1,22 @@
+Generate 14 separate images. Images only, no video. Use Nano Banana and spend 0 credits; if it would cost credits, stop and tell me.
+Format: 16:9 landscape.
+Style for all: Same soft 3D plush toy world, materials and warm light as the plush toy town and playground scenes. Everything looks like a real photographed felt and plush toy with visible fur and stitches; never a drawn, painted or outlined illustration. One clear action, subject large and centred, simple background, gentle and friendly, nothing scary. No text, letters, numbers, signs, logos, flags or real people.
+Images 1-7: use the existing plush toy town buildings scene as the reference. Keep every building in exactly the same place, size and shape and keep the same camera; change only the season, light and decorations. No characters in them. Do not write the words Theme picture in the image.
+Make every item below as its own image, in this order. If one fails, retry it once.
+
+1. The plush toy town buildings scene in spring with blossom trees
+2. The plush toy town buildings scene in summer with bright sun and flowers
+3. The plush toy town buildings scene in autumn with orange leaves
+4. The plush toy town buildings scene in winter with snow on the roofs
+5. The plush toy town buildings scene in soft rain with puddles
+6. The plush toy town buildings scene in the evening with warm windows and a moon
+7. The plush toy town buildings scene at a festival with bunting, balloons and lanterns
+8. Theme picture: ocean world with a whale, an octopus and a crab
+9. Theme picture: friendly dinosaurs in a green valley
+10. Theme picture: space with a rocket and planets
+11. Theme picture: forest animals around a mushroom house
+12. Theme picture: a farm with a barn and animals
+13. Theme picture: a music band of toy instruments
+14. Theme picture: a kitchen table with colourful food
+
+When finished, answer in Turkish: how many of the 14 images are ready and which numbers failed.

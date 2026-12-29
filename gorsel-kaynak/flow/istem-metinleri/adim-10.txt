@@ -10,7 +10,7 @@ Make every item below as its own image, in this order. If one fails, retry it on
 4. Umi surprised
 5. Umi a little scared, hugging her scarf
 6. Umi sleepy, yawning
-7. Umi shy
+7. Umi very excited, jumping with both arms up
 8. Umi proud
 9. Umi claps
 10. Umi gives a thumbs up

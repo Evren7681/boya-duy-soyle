@@ -1,0 +1,28 @@
+Generate 20 separate images. Images only, no video. Use Nano Banana and spend 0 credits; if it would cost credits, stop and tell me.
+Format: 16:9 landscape.
+Style for all: Same soft 3D plush toy world, materials and warm light as the plush toy town and playground scenes. Everything looks like a real photographed felt and plush toy with visible fur and stitches; never a drawn, painted or outlined illustration. One clear action, subject large and centred, simple background, gentle and friendly, nothing scary. No text, letters, numbers, signs, logos, flags or real people.
+Characters (use the existing ones in this project, same face, colours and outfit): Umi = orange girl kangaroo, pink flower, green scarf. Babi = brown boy kangaroo, yellow scarf. Pip = hedgehog, teal scarf. Toto = green turtle. Lulu = lilac owl with only ONE face. Fox = blue overalls, red cap. Each character appears only once per image, one tail each.
+Make every item below as its own image, in this order. If one fails, retry it once.
+
+1. A small orange fish swims among big friendly fish
+2. Umi and Babi unpack a picnic under a tree
+3. Umi in rain boots looks at a rainbow over puddles
+4. Babi builds a house from a big square, a triangle and circles
+5. Umi holds a wrapped present beside a cake
+6. Umi eats breakfast: egg, bread, cheese and tea on the table
+7. Umi watches the rain from a cosy window with a book
+8. Babi looks for his kite, it hides in a tree
+9. Babi feeds a cow and a hen on a farm
+10. Umi in a bubble bath, a towel and a small bed behind her
+11. Umi paints with six colour pots
+12. A plush kangaroo family sits together on a sofa
+13. A cow, a sheep, a hen and a horse at a red barn
+14. A teddy bear, a ball, a kite and a robot on a rug
+15. An apple, a cheese, a bread and an ice cream on a table
+16. Umi shows her ears, eyes and nose
+17. Umi between a sunny side and a snowy side
+18. Umi chooses a hat, a scarf and a coat from a small wardrobe
+19. Umi stands behind five balls in a row
+20. Umi holds a big circle, a square and a triangle stand beside her
+
+When finished, answer in Turkish: how many of the 20 images are ready and which numbers failed.

@@ -1,0 +1,32 @@
+Generate 24 separate images. Images only, no video. Use Nano Banana and spend 0 credits; if it would cost credits, stop and tell me.
+Format: 1:1 square, plain solid cream background, empty space around the subject.
+Style for all: Same soft 3D plush toy world, materials and warm light as the plush toy town and playground scenes. Everything looks like a real photographed felt and plush toy with visible fur and stitches; never a drawn, painted or outlined illustration. One clear action, subject large and centred, simple background, gentle and friendly, nothing scary. No text, letters, numbers, signs, logos, flags or real people.
+One single plush felt object or animal per image, the whole of it visible, easy to recognise for a 3 year old, true colours. No other objects.
+Make every item below as its own image, in this order. If one fails, retry it once.
+
+1. cat
+2. dog
+3. fish
+4. bird
+5. duck
+6. frog
+7. bee
+8. snail
+9. turtle
+10. owl
+11. rabbit
+12. mouse
+13. sheep
+14. cow
+15. horse
+16. hen
+17. lion
+18. bear
+19. elephant
+20. giraffe
+21. monkey
+22. penguin
+23. butterfly
+24. whale
+
+When finished, answer in Turkish: how many of the 24 images are ready and which numbers failed.

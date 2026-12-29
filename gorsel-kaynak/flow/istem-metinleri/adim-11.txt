@@ -1,0 +1,30 @@
+Generate 21 separate images. Images only, no video. Use Nano Banana and spend 0 credits; if it would cost credits, stop and tell me.
+Format: 16:9 landscape.
+Style for all: Same soft 3D plush toy world, materials and warm light as the plush toy town and playground scenes. Everything looks like a real photographed felt and plush toy with visible fur and stitches; never a drawn, painted or outlined illustration. One clear action, subject large and centred, simple background, gentle and friendly, nothing scary. No text, letters, numbers, signs, logos, flags or real people.
+Characters (use the existing ones in this project, same face, colours and outfit): Umi = orange girl kangaroo, pink flower, green scarf. Babi = brown boy kangaroo, yellow scarf. Pip = hedgehog, teal scarf. Toto = green turtle. Lulu = lilac owl with only ONE face. Fox = blue overalls, red cap. Each character appears only once per image, one tail each.
+Story friends, always drawn the same way in every image: Pit = small white rabbit with a blue scarf. Fistik = grey baby elephant with a pink bow. Zipzip = young giraffe with a green bow tie. Tosbi = old turtle with round glasses and a brown hat. Dino = small light green baby dinosaur with a red scarf.
+Make every item below as its own image, in this order. If one fails, retry it once.
+
+1. Umi opens her front door, a tiny red bird brings her a letter with a plain golden star seal
+2. Umi with a backpack and Pit walk hand in hand among flowers
+3. Umi and Pit wave from the window of a red toy train, fluffy sheep outside
+4. Umi and Pit sit in a small boat, a friendly duck pushes it across a river
+5. Fistik is sad, a red balloon is stuck at the top of a tall tree, Umi and Pit comfort her
+6. Zipzip takes the red balloon from the tree with his long neck, Fistik is happy
+7. Umi, Pit and a snail shelter under a huge mushroom, a rainbow appears
+8. Umi gives a shiny seashell back to a small red crab on the beach
+9. Umi, Pit and Tosbi fly in a rainbow hot air balloon, a friendly eagle beside them
+10. Pit runs with a kite on a windy meadow, a hen hurries along
+11. Umi gently holds a tiny yellow chick, mother hen opens her wings
+12. Night: a wise owl leads Umi and Pit through pine trees to a big star-shaped lantern on a hill
+13. A surprise party in a cosy house: Umi, Fistik, Zipzip and the duck around a big cake with confetti
+14. A little green baby dinosaur comes out of a big spotted egg, Umi hugs it
+15. Umi, Pit and Dino build a snowman in a white garden
+16. Umi gives her mittens to a small lost penguin beside a frozen pond
+17. Umi, Pit and Dino in life vests on a big toy ship, dolphins jump, a whale sprays water
+18. A mother penguin hugs her baby on a snowy island, Umi smiles
+19. Umi, Pit and Dino in a hot air balloon over melting snow, a rainbow behind
+20. A spring garden with tulips, a friendly bee, a butterfly sits on Pit's nose
+21. A summer beach party: Umi, Pit, Dino, the penguin and the crab beside a sandcastle, soft colourful fireworks in the evening sky
+
+When finished, answer in Turkish: how many of the 21 images are ready and which numbers failed.

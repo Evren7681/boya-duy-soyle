@@ -1,0 +1,28 @@
+Generate 20 separate images. Images only, no video. Use Nano Banana and spend 0 credits; if it would cost credits, stop and tell me.
+Format: 16:9 landscape.
+Style for all: Same soft 3D plush toy world, materials and warm light as the plush toy town and playground scenes. Everything looks like a real photographed felt and plush toy with visible fur and stitches; never a drawn, painted or outlined illustration. One clear action, subject large and centred, simple background, gentle and friendly, nothing scary. No text, letters, numbers, signs, logos, flags or real people.
+Characters (use the existing ones in this project, same face, colours and outfit): Umi = orange girl kangaroo, pink flower, green scarf. Babi = brown boy kangaroo, yellow scarf. Pip = hedgehog, teal scarf. Toto = green turtle. Lulu = lilac owl with only ONE face. Fox = blue overalls, red cap. Each character appears only once per image, one tail each.
+Make every item below as its own image, in this order. If one fails, retry it once.
+
+1. Umi listens politely while an old plush grandfather turtle speaks
+2. Umi waters her plant by herself
+3. Umi cuts a cake into equal pieces for Babi, Pip and Toto
+4. Umi puts coins into a round piggy bank
+5. Umi waits calmly while cookies bake in the oven
+6. Umi knocks on a closed door and waits politely
+7. Umi lets Pip stand on the first place of a small podium and claps for him
+8. Umi eats an apple and stretches in the morning sun
+9. Babi carries wooden blocks and builds a little bridge carefully
+10. Umi hugs her mother, a grown-up plush kangaroo
+11. Umi and Pip walk arm in arm
+12. Umi watches a bird fly out of an open cage
+13. Umi tells Babi the truth beside a broken flower pot, Babi smiles kindly
+14. Umi and Babi plant a sapling on a hill with red and white tulips
+15. Umi helps Toto carry a heavy basket
+16. A plush kangaroo family has dinner together
+17. Umi and Babi pick up litter in a park with a basket
+18. Umi puts a water bowl outside for a small cat
+19. Umi arranges flowers in a vase and looks at them happily
+20. Umi puts a small bandage on Pip's paw
+
+When finished, answer in Turkish: how many of the 20 images are ready and which numbers failed.

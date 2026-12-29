@@ -1,0 +1,30 @@
+Generate 22 separate images. Images only, no video. Use Nano Banana and spend 0 credits; if it would cost credits, stop and tell me.
+Format: 1:1 square, plain solid cream background, empty space around the subject.
+Style for all: Same soft 3D plush toy world, materials and warm light as the plush toy town and playground scenes. Everything looks like a real photographed felt and plush toy with visible fur and stitches; never a drawn, painted or outlined illustration. One clear action, subject large and centred, simple background, gentle and friendly, nothing scary. No text, letters, numbers, signs, logos, flags or real people.
+Objects only, no main characters. Vehicles are our own designs and carry no writing.
+Make every item below as its own image, in this order. If one fails, retry it once.
+
+1. A red toy fire truck, side view
+2. A yellow toy digger, side view
+3. A blue toy racing car, side view
+4. A green toy monster truck with big wheels, side view
+5. A purple toy rocket car, side view
+6. The same yellow toy digger covered with soft mud
+7. A rainbow cape on a small stand
+8. An explorer hat
+9. A golden star crown
+10. A pair of round glasses
+11. A flower necklace
+12. A red bow tie
+13. A pair of yellow rain boots
+14. A sparkly blue dress on a small stand
+15. A knitted green hat with a pompom
+16. A pair of fairy wings
+17. A closed treasure chest with soft light coming out
+18. An open treasure chest full of felt stars
+19. A round golden coin with a smiling sun
+20. A felt sticker album, open, with empty places
+21. A small glass jar with fireflies
+22. A golden key with a heart
+
+When finished, answer in Turkish: how many of the 22 images are ready and which numbers failed.

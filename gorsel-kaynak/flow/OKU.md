@@ -3,7 +3,7 @@
 Uygulamanın kullandığı dosyalar `src/assets-pack/flow-3d-v1/` içindedir. Bu klasör uygulamaya girmez; yalnız kaynak saklar.
 
 - `karakterler/`: karakterlerin büyük, kayıpsız asılları (yeni sahne üretirken Flow'a örnek olarak verilir).
-- `istem-metinleri/`: Flow'a yapıştırılan 10 adımın metni. 1–5 ve 6. adımın ilk 13 resmi üretildi; `adim-06.txt` kalan 9 kapak + 2 düzeltmedir.
+- `istem-metinleri/`: Flow'a yapıştırılan 23 adımın metni (6–10 yarım kalanlar, 11–17 ekran kartları, 18–19 zemin ve mevsimler, 20–23 kelime resimleri). 1–5 ve 6. adımın ilk 13 resmi üretildi; `adim-06.txt` kalan 9 kapak + 2 düzeltmedir.
 
 ## Flow'da hazır, depoda henüz olmayan 20 video
 
@@ -33,3 +33,7 @@ Kaynak: Flow projesi, 720p "Orijinal boyut". Gelince sesi silinip küçültülec
 | Lanterns flicker and fireflies f… | sahne-orman-kampi | sahne videosu |
 
 Lulu'nun kutlama videosu Flow'da üretilemedi.
+
+## Metin düzeltmesi (görsellerle birlikte yapılacak)
+
+"Umi'nin Büyük Yolculuğu"nun 1. bölümünde Umi hâlâ "sevimli bir ayıcık", resmi `bear`. Kapaklar kanguru Umi ile üretiliyor; metin ve sahneler kanguruya uyarlanmalı.
