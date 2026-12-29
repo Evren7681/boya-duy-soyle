@@ -26,7 +26,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   await E(p,()=>__t.show('home'));await W(p,300);await p.fill('#picQ','kedi');await W(p,300);if(await p.$('#yeniRaf'))fail('arama yazılınca raf gizlenmedi');await p.fill('#picQ','');await W(p,300);
   if(!(await p.$('#yeniRaf')))fail('arama silinince raf geri gelmedi');
   // A sayfa bitince çıkartma
-  const id=await E(p,()=>document.querySelector('#yeniRaf [data-yeni]').dataset.yeni);await open.clr(p);await p.click(`#yeniRaf [data-yeni="${id}"]`);await W(p,1500);
+  const id=await E(p,()=>document.querySelector('#yeniRaf [data-yeni]').dataset.yeni);await open.clr(p);await E(p,()=>document.getElementById('yeniRaf').scrollIntoView({block:'center'}));/* alt menü rafın üstünde kalmasın */await p.click(`#yeniRaf [data-yeni="${id}"]`);await W(p,1500);
   if(!/A new page/.test(await open.said(p)))fail('rafta dokununca Umi söylemedi');if(await E(p,()=>pic&&pic.id)!==id)fail('raftaki sayfa açılmadı');
   await open.clr(p);await E(p,()=>{const f=P.fills[pic.id]=P.fills[pic.id]||{};f[pic.main||'r01']='#e53935';finish()});await p.waitForSelector('#yrStk',{timeout:5000}).catch(()=>fail('yeni sayfa bitince çıkartma gösterilmedi'));
   const S1=await E(p,()=>(__t.P.at37.stk||[]).slice());if(S1.length!==1||S1[0].p!==id||!['liman','sato','carsi','ekspres','agacev','comlek','ruzgar','elma','dere','kelebek','fener','papatya','gokkusagi','hatira','balon','hazine'].includes(S1[0].cat)/* Sprint 39: S34–S39 dünyaları da */)fail('çıkartma kaydı: '+JSON.stringify(S1));

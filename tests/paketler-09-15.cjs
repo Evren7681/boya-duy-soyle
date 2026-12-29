@@ -71,7 +71,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const fs
   await clr(p);await p.click('#jbBody [data-jbhs]');await p.waitForTimeout(200);if(!/Look!/.test(await said(p)))fail('atölye noktası kelime söylemedi');
   // kasaba dostu: dokununca kıkırdar (rig'siz çizim kapsayıcıdan sallanır)
   await p.evaluate(()=>__t.show('journey',{tab:1}));await p.waitForTimeout(700);
-  const fr=await p.$('#twIn [data-friend]');if(fr){const r=await fr.boundingBox();await p.mouse.click(r.x+r.width/2,r.y+r.height*.7);await p.waitForTimeout(100);if(!(await fr.evaluate(e=>/bds-fx-/.test(e.className))))fail('kasaba dostu gıdıklanınca kıpırdamadı')}
+  const fr=await p.$('#twIn [data-friend]');if(fr){await fr.scrollIntoViewIfNeeded();await p.waitForTimeout(300);const r=await fr.boundingBox();await p.mouse.click(r.x+r.width/2,r.y+r.height*.7);await p.waitForTimeout(100);if(!(await fr.evaluate(e=>/bds-fx-/.test(e.className))))fail('kasaba dostu gıdıklanınca kıpırdamadı')}
   // ---- 5) Meslek Maceraları rafı + canlı oynatıcı ----
   await p.evaluate(()=>__t.show('tales'));await p.waitForTimeout(500);if(await p.locator('#pjShelf [data-pj][data-pj-fam="job"]').count()!==8)fail('masal rafında 8 meslek hikâyesi yok');
   if(!(await p.$('#pjShelf [data-pj] .pj-cv svg')))fail('hikâye kapağı yok');
