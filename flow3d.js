@@ -56,7 +56,7 @@
   function gitF(fn,scr){try{if(typeof window[fn]==='function')return window[fn]()}catch(e){}show(scr)}
   const hedefVar=id=>{if(id==='tiyatro')return !!$a('kukla');if(id==='agac-ev')return typeof KESIF!=='undefined'&&KESIF.some(c=>c.id==='agacev');return true};
   function kasaba(){const j=$a('journey');if(!j||!M)return;let c=$a('k3d');const s=sahne('masal-kasabasi');if(!s){if(c)c.remove();return}
-    if(!c){const at=$a('wMap');(at||j.lastElementChild).insertAdjacentHTML('afterend','<section class="k3d-w" id="k3d" aria-label="Masal Kasabası"></section>');c=$a('k3d')}
+    if(!c){const at=$a('wMap');/* 2026-12-29 (Stitch düzeni): 3D kasaba serüven haritasının üstünde */(at||j.lastElementChild).insertAdjacentHTML(at?'beforebegin':'afterend','<section class="k3d-w" id="k3d" aria-label="Masal Kasabası"></section>');c=$a('k3d')}
     if(c.dataset.ok&&c.dataset.genc===(genc()?'1':'0'))return;c.dataset.ok=1;
     const alan=M.kasabaDokunmaAlanlari.filter(a=>sahne(a.sahne)&&HEDEF[a.sahne]&&hedefVar(a.sahne));
     const y=genc();c.dataset.genc=y?1:0;

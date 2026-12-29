@@ -4698,3 +4698,20 @@ html.quiet #hub .hs-sign:has(.f3ok){padding:0}html.quiet #hub .hs-ic.f3ok{height
 /* Ana ekran ilk bakışta tam (Stitch düzeni, 2026-12-29): kompakt Günün Macerası, Zaman Kapısı selamın altında */
 #hubHi .hub-atm{margin:10px 0 0;justify-content:space-around}
 .hub-day{border:3px solid #2B2A4C}.hub-day-t{padding-top:10px;padding-bottom:10px;min-height:104px;justify-content:center}.hub-day-t b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;font-size:17px;line-height:1.25}
+
+/* Stitch düzeni (2026-12-29): boyama, oyunlar, masal okuma, hafıza kartları, Harita, atölye. Yalnız düzen; işlev ve resimler aynı */
+@media (max-width:600px){:is(#atelier,#games,#tales,#listen).scr>.hdr>h2{order:0;flex:1 1 0;font-size:21px;line-height:1.1;padding-right:80px}}
+#pTools .pt-clear{order:-1}
+.pdock .pal button{border-color:#2B2A4C;box-shadow:0 4px 0 #2B2A4C,inset 0 5px 0 rgba(255,255,255,.42),inset 0 -5px 0 rgba(0,0,0,.12)}.pdock .pal button.sel{transform:scale(1.08);box-shadow:0 0 0 4px #fff,0 0 0 8px var(--acc),inset 0 5px 0 rgba(255,255,255,.42)}
+@media (max-width:600px) and (orientation:portrait){
+html:not(.quiet) .pdock .pal-8{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 12px;justify-items:center}html:not(.quiet) .pdock .pal-8 button{width:56px;max-width:56px;height:56px}
+html:not(.quiet) #color .picnav{position:relative}html:not(.quiet) #color .picnav #pPos{position:absolute;left:50%;top:54px;transform:translateX(-50%);z-index:1;font-size:12px;white-space:nowrap;pointer-events:none}
+html:not(.quiet) #color .picnav+.ws-letter{margin:-50px 62px 4px;padding:3px 8px 20px;min-height:72px;flex-wrap:nowrap}html:not(.quiet) #color .picnav+.ws-letter>span{display:none}html:not(.quiet) #color .ws-letter .ws-say{width:48px;height:48px}
+#ptale.on{display:flex;flex-direction:column;min-height:calc(100dvh - 28px)}#ptale .pt-stage{flex:none;border:3px solid #2B2A4C;margin:10px 0 0}#ptale .pt-text{border:3px solid #2B2A4C;border-radius:24px;padding:18px 16px;margin:14px 0 0;width:100%;box-shadow:0 5px 0 #2B2A4C}#ptale .pt-text b{font-size:23px}#ptale .pt-text span{font-size:16px}
+#ptale .pt-alt{margin-top:auto;padding-top:16px;display:flex;gap:12px;flex-wrap:nowrap}#ptale .pt-alt .btn{flex:1 1 0;min-height:88px;border-radius:32px;font-size:22px}#ptale #ptSay{background:#FFD166;color:#1d2a6b}
+.arena.cards:not(:has(.cd:nth-child(7))):has(.cd:nth-child(6)):has(.cd:not(.up)){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px;padding:16px;border-radius:28px}.arena.cards:not(:has(.cd:nth-child(7))):has(.cd:nth-child(6)) .cd{aspect-ratio:auto;height:min(19dvh,150px)}.arena.cards:not(:has(.cd:nth-child(7))):has(.cd:nth-child(6)) .cd svg{object-fit:contain;max-height:100%}
+#atelier.on{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:stretch}#atelier.on>*{grid-column:1/-1;order:9;min-width:0}#atelier>.hdr{order:0}#atelier>.seg2{order:1}#atelier>#atAge{order:2}#atelier>#atPainter{order:3;background:#FDEFC0;border:3px solid #2B2A4C;color:#1d2a6b}#atelier>#tip{order:5}
+#atelier.on>:is(#kkGo,#ggGo){grid-column:auto;order:4;flex-direction:column;justify-content:center;text-align:center;gap:4px;border:3px solid #2B2A4C;margin:0 0 14px;padding:12px 8px}#atelier>:is(#kkGo,#ggGo) b{font-size:18px}#atelier>:is(#kkGo,#ggGo) :is(small,i){font-size:13px}#atelier>:is(#kkGo,#ggGo)>span:nth-child(2){flex:none}
+}
+.cd:not(.up):not(.got){border:3px solid #2B2A4C;box-shadow:0 5px 0 #2B2A4C,inset 0 0 0 6px var(--acc),inset 0 0 0 8px rgba(255,255,255,.65);background:radial-gradient(circle,rgba(255,255,255,.38) 0 2px,transparent 2.5px) 0 0/16px 16px,var(--acc)}
+.k3d-w{display:flex;flex-direction:column;align-items:stretch}.k3d-w>*{order:5}.k3d-w>.k3d-h{align-self:flex-start}.k3d-w>.k3d-h:first-child{order:0}.k3d-w>.k3d{order:1}.k3d-w>.k3d-t{order:2}.k3d-w>.k3d-tur{order:3}
