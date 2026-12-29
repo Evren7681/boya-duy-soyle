@@ -1,5 +1,5 @@
 {
- "surum": 10,
+ "surum": 12,
  "karakterler": [
   {
    "id": "umi",
@@ -686,6 +686,160 @@
    "masallar": [
     "bobo"
    ]
+  },
+  {
+   "id": "orman-yolu",
+   "resim": "zeminler/orman-yolu.webp",
+   "masallar": [
+    "redhood"
+   ]
+  },
+  {
+   "id": "yaris-cayiri",
+   "resim": "zeminler/yaris-cayiri.webp",
+   "masallar": [
+    "race"
+   ]
+  },
+  {
+   "id": "karinca-tepesi",
+   "resim": "zeminler/karinca-tepesi.webp",
+   "masallar": [
+    "ant"
+   ]
+  },
+  {
+   "id": "orman-acikligi",
+   "resim": "zeminler/orman-acikligi.webp",
+   "masallar": [
+    "hansel"
+   ]
+  },
+  {
+   "id": "koy-yolu",
+   "resim": "zeminler/koy-yolu.webp",
+   "masallar": [
+    "keloglan"
+   ]
+  },
+  {
+   "id": "savan",
+   "resim": "zeminler/savan.webp",
+   "masallar": [
+    "lionmouse"
+   ]
+  },
+  {
+   "id": "citli-tepe",
+   "resim": "zeminler/citli-tepe.webp",
+   "masallar": [
+    "shepherd"
+   ]
+  },
+  {
+   "id": "acik-yol",
+   "resim": "zeminler/acik-yol.webp",
+   "masallar": [
+    "windsun"
+   ]
+  },
+  {
+   "id": "tugla-ev",
+   "resim": "zeminler/tugla-ev.webp",
+   "masallar": [
+    "pigs"
+   ]
+  },
+  {
+   "id": "gun-batimi-yolu",
+   "resim": "zeminler/gun-batimi-yolu.webp",
+   "masallar": [
+    "bremen"
+   ]
+  },
+  {
+   "id": "sazli-gol",
+   "resim": "zeminler/sazli-gol.webp",
+   "masallar": [
+    "duckling"
+   ]
+  },
+  {
+   "id": "tas-avlu",
+   "resim": "zeminler/tas-avlu.webp",
+   "masallar": [
+    "kazan"
+   ]
+  },
+  {
+   "id": "oyuncak-atolyesi",
+   "resim": "zeminler/oyuncak-atolyesi.webp",
+   "masallar": [
+    "pinocchio"
+   ]
+  },
+  {
+   "id": "saray-bahcesi",
+   "resim": "zeminler/saray-bahcesi.webp",
+   "masallar": [
+    "cinderella"
+   ]
+  },
+  {
+   "id": "oyun-odasi",
+   "resim": "zeminler/oyun-odasi.webp",
+   "masallar": [
+    "sorry"
+   ]
+  },
+  {
+   "id": "mutfak-bos",
+   "resim": "zeminler/mutfak-bos.webp",
+   "masallar": [
+    "damla"
+   ]
+  },
+  {
+   "id": "sakin-kose",
+   "resim": "zeminler/sakin-kose.webp",
+   "masallar": [
+    "calm"
+   ]
+  },
+  {
+   "id": "bebek-odasi",
+   "resim": "zeminler/bebek-odasi.webp",
+   "masallar": [
+    "sibling"
+   ]
+  },
+  {
+   "id": "banyo",
+   "resim": "zeminler/banyo.webp",
+   "masallar": [
+    "wash"
+   ]
+  },
+  {
+   "id": "kus-evi-bahcesi",
+   "resim": "zeminler/kus-evi-bahcesi.webp",
+   "masallar": [
+    "kusun"
+   ]
+  },
+  {
+   "id": "okul-bahcesi",
+   "resim": "zeminler/okul-bahcesi.webp",
+   "masallar": [
+    "bayram"
+   ]
+  },
+  {
+   "id": "dere",
+   "resim": "zeminler/dere.webp",
+   "masallar": [
+    "kagit_tekne"
+   ]
   }
  ],
  "anaKasabaDokunmaAlanlari": [
@@ -946,7 +1100,28 @@
   "sibling": "masal-kapaklari/sibling.webp",
   "damla": "masal-kapaklari/damla.webp",
   "kusun": "masal-kapaklari/kusun.webp",
-  "bayram": "masal-kapaklari/bayram.webp"
+  "bayram": "masal-kapaklari/bayram.webp",
+  "b1": "masal-kapaklari/b1.webp",
+  "b2": "masal-kapaklari/b2.webp",
+  "b3": "masal-kapaklari/b3.webp",
+  "b4": "masal-kapaklari/b4.webp",
+  "b5": "masal-kapaklari/b5.webp",
+  "b6": "masal-kapaklari/b6.webp",
+  "b7": "masal-kapaklari/b7.webp",
+  "b8": "masal-kapaklari/b8.webp",
+  "b9": "masal-kapaklari/b9.webp",
+  "b10": "masal-kapaklari/b10.webp",
+  "b11": "masal-kapaklari/b11.webp",
+  "b12": "masal-kapaklari/b12.webp",
+  "b13": "masal-kapaklari/b13.webp",
+  "b14": "masal-kapaklari/b14.webp",
+  "b15": "masal-kapaklari/b15.webp",
+  "b16": "masal-kapaklari/b16.webp",
+  "b17": "masal-kapaklari/b17.webp",
+  "b18": "masal-kapaklari/b18.webp",
+  "b19": "masal-kapaklari/b19.webp",
+  "b20": "masal-kapaklari/b20.webp",
+  "b21": "masal-kapaklari/b21.webp"
  },
  "kesifKapi": [
   "agacev",
@@ -983,5 +1158,353 @@
   "sekiller",
   "senlik",
   "uzay"
- ]
+ ],
+ "kartlar": {
+  "kelime": {
+   "cat": "kelime/cat.webp",
+   "dog": "kelime/dog.webp",
+   "fish": "kelime/fish.webp",
+   "bird": "kelime/bird.webp",
+   "duck": "kelime/duck.webp",
+   "frog": "kelime/frog.webp",
+   "bee": "kelime/bee.webp",
+   "snail": "kelime/snail.webp",
+   "turtle": "kelime/turtle.webp",
+   "owl": "kelime/owl.webp",
+   "hare": "kelime/hare.webp",
+   "mouse": "kelime/mouse.webp",
+   "sheep": "kelime/sheep.webp",
+   "cow": "kelime/cow.webp",
+   "horse": "kelime/horse.webp",
+   "hen": "kelime/hen.webp",
+   "lion": "kelime/lion.webp",
+   "bear": "kelime/bear.webp",
+   "elephant": "kelime/elephant.webp",
+   "giraffe": "kelime/giraffe.webp",
+   "monkey": "kelime/monkey.webp",
+   "penguin": "kelime/penguin.webp",
+   "butterfly": "kelime/butterfly.webp",
+   "whale": "kelime/whale.webp",
+   "apple": "kelime/apple.webp",
+   "banana": "kelime/banana.webp",
+   "cherry": "kelime/cherry.webp",
+   "pear": "kelime/pear.webp",
+   "strawberry": "kelime/strawberry.webp",
+   "carrot": "kelime/carrot.webp",
+   "grapes": "kelime/grapes.webp",
+   "watermelon": "kelime/watermelon.webp",
+   "orange": "kelime/orange.webp",
+   "lemon": "kelime/lemon.webp",
+   "tomato": "kelime/tomato.webp",
+   "cucumber": "kelime/cucumber.webp",
+   "corn": "kelime/corn.webp",
+   "potato": "kelime/potato.webp",
+   "egg": "kelime/egg.webp",
+   "bread": "kelime/bread.webp",
+   "cheese": "kelime/cheese.webp",
+   "milk": "kelime/milk.webp",
+   "honey": "kelime/honey.webp",
+   "cake": "kelime/cake.webp",
+   "cookie": "kelime/cookie.webp",
+   "icecream": "kelime/icecream.webp",
+   "pizza": "kelime/pizza.webp",
+   "soup": "kelime/soup.webp",
+   "car": "kelime/car.webp",
+   "bus": "kelime/bus.webp",
+   "truck": "kelime/truck.webp",
+   "bicycle": "kelime/bicycle.webp",
+   "train": "kelime/train.webp",
+   "plane": "kelime/plane.webp",
+   "helicopter": "kelime/helicopter.webp",
+   "boat": "kelime/boat.webp",
+   "ship": "kelime/ship.webp",
+   "rocket": "kelime/rocket.webp",
+   "tractor": "kelime/tractor.webp",
+   "ambulance": "kelime/ambulance.webp",
+   "bed": "kelime/bed.webp",
+   "chair": "kelime/chair.webp",
+   "table": "kelime/table.webp",
+   "lamp": "kelime/lamp.webp",
+   "clock": "kelime/clock.webp",
+   "sofa": "kelime/sofa.webp",
+   "cup": "kelime/cup.webp",
+   "spoon": "kelime/spoon.webp",
+   "teapot": "kelime/teapot.webp",
+   "toothbrush": "kelime/toothbrush.webp",
+   "bathtub": "kelime/bathtub.webp",
+   "house": "kelime/house.webp",
+   "sun": "kelime/sun.webp",
+   "moon": "kelime/moon.webp",
+   "star": "kelime/star.webp",
+   "cloud": "kelime/cloud.webp",
+   "rainbow": "kelime/rainbow.webp",
+   "tree": "kelime/tree.webp",
+   "flower": "kelime/flower.webp",
+   "leaf": "kelime/leaf.webp",
+   "mushroom": "kelime/mushroom.webp",
+   "snowman": "kelime/snowman.webp",
+   "umbrella": "kelime/umbrella.webp",
+   "hat": "kelime/hat.webp",
+   "scarf": "kelime/scarf.webp",
+   "tshirt": "kelime/tshirt.webp",
+   "shoes": "kelime/shoes.webp",
+   "socks": "kelime/socks.webp",
+   "ball": "kelime/ball.webp",
+   "balloon": "kelime/balloon.webp",
+   "kite": "kelime/kite.webp",
+   "teddy": "kelime/teddy.webp",
+   "robot": "kelime/robot.webp",
+   "drum": "kelime/drum.webp",
+   "book": "kelime/book.webp",
+   "pencil": "kelime/pencil.webp"
+  },
+  "oyun": {
+   "letter": "oyun/letter.webp",
+   "bubble": "kelime/fish.webp",
+   "add": "oyun/add.webp",
+   "pattern": "oyun/pattern.webp",
+   "more": "oyun/more.webp",
+   "odd": "oyun/odd.webp",
+   "stars": "oyun/stars.webp",
+   "shapes": "oyun/shapes.webp",
+   "speak": "oyun/speak.webp",
+   "bpop": "oyun/bpop.webp",
+   "feed": "oyun/feed.webp",
+   "paint": "oyun/paint.webp",
+   "gate": "oyun/gate.webp",
+   "garage": "oyun/garage.webp",
+   "balloons": "oyun/balloons.webp",
+   "find": "oyun/find.webp",
+   "memory": "oyun/memory.webp",
+   "feel": "oyun/feel.webp",
+   "habitat": "oyun/habitat.webp",
+   "spell": "oyun/spell.webp",
+   "trace": "oyun/trace.webp",
+   "read": "oyun/read.webp",
+   "where": "oyun/where.webp",
+   "count": "oyun/count.webp",
+   "jobs": "oyun/jobs.webp",
+   "crafts": "oyun/crafts.webp",
+   "sports": "oyun/sports.webp",
+   "carnival": "oyun/carnival.webp",
+   "passport": "oyun/passport.webp",
+   "science": "oyun/science.webp",
+   "toyshop": "oyun/toyshop.webp",
+   "band": "oyun/band.webp",
+   "bakery": "oyun/bakery.webp",
+   "library": "oyun/library.webp",
+   "beach": "oyun/beach.webp",
+   "meadow": "oyun/meadow.webp",
+   "winter": "oyun/winter.webp",
+   "train": "oyun/train.webp",
+   "dino": "oyun/dino.webp",
+   "weather": "oyun/weather.webp",
+   "camp": "oyun/camp.webp",
+   "party": "oyun/party.webp",
+   "park": "oyun/park.webp",
+   "routine": "oyun/routine.webp",
+   "space": "oyun/space.webp",
+   "ocean": "oyun/ocean.webp",
+   "farm": "oyun/farm.webp",
+   "theater": "oyun/theater.webp",
+   "kitchen": "oyun/kitchen.webp"
+  },
+  "sarki": {
+   "a_yoga": "sarki/a_yoga.webp",
+   "a_calm": "sarki/a_calm.webp",
+   "a_snow": "sarki/a_snow.webp",
+   "a_sea": "sarki/a_sea.webp",
+   "a_weather": "sarki/a_weather.webp",
+   "a_toys": "sarki/a_toys.webp",
+   "a_hello": "sarki/a_hello.webp",
+   "a_body": "sarki/a_body.webp",
+   "a_animals": "sarki/a_animals.webp",
+   "a_colors": "sarki/a_colors.webp",
+   "a_fruit": "sarki/a_fruit.webp",
+   "colors": "sarki/colors.webp",
+   "count": "sarki/count.webp",
+   "animals": "sarki/animals.webp",
+   "shapes": "sarki/shapes.webp",
+   "family": "sarki/family.webp",
+   "goodnight": "sarki/goodnight.webp",
+   "weather": "sarki/weather.webp",
+   "wheels": "sarki/wheels.webp",
+   "fruits": "sarki/fruits.webp",
+   "a_count": "sarki/a_count.webp"
+  },
+  "atolye": {
+   "steps": "atolye/steps.webp",
+   "num": "atolye/num.webp",
+   "tailor": "atolye/tailor.webp",
+   "pix": "atolye/pix.webp",
+   "dots": "atolye/dots.webp",
+   "free": "atolye/free.webp",
+   "duo": "atolye/duo.webp",
+   "mix": "atolye/mix.webp",
+   "lines": "atolye/lines.webp",
+   "photo": "atolye/photo.webp"
+  },
+  "kasaba": {
+   "firin": "kasaba/firin.webp",
+   "vet": "kasaba/vet.webp",
+   "mevsim": "kasaba/mevsim.webp",
+   "yarisma": "kasaba/yarisma.webp",
+   "geri": "kasaba/geri.webp",
+   "trafik": "kasaba/trafik.webp",
+   "muhendis": "kasaba/muhendis.webp",
+   "doktor": "kasaba/doktor.webp",
+   "saglik": "kasaba/saglik.webp",
+   "muze": "kasaba/muze.webp",
+   "posta": "kasaba/posta.webp",
+   "kitap": "kasaba/kitap.webp",
+   "foto": "kasaba/foto.webp",
+   "mektup": "kasaba/mektup.webp",
+   "senlik": "kasaba/senlik.webp",
+   "tamir": "kasaba/tamir.webp"
+  },
+  "deger": {
+   "saygi": "deger/saygi.webp",
+   "sorumluluk": "deger/sorumluluk.webp",
+   "adalet": "deger/adalet.webp",
+   "tasarruf": "deger/tasarruf.webp",
+   "sabir": "deger/sabir.webp",
+   "mahremiyet": "deger/mahremiyet.webp",
+   "mutevazilik": "deger/mutevazilik.webp",
+   "saglikli": "deger/saglikli.webp",
+   "caliskanlik": "deger/caliskanlik.webp",
+   "sevgi": "deger/sevgi.webp",
+   "dostluk": "deger/dostluk.webp",
+   "ozgurluk": "deger/ozgurluk.webp",
+   "durustluk": "deger/durustluk.webp",
+   "vatan": "deger/vatan.webp",
+   "yardim": "deger/yardim.webp",
+   "aile": "deger/aile.webp",
+   "temizlik": "deger/temizlik.webp",
+   "duyarlilik": "deger/duyarlilik.webp",
+   "estetik": "deger/estetik.webp",
+   "merhamet": "deger/merhamet.webp"
+  },
+  "arac": {
+   "firetruck": "arac/firetruck.webp",
+   "digger": "arac/digger.webp",
+   "racecar": "arac/racecar.webp",
+   "monster": "arac/monster.webp",
+   "rocketcar": "arac/rocketcar.webp",
+   "digger_camur": "arac/digger_camur.webp"
+  },
+  "grup": {
+   "g_animals": "atolye/g_animals.webp",
+   "g_food": "atolye/g_food.webp",
+   "g_people": "atolye/g_people.webp",
+   "g_vehicles": "atolye/g_vehicles.webp",
+   "g_home": "atolye/g_home.webp",
+   "g_nature": "atolye/g_nature.webp",
+   "g_school": "atolye/g_school.webp",
+   "g_shapes": "atolye/g_shapes.webp",
+   "g_book": "atolye/g_book.webp",
+   "g_magic": "atolye/g_magic.webp"
+  },
+  "ekran": {
+   "games": "ekran/games.webp",
+   "tales": "ekran/tales.webp",
+   "home": "ekran/home.webp",
+   "kesif": "ekran/kesif.webp",
+   "listen": "ekran/listen.webp",
+   "values": "ekran/values.webp",
+   "terra": "ekran/terra.webp",
+   "album": "ekran/album.webp",
+   "atelier": "ekran/atelier.webp"
+  },
+  "tema": {
+   "okyanus": "tema/okyanus.webp",
+   "dinozor": "tema/dinozor.webp",
+   "uzay": "tema/uzay.webp",
+   "orman": "tema/orman.webp",
+   "ciftlik": "tema/ciftlik.webp",
+   "muzik": "tema/muzik.webp",
+   "mutfak": "tema/mutfak.webp"
+  },
+  "duygu": {
+   "mutlu": "duygu/mutlu.webp",
+   "uzgun": "duygu/uzgun.webp",
+   "kizgin": "duygu/kizgin.webp",
+   "saskin": "duygu/saskin.webp",
+   "korkmus": "duygu/korkmus.webp",
+   "uykulu": "duygu/uykulu.webp",
+   "gururlu": "duygu/gururlu.webp",
+   "aferin": "duygu/aferin.webp",
+   "dinle": "duygu/dinle.webp",
+   "dusun": "duygu/dusun.webp",
+   "hoscakal": "duygu/hoscakal.webp",
+   "heyecan": "duygu/heyecan.webp",
+   "sarilma": "duygu/sarilma.webp",
+   "babi_sevinc": "duygu/babi_sevinc.webp"
+  },
+  "odul": {
+   "madalya": "odul/madalya.webp",
+   "kupa": "odul/kupa.webp",
+   "tac": "odul/tac.webp",
+   "gokkusagi": "odul/gokkusagi.webp",
+   "kalp": "odul/kalp.webp",
+   "aycicegi": "odul/aycicegi.webp",
+   "roket": "odul/roket.webp",
+   "ay": "odul/ay.webp",
+   "sandik_kapali": "odul/sandik_kapali.webp",
+   "sandik_acik": "odul/sandik_acik.webp",
+   "altin": "odul/altin.webp",
+   "album": "odul/album.webp",
+   "atesbocegi": "odul/atesbocegi.webp",
+   "anahtar": "odul/anahtar.webp",
+   "pelerin": "odul/pelerin.webp",
+   "kasif": "odul/kasif.webp",
+   "yildiztac": "odul/yildiztac.webp",
+   "gozluk": "odul/gozluk.webp",
+   "kolye": "odul/kolye.webp",
+   "papyon": "odul/papyon.webp",
+   "cizme": "odul/cizme.webp",
+   "elbise": "odul/elbise.webp",
+   "bere": "odul/bere.webp",
+   "kanat": "odul/kanat.webp"
+  },
+  "oyunzemin": {
+   "kitchen": "zeminler/oyun-kitchen.webp",
+   "ocean": "zeminler/oyun-ocean.webp",
+   "space": "zeminler/oyun-space.webp",
+   "farm": "zeminler/oyun-farm.webp",
+   "beach": "zeminler/oyun-beach.webp",
+   "winter": "zeminler/oyun-winter.webp",
+   "train": "zeminler/oyun-train.webp",
+   "theater": "zeminler/oyun-theater.webp",
+   "crafts": "zeminler/oyun-crafts.webp",
+   "science": "zeminler/oyun-science.webp",
+   "garage": "zeminler/oyun-garage.webp",
+   "toyshop": "zeminler/oyun-toyshop.webp",
+   "band": "zeminler/oyun-band.webp",
+   "camp": "zeminler/oyun-camp.webp",
+   "park": "zeminler/oyun-park.webp",
+   "routine": "zeminler/oyun-routine.webp"
+  },
+  "kavram": {
+   "balik": "kavram/balik.webp",
+   "piknik": "kavram/piknik.webp",
+   "gokkusagi": "kavram/gokkusagi.webp",
+   "ev_yap": "kavram/ev_yap.webp",
+   "hediye": "kavram/hediye.webp",
+   "kahvalti": "kavram/kahvalti.webp",
+   "yagmur": "kavram/yagmur.webp",
+   "ucurtma": "kavram/ucurtma.webp",
+   "ciftlik": "kavram/ciftlik.webp",
+   "banyo": "kavram/banyo.webp",
+   "renkler": "kavram/renkler.webp",
+   "aile": "kavram/aile.webp",
+   "hayvanlar": "kavram/hayvanlar.webp",
+   "oyuncaklar": "kavram/oyuncaklar.webp",
+   "yiyecekler": "kavram/yiyecekler.webp",
+   "beden": "kavram/beden.webp",
+   "hava": "kavram/hava.webp",
+   "giysiler": "kavram/giysiler.webp",
+   "sayilar": "kavram/sayilar.webp",
+   "sekiller": "kavram/sekiller.webp"
+  }
+ }
 }

@@ -79,7 +79,7 @@ const defaultFill=p=>{let h=0;for(const ch of p.id)h=(h*31+ch.charCodeAt(0))%997
 const hasFill=p=>!!(P&&P.fills[p.id])&&Object.keys(P.fills[p.id]).length>=keysOf(p).length;
 const colorOf=p=>hasFill(p)?P.fills[p.id]:defaultFill(p);
 const paint=(root,p)=>{paintWith(root,P.fills[p.id]);texPaint(root,p)};
-const paintC=(root,p)=>paintWith(root,colorOf(p));
+const paintC=(root,p)=>{paintWith(root,colorOf(p));/* Flow 3D kelime resmi; çocuk o resmi boyadıysa kendi boyadığı kalır */try{if(window.BDS_KEL3&&!hasFill(p))window.BDS_KEL3(root,p)}catch(e){}};
 let toastT=0;
 const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2200)};
 const copyText=t=>{try{navigator.clipboard.writeText(t).then(()=>toast('Kopyalandı')).catch(()=>toast('Kopyalanamadı, bu önizlemede izin yok'))}catch(e){toast('Kopyalanamadı')}};

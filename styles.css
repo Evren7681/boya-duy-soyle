@@ -4730,3 +4730,15 @@ html:not(.quiet) #color .picnav+.ws-letter{margin:-50px 62px 4px;padding:3px 8px
 .ga-picks{counter-reset:garaj}.ga-pk{counter-increment:garaj;border:3px solid #2B2A4C}.ga-pk::before{content:counter(garaj);justify-self:stretch;margin:-10px -10px 6px;padding:3px 0;background:repeating-linear-gradient(0deg,#C9D6F2 0 5px,#DDE6F8 5px 10px);border-bottom:3px solid #2B2A4C;border-radius:18px 18px 0 0;font-weight:800;color:#1d2a6b;text-align:center}
 @media (max-width:600px){.ga-picks>.ga-pk:last-child:nth-child(odd){grid-column:1/-1}.ga-picks>.ga-pk:last-child:nth-child(odd)>:is(svg,img){width:auto;height:130px;max-width:70%}}
 .aw-empty .btn.sm,.gn-task .btn.sm,.gn-add label.btn{border:3px solid #2B2A4C}
+
+/* Flow 3D kart resimleri ve dikey ekran zeminleri (2026-12-29 gece) */
+.kr3{position:relative;overflow:hidden;border-radius:16px}.kr3.f3ok{background:none!important;padding:0!important}
+.gm-i.kr3{width:96px;height:84px}.vcard .vi.kr3.f3ok{width:100%;height:84px;border-radius:16px}.groups .gi.kr3{border-radius:14px}
+#at7 .a7-doors .a7-ri.kr3{width:84px;height:84px}
+svg.kl3>*:not(.kel3){visibility:hidden}.kel3{clip-path:inset(0 round 44px)}svg:not(.kl3)>.kel3{opacity:0}
+.ga-pk>.ga-3{display:none}.ga-pk.ga3>.ga-3{display:block;width:100%;max-width:150px;aspect-ratio:1;object-fit:cover;border-radius:18px}.ga-pk.ga3>:is(svg,img:not(.ga-3)){display:none}
+#zemin3{position:fixed;inset:0;z-index:-1;background:center/cover no-repeat;display:none}
+@media (max-width:600px) and (orientation:portrait){#zemin3:not([hidden]){display:block}}
+.duz3 .kel3{display:none}.duz3 svg.kl3>*:not(.kel3){visibility:visible}
+#zemin3::after{content:"";position:absolute;inset:0;background:rgba(255,250,238,.5)}
+@media (max-width:600px){#at7.on{padding-inline:14px;box-sizing:border-box}}

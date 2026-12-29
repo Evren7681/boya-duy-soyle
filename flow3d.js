@@ -103,6 +103,28 @@
       const im=document.createElement('img');im.className='f3k';im.alt='';im.loading='lazy';im.decoding='async';im.src=KOK+'kapi/'+d.dataset.kscat+'.webp';i.append(im);d.classList.add('kapi3')});
     const y=[...w.querySelectorAll('.ks-yeni .ks-door')];if(y.length&&!w.querySelector('.gunun')){const g=y[Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%y.length];g.classList.add('gunun')}}
   {const w=$a('kesif');if(w)new MutationObserver(()=>{if($a('ksDoorsW'))yukle().then(kapilar,()=>{})}).observe(w,{childList:true,subtree:true})}
+  // ---------- Flow 3D kart resimleri (manifest kartlar): oyun, şarkı, atölye, kasaba atölyesi, değer, konu, araç ----------
+  const YER=[['games','gm','.gm-i','oyun'],['listen','song','.ic','sarki'],['atelier','at','.ic','atolye'],['at7','a7','.a7-ri','kasaba'],['values','val','.vi','deger'],['home','gr','.gi','grup']];
+  const resim=(g,k)=>M&&M.kartlar&&M.kartlar[g]&&M.kartlar[g][k];
+  function kartlar(id){for(const [ek,d,ic,g] of YER){if(ek!==id)continue;const r=$a(ek);if(!r)continue;
+      r.querySelectorAll(`[data-${d}]`).forEach(b=>{const y=resim(g,b.dataset[d]);if(!y)return;const e=b.querySelector(ic);if(!e||e.querySelector(':scope > .f3k'))return;
+        e.classList.add('kr3');const im=document.createElement('img');im.className='f3k';im.alt='';im.loading='lazy';im.decoding='async';im.src=KOK+y;e.append(im)})}
+    if(id==='garage')document.querySelectorAll('#garage .ga-pk[data-gav]').forEach(b=>{const y=resim('arac',b.dataset.gav);if(!y||b.querySelector('.ga-3'))return;const im=document.createElement('img');im.className='ga-3';im.alt='';im.decoding='async';
+      im.onload=()=>b.classList.add('ga3');im.onerror=()=>im.remove();im.src=KOK+y;b.prepend(im)})}
+  {const EK=['games','listen','atelier','at7','values','home','garage'];for(const id of EK){const r=$a(id);let t=0;if(r)new MutationObserver(()=>{if(typeof scr==='undefined'||scr!==id)return;clearTimeout(t);t=setTimeout(()=>yukle().then(()=>kartlar(id),()=>{}),40)}).observe(r,{childList:true,subtree:true})}
+    SHOW_HOOKS.push(id=>{if(EK.includes(id))yukle().then(()=>kartlar(id),()=>{});yukle().then(()=>ekran(id),()=>{})})}
+  /* kelime resmi: boyanmış çizimin içine <image> (yerleşim değişmez). Boyama sayfası ve çizim listesi çizgi kalır */
+  const kel=(root,p)=>{const y=resim('kelime',p.id);if(!y||!root)return;const s=root.matches&&root.matches('svg')?root:root.querySelector('svg[viewBox="0 0 300 300"]');if(!s||s.querySelector('.kel3')||s.closest('#color,#grid,#gallery,.artwall'))return;
+    const i=document.createElementNS('http://www.w3.org/2000/svg','image');i.setAttribute('class','kel3');i.setAttribute('href',KOK+y);i.setAttribute('width',300);i.setAttribute('height',300);i.addEventListener('load',()=>s.classList.add('kl3'));i.addEventListener('error',()=>i.remove());s.append(i);adilSor(s)};
+  /* adalet: bir sorunun seçeneklerinden biri bile resimsizse hepsi çizim kalır (yeni resim cevabı ele vermesin) */
+  const AD=new Set();let adT=0;const S3='svg[viewBox="0 0 300 300"]';
+  function adil(){adT=0;for(const g of AD){if(!g.isConnected)continue;const L=[...g.querySelectorAll(S3)].filter(x=>x.querySelector('.r')||x.querySelector('.kel3'));const k=L.filter(x=>x.querySelector('.kel3')).length;g.classList.toggle('duz3',k>0&&k<L.length)}AD.clear()}
+  const adilSor=el=>{const ar=el.closest('#arena,.arena,#foods,.tiles');const b=el.closest('button'),pr=b&&b.parentElement;const g=ar||(pr&&pr.querySelectorAll(':scope>button').length>1&&pr.querySelectorAll(':scope>button').length<=6?pr:null);if(g){AD.add(g);if(!adT){adT=1;Promise.resolve().then(adil)}}};
+  {const fn=$a('fun');if(fn)new MutationObserver(()=>{const g=$a('arena');if(g&&g.querySelector('.kel3')){AD.add(g);if(!adT){adT=1;Promise.resolve().then(adil)}}}).observe(fn,{childList:true,subtree:true})}
+  window.BDS_KEL3=(root,p)=>{if(M)kel(root,p);else yukle().then(()=>kel(root,p),()=>{})};
+  /* dikey ekran zemini (telefon): ortası boş resim; kartlar üstünde. Geniş ekranda düz renk kalır */
+  function ekran(id){let z=$a('zemin3');const y=resim('ekran',id);if(!y||(typeof scr!=='undefined'&&scr!==id)){if(!y&&z)z.hidden=true;return}
+    if(!z){document.body.insertAdjacentHTML('afterbegin','<div id="zemin3" aria-hidden="true"></div>');z=$a('zemin3')}z.hidden=false;const u=`url("${KOK+y}")`;if(z.dataset.y!==y){z.dataset.y=y;z.style.backgroundImage=u}}
   // ---------- masal kapakları (manifest masalKapaklari; yoksa masalın sahnesi, o da yoksa eski çizim kalır) ----------
   const kapak=id=>{if(!M||!id)return null;const k=(M.masalKapaklari||{})[id];if(k)return k;const s=MASAL[id]&&sahne(MASAL[id]);return s?s.resim:null};
   function kapakKoy(el,id,cls){const k=kapak(id);if(!k||!el||el.querySelector(':scope > img.mk3d'))return;el.classList.add('mk3d-v');if(cls)el.classList.add(cls);
