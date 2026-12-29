@@ -4626,6 +4626,23 @@ html.quiet .ks-oyna small,html.quiet .ks-soru small{display:none}
 #hzDost.gonder .hzd-k.on{outline:4px solid #ffd84d;outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){#hzDost.gonder .hzd-k.on{animation:hzgN 1.2s ease-in-out infinite}@keyframes hzgN{50%{transform:scale(1.04)}}}
 #hub .hub-hed{background:#ffd84d}
+/* Sprint 43 · Kelime Rafım kasaba rafı, teşekkür, ana ekran kart sınırı, Kim söyledi?, mutfak kartı */
+#hub .hub-dost[hidden],#hub #hubSelam[hidden]{display:none!important}
+#hub .hub-dost .hh-k{width:96px;height:78px;display:flex;align-items:center;justify-content:center;font-size:52px;flex:none}
+#hub .hub-tes{background:#fff6e0;border-style:dashed}#hub .hub-tes.bitti{background:#ffd84d}
+.kr-kas{margin:8px 0 14px}.krk-h{margin:4px 0 8px;font-size:18px;color:#1d2a6b}.krk-h small{font-weight:400;opacity:.8}
+.krk-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+#kraf .krk-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:110px;padding:6px;border:3px solid #1d2a6b;border-radius:18px;background:#fff6e0;color:#1d2a6b;font:inherit;cursor:pointer}
+.krk-c img{width:100%;max-width:96px;aspect-ratio:5/4;object-fit:cover;border-radius:12px}.krk-c b{font-size:17px}.krk-c small{font-size:13px}
+.krk-c .krk-m{position:absolute;top:4px;right:6px;font-style:normal}
+.hz-kim{margin:10px 0 0;padding:10px;border-radius:18px;background:#e9f1ff;color:#1d2a6b}
+#album .hzk-b{display:flex;align-items:center;gap:8px;width:100%;min-height:96px;justify-content:center;border:3px solid #1d2a6b;border-radius:20px;background:#ffd84d;color:#1d2a6b;font:inherit;font-size:20px;cursor:pointer}
+.hzk-s{margin:10px 0 6px;font-size:18px;text-align:center}#album .hzk-t{min-width:64px;min-height:64px;border:3px solid #1d2a6b;border-radius:50%;background:#fff6e0;font-size:26px;cursor:pointer;vertical-align:middle}
+.hzk-l{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#album .hzk-c{display:flex;flex-direction:column;align-items:center;min-height:110px;padding:6px;border:3px solid #1d2a6b;border-radius:18px;background:#fff;color:#1d2a6b;font:inherit;cursor:pointer}
+.hzk-c img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:12px}.hzk-c small{font-size:13px}
+#album .hzk-c.ok{background:#ffd84d}#album .hzk-c.ipucu{outline:5px solid #ffd84d;outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){#album .hzk-c.ipucu{animation:hzkI .8s ease-in-out 2}@keyframes hzkI{50%{transform:scale(1.06)}}}
 
 /* Flow 3D · ana ekran, karşılama, uyku (2026-12-29). Eski çizimler altta yedek: resim yüklenince (.f3ok) gizlenir */
 .f3k{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
