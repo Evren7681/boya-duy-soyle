@@ -1,5 +1,5 @@
 {
- "surum": 8,
+ "surum": 9,
  "karakterler": [
   {
    "id": "umi",
@@ -937,6 +937,15 @@
   "bremen": "masal-kapaklari/bremen.webp",
   "duckling": "masal-kapaklari/duckling.webp",
   "kazan": "masal-kapaklari/kazan.webp",
-  "pinocchio": "masal-kapaklari/pinocchio.webp"
+  "pinocchio": "masal-kapaklari/pinocchio.webp",
+  "cinderella": "masal-kapaklari/cinderella.webp",
+  "sorry": "masal-kapaklari/sorry.webp",
+  "turn": "masal-kapaklari/turn.webp",
+  "wash": "masal-kapaklari/wash.webp",
+  "calm": "masal-kapaklari/calm.webp",
+  "sibling": "masal-kapaklari/sibling.webp",
+  "damla": "masal-kapaklari/damla.webp",
+  "kusun": "masal-kapaklari/kusun.webp",
+  "bayram": "masal-kapaklari/bayram.webp"
  }
 }
