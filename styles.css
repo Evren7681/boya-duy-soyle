@@ -1850,6 +1850,7 @@ html[data-age="3"]:not(.fullnav) body,html[data-age="4"]:not(.fullnav) body{padd
 .jz i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;border:2px solid #1d2a6b;animation:jz .6s ease-out forwards}
 @keyframes jz{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
 .wm-bobo{background:none;border:0;padding:0;pointer-events:auto;cursor:pointer}
+#wMap .wm-bobo:not(.yerde){pointer-events:none}
 .jr-mas{background:none;border:0;padding:0;cursor:pointer;pointer-events:auto}
 @keyframes wig{0%,100%{rotate:0deg;scale:1}20%{rotate:-12deg;scale:1.12}45%{rotate:10deg}70%{rotate:-6deg}}
 .wig{animation:wig .6s ease-in-out}
