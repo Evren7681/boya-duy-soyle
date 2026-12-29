@@ -4600,12 +4600,23 @@ html.quiet .ks-oyna small,html.quiet .ks-soru small{display:none}
 .hzd-k img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:12px;opacity:.35;filter:grayscale(.6)}
 .hzd-k.on{border-style:solid;border-color:#1d2a6b}.hzd-k.on img{opacity:1;filter:none}.hzd-k b{font-size:14px}.hzd-k small{font-size:12px}
 /* Sprint 41 · Sen söyle, dostun selamı, tekerleme, ebeveyn kartı */
-#journey .k3d-soy{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}
-#journey .k3d-sb{display:flex;align-items:center;justify-content:center;gap:8px;min-height:72px;border:3px solid #1d2a6b;border-radius:22px;background:#ffd84d;color:#1d2a6b;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
-#journey .k3d-so{color:#1d2a6b;text-align:center}
+.soy-k{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}
+#journey .soy-k .soy-b,#tale .soy-k .soy-b{display:flex;align-items:center;justify-content:center;gap:8px;min-height:72px;border:3px solid #1d2a6b;border-radius:22px;background:#ffd84d;color:#1d2a6b;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.soy-k .soy-o{color:#1d2a6b;text-align:center}
 #hub .hub-dost{display:flex;align-items:center;gap:12px;width:100%;min-height:100px;margin:8px 0;padding:8px 12px;border:3px solid #1d2a6b;border-radius:22px;background:#fff6e0;color:#1d2a6b;font:inherit;text-align:left;cursor:pointer}
 #hub .hub-dost img{width:96px;height:78px;object-fit:cover;border-radius:16px;flex:none}#hub .hub-dost .hd-t{display:flex;flex-direction:column}#hub .hub-dost b{font-size:22px}
 #hub .hub-dost.bitti{background:#ffd84d}
 .hzd-k.on{cursor:pointer}.hzd-k.tk-v{transform:scale(1.05) rotate(-2deg)}.hzd-k:focus-visible{outline:4px solid #ffd84d;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.hzd-k.tk-v{transform:none}}
 .pkasaba .pk3-i{width:28px;height:22px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:4px}
+/* Sprint 42 · masalda Sen söyle, haftalık kasaba satırı, akşam kasaba kartı, kardeşe dost hediyesi */
+#tale .tl-soy{margin:8px 0}
+.wk-kas{margin:8px 0 4px;padding:6px 10px;border-radius:12px;background:#fff6e0;font-size:14px}.wk-kas .up{color:#1b7a3a;font-style:normal}
+#stopRit .rit-k3d{display:flex;align-items:center;gap:12px;margin:14px auto 0;min-height:100px;padding:8px 14px;border:3px solid #ffd84d;border-radius:22px;background:#1d2a6b;color:#fff6e0;font:inherit;text-align:left;cursor:pointer;max-width:420px;width:100%}
+.rit-k3d img{width:96px;height:78px;object-fit:cover;border-radius:16px;flex:none}.rit-k3d b{font-size:22px;display:block}.rit-k3d small{font-size:15px}
+.hz-gon{margin:10px 0 0;padding:10px;border-radius:18px;background:#fff6e0;border:2px dashed #1d2a6b;color:#1d2a6b}.hzg-h{margin:0 0 8px}
+.hzg-l{display:flex;flex-wrap:wrap;gap:8px}#album .hzg-b{min-height:64px;padding:8px 16px;border:3px solid #1d2a6b;border-radius:18px;background:#ffd84d;color:#1d2a6b;font:inherit;font-weight:700;cursor:pointer}
+#album .hzg-b.on{background:#1d2a6b;color:#fff6e0}.hzg-s{margin:8px 0 0;min-height:1em}
+#hzDost.gonder .hzd-k.on{outline:4px solid #ffd84d;outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){#hzDost.gonder .hzd-k.on{animation:hzgN 1.2s ease-in-out infinite}@keyframes hzgN{50%{transform:scale(1.04)}}}
+#hub .hub-hed{background:#ffd84d}

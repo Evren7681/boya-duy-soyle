@@ -17,12 +17,16 @@
   let son=null;/* {id,w} son söylenen */
   const o=window.BDS_3D_KELIME;
   if(typeof o==='function')window.BDS_3D_KELIME=function(id){const w=o.apply(this,arguments);if(w){const S=st();S.log.push({t:Date.now(),id,i:KEL[id].findIndex(x=>x[0]===w[0])});S.log=S.log.slice(-300);try{save()}catch(e){}son={id,w};soyleDugme()}return w};
-  function soyleDugme(){const c=$a('k3d');let b=$a('k3dSoyle');if(!c||!son||genc()||typeof canMic!=='function'||!canMic()){if(b)b.remove();return}
-    if(!b){const l=c.querySelector('.c3d-l');if(!l)return;l.insertAdjacentHTML('beforebegin','<div class="k3d-soy" id="k3dSoyle"><button type="button" class="k3d-sb" id="k3dSb"></button><span class="k3d-so" id="k3dSo" aria-live="polite"></span></div>');b=$a('k3dSoyle')}
-    $a('k3dSb').innerHTML=`<span aria-hidden="true">🎤</span> Sen söyle: <b lang="en">${esc(son.w[0])}</b>`;$a('k3dSb').setAttribute('aria-label','Sen söyle: '+son.w[0]);$a('k3dSo').innerHTML=''}
-  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#k3dSb');if(!b||!son)return;try{SFX.tap()}catch(q){}const w=son.w[0],id=son.id;
-    try{sayCheck(w,$a('k3dSo'),s=>{const S=st();S.soy[w]=Math.max(S.soy[w]||0,s);try{save()}catch(q){}if(s>=2){const k=kar(id);try{guide(`Yes! ${w}!`,`Evet! ${son&&son.w[1]||''} = ${w}`)}catch(q){}
-      const el=document.querySelector(`#k3d [data-c3d="${id}"]`);if(el)try{B.oynat(el,'aferin')}catch(q){}}})}catch(q){}});
+  /* Sprint 42: ortak "Sen söyle" kutusu (kasaba, masal). Yalnız 5–7 + canMic(); sayCheck yıldızlı ve cezasız; ≥ 2 yıldızda karakter/Umi sevinir. */
+  function kutu(o){let b=$a(o.id);if(!o.ref||genc()||typeof canMic!=='function'||!canMic()){if(b)b.remove();return null}
+    if(!b){o.ref.insertAdjacentHTML(o.konum||'afterend',`<div class="soy-k ${o.cls||''}" id="${o.id}"><button type="button" class="soy-b" id="${o.bid||o.id+'B'}"></button><span class="soy-o" id="${o.oid||o.id+'O'}" aria-live="polite"></span></div>`);b=$a(o.id)}
+    const bt=b.querySelector('.soy-b'),out=b.querySelector('.soy-o');b.dataset.en=o.en;
+    bt.innerHTML=`<span aria-hidden="true">🎤</span> Sen söyle: <b lang="en">${esc(o.en)}</b>`;bt.setAttribute('aria-label','Sen söyle: '+o.en);out.innerHTML='';
+    bt.onclick=()=>{try{SFX.tap()}catch(q){}try{sayCheck(o.en,out,s=>{if(s>=2)try{guide(`Yes! ${o.en}!`,`Evet! ${o.tr||''} = ${o.en}`)}catch(q){}try{o.onSt&&o.onSt(s)}catch(q){}})}catch(q){}};return b}
+  window.BDS_SOYLE={kutu};
+  function soyleDugme(){const c=$a('k3d');if(!c||!son){const b=$a('k3dSoyle');if(b)b.remove();return}const l=c.querySelector('.c3d-l');if(!l)return;const id=son.id,w=son.w;
+    kutu({id:'k3dSoyle',bid:'k3dSb',oid:'k3dSo',ref:l,konum:'beforebegin',en:w[0],tr:w[1],onSt:s=>{const S=st();S.soy[w[0]]=Math.max(S.soy[w[0]]||0,s);if(s>=2){S.soyT=S.soyT||{};S.soyT[w[0]]=Date.now()}try{save()}catch(q){}
+      if(s>=2){const el=document.querySelector(`#k3d [data-c3d="${id}"]`);if(el)try{B.oynat(el,'aferin')}catch(q){}}}})}
   // ---------- 3 her gün farklı tur ----------
   const BINA=['firin-ayi','terzi-tavsan','garaj-tilki','kutuphane-baykus','agac-ev','tiyatro'];
   const tohum=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return ()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return ((h^=h>>>16)>>>0)/4294967296}};
@@ -66,5 +70,5 @@
       <p class="pks-o"><small>Evde birlikte</small>${esc(EV[sonId]||'Gün içinde bu kelimelerden birini birlikte söyleyin.')}</p>`}
   SHOW_HOOKS.push(id=>{if(id==='parent'){setTimeout(pKasaba,900);setTimeout(pKasaba,1700)}if(id==='hub')setTimeout(()=>B.yukle().then(hubDost,()=>{}),400);if(id==='journey')setTimeout(()=>{son=null;const b=$a('k3dSoyle');if(b)b.remove()},0)});
   if(typeof scr!=='undefined'&&scr==='hub')setTimeout(()=>B.yukle().then(hubDost,()=>{}),400);
-  window.BDS_AT41={turSec,selamAday,hubDost,pKasaba,soyleDugme,EV,son:()=>son};
+  window.BDS_AT41={kutu,turSec,selamAday,hubDost,pKasaba,soyleDugme,EV,son:()=>son};
 })();

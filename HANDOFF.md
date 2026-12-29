@@ -7,12 +7,20 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-28.132` (Sprint 41); 2026-12-29'da yayınlandı, 197 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.132` (167 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-29.133` (Sprint 42) |
+| **`main` üzerinde** | `.133` (168 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.133` Sprint 42 (kullanıcı: "Başla")** — `atolye42.js` (`BDS_AT42`, atolye41'den sonra).
+   - **Ortak Sen söyle:** `BDS_SOYLE.kutu({id,ref,konum,en,tr,onSt})` atolye41'de; kasaba ve masal aynı kodu kullanır (`sayCheck` tek yerde, test denetler).
+   - **1 Masalda Sen söyle** `#tlSoyle` (5–7 + mikrofon): sahnenin anahtar kelimesine dokununca; ≥ 2 yıldız `said()`; sayfa değişince kalkar.
+   - **2 Teraryum:** "Söyle" düğmesi zaten vardı (`terSayShow`, S3-1); değişmedi.
+   - **3 Haftalık rapor:** `weekText` sarılı (o hafta oynadıysa "Kasabada N dostla tanıştı, N kelime duydu, N tanesini kendi söyledi"); `#pWk` içinde `#wkKas` (geçen haftayla). Söyleme zamanı `P.at41.soyT`.
+   - **A Akşam:** ritüelin "Bugünün kelimeleri"nde bugünkü son kasaba kelimesi karakter resmiyle `#ritK3d` (≥ 96 px, dokununca söyler).
+   - **B Kardeşe dost hediyesi:** 5–7 yaşta Hazinem `#hzGon` → kardeş → açık dost kartı; `localStorage bds_dosthed` (3 gün); kardeşin ana ekranında `#hubHed`; selam kapalıysa (`bds_selamoff`) yok.
+   - **Test:** yeni `tests/atolye42.cjs`; atolye41 testi aynı (düğme kimlikleri korundu).
 1. **`.132` Sprint 41 (kullanıcı: "Başla", ebeveyn kartı P1)** — `atolye41.js` (`BDS_AT41`, atolye40'tan sonra), kayıt `P.at41` (log, bina, soy, selam).
    - **1 Ebeveyn "Kasabada öğrendikleri"** `#pKasaba` (Özet, Keşif kartının altında): bu hafta tanıştığı dostlar, duyduğu kelimeler (karakter resmiyle, söylenenler 🎤), dost kartı n/9, karaktere göre evde tek cümle (`EV`).
    - **2 Sen söyle** `#k3dSoyle` (yalnız 5–7 + `canMic()`): karakter kelimeyi söyleyince çıkar; app.js `sayCheck` (yıldızlı, cezasız); ≥ 2 yıldızda karakter sevinir, `P.at41.soy`.
