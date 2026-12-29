@@ -114,16 +114,33 @@
   {const EK=['games','listen','atelier','at7','values','home','garage'];for(const id of EK){const r=$a(id);let t=0;if(r)new MutationObserver(()=>{if(typeof scr==='undefined'||scr!==id)return;clearTimeout(t);t=setTimeout(()=>yukle().then(()=>kartlar(id),()=>{}),40)}).observe(r,{childList:true,subtree:true})}
     SHOW_HOOKS.push(id=>{if(EK.includes(id))yukle().then(()=>kartlar(id),()=>{});yukle().then(()=>ekran(id),()=>{})})}
   /* kelime resmi: boyanmış çizimin içine <image> (yerleşim değişmez). Boyama sayfası ve çizim listesi çizgi kalır */
-  const kel=(root,p)=>{const y=resim('kelime',p.id);if(!y||!root)return;const s=root.matches&&root.matches('svg')?root:root.querySelector('svg[viewBox="0 0 300 300"]');if(!s||s.querySelector('.kel3')||s.closest('#color,#grid,#gallery,.artwall'))return;
+  const kel=(root,p)=>{const y=p.y||resim('kelime',p.id);if(!y||!root)return;const s=root.matches&&root.matches('svg')?root:root.querySelector('svg[viewBox="0 0 300 300"]');if(!s||s.querySelector('.kel3')||s.closest('#color,#grid,#gallery,.artwall'))return;
     const i=document.createElementNS('http://www.w3.org/2000/svg','image');i.setAttribute('class','kel3');i.setAttribute('href',KOK+y);i.setAttribute('width',300);i.setAttribute('height',300);i.addEventListener('load',()=>s.classList.add('kl3'));i.addEventListener('error',()=>i.remove());s.append(i);adilSor(s)};
   /* adalet: bir sorunun seçeneklerinden biri bile resimsizse hepsi çizim kalır (yeni resim cevabı ele vermesin) */
   const AD=new Set();let adT=0;const S3='svg[viewBox="0 0 300 300"]';
   function adil(){adT=0;for(const g of AD){if(!g.isConnected)continue;const L=[...g.querySelectorAll(S3)].filter(x=>x.querySelector('.r')||x.querySelector('.kel3'));const k=L.filter(x=>x.querySelector('.kel3')).length;g.classList.toggle('duz3',k>0&&k<L.length)}AD.clear()}
   const adilSor=el=>{const ar=el.closest('#arena,.arena,#foods,.tiles');const b=el.closest('button'),pr=b&&b.parentElement;const g=ar||(pr&&pr.querySelectorAll(':scope>button').length>1&&pr.querySelectorAll(':scope>button').length<=6?pr:null);if(g){AD.add(g);if(!adT){adT=1;Promise.resolve().then(adil)}}};
   {const fn=$a('fun');if(fn)new MutationObserver(()=>{const g=$a('arena');if(g&&g.querySelector('.kel3')){AD.add(g);if(!adT){adT=1;Promise.resolve().then(adil)}}}).observe(fn,{childList:true,subtree:true})}
+  /* altı duygu: app.js faceSVG çizer (data-dy), Umi'nin 3D yüzü üstüne konur */
+  const DY={happy:'mutlu',sad:'uzgun',angry:'kizgin',scared:'korkmus',surprised:'saskin',sleepy:'uykulu'};
+  const OD={gStar:'kolye',gRain:'gokkusagi',gCrown:'tac',gMedal:'madalya',gHeart:'kalp',gRocket:'roket',gTrophy:'kupa'};
+  const duygu=r=>r.querySelectorAll('svg[data-dy]').forEach(s=>{const k=s.dataset.dy,y=k==='gCake'?resim('kelime','cake'):OD[k]?resim('odul',OD[k]):resim('duygu',DY[k]);if(y)kel(s,{y})});
+  for(const id of ['fun','feel','values','album','spGift']){const r=$a(id);if(r){const f=()=>{if(r.querySelector('svg[data-dy]:not(:has(.kel3))'))yukle().then(()=>duygu(r),()=>{})};new MutationObserver(f).observe(r,{childList:true,subtree:true});f()}}
+  /* mini hikâyeler ve küçüklerin adımları: konu resmi */
+  const HK={fish:'balik',picnic:'piknik',rainbow:'gokkusagi',shapes:'ev_yap',bayram:'hediye',breakfast:'kahvalti',rainyday:'yagmur',kite:'ucurtma',farm:'ciftlik',bathbed:'banyo'},AK={p1:'renkler',p2:'aile',p3:'hayvanlar',p4:'oyuncaklar',p5:'yiyecekler',p6:'beden',p7:'hava',p8:'giysiler',p9:'sayilar',p10:'sekiller',u4:'sayilar',u5:'renkler',u7:'beden',u10:'hayvanlar'};
+  function hikaye(){const r=$a('storyMenu');if(r)r.querySelectorAll('[data-story] > .ic').forEach(e=>{const y=resim('kavram',HK[e.parentNode.dataset.story]);if(!y||e.querySelector(':scope > .f3k'))return;e.classList.add('kr3');const im=document.createElement('img');im.className='f3k';im.alt='';im.loading='lazy';im.decoding='async';im.src=KOK+y;e.append(im)})}
+  function adim(){const h=$a('unTitle');if(!h||h.querySelector('.un-3')||typeof LS==='undefined'||!LS||!LS.u)return;const y=resim('kavram',AK[LS.u.id]);if(!y)return;const im=document.createElement('img');im.className='un-3';im.alt='';im.decoding='async';im.onerror=()=>im.remove();im.src=KOK+y;h.prepend(im)}
+  {const a=$a('storyMenu'),b=$a('unTitle');if(a)new MutationObserver(()=>yukle().then(hikaye,()=>{})).observe(a,{childList:true});if(b)new MutationObserver(()=>yukle().then(adim,()=>{})).observe(b,{childList:true})}
+  /* oyun dünyaları: ilk sahnenin arkasına 3D zemin. Yalnız çizimle aynı sahnede (filter kimliği); akşam, ay pikniği gibi sahneler çizim kalır. Tiyatro (perde) ve tren (ray yolu) bilerek yok */
+  const DUNYA={ks_cozy_kitchen:'kitchen',os_coral_reef:'ocean',ss_star_meadow:'space',fs_morning_barn:'farm',sbeach_sunny_sand_bay:'beach',swinter_snowy_cabin_meadow:'winter',p39_scene_table:'crafts',sscience_glass_greenhouse:'science',stoyshop_wooden_toyshop_window:'zeminler/oyuncak-atolyesi.webp',cs_day_meadow:'band',scamp_pine_clearing:'camp',spark_treehouse_park:'park',sroutine_bubble_bath:'zeminler/banyo.webp'};
+  function dunya(r){r.querySelectorAll('.jb-stage:not([data-f3])').forEach(st=>{st.dataset.f3='1';const sv=st.querySelector(':scope > svg'),f=sv&&sv.querySelector('filter[id$="_paper"]'),k=f&&DUNYA[f.id.slice(0,-6)],y=k&&(k.includes('/')?k:resim('oyunzemin',k));
+      if(y){const im=document.createElement('img');im.className='dn3';im.alt='';im.decoding='async';im.onerror=()=>im.remove();im.src=KOK+y;sv.after(im)}});
+    if(typeof umi3dOk==='function'&&umi3dOk(''))r.querySelectorAll('.jb-ch[data-jbch="bobo"]:not([data-f3])').forEach(b=>{b.dataset.f3='1';/* meslek kostümlü Umi çizim kalır */if(!(b.getAttribute('aria-label')||'').startsWith(guideName()+':'))return;const im=document.createElement('img');im.className='um3';im.alt='';im.decoding='async';im.onload=()=>b.classList.add('um3-v');im.onerror=()=>im.remove();im.src=UMI3D[typeof guideId==='function'&&guideId()==='babi'?'babi':'umi'];b.append(im)})}
+  for(const id of ['wdBody','jbBody']){const r=$a(id);if(r)new MutationObserver(()=>{if(r.querySelector('.jb-stage:not([data-f3])'))yukle().then(()=>dunya(r),()=>{})}).observe(r,{childList:true,subtree:true})}
   window.BDS_KEL3=(root,p)=>{if(M)kel(root,p);else yukle().then(()=>kel(root,p),()=>{})};
   /* dikey ekran zemini (telefon): ortası boş resim; kartlar üstünde. Geniş ekranda düz renk kalır */
-  function ekran(id){let z=$a('zemin3');const y=resim('ekran',id);if(!y||(typeof scr!=='undefined'&&scr!==id)){if(!y&&z)z.hidden=true;return}
+  const EKR={fun:'games',world:'games',feel:'values',calm:'values',story:'tales',unit:'listen',tema:'home'};// kendi resmi olmayan ekran yakınının zeminini kullanır
+  function ekran(id){let z=$a('zemin3');const y=resim('ekran',EKR[id]||id);if(!y||(typeof scr!=='undefined'&&scr!==id)){if(!y&&z)z.hidden=true;return}
     if(!z){document.body.insertAdjacentHTML('afterbegin','<div id="zemin3" aria-hidden="true"></div>');z=$a('zemin3')}z.hidden=false;const u=`url("${KOK+y}")`;if(z.dataset.y!==y){z.dataset.y=y;z.style.backgroundImage=u}}
   // ---------- masal kapakları (manifest masalKapaklari; yoksa masalın sahnesi, o da yoksa eski çizim kalır) ----------
   const kapak=id=>{if(!M||!id)return null;const k=(M.masalKapaklari||{})[id];if(k)return k;const s=MASAL[id]&&sahne(MASAL[id]);return s?s.resim:null};
@@ -134,7 +151,14 @@
     r.querySelectorAll('[data-pj] > .pj-cv').forEach(e=>kapakKoy(e,e.parentNode.dataset.pj));
     r.querySelectorAll('[data-pt-tale] > .pt-ic').forEach(e=>{if(!kapak(e.parentNode.dataset.ptTale))return;e.parentNode.classList.add('mk3d-k');kapakKoy(e,e.parentNode.dataset.ptTale)});
     r.querySelectorAll('.tp[data-tale] > .tp-c').forEach(e=>kapakKoy(e,e.parentNode.dataset.tale));
-    r.querySelectorAll('.th-c[data-tale]').forEach(e=>kapakKoy(e,e.dataset.tale))}
+    r.querySelectorAll('.th-c[data-tale]').forEach(e=>kapakKoy(e,e.dataset.tale));
+    r.querySelectorAll('[data-bo] > .bs-i').forEach(e=>kapakKoy(e,e.parentNode.dataset.bo))}
+  /* Umi'nin Büyük Yolculuğu: ana sayfa ve Harita davetinde bölüm kapağı */
+  const yolKapak=()=>['boboNew','jrToday'].forEach(id=>{const b=$a(id),e=b&&b.dataset.ep&&b.querySelector('.bn-i');if(e)kapakKoy(e,b.dataset.ep)});
+  for(const id of ['boboNew','jrToday']){const b=$a(id);if(b)new MutationObserver(()=>yukle().then(yolKapak,()=>{})).observe(b,{childList:true})}
+  /* oyun dünyası, Meslekler, Keşif: buradaki masal kartları da kapağını alır */
+  const pjKapak=r=>r.querySelectorAll('[data-pj] > .pj-cv:not(.mk3d-v)').forEach(e=>kapakKoy(e,e.parentNode.dataset.pj));
+  for(const id of ['wdBody','jbBody','ksBody']){const r=$a(id);if(r)new MutationObserver(()=>{if(r.querySelector('[data-pj] > .pj-cv:not(.mk3d-v)'))yukle().then(()=>pjKapak(r),()=>{})}).observe(r,{childList:true,subtree:true})}
   {const r=$a('tales');let t=0;if(r)new MutationObserver(()=>{if(typeof scr!=='undefined'&&scr!=='tales')return;clearTimeout(t);t=setTimeout(()=>yukle().then(kapaklar,()=>{}),30)}).observe(r,{childList:true,subtree:true})}
   /* masal sonu ödülü: karakterli sahne (ya da kapak) tam açılır */
   function masalOdul(){try{const q=$a('tlQ');if(!q||!tl||!tl.t||!q.querySelector('.moral')||q.querySelector('.mo3d'))return;const s=MASAL[tl.t.id]&&sahne(MASAL[tl.t.id]),k=s?s.resim:kapak(tl.t.id);if(!k)return;

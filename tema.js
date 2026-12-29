@@ -31,7 +31,7 @@
 
   function renderTema(){if(!P)return;const t=temaCur(),s=st();$t('tmT').textContent=t.ikon+' '+t.ad;$('tema').style.setProperty('--tm',t.renk);
     $t('tmHi').innerHTML=`<b lang="en">${esc(t.selam[0])}</b><small>${esc(t.selam[1])}</small>${bilPair(t.selam[0],t.selam[1])}`;
-    svgLoad().then(()=>{const S=window.BDS_TEMA_SVG[t.id]||{};$t('tmBg').innerHTML=sv(S.sahne,'tm-svg');renderAlb()}).catch(()=>{});
+    svgLoad().then(()=>{const S=window.BDS_TEMA_SVG[t.id]||{};$t('tmBg').innerHTML=sv(S.sahne,'tm-svg')+`<img class="f3k" src="src/assets-pack/flow-3d-v1/tema/${t.id}.webp" alt="" decoding="async">`;renderAlb()}).catch(()=>{});
     $t('tmActs').innerHTML=ACTS.map(([k,ic,tr,en])=>`<button class="tm-act${s.done[k]?' done':''}" data-tact="${k}" aria-label="${esc(tr)}${s.done[k]?' (yapıldı)':''}"><span class="tm-ic" aria-hidden="true">${ic}</span><b>${esc(tr)}</b>${s.done[k]?'<i class="tm-ok" aria-hidden="true">✓</i>':''}</button>`).join('');
     $t('tmMek').hidden=!(Object.keys(s.done).length>=4&&!s.mek);
     renderAlb();renderCol()}

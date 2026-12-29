@@ -95,7 +95,7 @@ const GIFTS=[
  {id:'gCake',en:'cake',tr:'pasta',svg:'<rect x="60" y="150" width="180" height="100" rx="16" fill="#f8bbd0"/><path d="M60 180q22 22 45 0t45 0 45 0 45 0" fill="#fff"/><rect x="142" y="95" width="16" height="55" fill="#1e88e5"/><path d="M150 60q16 20 0 32-16-12 0-32z" fill="#ffb300"/>'},
  {id:'gTrophy',en:'trophy',tr:'kupa',svg:'<path d="M90 40h120v60a60 60 0 0 1-120 0z" fill="#fdd835"/><path d="M90 60H50q0 60 50 70M210 60h40q0 60-50 70" fill="none"/><rect x="138" y="160" width="24" height="45" fill="#ffb300"/><rect x="95" y="205" width="110" height="40" rx="8" fill="#8d6e63"/>'}
 ];
-const giftSvg=g=>`<svg viewBox="0 0 300 300" role="img" aria-label="${g.en}"><g stroke="#1d2a6b" stroke-width="6" stroke-linejoin="round">${g.svg}</g></svg>`;
+const giftSvg=g=>`<svg viewBox="0 0 300 300" data-dy="${g.id}" role="img" aria-label="${g.en}"><g stroke="#1d2a6b" stroke-width="6" stroke-linejoin="round">${g.svg}</g></svg>`;
 
 // ---- büyüyen bahçe: alev serisi yerine, hiç kurumayan bahçe (her tamamlanan gün bir çiçek) ----
 function gardenSvg(n){
@@ -113,7 +113,7 @@ function gardenSvg(n){
 // Bölüm: sahneler (boyanır, anlatılır) + cliff (yarına merak: tahmin sorusu ve yarının gölge resmi).
 const BOBO=[
  {id:'b1',title:'Gizemli Mektup',en:'The Secret Letter',cover:'bird',scenes:[
-  {p:'bear',n:'Ormanın kenarında, küçük bir evde Umi adında sevimli bir ayıcık yaşarmış.',en:'Hello! I am Umi.',w:'bear'},
+  {p:'bear',n:'Ormanın kenarında, küçük bir evde Umi adında sevimli bir kanguru, oyuncak ayısıyla yaşarmış.',en:'Hello! I am Umi.',w:'bear'},
   {p:'house',n:'Bir sabah Umi kahvaltı yaparken kapı tık tık çalmış.',en:'Knock, knock!',w:'house'},
   {p:'bird',n:'Kapıda minik bir kuş varmış. Gagasında bir mektup tutuyormuş.',en:'A letter for you, Umi!',w:'bird',q:{t:'Kuş mektubu verince Umi ne demeli?',a:['Teşekkür ederim!','Hiçbir şey demez'],ok:0,y:'Aferin! Umi "Thank you!" dedi.',n:'Biri bize bir şey verince teşekkür ederiz. Umi "Thank you!" dedi.'}},
   {p:'star',n:'Umi mektubu açmış. İçinde bir harita varmış! Haritanın en ucunda kocaman parlak bir yıldız çizilmiş.',en:'A map! A big star!',w:'star'}],

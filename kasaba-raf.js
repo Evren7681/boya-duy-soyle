@@ -12,13 +12,16 @@
   const TEMA_AT={okyanus:'vet',dinozor:'geri'};
   function weekly(){let t='';try{t=(window.BDS_TEMA&&BDS_TEMA.temaCur().id)||''}catch(e){}if(TEMA_AT[t])return TEMA_AT[t];
     const w=(window.BDS_KABUK&&BDS_KABUK.weekKey&&BDS_KABUK.weekKey())||String(Math.floor(Date.now()/6048e5));let h=0;for(const c of String(w))h=(h*31+c.charCodeAt(0))>>>0;return STREET[h%STREET.length][0]}
+  /* sokağın arkası mevsime ve saate göre (Flow 3D, sokak/): 23 Nisan ve 29 Ekim haftasında şenlik, akşam gece, ilkbahar/sonbaharda her altıncı gün yağmur */
+  function sokak(d=new Date()){const m=d.getMonth()+1,g=d.getDate(),h=d.getHours();if((m===4&&g>=20&&g<=26)||(m===10&&g>=26))return 'senlik';if(m===12||m<3)return 'kis';if(h>=19||h<6)return 'gece';
+    const b=m<6?'ilkbahar':m<9?'yaz':'sonbahar';return b!=='yaz'&&g%6===0?'yagmur':b}
   function arrange(){if(typeof scr!=='undefined'&&scr!=='hub')return;let keep=null;const hero=$('hubHero');if(!hero)return;let raf=$('hubRaf');
     if(!raf){hero.insertAdjacentHTML('afterend','<section class="hub-raf" id="hubRaf" aria-label="Kasabada bugün"><h3 class="hr-h"><span aria-hidden="true">✨</span> Kasabada bugün <small lang="en">Today in town</small></h3><div class="hr-row" id="hubRafRow"></div></section>');raf=$('hubRaf')}
     const row=$('hubRafRow');CARDS.forEach(id=>{const c=$(id);if(c&&c.parentElement!==row)row.appendChild(c)});
     raf.hidden=!row.querySelector('button:not([hidden]),.card:not([hidden]),section:not([hidden])');
     const town=document.querySelector('#hubPortals .town');
         if(town){let st=$('hubStreet');if(!st||st.previousElementSibling!==town){if(st)st.remove();town.insertAdjacentHTML('afterend','<nav class="hub-street" id="hubStreet" aria-label="Kasaba sokağı"></nav>');st=$('hubStreet')}
-      keep=$('hdKutu');if(keep&&keep.parentElement===st)keep.remove();else keep=null;const wk=weekly();st.innerHTML=STREET.map(([k,ic,tr,en])=>`<button class="hs-sign${k===wk?' hs-week':''}" data-street="${k}" aria-label="${tr}${k===wk?' (haftanın atölyesi)':''}"><span class="hs-ic" aria-hidden="true"><i>${ic}</i><img class="f3k" src="src/assets-pack/flow-3d-v1/${RES[k]}.webp" alt="" decoding="async"></span><b>${tr}</b><small lang="en">${en}</small>${k===wk?'<i class="hs-star" aria-hidden="true">⭐</i>':''}</button>`).join('')}
+      st.style.setProperty('--sokak',`url("${new URL('src/assets-pack/flow-3d-v1/sokak/'+sokak()+'.webp',document.baseURI).href}")`);keep=$('hdKutu');if(keep&&keep.parentElement===st)keep.remove();else keep=null;const wk=weekly();st.innerHTML=STREET.map(([k,ic,tr,en])=>`<button class="hs-sign${k===wk?' hs-week':''}" data-street="${k}" aria-label="${tr}${k===wk?' (haftanın atölyesi)':''}"><span class="hs-ic" aria-hidden="true"><i>${ic}</i><img class="f3k" src="src/assets-pack/flow-3d-v1/${RES[k]}.webp" alt="" decoding="async"></span><b>${tr}</b><small lang="en">${en}</small>${k===wk?'<i class="hs-star" aria-hidden="true">⭐</i>':''}</button>`).join('')}
     // hediye kutusu (kabuk.js, kahramanın sahnesine ekler) sokağa: ana ekran uzayınca telefonda ekranın altında kalmasın
     const gift=$('hdKutu')||keep,st2=$('hubStreet');if(gift&&st2&&gift.parentElement!==st2){st2.appendChild(gift);gift.classList.add('hd-street')}if(st2)st2.classList.toggle('hs-4',!!(gift&&gift.parentElement===st2))}
   SHOW_HOOKS.push(id=>{if(id==='hub'){arrange();setTimeout(arrange,0);setTimeout(arrange,400);setTimeout(arrange,1200)}});
