@@ -61,7 +61,7 @@
   function firin(order){const y=young(),f=order?FOODS.find(x=>x[0]===order.f):sh(FOODS)[0],n=order?order.n:1+Math.floor(Math.random()*(y?3:5));
     S={k:'firin',f,n,step:0,tray:0,fam:!!order};$a('a7H').textContent='Fırın';
     const pl=n>1?(f[1]==='sushi'||f[1]==='simit'?f[1]:f[1]+'s'):f[1];S.say=`${cap(NUM[n-1])} ${pl}, please!`;
-    body().innerHTML=`<div class="a7-stage">${bg('s_bakery')}<span class="a7-ch a7-chL">${art('c_umi_baker')}</span><span class="a7-ch a7-chR">${art('c_babi_baker')}</span>
+    body().innerHTML=`<div class="a7-stage a7-3">${bg('s_bakery')}<img class="f3k" src="src/assets-pack/flow-3d-v1/zeminler/firin.webp" alt="" aria-hidden="true" decoding="async"><span class="a7-ch a7-chL">${art('c_umi_baker')}<img class="f3k" src="src/assets-pack/flow-3d-v1/karakterler/umi.webp" alt="" decoding="async"></span><span class="a7-ch a7-chR">${art('c_babi_baker')}<img class="f3k" src="src/assets-pack/flow-3d-v1/karakterler/babi.webp" alt="" decoding="async"></span>
       <div class="a7-bub" id="a7Ord"><span class="a7-fi">${art(f[0])}</span><b lang="en">${esc(S.say)}</b><small>${NUMTR[n-1]} ${esc(f[2])}, lütfen!</small></div></div>
       <ol class="a7-steps" id="a7Steps"><li data-s="0" class="on"><span>${art('pin')}</span><b lang="en">First</b><small>Önce aç</small></li><li data-s="1"><span>${art('whisk')}</span><b lang="en">Then</b><small>Sonra çırp</small></li><li data-s="2"><span class="a7-oven" aria-hidden="true">🔥</span><b lang="en">Last</b><small>En son pişir</small></li></ol>
       <div class="a7-act" id="a7Act"><button class="a7-big" data-fb="0" aria-label="Hamuru aç">${art('pin')}</button></div>

@@ -6,6 +6,7 @@
 (function(){
   if(typeof SHOW_HOOKS==='undefined')return;
   const CARDS=['hubKesif','hubAt7','hubKahraman','hubTema'];
+  const RES={firin:'sahneler/firin-ayi',vet:'masal-kapaklari/vet_sneezing_pipo',geri:'zeminler/park'}; // Flow 3D; resim gelmezse simge görünür
   const STREET=[['firin','🧁','Fırın','Bakery'],['vet','🐾','Klinik','Clinic'],['geri','♻️','Park','Park']];
   // haftanın teması → haftanın atölyesi (tema yoksa haftaya göre döner)
   const TEMA_AT={okyanus:'vet',dinozor:'geri'};
@@ -17,7 +18,7 @@
     raf.hidden=!row.querySelector('button:not([hidden]),.card:not([hidden]),section:not([hidden])');
     const town=document.querySelector('#hubPortals .town');
         if(town){let st=$('hubStreet');if(!st||st.previousElementSibling!==town){if(st)st.remove();town.insertAdjacentHTML('afterend','<nav class="hub-street" id="hubStreet" aria-label="Kasaba sokağı"></nav>');st=$('hubStreet')}
-      keep=$('hdKutu');if(keep&&keep.parentElement===st)keep.remove();else keep=null;const wk=weekly();st.innerHTML=STREET.map(([k,ic,tr,en])=>`<button class="hs-sign${k===wk?' hs-week':''}" data-street="${k}" aria-label="${tr}${k===wk?' (haftanın atölyesi)':''}"><span class="hs-ic" aria-hidden="true">${ic}</span><b>${tr}</b><small lang="en">${en}</small>${k===wk?'<i class="hs-star" aria-hidden="true">⭐</i>':''}</button>`).join('')}
+      keep=$('hdKutu');if(keep&&keep.parentElement===st)keep.remove();else keep=null;const wk=weekly();st.innerHTML=STREET.map(([k,ic,tr,en])=>`<button class="hs-sign${k===wk?' hs-week':''}" data-street="${k}" aria-label="${tr}${k===wk?' (haftanın atölyesi)':''}"><span class="hs-ic" aria-hidden="true"><i>${ic}</i><img class="f3k" src="src/assets-pack/flow-3d-v1/${RES[k]}.webp" alt="" decoding="async"></span><b>${tr}</b><small lang="en">${en}</small>${k===wk?'<i class="hs-star" aria-hidden="true">⭐</i>':''}</button>`).join('')}
     // hediye kutusu (kabuk.js, kahramanın sahnesine ekler) sokağa: ana ekran uzayınca telefonda ekranın altında kalmasın
     const gift=$('hdKutu')||keep,st2=$('hubStreet');if(gift&&st2&&gift.parentElement!==st2){st2.appendChild(gift);gift.classList.add('hd-street')}if(st2)st2.classList.toggle('hs-4',!!(gift&&gift.parentElement===st2))}
   SHOW_HOOKS.push(id=>{if(id==='hub'){arrange();setTimeout(arrange,0);setTimeout(arrange,400);setTimeout(arrange,1200)}});

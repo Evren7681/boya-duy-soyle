@@ -4676,3 +4676,20 @@ html[data-motion="r"] .rit3 *{transition:none}@media (prefers-reduced-motion:red
 #welcome:has(>.w3-bg.f3ok) .w-trust,#welcome:has(>.w3-bg.f3ok) [data-legal],#welcome:has(>.w3-bg.f3ok) .w-acc{background:#fffdf5}#welcome:has(>.w3-bg.f3ok) [data-legal]{padding:4px 14px;border-radius:999px}#welcome:has(>.w3-bg.f3ok) .w-acc{border-radius:18px;padding:6px 14px}
 @media (orientation:landscape) and (max-height:520px){#welcome:has(>.w3-bg.f3ok) .hero-w.w40{min-height:0;padding:0}#welcome:has(>.w3-bg.f3ok) .w40-emb{width:auto;margin:6px auto 0}#welcome:has(>.w3-bg.f3ok) .w3-ad{font-size:48px;flex-wrap:nowrap}#welcome:has(>.w3-bg.f3ok) .w40-hi{margin:4px auto 0;padding:3px 14px}#welcome:has(>.w3-bg.f3ok) .w-bobo.w40-twins{margin:0 auto}#welcome:has(>.w3-bg.f3ok) .w-bobo.w40-twins .guide-art{width:104px;height:104px}}
 body:has(#stop.on.uyku3d){background:#1d2a6b}
+
+/* Flow 3D · yaş seçimi, Harita, esnaf kartları, sokak, fırın, Boya sayfası (2026-12-29) */
+.f3ok>.tbg{visibility:hidden}.f3ok>svg.jr-road{visibility:visible}
+.aw41-r{position:relative;flex:0 0 132px;width:132px;border-radius:14px;overflow:hidden;line-height:0}.aw41-r.f3ok{height:84px}
+#wiz .wz-hi .wz-masc,#hub .hs-ic,.a7-ch,.k3-easel{position:relative}.a7-ch{position:absolute}
+#wiz .wz-hi .wz-masc:has(.f3k){flex-basis:84px;width:84px;height:104px}#wiz .wz-hi:has(.f3ok){text-align:left;font-size:16px;line-height:1.35}#wiz .wz-masc .f3k,.a7-ch .f3k{object-fit:contain;object-position:50% 100%}
+.a7-stage.a7-3 .a7-ch{height:62%;aspect-ratio:auto}
+#welcome:has(>.w3-bg.f3ok) .in-h{background:#fffdf5;border-radius:18px;padding:2px 6px 2px 16px}
+.jr-map>.jr-3{z-index:-1;filter:grayscale(calc(var(--gs,0)*.4)) brightness(1.04);transition:filter 1.2s}
+html .scr .esnaf:has(>.esnaf-3.f3ok){padding:0;min-height:116px;gap:0}.esnaf>.esnaf-3{display:none}.esnaf>.esnaf-3.f3ok{display:block;position:relative;flex:0 0 46%;align-self:stretch}
+.esnaf:has(>.esnaf-3.f3ok)>:is(.esnaf-bg,.esnaf-c){display:none}.esnaf:has(>.esnaf-3.f3ok) .esnaf-t{padding:8px 14px}.esnaf-3 .f3k{transition:transform .3s}.esnaf:active .esnaf-3 .f3k{transform:scale(1.06)}
+#hub .hs-sign:has(.f3ok){padding:0 0 6px;justify-content:flex-start}#hub .hs-ic i{font-style:normal}#hub .hs-ic.f3ok{display:block;width:100%;height:58px;border-radius:14px 14px 0 0;overflow:hidden;border-bottom:3px solid #2B2A4C}#hub .hs-ic.f3ok i{visibility:hidden}
+html.quiet #hub .hs-sign:has(.f3ok){padding:0}html.quiet #hub .hs-ic.f3ok{height:auto;flex:1;border-radius:14px 14px 4px 4px;border:0}
+.k3-easel.f3ok{height:128px}.k3-easel .f3k{object-position:50% 38%}
+.k3d-b[data-k3d="garaj-tilki"]{align-items:flex-start}
+@media (max-width:899px){.c3d-l{display:flex;overflow-x:auto;gap:10px;padding:0 0 6px;scroll-snap-type:x proximity}.c3d-l>*{flex:0 0 148px;width:148px;scroll-snap-align:start}}
+@media (max-width:699px){.age-shelf .as-g{display:flex;overflow-x:auto;padding-bottom:6px}.age-shelf .as-g button{flex:0 0 150px}#yeniRaf:not(.genc) .yr-l{display:flex;overflow-x:auto;padding-bottom:4px}#yeniRaf:not(.genc) .yr-p{flex:0 0 122px}}

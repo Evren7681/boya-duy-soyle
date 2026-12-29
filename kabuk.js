@@ -80,7 +80,7 @@ $('wBobo')&&$('wBobo').addEventListener('click',e=>{const b=e.target.closest('[d
 
 // ---- Paket 41: yaş dünyası kartları (sihirbaz), ebeveyn kapısı fener kilidi, ebeveyn paneli şeridi ----
 function wzAgeCards(){const G41=PG41(),b=$('wzBody');if(!G41||!b||!b.querySelector('[data-age]')||b.querySelector('.aw41'))return;b.querySelectorAll('.age-art').forEach(x=>x.remove());
-  const card=(id,first)=>{const c=G41.AGE_WORLD_CARDS_2.find(x=>x.id===id),f=b.querySelector(`[data-age="${first}"]`);if(c&&f)f.insertAdjacentHTML('beforebegin',`<div class="aw41" aria-hidden="true">${jbClean(G41.renderAgeWorldCardSvg(c.id,'aw'+first))}<span><b>${esc(c.titleTr)}</b><small>${esc(c.subtitleTr)}</small></span></div>`)};
+  const card=(id,first)=>{const c=G41.AGE_WORLD_CARDS_2.find(x=>x.id===id),f=b.querySelector(`[data-age="${first}"]`);if(c&&f)f.insertAdjacentHTML('beforebegin',`<div class="aw41" aria-hidden="true"><i class="aw41-r">${jbClean(G41.renderAgeWorldCardSvg(c.id,'aw'+first))}${f3k(first===3?'sahneler/oda-sekiller.webp':'sahneler/sicak-balon.webp','')}</i><span><b>${esc(c.titleTr)}</b><small>${esc(c.subtitleTr)}</small></span></div>`)};
   card('age_world_3_4_deluxe',3);card('age_world_5_7_deluxe',5)}
 A.hooks.wz.push(wzAgeCards);try{wzAgeCards()}catch(e){}
 {const gb=document.querySelector('#gate .box');if(gb&&PG41()&&!gb.querySelector('.g41')){gb.querySelectorAll('.g-frame').forEach(x=>x.remove());gb.classList.remove('g-framed');
@@ -148,7 +148,7 @@ const TOWN_SPOT3={paint:[32,65],library:[42,65],playground:[63,65],workshop:[34,
 const NX3={coloring:'kareler/umi-ressam.webp',stories:'sahneler/kutuphane-baykus.webp',town:'sahneler/oyun-parki.webp',workshops:'sahneler/oda-comlek.webp',music:'sahneler/muzik-odasi.webp',bedtime:'sahneler/umi-uyuyor.webp'};
 const f3k=(yol,cls,lazy)=>`<img class="f3k ${cls}" src="${F3K+yol}" alt="" aria-hidden="true" decoding="async"${lazy?' loading="lazy"':''}>`;
 /* resim yüklenince eski çizim gizlenir (.f3ok); yüklenmezse resim kalkar. load/error kabarmaz: yakalama aşamasında dinlenir */
-document.addEventListener('load',e=>{const i=e.target;if(i&&i.classList&&i.classList.contains('f3k')&&i.parentNode)i.parentNode.classList.add('f3ok')},true);
+document.addEventListener('load',e=>{const i=e.target;if(i&&i.classList&&i.classList.contains('f3k')){const ok=()=>{if(i.parentNode)i.parentNode.classList.add('f3ok')};/* çizilmeye hazır olunca: arada boş zemin görünmesin */i.decode?i.decode().then(ok,ok):ok()}},true);
 document.addEventListener('error',e=>{const i=e.target;if(i&&i.classList&&i.classList.contains('f3k')){if(i.parentNode)i.parentNode.classList.remove('f3ok');i.remove()}},true);
 const TOWN_TR={coloring:'Boya Evi',stories:'Masal Kütüphanesi',town:'Oyun Parkı',workshops:'Atölye',music:'Müzik Evi',bedtime:'Uyku Evi'};
 const townOn=()=>!!(window.BDS_KASABA&&window.BDS_KASABA.town);
@@ -473,7 +473,7 @@ A.hooks.show.push(id=>{if(id!=='parent')return;const pb=$('parent');if(!pb)retur
 
 // ---- Sprint 3: Kasaba esnafı (Studio S3) — kendi yerinin başında, atölye sahnesi önünde el sallar; dokununca selam verir ----
 // görseller gecikmeli: studio-kasaba-2.js (ekran açılınca); yoksa kart hiç görünmez
-const ESNAF={tailor:{mini:1,c:'tailor',sc:'tailor',s:L('Hello! I am the tailor rabbit. Let us make something lovely!',"Merhaba! Ben Terzi Tavşan. Haydi güzel bir şey dikelim!")},garage:{mini:1,c:'mechanic',sc:'garage',s:L('Hello! I am the mechanic fox. Let us fix a car!',"Merhaba! Ben Garajcı Tilki. Haydi bir araba tamir edelim!")},tales:{c:'librarian',sc:'library',s:L('Hello! I am the librarian owl. Shall we read a story?',"Merhaba! Ben Kütüphaneci Baykuş. Bir masal okuyalım mı?")},games:{c:'baker',sc:'bakery',s:L('Hello! I am the baker bear. Let us play and bake!',"Merhaba! Ben Fırıncı Ayı. Haydi oynayalım, pişirelim!")}};
+const ESNAF={tailor:{mini:1,c:'tailor',sc:'tailor',s:L('Hello! I am the tailor rabbit. Let us make something lovely!',"Merhaba! Ben Terzi Tavşan. Haydi güzel bir şey dikelim!")},garage:{mini:1,c:'mechanic',sc:'garage',s:L('Hello! I am the mechanic fox. Let us fix a car!',"Merhaba! Ben Garajcı Tilki. Haydi bir araba tamir edelim!")},tales:{f3:'sahneler/kutuphane-baykus.webp',c:'librarian',sc:'library',s:L('Hello! I am the librarian owl. Shall we read a story?',"Merhaba! Ben Kütüphaneci Baykuş. Bir masal okuyalım mı?")},games:{f3:'sahneler/firin-ayi.webp',c:'baker',sc:'bakery',s:L('Hello! I am the baker bear. Let us play and bake!',"Merhaba! Ben Fırıncı Ayı. Haydi oynayalım, pişirelim!")}};
 let esP=null;const esLoad=()=>window.BDS_KASABA2?Promise.resolve():(esP=esP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='studio-kasaba-2.js';s.onload=ok;s.onerror=()=>{esP=null;no()};document.head.appendChild(s)}));
 function esnafShow(id){const E=ESNAF[id];if(!E)return;const scr=$(id);if(!scr||scr.querySelector('.esnaf,.esnaf-mini'))return;
   esLoad().then(()=>{const K=window.BDS_KASABA2;if(!K||A.scr!==id||scr.querySelector('.esnaf,.esnaf-mini'))return;const nm=(K.names||{})[E.c]||'';
@@ -481,7 +481,7 @@ function esnafShow(id){const E=ESNAF[id];if(!E)return;const scr=$(id);if(!scr||s
     // iş ekranlarında (Terzi, Garaj) düzen kaymasın: başlıkta küçük, süs karakter + bir kez selam
     if(E.mini){if(h&&!h.querySelector('.esnaf-mini'))h.insertAdjacentHTML('beforeend',`<span class="esnaf-mini" aria-hidden="true">${K.char[E.c+'_wave']||''}</span>`);
       const p=P();if(p){p.esD=p.esD||{};if(p.esD[id]!==dk()){p.esD[id]=dk();A.save();setTimeout(()=>{if(A.scr===id)sayG(E.s)},700)}}return}
-    const html=`<button class="esnaf" data-esnaf="${id}" aria-label="${esc(nm)}: selam ver"><span class="esnaf-bg" aria-hidden="true">${String(K.scene[E.sc]||'').replace(/^<svg /,'<svg preserveAspectRatio="xMidYMid slice" ')}</span><span class="esnaf-c" aria-hidden="true">${K.char[E.c+'_wave']||''}</span><span class="esnaf-t"><b>${esc(nm)}</b><small>${esc(E.s[1])}</small></span></button>`;
+    const html=`<button class="esnaf" data-esnaf="${id}" aria-label="${esc(nm)}: selam ver"><span class="esnaf-bg" aria-hidden="true">${String(K.scene[E.sc]||'').replace(/^<svg /,'<svg preserveAspectRatio="xMidYMid slice" ')}</span>${E.f3?`<span class="esnaf-3" aria-hidden="true">${f3k(E.f3,'')}</span>`:''}<span class="esnaf-c" aria-hidden="true">${K.char[E.c+'_wave']||''}</span><span class="esnaf-t"><b>${esc(nm)}</b><small>${esc(E.s[1])}</small></span></button>`;
     if(h)h.insertAdjacentHTML('afterend',html);else scr.insertAdjacentHTML('afterbegin',html)}).catch(()=>{})}
 A.hooks.show.push(id=>{try{esnafShow(id)}catch(e){}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-esnaf]');if(!b)return;const E=ESNAF[b.dataset.esnaf],K=window.BDS_KASABA2;if(!E)return;SFX.pop();

@@ -20,7 +20,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 // ---- 43 Boyama atölyesi: Boya ekranında şövale (akşam fenerli), boyama ekranında "Geri al" tüyü ----
 function deco43(){const h=$('home');if(young()){const e=$('k3Easel');if(e)e.remove();return}if(h&&!$('k3Easel')){const sv=pkv('PAINT_STUDIO_PACK43','renderPaintEaselSvg',night()?'easel_evening_glow':'easel_sunny_atelier',uid('e'));
-    const hd=h.querySelector('.hdr')||h.querySelector('.top');if(sv&&hd)hd.insertAdjacentHTML('afterend',`<div class="k3-banner k3-easel" id="k3Easel" aria-hidden="true">${sv}</div>`)}}
+    const hd=h.querySelector('.hdr')||h.querySelector('.top');if(sv&&hd)hd.insertAdjacentHTML('afterend',`<div class="k3-banner k3-easel" id="k3Easel" aria-hidden="true">${sv}<img class="f3k" src="src/assets-pack/flow-3d-v1/sahneler/agac-ev.webp" alt="" decoding="async"></div>`)}}
 // (boyama ekranındaki araç çubuğuna dokunulmaz: düğme ölçüleri tuvalin yerleşimini belirler)
 function deco43c(){}
 // ---- 44 Masal okuyucu: dinleme hikâyesinde "Sesli oku" ışık küresi, "İleri" sayfa kıvrımı ----

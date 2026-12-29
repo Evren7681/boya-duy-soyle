@@ -9,7 +9,7 @@
   const LAYOUT={
     home:{anchor:'.note',
       mini:{order:['#kidSw','.seg2','#ageBar','#ageShelf','#buddy','#hwCard',...GRID,'#boboNew','#forYou'],fold:['#ageWorld','.duo','#toGames','#quest','#inst','#pSun']},
-      big:{order:['#kidSw','.seg2','#ageBar','#ageWorld','#ageShelf','#buddy','#hwCard','#boboNew','.duo','#toGames','#forYou','#quest','#inst','#pSun',...GRID],fold:[]}},
+      big:{order:['#kidSw','.seg2','#ageBar','#ageWorld','#buddy','#hwCard','#ageShelf','.search','#groups','#tabs','#picNone','#grid','#boboNew','.duo','#toGames','#forYou','#quest','#inst','#pSun'],fold:[]}},
     tales:{anchor:':scope > p.small:last-of-type',
       mini:{order:['.seg2','#ptShelf','#taleList','#boboStrip','.ds-shelf','.ds-cards','#taleCats'],fold:[]},
       big:{order:['.seg2','#ptShelf','.ds-shelf','.ds-cards','#taleCats','#boboStrip','#taleList'],fold:[]}}};

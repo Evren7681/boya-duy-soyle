@@ -2767,6 +2767,8 @@ window.addEventListener('offline',()=>toast('İnternet yok. Boyama, oyunlar, mas
 window.addEventListener('online',()=>toast('İnternet geri geldi.'));
 // =============== yolculuk: bölüm haritası (adım adım ilerleyen macera yolu) ===============
 // her ünite bir bölüm: Tanış → Boya → Oyna → Çiz → Söyle → Hazine sandığı. Etkinlik bitince durak işaretlenir.
+// Flow 3D: bölümün zemini (resim gelmezse altındaki çizim görünür)
+const JR_ZM={p1:'gokkusagi',p2:'piknik',p3:'ciftlik',p4:'tren-yolu',p5:'firin',p6:'park',p7:'yagmurlu-sokak',p8:'karli-meydan',p9:'yildizli-tepe',p10:'dogum-odasi',meadow:'yesil-vadi',home:'meydan',snow:'karli-meydan',night:'yildizli-tepe',sea:'yesil-vadi'};
 const JR_SCN={p1:'meadow',p2:'home',p3:'meadow',p4:'home',p5:'home',p6:'meadow',p7:'snow',p8:'snow',p9:'night',p10:'night',u1:'home',u2:'meadow',u3:'home',u4:'night',u5:'meadow',u6:'meadow',u7:'home',u8:'sea',u9:'meadow',u10:'meadow'};
 // bölüm masalı: girişte kısa bir dert, sandıkta mutlu son (bu uygulama için yazıldı)
 const JR_TALE={
@@ -3197,7 +3199,7 @@ function renderJourney(){if(!P)return;applyAgeLook();renderDayQ();vtRemind();JR.
   const M=$('jrMap');M.dataset.scn=JR_SCN[u.id]||'meadow';
   // renklenen dünya: bölüm gri başlar, her durakla renk gelir
   M.style.setProperty('--gs',jrCh(u)?0:((1-done/5)*.85).toFixed(2));
-  M.innerHTML=bgSvg(JR_SCN[u.id]||'meadow')+jrCritters(u)+'<svg class="jr-road" aria-hidden="true"></svg>'+O.map((k,i)=>{const d=k==='chest'?jrCh(u):jrDone(u,k),lk=cur>=0&&i>cur,now=i===cur;
+  M.innerHTML=bgSvg(JR_SCN[u.id]||'meadow')+`<img class="f3k jr-3" src="src/assets-pack/flow-3d-v1/zeminler/${JR_ZM[u.id]||JR_ZM[JR_SCN[u.id]]||'yesil-vadi'}.webp" alt="" aria-hidden="true" decoding="async">`+jrCritters(u)+'<svg class="jr-road" aria-hidden="true"></svg>'+O.map((k,i)=>{const d=k==='chest'?jrCh(u):jrDone(u,k),lk=cur>=0&&i>cur,now=i===cur;
     const K=JR_K[k];return `<button class="jn jn-${k}${d?' done':''}${lk?' lk':''}${now?' now':''}" data-k="${k}" aria-label="${K.t}${d?' (bitti)':lk?' (kilitli)':''}">${now?`<i class="jn-flag">${JR_ICO.flag}<span>Bugün</span></i>`:''}<span class="jn-c">${jrIcon(u,k,ci)}</span>${d&&k!=='chest'?`<i class="jn-ok">${JR_ICO.ok}</i>`:''}${lk?`<i class="jn-lk">${JR_ICO.lock}</i>`:''}<b>${K.t}<small lang="en">${K.en}</small></b></button>`}).join('')+jrDecoHtml(u)+'<button class="jr-mas" id="jrMas" aria-label="Oyun arkadaşım"></button><div class="jr-say" id="jrSay" hidden></div><button class="jr-dbtn" id="jrDeco" aria-label="Yıldızlarla süsle">'+JR_ICO.brush+'<b>Süsle</b></button>';
   M.querySelectorAll('[data-jp]').forEach(e=>paintWith(e,colorOf(byId(e.dataset.jp))));M.querySelectorAll('[data-cw]').forEach(e=>paintWith(e,colorOf(byId(e.dataset.cw))));paintVis(M);
   if(!mascotInto($('jrMas')))$('jrMas').innerHTML=avHtml(p.av);
