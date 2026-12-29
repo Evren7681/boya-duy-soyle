@@ -14,7 +14,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
     await E(p,()=>__t.show('tales'));await W(p,400);await E(p,()=>openTale('dino_vadi','read'));await p.waitForSelector('#tlStage img.t3d',{timeout:8000}).catch(()=>fail('Dinozor Vadisi masalında 3D sahne yok'));
     if(!(await E(p,()=>/zeminler\/yesil-vadi/.test((document.querySelector('#tlStage img.t3d')||{}).src||''))))fail('Dinozor Vadisi yanlış sahne');await E(p,()=>stopSpeech())}
   // karakter kelimeleri + dost kartı
-  await E(p,()=>__t.show('journey'));await p.waitForSelector('#k3d [data-c3d="firinci-ayi"]',{timeout:10000});
+  await E(p,()=>__t.show('journey'));await p.waitForSelector('#k3d [data-c3d="firinci-ayi"]',{timeout:10000});await W(p,1500);/* ekran bugünkü durağa kayarken dokunma */await E(p,()=>document.querySelector('#k3d [data-c3d="firinci-ayi"]').scrollIntoView({block:'center',inline:'center'}));await W(p,300);
   const kel=[];for(let i=0;i<3;i++){await open.clr(p);await p.click('#k3d [data-c3d="firinci-ayi"]',{force:true});await W(p,250);kel.push(await open.said(p))}
   if(!/bread/.test(kel[0])||!/Baker Bear/.test(kel[0]))fail('ilk dokunuş merhaba + bread değil: '+kel[0]);if(!/cake/.test(kel[1]))fail('ikinci kelime cake değil: '+kel[1]);if(!/cookie/.test(kel[2]))fail('üçüncü kelime cookie değil: '+kel[2]);
   {const d=await E(p,()=>({dost:(__t.P.at40&&__t.P.at40.dost['firinci-ayi'])||[],h:Object.keys(__t.P.heardT||{}).filter(k=>/bread|cake|cookie/.test(k)).length+JSON.stringify(__t.P.heard||{}).match(/bread|cake|cookie/g)?.length}));

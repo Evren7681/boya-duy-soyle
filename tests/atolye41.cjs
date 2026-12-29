@@ -9,7 +9,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   const p=await open({b,U,errs,age:6,noHide:true});await E(p,async()=>{await BDS_GEC.ready;await BDS_3D.yukle()});
   // 2 Sen söyle (sahte tanıyıcı "bread" der)
   await E(p,()=>{micOn=true;window.__srSay='bread';window.webkitSpeechRecognition=window.SpeechRecognition=class{start(){setTimeout(()=>{this.onresult&&this.onresult({results:[[{transcript:window.__srSay}]]});this.onend&&this.onend()},50)}stop(){}abort(){}}});
-  await E(p,()=>__t.show('journey'));await p.waitForSelector('#k3d [data-c3d="firinci-ayi"]',{timeout:10000});
+  await E(p,()=>__t.show('journey'));await p.waitForSelector('#k3d [data-c3d="firinci-ayi"]',{timeout:10000});await W(p,1500);/* ekran bugünkü durağa kayarken dokunma */await E(p,()=>document.querySelector('#k3d [data-c3d="firinci-ayi"]').scrollIntoView({block:'center',inline:'center'}));await W(p,300);
   await p.click('#k3d [data-c3d="firinci-ayi"]',{force:true});await W(p,300);
   if(!(await p.$('#k3dSb')))fail('Sen söyle düğmesi çıkmadı');else{if(!/bread/.test(await p.textContent('#k3dSb')))fail('Sen söyle kelimesi yanlış');if(await boy(p,'#k3dSb')<56)fail('Sen söyle düğmesi küçük');
     await open.clr(p);await p.click('#k3dSb');await W(p,500);if(!(await E(p,()=>(__t.P.at41.soy||{}).bread>=2)))fail('söylenen kelime kaydedilmedi');if(!/Yes! bread/.test(await open.said(p)))fail('karakter sevinmedi');
