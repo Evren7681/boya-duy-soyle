@@ -21,6 +21,7 @@
    - **A Akşam:** ritüelin "Bugünün kelimeleri"nde bugünkü son kasaba kelimesi karakter resmiyle `#ritK3d` (≥ 96 px, dokununca söyler).
    - **B Kardeşe dost hediyesi:** 5–7 yaşta Hazinem `#hzGon` → kardeş → açık dost kartı; `localStorage bds_dosthed` (3 gün); kardeşin ana ekranında `#hubHed`; selam kapalıysa (`bds_selamoff`) yok.
    - **Test:** yeni `tests/atolye42.cjs`; atolye41 testi aynı (düğme kimlikleri korundu).
+   - **Sonuç:** kaynak ve yayın paketi 168/168, hiçbiri yeniden denenmedi.
 1. **`.132` Sprint 41 (kullanıcı: "Başla", ebeveyn kartı P1)** — `atolye41.js` (`BDS_AT41`, atolye40'tan sonra), kayıt `P.at41` (log, bina, soy, selam).
    - **1 Ebeveyn "Kasabada öğrendikleri"** `#pKasaba` (Özet, Keşif kartının altında): bu hafta tanıştığı dostlar, duyduğu kelimeler (karakter resmiyle, söylenenler 🎤), dost kartı n/9, karaktere göre evde tek cümle (`EV`).
    - **2 Sen söyle** `#k3dSoyle` (yalnız 5–7 + `canMic()`): karakter kelimeyi söyleyince çıkar; app.js `sayCheck` (yıldızlı, cezasız); ≥ 2 yıldızda karakter sevinir, `P.at41.soy`.
