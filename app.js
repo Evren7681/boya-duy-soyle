@@ -3126,7 +3126,10 @@ function openMark(mk){if(!mk)return;SFX.tap();const box=$('jrBox');
 $('jrBox').addEventListener('click',e=>{const j=e.target.closest('[data-jit]');if(j){const it=Secret.byId(j.dataset.jit);try{say(it.en)}catch(x){}return}if(e.target.closest('#jarX')){SFX.tap();$('jrDlg').classList.remove('on')}});
 function wmPlace(id,anim){const el=$('wMap'),b=$('wmBobo'),t=el&&el.querySelector(`[data-wm="${id}"]`);if(!b||!t){if(b)b.classList.add('yerde');return}
   // Umi durağın sağ alt köşesinde, simgenin ortasını kapatmadan durur (orta her zaman durağa dokunur); dolap Umi'nin başının üstünde
-  const bx=Math.max(t.offsetLeft+t.offsetWidth-b.offsetWidth*.4,t.offsetLeft+t.offsetWidth*.5+22),by=t.offsetTop+t.offsetHeight-b.offsetHeight*.85;
+  let bx=Math.max(t.offsetLeft+t.offsetWidth-b.offsetWidth*.4,t.offsetLeft+t.offsetWidth*.5+22),by=t.offsetTop+t.offsetHeight-b.offsetHeight*.85;
+  /* sır noktası (tavşan, kurbağa, kardan adam) Umi'nin altında kalmasın: en yakın boş yere kayar */
+  {const W=b.offsetWidth,H=b.offsetHeight,C=[...el.querySelectorAll('.tw-sp,[data-wm]')].filter(x=>x.offsetWidth).map(x=>[x.offsetLeft+x.offsetWidth/2,x.offsetTop+x.offsetHeight/2]);
+    const bos=(x,y)=>C.every(c=>c[0]<x-3||c[0]>x+W+3||c[1]<y-3||c[1]>y+H+3);if(!bos(bx,by)){let k=null;for(let r=8;r<=72&&!k;r+=8)for(const [i,j] of [[1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1]])if(!k&&bos(bx+i*r,by+j*r))k=[bx+i*r,by+j*r];if(k){bx=k[0];by=k[1]}}}
   /* .135: Umi yerine oturana kadar dokunmayı geçirir (kayarken bir durağın üstünden geçince durak altta kalmasın) */b.classList.remove('yerde');clearTimeout(wmPlace.t);wmPlace.t=setTimeout(()=>{if(b.isConnected)b.classList.add('yerde')},anim?600:60);b.classList.toggle('hop',!!anim);if(!anim){b.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition=''}))}b.style.transform=`translate(${bx}px,${by}px)`;{const h=$('jrDolap');if(h)h.style.transform=`translate(${bx+(b.offsetWidth-h.offsetWidth)/2}px,${by-h.offsetHeight+6}px)`}if(!anim)hCenter(el.querySelector('.wm-row'),t)}
 $('jrAlb').onclick=()=>{SFX.tap();guide('My art wall','Sanat Duvarım');show('album',{tab:1})};$('jrFamily').onclick=()=>{SFX.tap();openFamily()};
 const young=()=>age()<=4;

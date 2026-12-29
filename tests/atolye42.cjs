@@ -26,7 +26,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
       if(await E(p,()=>tl.i)>0&&await p.$('#tlSoyle'))fail('sayfa değişince eski Sen söyle kaldı')}}
   // kasaba: 3 dokunuş + Sen söyle (bugün)
   await E(p,()=>__t.show('journey'));await p.waitForSelector('#k3d [data-c3d="firinci-ayi"]',{timeout:10000});
-  await E(p,()=>{window.__srSay='bread'});await p.click('#k3d [data-c3d="firinci-ayi"]',{force:true});await W(p,300);await p.click('#k3dSb');await W(p,500);
+  await E(p,()=>{window.__srSay='bread'});await p.locator('#k3d [data-c3d="firinci-ayi"]').scrollIntoViewIfNeeded();await W(p,900);await p.click('#k3d [data-c3d="firinci-ayi"]',{force:true});await W(p,300);await p.click('#k3dSb');await W(p,500);
   for(let i=0;i<2;i++){await p.click('#k3d [data-c3d="firinci-ayi"]',{force:true});await W(p,300)}
   // 3 haftalık rapor
   {if(!/henüz oynamadı/.test(await E(p,()=>weekText()))||/Kasabada/.test(await E(p,()=>weekText())))fail('hiç oynamadığı haftada kasaba cümlesi eklendi');

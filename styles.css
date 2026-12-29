@@ -4747,3 +4747,6 @@ svg.kl3>*:not(.kel3){visibility:hidden}.kel3{clip-path:inset(0 round 44px)}svg:n
 .jb-ch>.um3{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;pointer-events:none}.jb-ch.um3-v>.um3{opacity:1}.jb-ch.um3-v>svg{visibility:hidden}
 #unTitle .un-3{float:left;width:76px;height:48px;object-fit:cover;border-radius:14px;margin-right:10px}
 #hub #hubStreet{background:var(--sokak) 50% 30%/cover no-repeat;border-radius:24px;padding:92px 12px 14px;box-sizing:border-box}
+html.kid #album #gDraw{min-height:96px}
+/* ana ekran kasabasının .town ölçüsü Harita kasabasına sızıyordu: alt üçte bir kesikti (karlı adam, gölet görünmüyordu) */
+.wmap .wm-row.town{aspect-ratio:auto;width:100%}
