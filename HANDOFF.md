@@ -13,14 +13,15 @@
 
 ## Bekleyen dal: `flow-gorseller` (Flow görselleri; main'e ALINMADI, yayınlanmadı)
 
-`.131` üzerine kurulu. Sürüm numarası artırılmadı, `npx cap sync android` yapılmadı.
+`.134` (Sprint 43) alınmış hâlde, main ile çakışmasız. Sürüm numarası artırılmadı, `npx cap sync android` yapılmadı.
 
 - **Paket sürüm 8** (`src/assets-pack/flow-3d-v1`): `masal-kapaklari/` 91 kapak, `zeminler/` 13 karaktersiz zemin, 22 yeni Keşif sahnesi (`sahneler/oda-*`), `kareler/` 16 kare resim (henüz ekrana bağlı değil), yenilenen 8 sahne. Yeni manifest alanları: `masalKapaklari`, `zeminler[].masallar`, `kesifOdalari`, `kareler`, `anaKasabaDokunmaAlanlari`.
 - **Bağlandı (`flow3d.js`, `styles.css`):** Masallar ekranındaki kartlar ve Bugünün masalı 3D kapaklı (resim gelmezse eski çizim geri döner); 34 Keşif odasının hepsi 3D; masal boyarken karaktersiz zemin (çizim karakterlerin üstüne binmez); masal bitince karakterli sahne ya da kapak ödül olarak açılır.
 - **Kaynaklar:** `gorsel-kaynak/flow/` (uygulamaya girmez): karakter asılları, Flow metinleri ve Flow'da bekleyen 20 videonun hangi dosya adıyla nereye gireceği (`OKU.md`).
-- **Test:** flow3d ve atolye40 güncellendi. Seçilen 25 test, derleme ve `test:dist` geçti. Tam takım çalıştırılmadı; main'e almadan önce çalıştır.
+- **Ana ekran, açılış, uyku 3D (`kabuk.js` `f3k`/`TOWN_SPOT3`/`NX3`, `flow3d.js` `ritUyku`/`gece`):** kasaba `sahneler/ana-kasaba.webp` (düğmeler aynı 3×2 hücre), Günün Macerası'nda konunun resmi, selam sahnesi gündüz/gece; açılış `zeminler/acilis-dikey.webp` (yatayda `meydan`) ve yazı logo; Umi'yi Uyut tek resimden (`umi-uyuyor`) 3 adım (`data-adim` 0–3); gece kilidinde aynı resim. Resim gelmezse eski çizim görünür. Dört resim sw.js kurulum listesinde.
+- **Test (2026-12-29, .134 ile birleşik dal, kaynak):** 169 testin 167'si geçti; `dokunma` ve `sprint4` tam koşuda kaldı, tek başına dalda 2/2 geçti. `dokunma` (3 yaş 360px journey, `.tw-sp`) main'de de 2 koşunun 1'inde kalıyor: Harita ekranında ara sıra görülen gerçek örtüşme olabilir, incelenmeli. `sprint4` açılış süresi ölçümü (569 ms > 350) yükte oynak. Derleme ve `test:dist` geçti; yayın paketinde tam takım çalıştırılmadı.
 - **Geçici kapaklar:** `pastel_ferris_view`, `tale_pompom_crane_workshop` (yenisi gelecek). Kapağı olmayan 8 masal: sorry, wash, calm, sibling, cinderella, bayram, damla, kusun.
-- **Kalan işler:** ana ekran kasabası `sahneler/ana-kasaba.webp` + `anaKasabaDokunmaAlanlari`; uyku ekranında ayıcık yerine `sahneler/umi-uyuyor.webp`; açılış zemini `zeminler/acilis-dikey.webp` ve logodaki kalemin B harfine binmesi; fırın odası `zeminler/firin.webp`; Harita'da 3D kasaba en üste, "Terzi" / "Garaj" etiket çakışması; yatay telefon 800x360 Harita; ana ekranın sadeleşmesi; meslek ve menü ikonlarında `kareler/`; oyun ikonları ve duygular (Flow'da üretilecek); videolar.
+- **Kalan işler:** fırın odası `zeminler/firin.webp`; Harita'da 3D kasaba en üste, "Terzi" / "Garaj" etiket çakışması; yatay telefon 800x360 Harita; ana ekranın sadeleşmesi; meslek ve menü ikonlarında `kareler/`; oyun ikonları ve duygular (Flow'da üretilecek); videolar.
 
 ## Tamamlanan son 3 iş
 
