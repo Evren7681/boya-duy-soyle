@@ -20,6 +20,7 @@
    - **A Kim söyledi?** Hazinem `#hzKim` (3+ açık dost kartı): 3 tur, süre yok, yanlışta doğru karakter `.ipucu` ile parlar ve kelime yeniden söylenir.
    - **B Mutfak kartı** `#pksYaz` (ebeveyn `#pKasaba` içinde): bu haftanın resimli 3 kelimesi `outOpen` ile (okunuş `PRON` ya da `OKU`, öğreten karakter).
    - **Test:** yeni `tests/atolye43.cjs`.
+   - **Sonuç:** kaynak 168/169: `atolye25` paralel yükte Keşif oyununun başlamasını 8 sn içinde göremedi; tek başına 3/3, 3 ağır testle birlikte 1/1 geçti, test değişmedi. Yayın paketi 169/169.
 1. **`.133` Sprint 42 (kullanıcı: "Başla")** — `atolye42.js` (`BDS_AT42`, atolye41'den sonra).
    - **Ortak Sen söyle:** `BDS_SOYLE.kutu({id,ref,konum,en,tr,onSt})` atolye41'de; kasaba ve masal aynı kodu kullanır (`sayCheck` tek yerde, test denetler).
    - **1 Masalda Sen söyle** `#tlSoyle` (5–7 + mikrofon): sahnenin anahtar kelimesine dokununca; ≥ 2 yıldız `said()`; sayfa değişince kalkar.
