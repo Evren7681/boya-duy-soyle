@@ -51,7 +51,7 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 | Komut | Ne | Süre |
 |---|---|---|
 | `npm run test:hizli` | 7 hızlı test, sık kullanım | ~1 dk |
-| `npm run test:paralel` | tam takım (168 test), 4 iş | ~16 dk |
+| `npm run test:paralel` | tam takım (169 test), 4 iş | ~16 dk |
 | `npm test` | tam takım, sıralı | ~13 dk |
 | `node tests/birim.cjs` | saf modüller, tarayıcısız | ~1 sn |
 | `npm run -s build && npm run -s test:dist && npm run -s test:server` | dağıtım paketi + hesap sunucusu | |
@@ -159,6 +159,7 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 - **Yeni plan Studio ZIP'leri** (`BDS_assets_S<n>.zip`, kökte `manifest.json`): `npm run import-assets -- <zip>` → `assets/studio/S<n>/` + `content/assets-S<n>.json`, `coloring-S<n>.json`, rapor. Boyama sayfaları `npm run studio-boyama` ile `studio-boyama.js` (liste, açılışta) + `studio-boyama-svg.js` (çizimler, gecikmeli `sbLoad()`)'e (elle değiştirme; `tests/studio-boyama.cjs` güncelliği denetler). Studio sayfaları yalnız boyama ekranındadır: listelerde `CPICS()`, kimlikten bulmak için `byId` (ikisini de kapsar); oyunlar `PICS`/`agePics()` kullanır.
 - Kasaba haritası / rehber pozları / esnaf / kasaba çıkartmaları: `npm run studio-kasaba` → `studio-kasaba.js` (açılışta) + `studio-kasaba-2.js` (gecikmeli `esLoad()`); elle değiştirme (`tests/kasaba.cjs` güncelliği denetler). Ana ekran binaları eski 6 kapının `data-portal`/`data-route`'unu taşır. Hitap: `kasif()` (kabuk.js) — cinsiyetli hitap yok.
 - **Temalar** (`content/temalar/<id>.json`): `npm run tema` → `temalar.js` + `temalar-svg.js` (elle değiştirme; `tests/tema.cjs` güncelliği denetler). Ekran ve oyunlar `tema.js`'te (app.js adlarını doğrudan kullanır); kelimeler PICS kimliği olmalı. Çocuk ekranı düğmelerinde `html.kid .scr button` kuralı min-height 48'e çeker: 96 px için ekran kimliğiyle yaz (`#tema .x`).
+- **Sprint 43 (.134):** `atolye43.js` (`BDS_AT43`, atolye42'den sonra): Kelime Rafım `#krKas`, teşekkür `#hubTes` (atolye42 `bds-hediye` olayı; `tes`/`kalp` kayıtları), ana ekran kart sınırı `SIRA` (yeni kasaba/kardeş kartını oraya ekle), `#hzKim`, ebeveyn `#pksYaz`.
 - **Sprint 42 (.133):** `atolye42.js` (`BDS_AT42`, atolye41'den sonra): masal `#tlSoyle`, haftalık `weekText`/`renderWeek` sarılı (`#wkKas`), akşam `#ritK3d` (`ritWordsShow` sarılı), kardeş hediyesi `#hzGon` → `#hubHed` (`bds_dosthed`). Yeni "Sen söyle" için `BDS_SOYLE.kutu` kullan, `sayCheck`i yeniden yazma.
 - **Sprint 41 (.132):** `atolye41.js` (`BDS_AT41`, atolye40'tan sonra): `BDS_3D_KELIME` sarılı (kayıt `P.at41.log`), Sen söyle `#k3dSoyle` (sayCheck), tur `turSec()`, ana ekran `#hubDost`, ebeveyn `#pKasaba` (ev önerisi `EV`). Kasaba Turu sırası günlüktür: testte `BDS_AT40.TUR`'u oku.
 - **Sprint 40 (.131):** `atolye40.js` (`BDS_AT40`, flow3d.js'ten sonra): karakter kelimeleri `KELIME`, Kasaba Turu `#k3dTur`, Hazinem `#hzDost` (`P.at40.dost`), masallar `dino_vadi`/`pip_dogum` (sahne `BDS_3D.MASAL`). Yeni masal resmi PICS kimliği olmalı.

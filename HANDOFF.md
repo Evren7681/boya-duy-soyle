@@ -7,12 +7,19 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-29.133` (Sprint 42); 2026-12-29'da yayınlandı, 198 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.133` (168 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-29.134` (Sprint 43) |
+| **`main` üzerinde** | `.134` (169 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Tamamlanan son 3 iş
 
+1. **`.134` Sprint 43 (kullanıcı: "Başla")** — `atolye43.js` (`BDS_AT43`, atolye42'den sonra).
+   - **1 Kelime Rafım** `#krKas` "Kasaba dostlarımdan": `P.at41.log`'daki her kelime karakter resmiyle, en yenisi başta, söylenenlerde 🎤; 3–4 yaşta yazısız.
+   - **2 Teşekkür:** atolye42 `#hubHed` dokununca `bds-hediye` olayı → `#hubTes` (≥ 96 px); açık dost kartı varsa onu (`tes:1,id`), yoksa kalp (`tes:1,kalp:1`) geri gönderir; teşekküre teşekkür çıkmaz.
+   - **3 Ana ekran sınırı:** `SIRA` (hubHed, hubTes, hubSelam, hubDost) içinden en çok 2'si görünür; ötekiler `hidden` bekler, yer açılınca görünür (MutationObserver).
+   - **A Kim söyledi?** Hazinem `#hzKim` (3+ açık dost kartı): 3 tur, süre yok, yanlışta doğru karakter `.ipucu` ile parlar ve kelime yeniden söylenir.
+   - **B Mutfak kartı** `#pksYaz` (ebeveyn `#pKasaba` içinde): bu haftanın resimli 3 kelimesi `outOpen` ile (okunuş `PRON` ya da `OKU`, öğreten karakter).
+   - **Test:** yeni `tests/atolye43.cjs`.
 1. **`.133` Sprint 42 (kullanıcı: "Başla")** — `atolye42.js` (`BDS_AT42`, atolye41'den sonra).
    - **Ortak Sen söyle:** `BDS_SOYLE.kutu({id,ref,konum,en,tr,onSt})` atolye41'de; kasaba ve masal aynı kodu kullanır (`sayCheck` tek yerde, test denetler).
    - **1 Masalda Sen söyle** `#tlSoyle` (5–7 + mikrofon): sahnenin anahtar kelimesine dokununca; ≥ 2 yıldız `said()`; sayfa değişince kalkar.

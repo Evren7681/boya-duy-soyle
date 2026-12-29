@@ -55,16 +55,22 @@
     const z=$a('hzDost');if(z)z.classList.remove('gonder');document.querySelectorAll('#hzGon .hzg-b').forEach(x=>x.classList.remove('on'));
     $a('hzgS').textContent=`💌 Hazır! ${SEC.snm} açınca görecek: ${k?k.tr:'dostun'}.`;try{guide(`Your friend is on the way to ${SEC.snm}!`,`Hediyen hazır! ${SEC.snm} açınca görecek.`)}catch(q){}SEC=null},true);
   {const mo=new MutationObserver(()=>{if($a('hzDost')&&!$a('hzGon'))hzGon()});SHOW_HOOKS.push(id=>{SEC=null;if(id==='album')setTimeout(()=>{const h=$a('hazine');if(h&&!h._k42){h._k42=1;mo.observe(h,{childList:true,subtree:true})}hzGon()},600)})}
+  /* Sprint 43: teşekkür cevabı da bu kartla gelir (x.tes); dost kartı yoksa kalp (x.kalp, kimliksiz) */
   function hubHed(){if(typeof scr==='undefined'||scr!=='hub')return;let c=$a('hubHed');const L=LS(),x=L[pid];
-    if(!x||x.dn||kapali()||Date.now()-x.t>GUN3||!KEL[x.id]){if(c)c.remove();return}const k=kar(x.id);if(!k||c&&c.dataset.t==String(x.t))return;if(c)c.remove();
-    const at=$a('hubDost')||$a('hubHi')||$a('hubDaily');if(!at)return;const w=KEL[x.id][0];
-    at.insertAdjacentHTML('afterend',`<button type="button" class="hub-dost hub-hed" id="hubHed" data-t="${x.t}" aria-label="${esc(x.nm)} sana bir dost gönderdi: ${esc(k.tr)}"><img src="${kapak(k)}" alt="" decoding="async"><span class="hd-t"><small>💌 ${esc(x.nm)} sana bir dost gönderdi!</small><b>${esc(k.tr)}</b><b lang="en">${esc(w[0])}!</b></span></button>`)}
-  document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#hubHed');if(!c)return;const L=LS(),x=L[pid];if(!x)return;const k=kar(x.id),w=KEL[x.id][0];try{SFX.pop()}catch(q){}
-    try{guide(`${x.nm} sent you a friend: ${k?k.en:''}! ${w[0]}!`,`${x.nm} sana ${k?k.tr:'bir dost'} gönderdi! ${w[1]} = ${w[0]}`)}catch(q){}try{heard(w[0],w[1],'3d')}catch(q){}
-    try{P.at41=P.at41||{};P.at41.log=(P.at41.log||[]).concat({t:Date.now(),id:x.id,i:0}).slice(-300);sv()}catch(q){}
-    x.dn=1;LW(L);c.classList.add('bitti');setTimeout(()=>{const y=$a('hubHed');if(y)y.remove()},1800)});
+    if(!x||x.dn||kapali()||Date.now()-x.t>GUN3||(!x.kalp&&!KEL[x.id])){if(c)c.remove();return}const k=x.kalp?null:kar(x.id);if((!x.kalp&&!k)||c&&c.dataset.t==String(x.t))return;if(c)c.remove();
+    const at=$a('hubDost')||$a('hubHi')||$a('hubDaily');if(!at)return;const w=x.kalp?null:KEL[x.id][0];
+    const ust=x.tes?`💖 ${esc(x.nm)} sana teşekkür etti!`:`💌 ${esc(x.nm)} sana bir dost gönderdi!`;
+    const ic=x.kalp?'<span class="hh-k" aria-hidden="true">💖</span>':`<img src="${kapak(k)}" alt="" decoding="async">`;
+    const alt=x.kalp?`${esc(x.nm)} sana teşekkür etti`:`${x.tes?`${esc(x.nm)} sana teşekkür etti`:`${esc(x.nm)} sana bir dost gönderdi`}: ${esc(k.tr)}`;
+    at.insertAdjacentHTML('afterend',`<button type="button" class="hub-dost hub-hed${x.tes?' tes':''}" id="hubHed" data-t="${x.t}" aria-label="${alt}">${ic}<span class="hd-t"><small>${ust}</small>${x.kalp?'<b lang="en">Thank you!</b>':`<b>${esc(k.tr)}</b><b lang="en">${esc(w[0])}!</b>`}</span></button>`)}
+  document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#hubHed');if(!c)return;const L=LS(),x=L[pid];if(!x)return;try{SFX.pop()}catch(q){}
+    if(x.kalp){try{guide(`${x.nm} says thank you!`,`${x.nm} sana teşekkür etti!`)}catch(q){}}
+    else{const k=kar(x.id),w=KEL[x.id][0];
+      try{if(x.tes)guide(`${x.nm} says thank you with a friend: ${k?k.en:''}! ${w[0]}!`,`${x.nm} teşekkür etti ve ${k?k.tr:'bir dost'} gönderdi! ${w[1]} = ${w[0]}`);else guide(`${x.nm} sent you a friend: ${k?k.en:''}! ${w[0]}!`,`${x.nm} sana ${k?k.tr:'bir dost'} gönderdi! ${w[1]} = ${w[0]}`)}catch(q){}try{heard(w[0],w[1],'3d')}catch(q){}
+      try{P.at41=P.at41||{};P.at41.log=(P.at41.log||[]).concat({t:Date.now(),id:x.id,i:0}).slice(-300);sv()}catch(q){}}
+    x.dn=1;LW(L);c.classList.add('bitti');try{document.dispatchEvent(new CustomEvent('bds-hediye',{detail:Object.assign({},x)}))}catch(q){}setTimeout(()=>{const y=$a('hubHed');if(y)y.remove()},1800)});
   function temizle(){const L=LS();let d=0;for(const k of Object.keys(L))if(!L[k]||Date.now()-L[k].t>GUN3){delete L[k];d=1}if(d)LW(L)}
   SHOW_HOOKS.push(id=>{if(id!=='tale'){const b=$a('tlSoyle');if(b)b.remove()}if(id==='hub')setTimeout(()=>{temizle();B.yukle().then(hubHed,()=>{})},500)});
   if(typeof scr!=='undefined'&&scr==='hub')setTimeout(()=>B.yukle().then(hubHed,()=>{}),500);
-  window.BDS_AT42={hafta,wkKas,ritK3d,hzGon,hubHed,temizle,sec:()=>SEC};
+  window.BDS_AT42={LS,LW,kardesler,adim,hafta,wkKas,ritK3d,hzGon,hubHed,temizle,sec:()=>SEC};
 })();
