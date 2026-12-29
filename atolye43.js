@@ -45,16 +45,19 @@
   const karis=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
   function hzKim(){const z=$a('hzDost');let c=$a('hzKim');const A=aciklar();if(!z||A.length<3){if(c)c.remove();return}if(c)return;
     const at=$a('hzGon')||z;at.insertAdjacentHTML('afterend',`<div class="hz-kim" id="hzKim"><button type="button" class="hzk-b" id="hzKimB"><span aria-hidden="true">🎧</span> <b lang="en">Who said it?</b> <small>Kim söyledi?</small></button><div class="hzk-o" id="hzKimO" aria-live="polite"></div></div>`)}
-  function tur(){if(!O)return;const A=aciklar();const dogru=A[Math.floor(Math.random()*A.length)],w=KEL[dogru][Math.floor(Math.random()*3)];O.d=dogru;O.w=w;
+  function tur(){if(!O)return;const A=aciklar();const dogru=A[Math.floor(Math.random()*A.length)],w=KEL[dogru][Math.floor(Math.random()*3)];/* Sprint 44 (B): 2. seviye: aynı karakterin iki kelimesi art arda */const w2=O.lv===2?KEL[dogru].filter(x=>x!==w)[Math.floor(Math.random()*2)]:null;O.d=dogru;O.w=w;O.w2=w2;
     const sec=karis([dogru,...karis(A.filter(x=>x!==dogru)).slice(0,2)]);
-    $a('hzKimO').innerHTML=`<p class="hzk-s">${O.n+1}/3 · <b lang="en">“${esc(w[0])}!”</b> <button type="button" class="hzk-t" id="hzKimT" aria-label="Tekrar dinle">🔊</button></p><div class="hzk-l">${sec.map(id=>{const k=kar(id);return `<button type="button" class="hzk-c" data-kim="${id}" aria-label="${esc(k.tr)}"><img src="${kapak(k)}" alt="" decoding="async"><small>${esc(k.tr)}</small></button>`}).join('')}</div>`;
-    try{guide(`Who said: ${w[0]}?`,`Kim söyledi: ${w[0]}?`)}catch(q){}}
+    $a('hzKimO').innerHTML=`<p class="hzk-s">${O.lv===2?'<span class="hzk-lv">2</span> ':''}${O.n+1}/3 · <b lang="en">“${esc(w[0])}!”${w2?` “${esc(w2[0])}!”`:''}</b> <button type="button" class="hzk-t" id="hzKimT" aria-label="Tekrar dinle">🔊</button></p><div class="hzk-l">${sec.map(id=>{const k=kar(id);return `<button type="button" class="hzk-c" data-kim="${id}" aria-label="${esc(k.tr)}"><img src="${kapak(k)}" alt="" decoding="async"><small>${esc(k.tr)}</small></button>`}).join('')}</div>`;
+    try{if(w2)guide(`Who said: ${w[0]} and ${w2[0]}?`,`Kim söyledi: ${w[0]} ve ${w2[0]}?`);else guide(`Who said: ${w[0]}?`,`Kim söyledi: ${w[0]}?`)}catch(q){}}
   document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
-    if(t.closest('#hzKimB')){try{SFX.tap()}catch(q){}O={n:0};tur();return}
-    if(t.closest('#hzKimT')&&O){try{say(O.w[0])}catch(q){}return}
+    if(t.closest('#hzKimB')){try{SFX.tap()}catch(q){}O={n:0,lv:1};tur();return}
+    if(t.closest('#hzKim2')){try{SFX.tap()}catch(q){}O={n:0,lv:2};tur();return}
+    if(t.closest('#hzKimT')&&O){try{say(O.w2?O.w[0]+', '+O.w2[0]:O.w[0])}catch(q){}return}
     const c=t.closest('#hzKimO [data-kim]');if(!c||!O||O.bekle)return;const k=kar(O.d);
-    if(c.dataset.kim===O.d){O.bekle=1;c.classList.add('ok');try{SFX.win()}catch(q){}try{guide(`Yes! ${k.en} said ${O.w[0]}!`,`Evet! ${k.tr} söyledi: ${O.w[1]} = ${O.w[0]}`)}catch(q){}try{heard(O.w[0],O.w[1],'3d')}catch(q){}
-      O.n++;setTimeout(()=>{if(!O)return;O.bekle=0;if(O.n>=3){$a('hzKimO').innerHTML='<p class="hzk-s"><span aria-hidden="true">🌟</span> <b lang="en">Well done!</b> Hepsini buldun!</p>';try{guide('Well done! You know your town friends!','Aferin! Kasaba dostlarını tanıyorsun!')}catch(q){}O=null}else tur()},1600)}
+    if(c.dataset.kim===O.d){O.bekle=1;c.classList.add('ok');try{SFX.win()}catch(q){}try{guide(`Yes! ${k.en} said ${O.w[0]}!`,`Evet! ${k.tr} söyledi: ${O.w[1]} = ${O.w[0]}`)}catch(q){}try{heard(O.w[0],O.w[1],'3d');if(O.w2)heard(O.w2[0],O.w2[1],'3d')}catch(q){}
+      O.n++;setTimeout(()=>{if(!O)return;O.bekle=0;if(O.n>=3){const lv=O.lv;try{P.at43=P.at43||{};P.at43.kim=Math.max(P.at43.kim||0,lv);save()}catch(q){}
+        $a('hzKimO').innerHTML=`<p class="hzk-s"><span aria-hidden="true">🌟</span> <b lang="en">${lv===2?'Super!':'Well done!'}</b> Hepsini buldun!</p>${lv===1&&!genc()?'<button type="button" class="hzk-b hzk-2" id="hzKim2"><span aria-hidden="true">⭐</span> <b lang="en">Level 2</b> <small>İki kelime, tek dost</small></button>':''}`;
+        try{if(lv===2)guide('Super! Two words, one friend. You are a great listener!','Süper! İki kelime, tek dost. Çok iyi dinliyorsun!');else guide('Well done! You know your town friends!','Aferin! Kasaba dostlarını tanıyorsun!')}catch(q){}O=null}else tur()},1600)}
     else{const d=document.querySelector(`#hzKimO [data-kim="${O.d}"]`);if(d){d.classList.remove('ipucu');void d.offsetWidth;d.classList.add('ipucu')}try{guide(`Listen: ${O.w[0]}! It was ${k.en}.`,`Dinle: ${O.w[0]}! Bunu ${k.tr} söyledi.`)}catch(q){}}});
   {const mo=new MutationObserver(()=>{if($a('hzDost')&&!$a('hzKim'))hzKim()});SHOW_HOOKS.push(id=>{O=null;if(id==='album')setTimeout(()=>{const h=$a('hazine');if(h&&!h._k43){h._k43=1;mo.observe(h,{childList:true,subtree:true})}hzKim()},700)})}
   // ---------- B ebeveyn mutfak kartı ----------

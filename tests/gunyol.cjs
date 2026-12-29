@@ -31,7 +31,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');
     if(await p.isVisible('#jrStreak'))fail('haritada seri göstergesi görünüyor');
     const plan=await p.evaluate(()=>__t.P.dayq);
     await p.click('#dayQ [data-dq="0"]',{force:true});let o0=await on(p);for(let t=0;t<25&&o0==='journey';t++){await p.waitForTimeout(200);o0=await on(p)}// yük altında geçiş 400 ms'yi aşabiliyor; denetim aynı
-    if(!({color:'color',mtrace:'mtrace',draw:'draw'})[plan.s[0].o]||o0!==plan.s[0].o)fail('1. adım doğru etkinliği açmadı: '+plan.s[0].o+' → '+o0);
+    if(!({color:'color',mtrace:'mtrace',draw:'draw'})[plan.s[0].o]||o0!==plan.s[0].o){/* Sprint 44: düşerse nedeni de yazılsın (denetim aynı) */const tan=await p.evaluate(()=>{const b=document.querySelector('#dayQ [data-dq="0"]');if(!b)return 'adım yok';const r=b.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return 'noktadaki: '+(h?(h.id||h.className||h.tagName):'yok')+(b.contains(h)?' (adımın kendisi)':'')+' · bekleyen modül: '+((window.BDS_GEC&&BDS_GEC.bekleyen)||'?')});fail('1. adım doğru etkinliği açmadı: '+plan.s[0].o+' → '+o0+' ['+tan+']')}
     // gerçek kancalar: serbest çizim kaydı (çiz/boya) ve oyun kazanma
     await p.evaluate(()=>__t.openDraw('free'));const bx=await p.locator('#dwC').boundingBox();await p.mouse.move(bx.x+40,bx.y+80);await p.mouse.down();await p.mouse.move(bx.x+200,bx.y+140,{steps:8});await p.mouse.up();
     await p.evaluate(()=>__t.saveDrawing(true));

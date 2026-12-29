@@ -146,6 +146,12 @@ const TOWN_B=[['paint','coloring',0,0],['library','stories',1,0],['playground','
 const F3K='src/assets-pack/flow-3d-v1/';
 const TOWN_SPOT3={paint:[32,65],library:[42,65],playground:[63,65],workshop:[34,89],music:[64,89],sleep:[65,87]}; // rehberin ayak noktası, resmin %'si
 const NX3={coloring:'kareler/umi-ressam.webp',stories:'sahneler/kutuphane-baykus.webp',town:'sahneler/oyun-parki.webp',workshops:'sahneler/oda-comlek.webp',music:'sahneler/muzik-odasi.webp',bedtime:'sahneler/umi-uyuyor.webp'};
+/* Sprint 44 (A): Umi'nin mesleği · boyama gününde resmin konusuna göre Umi'nin kıyafeti (kareler/umi-*.webp); konu yoksa ressam */
+const MESLEK_TH={plants:'bahcivan',veg:'bahcivan',fruits:'bahcivan',farm:'bahcivan',pk_nature:'bahcivan',sweets:'asci',breakfast:'asci',meals:'asci',kitchen:'asci',drinks:'asci',
+  sky:'astronot',air:'astronot',body:'doktor',bath:'doktor',emergency:'itfaiyeci',makers:'insaatci',shapes:'insaatci',helpers:'kahraman',pk_vehicles:'insaatci'};
+const MESLEK_EN={ressam:'painter',bahcivan:'gardener',asci:'chef',astronot:'astronaut',doktor:'doctor',itfaiyeci:'firefighter',insaatci:'builder',kahraman:'hero'};
+function umiMeslek(nx){if(!nx||nx.r!=='coloring')return null;let th=null;try{const q=nx.pic&&A.byId(nx.pic);th=q&&q.th}catch(e){}return MESLEK_TH[th]||'ressam'}
+function nx3Yol(nx){const m=umiMeslek(nx);return m?'kareler/umi-'+m+'.webp':NX3[nx.r]}
 const f3k=(yol,cls,lazy)=>`<img class="f3k ${cls}" src="${F3K+yol}" alt="" aria-hidden="true" decoding="async"${lazy?' loading="lazy"':''}>`;
 /* resim yüklenince eski çizim gizlenir (.f3ok); yüklenmezse resim kalkar. load/error kabarmaz: yakalama aşamasında dinlenir */
 document.addEventListener('load',e=>{const i=e.target;if(i&&i.classList&&i.classList.contains('f3k')&&i.parentNode)i.parentNode.classList.add('f3ok')},true);
@@ -176,7 +182,7 @@ function renderHub(){const H=HH42(),S=SP40(),p0=P();if(!H||!p0)return;A.applyAge
   {let hh=$('hubHi');if(!hh){$('hubDaily').insertAdjacentHTML('beforebegin','<div id="hubHi"></div>');hh=$('hubHi')}
    hh.innerHTML=`<div class="hub-hi"><span class="hub-hi-t"><b lang="en">${esc(hi[0])}</b><small>${esc(hi[1])}</small></span>${A.bilPair?A.bilPair(hi[0],hi[1]):''}</div>`}
   let pic='';if(nx.pic){const q=A.byId(nx.pic);if(q)pic=`<span class="hub-day-pic" aria-hidden="true">${A.svgOf(q)}</span>`}
-  $('hubDaily').innerHTML=`<button class="hub-day${eve?' eve':''}" data-nx="${esc(nx.act)}"><span class="hub-day-bg" aria-hidden="true">${cl42(H.renderHomeWidgetSvg('home_daily_banner_ribbon','hd'))}${NX3[nx.r]?f3k(NX3[nx.r],'nx-3'):''}</span><span class="hub-day-t"><small>${eve?'Akşam':'Günün Macerası'}</small><b>${esc(nx.s[1])}</b></span>${pic}</button>`;
+  $('hubDaily').innerHTML=`<button class="hub-day${eve?' eve':''}" data-nx="${esc(nx.act)}"><span class="hub-day-bg" aria-hidden="true">${cl42(H.renderHomeWidgetSvg('home_daily_banner_ribbon','hd'))}${nx3Yol(nx)?f3k(nx3Yol(nx),'nx-3'):''}${umiMeslek(nx)?`<i class="nx-m" lang="en" data-meslek="${umiMeslek(nx)}">${MESLEK_EN[umiMeslek(nx)]}</i>`:''}</span><span class="hub-day-t"><small>${eve?'Akşam':'Günün Macerası'}</small><b>${esc(nx.s[1])}</b></span>${pic}</button>`;
   {const pp=$('hubDaily').querySelector('.hub-day-pic');if(pp){const q=A.byId(nx.pic);try{A.paintWith(pp,A.defaultFill(q))}catch(e){}}}
   const N=p0.hubN||{},wait=`<span class="hub-wait" aria-hidden="true">${A.avHtml(g)}</span>`;
   if(townOn()){{const hp=$('hubPortals'),ht=$('hubTop');if(ht&&hp&&ht.nextElementSibling!==hp)ht.after(hp);const hd=$('hubDaily');if(hd&&hp.nextElementSibling!==hd)hp.after(hd)}
@@ -408,7 +414,10 @@ const NAV_ON=['hub','home','tales','games','calm'];
 // Sprint 3: 3–4 yaşta alt çubuk yok (tek gezinme: kasaba + 🏠); 5–7 yaşta kalır
 function navSync(){const n=$('navBar');if(!n)return;const s=A.scr,on=!!(P()&&HH42()&&NAV_ON.includes(s)&&!A.young());n.hidden=!on;document.body.classList.toggle('has-nav',on);
   n.querySelectorAll('[data-nav]').forEach(b=>{const a=b.dataset.nav===s||(b.dataset.nav==='hub'&&s==='journey');b.classList.toggle('on',a);if(a)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
-{const n=$('navBar');if(n){n.innerHTML=NAV.map(([k,ic,tr])=>`<button data-nav="${k}" aria-label="${tr}">${A.qBtn(ic,tr)}</button>`).join('');
+/* Sprint 44: Flow 3D ikonlar (kareler/); resim gelmezse emoji kalır (.f3ok) */
+const NAV3={hub:'ikon-buyutec',home:'ikon-palet',tales:'ikon-kitap',calm:'ikon-ay'};
+const ik3=(ic,k)=>NAV3[k]?`<span class="q-e">${ic}</span><img class="f3k ik3" src="${F3K}kareler/${NAV3[k]}.webp" alt="" decoding="async">`:ic;
+{const n=$('navBar');if(n){n.innerHTML=NAV.map(([k,ic,tr])=>`<button data-nav="${k}" aria-label="${tr}">${A.qBtn(ik3(ic,k),tr)}</button>`).join('');
   n.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;SFX.tap();if(b.dataset.nav===A.scr&&A.scr!=='hub')return;A.show(b.dataset.nav==='hub'?A.homeScr():b.dataset.nav)})}}
 A.hooks.show.push(()=>navSync());
 

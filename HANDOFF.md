@@ -7,8 +7,8 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-29.135` (Flow görselleri: 3D ana ekran, açılış, uyku; 91 masal kapağı; 34 Keşif odası); 2026-12-29'da yayınlandı, 343 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.135` (169 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-29.136` (Sprint 44) |
+| **`main` üzerinde** | `.136` (170 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Dal: `flow-gorseller` (Flow görselleri) — main'e birleşti, `.135` canlıda (2026-12-29)
@@ -27,6 +27,14 @@ Dal `main`'e ileri sarma ile alındı (00ac135), sürüm `.135`, `npx cap sync a
 
 ## Tamamlanan son 3 iş
 
+1. **`.136` Sprint 44 (kullanıcı: "Başla"; Harita düzeni H1, örnekler tuvalde, seçim Claude'a bırakıldı)**
+   - **1 Harita H1:** `flow3d.js` `kasaba()` `#k3d`'yi eski çizim haritanın (`#wMap`) ÜSTÜNE koyar; etiketler: `K3_KISA` (Terzi Atölyesi → "Terzi", düğmenin tam adı aria-label'da), `K3_UST` (Garaj etiketi binanın üstünde, `.k3d-b.ust`). Yatay telefonda (`orientation:landscape` ve yükseklik ≤ 520) `#k3d` ızgara: kasaba solda, Kasaba Turu ve Sen söyle sağda.
+   - **2 Menü ikonları 3D:** `kabuk.js` `NAV3` (Keşfet büyüteç, Boya palet, Masallar kitap, Uyku ay; Oyunlar emoji kalır), `app.js` `MAPB` ev ikonu. Resim yüklenince `.f3ok` emojiyi gizler; gelmezse resim kalkar, emoji kalır. 5 ikon + fırın zemini `sw.js` kurulum listesinde.
+   - **3 Fırın odası:** `MEKAN['at7:firin'][2]='firin'` → sayfa zemini karaktersiz `zeminler/firin.webp`; bant ve canlı Fırıncı Ayı aynı.
+   - **4 Test kararlılığı:** `sprint4` (açılış süresi ölçümü) `tools/test-paralel.mjs` `HIZ` listesinde (aynı 350 ms kuralıyla tek başına bir kez). `gunyol` ve `atolye25` iki kez 5 paralel testle birlikte koşuldu, düşmedi; düşerlerse artık nedeni yazarlar (tıklama noktasındaki öğe / oda oyununun durumu). Denetimler değişmedi.
+   - **A Umi'nin mesleği:** `kabuk.js` `umiMeslek(nx)`: boyama gününde resmin konusuna (`th`) göre `kareler/umi-<meslek>.webp` (bahçıvan, aşçı, astronot, doktor, itfaiyeci, inşaatçı, kahraman; konusuz: ressam) + İngilizce etiket `.nx-m`. Öbür günler `NX3` sahneleri.
+   - **B Kim söyledi? 2. seviye:** `atolye43.js`: 1. seviye bitince 5–7 yaşta `#hzKim2`; aynı dostun iki kelimesi art arda; `P.at43.kim` en yüksek seviye.
+   - **Test:** yeni `tests/atolye44.cjs`.
 1. **`.134` Sprint 43 (kullanıcı: "Başla")** — `atolye43.js` (`BDS_AT43`, atolye42'den sonra).
    - **1 Kelime Rafım** `#krKas` "Kasaba dostlarımdan": `P.at41.log`'daki her kelime karakter resmiyle, en yenisi başta, söylenenlerde 🎤; 3–4 yaşta yazısız.
    - **2 Teşekkür:** atolye42 `#hubHed` dokununca `bds-hediye` olayı → `#hubTes` (≥ 96 px); açık dost kartı varsa onu (`tes:1,id`), yoksa kalp (`tes:1,kalp:1`) geri gönderir; teşekküre teşekkür çıkmaz.
