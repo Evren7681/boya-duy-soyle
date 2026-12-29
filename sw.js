@@ -14,7 +14,7 @@ try { importScripts('studio-manifest.js'); } catch (e) {}
 // 3D paket (src/assets-pack/flow-3d-v1): küçük dosyalar (liste, kapaklar, Umi/Babi, kasaba resmi) kurulumda; sahneler ve videolar ilk görüldüklerinde önbelleğe girer.
 // Video oynatıcı parça ister (Range): önbellekteki tam dosyadan istenen parça 206 ile verilir (iPhone videoyu ancak böyle açar).
 const F3 = 'src/assets-pack/flow-3d-v1/';
-const F3_ON = ['manifest.json', 'karakterler/umi.webp', 'karakterler/babi.webp', 'sahneler/masal-kasabasi.webp'].concat(
+const F3_ON = ['manifest.json', 'karakterler/umi.webp', 'karakterler/babi.webp', 'sahneler/masal-kasabasi.webp', 'sahneler/ana-kasaba.webp', 'sahneler/umi-uyuyor.webp', 'zeminler/acilis-dikey.webp', 'zeminler/meydan.webp'].concat(
   ['umi-merhaba', 'babi-merhaba', 'firinci-ayi', 'terzi-tavsan', 'garajci-tilki', 'kutuphaneci-baykus', 'pip-kirpi', 'toto-kaplumbaga', 'lulu-baykus'].map(k => 'kapaklar/' + k + '.jpg')).map(x => F3 + x);
 async function f3Tam(url) {
   const c = await caches.open(CACHE); let r = await c.match(url);

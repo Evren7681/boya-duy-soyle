@@ -113,6 +113,14 @@
     q.insertAdjacentHTML('afterbegin',`<img class="mo3d" src="${KOK+k}" alt="" decoding="async">`);const i=q.querySelector('.mo3d');i.onerror=()=>i.remove()}catch(e){}}
   {const q=$a('tlQ');if(q)new MutationObserver(()=>{if(q.querySelector('.moral'))yukle().then(masalOdul,()=>{})}).observe(q,{childList:true})}
   function uyku(){const s=sahne(UYKU),r=$a('stop');if(!s||!r)return;r.classList.add('bg3d','uyku3d');r.style.setProperty('--bg3d',`url("${KOK+s.resim}")`)}
+  /* Umi'yi Uyut: tek resimden (umi-uyuyor) üç adım. 0 = pencere köşesi + uyanık Umi · 1 pijama = yakın plan · 2 yorgan = yatak bütün · 3 lamba = oda kararır, Zzz.
+     Eski çizim (katman opaklıkları) altta aynen çalışır; resim gelmezse görünen odur. */
+  function ritUyku(){const h=$a('ritSv'),s=typeof ritStart==='function'&&ritStart.s;if(!h||!s||!M)return;const z=sahne('umi-uyuyor'),u=kar('umi');if(!z||!u)return;
+    let k=h.querySelector(':scope > .rit3');if(!k){h.insertAdjacentHTML('beforeend',`<div class="rit3" hidden aria-hidden="true"><img class="rit3-o" src="${KOK+z.resim}" alt="" decoding="async"><img class="rit3-u" src="${KOK+u.tamBoy}" alt="" decoding="async"><i class="rit3-g"></i><b class="rit3-z">z<i>z</i><i>z</i></b></div>`);k=h.querySelector(':scope > .rit3');
+      const o=k.querySelector('.rit3-o'),ok=()=>{k.hidden=false;$a('stopRit').classList.add('r3')};o.onerror=()=>{k.remove();$a('stopRit').classList.remove('r3')};if(o.complete&&o.naturalWidth)ok();else o.onload=ok}
+    k.dataset.adim=s.isAllAsleep?3:(s.completedStepIds||[]).length}
+  {const r=$a('ritSteps');if(r)new MutationObserver(()=>yukle().then(ritUyku,()=>{})).observe(r,{childList:true})}
+  function gece(){const s=sahne('umi-uyuyor'),b=document.querySelector('#night .box');if(!s||!b||b.querySelector('.gece3'))return;b.insertAdjacentHTML('afterbegin',`<img class="gece3" src="${KOK+s.resim}" alt="" decoding="async">`);const i=b.querySelector('.gece3');i.onerror=()=>i.remove()}
   // ---------- karşılama ve ödül: Umi / Babi tam boy (şeffaf) ----------
   function karsila(){const h=document.querySelector('#hubHi .hub-hi');if(!h||h.querySelector('.r3d')||!M)return;const id=(typeof guideId==='function'&&guideId()==='babi')?'babi':'umi',c=kar(id);if(!c||!c.tamBoy)return;
     h.insertAdjacentHTML('afterbegin',`<img class="r3d" src="${KOK+c.tamBoy}" alt="" aria-hidden="true" decoding="async">`)}
@@ -120,8 +128,8 @@
     let i=w.querySelector('.w3d');if(!i){w.insertAdjacentHTML('afterbegin',`<img class="w3d" src="${KOK+c.tamBoy}" alt="" aria-hidden="true" decoding="async">`);return}if(!i.src.endsWith(c.tamBoy))i.src=KOK+c.tamBoy}
   {const w=$a('win');if(w)new MutationObserver(()=>{if(w.classList.contains('on'))yukle().then(odul,()=>{})}).observe(w,{attributes:true,attributeFilter:['class']})}
   // ---------- ekran kancaları ----------
-  SHOW_HOOKS.push(id=>{const f={journey:kasaba,tailor:()=>bant('tailor','tailor'),garage:()=>bant('garage','garage'),kukla:()=>bant('kukla','kukla'),stop:uyku,tales:kapaklar,hub:()=>setTimeout(karsila,300),kesif:()=>setTimeout(odaPencere,200)}[id];
+  SHOW_HOOKS.push(id=>{const f={journey:kasaba,tailor:()=>bant('tailor','tailor'),garage:()=>bant('garage','garage'),kukla:()=>bant('kukla','kukla'),stop:()=>{uyku();ritUyku()},night:gece,tales:kapaklar,hub:()=>setTimeout(karsila,300),kesif:()=>setTimeout(odaPencere,200)}[id];
     if(f)yukle().then(f,()=>{});if(id==='at7')setTimeout(()=>yukle().then(at7Bant,()=>{}),50)});
-  if(typeof scr!=='undefined'&&scr==='journey')yukle().then(kasaba,()=>{});if(typeof scr!=='undefined'&&scr==='hub')yukle().then(()=>setTimeout(karsila,300),()=>{});
+  if(typeof scr!=='undefined'&&scr==='stop')yukle().then(()=>{uyku();ritUyku()},()=>{});if(typeof scr!=='undefined'&&scr==='night')yukle().then(gece,()=>{});if(typeof scr!=='undefined'&&scr==='journey')yukle().then(kasaba,()=>{});if(typeof scr!=='undefined'&&scr==='hub')yukle().then(()=>setTimeout(karsila,300),()=>{});
   window.BDS_3D={KOK,yukle,olay,oynat,dur,calan:()=>calan&&{id:calan.el.dataset.c3d,h:calan.h},MASAL,ODA,UYKU,kapak,zemin,HEDEF,MEKAN,kasaba,manifest:()=>M};
 })();

@@ -16,6 +16,16 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
     const sw=fs.readFileSync(path.join(R,'sw.js'),'utf8');if(!/status: 206/.test(sw)||!/Content-Range/.test(sw))fail('sw.js video parça isteğini (Range) karşılamıyor')}
   const U=await srv.start();const b=await chromium.launch();
   const boy=(p,s)=>E(p,q=>{const e=document.querySelector(q);if(!e)return 0;const r=e.getBoundingClientRect();return Math.min(r.width,r.height)},s);
+  /* 2026-12-29: ana ekran, karşılama, uyku ekranı 3D; resim gelmezse eski çizim geri döner */
+  {const p=await open({b,U,errs,age:4,noHide:true,vp:{width:390,height:844}});await E(p,async()=>{await BDS_GEC.ready;__t.show('hub')});await W(p,1200);
+    const h=await E(p,()=>({t:!!document.querySelector('.town-map.f3ok .town-3'),d:!!document.querySelector('.hub-day-bg.f3ok .nx-3'),g:!!document.querySelector('.town-g image'),svg:getComputedStyle(document.querySelector('.town-map>svg')).visibility}));
+    if(!h.t||!h.d||!h.g||h.svg!=='hidden')fail('ana ekran 3D değil: '+JSON.stringify(h));
+    await E(p,()=>__t.show('stop'));await W(p,900);const ad=()=>E(p,()=>{const k=document.querySelector('#ritSv .rit3');return k&&!k.hidden?k.dataset.adim:null});if(await ad()!=='0')fail('uyku ekranında 3D oda yok: '+await ad());
+    let i=1;for(const id of ['pajamas','blanket','dim_lamp']){await p.click(`#ritSteps [data-rit="${id}"]`,{force:true});await W(p,250);if(await ad()!==String(i))fail('uyku adımı '+id+': 3D oda '+await ad());i++}
+    await E(p,()=>{stopSpeech();__t.show('welcome')});await W(p,900);if(!(await p.$('#welcome>.w3-bg.f3ok')))fail('karşılamada 3D zemin yok');if(!/Boya\s*Duy\s*Söyle/.test(await E(p,()=>document.querySelector('.w3-ad').innerText)))fail('karşılamada ad yazısı yok');await p.close()}
+  {const e2=[];const p=await open({b,U,errs:e2,age:5,noHide:true,vp:{width:390,height:844}});await p.route(/ana-kasaba\.webp|umi-uyuyor\.webp/,r=>r.abort());await E(p,async()=>{await BDS_GEC.ready;__t.show('hub');document.querySelector('.town-3').src='src/assets-pack/flow-3d-v1/yok.webp'});await W(p,900);
+    const v=await E(p,()=>({n:document.querySelectorAll('.town-3').length,s:getComputedStyle(document.querySelector('.town-map>svg')).visibility}));if(v.n||v.s!=='visible')fail('kasaba resmi gelmeyince çizim geri dönmedi: '+JSON.stringify(v));
+    await E(p,()=>__t.show('stop'));await W(p,900);if(await E(p,()=>document.getElementById('stopRit').classList.contains('r3')))fail('uyku resmi gelmeyince çizim geri dönmedi');await p.close()}
   for(const vp of [{width:360,height:800},{width:800,height:360},{width:1024,height:768}]){
     const p=await open({b,U,errs,age:6,noHide:true,vp});await E(p,async()=>{await BDS_GEC.ready;__t.show('journey')});await p.waitForSelector('#k3d [data-k3d]',{timeout:10000}).catch(()=>fail(vp.width+': Harita ekranında Masal Kasabası yok'));
     const d=await E(p,()=>{const im=document.querySelector('#k3d .k3d img').getBoundingClientRect();return [...document.querySelectorAll('#k3d [data-k3d]')].map(b=>{const r=b.getBoundingClientRect();

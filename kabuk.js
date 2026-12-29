@@ -70,6 +70,8 @@ const HELLO_ME={umi:L('Hello! I am Umi.','Merhaba! Ben Umi, senin rehberin.'),ba
 function renderSplash40(){const S=SP40(),hw=document.querySelector('#welcome .hero-w');if(!S||!hw)return;const B=atmB(atmNow());
   hw.classList.add('w40');let bg=hw.querySelector('.w40-bg');if(!bg){hw.insertAdjacentHTML('afterbegin','<div class="w40-bg" aria-hidden="true"></div><div class="w40-emb" aria-hidden="true"></div><p class="w40-hi"></p>');bg=hw.querySelector('.w40-bg')}
   bg.innerHTML=cl42(S.renderSplashBackdropSvg(B.id,'w40'));hw.querySelector('.w40-emb').innerHTML=jbClean(S.renderSplashBrandElementSvg('brand_wordmark_emblem','w40e'));hw.querySelector('.w40-hi').textContent=B.greetingTr;
+  {const w=$('welcome');if(w&&!w.querySelector('.w3-bg'))w.insertAdjacentHTML('afterbegin',`<picture class="w3-bg" aria-hidden="true"><source media="(orientation:landscape)" srcset="${F3K}zeminler/meydan.webp"><img class="f3k" src="${F3K}zeminler/acilis-dikey.webp" alt="" decoding="async"></picture>`);
+    const e=hw.querySelector('.w40-emb');if(e&&!e.querySelector('.w3-ad'))e.insertAdjacentHTML('beforeend','<span class="w3-ad"><i>Boya</i><i>Duy</i><i>Söyle</i></span>')}
   const tw=$('wBobo');if(tw){tw.classList.add('w40-twins');tw.innerHTML=['umi','babi'].map(g=>A.guideBtn(g,`data-wguide="${g}"`)).join('');tw.removeAttribute('aria-hidden')}
   const g=$('wGuest');if(g&&!g.dataset.w40){g.dataset.w40=1;g.classList.add('w40-go');g.innerHTML=`<span>Maceraya Başla</span><small>Kayıtsız dene · 15 saniyede oyunda</small>`}}
 {const _w=RENDER.welcome;RENDER.welcome=()=>{if(_w)_w();try{renderSplash40()}catch(e){}}}
@@ -140,7 +142,14 @@ function hsTap(k){if(!hsActive())return;if(k===HS.at)return hsFound(k,false);HS.
 // 6 bina = eski 6 kapı (aynı data-portal / data-route, aynı izler ve öneri parıltısı); dokunma alanı haritanın 3×2 hücresi (telefonda ≥ 96 px).
 // Umi/Babi önerilen binanın durağında bekler; akşam kasaba fenerli tona geçer, uyku evi parlar; çocuğun son resmi boya evinin vitrininde.
 const TOWN_B=[['paint','coloring',0,0],['library','stories',1,0],['playground','town',2,0],['workshop','workshops',0,1],['music','music',1,1],['sleep','bedtime',2,1]];
-const TOWN_SPOT={paint:[325,542],library:[800,472],playground:[1249,542],workshop:[350,872],music:[800,872],sleep:[1244,872]};
+// Flow 3D (2026-12-29): kasaba, selam ve karşılama resimleri. Eski çizim altta durur: resim gelmezse (çevrimdışı, ilk açılış) o görünür.
+const F3K='src/assets-pack/flow-3d-v1/';
+const TOWN_SPOT3={paint:[32,65],library:[42,65],playground:[63,65],workshop:[34,89],music:[64,89],sleep:[65,87]}; // rehberin ayak noktası, resmin %'si
+const NX3={coloring:'kareler/umi-ressam.webp',stories:'sahneler/kutuphane-baykus.webp',town:'sahneler/oyun-parki.webp',workshops:'sahneler/oda-comlek.webp',music:'sahneler/muzik-odasi.webp',bedtime:'sahneler/umi-uyuyor.webp'};
+const f3k=(yol,cls,lazy)=>`<img class="f3k ${cls}" src="${F3K+yol}" alt="" aria-hidden="true" decoding="async"${lazy?' loading="lazy"':''}>`;
+/* resim yüklenince eski çizim gizlenir (.f3ok); yüklenmezse resim kalkar. load/error kabarmaz: yakalama aşamasında dinlenir */
+document.addEventListener('load',e=>{const i=e.target;if(i&&i.classList&&i.classList.contains('f3k')&&i.parentNode)i.parentNode.classList.add('f3ok')},true);
+document.addEventListener('error',e=>{const i=e.target;if(i&&i.classList&&i.classList.contains('f3k')){if(i.parentNode)i.parentNode.classList.remove('f3ok');i.remove()}},true);
 const TOWN_TR={coloring:'Boya Evi',stories:'Masal Kütüphanesi',town:'Oyun Parkı',workshops:'Atölye',music:'Müzik Evi',bedtime:'Uyku Evi'};
 const townOn=()=>!!(window.BDS_KASABA&&window.BDS_KASABA.town);
 function townPose(g,pose){/* 2026-12-28: 3D Umi/Babi (uyku pozu ve giydirilmiş Umi çizim kalır) */try{if(typeof umi3dOk==='function'&&umi3dOk(pose))return umi3dHtml(g,pose)}catch(e){}const K=window.BDS_KASABA;return (K&&K.guide&&K.guide[g+'_'+pose])||''}
@@ -148,9 +157,9 @@ function townHtml(H,N,nx,y,eve,wait){const K=window.BDS_KASABA,g=G();
   const bs=TOWN_B.map(([b,r,c,w])=>{const x=H.HOME_PORTALS_6.find(q=>q.routeHint===r)||{id:'portal_'+r},n=N[r]||0,on=r===nx.r,nm=TOWN_TR[r];
     const tr=n?(y?`<span class="hub-trail" aria-hidden="true">${'★'.repeat(Math.min(3,n))}</span>`:`<span class="hub-trail">${n} ${NOUN[r]||''}</span>`):'';
     return `<button class="hub-pt town-b${on?' hub-next':''}" data-portal="${x.id}" data-route="${r}" data-bld="${b}" style="left:${c*33.333}%;top:${w?52:0}%" aria-label="${esc(nm)}"><b${y?' class="sr"':''}>${esc(nm)}</b>${tr}${on?wait:''}</button>`}).join('');
-  const sp=TOWN_SPOT[(TOWN_B.find(t=>t[1]===nx.r)||[])[0]]||null,pose=eve?'sleep':'wave';
-  const guide=sp?`<span class="town-g" aria-hidden="true" style="left:${((sp[0]+175)/16).toFixed(2)}%;top:${((sp[1]+20)/10).toFixed(2)}%">${townPose(g,pose)}</span>`:'';
-  return `<div class="town${eve?' town-eve':''}" role="group" aria-label="Kasaba"><div class="town-map" aria-hidden="true">${K.town}</div><span class="town-art" id="townArt" aria-hidden="true" hidden></span>${guide}${bs}</div>`}
+  const sp=TOWN_SPOT3[(TOWN_B.find(t=>t[1]===nx.r)||[])[0]]||null,pose='wave';
+  const guide=sp?`<span class="town-g" aria-hidden="true" style="left:${sp[0]}%;top:${sp[1]}%">${townPose(g,pose)}</span>`:'';
+  return `<div class="town${eve?' town-eve':''}" role="group" aria-label="Kasaba"><div class="town-map" aria-hidden="true">${K.town}${f3k('sahneler/ana-kasaba.webp','town-3')}</div><span class="town-art" id="townArt" aria-hidden="true" hidden></span>${guide}${bs}</div>`}
 // çocuğun eseri kasabada: son resim boya evinin vitrininde (Sanat Duvarı'ndaki son kayıt)
 function townArt(){const el=$('townArt');if(!el||!A.lastArt)return;A.lastArt().then(r=>{const src=r&&r.img;if(!src||!/^(data:image\/|blob:)/.test(src)){el.hidden=true;return}
   el.innerHTML=`<img alt="" src="${src}">`;el.hidden=false}).catch(()=>{el.hidden=true})}
@@ -163,11 +172,11 @@ function renderHub(){const H=HH42(),S=SP40(),p0=P();if(!H||!p0)return;A.applyAge
   const hide=hsActive(),tw=hide?[g]:['umi','babi'];
   // Sprint 1 (yeni): selam kartı, iki dilde dinlenir (ortak 🔊 TR / 🔊 EN çifti)
   const hi=withK(ATM_SAY[t]||ATM_SAY.day,kasif());
-  $('hubHero').innerHTML=`<div class="hub-bg" aria-hidden="true">${B?cl42(S.renderSplashBackdropSvg(B.id,'hb')):''}</div>${hsHtml()}<div class="hub-twins${hide?' hs-on':''}">${tw.map(x=>A.guideBtn(x,`data-hguide="${x}"`,x===g?'sel':'')).join('')}</div>`;
+  $('hubHero').innerHTML=`<div class="hub-bg" aria-hidden="true">${B?cl42(S.renderSplashBackdropSvg(B.id,'hb')):''}${f3k(t==='night'?'zeminler/yildizli-tepe.webp':'zeminler/meydan.webp','hub-3',1)}</div>${hsHtml()}<div class="hub-twins${hide?' hs-on':''}">${tw.map(x=>A.guideBtn(x,`data-hguide="${x}"`,x===g?'sel':'')).join('')}</div>`;
   {let hh=$('hubHi');if(!hh){$('hubDaily').insertAdjacentHTML('beforebegin','<div id="hubHi"></div>');hh=$('hubHi')}
    hh.innerHTML=`<div class="hub-hi"><span class="hub-hi-t"><b lang="en">${esc(hi[0])}</b><small>${esc(hi[1])}</small></span>${A.bilPair?A.bilPair(hi[0],hi[1]):''}</div>`}
   let pic='';if(nx.pic){const q=A.byId(nx.pic);if(q)pic=`<span class="hub-day-pic" aria-hidden="true">${A.svgOf(q)}</span>`}
-  $('hubDaily').innerHTML=`<button class="hub-day${eve?' eve':''}" data-nx="${esc(nx.act)}"><span class="hub-day-bg" aria-hidden="true">${cl42(H.renderHomeWidgetSvg('home_daily_banner_ribbon','hd'))}</span><span class="hub-day-t"><small>${eve?'Akşam':'Günün Macerası'}</small><b>${esc(nx.s[1])}</b></span>${pic}</button>`;
+  $('hubDaily').innerHTML=`<button class="hub-day${eve?' eve':''}" data-nx="${esc(nx.act)}"><span class="hub-day-bg" aria-hidden="true">${cl42(H.renderHomeWidgetSvg('home_daily_banner_ribbon','hd'))}${NX3[nx.r]?f3k(NX3[nx.r],'nx-3'):''}</span><span class="hub-day-t"><small>${eve?'Akşam':'Günün Macerası'}</small><b>${esc(nx.s[1])}</b></span>${pic}</button>`;
   {const pp=$('hubDaily').querySelector('.hub-day-pic');if(pp){const q=A.byId(nx.pic);try{A.paintWith(pp,A.defaultFill(q))}catch(e){}}}
   const N=p0.hubN||{},wait=`<span class="hub-wait" aria-hidden="true">${A.avHtml(g)}</span>`;
   if(townOn()){{const hp=$('hubPortals'),ht=$('hubTop');if(ht&&hp&&ht.nextElementSibling!==hp)ht.after(hp);const hd=$('hubDaily');if(hd&&hp.nextElementSibling!==hd)hp.after(hd)}
