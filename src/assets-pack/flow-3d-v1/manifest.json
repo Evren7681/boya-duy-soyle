@@ -1,5 +1,5 @@
 {
- "surum": 9,
+ "surum": 10,
  "karakterler": [
   {
    "id": "umi",
@@ -947,5 +947,41 @@
   "damla": "masal-kapaklari/damla.webp",
   "kusun": "masal-kapaklari/kusun.webp",
   "bayram": "masal-kapaklari/bayram.webp"
- }
+ },
+ "kesifKapi": [
+  "agacev",
+  "balon",
+  "bilim",
+  "carsi",
+  "comlek",
+  "denizalti",
+  "dere",
+  "doga",
+  "ekspres",
+  "elma",
+  "esnaf",
+  "fener",
+  "gokkusagi",
+  "gozlem",
+  "hatira",
+  "hazine",
+  "itfaiye",
+  "kelebek",
+  "kutuphane",
+  "liman",
+  "masal",
+  "meslek",
+  "muze",
+  "muzik",
+  "orkestra",
+  "oyuncak",
+  "papatya",
+  "rutin",
+  "ruzgar",
+  "sato",
+  "sayma",
+  "sekiller",
+  "senlik",
+  "uzay"
+ ]
 }

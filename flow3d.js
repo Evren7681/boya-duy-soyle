@@ -97,6 +97,12 @@
   function odaPencere(){const r=$a('ksRoom');if(!r||r.hidden||!M)return;const k=(M.kesifOdalari||ODA)[r.dataset.room]||ODA[r.dataset.room],s=k&&sahne(k);const w=r.querySelector('.ks-scene .ks-win');if(!s||!w||w.querySelector('.ks3d'))return;
     w.innerHTML=`<img class="ks3d" src="${KOK+s.resim}" alt="${esc_(s.tr)}" decoding="async">`}
   {const r=$a('ksRoom'),b=$a('ksBody');if(b)new MutationObserver(()=>{yukle().then(odaPencere,()=>{})}).observe(b,{childList:true})}
+  /* Keşif kapıları: simge yerine odanın resmi (kapi/, 480×270); resim yoksa simge kalır. Yeni dünyalardan biri günün odası olarak büyük */
+  function kapilar(){const w=$a('ksDoorsW');if(!w||!M)return;const K=M.kesifKapi||[];
+    w.querySelectorAll('.ks-door[data-kscat]').forEach(d=>{const i=d.querySelector('.ks-di');if(!i||!K.includes(d.dataset.kscat)||i.querySelector('.f3k'))return;
+      const im=document.createElement('img');im.className='f3k';im.alt='';im.loading='lazy';im.decoding='async';im.src=KOK+'kapi/'+d.dataset.kscat+'.webp';i.append(im);d.classList.add('kapi3')});
+    const y=[...w.querySelectorAll('.ks-yeni .ks-door')];if(y.length&&!w.querySelector('.gunun')){const g=y[Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%y.length];g.classList.add('gunun')}}
+  {const w=$a('kesif');if(w)new MutationObserver(()=>{if($a('ksDoorsW'))yukle().then(kapilar,()=>{})}).observe(w,{childList:true,subtree:true})}
   // ---------- masal kapakları (manifest masalKapaklari; yoksa masalın sahnesi, o da yoksa eski çizim kalır) ----------
   const kapak=id=>{if(!M||!id)return null;const k=(M.masalKapaklari||{})[id];if(k)return k;const s=MASAL[id]&&sahne(MASAL[id]);return s?s.resim:null};
   function kapakKoy(el,id,cls){const k=kapak(id);if(!k||!el||el.querySelector(':scope > img.mk3d'))return;el.classList.add('mk3d-v');if(cls)el.classList.add(cls);
@@ -128,7 +134,7 @@
     let i=w.querySelector('.w3d');if(!i){w.insertAdjacentHTML('afterbegin',`<img class="w3d" src="${KOK+c.tamBoy}" alt="" aria-hidden="true" decoding="async">`);return}if(!i.src.endsWith(c.tamBoy))i.src=KOK+c.tamBoy}
   {const w=$a('win');if(w)new MutationObserver(()=>{if(w.classList.contains('on'))yukle().then(odul,()=>{})}).observe(w,{attributes:true,attributeFilter:['class']})}
   // ---------- ekran kancaları ----------
-  SHOW_HOOKS.push(id=>{const f={journey:kasaba,tailor:()=>bant('tailor','tailor'),garage:()=>bant('garage','garage'),kukla:()=>bant('kukla','kukla'),stop:()=>{uyku();ritUyku()},night:gece,tales:kapaklar,hub:()=>setTimeout(karsila,300),kesif:()=>setTimeout(odaPencere,200)}[id];
+  SHOW_HOOKS.push(id=>{const f={journey:kasaba,tailor:()=>bant('tailor','tailor'),garage:()=>bant('garage','garage'),kukla:()=>bant('kukla','kukla'),stop:()=>{uyku();ritUyku()},night:gece,tales:kapaklar,hub:()=>setTimeout(karsila,300),kesif:()=>{kapilar();setTimeout(odaPencere,200)}}[id];
     if(f)yukle().then(f,()=>{});if(id==='at7')setTimeout(()=>yukle().then(at7Bant,()=>{}),50)});
   if(typeof scr!=='undefined'&&scr==='stop')yukle().then(()=>{uyku();ritUyku()},()=>{});if(typeof scr!=='undefined'&&scr==='night')yukle().then(gece,()=>{});if(typeof scr!=='undefined'&&scr==='journey')yukle().then(kasaba,()=>{});if(typeof scr!=='undefined'&&scr==='hub')yukle().then(()=>setTimeout(karsila,300),()=>{});
   window.BDS_3D={KOK,yukle,olay,oynat,dur,calan:()=>calan&&{id:calan.el.dataset.c3d,h:calan.h},MASAL,ODA,UYKU,kapak,zemin,HEDEF,MEKAN,kasaba,manifest:()=>M};
