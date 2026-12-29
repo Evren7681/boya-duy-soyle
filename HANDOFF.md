@@ -15,6 +15,8 @@
 
 Dal `main`'e ileri sarma ile alındı (00ac135), sürüm `.135`, `npx cap sync android` yapıldı. **Dal silinmedi:** yeni Flow görselleri yine oraya gelecek; bir sonraki alımda önce `main`'i dala al (dal şu an .135'in Umi düzeltmesini ve Android kopyasını içermiyor).
 
+- **`.135`'ten SONRA dala eklendi, CANLIDA DEĞİL (2026-12-29 akşam; dal main ba6eff8 üzerinde):** yaş seçimi (`giris.js`, `wzAgeCards` `.aw41-r`), Harita bölüm zeminleri (`app.js` `JR_ZM`, `.jr-3`), Masallar/Oyunlar esnaf kartı (`ESNAF.f3`), ana ekran sokağı (`kasaba-raf.js` `RES`), fırın içi (`atolye7.js` `.a7-3`), Boya sayfası üst resmi (`kitler.js`) ve sırası (`yas-uyum.js` big: boyama resimleri büyük kartların önünde), Kasaba dostları ve iki raf yatay şerit, "Garaj" etiketi, `#wmSec` yerine oturana kadar gizli. Ortak kural: `.f3k` resim hazır olunca üst öğeye `.f3ok`, çizim yedek.
+  Test: tam koşuda (kaynak) 7 düşen vardı; `smoke` (yeni şeritler listeye eklendi), `yas`, `dokunma`, `atolye40`, `acilis` (js-ilk) düzeltildi, `gunyol` ve `firca` yükte. Düzeltmelerden sonra tam takım YENİDEN koşulmadı; düşenler tek başına geçti, derleme ve `test:dist` geçti. `atolye39` ağır yükte düşüyor; .135 de aynı yükte 3/3 düştü.
 - **Paket sürüm 8** (`src/assets-pack/flow-3d-v1`): `masal-kapaklari/` 91 kapak, `zeminler/` 13 karaktersiz zemin, 22 yeni Keşif sahnesi (`sahneler/oda-*`), `kareler/` 16 kare resim (henüz ekrana bağlı değil), yenilenen 8 sahne. Yeni manifest alanları: `masalKapaklari`, `zeminler[].masallar`, `kesifOdalari`, `kareler`, `anaKasabaDokunmaAlanlari`.
 - **Bağlandı (`flow3d.js`, `styles.css`):** Masallar ekranındaki kartlar ve Bugünün masalı 3D kapaklı (resim gelmezse eski çizim geri döner); 34 Keşif odasının hepsi 3D; masal boyarken karaktersiz zemin (çizim karakterlerin üstüne binmez); masal bitince karakterli sahne ya da kapak ödül olarak açılır.
 - **Kaynaklar:** `gorsel-kaynak/flow/` (uygulamaya girmez): karakter asılları, Flow metinleri ve Flow'da bekleyen 20 videonun hangi dosya adıyla nereye gireceği (`OKU.md`).
@@ -23,7 +25,7 @@ Dal `main`'e ileri sarma ile alındı (00ac135), sürüm `.135`, `npx cap sync a
 - **Düzeltildi (.135):** `dokunma` 3 yaş 360px Harita'da `.tw-sp` ara sıra `#wmBobo`nun altında kalıyordu: Umi ekran açılırken yerine kayarken bir durağın (ör. `secret_hollow_bunny`) üstünden geçiyordu. `app.js` `wmPlace` Umi'ye yerine oturunca `.yerde` sınıfı verir (kayarken 600 ms, anında 60 ms); `#wMap .wm-bobo:not(.yerde){pointer-events:none}`. 6 denemenin 6'sında örtüşme yok; Umi testleri (bobo-life, bobo-paket01, kasaba-paket, kelime, kod-paketleri, sade, seruven) geçti.
 - **Açık (test oynaklığı):** `sprint4` açılış süresi ölçümü yükte sınırı aşabiliyor (bu koşuda geçti); `gunyol` 1. adım yükte 5 sn'yi aşabiliyor.
 - **Geçici kapaklar:** `pastel_ferris_view`, `tale_pompom_crane_workshop` (yenisi gelecek). Kapağı olmayan 8 masal: sorry, wash, calm, sibling, cinderella, bayram, damla, kusun.
-- **Kalan işler:** fırın odası `zeminler/firin.webp`; Harita'da 3D kasaba en üste, "Terzi" / "Garaj" etiket çakışması; yatay telefon 800x360 Harita; ana ekranın sadeleşmesi; meslek ve menü ikonlarında `kareler/`; oyun ikonları ve duygular (Flow'da üretilecek); videolar.
+- **Kalan işler:** Harita'da 3D kasaba en üste; yatay telefon 800x360 Harita; meslek ve menü ikonlarında `kareler/`; oyun ikonları ve duygular (Flow'da üretilecek); videolar.
 
 ## Tamamlanan son 3 iş
 

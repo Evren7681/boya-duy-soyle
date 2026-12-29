@@ -4691,5 +4691,6 @@ html .scr .esnaf:has(>.esnaf-3.f3ok){padding:0;min-height:116px;gap:0}.esnaf>.es
 html.quiet #hub .hs-sign:has(.f3ok){padding:0}html.quiet #hub .hs-ic.f3ok{height:auto;flex:1;border-radius:14px 14px 4px 4px;border:0}
 .k3-easel.f3ok{height:128px}.k3-easel .f3k{object-position:50% 38%}
 .k3d-b[data-k3d="garaj-tilki"]{align-items:flex-start}
-@media (max-width:899px){.c3d-l{display:flex;overflow-x:auto;gap:10px;padding:0 0 6px;scroll-snap-type:x proximity}.c3d-l>*{flex:0 0 148px;width:148px;scroll-snap-align:start}}
+@media (max-width:899px){.c3d-l{display:flex;overflow-x:auto;gap:10px;padding:0 0 6px;}.c3d-l>*{flex:0 0 148px;width:148px}}
 @media (max-width:699px){.age-shelf .as-g{display:flex;overflow-x:auto;padding-bottom:6px}.age-shelf .as-g button{flex:0 0 150px}#yeniRaf:not(.genc) .yr-l{display:flex;overflow-x:auto;padding-bottom:4px}#yeniRaf:not(.genc) .yr-p{flex:0 0 122px}}
+.wm-sec:not([style*="translate"]){display:none}
