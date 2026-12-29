@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-28.131` (Sprint 40); 2026-12-28'de yayınlandı, 196 dosya md5 eşleşti |
+| **Canlıda** | `2026-12-29.133` (Sprint 42); 2026-12-29'da yayınlandı, 198 dosya md5 eşleşti |
 | **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.131` (166 test) |
+| **`main` üzerinde** | `.133` (168 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Bekleyen dal: `flow-gorseller` (Flow görselleri; main'e ALINMADI, yayınlanmadı)
@@ -24,6 +24,23 @@
 
 ## Tamamlanan son 3 iş
 
+1. **`.133` Sprint 42 (kullanıcı: "Başla")** — `atolye42.js` (`BDS_AT42`, atolye41'den sonra).
+   - **Ortak Sen söyle:** `BDS_SOYLE.kutu({id,ref,konum,en,tr,onSt})` atolye41'de; kasaba ve masal aynı kodu kullanır (`sayCheck` tek yerde, test denetler).
+   - **1 Masalda Sen söyle** `#tlSoyle` (5–7 + mikrofon): sahnenin anahtar kelimesine dokununca; ≥ 2 yıldız `said()`; sayfa değişince kalkar.
+   - **2 Teraryum:** "Söyle" düğmesi zaten vardı (`terSayShow`, S3-1); değişmedi.
+   - **3 Haftalık rapor:** `weekText` sarılı (o hafta oynadıysa "Kasabada N dostla tanıştı, N kelime duydu, N tanesini kendi söyledi"); `#pWk` içinde `#wkKas` (geçen haftayla). Söyleme zamanı `P.at41.soyT`.
+   - **A Akşam:** ritüelin "Bugünün kelimeleri"nde bugünkü son kasaba kelimesi karakter resmiyle `#ritK3d` (≥ 96 px, dokununca söyler).
+   - **B Kardeşe dost hediyesi:** 5–7 yaşta Hazinem `#hzGon` → kardeş → açık dost kartı; `localStorage bds_dosthed` (3 gün); kardeşin ana ekranında `#hubHed`; selam kapalıysa (`bds_selamoff`) yok.
+   - **Test:** yeni `tests/atolye42.cjs`; atolye41 testi aynı (düğme kimlikleri korundu).
+   - **Sonuç:** kaynak ve yayın paketi 168/168, hiçbiri yeniden denenmedi.
+1. **`.132` Sprint 41 (kullanıcı: "Başla", ebeveyn kartı P1)** — `atolye41.js` (`BDS_AT41`, atolye40'tan sonra), kayıt `P.at41` (log, bina, soy, selam).
+   - **1 Ebeveyn "Kasabada öğrendikleri"** `#pKasaba` (Özet, Keşif kartının altında): bu hafta tanıştığı dostlar, duyduğu kelimeler (karakter resmiyle, söylenenler 🎤), dost kartı n/9, karaktere göre evde tek cümle (`EV`).
+   - **2 Sen söyle** `#k3dSoyle` (yalnız 5–7 + `canMic()`): karakter kelimeyi söyleyince çıkar; app.js `sayCheck` (yıldızlı, cezasız); ≥ 2 yıldızda karakter sevinir, `P.at41.soy`.
+   - **3 Her gün farklı tur:** `turSec()` 6 binadan 3'ünü güne göre seçer, bugün dokunulan binalar sona; `BDS_AT40.TUR` yerinde güncellenir.
+   - **A Dostun selamı** `#hubDost` (ana ekran, ≥ 96 px): dost kartı açılmış ve bugün dokunulmamış karakter "seni özledi: kelime"; dokununca kelime yeniden duyulur, günde bir kez.
+   - **B Tekerleme:** Hazinem açılmış dost kartı (`role=button`) üç kelimeyi ritimle söyler.
+   - **Test:** yeni `tests/atolye41.cjs`; `atolye40` tur denetimi aynı (duraklar sırayla parlar ve adları söylenir), sabit sıra yerine o günün `TUR` dizisine bakar.
+   - **Sonuç:** kaynak 167/167 (gezinti ve gezinti-2 paralel yükte yavaşladı, tek başına aynı 500 ms sınırıyla geçti), yayın paketi 167/167.
 1. **`.131` Sprint 40 (kullanıcı: "Başla", masal adı M1)**
    - **1 "Paylaşan Umi":** `data.js` `bobo` masalı kanguru Umi'ye uyarlandı (ad, ilk sahne `tree`, kapak `apple`, ayıcık yok); `flow3d.js` `MASAL.bobo='orman-piknigi'`.
    - **2 İki yeni masal** (`atolye40.js` `MASALLAR`, TALES'e çalışma anında): `dino_vadi` Dinozor Vadisi (trex, dinoegg, sun, mom; 3D dinozor-vadisi), `pip_dogum` Pip'in Doğum Günü (cake, balloon, partyhat, heart; 3D dogum-gunu). Resim kimlikleri PICS'te olmalı (dino/family/party yok).
@@ -444,7 +461,9 @@ Kod paketleri `01`–`39` bağlı: `studio-paketler.js` (01–15) + `studio-pake
 
 ## Sıradaki önerilen tur (öneri)
 
-- **Yeni (.131 sonrası):** (1) Flow'dan gelecek hareket videolarını bağlamak (aferin, tekrar-dene, dinle, uyku, güle güle); (2) 3D karakterlerin kelimelerini Kelime Rafım ve haftalık rapora "Kasabada öğrendiği" başlığıyla taşımak; (3) Studio'ya şartnameyi iletmek.
+- **Yeni (.133 sonrası):** (1) Flow hareket videolarını bağlamak (aferin, tekrar-dene, dinle, uyku, güle güle); (2) Kelime Rafım'da kasaba kelimeleri karakter resmiyle; (3) kardeş hediyesine cevap ("Teşekkürler!" dostu geri gönderme).
+- **Önceki (.132 sonrası):** (1) Flow hareket videolarını bağlamak (aferin, tekrar-dene, dinle, uyku, güle güle); (2) Sen söyle'yi kasaba dışına taşımak: masal ve teraryum kelimelerinde aynı düğme; (3) Haftalık rapora kasaba kelimeleri.
+- **Önceki (.131 sonrası):** (1) Flow'dan gelecek hareket videolarını bağlamak (aferin, tekrar-dene, dinle, uyku, güle güle); (2) 3D karakterlerin kelimelerini Kelime Rafım ve haftalık rapora "Kasabada öğrendiği" başlığıyla taşımak; (3) Studio'ya şartnameyi iletmek.
 - **Önceki (.130 sonrası):** (1) Flow'dan Umi'nin 5, Babi'nin 1 hareket videosu gelince `manifest.json` `animasyonlar`'a ekle (aferin, tekrar-dene, dinle, uyku, güle güle); uyku videosu gelince uyku pozlarını da 3D'ye geçir; (2) "Paylaşan Ayıcık Umi" masal metnini kanguru Umi'ye uyarla (kullanıcı kararı) ve orman-pikniği sahnesini bağla; (3) Studio'ya şartnameyi iletmek.
 - **Önceki (.128 sonrası):** (1) Studio'ya `docs/STUDIO-SARTNAME.md`'yi iletmek (her pakette hâlâ 33–35 aykırı dosya); (2) Keşif odaları için ikinci masal ya da "Umi soruyor"un sesli sürümü (5–7: kelimeyi söyle, Umi bulsun); (3) Keşif'in 30 odası büyüdükçe ebeveyn panelinde oda/hafta özeti sadeleştirmesi.
 - **Önceki (.127 sonrası):** (1) test süresi: testleri "azaltılmış hareket" ile çalıştırmak (geçişler kısalır; hareketi sınayan birkaç test eski hâliyle kalır) — karar gerekli; (2) Studio'ya şartnameyi iletmek, sonraki paketi raporla denetlemek; (3) yeni dünyalarda kısa masal ya da oda oyunu (S24–S33 sahneleri hazır).

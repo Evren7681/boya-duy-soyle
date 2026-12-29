@@ -24,10 +24,10 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
     if(h.n!==9)fail('9 dost kartı yok: '+h.n);if(h.on.length!==1||!/Fırıncı/.test(h.on[0]))fail('Fırıncı Ayı kartı açılmadı: '+JSON.stringify(h.on));if(!/1\/9/.test(h.t))fail('sayaç 1/9 değil: '+h.t)}
   // kasaba turu
   await E(p,()=>__t.show('journey'));await p.waitForSelector('#k3dTur',{timeout:8000}).catch(()=>fail('Kasaba turu düğmesi yok'));
-  if(await p.$('#k3dTur')){if(await boy(p,'#k3dTur')<96)fail('tur düğmesi küçük');await open.clr(p);await p.click('#k3dTur');await W(p,3000);
-    const s1=await E(p,()=>[...document.querySelectorAll('#k3d .tur-on')].map(x=>x.dataset.k3d));if(!s1.length||s1.some(x=>x!=='firin-ayi'))fail('turun ilk durağı fırın değil: '+s1.join());
-    await W(p,3400);const s2=await E(p,()=>[...new Set([...document.querySelectorAll('#k3d .tur-on')].map(x=>x.dataset.k3d))]);if(s2.join()!=='kutuphane-baykus')fail('turun ikinci durağı kütüphane değil: '+s2.join());
-    if(!/Story Town/.test(await open.said(p))||!/Library/.test(await open.said(p)))fail('tur konuşmadı: '+(await open.said(p)).slice(0,160));
+  if(await p.$('#k3dTur')){if(await boy(p,'#k3dTur')<96)fail('tur düğmesi küçük');await open.clr(p);await p.click('#k3dTur');const TUR=await E(p,()=>BDS_AT40.TUR.slice());/* Sprint 41: tur her gün farklı binalardan; denetim aynı: duraklar sırayla parlar */await W(p,3000);
+    const s1=await E(p,()=>[...document.querySelectorAll('#k3d .tur-on')].map(x=>x.dataset.k3d));if(!s1.length||s1.some(x=>x!==TUR[0]))fail('turun ilk durağı parlamadı: '+s1.join()+' / '+TUR[0]);
+    await W(p,3400);const s2=await E(p,()=>[...new Set([...document.querySelectorAll('#k3d .tur-on')].map(x=>x.dataset.k3d))]);if(s2.join()!==TUR[1])fail('turun ikinci durağı parlamadı: '+s2.join()+' / '+TUR[1]);
+    {const ad=await E(p,t=>t.map(id=>BDS_3D.manifest().sahneler.find(s=>s.id===id).en),TUR);const sd=await open.said(p);if(!/Story Town/.test(sd)||!sd.includes(ad[0])||!sd.includes(ad[1]))fail('tur konuşmadı: '+sd.slice(0,160))}
     await p.click('[data-k3d="garaj-tilki"]');await W(p,1200);if(await E(p,()=>document.querySelectorAll('#k3d .tur-on').length))fail('binaya dokununca tur durmadı')}
   await p.close();
   // 3 yaş: tur düğmesi büyük, binalar resimli büyük düğmelerde parlar
