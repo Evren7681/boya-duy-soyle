@@ -4750,3 +4750,15 @@ svg.kl3>*:not(.kel3){visibility:hidden}.kel3{clip-path:inset(0 round 44px)}svg:n
 html.kid #album #gDraw{min-height:96px}
 /* ana ekran kasabasının .town ölçüsü Harita kasabasına sızıyordu: alt üçte bir kesikti (karlı adam, gölet görünmüyordu) */
 .wmap .wm-row.town{aspect-ratio:auto;width:100%}
+/* Sprint 44 · Harita H1: Garaj etiketi binanın üstünde; yatay telefonda kasaba solda, tur ve Sen söyle sağda */
+.k3d-b.ust{align-items:flex-start}.k3d-b.ust .k3d-l{margin:-10px 0 0}
+@media (orientation:landscape) and (max-height:520px){
+#k3d{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);column-gap:12px;align-items:start}
+#k3d>*{grid-column:1/-1}#k3d>.k3d-h{justify-self:start}#k3d>.k3d{grid-column:1;grid-row:2/span 3}#k3d>.k3d-tur{grid-column:2;grid-row:2}#k3d>.soy-k{grid-column:2;grid-row:3}
+}
+/* Sprint 44 · 3D menü ikonları: resim yüklenince emoji gizlenir */
+img.f3k.ik3{position:static;inset:auto;width:1.25em;height:1.25em;object-fit:contain;display:inline-block;vertical-align:middle}
+.f3ok>.q-e{display:none}span:not(.f3ok)>img.ik3{display:none}
+.hub-day-bg .nx-m{position:absolute;left:6px;bottom:6px;z-index:2;padding:1px 8px;border-radius:999px;background:#fff6e0;color:#1d2a6b;font-style:normal;font-weight:700;font-size:12px;box-shadow:0 1px 0 #1d2a6b}.hub-day-bg:not(.f3ok) .nx-m{display:none}
+/* Sprint 44 (B) Kim söyledi? 2. seviye */
+#album .hzk-2{margin-top:8px;background:#fff6e0}.hzk-lv{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#1d2a6b;color:#ffd84d;font-weight:700}

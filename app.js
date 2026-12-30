@@ -1640,7 +1640,7 @@ function renderAccount(){
 
 // =============== her alt ekranda ana sayfa düğmesi ===============
 // Sprint 7: tek "ev": her çocuk ekranının sol üstündeki düğme ana ekrana (#hub; ebeveyn "Kasaba haritası" seçtiyse haritaya) götürür
-const MAPB='<button class="mapb" data-go="home0" aria-label="Ana ekran"><span aria-hidden="true">🏠</span><b>Ana ekran</b></button>';
+/* Sprint 44: 3D ev ikonu (resim gelmezse 🏠; .f3ok kabuk.js) */const MAPB='<button class="mapb" data-go="home0" aria-label="Ana ekran"><span aria-hidden="true"><span class="q-e">🏠</span><img class="f3k ik3" src="src/assets-pack/flow-3d-v1/kareler/ikon-ev.webp" alt="" decoding="async"></span><b>Ana ekran</b></button>';
 // bölge ekranlarında geri oku gereksiz: harita düğmesi zaten bir üst seviye
 const REGION_SCR=['home','atelier','mtrace','tales','values','listen','album','games','path'];
 const HOMEB='<button class="round homeb" data-go="home0" aria-label="Ana sayfa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M6 9v11h12V9"/></svg></button>';

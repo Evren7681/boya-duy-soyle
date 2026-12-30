@@ -51,7 +51,7 @@ Düz HTML + CSS + JavaScript, çerçeve yok. Kod haritası ve komutlar: **`GELIS
 | Komut | Ne | Süre |
 |---|---|---|
 | `npm run test:hizli` | 7 hızlı test, sık kullanım | ~1 dk |
-| `npm run test:paralel` | tam takım (169 test), 4 iş | ~16 dk |
+| `npm run test:paralel` | tam takım (171 test), 4 iş | ~16 dk |
 | `npm test` | tam takım, sıralı | ~13 dk |
 | `node tests/birim.cjs` | saf modüller, tarayıcısız | ~1 sn |
 | `npm run -s build && npm run -s test:dist && npm run -s test:server` | dağıtım paketi + hesap sunucusu | |
@@ -159,6 +159,7 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 - **Yeni plan Studio ZIP'leri** (`BDS_assets_S<n>.zip`, kökte `manifest.json`): `npm run import-assets -- <zip>` → `assets/studio/S<n>/` + `content/assets-S<n>.json`, `coloring-S<n>.json`, rapor. Boyama sayfaları `npm run studio-boyama` ile `studio-boyama.js` (liste, açılışta) + `studio-boyama-svg.js` (çizimler, gecikmeli `sbLoad()`)'e (elle değiştirme; `tests/studio-boyama.cjs` güncelliği denetler). Studio sayfaları yalnız boyama ekranındadır: listelerde `CPICS()`, kimlikten bulmak için `byId` (ikisini de kapsar); oyunlar `PICS`/`agePics()` kullanır.
 - Kasaba haritası / rehber pozları / esnaf / kasaba çıkartmaları: `npm run studio-kasaba` → `studio-kasaba.js` (açılışta) + `studio-kasaba-2.js` (gecikmeli `esLoad()`); elle değiştirme (`tests/kasaba.cjs` güncelliği denetler). Ana ekran binaları eski 6 kapının `data-portal`/`data-route`'unu taşır. Hitap: `kasif()` (kabuk.js) — cinsiyetli hitap yok.
 - **Temalar** (`content/temalar/<id>.json`): `npm run tema` → `temalar.js` + `temalar-svg.js` (elle değiştirme; `tests/tema.cjs` güncelliği denetler). Ekran ve oyunlar `tema.js`'te (app.js adlarını doğrudan kullanır); kelimeler PICS kimliği olmalı. Çocuk ekranı düğmelerinde `html.kid .scr button` kuralı min-height 48'e çeker: 96 px için ekran kimliğiyle yaz (`#tema .x`).
+- **Sprint 44 (.137):** Harita: `#k3d` `#wMap`'in üstünde (`flow3d.js` `K3_KISA`/`K3_UST` etiketler); 3D ikonlar `kabuk.js` `NAV3`/`ik3`, `app.js` `MAPB` (yeni ikon `.q-e` emoji + `img.f3k.ik3`); Umi meslek `umiMeslek`/`MESLEK_TH`; `#hzKim2`. Yük altında süre ölçen yeni testi `tools/test-paralel.mjs` `HIZ`'a ekle.
 - **Sprint 43 (.134):** `atolye43.js` (`BDS_AT43`, atolye42'den sonra): Kelime Rafım `#krKas`, teşekkür `#hubTes` (atolye42 `bds-hediye` olayı; `tes`/`kalp` kayıtları), ana ekran kart sınırı `SIRA` (yeni kasaba/kardeş kartını oraya ekle), `#hzKim`, ebeveyn `#pksYaz`.
 - **Sprint 42 (.133):** `atolye42.js` (`BDS_AT42`, atolye41'den sonra): masal `#tlSoyle`, haftalık `weekText`/`renderWeek` sarılı (`#wkKas`), akşam `#ritK3d` (`ritWordsShow` sarılı), kardeş hediyesi `#hzGon` → `#hubHed` (`bds_dosthed`). Yeni "Sen söyle" için `BDS_SOYLE.kutu` kullan, `sayCheck`i yeniden yazma.
 - **Sprint 41 (.132):** `atolye41.js` (`BDS_AT41`, atolye40'tan sonra): `BDS_3D_KELIME` sarılı (kayıt `P.at41.log`), Sen söyle `#k3dSoyle` (sayCheck), tur `turSec()`, ana ekran `#hubDost`, ebeveyn `#pKasaba` (ev önerisi `EV`). Kasaba Turu sırası günlüktür: testte `BDS_AT40.TUR`'u oku.
@@ -215,5 +216,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-23)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.136` (2026-12-30), `main` ile aynı (flow-gorseller ikinci birleşme: Flow adımları 7–23, mevsimlik sokak, Stitch düzeni). Sprint 44 `sprint44` dalında, `.137` olarak alınacak. Açılış 1199 KB / 371 KB gzip; kalan büyük parçalar app.js ve data*.js. Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.136` (flow-gorseller ikinci birleşme); `main` üzerinde `.137` (Sprint 44: Harita H1, 3D menü ikonları, fırın zemini, Umi'nin mesleği, Kim söyledi? 2. seviye), canlıya alınmayı bekliyor. Açılış 1199 KB / 371 KB gzip; kalan büyük parçalar app.js ve data*.js. Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

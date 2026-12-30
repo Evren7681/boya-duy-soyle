@@ -24,7 +24,7 @@ try{fs.mkdirSync(path.dirname(TF),{recursive:true});fs.writeFileSync(TF,JSON.str
 // Sprint 13: süre ölçen testler (geçiş hızı, fırça akıcılığı, açılış süresi) paralel yükte yavaşlayabilir. Düşerlerse bir kez TEK BAŞINA,
 // aynı eşiklerle yeniden çalışırlar; tek başına geçen test hata sayılmaz ama özette ayrıca yazılır. Eşikler gevşetilmez.
 // Sprint 15: ozen (yumuşak bitiş akışı) da yoğun yükte bekleme süresini aşabiliyor; aynı kuralla tek başına bir kez yeniden çalışır.
-/* Sprint 40: gezinti de ekran açılış süresini ölçer (500 ms sınırı); aynı kuralla tek başına bir kez yeniden */const HIZ=['gecis','firca','acilis','ozen','gezinti','gezinti-2'];const tekrar=[];
+/* Sprint 40: gezinti de ekran açılış süresini ölçer (500 ms sınırı); aynı kuralla tek başına bir kez yeniden *//* Sprint 44: sprint4'ün 4. bölümü açılış süresini ölçer (CPU 4×, 350 ms); aynı kural */const HIZ=['gecis','firca','acilis','ozen','gezinti','gezinti-2','sprint4'];const tekrar=[];
 for(const r of res.filter(r=>r.code!==0&&HIZ.includes(path.basename(r.t,'.cjs')))){const first=r.code;await one(r.t);const again=res[res.length-1];res.splice(res.indexOf(r),1);
   if(again.code===0){tekrar.push(path.basename(r.t,'.cjs'));console.log(`  ↻ ${path.basename(r.t,'.cjs')}: paralel yükte düştü, tek başına yeniden denendi ve geçti`)}}
 const bad=res.filter(r=>r.code!==0);

@@ -7,8 +7,8 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-30.136` (flow-gorseller: Flow adımları 7–23, mevsimlik sokak, Stitch düzeni); 2026-12-30'da yayınlandı, 753 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok (Sprint 44 `sprint44` dalında, `.137` olarak alınacak) |
-| **`main` üzerinde** | `.136` (170 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-30.137` (Sprint 44: Harita H1, 3D menü ikonları, fırın zemini, Umi'nin mesleği, Kim söyledi? 2. seviye) |
+| **`main` üzerinde** | `.137` (171 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## `.136` (2026-12-30): flow-gorseller ikinci kez birleşti
@@ -42,6 +42,17 @@ Dal `main`'e ileri sarma ile alındı (00ac135), sürüm `.135`, `npx cap sync a
 - **Kalan işler:** Harita'da 3D kasaba en üste; yatay telefon 800x360 Harita; meslek ve menü ikonlarında `kareler/`; oyun ikonları ve duygular (Flow'da üretilecek); videolar.
 
 ## Tamamlanan son 3 iş
+
+1. **`.137` Sprint 44 (kullanıcı: "Başla"; Harita düzeni H1, örnekler tuvalde, seçim Claude'a bırakıldı)**
+   - **1 Harita H1:** `flow3d.js` `kasaba()` `#k3d`'yi eski çizim haritanın (`#wMap`) ÜSTÜNE koyar; etiketler: `K3_KISA` (Terzi Atölyesi → "Terzi", düğmenin tam adı aria-label'da), `K3_UST` (Garaj etiketi binanın üstünde, `.k3d-b.ust`). Yatay telefonda (`orientation:landscape` ve yükseklik ≤ 520) `#k3d` ızgara: kasaba solda, Kasaba Turu ve Sen söyle sağda.
+   - **2 Menü ikonları 3D:** `kabuk.js` `NAV3` (Keşfet büyüteç, Boya palet, Masallar kitap, Uyku ay; Oyunlar emoji kalır), `app.js` `MAPB` ev ikonu. Resim yüklenince `.f3ok` emojiyi gizler; gelmezse resim kalkar, emoji kalır. 5 ikon + fırın zemini `sw.js` kurulum listesinde.
+   - **3 Fırın odası:** `MEKAN['at7:firin'][2]='firin'` → sayfa zemini karaktersiz `zeminler/firin.webp`; bant ve canlı Fırıncı Ayı aynı.
+   - **4 Test kararlılığı:** `sprint4` (açılış süresi ölçümü) `tools/test-paralel.mjs` `HIZ` listesinde (aynı 350 ms kuralıyla tek başına bir kez). `gunyol` ve `atolye25` iki kez 5 paralel testle birlikte koşuldu, düşmedi; düşerlerse artık nedeni yazarlar (tıklama noktasındaki öğe / oda oyununun durumu). Denetimler değişmedi.
+   - **A Umi'nin mesleği:** `kabuk.js` `umiMeslek(nx)`: boyama gününde resmin konusuna (`th`) göre `kareler/umi-<meslek>.webp` (bahçıvan, aşçı, astronot, doktor, itfaiyeci, inşaatçı, kahraman; konusuz: ressam) + İngilizce etiket `.nx-m`. Öbür günler `NX3` sahneleri.
+   - **B Kim söyledi? 2. seviye:** `atolye43.js`: 1. seviye bitince 5–7 yaşta `#hzKim2`; aynı dostun iki kelimesi art arda; `P.at43.kim` en yüksek seviye.
+   - **Test:** yeni `tests/atolye44.cjs`.
+   - **Sonuç (sprint44 dalında, .135 üstünde):** kaynak 170/170, yayın paketi 170/170. `.136` (flow-gorseller) üstüne birleştirildi: çakışmalar flow3d.js (iki dal da kasabayı #wMap üstüne koyuyordu, main hâli), styles.css (iki tarafın kuralları birlikte), paketler-09-15 (aynı düzeltme), package.json (atolye44 + flow3d-kart).
+   - **Uyarlanan 2 test (denetimler aynı):** `paketler-09-15` eski haritadaki kasaba dostuna ekrandaki konumuyla dokunuyordu; harita artık 3D kasabanın altında, ekran dışındaydı → önce ekrana kaydırır. `gunyol`: Harita açılınca sayfa "Bugün" durağına yumuşakça kayar (`app.js` `jrLayout`, .25'ten beri; `seruven` bunu ister); yükte bu kayma sürerken zorla tıklama boşa düşüyordu (yeni tanı satırı gösterdi: "noktadaki: yok") → önce kayma dursun.
 
 1. **`.134` Sprint 43 (kullanıcı: "Başla")** — `atolye43.js` (`BDS_AT43`, atolye42'den sonra).
    - **1 Kelime Rafım** `#krKas` "Kasaba dostlarımdan": `P.at41.log`'daki her kelime karakter resmiyle, en yenisi başta, söylenenlerde 🎤; 3–4 yaşta yazısız.
