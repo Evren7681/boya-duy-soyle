@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-30.136` (flow-gorseller: Flow adımları 7–23, mevsimlik sokak, Stitch düzeni); 2026-12-30'da yayınlandı, 753 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-30.137` (Sprint 44: Harita H1, 3D menü ikonları, fırın zemini, Umi'nin mesleği, Kim söyledi? 2. seviye) |
+| **Canlıda** | `2026-12-30.137` (Sprint 44 + flow-gorseller); 2026-12-30'da yayınlandı, 753 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
 | **`main` üzerinde** | `.137` (171 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
