@@ -1,0 +1,27 @@
+Redesign these 6 existing screens of one children's app (ages 3-7), phone portrait, 390 px wide. Use the attached screenshots as the source. They are also at:
+1. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/3-masal-dinle/1-masal-kapagi.png
+2. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/3-masal-dinle/2-sen-ciz-masal-sursun.png
+3. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/3-masal-dinle/3-masalini-yap.png
+4. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/3-masal-dinle/4-sarki.png
+5. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/3-masal-dinle/5-kelime-yolum.png
+6. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/3-masal-dinle/6-kelime-adimi.png
+
+If you cannot see the screenshots, stop and tell me. Do not guess.
+
+Make ONE redesigned version of each screen, 6 screens in total, all in the same visual system.
+
+Rules for every screen:
+- Keep every button and function you see. Keep the Turkish and English texts.
+- Do not redraw the characters or the line drawings. Reuse the screenshot art, or put a plain grey box where a picture goes. Do not invent new characters.
+- The most important thing fits on the first view (390x844) without scrolling. Less text, bigger pictures, no large empty areas.
+- Touch targets at least 64 px, and 96 px for main actions.
+- Style: warm felt-toy storybook, cream cards, soft green background, dark navy 3 px outlines, Fredoka font, very rounded corners.
+- No ads, prices, timers, streaks or rankings.
+
+Per screen:
+1. Story cover: big cover picture, one big play button, the second option smaller, long text hidden behind a small parent info button.
+2. Draw and continue the story: big scene, two large choices.
+3. Make your story: hero choices as large cards, three empty story slots visible on top.
+4. Song: big stage picture, large play button, the words below.
+5. Word path: a real winding path with 10 stops instead of a list; the open stop is big, the others calm. Do not write "Kilitli" (locked) on them.
+6. Word step: one big picture card, progress shown with small pictures.

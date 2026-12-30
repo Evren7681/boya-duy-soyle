@@ -1,0 +1,27 @@
+Redesign these 6 existing screens of one children's app (ages 3-7), phone portrait, 390 px wide. Use the attached screenshots as the source. They are also at:
+1. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/5-umi-ve-ben/1-kim-oynuyor.png
+2. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/5-umi-ve-ben/2-kahramanim.png
+3. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/5-umi-ve-ben/3-kukla-tiyatrosu.png
+4. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/5-umi-ve-ben/4-ev-avi.png
+5. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/5-umi-ve-ben/5-deger.png
+6. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/5-umi-ve-ben/6-sanat-duvarim.png
+
+If you cannot see the screenshots, stop and tell me. Do not guess.
+
+Make ONE redesigned version of each screen, 6 screens in total, all in the same visual system.
+
+Rules for every screen:
+- Keep every button and function you see. Keep the Turkish and English texts.
+- Do not redraw the characters or the line drawings. Reuse the screenshot art, or put a plain grey box where a picture goes. Do not invent new characters.
+- The most important thing fits on the first view (390x844) without scrolling. Less text, bigger pictures, no large empty areas.
+- Touch targets at least 64 px, and 96 px for main actions.
+- Style: warm felt-toy storybook, cream cards, soft green background, dark navy 3 px outlines, Fredoka font, very rounded corners.
+- No ads, prices, timers, streaks or rankings.
+
+Per screen:
+1. Who is playing: a cosy entrance, big round portraits, small parent area button.
+2. My hero: one big hero stage on top, 4 activities as picture tiles below.
+3. Puppet theatre: stage on top with 3 empty places, puppets in one row to swipe, grouped (Umi, Babi, Friends, Sea).
+4. Home hunt: big target picture, one main button "Buldum".
+5. Value question: one question at a time with a large picture, two picture answers, calm colours.
+6. My art wall: frames on a real wall, one big new drawing button, the rest small.

@@ -1,0 +1,27 @@
+Redesign these 6 existing screens of one children's app (ages 3-7), phone portrait, 390 px wide. Use the attached screenshots as the source. They are also at:
+1. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/4-atolyeler/1-minik-doktor.png
+2. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/4-atolyeler/2-postane.png
+3. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/4-atolyeler/3-trafik.png
+4. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/4-atolyeler/4-meslekler.png
+5. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/4-atolyeler/5-terzi.png
+6. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/4-atolyeler/6-garaj-yikama.png
+
+If you cannot see the screenshots, stop and tell me. Do not guess.
+
+Make ONE redesigned version of each screen, 6 screens in total, all in the same visual system.
+
+Rules for every screen:
+- Keep every button and function you see. Keep the Turkish and English texts.
+- Do not redraw the characters or the line drawings. Reuse the screenshot art, or put a plain grey box where a picture goes. Do not invent new characters.
+- The most important thing fits on the first view (390x844) without scrolling. Less text, bigger pictures, no large empty areas.
+- Touch targets at least 64 px, and 96 px for main actions.
+- Style: warm felt-toy storybook, cream cards, soft green background, dark navy 3 px outlines, Fredoka font, very rounded corners.
+- No ads, prices, timers, streaks or rankings.
+
+Per screen:
+1. Little doctor: big room scene on top, 4 tools as large picture buttons on a wooden shelf.
+2. Post office: scene, then the 5 houses in one street, the letter close to them.
+3. Traffic: big street scene, two very large buttons (Dur, Geç).
+4. Jobs: one big scene, tool button on it, the 8 jobs as a picture row to swipe.
+5. Tailor and hairdresser: big character, tools on a shelf at the bottom, no empty boxes.
+6. Garage: big car scene, tools on a shelf at the bottom, no empty boxes.

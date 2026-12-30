@@ -1,0 +1,27 @@
+Redesign these 6 existing screens of one children's app (ages 3-7), phone portrait, 390 px wide. Use the attached screenshots as the source. They are also at:
+1. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/6-buyuk-ekranlar/1-boya-sayfasi.png
+2. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/6-buyuk-ekranlar/2-harita.png
+3. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/6-buyuk-ekranlar/3-degerler.png
+4. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/6-buyuk-ekranlar/4-okyanus-haftasi.png
+5. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/6-buyuk-ekranlar/5-ebeveyn.png
+6. https://raw.githubusercontent.com/Evren7681/boya-duy-soyle/stitch-tasarim/tur-3/6-buyuk-ekranlar/6-ayarlar.png
+
+If you cannot see the screenshots, stop and tell me. Do not guess.
+
+Make ONE redesigned version of each screen, 6 screens in total, all in the same visual system.
+
+Rules for every screen:
+- Keep every button and function you see. Keep the Turkish and English texts.
+- Do not redraw the characters or the line drawings. Reuse the screenshot art, or put a plain grey box where a picture goes. Do not invent new characters.
+- The most important thing fits on the first view (390x844) without scrolling. Less text, bigger pictures, no large empty areas.
+- Touch targets at least 64 px, and 96 px for main actions.
+- Style: warm felt-toy storybook, cream cards, soft green background, dark navy 3 px outlines, Fredoka font, very rounded corners.
+- No ads, prices, timers, streaks or rankings.
+
+Per screen:
+1. Paint page: easel picture, one big "Boya" suggestion, then the picture categories; everything else smaller and lower.
+2. Map: one large town as the hero and one clear next step; the rest in small calm rows.
+3. Values: this week's value and the kindness tree first, then value cards in 3 groups.
+4. Theme week: big banner, 6 games as large picture tiles, word album as a sticker page.
+5. Parent panel (for adults): calm, easy to scan, three key facts first, details folded.
+6. Settings (for adults): clear groups, folded, no long texts.
