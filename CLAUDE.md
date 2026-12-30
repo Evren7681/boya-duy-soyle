@@ -215,5 +215,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-23)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.135`; `main` üzerinde `.136` (flow-gorseller ikinci birleşme: Flow adımları 7–23, mevsimlik sokak, Stitch düzeni). Sprint 44 `sprint44` dalında, `.137` olarak alınacak. Açılış 1199 KB / 371 KB gzip; kalan büyük parçalar app.js ve data*.js. Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.136` (2026-12-30), `main` ile aynı (flow-gorseller ikinci birleşme: Flow adımları 7–23, mevsimlik sokak, Stitch düzeni). Sprint 44 `sprint44` dalında, `.137` olarak alınacak. Açılış 1199 KB / 371 KB gzip; kalan büyük parçalar app.js ve data*.js. Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.
