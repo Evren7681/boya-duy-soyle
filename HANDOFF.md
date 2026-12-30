@@ -7,9 +7,14 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-29.135` (Flow görselleri: 3D ana ekran, açılış, uyku; 91 masal kapağı; 34 Keşif odası); 2026-12-29'da yayınlandı, 343 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.135` (169 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-30.136` (flow-gorseller: Flow adımları 7–23, mevsimlik sokak, Stitch düzeni) |
+| **`main` üzerinde** | `.136` (170 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
+
+## `.136` (2026-12-30): flow-gorseller ikinci kez birleşti
+
+- `origin/flow-gorseller` (b84ef17) `main` ba6eff8'e ileri sarma ile alındı; `stitch-tasarim` alınmadı, hiçbir dal silinmedi. Sprint 44 (`sprint44` dalı, 734a475) bu sürümde YOK: kullanıcı kararıyla `.137` olarak ayrı alınacak (Harita'da iki dal çakışıyor: `flow3d.js`, `styles.css`, testler).
+- **Düzeltildi (.136):** `dokunma` .136'da tek başına 3/3 düşüyordu (.135'te 3/3 geçiyor): 3 yaş 360 px Harita'da yerine oturmuş Umi "tavşan" sır noktasını, kaçınca da dolap durağı/dostu kapatıyordu. `app.js` `wmPlace`: Umi ve dolap haritadaki bütün düğmelerin (durak, sır, dost, mevsim) iç yarısına değmez; 3–4 yaşta her düğmenin 96 px dokunma dairesi (`html.quiet ... ::before`) hesaba katılır; tam boş yer yoksa en az kapatan yer (Umi'nin kapatması dolabınkinden ağır); dolap Umi'nin yanında kalır (üst, sol üst, sağ üst, sol; `sade` testi ≤ 70 px). Not: 3 yaşta kalabalık haritada Umi durağından biraz uzağa (gökyüzüne yakın) oturabiliyor.
 
 ## Dal: `flow-gorseller` (Flow görselleri) — main'e birleşti, `.135` canlıda (2026-12-29)
 
