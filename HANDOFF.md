@@ -52,6 +52,7 @@ Dal `main`'e ileri sarma ile alındı (00ac135), sürüm `.135`, `npx cap sync a
    - **B Kim söyledi? 2. seviye:** `atolye43.js`: 1. seviye bitince 5–7 yaşta `#hzKim2`; aynı dostun iki kelimesi art arda; `P.at43.kim` en yüksek seviye.
    - **Test:** yeni `tests/atolye44.cjs`.
    - **Sonuç (sprint44 dalında, .135 üstünde):** kaynak 170/170, yayın paketi 170/170. `.136` (flow-gorseller) üstüne birleştirildi: çakışmalar flow3d.js (iki dal da kasabayı #wMap üstüne koyuyordu, main hâli), styles.css (iki tarafın kuralları birlikte), paketler-09-15 (aynı düzeltme), package.json (atolye44 + flow3d-kart).
+   - **Sonuç (.137, main üstünde):** kaynak 171/171, yayın paketi 171/171, test:dist ve test:server temiz. Harita'da Umi düğmeleri kapatmıyor (3 yaş 360 px, 4 deneme temiz).
    - **Uyarlanan 2 test (denetimler aynı):** `paketler-09-15` eski haritadaki kasaba dostuna ekrandaki konumuyla dokunuyordu; harita artık 3D kasabanın altında, ekran dışındaydı → önce ekrana kaydırır. `gunyol`: Harita açılınca sayfa "Bugün" durağına yumuşakça kayar (`app.js` `jrLayout`, .25'ten beri; `seruven` bunu ister); yükte bu kayma sürerken zorla tıklama boşa düşüyordu (yeni tanı satırı gösterdi: "noktadaki: yok") → önce kayma dursun.
 
 1. **`.134` Sprint 43 (kullanıcı: "Başla")** — `atolye43.js` (`BDS_AT43`, atolye42'den sonra).
