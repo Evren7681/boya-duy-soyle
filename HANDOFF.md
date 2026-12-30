@@ -11,6 +11,12 @@
 | **`main` üzerinde** | `.137` (171 test) |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
+## Şimdi: bütün uygulamayı görselleştirme turu (2026-12-30 kullanıcı kararı)
+
+- Sıra: önce bütün ekranlar Flow (resim) ve Stitch (düzen) ile güzelleşecek, sonra yeni özellik planları, videolar da bundan sonra. Yayın öncesi yine sorulur.
+- Flow 2. tur: `gorsel-kaynak/flow/tur-2/adimlar.json` (28 adım, 512 resim; `kimlikler` resmin hangi kimliğe bağlanacağını sırayla verir). Stitch 3. tur: `stitch-tasarim` dalı `tur-3/` (36 ekran, 6 paket; kod yok, birleştirme).
+- Bilerek çizim kalanlar: boyama sayfaları, adım adım çizim, sayıyla/piksel boya, Terzi'deki renk değiştiren kıyafetler (çocuk boyuyor).
+
 ## `.136` (2026-12-30): flow-gorseller ikinci kez birleşti
 
 - `origin/flow-gorseller` (b84ef17) `main` ba6eff8'e ileri sarma ile alındı; `stitch-tasarim` alınmadı, hiçbir dal silinmedi. Sprint 44 (`sprint44` dalı, 734a475) bu sürümde YOK: kullanıcı kararıyla `.137` olarak ayrı alınacak (Harita'da iki dal çakışıyor: `flow3d.js`, `styles.css`, testler).
