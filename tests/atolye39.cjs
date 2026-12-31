@@ -25,7 +25,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
       await E(p,()=>{stopSpeech();tl.i=2;taleScene()});await W(p,600);const s3=await E(p,()=>{const s=document.querySelector('#tlStage svg.tk-bg');return s?s.outerHTML.length:0});
       if(!s3)fail('3. sahnede arka plan yok');else if(s3===s1)fail('3. sahnenin arka planı değişmedi (kelebek serası)');
       if((await E(p,()=>document.querySelectorAll('#tlStage svg.tbg').length))!==1)fail('sahnede birden çok arka plan');
-      await E(p,()=>{stopSpeech();finishTale()});await W(p,500);/* masal sonu kutlaması kapanır */await E(p,()=>{document.querySelectorAll('#cele.on,#win.on,.modal.on').forEach(e=>e.classList.remove('on'))})}}
+      await E(p,()=>{stopSpeech();finishTale()});await W(p,500);/* masal sonu kutlaması kapanır. .138: asıl kutlama (#win) masal bitince ~3,9 sn sonra açılır (tasarım gereği, .137'de de); geç açılınca sonraki Keşif kapısının önünü kapatıyordu: onu da bekle, sonra kapat (denetim aynı) */
+      await p.waitForSelector('#win.on',{timeout:8000}).catch(()=>{});await E(p,()=>{document.querySelectorAll('#cele.on,#win.on,.modal.on').forEach(e=>e.classList.remove('on'))})}}
   // B · Piknik sepeti
   await E(p,()=>__t.show('kesif'));await W(p,600);await p.click('[data-kscat="papatya"]');await p.waitForSelector('#ksSepet',{timeout:8000}).catch(()=>fail('Papatya odasında piknik sepeti yok'));
   if(await p.$('#ksSepet')){const L=await E(p,()=>[...document.querySelectorAll('#ksBody [data-ksg="1"]')].map(e=>e.dataset.ksk));
