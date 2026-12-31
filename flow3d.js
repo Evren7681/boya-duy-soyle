@@ -78,7 +78,7 @@
     if(!m){if(b)b.remove();r.classList.remove('bg3d');r.style.removeProperty('--bg3d');return}const s=sahne(m[0]);if(!s)return;
     if(b&&b.dataset.k===key){if(b!==r.lastElementChild)r.append(b);return}if(b)b.remove();
     /* bant ekranın SONUNDA: oyun alanı (terzi sahnesi, garaj) yerinden oynamaz; sahne zaten ekranın zemini */
-    r.insertAdjacentHTML('beforeend',`<div class="s3d" data-k="${esc_(key)}"><img class="s3d-i" src="${KOK+s.resim}" alt="${esc_(s.tr)}" loading="lazy" decoding="async">${m[1]?kartHtml(m[1],'c3d-bant'):''}</div>`);/* Sprint 44: karaktersiz zemin varsa sayfa zemini o (fırın) */const zz=m[2]&&M&&(M.zeminler||[]).find(z=>z.id===m[2]);r.classList.add('bg3d');r.style.setProperty('--bg3d',`url("${KOK+(zz?zz.resim:s.resim)}")`)}
+    r.insertAdjacentHTML('beforeend',`<div class="s3d" data-k="${esc_(key)}"><img class="s3d-i" src="${KOK+s.resim}" alt="${esc_(s.tr)}" loading="lazy" decoding="async">${m[1]?kartHtml(m[1],'c3d-bant'):''}</div>`);/* .138: sahne resmi gelmezse (çevrimdışı, eksik dosya) bozuk kutu kalmaz: resim kalkar, kartı yoksa bant da */{const bb=r.lastElementChild,ii=bb&&bb.querySelector('.s3d-i');if(ii)ii.onerror=()=>{ii.remove();if(!bb.querySelector('.c3d'))bb.remove()}}/* Sprint 44: karaktersiz zemin varsa sayfa zemini o (fırın) */const zz=m[2]&&M&&(M.zeminler||[]).find(z=>z.id===m[2]);r.classList.add('bg3d');r.style.setProperty('--bg3d',`url("${KOK+(zz?zz.resim:s.resim)}")`)}
   let a7k=null;
   function at7Bant(){const r=$a('at7');if(!r)return;const k=a7k&&MEKAN['at7:'+a7k]?'at7:'+a7k:null;bant('at7',k)}
   if(window.BDS_AT7&&typeof BDS_AT7.open==='function'){const o=BDS_AT7.open;BDS_AT7.open=function(k){a7k=k;const r=o.apply(this,arguments);yukle().then(at7Bant,()=>{});return r};
