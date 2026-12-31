@@ -11,6 +11,8 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   const p=await open({b,U,errs,age:6,noHide:true});await E(p,async()=>{await BDS_GEC.ready;await BDS_3D.yukle()});
   // kasabada 3 dost kartı aç (her birine 3 dokunuş) + bir kelimeyi söylemiş say
   await E(p,()=>__t.show('journey'));await p.waitForSelector('#k3d [data-c3d="firinci-ayi"]',{timeout:10000});
+  /* .138: Harita açılınca sayfa "Bugün" durağına yumuşakça kayar (app.js jrLayout); yeni düzende kasaba kartları bu kaymayla yer değiştiriyor: önce kayma dursun (denetim aynı) */
+  {let y0=-1;for(let i=0;i<40;i++){const y=await E(p,()=>scrollY);if(y===y0)break;y0=y;await W(p,150)}}
   for(const id of ['firinci-ayi','garajci-tilki','umi'])for(let i=0;i<3;i++){await p.click(`#k3d [data-c3d="${id}"]`,{force:true});await W(p,250)}
   await E(p,()=>{const S=__t.P.at41;S.soy=S.soy||{};S.soy.bread=3;__t.save()});
   if(await E(p,()=>Object.keys(BDS_AT40.KELIME).filter(id=>((__t.P.at40.dost||{})[id]||[]).length>=3).length)!==3)fail('3 dost kartı açılmadı');
