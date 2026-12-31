@@ -33,7 +33,7 @@ const {chromium}=require('playwright');const srv=require('./serve.cjs');const op
   await E(p,()=>__t.show('kukla'));await p.waitForSelector('[data-kk]',{timeout:8000});const ids=await E(p,()=>[...document.querySelectorAll('[data-kk]')].map(b=>b.dataset.kk));
   if(ids.length<20)fail('kukla sayısı '+ids.length);if(!ids.some(x=>x.startsWith('e_'))||!ids.some(x=>x.startsWith('s_')))fail('esnaf / deniz kuklası yok');
   if(!(await E(p,()=>document.getElementById('kkGoStage').disabled)))fail('seçimsiz perde açılabiliyor');
-  for(const i of ids.slice(0,4))await p.click(`[data-kk="${i}"]`);if((await p.textContent('#kkN')).trim()!=='3/3')fail('3 sınırı çalışmadı');
+  for(const i of ids.slice(0,4)){/* 2026-12-31: kuklalar raflara ayrıldı */const g=await p.getAttribute(`[data-kk="${i}"]`,"data-g");if(g)await p.click(`[data-kgb="${g}"]`);await p.click(`[data-kk="${i}"]`)}if((await p.textContent('#kkN')).trim()!=='3/3')fail('3 sınırı çalışmadı');
   await p.click('#kkGoStage');await p.waitForSelector('#kkStage.open');await open.clr(p);await p.click('[data-kki="0"]');await p.waitForTimeout(300);
   if(!(await p.isVisible('[data-kki="0"] .kk-say')))fail('kukla konuşmadı');if(!(await open.said(p)))fail('kukla repliği dinletilmedi');
   await p.click('[data-kkb="shadow"]');await p.waitForTimeout(300);if(!(await p.isVisible('#kkStage.shadow')))fail('gölge modu açılmadı');
