@@ -116,17 +116,19 @@
   {const EK=['games','listen','atelier','at7','values','home','garage'];for(const id of EK){const r=$a(id);let t=0;if(r)new MutationObserver(()=>{if(typeof scr==='undefined'||scr!==id)return;clearTimeout(t);t=setTimeout(()=>yukle().then(()=>kartlar(id),()=>{}),40)}).observe(r,{childList:true,subtree:true})}
     SHOW_HOOKS.push(id=>{if(EK.includes(id))yukle().then(()=>kartlar(id),()=>{});yukle().then(()=>ekran(id),()=>{})})}
   /* kelime resmi: boyanmış çizimin içine <image> (yerleşim değişmez). Boyama sayfası ve çizim listesi çizgi kalır */
-  const kel=(root,p)=>{const y=p.y||resim('kelime',p.id);if(!y||!root)return;const s=root.matches&&root.matches('svg')?root:root.querySelector('svg[viewBox="0 0 300 300"]');if(!s||s.querySelector('.kel3')||s.closest('#color,#grid,#gallery,.artwall'))return;
+  const KES={pk_cat:'cat',pk_elephant:'elephant',pk_butterfly:'butterfly',pk_turtle:'turtle',pk_bird:'bird',pk_fox:'fox',pk_rocket:'rocket',pk_boat:'boat',pk_train:'train',pk_hot_air_balloon:'hotair',pk_submarine:'submarine',pk_sunflower:'sunflower',v2_happy_turtle:'turtle',v2_garden_butterfly:'butterfly',v2_meadow_fox:'fox',v2_hot_air_balloon:'hotair',v2_submarine_explorer:'submarine',v2_star_rocket:'rocket'};/* aynı şeyin ikinci çizimi */
+  const kel=(root,p)=>{const y=p.y||resim('kelime',KES[p.id]||p.id);if(!y||!root)return;const s=root.matches&&root.matches('svg')?root:root.querySelector('svg[viewBox="0 0 300 300"]');if(!s||s.querySelector('.kel3')||s.closest('#color,#grid,#gallery,.artwall'))return;
     const i=document.createElementNS('http://www.w3.org/2000/svg','image');i.setAttribute('class','kel3');i.setAttribute('href',KOK+y);i.setAttribute('width',300);i.setAttribute('height',300);i.addEventListener('load',()=>s.classList.add('kl3'));i.addEventListener('error',()=>i.remove());s.append(i);adilSor(s)};
   /* adalet: bir sorunun seçeneklerinden biri bile resimsizse hepsi çizim kalır (yeni resim cevabı ele vermesin) */
   const AD=new Set();let adT=0;const S3='svg[viewBox="0 0 300 300"]';
-  function adil(){adT=0;for(const g of AD){if(!g.isConnected)continue;const L=[...g.querySelectorAll(S3)].filter(x=>x.querySelector('.r')||x.querySelector('.kel3'));const k=L.filter(x=>x.querySelector('.kel3')).length;g.classList.toggle('duz3',k>0&&k<L.length)}AD.clear()}
+  function adil(){adT=0;for(const g of AD){if(!g.isConnected)continue;const L=[...g.querySelectorAll(S3)].filter(x=>x.querySelector('.r')||x.querySelector('.kel3'));const k=L.filter(x=>x.querySelector('.kel3')).length;const H=L.map(x=>{const i=x.querySelector('.kel3');return i&&i.getAttribute('href')}),A=L.map(x=>x.dataset.pid),ay=g.matches('#arena,.arena')&&H.some((h,i)=>h&&H.some((q,j)=>j!==i&&q===h&&A[i]!==A[j]));g.classList.toggle('duz3',k>0&&k<L.length||ay)}AD.clear()}
   const adilSor=el=>{const ar=el.closest('#arena,.arena,#foods,.tiles');const b=el.closest('button'),pr=b&&b.parentElement;const g=ar||(pr&&pr.querySelectorAll(':scope>button').length>1&&pr.querySelectorAll(':scope>button').length<=6?pr:null);if(g){AD.add(g);if(!adT){adT=1;Promise.resolve().then(adil)}}};
   {const fn=$a('fun');if(fn)new MutationObserver(()=>{const g=$a('arena');if(g&&g.querySelector('.kel3')){AD.add(g);if(!adT){adT=1;Promise.resolve().then(adil)}}}).observe(fn,{childList:true,subtree:true})}
   /* altı duygu: app.js faceSVG çizer (data-dy), Umi'nin 3D yüzü üstüne konur */
   const DY={happy:'mutlu',sad:'uzgun',angry:'kizgin',scared:'korkmus',surprised:'saskin',sleepy:'uykulu'};
   const OD={gStar:'kolye',gRain:'gokkusagi',gCrown:'tac',gMedal:'madalya',gHeart:'kalp',gRocket:'roket',gTrophy:'kupa'};
-  const duygu=r=>r.querySelectorAll('svg[data-dy]').forEach(s=>{const k=s.dataset.dy,y=k==='gCake'?resim('kelime','cake'):OD[k]?resim('odul',OD[k]):resim('duygu',DY[k]);if(y)kel(s,{y})});
+  const yz=()=>{try{return guideId()==='babi'?'babi':'umi'}catch(e){return 'umi'}};
+  const duygu=r=>r.querySelectorAll('svg[data-dy]').forEach(s=>{const k=s.dataset.dy,y=k==='gCake'?resim('kelime','cake'):OD[k]?resim('odul',OD[k]):resim('yuz',yz()+'_'+k)||resim('duygu',DY[k]);if(y)kel(s,{y})});
   for(const id of ['fun','feel','values','album','spGift']){const r=$a(id);if(r){const f=()=>{if(r.querySelector('svg[data-dy]:not(:has(.kel3))'))yukle().then(()=>duygu(r),()=>{})};new MutationObserver(f).observe(r,{childList:true,subtree:true});f()}}
   /* mini hikâyeler ve küçüklerin adımları: konu resmi */
   const HK={fish:'balik',picnic:'piknik',rainbow:'gokkusagi',shapes:'ev_yap',bayram:'hediye',breakfast:'kahvalti',rainyday:'yagmur',kite:'ucurtma',farm:'ciftlik',bathbed:'banyo'},AK={p1:'renkler',p2:'aile',p3:'hayvanlar',p4:'oyuncaklar',p5:'yiyecekler',p6:'beden',p7:'hava',p8:'giysiler',p9:'sayilar',p10:'sekiller',u4:'sayilar',u5:'renkler',u7:'beden',u10:'hayvanlar'};
@@ -141,7 +143,7 @@
   for(const id of ['wdBody','jbBody']){const r=$a(id);if(r)new MutationObserver(()=>{if(r.querySelector('.jb-stage:not([data-f3])'))yukle().then(()=>dunya(r),()=>{})}).observe(r,{childList:true,subtree:true})}
   window.BDS_KEL3=(root,p)=>{if(M)kel(root,p);else yukle().then(()=>kel(root,p),()=>{})};
   /* dikey ekran zemini (telefon): ortası boş resim; kartlar üstünde. Geniş ekranda düz renk kalır */
-  const EKR={fun:'games',world:'games',feel:'values',calm:'values',story:'tales',unit:'listen',tema:'home'};// kendi resmi olmayan ekran yakınının zeminini kullanır
+  const EKR={fun:'games',world:'games',feel:'values',calm:'values',story:'tales',unit:'listen',tema:'home',at7:'workshop',journey:'path',garage:'workshop',tailor:'workshop',kukla:'kahraman',pix:'num',dots:'num',guess:'draw',tell:'draw',mtrace:'draw',dstory:'mystory',move:'song',tale:'tales',value:'values',kraf:'kraf'};// kendi resmi olmayan ekran yakınının zeminini kullanır
   function ekran(id){let z=$a('zemin3');const y=resim('ekran',EKR[id]||id);if(!y||(typeof scr!=='undefined'&&scr!==id)){if(!y&&z)z.hidden=true;return}
     if(!z){document.body.insertAdjacentHTML('afterbegin','<div id="zemin3" aria-hidden="true"></div>');z=$a('zemin3')}z.hidden=false;const u=`url("${KOK+y}")`;if(z.dataset.y!==y){z.dataset.y=y;z.style.backgroundImage=u}}
   // ---------- masal kapakları (manifest masalKapaklari; yoksa masalın sahnesi, o da yoksa eski çizim kalır) ----------

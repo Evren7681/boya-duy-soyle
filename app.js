@@ -73,7 +73,7 @@ const SAYAC={
   dakika:(d)=>{d=d||(P&&P.days&&P.days[dk()]);return Math.round(((d&&d.sec)||0)/60)},
   yildiz:()=>(P&&P.stars)||0};
 const keysOf=p=>[...p.svg.matchAll(/data-k="(\w+)"/g)].map(m=>m[1]);
-const svgOf=p=>`<svg viewBox="0 0 300 300" role="img" aria-label="${p.en}"><g fill="#fff" stroke="#1d2a6b" stroke-width="6" stroke-linejoin="round">${p.svg}</g></svg>`;
+const svgOf=p=>`<svg viewBox="0 0 300 300" data-pid="${p.id}" role="img" aria-label="${p.en}"><g fill="#fff" stroke="#1d2a6b" stroke-width="6" stroke-linejoin="round">${p.svg}</g></svg>`;
 const paintWith=(root,f)=>root.querySelectorAll('.r').forEach(r=>r.setAttribute('fill',(f||{})[r.dataset.k]||'#fff'));
 const defaultFill=p=>{let h=0;for(const ch of p.id)h=(h*31+ch.charCodeAt(0))%997;const f={};keysOf(p).forEach((k,i)=>f[k]=PAL[(h+i*3)%8].c);return Object.assign(f,NAT[p.id]||{})};
 const hasFill=p=>!!(P&&P.fills[p.id])&&Object.keys(P.fills[p.id]).length>=keysOf(p).length;
@@ -726,7 +726,7 @@ function winShow(opts={}){
 }
 $('wHome').onclick=()=>show('home');$('wStay').onclick=()=>{$('win').classList.remove('on');stopSpeech()};$('wMore').onclick=()=>{$('win').classList.remove('on');if(lastRun)startRun(lastRun.g,lastRun.o);else surprise()};
 
-const balloonSvg=c=>`<svg viewBox="0 0 74 96"><path d="M37 66q-8 14 0 28" fill="none" stroke="#1d2a6b" stroke-width="2.5"/><path d="M37 4C60 4 70 24 66 40 61 56 46 66 37 66 28 66 13 56 8 40 4 24 14 4 37 4Z" fill="${c}" stroke="#1d2a6b" stroke-width="3"/><path d="M32 70l5-5 5 5Z" fill="${c}" stroke="#1d2a6b" stroke-width="2"/><path d="M20 22q4-9 12-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>`;
+const balloonSvg=c=>`<svg viewBox="0 0 74 96" data-f3p="b_${String(c).slice(1).toLowerCase()}"><path d="M37 66q-8 14 0 28" fill="none" stroke="#1d2a6b" stroke-width="2.5"/><path d="M37 4C60 4 70 24 66 40 61 56 46 66 37 66 28 66 13 56 8 40 4 24 14 4 37 4Z" fill="${c}" stroke="#1d2a6b" stroke-width="3"/><path d="M32 70l5-5 5 5Z" fill="${c}" stroke="#1d2a6b" stroke-width="2"/><path d="M20 22q4-9 12-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>`;
 function picks(opts,target,onOk,cols){
   const A=arena('cards',cols);
   A.innerHTML=opts.map(p=>`<button class="cd up" data-id="${p.id}" aria-label="seçenek">${svgOf(p)}</button>`).join('');
@@ -2531,7 +2531,7 @@ $('pathCard').addEventListener('click',()=>{SFX.tap();show('path')});
 function renderPath(){const due=srsDue();const pre=age()<7;$('ptIntro').textContent=pre?'Okul öncesi kelime yolu: renkler, ailem, hayvanlar, oyuncaklar… Her adım: kelimelerle tanış, dinle ve bul, oyun arkadaşınla konuş.':'Okuldaki İngilizce dersinin ünite sırası (MEB 2. sınıf). Her ders: kelimelerle tanış, dinle ve bul, oyun arkadaşınla konuş.';const h=$('path').querySelector('.hdr h2');if(h)h.firstChild.textContent=pre?'Kelime yolum':'Okul yolum';
   $('ptRev').innerHTML=due.length?`<button class="btn big" id="ptRevB">Tekrar zamanı! ${due.length} kelime</button><p class="small">Unutmaya başladığın kelimeler. Kısa bir tekrar, kalıcı olmalarını sağlar.</p>`:'<p class="small" style="margin:0">Bugün tekrar edilecek kelime yok. Yeni bir ünite seç!</p>';
   $('ptList').innerHTML=[1,2].map(t=>`<h3 class="sec">${age()<7?(t===1?'Başlangıç':'Biraz daha'):t+'. dönem'}</h3>`+UL().filter(u=>u.term===t).map(u=>{const op=uOpen(u),ok=uSt()[u.id],pr=uProg(u);
-    return `<button class="unit${ok?' done':''}${op?'':' lk'}" data-unit="${u.id}"><span class="un-i">${wVis(uIcon(u))}</span><span class="un-t"><small>${u.pre?'Adım':'Ünite'} ${u.no}</small><b lang="en">${esc(u.en)}</b><i>${esc(u.tr)} · ${pr}/${u.words.length} kelime${UL().includes(u)?` · yolculuk ${jrN(u,UL().indexOf(u))}/5${jrCh(u)?' ✓':''}`:''}</i><span class="bar"><i style="width:${pr/u.words.length*100}%"></i></span></span>${ok?'<em>✓</em>':op?'':'<em class="lk">Kilitli</em>'}</button>`}).join('')).join('');
+    return `<button class="unit${ok?' done':''}${op?'':' lk'}" data-unit="${u.id}"><span class="un-i">${wVis(uIcon(u))}</span><span class="un-t"><small>${u.pre?'Adım':'Ünite'} ${u.no}</small><b lang="en">${esc(u.en)}</b><i>${esc(u.tr)} · ${pr}/${u.words.length} kelime${UL().includes(u)?` · yolculuk ${jrN(u,UL().indexOf(u))}/5${jrCh(u)?' ✓':''}`:''}</i><span class="bar"><i style="width:${pr/u.words.length*100}%"></i></span></span>${ok?'<em>✓</em>':op?'':'<em class="lk">Sırada</em>'}</button>`}).join('')).join('');
   paintVis($('ptList'))}
 $('path').addEventListener('click',e=>{if(e.target.closest('#ptRevB')){SFX.tap();openReview();return}const b=e.target.closest('[data-unit]');if(!b)return;const u=UALL().find(x=>x.id===b.dataset.unit);
   if(!uOpen(u)){SFX.no();toast('Önce bir önceki üniteyi bitir!');return}SFX.tap();openUnit(u)});

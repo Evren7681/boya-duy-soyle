@@ -4762,3 +4762,43 @@ img.f3k.ik3{position:static;inset:auto;width:1.25em;height:1.25em;object-fit:con
 .hub-day-bg .nx-m{position:absolute;left:6px;bottom:6px;z-index:2;padding:1px 8px;border-radius:999px;background:#fff6e0;color:#1d2a6b;font-style:normal;font-weight:700;font-size:12px;box-shadow:0 1px 0 #1d2a6b}.hub-day-bg:not(.f3ok) .nx-m{display:none}
 /* Sprint 44 (B) Kim söyledi? 2. seviye */
 #album .hzk-2{margin-top:8px;background:#fff6e0}.hzk-lv{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#1d2a6b;color:#ffd84d;font-weight:700}
+/* Flow 2. tur (flow3d-2.js) */
+.kel3.g3{clip-path:none}
+.jb-pk-i.kr3 .f3k,.jb-tl.kr3 .f3k,.tk-t .kr3 .f3k{object-fit:contain}
+.a8-light .is3-red,.a8-light .is3-green{position:absolute;inset:-8%;width:116%;height:116%;object-fit:contain;pointer-events:none}#at7 .a8-light.is3-red-v.is3-green-v,#at7 .a8-light.is3-red-v.is3-green-v i{background:none;border-color:transparent;box-shadow:none}.a8-light.is3-red-v.is3-green-v i{visibility:hidden}.a8-light.red .is3-green,.a8-light.green .is3-red{visibility:hidden}
+.h3v .tw-season,.h3v .tw-isle{display:none!important}
+.wm-p>.ev3{position:absolute;left:50%;bottom:8%;width:125%;height:125%;transform:translateX(-50%);object-fit:contain;object-position:50% 100%;pointer-events:none}
+.tw-sp>.sr3,.tw-fr>.fr3{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;pointer-events:none}.tw-fr.fr3-v>svg{visibility:hidden}
+.pr3{display:none}.pr3v>.pr3{display:block;position:absolute;left:50%;transform:translateX(-50%);height:var(--prh,220px);width:auto;opacity:0;pointer-events:none}.pr3v>.mon{visibility:hidden}
+.pr3v>.pr3-hungry{opacity:1}.pr3v:has(.mon.chomp)>.pr3-hungry,.pr3v:has(.mon.happy)>.pr3-hungry{opacity:0}.pr3v:has(.mon.chomp)>.pr3-eat,.pr3v:has(.mon.happy)>.pr3-happy{opacity:1}
+.sah3{background:var(--sah) 50% 70%/cover no-repeat!important}
+.tcv-c .mk3d{width:100%;height:100%;object-fit:cover;display:none}.tcv-c.mk3d-v{padding:0;overflow:hidden;width:min(82vw,340px);aspect-ratio:4/3;border:3px solid #1d2a6b}.tcv-c.mk3d-v>.mk3d{display:block}.tcv-c.mk3d-v>:not(.mk3d){display:none}
+.sm3{display:none}.sm3-v{font-size:0!important}.sm3-v>.sm3{display:inline-block;object-fit:contain;vertical-align:middle}
+.kk-gs{display:flex;gap:8px;margin:6px 0 10px}.kk-gb{flex:1;min-height:56px;border-radius:18px;border:3px solid #1d2a6b;background:#fffdf5;color:#1d2a6b;font:700 16px/1 inherit;font-family:inherit}.kk-gb[aria-pressed=true]{background:#ffd457}
+.kk-grid[data-kg]>.kk-opt{display:none!important}.kk-grid[data-kg=umi]>[data-g=umi],.kk-grid[data-kg=babi]>[data-g=babi],.kk-grid[data-kg=dost]>[data-g=dost],.kk-grid[data-kg=deniz]>[data-g=deniz],.kk-grid[data-kg]>.kk-opt:not([data-g]){display:flex!important}
+/* Stitch düzeni 3 (2026-12-31): oyun ve etkinlik ekranı telefonda bütün yüksekliği kullanır */
+.bowl{isolation:isolate}.bowl::before{content:"";position:absolute;z-index:-1;left:-34px;right:-34px;top:100px;height:120px;border-radius:14px 14px 140px 140px;background:linear-gradient(#fffdf5,#ffe9b8);border:4px solid #1d2a6b;box-shadow:0 7px 0 #1d2a6b}
+#kahraman{padding-left:16px;padding-right:16px}
+@media (max-width:599px) and (orientation:portrait) and (min-height:700px){
+#fun.on{display:flex;flex-direction:column;min-height:calc(100dvh - 40px)}#fun>*{flex:none}#fun>#arena{flex:1 1 auto}
+#fun>.arena.cards{align-content:center}
+#fun>.arena.cards:has(>.cd:nth-child(3):last-child),#fun>.arena.cards:has(>.cd:nth-child(2):last-child),#fun>.arena.cards:has(>.cd:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px}
+#fun>.arena.cards:has(>.cd:nth-child(3):last-child)>.cd:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}
+#fun>.arena.plain{display:flex;flex-direction:column;justify-content:center;gap:18px}#fun>.arena.plain>.hero{width:min(62vw,250px);height:auto;aspect-ratio:1;margin:0 auto}
+#fun>.arena.plain>.tiles .tile{min-width:72px;min-height:80px}#fun>.arena.plain>.tiles .tile.num{min-width:112px;min-height:96px;font-size:40px}
+#fun>.arena.plain>.cnt-f.ns .ci{width:min(28vw,112px);height:min(28vw,112px)}
+#fun>.arena.feed{display:grid;grid-template-rows:1fr auto;gap:14px}#fun>.arena.feed .mon{width:min(66vw,270px);height:auto}#fun>.arena.feed .mon-w{--prh:min(38vh,300px);align-content:end}.pr3v>.pr3{bottom:44px}
+#fun>.arena.feed .food{width:min(30vw,128px)}
+#hnScene{height:min(38vh,320px)}#hnScene>svg{width:100%;height:100%}
+#kahraman .kh-new{min-height:170px}#kahraman .kh-act{min-height:124px}
+#path .unit{width:86%}#path .unit:nth-of-type(even){margin-left:14%}
+}
+.arena>.abg3{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;pointer-events:none;z-index:0}
+#khNew>.kh3{height:150px;width:auto;border-radius:20px}#khNew.kh3-v>span{display:none}
+#kraf .kr-empty{grid-column:1/-1;width:100%}#kraf .kr-cards:has(>.kr-empty){display:block}
+.bowl{margin-bottom:30px}
+@media (max-width:599px) and (orientation:portrait){body:has(#zemin3:not([hidden])) .pdock{background:linear-gradient(to bottom,transparent,#f6ecd8e6 14px)}}
+.ds-bobo>.um3{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}.ds-bobo.um3-v>svg{visibility:hidden}
+.vh-i.kr3{position:relative;overflow:hidden}.vh-i.kr3>.f3k{object-fit:cover}
+/* masal kapağı: Stitch düzeni, krem kart */
+.tcv{background:#fffdf5!important;color:#1d2a6b!important;border:3px solid #1d2a6b;box-shadow:0 7px 0 #1d2a6b!important}.tcv-m i{background:#e8eef8!important;color:#1d2a6b}.tcv .tcv-b .btn.big{background:#0b7a4b;color:#fff}.tcv .tcv-b .btn:not(.big){background:#fff;color:#1d2a6b;border:3px solid #1d2a6b}.tcv small{color:#43507f}

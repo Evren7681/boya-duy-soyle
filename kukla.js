@@ -19,7 +19,7 @@
       const ku=KESIF.find(c=>c.id==='kutuphane'),pg=ku&&ku.gruplar.find(x=>x.kartlar.some(k=>/^stk_pup_/.test(k.id)));if(pg)pg.kartlar.forEach(k=>{if(S.kart[k.id])L.push({id:'s_'+k.id,svg:S.kart[k.id],en:k.en,tr:k.tr})})}
     return L}
   let KK=null;
-  const art=(x,cls)=>x.img?`<img class="${cls||''}" alt="" src="${x.img}">`:String(x.svg||'').replace(/^<svg /,`<svg class="${cls||''}" aria-hidden="true" `);
+  const art=(x,cls)=>x.img?`<img class="${cls||''}" alt="" src="${x.img}">`:String(x.svg||'').replace(/^<svg /,`<svg class="${cls||''}" data-f3g="${esc(x.id)}" aria-hidden="true" `);
   document.body.insertAdjacentHTML('beforeend',`<section class="scr" id="kukla"><div class="hdr">${typeof MAPB!=='undefined'?MAPB:''}<h2>Kukla Tiyatrosu</h2></div><div id="kkBody"></div></section>`);
   const $k=id=>document.getElementById(id);
   // 1) kukla seçimi

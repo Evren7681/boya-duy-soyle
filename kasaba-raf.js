@@ -15,6 +15,7 @@
   /* sokağın arkası mevsime ve saate göre (Flow 3D, sokak/): 23 Nisan ve 29 Ekim haftasında şenlik, akşam gece, ilkbahar/sonbaharda her altıncı gün yağmur */
   function sokak(d=new Date()){const m=d.getMonth()+1,g=d.getDate(),h=d.getHours();if((m===4&&g>=20&&g<=26)||(m===10&&g>=26))return 'senlik';if(m===12||m<3)return 'kis';if(h>=19||h<6)return 'gece';
     const b=m<6?'ilkbahar':m<9?'yaz':'sonbahar';return b!=='yaz'&&g%6===0?'yagmur':b}
+  window.BDS_SOKAK=sokak;
   function arrange(){if(typeof scr!=='undefined'&&scr!=='hub')return;let keep=null;const hero=$('hubHero');if(!hero)return;let raf=$('hubRaf');
     if(!raf){hero.insertAdjacentHTML('afterend','<section class="hub-raf" id="hubRaf" aria-label="Kasabada bugün"><h3 class="hr-h"><span aria-hidden="true">✨</span> Kasabada bugün <small lang="en">Today in town</small></h3><div class="hr-row" id="hubRafRow"></div></section>');raf=$('hubRaf')}
     const row=$('hubRafRow');CARDS.forEach(id=>{const c=$(id);if(c&&c.parentElement!==row)row.appendChild(c)});

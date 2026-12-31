@@ -16,8 +16,8 @@
   try{if(Object.keys(P.srs||{}).some(k=>k.startsWith('xw_'))||(P.learned||[]).some(k=>String(k).startsWith('xw_')))setTimeout(xLoad,2500)}catch(e){}
   const EXTRA=[];// Sprint 14: ek raflar (raf: 'saglik' öntanımlı)
   const SHELVES=[['saglik','🌿','Sağlık ve doğa','Health and nature'],['kesfet','🔎','Keşif ve hikâye','Discovery and stories']];const loadAll=()=>Promise.all([sLoad(),xLoad()].concat(EXTRA.map(r=>r.load?r.load().catch(()=>null):null)));
-  const art=(k,cls)=>String(G(k)).replace(/^<svg /,`<svg class="${cls||''}" aria-hidden="true" `);
-  const bg=k=>String(G(k)).replace(/^<svg /,'<svg class="a7-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" ');
+  const art=(k,cls)=>String(G(k)).replace(/^<svg /,`<svg class="${cls||''}" data-f3g="${k}" aria-hidden="true" `);
+  const bg=k=>String(G(k)).replace(/^<svg /,`<svg class="a7-bg" data-f3g="${k}" aria-hidden="true" preserveAspectRatio="xMidYMid slice" `);
   if(typeof KIDS!=='undefined'&&!KIDS.includes('at7'))KIDS.push('at7');
   const st=()=>{P.at7=P.at7||{b:{},n:{}};return P.at7};
   // Sprint 9: atölyelerde duyulan kelimeler ebeveyn kartı için ayrıca tutulur (en çok 80, en yeni önce)
