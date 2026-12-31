@@ -216,5 +216,5 @@ kaybolan/silinen çocuk eseri, eski telefonu kasan ağır animasyon, belirsiz ve
 
 ## Kaldığımız yer (2026-12-23)
 
-Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.137`; `main` üzerinde `.138` (2026-12-31, görselleştirme turu: Flow 2. tur 518 resim + Stitch 3. tur düzenleri; `flow3d-2.js`), canlıya alınmayı bekliyor. Açılış 1199 KB / 371 KB gzip; kalan büyük parçalar app.js ve data*.js. Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
+Ayrıntılı pano: **`HANDOFF.md`**. Kısaca: canlıda `.138` (2026-12-31), `main` ile aynı (görselleştirme turu: Flow 2. tur 518 resim + Stitch 3. tur düzenleri; `flow3d-2.js`). Açılış 1199 KB / 371 KB gzip; kalan büyük parçalar app.js ve data*.js. Sprint 0 (`content/` kataloğu) bitti. Mağaza, seslendirme ve gizlilik yer tutucuları kullanıcı kararıyla en sonda.
 Bu bölüm ve HANDOFF.md her tur sonunda birlikte güncellenir.

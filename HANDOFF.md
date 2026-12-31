@@ -6,10 +6,10 @@
 
 | | |
 |---|---|
-| **Canlıda** | `2026-12-30.137` (Sprint 44 + flow-gorseller); 2026-12-30'da yayınlandı, 753 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | `2026-12-31.138` (görselleştirme turu: Flow 2. tur 518 resim + Stitch 3. tur düzenleri) |
-| **`main` üzerinde** | `.138` |
-| **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
+| **Canlıda** | `2026-12-31.138` (görselleştirme turu: Flow 2. tur + Stitch 3. tur); 2026-12-31'de yayınlandı, 1318 dosya md5 eşleşti |
+| **Hazır, canlıya alınmayı bekliyor** | yok |
+| **`main` üzerinde** | `.138` (173 test) |
+| **Devir yolu** | Bu oturum `git push origin main` (yerel dal `main`) ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Şimdi: bütün uygulamayı görselleştirme turu (2026-12-30 kullanıcı kararı)
 
