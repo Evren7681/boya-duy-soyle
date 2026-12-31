@@ -1,0 +1,20 @@
+Make 6 separate short videos, one for each item below. Each video starts from its own attached image (the file name is written in the item) and that image is the first frame.
+Before you generate anything, tell me in Turkish how many credits all 6 videos will cost with the cheapest video model, and wait for my yes. Do not generate again without asking me.
+Format: 16:9 landscape, 720p, about 4 seconds (or the shortest length available).
+For every video:
+- The camera does not move at all: no zoom, pan, cut or fade.
+- Keep the characters, colours, clothes and background exactly as in the image. Nothing new appears and nothing disappears.
+- Movements are small, slow and soft, for children aged 3 to 7. No flashing and no sudden movement.
+- The last moment looks like the first image again, so the video can repeat smoothly.
+- No text, logos, subtitles, speech or mouth talking. No music is needed.
+
+1. orman-piknigi.jpg: Leaves and light move softly; Umi and Babi smile at each other and gently rock the apple between them.
+2. gokkusagi-koprusu.jpg: The clouds drift slowly; Umi and Babi swing their joined hands a little.
+3. kar-koyu.jpg: A few soft snowflakes fall; Umi and Babi pat the snowman gently.
+4. senlik.jpg: The bunting sways; Umi and Babi make a small happy dance on the spot.
+5. uyku-bahcesi.jpg: The hammock sways very slowly, the lanterns glow softly, Umi sleeps and breathes calmly.
+6. ana-kasaba.jpg: The fountain splashes softly, light smoke rises from the chimneys and the trees sway a little. The houses do not move.
+
+When finished, answer in Turkish: how many of the 6 videos are ready and which numbers failed.
+
+# Dosya adları (sırayla): sahne-orman-piknigi, sahne-gokkusagi-koprusu, sahne-kar-koyu, sahne-senlik, sahne-uyku-bahcesi, sahne-ana-kasaba

@@ -1,0 +1,21 @@
+Make 7 separate short videos, one for each item below. Each video starts from its own attached image (the file name is written in the item) and that image is the first frame.
+Before you generate anything, tell me in Turkish how many credits all 7 videos will cost with the cheapest video model, and wait for my yes. Do not generate again without asking me.
+Format: 16:9 landscape, 720p, about 4 seconds (or the shortest length available).
+For every video:
+- The camera does not move at all: no zoom, pan, cut or fade.
+- Keep the characters, colours, clothes and background exactly as in the image. Nothing new appears and nothing disappears.
+- Movements are small, slow and soft, for children aged 3 to 7. No flashing and no sudden movement.
+- The last moment looks like the first image again, so the video can repeat smoothly.
+- No text, logos, subtitles, speech or mouth talking. No music is needed.
+
+1. agac-ev.jpg: The lanterns sway; Umi and Babi move their brushes slowly on the picture. The painting does not change.
+2. okyanus.jpg: Bubbles rise, light moves in the water, the submarine floats gently and the whale moves its tail slowly.
+3. uzay.jpg: Stars twinkle softly; Umi waves slowly and Babi looks around.
+4. mutfak.jpg: Umi and the bear slowly stir the bowl together.
+5. cicek-bahcesi.jpg: The hedgehog tilts the watering can a little, a few drops fall and the flowers sway.
+6. pazar.jpg: The awning moves in a light wind; the turtle waves slowly.
+7. plaj.jpg: Small waves come and go; the turtle pats the sandcastle gently.
+
+When finished, answer in Turkish: how many of the 7 videos are ready and which numbers failed.
+
+# Dosya adları (sırayla): sahne-agac-ev, sahne-okyanus, sahne-uzay, sahne-mutfak, sahne-cicek-bahcesi, sahne-pazar, sahne-plaj

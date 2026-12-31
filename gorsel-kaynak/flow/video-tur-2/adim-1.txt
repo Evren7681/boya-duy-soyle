@@ -1,0 +1,19 @@
+Make 5 separate short videos, one for each item below. Each video starts from its own attached image (the file name is written in the item) and that image is the first frame.
+Before you generate anything, tell me in Turkish how many credits all 5 videos will cost with the cheapest video model, and wait for my yes. Do not generate again without asking me.
+Format: 16:9 landscape, 720p, about 4 seconds (or the shortest length available).
+For every video:
+- The camera does not move at all: no zoom, pan, cut or fade.
+- Keep the characters, colours, clothes and background exactly as in the image. Nothing new appears and nothing disappears.
+- Movements are small, slow and soft, for children aged 3 to 7. No flashing and no sudden movement.
+- The last moment looks like the first image again, so the video can repeat smoothly.
+- No text, logos, subtitles, speech or mouth talking. No music is needed.
+The character stays in the same place and at the same size as in the image. The plain background stays plain. Babi keeps the paintbrush in the same hand and uses his free hand.
+1. babi.jpg: Babi tilts his head, smiles kindly and nods twice, as if saying "try again".
+2. babi.jpg: Babi puts his free hand behind his ear, leans a little to the side and listens with curious eyes.
+3. babi.jpg: Babi yawns gently, rubs one eye and his ears drop a little.
+4. babi.jpg: Babi waves goodbye softly with his free hand and smiles.
+5. lulu.jpg: Lulu the purple owl lifts both wings a little, makes one small happy bounce and blinks.
+
+When finished, answer in Turkish: how many of the 5 videos are ready and which numbers failed.
+
+# Dosya adları (sırayla): babi-tekrar-dene, babi-dinle, babi-uyku, babi-gule-gule, lulu-baykus-aferin
