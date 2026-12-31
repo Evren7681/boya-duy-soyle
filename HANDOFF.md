@@ -7,15 +7,16 @@
 | | |
 |---|---|
 | **Canlıda** | `2026-12-30.137` (Sprint 44 + flow-gorseller); 2026-12-30'da yayınlandı, 753 dosya md5 eşleşti |
-| **Hazır, canlıya alınmayı bekliyor** | yok |
-| **`main` üzerinde** | `.137` (171 test) |
+| **Hazır, canlıya alınmayı bekliyor** | `2026-12-31.138` (görselleştirme turu: Flow 2. tur 518 resim + Stitch 3. tur düzenleri) |
+| **`main` üzerinde** | `.138` |
 | **Devir yolu** | Bu oturum `git push origin master:main` ve `node tools/canliya-al.mjs web --onay` ile yayın yapabiliyor (kullanıcı "canlıya al" deyince) |
 
 ## Şimdi: bütün uygulamayı görselleştirme turu (2026-12-30 kullanıcı kararı)
 
 - Sıra: önce bütün ekranlar Flow (resim) ve Stitch (düzen) ile güzelleşecek, sonra yeni özellik planları, videolar da bundan sonra. Yayın öncesi yine sorulur.
 - Flow 2. tur: `gorsel-kaynak/flow/tur-2/adimlar.json` (28 adım, 512 resim; `kimlikler` resmin hangi kimliğe bağlanacağını sırayla verir). Stitch 3. tur: `stitch-tasarim` dalı `tur-3/` (36 ekran, 6 paket; kod yok, birleştirme).
-- **Bağlandı (2026-12-31, dal, canlıda değil):** `flow3d-2.js` (gec.js'te atolye43'ten sonra): `yol()` atölye svg kimliği (`data-f3g`, atolye7 `art`/`bg`, kukla.js) → resim; `MES` meslek kostümü, `SAHNE` dünyaların öteki sahneleri, `harita()` mevsim/gece zemini + evler (`BDS_SOKAK`), `parca()` balon/yıldız/prens, `garaj()` alet ve yıkama şeridi, `SM` emoji → keçe simge, `KG` kukla rafı. `svgOf` artık `data-pid` yazar. Aynı resme düşen iki farklı kelime ya da resimsiz seçenek varsa grup çizim kalır (`adil`). Düz ekran zeminleri `EKR`. Stitch 3 CSS'i styles.css sonunda. Test `tests/flow3d-tur2.cjs`.
+- **`.138` (2026-12-31):** `origin/flow-gorseller` (7e591ab) `main` 590a6dc'ye ileri sarma ile alındı (çakışma yok); `stitch-tasarim` alınmadı, dal silinmedi.
+- **Bağlandı (2026-12-31, `.138` ile main'de):** `flow3d-2.js` (gec.js'te atolye43'ten sonra): `yol()` atölye svg kimliği (`data-f3g`, atolye7 `art`/`bg`, kukla.js) → resim; `MES` meslek kostümü, `SAHNE` dünyaların öteki sahneleri, `harita()` mevsim/gece zemini + evler (`BDS_SOKAK`), `parca()` balon/yıldız/prens, `garaj()` alet ve yıkama şeridi, `SM` emoji → keçe simge, `KG` kukla rafı. `svgOf` artık `data-pid` yazar. Aynı resme düşen iki farklı kelime ya da resimsiz seçenek varsa grup çizim kalır (`adil`). Düz ekran zeminleri `EKR`. Stitch 3 CSS'i styles.css sonunda. Test `tests/flow3d-tur2.cjs`.
 - Çizim kalan küçükler: oyun dünyalarındaki küçük eşya düğmeleri, garajda ovalanan büyük araba, postane evleri, Teraryum, İyilik Ağacı.
 - Bilerek çizim kalanlar: boyama sayfaları, adım adım çizim, sayıyla/piksel boya, Terzi'deki renk değiştiren kıyafetler (çocuk boyuyor).
 

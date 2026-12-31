@@ -67,6 +67,7 @@ Amaç: Boya/Tasarım → Teraryum/Pist → Etkileşimli Masal → Sanat Duvarı 
 - `.92` Sprint 5: cihazda çizim tanıma (20 şekil), Kahramanım (kostüm/kendi resmi + ad; kasaba + masal), Sahne/drama (3 sahne, yaşa göre replik, hareket, ebeveyn izinli ses kaydı), Çiz bakalım, Umi çiziyor, kahramanın günlüğü; Studio S10–S11 (+32 boyama, +3 fırça).
 - `.93`–`.98` Sprint 6–11: Keşif Merkezi, Kukla, Verilerim; 9 Kasaba Atölyesi; ana ekran rafı; hızlı açılış (ertelenen modüller, ilk stil dosyası, açılış resmi, cihaz sağlık kartı).
 - `.129` flow-3d: Google Flow 3D paketi (Masal Kasabası, oda sahneleri, 9 canlı karakter, olay hareketleri, masal/oda/uyku sahneleri, çevrimdışı video) + Studio S40–S43 (860 sayfa, 34 Keşif odası).
+- `.138` (2026-12-31) Görselleştirme turu: Flow 2. tur (518 resim: kelimeler, kostümler, atölye odaları, dünyalar, Harita, oyun parçaları, kukla rafı) ve Stitch 3. tur düzenleri.
 - `.137` (2026-12-30) Sprint 44: Harita H1 (3D kasaba üstte, etiketler, yatay düzen), 3D menü ikonları, fırın zemini, Umi'nin mesleği, Kim söyledi? 2. seviye, test kararlılığı.
 - `.136` (2026-12-30) flow-gorseller ikinci birleşme: Flow adımları 7–23 (kart resimleri, kelime resimleri, duygu yüzleri, oyun dünyası zeminleri, mini hikâye ve bölüm kapakları), mevsimlik kasaba sokağı, Stitch düzeni; Harita'da Umi düğmeleri kapatmaz.
 - `.134` Sprint 43: Kelime Rafım kasaba rafı, kardeşler arası teşekkür, ana ekranda en çok 2 kasaba/kardeş kartı, Kim söyledi? oyunu, ebeveyn mutfak kartı.
